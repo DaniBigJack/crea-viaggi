@@ -23,96 +23,96 @@
   "chapters": {
     "plit": {
       "t": "La pioggia della Regina Nera",
-      "s": "Racconta una leggenda che un'estate la siccità era così terribile che la gente pregò perfino la misteriosa Regina Nera. Lei mandò una pioggia che durò giorni e giorni, finché l'acqua riempì la valle e nacquero i laghi. Nel 1979 il parco di Plitvice è stato uno dei primi luoghi al mondo a entrare nel Patrimonio dell'UNESCO.",
-      "f": "Le barriere tra un lago e l'altro sono di travertino: muschi e alghe trattengono il calcare dell'acqua e le fanno crescere di circa un centimetro l'anno. Per proteggerle, fare il bagno è vietato.",
-      "checked": false
+      "s": "Racconta una leggenda che durante una terribile siccità la gente pregò per giorni e giorni, finché dal cielo rispose la Regina Nera. Lei mandò una pioggia che non finiva più: l'acqua salì, riempì la valle e nacquero i laghi. Dal 1979 il parco di Plitvice è Patrimonio dell'UNESCO.",
+      "f": "Le barriere tra un lago e l'altro sono di travertino: muschi, alghe e batteri aiutano il calcare dell'acqua a depositarsi, e le barriere continuano a crescere. Per proteggerle, fare il bagno è vietato.",
+      "checked": true
     },
     "plit2": {
       "t": "Il salto del ruscello",
-      "s": "Il ruscello Plitvica, che forse ha dato il nome ai laghi, arriva dall'altopiano e salta tutto in una volta nel canyon dei laghi inferiori: è Veliki slap, la Grande cascata, 78 metri, la più alta della Croazia. Il salto non sta fermo: il travertino continua a crescere sul bordo e la cascata cambia forma poco a poco, anno dopo anno.",
-      "f": "Nel 1962 qui si girò Il tesoro del lago d'argento, il primo dei western tedeschi tratti dai romanzi di Karl May: i laghi di Plitvice facevano la parte del Far West.",
-      "checked": false
+      "s": "Il ruscello Plitvica nasce a tre chilometri da qui e salta tutto in una volta da una parete: è Veliki slap, la Grande cascata, 78 metri, la più alta della Croazia. Le altre cascate del parco scendono da un lago all'altro sulle barriere di travertino; questa invece è un ruscello che cade dalla roccia.",
+      "f": "Negli anni Sessanta a Plitvice si girarono scene dei western tedeschi su Winnetou, l'eroe apache dei romanzi di Karl May: la Croazia faceva la parte del Far West.",
+      "checked": true
     },
     "skradin": {
-      "t": "Il risotto delle dodici ore",
-      "s": "Skradin è una delle città più antiche della costa: i Romani la chiamavano Scardona e già allora era un porto sulla Krka, dove l'acqua dolce del fiume incontra quella salata del mare. Le stradine di pietra salgono verso i resti della fortezza Turina, da cui si vede tutto il fiume.",
-      "f": "Lo skradinski rižot, il risotto di vitello del paese, cuoce per otto-dodici ore e per tradizione lo preparano gli uomini, mescolando piano con un grande mestolo di legno. Va ordinato con qualche giorno di anticipo. Anthony Bourdain disse che ci avrebbe fatto il bagno dentro.",
-      "checked": false
+      "t": "Il risotto senza fretta",
+      "s": "Skradin è antichissima: prima fu un paese degli Illiri, poi i Romani, che la chiamavano Scardona, ne fecero un centro importante della regione. Sulla collina sopra il porto ci sono i resti della fortezza Turina, costruita dalla famiglia Šubić.",
+      "f": "Lo skradinski rižot, il risotto di vitello del paese, cuoce fino a tredici ore. Per tradizione lo preparano gli uomini, mescolando piano con il veslo, un grande mestolo di legno.",
+      "checked": true
     },
     "krka": {
       "t": "La luce del fiume",
-      "s": "Skradinski buk scende in 17 gradini di travertino. Lungo le passerelle si vedono ancora i vecchi mulini ad acqua dove per secoli si è macinato il grano.",
-      "f": "Nel 1895 sulla Krka entrò in funzione la centrale di Jaruga, una delle prime al mondo a corrente alternata: grazie a lei Šibenik ebbe presto le strade illuminate con la luce elettrica.",
-      "checked": false
+      "s": "Skradinski buk scende in 17 gradini di travertino, per quasi 46 metri in tutto. Lungo le passerelle si vedono ancora i vecchi mulini ad acqua: qui si macinava il grano per tutta la Dalmazia.",
+      "f": "Nel 1895 sulla Krka entrò in funzione la centrale di Jaruga, una delle prime al mondo a portare in una città la corrente alternata: Šibenik ebbe così le strade illuminate.",
+      "checked": true
     },
     "visovac": {
       "t": "L'isola dei frati",
-      "s": "Su un isolotto in mezzo alla Krka vivono i frati francescani, arrivati qui nel 1445. Il convento, circondato dagli alberi e dall'acqua, custodisce libri antichi e una pace che si sente anche dal battello.",
-      "f": "In Croazia per secoli si è scritto anche con la glagolitica, il più antico alfabeto slavo: alcuni preti la usarono nella messa fino all'Ottocento.",
-      "checked": false
+      "s": "Su un isolotto in mezzo alla Krka c'è un convento: lo fondarono i monaci agostiniani nel Trecento e dal 1445 è dei frati francescani, arrivati qui dalla Bosnia in fuga dai Turchi. La biblioteca custodisce libri rarissimi, come le favole di Esopo stampate nel 1487.",
+      "f": "In Croazia per secoli si è scritto anche con il glagolitico, il più antico alfabeto slavo: alcuni preti lo usavano nella messa ancora all'inizio del Novecento.",
+      "checked": true
     },
     "vranj": {
       "t": "La grotta disegnata da un minatore",
-      "s": "Vranjača ha due grandi sale. La prima, già conosciuta nell'Ottocento, è spoglia; la seconda è piena di stalattiti, stalagmiti, colonne e archi. Il primo disegno della grotta lo fece un minatore, Luigi Miotto: finì nelle mani del geologo viennese Fritz von Kerner, che nel 1904-1905 ne pubblicò la prima descrizione scientifica.",
+      "s": "Vranjača ha due grandi sale. La prima, conosciuta da sempre dalla gente del posto, è spoglia; la seconda, scoperta nel 1903 dal padrone del terreno, è piena di stalattiti e stalagmiti. Il primo disegno della grotta lo fece un minatore, Luigi Miotto: finì nelle mani del geologo viennese Fritz von Kerner, che nel 1905 lo pubblicò con la prima descrizione.",
       "f": "Negli strati più profondi sono state trovate ossa di orso delle caverne, un gigante dell'era glaciale ormai estinto. Dal 1963 la grotta è un monumento naturale protetto.",
-      "checked": false
+      "checked": true
     },
     "cetina": {
       "t": "L'Occhio della Terra",
-      "s": "Ai piedi della Dinara, la montagna più alta della Croazia, l'acqua sale da un abisso carsico in una pozza così blu che la chiamano l'Occhio della Terra. I sub l'hanno esplorata per oltre cento metri senza trovarne la fine. Da qui nasce la Cetina, che dopo un centinaio di chilometri arriva al mare a Omiš.",
-      "f": "A pochi passi c'è la chiesa del Santo Salvatore, Sveti Spas, costruita nel IX secolo: è una delle chiese antico-croate meglio conservate, circondata da un antico cimitero.",
+      "s": "Ai piedi della Dinara, la montagna più alta della Croazia, l'acqua sale da un pozzo carsico in una pozza così blu che la chiamano l'Occhio della Terra. È profonda più di cento metri. Da qui nasce la Cetina, che dopo 101 chilometri arriva al mare a Omiš.",
+      "f": "Lì vicino c'è la chiesa del Santo Salvatore, Sveti Spas, costruita nel IX secolo: è una delle più antiche e meglio conservate della Croazia di allora. Intorno sono state trovate più di mille tombe medievali.",
       "w": "La pozza è profonda e gelida: si guarda dal bordo.",
-      "checked": false
+      "checked": true
     },
     "zrmanja": {
       "t": "Il Far West di Winnetou",
-      "s": "Negli anni Sessanta le troupe dei film di Winnetou, l'eroe apache dei romanzi di Karl May, trovarono qui il loro Far West: il canyon della Zrmanja diventò il Rio Pecos, e dal belvedere di Pariževačka glavica gli eroi guardavano il fiume. Ancora oggi c'è chi viene fin qui per ritrovare i luoghi dei film.",
-      "f": "La Zrmanja è lunga quasi settanta chilometri e scende a salti di travertino: a Berberov buk i kayak scendono proprio giù per la cascata.",
+      "s": "Negli anni Sessanta le troupe dei film di Winnetou, l'eroe apache dei romanzi di Karl May, trovarono in Croazia il loro Far West. Uno dei posti scelti fu proprio il canyon della Zrmanja.",
+      "f": "La Zrmanja è lunga 69 chilometri. Il suo affluente più grande, la Krupa, è pieno di cascate e di travertino.",
       "w": "In kayak tenete sempre il giubbotto salvagente e seguite la guida sui salti.",
-      "checked": false
+      "checked": true
     },
     "rastoke": {
-      "t": "Dove il fiume si scioglie",
-      "s": "Il nome viene da una parola che vuol dire sciogliersi, disperdersi: qui la Slunjčica si divide in tanti rami che scorrono su barriere di travertino e cadono a cascatelle nella Korana. Per secoli i mulini ad acqua di Rastoke hanno macinato il grano per tutta la zona: un tempo erano più di venti, con le ruote che giravano sotto le case.",
-      "f": "Il primo a scriverne fu il sacerdote e scrittore Adolfo Veber Tkalčević, nel 1860: parlò di una Slunjčica «sorprendentemente bella e verdolina». Per le cascate e il travertino, Rastoke è chiamata la piccola Plitvice.",
-      "checked": false
+      "t": "Dove il fiume si divide",
+      "s": "Il nome si usa per i posti dove un fiume si divide in tanti rami: qui la Slunjčica scorre su barriere di travertino e cade a cascatelle nella Korana. Per secoli la forza dell'acqua ha fatto girare i mulini: nel 1962 a Rastoke se ne contavano ancora 22. L'acqua serviva anche a lavare i panni, in grandi ceste accanto ai mulini.",
+      "f": "Il primo a scrivere il nome Rastoke fu il sacerdote e scrittore Adolfo Veber Tkalčević, nel 1860. Per le cascate e il travertino è chiamata la piccola Plitvice.",
+      "checked": true
     },
     "zvir": {
       "t": "La centrale nella grotta verde",
-      "s": "Zeleni vir vuol dire «vortice verde»: l'acqua sgorga in una grotta e cade a cascata in una pozza color smeraldo. Nel 1921, proprio qui, fu costruita una piccola centrale idroelettrica, la Munjara: fu la prima di questa parte della Croazia e funziona ancora.",
-      "f": "Dal 1962 Zeleni vir è protetto insieme al Vražji prolaz, il Passo del Diavolo: un canyon lungo 800 metri, largo in certi punti appena due metri, tra pareti alte fino a cento.",
-      "w": "Il sentiero del Vražji prolaz è stato chiuso dopo le alluvioni e poi riaperto: controllate che sia aperto prima di partire.",
-      "checked": false
+      "s": "Zeleni vir vuol dire «vortice verde»: l'acqua sgorga in una grotta, e dall'alto della roccia una cascata cade in una pozza verde. Nel 1921, proprio qui, fu costruita una piccola centrale idroelettrica, la Munjara: fu la prima della zona.",
+      "f": "Accanto c'è il Vražji prolaz, il Passo del Diavolo: un canyon lungo 800 metri, largo in certi punti appena due metri, tra pareti alte fino a cento. È protetto dal 1962.",
+      "w": "Prima di partire controllate che il sentiero del Vražji prolaz sia aperto, soprattutto dopo piogge forti.",
+      "checked": true
     },
     "zagreb": {
       "t": "Il cannone di mezzogiorno",
-      "s": "Ogni giorno a mezzogiorno, dal 1877, dalla torre Lotrščak spara il cannone di Grič. La leggenda dice che una volta, con un solo colpo, centrò il pollo che il pascià turco stava mangiando sull'altra riva: l'esercito si spaventò e se ne andò.",
-      "f": "Le tegole colorate del tetto di San Marco disegnano due stemmi: a sinistra quello del Regno di Croazia, Dalmazia e Slavonia, a destra quello di Zagabria.",
+      "s": "Ogni giorno a mezzogiorno, dal 1877, dalla torre Lotrščak spara il cannone di Grič: serviva a dare l'ora esatta ai campanari della città. La leggenda dice che una volta, con un solo colpo, centrò il pollo che il pascià turco stava per mangiare dall'altra parte della Sava: l'esercito si spaventò e se ne andò.",
+      "f": "Le tegole colorate del tetto di San Marco disegnano due stemmi: quello del Regno di Croazia, Dalmazia e Slavonia, e quello di Zagabria.",
       "checked": false
     },
     "nutjak": {
       "t": "La sentinella sulla Cetina",
-      "s": "Tra il 1482 e il 1492 Žarko Dražojević, principe di Poljica, costruì questa fortezza su uno sperone di roccia sopra la Cetina, proprio dove il fiume lascia la piana di Sinj ed entra nel canyon. Doveva sorvegliare il ponte e fermare le incursioni ottomane. Era così importante che nel 1492 papa Innocenzo VIII destinò alla sua manutenzione le offerte raccolte dai pellegrini.",
+      "s": "Nel Quattrocento qualcuno, quasi certamente Žarko Dražojević, principe di Poljica, costruì questa fortezza sopra la Cetina, dove il fiume lascia la piana di Sinj ed entra nel canyon. Doveva difendere la riva ovest dagli Ottomani. Era così importante che nel 1492 papa Innocenzo VIII decise di pagarne la manutenzione.",
       "f": "Con la pace di Karlowitz del 1699 il fiume diventò un confine: Nutjak passò a Venezia, mentre la riva di fronte restò all'Impero ottomano.",
-      "checked": false
+      "checked": true
     },
     "kamacnik": {
       "t": "Un canyon in miniatura",
-      "s": "Il Kamačnik esce da una sorgente carsica profondissima e dopo appena tre chilometri si getta nella Dobra. In così poco spazio ha scavato un canyon stretto e verde, che si percorre su un sentiero con passerelle e ponticelli sopra le rapide. I sub hanno seguito la sorgente fino a 118 metri di profondità, e il condotto continua ancora.",
-      "f": "Lungo il sentiero c'è la Panova staza, il sentiero di Pan: strumenti musicali di quercia da suonare, il primo percorso musicale in un'area protetta della Croazia.",
-      "checked": false
+      "s": "Il Kamačnik esce da una sorgente carsica profondissima e dopo appena tre chilometri si getta nella Dobra. In così poco spazio ha scavato un canyon verde, che si percorre su un sentiero con ponticelli di legno da una riva all'altra. I sub sono scesi nella sorgente fino a 118 metri di profondità.",
+      "f": "Lungo il sentiero c'è la Panova staza, il sentiero di Pan: cinque strumenti da suonare, quasi tutti di quercia. È il primo percorso musicale in un'area protetta della Croazia.",
+      "checked": true
     },
     "lokve": {
       "t": "Il lago della gioventù",
-      "s": "Il lago di Lokve non c'era: tra il 1952 e il 1955 più di ventimila persone delle brigate di lavoro volontario costruirono la diga che sbarrò il fiume, per dare acqua alla centrale idroelettrica di Vinodol. Per questo all'inizio si chiamava Omladinsko jezero, il Lago della Gioventù. Sott'acqua è rimasto un piccolo borgo sommerso, che riaffiora quando il lago viene svuotato per la manutenzione.",
+      "s": "Il lago di Lokve non c'era: tra il 1952 e il 1955 le brigate di lavoro dei giovani costruirono la diga che sbarrò il fiume Lokvarka, per produrre elettricità. Per questo all'inizio si chiamava Omladinsko jezero, il Lago della Gioventù. Sott'acqua sono finiti il borgo di Srednji Jarak e tre segherie.",
       "f": "Nel 1973 qui fu pescata una trota di 25,4 chili: allora era la trota di fiume più grande mai pescata al mondo.",
-      "checked": false
+      "checked": true
     },
     "lokvarka": {
       "t": "La grotta dei cento anni",
-      "s": "Lokvarka fu scoperta nel 1911 e già l'anno dopo era aperta ai visitatori: è la grotta turistica più profonda della Croazia. Si scende per sale e cunicoli pieni di stalattiti e stalagmiti; in tutto la grotta è lunga circa 1.200 metri e arriva a quasi 280 metri sotto l'ingresso.",
-      "f": "A Lokve si raccontano storie di creature misteriose dei boschi e delle grotte, che in paese ogni tanto vengono messe in scena. Nel 2012 la grotta ha festeggiato i suoi primi cent'anni di visite.",
-      "checked": false
+      "s": "Lokvarka fu scoperta nel 1911, durante i lavori in una cava, e già l'anno dopo era aperta ai visitatori. In tutto è lunga quasi 1.200 metri e scende fino a 277 metri sotto terra. I visitatori arrivano a 75 metri di profondità: in nessun'altra grotta della Croazia il pubblico scende così in basso.",
+      "f": "A Lokve si raccontano storie di creature misteriose. Nel 2012, per i cent'anni di visite, le hanno messe in scena dentro la grotta.",
+      "checked": true
     }
   }
 }

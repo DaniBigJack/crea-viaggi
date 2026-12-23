@@ -69,7 +69,7 @@
     ["sole", "Cappello, occhiali e crema solare", "A luglio nell'interno si superano spesso i 35 °C"],
     ["borraccia", "Borraccia da almeno un litro", "Due litri d'acqua a testa nei giorni a piedi"],
     ["contanti", "Contanti in lek", "Castelli, parcheggi e sorgenti spesso non prendono la carta"],
-    ["documento", "Carta d'identità valida per l'espatrio o passaporto", "L'Albania è fuori dall'Unione europea"],
+    ["documento", "Carta d'identità elettronica (CIE) o passaporto", "Validi almeno 3 mesi dopo il rientro"],
     ["patente", "Patente e carta di credito", "Per chi guida l'auto a noleggio"],
     ["felpa", "Felpa leggera", "Al passo di Llogara e nei tunnel fa fresco"]
   ],
@@ -83,7 +83,19 @@
     ["Sa kushton?", "Quanto costa?"],
     ["Gëzuar!", "Salute!"]
   ],
-  "entry": null,
+  "entry": {
+    "documents": "Passaporto oppure carta d'identità elettronica (CIE), in buono stato e validi ancora per almeno 3 mesi dopo il rientro. Le vecchie carte d'identità di carta non valgono più dal 3 agosto 2026. L'Albania accetta anche il documento provvisorio che il Comune rilascia a chi aspetta la CIE. Per i minori ci sono regole in più: si leggono su viaggiaresicuri.it.",
+    "visa": "Non serve per i turisti italiani, fino a 90 giorni in 6 mesi.",
+    "health": "Nessuna vaccinazione obbligatoria per chi arriva dall'Italia; per quelle consigliate si chiede al medico. Non bere l'acqua del rubinetto, solo quella in bottiglia. Gli ospedali sono carenti, soprattutto fuori Tirana: serve un'assicurazione con spese mediche e rimpatrio. Meglio portare da casa le proprie medicine.",
+    "safety": "A novembre 2026 la Farnesina segnalava disordini occasionali nel centro di Tirana, soprattutto nel fine settimana: stare lontani dalle manifestazioni. Il rischio più grande è la strada: guidare con prudenza e non di notte. In montagna non c'è soccorso alpino. Le leggi sulla droga sono molto severe, anche per piccole quantità. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/ALB",
+      "https://www.viaggiaresicuri.it/approfondimenti-insights/documentidiviaggio",
+      "https://www.gov.uk/foreign-travel-advice/albania/entry-requirements",
+      "https://www.gov.uk/foreign-travel-advice/albania/health"
+    ],
+    "checked_at": "2026-12-23"
+  },
   "driving": {
     "rules": [
       "Limiti indicativi: 40 km/h in paese, 80 o 90 fuori, 110 in autostrada. Vale sempre il cartello.",
