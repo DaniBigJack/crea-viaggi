@@ -1,0 +1,403 @@
+{
+  "format": 2,
+  "quiz": [
+    {
+      "q": "Quanto è alto Preikestolen sopra il Lysefjord?",
+      "o": [
+        "204 metri",
+        "604 metri",
+        "1.004 metri"
+      ],
+      "a": 1,
+      "x": "604 metri, a picco sull'acqua. In cima non ci sono parapetti.",
+      "block": "no-preikestolen"
+    },
+    {
+      "q": "Quanti gradini portano accanto a Svandalsfossen?",
+      "o": [
+        "140",
+        "340",
+        "540"
+      ],
+      "a": 2,
+      "x": "540 gradini, in mezzo al bosco.",
+      "block": "no-svandalsfossen"
+    },
+    {
+      "q": "Che cosa si estraeva ad Allmannajuvet?",
+      "o": [
+        "Argento",
+        "Zinco",
+        "Carbone"
+      ],
+      "a": 1,
+      "x": "Zinco: circa 12.000 tonnellate tra il 1881 e il 1899.",
+      "block": "no-allmannajuvet"
+    },
+    {
+      "q": "Che cosa ha di speciale Låtefossen?",
+      "o": [
+        "È una cascata doppia",
+        "Scorre solo di notte",
+        "È calda"
+      ],
+      "a": 0,
+      "x": "Due cascate gemelle scendono fianco a fianco, proprio accanto alla strada.",
+      "block": "no-latefossen"
+    },
+    {
+      "q": "Da dove arriva l'acqua di Vøringsfossen?",
+      "o": [
+        "Dal Jostedalsbreen",
+        "Dall'altopiano dell'Hardangervidda",
+        "Dal mare"
+      ],
+      "a": 1,
+      "x": "Precipita dall'altopiano dell'Hardangervidda per 182 metri.",
+      "block": "no-voringsfossen"
+    },
+    {
+      "q": "Che cosa si può fare a Steinsdalsfossen?",
+      "o": [
+        "Camminare dietro la cascata",
+        "Pescare salmoni",
+        "Sciare"
+      ],
+      "a": 0,
+      "x": "Il sentiero passa tra la roccia e l'acqua, senza bagnarsi.",
+      "block": "no-steinsdalsfossen"
+    },
+    {
+      "q": "Chi aprì un ufficio a Bryggen nel 1360?",
+      "o": [
+        "I Vichinghi",
+        "La Lega anseatica",
+        "I Veneziani"
+      ],
+      "a": 1,
+      "x": "I mercanti tedeschi della Lega anseatica: controllarono il commercio per quasi 400 anni.",
+      "block": "no-bryggen"
+    },
+    {
+      "q": "Quante delle 20 gallerie della ferrovia di Flåm furono scavate a mano?",
+      "o": [
+        "2",
+        "10",
+        "18"
+      ],
+      "a": 2,
+      "x": "18 su 20. La linea sale da 2 a oltre 860 metri.",
+      "block": "no-flamsbana"
+    },
+    {
+      "q": "Da quando il Nærøyfjord è patrimonio UNESCO?",
+      "o": [
+        "1985",
+        "2005",
+        "2020"
+      ],
+      "a": 1,
+      "x": "Dal 2005, insieme al Geirangerfjord.",
+      "block": "no-naeroyfjord"
+    },
+    {
+      "q": "Quanto sporge la passerella di Stegastein?",
+      "o": [
+        "3 metri",
+        "30 metri",
+        "300 metri"
+      ],
+      "a": 1,
+      "x": "30 metri fuori dalla montagna, 650 metri sopra il fiordo.",
+      "block": "no-stegastein"
+    },
+    {
+      "q": "Quanto è lunga la galleria di Lærdal?",
+      "o": [
+        "4,5 km",
+        "14,5 km",
+        "24,5 km"
+      ],
+      "a": 2,
+      "x": "24,5 km: è la galleria stradale più lunga del mondo.",
+      "block": "no-aurlandsfjellet"
+    },
+    {
+      "q": "Quando fu costruita la chiesa di Borgund?",
+      "o": [
+        "Intorno al 1180",
+        "Intorno al 1480",
+        "Intorno al 1780"
+      ],
+      "a": 0,
+      "x": "Intorno al 1180: è la chiesa di legno meglio conservata della Norvegia.",
+      "block": "no-borgund"
+    },
+    {
+      "q": "Di quale ghiacciaio fa parte Nigardsbreen?",
+      "o": [
+        "Vatnajökull",
+        "Jostedalsbreen",
+        "Aletsch"
+      ],
+      "a": 1,
+      "x": "Il Jostedalsbreen, il più grande dell'Europa continentale.",
+      "block": "no-nigardsbreen"
+    },
+    {
+      "q": "In quanto tempo la Loen Skylift arriva a 1.011 metri?",
+      "o": [
+        "5 minuti",
+        "25 minuti",
+        "50 minuti"
+      ],
+      "a": 0,
+      "x": "Cinque minuti, partendo dal livello del fiordo.",
+      "block": "no-loen-skylift"
+    },
+    {
+      "q": "Perché il lago Lovatnet è verde smeraldo?",
+      "o": [
+        "Per le alghe",
+        "Per la polvere di roccia dei ghiacciai",
+        "Per il colore del cielo"
+      ],
+      "a": 1,
+      "x": "I fiumi portano giù particelle finissime macinate dal ghiacciaio.",
+      "block": "no-lovatnet"
+    },
+    {
+      "q": "Quanti tornanti ha Trollstigen?",
+      "o": [
+        "5",
+        "11",
+        "27"
+      ],
+      "a": 1,
+      "x": "11, come la strada delle Aquile di Geiranger.",
+      "block": "no-trollstigen"
+    },
+    {
+      "q": "Chi inaugurò Trollstigen nel 1936?",
+      "o": [
+        "Il re Haakon VII",
+        "Roald Amundsen",
+        "Un troll"
+      ],
+      "a": 0,
+      "x": "Il re Haakon VII, il 31 luglio 1936, dopo otto anni di lavori.",
+      "block": "no-trollstigen"
+    },
+    {
+      "q": "Come si salvò Gudbrand, secondo la leggenda?",
+      "o": [
+        "Si nascose in una grotta",
+        "Saltò sopra la gola",
+        "Costruì una barca"
+      ],
+      "a": 1,
+      "x": "Scappava con la sua sposa e saltò la gola nel punto più stretto.",
+      "block": "no-gudbrandsjuvet"
+    },
+    {
+      "q": "Quanti gradini ci sono dal parco di Ålesund ad Aksla?",
+      "o": [
+        "118",
+        "418",
+        "918"
+      ],
+      "a": 1,
+      "x": "418. In cima c'è un caffè, per chi se lo è guadagnato.",
+      "block": "no-aksla"
+    },
+    {
+      "q": "Che cosa è vietato fare da Trollveggen?",
+      "o": [
+        "Fotografare",
+        "Arrampicare",
+        "Lanciarsi con il paracadute"
+      ],
+      "a": 2,
+      "x": "Il base jumping è vietato dagli anni Ottanta, dopo molti incidenti.",
+      "block": "no-trollveggen"
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "In Norvegia l'acqua del rubinetto si beve ovunque: basta una borraccia."
+    },
+    {
+      "block": null,
+      "text": "In Norvegia i contanti non servono quasi mai: si paga con la carta anche il caffè."
+    },
+    {
+      "block": null,
+      "text": "Molti traghetti fanno parte della strada: si arriva, ci si mette in fila e si sale."
+    },
+    {
+      "block": "no-preikestolen",
+      "text": "Il sentiero per Preikestolen è stato sistemato nel 2013 da sherpa arrivati dal Nepal. Nel 2024 ci sono salite circa 300.000 persone."
+    },
+    {
+      "block": "no-preikestolen",
+      "text": "Il vecchio nome locale di Preikestolen è Hyvlatonnå, il dente della pialla. Il nome di oggi nacque intorno al 1900, per attirare i camminatori."
+    },
+    {
+      "block": "no-allmannajuvet",
+      "text": "La miniera di Allmannajuvet lavorò solo 18 anni, dal 1881 al 1899."
+    },
+    {
+      "block": "no-latefossen",
+      "text": "Nell'Ottocento i turisti inglesi e tedeschi arrivavano a Låtefossen in carrozza dal fiordo: un viaggio lungo e faticoso."
+    },
+    {
+      "block": "no-voringsfossen",
+      "text": "D'inverno Vøringsfossen gela, in parte o del tutto."
+    },
+    {
+      "block": "no-bryggen",
+      "text": "Nel 1702 un incendio ridusse in cenere tutta Bergen. Bryggen fu ricostruita sulle fondamenta di prima, che erano lì dal XII secolo."
+    },
+    {
+      "block": "no-flamsbana",
+      "text": "La ferrovia di Flåm sale con una pendenza del 5,5 per cento per l'80 per cento del percorso."
+    },
+    {
+      "block": "no-naeroyfjord",
+      "text": "Gudvangen, dove finisce il Nærøyfjord, vuol dire «il luogo degli dei»."
+    },
+    {
+      "block": "no-stegastein",
+      "text": "Stegastein è stato disegnato dagli architetti Todd Saunders e Tommie Wilhelmsen e completato nel 2006."
+    },
+    {
+      "block": "no-borgund",
+      "text": "Accanto alla chiesa di Borgund c'è l'unico campanile di legno a pali, separato dalla chiesa, rimasto in Norvegia."
+    },
+    {
+      "block": "no-nigardsbreen",
+      "text": "Nigardsbreen vuol dire «ghiacciaio delle nove fattorie»: tra il 1700 e il 1748 avanzò di 4 km e le travolse."
+    },
+    {
+      "block": "no-boyabreen",
+      "text": "A Fjærland, 300 abitanti, c'è il paese dei libri: 150.000 volumi usati in vendita."
+    },
+    {
+      "block": "no-briksdalsbreen",
+      "text": "Tra il 1967 e il 1997 Briksdalsbreen crebbe di 465 metri e coprì tutto il suo lago. Dopo il 2000 si è ritirato in fretta."
+    },
+    {
+      "block": "no-lovatnet",
+      "text": "Le frane del 1905 e del 1936 sul lago Lovatnet sollevarono onde enormi e fecero 135 vittime."
+    },
+    {
+      "block": "no-videfossen",
+      "text": "La vecchia strada di Stryn fu costruita a mano alla fine dell'Ottocento ed è protetta dal 2009."
+    },
+    {
+      "block": "no-trollstigen",
+      "text": "In alta stagione passano su Trollstigen circa 2.500 veicoli al giorno."
+    },
+    {
+      "block": "no-rampestreken",
+      "text": "I gradini di pietra verso Rampestreken sono stati posati da sherpa del Nepal, come quelli di Preikestolen."
+    }
+  ],
+  "missions": [
+    {
+      "block": null,
+      "team": "La prima foto di gruppo in Norvegia, con dell'acqua alle spalle: mare, fiordo o pioggia."
+    },
+    {
+      "block": null,
+      "solo": "Assaggia il brunost, il formaggio marrone, e fotografalo prima del primo morso."
+    },
+    {
+      "block": "no-preikestolen",
+      "team": "Foto di gruppo sul Pulpito, seduti e lontani dal bordo."
+    },
+    {
+      "block": "no-preikestolen",
+      "solo": "Trova sul sentiero il gradino di pietra più grande e fotografalo con il tuo scarpone."
+    },
+    {
+      "block": "no-latefossen",
+      "team": "Foto di gruppo con tutte e due le cascate. Bagnarsi è permesso."
+    },
+    {
+      "block": "no-steinsdalsfossen",
+      "team": "Foto di gruppo da dietro la cascata, guardando fuori."
+    },
+    {
+      "block": "no-bryggen",
+      "solo": "Trova nei vicoli di Bryggen la casa più storta e fotografala."
+    },
+    {
+      "block": "no-flamsbana",
+      "solo": "Fotografa la cascata di Kjosfossen dal marciapiede del treno, in cinque minuti."
+    },
+    {
+      "block": "no-naeroyfjord",
+      "team": "Foto di gruppo sul ponte del battello, con i capelli al vento."
+    },
+    {
+      "block": "no-stegastein",
+      "team": "Foto di gruppo sulla passerella di Stegastein, davanti al vetro."
+    },
+    {
+      "block": "no-borgund",
+      "solo": "Conta le teste di drago sui tetti di Borgund e fotografane una."
+    },
+    {
+      "block": "no-nigardsbreen",
+      "solo": "Fotografa il blu più blu che trovi nel ghiaccio, da dietro le corde."
+    },
+    {
+      "block": "no-lovatnet",
+      "solo": "Fotografa il colore del lago e trova qualcosa in valigia della stessa tinta."
+    },
+    {
+      "block": "no-geirangerfjord",
+      "team": "Contate insieme le Sette Sorelle: una foto con sette dita alzate."
+    },
+    {
+      "block": "no-ornesvingen",
+      "solo": "Fotografa una nave nel fiordo dalla curva delle Aquile."
+    },
+    {
+      "block": "no-trollstigen",
+      "team": "Foto di gruppo con la faccia da troll, con i tornanti sotto."
+    },
+    {
+      "block": "no-gudbrandsjuvet",
+      "solo": "Fotografa il punto dove Gudbrand avrebbe saltato la gola."
+    },
+    {
+      "block": "no-aksla",
+      "solo": "Conta i gradini fino ad Aksla: sono davvero 418?"
+    },
+    {
+      "block": null,
+      "team": "L'ultima foto di gruppo, prima del volo, con la mappa del viaggio in mano."
+    }
+  ],
+  "bingo": [
+    "Casa con l'erba sul tetto",
+    "Pecora in mezzo alla strada",
+    "Cartello \"attenzione alci\"",
+    "Traghetto preso al volo",
+    "Cascata senza nome",
+    "Barca a remi rossa",
+    "Qualcuno dice \"takk\"",
+    "Troll di legno",
+    "Galleria lunga più di 5 km",
+    "Arcobaleno",
+    "Brunost mangiato",
+    "Waffle con la marmellata",
+    "Neve d'estate",
+    "Tuffo nel fiordo",
+    "Qualcuno dice \"wow\" tre volte di fila",
+    "Pioggia e sole insieme"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": 2,
+  "drafts": [
+    {
+      "id": "no-manafossen",
+      "destination": "norvegia-occidentale",
+      "base": "jorpeland",
+      "name": "Månafossen",
+      "category": "cascata",
+      "ll": [
+        58.85918,
+        6.37889
+      ],
+      "text": "Un salto di 92 metri. Sentiero corto ma ripido, con gradini e catene, scivoloso quando piove.",
+      "level": "researched"
+    },
+    {
+      "id": "no-hose-bru",
+      "destination": "norvegia-occidentale",
+      "base": "odda",
+      "name": "Ponte di Høse",
+      "category": "natura",
+      "ll": [
+        59.48132549,
+        6.25974473
+      ],
+      "text": "Un ponte pedonale nel paese di Sand, che porta nel bosco al di là del fiume. Nelle notti d'autunno e d'inverno è illuminato.",
+      "level": "researched"
+    },
+    {
+      "id": "no-utsikten",
+      "destination": "norvegia-occidentale",
+      "base": "sogndal",
+      "name": "Utsikten sul Gaularfjellet",
+      "category": "panorama",
+      "ll": [
+        61.35145674,
+        6.51817405
+      ],
+      "text": "Una terrazza in bilico sul bordo della montagna, 700 metri sopra il mare, con la strada che sale a tornanti lì sotto.",
+      "level": "researched"
+    },
+    {
+      "id": "no-kjenndalsbreen",
+      "destination": "norvegia-occidentale",
+      "base": "loen",
+      "name": "Ghiacciaio di Kjenndalsbreen",
+      "category": "ghiacciaio",
+      "ll": [
+        61.745,
+        7.028
+      ],
+      "text": "In fondo alla valle di Loen, a 17 km dal paese: un quarto d'ora a piedi dal parcheggio e si vede il ghiaccio.",
+      "level": "researched"
+    },
+    {
+      "id": "no-traghetto-geiranger-hellesylt",
+      "destination": "norvegia-occidentale",
+      "base": "geiranger",
+      "name": "Traghetto Geiranger-Hellesylt",
+      "category": "battello",
+      "ll": [
+        62.101,
+        7.205
+      ],
+      "text": "Attraversava tutto il Geirangerfjord con le auto a bordo. È sospeso dal 4 settembre 2026, fino a nuovo avviso.",
+      "level": "researched"
+    }
+  ]
+}

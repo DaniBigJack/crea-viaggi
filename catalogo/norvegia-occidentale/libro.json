@@ -1,0 +1,316 @@
+{
+  "format": 2,
+  "style": "no",
+  "cover": [
+    "Il libro delle storie",
+    "Leggende e curiosità della Norvegia dei fiordi, un capitolo per luogo."
+  ],
+  "animal": {
+    "k": "alce",
+    "testo": "Sul retro del libro, l'alce: i norvegesi lo chiamano skogens konge, il re della foresta."
+  },
+  "plates": {
+    "preikestolen": [
+      "preikestolen",
+      0
+    ],
+    "svandalsfossen": [
+      "ryfylke",
+      0
+    ],
+    "allmannajuvet": [
+      "canyon",
+      0
+    ],
+    "latefossen": [
+      "ryfylke",
+      1
+    ],
+    "voringsfossen": [
+      "hardanger",
+      1
+    ],
+    "steinsdalsfossen": [
+      "hardanger",
+      0
+    ],
+    "skjervsfossen": [
+      "cascatais",
+      1
+    ],
+    "bordalsgjelet": [
+      "canyon",
+      0
+    ],
+    "bryggen": [
+      "arrivo",
+      0,
+      "ship"
+    ],
+    "floyen": [
+      "telemark",
+      0,
+      "troll"
+    ],
+    "flamsbana": [
+      "telemark",
+      1,
+      "train"
+    ],
+    "naeroyfjord": [
+      "naeroy",
+      0,
+      "ship"
+    ],
+    "stegastein": [
+      "naeroy",
+      1,
+      "deck"
+    ],
+    "vedahaugane": [
+      "dovre",
+      1
+    ],
+    "borgund": [
+      "telemark",
+      0,
+      "church"
+    ],
+    "nigardsbreen": [
+      "ghiacciai",
+      0
+    ],
+    "boyabreen": [
+      "ghiacciai",
+      1
+    ],
+    "skylift": [
+      "ghiacciai",
+      0,
+      "cable"
+    ],
+    "lovatnet": [
+      "laghi",
+      0
+    ],
+    "briksdalsbreen": [
+      "ghiacciai",
+      1
+    ],
+    "videfossen": [
+      "cascatais",
+      1
+    ],
+    "flydalsjuvet": [
+      "geiranger",
+      0
+    ],
+    "geirangerfjord": [
+      "geiranger",
+      0
+    ],
+    "ornesvingen": [
+      "geiranger",
+      1,
+      "eagle"
+    ],
+    "gudbrandsjuvet": [
+      "canyon",
+      1
+    ],
+    "trollstigen": [
+      "trollstigen",
+      0,
+      "troll"
+    ],
+    "rampestreken": [
+      "preikestolen",
+      1
+    ],
+    "trollveggen": [
+      "trollstigen",
+      1,
+      "troll"
+    ],
+    "aksla": [
+      "arrivo",
+      1
+    ]
+  },
+  "chapters": {
+    "preikestolen": {
+      "t": "Il dente della pialla",
+      "s": "Un tempo la gente del posto non lo chiamava Pulpito, ma Hyvlatonnå, il dente della pialla. Il nome di oggi nacque intorno al 1900, quando l'associazione turistica di Stavanger voleva invitare i camminatori fin quassù. In cima la roccia è quasi piatta, circa 25 metri per 25, e sotto ci sono 604 metri di vuoto fino al Lysefjord.",
+      "f": "Nel 2013 un gruppo di sherpa del Nepal ha sistemato il sentiero, pietra dopo pietra.",
+      "checked": true
+    },
+    "svandalsfossen": {
+      "t": "Cinquecentoquaranta gradini",
+      "s": "Il paese di Sauda vive di industria da più di un secolo, ma a pochi chilometri la montagna fa ancora quello che vuole. Quando il fiume è pieno, Svandalsfossen scende con una forza che si sente nello stomaco. Per vederla da vicino si salgono 540 gradini, in mezzo a un bosco verde come una foresta di favola.",
+      "f": "La strada panoramica del Ryfylke passa proprio sotto la cascata.",
+      "checked": false
+    },
+    "allmannajuvet": {
+      "t": "I diciotto anni dello zinco",
+      "s": "Nel 1881 in questa gola stretta arrivarono i minatori. Cercavano lo zinco, e ne tirarono fuori circa 12.000 tonnellate. Poi, nel 1899, la miniera chiuse e il bosco si riprese il sentiero. Oggi le guide accompagnano dentro la montagna con il casco e una torcia, come allora.",
+      "f": "Gli edifici di oggi sono semplici e scuri: raccontano il lavoro duro di chi stava quassù.",
+      "checked": true
+    },
+    "latefossen": {
+      "t": "Le sorelle gemelle",
+      "s": "Låtefossen scende in due getti separati, che si riuniscono proprio davanti alla strada e la riempiono di spruzzi. Nell'Ottocento i viaggiatori inglesi e tedeschi venivano a vederla in carrozza: partivano dal fiordo, costeggiavano il lago di Sandvin e risalivano la valle stretta di Oddadalen.",
+      "f": "L'acqua passa sotto un vecchio ponte di pietra, che da allora è ancora al suo posto.",
+      "checked": true
+    },
+    "voringsfossen": {
+      "t": "Il fiume che precipita",
+      "s": "Il fiume Bjoreio attraversa l'altopiano dell'Hardangervidda, tranquillo, e all'improvviso la terra finisce: 182 metri più in basso comincia la valle di Måbødalen. D'inverno la cascata gela, in parte o del tutto, e il rumore sparisce.",
+      "f": "Il ponte a gradini unisce i due lati della gola, sopra la vecchia strada dei cavalli da soma.",
+      "checked": true
+    },
+    "steinsdalsfossen": {
+      "t": "Dietro il velo",
+      "s": "Quasi tutte le cascate si guardano da davanti. A Steinsdalsfossen invece il sentiero si infila tra la roccia e l'acqua, e il mondo si vede attraverso una tenda che non smette mai di cadere. A maggio e giugno, quando si scioglie la neve, è al massimo della forza.",
+      "f": "L'Hardanger è la terra dell'hardingfele, il violino con le corde nascoste che vibrano da sole.",
+      "checked": false
+    },
+    "skjervsfossen": {
+      "t": "La Doccia",
+      "s": "Skjervsfossen fa due salti, 150 metri in tutto, accanto alla strada tra Granvin e Voss. Il punto in basso, davanti all'acqua, si chiama «la Doccia». Dopo una giornata di pioggia il nome smette di essere uno scherzo.",
+      "f": "La stessa cascata cambia faccia con il punto da cui la si guarda, il tempo e la stagione.",
+      "checked": true
+    },
+    "bordalsgjelet": {
+      "t": "Le marmitte dei giganti",
+      "s": "Nella gola di Bordalsgjelet la roccia è piena di buche rotonde, lisce come pentole. Le hanno scavate il ghiaccio e il fiume in migliaia di anni: un sasso resta prigioniero in un mulinello, gira e gira, e un po' alla volta buca la montagna. In molti paesi le chiamano marmitte dei giganti.",
+      "f": "Siamo alle porte di Voss, il paese degli sport estremi.",
+      "checked": false
+    },
+    "bryggen": {
+      "t": "Il quartiere che brucia e rinasce",
+      "s": "Nel 1360 i mercanti tedeschi della Lega anseatica aprirono qui un loro ufficio, e per quasi quattrocento anni comandarono il commercio. Le case erano di legno, e il legno brucia: l'incendio peggiore, nel 1702, ridusse in cenere tutta la città. Ogni volta Bryggen fu ricostruita com'era, sulle stesse fondamenta.",
+      "f": "Le fondamenta risalgono al XII secolo: camminando nei vicoli si seguono ancora le strade del Medioevo.",
+      "checked": true
+    },
+    "floyen": {
+      "t": "La montagna di casa",
+      "s": "A Bergen la montagna comincia dove finisce la città: si esce da una via del centro, si sale su una carrozza rossa o blu, e pochi minuti dopo i tetti sembrano giocattoli. In cima, nel bosco, ci sono troll di legno grandi come una persona.",
+      "f": "Bergen è circondata da sette montagne, e chi ha le gambe buone le sale tutte in un giorno solo.",
+      "checked": false
+    },
+    "flamsbana": {
+      "t": "Diciotto gallerie a mano",
+      "s": "I lavori cominciarono negli anni Venti e la linea aprì nel 1940: venti chilometri per salire dal fiordo a Myrdal, a 867 metri. Delle venti gallerie, diciotto furono scavate a mano. A metà strada il treno si ferma per cinque minuti davanti alla cascata di Kjosfossen.",
+      "f": "Per l'80 per cento del percorso la pendenza è del 5,5 per cento.",
+      "checked": true
+    },
+    "naeroyfjord": {
+      "t": "Il luogo degli dei",
+      "s": "Gudvangen, il paese in fondo al Nærøyfjord, vuol dire «il luogo degli dei». In epoca vichinga ci vivevano più di 600 persone, oggi meno di cento. Poco lontano, sul fiordo, ci sono ancora le loro tombe. Dal 2005 il Nærøyfjord è patrimonio dell'UNESCO.",
+      "f": "Le montagne intorno arrivano a 1.800 metri: per questo anche a luglio il sole arriva tardi sull'acqua.",
+      "checked": false
+    },
+    "stegastein": {
+      "t": "Il trampolino sul vuoto",
+      "s": "Due architetti, Todd Saunders e Tommie Wilhelmsen, hanno avuto un'idea semplice: una strada di legno che parte dalla montagna, esce per 30 metri sopra i pini e poi si butta giù. Alla fine c'è solo un vetro. Il fiordo è 650 metri più in basso.",
+      "f": "È stato completato nel 2006.",
+      "checked": true
+    },
+    "vedahaugane": {
+      "t": "La strada della neve",
+      "s": "Tra Aurland e Lærdal ci sono due strade. Una passa sotto, nella galleria più lunga del mondo: 24,5 chilometri. L'altra passa sopra, dove la neve resta a terra per gran parte dell'anno. Chi ha tempo sceglie quella di sopra.",
+      "f": "A Vedahaugane una lunga panca segue la curva della montagna, e in fondo c'è un'opera d'arte da scoprire.",
+      "checked": true
+    },
+    "borgund": {
+      "t": "I draghi sul tetto",
+      "s": "La chiesa di Borgund è lì dal 1180 circa. Ha tetti uno sopra l'altro, come le scaglie di un animale, e in cima ci sono teste di drago. Non è chiaro se servissero a tenere lontani gli spiriti o a ricordare le navi: di certo hanno funzionato, perché è la chiesa di legno meglio conservata della Norvegia.",
+      "f": "I grandi pali che la reggono si chiamano «stav»: da qui il nome stavkirke.",
+      "checked": false
+    },
+    "nigardsbreen": {
+      "t": "Il ghiacciaio delle nove fattorie",
+      "s": "Trecento anni fa faceva molto freddo. Le mele non maturavano più, le api morivano, e il ghiacciaio scendeva. Tra il 1700 e il 1748 avanzò di quattro chilometri e travolse nove fattorie: «ni gårder», nove fattorie, è rimasto nel suo nome.",
+      "f": "La strada verso il lago attraversa le morene: sono i segni dei punti in cui il ghiaccio si è fermato.",
+      "checked": false
+    },
+    "boyabreen": {
+      "t": "Il paese del ghiaccio e dei libri",
+      "s": "Fjærland ha 300 abitanti, un museo dei ghiacciai e 150.000 libri usati, sparsi nelle vecchie stalle e nelle botteghe del paese. Sopra i tetti c'è il Jostedalsbreen, il ghiacciaio più grande dell'Europa continentale, e Bøyabreen è il suo braccio più facile da vedere.",
+      "f": "Il ristorante sotto il ghiacciaio è costruito dentro la morena, nel 1960.",
+      "checked": false
+    },
+    "skylift": {
+      "t": "Dal fiordo al cielo",
+      "s": "Il monte Hoven sta 1.011 metri sopra Loen, e per secoli ci è salito solo chi aveva buone gambe. Oggi una delle funivie più ripide del mondo impiega cinque minuti. In cima passa anche una via ferrata, con un ponte di 120 metri sospeso nel vuoto.",
+      "f": "Poco lontano c'è lo Skåla, 1.848 metri: la salita più lunga della Norvegia, che parte quasi dal mare.",
+      "checked": true
+    },
+    "lovatnet": {
+      "t": "Il lago che si alzò in piedi",
+      "s": "Il lago Lovatnet è calmo e verde. Ma nel 1905, e di nuovo nel 1936, un pezzo del monte Ramnefjell cadde in acqua. Il lago si alzò in un'onda enorme e cancellò i paesi di Nesdal e Bødal. Morirono 135 persone. Nella valle se ne parla ancora, a bassa voce.",
+      "f": "Il colore viene dalla roccia che i ghiacciai macinano in polvere finissima.",
+      "checked": true
+    },
+    "briksdalsbreen": {
+      "t": "Il ghiacciaio che andò controcorrente",
+      "s": "Negli anni Novanta, mentre in Europa i ghiacciai si ritiravano, Briksdalsbreen cresceva. In trent'anni avanzò di 465 metri e nel 1997 aveva coperto tutto il suo lago. Dopo il 2000 cambiò idea, e di corsa: nel 2007 il fronte era già all'asciutto, dietro al lago.",
+      "f": "Oggi il ghiaccio sta in alto sulla roccia, e il lago è tornato.",
+      "checked": true
+    },
+    "videfossen": {
+      "t": "La strada fatta a mano",
+      "s": "Alla fine dell'Ottocento la strada sopra Stryn fu costruita a mano, con muri di pietre tagliate e lunghe file di paracarri. Oggi chi ha fretta prende la strada nuova. Quassù restano i muri di pietra, la neve e il rumore di Videfossen, che attira viaggiatori da secoli.",
+      "f": "Dal 2009 è una strada protetta, come un monumento.",
+      "checked": true
+    },
+    "flydalsjuvet": {
+      "t": "La sedia del fiordo",
+      "s": "Da Flydalsjuvet arrivano molte delle cartoline della Norvegia: il paese piccolo, la nave ancora più piccola e il fiordo che gira dietro la montagna. Sul terrazzo più basso c'è il Fjordsetet, il sedile del fiordo.",
+      "f": "La casetta sul belvedere è fatta con tronchi vecchi di secoli.",
+      "checked": true
+    },
+    "geirangerfjord": {
+      "t": "Le Sette Sorelle e il Pretendente",
+      "s": "Sul Geirangerfjord sette cascate scendono una accanto all'altra: sono le Sette Sorelle. Proprio di fronte ce n'è una sola, il Pretendente. La leggenda dice che chiese la mano a tutte, una per una, e tutte dissero di no. Poco più in là, chissà perché, c'è il Velo della sposa.",
+      "f": "Le fattorie di Skageflå e Knivsflå stanno appese alle pareti, lontane da tutto.",
+      "checked": false
+    },
+    "ornesvingen": {
+      "t": "La strada delle Aquile",
+      "s": "Undici tornanti salgono da Geiranger verso Eidsdal: è la Ørnevegen, la strada delle Aquile. Resta aperta tutto l'anno, anche quando le altre strade sono sotto la neve. Nell'ultima curva hanno costruito una terrazza, e la cascata ci passa sotto.",
+      "f": "Da qui si vede Knivsflå, la fattoria a picco sul fiordo, accanto alle Sette Sorelle.",
+      "checked": true
+    },
+    "gudbrandsjuvet": {
+      "t": "Il salto di Gudbrand",
+      "s": "Un racconto del Cinquecento parla di Gudbrand, che scappò con la sua sposa. Gli inseguitori erano vicini, e davanti c'era la gola. Lui saltò nel punto più stretto e si salvò. Fu dichiarato fuorilegge e visse il resto della vita in una capanna di pietra, in una valle laterale che si chiama ancora Gudbrandsdalen.",
+      "f": "Il racconto non dice una cosa: se la sposa saltò anche lei.",
+      "checked": true
+    },
+    "trollstigen": {
+      "t": "La scala dei troll",
+      "s": "Ci vollero otto anni per costruire Trollstigen. Il 31 luglio 1936 la aprì il re Haakon VII. Undici tornanti, una pendenza del 10 per cento e una cascata, Stigfossen, che cade per 320 metri accanto alla strada. D'inverno la neve copre tutto, e i troll restano soli.",
+      "f": "Nelle leggende i troll diventano pietra se li tocca il sole: da queste parti i sassi con il naso non mancano.",
+      "checked": false
+    },
+    "rampestreken": {
+      "t": "La scala del Romsdal",
+      "s": "Gli sherpa del Nepal sono arrivati anche qui: hanno posato i gradini di pietra della Romsdalstrappa, che da Åndalsnes sale dritta verso il cielo. Dopo un'ora e mezza la salita finisce su una passerella di acciaio, e gli ultimi metri sono sospesi nel vuoto.",
+      "f": "Chi ha ancora fiato continua fino al monte Nesaksla, a 708 metri, e scende in funivia.",
+      "checked": true
+    },
+    "trollveggen": {
+      "t": "Il muro dei troll",
+      "s": "L'arrampicata scandinava è nata su queste montagne. Trollveggen attira gli alpinisti di tutto il mondo, e negli anni Ottanta attirò anche chi si lanciava dalla cima con il paracadute. Dopo molti incidenti e soccorsi difficili, i lanci furono vietati.",
+      "f": "Dall'altra parte della valle c'è il Romsdalshorn, 1.555 metri.",
+      "checked": true
+    },
+    "aksla": {
+      "t": "La città rinata dal fuoco",
+      "s": "Nel gennaio del 1904 un incendio distrusse quasi tutta Ålesund in una notte. La città fu ricostruita in pochi anni, in pietra e nello stile che andava di moda allora, l'Art Nouveau: per questo ha torrette, fiori e facce scolpite sui muri. Dall'Aksla si vede tutta, con il mare intorno.",
+      "f": "I gradini per salire sono 418: gli abitanti li usano come palestra.",
+      "checked": false
+    }
+  }
+}
