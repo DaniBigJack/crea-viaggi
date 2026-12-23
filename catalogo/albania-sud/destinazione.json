@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "id": "albania-sud",
+  "name": "Albania del Sud",
+  "country": "Albania",
+  "language": "albanese",
+  "thanks": "Faleminderit!",
+  "timezone": "Europe/Tirane",
+  "currency": { "code": "ALL", "symbol": "lek", "name": "lek", "per_eur": 89.5, "sources": ["https://open.er-api.com/v6/latest/EUR"], "checked_at": "2026-12-23" },
+  "text": "Canyon, città di pietra, fiumi liberi e la Riviera sullo Ionio, in un anello in auto da Tirana.",
+  "cover": "berat",
+  "categories": {
+    "canyon": "Canyon",
+    "cascata": "Cascata",
+    "fiume": "Fiume",
+    "terme": "Terme",
+    "sorgente": "Sorgente",
+    "spiaggia": "Spiaggia",
+    "panorama": "Panorama",
+    "castello": "Castello",
+    "citta": "Città",
+    "storia": "Storia"
+  },
+  "counters": [
+    ["canyon e cascate", ["canyon", "cascata"]],
+    ["bagni e sorgenti", ["terme", "sorgente", "spiaggia"]],
+    ["castelli", ["castello"]],
+    ["città", ["citta"]]
+  ],
+  "labels": [
+    ["Tirana", 41.328, 19.819, "c"],
+    ["Durazzo", 41.323, 19.441, "c"],
+    ["Valona", 40.467, 19.49, "c"],
+    ["Saranda", 39.875, 20.005, "c"],
+    ["Corfù", 39.624, 19.922, "c"]
+  ],
+  "airports": [{ "code": "TIA", "name": "Tirana", "ll": [41.415, 19.721] }],
+  "bases": [
+    { "id": "berat", "name": "Berat", "ll": [40.705, 19.952] },
+    { "id": "permet", "name": "Përmet", "ll": [40.234, 20.352] },
+    { "id": "argirocastro", "name": "Argirocastro", "ll": [40.076, 20.139] },
+    { "id": "himare", "name": "Himarë", "ll": [40.102, 19.745] },
+    { "id": "tirana", "name": "Tirana", "ll": [41.328, 19.819] }
+  ],
+  "climate": {
+    "base": "berat",
+    "tmax_c": [13, 15, 17, 21, 24, 30, 33, 33, 28, 24, 19, 14],
+    "tmin_c": [4, 5, 7, 10, 14, 19, 22, 22, 18, 14, 10, 6],
+    "years": "2016–2025",
+    "sources": ["https://open-meteo.com/en/docs/historical-weather-api"],
+    "checked_at": "2026-12-23"
+  },
+  "good_to_know": [
+    {
+      "months": [6, 7, 8, 9],
+      "text": "Fa molto caldo, soprattutto nell'interno: attività a piedi solo la mattina presto o nel tardo pomeriggio, e pausa nelle ore centrali."
+    },
+    { "months": [11, 12, 1, 2, 3], "text": "Molti castelli hanno orari ridotti e chiudono il lunedì. Il passo di Llogara può essere chiuso per neve." },
+    {
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "text": "L'Albania è fuori dall'Unione europea: il roaming può costare. Conviene controllare la propria tariffa o prendere una eSIM."
+    }
+  ],
+  "packing": [
+    ["acqua", "Scarpe da acqua o vecchie scarpe da ginnastica", "Per l'Osum, la Langarica e gli scogli"],
+    ["costume", "Costume e telo leggero", "Quasi ogni giorno c'è un bagno"],
+    ["scarpe", "Scarpe comode con buona suola", "Per Gjipe e per le strade lastricate, che scivolano"],
+    ["sole", "Cappello, occhiali e crema solare", "A luglio nell'interno si superano spesso i 35 °C"],
+    ["borraccia", "Borraccia da almeno un litro", "Due litri d'acqua a testa nei giorni a piedi"],
+    ["contanti", "Contanti in lek", "Castelli, parcheggi e sorgenti spesso non prendono la carta"],
+    ["documento", "Carta d'identità valida per l'espatrio o passaporto", "L'Albania è fuori dall'Unione europea"],
+    ["patente", "Patente e carta di credito", "Per chi guida l'auto a noleggio"],
+    ["felpa", "Felpa leggera", "Al passo di Llogara e nei tunnel fa fresco"]
+  ],
+  "phrases": [
+    ["Përshëndetje", "Salve"],
+    ["Mirëdita", "Buongiorno"],
+    ["Faleminderit", "Grazie"],
+    ["Ju lutem", "Per favore / Prego"],
+    ["Më falni", "Mi scusi"],
+    ["Flisni italisht?", "Parla italiano?"],
+    ["Sa kushton?", "Quanto costa?"],
+    ["Gëzuar!", "Salute!"]
+  ],
+  "driving": {
+    "rules": [
+      "Limiti indicativi: 40 km/h in paese, 80 o 90 fuori, 110 in autostrada. Vale sempre il cartello.",
+      "Chi guida non beve: il limite è 0,01%, in pratica zero.",
+      "Anabbaglianti accesi anche di giorno.",
+      "Conviene chiedere al noleggiatore se serve il permesso internazionale di guida.",
+      "Meglio non guidare di notte fuori città: strade poco illuminate, animali e buche.",
+      "Per il canyon dell'Osum si passa da Berat: le strade alternative hanno tratti sterrati."
+    ],
+    "sources": ["https://travel.gc.ca/destinations/albania", "https://www.albania-spirit.com/guides/driving-in-albania/"],
+    "checked_at": "2026-12-23"
+  },
+  "emergency": {
+    "numbers": [["112", "Numero unico di emergenza"], ["129", "Polizia"], ["127", "Ambulanza"], ["128", "Vigili del fuoco"]],
+    "sources": ["https://travel.gc.ca/destinations/albania"],
+    "checked_at": "2026-12-23"
+  },
+  "embassy": {
+    "name": "Ambasciata d'Italia a Tirana",
+    "address": "Rruga Papa Gjon Pali II, n. 2, 1010 Tirana",
+    "phone": "+355 4 2275900",
+    "sources": ["https://ambtirana.esteri.it/it/chi-siamo/contatti/"],
+    "checked_at": "2026-12-23"
+  }
+}

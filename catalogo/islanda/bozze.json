@@ -1,0 +1,523 @@
+{
+  "format": 1,
+  "drafts": [
+    {
+      "id": "is-glymur",
+      "destination": "islanda",
+      "base": "reykjavik",
+      "name": "Glymur",
+      "category": "cascata",
+      "ll": [64.383, -21.25],
+      "text": "Trekking di circa tre ore tra canyon e muschio fino alla cascata.",
+      "chapter": "glymur",
+      "level": "researched"
+    },
+    {
+      "id": "is-gerduberg",
+      "destination": "islanda",
+      "base": "eldborg",
+      "name": "Colonne di Gerðuberg",
+      "category": "natura",
+      "ll": [64.861, -22.358],
+      "text": "Un muro di colonne di basalto lungo circa un chilometro, in mezzo ai campi.",
+      "level": "researched"
+    },
+    {
+      "id": "is-ytri-tunga",
+      "destination": "islanda",
+      "base": "eldborg",
+      "name": "Spiaggia di Ytri Tunga",
+      "category": "fauna",
+      "ll": [64.807, -23.081],
+      "text": "Le foche si godono il sole sugli scogli, quando c'è. Si guardano da lontano, senza avvicinarsi.",
+      "level": "researched"
+    },
+    {
+      "id": "is-raudfeldsgja",
+      "destination": "islanda",
+      "base": "budardalur",
+      "name": "Rauðfeldsgjá",
+      "category": "canyon",
+      "ll": [64.811, -23.632],
+      "text": "Una fenditura stretta nella montagna, in cui si entra camminando nel torrente.",
+      "chapter": "raudfeldsgja",
+      "level": "researched"
+    },
+    {
+      "id": "is-arnarstapi",
+      "destination": "islanda",
+      "base": "budardalur",
+      "name": "Sentiero Arnarstapi – Hellnar",
+      "category": "trekking",
+      "ll": [64.766, -23.627],
+      "text": "Sentiero costiero tra archi di roccia, colonne di basalto e uccelli marini, fino a Hellnar, passando per il Gatklettur. Si torna per la stessa strada.",
+      "level": "researched"
+    },
+    {
+      "id": "is-londrangar",
+      "destination": "islanda",
+      "base": "budardalur",
+      "name": "Faraglioni di Lóndrangar",
+      "category": "scogliera",
+      "ll": [64.734, -23.775],
+      "text": "Due torri di roccia vulcanica in riva al mare, accanto al faro di Malarrif.",
+      "level": "researched"
+    },
+    {
+      "id": "is-djupalonssandur",
+      "destination": "islanda",
+      "base": "budardalur",
+      "name": "Djúpalónssandur",
+      "category": "spiaggia",
+      "ll": [64.752, -23.902],
+      "text": "Spiaggia di ciottoli neri con i resti di un peschereccio e le quattro pietre che i pescatori dovevano sollevare.",
+      "chapter": "djupalonssandur",
+      "level": "researched"
+    },
+    {
+      "id": "is-ondverdarnes",
+      "destination": "islanda",
+      "base": "budardalur",
+      "name": "Faro di Öndverðarnes",
+      "category": "faro",
+      "ll": [64.886, -24.044],
+      "text": "Il faro arancione sulla punta della penisola, con le scogliere di Skálasnagi.",
+      "level": "researched"
+    },
+    {
+      "id": "is-berserkjahraun",
+      "destination": "islanda",
+      "base": "budardalur",
+      "name": "Campi di lava di Berserkjahraun",
+      "category": "vulcano",
+      "ll": [64.98, -23.02],
+      "text": "Un campo di lava coperto di muschio, tra Kirkjufell e Stykkishólmur.",
+      "chapter": "berserkjahraun",
+      "level": "researched"
+    },
+    {
+      "id": "is-hellulaug",
+      "destination": "islanda",
+      "base": "bardastrond",
+      "name": "Pozza calda di Hellulaug",
+      "category": "bagno",
+      "ll": [65.578, -23.16],
+      "text": "Una piccola pozza termale tra le rocce, affacciata sul fiordo, vicino a Flókalundur.",
+      "level": "researched"
+    },
+    {
+      "id": "is-gardar",
+      "destination": "islanda",
+      "base": "bardastrond",
+      "name": "Relitto del Garðar BA 64",
+      "category": "storia",
+      "ll": [65.565, -23.85],
+      "text": "Un vecchio peschereccio di ferro arenato sulla spiaggia, che arrugginisce lentamente. Breve sosta lungo la strada.",
+      "chapter": "gardar",
+      "level": "researched"
+    },
+    {
+      "id": "is-thingmannaa",
+      "destination": "islanda",
+      "base": "bardastrond",
+      "name": "Trekking lungo il Þingmannaá",
+      "category": "trekking",
+      "ll": [65.585, -23.025],
+      "text": "Tra cascate e boschi di betulle, lontano da qualsiasi parcheggio affollato.",
+      "level": "researched"
+    },
+    {
+      "id": "is-kolugljufur",
+      "destination": "islanda",
+      "base": "varmahlid",
+      "name": "Canyon di Kolugljúfur",
+      "category": "canyon",
+      "ll": [65.333, -20.556],
+      "text": "Una gola stretta con cascate, dove secondo la leggenda viveva la troll Kola.",
+      "chapter": "kolugljufur",
+      "level": "researched"
+    },
+    {
+      "id": "is-husavikurfjall",
+      "destination": "islanda",
+      "base": "husavik",
+      "name": "Húsavíkurfjall e faro",
+      "category": "trekking",
+      "ll": [66.05, -17.3],
+      "text": "Salita sulla collina sopra il paese e passeggiata fino al faro.",
+      "level": "researched"
+    },
+    {
+      "id": "is-leirhnjukur",
+      "destination": "islanda",
+      "base": "myvatn",
+      "name": "Leirhnjúkur",
+      "category": "vulcano",
+      "ll": [65.716, -16.78],
+      "text": "Un campo di lava ancora fumante nell'area vulcanica di Krafla, su passerelle e sentieri segnati.",
+      "level": "researched"
+    },
+    {
+      "id": "is-earth-lagoon",
+      "destination": "islanda",
+      "base": "myvatn",
+      "name": "Earth Lagoon del Mývatn",
+      "category": "bagno",
+      "ll": [65.631, -16.848],
+      "text": "Bagno caldo con vista sul lago.",
+      "level": "researched"
+    },
+    {
+      "id": "is-rjukandi",
+      "destination": "islanda",
+      "base": "egilsstadir",
+      "name": "Cascata di Rjúkandi",
+      "category": "cascata",
+      "ll": [65.389, -15.317],
+      "text": "Una breve sosta lungo la strada verso est.",
+      "level": "researched"
+    },
+    {
+      "id": "is-studlagil",
+      "destination": "islanda",
+      "base": "egilsstadir",
+      "name": "Canyon di Stuðlagil",
+      "category": "canyon",
+      "ll": [65.164, -15.302],
+      "text": "Dal parcheggio di Stuðlafoss, lato est, si scende fino al fiume turchese tra colonne di basalto perfette, passando per la cascata di Stuðlafoss.",
+      "chapter": "studlagil",
+      "level": "researched"
+    },
+    {
+      "id": "is-hafnarnes",
+      "destination": "islanda",
+      "base": "sudursveit",
+      "name": "Faro di Hafnarnes",
+      "category": "faro",
+      "ll": [64.87, -13.723],
+      "text": "Un piccolo faro sulla punta tra due fiordi.",
+      "level": "researched"
+    },
+    {
+      "id": "is-hoffell",
+      "destination": "islanda",
+      "base": "sudursveit",
+      "name": "Vasche calde di Hoffell",
+      "category": "bagno",
+      "ll": [64.393, -15.343],
+      "text": "Vasche calde all'aperto vicino al ghiacciaio.",
+      "level": "researched"
+    },
+    {
+      "id": "is-falljokull",
+      "destination": "islanda",
+      "base": "sudursveit",
+      "name": "Trekking sul Vatnajökull",
+      "category": "ghiacciaio",
+      "ll": [64.016, -16.966],
+      "text": "Trekking guidato sul ghiacciaio Falljökull, con ramponi e piccozza.",
+      "level": "researched",
+      "cost_note": "Circa 85–155 € secondo il programma 2027, da ricontrollare."
+    },
+    {
+      "id": "is-fjadrargljufur",
+      "destination": "islanda",
+      "base": "vik",
+      "name": "Canyon di Fjaðrárgljúfur",
+      "category": "canyon",
+      "ll": [63.771, -18.172],
+      "text": "Una gola stretta e verde, vista dal sentiero che corre sul bordo.",
+      "chapter": "fjadrargljufur",
+      "level": "researched"
+    },
+    {
+      "id": "is-reynisfjara",
+      "destination": "islanda",
+      "base": "vik",
+      "name": "Reynisfjara",
+      "category": "spiaggia",
+      "ll": [63.404, -19.044],
+      "text": "La spiaggia nera con le colonne di basalto e i faraglioni. Attenzione alle onde anomale: mai dare le spalle al mare.",
+      "chapter": "reynisfjara",
+      "level": "researched"
+    },
+    {
+      "id": "is-kvernufoss",
+      "destination": "islanda",
+      "base": "vik",
+      "name": "Kvernufoss",
+      "category": "cascata",
+      "ll": [63.528, -19.485],
+      "text": "La cascata nascosta in una gola, a pochi minuti da Skógafoss: ci si passa dietro.",
+      "level": "researched"
+    },
+    {
+      "id": "is-seljalandsfoss",
+      "destination": "islanda",
+      "base": "hella",
+      "name": "Seljalandsfoss e Gljúfrabúi",
+      "category": "cascata",
+      "ll": [63.616, -19.989],
+      "text": "Il giro dietro la cascata e poi Gljúfrabúi, nascosta in una grotta.",
+      "level": "researched"
+    },
+    {
+      "id": "is-strokkur",
+      "destination": "islanda",
+      "base": "reykjavik",
+      "name": "Geyser Strokkur",
+      "category": "geotermia",
+      "ll": [64.313, -20.3],
+      "text": "Il geyser che erutta ogni pochi minuti, accanto al Grande Geysir.",
+      "chapter": "strokkur",
+      "level": "researched"
+    },
+    {
+      "id": "is-grabrok",
+      "destination": "islanda",
+      "base": "stykkisholmur",
+      "name": "Cratere di Grábrók e cascata di Glanni",
+      "category": "vulcano",
+      "ll": [64.77, -21.545],
+      "text": "Una scalinata di legno porta in pochi minuti sul bordo del cratere, con vista sui campi di lava. A due passi, la piccola cascata di Glanni.",
+      "level": "researched"
+    },
+    {
+      "id": "is-deildartunguhver",
+      "destination": "islanda",
+      "base": "stykkisholmur",
+      "name": "Deildartunguhver",
+      "category": "geotermia",
+      "ll": [64.663, -21.411],
+      "text": "La sorgente calda con la portata più alta d'Europa: acqua a quasi 100 gradi che sbuffa dalle rocce.",
+      "level": "researched"
+    },
+    {
+      "id": "is-helgafell",
+      "destination": "islanda",
+      "base": "stykkisholmur",
+      "name": "Helgafell",
+      "category": "natura",
+      "ll": [65.04, -22.724],
+      "text": "La piccola collina sacra vicino a Stykkishólmur, con vista sul Breiðafjörður: secondo la tradizione, chi la sale in silenzio senza voltarsi può esprimere tre desideri.",
+      "chapter": "helgafell",
+      "level": "researched"
+    },
+    {
+      "id": "is-sugandisey",
+      "destination": "islanda",
+      "base": "stykkisholmur",
+      "name": "Isoletta di Súgandisey",
+      "category": "natura",
+      "ll": [65.079, -22.729],
+      "text": "Una scalinata sopra il porto porta al faro: vista sulla baia di Breiðafjörður e sulle sue isolette.",
+      "level": "researched"
+    },
+    {
+      "id": "is-baldur",
+      "destination": "islanda",
+      "base": "stykkisholmur",
+      "name": "Traghetto Baldur",
+      "category": "traghetto",
+      "ll": [65.372, -22.917],
+      "text": "Da Stykkishólmur a Brjánslækur attraverso la baia, con sosta all'isola di Flatey, con l'auto a bordo.",
+      "level": "researched"
+    },
+    {
+      "id": "is-drangsnes",
+      "destination": "islanda",
+      "base": "bordeyri",
+      "name": "Vasche calde di Drangsnes",
+      "category": "bagno",
+      "ll": [65.689, -21.448],
+      "text": "Tre vasche in riva al mare, a offerta libera, con gli spogliatoi dall'altra parte della strada.",
+      "level": "researched"
+    },
+    {
+      "id": "is-borgarvirki",
+      "destination": "islanda",
+      "base": "saudarkrokur",
+      "name": "Borgarvirki",
+      "category": "storia",
+      "ll": [65.488, -20.6],
+      "text": "Una fortezza naturale di basalto in cima a una collina, rinforzata con muri di pietra. Pochi minuti di salita per una vista su tutta la valle.",
+      "level": "researched"
+    },
+    {
+      "id": "is-kalfshamarsvik",
+      "destination": "islanda",
+      "base": "saudarkrokur",
+      "name": "Kálfshamarsvík",
+      "category": "natura",
+      "ll": [66.015, -20.428],
+      "text": "Sulla penisola di Skagi le colonne di basalto scendono fino al mare come canne d'organo, con un piccolo faro.",
+      "level": "researched"
+    },
+    {
+      "id": "is-ketubjorg",
+      "destination": "islanda",
+      "base": "saudarkrokur",
+      "name": "Scogliere di Ketubjörg",
+      "category": "scogliera",
+      "ll": [65.935, -19.9],
+      "text": "Scogliere a picco sulla costa dello Skagi.",
+      "level": "researched"
+    },
+    {
+      "id": "is-grettislaug",
+      "destination": "islanda",
+      "base": "saudarkrokur",
+      "name": "Grettislaug",
+      "category": "bagno",
+      "ll": [65.887, -19.733],
+      "text": "La pozza calda legata alla saga di Grettir il Forte, in riva al mare con vista sull'isola di Drangey.",
+      "chapter": "grettislaug",
+      "level": "researched"
+    },
+    {
+      "id": "is-glaumbaer",
+      "destination": "islanda",
+      "base": "saudarkrokur",
+      "name": "Fattoria di Glaumbær",
+      "category": "storia",
+      "ll": [65.611, -19.505],
+      "text": "Case con il tetto d'erba collegate da corridoi: com'era la vita in Islanda fino a poco più di un secolo fa.",
+      "chapter": "glaumbaer",
+      "level": "researched"
+    },
+    {
+      "id": "is-hrafnabjargafoss",
+      "destination": "islanda",
+      "base": "myvatn",
+      "name": "Hrafnabjargafoss",
+      "category": "cascata",
+      "ll": [65.352, -17.338],
+      "text": "Pochi minuti più a monte di Aldeyjarfoss, una cascata larga e bassa che pochi visitano.",
+      "level": "researched"
+    },
+    {
+      "id": "is-skutustadir",
+      "destination": "islanda",
+      "base": "myvatn",
+      "name": "Pseudocrateri di Skútustaðir",
+      "category": "vulcano",
+      "ll": [65.57, -17.036],
+      "text": "Piccoli crateri nati dall'esplosione di vapore quando la lava passò sopra una zona paludosa. Un anello a piedi di mezz'ora.",
+      "level": "researched"
+    },
+    {
+      "id": "is-drekagil",
+      "destination": "islanda",
+      "base": "myvatn",
+      "name": "Drekagil",
+      "category": "canyon",
+      "ll": [65.042, -16.59],
+      "text": "La \"gola del drago\", accanto alla stazione dei ranger: qui si chiedono le informazioni aggiornate sulle piste.",
+      "level": "researched"
+    },
+    {
+      "id": "is-holuhraun",
+      "destination": "islanda",
+      "base": "myvatn",
+      "name": "Campo di lava di Holuhraun",
+      "category": "vulcano",
+      "ll": [64.87, -16.83],
+      "text": "La lava nata dall'eruzione del 2014–2015, ancora nera e tagliente. Solo se tempo e condizioni della pista lo permettono.",
+      "chapter": "holuhraun",
+      "level": "researched"
+    },
+    {
+      "id": "is-grjotagja",
+      "destination": "islanda",
+      "base": "myvatn",
+      "name": "Grjótagjá",
+      "category": "grotta",
+      "ll": [65.626, -16.883],
+      "text": "Una fenditura nella lava con dentro una pozza d'acqua calda. Il bagno non è permesso: l'acqua è troppo calda.",
+      "chapter": "grjotagja",
+      "level": "researched"
+    },
+    {
+      "id": "is-hljodaklettar",
+      "destination": "islanda",
+      "base": "myvatn",
+      "name": "Hljóðaklettar",
+      "category": "canyon",
+      "ll": [65.952, -16.528],
+      "text": "Le \"rocce dell'eco\": basalto a spirali e colonne storte lungo il fiume.",
+      "level": "researched"
+    },
+    {
+      "id": "is-raudholar",
+      "destination": "islanda",
+      "base": "myvatn",
+      "name": "Crateri di Rauðhólar",
+      "category": "vulcano",
+      "ll": [65.968, -16.52],
+      "text": "I crateri rossi in fondo al sentiero di Vesturdalur.",
+      "level": "researched"
+    },
+    {
+      "id": "is-asbyrgi",
+      "destination": "islanda",
+      "base": "myvatn",
+      "name": "Ásbyrgi",
+      "category": "canyon",
+      "ll": [66.008, -16.506],
+      "text": "Il canyon a ferro di cavallo, visto dal sentiero che corre sopra le pareti.",
+      "chapter": "asbyrgi",
+      "level": "researched"
+    },
+    {
+      "id": "is-hveravellir",
+      "destination": "islanda",
+      "base": "kerlingarfjoll",
+      "name": "Hveravellir",
+      "category": "geotermia",
+      "ll": [64.867, -19.556],
+      "text": "Un'oasi geotermica in mezzo al nulla: pozze azzurre, sorgenti che fischiano e una pozza naturale per il bagno.",
+      "chapter": "hveravellir",
+      "level": "researched"
+    },
+    {
+      "id": "is-highland-baths",
+      "destination": "islanda",
+      "base": "kerlingarfjoll",
+      "name": "Highland Baths",
+      "category": "bagno",
+      "ll": [64.682, -19.29],
+      "text": "Vasche calde a Kerlingarfjöll, a fine giornata.",
+      "level": "researched"
+    },
+    {
+      "id": "is-hjalparfoss",
+      "destination": "islanda",
+      "base": "hella",
+      "name": "Hjálparfoss",
+      "category": "cascata",
+      "ll": [64.112, -19.851],
+      "text": "Una doppia cascata tra colonne di basalto e campi di lava.",
+      "level": "researched"
+    },
+    {
+      "id": "is-gjain",
+      "destination": "islanda",
+      "base": "hella",
+      "name": "Gola di Gjáin",
+      "category": "natura",
+      "ll": [64.153, -19.728],
+      "text": "Una piccola gola verde con laghetti, cascatelle e lava, nella valle di Þjórsárdalur.",
+      "level": "researched"
+    },
+    {
+      "id": "is-ljotipollur",
+      "destination": "islanda",
+      "base": "hella",
+      "name": "Cratere di Ljótipollur",
+      "category": "vulcano",
+      "ll": [64.025, -19.105],
+      "text": "Un lago rosso e blu dentro un cratere, vicino a Landmannalaugar.",
+      "level": "researched"
+    }
+  ]
+}

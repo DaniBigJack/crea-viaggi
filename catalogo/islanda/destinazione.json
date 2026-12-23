@@ -1,0 +1,137 @@
+{
+  "format": 1,
+  "id": "islanda",
+  "name": "Islanda",
+  "country": "Islanda",
+  "language": "islandese",
+  "thanks": "Takk fyrir!",
+  "timezone": "Atlantic/Reykjavik",
+  "currency": {
+    "code": "ISK",
+    "symbol": "kr",
+    "name": "corone islandesi",
+    "per_eur": 136,
+    "sources": ["https://open.er-api.com/v6/latest/EUR"],
+    "checked_at": "2026-12-23"
+  },
+  "text": "Cascate, vulcani, ghiacciai e sorgenti calde: il giro completo della Ring Road in auto, oppure i Fiordi Occidentali e gli Highlands in 4x4.",
+  "cover": "jokulsarlon",
+  "categories": {
+    "cascata": "Cascata",
+    "ghiacciaio": "Ghiacciaio",
+    "vulcano": "Vulcano",
+    "geotermia": "Geotermia",
+    "grotta": "Grotta",
+    "scogliera": "Scogliera",
+    "canyon": "Canyon",
+    "spiaggia": "Spiaggia",
+    "faro": "Faro",
+    "bagno": "Bagno caldo",
+    "fauna": "Fauna",
+    "natura": "Natura",
+    "trekking": "Trekking",
+    "traghetto": "Traghetto",
+    "storia": "Storia",
+    "citta": "Città"
+  },
+  "counters": [["cascate", ["cascata"]], ["crateri e vulcani", ["vulcano"]], ["bagni caldi", ["bagno"]], ["ghiacciai", ["ghiacciaio"]], ["canyon", ["canyon"]]],
+  "labels": [
+    ["Reykjavík", 64.146, -21.942, "c"],
+    ["Akureyri", 65.683, -18.1, "c"],
+    ["Ísafjörður", 66.075, -23.124, "c"],
+    ["Egilsstaðir", 65.266, -14.395, "c"],
+    ["Höfn", 64.254, -15.209, "c"]
+  ],
+  "airports": [{ "code": "KEF", "name": "Keflavík", "ll": [63.985, -22.627] }],
+  "bases": [
+    { "id": "reykjavik", "name": "Reykjavík", "ll": [64.146, -21.942] },
+    { "id": "eldborg", "name": "Eldborg", "ll": [64.796, -22.321] },
+    { "id": "stykkisholmur", "name": "Stykkishólmur", "ll": [65.074, -22.73] },
+    { "id": "budardalur", "name": "Búðardalur", "ll": [65.11, -21.767] },
+    { "id": "bardastrond", "name": "Barðaströnd", "ll": [65.53, -23.195] },
+    { "id": "bordeyri", "name": "Borðeyri", "ll": [65.207, -21.099] },
+    { "id": "saudarkrokur", "name": "Sauðárkrókur", "ll": [65.744, -19.639] },
+    { "id": "varmahlid", "name": "Varmahlíð", "ll": [65.553, -19.447] },
+    { "id": "husavik", "name": "Húsavík", "ll": [66.043, -17.341] },
+    { "id": "myvatn", "name": "Mývatn", "ll": [65.642, -16.91] },
+    { "id": "egilsstadir", "name": "Egilsstaðir", "ll": [65.262, -14.404] },
+    { "id": "sudursveit", "name": "Suðursveit", "ll": [64.13, -16.018] },
+    { "id": "vik", "name": "Vík", "ll": [63.419, -19.005] },
+    { "id": "hella", "name": "Hella", "ll": [63.836, -20.399] },
+    { "id": "hunavellir", "name": "Húnavellir", "ll": [65.541, -20.206] },
+    { "id": "kerlingarfjoll", "name": "Kerlingarfjöll", "ll": [64.682, -19.29] }
+  ],
+  "climate": {
+    "base": "myvatn",
+    "tmax_c": [-2, -1, -1, 3, 8, 12, 14, 13, 9, 4, 0, -1],
+    "tmin_c": [-8, -7, -6, -3, 1, 5, 7, 6, 3, -1, -5, -7],
+    "years": "2016–2025",
+    "sources": ["https://open-meteo.com/en/docs/historical-weather-api"],
+    "checked_at": "2026-12-23"
+  },
+  "good_to_know": [
+    {
+      "months": [6, 7, 8, 9],
+      "text": "Le piste F degli Highlands aprono di solito tra giugno e luglio e chiudono da metà settembre: la data cambia ogni anno."
+    },
+    {
+      "months": [10, 11, 12, 1, 2, 3, 4],
+      "text": "Strade ghiacciate, poche ore di luce e molte strade dell'interno e dei fiordi chiuse: i percorsi pronti non sono adatti."
+    },
+    {
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "text": "Il tempo cambia in fretta: ogni mattina si controllano umferdin.is per le strade, vedur.is per il meteo e safetravel.is per la sicurezza."
+    }
+  ],
+  "packing": [
+    ["giacca", "Giacca impermeabile e antivento", "Pioggia e vento possibili ogni giorno"],
+    ["pile", "Pile o piumino leggero", "Anche d'estate si sta spesso sotto i 15 °C"],
+    ["scarponi", "Scarponi da trekking", "Lava, ghiaia e sentieri bagnati"],
+    ["costume", "Costume e asciugamano veloce", "Per le pozze e le vasche calde"],
+    ["frontale", "Frontale o torcia", "Per le grotte e le notti buie da fine agosto"],
+    ["guanti", "Guanti e berretto", "Per il vento, le barche e i ghiacciai"],
+    ["mascherina", "Mascherina per dormire", "D'estate c'è luce quasi tutta la notte"],
+    ["patente", "Patente e carta di credito", "Per chi guida e per i distributori automatici"],
+    ["power", "Powerbank e cavo per l'auto", "Mappe offline: negli Highlands spesso non c'è campo"]
+  ],
+  "phrases": [
+    ["Halló / Hæ", "Ciao"],
+    ["Góðan daginn", "Buongiorno"],
+    ["Takk / Takk fyrir", "Grazie / Grazie mille"],
+    ["Já / Nei", "Sì / No"],
+    ["Afsakið", "Mi scusi"],
+    ["Talarðu ensku?", "Parli inglese?"],
+    ["Hvað kostar þetta?", "Quanto costa?"],
+    ["Skál!", "Salute!"]
+  ],
+  "driving": {
+    "rules": [
+      "Limiti: 50 km/h in paese, 80 sullo sterrato, 90 sull'asfalto.",
+      "Fari accesi sempre, giorno e notte.",
+      "Vietato guidare fuori dalle strade e dalle piste segnate.",
+      "Tasso alcolico massimo 0,2 g/l: chi guida non beve.",
+      "Sulle piste F si va solo con un 4x4 adatto e solo quando sono aperte. Ai guadi si controlla prima la profondità.",
+      "Informazioni sulle strade: umferdin.is o il numero 1777.",
+      "Ponti a una corsia: passa per primo chi arriva prima. Pecore e cavalli possono essere in mezzo alla strada."
+    ],
+    "sources": [
+      "https://safetravel.is/driving/",
+      "https://safetravel.is/driving/summer/highland-driving/",
+      "https://travel.gc.ca/destinations/iceland",
+      "https://www.vegagerdin.is/en/the-transportation-system/the-road-system/roads/opening-of-mountain-roads"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "emergency": {
+    "numbers": [["112", "Numero unico di emergenza"], ["1777", "Informazioni sulle strade"]],
+    "sources": ["https://www.112.is/en", "https://travel.gc.ca/destinations/iceland", "https://umferdin.is/en"],
+    "checked_at": "2026-12-23"
+  },
+  "embassy": {
+    "name": "Consolato generale onorario d'Italia a Reykjavík (l'Ambasciata è a Oslo)",
+    "address": "Suðurlandsbraut 6, 108 Reykjavík",
+    "phone": "+354 698 1223",
+    "sources": ["https://amboslo.esteri.it/it/chi-siamo/la-rete-consolare/"],
+    "checked_at": "2026-12-23"
+  }
+}

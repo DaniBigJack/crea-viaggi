@@ -1,0 +1,304 @@
+{
+  "format": 1,
+  "style": "is",
+  "cover": ["Il libro delle saghe", "Storie dell'isola dove le saghe sono nate, un capitolo per luogo."],
+  "animal": { "k": "pulcinella", "testo": "Sul retro del libro, la pulcinella di mare: nessun altro paese ne ospita quante l'Islanda." },
+  "plates": {
+    "vidgelmir": ["grotta", 0],
+    "latrabjarg": ["scogliere", 0],
+    "dynjandi": ["cascatais", 0],
+    "godafoss": ["cascatais", 1],
+    "aldeyjarfoss": ["cascatais", 1],
+    "dimmuborgir": ["vulcano", 1, "troll"],
+    "askja": ["vulcano", 0],
+    "dettifoss": ["cascatais", 0],
+    "hverfjall": ["vulcano", 0],
+    "hverir": ["geotermia", 1],
+    "kerlingarfjoll": ["geotermia", 0, "troll"],
+    "haifoss": ["canyon", 1],
+    "gullfoss": ["cascatais", 1],
+    "landmannalaugar": ["riolite", 0],
+    "kirkjufell": ["vulcano", 1],
+    "husavik": ["balena", 0],
+    "hengifoss": ["cascatais", 0],
+    "hvalnes": ["scogliere", 1],
+    "stokksnes": ["riolite", 0],
+    "jokulsarlon": ["iceberg", 0],
+    "svartifoss": ["basalto", 1],
+    "dyrholaey": ["scogliere", 0, "ship"],
+    "skogafoss": ["cascatais", 0],
+    "glymur": ["cascatais", 0],
+    "raudfeldsgja": ["canyon", 1],
+    "djupalonssandur": ["scogliere", 1, "ship"],
+    "berserkjahraun": ["vulcano", 1, "troll"],
+    "gardar": ["scogliere", 0, "ship"],
+    "kolugljufur": ["cascatais", 1, "troll"],
+    "studlagil": ["basalto", 0],
+    "fjadrargljufur": ["canyon", 0],
+    "reynisfjara": ["basalto", 1, "troll"],
+    "strokkur": ["geotermia", 0],
+    "helgafell": ["riolite", 1],
+    "grettislaug": ["geotermia", 1],
+    "glaumbaer": ["basalto", 1],
+    "holuhraun": ["vulcano", 0],
+    "grjotagja": ["grotta", 1],
+    "asbyrgi": ["basalto", 0],
+    "hveravellir": ["geotermia", 0]
+  },
+  "chapters": {
+    "vidgelmir": {
+      "t": "Il tunnel lasciato dal fuoco",
+      "s": "Più di mille anni fa la lava dello Hallmundarhraun scendeva verso valle. In superficie si raffreddò e diventò una crosta, mentre sotto il fiume di fuoco continuava a scorrere. Quando la lava si svuotò, rimase un tunnel lungo circa un chilometro e mezzo.",
+      "f": "Dentro la grotta sono stati trovati resti dell'epoca vichinga: qualcuno la frequentava già poco dopo l'arrivo dei primi coloni.",
+      "checked": false
+    },
+    "latrabjarg": {
+      "t": "La fine dell'Europa",
+      "s": "Látrabjarg è il punto più occidentale dell'Islanda: una scogliera lunga 14 chilometri e alta fino a 440 metri, dove d'estate nidificano milioni di uccelli marini, pulcinelle di mare comprese.",
+      "f": "Nel dicembre del 1947 un peschereccio inglese, il Dhoon, naufragò sotto la scogliera. I contadini della zona si calarono con le corde lungo la parete ghiacciata e salvarono dodici marinai.",
+      "checked": false
+    },
+    "dynjandi": {
+      "t": "La rimbombante",
+      "s": "Dynjandi vuol dire «la rimbombante»: scende per un centinaio di metri allargandosi come un velo. Sotto, il fiume salta ancora in una serie di cascate più piccole, ognuna con il suo nome.",
+      "f": "Gli islandesi di oggi riescono a leggere le saghe scritte nel Medioevo: la loro lingua è cambiata pochissimo rispetto al norreno dei vichinghi.",
+      "checked": false
+    },
+    "godafoss": {
+      "t": "La cascata degli dei",
+      "s": "Nell'anno 1000 l'Islanda doveva scegliere tra gli antichi dei e il cristianesimo. Il saggio Þorgeir rimase un giorno e una notte sotto il suo mantello di pelliccia a riflettere, poi decise: tutti cristiani. Tornato a casa, si racconta che gettò nella cascata le statue degli dei pagani.",
+      "f": "Il parlamento islandese, l'Alþingi, fu fondato nel 930: è uno dei più antichi del mondo ancora in funzione.",
+      "checked": false
+    },
+    "aldeyjarfoss": {
+      "t": "Le canne d'organo del fiume",
+      "s": "Lo Skjálfandafljót, lo stesso fiume di Goðafoss, qui salta in una gola di colonne di basalto nere, dritte come le canne di un organo. Aldeyjarfoss si trova dove comincia la pista di Sprengisandur, l'antica via che attraversa il deserto degli Highlands: chi la percorreva un tempo voleva arrivare in fretta dall'altra parte, per paura del freddo, dei fuorilegge e dei fantasmi.",
+      "f": "Su quella paura gli islandesi hanno scritto una canzone, «Á Sprengisandi»: un viaggiatore che sprona il cavallo perché si fa buio e nel deserto si aggirano spiriti e banditi.",
+      "checked": false
+    },
+    "dimmuborgir": {
+      "t": "La casa dei Ragazzi di Natale",
+      "s": "Dimmuborgir vuol dire «castelli scuri»: torri, archi e grotte di lava nati circa 2.300 anni fa, quando un lago di lava si raffreddò sopra una palude e poi si svuotò, lasciando in piedi solo le colonne. Per gli islandesi è la casa degli Jólasveinar, i tredici Ragazzi di Natale, figli della terribile orchessa Grýla. Ognuno ha il suo vizio: c'è chi lecca le pentole, chi ruba le salsicce, chi sbatte le porte.",
+      "f": "Una leggenda più antica dice che qui atterrò il diavolo quando fu cacciato dal cielo, e che Dimmuborgir sia una porta dell'inferno. Oggi, più tranquillamente, a dicembre i Ragazzi di Natale accolgono i bambini tra le rocce.",
+      "checked": false
+    },
+    "askja": {
+      "t": "Il cratere della Luna",
+      "s": "Askja è una caldera, un enorme cratere sprofondato. Dopo la grande eruzione del 1875 si è formato l'Öskjuvatn, uno dei laghi più profondi d'Islanda, e accanto il piccolo cratere Víti, con l'acqua tiepida color latte. Nel 1907 il geologo Walther von Knebel e il pittore Max Rudloff uscirono in barca sul lago e non tornarono mai più.",
+      "f": "Nel 1965 e nel 1967 gli astronauti delle missioni Apollo vennero ad allenarsi qui: il paesaggio somigliava alla Luna.",
+      "checked": false
+    },
+    "dettifoss": {
+      "t": "La più potente",
+      "s": "Il fiume Jökulsá á Fjöllum nasce dal ghiacciaio Vatnajökull e qui salta 44 metri in un canyon largo un centinaio: è la cascata più potente d'Europa. L'acqua è grigia perché trasporta la polvere di roccia macinata dal ghiacciaio.",
+      "f": "Il film Prometheus di Ridley Scott si apre proprio qui.",
+      "checked": false
+    },
+    "hverfjall": {
+      "t": "Il cratere di cenere",
+      "s": "Circa 2.500 anni fa il magma salì fino a una falda d'acqua e la fece esplodere in vapore. In pochi giorni la cenere ricadde tutta intorno alla bocca e formò un anello perfetto, largo circa un chilometro. Dal bordo si vedono il lago Mývatn, i campi di lava di Dimmuborgir e, nelle giornate limpide, le montagne degli Highlands.",
+      "f": "Gli islandesi non sono d'accordo nemmeno sul nome: c'è chi dice Hverfjall, «montagna», e chi Hverfell, «collina». Sulle mappe si trovano tutti e due.",
+      "w": "Si sale e si cammina solo sul sentiero segnato: la cenere dei fianchi si rovina con un passo e i segni restano per anni.",
+      "checked": false
+    },
+    "hverir": {
+      "t": "Dove la terra respira",
+      "s": "Ai piedi del Námafjall il terreno fuma, sibila e ribolle. Le fumarole soffiano vapore come camini, le pozze di fango grigio fanno bolle lente e la terra si colora di giallo, arancio e rosso per lo zolfo e i minerali. Qui sotto, a poca profondità, c'è il calore della zona vulcanica di Krafla.",
+      "f": "L'odore di uova marce è idrogeno solforato: dopo qualche minuto il naso quasi non lo sente più.",
+      "w": "Il fango e l'acqua sono vicini ai 100 gradi e la crosta può essere sottile: restate sempre sui sentieri e dietro le corde.",
+      "checked": false
+    },
+    "kerlingarfjoll": {
+      "t": "La troll di pietra",
+      "s": "Il nome vuol dire «montagne della vecchia»: una guglia di roccia, la Kerling, sarebbe una troll sorpresa dal sole mentre tornava a casa e rimasta pietrificata. Intorno, nella valle di Hveradalir, il terreno fuma e ribolle tra montagne gialle e rosse.",
+      "f": "Le montagne hanno quei colori perché sono di riolite, una roccia vulcanica chiara trasformata dal calore e dai gas del sottosuolo.",
+      "checked": false
+    },
+    "haifoss": {
+      "t": "La cascata alta e il suo vicino",
+      "s": "Il fiume Fossá arriva dall'altopiano e si butta per 122 metri in un canyon enorme, scavato nei basalti della valle di Þjórsárdalur. Accanto, quasi spalla a spalla, scende una seconda cascata più piccola. Dal bordo del canyon le si vede insieme, con il fondo della gola così lontano che l'acqua sembra cadere al rallentatore.",
+      "f": "Háifoss vuol dire «cascata alta». La sorella si chiama Granni, cioè «il vicino».",
+      "w": "Sul bordo del canyon non ci sono parapetti: restate a qualche metro dal ciglio, soprattutto con il vento.",
+      "checked": false
+    },
+    "gullfoss": {
+      "t": "La ragazza che difese la cascata",
+      "s": "Il fiume Hvítá precipita in due salti, per circa 32 metri in tutto, dentro un canyon stretto: con il sole la nebbiolina si colora e sembra oro, da qui il nome, «cascata d'oro». All'inizio del Novecento c'era chi voleva sfruttarla per produrre elettricità. Sigríður Tómasdóttir, figlia del contadino di Brattholt, si oppose per anni e, si racconta, andò a piedi fino a Reykjavík per difenderla.",
+      "f": "Una targa vicino al sentiero ricorda Sigríður come la prima ambientalista d'Islanda. La cascata è protetta dal 1979.",
+      "checked": false
+    },
+    "landmannalaugar": {
+      "t": "Le montagne a strisce",
+      "s": "Le montagne di Landmannalaugar sono a strisce rosa, verdi, gialle e azzurre: la riolite cambia colore con i minerali che contiene. Ai piedi della colata di lava Laugahraun sgorga una sorgente calda dove ci si può immergere.",
+      "f": "Da qui parte il Laugavegur, uno dei trekking più famosi del mondo: 55 chilometri fino a Þórsmörk, la «foresta di Thor».",
+      "checked": false
+    },
+    "kirkjufell": {
+      "t": "La montagna a punta di freccia",
+      "s": "Kirkjufell, la «montagna chiesa», alta 463 metri, si alza da sola sul mare vicino a Grundarfjörður: vista di fianco sembra un campanile. Con la cascatella di Kirkjufellsfoss davanti è forse il paesaggio più fotografato d'Islanda. La sua forma viene dai ghiacciai, che l'hanno levigata da tutti i lati.",
+      "f": "Nel Trono di Spade è la «montagna a punta di freccia» che i personaggi vedono oltre la Barriera.",
+      "w": "La salita in cima è ripida ed esposta: si fotografa dal basso.",
+      "checked": false
+    },
+    "husavik": {
+      "t": "La baia delle case",
+      "s": "Intorno all'870, prima ancora che l'Islanda avesse coloni stabili, il vichingo svedese Garðar Svavarsson passò qui un inverno e costruì una casa sulla riva. Da quella casa viene il nome: Húsavík, «la baia delle case». Oggi il paese vive del mare e delle balene: nella baia di Skjálfandi si vedono megattere, balenottere e delfini, e d'estate escono le barche ogni giorno.",
+      "f": "Húsavík ha un museo delle balene in un vecchio macello sul porto, e nel 2020 è finita in una canzone del film «Eurovision Song Contest», candidata all'Oscar.",
+      "checked": false
+    },
+    "hengifoss": {
+      "t": "Le strisce del tempo",
+      "s": "Hengifoss scende per 128 metri lungo una parete a strisce: strati scuri di basalto e, in mezzo, sottili fasce rosse. Ogni striscia nera è una colata di lava; quelle rosse sono il terreno e la cenere che si depositarono nelle lunghe pause tra un'eruzione e l'altra, cotti dalla lava arrivata dopo. È un libro di pietra, da leggere dal basso verso l'alto.",
+      "f": "Il lago Lagarfljót, ai piedi del sentiero, ha il suo mostro: secondo la leggenda una ragazza mise un piccolo verme su un anello d'oro per far crescere l'oro, ma crebbe il verme, finché lei spaventata non lo gettò nel lago. Lì sarebbe diventato il Lagarfljótsormurinn, il serpente gigante.",
+      "checked": false
+    },
+    "hvalnes": {
+      "t": "Il faro delle volpi",
+      "s": "Sulla punta di una lingua di ghiaia, tra l'oceano e una laguna, sta un piccolo faro arancione. Alle spalle si alza l'Eystrahorn, una montagna di roccia vulcanica raffreddata in profondità, scura e tagliente. È uno degli angoli più solitari della costa orientale: capita di vedere cigni nella laguna e, se si è fortunati, una volpe artica che attraversa la spiaggia.",
+      "f": "Hvalnes vuol dire «promontorio delle balene»: le balene arenate sulla spiaggia erano una ricchezza per chi viveva qui.",
+      "checked": false
+    },
+    "stokksnes": {
+      "t": "Il villaggio di un film mai girato",
+      "s": "Sotto le punte nere del Vestrahorn, che si specchiano nella sabbia bagnata, c'è un villaggio vichingo con case di legno e torba. Sembra antico, ma è una scenografia: fu costruito per un film che poi non è mai stato girato, e da allora è rimasto lì, consumato dal vento.",
+      "f": "Il Vestrahorn è alto circa 450 metri ed è fatto di gabbro, una roccia vulcanica che si è raffreddata in profondità, sotto terra.",
+      "checked": false
+    },
+    "jokulsarlon": {
+      "t": "La laguna degli iceberg",
+      "s": "Jökulsárlón è giovane: ha cominciato a formarsi negli anni Trenta, quando il ghiacciaio Breiðamerkurjökull ha iniziato a ritirarsi. Oggi è il lago più profondo d'Islanda, e gli iceberg che si staccano galleggiano lentamente verso il mare, fino alla spiaggia di sabbia nera dove brillano come diamanti.",
+      "f": "Qui sono state girate scene di due film di James Bond: Bersaglio mobile e La morte può attendere, con un inseguimento in auto sul ghiaccio.",
+      "checked": false
+    },
+    "svartifoss": {
+      "t": "La cascata che ispirò una chiesa",
+      "s": "Svartifoss, la «cascata nera», scende per una ventina di metri davanti a una parete di colonne di basalto scuro che pendono come le canne di un organo. Le colonne si formarono quando la lava si raffreddò lentamente, spaccandosi in prismi.",
+      "f": "L'architetto Guðjón Samúelsson si ispirò a queste colonne per la chiesa di Hallgrímskirkja a Reykjavík e per il Teatro Nazionale.",
+      "checked": false
+    },
+    "dyrholaey": {
+      "t": "La collina con la porta",
+      "s": "Dyrhólaey è un promontorio che finisce in mare con un enorme arco di roccia: il nome vuol dire proprio «l'isola della collina con la porta». Dall'alto, vicino al faro, si vedono a est i faraglioni di Reynisdrangar e la spiaggia nera, a ovest una costa di sabbia che sembra non finire mai.",
+      "f": "L'arco è così grande che nel 1993 un pilota ci passò in mezzo con un piccolo aereo.",
+      "w": "Le scogliere franano e il vento è fortissimo: restate dietro le corde, lontani dal bordo.",
+      "checked": false
+    },
+    "skogafoss": {
+      "t": "Il forziere di Þrasi",
+      "s": "Skógafoss cade da sessanta metri ed è larga venticinque; nei giorni di sole ha quasi sempre un arcobaleno. La leggenda dice che il primo colono della zona, il vichingo Þrasi Þórólfsson, nascose un forziere pieno d'oro in una grotta dietro la cascata. Anni dopo un ragazzo riuscì ad afferrarne l'anello, ma il forziere scivolò via e gli rimase in mano solo quello.",
+      "f": "Si dice che l'anello sia finito sulla porta della chiesa di Skógar e che oggi si trovi nel museo del paese.",
+      "checked": false
+    },
+    "glymur": {
+      "t": "La balena Testa rossa",
+      "s": "Un uomo tradì una donna degli elfi, e lei per vendetta lo trasformò nella balena più cattiva del mare: Rauðhöfði, Testa rossa, che affondava le barche nel fiordo. Un vecchio prete cieco riuscì ad attirarla su per il fiume: quando la balena passò la gola della cascata, la terra tremò e il fragore fu tale che la cascata si chiamò Glymur, «il rombo». La balena morì nel lago in cima, che da allora si chiama Hvalvatn, il lago della balena.",
+      "f": "Con i suoi 198 metri, per secoli Glymur è stata considerata la cascata più alta d'Islanda; nel 2011 è stata superata da Morsárfoss, misurata solo allora.",
+      "w": "Il sentiero guada il fiume e corre sul bordo del canyon: scarpe buone e prudenza.",
+      "checked": false
+    },
+    "raudfeldsgja": {
+      "t": "Lo spirito del ghiacciaio",
+      "s": "Bárður era per metà uomo e per metà troll. Un giorno i suoi nipoti Rauðfeldur e Sölvi spinsero la figlia di Bárður, Helga, su un iceberg, che la portò via fino in Groenlandia. Bárður, furioso, gettò Rauðfeldur in questa spaccatura della montagna e Sölvi giù da una scogliera. Poi sparì dentro il ghiacciaio dello Snæfellsjökull, e da allora ne è lo spirito protettore.",
+      "f": "Ad Arnarstapi, poco lontano, c'è una grande statua di pietra di Bárður: per la gente della penisola è lui che veglia su chi va per mare.",
+      "w": "Dentro la gola si cammina nell'acqua del ruscello: scarpe impermeabili e attenzione ai sassi bagnati.",
+      "checked": false
+    },
+    "djupalonssandur": {
+      "t": "Quanto sei forte?",
+      "s": "Qui un tempo c'era una delle stazioni di pesca più affollate d'Islanda, con decine di barche a remi. Per essere presi come rematori bisognava superare una prova: sulla spiaggia ci sono ancora quattro pietre, Fullsterkur (154 chili), Hálfsterkur (100), Hálfdrættingur (54) e Amlóði (23). Chi non riusciva a sollevare almeno quella da 54 non saliva in barca.",
+      "f": "I pezzi di ferro arrugginito sulla spiaggia sono del peschereccio inglese Epine, naufragato qui il 13 marzo 1948: dei diciannove uomini a bordo se ne salvarono cinque. Sono un ricordo protetto: lasciateli dove sono.",
+      "w": "Le onde qui arrivano all'improvviso molto più in alto del solito: non voltate mai le spalle al mare.",
+      "checked": false
+    },
+    "berserkjahraun": {
+      "t": "Il prezzo della sposa",
+      "s": "Nella saga di Eyrbyggja il contadino Víga-Styrr aveva al suo servizio due berserker, guerrieri svedesi che in battaglia entravano in una furia selvaggia. Uno di loro chiese in sposa sua figlia. Styrr finse di accettare, a una condizione: aprire in una sola notte un sentiero attraverso il campo di lava. I due ci riuscirono, ma Styrr li fece morire con un inganno e li seppellì accanto al sentiero.",
+      "f": "Il sentiero dei berserker, Berserkjagata, si vede ancora tra i blocchi di lava, con i muretti di pietra ai lati.",
+      "checked": false
+    },
+    "gardar": {
+      "t": "La nave che riposa",
+      "s": "Il Garðar BA 64 fu costruito in Norvegia nel 1912 come baleniera, e per quasi settant'anni passò da un armatore all'altro, a caccia di balene, aringhe e merluzzi. Nel 1981, finito il servizio, fu portato a riva e lasciato qui, sulla spiaggia di Skápadalur: è la più vecchia nave d'acciaio d'Islanda.",
+      "f": "Il nome di Patreksfjörður viene da san Patrizio: il colono che lo abitò per primo era stato cresciuto da un vescovo delle isole Ebridi devoto al santo.",
+      "w": "Non salite sul relitto: lamiere e ruggine possono cedere.",
+      "checked": false
+    },
+    "kolugljufur": {
+      "t": "La troll che scavò il canyon",
+      "s": "Il fiume Víðidalsá qui precipita in una serie di cascate, i Kolufossar, dentro una gola profonda quaranta-cinquanta metri e lunga circa un chilometro. La leggenda dice che a scavarla fu una donna troll di nome Kola, che viveva nel canyon.",
+      "f": "Il Víðidalsá è uno dei fiumi da salmone più famosi d'Islanda.",
+      "checked": false
+    },
+    "studlagil": {
+      "t": "Il canyon che nessuno vedeva",
+      "s": "Fino a pochi anni fa quasi nessuno conosceva Stuðlagil: le sue pareti di colonne di basalto erano nascoste dalle acque grigie e impetuose del fiume Jökla. Poi, negli anni Duemila, a monte fu costruita la grande diga di Kárahnjúkar: il fiume si abbassò e l'acqua diventò di un azzurro-verde limpido. Così sono comparse le colonne, e Stuðlagil è diventato uno dei canyon più belli d'Islanda.",
+      "f": "Le colonne di basalto si formano quando la lava si raffredda lentamente e si spacca come il fango che secca, in prismi quasi sempre a sei lati.",
+      "checked": false
+    },
+    "fjadrargljufur": {
+      "t": "Colpa di una canzone",
+      "s": "Il fiume Fjaðrá ha scavato questo canyon serpeggiante, profondo fino a cento metri, alla fine dell'ultima glaciazione. Per migliaia di anni ci sono venuti in pochi. Poi, nel 2015, Justin Bieber girò qui il video di I'll Show You: arrivarono così tanti visitatori che nel 2019 il canyon fu chiuso per un periodo, per proteggere la vegetazione.",
+      "f": "Fjaðrárgljúfur vuol dire «canyon del fiume delle piume».",
+      "checked": false
+    },
+    "reynisfjara": {
+      "t": "I troll e la nave",
+      "s": "Davanti alla spiaggia nera escono dal mare i Reynisdrangar, punte di basalto alte fino a 66 metri. Secondo la leggenda erano due troll che di notte cercavano di trascinare a riva una nave a tre alberi: lavorarono troppo a lungo, il sole li sorprese e li trasformò in pietra, insieme alla nave.",
+      "f": "Sulla spiaggia, le colonne di basalto della grotta di Hálsanefshellir sembrano una scala per giganti.",
+      "w": "È una delle spiagge più pericolose d'Islanda: onde anomale arrivano all'improvviso molto in alto e trascinano in mare. Restate lontani dall'acqua e non voltatele mai le spalle.",
+      "checked": false
+    },
+    "strokkur": {
+      "t": "Il geyser che non delude",
+      "s": "Nella valle di Haukadalur c'è il Geysir, la sorgente che ha dato il nome a tutti i geyser del mondo: in islandese geysa vuol dire «sgorgare». Oggi il Geysir dorme quasi sempre, ma accanto c'è Strokkur, che non delude mai: ogni cinque-dieci minuti lancia l'acqua bollente a 15-20 metri, a volte fino a 40.",
+      "f": "Prima del getto guardate la pozza: l'acqua si gonfia in una grande bolla azzurra che per un istante sembra vetro.",
+      "w": "Restate dietro le corde: l'acqua è bollente e il vento porta gli spruzzi.",
+      "checked": false
+    },
+    "helgafell": {
+      "t": "La collina dei tre desideri",
+      "s": "Helgafell, il «monte sacro», è una collinetta di settanta metri vicino a Stykkishólmur, ma per i primi coloni era un luogo santo: credevano che, morendo, sarebbero andati ad abitarci dentro. Ai suoi piedi, secondo la tradizione, è sepolta Guðrún Ósvífursdóttir, l'eroina della saga di Laxdæla.",
+      "f": "Chi sale per la prima volta può esprimere tre desideri, rispettando le regole: partire dalla tomba di Guðrún, non parlare e non voltarsi mai durante la salita, e in cima guardare verso est. I desideri devono essere buoni e non vanno raccontati a nessuno.",
+      "checked": false
+    },
+    "grettislaug": {
+      "t": "La nuotata di Grettir",
+      "s": "Grettir il Forte, il più famoso fuorilegge delle saghe, passò gli ultimi tre anni sull'isola di Drangey, una fortezza di roccia in mezzo al fiordo. Una notte il fuoco si spense: Grettir si buttò in mare e nuotò per circa sette chilometri fino alla costa per prenderne dell'altro. Arrivato a riva, si scaldò in questa sorgente calda, che da allora porta il suo nome.",
+      "f": "Dalla vasca si vede Drangey all'orizzonte. Nella saga Grettir è forte come dieci uomini, ma ha paura del buio: è la maledizione del fantasma Glámr, che aveva sconfitto.",
+      "checked": false
+    },
+    "glaumbaer": {
+      "t": "Il bambino nato in America",
+      "s": "Le case di Glaumbær sono fatte di torba e zolle d'erba su uno scheletro di legno: per secoli in Islanda si è vissuto così, al caldo sotto il prato. In questa fattoria visse Snorri Þorfinnsson, il primo europeo nato nel continente americano: sua madre Guðríður lo mise al mondo poco dopo l'anno Mille nel Vínland, la terra trovata dai vichinghi oltre la Groenlandia.",
+      "f": "Accanto alla chiesa c'è una statua di Guðríður con il piccolo Snorri sulla spalla. Fu una delle donne più viaggiate del Medioevo: arrivò fino a Roma in pellegrinaggio.",
+      "checked": false
+    },
+    "holuhraun": {
+      "t": "Sei mesi di fuoco",
+      "s": "Tra l'agosto 2014 e il febbraio 2015 da una fessura del sistema vulcanico del Bárðarbunga uscì lava per sei mesi di fila. Nacque un campo di lava di circa 85 chilometri quadrati, più grande dell'isola di Manhattan: la più grande eruzione islandese dai tempi del Laki, nel Settecento.",
+      "f": "È uno dei paesaggi della Terra più simili a Marte: qui sono stati provati prototipi di rover marziani.",
+      "w": "La lava è giovane e il campo è protetto: si cammina solo dove la guida indica.",
+      "checked": false
+    },
+    "grjotagja": {
+      "t": "Il bagno dei fuorilegge",
+      "s": "Dentro questa spaccatura nella lava c'è un laghetto di acqua calda e limpidissima. Si racconta che nel Settecento lo usasse di nascosto un fuorilegge, Jón Markússon; più tardi diventò il bagno degli abitanti del Mývatn. Poi, tra il 1975 e il 1984, le eruzioni del vicino Krafla scaldarono l'acqua oltre i cinquanta gradi, e il bagno finì.",
+      "f": "Nella serie Il Trono di Spade qui si amano Jon Snow e Ygritte, nella terza stagione.",
+      "w": "Fare il bagno è vietato: l'acqua è troppo calda e la grotta è fragile.",
+      "checked": false
+    },
+    "asbyrgi": {
+      "t": "Lo zoccolo di Sleipnir",
+      "s": "Ásbyrgi è un canyon a ferro di cavallo lungo circa tre chilometri e mezzo, con pareti alte fino a cento metri. La leggenda dice che lo ha lasciato Sleipnir, il cavallo a otto zampe di Odino, appoggiando uno zoccolo mentre galoppava sopra l'Islanda. I geologi raccontano un'altra storia: enormi alluvioni glaciali del fiume Jökulsá á Fjöllum scavarono la roccia in pochissimo tempo.",
+      "f": "In mezzo al ferro di cavallo c'è uno sperone di roccia chiamato Eyjan, «l'isola». Per qualcuno Ásbyrgi è anche la capitale del popolo nascosto, gli elfi d'Islanda.",
+      "checked": false
+    },
+    "hveravellir": {
+      "t": "Eyvindur e Halla",
+      "s": "Nel Settecento, in questa zona di sorgenti bollenti in mezzo agli altipiani deserti, visse per anni Fjalla-Eyvindur, «Eyvindur delle montagne», il fuorilegge più famoso d'Islanda, insieme a sua moglie Halla. Si nascondevano in rifugi di pietra e cuocevano la carne nell'acqua di una sorgente che ancora oggi si chiama Eyvindarhver.",
+      "f": "Si vedono ancora i resti del loro rifugio. La loro storia è diventata un dramma teatrale e, nel 1918, un celebre film muto svedese.",
+      "w": "Le sorgenti sono bollenti: restate sulle passerelle.",
+      "checked": false
+    }
+  }
+}

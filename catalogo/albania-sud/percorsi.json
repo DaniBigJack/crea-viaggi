@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "routes": [
+    {
+      "id": "al-canyon-riviera",
+      "name": "Canyon, pietra e Riviera",
+      "text": "Da Tirana alle finestre di Berat, dentro il canyon dell'Osum, lungo la Vjosa fino alle terme di Bënjë, poi Argirocastro, l'Occhio Azzurro e la Riviera, e ritorno per il passo di Llogara.",
+      "photo": "berat",
+      "months": [6, 7, 8, 9],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "TIA",
+      "budget_day_eur": 72,
+      "budget_note": "Stima del programma di prova 2027, a persona e senza volo.",
+      "days": [
+        {
+          "title": "Arrivo e la città delle finestre",
+          "art": "finestre",
+          "base": "berat",
+          "kind": "arrival",
+          "drive_h": 2,
+          "stops": [{ "block": "al-berat", "at": "19:00" }],
+          "plan_b": "Se il volo arriva tardi: cena vicino all'alloggio, e il ponte di Gorica si fa la sera dopo."
+        },
+        {
+          "title": "Dentro il canyon dell'Osum",
+          "art": "canyon",
+          "base": "berat",
+          "drive_h": 3,
+          "stops": [{ "block": "al-osum", "at": "10:00" }, { "block": "al-bogove", "at": "15:00" }],
+          "waiting": ["al-gorica"],
+          "plan_b": "Se piove o sono previsti temporali: niente canyon, l'acqua può salire in fretta. Si visitano il castello e i musei di Berat."
+        },
+        {
+          "title": "Il fiume selvaggio e le terme",
+          "art": "ponte",
+          "base": "permet",
+          "drive_h": 4,
+          "stops": [{ "block": "al-kala", "at": "09:00" }, { "block": "al-vjosa", "at": "13:30" }, { "block": "al-benje", "at": "17:30" }],
+          "plan_b": "Se si parte tardi da Berat: si salta la sosta a Këlcyrë e si arriva alle terme prima del tramonto."
+        },
+        {
+          "title": "La città di pietra",
+          "art": "castello",
+          "base": "argirocastro",
+          "drive_h": 1.75,
+          "stops": [{ "block": "al-gjiro", "at": "16:30" }, { "block": "al-bazar", "at": "19:00" }],
+          "waiting": ["al-langarica"],
+          "plan_b": "Se fa troppo caldo o piove: il tunnel della Guerra fredda, sotto la città, è sempre fresco."
+        },
+        {
+          "title": "L'Occhio Azzurro e la città di Enea",
+          "art": "sorgente",
+          "base": "himare",
+          "drive_h": 4.25,
+          "stops": [{ "block": "al-syri", "at": "08:30" }, { "block": "al-butrint", "at": "11:00" }, { "block": "al-ppalermo", "at": "17:00" }],
+          "plan_b": "Se a Butrinto è troppo affollato o troppo caldo: si tiene per ultimo il teatro, all'ombra, e si fa il bagno lungo la strada per Himarë."
+        },
+        {
+          "title": "Gjipe e il mare",
+          "art": "baia",
+          "base": "himare",
+          "drive_h": 1,
+          "stops": [{ "block": "al-gjipe", "at": "09:00" }, { "block": "al-himare", "at": "19:00" }],
+          "waiting": ["al-himare-mare", "al-barca"],
+          "plan_b": "Con il mare mosso o troppo caldo: niente discesa a Gjipe, si resta su una spiaggia vicino a Himarë che si raggiunge in auto."
+        },
+        {
+          "title": "Il passo di Llogara e Tirana",
+          "art": "passo",
+          "base": "tirana",
+          "drive_h": 4.75,
+          "stops": [{ "block": "al-llogara", "at": "09:30" }, { "block": "al-tirana", "at": "19:00" }],
+          "waiting": ["al-zvernec"],
+          "plan_b": "Se il passo è nella nebbia: si prende la galleria sotto la montagna."
+        },
+        { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.5, "stops": [], "waiting": ["al-bunkart2"] }
+      ]
+    }
+  ]
+}

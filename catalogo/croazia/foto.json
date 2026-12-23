@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "photos": {
+    "plit": {
+      "author": "jvcaff",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/67457249@N02/6794175944",
+      "w": 1024,
+      "h": 680
+    },
+    "plit2": {
+      "author": "mlcastle",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/66458073@N00/9515426703",
+      "w": 1024,
+      "h": 1024
+    },
+    "skradin": {
+      "author": "Raftrek Adventure Travel",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/77130494@N04/27203913786",
+      "w": 960,
+      "h": 720
+    },
+    "krka": {
+      "author": "Hotice Hsu",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/36151006@N02/34441174024",
+      "w": 1023,
+      "h": 575
+    },
+    "visovac": {
+      "author": "Raftrek Adventure Travel",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/77130494@N04/27203931816",
+      "w": 1024,
+      "h": 320
+    },
+    "vranj": {
+      "author": "Shadowgate",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/79586279@N00/16734178251",
+      "w": 1024,
+      "h": 683
+    },
+    "cetina": {
+      "author": "sabina.sirco",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://www.flickr.com/photos/158320320@N04/28637608388",
+      "w": 1024,
+      "h": 576
+    },
+    "zrmanja": {
+      "author": "Raftrek Adventure Travel",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/77130494@N04/26962947360",
+      "w": 960,
+      "h": 643
+    },
+    "rastoke": {
+      "author": "Miroslav Vajdić",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/64079936@N08/9509051046",
+      "w": 1024,
+      "h": 768
+    },
+    "zvir": {
+      "author": "sabina.sirco",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://www.flickr.com/photos/158320320@N04/42512480201",
+      "w": 375,
+      "h": 500
+    },
+    "zagreb": {
+      "author": "Miroslav Vajdić",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/64079936@N08/9014843287",
+      "w": 1024,
+      "h": 768
+    }
+  }
+}

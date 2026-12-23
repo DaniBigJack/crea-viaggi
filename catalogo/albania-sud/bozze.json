@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "drafts": [
+    {
+      "id": "al-gorica",
+      "destination": "albania-sud",
+      "base": "berat",
+      "name": "Ponte di Gorica",
+      "category": "citta",
+      "ll": [40.703, 19.945],
+      "text": "Passeggiata nel quartiere sull'altra riva dell'Osum, con le luci di Mangalem davanti.",
+      "level": "researched"
+    },
+    {
+      "id": "al-langarica",
+      "destination": "albania-sud",
+      "base": "permet",
+      "name": "Canyon della Langarica",
+      "category": "canyon",
+      "ll": [40.246, 20.44],
+      "text": "Comincia subito dietro le terme: pareti fino a 150 metri. D'estate si entra camminando nel fiume, e si torna indietro quando si vuole.",
+      "level": "researched"
+    },
+    {
+      "id": "al-himare-mare",
+      "destination": "albania-sud",
+      "base": "himare",
+      "name": "Pomeriggio al mare a Himarë",
+      "category": "spiaggia",
+      "ll": [40.105, 19.735],
+      "text": "Mare, ombra e riposo sulle spiagge vicine al paese.",
+      "level": "researched"
+    },
+    {
+      "id": "al-barca",
+      "destination": "albania-sud",
+      "base": "himare",
+      "name": "Giro in barca da Himarë",
+      "category": "spiaggia",
+      "ll": [40.105, 19.735],
+      "text": "Un'uscita in barca lungo la Riviera, che dura quasi tutto il giorno e può sostituire Gjipe.",
+      "level": "researched",
+      "cost_note": "Circa 45 € secondo il programma 2027, da ricontrollare."
+    },
+    {
+      "id": "al-zvernec",
+      "destination": "albania-sud",
+      "base": "tirana",
+      "name": "Isolotto di Zvërnec",
+      "category": "storia",
+      "ll": [40.514, 19.404],
+      "text": "Un piccolo monastero tra i pini, in mezzo alla laguna di Narta. Ci si arriva su un ponticello di legno.",
+      "level": "researched"
+    },
+    {
+      "id": "al-bunkart2",
+      "destination": "albania-sud",
+      "base": "tirana",
+      "name": "Bunk'Art 2",
+      "category": "storia",
+      "ll": [41.329, 19.821],
+      "text": "Un bunker nel centro di Tirana, oggi museo sulla polizia segreta del regime. Circa un'ora.",
+      "level": "researched",
+      "cost_note": "Tra 500 e 900 lek secondo le fonti: da ricontrollare."
+    }
+  ]
+}

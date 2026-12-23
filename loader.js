@@ -20,7 +20,7 @@
   const v = window.VIAGGIO = trovaViaggio(new URLSearchParams(location.search).get('t') || 'albania-sud');
   if (!v) return avviso('Viaggio non trovato', 'Il link è incompleto o il viaggio è stato cancellato.');
   (async () => {
-    // L'ordine conta: prima i dati del viaggio, poi i disegni, poi le schermate, infine il libro
-    for (const f of [v.dir + '/viaggio.js', v.dir + '/mappa.js', 'art.js', 'archivio.js', 'app.js', 'esperimenti.js']) await carica(f);
+    // L'ordine conta: prima i disegni e i dati del viaggio, poi le schermate, infine il libro
+    for (const f of [v.dir + '/disegni.js', v.dir + '/viaggio.js', v.dir + '/mappa.js', 'art.js', 'archivio.js', 'app.js', 'esperimenti.js']) await carica(f);
   })().catch(e => { console.error(e); avviso('Non riesco ad aprire il viaggio', 'Controlla la connessione e riprova.'); });
 })();

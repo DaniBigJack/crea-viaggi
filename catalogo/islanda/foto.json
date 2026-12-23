@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "photos": {
+    "vidgelmir": {
+      "author": "Olikristinn",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Vidgelmir-03.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "latrabjarg": {
+      "author": "Steinninn",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:L%C3%A1trabjarg%20929.jpg",
+      "w": 1024,
+      "h": 631
+    },
+    "dynjandi": {
+      "author": "Diego Delso",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Cascada%20Dynjandi%2C%20Vestfir%C3%B0ir%2C%20Islandia%2C%202014-08-14%2C%20DD%20127-129%20HDR.JPG",
+      "w": 1024,
+      "h": 682
+    },
+    "godafoss": {
+      "author": "Jakub Hałun",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Go%C3%B0afoss%20Waterfall%2C%20Iceland%2C%2020240716%200912%201174.jpg",
+      "w": 1024,
+      "h": 679
+    },
+    "aldeyjarfoss": {
+      "author": "Markus Kammermann",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/cEUqD-NDtxc",
+      "w": 1024,
+      "h": 683
+    },
+    "dimmuborgir": {
+      "author": "Yves Alarie",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/-wM_Y4Og38o",
+      "w": 1024,
+      "h": 683
+    },
+    "askja": {
+      "author": "Areuland",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Viti%20%28Askja%29.jpg",
+      "w": 1024,
+      "h": 576
+    },
+    "dettifoss": {
+      "author": "Jakub Hałun",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Dettifoss%20Waterfall%2C%20Iceland%2C%2020240716%201514%201603.jpg",
+      "w": 1024,
+      "h": 679
+    },
+    "hverfjall": {
+      "author": "Jane Sakharova",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/IvFwQ8Iec9A",
+      "w": 1024,
+      "h": 576
+    },
+    "hverir": {
+      "author": "Mark Kuiper",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/ND9QcfK0Xis",
+      "w": 1024,
+      "h": 768
+    },
+    "kerlingarfjoll": {
+      "author": "Syrio",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Hveradalir%2008.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "haifoss": {
+      "author": "william wallace",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/aVy6-jq01hU",
+      "w": 1024,
+      "h": 768
+    },
+    "gullfoss": {
+      "author": "Martti Salmi",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/ttooZZ1ttFg",
+      "w": 1024,
+      "h": 567
+    },
+    "landmannalaugar": {
+      "author": "Chris 73",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Landmannalaugar%20Iceland%202005%202.JPG",
+      "w": 1024,
+      "h": 768
+    },
+    "kirkjufell": {
+      "author": "Ben Karpinski",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/MoVuFANQimI",
+      "w": 1024,
+      "h": 683
+    },
+    "husavik": {
+      "author": "Till Rottmann",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/uUjGZ0yej4A",
+      "w": 1024,
+      "h": 768
+    },
+    "hengifoss": {
+      "author": "Tomáš Malík",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/Gzy0c8Y7uR8",
+      "w": 1024,
+      "h": 768
+    },
+    "hvalnes": {
+      "author": "Soham Banerjee",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/o7f-vVIIuMM",
+      "w": 1024,
+      "h": 683
+    },
+    "stokksnes": {
+      "author": "Wanderlust in Frame",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/WXlReafPRQQ",
+      "w": 1024,
+      "h": 683
+    },
+    "jokulsarlon": {
+      "author": "Giles Laurent",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:033%20Freshly%20rotated%20iceberg%20at%20J%C3%B6kuls%C3%A1rl%C3%B3n%20%28Iceland%29%20Photo%20by%20Giles%20Laurent.jpg",
+      "w": 1024,
+      "h": 683
+    },
+    "svartifoss": {
+      "author": "Bernd Dittrich",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/6uRcr2q_Ekc",
+      "w": 1024,
+      "h": 768
+    },
+    "dyrholaey": {
+      "author": "Válter Venâncio",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/_D3HuPCv6EE",
+      "w": 1024,
+      "h": 769
+    },
+    "skogafoss": {
+      "author": "Jon Del Rivero",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/5Tm4JG-nfDY",
+      "w": 1024,
+      "h": 683
+    }
+  }
+}

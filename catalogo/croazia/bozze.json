@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "drafts": [
+    {
+      "id": "hr-nutjak",
+      "destination": "croazia",
+      "base": "skradin",
+      "name": "Fortezza di Nutjak",
+      "category": "fortezza",
+      "ll": [43.594, 16.716],
+      "text": "Rovine del Quattrocento a picco sul canyon della Cetina, 3 km a valle di Trilj. Si arriva per una strada sterrata e un breve sentiero nel bosco. Ingresso libero.",
+      "chapter": "nutjak",
+      "level": "researched"
+    },
+    {
+      "id": "hr-berberov-buk",
+      "destination": "croazia",
+      "base": "slunj",
+      "name": "Berberov buk",
+      "category": "cascata",
+      "ll": [44.197, 15.768],
+      "text": "Cascata di travertino sulla Zrmanja, vicino a Obrovac, a pochi passi dalla strada. Ingresso libero.",
+      "level": "researched"
+    },
+    {
+      "id": "hr-kamacnik",
+      "destination": "croazia",
+      "base": "lokve",
+      "name": "Canyon del Kamačnik",
+      "category": "canyon",
+      "ll": [45.358, 15.064],
+      "text": "Sentiero lungo il torrente, tra ponticelli di legno, rapide e piccole cascate. Si torna per la stessa strada.",
+      "chapter": "kamacnik",
+      "level": "researched"
+    },
+    {
+      "id": "hr-lokve",
+      "destination": "croazia",
+      "base": "lokve",
+      "name": "Lago di Lokve",
+      "category": "lago",
+      "ll": [45.365, 14.745],
+      "text": "Passeggiata al tramonto sul lago, a due passi dal paese.",
+      "chapter": "lokve",
+      "level": "researched"
+    },
+    {
+      "id": "hr-lokvarka",
+      "destination": "croazia",
+      "base": "lokve",
+      "name": "Grotta Lokvarka",
+      "category": "grotta",
+      "ll": [45.362, 14.763],
+      "text": "A 2 km da Lokve, la grotta turistica più profonda della Croazia. Visita guidata.",
+      "chapter": "lokvarka",
+      "level": "researched"
+    },
+    {
+      "id": "hr-tkalciceva",
+      "destination": "croazia",
+      "base": "zagabria",
+      "name": "Piazza Ban Jelačić e Tkalčićeva",
+      "category": "citta",
+      "ll": [45.813, 15.977],
+      "text": "Il cuore della città e la via dei locali.",
+      "level": "researched"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "format": 1,
+  "quiz": [
+    {
+      "q": "Quale paese vicino a Palermo fu fondato da famiglie albanesi nel 1488?",
+      "o": ["Piana degli Albanesi", "Cefalù", "Monreale"],
+      "a": 0,
+      "x": "Piana degli Albanesi, il 30 agosto 1488. Lì si parla ancora l'arbëresh.",
+      "block": null
+    },
+    {
+      "q": "Come chiamano gli albanesi il loro Paese?",
+      "o": ["Arberia", "Shqipëria", "Albanija"],
+      "a": 1,
+      "x": "Shqipëria: per la tradizione popolare, \"terra delle aquile\".",
+      "block": null
+    },
+    {
+      "q": "Che cosa voleva dire l'antico nome slavo di Berat?",
+      "o": ["Città bianca", "Città alta", "Città del fiume"],
+      "a": 0,
+      "x": "Beligrad, \"città bianca\". Da lì viene Berat.",
+      "block": "al-berat"
+    },
+    {
+      "q": "Che cosa rende famosa Berat?",
+      "o": ["Le finestre", "Le fontane", "I ponti sospesi"],
+      "a": 0,
+      "x": "Le file di finestre \"una sopra l'altra\" sulla collina.",
+      "block": "al-berat"
+    },
+    {
+      "q": "Quando si percorre a piedi il canyon dell'Osum?",
+      "o": ["Da giugno a ottobre", "Solo in inverno", "Da febbraio ad aprile"],
+      "a": 0,
+      "x": "D'estate l'acqua è bassa. In primavera si fa rafting.",
+      "block": "al-osum"
+    },
+    {
+      "q": "Di che materiale era il primo ponte di Gorica, del 1780?",
+      "o": ["Pietra", "Legno", "Ferro"],
+      "a": 1,
+      "x": "Di legno. Quello di pietra è degli anni Venti del Novecento.",
+      "block": "al-gorica"
+    },
+    { "q": "Quanto è lunga la Vjosa?", "o": ["72 km", "272 km", "720 km"], "a": 1, "x": "Circa 272 km, di cui 192 in Albania.", "block": "al-vjosa" },
+    { "q": "Da che anno la Vjosa è parco nazionale?", "o": ["1993", "2013", "2023"], "a": 2, "x": "Dal 15 marzo 2023.", "block": "al-vjosa" },
+    {
+      "q": "Quanto è calda l'acqua delle terme di Bënjë?",
+      "o": ["Circa 28 °C", "Circa 48 °C", "Circa 68 °C"],
+      "a": 0,
+      "x": "Intorno ai 28 °C: tiepida, non bollente.",
+      "block": "al-benje"
+    },
+    { "q": "Quante vasche ci sono intorno al ponte di Kadiut?", "o": ["Due", "Sei", "Dodici"], "a": 1, "x": "Sei, tre per lato.", "block": "al-benje" },
+    {
+      "q": "Perché Argirocastro è la \"città di pietra\"?",
+      "o": ["Per i tetti di lastre di pietra", "Per una cava d'oro", "Per una montagna sacra"],
+      "a": 0,
+      "x": "Quasi tutte le case vecchie hanno il tetto coperto di lastre di pietra.",
+      "block": "al-bazar"
+    },
+    {
+      "q": "Quale scrittore è nato ad Argirocastro?",
+      "o": ["Ivo Andrić", "Ismail Kadare", "Nikos Kazantzakis"],
+      "a": 1,
+      "x": "Ismail Kadare, nel 1936.",
+      "block": "al-bazar"
+    },
+    {
+      "q": "Che cosa c'è sui bastioni del castello di Argirocastro?",
+      "o": ["Un sottomarino", "Un aereo americano", "Un treno a vapore"],
+      "a": 1,
+      "x": "Un Lockheed T-33, atterrato a Tirana nel 1957.",
+      "block": "al-gjiro"
+    },
+    {
+      "q": "Quanti bunker contava un documento del 1984?",
+      "o": ["1.733", "17.334", "173.341"],
+      "a": 2,
+      "x": "173.341, costruiti dal 1967 in poi.",
+      "block": null
+    },
+    {
+      "q": "Quanto è fredda l'acqua dell'Occhio Azzurro?",
+      "o": ["Circa 10 °C", "Circa 18 °C", "Circa 25 °C"],
+      "a": 0,
+      "x": "Circa 10 °C, anche a luglio. Tanto il bagno è vietato!",
+      "block": "al-syri"
+    },
+    {
+      "q": "Quale eroe si ferma a Butrinto nell'Eneide?",
+      "o": ["Ulisse", "Enea", "Achille"],
+      "a": 1,
+      "x": "Enea, in fuga da Troia.",
+      "block": "al-butrint"
+    },
+    {
+      "q": "Chi iniziò gli scavi moderni di Butrinto nel 1928?",
+      "o": ["Luigi Maria Ugolini", "Heinrich Schliemann", "Arthur Evans"],
+      "a": 0,
+      "x": "L'archeologo italiano Luigi Maria Ugolini.",
+      "block": "al-butrint"
+    },
+    {
+      "q": "Da dove viene il nome Porto Palermo?",
+      "o": ["Da un marinaio siciliano", "Dal greco Panormos", "Da un re normanno"],
+      "a": 1,
+      "x": "Da Panormos, \"tutto porto\": la stessa origine di Palermo.",
+      "block": "al-ppalermo"
+    },
+    {
+      "q": "Come si arriva alla spiaggia di Gjipe?",
+      "o": ["In funivia", "A piedi o in barca", "In autobus"],
+      "a": 1,
+      "x": "La strada finisce in cima alla scogliera.",
+      "block": "al-gjipe"
+    },
+    {
+      "q": "Su quale mare si affaccia Himarë?",
+      "o": ["Adriatico", "Ionio", "Egeo"],
+      "a": 1,
+      "x": "Sullo Ionio. L'Adriatico comincia più a nord.",
+      "block": "al-himare"
+    },
+    {
+      "q": "Che cosa è stato aperto sotto il passo di Llogara nel 2024?",
+      "o": ["Una miniera", "Una galleria stradale", "Una grotta turistica"],
+      "a": 1,
+      "x": "Una galleria: chi viaggia, però, passa sopra.",
+      "block": "al-llogara"
+    },
+    {
+      "q": "Chi è il cavaliere nella piazza principale di Tirana?",
+      "o": ["Re Zog", "Scanderbeg", "Ali Pascià"],
+      "a": 1,
+      "x": "Giorgio Castriota Scanderbeg, l'eroe nazionale.",
+      "block": "al-tirana"
+    },
+    {
+      "q": "Che cos'è Bunk'Art 2?",
+      "o": ["Un museo dentro un bunker", "Un locale notturno", "Un mercato"],
+      "a": 0,
+      "x": "Un museo sulla polizia segreta del regime, aperto nel 2016.",
+      "block": "al-bunkart2"
+    },
+    {
+      "q": "Che cosa vuol dire \"faleminderit\"?",
+      "o": ["Buonanotte", "Grazie", "Salute"],
+      "a": 1,
+      "x": "Grazie. Il viaggio migliora ogni volta che lo dici.",
+      "block": null
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "Vicino a Palermo c'è già un pezzo di Albania: Piana degli Albanesi fu fondata il 30 agosto 1488 da famiglie albanesi, e lì si parla ancora l'arbëresh."
+    },
+    { "block": null, "text": "Gli albanesi chiamano il loro Paese Shqipëria. Per la tradizione popolare vuol dire \"terra delle aquile\"." },
+    {
+      "block": "al-berat",
+      "text": "Berat la descrivono come la città delle finestre \"una sopra l'altra\": le case salgono sulla collina e ogni fila guarda sopra il tetto di quella davanti."
+    },
+    { "block": "al-berat", "text": "Berat ha cambiato molti nomi. Nell'antichità era Antipatreia; il nome di oggi viene da Beligrad, \"città bianca\"." },
+    { "block": "al-bazar", "text": "Il centro di Argirocastro è patrimonio UNESCO dal 2005; quello di Berat si è aggiunto nel 2008." },
+    { "block": "al-osum", "text": "L'Osum ha scavato il canyon più grande dell'Albania." },
+    {
+      "block": "al-osum",
+      "text": "In primavera nel canyon si fa rafting; d'estate l'acqua scende e ci si cammina dentro. Le escursioni a piedi vanno da giugno a ottobre."
+    },
+    { "block": "al-osum", "text": "L'unica strada tutta asfaltata per il canyon è quella che passa da Berat: le altre hanno tratti sterrati." },
+    { "block": "al-gorica", "text": "Il ponte di Gorica nacque di legno nel 1780. Quello di pietra è degli anni Venti del Novecento." },
+    { "block": "al-osum", "text": "Il fiume che attraversa Berat è lo stesso che ha scavato il canyon." },
+    { "block": "al-vjosa", "text": "La Vjosa è lunga circa 272 km: nasce in Grecia, sul Pindo, e fa 192 km in Albania." },
+    {
+      "block": "al-vjosa",
+      "text": "Dal 15 marzo 2023 la parte albanese della Vjosa è un parco nazionale: il primo in Europa dedicato a un fiume selvaggio."
+    },
+    { "block": "al-vjosa", "text": "In un tratto della Vjosa dove si voleva costruire una diga vivono 1.175 specie di animali e piante." },
+    { "block": "al-benje", "text": "Il ponte di Kadiut è del Settecento, di epoca ottomana. Le vasche calde sono tre per lato." },
+    {
+      "block": "al-kala",
+      "text": "Dentro il castello di Berat, l'antica cattedrale è oggi il museo di Onufri, il più famoso pittore di icone albanese del Cinquecento."
+    },
+    { "block": "al-bazar", "text": "La chiamano \"città di pietra\" perché quasi tutte le case vecchie hanno il tetto coperto di lastre di pietra." },
+    { "block": "al-bazar", "text": "Ad Argirocastro sono nati lo scrittore Ismail Kadare, nel 1936, e il dittatore Enver Hoxha, nel 1908." },
+    {
+      "block": "al-gjiro",
+      "text": "L'aereo sui bastioni è un Lockheed T-33 americano, atterrato a Tirana nel 1957. Il regime lo esponeva come aereo spia catturato."
+    },
+    { "block": "al-gjiro", "text": "Nel 1932 re Zog fece ingrandire la prigione del castello. Il regime comunista ci rinchiuse i prigionieri politici." },
+    { "block": "al-gjiro", "text": "Dal 1968 il castello ospita il Festival nazionale del folklore, sulla grande terrazza." },
+    { "block": null, "text": "Tra il 1967 e il 1986 il regime riempì l'Albania di bunker: un documento del 1984 ne conta 173.341." },
+    { "block": "al-butrint", "text": "Nell'Eneide Enea, in fuga da Troia, si ferma a Butrinto e ci trova Eleno, figlio di Priamo." },
+    { "block": "al-butrint", "text": "Butrinto l'ha riportata alla luce un archeologo italiano, Luigi Maria Ugolini, dal 1928." },
+    { "block": "al-butrint", "text": "Nel battistero di Butrinto c'è un grande mosaico del VI secolo. Butrinto è patrimonio UNESCO dal 1992." },
+    { "block": "al-butrint", "text": "Nel 1386 Butrinto passò a Venezia." },
+    { "block": "al-ppalermo", "text": "Porto Palermo e Palermo hanno la stessa origine: tutti e due vengono dal greco Panormos, \"tutto porto\"." },
+    { "block": "al-syri", "text": "L'acqua dell'Occhio Azzurro è a circa 10 °C, anche a luglio." },
+    { "block": "al-gjipe", "text": "Gjipe si raggiunge solo a piedi o via mare: la strada finisce in cima alla scogliera." },
+    { "block": "al-gjipe", "text": "Dalla spiaggia si può entrare nel primo tratto del canyon. Più avanti servono corde e attrezzatura." },
+    { "block": "al-himare", "text": "Questa costa si affaccia sullo Ionio. L'Adriatico comincia più a nord, dopo la baia di Valona." },
+    { "block": "al-himare", "text": "Dalla Riviera albanese, nelle giornate limpide, si vede Corfù." },
+    { "block": "al-llogara", "text": "Sotto il passo di Llogara c'è una galleria aperta nel 2024: chi ha fretta passa di lì, chi viaggia passa sopra." },
+    { "block": "al-llogara", "text": "Secondo la tradizione da Llogara passò Giulio Cesare, inseguendo Pompeo." },
+    {
+      "block": "al-tirana",
+      "text": "Il cavaliere in mezzo alla piazza di Tirana è Giorgio Castriota Scanderbeg, l'eroe nazionale che nel Quattrocento tenne testa agli Ottomani."
+    },
+    { "block": null, "text": "Tra i bunker rimasti ce ne sono diventati bar, ristoranti, magazzini e case." },
+    { "block": "al-bunkart2", "text": "Bunk'Art 2 ha aperto nel 2016 in un bunker vicino a piazza Scanderbeg, collegato ai palazzi del governo." },
+    { "block": null, "text": "\"Faleminderit\" vuol dire grazie. È una parola lunga, ma basta provarci per far sorridere qualcuno." },
+    { "block": null, "text": "\"Mirupafshim\" vuol dire arrivederci." }
+  ],
+  "missions": [
+    { "block": null, "team": "La prima foto di gruppo in Albania, con un'aquila a due teste da qualche parte nell'inquadratura." },
+    { "block": "al-gorica", "solo": "Dal ponte di Gorica, conta le finestre di una fila di case e fotografale tutte insieme." },
+    { "block": "al-osum", "team": "Foto di gruppo nel canyon dell'Osum, con i piedi nell'acqua." },
+    { "block": "al-bogove", "solo": "Alla cascata di Bogovë, una foto con la mano o il piede nell'acqua gelida: conta la faccia." },
+    { "block": "al-benje", "team": "Foto di gruppo sul ponte di Kadiut, tutti in fila." },
+    { "block": "al-kala", "solo": "Dentro il castello di Berat, trova il gatto più rilassato e fotografalo." },
+    { "block": "al-gjiro", "team": "Foto di gruppo davanti all'aereo sui bastioni di Argirocastro." },
+    { "block": "al-bazar", "solo": "Trova un tetto di lastre di pietra e fotografalo dall'alto." },
+    { "block": "al-butrint", "team": "Foto di gruppo sui gradini del teatro di Butrinto." },
+    { "block": "al-syri", "solo": "Fotografa la sfumatura di blu più intensa dell'Occhio Azzurro." },
+    { "block": "al-gjipe", "team": "Foto di gruppo a Gjipe, con le pareti del canyon alle spalle." },
+    { "block": null, "solo": "Ordina qualcosa in albanese e fatti fotografare con quello che ti hanno portato." },
+    { "block": "al-llogara", "team": "Foto di gruppo al belvedere di Llogara, con tutta la Riviera sotto." },
+    { "block": null, "solo": "Fotografa un bunker: ce n'è sempre uno prima di quanto pensi." },
+    { "block": null, "team": "Ultima foto di gruppo prima del volo: ognuno mima il suo momento preferito del viaggio." },
+    { "block": null, "solo": "Fotografa il souvenir più strano che porti a casa." }
+  ],
+  "bingo": [
+    "Un bunker in un posto assurdo",
+    "Aquila a due teste",
+    "Capre in mezzo alla strada",
+    "Qualcuno dice \"faleminderit\"",
+    "Byrek mangiato",
+    "Asino",
+    "Tetto di lastre di pietra",
+    "Auto con targa italiana",
+    "Qualcuno che ci parla in italiano",
+    "Caffè offerto",
+    "Autolavaggio \"Lavazh\"",
+    "Pergola d'uva",
+    "Bagno in acqua gelida",
+    "Tornante con vista mare",
+    "Gatto che dorme all'ombra",
+    "Qualcuno dice \"wow\" tre volte di fila"
+  ]
+}

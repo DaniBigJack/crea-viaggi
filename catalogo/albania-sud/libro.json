@@ -1,0 +1,117 @@
+{
+  "format": 1,
+  "style": "hr",
+  "cover": ["Il libro delle storie", "Leggende e curiosità dell'Albania, un capitolo per luogo."],
+  "animal": { "k": "aquila", "testo": "Sul retro del libro, l'aquila: per gli albanesi il loro Paese è Shqipëria, la terra delle aquile." },
+  "plates": {
+    "berat": ["finestre", 0],
+    "osum": ["canyon", 0],
+    "bogove": ["canyon", 1],
+    "kala": ["finestre", 1],
+    "vjosa": ["ponte", 1],
+    "benje": ["ponte", 0],
+    "gjiro": ["castello", 0],
+    "bazar": ["castello", 1],
+    "syri": ["sorgente", 0],
+    "butrint": ["sorgente", 1],
+    "ppalermo": ["baia", 1],
+    "gjipe": ["baia", 0],
+    "himare": ["passo", 1],
+    "llogara": ["passo", 0],
+    "tirana": ["castello", 0]
+  },
+  "chapters": {
+    "berat": {
+      "t": "I due fratelli e la ragazza",
+      "s": "Una leggenda racconta che Tomorr e Shpirag, due giganti, si innamorarono della stessa ragazza. Combatterono fino a cadere tutti e due, e diventarono le due montagne che oggi si guardano sopra Berat. Lei pianse così tanto che le sue lacrime formarono un fiume, l'Osum.",
+      "f": "Il monte Shpirag ha dei solchi verticali lungo tutto il fianco: per la leggenda sono i colpi di spada di Tomorr.",
+      "checked": false
+    },
+    "osum": {
+      "t": "Il fiume che ha aperto la montagna",
+      "s": "Da sopra, il canyon si vede appena: una fessura verde in mezzo ai campi. Da dentro è un altro mondo, con le pareti che si stringono e l'acqua che scende dalle rocce. In primavera l'Osum è forte e si attraversa in gommone. D'estate si ritira e lascia un sentiero di sassi, pozze e cascatelle.",
+      "f": "È il canyon più grande dell'Albania.",
+      "w": "Si entra solo con una guida e mai se sono previsti temporali: l'acqua può salire in poco tempo.",
+      "checked": false
+    },
+    "bogove": {
+      "t": "La pozza nel bosco",
+      "s": "Il sentiero segue un torrente tra gli alberi, e all'improvviso si apre una conca di roccia chiara. L'acqua arriva da una sorgente e resta gelida anche a luglio: molti arrivano convinti di fare il bagno, e pochi ci restano più di un minuto.",
+      "w": "Le rocce intorno alla pozza sono lisce e bagnate: niente tuffi.",
+      "checked": false
+    },
+    "kala": {
+      "t": "Il castello dove si stendono i panni",
+      "s": "Molti castelli sono musei. Quello di Berat è un quartiere: dentro le mura la gente ci vive ancora, con l'uva sui pergolati e i vicoli tra una chiesa e l'altra. Nell'antica cattedrale sono raccolte le icone di Onufri, il pittore che nel Cinquecento diede un nuovo volto ai santi di questa terra.",
+      "f": "Onufri è famoso per un rosso intenso, così particolare che lo chiamano ancora \"il rosso di Onufri\".",
+      "checked": false
+    },
+    "vjosa": {
+      "t": "Il fiume che nessuno ha fermato",
+      "s": "Quasi tutti i grandi fiumi d'Europa hanno una diga. La Vjosa, in Albania, no: ogni anno sposta le sue isole di ghiaia e sceglie da sola dove passare. Per anni abitanti, scienziati e ambientalisti si sono opposti alle centrali previste lungo il suo corso. Nel marzo 2023 è diventata parco nazionale.",
+      "f": "Nella zona dove si voleva costruire una diga vivono 1.175 specie di animali e piante.",
+      "checked": false
+    },
+    "benje": {
+      "t": "Il ponte e l'acqua calda",
+      "s": "Il ponte di Kadiut salta il fiume con un solo arco di pietra, da più di due secoli. Sotto, l'acqua tiepida esce dalla terra e riempie sei vasche, tre per lato. Dietro cominciano le pareti della Langarica, un canyon lungo circa sette chilometri.",
+      "f": "L'acqua è intorno ai 28 °C e sa un po' di zolfo.",
+      "checked": false
+    },
+    "gjiro": {
+      "t": "La principessa e la torre",
+      "s": "Si racconta che la principessa Argjiro, per non farsi catturare dagli Ottomani, si gettò dalle mura del castello con il figlio in braccio. Il bambino si salvò, e dalla roccia sgorgò latte per nutrirlo. Per molti la città prende il nome da lei.",
+      "f": "Gli storici fanno notare che il nome della città è più antico di questa storia. Ma ad Argirocastro la raccontano lo stesso.",
+      "checked": false
+    },
+    "bazar": {
+      "t": "La città che sale",
+      "s": "Ad Argirocastro non esiste una strada in piano. Il bazar sta all'incrocio delle vie lastricate, con i disegni di pietre chiare e scure sotto i piedi. Ismail Kadare, che qui è nato, le ha dedicato un romanzo: \"La città di pietra\".",
+      "f": "Nella stessa città nacque anche Enver Hoxha, che governò l'Albania fino alla morte, nel 1985.",
+      "checked": false
+    },
+    "syri": {
+      "t": "L'occhio del drago",
+      "s": "Un vecchio drago terrorizzava la zona e pretendeva giovani in sacrificio. Un uomo gli mandò un asino carico di esca accesa. Il drago lo inghiottì, prese fuoco e morì, e uno dei suoi occhi restò nella terra: è la sorgente blu, scura al centro come una pupilla.",
+      "f": "Nessuno ha ancora toccato il fondo: i sub si sono fermati a circa 50 metri.",
+      "w": "Il bagno è vietato, anche se vedete qualcuno farlo.",
+      "checked": false
+    },
+    "butrint": {
+      "t": "La piccola Troia",
+      "s": "Nell'Eneide, Enea sbarca qui e non crede ai suoi occhi: c'è una città costruita a somiglianza di Troia, e la governa Eleno, figlio di re Priamo. Greci, Romani, Bizantini e Veneziani si sono dati il cambio su questa penisola. Poi il bosco e l'acqua l'hanno coperta.",
+      "f": "Molte pietre del teatro sono incise: sono atti che liberavano degli schiavi.",
+      "checked": false
+    },
+    "ppalermo": {
+      "t": "L'altra Palermo",
+      "s": "Una fortezza bassa, in una baia chiusa e silenziosa. La tradizione la lega ad Ali Pascià di Tepeleni, il signore che tra Sette e Ottocento comandava mezza Albania e una parte della Grecia. Il nome non viene dalla Sicilia, ma dalla stessa parola greca: Panormos, \"tutto porto\".",
+      "f": "Poco lontano c'è una galleria scavata nella roccia: durante la Guerra fredda ci si nascondevano i sottomarini.",
+      "checked": false
+    },
+    "gjipe": {
+      "t": "Dove finisce la strada",
+      "s": "Un canyon arriva fino al mare, e nel punto in cui si apre c'è una spiaggia. Non ci sono strade: si scende a piedi, tra la macchia e le rocce rosse, oppure si arriva in barca. La fatica è anche la sua fortuna, perché chi vuole tutto comodo si ferma prima.",
+      "w": "Al ritorno si sale senza ombra: partite con acqua, cappello e scarpe chiuse, mai nelle ore centrali.",
+      "checked": false
+    },
+    "himare": {
+      "t": "Il paese in due",
+      "s": "Himarë ha due vite. Quella di oggi sta giù, tra il lungomare e le spiagge. Quella di ieri sta in cima alla collina: vicoli, ruderi, chiesette e ulivi, con lo Ionio sotto. Per secoli chi abitava qui guardava il mare da lassù, per vedere in tempo chi arrivava.",
+      "f": "A Himarë molte famiglie parlano sia albanese sia greco.",
+      "checked": false
+    },
+    "llogara": {
+      "t": "La strada di Cesare",
+      "s": "In pochi chilometri si passa dagli ulivi ai pini, e dalla sabbia alle nuvole. Nel 48 avanti Cristo Giulio Cesare sbarcò su questa costa per inseguire Pompeo: secondo la tradizione, passò di qui con le sue legioni.",
+      "f": "Sul passo il vento piega i pini. Il più famoso lo chiamano \"il pino bandiera\".",
+      "checked": false
+    },
+    "tirana": {
+      "t": "La città che si è ricolorata",
+      "s": "Per quasi mezzo secolo il quartiere di Blloku è stato proibito: ci vivevano solo i capi del regime. Oggi è il più vivo della città. Nei primi anni Duemila il sindaco, un pittore, fece dipingere di colori accesi le facciate grigie.",
+      "f": "In tutto il Paese il regime costruì più di 170.000 bunker. Alcuni oggi sono bar, magazzini e musei.",
+      "checked": false
+    }
+  }
+}

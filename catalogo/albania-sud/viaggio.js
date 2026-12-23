@@ -1,6 +1,6 @@
 // Albania del Sud: il primo viaggio del catalogo. Copiato da DaniBigJack/Viaggi, ramo prova-albania (trips/albania-2027), senza le parti di gruppo.
 // Prezzi: raccolti online a dicembre 2026. Km e tempi di guida: calcolo stradale OpenStreetMap, con un po' di margine.
-// Fase 1: questo file si divide in luoghi, giorni e disegni, ognuno con fonti e data di controllo.
+// È un viaggio finito. I dati del catalogo (luoghi, percorsi, fonti) sono nei file .json accanto: vedi catalogo/FORMATO.md.
 window.TRIP = {
   id: 'albania-sud',
   versione: '0.1',
@@ -273,52 +273,5 @@ window.TRIP = {
   },
 
   // ——— Cartoline dei giorni, nello stile di art.js (400×240) ———
-  disegni: ({ sky, water, range, sun, wrap, grad, rng, birds }) => {
-    const casa = (x, y, w, n, c) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="26" fill="${c || '#f4efe4'}"/><rect y="17" width="${w}" height="9" fill="#c9b99a"/><path d="M-4,1 L6,-8 L${w - 6},-8 L${w + 4},1Z" fill="#a8583a"/>${Array.from({ length: n }, (_, i) => `<rect x="${(4 + i * (w - 5) / n).toFixed(1)}" y="4" width="${((w - 5) / n - 3).toFixed(1)}" height="10" fill="#4a3a30"/>`).join('')}</g>`;
-    const ulivo = (x, y, r) => `<rect x="${x - 1.5}" y="${y}" width="3" height="${r}" fill="#5a4632"/><ellipse cx="${x}" cy="${y - r * .3}" rx="${r}" ry="${r * .75}" fill="#6f8a5e"/><ellipse cx="${x - r * .3}" cy="${y - r * .5}" rx="${r * .5}" ry="${r * .35}" fill="#8aa474"/>`;
-    return {
-      finestre() {
-        const s = sky([[0, '#7fb6d6'], [1, '#fbe6c6']]), w = water(206, '#4d9a94', '#2b6a6c', 211), r = rng(17);
-        let h = ''; const file = [[62, 4, 128], [88, 5, 104], [114, 6, 76], [140, 7, 46], [166, 8, 20]];
-        for (const [y, n, x0] of file) for (let i = 0; i < n; i++) h += casa(Math.round(x0 + i * 43 + r() * 5), Math.round(y + r() * 4), 36, 4, i % 3 ? '#f4efe4' : '#e9e0cd');
-        return wrap([s.def, w.def], s.svg + sun(342, 44, 14, '#fff3cf', '#ffe0a0') + range(200, [[70, 60, 260], [330, 50, 260]], '#8fae9a') + `<path d="M-20,206 Q60,120 130,60 Q200,20 270,58 Q350,120 420,206Z" fill="#7d9468"/><path d="M168,42 L168,28 L176,28 L176,33 L184,33 L184,28 L192,28 L192,33 L200,33 L200,28 L208,28 L208,33 L216,33 L216,28 L224,28 L224,42Z" fill="#c9b48e"/>` + h + `<rect y="198" width="400" height="10" fill="#d8c8a6"/>` + w.svg, 'Berat: file di case bianche con tante finestre sopra il fiume');
-      },
-      ponte() {
-        const s = sky([[0, '#8fc3dc'], [1, '#f2efe0']]), w = water(178, '#4fb7b2', '#23747a', 223);
-        const vapore = [[84, 170], [112, 160], [300, 168], [322, 156]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${9 + i % 2 * 5}" fill="#fff" opacity=".35"/>`).join('');
-        return wrap([s.def, w.def], s.svg + range(180, [[60, 110, 260], [340, 120, 280], [200, 60, 240]], '#7f9c84') + `<path d="M0,60 Q70,90 84,150 L70,184 L0,184Z" fill="#8d8f7c"/><path d="M400,50 Q330,84 318,150 L332,184 L400,184Z" fill="#7a7d6c"/><path d="M0,60 Q50,78 66,120 Q40,116 0,130Z" fill="#6f8a5e"/><path d="M400,50 Q352,76 336,118 Q364,112 400,124Z" fill="#5f7a52"/>` + w.svg +
-          `<path d="M62,184 L62,162 Q140,92 200,88 Q260,92 338,162 L338,184 L286,184 Q276,116 200,114 Q124,116 114,184Z" fill="#cdbb98"/><path d="M62,162 Q140,92 200,88 Q260,92 338,162" stroke="#a8946e" stroke-width="4" fill="none"/><path d="M114,184 Q124,116 200,114 Q276,116 286,184" stroke="#a8946e" stroke-width="3" fill="none"/>` +
-          Array.from({ length: 11 }, (_, i) => { const a = Math.PI * (i + .5) / 11, c = Math.cos(a), n = Math.sin(a); return `<path d="M${(200 - c * 84).toFixed(0)},${(184 - n * 69).toFixed(0)} L${(200 - c * 93).toFixed(0)},${(184 - n * 80).toFixed(0)}" stroke="#a8946e" stroke-width="1.4"/>`; }).join('') +
-          `<ellipse cx="96" cy="200" rx="48" ry="11" fill="#8fe0d6"/><ellipse cx="96" cy="200" rx="48" ry="11" fill="none" stroke="#b9ab8c" stroke-width="5"/><ellipse cx="312" cy="204" rx="52" ry="12" fill="#8fe0d6"/><ellipse cx="312" cy="204" rx="52" ry="12" fill="none" stroke="#b9ab8c" stroke-width="5"/>` + vapore, 'Ponte ottomano a un arco con le vasche termali');
-      },
-      castello() {
-        const s = sky([[0, '#6fa3c8'], [1, '#f8dcb8']]), r = rng(31);
-        let tetti = ''; for (let k = 0; k < 3; k++) for (let i = 0; i < 9; i++) { const x = -14 + i * 50 + (k % 2) * 22, y = 158 + k * 26 + r() * 5; tetti += `<rect x="${x + 4}" y="${y + 12}" width="34" height="24" fill="${k % 2 ? '#efe7d6' : '#e3d8c2'}"/><rect x="${x + 10}" y="${y + 17}" width="6" height="9" fill="#5a4a3c"/><rect x="${x + 25}" y="${y + 17}" width="6" height="9" fill="#5a4a3c"/><path d="M${x},${y + 14} L${x + 11},${y} L${x + 31},${y} L${x + 42},${y + 14}Z" fill="${['#8b9096', '#7b8188', '#999da1'][(i + k) % 3]}"/>`; }
-        return wrap([s.def], s.svg + range(190, [[60, 110, 280], [240, 130, 320], [390, 96, 220]], '#8ea3ae') + `<path d="M-10,240 L-10,170 Q60,120 110,108 L310,100 Q360,130 410,164 L410,240Z" fill="#76865c"/>` +
-          `<path d="M96,112 L96,84 L128,84 L128,76 L210,72 L210,66 L282,64 L282,74 L322,76 L322,108Z" fill="#c3ae86"/><path d="M96,84 L128,84 L128,76 L210,72 L210,66 L282,64 L282,74 L322,76" stroke="#a28d64" stroke-width="3" stroke-dasharray="7 4" fill="none"/>${[112, 146, 178, 234, 262, 300].map(x => `<path d="M${x - 6},106 v-12 a6,6 0 0 1 12,0 v12Z" fill="#7c6a48"/>`).join('')}` +
-          `<rect x="288" y="26" width="24" height="52" fill="#d4c199"/><path d="M284,28 L300,12 L316,28Z" fill="#8b9096"/><circle cx="300" cy="42" r="7.5" fill="#fff"/><path d="M300,42 V37 M300,42 L304,44" stroke="#4a3a30" stroke-width="1.6"/>` + birds(150, 36) + tetti, 'Fortezza con torre dell\'orologio sopra i tetti di pietra');
-      },
-      sorgente() {
-        const g = grad([[0, '#2f6b4c'], [1, '#1c4a3a']]), r = rng(43); let fg = '';
-        for (let i = 0; i < 30; i++) { const x = r() * 420 - 10, y = r() * 62; fg += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(24 + r() * 26).toFixed(0)}" ry="${(14 + r() * 14).toFixed(0)}" fill="${['#3f7d58', '#4f9066', '#2f6b4c', '#6aa576'][i % 4]}"/>`; }
-        let on = ''; for (let i = 0; i < 26; i++) { const a = r() * 6.28, d = 60 + r() * 110; on += `<path d="M${(200 + Math.cos(a) * d).toFixed(0)},${(152 + Math.sin(a) * d * .42).toFixed(0)} q8,-3 16,0" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5"/>`; }
-        return wrap([g.def, '<radialGradient id="syk"><stop offset="0" stop-color="#062a5c"/><stop offset=".28" stop-color="#0d4f9a"/><stop offset=".55" stop-color="#1f8fc4"/><stop offset=".8" stop-color="#4cc3c4"/><stop offset="1" stop-color="#8fdcc0"/></radialGradient>'], `<rect width="400" height="240" fill="url(#${g.id})"/>` + `<path d="M-10,92 Q100,70 200,78 Q310,70 410,96 L410,250 L-10,250Z" fill="#6fc8b4"/><ellipse cx="200" cy="154" rx="186" ry="74" fill="url(#syk)"/>` + on + fg + `<path d="M-10,214 Q50,196 92,222 L104,250 L-10,250Z" fill="#3f7d58"/><path d="M410,206 Q350,196 312,224 L300,250 L410,250Z" fill="#2f6b4c"/><path d="M20,232 q6,-26 2,-40 M34,234 q2,-22 12,-34 M372,232 q-4,-24 2,-40 M356,236 q-2,-20 -12,-30" stroke="#8fbf6a" stroke-width="3" fill="none" stroke-linecap="round"/>`, 'Sorgente blu profonda in mezzo al bosco');
-      },
-      baia() {
-        const s = sky([[0, '#5fb0dc'], [1, '#e6f4f4']]), w = water(112, '#1f7fb0', '#43c0bd', 251);
-        const omb = (x, y, c) => `<g transform="translate(${x} ${y})"><path d="M0,0 V20" stroke="#7a5a34" stroke-width="2.4"/><path d="M-15,3 Q0,-15 15,3Z" fill="${c}"/><path d="M-5,2.6 Q0,-15 5,2.6Z" fill="#fff" opacity=".85"/></g>`;
-        return wrap([s.def, w.def], s.svg + sun(300, 40, 14, '#fff6d8', '#ffe9a8') + `<path d="M150,112 Q200,96 262,104 L300,112Z" fill="#9fb8c2"/>` + w.svg +
-          `<path d="M0,20 Q60,30 86,70 Q104,110 128,146 Q96,186 0,196Z" fill="#c08a5e"/><path d="M0,20 Q60,30 86,70 Q70,72 56,62 Q30,58 0,66Z" fill="#6f8a5e"/><path d="M30,80 Q40,130 28,180 M62,84 Q76,130 70,172 M88,96 Q100,130 100,156" stroke="#9a6a44" stroke-width="3" fill="none"/><path d="M400,36 Q340,46 320,90 Q306,126 288,150 Q330,186 400,192Z" fill="#b07a50"/><path d="M400,36 Q340,46 320,90 Q344,84 360,74 Q380,70 400,76Z" fill="#5f7a52"/><path d="M372,92 Q360,134 372,178 M338,100 Q328,134 334,166" stroke="#8c5e3c" stroke-width="3" fill="none"/>` +
-          `<path d="M-10,190 Q90,150 200,156 Q310,152 410,186 L410,250 L-10,250Z" fill="#f1dfb8"/><path d="M-10,190 Q90,150 200,156 Q310,152 410,186" stroke="#fff" stroke-width="4" fill="none" opacity=".85"/>` + omb(130, 184, '#e4682b') + omb(178, 198, '#1c4a66') + omb(246, 188, '#e4682b') + `<path d="M196,132 l26,0 l-5,7 l-17,0Z" fill="#fff"/><path d="M208,131 v-18 l13,16Z" fill="#fff"/>` + birds(170, 48), 'Spiaggia tra due pareti di roccia, con ombrelloni e una barca');
-      },
-      passo() {
-        const s = sky([[0, '#6fb0d6'], [1, '#f4ead2']]), w = water(120, '#2a86b4', '#1c5f8c', 263);
-        const pino = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-2" y="0" width="4" height="22" fill="#5a4632"/><path d="M-18,4 Q-10,-14 6,-12 Q26,-10 30,0 Q10,6 -18,4Z" fill="#3f6b4a"/></g>`;
-        return wrap([s.def, w.def], s.svg + sun(76, 54, 14, '#fff3cf', '#ffe0a0') + `<path d="M0,120 Q40,108 92,112 L120,120Z" fill="#9fb8c2"/>` + w.svg +
-          `<path d="M120,240 Q150,190 178,160 Q220,96 262,60 L300,26 L338,52 L400,34 L400,240Z" fill="#7f8f7a"/><path d="M262,60 L300,26 L338,52 L322,70 L304,58 L286,76Z" fill="#a9b0a4"/><path d="M120,240 Q160,200 214,196 Q300,180 400,196 L400,240Z" fill="#6f8a5e"/>` +
-          `<path d="M150,236 Q230,232 330,222 Q372,214 330,206 Q250,200 214,190 Q186,180 226,174 Q300,170 344,158 Q372,148 332,142 Q280,138 254,128 Q236,118 268,112 Q306,108 330,96 Q344,86 316,80" stroke="#f1e3c4" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M150,236 Q230,232 330,222 Q372,214 330,206 Q250,200 214,190 Q186,180 226,174 Q300,170 344,158" stroke="#c9b48e" stroke-width="1.4" stroke-dasharray="6 6" fill="none"/><g transform="translate(262 171)"><rect x="-9" y="-7" width="18" height="8" rx="3" fill="#e4682b"/><rect x="-5" y="-11" width="10" height="6" rx="2" fill="#e4682b"/><circle cx="-5" cy="2" r="2.4" fill="#222"/><circle cx="5" cy="2" r="2.4" fill="#222"/></g>` +
-          pino(186, 206, .9) + pino(292, 188, .8) + pino(384, 170, 1) + pino(376, 104, .7) + pino(210, 146, .6) + birds(150, 60), 'Strada a tornanti che sale dal mare al passo di Llogara');
-      }
-    };
-  }
+  disegni: window.DISEGNI   // disegni.js, caricato prima di questo file
 };

@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "id": "croazia",
+  "name": "Croazia dei laghi",
+  "country": "Croazia",
+  "language": "croato",
+  "thanks": "Hvala!",
+  "timezone": "Europe/Zagreb",
+  "currency": { "code": "EUR", "symbol": "€", "name": "euro", "per_eur": 1, "checked_at": "2026-12-23" },
+  "text": "La Croazia lontana dalle spiagge: laghi a gradini, cascate, grotte e canyon nell'entroterra, in un anello in auto da Zagabria.",
+  "cover": "plit",
+  "categories": {
+    "lago": "Lago",
+    "cascata": "Cascata",
+    "grotta": "Grotta",
+    "canyon": "Canyon",
+    "fortezza": "Fortezza",
+    "citta": "Città",
+    "battello": "Battello",
+    "natura": "Natura"
+  },
+  "counters": [["cascate", ["cascata"]], ["laghi e sorgenti", ["lago"]], ["grotte", ["grotta"]], ["canyon", ["canyon"]]],
+  "labels": [
+    ["Zagabria", 45.815, 15.982, "c"],
+    ["Zara", 44.119, 15.231, "c"],
+    ["Spalato", 43.508, 16.44, "c"],
+    ["Fiume", 45.327, 14.442, "c"],
+    ["Karlovac", 45.487, 15.548, "c"]
+  ],
+  "airports": [{ "code": "ZAG", "name": "Zagabria", "ll": [45.74, 16.072] }],
+  "bases": [
+    { "id": "smoljanac", "name": "Smoljanac", "ll": [44.941, 15.653] },
+    { "id": "skradin", "name": "Skradin", "ll": [43.818, 15.923] },
+    { "id": "slunj", "name": "Slunj", "ll": [45.114, 15.585] },
+    { "id": "lokve", "name": "Lokve", "ll": [45.358, 14.751] },
+    { "id": "zagabria", "name": "Zagabria", "ll": [45.813, 15.977] }
+  ],
+  "climate": {
+    "base": "skradin",
+    "tmax_c": [11, 13, 16, 19, 23, 30, 32, 33, 27, 22, 16, 12],
+    "tmin_c": [3, 5, 6, 9, 14, 19, 21, 21, 17, 13, 9, 5],
+    "years": "2016–2025",
+    "sources": ["https://open-meteo.com/en/docs/historical-weather-api"],
+    "checked_at": "2026-12-23"
+  },
+  "good_to_know": [
+    {
+      "months": [6, 7, 8, 9],
+      "text": "A Plitvice e alla Krka conviene comprare il biglietto online ed entrare all'apertura: sono i mesi più cari e più affollati."
+    },
+    {
+      "months": [11, 12, 1, 2, 3],
+      "text": "I battelli della Krka non viaggiano e la grotta Vranjača apre solo su appuntamento. A Plitvice può nevicare."
+    }
+  ],
+  "packing": [
+    ["scarpe", "Scarpe da trekking leggere", "Passerelle bagnate e sentieri nei canyon"],
+    ["felpa", "Felpa o giacchetta", "Nelle grotte ci sono circa 15 °C"],
+    ["sole", "Cappello, occhiali e crema solare", "D'estate in Dalmazia fa caldo"],
+    ["borraccia", "Borraccia", "Nei parchi si cammina per ore"],
+    ["contanti", "Un po' di contanti", "La grotta Vranjača accetta solo contanti"],
+    ["zanzare", "Antizanzare", "Laghi e fiumi, soprattutto la sera"],
+    ["patente", "Patente e carta di credito", "Per chi guida le auto a noleggio"],
+    ["power", "Powerbank e cavo per l'auto", "Mappe offline sul telefono"]
+  ],
+  "phrases": [
+    ["Bok", "Ciao"],
+    ["Dobar dan", "Buongiorno"],
+    ["Hvala / Hvala lijepa", "Grazie / Grazie mille"],
+    ["Molim", "Prego / Per favore"],
+    ["Oprostite", "Mi scusi"],
+    ["Govorite li engleski?", "Parla inglese?"],
+    ["Koliko košta?", "Quanto costa?"],
+    ["Živjeli!", "Salute!"]
+  ],
+  "driving": {
+    "rules": [
+      "Limiti: 50 km/h in paese, 90 fuori, 110 sulle superstrade, 130 in autostrada. Vale sempre il cartello.",
+      "Tasso alcolico massimo 0,5 g/l, zero per chi ha meno di 24 anni.",
+      "Anabbaglianti di giorno obbligatori solo dall'ultimo fine settimana di ottobre all'ultimo di marzo.",
+      "Nel Gorski kotar le strade sono strette e nel bosco: attenzione agli animali, soprattutto la sera."
+    ],
+    "sources": [
+      "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm",
+      "https://www.gov.uk/foreign-travel-advice/croatia/safety-and-security",
+      "https://travel.gc.ca/destinations/croatia"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "emergency": {
+    "numbers": [["112", "Numero unico di emergenza"], ["1987", "Soccorso stradale"]],
+    "sources": ["https://www.gov.uk/foreign-travel-advice/croatia/getting-help", "https://travel.gc.ca/destinations/croatia"],
+    "checked_at": "2026-12-23"
+  },
+  "embassy": {
+    "name": "Ambasciata d'Italia a Zagabria",
+    "address": "Radnička cesta 50, 10000 Zagabria",
+    "phone": "+385 1 48 46 386",
+    "sources": ["https://ambzagabria.esteri.it/it/"],
+    "checked_at": "2026-12-23"
+  }
+}

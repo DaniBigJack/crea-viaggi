@@ -1,0 +1,310 @@
+{
+  "format": 1,
+  "quiz": [
+    {
+      "q": "Quanto è alto il Veliki slap di Plitvice?",
+      "o": ["38 metri", "78 metri", "138 metri"],
+      "a": 1,
+      "x": "Salta per 78 metri: è la cascata più alta della Croazia.",
+      "block": "hr-veliki-slap"
+    },
+    {
+      "q": "Quanti laghi ci sono a Plitvice?",
+      "o": ["6", "16", "60"],
+      "a": 1,
+      "x": "Sono 16, separati da barriere di travertino.",
+      "block": "hr-plitvice"
+    },
+    {
+      "q": "Da che anno Plitvice è patrimonio UNESCO?",
+      "o": ["1949", "1979", "2005"],
+      "a": 1,
+      "x": "Dal 1979. È parco nazionale dal 1949.",
+      "block": "hr-plitvice"
+    },
+    {
+      "q": "Quali film si girarono a Plitvice negli anni Sessanta?",
+      "o": ["I film di Winnetou", "I film di James Bond", "I film di Sissi"],
+      "a": 0,
+      "x": "I western di Winnetou, tratti dai romanzi di Karl May.",
+      "block": "hr-plitvice"
+    },
+    {
+      "q": "Quanti giorni dopo il Niagara entrò in funzione la centrale sulla Krka?",
+      "o": ["2 giorni", "2 mesi", "2 anni"],
+      "a": 0,
+      "x": "Il 28 agosto 1895, due giorni dopo. Illuminava le strade di Šibenik.",
+      "block": "hr-krka"
+    },
+    {
+      "q": "Da quando è vietato fare il bagno a Skradinski buk?",
+      "o": ["Dal 2001", "Dal 2021", "Si può ancora"],
+      "a": 1,
+      "x": "Dal 1° gennaio 2021, per proteggere il travertino e il fiume.",
+      "block": "hr-krka"
+    },
+    {
+      "q": "Su quanti gradini di travertino scende Skradinski buk?",
+      "o": ["7", "17", "70"],
+      "a": 1,
+      "x": "17 gradini: è la barriera più lunga della Krka.",
+      "block": "hr-krka"
+    },
+    {
+      "q": "Chi vive sull'isolotto di Visovac?",
+      "o": ["I frati francescani", "Una famiglia di pescatori", "Nessuno"],
+      "a": 0,
+      "x": "C'è un monastero francescano, abitato da oltre cinque secoli.",
+      "block": "hr-visovac"
+    },
+    {
+      "q": "Che temperatura c'è dentro la grotta Vranjača?",
+      "o": ["5 °C", "15 °C", "25 °C"],
+      "a": 1,
+      "x": "Circa 15 °C tutto l'anno.",
+      "block": "hr-vranjaca"
+    },
+    {
+      "q": "Chi gestisce le visite alla grotta Vranjača?",
+      "o": ["Lo Stato", "La famiglia Punda", "Un'università"],
+      "a": 1,
+      "x": "La famiglia Punda: un loro antenato ne scoprì la seconda parte nel 1903.",
+      "block": "hr-vranjaca"
+    },
+    {
+      "q": "Quale papa pagò la manutenzione di Nutjak nel 1492?",
+      "o": ["Innocenzo VIII", "Pio II", "Giulio II"],
+      "a": 0,
+      "x": "Innocenzo VIII: la fortezza difendeva il passaggio sulla Cetina dagli Ottomani.",
+      "block": "hr-nutjak"
+    },
+    {
+      "q": "Come chiamano la sorgente della Cetina?",
+      "o": ["L'Occhio della Terra", "Il Cuore blu", "La Bocca del Drago"],
+      "a": 0,
+      "x": "L'Occhio della Terra: vista dall'alto ha la forma di un occhio.",
+      "block": "hr-cetina"
+    },
+    {
+      "q": "Fino a che profondità i sub hanno esplorato il Veliko vrilo?",
+      "o": ["15 metri", "50 metri", "150 metri"],
+      "a": 2,
+      "x": "Fino a 150 metri.",
+      "block": "hr-cetina"
+    },
+    {
+      "q": "Qual è la montagna più alta della Croazia?",
+      "o": ["Il Velebit", "La Dinara", "Il Biokovo"],
+      "a": 1,
+      "x": "La Dinara: la vetta, il Sinjal, arriva a 1.831 metri.",
+      "block": "hr-cetina"
+    },
+    {
+      "q": "Come chiamano Rastoke?",
+      "o": ["La piccola Venezia", "Le piccole Plitvice", "Il paese dei ponti"],
+      "a": 1,
+      "x": "\"Le piccole Plitvice\": anche qui il travertino costruisce cascate, ma in mezzo alle case.",
+      "block": "hr-rastoke"
+    },
+    {
+      "q": "Quale fiume si getta nella Korana a Rastoke?",
+      "o": ["La Slunjčica", "La Krka", "La Zrmanja"],
+      "a": 0,
+      "x": "La Slunjčica, che si divide in tanti rami tra i mulini.",
+      "block": "hr-rastoke"
+    },
+    {
+      "q": "Quanto è alta la cascata di Zeleni vir?",
+      "o": ["7 metri", "70 metri", "170 metri"],
+      "a": 1,
+      "x": "Circa 70 metri, davanti alla grotta della sorgente.",
+      "block": "hr-zeleni-vir"
+    },
+    {
+      "q": "Che cosa vuol dire \"Vražji prolaz\"?",
+      "o": ["Passo del Diavolo", "Strada del Lupo", "Gola Verde"],
+      "a": 0,
+      "x": "Passaggio del Diavolo: una gola stretta tra pareti alte fino a 100 metri.",
+      "block": "hr-zeleni-vir"
+    },
+    {
+      "q": "Da che anno spara il cannone di Grič a mezzogiorno?",
+      "o": ["1777", "1877", "1977"],
+      "a": 1,
+      "x": "Dal 1° gennaio 1877, dalla torre Lotrščak.",
+      "block": "hr-zagabria"
+    },
+    {
+      "q": "Quanto è lungo il binario della funicolare di Zagabria?",
+      "o": ["66 metri", "366 metri", "666 metri"],
+      "a": 0,
+      "x": "66 metri: è una delle funicolari più corte del mondo, in servizio dal 1890.",
+      "block": "hr-zagabria"
+    },
+    {
+      "q": "Da dove viene la parola \"cravatta\"?",
+      "o": ["Da \"Croate\", croato", "Da un sarto di Parigi", "Dal latino \"cravis\""],
+      "a": 0,
+      "x": "Dal fazzoletto al collo dei soldati croati nella Francia del Seicento.",
+      "block": null
+    },
+    {
+      "q": "Quando la Croazia è entrata nell'euro e in Schengen?",
+      "o": ["2013", "2023", "2026"],
+      "a": 1,
+      "x": "Il 1° gennaio 2023, nello stesso giorno.",
+      "block": null
+    },
+    {
+      "q": "Che cosa brevettò Slavoljub Penkala a Zagabria nel 1906?",
+      "o": ["La matita meccanica", "La lampadina", "Il paracadute"],
+      "a": 0,
+      "x": "La matita meccanica, e l'anno dopo una penna stilografica.",
+      "block": "hr-zagabria"
+    },
+    { "q": "Che cosa vuol dire \"hvala\"?", "o": ["Ciao", "Grazie", "Salute"], "a": 1, "x": "Grazie. \"Hvala lijepa\" è grazie mille.", "block": null },
+    {
+      "q": "Che cosa disegna il tetto della chiesa di San Marco?",
+      "o": ["Due stemmi", "Una mappa della città", "Un orologio"],
+      "a": 0,
+      "x": "Gli stemmi del Regno di Croazia, Dalmazia e Slavonia e di Zagabria.",
+      "block": "hr-zagabria"
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "La Croazia usa l'euro ed è entrata nell'area Schengen il 1° gennaio 2023: niente cambio e niente controlli alla frontiera."
+    },
+    {
+      "block": null,
+      "text": "La cravatta viene dai soldati croati al servizio della Francia nel Seicento: il fazzoletto che portavano al collo diventò la \"cravate\", da \"Croate\"."
+    },
+    { "block": null, "text": "Il dalmata, il cane a macchie bianche e nere, prende il nome dalla Dalmazia, la regione della costa croata." },
+    { "block": "hr-zagabria", "text": "A Zagabria Slavoljub Penkala brevettò nel 1906 la matita meccanica e l'anno dopo una penna stilografica." },
+    {
+      "block": "hr-plitvice",
+      "text": "Plitvice è il parco nazionale più antico e più grande della Croazia: è nato nel 1949 e dal 1979 è patrimonio UNESCO."
+    },
+    {
+      "block": "hr-plitvice",
+      "text": "I 16 laghi sono separati da barriere di travertino: il calcare sciolto nell'acqua si deposita su muschi e alghe e costruisce dighe naturali che continuano a crescere."
+    },
+    { "block": "hr-veliki-slap", "text": "Il Veliki slap salta per 78 metri: è la cascata più alta della Croazia." },
+    {
+      "block": "hr-plitvice",
+      "text": "Negli anni Sessanta a Plitvice si girarono i film di Winnetou, tratti dai romanzi di Karl May: i laghi facevano da Far West."
+    },
+    { "block": "hr-plitvice", "text": "Nei laghi è vietato fare il bagno: creme e oli danneggerebbero il travertino che tiene in piedi le cascate." },
+    {
+      "block": "hr-plitvice",
+      "text": "Il Kozjak è il lago più grande del parco: lo attraversa il battello elettrico che collega i laghi inferiori a quelli superiori."
+    },
+    {
+      "block": "hr-krka",
+      "text": "Il 28 agosto 1895, accanto a Skradinski buk, entrò in funzione la centrale Krka: una delle prime al mondo a corrente alternata, due giorni dopo quella del Niagara. Illuminava le strade di Šibenik."
+    },
+    {
+      "block": "hr-krka",
+      "text": "Dal 1° gennaio 2021 a Skradinski buk è vietato fare il bagno, per proteggere il travertino e la vita del fiume. Già quell'anno sono tornate a deporre le uova le testuggini palustri."
+    },
+    { "block": "hr-krka", "text": "Skradinski buk è l'ultima delle sette barriere di travertino della Krka, a 49 km dalla sorgente, ed è la più lunga." },
+    { "block": "hr-krka", "text": "Le cascate di Skradinski buk scendono su 17 gradini di travertino." },
+    { "block": "hr-krka", "text": "Il corso della Krka tra Knin e Skradin è parco nazionale dal 1985." },
+    { "block": "hr-visovac", "text": "Sull'isolotto di Visovac c'è un monastero francescano, abitato dai frati da oltre cinque secoli." },
+    {
+      "block": "hr-vranjaca",
+      "text": "La seconda parte della grotta Vranjača la scoprì nel 1903 il proprietario del terreno, Stipe Punda. Ancora oggi le visite le organizza la famiglia Punda."
+    },
+    { "block": "hr-vranjaca", "text": "La Vranjača è aperta ai visitatori dal 1929 ed è monumento naturale protetto dal 1963." },
+    {
+      "block": "hr-nutjak",
+      "text": "Nel 1492 papa Innocenzo VIII destinò dei fondi alla manutenzione di Nutjak: la fortezza difendeva il passaggio sulla Cetina dagli Ottomani."
+    },
+    { "block": "hr-nutjak", "text": "Con la pace di Carlowitz del 1699 Nutjak passò a Venezia, mentre l'altra riva della Cetina restò agli Ottomani." },
+    {
+      "block": "hr-cetina",
+      "text": "Le sorgenti principali della Cetina sono tre, Veliko vrilo, Vukovića vrilo e Batića vrilo, lungo il margine del Paško polje ai piedi della Dinara."
+    },
+    {
+      "block": "hr-cetina",
+      "text": "La Dinara, che fa da sfondo alla sorgente, è la montagna più alta della Croazia: la vetta, il Sinjal, arriva a 1.831 metri."
+    },
+    { "block": "hr-rastoke", "text": "Rastoke la chiamano \"le piccole Plitvice\": anche qui il travertino costruisce cascate, ma in mezzo alle case." },
+    { "block": "hr-rastoke", "text": "Sui salti della Slunjčica si costruirono mulini ad acqua, che fecero di Slunj il centro del Kordun." },
+    { "block": "hr-rastoke", "text": "A Rastoke vivono circa cento persone, e le case sono tutte private: alcune si possono visitare a pagamento." },
+    {
+      "block": "hr-berberov-buk",
+      "text": "Il gradino di Berberov buk non l'ha scavato il fiume: l'ha costruito, depositando travertino strato dopo strato."
+    },
+    {
+      "block": "hr-zrmanja",
+      "text": "La Zrmanja scende dal Velebit e arriva al mare vicino a Obrovac: in estate è uno dei fiumi più amati per il kayak."
+    },
+    { "block": "hr-zeleni-vir", "text": "Zeleni vir e il Vražji prolaz sono protetti dal 1962." },
+    { "block": "hr-zeleni-vir", "text": "Accanto a Zeleni vir c'è \"Munjara\", una piccola centrale idroelettrica del 1921, tra le prime della zona." },
+    { "block": "hr-zeleni-vir", "text": "Nel Vražji prolaz, la gola del Diavolo, le pareti arrivano a 100 metri d'altezza." },
+    { "block": "hr-kamacnik", "text": "Il Kamačnik ha scavato il suo canyon nel calcare del Giurassico." },
+    { "block": "hr-lokve", "text": "Il Gorski kotar è una delle regioni più boscose della Croazia: nei suoi boschi vivono orsi, lupi e linci." },
+    {
+      "block": "hr-zagabria",
+      "text": "Dal 1° gennaio 1877 il cannone di Grič spara ogni giorno a mezzogiorno dalla torre Lotrščak: serviva a dare l'ora esatta ai campanari della città."
+    },
+    {
+      "block": "hr-zagabria",
+      "text": "La funicolare di Zagabria ha un binario di soli 66 metri: è in servizio dal 1890 e fino al 1934 andava a vapore."
+    },
+    {
+      "block": "hr-zagabria",
+      "text": "Il nome Lotrščak viene dal latino \"campana latrunculorum\", la campana dei ladri: dal 1646 suonava la chiusura delle porte della città."
+    },
+    {
+      "block": "hr-zagabria",
+      "text": "Il tetto colorato di San Marco disegna due stemmi: quello del Regno di Croazia, Dalmazia e Slavonia e quello di Zagabria."
+    },
+    {
+      "block": "hr-zagabria",
+      "text": "A Zagabria c'è il Museo delle relazioni interrotte: espone oggetti donati da persone di tutto il mondo dopo una storia finita."
+    },
+    { "block": "hr-lokvarka", "text": "La Lokvarka è stata scoperta nel 1911 e aperta ai visitatori già l'anno dopo." },
+    { "block": null, "text": "\"Doviđenja\" vuol dire arrivederci, ma tra amici basta \"bok\", che vale sia per ciao sia per arrivederci." },
+    { "block": null, "text": "In croato \"hvala\" vuol dire grazie e \"hvala lijepa\" grazie mille: letteralmente, \"bel grazie\"." },
+    { "block": null, "text": "La Croazia ha il nome di dominio .hr, da Hrvatska, il nome del Paese in croato." }
+  ],
+  "missions": [
+    { "block": null, "team": "La prima foto di gruppo in Croazia, con una bandiera a scacchi rossi e bianchi da qualche parte nell'inquadratura." },
+    { "block": null, "solo": "Alla prima cena assaggia un piatto o un formaggio della Lika che non hai mai provato, e fotografalo." },
+    { "block": "hr-veliki-slap", "team": "Foto di gruppo dal belvedere sopra i laghi inferiori, con il Veliki slap alle spalle." },
+    { "block": "hr-plitvice", "solo": "Avvista una trota o un'anatra in uno dei laghi e fotografala." },
+    { "block": "hr-krka", "team": "Foto di gruppo sul battello che risale la Krka verso le cascate." },
+    { "block": "hr-krka", "solo": "Trova uno dei vecchi mulini ad acqua lungo il sentiero di Skradinski buk e fotografa la macina." },
+    { "block": "hr-cetina", "team": "Foto di gruppo davanti all'Occhio della Terra, dal punto in cui si vede la forma dell'occhio." },
+    { "block": "hr-nutjak", "solo": "Dalla fortezza di Nutjak, una foto con il canyon della Cetina sotto di te." },
+    { "block": "hr-rastoke", "team": "Foto di gruppo su un ponticello di legno di Rastoke, con una cascatella che passa sotto." },
+    { "block": "hr-rastoke", "solo": "Compra qualcosa di fatto a Rastoke, come la farina dei mulini o un dolce, e fotografalo." },
+    { "block": "hr-zeleni-vir", "team": "Foto di gruppo nel punto più stretto del canyon, al Vražji prolaz o al Kamačnik." },
+    { "block": "hr-zeleni-vir", "solo": "Fotografa la cascata di Zeleni vir dall'ingresso della grotta da cui nasce la sorgente." },
+    { "block": "hr-zagabria", "team": "Foto di gruppo davanti al tetto a scacchi della chiesa di San Marco." },
+    { "block": "hr-zagabria", "solo": "Fatti fotografare dentro la funicolare: 66 metri di binario, una delle più corte del mondo." },
+    { "block": null, "team": "Ultima foto di gruppo prima del volo: ognuno mima il suo momento preferito del viaggio." },
+    { "block": null, "solo": "Fotografa il souvenir più strano che porti a casa." }
+  ],
+  "bingo": [
+    "Cartello \"attenzione orsi\"",
+    "Mulino ad acqua",
+    "Bandiera croata a scacchi",
+    "Ćevapi mangiati",
+    "Qualcuno dice \"hvala\"",
+    "Pecore o capre in mezzo alla strada",
+    "Chiesetta in cima a una collina",
+    "Nome di paese impronunciabile",
+    "Trota nel piatto",
+    "Passerella di legno sull'acqua",
+    "Libellula",
+    "Auto con targa italiana",
+    "Gelato mangiato",
+    "Lucertola al sole",
+    "Qualcuno dice \"wow\" tre volte di fila",
+    "Pausa caffè con vista"
+  ]
+}

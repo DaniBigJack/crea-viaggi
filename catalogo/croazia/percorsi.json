@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "routes": [
+    {
+      "id": "hr-laghi-canyon",
+      "name": "Laghi, cascate e canyon",
+      "text": "Da Zagabria ai laghi di Plitvice, giù fino alla Krka e alla Cetina, poi su per la Zrmanja, Rastoke e i canyon del Gorski kotar, e ritorno.",
+      "photo": "plit",
+      "months": [5, 6, 7, 8, 9],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "ZAG",
+      "budget_day_eur": null,
+      "days": [
+        { "title": "Arrivo e porte di Plitvice", "art": "arrivo", "base": "smoljanac", "kind": "arrival", "drive_h": 2, "stops": [] },
+        {
+          "title": "Laghi di Plitvice",
+          "art": "laghi",
+          "base": "skradin",
+          "drive_h": 2.25,
+          "stops": [{ "block": "hr-plitvice", "at": "07:30" }, { "block": "hr-veliki-slap" }, { "block": "hr-skradin", "at": "19:00" }],
+          "plan_b": "Se c'è troppa coda o piove forte: si fa solo il giro dei laghi inferiori (2–3 ore) e si parte prima per Skradin."
+        },
+        {
+          "title": "Krka da Skradin",
+          "art": "krka",
+          "base": "skradin",
+          "stops": [{ "block": "hr-krka", "at": "08:30" }, { "block": "hr-visovac" }],
+          "plan_b": "Se il battello è pieno: si va in auto all'ingresso di Lozovac (parcheggio gratuito) e da lì in navetta o a piedi fino alle cascate."
+        },
+        {
+          "title": "Grotta, fortezza e l'Occhio della Terra",
+          "art": "grotta",
+          "base": "skradin",
+          "drive_h": 4,
+          "stops": [{ "block": "hr-vranjaca", "at": "09:30" }, { "block": "hr-cetina" }],
+          "waiting": ["hr-nutjak"]
+        },
+        {
+          "title": "Zrmanja e Rastoke",
+          "art": "rastoke",
+          "base": "slunj",
+          "drive_h": 3.5,
+          "stops": [{ "block": "hr-zrmanja", "at": "09:30" }, { "block": "hr-rastoke" }],
+          "waiting": ["hr-berberov-buk"],
+          "plan_b": "Se l'acqua è troppo alta o troppo bassa, o c'è temporale: si salta il kayak e si arriva prima a Rastoke."
+        },
+        {
+          "title": "I canyon del Gorski kotar",
+          "art": "canyon",
+          "base": "lokve",
+          "drive_h": 2.25,
+          "stops": [{ "block": "hr-zeleni-vir" }],
+          "waiting": ["hr-kamacnik", "hr-lokve"],
+          "plan_b": "Se il Vražji prolaz è chiuso: si resta alla cascata di Zeleni vir, se la strada è aperta, oppure si va direttamente a Lokve."
+        },
+        {
+          "title": "Zagabria",
+          "art": "zagabria",
+          "base": "zagabria",
+          "drive_h": 1.75,
+          "stops": [{ "block": "hr-zagabria", "at": "15:30" }],
+          "waiting": ["hr-lokvarka", "hr-tkalciceva"]
+        },
+        { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.4, "stops": [] }
+      ]
+    }
+  ]
+}

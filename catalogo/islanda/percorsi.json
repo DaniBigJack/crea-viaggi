@@ -1,0 +1,209 @@
+{
+  "format": 1,
+  "routes": [
+    {
+      "id": "is-ring-road",
+      "name": "Ring Road e Fiordi Occidentali",
+      "text": "Da Keflavík a Snæfellsnes e ai Fiordi Occidentali, giù per il Nord fino al Mývatn, lungo i fiordi dell'Est, tra gli iceberg di Jökulsárlón e le cascate del Sud. Tutto su strade per auto normali.",
+      "photo": "jokulsarlon",
+      "months": [6, 7, 8, 9],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "KEF",
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Lava e colonne di basalto",
+          "art": "basalto",
+          "base": "eldborg",
+          "kind": "arrival",
+          "drive_h": 5.3,
+          "waiting": ["is-gerduberg", "is-ytri-tunga", "is-glymur"],
+          "stops": [{ "block": "is-vidgelmir", "at": "12:45" }]
+        },
+        {
+          "title": "Snæfellsnes, fino al Kirkjufell",
+          "art": "scogliere",
+          "base": "budardalur",
+          "drive_h": 4.25,
+          "waiting": ["is-raudfeldsgja", "is-arnarstapi", "is-londrangar", "is-djupalonssandur", "is-ondverdarnes", "is-berserkjahraun"],
+          "stops": [{ "block": "is-kirkjufell", "at": "15:30" }]
+        },
+        {
+          "title": "Fiordi Occidentali: Dynjandi e Látrabjarg",
+          "art": "cascatais",
+          "base": "bardastrond",
+          "drive_h": 5.75,
+          "over_limit": "Circa 6 ore di guida su strade lente, con due soste lunghe: si parte presto. Chi vuole guidare meno salta Látrabjarg.",
+          "waiting": ["is-hellulaug", "is-gardar"],
+          "plan_b": "Con vento forte o nebbia si salta Látrabjarg e si resta più a lungo a Dynjandi.",
+          "stops": [{ "block": "is-dynjandi", "at": "11:15" }, { "block": "is-latrabjarg", "at": "15:00" }]
+        },
+        {
+          "title": "Dai fiordi al Nord",
+          "art": "canyon",
+          "base": "varmahlid",
+          "kind": "transfer",
+          "drive_h": 5.25,
+          "waiting": ["is-thingmannaa", "is-kolugljufur"],
+          "stops": []
+        },
+        { "title": "Le cascate del Nord", "art": "geotermia", "base": "husavik", "stops": [{ "block": "is-godafoss", "at": "10:50" }] },
+        {
+          "title": "Balene, Dettifoss e il Mývatn",
+          "art": "balena",
+          "base": "myvatn",
+          "drive_h": 2.8,
+          "waiting": ["is-husavikurfjall", "is-leirhnjukur", "is-earth-lagoon"],
+          "plan_b": "Se la barca non esce si parte prima per Dettifoss. Se si fa tardi, Hverir si vede la mattina dopo lungo la strada.",
+          "stops": [
+            { "block": "is-husavik", "at": "09:00" },
+            { "block": "is-dettifoss", "at": "13:25" },
+            { "block": "is-hverir", "at": "17:00" },
+            { "block": "is-dimmuborgir", "at": "18:00" }
+          ]
+        },
+        {
+          "title": "Verso est, fino a Hengifoss",
+          "art": "basalto",
+          "base": "egilsstadir",
+          "drive_h": 4.2,
+          "waiting": ["is-rjukandi", "is-studlagil"],
+          "stops": [{ "block": "is-hengifoss", "at": "14:20" }]
+        },
+        {
+          "title": "La costa orientale, fino a Stokksnes",
+          "art": "basalto",
+          "base": "sudursveit",
+          "drive_h": 5.2,
+          "waiting": ["is-hafnarnes", "is-hoffell"],
+          "stops": [{ "block": "is-hvalnes", "at": "12:30" }, { "block": "is-stokksnes", "at": "14:00" }]
+        },
+        {
+          "title": "Jökulsárlón e Skaftafell",
+          "art": "iceberg",
+          "base": "vik",
+          "drive_h": 3.3,
+          "waiting": ["is-falljokull", "is-fjadrargljufur"],
+          "stops": [{ "block": "is-jokulsarlon", "at": "08:30" }, { "block": "is-svartifoss", "at": "14:30" }]
+        },
+        {
+          "title": "Il Sud, poi Reykjavík",
+          "art": "cascatais",
+          "base": "reykjavik",
+          "drive_h": 5,
+          "waiting": ["is-reynisfjara", "is-kvernufoss", "is-seljalandsfoss", "is-strokkur"],
+          "stops": [{ "block": "is-dyrholaey", "at": "08:50" }, { "block": "is-skogafoss", "at": "11:10" }, { "block": "is-gullfoss", "at": "16:35" }]
+        },
+        { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.75, "stops": [] }
+      ]
+    },
+    {
+      "id": "is-selvaggia",
+      "name": "Islanda selvaggia",
+      "text": "Dalla grotta di Víðgelmir ai Fiordi Occidentali, su fino al Mývatn e ad Askja, e giù per le piste degli Highlands fino a Landmannalaugar. Per chi sa guidare un 4x4, solo con le piste aperte.",
+      "photo": "askja",
+      "months": [7, 8, 9],
+      "difficulty": 4,
+      "wild": 5,
+      "vehicle": "4x4",
+      "airport": "KEF",
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Crateri e la prima grotta di lava",
+          "art": "grotta",
+          "base": "stykkisholmur",
+          "kind": "arrival",
+          "drive_h": 5.3,
+          "waiting": ["is-grabrok", "is-deildartunguhver", "is-helgafell"],
+          "stops": [{ "block": "is-vidgelmir", "at": "14:10" }]
+        },
+        {
+          "title": "Traghetto, Látrabjarg e Hellulaug",
+          "art": "scogliere",
+          "base": "bardastrond",
+          "drive_h": 3.5,
+          "over_limit": "Con il traghetto Baldur le ore di guida sono circa 3 e mezza, più la traversata. Se il traghetto è pieno o sospeso, il giro in auto arriva a circa 6 ore e mezza.",
+          "waiting": ["is-sugandisey", "is-baldur", "is-gardar", "is-hellulaug"],
+          "plan_b": "Se il traghetto è pieno o sospeso: si gira in auto attorno alla baia (circa 4 ore) e Látrabjarg si sposta alla mattina dopo.",
+          "stops": [{ "block": "is-latrabjarg", "at": "15:30" }]
+        },
+        {
+          "title": "Dynjandi e i fiordi",
+          "art": "cascatais",
+          "base": "bordeyri",
+          "drive_h": 5.8,
+          "over_limit": "Quasi 6 ore di guida, dentro e fuori dai fiordi: è una giornata di strada panoramica, con una sola visita lunga.",
+          "waiting": ["is-drangsnes"],
+          "stops": [{ "block": "is-dynjandi", "at": "08:50" }]
+        },
+        {
+          "title": "Basalti, saghe e case di torba",
+          "art": "basalto",
+          "base": "saudarkrokur",
+          "kind": "transfer",
+          "drive_h": 4.5,
+          "waiting": ["is-borgarvirki", "is-kalfshamarsvik", "is-ketubjorg", "is-grettislaug", "is-glaumbaer"],
+          "stops": []
+        },
+        {
+          "title": "Goðafoss, cascate nascoste e Dimmuborgir",
+          "art": "geotermia",
+          "base": "myvatn",
+          "drive_h": 5.25,
+          "waiting": ["is-hrafnabjargafoss", "is-skutustadir", "is-earth-lagoon"],
+          "plan_b": "Se la pista per Aldeyjarfoss è chiusa o rovinata: si va direttamente al Mývatn e si cammina di più a Dimmuborgir.",
+          "stops": [{ "block": "is-godafoss", "at": "10:50" }, { "block": "is-aldeyjarfoss", "at": "12:25" }, { "block": "is-dimmuborgir", "at": "16:35" }]
+        },
+        {
+          "title": "In fuoristrada fino ad Askja",
+          "art": "vulcano",
+          "base": "myvatn",
+          "drive_h": 9.75,
+          "over_limit": "Circa 10 ore in fuoristrada tra andata e ritorno, quasi tutte su piste lente: è la giornata più dura e serve un secondo guidatore.",
+          "waiting": ["is-drekagil", "is-holuhraun"],
+          "plan_b": "Se le piste sono chiuse o i fiumi troppo alti: niente Askja, giornata tra i vulcani e le sorgenti intorno al Mývatn.",
+          "stops": [{ "block": "is-askja", "at": "11:50" }]
+        },
+        {
+          "title": "Hverfjall, Hverir e Dettifoss",
+          "art": "canyon",
+          "base": "hunavellir",
+          "drive_h": 6.5,
+          "over_limit": "Dopo Dettifoss ci sono circa 4 ore di strada verso ovest, per essere il giorno dopo vicino alla pista di Kjölur.",
+          "waiting": ["is-grjotagja", "is-hljodaklettar", "is-raudholar", "is-asbyrgi"],
+          "stops": [{ "block": "is-hverfjall", "at": "07:40" }, { "block": "is-hverir", "at": "09:20" }, { "block": "is-dettifoss", "at": "10:50" }]
+        },
+        {
+          "title": "La pista di Kjölur e Kerlingarfjöll",
+          "art": "riolite",
+          "base": "kerlingarfjoll",
+          "drive_h": 2.7,
+          "waiting": ["is-hveravellir", "is-highland-baths"],
+          "plan_b": "Se la pista di Kjölur è chiusa: si scende verso sud lungo la Ring Road e si dorme lungo la strada.",
+          "stops": [{ "block": "is-kerlingarfjoll", "at": "14:00" }]
+        },
+        {
+          "title": "Gullfoss e Þjórsárdalur",
+          "art": "cascatais",
+          "base": "hella",
+          "drive_h": 4.5,
+          "waiting": ["is-hjalparfoss", "is-gjain"],
+          "stops": [{ "block": "is-gullfoss", "at": "12:15" }, { "block": "is-haifoss", "at": "16:15" }]
+        },
+        {
+          "title": "Una giornata intera a Landmannalaugar",
+          "art": "riolite",
+          "base": "hella",
+          "drive_h": 3.5,
+          "waiting": ["is-ljotipollur"],
+          "plan_b": "Con vento forte, nebbia o pista chiusa: niente trekking, giornata tra le cascate del Sud.",
+          "stops": [{ "block": "is-landmannalaugar", "at": "09:30" }]
+        },
+        { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 1.5, "stops": [] }
+      ]
+    }
+  ]
+}

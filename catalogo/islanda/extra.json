@@ -1,0 +1,464 @@
+{
+  "format": 1,
+  "quiz": [
+    {
+      "q": "Quanto è lunga la grotta di Víðgelmir?",
+      "o": ["158 metri", "1.585 metri", "15 km"],
+      "a": 1,
+      "x": "1.585 metri: è il tubo di lava più grande d'Islanda.",
+      "block": "is-vidgelmir"
+    },
+    {
+      "q": "Quanta acqua butta fuori Deildartunguhver?",
+      "o": ["18 litri al secondo", "180 litri al secondo", "1.800 litri al secondo"],
+      "a": 1,
+      "x": "Circa 180 litri al secondo, a 97 °C.",
+      "block": "is-deildartunguhver"
+    },
+    {
+      "q": "In che anno fu varato il Garðar BA 64?",
+      "o": ["1912", "1945", "1981"],
+      "a": 0,
+      "x": "Nel 1912, lo stesso anno del Titanic. Fu lasciato sulla spiaggia nel 1981.",
+      "block": "is-gardar"
+    },
+    {
+      "q": "Che cosa c'è a Bjargtangar, in fondo a Látrabjarg?",
+      "o": ["Il punto più a nord d'Europa", "Il punto più a ovest d'Europa", "Il vulcano più alto"],
+      "a": 1,
+      "x": "Il punto più occidentale d'Islanda, e per molti d'Europa.",
+      "block": "is-latrabjarg"
+    },
+    {
+      "q": "Fino a che anno si è vissuto nelle case di torba di Glaumbær?",
+      "o": ["1847", "1947", "1997"],
+      "a": 1,
+      "x": "Fino al 1947.",
+      "block": "is-glaumbaer"
+    },
+    {
+      "q": "Chi gettò le statue degli dèi nel Goðafoss?",
+      "o": ["Un re norvegese", "Il capo Þorgeir", "Grettir il Forte"],
+      "a": 1,
+      "x": "Il capo Þorgeir, intorno all'anno 1000, dopo la scelta del cristianesimo.",
+      "block": "is-godafoss"
+    },
+    {
+      "q": "Che cosa vuol dire Mývatn?",
+      "o": ["Lago dei moscerini", "Lago del fumo", "Lago blu"],
+      "a": 0,
+      "x": "Lago dei moscerini.",
+      "block": "is-dimmuborgir"
+    },
+    {
+      "q": "Quanto è largo il cratere di Hverfjall?",
+      "o": ["100 metri", "1 chilometro", "10 chilometri"],
+      "a": 1,
+      "x": "Circa un chilometro. È nato circa 2.500 anni fa.",
+      "block": "is-hverfjall"
+    },
+    {
+      "q": "Quale serie è stata girata nella grotta di Grjótagjá?",
+      "o": ["Vikings", "Il Trono di Spade", "Stranger Things"],
+      "a": 1,
+      "x": "Il Trono di Spade: la scena di Jon Snow e Ygritte.",
+      "block": "is-grjotagja"
+    },
+    {
+      "q": "Quanto è profondo il lago Öskjuvatn?",
+      "o": ["21 metri", "217 metri", "2.170 metri"],
+      "a": 1,
+      "x": "217 metri: secondo in Islanda solo a Jökulsárlón.",
+      "block": "is-askja"
+    },
+    {
+      "q": "Che cosa successe a Öskjuvatn nel 1907?",
+      "o": ["Un'eruzione", "Sparirono due scienziati tedeschi", "Fu trovato oro"],
+      "a": 1,
+      "x": "Walter von Knebel e Max Rudloff sparirono con una piccola barca.",
+      "block": "is-askja"
+    },
+    {
+      "q": "Chi si è allenato negli Highlands vicino ad Askja?",
+      "o": ["Gli astronauti Apollo", "La nazionale di calcio", "I vichinghi"],
+      "a": 0,
+      "x": "Gli astronauti del programma Apollo, negli anni Sessanta.",
+      "block": "is-askja"
+    },
+    {
+      "q": "Quando è iniziata l'eruzione di Holuhraun?",
+      "o": ["Agosto 2014", "Aprile 2010", "Marzo 2021"],
+      "a": 0,
+      "x": "Il 29 agosto 2014, ed è finita il 27 febbraio 2015.",
+      "block": "is-holuhraun"
+    },
+    { "q": "Quanto è alta Dettifoss?", "o": ["24 metri", "44 metri", "104 metri"], "a": 1, "x": "44 metri, larga circa 100.", "block": "is-dettifoss" },
+    {
+      "q": "In quale film compare Dettifoss?",
+      "o": ["Prometheus", "Interstellar", "Avatar"],
+      "a": 0,
+      "x": "Nella scena iniziale di Prometheus, del 2012.",
+      "block": "is-dettifoss"
+    },
+    {
+      "q": "Di chi sarebbe l'impronta di Ásbyrgi?",
+      "o": ["Di un troll", "Di Sleipnir, il cavallo di Odino", "Di una balena"],
+      "a": 1,
+      "x": "Dello zoccolo di Sleipnir, il cavallo a otto zampe di Odino.",
+      "block": "is-asbyrgi"
+    },
+    {
+      "q": "Chi viveva nascosto a Hveravellir?",
+      "o": ["Fjalla-Eyvindur e Halla", "Erik il Rosso", "Gli Yule Lads"],
+      "a": 0,
+      "x": "Gli outlaw Fjalla-Eyvindur e Halla, nel Settecento.",
+      "block": "is-hveravellir"
+    },
+    {
+      "q": "Quanto è lungo il trekking Laugavegur?",
+      "o": ["Circa 5 km", "Circa 55 km", "Circa 550 km"],
+      "a": 1,
+      "x": "Circa 55 km, da Landmannalaugar a Þórsmörk.",
+      "block": "is-landmannalaugar"
+    },
+    {
+      "q": "Quando si riunì per la prima volta l'Alþingi?",
+      "o": ["Nel 930", "Nel 1262", "Nel 1944"],
+      "a": 0,
+      "x": "Nel 930, a Þingvellir.",
+      "block": null
+    },
+    {
+      "q": "Qual è la velocità massima sulle strade islandesi?",
+      "o": ["90 km/h", "110 km/h", "130 km/h"],
+      "a": 0,
+      "x": "90 km/h sull'asfalto, 80 sullo sterrato.",
+      "block": null
+    },
+    {
+      "q": "Quanto è lunga la Ring Road?",
+      "o": ["Circa 320 km", "Circa 1.320 km", "Circa 3.200 km"],
+      "a": 1,
+      "x": "Circa 1.320 km, completata nel 1974.",
+      "block": null
+    },
+    {
+      "q": "Da quando la Ring Road è tutta asfaltata?",
+      "o": ["Dal 1974", "Dal 1999", "Dal 2019"],
+      "a": 2,
+      "x": "Dal 2019: l'ultimo tratto sterrato era a Berufjörður.",
+      "block": null
+    },
+    {
+      "q": "Quanto pesa Fullsterkur, la pietra più pesante di Djúpalónssandur?",
+      "o": ["54 kg", "100 kg", "154 kg"],
+      "a": 2,
+      "x": "154 kg. La più leggera, Amlóði, pesa 23 kg.",
+      "block": "is-djupalonssandur"
+    },
+    {
+      "q": "Da quale vulcano comincia il \"Viaggio al centro della Terra\" di Verne?",
+      "o": ["Hekla", "Snæfellsjökull", "Askja"],
+      "a": 1,
+      "x": "Dallo Snæfellsjökull, sulla penisola di Snæfellsnes.",
+      "block": null
+    },
+    {
+      "q": "In quale serie compare il Kirkjufell?",
+      "o": ["Il Trono di Spade", "Vikings", "The Witcher"],
+      "a": 0,
+      "x": "Nel Trono di Spade, come la montagna \"a punta di freccia\".",
+      "block": "is-kirkjufell"
+    },
+    {
+      "q": "Quanto è alta Hengifoss?",
+      "o": ["Circa 28 metri", "Circa 128 metri", "Circa 228 metri"],
+      "a": 1,
+      "x": "Circa 128 metri, tra strati di basalto e di argilla rossa.",
+      "block": "is-hengifoss"
+    },
+    {
+      "q": "Che cosa succede ai troll colpiti dalla luce del sole?",
+      "o": ["Diventano invisibili", "Diventano di pietra", "Si addormentano"],
+      "a": 1,
+      "x": "Diventano di pietra: così le leggende spiegano molte rocce dalla forma strana.",
+      "block": null
+    },
+    {
+      "q": "Quando ci furono i \"fuochi di Krafla\"?",
+      "o": ["1875", "1975–1984", "2014"],
+      "a": 1,
+      "x": "Tra il 1975 e il 1984.",
+      "block": "is-leirhnjukur"
+    },
+    {
+      "q": "Perché Stuðlagil si vede solo dal 2009?",
+      "o": ["Per un terremoto", "Per una diga che ha abbassato il fiume", "Perché era privato"],
+      "a": 1,
+      "x": "La diga di Kárahnjúkar ha abbassato il fiume Jökla di 7–8 metri.",
+      "block": "is-studlagil"
+    },
+    {
+      "q": "Qual è l'unico mammifero terrestre nativo dell'Islanda?",
+      "o": ["La renna", "La volpe artica", "Il visone"],
+      "a": 1,
+      "x": "La volpe artica.",
+      "block": null
+    },
+    {
+      "q": "Quanto è profondo Jökulsárlón?",
+      "o": ["Circa 28 metri", "Oltre 280 metri", "Oltre 2.800 metri"],
+      "a": 1,
+      "x": "Oltre 284 metri: è il lago più profondo d'Islanda.",
+      "block": "is-jokulsarlon"
+    },
+    {
+      "q": "Quale saga di film è stata girata a Jökulsárlón?",
+      "o": ["James Bond", "Indiana Jones", "Harry Potter"],
+      "a": 0,
+      "x": "James Bond, in \"Bersaglio mobile\" e \"La morte può attendere\".",
+      "block": "is-jokulsarlon"
+    },
+    {
+      "q": "Che cosa ha dato il nome a tutti i geyser del mondo?",
+      "o": ["Lo Strokkur", "Il Grande Geysir", "Old Faithful"],
+      "a": 1,
+      "x": "Il Grande Geysir, vicino allo Strokkur.",
+      "block": "is-strokkur"
+    },
+    {
+      "q": "Quanto è alta Skógafoss?",
+      "o": ["Circa 20 metri", "Circa 60 metri", "Circa 160 metri"],
+      "a": 1,
+      "x": "Circa 60 metri.",
+      "block": "is-skogafoss"
+    },
+    { "q": "Fino a quando la birra è stata vietata in Islanda?", "o": ["1919", "1959", "1989"], "a": 2, "x": "Fino al 1° marzo 1989.", "block": null }
+  ],
+  "facts": [
+    { "block": "is-vidgelmir", "text": "Víðgelmir è lunga 1.585 metri: è il tubo di lava più grande d'Islanda, con gallerie alte fino a 15 metri." },
+    {
+      "block": "is-vidgelmir",
+      "text": "La lava che ha formato Víðgelmir è quella del campo di Hallmundarhraun, nata da un'eruzione intorno al 900 d.C."
+    },
+    {
+      "block": "is-vidgelmir",
+      "text": "Nella grotta sono state trovate tracce di persone che ci vivevano, probabilmente in epoca vichinga: i reperti sono al Museo nazionale d'Islanda."
+    },
+    {
+      "block": "is-deildartunguhver",
+      "text": "Deildartunguhver butta fuori circa 180 litri al secondo di acqua a 97 °C: è la sorgente calda con la portata più alta d'Europa."
+    },
+    { "block": "is-deildartunguhver", "text": "L'acqua di Deildartunguhver scalda le case di Borgarnes e di Akranes, a 34 e 64 km di distanza." },
+    { "block": null, "text": "In Islanda si guida sempre con i fari accesi, anche a mezzogiorno d'estate: è obbligatorio." },
+    {
+      "block": "is-gardar",
+      "text": "Il Garðar BA 64 è la nave d'acciaio più antica d'Islanda: fu varata in Norvegia nel 1912, lo stesso anno del Titanic."
+    },
+    {
+      "block": "is-gardar",
+      "text": "Il Garðar nacque come baleniera con il nome di Globe IV, arrivò in Islanda nel 1950 e dal 1963 si chiama così. Nel 1981 fu ritirata e lasciata sulla spiaggia."
+    },
+    { "block": "is-latrabjarg", "text": "Le scogliere di Látrabjarg finiscono a Bjargtangar, il punto più occidentale d'Europa." },
+    { "block": "is-baldur", "text": "Il traghetto Baldur si ferma a Flatey, un'isola dove in inverno vivono pochissime persone." },
+    { "block": "is-baldur", "text": "La baia di Breiðafjörður ha migliaia di isole e isolotti." },
+    { "block": null, "text": "In Islanda le piscine e le vasche pubbliche hanno una regola ferrea: doccia completa, senza costume, prima di entrare." },
+    { "block": "is-dynjandi", "text": "Dynjandi vuol dire \"quella che rimbomba\": il suo rumore si sente da lontano." },
+    { "block": "is-dynjandi", "text": "Sotto Dynjandi scendono altre cinque o sei cascate più piccole, ognuna con il suo nome." },
+    { "block": null, "text": "Hólmavík ospita il Museo della stregoneria: nel Seicento in Islanda furono processati per magia soprattutto uomini." },
+    {
+      "block": "is-glaumbaer",
+      "text": "A Glaumbær la gente ha abitato nelle case di torba fino al 1947: quell'anno se ne andarono gli ultimi abitanti e la fattoria divenne un sito protetto."
+    },
+    { "block": "is-glaumbaer", "text": "Il museo nella fattoria di Glaumbær ha aperto nel 1952." },
+    { "block": "is-glaumbaer", "text": "Glaumbær è legata a Snorri Þorfinnsson, che secondo le saghe fu il primo europeo nato in America, a Vínland." },
+    {
+      "block": "is-grettislaug",
+      "text": "Secondo la saga, Grettir il Forte nuotò dall'isola di Drangey fino a riva per prendere il fuoco, e si riscaldò nella pozza che oggi porta il suo nome."
+    },
+    { "block": null, "text": "Le colonne di basalto si formano quando la lava si raffredda lentamente e si spacca in prismi, spesso a sei lati." },
+    { "block": "is-godafoss", "text": "Goðafoss, Aldeyjarfoss e Hrafnabjargafoss sono tutte sullo stesso fiume, lo Skjálfandafljót." },
+    { "block": "is-dimmuborgir", "text": "Mývatn vuol dire \"lago dei moscerini\": d'estate ce ne sono a nuvole, ma non pungono." },
+    { "block": "is-dimmuborgir", "text": "Secondo il folklore, a Dimmuborgir vivono gli Yule Lads, i tredici folletti del Natale islandese." },
+    { "block": "is-askja", "text": "Öskjuvatn è profondo 217 metri: è il secondo lago più profondo d'Islanda, dopo Jökulsárlón." },
+    { "block": "is-askja", "text": "Il lago Öskjuvatn e il cratere di Víti sono nati con la grande eruzione di Askja del 1875." },
+    {
+      "block": "is-askja",
+      "text": "Il 10 luglio 1907 due scienziati tedeschi, Walter von Knebel e Max Rudloff, sparirono su Öskjuvatn con una piccola barca. Non furono mai ritrovati."
+    },
+    {
+      "block": "is-askja",
+      "text": "La NASA portò ad Askja gli astronauti del programma Apollo per studiare un paesaggio simile alla Luna: il monumento di Húsavík ricorda 32 astronauti."
+    },
+    {
+      "block": "is-holuhraun",
+      "text": "L'eruzione di Holuhraun è iniziata il 29 agosto 2014 ed è finita il 27 febbraio 2015: la lava copre più di 84 km², la colata più grande in Islanda dal 1783."
+    },
+    { "block": "is-askja", "text": "L'ultima eruzione di Askja risale all'autunno del 1961." },
+    {
+      "block": "is-hverfjall",
+      "text": "Hverfjall è un cratere di cenere nato da un'eruzione esplosiva circa 2.500 anni fa, ed è largo circa un chilometro."
+    },
+    { "block": "is-grjotagja", "text": "Nella grotta di Grjótagjá è stata girata una scena del Trono di Spade, quella di Jon Snow e Ygritte." },
+    { "block": "is-dettifoss", "text": "Dettifoss è alta 44 metri e larga circa 100, con una portata media di 193 m³ al secondo." },
+    { "block": "is-dettifoss", "text": "Dettifoss compare nella scena iniziale del film Prometheus di Ridley Scott, del 2012." },
+    { "block": "is-asbyrgi", "text": "Secondo la leggenda, Ásbyrgi è l'impronta dello zoccolo di Sleipnir, il cavallo a otto zampe di Odino." },
+    {
+      "block": "is-hveravellir",
+      "text": "L'outlaw Fjalla-Eyvindur e sua moglie Halla vissero per circa vent'anni nascosti negli Highlands. A Hveravellir cuocevano il cibo in una sorgente che oggi si chiama Eyvindarhver."
+    },
+    { "block": "is-hveravellir", "text": "A Hveravellir c'è un vecchio rifugio di pietra e torba costruito nel 1922." },
+    {
+      "block": "is-kerlingarfjoll",
+      "text": "Kerling vuol dire \"vecchia\": il nome delle montagne viene da una roccia che ricorda una troll pietrificata."
+    },
+    { "block": "is-kerlingarfjoll", "text": "La riolite è una roccia vulcanica chiara: con zolfo e minerali si colora di giallo, arancio e rosa." },
+    {
+      "block": "is-gullfoss",
+      "text": "Secondo la tradizione, se Gullfoss non è finita dentro una centrale elettrica il merito è anche di Sigríður Tómasdóttir, la figlia del proprietario, che a inizio Novecento si batté contro il progetto."
+    },
+    { "block": "is-gullfoss", "text": "Gullfoss scende in due salti, per un totale di circa 32 metri." },
+    { "block": "is-haifoss", "text": "Háifoss vuol dire \"cascata alta\": con i suoi 122 metri è tra le più alte d'Islanda." },
+    { "block": "is-landmannalaugar", "text": "Da Landmannalaugar parte il Laugavegur, il trekking più famoso d'Islanda: circa 55 km fino a Þórsmörk." },
+    {
+      "block": "is-landmannalaugar",
+      "text": "Laugahraun è una colata di ossidiana, il vetro vulcanico nero che si forma quando la lava si raffredda in fretta."
+    },
+    { "block": "is-landmannalaugar", "text": "Brennisteinsalda vuol dire \"onda di zolfo\": i suoi fianchi fumano e sono macchiati di giallo." },
+    { "block": null, "text": "\"Takk fyrir\" vuol dire grazie, ma tra amici basta \"takk\"." },
+    {
+      "block": null,
+      "text": "In Islanda il cognome di solito è il nome del padre più \"son\" (figlio) o \"dóttir\" (figlia): per questo l'elenco del telefono è in ordine di nome."
+    },
+    { "block": null, "text": "L'Alþingi, il parlamento islandese, si riunì per la prima volta nel 930 a Þingvellir." },
+    { "block": null, "text": "La Ring Road, la strada 1, è lunga circa 1.320 km ed è stata completata nel 1974, con il ponte sullo Skeiðará." },
+    { "block": null, "text": "La Ring Road è asfaltata tutta solo dal 2019: l'ultimo tratto sterrato era nel fiordo di Berufjörður, a est." },
+    { "block": "is-ytri-tunga", "text": "Le foche di Ytri Tunga sono soprattutto foche comuni, che riposano sugli scogli con la bassa marea." },
+    {
+      "block": "is-djupalonssandur",
+      "text": "A Djúpalónssandur ci sono quattro pietre: Fullsterkur da 154 kg, Hálfsterkur da 100, Hálfdrættingur da 54 e Amlóði da 23."
+    },
+    {
+      "block": "is-djupalonssandur",
+      "text": "Per salire su una barca a remi di Dritvík bisognava sollevare almeno Hálfdrættingur, \"mezzo forte\", su una sporgenza all'altezza dei fianchi."
+    },
+    {
+      "block": "is-djupalonssandur",
+      "text": "Nel 2024 la tedesca Sandra Bradley è stata la prima donna al mondo a sollevare Fullsterkur, la pietra da 154 kg."
+    },
+    {
+      "block": null,
+      "text": "Nel romanzo di Jules Verne \"Viaggio al centro della Terra\" la discesa comincia dal vulcano Snæfellsjökull, che domina la penisola."
+    },
+    { "block": "is-kirkjufell", "text": "Kirkjufell è la \"montagna a forma di punta di freccia\" che compare nel Trono di Spade." },
+    { "block": "is-latrabjarg", "text": "Le scogliere di Látrabjarg sono lunghe 14 km e finiscono a Bjargtangar, il punto più occidentale d'Europa." },
+    { "block": "is-dynjandi", "text": "Dynjandi è larga circa 30 metri in cima e 60 alla base." },
+    { "block": null, "text": "Nelle leggende islandesi i troll diventano di pietra se li coglie la luce del sole." },
+    { "block": "is-kolugljufur", "text": "Kolugljúfur prende il nome dalla troll Kola, che secondo la leggenda viveva nel canyon." },
+    {
+      "block": "is-thingmannaa",
+      "text": "Il Vatnsfjörður, dove scorre il Þingmannaá, è una riserva naturale con uno dei boschi di betulle più belli dei Fiordi Occidentali."
+    },
+    { "block": "is-godafoss", "text": "Goðafoss e Aldeyjarfoss sono sullo stesso fiume, lo Skjálfandafljót." },
+    {
+      "block": "is-husavik",
+      "text": "Húsavík è la capitale islandese del whale watching, e dà il titolo a una canzone del film \"Eurovision Song Contest\" del 2020."
+    },
+    { "block": "is-leirhnjukur", "text": "La lava di Leirhnjúkur è uscita durante i \"fuochi di Krafla\", una serie di eruzioni tra il 1975 e il 1984." },
+    {
+      "block": "is-husavik",
+      "text": "A Húsavík c'è un monumento agli astronauti Apollo, che negli anni Sessanta si allenarono negli Highlands qui vicino."
+    },
+    {
+      "block": "is-studlagil",
+      "text": "Il canyon di Stuðlagil è diventato visibile solo dopo il 2009: con la diga di Kárahnjúkar l'acqua del fiume Jökla si è abbassata di 7–8 metri."
+    },
+    { "block": "is-studlagil", "text": "La diga principale di Kárahnjúkar è alta 193 metri." },
+    { "block": "is-hengifoss", "text": "Il lago Lagarfljót, vicino a Hengifoss, avrebbe un suo mostro: il Lagarfljótsormurinn, un serpente gigante." },
+    { "block": null, "text": "A settembre le notti tornano buie: è il mese in cui riprende la stagione dell'aurora boreale." },
+    { "block": null, "text": "La volpe artica è l'unico mammifero terrestre nativo dell'Islanda: c'era già prima dell'arrivo dei vichinghi." },
+    { "block": "is-stokksnes", "text": "Il villaggio vichingo sotto il Vestrahorn è una scenografia costruita per un film mai girato." },
+    { "block": "is-stokksnes", "text": "Il Vestrahorn è alto circa 450 metri." },
+    { "block": "is-jokulsarlon", "text": "Jökulsárlón è il lago più profondo d'Islanda: nel 2009 si sono misurati oltre 284 metri." },
+    { "block": "is-jokulsarlon", "text": "Jökulsárlón è quattro volte più grande che negli anni Settanta: il ghiacciaio si ritira e la laguna cresce." },
+    {
+      "block": "is-jokulsarlon",
+      "text": "A Jökulsárlón sono state girate scene di due film di James Bond: \"Bersaglio mobile\" (1985) e \"La morte può attendere\" (2002)."
+    },
+    { "block": null, "text": "Il Vatnajökull è il ghiacciaio più grande d'Europa per volume." },
+    { "block": "is-svartifoss", "text": "Il ponte sullo Skeiðará, vicino a Skaftafell, aprì il 14 luglio 1974: chiuse l'anello della Ring Road." },
+    {
+      "block": "is-skogafoss",
+      "text": "Skógafoss è alta circa 60 metri. Secondo la leggenda, dietro la cascata il vichingo Þrasi nascose un forziere d'oro."
+    },
+    {
+      "block": "is-strokkur",
+      "text": "Il Grande Geysir ha dato il nome a tutti i geyser del mondo; oggi erutta di rado, mentre lo Strokkur, lì accanto, salta ogni pochi minuti."
+    },
+    {
+      "block": "is-reynisfjara",
+      "text": "A Reynisfjara le onde anomale arrivano senza preavviso molto più in alto delle altre: ci sono stati incidenti anche mortali."
+    },
+    { "block": null, "text": "In Islanda la birra è stata vietata fino al 1° marzo 1989: oggi quel giorno si festeggia come \"giorno della birra\"." }
+  ],
+  "missions": [
+    { "block": "is-grabrok", "team": "La prima foto di gruppo in Islanda, sul bordo del cratere di Grábrók." },
+    { "block": "is-vidgelmir", "solo": "Dentro Víðgelmir, fotografa una stalattite di lava con la luce della tua torcia." },
+    { "block": "is-baldur", "team": "Foto di gruppo sul ponte del traghetto Baldur, con la baia alle spalle." },
+    { "block": "is-latrabjarg", "solo": "A Látrabjarg, fotografa l'oceano dal punto più occidentale d'Europa." },
+    { "block": "is-dynjandi", "team": "Foto di gruppo ai piedi di Dynjandi, dove arrivano gli spruzzi." },
+    { "block": "is-drangsnes", "solo": "Una foto dalla vasca calda di Drangsnes, con il mare dietro di te." },
+    { "block": "is-glaumbaer", "team": "Foto di gruppo davanti a una casa con il tetto d'erba a Glaumbær." },
+    { "block": "is-kalfshamarsvik", "solo": "Fotografa le colonne di basalto di Kálfshamarsvík dal basso." },
+    { "block": "is-aldeyjarfoss", "team": "Foto di gruppo davanti ad Aldeyjarfoss, tra le colonne di basalto." },
+    { "block": "is-dimmuborgir", "solo": "Trova a Dimmuborgir una roccia che sembra una faccia, e fotografala." },
+    { "block": "is-askja", "team": "Foto di gruppo davanti al cratere di Víti, con il lago color latte." },
+    { "block": "is-hverfjall", "team": "Foto di gruppo sul bordo del cratere di Hverfjall, all'alba." },
+    { "block": "is-hljodaklettar", "solo": "Fai l'eco a Hljóðaklettar e fotografa la roccia che ti ha risposto." },
+    { "block": "is-kerlingarfjoll", "team": "Foto di gruppo tra i vapori di Hveradalir." },
+    { "block": null, "solo": "Fotografa la pista di Kjölur senza nessuna auto in vista." },
+    { "block": "is-haifoss", "team": "Foto di gruppo con Háifoss alle spalle." },
+    { "block": "is-haifoss", "solo": "Fotografa Háifoss e Granni nella stessa inquadratura." },
+    { "block": "is-landmannalaugar", "team": "Foto di gruppo sulle montagne colorate di Landmannalaugar." },
+    { "block": "is-landmannalaugar", "solo": "Fotografa un pezzo di ossidiana lungo il sentiero (e lascialo lì)." },
+    { "block": null, "team": "Ultima foto di gruppo prima del volo: ognuno mima il suo momento preferito." },
+    { "block": null, "solo": "Fotografa lo scarpone più sporco del gruppo." },
+    { "block": "is-gerduberg", "team": "La prima foto di gruppo in Islanda, davanti alle colonne di Gerðuberg." },
+    { "block": "is-ytri-tunga", "solo": "Fotografa una foca a Ytri Tunga (da lontano, con lo zoom)." },
+    { "block": "is-kirkjufell", "team": "Foto di gruppo davanti al Kirkjufell, con le cascatelle." },
+    { "block": "is-djupalonssandur", "solo": "Prova a sollevare Amlóði, la pietra più leggera di Djúpalónssandur, e fatti fotografare." },
+    { "block": "is-thingmannaa", "team": "Foto di gruppo lungo il Þingmannaá, davanti a una cascata." },
+    { "block": "is-kolugljufur", "solo": "Trova una forma di troll in una roccia del canyon di Kolugljúfur e fotografala." },
+    { "block": "is-godafoss", "team": "Foto di gruppo con Goðafoss alle spalle." },
+    { "block": "is-aldeyjarfoss", "solo": "Fotografa le colonne di basalto di Aldeyjarfoss." },
+    { "block": "is-dettifoss", "team": "Foto di gruppo a Dettifoss, bagnati dagli spruzzi." },
+    { "block": "is-husavik", "solo": "Fotografa una balena, o il miglior pezzo di mare in cui ne hai cercata una." },
+    { "block": "is-studlagil", "team": "Foto di gruppo in fondo al canyon di Stuðlagil." },
+    { "block": "is-hengifoss", "solo": "Fotografa Hengifoss con le strisce rosse ben visibili." },
+    { "block": "is-stokksnes", "team": "Foto di gruppo sotto il Vestrahorn, a Stokksnes." },
+    { "block": "is-hvalnes", "solo": "Fotografa il faro arancione di Hvalnes (bonus se c'è una volpe)." },
+    { "block": "is-jokulsarlon", "team": "Foto di gruppo con un iceberg di Jökulsárlón alle spalle." },
+    { "block": "is-svartifoss", "solo": "Fotografa le colonne di basalto di Svartifoss dal basso." },
+    { "block": "is-seljalandsfoss", "team": "Foto di gruppo dietro la cascata di Seljalandsfoss." },
+    { "block": "is-strokkur", "solo": "Fotografa lo Strokkur nel momento esatto dell'eruzione." },
+    { "block": null, "team": "Ultima foto di gruppo a Reykjavík, prima di dormire." }
+  ],
+  "bingo": [
+    "Pecore in mezzo alla strada",
+    "Cavallo islandese",
+    "Ponte a una corsia",
+    "Arcobaleno",
+    "Volpe artica",
+    "Foca",
+    "Chiesetta con il tetto rosso",
+    "Vapore che esce dal terreno",
+    "Qualcuno dice \"takk\"",
+    "Hot dog islandese mangiato",
+    "Iceberg",
+    "Nome di posto impronunciabile",
+    "Faro arancione",
+    "Qualcuno dice \"wow\" tre volte di fila",
+    "Pausa caffè con vista",
+    "Aurora boreale"
+  ]
+}
