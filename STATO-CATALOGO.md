@@ -23,9 +23,9 @@ Branch `claude/catalogo-nuova-zelanda`, folder `nuova-zelanda-sud`. Not online a
 
 Good to know:
 
-- **Check before publishing:** the Haast Pass road (SH6, Makarora to Haast) was closed by slips from 5 December 2026 and no reopening notice was found on 23 December. The 15-day route uses it on day 5. The texts tell people to check the road.
+- The Haast Pass road (SH6, Makarora to Haast) was closed by slips on 5 December 2026 and reopened the same day at 13:00, with slower speeds where a bridge is damaged (NZTA traffic bulletin, read on 23 December). The 15-day route uses it on day 5. It can close again after heavy rain: the texts tell people to check the road.
 - Prices to find: the evening penguin visit at Oamaru (its site was not readable). Cost per day is empty for the three routes: it needs real quotes for car and hotels.
-- Not readable from the cloud: nzta.govt.nz, mpi.govt.nz, newzealand.com, teara.govt.nz, nzhistory.govt.nz. Their facts come from other official pages, or were left out.
+- Road news: `journeys.nzta.govt.nz/traffic-bulletins` opens from the cloud. Not readable from there: nzta.govt.nz, mpi.govt.nz, newzealand.com, teara.govt.nz, nzhistory.govt.nz. Their facts come from other official pages, or were left out.
 - The server's times are optimistic. On the Milford days `drive_h` is set by hand to 5, because the park says 2.5 hours each way.
 - Climbs (`up_m`) are unknown for all walks: the park pages do not give them.
 - The star photo was taken in the Hooker valley, inside the same dark sky reserve as Tekapo.
