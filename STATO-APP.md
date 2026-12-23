@@ -10,7 +10,7 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 1 | Catalogue format and validator | Online, now format 2 |
 | 2 | Six questions, up to three proposals, no AI | Online |
 | 3, part 1 | A proposal and a date become a complete trip, with a link | Online |
-| 3, part 2 | Database: private links | **Written and tested, not online.** Branch `claude/project-thread-4xlyg0`. Waits for Daniele's Firebase project |
+| 3, part 2 | Database: private links | **Written and tested, not online.** Branch `claude/project-thread-4xlyg0`. Waits for Daniele's ok to publish |
 | 4 | AI, with cost limits | To do. Scope in the brief (Daniele has it, not in the repository) |
 | 5 | Privacy page and final security check | To do |
 
@@ -43,17 +43,18 @@ Decided with Daniele (December 2026): pay-as-you-go plan, a few cents a month at
 
 ### Missing before it goes online
 
-1. Daniele creates the Firebase project: Blaze plan, Firestore Standard in `europe-west8` in production mode, Google sign-in, `danibigjack.github.io` among the authorised domains, a web app.
-2. Their ok to put the `firebaseConfig` values in `config.js`, which is public. **Now they are empty, so nothing can be created: do not merge into `main` like this.**
-3. They paste the rules in the console, and add the TTL policy: collection group `viaggi`, field `scade`.
-4. They open `?daniele`, sign in, and create the document in `organizzatori` with the code shown there.
-5. Limit the web key to the site address and to the Firebase services.
-6. Try everything once on the real database: only the emulator has been used so far.
+Done: Daniele created the Firebase project (Blaze). The rules are published, Google sign-in is on and the site is an authorised domain. Creating, opening and deleting a trip, and the refusals, were tried on the real database (23 December 2026); the test trips were deleted.
+
+1. Daniele's ok to put the `firebaseConfig` values in `config.js`, which is public, and to publish. They have the values (Firebase console, Project settings). **Now they are empty, so nothing can be created: do not merge into `main` like this.**
+2. Daniele confirms that the database is in `europe-west8`: it cannot be changed later.
+3. TTL policy in the Google Cloud console: collection group `viaggi`, field `scade`. Not confirmed yet. It can wait: no trip expires before 12 months.
+4. After publishing, Daniele opens `?daniele`, signs in, and creates the document in `organizzatori` with the code shown there.
+5. Limit the web key to the site address (and to the project's `firebaseapp.com` address, which the sign-in window uses).
 
 ## Not tested
 
 - A real iPhone (Safari), and the interactive map there.
-- The real Firestore and the real Google sign-in window: tried only on the emulator.
+- The real Google sign-in window of `?daniele`: tried only on the emulator, because a cloud chat cannot reach it.
 
 ## Known points
 
