@@ -40,6 +40,20 @@ window.DISEGNI = ({ sky, water, range, sun, wrap, grad, rng, birds, stars, C }) 
         `<path d="M0,190 Q120,170 240,182 T400,172 L400,240 L0,240Z" fill="#d9c09a"/><path d="M0,190 Q120,170 240,182 T400,172" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>` +
         masso(300, 172, 16) + masso(238, 178, 22) + masso(150, 186, 34) + masso(66, 194, 24) + masso(344, 196, 28) + birds(196, 60), 'Grandi massi rotondi sulla spiaggia');
     },
+    specchio() {
+      const s = sky([[0, '#5d8fbd'], [.55, '#cfe3ee'], [1, '#f4e3cf']]), g = grad([[0, '#a9c6d6'], [1, '#35586c']]);
+      const monti = range(120, [[60, 50, 190], [330, 56, 210]], '#7f9db0', 40) + range(120, [[164, 92, 170], [250, 78, 160]], '#4f7089', 40);
+      const bosco = Array.from({ length: 21 }, (_, i) => conifera(i * 20, 124, .62 + (i * 7 % 5) * .1, i % 2 ? '#2c5140' : '#24443a')).join('');
+      return wrap([s.def, g.def], s.svg + monti + bosco + `<rect x="0" y="122" width="400" height="118" fill="url(#${g.id})"/><g transform="matrix(1 0 0 -.9 0 232)" opacity=".5">${monti}${bosco}</g>` +
+        `<path d="M40,150 h60 M250,162 h80 M130,186 h50 M300,206 h44 M60,214 h38" stroke="#fff" stroke-width="1.8" opacity=".5"/><path d="M0,240 L0,212 Q50,206 84,226 L100,240Z" fill="#3f5a38"/>` + [8, 20, 34, 50, 66].map((x, i) => `<path d="M${x},226 q${i - 2},-20 ${i * 2 - 5},-34" stroke="#6f8a4c" stroke-width="3" fill="none"/>`).join('') + birds(286, 34), 'Lago scuro che riflette le montagne innevate');
+    },
+    castello() {
+      const s = sky([[0, '#86b4d2'], [1, '#eef1e4']]);
+      const sasso = (x, y, w, h) => `<path d="M${x},${y} Q${x - w * .06},${y - h * .7} ${x + w * .2},${y - h * .94} Q${x + w * .5},${y - h * 1.1} ${x + w * .78},${y - h * .86} Q${x + w * 1.08},${y - h * .5} ${x + w},${y}Z" fill="#b3aea2"/><path d="M${x + w * .2},${y - h * .94} Q${x + w * .5},${y - h * 1.1} ${x + w * .78},${y - h * .86} Q${x + w * .56},${y - h * .72} ${x + w * .5},${y} L${x},${y} Q${x - w * .06},${y - h * .7} ${x + w * .2},${y - h * .94}Z" fill="#cdc8bb"/><path d="M${x + w * .08},${y - h * .5} Q${x + w * .4},${y - h * .42} ${x + w * .9},${y - h * .52} M${x + w * .06},${y - h * .26} Q${x + w * .5},${y - h * .18} ${x + w * .96},${y - h * .28}" stroke="#8d887c" stroke-width="2" fill="none"/>`;
+      return wrap([s.def], s.svg + range(132, [[70, 74, 220], [330, 82, 230]], '#8fa9b8', 60) + `<path d="M0,132 Q110,86 220,118 T400,112 L400,240 L0,240Z" fill="#a5a868"/>` +
+        sasso(96, 134, 40, 34) + sasso(140, 130, 56, 60) + sasso(200, 128, 44, 44) + sasso(250, 130, 60, 54) + `<path d="M0,172 Q130,138 260,164 T400,156 L400,240 L0,240Z" fill="#8f9a55"/>` +
+        sasso(22, 196, 74, 66) + sasso(286, 194, 92, 84) + `<path d="M196,240 Q214,206 188,184 Q170,168 196,150" stroke="#e2d3ab" stroke-width="7" fill="none" stroke-linecap="round"/><g transform="translate(212 196)"><path d="M0,0 v-26 h6 v26Z" fill="#7a3f2a"/><circle cx="3" cy="-30" r="5" fill="#7a3f2a"/></g>` + birds(186, 44), 'Grandi rocce di calcare grigio tra i prati di montagna');
+    },
     felci() {
       const s = sky([[0, '#cfe0d2'], [1, '#eef3e2']]), g = grad([[0, '#8fdcdc'], [1, '#3aa6b4']]);
       return wrap([s.def, g.def], s.svg + `<path d="M0,40 Q90,20 160,60 L176,150 L0,170Z" fill="#5d8a5c"/><path d="M400,30 Q320,16 246,58 L228,150 L400,170Z" fill="#4f7c53"/>` +

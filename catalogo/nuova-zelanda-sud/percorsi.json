@@ -75,7 +75,7 @@
         },
         {
           "title": "Il passo e il lago di Wānaka",
-          "art": "laghi",
+          "art": "specchio",
           "base": "wanaka",
           "stops": [
             {
@@ -100,6 +100,7 @@
           "title": "Milford Sound",
           "art": "fiordo",
           "base": "te-anau",
+          "drive_h": 5,
           "plan_b": "Se la Milford Road è chiusa si resta a Te Anau: barca sul lago e grotte lucenti, e la crociera a Milford si prova la mattina dopo. Chi non vuole guidare va in pullman da Te Anau.",
           "stops": [
             {
@@ -243,7 +244,7 @@
         },
         {
           "title": "Il passo di Arthur",
-          "art": "massi",
+          "art": "castello",
           "base": "christchurch",
           "plan_b": "Se la strada del passo è chiusa per frane o neve si torna per il Lewis Pass, più a nord: è più lunga, si parte presto.",
           "stops": [
@@ -317,7 +318,7 @@
         },
         {
           "title": "Attraverso le Alpi",
-          "art": "massi",
+          "art": "castello",
           "base": "hokitika",
           "plan_b": "Se il passo di Arthur è chiuso si prende il Lewis Pass, più a nord: è più lunga e si saltano le soste.",
           "stops": [
@@ -349,7 +350,7 @@
         },
         {
           "title": "Lo specchio, la costa e il passo di Haast",
-          "art": "laghi",
+          "art": "specchio",
           "base": "wanaka",
           "plan_b": "Se la SH6 di Haast è chiusa per frane non c'è una deviazione corta: si torna a est per il passo di Arthur e si dorme a Tekapo. Lo stato della strada si guarda già la sera prima.",
           "stops": [
@@ -401,6 +402,7 @@
           "title": "Milford Sound",
           "art": "fiordo",
           "base": "te-anau",
+          "drive_h": 5,
           "plan_b": "Se la Milford Road è chiusa si resta a Te Anau, e la crociera si prova la mattina dopo rinunciando a Dunedin. Chi non vuole guidare va in pullman da Te Anau.",
           "stops": [
             {

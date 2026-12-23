@@ -6,8 +6,8 @@
     "Leggende e curiosità dell'Isola del Sud, un capitolo per luogo."
   ],
   "animal": {
-    "k": "pinguino",
-    "testo": "Sul retro del libro, il pinguino blu: il più piccolo del mondo, che torna a casa solo quando fa buio."
+    "k": "aquila",
+    "testo": "Sul retro del libro, l'aquila di Haast: la più grande mai esistita. Viveva solo sull'Isola del Sud e si è estinta intorno al 1445."
   },
   "plates": {
     "christchurch": [
@@ -19,7 +19,7 @@
       0
     ],
     "kura-tawhiti": [
-      "massi",
+      "castello",
       0
     ],
     "devils-punchbowl": [
@@ -39,7 +39,7 @@
       0
     ],
     "matheson": [
-      "laghi",
+      "specchio",
       0
     ],
     "costa-haast": [
@@ -51,7 +51,7 @@
       1
     ],
     "wanaka": [
-      "laghi",
+      "specchio",
       1
     ],
     "arrowtown": [
@@ -80,7 +80,7 @@
     ],
     "moeraki": [
       "massi",
-      1
+      0
     ],
     "oamaru": [
       "pinguini",
