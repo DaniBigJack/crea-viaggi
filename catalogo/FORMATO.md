@@ -70,6 +70,15 @@ Each day: `title`, `art`, `base` (`null` only on the last day), `stops` (`{ "blo
 
 A route is refused if one of its months is not in the `months` of a stop that is not optional.
 
+## Matching
+
+`abbina.js` turns the six answers into at most `options_max` ready routes, without AI. Numbers are in `matching` in `regole.json`; `node strumenti/prova-abbina.js` tests them.
+
+- Refused outright: month not in the route; length off by more than `days_shift`; opposite climate (hot/cold); two budget bands too dear; too tiring.
+- `tmax_c` `[16, 26]`: below 16 is cold, from 26 is hot, by the average maximum of the month. `budget_day_eur`: the edges between low, medium and high.
+- Too tiring: a stop above the chosen effort stays only if it is `optional` with an `alternative`. Otherwise it is taken out and the app says so. The route is refused if that empties a day, takes out more than `removed_max` stops, or takes out the stop on the route's cover photo.
+- The rest gives `points`. Below `points_min` a route is not shown: fewer options are better than bad ones. An unknown price gets half the points and the app says it is unknown.
+
 ## Extras
 
 Quiz, facts and missions carry `block` (a ready block or a draft) or `null` when they are about the whole country. Show only those whose block is in the trip.

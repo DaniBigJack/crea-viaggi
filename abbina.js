@@ -1,0 +1,103 @@
+// Dalle sei risposte ai viaggi pronti del catalogo, senza AI. Solo calcoli: niente pagina, niente rete.
+// I numeri stanno in catalogo/regole.json ("matching"), le regole sono spiegate in catalogo/FORMATO.md.
+(function (root) {
+  const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  const fascia = (v, [a, b], sopra) => sopra ? (v < a ? 0 : v < b ? 1 : 2) : (v <= a ? 0 : v <= b ? 1 : 2);
+  const fasciaBudget = (eur, R) => eur == null ? null : fascia(eur, R.budget_day_eur);          // 0 basso, 1 medio, 2 alto
+  const fasciaClima = (tmax, R) => fascia(tmax, R.tmax_c, true);                                // 0 freddo, 1 mite, 2 caldo
+
+  // Le tappe del percorso per questo mese e questa fatica. null = il percorso non si può adattare.
+  function adatta(route, D, r, R) {
+    const tolte = [];
+    let fuori = 0;
+    const days = route.days.map(d => ({ ...d, tappe: d.stops.map(s => ({ b: D.blocks[s.block], at: s.at })).filter(({ b }) => {
+      const mese = b.months.includes(r.mese), facile = b.difficulty <= r.fatica;
+      if (mese && (facile || (b.optional && b.alternative))) return true;
+      tolte.push({ b, perche: mese ? 'fatica' : 'mese' });
+      if (!b.optional) fuori++;
+      return false;
+    }) }));
+    if (fuori > R.removed_max) return null;
+    if (tolte.some(t => !t.b.optional && t.b.photo === route.photo)) return null;
+    if (days.some((d, i) => route.days[i].stops.length && !d.tappe.length)) return null;
+    const ferme = days.flatMap(d => d.tappe).filter(t => !t.b.optional).map(t => t.b.difficulty);
+    // Se qualcosa cambia, la fatica è quella delle tappe rimaste; altrimenti quella del percorso
+    const cambia = tolte.some(t => t.perche === 'fatica') || route.difficulty > r.fatica;
+    const fatica = cambia ? Math.max(1, ...ferme) : route.difficulty;
+    return fatica > r.fatica ? null : { days, tolte, fatica };
+  }
+
+  // r = { mese 1-12, giorni, budget 0-2, clima 0-2, selvaggio 1-5, fatica 1-5 }
+  function valuta(route, D, r, R) {
+    if (!route.months.includes(r.mese)) return null;
+    const scarto = route.days.length - r.giorni;
+    if (Math.abs(scarto) > R.days_shift) return null;
+    const tmax = D.dest.climate.tmax_c[r.mese - 1], tmin = D.dest.climate.tmin_c[r.mese - 1];
+    const dClima = Math.abs(fasciaClima(tmax, R) - r.clima);
+    if (dClima === 2) return null;
+    const fb = fasciaBudget(route.budget_day_eur, R), dBudget = fb == null ? null : fb - r.budget;
+    if (dBudget === 2) return null;
+    const a = adatta(route, D, r, R);
+    if (!a) return null;
+    const P = R.points;
+    const punti = P.climate * (dClima ? .4 : 1)
+      + P.budget * (dBudget == null ? .5 : dBudget > 0 ? .3 : dBudget < 0 ? .8 : 1)
+      + P.wild * (1 - Math.abs(route.wild - r.selvaggio) / 4)
+      + P.effort * (1 - (r.fatica - a.fatica) * .2)
+      + P.days * (scarto ? .5 : 1);
+    if (punti < R.points_min) return null;
+    const tappe = a.days.flatMap(d => d.tappe);
+    return {
+      id: route.id, route, D, punti, scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), dBudget, ...a,
+      facoltative: tappe.filter(t => t.b.optional).map(t => t.b),
+      oltre: a.days.filter(d => d.over_limit).length,
+      ingressi: tappe.filter(t => !t.b.optional && t.b.cost_eur).reduce((s, t) => s + t.b.cost_eur, 0),
+      senzaPrezzo: tappe.filter(t => t.b.cost_eur == null).map(t => t.b)
+    };
+  }
+
+  function proponi(cat, r) {
+    const R = cat.regole.matching;
+    return cat.destinazioni.flatMap(D => D.routes.map(x => valuta(x, D, r, R))).filter(Boolean)
+      .sort((a, b) => b.punti - a.punti).slice(0, R.options_max);
+  }
+
+  // Se non esce niente: quali risposte, cambiate il meno possibile, fanno uscire un viaggio? Prima una sola, poi due, poi tre…
+  // Restituisce [{ cambi: { campo: valore }, o: proposta }], al massimo una volta lo stesso viaggio.
+  function quasi(cat, r) {
+    const R = cat.regole.matching, da = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+    const campi = { giorni: da(...R.days), mese: da(1, 12), clima: da(0, 2), fatica: da(1, 5), budget: da(0, 2), selvaggio: da(1, 5) };
+    // Quanto pesa un cambio: un giorno, un mese o un gradino di fatica contano 1, le risposte a tre scelte di più
+    const peso = { giorni: 1, mese: 1, clima: 2, fatica: 1, budget: 2, selvaggio: 1 };
+    const mosse = Object.entries(campi).flatMap(([k, vv]) => vv.filter(v => v !== r[k]).map(v => {
+      const d = Math.abs(v - r[k]);
+      return { k, v, c: peso[k] * (k === 'mese' ? Math.min(d, 12 - d) : d) };
+    }));
+    const cerca = prove => {
+      const visti = new Map();
+      for (const p of prove.sort((a, b) => a.c - b.c)) for (const o of proponi(cat, { ...r, ...p.cambi })) if (!visti.has(o.id)) visti.set(o.id, { cambi: p.cambi, o });
+      return [...visti.values()].slice(0, R.options_max);
+    };
+    // Ogni giro aggiunge un cambio su una risposta non ancora toccata
+    let prove = [{ c: 0, cambi: {}, da: 0 }];
+    for (let giro = 0; giro < 4; giro++) {
+      prove = prove.flatMap(p => mosse.slice(p.da).flatMap((m, i) => m.k in p.cambi ? [] : [{ c: p.c + m.c, cambi: { ...p.cambi, [m.k]: m.v }, da: p.da + i + 1 }]));
+      const trovati = cerca(prove);
+      if (trovati.length) return trovati;
+    }
+    return [];
+  }
+
+  // Unisce i file del catalogo. leggi(percorso) restituisce il JSON.
+  async function carica(leggi) {
+    const [indice, regole] = await Promise.all([leggi('indice.json'), leggi('regole.json')]);
+    const destinazioni = await Promise.all(indice.destinations.map(async id => {
+      const [dest, bl, ro, fo] = await Promise.all(['destinazione', 'blocchi', 'percorsi', 'foto'].map(f => leggi(`${id}/${f}.json`)));
+      return { id, dest, routes: ro.routes, photos: fo.photos, blocks: Object.fromEntries(bl.blocks.map(b => [b.id, b])), bases: Object.fromEntries(dest.bases.map(b => [b.id, b])) };
+    }));
+    return { regole, destinazioni };
+  }
+
+  const api = { MESI, proponi, quasi, carica };
+  if (typeof module === 'object') module.exports = api; else root.Abbina = api;
+})(this);
