@@ -16,9 +16,10 @@ Branch `claude/catalogo-nuova-zelanda`, folder `nuova-zelanda-sud`. Not online a
 
 - Why the whole South Island: one airport (Christchurch) reaches everything, and the three routes cut it into a short south, a short north and a long loop, so no trip has to see it all.
 - Ready: 26 places, 12 drafts, 3 car routes: 9 days (Christchurch to Queenstown, no way back), 11 days (whales and Abel Tasman) and 15 days (big loop). Months: November to April, the long one until March. Entry rules (NZeTA, visitor levy, border declaration, Australia transit), driving, embassy, book, quiz, map, 14 drawings, driving times. All `researched`. No ferries, so `collegamenti.json` is empty.
-- **Missing: the 26 photos.** `foto-da-scaricare.json` lists page, author and licence for each place, with spares. None has been seen yet: they were chosen from title and description, so look at each one. Download them from Daniele's computer, then delete that list when `foto.json` is complete.
+- **Missing: the 26 photos.** `foto-da-scaricare.json` lists page, author and licence for each place, with spares. None has been seen yet: they were chosen from title and description, so look at each one. For `devils-punchbowl` the titles only say "walking track": check that the waterfall is in the picture, or look for another. Download them from Daniele's computer, then delete that list when `foto.json` is complete.
 - With placeholder photos, in a separate copy, the validator, `prova-componi.js` (18 of 18), the three trips, the book and the six questions at 390x844 passed. `prova-abbina.js` gives 16 of 18: see the request below. The online map was not tested there.
 - Then: photos and credits, id in `indice.json`, `build.ps1`, tests, and Daniele's ok to publish.
+- Trial numbers: about 45 minutes for everything except photos.
 
 Good to know:
 
