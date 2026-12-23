@@ -17,9 +17,10 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 ## Gaps
 
-- Entry rules (`entry`) are missing for all three destinations.
+- Entry rules (`entry`) of `albania-sud`, `croazia` and `islanda` were checked on 2026-12-23. Check them again before a trip.
 - 11 places in Croatia and 18 in Iceland are marked `visited`: Daniele should confirm them. None has a `tip` yet.
-- Cost per day is missing for the Croatia and Iceland routes. Book chapters are not checked against a source.
+- Cost per day is missing for the Croatia and Iceland routes: the official sources give only national averages, not the cost of these routes.
+- Book chapters: 68 of 70 are checked against a source. Two legends are still `checked: false`: the dragon (`albania-sud`, `syri`) and the pasha's chicken (`croazia`, `zagreb`). Many sites tell them, but no page was read directly.
 
 ## Requests to the other chat
 
