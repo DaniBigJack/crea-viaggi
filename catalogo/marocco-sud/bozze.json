@@ -1,0 +1,114 @@
+{
+  "format": 2,
+  "drafts": [
+    {
+      "id": "ma-ourika",
+      "destination": "marocco-sud",
+      "base": "marrakech",
+      "name": "Valle dell'Ourika e Setti Fatma",
+      "category": "cascata",
+      "ll": [
+        31.2256,
+        -7.6758
+      ],
+      "text": "Una valle verde a circa un'ora da Marrakech, con ristoranti sul fiume e cascate. Da verificare: stato del sentiero e guide ufficiali.",
+      "level": "researched"
+    },
+    {
+      "id": "ma-tinmel",
+      "destination": "marocco-sud",
+      "base": "marrakech",
+      "name": "Moschea di Tinmel",
+      "category": "storia",
+      "ll": [
+        30.9848,
+        -8.2284
+      ],
+      "text": "Una moschea del XII secolo sull'Atlante, in gran parte crollata nel terremoto del 2023 e in restauro. Da verificare quando riapre.",
+      "level": "researched"
+    },
+    {
+      "id": "ma-tizi-n-test",
+      "destination": "marocco-sud",
+      "base": "taroudant",
+      "name": "Tizi n'Test",
+      "category": "passo",
+      "text": "Il passo a più di 2.000 metri sulla vecchia strada tra Marrakech e Taroudant, stretta e tortuosa. Da verificare lo stato dopo il terremoto del 2023.",
+      "level": "researched"
+    },
+    {
+      "id": "ma-taourirt",
+      "destination": "marocco-sud",
+      "base": "ouarzazate",
+      "name": "Kasbah di Taourirt",
+      "category": "kasbah",
+      "ll": [
+        30.9201,
+        -6.8994
+      ],
+      "text": "La grande kasbah dei Glaoui a Ouarzazate, danneggiata dal terremoto del 2023. Da verificare se è aperta e quanto costa.",
+      "level": "researched"
+    },
+    {
+      "id": "ma-fint",
+      "destination": "marocco-sud",
+      "base": "ouarzazate",
+      "name": "Oasi di Fint",
+      "category": "oasi",
+      "ll": [
+        30.821,
+        -6.9497
+      ],
+      "text": "Un'oasi tra rocce nere a circa 10 km da Ouarzazate. Da verificare lo stato della pista per un'auto normale.",
+      "level": "researched"
+    },
+    {
+      "id": "ma-khamlia",
+      "destination": "marocco-sud",
+      "base": "merzouga",
+      "name": "Khamlia, la musica gnawa",
+      "category": "villaggio",
+      "text": "Il villaggio dei musicisti gnawa vicino a Merzouga. Da verificare orari e prezzo dei concerti.",
+      "level": "researched"
+    },
+    {
+      "id": "ma-tamegroute",
+      "destination": "marocco-sud",
+      "base": "nkob",
+      "name": "Tamegroute, ceramica verde e biblioteca",
+      "category": "villaggio",
+      "ll": [
+        30.2667,
+        -5.6667
+      ],
+      "text": "Forni della ceramica verde e un'antica biblioteca, a sud di Zagora. Lontana dai viaggi pronti: da verificare orari e accesso alla biblioteca.",
+      "level": "researched"
+    },
+    {
+      "id": "ma-erg-chigaga",
+      "destination": "marocco-sud",
+      "base": "nkob",
+      "name": "Dune dell'Erg Chigaga",
+      "category": "deserto",
+      "ll": [
+        29.8278,
+        -6.25
+      ],
+      "text": "Dune remote a circa 60 km da M'Hamid, solo in 4x4 con guida. Da verificare prezzo e chi organizza.",
+      "level": "researched"
+    },
+    {
+      "id": "ma-imouzzer",
+      "destination": "marocco-sud",
+      "base": "agadir",
+      "name": "Imouzzer Ida Outanane",
+      "category": "cascata",
+      "ll": [
+        30.6722,
+        -9.4808
+      ],
+      "text": "Un villaggio del miele oltre Paradise Valley, con il souk del giovedì. Le cascate si vedono di solito solo da gennaio a marzo: da verificare.",
+      "level": "researched"
+    }
+  ]
+}

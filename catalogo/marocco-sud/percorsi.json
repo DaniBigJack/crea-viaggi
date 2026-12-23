@@ -1,0 +1,521 @@
+{
+  "format": 2,
+  "routes": [
+    {
+      "id": "ma-atlante-e-vento",
+      "name": "Atlante e vento",
+      "text": "Il viaggio corto e leggero: tre giorni a Marrakech e dintorni, due notti in montagna ai piedi del Toubkal, due a Essaouira. Poca guida e nessun deserto.",
+      "photo": "essaouira-medina",
+      "months": [
+        3,
+        4,
+        5,
+        10,
+        11
+      ],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "RAK",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Marrakech",
+          "art": "medina",
+          "base": "marrakech",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Palazzi, maioliche e la grande piazza",
+          "art": "zellige",
+          "base": "marrakech",
+          "stops": [
+            {
+              "block": "ma-ben-youssef",
+              "at": "09:00"
+            },
+            {
+              "block": "ma-bahia",
+              "at": "11:00"
+            },
+            {
+              "block": "ma-jemaa-el-fna",
+              "at": "17:30"
+            }
+          ]
+        },
+        {
+          "title": "Le cascate e i macachi",
+          "art": "cascatais",
+          "base": "marrakech",
+          "stops": [
+            {
+              "block": "ma-ouzoud",
+              "at": "08:00"
+            }
+          ],
+          "vehicle": "guided"
+        },
+        {
+          "title": "Il giardino blu, poi si sale",
+          "art": "atlante",
+          "base": "imlil",
+          "waiting": [
+            "ma-ourika"
+          ],
+          "plan_b": "Se in montagna c'è brutto tempo si parte il giorno dopo e si resta tra i souk di Marrakech.",
+          "stops": [
+            {
+              "block": "ma-majorelle",
+              "at": "08:00"
+            },
+            {
+              "block": "ma-tombe-saadiane",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "A piedi tra i noci",
+          "art": "atlante",
+          "base": "imlil",
+          "plan_b": "Con neve o temporali si resta in paese, con un tè e la vista sulle cime: la guida dice quando si può uscire.",
+          "stops": [
+            {
+              "block": "ma-imlil",
+              "at": "09:00"
+            }
+          ]
+        },
+        {
+          "title": "Dalla montagna all'oceano",
+          "art": "oceano",
+          "base": "essaouira",
+          "plan_b": "Quasi quattro ore di strada: si parte dopo colazione, con una sosta a metà. Con vento forte si cammina solo nella parte vicina alla medina.",
+          "stops": [
+            {
+              "block": "ma-essaouira-spiaggia",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "La città bianca e blu",
+          "art": "oceano",
+          "base": "essaouira",
+          "stops": [
+            {
+              "block": "ma-essaouira-medina",
+              "at": "09:30"
+            }
+          ]
+        },
+        {
+          "title": "Ritorno a Marrakech e volo",
+          "art": "medina",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "ma-dune-e-kasbah",
+      "name": "Dune e kasbah",
+      "text": "Il giro classico, senza correre: Marrakech, il passo, i villaggi di terra, le gole e una notte in più davanti alle dune. Si torna lungo il Drâa, da una strada diversa.",
+      "photo": "erg-chebbi",
+      "months": [
+        3,
+        4,
+        10,
+        11
+      ],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "car",
+      "airport": "RAK",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, alberghi e campo nel deserto.",
+      "days": [
+        {
+          "title": "Arrivo a Marrakech",
+          "art": "medina",
+          "base": "marrakech",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Marrakech, un labirinto di vicoli",
+          "art": "zellige",
+          "base": "marrakech",
+          "stops": [
+            {
+              "block": "ma-majorelle",
+              "at": "08:00"
+            },
+            {
+              "block": "ma-ben-youssef",
+              "at": "10:30"
+            },
+            {
+              "block": "ma-jemaa-el-fna",
+              "at": "17:30"
+            }
+          ]
+        },
+        {
+          "title": "Oltre l'Atlante, fino al villaggio di terra",
+          "art": "atlante",
+          "base": "ait-benhaddou",
+          "drive_h": 4.5,
+          "plan_b": "Se nevica o il passo è chiuso, si resta a Marrakech un giorno in più e si parte appena riapre: non ci sono altre strade veloci per Ouarzazate.",
+          "stops": [
+            {
+              "block": "ma-tizi-n-tichka",
+              "at": "10:00"
+            },
+            {
+              "block": "ma-telouet"
+            },
+            {
+              "block": "ma-ait-benhaddou",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "La strada delle kasbah",
+          "art": "ksar",
+          "base": "boumalne",
+          "waiting": [
+            "ma-taourirt",
+            "ma-fint"
+          ],
+          "plan_b": "Se il fiume è alto si salta la salita nelle gole e si passa più tempo nel palmeto di Skoura.",
+          "stops": [
+            {
+              "block": "ma-amridil",
+              "at": "10:15"
+            },
+            {
+              "block": "ma-dades",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Dalle gole alle dune",
+          "art": "gola",
+          "base": "merzouga",
+          "plan_b": "Con temporali non si entra nella gola: si prosegue verso Merzouga e si arriva con la luce. È la giornata di guida più lunga: due pause e niente notte.",
+          "stops": [
+            {
+              "block": "ma-todra",
+              "at": "09:15"
+            }
+          ]
+        },
+        {
+          "title": "Un giorno di sabbia",
+          "art": "dune",
+          "base": "merzouga",
+          "waiting": [
+            "ma-khamlia"
+          ],
+          "plan_b": "Con vento di sabbia si rimanda la salita al mattino dopo, all'alba, e si passa la giornata in paese.",
+          "stops": [
+            {
+              "block": "ma-erg-chebbi",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Mercato, montagne nere e 45 kasbah",
+          "art": "oasi",
+          "base": "nkob",
+          "stops": [
+            {
+              "block": "ma-rissani",
+              "at": "09:15"
+            },
+            {
+              "block": "ma-nkob",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "Il palmeto del Drâa e il cinema",
+          "art": "oasi",
+          "base": "ouarzazate",
+          "plan_b": "Se fa caldo o si è stanchi si saltano gli studi e ci si riposa a Ouarzazate.",
+          "stops": [
+            {
+              "block": "ma-tamnougalt",
+              "at": "10:00"
+            },
+            {
+              "block": "ma-atlas-studios",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Di nuovo sul passo, fino a Marrakech",
+          "art": "atlante",
+          "base": "marrakech",
+          "drive_h": 4.5,
+          "plan_b": "Se il passo rallenta il viaggio, il palazzo si visita la mattina dopo, prima del volo. Se è chiuso per neve, si aspetta a Ouarzazate.",
+          "stops": [
+            {
+              "block": "ma-bahia",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Ultimo tè e volo",
+          "art": "medina",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "ma-deserto-e-oceano",
+      "name": "Dal deserto all'oceano",
+      "text": "Il viaggio grande: le dune, poi il granito rosa di Tafraoute, le scogliere e la città del vento. Due settimane per attraversare tutto il sud, e Marrakech come gran finale.",
+      "photo": "ait-benhaddou",
+      "months": [
+        3,
+        4,
+        10,
+        11
+      ],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "car",
+      "airport": "RAK",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, alberghi e campo nel deserto.",
+      "days": [
+        {
+          "title": "Arrivo a Marrakech",
+          "art": "medina",
+          "base": "marrakech",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Oltre l'Atlante, fino al villaggio di terra",
+          "art": "atlante",
+          "base": "ait-benhaddou",
+          "drive_h": 4.5,
+          "plan_b": "Se nevica o il passo è chiuso, si resta a Marrakech un giorno in più e si parte appena riapre: non ci sono altre strade veloci per Ouarzazate.",
+          "stops": [
+            {
+              "block": "ma-tizi-n-tichka",
+              "at": "10:00"
+            },
+            {
+              "block": "ma-telouet"
+            },
+            {
+              "block": "ma-ait-benhaddou",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "La strada delle kasbah",
+          "art": "ksar",
+          "base": "boumalne",
+          "waiting": [
+            "ma-taourirt",
+            "ma-fint"
+          ],
+          "plan_b": "Se il fiume è alto si salta la salita nelle gole e si passa più tempo nel palmeto di Skoura.",
+          "stops": [
+            {
+              "block": "ma-amridil",
+              "at": "10:15"
+            },
+            {
+              "block": "ma-dades",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Dalle gole alle dune",
+          "art": "gola",
+          "base": "merzouga",
+          "plan_b": "Con temporali non si entra nella gola: si prosegue verso Merzouga e si arriva con la luce. È la giornata di guida più lunga: due pause e niente notte.",
+          "stops": [
+            {
+              "block": "ma-todra",
+              "at": "09:15"
+            }
+          ]
+        },
+        {
+          "title": "Un giorno di sabbia",
+          "art": "dune",
+          "base": "merzouga",
+          "waiting": [
+            "ma-khamlia"
+          ],
+          "plan_b": "Con vento di sabbia si rimanda la salita al mattino dopo, all'alba, e si passa la giornata in paese.",
+          "stops": [
+            {
+              "block": "ma-erg-chebbi",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Mercato, montagne nere e 45 kasbah",
+          "art": "oasi",
+          "base": "nkob",
+          "stops": [
+            {
+              "block": "ma-rissani",
+              "at": "09:15"
+            },
+            {
+              "block": "ma-nkob",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "Il palmeto del Drâa e il cinema",
+          "art": "ksar",
+          "base": "ouarzazate",
+          "plan_b": "Se fa caldo o si è stanchi si saltano gli studi e ci si riposa a Ouarzazate.",
+          "stops": [
+            {
+              "block": "ma-tamnougalt",
+              "at": "10:00"
+            },
+            {
+              "block": "ma-atlas-studios",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "La piccola Marrakech",
+          "art": "mura",
+          "base": "taroudant",
+          "plan_b": "Strada lunga, quasi cinque ore: si parte presto e si fa una sosta vera a metà. Se si arriva tardi, il giro delle mura si fa la mattina dopo, prima di partire per Tafraoute.",
+          "stops": [
+            {
+              "block": "ma-taroudant",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Le montagne di granito rosa",
+          "art": "granito",
+          "base": "tafraoute",
+          "plan_b": "Con la pioggia si evita la pista: si guardano i massi dalla strada e si passeggia nel mercato di Tafraoute.",
+          "stops": [
+            {
+              "block": "ma-rocce-dipinte",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Villaggi rosa e un'oasi nascosta",
+          "art": "oasi",
+          "base": "tafraoute",
+          "plan_b": "Se fa caldo o piove si accorcia il giro a piedi e si tiene solo la strada fino all'oasi.",
+          "stops": [
+            {
+              "block": "ma-ameln",
+              "at": "08:30"
+            },
+            {
+              "block": "ma-ait-mansour",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Argento e arco sul mare",
+          "art": "oceano",
+          "base": "mirleft",
+          "drive_h": 4.5,
+          "plan_b": "Con mare grosso o alta marea si resta in alto, sulla scogliera, e non si cammina sotto l'arco.",
+          "stops": [
+            {
+              "block": "ma-tiznit",
+              "at": "11:30"
+            },
+            {
+              "block": "ma-legzira",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "Il parco dell'ibis",
+          "art": "oceano",
+          "base": "agadir",
+          "plan_b": "Con vento forte gli uccelli si nascondono: si accorcia il giro e si passeggia sul lungomare di Agadir.",
+          "stops": [
+            {
+              "block": "ma-souss-massa",
+              "at": "11:30"
+            }
+          ]
+        },
+        {
+          "title": "Palme e pozze, poi la città del vento",
+          "art": "gola",
+          "base": "essaouira",
+          "plan_b": "Con pioggia si salta la valle e si va subito a Essaouira lungo la costa.",
+          "waiting": [
+            "ma-imouzzer"
+          ],
+          "stops": [
+            {
+              "block": "ma-paradise-valley",
+              "at": "09:00"
+            }
+          ]
+        },
+        {
+          "title": "Bastioni, barche blu e ritorno a Marrakech",
+          "art": "oceano",
+          "base": "marrakech",
+          "plan_b": "Se si vuole più mare, si resta a Essaouira fino a sera e la piazza si vede solo di notte.",
+          "stops": [
+            {
+              "block": "ma-essaouira-medina",
+              "at": "09:00"
+            },
+            {
+              "block": "ma-jemaa-el-fna",
+              "at": "17:30"
+            }
+          ]
+        },
+        {
+          "title": "Ultimo tè e volo",
+          "art": "medina",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    }
+  ]
+}
