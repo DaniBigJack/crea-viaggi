@@ -16,7 +16,7 @@ Branch `claude/catalogo-costa-rica`, folder `costa-rica`. Not online and not in 
 
 - Why the whole country: it is small, and its two coasts have opposite seasons, so there is a good trip in the European winter and also in September and October.
 - Ready: 28 places, 12 drafts, 3 car routes from San José: 8 days (December to April), 10 days on the Caribbean side (February, March, April, September, October), 15 days (December to March). Also entry rules, driving, embassy, book, quiz, drawings, map, driving times, and two public boats in `collegamenti.json`. All `researched`, no `tip`.
-- **Missing: the 28 photos.** The list `foto-da-scaricare.json` is still being written. It lists file, author and licence for each place, with spares. None has been seen yet: they were chosen from title and description. Download them from Daniele's computer, then delete that list when `foto.json` is complete.
+- **Missing: the 28 photos.** `foto-da-scaricare.json` lists file, author and licence for each place, with one or two spares. None has been seen yet: they were chosen from title and description. The whale photo is from Mexico (its spare from Iceland) and the turtle page does not name a place: no good ones from Costa Rica were found. Download them from Daniele's computer, then delete that list when `foto.json` is complete.
 - With placeholder photos, in a separate copy, the validator, `prova-componi.js` (18 of 18) and the app at 390x844 passed. `prova-abbina.js` gives 17 of 18: see the request below. The online map was not tested (its tile server is blocked there).
 - Then: photos and credits, id in `indice.json`, `build.ps1`, tests, and Daniele's ok to publish.
 - Trial numbers: about 30 minutes for everything except photos.
