@@ -1,0 +1,276 @@
+{
+  "format": 2,
+  "style": "hr",
+  "cover": [
+    "Il libro delle storie",
+    "Leggende e curiosità dell'Isola del Sud, un capitolo per luogo."
+  ],
+  "animal": {
+    "k": "pinguino",
+    "testo": "Sul retro del libro, il pinguino blu: il più piccolo del mondo, che torna a casa solo quando fa buio."
+  },
+  "plates": {
+    "christchurch": [
+      "giardino",
+      0
+    ],
+    "akaroa": [
+      "scogliere",
+      0
+    ],
+    "kura-tawhiti": [
+      "massi",
+      0
+    ],
+    "devils-punchbowl": [
+      "cascatais",
+      0
+    ],
+    "hokitika-gorge": [
+      "felci",
+      0
+    ],
+    "punakaiki": [
+      "scogliere",
+      1
+    ],
+    "franz-josef": [
+      "ghiacciai",
+      0
+    ],
+    "matheson": [
+      "laghi",
+      0
+    ],
+    "costa-haast": [
+      "scogliere",
+      0
+    ],
+    "blue-pools": [
+      "felci",
+      1
+    ],
+    "wanaka": [
+      "laghi",
+      1
+    ],
+    "arrowtown": [
+      "orovia",
+      0
+    ],
+    "queenstown": [
+      "vapore",
+      0
+    ],
+    "grotte-te-anau": [
+      "grotta",
+      0
+    ],
+    "milford-road": [
+      "fiordo",
+      1
+    ],
+    "milford-sound": [
+      "fiordo",
+      0
+    ],
+    "albatros": [
+      "albatro",
+      0
+    ],
+    "moeraki": [
+      "massi",
+      1
+    ],
+    "oamaru": [
+      "pinguini",
+      0
+    ],
+    "hooker": [
+      "ponte",
+      0
+    ],
+    "tasman": [
+      "iceberg",
+      0
+    ],
+    "tekapo": [
+      "stellesud",
+      0
+    ],
+    "stelle": [
+      "stellesud",
+      1
+    ],
+    "balene": [
+      "balena",
+      0
+    ],
+    "kaikoura-penisola": [
+      "scogliere",
+      1
+    ],
+    "abel-tasman": [
+      "spiaggiaoro",
+      0
+    ]
+  },
+  "chapters": {
+    "christchurch": {
+      "t": "Il primo giorno alla rovescia",
+      "s": "Qui il sole a mezzogiorno sta a nord e le stagioni sono al contrario. Christchurch in māori si chiama Ōtautahi, il posto di Tautahi. Nel 2010 e nel 2011 due terremoti la ferirono: l'Arts Centre, 22 edifici in stile gotico, dovette chiudere. Poi è stato rinforzato e riaperto, un edificio dopo l'altro.",
+      "f": "Da questo aeroporto partono anche le spedizioni per l'Antartide, comprese quelle italiane.",
+      "checked": true
+    },
+    "akaroa": {
+      "t": "I francesi arrivati tardi",
+      "s": "Nel 1838 il capitano di una baleniera, Jean François Langlois, fece firmare a dodici capi māori un contratto per comprare la penisola, e tornò in Francia a cercare coloni. In 63 partirono da Rochefort il 9 marzo 1840. Mentre erano in mare la Nuova Zelanda diventò britannica. Loro restarono lo stesso, e le strade si chiamano ancora «rue».",
+      "f": "Akaroa vuol dire «porto lungo».",
+      "checked": true
+    },
+    "kura-tawhiti": {
+      "t": "Il castello che nessuno ha costruito",
+      "s": "Chi passava di qui nell'Ottocento vedeva le rovine di un vecchio castello: per questo la collina si chiama Castle Hill. Per i Ngāi Tahu il luogo è Kura Tāwhiti, protetto dal Tōpuni, un mantello simbolico. All'ingresso accolgono i visitatori le figure di Tūrākautahi, Tāne Tiki e Tāwhitinui, l'antenato il cui corpo diventò questo paesaggio.",
+      "f": "Il calcare di Castle Hill fu usato anche per la facciata della cattedrale di Christchurch.",
+      "checked": true
+    },
+    "devils-punchbowl": {
+      "t": "Il passo di Arthur",
+      "s": "Nel 1864 il giovane Arthur Dobson cercava una via tra le montagne. Fu Tarapuhi, un capo māori della costa ovest, a parlargli di un passo usato qualche volta dai cacciatori. Quando scoppiò la febbre dell'oro, suo fratello George controllò tutte le valli e disse che il passo migliore era quello «di Arthur». Il nome rimase.",
+      "f": "Nel 1909 una piccola centrale sotto la cascata dava la luce al cantiere della galleria ferroviaria.",
+      "checked": true
+    },
+    "hokitika-gorge": {
+      "t": "La strada della pietra verde",
+      "s": "Nei fiumi di questa costa si trova il pounamu, la giada della Nuova Zelanda, preziosissima per i Māori. Si racconta che un gruppo di guerrieri Ngāi Tahu venne a cercarla, ma il capo annegò attraversando il fiume. Senza di lui tornarono subito indietro: Hokitika vuol dire proprio «tornare dritti a casa».",
+      "f": "Lungo la gola il fiume è azzurro solo se non ha piovuto da poco.",
+      "checked": true
+    },
+    "punakaiki": {
+      "t": "Le scale nella scogliera",
+      "s": "Prima della strada, questa costa si percorreva a piedi, e alla scogliera di Te Miko bisognava arrampicarsi su scale di lino e rami di rātā mezzi marci. L'esploratore Charles Heaphy, nel 1846, sentì cedere più di un gradino mentre gli uccelli marini gli gridavano intorno. Oggi si arriva in macchina e i soffioni si guardano da una terrazza.",
+      "f": "Le rocce sembrano pile di frittelle: strati sottili di calcare, uno sopra l'altro.",
+      "checked": true
+    },
+    "franz-josef": {
+      "t": "Le lacrime di Hine Hukatere",
+      "s": "La tradizione racconta che Hine Hukatere amava salire in montagna e convinse il suo amato Tuawe a seguirla. Lui era meno esperto, e una valanga lo portò via. Lei pianse così tanto che le lacrime scesero lungo la montagna e diventarono ghiaccio. Il nome māori del ghiacciaio è Kā Roimata o Hine Hukatere, le lacrime di Hine Hukatere.",
+      "f": "Il nome europeo lo diede nel 1865 un geologo tedesco, in onore dell'imperatore d'Austria Francesco Giuseppe.",
+      "checked": true
+    },
+    "matheson": {
+      "t": "Il blocco di ghiaccio dimenticato",
+      "s": "Quattordicimila anni fa il ghiacciaio Fox si ritirò in fretta e lasciò indietro un pezzo enorme di ghiaccio, sepolto sotto la ghiaia. Quel ghiaccio si sciolse piano piano, il terreno sprofondò e nacque il lago. Oggi il ghiacciaio è a 12 chilometri da qui.",
+      "f": "Il ghiacciaio lì vicino, in māori, è Te Moeka o Tuawe: il letto di Tuawe, l'innamorato della storia di Hine Hukatere.",
+      "checked": true
+    },
+    "costa-haast": {
+      "t": "Il promontorio del cane",
+      "s": "Quando costruivano la strada, da Wellington arrivarono dei funzionari che volevano dare a questo promontorio il nome di un loro capo. Gli operai risposero che un nome c'era già: Knights Point. E chi era questo Knight, chiesero? Il cane del geometra.",
+      "f": "Fino alla metà degli anni Sessanta Haast non aveva una strada che la collegasse al resto della costa ovest.",
+      "checked": true
+    },
+    "blue-pools": {
+      "t": "La strada fatta con la pala",
+      "s": "La strada del passo di Haast fu cominciata da uomini senza lavoro, durante la grande crisi: vivevano in campi di tende e scavavano con piccone, pala e carretti tirati dai cavalli. Poi venne la guerra e si fermò tutto. Finirono nel 1960. Prima c'era solo una pista: i primi turisti passarono a cavallo.",
+      "f": "Il bosco intorno alle pozze è di faggio argentato, che in māori si chiama tawhai.",
+      "checked": true
+    },
+    "wanaka": {
+      "t": "I laghi scavati con un bastone",
+      "s": "I Ngāi Tahu raccontano che i grandi laghi dell'isola li scavò Rākaihautū, il capo della canoa Uruao, camminando verso sud con il suo grande bastone da scavo, il kō. A Wānaka si fermò per i riti che avrebbero protetto il viaggio. Tutti insieme, i laghi sono «le sorgenti scavate da Rākaihautū».",
+      "f": "L'albero famoso è un salice: cresce da solo dentro il lago.",
+      "checked": true
+    },
+    "arrowtown": {
+      "t": "Jack Tewa e il fiume Arrow",
+      "s": "Nell'agosto del 1862 Jack Tewa, detto Māori Jack, trovò l'oro nel fiume Arrow. Subito nacque un villaggio di 800 minatori, con case di tela; al momento più pazzo gli abitanti erano più di settemila, con una dozzina di poliziotti. I minatori cinesi arrivarono negli anni Settanta dell'Ottocento e dovettero vivere ai margini, in capanne lungo Bush Creek.",
+      "f": "Nel 1874 in Otago vivevano 3564 cinesi, quasi tutti nei campi dell'oro.",
+      "checked": true
+    },
+    "queenstown": {
+      "t": "La signora del lago",
+      "s": "Il vapore Earnslaw fu costruito a Dunedin, smontato pezzo per pezzo, portato in treno e rimontato sul lago. Fece il primo viaggio il 18 agosto 1912. Per decenni trasportò pecore, mucche e persone nelle fattorie senza strada. Nel 1968 stavano per demolirlo; lo salvò una piccola compagnia di turismo.",
+      "f": "È l'unico vapore a carbone per passeggeri ancora in servizio nell'emisfero sud.",
+      "checked": true
+    },
+    "grotte-te-anau": {
+      "t": "La grotta cercata per tre anni",
+      "s": "Il nome del lago parlava di una grotta con l'acqua che gira, ma nessuno sapeva più dove fosse. Lawson Burrows seguì gli indizi nelle vecchie storie māori e la cercò per tre anni. Nel 1948 trovò l'ingresso. Dentro, al buio, c'erano migliaia di piccole luci.",
+      "f": "La grotta è giovanissima: circa 12.000 anni. Ha una sola minuscola stalattite.",
+      "checked": true
+    },
+    "milford-road": {
+      "t": "La galleria a colpi di piccone",
+      "s": "Nel 1935 un gruppo di operai si accampò sotto la montagna per scavare la galleria Homer. Vissero in una valle dove d'inverno il sole quasi non arriva e cadono le valanghe: alcuni ci morirono. La montagna fu bucata nel 1940, poi la guerra e un'altra valanga fermarono i lavori. La strada aprì solo nel 1953.",
+      "f": "Dentro, la strada scende dritta verso Milford per 1,2 chilometri.",
+      "checked": true
+    },
+    "milford-sound": {
+      "t": "Il gigante con l'ascia",
+      "s": "I Ngāi Tahu raccontano che questa costa era roccia senza forma. A darle un volto fu Tū Te Rakiwhānoa: prese la sua ascia, Te Hamo, e cantando una preghiera tagliò le pareti, un fiordo dopo l'altro. Piopiotahi fu l'ultimo della sua opera.",
+      "f": "Piopiotahi vuol dire «un solo piopio»: un uccello, oggi scomparso, che secondo la storia volò qui in lutto per la morte di Māui.",
+      "checked": true
+    },
+    "albatros": {
+      "t": "La colonia sul promontorio",
+      "s": "Per secoli su questa punta ci fu Pukekura, un villaggio fortificato māori. Poi arrivarono i balenieri, un faro nel 1864, i cannoni contro un'invasione russa che non arrivò mai. E dal 1919 gli albatri, che di solito nidificano su isole lontane, scelsero proprio questo prato.",
+      "f": "Tra corteggiamento, uovo e piccolo, la stagione di una coppia dura quasi un anno.",
+      "checked": true
+    },
+    "moeraki": {
+      "t": "Le perle del mare",
+      "s": "Ogni masso è cominciato con qualcosa di piccolo sul fondo del mare. Intorno si è depositato il minerale, strato su strato, come in una perla: per i più grandi ci sono voluti fino a cinque milioni di anni. Poi il fondo del mare si è alzato, e le onde hanno liberato le sfere dalla scogliera.",
+      "f": "Dentro molti massi ci sono vene di cristallo: quando si rompono si vede il disegno.",
+      "checked": true
+    },
+    "oamaru": {
+      "t": "La cava dei pinguini",
+      "s": "Negli anni Settanta chiusero la cava di pietra vicino al porto. Vent'anni dopo se la presero i pinguini blu, i più piccoli del mondo: alti una trentina di centimetri, un chilo e mezzo di peso. Nel 1992 un gruppo di volontari sistemò la cava perché potessero farci il nido. Oggi ci sono anche le tribune, con il pubblico in silenzio.",
+      "f": "Oamaru è entrata nel Guinness dei primati per il più grande raduno di steampunk.",
+      "checked": true
+    },
+    "hooker": {
+      "t": "La canoa di Aoraki",
+      "s": "I Ngāi Tahu raccontano che Aoraki e i suoi fratelli, figli di Raki, il cielo, scesero in canoa a visitare la Terra. Al momento di tornare, la preghiera che doveva sollevare la canoa fu sbagliata: la barca si inclinò e diventò di pietra. È l'Isola del Sud. I fratelli salirono sul lato alto e diventarono le montagne: Aoraki è la più alta.",
+      "f": "Aoraki / Mount Cook misura 3724 metri: ha perso la punta in una grande frana nel dicembre del 1991.",
+      "checked": true
+    },
+    "tasman": {
+      "t": "Un lago più giovane dei nonni",
+      "s": "Il ghiacciaio Tasman è il più lungo del Paese. Fino al 1974 davanti al ghiaccio non c'era nessun lago. Poi il ghiacciaio ha cominciato a ritirarsi, l'acqua ha riempito il vuoto e il lago cresce ancora oggi. I blocchi che si staccano galleggiano come iceberg.",
+      "f": "Edmund Hillary, il primo sull'Everest insieme a Tenzing Norgay, salì su Aoraki nel gennaio del 1948.",
+      "checked": true
+    },
+    "tekapo": {
+      "t": "Una finestra al posto del quadro",
+      "s": "Quando nel 1935 costruirono la chiesetta del Buon Pastore, decisero di mettere dietro l'altare una grande finestra: così il quadro sarebbe stato il lago vero. Le pietre vennero dai dintorni e si chiese di lasciarci sopra i licheni, perché sembrasse lì da sempre.",
+      "f": "Il blu del lago lo fa la «farina di ghiaccio»: roccia macinata così fine che resta sospesa nell'acqua.",
+      "checked": true
+    },
+    "stelle": {
+      "t": "Un cielo da proteggere",
+      "s": "Sul Mount John, a 1029 metri, gli astronomi lavorano dal 1965. Nel 2012 tutta la zona intorno, 4300 chilometri quadrati, è diventata una riserva internazionale del cielo buio: allora al mondo ce n'erano solo quattro. Di notte si vedono stelle che dall'Italia non sorgono mai.",
+      "f": "La Croce del Sud è anche sulla bandiera della Nuova Zelanda.",
+      "checked": true
+    },
+    "balene": {
+      "t": "I nipoti di Paikea",
+      "s": "I Ngāti Kuri raccontano che il loro antenato Paikea arrivò in Nuova Zelanda sul dorso di una balena. Negli anni Ottanta a Kaikōura mancava il lavoro. Alcune famiglie ipotecarono la casa, comprarono un gommone per otto persone e cominciarono a portare la gente a vedere i capodogli. La balena, dissero, li portava di nuovo verso una vita nuova.",
+      "f": "Kai kōura vuol dire «pasto di aragoste».",
+      "checked": true
+    },
+    "kaikoura-penisola": {
+      "t": "La canoa di Rokohouia",
+      "s": "Mentre Rākaihautū scavava i laghi, suo figlio Rokohouia portava la canoa Uruao lungo la costa. Si fermò a Kaikōura e raccolse tante uova di gabbiano dalle scogliere che da allora si chiamarono la sua dispensa. Oggi sugli stessi scogli dormono le otarie, cacciate fin quasi a scomparire e poi tornate.",
+      "f": "Nel 2016 un forte terremoto colpì Kaikōura e danneggiò strade e case.",
+      "checked": true
+    },
+    "abel-tasman": {
+      "t": "L'olandese che non sbarcò",
+      "s": "Nel dicembre del 1642 due navi olandesi, guidate da Abel Tasman, arrivarono nella baia qui accanto: i primi europei a vedere queste isole. L'incontro con i Māori della zona, i Ngāti Tūmatakōkiri, finì male e Tasman ripartì. Trecento anni dopo il parco prese il suo nome, soprattutto grazie a Pérrine Moncrieff, che amava gli uccelli.",
+      "f": "È il parco nazionale più piccolo della Nuova Zelanda, e uno dei più visitati.",
+      "checked": true
+    }
+  }
+}

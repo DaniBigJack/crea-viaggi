@@ -1,0 +1,161 @@
+{
+  "format": 2,
+  "drafts": [
+    {
+      "id": "nz-larnach",
+      "destination": "nuova-zelanda-sud",
+      "base": "dunedin",
+      "name": "Larnach Castle",
+      "category": "storia",
+      "ll": [
+        -45.8617,
+        170.6272
+      ],
+      "text": "La casa-castello di un banchiere, del 1871, con un giardino famoso sopra la baia di Dunedin. Aperto tutti i giorni, prezzi già trovati sul sito ufficiale. Da fare: foto e durata della visita.",
+      "level": "researched"
+    },
+    {
+      "id": "nz-key-summit",
+      "destination": "nuova-zelanda-sud",
+      "base": "te-anau",
+      "name": "Key Summit",
+      "category": "montagna",
+      "ll": [
+        -44.817,
+        168.1155
+      ],
+      "text": "Tre ore andata e ritorno da The Divide, sul Routeburn Track, fino a una cima erbosa con vista su tre valli. Buona alternativa a piedi sulla Milford Road, solo con bel tempo. Da fare: foto e stato del sentiero dopo le piogge di dicembre 2026.",
+      "level": "researched"
+    },
+    {
+      "id": "nz-uccelli-te-anau",
+      "destination": "nuova-zelanda-sud",
+      "base": "te-anau",
+      "name": "Santuario degli uccelli di Te Anau",
+      "category": "animali",
+      "ll": [
+        -45.425,
+        167.707
+      ],
+      "text": "Il takahē, un uccello che si credeva estinto, visto da vicino. Offerta libera. Da verificare: la gestione è in revisione, si controlla che sia aperto.",
+      "level": "researched"
+    },
+    {
+      "id": "nz-thunder-creek",
+      "destination": "nuova-zelanda-sud",
+      "base": "wanaka",
+      "name": "Cascata di Thunder Creek",
+      "category": "cascata",
+      "ll": [
+        -44.0381,
+        169.3653
+      ],
+      "text": "Cinque minuti a piedi dalla strada di Haast, una cascata di 28 metri nella foresta. Da verificare dopo le frane di dicembre 2026.",
+      "level": "researched"
+    },
+    {
+      "id": "nz-te-kopikopiko",
+      "destination": "nuova-zelanda-sud",
+      "base": "franz-josef",
+      "name": "Te Kopikopiko o te Waka",
+      "category": "storia",
+      "ll": [
+        -43.47,
+        169.99
+      ],
+      "text": "Un belvedere sul ghiacciaio Fox con una scultura che racconta, con le parole dei Ngāti Māhaki, come nacque l'Isola del Sud. Da verificare: posizione esatta e foto.",
+      "level": "researched"
+    },
+    {
+      "id": "nz-hanmer",
+      "destination": "nuova-zelanda-sud",
+      "base": "kaikoura",
+      "name": "Terme di Hanmer Springs",
+      "category": "natura",
+      "ll": [
+        -42.5222,
+        172.8297
+      ],
+      "text": "Piscine calde all'aperto tra le montagne, sulla strada interna tra Kaikōura e la costa ovest. Chiuse il 25 dicembre. Da fare: scegliere un percorso che ci passi.",
+      "level": "researched"
+    },
+    {
+      "id": "nz-cape-foulwind",
+      "destination": "nuova-zelanda-sud",
+      "base": "punakaiki",
+      "name": "Cape Foulwind",
+      "category": "animali",
+      "ll": [
+        -41.7492,
+        171.4642
+      ],
+      "text": "Un faro e una colonia di otarie vicino a Westport. Da verificare: la pagina ufficiale del sentiero non si trovava.",
+      "level": "researched"
+    },
+    {
+      "id": "nz-nelson-lakes",
+      "destination": "nuova-zelanda-sud",
+      "base": "kaiteriteri",
+      "name": "Lago Rotoiti, Nelson Lakes",
+      "category": "lago",
+      "ll": [
+        -41.8033,
+        172.845
+      ],
+      "text": "Un lago di montagna con un molo famoso, sulla strada tra Nelson e la costa ovest. Da verificare: sentieri e parcheggio.",
+      "level": "researched"
+    },
+    {
+      "id": "nz-roys-peak",
+      "destination": "nuova-zelanda-sud",
+      "base": "wanaka",
+      "name": "Roys Peak",
+      "category": "montagna",
+      "ll": [
+        -44.6966,
+        169.075
+      ],
+      "text": "Salita dura di 16 km con 1.200 metri di dislivello, per una delle viste più fotografate del Paese. Chiuso dal 1° ottobre al 10 novembre per la nascita degli agnelli. Troppo faticoso per i viaggi proposti.",
+      "level": "researched"
+    },
+    {
+      "id": "nz-doubtful-sound",
+      "destination": "nuova-zelanda-sud",
+      "base": "te-anau",
+      "name": "Doubtful Sound / Patea",
+      "category": "fiordo",
+      "ll": [
+        -45.45,
+        167.15
+      ],
+      "text": "Il fiordo silenzioso: barca, bus su un passo e altra barca, quasi sette ore. Da verificare: la strada di Wilmot Pass era a una corsia dopo le piogge di dicembre 2026.",
+      "level": "researched"
+    },
+    {
+      "id": "nz-elicottero-franz",
+      "destination": "nuova-zelanda-sud",
+      "base": "franz-josef",
+      "name": "Elicottero e camminata sul ghiacciaio",
+      "category": "ghiacciaio",
+      "ll": [
+        -43.4669,
+        170.1917
+      ],
+      "text": "L'unico modo per mettere i piedi sul ghiaccio di Franz Josef. Costoso e spesso annullato per le nuvole. Da verificare: prezzo ufficiale e limiti di età e peso.",
+      "level": "researched"
+    },
+    {
+      "id": "nz-nugget-point",
+      "destination": "nuova-zelanda-sud",
+      "base": "dunedin",
+      "name": "Nugget Point e i Catlins",
+      "category": "costa",
+      "ll": [
+        -46.4478,
+        169.8153
+      ],
+      "text": "Un faro sopra scogli rotondi come pepite, nel sud selvaggio. Da verificare: orari, strade e una notte in zona.",
+      "level": "researched"
+    }
+  ]
+}
