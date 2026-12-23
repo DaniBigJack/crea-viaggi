@@ -10,9 +10,23 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 1 | Catalogue format and validator | Online, now format 2 |
 | 2 | Six questions, up to three proposals, no AI | Online |
 | 3, part 1 | A proposal and a date become a complete trip, with a link | Online |
-| 3, part 2 | Database: private links | Online. Small things left, below |
-| 4 | AI, with cost limits | **Next.** Scope in the brief (Daniele has it, not in the repository) |
-| 5 | Privacy page and final security check | To do |
+| 3, part 2 | Database: private links, Daniele's page | Online. Small things left, below |
+| 3, part 3 | What is still missing before the test, below | **Next.** Not started |
+| 3, part 4 | Test with 10 friends. Phase 3 ends when Daniele has read their comments | To do, after part 3 |
+| 4 | AI, with cost limits | **Paused.** Starts only after Daniele has read the friends' comments. Scope in the brief (Daniele has it, not in the repository) |
+| 5 | Privacy page and final security check | To do, before the app is made public |
+
+Destinations are not a phase: they are worldwide and grow all the time, in the catalogue chat. One that is missing is built on request, with the same checks as the others and Daniele's review before it goes online.
+
+### Phase 3, part 3: what is missing
+
+Listed by Daniele on 23 December 2026. The order of work is agreed with them before any code.
+
+- "Sono flessibile" as an answer to the month question.
+- Number of people and departure city, asked after choosing a trip. They are not in the database rules yet: a trip that has them is refused until `regole-database.rules` accepts them (as optional, so older trips keep working) and Daniele has pasted the new rules in the console. Rules first, then the app.
+- Show which places Daniele has visited and which are only researched (`level` in the catalogue). Daniele first confirms the ones marked `visited`: see Gaps in `STATO-CATALOGO.md`.
+- "Chiedi a Daniele": a message with the link of the trip. It was in phase 5; it must be ready before the test. Where the message goes (WhatsApp, email or Instagram) is Daniele's choice. This repository is public: no phone number or private address in it.
+- The PDF of a trip.
 
 ## How it works
 
@@ -62,6 +76,12 @@ Still to do:
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 - On the very first visit the page reloads once, when the service worker takes over (`pwa.js`). A tap in that instant is lost. Harmless, but not nice.
 
+- Only 8% of the possible answers find a trip (`prova-abbina.js` counts them), because there are four routes. With any month allowed it is 24%. In the test many friends will meet "Non abbiamo ancora un viaggio così".
+- In June, with effort 2, Croatia is not proposed: `hr-plitvice` has difficulty 3, is not optional and is on the cover of the route, so the route is refused. With effort 3 it is proposed.
+
 ## Requests to the other chat
 
-None.
+Before the test with 10 friends, if possible:
+
+1. `budget_day_eur` for `hr-laghi-canyon`, `is-ring-road` and `is-selvaggia`. Today three routes out of four show "da calcolare".
+2. Croatia with effort 2: is there an easier visit to Plitvice, with sources, or another cover for the route? If difficulty 3 is right, leave it.
