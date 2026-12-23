@@ -78,10 +78,10 @@
             },
             {
               "block": "no-skjervsfossen"
-            },
-            {
-              "block": "no-bordalsgjelet"
             }
+          ],
+          "waiting": [
+            "no-bordalsgjelet"
           ]
         },
         {
@@ -273,10 +273,10 @@
             },
             {
               "block": "no-skjervsfossen"
-            },
-            {
-              "block": "no-bordalsgjelet"
             }
+          ],
+          "waiting": [
+            "no-bordalsgjelet"
           ]
         },
         {
@@ -466,10 +466,10 @@
             },
             {
               "block": "no-skjervsfossen"
-            },
-            {
-              "block": "no-bordalsgjelet"
             }
+          ],
+          "waiting": [
+            "no-bordalsgjelet"
           ]
         },
         {
