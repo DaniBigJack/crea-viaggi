@@ -148,7 +148,7 @@
       "t": "Cinquecentoquaranta gradini",
       "s": "Il paese di Sauda vive di industria da più di un secolo, ma a pochi chilometri la montagna fa ancora quello che vuole. Quando il fiume è pieno, Svandalsfossen scende con una forza che si sente nello stomaco. Per vederla da vicino si salgono 540 gradini, in mezzo a un bosco verde come una foresta di favola.",
       "f": "La strada panoramica del Ryfylke passa proprio sotto la cascata.",
-      "checked": false
+      "checked": true
     },
     "allmannajuvet": {
       "t": "I diciotto anni dello zinco",
@@ -172,7 +172,7 @@
       "t": "Dietro il velo",
       "s": "Quasi tutte le cascate si guardano da davanti. A Steinsdalsfossen invece il sentiero si infila tra la roccia e l'acqua, e il mondo si vede attraverso una tenda che non smette mai di cadere. A maggio e giugno, quando si scioglie la neve, è al massimo della forza.",
       "f": "L'Hardanger è la terra dell'hardingfele, il violino con le corde nascoste che vibrano da sole.",
-      "checked": false
+      "checked": true
     },
     "skjervsfossen": {
       "t": "La Doccia",
@@ -196,7 +196,7 @@
       "t": "La montagna di casa",
       "s": "A Bergen la montagna comincia dove finisce la città: si esce da una via del centro, si sale su una carrozza rossa o blu, e pochi minuti dopo i tetti sembrano giocattoli. In cima, nel bosco, ci sono troll di legno grandi come una persona.",
       "f": "Bergen è circondata da sette montagne, e chi ha le gambe buone le sale tutte in un giorno solo.",
-      "checked": false
+      "checked": true
     },
     "flamsbana": {
       "t": "Diciotto gallerie a mano",
@@ -208,7 +208,7 @@
       "t": "Il luogo degli dei",
       "s": "Gudvangen, il paese in fondo al Nærøyfjord, vuol dire «il luogo degli dei». In epoca vichinga ci vivevano più di 600 persone, oggi meno di cento. Poco lontano, sul fiordo, ci sono ancora le loro tombe. Dal 2005 il Nærøyfjord è patrimonio dell'UNESCO.",
       "f": "Le montagne intorno arrivano a 1.800 metri: per questo anche a luglio il sole arriva tardi sull'acqua.",
-      "checked": false
+      "checked": true
     },
     "stegastein": {
       "t": "Il trampolino sul vuoto",
@@ -224,21 +224,21 @@
     },
     "borgund": {
       "t": "I draghi sul tetto",
-      "s": "La chiesa di Borgund è lì dal 1180 circa. Ha tetti uno sopra l'altro, come le scaglie di un animale, e in cima ci sono teste di drago. Non è chiaro se servissero a tenere lontani gli spiriti o a ricordare le navi: di certo hanno funzionato, perché è la chiesa di legno meglio conservata della Norvegia.",
+      "s": "La chiesa di Borgund è lì dal 1180 circa. Ha tetti uno sopra l'altro, come le scaglie di un animale, e in cima ci sono teste di drago. Non è chiaro se servissero a tenere lontani gli spiriti o a ricordare le navi: di certo hanno funzionato, perché è la stavkirke meglio conservata della Norvegia.",
       "f": "I grandi pali che la reggono si chiamano «stav»: da qui il nome stavkirke.",
-      "checked": false
+      "checked": true
     },
     "nigardsbreen": {
       "t": "Il ghiacciaio delle nove fattorie",
       "s": "Trecento anni fa faceva molto freddo. Le mele non maturavano più, le api morivano, e il ghiacciaio scendeva. Tra il 1700 e il 1748 avanzò di quattro chilometri e travolse nove fattorie: «ni gårder», nove fattorie, è rimasto nel suo nome.",
       "f": "La strada verso il lago attraversa le morene: sono i segni dei punti in cui il ghiaccio si è fermato.",
-      "checked": false
+      "checked": true
     },
     "boyabreen": {
       "t": "Il paese del ghiaccio e dei libri",
       "s": "Fjærland ha 300 abitanti, un museo dei ghiacciai e 150.000 libri usati, sparsi nelle vecchie stalle e nelle botteghe del paese. Sopra i tetti c'è il Jostedalsbreen, il ghiacciaio più grande dell'Europa continentale, e Bøyabreen è il suo braccio più facile da vedere.",
       "f": "Il ristorante sotto il ghiacciaio è costruito dentro la morena, nel 1960.",
-      "checked": false
+      "checked": true
     },
     "skylift": {
       "t": "Dal fiordo al cielo",
@@ -274,7 +274,7 @@
       "t": "Le Sette Sorelle e il Pretendente",
       "s": "Sul Geirangerfjord sette cascate scendono una accanto all'altra: sono le Sette Sorelle. Proprio di fronte ce n'è una sola, il Pretendente. La leggenda dice che chiese la mano a tutte, una per una, e tutte dissero di no. Poco più in là, chissà perché, c'è il Velo della sposa.",
       "f": "Le fattorie di Skageflå e Knivsflå stanno appese alle pareti, lontane da tutto.",
-      "checked": false
+      "checked": true
     },
     "ornesvingen": {
       "t": "La strada delle Aquile",
@@ -290,9 +290,9 @@
     },
     "trollstigen": {
       "t": "La scala dei troll",
-      "s": "Ci vollero otto anni per costruire Trollstigen. Il 31 luglio 1936 la aprì il re Haakon VII. Undici tornanti, una pendenza del 10 per cento e una cascata, Stigfossen, che cade per 320 metri accanto alla strada. D'inverno la neve copre tutto, e i troll restano soli.",
+      "s": "Ci vollero otto anni per costruire Trollstigen. Il 31 luglio 1936 la aprì il re Haakon VII. Undici tornanti, una pendenza del 10 per cento e una cascata, Stigfossen, che precipita accanto alla strada. D'inverno la neve copre tutto, e i troll restano soli.",
       "f": "Nelle leggende i troll diventano pietra se li tocca il sole: da queste parti i sassi con il naso non mancano.",
-      "checked": false
+      "checked": true
     },
     "rampestreken": {
       "t": "La scala del Romsdal",
@@ -308,9 +308,9 @@
     },
     "aksla": {
       "t": "La città rinata dal fuoco",
-      "s": "Nel gennaio del 1904 un incendio distrusse quasi tutta Ålesund in una notte. La città fu ricostruita in pochi anni, in pietra e nello stile che andava di moda allora, l'Art Nouveau: per questo ha torrette, fiori e facce scolpite sui muri. Dall'Aksla si vede tutta, con il mare intorno.",
-      "f": "I gradini per salire sono 418: gli abitanti li usano come palestra.",
-      "checked": false
+      "s": "Nel gennaio del 1904 un incendio cominciato di notte distrusse quasi tutto il centro di Ålesund. La città fu ricostruita in pochi anni, in pietra e nello stile che andava di moda allora, l'Art Nouveau: per questo ha torrette, fiori e facce scolpite sui muri. Dall'Aksla si vede tutta, con il mare intorno.",
+      "f": "I gradini per salire sono 418 e partono dal parco della città.",
+      "checked": true
     }
   }
 }

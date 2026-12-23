@@ -32,7 +32,8 @@ Good to know:
 
 - The ferry Geiranger-Hellesylt is suspended since 4 September 2026, until further notice. It is a draft: check it again in spring 2027.
 - Trollstigen, Aurlandsfjellet, Saudafjellet and the old Strynefjell road open between May and the end of June.
-- Prices to find: Floibanen in summer, Nigardsbreen road and boat, the car on the Hjelmeland-Nesvik ferry.
+- Prices to find: the car on the Hjelmeland-Nesvik ferry. The Nigardsbreen boat price is from 2025: check it in spring 2027.
+- Book: every chapter shown is checked. Only `bordalsgjelet` is not, and it is a draft.
 - Climate is the 1991-2020 average for Bergen, because Open-Meteo had reached its daily limit.
 - Use the cloud environment `crea-viaggi`: it already allows the sites needed. `visitnorway.com` refuses automatic reading.
 

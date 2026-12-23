@@ -330,8 +330,8 @@
       "duration_h": 1.5,
       "difficulty": 1,
       "wild": 1,
-      "cost_eur": null,
-      "cost_note": "Andata e ritorno 145 NOK dal 1° ottobre al 31 dicembre. Il prezzo estivo non è ancora stato verificato.",
+      "cost_eur": 22,
+      "cost_note": "Andata e ritorno da aprile a settembre 230 NOK alla biglietteria, 210 NOK con l'app o online; negli altri mesi 150 NOK. La pagina ufficiale non indica l'anno.",
       "optional": true,
       "alternative": "Si sale a piedi per la strada nel bosco, oppure si resta a passeggiare al porto.",
       "weather": false,
@@ -341,7 +341,8 @@
       "chapter": "floyen",
       "level": "researched",
       "sources": [
-        "https://www.fjordnorway.com/en/see-and-do/floibanen-funicular"
+        "https://www.fjordnorway.com/en/see-and-do/floibanen-funicular",
+        "https://www.floyen.no/en/floibanen/prices-and-ticket-types"
       ],
       "checked_at": "2026-12-23"
     },
@@ -555,8 +556,8 @@
       "duration_h": 2.5,
       "difficulty": 2,
       "wild": 4,
-      "cost_eur": null,
-      "cost_note": "Pedaggio della strada e barca: prezzi non trovati sulle pagine aperte.",
+      "cost_eur": 8,
+      "cost_note": "Barca andata e ritorno 85 NOK (listino 2025), si paga a bordo e non si prenota. In più il pedaggio della strada: 90 NOK per auto.",
       "optional": true,
       "alternative": "Museo dei ghiacciai del Breheimsenteret, con vista sulla valle.",
       "weather": true,
@@ -574,7 +575,9 @@
       "sources": [
         "https://www.fjordnorway.com/en/see-and-do/guided-hike-to-nigardsbreen-viewpoint",
         "https://www.fjordnorway.com/en/see-and-do/brevegen-nigardsbreen-glacier",
-        "https://www.fjordnorway.com/en/see-and-do/nigardsbreen-glacierguiding"
+        "https://www.fjordnorway.com/en/see-and-do/nigardsbreen-glacierguiding",
+        "https://www.jostedal.com/en/the-glacier-boat/",
+        "https://www.jostedal.com/en/the-glacier-road/"
       ],
       "checked_at": "2026-12-23"
     },
