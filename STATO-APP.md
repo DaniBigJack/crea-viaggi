@@ -43,13 +43,12 @@ Decided with Daniele (December 2026): pay-as-you-go plan, a few cents a month at
 
 ### Missing before it goes online
 
-Done: Daniele created the Firebase project (Blaze). The rules are published, Google sign-in is on and the site is an authorised domain. Creating, opening and deleting a trip, and the refusals, were tried on the real database (23 December 2026); the test trips were deleted.
+Done: Daniele created the Firebase project (Blaze), with the database in `europe-west8`. The rules are published, Google sign-in is on and the site is an authorised domain. Creating, opening and deleting a trip, and the refusals, were tried on the real database (23 December 2026); the test trips were deleted.
 
 1. Daniele's ok to put the `firebaseConfig` values in `config.js`, which is public, and to publish. They have the values (Firebase console, Project settings). **Now they are empty, so nothing can be created: do not merge into `main` like this.**
-2. Daniele confirms that the database is in `europe-west8`: it cannot be changed later.
-3. TTL policy in the Google Cloud console: collection group `viaggi`, field `scade`. Not confirmed yet. It can wait: no trip expires before 12 months.
-4. After publishing, Daniele opens `?daniele`, signs in, and creates the document in `organizzatori` with the code shown there.
-5. Limit the web key to the site address (and to the project's `firebaseapp.com` address, which the sign-in window uses).
+2. TTL policy in the Google Cloud console: collection group `viaggi`, field `scade`. Not confirmed yet. It can wait: no trip expires before 12 months.
+3. After publishing, Daniele opens `?daniele`, signs in, and creates the document in `organizzatori` with the code shown there.
+4. Limit the web key to the site address (and to the project's `firebaseapp.com` address, which the sign-in window uses).
 
 ## Not tested
 
@@ -59,7 +58,7 @@ Done: Daniele created the Firebase project (Blaze). The rules are published, Goo
 ## Known points
 
 - The app already shows `tip`, `guide`, `pickup` and `entry`, but no real entry has them yet: look at the first ones. `tested` on a route is not shown.
-- For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page.
+- For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore: a deleted trip stays in them until they expire. Check for how long, and say it there or turn them off.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 
 ## Requests to the other chat
