@@ -10,12 +10,20 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `croazia` | 11 | 6 | 1 |
 | `islanda` | 23 | 50 | 2 |
 
+## All four new destinations
+
+Branch `claude/awesome-hawking-sa2qko` holds Norway, Morocco, Costa Rica and New Zealand together, with the latest `main`. None is in `indice.json` yet.
+
+- **Photos can be downloaded from the cloud**, slowly. Wikimedia refuses 1024 px (error 400): ask for 1280 px, or 960, and make it 1024 here. Error 429 is a temporary limit: wait the seconds in `retry-after`, one request at a time. On 23 December 2026 about one request in six passed.
+- Tried all together with placeholder photos: the validator, `prova-componi.js` (27 of 27) and the 12 new trips at 390x844, five screens each, passed. `prova-abbina.js` gives 16 of 18, and 18 of 18 with the app chat's new version on branch `claude/project-thread-gv0t0u`: that must go online before Morocco, Costa Rica or New Zealand. Norway passes with the old one.
+- With all seven destinations 31.5% of the possible answers find a trip; with three it is 7.8%.
+
 ## Half done: western Norway
 
 Branch `claude/zen-carson-6uzk76`, folder `norvegia-occidentale`. Not online and not in `indice.json`.
 
-- Ready: 29 places, 5 drafts, 3 car ferries, 3 routes (12, 10 and 7 days, June to September), entry rules, book, quiz, map, driving times. All `researched`. It is a new summer route.
-- **Missing: the 29 photos.** Wikimedia refuses downloads from the cloud machine, even with the public repository address as contact (tried slowly, 23 December 2026), and Openverse allows 10 searches a day there. They have to be downloaded from Daniele's computer. `foto-da-scaricare.json` lists the chosen file, author and licence for 28 places, with spares; none has been looked at in full size yet. Delete that list when `foto.json` is complete. `bordalsgjelet` has no photo: find one with a free licence, or make the place a draft.
+- Ready: 28 places, 6 drafts, 3 car ferries, 3 routes (12, 10 and 7 days, June to September), entry rules, book, quiz, map, driving times. All `researched`. It is a new summer route.
+- **Missing: the photos.** `foto-da-scaricare.json` lists the chosen file, author and licence for 28 places, with spares. Look at each one; the first choice for `geirangerfjord` is dull and is a route cover, so compare its spares and check their author and licence. Delete that list when `foto.json` is complete. `bordalsgjelet` has no free photo, so it is a draft and waits in the three routes.
 - With placeholder photos, in a separate copy, the validator, `prova-abbina.js`, `prova-componi.js` and the app at 390x844 all passed. The online map was not tested (its tile server is blocked there).
 - Then: photos and credits, id in `indice.json`, `build.ps1`, tests, and Daniele's ok to publish.
 - Trial numbers: about 1 h 25 min for everything except photos.
