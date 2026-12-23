@@ -1,0 +1,171 @@
+// Da un percorso del catalogo e una data di partenza al viaggio completo, nel formato di app.js (window.TRIP). Senza AI e senza rete.
+// Non inventa niente: ogni luogo, prezzo, orario e numero arriva dal catalogo; quello che manca diventa "Da verificare".
+(function (root) {
+  const A = typeof module === 'object' ? require('./abbina.js') : root.Abbina;
+  const piu = (s, n) => new Date(Date.parse(s + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const mese = s => Number(s.slice(5, 7));
+  const data = (s, o = { day: 'numeric', month: 'long' }) => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { ...o, timeZone: 'UTC' });
+  // "il 12 giugno", ma "l'8 giugno" e "dall'11 giugno"
+  const con = (prep, s, o) => { const t = data(s, o); return /^(8|11)\b/.test(t) ? { il: 'l\'', al: 'all\'', dal: 'dall\'' }[prep] + t : prep + ' ' + t; };
+  const Maiu = s => s[0].toUpperCase() + s.slice(1);
+  const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m % 60; return [o && o + ' h', r && r + ' min'].filter(Boolean).join(' '); };
+  const euro = n => n.toLocaleString('it-IT', { maximumFractionDigits: 2 }) + ' €';
+  const num = n => n.toLocaleString('it-IT');
+  const punto = s => /[.!?]$/.test(s) ? s : s + '.';
+  const FATICA = ['Facilissima', 'Facile', 'Media', 'Impegnativa', 'Molto impegnativa'];
+  const AUTO = ['car', '4x4'];
+
+  // Il mese decide cosa è aperto e sicuro: vale per ogni giorno, anche se il viaggio passa al mese dopo.
+  // Restituisce null se la data va bene, altrimenti il motivo, da far leggere.
+  function problema(route, D, r, start, R) {
+    const a = A.adatta(route, D, { ...r, mese: mese(start) }, R);
+    if (!route.months.includes(mese(start)) || !a) return `A ${A.MESI[mese(start) - 1]} questo viaggio non si può fare.`;
+    for (const [i, d] of a.days.entries()) {
+      const g = piu(start, i), m = mese(g);
+      if (!route.months.includes(m)) return `Il viaggio finirebbe a ${A.MESI[m - 1]}, quando non si può fare.`;
+      const x = d.programma.find(x => !(x.b || x.l).months.includes(m));
+      if (x) return `${Maiu(con('il', g))} ${x.b ? `"${x.b.name}" non è disponibile` : `non c'è: ${A.nomePassaggio(D, x)}`}.`;
+    }
+    return null;
+  }
+  // Primo e ultimo giorno buoni per partire nel mese scelto: quest'anno o, se è passato, il prossimo
+  function partenze(route, D, r, oggi, R) {
+    for (const anno of [Number(oggi.slice(0, 4)), Number(oggi.slice(0, 4)) + 1]) {
+      const primo = `${anno}-${String(r.mese).padStart(2, '0')}-01`, L = [];
+      for (let g = primo; mese(g) === r.mese; g = piu(g, 1)) if (g > oggi && !problema(route, D, r, g, R)) L.push(g);
+      if (L.length) return L;
+    }
+    return [];
+  }
+
+  // Minuti e km in auto di ogni giorno, con le stesse regole del validatore (Move-To in valida.ps1)
+  function guida(giorni, route, D, tempi, vicino) {
+    const n = Object.fromEntries(tempi.points.map((p, i) => [p, i])), da = (T, a, z) => T[n[a]]?.[n[z]] ?? null;
+    let pos = route.airport, auto = null, prima = null, g;   // auto: dove è rimasta, se si è saliti su un treno o un traghetto
+    const vai = z => {
+      const a = pos; pos = z; if (a === z) return;
+      if ([[a, z], [z, a]].some(([b, base]) => D.blocks[b]?.pickup && D.blocks[b].base === base)) return;
+      if (auto) { const x = auto === a ? 0 : da(tempi.min, a, auto); if (x != null && x <= vicino) auto = null; }
+      if (g.modo === 'public' || auto) return;
+      g.min += da(tempi.min, a, z) || 0; g.km += da(tempi.km, a, z) || 0;
+    };
+    return giorni.map((d, i) => {
+      g = { modo: d.vehicle || route.vehicle, min: 0, km: 0 };
+      if (g.modo !== prima) auto = null; prima = g.modo;
+      for (const x of d.programma) {
+        if (x.b) { vai(x.b.id); continue; }
+        const [a, z] = x.back ? [x.l.to, x.l.from] : [x.l.from, x.l.to];
+        vai(a);
+        if (x.new_car) auto = null; else if (AUTO.includes(g.modo) && !x.l.takes_car && !auto) auto = a;
+        pos = z;
+      }
+      if (d.base) vai(d.base); else if (i === giorni.length - 1) vai(route.airport_out || route.airport);
+      return { ...g, h: g.modo === 'public' ? 0 : Math.max(d.drive_h || 0, g.min / 60), fine: pos };
+    });
+  }
+
+  // Se la nota dice già il prezzo (o "compreso nel biglietto") non si ripete
+  const prezzo = x => x.cost_note && (!x.cost_eur || x.cost_note.includes(euro(x.cost_eur))) ? x.cost_note : [x.cost_eur ? `Circa ${euro(x.cost_eur)} a persona.` : x.cost_eur === 0 && 'Gratis.', x.cost_note].filter(Boolean).join(' ');
+  function tappa({ b, at }, D) {
+    const w = b.walk, info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b)].filter(Boolean).join(' ');
+    return {
+      id: b.id, n: b.name, foto: D.photos[b.photo] ? b.photo : undefined, c: b.category, h: at, ll: b.ll, p: b.text, info,
+      avv: [b.warning, b.vehicle === '4x4' && !b.pickup && 'Ci si arriva solo con un 4x4.'].filter(Boolean).join(' ') || undefined,
+      tip: b.level === 'visited' ? b.tip : undefined,
+      ...(b.cost_eur == null ? { s: 'check', why: 'il prezzo' } : {}),
+      ...(b.optional ? { opt: { id: b.id, prezzo: b.guide ? 'Si fa solo con una guida.' : '', entro: b.pickup ? `Vi vengono a prendere a ${D.bases[b.base].name}.` : '', alt: b.alternative } } : {}),
+      ...(!b.optional && (b.guide || b.pickup) ? { info: [info, b.guide && 'Si fa solo con una guida.', b.pickup && `Vi vengono a prendere a ${D.bases[b.base].name}.`].filter(Boolean).join(' ') } : {}),
+      ...(w ? { trek: { km: w.km == null ? '—' : num(w.km) + ' km', su: w.up_m == null ? '—' : num(w.up_m) + ' m', ore: w.hours == null ? '—' : ore(w.hours), diff: FATICA[b.difficulty - 1] } } : {})
+    };
+  }
+  function passaggio(x, D) {
+    const { l } = x, [a, z] = x.back ? [l.to, l.from] : [l.from, l.to];
+    return {
+      id: l.id + (x.back ? '-ritorno' : ''), n: A.nomePassaggio(D, x), c: 'passaggio', h: x.at, ll: D.ll[z], da: D.ll[a],
+      p: [l.text, l.operator && `Con ${l.operator}.`, x.new_car && 'All\'arrivo si prende un\'altra auto a noleggio.', l.overnight && 'Si viaggia di notte.'].filter(Boolean).join(' '),
+      info: [`Circa ${ore(l.hours)} in tutto.`, prezzo(l), l.book_ahead && 'Da prenotare prima.'].filter(Boolean).join(' '),
+      avv: l.warning, ...(l.cost_eur == null ? { s: 'check', why: 'il prezzo del biglietto' } : {})
+    };
+  }
+
+  // v = { dest, route, start, r } (viaggi.js); D da Abbina.completa; extra, libro, tempi: i file della destinazione
+  function componi(id, v, { D, extra, libro, tempi, regole }) {
+    const route = D.routes.find(x => x.id === v.route), d0 = D.dest;
+    if (!route) throw new Error('percorso non trovato: ' + v.route);
+    const a = A.adatta(route, D, v.r, regole.matching);
+    if (!a) throw new Error('percorso non adatto: ' + v.route);
+    const N = a.days.length, giorno = i => piu(v.start, i), G = guida(a.days, route, D, tempi, regole.limits.local_min);
+    const porto = c => d0.airports.find(x => x.code === c), arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);
+    const inAuto = G.map(g => AUTO.includes(g.modo)), dentro = new Map(a.days.flatMap((d, i) => d.tappe.map(t => [t.b.id, i])));
+    const tutte = a.days.flatMap(d => d.tappe.map(t => t.b)), passaggi = a.days.flatMap((d, i) => d.programma.filter(x => x.l).map(x => ({ ...x, i })));
+
+    // Curiosità: prima quelle dei luoghi del giorno, poi quelle sul Paese, distribuite dove ce ne sono meno
+    const sap = a.days.map(() => []);
+    for (const f of extra.facts) if (dentro.has(f.block)) sap[dentro.get(f.block)].push(f.text);
+    for (const f of extra.facts) if (f.block === null) sap.reduce((m, x) => x.length < m.length ? x : m).push(f.text);
+    // Missioni: al massimo una insieme e una per conto proprio al giorno
+    const missioni = a.days.map(() => ({}));
+    for (const [k, chi] of [['s', 'team'], ['p', 'solo']]) {
+      const L = extra.missions.filter(m => m[chi]);
+      for (const m of L) if (dentro.has(m.block)) missioni[dentro.get(m.block)][k] ??= m[chi];
+      // Quelle senza luogo seguono l'ordine dell'elenco: le ultime ("prima del volo") vanno negli ultimi giorni
+      const fine = L.findLastIndex(m => dentro.has(m.block));
+      for (const m of L.slice(0, fine + 1)) if (m.block === null) { const x = missioni.find(x => !x[k]); if (x) x[k] = m[chi]; }
+      for (const m of L.slice(fine + 1).reverse()) if (m.block === null) { const x = missioni.findLast(x => !x[k]); if (x) x[k] = m[chi]; }
+    }
+
+    const days = a.days.map((d, i) => {
+      const stops = d.programma.map(x => x.b ? tappa(x, D) : passaggio(x, D)), g = G[i];
+      if (!i) stops.unshift({ n: 'Arrivo a ' + arrivo.name, c: 'volo', ll: arrivo.ll, p: inAuto[0] ? 'Volo di andata, poi ritiro dell\'auto a noleggio.' : 'Volo di andata.', s: 'check', why: 'giorno e orario del volo' });
+      if (i === N - 1) stops.push({ n: 'Rientro da ' + rientro.name, c: 'volo', ll: rientro.ll, p: inAuto[i] ? 'Riconsegna dell\'auto e volo di ritorno.' : 'Volo di ritorno.', s: 'check', why: 'giorno e orario del volo' });
+      const base = d.base && D.bases[d.base], h = Math.round(g.h * 4) / 4;
+      return {
+        d: giorno(i), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
+        drive: g.h ? '~' + (h >= 1 ? Math.floor(h) + 'h' + (h % 1 ? String(h % 1 * 60).padStart(2, '0') : '') : Math.max(5, Math.round(g.h * 12) * 5) + ' min') : '', km: Math.round(g.km),
+        strada: g.modo !== 'public' && !d.programma.some(x => x.l), notte: !base && i < N - 1 ? 'in viaggio' : undefined,
+        stops, b: d.plan_b, lungo: d.over_limit, sap: sap[i]
+      };
+    });
+
+    // Una notte o più nella stessa base: una prenotazione sola
+    const notti = [];
+    days.forEach((d, i) => { const u = notti[notti.length - 1]; if (!d.base) return; if (u && u.base === d.base && u.a === i) u.a = i + 1; else notti.push({ base: d.base, da: i, a: i + 1 }); });
+    const ultima = inAuto.lastIndexOf(true), prima = inAuto.indexOf(true), quando = (x, z) => `${Maiu(con('dal', giorno(x)))} ${con('al', giorno(z))}`;
+    const todo = [
+      ['volo', 'Prenotare i voli', `Arrivo a ${arrivo.name} ${con('il', v.start)}, rientro da ${rientro.name} ${con('il', giorno(N - 1))}`],
+      ...(d0.entry ? [] : [['ingresso', 'Controllare le regole d\'ingresso', `${d0.country}: documenti, visto, salute e sicurezza su viaggiaresicuri.it`]]),
+      ...(prima < 0 ? [] : [['auto', a.days.some((d, i) => G[i].modo === '4x4') ? 'Prenotare il 4x4' : 'Prenotare l\'auto', quando(prima, ultima)]]),
+      ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided'))]] : []),
+      ...notti.map(n => [`notte-${n.da}`, 'Prenotare dove dormire: ' + n.base, `${quando(n.da, n.a)}, ${n.a - n.da} ${n.a - n.da === 1 ? 'notte' : 'notti'}`]),
+      ...passaggi.filter(x => x.l.book_ahead).map(x => [`p-${x.i}-${x.l.id}`, 'Prenotare: ' + A.nomePassaggio(D, x), data(giorno(x.i))]),
+      ...tutte.filter(b => b.guide).map(b => ['g-' + b.id, 'Prenotare la guida: ' + b.name, data(giorno(dentro.get(b.id))) + (b.optional ? ', se la fate' : '')])
+    ];
+
+    const mesi = new Set(days.map(d => mese(d.d))), capitoli = {}, usate = tutte.filter(b => b.chapter && libro.chapters[b.chapter]);
+    for (const b of usate) capitoli[b.photo] = libro.chapters[b.chapter];
+    const tavole = Object.fromEntries(usate.map(b => [b.photo, libro.plates[b.chapter]]));
+    const controllo = [...tutte, ...passaggi.map(x => x.l)].map(x => x.checked_at).sort()[0];
+    const foto = [...new Map(a.days.flatMap((d, i) => d.tappe.filter(t => D.photos[t.b.photo]).map(t => [t.b.photo, { b: t.b, i }])).reverse()).entries()].reverse();
+    return {
+      id, titolo: route.name, motto: d0.name, start: v.start, end: giorno(N - 1), tz: d0.timezone, paese: d0.country, lingua: d0.language, testo: route.text,
+      copertina: route.photo, slogan: [d0.name], etichette: d0.labels,
+      formula: `da ${arrivo.name}${rientro === arrivo ? '' : ' a ' + rientro.name}${{ car: ' in auto', '4x4': ' in 4x4', guided: ' con guida o autista', public: ' senza auto' }[route.vehicle]}`,
+      nota: `${controllo ? `Prezzi e orari sono stati controllati a ${data(controllo, { month: 'long', year: 'numeric' })} o dopo. ` : ''}Niente è prenotato: quello che è segnato "Da verificare" va controllato prima di partire.`,
+      valuta: { cod: d0.currency.code, simbolo: d0.currency.symbol, nome: d0.currency.name, cambio: d0.currency.per_eur },
+      categorie: d0.categories, days, creato: true,
+      scopri: foto.map(([k, { b, i }]) => { const f = D.photos[k]; return { k, day: i, n: b.name, hook: d0.categories[b.category], txt: b.text, w: f.w, h: f.h, cr: { a: f.author, l: f.licence, lu: f.licence_url, u: f.url } }; }),
+      missioni, quiz: extra.quiz.filter(q => q.block === null || dentro.has(q.block)), bingo: extra.bingo,
+      todo, valigia: d0.packing, frasi: d0.phrases, guida: inAuto.includes(true) && d0.driving ? d0.driving.rules : [],
+      sapere: d0.good_to_know.filter(g => g.months.some(m => mesi.has(m))).map(g => g.text),
+      ingresso: d0.entry ? [['Documenti', d0.entry.documents], ['Visto', d0.entry.visa], ['Salute', d0.entry.health], ['Sicurezza', d0.entry.safety]] : null,
+      emergenze: d0.emergency.numbers, ambasciata: { n: d0.embassy.name, ind: d0.embassy.address, tel: d0.embassy.phone },
+      libro: {
+        reg: libro.style, copertina: [libro.cover[0], punto(libro.cover[1]) + (Object.values(capitoli).some(c => !c.checked) ? ' Alcune storie sono ancora da controllare.' : '')],
+        animale: libro.animal, tavole, capitoli
+      }
+    };
+  }
+
+  const api = { componi, problema, partenze, con };
+  if (typeof module === 'object') module.exports = api; else root.Componi = api;
+})(this);

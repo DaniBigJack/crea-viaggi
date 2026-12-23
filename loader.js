@@ -17,24 +17,56 @@
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', temaIcon); } catch (e) {}
 })();
 
-// Senza ?t si aprono le sei domande (crea.js). Con ?t=<id> si apre un viaggio.
-// Dalla fase 3 trovaViaggio() leggerà il viaggio dal database con il suo link privato: il resto dell'app non cambia.
+// Senza indirizzo si aprono le sei domande (crea.js). Con ?v=<viaggio> si apre un viaggio creato (viaggi.js), con ?t=<id> un viaggio finito d'esempio.
 (function () {
-  const CATALOGO = { 'albania-sud': 'catalogo/albania-sud' };
-  const trovaViaggio = id => Object.hasOwn(CATALOGO, id) ? { id, dir: CATALOGO[id] } : null;
-
+  const ESEMPI = { 'albania-sud': 'catalogo/albania-sud' };
   const avviso = (t, p) => { document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
   const carica = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
+  const inFila = async L => { for (const f of L) await carica(f); };   // l'ordine conta
+  const json = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
+  const q = new URLSearchParams(location.search), t = q.get('t'), v = q.get('v');
+  const nonTrovato = () => avviso('Viaggio non trovato', 'Il link è incompleto o sbagliato.');
+  const errore = e => { console.error(e); avviso('Non riesco ad aprire il viaggio', 'Controlla la connessione e riprova.'); };
+  // Alla prima visita il service worker non c'è ancora: questi file si salvano da qui, così il viaggio si riapre senza rete
+  const tieni = L => { if (window.caches) caches.open('creaviaggi-dati').then(c => Promise.all(L.map(async u => await c.match(u) || c.add(u)))).catch(() => {}); };
+  const SCHERMATE = ['art.js', 'archivio.js', 'app.js', 'esperimenti.js'];
 
-  const t = new URLSearchParams(location.search).get('t');
-  if (!t) {
-    document.body.classList.add('home');
-    return carica('abbina.js').then(() => carica('crea.js')).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
+  if (t) {
+    if (!Object.hasOwn(ESEMPI, t)) return nonTrovato();
+    const dir = ESEMPI[t];
+    window.VIAGGIO = { id: t, dir };
+    const file = [dir + '/disegni.js', dir + '/viaggio.js', dir + '/mappa.js'];
+    return inFila([...file, ...SCHERMATE]).then(() => tieni(file)).catch(errore);
   }
-  const v = window.VIAGGIO = trovaViaggio(t);
-  if (!v) return avviso('Viaggio non trovato', 'Il link è incompleto o il viaggio è stato cancellato.');
+  if (!v) {
+    document.body.classList.add('home');
+    return inFila(['abbina.js', 'componi.js', 'viaggi.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
+  }
+  // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
+  if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
   (async () => {
-    // L'ordine conta: prima i disegni e i dati del viaggio, poi le schermate, infine il libro
-    for (const f of [v.dir + '/disegni.js', v.dir + '/viaggio.js', v.dir + '/mappa.js', 'art.js', 'archivio.js', 'app.js', 'esperimenti.js']) await carica(f);
-  })().catch(e => { console.error(e); avviso('Non riesco ad aprire il viaggio', 'Controlla la connessione e riprova.'); });
+    await inFila(['abbina.js', 'componi.js', 'viaggi.js']);
+    const rec = Viaggi.leggi(v);
+    if (!rec) return nonTrovato();
+    // Si legge solo la destinazione di questo viaggio. Se manca qualcosa si usa l'ultima copia buona
+    let dati;
+    try {
+      const cat = await Abbina.carica(json), S = cat.destinazioni.find(D => D.id === rec.dest);
+      if (!S) throw new Error('destinazione non trovata: ' + rec.dest);
+      const [D, extra, libro, tempi] = await Promise.all([Abbina.completa(json, rec.dest), ...['extra', 'libro', 'tempi'].map(f => json(`${rec.dest}/${f}.json`))]);
+      dati = { trip: Componi.componi(v, rec, { D, extra, libro, tempi, regole: cat.regole }), disegni: !!S.drawings };
+      Viaggi.salvaCopia(v, dati);
+    } catch (e) {
+      dati = await Viaggi.leggiCopia(v);
+      if (!dati && /non trovat/.test(e.message)) return nonTrovato();
+      if (!dati) throw e;
+      console.warn('uso la copia salvata', e);
+    }
+    const dir = 'catalogo/' + rec.dest;
+    window.VIAGGIO = { id: v, dir }; window.TRIP = dati.trip;
+    if (dati.disegni) { await carica(dir + '/disegni.js'); TRIP.disegni = window.DISEGNI; }
+    await inFila([dir + '/mappa.js', ...SCHERMATE]);
+    Viaggi.ricorda(v, TRIP.titolo);
+    tieni([dir + '/mappa.js', ...(dati.disegni ? [dir + '/disegni.js'] : [])]);
+  })().catch(errore);
 })();

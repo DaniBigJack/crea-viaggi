@@ -1,9 +1,9 @@
 // Service worker: tiene l'app sul telefono per usarla anche senza rete.
 // sw.js è generato da strumenti/build.ps1: si modifica questo modello, mai sw.js.
 // I nomi delle cache iniziano con "creaviaggi-" e non con "viaggi-": l'app dei partecipanti, se sta sullo stesso sito, cancella le sue.
-const VERSION = 'b1f2ca7bce';
+const VERSION = 'f098f9a31e';
 const CACHE = 'creaviaggi-' + VERSION;
-const TIENI = ['creaviaggi-font', 'creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img'];
+const TIENI = ['creaviaggi-font', 'creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
 const FILES = [
   "./",
   "./abbina.js",
@@ -11,26 +11,8 @@ const FILES = [
   "./app.js",
   "./archivio.js",
   "./art.js",
-  "./catalogo/albania-sud/blocchi.json",
-  "./catalogo/albania-sud/collegamenti.json",
-  "./catalogo/albania-sud/destinazione.json",
-  "./catalogo/albania-sud/disegni.js",
-  "./catalogo/albania-sud/foto.json",
-  "./catalogo/albania-sud/mappa.js",
-  "./catalogo/albania-sud/percorsi.json",
-  "./catalogo/albania-sud/viaggio.js",
-  "./catalogo/croazia/blocchi.json",
-  "./catalogo/croazia/collegamenti.json",
-  "./catalogo/croazia/destinazione.json",
-  "./catalogo/croazia/foto.json",
-  "./catalogo/croazia/percorsi.json",
-  "./catalogo/indice.json",
-  "./catalogo/islanda/blocchi.json",
-  "./catalogo/islanda/collegamenti.json",
-  "./catalogo/islanda/destinazione.json",
-  "./catalogo/islanda/foto.json",
-  "./catalogo/islanda/percorsi.json",
-  "./catalogo/regole.json",
+  "./catalogo/sommario.json",
+  "./componi.js",
   "./crea.js",
   "./esperimenti.css",
   "./esperimenti.js",
@@ -46,9 +28,10 @@ const FILES = [
   "./loader.js",
   "./logo.png",
   "./manifest.webmanifest",
-  "./pwa.js"
+  "./pwa.js",
+  "./viaggi.js"
 ];
-const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js', './abbina.js', './crea.js'];
+const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js', './abbina.js', './componi.js', './viaggi.js', './crea.js', './catalogo/sommario.json'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' = sempre dal server. Si fallisce solo se manca un file indispensabile
@@ -71,6 +54,14 @@ const conCache = (nome, req, { aggiorna = false, dopo } = {}) => caches.open(nom
   if (hit) { net.catch(() => {}); return hit; }
   return net;
 });
+// Prima la rete, così prezzi e avvisi sono quelli nuovi; la copia salvata serve senza rete o se la rete è lenta
+const primaRete = nome => async req => {
+  const c = await caches.open(nome), hit = await c.match(req);
+  const net = fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
+  if (!hit) return net;
+  return Promise.race([net.then(r => r.ok ? r : hit, () => hit), new Promise(ok => setTimeout(ok, 2500, hit))]);
+};
+const destinazione = primaRete('creaviaggi-dati');
 const trimMap = async c => { if (Math.random() > 0.02) return; const k = await c.keys(); for (const x of k.slice(0, Math.max(0, k.length - 3000))) await c.delete(x); };
 
 self.addEventListener('fetch', e => {
@@ -82,6 +73,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   if (p.includes('/vendor/')) return e.respondWith(conCache('creaviaggi-lib', req));
   if (/\/catalogo\/[^/]+\/img\//.test(p)) return e.respondWith(conCache('creaviaggi-img', req));
+  if (/\/catalogo\/[^/]+\/[^/]+$/.test(p)) return e.respondWith(destinazione(req));   // una destinazione si salva quando la si apre
   if (req.mode === 'navigate') return e.respondWith(caches.match('./index.html', { cacheName: CACHE }).then(r => r || fetch(req)));
   e.respondWith(caches.match(req, { cacheName: CACHE, ignoreSearch: true }).then(r => r || fetch(req)));
 });

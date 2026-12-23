@@ -4,7 +4,11 @@ const dir = path.join(__dirname, '..', 'catalogo');
 let ok = 0, ko = 0;
 const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto))); };
 
-A.carica(async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).then(cat => {
+const leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+
+// Serve catalogo/sommario.json aggiornato: prima si lancia build.ps1
+A.carica(leggi).then(async cat => {
+  const intero = { regole: await leggi('regole.json'), destinazioni: await Promise.all((await leggi('indice.json')).destinations.map(id => A.completa(leggi, id))) };
   const R = cat.regole.matching, base = { mese: 7, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
   const p = r => A.proponi(cat, { ...base, ...r }), ids = o => o.map(x => x.id);
   let o;
@@ -23,7 +27,7 @@ A.carica(async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).then
 
   // Treni, traghetti e voli: un viaggio finto, costruito sulla Croazia
   const finto = (cambia = () => {}) => {
-    const c = JSON.parse(JSON.stringify({ regole: cat.regole, destinazioni: cat.destinazioni.filter(D => D.id === 'croazia') })), D = c.destinazioni[0], x = D.routes[0];
+    const c = JSON.parse(JSON.stringify({ regole: cat.regole, destinazioni: intero.destinazioni.filter(D => D.id === 'croazia') })), D = c.destinazioni[0], x = D.routes[0];
     D.links = { 'hr-traghetto': { id: 'hr-traghetto', by: 'ferry', from: 'skradin', to: 'slunj', both_ways: true, hours: 2, months: [5, 6, 7], weather: true, cost_eur: 15 } };
     x.days[2].stops = [{ link: 'hr-traghetto', at: '08:00' }, ...x.days[2].stops, { link: 'hr-traghetto', back: true }];
     x.days[0].stops = [{ link: 'hr-traghetto' }];
@@ -39,9 +43,11 @@ A.carica(async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).then
 
   // Tutte le combinazioni: i filtri duri non si passano mai
   const guai = new Set(), da = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-  let n = 0, vuote = 0, mute = 0;
+  // Le proposte dal sommario devono essere le stesse del catalogo intero
+  const succo = os => JSON.stringify(os.map(o => [o.id, o.punti, o.fatica, o.oltre, o.ingressi, o.biglietti, o.senzaPrezzo.map(b => b.name), o.tolte.map(t => [t.b.name, t.perche]), o.facoltative.map(b => b.name), o.passaggiSenzaPrezzo.map(x => A.nomePassaggio(o.D, x))]));
+  let n = 0, vuote = 0, mute = 0, diverse = 0;
   for (const mese of da(1, 12)) for (const giorni of da(...R.days)) for (const budget of da(0, 2)) for (const clima of da(0, 2)) for (const selvaggio of da(1, 5)) for (const fatica of da(1, 5)) {
-    const os = A.proponi(cat, { mese, giorni, budget, clima, selvaggio, fatica }); n++; if (!os.length) { vuote++; if (n % 97 === 0 && !A.quasi(cat, { mese, giorni, budget, clima, selvaggio, fatica }).length) mute++; }
+    const os = A.proponi(cat, { mese, giorni, budget, clima, selvaggio, fatica }); n++; if (succo(os) !== succo(A.proponi(intero, { mese, giorni, budget, clima, selvaggio, fatica }))) diverse++; if (!os.length) { vuote++; if (n % 97 === 0 && !A.quasi(cat, { mese, giorni, budget, clima, selvaggio, fatica }).length) mute++; }
     if (os.length > R.options_max) guai.add('troppe proposte');
     for (const x of os) {
       if (!x.route.months.includes(mese)) guai.add('mese ' + x.id);
@@ -55,6 +61,7 @@ A.carica(async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).then
     }
   }
   prova(`${n} combinazioni: mese, durata, clima e fatica sempre rispettati`, !guai.size, [...guai]);
+  prova('il sommario dà le stesse proposte del catalogo intero', !diverse, diverse);
   prova('quando non c\'è niente, un viaggio vicino si trova sempre (una combinazione su 97)', !mute, mute);
   console.log(`\n${vuote} combinazioni su ${n} (${Math.round(vuote / n * 100)}%) non hanno ancora un viaggio`);
   console.log(`${ok} prove su ${ok + ko} superate`);

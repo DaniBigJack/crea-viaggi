@@ -26,7 +26,11 @@
       tolte.push({ b, perche: mese ? 'fatica' : 'mese' });
       if (!b.optional) fuori++;
       return false;
-    }))).map((programma, i) => ({ ...route.days[i], programma, tappe: programma.filter(x => x.b) }));
+    }))).map((programma, i) => {
+      const d = route.days[i], via = tolte.filter(t => d.stops.some(s => s.block === t.b.id)).map(t => t.b);
+      // Il piano B parla delle tappe del giorno: se quella delicata è stata tolta non serve più
+      return { ...d, programma, tappe: programma.filter(x => x.b), via, plan_b: !via.length || programma.some(x => (x.b || x.l).weather) ? d.plan_b : undefined };
+    });
     if (fuori > R.removed_max) return null;
     if (tolte.some(t => !t.b.optional && t.b.photo === route.photo)) return null;
     if (days.some((d, i) => route.days[i].stops.some(s => s.block) && !d.tappe.length)) return null;
@@ -100,17 +104,20 @@
     return [];
   }
 
-  // Unisce i file del catalogo. leggi(percorso) restituisce il JSON.
+  // Le domande usano solo catalogo/sommario.json (scritto da build.ps1): le destinazioni intere si leggono una alla volta, quando servono.
+  // Le due forme hanno gli stessi nomi, quindi valuta() funziona con entrambe. leggi(percorso) restituisce il JSON.
+  const perId = L => Object.fromEntries(L.map(x => [x.id, x]));
   async function carica(leggi) {
-    const [indice, regole] = await Promise.all([leggi('indice.json'), leggi('regole.json')]);
-    const destinazioni = await Promise.all(indice.destinations.map(async id => {
-      const [dest, bl, ro, fo, co] = await Promise.all(['destinazione', 'blocchi', 'percorsi', 'foto', 'collegamenti'].map(f => leggi(`${id}/${f}.json`)));
-      return { id, dest, routes: ro.routes, photos: fo.photos, blocks: Object.fromEntries(bl.blocks.map(b => [b.id, b])), links: Object.fromEntries(co.links.map(l => [l.id, l])),
-        places: Object.fromEntries([...dest.airports.map(a => [a.code, a.name]), ...[...(dest.hubs || []), ...dest.bases, ...bl.blocks].map(p => [p.id, p.name])]), bases: Object.fromEntries(dest.bases.map(b => [b.id, b])) };
-    }));
-    return { regole, destinazioni };
+    const s = await leggi('sommario.json');
+    return { regole: s.regole, destinazioni: s.destinazioni.map(D => ({ ...D, blocks: perId(D.blocks), links: perId(D.links) })) };
+  }
+  async function completa(leggi, id) {
+    const [dest, bl, ro, fo, co] = await Promise.all(['destinazione', 'blocchi', 'percorsi', 'foto', 'collegamenti'].map(f => leggi(`${id}/${f}.json`)));
+    const luoghi = [...dest.airports.map(a => ({ ...a, id: a.code })), ...(dest.hubs || []), ...dest.bases, ...bl.blocks];
+    return { id, dest, routes: ro.routes, photos: fo.photos, blocks: perId(bl.blocks), links: perId(co.links), bases: perId(dest.bases),
+      places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, proponi, quasi, carica, nomePassaggio };
+  const api = { MESI, valuta, adatta, proponi, quasi, carica, completa, nomePassaggio };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

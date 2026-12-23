@@ -175,10 +175,12 @@ const BADGES = [
   { k: 'coste', n: 'Lupo di costa', cats: ['scogliera', 'spiaggia', 'faro'], c: '#2b5d7a', g: 'M3 20h18M5 20V9l4-3v14M14 20v-6h5v6M16 14V9' },
   { k: 'storia', n: 'Custode della storia', cats: ['fortezza', 'castello', 'citta', 'storia'], c: '#9a6b2f', g: 'M4 20h16M6 20v-8M10 20v-8M14 20v-8M18 20v-8M3 11l9-6 9 6z' }
 ];
-const stopKey = (i, j) => i + '-' + j;
+// I timbri seguono il luogo, non la sua posizione: se nel catalogo l'ordine cambia, restano al posto giusto
+const stopKey = (i, j) => DAYS[i].stops[j].id || i + '-' + j;
+const SPOSTA = ['volo', 'auto', 'passaggio'];   // spostamenti: niente timbro
 const stamp = (i, j) => Store.get('timbri', stopKey(i, j));
 function passport() {
-  const all = DAYS.flatMap((d, i) => d.stops.map((s, j) => ({ ...s, i, j }))).filter(s => !['volo', 'auto'].includes(s.c));
+  const all = DAYS.flatMap((d, i) => d.stops.map((s, j) => ({ ...s, i, j }))).filter(s => !SPOSTA.includes(s.c));
   const seen = all.filter(s => stamp(s.i, s.j));
   const badges = BADGES.map(b0 => { const b = (T.badge || {})[b0.k] ? { ...b0, n: T.badge[b0.k] } : b0; const t = all.filter(s => b.cats.includes(s.c)), v = t.filter(s => stamp(s.i, s.j)); return { ...b, tot: t.length, got: v.length, done: t.length > 0 && v.length === t.length }; }).filter(b => b.tot);
   return { all, seen, badges };
@@ -255,26 +257,28 @@ const dayRange = () => `${fmtD(T.start)} – ${fmtD(T.end)} ${T.end.slice(0, 4)}
 const scelta = id => (Store.get('facoltative', id) || {}).v;
 // Attività facoltativa: prezzo, come si prenota, la scelta di chi viaggia e sempre un'alternativa per chi la salta
 function optBox(o) {
-  return `<div class="optbox"><p class="meta">${esc(o.prezzo)}<br>${esc(o.entro)}</p>
+  return `<div class="optbox">${o.prezzo || o.entro ? `<p class="meta">${[o.prezzo, o.entro].filter(Boolean).map(esc).join('<br>')}</p>` : ''}
   <div class="rsvp" role="group" aria-label="La fate?">${[['si', 'Sì'], ['forse', 'Forse'], ['no', 'No']].map(([v, t]) => `<button type="button" class="${v}" data-act="opz" data-opt="${esc(o.id)}" data-v="${v}" aria-pressed="${scelta(o.id) === v}">${t}</button>`).join('')}</div>
   <p class="alt">${esc(o.alt)}</p></div>`;
 }
 function dayHTML(d, i) {
   const s = sun(d.d, d.ll[0], d.ll[1]), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
   const li = (x, j) => {
-    const st = !!stamp(i, j), stampable = !['volo', 'auto'].includes(x.c);
+    const st = !!stamp(i, j), stampable = !SPOSTA.includes(x.c);
     return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}<p>${esc(x.p)}</p>
+    ${x.info ? `<p class="small mute">${esc(x.info)}</p>` : ''}${x.avv ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${x.tip ? `<p class="small"><b>Il consiglio di Daniele:</b> ${esc(x.tip)}</p>` : ''}
     ${x.trek ? `<div class="trek"><div><b>${esc(x.trek.km)}</b><small>distanza</small></div><div><b>${esc(x.trek.su)}</b><small>salita</small></div><div><b>${esc(x.trek.ore)}</b><small>a piedi</small></div><div><b>${esc(x.trek.diff)}</b><small>difficoltà</small></div></div>` : ''}
     ${x.s && x.why ? `<p class="verif"><b>Da verificare:</b> ${esc(x.why)}</p>` : ''}
-    ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(x.ll)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}</div></li>`;
+    ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(x.da || x.ll)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}</div></li>`;
   };
   return `<div class="day" id="day-${i}">${cover(d)}<div class="dayin"><h3>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${fmtD(d.d)}${d.base ? ' · si dorme a <b>' + esc(d.base) + '</b>' : ''}</p>
-  <div class="facts${d.km ? ' f4' : ''}"><div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}<div><small>Tramonto</small><b>${s.set}</b></div><div><small>Luce</small><b>${s.len}</b></div></div>
+  <div class="facts${d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}<div><small>Tramonto</small><b>${s.set}</b></div><div><small>Luce</small><b>${s.len}</b></div></div>
   ${d.rit && d.rit.dove ? `<p class="small mute prep">${esc(d.rit.dove)}.</p>` : ''}
+  ${d.lungo ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.lungo)}</p>` : ''}
   ${meteoSlot(i)}
-  <a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso del giorno in Google Maps</a>
+  ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso del giorno in Google Maps</a>`}
   <ol class="stops">${d.stops.map(li).join('')}
-  ${d.base ? `<li class="base"><span class="n">Notte a ${esc(d.base)}</span><p>Alba ${s.rise} · guida del giorno ${esc(d.drive)}${kmTxt(d)}</p></li>` : ''}</ol>
+  ${d.base ? `<li class="base"><span class="n">Notte a ${esc(d.base)}</span><p>Alba ${s.rise}${d.drive ? ` · guida del giorno ${esc(d.drive)}${kmTxt(d)}` : ''}</p></li>` : ''}</ol>
   ${d.b ? `<div class="planb"><b>Piano B.</b> ${esc(d.b)}</div>` : ''}
   ${facts.length ? `<div class="fact"><span class="hand">Lo sapevi?</span><p>${esc(facts[fi])}</p>${facts.length > 1 ? `<button type="button" data-act="fact" data-i="${i}">Un'altra curiosità →</button>` : ''}</div>` : ''}</div></div>`;
 }
@@ -286,13 +290,13 @@ function renderProg() {
   const opts = DAYS.flatMap((d, i) => d.stops.filter(s => s.opt).map(s => ({ ...s, i }))), LAB = { si: 'sì', forse: 'forse', no: 'no' };
   el.innerHTML = `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
-  <div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div><div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div></div>
-  <p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>
+  <div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>
+  <p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.testo ? `<p>${esc(T.testo)}</p>` : ''}
   <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero')}</a></div>
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}
   ${opts.length ? `<h2>Attività facoltative</h2>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true">›</span></a>`; }).join('')}` : ''}
-  <h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${cover(d, 'thumb')}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? 'Notte a ' + esc(d.base) : 'Rientro'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>
-  <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button>`;
+  <h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${cover(d, 'thumb')}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? 'Notte a ' + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Rientro'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>
+  <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}`;
 }
 
 // ——— MAPPA ———
@@ -526,13 +530,13 @@ const flagSVG = `<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="tr
 const BL = (() => { const L = []; for (let r = 0; r < 4; r++) L.push([0, 1, 2, 3].map(c => r * 4 + c)); for (let c = 0; c < 4; c++) L.push([0, 1, 2, 3].map(r => r * 4 + c)); L.push([0, 5, 10, 15], [3, 6, 9, 12]); return L; })();
 const bingoLines = () => BL.filter(l => l.every(i => G('bingo_' + i))).length;
 const quizDone = () => T.quiz.map((_, k) => G('quiz_' + k)).filter(Boolean);
-const misTot = () => T.missioni.length * 2, misFatte = () => T.missioni.reduce((n, _, d) => n + (G(`mis_${d}_s`) ? 1 : 0) + (G(`mis_${d}_p`) ? 1 : 0), 0);
+const misTot = () => T.missioni.reduce((n, m) => n + !!m.s + !!m.p, 0), misFatte = () => T.missioni.reduce((n, _, d) => n + (G(`mis_${d}_s`) ? 1 : 0) + (G(`mis_${d}_p`) ? 1 : 0), 0);
 function renderGiochi() {
   const q = quizDone(), ok = q.filter(x => x.ok).length, nb = [...Array(16).keys()].filter(i => G('bingo_' + i)).length, bl = bingoLines(), P = passport();
   $('#v-giochi').innerHTML = `<div class="ghead"><span class="hand">si gioca!</span><h2>Giochi</h2><p class="mute">Per le ore in auto e per guardarsi intorno. I risultati restano su questo telefono.</p></div>
   <div class="games">
     ${T.quiz.length ? `<button class="gcard g2" type="button" data-act="g-quiz"><span class="gicon">?</span><span class="gtx"><small>${T.quiz.length} domande</small><b>Quiz del viaggio</b><span>${q.length ? `${ok} giuste su ${q.length} risposte` : 'Quanto ne sai prima di partire?'}</span></span></button>` : ''}
-    ${T.missioni.length ? `<button class="gcard" type="button" data-act="g-mis"><span class="gicon m">${flagSVG}</span><span class="gtx"><small>Due al giorno</small><b>Missioni</b><span>${misFatte()} fatte su ${misTot()}</span></span></button>` : ''}
+    ${misTot() ? `<button class="gcard" type="button" data-act="g-mis"><span class="gicon m">${flagSVG}</span><span class="gtx"><small>Insieme e per conto tuo</small><b>Missioni</b><span>${misFatte()} fatte su ${misTot()}</span></span></button>` : ''}
     ${T.bingo.length >= 16 ? `<button class="gcard" type="button" data-act="g-bingo"><span class="gicon b">${nb}<small>/16</small></span><span class="gtx"><small>Per i viaggi in auto</small><b>Bingo della strada</b><span>${nb ? `${bl} ${bl === 1 ? 'riga completa' : 'righe complete'}` : 'Chi avvista qualcosa tocca la casella'}</span></span></button>` : ''}
     <a class="gcard" href="#mappa"><span class="gicon s">${P.seen.length}<small>/${P.all.length}</small></span><span class="gtx"><small>Timbri e badge</small><b>Passaporto</b><span>${P.badges.filter(b => b.done).length} badge su ${P.badges.length}</span></span></a>
   </div>`;
@@ -568,7 +572,7 @@ function quizSheet() {
 }
 function misSheet() {
   const riga = (d, k, lab, txt) => { const on = !!G(`mis_${d}_${k}`); return `<li class="${on ? 'done' : ''}"><input type="checkbox" id="ms-${d}-${k}" data-m="mis_${d}_${k}" ${on ? 'checked' : ''}><label for="ms-${d}-${k}"><b>${lab}</b><small>${esc(txt)}</small></label></li>`; };
-  sheet('Missioni', T.missioni.map((m, d) => DAYS[d] ? `<p class="dh"><b>${esc(dayLabel(d))}</b> · ${esc(DAYS[d].t)}</p><ul class="todo">${riga(d, 's', 'Insieme', m.s)}${riga(d, 'p', 'Per conto tuo', m.p)}</ul>` : '').join(''), {
+  sheet('Missioni', T.missioni.map((m, d) => DAYS[d] && (m.s || m.p) ? `<p class="dh"><b>${esc(dayLabel(d))}</b> · ${esc(DAYS[d].t)}</p><ul class="todo">${m.s ? riga(d, 's', 'Insieme', m.s) : ''}${m.p ? riga(d, 'p', 'Per conto tuo', m.p) : ''}</ul>` : '').join(''), {
     mount: b => b.addEventListener('change', e => { const c = e.target.closest('[data-m]'); if (!c) return; c.checked ? Store.put('giochi', c.dataset.m, { t: Date.now() }) : Store.del('giochi', c.dataset.m); c.closest('li').classList.toggle('done', c.checked); })
   });
 }
@@ -605,14 +609,19 @@ const telHref = n => 'tel:' + String(n).replace(/[^\d+]/g, '');
 const ambHTML = () => { const a = T.ambasciata; return a ? `<div class="box" style="margin-top:10px"><b>${esc(a.n)}</b><p class="small" style="margin:4px 0 8px">${esc(a.ind)}</p><a class="btn sec" href="${telHref(a.tel)}">${esc(a.tel)}</a></div>` : ''; };
 function renderInfo() {
   const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '';
-  let h = `<h2>Prima di partire</h2>${listaTodo('todo', T.todo)}<h2>Valigia</h2>${listaTodo('bag', T.valigia)}`;
+  let h = `<h2>Prima di partire</h2>${listaTodo('todo', T.todo)}`;
+  if (T.ingresso) h += `<h2>Entrare${inP}</h2><ul class="tips">${T.ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>`;
+  else if (T.ingresso === null) h += `<h2>Entrare${inP}</h2><p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>`;
+  if ((T.sapere || []).length) h += `<h2>Buono a sapersi</h2><ul class="tips">${T.sapere.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  h += `<h2>Valigia</h2>${listaTodo('bag', T.valigia)}`;
   h += `<h2>Emergenze${inP}</h2><div class="grid2">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`;
   if (T.guida.length) h += `<h2>Guidare${inP}</h2><ul class="tips">${T.guida.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   if (!EURO) h += `<h2>Cambio</h2><div class="box conv"><div><label for="nok">${esc(T.valuta.nome || VAL)} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`;
-  if (T.frasi.length) h += `<h2>Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}</h2><ul class="phr">${T.frasi.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`;
+  if (T.frasi.length) h += `<h2>Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}</h2><ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>`;
   h += `<h2>Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
   h += installHTML();
   h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi e timbri restano solo su questo telefono. Non servono nome, email o numero.</p>`;
+  if (T.creato) h += `<p class="small mute">Il link del viaggio contiene solo il percorso, la data e le tue sei risposte. Chi lo riceve può aprire il viaggio.</p><button class="btn sec" type="button" data-act="togli">Togli da questo telefono</button>`;
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   el.innerHTML = h;
   const nok = $('#nok'), eur = $('#eur');
@@ -696,6 +705,14 @@ document.addEventListener('click', async e => {
     case 'mapmode': ls('mapmode', mapLive() ? 'svg' : 'live'); if (!mapLive() && gm) { gm.remove(); gm = null; gmState = 'idle'; gmBaseMk = []; } if (mapLive()) gmState = 'idle'; renderMap(); break;
     case 'story': storyPlace(a.dataset.k); break;
     case 'ics': calendarExport(); break;
+    case 'condividi': {
+      const url = new URL('?v=' + T.id, location.href).href;
+      if (navigator.share) navigator.share({ title: T.titolo, url }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Link copiato: incollalo in un messaggio'), () => prompt('Il link del viaggio', url));
+      else prompt('Il link del viaggio', url);
+      break;
+    }
+    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi e spunte su questo telefono. Con il link si può riaprire.', 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
     case 'sos': sosSheet(); break;
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } break;
   }

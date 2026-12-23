@@ -1,14 +1,15 @@
 // Le sei domande e le proposte. La pagina segue l'indirizzo: #1…#6 le domande, #proposte, #viaggio-<id>.
 // Così il tasto indietro funziona da solo. Le risposte restano su questo telefono.
 (function () {
-const A = window.Abbina, box = document.getElementById('crea'), K = 'crea-viaggi:risposte';
-// Percorsi che si possono già aprire come app completa (?t=<id>). Dalla fase 3 lo saranno tutti.
-const APRIBILI = { 'al-canyon-riviera': 'albania-sud' };
+const A = window.Abbina, C = window.Componi, V = window.Viaggi, box = document.getElementById('crea'), K = 'crea-viaggi:risposte';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const maiu = s => s[0].toUpperCase() + s.slice(1);
 const euro = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €';
 const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m % 60; return [o && o + ' h', r && r + ' min'].filter(Boolean).join(' '); };
 
+const leggi = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
+const oggi = () => new Date().toLocaleDateString('sv-SE');   // aaaa-mm-gg, nell'ora del telefono
+const con = (prep, s) => C.con(prep, s, { day: 'numeric', month: 'long', year: 'numeric' });
 let cat, r = {};
 try { r = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
 const salva = () => { try { localStorage.setItem(K, JSON.stringify(r)); } catch (e) {} };
@@ -39,6 +40,9 @@ function mostra(html) {
   const h = box.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
 }
 
+// I viaggi già creati o aperti su questo telefono
+const miei = () => { const L = V.miei(); return L.length ? `<h2 class="vicini">I tuoi viaggi</h2><ul class="miei">${L.map(x => `<li><a href="?v=${esc(x.id)}"><b>${esc(x.nome)}</b><small>${esc(con('dal', V.leggi(x.id).start))}</small></a></li>`).join('')}</ul>` : ''; };
+
 // ——— domande ———
 function domanda(i) {
   const q = Q[i], ora = r[q.k];
@@ -48,7 +52,7 @@ function domanda(i) {
   mostra(`<div class="passi"><div class="barra"><i style="width:${(i + 1) / Q.length * 100}%"></i></div><p class="small mute">Domanda ${i + 1} di ${Q.length}</p></div>
     <h2>${esc(q.t)}</h2><p class="mute">${esc(q.p)}</p>${scelte}
     <div class="row piede">${i ? `<a class="btn ghost" href="#${i}">Indietro</a>` : ''}${mancante() < 0 ? '<a class="btn ghost" href="#proposte">Torna alle proposte</a>' : ''}</div>
-    ${i ? '' : '<p class="small mute esempio">Vuoi vedere prima un esempio? <a href="?t=albania-sud">Apri l\'Albania del Sud</a></p>'}`);
+    ${i ? '' : '<p class="small mute esempio">Vuoi vedere prima un esempio? <a href="?t=albania-sud">Apri l\'Albania del Sud</a></p>' + miei()}`);
   const range = box.querySelector('input[type=range]');
   if (range) range.oninput = () => { const n = SELVAGGIO[range.value - 1]; box.querySelector('#cval').textContent = n; range.setAttribute('aria-valuetext', n); };
 }
@@ -108,19 +112,33 @@ const RICOMINCIA = '<p class="piede"><button class="btn ghost" type="button" dat
 function proposte() {
   const P = A.proponi(cat, r);
   if (P.length) return mostra(`<h2>${P.length === 1 ? 'Un viaggio adatto a te' : P.length + ' viaggi adatti a te'}</h2>
-    <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}
+    <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}${miei()}
     ${P.length < R().options_max ? '<p class="small mute">Ti mostriamo solo quelli che vanno bene davvero.</p>' : ''}${P.map(scheda).join('')}${RICOMINCIA}`);
   const N = A.quasi(cat, r), q = k => Q.find(x => x.k === k);
   mostra(`<h2>Non abbiamo ancora un viaggio così</h2>
-    <p class="mute">Il catalogo per ora ha ${cat.destinazioni.map(d => d.dest.name).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Preferiamo dirtelo che proporti un viaggio che non va bene.</p>${riassunto()}
+    <p class="mute">Il catalogo per ora ha ${cat.destinazioni.length > 6 ? cat.destinazioni.length + ' destinazioni' : cat.destinazioni.map(d => d.dest.name).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Preferiamo dirtelo che proporti un viaggio che non va bene.</p>${riassunto()}${miei()}
     ${N.length ? '<h2 class="vicini">I più vicini</h2>' : ''}${N.map(({ cambi, o }, i) => `<article class="prop"><div class="pfoto">${testata(o, 'h3')}</div><p class="credit">${credito(o, o.route.photo)}</p>
       <p class="cambi">Cambiando: ${Object.entries(cambi).map(([k, v]) => `<s>${esc(q(k).s(r[k]))}</s> <b>${esc(q(k).s(v))}</b>`).join(' e ')}</p>
       <button class="btn wide" type="button" data-cambi="${esc(JSON.stringify(cambi))}">Cambia e guarda</button></article>`).join('')}${RICOMINCIA}`);
 }
 
 // ——— un viaggio, giorno per giorno ———
-function viaggio(id) {
-  const o = A.proponi(cat, r).find(x => x.id === id);
+// Le domande hanno solo il sommario: qui si legge la destinazione intera, una volta sola
+const intere = {};
+const intera = id => intere[id] ||= A.completa(leggi, id).catch(e => { delete intere[id]; throw e; });
+async function viaggio(id) {
+  const s = A.proponi(cat, r).find(x => x.id === id);
+  if (!s) return location.replace('#proposte');
+  const qui = location.hash;
+  let D;
+  if (!intere[s.D.id]) mostra(`<h2>${esc(s.route.name)}</h2><p class="mute" role="status">Carico i giorni…</p>`);
+  try { D = await intera(s.D.id); } catch (e) {
+    console.error(e);
+    if (location.hash === qui) mostra('<h2>Non riesco a caricare il viaggio</h2><p>Controlla la connessione e riprova.</p><button class="btn" type="button" data-riprova>Riprova</button> <a class="btn ghost" href="#proposte">Tutte le proposte</a>');
+    return;
+  }
+  if (location.hash !== qui) return;   // nel frattempo si è andati altrove
+  const route = D.routes.find(x => x.id === id), o = route && A.valuta(route, D, r, R());
   if (!o) return location.replace('#proposte');
   const base = b => o.D.bases[b]?.name || b;
   const tappa = ({ b, at }) => `<li><b>${esc(b.name)}</b>${b.optional ? ' <span class="tag opt">Facoltativa</span>' : ''}<small>${[at && 'ore ' + at, 'circa ' + ore(b.duration_h), b.cost_eur == null ? 'prezzo da verificare' : b.cost_eur ? '~' + b.cost_eur.toLocaleString('it-IT') + ' €' : 'gratis'].filter(Boolean).join(' · ')}</small>
@@ -128,23 +146,42 @@ function viaggio(id) {
   const passaggio = x => `<li><b>${esc(A.nomePassaggio(o.D, x))}</b><small>${[x.at && 'ore ' + x.at, 'circa ' + ore(x.l.hours), x.l.cost_eur == null ? 'prezzo da verificare' : x.l.cost_eur ? '~' + x.l.cost_eur.toLocaleString('it-IT') + ' €' : 'gratis', x.l.overnight && 'di notte', x.l.book_ahead && 'da prenotare prima'].filter(Boolean).join(' · ')}</small>
     ${x.l.text ? `<p>${esc(x.l.text)}</p>` : ''}${x.new_car ? '<p class="small">All\'arrivo si prende un\'altra auto a noleggio.</p>' : ''}${x.l.warning ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.l.warning)}</p>` : ''}</li>`;
   const giorno = (d, i) => {
-    const via = o.tolte.filter(t => o.route.days[i].stops.some(s => s.block === t.b.id));
-    // Il piano B parla delle tappe del giorno: se quella delicata è stata tolta non serve più
-    const piano = d.plan_b && (!via.length || d.programma.some(x => (x.b || x.l).weather));
     return `<details class="pday"${i ? '' : ' open'}><summary><span class="n">${i + 1}</span><span><b>${esc(d.title)}</b><small>${[d.drive_h && ore(d.drive_h) + ' di guida', d.base ? 'notte a ' + base(d.base) : d.programma.some(x => x.l?.overnight) && 'notte in viaggio'].filter(Boolean).map(esc).join(' · ')}</small></span></summary>
       <div class="in">${d.over_limit ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.over_limit)}</p>` : ''}${d.programma.length ? `<ul class="ptappe">${d.programma.map(x => x.l ? passaggio(x) : tappa(x)).join('')}</ul>` : `<p class="mute">${{ arrival: 'Giorno di arrivo.', departure: 'Giorno di rientro.', transfer: 'Giorno di trasferimento.' }[d.kind] || ''}</p>`}
-      ${via.length ? `<p class="small mute">Tolto dal programma: ${esc(nomi(via.map(t => t.b)))}.</p>` : ''}${piano ? `<p class="small"><b>Piano B:</b> ${esc(d.plan_b)}</p>` : ''}</div></details>`;
+      ${d.via.length ? `<p class="small mute">Tolto dal programma: ${esc(nomi(d.via))}.</p>` : ''}${d.plan_b ? `<p class="small"><b>Piano B:</b> ${esc(d.plan_b)}</p>` : ''}</div></details>`;
   };
-  const apri = APRIBILI[o.id];
+  const date = C.partenze(route, D, r, oggi(), R());
+  prova = { route, D, date };
   mostra(`<a class="btn ghost indietro" href="#proposte">Tutte le proposte</a><div class="pfoto grande">${testata(o, 'h2')}</div><p class="credit">${credito(o, o.route.photo)}</p>
     <p>${esc(o.route.text)}</p>${fatti(o)}
     ${o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
     ${o.ingressi ? `<p class="small mute">Ingressi e attività con prezzo noto, senza le facoltative: circa ${euro(o.ingressi)} a persona in tutto.</p>` : ''}
     ${o.biglietti ? `<p class="small mute">Treni, traghetti e altri passaggi con prezzo noto: circa ${euro(o.biglietti)} a persona in tutto.</p>` : ''}
     ${lista(avvisi(o), 'attenti')}<h2>Giorno per giorno</h2>${o.days.map(giorno).join('')}
-    <div class="nota">${apri ? 'Questo viaggio si può già aprire come app, con mappa, foto e giochi. È la versione completa, con tutte le tappe e le date di prova.' : 'Per ora questa è un\'anteprima: l\'app completa, con mappa, foto e giochi, non è ancora pronta per questo viaggio.'}</div>
-    ${apri ? `<a class="btn wide" href="?t=${esc(apri)}">Apri il viaggio</a>` : ''}`);
+    ${date.length ? `<form class="box parti" data-parti><h2>Quando parti?</h2>
+      <p class="small mute">Per questo viaggio si può partire ${esc(con('dal', date[0]))} ${esc(con('al', date.at(-1)))}.</p>
+      <label for="parti">Giorno di partenza</label><input id="parti" type="date" required value="${sabato(date)}" min="${date[0]}" max="${date.at(-1)}">
+      <p class="small avv" role="alert" id="partino"></p>
+      <button class="btn wide" type="submit">Crea il mio viaggio</button>
+      <p class="small mute">Si apre come un'app, con mappa, foto, storie e giochi. Non servono nome, email o numero.</p></form>`
+    : `<div class="nota">Con queste risposte non c'è un giorno di partenza adatto a ${esc(A.MESI[r.mese - 1])}: il viaggio finirebbe in un mese in cui non si può fare.</div>`}`);
 }
+
+let prova;   // il viaggio aperto in questo momento
+const sabato = date => date.find(g => new Date(g + 'T00:00Z').getUTCDay() === 6) || date[0];
+box.addEventListener('submit', e => {
+  if (!e.target.matches('[data-parti]')) return;
+  e.preventDefault();
+  const g = box.querySelector('#parti').value, { route, D, date } = prova;
+  if (!date.includes(g)) {
+    const m = Number(g.slice(5, 7));
+    box.querySelector('#partino').textContent = !g ? 'Scegli un giorno.' : g <= oggi() ? 'Scegli un giorno futuro.' : m !== r.mese ? `Hai chiesto ${A.MESI[r.mese - 1]}: per un altro mese cambia la prima risposta.` : C.problema(route, D, r, g, R()) || `Scegli un giorno tra ${con('il', date[0])} e ${con('il', date.at(-1))}.`;
+    return;
+  }
+  const id = V.scrivi({ dest: D.id, route: route.id, start: g, r });
+  V.ricorda(id, route.name);
+  location.href = '?v=' + id;
+});
 
 // ——— navigazione ———
 function vai() {
@@ -169,7 +206,7 @@ document.addEventListener('click', e => {
 
 document.title = 'Crea il tuo viaggio · I Viaggi di Daniele';
 temaIcon(); box.hidden = false;
-A.carica(f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); })).then(c => {
+A.carica(leggi).then(c => {
   cat = c; Q = domande(); addEventListener('hashchange', vai); vai();
 }).catch(e => { console.error(e); mostra('<div class="empty"><h2>Non riesco a caricare i viaggi</h2><p>Controlla la connessione e riprova.</p><button class="btn" type="button" data-riprova>Riprova</button></div>'); });
 })();

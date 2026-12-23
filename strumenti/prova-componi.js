@@ -1,0 +1,77 @@
+// Prove dei viaggi creati: indirizzo, date, composizione di ogni percorso del catalogo. Uso: node strumenti/prova-componi.js (dopo build.ps1)
+const fs = require('fs'), path = require('path'), A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js');
+const dir = path.join(__dirname, '..', 'catalogo'), leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+let ok = 0, ko = 0;
+const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto)?.slice(0, 600))); };
+
+(async () => {
+  const id = 'croazia.hr-laghi-canyon.2027-06-12.6-8-1-2-3-3';
+  prova('indirizzo: si legge e si riscrive uguale', V.scrivi(V.leggi(id)) === id, V.leggi(id));
+  const rotti = ['', 'croazia', id + '.x', id.replace('croazia', '../x'), id.replace('croazia', 'a/b'), id.replace('06-12', '06-31'), id.replace('06-12', '13-01'), id.replace('6-8-1', '7-8-1'), id.replace('-3-3', '-3-9'), id.replace('-3-3', '-3'), id.replace('hr-', '<b>')];
+  prova('indirizzo: quelli sbagliati si rifiutano', rotti.every(x => V.leggi(x) === null), rotti.filter(x => V.leggi(x)));
+
+  const cat = await A.carica(leggi), R = cat.regole.matching;
+  const file = async d => { const [D, extra, libro, tempi] = await Promise.all([A.completa(leggi, d), ...['extra', 'libro', 'tempi'].map(f => leggi(`${d}/${f}.json`))]); return { D, extra, libro, tempi, regole: cat.regole }; };
+  for (const { id: d } of cat.destinazioni) {
+    const F = await file(d), arte = fs.readFileSync(path.join(dir, '..', 'art.js'), 'utf8') + (fs.existsSync(path.join(dir, d, 'disegni.js')) ? fs.readFileSync(path.join(dir, d, 'disegni.js'), 'utf8') : '');
+    for (const x of F.D.routes) {
+      const guai = new Set(); let n = 0;
+      for (const mese of x.months) for (const fatica of [1, 2, 3, 4, 5]) {
+        const r = { mese, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica };
+        if (!A.adatta(x, F.D, r, R)) continue;
+        const date = C.partenze(x, F.D, r, '2026-12-23', R);
+        for (const start of new Set([date[0], date.at(-1)])) {
+          if (!start) continue; n++;
+          const t = C.componi('prova', { dest: d, route: x.id, start, r }, F), sbaglia = (c, m) => c || guai.add(m);
+          const testo = JSON.stringify(t);
+          sbaglia(!/undefined|NaN|\[object|null null/.test(testo), 'testo rotto ' + testo.match(/.{40}(undefined|NaN|\[object).{20}/)?.[0]);
+          sbaglia(t.days.length === x.days.length && t.end === t.days.at(-1).d, 'giorni');
+          t.days.forEach((g, i) => {
+            sbaglia(g.stops.length || g.base, 'giorno vuoto ' + (i + 1));
+            sbaglia([g.ll, ...g.stops.map(s => s.ll)].every(l => Array.isArray(l) && l.every(Number.isFinite)), 'coordinate ' + (i + 1));
+            sbaglia(new RegExp(`^\\s+${g.art}\\(\\)`, 'm').test(arte), 'disegno ' + g.art);
+            for (const s of g.stops) { const b = F.D.blocks[s.id]; if (b) { sbaglia(b.months.includes(Number(g.d.slice(5, 7))), 'chiuso ' + s.id); sbaglia(b.difficulty <= fatica || s.opt, 'faticoso ' + s.id); sbaglia(!b.warning || s.avv.includes(b.warning), 'avviso perso ' + s.id); sbaglia(b.cost_eur != null || s.why, 'prezzo ignoto non detto ' + s.id); } }
+            sbaglia(!x.days[i].over_limit || g.lungo, 'giornata lunga non detta');
+          });
+          sbaglia(t.scopri.every(s => s.cr.a && s.cr.l && s.cr.lu && s.cr.u && fs.existsSync(path.join(dir, d, 'img', s.k + '.jpg'))), 'foto o crediti');
+          sbaglia(t.scopri.some(s => s.k === t.copertina), 'copertina'); sbaglia(t.quiz.length >= 5, 'quiz corto ' + t.quiz.length);
+          sbaglia(new Set(t.todo.map(q => q[0])).size === t.todo.length, 'todo doppi');
+          sbaglia(t.scopri.every(s => !t.libro.capitoli[s.k] || t.libro.tavole[s.k]), 'tavole');
+        }
+      }
+      prova(`${x.id}: ${n} viaggi composti senza errori`, n && !guai.size, [...guai]);
+    }
+  }
+
+  // Date
+  const F = await file('islanda'), x = F.D.routes.find(q => q.id === 'is-ring-road'), r = { mese: 9, giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 3 };
+  const date = C.partenze(x, F.D, r, '2026-12-23', R);
+  prova('Islanda a settembre: si parte al massimo il 20, per non finire a ottobre', date[0] === '2027-09-01' && date.at(-1) === '2027-09-20', [date[0], date.at(-1)]);
+  prova('  e si dice perché', /ottobre/.test(C.problema(x, F.D, r, '2027-09-25', R)), C.problema(x, F.D, r, '2027-09-25', R));
+  prova('mese in corso: solo giorni futuri', C.partenze(x, F.D, r, '2027-09-10', R)[0] === '2027-09-11' && C.partenze(x, F.D, r, '2027-09-29', R)[0] === '2028-09-01');
+
+  // Treni e traghetti, senza auto, notte in viaggio: un viaggio finto sulla Croazia
+  const H = JSON.parse(JSON.stringify(await file('croazia'))), y = H.D.routes[0];
+  Object.assign(H.D.links, {
+    'hr-treno': { id: 'hr-treno', by: 'train', from: 'ZAG', to: 'smoljanac', both_ways: true, hours: 2.5, months: [6], weather: false, cost_eur: 12, book_ahead: true, checked_at: '2026-12-01' },
+    'hr-notte': { id: 'hr-notte', by: 'ferry', from: 'skradin', to: 'slunj', both_ways: false, hours: 9, months: [6], weather: false, cost_eur: null, cost_note: 'Orario non ancora uscito.', overnight: true, checked_at: '2026-12-01' }
+  });
+  y.vehicle = 'public'; y.days.forEach(g => delete g.drive_h);
+  y.days[0].stops = [{ link: 'hr-treno', at: '10:00' }]; y.days[3].stops.push({ link: 'hr-notte', at: '21:00' }); y.days[3].base = null;
+  const t = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-08', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H), tr = t.days[0].stops[1], no = t.days[3];
+  prova('senza auto: niente guida, niente auto da prenotare', t.days.every(g => !g.km && !g.drive && !g.strada) && !t.todo.some(q => q[0] === 'auto') && !t.guida.length, t.todo);
+  prova('  treno: nome, partenza e arrivo', tr.n === 'Treno da Zagabria a Smoljanac' && tr.da[0] === 45.74 && tr.ll[0] === 44.941 && t.todo.some(q => /^Prenotare: Treno/.test(q[1])), tr);
+  prova('  notte in traghetto', no.notte === 'in viaggio' && !no.base && no.stops.at(-1).why === 'il prezzo del biglietto' && Array.isArray(no.ll), no);
+  prova('  "l\'8 giugno", non "il 8"', t.todo[0][2].includes('l\'8 giugno'), t.todo[0]);
+  y.vehicle = 'car';
+  const q = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-12', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H);
+  prova('auto lasciata prima del treno: quel giorno non si guida', q.days[0].km === 0 && !q.days[0].strada && q.days[2].km >= 0, q.days.map(g => g.km));
+
+  // Con tante destinazioni le proposte restano veloci
+  const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };
+  let lento = 0; for (const rr of [{ mese: 11, giorni: 5, budget: 0, clima: 2, selvaggio: 1, fatica: 1 }, { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 }, { mese: 2, giorni: 4, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }]) { const z = performance.now(); A.proponi(tante, rr).length || A.quasi(tante, rr); lento = Math.max(lento, performance.now() - z); }
+  prova(`60 destinazioni: risposta in ${Math.round(lento)} ms`, lento < 400, lento);
+
+  console.log(`\n${ok} prove su ${ok + ko} superate`);
+  process.exit(ko ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

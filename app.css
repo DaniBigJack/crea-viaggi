@@ -808,7 +808,7 @@ body.home nav.tabs,body.home .sosbtn,#crea:not([hidden])~section{display:none}
 .ptx .hand{color:#ffd2b8;font-size:24px;line-height:1}
 .ptx h2,.ptx h3{margin:2px 0 0;font-size:24px;font-weight:800}
 #crea .facts{margin:12px 0}#crea .facts div{background:var(--card)}#crea .facts b{font-size:15px}
-.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
+ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
 .si li,.attenti li{position:relative;padding:3px 0 3px 26px}
 .si li::before,.attenti li::before{position:absolute;left:4px;font-weight:800}
 .si li::before{content:"✓";color:var(--fjord2)}.attenti li::before{content:"!";left:8px;color:var(--or2)}
@@ -822,3 +822,11 @@ body.home nav.tabs,body.home .sosbtn,#crea:not([hidden])~section{display:none}
 .pday .in{padding:0 14px 14px}.pday .in>p{margin:8px 0}
 .ptappe{list-style:none;margin:0;padding:0}.ptappe li{padding:10px 0;border-top:1px solid var(--line)}.ptappe p{margin:6px 0 0}
 .avv{color:var(--risk)}
+.miei{list-style:none;margin:8px 0 20px;padding:0;display:grid;gap:8px}
+.miei a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border-radius:16px;background:var(--card);color:inherit;text-decoration:none}
+.miei b{font-family:Montserrat,sans-serif;font-size:15px}.miei small{flex:none;color:var(--mute);font-size:14px}
+.stops .avv{color:var(--risk)}
+.parti{margin:22px 0}.parti h2{margin-top:0}
+.parti label{display:block;font-weight:700;margin:12px 0 6px}
+.parti input{width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;font:inherit;font-size:17px}
+.parti .avv:empty{display:none}.parti .btn{margin-top:14px}

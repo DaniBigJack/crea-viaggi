@@ -223,7 +223,7 @@
   // ——— 1. SFONDI DA PROVARE: cambiano da sezione a sezione ———
   const BGS = [['semplice', 'Semplice'], ['aurora', 'Aurora'], ['disegno', 'Disegno'], ['diario', 'Diario']];
   const PHOTOS = { no: ['geir', 'preik', 'troll', 'lofo', 'aur'], is: ['kirk', 'jok', 'dynj', 'landm', 'selja', 'skoga', 'puff', 'cave', 'sand', 'aur'], hr: ['plit', 'krka', 'zag'] }[REG];
-  const ILLUS = T.disegni ? [...new Set(T.days.map(d => d.art))] : { no: ['geiranger', 'telemark', 'preikestolen', 'hardanger', 'naeroy', 'ghiacciai', 'trollstigen', 'dovre', 'ryfylke', 'arrivo'], is: ['iceberg', 'vulcano', 'scogliere', 'geotermia', 'cascatais', 'riolite', 'basalto', 'balena'], hr: ['laghi', 'krka', 'zagabria', 'rastoke', 'canyon', 'grotta'] }[REG];
+  const ILLUS = T.libro ? [...new Set(T.days.map(d => d.art))] : { no: ['geiranger', 'telemark', 'preikestolen', 'hardanger', 'naeroy', 'ghiacciai', 'trollstigen', 'dovre', 'ryfylke', 'arrivo'], is: ['iceberg', 'vulcano', 'scogliere', 'geotermia', 'cascatais', 'riolite', 'basalto', 'balena'], hr: ['laghi', 'krka', 'zagabria', 'rastoke', 'canyon', 'grotta'] }[REG];
   const SECT = ['programma', 'mappa', 'scopri', 'giochi', 'info'];
   const sect = () => Math.max(0, SECT.indexOf(location.hash.slice(1)));
   const artSVG = k => { if (!window.ART) return ''; let s = window.ART.card(k); if (!/xmlns=/.test(s)) s = s.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'); return s; };
