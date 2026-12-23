@@ -1,1 +1,229 @@
-{ "format": 2, "photos": {} }
+{
+  "format": 2,
+  "photos": {
+    "geirangerfjord": {
+      "author": "Ximonic, Simo Räsänen",
+      "licence": "CC BY 2.5",
+      "licence_url": "https://creativecommons.org/licenses/by/2.5/",
+      "url": "https://commons.wikimedia.org/wiki/File:Geirangerfjorden_-_August_2.jpg",
+      "w": 1024,
+      "h": 578
+    },
+    "trollstigen": {
+      "author": "ThartmannWiki",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Trollstigen_from_Above.jpg",
+      "w": 1024,
+      "h": 649
+    },
+    "naeroyfjord": {
+      "author": "Bjoertvedt",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Aurland_N%C3%A4r%C3%B6yfjorden_IMG_5885.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "preikestolen": {
+      "author": "rheins",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Preikestolen_-_2013.08.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "voringsfossen": {
+      "author": "Netha Hussain",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Voringsfossen_waterfall_at_Eidfjord%2C_Norway.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "latefossen": {
+      "author": "Daniel Zimmermann from Bayern, Deutschland (Germany)",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:L%C3%A5tefossen_-_Hordaland%2C_Norway_%2832209528180%29.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "steinsdalsfossen": {
+      "author": "Ssu",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Steinsdalsfossen%2C_Kvam_kommune.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "bryggen": {
+      "author": "Geir Hval (www.MacWhale.eu)",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Bergen_V%C3%A5gen_Fl%C3%B8yen_Vestland_Norway_%282022.06.25%29.jpg",
+      "w": 1024,
+      "h": 550
+    },
+    "floyen": {
+      "author": "Александр Спиридонов",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Bryggen_i_Bergen_-_panoramio_%283%29.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "flamsbana": {
+      "author": "Sergey Ashmarin",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Flamsbana_railroad_-_Flam%2C_Norway_-_panoramio.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "stegastein": {
+      "author": "Guttorm Flatabø",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Stegastein_viewpoint.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "vedahaugane": {
+      "author": "Davide Mauro",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Aurlandsfjellet_04.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "borgund": {
+      "author": "Gerben Jacobs from Arnhem, Netherlands",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Borgund_stavkirke_03.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "nigardsbreen": {
+      "author": "Superbass",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:2023-07-07-Nigardsbreen-6898.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "boyabreen": {
+      "author": "Holger Uwe Schmitt",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%22Der_spektakul%C3%A4rste_Gletscherarm_des_Jostedalsbreen%22._04.jpg",
+      "w": 1024,
+      "h": 683
+    },
+    "skylift": {
+      "author": "Bingar1234",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:LoenSky117BG23.jpg",
+      "w": 1024,
+      "h": 766
+    },
+    "lovatnet": {
+      "author": "Armatus1995",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Lovatnet_from_Hoven.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "briksdalsbreen": {
+      "author": "Pretzelles",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Briksdalsbreen_in_September_2026_%2801%29.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "videfossen": {
+      "author": "Siri Spjelkavik",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Gamle_Strynefjellsvegen_sauer.jpg",
+      "w": 1024,
+      "h": 686
+    },
+    "flydalsjuvet": {
+      "author": "Holger Uwe Schmitt",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_fantastische_Landschaft_rund_um_Geiranger._02.jpg",
+      "w": 1024,
+      "h": 640
+    },
+    "ornesvingen": {
+      "author": "Hajotthu",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Adlerkehren_Sicht_a_Geiranger.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "gudbrandsjuvet": {
+      "author": "Palickap",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Gudbrandsjuvet_%282%29.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "rampestreken": {
+      "author": "Wolfmann",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%85NDALSNES_Norway_2026-09-05_NESAKSLA_mountain_%28near_top_station_of_ROMSDALSGONDOLEN_Romsdalen_Gondola_Aerial_Tramway_at_708_masl%29_Scenic_view_towards_Isterdalen%2C_Setnesfjellet_%281238_masl%29%2C_Romsdalsfjorden%2C_Rauma_river%2C_the_town%2C_etc_I.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "trollveggen": {
+      "author": "per",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Trollveggen.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "aksla": {
+      "author": "Lukas Beck",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%85lesund_Aksla_lub_2025-07-28_img32_Aussicht.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "svandalsfossen": {
+      "author": "Peter Fiskerstrand",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Svandalsfossen_Sauda_002.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "allmannajuvet": {
+      "author": "Fredrik Fløgstad",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A8bygget_i_Allmannajuvet.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "skjervsfossen": {
+      "author": "Laksen",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Skjervfossen.jpg",
+      "w": 1024,
+      "h": 686
+    }
+  }
+}
