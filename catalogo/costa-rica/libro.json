@@ -1,0 +1,296 @@
+{
+  "format": 2,
+  "style": "hr",
+  "cover": [
+    "Il libro delle storie",
+    "Leggende e curiosità della Costa Rica, un capitolo per luogo."
+  ],
+  "animal": {
+    "k": "aquila",
+    "testo": "Sul retro del libro, l'arpia: una delle aquile più grandi del mondo. Nella foresta del Corcovado ne vive ancora qualcuna."
+  },
+  "plates": {
+    "museo-oro": [
+      "carreta",
+      0
+    ],
+    "museo-nazionale": [
+      "cratere",
+      1
+    ],
+    "irazu": [
+      "cratere",
+      0
+    ],
+    "cartago": [
+      "carreta",
+      1
+    ],
+    "orosi": [
+      "carreta",
+      0
+    ],
+    "guayabo": [
+      "pietre",
+      0
+    ],
+    "san-gerardo": [
+      "quetzal",
+      0
+    ],
+    "los-quetzales": [
+      "nebbia",
+      0
+    ],
+    "arenal": [
+      "arenal",
+      0
+    ],
+    "cascata-fortuna": [
+      "cascata",
+      0
+    ],
+    "mistico": [
+      "ponti",
+      0
+    ],
+    "terme": [
+      "arenal",
+      1
+    ],
+    "rio-celeste": [
+      "celeste",
+      0
+    ],
+    "zarcero": [
+      "carreta",
+      1
+    ],
+    "monteverde": [
+      "nebbia",
+      1
+    ],
+    "santa-elena": [
+      "nebbia",
+      0
+    ],
+    "manuel-antonio": [
+      "palme",
+      0
+    ],
+    "carara": [
+      "ara",
+      0
+    ],
+    "marino-ballena": [
+      "coda",
+      0
+    ],
+    "balene": [
+      "coda",
+      1
+    ],
+    "sfere": [
+      "sfere",
+      0
+    ],
+    "corcovado": [
+      "giungla",
+      0
+    ],
+    "baia-drake": [
+      "giungla",
+      1
+    ],
+    "canali": [
+      "canali",
+      0
+    ],
+    "tartarughe": [
+      "tartaruga",
+      0
+    ],
+    "cahuita": [
+      "palme",
+      1
+    ],
+    "puerto-viejo": [
+      "palme",
+      0
+    ],
+    "manzanillo": [
+      "palme",
+      1
+    ]
+  },
+  "chapters": {
+    "museo-oro": {
+      "t": "L'oro sotto la piazza",
+      "s": "Sopra ci sono la piazza e il teatro, sotto c'è l'oro. Nelle vetrine del museo sotterraneo ci sono uomini e animali fusi secoli prima di Colombo. Proprio Colombo, si racconta, arrivò qui nel 1502, vide la gente della costa con tanti gioielli d'oro e la chiamò costa ricca. Altri dicono che il nome lo diede un conquistatore vent'anni dopo. L'oro, comunque, è rimasto qui sotto.",
+      "f": "Il museo custodisce anche la prima moneta del paese, il Medio Escudo del 1825.",
+      "checked": true
+    },
+    "museo-nazionale": {
+      "t": "La caserma senza soldati",
+      "s": "Il 1° dicembre 1948, dopo una guerra civile, José Figueres sciolse l'esercito proprio qui, nella caserma Bellavista. Si disse che al posto dei soldati sarebbe arrivato un esercito di maestri: i soldi delle armi passarono a scuole e ospedali. La caserma diventò un museo. Oggi, dove c'erano le guardie, volano le farfalle.",
+      "f": "Tre anni dopo un gruppo di famiglie pacifiste dell'Alabama scelse di vivere in questo paese anche perché non aveva un esercito.",
+      "checked": true
+    },
+    "irazu": {
+      "t": "La cenere e il presidente",
+      "s": "A metà marzo del 1963 mancavano pochi giorni alla visita del presidente americano John Kennedy, quando l'Irazú si svegliò. La cenere cadde sulla capitale e su gran parte delle montagne intorno, e andò avanti per due anni. Lo chiamano El Coloso, il colosso, per i guai che ha combinato. Il suo nome, forse, viene da due parole antiche: punta e tuono.",
+      "f": "Dal 1723 l'Irazú ha avuto almeno 23 eruzioni.",
+      "checked": true
+    },
+    "cartago": {
+      "t": "La bambina e la statuina",
+      "s": "Il 2 agosto 1635 una ragazza, Juana Pereira, trovò su una pietra una Madonnina scura, alta meno di una mano. La portò a casa. La mattina dopo la statuina era di nuovo sulla pietra. Successe un'altra volta, e un'altra ancora. Così, dice la leggenda, la gente capì che voleva restare lì, e intorno alla pietra costruì una chiesa.",
+      "f": "Ogni 2 agosto si arriva a Cartago a piedi da San José, 22 chilometri. Gli ultimi metri qualcuno li fa in ginocchio.",
+      "checked": true
+    },
+    "orosi": {
+      "t": "La chiesa lasciata indietro",
+      "s": "Ujarrás era un paese in fondo alla valle, con una chiesa di pietra. Ma l'aria era malsana, il fiume usciva dagli argini, e dopo la grande alluvione del 1833 il governo diede un ordine: si va via, tutti, più in alto. Il paese nuovo si chiamò Paraíso, paradiso. La chiesa restò indietro. È ancora lì, senza tetto, in mezzo al verde.",
+      "f": "La chiesa di Orosi, dall'altra parte della valle, è del 1743 e si usa ancora oggi.",
+      "checked": true
+    },
+    "guayabo": {
+      "t": "La città che nessuno ricorda",
+      "s": "Secondo gli studiosi qui vivevano circa diecimila persone. Avevano strade di pietra, case rotonde e un sistema di canali per l'acqua pulita. Poi, intorno al 1400, un secolo prima degli spagnoli, andarono via tutti. Nessuno sa perché. La foresta coprì ogni cosa. L'acqua, però, continua a scorrere nei canali, come se aspettasse.",
+      "f": "Nel 2009 gli ingegneri americani hanno messo gli acquedotti di Guayabo tra le grandi opere della storia.",
+      "checked": true
+    },
+    "san-gerardo": {
+      "t": "L'uccello con la coda di felce",
+      "s": "Il quetzal maschio ha due piume lunghissime, più lunghe di tutto il corpo. Quando cova le uova, dentro un buco nell'albero, non sa dove metterle: le piega sulla schiena e le lascia fuori. Chi passa vede solo un ciuffo verde, come una felce che esce dal tronco. Lui di giorno, lei di notte, per quasi tre settimane.",
+      "f": "Ingoia gli avocado selvatici interi e poi sputa il nocciolo: così pianta gli alberi di cui ha bisogno.",
+      "checked": true
+    },
+    "los-quetzales": {
+      "t": "La foresta sulla strada",
+      "s": "La strada panamericana corre lungo le Americhe. Qui sale fino oltre i tremila metri e passa in una foresta fredda, dove gli alberi portano addosso altri alberi: muschi, felci, piccole piante che bevono la nebbia. I camion passano veloci. Bastano cento passi nel bosco e non si sentono più.",
+      "f": "Il parco va dai 1.240 ai 3.190 metri: quasi due chilometri di dislivello nello stesso bosco.",
+      "checked": true
+    },
+    "arenal": {
+      "t": "La montagna che si svegliò",
+      "s": "Per secoli l'Arenal dormì, coperto di foresta. Nel 1968, all'improvviso, si aprì: tre villaggi sparirono sotto cenere e pietre, e 87 persone persero la vita. Lanciava massi di molte tonnellate a più di un chilometro. Poi continuò, tra lava ed esplosioni, per quarantadue anni. Nel 2010 smise. Adesso dorme di nuovo.",
+      "f": "La sua eruzione, dal 1968 al 2010, è tra le dieci più lunghe conosciute.",
+      "checked": true
+    },
+    "cascata-fortuna": {
+      "t": "Cinquecento gradini",
+      "s": "La cascata si sente prima di vederla. Si scende un gradino dopo l'altro, e a ogni curva il rumore cresce, l'aria diventa più fresca e la roccia più bagnata. Poi gli alberi si aprono: settanta metri d'acqua, tutti insieme. A quel punto viene in mente che bisogna anche risalire.",
+      "f": "Settanta metri sono più o meno venti piani di un palazzo.",
+      "checked": true
+    },
+    "mistico": {
+      "t": "Camminare tra le chiome",
+      "s": "Molti animali della foresta vivono in alto, tra le foglie. Da terra si vedono soprattutto tronchi. Per questo qualcuno ha appeso dei ponti: si entra nella foresta dal piano di sopra. Il ponte si muove un poco, sotto non si vede il fondo, e un bradipo ti guarda alla tua altezza.",
+      "f": "Il bradipo bruno dorme da 15 a 18 ore al giorno, e sa nuotare bene.",
+      "checked": true
+    },
+    "terme": {
+      "t": "Il fiume scaldato dal vulcano",
+      "s": "Il vulcano Arenal ha smesso di lanciare pietre, ma sotto è ancora caldo. L'acqua della pioggia scende nella terra, si scalda e torna fuori come un fiume a 37 gradi, la temperatura del corpo. Ci si siede tra i sassi, con la foresta sopra la testa. E piove, magari, ma non importa a nessuno.",
+      "f": "Tabacón era anche il nome del paese distrutto nel 1968.",
+      "checked": true
+    },
+    "rio-celeste": {
+      "t": "Il fiume che cambia colore",
+      "s": "Due torrenti senza colore si incontrano nella foresta. Uno porta con sé minuscoli granelli di minerale, l'altro è acido, perché nasce da un vulcano. Quando si mescolano, i granelli si attaccano tra loro, diventano un po' più grandi e rimandano indietro soprattutto la luce azzurra. Prima dell'incontro non c'è niente di blu. Il blu è un gioco tra il fiume e il sole.",
+      "f": "Questo gioco della luce ha un nome da scienziati: diffusione di Mie.",
+      "checked": true
+    },
+    "zarcero": {
+      "t": "Il giardiniere dei sogni",
+      "s": "Dagli anni Sessanta Evangelista Blanco taglia le siepi davanti alla chiesa. Una pianta diventa un animale, un'altra qualcosa che non si capisce bene, un po' strano e un po' buffo. Al centro ci sono gli archi, uno dietro l'altro, che si piegano come cera calda. Le siepi crescono, e lui ricomincia. È un lavoro che non finisce mai.",
+      "f": "Nella chiesa di Zarcero marmo e metallo sono finti: sono dipinti.",
+      "checked": true
+    },
+    "monteverde": {
+      "t": "I contadini che salvarono le nuvole",
+      "s": "Nel 1951 undici famiglie di quaccheri lasciarono l'Alabama per non essere mandate in guerra. Comprarono terra su queste montagne, e la chiamarono Monteverde. Volevano fare i contadini. Due studiosi di passaggio diedero loro un consiglio: tenete la foresta, protegge le sorgenti e ferma il vento. Loro ascoltarono. Nel 1972 nacque la riserva.",
+      "f": "Nella riserva sono state contate circa 400 specie di uccelli.",
+      "checked": true
+    },
+    "santa-elena": {
+      "t": "Bere le nuvole",
+      "s": "In una foresta nebulosa piove anche quando non piove. Le nuvole entrano tra gli alberi, toccano muschi e foglie e si trasformano in gocce, che cadono piano per tutto il giorno. Ogni ramo è un piccolo giardino. Se si sta fermi un minuto si sente: tic, tic, tic.",
+      "f": "Dalla torre, nei giorni limpidi, si vedono il lago Arenal e tre vulcani.",
+      "checked": true
+    },
+    "manuel-antonio": {
+      "t": "La spiaggia dei due mari",
+      "s": "Tanto tempo fa Punta Catedral era un'isola. Le onde portarono sabbia da una parte e dall'altra, un granello alla volta, finché l'isola restò legata alla terra. Oggi su quella striscia crescono gli alberi, e ci si cammina con una spiaggia a destra e una a sinistra. In alto, intanto, passano le scimmie.",
+      "f": "Nel parco vivono tre delle quattro scimmie del paese, e due specie di bradipi.",
+      "checked": true
+    },
+    "carara": {
+      "t": "In coppia, per la vita",
+      "s": "Le are scarlatte scelgono un compagno e restano insieme per tutta la vita. Fanno il nido nel buco di un grande albero, con due o tre uova bianche, e i piccoli restano con i genitori per circa un anno. Passano quasi tutto il tempo in cima agli alberi. Per questo, qui, conviene camminare con il naso in su.",
+      "f": "Un'ara vive di solito 40 o 50 anni.",
+      "checked": true
+    },
+    "marino-ballena": {
+      "t": "Il disegno del mare",
+      "s": "Davanti a Uvita la sabbia e gli scogli formano una coda di balena perfetta: si vede bene solo dall'alto. La marea la copre e la scopre, ogni giorno, e chi arriva all'ora sbagliata trova solo mare. E proprio lì davanti, ogni anno, arrivano le balene vere, come se qualcuno avesse messo un cartello.",
+      "f": "È del 1989, ed è il primo parco marino dell'America Centrale.",
+      "checked": true
+    },
+    "balene": {
+      "t": "Due visite all'anno",
+      "s": "Le megattere vengono in questo mare caldo per far nascere i piccoli. Quelle dei mari freddi del nord arrivano da dicembre ad aprile, quelle del sud da luglio in poi: due popoli di balene che usano la stessa baia in stagioni diverse. Come una casa al mare divisa tra due famiglie che non si incontrano quasi mai.",
+      "f": "La coda di balena di sabbia, invece, si può vedere tutto l'anno.",
+      "checked": true
+    },
+    "sfere": {
+      "t": "Le palle di pietra",
+      "s": "Negli anni Trenta gli operai delle bananiere tagliavano la foresta quando le macchine urtarono grandi pietre rotonde. Qualcuno disse che dentro c'era l'oro, e ne fecero saltare alcune con la dinamite. Dentro c'era solo pietra. Ancora oggi nessuno sa con certezza a cosa servissero. Forse segnavano la strada per la casa del capo.",
+      "f": "La più pesante arriva a 15 tonnellate.",
+      "checked": true
+    },
+    "corcovado": {
+      "t": "Il naso del tapiro",
+      "s": "Il tapiro può pesare trecento chili ed è il più grande animale di terra dell'America Centrale. Ha un naso che si muove come una piccola proboscide, e con quello annusa tutto. Solo il giaguaro e i coccodrilli più grandi lo disturbano. Ama l'acqua: nelle ore calde ci si mette dentro e ci resta, per ore. A Sirena, con fortuna, si incontra davvero.",
+      "f": "Il parco copre circa un terzo della penisola di Osa.",
+      "checked": true
+    },
+    "baia-drake": {
+      "t": "Il corsaro della baia",
+      "s": "Sulle carte questa baia porta il nome di un inglese, Francis Drake: per la sua regina un eroe, per gli spagnoli un pirata. Qui ricordano ancora il giorno in cui sbarcò. Fino a poco tempo fa al villaggio di Agujitas si arrivava solo dal mare, come lui. Anche oggi la maggior parte dei viaggiatori scende dalla barca con le scarpe in mano.",
+      "f": "Ogni febbraio il paese ricorda il suo sbarco con una festa.",
+      "checked": true
+    },
+    "canali": {
+      "t": "La lucertola che corre sull'acqua",
+      "s": "Sui rami bassi dei canali sta seduto il basilisco. Se ha paura si butta giù, ma non affonda: si alza sulle zampe dietro e corre sull'acqua, veloce, con le dita larghe che schiacciano bolle d'aria. Quando rallenta, cade dentro e nuota. Per questo lo chiamano anche lucertola di Gesù Cristo.",
+      "f": "Sott'acqua il basilisco può restare fino a mezz'ora.",
+      "checked": true
+    },
+    "tartarughe": {
+      "t": "Il ritorno di notte",
+      "s": "Una tartaruga verde attraversa lunghi tratti di mare e sale sulla spiaggia quando è buio. In acqua è leggera, qui pesa anche più di cento chili e avanza a fatica. Scava, depone le uova, copre tutto con cura e torna in mare. Settimane dopo, i piccoli escono dalla sabbia e corrono verso le onde.",
+      "f": "Una tartaruga verde può arrivare a 90 anni.",
+      "checked": true
+    },
+    "cahuita": {
+      "t": "Il re del calypso",
+      "s": "A sette anni Walter Ferguson fu mandato in città a studiare il pianoforte. Durò poco: voleva tornare a Cahuita. Imparò da solo la chitarra, l'ukulele e il clarinetto, e scrisse circa duecento canzoni. Quando un figlio gli regalò un registratore cominciò a incidere cassette, una alla volta, e a venderle ai viaggiatori. È vissuto 103 anni, sempre qui.",
+      "f": "Per fare due voci usava due registrazioni: cantava su una e poi ci cantava sopra.",
+      "checked": true
+    },
+    "puerto-viejo": {
+      "t": "Old Harbour",
+      "s": "Una volta il paese si chiamava Old Harbour, vecchio porto, in inglese. Ci vivevano famiglie arrivate in gran parte dalla Giamaica. Poi il governo cambiò i nomi, dall'inglese allo spagnolo. Ma prima di tutti c'erano i Bribri, che vivono ancora sulle montagne qui dietro. Oggi, in una sola strada, si sentono tre o quattro lingue.",
+      "f": "La lingua creola della costa si chiama mekatelyu, da «make I tell you»: lascia che ti dica.",
+      "checked": true
+    },
+    "manzanillo": {
+      "t": "L'ultimo villaggio",
+      "s": "A Manzanillo la strada si ferma davanti al mare. Dopo ci sono solo foresta, lagune e spiagge e, più in là, Panama. Non è il finale triste di una strada: è il posto dove si spegne il motore e finalmente si sentono le onde. Più in fretta di così non si può andare, e va benissimo.",
+      "f": "Davanti alla costa ci sono cinque chilometri quadrati di barriera corallina.",
+      "checked": true
+    }
+  }
+}

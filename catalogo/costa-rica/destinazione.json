@@ -1,0 +1,509 @@
+{
+  "format": 2,
+  "id": "costa-rica",
+  "name": "Costa Rica",
+  "country": "Costa Rica",
+  "continent": "america-centro",
+  "language": "spagnolo",
+  "thanks": "¡Pura vida!",
+  "timezone": "America/Costa_Rica",
+  "currency": {
+    "code": "CRC",
+    "symbol": "₡",
+    "name": "colón costaricano",
+    "per_eur": 473.34,
+    "checked_at": "2026-12-23",
+    "sources": [
+      "https://open.er-api.com/v6/latest/EUR"
+    ]
+  },
+  "text": "Vulcani, foreste dentro le nuvole, spiagge su due mari e animali dappertutto, in un paese piccolo senza esercito. Il Pacifico è al meglio da dicembre ad aprile, il Caraibi a febbraio e marzo e poi a settembre e ottobre: ogni viaggio segue la costa giusta.",
+  "cover": "arenal",
+  "categories": {
+    "vulcano": "Vulcano",
+    "natura": "Natura",
+    "cascata": "Cascata",
+    "mare": "Mare",
+    "storia": "Storia",
+    "terme": "Acque calde",
+    "villaggio": "Villaggi",
+    "arte": "Arte"
+  },
+  "counters": [
+    [
+      "vulcani",
+      [
+        "vulcano"
+      ]
+    ],
+    [
+      "foreste e animali",
+      [
+        "natura"
+      ]
+    ],
+    [
+      "cascate",
+      [
+        "cascata"
+      ]
+    ],
+    [
+      "soste al mare",
+      [
+        "mare"
+      ]
+    ]
+  ],
+  "labels": [
+    [
+      "Liberia",
+      10.635,
+      -85.4377,
+      "c"
+    ],
+    [
+      "Limón",
+      9.9907,
+      -83.036,
+      "c"
+    ],
+    [
+      "Puntarenas",
+      9.9763,
+      -84.8384,
+      "c"
+    ],
+    [
+      "Golfito",
+      8.6391,
+      -83.1669,
+      "c"
+    ]
+  ],
+  "airports": [
+    {
+      "code": "SJO",
+      "name": "San José",
+      "ll": [
+        9.9939,
+        -84.2089
+      ]
+    },
+    {
+      "code": "LIR",
+      "name": "Liberia",
+      "ll": [
+        10.5931,
+        -85.5456
+      ]
+    }
+  ],
+  "bases": [
+    {
+      "id": "san-jose",
+      "name": "San José",
+      "ll": [
+        9.9333,
+        -84.0795
+      ]
+    },
+    {
+      "id": "la-fortuna",
+      "name": "La Fortuna",
+      "ll": [
+        10.4712,
+        -84.6454
+      ]
+    },
+    {
+      "id": "monteverde",
+      "name": "Monteverde",
+      "ll": [
+        10.3158,
+        -84.8256
+      ]
+    },
+    {
+      "id": "manuel-antonio",
+      "name": "Quepos e Manuel Antonio",
+      "ll": [
+        9.4306,
+        -84.1617
+      ]
+    },
+    {
+      "id": "uvita",
+      "name": "Uvita",
+      "ll": [
+        9.1631,
+        -83.7377
+      ]
+    },
+    {
+      "id": "drake",
+      "name": "Baia Drake",
+      "ll": [
+        8.6938,
+        -83.664
+      ]
+    },
+    {
+      "id": "dota",
+      "name": "San Gerardo de Dota",
+      "ll": [
+        9.552,
+        -83.808
+      ]
+    },
+    {
+      "id": "turrialba",
+      "name": "Turrialba",
+      "ll": [
+        9.9045,
+        -83.6836
+      ]
+    },
+    {
+      "id": "tortuguero",
+      "name": "Tortuguero",
+      "ll": [
+        10.5427,
+        -83.5022
+      ]
+    },
+    {
+      "id": "puerto-viejo",
+      "name": "Puerto Viejo",
+      "ll": [
+        9.6564,
+        -82.7536
+      ]
+    }
+  ],
+  "hubs": [
+    {
+      "id": "la-pavona",
+      "name": "Molo di La Pavona",
+      "kind": "port",
+      "ll": [
+        10.5192,
+        -83.5642
+      ]
+    },
+    {
+      "id": "sierpe",
+      "name": "Molo di Sierpe",
+      "kind": "port",
+      "ll": [
+        8.8583,
+        -83.4697
+      ]
+    }
+  ],
+  "climate": {
+    "base": "manuel-antonio",
+    "tmax_c": [
+      31.3,
+      32.0,
+      32.4,
+      32.2,
+      31.4,
+      30.8,
+      30.5,
+      30.4,
+      30.3,
+      30.0,
+      29.8,
+      30.6
+    ],
+    "tmin_c": [
+      22.0,
+      22.0,
+      22.6,
+      23.5,
+      23.3,
+      23.1,
+      22.8,
+      22.7,
+      22.6,
+      22.6,
+      22.6,
+      22.3
+    ],
+    "years": "1984–2003",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Quepos"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "good_to_know": [
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "text": "È la stagione secca sul Pacifico e nella valle centrale, e la più affollata. Alberghi, parchi con l'orario e auto si prenotano mesi prima, soprattutto tra Natale e Capodanno e nella settimana di Pasqua, quando si muove tutto il paese."
+    },
+    {
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "text": "È la stagione verde: di solito mattine buone e pioggia forte nel pomeriggio. Si visita presto. Dopo molta pioggia le strade di montagna possono avere frane: la sera prima si chiede in albergo se sono aperte."
+    },
+    {
+      "months": [
+        9,
+        10
+      ],
+      "text": "Sul Pacifico sono i mesi più piovosi: a Quepos cadono più di 500 mm al mese. Il settore Sirena del Corcovado chiude tutto ottobre e a sud chiudono anche alcuni alberghi. Sui Caraibi invece piove meno: è il momento di Cahuita e Puerto Viejo."
+    },
+    {
+      "months": [
+        11,
+        12,
+        1,
+        5,
+        6,
+        7
+      ],
+      "text": "La costa dei Caraibi non ha una vera stagione secca: a Limón a dicembre, gennaio e luglio piove molto. I mesi migliori sono febbraio, marzo, settembre e ottobre."
+    },
+    {
+      "months": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "text": "A Tortuguero le tartarughe verdi depongono le uova di notte: si vedono solo con guide autorizzate. A Uvita, negli stessi mesi, arrivano le megattere dall'emisfero sud."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Il sole tramonta tra le 17:05 e le 18:05, secondo il mese, e il buio arriva in fretta. Si guida solo di giorno: ogni tappa deve finire entro le 17. I tempi delle mappe sono ottimisti, perché ci sono camion, curve e ponti a una corsia."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "I parchi nazionali hanno orari corti e alcuni un giorno di chiusura. Manuel Antonio e Río Celeste vogliono il biglietto online prima di arrivare; Corcovado si prenota almeno un mese prima, con la guida."
+    }
+  ],
+  "packing": [
+    [
+      "giacca",
+      "Giacca impermeabile leggera",
+      "A Monteverde si cammina dentro le nuvole, e sui Caraibi può piovere sempre"
+    ],
+    [
+      "pile",
+      "Un pile",
+      "Sull'Irazú e a San Gerardo la mattina ci sono pochi gradi"
+    ],
+    [
+      "scarpe",
+      "Scarpe chiuse da cammino",
+      "Sentieri fangosi, radici e gradini bagnati"
+    ],
+    [
+      "sandali",
+      "Sandali che si possono bagnare",
+      "Dalle barche di Drake si scende con i piedi in acqua"
+    ],
+    [
+      "repellente",
+      "Repellente per zanzare",
+      "Ci sono dengue e altre malattie portate dalle zanzare"
+    ],
+    [
+      "sole",
+      "Crema solare e cappello",
+      "Il sole dei tropici è forte anche con le nuvole"
+    ],
+    [
+      "borraccia",
+      "Borraccia",
+      "In molti parchi la plastica usa e getta non entra"
+    ],
+    [
+      "sacco",
+      "Sacco impermeabile",
+      "Per telefono e documenti sulle barche"
+    ],
+    [
+      "binocolo",
+      "Binocolo",
+      "Molti animali stanno in cima agli alberi"
+    ],
+    [
+      "torcia",
+      "Torcia frontale",
+      "Alle 18 è buio, e nei villaggi manca spesso la corrente"
+    ],
+    [
+      "passaporto",
+      "Passaporto e una fotocopia",
+      "Serve per i biglietti dei parchi; in giro si porta la copia"
+    ],
+    [
+      "contanti",
+      "Colón e dollari in piccoli tagli",
+      "Barche, parcheggi e piccoli posti vogliono i contanti"
+    ],
+    [
+      "mappe",
+      "Mappe offline",
+      "In montagna e a Drake il telefono prende poco"
+    ]
+  ],
+  "phrases": [
+    [
+      "¡Pura vida!",
+      "Ciao, grazie, tutto bene",
+      "pùra vìda"
+    ],
+    [
+      "Buenas",
+      "Buongiorno, entrando in un negozio",
+      "buènas"
+    ],
+    [
+      "Con mucho gusto",
+      "Prego",
+      "con mùcio gùsto"
+    ],
+    [
+      "Regáleme la cuenta",
+      "Mi porti il conto",
+      "regàleme la cuènta"
+    ],
+    [
+      "Tuanis",
+      "Bello, forte",
+      "tuànis"
+    ],
+    [
+      "Mae",
+      "Amico, tra ragazzi",
+      "màe"
+    ],
+    [
+      "¿Está abierto el camino?",
+      "È aperta la strada?",
+      "està abièrto el camìno"
+    ],
+    [
+      "Más despacio, por favor",
+      "Più piano, per favore",
+      "mas despàsio, por favòr"
+    ]
+  ],
+  "entry": {
+    "documents": "Serve il passaporto, valido ancora almeno 90 giorni dall'arrivo, in buono stato, e un biglietto di ritorno. Non ci sono voli diretti dall'Italia. Con uno scalo negli Stati Uniti serve l'ESTA, anche solo per il transito: si chiede online almeno 72 ore prima. Chi è stato a Cuba dal 12 gennaio 2021 ha bisogno di un visto. Con uno scalo in Canada serve l'eTA, anche solo per il transito.",
+    "visa": "Non serve per turismo fino a 180 giorni: decide il timbro all'arrivo.",
+    "health": "Nessuna vaccinazione obbligatoria arrivando dall'Italia. Quella contro la febbre gialla è chiesta a chi arriva da paesi a rischio. Ci sono dengue, chikungunya e Zika, e qualche caso di malaria verso Limón: ci si protegge dalle zanzare. La Farnesina consiglia acqua in bottiglia. Attenzione ai superalcolici di origine incerta. Serve un'assicurazione con spese mediche e rimpatrio.",
+    "safety": "I furti nelle auto parcheggiate sono frequenti: non si lascia niente, nemmeno per poco. Se una gomma si buca di colpo e qualcuno si offre di aiutare, si va avanti piano fino a un posto con gente. In mare le correnti sono forti e i bagnini pochi; alle foci dei fiumi ci sono coccodrilli. Si cammina con guide autorizzate e non si beve da bicchieri offerti da sconosciuti. Conchiglie e animali non si portano via.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/CRI",
+      "https://www.gov.uk/foreign-travel-advice/costa-rica/entry-requirements",
+      "https://www.gov.uk/foreign-travel-advice/costa-rica/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/costa-rica/health",
+      "https://www.viaggiaresicuri.it/find-country/country/USA",
+      "https://www.cbp.gov/travel/international-visitors/esta/frequently-asked-questions-about-visa-waiver-program-vwp-and-electronic-system-travel",
+      "https://www.viaggiaresicuri.it/find-country/country/CAN",
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit.html"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "driving": {
+    "rules": [
+      "La patente italiana è valida. Si guida a destra. Passaporto o copia, patente e documenti dell'auto sempre con sé.",
+      "Si guida solo di giorno: dopo le 18 buche, pedoni, animali e pioggia non si vedono.",
+      "Limiti: vale sempre il cartello. Sulle strade principali si passa spesso da 80 a 50 o 30 km/h vicino a paesi e scuole.",
+      "Cinture per tutti. Chi beve non guida: si rischia la prigione.",
+      "Molti ponti hanno una corsia sola: passa per primo chi non ha il cartello «Ceda el paso».",
+      "Un ramo piantato nella strada vuol dire buca o pericolo.",
+      "Molte strade sono sterrate. Per questi viaggi conviene un'auto alta; si chiede al noleggio dove serve il 4x4. I fiumi non si attraversano mai in auto: si cerca il ponte.",
+      "A San José nei giorni feriali alcune targhe non possono entrare, secondo l'ultimo numero: si chiede al noleggio.",
+      "Gli indirizzi si danno con punti di riferimento: meglio un navigatore con le mappe scaricate.",
+      "Le multe si pagano in banca, mai all'agente.",
+      "In un incidente l'auto non si sposta finché non arrivano polizia stradale e assicurazione (INS, 800 800 8000)."
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/CRI",
+      "https://www.gov.uk/foreign-travel-advice/costa-rica/safety-and-security",
+      "https://www.visitcostarica.com/sites/default/files/legacy/pdf/36_Seguridad%20para%20conductores%20v3.pdf",
+      "https://en.wikivoyage.org/wiki/Costa_Rica"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "emergency": {
+    "numbers": [
+      [
+        "911",
+        "Tutte le emergenze"
+      ],
+      [
+        "+506 2222 9330",
+        "Polizia stradale"
+      ],
+      [
+        "800 800 8000",
+        "Assicurazione INS, incidenti d'auto"
+      ],
+      [
+        "+506 8828 6286",
+        "Ambasciata d'Italia, emergenze fuori orario"
+      ]
+    ],
+    "sources": [
+      "https://www.gov.uk/foreign-travel-advice/costa-rica/getting-help",
+      "https://www.gov.uk/foreign-travel-advice/costa-rica/safety-and-security",
+      "https://ambsanjose.esteri.it/it/chi-siamo/numeri-di-emergenza/"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "embassy": {
+    "name": "Ambasciata d'Italia a San José",
+    "address": "5ª Entrada del Barrio Los Yoses, San Pedro de Montes de Oca, San José",
+    "phone": "+506 2224 6574",
+    "sources": [
+      "https://ambsanjose.esteri.it/it/gli-uffici/",
+      "https://ambsanjose.esteri.it/it/chi-siamo/numeri-di-emergenza/"
+    ],
+    "checked_at": "2026-12-23"
+  }
+}

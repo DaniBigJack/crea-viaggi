@@ -1,0 +1,471 @@
+{
+  "format": 2,
+  "quiz": [
+    {
+      "q": "Che cosa non ha la Costa Rica dal 1948?",
+      "o": [
+        "Una bandiera",
+        "Un esercito",
+        "Un inno"
+      ],
+      "a": 1,
+      "x": "Fu sciolto il 1° dicembre 1948: i soldi andarono a scuole e ospedali.",
+      "block": "cr-museo-nazionale"
+    },
+    {
+      "q": "Dov'è il Museo dell'Oro?",
+      "o": [
+        "Sotto una piazza",
+        "In cima a un grattacielo",
+        "Su un'isola"
+      ],
+      "a": 0,
+      "x": "È sotto la Plaza de la Cultura, accanto al Teatro Nazionale.",
+      "block": "cr-museo-oro"
+    },
+    {
+      "q": "Con quale tassa fu pagato il Teatro Nazionale?",
+      "o": [
+        "Sul sale",
+        "Sulle finestre",
+        "Sul caffè"
+      ],
+      "a": 2,
+      "x": "I coltivatori di caffè pagarono il teatro, aperto nel 1897.",
+      "block": "cr-museo-oro"
+    },
+    {
+      "q": "Quale presidente americano stava per arrivare quando eruttò l'Irazú, nel 1963?",
+      "o": [
+        "Lincoln",
+        "Kennedy",
+        "Obama"
+      ],
+      "a": 1,
+      "x": "La cenere cadde su San José pochi giorni prima della visita.",
+      "block": "cr-irazu"
+    },
+    {
+      "q": "Quanto è alta la Madonna di Cartago?",
+      "o": [
+        "Meno di 8 centimetri",
+        "Un metro",
+        "Tre metri"
+      ],
+      "a": 0,
+      "x": "La chiamano la Negrita, ed è la patrona del paese.",
+      "block": "cr-cartago"
+    },
+    {
+      "q": "Quando fu abbandonata la città di Guayabo?",
+      "o": [
+        "Ieri",
+        "Circa un secolo prima degli spagnoli",
+        "Nel 1900"
+      ],
+      "a": 1,
+      "x": "Intorno al 1400, e nessuno sa perché.",
+      "block": "cr-guayabo"
+    },
+    {
+      "q": "Che cosa mangia volentieri il quetzal?",
+      "o": [
+        "Pesci",
+        "Formaggio",
+        "Avocado selvatici"
+      ],
+      "a": 2,
+      "x": "Li ingoia interi e poi sputa il nocciolo.",
+      "block": "cr-san-gerardo"
+    },
+    {
+      "q": "Perché il quetzal che cova sembra una felce?",
+      "o": [
+        "Mangia felci",
+        "La coda esce dal buco dell'albero",
+        "Si copre di foglie"
+      ],
+      "a": 1,
+      "x": "Piega le lunghe piume sulla schiena e le lascia fuori dal nido.",
+      "block": "cr-san-gerardo"
+    },
+    {
+      "q": "Per quanti anni restò in eruzione l'Arenal?",
+      "o": [
+        "42",
+        "2",
+        "400"
+      ],
+      "a": 0,
+      "x": "Dal 1968 al 2010.",
+      "block": "cr-arenal"
+    },
+    {
+      "q": "Quanti gradini si scendono alla cascata La Fortuna?",
+      "o": [
+        "Circa 50",
+        "Circa 500",
+        "Circa 5.000"
+      ],
+      "a": 1,
+      "x": "E poi si risalgono tutti.",
+      "block": "cr-cascata-fortuna"
+    },
+    {
+      "q": "Perché il Río Celeste è azzurro?",
+      "o": [
+        "Per piccoli granelli minerali e la luce",
+        "Per un colorante",
+        "Perché è molto profondo"
+      ],
+      "a": 0,
+      "x": "Si chiama diffusione di Mie. I due torrenti, prima di incontrarsi, sono trasparenti.",
+      "block": "cr-rio-celeste"
+    },
+    {
+      "q": "Chi fondò Monteverde?",
+      "o": [
+        "Pirati",
+        "Famiglie di quaccheri",
+        "Minatori"
+      ],
+      "a": 1,
+      "x": "Arrivarono dall'Alabama nel 1951: non volevano andare in guerra.",
+      "block": "cr-monteverde"
+    },
+    {
+      "q": "Quante ore al giorno dorme un bradipo bruno?",
+      "o": [
+        "Da 15 a 18",
+        "8",
+        "3"
+      ],
+      "a": 0,
+      "x": "E quando è sveglio ha ancora meno fretta.",
+      "block": "cr-mistico"
+    },
+    {
+      "q": "Che cosa cresce sul pelo del bradipo?",
+      "o": [
+        "Fiori",
+        "Alghe",
+        "Funghi porcini"
+      ],
+      "a": 1,
+      "x": "Le alghe lo fanno sembrare un po' verde: un ottimo travestimento.",
+      "block": "cr-manuel-antonio"
+    },
+    {
+      "q": "Di quali colori è l'ara scarlatta?",
+      "o": [
+        "Rosso, giallo e blu",
+        "Bianco e nero",
+        "Tutta verde"
+      ],
+      "a": 0,
+      "x": "E resta con lo stesso compagno per tutta la vita.",
+      "block": "cr-carara"
+    },
+    {
+      "q": "Quando si cammina sulla coda di balena di Uvita?",
+      "o": [
+        "Con l'alta marea",
+        "Con la bassa marea",
+        "Solo di notte"
+      ],
+      "a": 1,
+      "x": "Con l'alta marea è tutta sott'acqua.",
+      "block": "cr-marino-ballena"
+    },
+    {
+      "q": "Che cosa cercavano dentro le sfere di pietra?",
+      "o": [
+        "Acqua",
+        "Dinosauri",
+        "Oro"
+      ],
+      "a": 2,
+      "x": "Ne ruppero alcune con la dinamite. Dentro c'era solo pietra.",
+      "block": "cr-sfere"
+    },
+    {
+      "q": "A che cosa serve il naso lungo del tapiro?",
+      "o": [
+        "A trovare il cibo e annusare i pericoli",
+        "A fischiare",
+        "A bere come con una cannuccia"
+      ],
+      "a": 0,
+      "x": "È il suo senso più forte, e si muove come una piccola proboscide.",
+      "block": "cr-corcovado"
+    },
+    {
+      "q": "Che cosa sa fare il basilisco?",
+      "o": [
+        "Volare",
+        "Correre sull'acqua",
+        "Cantare"
+      ],
+      "a": 1,
+      "x": "Ha dita larghe che si appoggiano a piccole bolle d'aria.",
+      "block": "cr-canali"
+    },
+    {
+      "q": "Come si arriva a Tortuguero?",
+      "o": [
+        "In autostrada",
+        "In metropolitana",
+        "In barca o in aereo"
+      ],
+      "a": 2,
+      "x": "Non ci sono strade: solo canali.",
+      "block": "cr-canali"
+    },
+    {
+      "q": "Quanto può vivere una tartaruga verde?",
+      "o": [
+        "Fino a 90 anni",
+        "5 anni",
+        "300 anni"
+      ],
+      "a": 0,
+      "x": "Se riesce a diventare adulta.",
+      "block": "cr-tartarughe"
+    },
+    {
+      "q": "Che cos'è il calypso di Cahuita?",
+      "o": [
+        "Un pesce",
+        "Una musica",
+        "Una barca"
+      ],
+      "a": 1,
+      "x": "Il suo re, Walter Ferguson, scrisse circa duecento canzoni.",
+      "block": "cr-cahuita"
+    },
+    {
+      "q": "Come si chiamava prima Puerto Viejo?",
+      "o": [
+        "Old Harbour",
+        "Nuova Roma",
+        "Drake"
+      ],
+      "a": 0,
+      "x": "Vuol dire vecchio porto, in inglese.",
+      "block": "cr-puerto-viejo"
+    },
+    {
+      "q": "Che cosa vuol dire «gallo pinto»?",
+      "o": [
+        "Un ballo",
+        "Riso e fagioli saltati insieme",
+        "Un uccello raro"
+      ],
+      "a": 1,
+      "x": "Il nome vuol dire gallo macchiato. Si mangia anche a colazione.",
+      "block": null
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "«Pura vida» vuol dire ciao, grazie, come stai, tutto bene. Se non si sa che cosa rispondere, va sempre bene."
+    },
+    {
+      "block": null,
+      "text": "Chi vive in Costa Rica si chiama tico, o tica."
+    },
+    {
+      "block": null,
+      "text": "Nel 2023 circa il 95% dell'elettricità è arrivata da fonti rinnovabili: soprattutto acqua, poi vento, sole e calore dei vulcani."
+    },
+    {
+      "block": null,
+      "text": "La carretta dipinta, tirata dai buoi, è un simbolo nazionale: nell'Ottocento portava il caffè fino al mare."
+    },
+    {
+      "block": null,
+      "text": "La Salsa Lizano è nata nel 1920 e sta su quasi tutti i tavoli."
+    },
+    {
+      "block": null,
+      "text": "Un piccolo ristorante di paese si chiama soda. Il pranzo tipico si chiama casado, cioè sposato: riso, fagioli e altro nello stesso piatto."
+    },
+    {
+      "block": "cr-museo-oro",
+      "text": "Nel teatro c'è un quadro sul caffè e le banane dipinto da un milanese, Aleardo Villa."
+    },
+    {
+      "block": "cr-museo-nazionale",
+      "text": "Alcune sfere di pietra del sud sono nel giardino del museo."
+    },
+    {
+      "block": "cr-irazu",
+      "text": "Con i suoi 3.432 metri l'Irazú è il vulcano più alto del paese."
+    },
+    {
+      "block": "cr-cartago",
+      "text": "Cartago è stata la capitale fino al 1823."
+    },
+    {
+      "block": "cr-guayabo",
+      "text": "L'acqua passa ancora negli acquedotti di pietra di Guayabo."
+    },
+    {
+      "block": "cr-los-quetzales",
+      "text": "Nel parco Los Quetzales la temperatura sta tra 5 e 14 °C: ai tropici si può avere freddo."
+    },
+    {
+      "block": "cr-arenal",
+      "text": "Prima del 1968 l'Arenal era coperto di foresta e dormiva da secoli."
+    },
+    {
+      "block": "cr-mistico",
+      "text": "Il ponte più alto passa a 45 metri da terra."
+    },
+    {
+      "block": "cr-monteverde",
+      "text": "La riserva protegge più di 10.500 ettari, e il 90% è foresta mai toccata."
+    },
+    {
+      "block": "cr-manuel-antonio",
+      "text": "Nel piccolo parco Manuel Antonio vivono 109 specie di mammiferi e 184 di uccelli."
+    },
+    {
+      "block": "cr-corcovado",
+      "text": "Nel Corcovado vivono 140 specie di mammiferi e 367 di uccelli."
+    },
+    {
+      "block": "cr-canali",
+      "text": "Il nome Tortuguero viene dalle tartarughe, tortugas in spagnolo."
+    },
+    {
+      "block": "cr-cahuita",
+      "text": "Davanti a Cahuita ci sono 35 specie di coralli e 123 di pesci."
+    },
+    {
+      "block": "cr-sfere",
+      "text": "Le sfere di pietra sono state fatte tra il 500 e il 1500, battendo la roccia con altre rocce e lucidandola con la sabbia."
+    }
+  ],
+  "missions": [
+    {
+      "block": null,
+      "team": "La prima foto di gruppo in Costa Rica, con il gesto più «pura vida» che vi viene."
+    },
+    {
+      "block": null,
+      "solo": "Di' «pura vida» a cinque persone diverse e conta quante ti sorridono."
+    },
+    {
+      "block": null,
+      "solo": "Assaggia il gallo pinto a colazione e dai un voto da uno a dieci."
+    },
+    {
+      "block": null,
+      "team": "Ordinate un casado in una soda di paese e fotografate il piatto più bello."
+    },
+    {
+      "block": "cr-museo-oro",
+      "solo": "Trova nel museo una rana, un'aquila e un guerriero."
+    },
+    {
+      "block": "cr-museo-nazionale",
+      "solo": "Conta le farfalle che si posano vicino a te."
+    },
+    {
+      "block": "cr-irazu",
+      "solo": "Manda una cartolina a voce: descrivi il cratere in dieci secondi."
+    },
+    {
+      "block": "cr-cartago",
+      "team": "Trovate la Negrita dentro la basilica: chi la vede per primo mostra agli altri quanto è piccola."
+    },
+    {
+      "block": "cr-guayabo",
+      "solo": "Cammina sulla strada di pietra in silenzio, dall'inizio alla fine."
+    },
+    {
+      "block": "cr-san-gerardo",
+      "team": "Sentite cantare il quetzal prima di vederlo: chi lo indica per primo vince."
+    },
+    {
+      "block": "cr-arenal",
+      "team": "Una foto di tutti con il vulcano dietro. Se è coperto, disegnatelo in aria."
+    },
+    {
+      "block": "cr-cascata-fortuna",
+      "solo": "Conta i gradini mentre sali e confronta il numero con gli altri."
+    },
+    {
+      "block": "cr-mistico",
+      "team": "Attraversate un ponte sospeso tutti in fila, senza farlo ballare."
+    },
+    {
+      "block": "cr-rio-celeste",
+      "team": "Date un nome nuovo al colore del fiume."
+    },
+    {
+      "block": "cr-zarcero",
+      "solo": "Trova la siepe più strana e inventa che cosa rappresenta."
+    },
+    {
+      "block": "cr-monteverde",
+      "team": "Un minuto fermi e zitti nella foresta: poi ognuno dice un suono che ha sentito."
+    },
+    {
+      "block": "cr-manuel-antonio",
+      "team": "Chi trova per primo un bradipo sceglie la merenda."
+    },
+    {
+      "block": "cr-carara",
+      "solo": "Conta i coccodrilli dal ponte."
+    },
+    {
+      "block": "cr-marino-ballena",
+      "team": "Camminate fino alla punta della coda di balena e fate una foto con il mare da due lati."
+    },
+    {
+      "block": "cr-sfere",
+      "team": "Indovinate a che cosa servivano le sfere: vince la risposta più assurda."
+    },
+    {
+      "block": "cr-corcovado",
+      "solo": "Trova l'impronta di un animale e chiedi alla guida di chi è."
+    },
+    {
+      "block": "cr-canali",
+      "solo": "Avvista cinque animali diversi prima del ritorno."
+    },
+    {
+      "block": "cr-cahuita",
+      "team": "Cercate un locale che suona calypso e ballate almeno una canzone."
+    },
+    {
+      "block": "cr-puerto-viejo",
+      "team": "Una foto con tutte le bici davanti al mare."
+    },
+    {
+      "block": null,
+      "team": "L'ultima foto insieme, con la stessa posa della prima."
+    }
+  ],
+  "bingo": [
+    "Bradipo appeso a un ramo",
+    "Scimmia che ruba qualcosa",
+    "Tucano",
+    "Ara rossa in volo",
+    "Iguana al sole",
+    "Colibrì fermo in aria",
+    "Coccodrillo",
+    "Ponte a una corsia",
+    "Carretta dipinta",
+    "Vulcano senza nuvole",
+    "Cartello «Pura vida»",
+    "Bottiglia di Salsa Lizano",
+    "Camion pieno di frutta",
+    "Farfalla blu",
+    "Granchio che scappa",
+    "Ramo piantato in una buca"
+  ]
+}
