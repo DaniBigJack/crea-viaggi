@@ -1,0 +1,7 @@
+# Restano solo sul computer: il repository e' pubblico
+documenti/
+CLAUDE.md
+.claude/
+.env
+*.key
+node_modules/

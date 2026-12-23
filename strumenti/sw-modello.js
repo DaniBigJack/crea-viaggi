@@ -1,0 +1,44 @@
+// Service worker: tiene l'app sul telefono per usarla anche senza rete.
+// sw.js è generato da strumenti/build.ps1: si modifica questo modello, mai sw.js.
+// I nomi delle cache iniziano con "creaviaggi-" e non con "viaggi-": l'app dei partecipanti, se sta sullo stesso sito, cancella le sue.
+const VERSION = '__VERSION__';
+const CACHE = 'creaviaggi-' + VERSION;
+const TIENI = ['creaviaggi-font', 'creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img'];
+const FILES = __FILES__;
+const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js'];
+
+self.addEventListener('install', e => {
+  // cache: 'reload' = sempre dal server. Si fallisce solo se manca un file indispensabile
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(u => c.add(new Request(u, { cache: 'reload' })).then(() => null, () => u))))
+    .then(miss => { const bad = miss.filter(u => u && CORE.includes(u)); if (bad.length) throw new Error('mancano ' + bad.join(', ')); }));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('creaviaggi-') && k !== CACHE && !TIENI.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('message', e => {
+  if (e.data === 'aggiorna') self.skipWaiting();
+  if (e.data === 'versione' && e.ports && e.ports[0]) e.ports[0].postMessage(VERSION);
+});
+
+// Si usa la copia salvata; con aggiorna:true intanto si scarica quella nuova
+const conCache = (nome, req, { aggiorna = false, dopo } = {}) => caches.open(nome).then(async c => {
+  const hit = await c.match(req);
+  if (hit && !aggiorna) return hit;
+  const net = fetch(req).then(r => { if (r.ok || r.type === 'opaque') { c.put(req, r.clone()); dopo && dopo(c); } return r; });
+  if (hit) { net.catch(() => {}); return hit; }
+  return net;
+});
+const trimMap = async c => { if (Math.random() > 0.02) return; const k = await c.keys(); for (const x of k.slice(0, Math.max(0, k.length - 3000))) await c.delete(x); };
+
+self.addEventListener('fetch', e => {
+  const req = e.request; if (req.method !== 'GET') return;
+  const url = new URL(req.url), p = url.pathname;
+  if (p.includes('/audio/')) return;   // la musica va diretta in rete: i browser la chiedono a pezzi
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') return e.respondWith(conCache('creaviaggi-font', req, { aggiorna: true }));
+  if (url.hostname === 'tiles.openfreemap.org' || (url.hostname === 's3.amazonaws.com' && p.startsWith('/elevation-tiles-prod/'))) return e.respondWith(conCache('creaviaggi-map', req, { aggiorna: true, dopo: trimMap }));
+  if (url.origin !== location.origin) return;
+  if (p.includes('/vendor/')) return e.respondWith(conCache('creaviaggi-lib', req));
+  if (/\/catalogo\/[^/]+\/img\//.test(p)) return e.respondWith(conCache('creaviaggi-img', req));
+  if (req.mode === 'navigate') return e.respondWith(caches.match('./index.html', { cacheName: CACHE }).then(r => r || fetch(req)));
+  e.respondWith(caches.match(req, { cacheName: CACHE, ignoreSearch: true }).then(r => r || fetch(req)));
+});

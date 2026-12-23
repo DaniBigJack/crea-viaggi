@@ -1,0 +1,398 @@
+/* ——— Sfondi delle pagine e Libro delle saghe (nati come esperimenti, ora nell'app pubblicata) ——— */
+@font-face{font-family:"Fell";src:url(fonts/im-fell-english-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fell";font-style:italic;src:url(fonts/im-fell-english-latin-400-italic.woff2) format("woff2");font-display:swap}
+
+/* ——— 1. SFONDI DA PROVARE (Info → Aspetto → Sfondo) ——— */
+#espbg{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none}
+html.bg-foto #espbg,html.bg-disegno #espbg,html.bg-aurora #espbg{display:block}
+#espbg .s{position:absolute;inset:-12px;background:center/cover no-repeat;opacity:0;transition:opacity .9s ease,transform 12s linear;transform:scale(1.04)}
+#espbg .s.on{opacity:1;transform:scale(1)}
+#espbg canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+html.bg-aurora #espbg canvas{display:block}
+html.bg-aurora #espbg .s{display:none}
+#espbg .wash{position:absolute;inset:0}
+html.bg-foto #espbg .wash{background:linear-gradient(180deg,light-dark(rgba(255,255,255,.28),rgba(10,18,24,.40)) 0,light-dark(rgba(255,255,255,.55),rgba(10,18,24,.6)) 40%,light-dark(rgba(255,255,255,.62),rgba(10,18,24,.66)) 100%)}
+/* Profilo e impostazioni: la foto resta solo come un'ombra sfocata dietro, così le scelte si leggono bene */
+html.bg-foto[data-espsec=info] #espbg .s{animation:none;filter:blur(14px) saturate(.7);transform:scale(1.08)}
+html.bg-foto[data-espsec=info] #espbg .wash{background:light-dark(rgba(250,252,253,.84),rgba(10,18,24,.84))}
+html.bg-disegno #espbg .wash{background:light-dark(rgba(255,255,255,.38),rgba(10,18,24,.5))}
+/* sopra le foto e i disegni le schede diventano di vetro smerigliato, così si legge tutto */
+html.bgfx{--card:light-dark(rgba(246,249,251,.86),rgba(18,30,38,.86));--line:light-dark(rgba(180,196,206,.7),rgba(60,80,92,.7))}
+html.bgfx .card,html.bgfx .board,html.bgfx .exp,html.bgfx .seg,html.bgfx .sc{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.bgfx main h2{text-shadow:0 1px 0 light-dark(rgba(255,255,255,.7),rgba(0,0,0,.5))}
+:root.bg-aurora,:root.bg-aurora[data-theme]{color-scheme:dark}
+html.bg-aurora main h2{text-shadow:0 1px 8px light-dark(rgba(255,255,255,.8),rgba(0,0,0,.6))}
+/* Diario: carta calda e quadretti a puntini, come un quaderno di viaggio */
+html.bg-diario{--bg:light-dark(#fbf5e9,#17140f);--card:light-dark(#f2e9d7,#241e17);--line:light-dark(#e3d7bf,#352c21)}
+html.bg-diario body{background-color:var(--bg);background-image:linear-gradient(90deg,transparent 22px,light-dark(rgba(200,70,60,.22),rgba(220,110,90,.16)) 22px 23.5px,transparent 23.5px),radial-gradient(circle,light-dark(rgba(120,90,50,.30),rgba(240,220,180,.13)) 1.1px,transparent 1.5px);background-size:100% 100%,22px 22px;background-attachment:fixed}
+.esp-tag{display:inline-block;font:700 10px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:light-dark(#efe3fb,#2c2140);color:light-dark(#6b3fa0,#c9a7f0);border-radius:8px;padding:2px 6px;vertical-align:middle;margin-left:6px}
+.seg.esp-sf{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+
+/* ——— 2. IL LIBRO DELLE SAGHE ——— */
+/* mentre il libro è aperto, l'app sotto non si disegna (niente trailer o aurora che lavorano di nascosto) */
+html.esp-book main,html.esp-book header,html.esp-book nav.tabs,html.esp-book .guestbar,html.esp-book #espbg{visibility:hidden}
+html.esp-book #espbg canvas{display:none}
+.carve{display:block;overflow:visible;margin:0 auto}
+/* scheda d'ingresso (Oggi e Scopri) */
+.esp-bookcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:18px 0 6px;padding:14px 16px;border:0;border-radius:20px;cursor:pointer;color:#f3dfae;font:inherit;
+  background:var(--esp-leather) center/220px,radial-gradient(120% 140% at 0 0,#6b3f22 0,#43261a 55%,#2a1810 100%);box-shadow:inset 0 0 0 2px rgba(214,170,92,.35),inset 0 0 0 6px rgba(0,0,0,.18),0 6px 18px rgba(42,24,16,.35)}
+.esp-bookcard .ic{flex:none;width:50px;height:64px;border-radius:3px 7px 7px 3px;background:linear-gradient(90deg,#2a1810 0 7px,#7a4a28 7px);box-shadow:inset 0 0 0 1.5px rgba(214,170,92,.6),3px 3px 0 #e9d8b4,4px 4px 0 #b89a68;display:flex;align-items:center;justify-content:center;padding-left:6px;transform:rotate(-4deg)}
+.esp-bookcard .ic svg{width:38px;height:38px}
+.esp-bookcard .tt{display:block;width:100%;max-width:210px}
+.esp-bookcard small{display:block;color:#d9bf8a;font-size:13px;margin-top:6px}
+.esp-bookcard .go{margin-left:auto;flex:none;font:700 13px Montserrat,sans-serif;background:linear-gradient(#f0cf86,#c4923e);color:#2a1810;border-radius:14px;padding:8px 12px;box-shadow:0 2px 0 #7a5318}
+.esp-saga-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:14px;padding:8px 12px;cursor:pointer;font:700 13px Montserrat,sans-serif;background:#43261a;color:#f3dfae;box-shadow:inset 0 0 0 1.5px rgba(214,170,92,.5)}
+
+/* il tavolo con i disegni */
+.bk{--T:60px;--cs:.86;animation:espBkIn .35s ease-out both;position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;color:#3a2414;overflow:hidden;
+  background:radial-gradient(80% 60% at 50% 42%,rgba(255,180,90,.20),transparent 70%),repeating-linear-gradient(97deg,rgba(0,0,0,.10) 0 2px,transparent 2px 9px,rgba(255,255,255,.025) 9px 11px,transparent 11px 23px),linear-gradient(180deg,#3d2618,#2a190f 60%,#1d110a)}
+.bk::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.6))}
+.bk .bk-desk{position:absolute;inset:0;pointer-events:none;transition:opacity .8s}
+.bk.open .bk-desk{opacity:.55}
+.bk .bk-desk .dkw{position:absolute}
+.bk .bk-desk svg{display:block;width:100%;height:auto;overflow:visible}
+.bk .bk-ink{fill:none;stroke:#e6d2a4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+.bk .bk-ink.thin{stroke-width:1.3;opacity:.48}
+.bk .bk-desk .flame{transform-box:fill-box;transform-origin:50% 100%;animation:espFlick 1.6s steps(7) infinite alternate}
+.bk .bk-desk .glow{animation:espGlow 2.2s steps(5) infinite alternate}
+@keyframes espFlick{0%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(.9,1.1) rotate(2deg)}100%{transform:scale(1.05,.94) rotate(-1deg)}}
+@keyframes espGlow{from{opacity:.5}to{opacity:.9}}
+
+.bk .bk-bar,.bk .bk-nav{pointer-events:none}.bk .bk-bar button,.bk .bk-nav button{pointer-events:auto}
+/* il libro aperto passa sotto i pulsanti: un'ombra lo sfuma verso i bordi dello schermo */
+.bk .bk-bar::before,.bk .bk-nav::before{content:"";position:absolute;z-index:-1;left:0;right:0;opacity:0;transition:opacity .5s}
+.bk .bk-bar::before{top:0;bottom:-20px;background:linear-gradient(180deg,rgba(22,11,5,.94) 45%,rgba(22,11,5,.6) 72%,transparent)}
+.bk .bk-nav::before{bottom:0;top:-24px;background:linear-gradient(0deg,rgba(22,11,5,.94) 45%,rgba(22,11,5,.6) 72%,transparent)}
+.bk.open .bk-bar::before,.bk.open .bk-nav::before{opacity:1}
+.bk .bk-bar{position:relative;z-index:9;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 4px;color:#e9cf98}
+.bk .bk-bar .t{flex:1;min-width:0;font:italic 16px Fell,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.bk .bk-bar button,.bk .bk-nav button{border:0;background:rgba(20,10,4,.62);color:#f0d9a6;min-width:44px;height:44px;border-radius:22px;font-size:20px;cursor:pointer;flex:none;box-shadow:inset 0 0 0 1px rgba(233,207,152,.25);transition:opacity .3s}
+.bk .bk-bar button.txt{padding:0 13px;font:700 13px Montserrat,sans-serif;display:inline-flex;align-items:center;gap:6px}
+.bk .bk-bar button.txt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bk .bk-nav{position:relative;z-index:9;margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:4px 16px calc(env(safe-area-inset-bottom) + 12px);color:#e9cf98;font:italic 17px Fell,Georgia,serif;letter-spacing:.06em;min-height:48px}
+.bk .bk-nav button:disabled{opacity:.25}
+.bk.closed .when-open{opacity:0;pointer-events:none}
+.bk.open .bk-hint{display:none}
+.bk.moving .bk-hint{opacity:0;animation:none}
+.bk .bk-hint{position:absolute;z-index:9;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);text-align:center;font:italic 17px Fell,Georgia,serif;color:#e9cf98;transition:opacity .4s;animation:espPulse 2.6s ease-in-out infinite}
+@keyframes espPulse{50%{opacity:.45}}
+
+/* stili del tomo: cuoio (L), metallo (M), bagliore delle rune (G), testo (TX) */
+.bk.th-ferro{--L1:#6a4a34;--L2:#3e2a1c;--L3:#1c120b;--M1:#fff0b8;--M2:#d6a24a;--M3:#7a5214;--G:#ffae52;--TX:#dcbd82;--FR:rgba(214,170,92,.5);--W1:#c2302a;--W2:#8e1515;--W3:#4f0808}
+.bk.th-ghiaccio{--L1:#566d82;--L2:#2c3c4d;--L3:#121b25;--M1:#ffffff;--M2:#bccad6;--M3:#56636f;--G:#8fe8ff;--TX:#d4e4ef;--FR:rgba(188,202,214,.5);--W1:#4a7cbc;--W2:#1f4277;--W3:#0b1f3d}
+.bk.th-corallo{--L1:#9a3a2c;--L2:#5e1a14;--L3:#2a0907;--M1:#fff0b8;--M2:#d9aa52;--M3:#7a5214;--G:#5fe6cf;--TX:#f2d4a2;--FR:rgba(217,170,82,.5);--W1:#2ea38e;--W2:#106e60;--W3:#053b34}
+
+/* il libro, in 3D */
+.bk .bk-wrap{touch-action:none;position:absolute;inset:0;z-index:4;overflow:hidden;overscroll-behavior:contain;scrollbar-width:none}
+.bk .bk-wrap::-webkit-scrollbar{display:none}
+.bk.flat .bk-wrap{overflow-y:auto;touch-action:pan-y pinch-zoom}
+.bk.showleft .bk-wrap{overflow-y:hidden}
+.bk .bk-stage{position:relative;box-sizing:border-box;min-height:100%;display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top) + 84px) 0 calc(env(safe-area-inset-bottom) + 82px);perspective:1600px;perspective-origin:50% calc(var(--wh) * .41)}
+.bk.flat .bk-stage{perspective:none}
+/* aperto e fermo il libro non è una scena 3D: fogli impilati con z-index, e solo quello che gira ha la sua profondità.
+   Con una scena unica e pagine più alte dello schermo Chrome smette di disegnare il fondo della pagina sotto. */
+.bk.flat .bk-float,.bk.flat .bk-bob,.bk.flat .bk-book{transform-style:flat}
+/* la faccia che non si vede si spegne del tutto: non ci si affida solo a backface-visibility */
+.bk.flat .bk-sheet:not(.turning):not(.left) .back,.bk.flat .bk-sheet.left:not(.turning) .front{opacity:0}
+.bk.flat .bk-back{z-index:0}.bk.flat .bk-stack{z-index:1}.bk.flat .bk-ribbon{z-index:2}.bk.flat .bk-cover{z-index:3}
+.bk.flat .bk-fold,.bk.flat .bk-foldl{z-index:50}.bk.flat .bk-sheet.turning{z-index:60!important}
+.bk.tall .bk-back{transform:translateZ(calc(var(--T) / 2 - 5px))}
+.bk.tall .bk-spine,.bk.tall .bk-pedge,.bk.tall .bk-tedge,.bk.tall .bk-bedge{visibility:hidden}
+.bk .bk-float{position:relative;width:min(84vw,540px);height:var(--ch);flex:none;margin-top:var(--mt,0);transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,.05,.3,1)}
+.bk.closed .bk-float{transition-delay:1.05s}
+.bk.tall .bk-float{height:var(--ph)}
+.bk .bk-bob{position:absolute;inset:0;transform-style:preserve-3d}
+.bk.closed .bk-bob{animation:espFloat 5s ease-in-out infinite}
+@keyframes espBkIn{from{opacity:0}to{opacity:1}}
+@keyframes espFloat{50%{transform:translateY(-9px)}}
+@media(min-width:900px){.bk{--cs:.94}.bk .bk-float{width:min(44vw,calc((100vh - 150px) * .74),640px)}.bk.open .bk-float{transform:translateX(50%)}}
+.bk .bk-book{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,0,.2,1) .08s}
+.bk.closed .bk-book{transform:rotateX(15deg) rotateY(32deg) rotateZ(-3deg) scale(var(--cs));transition-delay:.8s}
+/* aperto, il piano delle pagine sta esattamente a zero: grandezza vera, testo nitido, e scorrendo non cambia di un pixel */
+.bk.open .bk-book{transform:translateZ(calc(var(--T) / -2 - 4px))}
+.bk.grab .bk-book{transition:none!important}
+.bk.grab .bk-bob{animation:none}
+.bk .bk-book>*{position:absolute}
+/* copertine, dorso e taglio delle pagine */
+.bk .bk-back,.bk .bk-cover .cf{border-radius:5px 13px 13px 5px}
+.bk .bk-back{inset:-7px -12px -12px -5px;transform:translateZ(calc(var(--T) / -2));background:var(--esp-leather) center/300px,radial-gradient(120% 80% at 30% 20%,var(--L2),var(--L3) 75%);box-shadow:0 30px 60px rgba(0,0,0,.65),0 6px 12px rgba(0,0,0,.45)}
+.bk .bk-spine{left:-5px;top:-7px;bottom:-12px;width:var(--T);transform-origin:left center;transform:translateZ(calc(var(--T) / 2)) rotateY(90deg);border-radius:8px;overflow:hidden;
+  background:repeating-linear-gradient(180deg,transparent 0 7%,rgba(0,0,0,.5) 7% 7.6%,var(--L1) 7.6% 9.4%,rgba(0,0,0,.5) 9.4% 10%,transparent 10% 17.5%),var(--esp-leather) center/200px,linear-gradient(90deg,var(--L3),var(--L1) 45%,var(--L2))}
+.bk .bk-spine .sp-t{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%) rotate(90deg);width:260px;opacity:.9}
+.bk .bk-spine .sp-t svg{display:block;width:100%;height:auto}
+.bk .bk-pedge,.bk .bk-tedge,.bk .bk-bedge{background-color:#e9d7ae}
+.bk .bk-pedge{left:calc(100% - 1px);top:3px;bottom:3px;width:calc(var(--T) - 5px);transform-origin:left center;transform:translateZ(calc(var(--T) / 2 - 2px)) rotateY(90deg);background-image:repeating-linear-gradient(90deg,rgba(120,80,30,.25) 0 1px,transparent 1px 3px),linear-gradient(180deg,#d8c08c,#eedfbc 30%,#e2cc9c 70%,#c9ad74)}
+.bk .bk-tedge,.bk .bk-bedge{left:2px;right:2px;height:calc(var(--T) - 5px);transform-origin:center top;background-image:repeating-linear-gradient(180deg,rgba(120,80,30,.25) 0 1px,transparent 1px 3px),linear-gradient(90deg,#c9ad74,#eedfbc 30%,#d8c08c)}
+.bk .bk-tedge{top:3px;transform:translateZ(calc(var(--T) / 2 - 2px)) rotateX(-90deg)}
+.bk .bk-bedge{top:calc(100% - 3px);transform:translateZ(calc(var(--T) / 2 - 2px)) rotateX(-90deg)}
+.bk .bk-stack{top:3px;bottom:-5px;right:-24px;width:24px;border-radius:0 3px 3px 0;transform-origin:0 50%;transform:translateZ(calc(var(--T) / 2 - 1px)) scaleX(var(--k,.35));background:repeating-linear-gradient(90deg,#efe0bd 0 1px,#c9b080 1px 2px);box-shadow:inset -1px 0 2px rgba(0,0,0,.25);transition:transform .5s,opacity .4s}
+.bk.closed .bk-stack{opacity:0}
+.bk .bk-ribbon{right:30px;top:40%;width:13px;height:calc(60% + 36px);transform:translateZ(calc(var(--T) / 2 - 3px));background:linear-gradient(90deg,#6a100c,#b02a1c 45%,#7a160e);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 9px),0 100%);transition:opacity .4s}
+/* ciò che si muove sta su un suo livello: il telefono lo sposta senza ridisegnarlo */
+.bk .bk-book,.bk .bk-cover,.bk .bk-sheet,.bk .bk-fold,.bk .bk-foldl{will-change:transform}
+.bk .bk-sc{contain:layout paint}
+/* durante apertura e chiusura si fermano le animazioni di contorno */
+.bk.moving .bk-bob,.bk.moving .bk-runes .rn,.bk.moving .bk-desk .flame,.bk.moving .bk-desk .glow,.bk.moving .bk-hint,.bk.moving .shine,.bk.moving .bk-sheet.cur .front::after{animation-play-state:paused}
+.bk.closed .bk-ribbon{opacity:0}
+/* pagine */
+.bk .bk-face{position:absolute;inset:0;border-radius:2px 8px 8px 2px;overflow:hidden;background-color:#f1e2bf;
+  background-image:linear-gradient(90deg,rgba(70,35,10,.48) 0,rgba(70,35,10,.16) 11px,rgba(255,250,235,0) 36px,rgba(255,250,235,.22) 55%,rgba(90,55,20,.10) 92%,rgba(90,55,20,.26) 100%),radial-gradient(60% 40% at 80% 96%,rgba(130,80,30,.20),transparent 70%),radial-gradient(30% 20% at 12% 8%,rgba(150,95,40,.16),transparent 70%),var(--esp-paper);
+  }
+.bk .thru{position:absolute;inset:0;transform:scaleX(-1);opacity:.11;filter:grayscale(1);pointer-events:none;overflow:hidden}
+.bk .bk-sc{position:absolute;inset:0;overflow:hidden;padding:16px 22px 0 30px;font:17.5px/1.55 Fell,Georgia,serif}
+.bk .bk-measure{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}
+.bk .bk-measure .bk-sc{position:relative;inset:auto;contain:none;padding-bottom:38px}
+.bk .bk-sheet.cur .front::after{content:"";transform-origin:100% 100%;position:absolute;right:0;bottom:0;width:30px;height:30px;pointer-events:none;background:linear-gradient(135deg,transparent 50%,#d9c39a 50%,#efe2c4 70%,#cfb68a);border-radius:0 0 8px 0;box-shadow:-2px -2px 5px rgba(0,0,0,.16);animation:espCurl 3.2s ease-in-out 1.5s infinite}
+@keyframes espCurl{0%,80%,100%{transform:scale(1)}88%{transform:scale(1.47)}}
+.bk .fx{position:absolute;inset:0;pointer-events:none;opacity:0}
+.bk .bk-face.front .fx{background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(40,20,5,.55))}
+.bk .bk-face.back .fx{background:linear-gradient(270deg,rgba(0,0,0,.05),rgba(40,20,5,.5))}
+
+
+/* i fogli: fronte e retro; a destra quelli da leggere, a sinistra quelli girati (si chiudono e si aprono con la copertina) */
+.bk .bk-sheet{inset:0;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.2s cubic-bezier(.5,0,.25,1) .9s}
+.bk.closed .bk-sheet{transition-delay:.06s}
+.bk .bk-book.snap .bk-sheet,.bk .bk-sheet.turning{transition:none}
+.bk .bk-sheet:not(.cur){pointer-events:none}
+.bk .bk-sheet:not(.cur):not(.turning) .front::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:90px;background:linear-gradient(0deg,#ead9b2 40%,rgba(234,217,178,0))}
+.bk .bk-sheet .bk-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk .bk-sheet .bk-face.back{transform:rotateY(180deg);border-radius:8px 2px 2px 8px;background-image:linear-gradient(270deg,rgba(70,35,10,.48) 0,rgba(70,35,10,.16) 11px,rgba(255,250,235,0) 36px,rgba(255,250,235,.2) 50%,rgba(90,55,20,.24) 100%),var(--esp-paper)}
+/* l'ombra del foglio che si solleva segue la piega */
+.bk .bk-fold,.bk .bk-foldl{top:0;bottom:0;width:80px;pointer-events:none;opacity:0}
+.bk .bk-fold{left:0;background:linear-gradient(90deg,rgba(25,10,0,.5),rgba(25,10,0,.18) 40%,transparent)}
+.bk .bk-foldl{left:-80px;background:linear-gradient(270deg,rgba(25,10,0,.5),rgba(25,10,0,.18) 40%,transparent)}
+.bk .bk-fold[hidden],.bk .bk-foldl[hidden]{display:none}
+
+/* copertina: cuoio vecchio, angoli d'ottone, cinghia con fibbia */
+.bk .bk-cover{inset:-7px -12px -12px -5px;transform-origin:left center;transform-style:preserve-3d;transform:translateZ(calc(var(--T) / 2 + 1px));transition:transform 1.2s cubic-bezier(.5,0,.25,1) .9s;cursor:pointer}
+.bk.closed .bk-cover{transition-delay:.06s}
+.bk.open .bk-cover{transform:translateZ(calc(var(--T) / 2 + 1px)) rotateY(-180deg);pointer-events:none}
+.bk .bk-cover .cf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.bk .bk-cover .cf.front{bottom:auto;height:calc(var(--ch) + 19px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 50px;text-align:center;
+  background:linear-gradient(90deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.15) 16px,rgba(255,220,170,.10) 20px,transparent 34px),radial-gradient(40% 30% at 85% 10%,rgba(255,215,160,.16),transparent 70%),radial-gradient(30% 22% at 12% 92%,rgba(255,215,160,.10),transparent 70%),radial-gradient(50% 40% at 70% 70%,rgba(0,0,0,.25),transparent 70%),var(--esp-leather) center/320px,radial-gradient(110% 80% at 30% 18%,var(--L1) 0,var(--L2) 50%,var(--L3) 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,210,150,.14),inset 0 0 0 13px rgba(0,0,0,.10),inset 0 0 0 14px var(--FR),inset 0 0 0 18px rgba(0,0,0,.12),inset 0 0 0 19px var(--FR),inset 0 0 70px rgba(0,0,0,.55)}
+.bk .bk-cover .shine{position:absolute;top:-10%;bottom:-10%;left:0;width:45%;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,235,190,.16) 50%,transparent);transform:translateX(-120%);animation:espShine 6s ease-in-out infinite;will-change:transform}
+@keyframes espShine{0%{transform:translateX(-120%)}60%,100%{transform:translateX(330%)}}
+.bk .bk-cover .emb{width:min(34vw,170px);height:auto}
+.bk .bk-cover .emb.med{width:min(47vw,240px,calc(var(--ch) * .3));flex:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.14)) drop-shadow(0 -1px 1px rgba(0,0,0,.55))}
+@media(max-height:640px){.bk .bk-cover .emb.med{width:calc(var(--ch) * .25)}.bk .bk-cover .cf.front{gap:6px;padding-top:44px}.bk .bk-cover .cf.front p{font-size:14px;max-width:210px}.bk .bk-cover .strap{top:calc(80% - 26px)}}
+.bk .bk-cover .tt{width:88%;max-width:330px}
+.bk .bk-cover .cf.front p{margin:0;font:italic 16px/1.35 Fell,Georgia,serif;color:var(--TX);max-width:300px;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.bk .bk-cover .yr{width:90px;opacity:.85;margin-top:6px}
+.bk .bk-cover .corner{position:absolute;width:62px;height:62px}
+.bk .bk-cover .corner.tl{left:0;top:0}.bk .bk-cover .corner.tr{right:0;top:0;transform:scaleX(-1)}.bk .bk-cover .corner.bl{left:0;bottom:0;transform:scaleY(-1)}.bk .bk-cover .corner.br{right:0;bottom:0;transform:scale(-1)}
+.bk .bk-cover .strap{position:absolute;right:-2px;top:calc(78% - 26px);width:26%;height:52px;border-radius:6px 0 0 6px;background:var(--esp-leather) center/160px,linear-gradient(180deg,var(--L3),var(--L2) 50%,var(--L3));box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 0 0 4px rgba(0,0,0,.12);transition:opacity .35s,transform .35s}
+.bk .bk-cover .strap::before{content:"";position:absolute;inset:6px 0 6px 8px;border:1.5px dashed rgba(240,200,140,.35);border-right:0;border-radius:4px 0 0 4px}
+.bk .bk-cover .clasp{position:absolute;left:-16px;top:6px;width:34px;height:40px;border-radius:6px;background:linear-gradient(135deg,var(--M1),var(--M2) 45%,var(--M3));box-shadow:inset 0 0 0 2px rgba(80,50,10,.5),0 2px 3px rgba(0,0,0,.5)}
+.bk .bk-cover .clasp::after{content:"";position:absolute;left:13px;top:12px;width:8px;height:16px;border-radius:4px 4px 2px 2px;background:#2a1a08;box-shadow:inset 0 2px 2px rgba(0,0,0,.6)}
+.bk.open .bk-cover .strap{opacity:0;transform:translateX(30px)}
+.bk .bk-cover .cf.back{transform:rotateY(180deg);background:var(--L3)}
+.bk .bk-cover .paste{position:absolute;inset:12px 10px 14px 12px;border-radius:2px;background-color:#ecdcb4;background-image:radial-gradient(60% 50% at 40% 40%,rgba(255,250,230,.4),transparent 70%),radial-gradient(40% 30% at 20% 85%,rgba(120,70,20,.22),transparent 70%),var(--esp-paper);box-shadow:inset 0 0 40px rgba(110,64,20,.35);display:flex;align-items:center;justify-content:center}
+.bk .bk-cover .exlib{width:66%;max-width:230px;padding:16px 12px 14px;text-align:center;border:2px solid #7a4a22;box-shadow:inset 0 0 0 4px #ecdcb4,inset 0 0 0 5px #7a4a22;font:italic 16px/1.3 Fell,Georgia,serif;color:#5a3418;transform:rotate(-1.5deg)}
+.bk .bk-cover .exlib b{display:block;font:600 22px Caveat,cursive;color:#3a2414;margin-top:4px}
+
+/* il logo: medaglione inciso sotto l'anno, sul dorso e timbrato sulla carta */
+.bk .bk-cover .logo.cv{width:50px;height:50px;margin-top:4px;opacity:.95}
+.bk .bk-spine .sps{position:absolute;left:50%;bottom:8%;width:calc(var(--T) * .62);transform:translateX(-50%)}.bk .bk-spine .sps svg,.bk .bk-back .bks svg{display:block;width:100%;height:auto;overflow:visible}
+/* la carta del viaggio sul risguardo */
+.bk .tmap{position:absolute;left:0;right:0;top:0;height:calc(var(--ch) - 7px)}
+.bk .tm-img{position:absolute;inset:0;width:100%;height:100%;opacity:1;transition:opacity .6s}
+.bk .tm-img:not([src]){opacity:0}
+.bk .tm-h{position:absolute;top:3.5%;left:15%;right:15%}
+.bk .tm-h svg{display:block;width:100%;height:auto}
+.bk .tm-dots{position:absolute;inset:0}
+.bk.open .bk-cover .tm-dot{pointer-events:auto}
+.bk .tm-dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;padding:0;border:0;border-radius:50%;background:#4a3020;box-shadow:0 0 0 2px #f3e4bc,0 0 0 3.5px #4a3020,0 2px 5px rgba(60,20,0,.4);cursor:pointer;transition:transform .2s}
+.bk .tm-dot b{font:italic 11px/26px Fell,Georgia,serif;color:#f8e8c0;letter-spacing:-.02em}
+.bk .tm-dot span{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;padding:3px 9px;background:#fbf4e2;border:1px solid #8a5a2b;border-radius:3px;font:italic 14px Fell,Georgia,serif;color:#3a2414;box-shadow:0 2px 6px rgba(60,30,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.bk .tm-dot:hover,.bk .tm-dot:focus-visible{transform:scale(1.25);z-index:2}
+.bk .tm-dot:hover span,.bk .tm-dot:focus-visible span{opacity:1}
+.bk .tmap.nomap .tm-dots{display:none}
+.bk .tm-foot{position:absolute;left:5%;right:5%;bottom:3%;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.bk .tm-foot .exlib{width:auto;max-width:none;padding:7px 12px 6px;font-size:12px}
+.bk .tm-foot .exlib svg{display:block;width:90px;height:auto;margin:0 auto}
+.bk .tm-foot .exlib b{font-size:17px;margin-top:2px}
+.bk .tm-foot .logo.stamp{width:58px;height:58px;opacity:.75;transform:rotate(-9deg)}
+@media(max-width:899px){.bk.showleft .bk-float{transform:translateX(100%)}}
+
+/* la fascia di rune incise lungo i bordi della copertina */
+.bk .bk-cover .band{position:absolute;pointer-events:none}
+.bk .bk-cover .band.t,.bk .bk-cover .band.b{left:66px;right:66px;height:22px}
+.bk .bk-cover .band.t{top:24px}.bk .bk-cover .band.b{bottom:24px}
+.bk .bk-cover .band.l,.bk .bk-cover .band.r{top:66px;bottom:66px;width:22px}
+.bk .bk-cover .band.l{left:24px}.bk .bk-cover .band.r{right:24px}
+.bk.th-corallo .bk-cover .band.t,.bk.th-corallo .bk-cover .band.b{height:18px}.bk.th-corallo .bk-cover .band.l,.bk.th-corallo .bk-cover .band.r{width:18px}
+/* segni luminosi sul tavolo intorno al tomo */
+.bk .bk-runes{position:absolute;inset:58px 0 60px;z-index:3;pointer-events:none;--rx:min(45vw,calc(var(--fw,540px) * .62));--ry:46%;transition:opacity .9s}
+@media(min-width:900px){.bk .bk-runes{--rx:min(40vw,calc((100vh - 150px) * .5))}}
+.bk.open .bk-runes{opacity:.4}
+.bk .bk-runes .rn{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;opacity:.25;animation:espRune 7s ease-in-out infinite;will-change:opacity}
+.bk .bk-runes .rn.on{animation:none;opacity:1}
+.bk .bk-runes .rsg{width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bk .bk-runes .rsg path{stroke:var(--G);stroke-width:2}
+.bk .bk-runes .rsg{filter:drop-shadow(0 0 5px var(--G))}
+@keyframes espRune{0%,100%{opacity:.18}50%{opacity:.75}}
+.bk .psig{display:flex;justify-content:center;margin:2px 0 -2px}
+.bk .psig .sig{width:44px;height:44px;fill:none;stroke:#8a4a22;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+
+/* immagini e disegni: niente trascinamento né selezione, così lo swipe parte anche da lì */
+.bk img,.bk svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+
+/* sigilli di ceralacca: capitoli letti */
+/* il sigillo chiude il capitolo, sotto l'ultima riga */
+.bk .waxslot{display:block;width:62px;height:62px;margin:8px auto 0;pointer-events:none;position:relative;z-index:1}
+.bk .waxslot .wax{width:100%;height:100%;transform:rotate(-14deg)}
+.bk .wax.stamp{animation:espStamp .6s cubic-bezier(.25,1.5,.45,1) both}
+@keyframes espStamp{0%{opacity:0;transform:scale(2.1) rotate(10deg)}60%{opacity:1}100%{opacity:1;transform:scale(1) rotate(-14deg)}}
+.bk .toc .tw{flex:none;display:inline-flex;width:24px;height:24px;margin:0 4px 0 2px}
+.bk .toc .tw:empty{width:0;margin:0}
+.bk .wax.mini{width:24px;height:24px;transform:rotate(-10deg)}
+.bk .wax.big{display:block;width:120px;height:120px;margin:6px auto 0;transform:rotate(-8deg)}
+.bk .prog-l,.bk .prog-f{text-align:center;margin:2px 0 8px;font:italic 15px Fell,Georgia,serif;color:#7a3e1c}
+.bk .prog-l span{font-variant:small-caps;letter-spacing:.06em}
+.bk .prog-l b,.bk .prog-f b{font:700 17px Fell,Georgia,serif;color:var(--W2,#8e1515)}
+.bk .tm-dot.read{background:var(--W2,#8e1515);box-shadow:0 0 0 2px #f3e4bc,0 0 0 4px #c9962f,0 2px 5px rgba(60,20,0,.4)}
+.bk .bk-runes .rn.read{animation-name:espRuneR}
+@keyframes espRuneR{0%,100%{opacity:.42}50%{opacity:.95}}
+/* barra compatta sul telefono: solo icone */
+@media(max-width:620px){.bk .bk-bar{gap:6px}.bk .bk-bar button.txt{padding:0;width:44px;justify-content:center}.bk .bk-bar button.txt .bk-lb{display:none}}
+/* luce di candela che tremola e pulviscolo nell'aria */
+.bk .bk-light{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.bk .bk-light .lt{position:absolute;inset:0;background:radial-gradient(ellipse 65% 60% at 92% 12%,rgba(255,176,86,.17),rgba(255,160,70,.06) 45%,transparent 72%);animation:espCandle 5.3s ease-in-out infinite;will-change:opacity}
+@keyframes espCandle{0%,100%{opacity:.85}13%{opacity:1}21%{opacity:.7}34%{opacity:.95}47%{opacity:.78}58%{opacity:1}71%{opacity:.82}86%{opacity:.96}}
+.bk .bk-light b{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,228,175,.85);box-shadow:0 0 5px 1px rgba(255,196,120,.5);opacity:0;animation:espMote 18s linear infinite;will-change:transform,opacity}
+@keyframes espMote{0%{opacity:0;transform:translate(0,0)}15%{opacity:.75}50%{transform:translate(-34px,-70px)}85%{opacity:.6}100%{opacity:0;transform:translate(18px,-150px)}}
+.bk.moving .bk-light .lt,.bk.moving .bk-light b{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.bk .bk-light b{display:none}.bk .bk-light .lt{animation:none}}
+
+/* la pagina */
+.bk .run{display:flex;justify-content:space-between;font:italic 13px Fell,Georgia,serif;color:#8a6040;border-bottom:1px solid rgba(120,72,28,.35);padding-bottom:4px;margin-bottom:12px}
+.bk .chap{text-align:center;font:italic 16px Fell,Georgia,serif;color:#8a5a2b;letter-spacing:.08em;margin:4px 0 4px}
+.bk .orn{display:block;margin:6px auto 10px;width:160px;height:14px}
+.bk .ptitle{margin:4px auto 10px;width:100%;max-width:320px}
+.bk .hook{text-align:center;font:italic 19px/1.3 Fell,Georgia,serif;color:#7a2a12;margin:0 6px 14px}
+.bk .plate{position:relative;box-sizing:border-box;margin:4px auto 20px;padding:9px;background:#f6ecd2;box-shadow:inset 0 0 0 1.5px #5a3418,inset 0 0 0 5px #f6ecd2,inset 0 0 0 6px #5a3418,0 2px 6px rgba(70,40,10,.18)}
+.bk .plate .pl{position:relative;overflow:hidden;border-radius:1px}
+.bk .plate .pl svg,.bk .plate .pl img{display:block;width:100%;height:auto;aspect-ratio:5/3}
+.bk .plate figcaption{text-align:center;font:italic 14px Fell,Georgia,serif;color:#6b4424;margin-top:7px}
+.bk .story{margin:0 0 18px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.bk .story::first-letter{float:left;font:66px/.8 Fell,Georgia,serif;color:#f6dc9c;background:#7a1e12;margin:6px 10px 0 0;padding:8px 9px 5px;border:2px solid #c99a4e;box-shadow:0 0 0 2px #7a1e12,0 0 0 3px #c99a4e;text-shadow:0 1px 0 #3a0c06}
+.bk .note{position:relative;margin:6px 14px 22px 10px;padding:16px 14px 12px;background:#fbf4e2;transform:rotate(1.3deg);box-shadow:0 4px 10px rgba(70,40,10,.25);font:600 21px/1.22 Caveat,cursive;color:#4a2a14}
+.bk .note::before{content:"";position:absolute;left:50%;top:-9px;width:70px;height:20px;margin-left:-35px;background:rgba(232,222,192,.8);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.bk .note b{display:block;font:700 11px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a0602a;margin-bottom:3px}
+.bk .bk-warn{margin:-6px 4px 20px;padding:8px 12px;border-left:3px solid #a8231a;color:#7a2410;font:italic 16px/1.4 Fell,Georgia,serif;background:rgba(168,35,26,.07)}
+.bk .folio{position:absolute;left:30px;right:22px;bottom:9px;text-align:center;font:italic 15px/1.2 Fell,Georgia,serif;color:#8a6040;margin:0}
+.bk .toc{list-style:none;margin:6px 0 0;padding:0}
+.bk .toc button{display:flex;align-items:baseline;gap:6px;width:100%;border:0;background:none;padding:4px 0;cursor:pointer;text-align:left;font:17px/1.2 Fell,Georgia,serif;color:#3a2414}
+.bk .toc .tn{width:38px;flex:none;font-style:italic;color:#8a5a2b}
+.bk .toc .td{flex:0 1 auto;min-width:0}.bk .toc .td small{display:block;font:italic 13px Fell,Georgia,serif;color:#8a6a4a}
+.bk .toc .tdots{flex:1;border-bottom:2px dotted rgba(120,72,28,.45);transform:translateY(-5px);min-width:12px}
+.bk .toc .tp{flex:none;font-style:italic;color:#8a5a2b}
+.bk .toc .here .td{color:#7a1e12}
+.bk .center{text-align:center}
+.bk .disc{font:italic 13px/1.4 Fell,Georgia,serif;color:#8a6a4a;text-align:center;margin-top:20px}
+@media(prefers-reduced-motion:reduce){.bk *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+
+/* testo appoggiato sugli sfondi movimentati: alone del colore della pagina, così resta leggibile su foto, aurora e disegni */
+html.bgfx .esp-onbg{text-shadow:0 0 2px var(--bg),0 0 2px var(--bg),0 0 4px var(--bg),0 0 8px var(--bg),0 0 14px var(--bg),0 0 22px var(--bg)}
+html.bgfx .esp-onbg:is(.mute,.small,small,.podhint,.credit,.ro),html.bgfx :is(.mute,.small,small) .esp-onbg{color:var(--ink)}
+html.bgfx main .empty{background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:16px;padding:16px 18px}
+
+/* ——— animazioni degli sfondi delle sezioni ——— */
+#espbg .par{position:absolute;inset:0 0 -14vh 0}
+@supports (animation-timeline: scroll()){html.bg-foto #espbg .par,html.bg-disegno #espbg .par{animation:espPar linear both;animation-timeline:scroll(root)}}
+@keyframes espPar{to{transform:translateY(-14vh)}}
+/* foto: lento zoom cinematografico */
+html.bg-foto #espbg .s{animation:espKB 38s ease-in-out infinite alternate}
+@keyframes espKB{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.13) translate(-2.2%,-1.6%)}}
+/* disegno: nuvole che passano e stormi di uccelli */
+#espbg .fx{position:absolute;inset:0;overflow:hidden;display:none}
+html.bg-disegno #espbg .fx,html.bg-aurora #espbg .fx{display:block}
+#espbg .clouds,#espbg .birds,#espbg .shoot{display:none}
+html.bg-disegno #espbg .clouds,html.bg-disegno #espbg .birds{display:block}
+#espbg .clouds i{position:absolute;left:0;animation:espCloud linear infinite;will-change:transform}
+#espbg .clouds svg{display:block;width:100%;fill:light-dark(rgba(255,255,255,.85),rgba(200,220,235,.14))}
+@keyframes espCloud{from{transform:translateX(-300px)}to{transform:translateX(calc(100vw + 40px))}}
+#espbg .birds i{position:absolute;top:var(--y);left:0;display:flex;gap:6px;flex-wrap:wrap;width:90px;animation:espBirds 26s linear infinite;will-change:transform,opacity}
+#espbg .birds svg{width:20px;fill:none;stroke:light-dark(rgba(40,55,65,.55),rgba(220,230,240,.45));stroke-width:2.2;stroke-linecap:round;animation:espFlap .5s ease-in-out infinite alternate}
+#espbg .birds svg:nth-child(2){margin-top:8px;animation-delay:-.2s}#espbg .birds svg:nth-child(3){margin-left:12px;animation-delay:-.35s}#espbg .birds svg:nth-child(4){margin-top:-4px;animation-delay:-.1s}
+@keyframes espBirds{0%{transform:translate(-120px,0);opacity:0}4%{opacity:1}45%{opacity:1;transform:translate(calc(100vw + 20px),-60px)}46%,100%{opacity:0;transform:translate(calc(100vw + 20px),-60px)}}
+@keyframes espFlap{from{transform:scaleY(1)}to{transform:scaleY(.45)}}
+/* aurora: stelle cadenti, solo col cielo scuro */
+html.bg-aurora #espbg .shoot{display:block}
+#espbg .shoot i{position:absolute;top:6%;left:25%;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);transform:rotate(18deg);opacity:0;animation:espShoot 13s ease-in infinite;will-change:transform,opacity}
+@keyframes espShoot{0%{opacity:0;transform:rotate(18deg) translateX(0)}1%{opacity:1}6%{opacity:0;transform:rotate(18deg) translateX(260px)}100%{opacity:0;transform:rotate(18deg) translateX(260px)}}
+/* diario: il disegno nel margine si traccia da solo */
+#espdoodle{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--ink:light-dark(#2a4f86,#8fb2e6)}
+#espdoodle .rb{position:absolute;top:0;bottom:0;width:10px;left:3px;background:light-dark(rgba(42,79,134,.42),rgba(143,178,230,.32));-webkit-mask:var(--rm) 0 0/10px 104px repeat-y;mask:var(--rm) 0 0/10px 104px repeat-y}
+#espdoodle .rb.r{left:auto;right:3px;-webkit-mask-position:0 52px;mask-position:0 52px}
+#espdoodle b{position:absolute;display:block;width:clamp(140px,34vw,210px);opacity:.62}
+#espdoodle .s1{top:calc(env(safe-area-inset-top) + 18vh);left:max(-38px,calc(50% - 320px - 240px))}
+#espdoodle .s2{top:44vh;right:max(-38px,calc(50% - 320px - 240px))}
+#espdoodle .s3{top:66vh;left:max(-30px,calc(50% - 320px - 225px));opacity:.5}
+#espdoodle .s4{top:calc(env(safe-area-inset-top) + 12vh);right:max(-30px,calc(50% - 320px - 225px));opacity:.5}
+#espdoodle svg{display:block;width:100%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#espdoodle .s1 svg{transform:rotate(-6deg)}#espdoodle .s2 svg{transform:rotate(5deg)}#espdoodle .s3 svg{transform:rotate(3deg)}#espdoodle .s4 svg{transform:rotate(-4deg)}
+#espdoodle .new path{stroke-dasharray:1;stroke-dashoffset:1;animation:espDraw 2.4s ease-out forwards}
+#espdoodle .new path:nth-child(3n+2){animation-delay:.35s}#espdoodle .new path:nth-child(3n){animation-delay:.7s}
+@media(min-width:1000px){#espdoodle b{opacity:.7}#espdoodle .rb{width:16px;left:max(3px,calc(50% - 320px - 60px));-webkit-mask-size:16px 166px;mask-size:16px 166px}#espdoodle .rb.r{right:max(3px,calc(50% - 320px - 60px));-webkit-mask-position:0 83px;mask-position:0 83px}}
+/* sul diario le schede sono un po' trasparenti, come carta sottile: gli schizzi sotto si intravedono */
+html.bg-diario main :is(.card,.board,.box,.day,.kpis div,.transfer,.news li,.gcard,.postcard,.wish,.meteo,.misc,.road,.priv,.passport,.nudge){background-color:color-mix(in srgb,var(--card) 80%,transparent)}
+html.esp-book #espdoodle{display:none}
+html.bg-diario .hero{background:transparent;color:var(--ink)}html.bg-diario .hero p{color:var(--mute)}html.bg-diario .hero .hi{color:var(--or2)}
+@keyframes espDraw{to{stroke-dashoffset:0}}
+/* ——— il tavolo del libro prende vita ——— */
+.bk .bk-desk .dk-ship,.bk .bk-desk .dk-boat{transform-origin:50% 85%;animation:espRock 6.5s ease-in-out infinite alternate}
+@keyframes espRock{from{transform:rotate(-2.6deg) translateY(1px)}to{transform:rotate(2.6deg) translateY(-2px)}}
+.bk .bk-desk .dk-compass{transform-origin:50% 50%;animation:espNeedle 9s ease-in-out infinite}
+@keyframes espNeedle{0%,100%{transform:rotate(0)}20%{transform:rotate(7deg)}45%{transform:rotate(-4deg)}70%{transform:rotate(3deg)}}
+.bk .bk-desk .dk-quill{transform-origin:30% 95%;animation:espSway 7s ease-in-out infinite alternate}
+@keyframes espSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+.bk .bk-desk .dk-stars{animation:espTw 3.4s ease-in-out infinite alternate;will-change:opacity}
+@keyframes espTw{from{opacity:.35}to{opacity:1}}
+.bk .bk-desk .dk-whale,.bk .bk-desk .dk-volcano,.bk .bk-desk .dk-lighthouse{transform-origin:50% 60%;animation:espBob2 8s ease-in-out infinite alternate}
+@keyframes espBob2{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@keyframes espMarch{to{stroke-dashoffset:-22}}
+@keyframes espMoth{0%{transform:rotate(0);opacity:0}6%{opacity:1}40%{transform:rotate(900deg);opacity:1}46%,100%{transform:rotate(1000deg);opacity:0}}
+.bk .bk-desk .dk-ship,.bk .bk-desk .dk-boat,.bk .bk-desk .dk-compass,.bk .bk-desk .dk-quill,.bk .bk-desk .dk-whale,.bk .bk-desk .dk-volcano,.bk .bk-desk .dk-lighthouse{will-change:transform}
+.bk.moving .bk-desk .dk,.bk.moving .bk-desk .smk,.bk.moving .bk-desk .mothw,.bk.moving .bk-desk .moths,.bk.moving .bk-desk .route,.bk.turning .bk-desk .route{animation-play-state:paused}
+/* polvere d'oro all'apertura */
+.bk .bk-dust{position:absolute;inset:0;pointer-events:none;z-index:3}
+.bk .bk-dust i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff0c4;box-shadow:0 0 8px 3px rgba(255,200,110,.75);opacity:0;animation:espDust 2.2s cubic-bezier(.15,.7,.3,1) both;will-change:transform,opacity}
+@keyframes espDust{0%{opacity:0;transform:translate(0,0) scale(var(--s))}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(calc(var(--s) * .4))}}
+@media(prefers-reduced-motion:reduce){html #espbg .s,#espbg .fx,#espdoodle path,.bk .bk-desk .dk,.bk .bk-desk .smk,.bk .bk-desk .mothw,.bk .bk-desk .route{animation:none!important}#espbg .fx,.bk .bk-desk .mothw,.bk .bk-desk .smk{display:none}#espdoodle path{stroke-dashoffset:0}#espdoodle .new path{animation:none;stroke-dashoffset:0}}
+
+
+/* Safari (iPhone): i fogli sotto la copertina chiusa non si disegnano, così inclinando il libro non traspaiono;
+   e tutto ciò che sta dentro una pagina rispetta il lato nascosto del foglio (niente sfarfallii né pagine che si vedono in trasparenza) */
+.bk.closed:not(.moving) .bk-sheet{visibility:hidden}
+.bk .bk-face>.fx,.bk .bk-face::after{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bk.open .bk-cover .shine,.bk.moving .bk-cover .shine,.bk.grab .bk-cover .shine{animation:none;opacity:0}
+.bk .maphint{display:none;text-align:center;margin:0 0 6px;font:italic 14px Fell,Georgia,serif;color:#8a5a2b}
+@media(max-width:899px){.bk .maphint{display:block}}
+
+/* libro chiuso girato: di ogni lato si disegna solo quello che si vede (Safari altrimenti lo mostra in trasparenza) */
+.bk.closed:not(.moving) .bk-cover .cf.back{visibility:hidden}
+.bk.closed.showback .bk-cover .cf.front{visibility:hidden}
+.bk.closed:not(.showback) .bk-back .bd{visibility:hidden}
+.bk .bk-back .bd{position:absolute;inset:0;transform:scaleX(-1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.bk .bk-back .fr{position:absolute;inset:22px;border-radius:4px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.32),inset 0 0 0 3px rgba(255,255,255,.07),inset 0 0 0 10px transparent,inset 0 0 0 11px rgba(0,0,0,.22),inset 0 0 0 12px rgba(255,255,255,.05)}
+.bk .bk-back .bks{display:block;width:min(62%,300px,calc(var(--ch) * .46));filter:drop-shadow(0 1px 0 rgba(255,255,255,.14)) drop-shadow(0 -1px 1px rgba(0,0,0,.55))}
+.bk .bk-back .bdt{width:min(60%,260px)}
+.bk .bk-back .bdt svg{display:block;width:100%;height:auto}
+
+/* mentre una pagina gira, le decorazioni si fermano un istante: tutta la potenza va al foglio */
+.bk.turning .bk-desk .flame,.bk.turning .bk-desk .glow,.bk.turning .bk-runes .rn,.bk.turning .bk-light .lt,.bk.turning .bk-light b{animation-play-state:paused}
+
+/* con il libro aperto l'app sotto è nascosta: le sue animazioni si fermano (altrimenti il telefono continua a disegnarle) */
+html.esp-book main *,html.esp-book header *,html.esp-book nav.tabs *{animation-play-state:paused!important}
+
+/* fumo e falena: livelli a sé sopra il disegno della candela */
+.bk .bk-desk .dkw .smk,.bk .bk-desk .dkw .mothw{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.bk .bk-desk .dkw .smk{fill:none;stroke:rgba(235,225,210,.5);stroke-width:2;stroke-linecap:round;opacity:0;animation:espSmoke 6s ease-out infinite;will-change:transform,opacity}
+.bk .bk-desk .dkw .smk.s1{animation-delay:-2s}.bk .bk-desk .dkw .smk.s2{animation-delay:-4s}
+@keyframes espSmoke{0%{opacity:0;transform:translateY(6px) scaleX(.6)}25%{opacity:.55}100%{opacity:0;transform:translateY(-26px) scaleX(1.5)}}
+.bk .bk-desk .dkw .mothw{animation:espMoth 22s linear infinite;will-change:transform,opacity}
+.bk .bk-desk .dkw .moths{width:100%;height:100%;overflow:visible;fill:rgba(225,205,170,.9);animation:espWing .12s ease-in-out infinite alternate;will-change:transform}
+@keyframes espWing{to{transform:scaleY(.4)}}
+.bk.turning .bk-desk .smk,.bk.turning .bk-desk .mothw,.bk.turning .bk-desk .moths{animation-play-state:paused}
