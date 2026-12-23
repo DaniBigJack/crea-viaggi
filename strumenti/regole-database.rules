@@ -1,0 +1,64 @@
+// Regole del database (Firestore). Si incollano nella console Firebase: Firestore Database > Regole > Pubblica.
+// Prova: vedi strumenti/prova-regole.js. Si cambiano qui, si provano, poi si incollano: mai solo nella console.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Daniele è chi ha un documento in "organizzatori" con il proprio codice utente. Si crea solo dalla console.
+    function daniele() {
+      return request.auth != null && exists(/databases/$(database)/documents/organizzatori/$(request.auth.uid));
+    }
+    // La chiave di chi ha creato il viaggio non sta nel database: c'è solo la sua impronta
+    function impronta(chiave) {
+      return hashing.sha256(chiave).toHexString().lower();
+    }
+    function nome(x) {
+      return x is string && x.size() <= 60 && x.matches('^[a-z0-9]+(-[a-z0-9]+)*$');
+    }
+    function tra(x, a, b) {
+      return x is int && x >= a && x <= b;
+    }
+    // 12 mesi da adesso, con un margine per i telefoni con la data un po' sbagliata
+    function scadenza(t) {
+      return t is timestamp && t > request.time + duration.value(360, 'd') && t < request.time + duration.value(370, 'd');
+    }
+    function risposte(r) {
+      return r.keys().hasOnly(['mese', 'giorni', 'budget', 'clima', 'selvaggio', 'fatica'])
+        && tra(r.mese, 1, 12) && tra(r.giorni, 1, 60) && tra(r.budget, 0, 2)
+        && tra(r.clima, 0, 2) && tra(r.selvaggio, 1, 5) && tra(r.fatica, 1, 5);
+    }
+    function viaggio(d) {
+      return d.keys().hasOnly(['dest', 'route', 'start', 'r', 'impronta', 'creato', 'aperto', 'scade'])
+        && nome(d.dest) && nome(d.route)
+        && d.start is string && d.start.matches('^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]$')
+        && d.r is map && risposte(d.r)
+        && d.impronta is string && d.impronta.matches('^[0-9a-f]{64}$')
+        && d.creato == request.time && d.aperto == request.time && scadenza(d.scade);
+    }
+
+    match /viaggi/{id} {
+      // Un viaggio si legge solo sapendo il suo codice. Uno scaduto non si legge più, anche se Google non l'ha ancora tolto
+      allow get: if resource == null || 'cancella' in resource.data || resource.data.scade > request.time || daniele();
+      allow list: if daniele();
+
+      allow create: if id.matches('^[A-Za-z0-9]{22}$') && viaggio(request.resource.data);
+
+      allow update: if !('cancella' in resource.data) && (
+        // Aperto: sposta la scadenza, al massimo una volta al giorno, e non cambia nient'altro
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['aperto', 'scade'])
+          && resource.data.scade > request.time
+          && resource.data.aperto < request.time - duration.value(20, 'h')
+          && request.resource.data.aperto == request.time && scadenza(request.resource.data.scade))
+        // Cancellato da chi l'ha creato: mostra la chiave giusta e svuota tutto il resto
+        || (request.resource.data.keys().hasOnly(['impronta', 'cancella', 'scade'])
+          && request.resource.data.impronta == resource.data.impronta
+          && request.resource.data.cancella is string && request.resource.data.cancella.size() == 22
+          && impronta(request.resource.data.cancella) == resource.data.impronta
+          && request.resource.data.scade == request.time));
+
+      // Prima si svuota con la chiave (sopra), poi si toglie
+      allow delete: if 'cancella' in resource.data || daniele();
+    }
+    // Tutto il resto è chiuso
+  }
+}

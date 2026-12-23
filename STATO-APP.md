@@ -10,7 +10,7 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 1 | Catalogue format and validator | Online, now format 2 |
 | 2 | Six questions, up to three proposals, no AI | Online |
 | 3, part 1 | A proposal and a date become a complete trip, with a link | Online |
-| 3, part 2 | Database: private links | **Next** |
+| 3, part 2 | Database: private links | **Written and tested, not online.** Branch `claude/project-thread-4xlyg0`. Waits for Daniele's Firebase project |
 | 4 | AI, with cost limits | To do. Scope in the brief (Daniele has it, not in the repository) |
 | 5 | Privacy page and final security check | To do |
 
@@ -18,31 +18,48 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 
 Static site, no framework. `build.ps1` only writes the generated files.
 
-- `loader.js`: theme, then what the address asks for. Nothing = questions; `?v=<id>` = a created trip; `?t=albania-sud` = the example.
+- `loader.js`: theme, then what the address asks for. Nothing = questions; `?v=<code>` = a created trip; `?t=albania-sud` = the example; `?daniele` = Daniele's page.
 - `abbina.js`: from six answers to proposals. Calculations only. Reads only `catalogo/sommario.json`, so the app opens fast with any number of destinations.
 - `crea.js`: questions, proposals, preview, "Quando parti?", "I tuoi viaggi".
-- `viaggi.js`: the trip's address (`destination.route.date.answers`), the list on this phone, the offline copy.
+- `database.js`: created trips in Firestore, through its web service (no library). `config.js`: which Firebase project (public values).
+- `viaggi.js`: the old address (`destination.route.date.answers`), the list on this phone, the offline copy.
+- `daniele.js`: the created trips, for Daniele only, after Google sign-in. The only page that loads the Firebase library (`vendor/firebase-*`).
 - `componi.js`: builds the whole trip from the catalogue, on the phone, without AI. Only that destination is read.
 - `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book.
 - `pwa.js`, `strumenti/sw-modello.js`: install, offline, updates. Cache names start with `creaviaggi-`, because another app on the same site deletes those that start with `viaggi-`.
 
-## Next: phase 3, part 2
+## Phase 3, part 2: how the database works
 
-- A private link for each trip that cannot be guessed. Today's links hold only route, date and answers. **Links already sent must keep working.**
-- The creator can delete the trip for everyone. Automatic deletion after 12 months without being opened.
-- Daniele can see the created trips, and the app says so **before** creation: "Daniele può vedere i viaggi creati qui, per migliorarli e aiutarti. Non servono dati personali."
-- No account, name, email or phone number.
-- A new Firebase project, separate from the one of the other app, created by Daniele with their own Google account. First explain costs and steps, then wait for their ok.
-- Database rules are tested: nobody can list trips, read one without its link, or delete another person's.
+- A trip is one document, `viaggi/<code>`: destination, route, date, six answers, created, last opened, expiry, and the hash of the creator's key. Nothing about the person. Days and texts still come from the catalogue.
+- The code is 22 random characters and is the link: `?v=<code>`. The creator also has `?v=<code>#creatore=<key>`: only the key can delete the trip for everyone. The key stays on their phone, the database has only its hash. If it is lost, Daniele can delete the trip from `?daniele`.
+- Deleting: the trip is emptied with the key, then removed. Other phones drop their copy the next time they open it online.
+- Opening moves the expiry to 12 months later, at most once a day. After it the rules refuse to read the trip; Google removes it (TTL policy on `scade`).
+- A trip already opened on a phone opens without the database. Only a clear "document not found" deletes the copy, never an error.
+- **Old links** (with dots) never touch the database. They keep working, cannot be deleted for everyone, and Daniele does not see them. New trips no longer use them.
+- Daniele is whoever has a document in `organizzatori` named with their user code. It is created by hand in the console; no name or email is in the code.
+- Rules: `strumenti/regole-database.rules`. Change them there, test, then paste them in the console. Tests, from `strumenti` (needs Java 21): `npx firebase-tools@15 emulators:exec --only firestore --project demo-crea "node prova-regole.js"`. Version 16 needs Java 25.
+
+Decided with Daniele (December 2026): pay-as-you-go plan, a few cents a month at most, because automatic deletion needs it. Firestore has no spending cap: a budget alert only sends an email.
+
+### Missing before it goes online
+
+1. Daniele creates the Firebase project: Blaze plan, Firestore Standard in `europe-west8` in production mode, Google sign-in, `danibigjack.github.io` among the authorised domains, a web app.
+2. Their ok to put the `firebaseConfig` values in `config.js`, which is public. **Now they are empty, so nothing can be created: do not merge into `main` like this.**
+3. They paste the rules in the console, and add the TTL policy: collection group `viaggi`, field `scade`.
+4. They open `?daniele`, sign in, and create the document in `organizzatori` with the code shown there.
+5. Limit the web key to the site address and to the Firebase services.
+6. Try everything once on the real database: only the emulator has been used so far.
 
 ## Not tested
 
 - A real iPhone (Safari), and the interactive map there.
+- The real Firestore and the real Google sign-in window: tried only on the emulator.
 
 ## Known points
 
 - The app already shows `tip`, `guide`, `pickup` and `entry`, but no real entry has them yet: look at the first ones. `tested` on a route is not shown.
-- For phase 5: fonts come from Google and the map from OpenFreeMap. Both must be on the privacy page.
+- For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page.
+- For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 
 ## Requests to the other chat
 

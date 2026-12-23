@@ -607,6 +607,19 @@ function party(icon, title, sub) {
 const listaTodo = (id, L) => { const s = ls(id) || {}; return `<ul class="todo">${L.map(([k, a, b]) => `<li class="${s[k] ? 'done' : ''}"><input type="checkbox" data-lista="${id}" data-k="${esc(k)}" id="${id}-${esc(k)}" ${s[k] ? 'checked' : ''}><label for="${id}-${esc(k)}"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ''}</label></li>`).join('')}</ul>`; };
 const telHref = n => 'tel:' + String(n).replace(/[^\d+]/g, '');
 const ambHTML = () => { const a = T.ambasciata; return a ? `<div class="box" style="margin-top:10px"><b>${esc(a.n)}</b><p class="small" style="margin:4px 0 8px">${esc(a.ind)}</p><a class="btn sec" href="${telHref(a.tel)}">${esc(a.tel)}</a></div>` : ''; };
+// Il link del viaggio: chi lo riceve lo apre. Chi l'ha creato ne ha un secondo, solo suo, per cancellarlo per tutti
+const segreto = () => T.creato && Database.eCodice(T.id), chiave = () => segreto() && Viaggi.mio(T.id)?.k;
+function linkHTML() {
+  const via = '<button class="btn sec" type="button" data-act="togli">Togli da questo telefono</button>';
+  if (!segreto()) return `<p class="small mute">Il link del viaggio contiene solo il percorso, la data e le tue sei risposte. Chi lo riceve può aprire il viaggio.</p>${via}`;
+  return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso, la data e le sei risposte, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p>${chiave()
+    ? `<div class="box creatore"><b>Hai creato tu questo viaggio</b><p class="small">Puoi cancellarlo per tutti, da questo telefono o con il tuo link personale. Salva il link in un posto sicuro e non mandarlo agli altri.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn sec" type="button" data-act="cancella">Cancella per tutti</button></div></div>` : ''}${via}`;
+}
+const manda = (url, detto) => {
+  if (navigator.share) navigator.share({ title: T.titolo, url }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast(detto), () => prompt('Il link', url));
+  else prompt('Il link', url);
+};
 function renderInfo() {
   const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '';
   let h = `<h2>Prima di partire</h2>${listaTodo('todo', T.todo)}`;
@@ -621,7 +634,7 @@ function renderInfo() {
   h += `<h2>Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
   h += installHTML();
   h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi e timbri restano solo su questo telefono. Non servono nome, email o numero.</p>`;
-  if (T.creato) h += `<p class="small mute">Il link del viaggio contiene solo il percorso, la data e le tue sei risposte. Chi lo riceve può aprire il viaggio.</p><button class="btn sec" type="button" data-act="togli">Togli da questo telefono</button>`;
+  if (T.creato) h += linkHTML();
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   el.innerHTML = h;
   const nok = $('#nok'), eur = $('#eur');
@@ -705,14 +718,15 @@ document.addEventListener('click', async e => {
     case 'mapmode': ls('mapmode', mapLive() ? 'svg' : 'live'); if (!mapLive() && gm) { gm.remove(); gm = null; gmState = 'idle'; gmBaseMk = []; } if (mapLive()) gmState = 'idle'; renderMap(); break;
     case 'story': storyPlace(a.dataset.k); break;
     case 'ics': calendarExport(); break;
-    case 'condividi': {
-      const url = new URL('?v=' + T.id, location.href).href;
-      if (navigator.share) navigator.share({ title: T.titolo, url }).catch(() => {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Link copiato: incollalo in un messaggio'), () => prompt('Il link del viaggio', url));
-      else prompt('Il link del viaggio', url);
-      break;
+    case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio'); break;
+    case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te'); break;
+    case 'cancella': {
+      if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto. Non si può tornare indietro.', 'Cancella per tutti')) break;
+      a.disabled = true;
+      try { await Database.cancella(T.id, chiave()); } catch (e) { console.error(e); a.disabled = false; toast('Non riesco a cancellarlo: controlla la connessione e riprova'); break; }
+      await Viaggi.dimentica(T.id); location.href = './'; break;
     }
-    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi e spunte su questo telefono. Con il link si può riaprire.', 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
+    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi e spunte su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
     case 'sos': sosSheet(); break;
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } break;
   }

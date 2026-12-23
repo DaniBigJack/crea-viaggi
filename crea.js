@@ -1,7 +1,7 @@
 // Le sei domande e le proposte. La pagina segue l'indirizzo: #1…#6 le domande, #proposte, #viaggio-<id>.
 // Così il tasto indietro funziona da solo. Le risposte restano su questo telefono.
 (function () {
-const A = window.Abbina, C = window.Componi, V = window.Viaggi, box = document.getElementById('crea'), K = 'crea-viaggi:risposte';
+const A = window.Abbina, C = window.Componi, V = window.Viaggi, B = window.Database, box = document.getElementById('crea'), K = 'crea-viaggi:risposte';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const maiu = s => s[0].toUpperCase() + s.slice(1);
 const euro = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €';
@@ -41,7 +41,7 @@ function mostra(html) {
 }
 
 // I viaggi già creati o aperti su questo telefono
-const miei = () => { const L = V.miei(); return L.length ? `<h2 class="vicini">I tuoi viaggi</h2><ul class="miei">${L.map(x => `<li><a href="?v=${esc(x.id)}"><b>${esc(x.nome)}</b><small>${esc(con('dal', V.leggi(x.id).start))}</small></a></li>`).join('')}</ul>` : ''; };
+const miei = () => { const L = V.miei(); return L.length ? `<h2 class="vicini">I tuoi viaggi</h2><ul class="miei">${L.map(x => `<li><a href="?v=${esc(x.id)}"><b>${esc(x.nome)}</b><small>${esc(con('dal', V.dati(x).start))}</small></a></li>`).join('')}</ul>` : ''; };
 
 // ——— domande ———
 function domanda(i) {
@@ -162,14 +162,15 @@ async function viaggio(id) {
       <p class="small mute">Per questo viaggio si può partire ${esc(con('dal', date[0]))} ${esc(con('al', date.at(-1)))}.</p>
       <label for="parti">Giorno di partenza</label><input id="parti" type="date" required value="${sabato(date)}" min="${date[0]}" max="${date.at(-1)}">
       <p class="small avv" role="alert" id="partino"></p>
+      <p class="small">Daniele può vedere i viaggi creati qui, per migliorarli e aiutarti. Non servono dati personali.</p>
       <button class="btn wide" type="submit">Crea il mio viaggio</button>
       <p class="small mute">Si apre come un'app, con mappa, foto, storie e giochi. Non servono nome, email o numero.</p></form>`
     : `<div class="nota">Con queste risposte non c'è un giorno di partenza adatto a ${esc(A.MESI[r.mese - 1])}: il viaggio finirebbe in un mese in cui non si può fare.</div>`}`);
 }
 
-let prova;   // il viaggio aperto in questo momento
+let prova, nuovo;   // il viaggio aperto in questo momento, e il codice di quello che si sta creando
 const sabato = date => date.find(g => new Date(g + 'T00:00Z').getUTCDay() === 6) || date[0];
-box.addEventListener('submit', e => {
+box.addEventListener('submit', async e => {
   if (!e.target.matches('[data-parti]')) return;
   e.preventDefault();
   const g = box.querySelector('#parti').value, { route, D, date } = prova;
@@ -178,8 +179,18 @@ box.addEventListener('submit', e => {
     box.querySelector('#partino').textContent = !g ? 'Scegli un giorno.' : g <= oggi() ? 'Scegli un giorno futuro.' : m !== r.mese ? `Hai chiesto ${A.MESI[r.mese - 1]}: per un altro mese cambia la prima risposta.` : C.problema(route, D, r, g, R()) || `Scegli un giorno tra ${con('il', date[0])} e ${con('il', date.at(-1))}.`;
     return;
   }
-  const id = V.scrivi({ dest: D.id, route: route.id, start: g, r });
-  V.ricorda(id, route.name);
+  // Il codice resta lo stesso se si riprova: così una risposta persa per strada non crea due viaggi
+  const v = { dest: D.id, route: route.id, start: g, r: V.leggi(V.scrivi({ dest: D.id, route: route.id, start: g, r })).r }, che = JSON.stringify(v);
+  if (nuovo?.che !== che) nuovo = { che, id: B.codice(), k: B.codice() };
+  const btn = e.target.querySelector('[type=submit]'), testo = btn.textContent, { id, k } = nuovo;
+  btn.disabled = true; btn.textContent = 'Creo il viaggio…'; box.querySelector('#partino').textContent = '';
+  try { await B.crea(id, k, v); } catch (err) {
+    console.error(err);
+    btn.disabled = false; btn.textContent = testo;
+    box.querySelector('#partino').textContent = 'Non riesco a creare il viaggio. Controlla la connessione e riprova.';
+    return;
+  }
+  V.ricorda(id, route.name, { v, k });
   location.href = '?v=' + id;
 });
 

@@ -1,5 +1,6 @@
 // I viaggi creati da chi usa l'app. Un viaggio è solo: destinazione, percorso, data di partenza e le sei risposte.
-// Tutto questo sta nel suo indirizzo (?v=…): il link si apre su ogni telefono, senza database e senza dati personali.
+// Sta nel database (database.js) sotto un codice segreto, che è il suo link: ?v=<codice>.
+// I primi viaggi non erano nel database: hanno tutto scritto nel link (croazia.hr-laghi-canyon.2027-06-12.6-8-1-2-3-3) e devono continuare ad aprirsi.
 // Giorni, testi e foto si rimettono insieme dal catalogo (componi.js). Qui si tiene l'elenco dei viaggi aperti su questo telefono.
 (function (root) {
   const K = 'crea-viaggi:viaggi', CHIAVI = ['mese', 'giorni', 'budget', 'clima', 'selvaggio', 'fatica'];
@@ -16,9 +17,15 @@
     return CHIAVI.every(k => r[k] >= LIMITI[k][0] && r[k] <= LIMITI[k][1]) && r.mese === Number(start.slice(5, 7)) ? { dest, route, start, r } : null;
   }
 
-  const miei = () => { try { const L = JSON.parse(localStorage.getItem(K)); return Array.isArray(L) ? L.filter(x => x && leggi(x.id)) : []; } catch (e) { return []; } };
+  // Quello che arriva dal database lo può aver scritto chiunque: passa dallo stesso controllo
+  const pulito = d => { try { return leggi(scrivi(d)); } catch (e) { return null; } };
+  // Un viaggio dell'elenco: { id, nome } e, se è nel database, v (percorso, data, risposte) e k, la chiave di chi l'ha creato
+  const dati = x => x.v ? pulito(x.v) : leggi(x.id);
+
+  const miei = () => { try { const L = JSON.parse(localStorage.getItem(K)); return Array.isArray(L) ? L.filter(x => x && dati(x)) : []; } catch (e) { return []; } };
+  const mio = id => miei().find(x => x.id === id);
   const tieni = L => { try { localStorage.setItem(K, JSON.stringify(L)); } catch (e) {} };
-  const ricorda = (id, nome) => tieni([{ id, nome }, ...miei().filter(x => x.id !== id)]);
+  const ricorda = (id, nome, altro) => tieni([{ ...mio(id), id, nome, ...altro }, ...miei().filter(x => x.id !== id)]);
 
   // Copia dell'ultimo viaggio composto bene: si usa senza rete, o se nel catalogo qualcosa è cambiato a metà
   const DATI = 'creaviaggi-dati', copia = id => new URL('catalogo/copia/' + id, location.href).href;
@@ -31,6 +38,6 @@
     try { await (await caches.open(DATI)).delete(copia(id)); } catch (e) {}
   }
 
-  const api = { scrivi, leggi, miei, ricorda, dimentica, salvaCopia, leggiCopia };
+  const api = { scrivi, leggi, pulito, dati, miei, mio, ricorda, dimentica, salvaCopia, leggiCopia };
   if (typeof module === 'object') module.exports = api; else root.Viaggi = api;
 })(this);

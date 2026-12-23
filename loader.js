@@ -17,7 +17,7 @@
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', temaIcon); } catch (e) {}
 })();
 
-// Senza indirizzo si aprono le sei domande (crea.js). Con ?v=<viaggio> si apre un viaggio creato (viaggi.js), con ?t=<id> un viaggio finito d'esempio.
+// Senza indirizzo si aprono le sei domande (crea.js). Con ?v=<viaggio> si apre un viaggio creato (viaggi.js), con ?t=<id> un viaggio finito d'esempio, con ?daniele la pagina di Daniele (daniele.js).
 (function () {
   const ESEMPI = { 'albania-sud': 'catalogo/albania-sud' };
   const avviso = (t, p) => { document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
@@ -25,6 +25,7 @@
   const inFila = async L => { for (const f of L) await carica(f); };   // l'ordine conta
   const json = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
   const q = new URLSearchParams(location.search), t = q.get('t'), v = q.get('v');
+  const cancellato = () => avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Se hai appena ricevuto il link, controlla che sia intero.');
   const nonTrovato = () => avviso('Viaggio non trovato', 'Il link è incompleto o sbagliato.');
   const errore = e => { console.error(e); avviso('Non riesco ad aprire il viaggio', 'Controlla la connessione e riprova.'); };
   // Alla prima visita il service worker non c'è ancora: questi file si salvano da qui, così il viaggio si riapre senza rete
@@ -38,15 +39,31 @@
     const file = [dir + '/disegni.js', dir + '/viaggio.js', dir + '/mappa.js'];
     return inFila([...file, ...SCHERMATE]).then(() => tieni(file)).catch(errore);
   }
+  if (q.has('daniele')) {
+    document.body.classList.add('home');
+    const F = 'vendor/firebase-13.5.1/firebase-';
+    return inFila(['config.js', 'database.js', 'abbina.js', 'viaggi.js', F + 'app-compat.js', F + 'auth-compat.js', 'daniele.js']).catch(errore);
+  }
   if (!v) {
     document.body.classList.add('home');
-    return inFila(['abbina.js', 'componi.js', 'viaggi.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
+    return inFila(['config.js', 'database.js', 'abbina.js', 'componi.js', 'viaggi.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
   (async () => {
-    await inFila(['abbina.js', 'componi.js', 'viaggi.js']);
-    const rec = Viaggi.leggi(v);
+    await inFila(['config.js', 'database.js', 'abbina.js', 'componi.js', 'viaggi.js']);
+    const segreto = Database.eCodice(v), noto = segreto && Viaggi.mio(v);
+    // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cancellarlo
+    const k = segreto && (location.hash.match(/^#creatore=(\w{22})$/) || [])[1];
+    let rec = segreto ? noto && Viaggi.dati(noto) : Viaggi.leggi(v), db = null;
+    if (segreto) {
+      const chiesto = Database.prendi(v), via = async () => { await Viaggi.dimentica(v); cancellato(); };
+      // Un viaggio già aperto qui non cambia più: se la rete è lenta o manca non si aspetta. Si guarda solo se è stato cancellato
+      const x = await (rec ? Promise.race([chiesto.catch(() => 'aspetta'), new Promise(ok => setTimeout(ok, k ? 12000 : 2500, 'aspetta'))]) : chiesto.catch(e => { if (e.stato === 'PERMISSION_DENIED') return null; throw e; }));
+      if (x === null) return via();
+      if (x === 'aspetta') chiesto.then(async d => { if (d === null) { await Viaggi.dimentica(v); location.reload(); } else await Database.segna(d); }).catch(() => {});
+      else { db = x; rec = Viaggi.pulito(x); Database.segna(x).catch(e => console.warn(e)); }
+    }
     if (!rec) return nonTrovato();
     // Si legge solo la destinazione di questo viaggio. Se manca qualcosa si usa l'ultima copia buona
     let dati;
@@ -64,9 +81,12 @@
     }
     const dir = 'catalogo/' + rec.dest;
     window.VIAGGIO = { id: v, dir }; window.TRIP = dati.trip;
+    // La chiave si tiene su questo telefono e si toglie dall'indirizzo, così non la si manda in giro per sbaglio
+    const vale = k && db && await Database.impronta(k) === db.impronta;
+    if (vale || (k && noto?.k)) history.replaceState(null, '', location.pathname + location.search);
     if (dati.disegni) { await carica(dir + '/disegni.js'); TRIP.disegni = window.DISEGNI; }
+    Viaggi.ricorda(v, TRIP.titolo, segreto ? { v: { dest: rec.dest, route: rec.route, start: rec.start, r: rec.r }, ...(vale ? { k } : {}) } : {});
     await inFila([dir + '/mappa.js', ...SCHERMATE]);
-    Viaggi.ricorda(v, TRIP.titolo);
     tieni([dir + '/mappa.js', ...(dati.disegni ? [dir + '/disegni.js'] : [])]);
   })().catch(errore);
 })();

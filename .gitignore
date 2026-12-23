@@ -5,3 +5,4 @@ CLAUDE.md
 .env
 *.key
 node_modules/
+firestore-debug.log
