@@ -1,0 +1,241 @@
+{
+  "note": "Temporary list: chosen photos still to download. Delete it when foto.json is complete.",
+  "missing": [],
+  "photos": {
+    "abel-tasman": {
+      "author": "Pseudopanax at English Wikipedia",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Beach_at_Anapai_Bay.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:View_from_Abel_Tasman_Coastal_Track_down_rocky_coast_near_Ratakura_Point.jpg"
+      ]
+    },
+    "akaroa": {
+      "author": "Hagai Agmon-Snir",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:AkaroaDec032024_01.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Akaroa,_Banks_Peninsula,_Canterbury,_New_Zealand_05.jpg"
+      ]
+    },
+    "albatros": {
+      "author": "Aaron Heimann",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Northern_royal_albatross_chick_at_Taiaroa_Head,_Aaron_Heimann.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Royal_Albatross-Nueva_Zelanda05.jpg"
+      ]
+    },
+    "arrowtown": {
+      "author": "Sgroey",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Buckingham_Street_Historic_Area.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Autumn_on_the_Arrow_River_NZ_(12202357824).jpg"
+      ]
+    },
+    "balene": {
+      "author": "Whale Watch Kaikoura / Destination Kaikōura",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Destination_Kaikoura-513966-sperm-whale-diving.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Diving_sperm_whale_near_Kaikoura.jpg"
+      ]
+    },
+    "blue-pools": {
+      "author": "Pseudopanax at English Wikipedia",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Blue_Pools_at_the_confluence_of_Blue_River_and_Makarora_River,_surrounded_by_beech_forest.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Blue_Pools_-_panoramio.jpg"
+      ]
+    },
+    "christchurch": {
+      "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Punting_on_the_Avon._Christchurch_NZ_(52897685952).jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Arts_Centre_in_Christchurch_(4665940387).jpg"
+      ]
+    },
+    "costa-haast": {
+      "author": "Szilas",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:2016-02-01_Knights_Point_06.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:2016-02-01_Knights_Point_10.jpg"
+      ]
+    },
+    "devils-punchbowl": {
+      "author": "Maksym Kozlenko",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:2022-05-30_Devils_Punchbowl_Walking_Track_5.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:2022-05-30_Devils_Punchbowl_Walking_Track_4.jpg",
+        "https://commons.wikimedia.org/wiki/File:2022-05-30_Devils_Punchbowl_Walking_Track_1.jpg"
+      ]
+    },
+    "franz-josef": {
+      "author": "Pedro Szekely from Los Angeles, USA",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Franz_Josef_Glacier_(49538903012).jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Franz_Josef_Glacier_-_K%C4%81_Roimata_o_Hine_Hukatere_-_FranzJosef10002.jpg"
+      ]
+    },
+    "grotte-te-anau": {
+      "author": "Szilas",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Shore_of_the_lake_at_the_Te_Anau_Glowworm_Caves.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Surroundings_of_the_Te_Anau_Glowworm_Caves_01.jpg"
+      ]
+    },
+    "hokitika-gorge": {
+      "author": "Michal Klajban",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Hokitika_Gorge,_West_Coast,_New_Zealand_04.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Swingbridge_over_Hokitika_River_at_Hokitika_Gorge.jpg"
+      ]
+    },
+    "hooker": {
+      "author": "Michal Klajban",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Hooker_Lake,_Aoraki_-_Mount_Cook_National_Park,_New_Zealand.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Hooker_Valley_Track,_Mount_Cook,_New_Zealand.jpg"
+      ]
+    },
+    "kaikoura-penisola": {
+      "author": "Carlos Pacheco from Toronto, Canada",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Seal_at_Kaik%C5%8Dura_Peninsula_coast,_New_Zealand_(52385965270).jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:View_out_towards_Kaikoura_peninsula.jpg"
+      ]
+    },
+    "kura-tawhiti": {
+      "author": "Michal Klajban",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Castle_Hill,_Canterbury,_New_Zealand_03.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Castle_Hill_rock_formations.jpg"
+      ]
+    },
+    "matheson": {
+      "author": "Pseudopanax at English Wikipedia",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Lake_Matheson_reflection_of_Mount_Tasman_and_Aoraki_Mount_Cook.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Morning_mist_over_Lake_Matheson_with_Mount_Tasman_and_Mount_Cook_behind.jpg"
+      ]
+    },
+    "milford-road": {
+      "author": "Robert Linsdell from St. Andrews, Canada",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Mirror_Lake,_Fiordland_3.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:00_1360_New_Zealand_-_Mirror_Lakes.jpg"
+      ]
+    },
+    "milford-sound": {
+      "author": "MurielBendel",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Milford_Sound_Mitre_Peak.JPG",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Mitre_Peak_of_Milford_Sound,_New_Zealand;_February_2015.jpg"
+      ]
+    },
+    "moeraki": {
+      "author": "Pseudopanax at English Wikipedia",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Beach_at_Moeraki_Boulders_on_a_foggy_day.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:00_1669_Moeraki_Boulders_on_Koekohe_Bay_(New_Zealand,_Otago_Region).jpg"
+      ]
+    },
+    "oamaru": {
+      "author": "AnnWoolliams",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_Precinct,_Harbour_Street,_Oamaru.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Oamaru's_Victorian_Precinct._NZ_(52065512108).jpg"
+      ]
+    },
+    "punakaiki": {
+      "author": "Tom Hall (Kiwi Tom on Flickr)",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Pancake_Rocks_at_Punakaiki_in_New_Zealand.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Pancake_Rocks_14.jpg"
+      ]
+    },
+    "queenstown": {
+      "author": "Rod Waddington from Kergunyah, Australia",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:TSS_Earnslaw,_Queenstown_(52302634601).jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:TSS_Earnslaw_(26142774361).jpg"
+      ]
+    },
+    "stelle": {
+      "author": "Paul Stewart",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Milky_Way_over_the_Hooker_valley.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Mount_John_University_Observatory_334.jpg"
+      ]
+    },
+    "tasman": {
+      "author": "Pseudopanax at English Wikipedia",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Icebergs_floating_in_Tasman_Glacier_Lake,_Aoraki_Mount_Cook_in_the_background.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Icebergs_on_Tasman_Glacier_Lake_in_front_of_Aoraki_Mount_Cook.jpg"
+      ]
+    },
+    "tekapo": {
+      "author": "Sky_xe",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_good_Shepherd,_lake_Tekapo,_Church.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Sheperd_-_Tekapo.jpg"
+      ]
+    },
+    "wanaka": {
+      "author": "Kate Branch",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:That_Wanaka_Tree,_New_Zealand.jpg",
+      "spare": [
+        "https://commons.wikimedia.org/wiki/File:Lake_Wanaka_Tree.jpg"
+      ]
+    }
+  }
+}
