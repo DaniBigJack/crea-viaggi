@@ -105,7 +105,19 @@
     ["Hvað kostar þetta?", "Quanto costa?"],
     ["Skál!", "Salute!"]
   ],
-  "entry": null,
+  "entry": {
+    "documents": "Passaporto oppure carta d'identità elettronica (CIE), validi per tutto il soggiorno. Le vecchie carte d'identità di carta non valgono più dal 3 agosto 2026. L'Islanda non è nell'Unione europea, ma è in area Schengen. Per i minori ci sono regole in più: si leggono su viaggiaresicuri.it.",
+    "visa": "Non serve per i turisti italiani.",
+    "health": "Nessuna vaccinazione obbligatoria e strutture sanitarie molto buone. La tessera sanitaria europea copre le cure necessarie, ma non il rimpatrio: la Farnesina raccomanda un'assicurazione con spese mediche e rimpatrio.",
+    "safety": "Criminalità bassa: i rischi veri sono nella natura. Il tempo cambia in fretta e le eruzioni possono chiudere strade e aeroporti: ogni giorno si controllano safetravel.is, vedur.is e umferdin.is. Prudenza su ghiacciai, guadi, geyser e cascate. Nell'interno meglio non andare da soli e lasciare detto a qualcuno il proprio programma. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/ISL",
+      "https://www.viaggiaresicuri.it/approfondimenti-insights/documentidiviaggio",
+      "https://island.is/en/entry-requirements-to-iceland",
+      "https://www.gov.uk/foreign-travel-advice/iceland/health"
+    ],
+    "checked_at": "2026-12-23"
+  },
   "driving": {
     "rules": [
       "Limiti: 50 km/h in paese, 80 sullo sterrato, 90 sull'asfalto.",
