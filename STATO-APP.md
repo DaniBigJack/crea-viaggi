@@ -43,18 +43,17 @@ Decided with Daniele (December 2026): pay-as-you-go plan, a few cents a month at
 
 ### Set up in Firebase
 
-Project `trip-planner-dani`, Blaze plan, on Daniele's Google account, separate from the other app. Firestore Standard in `europe-west8`, rules published, Google sign-in on, `danibigjack.github.io` authorised. Its values are in `config.js`: Daniele agreed to have them in the public repository (23 December 2026). They are public by design; no other key may go there. Creating, opening and deleting, and the refusals, were tried on the real database.
+Project `trip-planner-dani`, Blaze plan, on Daniele's Google account, separate from the other app. Firestore Standard in `europe-west8`, rules published, Google sign-in on, `danibigjack.github.io` authorised. Its values are in `config.js`: Daniele agreed to have them in the public repository (23 December 2026). They are public by design; no other key may go there. Creating, opening and deleting, and the refusals, were tried on the real database. Daniele's document in `organizzatori` exists and `?daniele` works for them on a computer.
 
 Still to do:
 
-1. Daniele opens `?daniele`, signs in, and creates the document in `organizzatori` with the code shown there. Until then the page shows no trips.
-2. TTL policy: collection group `viaggi`, field `scade`, offset 0. Daniele was creating it on 23 December 2026: check that it is active. No trip expires before 12 months.
-3. Limit the web key to the site address (and to the project's `firebaseapp.com` address, which the sign-in window uses).
+1. TTL policy: collection group `viaggi`, field `scade`, offset 0. Daniele was creating it on 23 December 2026: check that it is active. No trip expires before 12 months.
+2. Limit the web key to the site address (and to the project's `firebaseapp.com` address, which the sign-in window uses).
 
 ## Not tested
 
 - A real iPhone (Safari), and the interactive map there.
-- The real Google sign-in window of `?daniele`: tried only on the emulator, because a cloud chat cannot reach it.
+- `?daniele` on a phone: the Google window was tried only on a computer, by Daniele. A cloud chat cannot reach it.
 
 ## Known points
 
