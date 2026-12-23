@@ -57,51 +57,27 @@
   ],
   "labels": [
     [
-      "San José",
-      9.9333,
-      -84.0795,
+      "Liberia",
+      10.635,
+      -85.4377,
       "c"
     ],
     [
-      "La Fortuna",
-      10.4712,
-      -84.6454,
+      "Limón",
+      9.9907,
+      -83.036,
       "c"
     ],
     [
-      "Monteverde",
-      10.3158,
-      -84.8256,
+      "Puntarenas",
+      9.9763,
+      -84.8384,
       "c"
     ],
     [
-      "Quepos",
-      9.4306,
-      -84.1617,
-      "c"
-    ],
-    [
-      "Uvita",
-      9.1631,
-      -83.7377,
-      "c"
-    ],
-    [
-      "Drake",
-      8.6938,
-      -83.664,
-      "c"
-    ],
-    [
-      "Tortuguero",
-      10.5427,
-      -83.5022,
-      "c"
-    ],
-    [
-      "Puerto Viejo",
-      9.6564,
-      -82.7536,
+      "Golfito",
+      8.6391,
+      -83.1669,
       "c"
     ]
   ],
@@ -326,7 +302,7 @@
         11,
         12
       ],
-      "text": "Il sole tramonta verso le 18 tutto l'anno, e il buio arriva in fretta. Si guida solo di giorno: ogni tappa deve finire entro le 17. I tempi delle mappe sono ottimisti, perché ci sono camion, curve e ponti a una corsia."
+      "text": "Il sole tramonta tra le 17:15 e le 18:10, secondo il mese, e il buio arriva in fretta. Si guida solo di giorno: ogni tappa deve finire entro le 17. I tempi delle mappe sono ottimisti, perché ci sono camion, curve e ponti a una corsia."
     },
     {
       "months": [
@@ -442,7 +418,7 @@
     [
       "Mae",
       "Amico, tra ragazzi",
-      "mài"
+      "màe"
     ],
     [
       "¿Está abierto el camino?",
