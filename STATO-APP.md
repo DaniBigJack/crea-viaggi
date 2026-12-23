@@ -74,8 +74,7 @@ Still to do:
 - The app already shows `tip`, `guide`, `pickup` and `entry`, but no real entry has them yet: look at the first ones. `tested` on a route is not shown.
 - For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
-- On the very first visit the page reloads once, when the service worker takes over (`pwa.js`). A tap in that instant is lost. Harmless, but not nice.
-
+- On the very first visit the page reloads once, when the service worker takes over (`pwa.js`). A tap in that instant is lost. Harmless, but not nice. To fix before the test with friends.
 - Only 8% of the possible answers find a trip (`prova-abbina.js` counts them), because there are four routes. With any month allowed it is 24%. In the test many friends will meet "Non abbiamo ancora un viaggio così".
 - In June, with effort 2, Croatia is not proposed: `hr-plitvice` has difficulty 3, is not optional and is on the cover of the route, so the route is refused. With effort 3 it is proposed.
 
