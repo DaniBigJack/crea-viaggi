@@ -5,7 +5,7 @@ const VERSION = '__VERSION__';
 const CACHE = 'creaviaggi-' + VERSION;
 const TIENI = ['creaviaggi-font', 'creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img'];
 const FILES = __FILES__;
-const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js'];
+const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js', './abbina.js', './crea.js'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' = sempre dal server. Si fallisce solo se manca un file indispensabile

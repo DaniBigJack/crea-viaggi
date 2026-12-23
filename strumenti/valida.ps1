@@ -173,7 +173,7 @@ function Test-Destination($did) {
   $ex = Read-Json "$dir/extra.json" "$did/extra.json"
   $bk = Read-Json "$dir/libro.json" "$did/libro.json"
   $tm = Read-Json "$dir/tempi.json" "$did/tempi.json"
-  $li = if (Test-Path -LiteralPath "$dir/collegamenti.json") { Read-Json "$dir/collegamenti.json" "$did/collegamenti.json" }
+  $li = Read-Json "$dir/collegamenti.json" "$did/collegamenti.json"
 
   # map outline and drawings
   if (Test-Path -LiteralPath "$dir/mappa.js") {
@@ -277,6 +277,7 @@ function Test-Destination($did) {
   # links
   $links = @{}
   $ctx.places += @($blocks.Keys)
+  if ($li -and -not (Test-Has $li 'links')) { Add-Err "$did/collegamenti.json" "'links' is missing" }
   foreach ($l in @($li.links | Where-Object { $_ })) {
     Test-Link $l
     if (Test-Text $l.id) {
@@ -329,6 +330,7 @@ function Test-Destination($did) {
     $used = @{}; $n = 0; $last = @($r.days).Count; $before = $null
     $script:go = @{ pos = $r.airport; carAt = $null }
     if ($last -lt $rules.limits.days_min -or $last -gt $rules.limits.days_max) { Add-Err $w "a route has $($rules.limits.days_min) to $($rules.limits.days_max) days, this one has $last" }
+    if ($rules.matching -and ($last -gt $rules.matching.days[1] + $rules.matching.days_shift)) { Add-Note $w "$last days: the app only asks for up to $($rules.matching.days[1]). Raise 'matching.days' in regole.json or nobody will see it" }
     foreach ($day in $r.days) {
       $n++; $v = "$w day $n"
       Test-Fields $v $day @('title', 'art', 'base', 'stops') @('drive_h', 'waiting', 'kind', 'plan_b', 'over_limit', 'vehicle')

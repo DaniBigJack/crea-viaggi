@@ -14,6 +14,16 @@
     "photo_min_px": 800,
     "text_max": 420
   },
+  "matching": {
+    "days": [4, 14],
+    "days_shift": 1,
+    "budget_day_eur": [80, 150],
+    "tmax_c": [16, 26],
+    "points": { "climate": 30, "budget": 25, "wild": 20, "effort": 15, "days": 10 },
+    "points_min": 60,
+    "options_max": 3,
+    "removed_max": 2
+  },
   "levels": ["visited", "researched"],
   "vehicles": ["car", "4x4", "public", "guided"],
   "link_types": ["train", "bus", "ferry", "boat", "flight", "transfer", "cable_car"],

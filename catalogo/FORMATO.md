@@ -16,7 +16,7 @@ Check it with `powershell -ExecutionPolicy Bypass -File strumenti/valida.ps1`. `
 | `<id>/blocchi.json` | Ready blocks. Only these may appear in a trip |
 | `<id>/bozze.json` | Drafts: same fields, but something is missing. **Never shown to users.** The validator lists what each one lacks |
 | `<id>/percorsi.json` | Ready routes, day by day |
-| `<id>/collegamenti.json` | Only if needed: trains, buses, ferries, flights between places |
+| `<id>/collegamenti.json` | Trains, buses, ferries, flights between places. `"links": []` if there are none |
 | `<id>/foto.json` | Photo credits, one per file in `img/` |
 | `<id>/extra.json` | Quiz, facts, missions, bingo |
 | `<id>/libro.json` | Story book: cover, animal, chapters, plates |
@@ -122,6 +122,17 @@ Each day: `title`, `art`, `base` (`null` only on the last day or when the night 
 
 A route is refused if one of its months is not in the `months` of a link, or of a stop that is not optional.
 
+## Matching
+
+`abbina.js` turns the six answers into at most `options_max` ready routes, without AI. Numbers are in `matching` in `regole.json`; `node strumenti/prova-abbina.js` tests them.
+
+- Refused outright: month not in the route; length off by more than `days_shift`; opposite climate (hot/cold); two budget bands too dear; too tiring.
+- `tmax_c` `[16, 26]`: below 16 is cold, from 26 is hot, by the average maximum of the month. `budget_day_eur`: the edges between low, medium and high.
+- Too tiring: a stop above the chosen effort stays only if it is `optional` with an `alternative`. Otherwise it is taken out and the app says so. The route is refused if that empties a day, takes out more than `removed_max` stops, or takes out the stop on the route's cover photo.
+- Links are never taken out: a route with a link that does not run that month is refused. A ride out and back is dropped when the only stop between them is taken out.
+- The questions offer up to `days[1]` days. Raise it when the first longer route is ready (the validator says so).
+- The rest gives `points`. Below `points_min` a route is not shown: fewer options are better than bad ones. An unknown price gets half the points and the app says it is unknown.
+
 ## Extras
 
 Quiz, facts and missions carry `block` (a ready block or a draft) or `null` when they are about the whole country. Show only those whose block is in the trip.
@@ -129,7 +140,7 @@ Book chapters carry `checked`: `false` until someone has checked the legend agai
 
 ## Adding a destination
 
-1. Copy the structure of `croazia/`. Put every place in `bozze.json` first. Write links in `collegamenti.json` if the trip is not all by car.
+1. Copy the structure of `croazia/`. Put every place in `bozze.json` first. Write trains, ferries and flights in `collegamenti.json`; leave `links` empty if there are none.
 2. Fill the gaps, then move complete entries to `blocchi.json`.
 3. Run `strumenti/tempi.ps1 -Id <id>` (needs internet), then `strumenti/valida.ps1`.
 4. Add the id to `indice.json` only when nothing is refused.

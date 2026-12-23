@@ -3,10 +3,10 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $utf8 = New-Object Text.UTF8Encoding($false)
 $skipDir = '^(strumenti|documenti|\.[^/]+)/'
 $skip = @('sw.js', 'CLAUDE.md', 'README.md')
-$onUse = '^(catalogo/[^/]+/img/|catalogo/.+\.json$|catalogo/(?!albania-sud/)|vendor/|audio/)'   # heavy files and catalogue data: saved on the phone the first time they are used
+$onUse = '^(catalogo/[^/]+/img/|catalogo/[^/]+/(bozze|extra|libro|tempi)\.json$|catalogo/(?!albania-sud/)[^/]+/.+\.js$|vendor/|audio/)'   # heavy files and data the questions do not need: not saved at install
 
 # the catalogue is checked first: nothing is written if an entry is refused
-& "$PSScriptRoot/valida.ps1" -Brief
+& (Get-Process -Id $PID).Path -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot/valida.ps1" -Brief
 if ($LASTEXITCODE -ne 0) { "sw.js NOT written: fix the catalogue first (strumenti/valida.ps1)"; exit 1 }
 
 $files = @(); $sb = New-Object Text.StringBuilder

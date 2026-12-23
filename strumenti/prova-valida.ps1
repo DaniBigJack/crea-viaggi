@@ -58,7 +58,7 @@ function Write-Case($c) {
   [IO.File]::WriteAllText("$tmp/regole.json", $rules, $utf8)
   [IO.File]::WriteAllText("$dir/mappa.js", 'window.MAPDATA={"w":1000,"h":1000,"B":[14.5,44.5,15.9,46.0],"K":0.7,"sx":1,"d":""}', $utf8)
   [IO.File]::WriteAllBytes("$dir/img/uno.jpg", [byte[]](0xFF, 0xD8, 0xFF, 0xE0, 0, 4, 0, 0, 0xFF, 0xC0, 0, 17, 8, 2, 88, 3, 132, 3, 1, 17, 0, 2, 17, 0, 3, 17, 0, 0xFF, 0xD9))   # only the header of a 900x600 photo
-  if ($c.PSObject.Properties['collegamenti']) { [IO.File]::WriteAllText("$dir/collegamenti.json", (ConvertTo-Json $c.collegamenti -Depth 12), $utf8) } elseif (Test-Path "$dir/collegamenti.json") { Remove-Item "$dir/collegamenti.json" }
+  if ($c.PSObject.Properties['collegamenti']) { [IO.File]::WriteAllText("$dir/collegamenti.json", (ConvertTo-Json $c.collegamenti -Depth 12), $utf8) } else { [IO.File]::WriteAllText("$dir/collegamenti.json", '{ "format": 2, "links": [] }', $utf8) }
   Get-ChildItem "$dir/img" -File | Where-Object { $_.Name -ne 'uno.jpg' } | Remove-Item -Force
 }
 
@@ -118,6 +118,7 @@ $tests = @(
   @('times: place not in the table', { $c.tempi.points[3] = 'pr-altro' }, "no driving times for 'pr-lago'"),
   @('quiz: answer that does not exist', { $c.extra.quiz[0].a = 5 }, 'question 1 is not complete'),
   @('extra: unknown block', { $c.extra.facts[0].block = 'pr-boh' }, "'pr-boh' does not exist"),
+  @('file: no links file', { $script:after = { Remove-Item "$dir/collegamenti.json" } }, 'file is missing'),
   @('file: old format', { $c.blocchi.format = 1 }, "'format' must be 2"),
   @('photo: not a photo', { $script:after = { [IO.File]::WriteAllText("$dir/img/uno.jpg", 'ciao') } }, 'cannot be opened'),
   @('block: tip for a place never visited', { Set-Key $b 'tip' 'Andate presto.' }, "'tip' is only for"),
