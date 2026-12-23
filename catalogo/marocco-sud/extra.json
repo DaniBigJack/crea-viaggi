@@ -1,0 +1,433 @@
+{
+  "format": 2,
+  "quiz": [
+    {
+      "q": "Quanto è alto il minareto della Koutoubia?",
+      "o": [
+        "27 metri",
+        "77 metri",
+        "177 metri"
+      ],
+      "a": 1,
+      "x": "77 metri. Fu il modello per la Giralda di Siviglia.",
+      "block": "ma-jemaa-el-fna"
+    },
+    {
+      "q": "Da quale mestiere prende il nome la Koutoubia?",
+      "o": [
+        "I fabbri",
+        "I librai",
+        "I pescatori"
+      ],
+      "a": 1,
+      "x": "I librai: ai suoi piedi c'erano fino a cento venditori di libri.",
+      "block": "ma-jemaa-el-fna"
+    },
+    {
+      "q": "Quante stanze ha, più o meno, il palazzo della Bahia?",
+      "o": [
+        "15",
+        "150",
+        "1.500"
+      ],
+      "a": 1,
+      "x": "Circa 150, intorno a cortili e giardini.",
+      "block": "ma-bahia"
+    },
+    {
+      "q": "Chi salvò il giardino Majorelle nel 1980?",
+      "o": [
+        "Yves Saint Laurent e Pierre Bergé",
+        "I Rolling Stones",
+        "Il re di Spagna"
+      ],
+      "a": 0,
+      "x": "Lo comprarono prima che diventasse un albergo.",
+      "block": "ma-majorelle"
+    },
+    {
+      "q": "Quante colonne ha la sala più famosa delle tombe saadiane?",
+      "o": [
+        "Quattro",
+        "Dodici",
+        "Quaranta"
+      ],
+      "a": 1,
+      "x": "Dodici: ci riposa il sultano Ahmad al-Mansur.",
+      "block": "ma-tombe-saadiane"
+    },
+    {
+      "q": "Che cosa richiama la parola ouzoud?",
+      "o": [
+        "Macinare il grano",
+        "Volare",
+        "Il temporale"
+      ],
+      "a": 0,
+      "x": "Accanto alla cascata ci sono ancora i piccoli mulini.",
+      "block": "ma-ouzoud"
+    },
+    {
+      "q": "Quanto è alto il Toubkal?",
+      "o": [
+        "2.165 metri",
+        "3.165 metri",
+        "4.165 metri"
+      ],
+      "a": 2,
+      "x": "4.165 metri: è la cima più alta del Nordafrica.",
+      "block": "ma-imlil"
+    },
+    {
+      "q": "Che animale selvatico fu visto per l'ultima volta vicino al Tizi n'Tichka nel 1942?",
+      "o": [
+        "Il leone berbero",
+        "L'elefante",
+        "La giraffa"
+      ],
+      "a": 0,
+      "x": "L'ultimo leone berbero selvatico di cui si abbia notizia.",
+      "block": "ma-tizi-n-tichka"
+    },
+    {
+      "q": "Quanti artigiani lavorarono ai saloni di Telouet?",
+      "o": [
+        "Tre",
+        "Trenta",
+        "Trecento"
+      ],
+      "a": 2,
+      "x": "Trecento, per la famiglia dei Glaoui.",
+      "block": "ma-telouet"
+    },
+    {
+      "q": "Quale film è stato girato anche ad Aït Benhaddou?",
+      "o": [
+        "Titanic",
+        "Il gladiatore",
+        "Mamma mia!"
+      ],
+      "a": 1,
+      "x": "E prima ancora Lawrence d'Arabia.",
+      "block": "ma-ait-benhaddou"
+    },
+    {
+      "q": "Dove si trovava il disegno della Kasbah Amridil?",
+      "o": [
+        "Su una banconota",
+        "Sulla bandiera",
+        "Su un francobollo italiano"
+      ],
+      "a": 0,
+      "x": "Sulla banconota da 50 dirham.",
+      "block": "ma-amridil"
+    },
+    {
+      "q": "Quanto è largo il punto più stretto delle gole del Todra?",
+      "o": [
+        "Circa 10 metri",
+        "Circa 100 metri",
+        "Circa 500 metri"
+      ],
+      "a": 0,
+      "x": "Dieci metri, con pareti altissime sui due lati.",
+      "block": "ma-todra"
+    },
+    {
+      "q": "Che cosa c'era milioni di anni fa al posto delle gole del Dadès?",
+      "o": [
+        "Un ghiacciaio",
+        "Il mare",
+        "Un vulcano"
+      ],
+      "a": 1,
+      "x": "Un mare con grandi barriere coralline.",
+      "block": "ma-dades"
+    },
+    {
+      "q": "Fino a che altezza arrivano le dune dell'Erg Chebbi?",
+      "o": [
+        "15 metri",
+        "50 metri",
+        "150 metri"
+      ],
+      "a": 2,
+      "x": "Fino a 150 metri sopra la pianura.",
+      "block": "ma-erg-chebbi"
+    },
+    {
+      "q": "In quali giorni è più vivo il souk di Rissani?",
+      "o": [
+        "Lunedì e venerdì",
+        "Martedì, giovedì e domenica",
+        "Solo il sabato"
+      ],
+      "a": 1,
+      "x": "Martedì, giovedì e domenica.",
+      "block": "ma-rissani"
+    },
+    {
+      "q": "Quante kasbah ha N'Kob?",
+      "o": [
+        "5",
+        "45",
+        "450"
+      ],
+      "a": 1,
+      "x": "Quarantacinque, tra due palmeti.",
+      "block": "ma-nkob"
+    },
+    {
+      "q": "A che cosa servivano i buchi nelle mura di Taroudant?",
+      "o": [
+        "A sparare",
+        "A far nidificare i piccioni",
+        "Ad asciugare i panni"
+      ],
+      "a": 1,
+      "x": "I piccioni erano una riserva di cibo durante gli assedi.",
+      "block": "ma-taroudant"
+    },
+    {
+      "q": "Di che colore Jean Vérame dipinse i massi di Tafraoute?",
+      "o": [
+        "Blu",
+        "Oro",
+        "Nero"
+      ],
+      "a": 0,
+      "x": "Blu, nel 1984, in mezzo al granito rosa.",
+      "block": "ma-rocce-dipinte"
+    },
+    {
+      "q": "Per che cosa è famosa Tiznit?",
+      "o": [
+        "Il vetro",
+        "L'argento",
+        "Il cioccolato"
+      ],
+      "a": 1,
+      "x": "I gioiellieri del souk lavorano l'argento.",
+      "block": "ma-tiznit"
+    },
+    {
+      "q": "Quale uccello rarissimo vive nel parco di Souss-Massa?",
+      "o": [
+        "L'ibis eremita",
+        "Il pinguino",
+        "Il pappagallo cenerino"
+      ],
+      "a": 0,
+      "x": "Quasi tutti gli ibis eremiti davvero selvatici vivono da queste parti.",
+      "block": "ma-souss-massa"
+    },
+    {
+      "q": "Come si chiamava Essaouira?",
+      "o": [
+        "Mogador",
+        "Cartagine",
+        "Smirne"
+      ],
+      "a": 0,
+      "x": "Mogador: il nome di oggi si usa dagli anni Sessanta.",
+      "block": "ma-essaouira-medina"
+    },
+    {
+      "q": "Chi girò un Otello sui bastioni di Essaouira?",
+      "o": [
+        "Orson Welles",
+        "Federico Fellini",
+        "Alfred Hitchcock"
+      ],
+      "a": 0,
+      "x": "Orson Welles.",
+      "block": "ma-essaouira-medina"
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "In Marocco un tè alla menta viene offerto almeno una volta al giorno: accettarlo è buona educazione."
+    },
+    {
+      "block": null,
+      "text": "Dal 20 settembre 2026 il Marocco tiene tutto l'anno l'ora di Greenwich, la stessa di Londra d'inverno."
+    },
+    {
+      "block": null,
+      "text": "La harira, zuppa di lenticchie, ceci e pomodoro, è il primo piatto caldo dopo il tramonto durante il Ramadan."
+    },
+    {
+      "block": null,
+      "text": "Il fennec, la volpe del deserto, usa le grandi orecchie per disperdere il calore."
+    },
+    {
+      "block": null,
+      "text": "L'argan cresce solo nel sud-ovest del Marocco."
+    },
+    {
+      "block": "ma-ben-youssef",
+      "text": "La medersa Ben Youssef ospitava fino a ottocento studenti in stanzette minuscole."
+    },
+    {
+      "block": "ma-bahia",
+      "text": "Il cortile grande della Bahia è tutto pavimentato di marmo."
+    },
+    {
+      "block": "ma-majorelle",
+      "text": "Il giardino Majorelle è grande 9.000 metri quadrati."
+    },
+    {
+      "block": "ma-tizi-n-tichka",
+      "text": "La strada del Tizi n'Tichka è del 1936."
+    },
+    {
+      "block": "ma-telouet",
+      "text": "La kasbah di Telouet fu abbandonata nel 1956."
+    },
+    {
+      "block": "ma-ait-benhaddou",
+      "text": "Il ponte pedonale verso Aït Benhaddou è del 2011: prima si passava il fiume sulle pietre."
+    },
+    {
+      "block": "ma-dades",
+      "text": "Il fiume Dadès si unisce al Drâa ai bordi del Sahara, dopo circa 350 chilometri."
+    },
+    {
+      "block": "ma-todra",
+      "text": "Sulle pareti del Todra ci sono più di trecento vie di arrampicata."
+    },
+    {
+      "block": "ma-erg-chebbi",
+      "text": "L'Erg Chebbi è lungo 28 chilometri da nord a sud."
+    },
+    {
+      "block": "ma-tamnougalt",
+      "text": "Agdz, vicino a Tamnougalt, stava sull'antica via tra Marrakech e Timbuctù."
+    },
+    {
+      "block": "ma-ameln",
+      "text": "A Tafraoute il giorno di mercato è il mercoledì."
+    },
+    {
+      "block": "ma-legzira",
+      "text": "Uno degli archi di Legzira è crollato il 23 settembre 2016."
+    },
+    {
+      "block": "ma-souss-massa",
+      "text": "Gli ibis eremiti in Marocco erano circa 200 negli anni Novanta e circa 700 nel 2019."
+    },
+    {
+      "block": "ma-essaouira-medina",
+      "text": "Essaouira è patrimonio UNESCO dal 2001, la medina di Marrakech dal 1985."
+    },
+    {
+      "block": "ma-essaouira-spiaggia",
+      "text": "Davanti a Essaouira, duemila anni fa, si faceva la porpora per Roma."
+    }
+  ],
+  "missions": [
+    {
+      "block": null,
+      "team": "La prima foto di gruppo in Marocco, davanti a una porta colorata."
+    },
+    {
+      "block": null,
+      "solo": "Ordina un tè alla menta e prova a versarlo dall'alto senza bagnare il tavolo."
+    },
+    {
+      "block": null,
+      "solo": "Impara a dire grazie, shukran, e usalo dieci volte in un giorno."
+    },
+    {
+      "block": "ma-jemaa-el-fna",
+      "team": "Guardate la piazza passare dal giorno alla notte senza guardare il telefono per dieci minuti."
+    },
+    {
+      "block": "ma-bahia",
+      "solo": "Fotografa il soffitto più bello della Bahia."
+    },
+    {
+      "block": "ma-majorelle",
+      "team": "Una foto di gruppo con qualcosa di blu addosso."
+    },
+    {
+      "block": "ma-ouzoud",
+      "team": "Trovate un macaco, da lontano, con lo zaino ben chiuso."
+    },
+    {
+      "block": "ma-imlil",
+      "solo": "Fatti dire dalla guida il nome berbero di tre cose che vedi."
+    },
+    {
+      "block": "ma-tizi-n-tichka",
+      "team": "Foto di gruppo al cartello del passo: quale altezza c'è scritta?"
+    },
+    {
+      "block": "ma-ait-benhaddou",
+      "team": "Rifate la scena di un film in cima al villaggio, senza disturbare nessuno."
+    },
+    {
+      "block": "ma-amridil",
+      "solo": "Trova la vecchia serratura con la chiave a spazzolino."
+    },
+    {
+      "block": "ma-todra",
+      "solo": "Guarda in alto nel punto più stretto e conta gli scalatori."
+    },
+    {
+      "block": "ma-erg-chebbi",
+      "team": "Salite su una duna e fate silenzio per due minuti."
+    },
+    {
+      "block": "ma-erg-chebbi",
+      "solo": "Al mattino cerca un'impronta di animale e fotografala."
+    },
+    {
+      "block": "ma-rissani",
+      "team": "Comprate datteri per la prossima giornata di guida."
+    },
+    {
+      "block": "ma-taroudant",
+      "solo": "Conta le cicogne vicino alla porta orientale."
+    },
+    {
+      "block": "ma-ameln",
+      "team": "Chi vede per primo la Testa del Leone offre il tè."
+    },
+    {
+      "block": "ma-legzira",
+      "solo": "Fotografa l'arco, stando lontano dalle pareti."
+    },
+    {
+      "block": "ma-souss-massa",
+      "team": "Avvistate un ibis eremita: ha la testa nuda e il becco curvo."
+    },
+    {
+      "block": "ma-essaouira-medina",
+      "solo": "Trova la barca blu con il nome più bello."
+    },
+    {
+      "block": null,
+      "team": "L'ultima foto di gruppo, prima del volo, con la mappa del viaggio in mano."
+    }
+  ],
+  "bingo": [
+    "Capra su un albero",
+    "Asino con un carico enorme",
+    "Porta con la mano di Fatima",
+    "Tè alla menta versato dall'alto",
+    "Gatto che dorme in un souk",
+    "Dromedario a bordo strada",
+    "Cicogna sul nido",
+    "Montagna di spezie",
+    "Kasbah di terra",
+    "Bambino che saluta la macchina",
+    "Tappeti stesi al sole",
+    "Tajine fumante",
+    "Barca blu",
+    "Neve sulle cime dell'Atlante",
+    "Palma piena di datteri",
+    "Cartello scritto in tre alfabeti"
+  ]
+}
