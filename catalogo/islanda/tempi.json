@@ -1,5 +1,5 @@
 {
-  "format": 1,
+  "format": 2,
   "sources": ["https://project-osrm.org/", "https://www.openstreetmap.org/copyright"],
   "checked_at": "2026-12-23",
   "points": ["KEF", "reykjavik", "eldborg", "stykkisholmur", "budardalur", "bardastrond", "bordeyri", "saudarkrokur", "varmahlid", "husavik", "myvatn", "egilsstadir", "sudursveit", "vik", "hella", "hunavellir", "kerlingarfjoll", "is-vidgelmir", "is-kirkjufell", "is-latrabjarg", "is-dynjandi", "is-godafoss", "is-aldeyjarfoss", "is-dimmuborgir", "is-hverfjall", "is-hverir", "is-dettifoss", "is-askja", "is-kerlingarfjoll", "is-haifoss", "is-landmannalaugar", "is-husavik", "is-hengifoss", "is-hvalnes", "is-stokksnes", "is-jokulsarlon", "is-svartifoss", "is-dyrholaey", "is-skogafoss", "is-gullfoss"],

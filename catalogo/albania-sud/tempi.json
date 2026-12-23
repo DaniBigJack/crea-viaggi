@@ -1,5 +1,5 @@
 {
-  "format": 1,
+  "format": 2,
   "sources": ["https://project-osrm.org/", "https://www.openstreetmap.org/copyright"],
   "checked_at": "2026-12-23",
   "points": ["TIA", "berat", "permet", "argirocastro", "himare", "tirana", "al-berat", "al-osum", "al-bogove", "al-kala", "al-vjosa", "al-benje", "al-gjiro", "al-bazar", "al-syri", "al-butrint", "al-ppalermo", "al-gjipe", "al-himare", "al-llogara", "al-tirana"],

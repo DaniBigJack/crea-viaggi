@@ -6,8 +6,8 @@ $app = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 if (-not $Catalogue) { $Catalogue = Join-Path $app 'catalogo' }
 $Catalogue = (Resolve-Path $Catalogue).Path
 $now = if ($Today) { [datetime]::ParseExact($Today, 'yyyy-MM-dd', $null) } else { (Get-Date).Date }
-Add-Type -AssemblyName System.Drawing
 
+$rules = $null
 $script:errors = New-Object Collections.ArrayList
 $script:notes = New-Object Collections.ArrayList
 function Add-Err($w, $m) { [void]$script:errors.Add("$w | $m") }
@@ -22,8 +22,23 @@ function Get-Keys($o) { if ($null -eq $o) { @() } else { @($o.PSObject.Propertie
 
 function Read-Json($path, $where) {
   if (-not (Test-Path -LiteralPath $path)) { Add-Err $where 'file is missing'; return $null }
-  try { return (ConvertFrom-Json ([IO.File]::ReadAllText($path, [Text.Encoding]::UTF8))) }
+  try { $o = ConvertFrom-Json ([IO.File]::ReadAllText($path, [Text.Encoding]::UTF8)) }
   catch { Add-Err $where "not valid JSON: $($_.Exception.Message)"; return $null }
+  if ($rules -and ($o.format -ne $rules.format)) { Add-Err $where "'format' must be $($rules.format)" }
+  $o
+}
+function Get-JpegSize($path) {   # width and height from the file header: no image library, so it also runs outside Windows
+  $x = [IO.File]::ReadAllBytes($path)
+  if ($x.Length -lt 4 -or $x[0] -ne 0xFF -or $x[1] -ne 0xD8) { throw 'not a JPEG' }
+  $i = 2
+  while ($i + 8 -lt $x.Length) {
+    if ($x[$i] -ne 0xFF) { throw 'broken JPEG' }
+    $m = $x[$i + 1]
+    if ($m -eq 0xFF) { $i++; continue }
+    if ($m -ge 0xC0 -and $m -le 0xCF -and (@(0xC4, 0xC8, 0xCC) -notcontains $m)) { return @((256 * $x[$i + 7] + $x[$i + 8]), (256 * $x[$i + 5] + $x[$i + 6])) }
+    $i += 2 + 256 * $x[$i + 2] + $x[$i + 3]
+  }
+  throw 'no size in the JPEG'
 }
 function Test-Fields($w, $o, $need, $may) {
   foreach ($k in $need) { if (-not (Test-Has $o $k)) { Add-Err $w "'$k' is missing" } }
@@ -66,7 +81,7 @@ function Test-Place($w, $ll) {
 
 # --- one block ---
 $blockNeed = 'id', 'destination', 'base', 'name', 'category', 'll', 'months', 'duration_h', 'difficulty', 'wild', 'cost_eur', 'optional', 'weather', 'text', 'photo', 'level', 'sources', 'checked_at'
-$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'art', 'chapter'
+$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'guide', 'pickup', 'tip', 'art', 'chapter'
 function Test-Block($b) {
   $w = "$($ctx.id)/$(if (Test-Text $b.id) { $b.id } else { '(block without id)' })"
   Test-Fields $w $b $blockNeed $blockMay
@@ -91,12 +106,53 @@ function Test-Block($b) {
     if ((Test-Num $b.walk.km) -and ($b.walk.km -gt $rules.limits.walk_km)) { Add-Note $w "long walk: $($b.walk.km) km, it must be the main event of the day" }
   }
   if ((Test-Has $b 'vehicle') -and ($b.vehicle -cne '4x4')) { Add-Err $w "'vehicle' can only be '4x4'" }
+  foreach ($k in 'guide', 'pickup') { if ((Test-Has $b $k) -and -not ($b.$k -is [bool])) { Add-Err $w "'$k' must be true or false" } }
+  if (Test-Has $b 'tip') { Test-Prose $w 'tip' $b.tip; if ($b.level -cne 'visited') { Add-Err $w "'tip' is only for places the owner has visited" } }
   if (-not (Test-Text $b.photo)) { Add-Err $w "'photo' is missing" } elseif ($ctx.photos -cnotcontains $b.photo) { Add-Err $w "photo '$($b.photo)' has no credit in foto.json" }
   if ((Test-Has $b 'art') -and ($ctx.art -cnotcontains $b.art)) { Add-Err $w "drawing '$($b.art)' does not exist" }
   if ((Test-Has $b 'chapter') -and ($ctx.chapters -cnotcontains $b.chapter)) { Add-Err $w "chapter '$($b.chapter)' is not in libro.json" }
   if ($rules.levels -cnotcontains $b.level) { Add-Err $w "'level' must be visited or researched" }
   Test-Sources $w $b.sources
   Test-Checked $w $b.checked_at
+}
+
+# --- one link: train, ferry, flight... ---
+function Test-Link($l) {
+  $w = "$($ctx.id)/link $($l.id)"
+  Test-Fields $w $l @('id', 'by', 'from', 'to', 'both_ways', 'hours', 'months', 'weather', 'cost_eur', 'sources', 'checked_at') @('cost_note', 'operator', 'text', 'warning', 'book_ahead', 'overnight', 'takes_car')
+  if (-not ($l.id -is [string]) -or ($l.id -cnotmatch '^[a-z]{2}-[a-z0-9]+(-[a-z0-9]+)*$')) { Add-Err $w "'id' must look like jp-treno-tokyo-kyoto" }
+  if ($rules.link_types -cnotcontains $l.by) { Add-Err $w "'by' must be one of: $($rules.link_types -join ', ')" }
+  foreach ($k in 'from', 'to') { if ($ctx.places -cnotcontains $l.$k) { Add-Err $w "'$k' is not an airport, hub, base or ready block: '$($l.$k)'" } }
+  if ($l.from -and ($l.from -ceq $l.to)) { Add-Err $w "'from' and 'to' are the same place" }
+  if (-not (Test-Num $l.hours) -or $l.hours -le 0 -or $l.hours -gt 48) { Add-Err $w "'hours' must be more than 0 and at most 48" }
+  Test-Months $w $l.months
+  foreach ($k in 'both_ways', 'weather') { if (-not ($l.$k -is [bool])) { Add-Err $w "'$k' must be true or false" } }
+  foreach ($k in 'book_ahead', 'overnight', 'takes_car') { if ((Test-Has $l $k) -and -not ($l.$k -is [bool])) { Add-Err $w "'$k' must be true or false" } }
+  foreach ($k in 'cost_note', 'operator', 'warning') { if ((Test-Has $l $k) -and -not (Test-Text $l.$k)) { Add-Err $w "'$k' is there but empty" } }
+  if (Test-Has $l 'text') { Test-Prose $w 'text' $l.text }
+  if ($null -eq $l.cost_eur) {
+    if (Test-Has $l 'cost_eur') { if (Test-Text $l.cost_note) { Add-Note $w "GAP: price unknown ($($l.cost_note))" } else { Add-Err $w "'cost_eur' is null and 'cost_note' does not say why" } }
+  } elseif (-not (Test-Num $l.cost_eur) -or $l.cost_eur -lt 0) { Add-Err $w "'cost_eur' must be a number or null" }
+  Test-Sources $w $l.sources
+  Test-Checked $w $l.checked_at
+}
+
+# --- moving through a route. $go: where we are, how we travel, where the hire car was left, minutes of the day ---
+function Get-Minutes($a, $z) { if ($idx.ContainsKey([string]$a) -and $idx.ContainsKey([string]$z)) { $tm.min[$idx[$a]][$idx[$z]] } }
+function Move-To($v, $to) {
+  $a = $go.pos; $go.pos = $to
+  if ($a -ceq $to) { return }
+  foreach ($p in @(@($a, $to), @($to, $a))) { $b = $blocks[[string]$p[0]]; if ($b -and ($b.pickup -eq $true) -and ($b.base -ceq $p[1])) { return } }   # the organiser drives, and duration_h includes it
+  if ($go.carAt) { $x = if ($go.carAt -ceq $a) { 0 } else { Get-Minutes $a $go.carAt }; if ($null -ne $x -and $x -le $rules.limits.local_min) { $go.carAt = $null } }   # back at the car
+  $x = Get-Minutes $a $to
+  if ($go.mode -ceq 'public' -or $go.carAt) {
+    if ($null -eq $x -or $x -gt $rules.limits.local_min) { Add-Err $v "no way to go from $a to ${to}: add a link$(if ($go.carAt) { " (the car stayed at $($go.carAt))" })"; return }
+  } elseif ($null -eq $x) {
+    $go.known = $false
+    if ($idx.ContainsKey([string]$a) -and $idx.ContainsKey([string]$to)) { Add-Note $v "GAP: no road found between $a and $to" }
+    return
+  }
+  $go.min += $x; if ($x -gt $go.leg) { $go.leg = $x }
 }
 
 function Get-Drawings($file) {   # names of the drawings: "  laghi() {" inside art.js or disegni.js
@@ -107,7 +163,7 @@ function Get-Drawings($file) {   # names of the drawings: "  laghi() {" inside a
 # --- one destination ---
 function Test-Destination($did) {
   $dir = Join-Path $Catalogue $did
-  $script:ctx = @{ id = $did; box = $null; bases = @(); categories = @(); photos = @(); art = @(); chapters = @() }
+  $script:ctx = @{ id = $did; box = $null; bases = @(); categories = @(); places = @(); photos = @(); art = @(); chapters = @() }
   if (-not (Test-Path -LiteralPath $dir)) { Add-Err $did 'folder is missing'; return }
   $d = Read-Json "$dir/destinazione.json" "$did/destinazione.json"
   $bl = Read-Json "$dir/blocchi.json" "$did/blocchi.json"
@@ -117,6 +173,7 @@ function Test-Destination($did) {
   $ex = Read-Json "$dir/extra.json" "$did/extra.json"
   $bk = Read-Json "$dir/libro.json" "$did/libro.json"
   $tm = Read-Json "$dir/tempi.json" "$did/tempi.json"
+  $li = if (Test-Path -LiteralPath "$dir/collegamenti.json") { Read-Json "$dir/collegamenti.json" "$did/collegamenti.json" }
 
   # map outline and drawings
   if (Test-Path -LiteralPath "$dir/mappa.js") {
@@ -135,7 +192,7 @@ function Test-Destination($did) {
     foreach ($u in 'licence_url', 'url') { if ($p.$u -notmatch '^https://\S+$') { Add-Err $w "credit has no valid '$u'" } }
     $f = "$dir/img/$k.jpg"
     if (-not (Test-Path -LiteralPath $f)) { Add-Err $w 'image file is missing'; continue }
-    try { $im = [Drawing.Image]::FromFile($f); $iw = $im.Width; $ih = $im.Height; $im.Dispose() } catch { Add-Err $w 'image file cannot be opened'; continue }
+    try { $iw, $ih = Get-JpegSize $f } catch { Add-Err $w 'image file cannot be opened'; continue }
     if ($iw -ne $p.w -or $ih -ne $p.h) { Add-Err $w "size is ${iw}x${ih}, foto.json says $($p.w)x$($p.h)" }
     if ($iw -lt $rules.limits.photo_min_px) { Add-Note $w "GAP: small photo, ${iw}x${ih}" }
   }
@@ -161,9 +218,10 @@ function Test-Destination($did) {
   # destination
   if ($d) {
     $w = "$did/destinazione.json"
-    Test-Fields $w $d @('format', 'id', 'name', 'country', 'language', 'thanks', 'timezone', 'currency', 'text', 'cover', 'categories', 'labels', 'airports', 'bases', 'climate', 'good_to_know', 'packing', 'phrases', 'driving', 'emergency', 'embassy') @('counters')
+    Test-Fields $w $d @('format', 'id', 'name', 'country', 'continent', 'language', 'thanks', 'timezone', 'currency', 'text', 'cover', 'categories', 'labels', 'airports', 'bases', 'climate', 'good_to_know', 'packing', 'phrases', 'entry', 'driving', 'emergency', 'embassy') @('counters', 'hubs')
     if ($d.id -cne $did) { Add-Err $w "'id' is not the folder name" }
     foreach ($k in 'name', 'country', 'language', 'thanks', 'timezone') { if (-not (Test-Text $d.$k)) { Add-Err $w "'$k' is empty" } }
+    if ($rules.continents -cnotcontains $d.continent) { Add-Err $w "'continent' must be one of: $($rules.continents -join ', ')" }
     Test-Prose $w 'text' $d.text
     if ($ctx.photos -cnotcontains $d.cover) { Add-Err $w "cover photo '$($d.cover)' has no credit in foto.json" }
     $ctx.categories = @(Get-Keys $d.categories)
@@ -173,6 +231,9 @@ function Test-Destination($did) {
     foreach ($b in $d.bases) { Test-Fields "$w base $($b.id)" $b @('id', 'name', 'll') @(); Test-Place "$w base $($b.id)" $b.ll }
     foreach ($a in $d.airports) { Test-Fields "$w airport $($a.code)" $a @('code', 'name', 'll') @(); Test-Place "$w airport $($a.code)" $a.ll }
     if (@($d.airports).Count -eq 0) { Add-Err $w 'no airports' }
+    foreach ($h in @($d.hubs | Where-Object { $_ })) { Test-Fields "$w hub $($h.id)" $h @('id', 'name', 'kind', 'll') @(); Test-Place "$w hub $($h.id)" $h.ll; if (@('station', 'port', 'airstrip') -cnotcontains $h.kind) { Add-Err "$w hub $($h.id)" "'kind' must be station, port or airstrip" } }
+    $ctx.places = @($d.airports | ForEach-Object { $_.code }) + @($d.hubs | Where-Object { $_ } | ForEach-Object { $_.id }) + $ctx.bases
+    if (@($ctx.places | Select-Object -Unique).Count -ne $ctx.places.Count) { Add-Err $w 'an airport, hub or base id is used twice' }
     Test-Fields "$w currency" $d.currency @('code', 'symbol', 'name', 'per_eur', 'checked_at') @('sources')
     if ($d.currency.code -cne 'EUR') { Test-Checked "$w currency" $d.currency.checked_at; Test-Sources "$w currency" $d.currency.sources }
     Test-Fields "$w climate" $d.climate @('base', 'tmax_c', 'tmin_c', 'years', 'sources', 'checked_at') @()
@@ -181,14 +242,19 @@ function Test-Destination($did) {
     Test-Sources "$w climate" $d.climate.sources; Test-Checked "$w climate" $d.climate.checked_at
     foreach ($g in $d.good_to_know) { Test-Months "$w good_to_know" $g.months; Test-Prose "$w good_to_know" 'text' $g.text }
     foreach ($k in 'packing', 'phrases') { if (@($d.$k).Count -lt 3) { Add-Err $w "'$k' needs at least 3 entries" } }
-    foreach ($k in 'driving', 'emergency', 'embassy') {
+    foreach ($p in $d.phrases) { if (@($p).Count -lt 2 -or @($p).Count -gt 3) { Add-Err $w "a phrase is [phrase, Italian] or [phrase, Italian, how to say it]: $($p -join ' / ')" } }
+    foreach ($k in 'entry', 'driving', 'emergency', 'embassy') {
       $o = $d.$k
-      if ($null -eq $o) { continue }
+      if ($null -eq $o) {
+        if (Test-Has $d $k) { if ($k -ceq 'entry') { Add-Note $w "GAP: entry rules (documents, visa, health, safety) not checked" } elseif ($k -cne 'driving') { Add-Err $w "'$k' cannot be null" } }
+        continue
+      }
       Test-Sources "$w $k" $o.sources -Official
       Test-Checked "$w $k" $o.checked_at
     }
-    if (@($d.driving.rules).Count -lt 1) { Add-Err "$w driving" 'no rules' }
-    if (@($d.emergency.numbers).Count -lt 1) { Add-Err "$w emergency" 'no numbers' }
+    if ($d.entry) { Test-Fields "$w entry" $d.entry @('documents', 'visa', 'health', 'safety', 'sources', 'checked_at') @(); foreach ($k in 'documents', 'visa', 'health', 'safety') { Test-Prose "$w entry" $k $d.entry.$k } }
+    if ($d.driving -and @($d.driving.rules | Where-Object { $_ }).Count -lt 1) { Add-Err "$w driving" 'no rules' }
+    if ($d.emergency -and @($d.emergency.numbers | Where-Object { $_ }).Count -lt 1) { Add-Err "$w emergency" 'no numbers' }
     foreach ($n in $d.emergency.numbers) { if (@($n).Count -ne 2 -or ($n[0] -notmatch '^[\d +]{3,}$')) { Add-Err "$w emergency" "wrong number: $($n -join ' ')" } }
     foreach ($k in 'name', 'address', 'phone') { if (-not (Test-Text $d.embassy.$k)) { Add-Err "$w embassy" "'$k' is missing" } }
   }
@@ -203,6 +269,19 @@ function Test-Destination($did) {
         if ($script:allIds.ContainsKey($b.id)) { Add-Err "$did/$($b.id)" "id already used in $($script:allIds[$b.id])" } else { $script:allIds[$b.id] = $did }
         $blocks[$b.id] = $b
       }
+    }
+  }
+  $mute = @($blocks.Values | Where-Object { $_.level -ceq 'visited' -and -not (Test-Has $_ 'tip') }).Count
+  if ($mute) { Add-Note "$did/blocchi.json" "GAP: $mute visited places have no 'tip' from the owner" }
+
+  # links
+  $links = @{}
+  $ctx.places += @($blocks.Keys)
+  foreach ($l in @($li.links | Where-Object { $_ })) {
+    Test-Link $l
+    if (Test-Text $l.id) {
+      if ($script:allIds.ContainsKey($l.id)) { Add-Err "$did/link $($l.id)" "id already used in $($script:allIds[$l.id])" } else { $script:allIds[$l.id] = $did }
+      $links[$l.id] = $l
     }
   }
   $drafts = @()
@@ -220,82 +299,103 @@ function Test-Destination($did) {
     if ($miss.Count) { Add-Note "$did/$($b.id)" "DRAFT: $($miss -join '; ')" } else { Add-Note "$did/$($b.id)" 'DRAFT is complete: move it to blocchi.json' }
   }
 
-  # driving times
+  # driving times (used by Move-To too)
   $idx = @{}
   if ($tm) {
     $w = "$did/tempi.json"
     Test-Sources $w $tm.sources; Test-Checked $w $tm.checked_at
     $i = 0; foreach ($p in $tm.points) { $idx[$p] = $i; $i++ }
-    foreach ($p in @($d.airports | ForEach-Object { $_.code }) + $ctx.bases + @($blocks.Keys)) { if ($p -and -not $idx.ContainsKey($p)) { Add-Err $w "no driving times for '$p': run strumenti/tempi.ps1 -Id $did" } }
+    foreach ($p in $ctx.places) { if ($p -and -not $idx.ContainsKey($p)) { Add-Err $w "no driving times for '$p': run strumenti/tempi.ps1 -Id $did" } }
     if (@($tm.min).Count -ne $i -or @($tm.km).Count -ne $i) { Add-Err $w 'table does not match the list of points' }
   }
 
   # routes
   if ($ro -and @($ro.routes).Count -eq 0) { Add-Err "$did/percorsi.json" 'no ready routes' }
-  $seen = @{}
+  $seen = @{}; $drives = $false
   foreach ($r in $ro.routes) {
     $w = "$did/route $($r.id)"
-    Test-Fields $w $r @('id', 'name', 'text', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'airport', 'budget_day_eur', 'days') @('budget_note')
+    Test-Fields $w $r @('id', 'name', 'text', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'airport', 'budget_day_eur', 'days') @('budget_note', 'airport_out', 'tested')
     if (-not (Test-Text $r.id) -or $seen[$r.id]) { Add-Err $w "'id' is missing or repeated" } else { $seen[$r.id] = 1 }
     if (-not (Test-Text $r.name)) { Add-Err $w "'name' is empty" }
     Test-Prose $w 'text' $r.text
     Test-Months $w $r.months
     if ($ctx.photos -cnotcontains $r.photo) { Add-Err $w "photo '$($r.photo)' has no credit in foto.json" }
     foreach ($k in 'difficulty', 'wild') { if (-not (Test-Int $r.$k 1 5)) { Add-Err $w "'$k' must be a whole number from 1 to 5" } }
-    if (@('car', '4x4') -cnotcontains $r.vehicle) { Add-Err $w "'vehicle' must be car or 4x4" }
+    if ($rules.vehicles -cnotcontains $r.vehicle) { Add-Err $w "'vehicle' must be one of: $($rules.vehicles -join ', ')" }
     if (@($d.airports | ForEach-Object { $_.code }) -cnotcontains $r.airport) { Add-Err $w "airport '$($r.airport)' does not exist" }
     if ($null -eq $r.budget_day_eur) { if (Test-Has $r 'budget_day_eur') { Add-Note $w 'GAP: cost per day unknown' } } elseif (-not (Test-Num $r.budget_day_eur) -or $r.budget_day_eur -le 0) { Add-Err $w "'budget_day_eur' must be a number or null" }
-    $used = @{}; $from = $r.airport; $n = 0; $last = @($r.days).Count
-    if ($last -lt 4 -or $last -gt 14) { Add-Err $w "a route has 4 to 14 days, this one has $last" }
+    if ((Test-Has $r 'airport_out') -and (@($d.airports | ForEach-Object { $_.code }) -cnotcontains $r.airport_out)) { Add-Err $w "airport '$($r.airport_out)' does not exist" }
+    if ((Test-Has $r 'tested') -and -not ($r.tested -is [bool])) { Add-Err $w "'tested' must be true or false" }
+    $used = @{}; $n = 0; $last = @($r.days).Count; $before = $null
+    $script:go = @{ pos = $r.airport; carAt = $null }
+    if ($last -lt $rules.limits.days_min -or $last -gt $rules.limits.days_max) { Add-Err $w "a route has $($rules.limits.days_min) to $($rules.limits.days_max) days, this one has $last" }
     foreach ($day in $r.days) {
       $n++; $v = "$w day $n"
-      Test-Fields $v $day @('title', 'art', 'base', 'stops') @('drive_h', 'waiting', 'kind', 'plan_b', 'over_limit')
+      Test-Fields $v $day @('title', 'art', 'base', 'stops') @('drive_h', 'waiting', 'kind', 'plan_b', 'over_limit', 'vehicle')
       if (-not (Test-Text $day.title)) { Add-Err $v "'title' is empty" }
       if ($ctx.art -cnotcontains $day.art) { Add-Err $v "drawing '$($day.art)' does not exist" }
-      if ($null -eq $day.base) { if ($n -ne $last) { Add-Err $v 'no base to sleep in' } } elseif ($ctx.bases -cnotcontains $day.base) { Add-Err $v "base '$($day.base)' does not exist" }
+      $mode = $r.vehicle
+      if (Test-Has $day 'vehicle') { $mode = $day.vehicle; if ($rules.vehicles -cnotcontains $mode) { Add-Err $v "'vehicle' must be one of: $($rules.vehicles -join ', ')" } }
+      if ($mode -cne $before) { $go.carAt = $null }   # another way of travelling starts here
+      $before = $mode; $go.mode = $mode; $go.min = 0; $go.leg = 0; $go.known = $true
+      if (@('car', '4x4') -ccontains $mode) { $drives = $true }
       if ((Test-Has $day 'kind') -and (@('arrival', 'transfer', 'departure') -cnotcontains $day.kind)) { Add-Err $v "'kind' must be arrival, transfer or departure" }
       foreach ($q in @($day.waiting | Where-Object { $_ })) { if ($blocks.ContainsKey($q)) { Add-Note $v "'$q' is ready now: move it from 'waiting' to 'stops'" } elseif ($drafts -cnotcontains $q) { Add-Err $v "'waiting' names a draft that does not exist: $q" } }
       $stops = @($day.stops | Where-Object { $null -ne $_ })
-      if ($stops.Count -eq 0 -and -not (Test-Has $day 'kind')) { Add-Err $v "no stops: add some, or say what the day is with 'kind'" }
-      if ($stops.Count -gt $rules.limits.stops_day) { Add-Note $v "$($stops.Count) stops, the rule is $($rules.limits.stops_day)" }
-      $path = @($from); $hours = 0.0; $weather = $false; $mt = -1
+      $visits = @($stops | Where-Object { -not (Test-Has $_ 'link') }).Count
+      if ($visits -eq 0 -and -not (Test-Has $day 'kind')) { Add-Err $v "no stops: add some, or say what the day is with 'kind'" }
+      if ($visits -gt $rules.limits.stops_day) { Add-Note $v "$visits stops, the rule is $($rules.limits.stops_day)" }
+      $hours = 0.0; $ride = 0.0; $weather = $false; $mt = -1; $k = 0; $night = $false
       foreach ($s in $stops) {
+        $k++
+        if (Test-Has $s 'at') {
+          $t = [regex]::Match([string]$s.at, '^([01]\d|2[0-3]):([0-5]\d)$')
+          if (-not $t.Success) { Add-Err $v "time '$($s.at)' must look like 09:30" } else { $x = [int]$t.Groups[1].Value * 60 + [int]$t.Groups[2].Value; if ($x -le $mt) { Add-Err $v "stops are not in time order at '$($s.at)'" }; $mt = $x }
+        }
+        if (Test-Has $s 'link') {
+          Test-Fields "$v link $($s.link)" $s @('link') @('at', 'back', 'new_car')
+          if (-not $links.ContainsKey([string]$s.link)) { Add-Err $v "link '$($s.link)' is not in collegamenti.json"; continue }
+          $l = $links[$s.link]; $a = $l.from; $z = $l.to
+          foreach ($f in 'back', 'new_car') { if ((Test-Has $s $f) -and -not ($s.$f -is [bool])) { Add-Err $v "'$f' must be true or false" } }
+          if ($s.back -eq $true) { $a = $l.to; $z = $l.from; if ($l.both_ways -ne $true) { Add-Err $v "'$($l.id)' does not run in the other direction" } }
+          foreach ($mo in $r.months) { if (@($l.months) -notcontains $mo) { Add-Err $v "month ${mo}: '$($l.id)' does not run" } }
+          if ($l.weather -eq $true) { $weather = $true }
+          Move-To $v $a
+          if ($s.new_car -eq $true) { $go.carAt = $null } elseif ((@('car', '4x4') -ccontains $mode) -and ($l.takes_car -ne $true) -and -not $go.carAt) { $go.carAt = $a }
+          $go.pos = $z
+          if ($l.overnight -eq $true) { $night = $true; if ($k -ne $stops.Count) { Add-Err $v "'$($l.id)' is overnight: it must be the last thing of the day" } } elseif (Test-Num $l.hours) { $ride += $l.hours }
+          continue
+        }
         Test-Fields "$v stop $($s.block)" $s @('block') @('at')
         if (-not $blocks.ContainsKey([string]$s.block)) { Add-Err $v "block '$($s.block)' does not exist or is still a draft"; continue }
         $b = $blocks[$s.block]
         if ($used[$b.id]) { Add-Err $v "'$($b.id)' is already on day $($used[$b.id])" } else { $used[$b.id] = $n }
         foreach ($mo in $r.months) { if (@($b.months) -notcontains $mo) { if ($b.optional) { Add-Note $v "month ${mo}: '$($b.id)' is closed, use its alternative" } else { Add-Err $v "month ${mo}: '$($b.id)' is closed or unsafe" } } }
-        if ((Test-Has $b 'vehicle') -and ($r.vehicle -cne '4x4')) { Add-Err $v "'$($b.id)' needs a 4x4" }
+        if ((Test-Has $b 'vehicle') -and (@('4x4', 'guided') -cnotcontains $mode) -and ($b.pickup -ne $true)) { Add-Err $v "'$($b.id)' needs a 4x4" }
         if ((Test-Int $b.difficulty 1 5) -and ($b.difficulty -gt $r.difficulty) -and -not $b.optional) { Add-Err $v "'$($b.id)' is harder than the route and is not optional" }
         if ($b.weather -eq $true) { $weather = $true }
         if (Test-Num $b.duration_h) { $hours += $b.duration_h }
-        if (Test-Has $s 'at') {
-          $t = [regex]::Match([string]$s.at, '^([01]\d|2[0-3]):([0-5]\d)$')
-          if (-not $t.Success) { Add-Err $v "time '$($s.at)' must look like 09:30" } else { $x = [int]$t.Groups[1].Value * 60 + [int]$t.Groups[2].Value; if ($x -le $mt) { Add-Err $v "stops are not in time order at '$($s.at)'" }; $mt = $x }
-        }
-        $path += $b.id
+        Move-To $v $b.id
       }
       if ($weather -and -not (Test-Text $day.plan_b)) { Add-Err $v "'plan_b' is missing: a stop depends on weather, water or season" }
-      if ($null -eq $day.base) { $path += $r.airport } else { $path += $day.base }
+      if ($null -ne $day.base) {
+        if ($ctx.bases -cnotcontains $day.base) { Add-Err $v "base '$($day.base)' does not exist" }
+        if ($night) { Add-Err $v "the night is spent travelling: 'base' must be null" } else { Move-To $v $day.base }
+      } elseif ($n -eq $last) { if ($night) { Add-Err $v 'the last day cannot end on an overnight link' } else { Move-To $v $(if (Test-Has $r 'airport_out') { $r.airport_out } else { $r.airport }) } }
+      elseif (-not $night) { Add-Err $v 'no base to sleep in' }
       # driving: the longer of the tested programme and the table
-      $min = 0; $leg = 0; $known = $true
-      for ($i = 1; $i -lt $path.Count; $i++) {
-        if (-not $idx.ContainsKey([string]$path[$i - 1]) -or -not $idx.ContainsKey([string]$path[$i])) { $known = $false; continue }
-        $x = $tm.min[$idx[$path[$i - 1]]][$idx[$path[$i]]]
-        if ($null -eq $x) { $known = $false; Add-Note $v "GAP: no road found between $($path[$i - 1]) and $($path[$i])"; continue }
-        $min += $x; if ($x -gt $leg) { $leg = $x }
-      }
-      $dh = [math]::Round($min / 60, 1)
-      if (-not $known -and -not (Test-Has $day 'drive_h')) { Add-Err $v "driving time unknown: add 'drive_h'" }
+      $dh = [math]::Round($go.min / 60, 1)
+      if (-not $go.known -and -not (Test-Has $day 'drive_h')) { Add-Err $v "driving time unknown: add 'drive_h'" }
       if (Test-Has $day 'drive_h') { if (-not (Test-Num $day.drive_h) -or $day.drive_h -lt 0) { Add-Err $v "'drive_h' must be a number" } elseif ($day.drive_h -gt $dh) { $dh = $day.drive_h } }
       $over = @()
       if ($dh -gt $rules.limits.drive_h_day) { $over += "$dh h of driving (limit $($rules.limits.drive_h_day))" }
-      if ($dh + $hours -gt $rules.limits.day_h) { $over += "$([math]::Round($dh + $hours, 1)) h in all (limit $($rules.limits.day_h))" }
+      if ($ride -gt 0 -and ($dh + $ride -gt $rules.limits.travel_h_day)) { $over += "$([math]::Round($dh + $ride, 1)) h of travelling (limit $($rules.limits.travel_h_day))" }
+      if ($dh + $ride + $hours -gt $rules.limits.day_h) { $over += "$([math]::Round($dh + $ride + $hours, 1)) h in all (limit $($rules.limits.day_h))" }
       if ($over.Count) { if (Test-Text $day.over_limit) { Add-Note $v "OVER LIMIT, explained: $($over -join ', ')" } else { Add-Err $v "$($over -join ', '): change the day or explain it in 'over_limit'" } }
-      if ($leg / 60 -gt $rules.limits.drive_h_leg) { Add-Note $v "$([math]::Round($leg / 60, 1)) h of driving without a stop" }
-      if ($day.base) { $from = $day.base }
+      if ($go.leg / 60 -gt $rules.limits.drive_h_leg) { Add-Note $v "$([math]::Round($go.leg / 60, 1)) h of driving without a stop" }
     }
   }
+  if ($d -and $drives -and ($null -eq $d.driving)) { Add-Err "$did/destinazione.json" "'driving' is null, but a route is by car" }
 
   # extras
   if ($ex) {
@@ -310,7 +410,7 @@ function Test-Destination($did) {
       elseif ($q.block -and -not $blocks.ContainsKey($q.block) -and ($drafts -cnotcontains $q.block)) { Add-Err $w "'$($q.block)' does not exist" }
     }
   }
-  $script:count[$did] = "$($blocks.Count) blocks, $($drafts.Count) drafts, $(@($ro.routes | Where-Object { $null -ne $_ }).Count) routes, $($ctx.photos.Count) photos"
+  $script:count[$did] = "$($blocks.Count) blocks, $($drafts.Count) drafts, $($links.Count) links, $(@($ro.routes | Where-Object { $null -ne $_ }).Count) routes, $($ctx.photos.Count) photos"
 }
 
 # --- run ---

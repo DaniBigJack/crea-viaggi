@@ -1,8 +1,9 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "islanda",
   "name": "Islanda",
   "country": "Islanda",
+  "continent": "europa",
   "language": "islandese",
   "thanks": "Takk fyrir!",
   "timezone": "Atlantic/Reykjavik",
@@ -104,6 +105,7 @@
     ["Hvað kostar þetta?", "Quanto costa?"],
     ["Skál!", "Salute!"]
   ],
+  "entry": null,
   "driving": {
     "rules": [
       "Limiti: 50 km/h in paese, 80 sullo sterrato, 90 sull'asfalto.",

@@ -1,5 +1,5 @@
 {
-  "format": 1,
+  "format": 2,
   "style": "is",
   "cover": ["Il libro delle saghe", "Storie dell'isola dove le saghe sono nate, un capitolo per luogo."],
   "animal": { "k": "pulcinella", "testo": "Sul retro del libro, la pulcinella di mare: nessun altro paese ne ospita quante l'Islanda." },

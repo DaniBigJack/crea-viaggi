@@ -1,8 +1,9 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "albania-sud",
   "name": "Albania del Sud",
   "country": "Albania",
+  "continent": "europa",
   "language": "albanese",
   "thanks": "Faleminderit!",
   "timezone": "Europe/Tirane",
@@ -82,6 +83,7 @@
     ["Sa kushton?", "Quanto costa?"],
     ["Gëzuar!", "Salute!"]
   ],
+  "entry": null,
   "driving": {
     "rules": [
       "Limiti indicativi: 40 km/h in paese, 80 o 90 fuori, 110 in autostrada. Vale sempre il cartello.",

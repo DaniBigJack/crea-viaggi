@@ -1,8 +1,9 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "croazia",
   "name": "Croazia dei laghi",
   "country": "Croazia",
+  "continent": "europa",
   "language": "croato",
   "thanks": "Hvala!",
   "timezone": "Europe/Zagreb",
@@ -73,6 +74,7 @@
     ["Koliko košta?", "Quanto costa?"],
     ["Živjeli!", "Salute!"]
   ],
+  "entry": null,
   "driving": {
     "rules": [
       "Limiti: 50 km/h in paese, 90 fuori, 110 sulle superstrade, 130 in autostrada. Vale sempre il cartello.",

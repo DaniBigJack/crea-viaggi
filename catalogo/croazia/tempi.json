@@ -1,5 +1,5 @@
 {
-  "format": 1,
+  "format": 2,
   "sources": ["https://project-osrm.org/", "https://www.openstreetmap.org/copyright"],
   "checked_at": "2026-12-23",
   "points": ["ZAG", "smoljanac", "skradin", "slunj", "lokve", "zagabria", "hr-plitvice", "hr-veliki-slap", "hr-skradin", "hr-krka", "hr-visovac", "hr-vranjaca", "hr-cetina", "hr-zrmanja", "hr-rastoke", "hr-zeleni-vir", "hr-zagabria"],
