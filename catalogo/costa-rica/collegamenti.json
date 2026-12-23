@@ -1,0 +1,62 @@
+{
+  "format": 2,
+  "links": [
+    {
+      "id": "cr-barca-tortuguero",
+      "by": "boat",
+      "from": "la-pavona",
+      "to": "tortuguero",
+      "both_ways": true,
+      "hours": 1.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Pochi euro a persona, si paga in contanti in colón al molo; le fonti danno prezzi diversi. Il parcheggio custodito si paga a parte.",
+      "text": "Barca pubblica lungo il fiume La Suerte e i canali: a Tortuguero non arrivano strade. Dal molo parte alle 7:30, 12:30 e 16:30; dal villaggio alle 5:30, 9, 11 e 14:45. L'auto resta al molo.",
+      "warning": "Gli orari cambiano: si controllano il giorno prima. Si arriva al molo un'ora prima. Bagagli piccoli e un sacco impermeabile.",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/tortuguero-national-park",
+        "https://en.wikivoyage.org/wiki/Tortuguero"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-barca-drake",
+      "by": "boat",
+      "from": "sierpe",
+      "to": "drake",
+      "both_ways": true,
+      "hours": 1.5,
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "weather": true,
+      "cost_eur": 18.7,
+      "cost_note": "20 $ a persona nell'ottobre 2024. Il parcheggio a Sierpe costava circa 6 $ al giorno.",
+      "text": "Barca pubblica lungo il fiume Sierpe, tra le mangrovie, poi un tratto di mare. Da Sierpe parte alle 11:30 e alle 16; da Drake alle 7:15 e alle 14:30. L'auto resta a Sierpe: la strada per Drake è sterrata.",
+      "warning": "Alla foce ci sono onde: giubbotto addosso e telefono in un sacco impermeabile. Si sbarca sulla spiaggia. Il ritorno si prenota il giorno prima in albergo.",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Sierpe",
+        "https://www.visitcostarica.com/blog/what-you-need-know-discover-corcovado"
+      ],
+      "checked_at": "2026-12-23"
+    }
+  ]
+}

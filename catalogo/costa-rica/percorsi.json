@@ -1,0 +1,536 @@
+{
+  "format": 2,
+  "routes": [
+    {
+      "id": "cr-vulcano-nuvole-pacifico",
+      "name": "Vulcano, nuvole e Pacifico",
+      "text": "Il primo viaggio in Costa Rica: due notti ai piedi dell'Arenal, due nella foresta nebulosa e due al mare, con scimmie e bradipi. Poche ore di guida al giorno, tutte con la luce. È il viaggio giusto per l'inverno italiano.",
+      "photo": "arenal",
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "SJO",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a San José",
+          "art": "carreta",
+          "base": "san-jose",
+          "kind": "arrival",
+          "plan_b": "I voli arrivano spesso nel pomeriggio o la sera: si dorme vicino all'aeroporto e l'auto si ritira la mattina dopo.",
+          "stops": []
+        },
+        {
+          "title": "Il giardino delle siepi, poi il vulcano",
+          "art": "cascata",
+          "base": "la-fortuna",
+          "drive_h": 3.5,
+          "waiting": [
+            "cr-sarchi"
+          ],
+          "plan_b": "Se si è stanchi del volo la cascata si sposta alla mattina dopo: sono cinquecento gradini.",
+          "stops": [
+            {
+              "block": "cr-zarcero",
+              "at": "09:30"
+            },
+            {
+              "block": "cr-cascata-fortuna",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Sulla lava dell'Arenal",
+          "art": "arenal",
+          "base": "la-fortuna",
+          "plan_b": "Se il cono è coperto si cammina lo stesso: la lava è in basso. Con molta pioggia niente fiume: si sceglie una delle terme.",
+          "stops": [
+            {
+              "block": "cr-arenal",
+              "at": "08:00"
+            },
+            {
+              "block": "cr-terme",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Tra le cime degli alberi, poi il giro del lago",
+          "art": "ponti",
+          "base": "monteverde",
+          "drive_h": 3.5,
+          "plan_b": "L'ultima parte per Monteverde è in salita e a tratti sterrata. Si parte entro le 12, per arrivare con la luce.",
+          "stops": [
+            {
+              "block": "cr-mistico",
+              "at": "08:00"
+            }
+          ]
+        },
+        {
+          "title": "Dentro le nuvole",
+          "art": "nebbia",
+          "base": "monteverde",
+          "plan_b": "Se la riserva di Monteverde è piena si va a Santa Elena la mattina: senza guida non serve prenotare.",
+          "stops": [
+            {
+              "block": "cr-monteverde",
+              "at": "07:30"
+            },
+            {
+              "block": "cr-santa-elena",
+              "at": "13:00"
+            }
+          ]
+        },
+        {
+          "title": "I coccodrilli e le are",
+          "art": "ara",
+          "base": "manuel-antonio",
+          "drive_h": 4.2,
+          "plan_b": "Se si è stanchi ci si ferma solo al ponte dei coccodrilli e si arriva prima al mare.",
+          "stops": [
+            {
+              "block": "cr-carara",
+              "at": "11:30"
+            }
+          ]
+        },
+        {
+          "title": "Bradipi e spiagge chiare",
+          "art": "palme",
+          "base": "manuel-antonio",
+          "plan_b": "Il parco chiude un giorno alla settimana. Se capita oggi si sta sulla spiaggia pubblica di Espadilla, fuori dal parco, e si anticipa la visita o si sposta la data del viaggio.",
+          "stops": [
+            {
+              "block": "cr-manuel-antonio",
+              "at": "07:00"
+            }
+          ]
+        },
+        {
+          "title": "Ritorno a San José e volo",
+          "art": "ara",
+          "base": null,
+          "kind": "departure",
+          "drive_h": 3.2,
+          "plan_b": "Tre ore di strada fino all'aeroporto. Se il volo parte la mattina, l'ultima notte si dorme vicino a San José.",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "cr-caraibi-e-valli-antiche",
+      "name": "Caraibi e valli antiche",
+      "text": "L'altra Costa Rica: un villaggio senza strade tra i canali, il calypso di Puerto Viejo, una città perduta nella foresta e un vulcano sopra le nuvole. Funziona anche a settembre e ottobre, quando sul Pacifico piove di più.",
+      "photo": "canali",
+      "months": [
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "SJO",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a San José",
+          "art": "carreta",
+          "base": "san-jose",
+          "kind": "arrival",
+          "plan_b": "Si dorme in città o vicino all'aeroporto. Domani si parte presto: la barca non aspetta.",
+          "stops": []
+        },
+        {
+          "title": "In barca, dove finiscono le strade",
+          "art": "canali",
+          "base": "tortuguero",
+          "kind": "transfer",
+          "drive_h": 3.2,
+          "plan_b": "Tappa di più di tre ore con una pausa a metà: si parte alle 7:30. Se si perde la barca delle 12:30 ce n'è una alle 16:30, che arriva con il buio.",
+          "stops": [
+            {
+              "link": "cr-barca-tortuguero",
+              "at": "12:30"
+            }
+          ]
+        },
+        {
+          "title": "All'alba in canoa",
+          "art": "canali",
+          "base": "tortuguero",
+          "plan_b": "Se piove forte la guida sposta l'uscita al pomeriggio. A febbraio, marzo e aprile le tartarughe verdi non ci sono: sera libera.",
+          "stops": [
+            {
+              "block": "cr-canali",
+              "at": "06:00"
+            },
+            {
+              "block": "cr-tartarughe",
+              "at": "20:00"
+            }
+          ]
+        },
+        {
+          "title": "Dai canali al mare dei Caraibi",
+          "art": "palme",
+          "base": "puerto-viejo",
+          "kind": "transfer",
+          "drive_h": 4,
+          "plan_b": "È la tappa più lunga in auto, circa quattro ore: pausa per il pranzo a metà e arrivo prima delle 17. Se si è stanchi si dorme a Cahuita, venti minuti prima.",
+          "stops": [
+            {
+              "link": "cr-barca-tortuguero",
+              "at": "09:00",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Il corallo e i bradipi",
+          "art": "palme",
+          "base": "puerto-viejo",
+          "waiting": [
+            "cr-bradipi"
+          ],
+          "plan_b": "Con il mare mosso si cammina solo sul sentiero: è bello lo stesso, e gli animali ci sono.",
+          "stops": [
+            {
+              "block": "cr-cahuita",
+              "at": "08:00"
+            }
+          ]
+        },
+        {
+          "title": "In bici fino a dove finisce la strada",
+          "art": "palme",
+          "base": "puerto-viejo",
+          "waiting": [
+            "cr-jaguar-rescue"
+          ],
+          "plan_b": "Se piove si va in auto e ci si ferma tra uno scroscio e l'altro.",
+          "stops": [
+            {
+              "block": "cr-manzanillo",
+              "at": "08:30"
+            },
+            {
+              "block": "cr-puerto-viejo",
+              "at": "11:30"
+            }
+          ]
+        },
+        {
+          "title": "La città perduta",
+          "art": "pietre",
+          "base": "turrialba",
+          "drive_h": 4.7,
+          "waiting": [
+            "cr-pacuare"
+          ],
+          "plan_b": "Lunga mattina di strada: si parte entro le 8. Se si fa tardi si va dritti a Turrialba e Guayabo si vede domani alle 8.",
+          "stops": [
+            {
+              "block": "cr-guayabo",
+              "at": "12:30"
+            }
+          ]
+        },
+        {
+          "title": "La valle del caffè e la vecchia capitale",
+          "art": "carreta",
+          "base": "san-jose",
+          "waiting": [
+            "cr-tapanti",
+            "cr-lankester"
+          ],
+          "plan_b": "Con la pioggia si salta il giro del lago e si va prima a Cartago.",
+          "stops": [
+            {
+              "block": "cr-orosi",
+              "at": "09:30"
+            },
+            {
+              "block": "cr-cartago",
+              "at": "13:30"
+            }
+          ]
+        },
+        {
+          "title": "Sopra le nuvole, poi sotto terra",
+          "art": "cratere",
+          "base": "san-jose",
+          "plan_b": "Se la cima è chiusa o coperta si resta a San José: Museo Nazionale la mattina, tranne il lunedì, e Museo dell'Oro il pomeriggio.",
+          "stops": [
+            {
+              "block": "cr-irazu",
+              "at": "08:00"
+            },
+            {
+              "block": "cr-museo-oro",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Volo",
+          "art": "carreta",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Fino all'aeroporto sono pochi chilometri, ma il traffico di San José è pesante: si parte con molto anticipo.",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "cr-da-un-parco-all-altro",
+      "name": "Dal quetzal al tapiro",
+      "text": "Il viaggio grande, in quindici giorni: il quetzal all'alba, la coda di balena di Uvita, le sfere di pietra, il Corcovado in barca, poi la foresta nebulosa e il vulcano Arenal. Ogni tanto un pomeriggio vuoto, perché serve.",
+      "photo": "corcovado",
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "difficulty": 3,
+      "wild": 4,
+      "vehicle": "car",
+      "airport": "SJO",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a San José",
+          "art": "carreta",
+          "base": "san-jose",
+          "kind": "arrival",
+          "plan_b": "Si dorme in città o vicino all'aeroporto e l'auto si ritira la mattina dopo.",
+          "stops": []
+        },
+        {
+          "title": "Salendo verso le montagne",
+          "art": "nebbia",
+          "base": "dota",
+          "drive_h": 3,
+          "plan_b": "Con la nebbia fitta si salta il parco e si scende a San Gerardo prima, piano: la strada è ripida.",
+          "stops": [
+            {
+              "block": "cr-cartago",
+              "at": "09:00"
+            },
+            {
+              "block": "cr-los-quetzales",
+              "at": "12:00"
+            }
+          ]
+        },
+        {
+          "title": "Il quetzal all'alba, poi il mare",
+          "art": "quetzal",
+          "base": "uvita",
+          "drive_h": 3.5,
+          "plan_b": "Se il quetzal non si fa vedere si può riprovare dopo colazione. Si parte comunque entro le 12:30, per arrivare con la luce.",
+          "stops": [
+            {
+              "block": "cr-san-gerardo",
+              "at": "05:45"
+            }
+          ]
+        },
+        {
+          "title": "La coda di balena",
+          "art": "coda",
+          "base": "uvita",
+          "waiting": [
+            "cr-nauyaca",
+            "cr-isla-cano"
+          ],
+          "plan_b": "L'ora vera dipende dalla marea: si chiede ieri e si scambiano barca e passeggiata. Se il mare è mosso, niente barca.",
+          "stops": [
+            {
+              "block": "cr-marino-ballena",
+              "at": "08:30"
+            },
+            {
+              "block": "cr-balene",
+              "at": "12:30"
+            }
+          ]
+        },
+        {
+          "title": "Le sfere di pietra e la barca per Drake",
+          "art": "sfere",
+          "base": "drake",
+          "plan_b": "Il lunedì Finca 6 è chiusa: si va dritti a Sierpe. Se si perde la barca delle 11:30 c'è quella delle 16. Con mare grosso si dorme a Sierpe.",
+          "stops": [
+            {
+              "block": "cr-sfere",
+              "at": "08:30"
+            },
+            {
+              "link": "cr-barca-drake",
+              "at": "11:30"
+            },
+            {
+              "block": "cr-baia-drake",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Corcovado, la foresta intera",
+          "art": "giungla",
+          "base": "drake",
+          "plan_b": "Se la barca non esce si cammina lungo la costa di Drake e si prova domani, rinunciando a un giorno a Quepos.",
+          "stops": [
+            {
+              "block": "cr-corcovado",
+              "at": "06:00"
+            }
+          ]
+        },
+        {
+          "title": "Fiume, mare e riposo",
+          "art": "palme",
+          "base": "manuel-antonio",
+          "kind": "transfer",
+          "drive_h": 2.3,
+          "plan_b": "Se la barca della mattina è piena o il mare è mosso si prende quella delle 14:30, ma allora si dorme a Uvita: non si guida con il buio.",
+          "stops": [
+            {
+              "link": "cr-barca-drake",
+              "at": "07:15",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Bradipi e spiagge chiare",
+          "art": "palme",
+          "base": "manuel-antonio",
+          "plan_b": "Il parco chiude un giorno alla settimana: se capita oggi si scambia con la spiaggia e si sposta la visita al pomeriggio di ieri o a domani mattina presto.",
+          "stops": [
+            {
+              "block": "cr-manuel-antonio",
+              "at": "07:00"
+            }
+          ]
+        },
+        {
+          "title": "Le are, poi su tra le nuvole",
+          "art": "ara",
+          "base": "monteverde",
+          "drive_h": 4.5,
+          "plan_b": "Se si è stanchi ci si ferma solo al ponte dei coccodrilli: la salita a Monteverde si fa con la luce.",
+          "stops": [
+            {
+              "block": "cr-carara",
+              "at": "09:30"
+            }
+          ]
+        },
+        {
+          "title": "Dentro le nuvole",
+          "art": "nebbia",
+          "base": "monteverde",
+          "plan_b": "Se la riserva di Monteverde è piena si va a Santa Elena la mattina: senza guida non serve prenotare.",
+          "stops": [
+            {
+              "block": "cr-monteverde",
+              "at": "07:30"
+            },
+            {
+              "block": "cr-santa-elena",
+              "at": "13:00"
+            }
+          ]
+        },
+        {
+          "title": "Il giro del lago",
+          "art": "cascata",
+          "base": "la-fortuna",
+          "drive_h": 3.5,
+          "plan_b": "Se si arriva tardi la cascata si sposta: chiude le sue scale nel pomeriggio e vuole due ore.",
+          "stops": [
+            {
+              "block": "cr-cascata-fortuna",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Sulla lava dell'Arenal",
+          "art": "arenal",
+          "base": "la-fortuna",
+          "plan_b": "Se il cono è coperto si cammina lo stesso: la lava è in basso. Con molta pioggia niente fiume: si sceglie una delle terme.",
+          "stops": [
+            {
+              "block": "cr-arenal",
+              "at": "08:00"
+            },
+            {
+              "block": "cr-terme",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Il fiume azzurro",
+          "art": "celeste",
+          "base": "la-fortuna",
+          "waiting": [
+            "cr-cano-negro"
+          ],
+          "plan_b": "Se ieri ha piovuto molto si chiede prima di partire: l'acqua può perdere il colore. In quel caso, giornata lenta a La Fortuna.",
+          "stops": [
+            {
+              "block": "cr-rio-celeste",
+              "at": "09:30"
+            }
+          ]
+        },
+        {
+          "title": "L'ultimo ponte",
+          "art": "ponti",
+          "base": "san-jose",
+          "drive_h": 4,
+          "plan_b": "Con nebbia o pioggia forte in montagna si salta Zarcero e si parte prima: si arriva a San José entro le 17.",
+          "stops": [
+            {
+              "block": "cr-mistico",
+              "at": "07:30"
+            },
+            {
+              "block": "cr-zarcero",
+              "at": "13:00"
+            }
+          ]
+        },
+        {
+          "title": "Volo",
+          "art": "carreta",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Se il volo è di pomeriggio c'è tempo per il Museo dell'Oro la mattina, sotto la piazza del teatro.",
+          "stops": []
+        }
+      ]
+    }
+  ]
+}
