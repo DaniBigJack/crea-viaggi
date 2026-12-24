@@ -1,5 +1,5 @@
 // Prove dell'abbinamento: i casi con una risposta precisa su quattro percorsi fissi, le regole generali su tutto il catalogo. Uso: node strumenti/prova-abbina.js
-const fs = require('fs'), path = require('path'), A = require('../abbina.js');
+const fs = require('fs'), path = require('path'), A = require('../abbina.js'), C = require('../componi.js');
 const dir = path.join(__dirname, '..', 'catalogo');
 let ok = 0, ko = 0;
 const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto))); };
@@ -8,7 +8,9 @@ const leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 
 // Serve catalogo/sommario.json aggiornato: prima si lancia build.ps1
 A.carica(leggi).then(async cat => {
-  const intero = { regole: await leggi('regole.json'), destinazioni: await Promise.all((await leggi('indice.json')).destinations.map(id => A.completa(leggi, id))) };
+  // Il catalogo intero come lo vede l'app: anche il costo al giorno si calcola qui (Componi.prezza), nel sommario lo scrive build.ps1
+  const regole = await leggi('regole.json'), prezzata = async id => { const D = await A.completa(leggi, id), tempi = await leggi(id + '/tempi.json'); return { ...D, routes: D.routes.map(x => C.prezza(x, D, tempi, regole.limits.local_min)) }; };
+  const intero = { regole, destinazioni: await Promise.all((await leggi('indice.json')).destinations.map(prezzata)) };
   const R = cat.regole.matching, base = { mese: 7, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
   // Una destinazione o un percorso nuovo può dare, giustamente, un'altra risposta a questi casi: qui contano solo questi quattro percorsi
   const fisse = ['albania-sud', 'croazia', 'islanda'], percorsi = ['al-canyon-riviera', 'hr-laghi-canyon', 'is-ring-road', 'is-selvaggia'];
