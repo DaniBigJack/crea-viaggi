@@ -14,17 +14,17 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `costa-rica` | 28 | 12 | 3 |
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 
-## Flights and nights: ready, **not online** (24 December 2026)
+## Flights and nights: online since 24 December 2026
 
-Branch `claude/voli-e-notti` (it contains `main` with the PDF). Everything is built and checked; it waits for Daniele's ok to publish. Design and Daniele's five decisions: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`, section 9, do not ask again.
+Published with Daniele's ok. The app does not use the new facts yet: see "Requests to the app chat". Design and Daniele's five decisions: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`, section 9, do not ask again.
 
-**On this branch**
+**What is there**
 
 - Validator, `prova-valida.ps1`, `FORMATO.md` and `flights` in `regole.json`. All new keys are optional, `format` stays 2, no app code changed.
 - `sleep` for all 70 bases; `open` for the places of the first two and last two days; `driving.dark` and `entry.border` for all seven; `utc_h` for Morocco; `leave_before` and `keep` for New Zealand.
 - Six variants: `bergen` and `contrario` for `no-fiordi-grande-traversata` and `no-bergen-alesund`; `christchurch` and `contrario` for `nz-alpi-e-fiordi`.
-- **The only change to a route already online:** `is-ring-road` day 10, Dyrhólaey at 09:00 instead of 08:50. guidetoiceland.is says that in the nesting season parts may be closed from about 19:00 to 9:00. The rest of the day still fits.
-- Not here: `airports[]` (`before_min`, `to_town`, `sleep`). They belong to `claude/voli-e-notti-aeroporti`, which did not exist yet. The app uses the careful numbers of `flights` meanwhile.
+- **The only change that people see now**, besides two corrected texts (below): `is-ring-road` day 10, Dyrhólaey at 09:00 instead of 08:50. guidetoiceland.is says that in the nesting season parts may be closed from about 19:00 to 9:00. The rest of the day still fits.
+- Not here: `airports[]` (`before_min`, `to_town`, `sleep`). They belong to `claude/voli-e-notti-aeroporti`: the chat "Catalogue: airports" waits for Daniele's permission on screen to open the airport sites. The app uses the careful numbers of `flights` meanwhile.
 
 **The check with fresh eyes**
 
@@ -69,7 +69,7 @@ Rules used:
 
 - `no-bergen-alesund`, `bergen`: it could not lose Trollstigen, which is on the cover, so days 6 to 10 are written again. The opposite directions keep all the places.
 - `nz-alpi-e-fiordi`, `christchurch`: 10 days instead of 9. It loses Queenstown and gains the Moeraki boulders. The last two days have 3.9 and 5.1 hours of driving (the limit is 5.5).
-- `nz-alpi-e-fiordi`, `contrario`: looked at again, it holds. The visit of Christchurch is left out, because its online text says "il posto giusto per il primo giorno, con il fuso orario ancora addosso", and here it would be day 8.
+- `nz-alpi-e-fiordi`, `contrario`: looked at again, it holds. The visit of Christchurch is on day 8 at 14:00, after 3.7 hours of driving from Tekapo, and ends by 16:30 (the Arts Centre closes at 17).
 
 **Proof that nothing else changed**
 
@@ -79,21 +79,12 @@ Rules used:
 - One trip per destination at 390x844, on a local server without internet: Programma, Mappa and Info open without errors.
 - **Not tested:** the online map and the shared database (blocked in that test), a real phone, Windows PowerShell 5.1, and the `search` words on a booking site. Nothing in the app uses the new facts yet.
 
-**For Daniele to decide**
+**Corrected at publication, with Daniele's ok**
 
-1. Publish? Users will notice only Dyrhólaey at 09:00, until the app chat has done its part.
-2. A more general sentence in the text of `nz-christchurch`, so that the visit can go back into `contrario`?
-3. The price note of `hr-plitvice`, online, says "25 € dopo le 16" for June to September. The park says after 16 from June to August, after 15 in September. Correct it at the next publication?
-4. Allow the airport sites and one booking site in the cloud environment (already agreed; the button is theirs).
+- `nz-christchurch`: the text no longer says that it is for the first day, so the visit is back in the variant `contrario`.
+- `hr-plitvice`, price note: 25 € after 16:00 from June to August, after 15:00 in September. Read again on the park's price list (2026) on 24 December. The 2027 list was not out.
 
-**To publish, only after Daniele's ok**
-
-1. `git fetch origin main` and merge it into `claude/voli-e-notti`. If `claude/voli-e-notti-aeroporti` is finished, merge it too and run the checks above again.
-2. `strumenti/build.ps1`: it writes `sw.js` (and `sommario.json`, which should not change).
-3. `node strumenti/prova-abbina.js`, `node strumenti/prova-componi.js`, and `strumenti/prova-valida.ps1` in parts (`-Part 1 -Of 4` ... at the same time).
-4. Open `is-ring-road` at 390x844 and look at day 10.
-5. Update this file, commit, push to the branch, then to `main`. Never force.
-6. Check that the live site has the new version.
+**Checks at publication:** `build.ps1` nothing refused; `prova-valida.ps1` 4 parts, all passed; `prova-componi.js` 32 of 32; `prova-abbina.js` 22 of 22; the app at 390x844.
 
 ## How the four destinations of 24 December were made
 
@@ -192,8 +183,10 @@ Requests to the app chat:
 
 ## Next
 
-1. Flights and nights: Daniele's ok, then publish. Fill in `airports[]` (chat "Catalogue: airports") when the airport sites are allowed. Then the app chat.
-2. From its numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
+1. Japan, Kyoto and Osaka (`giappone-kansai`), chosen by Daniele on 24 December 2026: branch `claude/giappone-kansai`.
+2. Iceland: photos for 47 drafts, then the new days: branch `claude/islanda-bozze`. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
+3. Fill in `airports[]` when the airport sites are allowed. The app chat has its requests below.
+4. From the numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
 
 ## Gaps
 
