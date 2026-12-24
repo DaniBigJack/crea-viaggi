@@ -45,7 +45,8 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `persone` (1 to 12) and `citta` (a key of `CITTA` in `abbina.js`) are asked in the preview, after the choice. They may be missing: older trips, or "Un'altra, o non lo so ancora". They go in the things to book and in the total cost, when the cost per day is known. The app has no flight data and says so.
 - `abbina.js`: from six answers to proposals. Calculations only. Reads only `catalogo/sommario.json`, so the app opens fast with any number of destinations.
 - `scena.js`: the photo behind the questions. See "The look".
-- `crea.js`: questions, proposals, preview, "Quando parti?", "I tuoi viaggi".
+- `crea.js`: questions, proposals, preview, "I tuoi viaggi".
+- `dettagli.js`: the form "Gli ultimi dettagli" (day of arrival, how many, city, flight times and what they change). Used by `crea.js` before the trip exists and by `app.js` to change it. See "Changing a created trip".
 - `database.js`: created trips in Firestore, through its web service (no library). `config.js`: which Firebase project (public values).
 - `viaggi.js`: the old address (`destination.route.date.answers`), the list on this phone, the offline copy.
 - `daniele.js`: the created trips, for Daniele only, after Google sign-in. The only page that loads the Firebase library (`vendor/firebase-*`).
@@ -90,7 +91,7 @@ The web key is public by design and **protects nothing by itself**: the database
 
 ## Known points
 
-- Flight times can be typed only before the trip is created: a created trip cannot be changed. Who buys the tickets later must create it again. The six answers stay on the phone, so it is quick, but games and ticks start again.
+- Flight times can be typed only before the trip is created. Changing them later is ready but **off**: see "Changing a created trip".
 - The app already shows `tip`, `guide` and `pickup`, but no real place has them yet: look at the first ones. `tested` on a route is not shown.
 - For phase 5: "Cerca i voli" opens Google Flights, only when it is tapped, with airports and dates.
 - For phase 5: "Chiedi a Daniele" opens WhatsApp (Meta), and Daniele then sees the phone number of who writes.
@@ -112,10 +113,10 @@ Final check of phase 5, 24 December 2026, on the version with the new look and "
 
 **What was checked**
 
-- Database rules: `prova-regole.js`, now 72 of 72. The new cases are of somebody who has only the link and tries to rewrite, empty or delete the trip, and of malformed trips. On the real database, reading only: nobody can list trips, count them or see who the organiser is.
+- Database rules: `prova-regole.js`, 72 of 72 that day. The new cases are of somebody who has only the link and tries to rewrite, empty or delete the trip, and of malformed trips. On the real database, reading only: nobody can list trips, count them or see who the organiser is.
 - Texts, links and data that come from an address or from the database are cleaned before they are shown. The three outside libraries are the official files, without known problems on that day (Firebase 13.5.1, jsPDF 4.2.1, MapLibre 5.24.2).
 - The whole history of the repository, all branches: no keys (except the public web key), no emails, no trip links.
-- The code of a trip is not sent to other sites. The creator's key goes only to the database, and only to delete.
+- The code of a trip is not sent to other sites. The creator's key goes only to the database, and only to delete (and to change the trip, when that is switched on).
 - The whole app with the rule on: Chromium, and WebKitGTK, which has the same engine as Safari. Questions, trip, map, 3D, PDF, calendar, book, games, weather: nothing of ours was blocked, and the attacks tried were.
 
 Safari's engine without an iPhone: `apt-get install webkit2gtk-driver xvfb`, then `WebKitWebDriver`. It is close, not the same: a real iPhone is still needed.
@@ -265,6 +266,26 @@ Online since 24 December 2026:
 - "ad" before a word that starts with "a" was already online.
 
 The privacy page and the final security check of phase 5 are done. What comes next is decided by the overview chat, in the mailbox. AI trips stay paused. `closed_days` waits for the format.
+
+## Changing a created trip
+
+**Ready since 24 December 2026, switched off** (`CAMBIA = false` in `config.js`). With it, who created a trip can change the day of arrival, the flight times, how many people and the city, from Programma or Info ("Cambia i dettagli"), until the trip ends. The route and the six answers stay: for another month a new trip is needed. The link stays the same.
+
+It needs the new rules in `strumenti/regole-database.rules` (the part `prove`), and **the console still has the old ones**: with those the database refuses the change. To switch it on, in this order:
+
+1. Daniele copies the whole file into the Firebase console (Firestore Database, Rules, Publish). The new rules allow everything that the old ones allowed, so nothing breaks while the switch is off.
+2. The app chat tries it on the real database with a test trip: create, change, read again, delete.
+3. `CAMBIA = true`. The texts of the privacy page, of Info and of "Salva il tuo link" change by themselves: Daniele agrees to the new sentences of the privacy page first (they are in `privacy.js`, where `CAMBIA` is).
+
+How it works:
+
+- **The key is never stored where somebody can read it.** `Database.aggiorna()` writes two documents together: the change, and `prove/<code>` with the key and the time. The rules compare the key with its hash. Nobody can read `prove`, and the app removes it right after. One left behind is worth nothing: it counts only in the same write. It can be created and never updated, because its time could be refreshed without knowing the key (the tests found it).
+- The rules also accept a change of `variante` (another airport). The form does not offer it yet: no second paste is needed when it does.
+- **Other phones** get the change the next time they open the trip online. With a slow network the old programme opens first, then the page loads again once. For that day Programma says "Il viaggio è cambiato".
+- **What people have marked** (`riporta()` in `viaggi.js`): stamps, missions and quiz follow the same thing when the days move. A thing to do comes undone when its dates or its number of people have changed: a bed booked for the wrong night must be looked at again. After a correction in the catalogue the ticks stay.
+- During the trip only the return flight can be changed.
+
+Checked on 24 December 2026: rules on the emulator 100 of 100; `prova-componi.js` 108 of 108; from start to end with the real rules on the emulator, two phones, three routes, 390 and 320 px, light and dark, also without network and with a slow one. The form for a new trip was compared with the one online on 27 routes, 19 steps each: same texts, same limits, same data written. Not tried: a real iPhone, the real database.
 
 ## Cost per day
 
