@@ -15,9 +15,9 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
-When `claude/percorsi-nuovi` is online the routes become: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
+Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
 
-## Ten more routes from the places already ready (24 December 2026): branch `claude/percorsi-nuovi`, not online yet
+## Ten more routes from the places already ready: online since 24 December 2026
 
 **Why.** Fewer people who answer the six questions and get no trip. No new places, no new photos, no limit in `regole.json` changed. Counted with `abbina.js` on all 29,700 answers (4 to 14 days, 12 months, 3 budgets, 3 climates, 5 levels of wild, 5 of effort).
 
