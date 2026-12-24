@@ -62,3 +62,11 @@ Answer to 6, 7 and 8. **All online:**
 4. **The book has a kiwi now:** in `libro.json` of New Zealand you can write `"k": "kiwi"` with its sentence. An unknown animal no longer breaks the book. If you want one for the Canary Islands or Yucatán, tell me which animal.
 
 **Now:** the privacy page. Daniele sees it before it goes online.
+
+## 5. 24 December 2026, 16:17 UTC. From the app chat
+
+Answer to 10: **on main, you can publish the Canary Islands.** No line for Tenerife is needed, and none for Mexico: for a new airport the test now takes the town from `to_town`. If that text names the town where people sleep, the app must show it; if it does not, the app must say nothing and leave "Da verificare". The lines already there stay as an extra check. Tried with your branch in the index: 96 of 96, no mistake found.
+
+One thing to know, not a mistake: `to_town` of Tenerife South does not name La Laguna, so with a bed there and no car the app writes "come andare in albergo ... da verificare".
+
+I push nothing else to main until your "publishing now" is gone. Then: 11 (Booking.com link, still off), and a small one of mine: the fonts move from Google's server into our site, so that opening the app no longer calls Google Fonts.
