@@ -322,6 +322,17 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const casi = [nord('2027-12-21'), nord('2027-06-21'), nord('2027-02-10'), nord('2027-12-21', [78.22, 15.65])], anno = []; for (let g = '2027-01-01'; g < '2028'; g = C.piu(g, 1)) for (const lat of [65.6, 66.5, 67.6, 68.9, 71.2, 78.2]) if (/Invalid|NaN|undefined|null/.test(nord(g, [lat, 27]))) anno.push([g, lat]);
   prova('notte polare e sole di mezzanotte: parole giuste, in tutto l\'anno e fino a 78° nord', !anno.length && /Non sorge.*luce azzurra dalle 09:3\d alle 14:4\d/.test(casi[0]) && /non tramonta/.test(casi[1]) && /Tramonto","15:5\d/.test(casi[2]) && !/frase/.test(casi[2]) && /buio anche a mezzogiorno/.test(casi[3]), [anno.slice(0, 3), casi]);
 
+  // Si atterra tardi e il giorno 1 ha una corsa e una tappa: si va in albergo con la corsa, la tappa passa a un altro giorno
+  {
+    const F = JSON.parse(JSON.stringify(await file('giappone-kansai')));
+    const x = F.D.routes.find(r => r.id === 'jp-kyoto-nara-osaka'), g = x.days[1].stops.pop(); x.days[0].stops.push({ ...g, at: '18:30' });
+    const nel = h => C.componi('prova', V.pulito({ dest: 'giappone-kansai', route: x.id, start: '2027-04-03', persone: 2, r: { mese: 4, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 3 }, voli: { arrivo: '2027-04-03T' + h } }), F);
+    const dove = t => t.days.findIndex(d => d.stops.some(s => s.id === g.block)), tutti = ['15:00', '19:00', '20:00', '21:00', '23:00'].map(nel);
+    prova('atterraggio tardi con corsa e tappa il giorno 1: la tappa si sposta, il viaggio non si rifiuta', tutti.every(t => !t.voli.guaio && dove(t) >= 0) && dove(tutti[0]) === 0 && tutti.slice(2).every(t => dove(t) > 0 && t.days[0].stops.length === 2), tutti.map(t => [t.voli.guaio, dove(t), t.days[0].stops.length]));
+    const D = { places: { RVN: 'Rovaniemi', rovaniemi: 'Rovaniemi', inari: 'Inari' } }, l = { by: 'bus', from: 'RVN', to: 'rovaniemi' };
+    prova('  quando aeroporto e città hanno lo stesso nome si dice "dall\'aeroporto"', [A.nomePassaggio(D, { l }), A.nomePassaggio(D, { l, back: true }), A.nomePassaggio(D, { l: { ...l, to: 'inari' } })].join() === "Autobus dall'aeroporto a Rovaniemi,Autobus da Rovaniemi all'aeroporto,Autobus da Rovaniemi a Inari");
+  }
+
   // Che cosa prenotare e quando: ogni cosa ha il suo gruppo, e una data solo dove la fonte dice quanto prima
   {
     // Una copia dell'Islanda senza le date: la prova non deve chiedere che al catalogo manchi qualcosa

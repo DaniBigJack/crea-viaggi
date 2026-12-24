@@ -21,7 +21,9 @@
 
   // "Treno da Tokyo a Kyoto"
   const MEZZI = { train: 'Treno', bus: 'Autobus', ferry: 'Traghetto', boat: 'Battello', flight: 'Volo', transfer: 'Trasferimento', cable_car: 'Funivia' };
-  const nomePassaggio = (D, { l, back }) => { const [a, z] = back ? [l.to, l.from] : [l.from, l.to]; return `${MEZZI[l.by]} da ${D.places[a]} ${prepA(D.places[z])} ${D.places[z]}`; };
+  const nomePassaggio = (D, { l, back }) => { const [a, z] = back ? [l.to, l.from] : [l.from, l.to], uguali = D.places[a] === D.places[z], volo = x => /^[A-Z]{3}$/.test(x);
+    // L'aeroporto spesso si chiama come la città: "da Rovaniemi a Rovaniemi" non dice niente
+    return `${MEZZI[l.by]} ${uguali && volo(a) ? 'dall\'aeroporto' : 'da ' + D.places[a]} ${uguali && volo(z) ? 'all\'aeroporto' : prepA(D.places[z]) + ' ' + D.places[z]}`; };
 
   // Come si conosce un luogo: lo ha visitato Daniele, o viene solo dalle fonti. Nel sommario c'è "visited", nel catalogo intero "level"
   const LIVELLI = { visited: 'Visitato da Daniele', researched: 'Da fonti controllate' };
