@@ -653,7 +653,7 @@ Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `research
 
 ## Finnish Lapland (`lapponia-finlandese`): ready for a second check, not online
 
-Branch `claude/inverno-nord`, 24 December 2026. 9 ready places, 18 drafts, 6 links, 3 routes, all without a car. Months: December to March.
+Branch `claude/inverno-nord`, 24 December 2026. 8 ready places, 19 drafts, 6 links, 3 routes, all without a car. Months: December to March.
 
 **Why Finnish Lapland and not Tromsø:** official pages open and up to date for winter 2026/2027 (Finavia, VR, Eskelinen, Metsähallitus, Meteorological Institute, Siida, Sámi Parliament), marked and groomed winter trails near towns with a bus, and a new country for the app.
 
@@ -665,19 +665,19 @@ Branch `claude/inverno-nord`, 24 December 2026. 9 ready places, 18 drafts, 6 lin
 
 **The app chat must fix this BEFORE it goes online:** `sun()` in `app.js` has no case for the polar night. `cw > 1` gives "Invalid Date" and "NaNhNaN" in Programma (seen at 390x844: `fi-inari-sami` in December and early January, `fi-grande-nord` in December). `sole()` in `voli.js` already handles it. The sun does not rise in Saariselkä from about 3 December to 8 January, in Inari until 9-10 January: better to say that the sun does not rise and that there are a few hours of twilight. Until then one test of `prova-componi.js` fails ("ore di luce", 136 of 137). Tried in a copy: after the line `if (cw < -1)`, add `if (cw > 1) return { rise: '—', set: '—', len: '0h', h: 0 };`, and in the test skip `x.h === 0` like `24`. Then 137 of 137, and all the pages are clean.
 
-**Checks, with `main` of 24 December merged in:** `valida.ps1` all 11 destinations OK; `build.ps1` OK; `prova-voli.js` 116 of 116; `prova-abbina.js` 24 of 24; `prova-costi.js` 18 of 18; `prova-componi.js` 136 of 137, see above. The three routes at 390x844 in each of their four months: only the polar night error. `prova-regole.js` not run: it needs the database emulator. Answers without a trip: from 8% to 7% of all; cold, 4 days, December to March: from 11% to 0%.
+**Checks, with `main` at `6d8defc` merged in:** `valida.ps1` all 11 destinations OK; `build.ps1` OK; `prova-voli.js` 116 of 116; `prova-abbina.js` 24 of 24; `prova-costi.js` 18 of 18; `prova-valida.ps1` 273 of 273; `prova-componi.js` 136 of 137, see above. The three routes at 390x844 in each of their four months: only the polar night error. `prova-regole.js` not run: it needs the database emulator. Answers without a trip: from 8% to 7% of all; cold, 4 days, December to March: from 11% to 0%.
 
 **Other requests to the app chat**
 - `official_domains`: finavia.fi, luontoon.fi, ilmatieteenlaitos.fi, samediggi.fi, siida.fi, visitrovaniemi.fi, laplandnorth.fi, yllas.fi, arktikum.fi, eskelisen.fi, if they are not there yet.
 - A route without a car, day 1 with a ride and one stop: a landing from 20:00 is refused with "arrivereste in albergo troppo tardi", also when the stop can move to another day (`solo()` in `arrivo()` looks at the written day, not at what is left). Avoided here: day 1 has only the ride.
 - Closing days that hold only in some months (Arktikum: Monday from March) are only in `warning` and `plan_b`.
 
-**A fourth route waits for photos:** `fi-yllas-sette-colline` (5 days, effort 2, January to March, KTT, base Äkäslompolo). It is complete in `percorsi.json` of commit `1ce0036`, but only `fi-kuertunturi` has a free photo. It needs `fi-lago-akaslompolo`, `fi-varkaankuru` and `fi-yllas-cima`. Base, airport and bus are already in the files.
+**A fourth route waits for photos:** `fi-yllas-sette-colline` (5 days, effort 2, January to March, KTT, base Äkäslompolo). It is complete in `percorsi.json` of commit `1ce0036`, but none of its places has a good free photo: `fi-lago-akaslompolo`, `fi-varkaankuru`, `fi-kuertunturi` and `fi-yllas-cima`. Base, airport and bus are already in the files.
 
-**Photos** (9, all from Flickr: 5 CC BY 2.0, 1 CC BY 4.0, 2 CC BY-SA 2.0, 1 public domain mark). Licence read on each page, each picture looked at.
-- 13 drafts are complete and miss only the photo: giardino-artico, korundi, ounasvaara, vikakongas, kaunispaa, kiilopaa, savusauna, tankavaara, sajos, renne, varkaankuru, lago-akaslompolo, yllas-cima. The ones for a written route are in `waiting` on their day.
+**Photos** (8, all from Flickr: 5 CC BY 2.0, 1 CC BY 4.0, 1 CC BY-SA 2.0, 1 public domain mark). Licence read on each page, each picture looked at.
+- 14 drafts are complete and miss only the photo: kuertunturi (the free ones by kooikkari carry the author's mark), giardino-artico, korundi, ounasvaara, vikakongas, kaunispaa, kiilopaa, savusauna, tankavaara, sajos, renne, varkaankuru, lago-akaslompolo, yllas-cima. The ones for a written route are in `waiting` on their day.
 - About 140 Flickr pages opened, no refusal. Almost everybody there keeps all rights: visbeek, photoshopnogo, Captures.ch, Jon Jikkas, Travelling Slonik, Lauri Sten, Kybernautti, Raino Lampinen, Northern Adventures, Jani Ylinampa, saariselka, fotogenik-eu: do not open them again. Ninara, Timo Newton-Syms, Markus Trienke and kooikkari share freely.
-- Weak: `aalto` (inside of the library, May), `kuertunturi` (snowy branches out of focus in front; in no route), `juutua` (snow and ice, but taken on 9 May). `sajos` has a free photo by Ninara (50154603882), taken in summer: left out because the trip is in winter.
+- Weak: `aalto` (inside of the library, May), `juutua` (snow and ice, but taken on 9 May). `sajos` has a free photo by Ninara (50154603882), taken in summer: left out because the trip is in winter.
 
 **Uncertain or not known**
 - Prices not found: Rovaniemi airport bus, bus Rovaniemi-Saariselkä, transfer Inari-Saariselkä, transfer Ivalo airport-Inari (on request), bus Kittilä-Äkäslompolo. Known: Eskelinen Ivalo-Saariselkä 15 EUR. No `prices` for the cost per day yet.
