@@ -1,0 +1,535 @@
+{
+  "format": 2,
+  "id": "canarie-tenerife-gomera",
+  "name": "Canarie: Tenerife e La Gomera",
+  "country": "Spagna",
+  "continent": "europa",
+  "language": "spagnolo",
+  "thanks": "¡Gracias!",
+  "timezone": "Atlantic/Canary",
+  "currency": {
+    "code": "EUR",
+    "symbol": "€",
+    "name": "euro",
+    "per_eur": 1,
+    "checked_at": "2026-12-24"
+  },
+  "text": "Un vulcano di 3.700 metri in mezzo all'oceano, piscine nate dalla lava, balene tutto l'anno e un'isola piccola con un bosco di milioni di anni fa. È il viaggio per cercare il sole d'inverno senza lasciare l'Europa.",
+  "cover": "roques-belvedere",
+  "categories": {
+    "mare": "Mare",
+    "vulcano": "Vulcano",
+    "cammino": "Cammino",
+    "natura": "Natura",
+    "villaggio": "Villaggi",
+    "storia": "Storia",
+    "citta": "Città",
+    "giardino": "Giardino",
+    "animali": "Animali",
+    "tradizione": "Tradizione"
+  },
+  "counters": [
+    [
+      "soste sul mare",
+      [
+        "mare"
+      ]
+    ],
+    [
+      "villaggi",
+      [
+        "villaggio"
+      ]
+    ],
+    [
+      "vulcano",
+      [
+        "vulcano"
+      ]
+    ]
+  ],
+  "labels": [
+    [
+      "Los Cristianos",
+      28.0524,
+      -16.716,
+      "c"
+    ],
+    [
+      "Puerto de la Cruz",
+      28.4141,
+      -16.548,
+      "c"
+    ],
+    [
+      "La Laguna",
+      28.4886,
+      -16.314,
+      "c"
+    ],
+    [
+      "Teide",
+      28.2723,
+      -16.6425,
+      "c"
+    ],
+    [
+      "San Sebastián",
+      28.0906,
+      -17.1116,
+      "c"
+    ],
+    [
+      "Valle Gran Rey",
+      28.0926,
+      -17.3357,
+      "c"
+    ]
+  ],
+  "airports": [
+    {
+      "code": "TFS",
+      "name": "Tenerife Sud",
+      "ll": [
+        28.0444,
+        -16.5725
+      ],
+      "before_min": null,
+      "to_town": "Autobus TITSA: la linea 40 va a Los Cristianos e Costa Adeje, la 10 a Santa Cruz, la 343 a Puerto de la Cruz e la 711 fa il giro di notte. In auto Los Cristianos è a meno di mezz'ora.",
+      "sleep": {
+        "area": "El Médano, il paese sul mare vicino all'aeroporto",
+        "why": "È un piccolo paese con una grande spiaggia, a 6 chilometri dall'aeroporto. C'è spesso vento forte.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "El Médano, Tenerife",
+        "ll": [
+          28.0442,
+          -16.5389
+        ],
+        "sources": [
+          "https://www.webtenerife.co.uk/what-to-do/routes/driving/vilaflor/"
+        ],
+        "checked_at": "2026-12-24"
+      },
+      "sources": [
+        "https://titsa.com/index.php/en/tenerife-by-bus/getting-to-the-airport/tenerife-south-airport"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "bases": [
+    {
+      "id": "los-cristianos",
+      "name": "Los Cristianos",
+      "ll": [
+        28.0524,
+        -16.716
+      ],
+      "sleep": {
+        "area": "In paese, tra il porto e la spiaggia",
+        "why": "Un paese vero sul mare, dove tutto si gira a piedi. L'aeroporto è a meno di mezz'ora e le navi per La Gomera partono da qui. È sulla costa sud, la più calda e asciutta.",
+        "avoid": "Playa de las Américas, lì vicino: è una delle zone dove la Farnesina chiede più attenzione ai furti.",
+        "parking": null,
+        "busy": null,
+        "search": "Los Cristianos, Tenerife",
+        "sources": [
+          "https://www.webtenerife.co.uk/what-see/beaches/los-cristianos/",
+          "https://www.viaggiaresicuri.it/find-country/country/ESP"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "puerto-de-la-cruz",
+      "name": "Puerto de la Cruz",
+      "ll": [
+        28.4141,
+        -16.548
+      ],
+      "sleep": {
+        "area": "Nella parte vecchia, vicino al porto",
+        "why": "Vicoli, piazze e il mare a pochi passi. Il nord è più verde e più fresco del sud. È comodo per La Orotava, Icod e Garachico.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Puerto de la Cruz, Tenerife",
+        "sources": [
+          "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/puerto-cruz/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "la-laguna",
+      "name": "La Laguna",
+      "ll": [
+        28.4886,
+        -16.314
+      ],
+      "sleep": {
+        "area": "Nel centro storico",
+        "why": "Si esce di casa e si è già tra i palazzi antichi, senza auto. È vicina ai boschi di Anaga. Fa più fresco che sul mare: la sera serve una giacca.",
+        "avoid": null,
+        "parking": "Il centro storico è pedonale: l'auto si lascia fuori. Conviene chiedere all'albergo dove.",
+        "busy": null,
+        "search": "San Cristóbal de La Laguna, Tenerife",
+        "sources": [
+          "https://whc.unesco.org/en/list/929",
+          "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/la-laguna/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "san-sebastian",
+      "name": "San Sebastián de La Gomera",
+      "ll": [
+        28.0906,
+        -17.1116
+      ],
+      "sleep": {
+        "area": "In paese, vicino al porto",
+        "why": "Le navi arrivano qui e tutto è a pochi passi: la torre, la chiesa e la spiaggia.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "San Sebastián de La Gomera",
+        "sources": [
+          "https://lagomera.travel/en/places-full-of-charm/la-gomera/san-sebastian-de-la-gomera-old-town/",
+          "https://lagomera.travel/en/how-to-get-la-gomera/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "hermigua",
+      "name": "Hermigua",
+      "ll": [
+        28.1629,
+        -17.1985
+      ],
+      "sleep": {
+        "area": "Lungo la valle",
+        "why": "Una valle verde e silenziosa, comoda per il bosco di El Cedro e per il nord dell'isola.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Hermigua, La Gomera",
+        "sources": [
+          "https://lagomera.travel/en/experiences/hermigua/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "valle-gran-rey",
+      "name": "Valle Gran Rey",
+      "ll": [
+        28.0926,
+        -17.3357
+      ],
+      "sleep": {
+        "area": "Vicino al mare, a Vueltas, La Playa o La Calera",
+        "why": "Vueltas è intorno al porto, con la spiaggia più riparata e molti ristoranti. La Playa e La Calera sono accanto alla spiaggia più lunga, quella del tramonto.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Valle Gran Rey, La Gomera",
+        "sources": [
+          "https://lagomera.travel/en/beaches/la-gomera/vueltas-beach/",
+          "https://lagomera.travel/en/experiences/sunset-in-valle-gran-rey/",
+          "https://lagomera.travel/en/experiences/valle-gran-rey/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    }
+  ],
+  "climate": {
+    "base": "los-cristianos",
+    "tmax_c": [
+      21.7,
+      22.0,
+      23.1,
+      23.1,
+      23.9,
+      25.4,
+      27.7,
+      28.4,
+      27.9,
+      26.8,
+      24.8,
+      22.8
+    ],
+    "tmin_c": [
+      15.2,
+      15.0,
+      15.6,
+      16.0,
+      17.0,
+      18.8,
+      20.2,
+      21.1,
+      21.1,
+      20.0,
+      18.2,
+      16.5
+    ],
+    "years": "1981–2010",
+    "sources": [
+      "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C429I&k=coo"
+    ],
+    "checked_at": "2026-12-24"
+  },
+  "good_to_know": [
+    {
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "D'inverno sulla costa sud di giorno ci sono in media 22-25 gradi e piove da due a quattro giorni al mese. Il nord è più fresco e nuvoloso. Sul Teide può esserci neve: a oltre 2.000 metri servono giacca e scarpe chiuse."
+    },
+    {
+      "months": [
+        12,
+        1
+      ],
+      "text": "I centri visitatori dei parchi chiudono il 25 dicembre e l'1 gennaio; quelli del Teide e di Anaga anche il 6 gennaio, e quello di Anaga anche il 24 e il 31 dicembre. In quei giorni si cammina lo stesso, ma senza mostre e informazioni."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Le Canarie sono un'ora indietro rispetto all'Italia, tutto l'anno. In dicembre e gennaio il sole sorge verso le 8 e tramonta tra le 18:10 e le 18:40: i sentieri si finiscono prima."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "A volte arriva la calima: un vento caldo che porta la polvere dall'Africa. Il cielo diventa giallo e l'aria è pesante per chi ha problemi di respiro. Dopo qualche giorno passa."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Molti sentieri famosi vogliono la prenotazione, a volte settimane prima: la gola di Masca, la cima del Teide, il Barranco del Infierno. Per la cima del Teide le regole sono cambiate il 6 dicembre 2026: si controlla sempre tenerifeon.es."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "La strada per Punta de Teno è chiusa per frana dal 29 ottobre 2026. A La Gomera ci sono lavori su alcune strade del bosco, come la CV-14 di El Rejo. Prima di partire si guarda se sono aperte."
+    },
+    {
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "text": "D'estate, quando il rischio di incendio è alto, a Tenerife i boschi e quasi tutti i sentieri possono chiudere da un giorno all'altro, e la strada di Masca può essere vietata alle auto private. Si guarda tenerifeon.es la sera prima e la mattina stessa."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Nel parco del Teide i parcheggi sono pochi. Nella prima metà del 2027 dovrebbero partire i bus navetta, e sono in programma parcheggi su prenotazione e a pagamento per le auto a noleggio: al 24 dicembre 2026 non abbiamo trovato una data né un prezzo. Prima di salire si guarda tenerifeon.es."
+    }
+  ],
+  "packing": [
+    [
+      "strati",
+      "Pile e giacca a vento",
+      "Sul mare ci sono 22 gradi, in cima al Teide può gelare: lo stesso giorno si usa tutto"
+    ],
+    [
+      "scarpe",
+      "Scarpe chiuse con la suola buona",
+      "Per la lava e i sentieri del bosco; per la teleferica sono richieste"
+    ],
+    [
+      "costume",
+      "Costume e asciugamano",
+      "Per le piscine di lava e le spiagge nere, anche a gennaio"
+    ],
+    [
+      "scoglio",
+      "Scarpette da scoglio",
+      "La lava punge e la sabbia nera scotta"
+    ],
+    [
+      "sole",
+      "Crema solare e cappello",
+      "A 2.000 metri il sole è molto forte"
+    ],
+    [
+      "borraccia",
+      "Borraccia",
+      "Sui sentieri l'acqua si porta da casa"
+    ],
+    [
+      "nausea",
+      "Qualcosa per il mal di mare",
+      "Per la nave e per l'uscita con le balene"
+    ],
+    [
+      "documento",
+      "Carta d'identità valida",
+      "Serve anche per la nave e per i sentieri con il permesso"
+    ]
+  ],
+  "phrases": [
+    [
+      "Buenos días",
+      "Buongiorno"
+    ],
+    [
+      "Gracias",
+      "Grazie"
+    ],
+    [
+      "Por favor",
+      "Per favore"
+    ],
+    [
+      "La cuenta, por favor",
+      "Il conto, per favore"
+    ],
+    [
+      "¿Dónde está la guagua?",
+      "Dov'è l'autobus? (alle Canarie si dice guagua)"
+    ],
+    [
+      "¿Está abierto el sendero?",
+      "Il sentiero è aperto?"
+    ],
+    [
+      "Papas arrugadas con mojo",
+      "Patate piccole con la buccia e la salsa mojo"
+    ],
+    [
+      "Hasta luego",
+      "Arrivederci"
+    ]
+  ],
+  "entry": {
+    "documents": "Bastano la carta d'identità o il passaporto, validi. Alberghi e noleggi auto devono registrare i dati di chi viaggia, dai 14 anni in su: documento, indirizzo, telefono ed email.",
+    "visa": "Non serve: la Spagna è nell'Unione europea e in Schengen.",
+    "health": "Nessuna vaccinazione obbligatoria. Gli ospedali sono di buon livello. La Farnesina consiglia un'assicurazione con spese mediche e rimpatrio.",
+    "safety": "Attenzione ai piccoli furti, soprattutto nelle zone turistiche come Playa de las Américas. Le leggi sulla droga sono severe. D'estate c'è il rischio di incendi; con la calima chi ha problemi di respiro resta al chiuso. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/ESP"
+    ],
+    "checked_at": "2026-12-24",
+    "border": false
+  },
+  "driving": {
+    "rules": [
+      "Basta la patente italiana. Si guida a destra.",
+      "In autostrada il limite è 120 km/h. Fuori e in città vale sempre il cartello.",
+      "I controlli su alcol e velocità sono severi: chi guida non beve.",
+      "Cinture per tutti, anche dietro. I bambini sotto i 135 cm vanno nel seggiolino.",
+      "Chi scende dall'auto ferma fuori città deve indossare il gilet riflettente.",
+      "Chi non abita in Spagna paga subito la multa, altrimenti l'auto viene bloccata.",
+      "A La Gomera le strade sono tutte curve: i tempi sono lunghi anche per pochi chilometri.",
+      "Verso Masca la strada è stretta e ripida: si va piano e si parte presto. Con alto rischio di incendio può essere vietata alle auto private.",
+      "Dal 2026 in Spagna ogni auto deve avere la luce di emergenza V-16 al posto dei triangoli: al ritiro si chiede dov'è, insieme al gilet."
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/ESP",
+      "https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/",
+      "https://caminobarrancodemasca.new.volcanoteide.com/en/masca/getting-here/",
+      "https://www.tenerifeon.es/images/Documentos/Alertas_image_20260925_154501_pdf.pdf"
+    ],
+    "checked_at": "2026-12-24"
+  },
+  "emergency": {
+    "numbers": [
+      [
+        "112",
+        "Tutte le emergenze (rispondono anche in italiano)"
+      ],
+      [
+        "091",
+        "Polizia nazionale"
+      ],
+      [
+        "+34 629 842 287",
+        "Consolato d'Italia, emergenze gravi fuori orario"
+      ]
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/ESP",
+      "https://consmadrid.esteri.it/it/chi-siamo/numeri-di-emergenza/"
+    ],
+    "checked_at": "2026-12-24"
+  },
+  "embassy": {
+    "name": "Vice Consolato d'Italia ad Arona, Tenerife (competente per le Canarie)",
+    "address": "Avenida Antonio Domínguez 5, Zentral Center, quinto piano, ufficio 8, 38660 Playa de las Américas, Arona",
+    "phone": "+34 822 124 070",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/ESP",
+      "https://consmadrid.esteri.it/it/chi-siamo/la-rete-consolare/"
+    ],
+    "checked_at": "2026-12-24"
+  }
+}

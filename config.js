@@ -18,7 +18,7 @@ window.FIREBASE = {
 // Google Voli e Google Hotel: nessun partner e nessuna commissione. Questi indirizzi Google non li spiega da nessuna parte: provati da Daniele il 24 dicembre 2026, possono smettere di funzionare.
 window.PARTNER = {
   hotel: {
-    attivo: false, testo: 'Cerca dove dormire', commissione: false,
+    attivo: true, testo: 'Cerca dove dormire', commissione: false,
     url: 'https://www.google.com/travel/search?q=hotels%20in%20{cerca}%20{arrivo}%20to%20{partenza}&hl=it&curr=EUR', via: '',
     nota: 'Si apre Google Hotel: controllate il numero di persone e, se la mappa mostra tutto il Paese, scrivete lì la località più vicina. I risultati segnati "Sponsorizzato" sono annunci pagati a Google, non scelte nostre.'
   },

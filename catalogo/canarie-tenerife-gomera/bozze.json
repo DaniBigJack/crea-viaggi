@@ -1,0 +1,125 @@
+{
+  "format": 2,
+  "drafts": [
+    {
+      "id": "es-punta-teno",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "Punta de Teno",
+      "category": "mare",
+      "text": "Il faro all'estremo ovest, con vista su Los Gigantes. La strada TF-445 è chiusa per frana dal 29 ottobre 2026 e la navetta è sospesa. Da fare: controllare la riapertura e le regole nuove.",
+      "level": "researched",
+      "sources": [
+        "https://www.tenerifeon.es/noticias/cerrada-la-carretera-de-acceso-a-punta-de-teno-tf-445-por-desprendimientos"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-pico-teide",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "La cima del Teide (sentiero Telesforo Bravo)",
+      "category": "cammino",
+      "text": "L'ultimo tratto fino a 3.718 metri, con permesso su tenerifeon.es: 15 € per i non residenti dalle 9 alle 17, gratis sotto i 14 anni; posti dal lunedì alle 7, 8 settimane prima. Fasce di 90 minuti, attrezzatura obbligatoria, con ghiaccio solo con guida e ramponi. Non è per chi ha problemi di cuore o respiro. La teleferica si compra a parte. Da fare: piano B e regole del 2027.",
+      "level": "researched",
+      "sources": [
+        "https://www.tenerifeon.es/noticias/tenerife-on-incorporara-tarifas-publicas-en-los-senderos-pnt-10-y-pnt-07-a-partir-del-19-de-enero",
+        "https://www.tenerifeon.es/noticias/nuevas-condiciones-de-reserva-para-los-senderos-del-teide-en-tenerife-on",
+        "https://www.tenerifeon.es/images/Documentos/Resolucion_medidas_para_la_ordenacion_del_transito_por_los_senderos_del_estratovolcan_Teide_14_de_octubre_de_2026_1_pdf.pdf"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-barranco-infierno",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "Barranco del Infierno",
+      "category": "cammino",
+      "text": "La gola sopra Adeje fino a una cascata. Media difficoltà, 2 ore per la sola andata, massimo 20 persone ogni 30 minuti, prenotazione obbligatoria. Da fare: prezzo, orari e giorni di apertura dal sito della gola.",
+      "level": "researched",
+      "sources": [
+        "https://www.tenerifeon.es/itinerarios/sendero/barranco-del-infierno"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-cueva-viento",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "Cueva del Viento",
+      "category": "vulcano",
+      "text": "Un lungo tubo di lava sopra Icod, visitabile solo con guida e prenotazione. Da fare: aprire il sito ufficiale per prezzo, lingue, orari e lavori in corso.",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Icod_de_los_Vinos"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-benijo",
+      "destination": "canarie-tenerife-gomera",
+      "base": "la-laguna",
+      "name": "Taganana e la spiaggia di Benijo",
+      "category": "mare",
+      "text": "La costa selvaggia di Anaga. La spiaggia fu chiusa per frana nel luglio 2024 e non è stata trovata la notizia della riapertura. Da fare: verificare con il Comune di Santa Cruz.",
+      "level": "researched",
+      "sources": [
+        "https://www.tenerifeon.es/noticias/se-ordena-el-cierre-de-la-playa-de-benijo-en-el-parque-rural-de-anaga",
+        "https://www.webtenerife.co.uk/what-see/beaches/playa-benijo/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-guimar",
+      "destination": "canarie-tenerife-gomera",
+      "base": "la-laguna",
+      "name": "Le piramidi di Güímar",
+      "category": "storia",
+      "text": "Sei piramidi a gradoni con un museo e un giardino. Da fare: prezzo e orari dal sito ufficiale.",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-to-do/leisure/parks/piramides-de-guimar/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-la-merica",
+      "destination": "canarie-tenerife-gomera",
+      "base": "valle-gran-rey",
+      "name": "L'altopiano di La Mérica",
+      "category": "cammino",
+      "text": "Da La Calera ad Arure lungo una mulattiera ripida sopra il mare: difficoltà media, circa 3 ore solo andata. Da fare: chilometri, salita e come tornare.",
+      "level": "researched",
+      "sources": [
+        "https://lagomera.travel/en/hiking/la-gomera/la-calera-valle-gran-rey-arure/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-los-organos",
+      "destination": "canarie-tenerife-gomera",
+      "base": "valle-gran-rey",
+      "name": "Los Órganos, le canne d'organo di pietra",
+      "category": "mare",
+      "text": "Una parete di colonne di basalto che si vede solo dal mare, con barche da Valle Gran Rey quando le onde lo permettono. Da fare: operatore, prezzo, mesi e durata.",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/La_Gomera"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-silbo",
+      "destination": "canarie-tenerife-gomera",
+      "base": "san-sebastian",
+      "name": "Il silbo, la lingua fischiata",
+      "category": "tradizione",
+      "text": "Il fischio che porta le parole da una valle all'altra, patrimonio dell'UNESCO dal 2009. Da fare: un luogo e un orario sicuri dove ascoltarlo.",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Silbo_Gomero"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ]
+}

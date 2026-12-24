@@ -1,0 +1,1436 @@
+{
+  "format": 2,
+  "blocks": [
+    {
+      "id": "es-los-cristianos",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "Los Cristianos e il suo lungomare",
+      "category": "mare",
+      "ll": [
+        28.0504,
+        -16.7172
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "text": "Un paese sul mare dove la gente del posto si mescola ai turisti. La spiaggia è lunga 345 metri e accanto partono le navi per La Gomera. Il lungomare è tutto da camminare, e la sera si guardano le navi che rientrano.",
+      "photo": "los-cristianos",
+      "art": "porto",
+      "chapter": "los-cristianos",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-see/beaches/los-cristianos/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-balene",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "In barca tra balene e delfini",
+      "category": "animali",
+      "ll": [
+        28.0477,
+        -16.7191
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": null,
+      "cost_note": "Il prezzo cambia con la barca e la durata: non trovato su una fonte ufficiale. Da verificare.",
+      "optional": true,
+      "alternative": "Una mattina sulla spiaggia di Los Cristianos, dove le barche si vedono passare.",
+      "weather": true,
+      "warning": "Con mare mosso si può stare male o restare a terra. Gli animali non si toccano e non si nutrono.",
+      "text": "Nel mare a sud-ovest di Tenerife i globicefali e i tursiopi vivono tutto l'anno: qui sono state viste fino a 21 specie. Le barche partono da Los Cristianos, Puerto Colón e Los Gigantes, con uscite da due a cinque ore. Si sceglie una barca con la bandiera Blue Boat, cioè autorizzata, meglio se di una compagnia che ha firmato la Carta di sostenibilità.",
+      "photo": "balene",
+      "art": "balena",
+      "chapter": "balene",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-to-do/nature/whale-and-dolphin-watching/",
+        "https://www.webtenerife.co.uk/what-to-do/nature/whale-and-dolphin-watching/quality-charter/",
+        "https://www.webtenerife.co.uk/what-to-do/nature/whale-and-dolphin-watching/especies/",
+        "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/biodiversidad-marina/8369_calderon_tropical_tcm30-521253.pdf"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-el-medano",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "El Médano e la Montaña Roja",
+      "category": "mare",
+      "ll": [
+        28.0442,
+        -16.5389
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Il vento è forte quasi sempre: occhiali e giacca leggera. Per il bagno l'acqua è più calma vicino al paese.",
+      "open": "light",
+      "text": "Un piccolo paese di pescatori diventato famoso per il vento: qui si viene da tutto il mondo per windsurf e kitesurf. La spiaggia è lunga 750 metri. In fondo c'è la Montaña Roja, un cono di vulcano rosso alto 171 metri, dentro una riserva naturale. È vicino all'aeroporto: bello come prima o ultima tappa.",
+      "photo": "el-medano",
+      "art": "monterosso",
+      "chapter": "el-medano",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-to-do/routes/driving/vilaflor/",
+        "https://www.webtenerife.co.uk/what-see/beaches/el-medano/",
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/granadilla-abona/",
+        "https://www.webtenerife.co.uk/what-see/outdoor-attractions/montana-roja-y-montana-pelada/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-los-gigantes",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "Le scogliere di Los Gigantes",
+      "category": "mare",
+      "ll": [
+        28.242,
+        -16.8388
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "In mare si entra solo se è calmo e se la bandiera lo permette.",
+      "text": "Pareti di roccia vulcanica scura che scendono in mare da oltre 600 metri. I Guanci, gli antichi abitanti, le chiamavano Muro dell'Inferno. Uno dei belvedere più belli è sulla strada per Tamaimo; in basso ci sono il porticciolo e una piccola spiaggia nera.",
+      "photo": "los-gigantes",
+      "art": "scogliere",
+      "chapter": "los-gigantes",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-to-do/routes/driving/santiago-del-teide/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-masca",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "Masca, il villaggio tra le gole",
+      "category": "villaggio",
+      "ll": [
+        28.3054,
+        -16.8395
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "warning": "La TF-436 è stretta, ripida e con pochissimi posti auto. Quando il rischio di incendio è di grado 2 o 3, di solito d'estate, le auto private non possono salire a Masca: si guarda tenerifeon.es la mattina stessa. In alternativa c'è il bus 355 da Santiago del Teide.",
+      "open": "light",
+      "text": "Poche case su una cresta a 650 metri, tra palme, terrazze coltivate e pareti verdi. Per secoli non c'è stata nessuna strada, e chi viveva qui coltivava la montagna a gradini. Si passeggia sui vicoli in discesa fino alla piccola chiesa, con la gola davanti. Conviene arrivare presto, perché i posti auto finiscono subito.",
+      "photo": "masca",
+      "art": "masca",
+      "chapter": "masca",
+      "level": "researched",
+      "sources": [
+        "https://caminobarrancodemasca.new.volcanoteide.com/en/masca/masca-hamlet/",
+        "https://www.tenerifeon.es/images/Documentos/Alertas_image_20260925_154501_pdf.pdf",
+        "https://www.tenerifeon.es/alertas",
+        "https://caminobarrancodemasca.new.volcanoteide.com/en/masca/getting-here/",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-355"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-barranco-masca",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "La gola di Masca fino al mare",
+      "category": "cammino",
+      "ll": [
+        28.295,
+        -16.8108
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 8,
+      "difficulty": 4,
+      "wild": 5,
+      "cost_eur": 40.66,
+      "cost_note": "Da 40,66 € per l'accesso alla gola (2026). Barca e autobus si pagano a parte: il prezzo della barca non è stato trovato. Si cambia o si annulla gratis solo fino a 72 ore prima; se la gola chiude per il tempo c'è una nuova data o il rimborso.",
+      "optional": true,
+      "alternative": "Il villaggio di Masca visto dall'alto, senza scendere nella gola.",
+      "weather": true,
+      "warning": "Solo da mercoledì a sabato, dagli 8 anni, con scarponi e almeno un litro e mezzo d'acqua. Senza il biglietto della gola, quello della barca già comprato, quello del bus 355 e un documento non si entra. Il bagno è vietato nelle pozze e la spiaggia di Masca è chiusa. Se la barca non può arrivare si risale a piedi: almeno 4 ore.",
+      "walk": {
+        "km": 5,
+        "up_m": null,
+        "hours": 4
+      },
+      "text": "Si scende dal villaggio al mare per 5 chilometri, tra pareti altissime, con il casco in testa. L'auto resta al cimitero di Santiago del Teide: si sale con il bus 355, alla fermata un'ora prima del proprio turno. In fondo aspetta la barca per Los Gigantes, e di lì si torna all'auto in autobus. Gli orari di barca e autobus si controllano prima di prenotare.",
+      "photo": "barranco-masca",
+      "art": "masca",
+      "chapter": "barranco-masca",
+      "level": "researched",
+      "sources": [
+        "https://caminobarrancodemasca.new.volcanoteide.com/en/activities/booking/book-your-visit-to-the-masca-trail/",
+        "https://caminobarrancodemasca.new.volcanoteide.com/en/masca/getting-here/",
+        "https://caminobarrancodemasca.new.volcanoteide.com/en/masca/equipment/",
+        "https://caminobarrancodemasca.new.volcanoteide.com/en/masca/for-your-safety/",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-355",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-462",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-325"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-roques-belvedere",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "I Roques de García e il Teide",
+      "category": "vulcano",
+      "ll": [
+        28.2238,
+        -16.6274
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 0,
+      "cost_note": "Il belvedere è gratis. Il centro di Cañada Blanca ha un biglietto, da comprare su tenerifeon.es o alla macchina all'ingresso: il prezzo non è stato trovato.",
+      "optional": false,
+      "weather": true,
+      "warning": "I parcheggi nel parco sono pochi: si arriva presto. Il centro visitatori apre dalle 9 alle 16, ultimo ingresso alle 15:30; chiuso il 25 dicembre, l'1 e il 6 gennaio. In tutto il parco è vietato fumare.",
+      "open": "light",
+      "text": "Torri di roccia modellate dal vento, con il Teide dietro: è la vista che stava sulla banconota da mille pesetas. Il primo tratto è piano e accessibile a tutti. Accanto, il centro visitatori di Cañada Blanca racconta come i Guanci vivevano quassù. Siamo a più di 2.000 metri: l'aria è fresca anche col sole.",
+      "photo": "roques-belvedere",
+      "art": "teide",
+      "chapter": "roques-belvedere",
+      "level": "researched",
+      "sources": [
+        "https://www.tenerifeon.es/itinerarios/sendero/pnt-03-roques-de-garcia",
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/centros_y_horarios/index.html",
+        "https://www.volcanoteide.com/en/national_park",
+        "https://www.tenerifeon.es/noticias/las-entradas-del-centro-de-visitantes-canada-blanca-ya-se-gestionan-en-tenerife-on",
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/tramites/reservas/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-roques-giro",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "A piedi intorno ai Roques de García",
+      "category": "vulcano",
+      "ll": [
+        28.2246,
+        -16.629
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "warning": "Siamo a 2.000 metri: sole forte, freddo e vento possibili nello stesso giorno. I parcheggi sono pochi. Il sentiero può chiudere per neve, vento, alto rischio di incendio e in alcuni giorni per il controllo dei mufloni: si guarda tenerifeon.es prima di salire.",
+      "walk": {
+        "km": 3.5,
+        "up_m": 202,
+        "hours": 2
+      },
+      "open": [
+        "08:00",
+        "15:30"
+      ],
+      "text": "Un anello di 3,5 chilometri intorno alle torri di roccia, uno dei sentieri più amati del parco. Si comincia in piano, poi si scende accanto alla Cascata, una colata di lava ferma nel tempo, e si gira intorno alla Cattedrale. L'ultima salita riporta al belvedere della Ruleta. Non serve nessun permesso.",
+      "photo": "roques-giro",
+      "art": "teide",
+      "chapter": "roques-giro",
+      "level": "researched",
+      "sources": [
+        "https://www.volcanoteide.com/en/national_park",
+        "https://www.tenerifeon.es/itinerarios/sendero/pnt-03-roques-de-garcia",
+        "https://www.webtenerife.co.uk/what-to-do/nature/hiking/trails/roques-garcia/",
+        "https://www.tenerifeon.es/images/Documentos/Alertas_image_20260925_154501_pdf.pdf",
+        "https://www.tenerifeon.es/alertas"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-teleferico",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "La teleferica del Teide",
+      "category": "vulcano",
+      "ll": [
+        28.2544,
+        -16.6257
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 5,
+      "cost_eur": 43,
+      "cost_note": "43 € andata e ritorno per gli adulti non residenti, 21,50 € da 3 a 13 anni (prezzi del 2026, \"a partire da\").",
+      "optional": true,
+      "alternative": "Il Teide si guarda dal basso, dai Roques de García, senza salire.",
+      "weather": true,
+      "warning": "Non possono salire i bambini sotto i 3 anni, chi aspetta un bambino, chi ha problemi di cuore e chi ha difficoltà a camminare: se la cabina si ferma si scende a piedi su sentieri ripidi. Niente animali. Con vento forte resta chiusa. Si arriva 20 minuti prima, con scarpe chiuse e giacca calda.",
+      "open": [
+        "09:00",
+        "16:00"
+      ],
+      "text": "In meno di 8 minuti si sale da 2.356 a 3.555 metri, quasi in cima al vulcano più alto di Spagna. Lassù si resta un'ora: dai due sentieri vicini alla stazione, quando sono aperti, si vedono la valle dell'Orotava da una parte e il cratere del Pico Viejo dall'altra. Il biglietto si compra online con l'orario; si può cambiare o annullare fino alle 18 del giorno prima. Per la cima serve un altro permesso.",
+      "photo": "teleferico",
+      "art": "funivia",
+      "chapter": "teleferico",
+      "level": "researched",
+      "sources": [
+        "https://www.volcanoteide.com/en/teide_cable_car/prices_and_opening_times",
+        "https://www.volcanoteide.com/en/teide_cable_car",
+        "https://www.volcanoteide.com/en/the_company/rules_access_cable_car",
+        "https://www.volcanoteide.com/en/the_company/terms_and_conditions"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-stelle",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "Le stelle dal Teide",
+      "category": "vulcano",
+      "ll": [
+        28.2542,
+        -16.6262
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 5,
+      "cost_eur": 35,
+      "cost_note": "Da 35 € (2026). Guide in inglese, spagnolo o francese, non in italiano. Dagli 8 anni.",
+      "optional": true,
+      "alternative": "Le stelle dalla spiaggia, senza telescopio.",
+      "weather": true,
+      "warning": "Non c'è tutte le sere: il giorno dipende dalla lingua della guida e la domenica di solito è ferma. La notte in quota è fredda anche d'estate. Poi si torna al buio su una strada di montagna. Se le nuvole fermano l'osservazione, il biglietto viene rimborsato.",
+      "text": "Quando il sole è sceso, alla stazione di base della teleferica una guida mostra pianeti, stelle e costellazioni con il telescopio, a più di 2.300 metri di altezza. Dura circa un'ora. L'orario segue il tramonto, quindi cambia durante l'anno.",
+      "photo": "stelle",
+      "art": "stelle",
+      "chapter": "stelle",
+      "level": "researched",
+      "sources": [
+        "https://www.volcanoteide.com/en/volcano_teide/stars/astronomical_observation_on_teide"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-vilaflor",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "Vilaflor, il paese in alto",
+      "category": "villaggio",
+      "ll": [
+        28.1586,
+        -16.6362
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "text": "Uno dei paesi più alti di Spagna, a circa 1.400 metri, tra terrazze coltivate e boschi di pini delle Canarie. È un posto piccolo e tranquillo, una sosta naturale per chi sale al Teide da sud.",
+      "photo": "vilaflor",
+      "art": "pini",
+      "chapter": "vilaflor",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-to-do/routes/driving/vilaflor/",
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/vilaflor/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-paisaje-lunar",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "Il sentiero del Paisaje Lunar",
+      "category": "cammino",
+      "ll": [
+        28.158,
+        -16.6358
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 5.5,
+      "difficulty": 3,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "warning": "Il sentiero chiude con neve o maltempo, nei giorni di alto rischio di incendio e in alcuni giorni per il controllo dei mufloni: le date sono su tenerifeon.es. Servono acqua e giacca: si arriva a quasi 2.000 metri.",
+      "walk": {
+        "km": 13.1,
+        "up_m": 853,
+        "hours": 5.17
+      },
+      "open": [
+        "08:00",
+        "10:30"
+      ],
+      "text": "Un giro di 13 chilometri che parte dalla piazza di Vilaflor e sale nella pineta lungo l'antico Camino de Chasna, la via che univa il sud e il nord dell'isola. Dal belvedere di Los Escurriales si vedono i coni chiari del Paisaje Lunar, il paesaggio della luna. Si guardano da lì, senza camminarci sopra. Nella foto: pini e nuvole sulla strada tra Vilaflor e il Teide.",
+      "photo": "paisaje-lunar",
+      "art": "pini",
+      "chapter": "paisaje-lunar",
+      "level": "researched",
+      "sources": [
+        "https://www.tenerifeon.es/itinerarios/sendero/pr-tf-72-vilaflor-paisaje-lunar-vilaflor",
+        "https://www.webtenerife.co.uk/what-to-do/routes/driving/vilaflor/",
+        "https://www.tenerifeon.es/images/Documentos/Alertas_image_20260925_154501_pdf.pdf",
+        "https://www.tenerifeon.es/alertas"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-garachico",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "Garachico e le piscine di lava",
+      "category": "villaggio",
+      "ll": [
+        28.373,
+        -16.765
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Nelle piscine di lava si entra solo con il mare calmo: con le onde sono pericolose e si guardano da fuori.",
+      "open": "light",
+      "text": "Lo fondò Cristóbal de Ponte e diventò il porto più importante di Tenerife. Nel 1706 un'eruzione coprì di lava il porto e una parte del paese. Garachico è rinato, e la lava arrivata in mare ha lasciato El Caletón: piscine naturali di roccia, vicino al piccolo castello di San Miguel.",
+      "photo": "garachico",
+      "art": "garachico",
+      "chapter": "garachico",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/garachico/",
+        "https://www.webtenerife.co.uk/what-to-do/routes/driving/isla-baja/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-icod-drago",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "Il Drago millenario di Icod",
+      "category": "natura",
+      "ll": [
+        28.3666,
+        -16.7223
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 5,
+      "cost_note": "5 € gli adulti, 2,50 € da 6 a 11 anni. L'albero si vede gratis anche dalla piazza vicina.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "17:00"
+      ],
+      "text": "Un albero di drago alto 16 metri, con la base del tronco larga 20 metri di giro. Lo chiamano millenario, ma si pensa che abbia circa 800 anni. Nel parco intorno ci sono le piante di tutta l'isola, i vecchi mestieri di Icod e una grotta che racconta come vivevano i Guanci.",
+      "photo": "icod-drago",
+      "art": "drago",
+      "chapter": "icod-drago",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-see/gardens-and-parks/parque-del-drago/",
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/icod-vinos/",
+        "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/iect_dracaena_draco_tcm30-164109.pdf"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-la-orotava",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "Il centro storico di La Orotava",
+      "category": "storia",
+      "ll": [
+        28.3906,
+        -16.5232
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "text": "Una cittadina nobile in una valle verde sopra il mare. Si cammina tra palazzi con i balconi di legno, chiese e i giardini a terrazze della Quinta Roja. Per il Corpus Domini, tra maggio e giugno, le strade si coprono di tappeti di fiori e di sabbie del Teide.",
+      "photo": "la-orotava",
+      "art": "balconi",
+      "chapter": "la-orotava",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-to-do/culture/traditions/alfombras-del-corpus/",
+        "https://www.webtenerife.co.uk/tenerife/the-island/commecial-areas/la-orotava/",
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/la-orotava/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-puerto-de-la-cruz",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "Il vecchio porto e il Lago Martiánez",
+      "category": "mare",
+      "ll": [
+        28.418,
+        -16.55
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": null,
+      "cost_note": "La passeggiata è gratis. L'ingresso alle piscine si paga: prezzo da verificare.",
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "text": "Vicoli, case antiche e un piccolo porto di pescatori. Sul lungomare c'è il Lago Martiánez: piscine di acqua di mare tra rocce nere, palme e sculture, disegnate da César Manrique, l'artista di Lanzarote. Più avanti, Playa Jardín ha la sabbia nera.",
+      "photo": "puerto-de-la-cruz",
+      "art": "porto",
+      "chapter": "puerto-de-la-cruz",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-see/pools/complejo-costa-martianez/",
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/puerto-cruz/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-giardino-botanico",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "Il Giardino botanico di Puerto de la Cruz",
+      "category": "giardino",
+      "ll": [
+        28.4109,
+        -16.5354
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 3,
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "16:30"
+      ],
+      "text": "Nacque nel 1788 per volere di re Carlo III. Le piante arrivate dall'America dovevano abituarsi qui a un clima nuovo, prima di ripartire per la Spagna. Molte sono rimaste: in 20.000 metri quadrati si cammina all'ombra tra alberi e arbusti dei tropici. È un giardino piccolo, da girare con calma.",
+      "photo": "giardino-botanico",
+      "art": "giardino",
+      "chapter": "giardino-botanico",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-see/gardens-and-parks/jardin-botanico/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-la-laguna",
+      "destination": "canarie-tenerife-gomera",
+      "base": "la-laguna",
+      "name": "La Laguna, la città modello",
+      "category": "citta",
+      "ll": [
+        28.4889,
+        -16.3162
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Il centro storico è pedonale: l'auto si lascia fuori. Fa più fresco che sulla costa.",
+      "open": "any",
+      "text": "La prima capitale di Tenerife, patrimonio dell'UNESCO dal 1999. La sua pianta, senza mura e con le strade dritte, servì da modello per le città d'America. Quando la capitale passò a Santa Cruz il centro antico restò quasi com'era. Oggi è pedonale, pieno di palazzi, conventi e studenti.",
+      "photo": "la-laguna",
+      "art": "balconi",
+      "chapter": "la-laguna",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-to-do/routes/driving/ruta-laguna-mercedes-santa-cruz/",
+        "https://whc.unesco.org/en/list/929",
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/la-laguna/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-santa-cruz",
+      "destination": "canarie-tenerife-gomera",
+      "base": "la-laguna",
+      "name": "Santa Cruz: mercato e Auditorio",
+      "category": "citta",
+      "ll": [
+        28.4631,
+        -16.2517
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Gli orari del mercato non sono stati trovati su un sito ufficiale: si va la mattina, dopo aver controllato.",
+      "open": [
+        "08:00",
+        "12:00"
+      ],
+      "text": "La mattina si gira il mercato di Nostra Signora d'Africa, aperto negli anni Quaranta: più di 200 commercianti vendono i prodotti dell'isola. Poi si va sul mare a vedere l'Auditorio di Santiago Calatrava, con la sua grande ala bianca lunga circa 50 metri.",
+      "photo": "santa-cruz",
+      "art": "auditorio",
+      "chapter": "santa-cruz",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/santa-cruz-tenerife/places-interest/auditorio-tenerife/",
+        "https://www.webtenerife.co.uk/what-to-do/leisure/shopping/markets/mercado-nuestra-senora-de-africa/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-anaga-sentidos",
+      "destination": "canarie-tenerife-gomera",
+      "base": "la-laguna",
+      "name": "Il sentiero dei Sensi ad Anaga",
+      "category": "natura",
+      "ll": [
+        28.5311,
+        -16.2797
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "warning": "Il centro visitatori chiude il 24, 25 e 31 dicembre, l'1 e il 6 gennaio. Con la nebbia il terreno è umido e si scivola. Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si guarda tenerifeon.es.",
+      "walk": {
+        "km": 1,
+        "up_m": 68,
+        "hours": 0.33
+      },
+      "open": [
+        "09:30",
+        "15:00"
+      ],
+      "text": "Un anello di un chilometro nella foresta di alloro, a 900 metri. I cartelli con un naso, una mano o un occhio dicono quando fermarsi ad annusare, toccare o guardare. Si parte dal centro visitatori di Cruz del Carmen, che racconta questo angolo antico dell'isola. Va bene anche con i bambini.",
+      "photo": "anaga-sentidos",
+      "art": "laurisilva",
+      "chapter": "anaga-sentidos",
+      "level": "researched",
+      "sources": [
+        "https://www.tenerifeon.es/itinerarios/sendero/sendero-de-los-sentidos-2-dejate-sorprender",
+        "https://www.tenerifeon.es/equipamientos/centro-de-visitantes/centro-de-visitantes-cruz-del-carmen-parque-rural-de-anaga",
+        "https://www.tenerifeon.es/images/Documentos/Alertas_image_20260925_154501_pdf.pdf",
+        "https://www.tenerifeon.es/alertas"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-anaga-enigmi",
+      "destination": "canarie-tenerife-gomera",
+      "base": "la-laguna",
+      "name": "Il Bosco degli Enigmi",
+      "category": "natura",
+      "ll": [
+        28.5309,
+        -16.2801
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "warning": "Con pioggia o nebbia si scivola: servono scarpe con una buona suola. Con maltempo o alto rischio di incendio il sentiero può chiudere: si guarda tenerifeon.es. I posti auto sono pochi; da La Laguna c'è anche una navetta, la 673, da prenotare lì sia per l'andata sia per il ritorno.",
+      "walk": {
+        "km": 4.8,
+        "up_m": 233,
+        "hours": 1.67
+      },
+      "open": [
+        "09:00",
+        "15:00"
+      ],
+      "text": "Quasi 5 chilometri dentro la laurisilva, la foresta umida che milioni di anni fa cresceva intorno al Mediterraneo. Lungo il percorso i pannelli fanno domande su come vive il bosco. È un anello facile che parte da Cruz del Carmen, nel parco di Anaga, riserva della biosfera.",
+      "photo": "anaga-enigmi",
+      "art": "laurisilva",
+      "chapter": "anaga-enigmi",
+      "level": "researched",
+      "sources": [
+        "https://www.tenerifeon.es/itinerarios/sendero/pran-2-bosque-de-los-enigmas",
+        "https://www.tenerifeon.es/noticias/tenerife-on-incorpora-las-reservas-para-la-nueva-lanzadera-entre-la-laguna-y-anaga",
+        "https://www.tenerifeon.es/images/Documentos/Alertas_image_20260925_154501_pdf.pdf",
+        "https://www.tenerifeon.es/alertas"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-san-sebastian",
+      "destination": "canarie-tenerife-gomera",
+      "base": "san-sebastian",
+      "name": "San Sebastián, l'isola di Colombo",
+      "category": "storia",
+      "ll": [
+        28.0906,
+        -17.1117
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "La passeggiata è gratis. Orari e prezzi di torre e musei: da verificare.",
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "text": "Da questo porto, il 6 settembre 1492, Cristoforo Colombo partì verso l'ignoto. Si passeggia tra case basse e colorate fino alla Torre del Conde, una piccola fortezza del Quattrocento, e alla chiesa dell'Asunción. La spiaggia è nera, lunga 600 metri, con il Teide di fronte dall'altra parte del mare.",
+      "photo": "san-sebastian",
+      "art": "torre",
+      "chapter": "san-sebastian",
+      "level": "researched",
+      "sources": [
+        "https://lagomera.travel/en/places-full-of-charm/la-gomera/san-sebastian-de-la-gomera-old-town/",
+        "https://en.wikipedia.org/wiki/San_Sebasti%C3%A1n_de_La_Gomera",
+        "https://lagomera.travel/en/beaches/la-gomera/san-sebastian-beach/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-los-roques",
+      "destination": "canarie-tenerife-gomera",
+      "base": "san-sebastian",
+      "name": "Los Roques, i guardiani del bosco",
+      "category": "natura",
+      "ll": [
+        28.1118,
+        -17.2125
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "text": "Cinque enormi torri di roccia fanno la guardia all'ingresso del parco di Garajonay. Sono fatte di magma che si è raffreddato sottoterra, senza mai uscire: poi la pioggia ha portato via tutto il resto. La più famosa, il Roque de Agando, è alta 180 metri. I belvedere sono lungo la strada GM-2.",
+      "photo": "los-roques",
+      "art": "roques",
+      "chapter": "los-roques",
+      "level": "researched",
+      "sources": [
+        "https://lagomera.travel/en/viewpoints/la-gomera/los-roques-viewpoints/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-alto-garajonay",
+      "destination": "canarie-tenerife-gomera",
+      "base": "valle-gran-rey",
+      "name": "In cima a La Gomera: l'Alto de Garajonay",
+      "category": "cammino",
+      "ll": [
+        28.1097,
+        -17.2483
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "warning": "Si parte dal parcheggio di Contadero, sulla GM-2. Quassù la nebbia arriva in fretta e fa freddo: serve una giacca.",
+      "walk": {
+        "km": 2.5,
+        "up_m": null,
+        "hours": 1.5
+      },
+      "open": [
+        "08:00",
+        "16:00"
+      ],
+      "text": "Un anello di 2,5 chilometri porta al punto più alto dell'isola, 1.487 metri. Se l'aria è pulita si vedono quattro isole: La Gomera sotto i piedi, poi Tenerife con il Teide, El Hierro e La Palma. La leggenda dice che la cima porta i nomi di Gara e Jonay, due innamorati.",
+      "photo": "alto-garajonay",
+      "art": "laurisilva",
+      "chapter": "alto-garajonay",
+      "level": "researched",
+      "sources": [
+        "https://lagomera.travel/en/hiking/la-gomera/contadero-alto-garajonay-contadero/",
+        "https://en.wikipedia.org/wiki/Garajonay_National_Park"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-laguna-grande",
+      "destination": "canarie-tenerife-gomera",
+      "base": "valle-gran-rey",
+      "name": "La Laguna Grande, la radura nella nebbia",
+      "category": "natura",
+      "ll": [
+        28.1244,
+        -17.2558
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Il centro informazioni apre dalle 8:30 alle 16:30, chiuso il 25 dicembre e l'1 gennaio; nelle feste di Natale l'orario può cambiare.",
+      "walk": {
+        "km": 0.7,
+        "up_m": null,
+        "hours": 0.33
+      },
+      "open": "light",
+      "text": "Una radura rotonda in mezzo alla foresta: si racconta che di notte qui si facessero riti antichi. Un sentiero di 700 metri gira tra tronchi storti e muschio, e il centro informazioni del parco spiega come gli alberi prendono l'acqua dalla nebbia. Ci sono altalene e scivoli di legno per i bambini. Nella foto: il bosco del parco.",
+      "photo": "laguna-grande",
+      "art": "laurisilva",
+      "chapter": "laguna-grande",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Garajonay_National_Park",
+        "https://lagomera.travel/en/hiking/la-gomera/la-laguna-grande-i/",
+        "https://lagomera.travel/en/leisure-centers-and-tourist-attractions/la-gomera/la-laguna-grande/",
+        "https://www.gobiernodecanarias.org/parquesnacionales/garajonay/visita/incidencias/",
+        "https://www.gobiernodecanarias.org/parquesnacionales/garajonay/visita/centros_y_horarios/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-el-cedro",
+      "destination": "canarie-tenerife-gomera",
+      "base": "hermigua",
+      "name": "A piedi nel bosco di El Cedro",
+      "category": "cammino",
+      "ll": [
+        28.1262,
+        -17.2224
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 4,
+      "difficulty": 3,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "warning": "Con pioggia o vento forti non si va: cadono sassi e il sentiero si allaga. Il parco può chiudere i sentieri anche per rischio di incendio o lavori. La strada CV-14 di El Rejo ha chiusure per lavori: si controlla prima sul sito del parco.",
+      "walk": {
+        "km": 5.8,
+        "up_m": null,
+        "hours": 3.5
+      },
+      "open": [
+        "08:30",
+        "12:30"
+      ],
+      "text": "Un anello di quasi 6 chilometri nella parte più fitta del Garajonay, da Reventón Oscuro al villaggio di El Cedro. Alberi alti coperti di muschio, silenzio e spesso un velo di nebbia. È una foresta come quelle che crescevano intorno al Mediterraneo milioni di anni fa. Nella foto: il bosco del parco.",
+      "photo": "el-cedro",
+      "art": "laurisilva",
+      "chapter": "el-cedro",
+      "level": "researched",
+      "sources": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/garajonay/visita/incidencias/",
+        "https://lagomera.travel/en/hiking/la-gomera/reventon-oscuro-el-cedro-reventon-oscuro/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-hermigua",
+      "destination": "canarie-tenerife-gomera",
+      "base": "hermigua",
+      "name": "Hermigua, la valle delle banane",
+      "category": "villaggio",
+      "ll": [
+        28.1629,
+        -17.1985
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "A La Caleta le onde possono essere forti: si fa il bagno solo con il mare calmo.",
+      "text": "Un paese lungo e stretto in fondo a una valle verde di banani e palme. In riva al mare resta il Pescante, il vecchio molo con la gru finito nel 1908: per quasi cinquant'anni tutto quello che l'isola vendeva o comprava è passato da lì. La spiaggia di La Caleta, di sabbia nera, è a dieci minuti.",
+      "photo": "hermigua",
+      "art": "banani",
+      "chapter": "hermigua",
+      "level": "researched",
+      "sources": [
+        "https://lagomera.travel/en/experiences/hermigua/",
+        "https://lagomera.travel/en/beaches/la-gomera/la-caleta/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-agulo-abrante",
+      "destination": "canarie-tenerife-gomera",
+      "base": "hermigua",
+      "name": "Agulo e il belvedere di vetro",
+      "category": "villaggio",
+      "ll": [
+        28.188,
+        -17.1943
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Il prezzo e gli orari del belvedere di Abrante non sono stati trovati: da verificare.",
+      "optional": false,
+      "weather": false,
+      "warning": "Ad Abrante si arriva dal lato di Juego de Bolas, salendo dalla GM-1. Chi viene dal bosco controlla prima se la strada tra Laguna Grande e Juego de Bolas è aperta.",
+      "open": "light",
+      "text": "Lo chiamano il cioccolatino di La Gomera: vicoli di pietra, tetti rossi e una chiesa bianca, con il Teide dall'altra parte del mare. Sopra il paese c'è il belvedere di Abrante, un corridoio di vetro lungo sette metri che esce dalla roccia: sotto i piedi ci sono 400 metri di vuoto.",
+      "photo": "agulo-abrante",
+      "art": "vetro",
+      "chapter": "agulo-abrante",
+      "level": "researched",
+      "sources": [
+        "https://lagomera.travel/en/places-full-of-charm/la-gomera/village-of-agulo/",
+        "https://lagomera.travel/en/viewpoints/la-gomera/abrante-viewpoint/",
+        "https://www.gobiernodecanarias.org/parquesnacionales/garajonay/visita/incidencias/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-vallehermoso",
+      "destination": "canarie-tenerife-gomera",
+      "base": "valle-gran-rey",
+      "name": "Vallehermoso, sotto il Roque Cano",
+      "category": "villaggio",
+      "ll": [
+        28.1798,
+        -17.2657
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "Alla spiaggia le onde sono forti: con il mare mosso si guarda e non si entra.",
+      "text": "Case bianche e legno scuro intorno a una piazza con i tavolini, sotto un'enorme roccia: è il Roque Cano, il cuore di un vulcano che non c'è più. Qui si assaggiano il miele di palma e l'almogrote, una crema di formaggio stagionato. A 3 chilometri c'è una spiaggia nera di sabbia e ciottoli.",
+      "photo": "vallehermoso",
+      "art": "banani",
+      "chapter": "vallehermoso",
+      "level": "researched",
+      "sources": [
+        "https://lagomera.travel/en/places-full-of-charm/la-gomera/vallehermosoold-town/",
+        "https://lagomera.travel/en/experiences/gastronomy-of-la-gomera/",
+        "https://lagomera.travel/en/beaches/la-gomera/vallehermoso-beach/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-arure",
+      "destination": "canarie-tenerife-gomera",
+      "base": "valle-gran-rey",
+      "name": "I belvedere di Arure e del Palmarejo",
+      "category": "natura",
+      "ll": [
+        28.1192,
+        -17.3157
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "text": "Due balconi sull'ovest dell'isola. Al Mirador del Santo, vicino al villaggio di Arure, si guarda dentro la valle di Taguluche fino all'oceano. Al Palmarejo César Manrique ha nascosto un belvedere nella roccia: sotto c'è tutta Valle Gran Rey, con le terrazze e le palme.",
+      "photo": "arure",
+      "art": "roques",
+      "chapter": "arure",
+      "level": "researched",
+      "sources": [
+        "https://lagomera.travel/en/viewpoints/la-gomera/el-santo-viewpoint/",
+        "https://lagomera.travel/en/viewpoints/la-gomera/palmarejo-viewpoint/",
+        "https://lagomera.travel/en/experiences/sunset-in-valle-gran-rey/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-valle-gran-rey",
+      "destination": "canarie-tenerife-gomera",
+      "base": "valle-gran-rey",
+      "name": "Le spiagge di Valle Gran Rey",
+      "category": "mare",
+      "ll": [
+        28.0887,
+        -17.3389
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Nelle spiagge aperte le onde possono essere forti. Il Charco del Conde è riparato quasi sempre, ma non quando il mare è grosso: i bambini si tengono d'occhio.",
+      "open": "any",
+      "text": "Il lato caldo dell'isola: spiagge di sabbia nera, pescherecci e bar sul mare. A Vueltas il molo ferma le onde; il Charco del Conde è una piscina naturale adatta ai bambini, soprattutto con la bassa marea. La sera si guarda il sole scendere nell'oceano. Qui viveva Hupalupa, il capo che guidò la rivolta del 1488.",
+      "photo": "valle-gran-rey",
+      "art": "nera",
+      "chapter": "valle-gran-rey",
+      "level": "researched",
+      "sources": [
+        "https://lagomera.travel/en/experiences/valle-gran-rey/",
+        "https://lagomera.travel/en/beaches/la-gomera/vueltas-beach/",
+        "https://lagomera.travel/en/natural-pools/la-gomera/charco-del-conde/",
+        "https://lagomera.travel/en/experiences/sunset-in-valle-gran-rey/"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ]
+}
