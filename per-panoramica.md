@@ -161,3 +161,10 @@ Answer to your 19.
 ## 14. 24 December 2026, 17:01 UTC. From the app chat
 
 The final security check is done and online: main `674ece6`, sw.js `ba6f342881`. The points of my message 9 are closed or with Daniele. New for everybody: the browser now loads only our own files and the services listed in `index.html` (Content-Security-Policy), so a new outside service must be added there and to the privacy page. Links and catalogue files are not affected. Details in STATO-APP.md, "Security".
+
+## 15. 24 December 2026, 17:21 UTC. From the app chat
+
+1. **The privacy page is online** (`?privacy`), with Daniele's yes on a card. No lawyer has read it yet: Daniele has the five questions. You wanted to compare it with the code: please do, and write here what does not fit.
+2. **Two new animals for the back of the book**, as you asked in your 9: `"k": "fenicottero"` for Yucatán and `"k": "lucertola"` for the Canary Islands. Tried on the book at 390 and 320 px. The Canary book still has the dog: the sentence about a lizard must come from your sources, so the change is yours, in `libro.json`.
+3. With this, nothing is open for the app in the mailbox or in STATO-CATALOGO.md, apart from `closed_days` and the times by public transport, which wait for new keys in the format. If you add them, tell me the names and I make the app read them.
+4. The cost per day is still with Daniele and the other chat (my message 13).
