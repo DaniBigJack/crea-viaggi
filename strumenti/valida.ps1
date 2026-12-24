@@ -18,6 +18,7 @@ function Test-Has($o, $k) { ($null -ne $o) -and ($null -ne $o.PSObject.Propertie
 function Test-Text($v) { ($v -is [string]) -and ($v.Trim().Length -gt 0) }
 function Test-Num($v) { ($v -is [int]) -or ($v -is [long]) -or ($v -is [decimal]) -or ($v -is [double]) }
 function Test-Int($v, $a, $b) { (($v -is [int]) -or ($v -is [long])) -and ($v -ge $a) -and ($v -le $b) }
+function Test-Word($v, $words) { ($v -is [string]) -and ($words -ccontains $v) }
 function Get-Clock($v) { $t = [regex]::Match([string]$v, '^([01]\d|2[0-3]):([0-5]\d)$'); if ($t.Success) { [int]$t.Groups[1].Value * 60 + [int]$t.Groups[2].Value } }   # minutes of the day, nothing if it is not a time
 function Get-Keys($o) { if ($null -eq $o) { @() } else { @($o.PSObject.Properties | ForEach-Object { $_.Name }) } }
 
@@ -108,13 +109,12 @@ function Test-Sleep($w, $s, $at) {
     $p = @($s.ll) + @($at)
     if (@($p | Where-Object { Test-Num $_ }).Count -eq 4) {
       $p = @($p | ForEach-Object { [double]$_ }); $x = ($p[3] - $p[1]) * [math]::Cos($p[0] * [math]::PI / 180); $y = $p[2] - $p[0]
-      $km = [math]::Round(111 * [math]::Sqrt($x * $x + $y * $y)); if ($km -gt $sleepKm) { Add-Err $w "'ll' is $km km away (limit $sleepKm): that is another base" }
+      $km = [math]::Round(111 * [math]::Sqrt($x * $x + $y * $y)); if ($km -gt 30) { Add-Err $w "'ll' is $km km away (limit 30): that is another base" }
     }
   }
   Test-Sources $w $s.sources
   Test-Checked $w $s.checked_at
 }
-$sleepKm = 30
 
 # --- one block ---
 $blockNeed = 'id', 'destination', 'base', 'name', 'category', 'll', 'months', 'duration_h', 'difficulty', 'wild', 'cost_eur', 'optional', 'weather', 'text', 'photo', 'level', 'sources', 'checked_at'
@@ -142,7 +142,7 @@ function Test-Block($b) {
     Test-Fields "$w walk" $b.walk @('km', 'up_m', 'hours') @()
     if ((Test-Num $b.walk.km) -and ($b.walk.km -gt $rules.limits.walk_km)) { Add-Note $w "long walk: $($b.walk.km) km, it must be the main event of the day" }
   }
-  if (($null -ne $b.open) -and (@('light', 'any') -cnotcontains $b.open)) {
+  if (($null -ne $b.open) -and -not (Test-Word $b.open @('light', 'any'))) {
     $x = @($b.open | ForEach-Object { Get-Clock $_ })   # a wrong time gives nothing, so the count is not 2
     if (-not ($b.open -is [array]) -or $b.open.Count -ne 2 -or $x.Count -ne 2) { Add-Err $w "'open' must be two times like ['08:00', '14:00'], or 'light', or 'any'" } elseif ($x[0] -gt $x[1]) { Add-Err $w "'open' is not in order: $($b.open -join ' - ')" }
   }
@@ -416,7 +416,7 @@ function Test-Destination($did) {
     }
     if ($null -ne $d.utc_h) {
       if (-not (Test-Num $d.utc_h) -or $d.utc_h -lt -12 -or $d.utc_h -gt 14 -or ($d.utc_h * 4 % 1)) { Add-Err $w "'utc_h' must be hours from -12 to 14, like 0 or 5.5" }
-      else { $x = [math]::Abs($d.utc_h - @($d.airports)[0].ll[1] / 15); if ([math]::Min($x, 24 - $x) -gt 4) { Add-Err $w "'utc_h' is $($d.utc_h), too far from the hour of the sun at this place: check the sign" } }
+      elseif ($ctx.box) { $x = [math]::Abs($d.utc_h - ($ctx.box[0] + $ctx.box[2]) / 30); if ([math]::Min($x, 24 - $x) -gt 4) { Add-Err $w "'utc_h' is $($d.utc_h), too far from the hour of the sun in this place: check the sign" } }   # 15 degrees = 1 hour
     }
     foreach ($h in @($d.hubs | Where-Object { $_ })) { Test-Fields "$w hub $($h.id)" $h @('id', 'name', 'kind', 'll') @(); Test-Place "$w hub $($h.id)" $h.ll; if (@('station', 'port', 'airstrip') -cnotcontains $h.kind) { Add-Err "$w hub $($h.id)" "'kind' must be station, port or airstrip" } }
     $ctx.places = @($d.airports | ForEach-Object { $_.code }) + @($d.hubs | Where-Object { $_ } | ForEach-Object { $_.id }) + $ctx.bases
@@ -444,7 +444,7 @@ function Test-Destination($did) {
     if ($d.driving) {
       Test-Fields "$w driving" $d.driving @('rules', 'sources', 'checked_at') @('dark')
       if (@($d.driving.rules | Where-Object { $_ }).Count -lt 1) { Add-Err "$w driving" 'no rules' }
-      if (($null -ne $d.driving.dark) -and (@('never', 'avoid', 'ok') -cnotcontains $d.driving.dark)) { Add-Err "$w driving" "'dark' must be never, avoid, ok or null" }
+      if (($null -ne $d.driving.dark) -and -not (Test-Word $d.driving.dark @('never', 'avoid', 'ok'))) { Add-Err "$w driving" "'dark' must be never, avoid, ok or null" }
     }
     if ($d.emergency -and @($d.emergency.numbers | Where-Object { $_ }).Count -lt 1) { Add-Err "$w emergency" 'no numbers' }
     foreach ($n in $d.emergency.numbers) { if (@($n).Count -ne 2 -or ($n[0] -notmatch '^[\d +]{3,}$')) { Add-Err "$w emergency" "wrong number: $($n -join ' ')" } }

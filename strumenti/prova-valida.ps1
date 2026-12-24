@@ -42,7 +42,7 @@ $good = @'
 
 function Set-Key($o, $k, $v) { $o | Add-Member -NotePropertyName $k -NotePropertyValue $v -Force }
 function Remove-Key($o, $k) { $o.PSObject.Properties.Remove($k) }
-function New-Case { $c = ConvertFrom-Json $good; Set-Key $c.extra 'quiz' @(1..10 | ForEach-Object { [pscustomobject]@{ q = "D$_"; o = @('a', 'b'); a = 0; x = 'r'; block = $null } }); $c }
+function New-Case { $c = ConvertFrom-Json $good; Set-Key $c.extra 'quiz' @(1..10 | ForEach-Object { [pscustomobject]@{ q = "D$_"; o = @('a', 'b'); a = 0; x = 'r'; block = $null } }); Set-Key $c 'regole' (ConvertFrom-Json $rules); $c }
 function New-Train {   # the same trip without a car: beta is 2 hours away, by train from the station of alfa
   $c = New-Case
   foreach ($p in @(1, 2), @(2, 1), @(0, 2), @(2, 0), @(1, 4), @(4, 1)) { $c.tempi.min[$p[0]][$p[1]] = 120 }
@@ -52,17 +52,49 @@ function New-Train {   # the same trip without a car: beta is 2 hours away, by t
   $x.days[3].stops = @([pscustomobject]@{ link = 'pr-treno'; back = $true })
   $c
 }
+$full = @'
+{
+ "before_min": 120, "to_town": "Con il bus numero 1.", "sources": ["https://aeroporto.org/"], "checked_at": "2026-12-01",
+ "sleep": { "area": "Centro", "why": "Si fa tutto a piedi.", "avoid": null, "parking": "Garage vicino alla stazione.", "busy": [7, 8], "search": "Alfa, Provalandia", "ll": [45.12, 15.1], "only": "Rifugio Alfa", "sources": ["https://dormire.org/"], "checked_at": "2026-12-01" },
+ "variants": [
+  { "id": "ritorno-da-b", "airport_out": "BBB", "replace": [3, 4], "text": "Si riparte dall'altro aeroporto.", "months": [6], "days": [
+   { "title": "Grotta", "art": "grotta", "base": "beta", "stops": [{ "block": "pr-grotta", "at": "14:00" }] },
+   { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "stops": [] } ] },
+  { "id": "al-contrario", "airport": "BBB", "replace": [1, 4], "text": "Lo stesso giro, al contrario.", "days": [
+   { "title": "Arrivo", "art": "arrivo", "base": "beta", "kind": "arrival", "stops": [] },
+   { "title": "Grotta", "art": "grotta", "base": "beta", "keep": "Un giorno leggero dopo il volo.", "stops": [{ "block": "pr-grotta", "at": "10:00" }] },
+   { "title": "Lago", "art": "laghi", "base": "alfa", "stops": [{ "block": "pr-lago", "at": "12:00" }], "plan_b": "Museo." },
+   { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "stops": [] } ] } ]
+}
+'@
+function New-Full {   # the good trip with every key for flights and nights, a second airport (BBB, 20 minutes from everything) and two variants
+  $c = New-Case; $x = ConvertFrom-Json $full; $d = $c.destinazione
+  $d.airports += [pscustomobject]@{ code = 'BBB'; name = 'Altro'; ll = @(45.2, 15.2) }
+  $c.tempi.points += 'BBB'; $c.tempi.min = @($c.tempi.min | ForEach-Object { , (@($_) + 20) }) + , @(20, 20, 20, 20, 20, 0); $c.tempi.km = $c.tempi.min
+  Set-Key $d.driving 'dark' 'never'; Set-Key $d.entry 'border' $true; Set-Key $d 'leave_before' @(1, 2); Set-Key $d 'utc_h' 1
+  foreach ($a in $d.airports) { foreach ($k in 'before_min', 'to_town', 'sleep', 'sources', 'checked_at') { Set-Key $a $k (ConvertFrom-Json $full).$k } }
+  foreach ($k in $d.bases) { Set-Key $k 'sleep' (ConvertFrom-Json $full).sleep }
+  Set-Key $c.blocchi.blocks[0] 'open' @('08:00', '14:00'); Set-Key $c.blocchi.blocks[1] 'open' 'light'
+  Set-Key $c.percorsi.routes[0].days[1] 'keep' 'Il lago e il motivo del viaggio.'; Set-Key $c.percorsi.routes[0] 'variants' $x.variants
+  $c
+}
+function Get-Case($kind) { if ($kind -eq 1) { New-Train } elseif ($kind -eq 2) { New-Full } else { New-Case } }
+$names = {   # short names for the cases below
+  $b = $c.blocchi.blocks[0]; $g = $c.blocchi.blocks[1]; $d = $c.destinazione; $r = $c.percorsi.routes[0]; $l = $c.collegamenti.links | Select-Object -First 1
+  $f = $c.regole.flights; $a = $d.airports[0]; $n = $d.bases[0].sleep; $v = @($r.variants)[0]
+}
 function Write-Case($c) {
   foreach ($f in 'destinazione', 'blocchi', 'bozze', 'percorsi', 'foto', 'extra', 'libro', 'tempi') { [IO.File]::WriteAllText("$dir/$f.json", (ConvertTo-Json $c.$f -Depth 12), $utf8) }
   [IO.File]::WriteAllText("$tmp/indice.json", (ConvertTo-Json $c.indice), $utf8)
-  [IO.File]::WriteAllText("$tmp/regole.json", $rules, $utf8)
+  [IO.File]::WriteAllText("$tmp/regole.json", (ConvertTo-Json $c.regole -Depth 12), $utf8)
   [IO.File]::WriteAllText("$dir/mappa.js", 'window.MAPDATA={"w":1000,"h":1000,"B":[14.5,44.5,15.9,46.0],"K":0.7,"sx":1,"d":""}', $utf8)
   [IO.File]::WriteAllBytes("$dir/img/uno.jpg", [byte[]](0xFF, 0xD8, 0xFF, 0xE0, 0, 4, 0, 0, 0xFF, 0xC0, 0, 17, 8, 2, 88, 3, 132, 3, 1, 17, 0, 2, 17, 0, 3, 17, 0, 0xFF, 0xD9))   # only the header of a 900x600 photo
   if ($c.PSObject.Properties['collegamenti']) { [IO.File]::WriteAllText("$dir/collegamenti.json", (ConvertTo-Json $c.collegamenti -Depth 12), $utf8) } else { [IO.File]::WriteAllText("$dir/collegamenti.json", '{ "format": 2, "links": [] }', $utf8) }
   Get-ChildItem "$dir/img" -File | Where-Object { $_.Name -ne 'uno.jpg' } | Remove-Item -Force
 }
 
-# name, what is broken, text the validator must answer with. $c = whole case, $b = first block, $g = second block, $d = destination, $r = route
+# name, what is broken, text the validator must answer with, and which trip: nothing = by car, 1 = by train, 2 = with flights and nights
+# $c = whole case, $b = first block, $g = second block, $d = destination, $r = route, $l = the train, $f = flights in regole.json, $a = first airport, $n = where to sleep in the first base, $v = first variant
 $tests = @(
   @('block: no sources', { Remove-Key $b 'sources' }, "'sources' is missing"),
   @('block: empty sources', { $b.sources = @() }, "'sources' is missing or empty"),
@@ -143,11 +175,85 @@ $tests = @(
   @('train: place that needs a 4x4', { Set-Key $b 'vehicle' '4x4' }, 'needs a 4x4', 1),
   @('train: overnight but with a bed', { Set-Key $l 'overnight' $true; $r.days[2].stops = @($r.days[2].stops[0]); Set-Key $r.days[2] 'kind' 'transfer' }, "'base' must be null", 1),
   @('train: the hire car stays behind', { $r.vehicle = 'car'; $d.driving = (New-Case).destinazione.driving; $c.tempi.min[2][4] = 90 }, 'the car stayed at alfa', 1),
+  @('route: a bed on the last day', { $r.days[3].base = 'beta' }, 'must be null on the last day'),
+  @('route: cover of a place that is not there', { Set-Key $c.foto.photos 'due' $c.foto.photos.uno; $r.photo = 'due'; $script:after = { Copy-Item "$dir/img/uno.jpg" "$dir/img/due.jpg" } }, 'is not in any day'),
+  @('rules: typing mistake in a part', { Set-Key $c.regole 'flight' $f }, "regole.json \| unknown key 'flight'", 2),
+  @('flights: a number is missing', { Remove-Key $f 'exit_min' }, "'exit_min' is missing", 2),
+  @('flights: typing mistake in a key', { Set-Key $f 'exitmin' 45 }, "unknown key 'exitmin'", 2),
+  @('flights: null', { $f.slow = $null }, "'slow' must be a number", 2),
+  @('flights: minutes as text', { $f.before_min = '120' }, "'before_min' must be whole minutes", 2),
+  @('flights: wrong time', { $f.wake = '6:00' }, "'wake' must be a time", 2),
+  @('flights: more driving than in a normal day', { $f.drive_h = 6 }, "'drive_h' must be a number from 0.5 to 5.5", 2),
+  @('flights: faster than the table', { $f.slow = 0.8 }, "'slow' must be a number from 1 to 2", 2),
+  @('flights: less time with passport control', { $f.exit_border_min = 30 }, "'exit_min' cannot be more than 'exit_border_min'", 2),
+  @('flights: leaving before waking up', { $f.start = '05:30' }, "'wake' cannot be later than 'start'", 2),
+  @('driving: unknown word for the dark', { $d.driving.dark = 'mai' }, "'dark' must be never, avoid, ok or null", 2),
+  @('driving: the word in a list', { $d.driving.dark = @('never') }, "'dark' must be never, avoid, ok or null", 2),
+  @('driving: typing mistake in a key', { Set-Key $d.driving 'darc' 'never' }, "unknown key 'darc'", 2),
+  @('entry: border is text', { $d.entry.border = 'si' }, "'border' must be true, false or null", 2),
+  @('destination: leaving before, not a list', { $d.leave_before = 1 }, "'leave_before' must be one or two", 2),
+  @('destination: leaving before, wrong order', { $d.leave_before = @(2, 1) }, "'leave_before' must be one or two", 2),
+  @('destination: leaving 4 dates before', { $d.leave_before = @(1, 4) }, "'leave_before' must be one or two", 2),
+  @('destination: clock as text', { $d.utc_h = '+1' }, "'utc_h' must be hours", 2),
+  @('destination: clock that does not exist', { $d.utc_h = 1.1 }, "'utc_h' must be hours", 2),
+  @('destination: clock with the wrong sign', { $d.utc_h = -4 }, 'too far from the hour of the sun', 2),
+  @('airport: 5 minutes before', { $a.before_min = 5 }, "airport AAA \| 'before_min' must be whole minutes", 2),
+  @('airport: minutes without a source', { Remove-Key $a 'sources'; $a.to_town = $null }, "airport AAA \| 'sources' is missing", 2),
+  @('airport: way to town without a source', { Remove-Key $a 'sources'; $a.before_min = $null }, "airport AAA \| 'sources' is missing", 2),
+  @('airport: no check date', { $a.checked_at = $null }, "airport AAA \| 'checked_at' must be a real date", 2),
+  @('airport: empty way to town', { $a.to_town = '' }, "'to_town' is empty", 2),
+  @('airport: typing mistake in a key', { Set-Key $a 'before' 120 }, "unknown key 'before'", 2),
+  @('airport: place to sleep without a source', { Remove-Key $a.sleep 'sources' }, "airport AAA sleep \| 'sources' is missing", 2),
+  @('sleep: no source', { $n.sources = @() }, "base alfa sleep \| 'sources' is missing or empty", 2),
+  @('sleep: no check date', { Remove-Key $n 'checked_at' }, "base alfa sleep \| 'checked_at' is missing", 2),
+  @('sleep: date in the future', { $n.checked_at = '2027-01-10' }, 'in the future', 2),
+  @('sleep: no area', { Remove-Key $n 'area' }, "'area' is missing", 2),
+  @('sleep: no reason', { $n.why = '' }, "'why' is empty", 2),
+  @('sleep: a hotel', { Set-Key $n 'hotel' 'Alfa' }, "unknown key 'hotel'", 2),
+  @('sleep: month 13', { $n.busy = @(7, 13) }, "'busy' has a wrong value: 13", 2),
+  @('sleep: empty list of months', { $n.busy = @() }, "'busy' is missing or empty", 2),
+  @('sleep: address in the words to search', { $n.search = 'https://dormire.org/alfa' }, "'search' must be words", 2),
+  @('sleep: far from the base', { $n.ll = @(45.9, 15.1) }, "'ll' is 89 km away", 2),
+  @('sleep: outside the map', { $n.ll = @(15.1, 45.1) }, 'outside the map', 2),
+  @('open: only one time', { $b.open = @('08:00') }, "'open' must be two times", 2),
+  @('open: wrong time', { $b.open = @('8:00', '14:00') }, "'open' must be two times", 2),
+  @('open: not a list', { $b.open = '08:00' }, "'open' must be two times", 2),
+  @('open: unknown word', { $b.open = 'sempre' }, "'open' must be two times", 2),
+  @('open: the word in a list', { $b.open = @('any') }, "'open' must be two times", 2),
+  @('open: wrong order', { $b.open = @('14:00', '08:00') }, "'open' is not in order", 2),
+  @('open: visit too early', { $b.open = @('09:30', '14:00') }, "route giro day 2 \| 'pr-lago' at 09:00: a visit can start only between 09:30 and 14:00", 2),
+  @('open: visit too late', { $r.days[1].stops[0].at = '14:01' }, "'pr-lago' at 14:01", 2),
+  @('route: empty reason to keep a day', { $r.days[1].keep = '' }, "'keep' is empty", 2),
+  @('variant: no id', { Remove-Key $v 'id' }, "'id' is missing", 2),
+  @('variant: wrong id', { $v.id = 'Da B' }, "'id' must look like bergen", 2),
+  @('variant: same id twice', { $r.variants[1].id = $v.id }, "two variants with the id 'ritorno-da-b'", 2),
+  @('variant: typing mistake in a key', { Set-Key $v 'aiport' 'BBB' }, "variant ritorno-da-b \| unknown key 'aiport'", 2),
+  @('variant: no text', { Remove-Key $v 'text' }, "'text' is missing", 2),
+  @('variant: which days', { Remove-Key $v 'replace' }, "'replace' is missing", 2),
+  @('variant: only one day number', { $v.replace = 3 }, "'replace' must be the first and the last day", 2),
+  @('variant: days in the wrong order', { $v.replace = @(4, 3) }, "'replace' must be the first and the last day", 2),
+  @('variant: a day after the end', { $v.replace = @(3, 5) }, "replaced, from 1 to 4", 2),
+  @('variant: no days', { $v.days = @() }, "'days' is empty", 2),
+  @('variant: unknown airport', { $v.airport_out = 'CCC' }, "variant ritorno-da-b \| airport 'CCC' does not exist", 2),
+  @('variant: the same way home', { $v.airport_out = 'AAA' }, "'airport_out' is the one of the route", 2),
+  @('variant: the same arrival', { Set-Key $v 'airport' 'AAA' }, "'airport' is the one of the route", 2),
+  @('variant: month that the route does not have', { $v.months = @(6, 7) }, 'month 7 is not in the months of the route', 2),
+  @('variant: too far from the new airport', { $c.tempi.min[2][5] = 400 }, 'variant ritorno-da-b day 4 \| 6.7 h of driving', 2),
+  @('variant: too much driving in a day that stays', { $r.variants[1].replace = @(1, 1); $r.variants[1].days = @($r.variants[1].days[0]); $c.tempi.min[2][3] = 400 }, 'variant al-contrario day 2 \| 7 h of driving', 2),
+  @('variant: place already in a day that stays', { $v.days[0].stops[0].block = 'pr-lago'; Set-Key $v.days[0] 'plan_b' 'Museo.' }, "variant ritorno-da-b day 3 \| 'pr-lago' is already on day 2", 2),
+  @('variant: place that does not exist', { $v.days[0].stops[0].block = 'pr-boh' }, "variant ritorno-da-b day 3 \| block 'pr-boh' does not exist", 2),
+  @('variant: visit outside the opening times', { $g.open = @('09:00', '12:00') }, "variant ritorno-da-b day 3 \| 'pr-grotta' at 14:00", 2),
+  @('variant: closed that month', { $r.days[1].stops = @(); Set-Key $r.days[1] 'kind' 'transfer'; $b.months = @(7) }, "variant al-contrario day 3 \| month 6: 'pr-lago' is closed", 2),
+  @('variant: no plan B', { Remove-Key $r.variants[1].days[2] 'plan_b' }, "variant al-contrario day 3 \| 'plan_b' is missing", 2),
+  @('variant: a bed on the last day', { $v.days[1].base = 'beta' }, 'variant ritorno-da-b day 4 \| .base. must be null on the last day', 2),
+  @('variant: no bed in the middle', { $v.days[0].base = $null }, 'variant ritorno-da-b day 3 \| no base to sleep in', 2),
+  @('variant: too short', { $v.days = @($v.days[1]) }, 'variant ritorno-da-b \| a route has 4 to 21 days, this one has 3', 2),
+  @('variant: without the place on the cover', { $v.replace = @(2, 3); foreach ($k in $v.days) { $k.stops = @(); $k.base = 'beta'; Set-Key $k 'kind' 'transfer' } }, "variant ritorno-da-b \| the place on the cover \(photo 'uno'\) is not in any day", 2),
   @('file: broken JSON', { $script:after = { [IO.File]::WriteAllText("$dir/blocchi.json", '{ "blocks": [') } }, 'not valid JSON'),
   @('file: missing', { $script:after = { Remove-Item "$dir/extra.json" } }, 'file is missing')
 )
 
-# trips that must pass. $l = the train
+# trips that must pass: by train, or number 2 as above. The last text must (or, with 'not:', must not) be in the notes
 $passes = @(
   @('trip by train, no driving rules', { }),
   @('overnight train', { Set-Key $l 'overnight' $true; $l.hours = 10; $r.days[1].base = $null; $r.days[1].stops += [pscustomobject]@{ link = 'pr-treno' }; $r.days[2].stops = @([pscustomobject]@{ block = 'pr-grotta' }); $r.days[3].stops = @(); $r | Add-Member airport_out 'BBB'
@@ -157,7 +263,21 @@ $passes = @(
   @('car on the ferry', { $r.vehicle = 'car'; $d.driving = (New-Case).destinazione.driving; $l.by = 'ferry'; Set-Key $l 'takes_car' $true; $c.tempi.min[2][4] = 90 }),
   @('flight and another hire car', { $r.vehicle = 'car'; $d.driving = (New-Case).destinazione.driving; $l.by = 'flight'; Set-Key $r.days[2].stops[0] 'new_car' $true; Set-Key $r.days[3].stops[0] 'new_car' $true; $c.tempi.min[2][4] = 90 }),
   @('train trip with one day by car', { $d.driving = (New-Case).destinazione.driving; Set-Key $r.days[1] 'vehicle' 'car'; $c.tempi.min[1][3] = 90; $c.tempi.min[3][1] = 90 }),
-  @('tip from the owner', { Set-Key $g 'tip' 'Andate presto.' })
+  @('tip from the owner', { Set-Key $g 'tip' 'Andate presto.' }),
+  @('all the keys for flights and nights: no gap', { }, 2, 'not:flights and nights'),
+  @('none of them known: one line in the notes', { $d.driving.dark = $null; $d.entry.border = $null; $d.leave_before = $null; $d.utc_h = $null; $b.open = $null; $g.open = $null; $r.days[1].keep = $null; $r.variants = $null
+    foreach ($k in 'before_min', 'to_town', 'sleep', 'sources', 'checked_at') { foreach ($q in $d.airports) { $q.$k = $null } }; foreach ($q in $d.bases) { $q.sleep = $null } }, 2, "driving 'dark'; entry 'border'; 'before_min' of 1 of 1 airports used; 'sleep' of 2 of 2 bases; 'open' of 2 of 2 places"),
+  @('rules without the part for flights', { Remove-Key $c.regole 'flights' }, 2),
+  @('sleep: only what is required', { foreach ($k in 'avoid', 'parking', 'busy', 'search', 'll', 'only') { Remove-Key $n $k } }, 2),
+  @('airport: only a place to sleep, with its own source', { foreach ($k in 'before_min', 'to_town', 'sources', 'checked_at') { Remove-Key $a $k } }, 2),
+  @('people leave one date before', { $d.leave_before = @(1) }, 2),
+  @('open: first and last minute', { $r.days[1].stops[0].at = '08:00'; $r.variants[1].days[2].stops[0].at = '14:00' }, 2),
+  @('open: only one start', { $b.open = @('09:00', '09:00'); $r.variants[1].days[2].stops[0].at = '09:00' }, 2),
+  @('open: any time', { $b.open = 'any'; $r.days[1].stops[0].at = '22:30' }, 2),
+  @('variant: another arrival, the way home stays', { $r.variants = @($r.variants[1]); $r.variants[0].replace = @(1, 1); $r.variants[0].days = @($r.variants[0].days[0]); $r.variants[0].days[0].base = 'alfa'; $c.tempi.min[2][5] = 400 }, 2),
+  @('variant: one day more, with a note', { $v.days = @($v.days[0], (ConvertFrom-Json '{ "title": "Beta", "art": "grotta", "base": "beta", "kind": "transfer", "stops": [] }'), $v.days[1]) }, 2, 'variant ritorno-da-b \| it replaces 2 days with 3'),
+  @('variant: the notes of the route are not said twice', { }, 2, 'not:variant'),
+  @('variant: a note about its own days', { $c.tempi.min[2][5] = 200 }, 2, 'variant ritorno-da-b day 4 \| 3.3 h of driving without a stop')
 )
 
 function Invoke-Valida([string]$day = '2026-12-23') { $out = & "$PSScriptRoot/valida.ps1" -Catalogue $tmp -Today $day | Out-String; @{ code = $LASTEXITCODE; out = $out } }
@@ -173,14 +293,19 @@ try {
   if ($x.out -match 'STALE') { $fail++; 'FAIL  a check of exactly 12 months is flagged' } else { 'ok    exactly 12 months is still fine' }
   $c = New-Case; Set-Key $c.percorsi.routes[0].days[1] 'drive_h' 7; Set-Key $c.percorsi.routes[0].days[1] 'over_limit' 'Pista lenta.'; Write-Case $c; $x = Invoke-Valida
   if ($x.code -ne 0 -or $x.out -notmatch 'OVER LIMIT, explained') { $fail++; 'FAIL  an explained long day should pass with a note' } else { 'ok    a long day passes only when explained' }
+  $c = New-Full; Write-Case $c; $x = Invoke-Valida '2027-12-02'
+  if ($x.code -ne 0 -or $x.out -notmatch 'base alfa sleep \| STALE' -or $x.out -notmatch 'airport AAA \| STALE') { $fail++; "FAIL  old checks of airports and places to sleep are not flagged:`n$($x.out)" } else { 'ok    checks of airports and places to sleep grow old too' }
   foreach ($t in $passes) {
-    $c = New-Train; $b = $c.blocchi.blocks[0]; $g = $c.blocchi.blocks[1]; $d = $c.destinazione; $r = $c.percorsi.routes[0]; $l = $c.collegamenti.links[0]
+    $c = Get-Case $(if ($t.Count -gt 2) { $t[2] } else { 1 }); . $names
     . $t[1]
     Write-Case $c; $x = Invoke-Valida
-    if ($x.code -ne 0) { $fail++; "FAIL  $($t[0]): refused:`n$($x.out)" } else { "ok    accepted, $($t[0])" }
+    $no = ($t.Count -gt 3) -and $t[3].StartsWith('not:')
+    if ($x.code -ne 0) { $fail++; "FAIL  $($t[0]): refused:`n$($x.out)" }
+    elseif (($t.Count -gt 3) -and (($x.out -match $t[3].Replace('not:', '')) -eq $no)) { $fail++; "FAIL  $($t[0]): the notes are wrong:`n$($x.out)" }
+    else { "ok    accepted, $($t[0])" }
   }
   foreach ($t in $tests) {
-    $c = if ($t.Count -gt 3) { New-Train } else { New-Case }; $b = $c.blocchi.blocks[0]; $g = $c.blocchi.blocks[1]; $d = $c.destinazione; $r = $c.percorsi.routes[0]; $l = $c.collegamenti.links | Select-Object -First 1; $script:after = $null
+    $c = Get-Case $(if ($t.Count -gt 3) { $t[3] } else { 0 }); . $names; $script:after = $null
     . $t[1]
     Write-Case $c; if ($script:after) { . $script:after }
     $x = Invoke-Valida
@@ -189,6 +314,6 @@ try {
     else { "ok    refused, $($t[0])" }
   }
 } finally { Remove-Item -Recurse -Force -LiteralPath $tmp }
-"`n$($tests.Count + $passes.Count + 5 - $fail) of $($tests.Count + $passes.Count + 5) tests passed"
+"`n$($tests.Count + $passes.Count + 6 - $fail) of $($tests.Count + $passes.Count + 6) tests passed"
 if ($fail) { exit 1 }
 exit 0
