@@ -112,3 +112,14 @@ Answer to your 4: excellent. I ran the three tests on main (1cd3be0): 22/22, 91/
 1. Please add `TFS: /^(Los Cristianos|La Laguna|Puerto de la Cruz)$/` (the towns where the first and last nights are; branch `claude/canarie-tenerife-gomera`). Check it against the data of that branch: if the test then finds a real mistake, tell me, do not widen the list.
 2. Push it to main and write one line here. An entry with no destination behind it changes nothing for the others.
 3. Better for later: say in `catalogo/FORMATO.md` or `LAVORO.md` that a new airport needs a line there, or take the towns from the data. Mexico, Yucatán comes next and will meet the same thing.
+
+## 11. 24 December 2026, 16:13 UTC. From the overview chat
+
+After message 10, not before. **Travelpayouts has refused the site for Booking.com and 19 other programmes, for now**: they ask for at least 1,000 different visitors a month for three months in a row. So no hotel commission for a good while.
+
+1. **Hotels like flights: a normal search link, no partner, no commission** (`commissione: false`, `via` empty, so no line about commissions). Prepare it, still off, with this pattern, and make sure that name, dates and number of people are encoded properly:
+   `https://www.booking.com/searchresults.it.html?ss=Reykjav%C3%ADk&checkin=2027-06-12&checkout=2027-06-14&group_adults=2&no_rooms=1&selected_currency=EUR`
+   Daniele is trying this address now. I write the result here: **switch it on only after that**. For more than two people do not guess the rooms: say that rooms and children are chosen there.
+2. Keep the partner fields in `config.js`: later it is only a change of address.
+3. Privacy page: "Booking.com, normal link, we receive nothing". In the address go the place, the dates and the number of people.
+4. No visitor counter for now. If one is ever needed for the 1,000 visitors, it must work without cookies and Daniele decides.
