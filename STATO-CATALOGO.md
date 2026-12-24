@@ -181,13 +181,47 @@ Requests to the app chat:
 - The simple map writes the name twice for a base with two nights and a stop at the same place (Te Anau, Dunedin).
 - The book cover animal must be one of the six in `esperimenti.js`: an unknown name would break the book and the validator does not check it. A kiwi or a penguin would fit here; for now it is the eagle (the extinct Haast's eagle).
 
-## Japan, Kyoto and Kansai (`giappone-kansai`): in progress, not in `indice.json`
+## Japan, Kyoto and Kansai (`giappone-kansai`): ready except the photos, not in `indice.json`
 
-Branch `claude/giappone-kansai`. Written: country facts, 30 complete places and 10 real drafts (all in `bozze.json`), 18 rides, 3 routes, book, quiz, drawings, map. Missing: photos. Checks are running.
+Branch `claude/giappone-kansai`, never merged or published. Researched only, on 24 December 2026.
+
+**What there is**
+- 30 complete places and 10 real drafts, all in `bozze.json`: the 30 lack only the photo. 18 rides, 10 bases with `sleep`, airport KIX, map, 17 drawings, book (25 chapters, all checked), 18 quiz questions, 19 facts, 20 missions.
+- Three routes, all `public` (no car):
+  1. `jp-kyoto-nara-osaka`, 8 days, March to May and October to December, effort 2.
+  2. `jp-neve-terme-castelli`, 12 days, December to March, effort 2: Osaka, Himeji, Kinosaki, Amanohashidate, Ine, Kyoto.
+  3. `jp-monti-sacri`, 14 days, April, May, October, November, effort 3: Osaka, Koyasan, Kumano, Nachi, Nara, Kyoto.
+- No route from June to September: rain, heat up to 40 degrees, typhoons. "Buono a sapersi" says so.
+
+**Checks**, in a separate copy with placeholder photos, `main` of 24 December merged: validator OK (no refusal), `prova-abbina.js` 22 of 22, `prova-componi.js` 37 of 37 (100 Japanese trips put together), the three trips opened at 390x844, all days and tabs: no error, nothing wider than the screen.
+
+**To finish, when the coordinator says how to get photos**
+1. One photo for each of the 30 places in `img/<key>.jpg`; the key is the `photo` of the place. Credits in `foto.json`. No photo candidate has been chosen: Commons must not be opened.
+2. Move the 30 complete places from `bozze.json` to `blocchi.json`. `tempi.json` already has them; run `tempi.ps1` again only if a place moves.
+3. Add the id to `indice.json`, then validator, `build.ps1`, the two test files, and look at the trips on a phone.
+
+**Known gaps**
+- Unknown prices: Uji-Nara and Himeji-Kinosaki trains. The time Himeji-Kinosaki (2 h 45) is the time of the whole ride from Osaka, so it is an upper limit. Uji-Nara (1 h) comes from the 45 minutes of the whole Kyoto-Nara ride plus the wait: also an upper limit.
+- `duration_h` of a visit is our estimate, except where the source gives it (Kiyomizudera, Kinkakuji, Ryoanji, Ginkakuji, Byodoin). Times of day in the routes are ours too.
+- Approximate positions: Horyuji, Hosshinmon-oji, Yunomine. The hubs (Uji, Kurama, Ohara, Ine) use the position of the place, not of the stop.
+- `leave_before` is `[1]`: our calculation from clock and length of the flight, not from an airline.
+- `before_min` of KIX is unknown: the airport site refuses automatic reading (403).
+- `busy` is missing for Himeji and Amanohashidate, and says nothing about cherry trees and autumn leaves in Kyoto: no source read says to book those beds ahead.
+- Works to check again: Satono-yu bath in Kinosaki closed since April 2024; longer bus route in Koyasan since August 2024.
+- No variant: only one airport has been studied.
+
+**Sources**: mostly japan-guide.com, with the official sites of temples, castles, Kinosaki, Kumano (tb-kumano.jp), JR West, the Japan Meteorological Agency, viaggiaresicuri.it and the consulate in Osaka. Closed for us (403): mofa.go.jp, kansai-airport.or.jp. Wikimedia answered 429. Daniele added 20 sites on 24 December: do not ask again.
+
+**Requests to the app chat**
+- The app says "one or two dates earlier" for every far destination and does not read `leave_before` yet. For Japan it should say one.
+- Weekly closing days cannot be written as data (stork park on Monday, Nijo palace on Tuesday in some months, each Kinosaki bath one day). They are only in `warning`. A key such as `closed_days` would let the app move the stop.
+- The same for closed dates (Osaka castle 28 December to 1 January, Himeji 29 and 30 December): `months` is too coarse.
+- `public`: a place up to 40 minutes away by car counts as near, but by bus it can take twice as long (Yunomine, Nachi, stork park). A real time by public transport in the block would help.
+- "Autobus da ... a Amanohashidate" and "si dorme a Amanohashidate" should be "ad" before a word that starts with "a".
 
 ## Next
 
-1. Japan, Kyoto and Osaka (`giappone-kansai`), chosen by Daniele on 24 December 2026: branch `claude/giappone-kansai`.
+1. Japan, Kyoto and Osaka (`giappone-kansai`): only the photos are missing, see its section. Branch `claude/giappone-kansai`.
 2. Iceland: photos for 47 drafts, then the new days: branch `claude/islanda-bozze`. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
 3. Fill in `airports[]` when the airport sites are allowed. The app chat has its requests below.
 4. From the numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
