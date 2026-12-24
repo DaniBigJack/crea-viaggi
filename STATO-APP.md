@@ -15,7 +15,7 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 3, part 4 | Test with 10 friends | **Cancelled** by Daniele on 24 December 2026: do not wait for it |
 | 3, part 5 | From the airport to the town (`to_town`). See "From the airport to the town" | **Online since 24 December 2026** |
 | 4 | AI, with cost limits | **Paused.** It was waiting for the friends' test, now cancelled: ask Daniele before starting. Scope in the brief (Daniele has it, not in the repository) |
-| 5 | Privacy page and final security check | To do, before the app is made public |
+| 5 | Privacy page and final security check | Privacy page: draft with Daniele, not online. Security check: to do, before the app is made public |
 
 Destinations are not a phase: they are worldwide and grow all the time, in the catalogue chat. One that is missing is built on request, with the same checks as the others and Daniele's review before it goes online.
 
@@ -91,12 +91,14 @@ Still to do:
 - For phase 5: "Cerca i voli" opens Google Flights, only when it is tapped, with airports and dates.
 - For phase 5: "Chiedi a Daniele" opens WhatsApp (Meta), and Daniele then sees the phone number of who writes.
 - For phase 5: the map comes from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
+- **The code of a trip opens the trip, so it must not go around by itself.** Found by the overview chat and corrected on 24 December 2026: `<meta name="referrer" content="strict-origin">` in `index.html` (before, every file downloaded from our own site told GitHub the full address with the code), and the calendar file has a fingerprint of the code (`uid` in `calendarExport()`), not the code. Files made before keep the code inside. The PDF and the WhatsApp message contain the link on purpose.
+- **Safari deletes what a site keeps on the phone** after seven days of use without a tap on that site: `localStorage`, caches and service worker (webkit.org/tracking-prevention, read on 24 December 2026). Sites on the Home screen are exempt, but their data are separate from Safari's: the creator's key does not go there. So the creator sees "Salva il tuo link" at the top of Programma until they save it or tap "Non ora" (`salvaLinkHTML()`), and the instructions for the iPhone say it for ticks and stamps. Trips stay in the database: with the link they open again.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 - With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". Many people will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
 
 ## The look
 
-Asked by Daniele on 24 December 2026 ("more visually satisfying, catchier"). **Ready on `claude/project-thread-zf8j5h`, not online:** Daniele sees before and after pictures first and chooses.
+Asked by Daniele on 24 December 2026 ("more visually satisfying, catchier"). **Online since 24 December 2026:** Daniele saw before and after pictures and chose it.
 
 - Each question has a photo to the top of the screen and the choices at the bottom, near the thumb. `possibili()` in `crea.js` picks the photos: covers of routes that still fit the answers given before (month, then days); behind the last question, the trips about to be proposed. The slider "Selvaggio o comodo?" shows a route as wild as the value chosen (`wild`).
 - `scena.js` has one element that moves from one question to the next, so photos fade. At most six photos for each question, a new one every five seconds; none change by themselves with "reduce motion". Without network it stays blue. The place and the author are always written.
@@ -205,6 +207,8 @@ Montserrat, Open Sans and Caveat are in `fonts/` (OFL, Latin and extended Latin,
 Nothing is decided: Daniele decides, and it is better before many links are shared. Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com, read on 24 December 2026). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there.
 
 The easy place is **Firebase Hosting**, in the project that already has the database. Official prices, read on 24 December 2026: 10 GB of files and 360 MB of transfer a day free, then $0.026 per GB and $0.15 per GB. The site is 48 MB; a first visit is about 2 MB, a whole trip with its photos up to about 9 MB, so the free part is roughly 40 to 100 new trips opened a day. As for the database, there is no spending cap.
+
+A second good reason: the app shares its address with the other app of Daniele (`danibigjack.github.io/Viaggi/`), and pages of the same address can read what the other keeps on the phone. The two use different names (`crea-viaggi:`, `trip:<code>:`, caches `creaviaggi-`), so they do not disturb each other, but an address of its own separates them for good. That repository is never touched.
 
 What the move needs:
 
