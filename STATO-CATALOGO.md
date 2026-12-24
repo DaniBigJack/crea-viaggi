@@ -384,6 +384,17 @@ Published with Daniele's ok, after the app chat corrected flight times on trips 
 - Cost per day is missing for the Croatia and Iceland routes: the official sources give only national averages, not the cost of these routes.
 - Book chapters: 68 of 70 are checked against a source. Two legends are still `checked: false`: the dragon (`albania-sud`, `syri`) and the pasha's chicken (`croazia`, `zagreb`). Many sites tell them, but no page was read directly.
 
+## Booking links and flight prices: what was found (24 December 2026)
+
+Read on official pages with an honest program name, unless it says otherwise.
+
+- **Booking.com through Travelpayouts** ([programme page](https://www.travelpayouts.com/en/offers/bookingcom-affiliate-program)): free to join, applications answered within three business days, made for content websites with links to Booking.com. 5% written in one place, "a maximum of 4%" in the conditions. The cookie lasts one session. Not allowed: iframes, pop-ups, browser extensions, a web address similar to "Booking", links in social media without their approval.
+- **Booking.com's own API** (`developers.booking.com/demand`): for "Managed Affiliate Partners". Not for us now.
+- **Flight prices, Aviasales Data API, same account.** Only from a web search of their help pages, which refuse programs (403): prices come from what other people searched in the last 2 to 7 days, not live; it needs a token, so it cannot be called from the static app, a small server must hold it. The live search asks for 50,000 visitors a month: not for us now.
+- Not read: the terms of `www.booking.com` and `partnerships.booking.com` (a check against robots, not got around).
+
+**Plan.** One free Travelpayouts account, opened by Daniele in their own name, covers both. Under each night, a normal link "Cerca su Booking.com" with `search`, dates and people, opened by a tap, with a line that says that Daniele may earn a commission. The link stays off until there is a partner number. The number is public by nature; the API token is secret and never goes in the repository. Daniele wanted to ask a lawyer before earning commissions: that is still theirs to close.
+
 ## Requests to the app chat
 
 Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons and examples: `PROPOSTA-VOLI-E-NOTTI.md`, sections 3 to 7. Missing and `null` both mean "not known": take the careful choice and say so.
