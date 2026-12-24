@@ -26,13 +26,18 @@ const server = http.createServer((q, r) => {
   const CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
   const DOC = { name: 'projects/x/databases/(default)/documents/viaggi/' + CODICE, fields: campi({ dest: 'islanda', route: 'is-ring-road', start: anno + '-07-03', persone: 3, citta: 'roma', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 } }) };
 
+  const conB = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'islanda', 'percorsi.json'), 'utf8')).routes.find(r => r.id === 'is-ring-road').days.findIndex((g, i) => i && g.plan_b);
+
   // Apre una pagina con il telefono vuoto, o con quello che c'è in "memoria", e raccoglie gli errori. Fuori dal nostro sito non si va
-  async function apri(indirizzo, { memoria = {}, altro = {}, database } = {}) {
+  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo } = {}) {
     const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: 'block', ...altro }), p = await cx.newPage(), errori = [];
     p.setDefaultTimeout(10000);
     await cx.route(u => !u.href.startsWith(U), r => r.abort());
     // database: il viaggio che risponde al posto di quello vero, a chiunque lo chieda
     if (database) await cx.route('https://firestore.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: r.request().method() === 'GET' ? JSON.stringify(database) : '{}' }));
+    // ora: il telefono crede che sia quel momento. tempo: le previsioni di quei giorni, uguali a tutte le ore
+    if (ora) await p.clock.setFixedTime(new Date(ora));
+    if (tempo) await cx.route('https://api.met.no/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ properties: { timeseries: Array.from({ length: 200 }, (_, i) => ({ time: new Date(Date.parse(ora) + i * 36e5).toISOString(), data: { instant: { details: { air_temperature: 9, wind_speed: tempo.vento } }, next_1_hours: { summary: { symbol_code: tempo.segno }, details: { precipitation_amount: tempo.mm } } } })) } }) }));
     p.on('pageerror', e => errori.push(e.message));
     p.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_FAILED|ERR_INTERNET/.test(m.text()) && errori.push(m.text().slice(0, 200)));
     await p.addInitScript(o => { for (const k in o) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(o[k])); }, memoria);
@@ -41,8 +46,8 @@ const server = http.createServer((q, r) => {
   }
   const largo = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   // Una pagina va bene se compare quello che deve esserci (aspetta), senza errori e senza uscire dai bordi
-  const pagina = (nome, indirizzo, aspetta, { memoria, poi, database } = {}) => async () => {
-    const visto = {}, { p, errori, chiudi } = await apri(indirizzo, { memoria, database });
+  const pagina = (nome, indirizzo, aspetta, { memoria, poi, ...altro } = {}) => async () => {
+    const visto = {}, { p, errori, chiudi } = await apri(indirizzo, { memoria, ...altro });
     try {
       await p.locator(aspetta).first().waitFor();
       if (poi) await poi(p, visto);
@@ -92,6 +97,18 @@ const server = http.createServer((q, r) => {
         await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#todo-volo').check(); await p.locator('[data-act="todo-manda"]').click();
         const [a, b] = await p.evaluate(() => mandati);
         if (!/^Le mie scelte.*\nSì: .+\nhttp.*\?v=\w{22}$/.test(a || '') || !/Da fare:\n- [^]*Già fatto:\n- Prenotare i voli\nhttp/.test(b || '') || /undefined|null/.test(a + b)) visto.mandati = [a, b];
+      }
+    }),
+    // In viaggio, in un giorno che ha un piano B: con il sole sta chiuso, con il temporale si apre da solo sotto la previsione. Prima di partire le previsioni stanno sopra la valigia
+    ...(conB < 0 ? [] : [['sole', { segno: 'clearsky_day', mm: 0, vento: 3 }], ['temporale', { segno: 'heavyrainandthunder', mm: 2, vento: 15 }]].map(([nome, tempo]) => pagina('In viaggio, con il ' + nome, '?v=' + CODICE, '.pianob', {
+      database: DOC, ora: `${anno}-07-${due(3 + conB)}T08:00:00Z`, tempo, async poi(p, visto) {
+        await p.locator('.meteo b').first().waitFor(); const x = await p.locator('.pianob').first().evaluate(b => [b.open, b.previousElementSibling?.className]), t = await p.locator('.meteo').first().innerText();
+        if (nome === 'sole' ? x[0] || /vento/.test(t) : !x[0] || x[1] !== 'meteo' || !/vento 55/.test(t)) visto.pianob = [x, t];
+      }
+    }))),
+    pagina('Valigia con le previsioni, tre giorni prima', '?v=' + CODICE + '#info', '#meteo-valigia', {
+      database: DOC, ora: `${anno}-06-30T08:00:00Z`, tempo: { segno: 'rain', mm: .2, vento: 3 }, async poi(p, visto) {
+        await p.locator('#meteo-valigia:not(:empty)').waitFor(); const t = await p.locator('#meteo-valigia').innerText(); if (!/^Previsioni per i primi \d giorni: da 9° a 9°, pioggia in \d giorni su \d\.$/.test(t)) visto.valigia = t;
       }
     }),
     pagina('Foglio SOS e libro', '?v=' + VIAGGI[0].id, '#v-programma .acc', {

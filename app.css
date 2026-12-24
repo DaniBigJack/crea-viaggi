@@ -715,7 +715,7 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .adesso{list-style:none;margin:16px 0 0;padding:0}
 .adesso li,.stanotte{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .adesso .che{flex:1;min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:4px;color:inherit;text-decoration:none}
-.adesso .che>span{display:flex;align-items:baseline;gap:10px}.adesso time{flex:none;min-width:44px;color:var(--mute);font-weight:700;font-size:15px}.tardi{margin:12px 0 4px}.adesso .orari,.domani a .orari{margin-top:4px;font-size:14px;line-height:1.45;color:var(--mute)}
+.adesso .che>span{display:flex;align-items:baseline;gap:10px}.adesso time{flex:none;min-width:44px;color:var(--mute);font-weight:700;font-size:15px}.tardi,.pianob{margin:12px 0 4px}.domani .pianob{background:var(--bg)}#meteo-valigia:empty{display:none}.adesso .orari,.domani a .orari{margin-top:4px;font-size:14px;line-height:1.45;color:var(--mute)}
 .adesso .via .che{color:var(--mute)}.adesso .via b{font-weight:600}
 .adesso .ora{margin:6px 0;padding:12px 12px 12px 14px;border:0;border-left:4px solid var(--or);border-radius:16px;background:var(--card)}.adesso .ora b{font:800 18px/1.25 Montserrat,sans-serif}
 .adesso .tag{align-self:flex-start;margin:0;color:var(--or2);background:none;padding:0;font:800 13px Montserrat,sans-serif}

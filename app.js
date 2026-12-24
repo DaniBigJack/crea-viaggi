@@ -236,8 +236,9 @@ function meteoSummaries(series, tz) {
   const out = {};
   for (const e of series) {
     const t = Date.parse(e.time), k = giornoIn(new Date(t), tz), h = tzHour(t, tz), d = e.data || {}, x = (d.instant || {}).details || {};
-    const o = out[k] || (out[k] = { min: 99, max: -99, mm: 0, sym: '', symH: 99 });
+    const o = out[k] || (out[k] = { min: 99, max: -99, mm: 0, vento: 0, sym: '', symH: 99 });
     if (x.air_temperature != null) { o.min = Math.min(o.min, x.air_temperature); o.max = Math.max(o.max, x.air_temperature); }
+    o.vento = Math.max(o.vento, x.wind_speed || 0);
     if (d.next_1_hours) o.mm += (d.next_1_hours.details || {}).precipitation_amount || 0;
     else if (d.next_6_hours && h % 6 === 0) o.mm += (d.next_6_hours.details || {}).precipitation_amount || 0;
     const sc = (d.next_6_hours || d.next_1_hours || {}).summary;
@@ -264,11 +265,26 @@ function fillMeteo() {
   document.querySelectorAll('[data-meteo]:not([data-done])').forEach(el => { el.dataset.done = '1'; meteoIO ? meteoIO.observe(el) : loadMeteo(el); });
 }
 new MutationObserver(() => fillMeteo()).observe(document.querySelector('main'), { childList: true, subtree: true });
+// Vento in km/h, ai 5 più vicini. Si dice da 36 in su (10 m/s, vento teso: si sente in auto e sui sentieri)
+const ventoTxt = v => v >= 10 ? `vento ${Math.round(v * 3.6 / 5) * 5}\u00a0km/h` : '';
+// Un giorno da piano B: tanta pioggia (10 mm), temporali, neve, o vento da 50 km/h in su, quando gli alberi si piegano e si fatica a camminare
+const brutto = x => x.mm >= 10 || x.vento >= 14 || /thunder|snow|sleet|heavyrain/.test(x.sym);
+const pianoB = (i, titolo) => DAYS[i].b ? `<details class="road pianob" data-pb="${i}"><summary>${titolo}</summary><div class="rbody"><p>${esc(DAYS[i].b)}</p></div></details>` : '';
+// Sopra la valigia, negli ultimi giorni prima di partire: che cosa dicono le previsioni, posto per posto, in una riga
+async function meteoValigia() {
+  const L = DAYS.map((d, i) => [d, i]).filter(([, i]) => meteoSlot(i)); if (!L.length) return;
+  const X = (await Promise.all(L.map(([d, i]) => meteoFor(d.ll, d.tz).then(c => c?.days[d.d] && { i, ...c.days[d.d] })))).filter(Boolean), el = $('#meteo-valigia'); if (!X.length || !el) return;
+  const acqua = X.filter(x => x.mm >= 1).length, n = X.length, vento = ventoTxt(Math.max(...X.map(x => x.vento || 0))), giorni = n === DAYS.length ? 'Previsioni per tutto il viaggio' : n === 1 ? `Previsioni per il giorno ${X[0].i + 1}` : `Previsioni per i primi ${n} giorni`;
+  el.textContent = `${giorni}: da ${Math.round(Math.min(...X.map(x => x.min)))}° a ${Math.round(Math.max(...X.map(x => x.max)))}°, ${acqua ? n === 1 ? 'con pioggia' : `pioggia in ${acqua} ${acqua === 1 ? 'giorno' : 'giorni'} su ${n}` : 'senza pioggia'}${vento ? `, ${vento} nel giorno più ventoso` : ''}.`;
+}
 async function loadMeteo(el) {
     const i = +el.dataset.meteo, d = DAYS[i], c = await meteoFor(d.ll, d.tz), x = c && c.days[d.d];
     if (!x) { el.remove(); return; }
     const [ic, lab] = metSym(x.sym), old = Date.now() - c.t > 3 * 36e5;
-    el.innerHTML = `<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(x.max)}° / ${Math.round(x.min)}°</b> · ${esc(lab || 'Previsione')}${x.mm >= 0.5 ? ` · ${String(x.mm).replace('.', ',')} mm` : ''}<small>${d.base ? prepA(d.base) + ' ' + esc(d.base) : ''}${old ? ` · previsione ${new Date(c.t).toDateString() === new Date().toDateString() ? '' : `del ${fmtS(iso(new Date(c.t)))}, `}delle ${new Date(c.t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : ''}</small></span>`;
+    el.innerHTML = `<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(x.max)}° / ${Math.round(x.min)}°</b> · ${esc(lab || 'Previsione')}${x.mm >= 0.5 ? ` · ${String(x.mm).replace('.', ',')} mm` : ''}${ventoTxt(x.vento) ? ' · ' + ventoTxt(x.vento) : ''}<small>${d.base ? prepA(d.base) + ' ' + esc(d.base) : ''}${old ? ` · previsione ${new Date(c.t).toDateString() === new Date().toDateString() ? '' : `del ${fmtS(iso(new Date(c.t)))}, `}delle ${new Date(c.t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : ''}</small></span>`;
+    // Con il brutto tempo il piano B si apre e sale subito sotto la previsione
+    const b = brutto(x) && [...document.querySelectorAll(`[data-pb="${i}"]`)].find(b => b.parentElement === el.parentElement);
+    if (b) { b.open = true; b.firstChild.textContent = 'Il tempo non aiuta: ecco il piano B'; el.after(b); }
 }
 
 // ——— luoghi e chilometri ———
@@ -349,8 +365,9 @@ function oggiHTML(i) {
   ${festaHTML(d)}${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}${finite ? '' : meteoSlot(i)}
   ${d.stops.length ? `<ol class="adesso">${d.stops.map(riga).join('')}</ol>` : ''}
   ${!i && volo(d.stops[0]) && a < 2 ? `<details class="road tardi"><summary>Il volo è in ritardo?</summary><p class="small">Avvisate ${d.stops[0].ritiro ? 'chi noleggia l\'auto e ' : ''}l'alloggio di stanotte${d.base ? `, ${prepA(d.base)} ${esc(d.base)}` : ''}: la sera possono chiudere.${d.stops.length > 1 ? ' Se si fa tardi andate dritti a dormire e saltate le altre tappe di oggi.' : ''}</p></details>` : ''}
+  ${finite ? '' : pianoB(i, 'Qualcosa non va? C\'è un piano B')}
   ${d.base ? `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b></span><a class="btn sec" href="${gnav(d.ll)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>` : ''}
-  ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${meteoSlot(i + 1)}</div>` : ''}${!dopo && finite ? contoHTML('post') : ''}`;
+  ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${!dopo && finite ? contoHTML('post') : ''}`;
 }
 // Prima di partire: quanto manca e quanto resta da prenotare. Dopo: i luoghi visti
 function contoHTML(ph) {
@@ -846,7 +863,7 @@ function renderInfo() {
   if (T.ingresso) h += `<h2>Entrare${inP}</h2><ul class="tips">${T.ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>`;
   else if (T.ingresso === null) h += `<h2>Entrare${inP}</h2><p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>`;
   if ((T.sapere || []).length) h += `<h2>Buono a sapersi</h2><ul class="tips">${T.sapere.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  h += `<h2>Valigia</h2>${T.tempo ? `<p class="small mute">${esc(T.tempo)}</p>` : ''}${listaTodo('bag', T.valigia)}`;
+  h += `<h2>Valigia</h2>${phase() === 'pre' ? '<p class="small" id="meteo-valigia"></p>' : ''}${T.tempo ? `<p class="small mute">${esc(T.tempo)}</p>` : ''}${listaTodo('bag', T.valigia)}`;
   h += `<h2>Emergenze${inP}</h2><div class="grid2">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`;
   if (T.guida.length) h += `<h2>Guidare${inP}</h2><ul class="tips">${T.guida.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   if (!EURO) h += `<h2>Cambio</h2><div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`;
@@ -859,7 +876,7 @@ function renderInfo() {
   h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi e timbri restano solo su questo telefono. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
   if (T.creato) h += linkHTML();
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
-  el.innerHTML = h;
+  el.innerHTML = h; if (phase() === 'pre') meteoValigia();
   if (!rete.manca && !rete.ferma) reteGuarda();
   const nok = $('#nok'), eur = $('#eur');
   if (nok) { const c = T.valuta.cambio || 1; nok.oninput = () => eur.value = r2((+nok.value || 0) / c); eur.oninput = () => nok.value = r2((+eur.value || 0) * c); nok.oninput(); }
