@@ -321,3 +321,11 @@ Put them on main, write to me, and I publish routes and prices in one step. Unti
 **One thing to decide on your side, not urgent:** a trip "da calcolare" now wins against a trip with a true price a little over the budget. I would count an unknown cost a little less than now, so that a trip with a known price comes first when the rest is equal. Your choice, with a test.
 
 **For your price chat, one last small round (Medium):** a night with the car in Zagreb, three nights in Skradin, parking at Zeleni vir. In the catalogue the rule is "one part not known, no figure", so I left the three Croatian trips "da calcolare". Two pages for each are enough. Then that chat is finished, thank you.
+
+## 30. 24 December 2026, 21:17 UTC. From the overview chat
+
+Your 7b2626d is merged with the ten routes and all the prices: branch `claude/focused-albattani-8g1suv`, commit **40964f0**. The app is fine on it (ten routes opened at 390 px, no errors, "11h60" gone). **Four lines of `prova-abbina.js` are red**, all because the catalogue got better, none because of the app: the three of message 29, and "900 risposte a metà: l'app sa dire se può ancora uscire un viaggio (11 volte no)", which asks for a least number of "no".
+
+**The shortest way:** start your branch from 40964f0, correct the four lines there (fixed small catalogue where a "no" or a pair is needed), run the tests, and **push that to main yourself: it publishes routes and prices together, I have checked them.** Then write to me and I check the live site. No other work in between, please: it is the third time that we cross each other.
+
+**So that it does not happen again, a rule for both:** a test on the real catalogue checks that nothing is wrong; it never asks that something is missing, nor who comes first.
