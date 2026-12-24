@@ -32,7 +32,9 @@
     b.textContent = r === 'ok' ? 'Hai già l\'ultima versione ✓' : r === 'aggiorno' ? 'Aggiorno…' : 'Serve la connessione, riprova';
     if (r !== 'aggiorno') setTimeout(() => { b.textContent = t; b.disabled = false; }, 3500);
   });
-  addEventListener('load', () => {
+  // Alla prima visita l'app si salva sul telefono (circa 1 MB) solo dopo che la pagina è pronta e si vedono le prime foto: con una rete lenta se la contenderebbero
+  const prima = !navigator.serviceWorker.controller, calma = () => prima ? Promise.resolve(window.pronta).then(() => pausa(3000)) : Promise.resolve();
+  addEventListener('load', () => calma().then(() => {
     // updateViaCache 'none': il controllo aggiornamenti non usa mai la copia in memoria del browser (su iPhone può restare vecchia 10 minuti)
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
       const watch = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) banner(w); });
@@ -56,5 +58,5 @@
         await check(); await pausa(1500); location.reload(); return 'aggiorno';
       };
     }).catch(e => console.warn('sw', e));
-  });
+  }));
 })();

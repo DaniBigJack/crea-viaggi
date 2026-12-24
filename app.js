@@ -56,15 +56,23 @@ function sun(ds, lat, lng, tz) {
 
 // ——— livelli: foglio, conferma, avviso breve ———
 const layer = $('#layer');
+// Per la tastiera e per chi ascolta: ridisegnando la pagina il pulsante appena usato rinasce, e si resta su quello
+const stesso = e => !e || e === document.body ? null : e.isConnected ? e : [...(layer.lastElementChild || document).querySelectorAll(e.tagName + [...e.attributes].filter(a => /^(data-|id$)/.test(a.name)).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join(''))].find(x => x.getClientRects().length);
+const resta = fai => { const a = document.activeElement; fai(); if (a !== document.activeElement) stesso(a)?.focus({ preventScroll: true }); };
+const vaiA = e => { if (!e) return; if (e.tabIndex < 0) e.tabIndex = -1; e.focus({ preventScroll: true }); };
+let toccato;   // su iPhone un pulsante toccato non prende il fuoco: si tiene a mente, per tornarci
+document.addEventListener('click', e => { toccato = e.target.closest('button,a'); }, true);
+// Sotto un foglio aperto non si arriva: né con Tab né ascoltando
+const sotto = () => { const F = [...layer.children]; document.querySelectorAll('.salta,header,main,nav.tabs').forEach(e => { e.inert = F.length > 0; }); F.forEach((f, i) => { f.inert = i < F.length - 1; }); };
 function sheet(title, html, { mount, lock } = {}) {
-  const w = document.createElement('div');
+  const w = document.createElement('div'), da = document.activeElement === document.body ? toccato : document.activeElement;
   w.className = 'sheet';
   w.innerHTML = `<div class="bd"></div><div class="pn" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="hd"><h3>${esc(title)}</h3>${lock ? '' : '<button type="button" data-x aria-label="Chiudi">×</button>'}</div><div class="bdy">${html}</div></div>`;
-  layer.appendChild(w);
-  const close = () => w.remove();
+  layer.appendChild(w); sotto();
+  const close = () => { w.remove(); sotto(); stesso(da)?.focus({ preventScroll: true }); };
   if (!lock) { w.querySelector('.bd').onclick = close; w.querySelector('[data-x]').onclick = close; w._close = close; }
   mount && mount(w.querySelector('.bdy'), close);
-  setTimeout(() => { const f = w.querySelector('.bdy input:not([type=checkbox]),.bdy textarea'); f && f.focus({ preventScroll: true }); }, 60);
+  setTimeout(() => { const f = w.querySelector('.bdy input:not([type=checkbox]),.bdy textarea'); if (w.isConnected && !w.contains(document.activeElement)) vaiA(f || w.querySelector('.hd h3')); }, 60);
   return close;
 }
 function ask(msg, ok = 'Conferma') {
@@ -164,7 +172,7 @@ function mapSVG(sel, mode, width) {
 // ——— testata ———
 function renderHeader() {
   $('#ttl').textContent = T.titolo; $('#motto').textContent = T.motto || '';
-  document.title = T.titolo; temaIcon();
+  document.title = (curView === 'programma' ? '' : $('nav.tabs a[aria-current]').textContent.trim() + ' · ') + T.titolo; temaIcon();
 }
 
 // ——— passaporto, badge, alloggi, diario ———
@@ -253,7 +261,7 @@ async function loadMeteo(el) {
 
 // ——— luoghi e chilometri ———
 const SC = T.scopri || [];
-const imgURL = k => VIAGGIO.dir + '/img/' + k + '.jpg';
+const imgURL = (k, piccola) => Foto.url(VIAGGIO.dir, k, piccola);
 // Km stimati in auto (calcolati su strada, traghetti esclusi): per giorno e in tutto
 const kmFmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const kmTot = () => DAYS.reduce((s, d) => s + (d.km || 0), 0);
@@ -285,7 +293,7 @@ function dayHTML(d, i) {
   const s = sun(d.d, d.ll[0], d.ll[1], d.tz), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
   const li = (x, j) => {
     const st = !!stamp(i, j), stampable = !SPOSTA.includes(x.c);
-    return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${livTag(x)}<p>${esc(x.p)}</p>
+    return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto, true)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${livTag(x)}<p>${esc(x.p)}</p>
     ${x.info ? `<p class="small mute">${esc(x.info)}</p>` : ''}${x.avv ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${x.tip ? `<p class="small"><b>Il consiglio di Daniele:</b> ${esc(x.tip)}</p>` : ''}
     ${x.trek ? `<div class="trek"><div><b>${esc(x.trek.km)}</b><small>distanza</small></div><div><b>${esc(x.trek.su)}</b><small>salita</small></div><div><b>${esc(x.trek.ore)}</b><small>a piedi</small></div><div><b>${esc(x.trek.diff)}</b><small>difficoltà</small></div></div>` : ''}
     ${x.mezzi ? `<p class="small"><b>${esc(x.mezzi[0])}</b> ${esc(x.mezzi[1])}</p>` : ''}
@@ -351,7 +359,7 @@ function renderProg() {
   ${T.chiusure ? `<div class="box${T.chiusure.restano ? ' guaio' : ''}" id="chiusure"><b>Giorni di chiusura</b><ul class="small">${T.chiusure.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
   ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b><ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}${cambiaHTML('Cambia i voli o la data')}</div>` : siCambia() ? `<div class="box" id="voli"><b>Avete preso i voli?</b><p class="small">Scrivete gli orari: il primo e l'ultimo giorno si adattano. Qui si cambiano anche la data, in quanti siete e la città da cui partite.</p>${cambiaHTML('Scrivi i voli o cambia la data')}</div>` : ''}
   ${opts.length ? `<h2>Attività facoltative</h2>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true">›</span></a>`; }).join('')}` : ''}`;
-  const giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${cover(d, 'thumb')}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>`;
+  const giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${cover(d, 'thumb')}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev" aria-hidden="true">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>`;
   // In viaggio prima oggi e i giorni, poi il resto
   el.innerHTML = (ph === 'during' ? `${oggiHTML(dayIdx(today()))}${novita}${giorni}<h2>Tutto il viaggio</h2>${fatti}${salvaLinkHTML()}${viaggio}`
     : `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
@@ -499,7 +507,7 @@ function passHTML() {
 }
 function renderMap() {
   const c = $('#mchips');
-  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.slice(0, DAYS.length - 1).map((d, i) => `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">G${i + 1}</button>`).join('');
+  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.slice(0, DAYS.length - 1).map((d, i) => `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">G${i + 1}<span class="sr">, giorno ${i + 1}: ${esc(d.t)}</span></button>`).join('');
   const m = $('#map'), w = m.clientWidth || Math.min(innerWidth, 640), tmp = document.createElement('div');
   tmp.innerHTML = mapSVG(msel, null, w); const s = tmp.firstElementChild;
   m.setAttribute('viewBox', s.getAttribute('viewBox')); m.innerHTML = s.innerHTML;
@@ -527,9 +535,9 @@ async function storyShare({ img, kicker, title, line, file, cr }) {
     const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
     const load = src => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; });
     x.fillStyle = '#0d2233'; x.fillRect(0, 0, W, H);
-    if (img) { const p = await load(img), sc = Math.max(W / p.width, H / p.height), w = p.width * sc, h = p.height * sc; x.drawImage(p, (W - w) / 2, (H - h) / 2, w, h); }
+    if (img) { const p = await load(img).catch(() => load(Foto.dopo(img))), sc = Math.max(W / p.width, H / p.height), w = p.width * sc, h = p.height * sc; x.drawImage(p, (W - w) / 2, (H - h) / 2, w, h); }
     let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(8,20,30,.55)'); g.addColorStop(.22, 'rgba(8,20,30,0)'); g.addColorStop(.5, 'rgba(8,20,30,.1)'); g.addColorStop(1, 'rgba(8,20,30,.92)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    try { const lg = await load('logo.png'); x.save(); x.beginPath(); x.arc(130, 150, 62, 0, 7); x.clip(); x.drawImage(lg, 68, 88, 124, 124); x.restore(); } catch (e) {}
+    try { const lg = await load('icons/logo.png'); x.save(); x.beginPath(); x.arc(130, 150, 62, 0, 7); x.clip(); x.drawImage(lg, 68, 88, 124, 124); x.restore(); } catch (e) {}
     x.fillStyle = '#fff'; x.font = '800 44px Montserrat, sans-serif'; x.textBaseline = 'middle'; x.fillText(T.titolo, 222, 132);
     x.font = '600 34px Montserrat, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(T.motto || '', 222, 182);
     const wrap = (t, max) => { const out = []; let ln = ''; for (const w of String(t).split(' ')) { const tr = ln ? ln + ' ' + w : w; if (x.measureText(tr).width > max && ln) { out.push(ln); ln = w; } else ln = tr; } if (ln) out.push(ln); return out; };
@@ -630,7 +638,7 @@ function renderScopri() {
   ${SC.map(s => { const mine = !!Store.get('attese', s.k), d = DAYS[s.day]; return `<article class="sc" id="sc-${s.k}"><div class="scimg"><img src="${imgURL(s.k)}" alt="${esc(s.n)}" loading="lazy" width="${s.w}" height="${s.h}"><div class="sctx"><small>Giorno ${s.day + 1} · ${fmtD(d.d)}</small><h3>${esc(s.n)}</h3><span class="hand">${esc(s.hook)}</span></div></div>
   <div class="scb">${livTag(s)}<p>${esc(s.txt)}</p><div class="row"><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Storia</button><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mine}">${heartSVG(mine)} Non vedo l'ora</button><a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}">Il giorno ${s.day + 1} →</a></div><p class="credit">${credit(s)}</p></div></article>`; }).join('')}
   <p class="small mute">Autore e licenza sono indicati sotto ogni foto.</p>`;
-  if (scTarget) { const t = $('#sc-' + scTarget); scTarget = null; t && setTimeout(() => t.scrollIntoView({ block: 'start' }), 40); }
+  if (scTarget) { const t = $('#sc-' + scTarget); scTarget = null; t && setTimeout(() => { t.scrollIntoView({ block: 'start' }); vaiA(t.querySelector('h3')); }, 40); }
 }
 
 // ——— GIOCHI: tutto su questo telefono, senza classifiche ———
@@ -655,7 +663,7 @@ function quizSheet() {
   const next = () => T.quiz.findIndex((_, k) => !G('quiz_' + k));
   sheet('Quiz del viaggio', '<div id="q-b"></div>', {
     mount: b => {
-      const box = b.querySelector('#q-b');
+      const box = b.querySelector('#q-b'); let primo = true;
       const draw = () => {
         const k = next();
         if (k < 0) {
@@ -665,14 +673,15 @@ function quizSheet() {
           return;
         }
         const q = T.quiz[k];
-        box.innerHTML = `<p class="small mute">Domanda ${k + 1} di ${T.quiz.length}</p><p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><div data-end></div>`;
+        box.innerHTML = `<p class="small mute">Domanda ${k + 1} di ${T.quiz.length}</p><p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><div data-end role="status"></div>`;
+        if (!primo) vaiA(box.querySelector('.qq')); primo = false;
         box.querySelector('.opts').onclick = ev => {
           const x = ev.target.closest('button'); if (!x || x.disabled) return;
           const a = +x.dataset.i, ok = a === q.a;
           box.querySelectorAll('.opts button').forEach(y => { y.disabled = true; if (+y.dataset.i === q.a) y.classList.add('right'); });
           if (!ok) x.classList.add('wrong');
           Store.put('giochi', 'quiz_' + k, { a, ok });
-          box.querySelector('[data-end]').innerHTML = `<div class="gend ${ok ? 'ok' : ''}"><b>${ok ? 'Giusto!' : 'Non era questa'}</b><p>${esc(q.x)}</p></div><div class="ft"><button class="btn" type="button" data-next>Avanti</button></div>`;
+          box.querySelector('[data-end]').innerHTML = `<div class="gend ${ok ? 'ok' : ''}"><b>${ok ? 'Giusto!' : 'Non era questa'}</b>${ok ? '' : `<p>La risposta giusta: <b class="giusta">${esc(q.o[q.a])}</b></p>`}<p>${esc(q.x)}</p></div><div class="ft"><button class="btn" type="button" data-next>Avanti</button></div>`;
           const n = box.querySelector('[data-next]'); n.onclick = draw; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' });
         };
       };
@@ -700,7 +709,7 @@ function bingoSheet() {
         const x = ev.target.closest('[data-i]'); if (!x) return;
         const id = 'bingo_' + x.dataset.i, prima = bingoLines();
         G(id) ? Store.del('giochi', id) : Store.put('giochi', id, { t: Date.now() });
-        draw();
+        resta(draw);
         if (bingoLines() > prima) party(cupSVG(80), 'Bingo!', 'Riga completa');
       };
     }
@@ -714,6 +723,8 @@ function party(icon, title, sub) {
 }
 
 // ——— INFO ———
+// Così un lettore di schermo legge le frasi con la voce giusta. Solo lingue che nel catalogo sono scritte con le loro lettere
+const LINGUE = { albanese: 'sq', croato: 'hr', finlandese: 'fi', francese: 'fr', inglese: 'en', islandese: 'is', norvegese: 'nb', portoghese: 'pt', spagnolo: 'es', tedesco: 'de' };
 // Le cose da prenotare in ordine di urgenza. componi.js dice il gruppo (q) e, dove la fonte lo scrive, la data (entro, o apre se prima non si può). Il viaggio d'esempio non li ha: resta un elenco solo
 function gruppiTodo() {
   if (!T.todo.some(x => x[3]?.q)) return [{ t: '', nota: '', L: T.todo }];
@@ -800,7 +811,8 @@ function renderInfo() {
   h += `<h2>Emergenze${inP}</h2><div class="grid2">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`;
   if (T.guida.length) h += `<h2>Guidare${inP}</h2><ul class="tips">${T.guida.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   if (!EURO) h += `<h2>Cambio</h2><div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`;
-  if (T.frasi.length) h += `<h2>Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}</h2><ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>`;
+  const lingua = LINGUE[T.lingua] ? ` lang="${LINGUE[T.lingua]}"` : '';
+  if (T.frasi.length) h += `<h2>Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}</h2><ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>`;
   h += chiediHTML();
   h += `<h2>Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
   h += `<h2>Senza rete</h2><div class="box" id="rete">${reteHTML()}</div>`;
@@ -856,26 +868,27 @@ async function reteGuarda() {
   // Durante il viaggio prima le foto di oggi e dei giorni vicini
   try {
     const c = await caches.open('creaviaggi-img'), oggi = pd(today()), lontano = s => Math.abs(pd(DAYS[s.day]?.d || today()) - oggi), L = [];
-    for (const s of [...SC].sort((a, b) => lontano(a) - lontano(b))) if (!await c.match(imgURL(s.k))) L.push(imgURL(s.k));
+    for (const s of [...SC].sort((a, b) => lontano(a) - lontano(b))) { const u = imgURL(s.k); if (!await c.match(u) && !await c.match(Foto.dopo(u) || u)) L.push(u); }
     rete.manca = L;
   } catch (e) { rete.ferma = true; }
   reteScrivi();
 }
-// Il peso si dice prima di scaricare: una foto del catalogo è in media 230 KB
+// Il peso si dice prima di scaricare: una copia leggera (foto/) è in media 80 KB, una foto del catalogo 230
 function reteHTML() {
   const n = SC.length, m = rete.manca?.length, foto = x => x === 1 ? 'una foto' : x + ' foto';
   if (rete.ferma) return '<b>Qui il viaggio non si salva</b><p class="small">Questo browser, o la navigazione privata, non tiene le pagine. Per avere il programma senza rete salva il PDF.</p>';
   if (m == null) return '<p class="small mute">Guardo che cosa c\'è già su questo telefono…</p>';
   if (!m) return `<b>Pronto senza rete</b><p class="small">Programma, storie, mappa semplice${n ? ` e ${foto(n)}` : ''} sono su questo telefono.</p><p class="small mute">Senza rete mancano solo la mappa interattiva, la musica e il meteo nuovo.</p>`;
   if (rete.lavora) return `<b>Salvo le foto: ${n - m} di ${n}</b><p class="small">Tieni aperto il viaggio ancora un momento.</p>`;
-  return `<b>${m === 1 ? 'Manca' : 'Mancano'} ${foto(m)}</b><p class="small">Il programma e le storie ci sono già. Le foto si salvano quando apri il viaggio con la rete.</p>${navigator.onLine ? `<button class="btn sec" type="button" data-act="foto-salva">Salva ${m === 1 ? 'la foto' : `${m} foto (circa ${Math.ceil(m * .23)} MB)`}</button>` : ''}`;
+  return `<b>${m === 1 ? 'Manca' : 'Mancano'} ${foto(m)}</b><p class="small">Il programma e le storie ci sono già. Le foto si salvano quando apri il viaggio con la rete.</p>${navigator.onLine ? `<button class="btn sec" type="button" data-act="foto-salva">Salva ${m === 1 ? 'la foto' : `${m} foto (circa ${Math.ceil(m * (Foto.niente ? .23 : .08))} MB)`}</button>` : ''}`;
 }
 const reteScrivi = () => { const e = $('#rete'); if (e) e.innerHTML = reteHTML(); };
 // Una foto nella memoria del telefono. Se non c'è più posto si butta la mappa interattiva, che è la più pesante e si riscarica: mai i giorni
 async function salvaFoto(u) {
   const c = await caches.open('creaviaggi-img');
   try { await c.add(u); return true; } catch (e) {
-    if (e.name !== 'QuotaExceededError' || !await caches.delete('creaviaggi-map')) return false;
+    if (e.name !== 'QuotaExceededError') { const altra = navigator.onLine && Foto.dopo(u); return altra ? salvaFoto(altra) : false; }   // la copia leggera non c'è: si salva la foto del catalogo
+    if (!await caches.delete('creaviaggi-map')) return false;
     return c.add(u).then(() => true, () => false);
   }
 }
@@ -929,15 +942,15 @@ document.addEventListener('click', async e => {
     case 'wish': Store.get('attese', a.dataset.k) ? Store.del('attese', a.dataset.k) : Store.put('attese', a.dataset.k, { t: Date.now() }); break;
     case 'stamp': { const k = stopKey(i, +a.dataset.j); Store.get('timbri', k) ? Store.del('timbri', k) : Store.put('timbri', k, { t: Date.now() }); break; }
     case 'opz': scelta(a.dataset.opt) === a.dataset.v ? Store.del('facoltative', a.dataset.opt) : Store.put('facoltative', a.dataset.opt, { v: a.dataset.v }); break;
-    case 'fact': factIdx[i] = (factIdx[i] || 0) + 1; { const box = a.closest('.day'); if (box) box.outerHTML = dayHTML(DAYS[i], i); } break;
-    case 'acc': openDays.has(i) ? openDays.delete(i) : openDays.add(i); renderProg(); { const b = document.querySelector(`#acc [data-act="acc"][data-i="${i}"]`); b && b.focus({ preventScroll: true }); } break;
+    case 'fact': factIdx[i] = (factIdx[i] || 0) + 1; { const box = a.closest('.day'); if (box) resta(() => { box.outerHTML = dayHTML(DAYS[i], i); }); } break;
+    case 'acc': openDays.has(i) ? openDays.delete(i) : openDays.add(i); resta(renderProg); break;
     case 'open-day': {
       openDays.add(i);
-      const go = () => setTimeout(() => { const d = a.dataset.j ? document.querySelectorAll(`#day-${i} .stops>li`)[a.dataset.j] : $('#day-' + i); d && d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+      const go = () => setTimeout(() => { const d = a.dataset.j ? document.querySelectorAll(`#day-${i} .stops>li`)[a.dataset.j] : $('#day-' + i); if (!d) return; d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); vaiA(a.dataset.j ? d : d.closest('.acc')?.querySelector('button') || d); }, 60);
       if (curView === 'programma') { e.preventDefault(); renderProg(); }
       go(); break;
     }
-    case 'msel': msel = a.dataset.i === '' ? null : i; if (location.hash !== '#mappa') location.hash = '#mappa'; renderMap(); break;
+    case 'msel': msel = a.dataset.i === '' ? null : i; if (location.hash !== '#mappa') location.hash = '#mappa'; resta(renderMap); break;
     case 'mapmode': if (mapLive() && gmState === 'fail') { gmState = 'idle'; $('#gmnote').hidden = true; renderMap(); break; } ls('mapmode', mapLive() ? 'svg' : 'live'); if (!mapLive() && gm) { gm.remove(); gm = null; gmState = 'idle'; gmBaseMk = []; } if (mapLive()) gmState = 'idle'; renderMap(); break;
     case 'story': storyPlace(a.dataset.k); break;
     case 'ics': calendarExport(); break;
@@ -967,14 +980,14 @@ document.addEventListener('change', e => {
 const RENDER = { programma: renderProg, mappa: renderMap, scopri: renderScopri, giochi: renderGiochi, info: renderInfo };
 let curView = '';
 function route() {
-  const h = location.hash.slice(1), v = RENDER[h] ? h : 'programma', changed = v !== curView; curView = v;
+  const h = location.hash.slice(1), v = RENDER[h] ? h : 'programma', changed = v !== curView, prima = !curView; curView = v;
   document.querySelectorAll('section[data-v]').forEach(s => s.classList.toggle('on', s.dataset.v === v));
   document.querySelectorAll('nav.tabs a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   RENDER[v](); renderHeader();
-  if (changed) scrollTo(0, 0);
+  if (changed) { scrollTo(0, 0); if (!prima) vaiA($(`#v-${v} h2`)); }   // cambiata sezione si riparte dal suo titolo
 }
 let pend = false;
-function schedule() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; RENDER[curView](); }); }
+function schedule() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; resta(RENDER[curView]); }); }
 Store.on('*', schedule);
 Store.on('timbri', () => setTimeout(checkBadges, 0));
 addEventListener('hashchange', route);

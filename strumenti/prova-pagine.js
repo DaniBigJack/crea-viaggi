@@ -1,0 +1,114 @@
+// Apre le pagine dell'app in un browser vero, come su un telefono: le altre prove non lo fanno, e un errore in una pagina non lo vedono.
+// Dice NO se una pagina non si apre, se il browser segnala un errore, se qualcosa esce dai bordi, o se senza rete il viaggio non si riapre.
+// Uso: node strumenti/prova-pagine.js, dopo build.ps1. Serve Playwright con Chromium (npm install playwright, npx playwright install chromium, in una cartella fuori da qui)
+const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright');
+const radice = path.join(__dirname, '..'), TIPI = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', avif: 'image/avif', woff2: 'font/woff2' };
+let ok = 0, ko = 0, senzaFoto = false;
+const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto))); };
+
+const server = http.createServer((q, r) => {
+  const f = path.join(radice, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!f.startsWith(radice + path.sep) || (senzaFoto && f.endsWith('.avif')) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'Content-Type': TIPI[path.extname(f).slice(1)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); fs.createReadStream(f).pipe(r);
+});
+
+(async () => {
+  await new Promise(fatto => server.listen(0, '127.0.0.1', fatto));
+  const U = `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch();
+  const K = 'crea-viaggi:risposte', RISPOSTE = { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
+  // Un viaggio vero per ogni destinazione, con il link che ha tutto dentro: primo percorso, primo mese buono, l'anno prossimo
+  const anno = new Date().getFullYear() + 1, due = n => String(n).padStart(2, '0');
+  const VIAGGI = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'sommario.json'), 'utf8')).destinazioni.map(d => {
+    const r = d.routes[0], m = r.months[0];
+    return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name };
+  });
+
+  // Apre una pagina con il telefono vuoto, o con quello che c'è in "memoria", e raccoglie gli errori. Fuori dal nostro sito non si va
+  async function apri(indirizzo, { memoria = {}, altro = {} } = {}) {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: 'block', ...altro }), p = await cx.newPage(), errori = [];
+    p.setDefaultTimeout(10000);
+    await cx.route(u => !u.href.startsWith(U), r => r.abort());
+    p.on('pageerror', e => errori.push(e.message));
+    p.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_FAILED|ERR_INTERNET/.test(m.text()) && errori.push(m.text().slice(0, 200)));
+    await p.addInitScript(o => { for (const k in o) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(o[k])); }, memoria);
+    await p.goto(U + indirizzo);
+    return { p, errori, chiudi: () => cx.close() };
+  }
+  const largo = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+  // Una pagina va bene se compare quello che deve esserci (aspetta), senza errori e senza uscire dai bordi
+  const pagina = (nome, indirizzo, aspetta, { memoria, poi } = {}) => async () => {
+    const visto = {}, { p, errori, chiudi } = await apri(indirizzo, { memoria });
+    try {
+      await p.locator(aspetta).first().waitFor();
+      if (poi) await poi(p, visto);
+      await p.waitForTimeout(250);
+      if (await largo(p)) visto.largo = true;
+    } catch (e) { visto.manca = e.message.split('\n')[0]; visto.testo = (await p.locator('body').innerText().catch(() => '')).slice(0, 160); }
+    if (errori.length) visto.errori = errori;
+    prova(nome, !Object.keys(visto).length, visto);
+    await chiudi();
+  };
+  const apriTutto = p => p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
+  const sezioni = async (p, visto) => {
+    for (const s of ['mappa', 'scopri', 'giochi', 'info', 'programma']) {
+      await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(`#v-${s}.on h2`).first().waitFor();
+      await apriTutto(p); if (await largo(p)) (visto.largo ||= []).push(s);
+    }
+    await p.locator('#v-programma .acc > button').nth(1).click(); await p.locator('#v-programma .day').first().waitFor();
+    if (await largo(p)) (visto.largo ||= []).push('giorno aperto');
+  };
+
+  const lavori = [
+    pagina('Prima domanda, telefono nuovo', '', '.scelte button', {
+      async poi(p, visto) {   // si risponde a tutte e sei con il dito, fino alle proposte
+        for (let i = 0; i < 6; i++) {
+          await p.locator('.quale', { hasText: `Domanda ${i + 1} ` }).waitFor();
+          const scelta = p.locator('.scelte button:not(.niente)').nth(i ? 0 : 5), avanti = p.locator('.foglio .btn:not(.ghost)');
+          if (await scelta.count()) await scelta.click(); else await avanti.click();
+        }
+        await p.locator('.prop').first().waitFor(); if (!await p.locator('.prop h3').count()) visto.proposte = 0;
+      }
+    }),
+    pagina('Prima pagina con un viaggio nell\'elenco', '', '.miei a', { memoria: { 'crea-viaggi:viaggi': VIAGGI.slice(0, 2) } }),
+    pagina('Proposte', '#proposte', '.prop', { memoria: { [K]: RISPOSTE } }),
+    pagina('Proposte quando niente va bene', '#proposte', '#crea h2', { memoria: { [K]: { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 } } }),
+    pagina('Un viaggio prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, poi: apriTutto }),
+    pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
+    pagina('Privacy', '?privacy', 'main h2'),
+    pagina('Pagina di Daniele', '?daniele', 'main h2'),
+    pagina('Link sbagliato', '?v=non-esiste', '.empty .btn'),
+    ...VIAGGI.map(v => pagina('Viaggio ' + v.id, '?v=' + v.id, '#v-programma .acc', { poi: sezioni })),
+    pagina('Foglio SOS e libro', '?v=' + VIAGGI[0].id, '#v-programma .acc', {
+      async poi(p) {
+        await p.locator('.sosbtn').click(); await p.locator('.sheet .sosn').first().waitFor();
+        await p.keyboard.press('Escape'); await p.locator('.sheet').waitFor({ state: 'detached' });
+        await p.locator('[data-esp-book]:visible').first().click(); await p.locator('.bk-cover').waitFor();
+      }
+    }),
+    async () => {   // la prima visita salva l'app: dopo, il viaggio si riapre senza rete
+      const { p, errori, chiudi } = await apri('?v=' + VIAGGI[0].id, { altro: { serviceWorkers: 'allow' } }), visto = {};
+      try {
+        await p.locator('#v-programma .acc').first().waitFor();
+        await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#rete', { hasText: 'Pronto senza rete' }).waitFor({ timeout: 25000 });
+        await p.context().setOffline(true); await p.reload(); await p.locator('nav.tabs a[href="#scopri"]').click();
+        const foto = p.locator('.scimg img'); await foto.first().waitFor(); const n = await foto.count();
+        for (let i = 0; i < n; i++) { await foto.nth(i).scrollIntoViewIfNeeded(); await p.waitForFunction(i => document.querySelectorAll('.scimg img')[i].naturalWidth, i); }
+        await p.goto(U); await p.locator('.scelte button').first().waitFor();
+      } catch (e) { visto.manca = e.message.split('\n')[0]; }
+      if (errori.length) visto.errori = errori;
+      prova('Senza rete dopo la prima visita', !Object.keys(visto).length, visto);
+      await chiudi();
+    }
+  ];
+  await Promise.all([0, 1, 2].map(async () => { while (lavori.length) await lavori.shift()(); }));
+
+  // Se la copia leggera di una foto manca si vede quella del catalogo. Per ultima: toglie le copie al server
+  senzaFoto = true;
+  const { p, chiudi } = await apri('?v=' + VIAGGI[0].id);
+  const src = await p.waitForFunction(() => { const i = document.querySelector('.vcover img'); return i && i.complete && i.naturalWidth && i.getAttribute('src'); }).then(x => x.jsonValue(), () => null);
+  prova('Senza le copie leggere si vede la foto del catalogo', /^catalogo\/.*\.jpg$/.test(src || ''), src);
+  await chiudi();
+
+  console.log(`\n${ok} ok, ${ko} NO`);
+  await browser.close(); server.close(); process.exit(ko ? 1 : 0);
+})();

@@ -746,18 +746,18 @@
   const tocLi = (c, k) => { const rd = readSet().has(c.k); return `<li><button type="button" data-go="${k + 1}" class="${lsG(BM, 0) === k + 1 ? 'here' : ''}${rd ? ' read' : ''}"><span class="tn">${ROMAN(k + 1)}</span><span class="td">${esc(c.n)}${c.sg ? `<small>${esc(c.sg.t)}</small>` : ''}</span><span class="tdots"></span><span class="tw">${rd ? waxSVG(c.k, 'wax mini') : ''}</span><span class="tp">${k + 2}</span></button></li>`; };
   function pageHTML(i, dry) {   // dry: per misurare, senza disegnare la tavola
     const C = chapters(), run = r => `<div class="run"><span>${esc(T.titolo)}</span><span>${r}</span></div>`, folio = `<p class="folio">— ${i + 1} —</p>`;
-    if (i === 0) return `${run('Indice')}<div class="ptitle">${carve('Indice', { size: 30, w: 300 })}</div>${ornament}
+    if (i === 0) return `${run('Indice')}<div class="ptitle" role="heading" aria-level="2" tabindex="-1">${carve('Indice', { size: 30, w: 300 })}</div>${ornament}
       <p class="center" style="margin:0 0 6px;font-style:italic">${C.length} capitoli, uno per ogni luogo del viaggio. Gira le pagine come in un libro vero: con un dito, con il mouse o con le frecce.</p>
       <p class="maphint">‹ scorri verso destra: la carta del viaggio</p>
       <p class="prog-l"><span>Sigilli</span> <b class="prog-n">${readSet().size}</b> di ${C.length}</p>
       <ul class="toc">${C.map(tocLi).join('')}</ul>${folio}`;
-    if (i === FINE()) return `${run('Fine')}<div style="height:40px"></div><div class="ptitle">${carve('Fine', { size: 34, w: 300 })}</div>${ornament}
+    if (i === FINE()) return `${run('Fine')}<div style="height:40px"></div><div class="ptitle" role="heading" aria-level="2" tabindex="-1">${carve('Fine', { size: 34, w: 300 })}</div>${ornament}
       <p class="center" style="font-style:italic">Il libro resta qui: puoi tornare a leggerlo quando vuoi, anche durante il viaggio, quando le storie diventano posti veri.</p>
       ${readSet().size >= C.length ? `<div class="center done"><p class="hook" style="margin-top:14px">${REG === 'hr' ? 'Libro completo' : 'Saga completa'}: hai letto tutti i ${C.length} capitoli.</p>${waxSVG('saga-' + TID, 'wax big')}</div>` : `<p class="center prog-f">Sigilli raccolti: <b class="prog-n">${readSet().size}</b> di ${C.length}</p>`}
       <div class="center" style="margin:22px 0 0">${medal(stile(), '#8a5a30', '#6b4224').replace('class="emb"', 'class="emb" style="width:160px;opacity:.88"')}</div><p class="center" style="font-style:italic;margin:8px 0 0;font-size:16px">${C_E ? BESTIA_TX : ''}</p>${folio}`;
     const c = C[i - 1], sg = c.sg;
     return `${run('Giorno ' + (c.day + 1))}<div class="psig">${signSVG(stile(), c.k)}</div><p class="chap">Capitolo ${ROMAN(i)}</p>
-      <div class="ptitle">${carve(c.n, { size: 27, w: 300 })}</div>${ornament}
+      <div class="ptitle" role="heading" aria-level="2" tabindex="-1">${carve(c.n, { size: 27, w: 300 })}</div>${ornament}
       <p class="hook">${esc(sg ? sg.t : c.hook)}</p>
       <figure class="plate"><div class="pl" data-k="${c.k}">${dry ? '<svg viewBox="0 0 400 240"></svg>' : plateHTML(c.k)}</div><figcaption>Tavola ${ROMAN(i)} · ${esc(c.n)}</figcaption></figure>
       <p class="story">${esc(sg ? sg.s : c.txt)}</p>${sg && sg.w ? `<p class="bk-warn">${esc(sg.w)}</p>` : ''}${sg && sg.f ? `<div class="note"><b>Lo sapevi?</b>${esc(sg.f)}</div>` : ''}<i class="waxslot">${readSet().has(c.k) ? waxSVG(c.k) : ''}</i>${folio}`;
@@ -828,7 +828,7 @@
   function makeSheet(i) {
     const s = el('div', 'bk-sheet'), front = el('div', 'bk-face front', scHTML(i)), back = el('div', 'bk-face back');
     const thru = el('div', 'thru'); thru.appendChild(front.firstElementChild.cloneNode(true)); back.appendChild(thru);
-    front.appendChild(el('i', 'fx')); back.appendChild(el('i', 'fx'));
+    front.appendChild(el('i', 'fx')); back.appendChild(el('i', 'fx')); back.inert = true;   // il retro è solo una figura: chi ascolta il libro non deve sentire ogni pagina due volte
     s.append(front, back); s.dataset.i = i; return s;
   }
   // posizione di ogni foglio: a destra (0°) o a sinistra (-180°), un filo più in alto quelli più vicini alla pagina aperta
@@ -837,7 +837,7 @@
     const left = open && i < cur;
     s.style.transform = `translateZ(calc(${Z0} + ${open ? zOf(i) : -4 - Math.abs(i - cur) * .4}px)) rotateY(${left ? -180 : 0}deg)`;
     s.style.zIndex = 40 - (i >= cur ? i - cur : cur - 1 - i);   // a libro aperto e fermo l'ordine lo dà questo (vedi .flat)
-    s.classList.toggle('cur', open && i === cur); s.classList.toggle('left', left);
+    s.classList.toggle('cur', open && i === cur); s.classList.toggle('left', left); s.firstChild.inert = !(open && i === cur);
   }
   function layout(snap) {
     if (!bk) return; const book = $b('.bk-book'), open = !bk.classList.contains('closed');
@@ -861,6 +861,14 @@
     return false;
   }
   const step = d => phoneSide(d) || go(cur + d);
+  // Per la tastiera e per chi ascolta: si raggiunge solo quello che si vede, e girata la pagina si riparte dal suo titolo. Aperta, la copertina non è più un pulsante
+  function voce(sl, shut) {
+    const cop = $b('.bk-cover'), via = document.activeElement;
+    for (const [k, v] of [['role', 'button'], ['tabindex', '0'], ['aria-label', 'Apri il libro']]) shut ? cop.setAttribute(k, v) : cop.removeAttribute(k);
+    cop.querySelector('.back').inert = shut || cur > 0 || (narrow() && !sl);
+    if (bk.contains(via) && !via.closest('[inert]') && (shut || via !== cop)) return;
+    const t = shut ? cop : sl ? $b('[data-nav=next]') : $b('.bk-sheet.cur .ptitle'); if (t) t.focus({ preventScroll: true });
+  }
   function setNav() {
     const sl = bk.classList.contains('showleft');
     $b('[data-nav=prev]').disabled = sl || (cur <= 0 && !narrow());
@@ -868,7 +876,8 @@
     const shut = bk.classList.contains('closed');
     bk.querySelectorAll('.bk-runes .rn.on').forEach(x => x.classList.remove('on')); const rl = !shut && $b('.bk-runes .pl' + cur); rl && rl.classList.add('on');
     clearTimeout(readT); readT = 0; readCheck();
-    $b('.pn').textContent = sl ? 'Carta del viaggio' : cur === 0 ? 'Indice' : cur === FINE() ? 'Fine' : `Capitolo ${ROMAN(cur)}`;
+    $b('.pn').innerHTML = shut ? '' : sl ? 'Carta del viaggio' : cur === 0 ? 'Indice' : cur === FINE() ? 'Fine' : `Capitolo ${ROMAN(cur)}<span class="sr">: ${esc(chapters()[cur - 1].n)}</span>`;
+    voce(sl, shut);
     $b('.bk-stack').style.setProperty('--k', ((4 + 20 * (1 - cur / LAST())) / 24).toFixed(3));   // lo spessore delle pagine ancora da leggere
   }
 
@@ -1032,7 +1041,8 @@
   }
   const noteIcon = on => `<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>${on ? '' : '<path d="M3 3l18 18"/>'}</svg>`;
 
-  function openBook(startK) {
+  let daDove = null;   // il pulsante che ha aperto il libro: chiudendolo si torna lì
+  function openBook(startK, da) {
     if (bk) return;
     const C = chapters(), si = startK ? C.findIndex(c => c.k === startK) + 1 : 0;
     tilt.rx = REST.rx; tilt.ry = REST.ry; tiltRaf = 0;
@@ -1050,11 +1060,11 @@
         </div>
         <div class="bk-spine"><div class="sp-t">${carve(T.titolo, { size: 13, w: 400, color: 'gold', hi: '#000', sw: 1.5 })}</div><b class="sps">${spineSeal(stile())}</b></div>
       </div></div></div></div></div>
-      <div class="bk-nav"><button type="button" class="when-open" data-nav="prev" aria-label="Pagina precedente">‹</button><span class="pn when-open"></span><button type="button" class="when-open" data-nav="next" aria-label="Pagina successiva">›</button></div>
+      <div class="bk-nav"><button type="button" class="when-open" data-nav="prev" aria-label="Pagina precedente">‹</button><span class="pn when-open" role="status"></span><button type="button" class="when-open" data-nav="next" aria-label="Pagina successiva">›</button></div>
       <div class="bk-light" aria-hidden="true"><i class="lt"></i>${Array.from({ length: 12 }, (_, i) => `<b style="left:${(58 + (i * 37) % 40)}%;top:${(8 + (i * 53) % 70)}%;animation-delay:${(-i * 2.3).toFixed(1)}s;animation-duration:${(16 + (i * 7) % 11)}s"></b>`).join('')}</div><p class="bk-hint when-closed">${HINT}</p>`;
     sheets.clear();
     document.body.appendChild(bk); document.body.style.overflow = 'hidden'; root.classList.add('esp-book');   // l'app sotto il libro smette di disegnarsi
-    typeset(); onScroll(); cur = si > 0 ? si : Math.min(lsG(BM, 0), LAST()); fit();
+    daDove = da; typeset(); onScroll(); cur = si > 0 ? si : Math.min(lsG(BM, 0), LAST()); fit();
     if (!fontsOk) loadFonts().then(() => resetType(true));
     idle(() => { drawMap(); refreshRead(); }); ensureSheets(true); setNav();   // i fogli intorno alla pagina segnata ci sono già, chiusi sotto la copertina
     bk.addEventListener('click', onClick);
@@ -1087,7 +1097,7 @@
     if (!busy && !turn) { if (bk.classList.contains('showleft') || (cur === 0 && !narrow())) closeCover(); else step(-1); }
     guardOn();
   });
-  function exitBook(fromBack) { if (!bk) return; if (guard && fromBack !== true) { guard = false; skipPop++; history.back(); } const was = bk; bk = null; musPause(); bk = was; bk.remove(); bk = null; sheets.clear(); root.classList.remove('esp-book'); busy = false; turn = null; gliding = false; clearTimeout(tallT); document.body.style.overflow = ''; removeEventListener('keydown', onKey); injectAll(); }
+  function exitBook(fromBack) { if (!bk) return; if (guard && fromBack !== true) { guard = false; skipPop++; history.back(); } const was = bk; bk = null; musPause(); bk = was; bk.remove(); bk = null; sheets.clear(); root.classList.remove('esp-book'); busy = false; turn = null; gliding = false; clearTimeout(tallT); document.body.style.overflow = ''; removeEventListener('keydown', onKey); injectAll(); (daDove?.isConnected ? daDove : document.querySelector('section.on [data-esp-book]'))?.focus({ preventScroll: true }); }
 
   // ——— gesti: libro chiuso = lo giri in 3D; libro aperto = sfogli ———
   let g = null;
@@ -1187,7 +1197,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-esp-book],[data-esp-saga],[data-esp-bg]'); if (!b) return;
     if (b.dataset.espBg) { lsS('sfondo2', b.dataset.espBg); applyBg(); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
-    openBook(b.dataset.espSaga || null);
+    openBook(b.dataset.espSaga || null, b);
   });
   const mo = new MutationObserver(() => { mo.disconnect(); try { injectAll(); } finally { watch(); } });
   const watch = () => ['v-programma', 'v-scopri', 'v-info'].forEach(id => { const e2 = document.getElementById(id); e2 && mo.observe(e2, { childList: true }); });
