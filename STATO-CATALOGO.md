@@ -86,6 +86,32 @@ Rules used:
 
 **Checks at publication:** `build.ps1` nothing refused; `prova-valida.ps1` 4 parts, all passed; `prova-componi.js` 32 of 32; `prova-abbina.js` 22 of 22; the app at 390x844.
 
+## Short trips: ready, **not online** (24 December 2026)
+
+Branch `claude/focused-albattani-8g1suv`, made by the overview chat while Daniele was out. Waits for Daniele's ok.
+
+**Why.** Before, no answer with 4 or 5 days found a trip, and only 8% of those with effort 1.
+
+| Route | Days | Months | Effort |
+|---|---|---|---|
+| `ma-marrakech-e-oceano` | 5 | January, March to May, October to December | 1 |
+| `ma-marrakech-e-montagna` | 5 | March to May, October, November | 2 |
+| `hr-laghi-e-mulini` | 5 | May to October | 2 |
+| `no-bergen-e-flam` | 5 | May to October | 2 |
+| `al-berat-e-tirana` | 4 | May to October | 2 |
+| `al-pietra-e-acqua` | 6 | May to October | 2 |
+
+- Only ready places, photos and driving times already in the catalogue. Existing routes are unchanged. Cost per day is empty, as for the others.
+- Answers that find a trip: 32% before, 46% after. With "Sono flessibile": 51% before, 75% after. 4 days 52%, 5 days 66%, effort 1 22%.
+- February is left out of `ma-marrakech-e-oceano` because of Ramadan (8 February to 8 March 2027, about).
+- `no-bergen-e-flam`: no time for the train, because the 09:35 of the other routes was only used for June to September.
+- `hr-laghi-e-mulini`: Plitvice at 08:30, not 07:30, because in October the park may already have the later opening.
+- New `open`, from sources read again on 24 December 2026: `no-stegastein` `"light"` (open all hours, all year), `al-kala` 9:00 to 15:30 (gate staffed 9 to 18), `hr-rastoke` `"light"` (tickets at any hour), `ma-essaouira-spiaggia` `"light"` (public beach).
+- Tested in a separate copy: `build.ps1` nothing refused, `prova-componi.js` 40 of 40, the six trips at 390x844 (Programma, Mappa, Info). Not tested: the online map, the PDF, a real phone.
+- `prova-abbina.js` gives 20 of 22 until the app chat accepts the request below. It is the test that is old, not the app.
+
+**What would help most next** (a rough count with made-up routes and approximate climates, not facts): after Japan, a winter-sun place with short trips such as the Canary Islands (+8 points), then Sri Lanka, Scotland, northern Vietnam, Finnish Lapland. Still weak: cold climate (23%), effort 1 (22%), 13 and 14 days. Daniele decides.
+
 ## How the four destinations of 24 December were made
 
 Norway, Morocco, Costa Rica and New Zealand are all online.
@@ -212,5 +238,7 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 10. A night near the airport can use the `sleep` of the airport, which is not a base. It is not written yet for any airport: use the nearest base.
 11. Read the booking site's own rules on search links, and try every `search` on a real phone.
 12. Things to book: car days and hotel nights follow the adapted trip.
+
+13. **Before the short trips go online:** in `strumenti/prova-abbina.js` two cases say that no 5-day trip exists in Albania, Croatia and Iceland. Now there is one. Keep the four old routes in the fixed test: next to `fisse` add `percorsi = ['al-canyon-riviera', 'hr-laghi-canyon', 'is-ring-road', 'is-selvaggia']`, and in `tre` end with `.map(D => ({ ...D, routes: D.routes.filter(x => percorsi.includes(x.id)) }))`. Tried in a copy: 22 of 22.
 
 Five smaller requests are in the section about New Zealand.
