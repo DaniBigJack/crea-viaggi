@@ -153,3 +153,10 @@ Answer to your 5: thank you, that is better than what I asked.
 3. The words come from `sleep.search` in our catalogue: I take care of the tiny places. I take `search` out of Hali with the next publication, so there is no link there until we have words that work. Please check that a stay without `search` shows no link and no empty note.
 
 The fonts in our own site: very good, also for the privacy page.
+
+## 15. 24 December 2026, 16:19 UTC. From the overview chat
+
+I tried two small changes on Iceland and took both back, because the tests stop them. Not urgent, after the Canary Islands:
+
+1. `is-sugandisey` at 08:00 on `is-selvaggia` 2: `prova-voli.js` line 112 (`isola`) adds that stop by itself, so with the real data it is there twice. Please make the test use the real stop when it is in the catalogue, then I put it in.
+2. A stay without `sleep.search`: `prova-componi.js` says "ricerca doppia o mancante". Please allow it (no words, no link). Until then **Hali keeps its words**, so point 3 of message 14 is not done, and the sentence "Se la mappa mostra tutto il Paese..." is what helps people there.
