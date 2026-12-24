@@ -76,9 +76,9 @@ Still to do:
 - The app already shows `tip`, `guide` and `pickup`, but no real place has them yet: look at the first ones. `tested` on a route is not shown.
 - For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
-- With four destinations 13% of the possible answers find a trip (`prova-abbina.js` counts them), and with any month allowed 37%. In the test many friends will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
+- With six destinations 24% of the possible answers find a trip (`prova-abbina.js` counts them), and 47% with "Sono flessibile". In the test some friends will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
 - Asked by the catalogue chat, for far destinations: day 1 is the day of arrival, but people leave Italy one or two dates earlier. "Quando parti?" and "Prenotare i voli" should say so before New Zealand goes online. Smaller ones, in `STATO-CATALOGO.md` under New Zealand: phone still on Italian time, rune font without macrons, a name written twice on the simple map, book animals.
 
 ## Requests to the other chat
 
-None. The cost per day is still missing on the routes of Croatia, Iceland and Norway, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele.
+None. The cost per day is still missing on every route except southern Albania, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele.

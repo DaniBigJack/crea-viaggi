@@ -1,0 +1,514 @@
+{
+  "format": 2,
+  "id": "marocco-sud",
+  "name": "Marocco del sud",
+  "country": "Marocco",
+  "continent": "africa",
+  "language": "arabo e tamazight",
+  "thanks": "Shukran!",
+  "timezone": "Africa/Casablanca",
+  "currency": {
+    "code": "MAD",
+    "symbol": "DH",
+    "name": "dirham marocchino",
+    "per_eur": 11.05,
+    "checked_at": "2026-12-23",
+    "sources": [
+      "https://open.er-api.com/v6/latest/EUR"
+    ]
+  },
+  "text": "Marrakech, i passi dell'Alto Atlante, le kasbah di terra, le gole, le dune dell'Erg Chebbi e l'oceano. Un viaggio in auto per la primavera e l'autunno, quando il deserto non brucia e la neve ha lasciato i passi.",
+  "cover": "ait-benhaddou",
+  "categories": {
+    "citta": "Città",
+    "palazzo": "Palazzo",
+    "giardino": "Giardino",
+    "storia": "Storia",
+    "kasbah": "Kasbah",
+    "passo": "Passo di montagna",
+    "gola": "Gola",
+    "deserto": "Deserto",
+    "oasi": "Oasi",
+    "mercato": "Mercato",
+    "cascata": "Cascata",
+    "montagna": "Montagna",
+    "villaggio": "Villaggi",
+    "arte": "Arte",
+    "cinema": "Cinema",
+    "mare": "Mare",
+    "natura": "Natura"
+  },
+  "counters": [
+    [
+      "kasbah",
+      [
+        "kasbah"
+      ]
+    ],
+    [
+      "gole",
+      [
+        "gola"
+      ]
+    ],
+    [
+      "oasi",
+      [
+        "oasi"
+      ]
+    ],
+    [
+      "soste sull'oceano",
+      [
+        "mare"
+      ]
+    ]
+  ],
+  "labels": [
+    [
+      "Ouarzazate",
+      30.92,
+      -6.91,
+      "c"
+    ],
+    [
+      "Merzouga",
+      31.099,
+      -4.012,
+      "c"
+    ],
+    [
+      "Agadir",
+      30.42,
+      -9.59,
+      "c"
+    ],
+    [
+      "Essaouira",
+      31.513,
+      -9.77,
+      "c"
+    ],
+    [
+      "Tafraoute",
+      29.717,
+      -8.967,
+      "c"
+    ]
+  ],
+  "airports": [
+    {
+      "code": "RAK",
+      "name": "Marrakech",
+      "ll": [
+        31.6069,
+        -8.0363
+      ]
+    },
+    {
+      "code": "AGA",
+      "name": "Agadir",
+      "ll": [
+        30.325,
+        -9.4131
+      ]
+    },
+    {
+      "code": "ESU",
+      "name": "Essaouira",
+      "ll": [
+        31.3975,
+        -9.6817
+      ]
+    }
+  ],
+  "bases": [
+    {
+      "id": "marrakech",
+      "name": "Marrakech",
+      "ll": [
+        31.6258,
+        -7.9894
+      ]
+    },
+    {
+      "id": "imlil",
+      "name": "Imlil",
+      "ll": [
+        31.1358,
+        -7.9189
+      ]
+    },
+    {
+      "id": "ait-benhaddou",
+      "name": "Aït Benhaddou",
+      "ll": [
+        31.0455,
+        -7.131
+      ]
+    },
+    {
+      "id": "ouarzazate",
+      "name": "Ouarzazate",
+      "ll": [
+        30.92,
+        -6.91
+      ]
+    },
+    {
+      "id": "boumalne",
+      "name": "Boumalne Dadès",
+      "ll": [
+        31.3739,
+        -5.9956
+      ]
+    },
+    {
+      "id": "merzouga",
+      "name": "Merzouga",
+      "ll": [
+        31.0992,
+        -4.0117
+      ]
+    },
+    {
+      "id": "nkob",
+      "name": "N'Kob",
+      "ll": [
+        30.8706,
+        -5.8625
+      ]
+    },
+    {
+      "id": "taroudant",
+      "name": "Taroudant",
+      "ll": [
+        30.471,
+        -8.8806
+      ]
+    },
+    {
+      "id": "tafraoute",
+      "name": "Tafraoute",
+      "ll": [
+        29.7167,
+        -8.9667
+      ]
+    },
+    {
+      "id": "mirleft",
+      "name": "Mirleft",
+      "ll": [
+        29.5797,
+        -10.0351
+      ]
+    },
+    {
+      "id": "agadir",
+      "name": "Agadir",
+      "ll": [
+        30.42,
+        -9.59
+      ]
+    },
+    {
+      "id": "essaouira",
+      "name": "Essaouira",
+      "ll": [
+        31.5131,
+        -9.7697
+      ]
+    }
+  ],
+  "climate": {
+    "base": "marrakech",
+    "tmax_c": [
+      19,
+      21,
+      24,
+      26,
+      29,
+      34,
+      38,
+      37,
+      33,
+      29,
+      23,
+      20
+    ],
+    "tmin_c": [
+      6,
+      8,
+      10,
+      12,
+      15,
+      18,
+      21,
+      21,
+      19,
+      16,
+      11,
+      7
+    ],
+    "years": "1991–2020",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Marrakesh"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "good_to_know": [
+    {
+      "months": [
+        2,
+        3
+      ],
+      "text": "Nel 2027 il Ramadan va dall'8 febbraio all'8 marzo circa: la data esatta dipende dalla luna. Di giorno molti ristoranti sono chiusi e i luoghi da visitare hanno orari più corti. Non si mangia, beve o fuma in pubblico prima del tramonto. Nei giorni della festa finale chiude quasi tutto."
+    },
+    {
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "text": "Nel deserto e nelle valli del sud l'estate è caldissima: a Marrakech la media di luglio è 38 °C, a Taroudant sono stati misurati 48 °C. Per Merzouga i mesi buoni vanno da ottobre ad aprile."
+    },
+    {
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "Sul Tizi n'Tichka può nevicare da novembre a marzo e la strada può chiudere. La sera prima si chiede in albergo se il passo è aperto. Nel deserto le notti invernali sono fredde."
+    },
+    {
+      "months": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        11
+      ],
+      "text": "Dopo i temporali i fiumi asciutti si riempiono in pochi minuti. Con pioggia forte non si entra nelle gole e non si attraversano i guadi."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Il terremoto dell'8 settembre 2023 ha colpito l'Atlante: alcuni monumenti e villaggi sono ancora in riparazione. Prima di una visita conviene chiedere se è aperta."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Dal 20 settembre 2026 l'ora del Marocco è fissa: un'ora indietro rispetto all'Italia d'inverno, due d'estate. Il sole tramonta presto: a Marrakech verso le 19 ad aprile, verso le 17:30 a metà novembre. Conviene partire la mattina presto."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Le moschee sono chiuse a chi non è musulmano. Fuori dalle città è meglio coprire spalle e ginocchia, e chiedere sempre prima di fotografare le persone."
+    }
+  ],
+  "packing": [
+    [
+      "turbante",
+      "Foulard leggero",
+      "Contro sabbia, sole e vento, e per coprirsi le spalle"
+    ],
+    [
+      "strati",
+      "Pile e giacca",
+      "Le notti nel deserto e sull'Atlante sono fredde"
+    ],
+    [
+      "scarpe",
+      "Scarpe chiuse e comode",
+      "Per vicoli, dune e sentieri di montagna"
+    ],
+    [
+      "sandali",
+      "Sandali",
+      "Per le pozze di Paradise Valley e la spiaggia"
+    ],
+    [
+      "sole",
+      "Crema solare e cappello",
+      "Il sole è forte anche in primavera"
+    ],
+    [
+      "borraccia",
+      "Borraccia",
+      "Acqua in bottiglia sempre in auto: tra un paese e l'altro ci sono tratti lunghi"
+    ],
+    [
+      "contanti",
+      "Contanti in dirham",
+      "Molti distributori e piccoli posti non accettano carte"
+    ],
+    [
+      "torcia",
+      "Torcia frontale",
+      "Per il campo nelle dune e i vicoli la sera"
+    ],
+    [
+      "passaporto",
+      "Passaporto",
+      "Serve per entrare: la carta d'identità non basta"
+    ],
+    [
+      "power",
+      "Powerbank e mappe offline",
+      "Le mappe si scaricano prima di partire"
+    ]
+  ],
+  "phrases": [
+    [
+      "As-salamu alaykum",
+      "Buongiorno",
+      "as-salàmu alèikum"
+    ],
+    [
+      "Salam",
+      "Ciao",
+      "salàm"
+    ],
+    [
+      "Shukran",
+      "Grazie",
+      "shùkran"
+    ],
+    [
+      "Afak",
+      "Per favore",
+      "afàk"
+    ],
+    [
+      "Iyeh / La",
+      "Sì / No",
+      "ìie / la"
+    ],
+    [
+      "Smah liya",
+      "Mi scusi",
+      "smah lìa"
+    ],
+    [
+      "Mashi mushkil",
+      "Nessun problema",
+      "màshi mùshkil"
+    ],
+    [
+      "Bislama",
+      "Arrivederci",
+      "bislàma"
+    ]
+  ],
+  "entry": {
+    "documents": "Per gli italiani serve il passaporto, valido almeno per tutto il soggiorno: la carta d'identità non basta. All'arrivo si controlla che il passaporto sia timbrato.",
+    "visa": "Non serve per turismo fino a 3 mesi.",
+    "health": "Nessuna vaccinazione obbligatoria. Meglio acqua in bottiglia, niente ghiaccio e frutta sbucciata. Le cliniche private delle grandi città vanno bene per i casi semplici o urgenti; altrove le cure sono limitate. La Farnesina consiglia un'assicurazione con spese mediche e rimpatrio.",
+    "safety": "Attenzione a borseggi e piccoli furti nei luoghi affollati, e meglio non girare soli di notte. Nel deserto si va solo in 4x4 con guida esperta, acqua e carburante; in montagna con guide autorizzate. Si evita la zona del confine algerino, vicina a Merzouga. Le leggi sulla droga sono molto severe e l'omosessualità è reato. Non si porta un drone senza permesso. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/MAR",
+      "https://www.gov.uk/foreign-travel-advice/morocco/entry-requirements",
+      "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "driving": {
+    "rules": [
+      "La patente italiana è valida fino a 12 mesi. Si guida a destra.",
+      "Tasso alcolico massimo: zero.",
+      "Limiti: 60 km/h in città, 100 fuori, 120 in autostrada. Vale sempre il cartello.",
+      "Cinture per tutti, anche dietro. I bambini sotto i 10 anni non siedono davanti.",
+      "Non si guida di notte fuori dalle città: strade poco illuminate, pedoni e animali. Anabbaglianti accesi quando si vede poco.",
+      "Nel sud i distributori sono pochi e non tutti accettano carte: si fa il pieno quando si può.",
+      "Le multe si pagano sul posto.",
+      "I pedaggi in autostrada si pagano in contanti, con carta o con il Jawaz. Soccorso autostradale: 5050.",
+      "In caso di incidente si compila la constatazione amichevole. Patente, assicurazione e documenti dell'auto sempre a bordo."
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/MAR",
+      "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security",
+      "https://en.wikipedia.org/wiki/Speed_limits_in_Morocco"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "emergency": {
+    "numbers": [
+      [
+        "190",
+        "Polizia (in città)"
+      ],
+      [
+        "177",
+        "Gendarmeria (fuori città)"
+      ],
+      [
+        "150",
+        "Ambulanza e vigili del fuoco"
+      ],
+      [
+        "5050",
+        "Soccorso in autostrada"
+      ],
+      [
+        "+212 661 217 332",
+        "Consolato d'Italia, emergenze fuori orario"
+      ]
+    ],
+    "sources": [
+      "https://www.gov.uk/foreign-travel-advice/morocco/getting-help",
+      "https://www.viaggiaresicuri.it/find-country/country/MAR",
+      "https://conscasablanca.esteri.it/it/chi-siamo/numeri-di-emergenza/"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "embassy": {
+    "name": "Consolato Generale d'Italia a Casablanca (competente per il sud)",
+    "address": "21 Avenue Hassan Souktani, 20000 Casablanca",
+    "phone": "+212 522 437 070",
+    "sources": [
+      "https://conscasablanca.esteri.it/it/chi-siamo/contatti/",
+      "https://ambrabat.esteri.it/it/chi-siamo/la-rete-consolare/"
+    ],
+    "checked_at": "2026-12-23"
+  }
+}

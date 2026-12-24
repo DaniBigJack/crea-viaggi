@@ -1,0 +1,161 @@
+{
+  "format": 2,
+  "drafts": [
+    {
+      "id": "cr-poas",
+      "destination": "costa-rica",
+      "base": "san-jose",
+      "name": "Vulcano Poás",
+      "category": "vulcano",
+      "ll": [
+        10.198,
+        -84.2306
+      ],
+      "text": "Un cratere enorme con un lago acido, a un'ora e mezza da San José. Nel 2026 ha avuto eruzioni: visite con casco, pochi minuti e posti contati. Da verificare se è aperto prima di metterlo in un viaggio.",
+      "level": "researched"
+    },
+    {
+      "id": "cr-lankester",
+      "destination": "costa-rica",
+      "base": "san-jose",
+      "name": "Giardino botanico Lankester",
+      "category": "natura",
+      "ll": [
+        9.8389,
+        -83.8903
+      ],
+      "text": "Più di 3.000 specie di piante, soprattutto orchidee, vicino a Cartago. Da verificare: prezzo e orari di oggi.",
+      "level": "researched"
+    },
+    {
+      "id": "cr-tapanti",
+      "destination": "costa-rica",
+      "base": "san-jose",
+      "name": "Parco Tapantí",
+      "category": "natura",
+      "ll": [
+        9.744,
+        -83.783
+      ],
+      "text": "Foresta molto piovosa in fondo alla valle di Orosi, con un fiume e sentieri corti. Gli ultimi 10 chilometri sono sterrati. Da verificare: stato della strada e sentieri aperti.",
+      "level": "researched"
+    },
+    {
+      "id": "cr-sarchi",
+      "destination": "costa-rica",
+      "base": "san-jose",
+      "name": "Sarchí e le carrette dipinte",
+      "category": "arte",
+      "ll": [
+        10.089,
+        -84.347
+      ],
+      "text": "Il paese degli artigiani che dipingono le carrette da buoi, simbolo nazionale. Da verificare: quali botteghe si visitano, con orari e prezzi.",
+      "level": "researched"
+    },
+    {
+      "id": "cr-turrialba-vulcano",
+      "destination": "costa-rica",
+      "base": "turrialba",
+      "name": "Vulcano Turrialba",
+      "category": "vulcano",
+      "ll": [
+        10.0177,
+        -83.7644
+      ],
+      "text": "Il vicino dell'Irazú. Si sale solo con una guida e prenotazione, per un sentiero faticoso. Da verificare se è aperto e da chi si prenota.",
+      "level": "researched"
+    },
+    {
+      "id": "cr-pacuare",
+      "destination": "costa-rica",
+      "base": "turrialba",
+      "name": "Rafting sul Pacuare",
+      "category": "natura",
+      "ll": [
+        9.99,
+        -83.55
+      ],
+      "text": "Una delle discese in gommone più belle del paese, tra gole di foresta. Da verificare: agenzie autorizzate, prezzi, età minima e mesi buoni.",
+      "level": "researched"
+    },
+    {
+      "id": "cr-nauyaca",
+      "destination": "costa-rica",
+      "base": "uvita",
+      "name": "Cascate Nauyaca",
+      "category": "cascata",
+      "ll": [
+        9.27,
+        -83.82
+      ],
+      "text": "Due salti d'acqua con una grande pozza, a 12 chilometri da Dominical, su un terreno privato. Da verificare: prezzo, orari e durata del sentiero.",
+      "level": "researched"
+    },
+    {
+      "id": "cr-isla-cano",
+      "destination": "costa-rica",
+      "base": "drake",
+      "name": "Isola del Caño",
+      "category": "mare",
+      "ll": [
+        8.712,
+        -83.89
+      ],
+      "text": "Un'isola a circa 20 chilometri dalla costa, con coralli e sfere di pietra. Ci si va in barca da Drake o Uvita. Da verificare: prezzo, regole per lo snorkeling e mesi con acqua limpida.",
+      "level": "researched"
+    },
+    {
+      "id": "cr-jaguar-rescue",
+      "destination": "costa-rica",
+      "base": "puerto-viejo",
+      "name": "Jaguar Rescue Center",
+      "category": "natura",
+      "ll": [
+        9.641,
+        -82.715
+      ],
+      "text": "Un centro vicino a Playa Chiquita che cura animali selvatici feriti. Il sito ufficiale non si apriva. Da verificare: giorni di chiusura, visite guidate e prezzo.",
+      "level": "researched"
+    },
+    {
+      "id": "cr-bradipi",
+      "destination": "costa-rica",
+      "base": "puerto-viejo",
+      "name": "Santuario dei bradipi",
+      "category": "natura",
+      "ll": [
+        9.7996,
+        -82.9151
+      ],
+      "text": "Un centro dedicato solo ai bradipi, a nord di Cahuita, con giro in canoa. Da verificare: orari, prezzo e come sono trattati gli animali.",
+      "level": "researched"
+    },
+    {
+      "id": "cr-cano-negro",
+      "destination": "costa-rica",
+      "base": "la-fortuna",
+      "name": "Rifugio Caño Negro",
+      "category": "natura",
+      "ll": [
+        10.89,
+        -84.79
+      ],
+      "text": "Lagune e fiumi vicino al Nicaragua, pieni di uccelli e caimani, in barca da Los Chiles. Da verificare: prezzo della barca e i consigli di sicurezza sulla zona di confine.",
+      "level": "researched"
+    },
+    {
+      "id": "cr-rincon",
+      "destination": "costa-rica",
+      "base": "la-fortuna",
+      "name": "Rincón de la Vieja",
+      "category": "vulcano",
+      "ll": [
+        10.773,
+        -85.35
+      ],
+      "text": "Fanghi che bollono e fumarole su un sentiero ad anello, nel nord-ovest. Chiuso il lunedì. Da verificare: una base vicina, perché da La Fortuna è troppo lontano.",
+      "level": "researched"
+    }
+  ]
+}

@@ -1,0 +1,1169 @@
+{
+  "format": 2,
+  "blocks": [
+    {
+      "id": "cr-museo-oro",
+      "destination": "costa-rica",
+      "base": "san-jose",
+      "name": "Museo dell'Oro e Teatro Nazionale",
+      "category": "storia",
+      "ll": [
+        9.9335,
+        -84.0768
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 18.6,
+      "cost_note": "8.800 colón il museo, gratis sotto i 12 anni. L'interno del teatro si paga a parte: prezzo non trovato.",
+      "optional": false,
+      "weather": false,
+      "warning": "Il museo apre ogni giorno dalle 9 alle 16:30, ma chiude in alcune feste: tra queste il 24, 25 e 31 dicembre e il 1° gennaio.",
+      "text": "Sotto la Plaza de la Cultura, in un museo sotterraneo, ci sono quasi 1.600 oggetti d'oro di prima degli spagnoli: rane, aquile, giaguari, e un guerriero a grandezza naturale coperto d'oro. Sulla stessa piazza c'è il Teatro Nazionale, aperto nel 1897 e pagato con una tassa sul caffè.",
+      "photo": "museo-oro",
+      "art": "carreta",
+      "chapter": "museo-oro",
+      "level": "researched",
+      "sources": [
+        "https://museosdelbancocentral.org/eng/",
+        "https://en.wikipedia.org/wiki/Pre-Columbian_Gold_Museum",
+        "https://en.wikipedia.org/wiki/National_Theatre_of_Costa_Rica"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-museo-nazionale",
+      "destination": "costa-rica",
+      "base": "san-jose",
+      "name": "Museo Nazionale",
+      "category": "storia",
+      "ll": [
+        9.9327,
+        -84.0714
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 10.3,
+      "cost_note": "11 $ gli adulti stranieri, gratis sotto i 12 anni. Gratis anche sabato e domenica, fino a nuovo avviso.",
+      "optional": false,
+      "weather": false,
+      "warning": "Chiuso il lunedì. Dal martedì al sabato apre dalle 8:30 alle 16:30, la domenica dalle 9.",
+      "text": "È nella vecchia caserma Bellavista: qui, il 1° dicembre 1948, il paese abolì l'esercito. Oggi dentro ci sono un giardino di farfalle, le stanze dei soldati e alcune delle grandi sfere di pietra del sud.",
+      "photo": "museo-nazionale",
+      "art": "carreta",
+      "chapter": "museo-nazionale",
+      "level": "researched",
+      "sources": [
+        "https://www.museocostarica.go.cr/visitar/",
+        "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)",
+        "https://en.wikipedia.org/wiki/Costa_Rica"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-irazu",
+      "destination": "costa-rica",
+      "base": "san-jose",
+      "name": "Vulcano Irazú",
+      "category": "vulcano",
+      "ll": [
+        9.9766,
+        -83.8517
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 14,
+      "cost_note": "15 $ gli adulti, 5 $ da 2 a 12 anni. Può aggiungersi l'IVA del 13%.",
+      "optional": false,
+      "weather": true,
+      "warning": "Apre dalle 8 alle 15:30. Si va all'apertura, prima che salgano le nuvole. In cima fa freddo, tra 3 e 17 °C, anche quando sulla costa si suda.",
+      "text": "Il vulcano più alto del paese, 3.432 metri, e ci si arriva in auto. In cima si cammina su una spianata di cenere, accanto a un cratere largo un chilometro. Nei giorni limpidi, che sono rari, si vedono i due oceani.",
+      "photo": "irazu",
+      "art": "cratere",
+      "chapter": "irazu",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/irazu-volcano-national-park",
+        "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
+        "https://en.wikipedia.org/wiki/Iraz%C3%BA_Volcano"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-cartago",
+      "destination": "costa-rica",
+      "base": "san-jose",
+      "name": "Basilica di Cartago",
+      "category": "storia",
+      "ll": [
+        9.8639,
+        -83.9128
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Ingresso libero.",
+      "optional": false,
+      "weather": false,
+      "warning": "Intorno al 2 agosto la città e le strade sono piene di pellegrini.",
+      "text": "Cartago fu la capitale fino al 1823. La sua basilica custodisce la Negrita, una Madonna scura alta meno di otto centimetri, patrona del paese: ogni 2 agosto ci si arriva a piedi, da San José, per 22 chilometri. In centro restano le rovine della chiesa di Santiago, distrutta dal terremoto del 1910.",
+      "photo": "cartago",
+      "art": "carreta",
+      "chapter": "cartago",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/central-valley/tourist-atractions-in-central-valley",
+        "https://en.wikivoyage.org/wiki/Cartago_(Costa_Rica)",
+        "https://en.wikipedia.org/wiki/Virgen_de_los_%C3%81ngeles"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-orosi",
+      "destination": "costa-rica",
+      "base": "san-jose",
+      "name": "Valle di Orosi e rovine di Ujarrás",
+      "category": "storia",
+      "ll": [
+        9.798,
+        -83.853
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "Il giro della valle è libero. Il piccolo museo accanto alla chiesa si paga: prezzo non trovato.",
+      "optional": false,
+      "weather": false,
+      "text": "Una valle verde piena di caffè, con un lago in fondo. A Orosi c'è una chiesa bianca del 1743, la più antica ancora in uso nel paese. Dall'altra parte dell'acqua, a Ujarrás, un prato e i muri di una chiesa del Seicento, abbandonata dopo l'alluvione del 1833.",
+      "photo": "orosi",
+      "art": "carreta",
+      "chapter": "orosi",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Orosi",
+        "https://en.wikipedia.org/wiki/Ujarr%C3%A1s",
+        "https://www.visitcostarica.com/where-to-go/central-valley/tourist-atractions-in-central-valley"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-guayabo",
+      "destination": "costa-rica",
+      "base": "turrialba",
+      "name": "Monumento di Guayabo",
+      "category": "storia",
+      "ll": [
+        9.9727,
+        -83.6907
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.75,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 4.7,
+      "cost_note": "5 $ gli adulti stranieri. Può aggiungersi l'IVA del 13%.",
+      "optional": false,
+      "weather": false,
+      "warning": "Apre ogni giorno dalle 8 alle 15:30. I sentieri sono scivolosi dopo la pioggia.",
+      "text": "Una città nella foresta, abitata per più di duemila anni e abbandonata prima che arrivassero gli spagnoli. Restano strade di pietra, basi rotonde di case e acquedotti che portano ancora acqua. Nessuno sa perché la gente andò via.",
+      "photo": "guayabo",
+      "art": "pietre",
+      "chapter": "guayabo",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/guayabo-national-archeological-monument",
+        "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
+        "https://en.wikipedia.org/wiki/Guayabo_de_Turrialba",
+        "https://en.wikivoyage.org/wiki/Turrialba"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-san-gerardo",
+      "destination": "costa-rica",
+      "base": "dota",
+      "name": "I quetzal di San Gerardo de Dota",
+      "category": "natura",
+      "ll": [
+        9.552,
+        -83.808
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "duration_h": 3,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": null,
+      "cost_note": "L'uscita con una guida del posto si paga: prezzo non trovato. Si chiede in albergo la sera prima.",
+      "optional": false,
+      "weather": false,
+      "warning": "La strada che scende al paese è ripida e stretta: si fa solo di giorno e piano. Alle guide si chiede se serve il 4x4. La mattina fa freddo.",
+      "text": "Una valle stretta e fresca lungo il fiume Savegre. All'alba si cerca il quetzal, verde e rosso, con una coda che può superare il mezzo metro: viene a mangiare i piccoli avocado selvatici. Da marzo comincia la stagione dei nidi.",
+      "photo": "san-gerardo",
+      "art": "quetzal",
+      "chapter": "san-gerardo",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/central-valley/top-10-in-central-valley",
+        "https://en.wikivoyage.org/wiki/San_Gerardo_de_Dota",
+        "https://en.wikipedia.org/wiki/Resplendent_quetzal"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-los-quetzales",
+      "destination": "costa-rica",
+      "base": "dota",
+      "name": "Parco Los Quetzales",
+      "category": "natura",
+      "ll": [
+        9.583,
+        -83.762
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "duration_h": 2,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 9.3,
+      "cost_note": "10 $ gli adulti stranieri. Può aggiungersi l'IVA del 13%.",
+      "optional": false,
+      "weather": false,
+      "warning": "Apre dalle 7:30 alle 15:30. Temperature tra 5 e 14 °C: serve una giacca.",
+      "text": "Foresta di montagna tra 1.200 e 3.200 metri, con gli alberi coperti di altre piante e quasi sempre un po' di nebbia. È lungo la strada panamericana, al chilometro 76: una sosta silenziosa prima di scendere a San Gerardo.",
+      "photo": "los-quetzales",
+      "art": "nebbia",
+      "chapter": "los-quetzales",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/los-quetzales-national-park",
+        "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
+        "https://en.wikipedia.org/wiki/Los_Quetzales_National_Park"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-arenal",
+      "destination": "costa-rica",
+      "base": "la-fortuna",
+      "name": "Parco del vulcano Arenal",
+      "category": "vulcano",
+      "ll": [
+        10.4633,
+        -84.7403
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 14,
+      "cost_note": "15 $ gli adulti, 5 $ da 2 a 12 anni. Può aggiungersi l'IVA del 13%.",
+      "optional": false,
+      "weather": false,
+      "warning": "Apre dalle 8 alle 16. Sulla cima non si sale. Spesso il cono è coperto: la mattina presto ci sono più possibilità.",
+      "text": "Un cono quasi perfetto di 1.633 metri. Nel 1968 si svegliò dopo secoli e restò in eruzione fino al 2010: uno dei periodi più lunghi della storia recente. Oggi riposa, e si cammina tra la foresta e i campi di lava nera.",
+      "photo": "arenal",
+      "art": "arenal",
+      "chapter": "arenal",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/arenal-volcano-national-park",
+        "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
+        "https://en.wikipedia.org/wiki/Arenal_Volcano"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-cascata-fortuna",
+      "destination": "costa-rica",
+      "base": "la-fortuna",
+      "name": "Cascata La Fortuna",
+      "category": "cascata",
+      "ll": [
+        10.4481,
+        -84.6683
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "duration_h": 2,
+      "difficulty": 3,
+      "wild": 2,
+      "cost_eur": 18.7,
+      "cost_note": "20 $ gli stranieri, gratis sotto gli 8 anni.",
+      "optional": false,
+      "weather": false,
+      "warning": "Cinquecento gradini in discesa e altrettanti in salita, bagnati quando piove: scarpe che tengono.",
+      "text": "Un getto d'acqua di 70 metri che cade in una pozza verde, dentro la foresta. Si scende per circa 500 gradini, e poi bisogna risalirli. Sotto, nel torrente, si può fare il bagno.",
+      "photo": "cascata-fortuna",
+      "art": "cascata",
+      "chapter": "cascata-fortuna",
+      "level": "researched",
+      "sources": [
+        "https://www.cataratalafortuna.com/faq",
+        "https://en.wikivoyage.org/wiki/La_Fortuna",
+        "https://www.visitcostarica.com/where-to-go/northern-plains/tourist-attractions-in-northern-plains"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-mistico",
+      "destination": "costa-rica",
+      "base": "la-fortuna",
+      "name": "Ponti sospesi Místico",
+      "category": "natura",
+      "ll": [
+        10.4905,
+        -84.753
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "duration_h": 2.25,
+      "difficulty": 2,
+      "wild": 2,
+      "cost_eur": 33.8,
+      "cost_note": "32 $ più IVA la mattina, 28 $ più IVA il pomeriggio, senza guida.",
+      "optional": false,
+      "weather": false,
+      "warning": "Si prenota prima, con l'orario. Ingressi dalle 6 alle 15:50.",
+      "walk": {
+        "km": 3.2,
+        "up_m": null,
+        "hours": 2
+      },
+      "text": "Un sentiero di 3,2 chilometri con sedici ponti, sei dei quali sospesi: il più alto passa a 45 metri da terra, tra le cime degli alberi. Si cammina all'altezza delle chiome, e a tratti si vede il vulcano.",
+      "photo": "mistico",
+      "art": "ponti",
+      "chapter": "mistico",
+      "level": "researched",
+      "sources": [
+        "https://misticopark.com/tours/self-guided-hanging-bridges/",
+        "https://misticopark.com/faq/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-terme",
+      "destination": "costa-rica",
+      "base": "la-fortuna",
+      "name": "Acque calde del Tabacón",
+      "category": "terme",
+      "ll": [
+        10.4883,
+        -84.723
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": null,
+      "cost_note": "Nel fiume l'ingresso è libero. Le terme a pagamento vanno da circa 40 a 90 $, secondo prezzi del 2024: da ricontrollare.",
+      "optional": false,
+      "weather": false,
+      "warning": "Nel fiume si va con la luce e senza lasciare niente in auto. Dopo molta pioggia si evita: la corrente è forte e l'acqua meno pulita.",
+      "text": "Dal vulcano scende un fiume di acqua calda, circa 37 gradi, che forma pozze e piccole cascate nella foresta. Si può entrare nel fiume, senza servizi, oppure scegliere una delle terme lungo la strada, con spogliatoi e vasche. È il modo giusto di finire una giornata di cammino.",
+      "photo": "terme",
+      "art": "arenal",
+      "chapter": "terme",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/La_Fortuna",
+        "https://www.visitcostarica.com/where-to-go/northern-plains/tourist-attractions-in-northern-plains"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-rio-celeste",
+      "destination": "costa-rica",
+      "base": "la-fortuna",
+      "name": "Río Celeste",
+      "category": "cascata",
+      "ll": [
+        10.7008,
+        -84.9885
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "duration_h": 3,
+      "difficulty": 3,
+      "wild": 3,
+      "cost_eur": 11.2,
+      "cost_note": "12 $ gli adulti stranieri. Può aggiungersi l'IVA del 13%.",
+      "optional": false,
+      "weather": false,
+      "warning": "Si entra solo dalle 8 alle 14 e si esce entro le 16, con prenotazione. Dal parcheggio alla cascata si cammina circa un'ora. Dove si può entrare in acqua lo dicono i guardaparco.",
+      "text": "Un fiume davvero azzurro. Due torrenti trasparenti si incontrano e l'acqua cambia colore di colpo: non è un colorante, sono minuscoli granelli minerali che riflettono la luce. Si cammina nella foresta del vulcano Tenorio fino alla cascata.",
+      "photo": "rio-celeste",
+      "art": "celeste",
+      "chapter": "rio-celeste",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/tenorio-volcano-national-park",
+        "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
+        "https://en.wikipedia.org/wiki/Celeste_River"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-zarcero",
+      "destination": "costa-rica",
+      "base": "la-fortuna",
+      "name": "Il giardino di Zarcero",
+      "category": "villaggio",
+      "ll": [
+        10.1875,
+        -84.3925
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Il parco è gratuito.",
+      "optional": false,
+      "weather": false,
+      "text": "Un paese di montagna famoso per il formaggio e per il giardino davanti alla chiesa: dagli anni Sessanta Evangelista Blanco pota gli arbusti in forma di archi, animali e creature strane. La chiesa rosa e azzurra è del 1895, e molte cose non sono quello che sembrano.",
+      "photo": "zarcero",
+      "art": "carreta",
+      "chapter": "zarcero",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Zarcero"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-monteverde",
+      "destination": "costa-rica",
+      "base": "monteverde",
+      "name": "Foresta nebulosa di Monteverde",
+      "category": "natura",
+      "ll": [
+        10.3025,
+        -84.7956
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "duration_h": 3,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 27.1,
+      "cost_note": "29 $ un sentiero, 39 $ il giro doppio.",
+      "optional": false,
+      "weather": false,
+      "warning": "Biglietti solo online, con l'orario: da dicembre ad aprile finiscono giorni prima. Si parcheggia al Visitor Center, 1,5 km sotto la riserva, e si sale con la navetta. Serve una giacca impermeabile.",
+      "walk": {
+        "km": 4.1,
+        "up_m": null,
+        "hours": 2.5
+      },
+      "text": "Una foresta dentro le nuvole, a 1.600 metri: ogni ramo è coperto di muschio, felci e orchidee. Si attraversa un ponte sospeso e si può salire fino alla Ventana, sulla linea che divide l'Atlantico dal Pacifico. Il quetzal vive qui, ma vederlo è una fortuna.",
+      "photo": "monteverde",
+      "art": "nebbia",
+      "chapter": "monteverde",
+      "level": "researched",
+      "sources": [
+        "https://cloudforestmonteverde.com/cloud-forest-walk/",
+        "https://cloudforestmonteverde.com/visit-the-preserve/",
+        "https://en.wikipedia.org/wiki/Monteverde_Cloud_Forest_Reserve"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-santa-elena",
+      "destination": "costa-rica",
+      "base": "monteverde",
+      "name": "Riserva di Santa Elena",
+      "category": "natura",
+      "ll": [
+        10.342,
+        -84.798
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 16.8,
+      "cost_note": "18 $ senza guida, 35 $ con la guida.",
+      "optional": true,
+      "alternative": "Un pomeriggio lento a Santa Elena, tra caffè e botteghe.",
+      "weather": false,
+      "warning": "Senza guida non serve prenotare. Sui sentieri non si portano cibo né plastica usa e getta.",
+      "text": "La sorella più piccola di Monteverde, con un'altra gestione e un altro biglietto. Stessa nebbia, stesse orchidee, altri sentieri. Nei giorni limpidi dalla torre si vedono fino a tre vulcani e il lago Arenal.",
+      "photo": "santa-elena",
+      "art": "nebbia",
+      "chapter": "santa-elena",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/blog/santa-elena-cloud-forest-reserve"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-manuel-antonio",
+      "destination": "costa-rica",
+      "base": "manuel-antonio",
+      "name": "Parco Manuel Antonio",
+      "category": "mare",
+      "ll": [
+        9.382,
+        -84.143
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "duration_h": 4,
+      "difficulty": 2,
+      "wild": 2,
+      "cost_eur": 16.9,
+      "cost_note": "16 $ più IVA, 18,08 $ in tutto.",
+      "optional": false,
+      "weather": false,
+      "warning": "Chiude un giorno alla settimana: le fonti dicono lunedì o martedì, secondo il periodo. Si controlla mentre si compra. Biglietti solo online su serviciosenlinea.sinac.go.cr, con il passaporto. Niente cibo né plastica usa e getta.",
+      "text": "Il parco più visitato del paese è anche uno dei più piccoli: foresta che finisce in quattro spiagge chiare. Bradipi, scimmie cappuccine, procioni e la scimmia scoiattolo, che vive in pochissimi posti. Si cammina la mattina e si finisce in mare.",
+      "photo": "manuel-antonio",
+      "art": "palme",
+      "chapter": "manuel-antonio",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/manuel-antonio-national-park",
+        "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
+        "https://www.visitcostarica.com/faq.md/attractions/manuel-antonio-national-park.md",
+        "https://en.wikipedia.org/wiki/Manuel_Antonio_National_Park"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-carara",
+      "destination": "costa-rica",
+      "base": "manuel-antonio",
+      "name": "Coccodrilli del Tárcoles e parco Carara",
+      "category": "natura",
+      "ll": [
+        9.7797,
+        -84.6058
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "duration_h": 2.25,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 9.3,
+      "cost_note": "10 $ il parco, gratis il ponte. Può aggiungersi l'IVA del 13%.",
+      "optional": false,
+      "weather": false,
+      "warning": "Il parco apre alle 7 nei mesi secchi e alle 8 negli altri. Sul ponte passano i camion: attenzione al traffico. Al parcheggio non si lascia niente in auto.",
+      "text": "Dal ponte sul fiume Tárcoles si guardano in basso i coccodrilli americani, fermi sul fango. Due chilometri più a sud comincia il parco Carara, dove vive la seconda popolazione di are scarlatte del paese: grandi pappagalli rossi, gialli e blu.",
+      "photo": "carara",
+      "art": "ara",
+      "chapter": "carara",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/carara-national-park",
+        "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
+        "https://en.wikipedia.org/wiki/T%C3%A1rcoles_River",
+        "https://en.wikipedia.org/wiki/Carara_National_Park"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-marino-ballena",
+      "destination": "costa-rica",
+      "base": "uvita",
+      "name": "La coda di balena di Uvita",
+      "category": "mare",
+      "ll": [
+        9.15,
+        -83.75
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 5.6,
+      "cost_note": "6 $ gli adulti stranieri, solo con carta. Può aggiungersi l'IVA del 13%.",
+      "optional": false,
+      "weather": false,
+      "warning": "Si va solo con la bassa marea: l'orario si chiede il giorno prima, e si torna indietro prima che l'acqua risalga. Le conchiglie non si raccolgono.",
+      "text": "Con la bassa marea, davanti a Uvita, il mare scopre una lingua di sabbia e scogli che ha la forma esatta di una coda di balena. Ci si cammina sopra, con l'acqua da due lati. È il primo parco marino dell'America Centrale.",
+      "photo": "marino-ballena",
+      "art": "coda",
+      "chapter": "marino-ballena",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/ballena-national-marine-park",
+        "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
+        "https://en.wikivoyage.org/wiki/Uvita",
+        "https://es.wikipedia.org/wiki/Parque_nacional_Marino_Ballena"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-balene",
+      "destination": "costa-rica",
+      "base": "uvita",
+      "name": "In barca a cercare le balene",
+      "category": "mare",
+      "ll": [
+        9.156,
+        -83.748
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 3.5,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": null,
+      "cost_note": "Prezzo da chiedere alle agenzie di Uvita.",
+      "optional": true,
+      "alternative": "Una seconda mattina sulle spiagge del parco, a cercare granchi e pellicani.",
+      "weather": true,
+      "warning": "Con mare mosso non si esce. Giubbotto sempre addosso. Nessuno può promettere le balene.",
+      "guide": true,
+      "text": "Le megattere arrivano due volte: da luglio a ottobre dall'emisfero sud, da dicembre ad aprile da quello nord. Vengono in queste acque calde per far nascere i piccoli. Dalla barca si vedono anche delfini, e l'isola Ballena.",
+      "photo": "balene",
+      "art": "coda",
+      "chapter": "balene",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/ballena-national-marine-park",
+        "https://es.wikipedia.org/wiki/Parque_nacional_Marino_Ballena",
+        "https://en.wikivoyage.org/wiki/Dominical"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-sfere",
+      "destination": "costa-rica",
+      "base": "uvita",
+      "name": "Le sfere di pietra di Finca 6",
+      "category": "storia",
+      "ll": [
+        8.9114,
+        -83.4775
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 6.5,
+      "cost_note": "7 $ gli adulti stranieri, gratis sotto i 12 anni. Sabato e domenica gratis, fino a nuovo avviso.",
+      "optional": false,
+      "weather": false,
+      "warning": "Chiuso il lunedì. Dal martedì alla domenica apre dalle 8 alle 16.",
+      "text": "Palle di pietra quasi perfette, fatte a mano da un popolo scomparso: la più grande di quelle conosciute è larga più di due metri e mezzo. Qui alcune sono ancora dove furono messe mille anni fa. A cosa servissero, nessuno lo sa. Sono Patrimonio dell'umanità dal 2014.",
+      "photo": "sfere",
+      "art": "sfere",
+      "chapter": "sfere",
+      "level": "researched",
+      "sources": [
+        "https://www.museocostarica.go.cr/visitar/",
+        "https://whc.unesco.org/en/list/1453",
+        "https://en.wikipedia.org/wiki/Stone_spheres_of_Costa_Rica"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-corcovado",
+      "destination": "costa-rica",
+      "base": "drake",
+      "name": "Corcovado, stazione Sirena",
+      "category": "natura",
+      "ll": [
+        8.4803,
+        -83.5893
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "duration_h": 8,
+      "difficulty": 3,
+      "wild": 5,
+      "cost_eur": null,
+      "cost_note": "L'ingresso al parco costa 15 $; barca e guida si pagano all'agenzia, e il prezzo va chiesto prima.",
+      "optional": false,
+      "weather": true,
+      "warning": "Vietato entrare senza una guida autorizzata. Si prenota almeno un mese prima. Il settore Sirena chiude tutto ottobre. Alla foce non si fa il bagno: coccodrilli e squali. Dalla spiaggia alla stazione ci sono 2 km a piedi.",
+      "guide": true,
+      "pickup": true,
+      "text": "La più grande foresta primaria della costa pacifica americana copre un terzo della penisola di Osa. Si arriva in barca all'alba e si cammina con una guida: ci vivono tutte e quattro le scimmie del paese, are, pecari e, con fortuna, si incontra il tapiro.",
+      "photo": "corcovado",
+      "art": "giungla",
+      "chapter": "corcovado",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/corcovado-national-park",
+        "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
+        "https://www.visitcostarica.com/blog/what-you-need-know-discover-corcovado",
+        "https://en.wikivoyage.org/wiki/Corcovado_National_Park",
+        "https://en.wikipedia.org/wiki/Corcovado_National_Park"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-baia-drake",
+      "destination": "costa-rica",
+      "base": "drake",
+      "name": "Baia Drake",
+      "category": "mare",
+      "ll": [
+        8.6938,
+        -83.669
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "duration_h": 2,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 0,
+      "cost_note": "La spiaggia è libera.",
+      "optional": false,
+      "weather": false,
+      "warning": "Correnti forti e nessun bagnino. Si rientra prima del tramonto, verso le 17:30.",
+      "text": "Un paese di poche strade tra la foresta e il mare, che prende il nome dal corsaro Francis Drake. Si cammina lungo la costa tra scogli, piccole baie e foci di fiume, con le are che passano sopra la testa. La sera restano il buio e il rumore degli animali.",
+      "photo": "baia-drake",
+      "art": "giungla",
+      "chapter": "baia-drake",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/south-pacific/attractions-in-south-pacific",
+        "https://www.visitcostarica.com/where-to-go/south-pacific/top-10-in-south-pacific",
+        "https://en.wikivoyage.org/wiki/Sierpe"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-canali",
+      "destination": "costa-rica",
+      "base": "tortuguero",
+      "name": "I canali di Tortuguero",
+      "category": "natura",
+      "ll": [
+        10.538,
+        -83.504
+      ],
+      "months": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 5,
+      "cost_eur": null,
+      "cost_note": "L'ingresso al parco costa 15 $; la canoa con la guida si paga a parte, prezzo da chiedere.",
+      "optional": false,
+      "weather": false,
+      "warning": "Il parco apre dalle 6 alle 16. Meglio la canoa della barca a motore: entra nei canali stretti e non spaventa gli animali. Serve un poncho.",
+      "guide": true,
+      "text": "Una foresta allagata, che si visita solo sull'acqua. Si parte alle sei, in canoa, senza motore: bradipi, caimani, scimmie urlatrici, uccelli ovunque. Nelle acque più lente vive anche il lamantino, che quasi nessuno riesce a vedere.",
+      "photo": "canali",
+      "art": "canali",
+      "chapter": "canali",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/tortuguero-national-park",
+        "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
+        "https://en.wikivoyage.org/wiki/Tortuguero",
+        "https://en.wikipedia.org/wiki/Tortuguero_National_Park"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-tartarughe",
+      "destination": "costa-rica",
+      "base": "tortuguero",
+      "name": "La notte delle tartarughe",
+      "category": "natura",
+      "ll": [
+        10.544,
+        -83.5005
+      ],
+      "months": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 5,
+      "cost_eur": null,
+      "cost_note": "Prezzo da chiedere: il giro si fa solo con una guida autorizzata.",
+      "optional": true,
+      "alternative": "Una passeggiata nel villaggio, prima di cena, e a letto presto: la canoa parte alle sei.",
+      "weather": false,
+      "warning": "Solo con guida autorizzata. Per luci, foto e telefoni si fa quello che dice la guida. Qui non si fa mai il bagno: correnti e squali.",
+      "guide": true,
+      "text": "Da luglio a ottobre, di notte, le tartarughe verdi escono dal mare per deporre le uova su questa spiaggia, una delle più importanti dei Caraibi. Si aspetta al buio, in silenzio, finché la guida fa segno. Ogni femmina ne depone tra 85 e 200.",
+      "photo": "tartarughe",
+      "art": "tartaruga",
+      "chapter": "tartarughe",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Tortuguero",
+        "https://www.visitcostarica.com/where-to-go/caribbean/top-10-in-caribbean",
+        "https://en.wikipedia.org/wiki/Tortuguero_National_Park"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-cahuita",
+      "destination": "costa-rica",
+      "base": "puerto-viejo",
+      "name": "Parco di Cahuita",
+      "category": "mare",
+      "ll": [
+        9.7306,
+        -82.83
+      ],
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "duration_h": 3.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 4.7,
+      "cost_note": "Dall'ingresso di Playa Blanca si lascia un'offerta: 5 $ è quella consigliata. A Puerto Vargas il biglietto costa 5 $.",
+      "optional": false,
+      "weather": false,
+      "warning": "Da Playa Blanca si entra dalle 6 alle 17. L'ingresso di Puerto Vargas chiude il primo lunedì del mese. I coralli non si toccano. Il cibo si tiene chiuso, lontano dagli animali.",
+      "text": "Un sentiero piatto tra la foresta e una spiaggia bianca, con le palme piegate sull'acqua. Davanti c'è la barriera corallina più ricca della costa caraibica del paese: 35 specie di coralli. Sul sentiero, bradipi, scimmie e procioni.",
+      "photo": "cahuita",
+      "art": "palme",
+      "chapter": "cahuita",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/cahuita-national-park",
+        "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
+        "https://en.wikivoyage.org/wiki/Cahuita",
+        "https://es.wikipedia.org/wiki/Parque_nacional_Cahuita"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-puerto-viejo",
+      "destination": "costa-rica",
+      "base": "puerto-viejo",
+      "name": "In bici da Puerto Viejo a Punta Uva",
+      "category": "mare",
+      "ll": [
+        9.639,
+        -82.693
+      ],
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "duration_h": 3.5,
+      "difficulty": 2,
+      "wild": 2,
+      "cost_eur": 4.7,
+      "cost_note": "Le spiagge sono libere. La bici costava circa 5 $ al giorno, secondo Wikivoyage.",
+      "optional": false,
+      "weather": false,
+      "warning": "Buche, auto e cani sulla strada: si torna con la luce. Correnti forti in quasi tutte le spiagge, soprattutto a Cocles.",
+      "text": "Una strada piatta lungo il mare, tra foresta e spiagge: Cocles, Playa Chiquita, Punta Uva. Si pedala piano e ci si ferma dove piace. In paese si mangiano riso e fagioli nel latte di cocco, e la musica è il calypso.",
+      "photo": "puerto-viejo",
+      "art": "palme",
+      "chapter": "puerto-viejo",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Puerto_Viejo_de_Talamanca",
+        "https://en.wikipedia.org/wiki/Puerto_Viejo_de_Talamanca",
+        "https://en.wikipedia.org/wiki/Costa_Rican_cuisine"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-manzanillo",
+      "destination": "costa-rica",
+      "base": "puerto-viejo",
+      "name": "Manzanillo, dove finisce la strada",
+      "category": "natura",
+      "ll": [
+        9.635,
+        -82.654
+      ],
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "duration_h": 2,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Ingresso gratuito.",
+      "optional": false,
+      "weather": false,
+      "warning": "Apre dalle 8 alle 16. Per camminare nella foresta conviene una guida del posto; servono scarpe chiuse e un poncho.",
+      "text": "La strada finisce qui, in un villaggio di pescatori. Poi comincia il rifugio: foresta, lagune e spiagge dorate, fino al confine con Panama. Al largo ci sono cinque chilometri quadrati di coralli protetti.",
+      "photo": "manzanillo",
+      "art": "palme",
+      "chapter": "manzanillo",
+      "level": "researched",
+      "sources": [
+        "https://www.visitcostarica.com/where-to-go/protected-areas/gandoca-manzanillo-natural-wildlife-refuge",
+        "https://en.wikivoyage.org/wiki/Puerto_Viejo_de_Talamanca",
+        "https://en.wikipedia.org/wiki/Cahuita"
+      ],
+      "checked_at": "2026-12-23"
+    }
+  ]
+}
