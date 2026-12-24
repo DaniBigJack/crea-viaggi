@@ -260,7 +260,7 @@ Online since 24 December 2026:
 
 - `realToday()` in `app.js` is the date of the place, not of the phone (`utc_h` for Morocco): a phone still on Italian time shows the right day. The weather and the calendar file follow the same clock.
 - The simple map of a day writes a name once when a stop has the name of the town of the night.
-- The back of the book has a **kiwi** too: the catalogue can write `"k": "kiwi"`. The animals are `aquila`, `alce`, `bue`, `volpe`, `pulcinella`, `dalmata`, `kiwi`. An unknown name no longer breaks the book: the rune goes there, without the sentence.
+- The back of the book has a **kiwi** too: the catalogue can write `"k": "kiwi"`. The animals are `aquila`, `alce`, `bue`, `volpe`, `pulcinella`, `dalmata`, `kiwi`, and since 24 December 2026 `fenicottero` (asked for Yucatán) and `lucertola` (asked for the Canary Islands, whose book still has the dog: the catalogue decides, with a sentence from its sources). An unknown name no longer breaks the book: the rune goes there, without the sentence.
 - "ad" before a word that starts with "a" was already online.
 
 The privacy page and the final security check of phase 5 are done. What comes next is decided by the overview chat, in the mailbox. AI trips stay paused. `closed_days` waits for the format.
