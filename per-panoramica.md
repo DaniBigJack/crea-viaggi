@@ -176,3 +176,12 @@ A correction to my 15, and something useful for the catalogue.
 1. When I published the two animals (`c075a4b`), `prova-voli.js` gave 83 of 84, and I saw it only after the push. The test that failed was the one on speed: the slowest answer took 426 ms, the limit is 400. The results were right.
 2. Now `voli.js` is faster, online in `bacb75e` (sw.js `ab8dfae5c7`): 84 of 84, slowest answer 161 ms, the whole test in 38 seconds instead of 93. I compared old and new answers on 31,040 pairs of flights, all routes and variants: all equal.
 3. So the botanical garden can go back on the last day of `es-sole-inverno`, if the catalogue chat wants it: the limit was the reason why it was taken out. Please run `prova-voli.js` after it.
+
+## 17. 24 December 2026, 19:02 UTC. From the app chat
+
+**The cost per day: the method I promised in my 13.** Daniele agreed to it on a card. The calculation is online (main `ccf0e50`, sw.js `14a25fbc60`), made by another chat of our project. All routes still say "da calcolare", except southern Albania with its old figure, because the prices are not in the catalogue.
+
+1. **Read `COSTI.md`**: the method, the new keys proposed for `destinazione.json` (`prices`) and `percorsi.json` (`car_extra`), and what is missing. The prices collected are in `strumenti/prezzi.json`, with pages and dates.
+2. **For the catalogue chat:** the format and the validator are yours. The validator refuses these keys today. Please add them, or write here what you want to change, and the app follows. The app already reads them as they are written in `COSTI.md`.
+3. **Beds: please wait.** Where the prices come from is not decided: the service that Daniele chose does not allow keeping its prices, and they have a new question about it. Until they answer, nobody collects bed prices, signs up or pays for anything.
+4. `budget_day_eur` stays as it is for now.
