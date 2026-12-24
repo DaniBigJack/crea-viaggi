@@ -1,4 +1,253 @@
 {
   "format": 2,
-  "photos": {}
+  "photos": {
+    "los-cristianos": {
+      "author": "Tony Hisgett",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/hisgett/8541029925",
+      "w": 1023,
+      "h": 640
+    },
+    "balene": {
+      "author": "Tony Hisgett",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/hisgett/400626710",
+      "w": 1023,
+      "h": 652
+    },
+    "el-medano": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/40872716301",
+      "w": 1023,
+      "h": 686
+    },
+    "los-gigantes": {
+      "author": "Andrei Rosca",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/andrei-air/4915756616",
+      "w": 1024,
+      "h": 768
+    },
+    "masca": {
+      "author": "Vasile Cotovanu",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/vasile23/8807129755",
+      "w": 1024,
+      "h": 768
+    },
+    "barranco-masca": {
+      "author": "Javier Sanchez Portero",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/javiersanp/3488768044",
+      "w": 1023,
+      "h": 529
+    },
+    "roques-belvedere": {
+      "author": "Sole Perez",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/103811774@N07/15072570780",
+      "w": 1024,
+      "h": 680
+    },
+    "roques-giro": {
+      "author": "El Coleccionista de Instantes",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/azuaje/20495134004",
+      "w": 1024,
+      "h": 576
+    },
+    "teleferico": {
+      "author": "Daniel Muñoz",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/51548879@N00/2765434461",
+      "w": 1024,
+      "h": 683
+    },
+    "stelle": {
+      "author": "Dani DSC",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://www.flickr.com/photos/danibrick/21736019256",
+      "w": 1024,
+      "h": 576
+    },
+    "vilaflor": {
+      "author": "Around Tenerife",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/alrededor-de-las-islas/30776313294",
+      "w": 1024,
+      "h": 576
+    },
+    "paisaje-lunar": {
+      "author": "Tony Hisgett",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/hisgett/399921084",
+      "w": 1024,
+      "h": 664
+    },
+    "garachico": {
+      "author": "Charlie Dave",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/charliedave/25450110237",
+      "w": 1023,
+      "h": 739
+    },
+    "icod-drago": {
+      "author": "tatogra",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/42726874@N06/33992575663",
+      "w": 1024,
+      "h": 681
+    },
+    "la-orotava": {
+      "author": "Jose Mesa",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/liferfe/2537288951",
+      "w": 1024,
+      "h": 576
+    },
+    "puerto-de-la-cruz": {
+      "author": "cinetech",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/cinetech/2043579929",
+      "w": 1024,
+      "h": 632
+    },
+    "giardino-botanico": {
+      "author": "alljengi",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/27718315@N02/33478020913",
+      "w": 1024,
+      "h": 768
+    },
+    "la-laguna": {
+      "author": "Miguel A. García",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/respenda/15497422675",
+      "w": 1000,
+      "h": 662
+    },
+    "santa-cruz": {
+      "author": "Rick Ligthelm",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/ligthelm/8112756911",
+      "w": 1024,
+      "h": 539
+    },
+    "anaga-sentidos": {
+      "author": "Around Tenerife",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/alrededor-de-las-islas/40686163592",
+      "w": 1024,
+      "h": 576
+    },
+    "anaga-enigmi": {
+      "author": "Around Tenerife",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/alrededor-de-las-islas/40729240781",
+      "w": 1024,
+      "h": 576
+    },
+    "san-sebastian": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/40776887572",
+      "w": 1023,
+      "h": 653
+    },
+    "los-roques": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/39732728314",
+      "w": 1024,
+      "h": 539
+    },
+    "alto-garajonay": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/39635054605",
+      "w": 1023,
+      "h": 576
+    },
+    "laguna-grande": {
+      "author": "Josevi11",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/125764255@N04/18283215886",
+      "w": 1024,
+      "h": 681
+    },
+    "el-cedro": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/38719986120",
+      "w": 1024,
+      "h": 683
+    },
+    "hermigua": {
+      "author": "Efrén",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/efrencd/2669915474",
+      "w": 1024,
+      "h": 675
+    },
+    "agulo-abrante": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/40535914492",
+      "w": 1024,
+      "h": 696
+    },
+    "vallehermoso": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/38797029580",
+      "w": 1024,
+      "h": 651
+    },
+    "arure": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/38866234090",
+      "w": 1024,
+      "h": 723
+    },
+    "valle-gran-rey": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/26850459918",
+      "w": 1023,
+      "h": 732
+    }
+  }
 }
