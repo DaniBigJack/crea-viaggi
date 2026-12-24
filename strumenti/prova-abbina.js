@@ -60,12 +60,15 @@ A.carica(leggi).then(async cat => {
   const succo = os => JSON.stringify(os.map(o => [o.id, o.punti, o.fatica, o.oltre, o.ingressi, o.biglietti, o.senzaPrezzo.map(b => b.name), o.tolte.map(t => [t.b.name, t.perche]), o.facoltative.map(b => b.name), o.passaggiSenzaPrezzo.map(x => A.nomePassaggio(o.D, x))]));
   let n = 0, vuote = 0, mute = 0, diverse = 0, lista = 0;
   // Quando non esce niente: i viaggi vicini ci sono sempre, con il cambio detto escono davvero, e il cambio dice com'è il viaggio (durata e clima)
-  const storte = [], vicine = r => {
+  const peso = { giorni: 4, mese: 2, fatica: 2, selvaggio: 2, clima: 1, budget: 1 }, grosso = (r, c) => Object.entries(c).some(([k, v]) => { const d = Math.abs(v - r[k]); return (k === 'mese' ? Math.min(d, 12 - d) : d) > peso[k]; });
+  let coppie = 0; const storte = [], vicine = r => {
     const Q = A.quasi(cat, r, 12), no = (c, m) => c || storte.push([m, r]); if (!Q.length) return mute++;
     for (const { cambi, o } of Q) {
       no(Object.entries(cambi).every(([k, v]) => v !== r[k]) && A.proponi(cat, { ...r, ...cambi }, 12).some(x => x.id === o.id), 'il cambio non fa uscire ' + o.id);
       if ('clima' in cambi) no(cambi.clima === o.clima, 'clima ' + o.id); if ('giorni' in cambi && o.route.days.length <= R.days[1]) no(Math.abs(cambi.giorni - o.route.days.length) === 0, 'durata ' + o.id);
     }
+    // Due cambi in mezzo a cambi singoli: solo piccoli, e solo se quelli singoli sono grossi
+    const soli = Q.filter(x => Object.keys(x.cambi).length === 1); if (soli.length && soli.length < Q.length) { coppie++; no(soli.every(x => grosso(r, x.cambi)) && !grosso(r, Q[0].cambi), 'due cambi piccoli'); }
     const visti = Q.map(x => x.o.id), L = A.cambi(cat, r, 12, visti); lista += L.length;
     for (const { k, v, n } of L) { const P = A.proponi(cat, { ...r, [k]: v }, 12); no(P.length === n && P.some(o => !visti.includes(o.id)), `${k} ${v}: ${n} viaggi`); }
     no(new Set(L.map(x => x.k)).size === L.length && Q.length <= R.options_max && new Set(visti).size === visti.length, 'doppi');
@@ -86,7 +89,7 @@ A.carica(leggi).then(async cat => {
   }
   prova(`${n} combinazioni: mese, durata, clima e fatica sempre rispettati`, !guai.size, [...guai]);
   prova('il sommario dà le stesse proposte del catalogo intero', !diverse, diverse);
-  prova(`quando non c'è niente, un viaggio vicino si trova sempre, e il cambio proposto lo fa uscire (una combinazione su 31, ${lista} altri cambi)`, !mute && !storte.length && lista > 50, [mute, storte.length, ...storte.slice(0, 4)]);
+  prova(`quando non c'è niente, un viaggio vicino si trova sempre, e il cambio proposto lo fa uscire (una combinazione su 31, ${lista} altri cambi, ${coppie} volte due cambi piccoli)`, !mute && !storte.length && lista > 50 && coppie > 0, [mute, storte.length, ...storte.slice(0, 4)]);
   console.log(`\n${vuote} combinazioni su ${n} (${Math.round(vuote / n * 100)}%) non hanno ancora un viaggio`);
   console.log(`${ok} prove su ${ok + ko} superate`);
   process.exit(ko ? 1 : 0);

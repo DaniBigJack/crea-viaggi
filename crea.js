@@ -188,11 +188,11 @@ function proposte() {
   const P = proponi(), max = R().options_max, visti = P.map(o => o.id), N = P.length < max ? A.quasi(cat, r, mese0(), visti).slice(0, P.length ? max - P.length : max) : [], L = P.length < max ? A.cambi(cat, r, mese0(), [...visti, ...N.map(x => x.o.id)]).filter(x => x.c <= 4) : [];   // oltre è un altro viaggio
   if (P.length) return mostra(`<h2>${P.length === 1 ? 'Un viaggio adatto a te' : P.length + ' viaggi adatti a te'}</h2>
     <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}${annulla()}${miei()}
-    ${P.length < max ? '<p class="small mute">Qui ci sono solo quelli che vanno bene davvero.</p>' : ''}<div class="proposte">${P.map((o, i) => scheda(o, !i && P[1]?.punti < o.punti)).join('')}</div>
+    ${P.length < max ? `<p class="small mute">${P.length === 1 ? 'È il più vicino' : 'Sono i più vicini'} a quello che cerchi.</p>` : ''}<div class="proposte">${P.map((o, i) => scheda(o, !i && P[1]?.punti < o.punti)).join('')}</div>
     ${N.length ? `<h2 class="vicini">Se cambi qualcosa</h2><div class="proposte">${N.map(vicino).join('')}</div>${altre(L)}` : ''}${manca('Cerchi un altro posto?')}${RICOMINCIA}`);
-  const una = Object.keys(N[0]?.cambi || {}).length === 1;
+  const quanti = N.map(x => Object.keys(x.cambi).length);
   mostra(`<h2>Non abbiamo ancora un viaggio così</h2>
-    <p class="mute">${una ? 'Ma ci siamo quasi: basta cambiare una risposta.' : 'Questi sono i più vicini: cambiano due risposte o più.'}</p>${annulla()}
+    <p class="mute">${quanti.every(n => n === 1) ? 'Ma ci siamo quasi: basta cambiare una risposta.' : quanti.includes(1) ? 'Questi sono i più vicini a quello che cerchi.' : 'Questi sono i più vicini: cambiano due risposte o più.'}</p>${annulla()}
     <div class="proposte">${N.map(vicino).join('')}</div>
     <h2 class="vicini">${L.length ? 'Oppure cambia una risposta' : 'Le tue risposte'}</h2>${altre(L)}<p class="small mute">${L.length ? 'Le tue risposte: toccane' : 'Toccane'} una per cambiarla.</p>${riassunto()}
     ${miei()}${manca('Vuoi proprio questo viaggio?')}${RICOMINCIA}`);

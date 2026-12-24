@@ -283,6 +283,7 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - With only one or two trips the same cards follow, under "Se cambi qualcosa". "Chiedi a Daniele" is always last.
 - `quasi()` and `cambi()` in `abbina.js`. `quasi()` now says the real length and climate of the trip: before, a trip of 35 °C could come out with "clima mite", because the neighbouring climate is accepted, and one of 11 days with "12 giorni". Never empty: checked on one combination in 31 at every run of `prova-abbina.js`, with all the changes tried for real.
 - A trap for whoever changes the style: a `transform` on the pressed button makes the touch area of the card small again, and the tap on the photo is lost (`.vicino .btn:active`).
+- **Big changes are not alone** (`grosso` in `abbina.js`): when the only single changes are big (more than 4 days, 3 months, 3 steps of effort or wild, or from one end of climate or budget to the other), the best trip with two small changes comes first, if there is one.
 
 ### Closing days
 
@@ -303,6 +304,17 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - To know: a stop in one zone visited from a bed in the other needs its own key. In Mexico there is none today (Cobá is visited from Tulum).
 
 Not tried: a real iPhone.
+
+### During the trip
+
+While the trip is on (`phase() === 'during'` in `app.js`, on the clock of the place), Programma opens on **today** and not on the cover of the trip: `oggiHTML(i)`. Order: photo and title of the day, driving and sunset, weather, the stops of today, where we sleep tonight, from 17:00 (or when the stops are over) tomorrow, then "Giorno per giorno" with today open, then "Tutto il viaggio" with everything else (cost, closing days, flights, map).
+
+- **Now or next** (`aChePunto`): a stop is over if it is stamped, if the following one has started, or half an hour after its length (`dur`, from `duration_h` of the block or `hours` of the link; 2 hours if missing). The first one that is not over says "Adesso" or "Prossima tappa" and shows its opening notes. For a flight the line with the hour to be at the airport is always shown, the evening before too.
+- **Late flight:** on the first day a closed line "Il volo è in ritardo?" says only who to warn. It gives no opening hours: the catalogue does not have them.
+- When the phone is picked up again after a minute, the screen is drawn again; if the day has changed it goes back to the top, on the new day.
+- **Before**: a line with the days left and how many things of `T.todo` are still without a tick (it opens Info). **After**, and on the last day after the flight: a line that opens the stamps in Giochi.
+- To try another date: `ls('sim')` as before, or a fake clock in Playwright (`page.clock.setFixedTime`).
+- Without network the weather line is empty and the rest is the same.
 
 ## Changing a created trip
 
