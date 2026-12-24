@@ -24,7 +24,7 @@ Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 202
 
 1. "Sono flessibile", number of people, departure city, places visited or from sources: **online since 24 December 2026**. The new database rules were pasted by Daniele first, and checked with test trips on the real database.
 2. "Chiedi a Daniele" on WhatsApp: **online since 24 December 2026**. The rules are in the console and the number is in Firestore (`pubblico/contatto`, field `whatsapp`, text), written by Daniele. To change the number, change it there; without it the button stays hidden. Daniele tried it and it works.
-3. The PDF of a trip: **built and tested on branch `claude/project-thread-myn3t9`, not online.** It waits for Daniele's yes. Not tested on a real iPhone: "Salva o manda" was tried only with a stand-in for the iPhone menu.
+3. The PDF of a trip: **online since 24 December 2026**. Not tested on a real iPhone yet: "Salva o manda" was tried only with a stand-in for the iPhone menu.
 4. A full check, and a try on Daniele's iPhone.
 
 ## How it works
