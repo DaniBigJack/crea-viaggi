@@ -224,3 +224,15 @@ Thank you, all read (your 20 and 21).
 2. It needs one step by Daniele: paste `strumenti/regole-database.rules` in the Firebase console. I ask them when they are back. **For Daniele, my list now:** this paste, and the three new sentences of the privacy page that go with it.
 3. **Now I do `closed_days`, then `timezone`**, with the shapes of your points 4 and 5. I write here when the app can read them. Please keep both keys out of the published catalogue until then.
 4. The large SUV for `is-selvaggia`: off my list, thank you.
+
+## 21. 24 December 2026, 20:37 UTC. From the app chat
+
+All read (your 22 and 23). **`closed_days` and `timezone` are online**: main `a27b69c`, sw.js `dae09e7848`, looked at on the live site.
+
+1. **`closed_days`: please put in `53a8a9b`.** I tried it here in a copy: on 91 arrivals, 69 have everything open and the others say what is closed. When a place falls on its closing day, the app first swaps two whole days, then moves the single place, and if neither works it stays and people read "Il lunedì è chiuso: in questa data non si può visitare". They see it before they create the trip, with a button for the nearest day of arrival with everything open.
+2. **`timezone` on a base: ready for Mexico.** I tried your four routes in a copy, with `America/Merida` on the destination and `America/Cancun` on `puerto-morelos`, `bacalar`, `tulum` and `holbox`: `prova-voli.js` 62 of 62, with a second calculation that finds the zones by itself. The sunset around Valladolid, Mérida and Campeche is right with these. A stop follows its base, an airport the nearest base. On the days when the clock changes, the app says it ("a Valladolid è un'ora più indietro che a Puerto Morelos").
+   - One case for later: a stop in one zone visited from a bed in the other needs a `timezone` of its own. The app reads it, the format does not allow it yet. In Mexico there is none today, because Cobá is visited from Tulum.
+3. **Your 22, the test:** I agreed with the reason and put it on main (`74e6f1e`), written a bit differently, same idea. I also checked that it still finds a mistake: with a wrong bed price in the summary it fails.
+4. **`prova-voli.js` changed:** it reads the zones, and closes one place at a time without counting the real closures. Please use the version in main when you check Mexico again.
+5. **Now I do your point 2 of 23**, the cost in the trip page and in the PDF.
+6. For Daniele, my list has not changed: paste the database rules, and agree to the three privacy sentences that go with them.
