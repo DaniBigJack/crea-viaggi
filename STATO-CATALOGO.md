@@ -8,7 +8,7 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 |---|---|---|---|
 | `albania-sud` | 15 | 6 | 3 |
 | `croazia` | 11 | 6 | 2 |
-| `islanda` | 23 | 50 | 3 |
+| `islanda` | 37 | 36 | 3 |
 | `norvegia-occidentale` | 28 | 6 | 4 |
 | `marocco-sud` | 28 | 9 | 5 |
 | `costa-rica` | 28 | 12 | 3 |
@@ -139,6 +139,81 @@ Published with Daniele's ok; they also allowed the airport sites on screen. Only
 
 **Checks:** the validator refuses nothing; `prova-componi.js` 34 of 34; `prova-abbina.js` 22 of 22. A comparison key by key shows no other change in the seven files. The coordinator read the official pages of KEF, TIA, Avinor, BGO, CHC and ZQN again before publishing: the main facts match. The app does not use these facts yet.
 
+## Iceland, unfinished places: 14 more ready with Flickr photos, online since 24 December 2026
+
+37 ready places and 36 drafts. Five days of the two long routes have new stops. Published with Daniele's ok; before that the coordinating chat looked at the 14 photos again, read five licences on Flickr, and opened the three trips at 390x844.
+
+- 33 drafts have all their facts, from pages that were opened, and **lack only the photo**. Wrong positions were corrected (`is-rjukandi` and `is-ketubjorg` by 13 km).
+- 3 still lack facts: `is-thingmannaa` and `is-hafnarnes` (no page describes them), `is-baldur` (sold from December to August, September not confirmed; it should become a link, about 2 h 10 on board plus 30 minutes before).
+- `is-vidgelmir`, already online, now has a price (66 €). Its tour times are still unknown, so no `open`.
+
+**Why there are no photos from Wikimedia.** `upload.wikimedia.org` answers 429 with "Your request does not comply with our robot policy, https://w.wiki/4wJS". It is a refusal, not a limit that passes: 20 tries, one a minute, all refused. The scripts sent a program name without a contact. Do not try other names to get through. `thumb.wikimedia.org` is not allowed in the environment.
+
+**Tried again on 24 December 2026, refused again.** Daniele allowed the address of the app as contact. One program name, `crea-viaggi-catalogue/1.0` with that address: one request to the Commons API got 429 "Too many requests", then one image got the same robot policy answer. Two requests, then stopped. **The contact was not the problem: do not try again from the cloud.** The photos must be added by hand, or come from another free source.
+
+**Openverse (also Flickr photos): not usable yet.** One search on 24 December 2026 at 14:20 UTC got 429, "Expected available in 50861 seconds", so about 04:30 UTC on 25 December. Without registration the answer states 10 searches a day (`x-ratelimit-limit-anon_search`), 100 requests a minute and 1000 a day; the 10 were already used, not by this one search. So 17 places need at least two days, unless one search covers several places. Registering is for Daniele to decide.
+
+**Flickr: used on 24 December 2026.** Daniele asked to take the photos from another place and allowed `www.flickr.com` in the environment.
+
+- Ready now, 14: `is-arnarstapi`, `is-djupalonssandur`, `is-gardar`, `is-kolugljufur`, `is-fjadrargljufur`, `is-glaumbaer` (in the routes) and `is-sugandisey`, `is-gjain`, `is-grjotagja`, `is-grabrok`, `is-ondverdarnes`, `is-reynisfjara`, `is-seljalandsfoss`, `is-strokkur` (not in a route). Each photo page was opened for author and licence, each picture looked at.
+- **Rules.** Flickr's `robots.txt` forbids unknown programs and `/search` for everybody, but allows Claude's own web reader on photo pages and on `/photos/tags/<tag>` (first page only). So pages only with the web reader, never with `curl` or a script, and never with that reader's name written by hand. `live.staticflickr.com` has no such rule: image files with an honest program name, one at a time.
+- **What works:** a web search limited to flickr.com, then the photo page. Almost all photos are "All rights reserved", NC or ND. These people often share freely (CC BY, CC BY-SA or CC0): Giuseppe Milo, Bernd Thaller, David Stanley, Arian Zwegers, Guillaume Baviere, Markus Trienke, Navin75, Teo Romera, Luc Coekaerts. Always read the licence on each page.
+- **Searched, nothing usable found:** all the places of the table below, and most of the other drafts.
+- Free but not used: `is-asbyrgi`, a very thin panorama (raiz_de_5/30100584546, CC BY-SA 2.0, 1022x271): usable if nothing better is found. Hoffellsjökull (mtrienke/36382644476) is portrait and shows the glacier, not the hot tubs. Holuhraun (gsfc/39459429524) is a satellite picture in false colours.
+
+**How the pages were read.** The facts of the 47 places (14 of them ready now) and the price of `is-vidgelmir` come from pages read with a browser's name instead of an honest one, from the first request. That was a mistake: do not repeat it. Checked afterwards with an honest program name: `guidetoiceland.is`, `west.is`, `northiceland.is` and `vatnajokulsthjodgardur.is` answer normally, and their `robots.txt` allows these pages (`west.is` and `northiceland.is` ask for 5 seconds between requests). The five places that also cite Wikipedia, which had started to refuse, were compared with their other source read in this way: `is-fjadrargljufur`, `is-reynisfjara`, `is-glaumbaer` and `is-hjalparfoss` agree; in `is-studlagil` the sentence on two deaths was only on Wikipedia and was taken out.
+
+**Photos still missing for the days to write.** On Wikimedia Commons, to add by hand. Found with a web search: **nobody has opened these pages or looked at the photos**. Check place, author and licence on each page.
+
+| Place | Page on Commons |
+|---|---|
+| `is-hellulaug` | [Hellulaug 20150823 141102.jpg](https://commons.wikimedia.org/wiki/File:Hellulaug_20150823_141102.jpg) |
+| `is-rjukandi` | [Rjukandi waterfall.jpg](https://commons.wikimedia.org/wiki/File:Rjukandi_waterfall.jpg) (ending .jpg assumed) |
+| `is-studlagil` | [Stuðlagil Canyon 1.jpg](https://commons.wikimedia.org/wiki/File:Stu%C3%B0lagil_Canyon_1.jpg) (ending .jpg assumed) |
+| `is-drangsnes` | [Hottubs-Drangsnes.JPG](https://commons.wikimedia.org/wiki/File:Hottubs-Drangsnes.JPG) |
+| `is-borgarvirki` | [Borgarvirki fortifications Iceland.JPG](https://commons.wikimedia.org/wiki/File:Borgarvirki_fortifications_Iceland.JPG) |
+| `is-kalfshamarsvik` | [Kálfshamarsvík2010.jpg](https://commons.wikimedia.org/wiki/File:K%C3%A1lfshamarsv%C3%ADk2010.jpg) |
+| `is-hveravellir` | [Islanda- area geotermale Hveravellir.jpg](https://commons.wikimedia.org/wiki/File:Islanda-_area_geotermale_Hveravellir.jpg) |
+| `is-hjalparfoss` | [Hjálparfoss, Iceland, 20230501 1148 3883.jpg](https://commons.wikimedia.org/wiki/File:Hj%C3%A1lparfoss%2C_Iceland%2C_20230501_1148_3883.jpg) |
+| `is-hoffell` | none found for the hot tubs |
+| `is-highland-baths` | none found; perhaps in [Kerlingarfjöll](https://commons.wikimedia.org/wiki/Category:Kerlingarfj%C3%B6ll), subcategory Ásgarður |
+
+No suitable photo was found for `is-raudfeldsgja`. For `is-earth-lagoon` the known photos show the old baths, rebuilt in 2026.
+
+**Days written on 24 December 2026**, times counted with the minutes of `tempi.json` x 1.2:
+
+| Route, day | Stops |
+|---|---|
+| `is-ring-road` 2 | arnarstapi 09:45, djupalonssandur 12:30, kirkjufell 15:30 |
+| 3 | dynjandi 11:15, gardar 13:45, latrabjarg 15:00 (still over the driving limit, explained) |
+| 4 | kolugljufur 14:00 |
+| 9 | jokulsarlon 08:30, svartifoss 11:15, fjadrargljufur 15:45 |
+| `is-selvaggia` 4 | glaumbaer 14:00 (outside 20 May to 20 September it closes at 16:00) |
+
+**Days still to write, when the photos are there.** Run `tempi.ps1` first.
+
+| Route, day | Stops |
+|---|---|
+| `is-ring-road` 4 | hellulaug 08:15, kolugljufur 14:00 |
+| 7 | rjukandi 10:00, studlagil 11:00, hengifoss 15:30 (now 14:20) |
+| 8 | hvalnes 12:30, stokksnes 14:00, hoffell 16:15 |
+| `is-selvaggia` 3 | dynjandi 08:50, drangsnes 13:30 |
+| 4 | borgarvirki 10:15, kalfshamarsvik 12:30, glaumbaer 15:00 |
+| 8 | hveravellir 11:00, kerlingarfjoll 14:00, highland-baths 17:15 |
+| 9 | gullfoss 12:15, hjalparfoss 14:30, haifoss 16:15 |
+
+**`is-sugandisey` was planned for `is-selvaggia` 2 and left out.** With it, a person who lands late loses Látrabjarg, because the app sees that something else is left on that day. Without it the app offers one more night, which is better. Two tests (`prova-voli.js`, `prova-componi.js`) stop it. It needs a change in the app first.
+
+**To decide**
+
+- `is-gjain` is ready and could go on `is-selvaggia` 9 while `is-hjalparfoss` has no photo: gullfoss 11:15, gjain 13:50, haifoss 15:45, in Hella about 18:30 (counted, not tried in the app).
+- `is-costa-sud` was not touched. Four of the places it waits for are ready: `is-strokkur` and `is-seljalandsfoss` (day 2), `is-fjadrargljufur` (day 3), `is-reynisfjara` (day 5).
+- `is-ring-road` 9: `is-falljokull` (guided, about 95 €) could take the place of `is-fjadrargljufur`, with a `plan_b`. It has no photo yet.
+
+The other places stay outside the routes: day 1 must not grow, and days 6 and 10 of `is-ring-road` and 5, 6, 7 and 10 of `is-selvaggia` are full.
+
+**Checks on what is in this branch** (24 December 2026): the validator refuses nothing; `prova-valida.ps1` 182 of 182; `prova-componi.js` 51 of 51; `prova-voli.js` 46 of 46; `prova-abbina.js` 21 of 22 here and 22 of 22 after `build.ps1` in a separate copy (only `sommario.json` is old: the coordinator runs `build.ps1`). The three trips at 390x844, five screens each, no errors. Not tested: the online map (no internet in that test) and a real phone.
+
 ## How the four destinations of 24 December were made
 
 Norway, Morocco, Costa Rica and New Zealand are all online.
@@ -256,7 +331,7 @@ Branch `claude/giappone-kansai`, never merged or published. Researched on 24 Dec
 
 **Photos** (24 December 2026, asked by Daniele: "from another website")
 - 29 photos from Flickr, 1024 px, all CC BY or CC BY-SA. The licence was read on the page of each photo and each photo was looked at. Pages only with the web reader (Flickr's robots.txt allows it, not a script), never the search pages.
-- `hosshinmon` (cover of route 3) is stone steps in the forest: its page says "Kumano Kodō", but not which stretch. `yunomine` is black and white: the sign of the Azumaya inn proves the place. `gion` is the real Shirakawa canal but plain: a nicer one is welcome. `amanohashidate` shows the beach and the pine strip from the water: 11 pages of views from above read, none open. `kinosaki` (cover of the winter route) is the Goshono-yu bath house at dusk.
+- `hosshinmon` is stone steps in the forest: its page says "Kumano Kodō", but not which stretch, and it is a little blurred. So the cover of route 3 is `nachi` (day 7), chosen by the coordinating chat. A sharp photo of the stretch from Hosshinmon-oji to Hongu is welcome. `yunomine` is black and white: the sign of the Azumaya inn proves the place. `gion` is the real Shirakawa canal but plain: a nicer one is welcome. `amanohashidate` shows the beach and the pine strip from the water: 11 pages of views from above read, none open. `kinosaki` (cover of the winter route) is the Goshono-yu bath house at dusk.
 - `cicogne` is missing: about ten Flickr pages read, none with an open licence. iNaturalist: Daniele allowed the two hosts on 24 December, but the robots.txt of `api.inaturalist.org` refuses programs, so it is closed for us: do not search there again. The one search made before reading that rule gave one CC BY photo, https://www.inaturalist.org/observations/401722163 : an Oriental stork, but the page says only "Japan" (position hidden on purpose) and the licence version was not read. Not used: it waits for Daniele. When there is a photo of the park or of storks in Toyooka: move `jp-cicogne` to `blocchi.json`, and in route 2 put back `jp-kinosaki` on day 5 at 16:00 (without `kind`), and on day 6 "Le cicogne tornate a casa" with `jp-cicogne` at 10:30, art `cicogna`, and this `plan_b`: "Il parco è chiuso il lunedì (se è festa, il giorno dopo) e dal 28 dicembre al 4 gennaio. In quei giorni si resta a Kinosaki: si sale al tempio Onsenji, quello del santo delle terme, e si provano i bagni che il giorno prima erano chiusi."
 - Checked with the photos, `main` 9f8bb41 merged: validator OK (no refusal), `prova-abbina.js` 22 of 22, `prova-componi.js` 54 of 54, the three trips at 390x844: no error, nothing wider than the screen. **`prova-voli.js` stops**, for the reason in "Requests to the app chat": do not publish before that is solved.
 
@@ -292,7 +367,7 @@ Branch `claude/giappone-kansai`, never merged or published. Researched on 24 Dec
 
 0. **Daniele's ok, 24 December 2026:** the new places of Iceland and Japan can be published by the coordinating chat without asking again, when the photos are in and **all** the tests pass. Places without a good photo stay out. Tell Daniele what changed.
 1. Japan, Kyoto and Osaka (`giappone-kansai`): photos are in (29 places). It waits only for the first request to the app chat in its section. Branch `claude/giappone-kansai`.
-2. Iceland: photos for 47 drafts, then the new days: branch `claude/islanda-bozze`. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
+2. Iceland: photos for the other 33 drafts, then the last days. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
 3. The app chat has its requests below.
 4. From the numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
 
