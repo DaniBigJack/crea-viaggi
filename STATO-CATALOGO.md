@@ -453,6 +453,14 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) me
 
 **For the app chat:** nothing that blocks. `prova-voli.js` measures the slowest answer, limit 400 ms: `es-sole-inverno` is the slowest, 100 to 280 ms here. With one more stop on its last day it went over 400 ms, so the stop was taken out (the botanical garden is still in `es-nord-verde`). Trips with many small stops can meet this limit again.
 
+## Finnish Lapland (`lapponia-finlandese`): in work
+
+Branch `claude/inverno-nord`, started 24 December 2026.
+
+- **Why Finnish Lapland and not Tromsø:** official pages open and up to date for winter 2026/2027 (Finavia, VR, Eskelinen, Metsähallitus, Meteorological Institute, Siida, Sámi Parliament), marked and groomed winter trails near towns with a bus, and a new country for the app.
+- Daniele allowed 20 Finnish sites in the environment on 24 December 2026.
+- Order: destination, drafts, links and bases, routes, extras, photos.
+
 ## Next
 
 0. **Daniele's ok, 24 December 2026:** the new places of Iceland and Japan can be published by the coordinating chat without asking again, when the photos are in and **all** the tests pass. Places without a good photo stay out. Tell Daniele what changed.
