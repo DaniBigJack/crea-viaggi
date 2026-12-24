@@ -10,6 +10,10 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const rotti = ['', 'croazia', id + '.x', id.replace('croazia', '../x'), id.replace('croazia', 'a/b'), id.replace('06-12', '06-31'), id.replace('06-12', '13-01'), id.replace('6-8-1', '7-8-1'), id.replace('-3-3', '-3-9'), id.replace('-3-3', '-3'), id.replace('hr-', '<b>')];
   prova('indirizzo: quelli sbagliati si rifiutano', rotti.every(x => V.leggi(x) === null), rotti.filter(x => V.leggi(x)));
 
+  const v0 = { ...V.leggi(id), persone: 4, citta: 'palermo', flessibile: true }, meno = d => Object.keys(V.pulito({ ...v0, ...d })).length;
+  prova('dal database: persone, città e flessibile restano', JSON.stringify(V.pulito({ ...v0, creato: 'x' })) === JSON.stringify(v0), V.pulito(v0));
+  prova('  quelli sbagliati si lasciano fuori, il viaggio si apre', meno({ persone: 0 }) === 6 && meno({ persone: '4' }) === 6 && meno({ citta: '<b>' }) === 6 && meno({ citta: 'constructor' }) === 6 && meno({ flessibile: 'si' }) === 6);
+
   const cat = await A.carica(leggi), R = cat.regole.matching;
   const file = async d => { const [D, extra, libro, tempi] = await Promise.all([A.completa(leggi, d), ...['extra', 'libro', 'tempi'].map(f => leggi(`${d}/${f}.json`))]); return { D, extra, libro, tempi, regole: cat.regole }; };
   for (const { id: d } of cat.destinazioni) {
@@ -43,6 +47,12 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     }
   }
 
+  // In quanti e da dove
+  const G = await file('croazia'), con = C.componi('prova', v0, G), senza = C.componi('prova', V.leggi(id), G), detto = t => JSON.stringify([t.chi, t.todo, t.days.map(g => g.stops.map(s => s.p))]);
+  prova('persone e città: nel viaggio e nelle cose da prenotare', con.chi === '4 persone, partenza da Palermo' && /Da Palermo/.test(con.todo[0][2]) && con.todo.filter(q => /4 persone/.test(q[2])).length > 3 && con.days[0].stops[0].p.includes('da Palermo') && con.days.at(-1).stops.at(-1).p.includes('per Palermo'), con.todo);
+  prova('  senza, il viaggio non ne parla', senza.chi === '' && !/person[ae]|undefined|Palermo/.test(detto(senza)), detto(senza));
+  prova('ogni luogo dice se Daniele lo ha visitato o viene dalle fonti', con.days.flatMap(g => g.stops).every(s => !G.D.blocks[s.id] || s.liv === G.D.blocks[s.id].level) && con.conosciuti === A.conosciuti(con.days.flatMap(g => g.stops).filter(s => s.liv).map(s => G.D.blocks[s.id])), con.conosciuti);
+
   // Date
   const F = await file('islanda'), x = F.D.routes.find(q => q.id === 'is-ring-road'), r = { mese: 9, giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 3 };
   const date = C.partenze(x, F.D, r, '2026-12-23', R);
@@ -69,7 +79,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
 
   // Con tante destinazioni le proposte restano veloci
   const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };
-  let lento = 0; for (const rr of [{ mese: 11, giorni: 5, budget: 0, clima: 2, selvaggio: 1, fatica: 1 }, { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 }, { mese: 2, giorni: 4, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }]) { const z = performance.now(); A.proponi(tante, rr).length || A.quasi(tante, rr); lento = Math.max(lento, performance.now() - z); }
+  let lento = 0; for (const rr of [{ mese: 0, giorni: 5, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }, { mese: 11, giorni: 5, budget: 0, clima: 2, selvaggio: 1, fatica: 1 }, { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 }, { mese: 2, giorni: 4, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }]) { const z = performance.now(); A.proponi(tante, rr).length || A.quasi(tante, rr); lento = Math.max(lento, performance.now() - z); }
   prova(`60 destinazioni: risposta in ${Math.round(lento)} ms`, lento < 400, lento);
 
   console.log(`\n${ok} prove su ${ok + ko} superate`);

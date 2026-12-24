@@ -1,10 +1,11 @@
 // Registra il service worker e mostra "Nuova versione disponibile" quando c'è un aggiornamento.
 (function () {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
-  let refreshing = false, opened = Date.now();
+  // La prima volta che il service worker prende la pagina non c'è niente di nuovo: ricaricare farebbe perdere un tocco
+  let refreshing = false, opened = Date.now(), nuova = !navigator.serviceWorker.controller;
   // Appena aperta (o riportata in primo piano) l'app si aggiorna da sola; dopo, chiede con la barra "Aggiorna"
   const fresh = () => Date.now() - opened < 20000;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!refreshing) { refreshing = true; location.reload(); } });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (nuova) { nuova = false; return; } if (!refreshing) { refreshing = true; location.reload(); } });
   function banner(w) {
     if (fresh()) { w.postMessage('aggiorna'); return; }
     if (document.getElementById('upd')) return;

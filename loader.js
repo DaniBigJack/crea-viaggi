@@ -46,7 +46,7 @@
   }
   if (!v) {
     document.body.classList.add('home');
-    return inFila(['config.js', 'database.js', 'abbina.js', 'componi.js', 'viaggi.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
+    return inFila(['config.js', 'database.js', 'abbina.js', 'componi.js', 'viaggi.js', 'chiedi.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
@@ -85,8 +85,8 @@
     const vale = k && db && await Database.impronta(k) === db.impronta;
     if (vale || (k && noto?.k)) history.replaceState(null, '', location.pathname + location.search);
     if (dati.disegni) { await carica(dir + '/disegni.js'); TRIP.disegni = window.DISEGNI; }
-    Viaggi.ricorda(v, TRIP.titolo, segreto ? { v: { dest: rec.dest, route: rec.route, start: rec.start, r: rec.r }, ...(vale ? { k } : {}) } : {});
-    await inFila([dir + '/mappa.js', ...SCHERMATE]);
+    Viaggi.ricorda(v, TRIP.titolo, segreto ? { v: rec, ...(vale ? { k } : {}) } : {});
+    await inFila([dir + '/mappa.js', 'chiedi.js', ...SCHERMATE]);
     tieni([dir + '/mappa.js', ...(dati.disegni ? [dir + '/disegni.js'] : [])]);
   })().catch(errore);
 })();

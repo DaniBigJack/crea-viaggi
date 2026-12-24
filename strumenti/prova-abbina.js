@@ -27,6 +27,13 @@ A.carica(leggi).then(async cat => {
   q = vicini({ giorni: 5 }); prova('5 giorni: si propone di arrivare a 7', q[0]?.cambi.giorni === 7, q.map(x => [x.cambi, x.o.id]));
   q = vicini({ mese: 11, giorni: 5 }); prova('novembre, 5 giorni: servono due cambi', q.length && Object.keys(q[0].cambi).length === 2, q.map(x => [x.cambi, x.o.id]));
 
+  // Mese flessibile
+  const set = A.MESI.indexOf('settembre') + 1, uno = (r, dal) => A.proponi(tre, { ...base, mese: 0, ...r }, dal).find(x => x.id === 'hr-laghi-canyon');
+  o = uno(); prova('flessibile: la Croazia, con tutti i mesi in cui va bene', o && o.mesi.length && o.mesi.every(m => p({ mese: m }).some(x => x.id === o.id)) && A.MESI.every((_, i) => o.mesi.includes(i + 1) || !A.valuta(o.route, o.D, { ...base, mese: i + 1 }, R)), o?.mesi);
+  prova('  il mese proposto è uno di quelli, con i punti più alti', o && o.mesi.includes(o.mese) && o.mesi.every(m => A.valuta(o.route, o.D, { ...base, mese: m }, R).punti <= o.punti), o && [o.mese, o.punti]);
+  prova('  a parità, il primo che arriva da oggi', o && uno({}, 1).mese < uno({}, set).mese && uno({}, set).mese === set, [uno({}, 1)?.mese, uno({}, set)?.mese]);
+  q = vicini({ mese: 0, giorni: 5 }); prova('  se non c\'è niente, non si propone di cambiare mese', q.length && q.every(x => !('mese' in x.cambi)), q.map(x => x.cambi));
+
   // Treni, traghetti e voli: un viaggio finto, costruito sulla Croazia
   const finto = (cambia = () => {}) => {
     const c = JSON.parse(JSON.stringify({ regole: cat.regole, destinazioni: intero.destinazioni.filter(D => D.id === 'croazia') })), D = c.destinazioni[0], x = D.routes[0];

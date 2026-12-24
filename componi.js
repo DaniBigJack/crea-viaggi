@@ -69,7 +69,7 @@
   function tappa({ b, at }, D) {
     const w = b.walk, info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b)].filter(Boolean).join(' ');
     return {
-      id: b.id, n: b.name, foto: D.photos[b.photo] ? b.photo : undefined, c: b.category, h: at, ll: b.ll, p: b.text, info,
+      id: b.id, n: b.name, foto: D.photos[b.photo] ? b.photo : undefined, c: b.category, h: at, ll: b.ll, p: b.text, info, liv: b.level,
       avv: [b.warning, b.vehicle === '4x4' && !b.pickup && 'Ci si arriva solo con un 4x4.'].filter(Boolean).join(' ') || undefined,
       tip: b.level === 'visited' ? b.tip : undefined,
       ...(b.cost_eur == null ? { s: 'check', why: 'il prezzo' } : {}),
@@ -88,13 +88,14 @@
     };
   }
 
-  // v = { dest, route, start, r } (viaggi.js); D da Abbina.completa; extra, libro, tempi: i file della destinazione
+  // v = { dest, route, start, r, persone, citta } (viaggi.js; gli ultimi due possono mancare); D da Abbina.completa; extra, libro, tempi: i file della destinazione
   function componi(id, v, { D, extra, libro, tempi, regole }) {
     const route = D.routes.find(x => x.id === v.route), d0 = D.dest;
     if (!route) throw new Error('percorso non trovato: ' + v.route);
     const a = A.adatta(route, D, v.r, regole.matching);
     if (!a) throw new Error('percorso non adatto: ' + v.route);
     const N = a.days.length, giorno = i => piu(v.start, i), G = guida(a.days, route, D, tempi, regole.limits.local_min);
+    const citta = A.CITTA[v.citta], quanti = v.persone && (v.persone === 1 ? '1 persona' : v.persone + ' persone');
     const porto = c => d0.airports.find(x => x.code === c), arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);
     const inAuto = G.map(g => AUTO.includes(g.modo)), dentro = new Map(a.days.flatMap((d, i) => d.tappe.map(t => [t.b.id, i])));
     const tutte = a.days.flatMap(d => d.tappe.map(t => t.b)), passaggi = a.days.flatMap((d, i) => d.programma.filter(x => x.l).map(x => ({ ...x, i })));
@@ -116,8 +117,8 @@
 
     const days = a.days.map((d, i) => {
       const stops = d.programma.map(x => x.b ? tappa(x, D) : passaggio(x, D)), g = G[i];
-      if (!i) stops.unshift({ n: 'Arrivo a ' + arrivo.name, c: 'volo', ll: arrivo.ll, p: inAuto[0] ? 'Volo di andata, poi ritiro dell\'auto a noleggio.' : 'Volo di andata.', s: 'check', why: 'giorno e orario del volo' });
-      if (i === N - 1) stops.push({ n: 'Rientro da ' + rientro.name, c: 'volo', ll: rientro.ll, p: inAuto[i] ? 'Riconsegna dell\'auto e volo di ritorno.' : 'Volo di ritorno.', s: 'check', why: 'giorno e orario del volo' });
+      if (!i) stops.unshift({ n: 'Arrivo a ' + arrivo.name, c: 'volo', ll: arrivo.ll, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.`, s: 'check', why: 'giorno e orario del volo' });
+      if (i === N - 1) stops.push({ n: 'Rientro da ' + rientro.name, c: 'volo', ll: rientro.ll, p: `${inAuto[i] ? 'Riconsegna dell\'auto e volo' : 'Volo'} di ritorno${citta ? ' per ' + citta : ''}.`, s: 'check', why: 'giorno e orario del volo' });
       const base = d.base && D.bases[d.base], h = Math.round(g.h * 4) / 4;
       return {
         d: giorno(i), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
@@ -132,11 +133,11 @@
     days.forEach((d, i) => { const u = notti[notti.length - 1]; if (!d.base) return; if (u && u.base === d.base && u.a === i) u.a = i + 1; else notti.push({ base: d.base, da: i, a: i + 1 }); });
     const ultima = inAuto.lastIndexOf(true), prima = inAuto.indexOf(true), quando = (x, z) => `${Maiu(con('dal', giorno(x)))} ${con('al', giorno(z))}`;
     const todo = [
-      ['volo', 'Prenotare i voli', `Arrivo a ${arrivo.name} ${con('il', v.start)}, rientro da ${rientro.name} ${con('il', giorno(N - 1))}`],
+      ['volo', 'Prenotare i voli', `Arrivo a ${arrivo.name} ${con('il', v.start)}, rientro da ${rientro.name} ${con('il', giorno(N - 1))}${quanti ? ', ' + quanti : ''}.${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`],
       ...(d0.entry ? [] : [['ingresso', 'Controllare le regole d\'ingresso', `${d0.country}: documenti, visto, salute e sicurezza su viaggiaresicuri.it`]]),
-      ...(prima < 0 ? [] : [['auto', a.days.some((d, i) => G[i].modo === '4x4') ? 'Prenotare il 4x4' : 'Prenotare l\'auto', quando(prima, ultima)]]),
+      ...(prima < 0 ? [] : [['auto', a.days.some((d, i) => G[i].modo === '4x4') ? 'Prenotare il 4x4' : 'Prenotare l\'auto', quando(prima, ultima) + (v.persone > 3 ? `, con posto per ${quanti} e i bagagli` : '')]]),
       ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided'))]] : []),
-      ...notti.map(n => [`notte-${n.da}`, 'Prenotare dove dormire: ' + n.base, `${quando(n.da, n.a)}, ${n.a - n.da} ${n.a - n.da === 1 ? 'notte' : 'notti'}`]),
+      ...notti.map(n => [`notte-${n.da}`, 'Prenotare dove dormire: ' + n.base, `${quando(n.da, n.a)}, ${n.a - n.da} ${n.a - n.da === 1 ? 'notte' : 'notti'}${quanti ? ', ' + quanti : ''}`]),
       ...passaggi.filter(x => x.l.book_ahead).map(x => [`p-${x.i}-${x.l.id}`, 'Prenotare: ' + A.nomePassaggio(D, x), data(giorno(x.i))]),
       ...tutte.filter(b => b.guide).map(b => ['g-' + b.id, 'Prenotare la guida: ' + b.name, data(giorno(dentro.get(b.id))) + (b.optional ? ', se la fate' : '')])
     ];
@@ -148,12 +149,13 @@
     const foto = [...new Map(a.days.flatMap((d, i) => d.tappe.filter(t => D.photos[t.b.photo]).map(t => [t.b.photo, { b: t.b, i }])).reverse()).entries()].reverse();
     return {
       id, titolo: route.name, motto: d0.name, start: v.start, end: giorno(N - 1), tz: d0.timezone, paese: d0.country, lingua: d0.language, testo: route.text,
+      chi: [quanti, citta && 'partenza da ' + citta].filter(Boolean).join(', '), conosciuti: A.conosciuti(tutte),
       copertina: route.photo, slogan: [d0.name], etichette: d0.labels,
       formula: `da ${arrivo.name}${rientro === arrivo ? '' : ' a ' + rientro.name}${{ car: ' in auto', '4x4': ' in 4x4', guided: ' con guida o autista', public: ' senza auto' }[route.vehicle]}`,
       nota: `${controllo ? `Prezzi e orari sono stati controllati a ${data(controllo, { month: 'long', year: 'numeric' })} o dopo. ` : ''}Niente è prenotato: quello che è segnato "Da verificare" va controllato prima di partire.`,
       valuta: { cod: d0.currency.code, simbolo: d0.currency.symbol, nome: d0.currency.name, cambio: d0.currency.per_eur },
       categorie: d0.categories, days, creato: true,
-      scopri: foto.map(([k, { b, i }]) => { const f = D.photos[k]; return { k, day: i, n: b.name, hook: d0.categories[b.category], txt: b.text, w: f.w, h: f.h, cr: { a: f.author, l: f.licence, lu: f.licence_url, u: f.url } }; }),
+      scopri: foto.map(([k, { b, i }]) => { const f = D.photos[k]; return { k, day: i, n: b.name, liv: b.level, hook: d0.categories[b.category], txt: b.text, w: f.w, h: f.h, cr: { a: f.author, l: f.licence, lu: f.licence_url, u: f.url } }; }),
       missioni, quiz: extra.quiz.filter(q => q.block === null || dentro.has(q.block)), bingo: extra.bingo,
       todo, valigia: d0.packing, frasi: d0.phrases, guida: inAuto.includes(true) && d0.driving ? d0.driving.rules : [],
       sapere: d0.good_to_know.filter(g => g.months.some(m => mesi.has(m))).map(g => g.text),

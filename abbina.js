@@ -2,6 +2,8 @@
 // I numeri stanno in catalogo/regole.json ("matching"), le regole sono spiegate in catalogo/FORMATO.md.
 (function (root) {
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  // Le città da cui si può partire: quelle con un aeroporto da cui di solito si vola, da nord a sud
+  const CITTA = { torino: 'Torino', milano: 'Milano', bergamo: 'Bergamo', venezia: 'Venezia', verona: 'Verona', bologna: 'Bologna', firenze: 'Firenze', pisa: 'Pisa', roma: 'Roma', napoli: 'Napoli', bari: 'Bari', brindisi: 'Brindisi', 'lamezia-terme': 'Lamezia Terme', olbia: 'Olbia', cagliari: 'Cagliari', palermo: 'Palermo', catania: 'Catania' };
   const fascia = (v, [a, b], sopra) => sopra ? (v < a ? 0 : v < b ? 1 : 2) : (v <= a ? 0 : v <= b ? 1 : 2);
   const fasciaBudget = (eur, R) => eur == null ? null : fascia(eur, R.budget_day_eur);          // 0 basso, 1 medio, 2 alto
   const fasciaClima = (tmax, R) => fascia(tmax, R.tmax_c, true);                                // 0 freddo, 1 mite, 2 caldo
@@ -12,6 +14,14 @@
   // "Treno da Tokyo a Kyoto"
   const MEZZI = { train: 'Treno', bus: 'Autobus', ferry: 'Traghetto', boat: 'Battello', flight: 'Volo', transfer: 'Trasferimento', cable_car: 'Funivia' };
   const nomePassaggio = (D, { l, back }) => { const [a, z] = back ? [l.to, l.from] : [l.from, l.to]; return `${MEZZI[l.by]} da ${D.places[a]} a ${D.places[z]}`; };
+
+  // Come si conosce un luogo: lo ha visitato Daniele, o viene solo dalle fonti. Nel sommario c'è "visited", nel catalogo intero "level"
+  const LIVELLI = { visited: 'Visitato da Daniele', researched: 'Da fonti controllate' };
+  function conosciuti(bb) {
+    const L = [...new Set(bb)], n = L.filter(b => b.visited || b.level === 'visited').length;
+    if (!n) return 'Daniele non ha ancora visitato questi luoghi: vengono da fonti controllate.';
+    return `Luoghi visitati da Daniele: ${n} su ${L.length}.${n < L.length ? ' Gli altri vengono da fonti controllate.' : ''}`;
+  }
 
   // Le tappe del percorso per questo mese e questa fatica. null = il percorso non si può adattare.
   function adatta(route, D, r, R) {
@@ -41,7 +51,7 @@
     return fatica > r.fatica ? null : { days, tolte, fatica };
   }
 
-  // r = { mese 1-12, giorni, budget 0-2, clima 0-2, selvaggio 1-5, fatica 1-5 }
+  // r = { mese 1-12 (0 = flessibile, solo per flessibile() e proponi()), giorni, budget 0-2, clima 0-2, selvaggio 1-5, fatica 1-5 }
   function valuta(route, D, r, R) {
     if (!route.months.includes(r.mese)) return null;
     const scarto = route.days.length - r.giorni;
@@ -62,7 +72,7 @@
     if (punti < R.points_min) return null;
     const tappe = a.days.flatMap(d => d.tappe), passaggi = a.days.flatMap(d => d.programma).filter(x => x.l);
     return {
-      id: route.id, route, D, punti, scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), dBudget, ...a,
+      id: route.id, route, D, mese: r.mese, punti, scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), dBudget, ...a,
       facoltative: tappe.filter(t => t.b.optional).map(t => t.b),
       oltre: a.days.filter(d => d.over_limit).length,
       ingressi: tappe.filter(t => !t.b.optional && t.b.cost_eur).reduce((s, t) => s + t.b.cost_eur, 0),
@@ -72,17 +82,27 @@
     };
   }
 
-  function proponi(cat, r) {
+  // Chi è flessibile sul mese: si provano tutti e si tiene il migliore. A parità, quello che toglie meno tappe, poi il primo che arriva da oggi (dal = mese di oggi).
+  // mesi: tutti quelli in cui il viaggio va bene, in ordine di calendario
+  function flessibile(route, D, r, R, dal = 1) {
+    const tutti = route.months.map(mese => valuta(route, D, { ...r, mese }, R)).filter(Boolean), attesa = o => (o.mese - dal + 12) % 12;
+    if (!tutti.length) return null;
+    const [o] = [...tutti].sort((a, b) => b.punti - a.punti || a.tolte.length - b.tolte.length || attesa(a) - attesa(b));
+    return { ...o, mesi: tutti.map(x => x.mese).sort((a, b) => a - b) };
+  }
+
+  function proponi(cat, r, dal) {
     const R = cat.regole.matching;
-    return cat.destinazioni.flatMap(D => D.routes.map(x => valuta(x, D, r, R))).filter(Boolean)
+    return cat.destinazioni.flatMap(D => D.routes.map(x => r.mese ? valuta(x, D, r, R) : flessibile(x, D, r, R, dal))).filter(Boolean)
       .sort((a, b) => b.punti - a.punti).slice(0, R.options_max);
   }
 
   // Se non esce niente: quali risposte, cambiate il meno possibile, fanno uscire un viaggio? Prima una sola, poi due, poi tre…
   // Restituisce [{ cambi: { campo: valore }, o: proposta }], al massimo una volta lo stesso viaggio.
-  function quasi(cat, r) {
+  function quasi(cat, r, dal) {
     const R = cat.regole.matching, da = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
     const campi = { giorni: da(...R.days), mese: da(1, 12), clima: da(0, 2), fatica: da(1, 5), budget: da(0, 2), selvaggio: da(1, 5) };
+    if (!r.mese) delete campi.mese;   // vanno già bene tutti
     // Quanto pesa un cambio: un giorno, un mese o un gradino di fatica contano 1, le risposte a tre scelte di più
     const peso = { giorni: 1, mese: 1, clima: 2, fatica: 1, budget: 2, selvaggio: 1 };
     const mosse = Object.entries(campi).flatMap(([k, vv]) => vv.filter(v => v !== r[k]).map(v => {
@@ -91,7 +111,7 @@
     }));
     const cerca = prove => {
       const visti = new Map();
-      for (const p of prove.sort((a, b) => a.c - b.c)) for (const o of proponi(cat, { ...r, ...p.cambi })) if (!visti.has(o.id)) visti.set(o.id, { cambi: p.cambi, o });
+      for (const p of prove.sort((a, b) => a.c - b.c)) for (const o of proponi(cat, { ...r, ...p.cambi }, dal)) if (!visti.has(o.id)) visti.set(o.id, { cambi: p.cambi, o });
       return [...visti.values()].slice(0, R.options_max);
     };
     // Ogni giro aggiunge un cambio su una risposta non ancora toccata
@@ -118,6 +138,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, valuta, adatta, proponi, quasi, carica, completa, nomePassaggio };
+  const api = { MESI, CITTA, LIVELLI, conosciuti, valuta, adatta, flessibile, proponi, quasi, carica, completa, nomePassaggio };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

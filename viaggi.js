@@ -1,10 +1,12 @@
-// I viaggi creati da chi usa l'app. Un viaggio è solo: destinazione, percorso, data di partenza e le sei risposte.
+// I viaggi creati da chi usa l'app. Un viaggio è solo: destinazione, percorso, data di partenza, le sei risposte e, se dette, quante persone sono e da quale città partono.
 // Sta nel database (database.js) sotto un codice segreto, che è il suo link: ?v=<codice>.
 // I primi viaggi non erano nel database: hanno tutto scritto nel link (croazia.hr-laghi-canyon.2027-06-12.6-8-1-2-3-3) e devono continuare ad aprirsi.
 // Giorni, testi e foto si rimettono insieme dal catalogo (componi.js). Qui si tiene l'elenco dei viaggi aperti su questo telefono.
 (function (root) {
+  const A = typeof module === 'object' ? require('./abbina.js') : root.Abbina;
   const K = 'crea-viaggi:viaggi', CHIAVI = ['mese', 'giorni', 'budget', 'clima', 'selvaggio', 'fatica'];
   const LIMITI = { mese: [1, 12], giorni: [1, 60], budget: [0, 2], clima: [0, 2], selvaggio: [1, 5], fatica: [1, 5] };
+  const PERSONE = [1, 12];
   const dataVera = s => /^20\d\d-\d\d-\d\d$/.test(s) && !isNaN(Date.parse(s + 'T00:00Z')) && new Date(s + 'T00:00Z').toISOString().slice(0, 10) === s;
 
   // croazia.hr-laghi-canyon.2027-06-12.6-8-1-2-3-3
@@ -18,7 +20,13 @@
   }
 
   // Quello che arriva dal database lo può aver scritto chiunque: passa dallo stesso controllo
-  const pulito = d => { try { return leggi(scrivi(d)); } catch (e) { return null; } };
+  // persone, citta e flessibile (il mese lo ha scelto l'app) mancano nei primi viaggi: se non ci sono, o non vanno bene, si lasciano fuori
+  const dettagli = d => ({
+    ...(Number.isInteger(d.persone) && d.persone >= PERSONE[0] && d.persone <= PERSONE[1] ? { persone: d.persone } : {}),
+    ...(typeof d.citta === 'string' && Object.hasOwn(A.CITTA, d.citta) ? { citta: d.citta } : {}),
+    ...(d.flessibile === true ? { flessibile: true } : {})
+  });
+  const pulito = d => { try { const v = leggi(scrivi(d)); return v && { ...v, ...dettagli(d) }; } catch (e) { return null; } };
   // Un viaggio dell'elenco: { id, nome } e, se è nel database, v (percorso, data, risposte) e k, la chiave di chi l'ha creato
   const dati = x => x.v ? pulito(x.v) : leggi(x.id);
 
@@ -38,6 +46,6 @@
     try { await (await caches.open(DATI)).delete(copia(id)); } catch (e) {}
   }
 
-  const api = { scrivi, leggi, pulito, dati, miei, mio, ricorda, dimentica, salvaCopia, leggiCopia };
+  const api = { PERSONE, scrivi, leggi, pulito, dati, miei, mio, ricorda, dimentica, salvaCopia, leggiCopia };
   if (typeof module === 'object') module.exports = api; else root.Viaggi = api;
 })(this);

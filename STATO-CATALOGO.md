@@ -15,7 +15,7 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 ## New Zealand is not online yet
 
-Branch `claude/awesome-hawking-sa2qko` holds New Zealand, which misses its last photos.
+Branch `claude/awesome-hawking-sa2qko` holds New Zealand: ready, waiting for Daniele's ok.
 
 - **Photos can be downloaded from the cloud**, slowly. Wikimedia refuses 1024 px (error 400): ask for 1280 px, or 960, and make it 1024 here. Error 429 is a temporary limit: wait the seconds in `retry-after`, one request at a time. On 23 December 2026 Norway took about half an hour, then Wikimedia refused 20 times in a row: stop there and try again later. Look at every photo: one showed another waterfall.
 - Tried all together with placeholder photos: the validator, `prova-componi.js` (27 of 27) and the 12 new trips at 390x844, five screens each, passed. `prova-abbina.js` gives 16 of 18, and 18 of 18 with the app chat's new version, online since 24 December 2026.
@@ -79,15 +79,16 @@ Good to know:
 - Prices to find: whale tour, Corcovado tour, guides at San Gerardo and Tortuguero, turtle night walk, hot springs, boat to Tortuguero, National Theatre. Cost per day stays empty for the three routes, as for the other destinations.
 - Official sites that could not be read: `sinac.go.cr` (certificate error), `migracion.go.cr` and `travel.state.gov` (refused). The park pages of `visitcostarica.com` were used instead.
 
-## Half done: New Zealand, South Island
+## New Zealand, South Island: ready, waiting for Daniele's ok
 
-Branch `claude/catalogo-nuova-zelanda`, folder `nuova-zelanda-sud`. Not online and not in `indice.json`.
+Branch `claude/awesome-hawking-sa2qko`, folder `nuova-zelanda-sud`. Not online and not in `indice.json`.
 
 - Why the whole South Island: one airport (Christchurch) reaches everything, and the three routes cut it into a short south, a short north and a long loop, so no trip has to see it all.
 - Ready: 26 places, 12 drafts, 3 car routes: 9 days (Christchurch to Queenstown, no way back), 11 days (whales and Abel Tasman) and 15 days (big loop). Months: November to April, the long one until March. Entry rules (NZeTA, visitor levy, border declaration, Australia transit), driving, embassy, book, quiz, map, 14 drawings, driving times. All `researched`. No ferries, so `collegamenti.json` is empty.
-- **Missing: the 26 photos.** `foto-da-scaricare.json` lists page, author and licence for each place, with spares. None has been seen yet: they were chosen from title and description, so look at each one. For `devils-punchbowl` the titles only say "walking track": check that the waterfall is in the picture, or look for another. Download them from Daniele's computer, then delete that list when `foto.json` is complete.
-- With placeholder photos, in a separate copy, the validator, `prova-componi.js` (18 of 18), the three trips, the book and the six questions at 390x844 passed. `prova-abbina.js` gives 16 of 18: see the request below. The online map was not tested there.
-- Then: photos and credits, id in `indice.json`, `build.ps1`, tests, and Daniele's ok to publish.
+- The 26 photos were looked at one by one, two were replaced with a spare, and author and licence checked on Wikimedia Commons (24 December 2026). `foto.json` is complete. In the photo of `devils-punchbowl` the waterfall is far away, behind the bridge.
+- Book: the numbers and the main stories of the 26 chapters were checked again (24 December 2026): no corrections.
+- Tried in a separate copy, on top of the live version, with the real photos: the validator, `prova-abbina.js` (18 of 18), `prova-componi.js` (27 of 27) and the three trips at 390x844 passed. The online map was not tested.
+- Then: id in `indice.json`, `build.ps1`, tests, and Daniele's ok to publish.
 - Trial numbers: about 45 minutes for everything except photos.
 
 Good to know:
@@ -102,7 +103,6 @@ Good to know:
 
 Requests to the app chat:
 
-- `strumenti/prova-abbina.js`: "novembre: si propone il mese più vicino, settembre" and "novembre, 5 giorni: servono due cambi" fail, because New Zealand has November trips. Update them when it goes in.
 - Arrival date: day 1 is the arrival in New Zealand, but people leave Italy about two dates earlier. The app asks "Quando parti?" and lists "Prenotare i voli: Arrivo a ... il ...". For far destinations it could say "Giorno di arrivo" and remind people of the earlier departure. For now it is only in "Buono a sapersi".
 - `oggi()` uses the phone's clock. A phone still on Italian time shows yesterday's day in New Zealand.
 - The rune font of the book titles has no macrons: "Kura Tāwhiti" loses its line.

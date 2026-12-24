@@ -21,6 +21,11 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   const d = await D.prendi(id);
   prova('  con il link si legge, uguale', JSON.stringify([d.dest, d.route, d.start, Object.keys(v.r).map(x => d.r[x])]) === JSON.stringify([v.dest, v.route, v.start, Object.values(v.r)]), d);
   prova('  la chiave non è nel database, e la scadenza è tra 12 mesi', !JSON.stringify(d).includes(k) && Math.round((Date.parse(d.scade) - Date.now()) / g) === 365, d);
+  const idd = B.codice(), con = { ...v, persone: 4, citta: 'lamezia-terme', flessibile: true };
+  prova('con persone, città e mese flessibile si crea', await esito(D.crea(idd, k, con)) === 'ok');
+  const dd = await D.prendi(idd);
+  prova('  e si rilegge uguale', dd.persone === 4 && dd.citta === 'lamezia-terme' && dd.flessibile === true, dd);
+  prova('  chi l\'ha creato lo cancella', await esito(D.cancella(idd, k)) === 'ok' && await D.prendi(idd) === null);
   prova('un codice che non esiste: non c\'è', await D.prendi(B.codice()) === null);
 
   // Nessuno elenca
@@ -30,6 +35,10 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   prova('  nemmeno con una ricerca', await grezzo('POST', ':runQuery', { structuredQuery: { from: [{ collectionId: 'viaggi' }], limit: 1 } }) === 'PERMISSION_DENIED');
   prova('  nemmeno con un account Google qualunque', await esito(D.elenco(estraneo)) === 'PERMISSION_DENIED');
   prova('nessuno può nominarsi organizzatore, o vedere chi lo è', await grezzo('PATCH', '/organizzatori/estraneo', { fields: {} }, estraneo) === 'PERMISSION_DENIED' && await grezzo('GET', '/organizzatori/daniele', null, estraneo) === 'PERMISSION_DENIED');
+  prova('contatto non ancora scritto: non c\'è', await D.contatto() === null);
+  await grezzo('PATCH', '/pubblico/contatto', { fields: { whatsapp: s('+39 000 0000000') } }, 'owner');
+  prova('  scritto dalla console, lo legge chiunque', await D.contatto() === '+39 000 0000000');
+  prova('  ma nessuno lo cambia, lo cancella o vede altro lì accanto', await grezzo('PATCH', '/pubblico/contatto', { fields: { whatsapp: s('1') } }) === 'PERMISSION_DENIED' && await grezzo('DELETE', '/pubblico/contatto', null, estraneo) === 'PERMISSION_DENIED' && await grezzo('GET', '/pubblico') === 'PERMISSION_DENIED' && await grezzo('GET', '/pubblico/altro') === 'PERMISSION_DENIED' && await grezzo('PATCH', '/pubblico/altro', { fields: {} }) === 'PERMISSION_DENIED');
   prova('non si può scrivere altrove', await grezzo('PATCH', '/altro/x', { fields: {} }) === 'PERMISSION_DENIED');
 
   // Nessuno cancella o cambia il viaggio di un altro
@@ -37,8 +46,8 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   prova('  né con una chiave sbagliata', await esito(D.cancella(id, B.codice())) === 'PERMISSION_DENIED');
   prova('  né con l\'impronta al posto della chiave', await grezzo('PATCH', '/viaggi/' + id, { fields: { impronta: s(d.impronta), cancella: s(d.impronta), scade: t(0) } }) === 'PERMISSION_DENIED');
   const cambiati = [];
-  for (const [c, x] of [['route', s('altro')], ['start', s('2027-07-01')], ['impronta', s('0'.repeat(64))], ['nuovo', s('x')]]) cambiati.push(await grezzo('PATCH', `/viaggi/${id}?updateMask.fieldPaths=${c}`, { fields: { [c]: x } }));
-  prova('nessuno cambia percorso, data o impronta', cambiati.every(x => x === 'PERMISSION_DENIED'), cambiati);
+  for (const [c, x] of [['route', s('altro')], ['start', s('2027-07-01')], ['impronta', s('0'.repeat(64))], ['nuovo', s('x')], ['persone', n(3)], ['citta', s('roma')]]) cambiati.push(await grezzo('PATCH', `/viaggi/${id}?updateMask.fieldPaths=${c}`, { fields: { [c]: x } }));
+  prova('nessuno cambia percorso, data, impronta, persone o città', cambiati.every(x => x === 'PERMISSION_DENIED'), cambiati);
   prova('appena aperto, la scadenza non si sposta', await esito(D.segna({ id, aperto: '2020-01-01T00:00:00Z' })) === 'PERMISSION_DENIED');
 
   // Viaggi mal fatti
@@ -46,6 +55,7 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   const crea = (cambi, codice = B.codice()) => { const fields = { ...buono, ...cambi }; for (const c in fields) if (!fields[c]) delete fields[c]; return grezzo('POST', ':commit', { writes: [{ update: { name: `projects/demo-crea/databases/(default)/documents/viaggi/${codice}`, fields }, updateTransforms: ['creato', 'aperto'].filter(c => !(c in cambi)).map(fieldPath => ({ fieldPath, setToServerValue: 'REQUEST_TIME' })), currentDocument: { exists: false } }] }); };
   prova('(controllo: quello giusto passa)', await crea({}) === 'ok');
   const mal = {
+    'zero persone': { persone: n(0) }, '13 persone': { persone: n(13) }, 'persone a parole': { persone: s('due') }, 'città strana': { citta: s('Via Roma, 1') }, 'città lunga': { citta: s('a'.repeat(61)) }, 'flessibile falso': { flessibile: { booleanValue: false } },
     'un campo in più': { email: s('a@b.it') }, 'senza percorso': { route: null }, 'senza risposte': { r: null }, 'nome strano': { dest: s('../x') }, 'testo lungo': { route: s('a'.repeat(61)) }, 'data strana': { start: s('domani') },
     'risposta fuori scala': { r: { mapValue: { fields: { ...buono.r.mapValue.fields, mese: n(13) } } } }, 'risposta in più': { r: { mapValue: { fields: { ...buono.r.mapValue.fields, nome: s('x') } } } }, 'risposta mancante': { r: { mapValue: { fields: { mese: n(6) } } } },
     'risposta con testo': { r: { mapValue: { fields: { ...buono.r.mapValue.fields, fatica: s('x') } } } }, 'impronta corta': { impronta: s('abc') }, 'scade tra 10 anni': { scade: t(3650 * g) }, 'già scaduto': { scade: t(-g) }, 'data di creazione falsa': { creato: t(-9 * g) }, 'già cancellato': { cancella: s(k) }
