@@ -91,11 +91,12 @@
     if (dBudget === 2) return null;
     const P = R.points;
     const punti = P.climate * (dClima ? .4 : 1)
-      + P.budget * (dBudget == null ? .5 : dBudget > 0 ? .3 : dBudget < 0 ? .8 : 1)
+      + P.budget * (dBudget == null ? .25 : dBudget > 0 ? .3 : dBudget < 0 ? .8 : 1)
       + P.wild * (1 - Math.abs(route.wild - r.selvaggio) / 4)
       + P.effort * (1 - (r.fatica - a.fatica) * .2)
       + P.days * (scarto ? .5 : 1);
-    if (!scelta && punti < R.points_min) return null;
+    // Un costo che non si sa ancora vale un po' meno di uno vero appena oltre il budget. Conta per l'ordine: da solo non toglie un viaggio
+    if (!scelta && punti + (dBudget == null ? P.budget * .25 : 0) < R.points_min) return null;
     return {
       id: route.id, route, D, mese: r.mese, punti, scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), dBudget, alGiorno, costo, spese, ...a,
       facoltative: tappe.filter(t => t.b.optional).map(t => t.b),
