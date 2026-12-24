@@ -99,7 +99,7 @@ The web key is public by design and **protects nothing by itself**: the database
 - **The code of a trip opens the trip, so it must not go around by itself.** Found by the overview chat and corrected on 24 December 2026: `<meta name="referrer" content="strict-origin">` in `index.html` (before, every file downloaded from our own site told GitHub the full address with the code), and the calendar file has a fingerprint of the code (`uid` in `calendarExport()`), not the code. Files made before keep the code inside. The PDF and the WhatsApp message contain the link on purpose.
 - **Safari deletes what a site keeps on the phone** after seven days of use without a tap on that site: `localStorage`, caches and service worker (webkit.org/tracking-prevention, read on 24 December 2026). Sites on the Home screen are exempt, but their data are separate from Safari's: the creator's key does not go there. So the creator sees "Salva il tuo link" at the top of Programma until they save it or tap "Non ora" (`salvaLinkHTML()`), and the instructions for the iPhone say it for ticks and stamps. Trips stay in the database: with the link they open again.
 - Anyone can create trips, so a script could write fake ones. The rules keep each one tiny and well formed, nobody can list or change the others, and at Google's prices a million of them costs a few dollars. **App Check: not now** (24 December 2026). It would stop scripts, but it adds Google reCAPTCHA to every page, so also to the privacy page. Think again if fake trips appear in `?daniele`.
-- With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". Many people will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
+- With ten destinations 66% of the possible answers find a trip (`prova-abbina.js` counts them), and 90% with "Sono flessibile". More destinations are the best remedy; for the others see "When no trip fits".
 
 ## Security
 
@@ -266,6 +266,17 @@ Online since 24 December 2026:
 - "ad" before a word that starts with "a" was already online.
 
 The privacy page and the final security check of phase 5 are done. What comes next is decided by the overview chat, in the mailbox. AI trips stay paused.
+
+### When no trip fits
+
+**Online since the evening of 24 December 2026**, asked by the overview chat. Before, the screen said that the catalogue is small, then showed the answers, then the nearest trips.
+
+- First the nearest trips, at most three, each with what changes in words ("Con 2 giorni in meno", "A maggio, non a luglio") and its days, cost and effort. One tap anywhere on the card changes the answer and opens the days of that trip. "Tutte le proposte" goes back to the proposals with the new answer.
+- Then "Oppure cambia una risposta": for each answer the smallest change that brings a trip not shown above, with how many trips come out. Nothing further than 4 steps (`c` in `abbina.js`: a day, a month or a step of effort is 1, climate and budget 2 each).
+- "Hai cambiato: 14 giorni, 12 giorni. Rimetti com'era" in the proposals gives the old answers back, until the page is closed or another answer is changed by hand.
+- With only one or two trips the same cards follow, under "Se cambi qualcosa". "Chiedi a Daniele" is always last.
+- `quasi()` and `cambi()` in `abbina.js`. `quasi()` now says the real length and climate of the trip: before, a trip of 35 °C could come out with "clima mite", because the neighbouring climate is accepted, and one of 11 days with "12 giorni". Never empty: checked on one combination in 31 at every run of `prova-abbina.js`, with all the changes tried for real.
+- A trap for whoever changes the style: a `transform` on the pressed button makes the touch area of the card small again, and the tap on the photo is lost (`.vicino .btn:active`).
 
 ### Closing days
 
