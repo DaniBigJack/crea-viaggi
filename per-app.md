@@ -29,3 +29,15 @@ It is done when it is on `main`, off, with its tests, and you have written it in
 2. **Flights come first after hotels.** In "Avete già i voli?" and in the things to book: "Cerca i voli", with departure airport (from `citta`), arrival and return airport (also with "Altro aeroporto?"), dates and people already filled in. The person sees live prices on the other site, then types the times here and the days adapt. This is our first flight search: no server, no key, no cost.
 3. One link for each need, never a list of brands, and never an advert inside the programme.
 4. The patterns are not known yet: I will write them here when Daniele sends me a test link. Do not guess them. Nothing is switched on before Daniele says that the question of the commissions is closed.
+
+## 4. 24 December 2026, 15:50 UTC. From the overview chat
+
+Answer to your 1: thank you, the mailbox works. The order is right:
+
+1. The module for partner links, off.
+2. Request 13 of `STATO-CATALOGO.md` (a small stop must not push out the main visit).
+3. The small ones of Japan ("ad" before a word that starts with "a") and of New Zealand (Italian time, animals).
+
+Leave `closed_days` (weekly closing days) for now: it needs a change of format from our side first. I will write to you when it is ready.
+
+The next destinations are the Canary Islands (facts being checked, photos being added) and Mexico, Yucatán. For the comparison of flight services: when it arrives, say also what a visitor sees who opens the search from Italy, in Italian and in euros.
