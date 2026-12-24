@@ -21,8 +21,9 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 
 Copied from `strumenti/prezzi.json` (sources and how strong each price is: there and in `COSTI.md`). Two people, euros a day each, without the flight: Morocco 80 to 90, Albania 70 to 90, Japan 80 to 100, Canary Islands and Mexico 100 to 120, Costa Rica 110 to 160, New Zealand 120 to 180, Norway 180 to 200, Iceland 160 to 240, "Islanda selvaggia" 260 to 360 (large 4x4).
 
-**Still "da calcolare"**, because a part of `car_extra` is not known: the three Croatian routes (nights with the car in Zagreb and Skradin, parking at Zeleni vir), four Norwegian ones and `nz-alpi-e-fiordi` (the fee for leaving the car in another town: only a real quote helps).
+**Still "da calcolare"**, because a part of `car_extra` is not known: four Norwegian routes and `nz-alpi-e-fiordi` (the fee for leaving the car in another town: only a real quote helps).
 
+- Croatia: found later the same day (Skradin is weak: private car parks only). The road to Zeleni vir was closed to cars in June 2026: **check before the 2027 season**, the walk down changes that day.
 - `is-selvaggia`: no fee found for Askja, Kerlingarfjöll and Haifoss; the price list of the national park names parking only at Skaftafell and Jökulsárlón. Counted zero.
 - Morocco: parking in the villages has no price, a few dirhams: it does not change the rounded figure.
 - `nz-stelle-e-pinguini`, `nz-balene-tutto-anno`: 0, as `nz-balene-e-baie`: only places already in priced routes, back to Christchurch. `es-tenerife-tre-case`, `es-due-isole-piano`: 70, the same garage nights as `es-nord-verde`.
