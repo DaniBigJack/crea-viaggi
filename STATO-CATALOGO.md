@@ -50,7 +50,7 @@ Also not reachable: the sites of Kaiyukan, the Oamaru penguins, the Baldur ferry
 
 **How:** 595 of our source pages were asked for, 481 opened and were searched for booking terms; then about 60 more, mostly on the same sites. Wikipedia was left out. A sentence written in another way can have been missed.
 
-**Checks**, on the branch with main `f8bf13c` merged. Without the places: `build.ps1` refuses nothing; `prova-valida` 273 of 273, `prova-abbina` 24 of 24, `prova-componi` 134 of 134, `prova-voli` 110 of 110, `prova-costi` 18 of 18. With the places: the same, except the two tests of point 1; five trips (two in Japan, one each in Costa Rica, New Zealand and Iceland) opened at 390x844 without errors. Every number was compared again with the saved page. Not checked: Windows PowerShell 5.1, a real phone.
+**Checks**, on the branch with main `3806592` merged (the part with the places: `f8bf13c`). Without the places: `build.ps1` refuses nothing; `prova-valida` 273 of 273, `prova-abbina` 24 of 24, `prova-componi` 134 of 134, `prova-voli` 110 of 110, `prova-costi` 18 of 18. With the places: the same, except the two tests of point 1; five trips (two in Japan, one each in Costa Rica, New Zealand and Iceland) opened at 390x844 without errors. Every number was compared again with the saved page. Not checked: Windows PowerShell 5.1, a real phone.
 
 ## Prices of all ten destinations (24 December 2026)
 
