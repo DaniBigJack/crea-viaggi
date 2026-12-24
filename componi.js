@@ -243,8 +243,11 @@
     }
     const ultima = inAuto.lastIndexOf(true), prima = inAuto.indexOf(true), quando = (x, z) => x === z ? Maiu(con('il', giorno(x))) : `${Maiu(con('dal', giorno(x)))} ${con('al', giorno(z))}`;
     // Che cosa prenotare e quando. q dice in che gruppo sta: "primi" quello che si riempie presto o decide le date, "dopo" il resto, "fine" i controlli.
-    // Con book_days_before (giorni di anticipo scritti dalla fonte) c'è una data: entro. Senza, non se ne inventa una
-    const entro = (x, i, q) => x?.book_days_before != null ? { q: 'entro', entro: piu(giorno(i), -x.book_days_before) } : { q };
+    // Con i giorni di anticipo scritti dalla fonte c'è una data: entro quando (book_days_before) o da quando, non prima (book_opens_days). Senza, non se ne inventa una
+    const conData = x => x?.book_days_before != null || x?.book_opens_days != null;
+    const entro = (x, i, q) => x?.book_opens_days != null ? { q: 'data', apre: piu(giorno(i), -x.book_opens_days) } : x?.book_days_before != null ? { q: 'data', entro: piu(giorno(i), -x.book_days_before) } : { q };
+    // Per un letto l'anticipo scritto vale nei mesi pieni: negli altri la data non si dice. Da quando si prenota vale sempre
+    const letto = (b, i, presto) => { const x = conData(b) ? b : b.sleep; return entro(!presto && b.sleep?.busy?.length && x?.book_opens_days == null ? null : x, i, presto ? 'primi' : 'dopo'); };
     // Quello che il catalogo non sa ancora, tappa per tappa: { "il prezzo": ["Skógafoss", …] }
     const ignoto = {}; days.forEach(g => g.stops.forEach(s => { if (s.s === 'check' && s.why !== 'giorno e orario del volo') (ignoto[s.why] ||= new Set()).add(s.n); }));
     const noti = VA && VR, todo = [
@@ -252,10 +255,11 @@
       ...(d0.entry ? [] : [['ingresso', 'Controllare le regole d\'ingresso', `${d0.country}: documenti, visto, salute e sicurezza su viaggiaresicuri.it`, { q: 'primi' }]]),
       ...(prima < 0 ? [] : [['auto', a.days.some((d, i) => G[i].modo === '4x4') ? 'Prenotare il 4x4' : 'Prenotare l\'auto', quando(prima, ultima) + (v.persone > 3 ? `, con posto per ${quanti} e i bagagli` : ''), { q: 'dopo' }]]),
       ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided')), { q: 'dopo' }]] : []),
-      ...notti.map(n => { const l = days[n.da].letto, b = D.bases[a.days[n.da].base]; return [`notte-${n.da}`, `Dormire ${A.prepA(n.base)} ${n.base}`, `${quando(n.da, n.a)}, ${n.a - n.da} ${n.a - n.da === 1 ? 'notte' : 'notti'}${quanti ? ', ' + quanti : ''}${l.manca ? '' : `. ${l.solo ? 'Il posto: ' + l.solo : 'Zona: ' + l.zona}`}`, entro(b.book_days_before != null ? b : b.sleep, n.da, l.presto ? 'primi' : 'dopo')]; }),
-      ...passaggi.filter(x => x.l.book_ahead || x.l.book_days_before != null).map(x => [`p-${x.i}-${x.l.id}`, 'Prenotare: ' + A.nomePassaggio(D, x), `Si parte ${con('il', giorno(x.i))}`, entro(x.l, x.i, 'primi')]),
-      ...tutte.filter(b => b.guide || b.book_days_before != null).map(b => ['g-' + b.id, `Prenotare${b.guide ? ' la guida' : ''}: ${b.name}`, `Si va ${con('il', giorno(dentro.get(b.id)))}` + (b.optional ? ', se la fate' : ''), entro(b, dentro.get(b.id), 'dopo')]),
-      ...(Object.keys(ignoto).length ? [['verifica', 'Controllare i dettagli che mancano', Object.entries(ignoto).map(([k, L]) => `${Maiu(k)}: ${[...L].join(', ')}.`).join(' '), { q: 'fine' }]] : [])
+      ...notti.map(n => { const l = days[n.da].letto, b = D.bases[a.days[n.da].base]; return [`notte-${n.da}`, `Dormire ${A.prepA(n.base)} ${n.base}`, `${quando(n.da, n.a)}, ${n.a - n.da} ${n.a - n.da === 1 ? 'notte' : 'notti'}${quanti ? ', ' + quanti : ''}${l.manca ? '' : `. ${l.solo ? 'Il posto: ' + l.solo : 'Zona: ' + l.zona}`}`, letto(b, n.da, l.presto)]; }),
+      ...passaggi.filter(x => x.l.book_ahead || conData(x.l)).map(x => [`p-${x.i}-${x.l.id}`, 'Prenotare: ' + A.nomePassaggio(D, x), `Si parte ${con('il', giorno(x.i))}`, entro(x.l, x.i, 'primi')]),
+      ...tutte.filter(b => b.guide || conData(b)).map(b => ['g-' + b.id, `Prenotare${b.guide ? ' la guida' : ''}: ${b.name}`, `Si va ${con('il', giorno(dentro.get(b.id)))}` + (b.optional ? ', se la fate' : ''), entro(b, dentro.get(b.id), 'dopo')]),
+      ...(Object.keys(ignoto).length ? [['verifica', 'Controllare i dettagli che mancano', Object.entries(ignoto).map(([k, L]) => `${Maiu(k)}: ${[...L].join(', ')}.`).join(' '), { q: 'fine' }]] : []),
+      ['rete', 'Aprire il viaggio su ogni telefono', 'Una volta, con la rete: poi programma, storie e foto si leggono anche dove non c\'è segnale', { q: 'fine' }]
     ];
 
     const mesi = new Set(days.map(d => mese(d.d))), capitoli = {}, usate = tutte.filter(b => b.chapter && libro.chapters[b.chapter]);
@@ -287,6 +291,13 @@
     };
   }
 
-  const api = { componi, problema, partenze, piu, con, guida, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
+  // Una cosa da prenotare con la sua data, vista oggi. d: il giorno che conta. subito: è già ora
+  function scadenza(c, oggi) {
+    if (c?.apre) return c.apre > oggi ? { d: c.apre, apre: true, testo: `Si prenota ${con('dal', c.apre)}, non prima.` } : { subito: true, testo: 'Si può già prenotare.' };
+    if (c?.entro) return c.entro >= oggi ? { d: c.entro, testo: `Entro ${con('il', c.entro)}.` } : { subito: true, testo: `Subito: il consiglio è di farlo entro ${con('il', c.entro)}.` };
+    return null;
+  }
+
+  const api = { componi, scadenza, problema, partenze, piu, con, guida, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);

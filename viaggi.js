@@ -47,7 +47,11 @@
 
   // Copia dell'ultimo viaggio composto bene: si usa senza rete, o se nel catalogo qualcosa è cambiato a metà
   const DATI = 'creaviaggi-dati', copia = id => new URL('catalogo/copia/' + id, location.href).href;
-  const salvaCopia = async (id, dati) => { try { await (await caches.open(DATI)).put(copia(id), new Response(JSON.stringify(dati), { headers: { 'Content-Type': 'application/json' } })); } catch (e) {} };
+  const salvaCopia = async (id, dati) => {
+    const metti = async () => (await caches.open(DATI)).put(copia(id), new Response(JSON.stringify(dati), { headers: { 'Content-Type': 'application/json' } }));
+    // Senza più posto si butta la mappa interattiva, che si riscarica: i giorni del viaggio contano di più
+    try { await metti(); } catch (e) { try { if (e.name === 'QuotaExceededError' && await caches.delete('creaviaggi-map')) await metti(); } catch (e) {} }
+  };
   const leggiCopia = async id => { try { const x = await (await caches.open(DATI)).match(copia(id)); return x ? await x.json() : null; } catch (e) { return null; } };
 
   // Il programma è cambiato (prima, ora: due TRIP). Quello che la persona ha segnato con il numero del giorno o della domanda si sposta sulla stessa cosa di prima; se non c'è più si toglie.

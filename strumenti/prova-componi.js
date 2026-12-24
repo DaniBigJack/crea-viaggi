@@ -288,6 +288,24 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const attributi = [pagina, codice].join('\n').match(/<[a-z][^<>`]*\son[a-z]+=["'][^<>]*>|javascript:/g), scritti = pagina.match(/<script(?![^>]*\ssrc=)[^>]*>/g);
   prova('  e quindi nell\'app non c\'è codice scritto dentro l\'HTML (onclick="…"): non partirebbe', !attributi && !scritti, [attributi, scritti]);
 
+  // Ogni funzione chiamata esiste. Una spostata in un altro file (con(), il 24 dicembre 2026) rompeva la prima pagina solo a chi aveva già un viaggio
+  const note = new Set(`if for while switch catch return typeof await function async super import of in new void delete throw else do yield case
+    addEventListener removeEventListener matchMedia prompt scrollTo scrollBy requestAnimationFrame cancelAnimationFrame requestIdleCallback getComputedStyle require temaGet temaSet temaDark temaIcon creaPDF
+    not var min calc rgba rotate scale saturate contrast translate translateX translateY translateZ perspective rotateX rotateY rotateZ`.split(/\s+/)), orfane = [];
+  for (const f of nostri) {
+    const x = testo(f).replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
+    for (const [, n] of x.matchAll(/(?<![.\w$'"’àèéìòù-])([a-z_$][\w$]*)\(/g)) if (!note.has(n) && !(n in globalThis)) {
+      const N = n.replace(/\$/g, '\\$');
+      if (!new RegExp(`(?:function\\*?|const|let|var)\\s+${N}(?![\\w$])|(?<![\\w$.])${N}\\s*(?:=(?!=)|,|\\)|\\}|=>)|\\b${N}\\([^()]*\\)\\s*\\{`).test(x)) orfane.push(f + ': ' + n);
+    }
+  }
+  prova('ogni funzione chiamata esiste nel suo file, o è del browser', !orfane.length, [...new Set(orfane)]);
+
+  // Un aggiornamento si installa solo se arrivano tutti i file che le pagine caricano in fila: senza uno solo, il viaggio non si apre più
+  const core = testo('strumenti/sw-modello.js').match(/const CORE = \[(.*?)\];/)[1], soloDaniele = ['daniele.js', 'privacy.js'];
+  const caricati = [...new Set([...testo('loader.js').matchAll(/'([a-z-]+\.js)'/g)].map(m => m[1]))].filter(f => !soloDaniele.includes(f) && fs.existsSync(path.join(radice, f)));
+  prova('i file che le pagine caricano sono tutti indispensabili nel service worker', caricati.length > 10 && caricati.every(f => core.includes(`'./${f}'`)), caricati.filter(f => !core.includes(`'./${f}'`)));
+
   // Il link in un messaggio: l'immagine c'è, pesa poco (WhatsApp ne vuole una leggera) e niente toglie il codice dal link
   const og = Object.fromEntries([...pagina.matchAll(/<meta property="(og:[a-z:_]+)" content="([^"]*)"/g)].map(x => x.slice(1))), sito = 'https://danibigjack.github.io/crea-viaggi/', figura = path.join(dir, '..', (og['og:image'] || '').replace(sito, ''));
   prova('il link in un messaggio ha la sua immagine e il suo testo, uguali per tutti i viaggi', og['og:image']?.startsWith(sito) && fs.statSync(figura).size < 300e3 && og['og:title'] && og['og:description'] && !('og:url' in og) && !/rel="canonical"/.test(pagina), og);
@@ -302,12 +320,20 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
 
   // Che cosa prenotare e quando: ogni cosa ha il suo gruppo, e una data solo dove la fonte dice quanto prima
   {
-    const isl = await file('islanda'), copia = JSON.parse(JSON.stringify(isl)), nel = F => C.componi('prova', V.pulito({ dest: 'islanda', route: 'is-ring-road', start: '2027-07-03', persone: 4, citta: 'roma', r: { mese: 7, giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 5 } }), F), di = (t, k) => t.todo.find(x => x[0] === k)?.[3];
+    // Una copia dell'Islanda senza le date: la prova non deve chiedere che al catalogo manchi qualcosa
+    const isl = JSON.parse(JSON.stringify(await file('islanda'), (k, x) => /^book_(days_before|opens_days)$/.test(k) ? undefined : x)), copia = JSON.parse(JSON.stringify(isl)), nel = F => C.componi('prova', V.pulito({ dest: 'islanda', route: 'is-ring-road', start: '2027-07-03', persone: 4, citta: 'roma', r: { mese: 7, giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 5 } }), F), di = (t, k) => t.todo.find(x => x[0] === k)?.[3];
     const t = nel(isl), b = copia.D.blocks[isl.D.routes.find(x => x.id === 'is-ring-road').days.flatMap(d => d.stops).find(x => x.block && !isl.D.blocks[x.block].guide).block], i = t.days.findIndex(g => g.stops.some(s => s.id === b.id));
-    prova('che cosa prenotare e quando: ogni cosa ha il suo gruppo', t.todo.every(x => ['primi', 'dopo', 'fine'].includes(x[3].q) && !x[3].entro) && di(t, 'volo').q === 'primi' && di(t, 'auto').q === 'dopo', t.todo.map(x => [x[0], x[3]]));
+    prova('che cosa prenotare e quando: ogni cosa ha il suo gruppo', t.todo.every(x => ['primi', 'dopo', 'fine'].includes(x[3].q) && !x[3].entro && !x[3].apre) && di(t, 'volo').q === 'primi' && di(t, 'auto').q === 'dopo', t.todo.map(x => [x[0], x[3]]));
     prova('  i letti che si riempiono presto stanno tra le prime cose, gli altri dopo', t.todo.filter(x => /^notte-/.test(x[0])).every(x => (x[3].q === 'primi') === !!t.days[x[0].slice(6)].letto.presto));
-    b.book_days_before = 30; copia.D.bases[isl.D.routes.find(x => x.id === 'is-ring-road').days[0].base].book_days_before = 60; const u = nel(copia);
-    prova('  dove la fonte dice quanto prima c\'è la data: 30 giorni prima della tappa, 60 prima della notte', i >= 0 && di(u, 'g-' + b.id)?.entro === C.piu(u.days[i].d, -30) && di(u, 'notte-0')?.entro === C.piu('2027-07-03', -60) && di(u, 'notte-0').q === 'entro', [di(u, 'g-' + b.id), di(u, 'notte-0')]);
+    const R0 = isl.D.routes.find(x => x.id === 'is-ring-road'), casa0 = copia.D.bases[R0.days[0].base]; casa0.sleep.busy = [7];
+    b.book_days_before = 30; casa0.book_days_before = 60; const u = nel(copia);
+    prova('  dove la fonte dice quanto prima c\'è la data: 30 giorni prima della tappa, 60 prima della notte', i >= 0 && di(u, 'g-' + b.id)?.entro === C.piu(u.days[i].d, -30) && di(u, 'notte-0')?.entro === C.piu('2027-07-03', -60) && di(u, 'notte-0').q === 'data', [di(u, 'g-' + b.id), di(u, 'notte-0')]);
+    casa0.sleep.busy = [8]; const w = nel(copia);
+    prova('  per un letto solo nei mesi pieni: negli altri nessuna data', di(w, 'notte-0').q === 'dopo' && !di(w, 'notte-0').entro, di(w, 'notte-0'));
+    delete b.book_days_before; delete casa0.book_days_before; b.book_opens_days = 28; casa0.book_opens_days = 90; const y = nel(copia);
+    prova('  e se prima non si può, la data è quella in cui si comincia a prenotare, in ogni mese', di(y, 'g-' + b.id)?.apre === C.piu(y.days[i].d, -28) && di(y, 'notte-0')?.apre === C.piu('2027-07-03', -90) && !di(y, 'notte-0').entro, [di(y, 'g-' + b.id), di(y, 'notte-0')]);
+    const S = (c, g) => { const x = C.scadenza(c, g); return [x.d || (x.subito ? 'subito' : '?'), x.testo].join(' | '); }, viste = [S({ entro: '2027-01-08' }, '2027-01-08'), S({ entro: '2027-01-08' }, '2027-01-09'), S({ apre: '2027-01-08' }, '2027-01-07'), S({ apre: '2027-01-08' }, '2027-01-08')];
+    prova('  una data passata diventa "subito", una vendita aperta "si può già prenotare"', JSON.stringify(viste) === JSON.stringify(["2027-01-08 | Entro l'8 gennaio.", "subito | Subito: il consiglio è di farlo entro l'8 gennaio.", "2027-01-08 | Si prenota dall'8 gennaio, non prima.", 'subito | Si può già prenotare.']) && C.scadenza({ q: 'primi' }, '2027-01-08') === null, viste);
   }
 
   // Con tante destinazioni le proposte restano veloci
