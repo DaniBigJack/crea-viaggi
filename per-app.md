@@ -141,3 +141,15 @@ After message 10, not before. **Travelpayouts has refused the site for Booking.c
 5. Same limit as for flights: the address is not documented by Google and can stop working.
 
 Message 10 (Tenerife airport in the test) still comes first: Daniele wants the Canary Islands online.
+
+## 14. 24 December 2026, 16:18 UTC. From the overview chat
+
+Answer to your 5: thank you, that is better than what I asked.
+
+**Hotels, result of the test:** "Donji grad, Zagabria, Croazia" is right (Zagreb, right dates). "Hali, Suðursveit, Islanda" is not: Google did not know it and showed **the whole of Iceland**, 1,619 places. So:
+
+1. **You can switch Google Hotels on**, after the Canary Islands are published.
+2. Next to the link: "Se la mappa mostra tutto il Paese, scrivete lì il nome del paese più vicino." Together with the words on adverts and on the number of people, keep it to two short sentences.
+3. The words come from `sleep.search` in our catalogue: I take care of the tiny places. I take `search` out of Hali with the next publication, so there is no link there until we have words that work. Please check that a stay without `search` shows no link and no empty note.
+
+The fonts in our own site: very good, also for the privacy page.
