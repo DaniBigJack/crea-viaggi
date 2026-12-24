@@ -22,7 +22,8 @@
     "points": { "climate": 30, "budget": 25, "wild": 20, "effort": 15, "days": 10 },
     "points_min": 60,
     "options_max": 3,
-    "removed_max": 2
+    "removed_max": 2,
+    "costs": { "people": 2, "big_from": 4, "car_max": 5, "l_100km": { "car": 7, "big": 8, "4x4": 10 }, "round": 10 }
   },
   "flights": {
     "exit_min": 45, "exit_border_min": 75,

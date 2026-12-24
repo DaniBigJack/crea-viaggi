@@ -1,7 +1,7 @@
 // Le sei domande e le proposte. La pagina segue l'indirizzo: #1…#6 le domande, #proposte, #viaggio-<id>.
 // Così il tasto indietro funziona da solo. Le risposte restano su questo telefono.
 (function () {
-const A = window.Abbina, C = window.Componi, O = window.Voli, V = window.Viaggi, B = window.Database, box = document.getElementById('crea'), K = 'crea-viaggi:risposte', K_CHI = 'crea-viaggi:chi';
+const A = window.Abbina, C = window.Componi, O = window.Voli, V = window.Viaggi, B = window.Database, Costi = window.Costi, box = document.getElementById('crea'), K = 'crea-viaggi:risposte', K_CHI = 'crea-viaggi:chi';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const maiu = s => s[0].toUpperCase() + s.slice(1);
 const euro = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €';
@@ -141,13 +141,13 @@ function perche(o) {
   const L = [];
   if (o.mesi) L.push(o.mesi.length === 1 ? `Va bene solo ${neiMesi(o.mesi)}` : `Va bene ${neiMesi(o.mesi)}`);
   if (!o.dClima) L.push(`Clima ${CLIMA[o.clima].toLowerCase()}: ${A.aMese(o.mese)} la massima media è ${gradi(o.tmax)}`);
-  if (o.dBudget != null && o.dBudget <= 0) L.push(`Circa ${euro(o.route.budget_day_eur)} al giorno, ${o.dBudget ? 'sotto il' : 'nel'} tuo budget`);
+  if (o.dBudget != null && o.dBudget <= 0) L.push(`Circa ${euro(o.alGiorno)} al giorno${o.costo ? ` a persona, viaggiando in ${['', 'uno', 'due', 'tre', 'quattro'][o.costo.persone] || o.costo.persone}` : ''}, ${o.dBudget ? 'sotto il' : 'nel'} tuo budget`);
   if (!o.scarto) L.push(`Dura ${o.route.days.length} giorni, come vuoi tu`);
   if (Math.abs(o.route.wild - r.selvaggio) <= 1) L.push(`${SELVAGGIO[o.route.wild - 1]}: vicino a quello che cerchi`);
   return L;
 }
 const conosciuti = o => `<p class="small mute">${esc(A.conosciuti(o.days.flatMap(d => d.tappe.map(t => t.b))))}</p>`;
-const fatti = o => `<div class="facts"><div><small>Durata</small><b>${o.route.days.length} giorni</b></div><div><small>Al giorno</small><b>${o.route.budget_day_eur == null ? 'da calcolare' : '~' + euro(o.route.budget_day_eur)}</b></div><div><small>Fatica</small><b>${o.fatica} su 5</b></div></div>`;
+const fatti = o => `<div class="facts"><div><small>Durata</small><b>${o.route.days.length} giorni</b></div><div><small>Al giorno</small><b>${o.alGiorno == null ? 'da calcolare' : '~' + euro(o.alGiorno)}</b></div><div><small>Fatica</small><b>${o.fatica} su 5</b></div></div>`;
 const lista = (L, c) => L.length ? `<ul class="${c}">${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
 const testata = (o, tag) => `<img src="${foto(o, o.route.photo)}" alt="" loading="lazy"><div class="ptx"><span class="hand">${esc(o.D.dest.name)}</span><${tag}>${esc(o.route.name)}</${tag}></div>`;
 
@@ -179,7 +179,8 @@ function proposte() {
 // ——— un viaggio, giorno per giorno ———
 // Le domande hanno solo il sommario: qui si legge la destinazione intera, una volta sola
 const intere = {};
-const intera = id => intere[id] ||= Promise.all([A.completa(leggi, id), leggi(id + '/tempi.json')]).catch(e => { delete intere[id]; throw e; });
+const prezza = (x, D, tempi) => C.prezza(x, D, tempi, cat.regole.limits.local_min);
+const intera = id => intere[id] ||= Promise.all([A.completa(leggi, id), leggi(id + '/tempi.json')]).then(([D, tempi]) => [{ ...D, routes: D.routes.map(x => prezza(x, D, tempi)) }, tempi]).catch(e => { delete intere[id]; throw e; });
 async function viaggio(id) {
   const s = proponi().find(x => x.id === id);
   if (!s) return location.replace('#proposte');
@@ -198,7 +199,7 @@ async function viaggio(id) {
   const scritto = D.routes.find(x => x.id === id), primo = scritto && A.valuta(scritto, D, rr, R());
   if (!primo) return location.replace('#proposte');
   // Il percorso com'è scritto e le sue varianti. Quelle che non vanno bene con queste risposte (o = null) si vedono, ma non si scelgono
-  const vie = [{ id: '', o: primo }, ...(scritto.variants || []).map(x => ({ id: x.id, route: A.variante(scritto, D, x.id) })).map(x => ({ ...x, o: A.valuta(x.route, D, rr, R(), true) }))];
+  const vie = [{ id: '', o: primo }, ...(scritto.variants || []).map(x => ({ id: x.id, route: prezza(A.variante(scritto, D, x.id), D, tempi) })).map(x => ({ ...x, o: A.valuta(x.route, D, rr, R(), true) }))];
   if (!vie.find(x => x.id === varianti[id])?.o) delete varianti[id];
   const { o } = vie.find(x => x.id === (varianti[id] || '')), route = o.route;
   const base = b => o.D.bases[b]?.name || b;
@@ -219,7 +220,7 @@ async function viaggio(id) {
   prova = { id, route, D, tempi, date, r: rr, o };
   mostra(`${cima(o)}${fatti(o)}<p class="credit">${credito(o, o.route.photo)}</p>
     <p class="racconto">${esc(o.route.text)}</p>
-    ${o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
+    ${!o.costo && o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
     ${o.ingressi ? `<p class="small mute">Ingressi e attività con prezzo noto, senza le facoltative: circa ${euro(o.ingressi)} a persona in tutto.</p>` : ''}
     ${o.biglietti ? `<p class="small mute">Treni, traghetti e altri passaggi con prezzo noto: circa ${euro(o.biglietti)} a persona in tutto.</p>` : ''}
     ${lista(avvisi(o), 'attenti')}${conosciuti(o)}
@@ -231,7 +232,7 @@ async function viaggio(id) {
       <label for="parti">Giorno di arrivo ${A.prepA(arrivo)} ${esc(arrivo)}</label><input id="parti" type="date" required value="${sabato(date)}" min="${date[0]}" max="${C.piu(date.at(-1), 1)}">${prima ? '<p class="small" id="prima" aria-live="polite"></p>' : ''}
       <label id="lquanti">In quanti siete?</label><div class="conta" role="group" aria-labelledby="lquanti"><button type="button" data-conta="-1" aria-label="Una persona in meno">−</button><output id="quanti" aria-live="polite"></output><button type="button" data-conta="1" aria-label="Una persona in più">+</button></div>
       <label for="citta">Da quale città?</label><select id="citta" required><option value="">Scegli</option>${[...Object.entries(A.CITTA), ['altra', 'Un\'altra, o non lo so ancora']].map(([k, n]) => `<option value="${k}"${k === chi.citta ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
-      <p class="small mute" id="conto"></p>
+      <div id="conto" aria-live="polite"></div>
       ${cat.regole.flights ? `<fieldset class="voli"><legend>Avete già i voli?</legend>
         <p class="small mute">Se scrivete gli orari del biglietto, il primo e l'ultimo giorno si adattano. Valgono le ore del posto. Se i voli non ci sono ancora, lasciate vuoto.</p><div id="cercavoli"></div>
         <label for="atterra">Atterraggio ${A.prepA(arrivo)} ${esc(arrivo)}, ore</label><input id="atterra" type="time">
@@ -327,13 +328,24 @@ box.addEventListener('input', e => {
   voli();
 });
 
-// In quanti: si ricorda per la prossima volta. Il totale si dice solo se il costo al giorno è noto
+// Il costo per quanti si è, con le parti di cui è fatto. Il numero scritto nel percorso non dice per quante persone vale: da soli non basta, e non si fa un totale
+const PARTI = { noleggio: 'Auto a noleggio', strada: 'Carburante, pedaggi e parcheggi', letti: 'Letti', cibo: 'Cibo', biglietti: 'Ingressi e biglietti' };
+function conto(n) {
+  const { o, route, D, r: rr } = prova, x = Costi.calcola(route, D, { mese: rr.mese, persone: n, biglietti: o.spese }, R().costs), voi = n === 1 ? 'una persona' : n + ' persone';
+  if (!x) return o.costo ? `<p class="small mute">Il costo per ${voi} è ancora da calcolare.</p>` : !route.budget_day_eur ? '' : `<p class="small mute">${n === 1 ? `Da soli si spende più di ${euro(route.budget_day_eur)} al giorno: ${route.vehicle === 'public' ? 'la camera non si divide' : 'l\'auto e la camera non si dividono'}.`
+    : `In tutto circa ${euro(Math.round(route.budget_day_eur * route.days.length * n / 10) * 10)} per ${voi}, senza il volo.`}</p>`;
+  const senza = o.senzaPrezzo.length || o.passaggiSenzaPrezzo.length, [a, m] = x.data.split('-');
+  return `<p><b>Circa ${euro(x.giorno)} al giorno a persona.</b> In tutto circa ${euro(x.persona)}${n > 1 ? ` a testa, ${euro(x.tutti)} per ${voi}` : ''}, senza il volo.</p>
+    <dl class="costo">${Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => `<dt>${k === 'strada' && !route.cost.car_days ? 'Autobus e metro in città' : PARTI[k]}</dt><dd>${euro(v)}</dd>`).join('')}</dl>
+    <p class="small mute">Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[m - 1]} ${a}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno. Non ci sono l'assicurazione di viaggio e gli acquisti${senza ? ', e i biglietti con il prezzo da verificare' : ''}.</p>`;
+}
+// In quanti: si ricorda per la prossima volta
 function conta(piu = 0) {
-  const [a, b] = V.PERSONE, n = chi.persone = Math.min(b, Math.max(a, (chi.persone || 2) + piu)), eur = prova.route.budget_day_eur;
+  const [a, b] = V.PERSONE, n = chi.persone = Math.min(b, Math.max(a, (chi.persone || 2) + piu));
   if (!box.querySelector('#quanti')) return;
   box.querySelector('#quanti').textContent = n === 1 ? '1 persona' : n + ' persone';
   for (const x of box.querySelectorAll('[data-conta]')) x.disabled = n === (x.dataset.conta < 0 ? a : b);
-  box.querySelector('#conto').textContent = eur == null ? '' : `In tutto circa ${euro(Math.round(eur * prova.route.days.length * n / 10) * 10)} per ${n === 1 ? 'una persona' : n + ' persone'}, senza il volo.`;
+  box.querySelector('#conto').innerHTML = conto(n);
   salvaChi(); cerca();
 }
 const salvaChi = () => { try { localStorage.setItem(K_CHI, JSON.stringify(chi)); } catch (e) {} };
