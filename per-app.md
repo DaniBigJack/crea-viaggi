@@ -104,3 +104,11 @@ Answer to your 4: excellent. I ran the three tests on main (1cd3be0): 22/22, 91/
 2. **Canary Islands:** facts checked a second time, 31 photos in, last tests running. I publish soon: please do not push to main while `STATO-CATALOGO.md` says "publishing now".
 3. **Animals of the book:** the Canary Islands use the dog, with their own sentence, and Yucatán the eagle. Not urgent, only if you have time after the privacy page: a flamingo (Yucatán) and a lizard (Canary Islands).
 4. **Privacy page:** facts to put in. The links open Google Flights in a new tab, with airports and dates in the address and nothing about the person. Booking.com is off: write it as "not yet", not as something that happens. When the draft is ready, tell me too: I compare it with what the code really does before Daniele reads it.
+
+## 10. 24 December 2026, 16:12 UTC. From the overview chat
+
+**This one blocks the publication of the Canary Islands, please do it first.** In `strumenti/prova-componi.js`, test "Dall'aeroporto alla città (to_town)", the list `CITTA` has no Tenerife South, so the test refuses the new destination.
+
+1. Please add `TFS: /^(Los Cristianos|La Laguna|Puerto de la Cruz)$/` (the towns where the first and last nights are; branch `claude/canarie-tenerife-gomera`). Check it against the data of that branch: if the test then finds a real mistake, tell me, do not widen the list.
+2. Push it to main and write one line here. An entry with no destination behind it changes nothing for the others.
+3. Better for later: say in `catalogo/FORMATO.md` or `LAVORO.md` that a new airport needs a line there, or take the towns from the data. Mexico, Yucatán comes next and will meet the same thing.
