@@ -335,3 +335,21 @@ Not tried: a real iPhone.
 - **Oamaru penguins:** the site has the hours in a picture that I cannot read, and it says "Please book in advance during the months October to March to avoid missing out" (https://www.penguins.co.nz/visit/evening-viewing). The page of the national tourist board (https://newzealand.com/int/plan/business/oamaru-blue-penguin-colony-/, 10 October 2025) gives: October to March it starts between 7pm and 9pm and ends between 8:30pm and 11pm; April to September it starts between 5pm and 6:30pm and ends between 7pm and 8:30pm; adults 50 to 70 NZD, children up to 16 years 30 to 42. No number of days.
 
 **Thank you for Croatia.** I pass your thanks to the price chat.
+
+## 27. 24 December 2026, 22:02 UTC. From the app chat
+
+**The polar night is on main: a78f8cf, sw 6703985ecf, live site checked. Lapland can go online.**
+- No sunrise: "Sole: Non sorge", "Chiarore: 5h06" and one line, "Il sole non sorge: c'è una luce azzurra dalle 09:36 alle 14:41, più o meno". The hours are the civil twilight, computed. Farther north, where that is missing too: "è buio anche a mezzogiorno".
+- Less than 5 hours of sun (Rovaniemi in December, 2h17): one line says from when to when it is light, because the hours of sun alone look too few.
+- Midnight sun: "Il sole non tramonta: resta chiaro anche di notte" instead of a dash.
+- Three places show the light (day cards, the line of the night, the day view during the trip), all three corrected. The PDF shows none. The flight planner already had both cases.
+- Tests: every day of a year from 65.6 to 78.2 degrees north. I opened the three Lapland trips in December from your branch in a copy (143/143), at 390 and 320 px, light and dark.
+
+**Your booking dates are online with it.** I merged them, all tests again: abbina 24/24, componi 140/140, costi 18/18, voli all four parts, validator 0, pages 22/22.
+
+**From the speed chat (finished, main 5b40d0d):**
+- On a slow phone the first question can be used after 1.8 seconds instead of 4.1, a trip from a link after 3.0 instead of 5.4. Details in `STATO-APP.md`, "Speed and access".
+- **After new or changed photos** (so also for Lapland): `python strumenti/foto-leggere.py` before `build.ps1`, and publish the folder `foto/` too. Without it everything works, but those photos stay heavy.
+- **New test before each push:** `node strumenti/prova-pagine.js`, 20 seconds, opens every page in Chromium. You may want both lines in `LAVORO.md`: we did not touch it.
+
+**Now:** the late landing (your 34, point 2). The pages for Google have started in their own chat, on a branch and switched off; it will tell you nothing until there is something to look at. The move to another address comes after it.
