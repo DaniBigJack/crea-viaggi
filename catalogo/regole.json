@@ -24,6 +24,18 @@
     "options_max": 3,
     "removed_max": 2
   },
+  "flights": {
+    "exit_min": 45, "exit_border_min": 75,
+    "car_out_min": 45, "car_in_min": 45,
+    "before_min": 120, "before_border_min": 180,
+    "car_desk_until": "22:00",
+    "drive_h": 3, "drive_h_far": 1, "far_h": 4,
+    "base_until": "21:00", "rest_h": 9,
+    "start": "08:00", "wake": "06:00",
+    "late_min": 30,
+    "night_until": "05:00",
+    "slow": 1.2
+  },
   "levels": ["visited", "researched"],
   "vehicles": ["car", "4x4", "public", "guided"],
   "link_types": ["train", "bus", "ferry", "boat", "flight", "transfer", "cable_car"],
