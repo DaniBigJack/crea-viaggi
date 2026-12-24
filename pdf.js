@@ -79,7 +79,9 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, pr
   }
   const titolo = (t, dim = 16) => { posto(dim + 12); y += 4; par({ t, f: 'titoli' }, { dim, col: BLU, dopo: 2.5 }); };
   const punti = L => L.forEach(p => { posto(6); doc.setFillColor(ARANCIO); doc.circle(MX + 1.2, y + 3, .7, 'F'); par(p, { x: MX + 5, w: LARGO - 5, dopo: 1.2 }); });
-  const caselle = L => L.forEach(([, a, b]) => { posto(11); doc.setDrawColor(GRIGIO); doc.setLineWidth(.3); doc.rect(MX, y + 1, 3.6, 3.6); par({ t: a, b: 1 }, { x: MX + 7, w: LARGO - 7, dopo: b ? 0 : 2 }); par(b, { x: MX + 7, w: LARGO - 7, dim: 9, col: GRIGIO, dopo: 2 }); });
+  // I link per cercare e prenotare, solo se sono accesi (partner.js)
+  const cerca = (tipo, dati, x, w) => { const L = dati && window.Partner?.links(tipo, dati) || []; if (L.length) par([...L.map(l => ({ t: l.testo + '.', b: 1, col: BLU, url: l.url })), { t: Partner.spiega(tipo, dati, L), col: GRIGIO }], { x, w, dim: 9, dopo: 1 }); };
+  const caselle = L => L.forEach(([, a, b, c]) => { posto(11); doc.setDrawColor(GRIGIO); doc.setLineWidth(.3); doc.rect(MX, y + 1, 3.6, 3.6); par({ t: a, b: 1 }, { x: MX + 7, w: LARGO - 7, dopo: b ? 0 : 2 }); par(b, { x: MX + 7, w: LARGO - 7, dim: 9, col: GRIGIO, dopo: c ? .5 : 2 }); if (c) { cerca('volo', c.volo, MX + 7, LARGO - 7); y += 1.5; } });
 
   // ——— copertina ———
   const pic = SC.find(x => x.k === T.copertina) || SC[0], alta = 118;
@@ -125,6 +127,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, pr
         par([s.info, s.trek && `A piedi: ${[s.trek.km, s.trek.su !== '—' && s.trek.su + ' di salita', s.trek.ore, 'difficoltà ' + s.trek.diff.toLowerCase()].filter(z => z && z !== '—').join(', ')}.`].filter(Boolean).join(' '), { ...o, dim: 8.5, col: GRIGIO, dopo: .5 });
         if (s.avv) par([{ t: 'Attenzione:', b: 1, col: ROSSO }, { t: s.avv }], { ...o, dim: 9, dopo: .5 });
         if (s.tip) par([{ t: 'Il consiglio di Daniele:', b: 1 }, { t: s.tip }], { ...o, dim: 9, dopo: .5 });
+        if (s.mezzi) par([{ t: s.mezzi[0], b: 1 }, { t: s.mezzi[1] }], { ...o, dim: 9, dopo: .5 });
         if (s.s && s.why) par([{ t: 'Da verificare:', b: 1, col: ARANCIO }, { t: s.why }], { ...o, dim: 9, dopo: .5 });
         if (s.opt) par([s.opt.prezzo, s.opt.entro].filter(Boolean).join(' '), { ...o, dim: 9, dopo: .5 });
         if (s.opt?.alt) par([{ t: 'Se non la fate:', b: 1 }, { t: s.opt.alt }], { ...o, dim: 9, dopo: .5 });
@@ -134,6 +137,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, pr
     if (d.letto) intero(() => {
       par([{ t: `Notte ${prepA(d.base)} ${d.base}`, b: 1 }], { x: FX, w: FW, dim: 11, dopo: .3 });
       for (const [a, b] of letto(d.letto)) par([{ t: a, b: 1 }, { t: b }], { x: FX, w: FW, dim: 9, dopo: .5 });
+      cerca('hotel', d.letto.cerca, FX, FW);
       y += 2;
     });
     intero(() => {
