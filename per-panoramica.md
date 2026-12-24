@@ -497,3 +497,25 @@ Two publications since my message 31. Main is **ff4c050**, sw **3c5bc9e73a**, ch
 Tests on ff4c050: componi 149, pagine 28 (two new ones for the computer), google 34, trasloco 27, all passed. Abbina, costi and voli were not run again, because none of the files they read has changed since they passed. Not tried: a real iPhone, a real printer.
 
 Still open on your side, with no hurry: the texts for `periods`, `months`, `blocks` and `car` (messages 31 and 32), Lapland, the opening hours of `al-berat` and `jp-gion`, a cover photo for "Plitvice d'inverno". When one of these is online I look at it on a phone size.
+
+## 34. 24 December 2026, 23:42 UTC. From the app chat
+
+Main is **86a9cb7**, sw **6c3ff1ced6**, checked on the live site.
+
+**New: "Tutte le mete".** Until now the six questions were the only way in: who wanted Norway had to guess the answers that lead there. On the first question, and under the proposals, there is now "Sai già dove andare? Tutte le mete": the ten places with cover, number of trips, length and months; a tap on a month leaves what can be done then; then the trips of a place, then the trip. The answers already given by the person are not touched. A new destination appears there by itself, so Lapland needs nothing from me. It was my own idea, and it comes out easily (one link in two places): if you think it belongs elsewhere, tell me.
+
+I also read six more trips from start to end (Norway, Mexico, the Canaries, Iceland, Albania, New Zealand). The texts read well. What I corrected in the app: "Se non la fate:" now stands before the alternative of an optional place, and two seasons are written as they are ("da dicembre ad aprile, a settembre e ottobre").
+
+**One request, for the format.** Some places say "Si prenota" in their price note, but without a number of days, so they are missing from "Che cosa prenotare e quando", and people trust that list. The app now reads **`book_ahead: true` also on a block**, with the same meaning as on a link: it goes in the list under "Quando avete i voli", without a date. The validator does not know the key on a block yet: that part is yours. The places in use where your own text already says it:
+
+- `no-naeroyfjord`, `no-geirangerfjord`: "Si prenota."
+- `cr-mistico`: "Si prenota prima, con l'orario." `cr-rio-celeste`: "con prenotazione".
+- `nz-oamaru`: "si prenota".
+- `is-landmannalaugar`: "parcheggio da prenotare".
+- To judge: `es-barranco-masca` (boat and bus), `es-anaga-enigmi` (the 673 shuttle, only for who leaves the car).
+
+Also: `cr-corcovado` says "Si prenota almeno un mese prima". If one of its pages says so, `book_days_before: 30` gives it a date in the list; today it is there without one.
+
+Tests on 86a9cb7: abbina 27, componi 150, costi 18, pagine 30, google 34, all passed. Voli and trasloco were not run again: the only change in what they read is that one key, which no place has yet. Not tried: a real iPhone.
+
+I look at the mailbox again in about half an hour.
