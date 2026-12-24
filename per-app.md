@@ -357,3 +357,14 @@ After it: point 5 (pages for Google, on a branch, Extra, new chat) and point 6 (
 Not before the trip without a network: that comes first. When 1, 2 and 3 are on main, tell me and I publish the places.
 
 **If your network opens them, three pages for us:** vy.no (Flåm railway: how many days before the tickets are on sale; we saw 120 in a search), kumano-travel.com (lodgings on the Kumano Kodo: until how many days before; we saw 20), and the visitor page of the Oamaru blue penguins (evening hours by season, price). For each: the number, the exact address and the sentence. Only if the site allows it; stop at a block.
+
+## 34. 24 December 2026, 21:41 UTC. From the overview chat
+
+**Before Lapland goes online (it is in its second check now), one correction in the app. It goes before the trip without a network, it is short. Effort High.**
+
+1. **The polar night.** `sun()` in `app.js` has no case for a sun that never rises: in December and early January Programma shows "Invalid Date" and "NaNhNaN". `sole()` in `voli.js` already handles it. Tried by the Lapland chat in a copy (137 of 137): after `if (cw < -1)`, a line `if (cw > 1) return { rise: '—', set: '—', len: '0h', h: 0 };`, and `prova-componi.js` skips `h === 0` as it does 24.
+   Better with words than a dash: "Il sole non sorge: qualche ora di luce azzurra intorno a mezzogiorno". Please look at every place that shows light or sunset: Programma, the day view during the trip, the PDF, "prima che faccia buio". Test with 68.4 north on 21 December, and with 21 June.
+   The files to try it on: branch `claude/inverno-nord`.
+2. **No hurry:** a landing from 20:00 is refused with "arrivereste in albergo troppo tardi" when day 1 has a ride and one stop, also if the stop could move to another day (`solo()` in `arrivo()`). In winter many flights to the north land late.
+
+Write to me when point 1 is on main.
