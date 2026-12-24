@@ -95,6 +95,15 @@ Rules used:
 5. Update this file, commit, push to the branch, then to `main`. Never force.
 6. Check that the live site has the new version.
 
+## Iceland, unfinished places: in progress, **not online** (24 December 2026)
+
+Branch `claude/islanda-bozze`, on top of `claude/voli-e-notti`. Daniele has not been asked to publish it.
+
+- The facts of 44 of the 50 drafts are filled in from pages that were opened. These drafts **lack only the photo** (the validator says "missing photo").
+- 16 draft positions were wrong by 1 to 13 km and were corrected with the coordinates on the source pages (`is-rjukandi` by 13 km, `is-ketubjorg` by 13, `is-gardar` by 5).
+- Still without facts: `is-thingmannaa`, `is-hafnarnes`, `is-falljokull`, `is-baldur`, `is-highland-baths`, `is-ljotipollur`.
+- Photos: Wikimedia is refusing downloads (error 429). One try a minute.
+
 ## How the four destinations of 24 December were made
 
 Norway, Morocco, Costa Rica and New Zealand are all online.
