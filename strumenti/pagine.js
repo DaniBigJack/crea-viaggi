@@ -72,8 +72,11 @@ function mappaSVG(v, M) {
   const xs = punti.map(p => p[0]), ys = punti.map(p => p[1]), [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   let w = Math.max((x1 - x0) * 1.35, M.w * .08), h = Math.max((y1 - y0) * 1.25, M.w * .08);
   if (w / h > 1.5) h = w / 1.5; else if (w / h < .85) w = h * .85;
-  w = Math.min(w, M.w); h = Math.min(h, M.h);
-  const vx = Math.min(Math.max((x0 + x1 - w) / 2, 0), M.w - w), vy = Math.min(Math.max((y0 + y1 - h) / 2, 0), M.h - h), f = Math.max(w, h * .8) / 30, r = f * .42, n1 = n => n.toFixed(1);
+  // Dove finisce col mare, come a ovest dell'Islanda, si può andare un po' oltre
+  const N = M.d.match(/-?\d+(\.\d+)?/g).map(Number), X = N.filter((_, i) => i % 2 === 0), Y = N.filter((_, i) => i % 2), mare = M.w * .05;
+  const sx = X.some(n => n < 2) ? 0 : -mare, dx = X.some(n => n > M.w - 2) ? M.w : M.w + mare, su = Y.some(n => n < 2) ? 0 : -mare, giu = Y.some(n => n > M.h - 2) ? M.h : M.h + mare;
+  w = Math.min(w, dx - sx); h = Math.min(h, giu - su);
+  const vx = Math.min(Math.max((x0 + x1 - w) / 2, sx), dx - w), vy = Math.min(Math.max((y0 + y1 - h) / 2, su), giu - h), f = Math.max(w, h * .8) / 30, r = f * .42, n1 = n => n.toFixed(1);
   // Solo i pezzi di terra che si vedono
   const terra = M.d.split(/(?=M)/).filter(p => { const N = p.match(/-?\d+(\.\d+)?/g).map(Number), X = N.filter((_, i) => i % 2 === 0), Y = N.filter((_, i) => i % 2); return Math.max(...X) > vx && Math.min(...X) < vx + w && Math.max(...Y) > vy && Math.min(...Y) < vy + h; }).join('');
   // I due capi del percorso, uno solo se si torna da dove si è partiti
