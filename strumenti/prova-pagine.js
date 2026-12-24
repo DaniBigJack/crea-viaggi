@@ -18,7 +18,8 @@ const server = http.createServer((q, r) => {
   const K = 'crea-viaggi:risposte', RISPOSTE = { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
   // Un viaggio vero per ogni destinazione, con il link che ha tutto dentro: primo percorso, primo mese buono, l'anno prossimo
   const anno = new Date().getFullYear() + 1, due = n => String(n).padStart(2, '0');
-  const VIAGGI = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'sommario.json'), 'utf8')).destinazioni.map(d => {
+  const POSTI = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'sommario.json'), 'utf8')).destinazioni;
+  const VIAGGI = POSTI.map(d => {
     const r = d.routes[0], m = r.months[0];
     return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name };
   });
@@ -83,6 +84,19 @@ const server = http.createServer((q, r) => {
     pagina('Prima pagina con un viaggio nell\'elenco', '', '.miei a', { memoria: { 'crea-viaggi:viaggi': VIAGGI.slice(0, 2) } }),
     pagina('Proposte', '#proposte', '.prop', { memoria: { [K]: RISPOSTE } }),
     pagina('Proposte quando niente va bene', '#proposte', '#crea h2', { memoria: { [K]: { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 } } }),
+    // Chi sa già dove andare: un posto, un mese, un viaggio, la data. Le risposte date prima restano com'erano, e il tasto in alto torna ai viaggi di quel posto
+    pagina('Dalle mete a un viaggio', '#mete', '.posti .prop', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const quanti = await p.locator('.posti .prop').count(); if (quanti !== POSTI.length) visto.posti = quanti;
+      const D = POSTI[0], x = D.routes[0], m = x.months.at(-1);
+      await p.locator(`[data-quando="${m}"]`).click(); await p.locator(`.posti a[href="#mete-${D.id}"]`).click();
+      await p.locator(`a.pfoto[href="#scheda-${x.id}"]`).waitFor(); if (await p.locator('.prop').count() !== D.routes.length) visto.viaggi = 'non tutti'; if (await largo(p)) visto.largo = 'meta';
+      await p.locator(`a.btn[href="#scheda-${x.id}"]`).click(); await p.locator('[data-parti]').waitFor();
+      if (await p.locator('.ptx h2').innerText() !== x.name) visto.titolo = await p.locator('.ptx h2').innerText();
+      if (Number((await p.locator('#parti').inputValue()).slice(5, 7)) !== m) visto.mese = await p.locator('#parti').inputValue();
+      await p.locator('.indietro').click(); await p.locator('.su').waitFor();
+      const dopo = await p.evaluate(k => localStorage.getItem(k), K); if (dopo !== JSON.stringify(RISPOSTE)) visto.risposte = dopo;
+    } }),
+    pagina('Dalle mete, su un telefono nuovo', '#scheda-is-ring-road', '[data-parti]', { async poi(p, visto) { await p.goto(U + '#mete-non-esiste'); await p.locator('.posti').waitFor(); if (await p.evaluate(k => localStorage.getItem(k), K)) visto.risposte = 'scritte'; } }),
     pagina('Un viaggio prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, poi: apriTutto }),
     pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
     // Sul computer: il modulo accanto ai giorni, con il bottone in vista mentre si leggono; nel viaggio i giorni accanto alla mappa, e la foto larga come lo schermo

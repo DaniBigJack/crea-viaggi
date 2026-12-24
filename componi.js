@@ -268,7 +268,7 @@
       ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided')), { q: 'dopo' }]] : []),
       ...notti.map(n => { const l = days[n.da].letto, b = D.bases[a.days[n.da].base]; return [`notte-${n.da}`, `Dormire ${A.prepA(n.base)} ${n.base}`, `${quando(n.da, n.a)}, ${n.a - n.da} ${n.a - n.da === 1 ? 'notte' : 'notti'}${quanti ? ', ' + quanti : ''}${l.manca ? '' : `. ${l.solo ? 'Il posto: ' + l.solo : 'Zona: ' + l.zona}`}`, letto(b, n.da, l.presto)]; }),
       ...passaggi.filter(x => x.l.book_ahead || conData(x.l)).map(x => [`p-${x.i}-${x.l.id}`, 'Prenotare: ' + A.nomePassaggio(D, x), `Si parte ${con('il', giorno(x.i))}`, entro(x.l, x.i, 'primi')]),
-      ...tutte.filter(b => b.guide || conData(b)).map(b => ['g-' + b.id, `Prenotare${b.guide ? ' la guida' : ''}: ${b.name}`, `Si va ${con('il', giorno(dentro.get(b.id)))}` + (b.optional ? ', se la fate' : ''), entro(b, dentro.get(b.id), 'dopo')]),
+      ...tutte.filter(b => b.guide || b.book_ahead || conData(b)).map(b => ['g-' + b.id, `Prenotare${b.guide ? ' la guida' : ''}: ${b.name}`, `Si va ${con('il', giorno(dentro.get(b.id)))}` + (b.optional ? ', se la fate' : ''), entro(b, dentro.get(b.id), 'dopo')]),
       ...(Object.keys(ignoto).length ? [['verifica', 'Controllare i dettagli che mancano', Object.entries(ignoto).map(([k, L]) => `${Maiu(k)}: ${[...L].join(', ')}.`).join(' '), { q: 'fine' }]] : []),
       ['rete', 'Aprire il viaggio su ogni telefono', 'Una volta, con la rete: poi programma, storie e foto si leggono anche dove non c\'è segnale', { q: 'fine' }]
     ];

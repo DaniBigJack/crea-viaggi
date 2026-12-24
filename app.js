@@ -306,7 +306,7 @@ const scelta = id => (Store.get('facoltative', id) || {}).v;
 function optBox(o) {
   return `<div class="optbox">${o.prezzo || o.entro ? `<p class="meta">${[o.prezzo, o.entro].filter(Boolean).map(esc).join('<br>')}</p>` : ''}
   <div class="rsvp" role="group" aria-label="La fate?">${[['si', 'Sì'], ['forse', 'Forse'], ['no', 'No']].map(([v, t]) => `<button type="button" class="${v}" data-act="opz" data-opt="${esc(o.id)}" data-v="${v}" aria-pressed="${scelta(o.id) === v}">${t}</button>`).join('')}</div>
-  <p class="alt">${esc(o.alt)}</p></div>`;
+  <p class="alt"><b>Se non la fate:</b> ${esc(o.alt)}</p></div>`;
 }
 // I link per cercare e prenotare: si vedono solo se sono accesi in config.js
 const cercaHTML = (tipo, dati) => dati && window.Partner ? Partner.html(tipo, dati) : '';

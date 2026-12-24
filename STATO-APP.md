@@ -328,6 +328,16 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - The cards say things once: no "da calcolare" box when the cost is missing (the warning says it), no "Dura 7 giorni, come vuoi tu", and who knows the places is written once below when it is the same for all. In the days, "Visitato da Daniele" and "Da fonti controllate" are on every stop only when a trip has both.
 - "Scegli la data" near the top of a trip goes to the form. In the form the flight search comes right after the city, and "Avete già i voli?" is closed: it opens by itself after a tap on the search, and is open when a created trip is changed.
 
+### All the places: for who already knows where to go
+
+Until the night of 24 December 2026 the six questions were the only way in: who wanted Norway had to guess the answers that lead there. Now "Sai già dove andare? Tutte le mete" is on the first question and under the proposals.
+
+- `#mete`: every destination with its cover, how many trips, how long, in which months; a tap on a month leaves only what can be done then. `#mete-<destination>`: its trips, the month chosen first, then the shortest. `#scheda-<route>`: the trip, on the same page as from the proposals (`viaggio()` in `crea.js`), with the way back to its place.
+- **The answers of the person are not touched.** While a trip is open from there, `guarda()` uses the answers that fit it (`A.risposte`, as for the pages for Google), so nothing is removed and every month can be chosen; when the page is left, the real ones come back (`vere`). Nothing is written on the phone until a trip is created.
+- A trip created from there is saved with those answers, and "mese flessibile": in `?daniele` they are not what the person said. The database rules have no field to tell the two apart.
+- All the numbers come from the summary of the catalogue: a new destination appears by itself. A missing cost is said.
+- `neiMesi()` says two seasons as they are: "da dicembre ad aprile, a settembre e ottobre".
+
 ### Three proposals that are not the same
 
 `proponi()` in `abbina.js`: the first is always the trip with the most points. For the second and the third, a trip in the same destination as one already chosen counts 5 points less (out of 100), and up to 10 more if it passes by the same places (`UGUALI`). So a good trip somewhere else comes before the twin of the first, but not one that fits much worse. On 4,000 random visits with the catalogue of 24 December 2026, two proposals in the same destination went from 896 to 630; the rest are answers that only one destination fits. Average cost: a third of a point.
@@ -410,6 +420,7 @@ Info opens with "Che cosa prenotare e quando" instead of one long list, and the 
 The keys of the ticks did not change, so nobody loses them. The example trip has no groups and keeps one list.
 
 **Reminders** (`promemoria()`): "Aggiungi al calendario" also writes, only for what has no tick, a day one week before each date (for `book_opens_days` the very day it opens, nothing if it is past), one a month before the trip and one a week before. They are days like the others in the file: the private link is never in it. They do not follow later ticks: whoever imports the file again gets the same events updated (same UID), if the calendar does so.
+- A block may have `book_ahead: true`, like a link: it goes in the list also without a number of days ("Quando avete i voli", no date). **The catalogue does not use it yet** and the validator does not know it: asked in message 34 of the mailbox. Until then a place that says only "Si prenota" in its price note is not in the list.
 
 ### The friend who gets the link
 

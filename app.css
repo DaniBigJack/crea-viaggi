@@ -912,9 +912,12 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
 .vicino{position:relative}.vicino .btn::after{content:"";position:absolute;inset:0;border-radius:26px}.vicino .credit a{position:relative;z-index:1}
 /* Un transform sul pulsante premuto stringerebbe l'area toccabile al pulsante solo, e il tocco sulla foto andrebbe perso */
 .vicino .btn:active{transform:none}
+/* Le mete: i posti con la foto più bassa, così se ne vedono di più */
+.mete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:18px 0 0}.mete b{font:700 15px Montserrat,sans-serif}.mete .btn{min-height:44px}
+.posti{gap:16px}.posti .pfoto{height:190px}.posti .sotto{padding:4px 16px 10px}.posti .sotto p{margin:0}.posti .btn{padding:0;min-height:44px}.posti .sotto>p:first-child{display:flex;align-items:center;gap:12px}.posti .sotto .btn{flex:none}.su{margin:0 0 -8px}.su .btn{padding:0}.su+h2{font-size:30px;letter-spacing:-.02em}.quando{margin:14px 0 6px}
 .altre button{display:flex;align-items:center;justify-content:space-between;gap:12px}.altre small{margin:0!important;white-space:nowrap}
 .indietro{position:absolute;z-index:1;left:max(16px,calc(50vw - 304px));top:calc(env(safe-area-inset-top) + 64px);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:rgba(8,22,32,.5);color:#fff;font:700 14px Montserrat,sans-serif;text-decoration:none}
-.indietro::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin-left:3px}
+.indietro::before,.su .btn::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin-left:3px}
 .pday{background:var(--card);border-radius:20px;margin:10px 0}
 .pday summary{display:flex;gap:12px;align-items:center;padding:8px 16px 8px 8px;min-height:56px;cursor:pointer;list-style:none}
 .pday summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.pday[open] summary::after{transform:rotate(225deg)}

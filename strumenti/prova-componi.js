@@ -363,6 +363,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     prova('  per un letto solo nei mesi pieni: negli altri nessuna data', di(w, 'notte-0').q === 'dopo' && !di(w, 'notte-0').entro, di(w, 'notte-0'));
     delete b.book_days_before; delete casa0.book_days_before; b.book_opens_days = 28; casa0.book_opens_days = 90; const y = nel(copia);
     prova('  e se prima non si può, la data è quella in cui si comincia a prenotare, in ogni mese', di(y, 'g-' + b.id)?.apre === C.piu(y.days[i].d, -28) && di(y, 'notte-0')?.apre === C.piu('2027-07-03', -90) && !di(y, 'notte-0').entro, [di(y, 'g-' + b.id), di(y, 'notte-0')]);
+    delete b.book_opens_days; const senza = di(nel(copia), 'g-' + b.id); b.book_ahead = true; const con = di(nel(copia), 'g-' + b.id);
+    prova('  una tappa da prenotare (book_ahead) è nell\'elenco anche quando la fonte non dice quanto prima, e senza data', !senza && con?.q === 'dopo' && !con.entro && !con.apre, [senza, con]);
     const S = (c, g) => { const x = C.scadenza(c, g); return [x.d || (x.subito ? 'subito' : '?'), x.testo].join(' | '); }, viste = [S({ entro: '2027-01-08' }, '2027-01-08'), S({ entro: '2027-01-08' }, '2027-01-09'), S({ apre: '2027-01-08' }, '2027-01-07'), S({ apre: '2027-01-08' }, '2027-01-08')];
     prova('  una data passata diventa "subito", una vendita aperta "si può già prenotare"', JSON.stringify(viste) === JSON.stringify(["2027-01-08 | Entro l'8 gennaio.", "subito | Subito: il consiglio è di farlo entro l'8 gennaio.", "2027-01-08 | Si prenota dall'8 gennaio, non prima.", 'subito | Si può già prenotare.']) && C.scadenza({ q: 'primi' }, '2027-01-08') === null, viste);
   }
