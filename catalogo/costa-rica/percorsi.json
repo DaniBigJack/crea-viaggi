@@ -18,6 +18,7 @@
       "vehicle": "car",
       "airport": "SJO",
       "budget_day_eur": null,
+      "car_extra": {"eur": 17, "sources": ["https://www.elfinancierocr.com/economia-y-politica/cuanto-le-costara-ir-a-la-playa-por-la-ruta-27/HLV4VVJTMBDCNPMWFENRQYXBAU/story/", "https://manuelantonionationalpark.net/parking/", "https://www.teletica.com/amp/nacional/nuevas-tarifas-de-peajes-entran-en-vigencia-este-martes_412670"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
       "days": [
         {
@@ -146,6 +147,7 @@
       "vehicle": "car",
       "airport": "SJO",
       "budget_day_eur": null,
+      "car_extra": {"eur": 25, "sources": ["https://www.costaricavibes.com/transportation-to-tortuguero/", "https://www.teletica.com/amp/nacional/nuevas-tarifas-de-peajes-entran-en-vigencia-este-martes_412670"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
       "days": [
         {
@@ -313,6 +315,7 @@
       "vehicle": "car",
       "airport": "SJO",
       "budget_day_eur": null,
+      "car_extra": {"eur": 23, "sources": ["https://www.twoweeksincostarica.com/drake-bay-costa-rica/", "https://manuelantonionationalpark.net/parking/", "https://www.teletica.com/amp/nacional/nuevas-tarifas-de-peajes-entran-en-vigencia-este-martes_412670"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
       "days": [
         {

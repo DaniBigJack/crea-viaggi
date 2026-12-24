@@ -84,6 +84,62 @@
         { "title": "Zagabria", "art": "zagabria", "base": "zagabria", "drive_h": 1.75, "waiting": ["hr-lokvarka", "hr-tkalciceva"], "stops": [{ "block": "hr-zagabria", "at": "14:00" }] },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.4, "stops": [] }
       ]
+    },
+    {
+      "id": "hr-plitvice-inverno",
+      "name": "Plitvice d'inverno",
+      "text": "Cinque giorni da novembre a marzo, lontano dalla folla dell'estate: i laghi di Plitvice, i mulini di Rastoke e la città alta di Zagabria. Può nevicare, ma nessuno può prometterlo. Due notti a Slunj, a mezz'ora dal parco, così il giorno dei laghi si sceglie con il tempo. Le foto sono state fatte nella bella stagione.",
+      "photo": "plit2",
+      "months": [1, 2, 3, 11, 12],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "ZAG",
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Arrivo a Zagabria",
+          "art": "arrivo",
+          "base": "zagabria",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "La città alta, poi verso i mulini",
+          "art": "zagabria",
+          "base": "slunj",
+          "plan_b": "D'inverno fa buio presto: si riparte da Zagabria entro le 14. Con neve o ghiaccio sulle strade si resta un'altra notte in città e si va a Plitvice la mattina dopo, se la strada è pulita. Da novembre ad aprile è obbligatorio avere gomme da neve o catene a bordo: si chiedono al noleggio quando si prenota.",
+          "stops": [
+            { "block": "hr-zagabria", "at": "11:00" }
+          ]
+        },
+        {
+          "title": "I laghi nella stagione fredda",
+          "art": "laghi",
+          "base": "slunj",
+          "plan_b": "Con neve e ghiaccio alcuni sentieri possono chiudere: prima di partire si telefona al parco, +385 53 751 015. Chi vuole camminare poco fa il giro breve. Se il tempo è brutto si scambia con il giorno di Rastoke. D'inverno i biglietti si vendono solo fino alle 13.",
+          "stops": [
+            { "block": "hr-plitvice", "at": "09:00" },
+            { "block": "hr-veliki-slap" }
+          ]
+        },
+        {
+          "title": "I mulini, poi di nuovo in città",
+          "art": "rastoke",
+          "base": "zagabria",
+          "stops": [
+            { "block": "hr-rastoke", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "drive_h": 0.4,
+          "stops": []
+        }
+      ]
     }
   ]
 }

@@ -127,6 +127,14 @@
       ]
     }
   ],
+  "prices": {
+    "high": [],
+    "car": {"eur": 38, "sources": ["https://marhire.com/en/article/car-rental-morocco-cost", "https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026", "https://www.lonelyplanet.com/articles/morocco-on-a-budget", "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown", "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"], "checked_at": "2026-12-24"},
+    "car_big": {"eur": 51, "sources": ["https://marhire.com/en/article/car-rental-morocco-cost", "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"], "checked_at": "2026-12-24"},
+    "fuel": {"eur": 1.29, "sources": ["https://fnh.ma/articles/carburants-au-maroc-le-gasoil-baisse-de-1-dh-et-l-essence-de-50-centimes-ce-1er-decembre"], "checked_at": "2026-12-24"},
+    "food": {"eur": 26, "sources": ["https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026", "https://enterprise.atlys.com/blog/is-morocco-cheap-to-travel", "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown", "https://etravelsim.com/fr/blogs/updates/morocco-travel-budget-10-day-trip-cost-in-2026"], "checked_at": "2026-12-24"},
+    "bed": {"eur": 60, "sources": ["https://enterprise.atlys.com/blog/is-morocco-cheap-to-travel", "https://www.roughguides.com/morocco/accommodation/", "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown", "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"], "checked_at": "2026-12-24"}
+  },
   "bases": [
     {
       "id": "marrakech",
@@ -135,6 +143,7 @@
         31.6258,
         -7.9894
       ],
+      "bed": {"eur": 64, "sources": ["https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026", "https://www.lonelyplanet.com/articles/morocco-on-a-budget", "https://enterprise.atlys.com/blog/is-morocco-cheap-to-travel", "https://etravelsim.com/fr/blogs/updates/morocco-travel-budget-10-day-trip-cost-in-2026"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Medina, in un riad non lontano da Jemaa el-Fna",
         "why": "I riad sono case con il cortile, e palazzi e piazza sono a piedi. Guéliz, la città nuova, è più tranquilla ma ci vuole il taxi, lento la sera.",
@@ -333,6 +342,7 @@
         31.5131,
         -9.7697
       ],
+      "bed": {"eur": 78, "sources": ["https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026", "https://www.machupicchu.org/essaouira-guide-2026-moroccos-windswept-atlantic-port.htm"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Dentro la medina",
         "why": "Bastioni, porto e mercati sono a piedi, e la scelta è grande. All'arrivo molti offrono una stanza per strada: si può dire di no.",

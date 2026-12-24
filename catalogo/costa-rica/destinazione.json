@@ -114,6 +114,14 @@
       ]
     }
   ],
+  "prices": {
+    "high": [1, 2, 3, 4, 12],
+    "car": {"eur": [77, 101], "sources": ["https://www.costaricavibes.com/costa-rica-car-rental/", "https://toorizta.com/renting-a-car-in-costa-rica"], "checked_at": "2026-12-24"},
+    "car_big": {"eur": [97, 132], "sources": ["https://www.costaricavibes.com/costa-rica-car-rental/", "https://toorizta.com/renting-a-car-in-costa-rica"], "checked_at": "2026-12-24"},
+    "fuel": {"eur": 1.64, "sources": ["https://www.diarioextra.com/noticia/recope-preve-una-rebaja-en-casi-todos-los-combustibles-para-enero/"], "checked_at": "2026-12-24"},
+    "food": {"eur": 35, "sources": ["https://www.twoweeksincostarica.com/cost-traveling-costa-rica/", "https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/"], "checked_at": "2026-12-24"},
+    "bed": {"eur": [58, 82], "sources": ["https://www.twoweeksincostarica.com/cost-traveling-costa-rica/", "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"], "checked_at": "2026-12-24"}
+  },
   "bases": [
     {
       "id": "san-jose",
@@ -140,6 +148,7 @@
         10.4712,
         -84.6454
       ],
+      "bed": {"eur": [73, 105], "sources": ["https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/", "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/", "https://toorizta.com/where-to-stay-in-la-fortuna-2026"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "In paese, intorno alla piazza",
         "why": "In paese ci sono ostelli e alberghi semplici. Quelli con la vista sul vulcano stanno quasi tutti fuori, a qualche chilometro: lì servono l'auto o il taxi.",
@@ -158,6 +167,7 @@
         10.3158,
         -84.8256
       ],
+      "bed": {"eur": [76, 109], "sources": ["https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/", "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Santa Elena, il paese",
         "why": "Molte attività si raggiungono a piedi. Le strade del paese sono asfaltate, quella che sale alla riserva no. Dopo le 21 chiude gran parte dei locali.",
@@ -176,6 +186,7 @@
         9.4306,
         -84.1617
       ],
+      "bed": {"eur": [83, 118], "sources": ["https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/", "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Vicino all'ingresso del parco e alla spiaggia",
         "why": "Così al parco e al mare si va a piedi. La strada tra Quepos e il parco è trafficata e in alcuni tratti senza marciapiede; in cima alla collina c'è più aria, e la vista.",
@@ -195,6 +206,7 @@
         9.1631,
         -83.7377
       ],
+      "bed": {"eur": [78, 111], "sources": ["https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/", "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Bahía, la parte vicina alla spiaggia",
         "why": "Si gira a piedi e il parco Marino Ballena è accanto. Supermercati e bancomat stanno nell'altra metà del paese, sulla strada principale, a 2 km.",
@@ -213,6 +225,7 @@
         8.6938,
         -83.664
       ],
+      "bed": {"eur": [73, 104], "sources": ["https://www.twoweeksincostarica.com/drake-bay-costa-rica/", "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Agujitas, il paese della baia",
         "why": "È il centro di Drake, piccolo e tranquillo. Ci sono pochi ristoranti: di solito si mangia in albergo. Non c'è un bancomat.",
@@ -285,6 +298,7 @@
         9.6564,
         -82.7536
       ],
+      "bed": {"eur": [69, 98], "sources": ["https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/", "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Playa Cocles e la strada costiera verso Manzanillo",
         "why": "Molti alberghi sono qui, tra la foresta e le spiagge, e ci si muove in bici. In paese ci sono più locali per mangiare e uscire la sera.",

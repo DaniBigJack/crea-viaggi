@@ -292,6 +292,14 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const og = Object.fromEntries([...pagina.matchAll(/<meta property="(og:[a-z:_]+)" content="([^"]*)"/g)].map(x => x.slice(1))), sito = 'https://danibigjack.github.io/crea-viaggi/', figura = path.join(dir, '..', (og['og:image'] || '').replace(sito, ''));
   prova('il link in un messaggio ha la sua immagine e il suo testo, uguali per tutti i viaggi', og['og:image']?.startsWith(sito) && fs.statSync(figura).size < 300e3 && og['og:title'] && og['og:description'] && !('og:url' in og) && !/rel="canonical"/.test(pagina), og);
 
+  // Alba, tramonto e ore di luce (app.js): per un anno intero, in ogni base, i minuti stanno sotto 60 e tornano con alba e tramonto
+  const sole = new Function('T', testo('app.js').match(/function sun\([\s\S]*?\n}\n/)[0] + 'return sun;'), buio = [], inMinuti = h => h.split(/[h:]/).reduce((s, x) => s * 60 + Number(x), 0);
+  for (const D of cat.destinazioni) for (const b of (await leggi(D.id + '/destinazione.json')).bases) for (let g = '2027-01-01'; g < '2028'; g = C.piu(g, 1)) {
+    const x = sole({ tz: 'UTC' })(g, b.ll[0], b.ll[1]); if (x.h === 24) continue;
+    const luce = (inMinuti(x.set) - inMinuti(x.rise) + 1440) % 1440; if (!/^\d+h[0-5]\d$/.test(x.len) || Math.abs(luce - inMinuti(x.len)) > 1) buio.push([b.id, g, x]);
+  }
+  prova('ore di luce: mai "11h60", e tornano con alba e tramonto', !buio.length, [buio.length, buio[0]]);
+
   // Con tante destinazioni le proposte restano veloci
   const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };
   let lento = 0; for (const rr of [{ mese: 0, giorni: 5, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }, { mese: 11, giorni: 5, budget: 0, clima: 2, selvaggio: 1, fatica: 1 }, { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 }, { mese: 2, giorni: 4, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }]) { const z = performance.now(); A.proponi(tante, rr).length || A.quasi(tante, rr); lento = Math.max(lento, performance.now() - z); }

@@ -14,7 +14,9 @@ A.carica(leggi).then(async cat => {
   const R = cat.regole.matching, base = { mese: 7, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
   // Una destinazione o un percorso nuovo può dare, giustamente, un'altra risposta a questi casi: qui contano solo questi quattro percorsi
   const fisse = ['albania-sud', 'croazia', 'islanda'], percorsi = ['al-canyon-riviera', 'hr-laghi-canyon', 'is-ring-road', 'is-selvaggia'];
-  const fissi = L => L.filter(D => fisse.includes(D.id)).map(D => ({ ...D, routes: D.routes.filter(x => percorsi.includes(x.id)) }));
+  // Anche il costo al giorno è fisso: quello vero cambia con i prezzi del catalogo
+  const alGiorno = { 'al-canyon-riviera': 72 };
+  const fissi = L => L.filter(D => fisse.includes(D.id)).map(D => ({ ...D, routes: D.routes.filter(x => percorsi.includes(x.id)).map(x => ({ ...x, cost: undefined, budget_day_eur: alGiorno[x.id] ?? null })) }));
   const tre = { ...cat, destinazioni: fissi(cat.destinazioni) };
   const p = r => A.proponi(tre, { ...base, ...r }), vicini = r => A.quasi(tre, { ...base, ...r }), ids = o => o.map(x => x.id);
   let o;
@@ -61,7 +63,7 @@ A.carica(leggi).then(async cat => {
   let n = 0, vuote = 0, mute = 0, diverse = 0, lista = 0;
   // Quando non esce niente: i viaggi vicini ci sono sempre, con il cambio detto escono davvero, e il cambio dice com'è il viaggio (durata e clima)
   const peso = { giorni: 4, mese: 2, fatica: 2, selvaggio: 2, clima: 1, budget: 1 }, grosso = (r, c) => Object.entries(c).some(([k, v]) => { const d = Math.abs(v - r[k]); return (k === 'mese' ? Math.min(d, 12 - d) : d) > peso[k]; });
-  let coppie = 0; const storte = [], vicine = r => {
+  let coppie = 0; const storte = [], vicine = (r, cat) => {
     const Q = A.quasi(cat, r, 12), no = (c, m) => c || storte.push([m, r]); if (!Q.length) return mute++;
     for (const { cambi, o } of Q) {
       no(Object.entries(cambi).every(([k, v]) => v !== r[k]) && A.proponi(cat, { ...r, ...cambi }, 12).some(x => x.id === o.id), 'il cambio non fa uscire ' + o.id);
@@ -74,7 +76,7 @@ A.carica(leggi).then(async cat => {
     no(new Set(L.map(x => x.k)).size === L.length && Q.length <= R.options_max && new Set(visti).size === visti.length, 'doppi');
   };
   for (const mese of da(1, 12)) for (const giorni of da(...R.days)) for (const budget of da(0, 2)) for (const clima of da(0, 2)) for (const selvaggio of da(1, 5)) for (const fatica of da(1, 5)) {
-    const os = A.proponi(cat, { mese, giorni, budget, clima, selvaggio, fatica }); n++; if (succo(os) !== succo(A.proponi(intero, { mese, giorni, budget, clima, selvaggio, fatica }))) diverse++; if (!os.length) { vuote++; if (n % 31 === 0) vicine({ mese, giorni, budget, clima, selvaggio, fatica }); }
+    const os = A.proponi(cat, { mese, giorni, budget, clima, selvaggio, fatica }); n++; if (succo(os) !== succo(A.proponi(intero, { mese, giorni, budget, clima, selvaggio, fatica }))) diverse++; if (!os.length) { vuote++; if (n % 31 === 0) vicine({ mese, giorni, budget, clima, selvaggio, fatica }, cat); }
     if (os.length > R.options_max) guai.add('troppe proposte');
     for (const x of os) {
       if (!x.route.months.includes(mese)) guai.add('mese ' + x.id);
@@ -87,9 +89,20 @@ A.carica(leggi).then(async cat => {
       }
     }
   }
+  // Le domande dicono prima quali risposte non hanno ancora un viaggio: deve essere vero, con le altre risposte date o ancora libere
+  const campi = { mese: da(0, 12), giorni: da(...R.days), budget: da(0, 2), clima: da(0, 2), selvaggio: da(1, 5), fatica: da(1, 5) }, K = Object.keys(campi), bugie = [];
+  const forza = (r, c) => { const k = K.find(k => r[k] == null); return k ? campi[k].some(v => forza({ ...r, [k]: v }, c)) : A.proponi(c, r, 12).length > 0; };
+  let provate = 0, chiuse = 0, seme = 7; const caso = L => L[(seme = seme * 16807 % 2147483647) % L.length];
+  // Un "no" e due cambi piccoli insieme devono capitare: si cercano sui quattro percorsi fissi. Sul catalogo vero conta solo che niente sia sbagliato, perché con più viaggi possono sparire
+  for (let i = 0; i < 1200; i++) {
+    const r = {}, quante = 2 + i % 5, c = i % 3 ? cat : tre; for (const k of K.slice(0, quante)) r[k] = caso(campi[k]); if (i % 4 === 0) delete r[caso(K.slice(0, quante))];
+    const e = A.esce(c, r); provate++; if (!e && c === tre) chiuse++; if (e !== forza(r, c)) bugie.push([e, r]);
+    if (c === tre && quante === 6 && K.every(k => r[k] != null) && !A.proponi(tre, r, 12).length) vicine(r, tre);
+  }
+  prova(`${provate} risposte a metà: l'app sa dire se può ancora uscire un viaggio (${chiuse} volte no, sui percorsi fissi)`, !bugie.length && chiuse > 20, bugie.slice(0, 3));
   prova(`${n} combinazioni: mese, durata, clima e fatica sempre rispettati`, !guai.size, [...guai]);
   prova('il sommario dà le stesse proposte del catalogo intero', !diverse, diverse);
-  prova(`quando non c'è niente, un viaggio vicino si trova sempre, e il cambio proposto lo fa uscire (una combinazione su 31, ${lista} altri cambi, ${coppie} volte due cambi piccoli)`, !mute && !storte.length && lista > 50 && coppie > 0, [mute, storte.length, ...storte.slice(0, 4)]);
+  prova(`quando non c'è niente, un viaggio vicino si trova sempre, e il cambio proposto lo fa uscire (${lista} altri cambi, ${coppie} volte due cambi piccoli)`, !mute && !storte.length && lista > 50 && coppie > 0, [mute, storte.length, ...storte.slice(0, 4)]);
   console.log(`\n${vuote} combinazioni su ${n} (${Math.round(vuote / n * 100)}%) non hanno ancora un viaggio`);
   console.log(`${ok} prove su ${ok + ko} superate`);
   process.exit(ko ? 1 : 0);

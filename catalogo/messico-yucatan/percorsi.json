@@ -18,6 +18,7 @@
    "vehicle": "car",
    "airport": "CUN",
    "budget_day_eur": null,
+   "car_extra": {"eur": 48, "sources": ["https://www.poresto.com/yucatan/2026/7/3/caseta-meridacancun-estos-son-los-costos-por-vehiculo-en-verano-2026.html", "https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta", "https://www.machupicchu.org/uxmal-2026-complete-unesco-maya-ruins-travel-guide.htm"], "checked_at": "2026-12-24"},
    "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. I biglietti delle grandi rovine da soli costano 25-35 euro a persona.",
    "days": [
     {
@@ -241,6 +242,7 @@
    "vehicle": "car",
    "airport": "CUN",
    "budget_day_eur": null,
+   "car_extra": {"eur": 83, "sources": ["https://www.poresto.com/yucatan/2026/7/3/caseta-meridacancun-estos-son-los-costos-por-vehiculo-en-verano-2026.html", "https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta"], "checked_at": "2026-12-24"},
    "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. I biglietti delle grandi rovine da soli costano 25-35 euro a persona.",
    "days": [
     {
@@ -424,6 +426,7 @@
    "vehicle": "car",
    "airport": "CUN",
    "budget_day_eur": null,
+   "car_extra": {"eur": 10, "sources": ["https://www.cestujlevne.com/pruvodce/mexiko/tulum/zona-arqueologica-de-tulum", "https://cocotran.com/coba-ruins-tulum-mexico/"], "checked_at": "2026-12-24"},
    "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. Le rovine costano 7-10 euro l'una a persona; il prezzo di Tulum va controllato.",
    "days": [
     {
@@ -561,6 +564,7 @@
    "vehicle": "car",
    "airport": "CUN",
    "budget_day_eur": null,
+   "car_extra": {"eur": 51, "sources": ["https://www.poresto.com/yucatan/2026/7/3/caseta-meridacancun-estos-son-los-costos-por-vehiculo-en-verano-2026.html", "https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta"], "checked_at": "2026-12-24"},
    "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. I biglietti delle grandi rovine da soli costano 25-35 euro a persona.",
    "days": [
     {

@@ -57,7 +57,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `voli.js`: from the flight times to the adapted days. Calculations only, no texts from outside the catalogue. See "Flights and nights".
 - `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book.
 - `pwa.js`, `strumenti/sw-modello.js`: install, offline, updates. Cache names start with `creaviaggi-`, because another app on the same site deletes those that start with `viaggi-`.
-- `strumenti/prova-abbina.js`: the cases with one exact answer run only on four fixed routes of Albania, Croatia and Iceland (`percorsi`), so a new destination or route cannot break them. The general rules run on the whole catalogue. `prova-componi.js` also has a speed check (400 ms): it fails if other heavy programs run at the same time, so run it alone.
+- `strumenti/prova-abbina.js`: the cases with one exact answer run only on four fixed routes of Albania, Croatia and Iceland (`percorsi`), so a new destination or route cannot break them. The general rules run on the whole catalogue. `prova-componi.js` also has a speed check (400 ms): it fails if other heavy programs run at the same time, so run it alone. Their cost is fixed in the test too. **A rule for both chats: a test on the real catalogue checks that nothing is wrong; it never asks that something is missing, nor which trip comes first.**
 
 ## Phase 3, part 2: how the database works
 
@@ -99,7 +99,7 @@ The web key is public by design and **protects nothing by itself**: the database
 - **The code of a trip opens the trip, so it must not go around by itself.** Found by the overview chat and corrected on 24 December 2026: `<meta name="referrer" content="strict-origin">` in `index.html` (before, every file downloaded from our own site told GitHub the full address with the code), and the calendar file has a fingerprint of the code (`uid` in `calendarExport()`), not the code. Files made before keep the code inside. The PDF and the WhatsApp message contain the link on purpose.
 - **Safari deletes what a site keeps on the phone** after seven days of use without a tap on that site: `localStorage`, caches and service worker (webkit.org/tracking-prevention, read on 24 December 2026). Sites on the Home screen are exempt, but their data are separate from Safari's: the creator's key does not go there. So the creator sees "Salva il tuo link" at the top of Programma until they save it or tap "Non ora" (`salvaLinkHTML()`), and the instructions for the iPhone say it for ticks and stamps. Trips stay in the database: with the link they open again.
 - Anyone can create trips, so a script could write fake ones. The rules keep each one tiny and well formed, nobody can list or change the others, and at Google's prices a million of them costs a few dollars. **App Check: not now** (24 December 2026). It would stop scripts, but it adds Google reCAPTCHA to every page, so also to the privacy page. Think again if fake trips appear in `?daniele`.
-- With ten destinations 66% of the possible answers find a trip (`prova-abbina.js` counts them), and 90% with "Sono flessibile". More destinations are the best remedy; for the others see "When no trip fits".
+- With ten destinations and 45 trips 92% of the possible answers find a trip (`prova-abbina.js` counts them; with 35 trips it was 66%). More destinations are the best remedy; for the others see "When no trip fits".
 
 ## Security
 
@@ -272,6 +272,14 @@ Online since 24 December 2026:
 - "ad" before a word that starts with "a" was already online.
 
 The privacy page and the final security check of phase 5 are done. What comes next is decided by the overview chat, in the mailbox. AI trips stay paused.
+
+### The first minute
+
+**Online since the night of 24 December 2026.** What a new visitor meets, from the first question to the created trip.
+
+- **Each question says which answers have no trip yet** with the ones already given (`A.esce` in `abbina.js`, `domanda()` in `crea.js`): dashed, "Ancora nessun viaggio". They can still be tapped. Who follows the others never reaches the empty screen; answering at random, about one in three did. The answers not given yet count as free. `prova-abbina.js` compares it with every possible completion on 900 half-given cases. If no answer at all helps, nothing is dashed and one line says that the others are to change.
+- The cards say things once: no "da calcolare" box when the cost is missing (the warning says it), no "Dura 7 giorni, come vuoi tu", and who knows the places is written once below when it is the same for all. In the days, "Visitato da Daniele" and "Da fonti controllate" are on every stop only when a trip has both.
+- "Scegli la data" near the top of a trip goes to the form. In the form the flight search comes right after the city, and "Avete già i voli?" is closed: it opens by itself after a tap on the search, and is open when a created trip is changed.
 
 ### When no trip fits
 

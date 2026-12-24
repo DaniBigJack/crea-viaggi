@@ -111,6 +111,7 @@
       "vehicle": "4x4",
       "airport": "KEF",
       "budget_day_eur": null,
+      "car_extra": {"eur": 42, "sources": ["https://www.gocampers.is/guides/money/parking-fees-iceland/", "https://www.vatnajokulsthjodgardur.is/en/pricelist", "https://ust.is/english/visiting-iceland/protected-areas/south/kerlingarfjoll/access-and-services/", "https://www.icelandtours.is/travel-guide/parking-in-iceland/"], "checked_at": "2026-12-24"},
       "days": [
         {
           "title": "Crateri e la prima grotta di lava",
@@ -225,6 +226,130 @@
         { "title": "Di nuovo a ovest, fino al promontorio", "art": "scogliere", "base": "vik", "stops": [{ "block": "is-fjadrargljufur", "at": "12:00" }, { "block": "is-dyrholaey", "at": "15:00" }] },
         { "title": "Skógafoss e la capitale", "art": "cascatais", "base": "reykjavik", "waiting": ["is-kvernufoss"], "plan_b": "Con la luce rossa all'ingresso o il mare grosso si salta Reynisfjara e si va direttamente a Skógafoss.", "stops": [{ "block": "is-reynisfjara", "at": "09:00" }, { "block": "is-skogafoss", "at": "10:45" }] },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.75, "stops": [] }
+      ]
+    },
+    {
+      "id": "is-quattro-giorni",
+      "name": "Quattro giorni d'Islanda",
+      "text": "Il primo assaggio: il geyser, la cascata d'oro, la spiaggia nera e una notte a Reykjavík. Le soste sono brevi e vicine alla strada; chi vuole camminare un po' ha le scale e il sentiero di Skógafoss. Solo strade per auto normali.",
+      "photo": "gullfoss",
+      "months": [5, 6, 7, 8, 9],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "KEF",
+      "budget_day_eur": null,
+      "car_extra": { "eur": 31, "sources": ["https://guidetoiceland.is/travel-iceland/drive/strokkur", "https://guidetoiceland.is/travel-iceland/drive/gullfoss", "https://guidetoiceland.is/travel-iceland/drive/reynisfjara", "https://guidetoiceland.is/travel-iceland/drive/skogafoss"], "checked_at": "2026-12-24" },
+      "days": [
+        {
+          "title": "Arrivo e prima notte in campagna",
+          "art": "arrivo",
+          "base": "hella",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Il geyser e la cascata d'oro",
+          "art": "geotermia",
+          "base": "vik",
+          "stops": [
+            { "block": "is-strokkur", "at": "10:00" },
+            { "block": "is-gullfoss", "at": "11:15" }
+          ]
+        },
+        {
+          "title": "Sabbia nera, poi la capitale",
+          "art": "basalto",
+          "base": "reykjavik",
+          "plan_b": "Con la luce rossa all'ingresso o il mare grosso si salta Reynisfjara e si va subito a Dyrhólaey.",
+          "stops": [
+            { "block": "is-reynisfjara", "at": "09:00" },
+            { "block": "is-dyrholaey", "at": "10:30" },
+            { "block": "is-skogafoss", "at": "12:30" }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "drive_h": 0.75,
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "is-ghiaccio-piano",
+      "name": "Ghiaccio e sabbia nera, senza fretta",
+      "text": "Una settimana sulla costa sud, con due notti vicino agli iceberg. Cascate accanto alla strada, spiagge nere, il Vestrahorn e il faro arancione di Hvalnes. Nessuna camminata lunga e tutte strade per auto normali.",
+      "photo": "jokulsarlon",
+      "months": [5, 6, 7, 8, 9],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "KEF",
+      "budget_day_eur": null,
+      "car_extra": { "eur": 46, "sources": ["https://guidetoiceland.is/travel-iceland/drive/strokkur", "https://guidetoiceland.is/travel-iceland/drive/gullfoss", "https://guidetoiceland.is/travel-iceland/drive/seljalandsfoss", "https://guidetoiceland.is/travel-iceland/drive/skogafoss", "https://guidetoiceland.is/travel-iceland/drive/jokulsarlon", "https://guidetoiceland.is/travel-iceland/drive/reynisfjara"], "checked_at": "2026-12-24" },
+      "days": [
+        {
+          "title": "Arrivo e prima notte in campagna",
+          "art": "arrivo",
+          "base": "hella",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Il geyser e la cascata d'oro",
+          "art": "geotermia",
+          "base": "hella",
+          "stops": [
+            { "block": "is-strokkur", "at": "10:00" },
+            { "block": "is-gullfoss", "at": "11:15" }
+          ]
+        },
+        {
+          "title": "Verso Vík, fino all'arco di roccia",
+          "art": "cascatais",
+          "base": "vik",
+          "stops": [
+            { "block": "is-seljalandsfoss", "at": "10:00" },
+            { "block": "is-skogafoss", "at": "11:45" },
+            { "block": "is-dyrholaey", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Verso il ghiaccio",
+          "art": "iceberg",
+          "base": "sudursveit",
+          "stops": [
+            { "block": "is-jokulsarlon", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Le montagne nere e il faro arancione",
+          "art": "scogliere",
+          "base": "sudursveit",
+          "stops": [
+            { "block": "is-stokksnes", "at": "10:30" },
+            { "block": "is-hvalnes", "at": "13:00" }
+          ]
+        },
+        {
+          "title": "Di nuovo a ovest, lungo il mare",
+          "art": "basalto",
+          "base": "hella",
+          "plan_b": "Con la luce rossa all'ingresso o il mare grosso si salta Reynisfjara e ci si ferma a Vík. È la giornata di strada: si parte dopo colazione.",
+          "stops": [
+            { "block": "is-reynisfjara", "at": "13:30" }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
       ]
     }
   ]
