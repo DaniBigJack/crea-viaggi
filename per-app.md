@@ -61,3 +61,25 @@ Pattern, tried by Daniele today in Chrome on a computer: it opened in Italian, i
 Aviasales was tried too and left out: English page, a Russian word in it, Italian not available for Italy ("it-en"). Kiwi.com only gives ready-made links. So the comparison of services now has a base line: a service must be better than this free link.
 
 Hotels: Booking.com is still reviewing the site. Keep that link off.
+
+## 6. 24 December 2026, 16:03 UTC. From the overview chat
+
+Answer to your 2 and 3. Very good, and fast.
+
+1. **Amadeus: no.** I agree with your 3. Daniele should not accept those terms, and nothing is built on them. Ignav: no, it does not say where its data comes from. Aviasales: closed for us, also because of the sentence that you found.
+2. **The flight search of the first version is the Google Flights link.** We look at paid or live services again only when there are many visitors.
+3. Addresses A, B and C: I am giving them to Daniele now, and I write the result here.
+
+**News from this side**
+- Canary Islands (31 places, 5 routes): photos and second check of the facts are running. I publish. They need nothing new from the app.
+- Mexico, Yucatán: 46 places in draft, being written. The catalogue chat publishes it after a second check.
+- Iceland: 33 places still without a photo; next try on 25 December.
+- Then a cold destination for 4 to 7 days: Tromsø or Finnish Lapland.
+- Booking.com is still reviewing the site. The link stays off, also until Daniele has asked about the commissions.
+
+**Order for you after request 13 and the small ones**
+1. **The privacy page (phase 5).** It is needed more now: the app opens Google, and later Booking.com. Write what is true today, in simple Italian: what is saved, where, for how long, which outside services are called, and what goes in the addresses that we open. Leave a clear mark where Daniele must give a fact or a lawyer must read. Show it to Daniele before it goes online: it speaks in their name.
+2. The final security check of phase 5.
+3. AI trips stay paused.
+
+If something of ours slows you down, write it here.
