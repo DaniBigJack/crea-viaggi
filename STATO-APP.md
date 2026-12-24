@@ -151,7 +151,7 @@ Decided by Daniele on 24 December 2026: the test with friends is cancelled, so n
 - If the name of the route names an airport that changes, the app writes another one: "Da Ålesund a Bergen", "Anello da Bergen". It already reads an optional `name` in the variant (see the requests below).
 - When people land somewhere else, missions without a place that name the old airport are left out.
 - `prova-voli.js` and `prova-componi.js` try the six variants like any route. `prova-voli.js '^no-'` tries only the routes with that name at every hour: two parts at the same time take about half as long.
-- Checked on 24 December 2026: 680 trips without a variant compared with the version online, the same except "ad Ålesund" for "a Ålesund"; the six variants at 390 and 320 px, light and dark, created, opened again, PDF made. Tests of 24 December 2026, with Japan and the new Iceland places of `main`: `prova-abbina.js` 22 of 22, `prova-componi.js` 74 of 74, `prova-voli.js` all, in parts (the speed check passes only when a part runs alone). Not tried: a variant saved in the real database (the rules accept it on the emulator), a real iPhone.
+- Checked on 24 December 2026: 680 trips without a variant compared with the version online, the same except "ad Ålesund" for "a Ålesund"; the six variants at 390 and 320 px, light and dark, created, opened again, PDF made. Tests of 24 December 2026, with Japan and the new Iceland places of `main`: `prova-abbina.js` 22 of 22, `prova-componi.js` 74 of 74, `prova-voli.js` all, in parts (the speed check passes only when a part runs alone). On the live site a trip with `contrario` was created, opened on a second browser and deleted, on the real database. Not tried: a real iPhone.
 
 Next: `to_town`.
 
