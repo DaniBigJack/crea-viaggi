@@ -44,7 +44,7 @@ Branch `claude/awesome-hawking-sa2qko`, folder `marocco-sud`. Not online and not
 - The 28 photos were looked at one by one, eight were replaced with a spare, and author and licence checked on Wikimedia Commons (24 December 2026). `foto.json` is complete.
 - Tried in a separate copy with the real photos and the app chat's new `prova-abbina.js`: the validator, `prova-abbina.js` (18 of 18), `prova-componi.js` (21 of 21) and the three trips at 390x844 passed. The online map was not tested.
 - Then: the app chat's new test online, id in `indice.json`, `build.ps1`, tests, and Daniele's ok to publish.
-- Book: the 28 chapters were checked again on their sources (24 December 2026); two were corrected (the last lion, the argan).
+- Book: the 28 chapters were checked again on their sources (24 December 2026); three were corrected (the last lion, the argan, the mills of Ouzoud).
 - Trial numbers: about 50 minutes for everything except photos.
 
 Good to know:

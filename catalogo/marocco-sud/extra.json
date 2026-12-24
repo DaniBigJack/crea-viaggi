@@ -86,7 +86,7 @@
         "La giraffa"
       ],
       "a": 0,
-      "x": "L'ultimo leone berbero selvatico di cui si abbia notizia.",
+      "x": "L'ultimo leone selvatico del Marocco di cui si abbia notizia.",
       "block": "ma-tizi-n-tichka"
     },
     {
@@ -263,7 +263,7 @@
     },
     {
       "block": null,
-      "text": "L'argan cresce solo nel sud-ovest del Marocco."
+      "text": "L'argan cresce quasi solo nel sud-ovest del Marocco."
     },
     {
       "block": "ma-ben-youssef",
