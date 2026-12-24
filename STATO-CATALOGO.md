@@ -8,7 +8,7 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 |---|---|---|---|
 | `albania-sud` | 15 | 6 | 3 |
 | `croazia` | 11 | 6 | 2 |
-| `islanda` | 23 | 50 | 3 |
+| `islanda` | 37 | 36 | 3 |
 | `norvegia-occidentale` | 28 | 6 | 4 |
 | `marocco-sud` | 28 | 9 | 5 |
 | `costa-rica` | 28 | 12 | 3 |
@@ -139,9 +139,9 @@ Published with Daniele's ok; they also allowed the airport sites on screen. Only
 
 **Checks:** the validator refuses nothing; `prova-componi.js` 34 of 34; `prova-abbina.js` 22 of 22. A comparison key by key shows no other change in the seven files. The coordinator read the official pages of KEF, TIA, Avinor, BGO, CHC and ZQN again before publishing: the main facts match. The app does not use these facts yet.
 
-## Iceland, unfinished places: 14 more ready with Flickr photos, **not online** (24 December 2026)
+## Iceland, unfinished places: 14 more ready with Flickr photos, online since 24 December 2026
 
-Branch `claude/islanda-bozze`, with `main` merged on 24 December 2026. Now 37 ready places and 36 drafts. Five days of the two long routes have new stops. To publish it, Daniele's ok is needed.
+37 ready places and 36 drafts. Five days of the two long routes have new stops. Published with Daniele's ok; before that the coordinating chat looked at the 14 photos again, read five licences on Flickr, and opened the three trips at 390x844.
 
 - 33 drafts have all their facts, from pages that were opened, and **lack only the photo**. Wrong positions were corrected (`is-rjukandi` and `is-ketubjorg` by 13 km).
 - 3 still lack facts: `is-thingmannaa` and `is-hafnarnes` (no page describes them), `is-baldur` (sold from December to August, September not confirmed; it should become a link, about 2 h 10 on board plus 30 minutes before).
@@ -311,8 +311,9 @@ Requests to the app chat:
 
 ## Next
 
-1. Japan, Kyoto and Osaka (`giappone-kansai`), chosen by Daniele on 24 December 2026: branch `claude/giappone-kansai`.
-2. Iceland: branch `claude/islanda-bozze` is ready to publish (14 more places, five fuller days). Then photos for the other 33 drafts and the last days. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
+0. **Daniele's ok, 24 December 2026:** the new places of Iceland and Japan can be published by the coordinating chat without asking again, when the photos are in and **all** the tests pass. Places without a good photo stay out. Tell Daniele what changed.
+1. Japan, Kyoto and Osaka (`giappone-kansai`): photos are in. It waits for the app: flight times on trips without a car. Branch `claude/giappone-kansai`.
+2. Iceland: photos for the other 33 drafts, then the last days. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
 3. The app chat has its requests below.
 4. From the numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
 
