@@ -156,14 +156,14 @@ What the page read for Bergen says: book well ahead from May to September, no pa
 
 ## 8. The work
 
-Times are Claude's, estimated from the earlier trials (30 to 50 minutes for a whole destination without photos). Correct them after the first destination.
+Times are Claude's, estimated from the earlier trials (30 to 50 minutes for a whole destination without photos). Corrected after Costa Rica, the first destination.
 
 | Step | Time | Effort |
 |---|---|---|
 | 1. Validator, its tests, `FORMATO.md` | about 20 minutes | Extra |
 | 2. `dark` and `border` for all seven | about 10 minutes | High |
-| 3. Airports, `open` and `sleep`, one destination | 10 to 25 minutes | High |
-| 4. The same for all seven: 70 bases, 45 places, the airports | about 2 hours | High |
+| 3. `open` and `sleep`, one destination (airports are a separate job) | about 5 minutes, measured on Costa Rica; first estimate 10 to 25 | High |
+| 4. The same for all seven: 70 bases, 45 places, without the airports | about 45 minutes; first estimate 2 hours with the airports | High |
 | 5. Three one-way routes: other endings and opposite direction | about 30 minutes | High |
 
 Order: Costa Rica as a trial, then Iceland, Norway, Morocco, Albania, Croatia, New Zealand (online since 24 December 2026).

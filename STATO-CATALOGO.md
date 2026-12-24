@@ -109,6 +109,32 @@ Requests to the app chat:
 - The simple map writes the name twice for a base with two nights and a stop at the same place (Te Anau, Dunedin).
 - The book cover animal must be one of the six in `esperimenti.js`: an unknown name would break the book and the validator does not check it. A kiwi or a penguin would fit here; for now it is the eagle (the extinct Haast's eagle).
 
+## Flights and nights: facts being filled in (not online)
+
+Branch `claude/voli-e-notti-dati`, started from `claude/proposta-voli-e-notti`. Design: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`. Daniele approved the design and its five decisions; they did **not** say to publish. The new validator and `FORMATO.md` are written by another chat on `claude/voli-e-notti-formato`: until that branch is merged, today's validator refuses the new keys, and only those.
+
+| Step | State |
+|---|---|
+| `driving.dark`, `entry.border` for all seven; `utc_h` Morocco; `leave_before` and `keep` New Zealand | done |
+| Costa Rica: `sleep`, `open` | done |
+| Iceland, Norway, Morocco, southern Albania, Croatia, New Zealand | to do, in this order |
+| `variants` for the three one-way routes | to do |
+| `airports[]` (`before_min`, `to_town`, `sleep`) | another chat, "Catalogue: airports" |
+
+How the values were chosen:
+
+- `dark` is `null` for Iceland, Norway, Croatia and New Zealand: their sources only ask for care with animals at night, or say nothing. None says to avoid it.
+- `open` with two times: the first is the opening, the second is the closing time **minus the length of our visit**, unless the site gives a last entry. `"light"`: open-air places on a public road, square or path, where no source mentions a gate or hours.
+- `busy`: the months that the sources call busy or ask to book ahead. `avoid` and `parking` are `null` when no source speaks of them.
+- Wikivoyage answers 429 after a few requests: ask for many pages in one call to its API, then wait.
+
+Costa Rica:
+
+- Took about 5 minutes, with the preparation of the small scripts.
+- `cr-cascata-fortuna` has no `open`: the official site and Wikivoyage give no hours.
+- `busy` December to April comes from the tourist board; Tortuguero has the turtle months instead.
+- `cr-manuel-antonio`: open 7 to 16, visit of 4 hours, so the last start is 12:00.
+
 ## Next
 
 1. Finish Norway (above).
