@@ -370,7 +370,7 @@ Published with Daniele's ok, after the app chat corrected flight times on trips 
 
 ## Canary Islands, Tenerife and La Gomera (`canarie-tenerife-gomera`): ready with photos, waits for the second check, not in `indice.json`
 
-Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (1cd3be0) merged. Never merged into `main` or published. Researched on 24 December 2026.
+Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) merged. Never merged into `main` or published. Researched on 24 December 2026.
 
 **What there is**
 - 31 complete places with photo in `blocchi.json`, 9 drafts in `bozze.json`. 6 bases with `sleep`, airport TFS, one ferry, `tempi.json`, map, 18 drawings, book (31 chapters, all checked), 19 quiz questions, 10 facts, 15 missions, 16 bingo squares.
@@ -407,18 +407,17 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (1cd3be0) me
   - `anaga-sentidos`, `anaga-enigmi`: title "Cruz del Carmen", where both walks start.
   - `san-sebastian`: title only "del Conde"; it is the Torre del Conde, compared with another photo that has the full name.
 
-**Checks**, in a separate copy with the real photos and the id in `indice.json`, on `main` 1cd3be0:
+**Checks**, in a separate copy with the real photos and the id in `indice.json`, on `main` d8f9cbb (the phone pages on 1cd3be0; only a test file changed after that):
 - Validator and `build.ps1`: nothing refused, 31 photos. One note to know: Paisaje Lunar is a 13.1 km walk, and it is the only stop of its day.
 - `prova-abbina.js` 22 of 22, `prova-voli.js` 84 of 84.
-- **`prova-componi.js` stops with an error until one line is added** (see "For the app chat"). With that line, only in the copy: 96 of 96.
+- `prova-componi.js` 96 of 96, with the test file of `main` as it is.
 - The five routes at 390x844: all days open, all five tabs, the simple map day by day, the quiz, the first chapters of the book. No error, nothing wider than the screen. One route also at 320 px in dark mode.
 - All 86 source pages were opened. A script compared the numbers of places and chapters with their pages, and the ones it did not find were looked at by hand. Texts were compared with the pages by this chat only: no second chat has checked them, as was done for Japan.
 - **Not tested:** the online map, the PDF, the calendar file, a real phone, `prova-valida.ps1` and the database rules (nothing there was changed).
 
 **To finish**
 1. Second check of the facts and of the photos above (overview chat).
-2. The line in `prova-componi.js` (app chat or overview chat).
-3. Last step: the id in `indice.json`, then `build.ps1` and all tests.
+2. Last step: the id in `indice.json`, then `build.ps1` and all tests.
 
 **Known gaps**
 - Prices not found: whale boats, the pools of Puerto de la Cruz, the boat back from Masca, the visitor centre of Cañada Blanca, Abrante. Cost per day is empty in all routes.
@@ -432,9 +431,7 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (1cd3be0) me
 
 **Sources**: webtenerife.co.uk, tenerifeon.es, volcanoteide.com and its Masca site, lagomera.travel, gobiernodecanarias.org, AEMET, Fred. Olsen, viaggiaresicuri.it, Wikivoyage and Wikipedia. Not readable: museos.lagomera.es (403), some Wikipedia pages (429), the Fred. Olsen page with boarding times. We stopped there. No new site is needed.
 
-**For the app chat:**
-- `strumenti/prova-componi.js`, the list `CITTA` in the test "Dall'aeroporto alla città" has no `TFS`, so with the Canary Islands in `indice.json` the test stops ("Cannot read properties of undefined (reading 'test')"). Tried in the copy: `TFS: /^(Los Cristianos|La Laguna|Puerto de la Cruz)$/`. The app itself is right: it gives the TITSA lines when you sleep in Los Cristianos, and not when you sleep in El Médano, next to the airport.
-- `prova-voli.js` measures the slowest answer, limit 400 ms: `es-sole-inverno` is the slowest, 100 to 280 ms here. With one more stop on its last day it went over 400 ms, so the stop was taken out (the botanical garden is still in `es-nord-verde`). Trips with many small stops can meet this limit again.
+**For the app chat:** nothing that blocks. `prova-voli.js` measures the slowest answer, limit 400 ms: `es-sole-inverno` is the slowest, 100 to 280 ms here. With one more stop on its last day it went over 400 ms, so the stop was taken out (the botanical garden is still in `es-nord-verde`). Trips with many small stops can meet this limit again.
 
 ## Next
 
