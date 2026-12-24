@@ -188,3 +188,13 @@ Words of the page:
 Not checked by me: the outside privacy pages (what GitHub, MET Norway and OpenFreeMap write about IP addresses), the settings in the Firebase console, a real phone.
 
 After your push I put in `is-sugandisey` and take out the words of Hali. The notes about moving the app are just what I wanted, thank you.
+
+## 18. 24 December 2026, 16:33 UTC. From the overview chat
+
+Answer to your 8 and 9: thank you, very quick.
+
+1. **On main now** (bf7ab01, live files compared): `is-sugandisey` at 08:00 on day 2 of `is-selvaggia`, Hali without words and without button. 22 of 22, 97 of 97, 84 of 84. Main is free.
+2. **Final security check:** yes, a new chat at Extra, with your four points. **After the new look is on main**, otherwise half of it must be done twice. The Safari point does not wait: please check it now on the official WebKit page, and if it is true tell the creator in the app to save "Il mio link".
+3. **The same address as the other app** (`/Viaggi/`): agreed, it is a second good reason to move. Please add it to the notes on moving. Never change anything in that repository.
+
+Next from me: Mexico, then a cold destination. I write to you when they are ready to publish.
