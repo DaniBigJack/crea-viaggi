@@ -1,0 +1,316 @@
+{
+ "format": 2,
+ "style": "hr",
+ "cover": [
+  "Il libro delle storie",
+  "Leggende e curiosità dello Yucatán, un capitolo per luogo."
+ ],
+ "animal": {
+  "k": "aquila",
+  "testo": "Sul retro del libro, l'aquila: è il simbolo del Messico e sta anche sulla sua bandiera."
+ },
+ "plates": {
+  "puerto-morelos": [
+   "faro",
+   0
+  ],
+  "isla-mujeres-punta-sur": [
+   "barca",
+   1
+  ],
+  "valladolid": [
+   "convento",
+   0
+  ],
+  "zaci": [
+   "cenote",
+   1
+  ],
+  "chichen-itza": [
+   "piramide",
+   0
+  ],
+  "ek-balam": [
+   "giaguaro",
+   1
+  ],
+  "xkeken": [
+   "cenote",
+   0
+  ],
+  "rio-lagartos": [
+   "fenicottero",
+   1
+  ],
+  "las-coloradas": [
+   "fenicottero",
+   0
+  ],
+  "izamal": [
+   "calesa",
+   1
+  ],
+  "kinich-kakmo": [
+   "piramide",
+   0
+  ],
+  "merida": [
+   "calesa",
+   1
+  ],
+  "paseo-montejo": [
+   "calesa",
+   0
+  ],
+  "celestun": [
+   "fenicottero",
+   1
+  ],
+  "homun": [
+   "cenote",
+   0
+  ],
+  "uxmal": [
+   "piramide",
+   1
+  ],
+  "kabah": [
+   "mascherone",
+   0
+  ],
+  "campeche": [
+   "mura",
+   1
+  ],
+  "fuerte-san-miguel": [
+   "mascherone",
+   0
+  ],
+  "edzna": [
+   "piramide",
+   1
+  ],
+  "calakmul": [
+   "giungla",
+   0
+  ],
+  "becan": [
+   "giungla",
+   1
+  ],
+  "balamku": [
+   "giaguaro",
+   0
+  ],
+  "kohunlich": [
+   "mascherone",
+   1
+  ],
+  "dzibanche": [
+   "giungla",
+   0
+  ],
+  "bacalar": [
+   "laguna",
+   1
+  ],
+  "tulum": [
+   "tulum",
+   0
+  ],
+  "coba": [
+   "piramide",
+   1
+  ],
+  "sian-kaan": [
+   "laguna",
+   0
+  ],
+  "holbox": [
+   "barca",
+   1
+  ]
+ },
+ "chapters": {
+  "puerto-morelos": {
+   "t": "Il faro che non cade",
+   "s": "Nel 1967 l'uragano Beulah prese il faro del paese e lo piegò su un fianco. Tutti aspettavano di vederlo cadere. Passarono altri due uragani famosi, Gilbert e Wilma, e il faro restò lì, storto ma in piedi. Ne costruirono uno nuovo e dritto per le navi. Quello storto diventò il simbolo del paese.",
+   "f": "La barriera corallina davanti alla spiaggia fa parte della seconda più grande del mondo.",
+   "checked": true
+  },
+  "isla-mujeres-punta-sur": {
+   "t": "L'isola della dea",
+   "s": "In fondo all'isola c'era un tempio di Ixchel, la dea della fertilità. Le sue pietre furono anche un faro. Da qui il mare si vede da tutte le parti, e il vento non smette quasi mai di parlare.",
+   "f": "È il punto più alto dell'isola: venti metri.",
+   "checked": true
+  },
+  "valladolid": {
+   "t": "La città spostata",
+   "s": "Gli spagnoli fondarono Valladolid nel 1543, ma dopo due anni la spostarono più all'interno, sopra la città maya di Zací. Smontarono le case maya e usarono le stesse pietre per costruire le loro. Chi tocca un muro qui, forse tocca due città insieme.",
+   "f": "Il convento di San Bernardino è del 1560.",
+   "checked": true
+  },
+  "zaci": {
+   "t": "Il pozzo in mezzo alla città",
+   "s": "Nello Yucatán i fiumi non si vedono: l'acqua corre sotto terra. Dove il tetto di una grotta crolla nasce un cenote. Qui la città è cresciuta tutta intorno al suo.",
+   "f": "La pozza è larga circa 45 metri.",
+   "checked": true
+  },
+  "chichen-itza": {
+   "t": "La scala del serpente",
+   "s": "Quattro scale da circa 91 gradini, più la piattaforma in cima: 365, come i giorni dell'anno. All'equinozio il sole disegna triangoli di luce lungo una scala, e il corpo di ombra arriva fino alla testa di pietra. Per qualche ora il serpente Kukulkán scende dal suo tempio.",
+   "f": "Sotto la piramide gli studiosi hanno trovato una grande cavità piena d'acqua.",
+   "checked": true
+  },
+  "ek-balam": {
+   "t": "La bocca del re",
+   "s": "Il re Ukit Kan Lek Tok' si fece seppellire dietro la bocca spalancata del mostro della Terra. Chi veniva inghiottito, dicevano, entrava nel mondo di sotto. Con lui misero più di settemila oggetti. In alto, sulla facciata, due figure sembrano avere le ali. Angeli non sono: chi fossero, è una bella domanda.",
+   "f": "La facciata è quella originale: non è stata ricostruita.",
+   "checked": true
+  },
+  "xkeken": {
+   "t": "Il raggio di mezzogiorno",
+   "s": "La grotta è buia, e l'acqua sembra nera. Poi, verso mezzogiorno, il sole trova il foro nella volta. Una colonna di luce scende dritta fino all'acqua, e tutto diventa azzurro. Dura poco: chi arriva tardi trova solo il buio e le stalagmiti.",
+   "f": "I due cenote di Dzitnup stanno nello stesso parco.",
+   "checked": true
+  },
+  "rio-lagartos": {
+   "t": "Il fiume che non era un fiume",
+   "s": "I primi spagnoli videro un'acqua lunga e stretta, piena di grandi rettili. La chiamarono «fiume delle lucertole». Ma non era un fiume: era una laguna di mare. E le lucertole erano coccodrilli.",
+   "f": "Tra aprile e maggio i fenicotteri vengono qui a fare il nido.",
+   "checked": true
+  },
+  "las-coloradas": {
+   "t": "Il mare rosa",
+   "s": "Nelle vasche della salina il sole beve l'acqua, e resta il sale. In quell'acqua salatissima vivono solo alghe e microrganismi piccolissimi. Sono loro a colorarla. Più c'è sole, più il rosa è forte.",
+   "f": "Il fiore di sale si raccoglie ancora a mano.",
+   "checked": true
+  },
+  "izamal": {
+   "t": "Tre città in una",
+   "s": "C'era una città maya piena di piramidi, dove si veniva in pellegrinaggio da lontano. Alcune erano così grandi che i frati non riuscirono a toglierle: costruirono il convento sopra. Poi qualcuno dipinse tutto di giallo. Così oggi tre città vivono una sull'altra.",
+   "f": "Il cortile del convento ha 75 archi.",
+   "checked": true
+  },
+  "kinich-kakmo": {
+   "t": "Il pappagallo di fuoco",
+   "s": "I Maya raccontavano che a mezzogiorno il dio del Sole scendeva su questa piramide con la forma di un'ara di fuoco. Bruciava le offerte e tornava in cielo. Il nome lo ricorda ancora: ara di fuoco dal volto di sole.",
+   "f": "La città di Izamal ha più di duemilacinquecento anni.",
+   "checked": true
+  },
+  "merida": {
+   "t": "Pietre con due vite",
+   "s": "Quando arrivarono gli spagnoli, qui c'era T'Hó, una città maya già antica. Negli anni Quaranta del Cinquecento la smontarono e ne fecero un'altra. Le pietre dei templi finirono nei muri della cattedrale e delle case. Guardando bene, qualche disegno maya si trova ancora.",
+   "f": "Nel palazzo del governo ci sono 27 grandi murali.",
+   "checked": true
+  },
+  "paseo-montejo": {
+   "t": "Le ville di corda",
+   "s": "Una pianta spinosa, l'agave henequén, dava la corda per le navi di tutto il mondo. Chi la coltivava diventò ricchissimo e volle un viale come a Parigi. Poi arrivarono le corde di plastica, e i soldi finirono. Le ville rimasero.",
+   "f": "Palacio Cantón fu disegnato da un ingegnere italiano, Enrico Deserti.",
+   "checked": true
+  },
+  "celestun": {
+   "t": "La danza dei fenicotteri",
+   "s": "D'inverno i fenicotteri si trovano qui e ballano. Tutti insieme: testa a destra, testa a sinistra, un passo, le ali aperte. È così che scelgono il compagno per l'anno. Poi volano a est, verso Río Lagartos, a fare il nido.",
+   "f": "I piccoli nascono bianchi o grigi: diventano rosa dopo quattro o cinque anni.",
+   "checked": true
+  },
+  "homun": {
+   "t": "Il paese dei trecento pozzi",
+   "s": "A Homún si contano circa trecento cenote. Alcuni stanno sotto i campi, altri dietro una casa. Quando si vede un certo grande albero, dicono qui, sotto c'è di sicuro l'acqua: le radici sanno dove cercarla.",
+   "f": "Solo una trentina sono aperti ai visitatori.",
+   "checked": true
+  },
+  "uxmal": {
+   "t": "Costruita in una notte",
+   "s": "Secondo la leggenda la grande piramide apparve in una notte sola: a costruirla fu Itzamná, il dio creatore. Gli archeologi dicono che ci vollero cinque cantieri diversi, uno sopra l'altro. Ma il nome Uxmal vuol dire forse «costruita tre volte». Nessuno ha ancora fatto pace con i numeri.",
+   "f": "La piramide è alta 35 metri.",
+   "checked": true
+  },
+  "kabah": {
+   "t": "La mano potente",
+   "s": "In una terra senza fiumi tutto dipendeva dalla pioggia. Così a Kabah coprirono un palazzo intero con il volto di Chaac, il dio che la portava: più di trecento immagini, tutte uguali e tutte diverse. Nel dubbio, meglio chiedere trecento volte.",
+   "f": "Kabah è una delle poche città che hanno ancora il loro nome antico.",
+   "checked": true
+  },
+  "campeche": {
+   "t": "La città chiusa a chiave",
+   "s": "I pirati tornavano sempre. Allora Campeche costruì un muro tutto intorno, con i bastioni e due porte: una verso la terra e una verso il mare. Oggi i pirati non vengono più, e le porte restano aperte.",
+   "f": "Prima degli spagnoli qui c'era il villaggio maya di Ah Can Pech.",
+   "checked": true
+  },
+  "fuerte-san-miguel": {
+   "t": "I volti di giada",
+   "s": "I re di Calakmul partivano per l'altro mondo con una maschera di pietra verde sul viso. Mille anni dopo le maschere sono qui, in un forte fatto per i cannoni. Accanto ci sono le piccole figure di Jaina: una folla in miniatura.",
+   "f": "Il museo ha dieci sale.",
+   "checked": true
+  },
+  "edzna": {
+   "t": "La casa degli Itzá",
+   "s": "Qui l'acqua cadeva tutta insieme, e poi per mesi niente. Gli abitanti di Edzná impararono a raccoglierla, a conservarla e a mandare via quella di troppo. Con l'acqua fecero crescere una capitale.",
+   "f": "Le prime tracce di abitanti sono del 600 avanti Cristo.",
+   "checked": true
+  },
+  "calakmul": {
+   "t": "Le due montagne nella foresta",
+   "s": "Dagli alberi spuntavano due montagne vicine, dove montagne non ce ne sono. Erano piramidi. Sotto gli alberi dormiva la città che per quasi un secolo aveva combattuto contro Tikal. Oggi di guardia ci sono le scimmie urlatrici.",
+   "f": "Calakmul vuol dire «due montagne vicine».",
+   "checked": true
+  },
+  "becan": {
+   "t": "La città con il fossato",
+   "s": "Un fossato come quello di un castello, ma scavato dai Maya. Le torri sembrano altissime, con scale che però nessuno può salire e porte che non si aprono: sono finte. Servivano a stupire chi arrivava.",
+   "f": "Il nome ricorda proprio il solco lasciato dall'acqua.",
+   "checked": true
+  },
+  "balamku": {
+   "t": "Il tempio del giaguaro",
+   "s": "Un re esce dalla bocca di un animale, che siede sul mostro della Terra. Accanto, tre giaguari. Il fregio racconta che un re nasce e tramonta come il sole. È rimasto nascosto dentro un altro edificio, e per questo ha ancora i colori.",
+   "f": "È stato fatto tra il 550 e il 600.",
+   "checked": true
+  },
+  "kohunlich": {
+   "t": "I cinque volti del Sole",
+   "s": "Erano otto grandi volti di stucco, rossi e neri, ai lati della scala. Ne restano cinque. Sono re vestiti da Sole, con gli occhi grandi. Chi sale passa in mezzo, e si sente guardato.",
+   "f": "Il nome viene dall'inglese: una collina di palme «cohoon».",
+   "checked": true
+  },
+  "dzibanche": {
+   "t": "Il legno che parlava",
+   "s": "Un medico inglese, nel 1927, trovò un tempio con le travi di legno ancora al loro posto. Sopra c'erano incisi dei segni. Il legno di solito non dura mille anni nella foresta. Così chiamò il posto «scrittura sul legno».",
+   "f": "Le travi sono state portate via per conservarle.",
+   "checked": true
+  },
+  "bacalar": {
+   "t": "Le pietre vive",
+   "s": "Ai bordi della laguna ci sono pietre rotonde che non sono pietre. Sono stromatoliti: le costruiscono creature piccolissime, uno strato dopo l'altro. Sono tra le forme di vita più antiche della Terra. Un piede sopra, e si rovina il lavoro di secoli.",
+   "f": "La laguna è d'acqua dolce.",
+   "checked": true
+  },
+  "tulum": {
+   "t": "La città dell'alba",
+   "s": "Prima di chiamarsi Tulum, «muro», la città si chiamava forse Zamá: «alba». Guarda a est, e la prima luce arriva qui. Dal mare arrivavano le canoe dei mercanti.",
+   "f": "La data più antica trovata qui è il 564.",
+   "checked": true
+  },
+  "coba": {
+   "t": "La strada bianca",
+   "s": "Dalla foresta di Cobá partivano strade dritte, alte e bianche. Una andava avanti per cento chilometri, fino a Yaxuná, vicino a Chichén Itzá. I Maya non usavano carri: ci passavano a piedi.",
+   "f": "Intorno alla città ci sono cinque laghi.",
+   "checked": true
+  },
+  "sian-kaan": {
+   "t": "Dove nasce il cielo",
+   "s": "Sian Ka'an vuol dire «origine del cielo». I mercanti maya scavarono canali tra le mangrovie per passare con le canoe. Le canoe non ci sono più, ma la corrente fa ancora lo stesso viaggio.",
+   "f": "Nella riserva vivono giaguari, coccodrilli e tartarughe di mare.",
+   "checked": true
+  },
+  "holbox": {
+   "t": "L'isola senza ruote",
+   "s": "A Holbox le strade sono di sabbia e le auto restano sulla terraferma. Nelle notti senza luna il mare si accende: chi muove una mano nell'acqua fa partire scintille blu. Non è magia, sono creature troppo piccole per vederle.",
+   "f": "Da maggio a settembre passa lo squalo balena.",
+   "checked": true
+  }
+ }
+}

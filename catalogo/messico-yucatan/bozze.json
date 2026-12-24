@@ -27,6 +27,8 @@
    "weather": false,
    "open": "any",
    "text": "Un paese di pescatori con la piazza, il molo e un vecchio faro inclinato dall'uragano Beulah nel 1967. Davanti corre la barriera corallina, così vicina che ferma le onde e il mare arriva calmo alla spiaggia. Si gira tutto in un quarto d'ora.",
+   "chapter": "puerto-morelos",
+   "art": "faro",
    "photo": "puerto-morelos",
    "level": "researched",
    "sources": [
@@ -64,6 +66,7 @@
    "text": "Il parco nazionale protegge il tratto di barriera mesoamericana più vicino alla costa. Ci si va in barca con le guide del paese, in piccoli gruppi, e si nuota con maschera e boccaglio sopra coralli e pesci. I coralli non si toccano.",
    "warning": "Con il «norte» il mare si alza e le barche possono restare ferme.",
    "guide": true,
+   "art": "tartaruga",
    "photo": "puerto-morelos-barriera",
    "level": "researched",
    "sources": [
@@ -99,6 +102,7 @@
    "weather": false,
    "open": "light",
    "text": "La spiaggia nord dell'isola ha sabbia bianca e acqua bassa e calma, e riceve meno alghe della costa di fronte. Dal molo ci si arriva a piedi, passando per il paese di case colorate.",
+   "art": "tartaruga",
    "photo": "isla-mujeres",
    "level": "researched",
    "sources": [
@@ -135,6 +139,8 @@
    "alternative": "Restare a Playa Norte e in paese.",
    "weather": false,
    "text": "All'estremità sud dell'isola, nel suo punto più alto, restano le pietre di un tempio dedicato a Ixchel, dea maya della fertilità, tra sculture moderne e mare aperto. L'isola è lunga sette chilometri.",
+   "chapter": "isla-mujeres-punta-sur",
+   "art": "barca",
    "photo": "isla-mujeres-punta-sur",
    "level": "researched",
    "sources": [
@@ -178,6 +184,8 @@
     "up_m": 0,
     "hours": 0.7
    },
+   "chapter": "valladolid",
+   "art": "convento",
    "photo": "valladolid",
    "level": "researched",
    "sources": [
@@ -217,6 +225,8 @@
    ],
    "text": "Una grande pozza d'acqua dolce a pochi passi dalla piazza, nel centro della città. Un sentiero le gira attorno e passa sotto una volta di stalattiti. Si può fare il bagno o solo guardare.",
    "warning": "Scale e rocce bagnate sono scivolose. L'acqua è profonda: chi non nuota bene usa il giubbotto.",
+   "chapter": "zaci",
+   "art": "cenote",
    "photo": "zaci",
    "level": "researched",
    "sources": [
@@ -255,6 +265,8 @@
    ],
    "text": "Fu la capitale di un vasto territorio. La piramide di Kukulkán è costruita sul sole: agli equinozi le ombre scendono lungo la scala come un serpente. Ci sono anche il grande campo del gioco della palla, il tempio dei Guerrieri e l'osservatorio.",
    "warning": "Dal 2006 non si sale sulle piramidi. Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "chichen-itza",
+   "art": "piramide",
    "photo": "chichen-itza",
    "level": "researched",
    "sources": [
@@ -294,6 +306,8 @@
    ],
    "text": "Una città maya nel bosco, molto più tranquilla di Chichén Itzá. L'Acropoli, alta 32 metri, custodisce la tomba di un re dietro una facciata di stucco: è il mostro della Terra, con la bocca aperta e grandi denti. Qui si può ancora salire fino in cima.",
    "warning": "I gradini dell'Acropoli sono ripidi e irregolari: chi soffre di vertigini resta in basso.",
+   "chapter": "ek-balam",
+   "art": "giaguaro",
    "photo": "ek-balam",
    "level": "researched",
    "sources": [
@@ -335,6 +349,8 @@
    ],
    "text": "Due grotte allagate a cinque chilometri da Valladolid. In quella di Xkekén, tra le stalagmiti, verso mezzogiorno un raggio di sole entra da un foro della volta e accende l'acqua. Si scende per una scala e si può nuotare.",
    "warning": "Gradini bassi e bagnati: scarpe che tengono. Senza crema solare in acqua.",
+   "chapter": "xkeken",
+   "art": "cenote",
    "photo": "xkeken",
    "level": "researched",
    "sources": [
@@ -370,6 +386,8 @@
    "weather": true,
    "text": "Da un villaggio di pescatori le barche entrano nella riserva: mangrovie, uccelli di molte specie, qualche coccodrillo e, con un po' di fortuna, i fenicotteri. Al mattino presto l'acqua è più calma e gli animali si vedono meglio.",
    "warning": "Ci vivono coccodrilli: ci si bagna solo dove dice il barcaiolo.",
+   "chapter": "rio-lagartos",
+   "art": "fenicottero",
    "photo": "rio-lagartos",
    "level": "researched",
    "sources": [
@@ -412,6 +430,8 @@
    ],
    "text": "Vasche di una salina dove l'acqua diventa rosa mentre il sale cristallizza. Il colore è più forte con il sole, pallido con le nuvole. Si visita con il parco turistico, passeggiando tra i bacini.",
    "warning": "Nelle acque rosa non si entra: è una salina.",
+   "chapter": "las-coloradas",
+   "art": "fenicottero",
    "photo": "las-coloradas",
    "level": "researched",
    "sources": [
@@ -448,6 +468,8 @@
    "weather": false,
    "open": "light",
    "text": "Quasi tutte le case sono dipinte di giallo. Al centro c'è il convento di Sant'Antonio, finito nel 1561 sopra una piattaforma maya, con un cortile circondato da 75 archi. Si gira a piedi o su una «calesa», il calesse del paese.",
+   "chapter": "izamal",
+   "art": "calesa",
    "photo": "izamal",
    "level": "researched",
    "sources": [
@@ -488,6 +510,8 @@
    ],
    "text": "Una delle piramidi più grandi dello Yucatán sta in mezzo alle case, a pochi isolati dal convento. Dalla cima si vedono i tetti gialli e la pianura verde fino all'orizzonte. L'ingresso è libero.",
    "warning": "Gradini alti e irregolari, senza ombra.",
+   "chapter": "kinich-kakmo",
+   "art": "piramide",
    "photo": "kinich-kakmo",
    "level": "researched",
    "sources": [
@@ -523,6 +547,8 @@
    "weather": false,
    "open": "any",
    "text": "La Plaza Grande e la cattedrale, costruita con le pietre della città maya di T'Hó. Nel palazzo del governo 27 murali di Fernando Castro Pacheco raccontano la storia dello Yucatán. La sera ci si siede a guardare la gente.",
+   "chapter": "merida",
+   "art": "calesa",
    "photo": "merida",
    "level": "researched",
    "sources": [
@@ -561,7 +587,9 @@
     "08:00",
     "15:00"
    ],
-   "text": "Il viale delle ville costruite a fine Ottocento con i soldi dell'agave da corda, l'«oro verde». Una delle più belle, Palacio Cantón, è il museo di antropologia della regione, con oggetti maya. Il lunedì il museo è chiuso.",
+   "text": "Il viale delle ville costruite a fine Ottocento con i soldi dell'agave da corda, l'«oro verde». Una delle più belle, Palacio Cantón, è il museo di antropologia della regione, con mostre che cambiano. Il lunedì il museo è chiuso.",
+   "chapter": "paseo-montejo",
+   "art": "calesa",
    "photo": "paseo-montejo",
    "level": "researched",
    "sources": [
@@ -597,6 +625,8 @@
    "weather": true,
    "text": "Dal ponte all'ingresso del paese la barca entra in un estuario basso e calmo, tra le mangrovie. Da novembre a marzo ci passa l'inverno la maggior parte dei fenicotteri, soprattutto da dicembre a febbraio. Poi ci si ferma a una sorgente d'acqua dolce.",
    "warning": "Si parte dal ponte: dalla spiaggia la barca salta sulle onde. La barca resta lontana dai fenicotteri per non farli scappare. Serve il repellente.",
+   "chapter": "celestun",
+   "art": "fenicottero",
    "photo": "celestun",
    "level": "researched",
    "sources": [
@@ -634,6 +664,7 @@
    "weather": false,
    "open": "light",
    "text": "Un paese di pescatori sul Golfo del Messico, con sabbia bianca e ristoranti di pesce con i piedi nella sabbia. È raro trovarla affollata. Più a nord la spiaggia diventa vuota.",
+   "art": "barca",
    "photo": "celestun-spiaggia",
    "level": "researched",
    "sources": [
@@ -673,6 +704,8 @@
    ],
    "text": "Quattro cenote diversi in un solo parco, con ristorante e spogliatoi. Uno ha l'ascensore, per chi non vuole o non può fare le scale. Si passa dall'uno all'altro in bicicletta o su un carretto tirato su vecchi binari.",
    "warning": "Gli altri cenote hanno molti gradini bagnati. Chi non nuota bene tiene il giubbotto.",
+   "chapter": "homun",
+   "art": "cenote",
    "photo": "homun",
    "level": "researched",
    "sources": [
@@ -712,6 +745,7 @@
    ],
    "text": "L'ultima grande capitale dei Maya, tra il 1200 e il 1450: dentro le mura c'erano circa 4.000 edifici e 12.000 abitanti. La piramide principale copia quella di Chichén Itzá, ma qui i visitatori sono pochi.",
    "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "art": "piramide",
    "photo": "mayapan",
    "level": "researched",
    "sources": [
@@ -751,6 +785,8 @@
    ],
    "text": "La più bella delle città maya in stile Puuc: facciate intere di pietre intagliate a greche e maschere di Chac, il dio della pioggia. La Piramide dell'Indovino è alta 35 metri: secondo la leggenda fu costruita in una notte. Il palazzo del Governatore è un mosaico di pietra lunghissimo.",
    "warning": "Sulla Piramide dell'Indovino non si sale. Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "uxmal",
+   "art": "piramide",
    "photo": "uxmal",
    "level": "researched",
    "sources": [
@@ -792,6 +828,8 @@
    ],
    "text": "Il Codz Pop, il tempio delle maschere, aveva sulla facciata più di 300 immagini di Chaac, il dio della pioggia. Il nome della città vuol dire «la mano potente». Quasi tutti si fermano a Uxmal, e qui c'è silenzio.",
    "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "kabah",
+   "art": "mascherone",
    "photo": "kabah",
    "level": "researched",
    "sources": [
@@ -833,6 +871,7 @@
    ],
    "text": "Una città in una valle stretta senza acqua in superficie: gli abitanti scavavano nella roccia cisterne chiamate «chultunes». Con i villaggi vicini arrivò a 17.000 persone. È una delle città più importanti della regione Puuc.",
    "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "art": "giungla",
    "photo": "sayil",
    "level": "researched",
    "sources": [
@@ -873,6 +912,7 @@
    ],
    "text": "Una piccola città Puuc lungo la strada delle rovine, abitata soprattutto tra l'800 e il 1000. Chi va a Uxmal di solito la salta, e così ci si passeggia in silenzio.",
    "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "art": "giungla",
    "photo": "labna",
    "level": "researched",
    "sources": [
@@ -912,6 +952,7 @@
     "17:30"
    ],
    "text": "Davanti a Uxmal, in una vecchia tenuta dello zucchero, un percorso all'aperto racconta il cacao, che per i popoli antichi del Messico era cibo, moneta e parte delle cerimonie. Si assaggia la bevanda di cacao come la facevano i Maya.",
+   "art": "mascherone",
    "photo": "choco-story",
    "level": "researched",
    "sources": [
@@ -947,6 +988,8 @@
    "weather": false,
    "open": "any",
    "text": "Una città di mare chiusa da mura e bastioni contro i pirati, patrimonio dell'umanità. Dentro ci sono strade dritte di case color pastello; dalla Porta di Terra alla Porta di Mare si attraversa a piedi, fino al lungomare per il tramonto.",
+   "chapter": "campeche",
+   "art": "mura",
    "photo": "campeche",
    "level": "researched",
    "sources": [
@@ -985,6 +1028,8 @@
     "15:30"
    ],
    "text": "In un forte costruito contro i pirati, sopra il mare, sono esposte le maschere di giada trovate nelle tombe di Calakmul e le piccole figure di terracotta dell'isola di Jaina. Il lunedì è chiuso.",
+   "chapter": "fuerte-san-miguel",
+   "art": "mascherone",
    "photo": "fuerte-san-miguel",
    "level": "researched",
    "sources": [
@@ -1024,6 +1069,8 @@
    ],
    "text": "La «casa degli Itzá», una capitale potente tra il 400 e il 1000. I suoi abitanti avevano costruito grandi edifici e un sistema per raccogliere e scaricare l'acqua della pioggia. È a 55 chilometri da Campeche, e c'è molta meno gente che nelle rovine famose.",
    "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "edzna",
+   "art": "piramide",
    "photo": "edzna",
    "level": "researched",
    "sources": [
@@ -1063,6 +1110,8 @@
    ],
    "text": "La grande rivale di Tikal, sede della dinastia Kaan, sta in fondo a 60 chilometri di strada nella foresta più grande del Messico. Dalla cima della Struttura II si vede solo un mare di alberi. Sui rami si muovono le scimmie urlatrici e le scimmie ragno.",
    "warning": "Gradini alti e ripidi. Lungo la strada d'ingresso ci sono buche e animali: si guida piano e si parte con il pieno, acqua, cibo e repellente. Si torna prima del buio.",
+   "chapter": "calakmul",
+   "art": "giungla",
    "photo": "calakmul",
    "level": "researched",
    "sources": [
@@ -1103,6 +1152,8 @@
    ],
    "text": "Una città con attorno un fossato scavato dai Maya, cosa rarissima. Dentro ci sono torri, piazze e passaggi stretti. È a otto chilometri da Xpujil, lungo la strada.",
    "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "becan",
+   "art": "giungla",
    "photo": "becan",
    "level": "researched",
    "sources": [
@@ -1142,6 +1193,7 @@
     "16:00"
    ],
    "text": "Pochi edifici nel bosco, tra i meglio conservati dello stile Río Bec. La facciata della Struttura II è una grande maschera: il mostro della Terra con la bocca spalancata, che è anche la porta.",
+   "art": "mascherone",
    "photo": "chicanna",
    "level": "researched",
    "sources": [
@@ -1181,6 +1233,8 @@
     "16:00"
    ],
    "text": "Il «tempio del giaguaro» conserva un fregio di stucco dipinto del 550-600 d.C., unico nel mondo maya: re seduti sul trono, giaguari e mostri della Terra. È a tre chilometri dalla strada principale, vicino al bivio per Calakmul.",
+   "chapter": "balamku",
+   "art": "giaguaro",
    "photo": "balamku",
    "level": "researched",
    "sources": [
@@ -1220,6 +1274,8 @@
    ],
    "text": "Tra le palme di corozo una scala sale fra grandi volti di stucco: erano otto, ne restano cinque, con tracce di rosso e di nero. Rappresentano re vestiti con i segni del Sole.",
    "warning": "Gradini alti. Serve il repellente.",
+   "chapter": "kohunlich",
+   "art": "mascherone",
    "photo": "kohunlich",
    "level": "researched",
    "sources": [
@@ -1260,6 +1316,8 @@
    ],
    "text": "Il nome vuol dire «scrittura sul legno», per le travi scolpite trovate in un tempio. Qui si stabilì in età antica la dinastia Kaan, la stessa di Calakmul. Le piazze stanno nel bosco, a sette chilometri dalla strada di Morocoy.",
    "warning": "Gradini alti. Serve il repellente.",
+   "chapter": "dzibanche",
+   "art": "giungla",
    "photo": "dzibanche",
    "level": "researched",
    "sources": [
@@ -1295,6 +1353,8 @@
    "weather": true,
    "text": "La Laguna dei Sette Colori è d'acqua dolce e cambia azzurro con la profondità e la luce. La barca passa dal canale dei Pirati e vicino agli stromatoliti, rocce vive tra le forme di vita più antiche della Terra. Qui le alghe del mare non arrivano.",
    "warning": "Il mercoledì la laguna riposa e le barche possono essere ferme: si chiede prima. Gli stromatoliti non si toccano e non ci si sale. Niente crema solare in acqua.",
+   "chapter": "bacalar",
+   "art": "laguna",
    "photo": "bacalar",
    "level": "researched",
    "sources": [
@@ -1330,6 +1390,7 @@
    "alternative": "Guardare la laguna dalla piazza, accanto al forte.",
    "weather": false,
    "text": "Un forte coloniale in mezzo al paese, sopra la laguna. Dentro c'è un museo piccolo e moderno.",
+   "art": "mura",
    "photo": "bacalar-forte",
    "level": "researched",
    "sources": [
@@ -1366,6 +1427,7 @@
    "weather": false,
    "text": "Un cenote aperto e molto largo, quasi un lago rotondo tra gli alberi, a pochi minuti da Bacalar. L'acqua è blu scuro perché scende subito fino a 90 metri. Ci si bagna vicino alla riva.",
    "warning": "È subito profondo: chi non nuota bene usa il giubbotto.",
+   "art": "cenote",
    "photo": "cenote-azul",
    "level": "researched",
    "sources": [
@@ -1405,6 +1467,7 @@
    ],
    "text": "Dove la laguna si stringe, la corrente porta piano chi si lascia galleggiare tra due rive chiare. Quelle rive sono stromatoliti vivi. È un posto conosciuto: meglio all'apertura.",
    "warning": "Gli stromatoliti non si toccano e non ci si cammina sopra.",
+   "art": "laguna",
    "photo": "los-rapidos",
    "level": "researched",
    "sources": [
@@ -1444,6 +1507,8 @@
    ],
    "text": "Una città maya chiusa da mura su tre lati e aperta sul Mar dei Caraibi dal quarto. Era un porto. In antico si chiamava Zamá, «alba». Dal tempio più alto, il Castillo, si guardano la scogliera e l'acqua turchese.",
    "warning": "Dopo le 10 arrivano i gruppi. Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "tulum",
+   "art": "tulum",
    "photo": "tulum",
    "level": "researched",
    "sources": [
@@ -1486,6 +1551,7 @@
    ],
    "text": "La spiaggia pubblica più amata di Tulum: sabbia bianca e mare turchese, poco a sud delle rovine.",
    "warning": "Da aprile a ottobre può essere coperta di alghe.",
+   "art": "tulum",
    "photo": "tulum-spiaggia",
    "level": "researched",
    "sources": [
@@ -1527,6 +1593,7 @@
    ],
    "text": "Acqua trasparente dentro una caverna di roccia chiara, con pesci, iguane e uccelli tropicali. Ci si nuota con maschera e boccaglio. È lungo la strada per Cobá.",
    "warning": "Scale bagnate. Niente crema solare in acqua.",
+   "art": "cenote",
    "photo": "gran-cenote",
    "level": "researched",
    "sources": [
@@ -1571,6 +1638,8 @@
     "up_m": 0,
     "hours": 1.5
    },
+   "chapter": "coba",
+   "art": "piramide",
    "photo": "coba",
    "level": "researched",
    "sources": [
@@ -1610,6 +1679,7 @@
    ],
    "text": "Un antico porto maya tra il bosco e la laguna, dove i visitatori sono pochi. La piramide del Castillo spunta sopra gli alberi, e una passerella di legno porta ai canali di Sian Ka'an.",
    "warning": "Ci sono molte zanzare: serve il repellente.",
+   "art": "giungla",
    "photo": "muyil",
    "level": "researched",
    "sources": [
@@ -1648,6 +1718,8 @@
    "text": "In barca si attraversa la laguna, poi ci si lascia portare dalla corrente nei canali aperti dai Maya per il commercio, tra pareti di mangrovie. La riserva è grande 528.000 ettari ed è patrimonio dell'umanità.",
    "warning": "I posti sono limitati: si prenota prima, con guide autorizzate. Si nuota solo dove dice la guida: nella riserva vivono coccodrilli.",
    "guide": true,
+   "chapter": "sian-kaan",
+   "art": "laguna",
    "photo": "sian-kaan",
    "level": "researched",
    "sources": [
@@ -1684,6 +1756,8 @@
    "open": "light",
    "text": "Un'isola di strade di sabbia, senza auto. Il mare è così basso che si cammina lontano dalla riva. Punta Cocos, a poco più di due chilometri dal paese, guarda a ovest: ci si va a piedi, in bicicletta o in taxi per il tramonto.",
    "warning": "Per tornare con il buio serve una torcia, o il taxi.",
+   "chapter": "holbox",
+   "art": "barca",
    "photo": "holbox",
    "level": "researched",
    "sources": [
@@ -1721,6 +1795,7 @@
    "weather": true,
    "text": "In barca si va a Isla Pájaros, piena di uccelli, alla sorgente d'acqua dolce di Yalahau, dove si fa il bagno tra le mangrovie, e a Isla Pasión, una lingua di sabbia.",
    "warning": "Con il «norte» le barche non escono.",
+   "art": "barca",
    "photo": "holbox-tre-isole",
    "level": "researched",
    "sources": [
@@ -1757,6 +1832,7 @@
    "weather": true,
    "text": "Lungo la costa nord i banchi di sabbia si aprono fino all'orizzonte, e si cammina con l'acqua alle caviglie. Ci sono molti uccelli; i fenicotteri arrivano da aprile a ottobre.",
    "warning": "Niente ombra. Non si disturbano gli uccelli e si torna prima che faccia buio.",
+   "art": "fenicottero",
    "photo": "holbox-punta-mosquito",
    "level": "researched",
    "sources": [
