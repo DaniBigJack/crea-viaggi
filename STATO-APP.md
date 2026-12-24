@@ -347,6 +347,12 @@ The keys of the ticks did not change, so nobody loses them. The example trip has
 
 **Reminders** (`promemoria()`): "Aggiungi al calendario" also writes, only for what has no tick, a day one week before each date (for `book_opens_days` the very day it opens, nothing if it is past), one a month before the trip and one a week before. They are days like the others in the file: the private link is never in it. They do not follow later ticks: whoever imports the file again gets the same events updated (same UID), if the calendar does so.
 
+### The friend who gets the link
+
+Who opens a secret link without having created the trip sees one box at the top, once (`amicoHTML()` in `app.js`, `ui:amico`): what the page is, that the app books nothing, that choices and ticks stay on their phone, and a link to make a trip of their own.
+
+Because nothing is shared between phones, two buttons send a text with the share sheet of the phone (or copy it): "Manda le mie scelte" under the optional activities, when there is at least one choice, and "Manda l'elenco agli altri" in Info, with what is still to do, the dates and what has a tick. The text ends with the link of the trip, like "Manda il viaggio". Nothing goes to the database.
+
 ### Without a network
 
 A trip opened once with a network opens again without one: days, stories, simple map, photos, last weather. Only the interactive map, the music and new weather need the network. Info says where we are ("Senza rete", `reteHTML()` in `app.js`): "Pronto senza rete", "Salvo le foto: 8 di 22", "Mancano 12 foto" with a button, or "Qui il viaggio non si salva" (private browsing).
