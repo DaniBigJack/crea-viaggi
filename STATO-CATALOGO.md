@@ -40,21 +40,26 @@ When `claude/percorsi-nuovi` is online the routes become: `croazia` 3, `islanda`
 
 **Decisions**
 - 13 days and not 14: with one day of margin the same route answers 12, 13 and 14 days, and no day is a filler.
-- `car_extra` only for the two Iceland routes, where every parking fee is known (31 and 46 euros per car). Everywhere else something is missing, so the cost is "da calcolare".
+- `car_extra` only for the two Iceland routes, where every parking fee is known (31 and 46 euros per car). Everywhere else something is missing (Croatia: see below), so the cost is "da calcolare".
 - Winter is written honestly: snow and ice on the road to Tekapo (`plan_b`, and a free day before the flight), short days and closed paths at Plitvice, the New Year closures in Japan.
 - `hr-plitvice`, `cost_note`: added the winter price, 10 euros from 1 November 2026 to 31 March 2027 (official price list). `cost_eur` stays the summer one, so nobody pays more than the app says.
 - New Zealand, `good_to_know`: the sentence on winter now says which trips run all year (whales, albatrosses, stars) and which do not (Milford).
 - `official_domains`: added `gob.mx` and `caribemexicano.travel`, as asked by the Mexico chat.
-- **For who does the costs:** the parking price at Plitvice is now in the official price list (1.50 euros an hour in Mar–May and Oct–Nov, 2 in Jun–Sep). It was the piece missing for `car_extra` of `hr-laghi-canyon` and `hr-laghi-e-mulini`. Not changed here.
+- **Croatia, `car_extra` still left out, on purpose.** The parking at Plitvice is now in the official price list (1.50 euros an hour in Mar–May and Oct–Nov, 2 in Jun–Sep, no price for Dec–Feb: about 12 euros for a visit of 6 hours in summer), and `strumenti/prezzi.json` has the tolls. But the parking at Plitvice was **not** the only piece missing, as its notes say. Checked on 24 December 2026:
+  - `hr-laghi-canyon`: three nights in Skradin, where parking is private and paid ([FAQ of the Krka park](https://npkrka.hr/en_us/informacije/f-a-q/)), no price given; the parking at Zeleni vir; a night in Zagreb.
+  - `hr-laghi-e-mulini`: the parking at Zeleni vir; a night in Zagreb.
+  - `hr-plitvice-inverno`: two nights in Zagreb; the parking at Plitvice from December to February.
+  - Known: Rastoke 2 euros an hour in the zone next to the mills, 0.40 in the other two ([official page of 2023](https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/)). In the centre of Zagreb the street has a limit of 2 or 3 hours, so the night needs a garage. The web search gives 13 to 26 euros a day from one travel site, which does not open from here: too weak, and it would be the largest part of the figure.
+  - With a price for a garage in Zagreb, one for Skradin and one for Zeleni vir the three figures can be made.
 
 **Not certain**
 - New Zealand: the official road site and the page of the Oamaru penguins could not be read from here. The hour of the penguins changes with the season: the route says to ask and book.
 - Norway in May and October: the mountain road to Geiranger can be closed (`plan_b`: straight to Ålesund). The fee for leaving the car in another town is unknown.
-- Croatia: the rules on winter tyres were not read (`hak.hr` is blocked here): the text only says to ask the car hire. The photos of Plitvice are of the good season, and the text says so.
+- Croatia: from November to April snow tyres, or chains in the car, are compulsory (Foreign Ministry, [country sheet](https://www.viaggiaresicuri.it/schede_paese/pdf/HRV.pdf), updated 10 September 2026): now in `good_to_know` and in the `plan_b` of `hr-plitvice-inverno`. The photos of Plitvice are of the good season, and the text says so.
 - The two New Zealand routes share many places with each other, and so do the two Canary ones.
 - Legs longer than 3 hours without a stop on the way: `is-ghiaccio-piano` day 6 (3.1 h), New Zealand up to 3.9 h.
 
-**Tests:** `build.ps1` refuses nothing; `prova-abbina` 22 of 22, `prova-componi` 129 of 129, `prova-voli` 110 of 110, `prova-costi` 18 of 18. In the browser at 390 x 844: every route in two months, one with effort 1 and one with 2 or 3, preview with all the days, trip created with a false database, all the days and the five tabs: no error, no missing photo, nothing wider than the screen. Not tried: a real iPhone, map tiles and weather (no network here).
+**Tests** (after merging main fb88fec): `build.ps1` refuses nothing; `prova-componi` 130 of 130, `prova-voli` 110 of 110, `prova-costi` 18 of 18. **`prova-abbina` 21 of 22, one is red**: "quando non c'è niente, un viaggio vicino si trova sempre". It finds no mistake (0 and 0), but it also wants to meet at least once two small changes next to big single ones (`coppie > 0`). With ten more routes that never happens: tried on all the 3,533 answers without a trip, 0 without a near trip, 0 wrong changes, 0 pairs. The test belongs to the app chat and was not touched: it needs a small made-up catalogue for that case. In the browser at 390 x 844: every route in two months, one with effort 1 and one with 2 or 3, preview with all the days, trip created with a false database, all the days and the five tabs: no error, no missing photo, nothing wider than the screen. Not tried: a real iPhone, map tiles and weather (no network here).
 
 **Seen in the app, not touched:** the length of daylight can read "16h60" instead of "17h00" (`no-fiordi-piano`, 7 May 2027).
 

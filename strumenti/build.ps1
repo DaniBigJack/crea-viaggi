@@ -3,7 +3,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $utf8 = New-Object Text.UTF8Encoding($false)
 $skipDir = '^(strumenti|documenti|\.[^/]+)/'
 $skip = @('sw.js', 'CLAUDE.md', 'README.md')
-$onUse = '^(catalogo/[^/]+/|catalogo/(indice|regole)\.json$|vendor/|audio/)'   # not saved at install: destinations are saved when they are opened, the rest is heavy or already in sommario.json
+$onUse = '^(catalogo/[^/]+/|catalogo/(indice|regole)\.json$|vendor/|audio/|icons/anteprima)'   # not saved at install: destinations are saved when they are opened, the rest is heavy or already in sommario.json
 
 # the catalogue is checked first: nothing is written if an entry is refused
 & (Get-Process -Id $PID).Path -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot/valida.ps1" -Brief
