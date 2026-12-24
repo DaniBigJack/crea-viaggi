@@ -1,4 +1,924 @@
 {
   "format": 2,
-  "drafts": []
+  "drafts": [
+    {
+      "id": "fi-arktikum",
+      "destination": "lapponia-finlandese",
+      "base": "rovaniemi",
+      "name": "Arktikum, il museo dell'Artico",
+      "category": "museo",
+      "ll": [
+        66.5098,
+        25.7147
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 22,
+      "cost_note": "22 € gli adulti, 10 € da 7 a 17 anni, gratis sotto i 7 anni. Con il Culture Pass da 30 € si entra anche al Korundi, entro 7 giorni.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "10:00",
+        "15:30"
+      ],
+      "warning": "Dal 1° marzo è chiuso il lunedì. Chiuso anche il 24 dicembre. I biglietti si vendono fino a un'ora prima della chiusura, che è alle 18.",
+      "text": "Due musei in uno, sulla riva dell'Ounasjoki: il centro scientifico racconta come si vive nell'Artico e come sta cambiando, il museo della regione racconta la storia della Lapponia. C'è un film di dieci minuti sulle stagioni. I materiali vengono da qui: pavimenti di pino e granito, sedie di betulla e pelle di renna.",
+      "art": "arktikum",
+      "chapter": "arktikum",
+      "level": "researched",
+      "sources": [
+        "https://arktikum.fi/en/visit/opening-hours/",
+        "https://arktikum.fi/en/visit/tickets/",
+        "https://arktikum.fi/en/explore/exhibitions/",
+        "https://arktikum.fi/en/explore/environment-architecture/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-giardino-artico",
+      "destination": "lapponia-finlandese",
+      "base": "rovaniemi",
+      "name": "Il giardino artico, aspettando l'aurora",
+      "category": "cielo",
+      "ll": [
+        66.5113,
+        25.7135
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "warning": "Sul fiume gelato in centro camminare è pericoloso e vietato: si resta sul sentiero.",
+      "text": "Un parco di circa sette ettari sul fiume, davanti all'Arktikum. D'inverno è coperto di neve e resta una passeggiata facile, a pochi minuti dal centro. Con il cielo buio e sereno è uno dei posti migliori della città per cercare l'aurora. Se non arriva, restano la neve, il fiume e il silenzio.",
+      "art": "aurora_fiume",
+      "chapter": "giardino-artico",
+      "level": "researched",
+      "sources": [
+        "https://arktikum.fi/en/explore/environment-architecture/",
+        "https://www.visitrovaniemi.fi/love/northern-lights/",
+        "https://www.visitrovaniemi.fi/safety-instructions/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-aalto",
+      "destination": "lapponia-finlandese",
+      "base": "rovaniemi",
+      "name": "La città disegnata come una renna",
+      "category": "citta",
+      "ll": [
+        66.4989,
+        25.7205
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "warning": "I marciapiedi sono spesso ghiacciati: servono i ramponcini.",
+      "text": "Nel 1944 il 90% del centro fu distrutto. L'architetto Alvar Aalto la ridisegnò con le strade a forma di corna di renna: il campo sportivo è l'occhio. Si cammina nella piazza con la biblioteca (1965), il teatro Lappia e il municipio, poi si cerca in Koskikatu 20 il suo rilievo di bronzo con l'aurora e un salmone.",
+      "art": "citta",
+      "chapter": "aalto",
+      "level": "researched",
+      "sources": [
+        "https://www.visitrovaniemi.fi/alvar-aalto-architecture-in-rovaniemi/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-korundi",
+      "destination": "lapponia-finlandese",
+      "base": "rovaniemi",
+      "name": "Korundi, l'arte nel deposito delle corriere",
+      "category": "museo",
+      "ll": [
+        66.501,
+        25.7182
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": null,
+      "cost_note": "Prezzo del solo Korundi non trovato. Il Culture Pass con l'Arktikum costa 30 €.",
+      "optional": true,
+      "alternative": "Una pausa al caldo in un caffè del centro, oppure più tempo all'Arktikum.",
+      "weather": false,
+      "warning": "Gli orari non sono stati trovati su una pagina ufficiale: si controllano su korundi.fi prima di andare.",
+      "text": "Era il deposito dei camion della posta: è uno degli edifici più vecchi di Rovaniemi e ha superato la guerra. Oggi ospita il museo d'arte della città, con mostre di artisti finlandesi e del nord, e l'orchestra da camera della Lapponia. È un buon riparo nei giorni di grande freddo.",
+      "art": "citta",
+      "chapter": "korundi",
+      "level": "researched",
+      "sources": [
+        "https://www.visitrovaniemi.fi/attraction/korundi-house-culture/",
+        "https://arktikum.fi/en/visit/tickets/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-ounasvaara",
+      "destination": "lapponia-finlandese",
+      "base": "rovaniemi",
+      "name": "Il sentiero d'inverno di Ounasvaara",
+      "category": "panorama",
+      "ll": [
+        66.5045,
+        25.77
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "open": [
+        "09:30",
+        "12:30"
+      ],
+      "warning": "Può essere ghiacciato: servono ramponcini. Si seguono i segni del sentiero invernale, diversi da quelli degli altri percorsi, e non si cammina sulle piste da sci.",
+      "walk": {
+        "km": 6,
+        "up_m": null,
+        "hours": 2.5
+      },
+      "text": "La collina di fronte alla città, dall'altra parte del ponte. Un sentiero segnato e battuto sale nel bosco fino a una torre a circa 160 metri, con la vista su Rovaniemi e sul fiume Kemijoki. Lungo la strada ci sono due ripari con il posto per il fuoco. In tutto sono circa 6 chilometri.",
+      "art": "bosco",
+      "chapter": "ounasvaara",
+      "level": "researched",
+      "sources": [
+        "https://www.visitrovaniemi.fi/attraction/ounasvaaran-year-round-winter-trail/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-circolo-polare",
+      "destination": "lapponia-finlandese",
+      "base": "rovaniemi",
+      "name": "La linea del Circolo polare",
+      "category": "citta",
+      "ll": [
+        66.5436,
+        25.8472
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Attraversare la linea è gratis. Le attività del villaggio si pagano a parte.",
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "text": "Una linea a terra segna il Circolo polare artico: si passa da una parte all'altra con un passo. È dentro il villaggio di Babbo Natale, pieno di negozi. Si può venire solo per la linea e per spedire una cartolina, senza comprare altro. Ci arriva anche il bus 8 dalla città.",
+      "art": "linea",
+      "chapter": "circolo-polare",
+      "level": "researched",
+      "sources": [
+        "https://www.visitrovaniemi.fi/attraction/santa-claus-village/",
+        "https://www.visitrovaniemi.fi/public-transportation/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-vikakongas",
+      "destination": "lapponia-finlandese",
+      "base": "rovaniemi",
+      "name": "Le rapide che non gelano",
+      "category": "neve",
+      "ll": [
+        66.6032,
+        26.1123
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": true,
+      "alternative": "Una passeggiata nel giardino artico di giorno, lungo il fiume.",
+      "weather": true,
+      "open": [
+        "10:00",
+        "12:30"
+      ],
+      "warning": "Vicino alle rapide il ghiaccio è sottile e le rocce scivolano: si resta sul sentiero. Prima di partire si guarda l'orario del bus di ritorno, perché le corse sono poche.",
+      "walk": {
+        "km": null,
+        "up_m": null,
+        "hours": 2
+      },
+      "text": "A 25 chilometri dalla città il fiume Raudanjoki corre tra le rapide, e un ponte sospeso lo attraversa. D'inverno il sentiero non è curato, ma sui tratti più usati la neve è di solito battuta. Si cammina finché si vuole tra pini e isole, poi si torna indietro. I bus per Sodankylä e Kemijärvi fermano a Vikajärvi, a 200 metri.",
+      "art": "rapide",
+      "chapter": "vikakongas",
+      "level": "researched",
+      "sources": [
+        "https://www.luontoon.fi/en/destinations/arctic-circle-hiking-area",
+        "https://www.luontoon.fi/en/destinations/arctic-circle-hiking-area/activities-and-trails/hiking-and-outdoor-recreation",
+        "https://www.visitrovaniemi.fi/attraction/arctic-circle-hiking-area/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-saariselka-bosco",
+      "destination": "lapponia-finlandese",
+      "base": "saariselka",
+      "name": "Nel bosco innevato di Saariselkä",
+      "category": "neve",
+      "ll": [
+        68.418,
+        27.42
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "open": [
+        "10:00",
+        "13:00"
+      ],
+      "warning": "Non si cammina sulle piste da fondo. La mappa mostra quali sentieri sono battuti; con nebbia o vento si resta nel bosco, vicino al villaggio.",
+      "text": "Il villaggio è alla porta del parco nazionale Urho Kekkonen, che arriva fino al confine russo. I sentieri invernali curati partono dalle case: si cammina, si va con le ciaspole o in bici tra i pini carichi di neve. Non c'è una cima da raggiungere: si va e si torna quando si vuole.",
+      "art": "bosco",
+      "chapter": "saariselka-bosco",
+      "level": "researched",
+      "sources": [
+        "https://www.luontoon.fi/en/destinations/urho-kekkonen-national-park/activities-and-trails/hiking-and-outdoor-recreation",
+        "https://laplandnorth.fi/en/skiing-tracks-and-winter-trails/",
+        "https://laplandnorth.fi/en/destinations/saariselka/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-kaunispaa",
+      "destination": "lapponia-finlandese",
+      "base": "saariselka",
+      "name": "Kaunispää, la terrazza sulle colline",
+      "category": "panorama",
+      "ll": [
+        68.4338,
+        27.4455
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Il panorama è gratis. Taxi, impianto e slittino si pagano a parte: prezzi non trovati.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "10:00",
+        "13:00"
+      ],
+      "warning": "In cima il vento fa sentire molto più freddo: ci si copre il viso e si resta poco.",
+      "text": "Una collina aperta sopra Saariselkä: si sale in taxi, con l'impianto da sci o a piedi. In cima lo sguardo arriva lontano sulle colline bianche, e c'è un ristorante per scaldarsi. Accanto agli impianti comincia la pista per slittino più lunga della Finlandia.",
+      "art": "collina",
+      "chapter": "kaunispaa",
+      "level": "researched",
+      "sources": [
+        "https://laplandnorth.fi/en/destinations/saariselka/",
+        "https://laplandnorth.fi/en/company/kaunispaan-huippu/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-kiilopaa",
+      "destination": "lapponia-finlandese",
+      "base": "saariselka",
+      "name": "La salita a Kiilopää",
+      "category": "panorama",
+      "ll": [
+        68.351,
+        27.496
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 3,
+      "difficulty": 3,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": true,
+      "alternative": "Una passeggiata breve tra gli alberi intorno al centro, poi una zuppa calda.",
+      "weather": true,
+      "open": [
+        "10:00",
+        "11:30"
+      ],
+      "warning": "Sopra gli alberi i segnali possono essere coperti di neve. Con vento, nebbia o freddo forte non si sale. Si dice al centro escursioni dove si va e a che ora si torna.",
+      "walk": {
+        "km": 4,
+        "up_m": null,
+        "hours": 3
+      },
+      "text": "Dal centro escursioni un sentiero segnato sale per 2 chilometri fino ai 546 metri di Kiilopää, dove gli alberi finiscono e resta solo il bianco. L'ultimo tratto è il più ripido e ha dei gradini. Si torna dalla stessa parte, e a valle c'è la sauna di fumo. Le ciaspole si affittano al centro.",
+      "art": "collina",
+      "chapter": "kiilopaa",
+      "level": "researched",
+      "sources": [
+        "https://www.luontoon.fi/en/trails/kiirunapolku-circle-trail-sodankyla-183594-en",
+        "https://laplandnorth.fi/en/destinations/kiilopaa/",
+        "https://laplandnorth.fi/en/company/fell-centre-kiilopaa/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-savusauna",
+      "destination": "lapponia-finlandese",
+      "base": "saariselka",
+      "name": "La sauna di fumo di Kiilopää",
+      "category": "sauna",
+      "ll": [
+        68.3515,
+        27.489
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 29,
+      "cost_note": "29 € gli adulti, 14,50 € i bambini. Costume e asciugamano si portano da casa o si affittano a 5 € l'uno. Si prenota online per la settimana in corso; il biglietto non si annulla e non si sposta.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "14:30",
+        "19:00"
+      ],
+      "closed_days": [
+        7
+      ],
+      "warning": "Chi ha problemi di salute o aspetta un bambino chiede prima al medico. Il bagno gelido non è obbligatorio. Sono comode le ciabatte da acqua.",
+      "text": "In Finlandia ci sono più di tre milioni di saune: più delle automobili. Questa è una delle più famose, scaldata a legna alla maniera antica, con un calore morbido. È accanto al ruscello Kiilopuro, e chi vuole entra nell'acqua gelida tra un giro e l'altro. Si va in costume, insieme alla gente del posto e ai camminatori.",
+      "art": "sauna",
+      "chapter": "savusauna",
+      "level": "researched",
+      "sources": [
+        "https://laplandnorth.fi/en/company/kuurakaltio-smoke-sauna-fell-centre-kiilopaa/",
+        "https://kiilopaa.johku.com/en_US/sauna-world",
+        "https://www.visitrovaniemi.fi/finnish-sauna-culture/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-tankavaara",
+      "destination": "lapponia-finlandese",
+      "base": "saariselka",
+      "name": "Il museo dell'oro di Tankavaara",
+      "category": "museo",
+      "ll": [
+        68.187,
+        27.105
+      ],
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": null,
+      "cost_note": "Prezzo non trovato. Le prove con il piatto si prenotano.",
+      "optional": true,
+      "alternative": "Un'altra passeggiata nel bosco di Saariselkä.",
+      "weather": false,
+      "open": [
+        "11:00",
+        "14:30"
+      ],
+      "closed_days": [
+        6,
+        7
+      ],
+      "warning": "D'inverno apre solo dal lunedì al venerdì, dalle 11 alle 16. I bus sono pochi: prima si guarda l'orario del ritorno.",
+      "text": "Nel 1868 lungo il fiume Ivalojoki cominciò la corsa all'oro della Lapponia. Questo museo la racconta, insieme a quella di altri venti Paesi, dall'antica Roma al Klondike. Si può provare a cercare l'oro con il piatto tutto l'anno, con una guida: quello che si trova si tiene.",
+      "art": "oro",
+      "chapter": "tankavaara",
+      "level": "researched",
+      "sources": [
+        "https://laplandnorth.fi/en/company/gold-museum/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-siida",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "Siida, il museo dei sami",
+      "category": "sami",
+      "ll": [
+        68.9109,
+        27.0137
+      ],
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 18,
+      "cost_note": "18 € gli adulti, 7 € da 7 a 17 anni, gratis fino a 6 anni. 36 € la famiglia.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "10:00",
+        "14:30"
+      ],
+      "closed_days": [
+        7
+      ],
+      "warning": "D'inverno è chiuso la domenica. Il 24 dicembre apre dalle 10 alle 14, il 25 dalle 12 alle 17.",
+      "text": "Il posto dove i sami raccontano sé stessi. La mostra si chiama \"Queste terre sono i nostri figli\", dal verso di un poeta sami di Inari, e unisce la natura del nord e la vita di chi la abita, stagione per stagione. Le stagioni qui sono otto. C'è anche un ristorante con pranzo.",
+      "art": "siida",
+      "chapter": "siida",
+      "level": "researched",
+      "sources": [
+        "https://siida.fi/en/visitors/",
+        "https://siida.fi/en/visitors/arriving-at-siida/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-siida-aperto",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "Le case dei sami nella neve",
+      "category": "sami",
+      "ll": [
+        68.912,
+        27.0165
+      ],
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Si visita con il biglietto di Siida, negli stessi orari.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "10:00",
+        "13:30"
+      ],
+      "closed_days": [
+        7
+      ],
+      "warning": "D'inverno apre solo se il tempo lo permette. Si resta sul sentiero: sotto la neve c'è un sito archeologico.",
+      "text": "Dietro il museo un sentiero di 800 metri, a forma di laccio da renne, passa tra una cinquantina di costruzioni: tende, dispense, case di torba e una fattoria intera. In una vecchia capanna usata come tribunale ci sono ancora le firme di chi aspettava la sentenza. Nel 1963 fu il primo museo sami dei Paesi nordici.",
+      "art": "capanna",
+      "chapter": "siida-aperto",
+      "level": "researched",
+      "sources": [
+        "https://siida.fi/en/the-sami-museum/open-air-museum/",
+        "https://siida.fi/en/visitors/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-sajos",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "Sajos, la casa del parlamento sami",
+      "category": "sami",
+      "ll": [
+        68.9056,
+        27.019
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": null,
+      "cost_note": "Le visite guidate si prenotano: prezzo e orari non trovati.",
+      "optional": true,
+      "alternative": "Una passeggiata nel villaggio e una visita ai negozi di artigianato sami.",
+      "weather": false,
+      "warning": "È un luogo di lavoro: prima di andare si telefona o si scrive per sapere quando si può entrare.",
+      "text": "Qui si riunisce il parlamento dei sami di Finlandia, 21 persone elette ogni quattro anni. In sami di Inari \"sajos\" vuol dire base, posto dove fermarsi. Dentro ci sono anche sale per incontri ed eventi e un caffè, Čaiju, aperto nei giorni feriali. È la cultura sami di oggi, non quella delle cartoline.",
+      "art": "siida",
+      "chapter": "sajos",
+      "level": "researched",
+      "sources": [
+        "https://samediggi.fi/en/sami-cultural-centre-sajos/",
+        "https://laplandnorth.fi/en/company/sami-cultural-centre-sajos/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-lago-inari",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "Il lago Inari, di sera",
+      "category": "cielo",
+      "ll": [
+        68.908,
+        27.033
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "warning": "Si resta a riva: sul ghiaccio non si va da soli, anche se ci sono impronte.",
+      "text": "Lo chiamano il mare dei sami: è il terzo lago della Finlandia e ha 3.318 isole. Una di queste, Ukonsaari, è un luogo sacro. Di sera, dalla riva del villaggio, c'è solo buio e neve, e il cielo si apre su tutto il lago. Con le notti serene qui l'aurora è frequente, ma non si può prenotare.",
+      "art": "aurora_lago",
+      "chapter": "lago-inari",
+      "level": "researched",
+      "sources": [
+        "https://laplandnorth.fi/en/destinations/inari/",
+        "https://laplandnorth.fi/en/northernlights/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-juutua",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "Il sentiero illuminato dello Juutua",
+      "category": "neve",
+      "ll": [
+        68.904,
+        27.01
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "open": "any",
+      "warning": "Il ponte sospeso di Jäniskoski è chiuso fino a nuovo avviso (dicembre 2026): si resta sull'anello e si torna. Vicino all'acqua il ghiaccio è pericoloso.",
+      "text": "Il fiume Juutua arriva dalle colline ed entra nel lago proprio a Inari. L'anello lungo il fiume è curato anche d'inverno e ha le luci, quindi si cammina anche quando il sole non si vede. I pannelli raccontano la pesca e i viaggiatori passati di qui. Più a monte ci sono le rapide che non gelano.",
+      "art": "rapide",
+      "chapter": "juutua",
+      "level": "researched",
+      "sources": [
+        "https://www.luontoon.fi/en/destinations/inari-hiking-area/activities-and-trails/hiking-and-outdoor-recreation",
+        "https://www.luontoon.fi/en/destinations/inari-hiking-area"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-renne",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "A casa di chi alleva le renne",
+      "category": "animali",
+      "ll": [
+        68.9,
+        27.05
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": null,
+      "cost_note": "Prezzo da chiedere alla famiglia. Si prenota almeno il giorno prima.",
+      "optional": true,
+      "alternative": "Una passeggiata sul sentiero illuminato dello Juutua, o più tempo al museo Siida.",
+      "weather": false,
+      "warning": "Non si corre e non si tocca niente senza chiedere: spaventare le renne è vietato dalla legge. Le foto alle persone si chiedono.",
+      "guide": true,
+      "text": "Allevare renne è un mestiere che nelle famiglie sami passa dai genitori ai figli. D'inverno alcune famiglie aprono la porta: si dà da mangiare agli animali, si beve un caffè vicino al fuoco e si parla di come si vive davvero. Le visite si decidono secondo quello che serve agli animali.",
+      "art": "renna",
+      "chapter": "renne",
+      "level": "researched",
+      "sources": [
+        "https://laplandnorth.fi/en/company/reindeer-farm-renniina-inari/",
+        "https://laplandnorth.fi/en/company/reindeer-farm-petri-mattus/",
+        "https://matkailu.samediggi.fi/en/visitor-guidance/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-varkaankuru",
+      "destination": "lapponia-finlandese",
+      "base": "akaslompolo",
+      "name": "La gola di Varkaankuru con le ciaspole",
+      "category": "neve",
+      "ll": [
+        67.5892,
+        24.2041
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 2,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "open": [
+        "10:00",
+        "12:30"
+      ],
+      "warning": "Ci sono brevi salite ripide: con il ghiaccio servono ciaspole o ramponcini, e i bastoncini.",
+      "walk": {
+        "km": 3.2,
+        "up_m": null,
+        "hours": 2
+      },
+      "text": "È la passeggiata giusta per provare le ciaspole. Dietro il vecchio centro visitatori Kellokas i pali con i riflessi blu portano tra grandi abeti fino a una gola con un ruscello e a una capanna con il posto per il fuoco: circa un chilometro e mezzo, poi si torna. Nei giorni più freddi spesso qui fa meno freddo che in paese.",
+      "art": "ciaspole",
+      "chapter": "varkaankuru",
+      "level": "researched",
+      "sources": [
+        "https://www.luontoon.fi/en/trails/varkaankuru-winter-trail-kolari-191054-en",
+        "https://yllas.fi/en/activity/snowshoeing-and-walking/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-kuertunturi",
+      "destination": "lapponia-finlandese",
+      "base": "akaslompolo",
+      "name": "Kuertunturi e le sette colline",
+      "category": "panorama",
+      "ll": [
+        67.605,
+        24.09
+      ],
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "duration_h": 4,
+      "difficulty": 3,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": true,
+      "alternative": "Una passeggiata sui sentieri invernali intorno al villaggio, con una sosta in un caffè nel bosco.",
+      "weather": true,
+      "open": [
+        "10:00",
+        "11:00"
+      ],
+      "warning": "In cima vento e nebbia arrivano in fretta e i segni possono sparire sotto la neve: con tempo incerto ci si ferma nel bosco. Dal villaggio la salita è un po' più corta; il giro completo con il caffè è di 11 chilometri. Gli orari del caffè si controllano prima.",
+      "walk": {
+        "km": 6,
+        "up_m": null,
+        "hours": 4
+      },
+      "text": "Un sentiero per ciaspole sale nel bosco fino a una cima larga e bianca. Da lì si vedono le sette colline intorno ad Äkäslompolo: Ylläs, Kesänki, Lainio, Kukas, Pyhä, Aakenus e Kuer. Chi parte dal parcheggio di Velhonkota, sul fiume, al ritorno trova un caffè di legno con le ciambelle e la cioccolata calda.",
+      "art": "ciaspole",
+      "chapter": "kuertunturi",
+      "level": "researched",
+      "sources": [
+        "https://yllas.fi/en/one-of-yllas-most-scenic-snowshoe-trails-the-path-to-kuertunturi/",
+        "https://yllas.fi/en/activity/snowshoeing-and-walking/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-lago-akaslompolo",
+      "destination": "lapponia-finlandese",
+      "base": "akaslompolo",
+      "name": "Il lago di Äkäslompolo sotto il cielo",
+      "category": "cielo",
+      "ll": [
+        67.603,
+        24.156
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "warning": "Si resta a riva: sul ghiaccio non si va da soli, anche se ci sono impronte.",
+      "text": "Il lago è accanto al villaggio ed è aperto verso nord, dove di solito compare l'aurora. Le ore più probabili sono intorno a mezzanotte, e le previsioni sbagliano spesso. In finlandese si dice revontulet, fuochi della volpe: la coda di una volpe che accende la neve. Per i sami era lo spruzzo di una balena.",
+      "art": "aurora_lago",
+      "chapter": "lago-akaslompolo",
+      "level": "researched",
+      "sources": [
+        "https://yllas.fi/en/activity/northern-lights/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-yllas-cima",
+      "destination": "lapponia-finlandese",
+      "base": "akaslompolo",
+      "name": "In cima a Ylläs con la cabinovia",
+      "category": "panorama",
+      "ll": [
+        67.553,
+        24.25
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": null,
+      "cost_note": "Prezzo della cabinovia non trovato. Il biglietto giornaliero dello Ski Bus costa 15 €, una corsa 8,50 €.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "10:00",
+        "13:30"
+      ],
+      "warning": "Con vento forte la cabinovia si ferma. In cima il freddo è molto più duro che in paese.",
+      "text": "Da Ylläsjärvi una cabinovia sale in meno di dieci minuti sulla collina più nota della zona, anche senza sci. In alto ci sono una grande altalena e un bar per la cioccolata calda; intorno, le colline del parco nazionale più visitato della Finlandia. Lo Ski Bus collega i due villaggi agli impianti.",
+      "art": "cabina",
+      "chapter": "yllas-cima",
+      "level": "researched",
+      "sources": [
+        "https://yllas.fi/en/activities/families/",
+        "https://yllas.fi/en/activity/national-park/",
+        "https://yllas.fi/en/info/getting-around-in-yllas/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-rumakuru",
+      "destination": "lapponia-finlandese",
+      "base": "saariselka",
+      "name": "La gola di Rumakuru",
+      "category": "neve",
+      "text": "Una gola stretta con due capanne, su un anello di 15 chilometri. D'inverno le pareti possono scaricare valanghe: non la proponiamo finché non troviamo una fonte che dica come andarci in sicurezza.",
+      "level": "researched",
+      "sources": [
+        "https://www.luontoon.fi/en/trails/rumakuru-circle-trail-inari-188732-en"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-pielpajarvi",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "La chiesa di Pielpajärvi",
+      "category": "neve",
+      "text": "Una chiesa di legno del Settecento sola nel bosco, dove un tempo c'era il villaggio d'inverno. Il sentiero non è curato con la neve: è una meta per i mesi senza neve, oppure con una guida.",
+      "level": "researched",
+      "sources": [
+        "https://www.luontoon.fi/en/trails/the-pielpajarvi-wilderness-church-trail-inari-10637-en",
+        "https://laplandnorth.fi/en/destinations/inari/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-otsamo",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "La collina di Otsamo",
+      "category": "panorama",
+      "text": "Nove chilometri da Inari fino a una cima di 418 metri, con la vista sul lago. D'inverno è una gita lunga con gli sci: mancano le condizioni del sentiero a piedi.",
+      "level": "researched",
+      "sources": [
+        "https://www.luontoon.fi/en/destinations/inari-hiking-area/activities-and-trails/hiking-and-outdoor-recreation"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-kellokas",
+      "destination": "lapponia-finlandese",
+      "base": "akaslompolo",
+      "name": "Il belvedere dietro Kellokas",
+      "category": "cielo",
+      "text": "Un sentiero facile porta al bordo di una palude, con le colline di fronte e il cielo aperto a nord. Il centro visitatori ha cambiato proprietario: mancano gli orari nuovi.",
+      "level": "researched",
+      "sources": [
+        "https://yllas.fi/en/activities/accessible/",
+        "https://yllas.fi/en/aurora-season-begins-5-autumn-sky-spots-in-yllas/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-kesankijarvi",
+      "destination": "lapponia-finlandese",
+      "base": "akaslompolo",
+      "name": "Il lago Kesänkijärvi",
+      "category": "neve",
+      "text": "Un lago ai piedi delle colline, con un sentiero invernale dove si tirano anche gli slittini. Mancano la lunghezza a piedi d'inverno e gli orari del caffè.",
+      "level": "researched",
+      "sources": [
+        "https://yllas.fi/en/activities/families/",
+        "https://yllas.fi/en/activities/accessible/"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ]
 }
