@@ -1,0 +1,40 @@
+{
+  "format": 2,
+  "links": [
+    {
+      "id": "es-nave-gomera",
+      "by": "ferry",
+      "from": "los-cristianos",
+      "to": "san-sebastian",
+      "both_ways": true,
+      "hours": 2,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": true,
+      "cost_eur": 44.03,
+      "cost_note": "Da 44,03 € a persona per i non residenti, sola andata, senza auto (2026).",
+      "book_ahead": true,
+      "operator": "Fred. Olsen Express",
+      "text": "Cinquanta minuti di mare, fino a cinque partenze al giorno: gli orari si scelgono quando si prenota. Nel tempo c'è un'ora per salire a bordo e scendere. L'auto a noleggio resta a Los Cristianos e a San Sebastián se ne prende un'altra: gli uffici sono accanto al porto.",
+      "warning": "Con mare grosso le navi possono fermarsi. La nave porta anche le auto, ma prima si chiede alla compagnia di noleggio se la macchina può cambiare isola.",
+      "sources": [
+        "https://www.fredolsen.es/en/fast-ferry-la-gomera-tenerife-tenerife-la-gomera",
+        "https://en.wikivoyage.org/wiki/La_Gomera",
+        "https://lagomera.travel/en/how-to-get-la-gomera/"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ]
+}

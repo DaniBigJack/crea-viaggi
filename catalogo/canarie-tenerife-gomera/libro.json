@@ -1,0 +1,326 @@
+{
+  "format": 2,
+  "style": "hr",
+  "cover": [
+    "Il libro delle storie",
+    "Leggende e curiosità delle Canarie, un capitolo per luogo."
+  ],
+  "animal": {
+    "k": "dalmata",
+    "testo": "Sul retro del libro, un cane: il nome Canarie viene probabilmente dal latino Canariae Insulae, le isole dei cani."
+  },
+  "plates": {
+    "los-cristianos": [
+      "porto",
+      1
+    ],
+    "balene": [
+      "balena",
+      0
+    ],
+    "el-medano": [
+      "monterosso",
+      0
+    ],
+    "los-gigantes": [
+      "scogliere",
+      0
+    ],
+    "masca": [
+      "masca",
+      0
+    ],
+    "barranco-masca": [
+      "masca",
+      1
+    ],
+    "roques-belvedere": [
+      "teide",
+      0
+    ],
+    "roques-giro": [
+      "teide",
+      1
+    ],
+    "teleferico": [
+      "funivia",
+      0
+    ],
+    "stelle": [
+      "stelle",
+      0
+    ],
+    "vilaflor": [
+      "pini",
+      0
+    ],
+    "paisaje-lunar": [
+      "pini",
+      1
+    ],
+    "garachico": [
+      "garachico",
+      0
+    ],
+    "icod-drago": [
+      "drago",
+      0
+    ],
+    "la-orotava": [
+      "balconi",
+      0
+    ],
+    "puerto-de-la-cruz": [
+      "porto",
+      0
+    ],
+    "giardino-botanico": [
+      "giardino",
+      0
+    ],
+    "la-laguna": [
+      "balconi",
+      1
+    ],
+    "santa-cruz": [
+      "auditorio",
+      0
+    ],
+    "anaga-sentidos": [
+      "laurisilva",
+      0
+    ],
+    "anaga-enigmi": [
+      "laurisilva",
+      1
+    ],
+    "san-sebastian": [
+      "torre",
+      0
+    ],
+    "los-roques": [
+      "roques",
+      0
+    ],
+    "alto-garajonay": [
+      "laurisilva",
+      0
+    ],
+    "laguna-grande": [
+      "laurisilva",
+      1
+    ],
+    "el-cedro": [
+      "laurisilva",
+      0
+    ],
+    "hermigua": [
+      "banani",
+      0
+    ],
+    "agulo-abrante": [
+      "vetro",
+      0
+    ],
+    "vallehermoso": [
+      "banani",
+      1
+    ],
+    "arure": [
+      "roques",
+      1
+    ],
+    "valle-gran-rey": [
+      "nera",
+      0
+    ]
+  },
+  "chapters": {
+    "los-cristianos": {
+      "t": "La porta delle isole",
+      "s": "Dal porto di Los Cristianos partono ogni giorno le navi per La Gomera, La Palma e El Hierro: per chi va nelle isole più piccole il viaggio comincia qui. Intorno c'è un paese vero, dove la gente del posto si mescola a chi è in vacanza. La sera ci si siede sul lungomare e si guardano arrivare le luci delle navi.",
+      "f": "La spiaggia è lunga 345 metri: si attraversa in cinque minuti.",
+      "checked": true
+    },
+    "balene": {
+      "t": "I vicini di casa del mare",
+      "s": "I globicefali non sono di passaggio: a sud-ovest di Tenerife ci vivono tutto l'anno, in famiglia, insieme ai tursiopi. Per mangiare scendono fino a mille metri, nel buio completo, e restano sotto più di venti minuti. Poi tornano su a respirare e a riposare, e le barche si fermano a guardarli da lontano.",
+      "f": "In queste acque sono state contate 21 specie, dalla balenottera azzurra all'orca.",
+      "checked": true
+    },
+    "el-medano": {
+      "t": "Il paese del vento",
+      "s": "Quasi ovunque il vento rovina una giornata di mare. A El Médano la fa cominciare: quando soffia, la baia si riempie di vele e di aquiloni colorati, e arrivano campioni da tutto il mondo. A guardare tutto dall'alto c'è la Montaña Roja, un vulcano rosso con i piedi nell'acqua.",
+      "f": "La Montaña Roja è alta 171 metri ed è una riserva naturale di 166 ettari.",
+      "checked": true
+    },
+    "los-gigantes": {
+      "t": "Il Muro dell'Inferno",
+      "s": "I Guanci, gli abitanti di Tenerife prima degli spagnoli, davano un nome alle cose che facevano paura. Queste pareti nere, dritte sull'acqua, le chiamavano Muro dell'Inferno. Da sotto si capisce perché: sono alte più di 600 metri, come due Torri Eiffel una sull'altra.",
+      "f": "Le barche per vedere balene e delfini partono anche dal porticciolo sotto le scogliere.",
+      "checked": true
+    },
+    "masca": {
+      "t": "Il villaggio perduto",
+      "s": "Fino agli anni Ottanta a Masca non arrivava nessuna strada. Si andava a piedi, con il cavallo o con l'asino, e per questo la chiamavano il villaggio perduto. Si racconta anche che fosse un covo di pirati. È una bella storia, ma nessuno ha mai trovato una prova.",
+      "f": "A Masca abitano circa cento persone, a 650 metri di altezza.",
+      "checked": true
+    },
+    "barranco-masca": {
+      "t": "Una gola a senso unico",
+      "s": "La gola di Masca si può camminare solo in una direzione: verso il mare. In cinque chilometri si scende da un villaggio di montagna a una spiaggia, tra pareti che lasciano vedere solo una striscia di cielo. Alla fine non c'è una strada: c'è una barca, se il mare lo permette.",
+      "f": "Prima di partire ognuno riceve un casco.",
+      "checked": true
+    },
+    "roques-belvedere": {
+      "t": "Il gigante chiuso nel vulcano",
+      "s": "Per i Guanci il Teide era Echeyde, e dentro ci viveva Guayota, uno spirito cattivo. Un giorno Guayota rapì il sole e il mondo restò al buio. Gli uomini chiesero aiuto ad Achamán, il dio del cielo, che liberò la luce e chiuse Guayota dentro la montagna. Quando il vulcano brontola, è lui.",
+      "f": "Il Roque Cinchado, la roccia più famosa, era disegnato sulla banconota da mille pesetas.",
+      "checked": true
+    },
+    "roques-giro": {
+      "t": "La cattedrale e la cascata",
+      "s": "Intorno ai Roques de García tutto ha un nome. C'è la Cattedrale, una rupe con le guglie di pietra, e c'è la Cascata: non è acqua, ma lava molto liquida che un giorno è scesa di corsa e si è fermata per sempre. Camminandoci accanto sembra ancora in movimento.",
+      "f": "Il muro delle Cañadas, che chiude la conca, è alto fino a 600 metri.",
+      "checked": true
+    },
+    "teleferico": {
+      "t": "Otto minuti nel cielo",
+      "s": "In meno di otto minuti la cabina sale di 1.200 metri. Fuori dal finestrino la lava cambia colore: nera, rossa, ocra. Lassù l'aria è più sottile e si cammina piano. Per proteggere la montagna ognuno può restare solo un'ora, poi tocca a qualcun altro.",
+      "f": "Ogni cabina porta al massimo 44 persone.",
+      "checked": true
+    },
+    "stelle": {
+      "t": "Il cielo più vicino",
+      "s": "Quando i Guanci guardavano in alto da quassù, vedevano quello che vediamo noi: migliaia di stelle. Non per caso sul Teide c'è un grande osservatorio, aperto nel 1964. Con il telescopio un puntino diventa un pianeta, e una nuvoletta chiara un gruppo di stelle.",
+      "f": "L'osservatorio del Teide è a 2.390 metri di altezza.",
+      "checked": true
+    },
+    "vilaflor": {
+      "t": "Il pino più grande",
+      "s": "Vilaflor è il paese più alto di Tenerife, sul fianco del vulcano. L'acqua delle sue sorgenti finisce nelle bottiglie di tutta l'isola. Subito fuori, sulla strada per il Teide, c'è un pino così grande che nessuno riesce ad abbracciarlo da solo: lo chiamano Pino Gordo, il pino grasso.",
+      "f": "Il Pino Gordo è alto circa 60 metri.",
+      "checked": true
+    },
+    "paisaje-lunar": {
+      "t": "La luna dietro la pineta",
+      "s": "Per secoli chi andava dal sud al nord dell'isola passava di qui, sul Camino de Chasna. In mezzo ai pini, all'improvviso, la terra diventa chiara e si alza in colonne e cappucci. Non è la luna: è il vulcano, che ha lasciato qui le sue forme più strane.",
+      "f": "Il sentiero sale fino a 1.964 metri.",
+      "checked": true
+    },
+    "garachico": {
+      "t": "Il paese che rinacque dalla lava",
+      "s": "Nel 1706 Garachico era il porto più importante di Tenerife. Poi il vulcano Trevejo si svegliò e la lava scese fino in mare, passando sopra le case. Gli abitanti ricostruirono tutto. E dove la lava aveva incontrato l'oceano trovarono un regalo: le piscine del Caletón.",
+      "f": "Il simbolo del paese è uno scoglio solitario nel mare: il Roque de Garachico.",
+      "checked": true
+    },
+    "icod-drago": {
+      "t": "L'albero che sembra un drago",
+      "s": "Il drago è un parente degli asparagi, ma vive secoli. Da giovane ha un tronco solo; dopo dieci o quindici anni fiorisce e comincia a dividersi in rami. Se si taglia la corteccia esce una resina rossa: la chiamano sangue di drago. Quello di Icod è il più grande che si conosca.",
+      "f": "È monumento nazionale dal 1917.",
+      "checked": true
+    },
+    "la-orotava": {
+      "t": "I tappeti che durano un giorno",
+      "s": "Nel 1847 Leonor del Castillo fece un tappeto di fiori davanti alla casa della sua famiglia, per il passaggio del Corpus Domini. L'idea piacque a tutti. Ancora oggi, tra maggio e giugno, le strade si coprono di fiori, e la piazza di un tappeto enorme fatto con le sabbie colorate del Teide. Dura una festa sola.",
+      "f": "Nel centro ci sono ancora nove antichi mulini ad acqua.",
+      "checked": true
+    },
+    "puerto-de-la-cruz": {
+      "t": "L'artista che disegnò un lago",
+      "s": "A Puerto de la Cruz le onde sono forti e la sabbia è grossa. César Manrique, l'artista di Lanzarote, guidò la squadra che costruì un lago di acqua di mare accanto all'oceano, con piscine, piante dell'isola e sculture. Si nuota dentro la sua opera, con le onde vere dall'altra parte.",
+      "f": "Il lago contiene 27.000 metri cubi di acqua di mare.",
+      "checked": true
+    },
+    "giardino-botanico": {
+      "t": "La scuola delle piante",
+      "s": "Nel 1788 il re Carlo III voleva coltivare in Spagna le piante dei tropici, ma serviva il clima giusto. Lo trovò a Tenerife: qui le piante arrivate dall'America si fermavano ad abituarsi, prima di ripartire verso nord. Per questo si chiama ancora Giardino di Acclimatazione.",
+      "f": "Fu creato con un ordine del re del 17 agosto 1788.",
+      "checked": true
+    },
+    "la-laguna": {
+      "t": "Il lago che non c'è più",
+      "s": "Il nome viene da un grande lago che una volta riempiva la valle: per i Guanci era un luogo sacro. Gli spagnoli fondarono qui la loro capitale nel 1496. Le sue strade piacquero tanto che furono copiate dall'altra parte dell'oceano, nelle nuove città d'America. Il lago è sparito, la città no.",
+      "f": "Fu capitale fino al 1723, quando il titolo passò a Santa Cruz.",
+      "checked": true
+    },
+    "santa-cruz": {
+      "t": "L'ala bianca sul mare",
+      "s": "Santiago Calatrava disegna edifici che sembrano vivi. A Santa Cruz ha messo sul mare una vela, o forse un'onda, o forse un uccello: ognuno ci vede quello che vuole. Sotto l'ala bianca si suona la musica, davanti ci sono solo gli scogli e l'oceano.",
+      "f": "L'ala è lunga circa 50 metri e la sala ha più di 1.600 posti.",
+      "checked": true
+    },
+    "anaga-sentidos": {
+      "t": "Il bosco da annusare",
+      "s": "Questo sentiero si legge con il naso e con le mani. Segue un'antica strada che univa i villaggi di Anaga e La Laguna. Oggi chi la percorre trova dei cartelli con un disegno: un naso per annusare, una mano per toccare, un occhio per guardare meglio.",
+      "f": "Quando il tronco di un alloro muore, dalle radici ne nascono altri: l'albero ricomincia.",
+      "checked": true
+    },
+    "anaga-enigmi": {
+      "t": "Le domande del bosco",
+      "s": "Il Bosco degli Enigmi fa domande a chi cammina: come funziona una foresta? Chi aiuta chi? Una risposta è sopra la testa: gli alberi bevono anche dalla nebbia, che passa tra le foglie e scende goccia dopo goccia. In questo bosco si gira in tondo e si torna con qualche domanda in più.",
+      "f": "Anaga è tra le parti più antiche dell'isola: emerse dal mare circa 7 milioni di anni fa.",
+      "checked": true
+    },
+    "san-sebastian": {
+      "t": "L'ultimo porto prima dell'ignoto",
+      "s": "Nel 1492 Cristoforo Colombo si fermò qui per riparare le navi e riempire le botti di acqua e cibo. Il 6 settembre salpò verso ovest: dietro di lui restava La Gomera, davanti nessuno sapeva cosa ci fosse. L'ultima terra toccata era stata questa piccola isola.",
+      "f": "La Torre del Conde ha muri spessi due metri ed è alta 15.",
+      "checked": true
+    },
+    "los-roques": {
+      "t": "I vulcani al contrario",
+      "s": "Un vulcano di solito butta fuori la lava. Qui è successo il contrario: il magma si è fermato dentro la montagna ed è diventato durissimo. Poi per milioni di anni la pioggia ha portato via la terra intorno. Sono rimasti loro, cinque guardiani di pietra davanti al bosco.",
+      "f": "Il Roque de Agando, il più famoso, è alto 180 metri.",
+      "checked": true
+    },
+    "alto-garajonay": {
+      "t": "Gara e Jonay",
+      "s": "Gara era una principessa di La Gomera, Jonay il figlio del re di Adeje, a Tenerife. Quando si fidanzarono il Teide cominciò a eruttare, e le famiglie li divisero. Una notte Jonay attraversò il mare a nuoto per tornare da lei. Fuggirono insieme sulla montagna più alta.",
+      "f": "La leggenda è bella ma forse giovane: il racconto più antico è su un giornale del 1924.",
+      "checked": true
+    },
+    "laguna-grande": {
+      "t": "La radura dei misteri",
+      "s": "In mezzo al bosco più fitto si apre un prato rotondo. Si racconta che di notte qui si facessero riti segreti. Di giorno arrivano le famiglie, i bambini salgono sulle altalene e la nebbia entra ed esce tra gli alberi come se fosse di casa.",
+      "f": "Il parco di Garajonay è patrimonio dell'UNESCO dal 1986.",
+      "checked": true
+    },
+    "el-cedro": {
+      "t": "La foresta che viene dal passato",
+      "s": "Milioni di anni fa boschi così crescevano tutto intorno al Mediterraneo. Poi il clima cambiò e scomparvero. Qui, in mezzo all'oceano, la nebbia li ha salvati. Si cammina dentro un pezzo di mondo antico, e il nome è uno scherzo: di cedri non ce n'è nemmeno uno.",
+      "f": "Nell'agosto del 2012 un incendio bruciò un quarto del parco: il bosco sta ricrescendo.",
+      "checked": true
+    },
+    "hermigua": {
+      "t": "La gru delle banane",
+      "s": "Caricare una nave sotto le scogliere non è facile. Per questo a Hermigua costruirono il Pescante, un molo con una grande gru: dal 1908 quello che l'isola vendeva, e quello che comprava, passò da lì, sospeso sopra le onde. Poi nacque il porto di San Sebastián, e la gru si fermò.",
+      "f": "Negli anni Quaranta a Hermigua vivevano seimila persone, oggi meno di duemila.",
+      "checked": true
+    },
+    "agulo-abrante": {
+      "t": "Camminare sul vuoto",
+      "s": "Ad Abrante il pavimento finisce e continua il vetro. Si fanno sette metri con la valle sotto le scarpe: i tetti rossi di Agulo sembrano sassolini. Il primo passo è il più difficile. Di fronte, se il cielo è pulito, c'è il Teide sopra il mare.",
+      "f": "Dal vetro alle case di Agulo ci sono 400 metri.",
+      "checked": true
+    },
+    "vallehermoso": {
+      "t": "Il miele che non viene dalle api",
+      "s": "A La Gomera il miele si prende dalle palme. Ogni sera qualcuno sale in cima e gratta il cuore della pianta; di notte esce il guarapo, una linfa chiara e dolce. La mattina si raccoglie e si cuoce a lungo, finché diventa scura come il caramello.",
+      "f": "Il Roque Cano, sopra il paese, è il resto di un camino di vulcano.",
+      "checked": true
+    },
+    "arure": {
+      "t": "Il belvedere nascosto",
+      "s": "Al Palmarejo César Manrique, l'artista delle Canarie, fece un edificio che dalla strada quasi non si vede: è nascosto tra le rocce, con un giardino di piante della valle. Bisogna entrarci per scoprire la finestra enorme su Valle Gran Rey.",
+      "f": "Dal Mirador del Santo, ad Arure, si guarda il sole scendere nell'oceano.",
+      "checked": true
+    },
+    "valle-gran-rey": {
+      "t": "La valle del re e degli hippy",
+      "s": "La valle ricorda un antico re dell'isola, e nel 1488 fu il capo Hupalupa a guidare qui la rivolta contro gli spagnoli. Molto più tardi arrivarono altri ribelli: gli hippy, che qui trovarono il loro rifugio. Qualcosa di quell'aria è rimasto, soprattutto a Vueltas e al tramonto.",
+      "f": "A Vueltas il molo ferma le onde: è una delle spiagge più tranquille.",
+      "checked": true
+    }
+  }
+}

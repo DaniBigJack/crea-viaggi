@@ -1,0 +1,281 @@
+{
+  "format": 2,
+  "quiz": [
+    {
+      "q": "Quanto dura la salita in teleferica sul Teide?",
+      "o": [
+        "Meno di 8 minuti",
+        "Mezz'ora",
+        "Un'ora"
+      ],
+      "a": 0,
+      "x": "Meno di 8 minuti, da 2.356 a 3.555 metri.",
+      "block": "es-teleferico"
+    },
+    {
+      "q": "Come chiamavano il Teide i Guanci?",
+      "o": [
+        "Echeyde",
+        "Vesuvio",
+        "Garajonay"
+      ],
+      "a": 0,
+      "x": "Echeyde. Dentro, secondo la leggenda, è chiuso lo spirito Guayota.",
+      "block": "es-roques-belvedere"
+    },
+    {
+      "q": "Su che cosa era disegnato il Roque Cinchado?",
+      "o": [
+        "Una banconota da mille pesetas",
+        "La bandiera spagnola",
+        "Una moneta da un euro"
+      ],
+      "a": 0,
+      "x": "Sulla vecchia banconota da mille pesetas.",
+      "block": "es-roques-belvedere"
+    },
+    {
+      "q": "Quanto scendono i globicefali per mangiare?",
+      "o": [
+        "Fino a 50 metri",
+        "Fino a 200 metri",
+        "Fino a 1.000 metri"
+      ],
+      "a": 2,
+      "x": "Fino a mille metri, e restano sotto più di venti minuti.",
+      "block": "es-balene"
+    },
+    {
+      "q": "Come chiamavano i Guanci le scogliere di Los Gigantes?",
+      "o": [
+        "Porta del mare",
+        "Muro dell'Inferno",
+        "Denti del drago"
+      ],
+      "a": 1,
+      "x": "Muro dell'Inferno: sono alte più di 600 metri.",
+      "block": "es-los-gigantes"
+    },
+    {
+      "q": "Quando distrusse Garachico l'eruzione del vulcano?",
+      "o": [
+        "1492",
+        "1706",
+        "1908"
+      ],
+      "a": 1,
+      "x": "Nel 1706. La lava creò le piscine naturali del Caletón.",
+      "block": "es-garachico"
+    },
+    {
+      "q": "Quanti anni ha davvero il Drago millenario di Icod?",
+      "o": [
+        "Circa 100",
+        "Tra 600 e 800",
+        "Tremila"
+      ],
+      "a": 1,
+      "x": "Tra 600 e 800: il nome esagera un po'.",
+      "block": "es-icod-drago"
+    },
+    {
+      "q": "Che cosa resta nel nome della città di La Laguna?",
+      "o": [
+        "Un lago che non c'è più",
+        "Una regina",
+        "Un vulcano"
+      ],
+      "a": 0,
+      "x": "Un grande lago che un tempo riempiva la valle.",
+      "block": "es-la-laguna"
+    },
+    {
+      "q": "Con che cosa si fanno i tappeti del Corpus Domini a La Orotava?",
+      "o": [
+        "Lana",
+        "Fiori e sabbie del Teide",
+        "Conchiglie"
+      ],
+      "a": 1,
+      "x": "Con petali di fiori e sabbie colorate del Teide.",
+      "block": "es-la-orotava"
+    },
+    {
+      "q": "Che cosa si impara a scuola a La Gomera, per legge?",
+      "o": [
+        "A fischiare",
+        "A pescare",
+        "A cavalcare"
+      ],
+      "a": 0,
+      "x": "Il silbo gomero, la lingua fischiata: è obbligatorio dal 1999.",
+      "block": null
+    },
+    {
+      "q": "Quando partì Colombo da San Sebastián verso l'America?",
+      "o": [
+        "6 settembre 1492",
+        "25 dicembre 1500",
+        "1° maggio 1450"
+      ],
+      "a": 0,
+      "x": "Il 6 settembre 1492, dopo aver riparato le navi.",
+      "block": "es-san-sebastian"
+    },
+    {
+      "q": "Chi erano Gara e Jonay?",
+      "o": [
+        "Due vulcani",
+        "Due innamorati",
+        "Due navi"
+      ],
+      "a": 1,
+      "x": "Due innamorati di una leggenda: danno il nome al parco di Garajonay.",
+      "block": "es-alto-garajonay"
+    },
+    {
+      "q": "Da dove viene il miele di palma?",
+      "o": [
+        "Dalle api",
+        "Dalla linfa delle palme",
+        "Dai datteri"
+      ],
+      "a": 1,
+      "x": "Dal guarapo, la linfa della palma, cotta a lungo.",
+      "block": "es-vallehermoso"
+    },
+    {
+      "q": "Quanto è lungo il corridoio di vetro di Abrante?",
+      "o": [
+        "Due metri",
+        "Sette metri",
+        "Trenta metri"
+      ],
+      "a": 1,
+      "x": "Sette metri, con 400 metri di vuoto sotto.",
+      "block": "es-agulo-abrante"
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "Alle Canarie l'autobus non si chiama autobús ma guagua."
+    },
+    {
+      "block": null,
+      "text": "Il nome Canarie non viene dai canarini: probabilmente viene dal latino e vuol dire isole dei cani."
+    },
+    {
+      "block": null,
+      "text": "Il silbo gomero è una lingua fischiata: un messaggio può arrivare fino a cinque chilometri di distanza."
+    },
+    {
+      "block": null,
+      "text": "L'ora delle Canarie è un'ora indietro rispetto all'Italia, tutto l'anno."
+    },
+    {
+      "block": "es-roques-belvedere",
+      "text": "Misurato dal fondo dell'oceano, il Teide è il terzo vulcano più alto del mondo."
+    },
+    {
+      "block": "es-roques-giro",
+      "text": "In primavera nel parco fioriscono i tajinaste, torri di fiori rossi che possono arrivare a tre metri."
+    },
+    {
+      "block": "es-paisaje-lunar",
+      "text": "Sul Teide vivono i mufloni, portati dall'uomo negli anni Settanta. Mangiano piante rare: per controllarli ogni tanto alcuni sentieri chiudono."
+    },
+    {
+      "block": "es-santa-cruz",
+      "text": "Il carnevale di Santa Cruz è uno dei più grandi del mondo: si fa ogni anno in febbraio o marzo."
+    },
+    {
+      "block": "es-los-roques",
+      "text": "Nel parco di Garajonay sono state contate 484 specie di piante."
+    },
+    {
+      "block": "es-valle-gran-rey",
+      "text": "Il Charco del Conde prende il nome dal conte che governava l'isola."
+    }
+  ],
+  "missions": [
+    {
+      "block": null,
+      "team": "La prima foto di gruppo con l'oceano alle spalle."
+    },
+    {
+      "block": null,
+      "solo": "Ordina papas arrugadas con mojo e scegli: rosso piccante o verde?"
+    },
+    {
+      "block": null,
+      "solo": "Impara un fischio che gli altri riconoscono e usalo per chiamarli, come nel silbo."
+    },
+    {
+      "block": "es-los-cristianos",
+      "team": "Camminate a piedi nudi per tutta la spiaggia, 345 metri."
+    },
+    {
+      "block": "es-roques-belvedere",
+      "team": "La foto con il Teide e il Roque Cinchado, come sulla banconota."
+    },
+    {
+      "block": "es-roques-giro",
+      "solo": "Trova la Cascata di lava e la Cattedrale."
+    },
+    {
+      "block": "es-balene",
+      "team": "Contate le pinne: vince chi ne vede di più in cinque minuti."
+    },
+    {
+      "block": "es-garachico",
+      "solo": "Trova il punto in cui la lava è entrata in mare."
+    },
+    {
+      "block": "es-icod-drago",
+      "team": "Trovate il punto migliore per far entrare tutto il Drago in una foto."
+    },
+    {
+      "block": "es-la-laguna",
+      "solo": "Trova il balcone di legno più bello."
+    },
+    {
+      "block": "es-anaga-enigmi",
+      "team": "Un minuto di silenzio nel bosco: quanti suoni diversi si sentono?"
+    },
+    {
+      "block": "es-san-sebastian",
+      "solo": "Mettiti sulla spiaggia e guarda verso est: il vulcano sull'orizzonte è il Teide."
+    },
+    {
+      "block": "es-agulo-abrante",
+      "team": "Tutti insieme sul vetro, senza tenersi per mano."
+    },
+    {
+      "block": "es-valle-gran-rey",
+      "team": "L'ultimo minuto di sole, contato ad alta voce."
+    },
+    {
+      "block": null,
+      "team": "L'ultima foto prima del volo, con la sabbia nera ancora nelle scarpe."
+    }
+  ],
+  "bingo": [
+    "Una lucertola al sole",
+    "Un balcone di legno",
+    "Il Teide sopra le nuvole",
+    "Una spiaggia nera",
+    "Un campo di banane",
+    "Un pino gigante",
+    "Una vela da windsurf",
+    "Una pinna in mare",
+    "Un cartello con scritto guagua",
+    "Papas arrugadas nel piatto",
+    "Qualcuno che fischia",
+    "Nebbia tra gli alberi",
+    "Un albero di drago",
+    "Una roccia che sembra un animale",
+    "Una nave per un'altra isola",
+    "Un tramonto nell'oceano"
+  ]
+}

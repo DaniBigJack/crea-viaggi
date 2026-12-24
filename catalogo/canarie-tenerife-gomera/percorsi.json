@@ -1,0 +1,648 @@
+{
+  "format": 2,
+  "routes": [
+    {
+      "id": "es-sole-inverno",
+      "name": "Il sole d'inverno",
+      "text": "Cinque giorni senza fatica: le balene, il Teide visto da vicino, le scogliere di Los Gigantes e poi il nord verde, con Garachico e i giardini. Poca strada, niente salite lunghe, 22 gradi anche a gennaio.",
+      "photo": "roques-belvedere",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo e prima passeggiata sul mare",
+          "art": "arrivo",
+          "base": "los-cristianos",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "es-los-cristianos",
+              "at": "17:00"
+            }
+          ]
+        },
+        {
+          "title": "Il Teide da vicino",
+          "art": "teide",
+          "base": "los-cristianos",
+          "plan_b": "Con neve, vento forte o strade chiuse si sale solo fino a Vilaflor, oppure si resta al mare: il Teide si vede anche da lì. La teleferica si annulla gratis fino alle 18 del giorno prima.",
+          "stops": [
+            {
+              "block": "es-vilaflor",
+              "at": "09:30"
+            },
+            {
+              "block": "es-roques-belvedere",
+              "at": "11:15"
+            },
+            {
+              "block": "es-teleferico",
+              "at": "13:30"
+            }
+          ]
+        },
+        {
+          "title": "Le balene e il Muro dell'Inferno",
+          "art": "balena",
+          "base": "los-cristianos",
+          "plan_b": "Se le barche non escono, si scambia con un altro giorno o si resta in spiaggia. Los Gigantes si vede comunque da terra.",
+          "stops": [
+            {
+              "block": "es-balene",
+              "at": "10:00"
+            },
+            {
+              "block": "es-los-gigantes",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Verso il nord, tra lava e draghi",
+          "art": "garachico",
+          "base": "puerto-de-la-cruz",
+          "stops": [
+            {
+              "block": "es-garachico",
+              "at": "10:30"
+            },
+            {
+              "block": "es-icod-drago",
+              "at": "13:30"
+            },
+            {
+              "block": "es-puerto-de-la-cruz",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Balconi, giardini e volo",
+          "art": "balconi",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "es-la-orotava",
+              "at": "09:00"
+            },
+            {
+              "block": "es-giardino-botanico",
+              "at": "11:30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-quattro-giorni",
+      "name": "Quattro giorni tra vulcano e mare",
+      "text": "Il viaggio corto, sempre nello stesso albergo: si cammina intorno ai Roques de García, si scende a Masca, si fa il bagno nella lava di Garachico. L'aeroporto è a un quarto d'ora.",
+      "photo": "roques-giro",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Los Cristianos",
+          "art": "arrivo",
+          "base": "los-cristianos",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "es-los-cristianos",
+              "at": "17:00"
+            }
+          ]
+        },
+        {
+          "title": "A piedi sotto il Teide",
+          "art": "teide",
+          "base": "los-cristianos",
+          "plan_b": "Con neve, vento forte o strade chiuse si sale solo fino a Vilaflor, oppure si resta al mare: il Teide si vede anche da lì. La teleferica si annulla gratis fino alle 18 del giorno prima.",
+          "stops": [
+            {
+              "block": "es-roques-giro",
+              "at": "10:00"
+            },
+            {
+              "block": "es-teleferico",
+              "at": "13:30"
+            }
+          ]
+        },
+        {
+          "title": "Masca, le scogliere e la lava",
+          "art": "masca",
+          "base": "los-cristianos",
+          "stops": [
+            {
+              "block": "es-masca",
+              "at": "09:30"
+            },
+            {
+              "block": "es-garachico",
+              "at": "12:15"
+            },
+            {
+              "block": "es-los-gigantes",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "Vento, sabbia e volo",
+          "art": "monterosso",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "es-el-medano",
+              "at": "10:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-due-isole",
+      "name": "Due isole in una settimana",
+      "text": "Una notte sul mare di Tenerife, poi la nave: quattro notti a La Gomera, l'isola del bosco e dei belvedere. Alla fine il Teide, che per giorni si è visto da lontano.",
+      "photo": "alto-garajonay",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Los Cristianos",
+          "art": "arrivo",
+          "base": "los-cristianos",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "es-los-cristianos",
+              "at": "17:00"
+            }
+          ]
+        },
+        {
+          "title": "In nave verso l'isola di Colombo",
+          "art": "porto",
+          "base": "san-sebastian",
+          "plan_b": "Se il mare ferma le navi si parte con la prima corsa utile: il biglietto Fred. Olsen si può cambiare.",
+          "stops": [
+            {
+              "link": "es-nave-gomera",
+              "at": "09:30",
+              "new_car": true
+            },
+            {
+              "block": "es-san-sebastian",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "I guardiani e il bosco di nebbia",
+          "art": "laurisilva",
+          "base": "valle-gran-rey",
+          "plan_b": "Con pioggia o nebbia fitta si salta la cima: la Laguna Grande è bella anche nella nebbia, e a Valle Gran Rey spesso c'è il sole.",
+          "stops": [
+            {
+              "block": "es-los-roques",
+              "at": "09:30"
+            },
+            {
+              "block": "es-alto-garajonay",
+              "at": "11:00"
+            },
+            {
+              "block": "es-laguna-grande",
+              "at": "13:45"
+            }
+          ]
+        },
+        {
+          "title": "Il giorno lento di Valle Gran Rey",
+          "art": "nera",
+          "base": "valle-gran-rey",
+          "keep": "È il giorno di riposo in mezzo al viaggio.",
+          "stops": [
+            {
+              "block": "es-valle-gran-rey",
+              "at": "10:00"
+            },
+            {
+              "block": "es-arure",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "Il nord delle banane",
+          "art": "banani",
+          "base": "san-sebastian",
+          "stops": [
+            {
+              "block": "es-vallehermoso",
+              "at": "09:45"
+            },
+            {
+              "block": "es-agulo-abrante",
+              "at": "12:00"
+            },
+            {
+              "block": "es-hermigua",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Di nuovo in nave, poi il vulcano",
+          "art": "teide",
+          "base": "los-cristianos",
+          "plan_b": "Se la nave parte tardi si va dritti in spiaggia a Los Cristianos e si saluta il Teide da lì.",
+          "keep": "L'ultima notte è a Tenerife: se il mare ferma le navi, il volo è salvo.",
+          "stops": [
+            {
+              "link": "es-nave-gomera",
+              "at": "08:30",
+              "back": true
+            },
+            {
+              "block": "es-roques-giro",
+              "at": "13:30"
+            }
+          ]
+        },
+        {
+          "title": "Vento, sabbia e volo",
+          "art": "monterosso",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "es-el-medano",
+              "at": "10:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-nord-verde",
+      "name": "Il nord verde di Tenerife",
+      "text": "La Tenerife che i villaggi turistici non mostrano: La Laguna, il bosco di Anaga, i balconi di La Orotava, il Drago e la lava di Garachico. Si parte dalle città e si finisce sull'oceano.",
+      "photo": "la-laguna",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a La Laguna",
+          "art": "arrivo",
+          "base": "la-laguna",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "es-la-laguna",
+              "at": "17:00"
+            }
+          ]
+        },
+        {
+          "title": "Il mercato e il bosco",
+          "art": "laurisilva",
+          "base": "la-laguna",
+          "plan_b": "Con pioggia o nebbia si fa solo il centro visitatori di Cruz del Carmen, poi si torna tra i palazzi di La Laguna.",
+          "stops": [
+            {
+              "block": "es-santa-cruz",
+              "at": "09:00"
+            },
+            {
+              "block": "es-anaga-enigmi",
+              "at": "13:30"
+            }
+          ]
+        },
+        {
+          "title": "Balconi e giardini",
+          "art": "balconi",
+          "base": "puerto-de-la-cruz",
+          "stops": [
+            {
+              "block": "es-la-orotava",
+              "at": "10:00"
+            },
+            {
+              "block": "es-giardino-botanico",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Il Teide dal lato dei pini",
+          "art": "teide",
+          "base": "puerto-de-la-cruz",
+          "plan_b": "Con neve, vento forte o strade chiuse si resta a Puerto de la Cruz. La teleferica si annulla gratis fino alle 18 del giorno prima.",
+          "stops": [
+            {
+              "block": "es-roques-giro",
+              "at": "10:00"
+            },
+            {
+              "block": "es-teleferico",
+              "at": "13:30"
+            }
+          ]
+        },
+        {
+          "title": "Il Drago e la lava",
+          "art": "garachico",
+          "base": "puerto-de-la-cruz",
+          "stops": [
+            {
+              "block": "es-icod-drago",
+              "at": "09:30"
+            },
+            {
+              "block": "es-garachico",
+              "at": "11:15"
+            }
+          ]
+        },
+        {
+          "title": "Il vecchio porto, poi il volo",
+          "art": "porto",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "es-puerto-de-la-cruz",
+              "at": "09:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-sentieri-due-isole",
+      "name": "Sentieri delle due isole",
+      "text": "Dieci giorni per chi ama camminare: la pineta del Paisaje Lunar, il giro dei Roques, il bosco di El Cedro, la cima di La Gomera. Chi è allenato può aggiungere la gola di Masca. In mezzo, spiagge nere e un giorno lento.",
+      "photo": "el-cedro",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Los Cristianos",
+          "art": "arrivo",
+          "base": "los-cristianos",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "es-los-cristianos",
+              "at": "17:00"
+            }
+          ]
+        },
+        {
+          "title": "La pineta e il paesaggio della luna",
+          "art": "pini",
+          "base": "los-cristianos",
+          "plan_b": "Se il sentiero è chiuso o il tempo è brutto si passeggia a Vilaflor e si scende al mare, a El Médano o a Los Cristianos.",
+          "stops": [
+            {
+              "block": "es-paisaje-lunar",
+              "at": "09:00"
+            }
+          ]
+        },
+        {
+          "title": "La gola di Masca",
+          "art": "masca",
+          "base": "los-cristianos",
+          "plan_b": "Se la gola è chiusa per il tempo la prenotazione si cambia gratis: si visita il villaggio di Masca e si va a Los Gigantes.",
+          "stops": [
+            {
+              "block": "es-barranco-masca",
+              "at": "08:30"
+            },
+            {
+              "block": "es-los-gigantes",
+              "at": "17:00"
+            }
+          ]
+        },
+        {
+          "title": "In nave verso l'isola di Colombo",
+          "art": "porto",
+          "base": "san-sebastian",
+          "plan_b": "Se il mare ferma le navi si parte con la prima corsa utile: il biglietto Fred. Olsen si può cambiare.",
+          "stops": [
+            {
+              "link": "es-nave-gomera",
+              "at": "09:30",
+              "new_car": true
+            },
+            {
+              "block": "es-san-sebastian",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Dentro il bosco di El Cedro",
+          "art": "laurisilva",
+          "base": "hermigua",
+          "plan_b": "Con pioggia forte il bosco è pericoloso: si resta sulla costa, tra Hermigua e la spiaggia di La Caleta.",
+          "stops": [
+            {
+              "block": "es-los-roques",
+              "at": "09:00"
+            },
+            {
+              "block": "es-el-cedro",
+              "at": "10:30"
+            },
+            {
+              "block": "es-hermigua",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "Il vetro sul vuoto e i belvedere",
+          "art": "vetro",
+          "base": "valle-gran-rey",
+          "stops": [
+            {
+              "block": "es-agulo-abrante",
+              "at": "10:00"
+            },
+            {
+              "block": "es-vallehermoso",
+              "at": "13:00"
+            },
+            {
+              "block": "es-arure",
+              "at": "15:45"
+            }
+          ]
+        },
+        {
+          "title": "Il giorno lento di Valle Gran Rey",
+          "art": "nera",
+          "base": "valle-gran-rey",
+          "waiting": [
+            "es-la-merica"
+          ],
+          "keep": "Dopo due giorni di sentieri serve una giornata di mare.",
+          "stops": [
+            {
+              "block": "es-valle-gran-rey",
+              "at": "10:00"
+            }
+          ]
+        },
+        {
+          "title": "La cima, poi di nuovo in nave",
+          "art": "laurisilva",
+          "base": "los-cristianos",
+          "plan_b": "Con la nebbia si salta la cima. Se il mare ferma le navi si dorme a San Sebastián e si parte la mattina dopo.",
+          "stops": [
+            {
+              "block": "es-alto-garajonay",
+              "at": "09:30"
+            },
+            {
+              "block": "es-laguna-grande",
+              "at": "11:45"
+            },
+            {
+              "link": "es-nave-gomera",
+              "at": "15:30",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Il Teide, di giorno e di notte",
+          "art": "teide",
+          "base": "los-cristianos",
+          "plan_b": "Con neve, vento forte o strade chiuse si sale solo fino a Vilaflor, oppure si resta al mare: il Teide si vede anche da lì. La teleferica si annulla gratis fino alle 18 del giorno prima.",
+          "stops": [
+            {
+              "block": "es-teleferico",
+              "at": "09:30"
+            },
+            {
+              "block": "es-roques-giro",
+              "at": "13:00"
+            },
+            {
+              "block": "es-stelle",
+              "at": "19:30"
+            }
+          ]
+        },
+        {
+          "title": "Vento, sabbia e volo",
+          "art": "monterosso",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "es-el-medano",
+              "at": "10:00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
