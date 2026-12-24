@@ -132,6 +132,8 @@
     if (!r.mese) delete campi.mese;   // vanno già bene tutti
     return Object.entries(campi).flatMap(([k, vv]) => vv.filter(v => v !== r[k]).map(v => ({ k, v, c: pesa(r, k, v) })));
   }
+  // Un cambio grosso, da non proporre da solo: più di 4 giorni, 3 mesi o 3 gradini di fatica e oltre, da una risposta all'opposta
+  const grosso = (r, k, v) => pesa(r, k, v) > (k === 'giorni' ? 4 : 2);
   // Se non esce niente, o poco: quali risposte, cambiate il meno possibile, fanno uscire un viaggio? Prima una sola, poi due, poi tre…
   // Restituisce [{ cambi: { campo: valore }, o: proposta }], al massimo una volta lo stesso viaggio. tranne: i viaggi che si vedono già
   function quasi(cat, r, dal, tranne = []) {
@@ -148,11 +150,19 @@
       return [...visti.values()];
     };
     // Ogni giro aggiunge un cambio su una risposta non ancora toccata
-    let prove = [{ c: 0, cambi: {}, da: 0 }];
-    for (let giro = 0; giro < 4; giro++) {
-      prove = prove.flatMap(p => tutte.slice(p.da).flatMap((m, i) => m.k in p.cambi ? [] : [{ c: p.c + m.c, cambi: { ...p.cambi, [m.k]: m.v }, da: p.da + i + 1 }]));
-      const trovati = cerca(prove);
-      if (trovati.length) return trovati.map(vero).sort((a, b) => a.c - b.c || b.o.punti - a.o.punti).slice(0, R.options_max).map(conferma);
+    const giro = (prove, mosse) => prove.flatMap(p => mosse.slice(p.da).flatMap((m, i) => m.k in p.cambi ? [] : [{ c: p.c + m.c, cambi: { ...p.cambi, [m.k]: m.v }, da: p.da + i + 1 }]));
+    const inizio = [{ c: 0, cambi: {}, da: 0 }], ordina = L => L.map(vero).sort((a, b) => a.c - b.c || b.o.punti - a.o.punti), tanto = x => Object.entries(x).some(([k, v]) => grosso(r, k, v));
+    let prove = inizio;
+    for (let n = 1; n <= 4; n++) {
+      prove = giro(prove, tutte);
+      const trovati = ordina(cerca(prove)).slice(0, R.options_max);
+      if (!trovati.length) continue;
+      // Da solo c'è solo un cambio grosso? Allora davanti anche il viaggio migliore con due cambi piccoli
+      if (n === 1 && trovati.every(t => tanto(t.x))) {
+        const piccole = tutte.filter(m => !grosso(r, m.k, m.v)), due = ordina(cerca(giro(giro(inizio, piccole), piccole))).find(t => !tanto(t.x));
+        if (due) return [due, ...trovati.filter(t => t.o.id !== due.o.id)].slice(0, R.options_max).map(conferma);
+      }
+      return trovati.map(conferma);
     }
     return [];
   }

@@ -124,7 +124,7 @@
   function tappa({ b, at, chiuso }, D) {
     const w = b.walk, chiude = !chiuso && O.chiusure(b), info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b), chiude && chiude + '.'].filter(Boolean).join(' ');
     return {
-      id: b.id, n: b.name, foto: D.photos[b.photo] ? b.photo : undefined, c: b.category, h: at, ll: b.ll, p: b.text, info, liv: b.level,
+      id: b.id, n: b.name, foto: D.photos[b.photo] ? b.photo : undefined, c: b.category, h: at, dur: b.duration_h, ll: b.ll, p: b.text, info, liv: b.level,
       avv: [chiuso && `${chiuso[0].toUpperCase() + chiuso.slice(1)} è chiuso: in questa data non si può visitare.`, b.warning, b.vehicle === '4x4' && !b.pickup && 'Ci si arriva solo con un 4x4.'].filter(Boolean).join(' ') || undefined,
       tip: b.level === 'visited' ? b.tip : undefined,
       ...(b.cost_eur == null ? { s: 'check', why: 'il prezzo' } : {}),
@@ -136,7 +136,7 @@
   function passaggio(x, D) {
     const { l } = x, [a, z] = x.back ? [l.to, l.from] : [l.from, l.to];
     return {
-      id: l.id + (x.back ? '-ritorno' : ''), n: A.nomePassaggio(D, x), c: 'passaggio', h: x.at, ll: D.ll[z], da: D.ll[a],
+      id: l.id + (x.back ? '-ritorno' : ''), n: A.nomePassaggio(D, x), c: 'passaggio', h: x.at, dur: l.hours, ll: D.ll[z], da: D.ll[a],
       p: [l.text, l.operator && `Con ${l.operator}.`, x.new_car && 'All\'arrivo si prende un\'altra auto a noleggio.', l.overnight && 'Si viaggia di notte.'].filter(Boolean).join(' '),
       info: [`Circa ${ore(l.hours)} in tutto.`, prezzo(l), l.book_ahead && 'Da prenotare prima.'].filter(Boolean).join(' '),
       avv: l.warning, ...(l.cost_eur == null || x.verifica ? { s: 'check', why: [x.verifica && 'l\'orario di partenza', l.cost_eur == null && 'il prezzo del biglietto'].filter(Boolean).join(' e ') } : {})
@@ -209,7 +209,7 @@
     const resa = W?.ok && W.taxi.rientro && inCitta(rientro, D.bases[a.days[N - 2].base]);
     const days = a.days.map((d, i) => {
       const stops = d.programma.map(x => x.b ? tappa(x, D) : x.auto ? noleggio(x, D, D.bases[d.base]) : passaggio(x, D)), g = G[i];
-      if (!i) stops.unshift({ n: `Arrivo ${A.prepA(arrivo.name)} ${arrivo.name}`, c: 'volo', ll: arrivo.ll, h: VA ? VA.ora : undefined, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.${via ? ` Dall'Italia si parte ${via}.` : ''}`,
+      if (!i) stops.unshift({ n: `Arrivo ${A.prepA(arrivo.name)} ${arrivo.name}`, c: 'volo', ll: arrivo.ll, h: VA ? VA.ora : undefined, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.${via ? ` Dall'Italia si parte ${via}.` : ''}`, ritiro: inAuto[0] || undefined,
         ...(VA ? { info: `Fuori dall'aeroporto verso le ${VA.fuori}${VA.auto ? `, in auto verso le ${VA.strada}` : ''}: è una stima prudente.` } : {}),
         ...(treno ? { mezzi: [treno.etichetta, treno.testo] } : {}),
         ...(W?.ok && W.taxi.arrivo ? senzaAuto(arrivo, D.bases[d.base]) : VA ? {} : { s: 'check', why: 'giorno e orario del volo' }) });

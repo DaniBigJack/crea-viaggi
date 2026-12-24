@@ -238,6 +238,12 @@ Montserrat, Open Sans and Caveat are in `fonts/` (OFL, Latin and extended Latin,
 - No lawyer has read it yet. Written from the official sources, to be confirmed: no consent banner, because only technical data stay on the phone (Garante, guidelines of 10 June 2021); legal basis, letters b and f of article 6; the Data Privacy Framework for GitHub, Google, Amazon and Cloudflare, in force but with an appeal pending at the EU Court (C-703/25 P): if it falls, change that sentence. Also to ask: a line on the age of the users, and whether address and VAT number are needed when the app helps to sell trips (d.lgs. 70/2003, article 7).
 - Whoever changes what the app saves, calls or opens changes this page in the same commit.
 
+### The link in a message
+
+**Online since the evening of 24 December 2026.** A link sent on WhatsApp shows a picture and two lines (`og:` in `index.html`, `icons/anteprima.jpg`, 120 KB, not saved on the phones). They are the same for every trip: who makes the preview reads the page without running it, and a static site has one page for all the trips. So "Manda il viaggio" also writes the name of the trip and its dates in the message. Never add `og:url` or `rel="canonical"`: some apps would then open that address and lose the code of the trip.
+
+The photos in the picture ask for no credit: Berat by Konpasu.de and Kirkjufell by Ben Karpinski (Unsplash), Lake Matheson by Pseudopanax (public domain).
+
 ### If the app moves to another address
 
 Nothing is decided: Daniele decides, and it is better before many links are shared. Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com, read on 24 December 2026). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there.
@@ -254,7 +260,7 @@ What the move needs:
 4. **Icons on the Home screen** open the old address: they go on through the small page, but people should add the new one.
 5. **Database:** the rules do not look at the address, so no change. If the web key has been limited to the site address ("Set up in Firebase"), the new one must be added. The Google sign-in of `?daniele` needs the new address among the authorised ones.
 6. **Publishing:** today a push to main is enough. Firebase needs a GitHub Action with a key kept in the secrets of the repository, or the command line of whoever publishes.
-7. Then: the address in the texts, in the partner accounts and in `LAVORO.md`.
+7. Then: the address of the picture in `index.html` (`og:image`), the address in the texts, in the partner accounts and in `LAVORO.md`.
 
 ### Small ones of New Zealand and Japan
 
@@ -277,6 +283,7 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - With only one or two trips the same cards follow, under "Se cambi qualcosa". "Chiedi a Daniele" is always last.
 - `quasi()` and `cambi()` in `abbina.js`. `quasi()` now says the real length and climate of the trip: before, a trip of 35 °C could come out with "clima mite", because the neighbouring climate is accepted, and one of 11 days with "12 giorni". Never empty: checked on one combination in 31 at every run of `prova-abbina.js`, with all the changes tried for real.
 - A trap for whoever changes the style: a `transform` on the pressed button makes the touch area of the card small again, and the tap on the photo is lost (`.vicino .btn:active`).
+- **Big changes are not alone** (`grosso` in `abbina.js`): when the only single changes are big (more than 4 days, 3 months, 3 steps of effort or wild, or from one end of climate or budget to the other), the best trip with two small changes comes first, if there is one.
 
 ### Closing days
 
@@ -297,6 +304,17 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - To know: a stop in one zone visited from a bed in the other needs its own key. In Mexico there is none today (Cobá is visited from Tulum).
 
 Not tried: a real iPhone.
+
+### During the trip
+
+While the trip is on (`phase() === 'during'` in `app.js`, on the clock of the place), Programma opens on **today** and not on the cover of the trip: `oggiHTML(i)`. Order: photo and title of the day, driving and sunset, weather, the stops of today, where we sleep tonight, from 17:00 (or when the stops are over) tomorrow, then "Giorno per giorno" with today open, then "Tutto il viaggio" with everything else (cost, closing days, flights, map).
+
+- **Now or next** (`aChePunto`): a stop is over if it is stamped, if the following one has started, or half an hour after its length (`dur`, from `duration_h` of the block or `hours` of the link; 2 hours if missing). The first one that is not over says "Adesso" or "Prossima tappa" and shows its opening notes. For a flight the line with the hour to be at the airport is always shown, the evening before too.
+- **Late flight:** on the first day a closed line "Il volo è in ritardo?" says only who to warn. It gives no opening hours: the catalogue does not have them.
+- When the phone is picked up again after a minute, the screen is drawn again; if the day has changed it goes back to the top, on the new day.
+- **Before**: a line with the days left and how many things of `T.todo` are still without a tick (it opens Info). **After**, and on the last day after the flight: a line that opens the stamps in Giochi.
+- To try another date: `ls('sim')` as before, or a fake clock in Playwright (`page.clock.setFixedTime`).
+- Without network the weather line is empty and the rest is the same.
 
 ## Changing a created trip
 
