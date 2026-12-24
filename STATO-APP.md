@@ -103,6 +103,8 @@ Requests of the catalogue chat: `STATO-CATALOGO.md`, "Requests to the app chat".
 | 1 landing and take-off, 2 calculations, 5 `utc_h` for Morocco, 12 things to book | **Online since 24 December 2026** |
 | 3 `open`, 4 careful numbers when something is not known | Online for the flights. `before_min` of the airport comes first |
 | 8 saving in the trip | Flights done. The rules already accept `variante` (a short id), so 6 needs no second paste; the app does not write it yet |
+| Japan, flight times without a car (four points, on branch `claude/giappone-kansai`) | Done on branch `claude/project-thread-xn7wq0`, **not online**: waits for Daniele's ok. Tried on 24 December 2026 in a copy with the three Japan trips: `prova-voli.js` 61 of 61, and the app at 390 and 320 px. The trips online do not change |
+| Japan, the other small ones there | To do: "da ... a Amanohashidate" should be "ad"; `closed_days` and real times by public transport need new keys first. `leave_before` is already read |
 | 6 and 7 `variants`, "Altro aeroporto?" | To do |
 | `to_town` of the airports | To do: where the trip says "Da verificare: come andare in albergo senza auto", show it |
 | 9 and 11 where to sleep: area, parking, search link | To do |
@@ -115,9 +117,10 @@ How the flights work:
 - Only what was typed is saved: `voli: { arrivo, rientro }`, a date with or without time, local time of the place. The days are calculated again each time the trip opens, so corrections in the catalogue also reach these trips. If the result is different from the copy on the phone, "Adattato ai vostri voli" says that day that the programme has changed. If the flights no longer work, the written programme stays, with a notice.
 - `Voli.adatta()` tries the ways of `FORMATO.md` and keeps the one with the lowest cost, in this order: places lost (not optional, then optional), bed changed, visits before 8:00, places moved, car the next morning or the evening before, delays. Driving in the dark only if nothing else works, and it is said.
 - The limits (`drive_h`, `drive_h_far`) use the minutes of `tempi.json`; the clock uses the same minutes times `slow`.
+- **Without a car** (needed by Japan): a train, bus or transfer between the airport and the town follows the flight, because the hour in the catalogue is only an example. After landing it leaves when people are out of the airport; before take-off it leaves as late as possible. The new hour is said and marked "Da verificare". Before 6:00 or after 21:00 (`wake`, `base_until`) the app says that it does not know if there is one, and never refuses the flight for this. Boats, ferries and flights keep their hour. One more night = a free day in the same town, so the rides stay as they are.
 - One day more or less than written is allowed. More nights: no.
 - All the changes are said in Programma, in the PDF and, before creating, in the form.
-- `strumenti/prova-voli.js`: every route, month and hour, checked again with separate calculations, plus the examples of the proposal. About 20 seconds.
+- `strumenti/prova-voli.js`: every route, month and hour, checked again with separate calculations, plus the examples of the proposal. A made-up trip by train is inside the file, so the cases without a car run also when the catalogue has none. About 20 seconds.
 
 Good to know:
 
