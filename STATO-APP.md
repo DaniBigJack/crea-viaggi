@@ -91,6 +91,7 @@ The web key is public by design and **protects nothing by itself**: the database
 
 ## Known points
 
+- **The first page did not open for whoever already had a trip on the phone** ("Non riesco a caricare i viaggi"), from the commit 6cfd75c until the late evening of 24 December 2026: `miei()` in `crea.js` called a function that had moved to `dettagli.js`. Corrected. The tests in node do not open the pages, so always try the first page also with a trip in the list.
 - Flight times can be typed only before the trip is created. Changing them later is ready but **off**: see "Changing a created trip".
 - The app already shows `tip`, `guide` and `pickup`, but no real place has them yet: look at the first ones. `tested` on a route is not shown.
 - For phase 5: "Cerca i voli" opens Google Flights, only when it is tapped, with airports and dates.
