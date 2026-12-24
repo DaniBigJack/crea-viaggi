@@ -17,7 +17,7 @@
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', temaIcon); } catch (e) {}
 })();
 
-// Senza indirizzo si aprono le sei domande (crea.js). Con ?v=<viaggio> si apre un viaggio creato (viaggi.js), con ?t=<id> un viaggio finito d'esempio, con ?daniele la pagina di Daniele (daniele.js).
+// Senza indirizzo si aprono le sei domande (crea.js). Con ?v=<viaggio> si apre un viaggio creato (viaggi.js), con ?t=<id> un viaggio finito d'esempio, con ?daniele la pagina di Daniele (daniele.js), con ?privacy quella sulla privacy (privacy.js).
 (function () {
   const ESEMPI = { 'albania-sud': 'catalogo/albania-sud' };
   const avviso = (t, p) => { document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
@@ -44,6 +44,10 @@
     document.body.classList.add('home');
     const F = 'vendor/firebase-13.5.1/firebase-';
     return inFila(['config.js', 'database.js', 'abbina.js', 'viaggi.js', F + 'app-compat.js', F + 'auth-compat.js', 'daniele.js']).catch(errore);
+  }
+  if (q.has('privacy')) {
+    document.body.classList.add('home');
+    return inFila(['config.js', 'privacy.js']).catch(errore);
   }
   if (!v) {
     document.body.classList.add('home');

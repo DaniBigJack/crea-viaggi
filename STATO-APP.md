@@ -187,6 +187,15 @@ Asked by the overview chat (mailbox, messages 2, 3, 5 and 13). **Online: "Cerca 
 
 Montserrat, Open Sans and Caveat are in `fonts/` (OFL, Latin and extended Latin, from the Fontsource packages 5.3.1), no longer on Google's server: opening the app sends nothing to Google Fonts. Other alphabets use the fonts of the phone. The `@font-face` lines are at the top of `app.css`, with the same weights as before, so the pages have the same height (checked at 390 px, three pages, and without network).
 
+### Privacy page
+
+**Draft, not online.** It is only on branch `claude/project-thread-0457cq`: Daniele must read it first, because it speaks in their name. Do not merge it to main before their yes.
+
+- `privacy.js`, address `?privacy`, linked under the first question, near "Crea il mio viaggio" and in Info. It also opens without network.
+- It says what is saved on the phone and in the database, for how long, which services are called and what goes in the links. The search links come from `PARTNER`: a row that is on needs its line there (today `volo` and `hotel`), and the sentence on commissions changes with the first partner.
+- Yellow marks: `[DANIELE: …]` for the facts only they know (who is responsible, address, email, how long the backups and the WhatsApp chats are kept), `[AVVOCATO: …]` for the points a lawyer must read (legal basis, consent for what is kept on the phone, transfers outside the EU, age). When the last mark is gone, remove `daniele()` and `avvocato()`.
+- Whoever changes what the app saves, calls or opens changes this page in the same commit.
+
 ### If the app moves to another address
 
 Nothing is decided: Daniele decides, and it is better before many links are shared. Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com, read on 24 December 2026). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there.
