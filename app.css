@@ -896,7 +896,6 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
 .torna{margin:12px 0 0 -14px}.torna+h2{margin-top:8px}
 .privacy h3{font-size:19px;margin:28px 0 8px}.privacy p{margin:8px 0}.privacy .box .tips{margin-top:8px}
 .servizi{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}.servizi li{padding:14px 16px;border-radius:16px;background:var(--card)}.servizi b{font-family:Montserrat,sans-serif}.servizi p{margin:4px 0 0}
-.manca{background:light-dark(#ffe9b8,#5a4310);color:inherit;border-radius:6px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .creati{list-style:none;margin:8px 0 20px;padding:0;display:grid;gap:10px}
 .creati li{padding:14px 16px;border-radius:16px;background:var(--card)}
 .creati b{display:block;font-family:Montserrat,sans-serif;font-size:16px}.creati small{color:var(--mute);font-size:14px}.creati p{margin:6px 0 0}.creati .row{margin-top:8px}

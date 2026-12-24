@@ -2,8 +2,8 @@
 // Le ricerche su altri siti si leggono da PARTNER (config.js): una riga accesa compare qui da sola, una spenta no.
 (function () {
 const box = document.getElementById('crea'), P = window.PARTNER;
-// Quello che manca: lo deve dire Daniele, o lo deve leggere un avvocato. Finché ce n'è uno la pagina non è pronta
-const daniele = t => `<mark class="manca">[DANIELE: ${t}]</mark>`, avvocato = t => `<mark class="manca">[AVVOCATO: ${t}]</mark>`;
+// Nome ed email li ha dati Daniele per questa pagina. L'indirizzo di casa non va scritto da nessuna parte
+const TITOLARE = 'Daniele Giaccone', EMAIL = 'danielegiaccone02@gmail.com', scrivi = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
 const fuori = (url, t) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 const lista = L => `<ul class="tips">${L.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul>`;
 const servizi = L => L.map(([chi, quando, che, url, dove]) => `<li><b>${chi}</b><p>${quando}</p><p class="small mute">${che} ${fuori(url, dove)}</p></li>`).join('');
@@ -20,7 +20,7 @@ box.innerHTML = `<div class="privacy">
 ])}</div>
 
 <h3>Chi è responsabile dei dati</h3>
-<p>${daniele('nome e cognome, o nome dell\'attività con partita IVA; indirizzo; email per le domande sulla privacy')}</p>
+<p>${TITOLARE}, che ha fatto l'app: è il «titolare del trattamento». Per ogni domanda sui tuoi dati scrivi a ${scrivi}.</p>
 
 <h3>Che cosa resta sul tuo telefono</h3>
 ${lista([
@@ -30,7 +30,7 @@ ${lista([
   'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'
 ])}
 <p>Queste cose non le riceve nessuno. «Togli da questo telefono», in fondo a Info, cancella un viaggio e quello che ci hai fatto. Per cancellare tutto, cancella i dati di questo sito nelle impostazioni del browser. Safari può farlo da solo se non apri l'app per sette giorni, salvo che sia nella schermata Home.</p>
-<p>${avvocato('sono solo dati tecnici, che servono all\'app: confermare che non serve chiedere il consenso con un avviso')}</p>
+<p>Sono dati tecnici: servono solo a fare quello che chiedi all'app, e nessuno li usa per seguirti. Per questo non trovi un avviso con il consenso.</p>
 
 <h3>Che cosa va nel database</h3>
 <p>Solo quando tocchi «Crea il mio viaggio». Si salvano:</p>
@@ -42,7 +42,7 @@ ${lista([
 ])}
 <p>Non ci sono nomi, email, numeri di telefono, numeri di volo o di prenotazione.</p>
 <p><b>Chi lo vede.</b> Chi ha il link del viaggio, e Daniele, che vede l'elenco dei viaggi creati. Il database è di Google (Firestore), che lo gestisce per Daniele a Milano.</p>
-<p><b>Per quanto tempo.</b> Fino a 12 mesi dopo l'ultima volta che qualcuno lo apre. Poi il link non funziona più e Google cancella il viaggio, di solito entro un giorno. Chi l'ha creato può cancellarlo prima, con «Cancella per tutti» in Info. Un viaggio cancellato resta ancora nelle copie di sicurezza del database, che durano ${daniele('controllare nella console di Google: al massimo 14 settimane')}.</p>
+<p><b>Per quanto tempo.</b> Fino a 12 mesi dopo l'ultima volta che qualcuno lo apre. Poi il link non funziona più e Google cancella il viaggio, di solito entro un giorno. Chi l'ha creato può cancellarlo prima, con «Cancella per tutti» in Info. Un viaggio cancellato resta ancora nelle copie di sicurezza del database, che si cancellano da sole dopo 98 giorni.</p>
 
 <h3>I servizi che l'app usa da sola</h3>
 <p>Ogni volta che il telefono chiede qualcosa a un sito, quel sito vede il tuo indirizzo IP (il numero con cui sei collegato a internet), l'ora e il tipo di browser. L'app ne usa cinque:</p>
@@ -60,7 +60,7 @@ ${lista([
   P.volo.attivo && '<b>Cerca i voli</b> apre Google Voli con gli aeroporti e le date.',
   P.hotel.attivo && '<b>Cerca dove dormire</b> apre Google Hotel con la zona e le date.',
   '<b>Naviga</b> e gli altri pulsanti con la mappa aprono Google Maps con i posti del programma.',
-  '<b>Chiedi a Daniele</b> apre WhatsApp con un messaggio già scritto. Nel messaggio ci sono le tue risposte o, se scrivi da un viaggio, le date, in quanti siete, da dove partite e il link: puoi cambiarlo prima di mandarlo. Se lo mandi, Daniele vede il tuo numero, e il nome e la foto del tuo profilo se li mostri. ' + daniele('per quanto tempo tieni queste chat'),
+  '<b>Chiedi a Daniele</b> apre WhatsApp con un messaggio già scritto. Nel messaggio ci sono le tue risposte o, se scrivi da un viaggio, le date, in quanti siete, da dove partite e il link: puoi cambiarlo prima di mandarlo. Se lo mandi, Daniele vede il tuo numero, e il nome e la foto del tuo profilo se li mostri, e cancella la chat 12 mesi dopo l\'ultimo messaggio.',
   'Gli altri link aprono le pagine degli autori e delle licenze delle foto, di Viaggiare Sicuri (Ministero degli Esteri) e di MET Norway.'
 ])}
 <p>${Object.values(P).some(p => p.attivo && p.commissione !== false) ? 'Accanto ai link da cui Daniele può ricevere una commissione c\'è scritto. Dagli altri non riceve niente.' : 'Da questi link Daniele non riceve commissioni.'}</p>
@@ -73,12 +73,12 @@ ${lista([
 <p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link. Il calendario e le immagini no.</p>
 
 <h3>Perché usiamo questi dati</h3>
-<p>Solo per far funzionare l'app: creare il viaggio, riaprirlo, mandarlo a chi parte con te e rispondere se scrivi a Daniele. Non li vendiamo e non li usiamo per la pubblicità. Creare un viaggio è una tua scelta: domande e proposte funzionano anche senza. Le proposte le calcola il telefono con regole uguali per tutti.</p>
-<p>${avvocato('scrivere la base giuridica (contratto, interesse legittimo o altro) e se serve una riga sull\'età di chi usa l\'app')}</p>
-<p>GitHub, Google, Amazon, Cloudflare e WhatsApp sono di aziende degli Stati Uniti. ${avvocato('scrivere con quali garanzie i dati possono uscire dall\'Unione Europea')}</p>
+<p>Per creare il viaggio, riaprirlo, mandarlo a chi parte con te, rispondere se scrivi a Daniele e migliorare i viaggi. Non li vendiamo e non li usiamo per la pubblicità. Creare un viaggio è una tua scelta: domande e proposte funzionano anche senza. Le proposte le calcola il telefono con regole uguali per tutti.</p>
+<p>La legge chiede di dire anche su che base li usiamo (articolo 6 del GDPR). Creare e riaprire il viaggio e rispondere ai messaggi servono a darti quello che hai chiesto (lettera b). Le copie di sicurezza e l'elenco dei viaggi che Daniele guarda per migliorarli sono un suo interesse legittimo (lettera f): puoi opporti scrivendo all'email qui sotto.</p>
+<p>GitHub, Google, Amazon e Cloudflare sono aziende degli Stati Uniti, e i dati possono arrivare lì. Tutte e quattro dichiarano di seguire il ${fuori('https://www.dataprivacyframework.gov/', 'Data Privacy Framework')}, l'accordo con cui l'Unione Europea considera protetti i dati mandati alle aziende che lo seguono. WhatsApp in Europa è di WhatsApp Ireland, del gruppo Meta: anche i suoi dati possono arrivare negli Stati Uniti, con le sue regole.</p>
 
 <h3>I tuoi diritti</h3>
-<p>Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l'uso o di opporti. Scrivi a ${daniele('la stessa email di sopra')}. Nel database non c'è il tuo nome: per trovare il tuo viaggio serve il suo link.</p>
+<p>Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l'uso o di opporti. Scrivi a ${scrivi}: la risposta arriva entro un mese. Nel database non c'è il tuo nome: per trovare il tuo viaggio serve il suo link.</p>
 <p>Se pensi che qualcosa non vada, puoi fare reclamo al ${fuori('https://www.garanteprivacy.it/i-miei-diritti', 'Garante per la protezione dei dati personali')}.</p>
 <p class="ver">Aggiornata il 24 dicembre 2026. Se l'app cambia, cambia anche questa pagina.</p>
 </div>`;

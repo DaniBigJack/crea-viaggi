@@ -33,6 +33,7 @@ Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 202
    - If the month asked is the current one, the dates of next year are offered too (`partenze()`); the date proposed is a Saturday at least two weeks away.
    - From a trip, "back" returns to the same point of the proposals. The first question has one line that says what the app does.
    - "ad agosto", "ad aprile" (`aMese()` in `abbina.js`), decimals with a comma, macrons in the rune font, boxes that overflowed at 320 px, "Aggiungi una notte" as a real button.
+   A third check on 24 December 2026, with the new look (all 31 routes, every page, 390 px light and 320 px dark). One thing, **fixed and online since 24 December 2026**: on the map in Programma the name of a city near the airport was written over the circle of the start (San José, Reykjavík, Christchurch). Now it takes that place only when there is no other (`cerchio()` in `mapSVG`). Daniele likes the new look on their iPhone.
 5. The test with 10 friends: cancelled by Daniele on 24 December 2026.
 
 ## How it works
@@ -208,7 +209,8 @@ Montserrat, Open Sans and Caveat are in `fonts/` (OFL, Latin and extended Latin,
 
 - `privacy.js`, address `?privacy`, linked under the first question (on the "esempio" line, because that space is short on a phone), near "Crea il mio viaggio" and in Info. It also opens without network.
 - It says what is saved on the phone and in the database, for how long, which services are called and what goes in the links. The search links come from `PARTNER`: a row that is on needs its line there (today `volo` and `hotel`), and the sentence on commissions changes with the first partner.
-- Yellow marks: `[DANIELE: …]` for the facts only they know (who is responsible, address, email, how long the backups and the WhatsApp chats are kept), `[AVVOCATO: …]` for the points a lawyer must read (legal basis, consent for what is kept on the phone, transfers outside the EU, age). When the last mark is gone, remove `daniele()` and `avvocato()`.
+- Daniele gave the facts on 24 December 2026: name and email on the page, **never the home address**; WhatsApp chats deleted 12 months after the last message (Daniele does it by hand); daily backups kept 98 days, read in the Google console.
+- No lawyer has read it yet. Written from the official sources, to be confirmed: no consent banner, because only technical data stay on the phone (Garante, guidelines of 10 June 2021); legal basis, letters b and f of article 6; the Data Privacy Framework for GitHub, Google, Amazon and Cloudflare, in force but with an appeal pending at the EU Court (C-703/25 P): if it falls, change that sentence. Also to ask: a line on the age of the users, and whether address and VAT number are needed when the app helps to sell trips (d.lgs. 70/2003, article 7).
 - Whoever changes what the app saves, calls or opens changes this page in the same commit.
 
 ### If the app moves to another address
