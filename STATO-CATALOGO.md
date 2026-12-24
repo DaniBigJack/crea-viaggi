@@ -25,7 +25,7 @@ Published from the branch `claude/formato-costi`. The closing days are **not** i
 - `timezone` on a base, only when it differs from the destination. Nobody uses it yet: the first is Mexico.
 - The validator now also refuses a key with a wrong capital letter, and a time zone of a destination that is not a real name. Its note on the cost per day says what is missing for each route.
 
-**Closing days: found, not in the published catalogue yet.** The app cannot read `closed_days` and `timezone` yet; the app chat is doing it. The four places are ready in one commit: when the app can read them, `git cherry-pick 53a8a9b`, then `build.ps1` and the checks. They are only where our text and a source say it: `es-barranco-masca` `[1, 2, 7]`, `cr-museo-nazionale` `[1]`, `cr-sfere` `[1]`, and the draft `jp-cicogne` `[1]`. Their pages were opened again on 24 December 2026. Left out on purpose:
+**Closing days: online since 24 December 2026** for the Masca gorge, Museo Nacional and Finca 6 (the stork park of Japan is a draft). Tried with the 10-day Canary trip starting on each day of the week: the app keeps the walk, swaps two days, or says that it is closed on that day.
 - only in some months: `jp-nijo` (the palace, on Tuesdays), `al-gjiro` (Mondays from October to April: `al-pietra-e-acqua` goes there in October too), the Onufri museum in `al-kala`;
 - not certain, or not the whole place: `cr-manuel-antonio` (Monday or Tuesday, the sources disagree), `es-stelle` ("usually" not on Sundays), `jp-kinosaki` (each bath has its own day), one entrance of `cr-cahuita`.
 
@@ -412,7 +412,7 @@ Published with Daniele's ok, after the app chat corrected flight times on trips 
 **Requests to the app chat**
 - Done and online since 24 December 2026: flight times on a trip without a car. The train from the airport follows the flight.
 - The app says "one or two dates earlier" for every far destination and does not read `leave_before` yet. For Japan it should say one.
-- Weekly closing days cannot be written as data (stork park on Monday, Nijo palace on Tuesday in some months, each Kinosaki bath one day). They are only in `warning` and in the `plan_b` of the routes. A key such as `closed_days` would let the app move the stop.
+- Weekly closing days can be written as `closed_days` since 24 December 2026, but not the ones that hold only in some months (stork park on Monday, Nijo palace on Tuesday in some months, each Kinosaki bath one day). They are only in `warning` and in the `plan_b` of the routes. A key such as `closed_days` would let the app move the stop.
 - The same for closed dates (Osaka castle 28 December to 1 January, Himeji 29 and 30 December): `months` is too coarse.
 - `public`: a place up to 40 minutes away by car counts as near, but by bus it can take twice as long (Yunomine, Nachi, stork park). A real time by public transport in the block would help.
 - "Autobus da ... a Amanohashidate" and "si dorme a Amanohashidate" should be "ad" before a word that starts with "a".
