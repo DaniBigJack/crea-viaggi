@@ -927,7 +927,6 @@
       "optional": false,
       "weather": true,
       "warning": "Vietato entrare senza una guida autorizzata. Si prenota almeno un mese prima. Il settore Sirena chiude tutto ottobre. Alla foce non si fa il bagno: coccodrilli e squali. Dalla spiaggia alla stazione ci sono 2 km a piedi.",
-      "book_days_before": 30,
       "guide": true,
       "pickup": true,
       "text": "La più grande foresta primaria della costa pacifica americana copre un terzo della penisola di Osa. Si arriva in barca all'alba e si cammina con una guida: ci vivono tutte e quattro le scimmie del paese, are, pecari e, con fortuna, si incontra il tapiro.",

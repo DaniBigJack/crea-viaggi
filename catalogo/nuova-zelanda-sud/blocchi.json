@@ -551,7 +551,6 @@
       "optional": true,
       "alternative": "Senza nave: una passeggiata sul lungolago di Queenstown, con le stesse montagne davanti.",
       "weather": false,
-      "book_days_before": 28,
       "text": "Una nave a vapore del 1912 che va ancora a carbone. Attraversa in un'ora e mezza il lago Whakatipu, sotto le montagne Remarkables, e si può scendere a guardare i fuochisti al lavoro nella sala macchine.",
       "photo": "queenstown",
       "art": "laghi",
@@ -559,8 +558,7 @@
       "level": "researched",
       "sources": [
         "https://www.realnz.com/en/experiences/day-cruises/tss-earnslaw-lake-cruises/",
-        "https://en.wikipedia.org/wiki/TSS_Earnslaw",
-        "https://www.realnz.com/en/blog/5-days-in-queenstown-and-fiordland-itinerary/"
+        "https://en.wikipedia.org/wiki/TSS_Earnslaw"
       ],
       "checked_at": "2026-12-23"
     },
@@ -678,8 +676,7 @@
       "cost_note": "Crociera di circa due ore: da 199 NZ$ per adulto. Il parcheggio si paga a parte: 3,50 NZ$ ogni mezz'ora, massimo 35 al giorno per auto.",
       "optional": false,
       "weather": false,
-      "warning": "Si arriva un'ora prima: dal parcheggio al molo ci sono 20 minuti a piedi. Da dicembre a febbraio si prenota da quattro a sei settimane prima. Repellente per gli insetti.",
-      "book_days_before": 42,
+      "warning": "Si arriva un'ora prima: dal parcheggio al molo ci sono 20 minuti a piedi. Si prenota con giorni di anticipo. Repellente per gli insetti.",
       "text": "Pareti di roccia che escono dall'acqua per più di un chilometro e mezzo, la punta di Mitre Peak, cascate che bagnano il ponte e otarie al sole sugli scogli. La barca arriva fino al mar di Tasman. Con la pioggia è ancora più bello: ne nascono decine di nuove, alcune alte quasi mille metri.",
       "photo": "milford-sound",
       "art": "fiordo",
@@ -688,8 +685,7 @@
       "sources": [
         "https://www.realnz.com/en/experiences/day-cruises/milford-sound-signature-cruise/",
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/places-to-go/milford-road-milford-sound-area/",
-        "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
-        "https://www.realnz.com/en/blog/best-day-trips-from-queenstown/"
+        "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
       ],
       "checked_at": "2026-12-23"
     },

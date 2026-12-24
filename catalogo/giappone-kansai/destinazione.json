@@ -229,10 +229,9 @@
         134.8134
       ],
       "bed": {"eur": 171, "sources": ["https://tabilane.com/kinosaki-onsen-complete-guide", "https://japanactivity.com/where-to-stay-in-kinosaki-onsen"], "checked_at": "2026-12-24"},
-      "book_days_before": 90,
       "sleep": {
         "area": "In paese, in un ryokan",
-        "why": "Chi dorme in una locanda del paese ha di solito l'ingresso gratuito ai bagni pubblici e gira in yukata. La cena, con tanti piccoli piatti, è quasi sempre compresa nel prezzo. Sul sito del paese le camere nuove escono di solito tre o quattro mesi prima.",
+        "why": "Chi dorme in una locanda del paese ha di solito l'ingresso gratuito ai bagni pubblici e gira in yukata. La cena, con tanti piccoli piatti, è quasi sempre compresa nel prezzo.",
         "avoid": null,
         "busy": [
           12,
