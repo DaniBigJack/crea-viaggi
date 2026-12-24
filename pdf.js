@@ -96,6 +96,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, pr
   par(T.testo, { dopo: 2 });
   par(T.conosciuti, { dim: 9, col: GRIGIO });
   par(T.nota, { dim: 9, col: GRIGIO });
+  if (T.costo) { par({ t: `${T.costo.giorno}, senza il volo`, b: 1 }, { dim: 9.5, dopo: .5 }); par(`${T.costo.tutto} Al giorno a persona: ${T.costo.parti.map(([k, v]) => k.toLowerCase() + ' ' + v).join('; ')}. ${T.costo.nota.replace('Euro al giorno a persona, con', 'Con')}`, { dim: 9, col: GRIGIO, dopo: 3 }); }
   if (T.chiusure) { par({ t: 'Giorni di chiusura', b: 1 }, { dim: 9.5, dopo: .5 }); par(T.chiusure.frasi.join(' '), { dim: 9, col: GRIGIO, dopo: 3 }); }
   if (T.voli) { par({ t: T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli', b: 1 }, { dim: 9.5, dopo: .5 }); par([...T.voli.frasi, T.voli.conti].filter(Boolean).join(' '), { dim: 9, col: GRIGIO }); }
   par([{ t: 'Sul telefono, con mappa, storie e giochi:', b: 1 }, { t: link, col: BLU }], { dim: 9, url: link, dopo: 3 });

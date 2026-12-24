@@ -216,6 +216,31 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  prima notte senza auto: niente parcheggio', sj.zona && !sj.parcheggio && zero.days.some(g => g.letto?.parcheggio), sj);
   const rottoV = C.componi('prova', V.pulito({ ...vIs, route: 'is-selvaggia', r: { ...vIs.r, fatica: 5 }, voli: { arrivo: '2027-07-10T16:00' } }), isl);
   prova('  un volo che non funziona più: il viaggio si apre com\'è scritto, e lo dice', rottoV.voli.guaio && rottoV.days.length === 11, rottoV.voli);
+  // Il costo nel viaggio: lo stesso dell'anteprima, su tutti i percorsi che hanno i prezzi, da 1 a 12 persone. Il secondo conto si rifà qui, con i numeri del catalogo
+  const storti = []; let conti = 0, prezzati = 0;
+  for (const { id: d } of cat.destinazioni) {
+    const F = await file(d), P = F.D.dest.prices, K = R.costs;
+    for (const x of F.D.routes) for (const m of [x.months[0], x.months.at(-1)]) {
+      const r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, start = C.partenze(x, F.D, r, '2026-12-23', R)[0], a = A.adatta(x, F.D, r, R), anteprima = C.prezza(x, F.D, F.tempi, F.regole.limits.local_min); if (!start) continue;
+      for (const persone of [undefined, 1, 2, 3, 4, 7, 12]) {
+        const t = C.componi('prova', V.pulito({ dest: d, route: x.id, start, r, ...(persone ? { persone } : {}) }), F), n = persone || K.people, no = (c, q) => c || storti.push([x.id, m, persone, q]), c = t.costo; conti++;
+        const { per, ...resto } = c || {}, atteso = C.costo(anteprima, a.days, F.D, m, n, K); no(JSON.stringify(c ? resto : null) === JSON.stringify(atteso), 'diverso dall\'anteprima'); if (!c) continue; prezzati++;
+        const alto = P.high.includes(m), e = q => [q.eur].flat().at(alto ? -1 : 0), giorni = x.days.length, auto = Math.ceil(n / K.car_max), grande = Math.ceil(n / auto) >= K.big_from, notti = x.days.filter(g => g.base).reduce((q, g) => q + e(F.D.bases[g.base].bed || P.bed), 0);
+        const tot = (e(grande ? P.car_big : P.car) * anteprima.cost.car_days + anteprima.cost.km / 100 * K.l_100km[grande ? 'big' : 'car'] * e(P.fuel) + x.car_extra.eur) * auto / n + notti * Math.ceil(n / 2) / n + e(P.food) * giorni + t.days.flatMap(g => g.stops).reduce((q, s) => q + (F.D.blocks[s.id]?.cost_eur || 0), 0);
+        const scritto = Number(c.tutto.match(/circa ([\d.]+) €/)[1].replace('.', '')); no(Math.abs(scritto - tot) <= tot * .051, `in tutto ${scritto}, il secondo conto dice ${Math.round(tot)}`);
+        no(per === (n === 1 ? '1 persona' : n + ' persone') && /senza il volo/.test(c.tutto) && /il prezzo più vecchio è di [a-z]+ 20\d\d/.test(c.nota) && c.parti.length > 3, 'parole');
+      }
+    }
+  }
+  prova(`il costo nel viaggio: ${conti} casi, ${prezzati} con i prezzi, come nell'anteprima e come un secondo conto`, prezzati > 20 && !storti.length, storti.slice(0, 5));
+  {
+    // Con i voli i giorni veri possono essere di più, e una notte può passare accanto all'aeroporto
+    const v = { ...vIs, persone: 2 }, parte = (t, n) => Number(t.costo.parti.find(p => p[0] === n)[1].replace(/\D/g, '')), base = C.componi('prova', V.pulito(v), isl), fine = base.end, N = base.days.length;
+    const inPiu = C.componi('prova', V.pulito({ ...v, voli: { rientro: C.piu(fine, 1) } }), isl), presto = C.componi('prova', V.pulito({ ...v, voli: { rientro: fine + 'T07:00' } }), isl);
+    prova('  una notte in più si conta nei letti e nel cibo', inPiu.days.length === N + 1 && Math.abs(parte(inPiu, 'Letti') * (N + 1) - parte(base, 'Letti') * N) > 40 && Math.abs(parte(inPiu, 'Cibo') - parte(base, 'Cibo')) <= 1, [base.costo, inPiu.costo]);
+    prova('  una notte accanto all\'aeroporto costa come nella base più vicina', presto.days.at(-2).base === 'Keflavík' && presto.costo && presto.costo.parti.length === base.costo.parti.length && Math.abs(parte(presto, 'Letti') - parte(base, 'Letti')) <= 6, [base.costo.parti, presto.costo?.parti]);
+  }
+
   // Due fusi nello stesso viaggio, e i giorni di chiusura
   const copia = JSON.parse(JSON.stringify(isl)), basi = isl.D.routes.find(z => z.id === vIs.route).days.map(d => d.base), dueFusi = basi.findIndex((b, i) => i && b && b !== basi[i - 1]), altra = basi[dueFusi];
   copia.D = { ...copia.D, dest: { ...copia.D.dest, bases: copia.D.dest.bases.map(b => b.id === altra ? { ...b, timezone: 'Europe/London' } : b) } }; copia.D.bases = { ...copia.D.bases, [altra]: copia.D.dest.bases.find(b => b.id === altra) };
