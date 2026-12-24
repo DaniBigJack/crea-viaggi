@@ -6,6 +6,7 @@ const radice = path.join(__dirname, '..'), testo = f => fs.readFileSync(path.joi
 let ok = 0, ko = 0;
 const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto)?.slice(0, 700))); };
 const nessuno = (nome, L) => prova(nome, !L.length, [L.length, ...L.slice(0, 6)]);
+const ALTRO = 'https://altro-indirizzo.invalid/';
 const chiaro = s => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, x) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': '\'' })[x]);
 
 (async () => {
@@ -21,6 +22,7 @@ const chiaro = s => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, x) => ({ amp: '&', 
   }
   nessuno('un titolo solo in ogni pagina, e niente livelli saltati', pagine.filter(p => { const H = [...p.html.matchAll(/<h([1-6])[ >]/g)].map(x => +x[1]); return H.filter(x => x === 1).length !== 1 || H.some((x, i) => i && x > H[i - 1] + 1); }).map(p => p.dove));
   nessuno('niente parole rotte', pagine.filter(p => /undefined|NaN|\bnull\b|\[object|Infinity/.test(p.html.replace(/<script[\s\S]*?<\/script>/, ''))).map(p => p.dove));
+  nessuno('un traghetto gratis solo per i passeggeri non sembra gratis anche per l\'auto', pagine.filter(p => /class="passaggio"><h4>Traghetto[^<]*<\/h4><p class="dati">[^<]*gratis(?! per i passeggeri)/.test(p.html)).map(p => p.dove));
   nessuno('niente codice da eseguire e niente stile nell\'HTML: la regola in cima alla pagina li blocca', pagine.filter(p => /<script(?! type="application\/ld\+json")|\son[a-z]+="|\sstyle="|javascript:/.test(p.html)).map(p => p.dove));
   nessuno('nessuna pagina pesa più di 90 KB, senza le foto', pagine.filter(p => Buffer.byteLength(p.html) > 90e3).map(p => [p.dove, Buffer.byteLength(p.html)]));
   prova('le pagine si possono trovare, l\'app con i viaggi privati no', pagine.every(p => !/noindex/.test(p.html)) && /<meta name="robots" content="noindex">/.test(testo('index.html')));
@@ -64,9 +66,9 @@ const chiaro = s => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, x) => ({ amp: '&', 
   nessuno('indirizzo, briciole, figura e autori delle foto sono giusti anche nei dati per Google', strani);
 
   // ——— l'indirizzo sta in un posto solo ———
-  const altro = await P.tutto('https://viaggi.esempio.it/');
+  const altro = await P.tutto(ALTRO);
   nessuno('cambiando strumenti/sito.json non resta il vecchio indirizzo', [...altro].filter(([, x]) => x.includes(sito)).map(([f]) => f));
-  nessuno('e le pagine non cambiano in altro', [...altro].filter(([f, x]) => x.replaceAll('https://viaggi.esempio.it/', sito) !== F.get(f)).map(([f]) => f));
+  nessuno('e le pagine non cambiano in altro', [...altro].filter(([f, x]) => x.replaceAll(ALTRO, sito) !== F.get(f)).map(([f]) => f));
   const scritto = fs.readdirSync(radice).filter(f => /\.(js|css|html|webmanifest)$/.test(f) && testo(f).includes(sito));
   prova('nell\'app l\'indirizzo intero c\'è solo nell\'immagine dei messaggi, che pagine.js aggiorna', scritto.join() === 'index.html' && testo('index.html').split(sito).length === 2 && testo('index.html').includes(`og:image" content="${sito}icons/anteprima.jpg"`), scritto);
 
@@ -75,8 +77,8 @@ const chiaro = s => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, x) => ({ amp: '&', 
   prova('sitemap: tutte le pagine una volta, con l\'indirizzo intero', loc(s1).map(x => x[0]).sort().join() === pagine.map(p => sito + p.dove).sort().join());
   const prima = f => f === 'sitemap.xml' ? s1 : F.get(f), G = new Map(F), una = viaggi[0], qui = pagine.find(p => p.html.includes(`#apri-${una.route.id}"`));
   G.set(qui.f, qui.html.replace('Giorno per giorno', 'Un giorno dopo l\'altro')); G.set('viaggi/index.html', F.get('viaggi/index.html').replace('class="racconto"', 'class="altro"'));
-  const cambiate = loc(P.sitemap(G, 'https://viaggi.esempio.it/', '2027-02-02', prima)).filter(x => x[1] === '2027-02-02');
-  prova('sitemap: la data cambia solo dove cambiano le parole, non lo stile o l\'indirizzo', cambiate.length === 1 && cambiate[0][0] === 'https://viaggi.esempio.it/' + qui.dove, cambiate);
+  const cambiate = loc(P.sitemap(G, ALTRO, '2027-02-02', prima)).filter(x => x[1] === '2027-02-02');
+  prova('sitemap: la data cambia solo dove cambiano le parole, non lo stile o l\'indirizzo', cambiate.length === 1 && cambiate[0][0] === ALTRO + qui.dove, cambiate);
 
   // ——— spente ———
   const acceso = P.leggiSito().pagine, C = fs.existsSync(path.join(radice, 'viaggi')), S = fs.existsSync(path.join(radice, 'sitemap.xml'));
@@ -103,11 +105,11 @@ const chiaro = s => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, x) => ({ amp: '&', 
       await p.addInitScript(o => { for (const k in o) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(o[k])); }, memoria);
       return { cx, p, errori };
     };
-    for (const [w, schema] of [[390, 'light'], [320, 'dark'], [1280, 'light']]) {
-      const { cx, p, errori } = await apri({ viewport: { width: w, height: 844 }, colorScheme: schema }), larghe = [];
-      for (const x of pagine) { await p.goto(U + x.dove, { waitUntil: 'load' }); const n = await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); return document.documentElement.scrollWidth - innerWidth; }); if (n > 0) larghe.push([x.dove, n]); }
-      nessuno(`tutte le pagine a ${w} px: niente fuori dai bordi, nessun errore`, [...larghe, ...errori]); await cx.close();
-    }
+    await Promise.all([[390, 'light', 100], [320, 'dark', 100], [1280, 'light', 100], [390, 'dark', 200]].map(async ([w, schema, testo]) => {
+      const { cx, p, errori } = await apri({ viewport: { width: w, height: 844 }, colorScheme: schema, bypassCSP: testo > 100 }), larghe = [];
+      for (const x of pagine) { await p.goto(U + x.dove, { waitUntil: 'load' }); if (testo > 100) await p.addStyleTag({ content: `html{font-size:${testo}%}` }); const n = await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); return document.documentElement.scrollWidth - innerWidth; }); if (n > 0) larghe.push([x.dove, n]); }
+      nessuno(`tutte le pagine a ${w} px${testo > 100 ? `, testo al ${testo}%` : ''}: niente fuori dai bordi, nessun errore`, [...larghe, ...errori]); await cx.close();
+    }));
     const bottone = 'main .invito a', titolo = async p => { await p.locator('[data-parti]').waitFor(); return p.locator('.ptx h2').innerText(); };
     {
       const guasti = [], { cx, p, errori } = await apri();

@@ -174,7 +174,7 @@ function paginaViaggio(v, S, sito) {
   const figure = giorni.map(d => { const k = d.programma.map(x => x.b?.photo).find(k => k && D.photos[k] && !viste.has(k)); viste.add(k); return k; });
   const misto = new Set(tappe.map(b => b.level)).size > 1, prima = [...new Set(route.months.flatMap(m => C.anticipo(D.dest, `2027-${String(m).padStart(2, '0')}-15`) || []))].sort();
   const quando = b => { const L = route.months.filter(m => b.months.includes(m)); return L.length < route.months.length ? `Solo ${neiMesi(L)}.` : ''; };
-  const eur = x => x.cost_eur == null ? 'prezzo da verificare' : x.cost_eur ? '~' + x.cost_eur.toLocaleString('it-IT') + ' €' : 'gratis';
+  const eur = x => x.cost_eur == null ? 'prezzo da verificare' : x.cost_eur ? '~' + x.cost_eur.toLocaleString('it-IT') + ' €' : x.takes_car ? 'gratis per i passeggeri, l\'auto si paga a parte' : 'gratis';
   const viste2 = new Set(), ancora = b => { const x = viste2.has(b.id); viste2.add(b.id); return x ? '' : ` id="${esc(b.id)}"`; };
   const tappa = ({ b, at }) => `<li${ancora(b)}><h4>${esc(b.name)}</h4><p class="dati">${[at && 'ore ' + at, 'circa ' + ore(b.duration_h), eur(b), b.optional && 'facoltativa', misto && A.LIVELLI[b.level].toLowerCase().replace('daniele', 'Daniele')].filter(Boolean).map(esc).join(' · ')}</p>
 <p>${esc(b.text)}${quando(b) ? ` <b>${esc(quando(b))}</b>` : ''}</p>${b.optional && b.alternative ? `<p class="meno"><b>In alternativa:</b> ${esc(b.alternative)}</p>` : ''}${b.closed_days?.length ? `<p class="meno">${esc(Voli.chiusure(b))}.</p>` : ''}${b.warning ? `<p class="meno avviso"><b>Attenzione:</b> ${esc(b.warning)}</p>` : ''}</li>`;
