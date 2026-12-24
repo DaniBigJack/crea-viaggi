@@ -1,0 +1,296 @@
+{
+  "format": 2,
+  "style": "hr",
+  "cover": [
+    "Il libro delle storie",
+    "Leggende e curiosità del Marocco del sud, un capitolo per luogo."
+  ],
+  "animal": {
+    "k": "volpe",
+    "testo": "Sul retro del libro, il fennec: la volpe più piccola del mondo, con orecchie enormi che la aiutano a stare al fresco."
+  },
+  "plates": {
+    "jemaa-el-fna": [
+      "medina",
+      0
+    ],
+    "bahia": [
+      "zellige",
+      0
+    ],
+    "ben-youssef": [
+      "zellige",
+      1
+    ],
+    "majorelle": [
+      "zellige",
+      0
+    ],
+    "tombe-saadiane": [
+      "zellige",
+      1
+    ],
+    "ouzoud": [
+      "cascatais",
+      0
+    ],
+    "imlil": [
+      "atlante",
+      0
+    ],
+    "tizi-n-tichka": [
+      "atlante",
+      1
+    ],
+    "telouet": [
+      "ksar",
+      0
+    ],
+    "ait-benhaddou": [
+      "ksar",
+      1
+    ],
+    "atlas-studios": [
+      "ksar",
+      0
+    ],
+    "amridil": [
+      "oasi",
+      0
+    ],
+    "dades": [
+      "gola",
+      0
+    ],
+    "todra": [
+      "gola",
+      1
+    ],
+    "erg-chebbi": [
+      "dune",
+      0
+    ],
+    "rissani": [
+      "oasi",
+      1
+    ],
+    "nkob": [
+      "oasi",
+      0
+    ],
+    "tamnougalt": [
+      "oasi",
+      1
+    ],
+    "taroudant": [
+      "mura",
+      0
+    ],
+    "ameln": [
+      "granito",
+      0
+    ],
+    "rocce-dipinte": [
+      "granito",
+      1
+    ],
+    "ait-mansour": [
+      "gola",
+      0
+    ],
+    "tiznit": [
+      "mura",
+      1
+    ],
+    "legzira": [
+      "oceano",
+      0
+    ],
+    "souss-massa": [
+      "oceano",
+      1
+    ],
+    "paradise-valley": [
+      "gola",
+      1
+    ],
+    "essaouira-medina": [
+      "oceano",
+      0
+    ],
+    "essaouira-spiaggia": [
+      "oceano",
+      1
+    ]
+  },
+  "chapters": {
+    "jemaa-el-fna": {
+      "t": "La piazza che racconta storie",
+      "s": "Di giorno ci sono i venditori di spremute e i portatori d'acqua con le tazze di ottone. Poi il sole scende, la piazza si riempie e arrivano i cantastorie, i maghi, i venditori di rimedi antichi. Quando è buio si accendono le griglie. L'idea dell'UNESCO di proteggere anche i tesori che non si possono toccare, come le voci e le storie, nacque proprio da chi voleva salvare questa piazza.",
+      "f": "La Koutoubia, lì accanto, prende il nome dai librai: ai suoi piedi c'erano fino a cento venditori di libri.",
+      "checked": true
+    },
+    "bahia": {
+      "t": "Il palazzo cresciuto a pezzi",
+      "s": "Lo cominciò Si Musa, gran visir del sultano, e lo ingrandì suo figlio Ba Ahmed, comprando una casa dopo l'altra e cucendole insieme. Per questo la Bahia non ha una pianta chiara: circa 150 stanze, cortili e giardini uno dentro l'altro, come un labirinto. Il cortile grande, tutto di marmo, è del 1896.",
+      "f": "Il palazzo e i suoi giardini occupano otto ettari in mezzo alla medina.",
+      "checked": true
+    },
+    "ben-youssef": {
+      "t": "La scuola delle stanzette",
+      "s": "Per quattro secoli questa è stata una scuola coranica, la più grande del Maghreb. Gli studenti dormivano in celle minuscole, affacciate sul cortile più bello della città: maioliche in basso, stucchi scolpiti nel mezzo, legno di cedro in alto. Nel 1960 la scuola chiuse, e dal 1982 si può visitare.",
+      "f": "Un'iscrizione dice quando fu finita: anno 972 del calendario islamico, cioè il 1564-1565.",
+      "checked": true
+    },
+    "majorelle": {
+      "t": "Un blu con un nome",
+      "s": "Nel 1922 il pittore Jacques Majorelle cominciò a piantare specie arrivate da mezzo mondo. Ci lavorò per quarant'anni, e dipinse la casa di un blu così forte che oggi porta il suo nome. Nel 1980 il giardino stava per diventare un albergo: lo comprarono Yves Saint Laurent e Pierre Bergé, e andarono ad abitarci.",
+      "f": "Il museo dentro la villa raccoglie più di 600 oggetti della cultura berbera.",
+      "checked": true
+    },
+    "tombe-saadiane": {
+      "t": "I sultani dimenticati",
+      "s": "Il sultano Ahmad al-Mansur volle qui un mausoleo degno di un re: la sala delle dodici colonne, dove riposa con la sua famiglia. Poi le dinastie cambiarono, e il luogo rimase nascosto dietro la moschea della kasbah. Nel 1917 il servizio dei monumenti lo ritrovò.",
+      "f": "Il primo nucleo è del 1557: il sultano Abdallah al-Ghalib lo fece costruire per suo padre.",
+      "checked": true
+    },
+    "ouzoud": {
+      "t": "Il rumore dei mulini",
+      "s": "In berbero ouzoud richiama l'atto di macinare il grano. E i mulini qui ci sono davvero: vicino alla cascata una dozzina di piccoli mulini da olio tradizionali è ancora in funzione. Il fiume cade per circa 110 metri, su tre gradini, e con il sole negli spruzzi compare spesso l'arcobaleno.",
+      "f": "Tra gli ulivi vivono i macachi berberi: sono selvatici, ma troppo abituati a ricevere cibo dai turisti.",
+      "checked": true
+    },
+    "imlil": {
+      "t": "Il villaggio dove finisce l'asfalto",
+      "s": "A Imlil la strada asfaltata finisce e cominciano i muli. Da qui parte chi vuole salire sul Toubkal, 4.165 metri, il tetto del Nordafrica. Prima dei camminatori la valle era famosa per le noci, le mele e le ciliegie. Il 17 agosto 1995 una piena travolse il paese; nel 2023 arrivò il terremoto. Ogni volta la valle ha ricominciato.",
+      "f": "Il mercato della valle è ad Asni, il sabato.",
+      "checked": true
+    },
+    "tizi-n-tichka": {
+      "t": "L'ultimo leone",
+      "s": "Per secoli le carovane passarono poco lontano, dalla valle di Telouet. Nel 1936 fu aperta la strada nuova, che sale a tornanti fino al passo. Nel 1942, da queste parti, fu ucciso l'ultimo leone selvatico del Marocco di cui si abbia notizia.",
+      "f": "Il cartello in cima dice 2.260 metri, ma il GPS ne misura 2.205.",
+      "checked": true
+    },
+    "telouet": {
+      "t": "I signori dell'Atlante",
+      "s": "I Glaoui controllavano il passo, e chi controllava il passo controllava le carovane e il sale. La kasbah cominciata nel 1860 diventò un palazzo enorme, con saloni decorati da trecento artigiani. Nel 1956, con l'indipendenza del Marocco, tutto si fermò. Da allora la terra si riprende i muri, un inverno alla volta.",
+      "f": "Nel 1893 il sultano, salvato dai Glaoui, lasciò loro perfino un cannone.",
+      "checked": true
+    },
+    "ait-benhaddou": {
+      "t": "Il paese attore",
+      "s": "Era una tappa sulla via delle carovane tra il Sahara e Marrakech. Poi le carovane finirono e arrivò il cinema: Lawrence d'Arabia, Il gladiatore, Gesù di Nazareth, per cui fu ricostruita tutta la parte bassa del villaggio. Oggi dentro le mura vivono solo poche famiglie; gli altri stanno nel paese nuovo, di là dal fiume.",
+      "f": "In cima c'è il granaio fortificato, dove si metteva al sicuro il raccolto.",
+      "checked": true
+    },
+    "atlas-studios": {
+      "t": "L'Egitto di gesso",
+      "s": "Dal 1983 qui il deserto cambia nome a ogni film. Ouarzazate ha fatto la parte di Gerusalemme, della Persia, della Somalia, dell'antico Egitto e perfino del Tibet. Finite le riprese, molte scenografie restano dove sono, sotto il sole, e si visitano.",
+      "f": "Per Asterix e Obelix: Missione Cleopatra si girò proprio in questi studi.",
+      "checked": true
+    },
+    "amridil": {
+      "t": "La kasbah nel portafoglio",
+      "s": "Per anni i marocchini hanno portato in tasca il disegno di questa kasbah: era sulla banconota da 50 dirham. Fu costruita nel Seicento per il caid di Skoura. Lungo una parete del cortile ci sono ancora gli attrezzi di una volta, e i forni per il pane cotto sulle pietre.",
+      "f": "Le chiavi delle vecchie serrature servivano anche da spazzolino da denti.",
+      "checked": true
+    },
+    "dades": {
+      "t": "Rocce nate in fondo al mare",
+      "s": "Milioni di anni fa qui c'era il mare, con barriere coralline enormi. Poi la terra si sollevò e diventò Atlante, e il fiume continuò a scavare. Oggi il Dadès scorre tra pareti di duecento, a volte cinquecento metri. Per quasi tutto l'anno è un filo d'acqua; con i temporali diventa un torrente furioso.",
+      "f": "Più a valle, a Kelâa M'Gouna, si raccolgono le rose: ci vogliono 10 tonnellate di petali per 2 o 3 litri d'olio.",
+      "checked": true
+    },
+    "todra": {
+      "t": "Dieci metri di cielo",
+      "s": "Per la maggior parte del cammino la valle è larga e verde di palme. Poi, negli ultimi seicento metri, le pareti si avvicinano fino a dieci metri l'una dall'altra. In mezzo restano la strada, l'acqua e una striscia di cielo. Sulla roccia ci sono più di trecento vie per gli scalatori.",
+      "f": "La gola è a 15 chilometri da Tinghir, in fondo a una lunga oasi.",
+      "checked": true
+    },
+    "erg-chebbi": {
+      "t": "Il mare senz'acqua",
+      "s": "Ventotto chilometri di sabbia, fino a sette di larghezza, con onde alte 150 metri: l'Erg Chebbi comincia all'improvviso, dove finisce la pianura di pietre nere. Al mattino la sabbia è un diario, e tra le impronte si può trovare quella del fennec. D'estate qualcuno viene qui a farsi seppellire fino al collo: dicono che curi i reumatismi.",
+      "f": "Nel 2006 piovve così tanto che un'alluvione distrusse molte case ai piedi delle dune.",
+      "checked": true
+    },
+    "rissani": {
+      "t": "La città d'oro sparita",
+      "s": "Accanto a Rissani sorgeva Sijilmassa, fondata nel 757. Da qui le carovane partivano verso sud e tornavano con l'oro. Nel 1393 la città crollò nelle guerre civili, e oggi ne restano poche rovine di terra. Il commercio, però, non se n'è mai andato: il mercato di Rissani è ancora grande e pieno di vita.",
+      "f": "La dinastia che regna oggi in Marocco viene da queste oasi.",
+      "checked": true
+    },
+    "nkob": {
+      "t": "Quarantacinque castelli",
+      "s": "In un paese piccolo ci si aspetta una kasbah, forse due. A N'Kob sono 45, tutte di terra, tra due oasi piene di palme. Molte sono state rimesse a posto e ora ci si può dormire dentro.",
+      "f": "La lingua che si sente per strada è soprattutto il tashelhit, uno dei berberi del Marocco.",
+      "checked": true
+    },
+    "tamnougalt": {
+      "t": "La montagna del tè",
+      "s": "Il Jebel Kissane sorveglia il palmeto. Kissane vuol dire bicchieri: a guardarla bene, la montagna sembra una fila di bicchierini dietro una teiera. Ai suoi piedi c'è Tamnougalt, il punto d'incontro, un tempo capitale della regione di Mezguita. Di qui passava la strada delle carovane tra Marrakech e Timbuctù.",
+      "f": "Ogni anno, nella prima settimana di ottobre, il villaggio fa festa.",
+      "checked": true
+    },
+    "taroudant": {
+      "t": "Le mura con i buchi per i piccioni",
+      "s": "Le mura di Taroudant hanno tanti piccoli fori quadrati, e in molti ci vivono i piccioni. Non è un caso: i buchi furono lasciati apposta, per avere qualcosa da mangiare durante gli assedi. Le mura di oggi risalgono al Cinquecento, al tempo dei Saadiani, e hanno nove porte ancora in uso.",
+      "f": "Vicino alla porta orientale vive una colonia di cicogne bianche.",
+      "checked": true
+    },
+    "ameln": {
+      "t": "Il leone di roccia",
+      "s": "Sopra la valle c'è una parete dove, a una certa ora, le ombre disegnano due occhi e una bocca: è la Testa del Leone. Sotto, i villaggi rosa stanno in fila ai piedi del Jebel Lkest. A febbraio fioriscono i mandorli e la valle cambia colore in pochi giorni.",
+      "f": "Il mercato di Tafraoute è il mercoledì.",
+      "checked": true
+    },
+    "rocce-dipinte": {
+      "t": "Il pittore dei massi",
+      "s": "Nel 1984 il belga Jean Vérame arrivò qui e scelse la tela più scomoda del mondo: una dozzina di massi giganti. Li dipinse di blu, in mezzo al granito rosa. C'è chi li ama e chi scuote la testa, ma nessuno passa oltre senza dire la sua.",
+      "f": "I massi sono vicino al villaggio di Aguerd Oudad, sotto una roccia chiamata Cappello di Napoleone.",
+      "checked": true
+    },
+    "ait-mansour": {
+      "t": "In fondo alla discesa",
+      "s": "La strada sale di settecento metri tra montagne nude, e viene da chiedersi dove sia l'oasi. Poi comincia a scendere, altri cinquecento metri, e in fondo compare il verde: un palmeto lungo e stretto, chiuso tra le pareti della gola.",
+      "f": "È una salita da veri appassionati di bicicletta: 700 metri di dislivello.",
+      "checked": true
+    },
+    "tiznit": {
+      "t": "Il cesto d'argento",
+      "s": "In berbero Tiznit vuol dire cesto. Il sultano Hassan I la fondò nel 1881 e la chiuse dentro le mura. I suoi artigiani diventarono famosi per l'argento, e ancora oggi è per quello che ci si ferma.",
+      "f": "D'estate qui si superano spesso i 40 gradi; ad Aglou, sul mare a pochi chilometri, ce ne sono almeno dieci in meno.",
+      "checked": true
+    },
+    "legzira": {
+      "t": "L'arco che non c'è più",
+      "s": "Le onde avevano scavato nella roccia rossa archi enormi, e per anni tutti venivano a fotografarli. Il 23 settembre 2016 uno crollò, probabilmente per l'erosione. La spiaggia è sempre lì, e ricorda una cosa semplice: il mare non ha ancora finito il lavoro.",
+      "f": "Un giornale marocchino, nel 2014, l'ha messa tra le dodici spiagge più belle del paese.",
+      "checked": true
+    },
+    "souss-massa": {
+      "t": "L'ultimo rifugio dell'ibis",
+      "s": "L'ibis eremita è nero, ha la testa nuda e un ciuffo da vecchio professore. Una volta viveva anche in Europa, ma ne è sparito più di trecento anni fa. Qui, sulle scogliere del parco e poco più a nord, resiste quasi tutta la popolazione davvero selvatica. Negli anni Novanta erano circa duecento, nel 2019 circa settecento.",
+      "f": "Il parco è nato nel 1991 e occupa 33.800 ettari lungo l'oceano.",
+      "checked": true
+    },
+    "paradise-valley": {
+      "t": "La valle dei profumi",
+      "s": "A nord di Agadir la strada lascia l'oceano e si infila tra le palme. Si cammina tra argan, ginepri e lecci, con l'odore della lavanda e del timo, fino alle pozze del torrente Tamraght. Più in alto c'è Imouzzer, un villaggio che vive anche di miele.",
+      "f": "L'argan cresce quasi solo nel sud-ovest del Marocco, e le capre si arrampicano sui rami per mangiarne i frutti.",
+      "checked": true
+    },
+    "essaouira-medina": {
+      "t": "La città disegnata dal vento",
+      "s": "Nel 1760 il sultano Mohammed ben Abdallah volle un porto nuovo, aperto ai mercanti stranieri, e chiamò un architetto francese, Théodore Cornut. Nacque una città diritta e ordinata, chiusa da bastioni. Per secoli il suo nome fu Mogador. Su queste mura Orson Welles girò il suo Otello.",
+      "f": "Duemila anni fa, sulle isole davanti al porto, si produceva la porpora per le toghe dei senatori di Roma.",
+      "checked": true
+    },
+    "essaouira-spiaggia": {
+      "t": "Il palazzo nella sabbia",
+      "s": "A sud della città la spiaggia continua per chilometri. Oltre un piccolo fiume, tra le dune, ci sono le rovine di Dar Sultan, un palazzo del Settecento con qualche resto di mosaico. Poco più in là c'è Diabat, dove raccontano che si sia fermato Jimi Hendrix.",
+      "f": "Il vento soffia quasi tutto l'anno: per questo Essaouira è un paradiso del kitesurf.",
+      "checked": true
+    }
+  }
+}

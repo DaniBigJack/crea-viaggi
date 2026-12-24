@@ -1,0 +1,229 @@
+{
+  "format": 2,
+  "photos": {
+    "museo-oro": {
+      "author": "Mariordo (Mario Roberto Durán Ortiz)",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Sala_Museo_del_Oro_BCCR_CRI_07_2019_9240.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "museo-nazionale": {
+      "author": "Mariordo (Mario Roberto Durán Ortiz)",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Antiguo_Cuartel_Bellavista_Museo_Nacional_de_Costa_Rica_CRI_01_2020_4221.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "irazu": {
+      "author": "Mariordo (Mario Roberto Durán Ortiz)",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Crater_Irazu_volcano_CRI_01_2020_1512.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "cartago": {
+      "author": "Mariordo (Mario Roberto Durán Ortiz)",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_Virgen_de_los_Angeles_CRI_07_2018_0316.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "orosi": {
+      "author": "Mariordo (Mario Roberto Durán Ortiz)",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Colonial_Ruins_Church_Ujarras_02_2022_4305.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "guayabo": {
+      "author": "M. Schäfer",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Guayabo_Costa_Rica.jpg",
+      "w": 1024,
+      "h": 687
+    },
+    "san-gerardo": {
+      "author": "Dominic Sherony",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Pharomachrus_mocinno_-_Savegre_Costa_Rica_1.jpg",
+      "w": 1024,
+      "h": 578
+    },
+    "los-quetzales": {
+      "author": "RobertDrake2015",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Los_Quetzales_National_Park.jpg",
+      "w": 1024,
+      "h": 723
+    },
+    "arenal": {
+      "author": "Rhododendrites",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Arenal_Volcano_(70602).jpg",
+      "w": 1024,
+      "h": 742
+    },
+    "cascata-fortuna": {
+      "author": "Derek Ramsey (Ram-Man)",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Fortuna_Waterfall_Full.jpg",
+      "w": 1024,
+      "h": 1552
+    },
+    "mistico": {
+      "author": "Rhododendrites",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Mystic_Hanging_Bridges_(70665).jpg",
+      "w": 1024,
+      "h": 802
+    },
+    "terme": {
+      "author": "kajikawa",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Tabacón_-_panoramio_(1).jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "rio-celeste": {
+      "author": "François Bianco",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Mixing_point_creating_Rio_Celeste_(15709276507).jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "zarcero": {
+      "author": "Richie Diesterheft",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Arches_of_Heaven_in_Zarcero,_Costa_Rica.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "monteverde": {
+      "author": "Haakon S. Krohn",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Monteverde_puente.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "santa-elena": {
+      "author": "Cephas",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Santa_Elena_Reserve_01.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "manuel-antonio": {
+      "author": "Mark Cowell",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Beach_at_Manuel_Antonio_Park_-_panoramio.jpg",
+      "w": 1024,
+      "h": 653
+    },
+    "carara": {
+      "author": "Leon petrosyan",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Tárcoles_River.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "marino-ballena": {
+      "author": "Korf-Adri",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Walking_on_a_mirror_-_Ballena_National_Park_-_Costa_Rica_-_Flickr_-_Korf-Adri.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "balene": {
+      "author": "Juan Cruzado Cortés",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Humpback_whale_breaching_off_Cabo_San_Lucas.jpg",
+      "w": 1024,
+      "h": 717
+    },
+    "sfere": {
+      "author": "xiquinhosilva",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Stone_Spheres_of_the_Diquís_-_55434735526.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "corcovado": {
+      "author": "zielwasser",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Tapir_in_Costa_Rica.jpg",
+      "w": 1024,
+      "h": 702
+    },
+    "baia-drake": {
+      "author": "José R.",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahía_Drake.JPG",
+      "w": 1024,
+      "h": 576
+    },
+    "canali": {
+      "author": "Lars0001",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Tortuguero_boat_trip.JPG",
+      "w": 1024,
+      "h": 686
+    },
+    "tartarughe": {
+      "author": "Brocken Inaglory",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Green_Sea_Turtles,_Chelonia_mydas_is_getting_back_to_the_ocean_leaving_a_track.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "cahuita": {
+      "author": "Haakon S. Krohn",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Cahuita_national_park,_Costa_Rica.jpg",
+      "w": 1024,
+      "h": 693
+    },
+    "puerto-viejo": {
+      "author": "Jaimedelamata",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Punta_Uva,_Costa_Rica.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "manzanillo": {
+      "author": "Haakon S. Krohn",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Manzanillo_strand.jpg",
+      "w": 1024,
+      "h": 768
+    }
+  }
+}
