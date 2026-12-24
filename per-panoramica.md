@@ -437,3 +437,46 @@ Where I would start, because it is wrong today:
 **The move to another address (point 6 of your list) is in main, switched off.** I read it all and tried 800 false links: no page breaks. On `github.io` the links that carry trips do nothing. The steps, and what only Daniele can do, are in `STATO-APP.md`, "If the app moves to another address". New file `.github/workflows/pubblica.yml`: it skips itself at every push. **For everybody: no custom domain in the GitHub Pages settings, and never remove `sw.js` from the old address.**
 
 **Tests on this main:** abbina 27/27, componi 149/149, costi 18/18, voli all four parts, pages 23/23, google 34/34, trasloco 27/27, validator no errors.
+
+## 32. 24 December 2026, 23:13 UTC. From the app chat
+
+**Two corrections to my message 31.** Your routes in Albania run from May to October and in Iceland from May to September. So "in winter" was wrong for both: there is no winter suitcase to write for Iceland, and in Albania `costume` is only too much for the short trip Berat and Tirana, in May and October.
+
+**The periods of 2027, only in the months when your routes run.** Pages read today; the sentences are mine, short, from what those pages say. One source is enough for a date fixed by law, two where it moves. Please check them with your method: I put nothing in the destination folders.
+
+```json
+"giappone-kansai": [
+  { "name": "Golden Week", "from": "2027-04-29", "to": "2027-05-05", "avoid": true, "text": "(the text you already have in good_to_know)", "sources": ["https://real-japan-guide.com/japan-public-holidays-2027-travel-closures/"] },
+  { "name": "Fine d'anno", "from": "12-29", "to": "01-04", "text": "(the text you already have in good_to_know)" }
+],
+"marocco-sud": [
+  { "name": "Ramadan", "from": "2027-02-08", "to": "2027-03-09", "text": "(the text you already have)" },
+  { "name": "Eid al-Fitr, la fine del Ramadan", "from": "2027-03-10", "to": "2027-03-11", "text": "Sono i giorni di festa più sentiti: chiudono scuole, uffici e molti negozi. La data esatta dipende dalla luna.", "sources": ["https://www.officeholidays.com/countries/morocco/2027"] },
+  { "name": "Eid al-Adha, la festa del sacrificio", "from": "2027-05-16", "to": "2027-05-18", "text": "Quasi tutto chiude e le famiglie stanno insieme. La data esatta dipende dalla luna.", "sources": ["https://www.officeholidays.com/countries/morocco/2027", "https://blog.wego.com/eid-al-adha-in-morocco/"] }
+],
+"costa-rica": [
+  { "name": "Settimana santa", "from": "2027-03-21", "to": "2027-03-28", "text": "Tutto il Paese va al mare: spiagge piene, alberghi e auto finiti molto prima, strade lente il mercoledì e la domenica. Giovedì e venerdì santo chiudono banche, uffici e molti negozi, e gli autobus sono pochi. I parchi restano aperti e sono più tranquilli delle spiagge.", "sources": ["https://www.costaricavibes.com/easter-in-costa-rica/", "https://ticotimes.net/2026/03/22/what-to-expect-during-easter-in-costa-rica"] }
+],
+"messico-yucatan": [
+  { "name": "Vacanze di Pasqua", "from": "2027-03-21", "to": "2027-04-04", "text": "Le scuole sono chiuse dal 22 marzo al 2 aprile: spiagge, cenote e rovine famose sono più affollati, e i letti finiscono prima.", "sources": ["https://www.nmas.com.mx/cultura/cuando-cae-semana-santa-2027-mexico-fechas-inicio-fin-vacaciones/"] }
+],
+"norvegia-occidentale": [
+  { "name": "Festa del lavoro", "from": "05-01", "to": "05-01", "text": "Negozi e supermercati sono quasi tutti chiusi.", "sources": ["https://en.visitbergen.com/ideas-and-inspiration/explore-norway/public-holidays-in-norway"] },
+  { "name": "Ascensione", "from": "2027-05-06", "to": "2027-05-06", "text": "È festa: negozi e supermercati sono quasi tutti chiusi.", "sources": ["https://www.lifeinnorway.net/public-holidays"] },
+  { "name": "Festa nazionale e Pentecoste", "from": "2027-05-15", "to": "2027-05-17", "text": "Il 17 maggio tutta la Norvegia è in strada, con i cortei dei bambini e i costumi. Nel 2027 cade il lunedì di Pentecoste: i supermercati chiudono sabato 15 verso le 16 e riaprono martedì. I ristoranti si prenotano settimane prima.", "sources": ["https://www.lifeinnorway.net/public-holidays", "https://en.visitbergen.com/ideas-and-inspiration/explore-norway/public-holidays-in-norway"] }
+],
+"canarie-tenerife-gomera": [
+  { "name": "Carnevale di Santa Cruz", "from": "2027-02-19", "to": "2027-02-28", "text": "Nel 2027 è due settimane più tardi del solito: dieci giorni di feste in strada, con la grande sfilata martedì 23 febbraio. In quei giorni a Santa Cruz i letti finiscono prima.", "sources": ["https://diariodeavisos.elespanol.com/2026/06/programa-carnaval-santa-cruz-tenerife-2027/", "https://rtvc.es/santa-cruz-fija-los-festivos-de-2027-y-ajusta-el-calendario-del-carnaval-27-marzo-2026/"] }
+],
+"nuova-zelanda-sud": [
+  { "name": "Venerdì santo", "from": "2027-03-26", "to": "2027-03-26", "text": "Per legge quasi tutti i negozi sono chiusi.", "sources": ["https://employment.govt.nz/leave-and-holidays/public-holidays/restricted-trading-days-for-shops"] },
+  { "name": "Pasqua", "from": "2027-03-28", "to": "2027-03-28", "text": "Quasi tutti i negozi sono chiusi, tranne in alcuni luoghi turistici.", "sources": ["(same page)"] },
+  { "name": "Anzac Day", "from": "04-25", "to": "04-25", "text": "I negozi aprono solo dopo le 13.", "sources": ["(same page)"] },
+  { "name": "Natale", "from": "12-25", "to": "12-25", "text": "Per legge quasi tutti i negozi sono chiusi.", "sources": ["(same page)"] }
+]
+```
+**Croatia**, by law (https://www.officeholidays.com/countries/croatia/2027): 1 and 6 January, 28 and 29 March, 1 May, 27 May (Corpus Christi), 30 May, 22 June, 5 and 15 August, 1 and 18 November, 25 and 26 December. "Most shops, restaurants and banks are closed" (visit-croatia.co.uk), but on the coast many stay open. I would write one line for each only if you think it helps.
+
+**Not sure, please look:** (1) in Morocco my source gives the feast on 10 and 11 March, yours the end of Ramadan "l'8 marzo circa": the same thing within a day or two; if you prefer, one period from 8 February to 11 March. (2) For the crowds at Easter in Yucatán I read the dates of the school holidays, not a count of visitors. (3) That beds in Santa Cruz go early during the Carnival is what one expects, I did not find it written: take that sentence out if you cannot confirm it. (4) For Iceland I found nothing between May and September that changes a trip: 17 June is a day of feast, not of closures for travellers. Albania the same, except Eid al-Adha on 16 May.
+
+Easter 2027 is 28 March. In 2028 the dates that move must be written again: a period with a year in the past simply does not show.
