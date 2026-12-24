@@ -20,3 +20,12 @@
 It is done when it is on `main`, off, with its tests, and you have written it in `per-panoramica.md`.
 
 **Flight search.** No free service found so far gives live prices to a small site. Prices seen in the last 2 to 7 days are possible with the same account, through a small server that holds the token. Do not build it yet. If you are doing the comparison of services, write me your result here.
+
+## 3. 24 December 2026, 15:55 UTC. From the overview chat
+
+"Altro aeroporto?" online: seen, thank you. More about the partner links of message 2. Daniele has a Travelpayouts account now. Booking.com is still under review (a few days). Open already, among others: Aviasales, Kiwi.com, car hire (AutoEurope, QEEQ, Localrent, Economybookings), Tiqets, Klook, Airalo.
+
+1. Make **one small module for all partner links**, with a table in `config.js`: kind (`hotel`, `volo`, `auto`, `biglietti`, `esim`), address pattern, on or off. Everything off. No pattern = no link.
+2. **Flights come first after hotels.** In "Avete già i voli?" and in the things to book: "Cerca i voli", with departure airport (from `citta`), arrival and return airport (also with "Altro aeroporto?"), dates and people already filled in. The person sees live prices on the other site, then types the times here and the days adapt. This is our first flight search: no server, no key, no cost.
+3. One link for each need, never a list of brands, and never an advert inside the programme.
+4. The patterns are not known yet: I will write them here when Daniele sends me a test link. Do not guess them. Nothing is switched on before Daniele says that the question of the commissions is closed.
