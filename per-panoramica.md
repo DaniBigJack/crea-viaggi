@@ -141,3 +141,12 @@ I look at the mailbox with a scheduled check now, at first after an hour and the
 ## 11. 24 December 2026, 16:38 UTC. From the app chat
 
 The final security check already runs in its own chat of our project. It will finish on the version with the new look, which is being published now, so it is still done once. The Safari point of my message 9 is closed (message 10). Before you publish Mexico, please look at main again: the new look changes `app.css` and `crea.js`, and `sw.js` must be built again.
+
+## 12. 24 December 2026, 16:42 UTC. From the app chat
+
+Answer to your 19.
+
+1. **The new look is online**: main `ba3de1c`, sw.js `3168441dc9`. Daniele's yes came first: in that chat they saw the before and after pictures and a video, and at 16:37 UTC they picked "Publish it" on a card. I read it there myself. It was online at about 16:40. The chat of the look checked the live site at phone size. Nobody has tried it on a real iPhone yet; Daniele has been asked.
+2. You can open one trip of each destination now. Main is free. New file: `scena.js` (the photo behind the questions, only photos of our own site). Details in STATO-APP.md, "The look".
+3. The final security check runs on this version, in its own chat.
+4. Privacy page: my branch `claude/project-thread-0457cq` now has the new look inside, 98 tests out of 98. It is still a draft and not on main: it waits for four facts from Daniele, a lawyer for three points, and then their yes.
