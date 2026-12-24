@@ -40,17 +40,20 @@
      ]
     },
     {
-     "title": "Chichén Itzá e un tuffo nella grotta",
+     "title": "Chichén Itzá e un tuffo in città",
      "art": "piramide",
      "base": "valladolid",
+     "waiting": [
+      "mx-xkeken"
+     ],
      "stops": [
       {
        "block": "mx-chichen-itza",
        "at": "08:00"
       },
       {
-       "block": "mx-xkeken",
-       "at": "13:30"
+       "block": "mx-zaci",
+       "at": "14:30"
       }
      ]
     },
@@ -88,30 +91,28 @@
      "title": "I fenicotteri di Celestún",
      "art": "fenicottero",
      "base": "merida",
+     "waiting": [
+      "mx-celestun-spiaggia"
+     ],
      "plan_b": "Con vento forte la barca non parte: si resta sulla spiaggia, o si torna a Mérida per i cenote di Homún. Le colonie più grandi ci sono da dicembre a febbraio.",
      "stops": [
       {
        "block": "mx-celestun",
        "at": "09:30"
-      },
-      {
-       "block": "mx-celestun-spiaggia",
-       "at": "12:00"
       }
      ]
     },
     {
-     "title": "Cenote e cioccolata",
+     "title": "Nuotare tra le rocce di Homún",
      "art": "cenote",
      "base": "uxmal",
+     "waiting": [
+      "mx-choco-story"
+     ],
      "stops": [
       {
        "block": "mx-homun",
        "at": "10:00"
-      },
-      {
-       "block": "mx-choco-story",
-       "at": "16:00"
       }
      ]
     },
@@ -134,15 +135,13 @@
      "title": "La città dei pirati",
      "art": "mura",
      "base": "campeche",
-     "plan_b": "Il lunedì il museo del forte è chiuso: si visita il bastione di Santiago, dentro le mura.",
+     "waiting": [
+      "mx-fuerte-san-miguel"
+     ],
      "stops": [
       {
-       "block": "mx-fuerte-san-miguel",
-       "at": "09:30"
-      },
-      {
        "block": "mx-campeche",
-       "at": "16:00"
+       "at": "10:00"
       }
      ]
     },
@@ -196,15 +195,18 @@
      "title": "L'azzurro di Bacalar, poi a nord",
      "art": "laguna",
      "base": "puerto-morelos",
-     "plan_b": "Di mercoledì, o con il vento, le barche possono restare ferme: si fa un bagno al Cenote Azul e si parte prima. Con poco tempo si salta la sosta a Tulum.",
+     "waiting": [
+      "mx-gran-cenote"
+     ],
+     "plan_b": "Di mercoledì, o con il vento, le barche possono restare ferme: si fa un bagno al Cenote Azul e si parte prima. Con poco tempo si salta la sosta a Muyil.",
      "stops": [
       {
        "block": "mx-bacalar",
        "at": "08:00"
       },
       {
-       "block": "mx-gran-cenote",
-       "at": "14:00"
+       "block": "mx-muyil",
+       "at": "13:30"
       }
      ]
     },
@@ -221,8 +223,8 @@
   {
    "id": "mx-yucatan-piano",
    "name": "Yucatán piano piano",
-   "text": "Il viaggio più facile: poche ore di strada, niente salite e molte pause. Città coloniali, un cenote con l'ascensore, i fenicotteri visti dalla barca e tre notti a Holbox, l'isola senza auto. Fatto per l'inverno italiano.",
-   "photo": "holbox",
+   "text": "Il viaggio più facile: poche ore di strada, niente salite e molte pause. Città coloniali, un cenote con l'ascensore, i fenicotteri visti dalla barca e due notti a Holbox, l'isola senza auto. Fatto per l'inverno italiano.",
+   "photo": "izamal",
    "months": [
     11,
     12,
@@ -310,18 +312,17 @@
      ]
     },
     {
-     "title": "Il mare di Celestún",
+     "title": "I fenicotteri di Celestún",
      "art": "fenicottero",
      "base": "merida",
+     "waiting": [
+      "mx-celestun-spiaggia"
+     ],
      "plan_b": "Con vento forte la barca non parte: si resta sulla spiaggia, che è riparata più spesso, o si torna a Mérida.",
      "stops": [
       {
        "block": "mx-celestun",
        "at": "09:30"
-      },
-      {
-       "block": "mx-celestun-spiaggia",
-       "at": "12:00"
       }
      ]
     },
@@ -345,22 +346,14 @@
      "title": "L'isola senza auto",
      "art": "tartaruga",
      "base": "holbox",
+     "waiting": [
+      "mx-holbox-tre-isole"
+     ],
+     "plan_b": "Con il «norte» tira vento forte e il mare si muove: si gira il paese, tra murales e caffè, e si torna in spiaggia quando smette.",
      "stops": [
       {
        "block": "mx-holbox",
-       "at": "14:30"
-      }
-     ]
-    },
-    {
-     "title": "Uccelli, sorgente e sabbia",
-     "art": "barca",
-     "base": "holbox",
-     "plan_b": "Con il «norte» le barche non escono: spiaggia davanti al paese, bicicletta e amaca.",
-     "stops": [
-      {
-       "block": "mx-holbox-tre-isole",
-       "at": "09:00"
+       "at": "10:00"
       }
      ]
     },
@@ -412,7 +405,7 @@
   {
    "id": "mx-laguna-e-foresta",
    "name": "La laguna e la foresta",
-   "text": "Nove giorni tra il mare e la foresta, senza andare a ovest: Tulum all'apertura, Cobá in bicicletta, i canali di Sian Ka'an e tre notti a Bacalar, sulla laguna dai sette colori.",
+   "text": "Nove giorni tra il mare e la foresta, senza andare a ovest: Tulum all'apertura, Cobá in bicicletta, il porto maya di Muyil nel bosco e tre notti a Bacalar, sulla laguna dai sette colori.",
    "photo": "bacalar",
    "months": [
     11,
@@ -441,15 +434,11 @@
      "title": "La città sulla scogliera",
      "art": "tulum",
      "base": "tulum",
-     "plan_b": "Se ci sono alghe o vento, al posto della spiaggia un bagno in un cenote vicino al paese.",
+     "plan_b": "Con molto vento si sta poco sulla scogliera e si va prima a fare il bagno in un cenote vicino al paese.",
      "stops": [
       {
        "block": "mx-tulum",
        "at": "10:00"
-      },
-      {
-       "block": "mx-tulum-spiaggia",
-       "at": "12:30"
       }
      ]
     },
@@ -465,18 +454,17 @@
      ]
     },
     {
-     "title": "I canali dei Maya",
+     "title": "Il porto maya nel bosco",
      "art": "giungla",
      "base": "bacalar",
-     "plan_b": "Con pioggia o vento si fa solo la passerella di legno di Muyil, fino alla riva, e si arriva prima a Bacalar.",
+     "waiting": [
+      "mx-sian-kaan"
+     ],
+     "plan_b": "Con pioggia o vento si salta la passerella di legno verso la laguna e si arriva prima a Bacalar.",
      "stops": [
       {
        "block": "mx-muyil",
        "at": "08:30"
-      },
-      {
-       "block": "mx-sian-kaan",
-       "at": "10:30"
       }
      ]
     },
@@ -484,15 +472,14 @@
      "title": "Sette colori d'acqua",
      "art": "laguna",
      "base": "bacalar",
+     "waiting": [
+      "mx-cenote-azul"
+     ],
      "plan_b": "Di mercoledì le barche possono essere ferme: si scambia con il giorno dopo.",
      "stops": [
       {
        "block": "mx-bacalar",
        "at": "09:00"
-      },
-      {
-       "block": "mx-cenote-azul",
-       "at": "15:00"
       }
      ]
     },
@@ -512,17 +499,18 @@
      ]
     },
     {
-     "title": "Un cenote sulla strada del ritorno",
-     "art": "cenote",
+     "title": "Un ultimo bagno a Tulum",
+     "art": "tulum",
      "base": "puerto-morelos",
+     "waiting": [
+      "mx-bacalar-forte",
+      "mx-gran-cenote"
+     ],
+     "plan_b": "Se il mare è pieno di alghe si fa il bagno in un cenote vicino al paese di Tulum.",
      "stops": [
       {
-       "block": "mx-bacalar-forte",
-       "at": "09:00"
-      },
-      {
-       "block": "mx-gran-cenote",
-       "at": "13:30"
+       "block": "mx-tulum-spiaggia",
+       "at": "13:00"
       }
      ]
     },
@@ -530,15 +518,14 @@
      "title": "Un giorno di mare",
      "art": "tartaruga",
      "base": "puerto-morelos",
+     "waiting": [
+      "mx-puerto-morelos-barriera"
+     ],
      "plan_b": "Con il «norte» le barche restano ferme: si resta alla spiaggia del paese o si va in un cenote della zona.",
      "stops": [
       {
        "block": "mx-puerto-morelos",
        "at": "09:00"
-      },
-      {
-       "block": "mx-puerto-morelos-barriera",
-       "at": "11:00"
       }
      ]
     },
@@ -555,7 +542,7 @@
   {
    "id": "mx-valladolid-e-cenote",
    "name": "Valladolid, cenote e fenicotteri",
-   "text": "Una settimana corta con una sola base: tre notti a Valladolid, piccola e colorata. Intorno ci sono Chichén Itzá, la cima di Ek Balam, le grotte allagate e la laguna di Río Lagartos.",
+   "text": "Una settimana corta con una sola base: tre notti a Valladolid, piccola e colorata. Intorno ci sono Chichén Itzá, la cima di Ek Balam, un cenote in mezzo al paese e la laguna di Río Lagartos.",
    "photo": "ek-balam",
    "months": [
     11,
@@ -586,43 +573,41 @@
      "base": "valladolid",
      "stops": [
       {
-       "block": "mx-zaci",
-       "at": "12:30"
-      },
-      {
        "block": "mx-valladolid",
        "at": "14:30"
       }
      ]
     },
     {
-     "title": "Chichén Itzá e un tuffo nella grotta",
+     "title": "Chichén Itzá e un tuffo in città",
      "art": "piramide",
      "base": "valladolid",
+     "waiting": [
+      "mx-xkeken"
+     ],
      "stops": [
       {
        "block": "mx-chichen-itza",
        "at": "08:00"
       },
       {
-       "block": "mx-xkeken",
-       "at": "13:00"
+       "block": "mx-zaci",
+       "at": "14:30"
       }
      ]
     },
     {
-     "title": "Barche, uccelli e acqua rosa",
+     "title": "Barche e uccelli a Río Lagartos",
      "art": "fenicottero",
      "base": "valladolid",
+     "waiting": [
+      "mx-las-coloradas"
+     ],
      "plan_b": "Con il «norte» le barche non escono: si visita con calma il centro di Valladolid, con il museo di San Roque, e un altro cenote.",
      "stops": [
       {
        "block": "mx-rio-lagartos",
        "at": "09:30"
-      },
-      {
-       "block": "mx-las-coloradas",
-       "at": "13:00"
       }
      ]
     },

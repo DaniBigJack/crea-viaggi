@@ -1,0 +1,1220 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "mx-puerto-morelos",
+   "destination": "messico-yucatan",
+   "base": "puerto-morelos",
+   "name": "Il faro storto di Puerto Morelos",
+   "category": "mare",
+   "ll": [
+    20.8479,
+    -86.8751
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "text": "Un paese di pescatori con la piazza, il molo e un vecchio faro inclinato dall'uragano Beulah nel 1967. Davanti corre la barriera corallina, così vicina che ferma le onde e il mare arriva calmo alla spiaggia. Si gira tutto in un quarto d'ora.",
+   "chapter": "puerto-morelos",
+   "art": "faro",
+   "photo": "puerto-morelos",
+   "level": "researched",
+   "sources": [
+    "https://caribemexicano.travel/destinos/puerto-morelos",
+    "https://en.wikivoyage.org/wiki/Puerto_Morelos"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-isla-mujeres",
+   "destination": "messico-yucatan",
+   "base": "puerto-morelos",
+   "name": "Playa Norte a Isla Mujeres",
+   "category": "mare",
+   "ll": [
+    21.26,
+    -86.748
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 3.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La spiaggia è libera. Il traghetto si paga a parte.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "text": "La spiaggia nord dell'isola ha sabbia bianca e acqua bassa e calma, e riceve meno alghe della costa di fronte. Dal molo ci si arriva a piedi, passando per il paese di case colorate.",
+   "art": "tartaruga",
+   "photo": "isla-mujeres",
+   "level": "researched",
+   "sources": [
+    "https://caribemexicano.travel/destinos/isla-mujeres",
+    "https://en.wikivoyage.org/wiki/Isla_Mujeres",
+    "https://caribemexicano.travel/clima-en-el-caribe-mexicano"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-valladolid",
+   "destination": "messico-yucatan",
+   "base": "valladolid",
+   "name": "Valladolid",
+   "category": "citta",
+   "ll": [
+    20.6892,
+    -88.203
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 2,
+   "cost_note": "Il convento costa 40 pesos (2024), 20 la domenica. Il resto è gratis.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "text": "Una piccola città coloniale di case color pastello. Dalla piazza si segue la Calzada de los Frailes, la strada più bella, fino al convento di San Bernardino, in un parco tranquillo dove ci si siede volentieri.",
+   "walk": {
+    "km": 2.5,
+    "up_m": 0,
+    "hours": 0.7
+   },
+   "chapter": "valladolid",
+   "art": "convento",
+   "photo": "valladolid",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Valladolid_(Mexico)",
+    "https://yucatan.travel/en/region/magic-towns/"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-zaci",
+   "destination": "messico-yucatan",
+   "base": "valladolid",
+   "name": "Cenote Zací",
+   "category": "cenote",
+   "ll": [
+    20.6916,
+    -88.1973
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 3,
+   "cost_note": "60 pesos (2024).",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "text": "Una grande pozza d'acqua dolce a pochi passi dalla piazza, nel centro della città. Un sentiero le gira attorno e passa sotto una volta di stalattiti. Si può fare il bagno o solo guardare.",
+   "warning": "Scale e rocce bagnate sono scivolose. L'acqua è profonda: chi non nuota bene usa il giubbotto.",
+   "chapter": "zaci",
+   "art": "cenote",
+   "photo": "zaci",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Valladolid_(Mexico)"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-chichen-itza",
+   "destination": "messico-yucatan",
+   "base": "valladolid",
+   "name": "Chichén Itzá",
+   "category": "maya",
+   "ll": [
+    20.6829,
+    -88.5687
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 3,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 33,
+   "cost_note": "Due biglietti: 105 pesos all'INAH e 592 allo Stato dello Yucatán (dicembre 2026). Cambiano ogni gennaio.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "14:00"
+   ],
+   "text": "Fu la capitale di un vasto territorio. La piramide di Kukulkán è costruita sul sole: agli equinozi le ombre scendono lungo la scala come un serpente. Ci sono anche il grande campo del gioco della palla, il tempio dei Guerrieri e l'osservatorio.",
+   "warning": "Dal 2006 non si sale sulle piramidi. Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "chichen-itza",
+   "art": "piramide",
+   "photo": "chichen-itza",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/146-zona-arqueologica-de-chichen-itza",
+    "https://en.wikivoyage.org/wiki/Chichen_Itza"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-ek-balam",
+   "destination": "messico-yucatan",
+   "base": "valladolid",
+   "name": "Ek Balam",
+   "category": "maya",
+   "ll": [
+    20.8908,
+    -88.1364
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 37,
+   "cost_note": "210 pesos all'INAH, 481 allo Stato dello Yucatán, più 100 di parcheggio per auto (2026).",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "13:45"
+   ],
+   "text": "Una città maya nel bosco, molto più tranquilla di Chichén Itzá. L'Acropoli, alta 32 metri, custodisce la tomba di un re dietro una facciata di stucco: è il mostro della Terra, con la bocca aperta e grandi denti. Qui si può ancora salire fino in cima.",
+   "warning": "I gradini dell'Acropoli sono ripidi e irregolari: chi soffre di vertigini resta in basso.",
+   "chapter": "ek-balam",
+   "art": "giaguaro",
+   "photo": "ek-balam",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/21-zona-arqueologica-ek-balam",
+    "https://www.yucatan.com.mx/merida/2026/01/02/tarifas-en-zonas-arqueologicas-de-yucatan-en-2026-hasta-691-por-persona.html",
+    "https://yucatantoday.com/en/blog/ek-balam",
+    "https://yucatan.travel/experiencia/087-el-reino-de-ek-balam"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-rio-lagartos",
+   "destination": "messico-yucatan",
+   "base": "valladolid",
+   "name": "La laguna di Río Lagartos",
+   "category": "natura",
+   "ll": [
+    21.5981,
+    -88.1568
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": null,
+   "cost_note": "Circa 3.000 pesos per barca, da dividere tra chi sale.",
+   "optional": false,
+   "weather": true,
+   "text": "Da un villaggio di pescatori le barche entrano nella riserva: mangrovie, uccelli di molte specie, qualche coccodrillo e, con un po' di fortuna, i fenicotteri. Al mattino presto l'acqua è più calma e gli animali si vedono meglio.",
+   "warning": "Ci vivono coccodrilli: ci si bagna solo dove dice il barcaiolo.",
+   "chapter": "rio-lagartos",
+   "art": "fenicottero",
+   "photo": "rio-lagartos",
+   "level": "researched",
+   "sources": [
+    "https://yucatantoday.com/en/blog/rio-lagartos",
+    "https://yucatantoday.com/en/blog/a-getaway-to-rio-lagartos-in-two-days",
+    "https://en.wikivoyage.org/wiki/Rio_Lagartos",
+    "https://yucatantoday.com/en/blog/flamingos-in-yucatan"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-izamal",
+   "destination": "messico-yucatan",
+   "base": "izamal",
+   "name": "Izamal, la città gialla",
+   "category": "citta",
+   "ll": [
+    20.9334,
+    -89.0183
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Una piccola offerta al convento.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "text": "Quasi tutte le case sono dipinte di giallo. Al centro c'è il convento di Sant'Antonio, finito nel 1561 sopra una piattaforma maya, con un cortile circondato da 75 archi. Si gira a piedi o su una «calesa», il calesse del paese.",
+   "chapter": "izamal",
+   "art": "calesa",
+   "photo": "izamal",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Izamal",
+    "https://yucatan.travel/en/region/magic-towns/",
+    "https://yucatantoday.com/en/blog/a-stroll-through-the-pyramids-of-izamal"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-merida",
+   "destination": "messico-yucatan",
+   "base": "merida",
+   "name": "Il centro di Mérida",
+   "category": "citta",
+   "ll": [
+    20.967,
+    -89.6237
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "text": "La Plaza Grande e la cattedrale, costruita con le pietre della città maya di T'Hó. Nel palazzo del governo 27 murali di Fernando Castro Pacheco raccontano la storia dello Yucatán. La sera ci si siede a guardare la gente.",
+   "chapter": "merida",
+   "art": "calesa",
+   "photo": "merida",
+   "level": "researched",
+   "sources": [
+    "https://yucatan.travel/en/region/merida/",
+    "https://en.wikivoyage.org/wiki/M%C3%A9rida_(Yucat%C3%A1n)"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-paseo-montejo",
+   "destination": "messico-yucatan",
+   "base": "merida",
+   "name": "Paseo de Montejo e Palacio Cantón",
+   "category": "arte",
+   "ll": [
+    20.9771,
+    -89.6178
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 3,
+   "cost_note": "65 pesos il museo.",
+   "optional": true,
+   "alternative": "Passeggiare solo lungo il viale, che è libero.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "text": "Il viale delle ville costruite a fine Ottocento con i soldi dell'agave da corda, l'«oro verde». Una delle più belle, Palacio Cantón, è il museo di antropologia della regione, con mostre che cambiano. Il lunedì il museo è chiuso.",
+   "chapter": "paseo-montejo",
+   "art": "calesa",
+   "photo": "paseo-montejo",
+   "level": "researched",
+   "sources": [
+    "https://yucatan.travel/experiencia/140-museo-regional-de-antropologia-de-yucatan-palacio-canton",
+    "https://yucatantoday.com/en/blog/the-henequen-mansions-of-paseo-de-montejo",
+    "https://en.wikivoyage.org/wiki/M%C3%A9rida_(Yucat%C3%A1n)"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-celestun",
+   "destination": "messico-yucatan",
+   "base": "merida",
+   "name": "I fenicotteri di Celestún",
+   "category": "natura",
+   "ll": [
+    20.8581,
+    -90.3838
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": null,
+   "cost_note": "3.000 pesos per barca, fino a 6 persone: chi è in pochi divide con altri in fila. In più può esserci un biglietto della riserva.",
+   "optional": true,
+   "alternative": "Restare sulla spiaggia del paese, con un pranzo di pesce.",
+   "weather": true,
+   "text": "Dal ponte all'ingresso del paese la barca entra in un estuario basso e calmo, tra le mangrovie. Da novembre a marzo ci passa l'inverno la maggior parte dei fenicotteri, soprattutto da dicembre a febbraio. Poi ci si ferma a una sorgente d'acqua dolce.",
+   "warning": "Si parte dal ponte: dalla spiaggia la barca salta sulle onde. La barca resta lontana dai fenicotteri per non farli scappare. Serve il repellente.",
+   "chapter": "celestun",
+   "art": "fenicottero",
+   "photo": "celestun",
+   "level": "researched",
+   "sources": [
+    "https://yucatantoday.com/en/blog/how-to-visit-the-flamingos-in-celestun-with-the-kids",
+    "https://yucatantoday.com/en/blog/flamingos-in-yucatan",
+    "https://yucatantoday.com/en/blog/celestun",
+    "https://en.wikivoyage.org/wiki/Celest%C3%BAn"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-homun",
+   "destination": "messico-yucatan",
+   "base": "merida",
+   "name": "I cenote Santa Bárbara a Homún",
+   "category": "cenote",
+   "ll": [
+    20.7386,
+    -89.2853
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 3,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 9,
+   "cost_note": "200 pesos gli adulti, 150 i bambini, con quattro cenote.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "09:00",
+    "14:00"
+   ],
+   "text": "Quattro cenote diversi in un solo parco, con ristorante e spogliatoi. Uno ha l'ascensore, per chi non vuole o non può fare le scale. Si passa dall'uno all'altro in bicicletta o su un carretto tirato su vecchi binari.",
+   "warning": "Gli altri cenote hanno molti gradini bagnati. Chi non nuota bene tiene il giubbotto.",
+   "chapter": "homun",
+   "art": "cenote",
+   "photo": "homun",
+   "level": "researched",
+   "sources": [
+    "https://yucatantoday.com/en/blog/the-ultimate-guide-to-visit-the-cenotes-in-homun-yucatan"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-mayapan",
+   "destination": "messico-yucatan",
+   "base": "merida",
+   "name": "Mayapán",
+   "category": "maya",
+   "ll": [
+    20.6293,
+    -89.4604
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 7,
+   "cost_note": "145 pesos all'INAH (2026).",
+   "optional": true,
+   "alternative": "Andare diretti e fermarsi più a lungo ai cenote.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "text": "L'ultima grande capitale dei Maya, tra il 1200 e il 1450: dentro le mura c'erano circa 4.000 edifici e 12.000 abitanti. La piramide principale copia quella di Chichén Itzá, ma qui i visitatori sono pochi.",
+   "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "art": "piramide",
+   "photo": "mayapan",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-de-mayapan",
+    "https://yucatantoday.com/en/blog/the-importance-of-mayapan"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-uxmal",
+   "destination": "messico-yucatan",
+   "base": "uxmal",
+   "name": "Uxmal",
+   "category": "maya",
+   "ll": [
+    20.3594,
+    -89.7714
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 28,
+   "cost_note": "Due biglietti: 105 pesos all'INAH e 481 allo Stato dello Yucatán (2026). Sul sito dell'INAH il secondo è ancora 461.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "13:30"
+   ],
+   "text": "La più bella delle città maya in stile Puuc: facciate intere di pietre intagliate a greche e maschere di Chac, il dio della pioggia. La Piramide dell'Indovino è alta 35 metri: secondo la leggenda fu costruita in una notte. Il palazzo del Governatore è un mosaico di pietra lunghissimo.",
+   "warning": "Sulla Piramide dell'Indovino non si sale. Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "uxmal",
+   "art": "piramide",
+   "photo": "uxmal",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/110-zona-arqueologica-de-uxmal",
+    "https://www.yucatan.com.mx/merida/2026/01/02/tarifas-en-zonas-arqueologicas-de-yucatan-en-2026-hasta-691-por-persona.html",
+    "https://en.wikivoyage.org/wiki/Uxmal"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-kabah",
+   "destination": "messico-yucatan",
+   "base": "uxmal",
+   "name": "Kabah",
+   "category": "maya",
+   "ll": [
+    20.2487,
+    -89.6477
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 30,
+   "cost_note": "155 pesos all'INAH e 481 allo Stato dello Yucatán (2026).",
+   "optional": true,
+   "alternative": "Restare più a lungo a Uxmal, che ha lo stesso stile.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "text": "Il Codz Pop, il tempio delle maschere, aveva sulla facciata più di 300 immagini di Chaac, il dio della pioggia. Il nome della città vuol dire «la mano potente». Quasi tutti si fermano a Uxmal, e qui c'è silenzio.",
+   "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "kabah",
+   "art": "mascherone",
+   "photo": "kabah",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-de-kabah",
+    "https://www.yucatan.com.mx/merida/2026/01/02/tarifas-en-zonas-arqueologicas-de-yucatan-en-2026-hasta-691-por-persona.html",
+    "https://yucatantoday.com/en/blog/kabah-maya-archaeological-site-yucatan"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-sayil",
+   "destination": "messico-yucatan",
+   "base": "uxmal",
+   "name": "Sayil",
+   "category": "maya",
+   "ll": [
+    20.178,
+    -89.6517
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 29,
+   "cost_note": "145 pesos all'INAH e 481 allo Stato dello Yucatán (2026).",
+   "optional": true,
+   "alternative": "Fermarsi solo a Labná, sulla stessa strada.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "text": "Una città in una valle stretta senza acqua in superficie: gli abitanti scavavano nella roccia cisterne chiamate «chultunes». Con i villaggi vicini arrivò a 17.000 persone. È una delle città più importanti della regione Puuc.",
+   "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "art": "giungla",
+   "photo": "sayil",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-de-sayil",
+    "https://www.yucatan.com.mx/merida/2026/01/02/tarifas-en-zonas-arqueologicas-de-yucatan-en-2026-hasta-691-por-persona.html"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-campeche",
+   "destination": "messico-yucatan",
+   "base": "campeche",
+   "name": "Campeche dentro le mura",
+   "category": "citta",
+   "ll": [
+    19.8454,
+    -90.5385
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "I piccoli musei nei bastioni si pagano a parte.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "text": "Una città di mare chiusa da mura e bastioni contro i pirati, patrimonio dell'umanità. Dentro ci sono strade dritte di case color pastello; dalla Porta di Terra alla Porta di Mare si attraversa a piedi, fino al lungomare per il tramonto.",
+   "chapter": "campeche",
+   "art": "mura",
+   "photo": "campeche",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Campeche"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-edzna",
+   "destination": "messico-yucatan",
+   "base": "campeche",
+   "name": "Edzná",
+   "category": "maya",
+   "ll": [
+    19.5967,
+    -90.2292
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 10,
+   "cost_note": "210 pesos all'INAH (2026).",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "text": "La «casa degli Itzá», una capitale potente tra il 400 e il 1000. I suoi abitanti avevano costruito grandi edifici e un sistema per raccogliere e scaricare l'acqua della pioggia. È a 55 chilometri da Campeche, e c'è molta meno gente che nelle rovine famose.",
+   "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "edzna",
+   "art": "piramide",
+   "photo": "edzna",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-edzna",
+    "https://en.wikivoyage.org/wiki/Campeche"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-calakmul",
+   "destination": "messico-yucatan",
+   "base": "conhuas",
+   "name": "Calakmul",
+   "category": "maya",
+   "ll": [
+    18.105,
+    -89.8106
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 4,
+   "difficulty": 3,
+   "wild": 5,
+   "cost_eur": 20,
+   "cost_note": "210 pesos all'INAH e 225 per la riserva (2026). All'ingresso può esserci anche una quota locale: importo non verificato.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "13:00"
+   ],
+   "text": "La grande rivale di Tikal, sede della dinastia Kaan, sta in fondo a 60 chilometri di strada nella foresta più grande del Messico. Dalla cima della Struttura II si vede solo un mare di alberi. Sui rami si muovono le scimmie urlatrici e le scimmie ragno.",
+   "warning": "Gradini alti e ripidi. Lungo la strada d'ingresso ci sono buche e animali: si guida piano e si parte con il pieno, acqua, cibo e repellente. Si torna prima del buio.",
+   "chapter": "calakmul",
+   "art": "giungla",
+   "photo": "calakmul",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-de-calakmul",
+    "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=20",
+    "https://en.wikivoyage.org/wiki/Calakmul"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-becan",
+   "destination": "messico-yucatan",
+   "base": "xpujil",
+   "name": "Becán",
+   "category": "maya",
+   "ll": [
+    18.5167,
+    -89.4667
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 7,
+   "cost_note": "155 pesos all'INAH (2026).",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:30"
+   ],
+   "text": "Una città con attorno un fossato scavato dai Maya, cosa rarissima. Dentro ci sono torri, piazze e passaggi stretti. È a otto chilometri da Xpujil, lungo la strada.",
+   "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "becan",
+   "art": "giungla",
+   "photo": "becan",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-de-becan",
+    "https://en.wikivoyage.org/wiki/Xpujil"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-chicanna",
+   "destination": "messico-yucatan",
+   "base": "xpujil",
+   "name": "Chicanná",
+   "category": "maya",
+   "ll": [
+    18.5069,
+    -89.4863
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 7,
+   "cost_note": "145 pesos all'INAH (2026).",
+   "optional": true,
+   "alternative": "Restare più a lungo a Becán, che è vicina.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "text": "Pochi edifici nel bosco, tra i meglio conservati dello stile Río Bec. La facciata della Struttura II è una grande maschera: il mostro della Terra con la bocca spalancata, che è anche la porta.",
+   "art": "mascherone",
+   "photo": "chicanna",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-chicanna",
+    "https://en.wikivoyage.org/wiki/Xpujil"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-balamku",
+   "destination": "messico-yucatan",
+   "base": "conhuas",
+   "name": "Il fregio di Balamkú",
+   "category": "maya",
+   "ll": [
+    18.5602,
+    -89.9444
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 7,
+   "cost_note": "145 pesos all'INAH (2026).",
+   "optional": true,
+   "alternative": "Tirare dritto e arrivare prima a Conhuás.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "text": "Il «tempio del giaguaro» conserva un fregio di stucco dipinto del 550-600 d.C., unico nel mondo maya: re seduti sul trono, giaguari e mostri della Terra. È a tre chilometri dalla strada principale, vicino al bivio per Calakmul.",
+   "chapter": "balamku",
+   "art": "giaguaro",
+   "photo": "balamku",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-de-balamku",
+    "https://en.wikivoyage.org/wiki/Xpujil"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-kohunlich",
+   "destination": "messico-yucatan",
+   "base": "bacalar",
+   "name": "I mascheroni di Kohunlich",
+   "category": "maya",
+   "ll": [
+    18.4192,
+    -88.79
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 10,
+   "cost_note": "210 pesos all'INAH (2026).",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "text": "Tra le palme di corozo una scala sale fra grandi volti di stucco: erano otto, ne restano cinque, con tracce di rosso e di nero. Rappresentano re vestiti con i segni del Sole.",
+   "warning": "Gradini alti. Serve il repellente.",
+   "chapter": "kohunlich",
+   "art": "mascherone",
+   "photo": "kohunlich",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-kohunlich",
+    "https://caribemexicano.travel/destinos/bacalar"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-dzibanche",
+   "destination": "messico-yucatan",
+   "base": "bacalar",
+   "name": "Dzibanché",
+   "category": "maya",
+   "ll": [
+    18.6381,
+    -88.7594
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": 7,
+   "cost_note": "155 pesos all'INAH (2026).",
+   "optional": true,
+   "alternative": "Fermarsi solo a Kohunlich e arrivare prima in laguna.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "text": "Il nome vuol dire «scrittura sul legno», per le travi scolpite trovate in un tempio. Qui si stabilì in età antica la dinastia Kaan, la stessa di Calakmul. Le piazze stanno nel bosco, a sette chilometri dalla strada di Morocoy.",
+   "warning": "Gradini alti. Serve il repellente.",
+   "chapter": "dzibanche",
+   "art": "giungla",
+   "photo": "dzibanche",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-de-dzibanche-kinichna",
+    "https://caribemexicano.travel/destinos/bacalar"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-bacalar",
+   "destination": "messico-yucatan",
+   "base": "bacalar",
+   "name": "In barca sulla laguna di Bacalar",
+   "category": "mare",
+   "ll": [
+    18.6797,
+    -88.387
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Circa 250 pesos a persona nel 2022 per il giro in gruppo: prezzo da controllare.",
+   "optional": false,
+   "weather": true,
+   "text": "La Laguna dei Sette Colori è d'acqua dolce e cambia azzurro con la profondità e la luce. La barca passa dal canale dei Pirati e vicino agli stromatoliti, rocce vive tra le forme di vita più antiche della Terra. Qui le alghe del mare non arrivano.",
+   "warning": "Il mercoledì la laguna riposa e le barche possono essere ferme: si chiede prima. Gli stromatoliti non si toccano e non ci si sale. Niente crema solare in acqua.",
+   "chapter": "bacalar",
+   "art": "laguna",
+   "photo": "bacalar",
+   "level": "researched",
+   "sources": [
+    "https://caribemexicano.travel/destinos/bacalar",
+    "https://en.wikivoyage.org/wiki/Bacalar"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-tulum",
+   "destination": "messico-yucatan",
+   "base": "tulum",
+   "name": "Le rovine di Tulum",
+   "category": "maya",
+   "ll": [
+    20.2145,
+    -87.4295
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 12,
+   "cost_note": "265 pesos gli stranieri, secondo la stampa di agosto 2026. Sul sito dell'INAH sono 210, più il parco: si chiede quanti biglietti servono.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "text": "Una città maya chiusa da mura su tre lati e aperta sul Mar dei Caraibi dal quarto. Era un porto. In antico si chiamava Zamá, «alba». Dal tempio più alto, il Castillo, si guardano la scogliera e l'acqua turchese.",
+   "warning": "Dopo le 10 arrivano i gruppi. Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "chapter": "tulum",
+   "art": "tulum",
+   "photo": "tulum",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/99-zona-arqueologica-de-tulum",
+    "https://www.yucatan.com.mx/mexico/2026/08/04/zona-arqueologica-de-tulum-tendra-nuevo-precio-de-entrada-estas-son-las-tarifas-2026.html",
+    "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=169",
+    "https://en.wikivoyage.org/wiki/Tulum"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-tulum-spiaggia",
+   "destination": "messico-yucatan",
+   "base": "tulum",
+   "name": "Playa Paraíso",
+   "category": "mare",
+   "ll": [
+    20.2037,
+    -87.4315
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": null,
+   "cost_note": "L'ingresso dal Parque del Jaguar può essere a pagamento: importo non chiaro.",
+   "optional": true,
+   "alternative": "Un cenote vicino al paese, dove le alghe non arrivano.",
+   "weather": true,
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "text": "La spiaggia pubblica più amata di Tulum: sabbia bianca e mare turchese, poco a sud delle rovine.",
+   "warning": "Da aprile a ottobre può essere coperta di alghe.",
+   "art": "tulum",
+   "photo": "tulum-spiaggia",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Tulum",
+    "https://caribemexicano.travel/destinos/tulum",
+    "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=169"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-coba",
+   "destination": "messico-yucatan",
+   "base": "tulum",
+   "name": "Cobá",
+   "category": "maya",
+   "ll": [
+    20.4913,
+    -87.7253
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 10,
+   "cost_note": "210 pesos all'INAH (2026). La bicicletta costa circa 80 pesos (2025).",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "13:30"
+   ],
+   "text": "Una città nella foresta tra cinque laghi, da cui partivano più di 50 strade di pietra bianca: una arrivava a 100 chilometri. Si gira in bicicletta o su un triciclo con autista. La piramide Nohoch Mul si può salire di nuovo, a piccoli gruppi.",
+   "warning": "La scala della Nohoch Mul è molto ripida: si sale solo se ci si sente sicuri, dalle 8 alle 15:30. Sulle altre piramidi è vietato.",
+   "walk": {
+    "km": 4.5,
+    "up_m": 0,
+    "hours": 1.5
+   },
+   "chapter": "coba",
+   "art": "piramide",
+   "photo": "coba",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/515-zona-arqueologica-de-coba",
+    "https://en.wikivoyage.org/wiki/Coba"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-muyil",
+   "destination": "messico-yucatan",
+   "base": "tulum",
+   "name": "Muyil",
+   "category": "maya",
+   "ll": [
+    20.0789,
+    -87.6139
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 7,
+   "cost_note": "145 pesos all'INAH (2026). La passerella verso la laguna può essere a pagamento.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "text": "Un antico porto maya tra il bosco e la laguna, dove i visitatori sono pochi. La piramide del Castillo spunta sopra gli alberi, e una passerella di legno porta ai canali di Sian Ka'an.",
+   "warning": "Ci sono molte zanzare: serve il repellente.",
+   "art": "giungla",
+   "photo": "muyil",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-de-muyil",
+    "https://caribemexicano.travel/destinos/maya-kaan",
+    "https://en.wikivoyage.org/wiki/Tulum"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-holbox",
+   "destination": "messico-yucatan",
+   "base": "holbox",
+   "name": "Holbox e il tramonto di Punta Cocos",
+   "category": "mare",
+   "ll": [
+    21.524,
+    -87.401
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 3,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "cost_note": "Per la riserva Yum Balam si pagano 225 pesos al giorno (2026).",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "text": "Un'isola di strade di sabbia, senza auto. Il mare è così basso che si cammina lontano dalla riva. Punta Cocos, a poco più di due chilometri dal paese, guarda a ovest: ci si va a piedi, in bicicletta o in taxi per il tramonto.",
+   "warning": "Per tornare con il buio serve una torcia, o il taxi.",
+   "chapter": "holbox",
+   "art": "barca",
+   "photo": "holbox",
+   "level": "researched",
+   "sources": [
+    "https://caribemexicano.travel/destinos/isla-holbox",
+    "https://en.wikivoyage.org/wiki/Holbox",
+    "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=179"
+   ],
+   "checked_at": "2026-12-24"
+  }
+ ]
+}
