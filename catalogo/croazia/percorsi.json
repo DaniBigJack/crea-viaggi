@@ -88,7 +88,7 @@
     {
       "id": "hr-plitvice-inverno",
       "name": "Plitvice d'inverno",
-      "text": "Cinque giorni di silenzio, da novembre a marzo: i laghi senza folla, i mulini di Rastoke e la città alta di Zagabria. Può nevicare, ma nessuno può prometterlo. Due notti accanto al parco, così il giorno dei laghi si sceglie con il tempo. Le foto sono state fatte nella bella stagione.",
+      "text": "Cinque giorni da novembre a marzo, lontano dalla folla dell'estate: i laghi di Plitvice, i mulini di Rastoke e la città alta di Zagabria. Può nevicare, ma nessuno può prometterlo. Due notti a Slunj, a mezz'ora dal parco, così il giorno dei laghi si sceglie con il tempo. Le foto sono state fatte nella bella stagione.",
       "photo": "plit2",
       "months": [1, 2, 3, 11, 12],
       "difficulty": 1,
@@ -114,7 +114,7 @@
           ]
         },
         {
-          "title": "I laghi, senza folla",
+          "title": "I laghi nella stagione fredda",
           "art": "laghi",
           "base": "slunj",
           "plan_b": "Con neve e ghiaccio alcuni sentieri possono chiudere: prima di partire si telefona al parco, +385 53 751 015. Chi vuole camminare poco fa il giro breve. Se il tempo è brutto si scambia con il giorno di Rastoke. D'inverno i biglietti si vendono solo fino alle 13.",
