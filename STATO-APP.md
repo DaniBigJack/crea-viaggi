@@ -43,6 +43,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - "Sono flessibile" is `mese: 0`, only in the questions. `flessibile()` in `abbina.js` tries every month of a route and keeps the best; the person can change it in the preview. A created trip always has the real month, plus `flessibile: true`.
 - `persone` (1 to 12) and `citta` (a key of `CITTA` in `abbina.js`) are asked in the preview, after the choice. They may be missing: older trips, or "Un'altra, o non lo so ancora". They go in the things to book and in the total cost, when the cost per day is known. The app has no flight data and says so.
 - `abbina.js`: from six answers to proposals. Calculations only. Reads only `catalogo/sommario.json`, so the app opens fast with any number of destinations.
+- `scena.js`: the photo behind the questions. See "The look".
 - `crea.js`: questions, proposals, preview, "Quando parti?", "I tuoi viaggi".
 - `database.js`: created trips in Firestore, through its web service (no library). `config.js`: which Firebase project (public values).
 - `viaggi.js`: the old address (`destination.route.date.answers`), the list on this phone, the offline copy.
@@ -94,6 +95,18 @@ Still to do:
 - **Safari deletes what a site keeps on the phone** after seven days of use without a tap on that site: `localStorage`, caches and service worker (webkit.org/tracking-prevention, read on 24 December 2026). Sites on the Home screen are exempt, but their data are separate from Safari's: the creator's key does not go there. So the creator sees "Salva il tuo link" at the top of Programma until they save it or tap "Non ora" (`salvaLinkHTML()`), and the instructions for the iPhone say it for ticks and stamps. Trips stay in the database: with the link they open again.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 - With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". Many people will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
+
+## The look
+
+Asked by Daniele on 24 December 2026 ("more visually satisfying, catchier"). **Online since 24 December 2026:** Daniele saw before and after pictures and chose it.
+
+- Each question has a photo to the top of the screen and the choices at the bottom, near the thumb. `possibili()` in `crea.js` picks the photos: covers of routes that still fit the answers given before (month, then days); behind the last question, the trips about to be proposed. The slider "Selvaggio o comodo?" shows a route as wild as the value chosen (`wild`).
+- `scena.js` has one element that moves from one question to the next, so photos fade. At most six photos for each question, a new one every five seconds; none change by themselves with "reduce motion". Without network it stays blue. The place and the author are always written.
+- Only covers in `sommario.json` are used, so new destinations enter by themselves. `APRE` is a short list of bright covers to start with; a missing name does no harm.
+- Photos are 1024 pixels wide: do not make them fill a whole phone screen, they would look soft.
+- Preview: photo to the top, one photo for each day (the first place of the day with a photo not used yet), all the authors under the list. "Il più adatto a te" is only on a first proposal with more points than the second.
+- Computers (from 900 px): photo on the left, choices on the right; proposals side by side.
+- Checked on 24 December 2026: 390, 320, 820 and 1440 px, phone turned sideways, light and dark, without photos, reduced motion, variants, back to the proposals at the same point, a trip created. Not tried: a real iPhone.
 
 ## Flights and nights
 
@@ -193,7 +206,7 @@ Montserrat, Open Sans and Caveat are in `fonts/` (OFL, Latin and extended Latin,
 
 **Draft, not online.** It is only on branch `claude/project-thread-0457cq`: Daniele must read it first, because it speaks in their name. Do not merge it to main before their yes.
 
-- `privacy.js`, address `?privacy`, linked under the first question, near "Crea il mio viaggio" and in Info. It also opens without network.
+- `privacy.js`, address `?privacy`, linked under the first question (on the "esempio" line, because that space is short on a phone), near "Crea il mio viaggio" and in Info. It also opens without network.
 - It says what is saved on the phone and in the database, for how long, which services are called and what goes in the links. The search links come from `PARTNER`: a row that is on needs its line there (today `volo` and `hotel`), and the sentence on commissions changes with the first partner.
 - Yellow marks: `[DANIELE: …]` for the facts only they know (who is responsible, address, email, how long the backups and the WhatsApp chats are kept), `[AVVOCATO: …]` for the points a lawyer must read (legal basis, consent for what is kept on the phone, transfers outside the EU, age). When the last mark is gone, remove `daniele()` and `avvocato()`.
 - Whoever changes what the app saves, calls or opens changes this page in the same commit.

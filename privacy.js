@@ -9,7 +9,7 @@ const lista = L => `<ul class="tips">${L.filter(Boolean).map(x => `<li>${x}</li>
 const servizi = L => L.map(([chi, quando, che, url, dove]) => `<li><b>${chi}</b><p>${quando}</p><p class="small mute">${che} ${fuori(url, dove)}</p></li>`).join('');
 
 box.innerHTML = `<div class="privacy">
-<p class="indietro"><button class="btn ghost" type="button" data-indietro>Indietro</button></p>
+<p class="torna"><button class="btn ghost" type="button" data-indietro>Indietro</button></p>
 <h2 tabindex="-1">I tuoi dati, in parole semplici</h2>
 <div class="box"><b>In breve</b>${lista([
   'Non serve un account, e l\'app non ti chiede nome, email o numero di telefono.',
