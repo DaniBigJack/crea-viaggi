@@ -191,7 +191,7 @@ No suitable photo was found for `is-raudfeldsgja`. For `is-earth-lagoon` the kno
 | 9 | jokulsarlon 08:30, svartifoss 11:15, fjadrargljufur 15:45 |
 | `is-selvaggia` 4 | glaumbaer 14:00 (outside 20 May to 20 September it closes at 16:00) |
 
-**Second round, not online yet** (branch `claude/islanda-bozze`; the coordinating chat publishes it):
+**Second round, online since 24 December 2026:**
 
 | Route, day | Stops |
 |---|---|
