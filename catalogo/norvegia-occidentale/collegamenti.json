@@ -1,0 +1,105 @@
+{
+  "format": 2,
+  "links": [
+    {
+      "id": "no-traghetto-hjelmeland-nesvik",
+      "by": "ferry",
+      "from": "hjelmeland",
+      "to": "nesvik",
+      "both_ways": true,
+      "hours": 0.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 0,
+      "cost_note": "Passeggeri gratis. Il prezzo dell'auto non è stato trovato.",
+      "takes_car": true,
+      "operator": "Norled",
+      "text": "Circa 13 minuti sul Jøsenfjord, tutto l'anno. Non si prenota: ci si mette in fila.",
+      "sources": [
+        "https://www.fjordnorway.com/en/transport/ferry-hjelmeland---nesvik",
+        "https://www.fergeruter.info/timetable/hjelmeland-nesvik"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-traghetto-fodnes-mannheller",
+      "by": "ferry",
+      "from": "fodnes",
+      "to": "mannheller",
+      "both_ways": true,
+      "hours": 0.6,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 0,
+      "cost_note": "Passeggeri gratis. Auto sotto i 6 metri 69 NOK, elettrica 48 (2026).",
+      "takes_car": true,
+      "operator": "Norled",
+      "text": "Circa 15 minuti sul Sognefjord. Non si prenota: ci si mette in fila.",
+      "sources": [
+        "https://www.fergeruter.info/prices/mannheller-fodnes",
+        "https://www.fergeruter.info/timetable/fodnes-mannheller"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-traghetto-eidsdal-linge",
+      "by": "ferry",
+      "from": "eidsdal",
+      "to": "linge",
+      "both_ways": true,
+      "hours": 0.6,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 0,
+      "cost_note": "Passeggeri gratis. Auto sotto i 6 metri 81 NOK, elettrica 57 sulla pagina aperta: da ricontrollare.",
+      "takes_car": true,
+      "operator": "Fjord1",
+      "text": "Circa 13 minuti sul Norddalsfjord, sulla strada tra Geiranger e Trollstigen. Non si prenota.",
+      "sources": [
+        "https://www.fergeruter.info/prices/eidsdal-linge",
+        "https://www.fergeruter.info/timetable/eidsdal-linge",
+        "https://www.fjord1.no/eng/Timetables/Moere-og-Romsdal/Eidsdal-Linge"
+      ],
+      "checked_at": "2026-12-23"
+    }
+  ]
+}
