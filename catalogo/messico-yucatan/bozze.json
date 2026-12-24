@@ -848,8 +848,8 @@
    "name": "Labná",
    "category": "maya",
    "ll": [
-    20.1736,
-    -89.5789
+    20.1725,
+    -89.579
    ],
    "months": [
     11,
@@ -1035,7 +1035,7 @@
   {
    "id": "mx-calakmul",
    "destination": "messico-yucatan",
-   "base": "xpujil",
+   "base": "conhuas",
    "name": "Calakmul",
    "category": "maya",
    "ll": [
@@ -1153,7 +1153,7 @@
   {
    "id": "mx-balamku",
    "destination": "messico-yucatan",
-   "base": "xpujil",
+   "base": "conhuas",
    "name": "Il fregio di Balamkú",
    "category": "maya",
    "ll": [
@@ -1174,7 +1174,7 @@
    "cost_eur": 7,
    "cost_note": "145 pesos all'INAH (2026).",
    "optional": true,
-   "alternative": "Tirare dritto e arrivare prima a Xpujil.",
+   "alternative": "Tirare dritto e arrivare prima a Conhuás.",
    "weather": false,
    "open": [
     "08:00",
@@ -1197,7 +1197,7 @@
    "category": "maya",
    "ll": [
     18.4192,
-    -88.7925
+    -88.79
    ],
    "months": [
     11,
@@ -1626,8 +1626,8 @@
    "name": "I canali di Sian Ka'an",
    "category": "natura",
    "ll": [
-    20.066,
-    -87.595
+    20.0789,
+    -87.6139
    ],
    "months": [
     11,

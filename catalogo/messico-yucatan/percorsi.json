@@ -1,0 +1,650 @@
+{
+ "format": 2,
+ "routes": [
+  {
+   "id": "mx-giro-dei-maya",
+   "name": "Il giro dei Maya",
+   "text": "Tutta la penisola con calma, da Valladolid a Mérida, poi Uxmal, Campeche, la foresta di Calakmul e la laguna di Bacalar. Sette città maya, un bagno nei cenote, i fenicotteri. Per chi vuole vedere anche i posti dove arrivano in pochi.",
+   "photo": "uxmal",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "difficulty": 3,
+   "wild": 3,
+   "vehicle": "car",
+   "airport": "CUN",
+   "budget_day_eur": null,
+   "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. I biglietti delle grandi rovine da soli costano 25-35 euro a persona.",
+   "days": [
+    {
+     "title": "Arrivo sul Mar dei Caraibi",
+     "art": "faro",
+     "base": "puerto-morelos",
+     "kind": "arrival",
+     "plan_b": "I voli dall'Italia arrivano spesso nel pomeriggio, e qui non si guida con il buio: si dorme a venti minuti dall'aeroporto. Se si arriva tardi si va in taxi e l'auto si ritira la mattina dopo.",
+     "stops": []
+    },
+    {
+     "title": "Verso Valladolid",
+     "art": "convento",
+     "base": "valladolid",
+     "stops": [
+      {
+       "block": "mx-valladolid",
+       "at": "14:00"
+      }
+     ]
+    },
+    {
+     "title": "Chichén Itzá e un tuffo nella grotta",
+     "art": "piramide",
+     "base": "valladolid",
+     "stops": [
+      {
+       "block": "mx-chichen-itza",
+       "at": "08:00"
+      },
+      {
+       "block": "mx-xkeken",
+       "at": "13:30"
+      }
+     ]
+    },
+    {
+     "title": "La cima di Ek Balam e la città gialla",
+     "art": "giaguaro",
+     "base": "merida",
+     "stops": [
+      {
+       "block": "mx-ek-balam",
+       "at": "08:00"
+      },
+      {
+       "block": "mx-izamal",
+       "at": "13:00"
+      }
+     ]
+    },
+    {
+     "title": "Una giornata a Mérida",
+     "art": "calesa",
+     "base": "merida",
+     "stops": [
+      {
+       "block": "mx-paseo-montejo",
+       "at": "09:30"
+      },
+      {
+       "block": "mx-merida",
+       "at": "17:00"
+      }
+     ]
+    },
+    {
+     "title": "I fenicotteri di Celestún",
+     "art": "fenicottero",
+     "base": "merida",
+     "plan_b": "Con vento forte la barca non parte: si resta sulla spiaggia, o si torna a Mérida per i cenote di Homún. Le colonie più grandi ci sono da dicembre a febbraio.",
+     "stops": [
+      {
+       "block": "mx-celestun",
+       "at": "09:30"
+      },
+      {
+       "block": "mx-celestun-spiaggia",
+       "at": "12:00"
+      }
+     ]
+    },
+    {
+     "title": "Cenote e cioccolata",
+     "art": "cenote",
+     "base": "uxmal",
+     "stops": [
+      {
+       "block": "mx-homun",
+       "at": "10:00"
+      },
+      {
+       "block": "mx-choco-story",
+       "at": "16:00"
+      }
+     ]
+    },
+    {
+     "title": "Uxmal, poi il mare di Campeche",
+     "art": "piramide",
+     "base": "campeche",
+     "stops": [
+      {
+       "block": "mx-uxmal",
+       "at": "08:00"
+      },
+      {
+       "block": "mx-kabah",
+       "at": "11:15"
+      }
+     ]
+    },
+    {
+     "title": "La città dei pirati",
+     "art": "mura",
+     "base": "campeche",
+     "plan_b": "Il lunedì il museo del forte è chiuso: si visita il bastione di Santiago, dentro le mura.",
+     "stops": [
+      {
+       "block": "mx-fuerte-san-miguel",
+       "at": "09:30"
+      },
+      {
+       "block": "mx-campeche",
+       "at": "16:00"
+      }
+     ]
+    },
+    {
+     "title": "Edzná e la strada della foresta",
+     "art": "giaguaro",
+     "base": "conhuas",
+     "plan_b": "È un giorno con molta strada: si fa il pieno a Escárcega. Se è tardi si salta Balamkú e si arriva a Conhuás con la luce.",
+     "stops": [
+      {
+       "block": "mx-edzna",
+       "at": "08:30"
+      },
+      {
+       "block": "mx-balamku",
+       "at": "14:30"
+      }
+     ]
+    },
+    {
+     "title": "Calakmul",
+     "art": "giungla",
+     "base": "conhuas",
+     "stops": [
+      {
+       "block": "mx-calakmul",
+       "at": "09:30"
+      }
+     ]
+    },
+    {
+     "title": "Dal fossato di Becán alla laguna",
+     "art": "mascherone",
+     "base": "bacalar",
+     "stops": [
+      {
+       "block": "mx-becan",
+       "at": "08:30"
+      },
+      {
+       "block": "mx-chicanna",
+       "at": "10:30"
+      },
+      {
+       "block": "mx-kohunlich",
+       "at": "13:30"
+      }
+     ]
+    },
+    {
+     "title": "L'azzurro di Bacalar, poi a nord",
+     "art": "laguna",
+     "base": "puerto-morelos",
+     "plan_b": "Di mercoledì, o con il vento, le barche possono restare ferme: si fa un bagno al Cenote Azul e si parte prima. Con poco tempo si salta la sosta a Tulum.",
+     "stops": [
+      {
+       "block": "mx-bacalar",
+       "at": "08:00"
+      },
+      {
+       "block": "mx-gran-cenote",
+       "at": "13:30"
+      }
+     ]
+    },
+    {
+     "title": "Ritorno a Cancún e volo",
+     "art": "fenicottero",
+     "base": null,
+     "kind": "departure",
+     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto.",
+     "stops": []
+    }
+   ]
+  },
+  {
+   "id": "mx-yucatan-piano",
+   "name": "Yucatán piano piano",
+   "text": "Il viaggio più facile: poche ore di strada, niente salite e molte pause. Città coloniali, un cenote con l'ascensore, i fenicotteri visti dalla barca e tre notti a Holbox, l'isola senza auto. Fatto per l'inverno italiano.",
+   "photo": "holbox",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "difficulty": 1,
+   "wild": 2,
+   "vehicle": "car",
+   "airport": "CUN",
+   "budget_day_eur": null,
+   "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. I biglietti delle grandi rovine da soli costano 25-35 euro a persona.",
+   "days": [
+    {
+     "title": "Arrivo sul Mar dei Caraibi",
+     "art": "faro",
+     "base": "puerto-morelos",
+     "kind": "arrival",
+     "plan_b": "I voli dall'Italia arrivano spesso nel pomeriggio, e qui non si guida con il buio: si dorme a venti minuti dall'aeroporto. Se si arriva tardi si va in taxi e l'auto si ritira la mattina dopo.",
+     "stops": []
+    },
+    {
+     "title": "Verso Valladolid",
+     "art": "convento",
+     "base": "valladolid",
+     "stops": [
+      {
+       "block": "mx-puerto-morelos",
+       "at": "09:00"
+      },
+      {
+       "block": "mx-valladolid",
+       "at": "14:30"
+      }
+     ]
+    },
+    {
+     "title": "Chichén Itzá all'apertura",
+     "art": "piramide",
+     "base": "valladolid",
+     "stops": [
+      {
+       "block": "mx-chichen-itza",
+       "at": "08:00"
+      }
+     ]
+    },
+    {
+     "title": "La città gialla",
+     "art": "calesa",
+     "base": "izamal",
+     "stops": [
+      {
+       "block": "mx-izamal",
+       "at": "11:30"
+      }
+     ]
+    },
+    {
+     "title": "I cenote di Homún",
+     "art": "cenote",
+     "base": "merida",
+     "stops": [
+      {
+       "block": "mx-homun",
+       "at": "10:00"
+      }
+     ]
+    },
+    {
+     "title": "Una giornata a Mérida",
+     "art": "calesa",
+     "base": "merida",
+     "stops": [
+      {
+       "block": "mx-paseo-montejo",
+       "at": "09:30"
+      },
+      {
+       "block": "mx-merida",
+       "at": "17:00"
+      }
+     ]
+    },
+    {
+     "title": "Il mare di Celestún",
+     "art": "fenicottero",
+     "base": "merida",
+     "plan_b": "Con vento forte la barca non parte: si resta sulla spiaggia, che è riparata più spesso, o si torna a Mérida.",
+     "stops": [
+      {
+       "block": "mx-celestun",
+       "at": "09:30"
+      },
+      {
+       "block": "mx-celestun-spiaggia",
+       "at": "12:00"
+      }
+     ]
+    },
+    {
+     "title": "Un cenote in città, poi l'isola",
+     "art": "barca",
+     "base": "holbox",
+     "plan_b": "Se il traghetto è fermo per il vento si dorme a Chiquilá e si passa la mattina dopo. Andando a est l'orologio va avanti di un'ora: si parte da Mérida entro le 8.",
+     "stops": [
+      {
+       "block": "mx-zaci",
+       "at": "10:30"
+      },
+      {
+       "link": "mx-traghetto-holbox",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "L'isola senza auto",
+     "art": "tartaruga",
+     "base": "holbox",
+     "stops": [
+      {
+       "block": "mx-holbox",
+       "at": "14:30"
+      }
+     ]
+    },
+    {
+     "title": "Uccelli, sorgente e sabbia",
+     "art": "barca",
+     "base": "holbox",
+     "plan_b": "Con il «norte» le barche non escono: spiaggia davanti al paese, bicicletta e amaca.",
+     "stops": [
+      {
+       "block": "mx-holbox-tre-isole",
+       "at": "09:00"
+      }
+     ]
+    },
+    {
+     "title": "Il faro storto",
+     "art": "faro",
+     "base": "puerto-morelos",
+     "plan_b": "Se il vento ferma i traghetti si parte appena riaprono. Per questo c'è ancora un giorno prima del volo.",
+     "stops": [
+      {
+       "link": "mx-traghetto-holbox",
+       "at": "10:00",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Isla Mujeres in giornata",
+     "art": "tartaruga",
+     "base": "puerto-morelos",
+     "plan_b": "Con il vento si resta a Puerto Morelos: la barriera ferma le onde e il mare davanti al paese è calmo.",
+     "stops": [
+      {
+       "link": "mx-traghetto-isla-mujeres",
+       "at": "10:00"
+      },
+      {
+       "block": "mx-isla-mujeres",
+       "at": "11:00"
+      },
+      {
+       "link": "mx-traghetto-isla-mujeres",
+       "at": "15:00",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Ritorno a Cancún e volo",
+     "art": "fenicottero",
+     "base": null,
+     "kind": "departure",
+     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto.",
+     "stops": []
+    }
+   ]
+  },
+  {
+   "id": "mx-laguna-e-foresta",
+   "name": "La laguna e la foresta",
+   "text": "Nove giorni tra il mare e la foresta, senza andare a ovest: Tulum all'apertura, Cobá in bicicletta, i canali di Sian Ka'an e tre notti a Bacalar, sulla laguna dai sette colori.",
+   "photo": "bacalar",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "vehicle": "car",
+   "airport": "CUN",
+   "budget_day_eur": null,
+   "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. I biglietti delle grandi rovine da soli costano 25-35 euro a persona.",
+   "days": [
+    {
+     "title": "Arrivo sul Mar dei Caraibi",
+     "art": "faro",
+     "base": "puerto-morelos",
+     "kind": "arrival",
+     "plan_b": "I voli dall'Italia arrivano spesso nel pomeriggio, e qui non si guida con il buio: si dorme a venti minuti dall'aeroporto. Se si arriva tardi si va in taxi e l'auto si ritira la mattina dopo.",
+     "stops": []
+    },
+    {
+     "title": "La città sulla scogliera",
+     "art": "tulum",
+     "base": "tulum",
+     "plan_b": "Se ci sono alghe o vento, al posto della spiaggia un bagno in un cenote vicino al paese.",
+     "stops": [
+      {
+       "block": "mx-tulum",
+       "at": "10:00"
+      },
+      {
+       "block": "mx-tulum-spiaggia",
+       "at": "12:30"
+      }
+     ]
+    },
+    {
+     "title": "In bicicletta tra le piramidi",
+     "art": "piramide",
+     "base": "tulum",
+     "stops": [
+      {
+       "block": "mx-coba",
+       "at": "08:30"
+      }
+     ]
+    },
+    {
+     "title": "I canali dei Maya",
+     "art": "giungla",
+     "base": "bacalar",
+     "plan_b": "Con pioggia o vento si fa solo la passerella di legno di Muyil, fino alla riva, e si arriva prima a Bacalar.",
+     "stops": [
+      {
+       "block": "mx-muyil",
+       "at": "08:30"
+      },
+      {
+       "block": "mx-sian-kaan",
+       "at": "10:30"
+      }
+     ]
+    },
+    {
+     "title": "Sette colori d'acqua",
+     "art": "laguna",
+     "base": "bacalar",
+     "plan_b": "Di mercoledì le barche possono essere ferme: si scambia con il giorno dopo.",
+     "stops": [
+      {
+       "block": "mx-bacalar",
+       "at": "09:00"
+      },
+      {
+       "block": "mx-cenote-azul",
+       "at": "15:00"
+      }
+     ]
+    },
+    {
+     "title": "I volti del Sole",
+     "art": "mascherone",
+     "base": "bacalar",
+     "stops": [
+      {
+       "block": "mx-dzibanche",
+       "at": "09:30"
+      },
+      {
+       "block": "mx-kohunlich",
+       "at": "13:00"
+      }
+     ]
+    },
+    {
+     "title": "Un cenote sulla strada del ritorno",
+     "art": "cenote",
+     "base": "puerto-morelos",
+     "stops": [
+      {
+       "block": "mx-bacalar-forte",
+       "at": "09:00"
+      },
+      {
+       "block": "mx-gran-cenote",
+       "at": "13:30"
+      }
+     ]
+    },
+    {
+     "title": "Un giorno di mare",
+     "art": "tartaruga",
+     "base": "puerto-morelos",
+     "plan_b": "Con il «norte» le barche restano ferme: si resta alla spiaggia del paese o si va in un cenote della zona.",
+     "stops": [
+      {
+       "block": "mx-puerto-morelos",
+       "at": "09:00"
+      },
+      {
+       "block": "mx-puerto-morelos-barriera",
+       "at": "11:00"
+      }
+     ]
+    },
+    {
+     "title": "Ritorno a Cancún e volo",
+     "art": "fenicottero",
+     "base": null,
+     "kind": "departure",
+     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto.",
+     "stops": []
+    }
+   ]
+  },
+  {
+   "id": "mx-valladolid-e-cenote",
+   "name": "Valladolid, cenote e fenicotteri",
+   "text": "Una settimana corta con una sola base: tre notti a Valladolid, piccola e colorata. Intorno ci sono Chichén Itzá, la cima di Ek Balam, le grotte allagate e la laguna di Río Lagartos.",
+   "photo": "ek-balam",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "car",
+   "airport": "CUN",
+   "budget_day_eur": null,
+   "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. I biglietti delle grandi rovine da soli costano 25-35 euro a persona.",
+   "days": [
+    {
+     "title": "Arrivo sul Mar dei Caraibi",
+     "art": "faro",
+     "base": "puerto-morelos",
+     "kind": "arrival",
+     "plan_b": "I voli dall'Italia arrivano spesso nel pomeriggio, e qui non si guida con il buio: si dorme a venti minuti dall'aeroporto. Se si arriva tardi si va in taxi e l'auto si ritira la mattina dopo.",
+     "stops": []
+    },
+    {
+     "title": "Verso Valladolid",
+     "art": "convento",
+     "base": "valladolid",
+     "stops": [
+      {
+       "block": "mx-zaci",
+       "at": "12:30"
+      },
+      {
+       "block": "mx-valladolid",
+       "at": "14:30"
+      }
+     ]
+    },
+    {
+     "title": "Chichén Itzá e un tuffo nella grotta",
+     "art": "piramide",
+     "base": "valladolid",
+     "stops": [
+      {
+       "block": "mx-chichen-itza",
+       "at": "08:00"
+      },
+      {
+       "block": "mx-xkeken",
+       "at": "13:00"
+      }
+     ]
+    },
+    {
+     "title": "Barche, uccelli e acqua rosa",
+     "art": "fenicottero",
+     "base": "valladolid",
+     "plan_b": "Con il «norte» le barche non escono: si visita con calma il centro di Valladolid, con il museo di San Roque, e un altro cenote.",
+     "stops": [
+      {
+       "block": "mx-rio-lagartos",
+       "at": "09:00"
+      },
+      {
+       "block": "mx-las-coloradas",
+       "at": "13:00"
+      }
+     ]
+    },
+    {
+     "title": "La cima di Ek Balam, poi il mare",
+     "art": "giaguaro",
+     "base": "puerto-morelos",
+     "stops": [
+      {
+       "block": "mx-ek-balam",
+       "at": "08:00"
+      }
+     ]
+    },
+    {
+     "title": "Ritorno a Cancún e volo",
+     "art": "fenicottero",
+     "base": null,
+     "kind": "departure",
+     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto.",
+     "stops": []
+    }
+   ]
+  }
+ ]
+}

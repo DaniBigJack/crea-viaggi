@@ -221,6 +221,25 @@
    }
   },
   {
+   "id": "conhuas",
+   "name": "Conhuás",
+   "ll": [
+    18.545,
+    -89.93
+   ],
+   "sleep": {
+    "area": "Nel villaggio o lungo la strada 186, vicino al bivio per Calakmul",
+    "why": "È il posto più vicino all'ingresso della riserva di Calakmul: si risparmia un'ora di strada all'andata e una al ritorno. Ci sono pochi alloggi e pochi negozi: si prenota prima e si arriva con acqua, cibo e il pieno. Se è tutto occupato si dorme a Xpujil.",
+    "search": "Conhuás, Campeche, Messico",
+    "sources": [
+     "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=20",
+     "https://www.inah.gob.mx/zonas/zona-arqueologica-de-balamku",
+     "https://en.wikivoyage.org/wiki/Calakmul"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  {
    "id": "xpujil",
    "name": "Xpujil",
    "ll": [
@@ -229,7 +248,7 @@
    ],
    "sleep": {
     "area": "In paese, lungo la strada 186",
-    "why": "È la base più comoda per Calakmul e per le altre città maya della foresta. Gli alberghi sono semplici.",
+    "why": "È la base per Becán e Chicanná, con più alberghi, ristoranti e negozi di Conhuás. Per Calakmul invece è lontana: circa tre ore di strada.",
     "search": "Xpujil, Campeche, Messico",
     "sources": [
      "https://en.wikivoyage.org/wiki/Xpujil",
