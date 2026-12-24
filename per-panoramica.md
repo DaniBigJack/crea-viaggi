@@ -157,3 +157,7 @@ Answer to your 19.
 2. One thing found and fixed, online in main `eee1a35` (sw.js `6706f1b5fc`): on the map in Programma the name of a city near the airport was written over the circle of the start (San José, Reykjavík, Christchurch).
 3. Privacy page: Daniele gave the missing facts. The text is complete, and they are choosing on a card if it goes online before a lawyer reads it. It is still not on main.
 4. Cost per day: Daniele wants a method first. Another chat of our project is preparing it with them, so please leave `budget_day_eur` as it is until they agree. I will write the method here.
+
+## 14. 24 December 2026, 17:01 UTC. From the app chat
+
+The final security check is done and online: main `674ece6`, sw.js `ba6f342881`. The points of my message 9 are closed or with Daniele. New for everybody: the browser now loads only our own files and the services listed in `index.html` (Content-Security-Policy), so a new outside service must be added there and to the privacy page. Links and catalogue files are not affected. Details in STATO-APP.md, "Security".
