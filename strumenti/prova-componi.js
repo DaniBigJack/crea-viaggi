@@ -14,11 +14,13 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('dal database: persone, città e flessibile restano', JSON.stringify(V.pulito({ ...v0, creato: 'x' })) === JSON.stringify(v0), V.pulito(v0));
   prova('  quelli sbagliati si lasciano fuori, il viaggio si apre', meno({ persone: 0 }) === 6 && meno({ persone: '4' }) === 6 && meno({ citta: '<b>' }) === 6 && meno({ citta: 'constructor' }) === 6 && meno({ flessibile: 'si' }) === 6);
 
+  prova('  la variante resta solo se ha la forma giusta', V.pulito({ ...v0, variante: 'bergen' }).variante === 'bergen' && ['', '<b>', 'Bergen', 'a'.repeat(61), 3, null].every(x => meno({ variante: x }) === 7), V.pulito({ ...v0, variante: 'bergen' }));
+
   const cat = await A.carica(leggi), R = cat.regole.matching;
   const file = async d => { const [D, extra, libro, tempi] = await Promise.all([A.completa(leggi, d), ...['extra', 'libro', 'tempi'].map(f => leggi(`${d}/${f}.json`))]); return { D, extra, libro, tempi, regole: cat.regole }; };
   for (const { id: d } of cat.destinazioni) {
     const F = await file(d), arte = fs.readFileSync(path.join(dir, '..', 'art.js'), 'utf8') + (fs.existsSync(path.join(dir, d, 'disegni.js')) ? fs.readFileSync(path.join(dir, d, 'disegni.js'), 'utf8') : '');
-    for (const x of F.D.routes) {
+    for (const [x, variante] of F.D.routes.flatMap(y => [[y], ...(y.variants || []).map(w => [A.variante(y, F.D, w.id), w.id])])) {
       const guai = new Set(); let n = 0;
       for (const mese of x.months) for (const fatica of [1, 2, 3, 4, 5]) {
         const r = { mese, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica };
@@ -26,7 +28,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
         const date = C.partenze(x, F.D, r, '2026-12-23', R);
         for (const start of new Set([date[0], date.at(-1)])) {
           if (!start) continue; n++;
-          const t = C.componi('prova', { dest: d, route: x.id, start, r }, F), sbaglia = (c, m) => c || guai.add(m);
+          const t = C.componi('prova', { dest: d, route: x.id, start, r, variante }, F), sbaglia = (c, m) => c || guai.add(m);
           const testo = JSON.stringify(t);
           sbaglia(!/undefined|NaN|\[object|null null/.test(testo), 'testo rotto ' + testo.match(/.{40}(undefined|NaN|\[object).{20}/)?.[0]);
           sbaglia(t.days.length === x.days.length && t.end === t.days.at(-1).d, 'giorni');
@@ -46,7 +48,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
           sbaglia(t.scopri.every(s => !t.libro.capitoli[s.k] || t.libro.tavole[s.k]), 'tavole');
         }
       }
-      prova(`${x.id}: ${n} viaggi composti senza errori`, n && !guai.size, [...guai]);
+      prova(`${x.id}${variante ? ':' + variante : ''}: ${n} viaggi composti senza errori`, n && !guai.size, [...guai]);
     }
   }
 
@@ -55,6 +57,20 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('persone e città: nel viaggio e nelle cose da prenotare', con.chi === '4 persone, partenza da Palermo' && /Da Palermo/.test(con.todo[0][2]) && con.todo.filter(q => /4 persone/.test(q[2])).length > 3 && con.days[0].stops[0].p.includes('da Palermo') && con.days.at(-1).stops.at(-1).p.includes('per Palermo'), con.todo);
   prova('  senza, il viaggio non ne parla', senza.chi === '' && !/person[ae]|undefined|Palermo/.test(detto(senza)), detto(senza));
   prova('ogni luogo dice se Daniele lo ha visitato o viene dalle fonti', con.days.flatMap(g => g.stops).every(s => !G.D.blocks[s.id] || s.liv === G.D.blocks[s.id].level) && con.conosciuti === A.conosciuti(con.days.flatMap(g => g.stops).filter(s => s.liv).map(s => G.D.blocks[s.id])), con.conosciuti);
+
+  // Altro aeroporto
+  const noF = await file('norvegia-occidentale'), nzF = await file('nuova-zelanda-sud'), vai = (F0, dest, route, start, variante, altro) => C.componi('prova', V.pulito({ dest, route, start, variante, r: { mese: Number(start.slice(5, 7)), giorni: 10, budget: 1, clima: 1, selvaggio: 3, fatica: 3 }, ...altro }), F0);
+  const scr = vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-10'), ctr = vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-10', 'contrario'), ane = vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-10', 'bergen');
+  prova('altro aeroporto: al contrario si arriva ad Ålesund e si riparte da Bergen, ovunque', ctr.days[0].stops[0].n === 'Arrivo ad Ålesund' && ctr.days.at(-1).stops.at(-1).n === 'Rientro da Bergen' && /^da Ålesund a Bergen/.test(ctr.formula) && /Arrivo ad Ålesund .*rientro da Bergen/.test(ctr.todo[0][2]), [ctr.formula, ctr.todo[0]]);
+  prova('  il testo è quello della variante, mai quello del percorso', [ctr, ane].every(t => t.testo !== scr.testo && !JSON.stringify(t).includes(scr.testo)) && /al contrario/.test(ctr.testo), [ctr.testo, ane.testo]);
+  prova('  il nome non dice più la direzione vecchia', scr.titolo === 'Da Bergen ad Ålesund' && ctr.titolo === 'Da Ålesund a Bergen' && ane.titolo === 'Anello da Bergen' && vai(noF, 'norvegia-occidentale', 'no-fiordi-grande-traversata', '2027-07-10', 'bergen').titolo === 'La grande traversata dei fiordi', [ctr.titolo, ane.titolo]);
+  prova('  gli stessi posti al contrario, quelli persi non ci sono più', scr.scopri.map(s => s.k).sort().join() === ctr.scopri.map(s => s.k).sort().join() && scr.scopri.some(s => s.k === noF.D.blocks['no-aksla'].photo) && !ane.scopri.some(s => s.k === noF.D.blocks['no-aksla'].photo), ctr.scopri.map(s => s.k));
+  const nzS = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06'), nzV = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06', 'christchurch'), nzC = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06', 'contrario');
+  prova('  la variante può durare di più', nzS.days.length === 9 && nzV.days.length === 10 && nzV.end === '2027-02-15', nzV.end);
+  prova('  arrivando a Queenstown nessuna missione parla del cielo di Christchurch', JSON.stringify(nzS.missioni).includes('cielo di Christchurch') && !JSON.stringify(nzC.missioni).includes('cielo di Christchurch'), nzC.missioni);
+  const vS = vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-10', 'contrario', { voli: { arrivo: '2027-07-10T12:00', rientro: '2027-07-19T15:00' } });
+  prova('  con gli orari dei voli', !vS.voli.guaio && vS.days[0].stops[0].h === '12:00' && /entro le 13:00/.test(vS.days.at(-1).stops.at(-1).info), [vS.voli, vS.days.at(-1).stops.at(-1)]);
+  let mai; try { vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-10', 'altra'); } catch (e) { mai = e.message; } prova('  una variante che non c\'è non diventa in silenzio il percorso scritto', /non trovata/.test(mai), mai);
 
   // Dove dormire
   const dorme = (F0, d, route, start, r) => C.componi('prova', { dest: d, route, start, r: { mese: Number(start.slice(5, 7)), giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 5, ...r } }, F0).days.filter(g => g.base).map(g => ({ base: g.base, ...g.letto }));

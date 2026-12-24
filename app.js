@@ -241,7 +241,7 @@ async function loadMeteo(el) {
     const i = +el.dataset.meteo, d = DAYS[i], c = await meteoFor(d.ll), x = c && c.days[d.d];
     if (!x) { el.remove(); return; }
     const [ic, lab] = metSym(x.sym), old = Date.now() - c.t > 3 * 36e5;
-    el.innerHTML = `<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(x.max)}° / ${Math.round(x.min)}°</b> · ${esc(lab || 'Previsione')}${x.mm >= 0.5 ? ` · ${String(x.mm).replace('.', ',')} mm` : ''}<small>${d.base ? 'a ' + esc(d.base) : ''}${old ? ` · previsione delle ${new Date(c.t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : ''}</small></span>`;
+    el.innerHTML = `<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(x.max)}° / ${Math.round(x.min)}°</b> · ${esc(lab || 'Previsione')}${x.mm >= 0.5 ? ` · ${String(x.mm).replace('.', ',')} mm` : ''}<small>${d.base ? prepA(d.base) + ' ' + esc(d.base) : ''}${old ? ` · previsione delle ${new Date(c.t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : ''}</small></span>`;
 }
 
 // ——— luoghi e chilometri ———

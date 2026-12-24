@@ -1,4 +1,4 @@
-// I viaggi creati da chi usa l'app. Un viaggio è solo: destinazione, percorso, data del giorno 1, le sei risposte e, se detti, quante persone sono, da quale città partono e gli orari dei voli.
+// I viaggi creati da chi usa l'app. Un viaggio è solo: destinazione, percorso, data del giorno 1, le sei risposte e, se detti, quante persone sono, da quale città partono, gli orari dei voli e la variante del percorso (altro aeroporto).
 // Sta nel database (database.js) sotto un codice segreto, che è il suo link: ?v=<codice>.
 // I primi viaggi non erano nel database: hanno tutto scritto nel link (croazia.hr-laghi-canyon.2027-06-12.6-8-1-2-3-3) e devono continuare ad aprirsi.
 // Giorni, testi e foto si rimettono insieme dal catalogo (componi.js). Qui si tiene l'elenco dei viaggi aperti su questo telefono.
@@ -33,7 +33,8 @@
     ...(Number.isInteger(d.persone) && d.persone >= PERSONE[0] && d.persone <= PERSONE[1] ? { persone: d.persone } : {}),
     ...(typeof d.citta === 'string' && Object.hasOwn(A.CITTA, d.citta) ? { citta: d.citta } : {}),
     ...(d.flessibile === true ? { flessibile: true } : {}),
-    ...(voli(d.voli, d.start) ? { voli: voli(d.voli, d.start) } : {})
+    ...(voli(d.voli, d.start) ? { voli: voli(d.voli, d.start) } : {}),
+    ...(typeof d.variante === 'string' && d.variante.length <= 60 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.variante) ? { variante: d.variante } : {})
   });
   const pulito = d => { try { const v = leggi(scrivi(d)); return v && { ...v, ...dettagli(d) }; } catch (e) { return null; } };
   // Un viaggio dell'elenco: { id, nome } e, se è nel database, v (percorso, data, risposte) e k, la chiave di chi l'ha creato

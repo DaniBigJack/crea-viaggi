@@ -122,10 +122,11 @@
     };
   }
 
-  // v = { dest, route, start, r, persone, citta, voli } (viaggi.js; gli ultimi tre possono mancare); D da Abbina.completa; extra, libro, tempi: i file della destinazione
+  // v = { dest, route, start, r, persone, citta, voli, variante } (viaggi.js; gli ultimi quattro possono mancare); D da Abbina.completa; extra, libro, tempi: i file della destinazione
   function componi(id, v, { D, extra, libro, tempi, regole }) {
-    const route = D.routes.find(x => x.id === v.route), d0 = D.dest;
-    if (!route) throw new Error('percorso non trovato: ' + v.route);
+    const scritto = D.routes.find(x => x.id === v.route), d0 = D.dest;
+    if (!scritto) throw new Error('percorso non trovato: ' + v.route);
+    const route = A.variante(scritto, D, v.variante);
     const a = A.adatta(route, D, v.r, regole.matching);
     if (!a) throw new Error('percorso non adatto: ' + v.route);
     // Con gli orari dei voli cambiano i primi e gli ultimi giorni. Se non funzionano più (il catalogo è cambiato) resta il programma scritto, e si dice
@@ -144,8 +145,10 @@
     for (const f of extra.facts) if (f.block === null) sap.reduce((m, x) => x.length < m.length ? x : m).push(f.text);
     // Missioni: al massimo una insieme e una per conto proprio al giorno
     const missioni = a.days.map(() => ({}));
+    // "La prima foto sotto il cielo di Christchurch" non vale se si arriva altrove
+    const altrove = route.airport !== scritto.airport && porto(scritto.airport).name;
     for (const [k, chi] of [['s', 'team'], ['p', 'solo']]) {
-      const L = extra.missions.filter(m => m[chi]);
+      const L = extra.missions.filter(m => m[chi] && !(altrove && m.block === null && m[chi].includes(altrove)));
       for (const m of L) if (dentro.has(m.block)) missioni[dentro.get(m.block)][k] ??= m[chi];
       // Quelle senza luogo seguono l'ordine dell'elenco: le ultime ("prima del volo") vanno negli ultimi giorni
       const fine = L.findLastIndex(m => dentro.has(m.block));
@@ -155,7 +158,7 @@
 
     const days = a.days.map((d, i) => {
       const stops = d.programma.map(x => x.b ? tappa(x, D) : x.auto ? noleggio(x, D) : passaggio(x, D)), g = G[i];
-      if (!i) stops.unshift({ n: 'Arrivo a ' + arrivo.name, c: 'volo', ll: arrivo.ll, h: VA ? VA.ora : undefined, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.${via ? ` Dall'Italia si parte ${via}.` : ''}`,
+      if (!i) stops.unshift({ n: `Arrivo ${A.prepA(arrivo.name)} ${arrivo.name}`, c: 'volo', ll: arrivo.ll, h: VA ? VA.ora : undefined, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.${via ? ` Dall'Italia si parte ${via}.` : ''}`,
         ...(VA ? { info: `Fuori dall'aeroporto verso le ${VA.fuori}${VA.auto ? `, in auto verso le ${VA.strada}` : ''}: è una stima prudente.` } : {}),
         ...(W?.ok && W.taxi.arrivo ? { s: 'check', why: 'come andare in albergo senza auto (taxi, navetta o autobus)' } : VA ? {} : { s: 'check', why: 'giorno e orario del volo' }) });
       if (i === N - 1) stops.push({ n: 'Rientro da ' + rientro.name, c: 'volo', ll: rientro.ll, h: VR ? VR.ora : undefined, p: `${inAuto[i] ? 'Riconsegna dell\'auto e volo' : 'Volo'} di ritorno${citta ? ' per ' + citta : ''}.`,
@@ -180,7 +183,7 @@
     }
     const ultima = inAuto.lastIndexOf(true), prima = inAuto.indexOf(true), quando = (x, z) => `${Maiu(con('dal', giorno(x)))} ${con('al', giorno(z))}`;
     const todo = [
-      ['volo', VA && VR ? 'Ricontrollare gli orari dei voli' : 'Prenotare i voli', `${via ? `Partenza dall'Italia ${via}, arrivo` : 'Arrivo'} a ${arrivo.name} ${con('il', atterra)}${quando1(VA)}, rientro da ${rientro.name} ${con('il', v.voli?.rientro?.slice(0, 10) || giorno(N - 1))}${quando1(VR)}${quanti ? ', ' + quanti : ''}.${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`],
+      ['volo', VA && VR ? 'Ricontrollare gli orari dei voli' : 'Prenotare i voli', `${via ? `Partenza dall'Italia ${via}, arrivo` : 'Arrivo'} ${A.prepA(arrivo.name)} ${arrivo.name} ${con('il', atterra)}${quando1(VA)}, rientro da ${rientro.name} ${con('il', v.voli?.rientro?.slice(0, 10) || giorno(N - 1))}${quando1(VR)}${quanti ? ', ' + quanti : ''}.${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`],
       ...(d0.entry ? [] : [['ingresso', 'Controllare le regole d\'ingresso', `${d0.country}: documenti, visto, salute e sicurezza su viaggiaresicuri.it`]]),
       ...(prima < 0 ? [] : [['auto', a.days.some((d, i) => G[i].modo === '4x4') ? 'Prenotare il 4x4' : 'Prenotare l\'auto', quando(prima, ultima) + (v.persone > 3 ? `, con posto per ${quanti} e i bagagli` : '')]]),
       ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided'))]] : []),
@@ -199,7 +202,7 @@
       chi: [quanti, citta && 'partenza da ' + citta].filter(Boolean).join(', '), conosciuti: A.conosciuti(tutte),
       ...(W ? { voli: { frasi: W.ok ? W.frasi : [W.perche, 'Il programma qui sotto è quello scritto, senza tenere conto dei voli.'], conti: W.ok ? W.conti : '', guaio: !W.ok } } : {}),
       copertina: route.photo, slogan: [d0.name], etichette: d0.labels,
-      formula: `da ${arrivo.name}${rientro === arrivo ? '' : ' a ' + rientro.name}${{ car: ' in auto', '4x4': ' in 4x4', guided: ' con guida o autista', public: ' senza auto' }[route.vehicle]}`,
+      formula: `da ${arrivo.name}${rientro === arrivo ? '' : ` ${A.prepA(rientro.name)} ${rientro.name}`}${{ car: ' in auto', '4x4': ' in 4x4', guided: ' con guida o autista', public: ' senza auto' }[route.vehicle]}`,
       nota: `${controllo ? `Prezzi e orari sono stati controllati a ${data(controllo, { month: 'long', year: 'numeric' })} o dopo. ` : ''}Niente è prenotato: quello che è segnato "Da verificare" va controllato prima di partire.`,
       valuta: { cod: d0.currency.code, simbolo: d0.currency.symbol, nome: d0.currency.name, cambio: d0.currency.per_eur },
       categorie: d0.categories, days, creato: true,

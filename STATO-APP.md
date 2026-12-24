@@ -13,7 +13,7 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 3, part 2 | Database: private links, Daniele's page | Online. Small things left, below |
 | 3, part 3 | What was missing, below | Online. Left: a try on a real iPhone |
 | 3, part 4 | Test with 10 friends | **Cancelled** by Daniele on 24 December 2026: do not wait for it |
-| Next | "Altro aeroporto?", from the airport to the town. See "Flights and nights" | One part at a time, each shown to Daniele before it goes online |
+| Next | "Altro aeroporto?" (ready, waits for Daniele's ok), then from the airport to the town. See "Flights and nights" | One part at a time, each shown to Daniele before it goes online |
 | 4 | AI, with cost limits | **Paused.** It was waiting for the friends' test, now cancelled: ask Daniele before starting. Scope in the brief (Daniele has it, not in the repository) |
 | 5 | Privacy page and final security check | To do, before the app is made public |
 
@@ -102,10 +102,10 @@ Requests of the catalogue chat: `STATO-CATALOGO.md`, "Requests to the app chat".
 |---|---|
 | 1 landing and take-off, 2 calculations, 5 `utc_h` for Morocco, 12 things to book | **Online since 24 December 2026** |
 | 3 `open`, 4 careful numbers when something is not known | Online for the flights. `before_min` of the airport comes first |
-| 8 saving in the trip | Flights done. The rules already accept `variante` (a short id), so 6 needs no second paste; the app does not write it yet |
+| 8 saving in the trip | Flights done. The rules already accept `variante` (a short id), so 6 needs no second paste; the app writes it since "Altro aeroporto?" |
 | Japan, flight times without a car (four points, on branch `claude/giappone-kansai`) | **Online since 24 December 2026.** Tried on 24 December 2026 in a copy with the three Japan trips: `prova-voli.js` 61 of 61, and the app at 390 and 320 px. The trips online do not change |
-| Japan, the other small ones there | To do: "da ... a Amanohashidate" should be "ad"; `closed_days` and real times by public transport need new keys first. `leave_before` is already read |
-| 6 and 7 `variants`, "Altro aeroporto?" | To do |
+| Japan, the other small ones there | "da ... ad Amanohashidate" is done, together with "Altro aeroporto?". To do: `closed_days` and real times by public transport need new keys first. `leave_before` is already read |
+| 6 and 7 `variants`, "Altro aeroporto?" | **Ready on `claude/project-thread-dyterw`, not online:** it waits for Daniele's ok. See "Another airport" |
 | `to_town` of the airports | To do: where the trip says "Da verificare: come andare in albergo senza auto", show it |
 | 9 where to sleep: area, why, what to avoid, parking, when to book early | **Online since 24 December 2026.** See "Where to sleep" |
 | 11 search link of a booking site | Left out by Daniele for now (24 December 2026): the rules of the site have not been read yet |
@@ -142,10 +142,23 @@ Decided by Daniele on 24 December 2026: the test with friends is cancelled, so n
 - When the bed must be near the airport: the nearest base, or the airport's area if they would reach the room after 22:00 or must be at the airport before 8:00 (section 3 of the proposal). The bed of the route stays, unless it is more than 40 minutes away and that flight means arriving after 22:00 or leaving before 5:00: so for early flights from Keflavík the last night is in Keflavík, not in Reykjavík. It never costs a place: losing fewer places comes first.
 - Compared with the version before, all 23 routes, landing or take-off at every hour (1,104 cases): 82 changed; none loses more places or stops working, and 23 lose fewer places, or work now and did not before.
 
-Next: 6 and 7 ("Altro aeroporto?"), then `to_town`.
+### Another airport
+
+- `variante()` in `abbina.js` builds the whole route with the new days, airports and `text`; after that it is a route like the others, so days, dates, flights, beds, PDF and things to book need nothing special. The app never invents a variant: a trip without one says in one line where it starts and ends.
+- The choice is in the preview, above "Giorno per giorno". It is saved as `variante` (the id) in the trip. Old links with dots cannot have one.
+- Someone who chooses a variant also accepts its length: the limits on days and points do not hide it, and the difference is said. Month and effort still count: a variant that does not fit is shown but cannot be chosen, with the reason.
+- An unknown id is an error, never the written route in silence: the airports would be wrong.
+- If the name of the route names an airport that changes, the app writes another one: "Da Ålesund a Bergen", "Anello da Bergen". It already reads an optional `name` in the variant (see the requests below).
+- When people land somewhere else, missions without a place that name the old airport are left out.
+- `prova-voli.js` and `prova-componi.js` try the six variants like any route. `prova-voli.js '^no-'` tries only the routes with that name at every hour: two parts at the same time take about half as long.
+- Checked on 24 December 2026: 680 trips without a variant compared with the version online, the same except "ad Ålesund" for "a Ålesund"; the six variants at 390 and 320 px, light and dark, created, opened again, PDF made. Not tried: a variant saved in the real database (the rules accept it on the emulator), a real iPhone.
+
+Next: `to_town`.
 
 ## Requests to the other chat
 
+- Variants: please allow an optional `name`, for routes whose name says the direction ("Da Bergen ad Ålesund"). The app already reads it; until then it makes one from the airports.
+- `nuova-zelanda-sud`, mission "La prima foto di gruppo sotto il cielo di Christchurch": it has no `block`, but with the variant `contrario` people land in Queenstown. The app leaves it out there; a text without the town would work for everybody.
 - `al-berat` is called "Mangalem al tramonto", but nothing in its data says that it belongs to the evening: with some flights the app moves it to the morning (09:45). Please give it a neutral name, or add a key for places that need the sunset.
 
 The cost per day is still missing on every route except southern Albania, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele.

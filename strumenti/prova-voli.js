@@ -1,4 +1,5 @@
 // Prove dei voli: ogni percorso, ogni mese, ogni ora di atterraggio e di decollo. Uso: node strumenti/prova-voli.js
+// Per fare più in fretta: node strumenti/prova-voli.js '^no-' prova a tutte le ore solo i percorsi con quel nome. Se se ne lanciano più insieme, la prova della velocità può non passare
 // Il risultato di voli.js si ricontrolla da capo, con un altro conto: orari, strada, luce, notti, e che ogni cambiamento sia detto.
 const fs = require('fs'), path = require('path'), A = require('../abbina.js'), O = require('../voli.js');
 const dir = path.join(__dirname, '..', 'catalogo'), leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
@@ -10,7 +11,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   const regole = await leggi('regole.json'), F = regole.flights, L = regole.limits, tutti = {};
   for (const id of (await leggi('indice.json')).destinations) {
     const D = await A.completa(leggi, id), tempi = await leggi(id + '/tempi.json');
-    for (const route of D.routes) tutti[route.id] = { D, tempi, route, regole };
+    for (const route of D.routes) { tutti[route.id] = { D, tempi, route, regole }; for (const v of route.variants || []) tutti[route.id + ':' + v.id] = { D, tempi, route: A.variante(route, D, v.id), regole }; }
   }
   const caso = (id, mese, giorno = 10, fatica = 5) => { const x = tutti[id], a = A.adatta(x.route, x.D, { mese, fatica }, regole.matching); return a && { ...x, days: a.days, tolte: a.tolte, start: `2027-${due(mese)}-${due(giorno)}` }; };
   // '16:00' = quel giorno; '02:00' = la notte dopo. giorni in più o in meno per il rientro
@@ -82,6 +83,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   const ARR = Array.from({ length: 24 }, (_, i) => due((i + 5) % 24) + ':' + (i % 2 ? '30' : '00')), RIE = ['05:00', '07:15', '08:30', '10:00', '12:00', '15:00', '19:00', '23:30', '02:00'];
   let lento = 0;
   for (const id in tutti) {
+    if (process.argv[2] && !new RegExp(process.argv[2]).test(id)) continue;
     const guai = new Set(); let n = 0, si = 0, t0;
     for (const mese of tutti[id].route.months) for (const fatica of [2, 5]) {
       const x = caso(id, mese, 3, fatica); if (!x || fatica === 2 && JSON.stringify(ids(x.days)) === JSON.stringify(ids(caso(id, mese, 3, 5).days))) continue;   // gli stessi giorni si provano una volta sola
@@ -106,6 +108,12 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   r = fai(caso('no-settimana-dei-fiordi', 7), '19:00'); prova('Bergen alle 19:00: Bryggen e il Fløyen si vedono il giorno 6', r.ok && dove(r, 'no-bryggen') === 6 && dove(r, 'no-floyen') === 6 && !r.perse.length, r.frasi);
   r = fai(caso('al-canyon-riviera', 7), '16:00'); prova('Albania alle 16:00: Berat, la copertina, passa alla sera del giorno 2', r.ok && dove(r, 'al-berat') === 2, r.frasi);
   r = fai(caso('is-selvaggia', 7), '10:00'); prova('Islanda selvaggia: non funziona, si dice perché e si propone una notte in più', !r.ok && r.offerta && r.perche.length > 20, r);
+
+  // ——— altro aeroporto ———
+  x = caso('no-fiordi-grande-traversata:bergen', 7); r = fai(x, '10:00', '15:00');
+  prova('altro aeroporto: si decolla da Bergen, con le 2 ore che chiede, e i giorni sono quelli della variante', r.ok && r.volo.rientro.entro === '13:00' && r.days.length === 12 && r.days.at(-2).base === 'bergen' && dove(r, 'no-floyen') === 11 && !dove(r, 'no-trollstigen'), r.frasi);
+  r = fai(caso('no-bergen-alesund:contrario', 7), '10:00', '15:00'); prova('  al contrario: si atterra ad Ålesund e si riparte da Bergen', r.ok && r.days[0].base === 'alesund' && r.days.at(-2).base === 'bergen', r.frasi);
+  r = fai(caso('nz-alpi-e-fiordi:contrario', 2), '13:00', '13:00', -1); prova('  al contrario in Nuova Zelanda resta il giorno leggero dopo il volo', !r.ok || r.days.some(d => d.keep), r.frasi);
 
   // ——— la notte accanto all'aeroporto (sleep dell'aeroporto) ———
   x = caso('is-ring-road', 7); r = fai(x, null, '07:30');

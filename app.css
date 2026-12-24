@@ -797,6 +797,7 @@ body.home nav.tabs,body.home .sosbtn,#crea:not([hidden])~section{display:none}
 .scelte.quattro button b{font-size:20px}
 .scelte.una button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;text-align:left}
 .scelte button small{color:var(--mute);font-size:14px;flex:none}
+.scelte.vie button{padding:12px 16px;text-align:left}.scelte.vie small{display:block;margin-top:4px;line-height:1.45}.scelte button:disabled{opacity:.55;cursor:default}
 .scelte button[aria-pressed=true]{background:var(--orb);border-color:var(--orb);color:#fff}
 .scelte button[aria-pressed=true] small{color:#fff}
 .cursore{background:var(--card);border-radius:20px;padding:20px 16px;margin:20px 0}
