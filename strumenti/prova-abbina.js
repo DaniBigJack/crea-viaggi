@@ -37,6 +37,12 @@ A.carica(leggi).then(async cat => {
   const doppio = costo => ({ ...tre, destinazioni: tre.destinazioni.filter(D => D.id === 'albania-sud').map(D => ({ ...D, routes: [{ ...D.routes[0], id: 'ignoto', budget_day_eur: null }, { ...D.routes[0], id: 'noto', budget_day_eur: costo }] })) });
   o = A.proponi(doppio(R.budget_day_eur[0] + 5), { ...base, budget: 0 }); prova('un costo da calcolare viene dopo uno vero appena oltre il budget, ma c\'è', ids(o).join() === 'noto,ignoto', ids(o));
 
+  // Due viaggi quasi uguali non stanno vicini se ce n'è un altro che va quasi altrettanto bene. Uno che va molto peggio non passa davanti solo perché è diverso
+  const gemelli = altro => A.proponi({ ...tre, destinazioni: tre.destinazioni.filter(D => D.id !== 'islanda').map(D => ({ ...D, routes: D.id === 'croazia' ? [{ ...D.routes[0], ...altro }] : [D.routes[0], { ...D.routes[0], id: 'gemello' }].map(x => ({ ...x, wild: 3 })) })) }, { ...base, mese: 6 });
+  o = [{ budget_day_eur: 72, wild: 2 }, { budget_day_eur: R.budget_day_eur[1] + 50, wild: 1 }].map(gemelli);
+  prova('le proposte sono diverse: tra due viaggi gemelli si mette quello di un altro posto, anche con qualche punto in meno', ids(o[0]).join() === 'al-canyon-riviera,hr-laghi-canyon,gemello' && o[0][1].punti < o[0][2].punti, o.map(L => L.map(x => [x.id, x.punti])));
+  prova('  ma non se va molto peggio', ids(o[1]).join() === 'al-canyon-riviera,gemello,hr-laghi-canyon', o.map(L => L.map(x => [x.id, x.punti])));
+
   // Mese flessibile
   const set = A.MESI.indexOf('settembre') + 1, uno = (r, dal) => A.proponi(tre, { ...base, mese: 0, ...r }, dal).find(x => x.id === 'hr-laghi-canyon');
   o = uno(); prova('flessibile: la Croazia, con tutti i mesi in cui va bene', o && o.mesi.length && o.mesi.every(m => p({ mese: m }).some(x => x.id === o.id)) && A.MESI.every((_, i) => o.mesi.includes(i + 1) || !A.valuta(o.route, o.D, { ...base, mese: i + 1 }, R)), o?.mesi);
