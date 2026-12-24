@@ -108,7 +108,7 @@
           "title": "La città alta, poi verso i mulini",
           "art": "zagabria",
           "base": "slunj",
-          "plan_b": "D'inverno fa buio presto: si riparte da Zagabria entro le 14. Con neve o ghiaccio sulle strade si resta un'altra notte in città e si va a Plitvice la mattina dopo, se la strada è pulita. Al noleggio si chiedono le gomme invernali.",
+          "plan_b": "D'inverno fa buio presto: si riparte da Zagabria entro le 14. Con neve o ghiaccio sulle strade si resta un'altra notte in città e si va a Plitvice la mattina dopo, se la strada è pulita. Da novembre ad aprile è obbligatorio avere gomme da neve o catene a bordo: si chiedono al noleggio quando si prenota.",
           "stops": [
             { "block": "hr-zagabria", "at": "11:00" }
           ]
