@@ -66,6 +66,10 @@ service cloud.firestore {
       // Prima si svuota con la chiave (sopra), poi si toglie
       allow delete: if 'cancella' in resource.data || daniele();
     }
+    // Il numero WhatsApp per "Chiedi a Daniele" (campo whatsapp). Lo legge chiunque usi l'app, si scrive solo dalla console
+    match /pubblico/contatto {
+      allow get: if true;
+    }
     // Tutto il resto è chiuso
   }
 }

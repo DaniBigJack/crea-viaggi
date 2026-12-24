@@ -35,6 +35,10 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   prova('  nemmeno con una ricerca', await grezzo('POST', ':runQuery', { structuredQuery: { from: [{ collectionId: 'viaggi' }], limit: 1 } }) === 'PERMISSION_DENIED');
   prova('  nemmeno con un account Google qualunque', await esito(D.elenco(estraneo)) === 'PERMISSION_DENIED');
   prova('nessuno può nominarsi organizzatore, o vedere chi lo è', await grezzo('PATCH', '/organizzatori/estraneo', { fields: {} }, estraneo) === 'PERMISSION_DENIED' && await grezzo('GET', '/organizzatori/daniele', null, estraneo) === 'PERMISSION_DENIED');
+  prova('contatto non ancora scritto: non c\'è', await D.contatto() === null);
+  await grezzo('PATCH', '/pubblico/contatto', { fields: { whatsapp: s('+39 000 0000000') } }, 'owner');
+  prova('  scritto dalla console, lo legge chiunque', await D.contatto() === '+39 000 0000000');
+  prova('  ma nessuno lo cambia, lo cancella o vede altro lì accanto', await grezzo('PATCH', '/pubblico/contatto', { fields: { whatsapp: s('1') } }) === 'PERMISSION_DENIED' && await grezzo('DELETE', '/pubblico/contatto', null, estraneo) === 'PERMISSION_DENIED' && await grezzo('GET', '/pubblico') === 'PERMISSION_DENIED' && await grezzo('GET', '/pubblico/altro') === 'PERMISSION_DENIED' && await grezzo('PATCH', '/pubblico/altro', { fields: {} }) === 'PERMISSION_DENIED');
   prova('non si può scrivere altrove', await grezzo('PATCH', '/altro/x', { fields: {} }) === 'PERMISSION_DENIED');
 
   // Nessuno cancella o cambia il viaggio di un altro

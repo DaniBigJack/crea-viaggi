@@ -119,16 +119,19 @@ const scheda = o => `<article class="prop"><a class="pfoto" href="#viaggio-${esc
 
 const riassunto = () => `<div class="chips wrap risposte" role="group" aria-label="Le tue risposte: tocca per cambiarle">${Q.map((q, i) => `<button type="button" data-vai="${i + 1}">${esc(q.s(r[q.k]))}</button>`).join('')}</div>`;
 
+// Quello che manca nel catalogo si chiede a Daniele, con le sei risposte già scritte
+const manca = titolo => Chiedi.box(titolo, 'Scrivi a Daniele che viaggio vorresti: le destinazioni nuove si preparano su richiesta.',
+  `Ciao Daniele! Nella tua app non ho trovato il viaggio che cerco.\nLe mie risposte: ${Q.map(q => q.s(r[q.k])).join(', ')}.\n\nMi piacerebbe andare a: `);
 const RICOMINCIA = '<p class="piede"><button class="btn ghost" type="button" data-ricomincia>Ricomincia da capo</button></p>';
 
 function proposte() {
   const P = proponi();
   if (P.length) return mostra(`<h2>${P.length === 1 ? 'Un viaggio adatto a te' : P.length + ' viaggi adatti a te'}</h2>
     <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}${miei()}
-    ${P.length < R().options_max ? '<p class="small mute">Ti mostriamo solo quelli che vanno bene davvero.</p>' : ''}${P.map(scheda).join('')}${RICOMINCIA}`);
+    ${P.length < R().options_max ? '<p class="small mute">Ti mostriamo solo quelli che vanno bene davvero.</p>' : ''}${P.map(scheda).join('')}${manca('Cerchi un altro posto?')}${RICOMINCIA}`);
   const N = A.quasi(cat, r, Number(oggi().slice(5, 7))), q = k => Q.find(x => x.k === k);
   mostra(`<h2>Non abbiamo ancora un viaggio così</h2>
-    <p class="mute">Il catalogo per ora ha ${cat.destinazioni.length > 6 ? cat.destinazioni.length + ' destinazioni' : cat.destinazioni.map(d => d.dest.name).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Preferiamo dirtelo che proporti un viaggio che non va bene.</p>${riassunto()}${miei()}
+    <p class="mute">Il catalogo per ora ha ${cat.destinazioni.length > 6 ? cat.destinazioni.length + ' destinazioni' : cat.destinazioni.map(d => d.dest.name).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Preferiamo dirtelo che proporti un viaggio che non va bene.</p>${riassunto()}${manca('Vuoi proprio questo viaggio?')}${miei()}
     ${N.length ? '<h2 class="vicini">I più vicini</h2>' : ''}${N.map(({ cambi, o }, i) => `<article class="prop"><div class="pfoto">${testata(o, 'h3')}</div><p class="credit">${credito(o, o.route.photo)}</p>
       <p class="cambi">Cambiando: ${Object.entries(cambi).map(([k, v]) => `<s>${esc(q(k).s(r[k]))}</s> <b>${esc(q(k).s(v))}</b>`).join(' e ')}</p>
       <button class="btn wide" type="button" data-cambi="${esc(JSON.stringify(cambi))}">Cambia e guarda</button></article>`).join('')}${RICOMINCIA}`);

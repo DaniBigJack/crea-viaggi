@@ -23,7 +23,7 @@ Destinations are not a phase: they are worldwide and grow all the time, in the c
 Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 2026: first the questions and the places visited, then "Chiedi a Daniele", then the PDF, then a full check. Each one is shown to Daniele before it goes online.
 
 1. "Sono flessibile", number of people, departure city, places visited or from sources: **online since 24 December 2026**. The new database rules were pasted by Daniele first, and checked with test trips on the real database.
-2. **Next:** "Chiedi a Daniele": a message with the link of the trip. It was in phase 5; it must be ready before the test. The message goes to WhatsApp (Daniele, 24 December 2026). This repository is public: the number must not be in it. When no trip fits, the same button asks for a missing destination.
+2. "Chiedi a Daniele" on WhatsApp: **built and tested on branch `claude/project-thread-myn3t9`, not online.** Before it goes on `main`: Daniele pastes the new `strumenti/regole-database.rules` in the console and writes their number in Firestore (`pubblico/contatto`, field `whatsapp`, text). Until the number is there the button stays hidden and nothing else changes.
 3. The PDF of a trip.
 4. A full check, and a try on Daniele's iPhone.
 
@@ -39,6 +39,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `database.js`: created trips in Firestore, through its web service (no library). `config.js`: which Firebase project (public values).
 - `viaggi.js`: the old address (`destination.route.date.answers`), the list on this phone, the offline copy.
 - `daniele.js`: the created trips, for Daniele only, after Google sign-in. The only page that loads the Firebase library (`vendor/firebase-*`).
+- `chiedi.js`: the "Chiedi a Daniele" box, in a trip (Programma, Info) and under the proposals, where it asks for a missing destination. It opens WhatsApp with the message written; the link never has the creator's key. The number is read from `pubblico/contatto` and kept on the phone. Never write it in this public repository.
 - `componi.js`: builds the whole trip from the catalogue, on the phone, without AI. Only that destination is read.
 - `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book.
 - `pwa.js`, `strumenti/sw-modello.js`: install, offline, updates. Cache names start with `creaviaggi-`, because another app on the same site deletes those that start with `viaggi-`.
@@ -51,7 +52,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - Deleting: the trip is emptied with the key, then removed. Other phones drop their copy the next time they open it online.
 - Opening moves the expiry to 12 months later, at most once a day. After it the rules refuse to read the trip; Google removes it (TTL policy on `scade`).
 - A trip already opened on a phone opens without the database. Only a clear "document not found" deletes the copy, never an error.
-- **Old links** (with dots) never touch the database. They keep working, cannot be deleted for everyone, and Daniele does not see them. New trips no longer use them.
+- **Old links** (with dots) never look for the trip in the database (only the WhatsApp number is read). They keep working, cannot be deleted for everyone, and Daniele does not see them. New trips no longer use them.
 - Daniele is whoever has a document in `organizzatori` named with their user code. It is created by hand in the console; no name or email is in the code.
 - Rules: `strumenti/regole-database.rules`. Change them there, test, then paste them in the console. Tests, from `strumenti` (needs Java 21): `npx firebase-tools@15 emulators:exec --only firestore --project demo-crea "node prova-regole.js"`. Version 16 needs Java 25.
 
@@ -74,6 +75,7 @@ Still to do:
 ## Known points
 
 - The app already shows `tip`, `guide` and `pickup`, but no real place has them yet: look at the first ones. `tested` on a route is not shown.
+- For phase 5: "Chiedi a Daniele" opens WhatsApp (Meta), and Daniele then sees the phone number of who writes.
 - For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 - With six destinations 24% of the possible answers find a trip (`prova-abbina.js` counts them), and 47% with "Sono flessibile". In the test some friends will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.

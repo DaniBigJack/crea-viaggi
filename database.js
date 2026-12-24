@@ -56,6 +56,8 @@
         await cambia({ update: { name: `${nome}/viaggi/${id}`, fields: campi({ impronta: await impronta(chiave), cancella: chiave }) }, updateTransforms: adesso('scade'), currentDocument: { exists: true } });
         await chiedi('/viaggi/' + id, { metodo: 'DELETE' }).catch(e => console.warn(e));
       },
+      // Il numero WhatsApp di Daniele, che lo scrive nella console. null = non c'è ancora
+      contatto: () => chiedi('/pubblico/contatto').then(d => valori(d.fields).whatsapp ?? null, e => { if (e.stato === 'NOT_FOUND') return null; throw e; }),
       // Solo Daniele
       async elenco(gettone, pagina = '') {
         const x = await chiedi(`/viaggi?pageSize=100&orderBy=creato%20desc${pagina ? '&pageToken=' + encodeURIComponent(pagina) : ''}`, { gettone });
