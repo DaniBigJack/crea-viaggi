@@ -8,6 +8,9 @@
   const prepA = s => /^[aàáâåä]/i.test(s) ? 'ad' : 'a';
   // Le città da cui si può partire: quelle con un aeroporto da cui di solito si vola, da nord a sud
   const CITTA = { torino: 'Torino', milano: 'Milano', bergamo: 'Bergamo', venezia: 'Venezia', verona: 'Verona', bologna: 'Bologna', firenze: 'Firenze', pisa: 'Pisa', roma: 'Roma', napoli: 'Napoli', bari: 'Bari', brindisi: 'Brindisi', 'lamezia-terme': 'Lamezia Terme', olbia: 'Olbia', cagliari: 'Cagliari', palermo: 'Palermo', catania: 'Catania' };
+  // I codici per cercare i voli (partner.js). Milano e Roma hanno quello della città: quali aeroporti comprende non è provato, quindi si invita a guardare (PIU_AEROPORTI)
+  const CODICI = { torino: 'TRN', milano: 'MIL', bergamo: 'BGY', venezia: 'VCE', verona: 'VRN', bologna: 'BLQ', firenze: 'FLR', pisa: 'PSA', roma: 'ROM', napoli: 'NAP', bari: 'BRI', brindisi: 'BDS', 'lamezia-terme': 'SUF', olbia: 'OLB', cagliari: 'CAG', palermo: 'PMO', catania: 'CTA' };
+  const PIU_AEROPORTI = ['milano', 'roma'];
   const fascia = (v, [a, b], sopra) => sopra ? (v < a ? 0 : v < b ? 1 : 2) : (v <= a ? 0 : v <= b ? 1 : 2);
   const fasciaBudget = (eur, R) => eur == null ? null : fascia(eur, R.budget_day_eur);          // 0 basso, 1 medio, 2 alto
   const fasciaClima = (tmax, R) => fascia(tmax, R.tmax_c, true);                                // 0 freddo, 1 mite, 2 caldo
@@ -17,7 +20,7 @@
 
   // "Treno da Tokyo a Kyoto"
   const MEZZI = { train: 'Treno', bus: 'Autobus', ferry: 'Traghetto', boat: 'Battello', flight: 'Volo', transfer: 'Trasferimento', cable_car: 'Funivia' };
-  const nomePassaggio = (D, { l, back }) => { const [a, z] = back ? [l.to, l.from] : [l.from, l.to]; return `${MEZZI[l.by]} da ${D.places[a]} a ${D.places[z]}`; };
+  const nomePassaggio = (D, { l, back }) => { const [a, z] = back ? [l.to, l.from] : [l.from, l.to]; return `${MEZZI[l.by]} da ${D.places[a]} ${prepA(D.places[z])} ${D.places[z]}`; };
 
   // Come si conosce un luogo: lo ha visitato Daniele, o viene solo dalle fonti. Nel sommario c'è "visited", nel catalogo intero "level"
   const LIVELLI = { visited: 'Visitato da Daniele', researched: 'Da fonti controllate' };
@@ -25,6 +28,20 @@
     const L = [...new Set(bb)], n = L.filter(b => b.visited || b.level === 'visited').length;
     if (!n) return 'Daniele non ha ancora visitato questi luoghi: vengono da fonti controllate.';
     return `Luoghi visitati da Daniele: ${n} su ${L.length}.${n < L.length ? ' Gli altri vengono da fonti controllate.' : ''}`;
+  }
+
+  // Lo stesso viaggio da un altro aeroporto, o al contrario (variants in FORMATO.md): il percorso intero con i giorni nuovi, che poi vale come tutti gli altri.
+  // Serve il catalogo intero (completa). Il testo è quello della variante, perché quello del percorso racconta l'altra direzione. id vuoto = il percorso com'è scritto
+  function variante(route, D, id) {
+    if (!id) return route;
+    const v = (route.variants || []).find(x => x.id === id);
+    if (!v) throw new Error('variante non trovata: ' + id);
+    const nome = c => D.dest.airports.find(x => x.code === c).name, fine = route.airport_out || route.airport, [a, z] = v.replace;
+    const airport = v.airport || route.airport, airport_out = v.airport_out || fine, da = nome(airport), al = nome(airport_out);
+    // "Da Bergen ad Ålesund" non va più bene se si arriva o si riparte altrove
+    const vecchi = [[route.airport, airport], [fine, airport_out]].filter(([x, y]) => x !== y).map(([x]) => nome(x));
+    const name = v.name || (!vecchi.some(n => route.name.includes(n)) ? route.name : da === al ? 'Anello da ' + da : `Da ${da} ${prepA(al)} ${al}`);
+    return { ...route, name, text: v.text, airport, airport_out, months: v.months || route.months, days: [...route.days.slice(0, a - 1), ...v.days, ...route.days.slice(z)] };
   }
 
   // Le tappe del percorso per questo mese e questa fatica. null = il percorso non si può adattare.
@@ -56,10 +73,11 @@
   }
 
   // r = { mese 1-12 (0 = flessibile, solo per flessibile() e proponi()), giorni, budget 0-2, clima 0-2, selvaggio 1-5, fatica 1-5 }
-  function valuta(route, D, r, R) {
+  // scelta: la variante l'ha voluta chi viaggia, quindi durata e punti non la escludono (la durata diversa si dice)
+  function valuta(route, D, r, R, scelta) {
     if (!route.months.includes(r.mese)) return null;
     const scarto = route.days.length - r.giorni;
-    if (Math.abs(scarto) > R.days_shift) return null;
+    if (!scelta && Math.abs(scarto) > R.days_shift) return null;
     const tmax = D.dest.climate.tmax_c[r.mese - 1], tmin = D.dest.climate.tmin_c[r.mese - 1];
     const dClima = Math.abs(fasciaClima(tmax, R) - r.clima);
     if (dClima === 2) return null;
@@ -73,7 +91,7 @@
       + P.wild * (1 - Math.abs(route.wild - r.selvaggio) / 4)
       + P.effort * (1 - (r.fatica - a.fatica) * .2)
       + P.days * (scarto ? .5 : 1);
-    if (punti < R.points_min) return null;
+    if (!scelta && punti < R.points_min) return null;
     const tappe = a.days.flatMap(d => d.tappe), passaggi = a.days.flatMap(d => d.programma).filter(x => x.l);
     return {
       id: route.id, route, D, mese: r.mese, punti, scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), dBudget, ...a,
@@ -149,6 +167,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, CITTA, LIVELLI, conosciuti, valuta, adatta, flessibile, proponi, quasi, carica, completa, nomePassaggio };
+  const api = { MESI, aMese, prepA, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, quasi, carica, completa, nomePassaggio };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

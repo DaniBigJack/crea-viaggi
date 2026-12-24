@@ -47,12 +47,12 @@
   }
   if (!v) {
     document.body.classList.add('home');
-    return inFila(['config.js', 'database.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js', 'chiedi.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
+    return inFila(['config.js', 'partner.js', 'database.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js', 'chiedi.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
   (async () => {
-    await inFila(['config.js', 'database.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js']);
+    await inFila(['config.js', 'partner.js', 'database.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js']);
     const segreto = Database.eCodice(v), noto = segreto && Viaggi.mio(v);
     // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cancellarlo
     const k = segreto && (location.hash.match(/^#creatore=(\w{22})$/) || [])[1];

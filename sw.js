@@ -1,7 +1,7 @@
 // Service worker: tiene l'app sul telefono per usarla anche senza rete.
 // sw.js è generato da strumenti/build.ps1: si modifica questo modello, mai sw.js.
 // I nomi delle cache iniziano con "creaviaggi-" e non con "viaggi-": l'app dei partecipanti, se sta sullo stesso sito, cancella le sue.
-const VERSION = '2501994a89';
+const VERSION = '3603daeb81';
 const CACHE = 'creaviaggi-' + VERSION;
 const TIENI = ['creaviaggi-font', 'creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
 const FILES = [
@@ -32,12 +32,13 @@ const FILES = [
   "./loader.js",
   "./logo.png",
   "./manifest.webmanifest",
+  "./partner.js",
   "./pdf.js",
   "./pwa.js",
   "./viaggi.js",
   "./voli.js"
 ];
-const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js', './abbina.js', './componi.js', './config.js', './database.js', './viaggi.js', './crea.js', './chiedi.js', './catalogo/sommario.json'];
+const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js', './abbina.js', './componi.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './crea.js', './chiedi.js', './catalogo/sommario.json'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' = sempre dal server. Si fallisce solo se manca un file indispensabile
