@@ -89,7 +89,7 @@ Still to do:
 - The app already shows `tip`, `guide` and `pickup`, but no real place has them yet: look at the first ones. `tested` on a route is not shown.
 - For phase 5: "Cerca i voli" opens Google Flights, only when it is tapped, with airports and dates.
 - For phase 5: "Chiedi a Daniele" opens WhatsApp (Meta), and Daniele then sees the phone number of who writes.
-- For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
+- For phase 5: the map comes from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 - With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". Many people will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
 
@@ -167,7 +167,7 @@ Decided by Daniele on 24 December 2026: the test with friends is cancelled, so n
 
 ### Links to search and book
 
-Asked by the overview chat (mailbox, messages 2, 3 and 5). **Online: "Cerca i voli", with Google Flights. Everything else is switched off.**
+Asked by the overview chat (mailbox, messages 2, 3, 5 and 13). **Online: "Cerca i voli" with Google Flights and "Cerca dove dormire" with Google Hotels. Everything else is switched off.**
 
 - `partner.js` is the only place that makes an address. `PARTNER` in `config.js` has one row for each need: `hotel`, `volo`, `auto`, `biglietti`, `esim`. The fields and the `{pieces}` are explained there. Off, empty, not `https`, or one piece missing: no link, never half a link.
 - **Google Flights** has no partner and no commission (`commissione: false`), so it does not wait for the lawyer. Daniele tried the pattern on a computer on 24 December 2026: Italian, euros, right airports and dates. Google does not document it, so it can stop working: the words near the link then still say what to type. It opens for one adult, and the words say so.
@@ -175,12 +175,33 @@ Asked by the overview chat (mailbox, messages 2, 3 and 5). **Online: "Cerca i vo
 - The outward date is the day people leave Italy. With two possible dates (`leave_before`: New Zealand) there are two links. A landing in the night, before 5:00, means leaving the evening before.
 - **Return from another airport** (some routes and variants in Norway and New Zealand): one link for each flight, one way (`solo_andata`, words tried by Daniele on 24 December 2026). A pattern that cannot say the return airport is never used for these trips.
 - Milan uses `MIL` and Rome `ROM`, the whole city: Daniele tried both and they work, but it is not proven that Linate, Bergamo and Ciampino are in the search. So the app promises no list and asks people to look at the airport of the flight (`PIU_AEROPORTI`). Bergamo is a separate choice. The codes are in `CODICI` in `abbina.js`, checked on the OurAirports list.
-- **Partners, all off:** `hotel` under "Dove dormire" has its place, one search for each stay (all the nights in a row in the same bed), also in the PDF. `auto`, `biglietti` and `esim` have only their row. "Se prenotate da qui, Daniele può ricevere una commissione." is written next to every link that does not say `commissione: false`. That the price does not change may be added only after reading it in the programme's conditions.
+- **Google Hotels, online since 24 December 2026** with Daniele's yes: `hotel`, under "Dove dormire", one search for each stay (all the nights in a row in the same bed), also in the PDF. A normal link without partner or commission. Daniele tried the address for Reykjavík and Zagreb. The number of people is not in it, the first results are adverts, and for a tiny place Google can show the whole country: the note says all three. A stay whose `sleep` has no `search` has no link: the catalogue chat removes the words that do not work (Hali). Booking.com did not work with a plain address.
+- **Partners, all off:** `auto`, `biglietti` and `esim` have only their row. "Se prenotate da qui, Daniele può ricevere una commissione." is written next to every link that does not say `commissione: false`. That the price does not change may be added only after reading it in the programme's conditions.
 - `componi.js` puts only the data in the trip (`letto.cerca`, and `volo` in the first thing to book), so a change in `config.js` also works for trips already created.
 - Nothing leaves the phone before the tap, and the address never has the code of the trip.
 - Before switching a partner on: Daniele closes the question of the commissions; the pattern comes from a test link of the account page, never guessed; try 12 people, special letters, a real phone; add it to the privacy page (phase 5).
 - Checked on 24 December 2026: `prova-componi.js` 91 of 91 (all the areas for 1 and 12 people, thousands of stays, the flights of all routes and variants), `prova-voli.js` all, `prova-abbina.js` 22 of 22; 930 trips compared with the version before: the same, except these links. At 390 and 320 px, light and dark: form, trip, PDF. Not tried from here: what Google shows (blocked), a real iPhone.
 - Comparison of flight search services (24 December 2026): in the mailbox, `per-panoramica.md`. The free link is the base line; Daniele decides if to ask for more.
+
+### Fonts
+
+Montserrat, Open Sans and Caveat are in `fonts/` (OFL, Latin and extended Latin, from the Fontsource packages 5.3.1), no longer on Google's server: opening the app sends nothing to Google Fonts. Other alphabets use the fonts of the phone. The `@font-face` lines are at the top of `app.css`, with the same weights as before, so the pages have the same height (checked at 390 px, three pages, and without network).
+
+### If the app moves to another address
+
+Nothing is decided: Daniele decides, and it is better before many links are shared. Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com, read on 24 December 2026). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there.
+
+The easy place is **Firebase Hosting**, in the project that already has the database. Official prices, read on 24 December 2026: 10 GB of files and 360 MB of transfer a day free, then $0.026 per GB and $0.15 per GB. The site is 48 MB; a first visit is about 2 MB, a whole trip with its photos up to about 9 MB, so the free part is roughly 40 to 100 new trips opened a day. As for the database, there is no spending cap.
+
+What the move needs:
+
+1. **Old links go on working.** The old address keeps only a small page that opens the new one with the same `?v=` and the same `#creatore=`. It must stay for as long as links are around: a trip lives 12 months after it was last opened.
+2. **What is on the phones belongs to the old address:** list of trips, creators' keys, ticks, stamps, copies for offline use. The browser does not carry them over. The small page can read them there and hand the list and the keys to the new address after `#`, which is never sent to a server. Without this, whoever has not saved "Il mio link" can no longer delete their trip.
+3. **The old service worker** answers every visit with the old app: a last `sw.js` at the old address must remove itself and its caches, or nobody ever sees the small page.
+4. **Icons on the Home screen** open the old address: they go on through the small page, but people should add the new one.
+5. **Database:** the rules do not look at the address, so no change. If the web key is limited to the site address (still to do, "Set up in Firebase"), the new one must be added. The Google sign-in of `?daniele` needs the new address among the authorised ones.
+6. **Publishing:** today a push to main is enough. Firebase needs a GitHub Action with a key kept in the secrets of the repository, or the command line of whoever publishes.
+7. Then: the address in the texts, in the partner accounts and in `LAVORO.md`.
 
 ### Small ones of New Zealand and Japan
 

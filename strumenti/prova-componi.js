@@ -96,7 +96,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  due date possibili: una ricerca per ognuna', cerca('volo', lontano, riga(VO)).join() === 'Cerca: 30 maggio ?da=FCO&a=KEF&g=2027-05-30&r=2027-06-08&n=2,Cerca: 31 maggio ?da=FCO&a=KEF&g=2027-05-31&r=2027-06-08&n=2', cerca('volo', lontano, riga(VO)));
   const accanto = (url, altro) => { const t = riga(url, altro); return P.spiega('volo', pieno, P.links('volo', pieno, t), t); };
   prova('  la commissione si dice sempre, salvo dove non c\'è; le persone solo se il sito le riceve', accanto(VO) === 'Prova, 2 persone. ' + P.NOTA && accanto('https://voli.example/{a}', { commissione: false, nota: 'Nota.' }) === 'Prova. Nota.', [accanto(VO), accanto('https://voli.example/{a}', { commissione: false, nota: 'Nota.' })]);
-  prova('  Google Voli: l\'indirizzo provato da Daniele, e nessun partner acceso', primoLink('volo', { ...pieno, da: 'MXP', andate: ['2027-04-10'], ritorno: '2027-04-17' }, casa.PARTNER)?.url === 'https://www.google.com/travel/flights?q=Flights%20from%20MXP%20to%20KEF%20on%202027-04-10%20through%202027-04-17&hl=it&curr=EUR' && casa.PARTNER.volo.commissione === false && TIPI.every(k => k === 'volo' || !casa.PARTNER[k].attivo), casa.PARTNER.volo);
+  prova('  Google Voli: l\'indirizzo provato da Daniele, e acceso solo quello che non dà commissioni', primoLink('volo', { ...pieno, da: 'MXP', andate: ['2027-04-10'], ritorno: '2027-04-17' }, casa.PARTNER)?.url === 'https://www.google.com/travel/flights?q=Flights%20from%20MXP%20to%20KEF%20on%202027-04-10%20through%202027-04-17&hl=it&curr=EUR' && TIPI.every(k => !casa.PARTNER[k].attivo || casa.PARTNER[k].commissione === false), casa.PARTNER);
+  const dormi = { hotel: { ...casa.PARTNER.hotel, attivo: true } };
+  prova('  Google Hotel, anche da spento: l\'indirizzo provato da Daniele', primoLink('hotel', { ...pieno, cerca: 'Reykjavik', arrivo: '2027-06-12', partenza: '2027-06-14' }, dormi).url === 'https://www.google.com/travel/search?q=hotels%20in%20Reykjavik%202027-06-12%20to%202027-06-14&hl=it&curr=EUR', primoLink('hotel', pieno, dormi));
   prova('  senza città: il modello che non la chiede, o niente', primoLink('volo', { ...pieno, da: undefined }, riga(VO)) === null && primoLink('volo', { ...pieno, da: undefined }, riga([VO, 'https://voli.example/s?a={a}'])).url === 'https://voli.example/s?a=KEF');
   prova('  ogni città da cui si parte ha il suo codice', Object.keys(A.CITTA).every(c => /^[A-Z]{3}$/.test(A.CODICI[c])) && new Set(Object.values(A.CODICI)).size === Object.keys(A.CITTA).length && Object.keys(A.CODICI).length === Object.keys(A.CITTA).length, A.CODICI);
 
@@ -106,7 +108,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     const F0 = await file(d), no = m => guaiP.add(d + ' ' + m);
     for (const s of [...Object.values(F0.D.bases), ...F0.D.dest.airports].map(x => x.sleep?.search).filter(Boolean)) for (const persone of [1, 12]) {
       zone++; const q = new URL(primoLink('hotel', { cerca: s, arrivo: '2027-12-30', partenza: '2028-01-02', persone }, riga(HO)).url).searchParams;
-      if (q.get('ss') !== s || q.get('in') !== '2027-12-30' || q.get('out') !== '2028-01-02' || q.get('n') !== String(persone)) no('zona ' + s);
+      if (q.get('ss') !== s || q.get('in') !== '2027-12-30' || q.get('out') !== '2028-01-02' || q.get('n') !== String(persone) || new URL(primoLink('hotel', { cerca: s, arrivo: '2027-12-30', partenza: '2028-01-02' }, dormi).url).searchParams.get('q') !== `hotels in ${s} 2027-12-30 to 2028-01-02`) no('zona ' + s);
     }
     for (const [y, variante] of F0.D.routes.flatMap(y => [[y], ...(y.variants || []).map(w => [A.variante(y, F0.D, w.id), w.id])])) for (const mese of new Set([y.months[0], y.months.at(-1), ...y.months.filter(m => m === 12)])) for (const persone of [undefined, 12]) {
       const r = { mese, giorni: y.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, L = C.partenze(y, F0.D, r, '2026-12-23', R), start = L.at(-1), n = y.days.length - 1; if (!start) continue;
@@ -115,8 +117,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
         // Ogni notte sta in una ricerca sola, e la ricerca finisce quando si cambia letto
         t.days.forEach((g, i) => {
           if (!g.base || g.letto.manca) return;
-          const prima = i && t.days[i - 1].base === g.base, k = g.letto.cerca;
-          if (prima ? k : !k) return no(chi + 'ricerca doppia o mancante, giorno ' + (i + 1));
+          const prima = i && t.days[i - 1].base === g.base, k = g.letto.cerca, parole = [...Object.values(F0.D.bases), ...F0.D.dest.airports.map(p => ({ name: p.sleep?.area.split(',')[0], sleep: p.sleep }))].find(b => b.name === g.base)?.sleep.search;
+          if (!parole && !k) return;   // il catalogo non ha parole che funzionano: nessun link
+          if (prima ? k : k?.cerca !== parole) return no(chi + 'ricerca doppia o mancante, giorno ' + (i + 1));
           if (prima) return; soste++;
           let z = i; while (t.days[z].base === g.base) z++;
           const u = primoLink('hotel', k, riga(HO)).url, q = new URL(u).searchParams;

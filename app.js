@@ -666,7 +666,7 @@ const segreto = () => T.creato && Database.eCodice(T.id), chiave = () => segreto
 function linkHTML() {
   const via = '<button class="btn sec" type="button" data-act="togli">Togli da questo telefono</button>';
   if (!segreto()) return `<p class="small mute">Il link del viaggio contiene solo il percorso, la data e le tue sei risposte. Chi lo riceve può aprire il viaggio.</p>${via}`;
-  return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso, la data, le risposte, in quanti siete e da dove partite, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p>${chiave()
+  return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso, la data, le risposte, in quanti siete, da dove partite e gli orari dei voli, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p>${chiave()
     ? `<div class="box creatore"><b>Hai creato tu questo viaggio</b><p class="small">Puoi cancellarlo per tutti, da questo telefono o con il tuo link personale. Salva il link in un posto sicuro e non mandarlo agli altri.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn sec" type="button" data-act="cancella">Cancella per tutti</button></div></div>` : ''}${via}`;
 }
 const manda = (url, detto) => {
