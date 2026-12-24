@@ -117,14 +117,15 @@ function mapSVG(sel, mode, width) {
   const box = [], dots = mode === 'hero' ? notti.map(d => xy(d.ll)) : [...all.filter(on).map(s => xy(s.ll)), ...bases.map(d => xy(d.ll))];
   const hit = b => b[0] < vx || b[2] > vx + vw || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) || dots.some(([x, y]) => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
   const hitL = b => b[0] < vx || b[2] > vx + vw || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);   // nomi della mappa grande: possono passare sopra i puntini
+  const cerchio = b => P0[0] + r * 2.4 > b[0] && P0[0] - r * 2.4 < b[2] && P0[1] + r * 2.4 > b[1] && P0[1] - r * 2.4 < b[3];   // il cerchio della partenza: un nome ci passa sopra solo se non c'è altro posto (San José)
   const labels = L.map(l => {
     const w = l.t.length * l.f * .6, [x, y] = l.p;
     const tries = [[x + l.o, y, 'start'], [x - l.o, y, 'end']];
     if (l.k) tries.push([x, y - l.o - l.f * .35, 'middle'], [x, y + l.o + l.f * .75, 'middle']);
     if (l.k === 'b') for (const dy of [l.o + l.f * .75, -l.o - l.f * .35]) tries.push([x + l.o, y + dy, 'end'], [x - l.o, y + dy, 'start']);   // vicino al bordo: sopra o sotto, spostato di lato
-    for (const [bx, by, a] of tries) {
+    for (const [bx, by, a, prima] of l.k === 'b' ? [...tries.map(t => [...t, true]), ...tries] : tries) {
       const x0 = a === 'start' ? bx : a === 'end' ? bx - w : bx - w / 2, b = [x0, by - l.f * .7, x0 + w, by + l.f * .5];
-      if (!(l.k && l.k !== 'p' ? hitL(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
+      if (!(l.k && l.k !== 'p' ? hitL(b) || prima && cerchio(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
         box.push(b);
         const dot = l.k === 'p' ? '' : l.k === 'c' ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * .8).toFixed(1)}" fill="#fff" stroke="#163c54" stroke-width="1" vector-effect="non-scaling-stroke"/>` : '';
         return dot + `<text x="${bx.toFixed(1)}" y="${(by + l.f * .35).toFixed(1)}" font-size="${l.f.toFixed(1)}" text-anchor="${a}"${l.k ? ` class="ml ml-${l.k}" style="stroke-width:${(l.f * .32).toFixed(1)}px"` : ''}>${esc(l.t)}</text>`;
@@ -695,7 +696,7 @@ function renderInfo() {
   h += chiediHTML();
   h += `<h2>Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
   h += installHTML();
-  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi e timbri restano solo su questo telefono. Non servono nome, email o numero.</p>`;
+  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi e timbri restano solo su questo telefono. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
   if (T.creato) h += linkHTML();
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   el.innerHTML = h;

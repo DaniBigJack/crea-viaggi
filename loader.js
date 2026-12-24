@@ -17,7 +17,7 @@
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', temaIcon); } catch (e) {}
 })();
 
-// Senza indirizzo si aprono le sei domande (crea.js). Con ?v=<viaggio> si apre un viaggio creato (viaggi.js), con ?t=<id> un viaggio finito d'esempio, con ?daniele la pagina di Daniele (daniele.js).
+// Senza indirizzo si aprono le sei domande (crea.js). Con ?v=<viaggio> si apre un viaggio creato (viaggi.js), con ?t=<id> un viaggio finito d'esempio, con ?daniele la pagina di Daniele (daniele.js), con ?privacy quella sulla privacy (privacy.js).
 (function () {
   const ESEMPI = { 'albania-sud': 'catalogo/albania-sud' };
   const avviso = (t, p) => { document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
@@ -25,6 +25,8 @@
   const inFila = async L => { for (const f of L) await carica(f); };   // l'ordine conta
   const json = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
   const q = new URLSearchParams(location.search), t = q.get('t'), v = q.get('v');
+  // Il codice di Google serve solo alla pagina di Daniele: nelle altre la regola in cima a index.html si stringe ai soli file del nostro sito
+  if (!q.has('daniele')) document.head.append(Object.assign(document.createElement('meta'), { httpEquiv: 'Content-Security-Policy', content: "script-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'" }));
   const cancellato = () => avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Se hai appena ricevuto il link, controlla che sia intero.');
   const nonTrovato = () => avviso('Viaggio non trovato', 'Il link è incompleto o sbagliato.');
   const errore = e => { console.error(e); avviso('Non riesco ad aprire il viaggio', 'Controlla la connessione e riprova.'); };
@@ -44,6 +46,10 @@
     document.body.classList.add('home');
     const F = 'vendor/firebase-13.5.1/firebase-';
     return inFila(['config.js', 'database.js', 'costi.js', 'abbina.js', 'viaggi.js', F + 'app-compat.js', F + 'auth-compat.js', 'daniele.js']).catch(errore);
+  }
+  if (q.has('privacy')) {
+    document.body.classList.add('home');
+    return inFila(['config.js', 'privacy.js']).catch(errore);
   }
   if (!v) {
     document.body.classList.add('home');

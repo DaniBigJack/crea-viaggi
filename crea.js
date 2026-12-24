@@ -93,7 +93,7 @@ function domanda(i) {
       <p class="quale">Domanda ${i + 1} di ${Q.length}</p><h2>${esc(q.t)}</h2><p>${esc(q.p)}</p></div>
     <div class="foglio">${scelte}
       ${i || mancante() < 0 ? `<div class="row piede">${i ? `<a class="btn ghost" href="#${i}">Indietro</a>` : ''}${mancante() < 0 ? '<a class="btn ghost" href="#proposte">Torna alle proposte</a>' : ''}</div>` : ''}
-      ${i ? '' : '<p class="small mute esempio">Vuoi vedere prima un esempio? <a href="?t=albania-sud">Apri l\'Albania del Sud</a></p>' + miei()}
+      ${i ? '' : '<p class="small mute esempio">Vuoi vedere prima un esempio? <a href="?t=albania-sud">Apri l\'Albania del Sud</a> · <a href="?privacy">Privacy</a></p>' + miei()}
       <p class="credit" data-credito></p></div>`, 'domanda');
   box.querySelector('.testa').prepend(Scena.el);
   const range = box.querySelector('input[type=range]');
@@ -239,7 +239,7 @@ async function viaggio(id) {
         <label id="ldecolla">Decollo da ${esc(rientro)}, giorno e ore</label><div class="due" role="group" aria-labelledby="ldecolla"><input id="riparti" type="date" aria-label="Giorno del decollo"><input id="decolla" type="time" aria-label="Ora del decollo"></div>
         <p class="small" id="consiglio"></p><div id="esito" aria-live="polite"></div></fieldset>` : ''}
       <p class="small avv" role="alert" id="partino"></p>
-      <p class="small">Daniele può vedere i viaggi creati qui, per migliorarli e aiutarti. Non servono dati personali.</p>
+      <p class="small">Daniele può vedere i viaggi creati qui, per migliorarli e aiutarti. Non servono dati personali. <a href="?privacy">Che cosa si salva</a></p>
       <button class="btn wide" type="submit">Crea il mio viaggio</button>
       <p class="small mute">Si apre come un'app, con mappa, foto, storie e giochi. Non servono nome, email o numero.</p></form>`
     : `<div class="nota">Con queste risposte non c'è un giorno di partenza adatto ${esc(A.aMese(rr.mese))}: il viaggio finirebbe in un mese in cui non si può fare.</div>`}`, 'anteprima');

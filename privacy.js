@@ -1,0 +1,93 @@
+// La pagina della privacy (?privacy): che cosa si salva, dove, per quanto tempo e quali servizi si chiamano. Parla a nome di Daniele: si cambia insieme all'app, e la legge Daniele prima che vada online.
+// Le ricerche su altri siti si leggono da PARTNER (config.js): una riga accesa compare qui da sola, una spenta no.
+(function () {
+const box = document.getElementById('crea'), P = window.PARTNER;
+// Nome ed email li ha dati Daniele per questa pagina. L'indirizzo di casa non va scritto da nessuna parte
+const TITOLARE = 'Daniele Giaccone', EMAIL = 'danielegiaccone02@gmail.com', scrivi = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
+const fuori = (url, t) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+const lista = L => `<ul class="tips">${L.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul>`;
+const servizi = L => L.map(([chi, quando, che, url, dove]) => `<li><b>${chi}</b><p>${quando}</p><p class="small mute">${che} ${fuori(url, dove)}</p></li>`).join('');
+
+box.innerHTML = `<div class="privacy">
+<p class="torna"><button class="btn ghost" type="button" data-indietro>Indietro</button></p>
+<h2 tabindex="-1">I tuoi dati, in parole semplici</h2>
+<div class="box"><b>In breve</b>${lista([
+  'Non serve un account, e l\'app non ti chiede nome, email o numero di telefono.',
+  'Non ci sono pubblicità, statistiche sulle visite o cookie.',
+  'Se crei un viaggio, il viaggio sta in un database a Milano. Il tuo nome no, perché non lo sappiamo.',
+  'Quello che spunti, timbri e giochi resta sul tuo telefono.',
+  'Se tocchi un link di Google, WhatsApp o altri, esci dall\'app e valgono le loro regole.'
+])}</div>
+
+<h3>Chi è responsabile dei dati</h3>
+<p>${TITOLARE}, che ha fatto l'app: è il «titolare del trattamento». Per ogni domanda sui tuoi dati scrivi a ${scrivi}.</p>
+
+<h3>Che cosa resta sul tuo telefono</h3>
+${lista([
+  'Le tue risposte alle sei domande, in quanti siete e da quale città partite.',
+  'L\'elenco dei viaggi che hai aperto. Per quelli creati da te c\'è anche la chiave che serve a cancellarli.',
+  'Spunte, timbri, giochi, tema chiaro o scuro e le ultime previsioni del tempo.',
+  'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'
+])}
+<p>Queste cose non le riceve nessuno. «Togli da questo telefono», in fondo a Info, cancella un viaggio e quello che ci hai fatto. Per cancellare tutto, cancella i dati di questo sito nelle impostazioni del browser. Safari può farlo da solo se non apri l'app per sette giorni, salvo che sia nella schermata Home.</p>
+<p>Sono dati tecnici: servono solo a fare quello che chiedi all'app, e nessuno li usa per seguirti. Per questo non trovi un avviso con il consenso.</p>
+
+<h3>Che cosa va nel database</h3>
+<p>Solo quando tocchi «Crea il mio viaggio». Si salvano:</p>
+${lista([
+  'la destinazione, il percorso, il giorno di arrivo e le tue sei risposte;',
+  'se li hai detti: in quanti siete, da quale città partite, le date e gli orari dei voli, l\'altro aeroporto e se eri flessibile sul mese;',
+  'quando il viaggio è stato creato, quando è stato aperto l\'ultima volta e quando scade;',
+  'una sigla che serve a riconoscere la tua chiave. Dalla sigla non si può risalire alla chiave.'
+])}
+<p>Non ci sono nomi, email, numeri di telefono, numeri di volo o di prenotazione.</p>
+<p><b>Chi lo vede.</b> Chi ha il link del viaggio, e Daniele, che vede l'elenco dei viaggi creati. Il database è di Google (Firestore), che lo gestisce per Daniele a Milano.</p>
+<p><b>Per quanto tempo.</b> Fino a 12 mesi dopo l'ultima volta che qualcuno lo apre. Poi il link non funziona più e Google cancella il viaggio, di solito entro un giorno. Chi l'ha creato può cancellarlo prima, con «Cancella per tutti» in Info. Un viaggio cancellato resta ancora nelle copie di sicurezza del database, che si cancellano da sole dopo 98 giorni.</p>
+
+<h3>I servizi che l'app usa da sola</h3>
+<p>Ogni volta che il telefono chiede qualcosa a un sito, quel sito vede il tuo indirizzo IP (il numero con cui sei collegato a internet), l'ora e il tipo di browser. L'app ne usa cinque:</p>
+<ul class="servizi">${servizi([
+  ['GitHub', 'Quando apri o aggiorni l\'app. È il posto dove stanno le pagine e le foto.', 'La prima volta che apri il link di un viaggio riceve anche il codice del viaggio. Registra gli indirizzi IP per motivi di sicurezza.', 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'Privacy di GitHub'],
+  ['Google (Firestore)', 'Quando apri l\'app e quando crei, apri o cancelli un viaggio.', 'Riceve il codice del viaggio e i dati scritti qui sopra.', 'https://firebase.google.com/support/privacy', 'Privacy di Firebase'],
+  ['OpenFreeMap', 'Quando apri la mappa.', 'Riceve quale zona della mappa stai guardando, non dove sei. È un servizio ungherese che passa da Cloudflare, un\'azienda degli Stati Uniti.', 'https://openfreemap.org/privacy/', 'Privacy di OpenFreeMap'],
+  ['Amazon (Terrain Tiles)', 'Solo se sulla mappa tocchi «3D».', 'Riceve quale zona della mappa stai guardando.', 'https://aws.amazon.com/privacy/', 'Privacy di Amazon Web Services'],
+  ['MET Norway', 'Da nove giorni prima e durante il viaggio, per le previsioni del tempo.', 'Riceve le coordinate dei posti dove si dorme e, l\'ultimo giorno, dell\'aeroporto, non la tua posizione. Registra gli indirizzi IP insieme alle coordinate chieste.', 'https://www.met.no/en/About-us/privacy', 'Privacy di MET Norway']
+])}</ul>
+
+<h3>I link che apri tu</h3>
+<p>Partono solo quando li tocchi. Nell'indirizzo c'è quello che serve alla ricerca, mai il codice del viaggio. Solo il messaggio per Daniele contiene il link del viaggio, se scrivi da lì:</p>
+${lista([
+  P.volo.attivo && '<b>Cerca i voli</b> apre Google Voli con gli aeroporti e le date.',
+  P.hotel.attivo && '<b>Cerca dove dormire</b> apre Google Hotel con la zona e le date.',
+  '<b>Naviga</b> e gli altri pulsanti con la mappa aprono Google Maps con i posti del programma.',
+  '<b>Chiedi a Daniele</b> apre WhatsApp con un messaggio già scritto. Nel messaggio ci sono le tue risposte o, se scrivi da un viaggio, le date, in quanti siete, da dove partite e il link: puoi cambiarlo prima di mandarlo. Se lo mandi, Daniele vede il tuo numero, e il nome e la foto del tuo profilo se li mostri, e cancella la chat 12 mesi dopo l\'ultimo messaggio.',
+  'Gli altri link aprono le pagine degli autori e delle licenze delle foto, di Viaggiare Sicuri (Ministero degli Esteri) e di MET Norway.'
+])}
+<p>${Object.values(P).some(p => p.attivo && p.commissione !== false) ? 'Accanto ai link da cui Daniele può ricevere una commissione c\'è scritto. Dagli altri non riceve niente.' : 'Da questi link Daniele non riceve commissioni.'}</p>
+<p class="small mute">Le regole di Google: ${fuori('https://policies.google.com/privacy?hl=it', 'Norme sulla privacy')}. Quelle di WhatsApp: ${fuori('https://www.whatsapp.com/legal/privacy-policy-eea', 'Informativa sulla privacy')}.</p>
+
+<h3>La tua posizione</h3>
+<p>L'app la chiede solo se tocchi il pulsante della posizione sulla mappa, o «Condividi la mia posizione» in SOS, e solo se il telefono ha il tuo permesso. Non la salviamo e non la riceviamo. Sulla mappa ti fa vedere dove sei, quindi OpenFreeMap riceve la zona intorno a te. In SOS prepara un messaggio con un link di Google Maps, e scegli tu a chi mandarlo.</p>
+
+<h3>Link, PDF e immagini</h3>
+<p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link. Il calendario e le immagini no.</p>
+
+<h3>Perché usiamo questi dati</h3>
+<p>Per creare il viaggio, riaprirlo, mandarlo a chi parte con te, rispondere se scrivi a Daniele e migliorare i viaggi. Non li vendiamo e non li usiamo per la pubblicità. Creare un viaggio è una tua scelta: domande e proposte funzionano anche senza. Le proposte le calcola il telefono con regole uguali per tutti.</p>
+<p>La legge chiede di dire anche su che base li usiamo (articolo 6 del GDPR). Creare e riaprire il viaggio e rispondere ai messaggi servono a darti quello che hai chiesto (lettera b). Le copie di sicurezza e l'elenco dei viaggi che Daniele guarda per migliorarli sono un suo interesse legittimo (lettera f): puoi opporti scrivendo all'email qui sotto.</p>
+<p>GitHub, Google, Amazon e Cloudflare sono aziende degli Stati Uniti, e i dati possono arrivare lì. Tutte e quattro dichiarano di seguire il ${fuori('https://www.dataprivacyframework.gov/', 'Data Privacy Framework')}, l'accordo con cui l'Unione Europea considera protetti i dati mandati alle aziende che lo seguono. WhatsApp in Europa è di WhatsApp Ireland, del gruppo Meta: anche i suoi dati possono arrivare negli Stati Uniti, con le sue regole.</p>
+
+<h3>I tuoi diritti</h3>
+<p>Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l'uso o di opporti. Scrivi a ${scrivi}: la risposta arriva entro un mese. Nel database non c'è il tuo nome: per trovare il tuo viaggio serve il suo link.</p>
+<p>Se pensi che qualcosa non vada, puoi fare reclamo al ${fuori('https://www.garanteprivacy.it/i-miei-diritti', 'Garante per la protezione dei dati personali')}.</p>
+<p class="ver">Aggiornata il 24 dicembre 2026. Se l'app cambia, cambia anche questa pagina.</p>
+</div>`;
+
+document.title = 'Privacy · I Viaggi di Daniele';
+temaIcon(); box.hidden = false;
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.act === 'tema-flip') { temaSet(temaDark() ? 'chiaro' : 'scuro'); temaIcon(); }
+  else if ('indietro' in b.dataset) history.length > 1 ? history.back() : location.replace('./');
+});
+})();

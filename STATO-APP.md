@@ -15,7 +15,7 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 3, part 4 | Test with 10 friends | **Cancelled** by Daniele on 24 December 2026: do not wait for it |
 | 3, part 5 | From the airport to the town (`to_town`). See "From the airport to the town" | **Online since 24 December 2026** |
 | 4 | AI, with cost limits | **Paused.** It was waiting for the friends' test, now cancelled: ask Daniele before starting. Scope in the brief (Daniele has it, not in the repository) |
-| 5 | Privacy page and final security check | Privacy page: draft with Daniele, not online. Security check: to do, before the app is made public |
+| 5 | Privacy page and final security check | Privacy page: **online since 24 December 2026**, a lawyer still has to read it. Security check: **done on 24 December 2026**, see "Security" |
 
 Destinations are not a phase: they are worldwide and grow all the time, in the catalogue chat. One that is missing is built on request, with the same checks as the others and Daniele's review before it goes online.
 
@@ -33,6 +33,7 @@ Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 202
    - If the month asked is the current one, the dates of next year are offered too (`partenze()`); the date proposed is a Saturday at least two weeks away.
    - From a trip, "back" returns to the same point of the proposals. The first question has one line that says what the app does.
    - "ad agosto", "ad aprile" (`aMese()` in `abbina.js`), decimals with a comma, macrons in the rune font, boxes that overflowed at 320 px, "Aggiungi una notte" as a real button.
+   A third check on 24 December 2026, with the new look (all 31 routes, every page, 390 px light and 320 px dark). One thing, **fixed and online since 24 December 2026**: on the map in Programma the name of a city near the airport was written over the circle of the start (San José, Reykjavík, Christchurch). Now it takes that place only when there is no other (`cerchio()` in `mapSVG`). Daniele likes the new look on their iPhone.
 5. The test with 10 friends: cancelled by Daniele on 24 December 2026.
 
 ## How it works
@@ -77,12 +78,15 @@ Project `trip-planner-dani`, Blaze plan, on Daniele's Google account, separate f
 Still to do:
 
 1. TTL policy: collection group `viaggi`, field `scade`, offset 0. Daniele was creating it on 23 December 2026: check that it is active. No trip expires before 12 months.
-2. Limit the web key to the site address (and to the project's `firebaseapp.com` address, which the sign-in window uses).
+2. The other settings of the Firebase, Google and GitHub accounts are with Daniele.
+
+The web key is public by design and **protects nothing by itself**: the database is protected only by its rules. Limiting the key to the site address is optional. If it is done, the key also needs the project's `firebaseapp.com` address, which the sign-in window uses.
 
 ## Not tested
 
 - A real iPhone (Safari), and the interactive map there. The date and time fields of the flights work: Daniele tried them (told by the overview chat on 24 December 2026).
 - `?daniele` on a phone: the Google window was tried only on a computer, by Daniele. A cloud chat cannot reach it.
+- The sign-in of `?daniele` with the real Google, after the security rule of 24 December 2026 (see "Security"). With a stand-in for Google nothing was blocked. If it ever stops with "Accesso non riuscito", look at that rule first.
 
 ## Known points
 
@@ -90,11 +94,31 @@ Still to do:
 - The app already shows `tip`, `guide` and `pickup`, but no real place has them yet: look at the first ones. `tested` on a route is not shown.
 - For phase 5: "Cerca i voli" opens Google Flights, only when it is tapped, with airports and dates.
 - For phase 5: "Chiedi a Daniele" opens WhatsApp (Meta), and Daniele then sees the phone number of who writes.
-- For phase 5: the map comes from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
+- For phase 5: the map comes from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, after 98 days (Databases, Scheduled backups in the Google Cloud console). The privacy page says it: if the retention changes, change that page too. What the app says today about deleting is still true: the link stops for everyone.
 - **The code of a trip opens the trip, so it must not go around by itself.** Found by the overview chat and corrected on 24 December 2026: `<meta name="referrer" content="strict-origin">` in `index.html` (before, every file downloaded from our own site told GitHub the full address with the code), and the calendar file has a fingerprint of the code (`uid` in `calendarExport()`), not the code. Files made before keep the code inside. The PDF and the WhatsApp message contain the link on purpose.
 - **Safari deletes what a site keeps on the phone** after seven days of use without a tap on that site: `localStorage`, caches and service worker (webkit.org/tracking-prevention, read on 24 December 2026). Sites on the Home screen are exempt, but their data are separate from Safari's: the creator's key does not go there. So the creator sees "Salva il tuo link" at the top of Programma until they save it or tap "Non ora" (`salvaLinkHTML()`), and the instructions for the iPhone say it for ticks and stamps. Trips stay in the database: with the link they open again.
-- For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
+- Anyone can create trips, so a script could write fake ones. The rules keep each one tiny and well formed, nobody can list or change the others, and at Google's prices a million of them costs a few dollars. **App Check: not now** (24 December 2026). It would stop scripts, but it adds Google reCAPTCHA to every page, so also to the privacy page. Think again if fake trips appear in `?daniele`.
 - With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". Many people will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
+
+## Security
+
+Final check of phase 5, 24 December 2026, on the version with the new look and "Salva il tuo link".
+
+**The rule that limits the page** (Content-Security-Policy), new since this check. It is in `index.html`, and `loader.js` makes it stricter on every page except `?daniele`, the only one that needs Google's code. The browser runs only the code of our own site, and sends data only to the services written there.
+
+- **A new outside service must be added to that rule and to the privacy page.** Otherwise the browser blocks it, and only the console says so. `prova-componi.js` fails if `fetch` or the map use an address that is not in the rule.
+- No code inside the HTML (`onclick="..."`, `<script>` with text): it would not run. Use `data-act` and the listeners, as everywhere in the app.
+- It also blocks the database emulator. To try the screens on it, use a proxy that answers for `firestore.googleapis.com`, or `bypassCSP` in Playwright.
+
+**What was checked**
+
+- Database rules: `prova-regole.js`, now 72 of 72. The new cases are of somebody who has only the link and tries to rewrite, empty or delete the trip, and of malformed trips. On the real database, reading only: nobody can list trips, count them or see who the organiser is.
+- Texts, links and data that come from an address or from the database are cleaned before they are shown. The three outside libraries are the official files, without known problems on that day (Firebase 13.5.1, jsPDF 4.2.1, MapLibre 5.24.2).
+- The whole history of the repository, all branches: no keys (except the public web key), no emails, no trip links.
+- The code of a trip is not sent to other sites. The creator's key goes only to the database, and only to delete.
+- The whole app with the rule on: Chromium, and WebKitGTK, which has the same engine as Safari. Questions, trip, map, 3D, PDF, calendar, book, games, weather: nothing of ours was blocked, and the attacks tried were.
+
+Safari's engine without an iPhone: `apt-get install webkit2gtk-driver xvfb`, then `WebKitWebDriver`. It is close, not the same: a real iPhone is still needed.
 
 ## The look
 
@@ -202,6 +226,16 @@ Asked by the overview chat (mailbox, messages 2, 3, 5 and 13). **Online: "Cerca 
 
 Montserrat, Open Sans and Caveat are in `fonts/` (OFL, Latin and extended Latin, from the Fontsource packages 5.3.1), no longer on Google's server: opening the app sends nothing to Google Fonts. Other alphabets use the fonts of the phone. The `@font-face` lines are at the top of `app.css`, with the same weights as before, so the pages have the same height (checked at 390 px, three pages, and without network).
 
+### Privacy page
+
+**Online since 24 December 2026.** It speaks in Daniele's name: they gave the facts and said yes to publishing it before a lawyer reads it. A change of what it promises needs their yes again.
+
+- `privacy.js`, address `?privacy`, linked under the first question (on the "esempio" line, because that space is short on a phone), near "Crea il mio viaggio" and in Info. It also opens without network.
+- It says what is saved on the phone and in the database, for how long, which services are called and what goes in the links. The search links come from `PARTNER`: a row that is on needs its line there (today `volo` and `hotel`), and the sentence on commissions changes with the first partner.
+- Daniele gave the facts on 24 December 2026: name and email on the page, **never the home address**; WhatsApp chats deleted 12 months after the last message (Daniele does it by hand); daily backups kept 98 days, read in the Google console.
+- No lawyer has read it yet. Written from the official sources, to be confirmed: no consent banner, because only technical data stay on the phone (Garante, guidelines of 10 June 2021); legal basis, letters b and f of article 6; the Data Privacy Framework for GitHub, Google, Amazon and Cloudflare, in force but with an appeal pending at the EU Court (C-703/25 P): if it falls, change that sentence. Also to ask: a line on the age of the users, and whether address and VAT number are needed when the app helps to sell trips (d.lgs. 70/2003, article 7).
+- Whoever changes what the app saves, calls or opens changes this page in the same commit.
+
 ### If the app moves to another address
 
 Nothing is decided: Daniele decides, and it is better before many links are shared. Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com, read on 24 December 2026). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there.
@@ -216,7 +250,7 @@ What the move needs:
 2. **What is on the phones belongs to the old address:** list of trips, creators' keys, ticks, stamps, copies for offline use. The browser does not carry them over. The small page can read them there and hand the list and the keys to the new address after `#`, which is never sent to a server. Without this, whoever has not saved "Il mio link" can no longer delete their trip.
 3. **The old service worker** answers every visit with the old app: a last `sw.js` at the old address must remove itself and its caches, or nobody ever sees the small page.
 4. **Icons on the Home screen** open the old address: they go on through the small page, but people should add the new one.
-5. **Database:** the rules do not look at the address, so no change. If the web key is limited to the site address (still to do, "Set up in Firebase"), the new one must be added. The Google sign-in of `?daniele` needs the new address among the authorised ones.
+5. **Database:** the rules do not look at the address, so no change. If the web key has been limited to the site address ("Set up in Firebase"), the new one must be added. The Google sign-in of `?daniele` needs the new address among the authorised ones.
 6. **Publishing:** today a push to main is enough. Firebase needs a GitHub Action with a key kept in the secrets of the repository, or the command line of whoever publishes.
 7. Then: the address in the texts, in the partner accounts and in `LAVORO.md`.
 
@@ -226,10 +260,20 @@ Online since 24 December 2026:
 
 - `realToday()` in `app.js` is the date of the place, not of the phone (`utc_h` for Morocco): a phone still on Italian time shows the right day. The weather and the calendar file follow the same clock.
 - The simple map of a day writes a name once when a stop has the name of the town of the night.
-- The back of the book has a **kiwi** too: the catalogue can write `"k": "kiwi"`. The animals are `aquila`, `alce`, `bue`, `volpe`, `pulcinella`, `dalmata`, `kiwi`. An unknown name no longer breaks the book: the rune goes there, without the sentence.
+- The back of the book has a **kiwi** too: the catalogue can write `"k": "kiwi"`. The animals are `aquila`, `alce`, `bue`, `volpe`, `pulcinella`, `dalmata`, `kiwi`, and since 24 December 2026 `fenicottero` (asked for Yucatán) and `lucertola` (asked for the Canary Islands, whose book still has the dog: the catalogue decides, with a sentence from its sources). An unknown name no longer breaks the book: the rune goes there, without the sentence.
 - "ad" before a word that starts with "a" was already online.
 
-Next, decided by the overview chat (mailbox, message 6): the privacy page of phase 5, shown to Daniele before it goes online; then the final security check. AI trips stay paused. `closed_days` waits for the format.
+The privacy page and the final security check of phase 5 are done. What comes next is decided by the overview chat, in the mailbox. AI trips stay paused. `closed_days` waits for the format.
+
+## Cost per day (ready on the branch, NOT online)
+
+On branch `claude/project-thread-a10avm`, 24 December 2026. **Do not publish it until Daniele agrees to the method.** The question is open in their project, with a document that explains it. All the details, the keys proposed for the catalogue and what is missing are in `documenti/COSTI.md`; the prices collected, with pages and dates, in `documenti/prezzi.json`.
+
+- `costi.js` (new) calculates the cost per person per day from car, road, beds, food and tickets, for the month and the number of people. `Costi.calcola()` gives nothing when one part is missing, and the proposals keep saying "da calcolare".
+- `abbina.js` uses the calculated figure, for two people, for the budget question and on the cards. `componi.js` (`prezza()`) and `strumenti/build.ps1` count the kilometres in the same way. In the preview `conto()` in `crea.js` shows the parts, and changes with the number of people.
+- Until a route has the parts, its `budget_day_eur` is used as before, with one correction: for one person the preview no longer gives a total, because a figure made for two is too low.
+- Checks: `node strumenti/prova-costi.js`. Tried with invented prices at 390 and 320 px wide. Not tried: a real iPhone, and the build in Windows PowerShell 5.1.
+- Order: Daniele's yes, then this code online, then the new keys in the format and in the validator, then the prices.
 
 ## Requests to the other chat
 
@@ -239,4 +283,4 @@ Next, decided by the overview chat (mailbox, message 6): the privacy page of pha
 - `nuova-zelanda-sud`, mission "La prima foto di gruppo sotto il cielo di Christchurch": it has no `block`, but with the variant `contrario` people land in Queenstown. The app leaves it out there; a text without the town would work for everybody.
 - `al-berat` is called "Mangalem al tramonto", but nothing in its data says that it belongs to the evening: with some flights the app moves it to the morning (09:45). Please give it a neutral name, or add a key for places that need the sunset.
 
-The cost per day is still missing on every route except southern Albania, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele.
+The cost per day is still missing on every route except southern Albania, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele. The app side is ready, not online: see "Cost per day". Please do not add the price keys before that code is online.
