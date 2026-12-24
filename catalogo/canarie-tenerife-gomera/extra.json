@@ -57,6 +57,61 @@
       "block": "es-los-gigantes"
     },
     {
+      "q": "Come chiamavano Masca quando non c'era la strada?",
+      "o": [
+        "Il villaggio perduto",
+        "La porta del mare",
+        "La valle dei re"
+      ],
+      "a": 0,
+      "x": "Il villaggio perduto: fino agli anni Ottanta ci si arrivava solo a piedi, a cavallo o con l'asino.",
+      "block": "es-masca"
+    },
+    {
+      "q": "Per che cosa è famosa El Médano in tutto il mondo?",
+      "o": [
+        "Il vento",
+        "La neve",
+        "Le balene"
+      ],
+      "a": 0,
+      "x": "Il vento: è uno dei posti migliori al mondo per windsurf e kitesurf.",
+      "block": "es-el-medano"
+    },
+    {
+      "q": "Che cos'è la Cascata dei Roques de García?",
+      "o": [
+        "Acqua di un ghiacciaio",
+        "Lava ferma",
+        "Una fontana"
+      ],
+      "a": 1,
+      "x": "È una colata di lava molto liquida che si è fermata.",
+      "block": "es-roques-giro"
+    },
+    {
+      "q": "Quale animale c'entra con il nome Canarie?",
+      "o": [
+        "Il canarino",
+        "Il cane",
+        "Il cavallo"
+      ],
+      "a": 1,
+      "x": "Probabilmente il cane: in latino Canariae Insulae vuol dire isole dei cani.",
+      "block": null
+    },
+    {
+      "q": "Quale pianta delle Canarie ha una resina rossa?",
+      "o": [
+        "Il drago",
+        "Il banano",
+        "Il pino"
+      ],
+      "a": 0,
+      "x": "Il drago: la resina si chiama sangue di drago.",
+      "block": "es-icod-drago"
+    },
+    {
       "q": "Quando distrusse Garachico l'eruzione del vulcano?",
       "o": [
         "1492",

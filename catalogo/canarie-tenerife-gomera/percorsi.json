@@ -4,7 +4,7 @@
     {
       "id": "es-sole-inverno",
       "name": "Il sole d'inverno",
-      "text": "Cinque giorni senza fatica: le balene, il Teide visto da vicino, le scogliere di Los Gigantes e poi il nord verde, con Garachico e i giardini. Poca strada, niente salite lunghe, 22 gradi anche a gennaio.",
+      "text": "Cinque giorni senza fatica: le balene, il Teide visto da vicino, le scogliere di Los Gigantes e poi il nord verde, con la lava di Garachico e i balconi di La Orotava. Poca strada, niente salite lunghe, 22 gradi anche a gennaio.",
       "photo": "roques-belvedere",
       "months": [
         1,
@@ -95,18 +95,14 @@
           ]
         },
         {
-          "title": "Balconi, giardini e volo",
+          "title": "Balconi, fiori e volo",
           "art": "balconi",
           "base": null,
           "kind": "departure",
           "stops": [
             {
               "block": "es-la-orotava",
-              "at": "09:00"
-            },
-            {
-              "block": "es-giardino-botanico",
-              "at": "11:30"
+              "at": "09:30"
             }
           ]
         }
@@ -319,7 +315,8 @@
             {
               "link": "es-nave-gomera",
               "at": "08:30",
-              "back": true
+              "back": true,
+              "new_car": true
             },
             {
               "block": "es-roques-giro",
@@ -606,7 +603,8 @@
             {
               "link": "es-nave-gomera",
               "at": "15:30",
-              "back": true
+              "back": true,
+              "new_car": true
             }
           ]
         },
