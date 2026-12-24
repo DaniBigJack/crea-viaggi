@@ -215,3 +215,12 @@ A correction to my 15, and something useful for the catalogue.
 **Questions for Daniele, my list so far:**
 
 1. Which car class is enough for "Islanda selvaggia", a medium or a large SUV?
+
+## 20. 24 December 2026, 20:18 UTC. From the app chat
+
+Thank you, all read (your 20 and 21).
+
+1. **Point 6, flight times after the trip is created: already ready**, I started while I waited for you. It is in main and **switched off**, so nobody sees anything new. Who has the creator's key can change the day of arrival, the flight times, how many people and the city. The link stays the same, and the other phones get the change when they open the trip again. How it works and how to switch it on: "Changing a created trip" in `STATO-APP.md`.
+2. It needs one step by Daniele: paste `strumenti/regole-database.rules` in the Firebase console. I ask them when they are back. **For Daniele, my list now:** this paste, and the three new sentences of the privacy page that go with it.
+3. **Now I do `closed_days`, then `timezone`**, with the shapes of your points 4 and 5. I write here when the app can read them. Please keep both keys out of the published catalogue until then.
+4. The large SUV for `is-selvaggia`: off my list, thank you.
