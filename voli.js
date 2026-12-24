@@ -21,6 +21,22 @@
     const t = new Date(giorno + 'T12:00Z');
     return scarti[dest.timezone + giorno] ??= (Date.parse(t.toLocaleString('sv-SE', { timeZone: dest.timezone }).replace(' ', 'T') + 'Z') - t) / 36e5;
   }
+  // Un Paese può avere due fusi (Messico): timezone su una base, solo dove è diverso da quello della destinazione. Una tappa ha il fuso della sua base, un aeroporto o un molo quello della base più vicina, se non hanno il loro.
+  // undefined = quello della destinazione
+  const fusi = new WeakMap();
+  function fuso(D, id) {
+    if (!fusi.has(D)) fusi.set(D, D.dest.bases.some(b => b.timezone) ? {} : null);
+    const M = fusi.get(D); if (!M) return undefined;
+    if (id in M) return M[id];
+    const letto = D.bases[id], qui = letto?.porto ? null : letto || D.blocks[id], suo = qui || [...D.dest.airports.map(a => ({ ...a, id: a.code })), ...(D.dest.hubs || [])].find(x => x.id === (letto?.porto || id));
+    const [lat, lng] = D.ll[id], lontana = b => (b.ll[0] - lat) ** 2 + ((b.ll[1] - lng) * Math.cos(lat * Math.PI / 180)) ** 2;
+    const base = letto && !letto.porto ? letto : D.bases[qui?.base] || [...D.dest.bases].sort((a, b) => lontana(a) - lontana(b))[0], tz = suo?.timezone || base.timezone;
+    return M[id] = tz === D.dest.timezone ? undefined : tz;
+  }
+  const orologio = (D, id) => { const tz = fuso(D, id); return tz ? { timezone: tz } : D.dest; };
+  // I minuti da aggiungere all'orologio andando da a a z: in Quintana Roo è un'ora più avanti che nello Yucatán
+  const salto = (D, a, z, giorno) => fuso(D, a) === fuso(D, z) ? 0 : (scartoUTC(orologio(D, z), giorno) - scartoUTC(orologio(D, a), giorno)) * 60;
+
   // Alba e tramonto in minuti, nell'ora del posto. Con il sole di mezzanotte non fa mai buio
   function sole(dest, giorno, [lat, lng]) {
     const r = Math.PI / 180, mezzanotte = Date.parse(giorno + 'T00:00Z');
@@ -75,22 +91,24 @@
     // Un treno o un autobus tra l'aeroporto e la città: l'ora scritta è solo un esempio, e segue il volo. Traghetti, barche e voli interni invece hanno la loro ora
     const capi = x => x.back ? [x.l.to, x.l.from] : [x.l.from, x.l.to], CORSE = ['train', 'bus', 'transfer'];
     const daQui = x => !!x?.l && CORSE.includes(x.l.by) && capi(x)[0] === IN, perVolo = x => !!x?.l && CORSE.includes(x.l.by) && capi(x)[1] === OUT;
-    const luci = {}, luce = (g, dove) => luci[g + dove] ||= sole(dest, g, D.ll[dove]);
+    const luci = {}, luce = (g, dove) => luci[g + dove] ||= sole(orologio(D, dove), g, D.ll[dove]);
     // Da quando a quando può cominciare la visita. null = non si sa, quindi non si sposta
-    const finestra = (b, s) => Array.isArray(b.open) ? b.open.map(min) : b.open === 'any' ? [0, Infinity] : b.open === 'light' ? [s.alba, s.tramonto - b.duration_h * 60] : null;
+    const finestra = (b, s, piu = 0) => Array.isArray(b.open) ? b.open.map(min) : b.open === 'any' ? [0, Infinity] : b.open === 'light' ? [s.alba + piu, s.tramonto + piu - b.duration_h * 60] : null;
 
     // Una giornata minuto per minuto. s = { pos, auto }: auto true = con noi, false = non c'è, una sigla = parcheggiata lì
     // o: data, parte (da quando si può uscire), presto (non aspetta gli orari dove è aperto), anticipo (prima di start), buio (si accetta), scritto (com'è nel catalogo, senza controlli),
     //    guida (ore al massimo), sera (ora massima di arrivo, null = nessuna), decollo
     function prova(g, s, o) {
       let { pos, auto: a } = s, t = o.parte, raw = 0, corsa = 0, visite = 0, parte = null, ferma = null;
-      const G = modo(g), guida = G !== 'public', S = luce(o.data, g.base || (g.programma.find(x => x.b)?.b.id) || OUT), R = g.scritta;
+      const G = modo(g), guida = G !== 'public', qui = g.base || (g.programma.find(x => x.b)?.b.id) || OUT, S = luce(o.data, qui), R = g.scritta;
+      const ore = (a, z) => salto(D, a, z, o.data);   // dove cambia il fuso la strada "dura" un'ora in più o in meno, sull'orologio. Il sole è quello di qui
       if (s.modo && s.modo !== G && a) a = true;
       if (!guida) a = false;
       const orari = [], no = (perche, x) => ({ no: perche, x });
       const margine = o.scritto || o.buio && buio !== 'never' || buio === 'ok' ? Infinity : buio === 'never' ? 0 : F.late_min;
       // Un tratto di strada. entro = quando comincia la visita, se si aspetta: si può partire più tardi e arrivare giusti
-      const tratto = z => {
+      const tratto = z => { const da = pos, v = misura(z), s = ore(da, z); return v.no ? v : { ...v, m: v.m + s, a: ore(qui, da), z: ore(qui, z) }; };
+      const misura = z => {
         const da = pos; pos = z;
         if (da === z) return { m: 0 };
         if ([[da, z], [z, da]].some(([b, base]) => D.blocks[b]?.pickup && D.blocks[b].base === base)) return { m: 0 };
@@ -102,11 +120,11 @@
         return m <= vicino || navetta || o.scritto ? { m: m * F.slow } : { no: 'auto' };
       };
       // La strada si fa con la luce se c'è un momento buono tra quando si può partire e quando si deve arrivare
-      const vede = (x, da, entro) => !x.auto || margine === Infinity || R?.notte.has(x.che) || Math.max(da, S.alba - margine) + x.m <= Math.min(entro, S.tramonto + margine) + 1;
+      const vede = (x, da, entro) => !x.auto || margine === Infinity || R?.notte.has(x.che) || Math.max(da, S.alba + x.a - margine) + x.m <= Math.min(entro, S.tramonto + x.z + margine) + 1;
       const notte = new Set(), ignoti = new Set();
       const primo = g.programma[0], conOra = primo && (primo.auto === 'ritiro' || !o.scritto && o.decollo != null && perVolo(primo) || primo.at && !(primo.b && (primo.mossa && primo.nom == null || o.presto && finestra(primo.b, S))));
       if (!conOra && !o.anticipo && !o.atterrato) t = Math.max(t, min(F.start));
-      const aspetta = x => { if (x.auto && margine !== Infinity && !R?.notte.has(x.che)) t = Math.max(t, S.alba - margine); };   // al mattino si parte con la luce
+      const aspetta = x => { if (x.auto && margine !== Infinity && !R?.notte.has(x.che)) t = Math.max(t, S.alba + x.a - margine); };   // al mattino si parte con la luce
       const partiti = (x, arrivo) => { parte ??= arrivo - x.m; };
       // Se dopo il ritiro dell'auto si aspetterebbe, si ritira più tardi: non prima di start, quando si può
       let ritiro = null; const comodo = attesa => { if (ritiro != null) orari[ritiro] = Math.max(orari[ritiro], Math.min(orari[ritiro] + attesa, min(F.start))); ritiro = null; };
@@ -123,17 +141,17 @@
           const [p, z] = capi(x), v = tratto(p); if (v.no) return no(v.no, x); if (v.ignoto) ignoti.add(v.ignoto);
           aspetta(v); const arr = t + v.m, segue = o.scritto || a === true ? null : o.atterrato && daQui(x) ? 'atterra' : o.decollo != null && perVolo(x) ? 'decolla' : null;
           // Dall'aeroporto si parte appena si può, verso l'aeroporto il più tardi possibile
-          const via = segue === 'atterra' ? su5(arr) : segue ? giu5(o.decollo - prima(OUT) - x.l.hours * 60) : x.at ? min(x.at) : arr;
+          const via = segue === 'atterra' ? su5(arr) : segue ? giu5(o.decollo - prima(OUT) - x.l.hours * 60 - ore(p, z)) : x.at ? min(x.at) : arr;
           if (segue === 'decolla') { if (arr > via + 1) return no('volo', x); ferma = giu5(via - v.m); }
           else if (!o.scritto && !segue && arr > Math.max(via, x.nom ?? 0) + 1) return no('traghetto', x);
           if (!vede(v, t, Math.max(arr, via))) return no('buio', x);
-          t = Math.max(arr, via); partiti(v, t); comodo(t - arr); orari.push(t); corsa += x.l.hours; t += x.l.hours * 60; pos = z;
+          t = Math.max(arr, via); partiti(v, t); comodo(t - arr); orari.push(t); corsa += x.l.hours; t += x.l.hours * 60 + ore(p, z); pos = z;
           if (x.new_car) a = true; else if (auto(g) && !x.l.takes_car && a === true) a = p;
           continue;
         }
         const v = tratto(x.b.id); if (v.no) return no(v.no, x); if (v.ignoto) ignoti.add(v.ignoto);
         aspetta(v);
-        const arr = t + v.m, W = finestra(x.b, S), at = x.at ? min(x.at) : null, nom = o.scritto ? Math.max(at ?? 0, arr) : x.nom ?? (x.mossa ? null : at);
+        const arr = t + v.m, W = finestra(x.b, S, v.z), at = x.at ? min(x.at) : null, nom = o.scritto ? Math.max(at ?? 0, arr) : x.nom ?? (x.mossa ? null : at);
         let i;
         if (o.scritto) i = nom;
         else if (nom == null) i = W ? Math.max(arr, W[0]) : arr;
@@ -144,7 +162,7 @@
           if (W ? i > Math.max(W[1], x.mossa ? 0 : nom ?? 0) + 1 : nom != null && i > su5(nom + F.late_min)) return no('tardi', x);
           if (x.mossa && (!W || i < W[0] - 1)) return no('tardi', x);
           if (!vede(v, t, i)) return no('buio', x);
-        } else if (v.auto && (t + v.m > S.tramonto || i - v.m < S.alba)) notte.add(v.che);
+        } else if (v.auto && (t + v.m > S.tramonto + v.z || i - v.m < S.alba + v.a)) notte.add(v.che);
         partiti(v, i); comodo(i - arr); orari.push(i); visite += x.b.duration_h; t = i + x.b.duration_h * 60;
       }
 
@@ -164,7 +182,7 @@
           aspetta(v);
           if (t + v.m > entro + 1) return no('volo');
           if (!vede(v, t, entro)) return no('buio');
-          if (ferma == null) { ferma = giu5(Math.min(entro, v.auto && margine !== Infinity ? S.tramonto + margine : Infinity) - v.m);   // al più tardi si lascia l'ultima tappa, o l'albergo
+          if (ferma == null) { ferma = giu5(Math.min(entro, v.auto && margine !== Infinity ? S.tramonto + v.z + margine : Infinity) - v.m);   // al più tardi si lascia l'ultima tappa, o l'albergo
           t = ferma + v.m; partiti(v, t); }
         } else { t += v.m; partiti(v, t); }
       }
@@ -527,6 +545,6 @@
   }
   const tutte = (x, dove, intere) => { const O = officina(x); return buoni(O, 0, dove, {}, intere); };
 
-  const api = { adatta, tutte, fasce, elenco, chiuso, chiusure, officina, sole, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, strade, MOTIVI };
+  const api = { adatta, tutte, fasce, elenco, chiuso, chiusure, fuso, salto, officina, sole, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, strade, MOTIVI };
   if (typeof module === 'object') module.exports = api; else root.Voli = api;
 })(this);

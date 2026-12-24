@@ -216,6 +216,19 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  prima notte senza auto: niente parcheggio', sj.zona && !sj.parcheggio && zero.days.some(g => g.letto?.parcheggio), sj);
   const rottoV = C.componi('prova', V.pulito({ ...vIs, route: 'is-selvaggia', r: { ...vIs.r, fatica: 5 }, voli: { arrivo: '2027-07-10T16:00' } }), isl);
   prova('  un volo che non funziona più: il viaggio si apre com\'è scritto, e lo dice', rottoV.voli.guaio && rottoV.days.length === 11, rottoV.voli);
+  // Due fusi nello stesso viaggio, e i giorni di chiusura
+  const copia = JSON.parse(JSON.stringify(isl)), basi = isl.D.routes.find(z => z.id === vIs.route).days.map(d => d.base), dueFusi = basi.findIndex((b, i) => i && b && b !== basi[i - 1]), altra = basi[dueFusi];
+  copia.D = { ...copia.D, dest: { ...copia.D.dest, bases: copia.D.dest.bases.map(b => b.id === altra ? { ...b, timezone: 'Europe/London' } : b) } }; copia.D.bases = { ...copia.D.bases, [altra]: copia.D.dest.bases.find(b => b.id === altra) };
+  const fus = C.componi('prova', V.pulito(vIs), copia), pari = C.componi('prova', V.pulito(vIs), isl);
+  prova('una base in un altro fuso: il giorno lo sa, e il cambio si dice quando si arriva e quando si riparte', fus.days.every((d, i) => (d.tz === 'Europe/London') === (basi[i] === altra)) && / un'ora più avanti che /.test(fus.days[dueFusi].orologio) && fus.days.filter(d => d.orologio).length === 2 && / un'ora più indietro che /.test(fus.days.findLast(d => d.orologio).orologio), fus.days.map(d => [d.base, d.tz, d.orologio]));
+  prova('  senza timezone sulle basi non c\'è niente di nuovo', pari.days.every(d => !('tz' in d) && !('orologio' in d)));
+  const settimana = g => new Date(g + 'T00:00Z').getUTCDay() || 7, ferma = Object.values(isl.D.blocks).find(b => b.id === pari.days[2].stops.find(s => isl.D.blocks[s.id])?.id);
+  ferma.closed_days = [settimana(pari.days[2].d)]; const chi = C.componi('prova', V.pulito(vIs), isl), inVolo = C.componi('prova', V.pulito({ ...vIs, voli: { arrivo: vIs.start + 'T11:00' } }), isl), rotta = C.componi('prova', V.pulito({ ...vIs, start: C.piu(vIs.start, 1) }), isl);
+  const tap = t => t.days.flatMap(d => d.stops.filter(s => s.id === ferma.id).map(s => ({ ...s, d: d.d })))[0], sincera = t => { const s = tap(t); return settimana(s.d) === ferma.closed_days[0] ? /è chiuso: in questa data non si può visitare/.test(s.avv) && t.chiusure.restano === 1 : t.chiusure.restano === 0 && /Chiuso (il|la) /.test(s.info); };
+  prova('una tappa chiusa quel giorno: si sposta o si dice, anche con i voli', chi.chiusure.frasi.length && sincera(chi) && sincera(inVolo) && inVolo.voli && !chi.voli, [chi.chiusure, tap(chi)]);
+  prova('  con un altro giorno di arrivo è aperta: niente da dire, solo quando chiude', !rotta.chiusure && /Chiuso (il|la) /.test(tap(rotta).info) && !/è chiuso/.test(tap(rotta).avv || ''), tap(rotta));
+  delete ferma.closed_days;
+
   // Chi ha creato il viaggio cambia i dettagli: quello che si è segnato resta attaccato alla cosa giusta
   const memoria = {}, scritto = k => JSON.parse(memoria['trip:X:' + k] || 'null'); global.localStorage = { getItem: k => memoria[k] ?? null, setItem: (k, v) => { memoria[k] = v; } };
   const conta = t => t.days.length - 1, corto = C.componi('X', V.pulito({ ...vIs, persone: 2 }), isl), ultimaMissione = corto.missioni.findLastIndex(m => m.s);

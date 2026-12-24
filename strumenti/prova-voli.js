@@ -207,6 +207,23 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   x = cieco('hr-laghi-canyon', y => { y.D.dest.airports[0].before_min = 150; }); prova('l\'aeroporto dice quanto prima: vale quello', fai(x, null, '15:00').volo.rientro.entro === '12:30', fai(x, null, '15:00').volo);
   x = cieco('no-settimana-dei-fiordi', y => { for (const d of y.days) for (const t of d.programma) if (t.b) delete t.b.open; }); r = fai(x, '19:00'); prova('orari di apertura non noti: la tappa non si sposta', r.ok && r.perse.map(b => b.id).includes('no-bryggen') || !r.ok, r.frasi);
 
+  // ——— due fusi nello stesso viaggio (timezone su una base) ———
+  const ore24 = Array.from({ length: 24 }, (_, i) => O.ora(i * 60)), senza = r => JSON.stringify({ ...r, days: r.days?.map(d => [d.title, d.base, d.programma.map(y => [y.b?.id || y.auto || y.l.id, y.at])]), perse: r.perse?.map(b => b.id), offerta: !!r.offerta, chiuse: 0 });
+  {
+    const uno = cieco('hr-laghi-canyon', y => { y.D.dest.timezone = 'Europe/Helsinki'; }), due_ = cieco('hr-laghi-canyon', y => { for (const b of [...y.D.dest.bases, ...Object.values(y.D.bases)]) b.timezone = 'Europe/Helsinki'; }), no = [];
+    for (const h of ore24) for (const V of [voli(uno, h), voli(uno, null, h)]) if (senza(O.adatta(uno, V)) !== senza(O.adatta(due_, V))) no.push([h, V]);
+    prova('tutte le basi in un altro fuso: come se fosse quello del Paese', !no.length && O.fuso(due_.D, due_.days[1].tappe[0].b.id) === 'Europe/Helsinki' && O.fuso(due_.D, 'ZAG') === 'Europe/Helsinki' && O.fuso(uno.D, 'ZAG') === undefined, no.slice(0, 3));
+  }
+  // Vicina è un'ora indietro (Shanghai) o avanti (Vladivostok) rispetto all'aeroporto (Tokyo)
+  const vicinaIn = (tz, qui = 'vicina') => finto(y => { y.D.dest.airports[0].timezone = 'Asia/Tokyo'; y.D.dest.bases.find(b => b.id === qui).timezone = tz; });
+  prova('volo alle 08:00: il treno parte alle 04:00, alle 03:00 dove l\'orologio è un\'ora indietro, alle 05:00 dove è avanti', ['Asia/Tokyo', 'Asia/Shanghai', 'Asia/Vladivostok'].map(tz => corsa(fai(vicinaIn(tz), null, '08:00'), -1).at).join() === '04:00,03:00,05:00', ['Asia/Tokyo', 'Asia/Shanghai', 'Asia/Vladivostok'].map(tz => corsa(fai(vicinaIn(tz), null, '08:00'), -1).at));
+  const inAuto = tz => { const y = cieco('hr-laghi-canyon', () => {}), u = y.days.at(-2).base; y.D.dest.airports[0].timezone = 'Europe/Zagreb'; for (const B of [y.D.dest.bases.find(b => b.id === u), y.D.bases[u]]) B.timezone = tz; return fai(y, null, '18:00').volo.rientro.ferma; };
+  prova('in auto: dall\'albergo si parte un\'ora prima o dopo, sull\'orologio di lì', min(inAuto('Europe/Zagreb')) - min(inAuto('Europe/London')) === 60 && min(inAuto('Europe/Helsinki')) - min(inAuto('Europe/Zagreb')) === 60, ['Europe/Zagreb', 'Europe/London', 'Europe/Helsinki'].map(inAuto));
+  const messico = { dest: { timezone: 'America/Merida', airports: [{ code: 'CUN', ll: [21.04, -86.87] }, { code: 'MID', ll: [20.93, -89.66] }], bases: [{ id: 'valladolid', ll: [20.69, -88.2] }, { id: 'tulum', ll: [20.21, -87.46], timezone: 'America/Cancun' }] }, blocks: { coba: { id: 'coba', base: 'valladolid' }, sian: { id: 'sian', base: 'tulum' }, suo: { id: 'suo', base: 'valladolid', timezone: 'America/Cancun' } } };
+  messico.bases = Object.fromEntries(messico.dest.bases.map(b => [b.id, b])); messico.ll = { CUN: [21.04, -86.87], MID: [20.93, -89.66], valladolid: [20.69, -88.2], tulum: [20.21, -87.46], coba: [20.49, -87.73], sian: [19.8, -87.5], suo: [20.49, -87.73] };
+  prova('Messico: gli aeroporti prendono il fuso della base più vicina, le tappe quello della loro base o il proprio', ['CUN', 'MID', 'tulum', 'valladolid', 'coba', 'sian', 'suo'].map(k => +!!O.fuso(messico, k)).join('') === '1010011', ['CUN', 'MID', 'tulum', 'valladolid', 'coba', 'sian', 'suo'].map(k => O.fuso(messico, k)));
+  prova('  da Valladolid a Tulum un\'ora avanti, d\'inverno e d\'estate, e il sole tramonta un\'ora dopo', ['2027-02-10', '2027-07-10'].every(g => O.salto(messico, 'valladolid', 'tulum', g) === 60 && O.salto(messico, 'tulum', 'valladolid', g) === -60) && Math.abs(O.sole({ timezone: 'America/Cancun' }, '2027-02-10', [20.21, -87.46]).tramonto - O.sole(messico.dest, '2027-02-10', [20.21, -87.46]).tramonto - 60) < 1e-6);
+
   // ——— sole ———
   const S = (dest, g, ll) => { const s = O.sole(dest, g, ll); return [O.ora(s.alba), O.ora(s.tramonto)]; }, circa = (h, v) => Math.abs(min(h) - min(v)) <= 4;
   let s = S({ timezone: 'Europe/Rome' }, '2027-06-21', [41.9, 12.5]); prova('Roma il 21 giugno: alba 5:35, tramonto 20:49', circa(s[0], '05:35') && circa(s[1], '20:49'), s);

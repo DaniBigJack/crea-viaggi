@@ -114,6 +114,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, pr
     doc.rect(MX, y, LARGO, alto, 'F'); doc.setFillColor(BLU); doc.rect(MX, y, 1.6, alto, 'F');
     y += 1; par({ t: `Giorno ${i + 1} · ${d.t}`, f: 'titoli' }, { x: MX + 5, w: LARGO - 10, dim: 13, col: BLU, dopo: 0 });
     par([data(d.d), d.base ? `si dorme ${prepA(d.base)} ${d.base}` : d.notte && 'notte ' + d.notte, d.drive && 'guida ' + d.drive, d.km && `circa ${km(d.km)} km`].filter(Boolean).join(' · '), { x: MX + 5, w: LARGO - 10, dim: 9, col: GRIGIO, dopo: 3.5 });
+    if (d.orologio) par([{ t: 'Orologio:', b: 1 }, { t: d.orologio }], { dim: 9 });
     if (d.lungo) par([{ t: 'Giornata lunga:', b: 1, col: ROSSO }, { t: d.lungo }], { dim: 9 });
     for (const s of d.stops) {
       const f = s.foto && piccole[s.foto];

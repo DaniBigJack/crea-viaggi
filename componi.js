@@ -197,11 +197,17 @@
         ...(W?.ok && W.taxi.rientro ? { s: 'check', why: resa ? `gli orari per tornare in aeroporto senza auto. Nel giorno ${N - 1}, alla riconsegna dell'auto, c'è come si va dall'aeroporto alla città` : 'come andare in aeroporto senza auto (taxi, navetta o autobus)' } : VR ? {} : { s: 'check', why: 'giorno e orario del volo' }) });
       const base = d.base && D.bases[d.base];
       return {
-        d: giorno(i), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
+        d: giorno(i), ...(() => { const tz = O.fuso(D, d.base || route.airport_out || route.airport); return tz ? { tz } : {}; })(), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
         drive: guidaTesto(g.h), km: Math.round(g.km),
         strada: g.modo !== 'public' && !d.programma.some(x => x.l), notte: !base && i < N - 1 ? 'in viaggio' : undefined,
         stops, b: d.plan_b, lungo: d.over_limit, sap: sap[i]
       };
+    });
+    // Dove si passa in un altro fuso l'orologio va spostato: si dice nel giorno in cui succede
+    a.days.forEach((d, i) => {
+      const da = i ? a.days[i - 1].base : route.airport, al = d.base || route.airport_out || route.airport, m = da && O.salto(D, da, al, giorno(i)); if (!m) return;
+      const n = x => D.bases[x] ? D.bases[x].name : porto(x).name, h = Math.abs(m) / 60;
+      days[i].orologio = `Oggi cambia l'ora: ${A.prepA(n(al))} ${n(al)} è ${h === 1 ? 'un\'ora' : num(h) + ' ore'} più ${m > 0 ? 'avanti' : 'indietro'} che ${A.prepA(n(da))} ${n(da)}. Gli orari sono sempre quelli del posto.`;
     });
 
     // Una notte o più nella stessa base: una prenotazione sola
