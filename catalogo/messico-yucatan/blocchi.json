@@ -387,6 +387,9 @@
     "08:00",
     "15:00"
    ],
+   "closed_days": [
+    1
+   ],
    "text": "Il viale delle ville costruite a fine Ottocento con i soldi dell'agave da corda, l'«oro verde». Una delle più belle, Palacio Cantón, è il museo di antropologia della regione, con mostre che cambiano. Il lunedì il museo è chiuso.",
    "chapter": "paseo-montejo",
    "art": "calesa",

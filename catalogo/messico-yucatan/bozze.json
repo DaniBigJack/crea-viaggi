@@ -349,6 +349,9 @@
     "08:00",
     "15:30"
    ],
+   "closed_days": [
+    1
+   ],
    "text": "In un forte costruito contro i pirati, sopra il mare, sono esposte le maschere di giada trovate nelle tombe di Calakmul e le piccole figure di terracotta dell'isola di Jaina. Il lunedì è chiuso.",
    "chapter": "fuerte-san-miguel",
    "art": "mascherone",

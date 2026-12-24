@@ -144,6 +144,7 @@
     20.6896,
     -88.2017
    ],
+   "timezone": "America/Merida",
    "sleep": {
     "area": "In centro, tra la piazza e la Calzada de los Frailes",
     "why": "La città è piccola e la sera si gira a piedi. Da qui sono vicini Chichén Itzá, Ek Balam e molti cenote.",
@@ -165,6 +166,7 @@
     20.9313,
     -89.0178
    ],
+   "timezone": "America/Merida",
    "sleep": {
     "area": "In paese, a pochi isolati dal convento",
     "why": "Il centro giallo si vede a piedi, la sera senza i gruppi in giornata. Ci sono piccoli alberghi con giardino.",
@@ -185,6 +187,7 @@
     20.967,
     -89.6237
    ],
+   "timezone": "America/Merida",
    "sleep": {
     "area": "In centro, tra la Plaza Grande e il Paseo de Montejo",
     "why": "Piazza, musei e ristoranti si raggiungono a piedi, e l'auto resta ferma.",
@@ -206,6 +209,7 @@
     20.3636,
     -89.769
    ],
+   "timezone": "America/Merida",
    "sleep": {
     "area": "Accanto alle rovine",
     "why": "Gli alberghi sono pochi e vicini all'ingresso: si entra alle 8, prima dei gruppi e del caldo.",
@@ -226,6 +230,7 @@
     19.8454,
     -90.537
    ],
+   "timezone": "America/Merida",
    "sleep": {
     "area": "Dentro le mura o sul lungomare",
     "why": "In centro gli alberghi costano meno e si gira a piedi; quelli sul lungomare sono più cari. In tutto non sono molti: si prenota prima.",
@@ -246,6 +251,7 @@
     18.545,
     -89.93
    ],
+   "timezone": "America/Merida",
    "sleep": {
     "area": "Nel villaggio o lungo la strada 186, vicino al bivio per Calakmul",
     "why": "È il posto più vicino all'ingresso della riserva di Calakmul: si risparmia un'ora di strada all'andata e una al ritorno. Ci sono pochi alloggi e pochi negozi: si prenota prima e si arriva con acqua, cibo e il pieno. Se è tutto occupato si dorme a Xpujil.",
@@ -268,6 +274,7 @@
     18.5076,
     -89.3956
    ],
+   "timezone": "America/Merida",
    "sleep": {
     "area": "In paese, lungo la strada 186",
     "why": "È la base per Becán e Chicanná, con più alberghi, ristoranti e negozi di Conhuás. Per Calakmul invece è lontana: circa tre ore di strada.",
@@ -480,7 +487,7 @@
     11,
     12
    ],
-   "text": "Ci sono due orari. Cancún, Puerto Morelos, Tulum, Cobá, Bacalar e Holbox sono un'ora avanti rispetto a Valladolid, Mérida, Uxmal, Campeche e Calakmul. Nel programma ogni orario è quello del posto. L'app segue l'ora di Cancún, quella del volo: nella zona di Valladolid, Mérida e Campeche il sole tramonta un'ora prima di quanto segna l'app, in inverno già poco dopo le 17."
+   "text": "Ci sono due orari. Cancún, Puerto Morelos, Tulum, Cobá, Bacalar e Holbox sono un'ora avanti rispetto a Valladolid, Mérida, Uxmal, Campeche e Calakmul. Nel programma ogni orario è quello del posto. Nella zona di Valladolid, Mérida e Campeche in inverno il sole tramonta già poco dopo le 17."
   },
   {
    "months": [
