@@ -53,35 +53,44 @@
   }
   if (!v) {
     document.body.classList.add('home');
-    return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js', 'chiedi.js', 'scena.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
+    return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js', 'dettagli.js', 'chiedi.js', 'scena.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
   (async () => {
     await inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js']);
     const segreto = Database.eCodice(v), noto = segreto && Viaggi.mio(v);
-    // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cancellarlo
+    // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cambiarlo e cancellarlo
     const k = segreto && (location.hash.match(/^#creatore=(\w{22})$/) || [])[1];
     let rec = segreto ? noto && Viaggi.dati(noto) : Viaggi.leggi(v), db = null;
     if (segreto) {
       const chiesto = Database.prendi(v), via = async () => { await Viaggi.dimentica(v); cancellato(); };
-      // Un viaggio già aperto qui non cambia più: se la rete è lenta o manca non si aspetta. Si guarda solo se è stato cancellato
+      // Un viaggio già aperto qui si apre subito anche se la rete è lenta o manca. Appena arriva la risposta si guarda se è stato cancellato, o cambiato da chi l'ha creato
       const x = await (rec ? Promise.race([chiesto.catch(() => 'aspetta'), new Promise(ok => setTimeout(ok, k ? 12000 : 2500, 'aspetta'))]) : chiesto.catch(e => { if (e.stato === 'PERMISSION_DENIED') return null; throw e; }));
       if (x === null) return via();
-      if (x === 'aspetta') chiesto.then(async d => { if (d === null) { await Viaggi.dimentica(v); location.reload(); } else await Database.segna(d); }).catch(() => {});
+      if (x === 'aspetta') chiesto.then(async d => {
+        if (d === null) { await Viaggi.dimentica(v); return location.reload(); }
+        const n = Viaggi.pulito(d), uguale = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        if (n && !uguale(n, rec)) { rec = n; Viaggi.ricorda(v, noto.nome, { v: n }); if (uguale(Viaggi.dati(Viaggi.mio(v)), n)) return location.reload(); }   // se non si riesce a salvarlo non si ricarica: ripartirebbe da capo
+        await Database.segna(d);
+      }).catch(() => {});
       else { db = x; rec = Viaggi.pulito(x); Database.segna(x).catch(e => console.warn(e)); }
     }
     if (!rec) return nonTrovato();
     // Si legge solo la destinazione di questo viaggio. Se manca qualcosa si usa l'ultima copia buona
-    let dati;
+    let dati, pezzi;
     try {
       const cat = await Abbina.carica(json), S = cat.destinazioni.find(D => D.id === rec.dest);
       if (!S) throw new Error('destinazione non trovata: ' + rec.dest);
       const [D, extra, libro, tempi] = await Promise.all([Abbina.completa(json, rec.dest), ...['extra', 'libro', 'tempi'].map(f => json(`${rec.dest}/${f}.json`))]);
-      dati = { trip: Componi.componi(v, rec, { D, extra, libro, tempi, regole: cat.regole }), disegni: !!S.drawings };
-      // Con i voli si salva quello che si è scritto, non il risultato: se una correzione nel catalogo cambia i giorni, si dice
-      const prima = dati.trip.voli && await Viaggi.leggiCopia(v), giorni = t => JSON.stringify(t.days.map(d => [d.d, d.base, d.stops.map(s => [s.id, s.h])]));
-      if (prima?.trip?.voli && (prima.trip.voli.cambiato === oggi() || giorni(prima.trip) !== giorni(dati.trip))) dati.trip.voli.cambiato = oggi();
+      dati = { trip: Componi.componi(v, rec, { D, extra, libro, tempi, regole: cat.regole }), disegni: !!S.drawings, v: rec };
+      // Il programma si ricompone ogni volta: può essere cambiato perché chi ha creato il viaggio ha cambiato i dettagli, o per una correzione nel catalogo. Nei due casi si dice, per tutto il giorno
+      const prima = await Viaggi.leggiCopia(v), vecchio = prima?.v || (noto && Viaggi.dati(noto)), T1 = prima?.trip, T2 = dati.trip, giorni = t => JSON.stringify(t.days.map(d => [d.d, d.base, d.stops.map(s => [s.id, s.h])]));
+      const cambiato = segreto && vecchio && JSON.stringify(vecchio) !== JSON.stringify(rec);
+      if (cambiato || T1?.rifatto === oggi()) T2.rifatto = oggi();
+      else if (T2.voli && T1?.voli && (T1.voli.cambiato === oggi() || giorni(T1) !== giorni(T2))) T2.voli.cambiato = oggi();
+      if (T1) Viaggi.riporta(v, T1, T2, cambiato);
+      pezzi = { v: rec, D, tempi, regole: cat.regole };
       Viaggi.salvaCopia(v, dati);
     } catch (e) {
       dati = await Viaggi.leggiCopia(v);
@@ -90,7 +99,7 @@
       console.warn('uso la copia salvata', e);
     }
     const dir = 'catalogo/' + rec.dest;
-    window.VIAGGIO = { id: v, dir }; window.TRIP = dati.trip;
+    window.VIAGGIO = { id: v, dir, pezzi }; window.TRIP = dati.trip;
     // La chiave si tiene su questo telefono e si toglie dall'indirizzo, così non la si manda in giro per sbaglio
     const vale = k && db && await Database.impronta(k) === db.impronta;
     if (vale || (k && noto?.k)) history.replaceState(null, '', location.pathname + location.search);

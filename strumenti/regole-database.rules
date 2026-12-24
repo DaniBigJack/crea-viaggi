@@ -43,11 +43,19 @@ service cloud.firestore {
       return v is map && v.size() > 0 && v.keys().hasOnly(['arrivo', 'rientro'])
         && (!('arrivo' in v) || volo(v.arrivo)) && (!('rientro' in v) || volo(v.rientro));
     }
+    function giorno(x) {
+      return x is string && x.matches('^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]$');
+    }
+    // Chi cambia un viaggio mostra la chiave in "prove" (sotto), nella stessa scrittura: una prova lasciata lì da un'altra volta non vale
+    function conLaChiave(id, giusta) {
+      let prova = getAfter(/databases/$(database)/documents/prove/$(id)).data;
+      return prova.quando == request.time && impronta(prova.chiave) == giusta;
+    }
     function viaggio(d) {
       return d.keys().hasOnly(['dest', 'route', 'start', 'r', 'persone', 'citta', 'flessibile', 'voli', 'variante', 'impronta', 'creato', 'aperto', 'scade'])
         && dettagli(d)
         && nome(d.dest) && nome(d.route)
-        && d.start is string && d.start.matches('^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]$')
+        && giorno(d.start)
         && d.r is map && risposte(d.r)
         && d.impronta is string && d.impronta.matches('^[0-9a-f]{64}$')
         && d.creato == request.time && d.aperto == request.time && scadenza(d.scade);
@@ -66,6 +74,11 @@ service cloud.firestore {
           && resource.data.scade > request.time
           && resource.data.aperto < request.time - duration.value(20, 'h')
           && request.resource.data.aperto == request.time && scadenza(request.resource.data.scade))
+        // Cambiato da chi l'ha creato: la data, i voli, in quanti, da dove e l'aeroporto. Il percorso e le risposte restano
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['start', 'voli', 'persone', 'citta', 'variante'])
+          && resource.data.scade > request.time
+          && giorno(request.resource.data.start) && dettagli(request.resource.data)
+          && conLaChiave(id, resource.data.impronta))
         // Cancellato da chi l'ha creato: mostra la chiave giusta e svuota tutto il resto
         || (request.resource.data.keys().hasOnly(['impronta', 'cancella', 'scade'])
           && request.resource.data.impronta == resource.data.impronta
@@ -75,6 +88,15 @@ service cloud.firestore {
 
       // Prima si svuota con la chiave (sopra), poi si toglie
       allow delete: if 'cancella' in resource.data || daniele();
+    }
+    // Da qui passa la chiave di chi cambia un viaggio. Non la legge nessuno, si scrive solo se è quella giusta, e l'app la toglie subito dopo.
+    // Mai "update": su una prova rimasta lì si potrebbe rinfrescare l'ora senza sapere la chiave
+    match /prove/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['chiave', 'quando'])
+        && request.resource.data.quando == request.time
+        && request.resource.data.chiave is string && request.resource.data.chiave.size() == 22
+        && impronta(request.resource.data.chiave) == get(/databases/$(database)/documents/viaggi/$(id)).data.impronta;
+      allow delete: if true;
     }
     // Il numero WhatsApp per "Chiedi a Daniele" (campo whatsapp). Lo legge chiunque usi l'app, si scrive solo dalla console
     match /pubblico/contatto {

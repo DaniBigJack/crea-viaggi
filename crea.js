@@ -1,7 +1,7 @@
 // Le sei domande e le proposte. La pagina segue l'indirizzo: #1…#6 le domande, #proposte, #viaggio-<id>.
 // Così il tasto indietro funziona da solo. Le risposte restano su questo telefono.
 (function () {
-const A = window.Abbina, C = window.Componi, O = window.Voli, V = window.Viaggi, B = window.Database, Costi = window.Costi, box = document.getElementById('crea'), K = 'crea-viaggi:risposte', K_CHI = 'crea-viaggi:chi';
+const A = window.Abbina, C = window.Componi, V = window.Viaggi, B = window.Database, Costi = window.Costi, box = document.getElementById('crea'), K = 'crea-viaggi:risposte', K_CHI = 'crea-viaggi:chi';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const maiu = s => s[0].toUpperCase() + s.slice(1);
 const euro = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €';
@@ -18,7 +18,6 @@ function neiMesi(L) {
   if (L.length > 2 && fila.every(m => L.includes(m))) return `da ${A.MESI[primo - 1]} ${a(fila.at(-1))}`;
   return L.map((m, i) => i ? A.MESI[m - 1] : a(m)).join(', ').replace(/, ([^,]*)$/, ' e $1');
 }
-const con = (prep, s) => C.con(prep, s, { day: 'numeric', month: 'long', year: 'numeric' });
 // r: le sei risposte. chi: in quanti e da dove, chiesti dopo la scelta del viaggio
 let cat, r = {}, chi = {};
 const mesi = {};   // per chi è flessibile: il mese scelto per ogni viaggio
@@ -216,8 +215,9 @@ async function viaggio(id) {
       ${d.via.length ? `<p class="small mute">Tolto dal programma: ${esc(nomi(d.via))}.</p>` : ''}${d.plan_b ? `<p class="small"><b>Piano B:</b> ${esc(d.plan_b)}</p>` : ''}</div></details>`;
   };
   const porto = c => D.dest.airports.find(x => x.code === c).name, arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);
-  const prima = C.anticipo(D.dest, oggi()), date = C.partenze(route, D, rr, prima ? C.piu(oggi(), Math.max(...prima)) : oggi(), R());
-  prova = { id, route, D, tempi, date, r: rr, o };
+  const date = Dettagli.date(route, D, rr, cat.regole);
+  prova = { id, route, D, tempi, date, r: rr, o, days: o.days, tolte: o.tolte, regole: cat.regole, chi, conto, salva: salvaChi,
+    altroMese: r.mese ? `Hai chiesto ${A.MESI[r.mese - 1]}: per un altro mese cambia la prima risposta.` : `Hai scelto ${A.MESI[rr.mese - 1]}: per un altro mese toccalo qui sopra, in "In che mese?".` };
   mostra(`${cima(o)}${fatti(o)}<p class="credit">${credito(o, o.route.photo)}</p>
     <p class="racconto">${esc(o.route.text)}</p>
     ${!o.costo && o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
@@ -228,23 +228,12 @@ async function viaggio(id) {
     <div class="chips wrap" role="group" aria-label="Mese del viaggio">${s.mesi.map(m => `<button type="button" data-mese="${m}" aria-pressed="${m === rr.mese}">${esc(maiu(A.MESI[m - 1]))}</button>`).join('')}</div>` : ''}${altroAeroporto(vie, scritto, porto, rr.mese, varianti[id] || '')}<h2>Giorno per giorno</h2>${o.days.map(giorno).join('')}
     <p class="credit">Foto dei giorni: ${[...new Set(figure.filter(Boolean))].map(k => credito(o, k).replace('Foto: ', '')).join(', ')}.</p>
     ${date.length ? `<form class="box parti" data-parti><h2>Gli ultimi dettagli</h2>
-      <p class="small mute">Per questo viaggio si può arrivare ${esc(periodi(date))}. Il giorno 1 è quello di arrivo${prima ? `: dall'Italia si parte ${prima.length > 1 ? 'uno o due giorni' : prima[0] === 1 ? 'un giorno' : prima[0] + ' giorni'} prima` : ''}.</p>
-      <label for="parti">Giorno di arrivo ${A.prepA(arrivo)} ${esc(arrivo)}</label><input id="parti" type="date" required value="${sabato(date)}" min="${date[0]}" max="${C.piu(date.at(-1), 1)}">${prima ? '<p class="small" id="prima" aria-live="polite"></p>' : ''}
-      <label id="lquanti">In quanti siete?</label><div class="conta" role="group" aria-labelledby="lquanti"><button type="button" data-conta="-1" aria-label="Una persona in meno">−</button><output id="quanti" aria-live="polite"></output><button type="button" data-conta="1" aria-label="Una persona in più">+</button></div>
-      <label for="citta">Da quale città?</label><select id="citta" required><option value="">Scegli</option>${[...Object.entries(A.CITTA), ['altra', 'Un\'altra, o non lo so ancora']].map(([k, n]) => `<option value="${k}"${k === chi.citta ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
-      <div id="conto" aria-live="polite"></div>
-      ${cat.regole.flights ? `<fieldset class="voli"><legend>Avete già i voli?</legend>
-        <p class="small mute">Se scrivete gli orari del biglietto, il primo e l'ultimo giorno si adattano. Valgono le ore del posto. Se i voli non ci sono ancora, lasciate vuoto.</p><div id="cercavoli"></div>
-        <label for="atterra">Atterraggio ${A.prepA(arrivo)} ${esc(arrivo)}, ore</label><input id="atterra" type="time">
-        <label id="ldecolla">Decollo da ${esc(rientro)}, giorno e ore</label><div class="due" role="group" aria-labelledby="ldecolla"><input id="riparti" type="date" aria-label="Giorno del decollo"><input id="decolla" type="time" aria-label="Ora del decollo"></div>
-        <p class="small" id="consiglio"></p><div id="esito" aria-live="polite"></div></fieldset>` : ''}
-      <p class="small avv" role="alert" id="partino"></p>
+      ${Dettagli.campi(prova)}
       <p class="small">Daniele può vedere i viaggi creati qui, per migliorarli e aiutarti. Non servono dati personali. <a href="?privacy">Che cosa si salva</a></p>
       <button class="btn wide" type="submit">Crea il mio viaggio</button>
       <p class="small mute">Si apre come un'app, con mappa, foto, storie e giochi. Non servono nome, email o numero.</p></form>`
     : `<div class="nota">Con queste risposte non c'è un giorno di partenza adatto ${esc(A.aMese(rr.mese))}: il viaggio finirebbe in un mese in cui non si può fare.</div>`}`, 'anteprima');
-  conta(); rientra(); voli();
-  setTimeout(consiglia, 50);
+  modulo = date.length ? Dettagli.attiva(box.querySelector('[data-parti]'), prova) : null;
 }
 
 // "Altro aeroporto?": le varianti scritte nel catalogo, con quello che si perde e si guadagna. L'app non ne inventa: se non ce ne sono lo dice
@@ -257,76 +246,18 @@ function altroAeroporto(vie, scritto, porto, mese, ora) {
 }
 // Cambiata la variante restano il giorno scelto e gli orari degli aeroporti che non cambiano, e la pagina non salta
 async function cambiaVia(b) {
-  const { id, route: prima } = prova, y = b.getBoundingClientRect().top, [g, a, h] = ['parti', 'atterra', 'decolla'].map(campo), fine = x => x.airport_out || x.airport;
+  const { id, route: prima } = prova, y = b.getBoundingClientRect().top, [g, a, h] = ['parti', 'atterra', 'decolla'].map(c => modulo?.campo(c)), fine = x => x.airport_out || x.airport;
   varianti[id] = b.dataset.variante;
   await viaggio(id);
-  const metti = (c, v) => { const x = box.querySelector('#' + c); if (x) x.value = v; };
-  if (prova.date.includes(g)) {
-    metti('parti', g);
-    if (prova.route.airport === prima.airport) metti('atterra', a);
-    if (fine(prova.route) === fine(prima)) metti('decolla', h);
-    rientra(); voli();
+  if (modulo && prova.date.includes(g)) {
+    modulo.metti('parti', g);
+    if (prova.route.airport === prima.airport) modulo.metti('atterra', a);
+    if (fine(prova.route) === fine(prima)) modulo.metti('decolla', h);
+    modulo.rientra(); modulo.voli();
   }
   const ora = box.querySelector('[data-variante][aria-pressed=true]');
   ora?.focus({ preventScroll: true }); if (ora) scrollBy(0, ora.getBoundingClientRect().top - y);
 }
-
-// ——— i voli ———
-const campo = id => box.querySelector('#' + id)?.value || '';
-// Il giorno 1 è quello in cui si atterra. Chi atterra di notte, prima delle 5, arriva la sera prima: conta anche quella notte in albergo
-const primoGiorno = () => { const g = campo('parti'), h = campo('atterra'); return g && h ? O.giorno1(g + 'T' + h, cat.regole.flights) : g; };
-const ultimoGiorno = () => C.piu(primoGiorno(), prova.route.days.length - 1);
-let toccato = false;   // il giorno del rientro segue quello di arrivo finché non lo si cambia
-function rientra() {
-  const x = box.querySelector('#riparti'); toccato = false;
-  if (x && campo('parti')) { x.value = ultimoGiorno(); }
-}
-// Quello che si salva: solo gli orari scritti. Il giorno del rientro da solo conta se non è quello previsto
-function orariVoli() {
-  const g = campo('parti'), a = campo('atterra'), z = campo('riparti'), h = campo('decolla'), v = {};
-  if (!g) return null;
-  if (a) v.arrivo = g + 'T' + a;
-  if (z && h) v.rientro = z + 'T' + h; else if (z && z !== ultimoGiorno()) v.rientro = z;
-  return Object.keys(v).length ? v : null;
-}
-const perVoli = start => ({ days: prova.o.days, tolte: prova.o.tolte, route: prova.route, D: prova.D, tempi: prova.tempi, regole: cat.regole, start });
-// "Cerca i voli", con quello che si è già scritto nel modulo. Si vede solo se è acceso in config.js e finché manca un orario
-function cerca() {
-  const q = box.querySelector('#cercavoli'); if (!q) return;
-  const g = campo('parti'), serve = prova.date.includes(primoGiorno()) && !(campo('atterra') && campo('decolla'));
-  const x = serve && C.cercaVoli(prova.D.dest, prova.route, chi, primoGiorno(), g, campo('riparti') || ultimoGiorno());
-  // Senza città non c'è ricerca: si invita a sceglierla, se poi il link ci sarebbe
-  q.innerHTML = !x ? '' : x.da ? (h => h && h + '<p class="small"><b>Avete scelto?</b> Scrivete qui sotto gli orari: il viaggio si adatta.</p>')(Partner.html('volo', x))
-    : Partner.links('volo', { ...x, da: 'XXX' }).length ? '<p class="small">Per cercare i voli da qui, scegliete sopra la città da cui partite.</p>' : '';
-}
-let esito = null;   // l'ultimo risultato: null = non ci sono orari da guardare
-function voli() {
-  cerca();
-  const p = box.querySelector('#prima'), q = box.querySelector('#esito'), g = primoGiorno(), bene = prova.date.includes(g);
-  if (p) p.textContent = bene ? `Dall'Italia parti ${C.partenza(prova.D.dest, campo('parti'))}.` : '';
-  if (!q) return;
-  const v = bene && orariVoli(); esito = v ? O.adatta(perVoli(g), v) : null;
-  box.querySelector('#consiglio').hidden = !!esito;
-  if (!esito) { q.innerHTML = ''; return; }
-  const F = cat.regole.flights, f = esito.offerta, dopo = C.piu(campo('riparti') || ultimoGiorno(), 1), nomi = f && O.elenco(f.torna.map(b => b.name));
-  const buone = !esito.ok && esito.orari ? [['Atterraggio', esito.orari.arrivo], ['Decollo', esito.orari.rientro]].filter(([, L]) => L?.length).map(([n, L]) => `${n}: va bene ${O.fasce(L, F)}.`) : [];
-  q.innerHTML = `<div class="nota${esito.ok ? '' : ' guaio'}"><b>${esito.ok ? 'Con questi voli' : 'Così non funziona'}</b>${esito.ok ? lista(esito.frasi, 'cosa') + (esito.conti ? `<p class="small mute">${esc(esito.conti)}</p>` : '') : `<p>${esc(esito.perche)}</p>${lista(buone, 'cosa')}`}
-    ${f ? `<p>${f.torna.length ? `Con una notte in più ci ${f.torna.length > 1 ? 'stanno' : 'sta'} anche: ${esc(nomi)}.` : esito.ok ? 'Con una notte in più non si guida con il buio.' : 'Con una notte in più funziona.'} Il rientro sarebbe ${esc(C.con('il', dopo))}.</p><button class="btn sec" type="button" data-notte="${dopo}">Aggiungi una notte</button>` : ''}</div>`;
-}
-// Prima di comprare i voli: a che ora conviene atterrare e decollare per non perdere niente
-function consiglia() {
-  const p = box.querySelector('#consiglio'), g = campo('parti'); if (!p || !prova.date.includes(g)) return;
-  const F = cat.regole.flights, x = perVoli(g), a = O.tutte(x, 'arrivo', true), z = O.tutte(x, 'rientro', true);
-  const sempre = L => O.fasce(L, F) === 'a qualsiasi ora';
-  p.textContent = sempre(a) && sempre(z) ? 'Per questo viaggio vanno bene voli a qualsiasi ora.' : a.length && z.length ? `Per non perdere nessuna tappa: atterrate ${O.fasce(a, F)} e decollate ${O.fasce(z, F)}.`
-    : a.length ? '' : 'A qualunque ora si atterri, il primo giorno non ci sta tutto: conviene una notte in più.';
-}
-box.addEventListener('input', e => {
-  const c = e.target.id; if (!['parti', 'atterra', 'riparti', 'decolla'].includes(c)) return;
-  if (c === 'riparti') toccato = true; else if (!toccato && c !== 'decolla') rientra();
-  if (c === 'parti') { clearTimeout(consiglia.t); consiglia.t = setTimeout(consiglia, 300); }
-  voli();
-});
 
 // Il costo per quanti si è, con le parti di cui è fatto. Il numero scritto nel percorso non dice per quante persone vale: da soli non basta, e non si fa un totale
 const PARTI = { noleggio: 'Auto a noleggio', strada: 'Carburante, pedaggi e parcheggi', letti: 'Letti', cibo: 'Cibo', biglietti: 'Ingressi e biglietti' };
@@ -339,42 +270,24 @@ function conto(n) {
     <dl class="costo">${Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => `<dt>${k === 'strada' && !route.cost.car_days ? 'Autobus e metro in città' : PARTI[k]}</dt><dd>${euro(v)}</dd>`).join('')}</dl>
     <p class="small mute">Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[m - 1]} ${a}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno. Non ci sono l'assicurazione di viaggio e gli acquisti${senza ? ', e i biglietti con il prezzo da verificare' : ''}.</p>`;
 }
-// In quanti: si ricorda per la prossima volta
-function conta(piu = 0) {
-  const [a, b] = V.PERSONE, n = chi.persone = Math.min(b, Math.max(a, (chi.persone || 2) + piu));
-  if (!box.querySelector('#quanti')) return;
-  box.querySelector('#quanti').textContent = n === 1 ? '1 persona' : n + ' persone';
-  for (const x of box.querySelectorAll('[data-conta]')) x.disabled = n === (x.dataset.conta < 0 ? a : b);
-  box.querySelector('#conto').innerHTML = conto(n);
-  salvaChi(); cerca();
-}
+// In quanti e da dove si ricorda per la prossima volta
 const salvaChi = () => { try { localStorage.setItem(K_CHI, JSON.stringify(chi)); } catch (e) {} };
-box.addEventListener('change', e => { if (e.target.id === 'citta') { chi.citta = e.target.value; salvaChi(); cerca(); } });
 
-let prova, nuovo;   // il viaggio aperto in questo momento, e il codice di quello che si sta creando
-// La data proposta: il primo sabato tra almeno due settimane, se c'è
-const sabato = date => { const L = date.filter(g => new Date(g + 'T00:00Z').getUTCDay() === 6); return L.find(g => g >= C.piu(oggi(), 14)) || L[0] || date[0]; };
-// "dal 1° giugno 2027 al 30 giugno 2027". Nel mese di oggi i periodi sono due: quest'anno e il prossimo
-const periodi = date => [...new Set(date.map(g => g.slice(0, 4)))].map(a => date.filter(g => g.startsWith(a))).map(L => L.length === 1 ? con('il', L[0]) : `${con('dal', L[0])} ${con('al', L.at(-1))}`).join(', oppure ');
+let prova, modulo, nuovo;   // il viaggio aperto in questo momento, il modulo dei dettagli (dettagli.js) e il codice di quello che si sta creando
 box.addEventListener('submit', async e => {
   if (!e.target.matches('[data-parti]')) return;
   e.preventDefault();
-  const g = primoGiorno(), { route, D, date, r: rr } = prova;
-  if (!date.includes(g)) {
-    const m = Number(g.slice(5, 7));
-    box.querySelector('#partino').textContent = !g ? 'Scegli un giorno.' : g <= oggi() ? 'Scegli un giorno futuro.' : m !== rr.mese ? r.mese ? `Hai chiesto ${A.MESI[r.mese - 1]}: per un altro mese cambia la prima risposta.` : `Hai scelto ${A.MESI[rr.mese - 1]}: per un altro mese toccalo qui sopra, in "In che mese?".` : C.problema(route, D, rr, g, R()) || `Si può arrivare ${periodi(date)}.`;
-    return;
-  }
-  if (esito && !esito.ok) { box.querySelector('#partino').textContent = 'Con questi voli il viaggio non funziona: cambiate gli orari, o cancellateli per ora.'; return; }
+  const { route, D, r: rr } = prova, no = modulo.problema();
+  if (no) return modulo.avvisa(no);
   // Il codice resta lo stesso se si riprova: così una risposta persa per strada non crea due viaggi
-  const v = V.pulito({ dest: D.id, route: route.id, start: g, r: rr, ...chi, flessibile: !r.mese, voli: orariVoli(), variante: varianti[route.id] }), che = JSON.stringify(v);
+  const v = V.pulito({ dest: D.id, route: route.id, r: rr, ...chi, flessibile: !r.mese, ...modulo.leggi(), variante: varianti[route.id] }), che = JSON.stringify(v);
   if (nuovo?.che !== che) nuovo = { che, id: B.codice(), k: B.codice() };
   const btn = e.target.querySelector('[type=submit]'), testo = btn.textContent, { id, k } = nuovo;
-  btn.disabled = true; btn.textContent = 'Creo il viaggio…'; box.querySelector('#partino').textContent = '';
+  btn.disabled = true; btn.textContent = 'Creo il viaggio…'; modulo.avvisa('');
   try { await B.crea(id, k, v); } catch (err) {
     console.error(err);
     btn.disabled = false; btn.textContent = testo;
-    box.querySelector('#partino').textContent = 'Non riesco a creare il viaggio. Controlla la connessione e riprova.';
+    modulo.avvisa('Non riesco a creare il viaggio. Controlla la connessione e riprova.');
     return;
   }
   V.ricorda(id, route.name, { v, k });
@@ -398,10 +311,8 @@ box.addEventListener('click', e => { if (e.target.closest('a[href^="#viaggio-"]'
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.act === 'tema-flip') { temaSet(temaDark() ? 'chiaro' : 'scuro'); temaIcon(); }
-  else if (b.dataset.conta) conta(Number(b.dataset.conta));
   else if (b.dataset.mese) { const y = scrollY; mesi[prova.id] = Number(b.dataset.mese); viaggio(prova.id).then(() => { scrollTo(0, y); box.querySelector('[data-mese][aria-pressed=true]')?.focus({ preventScroll: true }); }); }
   else if (b.dataset.variante != null) cambiaVia(b);
-  else if (b.dataset.notte) { box.querySelector('#riparti').value = b.dataset.notte; toccato = true; voli(); box.querySelector('#esito').scrollIntoView({ block: 'nearest' }); }
   else if (b.dataset.v) rispondi(Number(b.dataset.v));
   else if ('avanti' in b.dataset) rispondi(Number(box.querySelector('input[type=range]').value));
   else if (b.dataset.vai) location.hash = b.dataset.vai;

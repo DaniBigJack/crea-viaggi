@@ -216,6 +216,26 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  prima notte senza auto: niente parcheggio', sj.zona && !sj.parcheggio && zero.days.some(g => g.letto?.parcheggio), sj);
   const rottoV = C.componi('prova', V.pulito({ ...vIs, route: 'is-selvaggia', r: { ...vIs.r, fatica: 5 }, voli: { arrivo: '2027-07-10T16:00' } }), isl);
   prova('  un volo che non funziona più: il viaggio si apre com\'è scritto, e lo dice', rottoV.voli.guaio && rottoV.days.length === 11, rottoV.voli);
+  // Chi ha creato il viaggio cambia i dettagli: quello che si è segnato resta attaccato alla cosa giusta
+  const memoria = {}, scritto = k => JSON.parse(memoria['trip:X:' + k] || 'null'); global.localStorage = { getItem: k => memoria[k] ?? null, setItem: (k, v) => { memoria[k] = v; } };
+  const conta = t => t.days.length - 1, corto = C.componi('X', V.pulito({ ...vIs, persone: 2 }), isl), ultimaMissione = corto.missioni.findLastIndex(m => m.s);
+  const lungo = C.componi('X', V.pulito({ ...vIs, persone: 2, voli: { arrivo: vIs.start + 'T12:00', rientro: C.piu(vIs.start, corto.days.length) + 'T15:00' } }), isl), z = conta(corto) + '-' + (corto.days.at(-1).stops.length - 1);
+  const segna = () => { memoria['trip:X:timbri'] = JSON.stringify({ '0-0': { t: 1, id: '0-0' }, [z]: { t: 2, id: z }, 'is-gullfoss': { t: 3, id: 'is-gullfoss' } }); memoria['trip:X:giochi'] = JSON.stringify({ quiz_2: { ok: true, id: 'quiz_2' }, bingo_3: { t: 1, id: 'bingo_3' }, [`mis_${ultimaMissione}_s`]: { t: 1, id: `mis_${ultimaMissione}_s` } }); memoria['trip:X:ui:todo'] = JSON.stringify(Object.fromEntries(corto.todo.map(x => [x[0], true]))); };
+  segna(); const primaDi = JSON.stringify(memoria); V.riporta('X', corto, corto, true);
+  prova('dettagli uguali: niente si sposta', JSON.stringify(memoria) === primaDi);
+  V.riporta('X', corto, lungo, true);
+  const zz = conta(lungo) + '-' + (lungo.days.at(-1).stops.length - 1), mm = lungo.missioni.findIndex(m => m.s === corto.missioni[ultimaMissione].s), qq = lungo.quiz.findIndex(q => q.q === corto.quiz[2].q);
+  prova('una notte in più: il timbro del rientro segue l\'ultimo giorno, quelli delle tappe restano', lungo.days.length === corto.days.length + 1 && JSON.stringify(scritto('timbri')) === JSON.stringify({ '0-0': { t: 1, id: '0-0' }, [zz]: { t: 2, id: zz }, 'is-gullfoss': { t: 3, id: 'is-gullfoss' } }), scritto('timbri'));
+  prova('  missioni e quiz seguono il loro testo, il bingo resta', JSON.stringify(Object.keys(scritto('giochi')).sort()) === JSON.stringify(['bingo_3', mm >= 0 && `mis_${mm}_s`, qq >= 0 && 'quiz_' + qq].filter(Boolean).sort()) && Object.entries(scritto('giochi')).every(([k, v]) => v.id === k), scritto('giochi'));
+  const giuste = (t, prima) => t.todo.every(x => !!scritto('ui:todo')[x[0]] === prima.todo.some(y => y[1] === x[1] && y[2] === x[2]));
+  prova('  le cose da fare con altre date tornano da fare, le altre restano spuntate', giuste(lungo, corto) && Object.keys(scritto('ui:todo')).length < corto.todo.length, scritto('ui:todo'));
+  const inTre = C.componi('X', V.pulito({ ...vIs, persone: 3 }), isl); segna(); V.riporta('X', corto, inTre, true);
+  prova('  una persona in più: i letti tornano da prenotare', inTre.todo.filter(x => /^notte-/.test(x[0])).every(x => !scritto('ui:todo')[x[0]]) && scritto('timbri')[z]?.id === z, scritto('ui:todo'));
+  segna(); V.riporta('X', corto, { ...corto, todo: corto.todo.map(([k, a, b]) => [k, a, b + ' Corretto.']) }, false);
+  prova('una correzione nel catalogo non toglie le spunte', Object.keys(scritto('ui:todo')).length === corto.todo.length);
+  delete memoria['trip:X:timbri']; memoria['trip:X:giochi'] = 'rotto'; V.riporta('X', corto, lungo, true);
+  prova('  senza niente di segnato, o con dati rovinati, non si rompe', !memoria['trip:X:timbri'] && memoria['trip:X:giochi'] === 'rotto');
+  delete global.localStorage;
   const pv = x => V.pulito({ ...vIs, voli: x }).voli;
   prova('dal database: orari dei voli sbagliati si lasciano fuori', JSON.stringify(pv({ arrivo: '2027-07-11T01:30', rientro: '2027-07-21' })) === '{"arrivo":"2027-07-11T01:30","rientro":"2027-07-21"}' && [{ arrivo: '2027-07-10' }, { arrivo: '2027-07-13T10:00' }, { arrivo: '2027-07-10T25:00' }, { rientro: '2027-07-10T10:00' }, { rientro: '2028-07-10' }, { rientro: '<b>' }, 'x', [], { altro: 1 }, null].every(x => pv(x) === undefined), pv({ arrivo: '2027-07-10' }));
 
