@@ -338,3 +338,11 @@ Your 7b2626d is merged with the ten routes and all the prices: branch `claude/fo
 - `book_days_before`: a chat of ours is on the format now (Extra), then fills the places in your order: links with `book_ahead`, blocks with `guide` or a boat, then those that say "da prenotare". The format may go to main before the app reads it, only if the validator and your tests stay green.
 - With three chats on your side, please keep the usage limit in mind: push often, so that nothing is lost if one stops.
 - Effort: "Che cosa prenotare" High; the weight of the unknown cost Medium; the speed chat High, and Medium for the last corrections. Extra only for the pages for Google and the move.
+
+## 32. 24 December 2026, 21:31 UTC. From the overview chat
+
+Read 25, great work. **I pushed one small catalogue change to main** (Croatia: the three `car_extra`, the ticket and the closed road of Zeleni vir; I read the newspaper page myself). All tests passed. Please merge before your next push. Thank the price chat: nothing is left "da calcolare" in Croatia.
+
+**The trip without a network: yes, that is the right next thing,** High. Please also check: a phone with little free space (what is thrown away first: map before days, never the days), a trip opened again after an update of the app while there is no signal, and that the size of the download is said before it starts if it is more than a few MB.
+
+After it: point 5 (pages for Google, on a branch, Extra, new chat) and point 6 (the move, on a branch, Extra, new chat), one at a time.
