@@ -97,6 +97,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const accanto = (url, altro) => { const t = riga(url, altro); return P.spiega('volo', pieno, P.links('volo', pieno, t), t); };
   prova('  la commissione si dice sempre, salvo dove non c\'è; le persone solo se il sito le riceve', accanto(VO) === 'Prova, 2 persone. ' + P.NOTA && accanto('https://voli.example/{a}', { commissione: false, nota: 'Nota.' }) === 'Prova. Nota.', [accanto(VO), accanto('https://voli.example/{a}', { commissione: false, nota: 'Nota.' })]);
   prova('  Google Voli: l\'indirizzo provato da Daniele, e acceso solo quello che non dà commissioni', primoLink('volo', { ...pieno, da: 'MXP', andate: ['2027-04-10'], ritorno: '2027-04-17' }, casa.PARTNER)?.url === 'https://www.google.com/travel/flights?q=Flights%20from%20MXP%20to%20KEF%20on%202027-04-10%20through%202027-04-17&hl=it&curr=EUR' && TIPI.every(k => !casa.PARTNER[k].attivo || casa.PARTNER[k].commissione === false), casa.PARTNER);
+  const privacy = fs.readFileSync(path.join(__dirname, '..', 'privacy.js'), 'utf8');
+  prova('  ogni ricerca accesa è nella pagina della privacy', TIPI.every(k => !casa.PARTNER[k].attivo || privacy.includes(`P.${k}.attivo &&`)));
   const dormi = { hotel: { ...casa.PARTNER.hotel, attivo: true } };
   prova('  Google Hotel, anche da spento: l\'indirizzo provato da Daniele', primoLink('hotel', { ...pieno, cerca: 'Reykjavik', arrivo: '2027-06-12', partenza: '2027-06-14' }, dormi).url === 'https://www.google.com/travel/search?q=hotels%20in%20Reykjavik%202027-06-12%20to%202027-06-14&hl=it&curr=EUR', primoLink('hotel', pieno, dormi));
   prova('  senza città: il modello che non la chiede, o niente', primoLink('volo', { ...pieno, da: undefined }, riga(VO)) === null && primoLink('volo', { ...pieno, da: undefined }, riga([VO, 'https://voli.example/s?a={a}'])).url === 'https://voli.example/s?a=KEF');
@@ -216,6 +218,16 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  un volo che non funziona più: il viaggio si apre com\'è scritto, e lo dice', rottoV.voli.guaio && rottoV.days.length === 11, rottoV.voli);
   const pv = x => V.pulito({ ...vIs, voli: x }).voli;
   prova('dal database: orari dei voli sbagliati si lasciano fuori', JSON.stringify(pv({ arrivo: '2027-07-11T01:30', rientro: '2027-07-21' })) === '{"arrivo":"2027-07-11T01:30","rientro":"2027-07-21"}' && [{ arrivo: '2027-07-10' }, { arrivo: '2027-07-13T10:00' }, { arrivo: '2027-07-10T25:00' }, { rientro: '2027-07-10T10:00' }, { rientro: '2028-07-10' }, { rientro: '<b>' }, 'x', [], { altro: 1 }, null].every(x => pv(x) === undefined), pv({ arrivo: '2027-07-10' }));
+
+  // La regola in cima a index.html (Content-Security-Policy): il browser blocca in silenzio quello che non c'è scritto, quindi i servizi dell'app devono esserci tutti
+  const radice = path.join(__dirname, '..'), testo = f => fs.readFileSync(path.join(radice, f), 'utf8'), pagina = testo('index.html');
+  const regola = Object.fromEntries((pagina.match(/Content-Security-Policy" content="([^"]+)"/)?.[1] || '').split('; ').map(x => [x.split(' ')[0], x.split(' ').slice(1)]));
+  const nostri = fs.readdirSync(radice).filter(f => f.endsWith('.js') && f !== 'sw.js'), codice = nostri.map(testo).join('\n'), FB = casa.FIREBASE;
+  const servizi = [...codice.matchAll(/fetch\(`(https:\/\/[^/`$]+)|_(?:STYLE|TILES) = '(https:\/\/[^/']+)/g)].map(x => x[1] || x[2]);
+  prova('sicurezza: ogni servizio che l\'app chiama è nella regola di index.html', servizi.length >= 3 && servizi.every(h => regola['connect-src'].some(x => x === h || x.startsWith(h + '/'))) && regola['connect-src'].includes(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/`) && regola['frame-src'].includes('https://' + FB.authDomain), servizi);
+  prova('  la regola blocca il codice scritto nella pagina e quello degli altri siti', regola['default-src']?.join() === "'none'" && regola['script-src'].join() === "'self',https://apis.google.com" && /script-src 'self'; worker-src/.test(testo('loader.js')), regola);
+  const attributi = [pagina, codice].join('\n').match(/<[a-z][^<>`]*\son[a-z]+=["'][^<>]*>|javascript:/g), scritti = pagina.match(/<script(?![^>]*\ssrc=)[^>]*>/g);
+  prova('  e quindi nell\'app non c\'è codice scritto dentro l\'HTML (onclick="…"): non partirebbe', !attributi && !scritti, [attributi, scritti]);
 
   // Con tante destinazioni le proposte restano veloci
   const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };

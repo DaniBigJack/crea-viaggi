@@ -128,7 +128,7 @@
           "over_limit": "Con il traghetto Baldur le ore di guida sono circa 3 e mezza, più la traversata. Se il traghetto è pieno o sospeso, il giro in auto arriva a circa 6 ore e mezza.",
           "waiting": ["is-baldur", "is-hellulaug"],
           "plan_b": "Se il traghetto è pieno o sospeso: si gira in auto attorno alla baia (circa 4 ore) e Látrabjarg si sposta alla mattina dopo.",
-          "stops": [{ "block": "is-latrabjarg", "at": "15:30" }]
+          "stops": [{ "block": "is-sugandisey", "at": "08:00" }, { "block": "is-latrabjarg", "at": "15:30" }]
         },
         {
           "title": "Dynjandi e i fiordi",

@@ -117,14 +117,15 @@ function mapSVG(sel, mode, width) {
   const box = [], dots = mode === 'hero' ? notti.map(d => xy(d.ll)) : [...all.filter(on).map(s => xy(s.ll)), ...bases.map(d => xy(d.ll))];
   const hit = b => b[0] < vx || b[2] > vx + vw || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) || dots.some(([x, y]) => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
   const hitL = b => b[0] < vx || b[2] > vx + vw || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);   // nomi della mappa grande: possono passare sopra i puntini
+  const cerchio = b => P0[0] + r * 2.4 > b[0] && P0[0] - r * 2.4 < b[2] && P0[1] + r * 2.4 > b[1] && P0[1] - r * 2.4 < b[3];   // il cerchio della partenza: un nome ci passa sopra solo se non c'è altro posto (San José)
   const labels = L.map(l => {
     const w = l.t.length * l.f * .6, [x, y] = l.p;
     const tries = [[x + l.o, y, 'start'], [x - l.o, y, 'end']];
     if (l.k) tries.push([x, y - l.o - l.f * .35, 'middle'], [x, y + l.o + l.f * .75, 'middle']);
     if (l.k === 'b') for (const dy of [l.o + l.f * .75, -l.o - l.f * .35]) tries.push([x + l.o, y + dy, 'end'], [x - l.o, y + dy, 'start']);   // vicino al bordo: sopra o sotto, spostato di lato
-    for (const [bx, by, a] of tries) {
+    for (const [bx, by, a, prima] of l.k === 'b' ? [...tries.map(t => [...t, true]), ...tries] : tries) {
       const x0 = a === 'start' ? bx : a === 'end' ? bx - w : bx - w / 2, b = [x0, by - l.f * .7, x0 + w, by + l.f * .5];
-      if (!(l.k && l.k !== 'p' ? hitL(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
+      if (!(l.k && l.k !== 'p' ? hitL(b) || prima && cerchio(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
         box.push(b);
         const dot = l.k === 'p' ? '' : l.k === 'c' ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * .8).toFixed(1)}" fill="#fff" stroke="#163c54" stroke-width="1" vector-effect="non-scaling-stroke"/>` : '';
         return dot + `<text x="${bx.toFixed(1)}" y="${(by + l.f * .35).toFixed(1)}" font-size="${l.f.toFixed(1)}" text-anchor="${a}"${l.k ? ` class="ml ml-${l.k}" style="stroke-width:${(l.f * .32).toFixed(1)}px"` : ''}>${esc(l.t)}</text>`;
@@ -306,9 +307,10 @@ function renderProg() {
   const el = $('#v-programma'), pic = SC.find(x => x.k === T.copertina) || SC[0], notti = DAYS.filter(d => d.base).length;
   const opts = DAYS.flatMap((d, i) => d.stops.filter(s => s.opt).map(s => ({ ...s, i }))), LAB = { si: 'sì', forse: 'forse', no: 'no' };
   el.innerHTML = `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
-  ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   <div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>
+  ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   <p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.chi ? `<p class="mute">${esc(T.chi)}.</p>` : ''}${T.testo ? `<p>${esc(T.testo)}</p>` : ''}${T.conosciuti ? `<p class="small mute">${esc(T.conosciuti)}</p>` : ''}
+  ${salvaLinkHTML()}
   <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero')}</a></div>
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}
   ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b>${T.voli.cambiato ? '<p class="small avv"><b>Il programma è cambiato</b> dall\'ultima volta che lo avete aperto: abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>' : ''}<ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}</div>` : ''}
@@ -541,19 +543,21 @@ function zoned(ds, hm) {
   return t;
 }
 // ——— Il viaggio nel calendario del telefono: un evento per giorno, più la partenza ———
-function calendarExport() {
+// Il codice del viaggio apre il viaggio: nel file, che finisce in calendari di altri, va solo la sua impronta. È sempre la stessa, così importarlo due volte non raddoppia i giorni
+async function calendarExport() {
   const pad = n => String(n).padStart(2, '0'), d8 = ds => ds.replace(/-/g, '');
   const utc = ms => { const d = new Date(ms); return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`; };
   const txt = v => String(v || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, m => '\\' + m);
   const fold = l => l.length <= 74 ? l : l.match(/.{1,74}/g).join('\r\n ');
   const next = ds => { const [y, m, d] = ds.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10); };
-  const now = utc(Date.now()), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Viaggi//' + T.id + '//IT', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + txt(T.titolo)];
+  const uid = T.creato ? (await Database.impronta(T.id)).slice(0, 16) : T.id;
+  const now = utc(Date.now()), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//I Viaggi di Daniele//Crea Viaggi//IT', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + txt(T.titolo)];
   DAYS.forEach((d, i) => {
     const stops = d.stops.map(x => (x.h ? x.h + ' ' : '') + x.n).join('\n');
-    L.push('BEGIN:VEVENT', `UID:${T.id}-g${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(d.d), 'DTEND;VALUE=DATE:' + d8(next(d.d)),
+    L.push('BEGIN:VEVENT', `UID:${uid}-g${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(d.d), 'DTEND;VALUE=DATE:' + d8(next(d.d)),
       'SUMMARY:' + txt(`${T.titolo} · G${i + 1} ${d.t}`), 'DESCRIPTION:' + txt(stops + (d.base ? `\nSi dorme ${prepA(d.base)} ${d.base}` : '')), ...(d.base ? ['LOCATION:' + txt(d.base)] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
     const r = d.rit;
-    if (r && r.h) { const st = zoned(d.d, r.h); L.push('BEGIN:VEVENT', `UID:${T.id}-r${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART:' + utc(st), 'DTEND:' + utc(st + 15 * 6e4), 'SUMMARY:' + txt('Partenza: ' + d.t), 'DESCRIPTION:' + txt(r.dove || ''), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt('Partenza tra 30 minuti'), 'END:VALARM', 'END:VEVENT'); }
+    if (r && r.h) { const st = zoned(d.d, r.h); L.push('BEGIN:VEVENT', `UID:${uid}-r${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART:' + utc(st), 'DTEND:' + utc(st + 15 * 6e4), 'SUMMARY:' + txt('Partenza: ' + d.t), 'DESCRIPTION:' + txt(r.dove || ''), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt('Partenza tra 30 minuti'), 'END:VALARM', 'END:VEVENT'); }
   });
   L.push('END:VCALENDAR');
   const blob = new Blob([L.map(fold).join('\r\n')], { type: 'text/calendar;charset=utf-8' }), u = URL.createObjectURL(blob), a = document.createElement('a');
@@ -669,11 +673,15 @@ function linkHTML() {
   return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso, la data, le risposte, in quanti siete, da dove partite e gli orari dei voli, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p>${chiave()
     ? `<div class="box creatore"><b>Hai creato tu questo viaggio</b><p class="small">Puoi cancellarlo per tutti, da questo telefono o con il tuo link personale. Salva il link in un posto sicuro e non mandarlo agli altri.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn sec" type="button" data-act="cancella">Cancella per tutti</button></div></div>` : ''}${via}`;
 }
-const manda = (url, detto) => {
-  if (navigator.share) navigator.share({ title: T.titolo, url }).catch(() => {});
-  else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast(detto), () => prompt('Il link', url));
-  else prompt('Il link', url);
+// true se il link è partito o è stato copiato, false se ci si è ripensato
+const manda = async (url, detto) => {
+  if (navigator.share) return navigator.share({ title: T.titolo, url }).then(() => true, () => false);
+  try { await navigator.clipboard.writeText(url); toast(detto); } catch (e) { prompt('Il link', url); }
+  return true;
 };
+// Safari cancella quello che un sito tiene sul telefono dopo sette giorni d'uso senza toccare il sito (webkit.org/tracking-prevention), se non è nella schermata Home.
+// Chi ha creato il viaggio perderebbe la chiave: glielo si dice in cima, finché non salva il link o tocca "Non ora"
+const salvaLinkHTML = () => chiave() && !ls('link-mio') ? `<div class="box creatore" id="salvalink"><b>Salva il tuo link</b><p class="small">Con il tuo link personale ritrovi questo viaggio e puoi cancellarlo per tutti. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni. Tienilo per te: per gli altri c'è «Manda il viaggio».</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>` : '';
 function renderInfo() {
   const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '';
   let h = `<h2>Prima di partire</h2>${listaTodo('todo', T.todo)}`;
@@ -688,7 +696,7 @@ function renderInfo() {
   h += chiediHTML();
   h += `<h2>Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
   h += installHTML();
-  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi e timbri restano solo su questo telefono. Non servono nome, email o numero.</p>`;
+  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi e timbri restano solo su questo telefono. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
   if (T.creato) h += linkHTML();
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   el.innerHTML = h;
@@ -726,7 +734,7 @@ const standalone = () => matchMedia('(display-mode: standalone)').matches || nav
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function installHTML() {
   if (standalone()) return '';
-  return `<h2>Mettilo sul telefono</h2><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
+  return `<h2>Mettilo sul telefono</h2><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Fallo presto: nell'icona spunte, timbri e giochi ripartono da zero, ma restano. In Safari si possono cancellare dopo sette giorni senza aprire il viaggio.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
 }
 
 // ——— festa per un badge nuovo ———
@@ -775,7 +783,8 @@ document.addEventListener('click', async e => {
     case 'ics': calendarExport(); break;
     case 'pdf': pdfSheet(); break;
     case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio'); break;
-    case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te'); break;
+    case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
+    case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in fondo a Info'); break;
     case 'cancella': {
       if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto. Non si può tornare indietro.', 'Cancella per tutti')) break;
       a.disabled = true;

@@ -214,7 +214,7 @@ No suitable photo was found for `is-raudfeldsgja`. For `is-earth-lagoon` the kno
 | 8 | hveravellir 11:00, kerlingarfjoll 14:00, highland-baths 17:15 |
 | 9 | hjalparfoss: the day is full now. It could take the place of gjain: gullfoss 12:15, hjalparfoss 14:30, haifoss 16:15 |
 
-**`is-sugandisey` was planned for `is-selvaggia` 2 and left out.** With it, a person who lands late loses Látrabjarg, because the app sees that something else is left on that day. Without it the app offers one more night, which is better. Two tests (`prova-voli.js`, `prova-componi.js`) stop it. The request is in "Requests to the app chat", 13.
+`is-sugandisey` is in `is-selvaggia` 2 at 08:00 since 24 December 2026: the app now offers one more night when the main visit of a day is lost.
 
 **To decide**
 
@@ -538,6 +538,6 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 10. A night near the airport can use the `sleep` of the airport, which is not a base. AES and RAK have none: use the nearest base.
 11. Read the booking site's own rules on search links, and try every `search` on a real phone. **Tried from the catalogue chat on 24 December 2026:** the terms page of `www.booking.com` answers with a "not a robot" check, so it was not read and no `search` was tried: this was not got around. Only its `robots.txt` opened; for general robots it does not name the search results page, but that is not a permission to link. A person must read the terms in a normal browser before the links go online.
 12. Things to book: car days and hotel nights follow the adapted trip.
-13. When a flight does not fit, do not drop the main visit of a day only because a small stop of the same day still fits: with `is-sugandisey` (30 minutes) on `is-selvaggia` 2, a late landing loses `is-latrabjarg` instead of offering one more night. When this is done, `is-sugandisey` at 08:00 can go in.
+13. When a flight does not fit, do not drop the main visit of a day only because a small stop of the same day still fits: with `is-sugandisey` (30 minutes) on `is-selvaggia` 2, a late landing loses `is-latrabjarg` instead of offering one more night. When this is done, `is-sugandisey` at 08:00 can go in. **Done on 24 December 2026.**
 
 Five smaller requests are in the section about New Zealand.

@@ -1,6 +1,7 @@
 // Dalle sei risposte ai viaggi pronti del catalogo, senza AI. Solo calcoli: niente pagina, niente rete.
 // I numeri stanno in catalogo/regole.json ("matching"), le regole sono spiegate in catalogo/FORMATO.md.
 (function (root) {
+  const Costi = typeof module === 'object' ? require('./costi.js') : root.Costi;
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   // "a giugno", ma "ad agosto" e "ad aprile"
   const aMese = m => (MESI[m - 1][0] === 'a' ? 'ad ' : 'a ') + MESI[m - 1];
@@ -81,10 +82,13 @@
     const tmax = D.dest.climate.tmax_c[r.mese - 1], tmin = D.dest.climate.tmin_c[r.mese - 1];
     const dClima = Math.abs(fasciaClima(tmax, R) - r.clima);
     if (dClima === 2) return null;
-    const fb = fasciaBudget(route.budget_day_eur, R), dBudget = fb == null ? null : fb - r.budget;
-    if (dBudget === 2) return null;
     const a = adatta(route, D, r, R);
     if (!a) return null;
+    // Il costo per il mese scelto e per costs.people persone: quante sono davvero si chiede dopo, nell'anteprima. Senza le parti vale il numero scritto nel percorso
+    const tappe = a.days.flatMap(d => d.tappe), passaggi = a.days.flatMap(d => d.programma).filter(x => x.l), eur = L => L.reduce((s, x) => s + ((x.b || x.l).cost_eur || 0), 0);
+    const spese = eur(tappe) + eur(passaggi), costo = Costi.calcola(route, D, { mese: r.mese, persone: R.costs?.people, biglietti: spese }, R.costs);
+    const alGiorno = costo ? costo.giorno : route.budget_day_eur, fb = fasciaBudget(alGiorno, R), dBudget = fb == null ? null : fb - r.budget;
+    if (dBudget === 2) return null;
     const P = R.points;
     const punti = P.climate * (dClima ? .4 : 1)
       + P.budget * (dBudget == null ? .5 : dBudget > 0 ? .3 : dBudget < 0 ? .8 : 1)
@@ -92,13 +96,12 @@
       + P.effort * (1 - (r.fatica - a.fatica) * .2)
       + P.days * (scarto ? .5 : 1);
     if (!scelta && punti < R.points_min) return null;
-    const tappe = a.days.flatMap(d => d.tappe), passaggi = a.days.flatMap(d => d.programma).filter(x => x.l);
     return {
-      id: route.id, route, D, mese: r.mese, punti, scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), dBudget, ...a,
+      id: route.id, route, D, mese: r.mese, punti, scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), dBudget, alGiorno, costo, spese, ...a,
       facoltative: tappe.filter(t => t.b.optional).map(t => t.b),
       oltre: a.days.filter(d => d.over_limit).length,
-      ingressi: tappe.filter(t => !t.b.optional && t.b.cost_eur).reduce((s, t) => s + t.b.cost_eur, 0),
-      passaggi, biglietti: passaggi.reduce((s, x) => s + (x.l.cost_eur || 0), 0),
+      ingressi: eur(tappe.filter(t => !t.b.optional)),
+      passaggi, biglietti: eur(passaggi),
       passaggiSenzaPrezzo: passaggi.filter(x => x.l.cost_eur == null),
       senzaPrezzo: tappe.filter(t => t.b.cost_eur == null).map(t => t.b)
     };
