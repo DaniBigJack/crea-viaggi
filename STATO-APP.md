@@ -187,6 +187,22 @@ Asked by the overview chat (mailbox, messages 2, 3, 5 and 13). **Online: "Cerca 
 
 Montserrat, Open Sans and Caveat are in `fonts/` (OFL, Latin and extended Latin, from the Fontsource packages 5.3.1), no longer on Google's server: opening the app sends nothing to Google Fonts. Other alphabets use the fonts of the phone. The `@font-face` lines are at the top of `app.css`, with the same weights as before, so the pages have the same height (checked at 390 px, three pages, and without network).
 
+### If the app moves to another address
+
+Nothing is decided: Daniele decides, and it is better before many links are shared. Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com, read on 24 December 2026). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there.
+
+The easy place is **Firebase Hosting**, in the project that already has the database. Official prices, read on 24 December 2026: 10 GB of files and 360 MB of transfer a day free, then $0.026 per GB and $0.15 per GB. The site is 48 MB; a first visit is about 2 MB, a whole trip with its photos up to about 9 MB, so the free part is roughly 40 to 100 new trips opened a day. As for the database, there is no spending cap.
+
+What the move needs:
+
+1. **Old links go on working.** The old address keeps only a small page that opens the new one with the same `?v=` and the same `#creatore=`. It must stay for as long as links are around: a trip lives 12 months after it was last opened.
+2. **What is on the phones belongs to the old address:** list of trips, creators' keys, ticks, stamps, copies for offline use. The browser does not carry them over. The small page can read them there and hand the list and the keys to the new address after `#`, which is never sent to a server. Without this, whoever has not saved "Il mio link" can no longer delete their trip.
+3. **The old service worker** answers every visit with the old app: a last `sw.js` at the old address must remove itself and its caches, or nobody ever sees the small page.
+4. **Icons on the Home screen** open the old address: they go on through the small page, but people should add the new one.
+5. **Database:** the rules do not look at the address, so no change. If the web key is limited to the site address (still to do, "Set up in Firebase"), the new one must be added. The Google sign-in of `?daniele` needs the new address among the authorised ones.
+6. **Publishing:** today a push to main is enough. Firebase needs a GitHub Action with a key kept in the secrets of the repository, or the command line of whoever publishes.
+7. Then: the address in the texts, in the partner accounts and in `LAVORO.md`.
+
 ### Small ones of New Zealand and Japan
 
 Online since 24 December 2026:
