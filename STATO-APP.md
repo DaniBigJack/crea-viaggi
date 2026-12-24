@@ -26,6 +26,12 @@ Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 202
 2. "Chiedi a Daniele" on WhatsApp: **online since 24 December 2026**. The rules are in the console and the number is in Firestore (`pubblico/contatto`, field `whatsapp`, text), written by Daniele. To change the number, change it there; without it the button stays hidden. Daniele tried it and it works.
 3. The PDF of a trip: **online since 24 December 2026**. Not tested on a real iPhone yet: "Salva o manda" was tried only with a stand-in for the iPhone menu.
 4. A full check, and a try on Daniele's iPhone. Check done on 24 December 2026 (all destinations, 390 and 320 px wide, light and dark). It found three things, **fixed and online since 24 December 2026**: driving time was missing in the preview for the routes without `drive_h` (now it is calculated from `tempi.json`, as in the created trip); for far destinations the form asks "Giorno di arrivo a ..." and it, "Prenotare i voli" and day 1 give the two dates to leave Italy (`anticipo()` and `partenza()` in `componi.js`: `leave_before` of the destination, or one or two days when the clock is at least 4 hours ahead of Italy); the big map wrote some names twice.
+   A second check on 24 December 2026, after the flight times and the short trips (all 23 routes, every button, 390 and 320 px). **Fixed on branch `claude/project-thread-0z95h4`, waiting for Daniele's yes to publish**:
+   - "Storia" under each place in Scopri did nothing: `storyPlace` was lost when the app was copied from Viaggi. If the iPhone menu does not open by itself, there is a second button.
+   - When the interactive map does not load, the words under it are those of the simple map, and "Riprova la mappa interattiva" tries again. While it loads it says so.
+   - If the month asked is the current one, the dates of next year are offered too (`partenze()`); the date proposed is a Saturday at least two weeks away.
+   - From a trip, "back" returns to the same point of the proposals. The first question has one line that says what the app does.
+   - "ad agosto", "ad aprile" (`aMese()` in `abbina.js`), decimals with a comma, macrons in the rune font, boxes that overflowed at 320 px, "Aggiungi una notte" as a real button.
 5. The test with 10 friends: Daniele sends the message, then the chat puts the comments together. Phase 4 starts only after Daniele has read them.
 
 ## How it works
@@ -83,7 +89,7 @@ Still to do:
 - For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 - With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". In the test some friends will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
-- Asked by the catalogue chat, still open (small, in `STATO-CATALOGO.md` under New Zealand): phone still on Italian time, rune font without macrons, book animals.
+- Asked by the catalogue chat, still open (small, in `STATO-CATALOGO.md` under New Zealand): phone still on Italian time, book animals.
 
 ## Flights and nights
 
@@ -100,7 +106,7 @@ Requests of the catalogue chat: `STATO-CATALOGO.md`, "Requests to the app chat".
 | `to_town` of the airports | To do: where the trip says "Da verificare: come andare in albergo senza auto", show it |
 | 9 and 11 where to sleep: area, parking, search link | To do |
 | 10 night near the airport with the airport's own `sleep` | To do. The data is in the catalogue since 24 December 2026. Now the app uses the nearest base, at most 60 minutes away |
-| The four small ones left under New Zealand | To do: phone on Italian time (`oggi()`), rune font without macrons, names twice on the simple map (check: the big map was corrected), book animals |
+| The four small ones left under New Zealand | To do: phone on Italian time (`oggi()`), names twice on the simple map (check: the big map was corrected), book animals |
 
 How the flights work:
 
