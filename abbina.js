@@ -75,13 +75,16 @@
     return fatica > r.fatica ? null : { days, tolte, fatica };
   }
 
+  // Il clima della destinazione, o quello suo quando un percorso sta altrove: a Plitvice d'inverno non fa il caldo della costa
+  const clima = (route, D) => route.climate || D.dest.climate;
+
   // r = { mese 1-12 (0 = flessibile, solo per flessibile() e proponi()), giorni, budget 0-2, clima 0-2, selvaggio 1-5, fatica 1-5 }
   // scelta: la variante l'ha voluta chi viaggia, quindi durata e punti non la escludono (la durata diversa si dice)
   function valuta(route, D, r, R, scelta) {
     if (!route.months.includes(r.mese)) return null;
     const scarto = route.days.length - r.giorni;
     if (!scelta && Math.abs(scarto) > R.days_shift) return null;
-    const tmax = D.dest.climate.tmax_c[r.mese - 1], tmin = D.dest.climate.tmin_c[r.mese - 1];
+    const { tmax_c, tmin_c } = clima(route, D), tmax = tmax_c[r.mese - 1], tmin = tmin_c[r.mese - 1];
     const dClima = Math.abs(fasciaClima(tmax, R) - r.clima);
     if (dClima === 2) return null;
     const a = adatta(route, D, r, R);
@@ -137,7 +140,7 @@
   function esce(cat, r) {
     const R = cat.regole.matching, data = k => r[k] != null, provo = (k, L) => data(k) ? [r[k]] : L;
     return cat.destinazioni.some(D => D.routes.some(x => (r.mese ? [r.mese] : x.months).some(mese => {
-      const q = { ...r, mese, giorni: r.giorni ?? Math.min(R.days[1], Math.max(R.days[0], x.days.length)), clima: r.clima ?? fasciaClima(D.dest.climate.tmax_c[mese - 1], R), selvaggio: r.selvaggio ?? x.wild };
+      const q = { ...r, mese, giorni: r.giorni ?? Math.min(R.days[1], Math.max(R.days[0], x.days.length)), clima: r.clima ?? fasciaClima(clima(x, D).tmax_c[mese - 1], R), selvaggio: r.selvaggio ?? x.wild };
       return provo('fatica', [1, 2, 3, 4, 5]).some(fatica => provo('budget', [0, 1, 2]).some(budget => valuta(x, D, { ...q, fatica, budget }, R)));
     })));
   }

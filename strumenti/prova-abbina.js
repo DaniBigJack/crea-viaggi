@@ -43,6 +43,10 @@ A.carica(leggi).then(async cat => {
   prova('le proposte sono diverse: tra due viaggi gemelli si mette quello di un altro posto, anche con qualche punto in meno', ids(o[0]).join() === 'al-canyon-riviera,hr-laghi-canyon,gemello' && o[0][1].punti < o[0][2].punti, o.map(L => L.map(x => [x.id, x.punti])));
   prova('  ma non se va molto peggio', ids(o[1]).join() === 'al-canyon-riviera,gemello,hr-laghi-canyon', o.map(L => L.map(x => [x.id, x.punti])));
 
+  // Un percorso può avere un clima suo, diverso da quello della destinazione
+  const alFreddo = clima => A.proponi({ ...tre, destinazioni: tre.destinazioni.filter(D => D.id === 'albania-sud').map(D => ({ ...D, routes: [{ ...D.routes[0], ...(clima ? { climate: { tmax_c: Array(12).fill(4), tmin_c: Array(12).fill(-3) } } : {}) }] })) }, { ...base, clima: 0 });
+  o = [alFreddo(false), alFreddo(true)]; prova('il clima di un percorso vale più di quello della destinazione', !o[0].length && o[1][0]?.tmax === 4 && o[1][0].tmin === -3 && o[1][0].dClima === 0, o.map(L => L.map(x => [x.id, x.tmax])));
+
   // Mese flessibile
   const set = A.MESI.indexOf('settembre') + 1, uno = (r, dal) => A.proponi(tre, { ...base, mese: 0, ...r }, dal).find(x => x.id === 'hr-laghi-canyon');
   o = uno(); prova('flessibile: la Croazia, con tutti i mesi in cui va bene', o && o.mesi.length && o.mesi.every(m => p({ mese: m }).some(x => x.id === o.id)) && A.MESI.every((_, i) => o.mesi.includes(i + 1) || !A.valuta(o.route, o.D, { ...base, mese: i + 1 }, R)), o?.mesi);
