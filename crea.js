@@ -192,7 +192,7 @@ async function viaggio(id) {
       <label for="citta">Da quale città?</label><select id="citta" required><option value="">Scegli</option>${[...Object.entries(A.CITTA), ['altra', 'Un\'altra, o non lo so ancora']].map(([k, n]) => `<option value="${k}"${k === chi.citta ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
       <p class="small mute" id="conto"></p>
       ${cat.regole.flights ? `<fieldset class="voli"><legend>Avete già i voli?</legend>
-        <p class="small mute">Se scrivete gli orari del biglietto, il primo e l'ultimo giorno si adattano. Valgono le ore del posto. Se i voli non ci sono ancora, lasciate vuoto.</p>
+        <p class="small mute">Se scrivete gli orari del biglietto, il primo e l'ultimo giorno si adattano. Valgono le ore del posto. Se i voli non ci sono ancora, lasciate vuoto.</p><div id="cercavoli"></div>
         <label for="atterra">Atterraggio ${A.prepA(arrivo)} ${esc(arrivo)}, ore</label><input id="atterra" type="time">
         <label id="ldecolla">Decollo da ${esc(rientro)}, giorno e ore</label><div class="due" role="group" aria-labelledby="ldecolla"><input id="riparti" type="date" aria-label="Giorno del decollo"><input id="decolla" type="time" aria-label="Ora del decollo"></div>
         <p class="small" id="consiglio"></p><div id="esito" aria-live="polite"></div></fieldset>` : ''}
@@ -248,8 +248,15 @@ function orariVoli() {
   return Object.keys(v).length ? v : null;
 }
 const perVoli = start => ({ days: prova.o.days, tolte: prova.o.tolte, route: prova.route, D: prova.D, tempi: prova.tempi, regole: cat.regole, start });
+// "Cerca i voli", con quello che si è già scritto nel modulo. Si vede solo se il sito partner è acceso in config.js e finché manca un orario
+function cerca() {
+  const q = box.querySelector('#cercavoli'); if (!q) return;
+  const g = campo('parti'), serve = prova.date.includes(primoGiorno()) && !(campo('atterra') && campo('decolla'));
+  q.innerHTML = serve ? Partner.html('volo', C.cercaVoli(prova.D.dest, prova.route, chi, g, campo('riparti') || ultimoGiorno())) : '';
+}
 let esito = null;   // l'ultimo risultato: null = non ci sono orari da guardare
 function voli() {
+  cerca();
   const p = box.querySelector('#prima'), q = box.querySelector('#esito'), g = primoGiorno(), bene = prova.date.includes(g);
   if (p) p.textContent = bene ? `Dall'Italia parti ${C.partenza(prova.D.dest, campo('parti'))}.` : '';
   if (!q) return;
@@ -283,10 +290,10 @@ function conta(piu = 0) {
   box.querySelector('#quanti').textContent = n === 1 ? '1 persona' : n + ' persone';
   for (const x of box.querySelectorAll('[data-conta]')) x.disabled = n === (x.dataset.conta < 0 ? a : b);
   box.querySelector('#conto').textContent = eur == null ? '' : `In tutto circa ${euro(Math.round(eur * prova.route.days.length * n / 10) * 10)} per ${n === 1 ? 'una persona' : n + ' persone'}, senza il volo.`;
-  salvaChi();
+  salvaChi(); cerca();
 }
 const salvaChi = () => { try { localStorage.setItem(K_CHI, JSON.stringify(chi)); } catch (e) {} };
-box.addEventListener('change', e => { if (e.target.id === 'citta') { chi.citta = e.target.value; salvaChi(); } });
+box.addEventListener('change', e => { if (e.target.id === 'citta') { chi.citta = e.target.value; salvaChi(); cerca(); } });
 
 let prova, nuovo;   // il viaggio aperto in questo momento, e il codice di quello che si sta creando
 // La data proposta: il primo sabato tra almeno due settimane, se c'è

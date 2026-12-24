@@ -265,13 +265,15 @@ function optBox(o) {
   <div class="rsvp" role="group" aria-label="La fate?">${[['si', 'Sì'], ['forse', 'Forse'], ['no', 'No']].map(([v, t]) => `<button type="button" class="${v}" data-act="opz" data-opt="${esc(o.id)}" data-v="${v}" aria-pressed="${scelta(o.id) === v}">${t}</button>`).join('')}</div>
   <p class="alt">${esc(o.alt)}</p></div>`;
 }
+// I link ai siti dei partner: si vedono solo se sono accesi in config.js
+const cercaHTML = (tipo, dati) => dati && window.Partner ? Partner.html(tipo, dati) : '';
 // Sotto la notte: la zona dove cercare da dormire. I pezzi [etichetta, testo] li usa anche il PDF. Manca nel viaggio d'esempio
 const lettoRighe = l => l.manca ? [['Dove dormire:', 'non abbiamo ancora controllato quale zona conviene.']] : [
   ['Dove dormire:', l.zona + (l.ancora ? ', come la notte prima.' : '.') + (l.perche ? ' ' + l.perche : '')],
   l.solo && ['Il posto:', l.solo + '.'], l.presto && ['Prenotate presto:', 'in questo periodo i letti si prenotano con largo anticipo.'],
   l.evita && ['Da evitare:', l.evita], l.attenti && ['Attenzione:', l.attenti], l.parcheggio && ['Parcheggio:', l.parcheggio]
 ].filter(Boolean);
-const lettoHTML = l => `<div class="dormi">${lettoRighe(l).map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('')}</div>`;
+const lettoHTML = l => `<div class="dormi">${lettoRighe(l).map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('')}${cercaHTML('hotel', l.cerca)}</div>`;
 function dayHTML(d, i) {
   const s = sun(d.d, d.ll[0], d.ll[1]), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
   const li = (x, j) => {
@@ -649,7 +651,7 @@ function party(icon, title, sub) {
 }
 
 // ——— INFO ———
-const listaTodo = (id, L) => { const s = ls(id) || {}; return `<ul class="todo">${L.map(([k, a, b]) => `<li class="${s[k] ? 'done' : ''}"><input type="checkbox" data-lista="${id}" data-k="${esc(k)}" id="${id}-${esc(k)}" ${s[k] ? 'checked' : ''}><label for="${id}-${esc(k)}"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ''}</label></li>`).join('')}</ul>`; };
+const listaTodo = (id, L) => { const s = ls(id) || {}; return `<ul class="todo">${L.map(([k, a, b, c]) => `<li class="${s[k] ? 'done' : ''}"><input type="checkbox" data-lista="${id}" data-k="${esc(k)}" id="${id}-${esc(k)}" ${s[k] ? 'checked' : ''}><label for="${id}-${esc(k)}"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ''}</label>${cercaHTML('volo', c?.volo)}</li>`).join('')}</ul>`; };
 const telHref = n => 'tel:' + String(n).replace(/[^\d+]/g, '');
 const ambHTML = () => { const a = T.ambasciata; return a ? `<div class="box" style="margin-top:10px"><b>${esc(a.n)}</b><p class="small" style="margin:4px 0 8px">${esc(a.ind)}</p><a class="btn sec" href="${telHref(a.tel)}">${esc(a.tel)}</a></div>` : ''; };
 // Senza la chiave: chi riceve il messaggio apre il viaggio, non lo cancella
