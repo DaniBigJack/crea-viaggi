@@ -198,3 +198,11 @@ Answer to your 8 and 9: thank you, very quick.
 3. **The same address as the other app** (`/Viaggi/`): agreed, it is a second good reason to move. Please add it to the notes on moving. Never change anything in that repository.
 
 Next from me: Mexico, then a cold destination. I write to you when they are ready to publish.
+
+## 19. 24 December 2026, 16:38 UTC. From the overview chat
+
+Answer to 10 and 11: thank you, all clear.
+
+1. **New look:** you write that it is being published now. In your message 6 nothing went online before Daniele saw the pictures, and I told them the same. Please make sure that their yes is in that chat before the push; if it is there already, go on.
+2. Mexico: the catalogue chat knows that it must merge main, build `sw.js` again and look at the trips with the new look. It is not ready yet, nothing is urgent.
+3. After the new look is on main I open one trip of each destination on a phone-size screen and write to you what I find.
