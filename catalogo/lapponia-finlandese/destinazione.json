@@ -1,0 +1,477 @@
+{
+  "format": 2,
+  "id": "lapponia-finlandese",
+  "name": "Lapponia finlandese",
+  "country": "Finlandia",
+  "continent": "europa",
+  "language": "finlandese",
+  "thanks": "Kiitos!",
+  "timezone": "Europe/Helsinki",
+  "currency": {
+    "code": "EUR",
+    "symbol": "€",
+    "name": "euro",
+    "per_eur": 1,
+    "checked_at": "2026-12-24"
+  },
+  "text": "Il nord d'inverno, a passo lento: boschi pieni di neve, laghi gelati, la sauna e la cultura dei sami raccontata da loro. Si gira senza auto, con bus e trasferimenti. L'aurora può arrivare, ma nessuno la può promettere.",
+  "cover": "akaslompolo",
+  "categories": {
+    "neve": "Bosco e neve",
+    "panorama": "Panorama",
+    "cielo": "Cielo e aurora",
+    "sami": "Cultura sami",
+    "museo": "Musei",
+    "citta": "Città",
+    "sauna": "Sauna",
+    "animali": "Animali"
+  },
+  "counters": [
+    [
+      "passeggiate nella neve",
+      [
+        "neve",
+        "panorama"
+      ]
+    ],
+    [
+      "incontri con la cultura sami",
+      [
+        "sami",
+        "animali"
+      ]
+    ],
+    [
+      "sere sotto il cielo",
+      [
+        "cielo"
+      ]
+    ]
+  ],
+  "labels": [
+    [
+      "Rovaniemi",
+      66.5026,
+      25.7332,
+      "c"
+    ],
+    [
+      "Saariselkä",
+      68.4205,
+      27.413,
+      "c"
+    ],
+    [
+      "Inari",
+      68.9061,
+      27.029,
+      "c"
+    ],
+    [
+      "Äkäslompolo",
+      67.605,
+      24.15,
+      "c"
+    ],
+    [
+      "Ivalo",
+      68.6573,
+      27.5397,
+      "c"
+    ]
+  ],
+  "airports": [
+    {
+      "code": "RVN",
+      "name": "Rovaniemi",
+      "ll": [
+        66.5648,
+        25.8304
+      ],
+      "before_min": null,
+      "to_town": "L'Airport Express va in centro e alla stazione, passando dal villaggio di Babbo Natale. Il biglietto si compra a bordo, senza prenotare. Ci sono anche i taxi.",
+      "sleep": null,
+      "sources": [
+        "https://www.finavia.fi/en/airports/rovaniemi/parking-access/public-transport",
+        "https://www.visitrovaniemi.fi/public-transportation/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "code": "IVL",
+      "name": "Ivalo",
+      "ll": [
+        68.6073,
+        27.4053
+      ],
+      "before_min": null,
+      "to_town": "Il bus Eskelinen aspetta ogni volo e porta a Saariselkä in circa mezz'ora (15 €) e a Kiilopää (20 €): si paga all'autista, senza prenotare. L'orario cambia ogni mese e il 25 dicembre ci sono meno corse. Per Inari il trasferimento va prenotato.",
+      "sleep": null,
+      "sources": [
+        "https://www.eskelisen.fi/en/airport-and-railway-station-transfers/",
+        "https://www.eskelisen.fi/wp-content/uploads/2026/11/lentokenttaaikataulu-joulukuu-2026.pdf",
+        "https://www.finavia.fi/en/airports/ivalo/parking-access/public-transport"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "code": "KTT",
+      "name": "Kittilä",
+      "ll": [
+        67.701,
+        24.8468
+      ],
+      "before_min": null,
+      "to_town": "Il bus per Äkäslompolo e Ylläsjärvi impiega circa mezz'ora. In stagione le corse sono tante; fuori stagione si chiede prima. Orari e biglietti del mese dopo escono verso il 20 su Matkahuolto. C'è anche il taxi.",
+      "sleep": null,
+      "sources": [
+        "https://yllas.fi/en/info/arrival/",
+        "https://www.finavia.fi/en/airports/kittila/parking-access/public-transport"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "bases": [
+    {
+      "id": "rovaniemi",
+      "name": "Rovaniemi",
+      "ll": [
+        66.5026,
+        25.7332
+      ],
+      "sleep": {
+        "area": "In centro, tra la via Koskikatu e il fiume Ounasjoki",
+        "why": "Musei, ristoranti e fiume si raggiungono a piedi, anche con il freddo. Dal centro partono i bus per l'aeroporto, per il Circolo polare e per il nord.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Rovaniemi",
+        "sources": [
+          "https://www.visitrovaniemi.fi/public-transportation/",
+          "https://www.visitrovaniemi.fi/see-do/sights-and-attractions/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "saariselka",
+      "name": "Saariselkä",
+      "ll": [
+        68.4205,
+        27.413
+      ],
+      "sleep": {
+        "area": "Nel villaggio, vicino alla fermata del bus",
+        "why": "I sentieri invernali cominciano ai bordi del villaggio e qui fermano i bus per l'aeroporto, Kiilopää, Rovaniemi e il nord. Ci sono ristoranti e un centro medico privato.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Saariselkä",
+        "sources": [
+          "https://laplandnorth.fi/en/destinations/saariselka/",
+          "https://laplandnorth.fi/en/travel-safety/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "inari",
+      "name": "Inari",
+      "ll": [
+        68.9061,
+        27.029
+      ],
+      "sleep": {
+        "area": "Nel villaggio, sulla riva del lago",
+        "why": "Il museo Siida, il centro sami Sajos e il lago sono a pochi minuti a piedi. È un villaggio piccolo e di notte è buio: è il posto giusto per guardare il cielo.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Inari, Finland",
+        "sources": [
+          "https://laplandnorth.fi/en/destinations/inari/",
+          "https://siida.fi/en/visitors/arriving-at-siida/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "akaslompolo",
+      "name": "Äkäslompolo",
+      "ll": [
+        67.605,
+        24.15
+      ],
+      "sleep": {
+        "area": "Nel villaggio, vicino al lago",
+        "why": "I sentieri nella neve partono dal villaggio e il lago è aperto verso nord, dalla parte dell'aurora. Lo Ski Bus porta agli impianti e a Ylläsjärvi.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Äkäslompolo",
+        "sources": [
+          "https://yllas.fi/en/activity/snowshoeing-and-walking/",
+          "https://yllas.fi/en/activity/northern-lights/",
+          "https://yllas.fi/en/info/getting-around-in-yllas/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    }
+  ],
+  "climate": {
+    "base": "rovaniemi",
+    "tmax_c": [
+      -7.3,
+      -7.3,
+      -1.9,
+      4.1,
+      11.0,
+      17.0,
+      20.1,
+      17.2,
+      11.1,
+      3.1,
+      -2.1,
+      -4.9
+    ],
+    "tmin_c": [
+      -13.5,
+      -13.3,
+      -9.1,
+      -3.4,
+      2.5,
+      8.5,
+      11.8,
+      9.6,
+      4.9,
+      -1.3,
+      -6.7,
+      -10.6
+    ],
+    "years": "1991–2020",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rovaniemi"
+    ],
+    "checked_at": "2026-12-24"
+  },
+  "good_to_know": [
+    {
+      "months": [
+        12,
+        1
+      ],
+      "text": "Intorno a Natale il sole quasi non si vede. A Rovaniemi verso il 21 dicembre arriva appena alla linea dell'orizzonte; a Saariselkä e Inari non sorge per settimane, fino ai primi giorni di gennaio. Non è notte piena: verso mezzogiorno ci sono alcune ore di luce blu. Le passeggiate si fanno allora."
+    },
+    {
+      "months": [
+        2,
+        3
+      ],
+      "text": "La luce torna in fretta: in febbraio il giorno dura in media 8 ore, in marzo 12. In marzo la neve è ancora alta e fa meno freddo: è il periodo più facile per chi non ama il buio."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "Di giorno in media siamo tra -2 e -7 gradi, ma le ondate di freddo possono scendere sotto i -30. L'istituto meteo finlandese avvisa quando al nord il freddo percepito, con il vento, passa i -30: quel giorno si sta fuori poco e si copre il viso."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "Sul ghiaccio di fiumi e laghi non si va da soli: la neve può nascondere acqua e ghiaccio sottile, anche dove ci sono impronte. Nel centro di Rovaniemi camminare sul fiume è vietato. Ci si va solo con una guida del posto."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "L'aurora si vede quando il cielo è buio e sereno, e non è mai garantita. La stagione va da fine agosto ai primi di aprile. Meglio più notti nello stesso posto che una sola uscita."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "Le piste da sci di fondo sono solo per gli sciatori, e quelle delle motoslitte solo per le motoslitte. A piedi e con le ciaspole si usano i sentieri invernali segnati."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "Con neve o freddo forte voli, treni e bus possono fare molto ritardo. Nel bagaglio a mano si tengono vestiti caldi, acqua e qualcosa da mangiare."
+    },
+    {
+      "months": [
+        12
+      ],
+      "text": "Il 24 e il 25 dicembre molti posti chiudono o fanno orario corto e ci sono meno bus. L'Arktikum è chiuso il 24; il museo Siida il 24 apre dalle 10 alle 14 e il 25 dalle 12 alle 17."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "Le renne che si incontrano hanno sempre un proprietario. Spaventarle è vietato dalla legge: ci si ferma, si aspetta e si va a trovarle solo con chi le alleva."
+    }
+  ],
+  "packing": [
+    [
+      "strati",
+      "Maglia e calzamaglia termiche",
+      "Di lana o sintetiche, mai di cotone: il cotone bagnato raffredda"
+    ],
+    [
+      "pile",
+      "Maglione di lana o pile",
+      "È lo strato che tiene caldo. In freddo forte se ne mettono due"
+    ],
+    [
+      "guscio",
+      "Giacca e pantaloni antivento",
+      "Fermano vento e neve. Tute e scarponi spesso si affittano sul posto"
+    ],
+    [
+      "scarponi",
+      "Scarponi invernali larghi",
+      "Adatti ad almeno -20 gradi, con posto per calze di lana spesse"
+    ],
+    [
+      "mani",
+      "Muffole, berretto e passamontagna",
+      "Mani, piedi e viso sono i primi da proteggere"
+    ],
+    [
+      "ramponcini",
+      "Ramponcini da scarpe",
+      "I marciapiedi e i sentieri battuti sono spesso ghiaccio"
+    ],
+    [
+      "luce",
+      "Torcia frontale e catarifrangenti",
+      "È buio per molte ore: chi guida deve vedere chi cammina"
+    ],
+    [
+      "costume",
+      "Costume e asciugamano",
+      "Per la sauna di fumo di Kiilopää servono tutti e due"
+    ],
+    [
+      "batteria",
+      "Batteria di riserva, tenuta al caldo",
+      "Con il freddo il telefono si spegne presto, e serve per il 112"
+    ],
+    [
+      "documento",
+      "Passaporto o carta d'identità elettronica",
+      "La carta d'identità di carta provvisoria non è accettata"
+    ]
+  ],
+  "phrases": [
+    [
+      "Hei",
+      "Ciao",
+      "hei"
+    ],
+    [
+      "Kiitos",
+      "Grazie",
+      "kìitos"
+    ],
+    [
+      "Ole hyvä",
+      "Prego",
+      "òle hüva"
+    ],
+    [
+      "Lasku, kiitos",
+      "Il conto, per favore",
+      "làsku kìitos"
+    ],
+    [
+      "Missä on bussipysäkki?",
+      "Dov'è la fermata del bus?",
+      "mìssa on bùssipüsakki"
+    ],
+    [
+      "Onko jää turvallista?",
+      "Il ghiaccio è sicuro?",
+      "ònko iàa tùrvallista"
+    ],
+    [
+      "Revontulet",
+      "Aurora, cioè \"fuochi della volpe\"",
+      "rèvontulet"
+    ],
+    [
+      "Näkemiin",
+      "Arrivederci",
+      "nàkemiin"
+    ]
+  ],
+  "entry": {
+    "documents": "Passaporto o carta d'identità elettronica, validi. La carta d'identità provvisoria di carta non è accettata.",
+    "visa": "Non serve: la Finlandia è nell'Unione europea e in Schengen.",
+    "health": "Nessuna vaccinazione obbligatoria. Si porta la tessera sanitaria europea. La Farnesina consiglia un'assicurazione con spese mediche e rimpatrio.",
+    "safety": "La criminalità è bassa, ma nelle feste i piccoli furti aumentano, anche a Rovaniemi. Il pericolo vero è il clima: neve e freddo possono fermare treni e aerei. Per le uscite nelle zone isolate si scelgono agenzie conosciute. Meglio registrare il viaggio sull'app Viaggiare Sicuri e scaricare 112 Suomi, che dà la posizione ai soccorsi.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/FIN",
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/FIN.pdf",
+      "https://www.visitrovaniemi.fi/safety-instructions/"
+    ],
+    "checked_at": "2026-12-24",
+    "border": false
+  },
+  "driving": null,
+  "emergency": {
+    "numbers": [
+      [
+        "112",
+        "Tutte le emergenze"
+      ],
+      [
+        "116 117",
+        "Consiglio medico, 24 ore su 24. Da un telefono straniero: +358 40 480 5026 (Rovaniemi)"
+      ],
+      [
+        "+358 40 940 6199",
+        "Centro medico di Saariselkä, tutti i giorni dalle 10 alle 19"
+      ],
+      [
+        "+358 400 418 185",
+        "Ambasciata d'Italia, emergenze"
+      ]
+    ],
+    "sources": [
+      "https://www.visitrovaniemi.fi/safety-instructions/",
+      "https://laplandnorth.fi/en/travel-safety/",
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/FIN.pdf"
+    ],
+    "checked_at": "2026-12-24"
+  },
+  "embassy": {
+    "name": "Ambasciata d'Italia a Helsinki",
+    "address": "Itäinen Puistotie 4, 00140 Helsinki. A Rovaniemi c'è un vice consolato onorario: Arktikum, Pohjoisranta 4, +358 40 4844295",
+    "phone": "+358 9 6811280",
+    "sources": [
+      "https://ambhelsinki.esteri.it/it/",
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/FIN.pdf"
+    ],
+    "checked_at": "2026-12-24"
+  }
+}
