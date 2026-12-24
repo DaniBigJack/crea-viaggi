@@ -15,7 +15,7 @@
     "checked_at": "2026-12-24"
   },
   "text": "Il nord d'inverno, a passo lento: boschi pieni di neve, laghi gelati, la sauna e la cultura dei sami raccontata da loro. Si gira senza auto, con bus e trasferimenti. L'aurora può arrivare, ma nessuno la può promettere.",
-  "cover": "akaslompolo",
+  "cover": "siida-aperto",
   "categories": {
     "neve": "Bosco e neve",
     "panorama": "Panorama",
@@ -106,7 +106,23 @@
       ],
       "before_min": null,
       "to_town": "Il bus Eskelinen aspetta ogni volo e porta a Saariselkä in circa mezz'ora (15 €) e a Kiilopää (20 €): si paga all'autista, senza prenotare. L'orario cambia ogni mese e il 25 dicembre ci sono meno corse. Per Inari il trasferimento va prenotato.",
-      "sleep": null,
+      "sleep": {
+        "area": "Ivalo, il paese a circa 10 minuti dall'aeroporto",
+        "why": "Comodo quando si atterra tardi o si riparte presto: ci si arriva in taxi, che si trovano secondo gli orari dei voli.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Ivalo, Finlandia",
+        "ll": [
+          68.6586,
+          27.5374
+        ],
+        "sources": [
+          "https://laplandnorth.fi/en/how-to-get-here/",
+          "https://www.finavia.fi/en/airports/ivalo/parking-access/public-transport"
+        ],
+        "checked_at": "2026-12-24"
+      },
       "sources": [
         "https://www.eskelisen.fi/en/airport-and-railway-station-transfers/",
         "https://www.eskelisen.fi/wp-content/uploads/2026/11/lentokenttaaikataulu-joulukuu-2026.pdf",

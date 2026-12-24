@@ -2,6 +2,57 @@
   "format": 2,
   "links": [
     {
+      "id": "fi-aeroporto-rovaniemi",
+      "by": "bus",
+      "from": "RVN",
+      "to": "rovaniemi",
+      "both_ways": true,
+      "hours": 0.5,
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Prezzo a bordo: non trovato su una pagina ufficiale.",
+      "book_ahead": false,
+      "operator": "Airport Express",
+      "text": "In inverno l'Airport Express collega l'aeroporto, il villaggio di Babbo Natale e la città. Il biglietto si compra a bordo, senza prenotare. In alternativa c'è il taxi.",
+      "warning": "Gli orari cambiano con la stagione: si guardano prima del volo. La mezz'ora è una nostra stima.",
+      "sources": [
+        "https://www.finavia.fi/en/airports/rovaniemi/parking-access/public-transport",
+        "https://www.visitrovaniemi.fi/public-transportation/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-ivalo-saariselka",
+      "by": "bus",
+      "from": "IVL",
+      "to": "saariselka",
+      "both_ways": true,
+      "hours": 0.5,
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "weather": false,
+      "cost_eur": 15,
+      "book_ahead": false,
+      "operator": "Eskelinen",
+      "text": "Il bus dell'aeroporto aspetta ogni volo e in circa mezz'ora arriva a Saariselkä. Si paga all'autista, senza prenotare.",
+      "warning": "L'orario cambia ogni mese e il 25 dicembre ci sono meno corse: si controlla prima della partenza.",
+      "sources": [
+        "https://www.eskelisen.fi/en/airport-and-railway-station-transfers/",
+        "https://www.eskelisen.fi/wp-content/uploads/2026/11/lentokenttaaikataulu-joulukuu-2026.pdf"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
       "id": "fi-bus-rovaniemi-saariselka",
       "by": "bus",
       "from": "rovaniemi",

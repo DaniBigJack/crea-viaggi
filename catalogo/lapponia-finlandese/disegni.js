@@ -29,11 +29,11 @@ window.DISEGNI = ({ sky, water, range, sun, wrap, grad, rng, birds, stars, C }) 
       for (let i = 0; i < 13; i++) v += `<path d="M${118 + i * 13.6},196 V${n(150 - Math.sin(i / 12 * Math.PI) * 14)}" stroke="#eaf3f7" stroke-width="1.6"/>`;
       return wrap([s.def], s.svg + stars(20, 5, 60) + colline(170, '#5f7894', 34) + fila(184, 7, .55, '#3a5a5c') + suolo(192) + `<path d="M112,198 V156 Q200,112 288,156 V198Z" fill="#ffd98a" opacity=".85"/><path d="M112,156 Q200,112 288,156" stroke="#eaf3f7" stroke-width="4" fill="none"/>` + v + `<path d="M112,176 H288" stroke="#eaf3f7" stroke-width="1.4"/><path d="M70,200 L112,164 V200Z M330,200 L288,164 V200Z" fill="${C.rock}"/><path d="M66,200 L112,160 L112,166 L74,200Z M334,200 L288,160 L288,166 L326,200Z" fill="${C.snow}"/>` + persona(200, 218, .7, C.or), 'Il museo Arktikum con il corridoio di vetro illuminato');
     },
-    aurora_fiume() {
+    aurorafiume() {
       const s = sky([[0, '#0b1636'], [1, '#27506a']]), a = aurora(11);
       return wrap([s.def, a.def], s.svg + stars(80, 12, 140) + a.svg + colline(176, '#152b42', 26) + `<path d="M0,176 H400 V212 H0Z" fill="#a9c6d6"/><path d="M0,184 Q120,178 220,188 T400,182 V200 Q260,206 160,198 T0,204Z" fill="#c9dfe9"/>` + fila(180, 14, .4, '#17333a') + `<path d="M0,216 Q160,196 400,212 V240 H0Z" fill="#dfe9f0"/>` + abete(42, 226, 1.1, '#1f403f') + abete(368, 230, 1.2, '#1f403f') + persona(206, 224, .8, '#3c6f8a') + persona(230, 226, .74, C.or), "L'aurora sopra il fiume gelato, vista dalla riva");
     },
-    aurora_lago() {
+    auroralago() {
       const s = sky([[0, '#0a1230'], [1, '#1f4a63']]), a = aurora(23);
       return wrap([s.def, a.def], s.svg + stars(110, 24, 150) + a.svg + `<path d="M0,170 Q60,160 120,166 Q200,154 260,166 Q330,158 400,168 V180 H0Z" fill="#12283a"/><path d="M0,176 H400 V240 H0Z" fill="#b9d2df"/><path d="M0,190 Q140,182 260,192 T400,188 V206 Q240,212 120,204 T0,210Z" fill="#d4e6ee"/><path d="M150,178 q18,-14 40,-10 q22,-2 32,10Z" fill="#17333a"/>` + abete(172, 176, .4, '#17333a') + abete(190, 174, .5, '#17333a') + abete(206, 177, .36, '#17333a') + `<path d="M0,226 Q120,206 260,222 T400,214 V240 H0Z" fill="#eef4f8"/>` + casa(48, 224, 46, 26, '#8a3a2c', '#ffd98a') + abete(24, 228, 1, '#1f403f') + abete(120, 230, .8, '#1f403f'), 'Aurora sopra un lago gelato');
     },
