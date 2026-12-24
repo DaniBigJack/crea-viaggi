@@ -10,9 +10,23 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 1 | Catalogue format and validator | Online, now format 2 |
 | 2 | Six questions, up to three proposals, no AI | Online |
 | 3, part 1 | A proposal and a date become a complete trip, with a link | Online |
-| 3, part 2 | Database: private links | Online. Small things left, below |
-| 4 | AI, with cost limits | **Next.** Scope in the brief (Daniele has it, not in the repository) |
-| 5 | Privacy page and final security check | To do |
+| 3, part 2 | Database: private links, Daniele's page | Online. Small things left, below |
+| 3, part 3 | What is still missing before the test, below | **In progress** |
+| 3, part 4 | Test with 10 friends. Phase 3 ends when Daniele has read their comments | To do, after part 3 |
+| 4 | AI, with cost limits | **Paused.** Starts only after Daniele has read the friends' comments. Scope in the brief (Daniele has it, not in the repository) |
+| 5 | Privacy page and final security check | To do, before the app is made public |
+
+Destinations are not a phase: they are worldwide and grow all the time, in the catalogue chat. One that is missing is built on request, with the same checks as the others and Daniele's review before it goes online.
+
+### Phase 3, part 3: what is missing
+
+Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 2026: first the questions and the places visited, then "Chiedi a Daniele", then the PDF, then a full check. Each one is shown to Daniele before it goes online.
+
+- "Sono flessibile" as an answer to the month question.
+- Number of people and departure city, asked after choosing a trip. They are not in the database rules yet: a trip that has them is refused until `regole-database.rules` accepts them (as optional, so older trips keep working) and Daniele has pasted the new rules in the console. Rules first, then the app.
+- Show which places Daniele has visited and which are only researched (`level` in the catalogue). Daniele confirmed the ones marked `visited` in Croatia and Iceland (`STATO-CATALOGO.md`).
+- "Chiedi a Daniele": a message with the link of the trip. It was in phase 5; it must be ready before the test. The message goes to WhatsApp (Daniele, 24 December 2026). This repository is public: the number must not be in it. When no trip fits, the same button asks for a missing destination.
+- The PDF of a trip.
 
 ## How it works
 
@@ -44,26 +58,27 @@ Decided with Daniele (December 2026): pay-as-you-go plan, a few cents a month at
 
 ### Set up in Firebase
 
-Project `trip-planner-dani`, Blaze plan, on Daniele's Google account, separate from the other app. Firestore Standard in `europe-west8`, rules published, Google sign-in on, `danibigjack.github.io` authorised. Its values are in `config.js`: Daniele agreed to have them in the public repository (23 December 2026). They are public by design; no other key may go there. Creating, opening and deleting, and the refusals, were tried on the real database.
+Project `trip-planner-dani`, Blaze plan, on Daniele's Google account, separate from the other app. Firestore Standard in `europe-west8`, rules published, Google sign-in on, `danibigjack.github.io` authorised. Its values are in `config.js`: Daniele agreed to have them in the public repository (23 December 2026). They are public by design; no other key may go there. Creating, opening and deleting, and the refusals, were tried on the real database. Daniele's document in `organizzatori` exists and `?daniele` works for them on a computer.
 
 Still to do:
 
-1. Daniele opens `?daniele`, signs in, and creates the document in `organizzatori` with the code shown there. Until then the page shows no trips.
-2. TTL policy: collection group `viaggi`, field `scade`, offset 0. Daniele was creating it on 23 December 2026: check that it is active. No trip expires before 12 months.
-3. Limit the web key to the site address (and to the project's `firebaseapp.com` address, which the sign-in window uses).
+1. TTL policy: collection group `viaggi`, field `scade`, offset 0. Daniele was creating it on 23 December 2026: check that it is active. No trip expires before 12 months.
+2. Limit the web key to the site address (and to the project's `firebaseapp.com` address, which the sign-in window uses).
 
 ## Not tested
 
 - A real iPhone (Safari), and the interactive map there.
-- The real Google sign-in window of `?daniele`: tried only on the emulator, because a cloud chat cannot reach it.
+- `?daniele` on a phone: the Google window was tried only on a computer, by Daniele. A cloud chat cannot reach it.
 
 ## Known points
 
 - The app already shows `tip`, `guide`, `pickup` and `entry`, but no real entry has them yet: look at the first ones. `tested` on a route is not shown.
 - For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
-- On the very first visit the page reloads once, when the service worker takes over (`pwa.js`). A tap in that instant is lost. Harmless, but not nice.
+- On the very first visit the page reloads once, when the service worker takes over (`pwa.js`). A tap in that instant is lost. Harmless, but not nice. To fix before the test with friends.
+- With four destinations 13% of the possible answers find a trip (`prova-abbina.js` counts them), and with any month allowed 37%. In the test many friends will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
+- Asked by the catalogue chat, for far destinations: day 1 is the day of arrival, but people leave Italy one or two dates earlier. "Quando parti?" and "Prenotare i voli" should say so before New Zealand goes online. Smaller ones, in `STATO-CATALOGO.md` under New Zealand: phone still on Italian time, rune font without macrons, a name written twice on the simple map, book animals.
 
 ## Requests to the other chat
 
-None.
+None. The cost per day is still missing on the routes of Croatia, Iceland and Norway, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele.
