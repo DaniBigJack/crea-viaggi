@@ -58,6 +58,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book.
 - `pwa.js`, `strumenti/sw-modello.js`: install, offline, updates. Cache names start with `creaviaggi-`, because another app on the same site deletes those that start with `viaggi-`.
 - `strumenti/pagine.js`, `pagine.css`, `sito.json`: the pages that Google can find, switched off. See "Pages for Google".
+- `trasloco.js`, `strumenti/pubblica.js`, `strumenti/vecchio-indirizzo/`: the move to another address, ready and switched off. See "If the app moves to another address".
 - `foto/`: light copies of the photos, made by `strumenti/foto-leggere.py`. See "Speed and access".
 - `strumenti/prova-abbina.js`: the cases with one exact answer run only on four fixed routes of Albania, Croatia and Iceland (`percorsi`), so a new destination or route cannot break them. The general rules run on the whole catalogue. `prova-componi.js` also has a speed check (400 ms): it fails if other heavy programs run at the same time, so run it alone. Their cost is fixed in the test too. **A rule for both chats: a test on the real catalogue checks that nothing is wrong; it never asks that something is missing, nor which trip comes first.**
 
@@ -249,21 +250,56 @@ The photos in the picture ask for no credit: Berat by Konpasu.de and Kirkjufell 
 
 ### If the app moves to another address
 
-Nothing is decided: Daniele decides, and it is better before many links are shared. Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com, read on 24 December 2026). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there.
+**Ready since the night of 24 December 2026, switched off.** Nothing is decided: it waits for Daniele to choose the address. Better before many links are shared.
 
-The easy place is **Firebase Hosting**, in the project that already has the database. Official prices, read on 24 December 2026: 10 GB of files and 360 MB of transfer a day free, then $0.026 per GB and $0.15 per GB. The site is 48 MB; a first visit is about 2 MB, a whole trip with its photos up to about 9 MB, so the free part is roughly 40 to 100 new trips opened a day. As for the database, there is no spending cap.
+Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there. A second good reason: the app shares its address with the other app of Daniele (`danibigjack.github.io/Viaggi/`), and pages of the same address can read what the other keeps on the phone. That repository is never touched.
 
-A second good reason: the app shares its address with the other app of Daniele (`danibigjack.github.io/Viaggi/`), and pages of the same address can read what the other keeps on the phone. The two use different names (`crea-viaggi:`, `trip:<code>:`, caches `creaviaggi-`), so they do not disturb each other, but an address of its own separates them for good. That repository is never touched.
+Advised: **a name of Daniele's own** (a `.it` costs about 11 euros a year), with the files on **Firebase Hosting**, in the project that already has the database. With a name of their own the host can change again and nobody notices. Free part: 10 GB of files and 360 MB of transfer a day, then $0.026 and $0.15 per GB, with no spending cap (firebase.google.com/pricing, 24 December 2026). Measured that day: about 1 MB for the first page with the app saved, 1 to 2.5 MB more for a trip with all its photos, almost nothing afterwards; so some 100 new people a day are free. Not good: Netlify's free plan (every publication costs credits, about 20 a month), Vercel's (not for business). Cloudflare is free without a limit, but its static files do not answer to requests for a piece of a file, which Safari needs for the music of the book.
 
-What the move needs:
+**How trips survive** (all tried by `prova-trasloco.js`)
 
-1. **Old links go on working.** The old address keeps only a small page that opens the new one with the same `?v=` and the same `#creatore=`. It must stay for as long as links are around: a trip lives 12 months after it was last opened.
-2. **What is on the phones belongs to the old address:** list of trips, creators' keys, ticks, stamps, copies for offline use. The browser does not carry them over. The small page can read them there and hand the list and the keys to the new address after `#`, which is never sent to a server. Without this, whoever has not saved "Il mio link" can no longer delete their trip.
-3. **The old service worker** answers every visit with the old app: a last `sw.js` at the old address must remove itself and its caches, or nobody ever sees the small page.
-4. **Icons on the Home screen** open the old address: they go on through the small page, but people should add the new one.
-5. **Database:** the rules do not look at the address, so no change. If the web key has been limited to the site address ("Set up in Firebase"), the new one must be added. The Google sign-in of `?daniele` needs the new address among the authorised ones.
-6. **Publishing:** today a push to main is enough. Firebase needs a GitHub Action with a key kept in the secrets of the repository, or the command line of whoever publishes.
-7. Then: `indirizzo` in `strumenti/sito.json` and `node strumenti/pagine.js`, which also corrects the picture in `index.html` (`og:image`) and the pages for Google; by hand, the address in the texts, in the partner accounts and in `LAVORO.md`.
+- The browser ties what it saves to an address: list of trips, creators' keys, ticks, stamps, copies for offline use. So the old address keeps a **small page** (`strumenti/vecchio-indirizzo/`) that opens the new one with the same `?v=` and `#creatore=`, and hands over what the phone had.
+- It travels in the link after `#trasloco=`, compressed: what is after `#` is never sent to a server. `trasloco.js` packs and unpacks, `loader.js` loads it only for these links and cleans the address first, because the keys are in there. Like the personal link, it stays in the history of that person's own browser.
+- Such a link can be written by anybody: only known keys with simple values are accepted, and nothing that is already there changes. The same pack is opened once, so what somebody deletes does not come back.
+- **The last `sw.js` of the old address** replaces the app's one like any update. It shows the small page if the new address answers within four seconds; if not, it opens the old saved copy, so who is travelling without network still has the programme.
+- Icon on the Home screen: it goes on working through the small page, which explains how to change it. On iPhone the new icon starts without ticks and stamps, and the page says so.
+- "Salva il tuo link" appears again on purpose: the personal link has the new address.
+- The privacy page names GitHub or Firebase by itself, from the address where it is opened. **Daniele has not yet said yes to the words for Firebase** (`GITHUB` in `privacy.js`); when they do, change its date too.
+
+**Traps**
+
+- **Never set a custom domain in the GitHub Pages settings, never delete, rename or hide this repository, never remove `sw.js` from the old address.** Tried: with a redirect or without `sw.js`, a phone that has the app stays on its old copy for ever, and its trips and keys never arrive.
+- The small page stays for as long as links are around: a trip lives 12 months after it was last opened.
+
+**The order of the move.** D = Daniele, the others the app chat.
+
+1. D: the address, the yes to the words of the privacy page.
+2. D: in Google Cloud Shell (shell.cloud.google.com, account of the project), paste the block below. It lets this repository, only from `main`, publish the site: no key to keep. It prints a line that starts with `projects/`.
+3. D: in GitHub, Settings, Secrets and variables, Actions, Variables: `ACCESSO_GOOGLE` = that line, `SITO_NUOVO` = `si`. From now on every push to `main` goes to both places. In Firebase, Hosting, "Release storage settings": keep 10 versions, because every publication counts 86 MB.
+4. Run the action "Nuovo indirizzo" and try the app on the free address of the project (`trip-planner-dani.web.app`, or the site named in `firebase` of `sito.json`): `?daniele`, a trip created and deleted, the music of the book on a real iPhone.
+5. D: Firebase, Hosting, "Add custom domain", and the lines it asks for in the settings of the name. Authentication, Settings, Authorized domains: add it, for `?daniele`. If the web key was limited to the address of the site, add it there too.
+6. `strumenti/sito.json`: `indirizzo` = the new one, `vecchio` = `https://danibigjack.github.io/crea-viaggi/`. Build, all the tests, publish.
+7. `node strumenti/pubblica.js`, then put the content of `strumenti/uscita/vecchio/` alone in a new branch `vecchio-indirizzo`.
+8. D: GitHub, Settings, Pages, Branch: `vecchio-indirizzo`, Save. **This is the move.** To go back, choose `main` again: tried, the app is there again at the second opening.
+9. Open an old link on a phone that had the app. Then the address in `LAVORO.md`, in the texts and in the partner accounts, and the pages for Google.
+
+```bash
+P=trip-planner-dani; R=DaniBigJack/crea-viaggi; S=pubblica-sito@$P.iam.gserviceaccount.com; gcloud config set project $P
+gcloud services enable iamcredentials.googleapis.com sts.googleapis.com firebasehosting.googleapis.com
+gcloud iam service-accounts create pubblica-sito --display-name="Pubblica il sito"
+gcloud projects add-iam-policy-binding $P --member="serviceAccount:$S" --role=roles/firebasehosting.admin --condition=None
+gcloud iam workload-identity-pools create github --location=global
+gcloud iam workload-identity-pools providers create-oidc crea-viaggi --location=global --workload-identity-pool=github --issuer-uri=https://token.actions.githubusercontent.com --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository" --attribute-condition="assertion.repository=='$R' && assertion.ref=='refs/heads/main'"
+N=$(gcloud projects describe $P --format='value(projectNumber)')/locations/global/workloadIdentityPools/github
+gcloud iam service-accounts add-iam-policy-binding $S --role=roles/iam.workloadIdentityUser --member="principalSet://iam.googleapis.com/projects/$N/attribute.repository/$R"
+echo "projects/$N/providers/crea-viaggi"
+```
+
+**The files.** `strumenti/pubblica.js` writes two folders in `strumenti/uscita/` (not in GitHub): `sito/` for Firebase, with only the files of the app (no `.md`, no `strumenti/`) and the headers, and `vecchio/` for the old address. `.github/workflows/pubblica.yml` publishes the first one; it does nothing without `SITO_NUOVO`.
+
+**Tests.** `node strumenti/prova-trasloco.js` (15 seconds, Playwright): 27 of 27, from an address of this computer to another. Run it when `trasloco.js`, `loader.js`, `viaggi.js`, `pwa.js` or `sw-modello.js` change. Tried also in WebKitGTK, the engine of Safari, with a link of 50,000 letters; and the folder for Firebase in its simulator (addresses, headers, missing pages) and with `prova-pagine.js`.
+
+**Not tried:** a real iPhone, also from the icon; the real Firebase Hosting, so the block above, the action and the music; `?daniele` at the new address.
 
 ### Small ones of New Zealand and Japan
 

@@ -144,6 +144,23 @@ async function browserVero() {
     if (errori.length) visto.errori = errori; await cx.close();
   });
 
+  // La stessa pagina, aperta da due indirizzi veri: dice chi tiene in linea l'app in ognuno dei due
+  await passo('la privacy nomina GitHub al vecchio indirizzo e Firebase al nuovo, sempre cinque servizi', async visto => {
+    for (const [casa, github] of [['https://danibigjack.github.io/crea-viaggi/', true], ['https://nuovo.example/', false]]) {
+      const { cx, p } = await telefono({ serviceWorkers: 'block' });
+      await cx.route(casa + '**', r => { const f = r.request().url().slice(casa.length).replace(/\?.*/, '') || 'index.html'; app.has(f) ? r.fulfill({ contentType: TIPI[path.extname(f).slice(1)], body: fs.readFileSync(path.join(radice, f)) }) : r.abort(); });
+      await p.goto(casa + '?privacy'); await p.locator('.servizi').waitFor(); const t = await p.locator('.privacy').innerText(), n = await p.locator('.servizi > li').count();
+      if (t.includes('GitHub') !== github || t.includes('Firebase Hosting') === github || !t.includes(github ? 'Tutte e quattro' : 'Tutte e tre') || n !== 5) visto[casa] = [n, t.match(/.{40}Tutte e .{12}/)?.[0]];
+      await cx.close();
+    }
+  });
+  await passo('un link lungo quasi quanto il massimo si apre', async visto => {
+    const { cx, p } = await telefono({ serviceWorkers: 'block' }), pacco = await T.imballa(JSON.stringify({ 'crea-viaggi:viaggi': TELEFONO['crea-viaggi:viaggi'], [`trip:${VECCHIO}:attese`]: Object.fromEntries(Array.from({ length: 1400 }, (_, i) => [createHash('sha256').update('' + i).digest('base64url').slice(0, 38), 1])) }));
+    await p.goto(NUOVO + '?v=' + VECCHIO + '#trasloco=' + pacco); await p.locator(ACC).first().waitFor();
+    const n = await p.evaluate(k => Object.keys(JSON.parse(localStorage.getItem(k) || '{}')).length, `trip:${VECCHIO}:attese`); if (n !== 1400 || pacco.length < 5e4 || pacco.length > T.MAX_LINK) visto.n = [n, pacco.length];
+    await cx.close();
+  });
+
   // L'icona sulla schermata Home. Su iPhone tiene le sue cose da parte: per portarle in Safari si copia il link
   for (const [nome, fa] of [['iPhone', () => { Object.defineProperty(navigator, 'standalone', { value: true }); }], ['Android', () => { const vera = window.matchMedia; window.matchMedia = q => q.includes('standalone') ? { matches: true } : vera.call(window, q); }]]) await passo('l\'icona sulla schermata Home, ' + nome, async visto => {
     const { cx, p, errori } = await telefono({ serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] }, `if (location.href.startsWith(${JSON.stringify(PRIMA)})) { (${fa})(); for (const [k, x] of Object.entries(${JSON.stringify(TELEFONO)})) localStorage.setItem(k, typeof x === 'string' && k.endsWith('tema') ? x : JSON.stringify(x)); }`);
