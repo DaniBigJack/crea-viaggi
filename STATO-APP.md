@@ -13,7 +13,7 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 3, part 2 | Database: private links, Daniele's page | Online. Small things left, below |
 | 3, part 3 | What was missing, below | Online. Left: a try on a real iPhone |
 | 3, part 4 | Test with 10 friends | **Cancelled** by Daniele on 24 December 2026: do not wait for it |
-| Next | Flight times for trips without a car (Japan waits for this), then where to sleep, "Altro aeroporto?", from the airport to the town. See "Flights and nights" | One part at a time, each shown to Daniele before it goes online |
+| Next | "Altro aeroporto?", from the airport to the town. See "Flights and nights" | One part at a time, each shown to Daniele before it goes online |
 | 4 | AI, with cost limits | **Paused.** It was waiting for the friends' test, now cancelled: ask Daniele before starting. Scope in the brief (Daniele has it, not in the repository) |
 | 5 | Privacy page and final security check | To do, before the app is made public |
 
@@ -103,10 +103,13 @@ Requests of the catalogue chat: `STATO-CATALOGO.md`, "Requests to the app chat".
 | 1 landing and take-off, 2 calculations, 5 `utc_h` for Morocco, 12 things to book | **Online since 24 December 2026** |
 | 3 `open`, 4 careful numbers when something is not known | Online for the flights. `before_min` of the airport comes first |
 | 8 saving in the trip | Flights done. The rules already accept `variante` (a short id), so 6 needs no second paste; the app does not write it yet |
+| Japan, flight times without a car (four points, on branch `claude/giappone-kansai`) | **Online since 24 December 2026.** Tried on 24 December 2026 in a copy with the three Japan trips: `prova-voli.js` 61 of 61, and the app at 390 and 320 px. The trips online do not change |
+| Japan, the other small ones there | To do: "da ... a Amanohashidate" should be "ad"; `closed_days` and real times by public transport need new keys first. `leave_before` is already read |
 | 6 and 7 `variants`, "Altro aeroporto?" | To do |
 | `to_town` of the airports | To do: where the trip says "Da verificare: come andare in albergo senza auto", show it |
-| 9 and 11 where to sleep: area, parking, search link | To do |
-| 10 night near the airport with the airport's own `sleep` | To do. The data is in the catalogue since 24 December 2026. Now the app uses the nearest base, at most 60 minutes away |
+| 9 where to sleep: area, why, what to avoid, parking, when to book early | **Online since 24 December 2026.** See "Where to sleep" |
+| 11 search link of a booking site | Left out by Daniele for now (24 December 2026): the rules of the site have not been read yet |
+| 10 night near the airport with the airport's own `sleep` | **Online since 24 December 2026** |
 | The four small ones left under New Zealand | To do: phone on Italian time (`oggi()`), names twice on the simple map (check: the big map was corrected), book animals |
 
 How the flights work:
@@ -115,22 +118,31 @@ How the flights work:
 - Only what was typed is saved: `voli: { arrivo, rientro }`, a date with or without time, local time of the place. The days are calculated again each time the trip opens, so corrections in the catalogue also reach these trips. If the result is different from the copy on the phone, "Adattato ai vostri voli" says that day that the programme has changed. If the flights no longer work, the written programme stays, with a notice.
 - `Voli.adatta()` tries the ways of `FORMATO.md` and keeps the one with the lowest cost, in this order: places lost (not optional, then optional), bed changed, visits before 8:00, places moved, car the next morning or the evening before, delays. Driving in the dark only if nothing else works, and it is said.
 - The limits (`drive_h`, `drive_h_far`) use the minutes of `tempi.json`; the clock uses the same minutes times `slow`.
+- **Without a car** (needed by Japan): a train, bus or transfer between the airport and the town follows the flight, because the hour in the catalogue is only an example. After landing it leaves when people are out of the airport; before take-off it leaves as late as possible. The new hour is said and marked "Da verificare". Before 6:00 or after 21:00 (`wake`, `base_until`) the app says that it does not know if there is one, and never refuses the flight for this. Boats, ferries and flights keep their hour. One more night = a free day in the same town, so the rides stay as they are.
 - One day more or less than written is allowed. More nights: no.
 - All the changes are said in Programma, in the PDF and, before creating, in the form.
-- `strumenti/prova-voli.js`: every route, month and hour, checked again with separate calculations, plus the examples of the proposal. About 20 seconds.
+- `strumenti/prova-voli.js`: every route, month and hour, checked again with separate calculations, plus the examples of the proposal. A made-up trip by train is inside the file, so the cases without a car run also when the catalogue has none. About 20 seconds.
 
 Good to know:
 
 - Many trips stay as written with a landing between 5:00 and about 14:00 and a take-off after about 14:00.
 - `is-ring-road` always loses the optional cave Víðgelmir when a landing time is typed (3 hours of driving at most on the landing day). `is-selvaggia` always needs one more night.
-- Early flights from Keflavík: the nearest base is Reykjavík, 52 minutes away, and the airport asks for 3 hours, so people get up in the night. The airport's `sleep` (Keflavík town) solves it: first thing to do of the next requests.
 - Checked on 24 December 2026: 390 and 320 px, light and dark, eight trips, PDFs looked at, rules on the emulator (60 of 60). Not on a real iPhone.
 
 The new database rules (`voli`, `variante`) were pasted by Daniele on 24 December 2026 and tried with a test trip on the real database.
 
 Decided by Daniele on 24 December 2026: the test with friends is cancelled, so new work about flights can be published again, with Daniele's ok each time. Order: trips without a car (requested for Japan), 9 and 10 (no booking links for now: their rules have not been read yet), 6 and 7, `to_town`.
 
-Next: the order above, in a new chat.
+### Where to sleep
+
+- `dormire()` in `componi.js` puts `letto` on each day with a base; `lettoRighe()` in `app.js` writes it, also for the PDF. The first night of a stay has everything, the next ones only the area and "come la notte prima". "Prima di partire" has the area and "Prenotare presto" too.
+- "Prenotate presto" only if one of the nights is in a month of `busy`. Otherwise nothing is said: `busy` unknown does not mean that there is room.
+- Parking only when the hire car is with them that night. No `sleep` = "non abbiamo ancora controllato".
+- The `sleep` of an airport is an extra bed, `notte-<code>`, made by `completa()` in `abbina.js` from `area` (its name is what comes before the first comma) and `ll`. It is in `D.bases`, never in `dest.bases`. Minutes from the airport are a wide estimate, at least 10. `strade()` in `voli.js` gives the driving times also for these beds.
+- When the bed must be near the airport: the nearest base, or the airport's area if they would reach the room after 22:00 or must be at the airport before 8:00 (section 3 of the proposal). The bed of the route stays, unless it is more than 40 minutes away and that flight means arriving after 22:00 or leaving before 5:00: so for early flights from Keflavík the last night is in Keflavík, not in Reykjavík. It never costs a place: losing fewer places comes first.
+- Compared with the version before, all 23 routes, landing or take-off at every hour (1,104 cases): 82 changed; none loses more places or stops working, and 23 lose fewer places, or work now and did not before.
+
+Next: 6 and 7 ("Altro aeroporto?"), then `to_town`.
 
 ## Requests to the other chat
 

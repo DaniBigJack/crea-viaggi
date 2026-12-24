@@ -36,6 +36,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
             sbaglia(new RegExp(`^\\s+${g.art}\\(\\)`, 'm').test(arte), 'disegno ' + g.art);
             for (const s of g.stops) { const b = F.D.blocks[s.id]; if (b) { sbaglia(b.months.includes(Number(g.d.slice(5, 7))), 'chiuso ' + s.id); sbaglia(b.difficulty <= fatica || s.opt, 'faticoso ' + s.id); sbaglia(!b.warning || s.avv.includes(b.warning), 'avviso perso ' + s.id); sbaglia(b.cost_eur != null || s.why, 'prezzo ignoto non detto ' + s.id); } }
             sbaglia(!x.days[i].over_limit || g.lungo, 'giornata lunga non detta');
+            const s = x.days[i].base && F.D.bases[x.days[i].base].sleep, l = g.letto || {}, lb = l.ancora ? {} : l;
+            sbaglia(!x.days[i].base === !g.letto && (!g.letto || !s === !!l.manca), 'dove dormire non detto ' + (i + 1));
+            if (s) { sbaglia(l.zona === s.area && l.solo === (s.only || undefined) && (l.ancora ? t.days[i - 1].base === g.base : l.perche === s.why && (l.evita || null) === s.avoid), 'dove dormire ' + g.base); sbaglia(!s.busy?.includes(Number(g.d.slice(5, 7))) || l.presto, 'prenotare presto non detto ' + g.base); sbaglia(!l.presto || s.busy, 'prenotare presto inventato ' + g.base); sbaglia(!lb.parcheggio || lb.parcheggio === s.parking && x.vehicle !== 'public', 'parcheggio ' + g.base); }
           });
           sbaglia(t.scopri.every(s => s.cr.a && s.cr.l && s.cr.lu && s.cr.u && fs.existsSync(path.join(dir, d, 'img', s.k + '.jpg'))), 'foto o crediti');
           sbaglia(t.scopri.some(s => s.k === t.copertina), 'copertina'); sbaglia(t.quiz.length >= 5, 'quiz corto ' + t.quiz.length);
@@ -52,6 +55,14 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('persone e città: nel viaggio e nelle cose da prenotare', con.chi === '4 persone, partenza da Palermo' && /Da Palermo/.test(con.todo[0][2]) && con.todo.filter(q => /4 persone/.test(q[2])).length > 3 && con.days[0].stops[0].p.includes('da Palermo') && con.days.at(-1).stops.at(-1).p.includes('per Palermo'), con.todo);
   prova('  senza, il viaggio non ne parla', senza.chi === '' && !/person[ae]|undefined|Palermo/.test(detto(senza)), detto(senza));
   prova('ogni luogo dice se Daniele lo ha visitato o viene dalle fonti', con.days.flatMap(g => g.stops).every(s => !G.D.blocks[s.id] || s.liv === G.D.blocks[s.id].level) && con.conosciuti === A.conosciuti(con.days.flatMap(g => g.stops).filter(s => s.liv).map(s => G.D.blocks[s.id])), con.conosciuti);
+
+  // Dove dormire
+  const dorme = (F0, d, route, start, r) => C.componi('prova', { dest: d, route, start, r: { mese: Number(start.slice(5, 7)), giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 5, ...r } }, F0).days.filter(g => g.base).map(g => ({ base: g.base, ...g.letto }));
+  const iF = await file('islanda'), lug = dorme(iF, 'islanda', 'is-ring-road', '2027-07-10'), giu = dorme(iF, 'islanda', 'is-ring-road', '2027-06-10');
+  prova('dove dormire: a luglio in Islanda si prenota presto, a giugno solo dove lo dice la fonte', lug.every(l => l.presto) && giu.filter(l => l.presto).every(l => l.base === 'Vík'), giu.filter(l => l.presto));
+  const muto = JSON.parse(JSON.stringify(G)); muto.D.bases.smoljanac.sleep = null;
+  const zitto = C.componi('prova', V.leggi(id), muto); prova('  zona non ancora controllata: si dice, e non si inventa', zitto.days.filter(g => g.base === 'Smoljanac').every(g => g.letto.manca && !g.letto.zona) && !/undefined|null/.test(JSON.stringify(zitto.todo)), zitto.todo);
+  prova('  nessun indirizzo web tra le notti: i link di prenotazione aspettano', !/https?:|www\./.test(JSON.stringify([lug, giu, con.todo])));
 
   // Date
   const F = await file('islanda'), x = F.D.routes.find(q => q.id === 'is-ring-road'), r = { mese: 9, giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 3 };
@@ -95,8 +106,11 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  la grotta che non ci sta non è più in nessun giorno, e si dice', !JSON.stringify([w.days, w.scopri, w.todo]).includes('Víðgelmir') && w.voli.frasi.some(f => f.includes('Víðgelmir')), w.voli);
   prova('  senza orari il viaggio non cambia e non ne parla', !zero.voli && zero.days[0].stops.some(s => s.id === 'is-vidgelmir') && zero.days[0].stops[0].s === 'check', zero.days[0].stops);
   const crT = C.componi('prova', V.pulito({ dest: 'costa-rica', route: 'cr-vulcano-nuvole-pacifico', start: '2027-02-13', r: { mese: 2, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 }, voli: { arrivo: '2027-02-13T19:00', rientro: '2027-02-20T09:30' } }), costa), auto = crT.todo.find(q => q[0] === 'auto')[2], notti = crT.todo.filter(q => /^notte/.test(q[0]));
-  prova('voli: auto e alberghi seguono i giorni nuovi', auto === 'Dal 14 febbraio al 19 febbraio' && notti.length === 5 && /San José/.test(notti.at(-1)[1]) && crT.days[6].base === 'San José' && !crT.days[0].km && !crT.days[7].km, [auto, notti]);
+  prova('voli: auto e alberghi seguono i giorni nuovi', auto === 'Dal 14 febbraio al 19 febbraio' && notti.length === 5 && /dove dormire: Alajuela$/.test(notti.at(-1)[1]) && crT.days[6].base === 'Alajuela' && !crT.days[0].km && !crT.days[7].km, [auto, notti]);
   prova('  ritiro e riconsegna dell\'auto hanno il loro posto', crT.days[1].stops[0].id === 'auto-ritiro' && crT.days[6].stops.at(-1).id === 'auto-riconsegna' && crT.days.flatMap(g => g.stops).every(s => s.n && Array.isArray(s.ll)), crT.days.map(g => g.stops.map(s => s.n)));
+  const la = crT.days[6].letto, sj = crT.days[0].letto;
+  prova('  ultima notte ad Alajuela: la zona dell\'aeroporto, da prenotare presto, senza parcheggio perché l\'auto è già resa', /^Alajuela/.test(la.zona) && la.presto && !la.parcheggio && la.perche, la);
+  prova('  prima notte senza auto: niente parcheggio', sj.zona && !sj.parcheggio && zero.days.some(g => g.letto?.parcheggio), sj);
   const rottoV = C.componi('prova', V.pulito({ ...vIs, route: 'is-selvaggia', r: { ...vIs.r, fatica: 5 }, voli: { arrivo: '2027-07-10T16:00' } }), isl);
   prova('  un volo che non funziona più: il viaggio si apre com\'è scritto, e lo dice', rottoV.voli.guaio && rottoV.days.length === 11, rottoV.voli);
   const pv = x => V.pulito({ ...vIs, voli: x }).voli;

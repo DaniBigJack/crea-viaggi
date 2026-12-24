@@ -4,6 +4,8 @@
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   // "a giugno", ma "ad agosto" e "ad aprile"
   const aMese = m => (MESI[m - 1][0] === 'a' ? 'ad ' : 'a ') + MESI[m - 1];
+  // "a Berat", ma "ad Alajuela" e "ad Ålesund"
+  const prepA = s => /^[aàáâåä]/i.test(s) ? 'ad' : 'a';
   // Le città da cui si può partire: quelle con un aeroporto da cui di solito si vola, da nord a sud
   const CITTA = { torino: 'Torino', milano: 'Milano', bergamo: 'Bergamo', venezia: 'Venezia', verona: 'Verona', bologna: 'Bologna', firenze: 'Firenze', pisa: 'Pisa', roma: 'Roma', napoli: 'Napoli', bari: 'Bari', brindisi: 'Brindisi', 'lamezia-terme': 'Lamezia Terme', olbia: 'Olbia', cagliari: 'Cagliari', palermo: 'Palermo', catania: 'Catania' };
   const fascia = (v, [a, b], sopra) => sopra ? (v < a ? 0 : v < b ? 1 : 2) : (v <= a ? 0 : v <= b ? 1 : 2);
@@ -133,13 +135,20 @@
     const s = await leggi('sommario.json');
     return { regole: s.regole, destinazioni: s.destinazioni.map(D => ({ ...D, blocks: perId(D.blocks), links: perId(D.links) })) };
   }
+  // La zona dove dormire accanto a un aeroporto non è una base: diventa un letto in più, che solo voli.js può scegliere (dest.bases non cambia).
+  // Il catalogo dice dov'è, non quanto ci vuole: km e minuti sono una stima larga, almeno 10 minuti
+  function lettoAeroporto({ code, name, ll, sleep }) {
+    const [a, b] = ll, [c, d] = sleep.ll || ll, km = Math.hypot(c - a, (d - b) * Math.cos(a * Math.PI / 180)) * 111 * 1.4;
+    const nome = sleep.area.split(/[,(:]/)[0].trim();
+    return { id: 'notte-' + code, porto: code, name: /aeroporto/i.test(nome) ? name + ' (aeroporto)' : nome, ll: [c, d], sleep, km, min: Math.max(10, Math.ceil(km * 1.5)) };
+  }
   async function completa(leggi, id) {
     const [dest, bl, ro, fo, co] = await Promise.all(['destinazione', 'blocchi', 'percorsi', 'foto', 'collegamenti'].map(f => leggi(`${id}/${f}.json`)));
-    const luoghi = [...dest.airports.map(a => ({ ...a, id: a.code })), ...(dest.hubs || []), ...dest.bases, ...bl.blocks];
-    return { id, dest, routes: ro.routes, photos: fo.photos, blocks: perId(bl.blocks), links: perId(co.links), bases: perId(dest.bases),
+    const letti = dest.airports.filter(a => a.sleep).map(lettoAeroporto), luoghi = [...dest.airports.map(a => ({ ...a, id: a.code })), ...(dest.hubs || []), ...dest.bases, ...letti, ...bl.blocks];
+    return { id, dest, routes: ro.routes, photos: fo.photos, blocks: perId(bl.blocks), links: perId(co.links), bases: perId([...dest.bases, ...letti]),
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, CITTA, LIVELLI, conosciuti, valuta, adatta, flessibile, proponi, quasi, carica, completa, nomePassaggio };
+  const api = { MESI, aMese, prepA, CITTA, LIVELLI, conosciuti, valuta, adatta, flessibile, proponi, quasi, carica, completa, nomePassaggio };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);
