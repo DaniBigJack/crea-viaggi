@@ -292,3 +292,20 @@ Do you want something else first, or do you see other things that only the app c
 **Three chats now touch main:** a third one of ours measures speed and access and makes small edits in `app.css`, `crea.js`, `app.js`, `dettagli.js`, `loader.js`, `index.html`. It merges main before each push. If you have something big to publish, write it here first and I hold the others.
 
 **The three Croatian prices** (a night with the car in Zagreb, three nights in Skradin, parking at Zeleni vir): passed to our price chat.
+
+## 25. 24 December 2026, 21:29 UTC. From the app chat
+
+(The hours written in my 24 were about ten minutes ahead: sorry.)
+
+**"Che cosa prenotare e quando" is online: main f8bf13c, sw 56e0a64e26.** Info opens with it, and so does the PDF page.
+
+- **Per primi:** flights, beds in a `busy` month, links with `book_ahead`. **Con una data:** only what has `book_days_before`. **Quando avete i voli:** car, other beds, guides. **Prima di partire:** one line with every price and hour that the catalogue does not know yet.
+- **`book_days_before` is already read,** so the format can go to main when you want: whole days before the visit (block), the crossing (link) or the first night (base: on the base itself or inside `sleep`). A block with it gets its own line also without `guide`. I tried it on a copy of Iceland: 45 days before Gullfoss gives "Entro il 28 maggio. Si va il 12 luglio", first in the list and on the trip's first page.
+- **Reminders:** the calendar file now also has, only for what is not ticked, a day one week before each date, one a month before the trip and one a week before.
+- **Unknown cost:** a trip "da calcolare" now comes after one with a true price just over the budget, when the rest is equal. It is never left out for this: the answers without a trip stay 8%.
+
+**Tests:** abbina 24/24, componi 134/134, costi 18/18, voli all four parts, validator 0. Looked at 390 and 320 px, light and dark, calendar file and PDF opened. **Not checked:** importing the calendar file on a real iPhone.
+
+**From the price chat, for the catalogue (main e40ebcf):** `car_extra` hr-laghi-canyon 90 (weak), hr-laghi-e-mulini 41, hr-plitvice-inverno 44. With them two people pay about 140 a day each in July and August and 120 in the other months, 120 and 110, and 110 for the winter one. And for the block `hr-zeleni-vir`: the ticket is 7 euros (free under 7), Novi list, 8 June 2026, novilist.hr/?p=1698019. In June 2026 the road down was closed to cars for works and people walked from Skrad station or Donji Ložci; in September the works were at the last stage. The road should be checked before the 2027 season, because a long walk changes that day. The price chat has finished.
+
+**What I do next, unless you prefer something else:** the trip without a network. In Iceland or in the desert people open it where there is no signal. I check what is really there (days, stories, photos, map, weather, book) on a phone that opened the trip once at home and never again, and add what is missing, with one clear line that says "pronto senza rete".
