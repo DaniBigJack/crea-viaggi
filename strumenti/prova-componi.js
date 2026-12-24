@@ -125,7 +125,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
         const x = t.todo[0][3]?.volo, tutti = t.voli && !t.voli.guaio && voli.arrivo && voli.rientro;
         if (tutti ? x : !x) { no(chi + 'voli da cercare'); continue; } if (tutti) continue;
         const L = P.links('volo', x, riga(VO2)).map(l => new URL(l.url).searchParams), prima = (C.anticipo(F0.D.dest, start) || [0]).slice().sort().reverse(), atterra = voli?.arrivo?.slice(0, 10) || t.start;
-        if (L.length !== prima.length || L.some((q, i) => q.get('da') !== 'FCO' || q.get('a') !== y.airport || q.get('rda') !== (y.airport_out || y.airport) || C.piu(q.get('g'), prima[i]) !== (atterra > t.start && !prima[i] ? t.start : atterra) || q.get('r') !== (voli?.rientro?.slice(0, 10) || t.end) || q.get('n') !== String(persone || 2))) no(chi + 'voli ' + L);
+        if (L.length !== prima.length || L.some((q, i) => q.get('da') !== 'ROM' || q.get('a') !== y.airport || q.get('rda') !== (y.airport_out || y.airport) || C.piu(q.get('g'), prima[i]) !== (atterra > t.start && !prima[i] ? t.start : atterra) || q.get('r') !== (voli?.rientro?.slice(0, 10) || t.end) || q.get('n') !== String(persone || 2))) no(chi + 'voli ' + L);
       }
     }
   }
