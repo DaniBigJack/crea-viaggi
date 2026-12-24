@@ -167,8 +167,11 @@ function Test-Zone($w, $v) {
 }
 
 # --- one block ---
+function Test-Book($w, $v) {   # days before the visit, the ride or the night
+  if (($null -ne $v) -and -not (Test-Int $v 1 365)) { Add-Err $w "'book_days_before' must be a whole number of days from 1 to 365, like 30" }
+}
 $blockNeed = 'id', 'destination', 'base', 'name', 'category', 'll', 'months', 'duration_h', 'difficulty', 'wild', 'cost_eur', 'optional', 'weather', 'text', 'photo', 'level', 'sources', 'checked_at'
-$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'guide', 'pickup', 'tip', 'art', 'chapter', 'open', 'closed_days'
+$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'guide', 'pickup', 'tip', 'art', 'chapter', 'open', 'closed_days', 'book_days_before'
 function Test-Block($b) {
   $w = "$($ctx.id)/$(if (Test-Text $b.id) { $b.id } else { '(block without id)' })"
   Test-Fields $w $b $blockNeed $blockMay
@@ -202,6 +205,7 @@ function Test-Block($b) {
     elseif (@($x | Select-Object -Unique).Count -ne $x.Count) { Add-Err $w "'closed_days' repeats a day: $($x -join ', ')" }
     elseif ($x.Count -eq 7) { Add-Err $w "'closed_days' has all seven days: the place is never open" }
   }
+  Test-Book $w $b.book_days_before
   if ((Test-Has $b 'vehicle') -and ($b.vehicle -cne '4x4')) { Add-Err $w "'vehicle' can only be '4x4'" }
   foreach ($k in 'guide', 'pickup') { if ((Test-Has $b $k) -and -not ($b.$k -is [bool])) { Add-Err $w "'$k' must be true or false" } }
   if (Test-Has $b 'tip') { Test-Prose $w 'tip' $b.tip; if ($b.level -cne 'visited') { Add-Err $w "'tip' is only for places the owner has visited" } }
@@ -216,7 +220,7 @@ function Test-Block($b) {
 # --- one link: train, ferry, flight... ---
 function Test-Link($l) {
   $w = "$($ctx.id)/link $($l.id)"
-  Test-Fields $w $l @('id', 'by', 'from', 'to', 'both_ways', 'hours', 'months', 'weather', 'cost_eur', 'sources', 'checked_at') @('cost_note', 'operator', 'text', 'warning', 'book_ahead', 'overnight', 'takes_car')
+  Test-Fields $w $l @('id', 'by', 'from', 'to', 'both_ways', 'hours', 'months', 'weather', 'cost_eur', 'sources', 'checked_at') @('cost_note', 'operator', 'text', 'warning', 'book_ahead', 'book_days_before', 'overnight', 'takes_car')
   if (-not ($l.id -is [string]) -or ($l.id -cnotmatch '^[a-z]{2}-[a-z0-9]+(-[a-z0-9]+)*$')) { Add-Err $w "'id' must look like jp-treno-tokyo-kyoto" }
   if ($rules.link_types -cnotcontains $l.by) { Add-Err $w "'by' must be one of: $($rules.link_types -join ', ')" }
   foreach ($k in 'from', 'to') { if ($ctx.places -cnotcontains $l.$k) { Add-Err $w "'$k' is not an airport, hub, base or ready block: '$($l.$k)'" } }
@@ -225,6 +229,8 @@ function Test-Link($l) {
   Test-Months $w $l.months
   foreach ($k in 'both_ways', 'weather') { if (-not ($l.$k -is [bool])) { Add-Err $w "'$k' must be true or false" } }
   foreach ($k in 'book_ahead', 'overnight', 'takes_car') { if ((Test-Has $l $k) -and -not ($l.$k -is [bool])) { Add-Err $w "'$k' must be true or false" } }
+  Test-Book $w $l.book_days_before
+  if (($null -ne $l.book_days_before) -and ($l.book_ahead -ne $true)) { Add-Err $w "'book_days_before' is there, so 'book_ahead' must be true" }
   foreach ($k in 'cost_note', 'operator', 'warning') { if ((Test-Has $l $k) -and -not (Test-Text $l.$k)) { Add-Err $w "'$k' is there but empty" } }
   if (Test-Has $l 'text') { Test-Prose $w 'text' $l.text }
   if ($null -eq $l.cost_eur) {
@@ -463,10 +469,12 @@ function Test-Destination($did) {
     if (@($ctx.bases | Select-Object -Unique).Count -ne $ctx.bases.Count) { Add-Err $w 'two bases with the same id' }
     foreach ($b in $d.bases) {
       $v = "$w base $($b.id)"
-      Test-Fields $v $b @('id', 'name', 'll') @('sleep', 'bed', 'timezone'); Test-Place $v $b.ll
+      Test-Fields $v $b @('id', 'name', 'll') @('sleep', 'bed', 'timezone', 'book_days_before'); Test-Place $v $b.ll
       if ($null -ne $b.bed) { Test-Price $v 'bed' $b.bed $d.prices.high }
       if ($null -ne $b.timezone) { if ($b.timezone -ceq $d.timezone) { Add-Err $v "'timezone' is the one of the destination: leave it out" } else { Test-Zone $v $b.timezone } }
       if ($null -ne $b.sleep) { Test-Sleep "$v sleep" $b.sleep $b.ll }
+      Test-Book $v $b.book_days_before
+      if (($null -ne $b.book_days_before) -and ($null -eq $b.sleep)) { Add-Err $v "'book_days_before' needs 'sleep': the page that says it goes in its 'sources'" }
     }
     foreach ($a in $d.airports) {
       $v = "$w airport $($a.code)"
