@@ -1,0 +1,381 @@
+{
+  "format": 2,
+  "quiz": [
+    {
+      "q": "Quale animale porta i messaggi di Inari?",
+      "o": [
+        "Il cervo",
+        "La volpe",
+        "La gru"
+      ],
+      "a": 1,
+      "x": "La volpe. I cervi sono i messaggeri di Nara.",
+      "block": "jp-fushimi-inari"
+    },
+    {
+      "q": "A Kiyomizudera l'acqua scende in tre getti. Che cosa si dice di chi beve da tutti e tre?",
+      "o": [
+        "Che è un ingordo",
+        "Che vivrà cento anni",
+        "Che perderà la strada"
+      ],
+      "a": 0,
+      "x": "Un getto dà lunga vita, uno fortuna a scuola, uno in amore. Tutti e tre insieme è da ingordi.",
+      "block": "jp-kiyomizu"
+    },
+    {
+      "q": "Perché le case antiche di Gion sono così strette?",
+      "o": [
+        "Per il freddo",
+        "Per i terremoti",
+        "Per le tasse"
+      ],
+      "a": 2,
+      "x": "La tassa si pagava sulla larghezza della facciata.",
+      "block": "jp-gion"
+    },
+    {
+      "q": "Perché i corridoi del castello di Nijo cigolano?",
+      "o": [
+        "Sono vecchi",
+        "Per sentire chi si avvicina",
+        "Per tenere lontani i topi"
+      ],
+      "a": 1,
+      "x": "Si chiamano pavimenti dell'usignolo ed erano un allarme.",
+      "block": "jp-nijo"
+    },
+    {
+      "q": "Quante pietre si vedono a Ryoanji da un punto qualsiasi della veranda?",
+      "o": [
+        "Quindici",
+        "Al massimo quattordici",
+        "Dieci"
+      ],
+      "a": 1,
+      "x": "Sono quindici, ma almeno una è sempre nascosta.",
+      "block": "jp-ryoanji"
+    },
+    {
+      "q": "Chi incendiò il padiglione d'oro nel 1950?",
+      "o": [
+        "Un fulmine",
+        "Un monaco",
+        "Un cuoco"
+      ],
+      "a": 1,
+      "x": "Un monaco. Fu ricostruito nel 1955.",
+      "block": "jp-kinkakuji"
+    },
+    {
+      "q": "Su quale moneta si trova la sala della Fenice di Uji?",
+      "o": [
+        "10 yen",
+        "100 yen",
+        "500 yen"
+      ],
+      "a": 0,
+      "x": "Quella da 10 yen.",
+      "block": "jp-uji"
+    },
+    {
+      "q": "A Todaiji un pilastro ha un buco grande come…",
+      "o": [
+        "L'orecchio del Buddha",
+        "La narice del Buddha",
+        "La mano del Buddha"
+      ],
+      "a": 1,
+      "x": "La narice. Chi ci passa avrà l'illuminazione nella prossima vita.",
+      "block": "jp-todaiji"
+    },
+    {
+      "q": "Come chiamano il castello di Himeji?",
+      "o": [
+        "Airone bianco",
+        "Drago nero",
+        "Volpe rossa"
+      ],
+      "a": 0,
+      "x": "Airone bianco, per il colore e l'eleganza.",
+      "block": "jp-himeji"
+    },
+    {
+      "q": "Chi trovò le terme di Kinosaki, secondo la leggenda?",
+      "o": [
+        "Un pescatore",
+        "Una cicogna ferita",
+        "Un samurai"
+      ],
+      "a": 1,
+      "x": "Una cicogna, che si curava nell'acqua calda.",
+      "block": "jp-kinosaki"
+    },
+    {
+      "q": "Come si guarda Amanohashidate secondo la tradizione?",
+      "o": [
+        "Con un occhio solo",
+        "Tra le proprie gambe",
+        "In uno specchio"
+      ],
+      "a": 1,
+      "x": "A testa in giù, tra le gambe: si chiama matanozoki.",
+      "block": "jp-amanohashidate"
+    },
+    {
+      "q": "Che cosa c'è al piano terra delle case di Ine?",
+      "o": [
+        "La barca",
+        "La cucina",
+        "Le galline"
+      ],
+      "a": 0,
+      "x": "La barca, come in un garage. Si vive al piano di sopra.",
+      "block": "jp-ine"
+    },
+    {
+      "q": "A Okunoin c'è un monumento dedicato a…",
+      "o": [
+        "Le termiti",
+        "I gatti",
+        "I cuochi"
+      ],
+      "a": 0,
+      "x": "Le termiti: lo ha voluto una ditta che le elimina.",
+      "block": "jp-okunoin"
+    },
+    {
+      "q": "Quanto è alto il torii di Oyunohara, a Hongu?",
+      "o": [
+        "13 metri",
+        "33 metri",
+        "103 metri"
+      ],
+      "a": 1,
+      "x": "33 metri: è il più grande del mondo.",
+      "block": "jp-hongu"
+    },
+    {
+      "q": "Quanto è alta la cascata di Nachi?",
+      "o": [
+        "33 metri",
+        "133 metri",
+        "333 metri"
+      ],
+      "a": 1,
+      "x": "133 metri, la più alta del Giappone in un solo salto.",
+      "block": "jp-nachi"
+    },
+    {
+      "q": "Che cosa vuol dire «kuidaore», la parola di Osaka?",
+      "o": [
+        "Dormire in treno",
+        "Mangiare fino a crollare",
+        "Perdere il cappello"
+      ],
+      "a": 1,
+      "x": "Mangiare fino a crollare: a Osaka il cibo è una cosa seria.",
+      "block": "jp-dotonbori"
+    },
+    {
+      "q": "Che cosa si dice prima di mangiare?",
+      "o": [
+        "Kanpai",
+        "Itadakimasu",
+        "Sumimasen"
+      ],
+      "a": 1,
+      "x": "Itadakimasu. Kanpai è per il brindisi.",
+      "block": null
+    },
+    {
+      "q": "Quale numero si chiama per un'ambulanza in Giappone?",
+      "o": [
+        "112",
+        "119",
+        "110"
+      ],
+      "a": 1,
+      "x": "119. Il 110 è la polizia.",
+      "block": null
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "Quando in Italia è mezzogiorno d'inverno, in Giappone sono le otto di sera."
+    },
+    {
+      "block": null,
+      "text": "In Giappone dal 29 aprile al 5 maggio ci sono così tante feste vicine che la settimana si chiama Golden Week."
+    },
+    {
+      "block": null,
+      "text": "Sulla maggior parte dei treni giapponesi non c'è posto per le valigie grandi: si viaggia leggeri."
+    },
+    {
+      "block": "jp-fushimi-inari",
+      "text": "Ogni portale rosso è un regalo: il nome di chi l'ha donato è scritto sul retro."
+    },
+    {
+      "block": "jp-kiyomizu",
+      "text": "La terrazza di Kiyomizudera è alta 13 metri ed è costruita senza un chiodo."
+    },
+    {
+      "block": "jp-arashiyama",
+      "text": "Con il bambù di Arashiyama si fanno da secoli cestini, tazze e scatole."
+    },
+    {
+      "block": "jp-ginkakuji",
+      "text": "Il padiglione d'argento non è mai stato d'argento."
+    },
+    {
+      "block": "jp-kurama-kibune",
+      "text": "A Kibune il biglietto della fortuna è bianco: le parole appaiono quando lo si bagna."
+    },
+    {
+      "block": "jp-ohara",
+      "text": "Nel muschio di Sanzen-in ci sono piccole statue di pietra che sbucano e fanno sorridere."
+    },
+    {
+      "block": "jp-dotonbori",
+      "text": "Takoyaki vuol dire «polpo alla griglia», ma è una pallina di pastella con il polpo dentro."
+    },
+    {
+      "block": "jp-kaiyukan",
+      "text": "La vasca centrale del Kaiyukan è profonda nove metri e rappresenta l'oceano Pacifico."
+    },
+    {
+      "block": "jp-kasuga",
+      "text": "Le lanterne di Kasuga si accendono solo due volte l'anno, a febbraio e ad agosto."
+    },
+    {
+      "block": "jp-horyuji",
+      "text": "A Horyuji ci sono gli edifici di legno più antichi del mondo ancora in piedi."
+    },
+    {
+      "block": "jp-cicogne",
+      "text": "Anche l'aeroporto della zona di Kinosaki porta il nome della cicogna: Konotori."
+    },
+    {
+      "block": "jp-kinosaki",
+      "text": "In tutti i bagni pubblici di Kinosaki i tatuaggi sono ammessi: in Giappone è raro."
+    },
+    {
+      "block": "jp-garan",
+      "text": "Il giardino di pietre di Kongobuji è il più grande del Giappone: due draghi che escono dalle nuvole."
+    },
+    {
+      "block": "jp-okunoin",
+      "text": "Nella sala delle lanterne di Okunoin ne brillano più di diecimila, sempre."
+    },
+    {
+      "block": "jp-yunomine",
+      "text": "Tsuboyu è una delle pochissime terme Patrimonio dell'umanità in cui ci si può fare il bagno."
+    },
+    {
+      "block": "jp-nachi",
+      "text": "La scalinata di Daimon-zaka ha 267 gradini di pietra."
+    }
+  ],
+  "missions": [
+    {
+      "block": null,
+      "team": "La prima foto di gruppo in Giappone, con la faccia da fuso orario."
+    },
+    {
+      "block": null,
+      "solo": "Ringrazia qualcuno con «Arigatō gozaimasu» e un piccolo inchino."
+    },
+    {
+      "block": null,
+      "team": "Prima di cena dite tutti insieme «Itadakimasu!»."
+    },
+    {
+      "block": "jp-fushimi-inari",
+      "solo": "Trova una volpe di pietra e fotografala dal basso."
+    },
+    {
+      "block": "jp-kiyomizu",
+      "team": "Scegliete un getto d'acqua a testa: lunga vita, scuola o amore. Poi dite il perché."
+    },
+    {
+      "block": "jp-gion",
+      "solo": "Trova la casa più stretta di Gion."
+    },
+    {
+      "block": "jp-nijo",
+      "team": "Camminate sul pavimento dell'usignolo cercando di non farlo cantare."
+    },
+    {
+      "block": "jp-ryoanji",
+      "solo": "Siediti cinque minuti in silenzio davanti alle pietre."
+    },
+    {
+      "block": "jp-arashiyama",
+      "team": "Chiudete gli occhi e ascoltate il bambù nel vento."
+    },
+    {
+      "block": "jp-uji",
+      "solo": "Fotografa la sala della Fenice con la moneta da 10 yen davanti."
+    },
+    {
+      "block": "jp-todaiji",
+      "team": "Fate un inchino a un cervo e aspettate la risposta."
+    },
+    {
+      "block": "jp-dotonbori",
+      "team": "La foto con le braccia alzate davanti al corridore della Glico."
+    },
+    {
+      "block": "jp-himeji",
+      "solo": "Trova l'animale di mare sul tetto del castello."
+    },
+    {
+      "block": "jp-kinosaki",
+      "team": "Una foto tutti in yukata e zoccoli di legno."
+    },
+    {
+      "block": "jp-amanohashidate",
+      "solo": "Guarda il ponte del cielo tra le gambe. E fatti fotografare mentre lo fai."
+    },
+    {
+      "block": "jp-ine",
+      "team": "Contate le barche parcheggiate sotto le case."
+    },
+    {
+      "block": "jp-okunoin",
+      "solo": "Trova il monumento alle termiti: è sul sentiero moderno, quello verso la fermata Okunoin-mae."
+    },
+    {
+      "block": "jp-hosshinmon",
+      "team": "Trovate il punto da cui i pellegrini vedevano il santuario per la prima volta."
+    },
+    {
+      "block": "jp-yunomine",
+      "team": "Cuocete un uovo nell'acqua delle terme."
+    },
+    {
+      "block": null,
+      "team": "L'ultima foto prima del volo, con la cosa più strana che avete comprato."
+    }
+  ],
+  "bingo": [
+    "Volpe di pietra",
+    "Treno in orario al minuto",
+    "Distributore di bibite in un posto assurdo",
+    "Cervo che si inchina",
+    "Qualcuno in kimono",
+    "Un torii in mezzo al niente",
+    "Ciotola di ramen fumante",
+    "Gatto portafortuna",
+    "Lanterna rossa",
+    "Pioggia e ombrelli trasparenti",
+    "Bagno con troppi pulsanti",
+    "Insegna al neon con un animale",
+    "Monaco che cammina",
+    "Cibo finto in vetrina",
+    "Ponte a gobba",
+    "Statua con un bavaglino rosso"
+  ]
+}

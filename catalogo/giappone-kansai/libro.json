@@ -1,0 +1,254 @@
+{
+  "format": 2,
+  "style": "hr",
+  "cover": [
+    "Il libro delle storie",
+    "Leggende e curiosità del Kansai, un capitolo per luogo."
+  ],
+  "animal": {
+    "k": "volpe",
+    "testo": "Sul retro del libro, la volpe: è la messaggera di Inari, la divinità del riso, e a Fushimi la si incontra a ogni gradino."
+  },
+  "plates": {
+    "kiyomizu": [
+      "pagoda",
+      0
+    ],
+    "fushimi-inari": [
+      "torii",
+      0
+    ],
+    "gion": [
+      "gion",
+      0
+    ],
+    "nijo": [
+      "gion",
+      1
+    ],
+    "arashiyama": [
+      "bambu",
+      0
+    ],
+    "kinkakuji": [
+      "padiglione",
+      0
+    ],
+    "ryoanji": [
+      "padiglione",
+      1
+    ],
+    "ginkakuji": [
+      "padiglione",
+      1
+    ],
+    "kurama-kibune": [
+      "cedri",
+      0
+    ],
+    "uji": [
+      "padiglione",
+      0
+    ],
+    "castello-osaka": [
+      "castello",
+      1
+    ],
+    "sumiyoshi": [
+      "ponte",
+      0
+    ],
+    "shinsekai": [
+      "neon",
+      1
+    ],
+    "todaiji": [
+      "cervi",
+      0
+    ],
+    "himeji": [
+      "castello",
+      0
+    ],
+    "kinosaki": [
+      "terme",
+      0
+    ],
+    "cicogne": [
+      "cicogna",
+      0
+    ],
+    "amanohashidate": [
+      "pineta",
+      0
+    ],
+    "ine": [
+      "funaya",
+      0
+    ],
+    "garan": [
+      "pagoda",
+      1
+    ],
+    "okunoin": [
+      "cedri",
+      1
+    ],
+    "hongu": [
+      "torii",
+      1
+    ],
+    "hosshinmon": [
+      "cedri",
+      1
+    ],
+    "yunomine": [
+      "terme",
+      1
+    ],
+    "nachi": [
+      "nachi",
+      0
+    ]
+  },
+  "chapters": {
+    "kiyomizu": {
+      "t": "Tre getti d'acqua",
+      "s": "Il tempio nacque nel 780 accanto a una cascata, e dall'acqua pura prese il nome. Oggi l'acqua scende in tre getti: uno dà lunga vita, uno fortuna a scuola, uno in amore. Si beve con una tazza dal manico lungo. Ma chi beve da tutti e tre passa per ingordo.",
+      "f": "Al santuario Jishu, dietro il tempio, due pietre stanno a 18 metri l'una dall'altra: si dice che chi va dall'una all'altra a occhi chiusi avrà fortuna in amore.",
+      "checked": true
+    },
+    "fushimi-inari": {
+      "t": "Le volpi messaggere",
+      "s": "Inari è la divinità del riso, e le volpi portano i suoi messaggi: per questo ce ne sono di pietra dappertutto. Il santuario è più antico di Kyoto capitale, che è del 794. Ogni torii è il regalo di una persona o di un'azienda, e sul retro c'è scritto il suo nome.",
+      "f": "Un portale piccolo si dona a partire da circa 400.000 yen, uno grande più di un milione.",
+      "checked": true
+    },
+    "gion": {
+      "t": "Case strette, tasse basse",
+      "s": "Le botteghe di Gion sono larghe cinque o sei metri e lunghe fino a venti. Non è un gusto strano: un tempo le tasse si pagavano sulla larghezza della facciata, e i mercanti costruivano in profondità.",
+      "f": "A Kyoto le geisha si chiamano geiko, e le ragazze che imparano maiko.",
+      "checked": true
+    },
+    "nijo": {
+      "t": "Il pavimento che fa la guardia",
+      "s": "Lo shogun Tokugawa Ieyasu volle il castello nel 1603; i palazzi li finì il nipote Iemitsu, ventitré anni dopo. I corridoi cigolano a ogni passo, e il suono fa pensare a un usignolo: chi arrivava di nascosto si faceva sentire.",
+      "checked": true
+    },
+    "arashiyama": {
+      "t": "Il giardino che non è cambiato",
+      "s": "I palazzi di Tenryuji sono bruciati e rinati più volte. Il giardino no: è ancora quello pensato da Muso Soseki, monaco, giardiniere e primo abate del tempio. Ha messo uno stagno, delle rocce e dei pini, e ha usato le montagne come sfondo.",
+      "f": "Il ponte Togetsukyo vuol dire «ponte che attraversa la luna».",
+      "checked": true
+    },
+    "kinkakuji": {
+      "t": "Il monaco che bruciò l'oro",
+      "s": "Era la villa di riposo dello shogun Yoshimitsu, che alla sua morte la volle tempio. Il fuoco l'ha distrutto più volte: in guerra, e l'ultima nel 1950, quando un monaco fanatico lo incendiò. Cinque anni dopo era di nuovo in piedi, con i due piani più alti coperti d'oro.",
+      "f": "I tre piani hanno tre stili diversi: palazzo, casa di samurai e tempio zen.",
+      "checked": true
+    },
+    "ryoanji": {
+      "t": "La pietra che manca",
+      "s": "Quindici pietre sulla ghiaia. Contale: ne vedi al massimo quattordici. Spostati, e un'altra si nasconde. Nessuno sa con certezza chi l'ha pensato, né che cosa vuol dire. Ognuno ci trova quello che cerca.",
+      "checked": true
+    },
+    "ginkakuji": {
+      "t": "L'argento che non c'è",
+      "s": "Lo shogun Yoshimasa volle una villa come quella d'oro del nonno. D'argento però non lo fu mai. Il nome forse nacque più tardi, per distinguerla dall'altra; o forse dalla luna, che sulla lacca nera delle pareti faceva un riflesso d'argento.",
+      "f": "Lungo il canale qui vicino il filosofo Nishida Kitaro meditava camminando.",
+      "checked": true
+    },
+    "kurama-kibune": {
+      "t": "La dea che risalì il fiume",
+      "s": "Una dea partì da Osaka su una barca gialla e risalì il fiume fino ai monti di Kyoto. Dove la barca si fermò nacque il santuario di Kibune, dedicato all'acqua e alla pioggia. La barca, dicono, è ancora lì, sepolta sotto una grande roccia.",
+      "checked": true
+    },
+    "uji": {
+      "t": "La villa diventata paradiso",
+      "s": "Nel 998 era la casa di campagna di Fujiwara no Michinaga, un politico potentissimo. Suo figlio ne fece un tempio e nel 1053 aggiunse una sala con due fenici sul tetto.",
+      "f": "Tieni una moneta da 10 yen davanti agli occhi: è lei.",
+      "checked": true
+    },
+    "castello-osaka": {
+      "t": "Il sogno di Hideyoshi",
+      "s": "Hideyoshi voleva qui il centro di un Giappone unito, e fece il castello più grande del suo tempo. Dopo la sua morte i Tokugawa lo distrussero, poi lo rifecero sopra il vecchio; un fulmine bruciò la torre. Quella di oggi è del 1931 e ha resistito alle bombe.",
+      "f": "Le mura di Hideyoshi erano ancora lì, sepolte: le hanno ritrovate negli anni Cinquanta.",
+      "checked": true
+    },
+    "sumiyoshi": {
+      "t": "La gobba sull'acqua",
+      "s": "Prima di un viaggio per mare si veniva a Sumiyoshi a chiedere protezione. Il ponte Sorihashi è alto e curvo come una gobba. I santuari sono fatti come prima che arrivassero i modelli dal continente.",
+      "checked": true
+    },
+    "shinsekai": {
+      "t": "Parigi a metà, New York a metà",
+      "s": "Nel 1912 Osaka volle un quartiere del futuro: a nord come Parigi, con una torre presa dalla Tour Eiffel, a sud come Coney Island. La prima torre sparì durante la guerra; quella di adesso è del 1956.",
+      "checked": true
+    },
+    "todaiji": {
+      "t": "Il buco nel pilastro",
+      "s": "Il tempio era così potente che nel 784 spostarono la capitale lontano da Nara. Nella sala del grande Buddha un pilastro ha un buco grande come la sua narice. Chi riesce a passarci avrà l'illuminazione nella prossima vita.",
+      "f": "I cervi del parco sono considerati messaggeri degli dei.",
+      "checked": true
+    },
+    "himeji": {
+      "t": "L'airone che non si è mai bruciato",
+      "s": "Lo chiamano il castello dell'airone bianco. Finito nel 1609, è passato intero attraverso guerre e terremoti. I cortili, le porte e i vicoli girano su se stessi: chi attaccava si perdeva, e intanto dall'alto lo guardavano.",
+      "checked": true
+    },
+    "kinosaki": {
+      "t": "La cicogna e il santo",
+      "s": "Una cicogna ferita si bagnava sempre nello stesso punto, finché guarì: lì sotto c'era l'acqua calda. Un'altra leggenda parla di un santo che pregò mille giorni per farla uscire. Un tempo, prima dei bagni, si passava dal suo tempio.",
+      "checked": true
+    },
+    "cicogne": {
+      "t": "Trentasei anni dopo",
+      "s": "Nel 1971 morì l'ultima cicogna del Giappone, proprio da queste parti. Allora arrivarono delle cicogne dalla Russia, e i contadini cambiarono il modo di lavorare i campi, perché tornassero rane e pesci. Nel maggio 2007 un pulcino è nato di nuovo in natura.",
+      "checked": true
+    },
+    "amanohashidate": {
+      "t": "Il mondo a testa in giù",
+      "s": "Al parco di Kasamatsu, sull'altra riva, ci si gira di spalle alla baia, ci si china e si guarda tra le gambe. Lo fanno da più di mille anni, e si chiama matanozoki. A testa in giù la striscia di pini diventa un ponte verso il cielo.",
+      "f": "Alcuni pini hanno un nome: uno è «la coppia».",
+      "checked": true
+    },
+    "ine": {
+      "t": "Il garage sull'acqua",
+      "s": "A Ine la macchina di casa è una barca. Le funaya hanno la porta sul mare: sotto si ormeggia, sopra ci sono le stanze. Sono più di duecento, una accanto all'altra lungo la baia.",
+      "checked": true
+    },
+    "garan": {
+      "t": "Lo strumento sul pino",
+      "s": "Prima di tornare dalla Cina, il monaco Kobo Daishi lanciò verso il Giappone il suo sankosho, uno strumento sacro a tre punte. Anni dopo, cercando il posto per il suo monastero, lo trovò tra i rami di un pino, qui a Koyasan. Il pino c'è ancora, accanto alla pagoda.",
+      "checked": true
+    },
+    "okunoin": {
+      "t": "Il monaco che non è morto",
+      "s": "In fondo al cimitero più grande del Giappone c'è il mausoleo di Kobo Daishi. Per i fedeli non è morto: medita, e aspetta il Buddha del futuro. Per questo tanti hanno voluto la tomba qui vicino, monaci e signori della guerra.",
+      "f": "C'è anche un monumento alle termiti, voluto da una ditta che le elimina.",
+      "checked": true
+    },
+    "hongu": {
+      "t": "Il santuario che traslocò",
+      "s": "Kumano Hongu stava in un posto che si allagava. Nel 1889, dopo le alluvioni, lo portarono un chilometro più in là. Al vecchio posto hanno messo un torii di 33 metri, il più grande del mondo.",
+      "f": "Tra i pellegrini diretti a Kumano c'erano anche nobili e membri della famiglia imperiale.",
+      "checked": true
+    },
+    "hosshinmon": {
+      "t": "La porta del risveglio",
+      "s": "Hosshinmon è la porta del risveglio: da qui comincia la terra sacra. Più avanti, a Fushiogami, i pellegrini vedevano da lontano il santuario per la prima volta, e cadevano in ginocchio a pregare.",
+      "checked": true
+    },
+    "yunomine": {
+      "t": "Oguri torna in vita",
+      "s": "Oguri Hangan era malato e senza forze. Lo portarono fino alla piccola vasca di Tsuboyu, lo immersero nell'acqua calda, e tornò in vita. Il teatro kabuki racconta ancora la sua storia, e quella della principessa Terute.",
+      "f": "Queste terme si conoscono da circa 1800 anni.",
+      "checked": true
+    },
+    "nachi": {
+      "t": "Prima dei templi, l'acqua",
+      "s": "Prima dei santuari e delle preghiere scritte, qui la gente venerava la cascata. Poi sono arrivati lo shintoismo e il buddismo, e per secoli tempio e santuario sono stati una cosa sola. Li separarono nell'Ottocento, ma stanno ancora fianco a fianco.",
+      "checked": true
+    }
+  }
+}
