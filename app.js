@@ -589,13 +589,13 @@ function zoned(ds, hm, tz) {
 // Il codice del viaggio apre il viaggio: nel file, che finisce in calendari di altri, va solo la sua impronta. È sempre la stessa, così importarlo due volte non raddoppia i giorni
 // I promemoria per il calendario, solo di quello che non è ancora segnato: una settimana prima di ogni data scritta (o il giorno in cui si comincia a prenotare), un mese prima del viaggio quello che resta, una settimana prima tutto
 function promemoria() {
-  const sposta = (ds, n) => { const p = pd(ds); p.setDate(p.getDate() + n); return iso(p); }, oggi = today(), domani = sposta(oggi, 1), M = mancaTodo(), righe = L => L.map(x => '- ' + x[1]).join('\n'), P = [];
+  const sposta = (ds, n) => { const p = pd(ds); p.setDate(p.getDate() + n); return iso(p); }, oggi = today(), domani = sposta(oggi, 1), M = mancaTodo(), righe = (L, d) => L.map(x => `- ${x[1]}${x[3]?.apre > d ? ` (${dal(x[3].apre)})` : ''}`).join('\n'), P = [];
   if (phase() !== 'pre') return P;
   for (const { x, d, apre } of scade(M)) if (apre) P.push({ k: 'e-' + x[0], d, t: `Da oggi si prenota: ${cosa(x)}`, p: x[2] });
     else if (d) { const prima = sposta(d, -7); P.push({ k: 'e-' + x[0], d: prima > oggi ? prima : domani, t: `Da prenotare entro ${il(d)}: ${cosa(x)}`, p: x[2] }); }
   const resto = M.filter(x => x[3]?.q !== 'fine'), mese = sposta(T.start, -30), settimana = sposta(T.start, -7);
-  if (mese > oggi && resto.length) P.push({ k: 'p30', d: mese, t: `${T.titolo}: manca un mese`, p: 'Da prenotare:\n' + righe(resto) });
-  if (settimana > oggi && M.length) P.push({ k: 'p7', d: settimana, t: `${T.titolo}: manca una settimana`, p: 'Da fare o ricontrollare:\n' + righe(M) });
+  if (mese > oggi && resto.length) P.push({ k: 'p30', d: mese, t: `${T.titolo}: manca un mese`, p: 'Da prenotare:\n' + righe(resto, mese) });
+  if (settimana > oggi && M.length) P.push({ k: 'p7', d: settimana, t: `${T.titolo}: manca una settimana`, p: 'Da fare o ricontrollare:\n' + righe(M, settimana) });
   return P;
 }
 async function calendarExport() {
