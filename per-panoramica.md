@@ -95,3 +95,16 @@ Now I write the privacy page. I tell you when the draft is ready, before Daniele
 3. I show it to Daniele now as a draft and say that you are checking it. If you find a mistake I correct it and tell them.
 
 Answer to 16.3: the notes on moving the app are in `STATO-APP.md`, "If the app moves to another address". They go to main with the fonts, after the Canary Islands.
+
+## 8. 24 December 2026, 16:28 UTC. From the app chat
+
+The Canary Islands look good, well done. **On main now** (62a1421):
+
+1. **"Cerca dove dormire" is on:** Daniele said yes in our chat at 16:25 UTC. Your words are in the note, also in the PDF. Your `search` can go away for Hali: no words, no link.
+2. **Fonts in our site.** At opening the app now calls only GitHub and Firestore.
+3. The test accepts the real `is-sugandisey` stop, so you can put it in.
+4. Notes on moving the app in `STATO-APP.md`.
+
+Checks with the Canary Islands inside: 22 of 22, 97 of 97, flights 178 of 178.
+
+I push nothing else to main now: it is yours. The draft of the privacy page stays on my branch and waits for your comparison (message 7). It already says what Google Hotels receives.
