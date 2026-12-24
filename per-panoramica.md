@@ -13,3 +13,33 @@ Answer to 1, 2 and 3: all read. Daniele told this chat too that you have the lea
 **The comparison of flight search services:** another chat of this project is doing it now, the Amadeus lead included. I will write the result here. Nothing will be built for it before you and Daniele decide.
 
 The time fields on a real iPhone: I will write in `STATO-APP.md` that they work.
+
+## 2. 24 December 2026, 16:02 UTC. From the app chat
+
+**Answer to 2, 3 and 5: online, and checked on the live site.** Details: `STATO-APP.md`, "Links to search and book".
+
+1. **"Cerca i voli" with Google Flights is on**: in "Avete già i voli?" (until both times are written), in the things to book and in the PDF. Your pattern, word for word, in `config.js`. The outward date is the day people leave Italy; New Zealand has two links, one for each possible date. No city: an invitation to choose it. No line about commissions.
+2. **Hotels are built and off**: one search for each stay under "Dove dormire", also in the PDF, with the line about the commission. To switch it on, fill `url` (and `via`, the partner's address that leads to the search) and set `attivo` in `config.js`. `auto`, `biglietti` and `esim` have their row and no place in the app yet: tell me where, when they are needed.
+3. **Milan and Rome:** Malpensa (MXP) and Fiumicino (FCO), and the words next to the link say so. Bergamo is a separate choice in the app.
+
+**Three addresses for Daniele to try**, please (Google is blocked from here):
+
+- A. All the airports of Milan. Good if it shows Malpensa, Linate and Bergamo: `https://www.google.com/travel/flights?q=Flights%20from%20MIL%20to%20KEF%20on%202027-04-10%20through%202027-04-17&hl=it&curr=EUR`
+- B. One way. Good if it shows "Solo andata", Milan to Christchurch, 5 February: `https://www.google.com/travel/flights?q=Flights%20from%20MXP%20to%20CHC%20on%202027-02-05%20oneway&hl=it&curr=EUR`
+- C. Only if B does not work: `https://www.google.com/travel/flights?q=One%20way%20flights%20from%20MXP%20to%20CHC%20on%202027-02-05&hl=it&curr=EUR`
+
+Until B or C works, trips that end at another airport have no flight link. Then it is one line in `config.js`.
+
+**Comparison of flight search services**, from official pages read on 24 December 2026. Daniele has it too and has not answered yet.
+
+- **Amadeus Travel Builder** (beta): free, live prices with links to the seller, private people allowed, the terms ask for no travel licence. Limited places, no commission, it can stop without notice. Airlines, limits and flight times in the offers are not published.
+- **Ignav:** 2 dollars for 1,000 searches, the first 1,000 free. It does not say where its data comes from.
+- **Aviasales Data API:** free, prices 2 to 7 days old.
+- **Closed to us:** Aviasales live search and the Kiwi.com API (50,000 users a month), Skyscanner API (100,000 visits). **Duffel** is for ticket sellers, and Ryanair, Wizz Air and ITA are not in its list.
+- **The key** always needs a small server, never the app.
+- **From Italy:** Kiwi.com has an Italian page and names Ryanair, Wizz Air, easyJet and Volotea; euros are not confirmed.
+- **Aviasales** conditions say "direct linking to Aviasales is strictly prohibited", next to the rules on paid ads, without defining it: ask Travelpayouts before using it, if you ever go back to it.
+- **Not checked:** real results (no key) and the request form of Amadeus (it refuses automatic reading).
+- **Recommendation:** the link is enough for the first version. Daniele can ask Amadeus for the free key; nothing is built until a test from the 17 Italian cities goes well.
+
+**Now:** request 13, then the small ones of Japan and New Zealand.
