@@ -184,6 +184,78 @@
       "url": "https://unsplash.com/photos/5Tm4JG-nfDY",
       "w": 1024,
       "h": 683
+    },
+    "arnarstapi": {
+      "author": "Giuseppe Milo",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/giuseppemilo/37602191092",
+      "w": 1024,
+      "h": 576
+    },
+    "djupalonssandur": {
+      "author": "Giuseppe Milo",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/giuseppemilo/34713116805",
+      "w": 1023,
+      "h": 682
+    },
+    "gardar": {
+      "author": "Teo Romera",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/teosaurio/7852321854",
+      "w": 1024,
+      "h": 768
+    },
+    "fjadrargljufur": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/2684866350",
+      "w": 1024,
+      "h": 723
+    },
+    "reynisfjara": {
+      "author": "Giuseppe Milo",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/giuseppemilo/33587041124",
+      "w": 1023,
+      "h": 682
+    },
+    "seljalandsfoss": {
+      "author": "Giuseppe Milo",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/87690240@N03/34130811011",
+      "w": 1024,
+      "h": 576
+    },
+    "sugandisey": {
+      "author": "David Stanley",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/davidstanleytravel/52381772326",
+      "w": 1024,
+      "h": 768
+    },
+    "glaumbaer": {
+      "author": "Bernd Thaller",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/bernd_thaller/47551407502",
+      "w": 1024,
+      "h": 576
+    },
+    "gjain": {
+      "author": "Giuseppe Milo",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/giuseppemilo/34443306951",
+      "w": 1023,
+      "h": 682
     }
   }
 }
