@@ -168,9 +168,9 @@ async function viaggio(id) {
       <div class="in">${d.over_limit ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.over_limit)}</p>` : ''}${d.programma.length ? `<ul class="ptappe">${d.programma.map(x => x.l ? passaggio(x) : tappa(x)).join('')}</ul>` : `<p class="mute">${{ arrival: 'Giorno di arrivo.', departure: 'Giorno di rientro.', transfer: 'Giorno di trasferimento.' }[d.kind] || ''}</p>`}
       ${d.via.length ? `<p class="small mute">Tolto dal programma: ${esc(nomi(d.via))}.</p>` : ''}${d.plan_b ? `<p class="small"><b>Piano B:</b> ${esc(d.plan_b)}</p>` : ''}</div></details>`;
   };
-  const date = C.partenze(route, D, rr, oggi(), R());
-  prova = { id, route, D, date, r: rr };
-  const lontano = date.length && C.lontano(D.dest.timezone, date[0]), arrivo = D.dest.airports.find(x => x.code === route.airport).name;
+  const lontano = C.lontano(D.dest.timezone, oggi()), arrivo = D.dest.airports.find(x => x.code === route.airport).name;
+  const date = C.partenze(route, D, rr, lontano ? C.piu(oggi(), 2) : oggi(), R());
+  prova = { id, route, D, date, r: rr, lontano };
   mostra(`<a class="btn ghost indietro" href="#proposte">Tutte le proposte</a><div class="pfoto grande">${testata(o, 'h2')}</div><p class="credit">${credito(o, o.route.photo)}</p>
     <p>${esc(o.route.text)}</p>${fatti(o)}
     ${o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
@@ -180,8 +180,8 @@ async function viaggio(id) {
     ${s.mesi?.length > 1 ? `<h2>In che mese?</h2><p class="small mute">Questo viaggio va bene ${esc(neiMesi(s.mesi))}. Cambiando mese possono cambiare il clima e qualche tappa.</p>
     <div class="chips wrap" role="group" aria-label="Mese del viaggio">${s.mesi.map(m => `<button type="button" data-mese="${m}" aria-pressed="${m === rr.mese}">${esc(maiu(A.MESI[m - 1]))}</button>`).join('')}</div>` : ''}<h2>Giorno per giorno</h2>${o.days.map(giorno).join('')}
     ${date.length ? `<form class="box parti" data-parti><h2>Gli ultimi dettagli</h2>
-      <p class="small mute">Per questo viaggio si può ${lontano ? 'arrivare' : 'partire'} ${esc(con('dal', date[0]))} ${esc(con('al', date.at(-1)))}.${lontano ? ' ' + C.PRIMA : ''}</p>
-      <label for="parti">${lontano ? `Giorno di arrivo a ${esc(arrivo)}` : 'Giorno di partenza'}</label><input id="parti" type="date" required value="${sabato(date)}" min="${date[0]}" max="${date.at(-1)}">
+      <p class="small mute">Per questo viaggio si può ${lontano ? 'arrivare' : 'partire'} ${esc(con('dal', date[0]))} ${esc(con('al', date.at(-1)))}.${lontano ? ' Il giorno 1 è quello di arrivo: dall\'Italia si parte uno o due giorni prima.' : ''}</p>
+      <label for="parti">${lontano ? `Giorno di arrivo a ${esc(arrivo)}` : 'Giorno di partenza'}</label><input id="parti" type="date" required value="${sabato(date)}" min="${date[0]}" max="${date.at(-1)}">${lontano ? '<p class="small" id="prima" aria-live="polite"></p>' : ''}
       <label id="lquanti">In quanti siete?</label><div class="conta" role="group" aria-labelledby="lquanti"><button type="button" data-conta="-1" aria-label="Una persona in meno">−</button><output id="quanti" aria-live="polite"></output><button type="button" data-conta="1" aria-label="Una persona in più">+</button></div>
       <label for="citta">Da quale città?</label><select id="citta" required><option value="">Scegli</option>${[...Object.entries(A.CITTA), ['altra', 'Un\'altra, o non lo so ancora']].map(([k, n]) => `<option value="${k}"${k === chi.citta ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
       <p class="small mute" id="conto"></p>
@@ -190,8 +190,15 @@ async function viaggio(id) {
       <button class="btn wide" type="submit">Crea il mio viaggio</button>
       <p class="small mute">Si apre come un'app, con mappa, foto, storie e giochi. Non servono nome, email o numero.</p></form>`
     : `<div class="nota">Con queste risposte non c'è un giorno di partenza adatto a ${esc(A.MESI[rr.mese - 1])}: il viaggio finirebbe in un mese in cui non si può fare.</div>`}`);
-  conta();
+  conta(); prima();
 }
+
+// Mete lontane: il giorno scelto è l'arrivo, qui si dice quando partire dall'Italia
+function prima() {
+  const p = box.querySelector('#prima'), g = box.querySelector('#parti')?.value;
+  if (p) p.textContent = prova.date.includes(g) ? `Dall'Italia parti ${C.partenza(g)}.` : '';
+}
+box.addEventListener('input', e => { if (e.target.id === 'parti') prima(); });
 
 // In quanti: si ricorda per la prossima volta. Il totale si dice solo se il costo al giorno è noto
 function conta(piu = 0) {

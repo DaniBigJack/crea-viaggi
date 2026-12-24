@@ -6,7 +6,7 @@
   const mese = s => Number(s.slice(5, 7));
   const data = (s, o = { day: 'numeric', month: 'long' }) => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { ...o, timeZone: 'UTC' });
   // "il 12 giugno", ma "l'8 giugno" e "dall'11 giugno"
-  const con = (prep, s, o) => { const t = data(s, o); return /^(8|11)\b/.test(t) ? { il: 'l\'', al: 'all\'', dal: 'dall\'' }[prep] + t : prep + ' ' + t; };
+  const con = (prep, s, o) => { const t = data(s, o).replace(/^1 /, '1° '); return /^(8|11)\b/.test(t) ? { il: 'l\'', al: 'all\'', dal: 'dall\'' }[prep] + t : prep + ' ' + t; };
   const Maiu = s => s[0].toUpperCase() + s.slice(1);
   const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m % 60; return [o && o + ' h', r && r + ' min'].filter(Boolean).join(' '); };
   const euro = n => n.toLocaleString('it-IT', { maximumFractionDigits: 2 }) + ' €';
@@ -41,9 +41,10 @@
   // Dove l'orologio è molto avanti (Asia, Oceania) si arriva una o due date dopo: il giorno 1 è quello di arrivo, non di partenza
   function lontano(tz, giorno) {
     const t = new Date(giorno + 'T12:00Z'), ora = z => Date.parse(t.toLocaleString('sv-SE', { timeZone: z }).replace(' ', 'T') + 'Z');
-    return (ora(tz) - ora('Europe/Rome')) / 36e5 >= 5;
+    return (ora(tz) - ora('Europe/Rome')) / 36e5 >= 4;
   }
-  const PRIMA = 'L\'aereo dall\'Italia parte uno o due giorni prima.';
+  // "il 4 o il 5 febbraio": quando si parte dall'Italia per arrivare quel giorno in una meta lontana
+  const partenza = giorno => { const [a, b] = [piu(giorno, -2), piu(giorno, -1)]; return `${con('il', a, mese(a) === mese(b) ? { day: 'numeric' } : undefined)} o ${con('il', b)}`; };
 
   // Minuti e km in auto di ogni giorno, con le stesse regole del validatore (Move-To in valida.ps1)
   function guida(giorni, route, D, tempi, vicino) {
@@ -107,6 +108,7 @@
     const N = a.days.length, giorno = i => piu(v.start, i), G = guida(a.days, route, D, tempi, regole.limits.local_min);
     const citta = A.CITTA[v.citta], quanti = v.persone && (v.persone === 1 ? '1 persona' : v.persone + ' persone');
     const porto = c => d0.airports.find(x => x.code === c), arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);
+    const via = lontano(d0.timezone, v.start) && partenza(v.start);
     const inAuto = G.map(g => AUTO.includes(g.modo)), dentro = new Map(a.days.flatMap((d, i) => d.tappe.map(t => [t.b.id, i])));
     const tutte = a.days.flatMap(d => d.tappe.map(t => t.b)), passaggi = a.days.flatMap((d, i) => d.programma.filter(x => x.l).map(x => ({ ...x, i })));
 
@@ -127,7 +129,7 @@
 
     const days = a.days.map((d, i) => {
       const stops = d.programma.map(x => x.b ? tappa(x, D) : passaggio(x, D)), g = G[i];
-      if (!i) stops.unshift({ n: 'Arrivo a ' + arrivo.name, c: 'volo', ll: arrivo.ll, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.`, s: 'check', why: 'giorno e orario del volo' });
+      if (!i) stops.unshift({ n: 'Arrivo a ' + arrivo.name, c: 'volo', ll: arrivo.ll, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.${via ? ` Dall'Italia si parte ${via}.` : ''}`, s: 'check', why: 'giorno e orario del volo' });
       if (i === N - 1) stops.push({ n: 'Rientro da ' + rientro.name, c: 'volo', ll: rientro.ll, p: `${inAuto[i] ? 'Riconsegna dell\'auto e volo' : 'Volo'} di ritorno${citta ? ' per ' + citta : ''}.`, s: 'check', why: 'giorno e orario del volo' });
       const base = d.base && D.bases[d.base];
       return {
@@ -143,7 +145,7 @@
     days.forEach((d, i) => { const u = notti[notti.length - 1]; if (!d.base) return; if (u && u.base === d.base && u.a === i) u.a = i + 1; else notti.push({ base: d.base, da: i, a: i + 1 }); });
     const ultima = inAuto.lastIndexOf(true), prima = inAuto.indexOf(true), quando = (x, z) => `${Maiu(con('dal', giorno(x)))} ${con('al', giorno(z))}`;
     const todo = [
-      ['volo', 'Prenotare i voli', `Arrivo a ${arrivo.name} ${con('il', v.start)}, rientro da ${rientro.name} ${con('il', giorno(N - 1))}${quanti ? ', ' + quanti : ''}.${lontano(d0.timezone, v.start) ? ' ' + PRIMA : ''}${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`],
+      ['volo', 'Prenotare i voli', `${via ? `Partenza dall'Italia ${via}, arrivo` : 'Arrivo'} a ${arrivo.name} ${con('il', v.start)}, rientro da ${rientro.name} ${con('il', giorno(N - 1))}${quanti ? ', ' + quanti : ''}.${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`],
       ...(d0.entry ? [] : [['ingresso', 'Controllare le regole d\'ingresso', `${d0.country}: documenti, visto, salute e sicurezza su viaggiaresicuri.it`]]),
       ...(prima < 0 ? [] : [['auto', a.days.some((d, i) => G[i].modo === '4x4') ? 'Prenotare il 4x4' : 'Prenotare l\'auto', quando(prima, ultima) + (v.persone > 3 ? `, con posto per ${quanti} e i bagagli` : '')]]),
       ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided'))]] : []),
@@ -178,6 +180,6 @@
     };
   }
 
-  const api = { componi, problema, partenze, con, guida, guidaTesto, lontano, PRIMA };
+  const api = { componi, problema, partenze, piu, con, guida, guidaTesto, lontano, partenza };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);

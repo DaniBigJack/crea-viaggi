@@ -81,6 +81,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const lontane = ['Pacific/Auckland', 'Asia/Tokyo', 'Europe/Oslo', 'Atlantic/Reykjavik', 'Africa/Casablanca', 'America/Costa_Rica'].filter(z => C.lontano(z, '2027-02-06') || C.lontano(z, '2027-07-06'));
   prova('mete lontane: solo dove si arriva una o due date dopo', lontane.join() === 'Pacific/Auckland,Asia/Tokyo', lontane);
 
+  prova('mete lontane: i giorni in cui partire dall\'Italia', C.partenza('2027-02-06') === 'il 4 o il 5 febbraio' && C.partenza('2027-02-09') === 'il 7 o l\'8 febbraio' && C.partenza('2027-03-02') === 'il 28 febbraio o il 1° marzo', ['2027-02-06', '2027-02-09', '2027-03-02'].map(C.partenza));
+
   // Con tante destinazioni le proposte restano veloci
   const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };
   let lento = 0; for (const rr of [{ mese: 0, giorni: 5, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }, { mese: 11, giorni: 5, budget: 0, clima: 2, selvaggio: 1, fatica: 1 }, { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 }, { mese: 2, giorni: 4, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }]) { const z = performance.now(); A.proponi(tante, rr).length || A.quasi(tante, rr); lento = Math.max(lento, performance.now() - z); }
