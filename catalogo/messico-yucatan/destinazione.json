@@ -530,7 +530,7 @@
   ]
  ],
  "entry": {
-  "documents": "Serve il passaporto, valido ancora almeno sei mesi dall'arrivo. Il controllo può chiedere la prenotazione dell'alloggio, il volo d'uscita e i mezzi per il soggiorno: si tengono a portata di mano. Con uno scalo negli Stati Uniti serve l'ESTA, in Canada l'eTA, anche solo per il transito. Le sigarette elettroniche e le ricariche non si possono portare.",
+  "documents": "Serve il passaporto, valido ancora almeno sei mesi dall'arrivo. Il controllo può chiedere la prenotazione dell'alloggio, il volo d'uscita e i mezzi per il soggiorno: si tengono a portata di mano. Con uno scalo negli Stati Uniti serve l'ESTA, anche solo per il transito; con uno scalo in Canada si controlla se serve l'eTA. Le sigarette elettroniche e le ricariche non si possono portare.",
   "visa": "Non serve per turismo fino a 180 giorni, ma i giorni li decide il controllo: si legge subito il timbro o il biglietto dei varchi elettronici e lo si conserva fino all'uscita. In Quintana Roo si paga anche la tassa Visitax, circa 15-21 dollari a persona: spesso la raccoglie l'albergo, altrimenti solo sul sito ufficiale.",
   "health": "Nessuna vaccinazione obbligatoria. Ci sono dengue in forte aumento, chikungunya e Zika: ci si protegge dalle zanzare. Non si beve l'acqua del rubinetto, si evitano ghiaccio e cibo di strada. Le cure private costano moltissimo: serve un'assicurazione con spese mediche e rimpatrio.",
   "safety": "A Cancún, Playa del Carmen e Tulum sono frequenti i furti di soldi e documenti. Si usano solo taxi dell'aeroporto, dell'albergo o delle stazioni ufficiali. In auto si viaggia solo di giorno, sulle strade principali: la costiera Cancún-Tulum ha spesso incidenti. In lagune e mangrovie vivono coccodrilli: si nuota solo dove è permesso. L'uso di droga è reato.",
@@ -541,7 +541,7 @@
    "https://www.gov.uk/foreign-travel-advice/mexico/health",
    "https://caribemexicano.travel/informacion-de-viaje",
    "https://www.cbp.gov/travel/international-visitors/esta/frequently-asked-questions-about-visa-waiver-program-vwp-and-electronic-system-travel",
-   "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit.html"
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/CAN.pdf"
   ],
   "checked_at": "2026-12-24",
   "border": true
