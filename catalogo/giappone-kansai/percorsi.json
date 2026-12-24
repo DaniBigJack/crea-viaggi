@@ -1,0 +1,606 @@
+{
+  "format": 2,
+  "routes": [
+    {
+      "id": "jp-kyoto-nara-osaka",
+      "name": "Kyoto, Nara e Osaka",
+      "text": "Il primo viaggio in Giappone, con calma: quattro notti a Kyoto tra templi e portali rossi, una a Nara con i cervi, due a Osaka per le luci e il cibo. Treni brevi, pochi cambi di albergo.",
+      "photo": "fushimi-inari",
+      "months": [
+        3,
+        4,
+        5,
+        10,
+        11,
+        12
+      ],
+      "difficulty": 2,
+      "wild": 1,
+      "vehicle": "public",
+      "airport": "KIX",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per treni e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo e treno per Kyoto",
+          "art": "arrivo",
+          "base": "kyoto",
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "jp-treno-kix-kyoto",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Kyoto, il primo giorno piano piano",
+          "art": "pagoda",
+          "base": "kyoto",
+          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno leggero, senza treni e senza sveglia.",
+          "stops": [
+            {
+              "block": "jp-kiyomizu",
+              "at": "10:00"
+            },
+            {
+              "block": "jp-gion",
+              "at": "16:30"
+            }
+          ]
+        },
+        {
+          "title": "I mille portali e il castello che canta",
+          "art": "torii",
+          "base": "kyoto",
+          "stops": [
+            {
+              "block": "jp-fushimi-inari",
+              "at": "07:30"
+            },
+            {
+              "block": "jp-nijo",
+              "at": "13:30"
+            }
+          ]
+        },
+        {
+          "title": "Bambù, pietre e oro",
+          "art": "bambu",
+          "base": "kyoto",
+          "stops": [
+            {
+              "block": "jp-arashiyama",
+              "at": "08:30"
+            },
+            {
+              "block": "jp-ryoanji",
+              "at": "13:30"
+            },
+            {
+              "block": "jp-kinkakuji",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Il tè di Uji, poi Nara",
+          "art": "padiglione",
+          "base": "nara",
+          "stops": [
+            {
+              "block": "jp-uji",
+              "at": "09:30"
+            },
+            {
+              "link": "jp-treno-uji-nara",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "I cervi di Nara e le luci di Osaka",
+          "art": "cervi",
+          "base": "osaka",
+          "stops": [
+            {
+              "block": "jp-todaiji",
+              "at": "08:30"
+            },
+            {
+              "block": "jp-kasuga",
+              "at": "11:15"
+            },
+            {
+              "link": "jp-treno-nara-osaka",
+              "at": "15:00"
+            },
+            {
+              "block": "jp-dotonbori",
+              "at": "18:00"
+            }
+          ]
+        },
+        {
+          "title": "Osaka, tra il castello e la torre",
+          "art": "castello",
+          "base": "osaka",
+          "stops": [
+            {
+              "block": "jp-castello-osaka",
+              "at": "10:00"
+            },
+            {
+              "block": "jp-shinsekai",
+              "at": "16:30"
+            }
+          ]
+        },
+        {
+          "title": "Il volo da Osaka",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "link": "jp-treno-kix-osaka",
+              "at": "09:00",
+              "back": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jp-neve-terme-castelli",
+      "name": "Neve, terme e castelli",
+      "text": "Il Giappone d'inverno: il castello bianco di Himeji, i bagni caldi di Kinosaki con la neve, le case sull'acqua di Ine e i templi di Kyoto nell'aria fredda e limpida.",
+      "photo": "kinosaki",
+      "months": [
+        1,
+        2,
+        3,
+        12
+      ],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "KIX",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per treni e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Osaka",
+          "art": "arrivo",
+          "base": "osaka",
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "jp-treno-kix-osaka",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Lo squalo balena e le luci",
+          "art": "acquario",
+          "base": "osaka",
+          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno leggero e al coperto.",
+          "stops": [
+            {
+              "block": "jp-kaiyukan",
+              "at": "11:00"
+            },
+            {
+              "block": "jp-dotonbori",
+              "at": "18:00"
+            }
+          ]
+        },
+        {
+          "title": "Osaka, tra il castello e la torre",
+          "art": "neon",
+          "base": "osaka",
+          "stops": [
+            {
+              "block": "jp-castello-osaka",
+              "at": "10:00"
+            },
+            {
+              "block": "jp-shinsekai",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "L'airone bianco",
+          "art": "castello",
+          "base": "himeji",
+          "stops": [
+            {
+              "link": "jp-treno-osaka-himeji",
+              "at": "09:00"
+            },
+            {
+              "block": "jp-himeji",
+              "at": "11:30"
+            }
+          ]
+        },
+        {
+          "title": "Sotto la neve, in yukata",
+          "art": "terme",
+          "base": "kinosaki",
+          "stops": [
+            {
+              "link": "jp-treno-himeji-kinosaki",
+              "at": "10:00"
+            },
+            {
+              "block": "jp-kinosaki",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "Le cicogne tornate a casa",
+          "art": "cicogna",
+          "base": "kinosaki",
+          "stops": [
+            {
+              "block": "jp-cicogne",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Il ponte del cielo",
+          "art": "pineta",
+          "base": "amanohashidate",
+          "stops": [
+            {
+              "link": "jp-treno-kinosaki-amanohashidate",
+              "at": "09:30"
+            },
+            {
+              "block": "jp-amanohashidate",
+              "at": "12:30"
+            }
+          ]
+        },
+        {
+          "title": "Le case sull'acqua",
+          "art": "funaya",
+          "base": "amanohashidate",
+          "plan_b": "Se il mare è brutto le barche non escono: si guarda la baia da riva, oppure si resta ad Amanohashidate, dove ci sono le terme.",
+          "stops": [
+            {
+              "link": "jp-bus-ine",
+              "at": "09:00"
+            },
+            {
+              "block": "jp-ine",
+              "at": "10:15"
+            },
+            {
+              "link": "jp-bus-ine",
+              "at": "14:00",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "In treno verso Kyoto",
+          "art": "gion",
+          "base": "kyoto",
+          "stops": [
+            {
+              "link": "jp-treno-amanohashidate-kyoto",
+              "at": "10:00"
+            },
+            {
+              "block": "jp-gion",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "Oro, pietre e pavimenti che cantano",
+          "art": "padiglione",
+          "base": "kyoto",
+          "stops": [
+            {
+              "block": "jp-kinkakuji",
+              "at": "09:15"
+            },
+            {
+              "block": "jp-ryoanji",
+              "at": "10:45"
+            },
+            {
+              "block": "jp-nijo",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "I portali rossi e la terrazza di legno",
+          "art": "torii",
+          "base": "kyoto",
+          "stops": [
+            {
+              "block": "jp-fushimi-inari",
+              "at": "08:30"
+            },
+            {
+              "block": "jp-kiyomizu",
+              "at": "13:30"
+            }
+          ]
+        },
+        {
+          "title": "Verso l'aeroporto",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "link": "jp-treno-kix-kyoto",
+              "at": "09:00",
+              "back": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jp-monti-sacri",
+      "name": "I monti sacri del Kii",
+      "text": "Un viaggio lento per chi ama camminare: una notte in un tempio a Koyasan, l'antico cammino di Kumano, le terme dei pellegrini, la cascata più alta. Poi Nara e la Kyoto dei boschi.",
+      "photo": "hosshinmon",
+      "months": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "KIX",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per treni e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Osaka",
+          "art": "arrivo",
+          "base": "osaka",
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "jp-treno-kix-osaka",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Il santuario di chi parte",
+          "art": "ponte",
+          "base": "osaka",
+          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno leggero, prima delle montagne.",
+          "stops": [
+            {
+              "block": "jp-sumiyoshi",
+              "at": "10:30"
+            },
+            {
+              "block": "jp-dotonbori",
+              "at": "18:00"
+            }
+          ]
+        },
+        {
+          "title": "Una notte nel tempio",
+          "art": "pagoda",
+          "base": "koyasan",
+          "stops": [
+            {
+              "link": "jp-treno-osaka-koyasan",
+              "at": "09:00"
+            },
+            {
+              "block": "jp-garan",
+              "at": "13:00"
+            }
+          ]
+        },
+        {
+          "title": "Le lanterne sempre accese",
+          "art": "cedri",
+          "base": "tanabe",
+          "stops": [
+            {
+              "block": "jp-okunoin",
+              "at": "08:00"
+            },
+            {
+              "link": "jp-treno-koyasan-tanabe",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "Dentro le montagne",
+          "art": "torii",
+          "base": "hongu",
+          "stops": [
+            {
+              "link": "jp-bus-tanabe-hongu",
+              "at": "09:00"
+            },
+            {
+              "block": "jp-hongu",
+              "at": "13:30"
+            }
+          ]
+        },
+        {
+          "title": "Sul cammino dei pellegrini",
+          "art": "cedri",
+          "base": "hongu",
+          "plan_b": "Con la pioggia forte non si cammina: si va a Yunomine la mattina e si cuociono le uova nell'acqua calda, poi si visita il centro sui cammini a Hongu.",
+          "stops": [
+            {
+              "block": "jp-hosshinmon",
+              "at": "09:30"
+            },
+            {
+              "block": "jp-yunomine",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "La cascata più alta",
+          "art": "nachi",
+          "base": "katsuura",
+          "stops": [
+            {
+              "link": "jp-bus-hongu-katsuura",
+              "at": "08:30"
+            },
+            {
+              "block": "jp-nachi",
+              "at": "12:00"
+            }
+          ]
+        },
+        {
+          "title": "Lungo la costa, fino a Nara",
+          "art": "treno",
+          "base": "nara",
+          "kind": "transfer",
+          "stops": [
+            {
+              "link": "jp-treno-katsuura-osaka",
+              "at": "09:30"
+            },
+            {
+              "link": "jp-treno-nara-osaka",
+              "at": "15:00",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "I cervi e le lanterne",
+          "art": "cervi",
+          "base": "kyoto",
+          "stops": [
+            {
+              "block": "jp-todaiji",
+              "at": "08:30"
+            },
+            {
+              "block": "jp-kasuga",
+              "at": "11:15"
+            },
+            {
+              "link": "jp-treno-kyoto-nara",
+              "at": "15:00",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Portali rossi e tetti di legno",
+          "art": "torii",
+          "base": "kyoto",
+          "stops": [
+            {
+              "block": "jp-fushimi-inari",
+              "at": "07:30"
+            },
+            {
+              "block": "jp-gion",
+              "at": "16:30"
+            }
+          ]
+        },
+        {
+          "title": "Il santuario dell'acqua",
+          "art": "cedri",
+          "base": "kyoto",
+          "plan_b": "Se piove forte il sentiero è scivoloso: si visitano i due villaggi con treno e bus, senza la traversata.",
+          "stops": [
+            {
+              "link": "jp-treno-kurama",
+              "at": "08:45"
+            },
+            {
+              "block": "jp-kurama-kibune",
+              "at": "10:15"
+            },
+            {
+              "link": "jp-treno-kurama",
+              "at": "14:30",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Il muschio e il filosofo",
+          "art": "padiglione",
+          "base": "kyoto",
+          "stops": [
+            {
+              "link": "jp-bus-ohara",
+              "at": "08:45"
+            },
+            {
+              "block": "jp-ohara",
+              "at": "10:00"
+            },
+            {
+              "link": "jp-bus-ohara",
+              "at": "12:30",
+              "back": true
+            },
+            {
+              "block": "jp-ginkakuji",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Bambù e una terrazza di legno",
+          "art": "bambu",
+          "base": "kyoto",
+          "stops": [
+            {
+              "block": "jp-arashiyama",
+              "at": "08:30"
+            },
+            {
+              "block": "jp-kiyomizu",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Verso l'aeroporto",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "link": "jp-treno-kix-kyoto",
+              "at": "09:00",
+              "back": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

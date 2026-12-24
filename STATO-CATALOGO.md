@@ -181,6 +181,10 @@ Requests to the app chat:
 - The simple map writes the name twice for a base with two nights and a stop at the same place (Te Anau, Dunedin).
 - The book cover animal must be one of the six in `esperimenti.js`: an unknown name would break the book and the validator does not check it. A kiwi or a penguin would fit here; for now it is the eagle (the extinct Haast's eagle).
 
+## Japan, Kyoto and Kansai (`giappone-kansai`): in progress, not in `indice.json`
+
+Branch `claude/giappone-kansai`. Written: country facts, 30 complete places and 10 real drafts (all in `bozze.json`), 18 rides, 3 routes, book, quiz, drawings, map. Missing: photos. Checks are running.
+
 ## Next
 
 1. Japan, Kyoto and Osaka (`giappone-kansai`), chosen by Daniele on 24 December 2026: branch `claude/giappone-kansai`.

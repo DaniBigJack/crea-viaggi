@@ -1,0 +1,573 @@
+{
+  "format": 2,
+  "links": [
+    {
+      "id": "jp-treno-kix-kyoto",
+      "by": "train",
+      "from": "KIX",
+      "to": "kyoto",
+      "both_ways": true,
+      "hours": 1.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 16,
+      "cost_note": "2700 yen con il biglietto Haruka per turisti, comprato dal 1° novembre 2026 in poi. Il biglietto normale costa 3060 yen senza posto riservato.",
+      "text": "Haruka, il treno diretto tra l'aeroporto e Kyoto: 70 minuti, uno ogni 30.",
+      "operator": "JR West",
+      "sources": [
+        "https://www.japan-guide.com/e/e2363.html",
+        "https://www.japan-guide.com/e/e2033.html",
+        "https://www.westjr.co.jp/global/en/pdf/press_20261030.pdf"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-kix-osaka",
+      "by": "train",
+      "from": "KIX",
+      "to": "osaka",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 10,
+      "cost_note": "1670 yen il biglietto di carta, 1520 quello elettronico (2026). L'Airport Express costa 970 yen e impiega 10 minuti in più.",
+      "text": "Rapi:t della Nankai, tra l'aeroporto e Namba in circa 40 minuti, con posto riservato.",
+      "operator": "Nankai",
+      "sources": [
+        "https://www.japan-guide.com/e/e2033.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-osaka-kyoto",
+      "by": "train",
+      "from": "osaka",
+      "to": "kyoto",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 3,
+      "cost_note": "580 yen con il treno rapido speciale (2026).",
+      "text": "Il treno rapido speciale JR impiega 30 minuti tra le stazioni di Osaka e Kyoto. Da Namba prima si prende la metropolitana.",
+      "operator": "JR West",
+      "sources": [
+        "https://www.japan-guide.com/e/e2363.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-kyoto-nara",
+      "by": "train",
+      "from": "kyoto",
+      "to": "nara",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 4,
+      "cost_note": "720 yen (2026).",
+      "text": "Il rapido Miyakoji della JR: 45 minuti, uno ogni 30. La linea Kintetsu arriva più vicino al parco.",
+      "operator": "JR West o Kintetsu",
+      "sources": [
+        "https://www.japan-guide.com/e/e4107.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-uji-nara",
+      "by": "train",
+      "from": "jp-uji",
+      "to": "nara",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Non abbiamo trovato il prezzo da Uji. Tutta la tratta da Kyoto a Nara costa 720 yen.",
+      "text": "Uji è sulla linea JR tra Kyoto e Nara: si continua senza tornare indietro. Le valigie vengono con noi: meglio viaggiare leggeri.",
+      "operator": "JR West",
+      "sources": [
+        "https://www.japan-guide.com/e/e3976.html",
+        "https://www.japan-guide.com/e/e4107.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-nara-osaka",
+      "by": "train",
+      "from": "nara",
+      "to": "osaka",
+      "both_ways": true,
+      "hours": 0.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 4,
+      "cost_note": "680 yen con il treno espresso (2026).",
+      "text": "Treno diretto della Kintetsu tra Nara e Osaka-Namba, poco più di mezz'ora.",
+      "operator": "Kintetsu",
+      "sources": [
+        "https://www.japan-guide.com/e/e4107.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-osaka-himeji",
+      "by": "train",
+      "from": "osaka",
+      "to": "himeji",
+      "both_ways": true,
+      "hours": 1.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 8,
+      "cost_note": "1460 yen con il treno rapido speciale (2026). Lo Shinkansen costa circa 3500 yen.",
+      "text": "Un'ora dalla stazione di Osaka, con un treno ogni 15 minuti circa. Da Namba prima si prende la metropolitana.",
+      "operator": "JR West",
+      "sources": [
+        "https://www.japan-guide.com/e/e3504.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-himeji-kinosaki",
+      "by": "train",
+      "from": "himeji",
+      "to": "kinosaki",
+      "both_ways": true,
+      "hours": 2.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Non abbiamo trovato il prezzo di questa tratta. Tutto il viaggio da Osaka a Kinosaki costa circa 6000 yen.",
+      "text": "Il Limited Express Hamakaze va dalla costa sud a quella nord. Ce ne sono pochi al giorno: l'orario si sceglie prima.",
+      "operator": "JR West",
+      "book_ahead": true,
+      "sources": [
+        "https://visitkinosaki.com/access/",
+        "https://en.wikivoyage.org/wiki/Kinosaki",
+        "https://www.japan-guide.com/e/e3526.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-kinosaki-amanohashidate",
+      "by": "train",
+      "from": "kinosaki",
+      "to": "amanohashidate",
+      "both_ways": true,
+      "hours": 1.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 8,
+      "cost_note": "1400 yen in tutto: 200 fino a Toyooka e 1200 fino ad Amanohashidate (2026).",
+      "text": "Quindici minuti fino a Toyooka, poi la piccola Kyoto Tango Railway. Circa un treno l'ora.",
+      "operator": "JR West e Kyoto Tango Railway",
+      "sources": [
+        "https://www.japan-guide.com/e/e3991.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-amanohashidate-kyoto",
+      "by": "train",
+      "from": "amanohashidate",
+      "to": "kyoto",
+      "both_ways": true,
+      "hours": 2.25,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 31,
+      "cost_note": "Da 4800 a 5400 yen, posto riservato (2026): qui è contato il prezzo più alto.",
+      "text": "Limited Express Hashidate, diretto, due ore. Ce ne sono pochi: in alternativa c'è un bus da due ore.",
+      "operator": "Kyoto Tango Railway e JR West",
+      "book_ahead": true,
+      "sources": [
+        "https://www.japan-guide.com/e/e3991.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-bus-ine",
+      "by": "bus",
+      "from": "amanohashidate",
+      "to": "jp-ine",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 2,
+      "cost_note": "400 yen (2026).",
+      "text": "Il bus lungo la costa parte dalla stazione di Amanohashidate, circa uno ogni ora.",
+      "warning": "I bus sono pochi: si guarda subito l'orario del ritorno.",
+      "sources": [
+        "https://www.japan-guide.com/e/e3996.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-osaka-koyasan",
+      "by": "train",
+      "from": "osaka",
+      "to": "koyasan",
+      "both_ways": true,
+      "hours": 2.25,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 11,
+      "cost_note": "1890 yen: 930 il treno, 500 la funicolare, 460 il bus (2026).",
+      "text": "Treno della Nankai da Namba, funicolare e bus fino al paese dei templi. Koyasan è a circa mille metri di quota.",
+      "operator": "Nankai",
+      "sources": [
+        "https://www.japan-guide.com/e/e4904.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-koyasan-tanabe",
+      "by": "train",
+      "from": "koyasan",
+      "to": "tanabe",
+      "both_ways": true,
+      "hours": 4,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 49,
+      "cost_note": "Da 6000 a 8500 yen fino alla costa, secondo i treni (2026): qui è contato il prezzo più alto.",
+      "text": "Funicolare e treno fino a Hashimoto, poi Wakayama e il Limited Express Kuroshio lungo la costa: tre ore e mezza più le attese.",
+      "operator": "Nankai e JR West",
+      "book_ahead": true,
+      "sources": [
+        "https://www.japan-guide.com/e/e4951.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-bus-tanabe-hongu",
+      "by": "bus",
+      "from": "tanabe",
+      "to": "hongu",
+      "both_ways": true,
+      "hours": 2.25,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 12,
+      "cost_note": "2100 yen (2026).",
+      "text": "Il bus attraversa le montagne del Kumano. Ne passa uno ogni due ore circa: da 90 a 135 minuti, secondo le fermate.",
+      "warning": "In primavera e in autunno può essere pieno: si arriva alla fermata in anticipo.",
+      "sources": [
+        "https://www.japan-guide.com/e/e4953.html",
+        "https://www.tb-kumano.jp/en/transport/bus/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-bus-hongu-katsuura",
+      "by": "bus",
+      "from": "hongu",
+      "to": "katsuura",
+      "both_ways": true,
+      "hours": 2.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 10,
+      "cost_note": "1800 yen: 1560 il bus fino a Shingu e 240 il treno (2026).",
+      "text": "Bus fino a Shingu, poi il treno locale sulla costa.",
+      "sources": [
+        "https://www.japan-guide.com/e/e4953.html",
+        "https://www.tb-kumano.jp/en/transport/routes/hongu-nachisan-access/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-katsuura-osaka",
+      "by": "train",
+      "from": "katsuura",
+      "to": "osaka",
+      "both_ways": true,
+      "hours": 4,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 46,
+      "cost_note": "Circa 8000 yen, posto riservato (2026).",
+      "text": "Limited Express Kuroshio, tre ore e mezza intorno alla penisola di Kii.",
+      "operator": "JR West",
+      "book_ahead": true,
+      "sources": [
+        "https://www.japan-guide.com/e/e4951.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-treno-kurama",
+      "by": "train",
+      "from": "kyoto",
+      "to": "jp-kurama-kibune",
+      "both_ways": true,
+      "hours": 1.25,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 3,
+      "cost_note": "470 yen per la sola linea Eizan (2026); fino alla stazione di partenza si paga a parte.",
+      "text": "Il trenino della linea Eizan parte da Demachi-Yanagi e sale nel bosco in 30 minuti. Al ritorno si prende da Kibune-guchi.",
+      "operator": "Eizan",
+      "sources": [
+        "https://www.japan-guide.com/e/e3933.html",
+        "https://www.japan-guide.com/e/e3967.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-bus-ohara",
+      "by": "bus",
+      "from": "kyoto",
+      "to": "jp-ohara",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 4,
+      "cost_note": "690 yen: 290 la metropolitana e 400 il bus (2026).",
+      "text": "Metropolitana fino a Kokusaikaikan, poi il bus 19: venti minuti e venti minuti, più l'attesa.",
+      "sources": [
+        "https://www.japan-guide.com/e/e3955.html"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ]
+}
