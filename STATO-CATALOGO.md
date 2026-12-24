@@ -12,7 +12,7 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 ## All four new destinations
 
-Branch `claude/awesome-hawking-sa2qko` holds Norway, Morocco, Costa Rica and New Zealand together, with the latest `main`. Only Norway is in `indice.json`; the other three miss their photos.
+Branch `claude/awesome-hawking-sa2qko` holds Norway, Morocco, Costa Rica and New Zealand together, with the latest `main`. Only Norway is in `indice.json`; Morocco has its photos and waits for the app chat; Costa Rica and New Zealand miss theirs.
 
 - **Photos can be downloaded from the cloud**, slowly. Wikimedia refuses 1024 px (error 400): ask for 1280 px, or 960, and make it 1024 here. Error 429 is a temporary limit: wait the seconds in `retry-after`, one request at a time. On 23 December 2026 Norway took about half an hour, then Wikimedia refused 20 times in a row: stop there and try again later. Look at every photo: one showed another waterfall.
 - Tried all together with placeholder photos: the validator, `prova-componi.js` (27 of 27) and the 12 new trips at 390x844, five screens each, passed. `prova-abbina.js` gives 16 of 18, and 18 of 18 with the app chat's new version on branch `claude/project-thread-gv0t0u`: that must go online before Morocco, Costa Rica or New Zealand. Norway passes with the old one.
@@ -35,15 +35,15 @@ Good to know:
 - Climate is the 1991-2020 average for Bergen, because Open-Meteo had reached its daily limit.
 - Use the cloud environment `crea-viaggi`: it already allows the sites needed. `visitnorway.com` refuses automatic reading.
 
-## Half done: southern Morocco
+## Southern Morocco: photos ready, waits for the app chat
 
-Branch `claude/catalogo-marocco`, folder `marocco-sud`. Not online and not in `indice.json`.
+Branch `claude/awesome-hawking-sa2qko`, folder `marocco-sud`. Not online and not in `indice.json`.
 
 - Why this area: Marrakech, the Atlas, the desert and the ocean fit one airport; adding Fes and the north would mean much longer drives. Daniele confirmed: only the south.
 - Ready: 28 places, 9 drafts, 3 car routes from Marrakech (8, 10 and 15 days; March, April, October, November, and May for the shortest), entry rules, driving, consulate, book, quiz, map, driving times. All `researched`. No ferries, so `collegamenti.json` is empty.
-- **Missing: the 28 photos.** `foto-da-scaricare.json` lists file, author and licence for each place, with spares. None has been seen yet: they were chosen from title and description. `ait-mansour` has no spare. Download them from Daniele's computer, then delete that list when `foto.json` is complete.
-- With placeholder photos, in a separate copy, the validator, `prova-componi.js` (18 of 18) and the app at 390x844 passed. `prova-abbina.js` gives 16 of 18: see the request below. The online map was not tested (its tile server is blocked there).
-- Then: photos and credits, id in `indice.json`, `build.ps1`, tests, and Daniele's ok to publish.
+- The 28 photos were looked at one by one, eight were replaced with a spare, and author and licence checked on Wikimedia Commons (24 December 2026). `foto.json` is complete.
+- Tried in a separate copy with the real photos and the app chat's new `prova-abbina.js`: the validator, `prova-abbina.js` (18 of 18), `prova-componi.js` (21 of 21) and the three trips at 390x844 passed. The online map was not tested.
+- Then: the app chat's new test online, the book chapters checked again on their sources (as done for Norway), id in `indice.json`, `build.ps1`, tests, and Daniele's ok to publish.
 - Trial numbers: about 50 minutes for everything except photos.
 
 Good to know:

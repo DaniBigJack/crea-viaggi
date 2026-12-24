@@ -1,4 +1,229 @@
 {
   "format": 2,
-  "photos": {}
+  "photos": {
+    "jemaa-el-fna": {
+      "author": "MoroccanPixels",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Coucher_de_soleil_sur_la_place_Jamaa_El_Fna.jpg",
+      "w": 1024,
+      "h": 576
+    },
+    "bahia": {
+      "author": "Stolbovsky",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahia_Palace_01.jpg",
+      "w": 1024,
+      "h": 670
+    },
+    "ben-youssef": {
+      "author": "Jean & Nathalie",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Marrakech_M%C3%A9dersa_Ben_Youssef_interior.JPG",
+      "w": 1024,
+      "h": 768
+    },
+    "majorelle": {
+      "author": "Alexander Leisser",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Jardin_Majorelle_in_Marrakesch_01.jpg",
+      "w": 1024,
+      "h": 686
+    },
+    "tombe-saadiane": {
+      "author": "Miguel Hermoso Cuesta",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Mausoleos_sad%C3%ADes._05.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "ouzoud": {
+      "author": "Abdeaitali",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Ouzoud_all_three_Falls.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "imlil": {
+      "author": "Mounir Neddi",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Imlil_Marrakech_Morocco_3.jpg",
+      "w": 1024,
+      "h": 782
+    },
+    "tizi-n-tichka": {
+      "author": "Ingo Mehling",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Tizi_n'Tichka_Pass_-_2.jpg",
+      "w": 1024,
+      "h": 554
+    },
+    "telouet": {
+      "author": "Jon Lean",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Kasbah_de_Telouet_2.jpg",
+      "w": 1024,
+      "h": 680
+    },
+    "ait-benhaddou": {
+      "author": "Draceane",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Ait_Ben_Haddou,_2025_(02).jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "atlas-studios": {
+      "author": "Benh LIEU SONG",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Cleopatra_Palace_(17020353334).jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "amridil": {
+      "author": "Jam Willem Doormembal",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Kasbah_Amridil_(52094685367).jpg",
+      "w": 1024,
+      "h": 577
+    },
+    "dades": {
+      "author": "Elena Tatiana Chis",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Monkey_Fingers_Dades_Gorge.jpg",
+      "w": 1024,
+      "h": 680
+    },
+    "todra": {
+      "author": "ThartmannWiki",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Road_through_Todgha_Gorge.jpg",
+      "w": 1024,
+      "h": 668
+    },
+    "erg-chebbi": {
+      "author": "Johannes K Becker",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Camel_Tour_on_Erg_Chebbi_riding_across_the_dunes.jpg",
+      "w": 1024,
+      "h": 683
+    },
+    "rissani": {
+      "author": "Bjørn Christian Tørrissen",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Rissani_City_Gate_2011.jpg",
+      "w": 1024,
+      "h": 634
+    },
+    "nkob": {
+      "author": "Farajiibrahim",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:NKOB_Village.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "tamnougalt": {
+      "author": "Farajiibrahim",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:TAMENGOULT_Kasbah_Ouarzazate_village.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "taroudant": {
+      "author": "Jongleur100",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:CityGateTaroudant.jpg",
+      "w": 1024,
+      "h": 687
+    },
+    "ameln": {
+      "author": "Bjørn Christian Tørrissen",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_Djebel_el_Kest.jpg",
+      "w": 1024,
+      "h": 532
+    },
+    "rocce-dipinte": {
+      "author": "Simohnt",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Colored_Rocks_3.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "ait-mansour": {
+      "author": "Dan Lundberg",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Village_of_Gdourt.jpeg",
+      "w": 1024,
+      "h": 768
+    },
+    "tiznit": {
+      "author": "Anass Sedrati",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Between_Walls_of_Tinzit.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "legzira": {
+      "author": "Roy Egloff",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:MA.GN.Sidi-Ifni_Legzira-Beach_Stone-Arch_756_16x9-R_5120x2880.jpg",
+      "w": 1024,
+      "h": 576
+    },
+    "souss-massa": {
+      "author": "Timothy A. Gonsalves",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Massa_River_Sidi_Rabat_Morocco_Oct25_A7CR_08040.jpg",
+      "w": 1024,
+      "h": 682
+    },
+    "paradise-valley": {
+      "author": "Elyassini yassine",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Paradise_valley_pool.jpg",
+      "w": 1024,
+      "h": 768
+    },
+    "essaouira-medina": {
+      "author": "Dan Lundberg",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Bastion_Essaouira.jpeg",
+      "w": 1024,
+      "h": 768
+    },
+    "essaouira-spiaggia": {
+      "author": "Goldfinchshuffle",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Camel_on_the_beach,_Essaouira,_Morocco.jpg",
+      "w": 1024,
+      "h": 768
+    }
+  }
 }
