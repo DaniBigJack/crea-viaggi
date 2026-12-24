@@ -29,6 +29,8 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 - only in some months: `jp-nijo` (the palace, on Tuesdays), `al-gjiro` (Mondays from October to April: `al-pietra-e-acqua` goes there in October too), the Onufri museum in `al-kala`;
 - not certain, or not the whole place: `cr-manuel-antonio` (Monday or Tuesday, the sources disagree), `es-stelle` ("usually" not on Sundays), `jp-kinosaki` (each bath has its own day), one entrance of `cr-cahuita`.
 
+The app chat asked on 24 December 2026 (its message 20) to keep `closed_days` and `timezone` out of the **published** catalogue until the app reads them. If the prices go online first, take out the three lines `closed_days` in `blocchi.json` and put them back afterwards. The draft can stay: nobody sees it.
+
 **Prices in the catalogue**: Iceland, Western Norway, Croatia, southern Albania, copied from `strumenti/prezzi.json`, where the notes say how each one was made.
 
 Weak prices (an estimate of a travel site, an old price, or no season given):
