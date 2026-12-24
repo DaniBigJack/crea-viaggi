@@ -4,7 +4,7 @@
   {
    "id": "mx-giro-dei-maya",
    "name": "Il giro dei Maya",
-   "text": "Tutta la penisola con calma, da Valladolid a Mérida, poi Uxmal, Campeche, la foresta di Calakmul e la laguna di Bacalar. Sette città maya, un bagno nei cenote, i fenicotteri. Per chi vuole vedere anche i posti dove arrivano in pochi.",
+   "text": "Tutta la penisola con calma, da Valladolid a Mérida, poi Uxmal, Campeche, la foresta di Calakmul e la laguna di Bacalar. Più di dieci rovine maya, un bagno nei cenote, i fenicotteri. Per chi vuole vedere anche i posti dove arrivano in pochi.",
    "photo": "uxmal",
    "months": [
     11,
@@ -297,17 +297,13 @@
      ]
     },
     {
-     "title": "Una giornata a Mérida",
+     "title": "Mérida senza fretta",
      "art": "calesa",
      "base": "merida",
      "stops": [
       {
-       "block": "mx-paseo-montejo",
-       "at": "09:30"
-      },
-      {
        "block": "mx-merida",
-       "at": "17:00"
+       "at": "10:00"
       }
      ]
     },
@@ -323,6 +319,10 @@
       {
        "block": "mx-celestun",
        "at": "09:30"
+      },
+      {
+       "block": "mx-paseo-montejo",
+       "at": "15:00"
       }
      ]
     },

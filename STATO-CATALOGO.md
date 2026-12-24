@@ -368,6 +368,49 @@ Published with Daniele's ok, after the app chat corrected flight times on trips 
 - `public`: a place up to 40 minutes away by car counts as near, but by bus it can take twice as long (Yunomine, Nachi, stork park). A real time by public transport in the block would help.
 - "Autobus da ... a Amanohashidate" and "si dorme a Amanohashidate" should be "ad" before a word that starts with "a".
 
+## Mexico, Yucatán (`messico-yucatan`): 30 places, ready for a second check, not online
+
+Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `researched`, no `tip`. Asked for because no trip fitted "hot, 12 to 14 days", "hot in November or December" and "effort 1".
+
+**What there is**
+- 30 ready places with photo in `blocchi.json`, 16 drafts in `bozze.json` that lack **only the photo**. 11 bases with `sleep`, airport CUN (MID and TQO only named), 2 ferries, map (Natural Earth), 14 drawings, book (30 chapters, all checked), 25 quiz questions, 21 facts, 26 missions, 16 bingo squares.
+- Four car routes, all from CUN:
+  1. `mx-giro-dei-maya`, 14 days, November to March, effort 3: Valladolid, Mérida, Uxmal, Campeche, Calakmul, Bacalar.
+  2. `mx-yucatan-piano`, 12 days, November to April, **effort 1**: Valladolid, Izamal, Mérida, Holbox, Isla Mujeres.
+  3. `mx-laguna-e-foresta`, 9 days, November to April, effort 2: Tulum, Bacalar.
+  4. `mx-valladolid-e-cenote`, 6 days, November to April, effort 2: one base, Valladolid.
+- Months: the Farnesina gives cyclones from June to October, the official season ends on 30 November ("Buono a sapersi" says so). Celestún is November to March: in April the app takes the boat out and keeps the walk in Mérida.
+- The first and last nights are in Puerto Morelos, about 20 minutes from CUN: flights from Italy land in the afternoon, and `driving.dark` is `never`. Conhuás is the base for Calakmul because from Xpujil the day had 6 hours of driving; `xpujil` is a base that no route uses.
+
+**Checks** (24 December 2026, in a separate copy with the real photos and `main` 1cd3be0 merged)
+- Validator OK, no refusal. `prova-abbina.js` 22 of 22, `prova-voli.js` 83 of 83. The four trips at 390x844 in three months each (12 cases, every tab and day opened, database answered by a stand-in): no error, nothing wider than the screen. The online map was not tested.
+- `prova-componi.js` **94 of 95**. The one that fails, "dall'aeroporto alla città", has a fixed list of airports (`CITTA`) without CUN, so any trip from a new airport fails it. What the app writes is right: how to reach Cancún, then "come andare da Cancún a Puerto Morelos senza auto" to be checked. With CUN added to that list as SVG is, in a throwaway copy, all pass. **This must be done by the app chat before publishing.**
+
+**Photos** (Flickr, CC BY 2.0 or CC BY-SA 2.0)
+- The licence was read on the page of each photo with the web reader, never the search pages; images at 1024 px, one at a time; each one looked at.
+- Weak ones, better free ones are welcome: `kohunlich` and `becan` are upright, 683 px wide; `coba` is black and white; `merida` is the cathedral at night; `puerto-morelos` shows the coast near the village, not the leaning lighthouse; `holbox` has people walking, seen from behind; `valladolid` is the square of La Candelaria.
+- 16 places have no free photo yet, after about 130 Flickr pages: Xkekén and Samulá, Las Coloradas, Gran Cenote, Sian Ka'an, Cenote Azul, Fuerte San Miguel, the cocoa museum, Bacalar fort, the beach of Celestún, the reef of Puerto Morelos, the three islands of Holbox, and five that no route uses (Punta Sur, Kinich Kakmó, Labná, Los Rápidos, Punta Mosquito). The first eleven are already in `waiting` on their day.
+- When the three islands of Holbox get a photo, `mx-yucatan-piano` can have back its third night on the island (13 days). Without it that day would be empty.
+- Unsplash and Pexels are not open from here. Openverse asked to wait: not tried again.
+
+**Uncertain: check before a trip**
+- Entrance fees. Most ruins have two tickets, INAH and state. Tulum: 265 pesos in the press of August 2026, 210 plus the park tickets on the INAH pages. The state fee of the big sites is 461 or 481 pesos depending on the page. Local fees at Calakmul and at the Celestún reserve are not clear.
+- Unknown prices (`null`): boats at Río Lagartos, Celestún and Bacalar (per boat, or old), beach of Tulum, Isla Mujeres ferry (300 to 400 pesos depending on the source); among the drafts also the reef, Punta Sur, Bacalar fort, Sian Ka'an, the three islands. Cost per day unknown for the four routes. The Holbox ferry (330 pesos) is from April 2025.
+- Some prices of `yucatan.travel` have no date.
+- Approximate positions: Conhuás, Homún, Las Coloradas, Kinich Kakmó, Palacio Cantón, the reef, Punta Mosquito, the ferry piers.
+- Lengths of visits and times of day are our estimates. Driving times are the map service's plus 20%.
+- Weekly closing days cannot be written as data: Fuerte San Miguel and Palacio Cantón on Monday, boats at Bacalar on Wednesday. They are in the texts and in `plan_b`.
+- Two time zones: Quintana Roo is one hour ahead of Yucatán and Campeche. The format has one per destination (`America/Merida`), so `at` is local time and "Buono a sapersi" explains it. The app may show the wrong hour on the Caribbean coast. `leave_before` and `utc_h` are left out on purpose.
+- Tren Maya is not used: no official fares found. The buses ADO from the airport to Valladolid and to Chiquilá exist, but no route needs them. No direct bus from the airport to Puerto Morelos was found.
+
+**Sources**: INAH, CONANP, `yucatan.travel`, `caribemexicano.travel`, ADO, viaggiaresicuri.it, gov.uk, the local papers Yucatán Today and Diario de Yucatán, Wikivoyage and Wikipedia for descriptions. Closed for us: `lugares.inah.gob.mx`, `smn.conagua.gob.mx`, `embamex.sre.gob.mx`, `travel.state.gov`, `www.campeche.travel`, `aitulum.mx`, `canada.ca`. Daniele allowed 20 sites on 24 December: do not ask again.
+
+**Requests to the app chat**
+- Before publishing: CUN in the list `CITTA` of `prova-componi.js` (see "Checks").
+- A time zone for each base.
+- `closed_days` for weekly closing days (asked for Japan too).
+- `official_domains` in `regole.json`: add `gob.mx` and `caribemexicano.travel`.
+
 ## Next
 
 0. **Daniele's ok, 24 December 2026:** the new places of Iceland and Japan can be published by the coordinating chat without asking again, when the photos are in and **all** the tests pass. Places without a good photo stay out. Tell Daniele what changed.
