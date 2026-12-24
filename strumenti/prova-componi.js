@@ -117,8 +117,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
         // Ogni notte sta in una ricerca sola, e la ricerca finisce quando si cambia letto
         t.days.forEach((g, i) => {
           if (!g.base || g.letto.manca) return;
-          const prima = i && t.days[i - 1].base === g.base, k = g.letto.cerca;
-          if (prima ? k : !k) return no(chi + 'ricerca doppia o mancante, giorno ' + (i + 1));
+          const prima = i && t.days[i - 1].base === g.base, k = g.letto.cerca, parole = [...Object.values(F0.D.bases), ...F0.D.dest.airports.map(p => ({ name: p.sleep?.area.split(',')[0], sleep: p.sleep }))].find(b => b.name === g.base)?.sleep.search;
+          if (!parole && !k) return;   // il catalogo non ha parole che funzionano: nessun link
+          if (prima ? k : k?.cerca !== parole) return no(chi + 'ricerca doppia o mancante, giorno ' + (i + 1));
           if (prima) return; soste++;
           let z = i; while (t.days[z].base === g.base) z++;
           const u = primoLink('hotel', k, riga(HO)).url, q = new URL(u).searchParams;

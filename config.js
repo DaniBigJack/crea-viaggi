@@ -20,7 +20,7 @@ window.PARTNER = {
   hotel: {
     attivo: false, testo: 'Cerca dove dormire', commissione: false,
     url: 'https://www.google.com/travel/search?q=hotels%20in%20{cerca}%20{arrivo}%20to%20{partenza}&hl=it&curr=EUR', via: '',
-    nota: 'Si apre Google Hotel: controllate lì il numero di persone. I risultati segnati "Sponsorizzato" sono annunci pagati a Google, non scelte nostre.'
+    nota: 'Si apre Google Hotel: controllate il numero di persone e, se la mappa mostra tutto il Paese, scrivete lì la località più vicina. I risultati segnati "Sponsorizzato" sono annunci pagati a Google, non scelte nostre.'
   },
   volo: {
     attivo: true, testo: 'Cerca i voli', commissione: false,
