@@ -111,8 +111,9 @@ Requests to the app chat:
 
 ## Next
 
-1. Finish Norway (above).
-2. From its numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
+1. Seven destinations are online. Choose the next ones with Daniele, alternating continents: none is in Asia, North America, South America or southern Africa yet.
+2. Work per destination: about 30 to 50 minutes, plus the photos. Wikimedia allows only some downloads in a row: start them early, one destination at a time.
+3. Then schedule the steady work: weekly, one finished destination and a check of old data.
 
 ## Gaps
 
@@ -124,4 +125,4 @@ Requests to the app chat:
 
 ## Requests to the other chat
 
-None.
+See "Requests to the app chat" under New Zealand (arrival date, macrons, double names on the map, book animal).
