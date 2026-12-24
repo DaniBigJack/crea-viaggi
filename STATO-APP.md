@@ -57,6 +57,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `voli.js`: from the flight times to the adapted days. Calculations only, no texts from outside the catalogue. See "Flights and nights".
 - `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book.
 - `pwa.js`, `strumenti/sw-modello.js`: install, offline, updates. Cache names start with `creaviaggi-`, because another app on the same site deletes those that start with `viaggi-`.
+- `strumenti/pagine.js`, `pagine.css`, `sito.json`: the pages that Google can find, switched off. See "Pages for Google".
 - `foto/`: light copies of the photos, made by `strumenti/foto-leggere.py`. See "Speed and access".
 - `strumenti/prova-abbina.js`: the cases with one exact answer run only on four fixed routes of Albania, Croatia and Iceland (`percorsi`), so a new destination or route cannot break them. The general rules run on the whole catalogue. `prova-componi.js` also has a speed check (400 ms): it fails if other heavy programs run at the same time, so run it alone. Their cost is fixed in the test too. **A rule for both chats: a test on the real catalogue checks that nothing is wrong; it never asks that something is missing, nor which trip comes first.**
 
@@ -262,7 +263,7 @@ What the move needs:
 4. **Icons on the Home screen** open the old address: they go on through the small page, but people should add the new one.
 5. **Database:** the rules do not look at the address, so no change. If the web key has been limited to the site address ("Set up in Firebase"), the new one must be added. The Google sign-in of `?daniele` needs the new address among the authorised ones.
 6. **Publishing:** today a push to main is enough. Firebase needs a GitHub Action with a key kept in the secrets of the repository, or the command line of whoever publishes.
-7. Then: the address of the picture in `index.html` (`og:image`), the address in the texts, in the partner accounts and in `LAVORO.md`.
+7. Then: `indirizzo` in `strumenti/sito.json` and `node strumenti/pagine.js`, which also corrects the picture in `index.html` (`og:image`) and the pages for Google; by hand, the address in the texts, in the partner accounts and in `LAVORO.md`.
 
 ### Small ones of New Zealand and Japan
 
@@ -406,6 +407,48 @@ The second visit was already fast (0.2 and 1 s) and still is.
 **Not tried:** a real iPhone. Look there at the larger text (Settings, Display, Text size) and VoiceOver.
 
 `strumenti/prova-pagine.js` (Playwright, 20 seconds) opens every page like a phone: the six questions, the first page with a trip in the list, one trip for each destination with its five sections, SOS, book, no network after the first visit, light photos missing. It fails on any error of the browser and on anything wider than the screen. **Run it before every publication:** on the version of that afternoon it finds the fault of the first page, which the other tests did not see.
+
+## Pages for Google
+
+Asked by the overview chat (point 5 of its list), done on 24 December 2026. **Ready and switched off: nothing of this is online.** It waits for Daniele to choose the final address.
+
+Why: the app is one page that asks questions, so Google has nothing to read, and `index.html` has `noindex` on purpose: the private trips (`?v=`) use the same file. The pages for Google are separate, in `viaggi/`: one list, one page for each destination, one for each route. Today 56.
+
+**How it works**
+
+- `strumenti/pagine.js` writes them from the catalogue, with the same calculations as the app (`abbina.js`, `componi.js`, `costi.js`, `voli.js`): days, map, months with temperature and cost, where to sleep, what to book, photos with author and licence, sources. A price that is missing is said to be missing. Nothing is written by hand and there are no invented words. `build.ps1` runs it, so a new destination gets its pages by itself.
+- `strumenti/pagine.css`: their style, the colours of `app.css`. The pages have no JavaScript and call nobody outside. Letter sizes are in `rem`, so they follow the size chosen in the browser.
+- To see them while they are off: `node strumenti/pagine.js --guarda`, then `http://localhost:8124/viaggi/`. It writes nothing.
+- The orange button opens `#apri-<route>` in the app: `apri()` in `crea.js` shows that trip also to somebody who has not answered the questions (`risposte()` in `abbina.js` gives answers that fit the route, any month). Answers already given stay if they fit; if not, "Rimetti com'era" brings them back.
+- `sw.js` answers every page of the site with the app. One line in `strumenti/sw-modello.js` leaves `viaggi/` to the network. **That line must be online some days before the pages**, or a phone that has the old `sw.js` shows a broken page. It can go online now: it changes nothing else.
+- `strumenti/prova-google.js` (half a minute, Playwright) tries everything in memory, also while the pages are off: links, titles, photo credits, the address, 390, 320 and 1280 px, text at 200%, every button, a phone that already has the app. **Run it before every publication once the pages are on.** axe finds nothing on the 56 pages, light and dark.
+
+**The address is in one place,** `strumenti/sito.json`:
+
+| Key | What |
+|---|---|
+| `indirizzo` | The full address of the site, with `/` at the end. `sitemap.xml`, the pages and the picture of the messages in `index.html` follow it |
+| `pagine` | `true` writes `viaggi/`, `sitemap.xml` and, only if the site is at the root of its address, `robots.txt`. `false` deletes them |
+| `google` | The name of the file that Search Console gives ("HTML file" method), or empty |
+
+After a change: `node strumenti/pagine.js`, then `build.ps1`. Never edit `viaggi/` by hand.
+
+**To switch them on**
+
+1. Daniele chooses the address ("If the app moves to another address"). Better before than after: Google needs weeks to follow a change.
+2. The line of the service worker has been online for some days.
+3. `indirizzo` and `pagine` in `sito.json`, build, all the tests, publish.
+4. Daniele signs in to Google Search Console and adds the site; the file name goes in `google`, publish again, then give Search Console `sitemap.xml`. In a folder such as `/crea-viaggi/` Google does not read `robots.txt`: not a problem, without one everything may be read.
+
+**Only Daniele can decide**
+
+- The address, and the day the pages go online.
+- One more sentence in the privacy page: the pages have links to the sources, which are other sites. Today it names only the authors of the photos, Viaggiare Sicuri and MET Norway.
+- Whether the pages say how the texts were made. Google suggests thinking about it when texts are written with automatic help ("Creating helpful content", developers.google.com, read on 24 December 2026). Daniele has not visited many of these places, and the pages already say so.
+
+**What to expect.** Google does not promise to show a page. It can treat many pages made from a template as spam if they do not help the reader ("Spam policies", same site): so each page is a whole trip, not a door to the app. If a new destination has little text, it is better to wait before giving it pages. Prices are missing for four routes of Norway and one of New Zealand: they arrive from the catalogue.
+
+**Not tried:** a real iPhone, Google's own test of the data in the pages (it needs a public address), and how Google shows them.
 
 ## Changing a created trip
 

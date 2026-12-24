@@ -135,6 +135,13 @@
     return scelti;
   }
 
+  // Chi arriva da una pagina su un viaggio (strumenti/pagine.js) non ha risposto alle domande: si prendono le risposte che quel viaggio soddisfa in più mesi, con il mese ancora da scegliere
+  function risposte(route, D, R) {
+    const r = { mese: 0, giorni: Math.min(R.days[1], Math.max(R.days[0], route.days.length)), selvaggio: route.wild, fatica: route.difficulty };
+    const quanto = x => route.months.reduce((s, mese) => s + (valuta(route, D, { ...x, mese }, R)?.punti || 0), 0);
+    return [0, 1, 2].flatMap(clima => [0, 1, 2].map(budget => ({ ...r, clima, budget }))).reduce((a, b) => quanto(b) > quanto(a) ? b : a);
+  }
+
   // Mentre si risponde: con le risposte già date, e quelle che mancano libere, può ancora uscire un viaggio?
   // I punti di ogni risposta non dipendono dalle altre: per ogni viaggio basta provare le risposte libere che gli vanno meglio
   function esce(cat, r) {
@@ -221,6 +228,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, esce, quasi, cambi, carica, completa, nomePassaggio };
+  const api = { MESI, aMese, prepA, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);
