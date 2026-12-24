@@ -121,6 +121,43 @@ Requests to the app chat:
 - The simple map writes the name twice for a base with two nights and a stop at the same place (Te Anau, Dunedin).
 - The book cover animal must be one of the six in `esperimenti.js`: an unknown name would break the book and the validator does not check it. A kiwi or a penguin would fit here; for now it is the eagle (the extinct Haast's eagle).
 
+## Flights and nights: check with fresh eyes (24 December 2026, **in progress, not online**)
+
+Branch `claude/voli-e-notti` = `claude/voli-e-notti-dati` + `main` with the PDF. The branch `claude/voli-e-notti-aeroporti` did not exist yet. Every source is opened again and compared with the text.
+
+| Part | State |
+|---|---|
+| Costa Rica, Iceland, western Norway, southern Morocco: `sleep`, `busy`, `open` | checked and corrected |
+| `driving.dark`, `entry.border` of all seven | checked, no change |
+| The six variants: times, boats, months, texts | checked and corrected, see below |
+| Southern Albania, Croatia, New Zealand: `sleep`, `busy`, `open`; `utc_h`, `leave_before`, `keep` | **to do** |
+| Proof that nothing else changed, all the tests, the trips at 390x844 | **to do** |
+| Final text of this file, steps to publish, "Requests to the app chat" | **to do** |
+
+Rule used for `busy`: the source must say to book ahead, or that beds are hard to find, for that place, or for the whole country without contradicting itself.
+
+- Iceland 7, 8, 9 everywhere: **kept**. Wikivoyage says it in so many words for the whole country (July, August "and even in September", a month or more ahead).
+- Morocco 4, 5, 6, 9, 10: kept only where Rough Guides names the place (Marrakech, the Atlas for Imlil, the Sahara for Merzouga, Agadir, Essaouira). `null` for Aït Benhaddou, Ouarzazate, Boumalne, N'Kob, Taroudant, Tafraoute: the page gives three different high seasons and does not name them.
+- Costa Rica 12 to 4: kept (tourist board: hotels get busy, plan ahead). `null` for Puerto Viejo, on the Caribbean side, where the seasons are different. Tortuguero also has April and May, the other turtle season of its source.
+- Norway: still `null` except Bergen. No page that opens says to book hotels ahead in July and August. "Buono a sapersi" says it, but without its source next to it: the two do not contradict each other.
+
+Corrected or taken out so far:
+
+- Costa Rica: San José (which area is unsafe and when), La Fortuna, Monteverde, Drake, San Gerardo de Dota (a 4x4 is advised).
+- Iceland: Reykjavík, Eldborg, Búðardalur, Sauðárkrókur, Varmahlíð, Egilsstaðir, Kerlingarfjöll. They said more than the sources ("few beds", "everything on foot").
+- Iceland, `is-vidgelmir`: `open` taken out (guided tour at unknown times). `is-dyrholaey`: `open` 9:00 to 18:15 added.
+- Norway: Jørpeland (the 40 minutes are from Stavanger to the car park), Odda, Bergen (parking), Flåm. Morocco: Imlil, Aït Benhaddou, Ouarzazate, Taroudant, Tafraoute, Mirleft.
+- **Online route changed, on this branch only, for Daniele to see:** `is-ring-road` day 10, Dyrhólaey at 09:00 instead of 08:50. guidetoiceland.is says that in the nesting season parts may be closed from about 19:00 to 9:00. The rest of the day still fits: Skógafoss is reached at about 10:20 and is planned at 11:10.
+
+The six variants (minutes of `tempi.json` x 1.2, plus the ferries): all six hold.
+
+- Boats and trains: Geiranger has a boat at 10:00, Nigardsbreen goes back and forth all day, Borgund is open 9:30 to 17:00, the three ferries run both ways.
+- `no-fiordi-grande-traversata`, `bergen`: the text now names everything that is lost.
+- `nz-alpi-e-fiordi`, `contrario`: the visit of Christchurch is taken out, because the text of that place says "il posto giusto per il primo giorno, con il fuso orario ancora addosso", and here it was day 8. The steamer at Queenstown is at 16:00, as in the route.
+- Not known: the times of the glow-worm caves boat (14:00 in `contrario`) and of the steamer.
+
+For Daniele: with a more general sentence in the text of `nz-christchurch`, which is online, the visit can go back into the variant.
+
 ## Flights and nights: facts being filled in (not online)
 
 Branch `claude/voli-e-notti-dati`, started from `claude/proposta-voli-e-notti`. Design: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`. Daniele approved the design and its five decisions; they did **not** say to publish. The new validator comes from another chat, on `claude/voli-e-notti-formato`: it is merged here and accepts everything. `FORMATO.md` comes from there too.
@@ -149,10 +186,9 @@ Costa Rica:
 
 Iceland:
 
-- **Mistake to look at:** `is-dyrholaey` is at 08:50 on day 10 of `is-ring-road`, but guidetoiceland.is says that in the nesting season parts of it may be closed from about 19:00 to 9:00. The route was not changed, and `open` was left out: with it the validator refuses 08:50. Moving the stop to 09:00 solves both.
-- `is-vidgelmir`: open 9 to 18 (guidetoiceland.is). It is a guided tour at fixed times, and the site of the cave could not be opened: the departure has to be checked before moving this stop.
+- `is-dyrholaey` moved to 09:00: see the check below.
+- `is-vidgelmir` has no `open`: only the opening hours are known (9 to 18), not the times of the guided tours, and the site of the cave is blocked here.
 - `only` is written for Borðeyri and Kerlingarfjöll. For Húnavellir the area also names Blönduós, with more choice.
-- `busy` July to September is what Wikivoyage says for the whole country; for Vík it says all summer.
 
 Western Norway:
 
@@ -187,7 +223,7 @@ New Zealand:
 
 ## Next
 
-1. Flights and nights: fill in `airports[]` (chat "Catalogue: airports"), decide the time of `is-dyrholaey`, then publish when Daniele says so.
+1. Flights and nights: fill in `airports[]` (chat "Catalogue: airports"), finish the check with fresh eyes, then publish when Daniele says so.
 2. From its numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
 
 ## Gaps
