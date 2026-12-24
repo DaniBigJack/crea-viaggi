@@ -100,17 +100,21 @@ Branch `claude/focused-albattani-8g1suv`, made by the overview chat while Daniel
 | `no-bergen-e-flam` | 5 | May to October | 2 |
 | `al-berat-e-tirana` | 4 | May to October | 2 |
 | `al-pietra-e-acqua` | 6 | May to October | 2 |
+| `is-costa-sud` | 6 | May to September | 3 |
 
 - Only ready places, photos and driving times already in the catalogue. Existing routes are unchanged. Cost per day is empty, as for the others.
-- Answers that find a trip: 32% before, 46% after. With "Sono flessibile": 51% before, 75% after. 4 days 52%, 5 days 66%, effort 1 22%.
+- Answers that find a trip: 32% before, 48% after. With "Sono flessibile": 51% before, 77% after. 4 days 52%, 5 days 71%, effort 1 22%.
 - February is left out of `ma-marrakech-e-oceano` because of Ramadan (8 February to 8 March 2027, about).
 - `no-bergen-e-flam`: no time for the train, because the 09:35 of the other routes was only used for June to September.
+- `is-costa-sud`: the only short trip in a cold place. October is left out: ice and early dark on the roads were not checked. The Iceland chat knows about it and leaves it as it is.
 - `hr-laghi-e-mulini`: Plitvice at 08:30, not 07:30, because in October the park may already have the later opening.
 - New `open`, from sources read again on 24 December 2026: `no-stegastein` `"light"` (open all hours, all year), `al-kala` 9:00 to 15:30 (gate staffed 9 to 18), `hr-rastoke` `"light"` (tickets at any hour), `ma-essaouira-spiaggia` `"light"` (public beach).
-- Tested in a separate copy: `build.ps1` nothing refused, `prova-componi.js` 40 of 40, the six trips at 390x844 (Programma, Mappa, Info). Not tested: the online map, the PDF, a real phone.
+- Tested in a separate copy: `build.ps1` nothing refused, `prova-componi.js` 41 of 41, the seven trips at 390x844 (Programma, Mappa, Info). Not tested: the online map, the PDF, a real phone.
 - `prova-abbina.js` gives 20 of 22 until the app chat accepts the request below. It is the test that is old, not the app.
 
-**What would help most next** (a rough count with made-up routes and approximate climates, not facts): after Japan, a winter-sun place with short trips such as the Canary Islands (+8 points), then Sri Lanka, Scotland, northern Vietnam, Finnish Lapland. Still weak: cold climate (23%), effort 1 (22%), 13 and 14 days. Daniele decides.
+**Publishing order** agreed with the catalogue design chat, if Daniele says yes: `airports[]` first, then these trips after request 13, then Iceland and Japan.
+
+**What would help most next** (a rough count with made-up routes and approximate climates, not facts): after Japan, a winter-sun place with short trips such as the Canary Islands (+8 points), then Sri Lanka, Scotland, northern Vietnam, Finnish Lapland. Still weak: cold climate (28%), effort 1 (22%), 13 and 14 days. Daniele decides.
 
 ## How the four destinations of 24 December were made
 
