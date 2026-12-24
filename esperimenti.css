@@ -26,7 +26,7 @@ html.bg-aurora main h2{text-shadow:0 1px 8px light-dark(rgba(255,255,255,.8),rgb
 html.bg-diario{--bg:light-dark(#fbf5e9,#17140f);--card:light-dark(#f2e9d7,#241e17);--line:light-dark(#e3d7bf,#352c21)}
 html.bg-diario body{background-color:var(--bg);background-image:linear-gradient(90deg,transparent 22px,light-dark(rgba(200,70,60,.22),rgba(220,110,90,.16)) 22px 23.5px,transparent 23.5px),radial-gradient(circle,light-dark(rgba(120,90,50,.30),rgba(240,220,180,.13)) 1.1px,transparent 1.5px);background-size:100% 100%,22px 22px;background-attachment:fixed}
 .esp-tag{display:inline-block;font:700 10px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:light-dark(#efe3fb,#2c2140);color:light-dark(#6b3fa0,#c9a7f0);border-radius:8px;padding:2px 6px;vertical-align:middle;margin-left:6px}
-.seg.esp-sf{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.seg.esp-sf{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
 
 /* ——— 2. IL LIBRO DELLE SAGHE ——— */
 /* mentre il libro è aperto, l'app sotto non si disegna (niente trailer o aurora che lavorano di nascosto) */

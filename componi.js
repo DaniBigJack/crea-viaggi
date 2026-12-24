@@ -19,23 +19,24 @@
   // Restituisce null se la data va bene, altrimenti il motivo, da far leggere.
   function problema(route, D, r, start, R) {
     const a = A.adatta(route, D, { ...r, mese: mese(start) }, R);
-    if (!route.months.includes(mese(start)) || !a) return `A ${A.MESI[mese(start) - 1]} questo viaggio non si può fare.`;
+    if (!route.months.includes(mese(start)) || !a) return `${Maiu(A.aMese(mese(start)))} questo viaggio non si può fare.`;
     for (const [i, d] of a.days.entries()) {
       const g = piu(start, i), m = mese(g);
-      if (!route.months.includes(m)) return `Il viaggio finirebbe a ${A.MESI[m - 1]}, quando non si può fare.`;
+      if (!route.months.includes(m)) return `Il viaggio finirebbe ${A.aMese(m)}, quando non si può fare.`;
       const x = d.programma.find(x => !(x.b || x.l).months.includes(m));
       if (x) return `${Maiu(con('il', g))} ${x.b ? `"${x.b.name}" non è disponibile` : `non c'è: ${A.nomePassaggio(D, x)}`}.`;
     }
     return null;
   }
-  // Primo e ultimo giorno buoni per partire nel mese scelto: quest'anno o, se è passato, il prossimo
+  // I giorni buoni per partire nel mese scelto: quest'anno o, se è passato, il prossimo. Se il mese è quello di oggi ci sono tutti e due: pochi partono tra una settimana
   function partenze(route, D, r, oggi, R) {
+    const L = [];
     for (const anno of [Number(oggi.slice(0, 4)), Number(oggi.slice(0, 4)) + 1]) {
-      const primo = `${anno}-${String(r.mese).padStart(2, '0')}-01`, L = [];
+      const primo = `${anno}-${String(r.mese).padStart(2, '0')}-01`;
       for (let g = primo; mese(g) === r.mese; g = piu(g, 1)) if (g > oggi && !problema(route, D, r, g, R)) L.push(g);
-      if (L.length) return L;
+      if (L.length && r.mese !== mese(oggi)) break;
     }
-    return [];
+    return L;
   }
 
   // Il giorno 1 è quello di arrivo. Quante date prima si parte dall'Italia: lo dice il catalogo (leave_before). Se non lo dice, dove l'orologio è molto avanti (Asia, Oceania) sono una o due
