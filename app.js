@@ -47,12 +47,24 @@ function sun(ds, lat, lng, tz) {
   const Mm = (357.5291 + .98560028 * J) % 360, C = 1.9148 * Math.sin(Mm * r) + .02 * Math.sin(2 * Mm * r) + .0003 * Math.sin(3 * Mm * r);
   const L = (Mm + C + 282.9372) % 360, Jt = 2451545 + J + .0053 * Math.sin(Mm * r) - .0069 * Math.sin(2 * L * r);
   const sd = Math.sin(L * r) * Math.sin(23.4397 * r), cd = Math.cos(Math.asin(sd));
-  const cw = (Math.sin(-.833 * r) - Math.sin(lat * r) * sd) / (Math.cos(lat * r) * cd);
+  const arco = gradi => (Math.sin(gradi * r) - Math.sin(lat * r) * sd) / (Math.cos(lat * r) * cd), cw = arco(-.833);
   if (cw < -1) return { rise: '—', set: '—', len: '24h', h: 24 };
-  const w = Math.acos(cw) / r / 360, t = j => new Date((j - 2440587.5) * 864e5 + (!tz && T.utc || 0) * 36e5).toLocaleTimeString('it-IT', { timeZone: tz || (T.utc == null ? T.tz : 'UTC'), hour: '2-digit', minute: '2-digit' });
-  const h = w * 48, min = Math.round(h * 60);   // prima i minuti, poi le ore: mai "11h60"
-  return { rise: t(Jt - w), set: t(Jt + w), len: Math.floor(min / 60) + 'h' + String(min % 60).padStart(2, '0'), h };
+  const t = j => new Date((j - 2440587.5) * 864e5 + (!tz && T.utc || 0) * 36e5).toLocaleTimeString('it-IT', { timeZone: tz || (T.utc == null ? T.tz : 'UTC'), hour: '2-digit', minute: '2-digit' });
+  const mezzo = c => Math.acos(c) / r / 360, dura = h => { const min = Math.round(h * 60); return Math.floor(min / 60) + 'h' + String(min % 60).padStart(2, '0'); };   // prima i minuti, poi le ore: mai "11h60"
+  // C'è chiaro finché il sole sta a meno di 6 gradi sotto l'orizzonte (crepuscolo civile). Conta d'inverno al nord, dove sorge per poco o non sorge
+  const h = cw > 1 ? 0 : mezzo(cw) * 48, c = arco(-6), k = h < 5 && c > -1 && c < 1 && mezzo(c), altro = k ? { chiaro: [t(Jt - k), t(Jt + k)], dura: dura(k * 48) } : {};
+  if (!h) return { rise: '—', set: '—', len: '0h', h, ...altro };
+  return { rise: t(Jt - h / 48), set: t(Jt + h / 48), len: dura(h), h, ...altro };
 }
+// La luce di un giorno: le caselle [etichetta, valore], la riga dell'alba, e una frase quando il sole non tramonta o non sorge
+function luce(d) {
+  const s = sun(d.d, d.ll[0], d.ll[1], d.tz);
+  if (s.h === 24) return { box: [['Sole', 'Non cala'], ['Luce', '24h']], alba: 'Il sole non tramonta', frase: 'Il sole non tramonta: resta chiaro anche di notte.' };
+  if (!s.h) return { box: [['Sole', 'Non sorge'], ['Chiarore', s.dura || 'No']], alba: 'Il sole non sorge', frase: s.chiaro ? `Il sole non sorge: c'è una luce azzurra dalle ${s.chiaro[0]} alle ${s.chiaro[1]}, più o meno.` : 'Il sole non sorge, ed è buio anche a mezzogiorno.' };
+  return { box: [['Tramonto', s.set], ['Luce', s.len]], alba: 'Alba ' + s.rise, frase: s.chiaro && `Il sole resta su per poco, ma c'è chiaro dalle ${s.chiaro[0]} alle ${s.chiaro[1]}, più o meno.` };
+}
+const luceBox = L => L.map(([a, b]) => `<div><small>${a}</small><b>${b}</b></div>`).join('');
+const luceFrase = l => l.frase ? `<p class="small mute">${l.frase}</p>` : '';
 
 // ——— livelli: foglio, conferma, avviso breve ———
 const layer = $('#layer');
@@ -282,7 +294,7 @@ const lettoRighe = l => l.manca ? [['Dove dormire:', 'non abbiamo ancora control
 ].filter(Boolean);
 const lettoHTML = l => `<div class="dormi">${lettoRighe(l).map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('')}${cercaHTML('hotel', l.cerca)}</div>`;
 function dayHTML(d, i) {
-  const s = sun(d.d, d.ll[0], d.ll[1], d.tz), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
+  const l = luce(d), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
   const li = (x, j) => {
     const st = !!stamp(i, j), stampable = !SPOSTA.includes(x.c);
     return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${livTag(x)}<p>${esc(x.p)}</p>
@@ -293,14 +305,15 @@ function dayHTML(d, i) {
     ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(x.da || x.ll)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}</div></li>`;
   };
   return `<div class="day" id="day-${i}">${cover(d)}<div class="dayin"><h3>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${fmtD(d.d)}${d.base ? ` · si dorme ${prepA(d.base)} <b>` + esc(d.base) + '</b>' : ''}</p>
-  <div class="facts${d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}<div><small>Tramonto</small><b>${s.set}</b></div><div><small>Luce</small><b>${s.len}</b></div></div>
+  <div class="facts${d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(l.box)}</div>
+  ${luceFrase(l)}
   ${d.rit && d.rit.dove ? `<p class="small mute prep">${esc(d.rit.dove)}.</p>` : ''}
   ${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}
   ${d.lungo ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.lungo)}</p>` : ''}
   ${meteoSlot(i)}
   ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso del giorno in Google Maps</a>`}
   <ol class="stops">${d.stops.map(li).join('')}
-  ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>Alba ${s.rise}${d.drive ? ` · guida del giorno ${esc(d.drive)}${kmTxt(d)}` : ''}</p>${d.letto ? lettoHTML(d.letto) : ''}</li>` : ''}</ol>
+  ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>${l.alba}${d.drive ? ` · guida del giorno ${esc(d.drive)}${kmTxt(d)}` : ''}</p>${d.letto ? lettoHTML(d.letto) : ''}</li>` : ''}</ol>
   ${d.b ? `<div class="planb"><b>Piano B.</b> ${esc(d.b)}</div>` : ''}
   ${facts.length ? `<div class="fact"><span class="hand">Lo sapevi?</span><p>${esc(facts[fi])}</p>${facts.length > 1 ? `<button type="button" data-act="fact" data-i="${i}">Un'altra curiosità →</button>` : ''}</div>` : ''}</div></div>`;
 }
@@ -322,7 +335,8 @@ function oggiHTML(i) {
   const riga = (s, j) => { const st = !!stamp(i, j), adesso = j === a && inMin(s.h) != null && ora >= inMin(s.h);
     return `<li class="${j < a ? 'via' : j === a ? 'ora' : ''}"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}">${j === a ? `<small class="tag">${adesso ? 'Adesso' : 'Prossima tappa'}</small>` : ''}<span>${s.h ? `<time>${esc(s.h)}</time>` : ''}<b>${esc(s.n)}${st ? ' <span class="ink" aria-label="vista">✓</span>' : ''}</b></span>${j === a || j > a && volo(s) ? nota(s) : ''}</a><a class="btn sec" href="${gnav(s.da || s.ll)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.n)}">Naviga</a></li>`; };
   return `<div class="vcover oggi">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Oggi, giorno ${i + 1} di ${DAYS.length}</span><h2>${esc(d.t)}</h2><p>${fmtD(d.d)}</p></div></div>
-  <div class="facts">${d.drive ? `<div><small>Guida</small><b>${esc(d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}<div><small>Tramonto</small><b>${sun(d.d, d.ll[0], d.ll[1], d.tz).set}</b></div></div>
+  <div class="facts">${d.drive ? `<div><small>Guida</small><b>${esc(d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(luce(d).box.slice(0, 1))}</div>
+  ${luceFrase(luce(d))}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   ${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}${finite ? '' : meteoSlot(i)}
   ${d.stops.length ? `<ol class="adesso">${d.stops.map(riga).join('')}</ol>` : ''}

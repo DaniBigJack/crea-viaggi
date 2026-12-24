@@ -313,10 +313,14 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   // Alba, tramonto e ore di luce (app.js): per un anno intero, in ogni base, i minuti stanno sotto 60 e tornano con alba e tramonto
   const sole = new Function('T', testo('app.js').match(/function sun\([\s\S]*?\n}\n/)[0] + 'return sun;'), buio = [], inMinuti = h => h.split(/[h:]/).reduce((s, x) => s * 60 + Number(x), 0);
   for (const D of cat.destinazioni) for (const b of (await leggi(D.id + '/destinazione.json')).bases) for (let g = '2027-01-01'; g < '2028'; g = C.piu(g, 1)) {
-    const x = sole({ tz: 'UTC' })(g, b.ll[0], b.ll[1]); if (x.h === 24) continue;
+    const x = sole({ tz: 'UTC' })(g, b.ll[0], b.ll[1]); if (x.h === 24 || x.h === 0) continue;
     const luce = (inMinuti(x.set) - inMinuti(x.rise) + 1440) % 1440; if (!/^\d+h[0-5]\d$/.test(x.len) || Math.abs(luce - inMinuti(x.len)) > 1) buio.push([b.id, g, x]);
   }
   prova('ore di luce: mai "11h60", e tornano con alba e tramonto', !buio.length, [buio.length, buio[0]]);
+  // Dove il sole non sorge o non tramonta (Saariselkä, 68,4° nord) si dice a parole, mai "Invalid Date"
+  const luce = new Function('T', testo('app.js').match(/function sun\([\s\S]*?\n}\n/)[0] + testo('app.js').match(/function luce\([\s\S]*?\n}\n/)[0] + 'return luce;')({ tz: 'Europe/Helsinki' }), nord = (d, ll = [68.4205, 27.413]) => JSON.stringify(luce({ d, ll }));
+  const casi = [nord('2027-12-21'), nord('2027-06-21'), nord('2027-02-10'), nord('2027-12-21', [78.22, 15.65])], anno = []; for (let g = '2027-01-01'; g < '2028'; g = C.piu(g, 1)) for (const lat of [65.6, 66.5, 67.6, 68.9, 71.2, 78.2]) if (/Invalid|NaN|undefined|null/.test(nord(g, [lat, 27]))) anno.push([g, lat]);
+  prova('notte polare e sole di mezzanotte: parole giuste, in tutto l\'anno e fino a 78° nord', !anno.length && /Non sorge.*luce azzurra dalle 09:3\d alle 14:4\d/.test(casi[0]) && /non tramonta/.test(casi[1]) && /Tramonto","15:5\d/.test(casi[2]) && !/frase/.test(casi[2]) && /buio anche a mezzogiorno/.test(casi[3]), [anno.slice(0, 3), casi]);
 
   // Che cosa prenotare e quando: ogni cosa ha il suo gruppo, e una data solo dove la fonte dice quanto prima
   {
