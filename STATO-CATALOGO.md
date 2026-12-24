@@ -221,7 +221,7 @@ No suitable photo was found for `is-raudfeldsgja`. For `is-earth-lagoon` the kno
 
 The other places stay outside the routes: day 1 must not grow, and days 6 and 10 of `is-ring-road` and 5, 6, 7 and 10 of `is-selvaggia` are full.
 
-**Checks on what is in this branch** (24 December 2026, second round): the validator refuses nothing; `prova-valida.ps1` 182 of 182; `prova-componi.js` 51 of 51; `prova-voli.js` 46 of 46; `prova-abbina.js` 22 of 22. `sommario.json` changes: the coordinator runs `build.ps1`. The three trips at 390x844, five screens each, the two changed ones also in September: no errors. Not tested: the online map (no internet in that test) and a real phone.
+**Checks on what is in this branch** (24 December 2026, second round): the validator refuses nothing; `prova-valida.ps1` 182 of 182; `prova-componi.js` 56 of 56; `prova-voli.js` 60 of 60; `prova-abbina.js` 22 of 22. `sommario.json` changes: the coordinator runs `build.ps1`. The three trips at 390x844, five screens each, the two changed ones also in September: no errors. Not tested: the online map (no internet in that test) and a real phone.
 
 ## How the four destinations of 24 December were made
 
