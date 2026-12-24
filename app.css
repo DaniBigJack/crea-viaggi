@@ -33,7 +33,7 @@ nav.tabs .dot{position:absolute;top:6px;left:calc(50% + 8px);width:9px;height:9p
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--orb);color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer;text-decoration:none}
 .btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .btn.ghost{background:none;color:var(--fjord2);padding:0 8px}
-.btn.wide{width:100%}
+.btn.wide{width:100%;text-align:center}
 .btn:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
@@ -102,6 +102,7 @@ textarea.i{min-height:90px;resize:vertical}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .facts.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .facts.f4 div{padding:10px 8px}.facts.f4 b{font-size:14px;white-space:nowrap}
+@media(max-width:369px){.facts.f4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .facts div{background:var(--bg);border-radius:14px;padding:10px}
 .facts small{display:block;color:var(--mute);font-size:13px}
 .facts b{font:800 17px Montserrat,sans-serif}
@@ -220,7 +221,7 @@ textarea.i{min-height:90px;resize:vertical}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .box{background:var(--card);border-radius:18px;padding:14px}
 .box b{font-family:Montserrat,sans-serif}
-.sos{font:800 30px Montserrat,sans-serif;color:var(--risk);display:block;text-decoration:none}
+.sos{font:800 30px Montserrat,sans-serif;color:var(--risk);display:block;text-decoration:none}.sos.lungo{font-size:19px;padding:6px 0}
 .book{list-style:none;margin:0;padding:0}
 .book li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .book small{grid-column:1;color:var(--mute);font-size:14px}
@@ -529,7 +530,7 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .hubc small{color:var(--mute)}
 .hubc .hand{font:600 18px Caveat,cursive;color:var(--or2)}
 .gmap{height:min(68vh,560px);position:relative}
-.gmwait{display:grid;place-items:center;height:100%;margin:0;color:var(--mute)}
+.gmwait{display:grid;place-items:center;height:100%;margin:0;color:var(--mute)}.gmwait.sopra{position:absolute;inset:0;pointer-events:none}
 .gmbase{display:flex;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;font:700 12px Montserrat,sans-serif;color:#1c2b36}
 .gmbase i{width:14px;height:14px;background:#e4682b;border:2px solid #fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .gmbase span{background:rgba(255,255,255,.88);padding:1px 5px;border-radius:6px}
@@ -783,6 +784,7 @@ body.home nav.tabs,body.home .sosbtn,#crea:not([hidden])~section{display:none}
 .passi{margin:18px 0 0}.passi p{margin:8px 0 0}
 .barra{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .barra i{display:block;height:100%;background:var(--or);border-radius:3px}
+.intro{margin:18px 0 0;font-size:17px}
 .passi~h2{font-size:28px;margin:18px 0 6px}
 .scelte{display:grid;gap:10px;margin:20px 0}
 .scelte.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
