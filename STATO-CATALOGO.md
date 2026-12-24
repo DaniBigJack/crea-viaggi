@@ -111,14 +111,15 @@ Requests to the app chat:
 
 ## Flights and nights: facts being filled in (not online)
 
-Branch `claude/voli-e-notti-dati`, started from `claude/proposta-voli-e-notti`. Design: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`. Daniele approved the design and its five decisions; they did **not** say to publish. The new validator and `FORMATO.md` are written by another chat on `claude/voli-e-notti-formato`: until that branch is merged, today's validator refuses the new keys, and only those.
+Branch `claude/voli-e-notti-dati`, started from `claude/proposta-voli-e-notti`. Design: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`. Daniele approved the design and its five decisions; they did **not** say to publish. The new validator comes from another chat, on `claude/voli-e-notti-formato`: it is merged here and accepts everything. `FORMATO.md` comes from there too: merge that branch again before going on.
 
 | Step | State |
 |---|---|
 | `driving.dark`, `entry.border` for all seven; `utc_h` Morocco; `leave_before` and `keep` New Zealand | done |
-| Costa Rica: `sleep`, `open` | done |
-| Iceland, Norway, Morocco, southern Albania, Croatia, New Zealand | to do, in this order |
-| `variants` for the three one-way routes | to do |
+| Costa Rica, Iceland, Norway: `sleep`, `open` | done |
+| Morocco, southern Albania, Croatia, New Zealand | to do, in this order |
+| `variants` of the two one-way routes in Norway | done |
+| `variants` of `nz-alpi-e-fiordi` | to do |
 | `airports[]` (`before_min`, `to_town`, `sleep`) | another chat, "Catalogue: airports" |
 
 How the values were chosen:
@@ -134,6 +135,21 @@ Costa Rica:
 - `cr-cascata-fortuna` has no `open`: the official site and Wikivoyage give no hours.
 - `busy` December to April comes from the tourist board; Tortuguero has the turtle months instead.
 - `cr-manuel-antonio`: open 7 to 16, visit of 4 hours, so the last start is 12:00.
+
+Iceland:
+
+- **Mistake to look at:** `is-dyrholaey` is at 08:50 on day 10 of `is-ring-road`, but guidetoiceland.is says that in the nesting season parts of it may be closed from about 19:00 to 9:00. The route was not changed, and `open` was left out: with it the validator refuses 08:50. Moving the stop to 09:00 solves both.
+- `is-vidgelmir`: open 9 to 18 (guidetoiceland.is). It is a guided tour at fixed times, and the site of the cave could not be opened: the departure has to be checked before moving this stop.
+- `only` is written for Borðeyri and Kerlingarfjöll. For Húnavellir the area also names Blönduós, with more choice.
+- `busy` July to September is what Wikivoyage says for the whole country; for Vík it says all summer.
+
+Western Norway:
+
+- `busy` is known only for Bergen (May to September). For the other eight bases no page that opens says when to book ahead: `null`.
+- `no-floyen`: the ticket office closes at 20:00 in September, the shortest of the months of the routes, so the last start is 18:30. Outside those months it closes earlier.
+- `no-fiordi-grande-traversata`, variant `bergen`: example C of the proposal. Variant `contrario`: Ålesund to Stavanger, all the places kept.
+- `no-bergen-alesund`, variant `bergen`: it could not lose Trollstigen, which is on the cover, so days 6 to 10 are written again: Trollstigen there and back in one day, and the Loen day ends in Sogndal. Variant `contrario`: Ålesund to Bergen, all the places kept.
+- The opposite direction was checked: Borgund is open 9:30 to 17:00, the boat of Nigardsbreen goes back and forth all day without a timetable, Geiranger has a boat at 10:00, the ferries run both ways.
 
 ## Next
 
