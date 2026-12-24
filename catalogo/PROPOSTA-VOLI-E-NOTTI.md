@@ -1,8 +1,8 @@
 # Proposal: flights and nights (24 December 2026)
 
-A proposal, not the format. Nothing here is valid until Daniele says yes and `FORMATO.md` and the validator change.
+Daniele said yes on 24 December 2026: build it as proposed. The keys become valid when `FORMATO.md` and the validator change. **Nothing goes to `main` without Daniele's ok.**
 
-**Idea:** people type when they land and when they fly back. The app **calculates** what fits, with driving times, sunset and the limits we already have. The catalogue adds only what cannot be calculated. Checked with a throwaway program on all 16 routes (13 online, 3 of New Zealand).
+**Idea:** people type when they land and when they fly back. The app **calculates** what fits, with driving times, sunset and the limits we already have. The catalogue adds only what cannot be calculated. Checked with a throwaway program on all 16 routes.
 
 ## 1. Calculated or written?
 
@@ -166,15 +166,17 @@ Times are Claude's, estimated from the earlier trials (30 to 50 minutes for a wh
 | 4. The same for all seven: 70 bases, 45 places, the airports | about 2 hours | High |
 | 5. Three one-way routes: other endings and opposite direction | about 30 minutes | High |
 
-Order: Costa Rica as a trial, then Iceland, Norway, Morocco, Albania, Croatia. New Zealand when its chat has published it.
+Order: Costa Rica as a trial, then Iceland, Norway, Morocco, Albania, Croatia, New Zealand (online since 24 December 2026).
 
-## 9. Waiting for Daniele
+## 9. Decided by Daniele (24 December 2026)
 
-1. Hours at the wheel after landing: 3 (proposed) or 3.5.
-2. When a flight does not fit: keep the days and lose a stop, with one more night offered next to it (proposed), or the opposite.
-3. Hotel names: none, except where there is only one place (proposed).
-4. Other endings: first the three one-way routes, starting with Bergen (proposed).
-5. Allow the airport sites and one booking site in the cloud environment.
+All five as proposed: do not ask again.
+
+1. Hours at the wheel after landing: 3.
+2. When a flight does not fit: keep the days and lose a stop, with one more night offered next to it.
+3. Hotel names: none, except where there is only one place to sleep.
+4. Other endings: first the three one-way routes, starting with Bergen.
+5. Allow the airport sites and one booking site in the cloud environment. Daniele still has to press the button that allows them.
 
 ## 10. Requests to the app chat
 
