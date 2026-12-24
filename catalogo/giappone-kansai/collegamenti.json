@@ -246,12 +246,11 @@
       "weather": false,
       "cost_eur": null,
       "cost_note": "Non abbiamo trovato il prezzo di questa tratta. Tutto il viaggio da Osaka a Kinosaki costa da 5940 a 6540 yen (2026).",
-      "text": "Il Limited Express Hamakaze va dalla costa sud a quella nord. Il posto è obbligatorio e i treni sono pochi: l'orario si sceglie prima.",
+      "text": "Un Limited Express va dalla costa sud a quella nord. Il posto si prenota sempre: l'orario si sceglie prima sul sito di JR West.",
       "operator": "JR West",
       "book_ahead": true,
       "sources": [
         "https://visitkinosaki.com/access/",
-        "https://en.wikivoyage.org/wiki/Kinosaki",
         "https://www.japan-guide.com/e/e3526.html"
       ],
       "checked_at": "2026-12-24"

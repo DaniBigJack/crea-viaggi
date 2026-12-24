@@ -183,17 +183,23 @@ Requests to the app chat:
 
 ## Japan, Kyoto and Kansai (`giappone-kansai`): ready except the photos, not in `indice.json`
 
-Branch `claude/giappone-kansai`, never merged or published. Researched only, on 24 December 2026.
+Branch `claude/giappone-kansai`, never merged or published. Researched on 24 December 2026, then checked again the same day by another chat, source by source (see "Second check").
 
 **What there is**
 - 30 complete places and 10 real drafts, all in `bozze.json`: the 30 lack only the photo. 18 rides, 10 bases with `sleep`, airport KIX, map, 17 drawings, book (25 chapters, all checked), 18 quiz questions, 19 facts, 20 missions.
 - Three routes, all `public` (no car):
   1. `jp-kyoto-nara-osaka`, 8 days, March to May and October to December, effort 2.
-  2. `jp-neve-terme-castelli`, 12 days, December to March, effort 2: Osaka, Himeji, Kinosaki, Amanohashidate, Ine, Kyoto.
+  2. `jp-neve-terme-castelli`, 12 days, December to March, effort 2 (now called "Terme, castelli e case sull'acqua": snow cannot be promised; the id stays): Osaka, Himeji, Kinosaki, Amanohashidate, Ine, Kyoto.
   3. `jp-monti-sacri`, 14 days, April, May, October, November, effort 3: Osaka, Koyasan, Kumano, Nachi, Nara, Kyoto.
 - No route from June to September: rain, heat up to 40 degrees, typhoons. "Buono a sapersi" says so.
 
-**Checks**, in a separate copy with placeholder photos, `main` of 24 December merged: validator OK (no refusal), `prova-abbina.js` 22 of 22, `prova-componi.js` 37 of 37 (100 Japanese trips put together), the three trips opened at 390x844, all days and tabs: no error, nothing wider than the screen.
+**Checks**, repeated after the second check in a separate copy with placeholder photos, `main` of 24 December merged: validator OK (no refusal), `prova-abbina.js` 22 of 22, `prova-componi.js` 37 of 37, the three trips opened at 390x844, all days and tabs: no error, nothing wider than the screen.
+
+**Second check** (24 December 2026, more than 100 pages and price tables opened again)
+- About 690 statements read again (sentences and single data, counted by a script); 93 text or data fields corrected, 23 of the 40 places and 8 of the 18 rides among them. About 15 claims taken out because no source said them (crowds and best hours at four temples, "the shogun trusted nobody", restaurants in Kinosaki closing early, and similar).
+- Most important corrections: Koyasan-Tanabe 4.5 h and 37 euros (was 4 h and 49); Osaka-Koyasan 2.5 h (was 2.25); Kurama 5 euros (was 3); Nijo finished 23 years after 1603; New Year closures mostly on 1 January; `entry.safety` now names robberies and drugged drinks; the winter route no longer promises snow.
+- Eight days now have a `plan_b` for closed dates: Nijo palace, Osaka castle, aquarium, Himeji castle, stork park, and Ine with heavy snow.
+- Routes checked on paper day by day: all can be done by train, bus and on foot. First day: last trains leave KIX about 23:00 for Kyoto, just before midnight for Namba. Kumano effort 3 is right: 7.5 km, 190 m up, 2-3 h, easy grade on the official scale.
 
 **To finish, when the coordinator says how to get photos**
 1. One photo for each of the 30 places in `img/<key>.jpg`; the key is the `photo` of the place. Credits in `foto.json`. No photo candidate has been chosen: Commons must not be opened.
@@ -201,20 +207,23 @@ Branch `claude/giappone-kansai`, never merged or published. Researched only, on 
 3. Add the id to `indice.json`, then validator, `build.ps1`, the two test files, and look at the trips on a phone.
 
 **Known gaps**
+- Not verified: times of the Kumano buses (Tanabe-Hongu, Hongu-Hosshinmon, Hongu-Shingu). The site with the timetables is refused by the network. Look at them before proposing real dates.
+- Not verified: whether Jishu shrine, behind Kiyomizudera, is open now (the love stones in the book); positions were only checked for plausibility, not on a map; whether buses to Ine stop with snow.
+- The official page for the immigration QR codes cannot be opened from here: the text rests on viaggiaresicuri.
 - Unknown prices: Uji-Nara and Himeji-Kinosaki trains. The time Himeji-Kinosaki (2 h 45) is the time of the whole ride from Osaka, so it is an upper limit. Uji-Nara (1 h) comes from the 45 minutes of the whole Kyoto-Nara ride plus the wait: also an upper limit.
 - `duration_h` of a visit is our estimate, except where the source gives it (Kiyomizudera, Kinkakuji, Ryoanji, Ginkakuji, Byodoin). Times of day in the routes are ours too.
 - Approximate positions: Horyuji, Hosshinmon-oji, Yunomine. The hubs (Uji, Kurama, Ohara, Ine) use the position of the place, not of the stop.
 - `leave_before` is `[1]`: our calculation from clock and length of the flight, not from an airline.
 - `before_min` of KIX is unknown: the airport site refuses automatic reading (403).
 - `busy` is missing for Himeji and Amanohashidate, and says nothing about cherry trees and autumn leaves in Kyoto: no source read says to book those beds ahead.
-- Works to check again: Satono-yu bath in Kinosaki closed since April 2024; longer bus route in Koyasan since August 2024.
+- Works to check again before a trip: Satono-yu bath in Kinosaki closed; road in Koyasan closed since 2024, longer bus route. Both are in the `warning` of the place or ride.
 - No variant: only one airport has been studied.
 
 **Sources**: mostly japan-guide.com, with the official sites of temples, castles, Kinosaki, Kumano (tb-kumano.jp), JR West, the Japan Meteorological Agency, viaggiaresicuri.it and the consulate in Osaka. Closed for us (403): mofa.go.jp, kansai-airport.or.jp. Wikimedia answered 429. Daniele added 20 sites on 24 December: do not ask again.
 
 **Requests to the app chat**
 - The app says "one or two dates earlier" for every far destination and does not read `leave_before` yet. For Japan it should say one.
-- Weekly closing days cannot be written as data (stork park on Monday, Nijo palace on Tuesday in some months, each Kinosaki bath one day). They are only in `warning`. A key such as `closed_days` would let the app move the stop.
+- Weekly closing days cannot be written as data (stork park on Monday, Nijo palace on Tuesday in some months, each Kinosaki bath one day). They are only in `warning` and in the `plan_b` of the routes. A key such as `closed_days` would let the app move the stop.
 - The same for closed dates (Osaka castle 28 December to 1 January, Himeji 29 and 30 December): `months` is too coarse.
 - `public`: a place up to 40 minutes away by car counts as near, but by bus it can take twice as long (Yunomine, Nachi, stork park). A real time by public transport in the block would help.
 - "Autobus da ... a Amanohashidate" and "si dorme a Amanohashidate" should be "ad" before a word that starts with "a".
