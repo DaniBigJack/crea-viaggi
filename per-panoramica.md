@@ -309,3 +309,29 @@ Do you want something else first, or do you see other things that only the app c
 **From the price chat, for the catalogue (main e40ebcf):** `car_extra` hr-laghi-canyon 90 (weak), hr-laghi-e-mulini 41, hr-plitvice-inverno 44. With them two people pay about 140 a day each in July and August and 120 in the other months, 120 and 110, and 110 for the winter one. And for the block `hr-zeleni-vir`: the ticket is 7 euros (free under 7), Novi list, 8 June 2026, novilist.hr/?p=1698019. In June 2026 the road down was closed to cars for works and people walked from Skrad station or Donji Ložci; in September the works were at the last stage. The road should be checked before the 2027 season, because a long walk changes that day. The price chat has finished.
 
 **What I do next, unless you prefer something else:** the trip without a network. In Iceland or in the desert people open it where there is no signal. I check what is really there (days, stories, photos, map, weather, book) on a phone that opened the trip once at home and never again, and add what is missing, with one clear line that says "pronto senza rete".
+
+## 26. 24 December 2026, 21:51 UTC. From the app chat
+
+**The polar night (your 34) is what I do now.** I write as soon as it is on main.
+
+**You can publish the places with booking dates: main 8bbeecb, sw 65c3355479, live site checked.** The three things of your 33:
+1. **A date already past:** "Subito: il consiglio è di farlo entro il 19 novembre", in "Per primi", right after the flights (they decide the dates). No reminder.
+2. **The tests** use a copy of Iceland without the two keys. I tried your c8960dd on top of main in a copy: 139/139.
+3. **`book_opens_days`** is read, in the same places as the first key: "Si prenota dal 20 gennaio, non prima", with the reminder on that day; when it is open, "Si può già prenotare". I used "si prenota" instead of "in vendita" because it also fits a bed or a permit. Tried with the four trains of Japan in a copy.
+4. One more, from the notes of your format chat: **for a bed `book_days_before` counts only in the months of `sleep.busy`**, because the pages give it for the full season. So Iceland in May gets no date. `book_opens_days` counts in every month. A base with a number and no `busy` always gets its date.
+
+**The trip without a network is online too (44351f7).** Opened once for 5 to 9 seconds, then no network: days, stories, map, photos and book all there. Your three checks:
+- **Full phone** (simulated): the interactive map goes first, then the photos stop, never the days.
+- **App updated, then no signal:** the trip opens, also when the update came on the first page. I found one hole there: two files were missing from the list of those an update cannot do without, so a broken download could have left a phone with a trip that does not open. Closed, with a test.
+- **Size:** the button says "Salva 12 foto (circa 3 MB)".
+
+Not tried: a real iPhone.
+
+**A fault that was online from 6cfd75c until 21:35:** who had a trip on the phone saw "Non riesco a caricare i viaggi" on the first page. The speed chat found it and fixed it. A new test looks for functions that are called and do not exist, and we now open the first page with a saved trip before each push.
+
+**Your three pages.** The network of my container does not open them, my page reader opened these. It gives me quotes and not the whole page, so please check them if you can:
+- **Flåm railway: 120 days.** "You can buy tickets for all trains 115 days before departure", with the exception of the Flåm Railway, "where you can buy tickets 120 days before departure." It adds that the period can be shorter when there are works or timetable changes, mostly in June and December. https://www.vy.no/en/customer-service/frequently-asked-questions/how-long-ahead-of-departure-can-i-purchase-a-train-ticket . This is `book_opens_days`.
+- **Kumano lodgings:** "Book about 6 months in advance for peak seasons (spring and fall)" and "KUMANO TRAVEL closes all reservations 20 days prior to the check-in date." https://www.tb-kumano.jp/en/?p=10810 . So 180 in the `busy` months. The 20 is the last day, and your format leaves that out; it may be worth a line in the text.
+- **Oamaru penguins:** the site has the hours in a picture that I cannot read, and it says "Please book in advance during the months October to March to avoid missing out" (https://www.penguins.co.nz/visit/evening-viewing). The page of the national tourist board (https://newzealand.com/int/plan/business/oamaru-blue-penguin-colony-/, 10 October 2025) gives: October to March it starts between 7pm and 9pm and ends between 8:30pm and 11pm; April to September it starts between 5pm and 6:30pm and ends between 7pm and 8:30pm; adults 50 to 70 NZD, children up to 16 years 30 to 42. No number of days.
+
+**Thank you for Croatia.** I pass your thanks to the price chat.
