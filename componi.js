@@ -38,6 +38,13 @@
     return [];
   }
 
+  // Dove l'orologio è molto avanti (Asia, Oceania) si arriva una o due date dopo: il giorno 1 è quello di arrivo, non di partenza
+  function lontano(tz, giorno) {
+    const t = new Date(giorno + 'T12:00Z'), ora = z => Date.parse(t.toLocaleString('sv-SE', { timeZone: z }).replace(' ', 'T') + 'Z');
+    return (ora(tz) - ora('Europe/Rome')) / 36e5 >= 5;
+  }
+  const PRIMA = 'L\'aereo dall\'Italia parte uno o due giorni prima.';
+
   // Minuti e km in auto di ogni giorno, con le stesse regole del validatore (Move-To in valida.ps1)
   function guida(giorni, route, D, tempi, vicino) {
     const n = Object.fromEntries(tempi.points.map((p, i) => [p, i])), da = (T, a, z) => T[n[a]]?.[n[z]] ?? null;
@@ -63,6 +70,9 @@
       return { ...g, h: g.modo === 'public' ? 0 : Math.max(d.drive_h || 0, g.min / 60), fine: pos };
     });
   }
+
+  // "~3h30", arrotondato al quarto d'ora
+  const guidaTesto = o => { const h = Math.round(o * 4) / 4; return !o ? '' : '~' + (h >= 1 ? Math.floor(h) + 'h' + (h % 1 ? String(h % 1 * 60).padStart(2, '0') : '') : Math.max(5, Math.round(o * 12) * 5) + ' min'); };
 
   // Se la nota dice già il prezzo (o "compreso nel biglietto") non si ripete
   const prezzo = x => x.cost_note && (!x.cost_eur || x.cost_note.includes(euro(x.cost_eur))) ? x.cost_note : [x.cost_eur ? `Circa ${euro(x.cost_eur)} a persona.` : x.cost_eur === 0 && 'Gratis.', x.cost_note].filter(Boolean).join(' ');
@@ -119,10 +129,10 @@
       const stops = d.programma.map(x => x.b ? tappa(x, D) : passaggio(x, D)), g = G[i];
       if (!i) stops.unshift({ n: 'Arrivo a ' + arrivo.name, c: 'volo', ll: arrivo.ll, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.`, s: 'check', why: 'giorno e orario del volo' });
       if (i === N - 1) stops.push({ n: 'Rientro da ' + rientro.name, c: 'volo', ll: rientro.ll, p: `${inAuto[i] ? 'Riconsegna dell\'auto e volo' : 'Volo'} di ritorno${citta ? ' per ' + citta : ''}.`, s: 'check', why: 'giorno e orario del volo' });
-      const base = d.base && D.bases[d.base], h = Math.round(g.h * 4) / 4;
+      const base = d.base && D.bases[d.base];
       return {
         d: giorno(i), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
-        drive: g.h ? '~' + (h >= 1 ? Math.floor(h) + 'h' + (h % 1 ? String(h % 1 * 60).padStart(2, '0') : '') : Math.max(5, Math.round(g.h * 12) * 5) + ' min') : '', km: Math.round(g.km),
+        drive: guidaTesto(g.h), km: Math.round(g.km),
         strada: g.modo !== 'public' && !d.programma.some(x => x.l), notte: !base && i < N - 1 ? 'in viaggio' : undefined,
         stops, b: d.plan_b, lungo: d.over_limit, sap: sap[i]
       };
@@ -133,7 +143,7 @@
     days.forEach((d, i) => { const u = notti[notti.length - 1]; if (!d.base) return; if (u && u.base === d.base && u.a === i) u.a = i + 1; else notti.push({ base: d.base, da: i, a: i + 1 }); });
     const ultima = inAuto.lastIndexOf(true), prima = inAuto.indexOf(true), quando = (x, z) => `${Maiu(con('dal', giorno(x)))} ${con('al', giorno(z))}`;
     const todo = [
-      ['volo', 'Prenotare i voli', `Arrivo a ${arrivo.name} ${con('il', v.start)}, rientro da ${rientro.name} ${con('il', giorno(N - 1))}${quanti ? ', ' + quanti : ''}.${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`],
+      ['volo', 'Prenotare i voli', `Arrivo a ${arrivo.name} ${con('il', v.start)}, rientro da ${rientro.name} ${con('il', giorno(N - 1))}${quanti ? ', ' + quanti : ''}.${lontano(d0.timezone, v.start) ? ' ' + PRIMA : ''}${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`],
       ...(d0.entry ? [] : [['ingresso', 'Controllare le regole d\'ingresso', `${d0.country}: documenti, visto, salute e sicurezza su viaggiaresicuri.it`]]),
       ...(prima < 0 ? [] : [['auto', a.days.some((d, i) => G[i].modo === '4x4') ? 'Prenotare il 4x4' : 'Prenotare l\'auto', quando(prima, ultima) + (v.persone > 3 ? `, con posto per ${quanti} e i bagagli` : '')]]),
       ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided'))]] : []),
@@ -168,6 +178,6 @@
     };
   }
 
-  const api = { componi, problema, partenze, con };
+  const api = { componi, problema, partenze, con, guida, guidaTesto, lontano, PRIMA };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);
