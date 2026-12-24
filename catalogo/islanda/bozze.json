@@ -400,7 +400,7 @@
       "cost_note": "Ingresso gratuito; parcheggio 1.000 corone per auto (2026).",
       "optional": false,
       "weather": false,
-      "warning": "Rocce scivolose, corrente forte e acqua gelida: due persone sono morte cadendo nel canyon. Restare lontani dal bordo.",
+      "warning": "Rocce scivolose, sponde instabili, corrente forte e acqua gelida: restare lontani dal bordo.",
       "walk": { "km": 5, "up_m": null, "hours": null },
       "text": "Dal parcheggio di Stuðlafoss, sul lato est, si cammina fino al fiume tra pareti di colonne di basalto. L'acqua è turchese soprattutto fino a luglio, poi diventa più grigia.",
       "art": "basalto",
