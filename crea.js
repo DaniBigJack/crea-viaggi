@@ -52,6 +52,7 @@ function mostra(html, pagina = '') {
   box.innerHTML = html;
   scrollTo(0, 0);
   const h = box.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
+  document.title = h.textContent + ' · I Viaggi di Daniele';
 }
 
 // I viaggi già creati o aperti su questo telefono
@@ -93,9 +94,9 @@ function domanda(i) {
   const scelte = q.forma === 'cursore'
     ? `<div class="cursore"><output id="cval">${esc(SELVAGGIO[mezzo - 1])}</output>${vuote.size ? '<p class="cno"></p>' : ''}<input type="range" min="1" max="5" step="1" value="${mezzo}" aria-label="Da comodo a selvaggio"><div class="estremi" aria-hidden="true"><span>Comodo</span><span>Selvaggio</span></div></div><button class="btn wide" type="button" data-avanti>Avanti</button>`
     : `<div class="scelte ${q.forma}">${q.v.map(([v, n, d, intero], j) => `<button type="button"${intero || q.forma === 'quattro' && no(v) ? ` aria-label="${esc(intero || n)}${no(v) ? ': ' + NIENTE.toLowerCase() : ''}"` : ''} style="--n:${j}" class="${[q.k === 'mese' && !v && 'largo', no(v) && 'niente'].filter(Boolean).join(' ')}" data-v="${v}" aria-pressed="${v === ora}">${segno(q.k, v)}<b>${esc(n)}${no(v) && q.forma === 'una' ? `<small>${NIENTE}</small>` : ''}</b>${d ? `<small>${esc(d)}</small>` : ''}</button>`).join('')}</div>${vuote.size && q.forma === 'quattro' ? '<p class="small mute legenda">Tratteggiati: ancora nessun viaggio con le altre risposte.</p>' : ''}`;
-  mostra(`<div class="testa"><div class="passi" aria-hidden="true">${Q.map((_, n) => `<i${n < i ? ' class="fatto"' : n === i ? ' class="ora"' : ''}></i>`).join('')}</div>
+  mostra(`<div class="testa"><div class="passi" aria-hidden="true">${Q.map((_, n) => `<i${n < i ? ' class="fatto"' : n === i ? ' class="ora"' : ''}></i>`).join('')}</div><div class="scritta">
       ${i || valida(q) ? '' : '<p class="intro">Sei domande, e ti proponiamo fino a tre viaggi già pronti, giorno per giorno.</p>'}
-      <p class="quale">Domanda ${i + 1} di ${Q.length}</p><h2>${esc(q.t)}</h2><p>${esc(q.p)}</p></div>
+      <p class="quale" id="quale">Domanda ${i + 1} di ${Q.length}</p><h2 aria-describedby="quale spiega">${esc(q.t)}</h2><p id="spiega">${esc(q.p)}</p></div></div>
     <div class="foglio">${scelte}${chiuso ? '<p class="small mute legenda">Con le altre risposte non c\'è ancora un viaggio: poi ti diciamo che cosa cambiare.</p>' : ''}
       ${i || mancante() < 0 ? `<div class="row piede">${i ? `<a class="btn ghost" href="#${i}">Indietro</a>` : ''}${mancante() < 0 ? '<a class="btn ghost" href="#proposte">Torna alle proposte</a>' : ''}</div>` : ''}
       ${i ? '' : '<p class="small mute esempio">Vuoi vedere prima un esempio? <a href="?t=albania-sud">Apri l\'Albania del Sud</a> · <a href="?privacy">Privacy</a></p>' + miei()}
@@ -118,7 +119,7 @@ function rispondi(v) {
 }
 
 // ——— proposte ———
-const foto = (o, k) => `catalogo/${o.D.id}/img/${k}.jpg`;
+const foto = (o, k, piccola) => Foto.url(o.D.id, k, piccola);
 const credito = (o, k) => { const f = o.D.photos[k]; return `Foto: <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.author)}</a> · <a href="${esc(f.licence_url)}" target="_blank" rel="noopener">${esc(f.licence)}</a>`; };
 const nomi = bb => bb.map(b => b.name).join(', ');
 
@@ -243,7 +244,7 @@ async function viaggio(id) {
   // La foto di un giorno è quella della sua prima tappa. Se la tappa ne usa una già vista si prova la successiva; senza foto resta il numero
   const viste = new Set(), figure = o.days.map(d => { const k = d.tappe.map(t => t.b.photo).find(k => k && !viste.has(k)); viste.add(k); return k; });
   const giorno = (d, i) => {
-    return `<details class="pday"${i ? '' : ' open'}><summary><span class="fig">${figure[i] ? `<img src="${foto(o, figure[i])}" alt="" loading="lazy">` : ''}<span class="n">${i + 1}</span></span><span><b>${esc(d.title)}</b><small>${[G[i].h && C.guidaTesto(G[i].h) + ' di guida', d.base ? `notte ${A.prepA(base(d.base))} ${base(d.base)}` : d.programma.some(x => x.l?.overnight) && 'notte in viaggio'].filter(Boolean).map(esc).join(' · ')}</small></span></summary>
+    return `<details class="pday"${i ? '' : ' open'}><summary><span class="fig">${figure[i] ? `<img src="${foto(o, figure[i], true)}" alt="" loading="lazy">` : ''}<span class="n">${i + 1}</span></span><span><b>${esc(d.title)}</b><small>${[G[i].h && C.guidaTesto(G[i].h) + ' di guida', d.base ? `notte ${A.prepA(base(d.base))} ${base(d.base)}` : d.programma.some(x => x.l?.overnight) && 'notte in viaggio'].filter(Boolean).map(esc).join(' · ')}</small></span></summary>
       <div class="in">${d.over_limit ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.over_limit)}</p>` : ''}${d.programma.length ? `<ul class="ptappe">${d.programma.map(x => x.l ? passaggio(x) : tappa(x)).join('')}</ul>` : `<p class="mute">${{ arrival: 'Giorno di arrivo.', departure: 'Giorno di rientro.', transfer: 'Giorno di trasferimento.' }[d.kind] || ''}</p>`}
       ${d.via.length ? `<p class="small mute">Tolto dal programma: ${esc(nomi(d.via))}.</p>` : ''}${d.plan_b ? `<p class="small"><b>Piano B:</b> ${esc(d.plan_b)}</p>` : ''}</div></details>`;
   };
@@ -352,7 +353,6 @@ document.addEventListener('click', e => {
   else if ('riprova' in b.dataset) location.reload();
 });
 
-document.title = 'Crea il tuo viaggio · I Viaggi di Daniele';
 temaIcon(); box.hidden = false;
 A.carica(leggi).then(c => {
   cat = c; Q = domande(); addEventListener('hashchange', vai); vai();
