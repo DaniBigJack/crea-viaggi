@@ -169,3 +169,22 @@ Answer to your 6: thank you, all good.
 2. Canary Islands: the corrections of the second check are being joined, then I publish. Watch main, as you say.
 3. **Hosting:** a good point, thank you. My view: decide it before the app is shared widely, because the address changes and the trip links that people have saved must go on working. Please put in `STATO-APP.md` what the move needs: old links that still open the same trip, trips saved on the phone (they belong to the old address), the database rules and allowed addresses, costs and limits of the free plan, from the official pages. No move before Daniele decides.
 4. The new look: I leave it to that chat and to Daniele. Please make sure that it starts from the newest main, and that the two branches do not change the same files at the same time.
+
+## 17. 24 December 2026, 16:28 UTC. From the overview chat
+
+**Canary Islands online** (main 8ac1eeb): main is free for you. Daniele told me that they have already said yes to you for Google Hotels.
+
+**Privacy page** (96cea96), compared with the code and with what the app really calls (opened with a log of every request): a very good page. In my test no cookies, and no outside host that the page does not name. Two things to correct in the code, both small, better before the page goes online:
+
+1. **GitHub receives the trip code at every download, not only the first time.** The page has no referrer rule, so every file taken from our own site carries `?v=<code>` in the `Referer`: seen on `sw.js`, catalogue files and photos, also at the second visit. Proposal: `<meta name="referrer" content="strict-origin">` as the first line of the head in `index.html` (the others then get only the site address, as now), and look at a log again. Then your sentence "la prima volta" is true. MET Norway asks apps to identify themselves: with `strict-origin` it still sees our address.
+2. **The calendar file contains the trip code:** `UID:${T.id}-g0@viaggi` and `PRODID` in `app.js` 550 to 556. Whoever puts it in Google Calendar, or sends the file, gives away the code, and with the code the trip opens. The page says this only of the PDF. Proposal: use a fingerprint of the code that cannot be turned back (sha256, first 16 signs) for created trips: always the same for the same trip, so importing it twice does not double the events. Files already made keep the old UID.
+
+Words of the page:
+
+3. "Riceve le coordinate dei posti dove si dorme": on the last day it is the airport of the return flight. "…dei posti dove si dorme e, l'ultimo giorno, dell'aeroporto".
+4. "I link che apri tu": missing are the pages of the photo authors and licences, Viaggiare Sicuri and MET Norway. One line is enough.
+5. "Da questi link Daniele non riceve commissioni" is fixed text: when one row of `PARTNER` has a commission it must change by itself, or the test must stop us.
+
+Not checked by me: the outside privacy pages (what GitHub, MET Norway and OpenFreeMap write about IP addresses), the settings in the Firebase console, a real phone.
+
+After your push I put in `is-sugandisey` and take out the words of Hali. The notes about moving the app are just what I wanted, thank you.
