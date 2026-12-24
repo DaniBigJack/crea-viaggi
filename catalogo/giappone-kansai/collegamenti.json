@@ -246,12 +246,15 @@
       "weather": false,
       "cost_eur": null,
       "cost_note": "Non abbiamo trovato il prezzo di questa tratta. Tutto il viaggio da Osaka a Kinosaki costa da 5940 a 6540 yen (2026).",
-      "text": "Un Limited Express va dalla costa sud a quella nord. Il posto si prenota sempre: l'orario si sceglie prima sul sito di JR West.",
+      "text": "Un Limited Express va dalla costa sud a quella nord. Il posto si prenota sempre: l'orario si sceglie prima sul sito di JR West. I posti si possono prenotare solo da un mese prima.",
       "operator": "JR West",
       "book_ahead": true,
+      "book_days_before": 28,
       "sources": [
         "https://visitkinosaki.com/access/",
-        "https://www.japan-guide.com/e/e3526.html"
+        "https://www.japan-guide.com/e/e3526.html",
+        "https://www.japan-guide.com/e/e2016_limited_express.html",
+        "https://www.westjr.co.jp/global/en/howto/train-reservation/condition/"
       ],
       "checked_at": "2026-12-24"
     },
@@ -310,11 +313,13 @@
       "weather": false,
       "cost_eur": 31,
       "cost_note": "Da 4800 a 5400 yen, posto riservato (2026): qui è contato il prezzo più alto.",
-      "text": "Limited Express Hashidate, diretto, due ore. Ce ne sono pochi: in alternativa si cambia a Fukuchiyama, oppure c'è un bus da due ore.",
+      "text": "Limited Express Hashidate, diretto, due ore. Ce ne sono pochi: in alternativa si cambia a Fukuchiyama, oppure c'è un bus da due ore. I posti si possono prenotare solo da un mese prima.",
       "operator": "Kyoto Tango Railway e JR West",
       "book_ahead": true,
+      "book_days_before": 28,
       "sources": [
-        "https://www.japan-guide.com/e/e3991.html"
+        "https://www.japan-guide.com/e/e3991.html",
+        "https://www.japan-guide.com/e/e2016_limited_express.html"
       ],
       "checked_at": "2026-12-24"
     },
@@ -406,13 +411,16 @@
       "weather": false,
       "cost_eur": 37,
       "cost_note": "Circa 6000 yen i treni e 460 il bus fino alla funicolare (2026): il prezzo è quello fino a Shirahama, poco più lontana.",
-      "text": "Bus, funicolare e treno fino a Hashimoto, poi Wakayama e il Limited Express Kuroshio lungo la costa: tre ore e mezza più il bus e le attese.",
+      "text": "Bus, funicolare e treno fino a Hashimoto, poi Wakayama e il Limited Express Kuroshio lungo la costa: tre ore e mezza più il bus e le attese. I posti sul Kuroshio si possono prenotare solo da un mese prima.",
       "operator": "Nankai e JR West",
       "book_ahead": true,
+      "book_days_before": 28,
       "sources": [
         "https://www.japan-guide.com/e/e4951.html",
         "https://www.tb-kumano.jp/en/transport/routes/hongu-koyasan-access/",
-        "https://www.japan-guide.com/e/e4904.html"
+        "https://www.japan-guide.com/e/e4904.html",
+        "https://www.japan-guide.com/e/e2016_limited_express.html",
+        "https://www.westjr.co.jp/global/en/howto/train-reservation/condition/"
       ],
       "checked_at": "2026-12-24"
     },
@@ -503,11 +511,14 @@
       "weather": false,
       "cost_eur": 46,
       "cost_note": "Circa 8000 yen, posto riservato (2026).",
-      "text": "Limited Express Kuroshio, tre ore e mezza intorno alla penisola di Kii. Alcuni treni partono solo da Shirahama: l'orario si sceglie prima. Chi va a Nara può scendere a Tennoji.",
+      "text": "Limited Express Kuroshio, tre ore e mezza intorno alla penisola di Kii. Alcuni treni partono solo da Shirahama: l'orario si sceglie prima. Chi va a Nara può scendere a Tennoji. I posti si possono prenotare solo da un mese prima.",
       "operator": "JR West",
       "book_ahead": true,
+      "book_days_before": 28,
       "sources": [
-        "https://www.japan-guide.com/e/e4951.html"
+        "https://www.japan-guide.com/e/e4951.html",
+        "https://www.japan-guide.com/e/e2016_limited_express.html",
+        "https://www.westjr.co.jp/global/en/howto/train-reservation/condition/"
       ],
       "checked_at": "2026-12-24"
     },
