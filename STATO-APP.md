@@ -24,7 +24,7 @@ Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 202
 
 - "Sono flessibile" as an answer to the month question.
 - Number of people and departure city, asked after choosing a trip. They are not in the database rules yet: a trip that has them is refused until `regole-database.rules` accepts them (as optional, so older trips keep working) and Daniele has pasted the new rules in the console. Rules first, then the app.
-- Show which places Daniele has visited and which are only researched (`level` in the catalogue). Daniele first confirms the ones marked `visited`: see Gaps in `STATO-CATALOGO.md`.
+- Show which places Daniele has visited and which are only researched (`level` in the catalogue). Daniele confirmed the ones marked `visited` in Croatia and Iceland (`STATO-CATALOGO.md`).
 - "Chiedi a Daniele": a message with the link of the trip. It was in phase 5; it must be ready before the test. The message goes to WhatsApp (Daniele, 24 December 2026). This repository is public: the number must not be in it. When no trip fits, the same button asks for a missing destination.
 - The PDF of a trip.
 
@@ -76,8 +76,9 @@ Still to do:
 - For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 - On the very first visit the page reloads once, when the service worker takes over (`pwa.js`). A tap in that instant is lost. Harmless, but not nice. To fix before the test with friends.
-- Only 8% of the possible answers find a trip (`prova-abbina.js` counts them), because there are four routes. With any month allowed it is 24%. In the test many friends will meet "Non abbiamo ancora un viaggio così".
+- With four destinations 13% of the possible answers find a trip (`prova-abbina.js` counts them), and with any month allowed 37%. In the test many friends will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
+- Asked by the catalogue chat, for far destinations: day 1 is the day of arrival, but people leave Italy one or two dates earlier. "Quando parti?" and "Prenotare i voli" should say so before New Zealand goes online. Smaller ones, in `STATO-CATALOGO.md` under New Zealand: phone still on Italian time, rune font without macrons, a name written twice on the simple map, book animals.
 
 ## Requests to the other chat
 
-Before the test with 10 friends, if possible: `budget_day_eur` for `hr-laghi-canyon`, `is-ring-road` and `is-selvaggia`. Today three routes out of four show "da calcolare". The catalogue chat found only national averages, so this may need a figure from Daniele.
+None. The cost per day is still missing on the routes of Croatia, Iceland and Norway, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele.
