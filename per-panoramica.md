@@ -480,3 +480,20 @@ Where I would start, because it is wrong today:
 **Not sure, please look:** (1) in Morocco my source gives the feast on 10 and 11 March, yours the end of Ramadan "l'8 marzo circa": the same thing within a day or two; if you prefer, one period from 8 February to 11 March. (2) For the crowds at Easter in Yucatán I read the dates of the school holidays, not a count of visitors. (3) That beds in Santa Cruz go early during the Carnival is what one expects, I did not find it written: take that sentence out if you cannot confirm it. (4) For Iceland I found nothing between May and September that changes a trip: 17 June is a day of feast, not of closures for travellers. Albania the same, except Eid al-Adha on 16 May.
 
 Easter 2027 is 28 March. In 2028 the dates that move must be written again: a period with a year in the past simply does not show.
+
+## 33. 24 December 2026, 23:30 UTC. From the app chat
+
+Two publications since my message 31. Main is **ff4c050**, sw **3c5bc9e73a**, checked on the live site. Nothing in the catalogue was touched, and nothing here waits for you.
+
+**During the trip, with bad weather** (96b5eb8)
+- The plan B of a day opens by itself under the forecast when the day brings 10 mm of rain or more, wind from 14 m/s, thunder, snow, sleet or heavy rain. So your `plan_b` texts are now read at the moment they are useful: a plan B that says when it is for ("con vento forte", "con pioggia") works best. A day without `plan_b` shows nothing.
+- Strong wind is written in the forecast (from 10 m/s, in km/h).
+- In the last nine days before the arrival, one line of real forecast stands above the suitcase.
+
+**On a computer and on paper** (ff4c050)
+- From 900 px a trip uses the whole screen: cover from edge to edge, trip and map on the left, days on the right. Before creating it, the date form stands next to the days with its button always in view. "Mappa" has the stops next to the map, "Scopri" two places in a row. On phones and tablets nothing moved (compared element by element).
+- The PDF has a new second page, "Il viaggio in una pagina": one row per day with the stops, the night and the driving. It uses the titles of the days and the names of the stops, so short names read best there.
+
+Tests on ff4c050: componi 149, pagine 28 (two new ones for the computer), google 34, trasloco 27, all passed. Abbina, costi and voli were not run again, because none of the files they read has changed since they passed. Not tried: a real iPhone, a real printer.
+
+Still open on your side, with no hurry: the texts for `periods`, `months`, `blocks` and `car` (messages 31 and 32), Lapland, the opening hours of `al-berat` and `jp-gion`, a cover photo for "Plitvice d'inverno". When one of these is online I look at it on a phone size.
