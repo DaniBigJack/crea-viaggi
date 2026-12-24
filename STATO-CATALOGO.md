@@ -556,13 +556,43 @@ Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `research
 - `closed_days` for weekly closing days (asked for Japan too): done.
 - `official_domains` in `regole.json`: add `gob.mx` and `caribemexicano.travel`.
 
-## Finnish Lapland (`lapponia-finlandese`): in work
+## Finnish Lapland (`lapponia-finlandese`): ready for a second check, not online
 
-Branch `claude/inverno-nord`, started 24 December 2026.
+Branch `claude/inverno-nord`, 24 December 2026. 9 ready places, 18 drafts, 6 links, 3 routes, all without a car. Months: December to March.
 
-- **Why Finnish Lapland and not Tromsø:** official pages open and up to date for winter 2026/2027 (Finavia, VR, Eskelinen, Metsähallitus, Meteorological Institute, Siida, Sámi Parliament), marked and groomed winter trails near towns with a bus, and a new country for the app.
-- Daniele allowed 20 Finnish sites in the environment on 24 December 2026.
-- Order: destination, drafts, links and bases, routes, extras, photos.
+**Why Finnish Lapland and not Tromsø:** official pages open and up to date for winter 2026/2027 (Finavia, VR, Eskelinen, Metsähallitus, Meteorological Institute, Siida, Sámi Parliament), marked and groomed winter trails near towns with a bus, and a new country for the app.
+
+| Route | Days | Months | Effort | Airports |
+|---|---|---|---|---|
+| `fi-rovaniemi-piano` | 4 | 12, 1, 2, 3 | 1 | RVN |
+| `fi-inari-sami` | 5 | 12, 1, 2, 3 | 1 | IVL |
+| `fi-grande-nord` | 7 | 12, 1, 2, 3 | 2 | RVN, then IVL |
+
+**The app chat must fix this BEFORE it goes online:** `sun()` in `app.js` has no case for the polar night. `cw > 1` gives "Invalid Date" and "NaNhNaN" in Programma (seen at 390x844: `fi-inari-sami` in December and early January, `fi-grande-nord` in December). `sole()` in `voli.js` already handles it. The sun does not rise in Saariselkä from about 3 December to 8 January, in Inari until 9-10 January: better to say that the sun does not rise and that there are a few hours of twilight.
+
+**Other requests to the app chat**
+- `official_domains`: finavia.fi, luontoon.fi, ilmatieteenlaitos.fi, samediggi.fi, siida.fi, visitrovaniemi.fi, laplandnorth.fi, yllas.fi, arktikum.fi, eskelisen.fi, if they are not there yet.
+- A route without a car, day 1 with a ride and one stop: a landing from 20:00 is refused with "arrivereste in albergo troppo tardi", also when the stop can move to another day (`solo()` in `arrivo()` looks at the written day, not at what is left). Avoided here: day 1 has only the ride.
+- Closing days that hold only in some months (Arktikum: Monday from March) are only in `warning` and `plan_b`.
+
+**A fourth route waits for photos:** `fi-yllas-sette-colline` (5 days, effort 2, January to March, KTT, base Äkäslompolo). It is complete in `percorsi.json` of commit `1ce0036`, but only `fi-kuertunturi` has a free photo. It needs `fi-lago-akaslompolo`, `fi-varkaankuru` and `fi-yllas-cima`. Base, airport and bus are already in the files.
+
+**Photos** (9, all from Flickr: 5 CC BY 2.0, 1 CC BY 4.0, 2 CC BY-SA 2.0, 1 public domain mark). Licence read on each page, each picture looked at.
+- 13 drafts are complete and miss only the photo: giardino-artico, korundi, ounasvaara, vikakongas, kaunispaa, kiilopaa, savusauna, tankavaara, sajos, renne, varkaankuru, lago-akaslompolo, yllas-cima. The ones for a written route are in `waiting` on their day.
+- About 130 Flickr pages opened, no refusal. Almost everybody there keeps all rights: visbeek, photoshopnogo, Captures.ch, Jon Jikkas, Travelling Slonik, Lauri Sten, Kybernautti, Raino Lampinen, Northern Adventures, Jani Ylinampa, saariselka, fotogenik-eu: do not open them again. Ninara, Timo Newton-Syms, Markus Trienke and kooikkari share freely.
+- Weak: `aalto` (inside of the library, May), `kuertunturi` (snowy branches out of focus in front; in no route), `juutua` (snow and ice, but taken on 9 May). `sajos` has a free photo by Ninara (50154603882), taken in summer: left out because the trip is in winter.
+
+**Uncertain or not known**
+- Prices not found: Rovaniemi airport bus, bus Rovaniemi-Saariselkä, transfer Inari-Saariselkä, transfer Ivalo airport-Inari (on request), bus Kittilä-Äkäslompolo. Known: Eskelinen Ivalo-Saariselkä 15 EUR. No `prices` for the cost per day yet.
+- Times of the bus from Inari to Saariselkä not found. The Eskelinen timetable read is the one of December 2026: it changes every month.
+- Our estimates: length of the visits, first and last start of most outdoor places, half an hour for the Rovaniemi airport bus. Positions of vikakongas, ounasvaara, aalto, juutua, yllas-cima, kuertunturi, the lakes and the village of Ivalo are approximate.
+- Climate from Wikipedia (Finnish Meteorological Institute, 1991-2020), only Rovaniemi: Inari is colder.
+- Siida: only the winter hours were read, so the months of the place are 11 to 4. Christmas closures are in the warnings.
+- Hours and prices of Korundi, Sajos, Tankavaara and of the visits to reindeer families: to ask. The suspension bridge of Jäniskoski is closed until further notice.
+- April left out: the snow late in the month is not sure.
+- Closed for us, not got around: 112.fi, korundi.fi, classic.nationalparks.fi, open-meteo (429).
+
+Northern lights are never promised. Sledges with dogs are in no route; the visit to a reindeer family is a draft, optional, with the guidance of the Sámi Parliament.
 
 ## Next
 
