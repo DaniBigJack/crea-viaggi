@@ -279,6 +279,7 @@ function dayHTML(d, i) {
     return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${livTag(x)}<p>${esc(x.p)}</p>
     ${x.info ? `<p class="small mute">${esc(x.info)}</p>` : ''}${x.avv ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${x.tip ? `<p class="small"><b>Il consiglio di Daniele:</b> ${esc(x.tip)}</p>` : ''}
     ${x.trek ? `<div class="trek"><div><b>${esc(x.trek.km)}</b><small>distanza</small></div><div><b>${esc(x.trek.su)}</b><small>salita</small></div><div><b>${esc(x.trek.ore)}</b><small>a piedi</small></div><div><b>${esc(x.trek.diff)}</b><small>difficoltà</small></div></div>` : ''}
+    ${x.mezzi ? `<p class="small"><b>${esc(x.mezzi[0])}</b> ${esc(x.mezzi[1])}</p>` : ''}
     ${x.s && x.why ? `<p class="verif"><b>Da verificare:</b> ${esc(x.why)}</p>` : ''}
     ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(x.da || x.ll)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}</div></li>`;
   };

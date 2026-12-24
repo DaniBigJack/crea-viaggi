@@ -125,6 +125,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, pr
         par([s.info, s.trek && `A piedi: ${[s.trek.km, s.trek.su !== '—' && s.trek.su + ' di salita', s.trek.ore, 'difficoltà ' + s.trek.diff.toLowerCase()].filter(z => z && z !== '—').join(', ')}.`].filter(Boolean).join(' '), { ...o, dim: 8.5, col: GRIGIO, dopo: .5 });
         if (s.avv) par([{ t: 'Attenzione:', b: 1, col: ROSSO }, { t: s.avv }], { ...o, dim: 9, dopo: .5 });
         if (s.tip) par([{ t: 'Il consiglio di Daniele:', b: 1 }, { t: s.tip }], { ...o, dim: 9, dopo: .5 });
+        if (s.mezzi) par([{ t: s.mezzi[0], b: 1 }, { t: s.mezzi[1] }], { ...o, dim: 9, dopo: .5 });
         if (s.s && s.why) par([{ t: 'Da verificare:', b: 1, col: ARANCIO }, { t: s.why }], { ...o, dim: 9, dopo: .5 });
         if (s.opt) par([s.opt.prezzo, s.opt.entro].filter(Boolean).join(' '), { ...o, dim: 9, dopo: .5 });
         if (s.opt?.alt) par([{ t: 'Se non la fate:', b: 1 }, { t: s.opt.alt }], { ...o, dim: 9, dopo: .5 });

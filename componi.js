@@ -105,11 +105,20 @@
     };
   }
 
+  // Senza auto dall'aeroporto al letto (to_town dell'aeroporto). Il testo parla della città: vale se il letto è lì (ha il nome dell'aeroporto, o il testo la nomina).
+  // Se il letto è in un altro paese vale fino alla città, e il resto si dice che manca. Accanto all'aeroporto non serve: si andrebbe dalla parte sbagliata
+  function inCitta(porto, base) {
+    const t = porto.to_town, li = t && base && !base.porto && (base.name === porto.name || t.includes(base.name));
+    if (li) return { etichetta: 'Dall\'aeroporto alla città:', testo: t };
+    return t && base && !base.porto && t.includes(porto.name) ? { etichetta: `Dall'aeroporto ${A.prepA(porto.name)} ${porto.name}:`, testo: t, poi: `come andare da ${porto.name} ${A.prepA(base.name)} ${base.name} senza auto` } : null;
+  }
+  const senzaAuto = (porto, base) => { const m = inCitta(porto, base); return { ...(m ? { mezzi: [m.etichetta, m.testo] } : {}), s: 'check', why: !m ? 'come andare in albergo senza auto (taxi, navetta o autobus)' : m.poi || 'se a quell\'ora ci sono corse, e la fermata più vicina all\'albergo' }; };
+
   // L'auto quando non si prende appena atterrati, o non si lascia subito prima del volo
-  const noleggio = (x, D) => {
+  const noleggio = (x, D, base) => {
     const p = D.dest.airports.find(a => a.code === x.porto), ritiro = x.auto === 'ritiro';
     return { id: 'auto-' + x.auto, n: ritiro ? 'Ritiro dell\'auto' : 'Riconsegna dell\'auto', c: 'auto', h: x.at, ll: p.ll,
-      p: ritiro ? `All'aeroporto di ${p.name}, o dove l'avete prenotata.` : `All'aeroporto di ${p.name}. Il giorno del volo ci si torna senza auto.` };
+      p: ritiro ? `All'aeroporto di ${p.name}, o dove l'avete prenotata.` : `All'aeroporto di ${p.name}. Il giorno del volo ci si torna senza auto.`, ...(ritiro ? {} : senzaAuto(p, base)) };
   };
 
   // Sotto ogni notte: la zona dove cercare, mai un elenco di alberghi (sleep in FORMATO.md). mesi: quelli di tutte le notti di fila nello stesso posto.
@@ -156,14 +165,18 @@
       for (const m of L.slice(fine + 1).reverse()) if (m.block === null) { const x = missioni.findLast(x => !x[k]); if (x) x[k] = m[chi]; }
     }
 
+    // Un viaggio senza auto: come si va in città sta all'arrivo, se il treno o l'autobus del programma porta lì
+    const corsa = a.days[0].programma[0], verso = corsa?.l && !inAuto[0] && D.bases[corsa.back ? corsa.l.from : corsa.l.to], treno = verso && !inCitta(arrivo, verso)?.poi && inCitta(arrivo, verso);
+    const resa = W?.ok && W.taxi.rientro && inCitta(rientro, D.bases[a.days[N - 2].base]);
     const days = a.days.map((d, i) => {
-      const stops = d.programma.map(x => x.b ? tappa(x, D) : x.auto ? noleggio(x, D) : passaggio(x, D)), g = G[i];
+      const stops = d.programma.map(x => x.b ? tappa(x, D) : x.auto ? noleggio(x, D, D.bases[d.base]) : passaggio(x, D)), g = G[i];
       if (!i) stops.unshift({ n: `Arrivo ${A.prepA(arrivo.name)} ${arrivo.name}`, c: 'volo', ll: arrivo.ll, h: VA ? VA.ora : undefined, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.${via ? ` Dall'Italia si parte ${via}.` : ''}`,
         ...(VA ? { info: `Fuori dall'aeroporto verso le ${VA.fuori}${VA.auto ? `, in auto verso le ${VA.strada}` : ''}: è una stima prudente.` } : {}),
-        ...(W?.ok && W.taxi.arrivo ? { s: 'check', why: 'come andare in albergo senza auto (taxi, navetta o autobus)' } : VA ? {} : { s: 'check', why: 'giorno e orario del volo' }) });
+        ...(treno ? { mezzi: [treno.etichetta, treno.testo] } : {}),
+        ...(W?.ok && W.taxi.arrivo ? senzaAuto(arrivo, D.bases[d.base]) : VA ? {} : { s: 'check', why: 'giorno e orario del volo' }) });
       if (i === N - 1) stops.push({ n: 'Rientro da ' + rientro.name, c: 'volo', ll: rientro.ll, h: VR ? VR.ora : undefined, p: `${inAuto[i] ? 'Riconsegna dell\'auto e volo' : 'Volo'} di ritorno${citta ? ' per ' + citta : ''}.`,
         ...(VR ? { info: `In aeroporto entro le ${VR.entro}${VR.auto ? `, con l'auto da riconsegnare entro le ${VR.auto}` : ''}: conviene muoversi al più tardi alle ${VR.ferma}.` } : {}),
-        ...(W?.ok && W.taxi.rientro ? { s: 'check', why: 'come andare in aeroporto senza auto (taxi, navetta o autobus)' } : VR ? {} : { s: 'check', why: 'giorno e orario del volo' }) });
+        ...(W?.ok && W.taxi.rientro ? { s: 'check', why: resa ? `gli orari per tornare in aeroporto senza auto. Nel giorno ${N - 1}, alla riconsegna dell'auto, c'è come si va dall'aeroporto alla città` : 'come andare in aeroporto senza auto (taxi, navetta o autobus)' } : VR ? {} : { s: 'check', why: 'giorno e orario del volo' }) });
       const base = d.base && D.bases[d.base];
       return {
         d: giorno(i), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
@@ -195,7 +208,7 @@
     const mesi = new Set(days.map(d => mese(d.d))), capitoli = {}, usate = tutte.filter(b => b.chapter && libro.chapters[b.chapter]);
     for (const b of usate) capitoli[b.photo] = libro.chapters[b.chapter];
     const tavole = Object.fromEntries(usate.map(b => [b.photo, libro.plates[b.chapter]]));
-    const controllo = [...tutte, ...passaggi.map(x => x.l)].map(x => x.checked_at).sort()[0];
+    const controllo = [...tutte, ...passaggi.map(x => x.l), ...[arrivo, rientro].filter(p => p.to_town && days.some(g => g.stops.some(q => q.mezzi?.[1] === p.to_town)))].map(x => x.checked_at).sort()[0];
     const foto = [...new Map(a.days.flatMap((d, i) => d.tappe.filter(t => D.photos[t.b.photo]).map(t => [t.b.photo, { b: t.b, i }])).reverse()).entries()].reverse();
     return {
       id, titolo: route.name, motto: d0.name, start: inizio, end: giorno(N - 1), tz: d0.timezone, ...(d0.utc_h == null ? {} : { utc: d0.utc_h }), paese: d0.country, lingua: d0.language, testo: route.text,

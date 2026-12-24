@@ -80,6 +80,31 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const zitto = C.componi('prova', V.leggi(id), muto); prova('  zona non ancora controllata: si dice, e non si inventa', zitto.days.filter(g => g.base === 'Smoljanac').every(g => g.letto.manca && !g.letto.zona) && !/undefined|null/.test(JSON.stringify(zitto.todo)), zitto.todo);
   prova('  nessun indirizzo web tra le notti: i link di prenotazione aspettano', !/https?:|www\./.test(JSON.stringify([lug, giu, con.todo])));
 
+  // Dall'aeroporto alla città (to_town), quando si è senza auto
+  const citta = {}, guaiC = new Set(), CITTA = { TIA: 'Tirana', ZAG: 'Zagabria', KEF: 'Reykjavík', SVG: null, BGO: 'Bergen', AES: 'Ålesund', RAK: 'Marrakech', SJO: 'San José', CHC: 'Christchurch', ZQN: 'Queenstown', KIX: /^(Kyoto|Osaka)$/ };
+  for (const { id: d } of cat.destinazioni) {
+    const F0 = await file(d);
+    for (const [y, variante] of F0.D.routes.flatMap(y => [[y], ...(y.variants || []).map(w => [A.variante(y, F0.D, w.id), w.id])])) {
+      const start = `2027-${String(y.months[0]).padStart(2, '0')}-08`, giorno = n => C.piu(start, n), ultimo = y.days.length - 1, porto = c => F0.D.dest.airports.find(p => p.code === c);
+      for (const voli of [undefined, { arrivo: giorno(0) + 'T14:00', rientro: giorno(ultimo) + 'T15:00' }, { arrivo: giorno(0) + 'T20:30', rientro: giorno(ultimo) + 'T09:30' }, { arrivo: giorno(0) + 'T23:00' }, { rientro: giorno(ultimo) + 'T07:15' }, { arrivo: giorno(0) + 'T23:00', rientro: giorno(ultimo + 1) + 'T08:30' }]) {
+        const t = C.componi('prova', V.pulito({ dest: d, route: y.id, start, variante, voli, r: { mese: y.months[0], giorni: ultimo + 1, budget: 1, clima: 1, selvaggio: 3, fatica: 5 } }), F0), no = m => guaiC.add(`${y.id} ${variante || ''} ${JSON.stringify(voli)}: ${m}`);
+        t.days.forEach((g, i) => g.stops.forEach(s => {
+          const c = i ? y.airport_out || y.airport : y.airport, senza = !i && s.c === 'volo' && /albergo|corse|come andare da/.test(s.why) || s.id === 'auto-riconsegna', p = porto(c), atteso = CITTA[c], inZona = g.base === p.sleep?.area.split(',')[0] || /aeroporto/.test(g.base);
+          if (!senza && !(y.vehicle === 'public' && !i && s.c === 'volo')) return s.mezzi && no('detto dove non serve: ' + s.n);
+          if (inZona) { if (s.mezzi || !/^come andare in albergo/.test(s.why)) no('indicazioni per la città, ma si dorme all\'aeroporto'); return; }
+          if (!s.mezzi || s.mezzi[1] !== p.to_town || senza && s.s !== 'check') return no('non detto: ' + s.n);
+          citta[c] = (citta[c] || 0) + 1;
+          if (atteso === null ? s.mezzi[0] !== 'Dall\'aeroporto a Stavanger:' || !/^come andare da Stavanger a Jørpeland/.test(s.why) : s.mezzi[0] !== 'Dall\'aeroporto alla città:' || !(atteso.test ? atteso.test(g.base) : atteso === g.base)) no(`${s.mezzi[0]} ${g.base} ${s.why}`);
+        }));
+      }
+    }
+  }
+  prova('dall\'aeroporto alla città: detto quando si è senza auto e si dorme lì, mai se si dorme all\'aeroporto o con l\'auto', !guaiC.size, [guaiC.size, ...guaiC].slice(0, 5));
+  prova('  provato in tutti gli aeroporti che lo hanno', cat.destinazioni.length < 8 || Object.keys(CITTA).every(c => citta[c]), citta);
+  const mu = JSON.parse(JSON.stringify(nzF)); mu.D.dest.airports.forEach(p => { delete p.to_town; });
+  const conT = vai(nzF, 'nuova-zelanda-sud', 'nz-balene-e-baie', '2027-02-06', undefined, { voli: { arrivo: '2027-02-06T19:30' } }), senzaT = vai(mu, 'nuova-zelanda-sud', 'nz-balene-e-baie', '2027-02-06', undefined, { voli: { arrivo: '2027-02-06T19:30' } });
+  prova('  se il catalogo non lo dice resta "Da verificare", come prima', conT.days[0].stops[0].mezzi && !senzaT.days[0].stops[0].mezzi && /^come andare in albergo senza auto/.test(senzaT.days[0].stops[0].why), [conT.days[0].stops[0], senzaT.days[0].stops[0]]);
+
   // Date
   const F = await file('islanda'), x = F.D.routes.find(q => q.id === 'is-ring-road'), r = { mese: 9, giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 3 };
   const date = C.partenze(x, F.D, r, '2026-12-23', R);

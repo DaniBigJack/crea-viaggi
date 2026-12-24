@@ -13,7 +13,7 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 3, part 2 | Database: private links, Daniele's page | Online. Small things left, below |
 | 3, part 3 | What was missing, below | Online. Left: a try on a real iPhone |
 | 3, part 4 | Test with 10 friends | **Cancelled** by Daniele on 24 December 2026: do not wait for it |
-| Next | From the airport to the town (`to_town`). See "Flights and nights" | One part at a time, each shown to Daniele before it goes online |
+| 3, part 5 | From the airport to the town (`to_town`). See "From the airport to the town" | **Ready, not online yet**: on `claude/project-thread-icynw9`, waiting for Daniele's ok |
 | 4 | AI, with cost limits | **Paused.** It was waiting for the friends' test, now cancelled: ask Daniele before starting. Scope in the brief (Daniele has it, not in the repository) |
 | 5 | Privacy page and final security check | To do, before the app is made public |
 
@@ -106,7 +106,7 @@ Requests of the catalogue chat: `STATO-CATALOGO.md`, "Requests to the app chat".
 | Japan, flight times without a car (four points, on branch `claude/giappone-kansai`) | **Online since 24 December 2026.** Tried on 24 December 2026 in a copy with the three Japan trips: `prova-voli.js` 61 of 61, and the app at 390 and 320 px. The trips online do not change |
 | Japan, the other small ones there | "da ... ad Amanohashidate" is online. To do: `closed_days` and real times by public transport need new keys first. `leave_before` is already read |
 | 6 and 7 `variants`, "Altro aeroporto?" | **Online since 24 December 2026.** See "Another airport" |
-| `to_town` of the airports | To do: where the trip says "Da verificare: come andare in albergo senza auto", show it |
+| `to_town` of the airports | **Ready, not online yet**: branch `claude/project-thread-icynw9`. See "From the airport to the town" |
 | 9 where to sleep: area, why, what to avoid, parking, when to book early | **Online since 24 December 2026.** See "Where to sleep" |
 | 11 search link of a booking site | Left out by Daniele for now (24 December 2026): the rules of the site have not been read yet |
 | 10 night near the airport with the airport's own `sleep` | **Online since 24 December 2026** |
@@ -153,10 +153,22 @@ Decided by Daniele on 24 December 2026: the test with friends is cancelled, so n
 - `prova-voli.js` and `prova-componi.js` try the six variants like any route. `prova-voli.js '^no-'` tries only the routes with that name at every hour: two parts at the same time take about half as long.
 - Checked on 24 December 2026: 680 trips without a variant compared with the version online, the same except "ad Ålesund" for "a Ålesund"; the six variants at 390 and 320 px, light and dark, created, opened again, PDF made. Tests of 24 December 2026, with Japan and the new Iceland places of `main`: `prova-abbina.js` 22 of 22, `prova-componi.js` 74 of 74, `prova-voli.js` all, in parts (the speed check passes only when a part runs alone). On the live site a trip with `contrario` was created, opened on a second browser and deleted, on the real database. Not tried: a real iPhone.
 
-Next: `to_town`.
+### From the airport to the town
+
+- `inCitta()` and `senzaAuto()` in `componi.js` put `mezzi` (label, text) on a stop; `app.js` and `pdf.js` write it. The text is `to_town`, word for word.
+- Where: at the arrival, when the hire car is collected the next morning; at "Riconsegna dell'auto", when it is returned the evening before the flight; at the arrival of a trip without a car (Japan). Never with a car, so a trip without flight times does not change, except Japan.
+- `to_town` goes to the town, so it is shown only if the bed is there: the base has the name of the airport, or the text names it. With a bed next to the airport nothing is shown, because the bus would go the wrong way: "Da verificare: come andare in albergo" stays.
+- Bed in another town (only Jørpeland, from Stavanger): the text up to the town, and the rest is said as missing.
+- The hour is never judged: the text has hours inside, but only as words. So "Da verificare: se a quell'ora ci sono corse" is always there.
+- On the day of the flight it only points back to the day before: the catalogue describes the way from the airport, not the way back.
+- Checked on 24 December 2026: 635 trips compared with the version online, only these stops change; eight trips at 390 and 320 px, light and dark; the PDF. `prova-abbina.js` 22 of 22, `prova-componi.js` 77 of 77, `prova-voli.js` all, in three parts. Not tried: a real iPhone.
+
+Next: the small ones left under New Zealand. Booking links wait for Daniele's word.
 
 ## Requests to the other chat
 
+- Airports: a key with the last departure to the town (for example `to_town_until`: "23:30") would let the app say "at that hour there is no bus" instead of "check". Today, landing in Osaka at 22:30, the app proposes a train to Kyoto at 23:45, and `to_town` says that the last one leaves at about 23.
+- Airports: how to get to Jørpeland from Stavanger without a car. It is the only bed near an airport that `to_town` does not reach.
 - Variants: please allow an optional `name`, for routes whose name says the direction ("Da Bergen ad Ålesund"). The app already reads it; until then it makes one from the airports.
 - `nuova-zelanda-sud`, mission "La prima foto di gruppo sotto il cielo di Christchurch": it has no `block`, but with the variant `contrario` people land in Queenstown. The app leaves it out there; a text without the town would work for everybody.
 - `al-berat` is called "Mangalem al tramonto", but nothing in its data says that it belongs to the evening: with some flights the app moves it to the morning (09:45). Please give it a neutral name, or add a key for places that need the sunset.
