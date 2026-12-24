@@ -274,7 +274,8 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - `abbina.js` uses the calculated figure, for two people, for the budget question and on the cards. `componi.js` (`prezza()`) and `strumenti/build.ps1` count the kilometres in the same way. In the preview `conto()` in `crea.js` shows the parts, and changes with the number of people.
 - Until a route has the parts, its `budget_day_eur` is used as before, with one correction: for one person the preview no longer gives a total, because a figure made for two is too low.
 - Checks: `node strumenti/prova-costi.js`. Tried with invented prices at 390 and 320 px wide. Not tried: a real iPhone, and the build in Windows PowerShell 5.1.
-- Order: this code online (done), then the new keys in the format and in the validator, then the prices. The bed prices are still to be found: see `COSTI.md`.
+- Order: this code online (done), then the new keys in the format and in the validator, then the prices. The bed prices are in `strumenti/prezzi.json` since the evening of 24 December: Daniele chose free prices from web pages "till we find a better solution". `COSTI.md` has a table of what each trip would cost, and how much to trust it.
+- What only Daniele can give: what the car and the rooms really cost on the Norway, Croatia and Iceland trips, which car class `is-selvaggia` needs, and for how many people the 72 euros of Albania were.
 
 ## Requests to the other chat
 

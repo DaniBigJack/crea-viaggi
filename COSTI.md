@@ -1,6 +1,6 @@
 # Cost per day: what is ready and what is missing
 
-Written by the app chat on 24 December 2026. Daniele agreed to the method that day, on a card. The calculation is online; the prices are not in the catalogue yet.
+Written by the app chat on 24 December 2026. Daniele agreed to the method that day, on a card, and later chose free bed prices from web pages "till we find a better solution". The calculation is online; the prices are not in the catalogue yet.
 
 ## The method
 
@@ -27,7 +27,7 @@ In `destinazione.json`:
   "car_big": { "eur": [56, 59], "sources": ["https://..."], "checked_at": "2026-12-24" },
   "fuel":    { "eur": 1.97, "sources": ["https://..."], "checked_at": "2026-12-24" },
   "food":    { "eur": 28, "sources": ["https://..."], "checked_at": "2026-12-24" },
-  "bed":     { "eur": [0, 0], "sources": ["https://..."], "checked_at": "2026-12-24" }
+  "bed":     { "eur": [56, 75], "sources": ["https://..."], "checked_at": "2026-12-24" }
 }
 ```
 
@@ -46,9 +46,45 @@ In `percorsi.json`, `car_extra` on a route: tolls, parking, car ferries and the 
 
 They are in `strumenti/prezzi.json`, with pages and dates, for Iceland, Norway, Croatia and southern Albania. `status` is `ok` or `weak` (an estimate of a travel site, an old price, or a price list that does not name the season). In `car_extra`, `complete: false` means that the note says what is missing: do not use it as it is.
 
-Still missing:
+How the beds were chosen (`bed` for a whole destination, `bases` for single places):
 
-- **Beds, everywhere.** Daniele chose the paid price service (Nuitee) on 24 December 2026, before its terms were read: they do not allow our use, see below. Where the prices come from is open again, and theirs to decide.
+- A double room in a guesthouse or small hotel, from at least two pages for each place. For each page the middle of its range, then the average of the pages. If one page gives more than double another, the place gets no price.
+- A real price list wins: Kerlingarfjoll has only its own.
+- Places that no two pages price take the price of the whole country, marked `weak`: Eldborg, Budardalur, Bordeyri, Saudarkrokur, Varmahlid, Myvatn and Hunavellir in Iceland, Odda and Loen in Norway.
+- The other months are lower than the busy ones as the pages say: a third in Iceland, 20% in Norway. In Albania only Himare changes.
+- Pages that take their prices from Booking.com, Expedia or Hotels.com were left out when they say so.
+- When Daniele has booked a room, that price wins over all of these.
+
+## What the trips would cost
+
+Euros per person per day with these prices, without the flight. Nobody sees these figures yet. The busy months are June to August in Iceland and Norway, July and August in Croatia and Albania.
+
+| Trip | Busy: alone | Busy: 2 people | Busy: 4 people | Other months: alone | 2 people | 4 people |
+|---|---|---|---|---|---|---|
+| Ring Road e Fiordi Occidentali (`is-ring-road`), 11 days | 410 | 240 | 210 | 310 | 190 | 170 |
+| Islanda selvaggia (`is-selvaggia`), 11 days | 670 | 360 | 260 | 460 | 260 | 190 |
+| La costa sud, fino agli iceberg (`is-costa-sud`), 6 days | 400 | 230 | 200 | 300 | 180 | 160 |
+| La grande traversata dei fiordi (`no-fiordi-grande-traversata`), 12 days | 320 | 190 | 180 | 300 | 180 | 160 |
+| Da Bergen ad Ålesund (`no-bergen-alesund`), 10 days | 330 | 200 | 180 | 300 | 190 | 170 |
+| La settimana dei fiordi (`no-settimana-dei-fiordi`), 7 days | 330 | 200 | 180 | 300 | 180 | 160 |
+| Bergen e il fiordo stretto (`no-bergen-e-flam`), 5 days | 320 | 200 | 180 | 290 | 180 | 160 |
+| Laghi, cascate e canyon (`hr-laghi-canyon`), 8 days | 220 | 130 | 120 | 180 | 120 | 110 |
+| Laghi e mulini (`hr-laghi-e-mulini`), 5 days | 190 | 120 | 110 | 160 | 100 | 100 |
+| Canyon, pietra e Riviera (`al-canyon-riviera`), 8 days | 140 | 90 | 80 | 130 | 80 | 80 |
+| Berat e Tirana (`al-berat-e-tirana`), 4 days | 120 | 70 | 70 | 110 | 70 | 60 |
+| Città di pietra e acqua blu (`al-pietra-e-acqua`), 6 days | 130 | 80 | 70 | 130 | 80 | 70 |
+
+How much to trust them:
+
+- Southern Albania and the Iceland south coast: good. `al-canyon-riviera` comes out above the 72 euros shown today, whose number of people is not known.
+- `is-ring-road`: good, but 4 of its places use the price of the whole country.
+- `is-selvaggia`: the large SUV alone is half of the figure for two. With a mid SUV (132 and 207 euros a day) two people would pay 280 in busy months and 220 in the others: the car class must be decided first.
+- Norway: the car price is weak, and the fee for leaving the car in another town is missing where the trip ends in Alesund.
+- Croatia: car and most beds are weak.
+
+## Still missing
+
+- **Beds:** two pages for the nine places without a price of their own. For Norway the statistics office (ssb.no, table 14176) has the average hotel price by month and area, but the app chat cannot open data.ssb.no from its environment.
 - **Norway, car in summer.** The only real price list found (Hyre, Bergen) does not say if July costs more, and two travel sites differ by about five times. A quote is needed. The fee for returning the car in Alesund too.
 - **Norway:** ferry Hjelmeland-Nesvik, parking at Stegastein, Briksdal and in Bergen, tunnels to Alesund airport.
 - **Croatia, car:** only ranges from travel sites. Croatian companies publish their prices every day (for example lutar.hr, "Price List"), but only for that day: look in July.

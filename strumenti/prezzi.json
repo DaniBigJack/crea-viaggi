@@ -1,8 +1,9 @@
 {
- "_about": "Proposed prices for the catalogue, not used by the app. Beds are missing on purpose. See COSTI.md.",
+ "_about": "Proposed prices for the catalogue, not used by the app. \"bed\" is the default of a destination, \"bases\" the price of single places (it becomes \"bed\" of the base). See COSTI.md.",
  "destinations": {
   "islanda": {
    "high": [
+    6,
     7,
     8
    ],
@@ -62,6 +63,136 @@
      "https://guidetoiceland.is/travel-info/food-prices-in-iceland"
     ],
     "checked_at": "2026-12-24"
+   },
+   "bed": {
+    "eur": [
+     110,
+     167
+    ],
+    "status": "weak",
+    "note": "Double room, ISK: 15,000 to 25,000; 18,000 to 28,000; 15,000 to 35,000. Guesthouse or farm anywhere in the country. For the places that no two pages price: Eldborg, Budardalur, Bordeyri, Saudarkrokur, Varmahlid, Myvatn and Hunavellir. Summer prices. Other months: a third less, as three of the pages say for May and September. June counts as a busy month because of the beds: the car would cost less.",
+    "sources": [
+     "https://isnet.is/iceland/hotels/",
+     "https://www.theicelandicguide.com/practical/where-to-stay-in-iceland/",
+     "https://www.iceland-spirit.com/guides/ring-road-guide/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bases": {
+    "reykjavik": {
+     "eur": [
+      125,
+      189
+     ],
+     "status": "ok",
+     "note": "Double room, ISK: 18,000 to 28,000; 22,000 to 35,000. Guesthouse, not a hotel: a central hotel starts at 28,000 to 35,000. Summer prices. Other months: a third less, as three of the pages say for May and September.",
+     "sources": [
+      "https://www.theicelandicguide.com/practical/where-to-stay-in-iceland/",
+      "https://www.iceland-spirit.com/guides/budget-accommodation-iceland/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "stykkisholmur": {
+     "eur": [
+      146,
+      221
+     ],
+     "status": "ok",
+     "note": "Double room, ISK: 16,000 to 30,000; 28,000 to 46,000. Summer prices. Other months: a third less, as three of the pages say for May and September.",
+     "sources": [
+      "https://www.iceland-spirit.com/destinations/snaefellsnes-peninsula/",
+      "https://www.theicelandicguide.com/city/snaefellsnes/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "bardastrond": {
+     "eur": [
+      114,
+      173
+     ],
+     "status": "ok",
+     "note": "Double room, ISK: 20,000 to 28,000; 18,000 to 28,000. Guesthouses in Patreksfjordur, the nearest town. Summer prices. Other months: a third less, as three of the pages say for May and September.",
+     "sources": [
+      "https://www.theicelandicguide.com/hotels/where-to-stay-westfjords/",
+      "https://www.iceland-spirit.com/destinations/westfjords/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "husavik": {
+     "eur": [
+      99,
+      151
+     ],
+     "status": "ok",
+     "note": "Double room, ISK: 18,000 to 26,000; 18,000 to 20,000. Summer prices. Other months: a third less, as three of the pages say for May and September.",
+     "sources": [
+      "https://www.theicelandicguide.com/hotels/where-to-stay-husavik/",
+      "https://www.iceland-spirit.com/destinations/husavik/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "egilsstadir": {
+     "eur": [
+      184,
+      279
+     ],
+     "status": "ok",
+     "note": "Double room, ISK: 30,000 to 42,000; 25,000 to 55,000. Summer prices. Other months: a third less, as three of the pages say for May and September.",
+     "sources": [
+      "https://www.theicelandicguide.com/hotels/ring-road-accommodation-iceland/",
+      "https://isnet.is/iceland/where-to-stay/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "sudursveit": {
+     "eur": [
+      187,
+      283
+     ],
+     "status": "ok",
+     "note": "Double room, ISK: 28,000 to 38,000; 28,000 to 60,000. Prices of Hofn, the nearest town. Summer prices. Other months: a third less, as three of the pages say for May and September.",
+     "sources": [
+      "https://www.theicelandicguide.com/hotels/where-to-stay-hofn/",
+      "https://isnet.is/iceland/where-to-stay/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "vik": {
+     "eur": [
+      162,
+      245
+     ],
+     "status": "ok",
+     "note": "Double room, ISK: 20,000 to 30,000; 25,000 to 55,000; 25,000 to 45,000. Summer prices. Other months: a third less, as three of the pages say for May and September.",
+     "sources": [
+      "https://www.theicelandicguide.com/hotels/ring-road-accommodation-iceland/",
+      "https://isnet.is/iceland/where-to-stay/",
+      "https://www.iceland-spirit.com/destinations/south-iceland/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "hella": {
+     "eur": [
+      119,
+      180
+     ],
+     "status": "ok",
+     "note": "Double room, ISK: 20,000 to 28,000; 20,000 to 30,000. Summer prices. Other months: a third less, as three of the pages say for May and September.",
+     "sources": [
+      "https://www.theicelandicguide.com/hotels/guesthouses-iceland/",
+      "https://www.iceland-spirit.com/destinations/south-iceland/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "kerlingarfjoll": {
+     "eur": 448,
+     "status": "ok",
+     "note": "Twin room with breakfast, 60,900 ISK from 15 June to 31 October 2027 (56,000 before 15 June). It is the only place to sleep, and this is its own price list.",
+     "sources": [
+      "https://assets.ctfassets.net/tgn1zxvn6yc5/6PcSayUN0YMy9IqeCAB7g7/a746c6fba7cca2770aed15b37685aa4f/RateCard_Kerlingarfjoll_2026_NYTT_240826.pdf"
+     ],
+     "checked_at": "2026-12-24"
+    }
    }
   },
   "norvegia-occidentale": {
@@ -110,6 +241,114 @@
      "https://norway-umber.vercel.app/guides/how-expensive-is-norway-for-tourists"
     ],
     "checked_at": "2026-12-24"
+   },
+   "bed": {
+    "eur": [
+     149,
+     171
+    ],
+    "status": "weak",
+    "note": "Double room, NOK: busy months 1,892; 1,736, other months 1,579. Average hotel room in the whole of Norway, statistics: June 2026, June 2023 to 2025, October 2026. 12% VAT added, breakfast not included. For Odda and Loen, which no two pages price.",
+    "sources": [
+     "https://www.nhoreiseliv.no/contentassets/cf0f3167a250470480a581f4eea6936e/hotelloversikten-1.-halvarsrapport-2026.pdf",
+     "https://staynorge.com/blogg/grand-hotel-andalsnes-guide/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bases": {
+    "jorpeland": {
+     "eur": [
+      124,
+      155
+     ],
+     "status": "ok",
+     "note": "Double room, NOK: 1,600 to 1,800; 1,274 to 1,912. The lodge at the start of the Preikestolen path. Other months: 20% less, as two of the pages say for May and September.",
+     "sources": [
+      "https://www.bergen-trip.com/destinations/lysefjord/",
+      "https://www.machupicchu.org/pulpit-rock-preikestolen-hike-2026-complete-guide-from-stavanger.htm"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "bergen": {
+     "eur": [
+      154,
+      193
+     ],
+     "status": "ok",
+     "note": "Double room, NOK: 1,500 to 2,200; 2,244. Three-star hotel; average hotel room of June 2026, with 12% VAT added. Other months: 20% less, as two of the pages say for May and September.",
+     "sources": [
+      "https://www.bergen-trip.com/guides/bergen-travel-budget/",
+      "https://www.nhoreiseliv.no/contentassets/cf0f3167a250470480a581f4eea6936e/hotelloversikten-1.-halvarsrapport-2026.pdf"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "flam": {
+     "eur": [
+      154,
+      193
+     ],
+     "status": "ok",
+     "note": "Double room, NOK: 800 to 2,800; 1,700 to 2,890. From a guesthouse in Aurland to a hotel in Flam. Other months: 20% less, as two of the pages say for May and September.",
+     "sources": [
+      "https://www.bergen-trip.com/destinations/flam/",
+      "https://thehiddennorth.com/where-to-stay-in-flam-from-a-tour-leaders-perspective/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "sogndal": {
+     "eur": [
+      115,
+      143
+     ],
+     "status": "ok",
+     "note": "Double room, NOK: 1,590; 900 to 2,000. The first is the 2027 price of a B&B, open only from 16 June to 8 August. Other months: 20% less, as two of the pages say for May and September.",
+     "sources": [
+      "https://sogndal.fhs.no/sogndalbandb",
+      "https://reiselyst.org/hotell/quality-hotel-sogndal-guide/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "geiranger": {
+     "eur": [
+      171,
+      214
+     ],
+     "status": "weak",
+     "note": "Double room, NOK: 1,800 to 3,500; 1,300 to 2,500. The second page is from the end of 2024, cabins included. Other months: 20% less, as two of the pages say for May and September.",
+     "sources": [
+      "https://www.bergen-trip.com/destinations/geirangerfjord/",
+      "https://thehiddennorth.com/where-to-stay-in-geiranger-from-a-tour-leaders-perspective/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "andalsnes": {
+     "eur": [
+      111,
+      139
+     ],
+     "status": "weak",
+     "note": "Double room, NOK: 1,200 to 2,000; 1,082 to 1,770; 1,000 to 1,800. No season given. Other months: 20% less, as two of the pages say for May and September.",
+     "sources": [
+      "https://arcticnorwaytours.com/en-us/romsdalseggen-hike/",
+      "https://www.traveldojo.com/andalsnes/",
+      "https://onytrip.com/blog/andalsnes-travel-guide-everything-you-need-to-know"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "alesund": {
+     "eur": [
+      141,
+      176
+     ],
+     "status": "ok",
+     "note": "Double room, NOK: 1,300 to 1,900; 1,500 to 2,500; 2,000. Other months: 20% less, as two of the pages say for May and September.",
+     "sources": [
+      "https://www.bergen-trip.com/destinations/geirangerfjord/",
+      "https://europehighlight.com/norway/alesund/where-to-stay-in-downtown-alesund-2026",
+      "https://thehiddennorth.com/where-to-stay-in-alesund-from-a-tour-leaders-perspective/"
+     ],
+     "checked_at": "2026-12-24"
+    }
    }
   },
   "croazia": {
@@ -160,6 +399,67 @@
      "https://croatiawise.com/prices-in-croatia.html"
     ],
     "checked_at": "2026-12-24"
+   },
+   "bases": {
+    "smoljanac": {
+     "eur": [
+      51,
+      70
+     ],
+     "status": "ok",
+     "note": "Double room, EUR: busy months 50 to 60; 70 to 100, other months 35 to 50; 45 to 75. Guesthouse in the villages around the park.",
+     "sources": [
+      "https://travelplitvice.com/blog/plitvice-lakes-on-a-budget",
+      "https://bookiscout.com/guides/plitvice-budget"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "skradin": {
+     "eur": [
+      78,
+      118
+     ],
+     "status": "weak",
+     "note": "Double room, EUR: busy months 90 to 150; 80 to 150, other months 60 to 90; 60 to 100. The second page is about private rooms on the whole coast.",
+     "sources": [
+      "https://bookiscout.com/hr/guides/krka-prices",
+      "https://splendid.hr/guides/croatia-travel-costs/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "slunj": {
+     "eur": [
+      106,
+      122
+     ],
+     "status": "weak",
+     "note": "Double room, EUR: busy months 78 to 110; 140 to 160, other months 78 to 110; 108 to 128. Holiday homes from a \"from\" price, and the 2027 list of a small hotel with breakfast. A pension with rooms at 48 to 54 is no longer rented on that page: a simple room can cost half.",
+     "sources": [
+      "https://laganini.com/en/accommodation/slunj-rastoke",
+      "https://www.spektar-putovanja.hr/hrvatska-slunj-hotel-mirjana-rastoke/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "lokve": {
+     "eur": 64,
+     "status": "weak",
+     "note": "Double room, EUR: 52; 75. Two beds in the hostel of the Risnjak park in Crni Lug, shared bathroom, 2026 list; an apartment in Lokve for three.",
+     "sources": [
+      "https://www.np-risnjak.hr/en/board-and-lodging/",
+      "https://contimonti.com/smjestaj/apartmani/ad/gorski-kotar-i-lika/apartman-anna"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "zagabria": {
+     "eur": 89,
+     "status": "weak",
+     "note": "Double room, EUR: 80 to 120; 65 to 90. Three-star hotel, no season given.",
+     "sources": [
+      "https://bookiscout.com/guides/zagreb-cost-guide",
+      "https://gotripzi.com/destinations/zagreb-hr/cost"
+     ],
+     "checked_at": "2026-12-24"
+    }
    }
   },
   "albania-sud": {
@@ -209,6 +509,67 @@
      "https://himara.net/blog/himara-food-budget-guide"
     ],
     "checked_at": "2026-12-24"
+   },
+   "bases": {
+    "berat": {
+     "eur": 48,
+     "status": "ok",
+     "note": "Double room, EUR: 34 to 45; 40 to 80; 35 to 70; 30 to 50. Guesthouse in Mangalem, the same price from May to October.",
+     "sources": [
+      "https://1001traveltips.com/berat/",
+      "https://www.albania-spirit.com/guides/where-to-stay-berat/",
+      "https://stayalbanianriviera.com/destinations/berat",
+      "https://albaniaaudiotours.com/p/albania-travel-budget-2026"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "permet": {
+     "eur": 36,
+     "status": "weak",
+     "note": "Double room, EUR: 34 to 50; 20 to 40. Family guesthouse.",
+     "sources": [
+      "https://1001traveltips.com/permet/",
+      "https://www.albania-spirit.com/destinations/permet/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "argirocastro": {
+     "eur": 60,
+     "status": "ok",
+     "note": "Double room, EUR: 45 to 73; 40 to 90; 50 to 90; 35 to 55. Guesthouse in the old town, the same price from May to October.",
+     "sources": [
+      "https://1001traveltips.com/gjirokastra/",
+      "https://www.albania-spirit.com/guides/where-to-stay-gjirokastra/",
+      "https://stayalbanianriviera.com/destinations/gjirokaster",
+      "https://albaniaaudiotours.com/p/albania-travel-budget-2026"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "himare": {
+     "eur": [
+      56,
+      75
+     ],
+     "status": "ok",
+     "note": "Double room, EUR: busy months 40 to 75; 55 to 130, other months 35 to 60; 40 to 100; 50. The third page has a price for June only.",
+     "sources": [
+      "https://stayalbanianriviera.com/stays/best-hotels-himara",
+      "https://himara.net/blog/best-time-to-book-albanian-riviera-hotels",
+      "https://1001traveltips.com/himare/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "tirana": {
+     "eur": 52,
+     "status": "weak",
+     "note": "Double room, EUR: 50 to 90; 32 to 46; 40 to 55. From a simple guesthouse to a mid-range hotel.",
+     "sources": [
+      "https://www.albania-spirit.com/guides/where-to-stay-tirana/",
+      "https://1001traveltips.com/tirana/",
+      "https://albaniaaudiotours.com/p/albania-travel-budget-2026"
+     ],
+     "checked_at": "2026-12-24"
+    }
    }
   }
  },
