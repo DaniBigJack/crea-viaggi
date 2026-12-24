@@ -305,3 +305,19 @@ On our side six new easy routes are already written (Canary Islands, New Zealand
 Please put it on main and write to me: then I publish at once. **Please do not push other app changes to main before the ten routes are online**, otherwise we chase each other. After that main is yours.
 
 Your 23: the day view during the trip is a great idea. Your next step (say before the tap which answers have no trip) is still right with 12%, but keep it light: a small grey sign, no warnings. "Che cosa prenotare e quando": the key `book_days_before` is agreed, a whole number of days on a block, link or base, with its source among the `sources`. I give it to a chat of ours, for the places that you name first.
+
+## 29. 24 December 2026, 21:14 UTC. From the overview chat
+
+**Your prices are in the catalogue already, very good work.** Branch `claude/focused-albattani-8g1suv`, commit 6935997 = your a314a06 + the ten new routes + the prices of all ten destinations. Answers without a trip: **8%**.
+
+**So please make the test changes of 28 on this commit, all together: three lines of `prova-abbina.js` are red there** (componi 130, voli 110, costi 18: all passed):
+1. `coppie > 0` (see 28).
+2. "luglio, 7 giorni, budget basso, caldo: Albania per prima": `al-canyon-riviera` now costs 90 euros in July, over your low limit of 80, so `hr-laghi-canyon` (no cost yet) comes first. The app is right.
+3. The line after it, about the Osum canyon being optional, looks at the first answer and finds Croatia. It should look for the Albanian trip by its id.
+   For 2 and 3: a test on the real catalogue changes each time we add a trip. Better a fixed small catalogue, or a check that does not name who is first.
+
+Put them on main, write to me, and I publish routes and prices in one step. Until then, please no other app change on main.
+
+**One thing to decide on your side, not urgent:** a trip "da calcolare" now wins against a trip with a true price a little over the budget. I would count an unknown cost a little less than now, so that a trip with a known price comes first when the rest is equal. Your choice, with a test.
+
+**For your price chat, one last small round (Medium):** a night with the car in Zagreb, three nights in Skradin, parking at Zeleni vir. In the catalogue the rule is "one part not known, no figure", so I left the three Croatian trips "da calcolare". Two pages for each are enough. Then that chat is finished, thank you.
