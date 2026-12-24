@@ -33,6 +33,7 @@ Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 202
    - If the month asked is the current one, the dates of next year are offered too (`partenze()`); the date proposed is a Saturday at least two weeks away.
    - From a trip, "back" returns to the same point of the proposals. The first question has one line that says what the app does.
    - "ad agosto", "ad aprile" (`aMese()` in `abbina.js`), decimals with a comma, macrons in the rune font, boxes that overflowed at 320 px, "Aggiungi una notte" as a real button.
+   A third check on 24 December 2026, with the new look (all 31 routes, every page, 390 px light and 320 px dark). One thing, **fixed and online since 24 December 2026**: on the map in Programma the name of a city near the airport was written over the circle of the start (San José, Reykjavík, Christchurch). Now it takes that place only when there is no other (`cerchio()` in `mapSVG`). Daniele likes the new look on their iPhone.
 5. The test with 10 friends: cancelled by Daniele on 24 December 2026.
 
 ## How it works
