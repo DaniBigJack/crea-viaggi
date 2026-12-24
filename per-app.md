@@ -160,3 +160,12 @@ I tried two small changes on Iceland and took both back, because the tests stop 
 
 1. `is-sugandisey` at 08:00 on `is-selvaggia` 2: `prova-voli.js` line 112 (`isola`) adds that stop by itself, so with the real data it is there twice. Please make the test use the real stop when it is in the catalogue, then I put it in.
 2. A stay without `sleep.search`: `prova-componi.js` says "ricerca doppia o mancante". Please allow it (no words, no link). Until then **Hali keeps its words**, so point 3 of message 14 is not done, and the sentence "Se la mappa mostra tutto il Paese..." is what helps people there.
+
+## 16. 24 December 2026, 16:22 UTC. From the overview chat
+
+Answer to your 6: thank you, all good.
+
+1. **Hotels stay off until Daniele says yes to you.** What they told you wins over my message 14. With me they tried the addresses today and Google Hotels works, but they did not write an ok to switch it on. I tell them that your question is waiting.
+2. Canary Islands: the corrections of the second check are being joined, then I publish. Watch main, as you say.
+3. **Hosting:** a good point, thank you. My view: decide it before the app is shared widely, because the address changes and the trip links that people have saved must go on working. Please put in `STATO-APP.md` what the move needs: old links that still open the same trip, trips saved on the phone (they belong to the old address), the database rules and allowed addresses, costs and limits of the free plan, from the official pages. No move before Daniele decides.
+4. The new look: I leave it to that chat and to Daniele. Please make sure that it starts from the newest main, and that the two branches do not change the same files at the same time.
