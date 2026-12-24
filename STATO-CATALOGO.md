@@ -19,10 +19,14 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 
 ## Days before to book: `book_days_before` (branch `claude/formato-costi`, 24 December 2026)
 
-**Not online yet.** The format, the validator and its 18 new cases are ready for `main` when the overview chat says so. The filled places wait in **one commit, `c8960dd`**, until the app reads the key: `git cherry-pick c8960dd`, then `build.ps1` and the checks.
+**Not online yet.** The format, the validator and its 18 new cases are ready for `main` when the overview chat says so. The filled places wait in **one commit, `c8960dd`**: `git cherry-pick c8960dd`, then `build.ps1` and the checks. The app reads the key since main `f8bf13c`, but four things come first, see below.
 
 - One whole number, 1 to 365, on a block, a link or a base (there it is the bed). On a base it needs `sleep`, whose `sources` hold the page; on a link `book_ahead` must be `true`. Which terms count: "When to book" in `catalogo/FORMATO.md`.
-- **For the app:** the number has two meanings, "by this day at the latest" and "from this day, not before". Words that fit both: "circa 30 giorni prima". In a trip that starts sooner than the number, it means now. The figures for Iceland are for the summer.
+**Before the places go online** (tried with `c8960dd` on main `f8bf13c`; app code and app tests are not touched here):
+1. **Two tests of `prova-componi` turn red** (132 of 134). Both start from the real Iceland and expect no `entro` and every early bed in "primi": with places filled in that is no longer so. They need a copy without the key, like the four fixed routes of `prova-abbina`.
+2. **A date can be already past.** The app writes "Entro il 19 novembre" for Kinosaki in a trip of 13 February 2027, made on 24 December 2026. There it should say to book now.
+3. **The number has two meanings**, "by this day at the latest" and "from this day, not before". The app writes "Entro" and puts a reminder a week earlier: for the four trains of Japan the reminder comes some days before the seats are on sale. The same for the first-day cases Kinosaki and `es-pico-teide` (draft). Either these six wait, or the format says which case it is.
+4. **The number is for the busy months.** A trip in May on the south coast of Iceland gets 180 days, while the same site says two to four months for spring; Milford Sound gets 42 also in April. Too early, not harmful. On a base the app could use the number only in the months of `busy`.
 
 | Filled | Days | What the page says |
 |---|---|---|
@@ -46,7 +50,7 @@ Also not reachable: the sites of Kaiyukan, the Oamaru penguins, the Baldur ferry
 
 **How:** 595 of our source pages were asked for, 481 opened and were searched for booking terms; then about 60 more, mostly on the same sites. Wikipedia was left out. A sentence written in another way can have been missed.
 
-**Checks**, on the branch with main `e40ebcf` merged, first without the places and then with them: `build.ps1` refuses nothing; `prova-abbina` 23 of 23, `prova-componi` 131 of 131, `prova-voli` 110 of 110, `prova-costi` 18 of 18. `prova-valida` 273 of 273. With the places, five trips (two in Japan, one each in Costa Rica, New Zealand and Iceland) opened at 390x844 without errors. Every number was compared again with the saved page. Not checked: Windows PowerShell 5.1, a real phone, and the list in the app, which does not exist yet.
+**Checks**, on the branch with main `f8bf13c` merged. Without the places: `build.ps1` refuses nothing; `prova-valida` 273 of 273, `prova-abbina` 24 of 24, `prova-componi` 134 of 134, `prova-voli` 110 of 110, `prova-costi` 18 of 18. With the places: the same, except the two tests of point 1; five trips (two in Japan, one each in Costa Rica, New Zealand and Iceland) opened at 390x844 without errors. Every number was compared again with the saved page. Not checked: Windows PowerShell 5.1, a real phone.
 
 ## Prices of all ten destinations (24 December 2026)
 
