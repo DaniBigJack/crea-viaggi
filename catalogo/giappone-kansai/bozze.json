@@ -88,12 +88,7 @@
       "sources": [
         "https://www.japan-guide.com/e/e3915.html"
       ],
-      "checked_at": "2026-12-24",
-      "walk": {
-        "km": null,
-        "up_m": null,
-        "hours": 2.5
-      }
+      "checked_at": "2026-12-24"
     },
     {
       "id": "jp-gion",
@@ -416,11 +411,6 @@
         "https://www.japan-guide.com/e/e3967.html"
       ],
       "checked_at": "2026-12-24",
-      "walk": {
-        "km": null,
-        "up_m": null,
-        "hours": 2
-      },
       "warning": "Sentiero ripido, scivoloso dopo la pioggia: servono scarpe con una buona suola. Dopo un tifone può essere chiuso."
     },
     {
@@ -1393,11 +1383,6 @@
         "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/daimon-zaka/"
       ],
       "checked_at": "2026-12-24",
-      "walk": {
-        "km": null,
-        "up_m": null,
-        "hours": null
-      },
       "warning": "Con la pioggia le pietre della scalinata sono scivolose."
     },
     {

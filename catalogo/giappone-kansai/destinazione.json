@@ -357,6 +357,44 @@
       }
     }
   ],
+  "hubs": [
+    {
+      "id": "stazione-uji",
+      "name": "Uji",
+      "kind": "station",
+      "ll": [
+        34.8893,
+        135.8077
+      ]
+    },
+    {
+      "id": "stazione-kurama",
+      "name": "Kurama",
+      "kind": "station",
+      "ll": [
+        35.1137,
+        135.7732
+      ]
+    },
+    {
+      "id": "fermata-ohara",
+      "name": "Ohara",
+      "kind": "station",
+      "ll": [
+        35.1198,
+        135.8342
+      ]
+    },
+    {
+      "id": "fermata-ine",
+      "name": "Ine",
+      "kind": "station",
+      "ll": [
+        35.6715,
+        135.2891
+      ]
+    }
+  ],
   "climate": {
     "base": "osaka",
     "tmax_c": [
