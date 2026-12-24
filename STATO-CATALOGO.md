@@ -368,9 +368,9 @@ Published with Daniele's ok, after the app chat corrected flight times on trips 
 - `public`: a place up to 40 minutes away by car counts as near, but by bus it can take twice as long (Yunomine, Nachi, stork park). A real time by public transport in the block would help.
 - "Autobus da ... a Amanohashidate" and "si dorme a Amanohashidate" should be "ad" before a word that starts with "a".
 
-## Canary Islands, Tenerife and La Gomera (`canarie-tenerife-gomera`): second check done, ready to publish
+## Canary Islands, Tenerife and La Gomera (`canarie-tenerife-gomera`): online
 
-Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) merged. Never merged into `main` or published. Researched on 24 December 2026.
+Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) merged. Published on 24 December 2026 by the overview chat ("publish when tests pass", Daniele). Last checks on the published version: build with nothing refused, `prova-abbina.js` 22 of 22, `prova-componi.js` 96 of 96, `prova-voli.js` 84 of 84, the five trips at 390x844 without errors, all 31 photos looked at. Not looked at again just before: the closures on tenerifeon.es and volcanoteide.com (both refused our reader). Not tested: online map, PDF, calendar file, a real phone. Researched on 24 December 2026.
 
 **What there is**
 - 31 complete places with photo in `blocchi.json`, 9 drafts in `bozze.json`. 6 bases with `sleep`, airport TFS, one ferry, `tempi.json`, map, 18 drawings, book (31 chapters, all checked), 19 quiz questions, 10 facts, 15 missions, 16 bingo squares.
@@ -460,7 +460,7 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) me
 2. Iceland: photos for the other 33 drafts, then the last days. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
 3. The app chat has its requests below.
 4. From the numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
-5. Canary Islands (`canarie-tenerife-gomera`): second check done, ready to publish, see its section. Branch `claude/canarie-tenerife-gomera`.
+5. Canary Islands: online since 24 December 2026. Look at the Teide rules again at the start of April 2027 and before each summer.
 
 ## Gaps
 
