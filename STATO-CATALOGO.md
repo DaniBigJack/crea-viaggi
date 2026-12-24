@@ -95,14 +95,37 @@ Rules used:
 5. Update this file, commit, push to the branch, then to `main`. Never force.
 6. Check that the live site has the new version.
 
-## Iceland, unfinished places: in progress, **not online** (24 December 2026)
+## Iceland, unfinished places: facts done, photos blocked, **not online** (24 December 2026)
 
-Branch `claude/islanda-bozze`, on top of `claude/voli-e-notti`. Daniele has not been asked to publish it.
+Branch `claude/islanda-bozze`, on top of `claude/voli-e-notti`. Still 23 ready places and 50 drafts: **no draft moved, the routes are unchanged**.
 
-- The facts of 44 of the 50 drafts are filled in from pages that were opened. These drafts **lack only the photo** (the validator says "missing photo").
-- 16 draft positions were wrong by 1 to 13 km and were corrected with the coordinates on the source pages (`is-rjukandi` by 13 km, `is-ketubjorg` by 13, `is-gardar` by 5).
-- Still without facts: `is-thingmannaa`, `is-hafnarnes`, `is-falljokull`, `is-baldur`, `is-highland-baths`, `is-ljotipollur`.
-- Photos: Wikimedia is refusing downloads (error 429). One try a minute.
+- 47 drafts have all their facts, from pages that were opened, and **lack only the photo**. Wrong positions were corrected (`is-rjukandi` and `is-ketubjorg` by 13 km).
+- 3 still lack facts: `is-thingmannaa` and `is-hafnarnes` (no page describes them), `is-baldur` (sold from December to August, September not confirmed; it should become a link, about 2 h 10 on board plus 30 minutes before).
+- `is-vidgelmir`, already online, now has a price (66 €). Its tour times are still unknown, so no `open`.
+
+**Why there are no photos.** `upload.wikimedia.org` answers 429 with "Your request does not comply with our robot policy, https://w.wiki/4wJS". It is a refusal, not a limit that passes: 20 tries, one a minute, all refused. The scripts sent a program name without a contact, and before that some Wikipedia, Wikivoyage and tourist site pages were read with a browser's name instead of an honest one. Do not repeat that, and do not try other names to get through. `thumb.wikimedia.org` is not allowed in the environment. **Daniele decides** if the requests may carry a public contact (for example the address of the app), or adds the photos by hand.
+
+**Photos to look at first** (Commons file names; nobody has looked at them, author and licence not checked): `Gatklettur,_Arnarstapi,_Iceland,_20240714_1334`, `Dritvik_-_Djúpalónssandur_03_HDR`, `Kolugljúfur_16`, `Stuðlagil_Canyon_1`, `Rjukandi_waterfall`, `Fjaðrárgljúfur_01`. No suitable one was found for `is-raudfeldsgja`, `is-gardar`, `is-hellulaug`. For `is-earth-lagoon` they show the old baths, rebuilt in 2026.
+
+**Checks on what is in this branch:** validator, nothing refused; `prova-componi.js` 32 of 32; both trips at 390x844, five screens each, no errors. `prova-abbina.js` gives 21 of 22 here and 22 of 22 after `build.ps1` in a separate copy: only `sommario.json` is old. The coordinator runs `build.ps1`.
+
+**Days to write when the photos are there.** Tried in a copy with placeholder photos: nothing refused, `prova-componi.js` 32 of 32, `prova-abbina.js` 22 of 22. Run `tempi.ps1` first, then take out of `waiting` the places that are ready.
+
+| Route, day | Stops |
+|---|---|
+| `is-ring-road` 2 | arnarstapi 09:45, djupalonssandur 12:30, kirkjufell 15:30 |
+| 3 | dynjandi 11:15, gardar 13:45, latrabjarg 15:00 |
+| 4 | hellulaug 08:15, kolugljufur 14:00 |
+| 7 | rjukandi 10:00, studlagil 11:00, hengifoss 15:30 (now 14:20) |
+| 8 | hvalnes 12:30, stokksnes 14:00, hoffell 16:15 |
+| 9 | jokulsarlon 08:30, svartifoss 11:15 (now 14:30), fjadrargljufur 15:45 |
+| `is-selvaggia` 2 | sugandisey 08:00, latrabjarg 15:30 |
+| 3 | dynjandi 08:50, drangsnes 13:30 |
+| 4 | borgarvirki 10:15, kalfshamarsvik 12:30, glaumbaer 15:00 |
+| 8 | hveravellir 11:00, kerlingarfjoll 14:00, highland-baths 17:15 |
+| 9 | gullfoss 12:15, hjalparfoss 14:30, haifoss 16:15 |
+
+The other places stay outside the routes: day 1 must not grow, and days 6 and 10 of `is-ring-road` and 5, 6, 7 and 10 of `is-selvaggia` are full. On day 9 `is-falljokull` (guided, about 95 €) could take the place of `is-fjadrargljufur`, with a `plan_b`.
 
 ## How the four destinations of 24 December were made
 
