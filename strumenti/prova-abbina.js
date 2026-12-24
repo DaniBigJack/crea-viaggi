@@ -33,6 +33,10 @@ A.carica(leggi).then(async cat => {
   q = vicini({ giorni: 5 }); prova('5 giorni: si propone la durata vera del viaggio, 8 giorni, e non i 7 che bastano a farlo uscire', q[0]?.cambi.giorni === 8 && p({ giorni: 7 }).some(x => x.id === q[0].o.id), q.map(x => [x.cambi, x.o.id]));
   q = vicini({ mese: 11, giorni: 5 }); prova('novembre, 5 giorni: servono due cambi', q.length && Object.keys(q[0].cambi).length === 2, q.map(x => [x.cambi, x.o.id]));
 
+  // Lo stesso viaggio, una volta con un costo appena oltre il budget e una senza: davanti quello che si sa. E chi non si sa si propone comunque
+  const doppio = costo => ({ ...tre, destinazioni: tre.destinazioni.filter(D => D.id === 'albania-sud').map(D => ({ ...D, routes: [{ ...D.routes[0], id: 'ignoto', budget_day_eur: null }, { ...D.routes[0], id: 'noto', budget_day_eur: costo }] })) });
+  o = A.proponi(doppio(R.budget_day_eur[0] + 5), { ...base, budget: 0 }); prova('un costo da calcolare viene dopo uno vero appena oltre il budget, ma c\'è', ids(o).join() === 'noto,ignoto', ids(o));
+
   // Mese flessibile
   const set = A.MESI.indexOf('settembre') + 1, uno = (r, dal) => A.proponi(tre, { ...base, mese: 0, ...r }, dal).find(x => x.id === 'hr-laghi-canyon');
   o = uno(); prova('flessibile: la Croazia, con tutti i mesi in cui va bene', o && o.mesi.length && o.mesi.every(m => p({ mese: m }).some(x => x.id === o.id)) && A.MESI.every((_, i) => o.mesi.includes(i + 1) || !A.valuta(o.route, o.D, { ...base, mese: i + 1 }, R)), o?.mesi);

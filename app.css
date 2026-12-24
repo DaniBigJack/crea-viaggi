@@ -82,6 +82,7 @@ textarea.i{min-height:90px;resize:vertical}
 .todo li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
 .todo input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--or);flex:none}
 .todo b{display:block}.todo small{color:var(--mute);font-size:14px}
+.gruppo{margin:26px 0 4px}h2+.gruppo{margin-top:12px}.gruppo+p{margin:0 0 4px}.btn.promemoria{margin-top:16px}
 .todo li.done b{text-decoration:line-through;color:var(--mute)}
 .when{margin-left:auto;flex:none;font:700 13px Montserrat,sans-serif;color:var(--or2);text-align:right;padding-top:3px}
 .news{list-style:none;margin:0;padding:0}

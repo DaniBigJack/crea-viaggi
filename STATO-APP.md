@@ -324,6 +324,19 @@ While the trip is on (`phase() === 'during'` in `app.js`, on the clock of the pl
 - To try another date: `ls('sim')` as before, or a fake clock in Playwright (`page.clock.setFixedTime`).
 - Without network the weather line is empty and the rest is the same.
 
+### What to book and when
+
+Info opens with "Che cosa prenotare e quando" instead of one long list, and the PDF too. `todo` in `componi.js` gives each thing a group (`q` in the fourth element), `gruppiTodo()` in `app.js` writes them:
+
+- **Per primi** (`primi`): the flights, the entry rules when we do not have them, the beds in a month of `busy`, the links with `book_ahead`.
+- **Con una data** (`entro`): only where the catalogue has `book_days_before`, whole days before the visit, the crossing or the first night, on a block, a link or a base (on the base itself or in `sleep`). Agreed with the overview chat on 24 December 2026; no destination has it yet. Without it no date is written: we do not invent one.
+- **Quando avete i voli** (`dopo`): car, the other beds, guides.
+- **Prima di partire** (`fine`): the flight times when they are known, and one line with every price and hour that the catalogue does not know (`s: 'check'` on the stops).
+
+The keys of the ticks did not change, so nobody loses them. The example trip has no groups and keeps one list.
+
+**Reminders** (`promemoria()`): "Aggiungi al calendario" also writes, only for what has no tick, a day one week before each date, one a month before the trip and one a week before. They are days like the others in the file: the private link is never in it. They do not follow later ticks: whoever imports the file again gets the same events updated (same UID), if the calendar does so.
+
 ## Changing a created trip
 
 **Ready since 24 December 2026, switched off** (`CAMBIA = false` in `config.js`). With it, who created a trip can change the day of arrival, the flight times, how many people and the city, from Programma or Info ("Cambia i dettagli"), until the trip ends. The route and the six answers stay: for another month a new trip is needed. The link stays the same.
@@ -345,6 +358,8 @@ How it works:
 Checked on 24 December 2026: rules on the emulator 100 of 100; `prova-componi.js` 108 of 108; from start to end with the real rules on the emulator, two phones, three routes, 390 and 320 px, light and dark, also without network and with a slow one. The form for a new trip was compared with the one online on 27 routes, 19 steps each: same texts, same limits, same data written. Not tried: a real iPhone, the real database.
 
 ## Cost per day
+
+A trip whose cost is still to be calculated comes after one with a true price just over the budget, when the rest is equal (`valuta` in `abbina.js`). It is never left out for this.
 
 **Calculation online since 24 December 2026, with the first prices in the catalogue since that evening** (two routes of Iceland and two of southern Albania have a figure; which routes still miss a part is in `STATO-CATALOGO.md`). A route that misses a part says "da calcolare", or keeps its old `budget_day_eur` if it has one. Daniele agreed to the method on 24 December 2026, on a card. The method, the keys proposed for the catalogue and what is missing are in `COSTI.md`; the prices collected, with pages and dates, in `strumenti/prezzi.json`. **Since the late evening of 24 December that file has all ten destinations**, and the parking fees that were missing: the catalogue chat has still to copy the six new ones (Canary Islands, Morocco, Mexico, Costa Rica, New Zealand, Japan) and the new `car_extra`. After that only three routes miss a part, the fee for leaving the car in another town.
 
