@@ -12,10 +12,11 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `norvegia-occidentale` | 28 | 6 | 3 |
 | `marocco-sud` | 28 | 9 | 3 |
 | `costa-rica` | 28 | 12 | 3 |
+| `nuova-zelanda-sud` | 26 | 12 | 3 |
 
-## New Zealand is not online yet
+## How the four destinations of 24 December were made
 
-Branch `claude/awesome-hawking-sa2qko` holds New Zealand: ready, waiting for Daniele's ok.
+Norway, Morocco, Costa Rica and New Zealand are all online.
 
 - **Photos can be downloaded from the cloud**, slowly. Wikimedia refuses 1024 px (error 400): ask for 1280 px, or 960, and make it 1024 here. Error 429 is a temporary limit: wait the seconds in `retry-after`, one request at a time. On 23 December 2026 Norway took about half an hour, then Wikimedia refused 20 times in a row: stop there and try again later. Look at every photo: one showed another waterfall.
 - Tried all together with placeholder photos: the validator, `prova-componi.js` (27 of 27) and the 12 new trips at 390x844, five screens each, passed. `prova-abbina.js` gives 16 of 18, and 18 of 18 with the app chat's new version, online since 24 December 2026.
@@ -79,16 +80,15 @@ Good to know:
 - Prices to find: whale tour, Corcovado tour, guides at San Gerardo and Tortuguero, turtle night walk, hot springs, boat to Tortuguero, National Theatre. Cost per day stays empty for the three routes, as for the other destinations.
 - Official sites that could not be read: `sinac.go.cr` (certificate error), `migracion.go.cr` and `travel.state.gov` (refused). The park pages of `visitcostarica.com` were used instead.
 
-## New Zealand, South Island: ready, waiting for Daniele's ok
+## New Zealand, South Island: online since 24 December 2026
 
-Branch `claude/awesome-hawking-sa2qko`, folder `nuova-zelanda-sud`. Not online and not in `indice.json`.
+Folder `nuova-zelanda-sud`, in `indice.json` on `main`. Published with Daniele's ok.
 
 - Why the whole South Island: one airport (Christchurch) reaches everything, and the three routes cut it into a short south, a short north and a long loop, so no trip has to see it all.
 - Ready: 26 places, 12 drafts, 3 car routes: 9 days (Christchurch to Queenstown, no way back), 11 days (whales and Abel Tasman) and 15 days (big loop). Months: November to April, the long one until March. Entry rules (NZeTA, visitor levy, border declaration, Australia transit), driving, embassy, book, quiz, map, 14 drawings, driving times. All `researched`. No ferries, so `collegamenti.json` is empty.
 - The 26 photos were looked at one by one, two were replaced with a spare, and author and licence checked on Wikimedia Commons (24 December 2026). `foto.json` is complete. In the photo of `devils-punchbowl` the waterfall is far away, behind the bridge.
 - Book: the numbers and the main stories of the 26 chapters were checked again (24 December 2026): no corrections.
-- Tried in a separate copy, on top of the live version, with the real photos: the validator, `prova-abbina.js` (18 of 18), `prova-componi.js` (27 of 27) and the three trips at 390x844 passed. The online map was not tested.
-- Then: id in `indice.json`, `build.ps1`, tests, and Daniele's ok to publish.
+- Tried in a separate copy, on top of the live version, with the real photos: the validator, `prova-abbina.js` (22 of 22), `prova-componi.js` (32 of 32) and the three trips at 390x844 passed. The online map was not tested.
 - Trial numbers: about 45 minutes for everything except photos.
 
 Good to know:
