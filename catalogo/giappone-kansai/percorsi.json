@@ -607,6 +607,143 @@
           ]
         }
       ]
+    },
+    {
+      "id": "jp-tre-citta-piano",
+      "name": "Tre città, piano piano",
+      "text": "Tredici giorni con tre alberghi soltanto: quattro notti a Osaka, due a Nara, sei a Kyoto. Una cosa grande al giorno, al massimo tre piccole, e treni brevi. Va bene anche d'inverno, vestiti bene: si resta lontano dalla costa nord, dove può nevicare.",
+      "photo": "arashiyama",
+      "months": [1, 2, 3, 4, 5, 10, 11, 12],
+      "difficulty": 2,
+      "wild": 1,
+      "vehicle": "public",
+      "airport": "KIX",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per treni e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Osaka",
+          "art": "arrivo",
+          "base": "osaka",
+          "kind": "arrival",
+          "stops": [
+            { "link": "jp-treno-kix-osaka", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Il santuario di chi parte",
+          "art": "ponte",
+          "base": "osaka",
+          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno leggero.",
+          "plan_b": "Nei primi giorni di gennaio il santuario è pienissimo: ci si va un altro giorno, e la mattina si dorme.",
+          "stops": [
+            { "block": "jp-sumiyoshi", "at": "10:30" },
+            { "block": "jp-dotonbori", "at": "18:00" }
+          ]
+        },
+        {
+          "title": "Osaka, tra il castello e la torre",
+          "art": "castello",
+          "base": "osaka",
+          "plan_b": "Dal 28 dicembre all'1 gennaio la torre del castello è chiusa: si guardano da fuori le mura e i fossati, nel parco.",
+          "stops": [
+            { "block": "jp-castello-osaka", "at": "10:00" },
+            { "block": "jp-shinsekai", "at": "16:30" }
+          ]
+        },
+        {
+          "title": "Lo squalo balena",
+          "art": "acquario",
+          "base": "osaka",
+          "plan_b": "L'acquario ha qualche giorno di chiusura: si guarda il calendario e, se serve, si scambia con il giorno del castello.",
+          "stops": [
+            { "block": "jp-kaiyukan", "at": "11:00" }
+          ]
+        },
+        {
+          "title": "In treno a Nara, tra le lanterne",
+          "art": "cedri",
+          "base": "nara",
+          "stops": [
+            { "link": "jp-treno-nara-osaka", "at": "10:00", "back": true },
+            { "block": "jp-kasuga", "at": "13:00" }
+          ]
+        },
+        {
+          "title": "I cervi, il Buddha e il legno più antico",
+          "art": "cervi",
+          "base": "nara",
+          "stops": [
+            { "block": "jp-todaiji", "at": "09:00" },
+            { "block": "jp-horyuji", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Kyoto, quando si accendono le luci",
+          "art": "gion",
+          "base": "kyoto",
+          "stops": [
+            { "link": "jp-treno-kyoto-nara", "at": "11:00", "back": true },
+            { "block": "jp-gion", "at": "16:30" }
+          ]
+        },
+        {
+          "title": "Il bosco di bambù",
+          "art": "bambu",
+          "base": "kyoto",
+          "stops": [
+            { "block": "jp-arashiyama", "at": "09:00" }
+          ]
+        },
+        {
+          "title": "Oro, pietre e pavimenti che cantano",
+          "art": "padiglione",
+          "base": "kyoto",
+          "plan_b": "Il palazzo con i pavimenti che cantano è chiuso i martedì di dicembre e gennaio e dal 26 dicembre al 3 gennaio; dal 29 al 31 dicembre è chiuso tutto il castello. In quei giorni si scambia con il giorno del bosco di bambù, o si salta il castello.",
+          "stops": [
+            { "block": "jp-kinkakuji", "at": "09:15" },
+            { "block": "jp-ryoanji", "at": "10:45" },
+            { "block": "jp-nijo", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Il tè di Uji e la sala della Fenice",
+          "art": "torii",
+          "base": "kyoto",
+          "stops": [
+            { "block": "jp-uji", "at": "09:30" },
+            { "block": "jp-fushimi-inari", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Il muschio di Ohara",
+          "art": "pineta",
+          "base": "kyoto",
+          "stops": [
+            { "link": "jp-bus-ohara", "at": "09:00" },
+            { "block": "jp-ohara", "at": "10:15" },
+            { "link": "jp-bus-ohara", "at": "13:00", "back": true }
+          ]
+        },
+        {
+          "title": "Il Sentiero del filosofo",
+          "art": "pagoda",
+          "base": "kyoto",
+          "stops": [
+            { "block": "jp-kiyomizu", "at": "09:00" },
+            { "block": "jp-ginkakuji", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Verso l'aeroporto",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            { "link": "jp-treno-kix-kyoto", "at": "09:00", "back": true }
+          ]
+        }
+      ]
     }
   ]
 }

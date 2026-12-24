@@ -12,6 +12,7 @@
       "vehicle": "car",
       "airport": "ZAG",
       "budget_day_eur": null,
+      "car_extra": {"eur": 90, "sources": ["https://www.hac.hr/en/toll/toll-rates/a1", "https://travelinformation.eu/croatia/toll-roads/", "https://np-plitvicka-jezera.hr/en/?p=2955", "https://bookiscout.com/guides/krka-parking-difficulty", "https://www.yourparking.app/en/parking/skradin/krka-national-park-or-parking-krka-waterfalls-access-croatia/11", "https://www.split-escape.com/guides/krka-day-trip-from-split/", "https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/", "https://skrad.hr/izletiste-zeleni-vir-i-vrazji-prolaz/", "https://zelenivir.com.hr/en/journey-here/", "https://www.takeyourbackpack.com/backpacking-in-croatia/visit-zeleni-vir/", "https://zagrebparking.hr/activities/public-garages/garages-prices-and-terms-of-parking/public-garage-tuskanac-453/453", "https://bookiscout.com/guides/zagreb-parking"], "checked_at": "2026-12-24"},
       "days": [
         { "title": "Arrivo e porte di Plitvice", "art": "arrivo", "base": "smoljanac", "kind": "arrival", "drive_h": 2, "stops": [] },
         {
@@ -77,12 +78,70 @@
       "vehicle": "car",
       "airport": "ZAG",
       "budget_day_eur": null,
+      "car_extra": {"eur": 41, "sources": ["https://www.hac.hr/en/toll/toll-rates/a1", "https://travelinformation.eu/croatia/toll-roads/", "https://np-plitvicka-jezera.hr/en/?p=2955", "https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/", "https://skrad.hr/izletiste-zeleni-vir-i-vrazji-prolaz/", "https://zelenivir.com.hr/en/journey-here/", "https://www.takeyourbackpack.com/backpacking-in-croatia/visit-zeleni-vir/", "https://zagrebparking.hr/activities/public-garages/garages-prices-and-terms-of-parking/public-garage-tuskanac-453/453", "https://bookiscout.com/guides/zagreb-parking"], "checked_at": "2026-12-24"},
       "days": [
         { "title": "Arrivo e porte di Plitvice", "art": "arrivo", "base": "smoljanac", "kind": "arrival", "drive_h": 2, "stops": [] },
         { "title": "I laghi, poi i mulini", "art": "laghi", "base": "slunj", "plan_b": "Se c'è troppa coda o piove forte: si fa solo il giro dei laghi inferiori (2–3 ore) e si va prima a Rastoke.", "stops": [{ "block": "hr-plitvice", "at": "08:30" }, { "block": "hr-veliki-slap" }, { "block": "hr-rastoke" }] },
         { "title": "La gola del Diavolo", "art": "canyon", "base": "lokve", "waiting": ["hr-kamacnik", "hr-lokve"], "plan_b": "Se il Vražji prolaz è chiuso: si resta alla cascata di Zeleni vir, se la strada è aperta, oppure si va direttamente a Lokve.", "stops": [{ "block": "hr-zeleni-vir", "at": "11:30" }] },
         { "title": "Zagabria", "art": "zagabria", "base": "zagabria", "drive_h": 1.75, "waiting": ["hr-lokvarka", "hr-tkalciceva"], "stops": [{ "block": "hr-zagabria", "at": "14:00" }] },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.4, "stops": [] }
+      ]
+    },
+    {
+      "id": "hr-plitvice-inverno",
+      "name": "Plitvice d'inverno",
+      "text": "Cinque giorni da novembre a marzo, lontano dalla folla dell'estate: i laghi di Plitvice, i mulini di Rastoke e la città alta di Zagabria. Può nevicare, ma nessuno può prometterlo. Due notti a Slunj, a mezz'ora dal parco, così il giorno dei laghi si sceglie con il tempo. Le foto sono state fatte nella bella stagione.",
+      "photo": "plit2",
+      "months": [1, 2, 3, 11, 12],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "ZAG",
+      "budget_day_eur": null,
+      "car_extra": {"eur": 44, "sources": ["https://www.hac.hr/en/toll/toll-rates/a1", "https://travelinformation.eu/croatia/toll-roads/", "https://np-plitvicka-jezera.hr/en/?p=2955", "https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/", "https://zagrebparking.hr/activities/public-garages/garages-prices-and-terms-of-parking/public-garage-tuskanac-453/453", "https://bookiscout.com/guides/zagreb-parking"], "checked_at": "2026-12-24"},
+      "days": [
+        {
+          "title": "Arrivo a Zagabria",
+          "art": "arrivo",
+          "base": "zagabria",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "La città alta, poi verso i mulini",
+          "art": "zagabria",
+          "base": "slunj",
+          "plan_b": "D'inverno fa buio presto: si riparte da Zagabria entro le 14. Con neve o ghiaccio sulle strade si resta un'altra notte in città e si va a Plitvice la mattina dopo, se la strada è pulita. Da novembre ad aprile è obbligatorio avere gomme da neve o catene a bordo: si chiedono al noleggio quando si prenota.",
+          "stops": [
+            { "block": "hr-zagabria", "at": "11:00" }
+          ]
+        },
+        {
+          "title": "I laghi nella stagione fredda",
+          "art": "laghi",
+          "base": "slunj",
+          "plan_b": "Con neve e ghiaccio alcuni sentieri possono chiudere: prima di partire si telefona al parco, +385 53 751 015. Chi vuole camminare poco fa il giro breve. Se il tempo è brutto si scambia con il giorno di Rastoke. D'inverno i biglietti si vendono solo fino alle 13.",
+          "stops": [
+            { "block": "hr-plitvice", "at": "09:00" },
+            { "block": "hr-veliki-slap" }
+          ]
+        },
+        {
+          "title": "I mulini, poi di nuovo in città",
+          "art": "rastoke",
+          "base": "zagabria",
+          "stops": [
+            { "block": "hr-rastoke", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "drive_h": 0.4,
+          "stops": []
+        }
       ]
     }
   ]

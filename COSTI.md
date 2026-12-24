@@ -1,6 +1,6 @@
 # Cost per day: what is ready and what is missing
 
-Written by the app chat on 24 December 2026. Daniele agreed to the method that day, on a card, and later chose free bed prices from web pages "till we find a better solution". The calculation is online. On 24 December 2026 the keys went into the format and the validator, and the prices of the first four destinations into the catalogue: see "Cost per day" in `STATO-CATALOGO.md`.
+Written by the app chat on 24 December 2026. Daniele agreed to the method that day, on a card, and later chose free bed prices from web pages "till we find a better solution". The calculation is online. On 24 December 2026 the keys went into the format and the validator, and the prices of the first four destinations into the catalogue: see "Cost per day" in `STATO-CATALOGO.md`. Later the same evening the prices of the other six destinations and the missing parking fees were added here, and the catalogue copied them.
 
 ## The method
 
@@ -44,57 +44,99 @@ In `percorsi.json`, `car_extra` on a route: tolls, parking, car ferries and the 
 
 ## The prices collected
 
-They are in `strumenti/prezzi.json`, with pages and dates, for Iceland, Norway, Croatia and southern Albania. `status` is `ok` or `weak` (an estimate of a travel site, an old price, or a price list that does not name the season). In `car_extra`, `complete: false` means that the note says what is missing: do not use it as it is.
+They are in `strumenti/prezzi.json`, with pages and dates, for all ten destinations. `status` is `ok` or `weak` (an estimate of a travel site, an old price, or a price list that does not name the season). In `car_extra`, `complete: false` means that the note says what is missing: do not use it as it is.
 
 How the beds were chosen (`bed` for a whole destination, `bases` for single places):
 
 - A double room in a guesthouse or small hotel, from at least two pages for each place. For each page the middle of its range, then the average of the pages. If one page gives more than double another, the place gets no price.
 - A real price list wins: Kerlingarfjoll has only its own.
 - Places that no two pages price take the price of the whole country, marked `weak`: Eldborg, Budardalur, Bordeyri, Saudarkrokur, Varmahlid, Myvatn and Hunavellir in Iceland, Odda and Loen in Norway.
-- The other months are lower than the busy ones as the pages say: a third in Iceland, 20% in Norway. In Albania only Himare changes.
+- The Canary Islands have official averages per town for 2025 (hotels, apartments), Kyoto for each month: they are used, or named in the note.
+- Places without a price of their own in the other destinations: Izamal, Uxmal, Campeche and Xpujil in Mexico, San Jose, Dota, Turrialba and Tortuguero in Costa Rica, Nara, Himeji and Amanohashidate in Japan, all of Morocco except Marrakech and Essaouira, and most of New Zealand (Kaikoura, Kaiteriteri, Punakaiki, Franz Josef, Wanaka, Te Anau, Dunedin, Oamaru, Tekapo).
+- The other months are lower than the busy ones as the pages say: a third in Iceland, 20% in Norway, 25% in New Zealand, 30% in Mexico and Costa Rica. In Albania only Himare changes, in Morocco nothing (`high` is empty: no page gave a season).
+- Koyasan and Kinosaki sell the room with dinner and breakfast. 9,000 yen for two were taken off, because `food` already counts those meals.
 - Pages that take their prices from Booking.com, Expedia or Hotels.com were left out when they say so.
 - When Daniele has booked a room, that price wins over all of these.
 
 ## What the trips would cost
 
-Euros per person per day with these prices, without the flight. People see only the four routes with a complete `car_extra`: `is-ring-road`, `is-costa-sud`, `al-berat-e-tirana`, `al-pietra-e-acqua`. The busy months are June to August in Iceland and Norway, July and August in Croatia and Albania.
+Euros per person per day with these prices, without the flight. People see a figure when the prices are in the catalogue and `car_extra` is complete: in this table only `no-fiordi-grande-traversata`, `no-bergen-alesund` and `nz-alpi-e-fiordi` still miss a part, the fee for leaving the car in another town. The table has the routes whose prices were worked out here; for the newer ones see `STATO-CATALOGO.md`. The busy months are June to August in Iceland and Norway, July and August in Croatia and Albania, December to February plus July and August in the Canary Islands, December to April in Mexico and Costa Rica, December to February in New Zealand, March to May plus October and November in Japan.
 
 | Trip | Busy: alone | Busy: 2 people | Busy: 4 people | Other months: alone | 2 people | 4 people |
 |---|---|---|---|---|---|---|
 | Ring Road e Fiordi Occidentali (`is-ring-road`), 11 days | 410 | 240 | 210 | 310 | 190 | 170 |
 | Islanda selvaggia (`is-selvaggia`), 11 days | 670 | 360 | 260 | 460 | 260 | 190 |
 | La costa sud, fino agli iceberg (`is-costa-sud`), 6 days | 400 | 230 | 200 | 300 | 180 | 160 |
-| La grande traversata dei fiordi (`no-fiordi-grande-traversata`), 12 days | 320 | 190 | 180 | 300 | 180 | 160 |
-| Da Bergen ad Ålesund (`no-bergen-alesund`), 10 days | 330 | 200 | 180 | 300 | 190 | 170 |
-| La settimana dei fiordi (`no-settimana-dei-fiordi`), 7 days | 330 | 200 | 180 | 300 | 180 | 160 |
-| Bergen e il fiordo stretto (`no-bergen-e-flam`), 5 days | 320 | 200 | 180 | 290 | 180 | 160 |
-| Laghi, cascate e canyon (`hr-laghi-canyon`), 8 days | 220 | 130 | 120 | 180 | 120 | 110 |
-| Laghi e mulini (`hr-laghi-e-mulini`), 5 days | 190 | 120 | 110 | 160 | 100 | 100 |
+| La grande traversata dei fiordi (`no-fiordi-grande-traversata`), 12 days | 330 | 200 | 180 | 300 | 180 | 160 |
+| Da Bergen ad Ålesund (`no-bergen-alesund`), 10 days | 340 | 200 | 190 | 310 | 190 | 170 |
+| La settimana dei fiordi (`no-settimana-dei-fiordi`), 7 days | 340 | 200 | 180 | 310 | 180 | 170 |
+| Bergen e il fiordo stretto (`no-bergen-e-flam`), 5 days | 330 | 200 | 180 | 300 | 190 | 170 |
+| Laghi, cascate e canyon (`hr-laghi-canyon`), 8 days | 220 | 140 | 120 | 180 | 120 | 110 |
+| Laghi e mulini (`hr-laghi-e-mulini`), 5 days | 190 | 120 | 110 | 160 | 110 | 100 |
+| Plitvice d'inverno (`hr-plitvice-inverno`), 5 days | – | – | – | 180 | 110 | 100 |
 | Canyon, pietra e Riviera (`al-canyon-riviera`), 8 days | 140 | 90 | 80 | 130 | 80 | 80 |
 | Berat e Tirana (`al-berat-e-tirana`), 4 days | 120 | 70 | 70 | 110 | 70 | 60 |
 | Città di pietra e acqua blu (`al-pietra-e-acqua`), 6 days | 130 | 80 | 70 | 130 | 80 | 70 |
+| Il sole d'inverno (`es-sole-inverno`), 5 days | 170 | 110 | 100 | 160 | 100 | 90 |
+| Quattro giorni tra vulcano e mare (`es-quattro-giorni`), 4 days | 160 | 100 | 100 | 150 | 100 | 90 |
+| Due isole in una settimana (`es-due-isole`), 7 days | 160 | 100 | 100 | 150 | 100 | 90 |
+| Il nord verde di Tenerife (`es-nord-verde`), 6 days | 180 | 110 | 100 | 170 | 110 | 100 |
+| Sentieri delle due isole (`es-sentieri-due-isole`), 10 days | 170 | 120 | 110 | 170 | 110 | 100 |
+| Atlante e vento (`ma-atlante-e-vento`), 8 days | – | – | – | 140 | 80 | 80 |
+| Dune e kasbah (`ma-dune-e-kasbah`), 10 days | – | – | – | 140 | 80 | 70 |
+| Dal deserto all'oceano (`ma-deserto-e-oceano`), 15 days | – | – | – | 140 | 80 | 70 |
+| Marrakech e l'oceano (`ma-marrakech-e-oceano`), 5 days | – | – | – | 140 | 90 | 80 |
+| Marrakech e la montagna (`ma-marrakech-e-montagna`), 5 days | – | – | – | 130 | 80 | 70 |
+| Il giro dei Maya (`mx-giro-dei-maya`), 14 days | 180 | 120 | 110 | 170 | 110 | 100 |
+| Yucatán piano piano (`mx-yucatan-piano`), 12 days | 190 | 120 | 100 | 160 | 100 | 90 |
+| La laguna e la foresta (`mx-laguna-e-foresta`), 9 days | 190 | 110 | 100 | 160 | 100 | 90 |
+| Valladolid, cenote e fenicotteri (`mx-valladolid-e-cenote`), 6 days | 180 | 110 | 100 | 160 | 100 | 90 |
+| Vulcano, nuvole e Pacifico (`cr-vulcano-nuvole-pacifico`), 8 days | 260 | 160 | 140 | – | – | – |
+| Caraibi e valli antiche (`cr-caraibi-e-valli-antiche`), 10 days | 230 | 140 | 120 | 180 | 110 | 90 |
+| Dal quetzal al tapiro (`cr-da-un-parco-all-altro`), 15 days | 260 | 150 | 130 | – | – | – |
+| Alpi e fiordi (`nz-alpi-e-fiordi`), 9 days | 300 | 190 | 170 | 230 | 150 | 140 |
+| Balene e baie dorate (`nz-balene-e-baie`), 11 days | 270 | 170 | 150 | 200 | 130 | 120 |
+| Il grande giro dell'isola (`nz-grande-giro`), 15 days | 290 | 180 | 160 | 220 | 140 | 130 |
+| Kyoto, Nara e Osaka (`jp-kyoto-nara-osaka`), 8 days | 140 | 100 | 100 | 100 | 80 | 80 |
+| Terme, castelli e case sull'acqua (`jp-neve-terme-castelli`), 12 days | 150 | 100 | 100 | 130 | 90 | 90 |
+| I monti sacri del Kii (`jp-monti-sacri`), 14 days | 140 | 100 | 100 | – | – | – |
+
+A dash means that the trip has no month of that kind. Morocco has one price for the whole year.
 
 How much to trust them:
 
-- Southern Albania and the Iceland south coast: good. `al-canyon-riviera` comes out above the 72 euros shown today, whose number of people is not known.
+- Southern Albania and the Iceland south coast: good. `al-canyon-riviera` comes out above the 72 euros shown until 24 December 2026, whose number of people is not known.
 - `is-ring-road`: good, but 4 of its places use the price of the whole country.
 - `is-selvaggia`: the large SUV alone is half of the figure for two. With a mid SUV (132 and 207 euros a day) two people would pay 280 in busy months and 220 in the others. The overview chat chose the large SUV on 24 December 2026, because the route drives to Askja and our text asks for a 4x4 fit for fords. Daniele can change it.
 - Norway: the car price is weak, and the fee for leaving the car in another town is missing where the trip ends in Alesund.
-- Croatia: car and most beds are weak.
+- Croatia: car and most beds are weak. The parking in Skradin (about 10 euros a day, three days) is weak too, but it moves the figure for two people by less than 5 euros a day.
+- Canary Islands: good. The beds rest on official averages; the car is an estimate from four pages (30 to 54 euros a day) that name no season.
+- Morocco: car and beds are weak, because no page gives a season. Spring, October and the holidays can cost more.
+- Mexico: fair. The car depends on the insurance: the price here is with wide cover. The ticket of Tulum is not known, so `mx-laguna-e-foresta` is a little low.
+- Costa Rica: the car is good, the beds outside La Fortuna are weak. Some of the best things have no price in the catalogue (Corcovado, the canals and turtles of Tortuguero, whales, hot springs), so these trips really cost more.
+- New Zealand: the car in summer is the weakest price of all: the pages go from 90 to 350 NZD a day.
+- Japan: Kyoto and the temples are good. The small towns are weak.
+- In general, stops whose price is not known (boats, guides, camel rides) count as zero, and the note under the cost in the trip says that they are left out. The app says "da calcolare" only when car, road, beds or food are missing.
+- Tried in a copy of the catalogue with all these prices: the validator accepts them, all the tests pass, and the answers that find no trip go from 34% to 29%.
 
 ## Still missing
 
-- **Beds:** two pages for the nine places without a price of their own. For Norway the statistics office (ssb.no, table 14176) has the average hotel price by month and area, but the app chat cannot open data.ssb.no from its environment.
+- **Beds:** two pages for the places without a price of their own. For Norway the statistics office (ssb.no, table 14176) has the average hotel price by month and area, but the app chat cannot open data.ssb.no from its environment.
 - **Norway, car in summer.** The only real price list found (Hyre, Bergen) does not say if July costs more, and two travel sites differ by about five times. A quote is needed. The fee for returning the car in Alesund too.
-- **Norway:** ferry Hjelmeland-Nesvik, parking at Stegastein, Briksdal and in Bergen, tunnels to Alesund airport.
+- **Norway and New Zealand, the fee for leaving the car in another town.** Bergen to Alesund: two travellers were quoted 450 to 700 dollars in 2025, two travel sites say 50 to 100 euros and 1,000 to 2,500 NOK. Christchurch to Queenstown: GO Rentals says 100 to 2,000 NZD. Only a real quote helps.
+- **Norway:** the ferry Hjelmeland-Nesvik has its price in a list of vegvesen.no that automatic readers may not open. It is counted 88 NOK, the price of a longer crossing.
 - **Croatia, car:** only ranges from travel sites. Croatian companies publish their prices every day (for example lutar.hr, "Price List"), but only for that day: look in July.
-- **Croatia:** parking at Plitvice, 7 euros per vehicle on [one page](https://travelplitvice.com/blog/plitvice-lakes-on-a-budget) of February 2026: not added yet. New motorway tolls without barriers start on 1 March 2027: the plate must be registered, or there is a surcharge. Check the prices again then, and how rental companies handle it.
-- **Iceland:** parking at Askja, Kerlingarfjoll and Haifoss. Landmannalaugar is 1,500 ISK in our catalogue and 450 on the page read in December. The toll of the tunnel near Akureyri, which `is-ring-road` probably uses (there is a free road too), is not in `car_extra`.
-- **Albania:** a newer fuel price, parking at Benje. The motorway near Tirana airport may cost 250 lek each way ([himara.net](https://himara.net/blog/albania-tolls-and-tunnel-fees)): not counted, it does not change the rounded figure.
+- **Croatia, parking:** the city car parks of Skradin have no price list online, and a guide says the park's own car parks do not allow overnight parking, so ask the guesthouse. Zeleni vir: no fee found. The road down to it was closed to cars in June 2026 for works ([Novi list](https://www.novilist.hr/?p=1698019)), which were in their last phase in September ([Novi list](https://www.novilist.hr/?p=1752200)): check before the season. Plitvice has no parking price for December to February.
+- **Croatia:** new motorway tolls without barriers start on 1 March 2027: the plate must be registered, or there is a surcharge. Check the prices again then, and how rental companies handle it.
+- **Iceland:** Landmannalaugar is 1,500 ISK in our catalogue and 450 on one page read in December. The toll of the tunnel near Akureyri, which `is-ring-road` probably uses (there is a free road too), is not in `car_extra`. No fee was found for Askja, Kerlingarfjoll and Haifoss: they count as zero.
+- **Albania:** a newer fuel price. The motorway near Tirana airport may cost 250 lek each way ([himara.net](https://himara.net/blog/albania-tolls-and-tunnel-fees)): not counted, it does not change the rounded figure.
 
 ## Sites that cannot be used
 
 - **discovercars.com**: its terms (17.2 and 16.3, read on 24 December 2026) forbid copying its content for business, and collecting the prices of rental companies. Other comparison sites: read their terms first.
+- **roadgenius.com** (car rental): its terms (read on 24 December 2026) forbid any commercial use of its materials without written permission.
 - **Booking.com** and **Numbeo**: the same, without a written permission or a paid licence.
 - **Nuitee Connect** (before: LiteAPI): its [terms](https://nuitee.com/terms-and-conditions) (part 2, sections 3 and 5, read on 24 December 2026) allow a travel platform to show prices to its own travellers, but forbid storing them, building databases, passing them on and making other works from them. Our catalogue is a public file, so this needs their written permission.
+- Pages that say, or show, that their prices come from booking sites: fjordtickets.com, hotellnorge.net, lesdeuxpiedsdehors.com, nomadotravel.app, thedailypackers.com, outboundlynx.com, japantravelcosts.com, amanohashidateplanner.com.
+- Pages that refused to open for an automatic reader were left alone: the price lists of vegvesen.no, budgetyourtrip.com, yenfinder.com.
 - The terms of the pages in `strumenti/prezzi.json` were not read one by one. They are normal public pages, read by hand, a few figures each.

@@ -13,7 +13,7 @@
       "difficulty": 3,
       "wild": 2,
       "cost_eur": 40,
-      "cost_note": "Listino 2026: 40 € da giugno a settembre (25 € entrando dopo le 16, a settembre dopo le 15), meno negli altri mesi. Battello e trenino compresi. Il listino 2027 non è ancora uscito.",
+      "cost_note": "Listino 2026: 40 € da giugno a settembre (25 € entrando dopo le 16, a settembre dopo le 15), meno negli altri mesi: 10 € dal 1° novembre 2026 al 31 marzo 2027. Battello e trenino compresi. Il listino 2027 per la bella stagione non è ancora uscito.",
       "optional": true,
       "alternative": "Il giro breve del parco (programma B): 4 km in 3–4 ore dall'ingresso 1, tra i laghi inferiori e la Grande Cascata, con battello e trenino.",
       "weather": true,
@@ -241,11 +241,11 @@
       "duration_h": 1.5,
       "difficulty": 2,
       "wild": 3,
-      "cost_eur": null,
-      "cost_note": "Le fonti non concordano: gratuito nel 2024, circa 6 € nel programma 2026.",
+      "cost_eur": 7,
+      "cost_note": "Biglietto 2026: 7 € per adulto, gratis fino a 7 anni.",
       "optional": false,
       "weather": true,
-      "warning": "L'ente del parco segnala lavori sulla strada di accesso: controllare il percorso e l'apertura prima di andare.",
+      "warning": "A giugno 2026 la strada da Skrad era chiusa alle auto per lavori e si scendeva solo a piedi, dalla stazione di Skrad: prima di partire si controlla su zelenivir.com.hr se è stata riaperta.",
       "text": "Una cascata di 70 metri davanti alla grotta della sorgente, poi la gola del Diavolo: circa 800 metri di passerelle, larga in certi punti due metri.",
       "photo": "zvir",
       "art": "laghi",
@@ -254,9 +254,10 @@
       "sources": [
         "https://www.pins-skrad.hr/zeleni-vir-and-vrazji-prolaz/",
         "https://ju-priroda.hr/en/protected-nature-areas/vrazji-prolaz-and-zeleni-vir/",
-        "https://showcaves.com/english/hr/gorges/VrazjiProlaz.html"
+        "https://showcaves.com/english/hr/gorges/VrazjiProlaz.html",
+        "https://www.novilist.hr/rijeka-regija/gorski-kotar/zeleni-vir-i-vrazji-prolaz-stize-novo-razdoblje-razvoja-mnogima-omiljenog-skradskog-izletista/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-24"
     },
     {
       "id": "hr-zagabria",

@@ -57,7 +57,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `voli.js`: from the flight times to the adapted days. Calculations only, no texts from outside the catalogue. See "Flights and nights".
 - `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book.
 - `pwa.js`, `strumenti/sw-modello.js`: install, offline, updates. Cache names start with `creaviaggi-`, because another app on the same site deletes those that start with `viaggi-`.
-- `strumenti/prova-abbina.js`: the cases with one exact answer run only on four fixed routes of Albania, Croatia and Iceland (`percorsi`), so a new destination or route cannot break them. The general rules run on the whole catalogue. `prova-componi.js` also has a speed check (400 ms): it fails if other heavy programs run at the same time, so run it alone.
+- `strumenti/prova-abbina.js`: the cases with one exact answer run only on four fixed routes of Albania, Croatia and Iceland (`percorsi`), so a new destination or route cannot break them. The general rules run on the whole catalogue. `prova-componi.js` also has a speed check (400 ms): it fails if other heavy programs run at the same time, so run it alone. Their cost is fixed in the test too. **A rule for both chats: a test on the real catalogue checks that nothing is wrong; it never asks that something is missing, nor which trip comes first.**
 
 ## Phase 3, part 2: how the database works
 
@@ -99,7 +99,7 @@ The web key is public by design and **protects nothing by itself**: the database
 - **The code of a trip opens the trip, so it must not go around by itself.** Found by the overview chat and corrected on 24 December 2026: `<meta name="referrer" content="strict-origin">` in `index.html` (before, every file downloaded from our own site told GitHub the full address with the code), and the calendar file has a fingerprint of the code (`uid` in `calendarExport()`), not the code. Files made before keep the code inside. The PDF and the WhatsApp message contain the link on purpose.
 - **Safari deletes what a site keeps on the phone** after seven days of use without a tap on that site: `localStorage`, caches and service worker (webkit.org/tracking-prevention, read on 24 December 2026). Sites on the Home screen are exempt, but their data are separate from Safari's: the creator's key does not go there. So the creator sees "Salva il tuo link" at the top of Programma until they save it or tap "Non ora" (`salvaLinkHTML()`), and the instructions for the iPhone say it for ticks and stamps. Trips stay in the database: with the link they open again.
 - Anyone can create trips, so a script could write fake ones. The rules keep each one tiny and well formed, nobody can list or change the others, and at Google's prices a million of them costs a few dollars. **App Check: not now** (24 December 2026). It would stop scripts, but it adds Google reCAPTCHA to every page, so also to the privacy page. Think again if fake trips appear in `?daniele`.
-- With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". Many people will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
+- With ten destinations and 45 trips 92% of the possible answers find a trip (`prova-abbina.js` counts them; with 35 trips it was 66%). More destinations are the best remedy; for the others see "When no trip fits".
 
 ## Security
 
@@ -238,6 +238,12 @@ Montserrat, Open Sans and Caveat are in `fonts/` (OFL, Latin and extended Latin,
 - No lawyer has read it yet. Written from the official sources, to be confirmed: no consent banner, because only technical data stay on the phone (Garante, guidelines of 10 June 2021); legal basis, letters b and f of article 6; the Data Privacy Framework for GitHub, Google, Amazon and Cloudflare, in force but with an appeal pending at the EU Court (C-703/25 P): if it falls, change that sentence. Also to ask: a line on the age of the users, and whether address and VAT number are needed when the app helps to sell trips (d.lgs. 70/2003, article 7).
 - Whoever changes what the app saves, calls or opens changes this page in the same commit.
 
+### The link in a message
+
+**Online since the evening of 24 December 2026.** A link sent on WhatsApp shows a picture and two lines (`og:` in `index.html`, `icons/anteprima.jpg`, 120 KB, not saved on the phones). They are the same for every trip: who makes the preview reads the page without running it, and a static site has one page for all the trips. So "Manda il viaggio" also writes the name of the trip and its dates in the message. Never add `og:url` or `rel="canonical"`: some apps would then open that address and lose the code of the trip.
+
+The photos in the picture ask for no credit: Berat by Konpasu.de and Kirkjufell by Ben Karpinski (Unsplash), Lake Matheson by Pseudopanax (public domain).
+
 ### If the app moves to another address
 
 Nothing is decided: Daniele decides, and it is better before many links are shared. Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com, read on 24 December 2026). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there.
@@ -254,7 +260,7 @@ What the move needs:
 4. **Icons on the Home screen** open the old address: they go on through the small page, but people should add the new one.
 5. **Database:** the rules do not look at the address, so no change. If the web key has been limited to the site address ("Set up in Firebase"), the new one must be added. The Google sign-in of `?daniele` needs the new address among the authorised ones.
 6. **Publishing:** today a push to main is enough. Firebase needs a GitHub Action with a key kept in the secrets of the repository, or the command line of whoever publishes.
-7. Then: the address in the texts, in the partner accounts and in `LAVORO.md`.
+7. Then: the address of the picture in `index.html` (`og:image`), the address in the texts, in the partner accounts and in `LAVORO.md`.
 
 ### Small ones of New Zealand and Japan
 
@@ -266,6 +272,26 @@ Online since 24 December 2026:
 - "ad" before a word that starts with "a" was already online.
 
 The privacy page and the final security check of phase 5 are done. What comes next is decided by the overview chat, in the mailbox. AI trips stay paused.
+
+### The first minute
+
+**Online since the night of 24 December 2026.** What a new visitor meets, from the first question to the created trip.
+
+- **Each question says which answers have no trip yet** with the ones already given (`A.esce` in `abbina.js`, `domanda()` in `crea.js`): dashed, "Ancora nessun viaggio". They can still be tapped. Who follows the others never reaches the empty screen; answering at random, about one in three did. The answers not given yet count as free. `prova-abbina.js` compares it with every possible completion on 900 half-given cases. If no answer at all helps, nothing is dashed and one line says that the others are to change.
+- The cards say things once: no "da calcolare" box when the cost is missing (the warning says it), no "Dura 7 giorni, come vuoi tu", and who knows the places is written once below when it is the same for all. In the days, "Visitato da Daniele" and "Da fonti controllate" are on every stop only when a trip has both.
+- "Scegli la data" near the top of a trip goes to the form. In the form the flight search comes right after the city, and "Avete già i voli?" is closed: it opens by itself after a tap on the search, and is open when a created trip is changed.
+
+### When no trip fits
+
+**Online since the evening of 24 December 2026**, asked by the overview chat. Before, the screen said that the catalogue is small, then showed the answers, then the nearest trips.
+
+- First the nearest trips, at most three, each with what changes in words ("Con 2 giorni in meno", "A maggio, non a luglio") and its days, cost and effort. One tap anywhere on the card changes the answer and opens the days of that trip. "Tutte le proposte" goes back to the proposals with the new answer.
+- Then "Oppure cambia una risposta": for each answer the smallest change that brings a trip not shown above, with how many trips come out. Nothing further than 4 steps (`c` in `abbina.js`: a day, a month or a step of effort is 1, climate and budget 2 each).
+- "Hai cambiato: 14 giorni, 12 giorni. Rimetti com'era" in the proposals gives the old answers back, until the page is closed or another answer is changed by hand.
+- With only one or two trips the same cards follow, under "Se cambi qualcosa". "Chiedi a Daniele" is always last.
+- `quasi()` and `cambi()` in `abbina.js`. `quasi()` now says the real length and climate of the trip: before, a trip of 35 °C could come out with "clima mite", because the neighbouring climate is accepted, and one of 11 days with "12 giorni". Never empty: checked on one combination in 31 at every run of `prova-abbina.js`, with all the changes tried for real.
+- A trap for whoever changes the style: a `transform` on the pressed button makes the touch area of the card small again, and the tap on the photo is lost (`.vicino .btn:active`).
+- **Big changes are not alone** (`grosso` in `abbina.js`): when the only single changes are big (more than 4 days, 3 months, 3 steps of effort or wild, or from one end of climate or budget to the other), the best trip with two small changes comes first, if there is one.
 
 ### Closing days
 
@@ -286,6 +312,30 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - To know: a stop in one zone visited from a bed in the other needs its own key. In Mexico there is none today (Cobá is visited from Tulum).
 
 Not tried: a real iPhone.
+
+### During the trip
+
+While the trip is on (`phase() === 'during'` in `app.js`, on the clock of the place), Programma opens on **today** and not on the cover of the trip: `oggiHTML(i)`. Order: photo and title of the day, driving and sunset, weather, the stops of today, where we sleep tonight, from 17:00 (or when the stops are over) tomorrow, then "Giorno per giorno" with today open, then "Tutto il viaggio" with everything else (cost, closing days, flights, map).
+
+- **Now or next** (`aChePunto`): a stop is over if it is stamped, if the following one has started, or half an hour after its length (`dur`, from `duration_h` of the block or `hours` of the link; 2 hours if missing). The first one that is not over says "Adesso" or "Prossima tappa" and shows its opening notes. For a flight the line with the hour to be at the airport is always shown, the evening before too.
+- **Late flight:** on the first day a closed line "Il volo è in ritardo?" says only who to warn. It gives no opening hours: the catalogue does not have them.
+- When the phone is picked up again after a minute, the screen is drawn again; if the day has changed it goes back to the top, on the new day.
+- **Before**: a line with the days left and how many things of `T.todo` are still without a tick (it opens Info). **After**, and on the last day after the flight: a line that opens the stamps in Giochi.
+- To try another date: `ls('sim')` as before, or a fake clock in Playwright (`page.clock.setFixedTime`).
+- Without network the weather line is empty and the rest is the same.
+
+### What to book and when
+
+Info opens with "Che cosa prenotare e quando" instead of one long list, and the PDF too. `todo` in `componi.js` gives each thing a group (`q` in the fourth element), `gruppiTodo()` in `app.js` writes them:
+
+- **Per primi** (`primi`): the flights, the entry rules when we do not have them, the beds in a month of `busy`, the links with `book_ahead`.
+- **Con una data** (`entro`): only where the catalogue has `book_days_before`, whole days before the visit, the crossing or the first night, on a block, a link or a base (on the base itself or in `sleep`). Agreed with the overview chat on 24 December 2026; no destination has it yet. Without it no date is written: we do not invent one.
+- **Quando avete i voli** (`dopo`): car, the other beds, guides.
+- **Prima di partire** (`fine`): the flight times when they are known, and one line with every price and hour that the catalogue does not know (`s: 'check'` on the stops).
+
+The keys of the ticks did not change, so nobody loses them. The example trip has no groups and keeps one list.
+
+**Reminders** (`promemoria()`): "Aggiungi al calendario" also writes, only for what has no tick, a day one week before each date, one a month before the trip and one a week before. They are days like the others in the file: the private link is never in it. They do not follow later ticks: whoever imports the file again gets the same events updated (same UID), if the calendar does so.
 
 ## Changing a created trip
 
@@ -309,7 +359,9 @@ Checked on 24 December 2026: rules on the emulator 100 of 100; `prova-componi.js
 
 ## Cost per day
 
-**Calculation online since 24 December 2026, with the first prices in the catalogue since that evening** (two routes of Iceland and two of southern Albania have a figure; which routes still miss a part is in `STATO-CATALOGO.md`). A route that misses a part says "da calcolare", or keeps its old `budget_day_eur` if it has one. Daniele agreed to the method on 24 December 2026, on a card. The method, the keys proposed for the catalogue and what is missing are in `COSTI.md`; the prices collected, with pages and dates, in `strumenti/prezzi.json`.
+**Calculation online since 24 December 2026, with the first prices in the catalogue since that evening** (since the night all ten destinations have prices; which routes still miss a part is in `COSTI.md`). A route that misses a part says "da calcolare", or keeps its old `budget_day_eur` if it has one. Daniele agreed to the method on 24 December 2026, on a card. The method, the keys proposed for the catalogue and what is missing are in `COSTI.md`; the prices collected, with pages and dates, in `strumenti/prezzi.json`. **Since the late evening of 24 December that file has all ten destinations**, copied into the catalogue the same evening, and the parking of the three Croatian routes, still to be copied. The routes that end in another town miss the fee for leaving the car there: only a real quote helps.
+
+A trip whose cost is still to be calculated comes after one with a true price just over the budget, when the rest is equal (`valuta` in `abbina.js`). It is never left out for this.
 
 - `costi.js` calculates the cost per person per day from car, road, beds, food and tickets, for the month and the number of people. `Costi.calcola()` gives nothing when one part is missing, and the proposals keep saying "da calcolare".
 - `abbina.js` uses the calculated figure, for two people, for the budget question and on the cards. `componi.js` (`prezza()`) and `strumenti/build.ps1` count the kilometres in the same way. The words are made in one place, `costo()` in `componi.js`: the preview (`conto()` in `crea.js`), the trip and the PDF say the same.

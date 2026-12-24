@@ -91,11 +91,12 @@
     if (dBudget === 2) return null;
     const P = R.points;
     const punti = P.climate * (dClima ? .4 : 1)
-      + P.budget * (dBudget == null ? .5 : dBudget > 0 ? .3 : dBudget < 0 ? .8 : 1)
+      + P.budget * (dBudget == null ? .25 : dBudget > 0 ? .3 : dBudget < 0 ? .8 : 1)
       + P.wild * (1 - Math.abs(route.wild - r.selvaggio) / 4)
       + P.effort * (1 - (r.fatica - a.fatica) * .2)
       + P.days * (scarto ? .5 : 1);
-    if (!scelta && punti < R.points_min) return null;
+    // Un costo che non si sa ancora vale un po' meno di uno vero appena oltre il budget. Conta per l'ordine: da solo non toglie un viaggio
+    if (!scelta && punti + (dBudget == null ? P.budget * .25 : 0) < R.points_min) return null;
     return {
       id: route.id, route, D, mese: r.mese, punti, scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), dBudget, alGiorno, costo, spese, ...a,
       facoltative: tappe.filter(t => t.b.optional).map(t => t.b),
@@ -122,31 +123,69 @@
       .sort((a, b) => b.punti - a.punti).slice(0, R.options_max);
   }
 
-  // Se non esce niente: quali risposte, cambiate il meno possibile, fanno uscire un viaggio? Prima una sola, poi due, poi tre…
-  // Restituisce [{ cambi: { campo: valore }, o: proposta }], al massimo una volta lo stesso viaggio.
-  function quasi(cat, r, dal) {
+  // Mentre si risponde: con le risposte già date, e quelle che mancano libere, può ancora uscire un viaggio?
+  // I punti di ogni risposta non dipendono dalle altre: per ogni viaggio basta provare le risposte libere che gli vanno meglio
+  function esce(cat, r) {
+    const R = cat.regole.matching, data = k => r[k] != null, provo = (k, L) => data(k) ? [r[k]] : L;
+    return cat.destinazioni.some(D => D.routes.some(x => (r.mese ? [r.mese] : x.months).some(mese => {
+      const q = { ...r, mese, giorni: r.giorni ?? Math.min(R.days[1], Math.max(R.days[0], x.days.length)), clima: r.clima ?? fasciaClima(D.dest.climate.tmax_c[mese - 1], R), selvaggio: r.selvaggio ?? x.wild };
+      return provo('fatica', [1, 2, 3, 4, 5]).some(fatica => provo('budget', [0, 1, 2]).some(budget => valuta(x, D, { ...q, fatica, budget }, R)));
+    })));
+  }
+
+  // Quanto pesa cambiare una risposta: un giorno, un mese o un gradino di fatica contano 1, le risposte a tre scelte di più
+  const PESO = { giorni: 1, mese: 1, clima: 2, fatica: 1, budget: 2, selvaggio: 1 };
+  const pesa = (r, k, v) => { const d = Math.abs(v - r[k]); return PESO[k] * (k === 'mese' ? Math.min(d, 12 - d) : d); };
+  // Tutti i cambi di una risposta sola: { k: campo, v: valore, c: quanto pesa }
+  function mosse(cat, r) {
     const R = cat.regole.matching, da = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
     const campi = { giorni: da(...R.days), mese: da(1, 12), clima: da(0, 2), fatica: da(1, 5), budget: da(0, 2), selvaggio: da(1, 5) };
     if (!r.mese) delete campi.mese;   // vanno già bene tutti
-    // Quanto pesa un cambio: un giorno, un mese o un gradino di fatica contano 1, le risposte a tre scelte di più
-    const peso = { giorni: 1, mese: 1, clima: 2, fatica: 1, budget: 2, selvaggio: 1 };
-    const mosse = Object.entries(campi).flatMap(([k, vv]) => vv.filter(v => v !== r[k]).map(v => {
-      const d = Math.abs(v - r[k]);
-      return { k, v, c: peso[k] * (k === 'mese' ? Math.min(d, 12 - d) : d) };
-    }));
+    return Object.entries(campi).flatMap(([k, vv]) => vv.filter(v => v !== r[k]).map(v => ({ k, v, c: pesa(r, k, v) })));
+  }
+  // Un cambio grosso, da non proporre da solo: più di 4 giorni, 3 mesi o 3 gradini di fatica e oltre, da una risposta all'opposta
+  const grosso = (r, k, v) => pesa(r, k, v) > (k === 'giorni' ? 4 : 2);
+  // Se non esce niente, o poco: quali risposte, cambiate il meno possibile, fanno uscire un viaggio? Prima una sola, poi due, poi tre…
+  // Restituisce [{ cambi: { campo: valore }, o: proposta }], al massimo una volta lo stesso viaggio. tranne: i viaggi che si vedono già
+  function quasi(cat, r, dal, tranne = []) {
+    const R = cat.regole.matching, tutte = mosse(cat, r), somma = cambi => Object.entries(cambi).reduce((s, [k, v]) => s + pesa(r, k, v), 0);
+    // Un viaggio di 11 giorni esce già chiedendone 12, e uno al caldo chiedendo un clima mite: valgono i numeri del viaggio, se con quelli resta tra le proposte
+    const vero = ({ cambi, o }) => {
+      const n = o.route.days.length, x = { ...cambi, ...('giorni' in cambi && n >= R.days[0] && n <= R.days[1] ? { giorni: n } : {}), ...('clima' in cambi ? { clima: o.clima } : {}) };
+      return { cambi, o, x, c: somma(x) };
+    };
+    const conferma = ({ cambi, o, x }) => { const y = Object.keys(x).every(k => x[k] !== r[k]) && proponi(cat, { ...r, ...x }, dal).find(y => y.id === o.id); return y ? { cambi: x, o: y } : { cambi, o }; };
     const cerca = prove => {
       const visti = new Map();
-      for (const p of prove.sort((a, b) => a.c - b.c)) for (const o of proponi(cat, { ...r, ...p.cambi }, dal)) if (!visti.has(o.id)) visti.set(o.id, { cambi: p.cambi, o });
-      return [...visti.values()].slice(0, R.options_max);
+      for (const p of prove.sort((a, b) => a.c - b.c)) for (const o of proponi(cat, { ...r, ...p.cambi }, dal)) if (!visti.has(o.id) && !tranne.includes(o.id)) visti.set(o.id, { cambi: p.cambi, o });
+      return [...visti.values()];
     };
     // Ogni giro aggiunge un cambio su una risposta non ancora toccata
-    let prove = [{ c: 0, cambi: {}, da: 0 }];
-    for (let giro = 0; giro < 4; giro++) {
-      prove = prove.flatMap(p => mosse.slice(p.da).flatMap((m, i) => m.k in p.cambi ? [] : [{ c: p.c + m.c, cambi: { ...p.cambi, [m.k]: m.v }, da: p.da + i + 1 }]));
-      const trovati = cerca(prove);
-      if (trovati.length) return trovati;
+    const giro = (prove, mosse) => prove.flatMap(p => mosse.slice(p.da).flatMap((m, i) => m.k in p.cambi ? [] : [{ c: p.c + m.c, cambi: { ...p.cambi, [m.k]: m.v }, da: p.da + i + 1 }]));
+    const inizio = [{ c: 0, cambi: {}, da: 0 }], ordina = L => L.map(vero).sort((a, b) => a.c - b.c || b.o.punti - a.o.punti), tanto = x => Object.entries(x).some(([k, v]) => grosso(r, k, v));
+    let prove = inizio;
+    for (let n = 1; n <= 4; n++) {
+      prove = giro(prove, tutte);
+      const trovati = ordina(cerca(prove)).slice(0, R.options_max);
+      if (!trovati.length) continue;
+      // Da solo c'è solo un cambio grosso? Allora davanti anche il viaggio migliore con due cambi piccoli
+      if (n === 1 && trovati.every(t => tanto(t.x))) {
+        const piccole = tutte.filter(m => !grosso(r, m.k, m.v)), due = ordina(cerca(giro(giro(inizio, piccole), piccole))).find(t => !tanto(t.x));
+        if (due) return [due, ...trovati.filter(t => t.o.id !== due.o.id)].slice(0, R.options_max).map(conferma);
+      }
+      return trovati.map(conferma);
     }
     return [];
+  }
+  // Per ogni risposta il cambio più piccolo che fa uscire un viaggio nuovo: [{ k, v, n: quanti viaggi escono }], prima i cambi più piccoli
+  function cambi(cat, r, dal, tranne = []) {
+    const primi = {}, prova = (k, v) => { const P = proponi(cat, { ...r, [k]: v }, dal); return P.some(o => !tranne.includes(o.id)) ? P : []; };
+    for (const m of mosse(cat, r).sort((a, b) => a.c - b.c)) {
+      const u = primi[m.k]; if (u && u.c < m.c) continue;
+      const P = prova(m.k, m.v), n = m.k === 'clima' && P.length && !P.some(o => o.clima === m.v) ? 0 : P.length;   // un clima che poi nessuno di quei viaggi ha non si propone
+      if (n && (!u || n > u.n)) primi[m.k] = { ...m, n };
+    }
+    return Object.values(primi).sort((a, b) => a.c - b.c || b.n - a.n);
   }
 
   // Le domande usano solo catalogo/sommario.json (scritto da build.ps1): le destinazioni intere si leggono una alla volta, quando servono.
@@ -170,6 +209,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, quasi, carica, completa, nomePassaggio };
+  const api = { MESI, aMese, prepA, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, esce, quasi, cambi, carica, completa, nomePassaggio };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

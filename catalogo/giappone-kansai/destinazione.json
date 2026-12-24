@@ -123,6 +123,12 @@
       "checked_at": "2026-12-24"
     }
   ],
+  "prices": {
+    "high": [3, 4, 5, 10, 11],
+    "local": {"eur": 8, "sources": ["https://www.timetojapan.com/articles/japan-travel-budget-daily-costs", "https://simbye.com/blogs/blog/japan-travel-costs-2026-budget-guide-tokyo-kyoto", "https://www.japantripcost.com/blog/kyoto-budget-guide"], "checked_at": "2026-12-24"},
+    "food": {"eur": 34, "sources": ["https://www.timetojapan.com/articles/japan-travel-budget-daily-costs", "https://simbye.com/blogs/blog/japan-travel-costs-2026-budget-guide-tokyo-kyoto", "https://www.japantripcost.com/blog/kyoto-budget-guide"], "checked_at": "2026-12-24"},
+    "bed": {"eur": 60, "sources": ["https://selfguidejapan.com/blog/japan-hotel-prices-2026", "https://simbye.com/blogs/blog/japan-travel-costs-2026-budget-guide-tokyo-kyoto"], "checked_at": "2026-12-24"}
+  },
   "bases": [
     {
       "id": "kyoto",
@@ -131,6 +137,7 @@
         34.9852,
         135.7584
       ],
+      "bed": {"eur": [58, 125], "sources": ["https://www.timetojapan.com/articles/japan-travel-budget-daily-costs", "https://simbye.com/blogs/blog/japan-travel-costs-2026-budget-guide-tokyo-kyoto", "https://selfguidejapan.com/blog/japan-hotel-prices-2026", "https://www.japantripcost.com/blog/kyoto-budget-guide"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Vicino alla stazione di Kyoto, oppure in centro tra Shijo e Kawaramachi",
         "why": "La stazione è la più comoda: da lì partono i treni per Nara, Uji, Osaka e l'aeroporto. Il centro ha più atmosfera, negozi e ristoranti, e Gion è a piedi.",
@@ -154,6 +161,7 @@
         34.6689,
         135.5013
       ],
+      "bed": {"eur": [50, 70], "sources": ["https://www.timetojapan.com/articles/japan-travel-budget-daily-costs", "https://simbye.com/blogs/blog/japan-travel-costs-2026-budget-guide-tokyo-kyoto", "https://selfguidejapan.com/blog/japan-hotel-prices-2026"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Namba",
         "why": "È il quartiere più vivo, con Dotonbori e i ristoranti sotto casa. Da qui partono i treni diretti per l'aeroporto, Nara e Koyasan. Per i treni JR è più comoda la zona di Umeda.",
@@ -220,6 +228,7 @@
         35.6238,
         134.8134
       ],
+      "bed": {"eur": 171, "sources": ["https://tabilane.com/kinosaki-onsen-complete-guide", "https://japanactivity.com/where-to-stay-in-kinosaki-onsen"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "In paese, in un ryokan",
         "why": "Chi dorme in una locanda del paese ha di solito l'ingresso gratuito ai bagni pubblici e gira in yukata. La cena, con tanti piccoli piatti, è quasi sempre compresa nel prezzo.",
@@ -264,6 +273,7 @@
         34.214,
         135.5842
       ],
+      "bed": {"eur": 156, "sources": ["https://koyasantemplestay.com/", "https://www.japanprep.com/itineraries/koyasan-temple-stay/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "In un tempio (shukubo)",
         "why": "Più di cinquanta templi hanno camere per i visitatori. La cena e la colazione sono vegetariane e la mattina, verso le 6, si può assistere alla preghiera. Si arriva entro le 17 e la maggior parte dei templi accetta solo contanti.",
@@ -287,6 +297,7 @@
         33.7337,
         135.3838
       ],
+      "bed": {"eur": 53, "sources": ["https://www.thebrokebackpacker.com/kumano-kodo-trail/", "https://www.minimalistjourneys.com/kumano-kodo-nakahechi-travel-cost/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Vicino alla stazione di Kii-Tanabe",
         "why": "I bus per il Kumano Kodo partono davanti alla stazione e di fronte ci sono più di duecento piccoli ristoranti.",
@@ -312,6 +323,7 @@
         33.8405,
         135.7737
       ],
+      "bed": {"eur": 53, "sources": ["https://www.thebrokebackpacker.com/kumano-kodo-trail/", "https://nomadinjapan.com/kumano-kodo-cost/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Hongu o i villaggi termali vicini: Yunomine, Kawayu, Wataze",
         "why": "Sono i posti più vicini al santuario e alla fine del cammino. Le locande sono piccole e poche: è la prima notte da prenotare di tutto il viaggio.",
@@ -338,6 +350,7 @@
         33.6281,
         135.9448
       ],
+      "bed": {"eur": 47, "sources": ["https://www.thebrokebackpacker.com/kumano-kodo-trail/", "https://www.minimalistjourneys.com/kumano-kodo-nakahechi-travel-cost/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Vicino alla stazione di Kii-Katsuura",
         "why": "Ristoranti di tonno, un bagno caldo per i piedi e il bus per Nachi sono a pochi passi. Molti alberghi hanno le terme.",

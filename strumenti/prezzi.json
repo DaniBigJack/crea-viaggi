@@ -571,6 +571,760 @@
      "checked_at": "2026-12-24"
     }
    }
+  },
+  "canarie-tenerife-gomera": {
+   "high": [
+    1,
+    2,
+    7,
+    8,
+    12
+   ],
+   "car": {
+    "eur": 39,
+    "status": "weak",
+    "note": "Small car, EUR: 30; 31; 38 to 70; 33 to 50. The last two are rental plus full cover. No season given.",
+    "sources": [
+     "https://gotripzi.com/destinations/tenerife-es/cost",
+     "https://www.tourlane.com/europe/spain/travel-cost-tenerife/",
+     "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm",
+     "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "car_big": {
+    "eur": 51,
+    "status": "weak",
+    "note": "SUV, EUR: 51; 43 to 60. The second is rental plus full cover. No season given.",
+    "sources": [
+     "https://www.tourlane.com/europe/spain/travel-cost-tenerife/",
+     "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "fuel": {
+    "eur": 1.46,
+    "status": "ok",
+    "note": "Petrol 95, average of the Canary Islands on 3 December 2026.",
+    "sources": [
+     "https://rtvc.es/gasolina-gasoleo-bajan-mas-caros-hace-un-ano-3-diciembre-2026/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "food": {
+    "eur": 37,
+    "status": "ok",
+    "note": "One adult, one day, EUR: 24 to 50; 38. First page: breakfast 3 to 6, menu of the day 10 to 14, dinner 11 to 30.",
+    "sources": [
+     "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm",
+     "https://gotripzi.com/destinations/tenerife-es/cost"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bases": {
+    "los-cristianos": {
+     "eur": [
+      74,
+      87
+     ],
+     "status": "ok",
+     "note": "Double room, EUR: busy months 55 to 100; 96, other months 40 to 65; 96. The second figure is the official average of 2025 for apartments in Tenerife; hotels in the same town average 124.",
+     "sources": [
+      "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm",
+      "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_Tenerife_2025_EN.pdf"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "puerto-de-la-cruz": {
+     "eur": [
+      75,
+      89
+     ],
+     "status": "ok",
+     "note": "Double room, EUR: busy months 50 to 140; 83, other months 35 to 100; 83. The second figure is the official average of 2025 for hotels in this town.",
+     "sources": [
+      "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm",
+      "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_Tenerife_2025_EN.pdf"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "la-laguna": {
+     "eur": [
+      85,
+      99
+     ],
+     "status": "weak",
+     "note": "Double room, EUR: busy months 50 to 140; 102, other months 35 to 100; 102. No page has a price for La Laguna: the first is for the north of Tenerife, the second is the official average of 2025 for hotels in Santa Cruz, next to it.",
+     "sources": [
+      "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm",
+      "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_Tenerife_2025_EN.pdf"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "san-sebastian": {
+     "eur": 65,
+     "status": "ok",
+     "note": "Double room, EUR: 50 to 80; 66. The second figure is the official average of 2025 for apartments and guesthouses on La Gomera. Hotels in the town average 123, with the Parador.",
+     "sources": [
+      "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm",
+      "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_La%20Gomera_2025.pdf"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "hermigua": {
+     "eur": 69,
+     "status": "ok",
+     "note": "Double room, EUR: 45 to 100; 66. The second figure is the official average of 2025 for apartments and guesthouses on La Gomera.",
+     "sources": [
+      "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm",
+      "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_La%20Gomera_2025.pdf"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "valle-gran-rey": {
+     "eur": 75,
+     "status": "ok",
+     "note": "Double room, EUR: 45 to 100; 78. The second figure is the official average of 2025 for hotels in this town.",
+     "sources": [
+      "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm",
+      "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_La%20Gomera_2025.pdf"
+     ],
+     "checked_at": "2026-12-24"
+    }
+   }
+  },
+  "marocco-sud": {
+   "high": [],
+   "car": {
+    "eur": 38,
+    "status": "weak",
+    "note": "Small car, MAD: 199 to 387; 350 to 600; 500; 256 to 409; 409 to 641. The first, second and last include the cover. No season given: check a real quote for Easter and October.",
+    "sources": [
+     "https://marhire.com/en/article/car-rental-morocco-cost",
+     "https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026",
+     "https://www.lonelyplanet.com/articles/morocco-on-a-budget",
+     "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown",
+     "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "car_big": {
+    "eur": 51,
+    "status": "weak",
+    "note": "Sedan, MAD: 332 to 608; 519 to 807. With the cover. No season given.",
+    "sources": [
+     "https://marhire.com/en/article/car-rental-morocco-cost",
+     "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "fuel": {
+    "eur": 1.29,
+    "status": "ok",
+    "note": "14.10 to 14.40 MAD in December 2026.",
+    "sources": [
+     "https://fnh.ma/articles/carburants-au-maroc-le-gasoil-baisse-de-1-dh-et-l-essence-de-50-centimes-ce-1er-decembre"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "food": {
+    "eur": 26,
+    "status": "ok",
+    "note": "One adult, one day, MAD: 200 to 400; 200 to 300; 256 to 460; 256.",
+    "sources": [
+     "https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026",
+     "https://enterprise.atlys.com/blog/is-morocco-cheap-to-travel",
+     "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown",
+     "https://etravelsim.com/fr/blogs/updates/morocco-travel-budget-10-day-trip-cost-in-2026"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bed": {
+    "eur": 60,
+    "status": "weak",
+    "note": "Double room, MAD: 400 to 800; 307 to 716; 512 to 1,228; 497 to 829. Mid-range guesthouse or small hotel anywhere in the country; the last page is about Merzouga. For all the places that no two pages price.",
+    "sources": [
+     "https://enterprise.atlys.com/blog/is-morocco-cheap-to-travel",
+     "https://www.roughguides.com/morocco/accommodation/",
+     "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown",
+     "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bases": {
+    "marrakech": {
+     "eur": 64,
+     "status": "ok",
+     "note": "Double room, MAD: 600 to 800; 750; 500 to 600; 614 to 1,023. Simple riad with breakfast.",
+     "sources": [
+      "https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026",
+      "https://www.lonelyplanet.com/articles/morocco-on-a-budget",
+      "https://enterprise.atlys.com/blog/is-morocco-cheap-to-travel",
+      "https://etravelsim.com/fr/blogs/updates/morocco-travel-budget-10-day-trip-cost-in-2026"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "essaouira": {
+     "eur": 78,
+     "status": "ok",
+     "note": "Double room, MAD: 700 to 1,000; 663 to 1,105. Riad in the medina.",
+     "sources": [
+      "https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026",
+      "https://www.machupicchu.org/essaouira-guide-2026-moroccos-windswept-atlantic-port.htm"
+     ],
+     "checked_at": "2026-12-24"
+    }
+   }
+  },
+  "messico-yucatan": {
+   "high": [
+    1,
+    2,
+    3,
+    4,
+    12
+   ],
+   "car": {
+    "eur": 51,
+    "status": "weak",
+    "note": "Small car, MXN: 857; 788 to 1,182; 1,182 to 1,675. With wide insurance, which is what makes the price. No season given.",
+    "sources": [
+     "https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta",
+     "https://thetraveler.org/yucatan-peninsula-road-trip-guide-cenotes-ruins-beaches/",
+     "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "car_big": {
+    "eur": 72,
+    "status": "weak",
+    "note": "Bigger car, MXN: 1,429; 1,379 to 1,872. With wide insurance. No season given.",
+    "sources": [
+     "https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta",
+     "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "fuel": {
+    "eur": 1.19,
+    "status": "ok",
+    "note": "25.39 MXN in Quintana Roo in August 2026.",
+    "sources": [
+     "https://www.poresto.com/quintana-roo/2026/8/4/quintana-roo-continua-con-gasolina-y-diesel-entre-los-mas-caros-de-mexico.html"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "food": {
+    "eur": 36,
+    "status": "ok",
+    "note": "One adult, one day, MXN: 690 to 887; 500 to 1,000.",
+    "sources": [
+     "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm",
+     "https://www.voyagemexique.info/en/yucatan-travel-budget/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bed": {
+    "eur": [
+     43,
+     62
+    ],
+    "status": "weak",
+    "note": "Double room, MXN: 1,182 to 1,773; 800 to 1,500. Small hotel in an inland town. For Izamal, Uxmal, Campeche and Xpujil. The hotels next to the ruins of Uxmal can cost more. Other months: 30% less, as two of the pages say.",
+    "sources": [
+     "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm",
+     "https://www.voyagemexique.info/en/yucatan-travel-budget/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bases": {
+    "puerto-morelos": {
+     "eur": [
+      73,
+      105
+     ],
+     "status": "ok",
+     "note": "Double room, MXN: 2,100; 2,364. The SEDETUR figure is the state average for holiday homes in the week of 10 April 2026. The other is a small hotel in March, taxes added. Other months: 30% less, as two of the pages say.",
+     "sources": [
+      "https://tulum.gob.mx/Transparenciaftp/2026/Turismo/Art77/XIV/2do%20Trim/ART%2077%20FRACCI%c3%93N%20XIV_C.2%20SEMANA%201%202DO%20TRIMESTRE%20REPORTE%20TURISTICO-SEDETUR.pdf",
+      "https://cancuntripinsider.com/guides/puerto-morelos/puerto-morelos-hotels"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "valladolid": {
+     "eur": [
+      40,
+      57
+     ],
+     "status": "ok",
+     "note": "Double room, MXN: 1,182 to 1,675; 800 to 1,200. Other months: 30% less, as two of the pages say.",
+     "sources": [
+      "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm",
+      "https://www.voyagemexique.info/en/yucatan-travel-budget/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "merida": {
+     "eur": [
+      50,
+      71
+     ],
+     "status": "ok",
+     "note": "Double room, MXN: 1,478 to 2,167; 900 to 1,500. Other months: 30% less, as two of the pages say.",
+     "sources": [
+      "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm",
+      "https://www.voyagemexique.info/en/yucatan-travel-budget/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "conhuas": {
+     "eur": 61,
+     "status": "ok",
+     "note": "Double room, MXN: 1,200; 985 to 1,773. Cabins at the entrance of the Calakmul road, with breakfast; hotels in Xpujil. The same price all year.",
+     "sources": [
+      "https://www.cabanas-calakmul.com/calakmul-cabins.php",
+      "https://www.machupicchu.org/how-to-visit-calakmul-campeche-2026-complete-logistics-guide.htm"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "bacalar": {
+     "eur": [
+      61,
+      87
+     ],
+     "status": "ok",
+     "note": "Double room, MXN: 1,379 to 2,364; 1,000 to 1,800; 2,300. The SEDETUR figure is the state average for holiday homes in the week of 10 April 2026. Other months: 30% less, as two of the pages say.",
+     "sources": [
+      "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm",
+      "https://www.voyagemexique.info/en/yucatan-travel-budget/",
+      "https://tulum.gob.mx/Transparenciaftp/2026/Turismo/Art77/XIV/2do%20Trim/ART%2077%20FRACCI%c3%93N%20XIV_C.2%20SEMANA%201%202DO%20TRIMESTRE%20REPORTE%20TURISTICO-SEDETUR.pdf"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "tulum": {
+     "eur": [
+      65,
+      94
+     ],
+     "status": "ok",
+     "note": "Double room, MXN: 1,379 to 2,167; 1,500 to 2,500; 2,200. In town, not on the beach. The SEDETUR figure is the state average for holiday homes in the week of 10 April 2026. Other months: 30% less, as two of the pages say.",
+     "sources": [
+      "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm",
+      "https://www.voyagemexique.info/en/yucatan-travel-budget/",
+      "https://tulum.gob.mx/Transparenciaftp/2026/Turismo/Art77/XIV/2do%20Trim/ART%2077%20FRACCI%c3%93N%20XIV_C.2%20SEMANA%201%202DO%20TRIMESTRE%20REPORTE%20TURISTICO-SEDETUR.pdf"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "holbox": {
+     "eur": [
+      77,
+      110
+     ],
+     "status": "ok",
+     "note": "Double room, MXN: 1,500 to 2,500; 1,500 to 4,000; 2,300. The SEDETUR figure is the state average for holiday homes in the week of 10 April 2026. Other months: 30% less, as two of the pages say.",
+     "sources": [
+      "https://www.voyagemexique.info/en/yucatan-travel-budget/",
+      "https://vibesite-1i9.pages.dev/blog/best-hotels-holbox/",
+      "https://tulum.gob.mx/Transparenciaftp/2026/Turismo/Art77/XIV/2do%20Trim/ART%2077%20FRACCI%c3%93N%20XIV_C.2%20SEMANA%201%202DO%20TRIMESTRE%20REPORTE%20TURISTICO-SEDETUR.pdf"
+     ],
+     "checked_at": "2026-12-24"
+    }
+   }
+  },
+  "costa-rica": {
+   "high": [
+    1,
+    2,
+    3,
+    4,
+    12
+   ],
+   "car": {
+    "eur": [
+     77,
+     101
+    ],
+    "status": "ok",
+    "note": "Compact SUV, USD: busy months 75 to 120; 92 to 150, other months 55 to 85; 72 to 120. High season, compulsory insurance included. In Costa Rica the advertised price is often without it.",
+    "sources": [
+     "https://www.costaricavibes.com/costa-rica-car-rental/",
+     "https://toorizta.com/renting-a-car-in-costa-rica"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "car_big": {
+    "eur": [
+     97,
+     132
+    ],
+    "status": "ok",
+    "note": "4x4 or mid-size SUV, USD: busy months 95 to 160; 117 to 200, other months 70 to 110; 87 to 150. High season, compulsory insurance included.",
+    "sources": [
+     "https://www.costaricavibes.com/costa-rica-car-rental/",
+     "https://toorizta.com/renting-a-car-in-costa-rica"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "fuel": {
+    "eur": 1.64,
+    "status": "ok",
+    "note": "Super 777 CRC, 23 December 2026 (regular 704).",
+    "sources": [
+     "https://www.diarioextra.com/noticia/recope-preve-una-rebaja-en-casi-todos-los-combustibles-para-enero/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "food": {
+    "eur": 35,
+    "status": "ok",
+    "note": "One adult, one day, USD: 27 to 50; 29 to 46. One simple local lunch, one restaurant dinner.",
+    "sources": [
+     "https://www.twoweeksincostarica.com/cost-traveling-costa-rica/",
+     "https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bed": {
+    "eur": [
+     58,
+     82
+    ],
+    "status": "weak",
+    "note": "Double room, USD: 50 to 100; 55 to 150. Simple hotel anywhere in the country. For San Jose, Dota, Turrialba and Tortuguero. costa-rica-guide.com still uses costs of 2019 and 2020. Other months: 30% less, as two pages say for the green season (20 to 40%).",
+    "sources": [
+     "https://www.twoweeksincostarica.com/cost-traveling-costa-rica/",
+     "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bases": {
+    "la-fortuna": {
+     "eur": [
+      73,
+      105
+     ],
+     "status": "ok",
+     "note": "Double room, USD: 120 to 165; 55 to 150; 40 to 150. costa-rica-guide.com still uses costs of 2019 and 2020. Other months: 30% less, as two pages say for the green season (20 to 40%).",
+     "sources": [
+      "https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/",
+      "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/",
+      "https://toorizta.com/where-to-stay-in-la-fortuna-2026"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "monteverde": {
+     "eur": [
+      76,
+      109
+     ],
+     "status": "weak",
+     "note": "Double room, USD: 110 to 155; 55 to 150. The second page is for the whole country. costa-rica-guide.com still uses costs of 2019 and 2020. Other months: 30% less, as two pages say for the green season (20 to 40%).",
+     "sources": [
+      "https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/",
+      "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "manuel-antonio": {
+     "eur": [
+      83,
+      118
+     ],
+     "status": "weak",
+     "note": "Double room, USD: 130 to 175; 55 to 150. The second page is for the whole country. costa-rica-guide.com still uses costs of 2019 and 2020. Other months: 30% less, as two pages say for the green season (20 to 40%).",
+     "sources": [
+      "https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/",
+      "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "uvita": {
+     "eur": [
+      78,
+      111
+     ],
+     "status": "weak",
+     "note": "Double room, USD: 115 to 160; 55 to 150. The second page is for the whole country. costa-rica-guide.com still uses costs of 2019 and 2020. Other months: 30% less, as two pages say for the green season (20 to 40%).",
+     "sources": [
+      "https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/",
+      "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "puerto-viejo": {
+     "eur": [
+      69,
+      98
+     ],
+     "status": "weak",
+     "note": "Double room, USD: 90 to 130; 55 to 150. The second page is for the whole country. costa-rica-guide.com still uses costs of 2019 and 2020. Other months: 30% less, as two pages say for the green season (20 to 40%).",
+     "sources": [
+      "https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/",
+      "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "drake": {
+     "eur": [
+      73,
+      104
+     ],
+     "status": "weak",
+     "note": "Double room, USD: 40 to 205; 55 to 150. The second page is for the whole country. costa-rica-guide.com still uses costs of 2019 and 2020. Other months: 30% less, as two pages say for the green season (20 to 40%).",
+     "sources": [
+      "https://www.twoweeksincostarica.com/drake-bay-costa-rica/",
+      "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"
+     ],
+     "checked_at": "2026-12-24"
+    }
+   }
+  },
+  "nuova-zelanda-sud": {
+   "high": [
+    1,
+    2,
+    12
+   ],
+   "car": {
+    "eur": [
+     50,
+     98
+    ],
+    "status": "weak",
+    "note": "Small car, NZD: busy months 90 to 220; 235, other months 80 to 125; 65 to 120; 70 to 140; 80 to 109. Rental plus the cover that lowers the excess (20 to 45 a day). In busy months the pages disagree most: the second gives 200 to 350 without cover for late bookings, and only its lowest price is used.",
+    "sources": [
+     "https://thenaturestrail.com/south-island-trip-cost.php",
+     "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html",
+     "https://www.newzealandatoz.com/nz-14-day-south-island",
+     "https://lifetimes.co.nz/blog/trip-planning/how-much-does-a-trip-to-new-zealand-really-cost-per-day-per-itinerary-breakdown",
+     "https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "car_big": {
+    "eur": [
+     77,
+     131
+    ],
+    "status": "weak",
+    "note": "SUV, NZD: busy months 200 to 220; 235 to 385, other months 120 to 185. Rental plus cover. Busy months: the top of the first range and the peak range of the second page.",
+    "sources": [
+     "https://thenaturestrail.com/south-island-trip-cost.php",
+     "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "fuel": {
+    "eur": 1.48,
+    "status": "ok",
+    "note": "Regular 91 at 2.95 NZD, national average of the week to 13 December 2026, from the ministry.",
+    "sources": [
+     "https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-statistics-and-modelling/energy-statistics/weekly-fuel-price-monitoring/price-for-fuel-response-support"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "food": {
+    "eur": 42,
+    "status": "ok",
+    "note": "One adult, one day, NZD: 68 to 125; 50 to 100; 50 to 107.",
+    "sources": [
+     "https://thenaturestrail.com/south-island-trip-cost.php",
+     "https://www.newzealandatoz.com/nz-14-day-south-island",
+     "https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bed": {
+    "eur": [
+     86,
+     114
+    ],
+    "status": "ok",
+    "note": "Double room, NZD: busy months 200 to 300; 177 to 264; 120 to 300, other months 140 to 190; 118 to 176; 150 to 250. Motel anywhere on the South Island. For the places that no two pages price.",
+    "sources": [
+     "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html",
+     "https://lifetimes.co.nz/blog/trip-planning/how-much-does-a-trip-to-new-zealand-really-cost-per-day-per-itinerary-breakdown",
+     "https://newzealandatoz.com/nz-accommodation-prices",
+     "https://thenaturestrail.com/south-island-trip-cost.php"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bases": {
+    "queenstown": {
+     "eur": [
+      106,
+      141
+     ],
+     "status": "ok",
+     "note": "Double room, NZD: 280; 200 to 360. Motel, the dearest town of the island. Other months: 25% less, as one of the pages says for spring and autumn (20 to 30%).",
+     "sources": [
+      "https://newzealandatoz.com/nz-accommodation-prices",
+      "https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "christchurch": {
+     "eur": [
+      94,
+      126
+     ],
+     "status": "weak",
+     "note": "Double room, NZD: 200 to 300; 200 to 300. The second page is for the whole country. Other months: 25% less, as one of the pages says for spring and autumn (20 to 30%).",
+     "sources": [
+      "https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/",
+      "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "hokitika": {
+     "eur": [
+      73,
+      98
+     ],
+     "status": "weak",
+     "note": "Double room, NZD: 140; 200 to 300. The second page is for the whole country. Other months: 25% less, as one of the pages says for spring and autumn (20 to 30%).",
+     "sources": [
+      "https://newzealandatoz.com/nz-accommodation-prices",
+      "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "aoraki": {
+     "eur": [
+      107,
+      143
+     ],
+     "status": "weak",
+     "note": "Double room, NZD: 320; 200 to 300. The first is the lowest price of the only big hotel; the second page is for the whole country. The rooms in the village are few. Other months: 25% less, as one of the pages says for spring and autumn (20 to 30%).",
+     "sources": [
+      "https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/",
+      "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html"
+     ],
+     "checked_at": "2026-12-24"
+    }
+   }
+  },
+  "giappone-kansai": {
+   "high": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "local": {
+    "eur": 8,
+    "status": "ok",
+    "note": "Bus and metro in town, one person, one day, JPY: 1,200; 1,000 to 2,000; 1,599.",
+    "sources": [
+     "https://www.timetojapan.com/articles/japan-travel-budget-daily-costs",
+     "https://simbye.com/blogs/blog/japan-travel-costs-2026-budget-guide-tokyo-kyoto",
+     "https://www.japantripcost.com/blog/kyoto-budget-guide"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "food": {
+    "eur": 34,
+    "status": "ok",
+    "note": "One adult, one day, JPY: 5,500; 6,000; 6,000.",
+    "sources": [
+     "https://www.timetojapan.com/articles/japan-travel-budget-daily-costs",
+     "https://simbye.com/blogs/blog/japan-travel-costs-2026-budget-guide-tokyo-kyoto",
+     "https://www.japantripcost.com/blog/kyoto-budget-guide"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bed": {
+    "eur": 60,
+    "status": "weak",
+    "note": "Double room, JPY: 7,500 to 13,000; 6,000 to 15,000. Business hotel in a town outside Tokyo, Kyoto and Osaka. For Nara, Himeji and Amanohashidate. No season given: in April and November it can cost more.",
+    "sources": [
+     "https://selfguidejapan.com/blog/japan-hotel-prices-2026",
+     "https://simbye.com/blogs/blog/japan-travel-costs-2026-budget-guide-tokyo-kyoto"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "bases": {
+    "kyoto": {
+     "eur": [
+      58,
+      125
+     ],
+     "status": "ok",
+     "note": "Double room, JPY: busy months 23,000 to 31,600; 10,000 to 22,000, other months 6,500 to 8,500; 10,500 to 15,000; 8,000 to 12,000. Business hotel. The first is for the dearest days (31 March, 25 November). Official averages of the big hotels, 10% VAT added: 19,400 yen in February, 28,600 in March, 34,400 in April 2026.",
+     "sources": [
+      "https://www.timetojapan.com/articles/japan-travel-budget-daily-costs",
+      "https://simbye.com/blogs/blog/japan-travel-costs-2026-budget-guide-tokyo-kyoto",
+      "https://selfguidejapan.com/blog/japan-hotel-prices-2026",
+      "https://www.japantripcost.com/blog/kyoto-budget-guide"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "osaka": {
+     "eur": [
+      50,
+      70
+     ],
+     "status": "ok",
+     "note": "Double room, JPY: busy months 10,000 to 12,400; 8,000 to 18,000, other months 6,500 to 10,000; 7,000 to 11,000. Business hotel in Namba.",
+     "sources": [
+      "https://www.timetojapan.com/articles/japan-travel-budget-daily-costs",
+      "https://simbye.com/blogs/blog/japan-travel-costs-2026-budget-guide-tokyo-kyoto",
+      "https://selfguidejapan.com/blog/japan-hotel-prices-2026"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "koyasan": {
+     "eur": 156,
+     "status": "ok",
+     "note": "Double room, JPY: 27,000 to 33,000; 18,700 to 29,000. Temple stay, prices read on the pages of the temples. The price includes dinner and breakfast for two, so 9,000 yen were taken off: the food of the day already counts them.",
+     "sources": [
+      "https://koyasantemplestay.com/",
+      "https://www.japanprep.com/itineraries/koyasan-temple-stay/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "kinosaki": {
+     "eur": 171,
+     "status": "weak",
+     "note": "Double room, JPY: 21,000 to 35,000; 15,000 to 47,000. Simple or mid-range ryokan, without the crab menu, which adds 5,000 to 30,000 yen a person from November to March. The price includes dinner and breakfast for two, so 9,000 yen were taken off: the food of the day already counts them.",
+     "sources": [
+      "https://tabilane.com/kinosaki-onsen-complete-guide",
+      "https://japanactivity.com/where-to-stay-in-kinosaki-onsen"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "tanabe": {
+     "eur": 53,
+     "status": "weak",
+     "note": "Double room, JPY: 8,957; 9,430. Guesthouse. The second is the average of one walker over six nights on the Kumano path.",
+     "sources": [
+      "https://www.thebrokebackpacker.com/kumano-kodo-trail/",
+      "https://www.minimalistjourneys.com/kumano-kodo-nakahechi-travel-cost/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "hongu": {
+     "eur": 53,
+     "status": "weak",
+     "note": "Double room, JPY: 8,957 to 10,876; 8,400. Guesthouse without meals in Hongu and Yunomine. The inns with dinner cost much more.",
+     "sources": [
+      "https://www.thebrokebackpacker.com/kumano-kodo-trail/",
+      "https://nomadinjapan.com/kumano-kodo-cost/"
+     ],
+     "checked_at": "2026-12-24"
+    },
+    "katsuura": {
+     "eur": 47,
+     "status": "weak",
+     "note": "Double room, JPY: 6,718; 9,430. Guesthouse near Nachi. The second is the average of one walker over six nights on the path.",
+     "sources": [
+      "https://www.thebrokebackpacker.com/kumano-kodo-trail/",
+      "https://www.minimalistjourneys.com/kumano-kodo-nakahechi-travel-cost/"
+     ],
+     "checked_at": "2026-12-24"
+    }
+   }
   }
  },
  "car_extra": {
@@ -587,12 +1341,15 @@
   "is-selvaggia": {
    "eur": 42,
    "status": "ok",
-   "note": "Parking: 3,780 ISK from the catalogue, 1,950 from the page (Dynjandi, Hverir). Missing: Askja, Kerlingarfjoll, Haifoss. Landmannalaugar is 1,500 ISK in the catalogue and 450 on the page.",
+   "note": "Parking: 3,780 ISK from the catalogue, 1,950 from the page (Dynjandi, Hverir). Landmannalaugar is 1,500 ISK in the catalogue and 450 on the page. No fee found at Askja (the price list of the national park has parking only at Skaftafell and Jokulsarlon), at Kerlingarfjoll (not on the page of the protected area) and at Haifoss (in none of the parking lists read).",
    "sources": [
-    "https://www.gocampers.is/guides/money/parking-fees-iceland/"
+    "https://www.gocampers.is/guides/money/parking-fees-iceland/",
+    "https://www.vatnajokulsthjodgardur.is/en/pricelist",
+    "https://ust.is/english/visiting-iceland/protected-areas/south/kerlingarfjoll/access-and-services/",
+    "https://www.icelandtours.is/travel-guide/parking-in-iceland/"
    ],
    "checked_at": "2026-12-24",
-   "complete": false
+   "complete": true
   },
   "is-costa-sud": {
    "eur": 62,
@@ -603,79 +1360,130 @@
    "complete": true
   },
   "no-fiordi-grande-traversata": {
-   "eur": 82,
+   "eur": 120,
    "status": "ok",
-   "note": "In NOK: Ryfylke tunnel 119, Hundvag tunnel 27, Hardanger bridge 143, ferries 69 and 81, Preikestolen parking 275, Nigardsbreen road 90, Alesund 31 twice. Missing: Hjelmeland ferry, parking at Stegastein and Briksdal, tunnels to Alesund airport, and the fee for leaving the car in another town: two travel sites give 50 to 100 euros and 1,000 to 2,500 NOK.",
+   "note": "In NOK: Ryfylke tunnel 119, Hundvag tunnel 27, Hardanger bridge 143, ferries 69 and 81, Preikestolen parking 275, Nigardsbreen road 90, Alesund toll 31 twice, Stegastein 21, Briksdal 50 (price of 2024), one night in a garage in Alesund 250. The ferry from Hjelmeland to Nesvik is counted 88, the price of a longer crossing: its own price is in a list that automatic readers may not open. The tunnels to Alesund airport are free. Missing: the fee for leaving the car in another town. For this trip no quote was found; two travellers were quoted 450 to 700 dollars from Bergen to Alesund in 2025, while two travel sites give 50 to 100 euros and 1,000 to 2,500 NOK: a quote is needed.",
    "sources": [
     "https://www.fuel-prices.eu/tolls/norway/",
     "https://ferde.no/en/toll-stations-and-prices/ryfast",
     "https://norwegianroutes.com/car-rental-norway/",
-    "https://itinerary.expert/norway/car-rental-in-norway/"
+    "https://itinerary.expert/norway/car-rental-in-norway/",
+    "https://en.visitbergen.com/things-to-do/norway-fjords/stegastein-viewpoint-near-flam-with-spectacular-fjord-views",
+    "https://travelingcanucks.com/?p=48838",
+    "https://www.scandichotels.com/hotels/norway/alesund/scandic-parken/parking",
+    "https://en.wikipedia.org/wiki/Vigra_Fixed_Link",
+    "https://community.ricksteves.com/travel-forum/norway/ballpark-one-way-charges-for-rental-car",
+    "https://www.fergeruter.info/prices/jondal-torvikbygd"
    ],
    "checked_at": "2026-12-24",
    "complete": false
   },
   "no-bergen-alesund": {
-   "eur": 40,
+   "eur": 97,
    "status": "ok",
-   "note": "In NOK: Bergen 64 twice, ferries 69 and 81, Nigardsbreen road 90, Alesund 31 twice. Missing: parking, tunnels to Alesund airport, and the fee for leaving the car in another town: two travel sites give 50 to 100 euros and 1,000 to 2,500 NOK.",
+   "note": "In NOK: Bergen toll 64 twice, ferries 69 and 81, Nigardsbreen road 90, Alesund toll 31 twice, Stegastein 21, Briksdal 50 (price of 2024), one night in a garage in Bergen 280 and in Alesund 250. The tunnels to Alesund airport are free. Missing: the fee for leaving the car in another town. Two travellers were quoted 450 to 700 dollars from Bergen to Alesund in 2025, while two travel sites give 50 to 100 euros and 1,000 to 2,500 NOK: a quote is needed.",
    "sources": [
-    "https://www.fuel-prices.eu/tolls/norway/"
+    "https://www.fuel-prices.eu/tolls/norway/",
+    "https://en.visitbergen.com/things-to-do/norway-fjords/stegastein-viewpoint-near-flam-with-spectacular-fjord-views",
+    "https://travelingcanucks.com/?p=48838",
+    "https://en.visitbergen.com/visitor-information/travel-information/getting-here/driving-to-bergen/car-parking-and-car-parks",
+    "https://www.scandichotels.com/hotels/norway/alesund/scandic-parken/parking",
+    "https://en.wikipedia.org/wiki/Vigra_Fixed_Link",
+    "https://community.ricksteves.com/travel-forum/norway/ballpark-one-way-charges-for-rental-car"
    ],
    "checked_at": "2026-12-24",
    "complete": false
   },
   "no-settimana-dei-fiordi": {
-   "eur": 39,
+   "eur": 94,
    "status": "ok",
-   "note": "In NOK: Hardanger bridge 143, counted twice, Bergen 64 twice. Missing: parking, and whether the way back from Odda uses the bridge or the Jondal ferry.",
+   "note": "In NOK: Hardanger bridge 143, counted twice, because the ferry from Jondal, the other way back from Odda, costs less (88); Bergen toll 64 twice, Stegastein 21 (half an hour, the most allowed in summer), two nights in the biggest garage of Bergen 280 each.",
    "sources": [
-    "https://www.fuel-prices.eu/tolls/norway/"
+    "https://www.fuel-prices.eu/tolls/norway/",
+    "https://en.visitbergen.com/things-to-do/norway-fjords/stegastein-viewpoint-near-flam-with-spectacular-fjord-views",
+    "https://en.visitbergen.com/visitor-information/travel-information/getting-here/driving-to-bergen/car-parking-and-car-parks",
+    "https://www.fergeruter.info/prices/jondal-torvikbygd"
    ],
    "checked_at": "2026-12-24",
-   "complete": false
+   "complete": true
   },
   "no-bergen-e-flam": {
-   "eur": 12,
+   "eur": 67,
    "status": "ok",
-   "note": "In NOK: Bergen 64 twice. Missing: parking in Bergen and at Stegastein.",
+   "note": "In NOK: Bergen toll 64 twice, Stegastein 21 (half an hour, the most allowed in summer), two nights in the biggest garage of Bergen 280 each.",
    "sources": [
-    "https://www.fuel-prices.eu/tolls/norway/"
+    "https://www.fuel-prices.eu/tolls/norway/",
+    "https://en.visitbergen.com/things-to-do/norway-fjords/stegastein-viewpoint-near-flam-with-spectacular-fjord-views",
+    "https://en.visitbergen.com/visitor-information/travel-information/getting-here/driving-to-bergen/car-parking-and-car-parks"
    ],
    "checked_at": "2026-12-24",
-   "complete": false
+   "complete": true
   },
   "hr-laghi-canyon": {
-   "eur": 32,
-   "status": "ok",
-   "note": "Motorway: Zagreb to Skradin 21.60, Delnice to Zagreb 7.40, plus 10% in July and August. Upper limit: part of the way is on free roads. Missing: parking at Plitvice.",
+   "eur": 90,
+   "status": "weak",
+   "note": "Motorway: Zagreb to Skradin 21.60, Delnice to Zagreb 7.40, plus 10% in July and August. Upper limit: part of the way is on free roads. Plitvice: six hours at 2 euros, the 2026 price from June to September (1.50 in spring and autumn). Skradin: three days at about 10. Only private car parks: 10 to 15 a day, 10, and 5 to 8 on three pages. Ask the guesthouse, which may have a place. Rastoke: two hours next to the mills, 2 an hour (official page). Zeleni vir: no fee. The town and the site name two car parks and no price, a guide of December 2026 says \"cheap or free\". Zagreb: one night in the public garage Tuskanac, 13.30 for the 24-hour permit (official list).",
    "sources": [
     "https://www.hac.hr/en/toll/toll-rates/a1",
-    "https://travelinformation.eu/croatia/toll-roads/"
+    "https://travelinformation.eu/croatia/toll-roads/",
+    "https://np-plitvicka-jezera.hr/en/?p=2955",
+    "https://bookiscout.com/guides/krka-parking-difficulty",
+    "https://www.yourparking.app/en/parking/skradin/krka-national-park-or-parking-krka-waterfalls-access-croatia/11",
+    "https://www.split-escape.com/guides/krka-day-trip-from-split/",
+    "https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/",
+    "https://skrad.hr/izletiste-zeleni-vir-i-vrazji-prolaz/",
+    "https://zelenivir.com.hr/en/journey-here/",
+    "https://www.takeyourbackpack.com/backpacking-in-croatia/visit-zeleni-vir/",
+    "https://zagrebparking.hr/activities/public-garages/garages-prices-and-terms-of-parking/public-garage-tuskanac-453/453",
+    "https://bookiscout.com/guides/zagreb-parking"
    ],
    "checked_at": "2026-12-24",
-   "complete": false
+   "complete": true
   },
   "hr-laghi-e-mulini": {
-   "eur": 11,
+   "eur": 41,
    "status": "ok",
-   "note": "Motorway: Zagreb to Karlovac 2.80, Delnice to Zagreb 7.40, plus 10% in July and August. Missing: parking at Plitvice.",
+   "note": "Motorway: Zagreb to Karlovac 2.80, Delnice to Zagreb 7.40, plus 10% in July and August. Plitvice: six hours at 2 euros, the 2026 price from June to September (1.50 in spring and autumn). Rastoke: two hours next to the mills, 2 an hour (official page). Zeleni vir: no fee. The town and the site name two car parks and no price, a guide of December 2026 says \"cheap or free\". Zagreb: one night in the public garage Tuskanac, 13.30 for the 24-hour permit (official list).",
    "sources": [
     "https://www.hac.hr/en/toll/toll-rates/a1",
-    "https://travelinformation.eu/croatia/toll-roads/"
+    "https://travelinformation.eu/croatia/toll-roads/",
+    "https://np-plitvicka-jezera.hr/en/?p=2955",
+    "https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/",
+    "https://skrad.hr/izletiste-zeleni-vir-i-vrazji-prolaz/",
+    "https://zelenivir.com.hr/en/journey-here/",
+    "https://www.takeyourbackpack.com/backpacking-in-croatia/visit-zeleni-vir/",
+    "https://zagrebparking.hr/activities/public-garages/garages-prices-and-terms-of-parking/public-garage-tuskanac-453/453",
+    "https://bookiscout.com/guides/zagreb-parking"
    ],
    "checked_at": "2026-12-24",
-   "complete": false
+   "complete": true
+  },
+  "hr-plitvice-inverno": {
+   "eur": 44,
+   "status": "ok",
+   "note": "Motorway: Zagreb to Karlovac 2.80, twice. Plitvice: five hours at 1.50, the 2026 price of March and November. The list has no price from December to February: counted the same. Rastoke: two hours next to the mills, 2 an hour (official page). Zagreb: two nights in the public garage Tuskanac, 13.30 for the 24-hour permit (official list).",
+   "sources": [
+    "https://www.hac.hr/en/toll/toll-rates/a1",
+    "https://travelinformation.eu/croatia/toll-roads/",
+    "https://np-plitvicka-jezera.hr/en/?p=2955",
+    "https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/",
+    "https://zagrebparking.hr/activities/public-garages/garages-prices-and-terms-of-parking/public-garage-tuskanac-453/453",
+    "https://bookiscout.com/guides/zagreb-parking"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
   },
   "al-canyon-riviera": {
-   "eur": 8,
+   "eur": 10,
    "status": "ok",
-   "note": "Parking: 300 lek at the Blue Eye, 400 at Gjipe, from the catalogue. No toll on these roads in the page read. Missing: parking at Benje.",
+   "note": "Parking: 300 lek at the Blue Eye, 400 at Gjipe, from the catalogue. No toll on these roads in the page read. Parking at Benje: 200 lek.",
    "sources": [
-    "https://himara.net/blog/albania-tolls-and-tunnel-fees"
+    "https://himara.net/blog/albania-tolls-and-tunnel-fees",
+    "https://www.anadventurousworld.com/benja-thermal-baths/",
+    "https://www.albania-spirit.com/guides/benja-thermal-baths/"
    ],
    "checked_at": "2026-12-24",
-   "complete": false
+   "complete": true
   },
   "al-pietra-e-acqua": {
    "eur": 3,
@@ -696,6 +1504,222 @@
    ],
    "checked_at": "2026-12-24",
    "complete": true
+  },
+  "es-sole-inverno": {
+   "eur": 14,
+   "status": "ok",
+   "note": "No tolls on the Canary Islands. One night in a car park in Puerto de la Cruz, 10 to 18 euros for 24 hours. No other paid parking found on this route.",
+   "sources": [
+    "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "es-quattro-giorni": {
+   "eur": 0,
+   "status": "ok",
+   "note": "No tolls on the Canary Islands. No paid parking found on this route.",
+   "sources": [
+    "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "es-due-isole": {
+   "eur": 0,
+   "status": "ok",
+   "note": "No tolls on the Canary Islands. No paid parking found on this route. The car stays on its island: the ferry is among the tickets.",
+   "sources": [
+    "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm",
+    "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "es-nord-verde": {
+   "eur": 70,
+   "status": "ok",
+   "note": "No tolls on the Canary Islands. Three nights in a car park in Puerto de la Cruz and two in La Laguna, 10 to 18 euros for 24 hours. The page gives this price for Puerto de la Cruz and Santa Cruz, not for La Laguna.",
+   "sources": [
+    "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "es-sentieri-due-isole": {
+   "eur": 0,
+   "status": "ok",
+   "note": "No tolls on the Canary Islands. No paid parking found on this route. The car stays on its island: the ferry is among the tickets.",
+   "sources": [
+    "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm",
+    "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "ma-atlante-e-vento": {
+   "eur": 36,
+   "status": "ok",
+   "note": "3 nights in a guarded car park near the medina of Marrakech, 80 to 150 MAD each; Essaouira 2 to 3 euros a day for 2. No motorway on this route. Parking in the villages is not counted: no price found.",
+   "sources": [
+    "https://top10marrakech.com/marrakech-parking-guide/",
+    "https://www.machupicchu.org/essaouira-guide-2026-moroccos-windswept-atlantic-port.htm"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "ma-dune-e-kasbah": {
+   "eur": 31,
+   "status": "ok",
+   "note": "3 nights in a guarded car park near the medina of Marrakech, 80 to 150 MAD each. No motorway on this route. Parking in the villages is not counted: no price found.",
+   "sources": [
+    "https://top10marrakech.com/marrakech-parking-guide/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "ma-deserto-e-oceano": {
+   "eur": 23,
+   "status": "ok",
+   "note": "2 nights in a guarded car park near the medina of Marrakech, 80 to 150 MAD each; Essaouira 2 to 3 euros a day for 1. No motorway on this route. Parking in the villages is not counted: no price found.",
+   "sources": [
+    "https://top10marrakech.com/marrakech-parking-guide/",
+    "https://www.machupicchu.org/essaouira-guide-2026-moroccos-windswept-atlantic-port.htm"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "ma-marrakech-e-oceano": {
+   "eur": 26,
+   "status": "ok",
+   "note": "2 nights in a guarded car park near the medina of Marrakech, 80 to 150 MAD each; Essaouira 2 to 3 euros a day for 2. No motorway on this route.",
+   "sources": [
+    "https://top10marrakech.com/marrakech-parking-guide/",
+    "https://www.machupicchu.org/essaouira-guide-2026-moroccos-windswept-atlantic-port.htm"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "ma-marrakech-e-montagna": {
+   "eur": 21,
+   "status": "ok",
+   "note": "2 nights in a guarded car park near the medina of Marrakech, 80 to 150 MAD each. No motorway on this route. Parking in the villages is not counted: no price found.",
+   "sources": [
+    "https://top10marrakech.com/marrakech-parking-guide/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "mx-valladolid-e-cenote": {
+   "eur": 51,
+   "status": "ok",
+   "note": "In MXN. Toll road 180D in 2026: Cancun to Valladolid 427, Valladolid to the Merida side 248. Counted: Cancun to Valladolid twice, parking at Chichen Itza 124 and Ek Balam 100. Upper limit: Puerto Morelos is after part of the toll road.",
+   "sources": [
+    "https://www.poresto.com/yucatan/2026/7/3/caseta-meridacancun-estos-son-los-costos-por-vehiculo-en-verano-2026.html",
+    "https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "mx-giro-dei-maya": {
+   "eur": 48,
+   "status": "ok",
+   "note": "In MXN. Toll road 180D in 2026: Cancun to Valladolid 427, Valladolid to the Merida side 248. Counted: each part once, parking at Chichen Itza 124, Ek Balam 100, Uxmal 133 (116 to 150). No toll found on the coast road back from Bacalar.",
+   "sources": [
+    "https://www.poresto.com/yucatan/2026/7/3/caseta-meridacancun-estos-son-los-costos-por-vehiculo-en-verano-2026.html",
+    "https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta",
+    "https://www.machupicchu.org/uxmal-2026-complete-unesco-maya-ruins-travel-guide.htm"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "mx-yucatan-piano": {
+   "eur": 83,
+   "status": "ok",
+   "note": "In MXN. Toll road 180D in 2026: Cancun to Valladolid 427, Valladolid to the Merida side 248. Counted: each part twice, which is the upper limit, parking at Chichen Itza 124 and two nights at Chiquila for the Holbox ferry, 100 to 200 a day.",
+   "sources": [
+    "https://www.poresto.com/yucatan/2026/7/3/caseta-meridacancun-estos-son-los-costos-por-vehiculo-en-verano-2026.html",
+    "https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "mx-laguna-e-foresta": {
+   "eur": 10,
+   "status": "ok",
+   "note": "In MXN. No toll found on the coast road. Counted: parking at the Tulum ruins 160, Coba 50 (price of 2024).",
+   "sources": [
+    "https://www.cestujlevne.com/pruvodce/mexiko/tulum/zona-arqueologica-de-tulum",
+    "https://cocotran.com/coba-ruins-tulum-mexico/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "cr-vulcano-nuvole-pacifico": {
+   "eur": 17,
+   "status": "ok",
+   "note": "Tolls of Ruta 27 once, 2,510 CRC from San Jose to the coast (January 2026); parking at Manuel Antonio 5,500 CRC (5,000 to 6,000 from December to April). The other main roads have small tolls (70 CRC on the one read), not counted.",
+   "sources": [
+    "https://www.elfinancierocr.com/economia-y-politica/cuanto-le-costara-ir-a-la-playa-por-la-ruta-27/HLV4VVJTMBDCNPMWFENRQYXBAU/story/",
+    "https://manuelantonionationalpark.net/parking/",
+    "https://www.teletica.com/amp/nacional/nuevas-tarifas-de-peajes-entran-en-vigencia-este-martes_412670"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "cr-caraibi-e-valli-antiche": {
+   "eur": 25,
+   "status": "ok",
+   "note": "Two nights in the guarded car park of La Pavona, 6,000 CRC each, while you are in Tortuguero. The main roads have small tolls (70 CRC on the one read), not counted.",
+   "sources": [
+    "https://www.costaricavibes.com/transportation-to-tortuguero/",
+    "https://www.teletica.com/amp/nacional/nuevas-tarifas-de-peajes-entran-en-vigencia-este-martes_412670"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "cr-da-un-parco-all-altro": {
+   "eur": 23,
+   "status": "ok",
+   "note": "Two nights in the car park of Sierpe, 6 dollars each, while you are in Drake Bay; parking at Manuel Antonio 5,500 CRC (5,000 to 6,000 from December to April). This route goes up the coast to Monteverde: the main roads have small tolls (70 CRC on the one read), not counted.",
+   "sources": [
+    "https://www.twoweeksincostarica.com/drake-bay-costa-rica/",
+    "https://manuelantonionationalpark.net/parking/",
+    "https://www.teletica.com/amp/nacional/nuevas-tarifas-de-peajes-entran-en-vigencia-este-martes_412670"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "nz-balene-e-baie": {
+   "eur": 0,
+   "status": "ok",
+   "note": "The other paid car parks are already in the tickets of the stops. The South Island has no toll roads.",
+   "sources": [
+    "https://nzpocketguide.com/toll-roads-new-zealand/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "nz-grande-giro": {
+   "eur": 18,
+   "status": "ok",
+   "note": "Milford Sound 35 NZD, the most for one day, from our catalogue. The other paid car parks are already in the tickets of the stops. The South Island has no toll roads.",
+   "sources": [
+    "https://nzpocketguide.com/toll-roads-new-zealand/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "nz-alpi-e-fiordi": {
+   "eur": 18,
+   "status": "ok",
+   "note": "Milford Sound 35 NZD, the most for one day, from our catalogue. The other paid car parks are already in the tickets of the stops. The South Island has no toll roads. Missing: the fee for leaving the car in Queenstown. The only company page read says from 100 to 2,000 NZD: a quote is needed.",
+   "sources": [
+    "https://nzpocketguide.com/toll-roads-new-zealand/",
+    "https://www.gorentals.co.nz/services/one-way-car-rental/christchurch-to-queenstown/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": false
   }
  }
 }

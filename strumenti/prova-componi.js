@@ -209,7 +209,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  la grotta che non ci sta non è più in nessun giorno, e si dice', !JSON.stringify([w.days, w.scopri, w.todo]).includes('Víðgelmir') && w.voli.frasi.some(f => f.includes('Víðgelmir')), w.voli);
   prova('  senza orari il viaggio non cambia e non ne parla', !zero.voli && zero.days[0].stops.some(s => s.id === 'is-vidgelmir') && zero.days[0].stops[0].s === 'check', zero.days[0].stops);
   const crT = C.componi('prova', V.pulito({ dest: 'costa-rica', route: 'cr-vulcano-nuvole-pacifico', start: '2027-02-13', r: { mese: 2, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 }, voli: { arrivo: '2027-02-13T19:00', rientro: '2027-02-20T09:30' } }), costa), auto = crT.todo.find(q => q[0] === 'auto')[2], notti = crT.todo.filter(q => /^notte/.test(q[0]));
-  prova('voli: auto e alberghi seguono i giorni nuovi', auto === 'Dal 14 febbraio al 19 febbraio' && notti.length === 5 && /dove dormire: Alajuela$/.test(notti.at(-1)[1]) && crT.days[6].base === 'Alajuela' && !crT.days[0].km && !crT.days[7].km, [auto, notti]);
+  prova('voli: auto e alberghi seguono i giorni nuovi', auto === 'Dal 14 febbraio al 19 febbraio' && notti.length === 5 && /^Dormire ad Alajuela$/.test(notti.at(-1)[1]) && crT.days[6].base === 'Alajuela' && !crT.days[0].km && !crT.days[7].km, [auto, notti]);
   prova('  ritiro e riconsegna dell\'auto hanno il loro posto', crT.days[1].stops[0].id === 'auto-ritiro' && crT.days[6].stops.at(-1).id === 'auto-riconsegna' && crT.days.flatMap(g => g.stops).every(s => s.n && Array.isArray(s.ll)), crT.days.map(g => g.stops.map(s => s.n)));
   const la = crT.days[6].letto, sj = crT.days[0].letto;
   prova('  ultima notte ad Alajuela: la zona dell\'aeroporto, da prenotare presto, senza parcheggio perché l\'auto è già resa', /^Alajuela/.test(la.zona) && la.presto && !la.parcheggio && la.perche, la);
@@ -225,8 +225,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
       for (const persone of [undefined, 1, 2, 3, 4, 7, 12]) {
         const t = C.componi('prova', V.pulito({ dest: d, route: x.id, start, r, ...(persone ? { persone } : {}) }), F), n = persone || K.people, no = (c, q) => c || storti.push([x.id, m, persone, q]), c = t.costo; conti++;
         const { per, ...resto } = c || {}, atteso = C.costo(anteprima, a.days, F.D, m, n, K); no(JSON.stringify(c ? resto : null) === JSON.stringify(atteso), 'diverso dall\'anteprima'); if (!c) continue; prezzati++;
-        const alto = P.high.includes(m), e = q => [q.eur].flat().at(alto ? -1 : 0), giorni = x.days.length, auto = Math.ceil(n / K.car_max), grande = Math.ceil(n / auto) >= K.big_from, notti = x.days.filter(g => g.base).reduce((q, g) => q + e(F.D.bases[g.base].bed || P.bed), 0);
-        const tot = (e(grande ? P.car_big : P.car) * anteprima.cost.car_days + anteprima.cost.km / 100 * K.l_100km[grande ? 'big' : 'car'] * e(P.fuel) + x.car_extra.eur) * auto / n + notti * Math.ceil(n / 2) / n + e(P.food) * giorni + t.days.flatMap(g => g.stops).reduce((q, s) => q + (F.D.blocks[s.id]?.cost_eur || 0), 0);
+        const alto = P.high.includes(m), e = q => [q.eur].flat().at(alto ? -1 : 0), giorni = x.days.length, auto = Math.ceil(n / K.car_max), tipo = x.vehicle === '4x4' ? '4x4' : Math.ceil(n / auto) >= K.big_from ? 'big' : 'car', notti = x.days.filter(g => g.base).reduce((q, g) => q + e(F.D.bases[g.base].bed || P.bed), 0);
+        const strada = x.vehicle === 'public' ? e(P.local) * giorni : (e(P[{ car: 'car', big: 'car_big', '4x4': 'car_4x4' }[tipo]]) * anteprima.cost.car_days + anteprima.cost.km / 100 * K.l_100km[tipo] * e(P.fuel) + x.car_extra.eur) * auto / n;
+        const tot = strada + notti * Math.ceil(n / 2) / n + e(P.food) * giorni + t.days.flatMap(g => g.stops).reduce((q, s) => q + ((F.D.blocks[s.id] || F.D.links[(s.id || '').replace(/-ritorno$/, '')])?.cost_eur || 0), 0);
         const scritto = Number(c.tutto.match(/circa ([\d.]+) €/)[1].replace('.', '')); no(Math.abs(scritto - tot) <= tot * .051, `in tutto ${scritto}, il secondo conto dice ${Math.round(tot)}`);
         no(per === (n === 1 ? '1 persona' : n + ' persone') && /senza il volo/.test(c.tutto) && /il prezzo più vecchio è di [a-z]+ 20\d\d/.test(c.nota) && c.parti.length > 3, 'parole');
       }
@@ -286,6 +287,28 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  la regola blocca il codice scritto nella pagina e quello degli altri siti', regola['default-src']?.join() === "'none'" && regola['script-src'].join() === "'self',https://apis.google.com" && /script-src 'self'; worker-src/.test(testo('loader.js')), regola);
   const attributi = [pagina, codice].join('\n').match(/<[a-z][^<>`]*\son[a-z]+=["'][^<>]*>|javascript:/g), scritti = pagina.match(/<script(?![^>]*\ssrc=)[^>]*>/g);
   prova('  e quindi nell\'app non c\'è codice scritto dentro l\'HTML (onclick="…"): non partirebbe', !attributi && !scritti, [attributi, scritti]);
+
+  // Il link in un messaggio: l'immagine c'è, pesa poco (WhatsApp ne vuole una leggera) e niente toglie il codice dal link
+  const og = Object.fromEntries([...pagina.matchAll(/<meta property="(og:[a-z:_]+)" content="([^"]*)"/g)].map(x => x.slice(1))), sito = 'https://danibigjack.github.io/crea-viaggi/', figura = path.join(dir, '..', (og['og:image'] || '').replace(sito, ''));
+  prova('il link in un messaggio ha la sua immagine e il suo testo, uguali per tutti i viaggi', og['og:image']?.startsWith(sito) && fs.statSync(figura).size < 300e3 && og['og:title'] && og['og:description'] && !('og:url' in og) && !/rel="canonical"/.test(pagina), og);
+
+  // Alba, tramonto e ore di luce (app.js): per un anno intero, in ogni base, i minuti stanno sotto 60 e tornano con alba e tramonto
+  const sole = new Function('T', testo('app.js').match(/function sun\([\s\S]*?\n}\n/)[0] + 'return sun;'), buio = [], inMinuti = h => h.split(/[h:]/).reduce((s, x) => s * 60 + Number(x), 0);
+  for (const D of cat.destinazioni) for (const b of (await leggi(D.id + '/destinazione.json')).bases) for (let g = '2027-01-01'; g < '2028'; g = C.piu(g, 1)) {
+    const x = sole({ tz: 'UTC' })(g, b.ll[0], b.ll[1]); if (x.h === 24) continue;
+    const luce = (inMinuti(x.set) - inMinuti(x.rise) + 1440) % 1440; if (!/^\d+h[0-5]\d$/.test(x.len) || Math.abs(luce - inMinuti(x.len)) > 1) buio.push([b.id, g, x]);
+  }
+  prova('ore di luce: mai "11h60", e tornano con alba e tramonto', !buio.length, [buio.length, buio[0]]);
+
+  // Che cosa prenotare e quando: ogni cosa ha il suo gruppo, e una data solo dove la fonte dice quanto prima
+  {
+    const isl = await file('islanda'), copia = JSON.parse(JSON.stringify(isl)), nel = F => C.componi('prova', V.pulito({ dest: 'islanda', route: 'is-ring-road', start: '2027-07-03', persone: 4, citta: 'roma', r: { mese: 7, giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 5 } }), F), di = (t, k) => t.todo.find(x => x[0] === k)?.[3];
+    const t = nel(isl), b = copia.D.blocks[isl.D.routes.find(x => x.id === 'is-ring-road').days.flatMap(d => d.stops).find(x => x.block && !isl.D.blocks[x.block].guide).block], i = t.days.findIndex(g => g.stops.some(s => s.id === b.id));
+    prova('che cosa prenotare e quando: ogni cosa ha il suo gruppo', t.todo.every(x => ['primi', 'dopo', 'fine'].includes(x[3].q) && !x[3].entro) && di(t, 'volo').q === 'primi' && di(t, 'auto').q === 'dopo', t.todo.map(x => [x[0], x[3]]));
+    prova('  i letti che si riempiono presto stanno tra le prime cose, gli altri dopo', t.todo.filter(x => /^notte-/.test(x[0])).every(x => (x[3].q === 'primi') === !!t.days[x[0].slice(6)].letto.presto));
+    b.book_days_before = 30; copia.D.bases[isl.D.routes.find(x => x.id === 'is-ring-road').days[0].base].book_days_before = 60; const u = nel(copia);
+    prova('  dove la fonte dice quanto prima c\'è la data: 30 giorni prima della tappa, 60 prima della notte', i >= 0 && di(u, 'g-' + b.id)?.entro === C.piu(u.days[i].d, -30) && di(u, 'notte-0')?.entro === C.piu('2027-07-03', -60) && di(u, 'notte-0').q === 'entro', [di(u, 'g-' + b.id), di(u, 'notte-0')]);
+  }
 
   // Con tante destinazioni le proposte restano veloci
   const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };

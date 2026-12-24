@@ -39,7 +39,7 @@ function mappa(svg, w) {
 }
 
 // d: quello che serve da app.js (vedi pdfSheet)
-window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, prepA, data, date, km, kmTot }) {
+window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, todo, prepA, data, date, km, kmTot }) {
   const font = await Promise.all(FONT.map(async ([f]) => {
     const r = await fetch(LIB + f + '.ttf'); if (!r.ok) throw new Error(f + ' ' + r.status);
     let s = ''; const b = new Uint8Array(await r.arrayBuffer()); for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
@@ -151,7 +151,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, pr
 
   // ——— pratiche ———
   const inP = T.paese ? ' in ' + T.paese : '';
-  pagina(); titolo('Prima di partire'); caselle(T.todo);
+  pagina(); titolo(todo.length > 1 ? 'Che cosa prenotare e quando' : 'Prima di partire'); for (const g of todo) { if (todo.length > 1) titolo(g.t, 12); if (g.nota) par(g.nota, { dim: 9, col: GRIGIO, dopo: 2 }); caselle(g.L); }
   if (T.ingresso) { titolo('Entrare' + inP); punti(T.ingresso.map(([a, b]) => [{ t: a + '.', b: 1 }, { t: b }])); }
   else if (T.ingresso === null) { titolo('Entrare' + inP); par('Documenti, visto e regole sanitarie non sono ancora stati controllati: si leggono su viaggiaresicuri.it.', { url: 'https://www.viaggiaresicuri.it' }); }
   if (T.sapere?.length) { titolo('Buono a sapersi'); punti(T.sapere); }

@@ -25,6 +25,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 14, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {
@@ -132,6 +133,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 0, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {
@@ -220,6 +222,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 0, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm", "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {
@@ -363,6 +366,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 70, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {
@@ -474,6 +478,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 0, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm", "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {
@@ -639,6 +644,252 @@
               "at": "10:00"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "es-tenerife-tre-case",
+      "name": "Tenerife, tre case e nessuna fretta",
+      "text": "Dieci giorni su un'isola sola, senza sentieri lunghi: quattro notti sul mare caldo del sud, due tra i palazzi di La Laguna, tre nel nord verde. Il vulcano, le balene e la lava hanno ognuno il loro giorno. In mezzo c'è tempo per la spiaggia.",
+      "photo": "garachico",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "car_extra": {"eur": 70, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"], "checked_at": "2026-12-24"},
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo e prima passeggiata sul mare",
+          "art": "arrivo",
+          "base": "los-cristianos",
+          "kind": "arrival",
+          "stops": [
+            { "block": "es-los-cristianos", "at": "17:00" }
+          ]
+        },
+        {
+          "title": "Vento, sabbia e una montagna rossa",
+          "art": "monterosso",
+          "base": "los-cristianos",
+          "stops": [
+            { "block": "es-el-medano", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Il Teide da vicino",
+          "art": "teide",
+          "base": "los-cristianos",
+          "plan_b": "Con neve, vento forte, strade chiuse o alto rischio di incendio si sale solo fino a Vilaflor, oppure si scambia con il giorno delle balene. La teleferica si annulla gratis fino alle 18 del giorno prima.",
+          "stops": [
+            { "block": "es-vilaflor", "at": "09:30" },
+            { "block": "es-roques-belvedere", "at": "11:15" },
+            { "block": "es-teleferico", "at": "13:30" }
+          ]
+        },
+        {
+          "title": "Le balene e il Muro dell'Inferno",
+          "art": "balena",
+          "base": "los-cristianos",
+          "plan_b": "Se le barche non escono si resta in spiaggia. Los Gigantes si vede comunque da terra.",
+          "stops": [
+            { "block": "es-balene", "at": "10:00" },
+            { "block": "es-los-gigantes", "at": "15:30" }
+          ]
+        },
+        {
+          "title": "La città che fece da modello",
+          "art": "balconi",
+          "base": "la-laguna",
+          "stops": [
+            { "block": "es-la-laguna", "at": "11:30" }
+          ]
+        },
+        {
+          "title": "Il mercato, poi il bosco dei sensi",
+          "art": "laurisilva",
+          "base": "la-laguna",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna.",
+          "stops": [
+            { "block": "es-santa-cruz", "at": "09:00" },
+            { "block": "es-anaga-sentidos", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Balconi e giardini",
+          "art": "balconi",
+          "base": "puerto-de-la-cruz",
+          "stops": [
+            { "block": "es-la-orotava", "at": "10:00" },
+            { "block": "es-giardino-botanico", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Il Drago e la lava",
+          "art": "garachico",
+          "base": "puerto-de-la-cruz",
+          "stops": [
+            { "block": "es-icod-drago", "at": "09:30" },
+            { "block": "es-garachico", "at": "11:15" }
+          ]
+        },
+        {
+          "title": "Il vecchio porto, senza auto",
+          "art": "nera",
+          "base": "puerto-de-la-cruz",
+          "keep": "È il giorno di riposo prima del rientro: si gira tutto a piedi.",
+          "stops": [
+            { "block": "es-puerto-de-la-cruz", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "arrivo",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "es-due-isole-piano",
+      "name": "Due isole, piano piano",
+      "text": "Tredici giorni e quattro ritmi diversi: il sud caldo di Tenerife, i boschi e le spiagge nere di La Gomera, i palazzi di La Laguna, il nord dei giardini. Nessuna camminata lunga, tre notti quasi ovunque e due giorni solo per riposare.",
+      "photo": "valle-gran-rey",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "car_extra": {"eur": 70, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"], "checked_at": "2026-12-24"},
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Los Cristianos",
+          "art": "arrivo",
+          "base": "los-cristianos",
+          "kind": "arrival",
+          "stops": [
+            { "block": "es-los-cristianos", "at": "17:00" }
+          ]
+        },
+        {
+          "title": "Le balene e il Muro dell'Inferno",
+          "art": "balena",
+          "base": "los-cristianos",
+          "plan_b": "Se le barche non escono si scambia con il giorno del Teide, o si resta in spiaggia. Los Gigantes si vede comunque da terra.",
+          "stops": [
+            { "block": "es-balene", "at": "10:00" },
+            { "block": "es-los-gigantes", "at": "15:30" }
+          ]
+        },
+        {
+          "title": "Il Teide da vicino",
+          "art": "teide",
+          "base": "los-cristianos",
+          "plan_b": "Con neve, vento forte, strade chiuse o alto rischio di incendio si sale solo fino a Vilaflor, oppure si resta al mare: il Teide si vede anche da lì. La teleferica si annulla gratis fino alle 18 del giorno prima.",
+          "stops": [
+            { "block": "es-vilaflor", "at": "09:30" },
+            { "block": "es-roques-belvedere", "at": "11:15" },
+            { "block": "es-teleferico", "at": "13:30" }
+          ]
+        },
+        {
+          "title": "In nave verso l'isola di Colombo",
+          "art": "porto",
+          "base": "valle-gran-rey",
+          "plan_b": "Se il mare ferma le navi si parte con la prima corsa utile: il biglietto Fred. Olsen si può cambiare. Se si arriva tardi si va dritti a Valle Gran Rey.",
+          "stops": [
+            { "link": "es-nave-gomera", "at": "09:30", "new_car": true },
+            { "block": "es-san-sebastian", "at": "12:00" },
+            { "block": "es-los-roques", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Il giorno lento di Valle Gran Rey",
+          "art": "nera",
+          "base": "valle-gran-rey",
+          "keep": "Dopo la nave serve una giornata di mare, senza auto.",
+          "stops": [
+            { "block": "es-valle-gran-rey", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "La radura nella nebbia e i belvedere",
+          "art": "laurisilva",
+          "base": "valle-gran-rey",
+          "stops": [
+            { "block": "es-laguna-grande", "at": "10:30" },
+            { "block": "es-arure", "at": "12:30" }
+          ]
+        },
+        {
+          "title": "Il nord delle banane",
+          "art": "banani",
+          "base": "san-sebastian",
+          "stops": [
+            { "block": "es-vallehermoso", "at": "09:45" },
+            { "block": "es-agulo-abrante", "at": "12:00" },
+            { "block": "es-hermigua", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Di nuovo in nave, fino a La Laguna",
+          "art": "porto",
+          "base": "la-laguna",
+          "plan_b": "Se la nave parte tardi si salta El Médano e si va dritti a La Laguna. Se il mare ferma le navi si resta un'altra notte a San Sebastián: prima del volo ci sono ancora cinque giorni.",
+          "stops": [
+            { "link": "es-nave-gomera", "at": "08:30", "back": true, "new_car": true },
+            { "block": "es-el-medano", "at": "11:30" },
+            { "block": "es-la-laguna", "at": "16:30" }
+          ]
+        },
+        {
+          "title": "Il mercato, poi il bosco dei sensi",
+          "art": "laurisilva",
+          "base": "la-laguna",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna.",
+          "stops": [
+            { "block": "es-santa-cruz", "at": "09:00" },
+            { "block": "es-anaga-sentidos", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Balconi e giardini",
+          "art": "balconi",
+          "base": "puerto-de-la-cruz",
+          "stops": [
+            { "block": "es-la-orotava", "at": "10:00" },
+            { "block": "es-giardino-botanico", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Il Drago e la lava",
+          "art": "garachico",
+          "base": "puerto-de-la-cruz",
+          "stops": [
+            { "block": "es-icod-drago", "at": "09:30" },
+            { "block": "es-garachico", "at": "11:15" }
+          ]
+        },
+        {
+          "title": "Il vecchio porto, senza auto",
+          "art": "nera",
+          "base": "puerto-de-la-cruz",
+          "keep": "È il giorno di riposo prima del rientro: si gira tutto a piedi.",
+          "stops": [
+            { "block": "es-puerto-de-la-cruz", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "arrivo",
+          "base": null,
+          "kind": "departure",
+          "stops": []
         }
       ]
     }

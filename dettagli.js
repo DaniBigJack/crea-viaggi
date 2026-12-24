@@ -26,11 +26,11 @@ function campi(p) {
     <label id="lquanti">In quanti siete?</label><div class="conta" role="group" aria-labelledby="lquanti"><button type="button" data-conta="-1" aria-label="Una persona in meno">−</button><output id="quanti" aria-live="polite"></output><button type="button" data-conta="1" aria-label="Una persona in più">+</button></div>
     <label for="citta">Da quale città?</label><select id="citta" required><option value="">Scegli</option>${[...Object.entries(A.CITTA), ['altra', 'Un\'altra, o non lo so ancora']].map(([k, n]) => `<option value="${k}"${k === p.chi.citta ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
     <div id="conto" aria-live="polite"></div>
-    ${p.regole.flights ? `<fieldset class="voli"><legend>Avete già i voli?</legend>
-      <p class="small mute">Se scrivete gli orari del biglietto, il primo e l'ultimo giorno si adattano. Valgono le ore del posto. Se i voli non ci sono ancora, lasciate vuoto.</p><div id="cercavoli"></div>
+    ${p.regole.flights ? `<div id="cercavoli"></div><p class="small" id="consiglio"></p><details class="road voli"${p.ora ? ' open' : ''}><summary>Avete già i voli?</summary><div class="in">
+      <p class="small mute">Scrivete gli orari del biglietto: il primo e l'ultimo giorno si adattano. Valgono le ore del posto.</p>
       <label for="atterra">Atterraggio ${A.prepA(arrivo)} ${esc(arrivo)}, ore</label><input id="atterra" type="time">
       <label id="ldecolla">Decollo da ${esc(rientro)}, giorno e ore</label><div class="due" role="group" aria-labelledby="ldecolla"><input id="riparti" type="date" aria-label="Giorno del decollo"><input id="decolla" type="time" aria-label="Ora del decollo"></div>
-      <p class="small" id="consiglio"></p><div id="esito" aria-live="polite"></div></fieldset>` : ''}
+      <div id="esito" aria-live="polite"></div></div></details>` : ''}
     <p class="small avv" role="alert" id="partino"></p>`;
 }
 
@@ -55,9 +55,7 @@ function attiva(form, p) {
     const c = q('cercavoli'); if (!c) return;
     const g = campo('parti'), serve = p.date.includes(primoGiorno()) && !(campo('atterra') && campo('decolla'));
     const x = serve && C.cercaVoli(p.D.dest, p.route, chi, primoGiorno(), g, campo('riparti') || ultimoGiorno());
-    // Senza città non c'è ricerca: si invita a sceglierla, se poi il link ci sarebbe
-    c.innerHTML = !x ? '' : x.da ? (h => h && h + '<p class="small"><b>Avete scelto?</b> Scrivete qui sotto gli orari: il viaggio si adatta.</p>')(Partner.html('volo', x))
-      : Partner.links('volo', { ...x, da: 'XXX' }).length ? '<p class="small">Per cercare i voli da qui, scegliete sopra la città da cui partite.</p>' : '';
+    c.innerHTML = x?.da ? Partner.html('volo', x) : '';   // senza città non c'è ricerca
   }
   let esito = null;   // l'ultimo risultato: null = non ci sono orari da guardare
   function voli() {
@@ -84,8 +82,8 @@ function attiva(form, p) {
   function consiglia() {
     const c = q('consiglio'), g = campo('parti'); if (!c || !p.date.includes(g)) return;
     const F = p.regole.flights, x = perVoli(g), a = O.tutte(x, 'arrivo', true), z = O.tutte(x, 'rientro', true);
-    const sempre = L => O.fasce(L, F) === 'a qualsiasi ora';
-    c.textContent = sempre(a) && sempre(z) ? 'Per questo viaggio vanno bene voli a qualsiasi ora.' : a.length && z.length ? `Per non perdere nessuna tappa: atterrate ${O.fasce(a, F)} e decollate ${O.fasce(z, F)}.`
+    const sempre = L => O.fasce(L, F) === 'a qualsiasi ora', tardi = /^entro le 0\d:\d\d di notte$/.test(O.fasce(a, F));   // "entro le 04:00 di notte" vuol dire quasi tutti i voli
+    c.textContent = (sempre(a) || tardi) && sempre(z) ? `Vanno bene ${tardi ? 'quasi tutti i voli, anche con l\'arrivo la sera tardi' : 'voli a qualsiasi ora'}.` : a.length && z.length ? `Per non perdere nessuna tappa: atterrate ${tardi ? 'quando volete, anche la sera tardi,' : O.fasce(a, F)} e decollate ${O.fasce(z, F)}.`
       : a.length ? '' : 'A qualunque ora si atterri, il primo giorno non ci sta tutto: conviene una notte in più.';
   }
   const tra = ms => { clearTimeout(attesa); attesa = setTimeout(() => { if (form.isConnected) consiglia(); }, ms); };
@@ -104,6 +102,7 @@ function attiva(form, p) {
   });
   form.addEventListener('change', e => { if (e.target.id === 'citta') { chi.citta = e.target.value; p.salva?.(); cerca(); } });
   form.addEventListener('click', e => {
+    if (e.target.closest('#cercavoli a')) form.querySelector('.voli').open = true;   // al ritorno dalla ricerca si scrivono gli orari
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.conta) conta(Number(b.dataset.conta));
     else if (b.dataset.arrivo) { metti('parti', b.dataset.arrivo); if (!toccato) rientra(); voli(); tra(300); q('parti').focus({ preventScroll: true }); }

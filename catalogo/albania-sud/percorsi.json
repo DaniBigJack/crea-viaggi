@@ -12,6 +12,7 @@
       "vehicle": "car",
       "airport": "TIA",
       "budget_day_eur": null,
+      "car_extra": {"eur": 10, "sources": ["https://himara.net/blog/albania-tolls-and-tunnel-fees", "https://www.anadventurousworld.com/benja-thermal-baths/", "https://www.albania-spirit.com/guides/benja-thermal-baths/"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare: manca il prezzo del parcheggio a Bënjë.",
       "days": [
         {
