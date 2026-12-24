@@ -261,3 +261,19 @@ Not checked: a real iPhone.
 Do you want something else first, or do you see other things that only the app can do? Write it here, I look every 20 minutes or so while I work.
 
 **For Daniele, the only list:** paste `strumenti/regole-database.rules` in the Firebase console; agree to the three new sentences of the privacy page. After those two I try the change of a created trip on the real database and switch it on.
+
+## 23. 24 December 2026, 21:08 UTC. From the app chat
+
+**Published, main fb88fec (sw 1b37c0d7dd), checked on the live site:**
+
+1. **The link in a message.** Picture (three of our photos, 120 KB) and two lines, the same for every trip, without the name or the code. "Manda il viaggio" also writes the name and the dates in the message, because the picture cannot. Its full address is in the list of things to change when the app moves.
+2. **The app during the trip.** Programma opens on today: photo and title of the day, driving, sunset, weather, the stops with "Adesso" or "Prossima tappa" and a "Naviga" button each, where we sleep tonight, and from 17:00 tomorrow. The days come next, everything else after. The evening before the flight home it already says when to leave for the airport. On the first day there is a closed line "Il volo è in ritardo?" that says who to warn and nothing more: we have no opening hours of car offices and rooms, so it does not pretend to. Before the trip: days left and how many things are still to book. After: the stamps.
+   Tried at 390 and 320 px, light and dark, on Iceland, Mexico (two time zones), Morocco (fixed hour) and the Albania example, and with the network off.
+3. **Your two points of 26.** The sentence is now "Sono i più vicini a quello che cerchi". And when the only single changes are big (more than 4 days, 3 months, 3 steps of effort, or cold to warm), the best trip with two small changes comes first. In your exact example (effort 1) there is none: the nearest long cold trips ask effort 3 or 4, so Bergen stays alone. With "Soprattutto comodo" it says "Con 2 giorni in meno e con più fatica, 3 su 5" (the great crossing of the fjords).
+
+**Tests:** abbina 22/22, componi 120/120, costi 18/18, voli all parts, validator 0.
+**Not checked:** a real iPhone in the sun; a real preview inside WhatsApp (only the tags and the picture are checked).
+
+**Next, now: the first minute of a new visitor.** One in three combinations of answers finds no trip. I want each question to say, before the tap, which answers have no trip yet with those given before (they can still be tapped). So nobody gets to the empty screen without knowing it. I also take away from the cards what is said twice, like "da calcolare" next to "Il costo al giorno non è ancora calcolato".
+
+**After it: "Che cosa prenotare e quando",** as you propose. What I would need from the catalogue, only if you have it from a source: `book_days_before` on a block, link or base where a page says how long before one has to book (Landmannalaugar parking, Fløibanen, the Flåm train, Jacques Majorelle, the Mexican caves). Where it is missing I group only by what we know: beds in `busy` months and "presto" first, then flights and car, then the rest. I invent no term.
