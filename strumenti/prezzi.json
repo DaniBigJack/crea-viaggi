@@ -1420,25 +1420,55 @@
    "complete": true
   },
   "hr-laghi-canyon": {
-   "eur": 44,
-   "status": "ok",
-   "note": "Motorway: Zagreb to Skradin 21.60, Delnice to Zagreb 7.40, plus 10% in July and August. Upper limit: part of the way is on free roads. Parking at Plitvice: six hours at 2 euros, the 2026 price from June to September (1.50 in spring and autumn).",
+   "eur": 90,
+   "status": "weak",
+   "note": "Motorway: Zagreb to Skradin 21.60, Delnice to Zagreb 7.40, plus 10% in July and August. Upper limit: part of the way is on free roads. Plitvice: six hours at 2 euros, the 2026 price from June to September (1.50 in spring and autumn). Skradin: three days at about 10. Only private car parks: 10 to 15 a day, 10, and 5 to 8 on three pages. Ask the guesthouse, which may have a place. Rastoke: two hours next to the mills, 2 an hour (official page). Zeleni vir: no fee. The town and the site name two car parks and no price, a guide of December 2026 says \"cheap or free\". Zagreb: one night in the public garage Tuskanac, 13.30 for the 24-hour permit (official list).",
    "sources": [
     "https://www.hac.hr/en/toll/toll-rates/a1",
     "https://travelinformation.eu/croatia/toll-roads/",
-    "https://np-plitvicka-jezera.hr/en/?p=2955"
+    "https://np-plitvicka-jezera.hr/en/?p=2955",
+    "https://bookiscout.com/guides/krka-parking-difficulty",
+    "https://www.yourparking.app/en/parking/skradin/krka-national-park-or-parking-krka-waterfalls-access-croatia/11",
+    "https://www.split-escape.com/guides/krka-day-trip-from-split/",
+    "https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/",
+    "https://skrad.hr/izletiste-zeleni-vir-i-vrazji-prolaz/",
+    "https://zelenivir.com.hr/en/journey-here/",
+    "https://www.takeyourbackpack.com/backpacking-in-croatia/visit-zeleni-vir/",
+    "https://zagrebparking.hr/activities/public-garages/garages-prices-and-terms-of-parking/public-garage-tuskanac-453/453",
+    "https://bookiscout.com/guides/zagreb-parking"
    ],
    "checked_at": "2026-12-24",
    "complete": true
   },
   "hr-laghi-e-mulini": {
-   "eur": 23,
+   "eur": 41,
    "status": "ok",
-   "note": "Motorway: Zagreb to Karlovac 2.80, Delnice to Zagreb 7.40, plus 10% in July and August. Parking at Plitvice: six hours at 2 euros, the 2026 price from June to September (1.50 in spring and autumn).",
+   "note": "Motorway: Zagreb to Karlovac 2.80, Delnice to Zagreb 7.40, plus 10% in July and August. Plitvice: six hours at 2 euros, the 2026 price from June to September (1.50 in spring and autumn). Rastoke: two hours next to the mills, 2 an hour (official page). Zeleni vir: no fee. The town and the site name two car parks and no price, a guide of December 2026 says \"cheap or free\". Zagreb: one night in the public garage Tuskanac, 13.30 for the 24-hour permit (official list).",
    "sources": [
     "https://www.hac.hr/en/toll/toll-rates/a1",
     "https://travelinformation.eu/croatia/toll-roads/",
-    "https://np-plitvicka-jezera.hr/en/?p=2955"
+    "https://np-plitvicka-jezera.hr/en/?p=2955",
+    "https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/",
+    "https://skrad.hr/izletiste-zeleni-vir-i-vrazji-prolaz/",
+    "https://zelenivir.com.hr/en/journey-here/",
+    "https://www.takeyourbackpack.com/backpacking-in-croatia/visit-zeleni-vir/",
+    "https://zagrebparking.hr/activities/public-garages/garages-prices-and-terms-of-parking/public-garage-tuskanac-453/453",
+    "https://bookiscout.com/guides/zagreb-parking"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "hr-plitvice-inverno": {
+   "eur": 44,
+   "status": "ok",
+   "note": "Motorway: Zagreb to Karlovac 2.80, twice. Plitvice: five hours at 1.50, the 2026 price of March and November. The list has no price from December to February: counted the same. Rastoke: two hours next to the mills, 2 an hour (official page). Zagreb: two nights in the public garage Tuskanac, 13.30 for the 24-hour permit (official list).",
+   "sources": [
+    "https://www.hac.hr/en/toll/toll-rates/a1",
+    "https://travelinformation.eu/croatia/toll-roads/",
+    "https://np-plitvicka-jezera.hr/en/?p=2955",
+    "https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/",
+    "https://zagrebparking.hr/activities/public-garages/garages-prices-and-terms-of-parking/public-garage-tuskanac-453/453",
+    "https://bookiscout.com/guides/zagreb-parking"
    ],
    "checked_at": "2026-12-24",
    "complete": true
