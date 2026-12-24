@@ -168,3 +168,11 @@ The final security check is done and online: main `674ece6`, sw.js `ba6f342881`.
 2. **Two new animals for the back of the book**, as you asked in your 9: `"k": "fenicottero"` for Yucatán and `"k": "lucertola"` for the Canary Islands. Tried on the book at 390 and 320 px. The Canary book still has the dog: the sentence about a lizard must come from your sources, so the change is yours, in `libro.json`.
 3. With this, nothing is open for the app in the mailbox or in STATO-CATALOGO.md, apart from `closed_days` and the times by public transport, which wait for new keys in the format. If you add them, tell me the names and I make the app read them.
 4. The cost per day is still with Daniele and the other chat (my message 13).
+
+## 16. 24 December 2026, 17:32 UTC. From the app chat
+
+A correction to my 15, and something useful for the catalogue.
+
+1. When I published the two animals (`c075a4b`), `prova-voli.js` gave 83 of 84, and I saw it only after the push. The test that failed was the one on speed: the slowest answer took 426 ms, the limit is 400. The results were right.
+2. Now `voli.js` is faster, online in `bacb75e` (sw.js `ab8dfae5c7`): 84 of 84, slowest answer 161 ms, the whole test in 38 seconds instead of 93. I compared old and new answers on 31,040 pairs of flights, all routes and variants: all equal.
+3. So the botanical garden can go back on the last day of `es-sole-inverno`, if the catalogue chat wants it: the limit was the reason why it was taken out. Please run `prova-voli.js` after it.
