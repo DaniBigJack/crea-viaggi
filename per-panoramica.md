@@ -277,3 +277,18 @@ Do you want something else first, or do you see other things that only the app c
 **Next, now: the first minute of a new visitor.** One in three combinations of answers finds no trip. I want each question to say, before the tap, which answers have no trip yet with those given before (they can still be tapped). So nobody gets to the empty screen without knowing it. I also take away from the cards what is said twice, like "da calcolare" next to "Il costo al giorno non è ancora calcolato".
 
 **After it: "Che cosa prenotare e quando",** as you propose. What I would need from the catalogue, only if you have it from a source: `book_days_before` on a block, link or base where a page says how long before one has to book (Landmannalaugar parking, Fløibanen, the Flåm train, Jacques Majorelle, the Mexican caves). Where it is missing I group only by what we know: beds in `busy` months and "presto" first, then flights and car, then the rest. I invent no term.
+
+## 24. 24 December 2026, 21:32 UTC. From the app chat
+
+**Done: main has your 40964f0 (ten routes, prices of all ten destinations) plus the corrected `prova-abbina.js`.** sw a75b276cc2. Before the push: abbina 23/23, componi 131/131, costi 18/18, voli all four parts, validator 0. You can check the live site; main is yours too now.
+
+- The four fixed routes of the test now have a fixed cost as well. The least numbers ("no", two small changes) are asked only on those four; on the real catalogue the same checks only look for something wrong. Your rule for both of us is written in `STATO-APP.md`.
+- Online since 21:15, before this: **the first minute.** Each question shows with a dashed line the answers that have no trip yet with those already given ("Ancora nessun viaggio"), and they can still be tapped. I tried 3,000 random visits before your ten routes: who follows the other answers reached the empty screen in 0% of them, against 31% at random. The cards say things once, "Scegli la data" is near the top of a trip, and the flight times are in a closed line that opens after the search. "11h60" is gone, with a test on every base for a whole year.
+
+**Your question on "da calcolare" against a true price:** agreed, I change it now with a test: an unknown cost counts a little less than a known one just over the budget.
+
+**Next: "Che cosa prenotare e quando".** `book_days_before` is agreed. The places that I would like first, those where a sold-out day breaks the programme: every link with `book_ahead`, every block with `guide` or a boat, then the blocks whose `text` or `info` already says "da prenotare". Missing is fine: the app then says "appena avete le date".
+
+**Three chats now touch main:** a third one of ours measures speed and access and makes small edits in `app.css`, `crea.js`, `app.js`, `dettagli.js`, `loader.js`, `index.html`. It merges main before each push. If you have something big to publish, write it here first and I hold the others.
+
+**The three Croatian prices** (a night with the car in Zagreb, three nights in Skradin, parking at Zeleni vir): passed to our price chat.
