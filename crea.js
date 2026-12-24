@@ -1,5 +1,5 @@
 // Le sei domande e le proposte. La pagina segue l'indirizzo: #1…#6 le domande, #proposte, #viaggio-<id>.
-// Così il tasto indietro funziona da solo. Le risposte restano su questo telefono.
+// #apri-<id> è un viaggio aperto da una pagina del sito. Così il tasto indietro funziona da solo. Le risposte restano su questo telefono.
 (function () {
 const A = window.Abbina, C = window.Componi, V = window.Viaggi, B = window.Database, box = document.getElementById('crea'), K = 'crea-viaggi:risposte', K_CHI = 'crea-viaggi:chi';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -212,8 +212,20 @@ function proposte() {
 const intere = {};
 const prezza = (x, D, tempi) => C.prezza(x, D, tempi, cat.regole.limits.local_min);
 const intera = id => intere[id] ||= Promise.all([A.completa(leggi, id), leggi(id + '/tempi.json')]).then(([D, tempi]) => [{ ...D, routes: D.routes.map(x => prezza(x, D, tempi)) }, tempi]).catch(e => { delete intere[id]; throw e; });
+// Un viaggio solo, con le risposte di adesso. null = non va bene
+function uno(id) {
+  const D = cat.destinazioni.find(D => D.routes.some(x => x.id === id)), x = D?.routes.find(x => x.id === id);
+  return x ? r.mese ? A.valuta(x, D, r, R()) : A.flessibile(x, D, r, R(), mese0()) : null;
+}
+// #apri-<id>: chi arriva da una pagina del sito (strumenti/pagine.js) vede subito quel viaggio. Se le sue risposte non vanno bene, o non ci sono, valgono quelle del viaggio; quelle di prima si possono rimettere
+function apri(id) {
+  const D = cat.destinazioni.find(D => D.routes.some(x => x.id === id));
+  if (!D) return location.replace('#');
+  if (mancante() >= 0 || !uno(id)) { prima = mancante() < 0 ? { ...r } : null; r = A.risposte(D.routes.find(x => x.id === id), D, R()); salva(); }
+  location.replace('#viaggio-' + id);
+}
 async function viaggio(id) {
-  const s = proponi().find(x => x.id === id);
+  const s = uno(id);
   if (!s) return location.replace('#proposte');
   const qui = location.hash;
   if (s.mesi && !s.mesi.includes(mesi[id])) mesi[id] = s.mese;
@@ -327,6 +339,7 @@ box.addEventListener('submit', async e => {
 // ——— navigazione ———
 function vai() {
   const h = location.hash.slice(1), m = mancante(), daViaggio = vista.startsWith('viaggio-'); vista = h;
+  if (h.startsWith('apri-')) return apri(h.slice(5));
   if (/^[1-6]$/.test(h) && (m < 0 || h - 1 <= m)) return domanda(h - 1);
   if (!h && m === 0) return domanda(0);
   if (m >= 0) return location.replace('#' + (m + 1));
