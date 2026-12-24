@@ -225,6 +225,260 @@
             }
           ]
         }
+      ],
+      "variants": [
+        {
+          "id": "bergen",
+          "airport_out": "BGO",
+          "replace": [10, 12],
+          "text": "Si riparte da Bergen invece che da Ålesund: si guadagnano Bryggen e il monte Fløyen, si perdono la gola di Gudbrandsjuvet, Trollstigen, Rampestreken, il muro dei troll e il belvedere di Ålesund. Nei due giorni prima del rientro si guida di più.",
+          "days": [
+            {
+              "title": "Le Aquile, poi a sud",
+              "art": "geiranger",
+              "base": "sogndal",
+              "stops": [
+                {
+                  "block": "no-ornesvingen",
+                  "at": "09:00"
+                }
+              ]
+            },
+            {
+              "title": "L'ultimo traghetto, fino a Bergen",
+              "art": "arrivo",
+              "base": "bergen",
+              "stops": [
+                {
+                  "link": "no-traghetto-fodnes-mannheller",
+                  "back": true
+                },
+                {
+                  "block": "no-bryggen",
+                  "at": "15:00"
+                },
+                {
+                  "block": "no-floyen",
+                  "at": "17:00"
+                }
+              ]
+            },
+            {
+              "title": "Rientro da Bergen",
+              "art": "rientro",
+              "base": null,
+              "kind": "departure",
+              "stops": []
+            }
+          ]
+        },
+        {
+          "id": "contrario",
+          "airport": "AES",
+          "airport_out": "SVG",
+          "replace": [1, 12],
+          "text": "Lo stesso viaggio al contrario: si arriva ad Ålesund e si riparte da Stavanger. I posti sono gli stessi, e il Preikestolen resta per ultimo.",
+          "days": [
+            {
+              "title": "Arrivo ad Ålesund",
+              "art": "arrivo",
+              "base": "alesund",
+              "kind": "arrival",
+              "stops": [
+                {
+                  "block": "no-aksla",
+                  "at": "17:00"
+                }
+              ]
+            },
+            {
+              "title": "Rampestreken e il muro dei troll",
+              "art": "trollstigen",
+              "base": "andalsnes",
+              "plan_b": "Se piove o la roccia è bagnata: si sale con la funivia Romsdalsgondolen, oppure si visita il centro della montagna di Åndalsnes.",
+              "stops": [
+                {
+                  "block": "no-rampestreken",
+                  "at": "11:00"
+                },
+                {
+                  "block": "no-trollveggen"
+                }
+              ]
+            },
+            {
+              "title": "Tornanti, troll e aquile",
+              "art": "trollstigen",
+              "base": "geiranger",
+              "plan_b": "Se Trollstigen è chiusa: si va a Geiranger passando da Vestnes, con almeno due ore di guida in più. Se la strada da Valldal è aperta, si sale al belvedere da lì.",
+              "stops": [
+                {
+                  "block": "no-trollstigen",
+                  "at": "09:30"
+                },
+                {
+                  "block": "no-gudbrandsjuvet"
+                },
+                {
+                  "link": "no-traghetto-eidsdal-linge",
+                  "back": true
+                },
+                {
+                  "block": "no-ornesvingen"
+                }
+              ]
+            },
+            {
+              "title": "Il fiordo di Geiranger, poi il Nordfjord",
+              "art": "geiranger",
+              "base": "loen",
+              "plan_b": "Se la vecchia strada di Stryn è chiusa si resta sulla strada 15 e si arriva prima a Loen.",
+              "stops": [
+                {
+                  "block": "no-geirangerfjord",
+                  "at": "10:00"
+                },
+                {
+                  "block": "no-flydalsjuvet",
+                  "at": "11:45"
+                },
+                {
+                  "block": "no-videfossen"
+                }
+              ]
+            },
+            {
+              "title": "Loen, tra cielo e ghiaccio",
+              "art": "laghi",
+              "base": "loen",
+              "plan_b": "Se il vento ferma la funivia, o la cima è nelle nuvole: si anticipa Lovatnet e si riprova verso sera.",
+              "stops": [
+                {
+                  "block": "no-briksdalsbreen",
+                  "at": "09:15"
+                },
+                {
+                  "block": "no-lovatnet",
+                  "at": "13:15"
+                },
+                {
+                  "block": "no-loen-skylift",
+                  "at": "15:30"
+                }
+              ]
+            },
+            {
+              "title": "Due ghiacciai, fino al Sognefjord",
+              "art": "ghiacciai",
+              "base": "sogndal",
+              "plan_b": "Se la barca di Nigardsbreen non viaggia o il tempo è brutto: museo dei ghiacciai del Breheimsenteret, oppure ci si ferma a Bøyabreen e si arriva prima a Sogndal.",
+              "stops": [
+                {
+                  "block": "no-boyabreen",
+                  "at": "10:30"
+                },
+                {
+                  "block": "no-nigardsbreen",
+                  "at": "13:30"
+                }
+              ]
+            },
+            {
+              "title": "La chiesa dei draghi e la strada della neve",
+              "art": "telemark",
+              "base": "flam",
+              "plan_b": "Se l'Aurlandsfjellet è chiuso: da Borgund si passa dalla galleria di Lærdal, 24,5 km, e si sale a Stegastein da Aurland.",
+              "stops": [
+                {
+                  "link": "no-traghetto-fodnes-mannheller",
+                  "back": true
+                },
+                {
+                  "block": "no-borgund",
+                  "at": "10:30"
+                },
+                {
+                  "block": "no-aurlandsfjellet"
+                },
+                {
+                  "block": "no-stegastein"
+                }
+              ]
+            },
+            {
+              "title": "Il treno e il fiordo stretto",
+              "art": "naeroy",
+              "base": "flam",
+              "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario.",
+              "stops": [
+                {
+                  "block": "no-flamsbana",
+                  "at": "09:35"
+                },
+                {
+                  "block": "no-naeroyfjord"
+                }
+              ]
+            },
+            {
+              "title": "Le cascate dell'Hardanger",
+              "art": "cascatais",
+              "base": "odda",
+              "stops": [
+                {
+                  "block": "no-skjervsfossen",
+                  "at": "10:15"
+                },
+                {
+                  "block": "no-voringsfossen",
+                  "at": "12:15"
+                }
+              ]
+            },
+            {
+              "title": "Il Ryfylke, fino al Lysefjord",
+              "art": "ryfylke",
+              "base": "jorpeland",
+              "plan_b": "Se la strada del Saudafjellet è ancora chiusa (può succedere fino a metà giugno): si passa dalla strada 13, lungo la valle di Suldal, e si salta Allmannajuvet.",
+              "stops": [
+                {
+                  "block": "no-latefossen",
+                  "at": "08:50"
+                },
+                {
+                  "block": "no-allmannajuvet",
+                  "at": "10:15"
+                },
+                {
+                  "block": "no-svandalsfossen"
+                },
+                {
+                  "link": "no-traghetto-hjelmeland-nesvik",
+                  "back": true
+                }
+              ]
+            },
+            {
+              "title": "Il Pulpito",
+              "art": "preikestolen",
+              "base": "jorpeland",
+              "plan_b": "Con nebbia, vento o pioggia forte non si sale: si sposta la partenza al pomeriggio, quando il sentiero si svuota, oppure si resta sul fiordo.",
+              "stops": [
+                {
+                  "block": "no-preikestolen",
+                  "at": "07:30"
+                }
+              ]
+            },
+            {
+              "title": "Rientro da Stavanger",
+              "art": "rientro",
+              "base": null,
+              "kind": "departure",
+              "stops": []
+            }
+          ]
+        }
       ]
     },
     {
@@ -417,6 +671,281 @@
           "stops": [
             {
               "block": "no-aksla"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "bergen",
+          "airport_out": "BGO",
+          "replace": [6, 10],
+          "text": "Si torna a Bergen, dove il viaggio comincia: Geiranger, Trollstigen e Loen restano. Si perdono Rampestreken, il muro dei troll e il belvedere di Ålesund, e il penultimo giorno è quasi tutto in auto.",
+          "days": [
+            {
+              "title": "Verso Geiranger",
+              "art": "geiranger",
+              "base": "geiranger",
+              "plan_b": "Se la vecchia strada di Stryn è chiusa si resta sulla strada 15 e si arriva prima a Geiranger: c'è tempo per una passeggiata alle fattorie sul fiordo.",
+              "stops": [
+                {
+                  "block": "no-videfossen",
+                  "at": "10:00"
+                },
+                {
+                  "block": "no-flydalsjuvet",
+                  "at": "11:45"
+                },
+                {
+                  "block": "no-geirangerfjord",
+                  "at": "14:30"
+                }
+              ]
+            },
+            {
+              "title": "Trollstigen, andata e ritorno",
+              "art": "trollstigen",
+              "base": "loen",
+              "plan_b": "Se Trollstigen è chiusa ci si ferma a Gudbrandsjuvet e si torna prima a Loen. Se la strada da Valldal è aperta fino al belvedere, si sale lo stesso.",
+              "stops": [
+                {
+                  "block": "no-ornesvingen",
+                  "at": "09:00"
+                },
+                {
+                  "link": "no-traghetto-eidsdal-linge"
+                },
+                {
+                  "block": "no-gudbrandsjuvet"
+                },
+                {
+                  "block": "no-trollstigen",
+                  "at": "12:00"
+                },
+                {
+                  "link": "no-traghetto-eidsdal-linge",
+                  "back": true
+                }
+              ]
+            },
+            {
+              "title": "Loen, tra cielo e ghiaccio",
+              "art": "laghi",
+              "base": "sogndal",
+              "plan_b": "Se il vento ferma la funivia, o la cima è nelle nuvole: si resta più a lungo sul lago Lovatnet e si arriva prima a Sogndal.",
+              "stops": [
+                {
+                  "block": "no-briksdalsbreen",
+                  "at": "09:15"
+                },
+                {
+                  "block": "no-lovatnet",
+                  "at": "12:45"
+                },
+                {
+                  "block": "no-loen-skylift",
+                  "at": "14:15"
+                }
+              ]
+            },
+            {
+              "title": "L'ultimo traghetto, fino a Bergen",
+              "art": "arrivo",
+              "base": "bergen",
+              "kind": "transfer",
+              "stops": [
+                {
+                  "link": "no-traghetto-fodnes-mannheller",
+                  "back": true
+                }
+              ]
+            },
+            {
+              "title": "Rientro da Bergen",
+              "art": "rientro",
+              "base": null,
+              "kind": "departure",
+              "stops": []
+            }
+          ]
+        },
+        {
+          "id": "contrario",
+          "airport": "AES",
+          "airport_out": "BGO",
+          "replace": [1, 10],
+          "text": "Lo stesso viaggio al contrario: si arriva ad Ålesund e si riparte da Bergen. I posti sono gli stessi.",
+          "days": [
+            {
+              "title": "Arrivo ad Ålesund",
+              "art": "arrivo",
+              "base": "alesund",
+              "kind": "arrival",
+              "stops": [
+                {
+                  "block": "no-aksla",
+                  "at": "17:00"
+                }
+              ]
+            },
+            {
+              "title": "Rampestreken e il muro dei troll",
+              "art": "trollstigen",
+              "base": "andalsnes",
+              "plan_b": "Se piove o la roccia è bagnata: si sale con la funivia Romsdalsgondolen, oppure si visita il centro della montagna di Åndalsnes.",
+              "stops": [
+                {
+                  "block": "no-rampestreken",
+                  "at": "11:00"
+                },
+                {
+                  "block": "no-trollveggen"
+                }
+              ]
+            },
+            {
+              "title": "Tornanti, troll e aquile",
+              "art": "trollstigen",
+              "base": "geiranger",
+              "plan_b": "Se Trollstigen è chiusa: si va a Geiranger passando da Vestnes, con almeno due ore di guida in più. Se la strada da Valldal è aperta, si sale al belvedere da lì.",
+              "stops": [
+                {
+                  "block": "no-trollstigen",
+                  "at": "09:30"
+                },
+                {
+                  "block": "no-gudbrandsjuvet"
+                },
+                {
+                  "link": "no-traghetto-eidsdal-linge",
+                  "back": true
+                },
+                {
+                  "block": "no-ornesvingen"
+                }
+              ]
+            },
+            {
+              "title": "Il fiordo di Geiranger, poi il Nordfjord",
+              "art": "geiranger",
+              "base": "loen",
+              "plan_b": "Se la vecchia strada di Stryn è chiusa si resta sulla strada 15 e si arriva prima a Loen.",
+              "stops": [
+                {
+                  "block": "no-geirangerfjord",
+                  "at": "10:00"
+                },
+                {
+                  "block": "no-flydalsjuvet",
+                  "at": "11:45"
+                },
+                {
+                  "block": "no-videfossen"
+                }
+              ]
+            },
+            {
+              "title": "Loen, tra cielo e ghiaccio",
+              "art": "laghi",
+              "base": "loen",
+              "plan_b": "Se il vento ferma la funivia, o la cima è nelle nuvole: si anticipa Lovatnet e si riprova verso sera.",
+              "stops": [
+                {
+                  "block": "no-briksdalsbreen",
+                  "at": "09:15"
+                },
+                {
+                  "block": "no-lovatnet",
+                  "at": "13:15"
+                },
+                {
+                  "block": "no-loen-skylift",
+                  "at": "15:30"
+                }
+              ]
+            },
+            {
+              "title": "Due ghiacciai, fino al Sognefjord",
+              "art": "ghiacciai",
+              "base": "sogndal",
+              "plan_b": "Se la barca di Nigardsbreen non viaggia o il tempo è brutto: museo dei ghiacciai del Breheimsenteret, oppure ci si ferma a Bøyabreen e si arriva prima a Sogndal.",
+              "stops": [
+                {
+                  "block": "no-boyabreen",
+                  "at": "10:30"
+                },
+                {
+                  "block": "no-nigardsbreen",
+                  "at": "13:30"
+                }
+              ]
+            },
+            {
+              "title": "La chiesa dei draghi e la strada della neve",
+              "art": "telemark",
+              "base": "flam",
+              "plan_b": "Se l'Aurlandsfjellet è chiuso: da Borgund si passa dalla galleria di Lærdal, 24,5 km, e si sale a Stegastein da Aurland.",
+              "stops": [
+                {
+                  "link": "no-traghetto-fodnes-mannheller",
+                  "back": true
+                },
+                {
+                  "block": "no-borgund",
+                  "at": "10:30"
+                },
+                {
+                  "block": "no-aurlandsfjellet"
+                },
+                {
+                  "block": "no-stegastein"
+                }
+              ]
+            },
+            {
+              "title": "Il treno e il fiordo stretto",
+              "art": "naeroy",
+              "base": "flam",
+              "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario.",
+              "stops": [
+                {
+                  "block": "no-flamsbana",
+                  "at": "09:35"
+                },
+                {
+                  "block": "no-naeroyfjord"
+                }
+              ]
+            },
+            {
+              "title": "Dietro la cascata, fino a Bergen",
+              "art": "cascatais",
+              "base": "bergen",
+              "stops": [
+                {
+                  "block": "no-skjervsfossen",
+                  "at": "10:15"
+                },
+                {
+                  "block": "no-steinsdalsfossen",
+                  "at": "12:15"
+                },
+                {
+                  "block": "no-floyen",
+                  "at": "17:30"
+                }
+              ]
+            },
+            {
+              "title": "Bryggen e rientro",
+              "art": "rientro",
+              "base": null,
+              "kind": "departure",
+              "stops": [
+                {
+                  "block": "no-bryggen"
+                }
+              ]
             }
           ]
         }

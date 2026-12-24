@@ -45,22 +45,184 @@
   ],
   "airports": [{ "code": "KEF", "name": "Keflavík", "ll": [63.985, -22.627] }],
   "bases": [
-    { "id": "reykjavik", "name": "Reykjavík", "ll": [64.146, -21.942] },
-    { "id": "eldborg", "name": "Eldborg", "ll": [64.796, -22.321] },
-    { "id": "stykkisholmur", "name": "Stykkishólmur", "ll": [65.074, -22.73] },
-    { "id": "budardalur", "name": "Búðardalur", "ll": [65.11, -21.767] },
-    { "id": "bardastrond", "name": "Barðaströnd", "ll": [65.53, -23.195] },
-    { "id": "bordeyri", "name": "Borðeyri", "ll": [65.207, -21.099] },
-    { "id": "saudarkrokur", "name": "Sauðárkrókur", "ll": [65.744, -19.639] },
-    { "id": "varmahlid", "name": "Varmahlíð", "ll": [65.553, -19.447] },
-    { "id": "husavik", "name": "Húsavík", "ll": [66.043, -17.341] },
-    { "id": "myvatn", "name": "Mývatn", "ll": [65.642, -16.91] },
-    { "id": "egilsstadir", "name": "Egilsstaðir", "ll": [65.262, -14.404] },
-    { "id": "sudursveit", "name": "Suðursveit", "ll": [64.13, -16.018] },
-    { "id": "vik", "name": "Vík", "ll": [63.419, -19.005] },
-    { "id": "hella", "name": "Hella", "ll": [63.836, -20.399] },
-    { "id": "hunavellir", "name": "Húnavellir", "ll": [65.541, -20.206] },
-    { "id": "kerlingarfjoll", "name": "Kerlingarfjöll", "ll": [64.682, -19.29] }
+    { "id": "reykjavik", "name": "Reykjavík", "ll": [64.146, -21.942],
+      "sleep": {
+        "area": "In centro, o vicino al porto vecchio",
+        "why": "Il centro è raccolto: da quasi tutti gli alberghi molti posti da vedere si raggiungono a piedi. È una delle città più sicure del mondo.",
+        "avoid": null,
+        "parking": "In centro si paga a ore. Se non c'è posto ci sono grandi parcheggi al porto e davanti al mercato Kolaportið.",
+        "busy": [7, 8, 9],
+        "search": "Reykjavík, Islanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Reykjav%C3%ADk", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "eldborg", "name": "Eldborg", "ll": [64.796, -22.321],
+      "sleep": {
+        "area": "La fattoria di Snorrastaðir, vicino al cratere",
+        "why": "Si dorme in casette o con il sacco a pelo, e a piedi si arriva al cratere e al mare. Borgarnes è a 25 minuti d'auto, Stykkishólmur a 45.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Snorrastaðir, Borgarnes, Islanda",
+        "sources": ["https://www.west.is/en/food-accommodation/accommodation/cottages", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "stykkisholmur", "name": "Stykkishólmur", "ll": [65.074, -22.73],
+      "sleep": {
+        "area": "In paese, vicino al porto",
+        "why": "Il paese è molto piccolo e si gira a piedi. Da qui parte il traghetto Baldur per i Fiordi Occidentali.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Stykkishólmur, Islanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Stykkish%C3%B3lmur", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "budardalur", "name": "Búðardalur", "ll": [65.11, -21.767],
+      "sleep": {
+        "area": "In paese",
+        "why": "È il centro di servizio della zona di Dalir, sul fiordo Hvammsfjörður, con un alimentari e una caffetteria.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Búðardalur, Islanda",
+        "sources": ["https://www.west.is/en/destinations/travel-routes/visit-dalir", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "bardastrond", "name": "Barðaströnd", "ll": [65.53, -23.195],
+      "sleep": {
+        "area": "Flókalundur e la costa lungo la strada 62",
+        "why": "È una costa di fattorie, senza paese. A Flókalundur si dorme e si mangia da maggio a settembre; carburante e negozi sono a Patreksfjörður.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Flókalundur, Islanda",
+        "sources": ["https://guidetoiceland.is/travel-iceland/drive/bardastrond", "https://guidetoiceland.is/travel-iceland/drive/hellulaug", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "bordeyri", "name": "Borðeyri", "ll": [65.207, -21.099],
+      "sleep": {
+        "area": "Borðeyri, sul fiordo Hrútafjörður",
+        "why": "È un gruppo di case con una quindicina di abitanti: c'è una sola guesthouse. Se è piena si cerca a Hvammstangi.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Borðeyri, Islanda",
+        "only": "Tangahús",
+        "sources": ["https://www.northiceland.is/en/destinations/towns", "https://en.wikipedia.org/wiki/Bor%C3%B0eyri", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "saudarkrokur", "name": "Sauðárkrókur", "ll": [65.744, -19.639],
+      "sleep": {
+        "area": "In paese",
+        "why": "È la cittadina dello Skagafjörður. In alternativa ci sono i villaggi di Varmahlíð e Hofsós, più piccoli.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Sauðárkrókur, Islanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Skagafj%C3%B6r%C3%B0ur", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "varmahlid", "name": "Varmahlíð", "ll": [65.553, -19.447],
+      "sleep": {
+        "area": "Nel villaggio",
+        "why": "È la porta dello Skagafjörður, sulla Ring Road: il giorno dopo si riparte senza deviazioni.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Varmahlíð, Islanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Skagafj%C3%B6r%C3%B0ur", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "husavik", "name": "Húsavík", "ll": [66.043, -17.341],
+      "sleep": {
+        "area": "In paese, vicino al porto",
+        "why": "Si gira tutto a piedi, e le barche delle balene partono dal porto.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Húsavík, Islanda",
+        "sources": ["https://en.wikivoyage.org/wiki/H%C3%BAsav%C3%ADk", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "myvatn", "name": "Mývatn", "ll": [65.642, -16.91],
+      "sleep": {
+        "area": "Reykjahlíð, o Skútustaðir sull'altra riva",
+        "why": "Sono i due paesi del lago, con quasi tutti gli alloggi, i ristoranti e i negozi. Reykjahlíð è più vicino a Hverir.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Reykjahlíð, Mývatn, Islanda",
+        "sources": ["https://en.wikivoyage.org/wiki/M%C3%BDvatn", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "egilsstadir", "name": "Egilsstaðir", "ll": [65.262, -14.404],
+      "sleep": {
+        "area": "In paese",
+        "why": "È il centro più importante dell'Est, sulla Ring Road, con supermercati e ristoranti.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Egilsstaðir, Islanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Egilssta%C3%B0ir", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "sudursveit", "name": "Suðursveit", "ll": [64.13, -16.018],
+      "sleep": {
+        "area": "Le fattorie lungo la Ring Road, intorno a Hali",
+        "why": "Non c'è un paese: molte fattorie affittano camere, e un cartello con un letto le segnala. Hali è a 13 km da Jökulsárlón.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Hali, Suðursveit, Islanda",
+        "sources": ["https://en.wikivoyage.org/wiki/H%C3%B6fn", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "vik", "name": "Vík", "ll": [63.419, -19.005],
+      "sleep": {
+        "area": "In paese",
+        "why": "Alimentari e ristoranti sono a piedi. C'è molta scelta, ma d'estate si riempie: si prenota con grande anticipo.",
+        "avoid": null,
+        "parking": null,
+        "busy": [6, 7, 8, 9],
+        "search": "Vík í Mýrdal, Islanda",
+        "sources": ["https://en.wikivoyage.org/wiki/V%C3%ADk_%C3%AD_M%C3%BDrdal", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "hella", "name": "Hella", "ll": [63.836, -20.399],
+      "sleep": {
+        "area": "In paese, vicino al fiume Rangá",
+        "why": "È un villaggio tranquillo sulla Ring Road, con il supermercato, ed è una buona base per Landmannalaugar.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Hella, Islanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Hella", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "hunavellir", "name": "Húnavellir", "ll": [65.541, -20.206],
+      "sleep": {
+        "area": "Húnavellir, o Blönduós",
+        "why": "A Húnavellir c'è una guesthouse con campeggio, in campagna. Blönduós ha più scelta: alberghi, guesthouse e casette.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Blönduós, Islanda",
+        "sources": ["https://www.northiceland.is/en/food-accommodation/accommodation/guesthouses", "https://www.northiceland.is/en/destinations/towns", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "kerlingarfjoll", "name": "Kerlingarfjöll", "ll": [64.682, -19.29],
+      "sleep": {
+        "area": "Nella valle, all'inizio dei sentieri",
+        "why": "C'è un solo posto, con camere, rifugio e campeggio, e un ristorante. Le camere e i letti in rifugio si prenotano con grande anticipo.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8, 9],
+        "search": "Highland Base Kerlingarfjöll, Islanda",
+        "only": "Highland Base Kerlingarfjöll",
+        "sources": ["https://guidetoiceland.is/travel-iceland/drive/kerlingarfjoll", "https://en.wikipedia.org/wiki/Kerlingarfj%C3%B6ll", "https://en.wikivoyage.org/wiki/Iceland"],
+        "checked_at": "2026-12-24"
+      } }
   ],
   "climate": {
     "base": "myvatn",
@@ -116,7 +278,8 @@
       "https://island.is/en/entry-requirements-to-iceland",
       "https://www.gov.uk/foreign-travel-advice/iceland/health"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "border": false
   },
   "driving": {
     "rules": [
@@ -134,7 +297,8 @@
       "https://travel.gc.ca/destinations/iceland",
       "https://www.vegagerdin.is/en/the-transportation-system/the-road-system/roads/opening-of-mountain-roads"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "dark": null
   },
   "emergency": {
     "numbers": [["112", "Numero unico di emergenza"], ["1777", "Informazioni sulle strade"]],

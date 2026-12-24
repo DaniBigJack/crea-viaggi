@@ -94,7 +94,7 @@
           "base": "reykjavik",
           "drive_h": 5,
           "waiting": ["is-reynisfjara", "is-kvernufoss", "is-seljalandsfoss", "is-strokkur"],
-          "stops": [{ "block": "is-dyrholaey", "at": "08:50" }, { "block": "is-skogafoss", "at": "11:10" }, { "block": "is-gullfoss", "at": "16:35" }]
+          "stops": [{ "block": "is-dyrholaey", "at": "09:00" }, { "block": "is-skogafoss", "at": "11:10" }, { "block": "is-gullfoss", "at": "16:35" }]
         },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.75, "stops": [] }
       ]

@@ -14,6 +14,78 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `costa-rica` | 28 | 12 | 3 |
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 
+## Flights and nights: online since 24 December 2026
+
+Published with Daniele's ok. The app does not use the new facts yet: see "Requests to the app chat". Design and Daniele's five decisions: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`, section 9, do not ask again.
+
+**What is there**
+
+- Validator, `prova-valida.ps1`, `FORMATO.md` and `flights` in `regole.json`. All new keys are optional, `format` stays 2, no app code changed.
+- `sleep` for all 70 bases; `open` for the places of the first two and last two days; `driving.dark` and `entry.border` for all seven; `utc_h` for Morocco; `leave_before` and `keep` for New Zealand.
+- Six variants: `bergen` and `contrario` for `no-fiordi-grande-traversata` and `no-bergen-alesund`; `christchurch` and `contrario` for `nz-alpi-e-fiordi`.
+- **The only change that people see now**, besides two corrected texts (below): `is-ring-road` day 10, Dyrhólaey at 09:00 instead of 08:50. guidetoiceland.is says that in the nesting season parts may be closed from about 19:00 to 9:00. The rest of the day still fits.
+- Not here: `airports[]` (`before_min`, `to_town`, `sleep`). They belong to `claude/voli-e-notti-aeroporti`: the chat "Catalogue: airports" waits for Daniele's permission on screen to open the airport sites. The app uses the careful numbers of `flights` meanwhile.
+
+**The check with fresh eyes**
+
+Sources were opened again and compared with the text, by two chats. 332 facts: 48 corrected, 13 taken out, 1 added. The six variants were checked as well. Blocked sources are listed below.
+
+| | Facts | Corrected | Taken out |
+|---|---|---|---|
+| Costa Rica | 54 | 9 | 1 |
+| Iceland | 74 | 9 (and 1 added) | 1 |
+| Western Norway | 39 | 4 | 0 |
+| Southern Morocco | 60 | 6 | 6 |
+| Southern Albania | 23 | 5 | 2 |
+| Croatia | 25 | 7 | 1 |
+| New Zealand | 57 | 8 | 2 |
+
+Most corrections are sentences that said more than the source ("few beds", "a hotel with a garage", "everything on foot").
+
+Rules used:
+
+- `busy`: the source must say to book ahead, or that beds are hard to find, for that place or for the whole country. Crowded beaches, crowded parks and high prices are not enough.
+- `open`, two times: opening, and closing **minus the length of our visit**. `"light"`: open-air places on a public road or path where no source mentions a gate or hours. `"any"`: streets of a town.
+
+**Still `null`, and why**
+
+- `dark`: Iceland, Norway, Croatia, New Zealand. Their sources ask for care or say nothing; none says to avoid it. "Driving in New Zealand" on Wikivoyage was read too: nothing about the dark. The app then counts it as `avoid`.
+- `busy`: Norway except Bergen; six bases in Morocco; Puerto Viejo in Costa Rica; **all of Albania and Croatia** (July and August in Himarë were about beaches, June to August in Plitvice about the park and its tickets); Punakaiki, Hokitika, Dunedin and Oamaru in New Zealand. "Buono a sapersi" for Plitvice, June to September, is about tickets: no contradiction.
+- New Zealand December and January: Wikivoyage says that popular tourist places are booked out months ahead in the Christmas holidays. Kept only where a page read describes the place as popular or a main destination. February was taken out for Wānaka and Queenstown: the page only says there are more visitors in summer.
+- `open`: `is-vidgelmir` and `al-osum` (guided tours, times unknown), `cr-cascata-fortuna` and `ma-telouet` (no page gives hours), `nz-grotte-te-anau` and `nz-queenstown` (boat times unknown), `al-bogove` (both its sources are blocked here; Wikivoyage gives only its position).
+- `before_min` of every airport.
+
+**Less certain, check before a trip**
+
+- `hr-plitvice` 7:00 to 14:00 and `hr-veliki-slap` 7:00 to 16:00 come from Wikivoyage (park 7 to 19, tickets 7 to 16, no season given). The park's own page shows only today's winter hours: entrances 8 to 15, tickets until 13. Its price list has an afternoon price after 16:00 from June to August and after 15:00 in September, so in those months people do enter in the afternoon. The route goes there from May to September at 7:30: look at the park page again in spring, above all for May.
+- `hr-zagabria` is now 11:00 to 17:00, because the visit includes the Lotrščak tower (11 to 20, Wikivoyage, 2023).
+- `nz-christchurch` 10:00 to 14:30: the Arts Centre is open 10 to 17. The garden's page answers only with an anti-robot page.
+- `no-floyen`: last start 18:30, from the September ticket office hours. Outside the months of the routes it closes earlier.
+- `al-berat`: one of its three sources is blocked here; UNESCO and Wikivoyage open.
+- `nz-grotte-te-anau` at 14:00 in `contrario`: the boat times are not known. The same hour is already online in `nz-grande-giro`.
+- Blocked or not readable from here: saltinourhair.com, walkmyworld.com, lonelyplanet.com, infozagreb.hr, gkd.hr, ccc.govt.nz, the airports, the cave Víðgelmir.
+
+**The variants**
+
+- `no-bergen-alesund`, `bergen`: it could not lose Trollstigen, which is on the cover, so days 6 to 10 are written again. The opposite directions keep all the places.
+- `nz-alpi-e-fiordi`, `christchurch`: 10 days instead of 9. It loses Queenstown and gains the Moeraki boulders. The last two days have 3.9 and 5.1 hours of driving (the limit is 5.5).
+- `nz-alpi-e-fiordi`, `contrario`: looked at again, it holds. The visit of Christchurch is on day 8 at 14:00, after 3.7 hours of driving from Tekapo, and ends by 16:30 (the Arts Centre closes at 17).
+
+**Proof that nothing else changed**
+
+- Every route built with `componi.js` from `origin/main` and from this branch: all months, all efforts, three dates, with and without people and city. 1,656 trips: identical, except Dyrhólaey at 09:00 (72 trips of `is-ring-road`).
+- The catalogue files compared key by key: besides the new keys, only that time and five more sources in blocks. `sommario.json` does not change.
+- `build.ps1` in a separate copy: nothing refused. `prova-valida.ps1` 182 of 182, `prova-componi.js` 32 of 32, `prova-abbina.js` 22 of 22.
+- One trip per destination at 390x844, on a local server without internet: Programma, Mappa and Info open without errors.
+- **Not tested:** the online map and the shared database (blocked in that test), a real phone, Windows PowerShell 5.1, and the `search` words on a booking site. Nothing in the app uses the new facts yet.
+
+**Corrected at publication, with Daniele's ok**
+
+- `nz-christchurch`: the text no longer says that it is for the first day, so the visit is back in the variant `contrario`.
+- `hr-plitvice`, price note: 25 € after 16:00 from June to August, after 15:00 in September. Read again on the park's price list (2026) on 24 December. The 2027 list was not out.
+
+**Checks at publication:** `build.ps1` nothing refused; `prova-valida.ps1` 4 parts, all passed; `prova-componi.js` 32 of 32; `prova-abbina.js` 22 of 22; the app at 390x844.
+
 ## How the four destinations of 24 December were made
 
 Norway, Morocco, Costa Rica and New Zealand are all online.
@@ -111,8 +183,10 @@ Requests to the app chat:
 
 ## Next
 
-1. Finish Norway (above).
-2. From its numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
+1. Japan, Kyoto and Osaka (`giappone-kansai`), chosen by Daniele on 24 December 2026: branch `claude/giappone-kansai`.
+2. Iceland: photos for 47 drafts, then the new days: branch `claude/islanda-bozze`. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
+3. Fill in `airports[]` when the airport sites are allowed. The app chat has its requests below.
+4. From the numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
 
 ## Gaps
 
@@ -122,6 +196,21 @@ Requests to the app chat:
 - Cost per day is missing for the Croatia and Iceland routes: the official sources give only national averages, not the cost of these routes.
 - Book chapters: 68 of 70 are checked against a source. Two legends are still `checked: false`: the dragon (`albania-sud`, `syri`) and the pasha's chicken (`croazia`, `zagreb`). Many sites tell them, but no page was read directly.
 
-## Requests to the other chat
+## Requests to the app chat
 
-None.
+Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons and examples: `PROPOSTA-VOLI-E-NOTTI.md`, sections 3 to 7. Missing and `null` both mean "not known": take the careful choice and say so.
+
+1. After the trip is chosen, ask for landing and take-off (airport, date, local time). It can be skipped, and then the trip stays as today. "Quando parti?" becomes the **arrival** date; with `leave_before` say how many dates earlier people leave Italy.
+2. Do the calculations of "Flights" on the phone, with the numbers of `flights` in `regole.json`, and a test file on all routes and all hours, like `prova-componi.js`. Say everything that moved, went out or changed bed. Never drop a day with `keep`; show its reason.
+3. `open`: two times are the first and last **start** of the visit, already without the length of the visit. `"light"` needs the sunset from position and date. No `open` = the stop cannot move.
+4. `before_min` is still empty for every airport: use `before_min` or `before_border_min` of `flights`. `dark` unknown counts as `avoid`.
+5. For Morocco use `utc_h`, not the clock of the phone.
+6. Show `variants` as "Altro aeroporto?", with what is lost and gained. The airport that is not named stays the one of the route. `replace` can change the number of days, and `months` can be fewer.
+7. **When a variant is chosen, do not show the `text` of the route: show the `text` of the variant.** The route names the old direction ("Da Stavanger ad Ålesund, senza mai tornare indietro", "si riparte da Queenstown, così non si torna mai indietro"). The same in the PDF, in shared texts and wherever the text of the route is repeated.
+8. Save typed flights and the variant `id` in the trip. New optional fields need new database rules. No flight number, no booking code.
+9. Under each night: `area`, `why`, `avoid`, `parking`, `only`, "book well ahead" in the months of `busy`, and a search link with `search`, dates and people. `busy` unknown does not mean that there is always room: do not write that. No `sleep` = say so, and still give the link. No commission code: Daniele asks a lawyer first.
+10. A night near the airport can use the `sleep` of the airport, which is not a base. It is not written yet for any airport: use the nearest base.
+11. Read the booking site's own rules on search links, and try every `search` on a real phone.
+12. Things to book: car days and hotel nights follow the adapted trip.
+
+Five smaller requests are in the section about New Zealand.

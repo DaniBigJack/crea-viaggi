@@ -125,7 +125,17 @@
       "ll": [
         59.022,
         6.041
-      ]
+      ],
+      "sleep": {
+        "area": "In paese",
+        "why": "Il parcheggio del Preikestolen è a circa 10 minuti d'auto, contro i 40 da Stavanger: si parte presto, prima della folla.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Jørpeland, Norvegia",
+        "sources": ["https://www.fjordnorway.com/en/see-and-do/preikestolen", "https://preikestolen365.com/parking-at-preikestolen/"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "odda",
@@ -133,7 +143,17 @@
       "ll": [
         60.069,
         6.546
-      ]
+      ],
+      "sleep": {
+        "area": "In centro, in fondo al fiordo",
+        "why": "È il centro del comune. Lofthus e Kinsarvik sono altri paesi più a nord, sullo stesso fiordo.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Odda, Norvegia",
+        "sources": ["https://en.wikivoyage.org/wiki/Ullensvang"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "bergen",
@@ -141,7 +161,17 @@
       "ll": [
         60.393,
         5.324
-      ]
+      ],
+      "sleep": {
+        "area": "Centro, vicino alla stazione",
+        "why": "Bryggen, il porto e la funicolare sono a piedi, e l'auto resta ferma. Non ci sono zone poco sicure.",
+        "avoid": null,
+        "parking": "In centro è vietato quasi dappertutto: si usa un garage, come il grande Bygarasjen, accanto alla stazione.",
+        "busy": [5, 6, 7, 8, 9],
+        "search": "Bergen, Norvegia",
+        "sources": ["https://en.wikivoyage.org/wiki/Bergen"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "flam",
@@ -149,7 +179,17 @@
       "ll": [
         60.8628,
         7.1134
-      ]
+      ],
+      "sleep": {
+        "area": "Flåm, vicino alla stazione, oppure Aurlandsvangen",
+        "why": "A Flåm treno e battello partono a due passi, ma di giorno ci sono le navi da crociera. Aurlandsvangen, a circa 10 km, è il centro del comune.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Flåm, Norvegia",
+        "sources": ["https://en.wikivoyage.org/wiki/Fl%C3%A5m"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "sogndal",
@@ -157,7 +197,17 @@
       "ll": [
         61.2296,
         7.1006
-      ]
+      ],
+      "sleep": {
+        "area": "In paese",
+        "why": "È il centro della zona del Sognefjord, ma piccolo: pochi alberghi e un paio di ristoranti.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Sogndal, Norvegia",
+        "sources": ["https://en.wikivoyage.org/wiki/Sogndal"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "loen",
@@ -165,7 +215,17 @@
       "ll": [
         61.871,
         6.849
-      ]
+      ],
+      "sleep": {
+        "area": "Loen, oppure Olden a 8 km",
+        "why": "Da Loen la funivia e il lago Lovatnet sono vicini; Olden è sulla strada del Briksdalsbreen. Sono due villaggi sul Nordfjord.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Loen, Norvegia",
+        "sources": ["https://en.wikivoyage.org/wiki/Olden_and_Loen", "https://www.fjordnorway.com/en/attractions/loen"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "geiranger",
@@ -173,7 +233,17 @@
       "ll": [
         62.1008,
         7.2059
-      ]
+      ],
+      "sleep": {
+        "area": "In paese",
+        "why": "Il villaggio ha 200 abitanti e pochi alberghi. Di giorno arrivano migliaia di persone con navi e pullman: la sera torna tranquillo.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Geiranger, Norvegia",
+        "sources": ["https://en.wikivoyage.org/wiki/Geiranger"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "andalsnes",
@@ -181,7 +251,17 @@
       "ll": [
         62.5675,
         7.687
-      ]
+      ],
+      "sleep": {
+        "area": "In paese, vicino alla stazione",
+        "why": "Il sentiero di Rampestreken parte da qui. Il paese è piccolo; ci sono alloggi anche nella valle di Romsdalen, a qualche chilometro.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Åndalsnes, Norvegia",
+        "sources": ["https://en.wikivoyage.org/wiki/%C3%85ndalsnes_and_Romsdal_valley", "https://www.fjordnorway.com/en/see-and-do/hike-to-rampestreken"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "alesund",
@@ -189,7 +269,17 @@
       "ll": [
         62.4723,
         6.1549
-      ]
+      ],
+      "sleep": {
+        "area": "In centro, tra le case liberty",
+        "why": "La città fu ricostruita in questo stile dopo l'incendio del 1904. Quasi tutti gli alberghi sono qui, con l'Aksla a piedi.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Ålesund, Norvegia",
+        "sources": ["https://en.wikivoyage.org/wiki/%C3%85lesund", "https://www.fjordnorway.com/en/see-and-do/aksla-viewpoint"],
+        "checked_at": "2026-12-24"
+      }
     }
   ],
   "hubs": [
@@ -430,7 +520,8 @@
       "https://www.viaggiaresicuri.it/find-country/country/NOR",
       "https://www.fjordnorway.com/en/frequently-asked-questions"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "border": false
   },
   "driving": {
     "rules": [
@@ -448,7 +539,8 @@
       "https://www.nasjonaleturistveger.no/en/routes/",
       "https://www.fjordnorway.com/en/frequently-asked-questions"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "dark": null
   },
   "emergency": {
     "numbers": [

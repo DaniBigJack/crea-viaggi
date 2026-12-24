@@ -43,7 +43,8 @@
         "https://en.wikipedia.org/wiki/Pre-Columbian_Gold_Museum",
         "https://en.wikipedia.org/wiki/National_Theatre_of_Costa_Rica"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:00", "14:30"]
     },
     {
       "id": "cr-museo-nazionale",
@@ -131,7 +132,8 @@
         "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
         "https://en.wikipedia.org/wiki/Iraz%C3%BA_Volcano"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["08:00", "13:30"]
     },
     {
       "id": "cr-cartago",
@@ -175,7 +177,8 @@
         "https://en.wikivoyage.org/wiki/Cartago_(Costa_Rica)",
         "https://en.wikipedia.org/wiki/Virgen_de_los_%C3%81ngeles"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["08:30", "15:30"]
     },
     {
       "id": "cr-orosi",
@@ -345,7 +348,8 @@
         "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
         "https://en.wikipedia.org/wiki/Los_Quetzales_National_Park"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["07:30", "13:30"]
     },
     {
       "id": "cr-arenal",
@@ -472,7 +476,8 @@
         "https://misticopark.com/tours/self-guided-hanging-bridges/",
         "https://misticopark.com/faq/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["06:00", "15:50"]
     },
     {
       "id": "cr-terme",
@@ -597,7 +602,8 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Zarcero"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "cr-monteverde",
@@ -725,7 +731,8 @@
         "https://www.visitcostarica.com/faq.md/attractions/manuel-antonio-national-park.md",
         "https://en.wikipedia.org/wiki/Manuel_Antonio_National_Park"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["07:00", "12:00"]
     },
     {
       "id": "cr-carara",

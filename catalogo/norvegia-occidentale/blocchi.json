@@ -43,7 +43,8 @@
         "https://preikestolen365.com/parking-at-preikestolen/",
         "https://en.wikipedia.org/wiki/Preikestolen"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-svandalsfossen",
@@ -155,7 +156,8 @@
       "sources": [
         "https://www.nasjonaleturistveger.no/en/routes/hardanger/latefossen/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-voringsfossen",
@@ -226,7 +228,8 @@
       "sources": [
         "https://www.nasjonaleturistveger.no/en/routes/hardanger/skjervsfossen/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-steinsdalsfossen",
@@ -260,7 +263,8 @@
       "sources": [
         "https://www.nasjonaleturistveger.no/en/routes/hardanger/steinsdalsfossen/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-bryggen",
@@ -301,7 +305,8 @@
         "https://www.fjordnorway.com/en/see-and-do/bryggen-in-bergen",
         "https://www.fjordnorway.com/en/attractions/bergen"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-floyen",
@@ -344,7 +349,8 @@
         "https://www.fjordnorway.com/en/see-and-do/floibanen-funicular",
         "https://www.floyen.no/en/floibanen/prices-and-ticket-types"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:00", "18:30"]
     },
     {
       "id": "no-flamsbana",
@@ -975,7 +981,8 @@
         "https://www.fjordnorway.com/en/see-and-do/hike-to-rampestreken",
         "https://www.fjordnorway.com/en/see-and-do/romsdalen-gondola"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-trollveggen",
@@ -1009,7 +1016,8 @@
       "sources": [
         "https://www.fjordnorway.com/en/see-and-do/trollveggen"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-aksla",
@@ -1049,7 +1057,8 @@
       "sources": [
         "https://www.fjordnorway.com/en/see-and-do/aksla-viewpoint"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     }
   ]
 }

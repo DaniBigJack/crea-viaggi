@@ -43,7 +43,8 @@
         "https://en.wikipedia.org/wiki/Kutubiyya_Mosque",
         "https://whc.unesco.org/en/list/331/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "any"
     },
     {
       "id": "ma-bahia",
@@ -85,7 +86,8 @@
         "https://e-services.minculture.gov.ma/fr/tickets/palais-bahia",
         "https://en.wikipedia.org/wiki/Bahia_Palace"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:00", "15:45"]
     },
     {
       "id": "ma-ben-youssef",
@@ -127,7 +129,8 @@
         "https://www.routard.com/fr/guide/afrique/maroc/marrakech/medina/medersa-ben-youssef",
         "https://en.wikipedia.org/wiki/Ben_Youssef_Madrasa"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:00", "17:00"]
     },
     {
       "id": "ma-majorelle",
@@ -171,7 +174,8 @@
         "https://www.jardinmajorelle.com/en/the-musee-pierre-berge-des-arts-berberes/",
         "https://en.wikipedia.org/wiki/Majorelle_Garden"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["08:00", "16:00"]
     },
     {
       "id": "ma-tombe-saadiane",
@@ -336,7 +340,8 @@
         "https://en.wikipedia.org/wiki/Tizi_n'Tichka",
         "https://www.roughguides.com/destinations/africa/morocco/southern-oases-routes/ziz-tafilalt/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "ma-telouet",
@@ -418,7 +423,8 @@
         "https://en.wikipedia.org/wiki/A%C3%AFt_Benhaddou",
         "https://en.wikivoyage.org/wiki/A%C3%AFt_Benhaddou"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "ma-atlas-studios",
@@ -1096,7 +1102,8 @@
         "https://en.wikivoyage.org/wiki/Essaouira",
         "https://e-services.minculture.gov.ma/fr/tickets/la-sqala-du-port"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:00", "14:00"]
     },
     {
       "id": "ma-essaouira-spiaggia",

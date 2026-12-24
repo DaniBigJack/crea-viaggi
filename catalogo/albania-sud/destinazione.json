@@ -37,11 +37,61 @@
   ],
   "airports": [{ "code": "TIA", "name": "Tirana", "ll": [41.415, 19.721] }],
   "bases": [
-    { "id": "berat", "name": "Berat", "ll": [40.705, 19.952] },
-    { "id": "permet", "name": "Përmet", "ll": [40.234, 20.352] },
-    { "id": "argirocastro", "name": "Argirocastro", "ll": [40.076, 20.139] },
-    { "id": "himare", "name": "Himarë", "ll": [40.102, 19.745] },
-    { "id": "tirana", "name": "Tirana", "ll": [41.328, 19.819] }
+    { "id": "berat", "name": "Berat", "ll": [40.705, 19.952],
+      "sleep": {
+        "area": "Mangalem o Gorica, i quartieri antichi",
+        "why": "Molte case tradizionali affittano camere. Mangalem sta sotto il castello; Gorica è dall'altra parte del fiume, oltre il ponte vecchio.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Mangalem, Berat, Albania",
+        "sources": ["https://en.wikivoyage.org/wiki/Berat"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "permet", "name": "Përmet", "ll": [40.234, 20.352],
+      "sleep": {
+        "area": "In paese",
+        "why": "È una cittadina piccola sul fiume Vjosa, con molti alloggi, taverne e bar.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Përmet, Albania",
+        "sources": ["https://en.wikivoyage.org/wiki/P%C3%ABrmet"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "argirocastro", "name": "Argirocastro", "ll": [40.076, 20.139],
+      "sleep": {
+        "area": "La città vecchia, sulla collina",
+        "why": "Bazar e castello sono a piedi, ma le strade di pietra sono ripide. La città nuova è in basso, nella valle.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Gjirokastër, Albania",
+        "sources": ["https://en.wikivoyage.org/wiki/Gjirokast%C3%ABr"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "himare", "name": "Himarë", "ll": [40.102, 19.745],
+      "sleep": {
+        "area": "In paese, vicino alla spiaggia di Spile",
+        "why": "Spile e Maraçi sono le spiagge del paese; Livadhi e Jali sono poco lontane. A luglio e agosto le spiagge albanesi sono piene, da settembre si svuotano.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Himarë, Albania",
+        "sources": ["https://en.wikivoyage.org/wiki/Himar%C3%AB", "https://en.wikivoyage.org/wiki/Albania"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "tirana", "name": "Tirana", "ll": [41.328, 19.819],
+      "sleep": {
+        "area": "Tra piazza Skanderbeg e Blloku",
+        "why": "Il centro si gira a piedi e Blloku è il quartiere dei locali. È una città tranquilla anche la sera tardi; si guarda dove si mettono i piedi.",
+        "avoid": null,
+        "parking": "È difficile: in centro si paga nei giorni feriali, dalle 7:30 alle 20. La soluzione semplice è il parcheggio sotto piazza Skanderbeg. Gli spazi gialli sono dei residenti.",
+        "busy": null,
+        "search": "Blloku, Tirana, Albania",
+        "sources": ["https://en.wikivoyage.org/wiki/Tirana"],
+        "checked_at": "2026-12-24"
+      } }
   ],
   "climate": {
     "base": "berat",
@@ -94,7 +144,8 @@
       "https://www.gov.uk/foreign-travel-advice/albania/entry-requirements",
       "https://www.gov.uk/foreign-travel-advice/albania/health"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "border": true
   },
   "driving": {
     "rules": [
@@ -106,7 +157,8 @@
       "Per il canyon dell'Osum si passa da Berat: le strade alternative hanno tratti sterrati."
     ],
     "sources": ["https://travel.gc.ca/destinations/albania", "https://www.albania-spirit.com/guides/driving-in-albania/"],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "dark": "avoid"
   },
   "emergency": {
     "numbers": [["112", "Numero unico di emergenza"], ["129", "Polizia"], ["127", "Ambulanza"], ["128", "Vigili del fuoco"]],
