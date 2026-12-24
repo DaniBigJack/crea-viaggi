@@ -2,12 +2,14 @@
 // Le regole sono in catalogo/FORMATO.md ("Flights"), i numeri in catalogo/regole.json ("flights"): margini prudenti nostri, non fatti su un aeroporto.
 // I minuti si contano dalla mezzanotte del giorno, nell'ora del posto: 26:30 è l'una e mezza della notte dopo.
 (function (root) {
+  const { prepA } = typeof module === 'object' ? require('./abbina.js') : root.Abbina;
   const min = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
   const ora = m => { const x = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
   const piu = (s, n) => new Date(Date.parse(s + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
   const giorniTra = (a, z) => Math.round((Date.parse(z + 'T00:00Z') - Date.parse(a + 'T00:00Z')) / 864e5);
   const su5 = m => Math.ceil(m / 5 - 1e-6) * 5, giu5 = m => Math.floor(m / 5 + 1e-6) * 5;
   const VICINA_MAX = 60;   // minuti di strada: oltre, la base più vicina non si può dire "vicino all'aeroporto"
+  const TARDI = 22 * 60, PRESTO = 8 * 60;   // in camera dopo le 22, o in aeroporto prima delle 8: si dorme nella zona accanto all'aeroporto, non nella base più vicina
 
   // Ore di differenza da UTC a mezzogiorno di quel giorno. utc_h vince sul telefono, che può avere fusi vecchi
   const scarti = {};
@@ -38,6 +40,16 @@
   // Il giorno 1 del viaggio, da quando si atterra
   const giorno1 = (arrivo, F) => volo(arrivo, F).giorno;
 
+  // Minuti e km tra due punti. Un letto accanto all'aeroporto (abbina.js) non è nella tabella: si conta dall'aeroporto, più il pezzo fin lì. null = non si sa
+  function strade(D, tempi) {
+    const n = Object.fromEntries(tempi.points.map((p, i) => [p, i])), da = k => (a, z) => {
+      if (a === z) return 0;
+      const A = D.bases[a]?.porto && D.bases[a], Z = D.bases[z]?.porto && D.bases[z], p = A?.porto || a, q = Z?.porto || z, m = p === q ? 0 : tempi[k][n[p]]?.[n[q]] ?? null;
+      return m == null ? null : m + (A?.[k] || 0) + (Z?.[k] || 0);
+    };
+    return { min: da('min'), km: da('km') };
+  }
+
   const sottoinsiemi = L => Array.from({ length: 1 << L.length }, (_, k) => L.filter((_, i) => !(k >> i & 1))).sort((a, b) => b.length - a.length);
   const permuta = L => L.length < 2 ? [L] : L.flatMap((x, i) => permuta([...L.slice(0, i), ...L.slice(i + 1)]).map(p => [x, ...p]));
   const meglio = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; };
@@ -45,7 +57,7 @@
   // Tutto quello che serve per provare le giornate di un percorso. days = da Abbina.adatta
   function officina({ days, tolte = [], route, D, tempi, regole, start }) {
     const F = regole.flights, L = regole.limits, dest = D.dest, vicino = L.local_min;
-    const n = Object.fromEntries(tempi.points.map((p, i) => [p, i])), strada = (a, z) => a === z ? 0 : tempi.min[n[a]]?.[n[z]] ?? null;
+    const strada = strade(D, tempi).min;
     const porto = c => dest.airports.find(x => x.code === c), IN = route.airport, OUT = route.airport_out || route.airport;
     const confine = dest.entry?.border !== false;   // non si sa = si conta il controllo passaporti
     const uscita = confine ? F.exit_border_min : F.exit_min, prima = c => porto(c).before_min ?? (confine ? F.before_border_min : F.before_min);
@@ -53,9 +65,10 @@
     const modo = g => g.vehicle || route.vehicle, auto = g => ['car', '4x4'].includes(modo(g));
     const lontano = Math.abs(scartoUTC(dest, start) - scartoUTC({ timezone: 'Europe/Rome' }, start)) >= F.far_h;
     const fuoriGia = tolte.filter(t => !t.b.optional).length;
-    // La base più vicina a un aeroporto. sleep dell'aeroporto non è ancora scritto da nessuna parte
+    // Dove si può dormire vicino a un aeroporto: la base più vicina, o la zona che il catalogo indica accanto all'aeroporto (se c'è)
     const vicina = c => { const x = dest.bases.map(b => [strada(c, b.id) ?? Infinity, b.id]).sort((a, b) => a[0] - b[0])[0]; return x && x[0] <= VICINA_MAX ? x[1] : null; };
-    const accanto = (c, base) => base === vicina(c) || (strada(c, base) ?? Infinity) <= vicino;
+    const zona = c => D.bases['notte-' + c] ? 'notte-' + c : null;
+    const accanto = (c, base) => base === vicina(c) || base === zona(c) || (strada(c, base) ?? Infinity) <= vicino;
     const luci = {}, luce = (g, dove) => luci[g + dove] ||= sole(dest, g, D.ll[dove]);
     // Da quando a quando può cominciare la visita. null = non si sa, quindi non si sposta
     const finestra = (b, s) => Array.isArray(b.open) ? b.open.map(min) : b.open === 'any' ? [0, Infinity] : b.open === 'light' ? [s.alba, s.tramonto - b.duration_h * 60] : null;
@@ -79,7 +92,7 @@
         const m = strada(da, z);
         if (m == null) return o.scritto || R?.ignoti.has(da + z) ? { m: 0, ignoto: da + z } : { no: 'strada' };
         if (a === true) { raw += m; return { m: m * F.slow, auto: true, che: da + z }; }
-        const navetta = [[da, z], [z, da]].some(([c, b]) => porto(c) && vicina(c) === b);
+        const navetta = [[da, z], [z, da]].some(([c, b]) => porto(c) && (vicina(c) === b || zona(c) === b));
         return m <= vicino || navetta || o.scritto ? { m: m * F.slow } : { no: 'auto' };
       };
       // La strada si fa con la luce se c'è un momento buono tra quando si può partire e quando si deve arrivare
@@ -216,10 +229,15 @@
 
     const spiega = ({ perse, K1, K2, base, altra }, cause) => Object.fromEntries(perse.map(x => [x.b.id, cause[sigla(base, altra, [...K1, x], K2)] || cause[sigla(base, altra, [...K1, x])] || cause[sigla(base, altra, K1, [...K2, x])] || null]));
 
+    // Vicino all'aeroporto si dorme nella base più vicina, o nella zona accanto se è tardi o presto (male).
+    // Il letto del percorso resta, salvo quando è lontano e quel volo farebbe viaggiare nel cuore della notte (notte)
+    const scomodo = (c, base, suo, male, notte) => base === zona(c) ? 0 : +(suo ? notte && strada(c, base) > vicino : male);
+    const letti = (c, g) => [...new Set([g.base, vicina(c), zona(c)])].filter(Boolean);
+
     // ——— andata ———
     function arrivo(gg, T, o) {
-      const fuori = T + uscita, [g1, g2] = gg, inAuto = auto(g1), notte = vicina(IN), basi = [...new Set([g1.base, notte])].filter(Boolean);
-      let bene = null, motivo = null; const cause = {};
+      const fuori = T + uscita, [g1, g2] = gg, inAuto = auto(g1), basi = letti(IN, g1);
+      let bene = null, motivo = null, notte = false; const cause = {};
       const max = lontano ? F.drive_h_far : F.drive_h, d1 = start, d2 = piu(start, 1), T1 = luoghi(g1), T2 = luoghi(g2);
       T1.forEach(x => x.g ??= 0); T2.forEach(x => x.g ??= 1);
       for (const base of basi) for (const domani of inAuto ? [false, true] : [false]) {
@@ -243,20 +261,21 @@
             const nuovi = [orario(h1, r1, { domani: null }), { ...orario(h2, r2), da: s2 }, ...gg.slice(2)];
             const z = sistema(nuovi, via, x => gg.map((_, j) => j).filter(j => j > x.g && j < gg.length - 1), o); if (!z) continue;
             if (nonFac(z.perse) + fuoriGia > regole.matching.removed_max) { motivo ||= 'troppe'; continue; }
-            const costo = [nonFac(z.perse), z.perse.length, base === g1.base ? 0 : 1, presti(h2, r2), z.mosse.length, domani ? 1 : 0, ritardi(h1, r1) + ritardi(h2, r2) + z.spinte];
+            const tardi = r1.fine > TARDI, male = scomodo(IN, base, base === g1.base && !g1.nuova, tardi, tardi); if (male && base === g1.base) notte = true;
+            const costo = [nonFac(z.perse), z.perse.length, male, base === g1.base ? 0 : 1, presti(h2, r2), z.mosse.length, domani ? 1 : 0, ritardi(h1, r1) + ritardi(h2, r2) + z.spinte, base === zona(IN) ? 1 : 0];
             if (!bene || meglio(costo, bene.costo)) bene = { costo, ...z, K1, K2, altra: domani, base, letto: base !== g1.base, domani, fuori, parte: fuori + (inAuto && !domani ? F.car_out_min : 0), tramonto: r1.tramonto };
           }
         }
       }
-      return bene ? { ...bene, perche: spiega(bene, cause) } : { no: motivo || 'tardi' };
+      return bene ? { ...bene, notte: notte && bene.base === zona(IN), perche: spiega(bene, cause) } : { no: motivo || 'tardi' };
     }
 
     // ——— ritorno: lo stesso, all'indietro ———
     function ritorno(gg, T, o) {
-      const N = gg.length, g1 = gg[N - 2], g2 = gg[N - 1], inAuto = auto(g2), notte = vicina(OUT), basi = [...new Set([g1.base, notte])].filter(Boolean), s1 = inizio(gg, N - 2);
+      const N = gg.length, g1 = gg[N - 2], g2 = gg[N - 1], inAuto = auto(g2), basi = letti(OUT, g1), s1 = inizio(gg, N - 2);
       const d1 = piu(start, N - 2), d2 = piu(start, N - 1), T1 = luoghi(g1), T2 = luoghi(g2);
       T1.forEach(x => x.g ??= N - 2); T2.forEach(x => x.g ??= N - 1);
-      let bene = null, motivo = null; const cause = {};
+      let bene = null, motivo = null, notte = false; const cause = {};
       for (const base of basi) for (const sera of inAuto ? [false, true] : [false]) {
         if (sera && !accanto(OUT, base)) continue;
         for (const K1 of sottoinsiemi(T1)) {
@@ -279,12 +298,13 @@
             const nuovi = [...gg.slice(0, N - 2), { ...orario(ok.h1, ok.r1), domani: ok.r2.parte + 1440, sera }, { ...orario(ok.h2, ok.r2), da: ok.r1.stato, ferma: ok.r2.ferma }];
             const z = sistema(nuovi, via, x => gg.map((_, j) => j).filter(j => j > 0 && j < x.g).reverse(), o); if (!z) continue;
             if (nonFac(z.perse) + fuoriGia + (o.gia || 0) > regole.matching.removed_max) { motivo ||= 'troppe'; continue; }
-            const costo = [nonFac(z.perse), z.perse.length, base === g1.base ? 0 : 1, presti(ok.h2, ok.r2), z.mosse.length, sera ? 1 : 0, ritardi(ok.h1, ok.r1) + ritardi(ok.h2, ok.r2) + z.spinte];
+            const male = scomodo(OUT, base, base === g1.base && !g1.nuova, T - prima(OUT) < PRESTO, ok.r2.parte < min(F.night_until)); if (male && base === g1.base) notte = true;
+            const costo = [nonFac(z.perse), z.perse.length, male, base === g1.base ? 0 : 1, presti(ok.h2, ok.r2), z.mosse.length, sera ? 1 : 0, ritardi(ok.h1, ok.r1) + ritardi(ok.h2, ok.r2) + z.spinte, base === zona(OUT) ? 1 : 0];
             if (!bene || meglio(costo, bene.costo)) bene = { costo, ...z, K1, K2, altra: sera, base, letto: base !== g1.base, sera, ferma: ok.r2.ferma, entro: T - prima(OUT), auto: sera ? null : inAuto ? Math.min(T - prima(OUT), min(F.car_desk_until)) - F.car_in_min : null, tramonto: ok.r2.tramonto };
           }
         }
       }
-      return bene ? { ...bene, perche: spiega(bene, cause) } : { no: motivo || 'volo' };
+      return bene ? { ...bene, notte: notte && bene.base === zona(OUT), perche: spiega(bene, cause) } : { no: motivo || 'volo' };
     }
 
     // ——— le date: una notte in più o un giorno in meno ———
@@ -293,8 +313,8 @@
       if (!diff) return [{ gg: scritti }];
       const a = vicina(IN), z = vicina(OUT), ult = scritti[scritti.length - 1], pen = scritti[scritti.length - 2];
       if (diff === 1) return [
-        z && { in: 'fine', dove: z, gg: [...scritti.slice(0, -1), { ...ult, base: z, nuova: true, kind: 'transfer', title: pen.base === z ? `Un giorno in più a ${nome(z)}` : `Verso ${nome(z)}`, plan_b: undefined }, { title: 'Rientro da ' + porto(OUT).name, art: 'rientro', base: null, kind: 'departure', programma: [], i: scritti.length, nuova: true, da: { pos: z, auto: auto(ult) } }] },
-        a && { in: 'inizio', dove: a, gg: [{ title: 'Arrivo e notte a ' + nome(a), art: 'arrivo', base: a, kind: 'arrival', programma: [], i: -1, nuova: true }, { ...scritti[0], nuova: true, da: { pos: a, auto: true }, title: /arriv/i.test(scritti[0].title) ? `Verso ${nome(scritti[0].base)}` : scritti[0].title }, ...scritti.slice(1)] }
+        z && { in: 'fine', dove: z, gg: [...scritti.slice(0, -1), { ...ult, base: z, nuova: true, kind: 'transfer', title: pen.base === z ? `Un giorno in più ${prepA(nome(z))} ${nome(z)}` : `Verso ${nome(z)}`, plan_b: undefined }, { title: 'Rientro da ' + porto(OUT).name, art: 'rientro', base: null, kind: 'departure', programma: [], i: scritti.length, nuova: true, da: { pos: z, auto: auto(ult) } }] },
+        a && { in: 'inizio', dove: a, gg: [{ title: `Arrivo e notte ${prepA(nome(a))} ${nome(a)}`, art: 'arrivo', base: a, kind: 'arrival', programma: [], i: -1, nuova: true }, { ...scritti[0], nuova: true, da: { pos: a, auto: true }, title: /arriv/i.test(scritti[0].title) ? `Verso ${nome(scritti[0].base)}` : scritti[0].title }, ...scritti.slice(1)] }
       ].filter(Boolean);
       if (diff === -1) return scritti.flatMap((g, i) => i && i < scritti.length - 1 && g.base && g.base === scritti[i - 1].base && !g.keep && !luoghi(g).some(x => copertina(x.b)) ? [{ meno: g, gg: scritti.filter((_, j) => j !== i) }] : []);
       return [];
@@ -313,7 +333,7 @@
           if (T.arrivo != null) { a = arrivo(gg, T.arrivo, { buio: b }); if (a.no) { no = { no: a.no, dove: 'arrivo' }; continue; } gg = a.gg; }
           if (T.rientro != null) { z = ritorno(gg, T.rientro, { buio: b, gia: a ? nonFac(a.perse) : 0 }); if (z.no) { no = { no: z.no, dove: 'rientro' }; continue; } gg = z.gg; }
           if (!aperto(gg)) { no = { no: 'mese' }; continue; }
-          const saltate = l.meno ? luoghi(l.meno) : [], costo = [0, 1, 2, 3, 4, 5, 6].map(k => (a?.costo[k] || 0) + (z?.costo[k] || 0) + (k === 0 ? nonFac(saltate) : k === 1 ? saltate.length : 0));
+          const saltate = l.meno ? luoghi(l.meno) : [], costo = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => (a?.costo[k] || 0) + (z?.costo[k] || 0) + (k === 0 ? nonFac(saltate) : k === 1 ? saltate.length : 0));
           if (!bene || meglio(costo, bene.costo)) bene = { ...l, gg, a, z, costo, buio: b, saltate, primaBase: l.gg[0].base, ultimaBase: l.gg[l.gg.length - 2].base, perse: [...(a?.perse || []), ...(z?.perse || [])] };
         }
         if (bene || buio === 'never' || buio === 'ok') break;
@@ -367,11 +387,12 @@
     const quale = i => `giorno ${i + 1} (${giorno(data(i))})`;
     if (T.arrivo >= 1440) frasi.push(`Atterrate di notte: il giorno 1, e la prima notte in albergo, sono ${con('il', O.start)}.`);
     if (T.rientro >= 1440) frasi.push(`Decollate di notte: l'ultimo giorno è ${con('il', data(N - 1))}.`);
-    if (S.in) frasi.push(`Un giorno in più, ${S.in === 'inizio' ? 'appena arrivati: la prima' : 'alla fine: l\'ultima'} notte è a ${nome(S.dove)}.`);
+    const a_ = b => `${prepA(nome(b))} ${nome(b)}`, letto = b => a_(b).replace(' (aeroporto)', '') + (b === S.dove ? '' : ', vicino all\'aeroporto');
+    if (S.in) frasi.push(`Un giorno in più, ${S.in === 'inizio' ? 'appena arrivati: la prima' : 'alla fine: l\'ultima'} notte è ${letto(gg[S.in === 'inizio' ? 0 : N - 2].base)}.`);
     if (S.meno) frasi.push(`Un giorno in meno: si salta "${S.meno.title}"${S.saltate.length ? ` (${nomi(S.saltate)})` : ''}.`);
-    if (a?.letto) frasi.push(`La prima notte è a ${nome(a.base)}, vicino all'aeroporto, e non a ${nome(S.primaBase)}.`);
+    if (a?.letto && S.in !== 'inizio') frasi.push(`La prima notte è ${letto(a.base)}, e non ${a_(S.primaBase)}${a.notte ? ': ci arrivereste troppo tardi' : ''}.`);
     if (a?.domani) frasi.push(`L'auto si ritira la mattina dopo, ${con('il', data(1))}: ${a.fuori > min(F.car_desk_until) ? 'quando uscite dall\'aeroporto il noleggio può essere chiuso' : 'il giorno dell\'arrivo guidereste con il buio'}.`);
-    if (z?.letto) frasi.push(`L'ultima notte è a ${nome(z.base)}, vicino all'aeroporto, e non a ${nome(S.ultimaBase)}.`);
+    if (z?.letto && S.in !== 'fine') frasi.push(`L'ultima notte è ${letto(z.base)}, e non ${a_(S.ultimaBase)}${z.notte ? ': per il volo partireste nel cuore della notte' : ''}.`);
     if (z?.sera) frasi.push(`L'auto si riconsegna il giorno prima del volo, ${con('il', data(N - 2))}.`);
     const days = gg.map((g, i) => {
       const { scritta, orari, da, fine, partenza, ferma, tocca, sera, domani, parte, nuova, i: era, ...d } = g;
@@ -389,7 +410,8 @@
       const estremo = i === 0 || i === N - 1, letto = prima && prima.base !== d.base, cambia = via.length || letto || programma.some(x => x.auto);
       const out = { ...d };
       if (nuova || programma.length !== prima.programma.length || via.length || letto) delete out.drive_h;   // contava altre tappe
-      if (via.length || letto && i < N - 1 && !nuova) out.title = i === 0 ? `Arrivo e notte a ${nome(d.base)}` : i === N - 1 ? 'Rientro da ' + porto(OUT).name : letto || prima.base !== gg[i - 1].base ? `Verso ${nome(d.base)}` : `${nome(d.base)} e dintorni`;
+      if (via.length || letto && i < N - 1 && !nuova) out.title = i === 0 ? `Arrivo e notte ${a_(d.base)}` : i === N - 1 ? 'Rientro da ' + porto(OUT).name : letto || prima.base !== gg[i - 1].base ? `Verso ${nome(d.base)}` : `${nome(d.base)} e dintorni`;
+      if (S.in && d.base !== S.dove && i === (S.in === 'inizio' ? 0 : N - 2)) out.title = i ? `Verso ${nome(d.base)}` : `Arrivo e notte ${a_(d.base)}`;
       // Il piano B parla del giorno com'era: resta se c'è ancora qualcosa che dipende dal tempo
       const altroModo = i === 0 && (a?.domani || a?.letto) || i === N - 1 && (z?.sera || z?.letto);
       if ((altroModo || cambia && (estremo || via.length)) && !programma.some(x => (x.b || x.l)?.weather)) delete out.plan_b;
@@ -421,6 +443,6 @@
   }
   const tutte = (x, dove, intere) => { const O = officina(x); return buoni(O, 0, dove, {}, intere); };
 
-  const api = { adatta, tutte, fasce, elenco, officina, sole, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, MOTIVI };
+  const api = { adatta, tutte, fasce, elenco, officina, sole, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, strade, MOTIVI };
   if (typeof module === 'object') module.exports = api; else root.Voli = api;
 })(this);

@@ -21,7 +21,9 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   // ——— il secondo conto ———
   function controlla(x, V, r) {
     const { D, route, tempi } = x, guai = [], no = (c, m) => c || guai.push(m), n = Object.fromEntries(tempi.points.map((p, i) => [p, i]));
-    const strada = (a, z) => a === z ? 0 : tempi.min[n[a]][n[z]], IN = route.airport, OUT = route.airport_out || IN, detto = r.frasi.join(' ');
+    // Un letto accanto all'aeroporto conta come l'aeroporto, più il pezzo fin lì
+    const porto = p => D.bases[p]?.porto, strada = (a, z) => { if (a === z) return 0; const p = porto(a) || a, q = porto(z) || z; return (p === q ? 0 : tempi.min[n[p]][n[q]]) + (porto(a) ? D.bases[a].min : 0) + (porto(z) ? D.bases[z].min : 0); };
+    const IN = route.airport, OUT = route.airport_out || IN, detto = r.frasi.join(' ');
     const confine = D.dest.entry.border !== false, prima = D.dest.airports.find(a => a.code === OUT).before_min ?? (confine ? F.before_border_min : F.before_min), mai = D.dest.driving.dark === 'never', vecchi = ids(x.days), nuovi = ids(r.days);
     const auto = d => ['car', '4x4'].includes(d.vehicle || route.vehicle), T1 = V.arrivo && O.volo(V.arrivo, F).min, T2 = V.rientro && O.volo(V.rientro, F).min;
     no(new Set(nuovi).size === nuovi.length && nuovi.every(b => vecchi.includes(b)), 'tappe doppie o inventate');
@@ -29,8 +31,11 @@ const min = O.min, due = n => String(n).padStart(2, '0');
     no(nuovi.some(b => D.blocks[b].photo === route.photo), 'copertina persa');
     const tieni = x.days.filter(d => d.keep).map(d => d.title); no(tieni.every(t => r.days.some(d => d.title === t || d.keep)), 'giorno da tenere saltato');
     for (const b of nuovi) { const i = x.days.findIndex(d => d.tappe.some(t => t.b.id === b)), j = r.days.findIndex(d => d.tappe.some(t => t.b.id === b)); if (r.giorni === r.previsti && i !== j) no(detto.includes(D.blocks[b].name), 'spostata senza dirlo: ' + b); }
-    if (r.giorni === r.previsti) r.days.forEach((d, i) => { if (d.base !== x.days[i].base) no(/notte è a/.test(detto), 'letto cambiato senza dirlo'); });
+    if (r.giorni === r.previsti) r.days.forEach((d, i) => { if (d.base !== x.days[i].base) no(/notte è ad? /.test(detto), 'letto cambiato senza dirlo'); });
     const N = r.days.length; no(N === r.giorni, 'giorni ' + N);
+    // Un letto cambiato, con l'aeroporto prima delle 8 o la camera dopo le 22, sta nella zona accanto all'aeroporto, se il catalogo la dice
+    const Z = D.bases['notte-' + OUT], u = r.days[N - 2].base, uVecchio = x.days.at(-2).base;
+    if (T2 != null && T2 - prima < 8 * 60 && Z && u !== uVecchio) no(u === Z.id, `prima delle 8 in aeroporto, ma si dorme a ${u}`);
     let hotel = null;
     // Solo i giorni vicino ai voli, che sono quelli toccati, e quelli dove è arrivata una tappa
     r.days.forEach((d, i) => {
@@ -89,11 +94,20 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   r = fai(x, '16:00', '15:00', 1); prova('  e infatti: prima notte a Reykjavík, niente perso', r.ok && r.days.length === 12 && !r.perse.length && r.days[0].base === 'reykjavik' && dove(r, 'is-vidgelmir') === 2, r.frasi);
   r = fai(caso('is-ring-road', 9, 15), '16:00'); prova('  a metà settembre sarebbe buio: prima notte a Reykjavík', r.ok && r.days[0].base === 'reykjavik' && r.days[1].base === 'budardalur', r.frasi);
   x = caso('cr-vulcano-nuvole-pacifico', 2); r = fai(x, null, '09:30');
-  prova('B. Costa Rica alle 09:30: ultima notte vicino all\'aeroporto, auto resa la sera prima, niente perso', r.ok && r.days[6].base === 'san-jose' && r.taxi.rientro && r.volo.rientro.entro === '06:30' && !r.perse.length && dove(r, 'cr-manuel-antonio') === 7, r.frasi);
+  prova('B. Costa Rica alle 09:30: ultima notte vicino all\'aeroporto, auto resa la sera prima, niente perso', r.ok && r.days[6].base === 'notte-SJO' && r.taxi.rientro && r.volo.rientro.entro === '06:30' && !r.perse.length && dove(r, 'cr-manuel-antonio') === 7, r.frasi);
   r = fai(x, null, '14:00'); prova('  alle 14:00 il viaggio resta com\'è', r.ok && !r.cambia && JSON.stringify(ids(r.days)) === JSON.stringify(ids(x.days)), r.frasi);
   r = fai(caso('no-settimana-dei-fiordi', 7), '19:00'); prova('Bergen alle 19:00: Bryggen e il Fløyen si vedono il giorno 6', r.ok && dove(r, 'no-bryggen') === 6 && dove(r, 'no-floyen') === 6 && !r.perse.length, r.frasi);
   r = fai(caso('al-canyon-riviera', 7), '16:00'); prova('Albania alle 16:00: Berat, la copertina, passa alla sera del giorno 2', r.ok && dove(r, 'al-berat') === 2, r.frasi);
   r = fai(caso('is-selvaggia', 7), '10:00'); prova('Islanda selvaggia: non funziona, si dice perché e si propone una notte in più', !r.ok && r.offerta && r.perche.length > 20, r);
+
+  // ——— la notte accanto all'aeroporto (sleep dell'aeroporto) ———
+  x = caso('is-ring-road', 7); r = fai(x, null, '07:30');
+  prova('volo presto da Keflavík: ultima notte lì e non a Reykjavík, e si dice perché', r.ok && r.days.at(-2).base === 'notte-KEF' && r.frasi.some(f => /è a Keflavík, vicino all'aeroporto, e non a Reykjavík: per il volo/.test(f)), r.frasi);
+  r = fai(x, null, '11:00'); prova('  con un volo più tardi si resta a Reykjavík', r.ok && r.days.at(-2).base === 'reykjavik', r.frasi);
+  r = fai(x, '23:00', '15:00', 1); prova('  atterraggio alle 23 e una notte in più: la prima è a Keflavík, detta una volta sola', r.ok && r.days.length === 12 && r.days[0].base === 'notte-KEF' && r.days[0].title === 'Arrivo e notte a Keflavík' && r.frasi.filter(f => /notte è a/.test(f)).length === 1, [r.frasi, r.days?.[0].title]);
+  r = fai(caso('cr-vulcano-nuvole-pacifico', 2), null, '12:00'); prova('  non serve se in aeroporto si va dopo le 8', r.ok && r.days[6].base !== 'notte-SJO', r.frasi);
+  x = JSON.parse(JSON.stringify(caso('cr-vulcano-nuvole-pacifico', 2))); x.days.forEach(d => { d.tappe = d.programma.filter(t => t.b); }); delete x.D.bases['notte-SJO']; r = fai(x, null, '09:30');
+  prova('  se il catalogo non dice dove, vale la base più vicina', r.ok && r.days[6].base === 'san-jose', r.frasi);
 
   // ——— date ———
   x = caso('hr-laghi-canyon', 7); r = O.adatta(x, { arrivo: '2027-07-11T01:30' });
