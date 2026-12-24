@@ -326,6 +326,10 @@ While the trip is on (`phase() === 'during'` in `app.js`, on the clock of the pl
 - To try another date: `ls('sim')` as before, or a fake clock in Playwright (`page.clock.setFixedTime`).
 - Without network the weather line is empty and the rest is the same.
 
+### Light, midnight sun and polar night
+
+`sun()` in `app.js` gives sunrise, sunset and hours of light; `luce(d)` turns them into words for the three places that show them (day cards, the line of the night, the day view during the trip). The PDF shows no light. Where the sun does not set: "Non cala" and "resta chiaro anche di notte". Where it does not rise (north of about 67.4° in December): "Non sorge", plus the hours of blue light, from the civil twilight (sun less than 6° below the horizon), or "buio anche a mezzogiorno". With less than 5 hours of sun one line says from when to when it is light, because the hours of sun alone look too few. All computed, nothing from a source. Tested every day of a year from 65.6° to 78.2° north. In `voli.js` `sole()` already had both cases: with no sunrise every hour counts as dark for who drives.
+
 ### What to book and when
 
 Info opens with "Che cosa prenotare e quando" instead of one long list, and the PDF too. `todo` in `componi.js` gives each thing a group (`q` in the fourth element), `gruppiTodo()` in `app.js` writes them:
