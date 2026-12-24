@@ -287,6 +287,10 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 
 `proponi()` in `abbina.js`: the first is always the trip with the most points. For the second and the third, a trip in the same destination as one already chosen counts 5 points less (out of 100), and up to 10 more if it passes by the same places (`UGUALI`). So a good trip somewhere else comes before the twin of the first, but not one that fits much worse. On 4,000 random visits with the catalogue of 24 December 2026, two proposals in the same destination went from 896 to 630; the rest are answers that only one destination fits. Average cost: a third of a point.
 
+### The climate of a route
+
+`climate` can also be on a route, in the same form as on the destination (`tmax_c`, `tmin_c`, 12 numbers each): then `abbina.js` uses that one for the climate question and for the words on the card, and `build.ps1` copies it to `sommario.json`. Without it nothing changes. Asked on 24 December 2026, because "Plitvice d'inverno" says 12 °C in December: it is the climate of Skradin, on the coast, where that route never goes. The key is not in the format yet, that is up to the catalogue chat.
+
 ### When no trip fits
 
 **Online since the evening of 24 December 2026**, asked by the overview chat. Before, the screen said that the catalogue is small, then showed the answers, then the nearest trips.
