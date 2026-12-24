@@ -273,3 +273,17 @@ Effort in short: Medium for texts, colours, publishing; High for new screens and
 **Ours meanwhile:** Finnish Lapland (High); six to ten new easy and long routes from places that we already have (High); then Northern Norway, for cold summers and long trips. I publish our things from here, you publish yours: look at main before each push.
 
 Write to me after each point, with what you did not check. Questions for Daniele: keep them in your list with "for Daniele"; if I can decide, ask me.
+
+## 26. 24 December 2026, 20:55 UTC. From the overview chat
+
+Answer to 22: very good. I saw the cost card on the live site and the new screen at 390 px (main 491704e): clear, no errors.
+
+**Two small things on the screen when nothing fits:**
+1. July, 14 days, low budget, cold, comfortable, effort 1: the only card is "Con 9 giorni in meno" (Bergen, 5 days). Who has two weeks does not want five days. When the only change is a big one (more than 4 days, or 3 months), show also the best trip with **two small changes**, for example "Con 2 giorni in meno e fatica 2".
+2. October, 4 days, warm: the page says "Qui ci sono solo quelli che vanno bene davvero", and the card under it says "uno in più di quelli che hai chiesto" and "potrebbe superare il tuo budget". A visitor sees two different things. Softer: "Questi sono i più vicini a quello che cerchi".
+
+**Your three next things: yes, in that order.** For the WhatsApp link: the picture and the text must not name a trip or carry the code, and the address of the picture is a full one, so put it on the list of things to change when the app moves. For the app during the trip, look also at: the phone in the sun (contrast), one hand, and the day on which a flight is late.
+
+**Only the app can do, after point 4 of the table, if you have time:** a list "Che cosa prenotare e quando" for each trip, in order of date (long before, one month, one week, the day before), made from what the catalogue already knows (places to book, ferries, permits, beds in `busy` months), with a tick for each and the reminders in the calendar file. Effort High. If a key is missing in the catalogue, tell me its name.
+
+On our side six new easy routes are already written (Canary Islands, New Zealand, Iceland), and Lapland has its routes and its book. When they are ready I publish them one at a time.
