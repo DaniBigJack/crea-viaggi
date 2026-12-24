@@ -46,6 +46,7 @@
       "checked_at": "2026-12-24" }],
   "bases": [
     { "id": "smoljanac", "name": "Smoljanac", "ll": [44.941, 15.653],
+      "bed": { "eur": [51, 70], "sources": ["https://travelplitvice.com/blog/plitvice-lakes-on-a-budget", "https://bookiscout.com/guides/plitvice-budget"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "I villaggi intorno al parco di Plitvice",
         "why": "Molti abitanti affittano camere e appartamenti. Mukinje e Jezerce sono a piedi dall'ingresso 2; altri visitatori dormono a Rakovica, a nord, o a Korenica.",
@@ -57,6 +58,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "skradin", "name": "Skradin", "ll": [43.818, 15.923],
+      "bed": { "eur": [78, 118], "sources": ["https://bookiscout.com/hr/guides/krka-prices", "https://splendid.hr/guides/croatia-travel-costs/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese",
         "why": "Dentro il parco della Krka non ci sono alloggi. Skradin è un bel paese, e da lì si entra con il battello. L'altra scelta è il villaggio di Lozovac.",
@@ -68,6 +70,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "slunj", "name": "Slunj", "ll": [45.114, 15.585],
+      "bed": { "eur": [106, 122], "sources": ["https://laganini.com/en/accommodation/slunj-rastoke", "https://www.spektar-putovanja.hr/hrvatska-slunj-hotel-mirjana-rastoke/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Vicino a Rastoke, il quartiere dei mulini",
         "why": "Il paese è piccolo, e Rastoke con le sue cascate è la parte più nota.",
@@ -79,6 +82,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "lokve", "name": "Lokve", "ll": [45.358, 14.751],
+      "bed": { "eur": 64, "sources": ["https://www.np-risnjak.hr/en/board-and-lodging/", "https://contimonti.com/smjestaj/apartmani/ad/gorski-kotar-i-lika/apartman-anna"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Lokve, oppure Delnice",
         "why": "Lokve è un piccolo paese in una valle tra i monti, vicino a un lago. Delnice, a circa 6 km, è il centro del Gorski kotar: ha altri alloggi e un supermercato grande.",
@@ -90,6 +94,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "zagabria", "name": "Zagabria", "ll": [45.813, 15.977],
+      "bed": { "eur": 89, "sources": ["https://bookiscout.com/guides/zagreb-cost-guide", "https://gotripzi.com/destinations/zagreb-hr/cost"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Donji grad, la città bassa",
         "why": "Ristoranti, locali e luoghi da vedere sono quasi tutti tra la città bassa e la città alta, e si gira a piedi. Zagabria è molto sicura; un po' di attenzione in stazione.",
@@ -101,6 +106,13 @@
         "checked_at": "2026-12-24"
       } }
   ],
+  "prices": {
+    "high": [7, 8],
+    "car": { "eur": [35, 55], "sources": ["https://viabalkan.world/croatia/car-rental-tips", "https://www.avaxrent.com/blog/is-it-worth-renting-a-car-in-croatia"], "checked_at": "2026-12-24" },
+    "car_big": { "eur": [50, 80], "sources": ["https://viabalkan.world/croatia/car-rental-tips"], "checked_at": "2026-12-24" },
+    "fuel": { "eur": 1.59, "sources": ["https://www.fuel-prices.eu/weekly/2026-11-30/"], "checked_at": "2026-12-24" },
+    "food": { "eur": 40, "sources": ["https://winiety24.eu/en/artykul/food-prices-croatia-2026", "https://croatiawise.com/prices-in-croatia.html"], "checked_at": "2026-12-24" }
+  },
   "climate": {
     "base": "skradin",
     "tmax_c": [11, 13, 16, 19, 23, 30, 32, 33, 27, 22, 16, 12],

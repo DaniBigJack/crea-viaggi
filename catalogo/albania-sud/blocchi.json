@@ -322,7 +322,7 @@
       "difficulty": 1,
       "wild": 3,
       "cost_eur": 0,
-      "cost_note": "Il passo è gratuito; la galleria sotto la montagna è a pagamento.",
+      "cost_note": "Il passo è gratuito. A ottobre 2026 anche la galleria sotto la montagna non si paga: un pedaggio è previsto, ma senza una data.",
       "optional": false,
       "weather": true,
       "warning": "D'inverno la neve può chiudere il passo.",
@@ -331,8 +331,8 @@
       "art": "passo",
       "chapter": "llogara",
       "level": "researched",
-      "sources": ["https://en.wikipedia.org/wiki/Llogara_Pass", "https://en.wikipedia.org/wiki/Llogara_Tunnel"],
-      "checked_at": "2026-12-23",
+      "sources": ["https://en.wikipedia.org/wiki/Llogara_Pass", "https://en.wikipedia.org/wiki/Llogara_Tunnel", "https://himara.net/blog/albania-tolls-and-tunnel-fees"],
+      "checked_at": "2026-12-24",
       "open": "light"
     },
     {

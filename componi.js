@@ -1,7 +1,7 @@
 // Da un percorso del catalogo e una data di partenza al viaggio completo, nel formato di app.js (window.TRIP). Senza AI e senza rete.
 // Non inventa niente: ogni luogo, prezzo, orario e numero arriva dal catalogo; quello che manca diventa "Da verificare".
 (function (root) {
-  const A = typeof module === 'object' ? require('./abbina.js') : root.Abbina, O = typeof module === 'object' ? require('./voli.js') : root.Voli;
+  const A = typeof module === 'object' ? require('./abbina.js') : root.Abbina, O = typeof module === 'object' ? require('./voli.js') : root.Voli, Costi = typeof module === 'object' ? require('./costi.js') : root.Costi;
   const piu = (s, n) => new Date(Date.parse(s + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
   const mese = s => Number(s.slice(5, 7));
   const data = (s, o = { day: 'numeric', month: 'long' }) => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { ...o, timeZone: 'UTC' });
@@ -88,16 +88,44 @@
     });
   }
 
+  // Il percorso con quello che serve per calcolarne il costo (route.cost). I km sono quelli del percorso com'è scritto, anche se poi si toglie una tappa
+  function prezza(route, D, tempi, vicino) {
+    const giorni = route.days.map(d => ({ ...d, programma: d.stops.map(s => s.link ? { l: D.links[s.link], back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block] }) }));
+    return { ...route, cost: Costi.scheda(route, D, guida(giorni, route, D, tempi, vicino).filter(g => AUTO.includes(g.modo)).reduce((s, g) => s + g.km, 0)) };
+  }
+
+  // Il costo a parole, uguale nell'anteprima, nel viaggio e nel PDF. route e days: il percorso già prezzato e i giorni veri, che con i voli possono essere uno in più o in meno.
+  // null se manca un prezzo: non si indovina
+  const PARTI = { noleggio: 'Auto a noleggio', strada: 'Carburante, pedaggi e parcheggi', letti: 'Letti', cibo: 'Cibo', biglietti: 'Ingressi e biglietti' };
+  function costo(route, days, D, m, n, K) {
+    const eur = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €', cose = days.flatMap(d => d.programma).map(x => x.b || x.l).filter(Boolean);
+    const x = Costi.calcola(route, D, { mese: m, persone: n, biglietti: cose.reduce((s, y) => s + (y.cost_eur || 0), 0) }, K); if (!x) return null;
+    const [anno, quando] = x.data.split('-'), senza = cose.some(y => y.cost_eur == null), voi = n === 1 ? 'una persona' : n + ' persone';
+    return {
+      giorno: `Circa ${eur(x.giorno)} al giorno a persona`, tutto: `In tutto circa ${eur(x.persona)}${n > 1 ? ` a testa, ${eur(x.tutti)} per ${voi}` : ''}, senza il volo.`,
+      parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? 'Autobus e metro in città' : PARTI[k], eur(v)]),
+      nota: `Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno. Non ci sono l'assicurazione di viaggio e gli acquisti${senza ? ', e i biglietti con il prezzo da verificare' : ''}.`
+    };
+  }
+  // Nel viaggio valgono i letti e i giorni veri; i km restano quelli del percorso. Un letto accanto all'aeroporto costa come nella base più vicina
+  function costoVero(route, days, D, tempi, m, n, R) {
+    if (!R.matching.costs) return null;
+    const lontano = (b, p) => Math.hypot(b.ll[0] - p.ll[0], (b.ll[1] - p.ll[1]) * Math.cos(p.ll[0] * Math.PI / 180)), vicina = p => D.dest.bases.reduce((s, b) => lontano(b, p) < lontano(s, p) ? b : s).id;
+    const veri = { ...route, days: days.map(d => ({ ...d, base: D.bases[d.base]?.porto ? vicina(D.bases[d.base]) : d.base })) };
+    return costo({ ...veri, cost: Costi.scheda(veri, D, prezza(route, D, tempi, R.limits.local_min).cost.km) }, days, D, m, n, R.matching.costs);
+  }
+
   // "~3h30", arrotondato al quarto d'ora
   const guidaTesto = o => { const h = Math.round(o * 4) / 4; return !o ? '' : '~' + (h >= 1 ? Math.floor(h) + 'h' + (h % 1 ? String(h % 1 * 60).padStart(2, '0') : '') : Math.max(5, Math.round(o * 12) * 5) + ' min'); };
 
   // Se la nota dice già il prezzo (o "compreso nel biglietto") non si ripete
   const prezzo = x => x.cost_note && (!x.cost_eur || x.cost_note.includes(euro(x.cost_eur))) ? x.cost_note : [x.cost_eur ? `Circa ${euro(x.cost_eur)} a persona.` : x.cost_eur === 0 && 'Gratis.', x.cost_note].filter(Boolean).join(' ');
-  function tappa({ b, at }, D) {
-    const w = b.walk, info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b)].filter(Boolean).join(' ');
+  // chiuso: "il lunedì", se in questa data il posto è chiuso (voli.js). Negli altri giorni si dice solo quando chiude
+  function tappa({ b, at, chiuso }, D) {
+    const w = b.walk, chiude = !chiuso && O.chiusure(b), info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b), chiude && chiude + '.'].filter(Boolean).join(' ');
     return {
       id: b.id, n: b.name, foto: D.photos[b.photo] ? b.photo : undefined, c: b.category, h: at, ll: b.ll, p: b.text, info, liv: b.level,
-      avv: [b.warning, b.vehicle === '4x4' && !b.pickup && 'Ci si arriva solo con un 4x4.'].filter(Boolean).join(' ') || undefined,
+      avv: [chiuso && `${chiuso[0].toUpperCase() + chiuso.slice(1)} è chiuso: in questa data non si può visitare.`, b.warning, b.vehicle === '4x4' && !b.pickup && 'Ci si arriva solo con un 4x4.'].filter(Boolean).join(' ') || undefined,
       tip: b.level === 'visited' ? b.tip : undefined,
       ...(b.cost_eur == null ? { s: 'check', why: 'il prezzo' } : {}),
       ...(b.optional ? { opt: { id: b.id, prezzo: b.guide ? 'Si fa solo con una guida.' : '', entro: b.pickup ? `Vi vengono a prendere a ${D.bases[b.base].name}.` : '', alt: b.alternative } } : {}),
@@ -148,13 +176,14 @@
     const route = A.variante(scritto, D, v.variante);
     const a = A.adatta(route, D, v.r, regole.matching);
     if (!a) throw new Error('percorso non adatto: ' + v.route);
-    // Con gli orari dei voli cambiano i primi e gli ultimi giorni. Se non funzionano più (il catalogo è cambiato) resta il programma scritto, e si dice
-    const W = v.voli ? O.adatta({ days: a.days, tolte: a.tolte, route, D, tempi, regole, start: v.start }, v.voli) : null, inizio = W?.ok ? W.start : v.start;
+    // Con gli orari dei voli cambiano i primi e gli ultimi giorni. Se non funzionano più (il catalogo è cambiato) resta il programma scritto, e si dice.
+    // Con la data cambiano i giorni in cui una tappa è chiusa: questo si guarda anche senza voli
+    const adatto = voli => O.adatta({ days: a.days, tolte: a.tolte, route, D, tempi, regole, start: v.start }, voli), volato = v.voli && adatto(v.voli), W = volato?.ok ? volato : adatto(null), inizio = W?.ok ? W.start : v.start;
     if (W?.ok) a.days = W.days;
     const N = a.days.length, giorno = i => piu(inizio, i), G = guida(a.days, route, D, tempi, regole.limits.local_min);
     const citta = A.CITTA[v.citta], quanti = v.persone && (v.persone === 1 ? '1 persona' : v.persone + ' persone');
     const porto = c => d0.airports.find(x => x.code === c), arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);
-    const atterra = W?.ok && v.voli.arrivo?.slice(0, 10) || inizio, via = partenza(d0, atterra), VA = W?.ok && W.volo.arrivo, VR = W?.ok && W.volo.rientro, quando1 = o => o ? ' alle ' + o.ora : '';
+    const atterra = W?.ok && volato?.ok && v.voli.arrivo?.slice(0, 10) || inizio, via = partenza(d0, atterra), VA = W?.ok && W.volo.arrivo, VR = W?.ok && W.volo.rientro, quando1 = o => o ? ' alle ' + o.ora : '';
     const inAuto = G.map(g => AUTO.includes(g.modo)), dentro = new Map(a.days.flatMap((d, i) => d.tappe.map(t => [t.b.id, i])));
     const tutte = a.days.flatMap(d => d.tappe.map(t => t.b)), passaggi = a.days.flatMap((d, i) => d.programma.filter(x => x.l).map(x => ({ ...x, i })));
 
@@ -189,11 +218,17 @@
         ...(W?.ok && W.taxi.rientro ? { s: 'check', why: resa ? `gli orari per tornare in aeroporto senza auto. Nel giorno ${N - 1}, alla riconsegna dell'auto, c'è come si va dall'aeroporto alla città` : 'come andare in aeroporto senza auto (taxi, navetta o autobus)' } : VR ? {} : { s: 'check', why: 'giorno e orario del volo' }) });
       const base = d.base && D.bases[d.base];
       return {
-        d: giorno(i), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
+        d: giorno(i), ...(() => { const tz = O.fuso(D, d.base || route.airport_out || route.airport); return tz ? { tz } : {}; })(), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
         drive: guidaTesto(g.h), km: Math.round(g.km),
         strada: g.modo !== 'public' && !d.programma.some(x => x.l), notte: !base && i < N - 1 ? 'in viaggio' : undefined,
         stops, b: d.plan_b, lungo: d.over_limit, sap: sap[i]
       };
+    });
+    // Dove si passa in un altro fuso l'orologio va spostato: si dice nel giorno in cui succede
+    a.days.forEach((d, i) => {
+      const da = i ? a.days[i - 1].base : route.airport, al = d.base || route.airport_out || route.airport, m = da && O.salto(D, da, al, giorno(i)); if (!m) return;
+      const n = x => D.bases[x] ? D.bases[x].name : porto(x).name, h = Math.abs(m) / 60;
+      days[i].orologio = `Oggi cambia l'ora: ${A.prepA(n(al))} ${n(al)} è ${h === 1 ? 'un\'ora' : num(h) + ' ore'} più ${m > 0 ? 'avanti' : 'indietro'} che ${A.prepA(n(da))} ${n(da)}. Gli orari sono sempre quelli del posto.`;
     });
 
     // Una notte o più nella stessa base: una prenotazione sola
@@ -225,7 +260,9 @@
     return {
       id, titolo: route.name, motto: d0.name, start: inizio, end: giorno(N - 1), tz: d0.timezone, ...(d0.utc_h == null ? {} : { utc: d0.utc_h }), paese: d0.country, lingua: d0.language, testo: route.text,
       chi: [quanti, citta && 'partenza da ' + citta].filter(Boolean).join(', '), conosciuti: A.conosciuti(tutte),
-      ...(W ? { voli: { frasi: W.ok ? W.frasi : [W.perche, 'Il programma qui sotto è quello scritto, senza tenere conto dei voli.'], conti: W.ok ? W.conti : '', guaio: !W.ok } } : {}),
+      ...(volato ? { voli: { frasi: volato.ok ? volato.frasi : [volato.perche, 'Il programma qui sotto è quello scritto, senza tenere conto dei voli.'], conti: volato.ok ? volato.conti : '', guaio: !volato.ok } } : {}),
+      ...(W?.date.length ? { chiusure: { frasi: W.date, restano: W.chiuse.length } } : {}),
+      ...(c => c && { costo: { ...c, per: quanti || regole.matching.costs.people + ' persone' } })(costoVero(route, a.days, D, tempi, v.r.mese, v.persone || regole.matching.costs?.people, regole)),
       copertina: route.photo, slogan: [d0.name], etichette: d0.labels,
       formula: `da ${arrivo.name}${rientro === arrivo ? '' : ` ${A.prepA(rientro.name)} ${rientro.name}`}${{ car: ' in auto', '4x4': ' in 4x4', guided: ' con guida o autista', public: ' senza auto' }[route.vehicle]}`,
       nota: `${controllo ? `Prezzi e orari sono stati controllati a ${data(controllo, { month: 'long', year: 'numeric' })} o dopo. ` : ''}Niente è prenotato: quello che è segnato "Da verificare" va controllato prima di partire.`,
@@ -244,6 +281,6 @@
     };
   }
 
-  const api = { componi, problema, partenze, piu, con, guida, guidaTesto, anticipo, partenza, cercaVoli };
+  const api = { componi, problema, partenze, piu, con, guida, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);

@@ -96,7 +96,11 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  due date possibili: una ricerca per ognuna', cerca('volo', lontano, riga(VO)).join() === 'Cerca: 30 maggio ?da=FCO&a=KEF&g=2027-05-30&r=2027-06-08&n=2,Cerca: 31 maggio ?da=FCO&a=KEF&g=2027-05-31&r=2027-06-08&n=2', cerca('volo', lontano, riga(VO)));
   const accanto = (url, altro) => { const t = riga(url, altro); return P.spiega('volo', pieno, P.links('volo', pieno, t), t); };
   prova('  la commissione si dice sempre, salvo dove non c\'è; le persone solo se il sito le riceve', accanto(VO) === 'Prova, 2 persone. ' + P.NOTA && accanto('https://voli.example/{a}', { commissione: false, nota: 'Nota.' }) === 'Prova. Nota.', [accanto(VO), accanto('https://voli.example/{a}', { commissione: false, nota: 'Nota.' })]);
-  prova('  Google Voli: l\'indirizzo provato da Daniele, e nessun partner acceso', primoLink('volo', { ...pieno, da: 'MXP', andate: ['2027-04-10'], ritorno: '2027-04-17' }, casa.PARTNER)?.url === 'https://www.google.com/travel/flights?q=Flights%20from%20MXP%20to%20KEF%20on%202027-04-10%20through%202027-04-17&hl=it&curr=EUR' && casa.PARTNER.volo.commissione === false && TIPI.every(k => k === 'volo' || !casa.PARTNER[k].attivo), casa.PARTNER.volo);
+  prova('  Google Voli: l\'indirizzo provato da Daniele, e acceso solo quello che non dà commissioni', primoLink('volo', { ...pieno, da: 'MXP', andate: ['2027-04-10'], ritorno: '2027-04-17' }, casa.PARTNER)?.url === 'https://www.google.com/travel/flights?q=Flights%20from%20MXP%20to%20KEF%20on%202027-04-10%20through%202027-04-17&hl=it&curr=EUR' && TIPI.every(k => !casa.PARTNER[k].attivo || casa.PARTNER[k].commissione === false), casa.PARTNER);
+  const privacy = fs.readFileSync(path.join(__dirname, '..', 'privacy.js'), 'utf8');
+  prova('  ogni ricerca accesa è nella pagina della privacy', TIPI.every(k => !casa.PARTNER[k].attivo || privacy.includes(`P.${k}.attivo &&`)));
+  const dormi = { hotel: { ...casa.PARTNER.hotel, attivo: true } };
+  prova('  Google Hotel, anche da spento: l\'indirizzo provato da Daniele', primoLink('hotel', { ...pieno, cerca: 'Reykjavik', arrivo: '2027-06-12', partenza: '2027-06-14' }, dormi).url === 'https://www.google.com/travel/search?q=hotels%20in%20Reykjavik%202027-06-12%20to%202027-06-14&hl=it&curr=EUR', primoLink('hotel', pieno, dormi));
   prova('  senza città: il modello che non la chiede, o niente', primoLink('volo', { ...pieno, da: undefined }, riga(VO)) === null && primoLink('volo', { ...pieno, da: undefined }, riga([VO, 'https://voli.example/s?a={a}'])).url === 'https://voli.example/s?a=KEF');
   prova('  ogni città da cui si parte ha il suo codice', Object.keys(A.CITTA).every(c => /^[A-Z]{3}$/.test(A.CODICI[c])) && new Set(Object.values(A.CODICI)).size === Object.keys(A.CITTA).length && Object.keys(A.CODICI).length === Object.keys(A.CITTA).length, A.CODICI);
 
@@ -106,7 +110,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     const F0 = await file(d), no = m => guaiP.add(d + ' ' + m);
     for (const s of [...Object.values(F0.D.bases), ...F0.D.dest.airports].map(x => x.sleep?.search).filter(Boolean)) for (const persone of [1, 12]) {
       zone++; const q = new URL(primoLink('hotel', { cerca: s, arrivo: '2027-12-30', partenza: '2028-01-02', persone }, riga(HO)).url).searchParams;
-      if (q.get('ss') !== s || q.get('in') !== '2027-12-30' || q.get('out') !== '2028-01-02' || q.get('n') !== String(persone)) no('zona ' + s);
+      if (q.get('ss') !== s || q.get('in') !== '2027-12-30' || q.get('out') !== '2028-01-02' || q.get('n') !== String(persone) || new URL(primoLink('hotel', { cerca: s, arrivo: '2027-12-30', partenza: '2028-01-02' }, dormi).url).searchParams.get('q') !== `hotels in ${s} 2027-12-30 to 2028-01-02`) no('zona ' + s);
     }
     for (const [y, variante] of F0.D.routes.flatMap(y => [[y], ...(y.variants || []).map(w => [A.variante(y, F0.D, w.id), w.id])])) for (const mese of new Set([y.months[0], y.months.at(-1), ...y.months.filter(m => m === 12)])) for (const persone of [undefined, 12]) {
       const r = { mese, giorni: y.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, L = C.partenze(y, F0.D, r, '2026-12-23', R), start = L.at(-1), n = y.days.length - 1; if (!start) continue;
@@ -115,8 +119,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
         // Ogni notte sta in una ricerca sola, e la ricerca finisce quando si cambia letto
         t.days.forEach((g, i) => {
           if (!g.base || g.letto.manca) return;
-          const prima = i && t.days[i - 1].base === g.base, k = g.letto.cerca;
-          if (prima ? k : !k) return no(chi + 'ricerca doppia o mancante, giorno ' + (i + 1));
+          const prima = i && t.days[i - 1].base === g.base, k = g.letto.cerca, parole = [...Object.values(F0.D.bases), ...F0.D.dest.airports.map(p => ({ name: p.sleep?.area.split(',')[0], sleep: p.sleep }))].find(b => b.name === g.base)?.sleep.search;
+          if (!parole && !k) return;   // il catalogo non ha parole che funzionano: nessun link
+          if (prima ? k : k?.cerca !== parole) return no(chi + 'ricerca doppia o mancante, giorno ' + (i + 1));
           if (prima) return; soste++;
           let z = i; while (t.days[z].base === g.base) z++;
           const u = primoLink('hotel', k, riga(HO)).url, q = new URL(u).searchParams;
@@ -211,8 +216,76 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  prima notte senza auto: niente parcheggio', sj.zona && !sj.parcheggio && zero.days.some(g => g.letto?.parcheggio), sj);
   const rottoV = C.componi('prova', V.pulito({ ...vIs, route: 'is-selvaggia', r: { ...vIs.r, fatica: 5 }, voli: { arrivo: '2027-07-10T16:00' } }), isl);
   prova('  un volo che non funziona più: il viaggio si apre com\'è scritto, e lo dice', rottoV.voli.guaio && rottoV.days.length === 11, rottoV.voli);
+  // Il costo nel viaggio: lo stesso dell'anteprima, su tutti i percorsi che hanno i prezzi, da 1 a 12 persone. Il secondo conto si rifà qui, con i numeri del catalogo
+  const storti = []; let conti = 0, prezzati = 0;
+  for (const { id: d } of cat.destinazioni) {
+    const F = await file(d), P = F.D.dest.prices, K = R.costs;
+    for (const x of F.D.routes) for (const m of [x.months[0], x.months.at(-1)]) {
+      const r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, start = C.partenze(x, F.D, r, '2026-12-23', R)[0], a = A.adatta(x, F.D, r, R), anteprima = C.prezza(x, F.D, F.tempi, F.regole.limits.local_min); if (!start) continue;
+      for (const persone of [undefined, 1, 2, 3, 4, 7, 12]) {
+        const t = C.componi('prova', V.pulito({ dest: d, route: x.id, start, r, ...(persone ? { persone } : {}) }), F), n = persone || K.people, no = (c, q) => c || storti.push([x.id, m, persone, q]), c = t.costo; conti++;
+        const { per, ...resto } = c || {}, atteso = C.costo(anteprima, a.days, F.D, m, n, K); no(JSON.stringify(c ? resto : null) === JSON.stringify(atteso), 'diverso dall\'anteprima'); if (!c) continue; prezzati++;
+        const alto = P.high.includes(m), e = q => [q.eur].flat().at(alto ? -1 : 0), giorni = x.days.length, auto = Math.ceil(n / K.car_max), grande = Math.ceil(n / auto) >= K.big_from, notti = x.days.filter(g => g.base).reduce((q, g) => q + e(F.D.bases[g.base].bed || P.bed), 0);
+        const tot = (e(grande ? P.car_big : P.car) * anteprima.cost.car_days + anteprima.cost.km / 100 * K.l_100km[grande ? 'big' : 'car'] * e(P.fuel) + x.car_extra.eur) * auto / n + notti * Math.ceil(n / 2) / n + e(P.food) * giorni + t.days.flatMap(g => g.stops).reduce((q, s) => q + (F.D.blocks[s.id]?.cost_eur || 0), 0);
+        const scritto = Number(c.tutto.match(/circa ([\d.]+) €/)[1].replace('.', '')); no(Math.abs(scritto - tot) <= tot * .051, `in tutto ${scritto}, il secondo conto dice ${Math.round(tot)}`);
+        no(per === (n === 1 ? '1 persona' : n + ' persone') && /senza il volo/.test(c.tutto) && /il prezzo più vecchio è di [a-z]+ 20\d\d/.test(c.nota) && c.parti.length > 3, 'parole');
+      }
+    }
+  }
+  prova(`il costo nel viaggio: ${conti} casi, ${prezzati} con i prezzi, come nell'anteprima e come un secondo conto`, prezzati > 20 && !storti.length, storti.slice(0, 5));
+  {
+    // Con i voli i giorni veri possono essere di più, e una notte può passare accanto all'aeroporto
+    const v = { ...vIs, persone: 2 }, parte = (t, n) => Number(t.costo.parti.find(p => p[0] === n)[1].replace(/\D/g, '')), base = C.componi('prova', V.pulito(v), isl), fine = base.end, N = base.days.length;
+    const inPiu = C.componi('prova', V.pulito({ ...v, voli: { rientro: C.piu(fine, 1) } }), isl), presto = C.componi('prova', V.pulito({ ...v, voli: { rientro: fine + 'T07:00' } }), isl);
+    prova('  una notte in più si conta nei letti e nel cibo', inPiu.days.length === N + 1 && Math.abs(parte(inPiu, 'Letti') * (N + 1) - parte(base, 'Letti') * N) > 40 && Math.abs(parte(inPiu, 'Cibo') - parte(base, 'Cibo')) <= 1, [base.costo, inPiu.costo]);
+    prova('  una notte accanto all\'aeroporto costa come nella base più vicina', presto.days.at(-2).base === 'Keflavík' && presto.costo && presto.costo.parti.length === base.costo.parti.length && Math.abs(parte(presto, 'Letti') - parte(base, 'Letti')) <= 6, [base.costo.parti, presto.costo?.parti]);
+  }
+
+  // Due fusi nello stesso viaggio, e i giorni di chiusura
+  const copia = JSON.parse(JSON.stringify(isl)), basi = isl.D.routes.find(z => z.id === vIs.route).days.map(d => d.base), dueFusi = basi.findIndex((b, i) => i && b && b !== basi[i - 1]), altra = basi[dueFusi];
+  copia.D = { ...copia.D, dest: { ...copia.D.dest, bases: copia.D.dest.bases.map(b => b.id === altra ? { ...b, timezone: 'Europe/London' } : b) } }; copia.D.bases = { ...copia.D.bases, [altra]: copia.D.dest.bases.find(b => b.id === altra) };
+  const fus = C.componi('prova', V.pulito(vIs), copia), pari = C.componi('prova', V.pulito(vIs), isl);
+  prova('una base in un altro fuso: il giorno lo sa, e il cambio si dice quando si arriva e quando si riparte', fus.days.every((d, i) => (d.tz === 'Europe/London') === (basi[i] === altra)) && / un'ora più avanti che /.test(fus.days[dueFusi].orologio) && fus.days.filter(d => d.orologio).length === 2 && / un'ora più indietro che /.test(fus.days.findLast(d => d.orologio).orologio), fus.days.map(d => [d.base, d.tz, d.orologio]));
+  prova('  senza timezone sulle basi non c\'è niente di nuovo', pari.days.every(d => !('tz' in d) && !('orologio' in d)));
+  const settimana = g => new Date(g + 'T00:00Z').getUTCDay() || 7, ferma = Object.values(isl.D.blocks).find(b => b.id === pari.days[2].stops.find(s => isl.D.blocks[s.id])?.id);
+  ferma.closed_days = [settimana(pari.days[2].d)]; const chi = C.componi('prova', V.pulito(vIs), isl), inVolo = C.componi('prova', V.pulito({ ...vIs, voli: { arrivo: vIs.start + 'T11:00' } }), isl), rotta = C.componi('prova', V.pulito({ ...vIs, start: C.piu(vIs.start, 1) }), isl);
+  const tap = t => t.days.flatMap(d => d.stops.filter(s => s.id === ferma.id).map(s => ({ ...s, d: d.d })))[0], sincera = t => { const s = tap(t); return settimana(s.d) === ferma.closed_days[0] ? /è chiuso: in questa data non si può visitare/.test(s.avv) && t.chiusure.restano === 1 : t.chiusure.restano === 0 && /Chiuso (il|la) /.test(s.info); };
+  prova('una tappa chiusa quel giorno: si sposta o si dice, anche con i voli', chi.chiusure.frasi.length && sincera(chi) && sincera(inVolo) && inVolo.voli && !chi.voli, [chi.chiusure, tap(chi)]);
+  prova('  con un altro giorno di arrivo è aperta: niente da dire, solo quando chiude', !rotta.chiusure && /Chiuso (il|la) /.test(tap(rotta).info) && !/è chiuso/.test(tap(rotta).avv || ''), tap(rotta));
+  delete ferma.closed_days;
+
+  // Chi ha creato il viaggio cambia i dettagli: quello che si è segnato resta attaccato alla cosa giusta
+  const memoria = {}, scritto = k => JSON.parse(memoria['trip:X:' + k] || 'null'); global.localStorage = { getItem: k => memoria[k] ?? null, setItem: (k, v) => { memoria[k] = v; } };
+  const conta = t => t.days.length - 1, corto = C.componi('X', V.pulito({ ...vIs, persone: 2 }), isl), ultimaMissione = corto.missioni.findLastIndex(m => m.s);
+  const lungo = C.componi('X', V.pulito({ ...vIs, persone: 2, voli: { arrivo: vIs.start + 'T12:00', rientro: C.piu(vIs.start, corto.days.length) + 'T15:00' } }), isl), z = conta(corto) + '-' + (corto.days.at(-1).stops.length - 1);
+  const segna = () => { memoria['trip:X:timbri'] = JSON.stringify({ '0-0': { t: 1, id: '0-0' }, [z]: { t: 2, id: z }, 'is-gullfoss': { t: 3, id: 'is-gullfoss' } }); memoria['trip:X:giochi'] = JSON.stringify({ quiz_2: { ok: true, id: 'quiz_2' }, bingo_3: { t: 1, id: 'bingo_3' }, [`mis_${ultimaMissione}_s`]: { t: 1, id: `mis_${ultimaMissione}_s` } }); memoria['trip:X:ui:todo'] = JSON.stringify(Object.fromEntries(corto.todo.map(x => [x[0], true]))); };
+  segna(); const primaDi = JSON.stringify(memoria); V.riporta('X', corto, corto, true);
+  prova('dettagli uguali: niente si sposta', JSON.stringify(memoria) === primaDi);
+  V.riporta('X', corto, lungo, true);
+  const zz = conta(lungo) + '-' + (lungo.days.at(-1).stops.length - 1), mm = lungo.missioni.findIndex(m => m.s === corto.missioni[ultimaMissione].s), qq = lungo.quiz.findIndex(q => q.q === corto.quiz[2].q);
+  prova('una notte in più: il timbro del rientro segue l\'ultimo giorno, quelli delle tappe restano', lungo.days.length === corto.days.length + 1 && JSON.stringify(scritto('timbri')) === JSON.stringify({ '0-0': { t: 1, id: '0-0' }, [zz]: { t: 2, id: zz }, 'is-gullfoss': { t: 3, id: 'is-gullfoss' } }), scritto('timbri'));
+  prova('  missioni e quiz seguono il loro testo, il bingo resta', JSON.stringify(Object.keys(scritto('giochi')).sort()) === JSON.stringify(['bingo_3', mm >= 0 && `mis_${mm}_s`, qq >= 0 && 'quiz_' + qq].filter(Boolean).sort()) && Object.entries(scritto('giochi')).every(([k, v]) => v.id === k), scritto('giochi'));
+  const giuste = (t, prima) => t.todo.every(x => !!scritto('ui:todo')[x[0]] === prima.todo.some(y => y[1] === x[1] && y[2] === x[2]));
+  prova('  le cose da fare con altre date tornano da fare, le altre restano spuntate', giuste(lungo, corto) && Object.keys(scritto('ui:todo')).length < corto.todo.length, scritto('ui:todo'));
+  const inTre = C.componi('X', V.pulito({ ...vIs, persone: 3 }), isl); segna(); V.riporta('X', corto, inTre, true);
+  prova('  una persona in più: i letti tornano da prenotare', inTre.todo.filter(x => /^notte-/.test(x[0])).every(x => !scritto('ui:todo')[x[0]]) && scritto('timbri')[z]?.id === z, scritto('ui:todo'));
+  segna(); V.riporta('X', corto, { ...corto, todo: corto.todo.map(([k, a, b]) => [k, a, b + ' Corretto.']) }, false);
+  prova('una correzione nel catalogo non toglie le spunte', Object.keys(scritto('ui:todo')).length === corto.todo.length);
+  delete memoria['trip:X:timbri']; memoria['trip:X:giochi'] = 'rotto'; V.riporta('X', corto, lungo, true);
+  prova('  senza niente di segnato, o con dati rovinati, non si rompe', !memoria['trip:X:timbri'] && memoria['trip:X:giochi'] === 'rotto');
+  delete global.localStorage;
   const pv = x => V.pulito({ ...vIs, voli: x }).voli;
   prova('dal database: orari dei voli sbagliati si lasciano fuori', JSON.stringify(pv({ arrivo: '2027-07-11T01:30', rientro: '2027-07-21' })) === '{"arrivo":"2027-07-11T01:30","rientro":"2027-07-21"}' && [{ arrivo: '2027-07-10' }, { arrivo: '2027-07-13T10:00' }, { arrivo: '2027-07-10T25:00' }, { rientro: '2027-07-10T10:00' }, { rientro: '2028-07-10' }, { rientro: '<b>' }, 'x', [], { altro: 1 }, null].every(x => pv(x) === undefined), pv({ arrivo: '2027-07-10' }));
+
+  // La regola in cima a index.html (Content-Security-Policy): il browser blocca in silenzio quello che non c'è scritto, quindi i servizi dell'app devono esserci tutti
+  const radice = path.join(__dirname, '..'), testo = f => fs.readFileSync(path.join(radice, f), 'utf8'), pagina = testo('index.html');
+  const regola = Object.fromEntries((pagina.match(/Content-Security-Policy" content="([^"]+)"/)?.[1] || '').split('; ').map(x => [x.split(' ')[0], x.split(' ').slice(1)]));
+  const nostri = fs.readdirSync(radice).filter(f => f.endsWith('.js') && f !== 'sw.js'), codice = nostri.map(testo).join('\n'), FB = casa.FIREBASE;
+  const servizi = [...codice.matchAll(/fetch\(`(https:\/\/[^/`$]+)|_(?:STYLE|TILES) = '(https:\/\/[^/']+)/g)].map(x => x[1] || x[2]);
+  prova('sicurezza: ogni servizio che l\'app chiama è nella regola di index.html', servizi.length >= 3 && servizi.every(h => regola['connect-src'].some(x => x === h || x.startsWith(h + '/'))) && regola['connect-src'].includes(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/`) && regola['frame-src'].includes('https://' + FB.authDomain), servizi);
+  prova('  la regola blocca il codice scritto nella pagina e quello degli altri siti', regola['default-src']?.join() === "'none'" && regola['script-src'].join() === "'self',https://apis.google.com" && /script-src 'self'; worker-src/.test(testo('loader.js')), regola);
+  const attributi = [pagina, codice].join('\n').match(/<[a-z][^<>`]*\son[a-z]+=["'][^<>]*>|javascript:/g), scritti = pagina.match(/<script(?![^>]*\ssrc=)[^>]*>/g);
+  prova('  e quindi nell\'app non c\'è codice scritto dentro l\'HTML (onclick="…"): non partirebbe', !attributi && !scritti, [attributi, scritti]);
 
   // Con tante destinazioni le proposte restano veloci
   const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };

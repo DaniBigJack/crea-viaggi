@@ -29,7 +29,9 @@ const gmapsAddr = a => `https://www.google.com/maps/search/?api=1&query=${encode
 
 // ——— date e fasi del viaggio ———
 // Il giorno del posto dove si va: un telefono rimasto sull'ora italiana, in Nuova Zelanda, sarebbe ancora a ieri. utc: ore fisse (Marocco)
-const giornoLi = t => T.utc == null ? new Intl.DateTimeFormat('sv-SE', { timeZone: T.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(t) : new Date(t.getTime() + T.utc * 36e5).toISOString().slice(0, 10);
+// tz: il fuso di un giorno (DAYS[i].tz), quando non è quello del viaggio: in Messico ce ne sono due
+const giornoIn = (t, tz) => T.utc == null || tz ? new Intl.DateTimeFormat('sv-SE', { timeZone: tz || T.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(t) : new Date(t.getTime() + T.utc * 36e5).toISOString().slice(0, 10);
+const giornoLi = t => { const g = giornoIn(t), tz = DAYS.find(d => d.d === g)?.tz; return tz ? giornoIn(t, tz) : g; };
 const realToday = () => giornoLi(new Date());
 const today = () => ls('sim') || realToday();
 const dayIdx = s => DAYS.findIndex(d => d.d === s);
@@ -37,7 +39,7 @@ const phase = () => today() < T.start ? 'pre' : today() > T.end ? 'post' : 'duri
 const dayLabel = i => i < 0 ? 'Prima della partenza' : i >= DAYS.length ? 'Dopo il rientro' : `G${i + 1} · ${fmtS(DAYS[i].d)}`;
 
 // Alba e tramonto (equazione solare), nel fuso orario del viaggio. T.utc: ore fisse da UTC, dove il telefono può avere un fuso vecchio (Marocco)
-function sun(ds, lat, lng) {
+function sun(ds, lat, lng, tz) {
   const r = Math.PI / 180, [y, m, d] = ds.split('-').map(Number);
   const n = Date.UTC(y, m - 1, d, 12) / 864e5 + 2440587.5 - 2451545 + .0008, J = n - lng / 360;
   const Mm = (357.5291 + .98560028 * J) % 360, C = 1.9148 * Math.sin(Mm * r) + .02 * Math.sin(2 * Mm * r) + .0003 * Math.sin(3 * Mm * r);
@@ -45,7 +47,7 @@ function sun(ds, lat, lng) {
   const sd = Math.sin(L * r) * Math.sin(23.4397 * r), cd = Math.cos(Math.asin(sd));
   const cw = (Math.sin(-.833 * r) - Math.sin(lat * r) * sd) / (Math.cos(lat * r) * cd);
   if (cw < -1) return { rise: '—', set: '—', len: '24h', h: 24 };
-  const w = Math.acos(cw) / r / 360, t = j => new Date((j - 2440587.5) * 864e5 + (T.utc || 0) * 36e5).toLocaleTimeString('it-IT', { timeZone: T.utc == null ? T.tz : 'UTC', hour: '2-digit', minute: '2-digit' });
+  const w = Math.acos(cw) / r / 360, t = j => new Date((j - 2440587.5) * 864e5 + (!tz && T.utc || 0) * 36e5).toLocaleTimeString('it-IT', { timeZone: tz || (T.utc == null ? T.tz : 'UTC'), hour: '2-digit', minute: '2-digit' });
   const h = w * 48;
   return { rise: t(Jt - w), set: t(Jt + w), len: Math.floor(h) + 'h' + String(Math.round(h % 1 * 60)).padStart(2, '0'), h };
 }
@@ -117,14 +119,15 @@ function mapSVG(sel, mode, width) {
   const box = [], dots = mode === 'hero' ? notti.map(d => xy(d.ll)) : [...all.filter(on).map(s => xy(s.ll)), ...bases.map(d => xy(d.ll))];
   const hit = b => b[0] < vx || b[2] > vx + vw || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) || dots.some(([x, y]) => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
   const hitL = b => b[0] < vx || b[2] > vx + vw || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);   // nomi della mappa grande: possono passare sopra i puntini
+  const cerchio = b => P0[0] + r * 2.4 > b[0] && P0[0] - r * 2.4 < b[2] && P0[1] + r * 2.4 > b[1] && P0[1] - r * 2.4 < b[3];   // il cerchio della partenza: un nome ci passa sopra solo se non c'è altro posto (San José)
   const labels = L.map(l => {
     const w = l.t.length * l.f * .6, [x, y] = l.p;
     const tries = [[x + l.o, y, 'start'], [x - l.o, y, 'end']];
     if (l.k) tries.push([x, y - l.o - l.f * .35, 'middle'], [x, y + l.o + l.f * .75, 'middle']);
     if (l.k === 'b') for (const dy of [l.o + l.f * .75, -l.o - l.f * .35]) tries.push([x + l.o, y + dy, 'end'], [x - l.o, y + dy, 'start']);   // vicino al bordo: sopra o sotto, spostato di lato
-    for (const [bx, by, a] of tries) {
+    for (const [bx, by, a, prima] of l.k === 'b' ? [...tries.map(t => [...t, true]), ...tries] : tries) {
       const x0 = a === 'start' ? bx : a === 'end' ? bx - w : bx - w / 2, b = [x0, by - l.f * .7, x0 + w, by + l.f * .5];
-      if (!(l.k && l.k !== 'p' ? hitL(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
+      if (!(l.k && l.k !== 'p' ? hitL(b) || prima && cerchio(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
         box.push(b);
         const dot = l.k === 'p' ? '' : l.k === 'c' ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * .8).toFixed(1)}" fill="#fff" stroke="#163c54" stroke-width="1" vector-effect="non-scaling-stroke"/>` : '';
         return dot + `<text x="${bx.toFixed(1)}" y="${(by + l.f * .35).toFixed(1)}" font-size="${l.f.toFixed(1)}" text-anchor="${a}"${l.k ? ` class="ml ml-${l.k}" style="stroke-width:${(l.f * .32).toFixed(1)}px"` : ''}>${esc(l.t)}</text>`;
@@ -205,13 +208,12 @@ const cover = (d, cls = 'cover') => d.art && window.ART ? `<div class="${cls}" a
 // Si chiede una volta ogni 2 ore per posto e si tiene in memoria: senza rete resta l'ultima previsione.
 const MET_SYM = [[/thunder/, '⛈️', 'Temporale'], [/snow/, '❄️', 'Neve'], [/sleet/, '🌨️', 'Nevischio'], [/showers/, '🌦️', 'Rovesci'], [/heavyrain/, '🌧️', 'Pioggia forte'], [/lightrain/, '🌧️', 'Pioggia debole'], [/rain/, '🌧️', 'Pioggia'], [/fog/, '🌫️', 'Nebbia'], [/cloudy/, '☁️', 'Nuvoloso'], [/partlycloudy/, '⛅', 'Parzialmente nuvoloso'], [/fair/, '🌤️', 'Poco nuvoloso'], [/clearsky/, '☀️', 'Sereno']];
 const metSym = c => { c = String(c || '').replace(/_(day|night|polartwilight)$/, ''); if (c === 'partlycloudy') return ['⛅', 'Parzialmente nuvoloso']; const m = MET_SYM.find(([r]) => r.test(c)); return m ? [m[1], m[2]] : ['', '']; };
-const tzDate = t => giornoLi(new Date(t));
-const tzHour = t => T.utc != null ? new Date(t + T.utc * 36e5).getUTCHours() : +new Intl.DateTimeFormat('en-GB', { timeZone: T.tz, hour: '2-digit', hourCycle: 'h23' }).format(new Date(t));
+const tzHour = (t, tz) => T.utc != null && !tz ? new Date(t + T.utc * 36e5).getUTCHours() : +new Intl.DateTimeFormat('en-GB', { timeZone: tz || T.tz, hour: '2-digit', hourCycle: 'h23' }).format(new Date(t));
 const meteoMem = {}, meteoBusy = {};
-function meteoSummaries(series) {
+function meteoSummaries(series, tz) {
   const out = {};
   for (const e of series) {
-    const t = Date.parse(e.time), k = tzDate(t), h = tzHour(t), d = e.data || {}, x = (d.instant || {}).details || {};
+    const t = Date.parse(e.time), k = giornoIn(new Date(t), tz), h = tzHour(t, tz), d = e.data || {}, x = (d.instant || {}).details || {};
     const o = out[k] || (out[k] = { min: 99, max: -99, mm: 0, sym: '', symH: 99 });
     if (x.air_temperature != null) { o.min = Math.min(o.min, x.air_temperature); o.max = Math.max(o.max, x.air_temperature); }
     if (d.next_1_hours) o.mm += (d.next_1_hours.details || {}).precipitation_amount || 0;
@@ -222,7 +224,7 @@ function meteoSummaries(series) {
   for (const k in out) { const o = out[k]; if (o.min > o.max) delete out[k]; else { o.mm = Math.round(o.mm * 10) / 10; delete o.symH; } }
   return out;
 }
-async function meteoFor(ll) {
+async function meteoFor(ll, tz) {
   const k = 'meteo:' + ll[0].toFixed(3) + ',' + ll[1].toFixed(3);
   let c = meteoMem[k]; if (!c) { try { c = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {} }
   if (c && Date.now() - c.t < 2 * 36e5) return (meteoMem[k] = c);
@@ -230,7 +232,7 @@ async function meteoFor(ll) {
   if (meteoBusy[k]) return meteoBusy[k];
   return (meteoBusy[k] = fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${ll[0].toFixed(4)}&lon=${ll[1].toFixed(4)}`)
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(j => { const n = { t: Date.now(), days: meteoSummaries((j.properties || {}).timeseries || []) }; meteoMem[k] = n; try { localStorage.setItem(k, JSON.stringify(n)); } catch (e) {} return n; })
+    .then(j => { const n = { t: Date.now(), days: meteoSummaries((j.properties || {}).timeseries || [], tz) }; meteoMem[k] = n; try { localStorage.setItem(k, JSON.stringify(n)); } catch (e) {} return n; })
     .catch(() => c || null).finally(() => { delete meteoBusy[k]; }));
 }
 // Segnaposto nelle schede: si riempiono dopo, quando arriva la previsione (solo nei ~9 giorni coperti)
@@ -241,7 +243,7 @@ function fillMeteo() {
 }
 new MutationObserver(() => fillMeteo()).observe(document.querySelector('main'), { childList: true, subtree: true });
 async function loadMeteo(el) {
-    const i = +el.dataset.meteo, d = DAYS[i], c = await meteoFor(d.ll), x = c && c.days[d.d];
+    const i = +el.dataset.meteo, d = DAYS[i], c = await meteoFor(d.ll, d.tz), x = c && c.days[d.d];
     if (!x) { el.remove(); return; }
     const [ic, lab] = metSym(x.sym), old = Date.now() - c.t > 3 * 36e5;
     el.innerHTML = `<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(x.max)}° / ${Math.round(x.min)}°</b> · ${esc(lab || 'Previsione')}${x.mm >= 0.5 ? ` · ${String(x.mm).replace('.', ',')} mm` : ''}<small>${d.base ? prepA(d.base) + ' ' + esc(d.base) : ''}${old ? ` · previsione delle ${new Date(c.t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : ''}</small></span>`;
@@ -278,7 +280,7 @@ const lettoRighe = l => l.manca ? [['Dove dormire:', 'non abbiamo ancora control
 ].filter(Boolean);
 const lettoHTML = l => `<div class="dormi">${lettoRighe(l).map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('')}${cercaHTML('hotel', l.cerca)}</div>`;
 function dayHTML(d, i) {
-  const s = sun(d.d, d.ll[0], d.ll[1]), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
+  const s = sun(d.d, d.ll[0], d.ll[1], d.tz), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
   const li = (x, j) => {
     const st = !!stamp(i, j), stampable = !SPOSTA.includes(x.c);
     return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${livTag(x)}<p>${esc(x.p)}</p>
@@ -291,6 +293,7 @@ function dayHTML(d, i) {
   return `<div class="day" id="day-${i}">${cover(d)}<div class="dayin"><h3>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${fmtD(d.d)}${d.base ? ` · si dorme ${prepA(d.base)} <b>` + esc(d.base) + '</b>' : ''}</p>
   <div class="facts${d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}<div><small>Tramonto</small><b>${s.set}</b></div><div><small>Luce</small><b>${s.len}</b></div></div>
   ${d.rit && d.rit.dove ? `<p class="small mute prep">${esc(d.rit.dove)}.</p>` : ''}
+  ${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}
   ${d.lungo ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.lungo)}</p>` : ''}
   ${meteoSlot(i)}
   ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso del giorno in Google Maps</a>`}
@@ -306,12 +309,16 @@ function renderProg() {
   const el = $('#v-programma'), pic = SC.find(x => x.k === T.copertina) || SC[0], notti = DAYS.filter(d => d.base).length;
   const opts = DAYS.flatMap((d, i) => d.stops.filter(s => s.opt).map(s => ({ ...s, i }))), LAB = { si: 'sì', forse: 'forse', no: 'no' };
   el.innerHTML = `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
-  ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   <div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>
+  ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
+  ${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p></div>` : T.cambiato === iso(new Date()) ? `<div class="box creatore" id="cambiato"><b>Il programma è cambiato</b><p class="small">Dall'ultima volta che lo avete aperto abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p></div>` : ''}
   <p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.chi ? `<p class="mute">${esc(T.chi)}.</p>` : ''}${T.testo ? `<p>${esc(T.testo)}</p>` : ''}${T.conosciuti ? `<p class="small mute">${esc(T.conosciuti)}</p>` : ''}
+  ${salvaLinkHTML()}
   <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero')}</a></div>
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}
-  ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b>${T.voli.cambiato ? '<p class="small avv"><b>Il programma è cambiato</b> dall\'ultima volta che lo avete aperto: abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>' : ''}<ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}</div>` : ''}
+  ${T.costo ? `<details class="road" id="costo"><summary><span><b>${esc(T.costo.giorno)}</b><small>Per ${esc(T.costo.per)}, senza il volo</small></span></summary><div class="rbody"><p>${esc(T.costo.tutto)}</p><dl class="costo">${T.costo.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(T.costo.nota)}</p></div></details>` : ''}
+  ${T.chiusure ? `<div class="box${T.chiusure.restano ? ' guaio' : ''}" id="chiusure"><b>Giorni di chiusura</b><ul class="small">${T.chiusure.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
+  ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b><ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}${cambiaHTML('Cambia i voli o la data')}</div>` : siCambia() ? `<div class="box" id="voli"><b>Avete preso i voli?</b><p class="small">Scrivete gli orari: il primo e l'ultimo giorno si adattano. Qui si cambiano anche la data, in quanti siete e la città da cui partite.</p>${cambiaHTML('Scrivi i voli o cambia la data')}</div>` : ''}
   ${opts.length ? `<h2>Attività facoltative</h2>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true">›</span></a>`; }).join('')}` : ''}
   <h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${cover(d, 'thumb')}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>
   <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
@@ -527,33 +534,35 @@ function pdfSheet() {
     }
   });
 }
-function tzOffset(t) {
-  if (T.utc != null) return T.utc * 36e5;
-  const p = new Intl.DateTimeFormat('en-US', { timeZone: T.tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(t));
+function tzOffset(t, tz) {
+  if (T.utc != null && !tz) return T.utc * 36e5;
+  const p = new Intl.DateTimeFormat('en-US', { timeZone: tz || T.tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(t));
   const g = k => +p.find(x => x.type === k).value;
   return Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute'), g('second')) - t;
 }
 // Ora "da orologio" nel fuso del viaggio (es. 20:00 a destinazione) -> istante
-function zoned(ds, hm) {
+function zoned(ds, hm, tz) {
   const [y, m, d] = ds.split('-').map(Number), [H, M] = String(hm).split(':').map(Number);
-  const guess = Date.UTC(y, m - 1, d, H, M || 0); let t = guess - tzOffset(guess);
-  const o2 = tzOffset(t); if (guess - o2 !== t) t = guess - o2;
+  const guess = Date.UTC(y, m - 1, d, H, M || 0); let t = guess - tzOffset(guess, tz);
+  const o2 = tzOffset(t, tz); if (guess - o2 !== t) t = guess - o2;
   return t;
 }
 // ——— Il viaggio nel calendario del telefono: un evento per giorno, più la partenza ———
-function calendarExport() {
+// Il codice del viaggio apre il viaggio: nel file, che finisce in calendari di altri, va solo la sua impronta. È sempre la stessa, così importarlo due volte non raddoppia i giorni
+async function calendarExport() {
   const pad = n => String(n).padStart(2, '0'), d8 = ds => ds.replace(/-/g, '');
   const utc = ms => { const d = new Date(ms); return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`; };
   const txt = v => String(v || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, m => '\\' + m);
   const fold = l => l.length <= 74 ? l : l.match(/.{1,74}/g).join('\r\n ');
   const next = ds => { const [y, m, d] = ds.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10); };
-  const now = utc(Date.now()), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Viaggi//' + T.id + '//IT', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + txt(T.titolo)];
+  const uid = T.creato ? (await Database.impronta(T.id)).slice(0, 16) : T.id;
+  const now = utc(Date.now()), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//I Viaggi di Daniele//Crea Viaggi//IT', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + txt(T.titolo)];
   DAYS.forEach((d, i) => {
     const stops = d.stops.map(x => (x.h ? x.h + ' ' : '') + x.n).join('\n');
-    L.push('BEGIN:VEVENT', `UID:${T.id}-g${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(d.d), 'DTEND;VALUE=DATE:' + d8(next(d.d)),
+    L.push('BEGIN:VEVENT', `UID:${uid}-g${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(d.d), 'DTEND;VALUE=DATE:' + d8(next(d.d)),
       'SUMMARY:' + txt(`${T.titolo} · G${i + 1} ${d.t}`), 'DESCRIPTION:' + txt(stops + (d.base ? `\nSi dorme ${prepA(d.base)} ${d.base}` : '')), ...(d.base ? ['LOCATION:' + txt(d.base)] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
     const r = d.rit;
-    if (r && r.h) { const st = zoned(d.d, r.h); L.push('BEGIN:VEVENT', `UID:${T.id}-r${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART:' + utc(st), 'DTEND:' + utc(st + 15 * 6e4), 'SUMMARY:' + txt('Partenza: ' + d.t), 'DESCRIPTION:' + txt(r.dove || ''), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt('Partenza tra 30 minuti'), 'END:VALARM', 'END:VEVENT'); }
+    if (r && r.h) { const st = zoned(d.d, r.h, d.tz); L.push('BEGIN:VEVENT', `UID:${uid}-r${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART:' + utc(st), 'DTEND:' + utc(st + 15 * 6e4), 'SUMMARY:' + txt('Partenza: ' + d.t), 'DESCRIPTION:' + txt(r.dove || ''), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt('Partenza tra 30 minuti'), 'END:VALARM', 'END:VEVENT'); }
   });
   L.push('END:VCALENDAR');
   const blob = new Blob([L.map(fold).join('\r\n')], { type: 'text/calendar;charset=utf-8' }), u = URL.createObjectURL(blob), a = document.createElement('a');
@@ -666,14 +675,51 @@ const segreto = () => T.creato && Database.eCodice(T.id), chiave = () => segreto
 function linkHTML() {
   const via = '<button class="btn sec" type="button" data-act="togli">Togli da questo telefono</button>';
   if (!segreto()) return `<p class="small mute">Il link del viaggio contiene solo il percorso, la data e le tue sei risposte. Chi lo riceve può aprire il viaggio.</p>${via}`;
-  return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso, la data, le risposte, in quanti siete e da dove partite, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p>${chiave()
-    ? `<div class="box creatore"><b>Hai creato tu questo viaggio</b><p class="small">Puoi cancellarlo per tutti, da questo telefono o con il tuo link personale. Salva il link in un posto sicuro e non mandarlo agli altri.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn sec" type="button" data-act="cancella">Cancella per tutti</button></div></div>` : ''}${via}`;
+  return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso, la data, le risposte, in quanti siete, da dove partite e gli orari dei voli, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p>${chiave()
+    ? `<div class="box creatore"><b>Hai creato tu questo viaggio</b><p class="small">Puoi ${window.CAMBIA ? 'cambiarne i dettagli e ' : ''}cancellarlo per tutti, da questo telefono o con il tuo link personale. Salva il link in un posto sicuro e non mandarlo agli altri.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button>${cambiaHTML('Cambia i dettagli')}<button class="btn sec" type="button" data-act="cancella">Cancella per tutti</button></div></div>` : ''}${via}`;
 }
-const manda = (url, detto) => {
-  if (navigator.share) navigator.share({ title: T.titolo, url }).catch(() => {});
-  else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast(detto), () => prompt('Il link', url));
-  else prompt('Il link', url);
+// Chi ha creato il viaggio ne cambia i dettagli finché non è finito. Serve il catalogo (pezzi, da loader.js) e si salva solo con la rete
+const siCambia = () => window.CAMBIA && chiave() && VIAGGIO.pezzi && today() <= T.end;
+const cambiaHTML = testo => siCambia() ? `<button class="btn sec" type="button" data-act="dettagli">${testo}</button>` : '';
+async function dettagliSheet() {
+  try { if (!window.Dettagli) await script('dettagli.js'); } catch (e) { return toast('Non riesco ad aprire il modulo: controlla la connessione e riprova'); }
+  const { v, D, tempi, regole } = VIAGGIO.pezzi, route = Abbina.variante(D.routes.find(x => x.id === v.route), D, v.variante), a = Abbina.adatta(route, D, v.r, regole.matching), via = v.start <= realToday();
+  const p = {
+    route, D, tempi, regole, days: a.days, tolte: a.tolte, r: v.r, ora: v, chi: { persone: v.persone, citta: v.citta || 'altra' },
+    // Il giorno di adesso va sempre bene. A viaggio cominciato si cambia solo il ritorno
+    date: via ? [v.start] : [...new Set([v.start, ...Dettagli.date(route, D, v.r, regole)])].sort(),
+    altroMese: `Questo viaggio è preparato per ${Abbina.MESI[v.r.mese - 1]}: per un altro mese creane uno nuovo.`
+  };
+  sheet('Cambia i dettagli', `<form class="parti">${Dettagli.campi(p)}<p class="small mute">Timbri, giochi e scelte restano. Chi ha il link vede il programma nuovo.</p><button class="btn wide" type="submit">Salva</button></form>`, {
+    mount: (b, chiudi) => {
+      const f = b.querySelector('form'), m = Dettagli.attiva(f, p), btn = f.querySelector('[type=submit]');
+      if (via) for (const c of ['#parti', '#atterra']) if (f.querySelector(c)) f.querySelector(c).disabled = true;
+      f.addEventListener('submit', async e => {
+        e.preventDefault();
+        const no = m.problema(); if (no) return m.avvisa(no);
+        const n = Viaggi.pulito({ ...v, ...p.chi, ...m.leggi() });
+        if (JSON.stringify(n) === JSON.stringify(v)) return chiudi();
+        btn.disabled = true; btn.textContent = 'Salvo…'; m.avvisa('');
+        try { await Database.aggiorna(T.id, chiave(), n); } catch (err) {
+          console.error(err); btn.disabled = false; btn.textContent = 'Salva';
+          return m.avvisa('Non riesco a salvare. Controlla la connessione e riprova.');
+        }
+        Viaggi.ricorda(T.id, T.titolo, { v: n });
+        // Si riapre da Programma: lì c'è scritto che cosa è cambiato
+        history.replaceState(null, '', location.pathname + location.search + '#programma'); location.reload();
+      });
+    }
+  });
+}
+// true se il link è partito o è stato copiato, false se ci si è ripensato
+const manda = async (url, detto) => {
+  if (navigator.share) return navigator.share({ title: T.titolo, url }).then(() => true, () => false);
+  try { await navigator.clipboard.writeText(url); toast(detto); } catch (e) { prompt('Il link', url); }
+  return true;
 };
+// Safari cancella quello che un sito tiene sul telefono dopo sette giorni d'uso senza toccare il sito (webkit.org/tracking-prevention), se non è nella schermata Home.
+// Chi ha creato il viaggio perderebbe la chiave: glielo si dice in cima, finché non salva il link o tocca "Non ora"
+const salvaLinkHTML = () => chiave() && !ls('link-mio') ? `<div class="box creatore" id="salvalink"><b>Salva il tuo link</b><p class="small">Con il tuo link personale ritrovi questo viaggio e puoi ${window.CAMBIA ? 'cambiarlo o ' : ''}cancellarlo per tutti. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni. Tienilo per te: per gli altri c'è «Manda il viaggio».</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>` : '';
 function renderInfo() {
   const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '';
   let h = `<h2>Prima di partire</h2>${listaTodo('todo', T.todo)}`;
@@ -688,7 +734,7 @@ function renderInfo() {
   h += chiediHTML();
   h += `<h2>Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
   h += installHTML();
-  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi e timbri restano solo su questo telefono. Non servono nome, email o numero.</p>`;
+  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi e timbri restano solo su questo telefono. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
   if (T.creato) h += linkHTML();
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   el.innerHTML = h;
@@ -726,7 +772,7 @@ const standalone = () => matchMedia('(display-mode: standalone)').matches || nav
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function installHTML() {
   if (standalone()) return '';
-  return `<h2>Mettilo sul telefono</h2><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
+  return `<h2>Mettilo sul telefono</h2><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Fallo presto: nell'icona spunte, timbri e giochi ripartono da zero, ma restano. In Safari si possono cancellare dopo sette giorni senza aprire il viaggio.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
 }
 
 // ——— festa per un badge nuovo ———
@@ -774,15 +820,17 @@ document.addEventListener('click', async e => {
     case 'story': storyPlace(a.dataset.k); break;
     case 'ics': calendarExport(); break;
     case 'pdf': pdfSheet(); break;
+    case 'dettagli': dettagliSheet(); break;
     case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio'); break;
-    case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te'); break;
+    case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
+    case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in fondo a Info'); break;
     case 'cancella': {
       if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto. Non si può tornare indietro.', 'Cancella per tutti')) break;
       a.disabled = true;
       try { await Database.cancella(T.id, chiave()); } catch (e) { console.error(e); a.disabled = false; toast('Non riesco a cancellarlo: controlla la connessione e riprova'); break; }
       await Viaggi.dimentica(T.id); location.href = './'; break;
     }
-    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi e spunte su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
+    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi e spunte su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
     case 'sos': sosSheet(); break;
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } break;
   }

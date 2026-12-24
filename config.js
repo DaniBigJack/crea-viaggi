@@ -7,6 +7,10 @@ window.FIREBASE = {
   appId: '1:147300101739:web:798929a7c20471d9ab0b2e'
 };
 
+// Chi ha creato un viaggio può cambiarne la data, i voli, le persone e la città (dettagli.js, Database.aggiorna).
+// Si accende solo dopo che Daniele ha incollato nella console le regole nuove (strumenti/regole-database.rules, "prove"): con quelle di prima il database rifiuta il cambio.
+window.CAMBIA = false;
+
 // I link ai siti dove si cerca e si prenota (partner.js). Un link per ogni bisogno, mai un elenco di marche. Riga spenta o senza indirizzo = nell'app non si vede niente.
 // url: l'indirizzo della ricerca, con {pezzi} da riempire. Può essere un elenco: vale il primo che va bene. via: l'indirizzo del partner che porta lì, con {link} al posto della ricerca. Numeri pubblici sì, token e chiavi mai.
 //   hotel: {cerca} le parole del catalogo, {arrivo} {partenza} le notti, {persone}
@@ -15,9 +19,13 @@ window.FIREBASE = {
 // solo_andata, per i voli: come si cerca un volo solo, quando si riparte da un altro aeroporto. Vuoto = in quei viaggi non c'è link.
 // nota: due parole su quello che si trova di là. commissione: false solo se Daniele non riceve niente; altrimenti accanto al link si dice.
 // auto, biglietti ed esim non hanno ancora un posto nell'app. Prima di accendere un partner serve la parola di Daniele (STATO-APP.md, "Links to search and book").
-// Google Voli: nessun partner e nessuna commissione. Questi indirizzi Google non li spiega da nessuna parte: provati da Daniele il 24 dicembre 2026, possono smettere di funzionare.
+// Google Voli e Google Hotel: nessun partner e nessuna commissione. Questi indirizzi Google non li spiega da nessuna parte: provati da Daniele il 24 dicembre 2026, possono smettere di funzionare.
 window.PARTNER = {
-  hotel: { attivo: false, testo: 'Cerca su Booking.com', url: '', via: '' },
+  hotel: {
+    attivo: true, testo: 'Cerca dove dormire', commissione: false,
+    url: 'https://www.google.com/travel/search?q=hotels%20in%20{cerca}%20{arrivo}%20to%20{partenza}&hl=it&curr=EUR', via: '',
+    nota: 'Si apre Google Hotel: controllate il numero di persone e, se la mappa mostra tutto il Paese, scrivete lì la località più vicina. I risultati segnati "Sponsorizzato" sono annunci pagati a Google, non scelte nostre.'
+  },
   volo: {
     attivo: true, testo: 'Cerca i voli', commissione: false,
     url: 'https://www.google.com/travel/flights?q=Flights%20from%20{da}%20to%20{a}%20on%20{andata}%20through%20{ritorno}&hl=it&curr=EUR', via: '',

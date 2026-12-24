@@ -3,9 +3,9 @@
 // I nomi delle cache iniziano con "creaviaggi-" e non con "viaggi-": l'app dei partecipanti, se sta sullo stesso sito, cancella le sue.
 const VERSION = '__VERSION__';
 const CACHE = 'creaviaggi-' + VERSION;
-const TIENI = ['creaviaggi-font', 'creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
+const TIENI = ['creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
 const FILES = __FILES__;
-const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js', './abbina.js', './componi.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './crea.js', './chiedi.js', './catalogo/sommario.json'];
+const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js', './abbina.js', './componi.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './crea.js', './scena.js', './chiedi.js', './catalogo/sommario.json'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' = sempre dal server. Si fallisce solo se manca un file indispensabile
@@ -42,7 +42,6 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const url = new URL(req.url), p = url.pathname;
   if (p.includes('/audio/')) return;   // la musica va diretta in rete: i browser la chiedono a pezzi
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') return e.respondWith(conCache('creaviaggi-font', req, { aggiorna: true }));
   if (url.hostname === 'tiles.openfreemap.org' || (url.hostname === 's3.amazonaws.com' && p.startsWith('/elevation-tiles-prod/'))) return e.respondWith(conCache('creaviaggi-map', req, { aggiorna: true, dopo: trimMap }));
   if (url.origin !== location.origin) return;
   if (p.includes('/vendor/')) return e.respondWith(conCache('creaviaggi-lib', req));

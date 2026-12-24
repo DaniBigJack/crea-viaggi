@@ -1,9 +1,9 @@
 // Service worker: tiene l'app sul telefono per usarla anche senza rete.
 // sw.js è generato da strumenti/build.ps1: si modifica questo modello, mai sw.js.
 // I nomi delle cache iniziano con "creaviaggi-" e non con "viaggi-": l'app dei partecipanti, se sta sullo stesso sito, cancella le sue.
-const VERSION = 'd5a2a59330';
+const VERSION = '46e9a89444';
 const CACHE = 'creaviaggi-' + VERSION;
-const TIENI = ['creaviaggi-font', 'creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
+const TIENI = ['creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
 const FILES = [
   "./",
   "./abbina.js",
@@ -15,14 +15,25 @@ const FILES = [
   "./chiedi.js",
   "./componi.js",
   "./config.js",
+  "./costi.js",
   "./crea.js",
   "./daniele.js",
   "./database.js",
+  "./dettagli.js",
   "./esperimenti.css",
   "./esperimenti.js",
+  "./fonts/caveat-latin-ext.woff2",
+  "./fonts/caveat-latin.woff2",
   "./fonts/im-fell-english-latin-400-italic.woff2",
   "./fonts/im-fell-english-latin-400-normal.woff2",
+  "./fonts/montserrat-latin-ext.woff2",
+  "./fonts/montserrat-latin.woff2",
+  "./fonts/OFL-caveat.txt",
   "./fonts/OFL-im-fell-english.txt",
+  "./fonts/OFL-montserrat.txt",
+  "./fonts/OFL-open-sans.txt",
+  "./fonts/open-sans-latin-ext.woff2",
+  "./fonts/open-sans-latin.woff2",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -34,11 +45,13 @@ const FILES = [
   "./manifest.webmanifest",
   "./partner.js",
   "./pdf.js",
+  "./privacy.js",
   "./pwa.js",
+  "./scena.js",
   "./viaggi.js",
   "./voli.js"
 ];
-const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js', './abbina.js', './componi.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './crea.js', './chiedi.js', './catalogo/sommario.json'];
+const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js', './abbina.js', './componi.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './crea.js', './scena.js', './chiedi.js', './catalogo/sommario.json'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' = sempre dal server. Si fallisce solo se manca un file indispensabile
@@ -75,7 +88,6 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const url = new URL(req.url), p = url.pathname;
   if (p.includes('/audio/')) return;   // la musica va diretta in rete: i browser la chiedono a pezzi
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') return e.respondWith(conCache('creaviaggi-font', req, { aggiorna: true }));
   if (url.hostname === 'tiles.openfreemap.org' || (url.hostname === 's3.amazonaws.com' && p.startsWith('/elevation-tiles-prod/'))) return e.respondWith(conCache('creaviaggi-map', req, { aggiorna: true, dopo: trimMap }));
   if (url.origin !== location.origin) return;
   if (p.includes('/vendor/')) return e.respondWith(conCache('creaviaggi-lib', req));

@@ -61,6 +61,7 @@
       "checked_at": "2026-12-24" }],
   "bases": [
     { "id": "reykjavik", "name": "Reykjavík", "ll": [64.146, -21.942],
+      "bed": { "eur": [125, 189], "sources": ["https://www.theicelandicguide.com/practical/where-to-stay-in-iceland/", "https://www.iceland-spirit.com/guides/budget-accommodation-iceland/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In centro, o vicino al porto vecchio",
         "why": "Il centro è raccolto: da quasi tutti gli alberghi molti posti da vedere si raggiungono a piedi. È una delle città più sicure del mondo.",
@@ -83,6 +84,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "stykkisholmur", "name": "Stykkishólmur", "ll": [65.074, -22.73],
+      "bed": { "eur": [146, 221], "sources": ["https://www.iceland-spirit.com/destinations/snaefellsnes-peninsula/", "https://www.theicelandicguide.com/city/snaefellsnes/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese, vicino al porto",
         "why": "Il paese è molto piccolo e si gira a piedi. Da qui parte il traghetto Baldur per i Fiordi Occidentali.",
@@ -105,6 +107,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "bardastrond", "name": "Barðaströnd", "ll": [65.53, -23.195],
+      "bed": { "eur": [114, 173], "sources": ["https://www.theicelandicguide.com/hotels/where-to-stay-westfjords/", "https://www.iceland-spirit.com/destinations/westfjords/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Flókalundur e la costa lungo la strada 62",
         "why": "È una costa di fattorie, senza paese. A Flókalundur si dorme e si mangia da maggio a settembre; carburante e negozi sono a Patreksfjörður.",
@@ -150,6 +153,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "husavik", "name": "Húsavík", "ll": [66.043, -17.341],
+      "bed": { "eur": [99, 151], "sources": ["https://www.theicelandicguide.com/hotels/where-to-stay-husavik/", "https://www.iceland-spirit.com/destinations/husavik/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese, vicino al porto",
         "why": "Si gira tutto a piedi, e le barche delle balene partono dal porto.",
@@ -172,6 +176,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "egilsstadir", "name": "Egilsstaðir", "ll": [65.262, -14.404],
+      "bed": { "eur": [184, 279], "sources": ["https://www.theicelandicguide.com/hotels/ring-road-accommodation-iceland/", "https://isnet.is/iceland/where-to-stay/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese",
         "why": "È il centro più importante dell'Est, sulla Ring Road, con supermercati e ristoranti.",
@@ -183,17 +188,18 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "sudursveit", "name": "Suðursveit", "ll": [64.13, -16.018],
+      "bed": { "eur": [187, 283], "sources": ["https://www.theicelandicguide.com/hotels/where-to-stay-hofn/", "https://isnet.is/iceland/where-to-stay/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Le fattorie lungo la Ring Road, intorno a Hali",
         "why": "Non c'è un paese: molte fattorie affittano camere, e un cartello con un letto le segnala. Hali è a 13 km da Jökulsárlón.",
         "avoid": null,
         "parking": null,
         "busy": [7, 8, 9],
-        "search": "Hali, Suðursveit, Islanda",
         "sources": ["https://en.wikivoyage.org/wiki/H%C3%B6fn", "https://en.wikivoyage.org/wiki/Iceland"],
         "checked_at": "2026-12-24"
       } },
     { "id": "vik", "name": "Vík", "ll": [63.419, -19.005],
+      "bed": { "eur": [162, 245], "sources": ["https://www.theicelandicguide.com/hotels/ring-road-accommodation-iceland/", "https://isnet.is/iceland/where-to-stay/", "https://www.iceland-spirit.com/destinations/south-iceland/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese",
         "why": "Alimentari e ristoranti sono a piedi. C'è molta scelta, ma d'estate si riempie: si prenota con grande anticipo.",
@@ -205,6 +211,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "hella", "name": "Hella", "ll": [63.836, -20.399],
+      "bed": { "eur": [119, 180], "sources": ["https://www.theicelandicguide.com/hotels/guesthouses-iceland/", "https://www.iceland-spirit.com/destinations/south-iceland/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese, vicino al fiume Rangá",
         "why": "È un villaggio tranquillo sulla Ring Road, con il supermercato, ed è una buona base per Landmannalaugar.",
@@ -227,6 +234,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "kerlingarfjoll", "name": "Kerlingarfjöll", "ll": [64.682, -19.29],
+      "bed": { "eur": 448, "sources": ["https://assets.ctfassets.net/tgn1zxvn6yc5/6PcSayUN0YMy9IqeCAB7g7/a746c6fba7cca2770aed15b37685aa4f/RateCard_Kerlingarfjoll_2026_NYTT_240826.pdf"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Nella valle, all'inizio dei sentieri",
         "why": "C'è un solo posto, con camere, rifugio e campeggio, e un ristorante. Le camere e i letti in rifugio si prenotano con grande anticipo.",
@@ -239,6 +247,15 @@
         "checked_at": "2026-12-24"
       } }
   ],
+  "prices": {
+    "high": [6, 7, 8],
+    "car": { "eur": [85, 120], "sources": ["https://www.gocarrental.is/car-rental-iceland-prices/", "https://www.bluecarrental.is/blog/iceland-fuel-prices-2026-did-car-rental-get-cheaper/"], "checked_at": "2026-12-24" },
+    "car_big": { "eur": [123, 147], "sources": ["https://www.gocarrental.is/car-rental-iceland-prices/", "https://www.bluecarrental.is/blog/iceland-fuel-prices-2026-did-car-rental-get-cheaper/"], "checked_at": "2026-12-24" },
+    "car_4x4": { "eur": [207, 367], "sources": ["https://www.gocarrental.is/car-rental-iceland-prices/", "https://www.bluecarrental.is/blog/iceland-fuel-prices-2026-did-car-rental-get-cheaper/"], "checked_at": "2026-12-24" },
+    "fuel": { "eur": 1.9, "sources": ["https://www.bluecarrental.is/blog/iceland-fuel-prices-2026-did-car-rental-get-cheaper/"], "checked_at": "2026-12-24" },
+    "food": { "eur": 54, "sources": ["https://guidetoiceland.is/travel-info/food-prices-in-iceland"], "checked_at": "2026-12-24" },
+    "bed": { "eur": [110, 167], "sources": ["https://isnet.is/iceland/hotels/", "https://www.theicelandicguide.com/practical/where-to-stay-in-iceland/", "https://www.iceland-spirit.com/guides/ring-road-guide/"], "checked_at": "2026-12-24" }
+  },
   "climate": {
     "base": "myvatn",
     "tmax_c": [-2, -1, -1, 3, 8, 12, 14, 13, 9, 4, 0, -1],

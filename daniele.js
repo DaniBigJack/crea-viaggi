@@ -51,7 +51,7 @@ document.addEventListener('click', async e => {
   if (b.dataset.act === 'tema-flip') { temaSet(temaDark() ? 'chiaro' : 'scuro'); temaIcon(); }
   else if ('riprova' in b.dataset) location.reload();
   else if ('esci' in b.dataset) auth.signOut();
-  else if ('entra' in b.dataset) auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(x => { if (!/popup-closed|cancelled-popup/.test(x.code)) guaio(x, 'Accesso non riuscito: ' + (x.code === 'auth/popup-blocked' ? 'il browser ha bloccato la finestra di Google.' : 'riprova.')); });
+  else if ('entra' in b.dataset) auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(x => { if (!/popup-closed|cancelled-popup/.test(x.code)) guaio(x, 'Accesso non riuscito: ' + ({ 'auth/popup-blocked': 'il browser ha bloccato la finestra di Google.', 'auth/admin-restricted-operation': 'questa pagina è solo per Daniele.' }[x.code] || 'riprova.')); });
   else if ('altri' in b.dataset) { b.disabled = true; carica().catch(x => { b.disabled = false; guaio(x, 'Non riesco a leggere gli altri: riprova.'); }); }
   else if (b.dataset.via) {
     // Due tocchi: il primo chiede conferma

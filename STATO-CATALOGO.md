@@ -15,6 +15,55 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
+## Cost per day, closing days, time zone of a base: publishing now, 24 December 2026
+
+Published from the branch `claude/formato-costi`. The closing days are **not** in it, see below.
+
+**Format.** New optional keys, all described in `catalogo/FORMATO.md` and checked by the validator; `format` stays 2.
+- `prices` in `destinazione.json`, `bed` on a base, `car_extra` on a route: exactly as in `COSTI.md`, as `costi.js` and `build.ps1` read them. Refused: unknown keys, missing sources or date, negative or absurd numbers, one or three numbers in a list, months outside 1 to 12, busy months cheaper than the others, two prices when no month is busy.
+- `closed_days` on a place: `[1]`, 1 = Monday to 7 = Sunday.
+- `timezone` on a base, only when it differs from the destination. Nobody uses it yet: the first is Mexico.
+- The validator now also refuses a key with a wrong capital letter, and a time zone of a destination that is not a real name. Its note on the cost per day says what is missing for each route.
+
+**Closing days: online since 24 December 2026** for the Masca gorge, Museo Nacional and Finca 6 (the stork park of Japan is a draft). Tried with the 10-day Canary trip starting on each day of the week: the app keeps the walk, swaps two days, or says that it is closed on that day.
+- only in some months: `jp-nijo` (the palace, on Tuesdays), `al-gjiro` (Mondays from October to April: `al-pietra-e-acqua` goes there in October too), the Onufri museum in `al-kala`;
+- not certain, or not the whole place: `cr-manuel-antonio` (Monday or Tuesday, the sources disagree), `es-stelle` ("usually" not on Sundays), `jp-kinosaki` (each bath has its own day), one entrance of `cr-cahuita`.
+
+**Prices in the catalogue**: Iceland, Western Norway, Croatia, southern Albania, copied from `strumenti/prezzi.json`, where the notes say how each one was made.
+
+Weak prices (an estimate of a travel site, an old price, or no season given):
+
+| | Weak |
+|---|---|
+| Iceland | `bed` of the whole country, used for Eldborg, Budardalur, Bordeyri, Saudarkrokur, Varmahlid, Myvatn, Hunavellir |
+| Norway | `car`, `car_big`; `bed` of the whole country (Odda, Loen), Geiranger, Andalsnes |
+| Croatia | `car`, `car_big`; `bed` of Skradin, Slunj, Lokve, Zagreb |
+| Albania | `fuel` (June 2026); `bed` of Permet and Tirana |
+
+What the app shows, euros per person per day for two people, without the flight:
+
+| Route | Busy months | Other months |
+|---|---|---|
+| `is-ring-road` | 240 | 190 |
+| `is-costa-sud` | 230 | 180 |
+| `al-berat-e-tirana` | 70 | 70 |
+| `al-pietra-e-acqua` | 80 | 80 |
+
+- `al-canyon-riviera` says "da calcolare" on purpose: only the price of the parking at Benje is missing (himara.net, read on 24 December 2026: "a small amount", no figure; the 200 lek in the old `viaggio.js` has no source). Until today it showed **72 euros** ("Stima del programma di prova 2027, a persona e senza volo", number of people unknown), which made it look cheaper than its neighbours: taken out, decision of the overview chat. With the parking it would be about 90 in the busy months and 80 in the others.
+- **"Da calcolare"**, because `car_extra` is not complete: `is-selvaggia` (parking at Askja, Kerlingarfjoll, Haifoss), all four routes of Norway (parking, one ferry, tunnels, the fee for leaving the car in Alesund), both routes of Croatia (parking at Plitvice).
+- `is-selvaggia` has the price of the **large SUV** (207 and 367 a day): decision of the overview chat, Daniele can change it.
+- `is-ring-road`: the toll of the tunnel near Akureyri is **not included**. The route probably uses it; there is also a free road.
+- No figure looked absurd. In `is-ring-road` 4 of 10 nights use the weak price of the whole country.
+- With a low budget (under 80 euros) the two Iceland trips with a price are no longer proposed: they cost two bands more. Answers without a trip go from 39% to 40%.
+
+**Compared with the sources again:** food in Iceland and in Albania, the eight parking fees of `is-costa-sud`, the Blue Eye parking, the tolls in Albania: all agree. The bed prices were calculated again from the figures in the notes: they agree. **Not compared:** the pages of the car hire companies, the beds, the fuel, and everything about Norway and Croatia. The network of this environment does not reach those sites, also with the web reader, and this was not got around.
+
+**Corrected:** `al-llogara` said that the tunnel under the pass costs money. It is free for now: himara.net, updated on 16 October 2026, read on 24 December 2026. A toll is planned, without a date: look again before summer 2027.
+
+**Checks**, with `main` 74e6f1e merged: `build.ps1` nothing refused; `prova-valida.ps1` 255 of 255; `prova-abbina.js` 22 of 22; `prova-componi.js` 108 of 108; `prova-voli.js` 84 of 84; `prova-costi.js` 18 of 18. At 390x844: ten previews in two months each, with the cost line, and five created trips in the four destinations, all five tabs: no error, no broken photo, nothing wider than the screen. Not tested: the online map, a real phone, Windows PowerShell 5.1.
+
+**Next:** the missing pieces of `car_extra`, starting with Plitvice, Benje and Askja: each one switches on a price.
+
 ## Flights and nights: online since 24 December 2026
 
 Published with Daniele's ok. The app does not use the new facts yet: see "Requests to the app chat". Design and Daniele's five decisions: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`, section 9, do not ask again.
@@ -214,7 +263,7 @@ No suitable photo was found for `is-raudfeldsgja`. For `is-earth-lagoon` the kno
 | 8 | hveravellir 11:00, kerlingarfjoll 14:00, highland-baths 17:15 |
 | 9 | hjalparfoss: the day is full now. It could take the place of gjain: gullfoss 12:15, hjalparfoss 14:30, haifoss 16:15 |
 
-**`is-sugandisey` was planned for `is-selvaggia` 2 and left out.** With it, a person who lands late loses Látrabjarg, because the app sees that something else is left on that day. Without it the app offers one more night, which is better. Two tests (`prova-voli.js`, `prova-componi.js`) stop it. The request is in "Requests to the app chat", 13.
+`is-sugandisey` is in `is-selvaggia` 2 at 08:00 since 24 December 2026: the app now offers one more night when the main visit of a day is lost.
 
 **To decide**
 
@@ -363,7 +412,7 @@ Published with Daniele's ok, after the app chat corrected flight times on trips 
 **Requests to the app chat**
 - Done and online since 24 December 2026: flight times on a trip without a car. The train from the airport follows the flight.
 - The app says "one or two dates earlier" for every far destination and does not read `leave_before` yet. For Japan it should say one.
-- Weekly closing days cannot be written as data (stork park on Monday, Nijo palace on Tuesday in some months, each Kinosaki bath one day). They are only in `warning` and in the `plan_b` of the routes. A key such as `closed_days` would let the app move the stop.
+- Weekly closing days can be written as `closed_days` since 24 December 2026, but not the ones that hold only in some months (stork park on Monday, Nijo palace on Tuesday in some months, each Kinosaki bath one day). They are only in `warning` and in the `plan_b` of the routes. A key such as `closed_days` would let the app move the stop.
 - The same for closed dates (Osaka castle 28 December to 1 January, Himeji 29 and 30 December): `months` is too coarse.
 - `public`: a place up to 40 minutes away by car counts as near, but by bus it can take twice as long (Yunomine, Nachi, stork park). A real time by public transport in the block would help.
 - "Autobus da ... a Amanohashidate" and "si dorme a Amanohashidate" should be "ad" before a word that starts with "a".
@@ -453,6 +502,60 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) me
 
 **For the app chat:** nothing that blocks. `prova-voli.js` measures the slowest answer, limit 400 ms: `es-sole-inverno` is the slowest, 100 to 280 ms here. With one more stop on its last day it went over 400 ms, so the stop was taken out (the botanical garden is still in `es-nord-verde`). Trips with many small stops can meet this limit again.
 
+## Mexico, Yucatán (`messico-yucatan`): online, 30 places and 4 trips
+
+Published on 24 December 2026 by the overview chat, with Daniele's yes. Tests on that version: 22, 116, 99, 18, all passed; the four trips at 390x844 without errors.
+Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `researched`, no `tip`. Asked for because no trip fitted "hot, 12 to 14 days", "hot in November or December" and "effort 1".
+
+**What there is**
+- 30 ready places with photo in `blocchi.json`, 16 drafts in `bozze.json` that lack **only the photo**. 11 bases with `sleep`, airport CUN (MID and TQO only named), 2 ferries, map (Natural Earth), 14 drawings, book (30 chapters, all checked), 25 quiz questions, 21 facts, 26 missions, 16 bingo squares.
+- Four car routes, all from CUN:
+  1. `mx-giro-dei-maya`, 14 days, November to March, effort 3: Valladolid, Mérida, Uxmal, Campeche, Calakmul, Bacalar.
+  2. `mx-yucatan-piano`, 12 days, November to April, **effort 1**: Valladolid, Izamal, Mérida, Holbox, Isla Mujeres.
+  3. `mx-laguna-e-foresta`, 9 days, November to April, effort 2: Tulum, Bacalar.
+  4. `mx-valladolid-e-cenote`, 6 days, November to April, effort 2: one base, Valladolid.
+- Months: the Farnesina gives cyclones from June to October, the official season ends on 30 November ("Buono a sapersi" says so). Celestún is November to March: in April the app takes the boat out and keeps the walk in Mérida.
+- The first and last nights are in Puerto Morelos, about 20 minutes from CUN: flights from Italy land in the afternoon, and `driving.dark` is `never`. Conhuás is the base for Calakmul because from Xpujil the day had 6 hours of driving; `xpujil` is a base that no route uses.
+
+**Checks** (24 December 2026, in a separate copy with the real photos and `main` 62a1421 merged)
+- Validator OK, no refusal. `prova-abbina.js` 22 of 22, `prova-voli.js` 88 of 88, `prova-componi.js` 101 of 101. The four trips at 390x844 in three months each (12 cases, every tab and day opened, database answered by a stand-in): no error, nothing wider than the screen. The online map was not tested.
+
+**Photos** (Flickr, CC BY 2.0 or CC BY-SA 2.0)
+- The licence was read on the page of each photo with the web reader, never the search pages; images at 1024 px, one at a time; each one looked at.
+- Weak ones, better free ones are welcome: `kohunlich` and `becan` are upright, 683 px wide; `coba` is black and white; `merida` is the cathedral at night; `puerto-morelos` shows the coast near the village, not the leaning lighthouse; `holbox` has people walking, seen from behind; `valladolid` is the square of La Candelaria.
+- 16 places have no free photo yet, after about 130 Flickr pages: Xkekén and Samulá, Las Coloradas, Gran Cenote, Sian Ka'an, Cenote Azul, Fuerte San Miguel, the cocoa museum, Bacalar fort, the beach of Celestún, the reef of Puerto Morelos, the three islands of Holbox, and five that no route uses (Punta Sur, Kinich Kakmó, Labná, Los Rápidos, Punta Mosquito). The first eleven are already in `waiting` on their day.
+- When the three islands of Holbox get a photo, `mx-yucatan-piano` can have back its third night on the island (13 days). Without it that day would be empty.
+- Unsplash and Pexels are not open from here. Openverse asked to wait: not tried again.
+
+**Uncertain: check before a trip**
+- Entrance fees. In Yucatán state the famous ruins have two tickets, INAH and state. Tulum has no number any more: 265 pesos in the press of August 2026, 210 on the INAH page, plus a protected-area ticket (125 at CONANP, 100 or more in the press). The state fee of the big sites is 461 or 481 pesos depending on the page. Local fees at Calakmul and at the Celestún reserve are not clear.
+- Unknown prices (`null`): boats at Río Lagartos, Celestún and Bacalar (per boat, or old), beach of Tulum, Isla Mujeres ferry (300 to 400 pesos depending on the source); among the drafts also the reef, Punta Sur, Bacalar fort, Sian Ka'an, the three islands. Cost per day unknown for the four routes. The Holbox ferry (330 pesos) is from April 2025.
+- Some prices of `yucatan.travel` have no date.
+- Approximate positions: Conhuás, Homún, Las Coloradas, Kinich Kakmó, Palacio Cantón, the reef, Punta Mosquito, the ferry piers.
+- Lengths of visits and times of day are our estimates. Driving times are the map service's plus 20%.
+- Weekly closing days (`closed_days`, read again on 24 December 2026): Palacio Cantón and Fuerte San Miguel on Monday, because their official pages list every other day. **Bacalar on Wednesday stays only in the texts** ("possono essere ferme"): of the pages that were opened only Wikivoyage says it, with no detail, and the official tourism page says nothing. `poresto.com` and `cancuntripinsider.com`, which seem to have more, are not reachable from the cloud environment.
+- Two time zones: Quintana Roo is one hour ahead of Yucatán and Campeche. The destination has `America/Cancun` (the flights), the seven bases in Yucatán and Campeche have `timezone` `America/Merida`. `leave_before` and `utc_h` are left out on purpose.
+- Tren Maya is not used: no official fares found. The buses ADO from the airport to Valladolid and to Chiquilá exist, but no route needs them. No direct bus from the airport to Puerto Morelos was found.
+
+**Second check** (24 December 2026, by a chat that had not written it)
+- All 80 source pages opened again, plus about ten more, and compared with the texts in this order: entry and safety, driving, airports, places, ferries, routes, bases, quiz, facts, missions, book. About 450 texts and numbers that people see were read; 53 fields corrected or added, 2 statements and 1 price taken out. Safety, prices, opening times and access were compared one by one; long pages, the quiz and the book were compared by searching the page for the fact, so a small detail of a legend can have escaped. Of the drafts only prices and opening times were read.
+- **Time zone is now `America/Cancun`.** The app uses it for the countdown and the calendar alarm of the flight: with `America/Merida` both came one hour late in Cancún. `at` stays local time. Since `main` a27b69c the bases west of Quintana Roo have their own zone, so sunset and weather there are in local time too; the days that cross the line still say it.
+- Safety: sea currents and beaches without lifeguards added; crocodiles at Celestún; proof of the Visitax may be asked at departure; in winter it is dark until about 7:30 in Cancún, so for a morning flight the car goes back the evening before.
+- Wrong before: "our trips start in December" (they start in November); two tickets at "almost all" big ruins (only in Yucatán state); "Tulum all'apertura" on a day at 10:00; Holbox, named after the sunset, at 10:00 in the morning (now 16:00); parking at Ek Balam counted per person; reserve fee of Holbox counted as free; ordinary taxis on Holbox.
+- Routes done on paper with driving x 1.2 and the earliest sunset: moved Balamkú, Calakmul, Chicanná, Kohunlich, Muyil, the Holbox ferry and Tulum, to have a meal and arrive with light. Tightest: route 1 day 11 (back from Calakmul about 16:45, sunset 17:21) and day 13 (Puerto Morelos about 17:30, sunset 18:05): Muyil is the stop to drop. `mx-yucatan-piano` is true effort 1: no climb needed, one cenote with a lift, half days free; day 8 is its long one (about 5 h 20 of driving with the margin).
+- Taken out: the width of Cenote Zací and "almost a century" of war with Tikal (no source).
+- Still uncertain: whether Structure II at Calakmul can be climbed now (the INAH page does not say; the text says "quando si può salire"); opening time of the gate of the Calakmul reserve; time of the first boat at Bacalar (one source, 2022); price of Tulum and of its beach; whether the Holbox fee is really collected; prices of the boats.
+- Names changed as asked by the coordinating chat: "Puerto Morelos, il molo e il faro storto" and "La spiaggia di Tulum". No place moved, so `tempi.json` is the same.
+- Checked with `main` a560894 merged, in a copy: validator OK for all ten destinations, `prova-componi.js` 105 of 105, `prova-voli.js` 88 of 88, `prova-abbina.js` 22 of 22, `prova-costi.js` 18 of 18. The app was not opened again at phone size. Prices for the cost per day (new in `main`) are not collected for Mexico.
+- Checked again on the branch with `main` a27b69c, the time zones and the closing day: `prova-componi.js` 116 of 116, `prova-voli.js` 99 of 99, `prova-abbina.js` 22 of 22, `prova-costi.js` 18 of 18, `prova-valida.ps1` 375 of 375; the four trips at 390x844 in three months each, no errors. `mx-giro-dei-maya` from 14 January 2027: sunset in Valladolid 17:33 local time, the clock change is said on days 2 and 12, and the museum moves from Monday to Tuesday by itself.
+
+**Sources**: INAH, CONANP, `yucatan.travel`, `caribemexicano.travel`, ADO, viaggiaresicuri.it, gov.uk, the local papers Yucatán Today and Diario de Yucatán, Wikivoyage and Wikipedia for descriptions. Closed for us: `lugares.inah.gob.mx`, `smn.conagua.gob.mx`, `embamex.sre.gob.mx`, `travel.state.gov`, `www.campeche.travel`, `aitulum.mx`, `canada.ca`. Daniele allowed 20 sites on 24 December: do not ask again.
+
+**Requests to the app chat**
+- A time zone for each base: done.
+- `closed_days` for weekly closing days (asked for Japan too): done.
+- `official_domains` in `regole.json`: add `gob.mx` and `caribemexicano.travel`.
+
 ## Finnish Lapland (`lapponia-finlandese`): in work
 
 Branch `claude/inverno-nord`, started 24 December 2026.
@@ -505,6 +608,6 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 10. A night near the airport can use the `sleep` of the airport, which is not a base. AES and RAK have none: use the nearest base.
 11. Read the booking site's own rules on search links, and try every `search` on a real phone. **Tried from the catalogue chat on 24 December 2026:** the terms page of `www.booking.com` answers with a "not a robot" check, so it was not read and no `search` was tried: this was not got around. Only its `robots.txt` opened; for general robots it does not name the search results page, but that is not a permission to link. A person must read the terms in a normal browser before the links go online.
 12. Things to book: car days and hotel nights follow the adapted trip.
-13. When a flight does not fit, do not drop the main visit of a day only because a small stop of the same day still fits: with `is-sugandisey` (30 minutes) on `is-selvaggia` 2, a late landing loses `is-latrabjarg` instead of offering one more night. When this is done, `is-sugandisey` at 08:00 can go in.
+13. When a flight does not fit, do not drop the main visit of a day only because a small stop of the same day still fits: with `is-sugandisey` (30 minutes) on `is-selvaggia` 2, a late landing loses `is-latrabjarg` instead of offering one more night. When this is done, `is-sugandisey` at 08:00 can go in. **Done on 24 December 2026.**
 
 Five smaller requests are in the section about New Zealand.

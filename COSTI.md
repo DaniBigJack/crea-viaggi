@@ -1,0 +1,100 @@
+# Cost per day: what is ready and what is missing
+
+Written by the app chat on 24 December 2026. Daniele agreed to the method that day, on a card, and later chose free bed prices from web pages "till we find a better solution". The calculation is online. On 24 December 2026 the keys went into the format and the validator, and the prices of the first four destinations into the catalogue: see "Cost per day" in `STATO-CATALOGO.md`.
+
+## The method
+
+Per person per day = car + road (fuel, tolls, parking) + beds + food + tickets, for the month and the number of people chosen.
+
+- Two prices for car and beds: busy months (`high`) and all the others.
+- Car and road are split between the people in the car, a double room between two. One person alone pays all of it.
+- From four people the car is a bigger class. More than five people take more cars.
+- The figure is rounded to 10 euros and shown as "circa". If one part is missing, the trip says "da calcolare".
+- Not included: flight, travel insurance, shopping, extra tours. Guided trips never get a calculated figure.
+
+The numbers that are our own choice (people, litres per 100 km, rounding) are in `matching.costs` of `catalogo/regole.json`.
+
+## The keys that the app reads
+
+The rules are in `catalogo/FORMATO.md`, "Prices", and the validator checks them. This is a short copy.
+
+In `destinazione.json`:
+
+```json
+"prices": {
+  "high": [7, 8],
+  "car":     { "eur": [37, 41], "sources": ["https://..."], "checked_at": "2026-12-24" },
+  "car_big": { "eur": [56, 59], "sources": ["https://..."], "checked_at": "2026-12-24" },
+  "fuel":    { "eur": 1.97, "sources": ["https://..."], "checked_at": "2026-12-24" },
+  "food":    { "eur": 28, "sources": ["https://..."], "checked_at": "2026-12-24" },
+  "bed":     { "eur": [56, 75], "sources": ["https://..."], "checked_at": "2026-12-24" }
+}
+```
+
+- `eur` is one number for the whole year, or two: normal months, busy months.
+- `car`, `car_big`, `car_4x4`: rental per day, with damage insurance and compulsory taxes.
+- `fuel`: per litre. `food`: per adult per day. `bed`: a double room per night.
+- `local`: city transport per person per day, only for the routes without a car.
+
+`bed` can also be on one of the `bases`: there it wins over the one of the destination.
+
+In `percorsi.json`, `car_extra` on a route: tolls, parking, car ferries and the fee for leaving the car in another town, in euros per car for the whole trip. Routes with a car need it, also when it is 0: without it the app gives no figure.
+
+`strumenti/build.ps1` puts all this in `sommario.json`, together with the kilometres. `node strumenti/prova-costi.js` checks the calculation.
+
+## The prices collected
+
+They are in `strumenti/prezzi.json`, with pages and dates, for Iceland, Norway, Croatia and southern Albania. `status` is `ok` or `weak` (an estimate of a travel site, an old price, or a price list that does not name the season). In `car_extra`, `complete: false` means that the note says what is missing: do not use it as it is.
+
+How the beds were chosen (`bed` for a whole destination, `bases` for single places):
+
+- A double room in a guesthouse or small hotel, from at least two pages for each place. For each page the middle of its range, then the average of the pages. If one page gives more than double another, the place gets no price.
+- A real price list wins: Kerlingarfjoll has only its own.
+- Places that no two pages price take the price of the whole country, marked `weak`: Eldborg, Budardalur, Bordeyri, Saudarkrokur, Varmahlid, Myvatn and Hunavellir in Iceland, Odda and Loen in Norway.
+- The other months are lower than the busy ones as the pages say: a third in Iceland, 20% in Norway. In Albania only Himare changes.
+- Pages that take their prices from Booking.com, Expedia or Hotels.com were left out when they say so.
+- When Daniele has booked a room, that price wins over all of these.
+
+## What the trips would cost
+
+Euros per person per day with these prices, without the flight. People see only the four routes with a complete `car_extra`: `is-ring-road`, `is-costa-sud`, `al-berat-e-tirana`, `al-pietra-e-acqua`. The busy months are June to August in Iceland and Norway, July and August in Croatia and Albania.
+
+| Trip | Busy: alone | Busy: 2 people | Busy: 4 people | Other months: alone | 2 people | 4 people |
+|---|---|---|---|---|---|---|
+| Ring Road e Fiordi Occidentali (`is-ring-road`), 11 days | 410 | 240 | 210 | 310 | 190 | 170 |
+| Islanda selvaggia (`is-selvaggia`), 11 days | 670 | 360 | 260 | 460 | 260 | 190 |
+| La costa sud, fino agli iceberg (`is-costa-sud`), 6 days | 400 | 230 | 200 | 300 | 180 | 160 |
+| La grande traversata dei fiordi (`no-fiordi-grande-traversata`), 12 days | 320 | 190 | 180 | 300 | 180 | 160 |
+| Da Bergen ad Ålesund (`no-bergen-alesund`), 10 days | 330 | 200 | 180 | 300 | 190 | 170 |
+| La settimana dei fiordi (`no-settimana-dei-fiordi`), 7 days | 330 | 200 | 180 | 300 | 180 | 160 |
+| Bergen e il fiordo stretto (`no-bergen-e-flam`), 5 days | 320 | 200 | 180 | 290 | 180 | 160 |
+| Laghi, cascate e canyon (`hr-laghi-canyon`), 8 days | 220 | 130 | 120 | 180 | 120 | 110 |
+| Laghi e mulini (`hr-laghi-e-mulini`), 5 days | 190 | 120 | 110 | 160 | 100 | 100 |
+| Canyon, pietra e Riviera (`al-canyon-riviera`), 8 days | 140 | 90 | 80 | 130 | 80 | 80 |
+| Berat e Tirana (`al-berat-e-tirana`), 4 days | 120 | 70 | 70 | 110 | 70 | 60 |
+| Città di pietra e acqua blu (`al-pietra-e-acqua`), 6 days | 130 | 80 | 70 | 130 | 80 | 70 |
+
+How much to trust them:
+
+- Southern Albania and the Iceland south coast: good. `al-canyon-riviera` comes out above the 72 euros shown today, whose number of people is not known.
+- `is-ring-road`: good, but 4 of its places use the price of the whole country.
+- `is-selvaggia`: the large SUV alone is half of the figure for two. With a mid SUV (132 and 207 euros a day) two people would pay 280 in busy months and 220 in the others. The overview chat chose the large SUV on 24 December 2026, because the route drives to Askja and our text asks for a 4x4 fit for fords. Daniele can change it.
+- Norway: the car price is weak, and the fee for leaving the car in another town is missing where the trip ends in Alesund.
+- Croatia: car and most beds are weak.
+
+## Still missing
+
+- **Beds:** two pages for the nine places without a price of their own. For Norway the statistics office (ssb.no, table 14176) has the average hotel price by month and area, but the app chat cannot open data.ssb.no from its environment.
+- **Norway, car in summer.** The only real price list found (Hyre, Bergen) does not say if July costs more, and two travel sites differ by about five times. A quote is needed. The fee for returning the car in Alesund too.
+- **Norway:** ferry Hjelmeland-Nesvik, parking at Stegastein, Briksdal and in Bergen, tunnels to Alesund airport.
+- **Croatia, car:** only ranges from travel sites. Croatian companies publish their prices every day (for example lutar.hr, "Price List"), but only for that day: look in July.
+- **Croatia:** parking at Plitvice, 7 euros per vehicle on [one page](https://travelplitvice.com/blog/plitvice-lakes-on-a-budget) of February 2026: not added yet. New motorway tolls without barriers start on 1 March 2027: the plate must be registered, or there is a surcharge. Check the prices again then, and how rental companies handle it.
+- **Iceland:** parking at Askja, Kerlingarfjoll and Haifoss. Landmannalaugar is 1,500 ISK in our catalogue and 450 on the page read in December. The toll of the tunnel near Akureyri, which `is-ring-road` probably uses (there is a free road too), is not in `car_extra`.
+- **Albania:** a newer fuel price, parking at Benje. The motorway near Tirana airport may cost 250 lek each way ([himara.net](https://himara.net/blog/albania-tolls-and-tunnel-fees)): not counted, it does not change the rounded figure.
+
+## Sites that cannot be used
+
+- **discovercars.com**: its terms (17.2 and 16.3, read on 24 December 2026) forbid copying its content for business, and collecting the prices of rental companies. Other comparison sites: read their terms first.
+- **Booking.com** and **Numbeo**: the same, without a written permission or a paid licence.
+- **Nuitee Connect** (before: LiteAPI): its [terms](https://nuitee.com/terms-and-conditions) (part 2, sections 3 and 5, read on 24 December 2026) allow a travel platform to show prices to its own travellers, but forbid storing them, building databases, passing them on and making other works from them. Our catalogue is a public file, so this needs their written permission.
+- The terms of the pages in `strumenti/prezzi.json` were not read one by one. They are normal public pages, read by hand, a few figures each.

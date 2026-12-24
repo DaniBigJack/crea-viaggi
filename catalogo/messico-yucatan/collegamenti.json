@@ -1,0 +1,59 @@
+{
+ "format": 2,
+ "links": [
+  {
+   "id": "mx-traghetto-holbox",
+   "by": "ferry",
+   "from": "chiquila",
+   "to": "holbox",
+   "both_ways": true,
+   "hours": 0.75,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "weather": true,
+   "cost_eur": 16,
+   "cost_note": "330 pesos a tratta (aprile 2025). Il parcheggio custodito a Chiquilá costa circa 100 pesos al giorno.",
+   "text": "Dal molo di Chiquilá i traghetti partono circa ogni mezz'ora, dalle 6 alle 21, e in 20-30 minuti sono sull'isola. L'auto resta a Chiquilá.",
+   "warning": "Con vento forte il capitano di porto può fermare le barche: si chiede la sera prima. Gli orari possono cambiare.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Holbox",
+    "https://caribemexicano.travel/destinos/isla-holbox",
+    "https://caribemexicano.travel/clima-en-el-caribe-mexicano"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-traghetto-isla-mujeres",
+   "by": "ferry",
+   "from": "puerto-juarez",
+   "to": "mx-isla-mujeres",
+   "both_ways": true,
+   "hours": 0.75,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "weather": true,
+   "cost_eur": null,
+   "cost_note": "Da 300 a 400 pesos a tratta secondo la fonte: si controlla il prezzo al molo o sul sito della compagnia Ultramar.",
+   "text": "Da Puerto Juárez, a nord del centro di Cancún, il traghetto impiega circa venti minuti. Dal molo dell'isola la spiaggia nord si raggiunge a piedi.",
+   "warning": "Con vento forte il capitano di porto può fermare le barche: si chiede la sera prima.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Isla_Mujeres",
+    "https://caribemexicano.travel/destinos/isla-mujeres",
+    "https://caribemexicano.travel/clima-en-el-caribe-mexicano"
+   ],
+   "checked_at": "2026-12-24"
+  }
+ ]
+}

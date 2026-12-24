@@ -159,6 +159,7 @@
         59.022,
         6.041
       ],
+      "bed": { "eur": [124, 155], "sources": ["https://www.bergen-trip.com/destinations/lysefjord/", "https://www.machupicchu.org/pulpit-rock-preikestolen-hike-2026-complete-guide-from-stavanger.htm"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese",
         "why": "Il parcheggio del Preikestolen è a circa 10 minuti d'auto, contro i 40 da Stavanger: si parte presto, prima della folla.",
@@ -195,6 +196,7 @@
         60.393,
         5.324
       ],
+      "bed": { "eur": [154, 193], "sources": ["https://www.bergen-trip.com/guides/bergen-travel-budget/", "https://www.nhoreiseliv.no/contentassets/cf0f3167a250470480a581f4eea6936e/hotelloversikten-1.-halvarsrapport-2026.pdf"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Centro, vicino alla stazione",
         "why": "Bryggen, il porto e la funicolare sono a piedi, e l'auto resta ferma. Non ci sono zone poco sicure.",
@@ -213,6 +215,7 @@
         60.8628,
         7.1134
       ],
+      "bed": { "eur": [154, 193], "sources": ["https://www.bergen-trip.com/destinations/flam/", "https://thehiddennorth.com/where-to-stay-in-flam-from-a-tour-leaders-perspective/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Flåm, vicino alla stazione, oppure Aurlandsvangen",
         "why": "A Flåm treno e battello partono a due passi, ma di giorno ci sono le navi da crociera. Aurlandsvangen, a circa 10 km, è il centro del comune.",
@@ -231,6 +234,7 @@
         61.2296,
         7.1006
       ],
+      "bed": { "eur": [115, 143], "sources": ["https://sogndal.fhs.no/sogndalbandb", "https://reiselyst.org/hotell/quality-hotel-sogndal-guide/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese",
         "why": "È il centro della zona del Sognefjord, ma piccolo: pochi alberghi e un paio di ristoranti.",
@@ -267,6 +271,7 @@
         62.1008,
         7.2059
       ],
+      "bed": { "eur": [171, 214], "sources": ["https://www.bergen-trip.com/destinations/geirangerfjord/", "https://thehiddennorth.com/where-to-stay-in-geiranger-from-a-tour-leaders-perspective/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese",
         "why": "Il villaggio ha 200 abitanti e pochi alberghi. Di giorno arrivano migliaia di persone con navi e pullman: la sera torna tranquillo.",
@@ -285,6 +290,7 @@
         62.5675,
         7.687
       ],
+      "bed": { "eur": [111, 139], "sources": ["https://arcticnorwaytours.com/en-us/romsdalseggen-hike/", "https://www.traveldojo.com/andalsnes/", "https://onytrip.com/blog/andalsnes-travel-guide-everything-you-need-to-know"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese, vicino alla stazione",
         "why": "Il sentiero di Rampestreken parte da qui. Il paese è piccolo; ci sono alloggi anche nella valle di Romsdalen, a qualche chilometro.",
@@ -303,6 +309,7 @@
         62.4723,
         6.1549
       ],
+      "bed": { "eur": [141, 176], "sources": ["https://www.bergen-trip.com/destinations/geirangerfjord/", "https://europehighlight.com/norway/alesund/where-to-stay-in-downtown-alesund-2026", "https://thehiddennorth.com/where-to-stay-in-alesund-from-a-tour-leaders-perspective/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In centro, tra le case liberty",
         "why": "La città fu ricostruita in questo stile dopo l'incendio del 1904. Quasi tutti gli alberghi sono qui, con l'Aksla a piedi.",
@@ -371,6 +378,14 @@
       ]
     }
   ],
+  "prices": {
+    "high": [6, 7, 8],
+    "car": { "eur": 80, "sources": ["https://www.hyre.no/bergen/", "https://norwegianroutes.com/car-rental-norway/", "https://itinerary.expert/norway/car-rental-in-norway/"], "checked_at": "2026-12-24" },
+    "car_big": { "eur": 113, "sources": ["https://www.hyre.no/bergen/", "https://www.hyre.no/priser/"], "checked_at": "2026-12-24" },
+    "fuel": { "eur": 2.2, "sources": ["https://www.fuel-prices.eu/live/norway/en/"], "checked_at": "2026-12-24" },
+    "food": { "eur": 41, "sources": ["https://www.visitnorway.com/plan-your-trip/travel-tips-a-z/budget-travel", "https://loudavymkrokem.cz/en/norway-trip-cost/", "https://norway-umber.vercel.app/guides/how-expensive-is-norway-for-tourists"], "checked_at": "2026-12-24" },
+    "bed": { "eur": [149, 171], "sources": ["https://www.nhoreiseliv.no/contentassets/cf0f3167a250470480a581f4eea6936e/hotelloversikten-1.-halvarsrapport-2026.pdf", "https://staynorge.com/blogg/grand-hotel-andalsnes-guide/"], "checked_at": "2026-12-24" }
+  },
   "climate": {
     "base": "bergen",
     "tmax_c": [

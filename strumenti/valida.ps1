@@ -44,7 +44,7 @@ function Get-JpegSize($path) {   # width and height from the file header: no ima
 }
 function Test-Fields($w, $o, $need, $may) {
   foreach ($k in $need) { if (-not (Test-Has $o $k)) { Add-Err $w "'$k' is missing" } }
-  foreach ($k in (Get-Keys $o)) { if (($need -notcontains $k) -and ($may -notcontains $k)) { Add-Err $w "unknown key '$k'" } }
+  foreach ($k in (Get-Keys $o)) { if (($need -cnotcontains $k) -and ($may -cnotcontains $k)) { Add-Err $w "unknown key '$k'" } }
 }
 function Test-Checked($w, $v) {
   $d = [datetime]::MinValue
@@ -116,9 +116,59 @@ function Test-Sleep($w, $s, $at) {
   Test-Checked $w $s.checked_at
 }
 
+# --- prices, for the cost per day that costi.js calculates. The numbers are only a net for typing mistakes (a price in local money, a missing point) ---
+$priceRange = @{ car = 5, 600; car_big = 5, 800; car_4x4 = 5, 1000; fuel = 0.1, 5; food = 5, 200; local = 0, 60; bed = 10, 1000; car_extra = 0, 2000 }
+function Test-Price($w, $k, $p, $high) {   # $high = the busy months, only to know if there are any
+  if (-not ($p -is [Management.Automation.PSCustomObject])) { Add-Err $w "'$k' must be { eur, sources, checked_at }"; return }
+  $w = "$w $k"
+  Test-Fields $w $p @('eur', 'sources', 'checked_at') @()
+  if (Test-Has $p 'eur') {
+    $e = $p.eur; $min, $max = $priceRange[$k]
+    if ($k -ceq 'car_extra') { if (-not (Test-Num $e)) { Add-Err $w "'eur' must be one number: euros per car for the whole trip"; $e = $null } }
+    elseif (-not (Test-Num $e) -and -not ($e -is [array] -and $e.Count -eq 2 -and (Test-Num $e[0]) -and (Test-Num $e[1]))) { Add-Err $w "'eur' must be one number, or two: [normal months, busy months]"; $e = $null }
+    foreach ($x in @($e | Where-Object { $null -ne $_ })) { if ($x -lt $min -or $x -gt $max) { Add-Err $w "'eur' is $x, it must be from $min to $max euros" } }
+    if ($e -is [array]) {
+      if ($e[0] -gt $e[1]) { Add-Err $w "'eur' is [normal months, busy months]: the second cannot be lower ($($e -join ', '))" }
+      if (@($high | Where-Object { $null -ne $_ }).Count -eq 0) { Add-Err $w "'eur' has two prices, but 'high' in 'prices' names no busy month" }
+    }
+  }
+  if (Test-Has $p 'sources') { Test-Sources $w $p.sources }
+  if (Test-Has $p 'checked_at') { Test-Checked $w $p.checked_at }
+}
+function Test-Prices($w, $p) {
+  if (-not ($p -is [Management.Automation.PSCustomObject])) { Add-Err $w "it must be { high, car, fuel, food... }"; return }
+  $items = 'car', 'car_big', 'car_4x4', 'fuel', 'food', 'local', 'bed'
+  Test-Fields $w $p @('high') $items
+  if (Test-Has $p 'high') {   # [] = no month is dearer than the others
+    if (-not ($p.high -is [array])) { Add-Err $w "'high' must be a list of months, like [7, 8]" }
+    elseif ($p.high.Count -ge 12) { Add-Err $w "'high' has all the months: the normal prices would never be used" }
+    elseif ($p.high.Count) { Test-Months $w $p.high 'high' }
+  }
+  foreach ($k in $items) { if ($null -ne $p.$k) { Test-Price $w $k $p.$k $p.high } }
+}
+function Get-CostGaps($r) {   # what costi.js still needs for this route: if something is missing the app says "da calcolare"
+  $p = $d.prices; $miss = @(); $car = $false
+  foreach ($day in $r.days) { if (@('car', '4x4') -ccontains $(if (Test-Has $day 'vehicle') { $day.vehicle } else { $r.vehicle })) { $car = $true } }
+  if ($null -eq $p) { $miss += "'prices'" } else {
+    foreach ($k in @('food') + $(if (-not $car) { 'local' } elseif ($r.vehicle -ceq '4x4') { 'car_4x4', 'fuel' } else { 'car', 'car_big', 'fuel' })) { if ($null -eq $p.$k) { $miss += "'$k'$(if ($k -ceq 'car_big') { ' (only from 4 people)' })" } }
+    $beds = @($r.days | ForEach-Object { $_.base } | Where-Object { $_ } | Select-Object -Unique | Where-Object { $x = $_; $null -eq $p.bed -and $null -eq @($d.bases | Where-Object { $_.id -ceq $x })[0].bed })
+    if ($beds.Count) { $miss += "'bed' of $($beds -join ', ')" }
+  }
+  if ($car -and $null -eq $r.car_extra) { $miss += "'car_extra'" }
+  $miss
+}
+
+# --- time zone: an IANA name, the only kind that a phone understands ---
+$knowsZones = try { [void][TimeZoneInfo]::FindSystemTimeZoneById('Europe/Rome'); $true } catch { $false }   # Windows PowerShell 5.1 does not: there only the shape is checked
+function Test-Zone($w, $v) {
+  $ok = ($v -is [string]) -and ($v -cmatch '^(Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific)(/[A-Z][A-Za-z_-]+){1,2}$')
+  if ($ok -and $knowsZones) { try { [void][TimeZoneInfo]::FindSystemTimeZoneById($v) } catch { $ok = $false } }
+  if (-not $ok) { Add-Err $w "'timezone' must be a name like America/Cancun: '$v'" }
+}
+
 # --- one block ---
 $blockNeed = 'id', 'destination', 'base', 'name', 'category', 'll', 'months', 'duration_h', 'difficulty', 'wild', 'cost_eur', 'optional', 'weather', 'text', 'photo', 'level', 'sources', 'checked_at'
-$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'guide', 'pickup', 'tip', 'art', 'chapter', 'open'
+$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'guide', 'pickup', 'tip', 'art', 'chapter', 'open', 'closed_days'
 function Test-Block($b) {
   $w = "$($ctx.id)/$(if (Test-Text $b.id) { $b.id } else { '(block without id)' })"
   Test-Fields $w $b $blockNeed $blockMay
@@ -145,6 +195,12 @@ function Test-Block($b) {
   if (($null -ne $b.open) -and -not (Test-Word $b.open @('light', 'any'))) {
     $x = @($b.open | ForEach-Object { Get-Clock $_ })   # a wrong time gives nothing, so the count is not 2
     if (-not ($b.open -is [array]) -or $b.open.Count -ne 2 -or $x.Count -ne 2) { Add-Err $w "'open' must be two times like ['08:00', '14:00'], or 'light', or 'any'" } elseif ($x[0] -gt $x[1]) { Add-Err $w "'open' is not in order: $($b.open -join ' - ')" }
+  }
+  if ($null -ne $b.closed_days) {   # 1 = Monday, 7 = Sunday
+    $x = $b.closed_days
+    if (-not ($x -is [array]) -or $x.Count -eq 0 -or @($x | Where-Object { Test-Int $_ 1 7 }).Count -ne $x.Count) { Add-Err $w "'closed_days' must be a list of weekdays from 1 (Monday) to 7 (Sunday), like [1]" }
+    elseif (@($x | Select-Object -Unique).Count -ne $x.Count) { Add-Err $w "'closed_days' repeats a day: $($x -join ', ')" }
+    elseif ($x.Count -eq 7) { Add-Err $w "'closed_days' has all seven days: the place is never open" }
   }
   if ((Test-Has $b 'vehicle') -and ($b.vehicle -cne '4x4')) { Add-Err $w "'vehicle' can only be '4x4'" }
   foreach ($k in 'guide', 'pickup') { if ((Test-Has $b $k) -and -not ($b.$k -is [bool])) { Add-Err $w "'$k' must be true or false" } }
@@ -203,7 +259,7 @@ function Get-Drawings($file) {   # names of the drawings: "  laghi() {" inside a
 
 # --- one route, or a route with a variant. $w = the name in the messages. It uses the tables of Test-Destination, like Move-To ---
 function Test-Route($r, $w) {
-  Test-Fields $w $r @('id', 'name', 'text', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'airport', 'budget_day_eur', 'days') @('budget_note', 'airport_out', 'tested', 'variants')
+  Test-Fields $w $r @('id', 'name', 'text', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'airport', 'budget_day_eur', 'days') @('budget_note', 'airport_out', 'tested', 'variants', 'car_extra')
   if (-not (Test-Text $r.name)) { Add-Err $w "'name' is empty" }
   Test-Prose $w 'text' $r.text
   Test-Months $w $r.months
@@ -211,7 +267,14 @@ function Test-Route($r, $w) {
   foreach ($k in 'difficulty', 'wild') { if (-not (Test-Int $r.$k 1 5)) { Add-Err $w "'$k' must be a whole number from 1 to 5" } }
   if ($rules.vehicles -cnotcontains $r.vehicle) { Add-Err $w "'vehicle' must be one of: $($rules.vehicles -join ', ')" }
   if (@($d.airports | ForEach-Object { $_.code }) -cnotcontains $r.airport) { Add-Err $w "airport '$($r.airport)' does not exist" }
-  if ($null -eq $r.budget_day_eur) { if (Test-Has $r 'budget_day_eur') { Add-Note $w 'GAP: cost per day unknown' } } elseif (-not (Test-Num $r.budget_day_eur) -or $r.budget_day_eur -le 0) { Add-Err $w "'budget_day_eur' must be a number or null" }
+  $gaps = @(Get-CostGaps $r)
+  if ($r.vehicle -cne 'guided') { if ($gaps.Count) { if (Test-Has $r 'budget_day_eur') { Add-Note $w "GAP: cost per day not calculated$(if ($null -ne $r.budget_day_eur) { ', the app shows budget_day_eur' }). Missing: $($gaps -join '; ')" } } elseif ($null -ne $r.budget_day_eur) { Add-Note $w "'budget_day_eur' is not shown any more: the cost calculated from the prices wins" } }
+  elseif (($null -eq $r.budget_day_eur) -and (Test-Has $r 'budget_day_eur')) { Add-Note $w 'GAP: cost per day unknown' }
+  if ($null -ne $r.car_extra) {
+    Test-Price $w 'car_extra' $r.car_extra
+    if (@($r.days | Where-Object { @('car', '4x4') -ccontains $(if (Test-Has $_ 'vehicle') { $_.vehicle } else { $r.vehicle }) }).Count -eq 0) { Add-Err $w "'car_extra' is only for routes with a hire car" }
+  }
+  if ($null -eq $r.budget_day_eur) { } elseif (-not (Test-Num $r.budget_day_eur) -or $r.budget_day_eur -le 0) { Add-Err $w "'budget_day_eur' must be a number or null" }
   if ((Test-Has $r 'airport_out') -and (@($d.airports | ForEach-Object { $_.code }) -cnotcontains $r.airport_out)) { Add-Err $w "airport '$($r.airport_out)' does not exist" }
   foreach ($k in 'airport', 'airport_out') { if ($r.$k) { $ctx.ports[$r.$k] = 1 } }
   if ((Test-Has $r 'tested') -and -not ($r.tested -is [bool])) { Add-Err $w "'tested' must be true or false" }
@@ -386,9 +449,11 @@ function Test-Destination($did) {
   # destination
   if ($d) {
     $w = "$did/destinazione.json"
-    Test-Fields $w $d @('format', 'id', 'name', 'country', 'continent', 'language', 'thanks', 'timezone', 'currency', 'text', 'cover', 'categories', 'labels', 'airports', 'bases', 'climate', 'good_to_know', 'packing', 'phrases', 'entry', 'driving', 'emergency', 'embassy') @('counters', 'hubs', 'leave_before', 'utc_h')
+    Test-Fields $w $d @('format', 'id', 'name', 'country', 'continent', 'language', 'thanks', 'timezone', 'currency', 'text', 'cover', 'categories', 'labels', 'airports', 'bases', 'climate', 'good_to_know', 'packing', 'phrases', 'entry', 'driving', 'emergency', 'embassy') @('counters', 'hubs', 'leave_before', 'utc_h', 'prices')
     if ($d.id -cne $did) { Add-Err $w "'id' is not the folder name" }
-    foreach ($k in 'name', 'country', 'language', 'thanks', 'timezone') { if (-not (Test-Text $d.$k)) { Add-Err $w "'$k' is empty" } }
+    foreach ($k in 'name', 'country', 'language', 'thanks') { if (-not (Test-Text $d.$k)) { Add-Err $w "'$k' is empty" } }
+    if (Test-Has $d 'timezone') { Test-Zone $w $d.timezone }
+    if ($null -ne $d.prices) { Test-Prices "$w prices" $d.prices }
     if ($rules.continents -cnotcontains $d.continent) { Add-Err $w "'continent' must be one of: $($rules.continents -join ', ')" }
     Test-Prose $w 'text' $d.text
     if ($ctx.photos -cnotcontains $d.cover) { Add-Err $w "cover photo '$($d.cover)' has no credit in foto.json" }
@@ -398,7 +463,9 @@ function Test-Destination($did) {
     if (@($ctx.bases | Select-Object -Unique).Count -ne $ctx.bases.Count) { Add-Err $w 'two bases with the same id' }
     foreach ($b in $d.bases) {
       $v = "$w base $($b.id)"
-      Test-Fields $v $b @('id', 'name', 'll') @('sleep'); Test-Place $v $b.ll
+      Test-Fields $v $b @('id', 'name', 'll') @('sleep', 'bed', 'timezone'); Test-Place $v $b.ll
+      if ($null -ne $b.bed) { Test-Price $v 'bed' $b.bed $d.prices.high }
+      if ($null -ne $b.timezone) { if ($b.timezone -ceq $d.timezone) { Add-Err $v "'timezone' is the one of the destination: leave it out" } else { Test-Zone $v $b.timezone } }
       if ($null -ne $b.sleep) { Test-Sleep "$v sleep" $b.sleep $b.ll }
     }
     foreach ($a in $d.airports) {

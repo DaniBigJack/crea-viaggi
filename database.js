@@ -1,7 +1,7 @@
 // I viaggi creati, nel database (Firestore). Si parla direttamente con il suo servizio web: niente librerie da scaricare, niente account.
-// Un viaggio ha un codice segreto, che è il suo link. Chi lo crea ha anche una chiave: serve solo per cancellarlo per tutti.
+// Un viaggio ha un codice segreto, che è il suo link. Chi lo crea ha anche una chiave: serve per cambiarne i dettagli e per cancellarlo per tutti.
 (function (root) {
-  const LETTERE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', ANNO = 365 * 864e5;
+  const LETTERE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', ANNO = 365 * 864e5, DETTAGLI = ['start', 'voli', 'persone', 'citta', 'variante'];
   const eCodice = s => /^[A-Za-z0-9]{22}$/.test(s || '');
   // 22 caratteri a caso: più di 10^39 possibilità, non si indovina
   function codice() {
@@ -30,7 +30,7 @@
       } finally { clearTimeout(t); }
     }
     const adesso = (...c) => c.map(fieldPath => ({ fieldPath, setToServerValue: 'REQUEST_TIME' }));
-    const cambia = scrittura => chiedi(':commit', { corpo: { writes: [scrittura] } });
+    const scritture = writes => chiedi(':commit', { corpo: { writes } }), cambia = scrittura => scritture([scrittura]);
 
     // null = non c'è più (cancellato o scaduto). Se il database non risponde dà errore: non vuol dire che il viaggio non ci sia
     async function prendi(id) {
@@ -49,6 +49,18 @@
       async segna(d) {
         if (Date.now() - Date.parse(d.aperto) < 864e5) return;
         await cambia({ update: { name: `${nome}/viaggi/${d.id}`, fields: campi({ scade: new Date(Date.now() + ANNO) }) }, updateMask: { fieldPaths: ['scade'] }, updateTransforms: adesso('aperto'), currentDocument: { exists: true } });
+      },
+      // Con la chiave si cambiano i dettagli: quello che in v non c'è si toglie. La chiave passa in un documento che nessuno può leggere,
+      // nella stessa scrittura, e subito dopo si toglie. Se quest'ultima parte non riesce non fa danni: da sola quella prova non vale più.
+      // Però ferma la scrittura dopo: per questo, a un rifiuto, la si toglie e si riprova una volta
+      async aggiorna(id, chiave, v) {
+        const fields = campi(Object.fromEntries(DETTAGLI.filter(k => k in v).map(k => [k, v[k]])));
+        const via = () => chiedi('/prove/' + id, { metodo: 'DELETE' }), manda = () => scritture([
+          { update: { name: `${nome}/prove/${id}`, fields: campi({ chiave }) }, updateTransforms: adesso('quando') },
+          { update: { name: `${nome}/viaggi/${id}`, fields }, updateMask: { fieldPaths: DETTAGLI }, currentDocument: { exists: true } }
+        ]);
+        await manda().catch(async e => { if (e.stato !== 'PERMISSION_DENIED') throw e; await via(); await manda(); });
+        await via().catch(e => console.warn(e));
       },
       // Con la chiave il viaggio si svuota subito, poi si toglie. Se la seconda parte non riesce, ci pensa Google
       async cancella(id, chiave) {
