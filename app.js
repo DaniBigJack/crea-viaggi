@@ -844,7 +844,7 @@ function installHTML() {
 // ——— Senza rete: foto e previsioni si salvano sul telefono, e in Info si legge a che punto siamo ———
 // manca: gli indirizzi delle foto non ancora salvate (null = non si è ancora guardato). ferma: questo browser non tiene niente (navigazione privata, o vecchio)
 const rete = { manca: null, inizio: false, lavora: false, ferma: false };
-const tieneTutto = 'serviceWorker' in navigator && !!window.caches;
+const tieneTutto = !!navigator.serviceWorker && !!window.caches;
 async function reteGuarda() {
   if (!tieneTutto) { rete.ferma = true; return reteScrivi(); }
   // Durante il viaggio prima le foto di oggi e dei giorni vicini
