@@ -341,6 +341,15 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - A trap for whoever changes the style: a `transform` on the pressed button makes the touch area of the card small again, and the tap on the photo is lost (`.vicino .btn:active`).
 - **Big changes are not alone** (`grosso` in `abbina.js`): when the only single changes are big (more than 4 days, 3 months, 3 steps of effort or wild, or from one end of climate or budget to the other), the best trip with two small changes comes first, if there is one.
 
+### The trip follows its date
+
+Reading four trips from start to end (24 December 2026) showed things that were right for the country and wrong for the trip: mosquito spray and "d'estate in Dalmazia fa caldo" for Plitvice in January, a trip to Japan created on the worst days of the Golden Week with the warning hidden in Info. The app now reads four optional things; without them nothing changes. **The format and the texts are up to the catalogue chat; asked in the mailbox, message 31.**
+
+- **`periods`** in `destinazione.json`: holidays and special periods, `{ "name", "from", "to", "text", "avoid" }`. With the year ("2027-02-08") they count once, without ("12-24") every year, also across New Year. `C.periodi()` in `componi.js` finds those that touch the trip. They show when choosing the day of arrival (`periodo()` in `dettagli.js`), at the top of Programma, in the day itself, during the trip and in the PDF. With `avoid: true` the app proposes the nearest day of arrival that leaves them out, and the first proposed date avoids them if the month allows it.
+- **Conditions** `months`, `blocks`, `car`: "only in these months", "only if the trip has one of these stops", "only for who drives". For the suitcase they are a fourth element (`["zanzare", "Antizanzare", "…", { "months": [5,6,7,8,9] }]`), for missions and "Buono a sapersi" keys of the object, for the bingo the line becomes `{ "text": "Aurora boreale", "months": [9,10,11,12,1,2,3] }`. One function for all, `vale()`. The bingo shows only with at least 16 lines left.
+- **Usual temperatures** above the suitcase and in the PDF, from `climate`: only if the trip sleeps where they were measured, otherwise nothing.
+- Prices changed from another currency are written without decimals from 10 euros up ("Circa 27 €", not "27,1").
+
 ### Closing days
 
 **Online since the evening of 24 December 2026**, asked by the overview chat for the parks and museums that close one day a week. A place says it with `closed_days`, a list from 1 = Monday to 7 = Sunday. Without the key nothing changes: 1,272 trips compared with the version before, all the same.

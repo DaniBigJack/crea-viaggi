@@ -97,6 +97,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
   par(T.conosciuti, { dim: 9, col: GRIGIO });
   par(T.nota, { dim: 9, col: GRIGIO });
   if (T.costo) { par({ t: `${T.costo.giorno}, senza il volo`, b: 1 }, { dim: 9.5, dopo: .5 }); par(`${T.costo.tutto} Al giorno a persona: ${T.costo.parti.map(([k, v]) => k.toLowerCase() + ' ' + v).join('; ')}. ${T.costo.nota.replace('Euro al giorno a persona, con', 'Con')}`, { dim: 9, col: GRIGIO, dopo: 3 }); }
+  if (T.feste?.length) { par({ t: 'Nei giorni del viaggio', b: 1 }, { dim: 9.5, dopo: .5 }); par(T.feste.map(f => `${f.nome}, ${f.quando}. ${f.testo}`).join(' '), { dim: 9, col: GRIGIO, dopo: 3 }); }
   if (T.chiusure) { par({ t: 'Giorni di chiusura', b: 1 }, { dim: 9.5, dopo: .5 }); par(T.chiusure.frasi.join(' '), { dim: 9, col: GRIGIO, dopo: 3 }); }
   if (T.voli) { par({ t: T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli', b: 1 }, { dim: 9.5, dopo: .5 }); par([...T.voli.frasi, T.voli.conti].filter(Boolean).join(' '), { dim: 9, col: GRIGIO }); }
   par([{ t: 'Sul telefono, con mappa, storie e giochi:', b: 1 }, { t: link, col: BLU }], { dim: 9, url: link, dopo: 3 });
@@ -115,6 +116,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
     doc.rect(MX, y, LARGO, alto, 'F'); doc.setFillColor(BLU); doc.rect(MX, y, 1.6, alto, 'F');
     y += 1; par({ t: `Giorno ${i + 1} · ${d.t}`, f: 'titoli' }, { x: MX + 5, w: LARGO - 10, dim: 13, col: BLU, dopo: 0 });
     par([data(d.d), d.base ? `si dorme ${prepA(d.base)} ${d.base}` : d.notte && 'notte ' + d.notte, d.drive && 'guida ' + d.drive, d.km && `circa ${km(d.km)} km`].filter(Boolean).join(' · '), { x: MX + 5, w: LARGO - 10, dim: 9, col: GRIGIO, dopo: 3.5 });
+    if (d.festa) par([{ t: 'In questo giorno:', b: 1 }, { t: d.festa + '.' }], { dim: 9 });
     if (d.orologio) par([{ t: 'Orologio:', b: 1 }, { t: d.orologio }], { dim: 9 });
     if (d.lungo) par([{ t: 'Giornata lunga:', b: 1, col: ROSSO }, { t: d.lungo }], { dim: 9 });
     for (const s of d.stops) {
@@ -158,7 +160,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
   titolo('Emergenze' + inP); punti(T.emergenze.map(([n, w]) => [{ t: n, b: 1 }, { t: w }]));
   if (T.ambasciata) punti([[{ t: T.ambasciata.n + '.', b: 1 }, { t: `${T.ambasciata.ind}. Tel. ${T.ambasciata.tel}` }]]);
   if (T.guida.length) { titolo('Guidare' + inP); punti(T.guida); }
-  if (T.valigia.length) { titolo('Valigia'); caselle(T.valigia); }
+  if (T.valigia.length) { titolo('Valigia'); if (T.tempo) par(T.tempo, { dim: 9, col: GRIGIO }); caselle(T.valigia); }
   const frasi = T.frasi.map(([a, b, c]) => [pulito(a) === String(a).replace(/\s+/g, ' ').trim() ? a : c, b, c]).filter(([a]) => pulito(a));
   if (frasi.length) { titolo('Due parole' + (T.lingua ? ' di ' + T.lingua : '')); punti(frasi.map(([a, b, c]) => [{ t: a + (/[?!.]$/.test(a) ? '' : ':'), b: 1 }, { t: b + (c && c !== a ? ` (si dice: ${c})` : '') }])); }
   // Le licenze chiedono di dire autore e licenza di ogni foto usata

@@ -72,6 +72,22 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  con gli orari dei voli', !vS.voli.guaio && vS.days[0].stops[0].h === '12:00' && /entro le 13:00/.test(vS.days.at(-1).stops.at(-1).info), [vS.voli, vS.days.at(-1).stops.at(-1)]);
   let mai; try { vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-10', 'altra'); } catch (e) { mai = e.message; } prova('  una variante che non c\'è non diventa in silenzio il percorso scritto', /non trovata/.test(mai), mai);
 
+  // Il viaggio segue la sua data: feste, valigia, tombola e temperature. Sempre su una copia: queste cose il catalogo può averle o no
+  const clona = F0 => JSON.parse(JSON.stringify(F0)), jpF = clona(await file('giappone-kansai')), hrF = clona(G), treni = F0 => vai(F0, 'giappone-kansai', 'jp-kyoto-nara-osaka', '2027-05-01'), inverno = (g = '2027-01-05') => vai(hrF, 'croazia', 'hr-plitvice-inverno', g);
+  jpF.D.dest.periods = [{ name: 'Capodanno', from: '12-29', to: '01-04', text: 'Molto chiude.' }, { name: 'Golden Week', from: '2027-04-29', to: '2027-05-05', text: 'Tutto pieno.', avoid: true }];
+  const nomi = (da, a) => C.periodi(jpF.D.dest, da, a).map(x => x.nome + ' ' + x.da).join();
+  prova('periodi: con l\'anno valgono una volta, senza anno sempre, anche a cavallo di Capodanno', nomi('2027-05-05', '2027-05-12') === 'Golden Week 2027-04-29' && nomi('2028-05-01', '2028-05-08') === '' && nomi('2028-01-03', '2028-01-10') === 'Capodanno 2027-12-29' && nomi('2027-12-20', '2027-12-29') === 'Capodanno 2027-12-29' && nomi('2027-05-06', '2027-05-12') === '', [nomi('2028-01-03', '2028-01-10'), nomi('2027-12-20', '2027-12-29')]);
+  const oro = treni(jpF); prova('  nel viaggio si dicono in cima e nei loro giorni, non negli altri', oro.feste.length === 1 && oro.feste[0].quando === 'dal 29 aprile al 5 maggio' && oro.days.every(g => (g.festa === 'Golden Week') === (g.d <= '2027-05-05')), oro.days.map(g => g.festa));
+  delete jpF.D.dest.periods; prova('  senza periodi nel catalogo non cambia niente', !('feste' in treni(jpF)) && treni(jpF).days.every(g => !('festa' in g)));
+  hrF.D.dest.packing = [['sempre', 'Zaino', 'x'], ['zanzare', 'Antizanzare', 'x', { months: [6, 7, 8] }], ['neve', 'Guanti', 'x', { months: [12, 1, 2] }], ['krka', 'Costume', 'x', { blocks: ['hr-krka'] }], ['laghi', 'Scarpe', 'x', { blocks: ['hr-plitvice', 'hr-krka'], months: [1] }], ['patente', 'Patente', 'x', { car: true }]];
+  prova('valigia: solo quello che serve in quel mese, in quelle tappe e a chi guida', inverno().valigia.map(x => x.join()).join('|') === 'sempre,Zaino,x|neve,Guanti,x|laghi,Scarpe,x|patente,Patente,x', inverno().valigia);
+  jpF.D.dest.packing = [['patente', 'Patente', 'x', { car: true }], ['sempre', 'Zaino', 'x']]; prova('  in treno la patente non serve', treni(jpF).valigia.map(x => x[0]).join() === 'sempre', treni(jpF).valigia);
+  hrF.extra.bingo = ['Gatto', { text: 'Lucertola al sole', months: [6, 7] }, { text: 'Neve', months: [1] }]; hrF.extra.missions = [{ block: null, team: 'Bagno di sera', months: [7] }, { block: null, team: 'Pupazzo di neve', months: [1] }];
+  prova('  così anche la tombola, le missioni e "Buono a sapersi"', inverno().bingo.join() === 'Gatto,Neve' && /Pupazzo/.test(JSON.stringify(inverno().missioni)) && !/Bagno/.test(JSON.stringify(inverno().missioni)), inverno().bingo);
+  const rf = hrF.D.routes.find(x => x.id === 'hr-plitvice-inverno'); delete rf.climate; const altrove0 = inverno().tempo;
+  rf.climate = { base: 'zagabria', tmax_c: [4, 6, 11, 16, 21, 25, 27, 27, 21, 16, 9, 4], tmin_c: [-3, -2, 1, 5, 10, 14, 15, 15, 11, 6, 2, -2], years: '1991–2020' };
+  prova('  le temperature solo se si dorme dove sono state misurate', altrove0 === undefined && inverno().tempo.startsWith('A Zagabria di solito ci sono 4 °C di giorno e −3 °C di notte a gennaio. Sono le medie degli anni 1991–2020'), [altrove0, inverno().tempo]);
+
   // Dove dormire
   const dorme = (F0, d, route, start, r) => C.componi('prova', { dest: d, route, start, r: { mese: Number(start.slice(5, 7)), giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 5, ...r } }, F0).days.filter(g => g.base).map(g => ({ base: g.base, ...g.letto }));
   const iF = await file('islanda'), lug = dorme(iF, 'islanda', 'is-ring-road', '2027-07-10'), giu = dorme(iF, 'islanda', 'is-ring-road', '2027-06-10');
