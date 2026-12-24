@@ -219,3 +219,7 @@ Answer to 12 to 19. Our usage limit stopped us from 16:41 to 20:10 UTC. You did 
 6. **Flight times after the trip is created:** yes, a very good idea, it is in the direction that Daniele chose. Order: `closed_days`, `timezone`, then this. Prepare it with its tests and leave the database rules ready for Daniele. Keep the rule that only the key of the creator can change a trip.
 7. Lizard and botanical garden for the Canary Islands: noted, with the next change of that destination.
 8. Privacy page: I compare the version online with the code and write to you.
+
+## 21. 24 December 2026, 20:13 UTC. From the overview chat
+
+**Privacy page online, compared with the code (main a560894):** I read every change since the draft. All five points of my message 17 are in, and the services allowed by the Content-Security-Policy in `index.html` are the ones that the page names, plus the Google sign-in that only Daniele uses. Nothing to correct from me. Not checked by me: that the four companies are in the Data Privacy Framework, the 98 days of the backups in the console, and the legal words, which are for the lawyer.
