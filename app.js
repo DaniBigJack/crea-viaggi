@@ -306,8 +306,8 @@ function renderProg() {
   const el = $('#v-programma'), pic = SC.find(x => x.k === T.copertina) || SC[0], notti = DAYS.filter(d => d.base).length;
   const opts = DAYS.flatMap((d, i) => d.stops.filter(s => s.opt).map(s => ({ ...s, i }))), LAB = { si: 'sì', forse: 'forse', no: 'no' };
   el.innerHTML = `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
-  ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   <div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>
+  ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   <p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.chi ? `<p class="mute">${esc(T.chi)}.</p>` : ''}${T.testo ? `<p>${esc(T.testo)}</p>` : ''}${T.conosciuti ? `<p class="small mute">${esc(T.conosciuti)}</p>` : ''}
   <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero')}</a></div>
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}

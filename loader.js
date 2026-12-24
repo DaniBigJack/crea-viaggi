@@ -47,7 +47,7 @@
   }
   if (!v) {
     document.body.classList.add('home');
-    return inFila(['config.js', 'partner.js', 'database.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js', 'chiedi.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
+    return inFila(['config.js', 'partner.js', 'database.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js', 'chiedi.js', 'scena.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
