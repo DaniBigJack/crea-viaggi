@@ -278,7 +278,7 @@
       let bene = null, motivo = null, notte = false; const cause = {};
       const max = lontano ? F.drive_h_far : F.drive_h, d1 = start, d2 = piu(start, 1), T1 = luoghi(g1), T2 = luoghi(g2);
       T1.forEach(x => x.g ??= 0); T2.forEach(x => x.g ??= 1);
-      const corse = g1.programma.some(x => x.l), solo = K => g1.programma.length === 1 && daQui(g1.programma[0]) || !corse && !K.length;   // solo = quel giorno si va soltanto in albergo
+      const corse = g1.programma.some(x => x.l), solo = K => !K.length && g1.programma.every(x => !x.l || daQui(x));   // solo = quel giorno si va soltanto in albergo, anche con la corsa dall'aeroporto. Le tappe passano a un altro giorno
       for (const base of basi) for (const domani of inAuto ? [false, true] : [false]) {
         if (inAuto && !domani && fuori > min(F.car_desk_until)) { motivo ||= 'banco'; continue; }
         if (domani && !accanto(IN, base) || corse && base !== g1.base) continue;   // una corsa porta alla sua città, non a un'altra
