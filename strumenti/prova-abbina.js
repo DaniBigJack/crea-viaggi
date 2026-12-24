@@ -1,4 +1,4 @@
-// Prove dell'abbinamento sul catalogo vero. Uso: node strumenti/prova-abbina.js
+// Prove dell'abbinamento: i casi con una risposta precisa su tre destinazioni fisse, le regole generali su tutto il catalogo. Uso: node strumenti/prova-abbina.js
 const fs = require('fs'), path = require('path'), A = require('../abbina.js');
 const dir = path.join(__dirname, '..', 'catalogo');
 let ok = 0, ko = 0;
@@ -10,9 +10,11 @@ const leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 A.carica(leggi).then(async cat => {
   const intero = { regole: await leggi('regole.json'), destinazioni: await Promise.all((await leggi('indice.json')).destinations.map(id => A.completa(leggi, id))) };
   const R = cat.regole.matching, base = { mese: 7, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
-  const p = r => A.proponi(cat, { ...base, ...r }), ids = o => o.map(x => x.id);
+  // Una destinazione nuova può dare, giustamente, un'altra risposta a questi casi: qui contano solo queste tre
+  const fisse = ['albania-sud', 'croazia', 'islanda'], tre = { ...cat, destinazioni: cat.destinazioni.filter(D => fisse.includes(D.id)) };
+  const p = r => A.proponi(tre, { ...base, ...r }), vicini = r => A.quasi(tre, { ...base, ...r }), ids = o => o.map(x => x.id);
   let o;
-  // I casi del brief, sezione 9
+  // I casi del brief, sezione 9, sulle tre destinazioni fisse
   o = p({ mese: 7, giorni: 7, budget: 0, clima: 2, fatica: 2 });
   prova('luglio, 7 giorni, budget basso, caldo: Albania per prima', o[0]?.id === 'al-canyon-riviera', ids(o));
   prova('  il canyon dell\'Osum è facoltativo, con alternativa', o[0]?.facoltative.some(b => b.id === 'al-osum' && b.alternative), o[0]?.facoltative);
@@ -20,10 +22,10 @@ A.carica(leggi).then(async cat => {
   o = p({ mese: 6, giorni: 8 }); prova('giugno, 8 giorni: c\'è la Croazia', ids(o).includes('hr-laghi-canyon'), ids(o));
   o = p({ mese: 9, giorni: 11, clima: 0 }); prova('settembre, 11 giorni, freddo: Islanda per prima', o[0]?.id === 'is-ring-road', ids(o));
   o = p({ mese: 11, giorni: 7, budget: 0, clima: 2 }); prova('novembre al caldo: nessun viaggio', !o.length, ids(o));
-  o = p({ mese: 3, giorni: 7, clima: 0 }); prova('marzo al freddo: nessun viaggio (manca la Lapponia)', !o.length, ids(o));
-  let q = A.quasi(cat, { ...base, mese: 11 }); prova('novembre: si propone il mese più vicino, settembre', q[0]?.cambi.mese === 9, q.map(x => [x.cambi, x.o.id]));
-  q = A.quasi(cat, { ...base, giorni: 5 }); prova('5 giorni: si propone di arrivare a 7', q[0]?.cambi.giorni === 7, q.map(x => [x.cambi, x.o.id]));
-  q = A.quasi(cat, { ...base, mese: 11, giorni: 5 }); prova('novembre, 5 giorni: servono due cambi', q.length && Object.keys(q[0].cambi).length === 2, q.map(x => [x.cambi, x.o.id]));
+  o = p({ mese: 3, giorni: 7, clima: 0 }); prova('marzo al freddo: nessun viaggio', !o.length, ids(o));
+  let q = vicini({ mese: 11 }); prova('novembre: si propone il mese più vicino, settembre', q[0]?.cambi.mese === 9, q.map(x => [x.cambi, x.o.id]));
+  q = vicini({ giorni: 5 }); prova('5 giorni: si propone di arrivare a 7', q[0]?.cambi.giorni === 7, q.map(x => [x.cambi, x.o.id]));
+  q = vicini({ mese: 11, giorni: 5 }); prova('novembre, 5 giorni: servono due cambi', q.length && Object.keys(q[0].cambi).length === 2, q.map(x => [x.cambi, x.o.id]));
 
   // Treni, traghetti e voli: un viaggio finto, costruito sulla Croazia
   const finto = (cambia = () => {}) => {
