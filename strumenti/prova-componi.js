@@ -59,6 +59,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('Islanda a settembre: si parte al massimo il 20, per non finire a ottobre', date[0] === '2027-09-01' && date.at(-1) === '2027-09-20', [date[0], date.at(-1)]);
   prova('  e si dice perché', /ottobre/.test(C.problema(x, F.D, r, '2027-09-25', R)), C.problema(x, F.D, r, '2027-09-25', R));
   prova('mese in corso: solo giorni futuri', C.partenze(x, F.D, r, '2027-09-10', R)[0] === '2027-09-11' && C.partenze(x, F.D, r, '2027-09-29', R)[0] === '2028-09-01');
+  const due = C.partenze(x, F.D, r, '2027-09-10', R), solo = C.partenze(x, F.D, r, '2027-08-10', R);
+  prova('  ci sono anche quelli dell\'anno dopo, solo se il mese è quello di oggi', due.some(g => g.startsWith('2028')) && solo.every(g => g.startsWith('2027')), due.at(-1));
+  prova('"ad agosto", non "a agosto"', A.aMese(8) === 'ad agosto' && A.aMese(4) === 'ad aprile' && A.aMese(6) === 'a giugno');
 
   // Treni e traghetti, senza auto, notte in viaggio: un viaggio finto sulla Croazia
   const H = JSON.parse(JSON.stringify(await file('croazia'))), y = H.D.routes[0];
