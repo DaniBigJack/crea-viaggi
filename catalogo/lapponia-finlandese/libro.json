@@ -132,7 +132,7 @@
     },
     "circolo-polare": {
       "t": "Un passo più a nord",
-      "s": "Il Circolo polare artico è la linea dove, almeno una volta all'anno, il sole non sorge e, almeno una volta, non tramonta. Qui è disegnata a terra, a 66 gradi, 33 minuti e 46 secondi: un piede di qua, uno di là. Intorno c'è il villaggio di Babbo Natale, aperto ogni giorno dell'anno.",
+      "s": "Il Circolo polare artico è la linea dove, almeno una volta all'anno, il sole non sorge e, almeno una volta, non tramonta. Qui è disegnata a terra: un piede di qua, uno di là. Quella vera si sposta un poco ogni anno, e oggi passa circa due chilometri più a nord. Intorno c'è il villaggio di Babbo Natale, aperto ogni giorno dell'anno.",
       "f": "La vecchia capanna Roosevelt è ancora lì, tra i negozi.",
       "checked": true
     },
@@ -168,13 +168,13 @@
     },
     "tankavaara": {
       "t": "La febbre dell'oro",
-      "s": "Nel 1868 lungo il fiume Ivalojoki si sparse la voce: c'è l'oro. Da allora sono passati più di 150 anni di ricerca, in un posto dove a dicembre il sole non sorge. A Tankavaara si racconta la loro storia insieme a quella dei cercatori di venti altri Paesi, e si impara a muovere il piatto.",
+      "s": "Nel 1868 lungo il fiume Ivalojoki si sparse la voce: c'è l'oro. Da allora sono passati più di 150 anni di ricerca, in un posto dove intorno a Natale il sole non sorge. A Tankavaara si racconta la loro storia insieme a quella dei cercatori di venti altri Paesi, e si impara a muovere il piatto.",
       "f": "È l'unico museo internazionale dell'oro al mondo.",
       "checked": true
     },
     "siida": {
       "t": "Queste terre sono i nostri figli",
-      "s": "Il titolo della mostra è il verso di una poesia di Matti Morottaja, scrittore sami di Inari. È un modo di dire che la terra è di famiglia. Nella mostra la natura e le persone stanno insieme, perché per i sami non sono due cose diverse.",
+      "s": "Il titolo della mostra viene da una poesia di Matti Morottaja, sami di Inari. È un modo di dire che la terra è di famiglia. Nella mostra la natura e le persone stanno insieme, perché per i sami non sono due cose diverse.",
       "f": "Per i sami le stagioni sono otto: tra l'inverno e la primavera c'è anche la primavera-inverno.",
       "checked": true
     },
@@ -192,13 +192,13 @@
     },
     "lago-inari": {
       "t": "Il mare dei sami",
-      "s": "Tremila e trecentodiciotto isole: a visitarne una al giorno ci vorrebbero nove anni. Una, Ukonsaari, è un luogo sacro da tempi antichi, e ancora oggi si chiede rispetto. D'inverno il lago è una pianura bianca. Di notte non c'è una luce, e il cielo sembra più vicino.",
+      "s": "Tremila e trecentodiciotto isole: a visitarne una al giorno ci vorrebbero nove anni. Una, Ukonsaari, è un luogo sacro da tempi antichi, e ancora oggi si chiede rispetto. D'inverno il lago è una pianura bianca. Di notte, appena fuori dalle luci del villaggio, il cielo sembra più vicino.",
       "f": "È il terzo lago della Finlandia per grandezza e il secondo per profondità.",
       "checked": true
     },
     "juutua": {
       "t": "Il fiume di casa",
-      "s": "Per i sami di Inari lo Juutua è il fiume di casa: da sempre ci si pesca e ci si viaggia. Scende tra le colline, passa le rapide di Jäniskoski, che non gelano nemmeno in inverno, e si butta nel grande lago. Oggi un anello con le luci permette di seguirlo anche nei giorni senza sole.",
+      "s": "Per i sami di Inari lo Juutua è il fiume di casa: da sempre ci si pesca e ci si viaggia. Scende tra le colline, passa le rapide di Jäniskoski, che non gelano nemmeno in inverno, e si butta nel grande lago. Il sentiero lo segue nel bosco: nel silenzio della neve si sente l'acqua correre.",
       "f": "I pannelli lungo il sentiero raccontano chi è passato di qui prima di noi.",
       "checked": true
     },

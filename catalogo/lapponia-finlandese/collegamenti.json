@@ -44,8 +44,8 @@
       "cost_eur": 15,
       "book_ahead": false,
       "operator": "Eskelinen",
-      "text": "Il bus dell'aeroporto aspetta ogni volo e in circa mezz'ora arriva a Saariselkä. Si paga all'autista, senza prenotare.",
-      "warning": "L'orario cambia ogni mese e il 25 dicembre ci sono meno corse: si controlla prima della partenza.",
+      "text": "Il bus dell'aeroporto segue gli orari dei voli e in circa mezz'ora arriva a Saariselkä. Si paga all'autista, senza prenotare. Al ritorno passa dagli alberghi quasi due ore prima del volo.",
+      "warning": "L'orario cambia ogni mese: si controlla prima della partenza, soprattutto a Natale. Se il volo è cancellato il bus non parte. Dall'aeroporto può partire prima dell'ora scritta, appena tutti sono a bordo.",
       "sources": [
         "https://www.eskelisen.fi/en/airport-and-railway-station-transfers/",
         "https://www.eskelisen.fi/wp-content/uploads/2026/11/lentokenttaaikataulu-joulukuu-2026.pdf"
@@ -78,8 +78,8 @@
       "cost_note": "Prezzo da vedere quando si sceglie la corsa: non trovato su una pagina aperta.",
       "book_ahead": true,
       "operator": "Eskelinen e altri",
-      "text": "Un viaggio di 260 chilometri verso nord, tra boschi e colline. Il bus parte dalla stazione dei treni o da quella dei bus e ferma vicino agli alberghi di Saariselkä. Di solito a bordo ci sono wi-fi e prese per il telefono.",
-      "warning": "Con neve forte può arrivare tardi. Le corse sono poche: orario e biglietto si controllano il giorno prima. Il 24 e il 25 dicembre possono cambiare.",
+      "text": "Un viaggio di 260 chilometri verso nord, tra boschi e colline. Nell'inverno 2026/2027 ci sono partenze verso le 8:00, le 11:20, le 11:45 e le 17:15, con compagnie diverse. Il bus parte dalla stazione dei treni o da quella dei bus e ferma vicino agli alberghi di Saariselkä.",
+      "warning": "Con neve forte può arrivare tardi. Orario, stazione e biglietto si controllano il giorno prima, e si arriva 15 minuti in anticipo. Il 24 e il 25 dicembre le corse possono cambiare. Chi perde la corsa delle 11:20 guarda quella dopo.",
       "sources": [
         "https://www.eskelisen.fi/en/rovaniemi-saariselka-bus/",
         "https://laplandnorth.fi/en/how-to-get-here/"
@@ -111,12 +111,15 @@
       "cost_eur": null,
       "cost_note": "Prezzo da chiedere: non trovato.",
       "book_ahead": true,
-      "text": "Sono 75 chilometri, con Ivalo a metà strada. Ci sono bus di linea con orari che cambiano con la stagione; se la corsa non va bene si prenota un taxi o un trasferimento. In alcuni sabati tra febbraio e aprile fa la strada anche lo Ski Bus (15 €).",
-      "warning": "L'orario si controlla su Matkahuolto prima di prenotare l'albergo. Con neve forte ci vuole di più.",
+      "text": "Sono 75 chilometri, con Ivalo a metà strada. Il modo più sicuro è un taxi o un trasferimento prenotato: Ilmari Slant (sales@ilmarislantky.com), Inarin Taksipalvelu (+358 400 982 477) o Taksi Saariselkä (+358 100 84669). Passano anche bus di linea, ma non abbiamo trovato orari certi. Lo Ski Bus la fa solo in otto sabati, dal 27 febbraio al 17 aprile 2027 (15 €).",
+      "warning": "Si prenota, e si chiede il prezzo, prima di pagare gli alberghi: senza prenotazione si rischia di non trovare niente. L'ora del programma è solo un'idea. Con neve forte ci vuole di più.",
       "sources": [
         "https://laplandnorth.fi/en/travel-safety/",
         "https://laplandnorth.fi/en/ski-bus/",
-        "https://siida.fi/en/visitors/arriving-at-siida/"
+        "https://siida.fi/en/visitors/arriving-at-siida/",
+        "https://www.inari.fi/fi/matkailu/liikenneyhteydet.html",
+        "https://www.inari.fi/en/for-travellers-2/how-to-get-here.html",
+        "https://www.inari.fi/media/skibus-aikataulu-a3_2026_2027.pdf"
       ],
       "checked_at": "2026-12-24"
     },
@@ -146,12 +149,13 @@
       "cost_note": "Prezzo da chiedere quando si prenota: non trovato su una pagina ufficiale.",
       "book_ahead": true,
       "operator": "Ilmari Slant, su richiesta",
-      "text": "Circa 50 minuti di strada dall'aeroporto di Ivalo al villaggio. Il bus per Inari parte su richiesta: si prenota prima del volo, dicendo il numero del volo. In alternativa c'è il taxi.",
+      "text": "Circa 50 minuti di strada dall'aeroporto di Ivalo al villaggio. Il trasferimento parte su richiesta: si prenota almeno 24 ore prima (sales@ilmarislantky.com, +358 40 125 7106), dicendo il numero del volo. In alternativa c'è il taxi, che si può prenotare prima.",
       "warning": "Senza prenotazione si rischia di non trovare niente all'arrivo. Con neve forte ci vuole di più.",
       "sources": [
         "https://www.finavia.fi/en/airports/ivalo/parking-access/public-transport",
         "https://laplandnorth.fi/en/company/ilmari-slant-ky/",
-        "https://laplandnorth.fi/en/how-to-get-here/"
+        "https://laplandnorth.fi/en/how-to-get-here/",
+        "https://www.luontoon.fi/en/destinations/inari-hiking-area/directions/public-transport"
       ],
       "checked_at": "2026-12-24"
     },

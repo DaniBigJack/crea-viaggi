@@ -4,7 +4,7 @@
     {
       "id": "fi-rovaniemi-piano",
       "name": "Quattro giorni di neve, senza fretta",
-      "text": "Un fine settimana lungo nella capitale della Lapponia, senza auto e senza fatica: il museo dell'Artico, la linea del Circolo polare e la città disegnata come una renna. Tutto è vicino, le mattine sono libere per camminare nella neve, e nei giorni più freddi c'è sempre un posto caldo.",
+      "text": "Un fine settimana lungo nella capitale della Lapponia, senza auto e senza fatica: il museo dell'Artico, la linea del Circolo polare e la città disegnata come una renna. È un programma leggero: c'è una visita al giorno e il resto è tempo libero, per camminare nella neve, mangiare con calma e riposare al caldo.",
       "photo": "arktikum",
       "months": [
         12,
@@ -41,7 +41,7 @@
           "waiting": [
             "fi-korundi"
           ],
-          "plan_b": "Da marzo l'Arktikum è chiuso il lunedì: si scambia questo giorno con il prossimo.",
+          "plan_b": "Il pomeriggio è libero. Da marzo l'Arktikum è chiuso il lunedì, e il 24 dicembre è chiuso: si scambia questo giorno con il prossimo.",
           "stops": [
             {
               "block": "fi-arktikum",
@@ -56,11 +56,11 @@
           "waiting": [
             "fi-vikakongas"
           ],
-          "plan_b": "Con freddo sotto i -20 o neve forte si resta poco all'aperto: i negozi e i caffè del villaggio sono caldi.",
+          "plan_b": "La mattina e la sera sono libere: a mezzogiorno c'è più luce. Con freddo sotto i -20 o neve forte si resta poco all'aperto e ci si scalda nei negozi e nei caffè aperti del villaggio.",
           "stops": [
             {
               "block": "fi-circolo-polare",
-              "at": "15:00"
+              "at": "12:00"
             }
           ]
         },
@@ -86,7 +86,7 @@
     {
       "id": "fi-inari-sami",
       "name": "Inari, la terra dei sami",
-      "text": "Cinque giorni nel nord più profondo, con calma. Si dorme sul lago Inari, si ascolta la storia dei sami nel loro museo e si cammina lungo il fiume Juutua, che ha un sentiero con le luci. Poi il bosco di Saariselkä, alla porta di un grande parco. Nessuna salita, poca strada e notti molto buie.",
+      "text": "Cinque giorni nel nord più profondo, con calma. Si dorme vicino al lago Inari, si ascolta la storia dei sami nel loro museo e si cammina lungo il fiume Juutua, che qui non gela. Poi il bosco di Saariselkä, alla porta di un grande parco. Ci sono molte ore libere e notti molto buie. I passaggi si prenotano prima di partire.",
       "photo": "siida",
       "months": [
         12,
@@ -102,7 +102,7 @@
       "budget_note": "Costo al giorno da calcolare con preventivi veri per bus, trasferimenti e alberghi. Nelle feste di Natale gli alberghi costano di più.",
       "days": [
         {
-          "title": "Arrivo sul lago gelato",
+          "title": "Arrivo vicino al grande lago",
           "art": "arrivo",
           "base": "inari",
           "kind": "arrival",
@@ -121,7 +121,7 @@
             "fi-renne",
             "fi-sajos"
           ],
-          "plan_b": "Con freddo forte si fa solo un pezzo di sentiero, poi si torna al caldo.",
+          "plan_b": "Il pomeriggio è libero. Con freddo forte si fa solo un pezzo di sentiero, poi si torna al caldo.",
           "stops": [
             {
               "block": "fi-juutua",
@@ -133,7 +133,7 @@
           "title": "Queste terre sono i nostri figli",
           "art": "siida",
           "base": "inari",
-          "plan_b": "Se il museo all'aperto è chiuso per neve o gelo si resta dentro: la mostra è grande e il ristorante è aperto. La domenica Siida è chiuso: si scambia con il giorno prima.",
+          "plan_b": "Se il museo all'aperto è chiuso per neve o gelo si resta dentro: la mostra è grande. La domenica Siida è chiuso: si scambia con il giorno prima. La sera, con nuvole o freddo forte, si resta al caldo.",
           "stops": [
             {
               "block": "fi-siida",
@@ -141,7 +141,7 @@
             },
             {
               "block": "fi-siida-aperto",
-              "at": "13:00"
+              "at": "13:30"
             },
             {
               "block": "fi-lago-inari",
@@ -157,11 +157,11 @@
             "fi-savusauna"
           ],
           "kind": "transfer",
-          "plan_b": "La mattina è libera: c'è il tempo per quello che è saltato nei giorni prima.",
+          "plan_b": "La mattina e la sera sono libere. L'ora del passaggio si decide quando si prenota. Se non si trova niente si resta a Inari un'altra notte, e da lì si prenota il trasferimento per l'aeroporto di Ivalo.",
           "stops": [
             {
               "link": "fi-inari-saariselka",
-              "at": "14:00"
+              "at": "12:00"
             }
           ]
         },
@@ -173,7 +173,7 @@
             "fi-kaunispaa"
           ],
           "kind": "departure",
-          "plan_b": "Con vento o freddo forte la passeggiata si accorcia: i sentieri partono dal villaggio, si torna indietro quando si vuole.",
+          "plan_b": "Il bus segue i voli: a dicembre 2026 passa ogni giorno verso le 11:20 e le 16:45. Se il volo è nel primo pomeriggio la passeggiata si salta. Se è la sera, dopo il bosco c'è tempo libero e per il pranzo. Con vento o freddo forte si torna indietro prima.",
           "stops": [
             {
               "block": "fi-saariselka-bosco",
@@ -181,7 +181,7 @@
             },
             {
               "link": "fi-ivalo-saariselka",
-              "at": "13:00",
+              "at": "16:45",
               "back": true
             }
           ]
@@ -191,7 +191,7 @@
     {
       "id": "fi-grande-nord",
       "name": "Dal Circolo polare al lago Inari",
-      "text": "Una settimana verso nord senza tornare indietro: si arriva a Rovaniemi e si riparte da Ivalo. In mezzo ci sono un viaggio in bus nella neve, il bosco di Saariselkä e i giorni a Inari con la cultura dei sami. Si cammina quasi ogni giorno, ma mai a lungo.",
+      "text": "Una settimana verso nord senza tornare indietro: si arriva a Rovaniemi e si riparte da Ivalo. In mezzo ci sono un viaggio in bus nella neve, il bosco di Saariselkä e i giorni a Inari con la cultura dei sami. Si cammina quasi ogni giorno, ma mai a lungo, e restano molte ore libere. Il passaggio da Saariselkä a Inari si prenota prima.",
       "photo": "saariselka-bosco",
       "months": [
         12,
@@ -229,7 +229,7 @@
           "waiting": [
             "fi-ounasvaara"
           ],
-          "plan_b": "Da marzo il lunedì il museo è chiuso: meglio non partire di domenica.",
+          "plan_b": "Il pomeriggio è libero. Da marzo il lunedì il museo è chiuso: meglio non arrivare di domenica. È chiuso anche il 24 dicembre.",
           "stops": [
             {
               "block": "fi-arktikum",
@@ -251,7 +251,8 @@
               "link": "fi-bus-rovaniemi-saariselka",
               "at": "11:20"
             }
-          ]
+          ],
+          "plan_b": "Chi perde il bus delle 11:20 ne trova di solito un altro alle 11:45 e uno alle 17:15: si controlla il giorno prima. Il pranzo si compra prima di salire."
         },
         {
           "title": "Un giorno nel bosco",
@@ -261,7 +262,7 @@
             "fi-kiilopaa",
             "fi-savusauna"
           ],
-          "plan_b": "Con vento, nebbia o freddo forte si resta sui sentieri vicino alle case.",
+          "plan_b": "Il pomeriggio è libero. Con vento, nebbia o freddo forte si resta sui sentieri vicino alle case.",
           "stops": [
             {
               "block": "fi-saariselka-bosco",
@@ -276,11 +277,11 @@
           "waiting": [
             "fi-kaunispaa"
           ],
-          "plan_b": "Con nuvole o vento la sera si resta al caldo: si riprova la sera dopo.",
+          "plan_b": "L'ora del passaggio si decide quando si prenota. Se non c'è niente di diretto, il bus dell'aeroporto porta a Ivalo e da lì si prenota il trasferimento per Inari. Con nuvole o freddo forte la sera si resta al caldo: si riprova la sera dopo.",
           "stops": [
             {
               "link": "fi-inari-saariselka",
-              "at": "14:00",
+              "at": "12:00",
               "back": true
             },
             {
@@ -293,19 +294,19 @@
           "title": "Nella casa dei sami",
           "art": "siida",
           "base": "inari",
-          "plan_b": "La domenica Siida è chiuso: si scambia con un altro giorno. Se nevica forte si salta la passeggiata sul fiume.",
+          "plan_b": "Con neve o freddo forte si salta il fiume e si va subito a Siida, al caldo. La domenica Siida è chiuso: meglio non cominciare il viaggio di martedì. Il pranzo si fa al ristorante del museo.",
           "stops": [
             {
-              "block": "fi-siida",
+              "block": "fi-juutua",
               "at": "10:00"
             },
             {
               "block": "fi-siida-aperto",
-              "at": "13:00"
+              "at": "12:00"
             },
             {
-              "block": "fi-juutua",
-              "at": "15:30"
+              "block": "fi-siida",
+              "at": "14:00"
             }
           ]
         },

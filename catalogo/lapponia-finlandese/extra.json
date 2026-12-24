@@ -97,7 +97,7 @@
         "80"
       ],
       "a": 1,
-      "x": "66 gradi, 33 minuti e 46 secondi.",
+      "x": "Circa 66 gradi e mezzo. La linea vera si sposta un poco ogni anno.",
       "block": "fi-circolo-polare"
     },
     {
@@ -174,7 +174,7 @@
         "Mille renne"
       ],
       "a": 0,
-      "x": "È il verso di un poeta sami di Inari, Matti Morottaja.",
+      "x": "È il nome di una poesia di Matti Morottaja, sami di Inari.",
       "block": "fi-siida"
     },
     {
@@ -281,7 +281,7 @@
     },
     {
       "block": null,
-      "text": "D'inverno in Lapponia la neve resta a terra per circa cinque mesi."
+      "text": "A Rovaniemi la neve resta a terra per cinque o sei mesi l'anno."
     },
     {
       "block": null,
@@ -395,7 +395,7 @@
     },
     {
       "block": "fi-lago-inari",
-      "team": "Spegnete tutte le luci e contate quante stelle vedete in un minuto."
+      "team": "Fermi sulla riva, lontano dal ghiaccio: spegnete le luci e contate quante stelle vedete in un minuto."
     },
     {
       "block": "fi-renne",
@@ -437,7 +437,7 @@
     "Una casa rossa di legno",
     "Una sauna accesa",
     "Un fuoco in una capanna",
-    "Un ponte sospeso",
+    "Acqua che corre tra il ghiaccio",
     "Un thermos",
     "Un bus in orario nella neve",
     "La luce blu di mezzogiorno",

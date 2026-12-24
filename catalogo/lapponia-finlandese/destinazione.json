@@ -105,7 +105,7 @@
         27.4053
       ],
       "before_min": null,
-      "to_town": "Il bus Eskelinen aspetta ogni volo e porta a Saariselkä in circa mezz'ora (15 €) e a Kiilopää (20 €): si paga all'autista, senza prenotare. L'orario cambia ogni mese e il 25 dicembre ci sono meno corse. Per Inari il trasferimento va prenotato.",
+      "to_town": "Il bus Eskelinen segue gli orari dei voli e porta a Saariselkä in circa mezz'ora (15 €) e a Kiilopää (20 €): si paga all'autista, senza prenotare. L'orario cambia ogni mese e a Natale ci sono meno corse. Per Inari il trasferimento si prenota almeno 24 ore prima.",
       "sleep": {
         "area": "Ivalo, il paese a circa 10 minuti dall'aeroporto",
         "why": "Comodo quando si atterra tardi o si riparte presto: ci si arriva in taxi, che si trovano secondo gli orari dei voli.",
@@ -276,7 +276,7 @@
         12,
         1
       ],
-      "text": "Intorno a Natale il sole quasi non si vede. A Rovaniemi verso il 21 dicembre arriva appena alla linea dell'orizzonte; a Saariselkä e Inari non sorge per settimane, fino ai primi giorni di gennaio. Non è notte piena: verso mezzogiorno ci sono alcune ore di luce blu. Le passeggiate si fanno allora."
+      "text": "Intorno a Natale il sole quasi non si vede. A Rovaniemi verso il 21 dicembre arriva appena alla linea dell'orizzonte; a Saariselkä non sorge fino a circa l'8 gennaio, a Inari fino a circa il 10. Non è notte piena: in mezzo alla giornata ci sono alcune ore di luce blu. Le passeggiate si fanno allora."
     },
     {
       "months": [
@@ -292,7 +292,7 @@
         2,
         3
       ],
-      "text": "Di giorno in media siamo tra -2 e -7 gradi, ma le ondate di freddo possono scendere sotto i -30. L'istituto meteo finlandese avvisa quando al nord il freddo percepito, con il vento, passa i -30: quel giorno si sta fuori poco e si copre il viso."
+      "text": "A Rovaniemi di giorno la media è tra -2 e -7 gradi, più a nord fa più freddo, e a volte si scende sotto i -30. Già a -20 si sta fuori poco e si copre il viso. L'istituto meteo avvisa quando al nord il freddo percepito, con il vento, passa i -30: quel giorno si resta vicino a un posto caldo."
     },
     {
       "months": [
@@ -301,7 +301,16 @@
         2,
         3
       ],
-      "text": "Sul ghiaccio di fiumi e laghi non si va da soli: la neve può nascondere acqua e ghiaccio sottile, anche dove ci sono impronte. Nel centro di Rovaniemi camminare sul fiume è vietato. Ci si va solo con una guida del posto."
+      "text": "Chi comincia ad avere freddo entra subito al caldo e cambia i vestiti bagnati. Se una parte del corpo sembra congelata, o una persona sta troppo male per il freddo, si va al chiuso e si chiama il 116 117; se è grave, il 112."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "Sul ghiaccio di fiumi e laghi si va solo con una guida del posto: la neve può nascondere acqua e ghiaccio sottile, anche dove ci sono impronte. Nel centro di Rovaniemi camminare sul fiume è vietato. Se qualcuno cade in acqua si chiama subito il 112 e si aiuta dalla riva, senza salire sul ghiaccio."
     },
     {
       "months": [
@@ -328,13 +337,13 @@
         2,
         3
       ],
-      "text": "Con neve o freddo forte voli, treni e bus possono fare molto ritardo. Nel bagaglio a mano si tengono vestiti caldi, acqua e qualcosa da mangiare."
+      "text": "Con neve o freddo forte voli, treni e bus possono fare molto ritardo. Sotto i -30 i voli possono essere cancellati: nell'inverno 2025/2026 alcuni viaggiatori sono rimasti fermi per giorni. Serve un'assicurazione che copra anche le notti in più. Nel bagaglio a mano si tengono vestiti caldi, acqua e qualcosa da mangiare."
     },
     {
       "months": [
         12
       ],
-      "text": "Il 24 e il 25 dicembre molti posti chiudono o fanno orario corto e ci sono meno bus. L'Arktikum è chiuso il 24; il museo Siida il 24 apre dalle 10 alle 14 e il 25 dalle 12 alle 17."
+      "text": "Il 24 e il 25 dicembre molti posti chiudono o fanno orario corto e ci sono meno bus. L'Arktikum è chiuso il 24; il museo Siida il 24 apre dalle 10 alle 14 e il 25 dalle 12 alle 17. A Rovaniemi, da Natale a Capodanno, il ristorante si prenota molto prima."
     },
     {
       "months": [
@@ -443,7 +452,7 @@
   "entry": {
     "documents": "Passaporto o carta d'identità elettronica, validi. La carta d'identità provvisoria di carta non è accettata.",
     "visa": "Non serve: la Finlandia è nell'Unione europea e in Schengen.",
-    "health": "Nessuna vaccinazione obbligatoria. Si porta la tessera sanitaria europea. La Farnesina consiglia un'assicurazione con spese mediche e rimpatrio.",
+    "health": "Nessuna vaccinazione obbligatoria. Si porta la tessera sanitaria europea. Serve anche un'assicurazione con spese mediche e rimpatrio: la consiglia la Farnesina.",
     "safety": "La criminalità è bassa, ma nelle feste i piccoli furti aumentano, anche a Rovaniemi. Il pericolo vero è il clima: neve e freddo possono fermare treni e aerei. Per le uscite nelle zone isolate si scelgono agenzie conosciute. Meglio registrare il viaggio sull'app Viaggiare Sicuri e scaricare 112 Suomi, che dà la posizione ai soccorsi.",
     "sources": [
       "https://www.viaggiaresicuri.it/find-country/country/FIN",
@@ -467,6 +476,10 @@
       [
         "+358 40 940 6199",
         "Centro medico di Saariselkä, tutti i giorni dalle 10 alle 19"
+      ],
+      [
+        "+358 40 770 9187",
+        "Centro sanitario di Ivalo, per Inari e Saariselkä: dalle 16 alle 8 e nel fine settimana si telefona prima. C'è sempre un medico di guardia"
       ],
       [
         "+358 400 418 185",

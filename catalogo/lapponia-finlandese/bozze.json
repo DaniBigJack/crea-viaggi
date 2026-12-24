@@ -382,7 +382,7 @@
       "cost_eur": null,
       "cost_note": "Prezzo da chiedere alla famiglia. Si prenota almeno il giorno prima.",
       "optional": true,
-      "alternative": "Una passeggiata sul sentiero illuminato dello Juutua, o più tempo al museo Siida.",
+      "alternative": "Una passeggiata lungo il fiume Juutua, o più tempo al museo Siida.",
       "weather": false,
       "warning": "Non si corre e non si tocca niente senza chiedere: spaventare le renne è vietato dalla legge. Le foto alle persone si chiedono.",
       "guide": true,
@@ -435,6 +435,48 @@
       "level": "researched",
       "sources": [
         "https://www.luontoon.fi/en/trails/varkaankuru-winter-trail-kolari-191054-en",
+        "https://yllas.fi/en/activity/snowshoeing-and-walking/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-kuertunturi",
+      "destination": "lapponia-finlandese",
+      "base": "akaslompolo",
+      "name": "Kuertunturi e le sette colline",
+      "category": "panorama",
+      "ll": [
+        67.605,
+        24.09
+      ],
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "duration_h": 4,
+      "difficulty": 3,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": true,
+      "alternative": "Una passeggiata sui sentieri invernali intorno al villaggio, con una sosta in un caffè nel bosco.",
+      "weather": true,
+      "open": [
+        "10:00",
+        "11:00"
+      ],
+      "warning": "In cima vento e nebbia arrivano in fretta e i segni possono sparire sotto la neve: con tempo incerto ci si ferma nel bosco. Dal villaggio la salita è un po' più corta; il giro completo con il caffè è di 11 chilometri. Gli orari del caffè si controllano prima.",
+      "walk": {
+        "km": 6,
+        "up_m": null,
+        "hours": 4
+      },
+      "text": "Un sentiero per ciaspole sale nel bosco fino a una cima larga e bianca. Da lì si vedono le sette colline intorno ad Äkäslompolo: Ylläs, Kesänki, Lainio, Kukas, Pyhä, Aakenus e Kuer. Chi parte dal parcheggio di Velhonkota, sul fiume, al ritorno trova un caffè di legno con le ciambelle e la cioccolata calda.",
+      "art": "ciaspole",
+      "chapter": "kuertunturi",
+      "level": "researched",
+      "sources": [
+        "https://yllas.fi/en/one-of-yllas-most-scenic-snowshoe-trails-the-path-to-kuertunturi/",
         "https://yllas.fi/en/activity/snowshoeing-and-walking/"
       ],
       "checked_at": "2026-12-24"
@@ -533,7 +575,7 @@
       "base": "inari",
       "name": "La chiesa di Pielpajärvi",
       "category": "neve",
-      "text": "Una chiesa di legno del Settecento sola nel bosco, dove un tempo c'era il villaggio d'inverno. Il sentiero non è curato con la neve: è una meta per i mesi senza neve, oppure con una guida.",
+      "text": "Una chiesa di legno del Settecento sola nel bosco, dove un tempo c'era il villaggio d'inverno. Il sentiero non è curato con la neve: è una meta per i mesi senza neve.",
       "level": "researched",
       "sources": [
         "https://www.luontoon.fi/en/trails/the-pielpajarvi-wilderness-church-trail-inari-10637-en",
