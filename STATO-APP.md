@@ -45,7 +45,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `componi.js`: builds the whole trip from the catalogue, on the phone, without AI. Only that destination is read.
 - `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book.
 - `pwa.js`, `strumenti/sw-modello.js`: install, offline, updates. Cache names start with `creaviaggi-`, because another app on the same site deletes those that start with `viaggi-`.
-- `strumenti/prova-abbina.js`: the cases with one exact answer run only on Albania, Croatia and Iceland, so a new destination cannot break them. The general rules run on the whole catalogue. `prova-componi.js` also has a speed check (400 ms): it fails if other heavy programs run at the same time, so run it alone.
+- `strumenti/prova-abbina.js`: the cases with one exact answer run only on four fixed routes of Albania, Croatia and Iceland (`percorsi`), so a new destination or route cannot break them. The general rules run on the whole catalogue. `prova-componi.js` also has a speed check (400 ms): it fails if other heavy programs run at the same time, so run it alone.
 
 ## Phase 3, part 2: how the database works
 

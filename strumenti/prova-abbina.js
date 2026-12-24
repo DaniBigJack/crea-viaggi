@@ -1,4 +1,4 @@
-// Prove dell'abbinamento: i casi con una risposta precisa su tre destinazioni fisse, le regole generali su tutto il catalogo. Uso: node strumenti/prova-abbina.js
+// Prove dell'abbinamento: i casi con una risposta precisa su quattro percorsi fissi, le regole generali su tutto il catalogo. Uso: node strumenti/prova-abbina.js
 const fs = require('fs'), path = require('path'), A = require('../abbina.js');
 const dir = path.join(__dirname, '..', 'catalogo');
 let ok = 0, ko = 0;
@@ -10,11 +10,13 @@ const leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 A.carica(leggi).then(async cat => {
   const intero = { regole: await leggi('regole.json'), destinazioni: await Promise.all((await leggi('indice.json')).destinations.map(id => A.completa(leggi, id))) };
   const R = cat.regole.matching, base = { mese: 7, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
-  // Una destinazione nuova può dare, giustamente, un'altra risposta a questi casi: qui contano solo queste tre
-  const fisse = ['albania-sud', 'croazia', 'islanda'], tre = { ...cat, destinazioni: cat.destinazioni.filter(D => fisse.includes(D.id)) };
+  // Una destinazione o un percorso nuovo può dare, giustamente, un'altra risposta a questi casi: qui contano solo questi quattro percorsi
+  const fisse = ['albania-sud', 'croazia', 'islanda'], percorsi = ['al-canyon-riviera', 'hr-laghi-canyon', 'is-ring-road', 'is-selvaggia'];
+  const fissi = L => L.filter(D => fisse.includes(D.id)).map(D => ({ ...D, routes: D.routes.filter(x => percorsi.includes(x.id)) }));
+  const tre = { ...cat, destinazioni: fissi(cat.destinazioni) };
   const p = r => A.proponi(tre, { ...base, ...r }), vicini = r => A.quasi(tre, { ...base, ...r }), ids = o => o.map(x => x.id);
   let o;
-  // I casi del brief, sezione 9, sulle tre destinazioni fisse
+  // I casi del brief, sezione 9, sui quattro percorsi fissi
   o = p({ mese: 7, giorni: 7, budget: 0, clima: 2, fatica: 2 });
   prova('luglio, 7 giorni, budget basso, caldo: Albania per prima', o[0]?.id === 'al-canyon-riviera', ids(o));
   prova('  il canyon dell\'Osum è facoltativo, con alternativa', o[0]?.facoltative.some(b => b.id === 'al-osum' && b.alternative), o[0]?.facoltative);
@@ -36,7 +38,7 @@ A.carica(leggi).then(async cat => {
 
   // Treni, traghetti e voli: un viaggio finto, costruito sulla Croazia
   const finto = (cambia = () => {}) => {
-    const c = JSON.parse(JSON.stringify({ regole: cat.regole, destinazioni: intero.destinazioni.filter(D => D.id === 'croazia') })), D = c.destinazioni[0], x = D.routes[0];
+    const c = JSON.parse(JSON.stringify({ regole: cat.regole, destinazioni: fissi(intero.destinazioni).filter(D => D.id === 'croazia') })), D = c.destinazioni[0], x = D.routes[0];
     D.links = { 'hr-traghetto': { id: 'hr-traghetto', by: 'ferry', from: 'skradin', to: 'slunj', both_ways: true, hours: 2, months: [5, 6, 7], weather: true, cost_eur: 15 } };
     x.days[2].stops = [{ link: 'hr-traghetto', at: '08:00' }, ...x.days[2].stops, { link: 'hr-traghetto', back: true }];
     x.days[0].stops = [{ link: 'hr-traghetto' }];
@@ -46,7 +48,7 @@ A.carica(leggi).then(async cat => {
   o = f(); prova('traghetto: il viaggio si propone, con i passaggi al loro posto', o && o.days[2].programma[0].l && o.days[2].tappe.every(t => t.b) && o.passaggi.length === 3, o);
   prova('  nome e biglietti', o && A.nomePassaggio(o.D, o.passaggi[2]) === 'Traghetto da Slunj a Skradin' && o.biglietti === 45, o && [A.nomePassaggio(o.D, o.passaggi[2]), o.biglietti]);
   prova('  un giorno di solo viaggio va bene', o && o.days[0].programma.length === 1 && !o.days[0].tappe.length);
-  prova('  se non parte in quel mese, niente viaggio', f() && !f(null, { mese: 8 }) && !!A.proponi({ ...cat, destinazioni: cat.destinazioni.filter(D => D.id === 'croazia') }, { ...base, mese: 8 }).length);
+  prova('  se non parte in quel mese, niente viaggio', f() && !f(null, { mese: 8 }) && !!A.proponi({ ...tre, destinazioni: tre.destinazioni.filter(D => D.id === 'croazia') }, { ...base, mese: 8 }).length);
   o = f((D, x) => { x.days[2].stops = [x.days[2].stops[1], { link: 'hr-traghetto' }, { block: 'hr-visovac' }, { link: 'hr-traghetto', back: true }]; D.blocks['hr-visovac'].months = [6]; });
   prova('  tolta l\'isola, spariscono andata e ritorno', o && o.tolte.some(t => t.b.id === 'hr-visovac') && o.days[2].programma.length === 1, o && o.days[2].programma);
 
