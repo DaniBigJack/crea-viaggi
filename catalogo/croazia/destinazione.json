@@ -74,7 +74,19 @@
     ["Koliko košta?", "Quanto costa?"],
     ["Živjeli!", "Salute!"]
   ],
-  "entry": null,
+  "entry": {
+    "documents": "Passaporto oppure carta d'identità elettronica (CIE), validi per tutto il soggiorno. Le vecchie carte d'identità di carta non valgono più dal 3 agosto 2026. La Croazia è nell'Unione europea e in area Schengen, ma il documento va sempre portato con sé. Per i minori ci sono regole in più: si leggono su viaggiaresicuri.it.",
+    "visa": "Non serve. Chi ospita deve registrare i turisti entro 24 ore dall'arrivo: gli alberghi lo fanno da soli, in una casa privata conviene chiedere conferma.",
+    "health": "Nessuna vaccinazione obbligatoria. La tessera sanitaria europea copre le cure di base; la Farnesina consiglia anche un'assicurazione con spese mediche e rimpatrio. L'acqua del rubinetto è potabile, spesso con molto calcare. Nei boschi proteggersi dalle zecche, e vicino all'acqua dalle zanzare.",
+    "safety": "Nessun problema particolare di ordine pubblico; attenzione ai borseggi nei luoghi turistici. D'estate possono scoppiare incendi nei boschi, e il Paese è a rischio di terremoti: per ogni emergenza si chiama il 112. In montagna si resta sui sentieri segnati. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/HRV",
+      "https://www.viaggiaresicuri.it/approfondimenti-insights/documentidiviaggio",
+      "https://mvep.gov.hr/consular-information-22802/travel-information/22806",
+      "https://www.gov.uk/foreign-travel-advice/croatia/safety-and-security"
+    ],
+    "checked_at": "2026-12-23"
+  },
   "driving": {
     "rules": [
       "Limiti: 50 km/h in paese, 90 fuori, 110 sulle superstrade, 130 in autostrada. Vale sempre il cartello.",
