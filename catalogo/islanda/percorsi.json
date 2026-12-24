@@ -27,8 +27,8 @@
           "art": "scogliere",
           "base": "budardalur",
           "drive_h": 4.25,
-          "waiting": ["is-raudfeldsgja", "is-arnarstapi", "is-londrangar", "is-djupalonssandur", "is-ondverdarnes", "is-berserkjahraun"],
-          "stops": [{ "block": "is-kirkjufell", "at": "15:30" }]
+          "waiting": ["is-raudfeldsgja", "is-londrangar", "is-berserkjahraun"],
+          "stops": [{ "block": "is-arnarstapi", "at": "09:45" }, { "block": "is-djupalonssandur", "at": "12:30" }, { "block": "is-kirkjufell", "at": "15:30" }]
         },
         {
           "title": "Fiordi Occidentali: Dynjandi e Látrabjarg",
@@ -36,9 +36,9 @@
           "base": "bardastrond",
           "drive_h": 5.75,
           "over_limit": "Circa 6 ore di guida su strade lente, con due soste lunghe: si parte presto. Chi vuole guidare meno salta Látrabjarg.",
-          "waiting": ["is-hellulaug", "is-gardar"],
+          "waiting": ["is-hellulaug"],
           "plan_b": "Con vento forte o nebbia si salta Látrabjarg e si resta più a lungo a Dynjandi.",
-          "stops": [{ "block": "is-dynjandi", "at": "11:15" }, { "block": "is-latrabjarg", "at": "15:00" }]
+          "stops": [{ "block": "is-dynjandi", "at": "11:15" }, { "block": "is-gardar", "at": "13:45" }, { "block": "is-latrabjarg", "at": "15:00" }]
         },
         {
           "title": "Dai fiordi al Nord",
@@ -46,8 +46,8 @@
           "base": "varmahlid",
           "kind": "transfer",
           "drive_h": 5.25,
-          "waiting": ["is-thingmannaa", "is-kolugljufur"],
-          "stops": []
+          "waiting": ["is-thingmannaa"],
+          "stops": [{ "block": "is-kolugljufur", "at": "14:00" }]
         },
         { "title": "Le cascate del Nord", "art": "geotermia", "base": "husavik", "stops": [{ "block": "is-godafoss", "at": "10:50" }] },
         {
@@ -85,15 +85,15 @@
           "art": "iceberg",
           "base": "vik",
           "drive_h": 3.3,
-          "waiting": ["is-falljokull", "is-fjadrargljufur"],
-          "stops": [{ "block": "is-jokulsarlon", "at": "08:30" }, { "block": "is-svartifoss", "at": "14:30" }]
+          "waiting": ["is-falljokull"],
+          "stops": [{ "block": "is-jokulsarlon", "at": "08:30" }, { "block": "is-svartifoss", "at": "11:15" }, { "block": "is-fjadrargljufur", "at": "15:45" }]
         },
         {
           "title": "Il Sud, poi Reykjavík",
           "art": "cascatais",
           "base": "reykjavik",
           "drive_h": 5,
-          "waiting": ["is-reynisfjara", "is-kvernufoss", "is-seljalandsfoss", "is-strokkur"],
+          "waiting": ["is-kvernufoss"],
           "stops": [{ "block": "is-dyrholaey", "at": "09:00" }, { "block": "is-skogafoss", "at": "11:10" }, { "block": "is-gullfoss", "at": "16:35" }]
         },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.75, "stops": [] }
@@ -117,7 +117,7 @@
           "base": "stykkisholmur",
           "kind": "arrival",
           "drive_h": 5.3,
-          "waiting": ["is-grabrok", "is-deildartunguhver", "is-helgafell"],
+          "waiting": ["is-deildartunguhver", "is-helgafell"],
           "stops": [{ "block": "is-vidgelmir", "at": "14:10" }]
         },
         {
@@ -126,7 +126,7 @@
           "base": "bardastrond",
           "drive_h": 3.5,
           "over_limit": "Con il traghetto Baldur le ore di guida sono circa 3 e mezza, più la traversata. Se il traghetto è pieno o sospeso, il giro in auto arriva a circa 6 ore e mezza.",
-          "waiting": ["is-sugandisey", "is-baldur", "is-gardar", "is-hellulaug"],
+          "waiting": ["is-baldur", "is-hellulaug"],
           "plan_b": "Se il traghetto è pieno o sospeso: si gira in auto attorno alla baia (circa 4 ore) e Látrabjarg si sposta alla mattina dopo.",
           "stops": [{ "block": "is-latrabjarg", "at": "15:30" }]
         },
@@ -145,8 +145,8 @@
           "base": "saudarkrokur",
           "kind": "transfer",
           "drive_h": 4.5,
-          "waiting": ["is-borgarvirki", "is-kalfshamarsvik", "is-ketubjorg", "is-grettislaug", "is-glaumbaer"],
-          "stops": []
+          "waiting": ["is-borgarvirki", "is-kalfshamarsvik", "is-ketubjorg", "is-grettislaug"],
+          "stops": [{ "block": "is-glaumbaer", "at": "14:00" }]
         },
         {
           "title": "Goðafoss, cascate nascoste e Dimmuborgir",
@@ -173,7 +173,7 @@
           "base": "hunavellir",
           "drive_h": 6.5,
           "over_limit": "Dopo Dettifoss ci sono circa 4 ore di strada verso ovest, per essere il giorno dopo vicino alla pista di Kjölur.",
-          "waiting": ["is-grjotagja", "is-hljodaklettar", "is-raudholar", "is-asbyrgi"],
+          "waiting": ["is-hljodaklettar", "is-raudholar", "is-asbyrgi"],
           "stops": [{ "block": "is-hverfjall", "at": "07:40" }, { "block": "is-hverir", "at": "09:20" }, { "block": "is-dettifoss", "at": "10:50" }]
         },
         {
@@ -190,7 +190,7 @@
           "art": "cascatais",
           "base": "hella",
           "drive_h": 4.5,
-          "waiting": ["is-hjalparfoss", "is-gjain"],
+          "waiting": ["is-hjalparfoss"],
           "stops": [{ "block": "is-gullfoss", "at": "12:15" }, { "block": "is-haifoss", "at": "16:15" }]
         },
         {
