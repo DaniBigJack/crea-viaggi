@@ -25,7 +25,8 @@ Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 202
 1. "Sono flessibile", number of people, departure city, places visited or from sources: **online since 24 December 2026**. The new database rules were pasted by Daniele first, and checked with test trips on the real database.
 2. "Chiedi a Daniele" on WhatsApp: **online since 24 December 2026**. The rules are in the console and the number is in Firestore (`pubblico/contatto`, field `whatsapp`, text), written by Daniele. To change the number, change it there; without it the button stays hidden. Daniele tried it and it works.
 3. The PDF of a trip: **online since 24 December 2026**. Not tested on a real iPhone yet: "Salva o manda" was tried only with a stand-in for the iPhone menu.
-4. A full check, and a try on Daniele's iPhone.
+4. A full check, and a try on Daniele's iPhone. Check done on 24 December 2026 (all destinations, 390 and 320 px wide, light and dark). It found three things, **fixed and online since 24 December 2026**: driving time was missing in the preview for the routes without `drive_h` (now it is calculated from `tempi.json`, as in the created trip); for far destinations the form asks "Giorno di arrivo a ..." and it, "Prenotare i voli" and day 1 give the two dates to leave Italy (`lontano()` and `partenza()` in `componi.js`: clock at least 4 hours ahead of Italy); the big map wrote some names twice.
+5. The test with 10 friends: Daniele sends the message, then the chat puts the comments together. Phase 4 starts only after Daniele has read them.
 
 ## How it works
 
@@ -79,8 +80,12 @@ Still to do:
 - For phase 5: "Chiedi a Daniele" opens WhatsApp (Meta), and Daniele then sees the phone number of who writes.
 - For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
-- With six destinations 24% of the possible answers find a trip (`prova-abbina.js` counts them), and 47% with "Sono flessibile". In the test some friends will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
-- Asked by the catalogue chat, for far destinations: day 1 is the day of arrival, but people leave Italy one or two dates earlier. "Quando parti?" and "Prenotare i voli" should say so before New Zealand goes online. Smaller ones, in `STATO-CATALOGO.md` under New Zealand: phone still on Italian time, rune font without macrons, a name written twice on the simple map, book animals.
+- With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". In the test some friends will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
+- Asked by the catalogue chat, still open (small, in `STATO-CATALOGO.md` under New Zealand): phone still on Italian time, rune font without macrons, book animals.
+
+## Flights and nights: requests from the catalogue chat
+
+`catalogo/PROPOSTA-VOLI-E-NOTTI.md`, section 10. Daniele has already decided the five points of its section 9: do not ask again. The catalogue data is online since 24 December 2026 (see `STATO-CATALOGO.md`), the app does not use it yet, except that far destinations ask for the arrival day. The app chat suggested building the rest after the test with friends and before the AI, in a new chat; Daniele has not answered yet. Start with landing and take-off, then where to sleep, then `variants`. `partenza()` in `componi.js` always says one or two days before, like New Zealand's `leave_before`: read that key when a destination has another value.
 
 ## Requests to the other chat
 

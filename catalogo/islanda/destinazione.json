@@ -48,7 +48,7 @@
     { "id": "reykjavik", "name": "Reykjavík", "ll": [64.146, -21.942],
       "sleep": {
         "area": "In centro, o vicino al porto vecchio",
-        "why": "Quasi tutti gli ostelli e gli alberghi sono in centro o poco fuori, e si gira a piedi. È una delle città più sicure del mondo.",
+        "why": "Il centro è raccolto: da quasi tutti gli alberghi molti posti da vedere si raggiungono a piedi. È una delle città più sicure del mondo.",
         "avoid": null,
         "parking": "In centro si paga a ore. Se non c'è posto ci sono grandi parcheggi al porto e davanti al mercato Kolaportið.",
         "busy": [7, 8, 9],
@@ -58,8 +58,8 @@
       } },
     { "id": "eldborg", "name": "Eldborg", "ll": [64.796, -22.321],
       "sleep": {
-        "area": "Le fattorie intorno al cratere, a Snorrastaðir e lungo la strada 54",
-        "why": "Qui non c'è un paese: si dorme in fattoria, in casette o in campeggio, vicino al cratere e al mare. I posti sono pochi.",
+        "area": "La fattoria di Snorrastaðir, vicino al cratere",
+        "why": "Si dorme in casette o con il sacco a pelo, e a piedi si arriva al cratere e al mare. Borgarnes è a 25 minuti d'auto, Stykkishólmur a 45.",
         "avoid": null,
         "parking": null,
         "busy": [7, 8, 9],
@@ -81,7 +81,7 @@
     { "id": "budardalur", "name": "Búðardalur", "ll": [65.11, -21.767],
       "sleep": {
         "area": "In paese",
-        "why": "È il centro della zona di Dalir, con i servizi, la piscina e il mare davanti. Gli alloggi sono pochi.",
+        "why": "È il centro di servizio della zona di Dalir, sul fiordo Hvammsfjörður, con un alimentari e una caffetteria.",
         "avoid": null,
         "parking": null,
         "busy": [7, 8, 9],
@@ -115,7 +115,7 @@
     { "id": "saudarkrokur", "name": "Sauðárkrókur", "ll": [65.744, -19.639],
       "sleep": {
         "area": "In paese",
-        "why": "È la cittadina più grande dello Skagafjörður e si gira a piedi. In alternativa ci sono i villaggi di Varmahlíð e Hofsós.",
+        "why": "È la cittadina dello Skagafjörður. In alternativa ci sono i villaggi di Varmahlíð e Hofsós, più piccoli.",
         "avoid": null,
         "parking": null,
         "busy": [7, 8, 9],
@@ -125,8 +125,8 @@
       } },
     { "id": "varmahlid", "name": "Varmahlíð", "ll": [65.553, -19.447],
       "sleep": {
-        "area": "Il villaggio, o le fattorie intorno",
-        "why": "È sulla Ring Road, all'ingresso dello Skagafjörður: il giorno dopo si riparte senza deviazioni.",
+        "area": "Nel villaggio",
+        "why": "È la porta dello Skagafjörður, sulla Ring Road: il giorno dopo si riparte senza deviazioni.",
         "avoid": null,
         "parking": null,
         "busy": [7, 8, 9],
@@ -159,7 +159,7 @@
     { "id": "egilsstadir", "name": "Egilsstaðir", "ll": [65.262, -14.404],
       "sleep": {
         "area": "In paese",
-        "why": "È il centro dell'Est, sulla Ring Road, con supermercati e ristoranti.",
+        "why": "È il centro più importante dell'Est, sulla Ring Road, con supermercati e ristoranti.",
         "avoid": null,
         "parking": null,
         "busy": [7, 8, 9],
@@ -214,7 +214,7 @@
     { "id": "kerlingarfjoll", "name": "Kerlingarfjöll", "ll": [64.682, -19.29],
       "sleep": {
         "area": "Nella valle, all'inizio dei sentieri",
-        "why": "Nell'interno non ci sono paesi: un solo posto, con letti in rifugio, campeggio e albergo. Ha anche il ristorante.",
+        "why": "C'è un solo posto, con camere, rifugio e campeggio, e un ristorante. Le camere e i letti in rifugio si prenotano con grande anticipo.",
         "avoid": null,
         "parking": null,
         "busy": [7, 8, 9],

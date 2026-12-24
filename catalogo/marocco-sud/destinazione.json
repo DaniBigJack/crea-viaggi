@@ -150,7 +150,7 @@
       ],
       "sleep": {
         "area": "In paese, o nelle frazioni poco sopra",
-        "why": "È un villaggio di montagna: i sentieri partono dalla porta, e gli alloggi aiutano a trovare una guida. Fa più fresco che a Marrakech.",
+        "why": "È un villaggio di montagna, base delle guide: i sentieri partono da qui. Fa più fresco che a Marrakech.",
         "avoid": null,
         "parking": null,
         "busy": [4, 5, 6, 9, 10],
@@ -168,12 +168,12 @@
       ],
       "sleep": {
         "area": "Nel villaggio nuovo, davanti allo ksar",
-        "why": "Dormendo qui si vede lo ksar con la luce della sera e della mattina. Dentro abitano poche famiglie: quasi tutti stanno al di qua del fiume.",
+        "why": "Dentro lo ksar abitano poche famiglie: quasi tutti stanno nel villaggio nuovo, oltre il fiume. Allo ksar si va a piedi, dal ponte.",
         "avoid": null,
         "parking": null,
-        "busy": [4, 5, 6, 9, 10],
+        "busy": null,
         "search": "Aït Benhaddou, Marocco",
-        "sources": ["https://en.wikivoyage.org/wiki/A%C3%AFt_Benhaddou", "https://www.roughguides.com/morocco/when-to-go/"],
+        "sources": ["https://en.wikivoyage.org/wiki/A%C3%AFt_Benhaddou"],
         "checked_at": "2026-12-24"
       }
     },
@@ -186,12 +186,12 @@
       ],
       "sleep": {
         "area": "In città",
-        "why": "È una città comoda e molto tranquilla, con alberghi di ogni livello. Non ci si fa portare in albergo da un taxi: chiede una commissione.",
+        "why": "È una città tranquilla, con alberghi di ogni livello. Il tassista che consiglia un albergo prende una commissione: meglio sceglierlo prima.",
         "avoid": null,
         "parking": "Si guarda il colore del bordo: bianco e rosso vuol dire divieto, bianco e verde che si può parcheggiare.",
-        "busy": [4, 5, 6, 9, 10],
+        "busy": null,
         "search": "Ouarzazate, Marocco",
-        "sources": ["https://en.wikivoyage.org/wiki/Ouarzazate", "https://www.roughguides.com/morocco/when-to-go/"],
+        "sources": ["https://en.wikivoyage.org/wiki/Ouarzazate"],
         "checked_at": "2026-12-24"
       }
     },
@@ -207,9 +207,9 @@
         "why": "Gli alberghi sono sparsi lungo la strada che risale la valle, tra campi, ksour e rocce: molti hanno sentieri vicini.",
         "avoid": null,
         "parking": null,
-        "busy": [4, 5, 6, 9, 10],
+        "busy": null,
         "search": "Gole del Dadès, Boumalne, Marocco",
-        "sources": ["https://www.roughguides.com/destinations/africa/morocco/southern-oases-routes/", "https://www.roughguides.com/morocco/when-to-go/"],
+        "sources": ["https://www.roughguides.com/destinations/africa/morocco/southern-oases-routes/"],
         "checked_at": "2026-12-24"
       }
     },
@@ -243,9 +243,9 @@
         "why": "Diverse kasbah di terra sono diventate piccoli alberghi, in mezzo al villaggio o appena fuori.",
         "avoid": null,
         "parking": null,
-        "busy": [4, 5, 6, 9, 10],
+        "busy": null,
         "search": "N'Kob, Marocco",
-        "sources": ["https://en.wikivoyage.org/wiki/Nkob", "https://www.roughguides.com/morocco/when-to-go/"],
+        "sources": ["https://en.wikivoyage.org/wiki/Nkob"],
         "checked_at": "2026-12-24"
       }
     },
@@ -258,12 +258,12 @@
       ],
       "sleep": {
         "area": "Dentro le mura, vicino alla piazza al-Alaouyine",
-        "why": "Gli alberghi semplici sono proprio sulla piazza principale, a due passi dai mercati. È una città tradizionale: ci si veste coperti.",
+        "why": "Gli alberghi migliori e più economici sono proprio sulla piazza principale. È una città tradizionale: ci si veste coperti.",
         "avoid": null,
         "parking": null,
-        "busy": [4, 5, 6, 9, 10],
+        "busy": null,
         "search": "Taroudant, Marocco",
-        "sources": ["https://en.wikivoyage.org/wiki/Taroudannt", "https://www.roughguides.com/morocco/when-to-go/"],
+        "sources": ["https://en.wikivoyage.org/wiki/Taroudannt"],
         "checked_at": "2026-12-24"
       }
     },
@@ -276,12 +276,12 @@
       ],
       "sleep": {
         "area": "In paese, vicino al ponte",
-        "why": "Gli alberghi sono in centro, tra le rocce di granito. Le città vicine sono ad almeno tre ore: conviene fermarsi due notti.",
+        "why": "In centro, vicino al ponte, ci sono alberghi e ristoranti, tra le rocce. Le città vicine sono ad almeno tre ore.",
         "avoid": null,
         "parking": null,
-        "busy": [4, 5, 6, 9, 10],
+        "busy": null,
         "search": "Tafraoute, Marocco",
-        "sources": ["https://en.wikivoyage.org/wiki/Tafraoute", "https://www.roughguides.com/morocco/when-to-go/"],
+        "sources": ["https://en.wikivoyage.org/wiki/Tafraoute"],
         "checked_at": "2026-12-24"
       }
     },
@@ -294,7 +294,7 @@
       ],
       "sleep": {
         "area": "In paese",
-        "why": "È un villaggio con più letti che abitanti: di solito si trova posto. Molti appartamenti non hanno il riscaldamento.",
+        "why": "È un villaggio con più letti che abitanti: di solito si trova posto, meno a Natale e in luglio e agosto. Molti appartamenti non hanno il riscaldamento.",
         "avoid": null,
         "parking": null,
         "busy": [1, 7, 8, 12],

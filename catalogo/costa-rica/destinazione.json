@@ -108,10 +108,10 @@
         -84.0795
       ],
       "sleep": {
-        "area": "Barrio Escalante o San Pedro, a est del centro",
-        "why": "Sono i quartieri più tranquilli, con il centro vicino. La notte prima di un volo conviene invece dormire ad Alajuela, a 2-3 km dall'aeroporto.",
-        "avoid": "La zona a nord-ovest del centro e intorno al terminal degli autobus Coca-Cola: non è sicura, nemmeno di giorno.",
-        "parking": "I furti d'auto sono frequenti: si sceglie un albergo con parcheggio chiuso, e in macchina non resta niente.",
+        "area": "Barrio Escalante o San Pedro, a nord-est del centro",
+        "why": "Sono quartieri abbastanza sicuri, con ristoranti. La notte prima di un volo conviene invece dormire ad Alajuela, a 2-3 km dall'aeroporto: costa meno e si arriva prima.",
+        "avoid": "La zona a nord-ovest del centro di notte, e i dintorni del terminal degli autobus Coca-Cola a qualsiasi ora.",
+        "parking": "I furti d'auto sono un problema: si parcheggia in un posto chiuso o in un garage, e in macchina non resta niente.",
         "busy": [1, 2, 3, 4, 12],
         "search": "Barrio Escalante, San José, Costa Rica",
         "sources": ["https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)", "https://en.wikivoyage.org/wiki/Alajuela", "https://www.visitcostarica.com/plan-your-trip/when-to-visit"],
@@ -127,7 +127,7 @@
       ],
       "sleep": {
         "area": "In paese, intorno alla piazza",
-        "why": "Ristoranti e negozi sono a piedi. Gli alberghi con la vista sul vulcano stanno fuori, a qualche chilometro sulla strada dell'Arenal: lì serve l'auto.",
+        "why": "In paese ci sono ostelli e alberghi semplici. Quelli con la vista sul vulcano stanno quasi tutti fuori, a qualche chilometro: lì servono l'auto o il taxi.",
         "avoid": null,
         "parking": "Il parcheggio si paga quasi dappertutto: meglio un albergo che ce l'ha.",
         "busy": [1, 2, 3, 4, 12],
@@ -145,7 +145,7 @@
       ],
       "sleep": {
         "area": "Santa Elena, il paese",
-        "why": "Le strade del paese sono asfaltate e tutto è a piedi. Quella che sale alla riserva è sterrata. Dopo le 21 chiude quasi tutto.",
+        "why": "Molte attività si raggiungono a piedi. Le strade del paese sono asfaltate, quella che sale alla riserva no. Dopo le 21 chiude gran parte dei locali.",
         "avoid": null,
         "parking": null,
         "busy": [1, 2, 3, 4, 12],
@@ -202,7 +202,7 @@
         "area": "Agujitas, il paese della baia",
         "why": "È il centro di Drake, piccolo e tranquillo. Ci sono pochi ristoranti: di solito si mangia in albergo. Non c'è un bancomat.",
         "avoid": null,
-        "parking": "L'auto resta a Sierpe: qui si arriva in barca.",
+        "parking": "L'auto resta a Sierpe: da lì si continua in barca.",
         "busy": [1, 2, 3, 4, 12],
         "search": "Agujitas, Bahía Drake, Costa Rica",
         "sources": ["https://en.wikivoyage.org/wiki/Drake_Bay", "https://en.wikivoyage.org/wiki/Sierpe", "https://www.visitcostarica.com/plan-your-trip/when-to-visit"],
@@ -218,7 +218,7 @@
       ],
       "sleep": {
         "area": "Nella valle, lungo la strada di San Gerardo",
-        "why": "Il paese è sparso lungo una strada ripida e rovinata, tra 4 e 8 km sotto la statale. Dormendo qui all'alba si è già tra i quetzal.",
+        "why": "Il paese è sparso lungo una strada ripida e rovinata, tra 4 e 8 km sotto la statale: è consigliato un 4x4. Qui si viene a cercare il quetzal.",
         "avoid": null,
         "parking": null,
         "busy": [1, 2, 3, 4, 12],
@@ -257,7 +257,7 @@
         "why": "Molo, ristoranti e spiaggia sono a piedi. Quasi tutti i lodge stanno fuori e si raggiungono solo in barca. La corrente manca spesso: serve una torcia.",
         "avoid": null,
         "parking": "L'auto resta al molo di La Pavona: in paese non arrivano strade.",
-        "busy": [7, 8, 9, 10],
+        "busy": [4, 5, 7, 8, 9, 10],
         "search": "Tortuguero, Costa Rica",
         "sources": ["https://en.wikivoyage.org/wiki/Tortuguero"],
         "checked_at": "2026-12-24"
@@ -275,9 +275,9 @@
         "why": "Molti alberghi sono qui, tra la foresta e le spiagge, e ci si muove in bici. In paese ci sono più locali per mangiare e uscire la sera.",
         "avoid": null,
         "parking": null,
-        "busy": [1, 2, 3, 4, 12],
+        "busy": null,
         "search": "Playa Cocles, Puerto Viejo de Talamanca, Costa Rica",
-        "sources": ["https://en.wikivoyage.org/wiki/Puerto_Viejo_de_Talamanca", "https://www.visitcostarica.com/plan-your-trip/when-to-visit"],
+        "sources": ["https://en.wikivoyage.org/wiki/Puerto_Viejo_de_Talamanca"],
         "checked_at": "2026-12-24"
       }
     }

@@ -142,7 +142,7 @@
           "id": "christchurch",
           "airport_out": "CHC",
           "replace": [8, 9],
-          "text": "Si riparte da Christchurch, dove si è arrivati. Serve una notte in più e si guida molto negli ultimi due giorni: si perde Queenstown e si vedono le sfere di pietra di Moeraki.",
+          "text": "Si riparte da Christchurch, dove si è arrivati. Serve una notte in più e si guida molto nei due giorni prima del volo: si perde Queenstown e si vedono le sfere di pietra di Moeraki.",
           "days": [
             {
               "title": "Grotte lucenti, poi Dunedin",
@@ -180,7 +180,7 @@
           "airport": "ZQN",
           "airport_out": "CHC",
           "replace": [1, 9],
-          "text": "Lo stesso viaggio al contrario: si arriva a Queenstown e si riparte da Christchurch. I posti sono gli stessi.",
+          "text": "Lo stesso viaggio al contrario: si arriva a Queenstown e si riparte da Christchurch, che si visita nell'ultimo pomeriggio.",
           "days": [
             {
               "title": "Arrivo a Queenstown",
@@ -197,7 +197,7 @@
               "stops": [
                 {
                   "block": "nz-queenstown",
-                  "at": "15:30"
+                  "at": "16:00"
                 }
               ],
               "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno senza ore di guida."
@@ -280,10 +280,11 @@
               "title": "Ritorno in città",
               "art": "giardino",
               "base": "christchurch",
+              "plan_b": "Se dopo la notte sotto le stelle si parte tardi, si salta la visita e si torna in città con calma: il giorno dopo si vola.",
               "stops": [
                 {
                   "block": "nz-christchurch",
-                  "at": "14:30"
+                  "at": "14:00"
                 }
               ]
             },

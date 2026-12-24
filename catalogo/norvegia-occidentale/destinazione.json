@@ -128,7 +128,7 @@
       ],
       "sleep": {
         "area": "In paese",
-        "why": "Il parcheggio del Preikestolen è a circa 10 minuti d'auto: si parte presto, prima della folla. Per Stavanger ci vogliono circa 40 minuti.",
+        "why": "Il parcheggio del Preikestolen è a circa 10 minuti d'auto, contro i 40 da Stavanger: si parte presto, prima della folla.",
         "avoid": null,
         "parking": null,
         "busy": null,
@@ -146,7 +146,7 @@
       ],
       "sleep": {
         "area": "In centro, in fondo al fiordo",
-        "why": "È il paese più grande della zona, con i servizi. Lofthus e Kinsarvik sono più piccoli e più avanti lungo il fiordo.",
+        "why": "È il centro del comune. Lofthus e Kinsarvik sono altri paesi più a nord, sullo stesso fiordo.",
         "avoid": null,
         "parking": null,
         "busy": null,
@@ -166,7 +166,7 @@
         "area": "Centro, vicino alla stazione",
         "why": "Bryggen, il porto e la funicolare sono a piedi, e l'auto resta ferma. Non ci sono zone poco sicure.",
         "avoid": null,
-        "parking": "In centro è vietato quasi dappertutto: si usa il parcheggio Bygarasjen, accanto alla stazione. Niente di valore in vista nell'auto.",
+        "parking": "In centro è vietato quasi dappertutto: si usa un garage, come il grande Bygarasjen, accanto alla stazione.",
         "busy": [5, 6, 7, 8, 9],
         "search": "Bergen, Norvegia",
         "sources": ["https://en.wikivoyage.org/wiki/Bergen"],
@@ -182,7 +182,7 @@
       ],
       "sleep": {
         "area": "Flåm, vicino alla stazione, oppure Aurlandsvangen",
-        "why": "A Flåm treno e battello partono a due passi, ma di giorno ci sono le navi da crociera. Aurlandsvangen, a circa 10 km, è più appartato.",
+        "why": "A Flåm treno e battello partono a due passi, ma di giorno ci sono le navi da crociera. Aurlandsvangen, a circa 10 km, è il centro del comune.",
         "avoid": null,
         "parking": null,
         "busy": null,
