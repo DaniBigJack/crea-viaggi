@@ -1,0 +1,447 @@
+{
+  "format": 2,
+  "quiz": [
+    {
+      "q": "Come si chiama l'aurora in finlandese?",
+      "o": [
+        "Fuochi della volpe",
+        "Luci del lupo",
+        "Fiume verde"
+      ],
+      "a": 0,
+      "x": "Revontulet: fuochi della volpe.",
+      "block": null
+    },
+    {
+      "q": "Quante saune ci sono in Finlandia?",
+      "o": [
+        "Più di 3 milioni",
+        "Circa 10.000",
+        "Mezzo milione"
+      ],
+      "a": 0,
+      "x": "Più di 3 milioni: più delle automobili.",
+      "block": null
+    },
+    {
+      "q": "Quante stagioni contano i sami?",
+      "o": [
+        "Quattro",
+        "Otto",
+        "Due"
+      ],
+      "a": 1,
+      "x": "Otto: tra le quattro che conosciamo ce ne sono altre quattro.",
+      "block": null
+    },
+    {
+      "q": "Quante lingue sami si parlano in Finlandia?",
+      "o": [
+        "Una",
+        "Tre",
+        "Dieci"
+      ],
+      "a": 1,
+      "x": "Tre: sami del nord, di Inari e skolt.",
+      "block": null
+    },
+    {
+      "q": "In che giorno aprì l'Arktikum?",
+      "o": [
+        "Il giorno di Natale",
+        "Nel 75° compleanno della Finlandia",
+        "A Capodanno del 2000"
+      ],
+      "a": 1,
+      "x": "Il 6 dicembre 1992, 75 anni dopo l'indipendenza.",
+      "block": "fi-arktikum"
+    },
+    {
+      "q": "Nel disegno di Aalto, che cos'è il campo sportivo?",
+      "o": [
+        "Il naso della renna",
+        "L'occhio della renna",
+        "Una zampa"
+      ],
+      "a": 1,
+      "x": "L'occhio. Le strade sono le corna.",
+      "block": "fi-aalto"
+    },
+    {
+      "q": "Che cosa mostra il rilievo di Koskikatu 20?",
+      "o": [
+        "L'aurora e un salmone",
+        "Babbo Natale",
+        "Una nave"
+      ],
+      "a": 0,
+      "x": "L'aurora in alto e un salmone che salta in basso.",
+      "block": "fi-aalto"
+    },
+    {
+      "q": "Che cos'era il Korundi prima di essere un museo?",
+      "o": [
+        "Una scuola",
+        "Un deposito di camion della posta",
+        "Una chiesa"
+      ],
+      "a": 1,
+      "x": "Il deposito dei camion della posta, sopravvissuto alla guerra.",
+      "block": "fi-korundi"
+    },
+    {
+      "q": "A quanti gradi nord è la linea segnata a terra?",
+      "o": [
+        "45",
+        "66 e mezzo circa",
+        "80"
+      ],
+      "a": 1,
+      "x": "66 gradi, 33 minuti e 46 secondi.",
+      "block": "fi-circolo-polare"
+    },
+    {
+      "q": "Quanti anni hanno i pini più vecchi di Vaattunkivaara?",
+      "o": [
+        "Più di 400",
+        "Circa 50",
+        "Più di 2.000"
+      ],
+      "a": 0,
+      "x": "Più di 400 anni.",
+      "block": "fi-vikakongas"
+    },
+    {
+      "q": "Fino a dove arriva il parco Urho Kekkonen?",
+      "o": [
+        "Al mare",
+        "Al confine con la Russia",
+        "A Helsinki"
+      ],
+      "a": 1,
+      "x": "Al confine con la Russia, a est.",
+      "block": "fi-saariselka-bosco"
+    },
+    {
+      "q": "Che primato ha Kaunispää?",
+      "o": [
+        "La montagna più alta d'Europa",
+        "La pista per slittino più lunga della Finlandia",
+        "L'albero più vecchio"
+      ],
+      "a": 1,
+      "x": "La pista per slittino più lunga del Paese.",
+      "block": "fi-kaunispaa"
+    },
+    {
+      "q": "Quanto è alta Kiilopää?",
+      "o": [
+        "546 metri",
+        "1.546 metri",
+        "46 metri"
+      ],
+      "a": 0,
+      "x": "546 metri: qui bastano per superare gli alberi.",
+      "block": "fi-kiilopaa"
+    },
+    {
+      "q": "Dove ci si rinfresca dopo la sauna di Kiilopää?",
+      "o": [
+        "In una piscina calda",
+        "Nel ruscello Kiilopuro",
+        "Sotto la doccia dell'albergo"
+      ],
+      "a": 1,
+      "x": "Nel ruscello, anche d'inverno. Chi vuole.",
+      "block": "fi-savusauna"
+    },
+    {
+      "q": "In che anno cominciò la corsa all'oro del fiume Ivalojoki?",
+      "o": [
+        "1868",
+        "1492",
+        "1950"
+      ],
+      "a": 0,
+      "x": "Nel 1868.",
+      "block": "fi-tankavaara"
+    },
+    {
+      "q": "Come si chiama la mostra di Siida?",
+      "o": [
+        "Queste terre sono i nostri figli",
+        "Il re del nord",
+        "Mille renne"
+      ],
+      "a": 0,
+      "x": "È il verso di un poeta sami di Inari, Matti Morottaja.",
+      "block": "fi-siida"
+    },
+    {
+      "q": "Che forma ha il sentiero del museo all'aperto?",
+      "o": [
+        "Una stella",
+        "Un laccio da renne",
+        "Un pesce"
+      ],
+      "a": 1,
+      "x": "Un laccio da renne, lungo circa 800 metri.",
+      "block": "fi-siida-aperto"
+    },
+    {
+      "q": "Quante persone siedono nel parlamento sami di Finlandia?",
+      "o": [
+        "21",
+        "200",
+        "5"
+      ],
+      "a": 0,
+      "x": "21, elette ogni quattro anni.",
+      "block": "fi-sajos"
+    },
+    {
+      "q": "Quante isole ha il lago Inari?",
+      "o": [
+        "33",
+        "318",
+        "3.318"
+      ],
+      "a": 2,
+      "x": "3.318.",
+      "block": "fi-lago-inari"
+    },
+    {
+      "q": "Di chi sono le renne che si incontrano sulla strada?",
+      "o": [
+        "Di nessuno",
+        "Di un allevatore",
+        "Del parco"
+      ],
+      "a": 1,
+      "x": "Hanno sempre un proprietario, e spaventarle è vietato.",
+      "block": "fi-renne"
+    },
+    {
+      "q": "Di che colore sono i riflessi sui pali del sentiero?",
+      "o": [
+        "Blu",
+        "Rosa",
+        "Neri"
+      ],
+      "a": 0,
+      "x": "Blu.",
+      "block": "fi-varkaankuru"
+    },
+    {
+      "q": "Quante colline si contano da Kuertunturi?",
+      "o": [
+        "Tre",
+        "Sette",
+        "Venti"
+      ],
+      "a": 1,
+      "x": "Sette, compresa quella sotto i piedi.",
+      "block": "fi-kuertunturi"
+    },
+    {
+      "q": "Che cosa vedevano i sami nell'aurora?",
+      "o": [
+        "Lo spruzzo di una balena",
+        "Un drago",
+        "Una nave"
+      ],
+      "a": 0,
+      "x": "Lo spruzzo di una balena.",
+      "block": "fi-lago-akaslompolo"
+    },
+    {
+      "q": "In che anno nacque il primo pezzo del parco di Pallas-Yllästunturi?",
+      "o": [
+        "1938",
+        "1738",
+        "2020"
+      ],
+      "a": 0,
+      "x": "Nel 1938, tra i primi della Finlandia.",
+      "block": "fi-yllas-cima"
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "I sami sono l'unico popolo indigeno dell'Unione europea. In Finlandia sono circa diecimila."
+    },
+    {
+      "block": null,
+      "text": "La terra dei sami si chiama Sápmi in sami del nord, Säämi in sami di Inari e Sääʹmm in skolt."
+    },
+    {
+      "block": null,
+      "text": "Per i sami qui non esiste una \"natura selvaggia\": ogni collina e ogni palude ha un nome sami e un uso."
+    },
+    {
+      "block": null,
+      "text": "D'inverno in Lapponia la neve resta a terra per circa cinque mesi."
+    },
+    {
+      "block": null,
+      "text": "I giorni senza sole si chiamano kaamos. Il momento blu di mezzogiorno è sininen hetki."
+    },
+    {
+      "block": "fi-aalto",
+      "text": "Aalto non voleva palazzi alti: non dovevano competere con il fiume e le colline."
+    },
+    {
+      "block": "fi-arktikum",
+      "text": "I pavimenti dell'Arktikum sono di pino e di granito del nord."
+    },
+    {
+      "block": "fi-vikakongas",
+      "text": "Per attraversare il Raudanjoki si passa su un ponte sospeso."
+    },
+    {
+      "block": "fi-saariselka-bosco",
+      "text": "Il parco Urho Kekkonen ha la rete di capanne più fitta della Finlandia."
+    },
+    {
+      "block": "fi-siida-aperto",
+      "text": "La prima associazione sami della Finlandia fondò il museo nel 1959, per salvare una cultura in pericolo."
+    },
+    {
+      "block": "fi-lago-inari",
+      "text": "Il lago Inari è il secondo più profondo della Finlandia."
+    },
+    {
+      "block": "fi-juutua",
+      "text": "Le rapide di Jäniskoski restano libere dal ghiaccio anche in pieno inverno."
+    },
+    {
+      "block": "fi-varkaankuru",
+      "text": "Quando l'aria fredda si ferma in basso, sulle colline fa più caldo che in paese."
+    },
+    {
+      "block": "fi-kuertunturi",
+      "text": "Nei caffè del bosco di Ylläs la luce viene dal camino e dalle candele."
+    },
+    {
+      "block": "fi-renne",
+      "text": "D'inverno gli allevatori portano da mangiare alle renne che vivono libere."
+    },
+    {
+      "block": "fi-yllas-cima",
+      "text": "La cabinovia di Ylläs sale in meno di dieci minuti."
+    }
+  ],
+  "missions": [
+    {
+      "block": null,
+      "team": "La prima foto di gruppo con la neve fino alle caviglie."
+    },
+    {
+      "block": "fi-giardino-artico",
+      "team": "Dieci minuti in silenzio a guardare il cielo. Chi parla per primo offre la cioccolata."
+    },
+    {
+      "block": "fi-aalto",
+      "solo": "Trova l'aurora di bronzo in Koskikatu 20 e il salmone sotto."
+    },
+    {
+      "block": "fi-arktikum",
+      "solo": "Scegli l'animale artico che ti somiglia di più e spiega perché."
+    },
+    {
+      "block": "fi-circolo-polare",
+      "team": "Una foto con metà gruppo a nord e metà a sud della linea."
+    },
+    {
+      "block": "fi-ounasvaara",
+      "team": "Dalla torre: indicate i due fiumi e la vostra casa di stanotte."
+    },
+    {
+      "block": "fi-vikakongas",
+      "solo": "Registra dieci secondi del rumore dell'acqua sotto il ghiaccio, dal sentiero."
+    },
+    {
+      "block": "fi-saariselka-bosco",
+      "solo": "Cerca nella neve tre tracce diverse, senza seguirle."
+    },
+    {
+      "block": "fi-kaunispaa",
+      "team": "Foto con le ciglia bianche."
+    },
+    {
+      "block": "fi-kiilopaa",
+      "team": "Arrivate dove finiscono gli alberi e toccate l'ultimo."
+    },
+    {
+      "block": "fi-savusauna",
+      "solo": "Metti un piede nel ruscello gelido. Il resto è facoltativo."
+    },
+    {
+      "block": "fi-tankavaara",
+      "team": "Gara con il piatto: vince chi trova la prima pagliuzza."
+    },
+    {
+      "block": "fi-siida",
+      "solo": "Impara i nomi delle otto stagioni e scegli la tua."
+    },
+    {
+      "block": "fi-siida-aperto",
+      "solo": "Trova la capanna con le firme sulle pareti."
+    },
+    {
+      "block": "fi-sajos",
+      "solo": "Chiedi come si dice \"grazie\" in una delle lingue sami."
+    },
+    {
+      "block": "fi-lago-inari",
+      "team": "Spegnete tutte le luci e contate quante stelle vedete in un minuto."
+    },
+    {
+      "block": "fi-renne",
+      "solo": "Chiedi a chi alleva le renne qual è la stagione che preferisce."
+    },
+    {
+      "block": "fi-varkaankuru",
+      "team": "Arrivate alla capanna e bevete qualcosa di caldo dal thermos."
+    },
+    {
+      "block": "fi-kuertunturi",
+      "team": "Contate le sette colline ad alta voce."
+    },
+    {
+      "block": "fi-lago-akaslompolo",
+      "solo": "Volpe o balena? Decidi quale storia dell'aurora ti piace di più."
+    },
+    {
+      "block": "fi-yllas-cima",
+      "team": "Un giro sull'altalena, anche per i grandi."
+    },
+    {
+      "block": null,
+      "solo": "Bevi un succo caldo di bacche."
+    },
+    {
+      "block": null,
+      "team": "L'ultima foto prima del volo, con il berretto in testa."
+    }
+  ],
+  "bingo": [
+    "Una renna",
+    "L'aurora, o anche solo le stelle",
+    "Un abete piegato dalla neve",
+    "Una slitta parcheggiata davanti a un negozio",
+    "Tracce di lepre",
+    "Un cartello in lingua sami",
+    "Le ciglia bianche",
+    "Una casa rossa di legno",
+    "Una sauna accesa",
+    "Un fuoco in una capanna",
+    "Un ponte sospeso",
+    "Un thermos",
+    "Un bus in orario nella neve",
+    "La luce blu di mezzogiorno",
+    "Un cane felice nella neve",
+    "Un salmone nel piatto"
+  ]
+}

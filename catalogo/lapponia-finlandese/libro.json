@@ -1,0 +1,236 @@
+{
+  "format": 2,
+  "style": "no",
+  "cover": [
+    "Il libro delle storie",
+    "Volpi di fuoco, renne e saune: un capitolo per ogni luogo della Lapponia."
+  ],
+  "animal": {
+    "k": "volpe",
+    "testo": "Sul retro del libro, la volpe: in finlandese l'aurora si chiama revontulet, i fuochi della volpe."
+  },
+  "plates": {
+    "arktikum": [
+      "arktikum",
+      0
+    ],
+    "giardino-artico": [
+      "aurora_fiume",
+      0
+    ],
+    "aalto": [
+      "citta",
+      0
+    ],
+    "korundi": [
+      "citta",
+      1
+    ],
+    "ounasvaara": [
+      "bosco",
+      0
+    ],
+    "circolo-polare": [
+      "linea",
+      0
+    ],
+    "vikakongas": [
+      "rapide",
+      0
+    ],
+    "saariselka-bosco": [
+      "bosco",
+      1
+    ],
+    "kaunispaa": [
+      "collina",
+      0
+    ],
+    "kiilopaa": [
+      "collina",
+      1
+    ],
+    "savusauna": [
+      "sauna",
+      0
+    ],
+    "tankavaara": [
+      "oro",
+      0
+    ],
+    "siida": [
+      "siida",
+      0
+    ],
+    "siida-aperto": [
+      "capanna",
+      0
+    ],
+    "sajos": [
+      "siida",
+      1
+    ],
+    "lago-inari": [
+      "aurora_lago",
+      0
+    ],
+    "juutua": [
+      "rapide",
+      1
+    ],
+    "renne": [
+      "renna",
+      0
+    ],
+    "varkaankuru": [
+      "ciaspole",
+      0
+    ],
+    "kuertunturi": [
+      "ciaspole",
+      1
+    ],
+    "lago-akaslompolo": [
+      "aurora_lago",
+      1
+    ],
+    "yllas-cima": [
+      "cabina",
+      0
+    ]
+  },
+  "chapters": {
+    "arktikum": {
+      "t": "Il corridoio di vetro",
+      "s": "L'Arktikum aprì il 6 dicembre 1992, il giorno in cui la Finlandia compiva 75 anni di indipendenza. Lo disegnarono architetti danesi, con i materiali del nord: granito, pino, betulla, pelle di renna. Dentro si parla di come cambia l'Artico e di come vive chi ci è nato.",
+      "f": "Il film sulle stagioni dell'Artico dura dieci minuti: è un buon modo per cominciare.",
+      "checked": true
+    },
+    "giardino-artico": {
+      "t": "I fuochi della volpe",
+      "s": "In finlandese l'aurora si chiama revontulet, fuochi della volpe. La storia dice che una volpe corre sulle colline e con la coda alza la neve verso il cielo, e la neve si accende. Dal giardino artico, davanti al fiume, si guarda verso nord e si aspetta. A volte la volpe passa, a volte no.",
+      "f": "In mezzo al parco c'è Nätti-Jussi, la statua di un boscaiolo diventato leggenda.",
+      "checked": true
+    },
+    "aalto": {
+      "t": "Una renna vista dall'alto",
+      "s": "Nel 1944 la guerra distrusse nove edifici su dieci nel centro di Rovaniemi. L'anno dopo l'ufficio di Alvar Aalto disegnò la città nuova: le strade verso nord e verso ovest sono le corna di una renna, i due fiumi segnano la testa e il campo sportivo è l'occhio. Non tutto fu costruito, ma la renna si riconosce ancora.",
+      "f": "Aalto morì prima di vedere il municipio: lo finì nel 1986 sua moglie, l'architetta Elissa Aalto.",
+      "checked": true
+    },
+    "korundi": {
+      "t": "I camion della posta",
+      "s": "In queste rimesse dormivano i camion che portavano la posta nel nord. Sono sopravvissute alla guerra che cancellò quasi tutta la città. Oggi al posto dei motori ci sono i quadri e la musica: il museo d'arte di Rovaniemi e l'orchestra da camera della Lapponia.",
+      "f": "È uno degli edifici più vecchi della città.",
+      "checked": true
+    },
+    "ounasvaara": {
+      "t": "La torre sopra i due fiumi",
+      "s": "Si attraversa il ponte Jätkänkynttilä, quello con la fiamma sempre accesa, e in poco tempo la città resta alle spalle. A inizio inverno una motoslitta batte la neve e il sentiero diventa una strada bianca nel bosco. Dalla torre si capisce com'è fatta Rovaniemi: un fiume, un altro fiume e intorno foresta.",
+      "f": "La cima della passeggiata è a circa 160 metri: basta poco per vedere lontano.",
+      "checked": true
+    },
+    "circolo-polare": {
+      "t": "Un passo più a nord",
+      "s": "Il Circolo polare artico è la linea dove, almeno una volta all'anno, il sole non sorge e, almeno una volta, non tramonta. Qui è disegnata a terra, a 66 gradi, 33 minuti e 46 secondi: un piede di qua, uno di là. Intorno c'è il villaggio di Babbo Natale, aperto ogni giorno dell'anno.",
+      "f": "La vecchia capanna Roosevelt è ancora lì, tra i negozi.",
+      "checked": true
+    },
+    "vikakongas": {
+      "t": "L'acqua che non dorme",
+      "s": "Con venti gradi sotto zero quasi tutto si ferma, ma non le rapide del Raudanjoki. L'acqua continua a correre tra il ghiaccio e il vapore sale nell'aria fredda. Sulla collina vicina ci sono pini nati più di quattrocento anni fa: hanno visto passare più di centomila giorni.",
+      "f": "Questa è terra di allevatori: le renne possono comparire sul sentiero. Ci si ferma e si lasciano passare.",
+      "checked": true
+    },
+    "saariselka-bosco": {
+      "t": "La porta del parco",
+      "s": "Dietro le ultime case comincia uno dei due parchi nazionali più grandi della Finlandia, che arriva fino al confine con la Russia. Ai bordi ci sono sentieri battuti e capanne; più dentro non c'è più niente di segnato, e si entra solo con mappa e bussola. Noi restiamo dalla parte facile, dove si sente solo la neve sotto i piedi.",
+      "f": "Il parco ha la rete di capanne nel bosco più fitta della Finlandia.",
+      "checked": true
+    },
+    "kaunispaa": {
+      "t": "Il vento disegna la neve",
+      "s": "Si sale e il bosco resta in basso. Restano le colline, una dietro l'altra, basse e rotonde, bianche fino all'orizzonte. In cima c'è un ristorante: si entra con le ciglia bianche e si esce con le guance rosse.",
+      "f": "Da quassù parte la pista per slittino più lunga della Finlandia.",
+      "checked": true
+    },
+    "kiilopaa": {
+      "t": "Dove finiscono gli alberi",
+      "s": "All'inizio ci sono i pini, poi le betulle piccole, piegate dal vento. Poi basta. Gli ultimi metri di Kiilopää sono solo pietre e neve, con dei gradini nei punti più ripidi. A 546 metri si guarda dentro il parco nazionale, dove dopo un po' i sentieri segnati finiscono.",
+      "f": "È una delle cime più alte tra le colline di Saariselkä.",
+      "checked": true
+    },
+    "savusauna": {
+      "t": "Il calore morbido",
+      "s": "In Finlandia ci sono più saune che automobili: oltre tre milioni. Ci si va per lavarsi, per riposare e per stare insieme. A Kiilopää si passa dal buio caldo della sauna all'acqua del ruscello Kiilopuro, si grida un po' e si torna dentro. Dopo il terzo giro nessuno ha più freddo.",
+      "f": "L'ente del turismo finlandese la mette tra le cinque saune da provare nel Paese.",
+      "checked": true
+    },
+    "tankavaara": {
+      "t": "La febbre dell'oro",
+      "s": "Nel 1868 lungo il fiume Ivalojoki si sparse la voce: c'è l'oro. Da allora sono passati più di 150 anni di ricerca, in un posto dove a dicembre il sole non sorge. A Tankavaara si racconta la loro storia insieme a quella dei cercatori di venti altri Paesi, e si impara a muovere il piatto.",
+      "f": "È l'unico museo internazionale dell'oro al mondo.",
+      "checked": true
+    },
+    "siida": {
+      "t": "Queste terre sono i nostri figli",
+      "s": "Il titolo della mostra è il verso di una poesia di Matti Morottaja, scrittore sami di Inari. È un modo di dire che la terra è di famiglia. Nella mostra la natura e le persone stanno insieme, perché per i sami non sono due cose diverse.",
+      "f": "Per i sami le stagioni sono otto: tra l'inverno e la primavera c'è anche la primavera-inverno.",
+      "checked": true
+    },
+    "siida-aperto": {
+      "t": "Le firme sul muro",
+      "s": "La guerra di Lapponia distrusse il 90% degli edifici di Inari. I sami ebbero paura di perdere anche gli oggetti e i modi di vivere, e decisero di salvarli: nel 1963 aprirono questo museo all'aperto. In una delle capanne si faceva giustizia, e sulle pareti si leggono ancora i nomi di chi aspettava la sentenza.",
+      "f": "Qui la gente vive da quasi diecimila anni.",
+      "checked": true
+    },
+    "sajos": {
+      "t": "Tre lingue, un parlamento",
+      "s": "In Finlandia i sami sono circa diecimila e parlano tre lingue: sami del nord, sami di Inari e sami skolt. Sono così diverse che chi le parla fa fatica a capirsi. A Sajos si riunisce il parlamento che eleggono ogni quattro anni: è la voce dell'unico popolo indigeno dell'Unione europea.",
+      "f": "Sajos, in sami di Inari, vuol dire base, posto dove fermarsi.",
+      "checked": true
+    },
+    "lago-inari": {
+      "t": "Il mare dei sami",
+      "s": "Tremila e trecentodiciotto isole: a visitarne una al giorno ci vorrebbero nove anni. Una, Ukonsaari, è un luogo sacro da tempi antichi, e ancora oggi si chiede rispetto. D'inverno il lago è una pianura bianca. Di notte non c'è una luce, e il cielo sembra più vicino.",
+      "f": "È il terzo lago della Finlandia per grandezza e il secondo per profondità.",
+      "checked": true
+    },
+    "juutua": {
+      "t": "Il fiume di casa",
+      "s": "Per i sami di Inari lo Juutua è il fiume di casa: da sempre ci si pesca e ci si viaggia. Scende tra le colline, passa le rapide di Jäniskoski, che non gelano nemmeno in inverno, e si butta nel grande lago. Oggi un anello con le luci permette di seguirlo anche nei giorni senza sole.",
+      "f": "I pannelli lungo il sentiero raccontano chi è passato di qui prima di noi.",
+      "checked": true
+    },
+    "renne": {
+      "t": "Un mestiere che si eredita",
+      "s": "Nelle famiglie sami l'allevamento passa dai genitori ai figli. Le renne vivono libere; d'inverno gli allevatori portano loro da mangiare, per aiutarle ad arrivare alla primavera. Chi va a trovarle entra nella casa e nel lavoro di qualcuno: si ascolta, si chiede e si tocca solo se dicono di sì.",
+      "f": "Ogni renna ha un proprietario, anche quella che cammina da sola lungo la strada.",
+      "checked": true
+    },
+    "varkaankuru": {
+      "t": "La gola più calda del paese",
+      "s": "Nelle notti serene l'aria fredda scende e si ferma in basso, sul villaggio. Più in alto, tra le colline, può fare meno freddo: per questo la gola di Varkaankuru è una buona idea proprio nei giorni più gelidi. Tra gli abeti ci sono le tracce della lepre e della pernice bianca. Alla fine c'è una capanna, e un fuoco da accendere.",
+      "f": "I pali del sentiero invernale sono alti, con i riflessi blu: si trovano anche al buio.",
+      "checked": true
+    },
+    "kuertunturi": {
+      "t": "Sette colline in un colpo solo",
+      "s": "Ylläs, Kesänki, Lainio, Kukas, Pyhä, Aakenus e Kuer: sono le sette colline intorno ad Äkäslompolo. Dalla cima di Kuertunturi si contano tutte. In discesa si pensa già alla ciambella calda del caffè di legno vicino al fiume, dove la luce viene dal camino e dalle candele.",
+      "f": "Nei caffè del bosco non c'è acqua corrente: il gestore la porta ogni mattina.",
+      "checked": true
+    },
+    "lago-akaslompolo": {
+      "t": "La balena nel cielo",
+      "s": "I finlandesi vedevano nell'aurora la coda di una volpe. I sami, lo spruzzo di una balena. Sul lago di Äkäslompolo si guarda verso nord e si sceglie la propria storia. Le ore migliori sono intorno a mezzanotte: servono buio, cielo sereno, vestiti caldi e pazienza.",
+      "f": "Le previsioni dell'aurora sbagliano spesso: conviene guardare fuori prima di andare a letto.",
+      "checked": true
+    },
+    "yllas-cima": {
+      "t": "Cento chilometri di colline",
+      "s": "Il parco di Pallas-Yllästunturi protegge una catena di colline lunga quasi cento chilometri. È nato nel 1938 ed è diventato grande nel 2005. Dalla cima di Ylläs si vede la fila bianca che va verso nord. C'è anche un'altalena, per chi vuole dondolare sopra la Lapponia.",
+      "f": "È il parco nazionale più visitato della Finlandia: 586.800 visite nel 2025.",
+      "checked": true
+    }
+  }
+}
