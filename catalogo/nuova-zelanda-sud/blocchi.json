@@ -805,11 +805,11 @@
       "duration_h": 3,
       "difficulty": 1,
       "wild": 2,
-      "cost_eur": null,
-      "cost_note": "Prezzo della visita serale ai pinguini non verificato: il sito ufficiale non si apriva. Il quartiere vittoriano è gratuito.",
+      "cost_eur": 35,
+      "cost_note": "Visita serale ai pinguini: da 50 a 70 NZ$ per adulto, da 30 a 42 fino a 16 anni (pagina di ottobre 2025); qui è contato il prezzo più alto. Il quartiere vittoriano è gratuito.",
       "optional": false,
       "weather": false,
-      "warning": "Niente foto né luci sui pinguini. D'estate rientrano tardi, dopo il tramonto: si prenota e si porta una giacca.",
+      "warning": "Niente foto né luci sui pinguini. Da ottobre a marzo la visita comincia tra le 19 e le 21, da aprile a settembre tra le 17 e le 18:30: si prenota e si porta una giacca.",
       "text": "Di giorno un quartiere vittoriano di magazzini in pietra bianca, con le invenzioni bizzarre degli appassionati di steampunk. Di sera, al porto, i pinguini più piccoli del mondo tornano dal mare e corrono ai nidi in piccoli gruppi.",
       "photo": "oamaru",
       "art": "pinguini",
@@ -817,9 +817,9 @@
       "level": "researched",
       "sources": [
         "https://en.wikipedia.org/wiki/Oamaru",
-        "https://en.wikipedia.org/wiki/Little_penguin"
+        "https://en.wikipedia.org/wiki/Little_penguin", "https://www.newzealand.com/int/plan/business/oamaru-blue-penguin-colony-/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-24"
     },
     {
       "id": "nz-hooker",

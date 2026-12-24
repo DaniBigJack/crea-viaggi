@@ -19,11 +19,11 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 
 ## Days before to book: `book_days_before` and `book_opens_days` (24 December 2026)
 
-`book_days_before` (format and validator) is on `main`. The second key, `book_opens_days`, waits on `claude/formato-costi` with its cases. **No place on `main` uses either key yet.**
+`book_days_before` (format and validator) is on `main`. The second key, `book_opens_days`, waits on `claude/formato-costi` with its cases. Both keys and the places are online since 24 December 2026, evening.
 
 - `book_days_before`: book by this day. `book_opens_days`: on sale from this day, not before. One whole number, 1 to 365, on a block, a link or a base (there it is the bed), never both on the same thing. A block needs `sources`, a base `sleep` (its `sources` hold the page), a link `book_ahead` `true`. Which numbers count: "When to book" in `catalogo/FORMATO.md`.
 
-**The filled places wait in two commits**, taken out again on the branch. `git cherry-pick` one or both, then `build.ps1` and the checks:
+**Added at publication**, read by the app account (this network does not open the pages): `no-flamsbana` on sale 120 days before (vy.no), base `hongu` 180 (tb-kumano.jp: about six months in spring and autumn; bookings close 20 days before), hours and price of the Oamaru penguins (newzealand.com, page of October 2025). They came in two commits:
 - **`4239ae0`, "book by"**: when the app no longer writes a date that is already past, and its two tests of `prova-componi` ("ogni cosa ha il suo gruppo", "i letti che si riempiono presto") use a copy without the key.
 - **`d9c1461`, "on sale from"**: when the app reads `book_opens_days`.
 - The numbers are for the busy months. In May the beds on the south coast of Iceland also get 180 days, while the same site says two to four months for spring. Too early, not harmful. On a base the app could use the number only in the months of `busy`.

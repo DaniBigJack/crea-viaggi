@@ -323,7 +323,7 @@
       "ll": [
         33.8405,
         135.7737
-      ],
+      ], "book_days_before": 180,
       "bed": {"eur": 53, "sources": ["https://www.thebrokebackpacker.com/kumano-kodo-trail/", "https://nomadinjapan.com/kumano-kodo-cost/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Hongu o i villaggi termali vicini: Yunomine, Kawayu, Wataze",
@@ -337,7 +337,7 @@
         ],
         "search": "Hongu, Tanabe, Wakayama, Giappone",
         "sources": [
-          "https://www.tb-kumano.jp/en/places/hongu/",
+          "https://www.tb-kumano.jp/en/?p=10810", "https://www.tb-kumano.jp/en/places/hongu/",
           "https://www.tb-kumano.jp/en/places/yunomine/",
           "https://www.tb-kumano.jp/en/kumano-kodo/tips/"
         ],
