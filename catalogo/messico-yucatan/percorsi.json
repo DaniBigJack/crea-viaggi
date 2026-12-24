@@ -32,6 +32,7 @@
      "title": "Verso Valladolid",
      "art": "convento",
      "base": "valladolid",
+     "plan_b": "A Valladolid l'orologio torna indietro di un'ora: gli orari di oggi sono già quelli locali. Il sole tramonta poco dopo le 17: si parte da Puerto Morelos in mattinata.",
      "stops": [
       {
        "block": "mx-valladolid",
@@ -149,7 +150,7 @@
      "title": "Edzná e la strada della foresta",
      "art": "giaguaro",
      "base": "conhuas",
-     "plan_b": "È un giorno con molta strada: si fa il pieno a Escárcega. Se è tardi si salta Balamkú e si arriva a Conhuás con la luce.",
+     "plan_b": "È un giorno con molta strada: si pranza e si fa il pieno a Escárcega. Se è tardi si salta Balamkú e si arriva a Conhuás con la luce.",
      "stops": [
       {
        "block": "mx-edzna",
@@ -157,7 +158,7 @@
       },
       {
        "block": "mx-balamku",
-       "at": "14:30"
+       "at": "15:00"
       }
      ]
     },
@@ -165,10 +166,11 @@
      "title": "Calakmul",
      "art": "giungla",
      "base": "conhuas",
+     "plan_b": "Si parte da Conhuás alle 7 con il pieno, il pranzo e l'acqua: lungo la strada non c'è niente. Si lascia il sito entro le 14, perché il sole tramonta poco dopo le 17.",
      "stops": [
       {
        "block": "mx-calakmul",
-       "at": "09:45"
+       "at": "10:00"
       }
      ]
     },
@@ -176,6 +178,7 @@
      "title": "Dal fossato di Becán alla laguna",
      "art": "mascherone",
      "base": "bacalar",
+     "plan_b": "Kohunlich e Bacalar sono un'ora avanti: gli orari di oggi sono già quelli locali. Si pranza a Xpujil e si riparte entro mezzogiorno. Se è tardi si salta Kohunlich.",
      "stops": [
       {
        "block": "mx-becan",
@@ -183,11 +186,11 @@
       },
       {
        "block": "mx-chicanna",
-       "at": "10:30"
+       "at": "10:15"
       },
       {
        "block": "mx-kohunlich",
-       "at": "14:00"
+       "at": "14:45"
       }
      ]
     },
@@ -198,7 +201,7 @@
      "waiting": [
       "mx-gran-cenote"
      ],
-     "plan_b": "Di mercoledì, o con il vento, le barche possono restare ferme: si fa un bagno al Cenote Azul e si parte prima. Con poco tempo si salta la sosta a Muyil.",
+     "plan_b": "Di mercoledì, o con il vento, le barche possono restare ferme: si fa un bagno al Cenote Azul e si parte prima. Il pranzo è lungo la strada. Se è tardi si salta Muyil, per arrivare a Puerto Morelos con la luce.",
      "stops": [
       {
        "block": "mx-bacalar",
@@ -206,7 +209,7 @@
       },
       {
        "block": "mx-muyil",
-       "at": "13:30"
+       "at": "14:00"
       }
      ]
     },
@@ -215,7 +218,7 @@
      "art": "fenicottero",
      "base": null,
      "kind": "departure",
-     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto.",
+     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto. In inverno fino alle 7:30 è buio: con un volo al mattino si rende l'auto la sera prima e si va in taxi.",
      "stops": []
     }
    ]
@@ -252,6 +255,7 @@
      "title": "Verso Valladolid",
      "art": "convento",
      "base": "valladolid",
+     "plan_b": "A Valladolid l'orologio torna indietro di un'ora: gli orari di oggi sono già quelli locali. Il sole tramonta poco dopo le 17: si riparte da Puerto Morelos entro le 11.",
      "stops": [
       {
        "block": "mx-puerto-morelos",
@@ -330,7 +334,7 @@
      "title": "Un cenote in città, poi l'isola",
      "art": "barca",
      "base": "holbox",
-     "plan_b": "Se il traghetto è fermo per il vento si dorme a Chiquilá e si passa la mattina dopo. Andando a est l'orologio va avanti di un'ora: si parte da Mérida entro le 8.",
+     "plan_b": "Si parte da Mérida entro le 8. Chiquilá e Holbox sono un'ora avanti: l'orario del traghetto è già quello locale. Se è fermo per il vento si dorme a Chiquilá e si passa la mattina dopo.",
      "stops": [
       {
        "block": "mx-zaci",
@@ -338,7 +342,7 @@
       },
       {
        "link": "mx-traghetto-holbox",
-       "at": "16:00"
+       "at": "16:30"
       }
      ]
     },
@@ -353,7 +357,7 @@
      "stops": [
       {
        "block": "mx-holbox",
-       "at": "10:00"
+       "at": "16:00"
       }
      ]
     },
@@ -397,7 +401,7 @@
      "art": "fenicottero",
      "base": null,
      "kind": "departure",
-     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto.",
+     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto. In inverno fino alle 7:30 è buio: con un volo al mattino si rende l'auto la sera prima e si va in taxi.",
      "stops": []
     }
    ]
@@ -405,7 +409,7 @@
   {
    "id": "mx-laguna-e-foresta",
    "name": "La laguna e la foresta",
-   "text": "Nove giorni tra il mare e la foresta, senza andare a ovest: Tulum all'apertura, Cobá in bicicletta, il porto maya di Muyil nel bosco e tre notti a Bacalar, sulla laguna dai sette colori.",
+   "text": "Nove giorni tra il mare e la foresta, senza andare a ovest: le rovine di Tulum sulla scogliera, Cobá in bicicletta, il porto maya di Muyil nel bosco e tre notti a Bacalar, sulla laguna dai sette colori.",
    "photo": "bacalar",
    "months": [
     11,
@@ -420,7 +424,7 @@
    "vehicle": "car",
    "airport": "CUN",
    "budget_day_eur": null,
-   "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. I biglietti delle grandi rovine da soli costano 25-35 euro a persona.",
+   "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. Le rovine costano 7-10 euro l'una a persona; il prezzo di Tulum va controllato.",
    "days": [
     {
      "title": "Arrivo sul Mar dei Caraibi",
@@ -438,7 +442,7 @@
      "stops": [
       {
        "block": "mx-tulum",
-       "at": "10:00"
+       "at": "09:30"
       }
      ]
     },
@@ -534,7 +538,7 @@
      "art": "fenicottero",
      "base": null,
      "kind": "departure",
-     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto.",
+     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto. In inverno fino alle 7:30 è buio: con un volo al mattino si rende l'auto la sera prima e si va in taxi.",
      "stops": []
     }
    ]
@@ -571,6 +575,7 @@
      "title": "Verso Valladolid",
      "art": "convento",
      "base": "valladolid",
+     "plan_b": "A Valladolid l'orologio torna indietro di un'ora: gli orari di oggi sono già quelli locali. Il sole tramonta poco dopo le 17: si parte da Puerto Morelos in mattinata.",
      "stops": [
       {
        "block": "mx-valladolid",
@@ -615,6 +620,7 @@
      "title": "La cima di Ek Balam, poi il mare",
      "art": "giaguaro",
      "base": "puerto-morelos",
+     "plan_b": "Puerto Morelos è un'ora avanti: si perde un'ora, e si arriva comunque con la luce partendo da Ek Balam entro le 11.",
      "stops": [
       {
        "block": "mx-ek-balam",
@@ -627,7 +633,7 @@
      "art": "fenicottero",
      "base": null,
      "kind": "departure",
-     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto.",
+     "plan_b": "Si dorme a venti minuti dall'aeroporto. Tre ore prima del volo si è al terminal, dopo aver reso l'auto. In inverno fino alle 7:30 è buio: con un volo al mattino si rende l'auto la sera prima e si va in taxi.",
      "stops": []
     }
    ]

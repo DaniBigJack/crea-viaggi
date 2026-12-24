@@ -6,7 +6,7 @@
  "continent": "america-nord",
  "language": "spagnolo",
  "thanks": "¡Gracias!",
- "timezone": "America/Merida",
+ "timezone": "America/Cancun",
  "currency": {
   "code": "MXN",
   "symbol": "$",
@@ -455,7 +455,7 @@
     10,
     11
    ],
-   "text": "È la stagione degli uragani, dal 1° giugno al 30 novembre, più probabili tra metà agosto e metà ottobre. Per questo i nostri viaggi partono da dicembre."
+   "text": "La stagione degli uragani va dal 1° giugno al 30 novembre, con più rischio tra metà agosto e metà ottobre. Per questo i nostri viaggi vanno da novembre ad aprile. A novembre si guardano le previsioni prima di partire e durante il viaggio."
   },
   {
    "months": [
@@ -480,7 +480,7 @@
     11,
     12
    ],
-   "text": "Ci sono due orari. Cancún, Puerto Morelos, Tulum, Holbox e Bacalar sono un'ora avanti rispetto a Valladolid, Mérida, Uxmal, Campeche e Xpujil. Andando a est si perde un'ora: attenzione il giorno del volo. Nel programma gli orari sono sempre quelli del posto."
+   "text": "Ci sono due orari. Cancún, Puerto Morelos, Tulum, Cobá, Bacalar e Holbox sono un'ora avanti rispetto a Valladolid, Mérida, Uxmal, Campeche e Calakmul. Nel programma ogni orario è quello del posto. L'app segue l'ora di Cancún, quella del volo: nella zona di Valladolid, Mérida e Campeche il sole tramonta un'ora prima di quanto segna l'app, in inverno già poco dopo le 17."
   },
   {
    "months": [
@@ -497,7 +497,7 @@
     11,
     12
    ],
-   "text": "In quasi tutte le grandi rovine si pagano due biglietti, uno federale e uno dello Stato, spesso a due sportelli. I prezzi cambiano ogni gennaio. Servono contanti in pesos."
+   "text": "Nello Stato dello Yucatán le rovine più famose (Chichén Itzá, Uxmal, Kabah, Ek Balam) hanno due biglietti, uno federale e uno dello Stato. A Calakmul e a Tulum si paga anche l'area protetta. I prezzi cambiano ogni gennaio. Servono contanti in pesos."
   },
   {
    "months": [
@@ -515,6 +515,23 @@
     12
    ],
    "text": "Nei cenote, in laguna e in mare non si usa la crema solare, nemmeno quella biodegradabile: ci si copre con una maglietta."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "In mare ci possono essere correnti forti. Molte spiagge non hanno bagnini né bandiere di avviso: si chiede sul posto prima di entrare, e con onde o vento si resta a riva."
   }
  ],
  "packing": [
@@ -571,7 +588,7 @@
   [
    "medicine",
    "Medicine nella scatola originale, con la ricetta",
-   "Lo chiede la dogana"
+   "Per evitare problemi in dogana"
   ],
   [
    "passaporto",
@@ -619,9 +636,9 @@
  ],
  "entry": {
   "documents": "Serve il passaporto, valido ancora almeno sei mesi dall'arrivo. Il controllo può chiedere la prenotazione dell'alloggio, il volo d'uscita e i mezzi per il soggiorno: si tengono a portata di mano. Con uno scalo negli Stati Uniti serve l'ESTA, anche solo per il transito; con uno scalo in Canada si controlla se serve l'eTA. Le sigarette elettroniche e le ricariche non si possono portare.",
-  "visa": "Non serve per turismo fino a 180 giorni, ma i giorni li decide il controllo: si legge subito il timbro o il biglietto dei varchi elettronici e lo si conserva fino all'uscita. In Quintana Roo si paga anche la tassa Visitax, circa 15-21 dollari a persona: spesso la raccoglie l'albergo, altrimenti solo sul sito ufficiale.",
+  "visa": "Non serve per turismo fino a 180 giorni, ma i giorni li decide il controllo: si legge subito il timbro o il biglietto dei varchi elettronici e lo si conserva fino all'uscita. Il Quintana Roo chiede anche la tassa Visitax, circa 15-21 dollari a persona: spesso la raccoglie l'albergo, altrimenti si paga sul sito ufficiale. La ricevuta si tiene: può essere chiesta in aeroporto alla partenza.",
   "health": "Nessuna vaccinazione obbligatoria. Ci sono dengue in forte aumento, chikungunya e Zika: ci si protegge dalle zanzare. Non si beve l'acqua del rubinetto, si evitano ghiaccio e cibo di strada. Le cure private costano moltissimo: serve un'assicurazione con spese mediche e rimpatrio.",
-  "safety": "A Cancún, Playa del Carmen e Tulum sono frequenti i furti di soldi e documenti. Si usano solo taxi dell'aeroporto, dell'albergo o delle stazioni ufficiali. In auto si viaggia solo di giorno, sulle strade principali: la costiera Cancún-Tulum ha spesso incidenti. In lagune e mangrovie vivono coccodrilli: si nuota solo dove è permesso. L'uso di droga è reato.",
+  "safety": "A Cancún, Playa del Carmen e Tulum sono frequenti i furti di soldi e documenti. Si usano solo taxi dell'aeroporto, dell'albergo o delle stazioni ufficiali. In auto si viaggia solo di giorno, sulle strade principali. In mare ci sono correnti forti e spiagge senza bagnini. In lagune e mangrovie vivono coccodrilli: si nuota solo dove è permesso e non si cammina sulla riva. L'uso di droga è reato.",
   "sources": [
    "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf",
    "https://www.gov.uk/foreign-travel-advice/mexico/entry-requirements",
@@ -637,7 +654,7 @@
  "driving": {
   "rules": [
    "La Farnesina raccomanda la patente internazionale per noleggiare l'auto. Con sé si tengono anche patente italiana, passaporto e documenti dell'auto.",
-   "Si guida a destra e solo di giorno: di notte pedoni e animali sulla strada non si vedono.",
+   "Si guida a destra e solo di giorno: di notte pedoni e animali sulla strada non si vedono. La costiera Cancún-Tulum ha spesso incidenti ed è poco illuminata.",
    "Serve un'assicurazione messicana per danni a terzi: quella italiana non vale. Conviene la copertura completa, con assistenza legale: dopo un incidente si può essere trattenuti.",
    "I «topes» sono dossi alti all'ingresso dei paesi, spesso senza cartello: si rallenta sempre.",
    "Quando c'è, si prende la strada a pagamento («cuota»). La 180D tra Mérida e Cancún evita 43 paesi e 146 dossi.",
