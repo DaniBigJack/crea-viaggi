@@ -77,6 +77,46 @@
         },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.5, "stops": [], "waiting": ["al-bunkart2"] }
       ]
+    },
+    {
+      "id": "al-berat-e-tirana",
+      "name": "Berat e Tirana",
+      "text": "Quattro giorni con circa due ore di auto al giorno: la città delle finestre, il castello ancora abitato, una cascata nel bosco e una sera nella capitale.",
+      "photo": "kala",
+      "months": [5, 6, 7, 8, 9, 10],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "TIA",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        { "title": "Arrivo e la città delle finestre", "art": "finestre", "base": "berat", "kind": "arrival", "drive_h": 2, "plan_b": "Se il volo arriva tardi: cena vicino all'alloggio, e il ponte di Gorica si fa la sera dopo.", "stops": [{ "block": "al-berat", "at": "19:00" }] },
+        { "title": "Il castello abitato e la cascata", "art": "canyon", "base": "berat", "waiting": ["al-gorica"], "stops": [{ "block": "al-kala", "at": "09:00" }, { "block": "al-bogove", "at": "15:00" }] },
+        { "title": "La piazza e il quartiere proibito", "art": "castello", "base": "tirana", "stops": [{ "block": "al-tirana", "at": "17:00" }] },
+        { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.5, "stops": [], "waiting": ["al-bunkart2"] }
+      ]
+    },
+    {
+      "id": "al-pietra-e-acqua",
+      "name": "Città di pietra e acqua blu",
+      "text": "Sei giorni nel sud: Berat e il suo castello, la valle della Vjosa, due notti ad Argirocastro, l'Occhio Azzurro e le rovine di Butrinto nel bosco. Si torna da Tirana.",
+      "photo": "butrint",
+      "months": [5, 6, 7, 8, 9, 10],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "TIA",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        { "title": "Arrivo e la città delle finestre", "art": "finestre", "base": "berat", "kind": "arrival", "drive_h": 2, "plan_b": "Se il volo arriva tardi: cena vicino all'alloggio, e il ponte di Gorica si fa la sera dopo.", "stops": [{ "block": "al-berat", "at": "19:00" }] },
+        { "title": "Il castello abitato e la cascata", "art": "canyon", "base": "berat", "waiting": ["al-gorica"], "stops": [{ "block": "al-kala", "at": "09:00" }, { "block": "al-bogove", "at": "15:00" }] },
+        { "title": "Il fiume selvaggio e la città di pietra", "art": "ponte", "base": "argirocastro", "stops": [{ "block": "al-vjosa", "at": "11:30" }, { "block": "al-gjiro", "at": "15:00" }, { "block": "al-bazar", "at": "18:30" }] },
+        { "title": "L'Occhio Azzurro e la città di Enea", "art": "sorgente", "base": "argirocastro", "drive_h": 4, "plan_b": "Se a Butrinto è troppo affollato o troppo caldo: si tiene per ultimo il teatro, all'ombra.", "stops": [{ "block": "al-syri", "at": "08:30" }, { "block": "al-butrint", "at": "11:30" }] },
+        { "title": "Di nuovo a nord, fino a Tirana", "art": "castello", "base": "tirana", "plan_b": "Tre ore e mezza di strada: si parte dopo colazione, con una sosta vera a metà. Se si arriva tardi, la piazza si vede la mattina dopo, prima del volo.", "stops": [{ "block": "al-tirana", "at": "17:00" }] },
+        { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.5, "stops": [], "waiting": ["al-bunkart2"] }
+      ]
     }
   ]
 }

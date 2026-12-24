@@ -10,7 +10,7 @@ const esito = p => p.then(() => 'ok', e => e.stato || e.message);
 const gettone = uid => { const b = o => Buffer.from(JSON.stringify(o)).toString('base64url'); return `${b({ alg: 'none', typ: 'JWT' })}.${b({ sub: uid, user_id: uid, aud: 'demo-crea', iss: 'https://securetoken.google.com/demo-crea', iat: 1, exp: 4e9, firebase: { sign_in_provider: 'google.com', identities: {} } })}.`; };
 // "owner" salta le regole: serve solo a preparare le prove
 const grezzo = async (metodo, dove, corpo, chi) => { const x = await fetch(radice + dove, { method: metodo, headers: { 'Content-Type': 'application/json', ...(chi ? { Authorization: 'Bearer ' + chi } : {}) }, body: corpo && JSON.stringify(corpo) }); const j = await x.json(); return x.ok ? 'ok' : (Array.isArray(j) ? j[0] : j).error.status; };
-const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) }), t = ms => ({ timestampValue: new Date(Date.now() + ms).toISOString() }), g = 864e5;
+const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) }), t = ms => ({ timestampValue: new Date(Date.now() + ms).toISOString() }), g = 864e5, mappa = fields => ({ mapValue: { fields } });
 
 (async () => {
   const v = { dest: 'croazia', route: 'hr-laghi-canyon', start: '2027-06-12', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } };
@@ -21,10 +21,10 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   const d = await D.prendi(id);
   prova('  con il link si legge, uguale', JSON.stringify([d.dest, d.route, d.start, Object.keys(v.r).map(x => d.r[x])]) === JSON.stringify([v.dest, v.route, v.start, Object.values(v.r)]), d);
   prova('  la chiave non è nel database, e la scadenza è tra 12 mesi', !JSON.stringify(d).includes(k) && Math.round((Date.parse(d.scade) - Date.now()) / g) === 365, d);
-  const idd = B.codice(), con = { ...v, persone: 4, citta: 'lamezia-terme', flessibile: true };
-  prova('con persone, città e mese flessibile si crea', await esito(D.crea(idd, k, con)) === 'ok');
+  const idd = B.codice(), voli = { arrivo: '2027-06-13T01:30', rientro: '2027-06-20' }, con = { ...v, persone: 4, citta: 'lamezia-terme', flessibile: true, voli };
+  prova('con persone, città, mese flessibile e voli si crea', await esito(D.crea(idd, k, con)) === 'ok');
   const dd = await D.prendi(idd);
-  prova('  e si rilegge uguale', dd.persone === 4 && dd.citta === 'lamezia-terme' && dd.flessibile === true, dd);
+  prova('  e si rilegge uguale', dd.persone === 4 && dd.citta === 'lamezia-terme' && dd.flessibile === true && JSON.stringify([dd.voli.arrivo, dd.voli.rientro]) === JSON.stringify(Object.values(voli)), dd);
   prova('  chi l\'ha creato lo cancella', await esito(D.cancella(idd, k)) === 'ok' && await D.prendi(idd) === null);
   prova('un codice che non esiste: non c\'è', await D.prendi(B.codice()) === null);
 
@@ -46,16 +46,17 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   prova('  né con una chiave sbagliata', await esito(D.cancella(id, B.codice())) === 'PERMISSION_DENIED');
   prova('  né con l\'impronta al posto della chiave', await grezzo('PATCH', '/viaggi/' + id, { fields: { impronta: s(d.impronta), cancella: s(d.impronta), scade: t(0) } }) === 'PERMISSION_DENIED');
   const cambiati = [];
-  for (const [c, x] of [['route', s('altro')], ['start', s('2027-07-01')], ['impronta', s('0'.repeat(64))], ['nuovo', s('x')], ['persone', n(3)], ['citta', s('roma')]]) cambiati.push(await grezzo('PATCH', `/viaggi/${id}?updateMask.fieldPaths=${c}`, { fields: { [c]: x } }));
-  prova('nessuno cambia percorso, data, impronta, persone o città', cambiati.every(x => x === 'PERMISSION_DENIED'), cambiati);
+  for (const [c, x] of [['route', s('altro')], ['start', s('2027-07-01')], ['impronta', s('0'.repeat(64))], ['nuovo', s('x')], ['persone', n(3)], ['citta', s('roma')], ['voli', mappa({ arrivo: s('2027-06-12T10:00') })]]) cambiati.push(await grezzo('PATCH', `/viaggi/${id}?updateMask.fieldPaths=${c}`, { fields: { [c]: x } }));
+  prova('nessuno cambia percorso, data, impronta, persone, città o voli', cambiati.every(x => x === 'PERMISSION_DENIED'), cambiati);
   prova('appena aperto, la scadenza non si sposta', await esito(D.segna({ id, aperto: '2020-01-01T00:00:00Z' })) === 'PERMISSION_DENIED');
 
   // Viaggi mal fatti
   const buono = { dest: s('croazia'), route: s('hr-laghi-canyon'), start: s('2027-06-12'), r: { mapValue: { fields: Object.fromEntries(Object.entries(v.r).map(([c, x]) => [c, n(x)])) } }, impronta: s('a'.repeat(64)), scade: t(365 * g) };
   const crea = (cambi, codice = B.codice()) => { const fields = { ...buono, ...cambi }; for (const c in fields) if (!fields[c]) delete fields[c]; return grezzo('POST', ':commit', { writes: [{ update: { name: `projects/demo-crea/databases/(default)/documents/viaggi/${codice}`, fields }, updateTransforms: ['creato', 'aperto'].filter(c => !(c in cambi)).map(fieldPath => ({ fieldPath, setToServerValue: 'REQUEST_TIME' })), currentDocument: { exists: false } }] }); };
   prova('(controllo: quello giusto passa)', await crea({}) === 'ok');
+  prova('  e con un volo solo, o con una variante del percorso', await crea({ voli: mappa({ arrivo: s('2027-06-12T16:00') }) }) === 'ok' && await crea({ variante: s('bergen'), voli: mappa({ rientro: s('2027-06-19T09:30') }) }) === 'ok');
   const mal = {
-    'zero persone': { persone: n(0) }, '13 persone': { persone: n(13) }, 'persone a parole': { persone: s('due') }, 'città strana': { citta: s('Via Roma, 1') }, 'città lunga': { citta: s('a'.repeat(61)) }, 'flessibile falso': { flessibile: { booleanValue: false } },
+    'zero persone': { persone: n(0) }, '13 persone': { persone: n(13) }, 'persone a parole': { persone: s('due') }, 'città strana': { citta: s('Via Roma, 1') }, 'città lunga': { citta: s('a'.repeat(61)) }, 'voli vuoti': { voli: mappa({}) }, 'voli a parole': { voli: s('2027-06-12T16:00') }, 'numero di volo': { voli: mappa({ arrivo: s('2027-06-12T16:00'), numero: s('AZ123') }) }, 'numero di volo al posto dell\'ora': { voli: mappa({ arrivo: s('AZ123') }) }, 'ora con altro testo': { voli: mappa({ arrivo: s('2027-06-12T16:00 ABC') }) }, 'variante strana': { variante: s('<b>') }, 'flessibile falso': { flessibile: { booleanValue: false } },
     'un campo in più': { email: s('a@b.it') }, 'senza percorso': { route: null }, 'senza risposte': { r: null }, 'nome strano': { dest: s('../x') }, 'testo lungo': { route: s('a'.repeat(61)) }, 'data strana': { start: s('domani') },
     'risposta fuori scala': { r: { mapValue: { fields: { ...buono.r.mapValue.fields, mese: n(13) } } } }, 'risposta in più': { r: { mapValue: { fields: { ...buono.r.mapValue.fields, nome: s('x') } } } }, 'risposta mancante': { r: { mapValue: { fields: { mese: n(6) } } } },
     'risposta con testo': { r: { mapValue: { fields: { ...buono.r.mapValue.fields, fatica: s('x') } } } }, 'impronta corta': { impronta: s('abc') }, 'scade tra 10 anni': { scade: t(3650 * g) }, 'già scaduto': { scade: t(-g) }, 'data di creazione falsa': { creato: t(-9 * g) }, 'già cancellato': { cancella: s(k) }

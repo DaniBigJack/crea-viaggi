@@ -6,11 +6,11 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 | Destination | Ready places | Drafts | Routes |
 |---|---|---|---|
-| `albania-sud` | 15 | 6 | 1 |
-| `croazia` | 11 | 6 | 1 |
-| `islanda` | 23 | 50 | 2 |
-| `norvegia-occidentale` | 28 | 6 | 3 |
-| `marocco-sud` | 28 | 9 | 3 |
+| `albania-sud` | 15 | 6 | 3 |
+| `croazia` | 11 | 6 | 2 |
+| `islanda` | 23 | 50 | 3 |
+| `norvegia-occidentale` | 28 | 6 | 4 |
+| `marocco-sud` | 28 | 9 | 5 |
 | `costa-rica` | 28 | 12 | 3 |
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 
@@ -24,7 +24,7 @@ Published with Daniele's ok. The app does not use the new facts yet: see "Reques
 - `sleep` for all 70 bases; `open` for the places of the first two and last two days; `driving.dark` and `entry.border` for all seven; `utc_h` for Morocco; `leave_before` and `keep` for New Zealand.
 - Six variants: `bergen` and `contrario` for `no-fiordi-grande-traversata` and `no-bergen-alesund`; `christchurch` and `contrario` for `nz-alpi-e-fiordi`.
 - **The only change that people see now**, besides two corrected texts (below): `is-ring-road` day 10, Dyrhólaey at 09:00 instead of 08:50. guidetoiceland.is says that in the nesting season parts may be closed from about 19:00 to 9:00. The rest of the day still fits.
-- Not here: `airports[]` (`before_min`, `to_town`, `sleep`). They belong to `claude/voli-e-notti-aeroporti`: the chat "Catalogue: airports" waits for Daniele's permission on screen to open the airport sites. The app uses the careful numbers of `flights` meanwhile.
+- `airports[]` (`before_min`, `to_town`, `sleep`) for the ten airports in use: see "Airports" below.
 
 **The check with fresh eyes**
 
@@ -53,7 +53,7 @@ Rules used:
 - `busy`: Norway except Bergen; six bases in Morocco; Puerto Viejo in Costa Rica; **all of Albania and Croatia** (July and August in Himarë were about beaches, June to August in Plitvice about the park and its tickets); Punakaiki, Hokitika, Dunedin and Oamaru in New Zealand. "Buono a sapersi" for Plitvice, June to September, is about tickets: no contradiction.
 - New Zealand December and January: Wikivoyage says that popular tourist places are booked out months ahead in the Christmas holidays. Kept only where a page read describes the place as popular or a main destination. February was taken out for Wānaka and Queenstown: the page only says there are more visitors in summer.
 - `open`: `is-vidgelmir` and `al-osum` (guided tours, times unknown), `cr-cascata-fortuna` and `ma-telouet` (no page gives hours), `nz-grotte-te-anau` and `nz-queenstown` (boat times unknown), `al-bogove` (both its sources are blocked here; Wikivoyage gives only its position).
-- `before_min` of every airport.
+- `before_min` of ZAG, RAK, SJO, CHC and ZQN: see "Airports".
 
 **Less certain, check before a trip**
 
@@ -63,7 +63,7 @@ Rules used:
 - `no-floyen`: last start 18:30, from the September ticket office hours. Outside the months of the routes it closes earlier.
 - `al-berat`: one of its three sources is blocked here; UNESCO and Wikivoyage open.
 - `nz-grotte-te-anau` at 14:00 in `contrario`: the boat times are not known. The same hour is already online in `nz-grande-giro`.
-- Blocked or not readable from here: saltinourhair.com, walkmyworld.com, lonelyplanet.com, infozagreb.hr, gkd.hr, ccc.govt.nz, the airports, the cave Víðgelmir.
+- Blocked or not readable from here: saltinourhair.com, walkmyworld.com, lonelyplanet.com, infozagreb.hr, gkd.hr, ccc.govt.nz, the airports of Zagreb, Marrakech and San José, the cave Víðgelmir.
 
 **The variants**
 
@@ -85,6 +85,59 @@ Rules used:
 - `hr-plitvice`, price note: 25 € after 16:00 from June to August, after 15:00 in September. Read again on the park's price list (2026) on 24 December. The 2027 list was not out.
 
 **Checks at publication:** `build.ps1` nothing refused; `prova-valida.ps1` 4 parts, all passed; `prova-componi.js` 32 of 32; `prova-abbina.js` 22 of 22; the app at 390x844.
+
+## Short trips: online since 24 December 2026
+
+Published with Daniele's ok. Made by the overview chat on `claude/focused-albattani-8g1suv`.
+
+**Why.** Before, no answer with 4 or 5 days found a trip, and only 8% of those with effort 1.
+
+| Route | Days | Months | Effort |
+|---|---|---|---|
+| `ma-marrakech-e-oceano` | 5 | January, March to May, October to December | 1 |
+| `ma-marrakech-e-montagna` | 5 | March to May, October, November | 2 |
+| `hr-laghi-e-mulini` | 5 | May to October | 2 |
+| `no-bergen-e-flam` | 5 | May to October | 2 |
+| `al-berat-e-tirana` | 4 | May to October | 2 |
+| `al-pietra-e-acqua` | 6 | May to October | 2 |
+| `is-costa-sud` | 6 | May to September | 3 |
+
+- Only ready places, photos and driving times already in the catalogue. Existing routes are unchanged. Cost per day is empty, as for the others.
+- Answers that find a trip: 32% before, 48% after. With "Sono flessibile": 51% before, 77% after. 4 days 52%, 5 days 71%, effort 1 22%.
+- February is left out of `ma-marrakech-e-oceano` because of Ramadan (8 February to 8 March 2027, about).
+- `no-bergen-e-flam`: no time for the train, because the 09:35 of the other routes was only used for June to September.
+- `is-costa-sud`: the only short trip in a cold place. October is left out: ice and early dark on the roads were not checked. The Iceland chat knows about it and leaves it as it is.
+- `hr-laghi-e-mulini`: Plitvice at 08:30, not 07:30, because in October the park may already have the later opening.
+- New `open`, from sources read again on 24 December 2026: `no-stegastein` `"light"` (open all hours, all year), `al-kala` 9:00 to 15:30 (gate staffed 9 to 18), `hr-rastoke` `"light"` (tickets at any hour), `ma-essaouira-spiaggia` `"light"` (public beach).
+- **Checks at publication**, together with the flight times of the app chat: `build.ps1` nothing refused; `prova-abbina.js` 22 of 22; `prova-componi.js` 49 of 49; `prova-voli.js` 46 of 46; the seven trips at 390x844 (Programma, Mappa, Info), and the proposals for 5 days in April, June and October. Not tested: the online map, the PDF, a real phone.
+
+**What would help most next** (a rough count with made-up routes and approximate climates, not facts): after Japan, a winter-sun place with short trips such as the Canary Islands (+8 points), then Sri Lanka, Scotland, northern Vietnam, Finnish Lapland. Still weak: cold climate (28%), effort 1 (22%), 13 and 14 days. Daniele decides.
+
+## Airports: online since 24 December 2026
+
+Published with Daniele's ok; they also allowed the airport sites on screen. Only `airports[]` of the seven destinations changed, for the ten airports used by a route or a variant. LIR, AGA, ESU, DUD and NSN are not used by any route: not filled in.
+
+| Airport | `before_min` | What the airport says | `sleep` |
+|---|---|---|---|
+| KEF Keflavík | 180 | "2.5 to 3 hours before your flight": the longer one is written | Keflavík town |
+| TIA Tirana | 180 | "at least 3 hours before" | Rinas, next to the airport |
+| SVG, BGO, AES | 120 | Avinor, for all its airports: many airlines recommend at least two hours, more in busy periods; always ask the airline | Sola; Flesland; AES `null` |
+| CHC, ZQN | `null` | Only "arrive early" and "ask your airline" | Next to the airport; Remarkables Park |
+| ZAG Zagreb | `null` | The site closes the connection | Velika Gorica |
+| SJO San José, RAK Marrakech | `null` | Both sites refuse automatic reading (403): not got around | Alajuela; RAK `null` |
+
+- `to_town` is there for all ten. For ZAG, RAK and SJO it comes only from Wikivoyage, so check the times before a trip.
+- `sleep` `null`: no page read shows places near Ålesund airport, nor an area near Marrakech airport. The nearest bases are close: 25 minutes by bus, and 6 km.
+- `busy` only for Bergen (May to September) and Alajuela (December to April). For Keflavík it is `null`, because the Wikivoyage page on Iceland did not open this time (too many requests); Reykjavík has July to September from that page.
+- `avoid` of KEF and ZQN says that people cannot sleep inside the airport.
+
+**Against the margins of `flights`** (not changed: they are to be decided):
+
+- `before_min` 120, for flights without passport control, is too short for Keflavík, which asks for 150 to 180. The 180 written on the airport solves it.
+- `car_desk_until` 22:00 is too late for some desks in Queenstown: they close between 21:30 and 22:00, and one office at 17:00. In Keflavík the four desks in the terminal are open until 1:00 or 2:00, but the shuttle to some companies outside runs only from 5:00 to 20:00. The Norwegian airport pages give no hours; Wikivoyage says 7:00 to 21:00 on weekdays for most desks in Bergen.
+- `before_border_min` 180 agrees with Tirana. There Ryanair closes the bag desk 60 minutes before take-off, since 10 November 2026. For Marrakech, Wikivoyage says to arrive earlier than usual, because the ticket is stamped at the desk before security.
+
+**Checks:** the validator refuses nothing; `prova-componi.js` 34 of 34; `prova-abbina.js` 22 of 22. A comparison key by key shows no other change in the seven files. The coordinator read the official pages of KEF, TIA, Avinor, BGO, CHC and ZQN again before publishing: the main facts match. The app does not use these facts yet.
 
 ## How the four destinations of 24 December were made
 
@@ -223,7 +276,7 @@ Branch `claude/giappone-kansai`, never merged or published. Researched only, on 
 
 1. Japan, Kyoto and Osaka (`giappone-kansai`): only the photos are missing, see its section. Branch `claude/giappone-kansai`.
 2. Iceland: photos for 47 drafts, then the new days: branch `claude/islanda-bozze`. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
-3. Fill in `airports[]` when the airport sites are allowed. The app chat has its requests below.
+3. The app chat has its requests below.
 4. From the numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
 
 ## Gaps
@@ -241,14 +294,14 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 1. After the trip is chosen, ask for landing and take-off (airport, date, local time). It can be skipped, and then the trip stays as today. "Quando parti?" becomes the **arrival** date; with `leave_before` say how many dates earlier people leave Italy.
 2. Do the calculations of "Flights" on the phone, with the numbers of `flights` in `regole.json`, and a test file on all routes and all hours, like `prova-componi.js`. Say everything that moved, went out or changed bed. Never drop a day with `keep`; show its reason.
 3. `open`: two times are the first and last **start** of the visit, already without the length of the visit. `"light"` needs the sunset from position and date. No `open` = the stop cannot move.
-4. `before_min` is still empty for every airport: use `before_min` or `before_border_min` of `flights`. `dark` unknown counts as `avoid`.
+4. `before_min` of the airport comes first; where it is `null` (ZAG, RAK, SJO, CHC, ZQN) use `before_min` or `before_border_min` of `flights`. `dark` unknown counts as `avoid`.
 5. For Morocco use `utc_h`, not the clock of the phone.
 6. Show `variants` as "Altro aeroporto?", with what is lost and gained. The airport that is not named stays the one of the route. `replace` can change the number of days, and `months` can be fewer.
 7. **When a variant is chosen, do not show the `text` of the route: show the `text` of the variant.** The route names the old direction ("Da Stavanger ad Ålesund, senza mai tornare indietro", "si riparte da Queenstown, così non si torna mai indietro"). The same in the PDF, in shared texts and wherever the text of the route is repeated.
 8. Save typed flights and the variant `id` in the trip. New optional fields need new database rules. No flight number, no booking code.
 9. Under each night: `area`, `why`, `avoid`, `parking`, `only`, "book well ahead" in the months of `busy`, and a search link with `search`, dates and people. `busy` unknown does not mean that there is always room: do not write that. No `sleep` = say so, and still give the link. No commission code: Daniele asks a lawyer first.
-10. A night near the airport can use the `sleep` of the airport, which is not a base. It is not written yet for any airport: use the nearest base.
-11. Read the booking site's own rules on search links, and try every `search` on a real phone.
+10. A night near the airport can use the `sleep` of the airport, which is not a base. AES and RAK have none: use the nearest base.
+11. Read the booking site's own rules on search links, and try every `search` on a real phone. **Tried from the catalogue chat on 24 December 2026:** the terms page of `www.booking.com` answers with a "not a robot" check, so it was not read and no `search` was tried: this was not got around. Only its `robots.txt` opened; for general robots it does not name the search results page, but that is not a permission to link. A person must read the terms in a normal browser before the links go online.
 12. Things to book: car days and hotel nights follow the adapted trip.
 
 Five smaller requests are in the section about New Zealand.

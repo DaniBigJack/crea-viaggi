@@ -108,7 +108,21 @@
       "ll": [
         -43.4894,
         172.5322
-      ]
+      ],
+      "before_min": null,
+      "to_town": "Gli autobus 3, 8 e 29 partono accanto agli arrivi internazionali, porta 9, tutti i giorni: in centro in circa 30 minuti. Si paga anche con la carta contactless.",
+      "sleep": {
+        "area": "Accanto all'aeroporto",
+        "why": "Ci sono diversi alberghi e motel, alcuni a cinque o dieci minuti a piedi dal terminal: comodi per chi arriva tardi o parte presto.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Christchurch Airport, Nuova Zelanda",
+        "sources": ["https://www.christchurchairport.co.nz/travellers/at-the-airport/accommodation/"],
+        "checked_at": "2026-12-24"
+      },
+      "sources": ["https://www.christchurchairport.co.nz/travellers/parking-and-transport/public-transport/", "https://en.wikivoyage.org/wiki/Christchurch"],
+      "checked_at": "2026-12-24"
     },
     {
       "code": "ZQN",
@@ -116,7 +130,21 @@
       "ll": [
         -45.0211,
         168.7392
-      ]
+      ],
+      "before_min": null,
+      "to_town": "L'autobus Orbus ferma davanti al terminal e va diretto in centro: ogni 15 minuti di giorno, di solito ogni 30 la sera.",
+      "sleep": {
+        "area": "Remarkables Park",
+        "why": "È a cinque minuti d'auto dall'aeroporto, con alberghi, negozi e un supermercato.",
+        "avoid": "Nel terminal non si può dormire: di notte è chiuso, dalle 22:30 alle 4:00.",
+        "parking": null,
+        "busy": null,
+        "search": "Remarkables Park, Queenstown, Nuova Zelanda",
+        "sources": ["https://www.queenstownairport.co.nz/explore-queenstown-beyond/accommodation-near-queenstown-airport/", "https://www.queenstownairport.co.nz/at-the-airport/opening-hours/"],
+        "checked_at": "2026-12-24"
+      },
+      "sources": ["https://www.queenstownairport.co.nz/parking-transport/transport-options/public-bus-transport/"],
+      "checked_at": "2026-12-24"
     },
     {
       "code": "DUD",

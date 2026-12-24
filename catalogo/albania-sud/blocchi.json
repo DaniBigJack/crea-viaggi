@@ -94,7 +94,8 @@
       "chapter": "kala",
       "level": "researched",
       "sources": ["https://himara.net/blog/berat-castle", "https://whc.unesco.org/en/list/569"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:00", "15:30"]
     },
     {
       "id": "al-vjosa",

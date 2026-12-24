@@ -35,7 +35,21 @@
     ["Saranda", 39.875, 20.005, "c"],
     ["Corfù", 39.624, 19.922, "c"]
   ],
-  "airports": [{ "code": "TIA", "name": "Tirana", "ll": [41.415, 19.721] }],
+  "airports": [{ "code": "TIA", "name": "Tirana", "ll": [41.415, 19.721],
+      "before_min": 180,
+      "to_town": "L'autobus per Tirana parte ogni ora, giorno e notte, e in 30-40 minuti arriva dietro il Teatro dell'Opera. In taxi ci vogliono 20-25 minuti: quelli ufficiali sono gialli, con il logo dell'aeroporto.",
+      "sleep": {
+        "area": "Rinas, accanto all'aeroporto",
+        "why": "Ci sono alberghi a dieci minuti a piedi dal terminal, o anche meno: comodi per chi atterra tardi o parte presto.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Rinas, Albania",
+        "sources": ["https://en.wikivoyage.org/wiki/Tirana"],
+        "checked_at": "2026-12-24"
+      },
+      "sources": ["https://www.tirana-airport.com/en/article/1121/Announcements-%26-Info-for-Passengers", "https://www.tirana-airport.com/en/transport-and-directions/15/By-Bus", "https://www.tirana-airport.com/en/transport-and-directions/13/By-Taxi"],
+      "checked_at": "2026-12-24" }],
   "bases": [
     { "id": "berat", "name": "Berat", "ll": [40.705, 19.952],
       "sleep": {
