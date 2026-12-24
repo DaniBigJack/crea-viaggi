@@ -20,6 +20,10 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   const dove = (r, id) => r.days.findIndex(d => d.tappe.some(t => t.b.id === id)) + 1, ids = days => days.flatMap(d => d.tappe.map(t => t.b.id));
 
   // ——— il secondo conto ———
+  // Dove una base ha un fuso suo: di quanti minuti cambia l'orologio andando da a a z. Letto da capo, senza le funzioni dell'app
+  const vicina = (D, ll) => D.dest.bases.reduce((s, b) => { const k = Math.hypot(b.ll[0] - ll[0], (b.ll[1] - ll[1]) * Math.cos(ll[0] * Math.PI / 180)); return !s || k < s.k ? { k, b } : s; }, null).b;
+  const zona = (D, p) => { const b = D.blocks[p], s = D.dest.bases.find(y => y.id === (b?.base || p)), a = !s && D.dest.airports.find(y => y.code === (D.bases[p]?.porto || p)); return b?.timezone || a?.timezone || (s || D.ll[p] && vicina(D, a?.ll || D.ll[p]) || {}).timezone || D.dest.timezone; };
+  const anticipo = (tz, g) => { const t = Date.parse(g + 'T12:00Z'); return (Date.parse(new Date(t).toLocaleString('sv-SE', { timeZone: tz }).replace(' ', 'T') + 'Z') - t) / 6e4; };
   function controlla(x, V, r) {
     const { D, route, tempi } = x, guai = [], no = (c, m) => c || guai.push(m), n = Object.fromEntries(tempi.points.map((p, i) => [p, i]));
     // Un letto accanto all'aeroporto conta come l'aeroporto, più il pezzo fin lì
@@ -43,29 +47,30 @@ const min = O.min, due = n => String(n).padStart(2, '0');
     const Z = D.bases['notte-' + OUT], u = r.days[N - 2].base, uVecchio = x.days.at(-2).base;
     if (T2 != null && T2 - prima < 8 * 60 && Z && u !== uVecchio) no(u === Z.id, `prima delle 8 in aeroporto, ma si dorme a ${u}`);
     let hotel = null;
+    const fusi = D.dest.bases.some(b => b.timezone), orologio = (a, z) => fusi && a !== z ? anticipo(zona(D, z), r.start) - anticipo(zona(D, a), r.start) : 0;
     // Solo i giorni vicino ai voli, che sono quelli toccati, e quelli dove è arrivata una tappa
     r.days.forEach((d, i) => {
       const vecchio = x.days.find(g => g.title === d.title && g.base === d.base), arrivata = d.tappe.some(t => !vecchio?.tappe.some(y => y.b.id === t.b.id));
-      const luce = O.sole(D.dest, O.piu(r.start, i), D.ll[d.base || OUT]), primo = i === 0 && T1 != null, ultimo = i === N - 1 && T2 != null;
+      const oggi = O.piu(r.start, i), luceA = p => { const g = O.sole(D.dest, oggi, D.ll[d.base || OUT]), s = orologio(d.base || OUT, p); return { alba: g.alba + s, tramonto: g.tramonto + s }; }, luce = luceA(d.base || OUT), primo = i === 0 && T1 != null, ultimo = i === N - 1 && T2 != null;
       if (!(primo || ultimo || i === 1 && T1 != null || i === N - 2 && T2 != null || arrivata)) { hotel = null; return; }
       let pos = i ? r.days[i - 1].base : IN, haAuto = auto(d) && !(i === 1 && r.taxi.arrivo), t = primo ? T1 + (confine ? F.exit_border_min : F.exit_min) + (auto(d) ? F.car_out_min : 0) : null, km = 0, sulFerro = false;
       if (primo && auto(d)) no(T1 + (confine ? F.exit_border_min : F.exit_min) <= min(F.car_desk_until), 'noleggio chiuso');
       const riposo = hotel == null || !i ? min(F.wake) : ultimo && !auto(d) ? hotel - 1440 + F.rest_h * 60 : Math.max(min(F.wake), hotel - 1440 + F.rest_h * 60);
-      const vai = z => { if (pos == null) { pos = z; return 0; } const m = strada(pos, z) ?? 0; pos = z; if (haAuto && !sulFerro) km += m; if (!haAuto && !['guided'].includes(d.vehicle || route.vehicle)) no(m <= Math.max(L.local_min, 60) || D.blocks[z]?.pickup, `${i + 1}: a ${z} senza auto e senza treno`); return m * F.slow; };
+      const vai = z => { if (pos == null) { pos = z; return 0; } const m = strada(pos, z) ?? 0, s = orologio(pos, z); pos = z; if (haAuto && !sulFerro) km += m; if (!haAuto && !['guided'].includes(d.vehicle || route.vehicle)) no(m <= Math.max(L.local_min, 60) || D.blocks[z]?.pickup, `${i + 1}: a ${z} senza auto e senza treno`); return m * F.slow + s; };
       for (const [k, y] of d.programma.entries()) {
         const z = y.b ? y.b.id : y.auto ? y.porto : y.back ? y.l.to : y.l.from, m = vai(z), pick = y.b?.pickup;
         const at = y.at ? min(y.at) + (primo && min(y.at) < T1 - 720 || ultimo && min(y.at) < T2 - 1440 ? 1440 : 0) : null, da = t ?? (y.auto && !y.at ? Math.max(riposo, min(F.start)) : riposo);
         if (at != null && !pick) no(da + m <= at + F.late_min + 6, `${i + 1} ${z}: ci si arriva alle ${O.ora(da + m)}, non alle ${y.at}`);
         if (y.b && Array.isArray(y.b.open) && at != null) no(at >= min(y.b.open[0]) && at <= min(y.b.open[1]), `${z} chiuso alle ${y.at}`);
-        if (y.b?.open === 'light' && at != null) no(at >= luce.alba - 1 && at <= luce.tramonto - y.b.duration_h * 60 + F.late_min, `${z} al buio alle ${y.at}`);
+        if (y.b?.open === 'light' && at != null) no(at >= luceA(z).alba - 1 && at <= luceA(z).tramonto - y.b.duration_h * 60 + F.late_min, `${z} al buio alle ${y.at}`);
         if (y.b) no(y.b.months.includes(Number(O.piu(r.start, i).slice(5, 7))), z + ' chiuso quel mese');
         const via = Math.max(da + m, at ?? 0);
         if (y.l && ['train', 'bus', 'transfer'].includes(y.l.by) && (primo && !k || ultimo && (y.back ? y.l.from : y.l.to) === OUT)) {
-          if (primo) no(via - da - m < 6, `dall'aeroporto si aspetta fino alle ${y.at}`); else no(Math.abs(via + y.l.hours * 60 + prima - T2) < 11, `verso l'aeroporto alle ${y.at}, si decolla alle ${O.ora(T2)}`);
+          if (primo) no(via - da - m < 6, `dall'aeroporto si aspetta fino alle ${y.at}`); else no(Math.abs(via + y.l.hours * 60 + orologio(z, OUT) + prima - T2) < 11, `verso l'aeroporto alle ${y.at}, si decolla alle ${O.ora(T2)}`);
           if (via % 1440 < min(F.wake) || via % 1440 > min(F.base_until)) no(/non sappiamo se a quell'ora/.test(detto), `corsa alle ${y.at} senza dire che può non esserci`);
         }
-        if (mai && haAuto && m && !sulFerro && !vecchio) no(da + m <= luce.tramonto + 1 && via >= luce.alba, `${i + 1} ${z}: strada al buio`);
-        t = via + (y.b ? y.b.duration_h * 60 : y.auto ? y.auto === 'ritiro' ? F.car_out_min : F.car_in_min : y.l.hours * 60);
+        if (mai && haAuto && m && !sulFerro && !vecchio) no(da + m <= luceA(z).tramonto + 1 && via >= luceA(z).alba, `${i + 1} ${z}: strada al buio`);
+        t = via + (y.b ? y.b.duration_h * 60 : y.auto ? y.auto === 'ritiro' ? F.car_out_min : F.car_in_min : y.l.hours * 60 + orologio(z, y.back ? y.l.from : y.l.to));
         if (y.l) { pos = y.back ? y.l.from : y.l.to; if (!y.l.takes_car) sulFerro = true; }
         if (y.auto) haAuto = y.auto === 'ritiro';
       }
@@ -174,6 +179,8 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   // ——— giorni di chiusura: ogni tappa di ogni percorso, chiusa proprio nel giorno in cui ci si va ———
   const lettera = (g, n = 0) => (new Date(O.piu(g, n) + 'T00:00Z').getUTCDay() || 7), sette = [1, 2, 3, 4, 5, 6, 7], esiti = { scambio: 0, spostata: 0, resta: 0 }, brutti = [];
   let conVoli = 0;
+  // Le chiusure vere del catalogo si mettono da parte: qui se ne prova una alla volta
+  const vere = new Map(Object.values(tutti).flatMap(t => Object.values(t.D.blocks)).filter(b => b.closed_days).map(b => [b, b.closed_days])); for (const b of vere.keys()) delete b.closed_days;
   for (const id in tutti) {
     const route = tutti[id].route, y = caso(id, route.months[Math.floor(route.months.length / 2)], 4); if (!y) continue;
     for (const [i, d] of y.days.entries()) for (const { b } of d.tappe) {
@@ -199,6 +206,17 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   castello.closed_days = sette.filter(n => n !== lettera(x.start, suo)); prova('chiusa tutti gli altri giorni: non si tocca niente', O.adatta(x, null) === null);
   castello.closed_days = sette; r = O.adatta(x, null); prova('chiusa sempre: resta dov\'è, con la spiegazione', r.chiuse[0] === castello && dove(r, castello.id) === suo + 1 && /non ci sta/.test(r.date[0]), r?.date);
   delete castello.closed_days; prova('senza closed_days non cambia niente', O.adatta(x, null) === null);
+  // Quelle vere, tutte insieme, arrivando in ognuno dei sette giorni della settimana
+  for (const [b, c] of vere) b.closed_days = c;
+  const male = [], quante = { arrivi: 0, aperti: 0 };
+  for (const id in tutti) for (const mese of tutti[id].route.months) for (const giorno of [4, 5, 6, 7, 8, 9, 10]) {
+    const y = caso(id, mese, giorno); if (!y || !y.days.some(d => d.tappe.some(t => vere.has(t.b)))) continue;
+    const q = O.adatta(y, null), giorni = q ? q.days : y.days, no = (c, m) => c || male.push(`${id} ${y.start}: ${m}`), chiuse = giorni.flatMap((g, j) => g.tappe.filter(t => t.b.closed_days?.includes(lettera(y.start, j))).map(t => t.b));
+    quante.arrivi++; if (!chiuse.length) quante.aperti++;
+    no(chiuse.length === (q?.chiuse.length || 0) && chiuse.every(b => q.chiuse.includes(b) && q.date.some(f => f.startsWith(b.name))), 'chiusa senza dirlo');
+    if (q) controlla(y, {}, q).forEach(m => no(false, m));
+  }
+  prova(`le chiusure vere del catalogo: ${vere.size} luoghi, ${quante.arrivi} arrivi, ${quante.aperti} con tutto aperto; il resto si dice`, !male.length, [male.length, ...male.slice(0, 6)]);
   prova('i giorni di chiusura a parole', O.chiusure({ closed_days: [1, 2, 7] }) === 'Chiuso il lunedì, il martedì e la domenica' && O.chiusure({}) === '' && O.chiusure({ closed_days: [] }) === '');
 
   // ——— quello che non si sa: la scelta prudente ———
