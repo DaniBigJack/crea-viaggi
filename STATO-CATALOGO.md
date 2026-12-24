@@ -6,11 +6,11 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 | Destination | Ready places | Drafts | Routes |
 |---|---|---|---|
-| `albania-sud` | 15 | 6 | 1 |
-| `croazia` | 11 | 6 | 1 |
-| `islanda` | 23 | 50 | 2 |
-| `norvegia-occidentale` | 28 | 6 | 3 |
-| `marocco-sud` | 28 | 9 | 3 |
+| `albania-sud` | 15 | 6 | 3 |
+| `croazia` | 11 | 6 | 2 |
+| `islanda` | 23 | 50 | 3 |
+| `norvegia-occidentale` | 28 | 6 | 4 |
+| `marocco-sud` | 28 | 9 | 5 |
 | `costa-rica` | 28 | 12 | 3 |
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 
@@ -86,9 +86,9 @@ Rules used:
 
 **Checks at publication:** `build.ps1` nothing refused; `prova-valida.ps1` 4 parts, all passed; `prova-componi.js` 32 of 32; `prova-abbina.js` 22 of 22; the app at 390x844.
 
-## Short trips: ready, **not online** (24 December 2026)
+## Short trips: online since 24 December 2026
 
-Branch `claude/focused-albattani-8g1suv`, made by the overview chat while Daniele was out. Daniele said yes to publishing on 24 December 2026, as soon as request 13 below is done.
+Published with Daniele's ok. Made by the overview chat on `claude/focused-albattani-8g1suv`.
 
 **Why.** Before, no answer with 4 or 5 days found a trip, and only 8% of those with effort 1.
 
@@ -109,10 +109,7 @@ Branch `claude/focused-albattani-8g1suv`, made by the overview chat while Daniel
 - `is-costa-sud`: the only short trip in a cold place. October is left out: ice and early dark on the roads were not checked. The Iceland chat knows about it and leaves it as it is.
 - `hr-laghi-e-mulini`: Plitvice at 08:30, not 07:30, because in October the park may already have the later opening.
 - New `open`, from sources read again on 24 December 2026: `no-stegastein` `"light"` (open all hours, all year), `al-kala` 9:00 to 15:30 (gate staffed 9 to 18), `hr-rastoke` `"light"` (tickets at any hour), `ma-essaouira-spiaggia` `"light"` (public beach).
-- Tested in a separate copy: `build.ps1` nothing refused, `prova-componi.js` 41 of 41, the seven trips at 390x844 (Programma, Mappa, Info). Not tested: the online map, the PDF, a real phone.
-- `prova-abbina.js` gives 20 of 22 until the app chat accepts the request below. It is the test that is old, not the app.
-
-**Publishing order** agreed with the catalogue design chat: `airports[]` first (done), then these trips after request 13, then Iceland and Japan.
+- **Checks at publication**, together with the flight times of the app chat: `build.ps1` nothing refused; `prova-abbina.js` 22 of 22; `prova-componi.js` 49 of 49; `prova-voli.js` 46 of 46; the seven trips at 390x844 (Programma, Mappa, Info), and the proposals for 5 days in April, June and October. Not tested: the online map, the PDF, a real phone.
 
 **What would help most next** (a rough count with made-up routes and approximate climates, not facts): after Japan, a winter-sun place with short trips such as the Canary Islands (+8 points), then Sri Lanka, Scotland, northern Vietnam, Finnish Lapland. Still weak: cold climate (28%), effort 1 (22%), 13 and 14 days. Daniele decides.
 
@@ -268,7 +265,5 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 10. A night near the airport can use the `sleep` of the airport, which is not a base. AES and RAK have none: use the nearest base.
 11. Read the booking site's own rules on search links, and try every `search` on a real phone. **Tried from the catalogue chat on 24 December 2026:** the terms page of `www.booking.com` answers with a "not a robot" check, so it was not read and no `search` was tried: this was not got around. Only its `robots.txt` opened; for general robots it does not name the search results page, but that is not a permission to link. A person must read the terms in a normal browser before the links go online.
 12. Things to book: car days and hotel nights follow the adapted trip.
-
-13. **Before the short trips go online:** in `strumenti/prova-abbina.js` two cases say that no 5-day trip exists in Albania, Croatia and Iceland. Now there is one. Keep the four old routes in the fixed test: next to `fisse` add `percorsi = ['al-canyon-riviera', 'hr-laghi-canyon', 'is-ring-road', 'is-selvaggia']`, and in `tre` end with `.map(D => ({ ...D, routes: D.routes.filter(x => percorsi.includes(x.id)) }))`. Tried in a copy: 22 of 22.
 
 Five smaller requests are in the section about New Zealand.
