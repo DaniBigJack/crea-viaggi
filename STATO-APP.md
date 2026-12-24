@@ -11,9 +11,10 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 2 | Six questions, up to three proposals, no AI | Online |
 | 3, part 1 | A proposal and a date become a complete trip, with a link | Online |
 | 3, part 2 | Database: private links, Daniele's page | Online. Small things left, below |
-| 3, part 3 | What is still missing before the test, below | **In progress** |
-| 3, part 4 | Test with 10 friends. Phase 3 ends when Daniele has read their comments | To do, after part 3 |
-| 4 | AI, with cost limits | **Paused.** Starts only after Daniele has read the friends' comments. Scope in the brief (Daniele has it, not in the repository) |
+| 3, part 3 | What was missing, below | Online. Left: a try on a real iPhone |
+| 3, part 4 | Test with 10 friends | **Cancelled** by Daniele on 24 December 2026: do not wait for it |
+| Next | Flight times for trips without a car (Japan waits for this), then where to sleep, "Altro aeroporto?", from the airport to the town. See "Flights and nights" | One part at a time, each shown to Daniele before it goes online |
+| 4 | AI, with cost limits | **Paused.** It was waiting for the friends' test, now cancelled: ask Daniele before starting. Scope in the brief (Daniele has it, not in the repository) |
 | 5 | Privacy page and final security check | To do, before the app is made public |
 
 Destinations are not a phase: they are worldwide and grow all the time, in the catalogue chat. One that is missing is built on request, with the same checks as the others and Daniele's review before it goes online.
@@ -26,13 +27,13 @@ Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 202
 2. "Chiedi a Daniele" on WhatsApp: **online since 24 December 2026**. The rules are in the console and the number is in Firestore (`pubblico/contatto`, field `whatsapp`, text), written by Daniele. To change the number, change it there; without it the button stays hidden. Daniele tried it and it works.
 3. The PDF of a trip: **online since 24 December 2026**. Not tested on a real iPhone yet: "Salva o manda" was tried only with a stand-in for the iPhone menu.
 4. A full check, and a try on Daniele's iPhone. Check done on 24 December 2026 (all destinations, 390 and 320 px wide, light and dark). It found three things, **fixed and online since 24 December 2026**: driving time was missing in the preview for the routes without `drive_h` (now it is calculated from `tempi.json`, as in the created trip); for far destinations the form asks "Giorno di arrivo a ..." and it, "Prenotare i voli" and day 1 give the two dates to leave Italy (`anticipo()` and `partenza()` in `componi.js`: `leave_before` of the destination, or one or two days when the clock is at least 4 hours ahead of Italy); the big map wrote some names twice.
-   A second check on 24 December 2026, after the flight times and the short trips (all 23 routes, every button, 390 and 320 px). **Fixed on branch `claude/project-thread-0z95h4`, waiting for Daniele's yes to publish**:
+   A second check on 24 December 2026, after the flight times and the short trips (all 23 routes, every button, 390 and 320 px). **Fixed and online since 24 December 2026**:
    - "Storia" under each place in Scopri did nothing: `storyPlace` was lost when the app was copied from Viaggi. If the iPhone menu does not open by itself, there is a second button.
    - When the interactive map does not load, the words under it are those of the simple map, and "Riprova la mappa interattiva" tries again. While it loads it says so.
    - If the month asked is the current one, the dates of next year are offered too (`partenze()`); the date proposed is a Saturday at least two weeks away.
    - From a trip, "back" returns to the same point of the proposals. The first question has one line that says what the app does.
    - "ad agosto", "ad aprile" (`aMese()` in `abbina.js`), decimals with a comma, macrons in the rune font, boxes that overflowed at 320 px, "Aggiungi una notte" as a real button.
-5. The test with 10 friends: Daniele sends the message, then the chat puts the comments together. Phase 4 starts only after Daniele has read them.
+5. The test with 10 friends: cancelled by Daniele on 24 December 2026.
 
 ## How it works
 
@@ -88,7 +89,7 @@ Still to do:
 - For phase 5: "Chiedi a Daniele" opens WhatsApp (Meta), and Daniele then sees the phone number of who writes.
 - For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
-- With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". In the test some friends will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
+- With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". Many people will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
 - Asked by the catalogue chat, still open (small, in `STATO-CATALOGO.md` under New Zealand): phone still on Italian time, book animals.
 
 ## Flights and nights
@@ -127,9 +128,9 @@ Good to know:
 
 The new database rules (`voli`, `variante`) were pasted by Daniele on 24 December 2026 and tried with a test trip on the real database.
 
-Decided by Daniele on 24 December 2026: the flight times stay online during the test with friends. Anything new about flights is published only after Daniele has read the friends' comments.
+Decided by Daniele on 24 December 2026: the test with friends is cancelled, so new work about flights can be published again, with Daniele's ok each time. Order: trips without a car (requested for Japan), 9 and 10 (no booking links for now: their rules have not been read yet), 6 and 7, `to_town`.
 
-Next: 10 with `to_town`, 6 and 7, then 9 and 11, in a new chat.
+Next: the order above, in a new chat.
 
 ## Requests to the other chat
 
