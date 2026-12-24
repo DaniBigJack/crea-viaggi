@@ -88,7 +88,7 @@
       const prima = await Viaggi.leggiCopia(v), vecchio = prima?.v || (noto && Viaggi.dati(noto)), T1 = prima?.trip, T2 = dati.trip, giorni = t => JSON.stringify(t.days.map(d => [d.d, d.base, d.stops.map(s => [s.id, s.h])]));
       const cambiato = segreto && vecchio && JSON.stringify(vecchio) !== JSON.stringify(rec);
       if (cambiato || T1?.rifatto === oggi()) T2.rifatto = oggi();
-      else if (T2.voli && T1?.voli && (T1.voli.cambiato === oggi() || giorni(T1) !== giorni(T2))) T2.voli.cambiato = oggi();
+      else if (T1 && (T1.cambiato === oggi() || giorni(T1) !== giorni(T2))) T2.cambiato = oggi();
       if (T1) Viaggi.riporta(v, T1, T2, cambiato);
       pezzi = { v: rec, D, tempi, regole: cat.regole };
       Viaggi.salvaCopia(v, dati);

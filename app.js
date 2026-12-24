@@ -29,7 +29,9 @@ const gmapsAddr = a => `https://www.google.com/maps/search/?api=1&query=${encode
 
 // ——— date e fasi del viaggio ———
 // Il giorno del posto dove si va: un telefono rimasto sull'ora italiana, in Nuova Zelanda, sarebbe ancora a ieri. utc: ore fisse (Marocco)
-const giornoLi = t => T.utc == null ? new Intl.DateTimeFormat('sv-SE', { timeZone: T.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(t) : new Date(t.getTime() + T.utc * 36e5).toISOString().slice(0, 10);
+// tz: il fuso di un giorno (DAYS[i].tz), quando non è quello del viaggio: in Messico ce ne sono due
+const giornoIn = (t, tz) => T.utc == null || tz ? new Intl.DateTimeFormat('sv-SE', { timeZone: tz || T.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(t) : new Date(t.getTime() + T.utc * 36e5).toISOString().slice(0, 10);
+const giornoLi = t => { const g = giornoIn(t), tz = DAYS.find(d => d.d === g)?.tz; return tz ? giornoIn(t, tz) : g; };
 const realToday = () => giornoLi(new Date());
 const today = () => ls('sim') || realToday();
 const dayIdx = s => DAYS.findIndex(d => d.d === s);
@@ -37,7 +39,7 @@ const phase = () => today() < T.start ? 'pre' : today() > T.end ? 'post' : 'duri
 const dayLabel = i => i < 0 ? 'Prima della partenza' : i >= DAYS.length ? 'Dopo il rientro' : `G${i + 1} · ${fmtS(DAYS[i].d)}`;
 
 // Alba e tramonto (equazione solare), nel fuso orario del viaggio. T.utc: ore fisse da UTC, dove il telefono può avere un fuso vecchio (Marocco)
-function sun(ds, lat, lng) {
+function sun(ds, lat, lng, tz) {
   const r = Math.PI / 180, [y, m, d] = ds.split('-').map(Number);
   const n = Date.UTC(y, m - 1, d, 12) / 864e5 + 2440587.5 - 2451545 + .0008, J = n - lng / 360;
   const Mm = (357.5291 + .98560028 * J) % 360, C = 1.9148 * Math.sin(Mm * r) + .02 * Math.sin(2 * Mm * r) + .0003 * Math.sin(3 * Mm * r);
@@ -45,7 +47,7 @@ function sun(ds, lat, lng) {
   const sd = Math.sin(L * r) * Math.sin(23.4397 * r), cd = Math.cos(Math.asin(sd));
   const cw = (Math.sin(-.833 * r) - Math.sin(lat * r) * sd) / (Math.cos(lat * r) * cd);
   if (cw < -1) return { rise: '—', set: '—', len: '24h', h: 24 };
-  const w = Math.acos(cw) / r / 360, t = j => new Date((j - 2440587.5) * 864e5 + (T.utc || 0) * 36e5).toLocaleTimeString('it-IT', { timeZone: T.utc == null ? T.tz : 'UTC', hour: '2-digit', minute: '2-digit' });
+  const w = Math.acos(cw) / r / 360, t = j => new Date((j - 2440587.5) * 864e5 + (!tz && T.utc || 0) * 36e5).toLocaleTimeString('it-IT', { timeZone: tz || (T.utc == null ? T.tz : 'UTC'), hour: '2-digit', minute: '2-digit' });
   const h = w * 48;
   return { rise: t(Jt - w), set: t(Jt + w), len: Math.floor(h) + 'h' + String(Math.round(h % 1 * 60)).padStart(2, '0'), h };
 }
@@ -206,13 +208,12 @@ const cover = (d, cls = 'cover') => d.art && window.ART ? `<div class="${cls}" a
 // Si chiede una volta ogni 2 ore per posto e si tiene in memoria: senza rete resta l'ultima previsione.
 const MET_SYM = [[/thunder/, '⛈️', 'Temporale'], [/snow/, '❄️', 'Neve'], [/sleet/, '🌨️', 'Nevischio'], [/showers/, '🌦️', 'Rovesci'], [/heavyrain/, '🌧️', 'Pioggia forte'], [/lightrain/, '🌧️', 'Pioggia debole'], [/rain/, '🌧️', 'Pioggia'], [/fog/, '🌫️', 'Nebbia'], [/cloudy/, '☁️', 'Nuvoloso'], [/partlycloudy/, '⛅', 'Parzialmente nuvoloso'], [/fair/, '🌤️', 'Poco nuvoloso'], [/clearsky/, '☀️', 'Sereno']];
 const metSym = c => { c = String(c || '').replace(/_(day|night|polartwilight)$/, ''); if (c === 'partlycloudy') return ['⛅', 'Parzialmente nuvoloso']; const m = MET_SYM.find(([r]) => r.test(c)); return m ? [m[1], m[2]] : ['', '']; };
-const tzDate = t => giornoLi(new Date(t));
-const tzHour = t => T.utc != null ? new Date(t + T.utc * 36e5).getUTCHours() : +new Intl.DateTimeFormat('en-GB', { timeZone: T.tz, hour: '2-digit', hourCycle: 'h23' }).format(new Date(t));
+const tzHour = (t, tz) => T.utc != null && !tz ? new Date(t + T.utc * 36e5).getUTCHours() : +new Intl.DateTimeFormat('en-GB', { timeZone: tz || T.tz, hour: '2-digit', hourCycle: 'h23' }).format(new Date(t));
 const meteoMem = {}, meteoBusy = {};
-function meteoSummaries(series) {
+function meteoSummaries(series, tz) {
   const out = {};
   for (const e of series) {
-    const t = Date.parse(e.time), k = tzDate(t), h = tzHour(t), d = e.data || {}, x = (d.instant || {}).details || {};
+    const t = Date.parse(e.time), k = giornoIn(new Date(t), tz), h = tzHour(t, tz), d = e.data || {}, x = (d.instant || {}).details || {};
     const o = out[k] || (out[k] = { min: 99, max: -99, mm: 0, sym: '', symH: 99 });
     if (x.air_temperature != null) { o.min = Math.min(o.min, x.air_temperature); o.max = Math.max(o.max, x.air_temperature); }
     if (d.next_1_hours) o.mm += (d.next_1_hours.details || {}).precipitation_amount || 0;
@@ -223,7 +224,7 @@ function meteoSummaries(series) {
   for (const k in out) { const o = out[k]; if (o.min > o.max) delete out[k]; else { o.mm = Math.round(o.mm * 10) / 10; delete o.symH; } }
   return out;
 }
-async function meteoFor(ll) {
+async function meteoFor(ll, tz) {
   const k = 'meteo:' + ll[0].toFixed(3) + ',' + ll[1].toFixed(3);
   let c = meteoMem[k]; if (!c) { try { c = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {} }
   if (c && Date.now() - c.t < 2 * 36e5) return (meteoMem[k] = c);
@@ -231,7 +232,7 @@ async function meteoFor(ll) {
   if (meteoBusy[k]) return meteoBusy[k];
   return (meteoBusy[k] = fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${ll[0].toFixed(4)}&lon=${ll[1].toFixed(4)}`)
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(j => { const n = { t: Date.now(), days: meteoSummaries((j.properties || {}).timeseries || []) }; meteoMem[k] = n; try { localStorage.setItem(k, JSON.stringify(n)); } catch (e) {} return n; })
+    .then(j => { const n = { t: Date.now(), days: meteoSummaries((j.properties || {}).timeseries || [], tz) }; meteoMem[k] = n; try { localStorage.setItem(k, JSON.stringify(n)); } catch (e) {} return n; })
     .catch(() => c || null).finally(() => { delete meteoBusy[k]; }));
 }
 // Segnaposto nelle schede: si riempiono dopo, quando arriva la previsione (solo nei ~9 giorni coperti)
@@ -242,7 +243,7 @@ function fillMeteo() {
 }
 new MutationObserver(() => fillMeteo()).observe(document.querySelector('main'), { childList: true, subtree: true });
 async function loadMeteo(el) {
-    const i = +el.dataset.meteo, d = DAYS[i], c = await meteoFor(d.ll), x = c && c.days[d.d];
+    const i = +el.dataset.meteo, d = DAYS[i], c = await meteoFor(d.ll, d.tz), x = c && c.days[d.d];
     if (!x) { el.remove(); return; }
     const [ic, lab] = metSym(x.sym), old = Date.now() - c.t > 3 * 36e5;
     el.innerHTML = `<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(x.max)}° / ${Math.round(x.min)}°</b> · ${esc(lab || 'Previsione')}${x.mm >= 0.5 ? ` · ${String(x.mm).replace('.', ',')} mm` : ''}<small>${d.base ? prepA(d.base) + ' ' + esc(d.base) : ''}${old ? ` · previsione delle ${new Date(c.t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : ''}</small></span>`;
@@ -279,7 +280,7 @@ const lettoRighe = l => l.manca ? [['Dove dormire:', 'non abbiamo ancora control
 ].filter(Boolean);
 const lettoHTML = l => `<div class="dormi">${lettoRighe(l).map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('')}${cercaHTML('hotel', l.cerca)}</div>`;
 function dayHTML(d, i) {
-  const s = sun(d.d, d.ll[0], d.ll[1]), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
+  const s = sun(d.d, d.ll[0], d.ll[1], d.tz), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
   const li = (x, j) => {
     const st = !!stamp(i, j), stampable = !SPOSTA.includes(x.c);
     return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${livTag(x)}<p>${esc(x.p)}</p>
@@ -292,6 +293,7 @@ function dayHTML(d, i) {
   return `<div class="day" id="day-${i}">${cover(d)}<div class="dayin"><h3>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${fmtD(d.d)}${d.base ? ` · si dorme ${prepA(d.base)} <b>` + esc(d.base) + '</b>' : ''}</p>
   <div class="facts${d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}<div><small>Tramonto</small><b>${s.set}</b></div><div><small>Luce</small><b>${s.len}</b></div></div>
   ${d.rit && d.rit.dove ? `<p class="small mute prep">${esc(d.rit.dove)}.</p>` : ''}
+  ${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}
   ${d.lungo ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.lungo)}</p>` : ''}
   ${meteoSlot(i)}
   ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso del giorno in Google Maps</a>`}
@@ -309,12 +311,13 @@ function renderProg() {
   el.innerHTML = `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
   <div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
-  ${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p></div>` : ''}
+  ${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p></div>` : T.cambiato === iso(new Date()) ? `<div class="box creatore" id="cambiato"><b>Il programma è cambiato</b><p class="small">Dall'ultima volta che lo avete aperto abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p></div>` : ''}
   <p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.chi ? `<p class="mute">${esc(T.chi)}.</p>` : ''}${T.testo ? `<p>${esc(T.testo)}</p>` : ''}${T.conosciuti ? `<p class="small mute">${esc(T.conosciuti)}</p>` : ''}
   ${salvaLinkHTML()}
   <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero')}</a></div>
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}
-  ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b>${T.voli.cambiato ? '<p class="small avv"><b>Il programma è cambiato</b> dall\'ultima volta che lo avete aperto: abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>' : ''}<ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}${cambiaHTML('Cambia i voli o la data')}</div>` : siCambia() ? `<div class="box" id="voli"><b>Avete preso i voli?</b><p class="small">Scrivete gli orari: il primo e l'ultimo giorno si adattano. Qui si cambiano anche la data, in quanti siete e la città da cui partite.</p>${cambiaHTML('Scrivi i voli o cambia la data')}</div>` : ''}
+  ${T.chiusure ? `<div class="box${T.chiusure.restano ? ' guaio' : ''}" id="chiusure"><b>Giorni di chiusura</b><ul class="small">${T.chiusure.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
+  ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b><ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}${cambiaHTML('Cambia i voli o la data')}</div>` : siCambia() ? `<div class="box" id="voli"><b>Avete preso i voli?</b><p class="small">Scrivete gli orari: il primo e l'ultimo giorno si adattano. Qui si cambiano anche la data, in quanti siete e la città da cui partite.</p>${cambiaHTML('Scrivi i voli o cambia la data')}</div>` : ''}
   ${opts.length ? `<h2>Attività facoltative</h2>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true">›</span></a>`; }).join('')}` : ''}
   <h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${cover(d, 'thumb')}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>
   <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
@@ -530,17 +533,17 @@ function pdfSheet() {
     }
   });
 }
-function tzOffset(t) {
-  if (T.utc != null) return T.utc * 36e5;
-  const p = new Intl.DateTimeFormat('en-US', { timeZone: T.tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(t));
+function tzOffset(t, tz) {
+  if (T.utc != null && !tz) return T.utc * 36e5;
+  const p = new Intl.DateTimeFormat('en-US', { timeZone: tz || T.tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(t));
   const g = k => +p.find(x => x.type === k).value;
   return Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute'), g('second')) - t;
 }
 // Ora "da orologio" nel fuso del viaggio (es. 20:00 a destinazione) -> istante
-function zoned(ds, hm) {
+function zoned(ds, hm, tz) {
   const [y, m, d] = ds.split('-').map(Number), [H, M] = String(hm).split(':').map(Number);
-  const guess = Date.UTC(y, m - 1, d, H, M || 0); let t = guess - tzOffset(guess);
-  const o2 = tzOffset(t); if (guess - o2 !== t) t = guess - o2;
+  const guess = Date.UTC(y, m - 1, d, H, M || 0); let t = guess - tzOffset(guess, tz);
+  const o2 = tzOffset(t, tz); if (guess - o2 !== t) t = guess - o2;
   return t;
 }
 // ——— Il viaggio nel calendario del telefono: un evento per giorno, più la partenza ———
@@ -558,7 +561,7 @@ async function calendarExport() {
     L.push('BEGIN:VEVENT', `UID:${uid}-g${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(d.d), 'DTEND;VALUE=DATE:' + d8(next(d.d)),
       'SUMMARY:' + txt(`${T.titolo} · G${i + 1} ${d.t}`), 'DESCRIPTION:' + txt(stops + (d.base ? `\nSi dorme ${prepA(d.base)} ${d.base}` : '')), ...(d.base ? ['LOCATION:' + txt(d.base)] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
     const r = d.rit;
-    if (r && r.h) { const st = zoned(d.d, r.h); L.push('BEGIN:VEVENT', `UID:${uid}-r${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART:' + utc(st), 'DTEND:' + utc(st + 15 * 6e4), 'SUMMARY:' + txt('Partenza: ' + d.t), 'DESCRIPTION:' + txt(r.dove || ''), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt('Partenza tra 30 minuti'), 'END:VALARM', 'END:VEVENT'); }
+    if (r && r.h) { const st = zoned(d.d, r.h, d.tz); L.push('BEGIN:VEVENT', `UID:${uid}-r${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART:' + utc(st), 'DTEND:' + utc(st + 15 * 6e4), 'SUMMARY:' + txt('Partenza: ' + d.t), 'DESCRIPTION:' + txt(r.dove || ''), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt('Partenza tra 30 minuti'), 'END:VALARM', 'END:VEVENT'); }
   });
   L.push('END:VCALENDAR');
   const blob = new Blob([L.map(fold).join('\r\n')], { type: 'text/calendar;charset=utf-8' }), u = URL.createObjectURL(blob), a = document.createElement('a');

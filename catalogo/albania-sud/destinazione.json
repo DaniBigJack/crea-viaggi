@@ -52,6 +52,7 @@
       "checked_at": "2026-12-24" }],
   "bases": [
     { "id": "berat", "name": "Berat", "ll": [40.705, 19.952],
+      "bed": { "eur": 48, "sources": ["https://1001traveltips.com/berat/", "https://www.albania-spirit.com/guides/where-to-stay-berat/", "https://stayalbanianriviera.com/destinations/berat", "https://albaniaaudiotours.com/p/albania-travel-budget-2026"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Mangalem o Gorica, i quartieri antichi",
         "why": "Molte case tradizionali affittano camere. Mangalem sta sotto il castello; Gorica è dall'altra parte del fiume, oltre il ponte vecchio.",
@@ -63,6 +64,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "permet", "name": "Përmet", "ll": [40.234, 20.352],
+      "bed": { "eur": 36, "sources": ["https://1001traveltips.com/permet/", "https://www.albania-spirit.com/destinations/permet/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese",
         "why": "È una cittadina piccola sul fiume Vjosa, con molti alloggi, taverne e bar.",
@@ -74,6 +76,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "argirocastro", "name": "Argirocastro", "ll": [40.076, 20.139],
+      "bed": { "eur": 60, "sources": ["https://1001traveltips.com/gjirokastra/", "https://www.albania-spirit.com/guides/where-to-stay-gjirokastra/", "https://stayalbanianriviera.com/destinations/gjirokaster", "https://albaniaaudiotours.com/p/albania-travel-budget-2026"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "La città vecchia, sulla collina",
         "why": "Bazar e castello sono a piedi, ma le strade di pietra sono ripide. La città nuova è in basso, nella valle.",
@@ -85,6 +88,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "himare", "name": "Himarë", "ll": [40.102, 19.745],
+      "bed": { "eur": [56, 75], "sources": ["https://stayalbanianriviera.com/stays/best-hotels-himara", "https://himara.net/blog/best-time-to-book-albanian-riviera-hotels", "https://1001traveltips.com/himare/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese, vicino alla spiaggia di Spile",
         "why": "Spile e Maraçi sono le spiagge del paese; Livadhi e Jali sono poco lontane. A luglio e agosto le spiagge albanesi sono piene, da settembre si svuotano.",
@@ -96,6 +100,7 @@
         "checked_at": "2026-12-24"
       } },
     { "id": "tirana", "name": "Tirana", "ll": [41.328, 19.819],
+      "bed": { "eur": 52, "sources": ["https://www.albania-spirit.com/guides/where-to-stay-tirana/", "https://1001traveltips.com/tirana/", "https://albaniaaudiotours.com/p/albania-travel-budget-2026"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Tra piazza Skanderbeg e Blloku",
         "why": "Il centro si gira a piedi e Blloku è il quartiere dei locali. È una città tranquilla anche la sera tardi; si guarda dove si mettono i piedi.",
@@ -107,6 +112,13 @@
         "checked_at": "2026-12-24"
       } }
   ],
+  "prices": {
+    "high": [7, 8],
+    "car": { "eur": [37, 41], "sources": ["https://rideprise.com/blog/car-rental-albania-cost", "https://tirental.al/tirana-airport-car-rental-complete-guide/"], "checked_at": "2026-12-24" },
+    "car_big": { "eur": [56, 59], "sources": ["https://rideprise.com/blog/car-rental-albania-cost"], "checked_at": "2026-12-24" },
+    "fuel": { "eur": 1.97, "sources": ["https://www.balkanweb.com/en/bordi-i-transparences-publikon-cmimet-e-reja-rritet-nafta-dhe-benzina-ja-me-sa-do-te-tregtohen/"], "checked_at": "2026-12-24" },
+    "food": { "eur": 28, "sources": ["https://himara.net/blog/himara-food-budget-guide"], "checked_at": "2026-12-24" }
+  },
   "climate": {
     "base": "berat",
     "tmax_c": [13, 15, 17, 21, 24, 30, 33, 33, 28, 24, 19, 14],

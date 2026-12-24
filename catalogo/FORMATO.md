@@ -53,6 +53,8 @@ A destination is one trip area, not always a whole country: a big country is spl
 | `utc_h` **F** | Hours from UTC, only where the clock never changes and phones may be wrong. Morocco: `0` |
 | `airports[]` | `code`, `name`, `ll`, and **F**: `before_min` (minutes they want people there before take-off), `to_town` (how to reach the town without a car), `sleep` (for a night near the airport). `before_min` and `to_town` need `sources` and `checked_at` next to them |
 | `bases[].sleep` **F** | Where to look for a bed: see "Place to sleep" |
+| `bases[].timezone` | Optional, a time zone name such as `America/Cancun`. Only where the clock differs from `timezone` of the destination: the same one is refused |
+| `prices`, `bases[].bed` | Optional, for the cost per day: see "Prices" |
 | `phrases` | `[phrase, Italian]`, or `[phrase, Italian, how to say it]` when the alphabet is not ours |
 
 `emergency` and `embassy` are always required. If Italy has no embassy there, use the one that covers the country and say so in `name`.
@@ -71,6 +73,31 @@ New official domains (a national park, a road office, a government) go in `offic
 | `ll` | no | Only if the area is not at the base or airport. At most 30 km away |
 | `only` | no | Name of the place to sleep, only where there is just one or two |
 | `sources`, `checked_at` | yes | As for blocks, also for an airport that has its own |
+
+## Prices
+
+From these `costi.js` calculates the cost per person per day, for the month and the number of people. Method, choices and sources that cannot be used: `COSTI.md`. All optional: what is missing is not guessed, and the app says "da calcolare". The validator prints one note per route with what is missing.
+
+`prices` in `destinazione.json`:
+
+| Key | Meaning |
+|---|---|
+| `high` | **Required** when there is `prices`: the busy months, `[7, 8]`. `[]` = no month is dearer, and then every `eur` is one number. Never all twelve |
+| `car`, `car_big`, `car_4x4` | Hire car per day, with damage insurance and compulsory taxes. `car` up to 3 people, `car_big` from 4, `car_4x4` for the routes with `vehicle` `4x4` |
+| `fuel` | One litre |
+| `food` | One adult, one day |
+| `local` | City transport, one person, one day. Only for routes without a car |
+| `bed` | A double room, one night, anywhere in the destination |
+
+`bed` can also be on one of the `bases`: there it wins over the one of the destination.
+
+`car_extra`, on a route in `percorsi.json`: tolls, parking, car ferries and the fee for leaving the car in another town, for one car and the whole trip. A route with a hire car needs it, also when it is `0`. **If one of them is not known, leave `car_extra` out**: a figure that is too low is worse than none. It is not allowed on a variant, nor on a route without a car.
+
+Each price is `{ "eur", "sources", "checked_at" }`, and nothing else:
+- `eur`: one number for the whole year, or two, `[normal months, busy months]`, the second never lower. `car_extra` has only one. Always euros: the validator refuses numbers that look like local money or a typing mistake.
+- `sources`, `checked_at`: as for blocks.
+
+`budget_day_eur` of the route is shown only until its cost can be calculated. Then the calculated cost wins everywhere, and nobody sees the old number.
 
 ## Block
 
@@ -96,6 +123,7 @@ New official domains (a national park, a road office, a government) go in `offic
 | `pickup` | no | `true` if the organiser collects people at `base` and brings them back. `duration_h` then includes the ride |
 | `tip` | no | Advice in the owner's own words, only with `level` `visited`. **AI never writes or invents one** |
 | `open` | no, **F** | When a visit can **start**: first and last time `["08:00", "14:00"]` (twice the same = one fixed start), `"light"` (only in daylight) or `"any"`. If it changes with the season, the shortest. Without it the app cannot move the stop. First needed for the first two and last two days of a route |
+| `closed_days` | no | Weekdays when it is closed the whole day, all year: `[1]`, from 1 = Monday to 7 = Sunday. Only if a source says so. No key = not known, or open every day. Holidays, seasons and "if Monday is a holiday, Tuesday" stay in `warning` or in the `plan_b` of the day |
 | `photo` | yes | Key in `foto.json` |
 | `art`, `chapter` | no | Drawing name; chapter key in `libro.json` |
 | `level` | yes | `visited` only if the owner of the app said so, otherwise `researched` |
@@ -125,7 +153,7 @@ If something required is not known, do not write the link.
 
 ## Route
 
-`id`, `name`, `text`, `photo`, `months`, `difficulty`, `wild`, `vehicle`, `airport` (arrival), `airport_out` (only if they leave from another one), `tested` (`true` only if the owner says they did this route), `budget_day_eur` (per person without flight, may be `null`), `days`, `variants` (optional, below).
+`id`, `name`, `text`, `photo`, `months`, `difficulty`, `wild`, `vehicle`, `airport` (arrival), `airport_out` (only if they leave from another one), `tested` (`true` only if the owner says they did this route), `budget_day_eur` (per person without flight, may be `null`), `car_extra` (optional, see "Prices"), `days`, `variants` (optional, below).
 
 `vehicle` is how people get around:
 - `car`, `4x4`: hire car. Driving times come from `tempi.json`.

@@ -145,7 +145,7 @@ Requests of the catalogue chat: `STATO-CATALOGO.md`, "Requests to the app chat".
 | 3 `open`, 4 careful numbers when something is not known | Online for the flights. `before_min` of the airport comes first |
 | 8 saving in the trip | Flights done. The rules already accept `variante` (a short id), so 6 needs no second paste; the app writes it since "Altro aeroporto?" |
 | Japan, flight times without a car (four points, on branch `claude/giappone-kansai`) | **Online since 24 December 2026.** Tried on 24 December 2026 in a copy with the three Japan trips: `prova-voli.js` 61 of 61, and the app at 390 and 320 px. The trips online do not change |
-| Japan, the other small ones there | "da ... ad Amanohashidate" is online. To do: `closed_days` and real times by public transport need new keys first. `leave_before` is already read |
+| Japan, the other small ones there | "da ... ad Amanohashidate" is online. `closed_days` is read since the evening of 24 December 2026: see "Closing days". To do: real times by public transport need new keys first. `leave_before` is already read |
 | 6 and 7 `variants`, "Altro aeroporto?" | **Online since 24 December 2026.** See "Another airport" |
 | `to_town` of the airports | **Online since 24 December 2026.** See "From the airport to the town" |
 | 9 where to sleep: area, why, what to avoid, parking, when to book early | **Online since 24 December 2026.** See "Where to sleep" |
@@ -265,7 +265,27 @@ Online since 24 December 2026:
 - The back of the book has a **kiwi** too: the catalogue can write `"k": "kiwi"`. The animals are `aquila`, `alce`, `bue`, `volpe`, `pulcinella`, `dalmata`, `kiwi`, and since 24 December 2026 `fenicottero` (asked for Yucatán) and `lucertola` (asked for the Canary Islands, whose book still has the dog: the catalogue decides, with a sentence from its sources). An unknown name no longer breaks the book: the rune goes there, without the sentence.
 - "ad" before a word that starts with "a" was already online.
 
-The privacy page and the final security check of phase 5 are done. What comes next is decided by the overview chat, in the mailbox. AI trips stay paused. `closed_days` waits for the format.
+The privacy page and the final security check of phase 5 are done. What comes next is decided by the overview chat, in the mailbox. AI trips stay paused.
+
+### Closing days
+
+**Online since the evening of 24 December 2026**, asked by the overview chat for the parks and museums that close one day a week. A place says it with `closed_days`, a list from 1 = Monday to 7 = Sunday. Without the key nothing changes: 1,272 trips compared with the version before, all the same.
+
+- `riordina()` in `voli.js`, before the flights: if a place falls on its closing day, two whole days change place (same bed, same car or no car), then a single place moves to a day where it fits, then it stays and the app says so. It never moves the second day of a far trip, nor a day whose title says "primo" or "ultimo". `adatta()` works also with no flights, and gives `date` (the sentences) and `chiuse` (the places still closed).
+- People see it before they create the trip ("Giorni di chiusura", under the day of arrival), in Programma, in the place itself and in the PDF. When something stays closed, a button offers the nearest day of arrival with everything open, but not when flights are typed: those are already bought.
+- `prova-voli.js` closes every place of every route on its own day, one at a time, and tries the real closures together with all the seven days of arrival.
+- Tried also with the real closures of the catalogue chat (commit `53a8a9b`, Costa Rica and Tenerife): of 91 arrivals 69 have everything open, the others say what is closed.
+
+### Two time zones in one trip
+
+**Online since the evening of 24 December 2026.** First case: Quintana Roo in Mexico. A base says it with `timezone`, only where it differs from the destination.
+
+- `fuso()` in `voli.js` gives the zone of a place: a stop follows its base, an airport or a bed near it follows the nearest base. The app also reads `timezone` on a stop, an airport or a hub, if one day the format allows it: it comes first. `salto()` gives the minutes between two places.
+- All hours are those of the place where they happen. The calculations of the flights add or take the hour on the way, and sunset, weather, today's date and the calendar file follow the bed of that day (`days[].tz`). On the days when the clock changes, Programma and the PDF say it ("Orologio: Oggi cambia l'ora...").
+- Checked with the four Mexico trips of `claude/messico-yucatan` in a copy, with the zone put on Puerto Morelos, Bacalar, Tulum and Holbox: `prova-voli.js` 62 of 62, where the second calculation finds the zones by itself, without the functions of the app.
+- To know: a stop in one zone visited from a bed in the other needs its own key. In Mexico there is none today (Cobá is visited from Tulum).
+
+Not tried: a real iPhone.
 
 ## Changing a created trip
 
@@ -289,7 +309,7 @@ Checked on 24 December 2026: rules on the emulator 100 of 100; `prova-componi.js
 
 ## Cost per day
 
-**Calculation online since 24 December 2026; the prices are not in the catalogue yet**, so every route still says "da calcolare", except southern Albania with its old figure. Daniele agreed to the method on 24 December 2026, on a card. The method, the keys proposed for the catalogue and what is missing are in `COSTI.md`; the prices collected, with pages and dates, in `strumenti/prezzi.json`.
+**Calculation online since 24 December 2026, with the first prices in the catalogue since that evening** (two routes of Iceland and two of southern Albania have a figure; which routes still miss a part is in `STATO-CATALOGO.md`). A route that misses a part says "da calcolare", or keeps its old `budget_day_eur` if it has one. Daniele agreed to the method on 24 December 2026, on a card. The method, the keys proposed for the catalogue and what is missing are in `COSTI.md`; the prices collected, with pages and dates, in `strumenti/prezzi.json`.
 
 - `costi.js` calculates the cost per person per day from car, road, beds, food and tickets, for the month and the number of people. `Costi.calcola()` gives nothing when one part is missing, and the proposals keep saying "da calcolare".
 - `abbina.js` uses the calculated figure, for two people, for the budget question and on the cards. `componi.js` (`prezza()`) and `strumenti/build.ps1` count the kilometres in the same way. In the preview `conto()` in `crea.js` shows the parts, and changes with the number of people.
@@ -306,4 +326,4 @@ Checked on 24 December 2026: rules on the emulator 100 of 100; `prova-componi.js
 - `nuova-zelanda-sud`, mission "La prima foto di gruppo sotto il cielo di Christchurch": it has no `block`, but with the variant `contrario` people land in Queenstown. The app leaves it out there; a text without the town would work for everybody.
 - `al-berat` is called "Mangalem al tramonto", but nothing in its data says that it belongs to the evening: with some flights the app moves it to the morning (09:45). Please give it a neutral name, or add a key for places that need the sunset.
 
-The cost per day is still missing on every route except southern Albania, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele. The app side is online: see "Cost per day". Please add the keys of `COSTI.md` to the format and to the validator, or tell the app chat what to change in them.
+The keys of the cost per day are in the format, with the first prices, since the evening of 24 December 2026. `closed_days` and `timezone` are read by the app too: the four real closing days wait in commit `53a8a9b`, and can go online.
