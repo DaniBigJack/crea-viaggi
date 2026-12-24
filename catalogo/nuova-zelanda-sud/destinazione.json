@@ -142,7 +142,17 @@
       "ll": [
         -43.5312,
         172.6273
-      ]
+      ],
+      "sleep": {
+        "area": "Il centro, vicino all'Arts Centre",
+        "why": "Giardino botanico, Arts Centre e galleria d'arte sono a pochi passi l'uno dall'altro. La scelta è grande: ostelli, motel, bed and breakfast e appartamenti.",
+        "avoid": null,
+        "parking": "In centro si paga a ore, con il parcometro.",
+        "busy": [12, 1],
+        "search": "Christchurch Central City, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Christchurch", "https://en.wikivoyage.org/wiki/New_Zealand"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "kaikoura",
@@ -150,7 +160,17 @@
       "ll": [
         -42.4001,
         173.6795
-      ]
+      ],
+      "sleep": {
+        "area": "In paese, vicino al mare",
+        "why": "È una cittadina piccola, tra le montagne e l'oceano, e intorno la statale attraversa zone isolate: meglio fermarsi qui.",
+        "avoid": null,
+        "parking": null,
+        "busy": [12, 1],
+        "search": "Kaikōura, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Kaikoura", "https://en.wikivoyage.org/wiki/New_Zealand"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "kaiteriteri",
@@ -158,7 +178,17 @@
       "ll": [
         -41.0367,
         173.0171
-      ]
+      ],
+      "sleep": {
+        "area": "Kaiteriteri, oppure Motueka",
+        "why": "Kaiteriteri è una spiaggia appena fuori dal parco Abel Tasman, a sud. A Motueka, poco lontano, ci sono supermercati, caffè e ristoranti.",
+        "avoid": null,
+        "parking": null,
+        "busy": [12, 1],
+        "search": "Kaiteriteri, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Abel_Tasman_National_Park", "https://en.wikivoyage.org/wiki/Motueka", "https://en.wikivoyage.org/wiki/New_Zealand"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "punakaiki",
@@ -166,7 +196,17 @@
       "ll": [
         -42.1083,
         171.3361
-      ]
+      ],
+      "sleep": {
+        "area": "Lungo la strada costiera, vicino alle rocce",
+        "why": "Gli alloggi sono pochi e sparsi, sulla spiaggia o nel bosco: motel, casette e un ostello.",
+        "avoid": null,
+        "parking": null,
+        "busy": [12, 1],
+        "search": "Punakaiki, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Punakaiki", "https://en.wikivoyage.org/wiki/New_Zealand"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "hokitika",
@@ -174,7 +214,17 @@
       "ll": [
         -42.7156,
         170.9681
-      ]
+      ],
+      "sleep": {
+        "area": "In centro, intorno a Revell Street",
+        "why": "È la vecchia via principale, nata con la corsa all'oro. Da qui si vede a piedi quasi tutto.",
+        "avoid": null,
+        "parking": null,
+        "busy": [12, 1],
+        "search": "Revell Street, Hokitika, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Hokitika", "https://en.wikivoyage.org/wiki/New_Zealand"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "franz-josef",
@@ -182,7 +232,17 @@
       "ll": [
         -43.388,
         170.1833
-      ]
+      ],
+      "sleep": {
+        "area": "Nel villaggio di Franz Josef",
+        "why": "Ostelli, motel e alberghi sono quasi tutti nel villaggio, ai piedi del ghiacciaio, lungo la statale e nelle vie accanto.",
+        "avoid": null,
+        "parking": null,
+        "busy": [12, 1],
+        "search": "Franz Josef, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Franz_Josef_Glacier", "https://en.wikivoyage.org/wiki/New_Zealand"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "wanaka",
@@ -190,7 +250,17 @@
       "ll": [
         -44.6966,
         169.1318
-      ]
+      ],
+      "sleep": {
+        "area": "In centro, vicino al lago",
+        "why": "Il paese è raccolto sulla riva: negozi e ristoranti si raggiungono a piedi. D'estate è pieno di neozelandesi in vacanza.",
+        "avoid": null,
+        "parking": null,
+        "busy": [12, 1, 2],
+        "search": "Wānaka, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Wanaka", "https://en.wikivoyage.org/wiki/New_Zealand"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "queenstown",
@@ -198,7 +268,17 @@
       "ll": [
         -45.0311,
         168.6625
-      ]
+      ],
+      "sleep": {
+        "area": "In centro, o poco fuori se si cerca silenzio",
+        "why": "Il centro è piccolo e si gira a piedi, ma i locali restano aperti fino a tardi: in mezzo si sente il rumore.",
+        "avoid": null,
+        "parking": "Di giorno è difficile trovare posto: conviene un albergo con il parcheggio. In auto non si lascia niente in vista, perché i furti capitano.",
+        "busy": [12, 1, 2],
+        "search": "Queenstown, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Queenstown_(New_Zealand)", "https://en.wikivoyage.org/wiki/New_Zealand"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "te-anau",
@@ -206,7 +286,17 @@
       "ll": [
         -45.4167,
         167.7167
-      ]
+      ],
+      "sleep": {
+        "area": "In paese",
+        "why": "Gli alloggi sono tanti, ma a dicembre e gennaio si riempiono, e i più vicini possono essere molto lontani.",
+        "avoid": null,
+        "parking": null,
+        "busy": [12, 1],
+        "search": "Te Anau, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Te_Anau"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "dunedin",
@@ -214,7 +304,17 @@
       "ll": [
         -45.8742,
         170.5036
-      ]
+      ],
+      "sleep": {
+        "area": "In centro, vicino all'Octagon",
+        "why": "Il centro è raccolto e si gira a piedi. Molti motel sono in fondo a George Street, verso l'università; altri alloggi sono in cima a salite ripide.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "The Octagon, Dunedin, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Dunedin"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "oamaru",
@@ -222,7 +322,17 @@
       "ll": [
         -45.098,
         170.971
-      ]
+      ],
+      "sleep": {
+        "area": "In centro",
+        "why": "I palazzi vittoriani di pietra bianca sono qui. Gli alloggi sono tanti, e di solito i prezzi sono ragionevoli.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Oamaru, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Oamaru"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "aoraki",
@@ -230,7 +340,17 @@
       "ll": [
         -43.734,
         170.096
-      ]
+      ],
+      "sleep": {
+        "area": "Aoraki / Mount Cook Village",
+        "why": "Si dorme già dentro le montagne, vicino ai sentieri, ma gli alloggi sono pochi. Se è pieno si cerca a Twizel, a circa un'ora.",
+        "avoid": null,
+        "parking": null,
+        "busy": [12, 1],
+        "search": "Mount Cook Village, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Aoraki_/_Mount_Cook_National_Park", "https://en.wikivoyage.org/wiki/New_Zealand"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "tekapo",
@@ -238,7 +358,17 @@
       "ll": [
         -44.0035,
         170.4827
-      ]
+      ],
+      "sleep": {
+        "area": "In paese, vicino al lago",
+        "why": "Il paese è piccolo: la chiesetta, il lago e i ristoranti si raggiungono a piedi, anche la sera.",
+        "avoid": null,
+        "parking": null,
+        "busy": [12, 1],
+        "search": "Lake Tekapo, Nuova Zelanda",
+        "sources": ["https://en.wikivoyage.org/wiki/Lake_Tekapo", "https://en.wikivoyage.org/wiki/New_Zealand"],
+        "checked_at": "2026-12-24"
+      }
     }
   ],
   "climate": {

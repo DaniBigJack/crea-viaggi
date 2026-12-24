@@ -24,12 +24,9 @@
       "art": "laghi",
       "chapter": "plit",
       "level": "visited",
-      "sources": [
-        "https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/price-list/",
-        "https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/hours-of-operation/",
-        "https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/activities/lake-tour-programmes/"
-      ],
-      "checked_at": "2026-12-23"
+      "sources": ["https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/price-list/", "https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/hours-of-operation/", "https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/activities/lake-tour-programmes/", "https://en.wikivoyage.org/wiki/Plitvice_Lakes_National_Park"],
+      "checked_at": "2026-12-23",
+      "open": ["07:00", "14:00"]
     },
     {
       "id": "hr-veliki-slap",
@@ -51,11 +48,9 @@
       "art": "laghi",
       "chapter": "plit2",
       "level": "visited",
-      "sources": [
-        "https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/activities/lake-tour-programmes/",
-        "https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/price-list/"
-      ],
-      "checked_at": "2026-12-23"
+      "sources": ["https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/activities/lake-tour-programmes/", "https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/price-list/", "https://en.wikivoyage.org/wiki/Plitvice_Lakes_National_Park"],
+      "checked_at": "2026-12-23",
+      "open": ["07:00", "16:00"]
     },
     {
       "id": "hr-skradin",
@@ -77,7 +72,8 @@
       "chapter": "skradin",
       "level": "visited",
       "sources": ["https://en.wikipedia.org/wiki/Skradin"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "any"
     },
     {
       "id": "hr-krka",
@@ -282,7 +278,8 @@
       "chapter": "zagreb",
       "level": "visited",
       "sources": ["https://en.wikipedia.org/wiki/St._Mark%27s_Church,_Zagreb", "https://www.infozagreb.hr/en/"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "any"
     }
   ]
 }

@@ -136,6 +136,166 @@
           "kind": "departure",
           "stops": []
         }
+      ],
+      "variants": [
+        {
+          "id": "christchurch",
+          "airport_out": "CHC",
+          "replace": [8, 9],
+          "text": "Si riparte da Christchurch, dove si è arrivati. Serve una notte in più e si guida molto negli ultimi due giorni: si perde Queenstown e si vedono le sfere di pietra di Moeraki.",
+          "days": [
+            {
+              "title": "Grotte lucenti, poi Dunedin",
+              "art": "grotta",
+              "base": "dunedin",
+              "stops": [
+                {
+                  "block": "nz-grotte-te-anau",
+                  "at": "09:00"
+                }
+              ]
+            },
+            {
+              "title": "Le sfere di pietra e il ritorno",
+              "art": "pinguini",
+              "base": "christchurch",
+              "stops": [
+                {
+                  "block": "nz-moeraki",
+                  "at": "10:30"
+                }
+              ]
+            },
+            {
+              "title": "Il volo da Christchurch",
+              "art": "rientro",
+              "base": null,
+              "kind": "departure",
+              "stops": []
+            }
+          ]
+        },
+        {
+          "id": "contrario",
+          "airport": "ZQN",
+          "airport_out": "CHC",
+          "replace": [1, 9],
+          "text": "Lo stesso viaggio al contrario: si arriva a Queenstown e si riparte da Christchurch. I posti sono gli stessi.",
+          "days": [
+            {
+              "title": "Arrivo a Queenstown",
+              "art": "arrivo",
+              "base": "queenstown",
+              "kind": "arrival",
+              "stops": []
+            },
+            {
+              "title": "Giornata leggera, per il fuso",
+              "art": "vapore",
+              "base": "queenstown",
+              "plan_b": "Se la stanchezza del volo si fa sentire si dorme di più e si salta la crociera: domani si guida e bisogna essere riposati.",
+              "stops": [
+                {
+                  "block": "nz-queenstown",
+                  "at": "15:30"
+                }
+              ],
+              "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno senza ore di guida."
+            },
+            {
+              "title": "Le grotte lucenti",
+              "art": "grotta",
+              "base": "te-anau",
+              "stops": [
+                {
+                  "block": "nz-grotte-te-anau",
+                  "at": "14:00"
+                }
+              ]
+            },
+            {
+              "title": "Milford Sound",
+              "art": "fiordo",
+              "base": "te-anau",
+              "drive_h": 5,
+              "plan_b": "Se la Milford Road è chiusa si resta a Te Anau e si va in barca sul lago. Chi non vuole guidare va in pullman da Te Anau.",
+              "stops": [
+                {
+                  "block": "nz-milford-road",
+                  "at": "10:00"
+                },
+                {
+                  "block": "nz-milford-sound",
+                  "at": "14:25"
+                }
+              ]
+            },
+            {
+              "title": "Il paese dell'oro e il lago di Wānaka",
+              "art": "orovia",
+              "base": "wanaka",
+              "stops": [
+                {
+                  "block": "nz-arrowtown",
+                  "at": "11:30"
+                },
+                {
+                  "block": "nz-wanaka",
+                  "at": "17:00"
+                }
+              ]
+            },
+            {
+              "title": "Il passo e il grande ghiacciaio",
+              "art": "specchio",
+              "base": "aoraki",
+              "stops": [
+                {
+                  "block": "nz-tasman",
+                  "at": "15:30"
+                }
+              ]
+            },
+            {
+              "title": "La valle Hooker, poi le stelle",
+              "art": "ponte",
+              "base": "tekapo",
+              "plan_b": "Se tira vento o piove si salta la valle Hooker e si va con calma a Tekapo. Con le nuvole l'uscita sotto le stelle si può cambiare con quella al chiuso, in paese.",
+              "stops": [
+                {
+                  "block": "nz-hooker",
+                  "at": "09:00"
+                },
+                {
+                  "block": "nz-tekapo",
+                  "at": "15:30"
+                },
+                {
+                  "block": "nz-stelle",
+                  "at": "22:00"
+                }
+              ]
+            },
+            {
+              "title": "Ritorno in città",
+              "art": "giardino",
+              "base": "christchurch",
+              "stops": [
+                {
+                  "block": "nz-christchurch",
+                  "at": "14:30"
+                }
+              ]
+            },
+            {
+              "title": "Il volo da Christchurch",
+              "art": "rientro",
+              "base": null,
+              "kind": "departure",
+              "stops": []
+            }
+          ]
+        }
       ]
     },
     {

@@ -42,7 +42,8 @@
         "https://ccc.govt.nz/parks-and-gardens/christchurch-botanic-gardens/visit",
         "https://www.artscentre.org.nz/visit/getting-here"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["10:00", "14:30"]
     },
     {
       "id": "nz-akaroa",
@@ -86,7 +87,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/banks-peninsula-area/",
         "https://en.wikipedia.org/wiki/Akaroa"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-kura-tawhiti",
@@ -771,7 +773,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/moeraki-area/",
         "https://en.wikipedia.org/wiki/Moeraki_Boulders"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-oamaru",

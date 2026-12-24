@@ -123,15 +123,14 @@ Requests to the app chat:
 
 ## Flights and nights: facts being filled in (not online)
 
-Branch `claude/voli-e-notti-dati`, started from `claude/proposta-voli-e-notti`. Design: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`. Daniele approved the design and its five decisions; they did **not** say to publish. The new validator comes from another chat, on `claude/voli-e-notti-formato`: it is merged here and accepts everything. `FORMATO.md` comes from there too: merge that branch again before going on.
+Branch `claude/voli-e-notti-dati`, started from `claude/proposta-voli-e-notti`. Design: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`. Daniele approved the design and its five decisions; they did **not** say to publish. The new validator comes from another chat, on `claude/voli-e-notti-formato`: it is merged here and accepts everything. `FORMATO.md` comes from there too.
 
 | Step | State |
 |---|---|
 | `driving.dark`, `entry.border` for all seven; `utc_h` Morocco; `leave_before` and `keep` New Zealand | done |
-| Costa Rica, Iceland, Norway: `sleep`, `open` | done |
-| Morocco, southern Albania, Croatia, New Zealand | to do, in this order |
+| `sleep` for all the bases and `open` for the edge days, all seven destinations | done, with the gaps below |
 | `variants` of the two one-way routes in Norway | done |
-| `variants` of `nz-alpi-e-fiordi` | to do |
+| `variants` of `nz-alpi-e-fiordi` | done |
 | `airports[]` (`before_min`, `to_town`, `sleep`) | another chat, "Catalogue: airports" |
 
 How the values were chosen:
@@ -163,9 +162,32 @@ Western Norway:
 - `no-bergen-alesund`, variant `bergen`: it could not lose Trollstigen, which is on the cover, so days 6 to 10 are written again: Trollstigen there and back in one day, and the Loen day ends in Sogndal. Variant `contrario`: Ålesund to Bergen, all the places kept.
 - The opposite direction was checked: Borgund is open 9:30 to 17:00, the boat of Nigardsbreen goes back and forth all day without a timetable, Geiranger has a boat at 10:00, the ferries run both ways.
 
+Southern Morocco:
+
+- `ma-telouet` has no `open`: no page that opens gives the hours of the kasbah.
+
+Southern Albania:
+
+- `al-osum` has no `open`: it is a guided tour, and its site cannot be read from here.
+- `busy` is known only for Himarë (July and August, from what Wikivoyage says about the beaches).
+
+Croatia:
+
+- **To check before a trip:** Plitvice. The park's page now shows only the winter hours (entrances 8 to 15, tickets until 13:00). `open` 7:00 to 14:00 comes from the summer hours on Wikivoyage (park 7:00 to 19:00, visit of 5 hours). The route goes there from May to September at 7:30.
+- `busy` is known only for Plitvice (summer). For the rest of the country the source says only that prices are higher from June to September: `null`.
+- Smoljanac and Lokve have no page of their own: the advice is about the villages around the park, and about Delnice.
+
+New Zealand:
+
+- `nz-grotte-te-anau` and `nz-queenstown` have no `open`: the site of the boats says "regular departures" but gives no times. Check them before moving these stops.
+- `nz-christchurch`: from 10:00, because the Arts Centre is open 10 to 17. The garden opens at 7:00.
+- `busy` December and January: Wikivoyage says that popular places are booked months ahead in the Christmas holidays. For Wānaka and Queenstown it says summer. Dunedin and Oamaru: `null`.
+- `nz-alpi-e-fiordi`, variant `christchurch`: back to Christchurch, 10 days instead of 9. It loses Queenstown and gains the Moeraki boulders. The last two days have 3.9 and 5.1 hours of driving (the limit is 5.5).
+- Variant `contrario`: Queenstown to Christchurch, all the places kept, with the light day in Queenstown.
+
 ## Next
 
-1. Finish Norway (above).
+1. Flights and nights: fill in `airports[]` (chat "Catalogue: airports"), decide the time of `is-dyrholaey`, then publish when Daniele says so.
 2. From its numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
 
 ## Gaps

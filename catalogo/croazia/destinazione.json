@@ -30,11 +30,61 @@
   ],
   "airports": [{ "code": "ZAG", "name": "Zagabria", "ll": [45.74, 16.072] }],
   "bases": [
-    { "id": "smoljanac", "name": "Smoljanac", "ll": [44.941, 15.653] },
-    { "id": "skradin", "name": "Skradin", "ll": [43.818, 15.923] },
-    { "id": "slunj", "name": "Slunj", "ll": [45.114, 15.585] },
-    { "id": "lokve", "name": "Lokve", "ll": [45.358, 14.751] },
-    { "id": "zagabria", "name": "Zagabria", "ll": [45.813, 15.977] }
+    { "id": "smoljanac", "name": "Smoljanac", "ll": [44.941, 15.653],
+      "sleep": {
+        "area": "I villaggi intorno al parco di Plitvice",
+        "why": "Molti abitanti affittano camere e appartamenti. Mukinje e Jezerce sono a piedi dall'ingresso 2; altri visitatori dormono a Rakovica, a nord, o a Korenica.",
+        "avoid": null,
+        "parking": "Al parco si paga a ore, solo nei parcheggi degli ingressi. D'estate dalle 10 arriva la folla: conviene essere lì prima.",
+        "busy": [6, 7, 8],
+        "search": "Smoljanac, Plitvička Jezera, Croazia",
+        "sources": ["https://en.wikivoyage.org/wiki/Plitvice_Lakes_National_Park"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "skradin", "name": "Skradin", "ll": [43.818, 15.923],
+      "sleep": {
+        "area": "In paese, vicino al porto",
+        "why": "Nel parco della Krka non si dorme: Skradin è il paese più bello da cui entrarci, con il battello. L'altra scelta è il villaggio di Lozovac.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Skradin, Croazia",
+        "sources": ["https://en.wikivoyage.org/wiki/Krka_National_Park"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "slunj", "name": "Slunj", "ll": [45.114, 15.585],
+      "sleep": {
+        "area": "Vicino a Rastoke, il quartiere dei mulini",
+        "why": "Il paese è piccolo, e Rastoke con le sue cascate è la parte più bella.",
+        "avoid": null,
+        "parking": "Intorno a Rastoke ci sono parcheggi pubblici segnalati.",
+        "busy": null,
+        "search": "Rastoke, Slunj, Croazia",
+        "sources": ["https://en.wikivoyage.org/wiki/Slunj"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "lokve", "name": "Lokve", "ll": [45.358, 14.751],
+      "sleep": {
+        "area": "Lokve, oppure Delnice",
+        "why": "Lokve è un paese tra i boschi. Delnice, il centro del Gorski kotar, ha altri alloggi e un supermercato grande.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Lokve, Gorski kotar, Croazia",
+        "sources": ["https://en.wikivoyage.org/wiki/Risnjak_National_Park", "https://en.wikivoyage.org/wiki/Kvarner", "https://hr.wikipedia.org/wiki/Lokve"],
+        "checked_at": "2026-12-24"
+      } },
+    { "id": "zagabria", "name": "Zagabria", "ll": [45.813, 15.977],
+      "sleep": {
+        "area": "Donji grad, la città bassa",
+        "why": "Alberghi e ristoranti sono quasi tutti in centro, e la città alta è a piedi. Zagabria è molto sicura; un po' di attenzione in stazione.",
+        "avoid": "Il parco Ribnjak di notte: di giorno è tranquillo, la sera ogni tanto ci sono risse.",
+        "parking": "In centro è caro, a tempo e i posti sono pochi: meglio un albergo con il garage.",
+        "busy": null,
+        "search": "Donji grad, Zagabria, Croazia",
+        "sources": ["https://en.wikivoyage.org/wiki/Zagreb"],
+        "checked_at": "2026-12-24"
+      } }
   ],
   "climate": {
     "base": "skradin",

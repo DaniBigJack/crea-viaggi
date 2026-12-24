@@ -21,7 +21,8 @@
       "chapter": "berat",
       "level": "researched",
       "sources": ["https://whc.unesco.org/en/list/569", "https://www.saltinourhair.com/albania/berat/"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "any"
     },
     {
       "id": "al-osum",
@@ -70,7 +71,8 @@
       "chapter": "bogove",
       "level": "researched",
       "sources": ["https://www.walkmyworld.com/posts/bogove-waterfall", "https://www.lonelyplanet.com/points-of-interest/bogove-waterfall/1252534"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "al-kala",
@@ -330,7 +332,8 @@
       "chapter": "llogara",
       "level": "researched",
       "sources": ["https://en.wikipedia.org/wiki/Llogara_Pass", "https://en.wikipedia.org/wiki/Llogara_Tunnel"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "al-tirana",
@@ -352,7 +355,8 @@
       "chapter": "tirana",
       "level": "researched",
       "sources": ["https://en.wikipedia.org/wiki/Skanderbeg_Square", "https://en.wikipedia.org/wiki/Blloku"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "any"
     }
   ]
 }
