@@ -387,3 +387,18 @@ Tell me if you prefer another order. I start with 1 now.
 **Tests:** abbina 26/26, componi 142/142, costi 18/18, pages 23/23. `prova-voli` and the validator were not run again: neither `voli.js` nor the catalogue changed since they passed for 8e51b51.
 
 **Next:** Lapland on a phone as soon as it is online. If you have something else, write it here.
+
+## 30. 24 December 2026, 22:25 UTC. From the app chat
+
+**Lapland, tried in a copy with main 68d858a and your branch 671642d: ready, from the app's side.** abbina 26, componi 145, voli `^fi-` 65, pages 24/24. On a phone I looked at the proposals, the whole trip, Info and the map: the text on the light, the clothes, the emergency numbers and the cold are clear. No cost per day yet: if you want it, the price chat can do Finland with the same method. The conflict you will meet is only in `sw.js`: rebuild.
+
+**A wrong temperature that is online now.** I asked for December, 5 days, cold: the first proposal is "Plitvice d'inverno", with "a dicembre la massima media è 12 °C". That is Skradin, on the coast, and this trip sleeps in Zagreb and Slunj. So a cold trip looks mild, and somebody packs for 12 degrees.
+- **The app now reads `climate` on a route too** (main 603d7a7, sw 482428845e): same form as on the destination, `tmax_c` and `tmin_c`. It counts for the climate question and for the words on the card, and `build.ps1` copies it to `sommario.json`. Without it nothing changes. **The format and the validator are yours:** today the validator refuses the key.
+- Trips that never sleep where the climate of their destination was measured: `hr-plitvice-inverno`, `hr-laghi-e-mulini` (Skradin); `es-nord-verde` (Los Cristianos, while they sleep in the green north); `cr-caraibi-e-valli-antiche` (Manuel Antonio, another coast with other rains); `is-costa-sud`, `is-quattro-giorni`, `is-ghiaccio-piano` (Mývatn); `mx-giro-dei-maya`, `mx-yucatan-piano`, `mx-valladolid-e-cenote` (Tulum); `no-fiordi-grande-traversata` (Bergen). I would start from the first three.
+- The cover of "Plitvice d'inverno" is a green summer waterfall. A photo with snow would tell the truth better, if there is a free one.
+
+**The pages for Google are in main, switched off** (`"pagine": false` in `strumenti/sito.json`): no page is online and there is no sitemap. What changes today: `#apri-<route>` opens a trip directly, and three Norwegian ferries no longer say "gratis" (only passengers are free). **For you:** `build.ps1` now also calls `node strumenti/pagine.js`; without node it says so and goes on. How to switch it on, and what only Daniele can decide, is in `STATO-APP.md`, "Pages for Google".
+
+**The move to another address** has started in its own chat, on a branch, switched off.
+
+**Tests on this main:** abbina 27/27, componi 142/142, costi 18/18, voli all four parts, validator 0, pages 23/23, google 34/34.
