@@ -1,0 +1,501 @@
+{
+  "format": 2,
+  "quiz": [
+    {
+      "q": "Dove sta il sole a mezzogiorno in Nuova Zelanda?",
+      "o": [
+        "A sud",
+        "A nord",
+        "A ovest"
+      ],
+      "a": 1,
+      "x": "A nord: siamo nell'emisfero sud.",
+      "block": "nz-christchurch"
+    },
+    {
+      "q": "Che lingua si legge sui cartelli delle vie di Akaroa?",
+      "o": [
+        "Francese",
+        "Tedesco",
+        "Olandese"
+      ],
+      "a": 0,
+      "x": "Francese: nel 1840 ci arrivarono dei coloni partiti da Rochefort.",
+      "block": "nz-akaroa"
+    },
+    {
+      "q": "Che cos'è il Tōpuni?",
+      "o": [
+        "Un piatto tipico",
+        "Un mantello di protezione",
+        "Una danza"
+      ],
+      "a": 1,
+      "x": "Un mantello di protezione, che oggi copre i luoghi più importanti per i Ngāi Tahu.",
+      "block": "nz-kura-tawhiti"
+    },
+    {
+      "q": "Quanto è alta la cascata Devils Punchbowl?",
+      "o": [
+        "31 metri",
+        "131 metri",
+        "331 metri"
+      ],
+      "a": 1,
+      "x": "131 metri, in fondo a più di 400 gradini.",
+      "block": "nz-devils-punchbowl"
+    },
+    {
+      "q": "Che cosa rende turchese il fiume Hokitika?",
+      "o": [
+        "Le alghe",
+        "La roccia macinata dai ghiacciai",
+        "Il cielo"
+      ],
+      "a": 1,
+      "x": "La polvere di roccia dei ghiacciai, finissima, sospesa nell'acqua.",
+      "block": "nz-hokitika-gorge"
+    },
+    {
+      "q": "A che cosa somigliano le rocce di Punakaiki?",
+      "o": [
+        "Uova",
+        "Frittelle",
+        "Bottiglie"
+      ],
+      "a": 1,
+      "x": "A pile di frittelle: in inglese si chiamano Pancake Rocks.",
+      "block": "nz-punakaiki"
+    },
+    {
+      "q": "Di chi sono le lacrime che, nella leggenda, formarono il ghiacciaio?",
+      "o": [
+        "Di Hine Hukatere",
+        "Di Tuawe",
+        "Di un imperatore"
+      ],
+      "a": 0,
+      "x": "Di Hine Hukatere, che pianse il suo amato Tuawe.",
+      "block": "nz-franz-josef"
+    },
+    {
+      "q": "Perché il lago Matheson riflette così bene?",
+      "o": [
+        "È profondissimo",
+        "L'acqua è scura",
+        "È ghiacciato"
+      ],
+      "a": 1,
+      "x": "L'acqua è scura per le foglie della foresta: diventa uno specchio.",
+      "block": "nz-matheson"
+    },
+    {
+      "q": "Chi era Knight, quello di Knights Point?",
+      "o": [
+        "Un ministro",
+        "Un pirata",
+        "Un cane"
+      ],
+      "a": 2,
+      "x": "Il cane del geometra che lavorava alla strada.",
+      "block": "nz-costa-haast"
+    },
+    {
+      "q": "Prima della strada, come passavano i turisti dal passo di Haast?",
+      "o": [
+        "A cavallo",
+        "In treno",
+        "In canoa"
+      ],
+      "a": 0,
+      "x": "A cavallo, su una pista stretta.",
+      "block": "nz-blue-pools"
+    },
+    {
+      "q": "Con che cosa Rākaihautū scavò i laghi?",
+      "o": [
+        "Con le mani",
+        "Con un bastone da scavo",
+        "Con una canoa"
+      ],
+      "a": 1,
+      "x": "Con il suo kō, un grande bastone da scavo.",
+      "block": "nz-wanaka"
+    },
+    {
+      "q": "Che cosa trovò Jack Tewa nel fiume Arrow nel 1862?",
+      "o": [
+        "Giada",
+        "Oro",
+        "Un tesoro"
+      ],
+      "a": 1,
+      "x": "Oro: in poco tempo arrivarono migliaia di minatori.",
+      "block": "nz-arrowtown"
+    },
+    {
+      "q": "Con che cosa va il vapore Earnslaw?",
+      "o": [
+        "Carbone",
+        "Legna",
+        "Batterie"
+      ],
+      "a": 0,
+      "x": "A carbone, come nel 1912.",
+      "block": "nz-queenstown"
+    },
+    {
+      "q": "Perché le larve della grotta fanno luce?",
+      "o": [
+        "Per vedere",
+        "Per attirare il cibo",
+        "Per scaldarsi"
+      ],
+      "a": 1,
+      "x": "Per attirare gli insetti di cui si nutrono.",
+      "block": "nz-grotte-te-anau"
+    },
+    {
+      "q": "In che anno aprì la galleria Homer?",
+      "o": [
+        "1903",
+        "1953",
+        "2003"
+      ],
+      "a": 1,
+      "x": "Nel 1953, dopo quasi vent'anni di lavori.",
+      "block": "nz-milford-road"
+    },
+    {
+      "q": "Che cosa vuol dire Piopiotahi?",
+      "o": [
+        "Un solo piopio",
+        "Acqua che canta",
+        "Montagna alta"
+      ],
+      "a": 0,
+      "x": "Un solo piopio, un uccello oggi scomparso.",
+      "block": "nz-milford-sound"
+    },
+    {
+      "q": "In che anno si stabilirono gli albatri a Taiaroa Head?",
+      "o": [
+        "1719",
+        "1919",
+        "2019"
+      ],
+      "a": 1,
+      "x": "Nel 1919: è l'unica colonia al mondo su una terraferma abitata.",
+      "block": "nz-albatros"
+    },
+    {
+      "q": "Quanto tempo ci è voluto per fare i massi più grandi di Moeraki?",
+      "o": [
+        "Cento anni",
+        "Diecimila anni",
+        "Milioni di anni"
+      ],
+      "a": 2,
+      "x": "Tra quattro e cinque milioni e mezzo di anni.",
+      "block": "nz-moeraki"
+    },
+    {
+      "q": "Quanto pesa un pinguino blu?",
+      "o": [
+        "Un chilo e mezzo",
+        "Sei chili",
+        "Quindici chili"
+      ],
+      "a": 0,
+      "x": "Circa un chilo e mezzo: è il pinguino più piccolo del mondo.",
+      "block": "nz-oamaru"
+    },
+    {
+      "q": "Nella storia dei Ngāi Tahu, che cosa diventò la canoa di Aoraki?",
+      "o": [
+        "Un lago",
+        "L'Isola del Sud",
+        "Una stella"
+      ],
+      "a": 1,
+      "x": "L'Isola del Sud: si chiama anche Te Waka o Aoraki.",
+      "block": "nz-hooker"
+    },
+    {
+      "q": "Quando è nato il lago davanti al ghiacciaio Tasman?",
+      "o": [
+        "Nell'era glaciale",
+        "Nel Medioevo",
+        "Dopo il 1974"
+      ],
+      "a": 2,
+      "x": "Dopo il 1974: prima lì c'era solo ghiaccio.",
+      "block": "nz-tasman"
+    },
+    {
+      "q": "Che cosa c'è dietro l'altare della chiesetta di Tekapo?",
+      "o": [
+        "Un quadro",
+        "Una finestra",
+        "Un orologio"
+      ],
+      "a": 1,
+      "x": "Una grande finestra sul lago e sulle montagne.",
+      "block": "nz-tekapo"
+    },
+    {
+      "q": "Quale costellazione è sulla bandiera della Nuova Zelanda?",
+      "o": [
+        "Orione",
+        "La Croce del Sud",
+        "Il Grande Carro"
+      ],
+      "a": 1,
+      "x": "La Croce del Sud, che dall'Italia non si vede.",
+      "block": "nz-stelle"
+    },
+    {
+      "q": "Quale balena si vede a Kaikōura tutto l'anno?",
+      "o": [
+        "Il capodoglio",
+        "La balena azzurra",
+        "Il narvalo"
+      ],
+      "a": 0,
+      "x": "Il capodoglio, il più grande animale con i denti.",
+      "block": "nz-balene"
+    },
+    {
+      "q": "Che cosa vuol dire Kaikōura?",
+      "o": [
+        "Pasto di aragoste",
+        "Isola delle balene",
+        "Vento forte"
+      ],
+      "a": 0,
+      "x": "Kai è il cibo, kōura è l'aragosta.",
+      "block": "nz-kaikoura-penisola"
+    },
+    {
+      "q": "In che anno arrivò Abel Tasman?",
+      "o": [
+        "1492",
+        "1642",
+        "1842"
+      ],
+      "a": 1,
+      "x": "Nel 1642: il primo europeo a vedere queste isole.",
+      "block": "nz-abel-tasman"
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "In māori la Nuova Zelanda si chiama Aotearoa, di solito tradotto «lunga nuvola bianca»."
+    },
+    {
+      "block": null,
+      "text": "In inverno italiano la Nuova Zelanda è avanti di 12 ore: quando noi ceniamo, laggiù è ora di colazione."
+    },
+    {
+      "block": null,
+      "text": "L'Isola del Sud in māori è Te Waipounamu, le acque della pietra verde."
+    },
+    {
+      "block": "nz-christchurch",
+      "text": "I primi abitanti della zona di Christchurch furono i Waitaha: vicino all'Arts Centre c'era un loro villaggio fortificato."
+    },
+    {
+      "block": "nz-akaroa",
+      "text": "La baia di Akaroa è quello che resta di un vulcano spento, riempito dal mare."
+    },
+    {
+      "block": "nz-kura-tawhiti",
+      "text": "Vicino a Castle Hill, a Flock Hill, hanno girato la battaglia finale del primo film delle Cronache di Narnia."
+    },
+    {
+      "block": "nz-devils-punchbowl",
+      "text": "La galleria ferroviaria di Otira, sotto il passo di Arthur, fu cominciata nel 1908 e finita nel 1923."
+    },
+    {
+      "block": "nz-punakaiki",
+      "text": "A Punakaiki il villaggio e gli scogli stanno sul bordo del parco nazionale Paparoa."
+    },
+    {
+      "block": "nz-franz-josef",
+      "text": "Il ghiacciaio Franz Josef è lungo 12 chilometri e scende fino a circa 300 metri sul livello del mare."
+    },
+    {
+      "block": "nz-matheson",
+      "text": "Al belvedere di Te Kopikopiko o te Waka, vicino al ghiacciaio Fox, una scultura racconta come nacque l'Isola del Sud."
+    },
+    {
+      "block": "nz-wanaka",
+      "text": "Wānaka si è chiamata Pembroke fino al 1940."
+    },
+    {
+      "block": "nz-arrowtown",
+      "text": "Nel 1885 il villaggio cinese di Arrowtown aveva una decina di capanne, una grande sala e almeno due negozi."
+    },
+    {
+      "block": "nz-queenstown",
+      "text": "Il nome māori di Queenstown è Tāhuna, che vuol dire «baia poco profonda»."
+    },
+    {
+      "block": "nz-grotte-te-anau",
+      "text": "Te Anau è il lago più grande dell'Isola del Sud e il secondo di tutta la Nuova Zelanda."
+    },
+    {
+      "block": "nz-milford-sound",
+      "text": "A Milford Sound possono cadere fino a sette metri di pioggia in un anno."
+    },
+    {
+      "block": "nz-milford-sound",
+      "text": "La cima di Mitre Peak sale dritta dall'acqua fino a 1692 metri."
+    },
+    {
+      "block": "nz-albatros",
+      "text": "Dunedin prende il nome da Dùn Èideann, cioè Edimburgo in gaelico scozzese."
+    },
+    {
+      "block": "nz-oamaru",
+      "text": "La pietra bianca di Oamaru è un calcare: nell'Ottocento ci costruirono un intero quartiere di magazzini e palazzi."
+    },
+    {
+      "block": "nz-hooker",
+      "text": "La prima salita di Aoraki fu il giorno di Natale del 1894, da parte di tre neozelandesi."
+    },
+    {
+      "block": "nz-tekapo",
+      "text": "L'isoletta della vecchia banconota da cinque sterline era nel lago Pukaki: oggi è sott'acqua, perché il lago è stato alzato per fare elettricità."
+    },
+    {
+      "block": "nz-balene",
+      "text": "Nel primo anno, il 1989, la compagnia delle balene portò 3000 persone; il gommone ne teneva otto."
+    },
+    {
+      "block": "nz-abel-tasman",
+      "text": "Il sentiero costiero del parco Abel Tasman è lungo 60 chilometri: in giornata se ne fa un pezzo in barca e un pezzo a piedi."
+    }
+  ],
+  "missions": [
+    {
+      "block": null,
+      "team": "La prima foto di gruppo sotto il cielo di Christchurch, con la faccia da fuso orario."
+    },
+    {
+      "block": null,
+      "solo": "Saluta qualcuno con «Kia ora» e aspetta la risposta."
+    },
+    {
+      "block": "nz-christchurch",
+      "team": "Contate le guglie dell'Arts Centre: chi ne trova di più?"
+    },
+    {
+      "block": "nz-akaroa",
+      "solo": "Trova tre cartelli scritti in francese."
+    },
+    {
+      "block": "nz-kura-tawhiti",
+      "team": "Ognuno sceglie un masso e dice a quale animale somiglia."
+    },
+    {
+      "block": "nz-devils-punchbowl",
+      "solo": "Conta i gradini fino alla cascata. Quanti ne hai perduti per strada?"
+    },
+    {
+      "block": "nz-hokitika-gorge",
+      "team": "Trovate la parola giusta per questo azzurro. Vince la più strana."
+    },
+    {
+      "block": "nz-punakaiki",
+      "solo": "Aspetta il soffione più forte e prova a fotografarlo."
+    },
+    {
+      "block": "nz-franz-josef",
+      "team": "Cercate sulle pareti della valle i segni di dove arrivava il ghiaccio."
+    },
+    {
+      "block": "nz-matheson",
+      "team": "Fate la foto perfetta: deve funzionare anche a testa in giù."
+    },
+    {
+      "block": "nz-costa-haast",
+      "solo": "Racconta agli altri la storia del cane Knight."
+    },
+    {
+      "block": "nz-wanaka",
+      "team": "Foto all'albero nel lago, senza nessuno davanti: serve pazienza."
+    },
+    {
+      "block": "nz-arrowtown",
+      "team": "Trovate la capanna più piccola e immaginate chi ci abitava."
+    },
+    {
+      "block": "nz-queenstown",
+      "solo": "Saluta i fuochisti nella sala macchine."
+    },
+    {
+      "block": "nz-milford-sound",
+      "team": "Contate le cascate dal ponte della barca, fino a perdere il conto."
+    },
+    {
+      "block": "nz-albatros",
+      "solo": "Apri le braccia vicino alla sagoma dell'albatro: chi è più largo?"
+    },
+    {
+      "block": "nz-moeraki",
+      "team": "Trovate il masso più rotondo e quello più rotto."
+    },
+    {
+      "block": "nz-oamaru",
+      "team": "Restate in silenzio finché non arriva il primo pinguino."
+    },
+    {
+      "block": "nz-hooker",
+      "solo": "Sul ponte più lungo, fermati a metà e ascolta il fiume."
+    },
+    {
+      "block": "nz-tekapo",
+      "team": "Un sasso piatto a testa: chi fa più rimbalzi sul lago?"
+    },
+    {
+      "block": "nz-stelle",
+      "team": "Trovate la Croce del Sud senza aiuto."
+    },
+    {
+      "block": "nz-balene",
+      "solo": "Sii il primo a gridare «Coda!»."
+    },
+    {
+      "block": "nz-kaikoura-penisola",
+      "team": "Contate le otarie, da lontano. Alcune sembrano proprio sassi."
+    },
+    {
+      "block": "nz-abel-tasman",
+      "solo": "Lascia un'impronta sulla spiaggia dove non c'è ancora nessuno."
+    },
+    {
+      "block": null,
+      "team": "L'ultima foto di gruppo prima del volo, con la mappa del viaggio in mano."
+    }
+  ],
+  "bingo": [
+    "Pecore in mezzo alla strada",
+    "Ponte a una corsia sola",
+    "Kea che guarda la macchina",
+    "Otaria che dorme",
+    "Felce più alta di te",
+    "Cartello con un nome māori lunghissimo",
+    "Lago di un azzurro impossibile",
+    "Cascata senza nome",
+    "Camper che fa passare tutti",
+    "Arcobaleno",
+    "Pinguino, vero o su un cartello",
+    "Qualcuno a piedi nudi in un negozio",
+    "Montagna con la neve a gennaio",
+    "Barca con il nome di un uccello",
+    "Lupini fioriti",
+    "La Croce del Sud"
+  ]
+}

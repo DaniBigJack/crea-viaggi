@@ -1,0 +1,1129 @@
+{
+  "format": 2,
+  "blocks": [
+    {
+      "id": "nz-christchurch",
+      "destination": "nuova-zelanda-sud",
+      "base": "christchurch",
+      "name": "Christchurch, il giardino e l'Arts Centre",
+      "category": "citta",
+      "ll": [
+        -43.5312,
+        172.6273
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Giardino botanico e cortili dell'Arts Centre sono gratuiti.",
+      "optional": false,
+      "weather": false,
+      "text": "Il posto giusto per il primo giorno, con il fuso orario ancora addosso: il giardino botanico lungo il fiume Avon e, dall'altra parte della strada, i 22 edifici neogotici dell'Arts Centre, riaperti a poco a poco dopo i terremoti del 2010 e 2011. Ci si arriva a piedi o con il tram storico.",
+      "photo": "christchurch",
+      "art": "rientro",
+      "chapter": "christchurch",
+      "level": "researched",
+      "sources": [
+        "https://tohuwhenua.nz/regions/waitaha-canterbury/te-matatiki-toi-ora-the-arts-centre",
+        "https://ccc.govt.nz/parks-and-gardens/christchurch-botanic-gardens/visit",
+        "https://www.artscentre.org.nz/visit/getting-here"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-akaroa",
+      "destination": "nuova-zelanda-sud",
+      "base": "christchurch",
+      "name": "Akaroa, il paese francese",
+      "category": "costa",
+      "ll": [
+        -43.8042,
+        172.9667
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "Passeggiare è gratuito; le uscite in barca si pagano a parte.",
+      "optional": true,
+      "alternative": "Se siete stanchi di guidare, restate a Christchurch: giardino botanico, tram storico e negozi dell'Arts Centre.",
+      "weather": false,
+      "warning": "La strada sale e gira molto: 83 km, circa un'ora e mezza da Christchurch.",
+      "text": "Un porto tranquillo dentro un antico vulcano, con le vie che si chiamano ancora «rue»: nel 1840 ci sbarcarono coloni francesi. Nelle acque della baia vive il delfino di Hector, piccolo e raro. Si passeggia sul lungomare e si pranza guardando le barche.",
+      "photo": "akaroa",
+      "art": "scogliere",
+      "chapter": "akaroa",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/banks-peninsula-area/",
+        "https://en.wikipedia.org/wiki/Akaroa"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-kura-tawhiti",
+      "destination": "nuova-zelanda-sud",
+      "base": "christchurch",
+      "name": "Kura Tāwhiti, i massi di Castle Hill",
+      "category": "natura",
+      "ll": [
+        -43.2343,
+        171.7219
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 4,
+      "cost_note": "Parcheggio a pagamento per auto: 2,50 NZ$ ogni mezz'ora, primi 10 minuti gratis, solo carta.",
+      "optional": false,
+      "weather": false,
+      "walk": {
+        "km": 1.7,
+        "up_m": null,
+        "hours": 0.7
+      },
+      "warning": "Si resta sui sentieri e non si toccano le figure scolpite.",
+      "text": "Un prato pieno di giganti di calcare, grigi e lisci, in mezzo alle montagne: da lontano sembrano le rovine di un castello. È un luogo sacro per i Ngāi Tahu, che lo proteggono da secoli; all'inizio del sentiero accolgono i visitatori le figure di legno scolpito di tre antenati.",
+      "photo": "kura-tawhiti",
+      "art": "massi",
+      "chapter": "kura-tawhiti",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/kura-tawhiti-castle-hill/kura-tawhiti-access-track/",
+        "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
+        "https://en.wikipedia.org/wiki/Castle_Hill,_New_Zealand"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-devils-punchbowl",
+      "destination": "nuova-zelanda-sud",
+      "base": "hokitika",
+      "name": "Devils Punchbowl, la cascata di Arthur's Pass",
+      "category": "cascata",
+      "ll": [
+        -42.9337,
+        171.5635
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.2,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 3,
+      "cost_note": "Parcheggio a pagamento per auto: 2,50 NZ$ ogni mezz'ora, primi 10 minuti gratis, solo carta.",
+      "optional": true,
+      "alternative": "Senza scale: una pausa nel villaggio di Arthur's Pass, in mezzo ai monti.",
+      "weather": false,
+      "walk": {
+        "km": 2,
+        "up_m": null,
+        "hours": 1
+      },
+      "warning": "Durante e dopo forti piogge un torrente può allagare il sentiero: se corre forte o è torbido non si passa.",
+      "text": "Una cascata alta 131 metri che cade dritta nella foresta di faggi. Due ponti e più di 400 gradini portano fino alla piattaforma, dove arrivano gli spruzzi. Il nome māori è Te Tautea o Hinekakai.",
+      "photo": "devils-punchbowl",
+      "art": "cascatais",
+      "chapter": "devils-punchbowl",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/arthurs-pass-national-park/things-to-do/tracks/devils-punchbowl-walking-track/",
+        "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-hokitika-gorge",
+      "destination": "nuova-zelanda-sud",
+      "base": "hokitika",
+      "name": "Gola di Hokitika",
+      "category": "gola",
+      "ll": [
+        -42.9535,
+        171.0243
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "walk": {
+        "km": 1.6,
+        "up_m": null,
+        "hours": 1
+      },
+      "warning": "Non si scende in acqua: la corrente è forte e qui si è annegati. Dopo molta pioggia l'acqua è grigia, non azzurra.",
+      "text": "Acqua turchese e lattiginosa tra rocce bianche e foresta: il colore viene dalla polvere finissima che i ghiacciai macinano dalla montagna. Dopo pochi minuti c'è già il primo belvedere; il giro passa su un ponte sospeso lungo 90 metri.",
+      "photo": "hokitika-gorge",
+      "art": "felci",
+      "chapter": "hokitika-gorge",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/hokitika-gorge-walk",
+        "https://westcoast.co.nz/visit/discover/highlights/hokitika-gorge/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-punakaiki",
+      "destination": "nuova-zelanda-sud",
+      "base": "punakaiki",
+      "name": "Punakaiki, le rocce a frittella",
+      "category": "costa",
+      "ll": [
+        -42.1142,
+        171.3299
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 3,
+      "cost_note": "Parcheggio a pagamento per auto: 2,50 NZ$ ogni mezz'ora, primi 10 minuti gratis, solo carta.",
+      "optional": false,
+      "weather": false,
+      "walk": {
+        "km": 1.1,
+        "up_m": null,
+        "hours": 0.5
+      },
+      "warning": "I soffioni si vedono solo vicino all'alta marea: si controlla l'orario il giorno prima.",
+      "text": "Scogli di calcare a strati sottili, come pile di frittelle. Con l'alta marea il mare entra nelle grotte sotto i piedi e soffia fuori dai buchi in colonne di spruzzi. Un anello facile di mezz'ora ben segnato, adatto a tutti.",
+      "photo": "punakaiki",
+      "art": "scogliere",
+      "chapter": "punakaiki",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/pancake-rocks-and-blowholes-walk",
+        "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
+        "https://westcoast.co.nz/visit/discover/highlights/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-franz-josef",
+      "destination": "nuova-zelanda-sud",
+      "base": "franz-josef",
+      "name": "Franz Josef, Kā Roimata o Hine Hukatere",
+      "category": "ghiacciaio",
+      "ll": [
+        -43.4166,
+        170.1724
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 3,
+      "cost_note": "Parcheggio a pagamento per auto: 2,50 NZ$ ogni mezz'ora, primi 10 minuti gratis, solo carta.",
+      "optional": false,
+      "weather": false,
+      "walk": {
+        "km": 1.7,
+        "up_m": null,
+        "hours": 0.5
+      },
+      "warning": "Mai oltre le barriere: nella valle si è morti per piene e crolli di ghiaccio. Dopo forti piogge la strada può chiudere.",
+      "text": "Un ghiacciaio che scende dalle Alpi verso una foresta umida, a pochi chilometri dal mare. Una passeggiata facile porta al belvedere sulla valle. Il ghiaccio si è ritirato molto: da qui si vede lontano, e si capisce quanto in fretta cambia.",
+      "photo": "franz-josef",
+      "art": "ghiacciai",
+      "chapter": "franz-josef",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/westland-tai-poutini-national-park/things-to-do/tracks/franz-josef-glacierka--roimata-o-hine-hukatere-walk/",
+        "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
+        "https://en.wikipedia.org/wiki/Franz_Josef_Glacier"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-matheson",
+      "destination": "nuova-zelanda-sud",
+      "base": "franz-josef",
+      "name": "Lago Matheson, lo specchio",
+      "category": "lago",
+      "ll": [
+        -43.4459,
+        169.9703
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.75,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "walk": {
+        "km": 4.4,
+        "up_m": null,
+        "hours": 1.5
+      },
+      "warning": "Con le nuvole basse le montagne non si vedono: il giro nella foresta resta bello lo stesso.",
+      "text": "Il lago dove si specchiano le due cime più alte del Paese, Aoraki e il monte Tasman. L'acqua è scura per le foglie della foresta, e per questo riflette così bene. Serve una mattina senza vento: all'alba è il momento migliore.",
+      "photo": "matheson",
+      "art": "laghi",
+      "chapter": "matheson",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/westland-tai-poutini-national-park/things-to-do/tracks/lake-matheson-walk/",
+        "https://en.wikipedia.org/wiki/Lake_Matheson"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-costa-haast",
+      "destination": "nuova-zelanda-sud",
+      "base": "wanaka",
+      "name": "Knights Point e la costa di Haast",
+      "category": "costa",
+      "ll": [
+        -43.7141,
+        169.2266
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Tappa lunga e solitaria: si parte con il pieno e dopo aver controllato lo stato della SH6, che dopo le piogge può chiudere per frane.",
+      "text": "La strada esce dalla foresta e all'improvviso c'è il mar di Tasman: scogliere, faraglioni e spiagge vuote fin dove si vede. Poco più a sud, a Ship Creek, una foresta allagata di alberi kahikatea arriva quasi alla spiaggia. Tutto questo è patrimonio dell'umanità.",
+      "photo": "costa-haast",
+      "art": "scogliere",
+      "chapter": "costa-haast",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/haast-paringa-and-moeraki-rivers-area/",
+        "https://en.wikipedia.org/wiki/Knights_Point"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-blue-pools",
+      "destination": "nuova-zelanda-sud",
+      "base": "wanaka",
+      "name": "Blue Pools, le pozze blu",
+      "category": "natura",
+      "ll": [
+        -44.1631,
+        169.283
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 4,
+      "cost_note": "Da gennaio 2027 parcheggio a pagamento per auto: 2,50 NZ$ ogni mezz'ora, primi 10 minuti gratis, solo carta.",
+      "optional": false,
+      "weather": false,
+      "walk": {
+        "km": 3.2,
+        "up_m": null,
+        "hours": 1.2
+      },
+      "warning": "Vietato tuffarsi dai ponti: i fiumi nascondono pericoli.",
+      "text": "Una passeggiata in un bosco di faggi, poi un ponte sospeso sopra un'acqua azzurra e limpidissima. Una sosta perfetta a metà della strada tra Haast e Wānaka.",
+      "photo": "blue-pools",
+      "art": "felci",
+      "chapter": "blue-pools",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/mount-aspiring-national-park/things-to-do/tracks/blue-pools-track/",
+        "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-wanaka",
+      "destination": "nuova-zelanda-sud",
+      "base": "wanaka",
+      "name": "Il lungolago di Wānaka",
+      "category": "lago",
+      "ll": [
+        -44.6966,
+        169.1318
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "L'albero si guarda e si fotografa dalla riva.",
+      "text": "Un lago circondato da montagne e un albero famoso: un salice cresciuto da solo dentro l'acqua, fotografato da tutto il mondo. Si cammina sul lungolago al tramonto, poi si cena in paese.",
+      "photo": "wanaka",
+      "art": "laghi",
+      "chapter": "wanaka",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/wanaka-area/",
+        "https://en.wikipedia.org/wiki/W%C4%81naka"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-arrowtown",
+      "destination": "nuova-zelanda-sud",
+      "base": "queenstown",
+      "name": "Arrowtown, il paese dell'oro",
+      "category": "storia",
+      "ll": [
+        -44.9425,
+        168.8358
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "Il villaggio dei minatori cinesi è gratuito.",
+      "optional": false,
+      "weather": false,
+      "text": "Una via di casette di legno e pietra rimasta ai tempi della corsa all'oro del 1862. In fondo, sul torrente, le capanne restaurate dei minatori cinesi: piccole, basse, appoggiate alla roccia. I pannelli raccontano la loro vita dura e solitaria.",
+      "photo": "arrowtown",
+      "art": "rientro",
+      "chapter": "arrowtown",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/arrowtown-area/things-to-do/arrowtown-chinese-settlement/",
+        "https://en.wikipedia.org/wiki/Arrowtown"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-queenstown",
+      "destination": "nuova-zelanda-sud",
+      "base": "queenstown",
+      "name": "Queenstown e il vapore Earnslaw",
+      "category": "lago",
+      "ll": [
+        -45.0311,
+        168.6625
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 65,
+      "cost_note": "Crociera di un'ora e mezza sul TSS Earnslaw: 129 NZ$ per adulto. Il lungolago è gratuito.",
+      "optional": true,
+      "alternative": "Senza nave: una passeggiata sul lungolago di Queenstown, con le stesse montagne davanti.",
+      "weather": false,
+      "text": "Una nave a vapore del 1912 che va ancora a carbone. Attraversa in un'ora e mezza il lago Whakatipu, sotto le montagne Remarkables, e si può scendere a guardare i fuochisti al lavoro nella sala macchine.",
+      "photo": "queenstown",
+      "art": "laghi",
+      "chapter": "queenstown",
+      "level": "researched",
+      "sources": [
+        "https://www.realnz.com/en/experiences/day-cruises/tss-earnslaw-lake-cruises/",
+        "https://en.wikipedia.org/wiki/TSS_Earnslaw"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-grotte-te-anau",
+      "destination": "nuova-zelanda-sud",
+      "base": "te-anau",
+      "name": "Le grotte lucenti di Te Anau",
+      "category": "grotta",
+      "ll": [
+        -45.4167,
+        167.7167
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 78,
+      "cost_note": "154 NZ$ per adulto, barca e guida comprese.",
+      "optional": true,
+      "alternative": "Una passeggiata sulla riva del lago Te Anau, il più grande dell'Isola del Sud.",
+      "weather": false,
+      "guide": true,
+      "warning": "Si prenota prima. Si sta al buio, sotto terra: chi soffre gli spazi chiusi può non trovarsi bene.",
+      "text": "Si attraversa il lago in barca, si entra nella roccia e ci si siede in silenzio al buio, su una barchetta. Sopra la testa si accendono migliaia di puntini azzurri: sono larve che brillano per attirare gli insetti. Una buona idea anche quando piove.",
+      "photo": "grotte-te-anau",
+      "art": "grotta",
+      "chapter": "grotte-te-anau",
+      "level": "researched",
+      "sources": [
+        "https://www.realnz.com/en/experiences/glowworm-caves/",
+        "https://en.wikipedia.org/wiki/Te_Anau_Caves"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-milford-road",
+      "destination": "nuova-zelanda-sud",
+      "base": "te-anau",
+      "name": "Milford Road e i Mirror Lakes",
+      "category": "strada",
+      "ll": [
+        -45.0391,
+        168.0081
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 5,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "walk": {
+        "km": 0.4,
+        "up_m": null,
+        "hours": 0.2
+      },
+      "warning": "Il parco calcola due ore e mezza da Te Anau a Milford senza soste, più fino a 20 minuti di semaforo alla galleria. Niente benzina né negozi lungo la strada. Prima di partire si controlla che sia aperta.",
+      "text": "La strada per Milford è già metà del viaggio: valli scavate dai ghiacciai, laghetti che riflettono le montagne, cascate dopo ogni pioggia e la galleria Homer, 1,2 chilometri in discesa nella roccia. Ai Mirror Lakes si cammina dieci minuti su una passerella.",
+      "photo": "milford-road",
+      "art": "fiordo",
+      "chapter": "milford-road",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/places-to-go/milford-sound-piopiotahi-area/milford-road-journey-tips/",
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/mirror-lakes-walk/",
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/the-chasm-walk/",
+        "https://en.wikipedia.org/wiki/Homer_Tunnel"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-milford-sound",
+      "destination": "nuova-zelanda-sud",
+      "base": "te-anau",
+      "name": "Milford Sound / Piopiotahi in barca",
+      "category": "fiordo",
+      "ll": [
+        -44.6716,
+        167.9258
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 5,
+      "cost_eur": 100,
+      "cost_note": "Crociera di circa due ore: da 199 NZ$ per adulto. Il parcheggio si paga a parte: 3,50 NZ$ ogni mezz'ora, massimo 35 al giorno per auto.",
+      "optional": false,
+      "weather": false,
+      "warning": "Si arriva un'ora prima: dal parcheggio al molo ci sono 20 minuti a piedi. Si prenota con giorni di anticipo. Repellente per gli insetti.",
+      "text": "Pareti di roccia che escono dall'acqua per più di un chilometro e mezzo, la punta di Mitre Peak, cascate che bagnano il ponte e otarie al sole sugli scogli. La barca arriva fino al mar di Tasman. Con la pioggia è ancora più bello: ne nascono decine di nuove, alcune alte quasi mille metri.",
+      "photo": "milford-sound",
+      "art": "fiordo",
+      "chapter": "milford-sound",
+      "level": "researched",
+      "sources": [
+        "https://www.realnz.com/en/experiences/day-cruises/milford-sound-signature-cruise/",
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/places-to-go/milford-road-milford-sound-area/",
+        "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-albatros",
+      "destination": "nuova-zelanda-sud",
+      "base": "dunedin",
+      "name": "Gli albatri di Taiaroa Head",
+      "category": "animali",
+      "ll": [
+        -45.7749,
+        170.728
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 36,
+      "cost_note": "Visita guidata di un'ora: 71,55 NZ$ per adulto.",
+      "optional": false,
+      "weather": false,
+      "guide": true,
+      "warning": "Si prenota. Dalla città ci vogliono 50 minuti di strada stretta lungo l'acqua. Il vento è forte anche d'estate.",
+      "text": "In fondo alla penisola di Otago nidifica l'albatro reale del nord, un gigante del mare. È l'unica colonia al mondo su una terraferma abitata: più di cento uccelli. Con la guida si sale all'osservatorio e si guardano i nidi da dietro un vetro, senza disturbare.",
+      "photo": "albatros",
+      "art": "albatro",
+      "chapter": "albatros",
+      "level": "researched",
+      "sources": [
+        "https://albatross.org.nz/albatross-classic/",
+        "https://en.wikipedia.org/wiki/Taiaroa_Head"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-moeraki",
+      "destination": "nuova-zelanda-sud",
+      "base": "oamaru",
+      "name": "I massi di Moeraki / Kaihinaki",
+      "category": "spiaggia",
+      "ll": [
+        -45.3479,
+        170.8262
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Si controlla la marea: con il mare alto la spiaggia si restringe. Non ci si arrampica sui massi.",
+      "text": "Decine di sfere di pietra sulla sabbia, alcune alte come una persona. Sono nate sul fondo del mare in milioni di anni, un granello dopo l'altro, e le onde le hanno liberate dalla scogliera. Alcune sono rotte e mostrano disegni di cristallo.",
+      "photo": "moeraki",
+      "art": "massi",
+      "chapter": "moeraki",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/moeraki-area/",
+        "https://en.wikipedia.org/wiki/Moeraki_Boulders"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-oamaru",
+      "destination": "nuova-zelanda-sud",
+      "base": "oamaru",
+      "name": "Oamaru, pietra bianca e pinguini blu",
+      "category": "animali",
+      "ll": [
+        -45.098,
+        170.971
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": null,
+      "cost_note": "Prezzo della visita serale ai pinguini non verificato: il sito ufficiale non si apriva. Il quartiere vittoriano è gratuito.",
+      "optional": false,
+      "weather": false,
+      "warning": "Niente foto né luci sui pinguini. D'estate rientrano tardi, dopo il tramonto: si prenota e si porta una giacca.",
+      "text": "Di giorno un quartiere vittoriano di magazzini in pietra bianca, con le invenzioni bizzarre degli appassionati di steampunk. Di sera, al porto, i pinguini più piccoli del mondo tornano dal mare e corrono ai nidi in piccoli gruppi.",
+      "photo": "oamaru",
+      "art": "pinguini",
+      "chapter": "oamaru",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Oamaru",
+        "https://en.wikipedia.org/wiki/Little_penguin"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-hooker",
+      "destination": "nuova-zelanda-sud",
+      "base": "aoraki",
+      "name": "Valle Hooker, ai piedi di Aoraki",
+      "category": "montagna",
+      "ll": [
+        -43.7178,
+        170.0931
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "duration_h": 3.5,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 13,
+      "cost_note": "Parcheggio di White Horse Hill, per auto: 25 NZ$ al giorno, primi 20 minuti gratis, solo carta.",
+      "optional": false,
+      "weather": true,
+      "walk": {
+        "km": 10,
+        "up_m": null,
+        "hours": 3
+      },
+      "warning": "Con vento forte o temporali non si va. Aoraki è sacro per i Ngāi Tahu: si cammina con rispetto e si riportano via i rifiuti.",
+      "text": "La camminata più bella del viaggio, quasi tutta in piano: ponti sospesi, il fiume grigio di ghiaccio e in fondo un lago con gli iceberg, sotto la montagna più alta del Paese. Uno dei ponti, aperto nel luglio 2026, è lungo 189 metri.",
+      "photo": "hooker",
+      "art": "ponte",
+      "chapter": "hooker",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/hooker-valley-track",
+        "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
+        "https://en.wikipedia.org/wiki/Hooker_Valley_Track"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-tasman",
+      "destination": "nuova-zelanda-sud",
+      "base": "aoraki",
+      "name": "Il ghiacciaio Tasman dall'alto",
+      "category": "ghiacciaio",
+      "ll": [
+        -43.6958,
+        170.1621
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.75,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 3,
+      "cost_note": "Parcheggio a pagamento per auto: 2,50 NZ$ ogni mezz'ora, primi 10 minuti gratis, solo carta.",
+      "optional": true,
+      "alternative": "Senza scale: una passeggiata nel villaggio di Aoraki, con le montagne davanti.",
+      "weather": false,
+      "walk": {
+        "km": 1.5,
+        "up_m": null,
+        "hours": 0.5
+      },
+      "text": "Più di 300 gradini, poi il belvedere sul ghiacciaio più lungo della Nuova Zelanda e sul suo lago grigio, dove galleggiano gli iceberg. Quel lago è giovane: fino al 1974 non c'era.",
+      "photo": "tasman",
+      "art": "iceberg",
+      "chapter": "tasman",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/tasman-glacier-view-track/",
+        "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-tekapo",
+      "destination": "nuova-zelanda-sud",
+      "base": "tekapo",
+      "name": "Lago Tekapo e la chiesetta di pietra",
+      "category": "lago",
+      "ll": [
+        -44.0035,
+        170.4827
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "L'esterno è libero; la chiesa ha orari limitati e chiede un'offerta.",
+      "optional": false,
+      "weather": false,
+      "warning": "Dentro la chiesa non si fotografa. È ancora una chiesa: durante le funzioni non si entra per visitarla.",
+      "text": "Un lago di un azzurro quasi finto, colorato dalla polvere dei ghiacciai, e sulla riva una chiesetta di pietra del 1935. Dentro, al posto del quadro sull'altare, una finestra grande con il lago e le montagne vere.",
+      "photo": "tekapo",
+      "art": "stellesud",
+      "chapter": "tekapo",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Church_of_the_Good_Shepherd,_Lake_Tekapo",
+        "https://en.wikipedia.org/wiki/Lake_Pukaki"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-stelle",
+      "destination": "nuova-zelanda-sud",
+      "base": "tekapo",
+      "name": "Le stelle del sud a Tekapo",
+      "category": "stelle",
+      "ll": [
+        -44.0033,
+        170.478
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.75,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 70,
+      "cost_note": "Crater Experience, 75 minuti: 139 NZ$ per adulto. La Summit Experience, in cima al Mount John, parte da 239 NZ$.",
+      "optional": true,
+      "alternative": "Con le nuvole: la Dark Sky Experience al chiuso, in paese, sull'astronomia māori. Oppure si guarda il cielo da soli, dalla riva.",
+      "weather": true,
+      "guide": true,
+      "warning": "D'estate il buio arriva tardi, anche dopo le 22:30. Fa freddo: pile e berretto.",
+      "text": "Uno dei posti migliori al mondo per guardare le stelle, dentro una riserva internazionale del cielo buio. Una guida indica la Croce del Sud e le nuvole di Magellano, che dall'Italia non si vedono, e poi si guarda nei telescopi. Si raccontano anche le stelle dei Māori.",
+      "photo": "stelle",
+      "art": "stellesud",
+      "chapter": "stelle",
+      "level": "researched",
+      "sources": [
+        "https://www.darkskyproject.co.nz/experiences/crater-experience/",
+        "https://www.darkskyproject.co.nz/experiences/the-summit-experience/",
+        "https://en.wikipedia.org/wiki/Mount_John_University_Observatory"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-balene",
+      "destination": "nuova-zelanda-sud",
+      "base": "kaikoura",
+      "name": "Le balene di Kaikōura",
+      "category": "animali",
+      "ll": [
+        -42.4001,
+        173.6795
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3.25,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 93,
+      "cost_note": "185 NZ$ per adulto, 60 da 3 a 15 anni. Rimborso dell'80% se non si vede nessuna balena.",
+      "optional": false,
+      "weather": true,
+      "guide": true,
+      "warning": "L'uscita dipende dal mare e può saltare all'ultimo: si tiene una mattina di riserva. Non si imbarcano bambini sotto i 3 anni. Pastiglie contro il mal di mare.",
+      "text": "Qui il fondale precipita a pochi chilometri dalla costa e i capodogli si vedono in ogni stagione. Si esce in catamarano con la compagnia dei Ngāti Kuri, i Māori di Kaikōura: si aspetta, si ascolta, e poi una coda enorme si alza e scompare.",
+      "photo": "balene",
+      "art": "balena",
+      "chapter": "balene",
+      "level": "researched",
+      "sources": [
+        "https://whalewatch.co.nz/your-experience/our-tours/whale-watch-tour/",
+        "https://whalewatch.co.nz/our-tours/faqs/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-kaikoura-penisola",
+      "destination": "nuova-zelanda-sud",
+      "base": "kaikoura",
+      "name": "La penisola di Kaikōura e le otarie",
+      "category": "animali",
+      "ll": [
+        -42.4228,
+        173.716
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "walk": {
+        "km": 4,
+        "up_m": null,
+        "hours": 1.5
+      },
+      "warning": "Almeno 20 metri dalle otarie, e mai tra loro e il mare. I bordi delle scogliere sono fragili.",
+      "text": "In fondo alla penisola le otarie dormono sugli scogli, a due passi dal parcheggio. Da lì un sentiero sale sulle scogliere: da una parte l'oceano, dall'altra le montagne, che qui arrivano quasi sul mare.",
+      "photo": "kaikoura-penisola",
+      "art": "scogliere",
+      "chapter": "kaikoura-penisola",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/kaikoura-area/things-to-do/tracks/kaikoura-peninsula-walkway/",
+        "https://en.wikipedia.org/wiki/Kaik%C5%8Dura"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-abel-tasman",
+      "destination": "nuova-zelanda-sud",
+      "base": "kaiteriteri",
+      "name": "Abel Tasman, il sentiero delle spiagge",
+      "category": "spiaggia",
+      "ll": [
+        -41.0367,
+        173.0171
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "duration_h": 7,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 60,
+      "cost_note": "Barca di andata e ritorno e tratto a piedi: da 87 a 120 NZ$ per adulto. Il sentiero in giornata è gratuito.",
+      "optional": false,
+      "weather": true,
+      "walk": {
+        "km": 8,
+        "up_m": null,
+        "hours": 3
+      },
+      "warning": "Alcuni passaggi dipendono dalla marea. La barca di ritorno non aspetta: si parte con margine.",
+      "text": "La barca lascia su una spiaggia dorata, si cammina qualche ora tra felci e calette e un'altra barca riporta indietro. Con un po' di fortuna si vedono le otarie. È il parco nazionale più piccolo del Paese, e il sentiero è facile.",
+      "photo": "abel-tasman",
+      "art": "spiaggiaoro",
+      "chapter": "abel-tasman",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/nelson-tasman/places/abel-tasman-national-park/things-to-do/tracks/abel-tasman-coast-track/",
+        "https://www.nelsontasman.nz/activities-day-trips/abel-tasman-wilsons-walking-experiences/",
+        "https://en.wikipedia.org/wiki/Abel_Tasman_National_Park"
+      ],
+      "checked_at": "2026-12-23"
+    }
+  ]
+}
