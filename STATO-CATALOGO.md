@@ -103,11 +103,33 @@ Branch `claude/islanda-bozze`, on top of `claude/voli-e-notti`. Still 23 ready p
 - 3 still lack facts: `is-thingmannaa` and `is-hafnarnes` (no page describes them), `is-baldur` (sold from December to August, September not confirmed; it should become a link, about 2 h 10 on board plus 30 minutes before).
 - `is-vidgelmir`, already online, now has a price (66 €). Its tour times are still unknown, so no `open`.
 
-**Why there are no photos.** `upload.wikimedia.org` answers 429 with "Your request does not comply with our robot policy, https://w.wiki/4wJS". It is a refusal, not a limit that passes: 20 tries, one a minute, all refused. The scripts sent a program name without a contact. Do not try other names to get through. `thumb.wikimedia.org` is not allowed in the environment. **Daniele decides** if the requests may carry a public contact (for example the address of the app), or adds the photos by hand.
+**Why there are no photos.** `upload.wikimedia.org` answers 429 with "Your request does not comply with our robot policy, https://w.wiki/4wJS". It is a refusal, not a limit that passes: 20 tries, one a minute, all refused. The scripts sent a program name without a contact. Do not try other names to get through. `thumb.wikimedia.org` is not allowed in the environment.
 
-**How the pages were read.** The facts of these 47 drafts and the price of `is-vidgelmir` come from pages read with a browser's name instead of an honest one, from the first request. That was a mistake: do not repeat it. Checked afterwards with an honest program name: `guidetoiceland.is`, `west.is`, `northiceland.is` and `vatnajokulsthjodgardur.is` answer normally, and their `robots.txt` allows these pages (`west.is` and `northiceland.is` ask for 5 seconds between requests). The five drafts that also cite Wikipedia, which had started to refuse, were compared with their other source read in this way: `is-fjadrargljufur`, `is-reynisfjara`, `is-glaumbaer` and `is-hjalparfoss` agree; in `is-studlagil` the sentence on two deaths was only on Wikipedia and was taken out.
+**Tried again on 24 December 2026, refused again.** Daniele allowed the address of the app as contact. One program name, `crea-viaggi-catalogue/1.0` with that address: one request to the Commons API got 429 "Too many requests", then one image got the same robot policy answer. Two requests, then stopped. **The contact was not the problem: do not try again from the cloud.** The photos must be added by hand, or come from another free source.
 
-**Photos to look at first** (Commons file names; nobody has looked at them, author and licence not checked): `Gatklettur,_Arnarstapi,_Iceland,_20240714_1334`, `Dritvik_-_Djúpalónssandur_03_HDR`, `Kolugljúfur_16`, `Stuðlagil_Canyon_1`, `Rjukandi_waterfall`, `Fjaðrárgljúfur_01`. No suitable one was found for `is-raudfeldsgja`, `is-gardar`, `is-hellulaug`. For `is-earth-lagoon` they show the old baths, rebuilt in 2026.
+**Photos for the places in the table below.** Found with a web search: **nobody has opened these pages or looked at the photos**. Check place, author and licence on each page.
+
+| Place | Page on Commons |
+|---|---|
+| `is-arnarstapi` | [Gatklettur, Arnarstapi, Iceland, 20240714 1334.jpg](https://commons.wikimedia.org/wiki/File:Gatklettur%2C_Arnarstapi%2C_Iceland%2C_20240714_1334.jpg) (ending .jpg assumed) |
+| `is-djupalonssandur` | [Dritvik - Djúpalónssandur 03 HDR.jpg](https://commons.wikimedia.org/wiki/File:Dritvik_-_Dj%C3%BApal%C3%B3nssandur_03_HDR.jpg) (ending .jpg assumed) |
+| `is-gardar` | [Beached ship, Skápadalur - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Beached_ship%2C_Sk%C3%A1padalur_-_panoramio.jpg) |
+| `is-hellulaug` | [Hellulaug 20150823 141102.jpg](https://commons.wikimedia.org/wiki/File:Hellulaug_20150823_141102.jpg) |
+| `is-kolugljufur` | [Kolugljúfur 16.jpg](https://commons.wikimedia.org/wiki/File:Koluglj%C3%BAfur_16.jpg) (ending .jpg assumed) |
+| `is-rjukandi` | [Rjukandi waterfall.jpg](https://commons.wikimedia.org/wiki/File:Rjukandi_waterfall.jpg) (ending .jpg assumed) |
+| `is-studlagil` | [Stuðlagil Canyon 1.jpg](https://commons.wikimedia.org/wiki/File:Stu%C3%B0lagil_Canyon_1.jpg) (ending .jpg assumed) |
+| `is-fjadrargljufur` | [Fjaðrárgljúfur 01.jpg](https://commons.wikimedia.org/wiki/File:Fja%C3%B0r%C3%A1rglj%C3%BAfur_01.jpg) (ending .jpg assumed) |
+| `is-sugandisey` | [Lighthouse on Sugandisey (Breiðafjörður) Iceland.JPG](https://commons.wikimedia.org/wiki/File:Lighthouse_on_Sugandisey_%28Brei%C3%B0afj%C3%B6r%C3%B0ur%29_Iceland.JPG) |
+| `is-drangsnes` | [Hottubs-Drangsnes.JPG](https://commons.wikimedia.org/wiki/File:Hottubs-Drangsnes.JPG) |
+| `is-borgarvirki` | [Borgarvirki fortifications Iceland.JPG](https://commons.wikimedia.org/wiki/File:Borgarvirki_fortifications_Iceland.JPG) |
+| `is-kalfshamarsvik` | [Kálfshamarsvík2010.jpg](https://commons.wikimedia.org/wiki/File:K%C3%A1lfshamarsv%C3%ADk2010.jpg) |
+| `is-glaumbaer` | [Una casa di torba vista da fuori. Glaumbær (9409193209).jpg](https://commons.wikimedia.org/wiki/File:Una_casa_di_torba_vista_da_fuori._Glaumb%C3%A6r_%289409193209%29.jpg) |
+| `is-hveravellir` | [Islanda- area geotermale Hveravellir.jpg](https://commons.wikimedia.org/wiki/File:Islanda-_area_geotermale_Hveravellir.jpg) |
+| `is-hjalparfoss` | [Hjálparfoss, Iceland, 20230501 1148 3883.jpg](https://commons.wikimedia.org/wiki/File:Hj%C3%A1lparfoss%2C_Iceland%2C_20230501_1148_3883.jpg) |
+| `is-hoffell` | none found for the hot tubs |
+| `is-highland-baths` | none found; perhaps in [Kerlingarfjöll](https://commons.wikimedia.org/wiki/Category:Kerlingarfj%C3%B6ll), subcategory Ásgarður |
+
+For `is-earth-lagoon` the known photos show the old baths, rebuilt in 2026.
 
 **Checks on what is in this branch:** validator, nothing refused; `prova-componi.js` 32 of 32; both trips at 390x844, five screens each, no errors. `prova-abbina.js` gives 21 of 22 here and 22 of 22 after `build.ps1` in a separate copy: only `sommario.json` is old. The coordinator runs `build.ps1`.
 
