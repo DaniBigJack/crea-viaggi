@@ -121,6 +121,8 @@ textarea.i{min-height:90px;resize:vertical}
 .planb b{font-family:Montserrat,sans-serif}
 .optbox{background:var(--bg);border-radius:14px;padding:12px;margin-top:8px}
 .optbox .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.dormi{background:var(--bg);border-radius:14px;padding:10px 12px;margin-top:8px}
+.stops .dormi p{font-size:14px}.stops .dormi p+p{margin-top:6px}.dormi b{color:var(--ink)}
 .optbox .alt{font-size:14px;margin:8px 0 0}
 .rsvp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .rsvp button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:700 14px Montserrat,sans-serif;cursor:pointer}
