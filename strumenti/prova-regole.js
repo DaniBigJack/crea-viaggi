@@ -64,6 +64,21 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   for (const [nome, cambi] of Object.entries(mal)) { const x = await crea(cambi); prova('non si crea: ' + nome, x === 'PERMISSION_DENIED', x); }
   prova('non si crea: codice corto, facile da indovinare', await crea({}, 'prova') === 'PERMISSION_DENIED');
 
+  // Chi ha solo il link prova a prendersi il viaggio: a riscriverlo, a toglierne un pezzo o a cancellarlo con una chiave sua
+  const va = B.codice(), mia = B.codice(), suo = `projects/demo-crea/databases/(default)/documents/viaggi/${va}`, ora = (...c) => c.map(fieldPath => ({ fieldPath, setToServerValue: 'REQUEST_TIME' })), scrivi = (...writes) => grezzo('POST', ':commit', { writes });
+  await D.crea(va, k, con);
+  const prima = JSON.stringify(await D.prendi(va)), altro = { ...buono, impronta: s(await B.impronta(mia)) }, tentativi = {
+    'riscriverlo con uno ben fatto': [{ update: { name: suo, fields: altro }, updateTransforms: ora('creato', 'aperto') }],
+    'toglierlo e rifarlo in un colpo solo': [{ delete: suo }, { update: { name: suo, fields: altro }, updateTransforms: ora('creato', 'aperto') }],
+    'togliere un pezzo': [{ update: { name: suo, fields: {} }, updateMask: { fieldPaths: ['persone'] } }],
+    'cancellarlo con chiave e impronta proprie': [{ update: { name: suo, fields: { impronta: s(await B.impronta(mia)), cancella: s(mia) } }, updateTransforms: ora('scade') }],
+    'spostare solo la scadenza': [{ update: { name: suo, fields: { scade: t(365 * g) } }, updateMask: { fieldPaths: ['scade'] } }],
+    'scrivere qualcosa sotto il viaggio': [{ update: { name: suo + '/note/x', fields: { a: s('b') } } }]
+  };
+  for (const [nome, w] of Object.entries(tentativi)) { const x = await scrivi(...w); prova('con il link non si può: ' + nome, x === 'PERMISSION_DENIED', x); }
+  prova('  e il viaggio è rimasto com\'era', JSON.stringify(await D.prendi(va)) === prima);
+  for (const [nome, cambi] of Object.entries({ 'a capo dopo il nome': { dest: s('croazia\n<img>') }, 'a capo dopo la data': { start: s('2027-06-12\nx') }, 'numero con la virgola': { r: { mapValue: { fields: { ...buono.r.mapValue.fields, mese: { doubleValue: 6.5 } } } } }, 'elenco al posto delle risposte': { r: { arrayValue: { values: [n(1)] } } }, 'testo enorme': { citta: s('a'.repeat(1e5)) } })) { const x = await crea(cambi); prova('non si crea: ' + nome, x === 'PERMISSION_DENIED', x); }
+
   // Apertura e scadenza
   const vecchio = async (aperto, scade) => { const x = B.codice(); await grezzo('PATCH', '/viaggi/' + x, { fields: { ...buono, impronta: s(await B.impronta(k)), creato: t(-300 * g), aperto: t(aperto), scade: t(scade) } }, 'owner'); return x; };
   const a = await vecchio(-200 * g, 165 * g);

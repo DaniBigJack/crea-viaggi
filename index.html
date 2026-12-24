@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin">
+<!-- Che cosa può caricare la pagina e dove può mandare dati: solo il nostro sito e i servizi scritti qui. Un servizio nuovo va aggiunto qui (e nella pagina sulla privacy), altrimenti il browser lo blocca. loader.js stringe ancora: apis.google.com e firebaseapp.com servono solo a ?daniele -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org https://s3.amazonaws.com/elevation-tiles-prod/; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://firestore.googleapis.com/v1/projects/trip-planner-dani/ https://api.met.no https://tiles.openfreemap.org https://s3.amazonaws.com/elevation-tiles-prod/ https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; worker-src 'self' blob:; child-src 'self' blob: https://trip-planner-dani.firebaseapp.com; frame-src https://trip-planner-dani.firebaseapp.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>I Viaggi di Daniele</title>

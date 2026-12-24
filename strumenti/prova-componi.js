@@ -219,6 +219,16 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const pv = x => V.pulito({ ...vIs, voli: x }).voli;
   prova('dal database: orari dei voli sbagliati si lasciano fuori', JSON.stringify(pv({ arrivo: '2027-07-11T01:30', rientro: '2027-07-21' })) === '{"arrivo":"2027-07-11T01:30","rientro":"2027-07-21"}' && [{ arrivo: '2027-07-10' }, { arrivo: '2027-07-13T10:00' }, { arrivo: '2027-07-10T25:00' }, { rientro: '2027-07-10T10:00' }, { rientro: '2028-07-10' }, { rientro: '<b>' }, 'x', [], { altro: 1 }, null].every(x => pv(x) === undefined), pv({ arrivo: '2027-07-10' }));
 
+  // La regola in cima a index.html (Content-Security-Policy): il browser blocca in silenzio quello che non c'è scritto, quindi i servizi dell'app devono esserci tutti
+  const radice = path.join(__dirname, '..'), testo = f => fs.readFileSync(path.join(radice, f), 'utf8'), pagina = testo('index.html');
+  const regola = Object.fromEntries((pagina.match(/Content-Security-Policy" content="([^"]+)"/)?.[1] || '').split('; ').map(x => [x.split(' ')[0], x.split(' ').slice(1)]));
+  const nostri = fs.readdirSync(radice).filter(f => f.endsWith('.js') && f !== 'sw.js'), codice = nostri.map(testo).join('\n'), FB = casa.FIREBASE;
+  const servizi = [...codice.matchAll(/fetch\(`(https:\/\/[^/`$]+)|_(?:STYLE|TILES) = '(https:\/\/[^/']+)/g)].map(x => x[1] || x[2]);
+  prova('sicurezza: ogni servizio che l\'app chiama è nella regola di index.html', servizi.length >= 3 && servizi.every(h => regola['connect-src'].some(x => x === h || x.startsWith(h + '/'))) && regola['connect-src'].includes(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/`) && regola['frame-src'].includes('https://' + FB.authDomain), servizi);
+  prova('  la regola blocca il codice scritto nella pagina e quello degli altri siti', regola['default-src']?.join() === "'none'" && regola['script-src'].join() === "'self',https://apis.google.com" && /script-src 'self'; worker-src/.test(testo('loader.js')), regola);
+  const attributi = [pagina, codice].join('\n').match(/<[a-z][^<>`]*\son[a-z]+=["'][^<>]*>|javascript:/g), scritti = pagina.match(/<script(?![^>]*\ssrc=)[^>]*>/g);
+  prova('  e quindi nell\'app non c\'è codice scritto dentro l\'HTML (onclick="…"): non partirebbe', !attributi && !scritti, [attributi, scritti]);
+
   // Con tante destinazioni le proposte restano veloci
   const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };
   let lento = 0; for (const rr of [{ mese: 0, giorni: 5, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }, { mese: 11, giorni: 5, budget: 0, clima: 2, selvaggio: 1, fatica: 1 }, { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 }, { mese: 2, giorni: 4, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }]) { const z = performance.now(); A.proponi(tante, rr).length || A.quasi(tante, rr); lento = Math.max(lento, performance.now() - z); }
