@@ -288,6 +288,24 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const attributi = [pagina, codice].join('\n').match(/<[a-z][^<>`]*\son[a-z]+=["'][^<>]*>|javascript:/g), scritti = pagina.match(/<script(?![^>]*\ssrc=)[^>]*>/g);
   prova('  e quindi nell\'app non c\'è codice scritto dentro l\'HTML (onclick="…"): non partirebbe', !attributi && !scritti, [attributi, scritti]);
 
+  // Ogni funzione chiamata esiste. Una spostata in un altro file (con(), il 24 dicembre 2026) rompeva la prima pagina solo a chi aveva già un viaggio
+  const note = new Set(`if for while switch catch return typeof await function async super import of in new void delete throw else do yield case
+    addEventListener removeEventListener matchMedia prompt scrollTo scrollBy requestAnimationFrame cancelAnimationFrame requestIdleCallback getComputedStyle require temaGet temaSet temaDark temaIcon creaPDF
+    not var min calc rgba rotate scale saturate contrast translate translateX translateY translateZ perspective rotateX rotateY rotateZ`.split(/\s+/)), orfane = [];
+  for (const f of nostri) {
+    const x = testo(f).replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
+    for (const [, n] of x.matchAll(/(?<![.\w$'"’àèéìòù-])([a-z_$][\w$]*)\(/g)) if (!note.has(n) && !(n in globalThis)) {
+      const N = n.replace(/\$/g, '\\$');
+      if (!new RegExp(`(?:function\\*?|const|let|var)\\s+${N}(?![\\w$])|(?<![\\w$.])${N}\\s*(?:=(?!=)|,|\\)|\\}|=>)|\\b${N}\\([^()]*\\)\\s*\\{`).test(x)) orfane.push(f + ': ' + n);
+    }
+  }
+  prova('ogni funzione chiamata esiste nel suo file, o è del browser', !orfane.length, [...new Set(orfane)]);
+
+  // Un aggiornamento si installa solo se arrivano tutti i file che le pagine caricano in fila: senza uno solo, il viaggio non si apre più
+  const core = testo('strumenti/sw-modello.js').match(/const CORE = \[(.*?)\];/)[1], soloDaniele = ['daniele.js', 'privacy.js'];
+  const caricati = [...new Set([...testo('loader.js').matchAll(/'([a-z-]+\.js)'/g)].map(m => m[1]))].filter(f => !soloDaniele.includes(f) && fs.existsSync(path.join(radice, f)));
+  prova('i file che le pagine caricano sono tutti indispensabili nel service worker', caricati.length > 10 && caricati.every(f => core.includes(`'./${f}'`)), caricati.filter(f => !core.includes(`'./${f}'`)));
+
   // Il link in un messaggio: l'immagine c'è, pesa poco (WhatsApp ne vuole una leggera) e niente toglie il codice dal link
   const og = Object.fromEntries([...pagina.matchAll(/<meta property="(og:[a-z:_]+)" content="([^"]*)"/g)].map(x => x.slice(1))), sito = 'https://danibigjack.github.io/crea-viaggi/', figura = path.join(dir, '..', (og['og:image'] || '').replace(sito, ''));
   prova('il link in un messaggio ha la sua immagine e il suo testo, uguali per tutti i viaggi', og['og:image']?.startsWith(sito) && fs.statSync(figura).size < 300e3 && og['og:title'] && og['og:description'] && !('og:url' in og) && !/rel="canonical"/.test(pagina), og);

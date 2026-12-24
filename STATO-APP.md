@@ -338,6 +338,16 @@ The keys of the ticks did not change, so nobody loses them. The example trip has
 
 **Reminders** (`promemoria()`): "Aggiungi al calendario" also writes, only for what has no tick, a day one week before each date, one a month before the trip and one a week before. They are days like the others in the file: the private link is never in it. They do not follow later ticks: whoever imports the file again gets the same events updated (same UID), if the calendar does so.
 
+### Without a network
+
+A trip opened once with a network opens again without one: days, stories, simple map, photos, last weather. Only the interactive map, the music and new weather need the network. Info says where we are ("Senza rete", `reteHTML()` in `app.js`): "Pronto senza rete", "Salvo le foto: 8 di 22", "Mancano 12 foto" with a button, or "Qui il viaggio non si salva" (private browsing).
+
+- `salvaTutto()` starts 4 seconds after the trip opens (before it was 15, and a short visit left no photos): waits for the service worker, then saves the photos, **nearest day first**, then the weather of the next days. With "data saver" on it does nothing by itself: the button does.
+- **Full phone:** the first thing thrown away is the interactive map (`creaviaggi-map`, the heaviest, it comes back by itself), then the photos stop. Never the days: `salvaCopia` in `viaggi.js` also deletes the map and tries again. The app asks the phone to keep its data (`storage.persist`) only when it is on the home screen.
+- **Updates:** a new version is installed only if every file that the pages load is there (`CORE` in `strumenti/sw-modello.js`; a test compares it with `loader.js`). Missing one, the phone keeps the old version, which works.
+- Tried in Chromium at 390x844: opened for 5 to 9 seconds and then offline (Iceland, Morocco), storage full (simulated), app updated with the network and trip opened without, also when the update came on the first page. **Not tried:** a real iPhone.
+- `T.todo` has a line "Aprire il viaggio su ogni telefono" (key `rete`, before leaving).
+
 ## Changing a created trip
 
 **Ready since 24 December 2026, switched off** (`CAMBIA = false` in `config.js`). With it, who created a trip can change the day of arrival, the flight times, how many people and the city, from Programma or Info ("Cambia i dettagli"), until the trip ends. The route and the six answers stay: for another month a new trip is needed. The link stays the same.
