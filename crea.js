@@ -5,7 +5,7 @@ const A = window.Abbina, C = window.Componi, O = window.Voli, V = window.Viaggi,
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const maiu = s => s[0].toUpperCase() + s.slice(1);
 const euro = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €';
-const gradi = n => n.toLocaleString('it-IT') + ' °C';
+const gradi = n => n.toLocaleString('it-IT') + '\u00a0°C';
 const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m % 60; return [o && o + ' h', r && r + ' min'].filter(Boolean).join(' '); };
 
 const leggi = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });

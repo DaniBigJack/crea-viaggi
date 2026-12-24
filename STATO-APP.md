@@ -43,6 +43,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - "Sono flessibile" is `mese: 0`, only in the questions. `flessibile()` in `abbina.js` tries every month of a route and keeps the best; the person can change it in the preview. A created trip always has the real month, plus `flessibile: true`.
 - `persone` (1 to 12) and `citta` (a key of `CITTA` in `abbina.js`) are asked in the preview, after the choice. They may be missing: older trips, or "Un'altra, o non lo so ancora". They go in the things to book and in the total cost, when the cost per day is known. The app has no flight data and says so.
 - `abbina.js`: from six answers to proposals. Calculations only. Reads only `catalogo/sommario.json`, so the app opens fast with any number of destinations.
+- `scena.js`: the photo behind the questions. See "The look".
 - `crea.js`: questions, proposals, preview, "Quando parti?", "I tuoi viaggi".
 - `database.js`: created trips in Firestore, through its web service (no library). `config.js`: which Firebase project (public values).
 - `viaggi.js`: the old address (`destination.route.date.answers`), the list on this phone, the offline copy.
@@ -92,6 +93,18 @@ Still to do:
 - For phase 5: the map comes from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 - With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". Many people will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
+
+## The look
+
+Asked by Daniele on 24 December 2026 ("more visually satisfying, catchier"). **Ready on `claude/project-thread-zf8j5h`, not online:** Daniele sees before and after pictures first and chooses.
+
+- Each question has a photo to the top of the screen and the choices at the bottom, near the thumb. `possibili()` in `crea.js` picks the photos: covers of routes that still fit the answers given before (month, then days); behind the last question, the trips about to be proposed. The slider "Selvaggio o comodo?" shows a route as wild as the value chosen (`wild`).
+- `scena.js` has one element that moves from one question to the next, so photos fade. At most six photos for each question, a new one every five seconds; none change by themselves with "reduce motion". Without network it stays blue. The place and the author are always written.
+- Only covers in `sommario.json` are used, so new destinations enter by themselves. `APRE` is a short list of bright covers to start with; a missing name does no harm.
+- Photos are 1024 pixels wide: do not make them fill a whole phone screen, they would look soft.
+- Preview: photo to the top, one photo for each day (the first place of the day with a photo not used yet), all the authors under the list. "Il più adatto a te" is only on a first proposal with more points than the second.
+- Computers (from 900 px): photo on the left, choices on the right; proposals side by side.
+- Checked on 24 December 2026: 390, 320, 820 and 1440 px, phone turned sideways, light and dark, without photos, reduced motion, variants, back to the proposals at the same point, a trip created. Not tried: a real iPhone.
 
 ## Flights and nights
 
