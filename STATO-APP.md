@@ -18,12 +18,12 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 
 Destinations are not a phase: they are worldwide and grow all the time, in the catalogue chat. One that is missing is built on request, with the same checks as the others and Daniele's review before it goes online.
 
-### Phase 3, part 3: what is missing
+### Phase 3, part 3: what was missing
 
 Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 2026: first the questions and the places visited, then "Chiedi a Daniele", then the PDF, then a full check. Each one is shown to Daniele before it goes online.
 
-1. **Questions, people, city, places visited: built and tested on branch `claude/project-thread-myn3t9`, not online.** Two steps are left, in this order: Daniele pastes the new `strumenti/regole-database.rules` in the console (the online app keeps working with them), then the branch goes on `main` with their ok. In the other order nobody can create a trip.
-2. "Chiedi a Daniele": a message with the link of the trip. It was in phase 5; it must be ready before the test. The message goes to WhatsApp (Daniele, 24 December 2026). This repository is public: the number must not be in it. When no trip fits, the same button asks for a missing destination.
+1. "Sono flessibile", number of people, departure city, places visited or from sources: **online since 24 December 2026**. The new database rules were pasted by Daniele first, and checked with test trips on the real database.
+2. **Next:** "Chiedi a Daniele": a message with the link of the trip. It was in phase 5; it must be ready before the test. The message goes to WhatsApp (Daniele, 24 December 2026). This repository is public: the number must not be in it. When no trip fits, the same button asks for a missing destination.
 3. The PDF of a trip.
 4. A full check, and a try on Daniele's iPhone.
 
