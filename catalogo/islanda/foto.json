@@ -256,6 +256,46 @@
       "url": "https://www.flickr.com/photos/giuseppemilo/34443306951",
       "w": 1023,
       "h": 682
+    },
+    "kolugljufur": {
+      "author": "Arian Zwegers",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/azwegers/6797788091",
+      "w": 1024,
+      "h": 683
+    },
+    "strokkur": {
+      "author": "Bernd Thaller",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/bernd_thaller/29976767797",
+      "w": 1024,
+      "h": 633
+    },
+    "grabrok": {
+      "author": "Luc Coekaerts",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://www.flickr.com/photos/92947007@N03/27069623357",
+      "w": 1024,
+      "h": 683
+    },
+    "grjotagja": {
+      "author": "Rob Oo",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.flickr.com/photos/105105658@N03/14449860521",
+      "w": 1024,
+      "h": 683
+    },
+    "ondverdarnes": {
+      "author": "Navin75",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/navin75/23384960555",
+      "w": 1024,
+      "h": 683
     }
   }
 }
