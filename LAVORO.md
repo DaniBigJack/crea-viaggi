@@ -19,7 +19,7 @@ A web app in Italian. A person answers six questions (month, days, budget, clima
 | Edits | `*.js`, `*.css`, `index.html`, `strumenti/build.ps1`, `strumenti/sw-modello.js`, `strumenti/prova-abbina.js`, `strumenti/prova-componi.js`, `matching` in `catalogo/regole.json`, `STATO-APP.md` | `catalogo/<destination>/`, `catalogo/indice.json`, the rest of `catalogo/regole.json`, `catalogo/FORMATO.md`, `strumenti/valida.ps1`, `strumenti/prova-valida.ps1`, `strumenti/tempi.ps1`, `STATO-CATALOGO.md` |
 | Never edits | Destination folders, format, validator | App code |
 
-The chats cannot talk to each other. If you need something from the other area, write it under "Requests to the other chat" in **your own** state file and tell Daniele. At the start of each chat read the requests in the other file too.
+Since 24 December 2026 the overview chat (this account) and the app chat talk through the **mailbox**: branch `claude/posta`, rules in its `LEGGIMI.md`. Read your file there at the start of a chat and before publishing. Long lists of requests stay under "Requests to the other chat" in **your own** state file; the mailbox says that they are there. Daniele does not carry messages any more.
 `sw.js` and `catalogo/sommario.json` are generated: never edit them by hand.
 The app must understand everything `FORMATO.md` allows. A format change goes online only after the app can read it.
 
@@ -31,7 +31,7 @@ The app must understand everything `FORMATO.md` allows. A format change goes onl
 
 ## Publishing
 
-Ask Daniele before the first publication of something new. Only one chat publishes at a time.
+**On 24 December 2026 Daniele gave the overview chat the lead and permission to work completely on its own, publishing included: do not wait for their ok.** Publish when all the checks below pass, then tell them what is new. The app chat does the same once Daniele has told it so in its own chat. Only one chat publishes at a time.
 
 1. `git fetch origin main` and merge it into your branch. For a conflict in `sw.js` or `sommario.json`, take either version: step 2 writes them again.
 2. `strumenti/build.ps1` (checks the catalogue, writes the generated files).

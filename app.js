@@ -13,6 +13,7 @@ const $ = s => document.querySelector(s);
 // ——— utilità ———
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const iso = dt => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+const prepA = s => /^[aàáâåä]/i.test(s) ? 'ad' : 'a';   // come in abbina.js, che nel viaggio d'esempio non c'è
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const fmtD = s => pd(s).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'long' });
 const fmtS = s => pd(s).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
@@ -264,6 +265,13 @@ function optBox(o) {
   <div class="rsvp" role="group" aria-label="La fate?">${[['si', 'Sì'], ['forse', 'Forse'], ['no', 'No']].map(([v, t]) => `<button type="button" class="${v}" data-act="opz" data-opt="${esc(o.id)}" data-v="${v}" aria-pressed="${scelta(o.id) === v}">${t}</button>`).join('')}</div>
   <p class="alt">${esc(o.alt)}</p></div>`;
 }
+// Sotto la notte: la zona dove cercare da dormire. I pezzi [etichetta, testo] li usa anche il PDF. Manca nel viaggio d'esempio
+const lettoRighe = l => l.manca ? [['Dove dormire:', 'non abbiamo ancora controllato quale zona conviene.']] : [
+  ['Dove dormire:', l.zona + (l.ancora ? ', come la notte prima.' : '.') + (l.perche ? ' ' + l.perche : '')],
+  l.solo && ['Il posto:', l.solo + '.'], l.presto && ['Prenotate presto:', 'in questo periodo i letti si prenotano con largo anticipo.'],
+  l.evita && ['Da evitare:', l.evita], l.attenti && ['Attenzione:', l.attenti], l.parcheggio && ['Parcheggio:', l.parcheggio]
+].filter(Boolean);
+const lettoHTML = l => `<div class="dormi">${lettoRighe(l).map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('')}</div>`;
 function dayHTML(d, i) {
   const s = sun(d.d, d.ll[0], d.ll[1]), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
   const li = (x, j) => {
@@ -274,14 +282,14 @@ function dayHTML(d, i) {
     ${x.s && x.why ? `<p class="verif"><b>Da verificare:</b> ${esc(x.why)}</p>` : ''}
     ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(x.da || x.ll)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}</div></li>`;
   };
-  return `<div class="day" id="day-${i}">${cover(d)}<div class="dayin"><h3>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${fmtD(d.d)}${d.base ? ' · si dorme a <b>' + esc(d.base) + '</b>' : ''}</p>
+  return `<div class="day" id="day-${i}">${cover(d)}<div class="dayin"><h3>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${fmtD(d.d)}${d.base ? ` · si dorme ${prepA(d.base)} <b>` + esc(d.base) + '</b>' : ''}</p>
   <div class="facts${d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}<div><small>Tramonto</small><b>${s.set}</b></div><div><small>Luce</small><b>${s.len}</b></div></div>
   ${d.rit && d.rit.dove ? `<p class="small mute prep">${esc(d.rit.dove)}.</p>` : ''}
   ${d.lungo ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.lungo)}</p>` : ''}
   ${meteoSlot(i)}
   ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso del giorno in Google Maps</a>`}
   <ol class="stops">${d.stops.map(li).join('')}
-  ${d.base ? `<li class="base"><span class="n">Notte a ${esc(d.base)}</span><p>Alba ${s.rise}${d.drive ? ` · guida del giorno ${esc(d.drive)}${kmTxt(d)}` : ''}</p></li>` : ''}</ol>
+  ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>Alba ${s.rise}${d.drive ? ` · guida del giorno ${esc(d.drive)}${kmTxt(d)}` : ''}</p>${d.letto ? lettoHTML(d.letto) : ''}</li>` : ''}</ol>
   ${d.b ? `<div class="planb"><b>Piano B.</b> ${esc(d.b)}</div>` : ''}
   ${facts.length ? `<div class="fact"><span class="hand">Lo sapevi?</span><p>${esc(facts[fi])}</p>${facts.length > 1 ? `<button type="button" data-act="fact" data-i="${i}">Un'altra curiosità →</button>` : ''}</div>` : ''}</div></div>`;
 }
@@ -299,7 +307,7 @@ function renderProg() {
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}
   ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b>${T.voli.cambiato ? '<p class="small avv"><b>Il programma è cambiato</b> dall\'ultima volta che lo avete aperto: abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>' : ''}<ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}</div>` : ''}
   ${opts.length ? `<h2>Attività facoltative</h2>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true">›</span></a>`; }).join('')}` : ''}
-  <h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${cover(d, 'thumb')}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? 'Notte a ' + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Rientro'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>
+  <h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${cover(d, 'thumb')}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>
   <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
 }
 
@@ -363,6 +371,7 @@ function gmFail(why) {
   $('#gmap').hidden = true; $('#map').style.display = '';
   $('#gmnote').textContent = why || 'La mappa interattiva ha bisogno della rete: intanto ecco la mappa disegnata, che funziona sempre.';
   $('#gmnote').hidden = false;
+  mapTesti();
 }
 async function renderLiveMap() {
   const box = $('#gmap');
@@ -381,12 +390,13 @@ async function renderLiveMap() {
   gm.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
   gm.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), 'top-right');
   gm.addControl(new Gm3D(), 'top-right');
+  box.insertAdjacentHTML('beforeend', '<p class="gmwait sopra">Carico la mappa…</p>');
   gm.on('load', gmSetup);
   gm.on('error', () => { if (gmState === 'loading' && !gm.isStyleLoaded()) gmFail(); });
   setTimeout(() => { if (gmState === 'loading') gmFail(); }, 20000);
 }
 function gmSetup() {
-  gmState = 'ok';
+  gmState = 'ok'; $('#gmap .gmwait')?.remove();
   // Nomi in italiano dove la mappa li ha (Zagabria, Copenaghen…), altrimenti quelli locali
   for (const l of gm.getStyle().layers) if (l.type === 'symbol' && l.layout && /name/.test(JSON.stringify(l.layout['text-field'] || ''))) { try { gm.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:it'], ['get', 'name:latin'], ['get', 'name']]); } catch (e) {} }
   const g = gmData();
@@ -403,9 +413,9 @@ function gmSetup() {
   DAYS.forEach((d, i) => {
     if (!d.base || seen.has(d.base)) return; seen.add(d.base);
     const el = document.createElement('button'); el.type = 'button'; el.className = 'gmbase'; el.innerHTML = `<i></i><span>${esc(d.base.split(' /')[0])}</span>`;
-    el.setAttribute('aria-label', 'Si dorme a ' + d.base);
+    el.setAttribute('aria-label', `Si dorme ${prepA(d.base)} ${d.base}`);
     el.onclick = ev => { ev.stopPropagation(); const nights = DAYS.map((x, k) => x.base === d.base ? k : -1).filter(k => k >= 0);
-      new maplibregl.Popup({ offset: 14, maxWidth: '260px' }).setLngLat(lonlat(d.ll)).setHTML(`<b>Si dorme a ${esc(d.base)}</b><small>${nights.map(k => fmtD(DAYS[k].d)).join(', ')}</small><div class="row"><a class="btn sec" href="${gmaps(d.ll)}" target="_blank" rel="noopener">Portami lì</a><button class="btn sec" type="button" data-act="msel" data-i="${nights[0]}">Il giorno</button></div>`).addTo(gm); };
+      new maplibregl.Popup({ offset: 14, maxWidth: '260px' }).setLngLat(lonlat(d.ll)).setHTML(`<b>Si dorme ${prepA(d.base)} ${esc(d.base)}</b><small>${nights.map(k => fmtD(DAYS[k].d)).join(', ')}</small><div class="row"><a class="btn sec" href="${gmaps(d.ll)}" target="_blank" rel="noopener">Portami lì</a><button class="btn sec" type="button" data-act="msel" data-i="${nights[0]}">Il giorno</button></div>`).addTo(gm); };
     gmBaseMk.push(new maplibregl.Marker({ element: el, anchor: 'left', offset: [-7, 0] }).setLngLat(lonlat(d.ll)).addTo(gm));
   });
   gm.on('click', 'stops', e => {
@@ -443,13 +453,19 @@ function renderMap() {
   tmp.innerHTML = mapSVG(msel, null, w); const s = tmp.firstElementChild;
   m.setAttribute('viewBox', s.getAttribute('viewBox')); m.innerHTML = s.innerHTML;
   const live = mapLive() && gmState !== 'fail';
-  $('#mlegend').textContent = live
-    ? 'Pizzica per ingrandire, trascina con due dita per inclinare, "3D" per vedere montagne e fiordi. Arancio: dove si dorme. Blu: tappe (gialle se timbrate, azzurre se facoltative). Tocca una tappa per i dettagli e "Portami lì".'
-    : 'Quadrati arancio: dove si dorme. Punti blu: tappe. Punti gialli: tappe già timbrate. La linea tratteggiata collega le tappe in ordine, non segue le strade. Tocca un giorno per ingrandire.';
-  $('#mmode').innerHTML = webglOK() ? `<button class="lnk" type="button" data-act="mapmode">${mapLive() ? 'Usa la mappa semplice (funziona anche senza rete)' : 'Usa la mappa interattiva'}</button>` : '';
+  mapTesti();
   if (live) renderLiveMap(); else { $('#gmap').hidden = true; m.style.display = ''; }
   $('#mlist').innerHTML = msel == null ? '' : dayHTML(DAYS[msel], msel);
   $('#mpass').innerHTML = passHTML();
+}
+// Le parole sotto la mappa: seguono quella che si vede davvero
+function mapTesti() {
+  const live = mapLive() && gmState !== 'fail';
+  if (!mapLive()) $('#gmnote').hidden = true;
+  $('#mlegend').textContent = live
+    ? 'Pizzica per ingrandire, trascina con due dita per inclinare, "3D" per vedere montagne e fiordi. Arancio: dove si dorme. Blu: tappe (gialle se timbrate, azzurre se facoltative). Tocca una tappa per i dettagli e "Portami lì".'
+    : 'Quadrati arancio: dove si dorme. Punti blu: tappe. Punti gialli: tappe già timbrate. La linea tratteggiata collega le tappe in ordine, non segue le strade. Tocca un giorno per ingrandire.';
+  $('#mmode').innerHTML = webglOK() ? `<button class="lnk" type="button" data-act="mapmode">${live ? 'Usa la mappa semplice (funziona anche senza rete)' : mapLive() ? 'Riprova la mappa interattiva' : 'Usa la mappa interattiva'}</button>` : '';
 }
 
 // ——— Immagine da storia (1080×1920) da condividere su Instagram o WhatsApp ———
@@ -464,7 +480,7 @@ async function storyShare({ img, kicker, title, line, file, cr }) {
     let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(8,20,30,.55)'); g.addColorStop(.22, 'rgba(8,20,30,0)'); g.addColorStop(.5, 'rgba(8,20,30,.1)'); g.addColorStop(1, 'rgba(8,20,30,.92)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     try { const lg = await load('logo.png'); x.save(); x.beginPath(); x.arc(130, 150, 62, 0, 7); x.clip(); x.drawImage(lg, 68, 88, 124, 124); x.restore(); } catch (e) {}
     x.fillStyle = '#fff'; x.font = '800 44px Montserrat, sans-serif'; x.textBaseline = 'middle'; x.fillText(T.titolo, 222, 132);
-    x.font = '600 34px Montserrat, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(VIAGGIO.date || '', 222, 182);
+    x.font = '600 34px Montserrat, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(T.motto || '', 222, 182);
     const wrap = (t, max) => { const out = []; let ln = ''; for (const w of String(t).split(' ')) { const tr = ln ? ln + ' ' + w : w; if (x.measureText(tr).width > max && ln) { out.push(ln); ln = w; } else ln = tr; } if (ln) out.push(ln); return out; };
     x.textBaseline = 'alphabetic'; let y = H - 230;
     x.font = '600 40px Montserrat, sans-serif'; const L3 = line ? wrap(line, W - 160) : [];
@@ -477,10 +493,16 @@ async function storyShare({ img, kicker, title, line, file, cr }) {
     x.fillStyle = '#e4682b'; x.fillRect(80, H - 150, 120, 10);
     if (cr) { x.font = '400 24px "Open Sans", sans-serif'; x.fillStyle = 'rgba(255,255,255,.7)'; x.textAlign = 'right'; x.fillText(`Foto: ${cr.a} · ${cr.l}`.slice(0, 80), W - 60, H - 60); x.textAlign = 'left'; }
     const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9)), f = new File([blob], (file || 'storia') + '.jpg', { type: 'image/jpeg' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: T.titolo }); } catch (e) { if (e.name !== 'AbortError') throw e; } }
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: T.titolo }); } catch (e) { if (e.name === 'NotAllowedError') storyPronta(f); else if (e.name !== 'AbortError') throw e; } }
     else { const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Immagine salvata: la trovi nei download'); }
   } catch (e) { console.warn(e); toast('Non sono riuscito a preparare l\'immagine'); }
 }
+// iPhone apre il menu solo subito dopo un tocco: se preparare l'immagine ha richiesto troppo, si tocca ancora
+function storyPronta(f) {
+  sheet('L\'immagine è pronta', '<button class="btn wide" type="button" data-manda>Salva o manda</button>', { mount: (b, chiudi) => { b.querySelector('[data-manda]').onclick = () => navigator.share({ files: [f], title: T.titolo }).then(chiudi, e => { if (e.name !== 'AbortError') toast('Non si apre: riprova'); }); } });
+}
+// La storia di un luogo, da Scopri
+const storyPlace = k => { const s = SC.find(x => x.k === k); if (s) storyShare({ img: imgURL(s.k), kicker: `Giorno ${s.day + 1} · ${s.hook}`, title: s.n, file: s.k, cr: s.cr }); };
 // ——— Il viaggio in PDF: si prepara sul telefono. Le parti pesanti (pdf.js e la libreria) si caricano solo qui ———
 const script = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); ko(new Error(src)); }; document.head.appendChild(s); });
 function pdfSheet() {
@@ -490,7 +512,7 @@ function pdfSheet() {
       try {
         if (!window.jspdf) await script('vendor/jspdf-4.2.1/jspdf.umd.min.js');
         if (!window.creaPDF) await script('pdf.js');
-        const blob = await creaPDF({ T, SC, link: new URL(location.search || './', location.href).href, img: imgURL, mapSVG: w => mapSVG(null, 'hero', w), percorso: routeURL, data: fmtD, date: dayRange(), km: kmFmt, kmTot: kmTot() });
+        const blob = await creaPDF({ T, SC, link: new URL(location.search || './', location.href).href, img: imgURL, mapSVG: w => mapSVG(null, 'hero', w), percorso: routeURL, letto: lettoRighe, prepA, data: fmtD, date: dayRange(), km: kmFmt, kmTot: kmTot() });
         const nome = T.titolo.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '') + '.pdf', f = new File([blob], nome, { type: 'application/pdf' }), url = URL.createObjectURL(blob), manda = navigator.canShare?.({ files: [f] });
         // iPhone apre il menu per salvare o mandare solo subito dopo un tocco: per questo c'è un pulsante, e non parte da solo
         box.innerHTML = `<p><b>Il PDF è pronto</b> <span class="mute">(${(blob.size / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB)</span></p><div class="row">${manda ? '<button class="btn" type="button" data-manda>Salva o manda</button>' : ''}<a class="btn${manda ? ' sec' : ''}" href="${url}" download="${esc(nome)}">Scarica</a></div>`;
@@ -522,7 +544,7 @@ function calendarExport() {
   DAYS.forEach((d, i) => {
     const stops = d.stops.map(x => (x.h ? x.h + ' ' : '') + x.n).join('\n');
     L.push('BEGIN:VEVENT', `UID:${T.id}-g${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(d.d), 'DTEND;VALUE=DATE:' + d8(next(d.d)),
-      'SUMMARY:' + txt(`${T.titolo} · G${i + 1} ${d.t}`), 'DESCRIPTION:' + txt(stops + (d.base ? '\nSi dorme a ' + d.base : '')), ...(d.base ? ['LOCATION:' + txt(d.base)] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+      'SUMMARY:' + txt(`${T.titolo} · G${i + 1} ${d.t}`), 'DESCRIPTION:' + txt(stops + (d.base ? `\nSi dorme ${prepA(d.base)} ${d.base}` : '')), ...(d.base ? ['LOCATION:' + txt(d.base)] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
     const r = d.rit;
     if (r && r.h) { const st = zoned(d.d, r.h); L.push('BEGIN:VEVENT', `UID:${T.id}-r${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART:' + utc(st), 'DTEND:' + utc(st + 15 * 6e4), 'SUMMARY:' + txt('Partenza: ' + d.t), 'DESCRIPTION:' + txt(r.dove || ''), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt('Partenza tra 30 minuti'), 'END:VALARM', 'END:VEVENT'); }
   });
@@ -652,9 +674,9 @@ function renderInfo() {
   else if (T.ingresso === null) h += `<h2>Entrare${inP}</h2><p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>`;
   if ((T.sapere || []).length) h += `<h2>Buono a sapersi</h2><ul class="tips">${T.sapere.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   h += `<h2>Valigia</h2>${listaTodo('bag', T.valigia)}`;
-  h += `<h2>Emergenze${inP}</h2><div class="grid2">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`;
+  h += `<h2>Emergenze${inP}</h2><div class="grid2">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`;
   if (T.guida.length) h += `<h2>Guidare${inP}</h2><ul class="tips">${T.guida.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  if (!EURO) h += `<h2>Cambio</h2><div class="box conv"><div><label for="nok">${esc(T.valuta.nome || VAL)} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`;
+  if (!EURO) h += `<h2>Cambio</h2><div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`;
   if (T.frasi.length) h += `<h2>Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}</h2><ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>`;
   h += chiediHTML();
   h += `<h2>Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
@@ -741,7 +763,7 @@ document.addEventListener('click', async e => {
       go(); break;
     }
     case 'msel': msel = a.dataset.i === '' ? null : i; if (location.hash !== '#mappa') location.hash = '#mappa'; renderMap(); break;
-    case 'mapmode': ls('mapmode', mapLive() ? 'svg' : 'live'); if (!mapLive() && gm) { gm.remove(); gm = null; gmState = 'idle'; gmBaseMk = []; } if (mapLive()) gmState = 'idle'; renderMap(); break;
+    case 'mapmode': if (mapLive() && gmState === 'fail') { gmState = 'idle'; $('#gmnote').hidden = true; renderMap(); break; } ls('mapmode', mapLive() ? 'svg' : 'live'); if (!mapLive() && gm) { gm.remove(); gm = null; gmState = 'idle'; gmBaseMk = []; } if (mapLive()) gmState = 'idle'; renderMap(); break;
     case 'story': storyPlace(a.dataset.k); break;
     case 'ics': calendarExport(); break;
     case 'pdf': pdfSheet(); break;

@@ -39,7 +39,7 @@ function mappa(svg, w) {
 }
 
 // d: quello che serve da app.js (vedi pdfSheet)
-window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, data, date, km, kmTot }) {
+window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, prepA, data, date, km, kmTot }) {
   const font = await Promise.all(FONT.map(async ([f]) => {
     const r = await fetch(LIB + f + '.ttf'); if (!r.ok) throw new Error(f + ' ' + r.status);
     let s = ''; const b = new Uint8Array(await r.arrayBuffer()); for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
@@ -110,7 +110,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, data, dat
     doc.setFillColor(CHIARO); const alto = doc.setFont('titoli', 'normal').setFontSize(13).splitTextToSize(pulito(`Giorno ${i + 1} · ${d.t}`), LARGO - 10).length * 6.5 + 7;
     doc.rect(MX, y, LARGO, alto, 'F'); doc.setFillColor(BLU); doc.rect(MX, y, 1.6, alto, 'F');
     y += 1; par({ t: `Giorno ${i + 1} · ${d.t}`, f: 'titoli' }, { x: MX + 5, w: LARGO - 10, dim: 13, col: BLU, dopo: 0 });
-    par([data(d.d), d.base ? 'si dorme a ' + d.base : d.notte && 'notte ' + d.notte, d.drive && 'guida ' + d.drive, d.km && `circa ${km(d.km)} km`].filter(Boolean).join(' · '), { x: MX + 5, w: LARGO - 10, dim: 9, col: GRIGIO, dopo: 3.5 });
+    par([data(d.d), d.base ? `si dorme ${prepA(d.base)} ${d.base}` : d.notte && 'notte ' + d.notte, d.drive && 'guida ' + d.drive, d.km && `circa ${km(d.km)} km`].filter(Boolean).join(' · '), { x: MX + 5, w: LARGO - 10, dim: 9, col: GRIGIO, dopo: 3.5 });
     if (d.lungo) par([{ t: 'Giornata lunga:', b: 1, col: ROSSO }, { t: d.lungo }], { dim: 9 });
     for (const s of d.stops) {
       const f = s.foto && piccole[s.foto];
@@ -131,6 +131,11 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, data, dat
         y += 2; if (f && doc.getNumberOfPages() === pg) y = Math.max(y, su + fh + 4);
       });
     }
+    if (d.letto) intero(() => {
+      par([{ t: `Notte ${prepA(d.base)} ${d.base}`, b: 1 }], { x: FX, w: FW, dim: 11, dopo: .3 });
+      for (const [a, b] of letto(d.letto)) par([{ t: a, b: 1 }, { t: b }], { x: FX, w: FW, dim: 9, dopo: .5 });
+      y += 2;
+    });
     intero(() => {
       if (d.b) par([{ t: 'Piano B.', b: 1, col: ARANCIO }, { t: d.b }], { dim: 9.5 });
       if (d.strada !== false) par({ t: 'Percorso del giorno in Google Maps', b: 1 }, { dim: 9, col: BLU, url: percorso(i), dopo: 2 });
