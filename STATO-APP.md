@@ -121,6 +121,8 @@ Good to know:
 
 The new database rules (`voli`, `variante`) were pasted by Daniele on 24 December 2026 and tried with a test trip on the real database.
 
+Decided by Daniele on 24 December 2026: the flight times stay online during the test with friends. Anything new about flights is published only after Daniele has read the friends' comments.
+
 Next: 10 with `to_town`, 6 and 7, then 9 and 11, in a new chat.
 
 ## Requests to the other chat
