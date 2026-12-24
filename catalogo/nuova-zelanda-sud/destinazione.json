@@ -1,0 +1,580 @@
+{
+  "format": 2,
+  "id": "nuova-zelanda-sud",
+  "name": "Nuova Zelanda, Isola del Sud",
+  "country": "Nuova Zelanda",
+  "continent": "oceania",
+  "language": "inglese e māori",
+  "thanks": "Kia ora!",
+  "timezone": "Pacific/Auckland",
+  "currency": {
+    "code": "NZD",
+    "symbol": "NZ$",
+    "name": "dollaro neozelandese",
+    "per_eur": 1.99,
+    "checked_at": "2026-12-23",
+    "sources": [
+      "https://open.er-api.com/v6/latest/EUR"
+    ]
+  },
+  "text": "Ghiacciai e fiordi, laghi turchesi, foreste di felci, balene e spiagge dorate. Un viaggio in auto dall'altra parte del mondo, da novembre ad aprile, quando laggiù è estate.",
+  "cover": "hooker",
+  "categories": {
+    "citta": "Città",
+    "montagna": "Montagna",
+    "lago": "Lago",
+    "fiordo": "Fiordo",
+    "ghiacciaio": "Ghiacciaio",
+    "cascata": "Cascata",
+    "costa": "Costa",
+    "spiaggia": "Spiaggia",
+    "gola": "Gola",
+    "animali": "Animali",
+    "storia": "Storia",
+    "stelle": "Stelle",
+    "grotta": "Grotta",
+    "strada": "Strada panoramica",
+    "natura": "Natura"
+  },
+  "counters": [
+    [
+      "ghiacciai",
+      [
+        "ghiacciaio"
+      ]
+    ],
+    [
+      "laghi",
+      [
+        "lago"
+      ]
+    ],
+    [
+      "incontri con gli animali",
+      [
+        "animali"
+      ]
+    ],
+    [
+      "soste sul mare",
+      [
+        "costa",
+        "spiaggia"
+      ]
+    ]
+  ],
+  "labels": [
+    [
+      "Christchurch",
+      -43.531,
+      172.627,
+      "c"
+    ],
+    [
+      "Queenstown",
+      -45.031,
+      168.663,
+      "c"
+    ],
+    [
+      "Dunedin",
+      -45.874,
+      170.504,
+      "c"
+    ],
+    [
+      "Kaikōura",
+      -42.4,
+      173.68,
+      "c"
+    ],
+    [
+      "Milford Sound",
+      -44.672,
+      167.926,
+      "c"
+    ],
+    [
+      "Hokitika",
+      -42.716,
+      170.968,
+      "c"
+    ]
+  ],
+  "airports": [
+    {
+      "code": "CHC",
+      "name": "Christchurch",
+      "ll": [
+        -43.4894,
+        172.5322
+      ]
+    },
+    {
+      "code": "ZQN",
+      "name": "Queenstown",
+      "ll": [
+        -45.0211,
+        168.7392
+      ]
+    },
+    {
+      "code": "DUD",
+      "name": "Dunedin",
+      "ll": [
+        -45.9281,
+        170.1983
+      ]
+    },
+    {
+      "code": "NSN",
+      "name": "Nelson",
+      "ll": [
+        -41.2983,
+        173.2211
+      ]
+    }
+  ],
+  "bases": [
+    {
+      "id": "christchurch",
+      "name": "Christchurch",
+      "ll": [
+        -43.5312,
+        172.6273
+      ]
+    },
+    {
+      "id": "kaikoura",
+      "name": "Kaikōura",
+      "ll": [
+        -42.4001,
+        173.6795
+      ]
+    },
+    {
+      "id": "kaiteriteri",
+      "name": "Kaiteriteri",
+      "ll": [
+        -41.0367,
+        173.0171
+      ]
+    },
+    {
+      "id": "punakaiki",
+      "name": "Punakaiki",
+      "ll": [
+        -42.1083,
+        171.3361
+      ]
+    },
+    {
+      "id": "hokitika",
+      "name": "Hokitika",
+      "ll": [
+        -42.7156,
+        170.9681
+      ]
+    },
+    {
+      "id": "franz-josef",
+      "name": "Franz Josef",
+      "ll": [
+        -43.388,
+        170.1833
+      ]
+    },
+    {
+      "id": "wanaka",
+      "name": "Wānaka",
+      "ll": [
+        -44.6966,
+        169.1318
+      ]
+    },
+    {
+      "id": "queenstown",
+      "name": "Queenstown",
+      "ll": [
+        -45.0311,
+        168.6625
+      ]
+    },
+    {
+      "id": "te-anau",
+      "name": "Te Anau",
+      "ll": [
+        -45.4167,
+        167.7167
+      ]
+    },
+    {
+      "id": "dunedin",
+      "name": "Dunedin",
+      "ll": [
+        -45.8742,
+        170.5036
+      ]
+    },
+    {
+      "id": "oamaru",
+      "name": "Oamaru",
+      "ll": [
+        -45.098,
+        170.971
+      ]
+    },
+    {
+      "id": "aoraki",
+      "name": "Aoraki / Mount Cook",
+      "ll": [
+        -43.734,
+        170.096
+      ]
+    },
+    {
+      "id": "tekapo",
+      "name": "Lake Tekapo",
+      "ll": [
+        -44.0035,
+        170.4827
+      ]
+    }
+  ],
+  "climate": {
+    "base": "christchurch",
+    "tmax_c": [
+      23,
+      22,
+      20,
+      17,
+      15,
+      12,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21
+    ],
+    "tmin_c": [
+      12,
+      12,
+      10,
+      7,
+      4,
+      1,
+      1,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "years": "1991–2020",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Christchurch"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "good_to_know": [
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Le stagioni sono rovesciate: dicembre, gennaio e febbraio sono estate, giugno, luglio e agosto inverno. Il sole è a nord e i raggi UV sono molto forti: crema, cappello e occhiali anche con le nuvole."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "La data di partenza dall'Italia non è quella di arrivo: il volo è lunghissimo e laggiù l'orologio è avanti di 12 ore quando da noi è inverno e di 10 quando da noi è estate. Tra partenza e arrivo passano di solito due date sul calendario."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Alla frontiera i controlli su cibo, piante, animali e terra sono severissimi. Scarponi, bastoncini e tenda si puliscono bene prima di partire e si dichiarano. Nel dubbio si dichiara sempre: per chi sbaglia c'è una multa immediata di 400 dollari neozelandesi."
+    },
+    {
+      "months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "text": "Milford Sound è affollata soprattutto dalle 9:30 alle 13:30: il parco consiglia di arrivare dopo le 13:30. Dal 27 dicembre 2026 al 10 gennaio 2027 c'è un bus gratuito da Knobs Flat, da prenotare online."
+    },
+    {
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "text": "D'inverno ghiaccio, neve e pericolo di valanghe rendono difficile la Milford Road: può chiudere e possono servire le catene. Per questo i viaggi proposti qui vanno da novembre ad aprile."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "A inizio dicembre 2026 forti piogge hanno causato frane e chiusure in Fiordland e sulla strada del passo di Haast (SH6). Nei giorni prima di ogni tappa si controlla lo stato delle strade su journeys.nzta.govt.nz."
+    },
+    {
+      "months": [
+        12,
+        1
+      ],
+      "text": "Il 25 dicembre chiudono molti posti, comprese le uscite per le balene di Kaikōura e le terme di Hanmer Springs."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Alcuni luoghi sono sacri per i Ngāi Tahu, il principale popolo māori dell'Isola del Sud: tra questi Aoraki e Kura Tāwhiti. Si resta sui sentieri, non si sale sulle rocce scolpite e si trattano con rispetto le figure di legno."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "I moscerini della costa ovest e del Fiordland pungono: serve un buon repellente. La copertura del telefono manca in molte zone: mappe scaricate e qualcuno che sappia dove si va."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Dal 2026 molti parcheggi del parco si pagano, solo con carta: di solito 2,50 dollari neozelandesi ogni mezz'ora, di più a Milford e nella valle Hooker. I primi minuti sono gratuiti."
+    }
+  ],
+  "packing": [
+    [
+      "uv",
+      "Crema solare alta e cappello",
+      "Il sole è molto più forte che in Italia, anche con le nuvole"
+    ],
+    [
+      "repellente",
+      "Repellente per insetti",
+      "Contro i moscerini della costa ovest e del Fiordland"
+    ],
+    [
+      "giacca",
+      "Giacca impermeabile",
+      "A Milford possono cadere sette metri di pioggia in un anno"
+    ],
+    [
+      "strati",
+      "Pile e berretto",
+      "In montagna il tempo cambia in fretta, e di notte sotto le stelle fa freddo"
+    ],
+    [
+      "scarponi",
+      "Scarponi già puliti",
+      "Alla frontiera la terra sotto le suole non passa"
+    ],
+    [
+      "carta",
+      "Carta di credito",
+      "Nei parcheggi dei parchi i contanti non si accettano"
+    ],
+    [
+      "patente",
+      "Permesso internazionale o traduzione della patente",
+      "Insieme alla patente italiana"
+    ],
+    [
+      "medicine",
+      "Medicine nella scatola, con la ricetta",
+      "Vanno dichiarate; oltre tre mesi di scorta non si può"
+    ],
+    [
+      "presa",
+      "Adattatore per le prese",
+      "Le prese sono diverse da quelle italiane"
+    ],
+    [
+      "power",
+      "Powerbank e mappe offline",
+      "In molte valli il telefono non prende"
+    ]
+  ],
+  "phrases": [
+    [
+      "Kia ora",
+      "Ciao, e anche grazie (māori)",
+      "chìa òra"
+    ],
+    [
+      "Haere mai",
+      "Benvenuti (māori)",
+      "hàere mai"
+    ],
+    [
+      "Mōrena",
+      "Buongiorno (māori)",
+      "mòorena"
+    ],
+    [
+      "Haere rā",
+      "Arrivederci, a chi parte (māori)",
+      "hàere ràa"
+    ],
+    [
+      "Ka pai",
+      "Bene, ben fatto (māori)",
+      "ca pai"
+    ],
+    [
+      "Thank you",
+      "Grazie (inglese)",
+      "thenk iu"
+    ],
+    [
+      "Give way",
+      "Dare la precedenza (cartello)",
+      "ghiv uèi"
+    ],
+    [
+      "Is the road open?",
+      "La strada è aperta? (inglese)",
+      "is dhe ròud òupen?"
+    ]
+  ],
+  "entry": {
+    "documents": "Passaporto valido almeno 3 mesi oltre la data prevista di uscita dalla Nuova Zelanda. Ogni persona, bambini compresi, compila anche la New Zealand Traveller Declaration: è gratuita, online o nell'app, dalle 24 ore prima della partenza. Possono chiedere il biglietto di uscita e la prova di avere denaro sufficiente.",
+    "visa": "Niente visto fino a 3 mesi, ma serve la NZeTA, da chiedere almeno 72 ore prima: da 17 NZ$, vale 2 anni e serve anche per il solo transito. Insieme si paga la tassa per i visitatori (IVL), 100 NZ$. In Australia, se si deve passare la frontiera per ritirare i bagagli o cambiare terminal, serve un visto: l'eVisitor vale anche per il transito. Si chiede alla compagnia aerea.",
+    "health": "Nessuna vaccinazione obbligatoria. Le cure sono buone ma molto care per gli stranieri: serve un'assicurazione con spese mediche e rimpatrio. Il fondo pubblico ACC copre solo gli infortuni avvenuti nel Paese, non le malattie. Il sole è molto forte. I farmaci si dichiarano all'arrivo.",
+    "safety": "Paese tranquillo, ma attenti ai furti nelle auto parcheggiate vicino ai sentieri. Terremoti, frane e maltempo sono possibili: si seguono gli avvisi locali. Prima di camminare si dice a qualcuno dove si va. Non si superano le barriere, soprattutto davanti ai ghiacciai. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/NZL",
+      "https://www.immigration.govt.nz/visas/new-zealand-electronic-travel-authority-nzeta/",
+      "https://www.customs.govt.nz/travel-to-and-from-new-zealand/travel-by-air/on-your-arrival",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771",
+      "https://www.gov.uk/foreign-travel-advice/new-zealand/safety-and-security"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "driving": {
+    "rules": [
+      "Si guida a sinistra e si sorpassa a destra. Agli incroci e nelle rotonde ci si ripete: tenere la sinistra.",
+      "Il primo giorno, dopo il volo lungo, non si guida per ore: si ritira l'auto e si dorme vicino all'aeroporto.",
+      "Con la patente italiana serve il permesso internazionale di guida oppure una traduzione in inglese.",
+      "Il limite generale fuori città è 100 km/h. Vale sempre il cartello, e sulle strade di montagna si va più piano.",
+      "Alcol: 50 mg per 100 ml di sangue; zero sotto i 20 anni.",
+      "Cinture per tutti, seggiolino per i bambini.",
+      "Molti ponti hanno una corsia sola: il cartello dice chi passa per primo. Si rallenta, si guarda e, se tocca agli altri, si aspetta prima del ponte.",
+      "La linea gialla continua dalla propria parte vuol dire che non si sorpassa. Se dietro si forma una coda, ci si accosta dove c'è posto.",
+      "I tempi del navigatore sono ottimisti. Da Te Anau a Milford il parco calcola due ore e mezza senza soste, e nessun distributore lungo la strada: si parte col pieno.",
+      "Conviene un'assicurazione completa per l'auto a noleggio."
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/NZL",
+      "https://www.gov.uk/foreign-travel-advice/new-zealand/safety-and-security",
+      "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/places-to-go/milford-sound-piopiotahi-area/milford-road-journey-tips/",
+      "https://en.wikivoyage.org/wiki/Driving_in_New_Zealand"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "emergency": {
+    "numbers": [
+      [
+        "111",
+        "Polizia, ambulanza e vigili del fuoco"
+      ],
+      [
+        "+64 27 444 8259",
+        "Ambasciata d'Italia, emergenze fuori orario"
+      ]
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/NZL",
+      "https://www.gov.uk/foreign-travel-advice/new-zealand/getting-help",
+      "https://ambwellington.esteri.it/it/chi-siamo/contatti/"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "embassy": {
+    "name": "Ambasciata d'Italia a Wellington",
+    "address": "34-38 Grant Road, Thorndon, Wellington 6011",
+    "phone": "+64 4 473 5339",
+    "sources": [
+      "https://ambwellington.esteri.it/it/chi-siamo/contatti/"
+    ],
+    "checked_at": "2026-12-23"
+  }
+}

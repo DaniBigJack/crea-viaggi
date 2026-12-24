@@ -1,0 +1,503 @@
+{
+  "format": 2,
+  "routes": [
+    {
+      "id": "nz-alpi-e-fiordi",
+      "name": "Alpi e fiordi",
+      "text": "Il viaggio breve: laghi azzurri, la montagna più alta del Paese e il fiordo di Milford. Si arriva a Christchurch e si riparte da Queenstown, così non si torna mai indietro.",
+      "photo": "milford-sound",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "car",
+      "airport": "CHC",
+      "airport_out": "ZQN",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Christchurch",
+          "art": "arrivo",
+          "base": "christchurch",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Giornata leggera, per il fuso",
+          "art": "giardino",
+          "base": "christchurch",
+          "plan_b": "Se la stanchezza del volo si fa sentire si dorme di più e si salta la visita: domani si guida e bisogna essere riposati.",
+          "stops": [
+            {
+              "block": "nz-christchurch",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Verso il lago azzurro",
+          "art": "stellesud",
+          "base": "tekapo",
+          "plan_b": "Con le nuvole l'uscita sotto le stelle si può spostare o cambiare con quella al chiuso, in paese.",
+          "stops": [
+            {
+              "block": "nz-tekapo",
+              "at": "15:00"
+            },
+            {
+              "block": "nz-stelle",
+              "at": "22:00"
+            }
+          ]
+        },
+        {
+          "title": "Ai piedi di Aoraki",
+          "art": "ponte",
+          "base": "aoraki",
+          "plan_b": "Se tira vento o piove si fa prima il belvedere sul ghiacciaio Tasman, e la valle Hooker si prova la mattina dopo, prima di ripartire.",
+          "stops": [
+            {
+              "block": "nz-hooker",
+              "at": "10:30"
+            },
+            {
+              "block": "nz-tasman",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Il passo e il lago di Wānaka",
+          "art": "specchio",
+          "base": "wanaka",
+          "stops": [
+            {
+              "block": "nz-wanaka",
+              "at": "17:00"
+            }
+          ]
+        },
+        {
+          "title": "Il paese dell'oro, poi il Fiordland",
+          "art": "orovia",
+          "base": "te-anau",
+          "plan_b": "Se la strada per Te Anau è lenta si salta Arrowtown: la tappa della sera dopo dipende dall'essere riposati.",
+          "stops": [
+            {
+              "block": "nz-arrowtown",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "Milford Sound",
+          "art": "fiordo",
+          "base": "te-anau",
+          "drive_h": 5,
+          "plan_b": "Se la Milford Road è chiusa si resta a Te Anau: barca sul lago e grotte lucenti, e la crociera a Milford si prova la mattina dopo. Chi non vuole guidare va in pullman da Te Anau.",
+          "stops": [
+            {
+              "block": "nz-milford-road",
+              "at": "10:00"
+            },
+            {
+              "block": "nz-milford-sound",
+              "at": "14:25"
+            }
+          ]
+        },
+        {
+          "title": "Grotte lucenti e ultimo lago",
+          "art": "grotta",
+          "base": "queenstown",
+          "stops": [
+            {
+              "block": "nz-grotte-te-anau",
+              "at": "09:00"
+            },
+            {
+              "block": "nz-queenstown",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "Il volo da Queenstown",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "nz-balene-e-baie",
+      "name": "Balene e baie dorate",
+      "text": "Il nord dell'isola, un anello da Christchurch: balene, spiagge dorate, rocce a frittella e il passo di Arthur. Poche ore di macchina quasi ogni giorno e una giornata di riserva per il mare.",
+      "photo": "abel-tasman",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "car",
+      "airport": "CHC",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Christchurch",
+          "art": "arrivo",
+          "base": "christchurch",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Giornata leggera, per il fuso",
+          "art": "giardino",
+          "base": "christchurch",
+          "plan_b": "Se la stanchezza del volo si fa sentire si dorme di più e si salta la visita: domani si guida e bisogna essere riposati.",
+          "stops": [
+            {
+              "block": "nz-christchurch",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Lungo l'oceano fino a Kaikōura",
+          "art": "scogliere",
+          "base": "kaikoura",
+          "stops": [
+            {
+              "block": "nz-kaikoura-penisola",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Il giorno delle balene",
+          "art": "balena",
+          "base": "kaikoura",
+          "plan_b": "Se il mare è mosso l'uscita salta: si passa a quella del pomeriggio o della mattina dopo, prima di partire. Intanto si torna sulla penisola dalle otarie.",
+          "stops": [
+            {
+              "block": "nz-balene",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Vigne, baie e la punta nord",
+          "art": "spiaggiaoro",
+          "base": "kaiteriteri",
+          "kind": "transfer",
+          "plan_b": "È la giornata di strada: si parte dopo colazione, con sosta a Blenheim o Nelson. Se le balene sono state rimandate a stamattina, si arriva per cena.",
+          "stops": []
+        },
+        {
+          "title": "Il sentiero delle spiagge",
+          "art": "spiaggiaoro",
+          "base": "kaiteriteri",
+          "plan_b": "Con vento e pioggia forte le barche non partono: si cammina un pezzo di sentiero dall'ingresso di Marahau e si torna per la stessa strada.",
+          "stops": [
+            {
+              "block": "nz-abel-tasman",
+              "at": "09:00"
+            }
+          ]
+        },
+        {
+          "title": "Le rocce a frittella",
+          "art": "scogliere",
+          "base": "punakaiki",
+          "plan_b": "L'orario della sosta si sposta secondo l'alta marea: se è la mattina, si vede il giorno dopo.",
+          "stops": [
+            {
+              "block": "nz-punakaiki",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "La gola azzurra",
+          "art": "felci",
+          "base": "hokitika",
+          "stops": [
+            {
+              "block": "nz-hokitika-gorge",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Il passo di Arthur",
+          "art": "castello",
+          "base": "christchurch",
+          "plan_b": "Se la strada del passo è chiusa per frane o neve si torna per il Lewis Pass, più a nord: è più lunga, si parte presto.",
+          "stops": [
+            {
+              "block": "nz-devils-punchbowl",
+              "at": "10:30"
+            },
+            {
+              "block": "nz-kura-tawhiti",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Akaroa, o riposo",
+          "art": "scogliere",
+          "base": "christchurch",
+          "stops": [
+            {
+              "block": "nz-akaroa",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "Il volo da Christchurch",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "nz-grande-giro",
+      "name": "Il grande giro dell'isola",
+      "text": "Due settimane ad anello: foresta e ghiacciai a ovest, i fiordi a sud, albatri e pinguini a est, poi Aoraki e le stelle. Tante strade panoramiche, ma quasi mai più di quattro ore al volante.",
+      "photo": "hooker",
+      "months": [
+        1,
+        2,
+        3,
+        11,
+        12
+      ],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "car",
+      "airport": "CHC",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Christchurch",
+          "art": "arrivo",
+          "base": "christchurch",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Giornata leggera, per il fuso",
+          "art": "giardino",
+          "base": "christchurch",
+          "plan_b": "Se la stanchezza del volo si fa sentire si dorme di più e si salta la visita: domani si guida e bisogna essere riposati.",
+          "stops": [
+            {
+              "block": "nz-christchurch",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Attraverso le Alpi",
+          "art": "castello",
+          "base": "hokitika",
+          "plan_b": "Se il passo di Arthur è chiuso si prende il Lewis Pass, più a nord: è più lunga e si saltano le soste.",
+          "stops": [
+            {
+              "block": "nz-kura-tawhiti",
+              "at": "10:30"
+            },
+            {
+              "block": "nz-devils-punchbowl",
+              "at": "13:00"
+            }
+          ]
+        },
+        {
+          "title": "Acqua azzurra e ghiaccio",
+          "art": "felci",
+          "base": "franz-josef",
+          "plan_b": "Con pioggia forte la strada del ghiacciaio può chiudere: si va al belvedere la sera o la mattina dopo.",
+          "stops": [
+            {
+              "block": "nz-hokitika-gorge",
+              "at": "09:30"
+            },
+            {
+              "block": "nz-franz-josef",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Lo specchio, la costa e il passo di Haast",
+          "art": "specchio",
+          "base": "wanaka",
+          "plan_b": "Se la SH6 di Haast è chiusa per frane non c'è una deviazione corta: si torna a est per il passo di Arthur e si dorme a Tekapo. Lo stato della strada si guarda già la sera prima.",
+          "stops": [
+            {
+              "block": "nz-matheson",
+              "at": "07:30"
+            },
+            {
+              "block": "nz-costa-haast",
+              "at": "11:30"
+            },
+            {
+              "block": "nz-blue-pools",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Il paese dell'oro e il vapore",
+          "art": "vapore",
+          "base": "queenstown",
+          "stops": [
+            {
+              "block": "nz-wanaka",
+              "at": "08:30"
+            },
+            {
+              "block": "nz-arrowtown",
+              "at": "11:30"
+            },
+            {
+              "block": "nz-queenstown",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Le grotte lucenti",
+          "art": "grotta",
+          "base": "te-anau",
+          "stops": [
+            {
+              "block": "nz-grotte-te-anau",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Milford Sound",
+          "art": "fiordo",
+          "base": "te-anau",
+          "drive_h": 5,
+          "plan_b": "Se la Milford Road è chiusa si resta a Te Anau, e la crociera si prova la mattina dopo rinunciando a Dunedin. Chi non vuole guidare va in pullman da Te Anau.",
+          "stops": [
+            {
+              "block": "nz-milford-road",
+              "at": "10:00"
+            },
+            {
+              "block": "nz-milford-sound",
+              "at": "14:25"
+            }
+          ]
+        },
+        {
+          "title": "Da un mare all'altro",
+          "art": "pecore",
+          "base": "dunedin",
+          "kind": "transfer",
+          "plan_b": "Trasferimento tranquillo attraverso la campagna: ci si ferma quando si vuole.",
+          "stops": []
+        },
+        {
+          "title": "Gli albatri",
+          "art": "albatro",
+          "base": "dunedin",
+          "stops": [
+            {
+              "block": "nz-albatros",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "Sfere di pietra e pinguini",
+          "art": "pinguini",
+          "base": "oamaru",
+          "plan_b": "Se si è stanchi si vede solo il quartiere vittoriano e si va a dormire presto.",
+          "stops": [
+            {
+              "block": "nz-moeraki",
+              "at": "11:00"
+            },
+            {
+              "block": "nz-oamaru",
+              "at": "17:30"
+            }
+          ]
+        },
+        {
+          "title": "Dentro le montagne, fino al lago Tekapo",
+          "art": "stellesud",
+          "base": "tekapo",
+          "plan_b": "Con le nuvole l'uscita sotto le stelle si può cambiare con quella al chiuso, in paese. Chi ha dormito poco per i pinguini la salta e guarda il cielo dalla riva.",
+          "stops": [
+            {
+              "block": "nz-tekapo",
+              "at": "16:00"
+            },
+            {
+              "block": "nz-stelle",
+              "at": "22:00"
+            }
+          ]
+        },
+        {
+          "title": "Ai piedi di Aoraki",
+          "art": "ponte",
+          "base": "aoraki",
+          "plan_b": "Se tira vento o piove si fa prima il belvedere sul ghiacciaio Tasman, e la valle Hooker si prova la mattina dopo, prima del ritorno.",
+          "stops": [
+            {
+              "block": "nz-hooker",
+              "at": "10:30"
+            },
+            {
+              "block": "nz-tasman",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Ritorno a Christchurch",
+          "art": "giardino",
+          "base": "christchurch",
+          "kind": "transfer",
+          "plan_b": "Ultima notte vicino all'aeroporto: così un guasto o una strada chiusa non fanno perdere il volo.",
+          "stops": []
+        },
+        {
+          "title": "Il volo da Christchurch",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    }
+  ]
+}
