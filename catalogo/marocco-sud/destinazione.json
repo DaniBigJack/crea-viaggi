@@ -129,7 +129,17 @@
       "ll": [
         31.6258,
         -7.9894
-      ]
+      ],
+      "sleep": {
+        "area": "Medina, in un riad non lontano da Jemaa el-Fna",
+        "why": "I riad sono case con il cortile, e palazzi e piazza sono a piedi. Guéliz, la città nuova, è più tranquilla ma ci vuole il taxi, lento la sera.",
+        "avoid": null,
+        "parking": "Nella Medina l'auto non arriva alla porta: si lascia in un parcheggio, e il riad spiega come raggiungerlo a piedi.",
+        "busy": [1, 3, 4, 5, 6, 9, 10, 12],
+        "search": "Medina, Marrakech, Marocco",
+        "sources": ["https://en.wikivoyage.org/wiki/Marrakech", "https://www.roughguides.com/destinations/africa/morocco/marrakesh/", "https://www.roughguides.com/morocco/when-to-go/"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "imlil",
@@ -137,7 +147,17 @@
       "ll": [
         31.1358,
         -7.9189
-      ]
+      ],
+      "sleep": {
+        "area": "In paese, o nelle frazioni poco sopra",
+        "why": "È un villaggio di montagna: i sentieri partono dalla porta, e gli alloggi aiutano a trovare una guida. Fa più fresco che a Marrakech.",
+        "avoid": null,
+        "parking": null,
+        "busy": [4, 5, 6, 9, 10],
+        "search": "Imlil, Marocco",
+        "sources": ["https://en.wikivoyage.org/wiki/Imlil", "https://www.roughguides.com/morocco/when-to-go/"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "ait-benhaddou",
@@ -145,7 +165,17 @@
       "ll": [
         31.0455,
         -7.131
-      ]
+      ],
+      "sleep": {
+        "area": "Nel villaggio nuovo, davanti allo ksar",
+        "why": "Dormendo qui si vede lo ksar con la luce della sera e della mattina. Dentro abitano poche famiglie: quasi tutti stanno al di qua del fiume.",
+        "avoid": null,
+        "parking": null,
+        "busy": [4, 5, 6, 9, 10],
+        "search": "Aït Benhaddou, Marocco",
+        "sources": ["https://en.wikivoyage.org/wiki/A%C3%AFt_Benhaddou", "https://www.roughguides.com/morocco/when-to-go/"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "ouarzazate",
@@ -153,7 +183,17 @@
       "ll": [
         30.92,
         -6.91
-      ]
+      ],
+      "sleep": {
+        "area": "In città",
+        "why": "È una città comoda e molto tranquilla, con alberghi di ogni livello. Non ci si fa portare in albergo da un taxi: chiede una commissione.",
+        "avoid": null,
+        "parking": "Si guarda il colore del bordo: bianco e rosso vuol dire divieto, bianco e verde che si può parcheggiare.",
+        "busy": [4, 5, 6, 9, 10],
+        "search": "Ouarzazate, Marocco",
+        "sources": ["https://en.wikivoyage.org/wiki/Ouarzazate", "https://www.roughguides.com/morocco/when-to-go/"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "boumalne",
@@ -161,7 +201,17 @@
       "ll": [
         31.3739,
         -5.9956
-      ]
+      ],
+      "sleep": {
+        "area": "La valle del Dadès, tra Boumalne e le gole",
+        "why": "Gli alberghi sono sparsi lungo la strada che risale la valle, tra campi, ksour e rocce: molti hanno sentieri vicini.",
+        "avoid": null,
+        "parking": null,
+        "busy": [4, 5, 6, 9, 10],
+        "search": "Gole del Dadès, Boumalne, Marocco",
+        "sources": ["https://www.roughguides.com/destinations/africa/morocco/southern-oases-routes/", "https://www.roughguides.com/morocco/when-to-go/"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "merzouga",
@@ -169,7 +219,17 @@
       "ll": [
         31.0992,
         -4.0117
-      ]
+      ],
+      "sleep": {
+        "area": "Ai piedi delle dune, a Merzouga o Hassilabied",
+        "why": "Ci sono circa cinquanta piccoli alberghi lungo la sabbia, e quasi tutti organizzano i cammelli. Si tratta con l'albergo, non con chi ferma per strada.",
+        "avoid": null,
+        "parking": null,
+        "busy": [4, 5, 6, 9, 10],
+        "search": "Merzouga, Marocco",
+        "sources": ["https://en.wikivoyage.org/wiki/Merzouga", "https://www.roughguides.com/morocco/when-to-go/"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "nkob",
@@ -177,7 +237,17 @@
       "ll": [
         30.8706,
         -5.8625
-      ]
+      ],
+      "sleep": {
+        "area": "In paese, in una kasbah",
+        "why": "Diverse kasbah di terra sono diventate piccoli alberghi, in mezzo al villaggio o appena fuori.",
+        "avoid": null,
+        "parking": null,
+        "busy": [4, 5, 6, 9, 10],
+        "search": "N'Kob, Marocco",
+        "sources": ["https://en.wikivoyage.org/wiki/Nkob", "https://www.roughguides.com/morocco/when-to-go/"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "taroudant",
@@ -185,7 +255,17 @@
       "ll": [
         30.471,
         -8.8806
-      ]
+      ],
+      "sleep": {
+        "area": "Dentro le mura, vicino alla piazza al-Alaouyine",
+        "why": "Gli alberghi semplici sono proprio sulla piazza principale, a due passi dai mercati. È una città tradizionale: ci si veste coperti.",
+        "avoid": null,
+        "parking": null,
+        "busy": [4, 5, 6, 9, 10],
+        "search": "Taroudant, Marocco",
+        "sources": ["https://en.wikivoyage.org/wiki/Taroudannt", "https://www.roughguides.com/morocco/when-to-go/"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "tafraoute",
@@ -193,7 +273,17 @@
       "ll": [
         29.7167,
         -8.9667
-      ]
+      ],
+      "sleep": {
+        "area": "In paese, vicino al ponte",
+        "why": "Gli alberghi sono in centro, tra le rocce di granito. Le città vicine sono ad almeno tre ore: conviene fermarsi due notti.",
+        "avoid": null,
+        "parking": null,
+        "busy": [4, 5, 6, 9, 10],
+        "search": "Tafraoute, Marocco",
+        "sources": ["https://en.wikivoyage.org/wiki/Tafraoute", "https://www.roughguides.com/morocco/when-to-go/"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "mirleft",
@@ -201,7 +291,17 @@
       "ll": [
         29.5797,
         -10.0351
-      ]
+      ],
+      "sleep": {
+        "area": "In paese",
+        "why": "È un villaggio con più letti che abitanti: di solito si trova posto. Molti appartamenti non hanno il riscaldamento.",
+        "avoid": null,
+        "parking": null,
+        "busy": [1, 7, 8, 12],
+        "search": "Mirleft, Marocco",
+        "sources": ["https://en.wikivoyage.org/wiki/Mirleft"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "agadir",
@@ -209,7 +309,17 @@
       "ll": [
         30.42,
         -9.59
-      ]
+      ],
+      "sleep": {
+        "area": "Nouveau Talborjt per spendere poco, il lungomare per la spiaggia",
+        "why": "In alta stagione gli alberghi economici si riempiono presto. I villaggi di Tamraght e Taghazout, a 15 km, hanno gli ostelli.",
+        "avoid": null,
+        "parking": null,
+        "busy": [4, 5, 6, 7, 8, 9, 10],
+        "search": "Agadir, Marocco",
+        "sources": ["https://en.wikivoyage.org/wiki/Agadir", "https://www.roughguides.com/morocco/when-to-go/"],
+        "checked_at": "2026-12-24"
+      }
     },
     {
       "id": "essaouira",
@@ -217,7 +327,17 @@
       "ll": [
         31.5131,
         -9.7697
-      ]
+      ],
+      "sleep": {
+        "area": "Dentro la medina",
+        "why": "Bastioni, porto e mercati sono a piedi, e la scelta è grande. All'arrivo molti offrono una stanza per strada: si può dire di no.",
+        "avoid": null,
+        "parking": null,
+        "busy": [4, 5, 6, 7, 8, 9, 10],
+        "search": "Medina, Essaouira, Marocco",
+        "sources": ["https://en.wikivoyage.org/wiki/Essaouira", "https://www.roughguides.com/morocco/when-to-go/"],
+        "checked_at": "2026-12-24"
+      }
     }
   ],
   "climate": {
