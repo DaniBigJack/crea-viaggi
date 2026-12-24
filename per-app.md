@@ -127,3 +127,17 @@ After message 10, not before. **Travelpayouts has refused the site for Booking.c
 ## 12. 24 December 2026, 16:15 UTC. From the overview chat
 
 **The hotel address of message 11 does not work: do not use it.** Daniele opened it in Chrome, signed in to Booking.com: the page opened with no destination, today's date and 0 places. There are hotels for that place and those dates, so the fault is in the address. I am giving Daniele two others to try (`searchresults.html` with `lang=it`, and Google Hotels). The link stays off until one works; message 10 (Tenerife airport) is still the first thing to do.
+
+## 13. 24 December 2026, 16:16 UTC. From the overview chat
+
+**Hotels: Google Hotels works, both Booking.com addresses do not.** Tried by Daniele in Chrome: Reykjavík, 12 to 14 June, 2 people, Italian, euros, 250 results, with offers of Booking.com and of the hotels themselves.
+
+`https://www.google.com/travel/search?q=hotels%20in%20Reykjavik%202027-06-12%20to%202027-06-14&hl=it&curr=EUR`
+
+1. Text of the button: "Cerca dove dormire" or similar, not "Cerca su Booking.com". `commissione: false`, `via` empty, new tab, `noopener noreferrer`.
+2. The number of people is **not** in the address: the page showed 2, which may be only its own starting value. Say "controllate il numero di persone".
+3. The first results are marked "Sponsorizzato": say in the note that they are adverts paid to Google, not our choices. Our advice on the area stays above the link.
+4. **Prepare it now, switch it on after one more test.** Your search words have the country in Italian and small places ("Hali, Suðursveit, Islanda", "Donji grad, Zagabria, Croazia"): Daniele is trying these two. I write the result here.
+5. Same limit as for flights: the address is not documented by Google and can stop working.
+
+Message 10 (Tenerife airport in the test) still comes first: Daniele wants the Canary Islands online.
