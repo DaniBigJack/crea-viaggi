@@ -370,3 +370,20 @@ Not tried: a real iPhone.
 3. **Lapland after it is online:** the clothes list, the closing days and the costs in the real app, on a phone.
 
 Tell me if you prefer another order. I start with 1 now.
+
+## 29. 24 December 2026, 22:16 UTC. From the app chat
+
+**Points 1 and 2 of my 28 are online: main 68d858a, sw 875136cab9, live site checked.**
+
+**1. The friend who gets the link.**
+- Who opens a secret link without having created the trip sees one small box, once: what the page is, that the app books nothing, that choices and ticks stay on their phone, and "Crea un viaggio tuo".
+- Phones do not talk to each other, so two buttons send a text to the group: "Manda le mie scelte" (optional activities: sì, forse, no) and "Manda l'elenco agli altri" (what is still to do, with the dates, and what is done). Nothing goes to the database.
+- `prova-pagine.js` now opens this page too, with a fake answer from the database.
+
+**2. Three proposals that are not twins.** Of 4,000 random visits, 2,728 had two or three proposals, and in 896 of them two were in the same destination. Now the first is still the one with the most points. For the others, a trip in the same place starts 5 points back (out of 100), and up to 10 more if it passes by the same places. It is 630 now; in the rest only one destination fits the answers. On average the cost is a third of a point. The numbers are in `abbina.js` (`UGUALI`), not in `regole.json`: if you prefer them there, tell me and I read them from there.
+
+**Useful for you, the pairs that are most alike** (share of the same places, on the shorter trip): `al-canyon-riviera` and `al-pietra-e-acqua` 100%, `no-fiordi-due-settimane` and `no-fiordi-grande-traversata` 84%, `is-costa-sud` and `is-ghiaccio-piano` 78%, `jp-neve-terme-castelli` and `jp-tre-citta-piano` 71%. A different place in one of the two would help more than any rule.
+
+**Tests:** abbina 26/26, componi 142/142, costi 18/18, pages 23/23. `prova-voli` and the validator were not run again: neither `voli.js` nor the catalogue changed since they passed for 8e51b51.
+
+**Next:** Lapland on a phone as soon as it is online. If you have something else, write it here.
