@@ -17,7 +17,7 @@
       "https://open.er-api.com/v6/latest/EUR"
     ]
   },
-  "text": "Templi e portali rossi, castelli bianchi, terme con la neve, montagne sacre e le luci di Osaka. Si gira in treno e in bus, senza auto. I viaggi vanno da ottobre a maggio: l'estate qui è caldissima e umida.",
+  "text": "Templi e portali rossi, castelli, terme dove passeggiare in yukata, montagne sacre e le luci di Osaka. Si gira in treno e in bus, senza auto. I viaggi vanno da ottobre a maggio: l'estate qui è caldissima e umida.",
   "cover": "fushimi-inari",
   "categories": {
     "tempio": "Templi e santuari",
@@ -115,7 +115,7 @@
         135.244
       ],
       "before_min": null,
-      "to_town": "Per Kyoto il treno diretto Haruka: 70 minuti, ogni 30. Per il centro di Osaka il Rapi:t della Nankai fino a Namba: circa 40 minuti, ogni 30, con posto prenotato. L'Airport Express fa la stessa strada in 45–50 minuti e costa meno.",
+      "to_town": "Per Kyoto il treno diretto Haruka: 70 minuti, ogni 30. Per Osaka il Rapi:t della Nankai fino a Namba: circa 40 minuti, con posto prenotato; l'Airport Express ne mette 45–50 e costa meno. I treni partono dal Terminal 1: dal Terminal 2 c'è una navetta gratuita. Gli ultimi lasciano l'aeroporto verso le 23 per Kyoto e poco prima di mezzanotte per Namba.",
       "sources": [
         "https://www.japan-guide.com/e/e2033.html",
         "https://www.japan-guide.com/e/e2363.html"
@@ -203,11 +203,12 @@
       ],
       "sleep": {
         "area": "Vicino alla stazione",
-        "why": "Gli alberghi sono quasi tutti qui, il castello si vede in fondo al viale e la mattina si è già al treno.",
+        "why": "Il castello è in fondo al viale dritto che parte dalla stazione, a 15–20 minuti a piedi. Dormendo qui si lasciano le valigie, si visita con calma e la mattina il treno è a due passi.",
         "avoid": null,
         "search": "Himeji Station, Himeji, Giappone",
         "sources": [
-          "https://en.wikivoyage.org/wiki/Himeji"
+          "https://www.japan-guide.com/e/e3501.html",
+          "https://www.japan-guide.com/e/e3504.html"
         ],
         "checked_at": "2026-12-24"
       }
@@ -221,7 +222,7 @@
       ],
       "sleep": {
         "area": "In paese, in un ryokan",
-        "why": "Chi dorme in una locanda del paese ha di solito l'ingresso gratuito ai bagni e gira in yukata. Meglio con la cena: i ristoranti chiudono presto.",
+        "why": "Chi dorme in una locanda del paese ha di solito l'ingresso gratuito ai bagni pubblici e gira in yukata. La cena, con tanti piccoli piatti, è quasi sempre compresa nel prezzo.",
         "avoid": null,
         "busy": [
           12,
@@ -232,8 +233,7 @@
         "search": "Kinosaki Onsen, Toyooka, Giappone",
         "sources": [
           "https://visitkinosaki.com/about-kinosaki/stay/",
-          "https://visitkinosaki.com/plan/visitor-info/seasons/",
-          "https://en.wikivoyage.org/wiki/Kinosaki"
+          "https://visitkinosaki.com/plan/visitor-info/seasons/"
         ],
         "checked_at": "2026-12-24"
       }
@@ -266,7 +266,7 @@
       ],
       "sleep": {
         "area": "In un tempio (shukubo)",
-        "why": "Più di cinquanta templi hanno camere per i visitatori. La cena e la colazione sono vegetariane e la mattina, verso le 6, si può assistere alla preghiera. Si arriva entro le 17 e spesso si paga in contanti.",
+        "why": "Più di cinquanta templi hanno camere per i visitatori. La cena e la colazione sono vegetariane e la mattina, verso le 6, si può assistere alla preghiera. Si arriva entro le 17 e la maggior parte dei templi accetta solo contanti.",
         "avoid": null,
         "busy": [
           4,
@@ -498,14 +498,14 @@
         11,
         12
       ],
-      "text": "Su treni e bus c'è poco spazio per i bagagli: si viaggia leggeri, con una valigia piccola. Chi vuole guidare deve avere il permesso internazionale del modello di Ginevra 1949, ma per questi viaggi l'auto non serve."
+      "text": "Su treni e bus c'è poco spazio per i bagagli: si viaggia leggeri. Le valigie si possono spedire da un albergo all'altro: di solito arrivano il giorno dopo, nelle zone lontane anche più tardi. Per guidare serve il permesso internazionale del modello di Ginevra 1949, ma per questi viaggi l'auto non serve."
     },
     {
       "months": [
         4,
         5
       ],
-      "text": "Dal 29 aprile al 5 maggio c'è la Golden Week: treni, stazioni e templi sono pienissimi e le camere finiscono molto prima. Meglio evitare questi giorni, soprattutto dal 3 al 5 maggio."
+      "text": "Dal 29 aprile al 5 maggio c'è la Golden Week: treni, stazioni e templi sono pienissimi e le camere finiscono molto prima. I giorni peggiori cambiano ogni anno: nel 2027 il ponte va dal 1° al 5 maggio. Meglio evitarli."
     },
     {
       "months": [
@@ -526,7 +526,7 @@
         12,
         1
       ],
-      "text": "Tra il 29 dicembre e il 4 gennaio molti negozi, castelli e musei chiudono almeno un giorno, soprattutto dall'1 al 3 gennaio. I castelli di Osaka, Himeji e Nijo hanno giorni di chiusura a fine dicembre: si guarda l'avviso di ogni posto."
+      "text": "Tra il 29 dicembre e il 4 gennaio molti negozi, ristoranti e musei chiudono almeno un giorno, soprattutto il 1° gennaio. I castelli di Osaka, Himeji e Nijo hanno giorni di chiusura a fine dicembre: si guarda l'avviso di ogni posto. I treni sono pienissimi dal 29 al 31 dicembre e dal 2 al 4 gennaio, i santuari famosi nei primi giorni dell'anno."
     },
     {
       "months": [
@@ -535,7 +535,7 @@
         2,
         3
       ],
-      "text": "Sulla costa nord, a Kinosaki e Amanohashidate, d'inverno nevica molto. È bellissimo, ma servono scarpe adatte e un po' di margine sugli orari. È anche la stagione del granchio: le locande si riempiono."
+      "text": "Sulla costa nord, a Kinosaki e Amanohashidate, d'inverno la neve è normale, soprattutto a gennaio e febbraio, ma nessuno può prometterla. Servono scarpe adatte e un po' di margine sugli orari. È anche la stagione del granchio: le locande si riempiono."
     },
     {
       "months": [
@@ -582,7 +582,7 @@
     [
       "caldo",
       "Piumino, guanti e berretto",
-      "D'inverno sulla costa nord nevica"
+      "D'inverno fa freddo e sulla costa nord può nevicare"
     ],
     [
       "asciugamano",
@@ -597,7 +597,7 @@
     [
       "presa",
       "Adattatore per le prese",
-      "Le prese sono diverse da quelle italiane"
+      "Spine americane, con due lamelle piatte, e corrente a 100 volt"
     ],
     [
       "power",
@@ -659,13 +659,12 @@
   ],
   "entry": {
     "border": true,
-    "documents": "Passaporto integro e valido per tutto il soggiorno, con il biglietto di ritorno. All'arrivo prendono impronte e foto, tranne che ai minori di 16 anni, e possono chiedere le prenotazioni e il programma del viaggio. Immigrazione e dogana si compilano prima su Visit Japan Web: si ricevono dei codici QR. Oltre un milione di yen in contanti si dichiara.",
+    "documents": "Passaporto integro e valido per tutto il soggiorno, con il biglietto di ritorno. Uno già denunciato smarrito o rubato può essere rifiutato. All'arrivo prendono impronte e foto, tranne che ai minori di 16 anni, e possono chiedere prenotazioni e programma. Per fare prima si possono compilare i moduli su www.vjw.digital.go.jp: si ricevono dei codici QR. Oltre un milione di yen in contanti si dichiara.",
     "visa": "Per turismo niente visto fino a 90 giorni ogni 180.",
-    "health": "Nessuna vaccinazione obbligatoria. Le cure sono ottime ma molto care, e pochi medici parlano altre lingue: serve un'assicurazione con spese mediche e rimpatrio. Alcune medicine comuni da noi sono vietate, e anche le siringhe: si chiede prima al ministero della Salute giapponese. Vietato portare salumi, carne e frutta fresca.",
-    "safety": "Paese molto sicuro; un po' di attenzione nei quartieri dei locali notturni, dove ci sono truffe. Terremoti e tsunami sono possibili ovunque: conviene installare le app Safety Tips e NHK World e seguire le indicazioni delle autorità. Tifoni da giugno a ottobre. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
+    "health": "Nessuna vaccinazione obbligatoria. Le cure sono ottime ma molto care, e pochi medici parlano altre lingue: serve un'assicurazione con spese mediche e rimpatrio. Le siringhe e alcune medicine sono vietate: prima di partire si chiede all'ente giapponese per le medicine. Vietato portare salumi, carne e frutta fresca.",
+    "safety": "Paese sicuro. Nei quartieri dei locali notturni ci sono a volte truffe e rapine ai turisti, anche con sonniferi nelle bevande: non si segue chi invita dalla strada e non si lascia il bicchiere incustodito. Terremoti e tsunami sono possibili ovunque: utili le app Safety Tips e NHK World. Tifoni da giugno a ottobre. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
     "sources": [
-      "https://www.viaggiaresicuri.it/schede_paese/pdf/JPN.pdf",
-      "https://www.vjw.digital.go.jp/"
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/JPN.pdf"
     ],
     "checked_at": "2026-12-24"
   },

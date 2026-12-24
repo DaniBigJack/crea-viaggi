@@ -36,7 +36,7 @@
         "06:00",
         "15:30"
       ],
-      "text": "Un tempio su una collina, con una terrazza di legno alta 13 metri costruita senza chiodi. Sotto c'è la cascata Otowa, da cui il tempio è nato nel 780. Si scende poi a piedi per i vicoli in pietra di Higashiyama, tra case di legno, ceramiche e dolci. Il tempio apre alle 6: presto c'è silenzio, a metà giornata la folla è tanta.",
+      "text": "Un tempio su una collina, con una terrazza di legno alta 13 metri costruita senza chiodi. Sotto c'è la cascata Otowa, da cui il tempio è nato nel 780. Si scende poi a piedi per i vicoli in pietra di Higashiyama, tra case di legno, ceramiche e dolci. I vicoli sono molto frequentati, ma il tempio apre già alle 6.",
       "photo": "kiyomizu",
       "art": "pagoda",
       "chapter": "kiyomizu",
@@ -80,7 +80,7 @@
       "optional": false,
       "weather": false,
       "open": "light",
-      "text": "Migliaia di torii arancioni, uno dietro l'altro, salgono nel bosco di un monte alto 233 metri. È il santuario di Inari, che protegge il riso, e le volpi di pietra sono i suoi messaggeri. In 30–45 minuti di scale si arriva al bivio di Yotsutsuji, con la vista su Kyoto; il giro completo chiede 2–3 ore. È sempre aperto: la mattina presto si cammina quasi soli.",
+      "text": "Migliaia di torii rosso-arancio, uno dietro l'altro, salgono nel bosco di un monte alto 233 metri. È il santuario di Inari, che protegge il riso, e le volpi di pietra sono i suoi messaggeri. In 30–45 minuti di scale si arriva al bivio di Yotsutsuji, con la vista su Kyoto; il giro completo chiede 2–3 ore. Oltre il bivio i portali sono più radi e molti tornano indietro. È sempre aperto.",
       "photo": "fushimi-inari",
       "art": "torii",
       "chapter": "fushimi-inari",
@@ -168,7 +168,7 @@
         "08:45",
         "15:30"
       ],
-      "text": "La casa di Kyoto dello shogun Tokugawa Ieyasu, costruita dal 1603. Nel palazzo Ninomaru si cammina su assi che cigolano come usignoli: nessuno poteva avvicinarsi senza farsi sentire. Intorno ci sono fossati, mura e giardini.",
+      "text": "La casa di Kyoto degli shogun Tokugawa: cominciata nel 1603, finita 23 anni dopo. Nel palazzo Ninomaru si cammina su assi che cigolano come usignoli: così si sentiva chi si avvicinava. Intorno ci sono fossati, mura e giardini.",
       "photo": "nijo",
       "art": "gion",
       "chapter": "nijo",
@@ -178,7 +178,7 @@
         "https://nijo-jocastle.city.kyoto.lg.jp/?lang=en"
       ],
       "checked_at": "2026-12-24",
-      "warning": "Chiuso dal 29 al 31 dicembre. Il palazzo Ninomaru è chiuso anche dal 26 al 28 dicembre, dall'1 al 3 gennaio e i martedì di gennaio, luglio, agosto e dicembre."
+      "warning": "Chiuso dal 29 al 31 dicembre. Il palazzo Ninomaru è chiuso anche dal 26 al 28 dicembre, dall'1 al 3 gennaio e i martedì di gennaio, luglio, agosto e dicembre (se il martedì è festa, il giorno dopo)."
     },
     {
       "id": "jp-arashiyama",
@@ -215,7 +215,7 @@
         "08:30",
         "13:30"
       ],
-      "text": "Un sentiero tra canne di bambù altissime, il ponte Togetsukyo sul fiume e il giardino zen di Tenryuji, che ha ancora la forma data nel Trecento dal monaco Muso Soseki, con le colline come sfondo. Da Kyoto il treno JR impiega 15 minuti. Conviene cominciare dal bambù, prima che arrivino i gruppi.",
+      "text": "Un sentiero tra canne di bambù altissime, il ponte Togetsukyo sul fiume e il giardino zen di Tenryuji, che ha ancora la forma data nel Trecento dal monaco Muso Soseki, con le colline come sfondo. Da Kyoto il treno JR impiega 15 minuti. Con un po' di vento le canne ondeggiano piano.",
       "photo": "arashiyama",
       "art": "bambu",
       "chapter": "arashiyama",
@@ -261,7 +261,7 @@
         "09:00",
         "16:15"
       ],
-      "text": "Un padiglione con i due piani più alti coperti di foglia d'oro, che si specchia in uno stagno. Ogni piano ha uno stile diverso. Era la villa di uno shogun; quello di oggi è del 1955, rifatto dopo l'incendio appiccato da un monaco nel 1950. Il percorso è uno solo e la gente è tanta: meglio appena apre o verso la fine.",
+      "text": "Un padiglione con i due piani più alti coperti di foglia d'oro, che si specchia in uno stagno. Ogni piano ha uno stile diverso. Era la villa di uno shogun; quello di oggi è del 1955, rifatto dopo l'incendio appiccato da un monaco nel 1950. Non si entra: si gira intorno allo stagno e si attraversa il giardino.",
       "photo": "kinkakuji",
       "art": "padiglione",
       "chapter": "kinkakuji",
@@ -411,7 +411,7 @@
         "https://www.japan-guide.com/e/e3967.html"
       ],
       "checked_at": "2026-12-24",
-      "warning": "Sentiero ripido, scivoloso dopo la pioggia: servono scarpe con una buona suola. Dopo un tifone può essere chiuso."
+      "warning": "In alcuni punti il sentiero è ripido: servono scarpe con una buona suola. Con la pioggia forte si rinuncia alla traversata."
     },
     {
       "id": "jp-ohara",
@@ -448,7 +448,7 @@
         "09:00",
         "14:30"
       ],
-      "text": "Un paese di campagna tra le montagne. Dal bus si sale dieci minuti a piedi fino a Sanzen-in: sale di legno, un giardino di muschio e piccole statue sorridenti che spuntano dal verde. Gli aceri qui cambiano colore verso metà novembre, prima che in città.",
+      "text": "Un paese di campagna tra le montagne. Dal bus si sale dieci minuti a piedi fino a Sanzen-in: sale di legno, un giardino di muschio e piccole statue buffe che spuntano dal verde. Gli aceri qui cambiano colore verso metà novembre, prima che in città.",
       "photo": "ohara",
       "art": "cedri",
       "level": "researched",
@@ -486,7 +486,7 @@
       "difficulty": 1,
       "wild": 1,
       "cost_eur": 4,
-      "cost_note": "700 yen per il Byodoin; altri 300 per entrare nella sala della Fenice, a numero chiuso (2026).",
+      "cost_note": "700 yen per il Byodoin; altri 300 per la visita della sala della Fenice, dalle 9:30 alle 16:10 (2026).",
       "optional": false,
       "weather": false,
       "open": [
@@ -533,7 +533,7 @@
       "difficulty": 1,
       "wild": 1,
       "cost_eur": 7,
-      "cost_note": "1200 yen per la torre (2026). Il parco è libero.",
+      "cost_note": "1200 yen per la torre e il museo delle antiche mura (2026). Il parco è libero.",
       "optional": false,
       "weather": false,
       "open": [
@@ -583,7 +583,7 @@
       "optional": false,
       "weather": false,
       "open": "any",
-      "text": "Un canale, le insegne al neon e il corridore della Glico con le braccia alzate. Qui si dice «kuidaore»: mangiare fino a rovinarsi. Si provano i takoyaki, palline con il polpo, l'okonomiyaki alla piastra e i kushikatsu, spiedini fritti. È bello soprattutto quando fa buio.",
+      "text": "Un canale, le insegne al neon e il corridore della Glico con le braccia alzate. Qui si dice «kuidaore»: mangiare fino a crollare. Si provano i takoyaki, palline con il polpo, l'okonomiyaki alla piastra e i kushikatsu, spiedini fritti. È bello soprattutto quando fa buio.",
       "photo": "dotonbori",
       "art": "neon",
       "level": "researched",
@@ -628,7 +628,7 @@
         "06:30",
         "15:45"
       ],
-      "text": "Uno dei santuari più antichi del Giappone, del terzo secolo, costruito in uno stile di prima che arrivassero i modelli dalla Cina. Protegge chi viaggia e chi va per mare: un buon posto per cominciare. Si entra dal ponte Sorihashi, così curvo che sembra una gobba. Dieci minuti di treno da Namba.",
+      "text": "Uno dei santuari più antichi del Giappone, del terzo secolo, costruito in uno stile tutto giapponese, senza influenze del continente. Protegge chi viaggia e chi va per mare: un buon posto per cominciare. Si entra dal ponte Sorihashi, così curvo che sembra una gobba. Dieci minuti di treno locale da Namba: i treni veloci non fermano.",
       "photo": "sumiyoshi",
       "art": "ponte",
       "chapter": "sumiyoshi",
@@ -718,7 +718,7 @@
         "09:00",
         "19:45"
       ],
-      "text": "Il suo nome vuol dire «nuovo mondo»: nel 1912 lo costruirono copiando un po' Parigi e un po' Coney Island. Oggi è un quartiere popolare e un po' rétro, con la torre Tsutenkaku, rifatta nel 1956 e alta 103 metri, e tanti locali di kushikatsu, gli spiedini fritti.",
+      "text": "Il suo nome vuol dire «nuovo mondo»: all'inizio del Novecento lo rifecero copiando un po' Parigi e un po' Coney Island. Oggi è un quartiere popolare e un po' rétro, con la torre Tsutenkaku, rifatta nel 1956 e alta 103 metri, e tanti locali di kushikatsu, gli spiedini fritti.",
       "photo": "shinsekai",
       "art": "neon",
       "chapter": "shinsekai",
@@ -811,14 +811,15 @@
         "09:00",
         "14:30"
       ],
-      "text": "Si arriva a piedi tra centinaia di lanterne di pietra, donate dai fedeli. Altre centinaia, di bronzo, sono appese agli edifici del santuario. Le accendono solo due volte l'anno, a inizio febbraio e a metà agosto. Dietro c'è una foresta sacra dove nessuno taglia gli alberi e nessuno può entrare.",
+      "text": "Si arriva a piedi tra centinaia di lanterne di pietra, donate dai fedeli. Altre centinaia, di bronzo, sono appese agli edifici del santuario. Le accendono solo due volte l'anno, a inizio febbraio e a metà agosto. Dietro c'è una foresta sacra antichissima, chiusa al pubblico.",
       "photo": "kasuga",
       "art": "cedri",
       "level": "researched",
       "sources": [
         "https://www.japan-guide.com/e/e4102.html"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-24",
+      "warning": "La parte interna ogni tanto è chiusa: si guarda l'avviso del santuario. Il resto è sempre visitabile negli orari di apertura."
     },
     {
       "id": "jp-horyuji",
@@ -892,14 +893,14 @@
       "difficulty": 2,
       "wild": 1,
       "cost_eur": 14,
-      "cost_note": "2500 yen; 2600 insieme al giardino Kokoen (2026).",
+      "cost_note": "2500 yen; 2600 insieme al giardino Kokoen (2026). Gratis sotto i 18 anni.",
       "optional": false,
       "weather": false,
       "open": [
         "09:00",
         "14:30"
       ],
-      "text": "Il castello più bello del Giappone, bianco come un airone che prende il volo. È quello vero, finito nel 1609: guerre, terremoti e incendi non l'hanno mai distrutto. Il cammino verso la torre è un labirinto di porte, fatto per confondere i nemici. Dentro si sale senza scarpe per scale di legno molto ripide.",
+      "text": "Per molti il castello più spettacolare del Giappone, bianco come un airone che prende il volo. È quello vero, finito nel 1609: guerre, terremoti e incendi non l'hanno mai distrutto. Il cammino verso la torre è un labirinto di porte, fatto per confondere i nemici. Dentro si sale senza scarpe per scale di legno molto ripide.",
       "photo": "himeji",
       "art": "castello",
       "chapter": "himeji",
@@ -909,7 +910,7 @@
         "https://www.himejicastle.jp/en/"
       ],
       "checked_at": "2026-12-24",
-      "warning": "Chiuso il 29 e il 30 dicembre. Le scale interne sono ripide e si fanno senza scarpe: servono calze spesse e un sacchetto per portarle con sé."
+      "warning": "Chiuso il 29 e il 30 dicembre. Le scale interne sono molto ripide e si fanno senza scarpe: servono calze spesse. All'ingresso danno una borsa per portare le scarpe con sé. Nei giorni affollati si aspetta."
     },
     {
       "id": "jp-kinosaki",
@@ -946,17 +947,19 @@
         "15:00",
         "20:00"
       ],
-      "text": "Un paese di terme lungo un piccolo fiume. Si esce dalla locanda in yukata e zoccoli di legno e si va da un bagno pubblico all'altro. La leggenda dice che la prima sorgente l'ha trovata una cicogna ferita, che veniva a curarsi nell'acqua calda. D'inverno c'è spesso la neve ed è la stagione del granchio.",
+      "text": "Un paese di terme lungo un piccolo fiume. Si esce dalla locanda in yukata e zoccoli di legno e si va da un bagno pubblico all'altro. La leggenda dice che la prima sorgente l'ha trovata una cicogna ferita, che veniva a curarsi nell'acqua calda. D'inverno di solito nevica, ma non si sa mai quando; da novembre a marzo è la stagione del granchio.",
       "photo": "kinosaki",
       "art": "terme",
       "chapter": "kinosaki",
       "level": "researched",
       "sources": [
         "https://www.japan-guide.com/e/e3527.html",
-        "https://visitkinosaki.com/about-kinosaki/the-7-mystic-onsen/"
+        "https://visitkinosaki.com/about-kinosaki/the-7-mystic-onsen/",
+        "https://visitkinosaki.com/plan/visitor-info/seasons/",
+        "https://visitkinosaki.com/things-to-do/kono-yu/"
       ],
       "checked_at": "2026-12-24",
-      "warning": "Ci si bagna nudi, uomini e donne separati, dopo essersi lavati. I tatuaggi qui sono ammessi. Ogni bagno chiude un giorno la settimana e il Satono-yu è chiuso per lavori: si guarda il calendario."
+      "warning": "Ci si bagna nudi, uomini e donne separati. I tatuaggi qui sono ammessi. Il Satono-yu è chiuso per lavori. Gli altri sei bagni chiudono un giorno a testa: Jizo lunedì, Kono martedì, Mandara e Ichino mercoledì, Goshono e Yanagi giovedì. Almeno quattro restano aperti."
     },
     {
       "id": "jp-cicogne",
@@ -993,7 +996,7 @@
         "09:00",
         "15:30"
       ],
-      "text": "L'ultima cicogna selvatica del Giappone morì proprio qui, nel 1971. Il parco le ha allevate, partendo da uccelli arrivati dalla Russia, ha ricreato le zone umide e le ha liberate: nel maggio 2007 è nato di nuovo un pulcino in natura. Si raggiunge con il treno per Toyooka e poi 15 minuti di bus.",
+      "text": "L'ultima cicogna selvatica del Giappone morì in questa zona, nel 1971. Il parco le ha allevate, partendo da uccelli arrivati dalla Russia, e i contadini hanno cambiato il modo di coltivare per proteggere le zone umide. Nel maggio 2007 è nato di nuovo un pulcino in natura. Si raggiunge con il treno per Toyooka e poi 15 minuti di bus, oppure 10 di taxi.",
       "photo": "cicogne",
       "art": "cicogna",
       "chapter": "cicogne",
@@ -1002,7 +1005,7 @@
         "https://www.japan-guide.com/e/e3530.html"
       ],
       "checked_at": "2026-12-24",
-      "warning": "Chiuso il lunedì e dal 28 dicembre al 4 gennaio. Il bus passa circa ogni 90 minuti: si guarda l'orario del ritorno appena si arriva."
+      "warning": "Chiuso il lunedì (se è festa, il giorno dopo) e dal 28 dicembre al 4 gennaio. Il bus passa circa ogni 90 minuti: si guarda l'orario del ritorno appena si arriva."
     },
     {
       "id": "jp-amanohashidate",
@@ -1032,33 +1035,35 @@
       "difficulty": 2,
       "wild": 3,
       "cost_eur": 6,
-      "cost_note": "1000 yen per salire ad Amanohashidate View Land, andata e ritorno (2026). La lingua di sabbia è libera.",
+      "cost_note": "1000 yen per salire ad Amanohashidate View Land, andata e ritorno (2026). La lingua di sabbia è libera. Il battello costa 800 yen, solo andata.",
       "optional": false,
       "weather": false,
       "open": [
         "09:00",
         "14:00"
       ],
-      "text": "Una striscia di sabbia lunga tre chilometri, con circa ottomila pini, che attraversa la baia. È uno dei tre panorami più famosi del Giappone. Dalla collina si guarda chinandosi a testa in giù, tra le gambe: il mare diventa cielo e la striscia sembra un ponte. Poi si attraversa a piedi in 45 minuti o in bici in 15.",
+      "text": "Una striscia di sabbia lunga tre chilometri, con circa ottomila pini, che attraversa la baia. È uno dei tre panorami più famosi del Giappone. Dalla collina si guarda chinandosi a testa in giù, tra le gambe: sembra un ponte verso il cielo. Poi si attraversa a piedi in 45 minuti o in bici in 15. Dall'altra parte si torna anche in battello, in 12 minuti.",
       "photo": "amanohashidate",
       "art": "pineta",
       "chapter": "amanohashidate",
       "level": "researched",
       "sources": [
-        "https://www.japan-guide.com/e/e3992.html"
+        "https://www.japan-guide.com/e/e3992.html",
+        "https://www.japan-guide.com/e/e3991.html"
       ],
       "checked_at": "2026-12-24",
       "walk": {
         "km": 3,
         "up_m": null,
         "hours": 0.75
-      }
+      },
+      "warning": "La salita a View Land chiude qualche giorno all'anno per manutenzione. In inverno si ferma alle 17 e i biglietti finiscono mezz'ora prima."
     },
     {
       "id": "jp-ine",
       "destination": "giappone-kansai",
       "base": "amanohashidate",
-      "name": "Ine, le case che galleggiano",
+      "name": "Ine, le case sull'acqua",
       "category": "costa",
       "ll": [
         35.6715,
@@ -1089,7 +1094,7 @@
         "09:00",
         "13:30"
       ],
-      "text": "Un paese di pescatori con più di duecento funaya: case di legno sul filo dell'acqua, con la barca al piano di sotto, come un garage, e le stanze al piano di sopra. Si vedono bene solo dal mare, con il battello o con il taxi-barca di un pescatore.",
+      "text": "Un paese di pescatori con più di duecento funaya: case di legno sul filo dell'acqua, con la barca al piano di sotto, come un garage, e le stanze al piano di sopra. Si vedono meglio dal mare, con il battello o con il taxi-barca di un pescatore.",
       "photo": "ine",
       "art": "funaya",
       "chapter": "ine",
@@ -1181,7 +1186,7 @@
         "06:00",
         "15:00"
       ],
-      "text": "Due chilometri nel bosco, tra più di duecentomila tombe: signori della guerra, monaci, persino un monumento alle termiti. In fondo, dietro la sala delle lanterne sempre accese, i fedeli credono che Kobo Daishi non sia morto, ma stia meditando. Di mattina presto è il momento più bello.",
+      "text": "Quasi due chilometri nel bosco, tra più di duecentomila tombe di monaci e signori della guerra. In fondo, dietro la sala delle lanterne sempre accese, i fedeli credono che Kobo Daishi non sia morto, ma stia meditando. Si torna dal percorso più corto e moderno, dove una ditta ha voluto un monumento alle termiti. La sala apre alle 6.",
       "photo": "okunoin",
       "art": "cedri",
       "chapter": "okunoin",
@@ -1232,7 +1237,7 @@
         "08:00",
         "15:30"
       ],
-      "text": "È il centro della rete dei cammini di Kumano, dove i sentieri dei pellegrini si incontrano. Nel 1889, dopo le alluvioni, il santuario fu spostato di un chilometro, in un posto più sicuro. Dov'era prima, a Oyunohara, oggi c'è il torii più grande del mondo: è alto 33 metri e chi ci passa sotto sembra una formica.",
+      "text": "È il centro della rete dei cammini di Kumano, dove i sentieri dei pellegrini si incontrano. Nel 1889, dopo le alluvioni, il santuario fu spostato di un chilometro, in un posto più sicuro. Davanti al posto di prima, Oyunohara, c'è il torii più grande del mondo: è alto 33 metri e chi ci passa sotto sembra una formica.",
       "photo": "hongu",
       "art": "torii",
       "chapter": "hongu",
@@ -1274,14 +1279,15 @@
       "optional": false,
       "weather": true,
       "open": "light",
-      "text": "L'ultimo tratto dell'antico cammino dei pellegrini: circa 7,5 chilometri tra boschi, piantagioni di tè e piccoli santuari, più in discesa che in salita. «Hosshinmon» è la porta del risveglio: da qui si entra nel territorio sacro. Si arriva a piedi davanti a Kumano Hongu, come i pellegrini di un tempo.",
+      "text": "L'ultimo tratto dell'antico cammino dei pellegrini: circa 7,5 chilometri, 2–3 ore, tra boschi, piantagioni di tè e piccoli santuari, più in discesa che in salita. «Hosshinmon» è la porta del risveglio: da qui si entra nel territorio sacro. Si arriva a piedi davanti a Kumano Hongu, come i pellegrini di un tempo.",
       "photo": "hosshinmon",
       "art": "cedri",
       "chapter": "hosshinmon",
       "level": "researched",
       "sources": [
         "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/tsugizakura-oji-to-kumano-hongu-taisha/hosshinmon-oji-to-kumano-hongu-taisha/",
-        "https://www.japan-guide.com/e/e4953.html"
+        "https://www.japan-guide.com/e/e4953.html",
+        "https://www.tb-kumano.jp/en/kumano-kodo/tips/"
       ],
       "checked_at": "2026-12-24",
       "walk": {
@@ -1289,7 +1295,7 @@
         "up_m": 190,
         "hours": 3
       },
-      "warning": "Si parte con il bus da Hongu: ne passano pochi, l'orario si controlla il giorno prima. Servono acqua, scarpe con la suola buona e giacca per la pioggia, qui frequente."
+      "warning": "Si parte con il bus da Hongu, 20 minuti: ne passano pochi, l'orario si controlla il giorno prima. Dopo piogge forti il sentiero può essere chiuso. Servono acqua, scarpe con la suola buona e giacca per la pioggia, qui frequente."
     },
     {
       "id": "jp-yunomine",
@@ -1319,7 +1325,7 @@
       "difficulty": 1,
       "wild": 4,
       "cost_eur": 5,
-      "cost_note": "800 yen per Tsuboyu (2026).",
+      "cost_note": "800 yen per Tsuboyu, compreso il bagno pubblico del paese (2026). Solo il bagno pubblico: 400 yen.",
       "optional": false,
       "weather": false,
       "open": [
@@ -1336,7 +1342,7 @@
         "https://www.japan-guide.com/e/e4953.html"
       ],
       "checked_at": "2026-12-24",
-      "warning": "Non si prenota: nei giorni pieni l'attesa può essere lunga. Si seguono le regole scritte all'ingresso."
+      "warning": "Non si prenota: si prende un numero e si aspetta il proprio turno, nei giorni pieni anche a lungo. Niente costume, sapone o shampoo. Ogni tanto chiude per pulizia."
     },
     {
       "id": "jp-nachi",
@@ -1383,7 +1389,7 @@
         "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/daimon-zaka/"
       ],
       "checked_at": "2026-12-24",
-      "warning": "Con la pioggia le pietre della scalinata sono scivolose."
+      "warning": "La salita è tutta a gradini, anche dopo Daimon-zaka: altri 20 minuti fino al santuario. La pagoda apre dalle 9 alle 16, ultimo ingresso alle 15:40."
     },
     {
       "id": "jp-nishiki",

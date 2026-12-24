@@ -13,14 +13,14 @@
       "block": "jp-fushimi-inari"
     },
     {
-      "q": "A Kiyomizudera l'acqua scende in tre getti. Quanti se ne bevono?",
+      "q": "A Kiyomizudera l'acqua scende in tre getti. Che cosa si dice di chi beve da tutti e tre?",
       "o": [
-        "Uno, o al massimo due",
-        "Tutti e tre",
-        "Nessuno, è vietato"
+        "Che è un ingordo",
+        "Che vivrà cento anni",
+        "Che perderà la strada"
       ],
       "a": 0,
-      "x": "Bere da tutti e tre è da ingordi.",
+      "x": "Un getto dà lunga vita, uno fortuna a scuola, uno in amore. Tutti e tre insieme è da ingordi.",
       "block": "jp-kiyomizu"
     },
     {
@@ -170,11 +170,11 @@
       "q": "Che cosa vuol dire «kuidaore», la parola di Osaka?",
       "o": [
         "Dormire in treno",
-        "Mangiare fino a rovinarsi",
+        "Mangiare fino a crollare",
         "Perdere il cappello"
       ],
       "a": 1,
-      "x": "Mangiare fino a rovinarsi. Osaka ne è orgogliosa.",
+      "x": "Mangiare fino a crollare: a Osaka il cibo è una cosa seria.",
       "block": "jp-dotonbori"
     },
     {
@@ -309,7 +309,7 @@
     },
     {
       "block": "jp-ryoanji",
-      "solo": "Resta seduto cinque minuti in silenzio davanti alle pietre."
+      "solo": "Siediti cinque minuti in silenzio davanti alle pietre."
     },
     {
       "block": "jp-arashiyama",
@@ -345,7 +345,7 @@
     },
     {
       "block": "jp-okunoin",
-      "solo": "Trova il monumento alle termiti."
+      "solo": "Trova il monumento alle termiti: è sul sentiero moderno, quello verso la fermata Okunoin-mae."
     },
     {
       "block": "jp-hosshinmon",

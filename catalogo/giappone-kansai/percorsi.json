@@ -53,6 +53,7 @@
           "title": "I mille portali e il castello che canta",
           "art": "torii",
           "base": "kyoto",
+          "plan_b": "Il palazzo con i pavimenti che cantano è chiuso i martedì di dicembre e dal 26 dicembre al 3 gennaio; dal 29 al 31 dicembre è chiuso tutto il castello. In quei giorni si va a Ginkakuji e sul Sentiero del filosofo.",
           "stops": [
             {
               "block": "jp-fushimi-inari",
@@ -125,6 +126,7 @@
           "title": "Osaka, tra il castello e la torre",
           "art": "castello",
           "base": "osaka",
+          "plan_b": "Dal 28 dicembre all'1 gennaio la torre è chiusa: si guardano da fuori le mura e i fossati, nel parco. Poi si può andare al ponte ad arco di Sumiyoshi, che però nei primi giorni di gennaio è pienissimo.",
           "stops": [
             {
               "block": "jp-castello-osaka",
@@ -153,8 +155,8 @@
     },
     {
       "id": "jp-neve-terme-castelli",
-      "name": "Neve, terme e castelli",
-      "text": "Il Giappone d'inverno: il castello bianco di Himeji, i bagni caldi di Kinosaki con la neve, le case sull'acqua di Ine e i templi di Kyoto nell'aria fredda e limpida.",
+      "name": "Terme, castelli e case sull'acqua",
+      "text": "Il Giappone d'inverno: il castello bianco di Himeji, i bagni caldi di Kinosaki, dove a gennaio e febbraio nevica spesso, le case sull'acqua di Ine e i templi di Kyoto nell'aria fredda.",
       "photo": "kinosaki",
       "months": [
         1,
@@ -186,6 +188,7 @@
           "art": "acquario",
           "base": "osaka",
           "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno leggero e al coperto.",
+          "plan_b": "L'acquario chiude qualche giorno all'anno: si guarda il calendario prima di partire. Se capita proprio oggi, si scambia questa giornata con quella del castello di Osaka.",
           "stops": [
             {
               "block": "jp-kaiyukan",
@@ -201,6 +204,7 @@
           "title": "Osaka, tra il castello e la torre",
           "art": "neon",
           "base": "osaka",
+          "plan_b": "Dal 28 dicembre all'1 gennaio la torre è chiusa: si guardano da fuori le mura e i fossati, nel parco. Poi si può andare al ponte ad arco di Sumiyoshi, che però nei primi giorni di gennaio è pienissimo.",
           "stops": [
             {
               "block": "jp-castello-osaka",
@@ -216,6 +220,7 @@
           "title": "L'airone bianco",
           "art": "castello",
           "base": "himeji",
+          "plan_b": "Il 29 e il 30 dicembre il castello è chiuso, e anche il giardino Kokoen lì accanto: lo si guarda da fuori. Con bus e funivia si può salire al tempio Engyoji, a mezz'ora dalla città; ma d'inverno la funivia si ferma un periodo per manutenzione, quindi si controlla prima.",
           "stops": [
             {
               "link": "jp-treno-osaka-himeji",
@@ -228,7 +233,7 @@
           ]
         },
         {
-          "title": "Sotto la neve, in yukata",
+          "title": "Da un bagno all'altro, in yukata",
           "art": "terme",
           "base": "kinosaki",
           "stops": [
@@ -246,6 +251,7 @@
           "title": "Le cicogne tornate a casa",
           "art": "cicogna",
           "base": "kinosaki",
+          "plan_b": "Il parco è chiuso il lunedì (se è festa, il giorno dopo) e dal 28 dicembre al 4 gennaio. In quei giorni si resta a Kinosaki: si sale al tempio Onsenji, quello del santo delle terme, e si provano i bagni che il giorno prima erano chiusi.",
           "stops": [
             {
               "block": "jp-cicogne",
@@ -272,7 +278,7 @@
           "title": "Le case sull'acqua",
           "art": "funaya",
           "base": "amanohashidate",
-          "plan_b": "Se il mare è brutto le barche non escono: si guarda la baia da riva, oppure si resta ad Amanohashidate, dove ci sono le terme.",
+          "plan_b": "Se il mare è brutto le barche non escono: si guarda la baia da riva, oppure si resta ad Amanohashidate. Se nevica forte si chiede in albergo, prima di uscire, se i bus viaggiano.",
           "stops": [
             {
               "link": "jp-bus-ine",
@@ -308,6 +314,7 @@
           "title": "Oro, pietre e pavimenti che cantano",
           "art": "padiglione",
           "base": "kyoto",
+          "plan_b": "Il palazzo con i pavimenti che cantano è chiuso i martedì di dicembre e gennaio e dal 26 dicembre al 3 gennaio; dal 29 al 31 dicembre è chiuso tutto il castello. In quei giorni si va a Ginkakuji e sul Sentiero del filosofo.",
           "stops": [
             {
               "block": "jp-kinkakuji",
