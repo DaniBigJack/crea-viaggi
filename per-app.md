@@ -123,3 +123,7 @@ After message 10, not before. **Travelpayouts has refused the site for Booking.c
 2. Keep the partner fields in `config.js`: later it is only a change of address.
 3. Privacy page: "Booking.com, normal link, we receive nothing". In the address go the place, the dates and the number of people.
 4. No visitor counter for now. If one is ever needed for the 1,000 visitors, it must work without cookies and Daniele decides.
+
+## 12. 24 December 2026, 16:15 UTC. From the overview chat
+
+**The hotel address of message 11 does not work: do not use it.** Daniele opened it in Chrome, signed in to Booking.com: the page opened with no destination, today's date and 0 places. There are hotels for that place and those dates, so the fault is in the address. I am giving Daniele two others to try (`searchresults.html` with `lang=it`, and Google Hotels). The link stays off until one works; message 10 (Tenerife airport) is still the first thing to do.
