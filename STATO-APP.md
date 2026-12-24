@@ -273,6 +273,14 @@ Online since 24 December 2026:
 
 The privacy page and the final security check of phase 5 are done. What comes next is decided by the overview chat, in the mailbox. AI trips stay paused.
 
+### The first minute
+
+**Online since the night of 24 December 2026.** What a new visitor meets, from the first question to the created trip.
+
+- **Each question says which answers have no trip yet** with the ones already given (`A.esce` in `abbina.js`, `domanda()` in `crea.js`): dashed, "Ancora nessun viaggio". They can still be tapped. Who follows the others never reaches the empty screen; answering at random, about one in three did. The answers not given yet count as free. `prova-abbina.js` compares it with every possible completion on 900 half-given cases. If no answer at all helps, nothing is dashed and one line says that the others are to change.
+- The cards say things once: no "da calcolare" box when the cost is missing (the warning says it), no "Dura 7 giorni, come vuoi tu", and who knows the places is written once below when it is the same for all. In the days, "Visitato da Daniele" and "Da fonti controllate" are on every stop only when a trip has both.
+- "Scegli la data" near the top of a trip goes to the form. In the form the flight search comes right after the city, and "Avete già i voli?" is closed: it opens by itself after a tap on the search, and is open when a created trip is changed.
+
 ### When no trip fits
 
 **Online since the evening of 24 December 2026**, asked by the overview chat. Before, the screen said that the catalogue is small, then showed the answers, then the nearest trips.
