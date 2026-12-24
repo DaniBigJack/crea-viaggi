@@ -277,7 +277,7 @@ $passes = @(
   @('variant: another arrival, the way home stays', { $r.variants = @($r.variants[1]); $r.variants[0].replace = @(1, 1); $r.variants[0].days = @($r.variants[0].days[0]); $r.variants[0].days[0].base = 'alfa'; $c.tempi.min[2][5] = 400 }, 2),
   @('variant: one day more, with a note', { $v.days = @($v.days[0], (ConvertFrom-Json '{ "title": "Beta", "art": "grotta", "base": "beta", "kind": "transfer", "stops": [] }'), $v.days[1]) }, 2, 'variant ritorno-da-b \| it replaces 2 days with 3'),
   @('variant: the notes of the route are not said twice', { }, 2, 'not:variant'),
-  @('variant: a note about its own days', { $c.tempi.min[2][5] = 200 }, 2, 'variant ritorno-da-b day 4 \| 3.3 h of driving without a stop')
+  @('variant: a note about its own days, also when the route has the same one', { $c.tempi.min[2][0] = 200; $c.tempi.min[2][5] = 200 }, 2, 'variant ritorno-da-b day 4 \| 3.3 h of driving without a stop')
 )
 
 function Invoke-Valida([string]$day = '2026-12-23') { $out = & "$PSScriptRoot/valida.ps1" -Catalogue $tmp -Today $day | Out-String; @{ code = $LASTEXITCODE; out = $out } }

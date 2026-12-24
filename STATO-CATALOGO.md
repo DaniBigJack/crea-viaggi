@@ -14,6 +14,18 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `costa-rica` | 28 | 12 | 3 |
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 
+## Flights and nights: format ready, **not online**
+
+Branch `claude/voli-e-notti-formato` (24 December 2026). Daniele approved the design and its five decisions (`catalogo/PROPOSTA-VOLI-E-NOTTI.md`, section 9: do not ask again). They have **not** said to publish.
+
+- Done: the validator checks every new key, `flights` is in `regole.json`, `FORMATO.md` describes keys and rules, `prova-valida.ps1` has 88 new cases (182 in all). All keys are optional, `format` stays 2, no app code changed.
+- A variant is built as a whole route and gets the same checks. Two checks are new for every route too, and all 16 pass: the last day has no bed, and the cover photo is of a place in the route. `driving` now refuses unknown keys.
+- Tested: the seven destinations give the same result as before, plus one note each with what is still unknown. The Bergen ending of the proposal, in a separate copy, is accepted, and four broken copies are refused. With all the new keys filled in, the app builds the same trips, letter by letter (72 trips), and `sommario.json` does not change. `prova-abbina.js` 22 of 22, `prova-componi.js` 32 of 32.
+- Not tested: Windows PowerShell 5.1 (only PowerShell 7). The new numbers are not used by the app yet.
+- `sw.js` was not written again: `build.ps1` does it at publication.
+
+Next: the facts, on branch `claude/voli-e-notti-dati` (another chat, it merges this branch); then the app. Requests to the app chat: section 10 of the proposal. When it builds a variant, the airport that is not named stays the one of the route, also in a round trip.
+
 ## How the four destinations of 24 December were made
 
 Norway, Morocco, Costa Rica and New Zealand are all online.
