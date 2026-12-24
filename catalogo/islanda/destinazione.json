@@ -60,7 +60,7 @@
       "sources": ["https://www.kefairport.com/check-in-information", "https://www.kefairport.com/services/bus", "https://www.kefairport.com/services/to-and-from", "https://en.wikivoyage.org/wiki/Keflav%C3%ADk_International_Airport"],
       "checked_at": "2026-12-24" }],
   "bases": [
-    { "id": "reykjavik", "name": "Reykjavík", "ll": [64.146, -21.942],
+    { "id": "reykjavik", "name": "Reykjavík", "ll": [64.146, -21.942], "book_days_before": 180,
       "bed": { "eur": [125, 189], "sources": ["https://www.theicelandicguide.com/practical/where-to-stay-in-iceland/", "https://www.iceland-spirit.com/guides/budget-accommodation-iceland/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In centro, o vicino al porto vecchio",
@@ -69,7 +69,7 @@
         "parking": "In centro si paga a ore. Se non c'è posto ci sono grandi parcheggi al porto e davanti al mercato Kolaportið.",
         "busy": [7, 8, 9],
         "search": "Reykjavík, Islanda",
-        "sources": ["https://en.wikivoyage.org/wiki/Reykjav%C3%ADk", "https://en.wikivoyage.org/wiki/Iceland"],
+        "sources": ["https://en.wikivoyage.org/wiki/Reykjav%C3%ADk", "https://en.wikivoyage.org/wiki/Iceland", "https://guidetoiceland.is/accommodation/iceland-summer-hotels"],
         "checked_at": "2026-12-24"
       } },
     { "id": "eldborg", "name": "Eldborg", "ll": [64.796, -22.321],
@@ -164,7 +164,7 @@
         "sources": ["https://en.wikivoyage.org/wiki/H%C3%BAsav%C3%ADk", "https://en.wikivoyage.org/wiki/Iceland"],
         "checked_at": "2026-12-24"
       } },
-    { "id": "myvatn", "name": "Mývatn", "ll": [65.642, -16.91],
+    { "id": "myvatn", "name": "Mývatn", "ll": [65.642, -16.91], "book_days_before": 180,
       "sleep": {
         "area": "Reykjahlíð, o Skútustaðir sull'altra riva",
         "why": "Sono i due paesi del lago, con quasi tutti gli alloggi, i ristoranti e i negozi. Reykjahlíð è più vicino a Hverir.",
@@ -172,7 +172,7 @@
         "parking": null,
         "busy": [7, 8, 9],
         "search": "Reykjahlíð, Mývatn, Islanda",
-        "sources": ["https://en.wikivoyage.org/wiki/M%C3%BDvatn", "https://en.wikivoyage.org/wiki/Iceland"],
+        "sources": ["https://en.wikivoyage.org/wiki/M%C3%BDvatn", "https://en.wikivoyage.org/wiki/Iceland", "https://guidetoiceland.is/accommodation/hotels"],
         "checked_at": "2026-12-24"
       } },
     { "id": "egilsstadir", "name": "Egilsstaðir", "ll": [65.262, -14.404],
@@ -187,7 +187,7 @@
         "sources": ["https://en.wikivoyage.org/wiki/Egilssta%C3%B0ir", "https://en.wikivoyage.org/wiki/Iceland"],
         "checked_at": "2026-12-24"
       } },
-    { "id": "sudursveit", "name": "Suðursveit", "ll": [64.13, -16.018],
+    { "id": "sudursveit", "name": "Suðursveit", "ll": [64.13, -16.018], "book_days_before": 180,
       "bed": { "eur": [187, 283], "sources": ["https://www.theicelandicguide.com/hotels/where-to-stay-hofn/", "https://isnet.is/iceland/where-to-stay/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Le fattorie lungo la Ring Road, intorno a Hali",
@@ -195,10 +195,10 @@
         "avoid": null,
         "parking": null,
         "busy": [7, 8, 9],
-        "sources": ["https://en.wikivoyage.org/wiki/H%C3%B6fn", "https://en.wikivoyage.org/wiki/Iceland"],
+        "sources": ["https://en.wikivoyage.org/wiki/H%C3%B6fn", "https://en.wikivoyage.org/wiki/Iceland", "https://guidetoiceland.is/travel-info/where-to-stay-along-the-ring-road", "https://guidetoiceland.is/accommodation/hotels"],
         "checked_at": "2026-12-24"
       } },
-    { "id": "vik", "name": "Vík", "ll": [63.419, -19.005],
+    { "id": "vik", "name": "Vík", "ll": [63.419, -19.005], "book_days_before": 180,
       "bed": { "eur": [162, 245], "sources": ["https://www.theicelandicguide.com/hotels/ring-road-accommodation-iceland/", "https://isnet.is/iceland/where-to-stay/", "https://www.iceland-spirit.com/destinations/south-iceland/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese",
@@ -207,10 +207,10 @@
         "parking": null,
         "busy": [6, 7, 8, 9],
         "search": "Vík í Mýrdal, Islanda",
-        "sources": ["https://en.wikivoyage.org/wiki/V%C3%ADk_%C3%AD_M%C3%BDrdal", "https://en.wikivoyage.org/wiki/Iceland"],
+        "sources": ["https://en.wikivoyage.org/wiki/V%C3%ADk_%C3%AD_M%C3%BDrdal", "https://en.wikivoyage.org/wiki/Iceland", "https://guidetoiceland.is/travel-info/where-to-stay-along-the-ring-road", "https://guidetoiceland.is/accommodation/iceland-hotels-southern-region"],
         "checked_at": "2026-12-24"
       } },
-    { "id": "hella", "name": "Hella", "ll": [63.836, -20.399],
+    { "id": "hella", "name": "Hella", "ll": [63.836, -20.399], "book_days_before": 180,
       "bed": { "eur": [119, 180], "sources": ["https://www.theicelandicguide.com/hotels/guesthouses-iceland/", "https://www.iceland-spirit.com/destinations/south-iceland/"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "In paese, vicino al fiume Rangá",
@@ -219,7 +219,7 @@
         "parking": null,
         "busy": [7, 8, 9],
         "search": "Hella, Islanda",
-        "sources": ["https://en.wikivoyage.org/wiki/Hella", "https://en.wikivoyage.org/wiki/Iceland"],
+        "sources": ["https://en.wikivoyage.org/wiki/Hella", "https://en.wikivoyage.org/wiki/Iceland", "https://guidetoiceland.is/accommodation/iceland-hotels-southern-region"],
         "checked_at": "2026-12-24"
       } },
     { "id": "hunavellir", "name": "Húnavellir", "ll": [65.541, -20.206],
