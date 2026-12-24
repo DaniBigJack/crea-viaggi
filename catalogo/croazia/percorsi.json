@@ -65,6 +65,25 @@
         },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.4, "stops": [] }
       ]
+    },
+    {
+      "id": "hr-laghi-e-mulini",
+      "name": "Laghi e mulini",
+      "text": "Cinque giorni da Zagabria: i laghi di Plitvice, una notte tra i mulini di Rastoke, la gola del Diavolo nel Gorski kotar e la città alta. Per Plitvice c'è anche un giro più breve.",
+      "photo": "rastoke",
+      "months": [5, 6, 7, 8, 9, 10],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "ZAG",
+      "budget_day_eur": null,
+      "days": [
+        { "title": "Arrivo e porte di Plitvice", "art": "arrivo", "base": "smoljanac", "kind": "arrival", "drive_h": 2, "stops": [] },
+        { "title": "I laghi, poi i mulini", "art": "laghi", "base": "slunj", "plan_b": "Se c'è troppa coda o piove forte: si fa solo il giro dei laghi inferiori (2–3 ore) e si va prima a Rastoke.", "stops": [{ "block": "hr-plitvice", "at": "08:30" }, { "block": "hr-veliki-slap" }, { "block": "hr-rastoke" }] },
+        { "title": "La gola del Diavolo", "art": "canyon", "base": "lokve", "waiting": ["hr-kamacnik", "hr-lokve"], "plan_b": "Se il Vražji prolaz è chiuso: si resta alla cascata di Zeleni vir, se la strada è aperta, oppure si va direttamente a Lokve.", "stops": [{ "block": "hr-zeleni-vir", "at": "11:30" }] },
+        { "title": "Zagabria", "art": "zagabria", "base": "zagabria", "drive_h": 1.75, "waiting": ["hr-lokvarka", "hr-tkalciceva"], "stops": [{ "block": "hr-zagabria", "at": "14:00" }] },
+        { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.4, "stops": [] }
+      ]
     }
   ]
 }

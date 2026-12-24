@@ -1063,6 +1063,25 @@
           "stops": []
         }
       ]
+    },
+    {
+      "id": "no-bergen-e-flam",
+      "name": "Bergen e il fiordo stretto",
+      "text": "I fiordi in cinque giorni, da maggio a ottobre: Bergen vista dall'alto, la cascata dietro cui si cammina, il treno di Flåm, il Nærøyfjord in battello e la passerella di Stegastein.",
+      "photo": "bryggen",
+      "months": [5, 6, 7, 8, 9, 10],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "BGO",
+      "budget_day_eur": null,
+      "days": [
+        { "title": "Bergen dall'alto", "art": "arrivo", "base": "bergen", "kind": "arrival", "stops": [{ "block": "no-floyen", "at": "17:30" }] },
+        { "title": "Dietro la cascata, fino a Flåm", "art": "cascatais", "base": "flam", "waiting": ["no-bordalsgjelet"], "stops": [{ "block": "no-steinsdalsfossen", "at": "10:00" }, { "block": "no-skjervsfossen" }] },
+        { "title": "Il treno e il fiordo stretto", "art": "naeroy", "base": "flam", "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario.", "stops": [{ "block": "no-flamsbana" }, { "block": "no-naeroyfjord" }] },
+        { "title": "La passerella sul vuoto, poi Bergen", "art": "naeroy", "base": "bergen", "stops": [{ "block": "no-stegastein", "at": "09:00" }, { "block": "no-bryggen", "at": "15:30" }] },
+        { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "stops": [] }
+      ]
     }
   ]
 }

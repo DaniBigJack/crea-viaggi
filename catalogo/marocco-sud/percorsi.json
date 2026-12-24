@@ -516,6 +516,46 @@
           "stops": []
         }
       ]
+    },
+    {
+      "id": "ma-marrakech-e-oceano",
+      "name": "Marrakech e l'oceano",
+      "text": "Cinque giorni senza fatica, anche d'inverno: i palazzi e la grande piazza di Marrakech, il giardino blu, poi due notti nella città del vento, sull'Atlantico.",
+      "photo": "majorelle",
+      "months": [1, 3, 4, 5, 10, 11, 12],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "RAK",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        { "title": "Arrivo a Marrakech", "art": "medina", "base": "marrakech", "kind": "arrival", "stops": [] },
+        { "title": "Palazzi, maioliche e la grande piazza", "art": "zellige", "base": "marrakech", "stops": [{ "block": "ma-ben-youssef", "at": "09:00" }, { "block": "ma-bahia", "at": "11:00" }, { "block": "ma-jemaa-el-fna", "at": "17:30" }] },
+        { "title": "Il giardino blu, poi l'oceano", "art": "oceano", "base": "essaouira", "plan_b": "Quasi tre ore di strada: si parte in mattinata e si arriva con la luce. Con vento forte si cammina solo nella parte vicina alla medina.", "stops": [{ "block": "ma-majorelle", "at": "08:00" }, { "block": "ma-essaouira-spiaggia", "at": "15:00" }] },
+        { "title": "La città bianca e blu", "art": "oceano", "base": "essaouira", "stops": [{ "block": "ma-essaouira-medina", "at": "09:30" }] },
+        { "title": "Ritorno a Marrakech e volo", "art": "medina", "base": null, "kind": "departure", "stops": [] }
+      ]
+    },
+    {
+      "id": "ma-marrakech-e-montagna",
+      "name": "Marrakech e la montagna",
+      "text": "La città e l'Atlante in cinque giorni: due notti tra souk e palazzi, due a Imlil, a 1.800 metri, con una camminata tra i noci insieme a una guida. Un'ora e mezza di strada tra l'una e l'altra.",
+      "photo": "imlil",
+      "months": [3, 4, 5, 10, 11],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "car",
+      "airport": "RAK",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        { "title": "Arrivo a Marrakech", "art": "medina", "base": "marrakech", "kind": "arrival", "stops": [] },
+        { "title": "Palazzi, maioliche e la grande piazza", "art": "zellige", "base": "marrakech", "stops": [{ "block": "ma-ben-youssef", "at": "09:00" }, { "block": "ma-bahia", "at": "11:00" }, { "block": "ma-jemaa-el-fna", "at": "17:30" }] },
+        { "title": "Il giardino blu, poi si sale", "art": "atlante", "base": "imlil", "plan_b": "Se in montagna c'è brutto tempo si parte il giorno dopo e si resta tra i souk di Marrakech.", "stops": [{ "block": "ma-majorelle", "at": "08:00" }, { "block": "ma-tombe-saadiane", "at": "10:30" }] },
+        { "title": "A piedi tra i noci", "art": "atlante", "base": "imlil", "plan_b": "Con neve o temporali si resta in paese, con un tè e la vista sulle cime: la guida dice quando si può uscire.", "stops": [{ "block": "ma-imlil", "at": "09:00" }] },
+        { "title": "Giù dalla montagna e volo", "art": "medina", "base": null, "kind": "departure", "stops": [] }
+      ]
     }
   ]
 }
