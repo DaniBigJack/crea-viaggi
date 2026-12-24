@@ -1,7 +1,7 @@
 // Da un percorso del catalogo e una data di partenza al viaggio completo, nel formato di app.js (window.TRIP). Senza AI e senza rete.
 // Non inventa niente: ogni luogo, prezzo, orario e numero arriva dal catalogo; quello che manca diventa "Da verificare".
 (function (root) {
-  const A = typeof module === 'object' ? require('./abbina.js') : root.Abbina;
+  const A = typeof module === 'object' ? require('./abbina.js') : root.Abbina, O = typeof module === 'object' ? require('./voli.js') : root.Voli;
   const piu = (s, n) => new Date(Date.parse(s + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
   const mese = s => Number(s.slice(5, 7));
   const data = (s, o = { day: 'numeric', month: 'long' }) => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { ...o, timeZone: 'UTC' });
@@ -38,20 +38,24 @@
     return [];
   }
 
-  // Dove l'orologio è molto avanti (Asia, Oceania) si arriva una o due date dopo: il giorno 1 è quello di arrivo, non di partenza
-  function lontano(tz, giorno) {
-    const t = new Date(giorno + 'T12:00Z'), ora = z => Date.parse(t.toLocaleString('sv-SE', { timeZone: z }).replace(' ', 'T') + 'Z');
-    return (ora(tz) - ora('Europe/Rome')) / 36e5 >= 4;
+  // Il giorno 1 è quello di arrivo. Quante date prima si parte dall'Italia: lo dice il catalogo (leave_before). Se non lo dice, dove l'orologio è molto avanti (Asia, Oceania) sono una o due
+  function anticipo(dest, giorno) {
+    if (dest.leave_before) return dest.leave_before;
+    return O.scartoUTC(dest, giorno) - O.scartoUTC({ timezone: 'Europe/Rome' }, giorno) >= 4 ? [1, 2] : null;
   }
-  // "il 4 o il 5 febbraio": quando si parte dall'Italia per arrivare quel giorno in una meta lontana
-  const partenza = giorno => { const [a, b] = [piu(giorno, -2), piu(giorno, -1)]; return `${con('il', a, mese(a) === mese(b) ? { day: 'numeric' } : undefined)} o ${con('il', b)}`; };
+  // "il 4 o il 5 febbraio": quando si parte dall'Italia per arrivare quel giorno. null = non c'è niente da dire
+  function partenza(dest, giorno) {
+    const L = (anticipo(dest, giorno) || []).map(n => piu(giorno, -n)).sort();
+    return L.length ? L.map((s, i) => con('il', s, i < L.length - 1 && mese(s) === mese(L[L.length - 1]) ? { day: 'numeric' } : undefined)).join(' o ') : null;
+  }
 
   // Minuti e km in auto di ogni giorno, con le stesse regole del validatore (Move-To in valida.ps1)
   function guida(giorni, route, D, tempi, vicino) {
     const n = Object.fromEntries(tempi.points.map((p, i) => [p, i])), da = (T, a, z) => T[n[a]]?.[n[z]] ?? null;
     let pos = route.airport, auto = null, prima = null, g;   // auto: dove è rimasta, se si è saliti su un treno o un traghetto
+    let resa = false;   // riconsegnata la sera prima del volo: poi si va in taxi
     const vai = z => {
-      const a = pos; pos = z; if (a === z) return;
+      const a = pos; pos = z; if (a === z || resa) return;
       if ([[a, z], [z, a]].some(([b, base]) => D.blocks[b]?.pickup && D.blocks[b].base === base)) return;
       if (auto) { const x = auto === a ? 0 : da(tempi.min, a, auto); if (x != null && x <= vicino) auto = null; }
       if (g.modo === 'public' || auto) return;
@@ -62,6 +66,7 @@
       if (g.modo !== prima) auto = null; prima = g.modo;
       for (const x of d.programma) {
         if (x.b) { vai(x.b.id); continue; }
+        if (x.auto) { if (x.auto === 'ritiro') pos = x.porto; else { vai(x.porto); resa = true; } continue; }   // l'auto si ritira la mattina dopo o si riconsegna la sera prima (voli.js)
         const [a, z] = x.back ? [x.l.to, x.l.from] : [x.l.from, x.l.to];
         vai(a);
         if (x.new_car) auto = null; else if (AUTO.includes(g.modo) && !x.l.takes_car && !auto) auto = a;
@@ -99,16 +104,26 @@
     };
   }
 
-  // v = { dest, route, start, r, persone, citta } (viaggi.js; gli ultimi due possono mancare); D da Abbina.completa; extra, libro, tempi: i file della destinazione
+  // L'auto quando non si prende appena atterrati, o non si lascia subito prima del volo
+  const noleggio = (x, D) => {
+    const p = D.dest.airports.find(a => a.code === x.porto), ritiro = x.auto === 'ritiro';
+    return { id: 'auto-' + x.auto, n: ritiro ? 'Ritiro dell\'auto' : 'Riconsegna dell\'auto', c: 'auto', h: x.at, ll: p.ll,
+      p: ritiro ? `All'aeroporto di ${p.name}, o dove l'avete prenotata.` : `All'aeroporto di ${p.name}. Il giorno del volo ci si torna senza auto.` };
+  };
+
+  // v = { dest, route, start, r, persone, citta, voli } (viaggi.js; gli ultimi tre possono mancare); D da Abbina.completa; extra, libro, tempi: i file della destinazione
   function componi(id, v, { D, extra, libro, tempi, regole }) {
     const route = D.routes.find(x => x.id === v.route), d0 = D.dest;
     if (!route) throw new Error('percorso non trovato: ' + v.route);
     const a = A.adatta(route, D, v.r, regole.matching);
     if (!a) throw new Error('percorso non adatto: ' + v.route);
-    const N = a.days.length, giorno = i => piu(v.start, i), G = guida(a.days, route, D, tempi, regole.limits.local_min);
+    // Con gli orari dei voli cambiano i primi e gli ultimi giorni. Se non funzionano più (il catalogo è cambiato) resta il programma scritto, e si dice
+    const W = v.voli ? O.adatta({ days: a.days, tolte: a.tolte, route, D, tempi, regole, start: v.start }, v.voli) : null, inizio = W?.ok ? W.start : v.start;
+    if (W?.ok) a.days = W.days;
+    const N = a.days.length, giorno = i => piu(inizio, i), G = guida(a.days, route, D, tempi, regole.limits.local_min);
     const citta = A.CITTA[v.citta], quanti = v.persone && (v.persone === 1 ? '1 persona' : v.persone + ' persone');
     const porto = c => d0.airports.find(x => x.code === c), arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);
-    const via = lontano(d0.timezone, v.start) && partenza(v.start);
+    const atterra = W?.ok && v.voli.arrivo?.slice(0, 10) || inizio, via = partenza(d0, atterra), VA = W?.ok && W.volo.arrivo, VR = W?.ok && W.volo.rientro, quando1 = o => o ? ' alle ' + o.ora : '';
     const inAuto = G.map(g => AUTO.includes(g.modo)), dentro = new Map(a.days.flatMap((d, i) => d.tappe.map(t => [t.b.id, i])));
     const tutte = a.days.flatMap(d => d.tappe.map(t => t.b)), passaggi = a.days.flatMap((d, i) => d.programma.filter(x => x.l).map(x => ({ ...x, i })));
 
@@ -128,9 +143,13 @@
     }
 
     const days = a.days.map((d, i) => {
-      const stops = d.programma.map(x => x.b ? tappa(x, D) : passaggio(x, D)), g = G[i];
-      if (!i) stops.unshift({ n: 'Arrivo a ' + arrivo.name, c: 'volo', ll: arrivo.ll, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.${via ? ` Dall'Italia si parte ${via}.` : ''}`, s: 'check', why: 'giorno e orario del volo' });
-      if (i === N - 1) stops.push({ n: 'Rientro da ' + rientro.name, c: 'volo', ll: rientro.ll, p: `${inAuto[i] ? 'Riconsegna dell\'auto e volo' : 'Volo'} di ritorno${citta ? ' per ' + citta : ''}.`, s: 'check', why: 'giorno e orario del volo' });
+      const stops = d.programma.map(x => x.b ? tappa(x, D) : x.auto ? noleggio(x, D) : passaggio(x, D)), g = G[i];
+      if (!i) stops.unshift({ n: 'Arrivo a ' + arrivo.name, c: 'volo', ll: arrivo.ll, h: VA ? VA.ora : undefined, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.${via ? ` Dall'Italia si parte ${via}.` : ''}`,
+        ...(VA ? { info: `Fuori dall'aeroporto verso le ${VA.fuori}${VA.auto ? `, in auto verso le ${VA.strada}` : ''}: è una stima prudente.` } : {}),
+        ...(W?.ok && W.taxi.arrivo ? { s: 'check', why: 'come andare in albergo senza auto (taxi, navetta o autobus)' } : VA ? {} : { s: 'check', why: 'giorno e orario del volo' }) });
+      if (i === N - 1) stops.push({ n: 'Rientro da ' + rientro.name, c: 'volo', ll: rientro.ll, h: VR ? VR.ora : undefined, p: `${inAuto[i] ? 'Riconsegna dell\'auto e volo' : 'Volo'} di ritorno${citta ? ' per ' + citta : ''}.`,
+        ...(VR ? { info: `In aeroporto entro le ${VR.entro}${VR.auto ? `, con l'auto da riconsegnare entro le ${VR.auto}` : ''}: conviene muoversi al più tardi alle ${VR.ferma}.` } : {}),
+        ...(W?.ok && W.taxi.rientro ? { s: 'check', why: 'come andare in aeroporto senza auto (taxi, navetta o autobus)' } : VR ? {} : { s: 'check', why: 'giorno e orario del volo' }) });
       const base = d.base && D.bases[d.base];
       return {
         d: giorno(i), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
@@ -145,7 +164,7 @@
     days.forEach((d, i) => { const u = notti[notti.length - 1]; if (!d.base) return; if (u && u.base === d.base && u.a === i) u.a = i + 1; else notti.push({ base: d.base, da: i, a: i + 1 }); });
     const ultima = inAuto.lastIndexOf(true), prima = inAuto.indexOf(true), quando = (x, z) => `${Maiu(con('dal', giorno(x)))} ${con('al', giorno(z))}`;
     const todo = [
-      ['volo', 'Prenotare i voli', `${via ? `Partenza dall'Italia ${via}, arrivo` : 'Arrivo'} a ${arrivo.name} ${con('il', v.start)}, rientro da ${rientro.name} ${con('il', giorno(N - 1))}${quanti ? ', ' + quanti : ''}.${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`],
+      ['volo', VA && VR ? 'Ricontrollare gli orari dei voli' : 'Prenotare i voli', `${via ? `Partenza dall'Italia ${via}, arrivo` : 'Arrivo'} a ${arrivo.name} ${con('il', atterra)}${quando1(VA)}, rientro da ${rientro.name} ${con('il', v.voli?.rientro?.slice(0, 10) || giorno(N - 1))}${quando1(VR)}${quanti ? ', ' + quanti : ''}.${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`],
       ...(d0.entry ? [] : [['ingresso', 'Controllare le regole d\'ingresso', `${d0.country}: documenti, visto, salute e sicurezza su viaggiaresicuri.it`]]),
       ...(prima < 0 ? [] : [['auto', a.days.some((d, i) => G[i].modo === '4x4') ? 'Prenotare il 4x4' : 'Prenotare l\'auto', quando(prima, ultima) + (v.persone > 3 ? `, con posto per ${quanti} e i bagagli` : '')]]),
       ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided'))]] : []),
@@ -160,8 +179,9 @@
     const controllo = [...tutte, ...passaggi.map(x => x.l)].map(x => x.checked_at).sort()[0];
     const foto = [...new Map(a.days.flatMap((d, i) => d.tappe.filter(t => D.photos[t.b.photo]).map(t => [t.b.photo, { b: t.b, i }])).reverse()).entries()].reverse();
     return {
-      id, titolo: route.name, motto: d0.name, start: v.start, end: giorno(N - 1), tz: d0.timezone, paese: d0.country, lingua: d0.language, testo: route.text,
+      id, titolo: route.name, motto: d0.name, start: inizio, end: giorno(N - 1), tz: d0.timezone, ...(d0.utc_h == null ? {} : { utc: d0.utc_h }), paese: d0.country, lingua: d0.language, testo: route.text,
       chi: [quanti, citta && 'partenza da ' + citta].filter(Boolean).join(', '), conosciuti: A.conosciuti(tutte),
+      ...(W ? { voli: { frasi: W.ok ? W.frasi : [W.perche, 'Il programma qui sotto è quello scritto, senza tenere conto dei voli.'], conti: W.ok ? W.conti : '', guaio: !W.ok } } : {}),
       copertina: route.photo, slogan: [d0.name], etichette: d0.labels,
       formula: `da ${arrivo.name}${rientro === arrivo ? '' : ' a ' + rientro.name}${{ car: ' in auto', '4x4': ' in 4x4', guided: ' con guida o autista', public: ' senza auto' }[route.vehicle]}`,
       nota: `${controllo ? `Prezzi e orari sono stati controllati a ${data(controllo, { month: 'long', year: 'numeric' })} o dopo. ` : ''}Niente è prenotato: quello che è segnato "Da verificare" va controllato prima di partire.`,
@@ -180,6 +200,6 @@
     };
   }
 
-  const api = { componi, problema, partenze, piu, con, guida, guidaTesto, lontano, partenza };
+  const api = { componi, problema, partenze, piu, con, guida, guidaTesto, anticipo, partenza };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);
