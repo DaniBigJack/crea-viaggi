@@ -29,7 +29,7 @@ ${lista([
   'Spunte, timbri, giochi, tema chiaro o scuro e le ultime previsioni del tempo.',
   'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'
 ])}
-<p>Queste cose non le riceve nessuno. «Togli da questo telefono», in fondo a Info, cancella un viaggio e quello che ci hai fatto. Per cancellare tutto, cancella i dati di questo sito nelle impostazioni del browser.</p>
+<p>Queste cose non le riceve nessuno. «Togli da questo telefono», in fondo a Info, cancella un viaggio e quello che ci hai fatto. Per cancellare tutto, cancella i dati di questo sito nelle impostazioni del browser. Safari può farlo da solo se non apri l'app per sette giorni, salvo che sia nella schermata Home.</p>
 <p>${avvocato('sono solo dati tecnici, che servono all\'app: confermare che non serve chiedere il consenso con un avviso')}</p>
 
 <h3>Che cosa va nel database</h3>
