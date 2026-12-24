@@ -2,6 +2,8 @@
 // I numeri stanno in catalogo/regole.json ("matching"), le regole sono spiegate in catalogo/FORMATO.md.
 (function (root) {
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  // "a giugno", ma "ad agosto" e "ad aprile"
+  const aMese = m => (MESI[m - 1][0] === 'a' ? 'ad ' : 'a ') + MESI[m - 1];
   // Le città da cui si può partire: quelle con un aeroporto da cui di solito si vola, da nord a sud
   const CITTA = { torino: 'Torino', milano: 'Milano', bergamo: 'Bergamo', venezia: 'Venezia', verona: 'Verona', bologna: 'Bologna', firenze: 'Firenze', pisa: 'Pisa', roma: 'Roma', napoli: 'Napoli', bari: 'Bari', brindisi: 'Brindisi', 'lamezia-terme': 'Lamezia Terme', olbia: 'Olbia', cagliari: 'Cagliari', palermo: 'Palermo', catania: 'Catania' };
   const fascia = (v, [a, b], sopra) => sopra ? (v < a ? 0 : v < b ? 1 : 2) : (v <= a ? 0 : v <= b ? 1 : 2);
@@ -138,6 +140,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, CITTA, LIVELLI, conosciuti, valuta, adatta, flessibile, proponi, quasi, carica, completa, nomePassaggio };
+  const api = { MESI, aMese, CITTA, LIVELLI, conosciuti, valuta, adatta, flessibile, proponi, quasi, carica, completa, nomePassaggio };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);
