@@ -15,7 +15,7 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 3, part 4 | Test with 10 friends | **Cancelled** by Daniele on 24 December 2026: do not wait for it |
 | 3, part 5 | From the airport to the town (`to_town`). See "From the airport to the town" | **Online since 24 December 2026** |
 | 4 | AI, with cost limits | **Paused.** It was waiting for the friends' test, now cancelled: ask Daniele before starting. Scope in the brief (Daniele has it, not in the repository) |
-| 5 | Privacy page and final security check | To do, before the app is made public |
+| 5 | Privacy page and final security check | Privacy page: draft with Daniele, not online. Security check: to do, before the app is made public |
 
 Destinations are not a phase: they are worldwide and grow all the time, in the catalogue chat. One that is missing is built on request, with the same checks as the others and Daniele's review before it goes online.
 
@@ -90,6 +90,7 @@ Still to do:
 - For phase 5: "Cerca i voli" opens Google Flights, only when it is tapped, with airports and dates.
 - For phase 5: "Chiedi a Daniele" opens WhatsApp (Meta), and Daniele then sees the phone number of who writes.
 - For phase 5: the map comes from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
+- **The code of a trip opens the trip, so it must not go around by itself.** Found by the overview chat and corrected on 24 December 2026: `<meta name="referrer" content="strict-origin">` in `index.html` (before, every file downloaded from our own site told GitHub the full address with the code), and the calendar file has a fingerprint of the code (`uid` in `calendarExport()`), not the code. Files made before keep the code inside. The PDF and the WhatsApp message contain the link on purpose.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 - With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". Many people will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
 

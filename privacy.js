@@ -51,7 +51,7 @@ ${lista([
   ['Google (Firestore)', 'Quando apri l\'app e quando crei, apri o cancelli un viaggio.', 'Riceve il codice del viaggio e i dati scritti qui sopra.', 'https://firebase.google.com/support/privacy', 'Privacy di Firebase'],
   ['OpenFreeMap', 'Quando apri la mappa.', 'Riceve quale zona della mappa stai guardando, non dove sei. È un servizio ungherese che passa da Cloudflare, un\'azienda degli Stati Uniti.', 'https://openfreemap.org/privacy/', 'Privacy di OpenFreeMap'],
   ['Amazon (Terrain Tiles)', 'Solo se sulla mappa tocchi «3D».', 'Riceve quale zona della mappa stai guardando.', 'https://aws.amazon.com/privacy/', 'Privacy di Amazon Web Services'],
-  ['MET Norway', 'Da nove giorni prima e durante il viaggio, per le previsioni del tempo.', 'Riceve le coordinate dei posti dove si dorme, non la tua posizione. Registra gli indirizzi IP insieme alle coordinate chieste.', 'https://www.met.no/en/About-us/privacy', 'Privacy di MET Norway']
+  ['MET Norway', 'Da nove giorni prima e durante il viaggio, per le previsioni del tempo.', 'Riceve le coordinate dei posti dove si dorme e, l\'ultimo giorno, dell\'aeroporto, non la tua posizione. Registra gli indirizzi IP insieme alle coordinate chieste.', 'https://www.met.no/en/About-us/privacy', 'Privacy di MET Norway']
 ])}</ul>
 
 <h3>I link che apri tu</h3>
@@ -60,16 +60,17 @@ ${lista([
   P.volo.attivo && '<b>Cerca i voli</b> apre Google Voli con gli aeroporti e le date.',
   P.hotel.attivo && '<b>Cerca dove dormire</b> apre Google Hotel con la zona e le date.',
   '<b>Naviga</b> e gli altri pulsanti con la mappa aprono Google Maps con i posti del programma.',
-  '<b>Chiedi a Daniele</b> apre WhatsApp con un messaggio già scritto. Nel messaggio ci sono le tue risposte o, se scrivi da un viaggio, le date, in quanti siete, da dove partite e il link: puoi cambiarlo prima di mandarlo. Se lo mandi, Daniele vede il tuo numero, e il nome e la foto del tuo profilo se li mostri. ' + daniele('per quanto tempo tieni queste chat')
+  '<b>Chiedi a Daniele</b> apre WhatsApp con un messaggio già scritto. Nel messaggio ci sono le tue risposte o, se scrivi da un viaggio, le date, in quanti siete, da dove partite e il link: puoi cambiarlo prima di mandarlo. Se lo mandi, Daniele vede il tuo numero, e il nome e la foto del tuo profilo se li mostri. ' + daniele('per quanto tempo tieni queste chat'),
+  'Gli altri link aprono le pagine degli autori e delle licenze delle foto, di Viaggiare Sicuri (Ministero degli Esteri) e di MET Norway.'
 ])}
-<p>Da questi link Daniele non riceve commissioni.</p>
+<p>${Object.values(P).some(p => p.attivo && p.commissione !== false) ? 'Accanto ai link da cui Daniele può ricevere una commissione c\'è scritto. Dagli altri non riceve niente.' : 'Da questi link Daniele non riceve commissioni.'}</p>
 <p class="small mute">Le regole di Google: ${fuori('https://policies.google.com/privacy?hl=it', 'Norme sulla privacy')}. Quelle di WhatsApp: ${fuori('https://www.whatsapp.com/legal/privacy-policy-eea', 'Informativa sulla privacy')}.</p>
 
 <h3>La tua posizione</h3>
 <p>L'app la chiede solo se tocchi il pulsante della posizione sulla mappa, o «Condividi la mia posizione» in SOS, e solo se il telefono ha il tuo permesso. Non la salviamo e non la riceviamo. Sulla mappa ti fa vedere dove sei, quindi OpenFreeMap riceve la zona intorno a te. In SOS prepara un messaggio con un link di Google Maps, e scegli tu a chi mandarlo.</p>
 
 <h3>Link, PDF e immagini</h3>
-<p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link.</p>
+<p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link. Il calendario e le immagini no.</p>
 
 <h3>Perché usiamo questi dati</h3>
 <p>Solo per far funzionare l'app: creare il viaggio, riaprirlo, mandarlo a chi parte con te e rispondere se scrivi a Daniele. Non li vendiamo e non li usiamo per la pubblicità. Creare un viaggio è una tua scelta: domande e proposte funzionano anche senza. Le proposte le calcola il telefono con regole uguali per tutti.</p>
