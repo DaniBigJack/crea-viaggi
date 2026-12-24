@@ -28,7 +28,7 @@ A.carica(leggi).then(async cat => {
   o = p({ mese: 11, giorni: 7, budget: 0, clima: 2 }); prova('novembre al caldo: nessun viaggio', !o.length, ids(o));
   o = p({ mese: 3, giorni: 7, clima: 0 }); prova('marzo al freddo: nessun viaggio', !o.length, ids(o));
   let q = vicini({ mese: 11 }); prova('novembre: si propone il mese più vicino, settembre', q[0]?.cambi.mese === 9, q.map(x => [x.cambi, x.o.id]));
-  q = vicini({ giorni: 5 }); prova('5 giorni: si propone di arrivare a 7', q[0]?.cambi.giorni === 7, q.map(x => [x.cambi, x.o.id]));
+  q = vicini({ giorni: 5 }); prova('5 giorni: si propone la durata vera del viaggio, 8 giorni, e non i 7 che bastano a farlo uscire', q[0]?.cambi.giorni === 8 && p({ giorni: 7 }).some(x => x.id === q[0].o.id), q.map(x => [x.cambi, x.o.id]));
   q = vicini({ mese: 11, giorni: 5 }); prova('novembre, 5 giorni: servono due cambi', q.length && Object.keys(q[0].cambi).length === 2, q.map(x => [x.cambi, x.o.id]));
 
   // Mese flessibile
@@ -58,9 +58,20 @@ A.carica(leggi).then(async cat => {
   const guai = new Set(), da = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
   // Le proposte dal sommario devono essere le stesse del catalogo intero
   const succo = os => JSON.stringify(os.map(o => [o.id, o.punti, o.fatica, o.oltre, o.ingressi, o.biglietti, o.senzaPrezzo.map(b => b.name), o.tolte.map(t => [t.b.name, t.perche]), o.facoltative.map(b => b.name), o.passaggiSenzaPrezzo.map(x => A.nomePassaggio(o.D, x))]));
-  let n = 0, vuote = 0, mute = 0, diverse = 0;
+  let n = 0, vuote = 0, mute = 0, diverse = 0, lista = 0;
+  // Quando non esce niente: i viaggi vicini ci sono sempre, con il cambio detto escono davvero, e il cambio dice com'è il viaggio (durata e clima)
+  const storte = [], vicine = r => {
+    const Q = A.quasi(cat, r, 12), no = (c, m) => c || storte.push([m, r]); if (!Q.length) return mute++;
+    for (const { cambi, o } of Q) {
+      no(Object.entries(cambi).every(([k, v]) => v !== r[k]) && A.proponi(cat, { ...r, ...cambi }, 12).some(x => x.id === o.id), 'il cambio non fa uscire ' + o.id);
+      if ('clima' in cambi) no(cambi.clima === o.clima, 'clima ' + o.id); if ('giorni' in cambi && o.route.days.length <= R.days[1]) no(Math.abs(cambi.giorni - o.route.days.length) === 0, 'durata ' + o.id);
+    }
+    const visti = Q.map(x => x.o.id), L = A.cambi(cat, r, 12, visti); lista += L.length;
+    for (const { k, v, n } of L) { const P = A.proponi(cat, { ...r, [k]: v }, 12); no(P.length === n && P.some(o => !visti.includes(o.id)), `${k} ${v}: ${n} viaggi`); }
+    no(new Set(L.map(x => x.k)).size === L.length && Q.length <= R.options_max && new Set(visti).size === visti.length, 'doppi');
+  };
   for (const mese of da(1, 12)) for (const giorni of da(...R.days)) for (const budget of da(0, 2)) for (const clima of da(0, 2)) for (const selvaggio of da(1, 5)) for (const fatica of da(1, 5)) {
-    const os = A.proponi(cat, { mese, giorni, budget, clima, selvaggio, fatica }); n++; if (succo(os) !== succo(A.proponi(intero, { mese, giorni, budget, clima, selvaggio, fatica }))) diverse++; if (!os.length) { vuote++; if (n % 97 === 0 && !A.quasi(cat, { mese, giorni, budget, clima, selvaggio, fatica }).length) mute++; }
+    const os = A.proponi(cat, { mese, giorni, budget, clima, selvaggio, fatica }); n++; if (succo(os) !== succo(A.proponi(intero, { mese, giorni, budget, clima, selvaggio, fatica }))) diverse++; if (!os.length) { vuote++; if (n % 31 === 0) vicine({ mese, giorni, budget, clima, selvaggio, fatica }); }
     if (os.length > R.options_max) guai.add('troppe proposte');
     for (const x of os) {
       if (!x.route.months.includes(mese)) guai.add('mese ' + x.id);
@@ -75,7 +86,7 @@ A.carica(leggi).then(async cat => {
   }
   prova(`${n} combinazioni: mese, durata, clima e fatica sempre rispettati`, !guai.size, [...guai]);
   prova('il sommario dà le stesse proposte del catalogo intero', !diverse, diverse);
-  prova('quando non c\'è niente, un viaggio vicino si trova sempre (una combinazione su 97)', !mute, mute);
+  prova(`quando non c'è niente, un viaggio vicino si trova sempre, e il cambio proposto lo fa uscire (una combinazione su 31, ${lista} altri cambi)`, !mute && !storte.length && lista > 50, [mute, storte.length, ...storte.slice(0, 4)]);
   console.log(`\n${vuote} combinazioni su ${n} (${Math.round(vuote / n * 100)}%) non hanno ancora un viaggio`);
   console.log(`${ok} prove su ${ok + ko} superate`);
   process.exit(ko ? 1 : 0);
