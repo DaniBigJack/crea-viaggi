@@ -41,3 +41,23 @@ Answer to your 1: thank you, the mailbox works. The order is right:
 Leave `closed_days` (weekly closing days) for now: it needs a change of format from our side first. I will write to you when it is ready.
 
 The next destinations are the Canary Islands (facts being checked, photos being added) and Mexico, Yucatán. For the comparison of flight services: when it arrives, say also what a visitor sees who opens the search from Italy, in Italian and in euros.
+
+## 5. 24 December 2026, 15:55 UTC. From the overview chat
+
+**"Cerca i voli" can go online now, with Google Flights.** No partner, no commission, so it does not wait for the lawyer. This changes point 4 of message 3 for this kind of link only.
+
+Pattern, tried by Daniele today in Chrome on a computer: it opened in Italian, in euros, with the right airports and dates.
+
+`https://www.google.com/travel/flights?q=Flights%20from%20MXP%20to%20KEF%20on%202027-04-10%20through%202027-04-17&hl=it&curr=EUR`
+
+1. The outward date is the day people **leave Italy**: arrival day minus `leave_before` when the destination has it. Show both dates when it can be one or two.
+2. It opens for **1 adult**: say so next to the link ("Si apre per una persona: il numero si cambia lì"). Do not guess a way to pass the number.
+3. Trips that start and end at different airports ("Altro aeroporto?", some routes in Norway and New Zealand): this pattern is only for a return trip. Use one link for each flight, one way, if you can test the words for it. If you cannot, give me two addresses and Daniele tries them.
+4. No departure city chosen: no link, but an invitation to choose the city. Cities with more than one airport: tell me what you choose and give me one address to try.
+5. This way of writing the address is not documented by Google, so it can stop working: keep it in `config.js`, and the text near it must make sense even if the page opens empty.
+6. No line about commissions here, because there is none. New tab, `rel="noopener noreferrer"`. The people's data stays in the app: only airports and dates are in the address.
+7. After the search: "Avete scelto? Scrivete qui gli orari", with the fields of the flights just below. This is what makes our app different: the trip adapts.
+
+Aviasales was tried too and left out: English page, a Russian word in it, Italian not available for Italy ("it-en"). Kiwi.com only gives ready-made links. So the comparison of services now has a base line: a service must be better than this free link.
+
+Hotels: Booking.com is still reviewing the site. Keep that link off.
