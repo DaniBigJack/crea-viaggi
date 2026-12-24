@@ -30,6 +30,7 @@
   const errore = e => { console.error(e); avviso('Non riesco ad aprire il viaggio', 'Controlla la connessione e riprova.'); };
   // Alla prima visita il service worker non c'è ancora: questi file si salvano da qui, così il viaggio si riapre senza rete
   const tieni = L => { if (window.caches) caches.open('creaviaggi-dati').then(c => Promise.all(L.map(async u => await c.match(u) || c.add(u)))).catch(() => {}); };
+  const oggi = () => new Date().toLocaleDateString('sv-SE');
   const SCHERMATE = ['art.js', 'archivio.js', 'app.js', 'esperimenti.js'];
 
   if (t) {
@@ -46,12 +47,12 @@
   }
   if (!v) {
     document.body.classList.add('home');
-    return inFila(['config.js', 'database.js', 'abbina.js', 'componi.js', 'viaggi.js', 'chiedi.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
+    return inFila(['config.js', 'database.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js', 'chiedi.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
   (async () => {
-    await inFila(['config.js', 'database.js', 'abbina.js', 'componi.js', 'viaggi.js']);
+    await inFila(['config.js', 'database.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js']);
     const segreto = Database.eCodice(v), noto = segreto && Viaggi.mio(v);
     // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cancellarlo
     const k = segreto && (location.hash.match(/^#creatore=(\w{22})$/) || [])[1];
@@ -72,6 +73,9 @@
       if (!S) throw new Error('destinazione non trovata: ' + rec.dest);
       const [D, extra, libro, tempi] = await Promise.all([Abbina.completa(json, rec.dest), ...['extra', 'libro', 'tempi'].map(f => json(`${rec.dest}/${f}.json`))]);
       dati = { trip: Componi.componi(v, rec, { D, extra, libro, tempi, regole: cat.regole }), disegni: !!S.drawings };
+      // Con i voli si salva quello che si è scritto, non il risultato: se una correzione nel catalogo cambia i giorni, si dice
+      const prima = dati.trip.voli && await Viaggi.leggiCopia(v), giorni = t => JSON.stringify(t.days.map(d => [d.d, d.base, d.stops.map(s => [s.id, s.h])]));
+      if (prima?.trip?.voli && (prima.trip.voli.cambiato === oggi() || giorni(prima.trip) !== giorni(dati.trip))) dati.trip.voli.cambiato = oggi();
       Viaggi.salvaCopia(v, dati);
     } catch (e) {
       dati = await Viaggi.leggiCopia(v);

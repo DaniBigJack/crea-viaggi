@@ -180,7 +180,7 @@
           "airport": "ZQN",
           "airport_out": "CHC",
           "replace": [1, 9],
-          "text": "Lo stesso viaggio al contrario: si arriva a Queenstown e si riparte da Christchurch. Manca solo la visita di Christchurch: l'ultimo giorno intero si torna in città con calma.",
+          "text": "Lo stesso viaggio al contrario: si arriva a Queenstown e si riparte da Christchurch, che si visita nell'ultimo pomeriggio.",
           "days": [
             {
               "title": "Arrivo a Queenstown",
@@ -278,10 +278,15 @@
             },
             {
               "title": "Ritorno in città",
-              "art": "arrivo",
+              "art": "giardino",
               "base": "christchurch",
-              "kind": "transfer",
-              "stops": []
+              "plan_b": "Se dopo la notte sotto le stelle si parte tardi, si salta la visita e si torna in città con calma: il giorno dopo si vola.",
+              "stops": [
+                {
+                  "block": "nz-christchurch",
+                  "at": "14:00"
+                }
+              ]
             },
             {
               "title": "Il volo da Christchurch",
