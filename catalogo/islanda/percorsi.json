@@ -191,7 +191,7 @@
           "base": "hella",
           "drive_h": 4.5,
           "waiting": ["is-hjalparfoss"],
-          "stops": [{ "block": "is-gullfoss", "at": "12:15" }, { "block": "is-haifoss", "at": "16:15" }]
+          "stops": [{ "block": "is-gullfoss", "at": "11:15" }, { "block": "is-gjain", "at": "13:50" }, { "block": "is-haifoss", "at": "15:45" }]
         },
         {
           "title": "Una giornata intera a Landmannalaugar",
@@ -218,10 +218,10 @@
       "budget_day_eur": null,
       "days": [
         { "title": "Arrivo e prima notte in campagna", "art": "arrivo", "base": "hella", "kind": "arrival", "stops": [] },
-        { "title": "La cascata d'oro, poi il mare", "art": "cascatais", "base": "vik", "waiting": ["is-strokkur", "is-seljalandsfoss"], "stops": [{ "block": "is-gullfoss", "at": "10:00" }] },
-        { "title": "Basalto nero e iceberg", "art": "iceberg", "base": "sudursveit", "waiting": ["is-fjadrargljufur", "is-falljokull"], "stops": [{ "block": "is-svartifoss", "at": "10:30" }, { "block": "is-jokulsarlon", "at": "15:30" }] },
-        { "title": "Di nuovo a ovest, fino al promontorio", "art": "scogliere", "base": "vik", "stops": [{ "block": "is-dyrholaey", "at": "15:00" }] },
-        { "title": "Skógafoss e la capitale", "art": "cascatais", "base": "reykjavik", "waiting": ["is-reynisfjara", "is-kvernufoss"], "stops": [{ "block": "is-skogafoss", "at": "10:00" }] },
+        { "title": "La cascata d'oro, poi il mare", "art": "cascatais", "base": "vik", "stops": [{ "block": "is-gullfoss", "at": "10:00" }, { "block": "is-strokkur", "at": "11:05" }, { "block": "is-seljalandsfoss", "at": "14:30" }] },
+        { "title": "Basalto nero e iceberg", "art": "iceberg", "base": "sudursveit", "waiting": ["is-falljokull"], "stops": [{ "block": "is-svartifoss", "at": "10:30" }, { "block": "is-jokulsarlon", "at": "15:30" }] },
+        { "title": "Di nuovo a ovest, fino al promontorio", "art": "scogliere", "base": "vik", "stops": [{ "block": "is-fjadrargljufur", "at": "12:00" }, { "block": "is-dyrholaey", "at": "15:00" }] },
+        { "title": "Skógafoss e la capitale", "art": "cascatais", "base": "reykjavik", "waiting": ["is-kvernufoss"], "plan_b": "Con la luce rossa all'ingresso o il mare grosso si salta Reynisfjara e si va direttamente a Skógafoss.", "stops": [{ "block": "is-reynisfjara", "at": "09:00" }, { "block": "is-skogafoss", "at": "10:45" }] },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.75, "stops": [] }
       ]
     }

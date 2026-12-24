@@ -1,0 +1,205 @@
+{
+  "format": 2,
+  "drafts": [
+    {
+      "id": "jp-cicogne",
+      "destination": "giappone-kansai",
+      "base": "kinosaki",
+      "name": "Il parco delle cicogne",
+      "category": "animali",
+      "ll": [
+        35.5515,
+        134.8553
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Ingresso gratuito.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "15:30"
+      ],
+      "text": "L'ultima cicogna selvatica del Giappone morì in questa zona, nel 1971. Il parco le ha allevate, partendo da uccelli arrivati dalla Russia, e i contadini hanno cambiato il modo di coltivare per proteggere le zone umide. Nel maggio 2007 è nato di nuovo un pulcino in natura. Si raggiunge con il treno per Toyooka e poi 15 minuti di bus, oppure 10 di taxi.",
+      "photo": "cicogne",
+      "art": "cicogna",
+      "chapter": "cicogne",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3530.html"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "Chiuso il lunedì (se è festa, il giorno dopo) e dal 28 dicembre al 4 gennaio. Il bus passa circa ogni 90 minuti: si guarda l'orario del ritorno appena si arriva."
+    },
+    {
+      "id": "jp-nishiki",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Il mercato di Nishiki",
+      "category": "citta",
+      "ll": [
+        35.005,
+        135.7649
+      ],
+      "text": "Una via coperta con più di cento botteghe di cibo; il primo negozio aprì intorno al 1310. Molte chiudono il mercoledì o la domenica e non si mangia camminando. Da fare: foto e durata.",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3931.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-minoo",
+      "destination": "giappone-kansai",
+      "base": "osaka",
+      "name": "La cascata di Minoo",
+      "category": "cascata",
+      "ll": [
+        34.8418,
+        135.4722
+      ],
+      "text": "Una cascata di 33 metri in fondo a un sentiero asfaltato di circa 3 chilometri, a 25 minuti di treno da Osaka. Bella con gli aceri rossi. Da fare: foto.",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4019.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-kokoen",
+      "destination": "giappone-kansai",
+      "base": "himeji",
+      "name": "Il giardino Kokoen",
+      "category": "natura",
+      "text": "Nove giardini accanto al castello di Himeji, 9–17, 400 yen, chiuso il 29 e 30 dicembre. Da fare: posizione esatta, foto, durata.",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3502.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-engyoji",
+      "destination": "giappone-kansai",
+      "base": "himeji",
+      "name": "Engyoji, il tempio sul monte Shosha",
+      "category": "tempio",
+      "ll": [
+        34.8911,
+        134.6575
+      ],
+      "text": "Un tempio nel bosco sopra Himeji, raggiunto con la funivia. Da fare: periodo di chiusura invernale della funivia, foto.",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3503.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-naramachi",
+      "destination": "giappone-kansai",
+      "base": "nara",
+      "name": "Naramachi, la città dei mercanti",
+      "category": "citta",
+      "text": "Il vecchio quartiere dei mercanti di Nara, con botteghe strette e lunghe. Da fare: posizione, orari delle case aperte, foto.",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4108.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-isuien",
+      "destination": "giappone-kansai",
+      "base": "nara",
+      "name": "Il giardino Isuien",
+      "category": "natura",
+      "text": "Un giardino con la porta di Todaiji come sfondo. Da fare: orari, prezzo, posizione, foto.",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4114.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-katsuura-tonni",
+      "destination": "giappone-kansai",
+      "base": "katsuura",
+      "name": "Il mercato dei tonni di Katsuura",
+      "category": "citta",
+      "ll": [
+        33.6281,
+        135.9448
+      ],
+      "text": "L'asta dei tonni intorno alle 7 del mattino. Di solito non c'è la domenica e molti martedì. Da fare: verificare da dove si guarda, foto.",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4956.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-miyama",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Miyama, i tetti di paglia",
+      "category": "citta",
+      "ll": [
+        35.313,
+        135.6225
+      ],
+      "text": "Un villaggio di montagna con le case dal tetto di paglia. Da fare: collegamento in bus, durata, foto.",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3985.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-nunobiki",
+      "destination": "giappone-kansai",
+      "base": "osaka",
+      "name": "Kobe, la cascata Nunobiki",
+      "category": "cascata",
+      "ll": [
+        34.7044,
+        135.194
+      ],
+      "text": "Una cascata nel bosco dietro la stazione dello Shinkansen di Kobe. Da fare: collegamento, durata, foto.",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3563.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-takahara",
+      "destination": "giappone-kansai",
+      "base": "hongu",
+      "name": "Il Kumano Kodo da Takijiri a Takahara",
+      "category": "cammino",
+      "text": "Il primo tratto del cammino Nakahechi: 4 chilometri, 2–3 ore, 430 metri di salita. Da fare: posizione, bus, posto per dormire, foto.",
+      "level": "researched",
+      "sources": [
+        "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/takijiri-oji-to-tsugizakura-oji/takijiri-oji-to-takahara/"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ]
+}

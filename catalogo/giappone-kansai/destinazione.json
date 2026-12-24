@@ -1,0 +1,705 @@
+{
+  "format": 2,
+  "id": "giappone-kansai",
+  "name": "Giappone, Kyoto e Kansai",
+  "country": "Giappone",
+  "continent": "asia",
+  "language": "giapponese",
+  "thanks": "Arigatō gozaimasu!",
+  "timezone": "Asia/Tokyo",
+  "currency": {
+    "code": "JPY",
+    "symbol": "¥",
+    "name": "yen giapponese",
+    "per_eur": 172.76,
+    "checked_at": "2026-12-24",
+    "sources": [
+      "https://open.er-api.com/v6/latest/EUR"
+    ]
+  },
+  "text": "Templi e portali rossi, castelli, terme dove passeggiare in yukata, montagne sacre e le luci di Osaka. Si gira in treno e in bus, senza auto. I viaggi vanno da ottobre a maggio: l'estate qui è caldissima e umida.",
+  "cover": "fushimi-inari",
+  "categories": {
+    "tempio": "Templi e santuari",
+    "castello": "Castello",
+    "citta": "Città",
+    "natura": "Natura",
+    "cammino": "Cammino",
+    "terme": "Terme",
+    "cascata": "Cascata",
+    "costa": "Costa",
+    "animali": "Animali"
+  },
+  "counters": [
+    [
+      "templi e santuari",
+      [
+        "tempio"
+      ]
+    ],
+    [
+      "castelli",
+      [
+        "castello"
+      ]
+    ],
+    [
+      "terme",
+      [
+        "terme"
+      ]
+    ],
+    [
+      "cammini nel bosco",
+      [
+        "cammino"
+      ]
+    ],
+    [
+      "incontri con gli animali",
+      [
+        "animali"
+      ]
+    ]
+  ],
+  "labels": [
+    [
+      "Kyoto",
+      35.01,
+      135.768,
+      "c"
+    ],
+    [
+      "Osaka",
+      34.69,
+      135.5,
+      "c"
+    ],
+    [
+      "Nara",
+      34.685,
+      135.83,
+      "c"
+    ],
+    [
+      "Himeji",
+      34.83,
+      134.69,
+      "c"
+    ],
+    [
+      "Kinosaki",
+      35.627,
+      134.815,
+      "c"
+    ],
+    [
+      "Kōyasan",
+      34.213,
+      135.585,
+      "c"
+    ],
+    [
+      "Kumano",
+      33.84,
+      135.774,
+      "c"
+    ]
+  ],
+  "airports": [
+    {
+      "code": "KIX",
+      "name": "Osaka Kansai",
+      "ll": [
+        34.4347,
+        135.244
+      ],
+      "before_min": null,
+      "to_town": "Per Kyoto il treno diretto Haruka: 70 minuti, ogni 30. Per Osaka il Rapi:t della Nankai fino a Namba: circa 40 minuti, con posto prenotato; l'Airport Express ne mette 45–50 e costa meno. I treni partono dal Terminal 1: dal Terminal 2 c'è una navetta gratuita. Gli ultimi lasciano l'aeroporto verso le 23 per Kyoto e poco prima di mezzanotte per Namba.",
+      "sources": [
+        "https://www.japan-guide.com/e/e2033.html",
+        "https://www.japan-guide.com/e/e2363.html"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "bases": [
+    {
+      "id": "kyoto",
+      "name": "Kyoto",
+      "ll": [
+        34.9852,
+        135.7584
+      ],
+      "sleep": {
+        "area": "Vicino alla stazione di Kyoto, oppure in centro tra Shijo e Kawaramachi",
+        "why": "La stazione è la più comoda: da lì partono i treni per Nara, Uji, Osaka e l'aeroporto. Il centro ha più atmosfera, negozi e ristoranti, e Gion è a piedi.",
+        "avoid": null,
+        "busy": [
+          4,
+          5
+        ],
+        "search": "Kyoto Station, Kyoto, Giappone",
+        "sources": [
+          "https://www.japan-guide.com/hotels/kyoto.html",
+          "https://www.japan-guide.com/e/e2282.html"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "osaka",
+      "name": "Osaka",
+      "ll": [
+        34.6689,
+        135.5013
+      ],
+      "sleep": {
+        "area": "Namba",
+        "why": "È il quartiere più vivo, con Dotonbori e i ristoranti sotto casa. Da qui partono i treni diretti per l'aeroporto, Nara e Koyasan. Per i treni JR è più comoda la zona di Umeda.",
+        "avoid": null,
+        "busy": [
+          4,
+          5
+        ],
+        "search": "Namba, Osaka, Giappone",
+        "sources": [
+          "https://www.japan-guide.com/hotels/osaka.html",
+          "https://www.japan-guide.com/e/e2033.html",
+          "https://www.japan-guide.com/e/e2282.html"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "nara",
+      "name": "Nara",
+      "ll": [
+        34.6845,
+        135.828
+      ],
+      "sleep": {
+        "area": "Vicino alla stazione Kintetsu di Nara",
+        "why": "Il parco dei cervi è a cinque minuti a piedi. Dalla stazione JR ce ne vogliono venti.",
+        "avoid": null,
+        "busy": [
+          4,
+          5
+        ],
+        "search": "Kintetsu Nara Station, Nara, Giappone",
+        "sources": [
+          "https://www.japan-guide.com/e/e4103.html",
+          "https://www.japan-guide.com/e/e2282.html"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "himeji",
+      "name": "Himeji",
+      "ll": [
+        34.8276,
+        134.6909
+      ],
+      "sleep": {
+        "area": "Vicino alla stazione",
+        "why": "Il castello è in fondo al viale dritto che parte dalla stazione, a 15–20 minuti a piedi. Dormendo qui si lasciano le valigie, si visita con calma e la mattina il treno è a due passi.",
+        "avoid": null,
+        "search": "Himeji Station, Himeji, Giappone",
+        "sources": [
+          "https://www.japan-guide.com/e/e3501.html",
+          "https://www.japan-guide.com/e/e3504.html"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "kinosaki",
+      "name": "Kinosaki Onsen",
+      "ll": [
+        35.6238,
+        134.8134
+      ],
+      "sleep": {
+        "area": "In paese, in un ryokan",
+        "why": "Chi dorme in una locanda del paese ha di solito l'ingresso gratuito ai bagni pubblici e gira in yukata. La cena, con tanti piccoli piatti, è quasi sempre compresa nel prezzo.",
+        "avoid": null,
+        "busy": [
+          12,
+          1,
+          2,
+          3
+        ],
+        "search": "Kinosaki Onsen, Toyooka, Giappone",
+        "sources": [
+          "https://visitkinosaki.com/about-kinosaki/stay/",
+          "https://visitkinosaki.com/plan/visitor-info/seasons/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "amanohashidate",
+      "name": "Amanohashidate",
+      "ll": [
+        35.5577,
+        135.1825
+      ],
+      "sleep": {
+        "area": "Vicino alla stazione di Amanohashidate",
+        "why": "La lingua di sabbia è a cinque minuti a piedi, la salita al belvedere è dietro la stazione e da qui parte il bus per Ine.",
+        "avoid": null,
+        "search": "Amanohashidate, Miyazu, Giappone",
+        "sources": [
+          "https://www.japan-guide.com/e/e3992.html",
+          "https://www.japan-guide.com/e/e3996.html"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "koyasan",
+      "name": "Kōyasan",
+      "ll": [
+        34.214,
+        135.5842
+      ],
+      "sleep": {
+        "area": "In un tempio (shukubo)",
+        "why": "Più di cinquanta templi hanno camere per i visitatori. La cena e la colazione sono vegetariane e la mattina, verso le 6, si può assistere alla preghiera. Si arriva entro le 17 e la maggior parte dei templi accetta solo contanti.",
+        "avoid": null,
+        "busy": [
+          4,
+          5
+        ],
+        "search": "Koyasan, Wakayama, Giappone",
+        "sources": [
+          "https://www.japan-guide.com/e/e4905.html",
+          "https://www.japan-guide.com/e/e2282.html"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "tanabe",
+      "name": "Kii-Tanabe",
+      "ll": [
+        33.7337,
+        135.3838
+      ],
+      "sleep": {
+        "area": "Vicino alla stazione di Kii-Tanabe",
+        "why": "I bus per il Kumano Kodo partono davanti alla stazione e di fronte ci sono più di duecento piccoli ristoranti.",
+        "avoid": null,
+        "busy": [
+          4,
+          5,
+          10,
+          11
+        ],
+        "search": "Kii-Tanabe Station, Tanabe, Wakayama, Giappone",
+        "sources": [
+          "https://www.tb-kumano.jp/en/places/tanabe/",
+          "https://www.tb-kumano.jp/en/kumano-kodo/tips/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "hongu",
+      "name": "Hongū",
+      "ll": [
+        33.8405,
+        135.7737
+      ],
+      "sleep": {
+        "area": "Hongu o i villaggi termali vicini: Yunomine, Kawayu, Wataze",
+        "why": "Sono i posti più vicini al santuario e alla fine del cammino. Le locande sono piccole e poche: è la prima notte da prenotare di tutto il viaggio.",
+        "avoid": null,
+        "busy": [
+          4,
+          5,
+          10,
+          11
+        ],
+        "search": "Hongu, Tanabe, Wakayama, Giappone",
+        "sources": [
+          "https://www.tb-kumano.jp/en/places/hongu/",
+          "https://www.tb-kumano.jp/en/places/yunomine/",
+          "https://www.tb-kumano.jp/en/kumano-kodo/tips/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "katsuura",
+      "name": "Kii-Katsuura",
+      "ll": [
+        33.6281,
+        135.9448
+      ],
+      "sleep": {
+        "area": "Vicino alla stazione di Kii-Katsuura",
+        "why": "Ristoranti di tonno, un bagno caldo per i piedi e il bus per Nachi sono a pochi passi. Molti alberghi hanno le terme.",
+        "avoid": null,
+        "busy": [
+          4,
+          5,
+          10,
+          11
+        ],
+        "search": "Kii-Katsuura Station, Nachikatsuura, Giappone",
+        "sources": [
+          "https://www.tb-kumano.jp/en/places/katsuura/",
+          "https://www.tb-kumano.jp/en/kumano-kodo/tips/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    }
+  ],
+  "hubs": [
+    {
+      "id": "stazione-uji",
+      "name": "Uji",
+      "kind": "station",
+      "ll": [
+        34.8893,
+        135.8077
+      ]
+    },
+    {
+      "id": "stazione-kurama",
+      "name": "Kurama",
+      "kind": "station",
+      "ll": [
+        35.1137,
+        135.7732
+      ]
+    },
+    {
+      "id": "fermata-ohara",
+      "name": "Ohara",
+      "kind": "station",
+      "ll": [
+        35.1198,
+        135.8342
+      ]
+    },
+    {
+      "id": "fermata-ine",
+      "name": "Ine",
+      "kind": "station",
+      "ll": [
+        35.6715,
+        135.2891
+      ]
+    }
+  ],
+  "climate": {
+    "base": "osaka",
+    "tmax_c": [
+      10,
+      11,
+      14,
+      20,
+      25,
+      28,
+      32,
+      34,
+      30,
+      24,
+      18,
+      12
+    ],
+    "tmin_c": [
+      3,
+      3,
+      6,
+      11,
+      16,
+      20,
+      25,
+      26,
+      22,
+      16,
+      10,
+      5
+    ],
+    "years": "1991–2020",
+    "sources": [
+      "https://www.data.jma.go.jp/stats/data/en/normal/normal.html"
+    ],
+    "checked_at": "2026-12-24"
+  },
+  "good_to_know": [
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "L'orologio è avanti di 8 ore quando in Italia è inverno e di 7 quando c'è l'ora legale. Il volo è lungo: in genere si parte un giorno e si arriva il giorno dopo. La prima giornata intera è leggera apposta."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "A Kyoto i bus sono spesso pienissimi: quando si può, meglio treno e metropolitana. Una carta ricaricabile come la Icoca vale su quasi tutti i treni e i bus: si appoggia al lettore quando si entra e quando si esce."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "In molti posti piccoli, templi e locande si paga solo in contanti. Conviene avere sempre degli yen con sé e portare carte vere, non solo quelle sul telefono."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Su treni e bus c'è poco spazio per i bagagli: si viaggia leggeri. Le valigie si possono spedire da un albergo all'altro: di solito arrivano il giorno dopo, nelle zone lontane anche più tardi. Per guidare serve il permesso internazionale del modello di Ginevra 1949, ma per questi viaggi l'auto non serve."
+    },
+    {
+      "months": [
+        4,
+        5
+      ],
+      "text": "Dal 29 aprile al 5 maggio c'è la Golden Week: treni, stazioni e templi sono pienissimi e le camere finiscono molto prima. I giorni peggiori cambiano ogni anno: nel 2027 il ponte va dal 1° al 5 maggio. Meglio evitarli."
+    },
+    {
+      "months": [
+        3,
+        4
+      ],
+      "text": "A Kyoto i ciliegi fioriscono di solito all'inizio di aprile, ma ogni anno la data cambia. È uno dei periodi più affollati: templi famosi appena aprono, posti più tranquilli a metà giornata."
+    },
+    {
+      "months": [
+        11,
+        12
+      ],
+      "text": "Le foglie rosse a Kyoto sono più belle di solito nella seconda metà di novembre; a Ohara circa una settimana prima. Anche questi giorni sono molto affollati."
+    },
+    {
+      "months": [
+        12,
+        1
+      ],
+      "text": "Tra il 29 dicembre e il 4 gennaio molti negozi, ristoranti e musei chiudono almeno un giorno, soprattutto il 1° gennaio. I castelli di Osaka, Himeji e Nijo hanno giorni di chiusura a fine dicembre: si guarda l'avviso di ogni posto. I treni sono pienissimi dal 29 al 31 dicembre e dal 2 al 4 gennaio, i santuari famosi nei primi giorni dell'anno."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "Sulla costa nord, a Kinosaki e Amanohashidate, d'inverno la neve è normale, soprattutto a gennaio e febbraio, ma nessuno può prometterla. Servono scarpe adatte e un po' di margine sugli orari. È anche la stagione del granchio: le locande si riempiono."
+    },
+    {
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "text": "Da giugno a metà luglio c'è la stagione delle piogge, poi un caldo umido fortissimo, con punte di 40 gradi nelle città. Tra agosto e settembre passano i tifoni, che possono fermare treni e aerei. Per questo qui non proponiamo viaggi in questi mesi."
+    },
+    {
+      "months": [
+        10
+      ],
+      "text": "I tifoni possono arrivare fino a ottobre. Se ne è previsto uno i treni possono fermarsi: si resta in albergo e si sposta il programma di un giorno."
+    }
+  ],
+  "packing": [
+    [
+      "contanti",
+      "Yen in contanti e carte vere",
+      "Templi e locande piccole spesso non accettano altro"
+    ],
+    [
+      "calze",
+      "Calze buone e scarpe facili da togliere",
+      "Nei castelli, nei templi e nelle locande si entra senza scarpe"
+    ],
+    [
+      "valigia",
+      "Valigia piccola o zaino",
+      "Su treni e bus c'è poco spazio"
+    ],
+    [
+      "suola",
+      "Scarpe con la suola che tiene",
+      "Gradini di pietra e radici, spesso bagnati"
+    ],
+    [
+      "pioggia",
+      "Giacca impermeabile",
+      "Nella penisola di Kii piove spesso"
+    ],
+    [
+      "caldo",
+      "Piumino, guanti e berretto",
+      "D'inverno fa freddo e sulla costa nord può nevicare"
+    ],
+    [
+      "asciugamano",
+      "Asciugamano piccolo",
+      "Nelle terme pubbliche spesso non è compreso"
+    ],
+    [
+      "medicine",
+      "Medicine con la ricetta",
+      "Alcune sono vietate: si controlla prima di partire"
+    ],
+    [
+      "presa",
+      "Adattatore per le prese",
+      "Spine americane, con due lamelle piatte, e corrente a 100 volt"
+    ],
+    [
+      "power",
+      "Powerbank e mappe offline",
+      "Il telefono serve per orari e biglietti tutto il giorno"
+    ]
+  ],
+  "phrases": [
+    [
+      "Konnichiwa",
+      "Buongiorno",
+      "connìciua"
+    ],
+    [
+      "Arigatō gozaimasu",
+      "Grazie mille",
+      "arigatoo gozaimàs"
+    ],
+    [
+      "Sumimasen",
+      "Mi scusi, permesso",
+      "sumimasèn"
+    ],
+    [
+      "Itadakimasu",
+      "Si dice prima di mangiare",
+      "itadakimàs"
+    ],
+    [
+      "Gochisōsama deshita",
+      "Grazie del pasto, quando si finisce",
+      "gocisoosama désh-ta"
+    ],
+    [
+      "Kanpai!",
+      "Cin cin!",
+      "campài"
+    ],
+    [
+      "Eki wa doko desu ka?",
+      "Dov'è la stazione?",
+      "èki ua dòco dès ca"
+    ],
+    [
+      "Kore o kudasai",
+      "Vorrei questo",
+      "còre o cudasài"
+    ],
+    [
+      "Wakarimasen",
+      "Non capisco",
+      "uacarimasèn"
+    ],
+    [
+      "Ofuro",
+      "Il bagno caldo",
+      "ofùro"
+    ]
+  ],
+  "entry": {
+    "border": true,
+    "documents": "Passaporto integro e valido per tutto il soggiorno, con il biglietto di ritorno. Uno già denunciato smarrito o rubato può essere rifiutato. All'arrivo prendono impronte e foto, tranne che ai minori di 16 anni, e possono chiedere prenotazioni e programma. Per fare prima si possono compilare i moduli su www.vjw.digital.go.jp: si ricevono dei codici QR. Oltre un milione di yen in contanti si dichiara.",
+    "visa": "Per turismo niente visto fino a 90 giorni ogni 180.",
+    "health": "Nessuna vaccinazione obbligatoria. Le cure sono ottime ma molto care, e pochi medici parlano altre lingue: serve un'assicurazione con spese mediche e rimpatrio. Le siringhe e alcune medicine sono vietate: prima di partire si chiede all'ente giapponese per le medicine. Vietato portare salumi, carne e frutta fresca.",
+    "safety": "Paese sicuro. Nei quartieri dei locali notturni ci sono a volte truffe e rapine ai turisti, anche con sonniferi nelle bevande: non si segue chi invita dalla strada e non si lascia il bicchiere incustodito. Terremoti e tsunami sono possibili ovunque: utili le app Safety Tips e NHK World. Tifoni da giugno a ottobre. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/JPN.pdf"
+    ],
+    "checked_at": "2026-12-24"
+  },
+  "driving": null,
+  "emergency": {
+    "numbers": [
+      [
+        "110",
+        "Polizia"
+      ],
+      [
+        "119",
+        "Ambulanza e vigili del fuoco"
+      ],
+      [
+        "+81 90 3350 1561",
+        "Consolato d'Italia a Osaka, solo emergenze"
+      ]
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/JPN.pdf"
+    ],
+    "checked_at": "2026-12-24"
+  },
+  "embassy": {
+    "name": "Consolato Generale d'Italia a Osaka",
+    "address": "Nakanoshima Festival Tower, 17° piano, 2-3-18 Nakanoshima, Kita-ku, Osaka 530-0005",
+    "phone": "+81 6 4706 5820",
+    "sources": [
+      "https://consosaka.esteri.it/it/chi-siamo/contatti/",
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/JPN.pdf"
+    ],
+    "checked_at": "2026-12-24"
+  },
+  "leave_before": [
+    1
+  ]
+}

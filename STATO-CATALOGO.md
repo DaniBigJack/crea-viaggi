@@ -13,6 +13,7 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `marocco-sud` | 28 | 9 | 5 |
 | `costa-rica` | 28 | 12 | 3 |
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
+| `giappone-kansai` | 29 | 11 | 3 |
 
 ## Flights and nights: online since 24 December 2026
 
@@ -106,7 +107,7 @@ Published with Daniele's ok. Made by the overview chat on `claude/focused-albatt
 - Answers that find a trip: 32% before, 48% after. With "Sono flessibile": 51% before, 77% after. 4 days 52%, 5 days 71%, effort 1 22%.
 - February is left out of `ma-marrakech-e-oceano` because of Ramadan (8 February to 8 March 2027, about).
 - `no-bergen-e-flam`: no time for the train, because the 09:35 of the other routes was only used for June to September.
-- `is-costa-sud`: the only short trip in a cold place. October is left out: ice and early dark on the roads were not checked. The Iceland chat knows about it and leaves it as it is.
+- `is-costa-sud`: the only short trip in a cold place. October is left out: ice and early dark on the roads were not checked. Three of its days got more stops on 24 December 2026: see the Iceland section.
 - `hr-laghi-e-mulini`: Plitvice at 08:30, not 07:30, because in October the park may already have the later opening.
 - New `open`, from sources read again on 24 December 2026: `no-stegastein` `"light"` (open all hours, all year), `al-kala` 9:00 to 15:30 (gate staffed 9 to 18), `hr-rastoke` `"light"` (tickets at any hour), `ma-essaouira-spiaggia` `"light"` (public beach).
 - **Checks at publication**, together with the flight times of the app chat: `build.ps1` nothing refused; `prova-abbina.js` 22 of 22; `prova-componi.js` 49 of 49; `prova-voli.js` 46 of 46; the seven trips at 390x844 (Programma, Mappa, Info), and the proposals for 5 days in April, June and October. Not tested: the online map, the PDF, a real phone.
@@ -155,7 +156,7 @@ Published with Daniele's ok; they also allowed the airport sites on screen. Only
 
 **Flickr: used on 24 December 2026.** Daniele asked to take the photos from another place and allowed `www.flickr.com` in the environment.
 
-- Ready now, 14: `is-arnarstapi`, `is-djupalonssandur`, `is-gardar`, `is-kolugljufur`, `is-fjadrargljufur`, `is-glaumbaer` (in the routes) and `is-sugandisey`, `is-gjain`, `is-grjotagja`, `is-grabrok`, `is-ondverdarnes`, `is-reynisfjara`, `is-seljalandsfoss`, `is-strokkur` (not in a route). Each photo page was opened for author and licence, each picture looked at.
+- Ready now, 14: `is-arnarstapi`, `is-djupalonssandur`, `is-gardar`, `is-kolugljufur`, `is-fjadrargljufur`, `is-glaumbaer`, `is-gjain`, `is-strokkur`, `is-seljalandsfoss`, `is-reynisfjara` (in the routes) and `is-sugandisey`, `is-grjotagja`, `is-grabrok`, `is-ondverdarnes` (not in a route). Each photo page was opened for author and licence, each picture looked at.
 - **Rules.** Flickr's `robots.txt` forbids unknown programs and `/search` for everybody, but allows Claude's own web reader on photo pages and on `/photos/tags/<tag>` (first page only). So pages only with the web reader, never with `curl` or a script, and never with that reader's name written by hand. `live.staticflickr.com` has no such rule: image files with an honest program name, one at a time.
 - **What works:** a web search limited to flickr.com, then the photo page. Almost all photos are "All rights reserved", NC or ND. These people often share freely (CC BY, CC BY-SA or CC0): Giuseppe Milo, Bernd Thaller, David Stanley, Arian Zwegers, Guillaume Baviere, Markus Trienke, Navin75, Teo Romera, Luc Coekaerts. Always read the licence on each page.
 - **Searched, nothing usable found:** all the places of the table below, and most of the other drafts.
@@ -190,6 +191,17 @@ No suitable photo was found for `is-raudfeldsgja`. For `is-earth-lagoon` the kno
 | 9 | jokulsarlon 08:30, svartifoss 11:15, fjadrargljufur 15:45 |
 | `is-selvaggia` 4 | glaumbaer 14:00 (outside 20 May to 20 September it closes at 16:00) |
 
+**Second round, online since 24 December 2026:**
+
+| Route, day | Stops |
+|---|---|
+| `is-selvaggia` 9 | gullfoss 11:15, gjain 13:50, haifoss 15:45, in Hella about 18:30. The latest sunset to respect is 18:56, on 30 September; the route runs only from July to September, as `is-gjain` does |
+| `is-costa-sud` 2 | gullfoss 10:00, strokkur 11:05, seljalandsfoss 14:30, in Vík about 16:35 |
+| 4 | fjadrargljufur 12:00, dyrholaey 15:00, in Vík about 16:10 |
+| 5 | reynisfjara 09:00, skogafoss 10:45 (was 10:00), in Reykjavík about 15:05; new `plan_b` for the waves at Reynisfjara |
+
+`is-fjadrargljufur` is on day 4 of `is-costa-sud`, on the way back, because day 3 already has more than 9 hours outside. With flights at any of ten hours tried, in July and September, no stop of `is-costa-sud` is lost.
+
 **Days still to write, when the photos are there.** Run `tempi.ps1` first.
 
 | Route, day | Stops |
@@ -200,19 +212,17 @@ No suitable photo was found for `is-raudfeldsgja`. For `is-earth-lagoon` the kno
 | `is-selvaggia` 3 | dynjandi 08:50, drangsnes 13:30 |
 | 4 | borgarvirki 10:15, kalfshamarsvik 12:30, glaumbaer 15:00 |
 | 8 | hveravellir 11:00, kerlingarfjoll 14:00, highland-baths 17:15 |
-| 9 | gullfoss 12:15, hjalparfoss 14:30, haifoss 16:15 |
+| 9 | hjalparfoss: the day is full now. It could take the place of gjain: gullfoss 12:15, hjalparfoss 14:30, haifoss 16:15 |
 
-**`is-sugandisey` was planned for `is-selvaggia` 2 and left out.** With it, a person who lands late loses Látrabjarg, because the app sees that something else is left on that day. Without it the app offers one more night, which is better. Two tests (`prova-voli.js`, `prova-componi.js`) stop it. It needs a change in the app first.
+**`is-sugandisey` was planned for `is-selvaggia` 2 and left out.** With it, a person who lands late loses Látrabjarg, because the app sees that something else is left on that day. Without it the app offers one more night, which is better. Two tests (`prova-voli.js`, `prova-componi.js`) stop it. The request is in "Requests to the app chat", 13.
 
 **To decide**
 
-- `is-gjain` is ready and could go on `is-selvaggia` 9 while `is-hjalparfoss` has no photo: gullfoss 11:15, gjain 13:50, haifoss 15:45, in Hella about 18:30 (counted, not tried in the app).
-- `is-costa-sud` was not touched. Four of the places it waits for are ready: `is-strokkur` and `is-seljalandsfoss` (day 2), `is-fjadrargljufur` (day 3), `is-reynisfjara` (day 5).
 - `is-ring-road` 9: `is-falljokull` (guided, about 95 €) could take the place of `is-fjadrargljufur`, with a `plan_b`. It has no photo yet.
 
 The other places stay outside the routes: day 1 must not grow, and days 6 and 10 of `is-ring-road` and 5, 6, 7 and 10 of `is-selvaggia` are full.
 
-**Checks on what is in this branch** (24 December 2026): the validator refuses nothing; `prova-valida.ps1` 182 of 182; `prova-componi.js` 51 of 51; `prova-voli.js` 46 of 46; `prova-abbina.js` 21 of 22 here and 22 of 22 after `build.ps1` in a separate copy (only `sommario.json` is old: the coordinator runs `build.ps1`). The three trips at 390x844, five screens each, no errors. Not tested: the online map (no internet in that test) and a real phone.
+**Checks on what is in this branch** (24 December 2026, second round): the validator refuses nothing; `prova-valida.ps1` 182 of 182; `prova-componi.js` 56 of 56; `prova-voli.js` 60 of 60; `prova-abbina.js` 22 of 22. `sommario.json` changes: the coordinator runs `build.ps1`. The three trips at 390x844, five screens each, the two changed ones also in September: no errors. Not tested: the online map (no internet in that test) and a real phone.
 
 ## How the four destinations of 24 December were made
 
@@ -309,10 +319,59 @@ Requests to the app chat:
 - The simple map writes the name twice for a base with two nights and a stop at the same place (Te Anau, Dunedin).
 - The book cover animal must be one of the six in `esperimenti.js`: an unknown name would break the book and the validator does not check it. A kiwi or a penguin would fit here; for now it is the eagle (the extinct Haast's eagle).
 
+## Japan, Kyoto and Kansai (`giappone-kansai`): 29 places, online since 24 December 2026
+
+Published with Daniele's ok, after the app chat corrected flight times on trips without a car. Last checks on the published version: `prova-componi.js` 59 of 59, `prova-abbina.js` 22 of 22, `prova-voli.js` 66 of 66, the three trips at 390x844. Researched on 24 December 2026, then checked again the same day by another chat, source by source (see "Second check").
+
+**What there is**
+- 29 ready places with photo in `blocchi.json`, 11 drafts in `bozze.json` (one, the stork park `jp-cicogne`, lacks only the photo). 18 rides, 10 bases with `sleep`, airport KIX, map, 17 drawings, book (25 chapters, all checked), 18 quiz questions, 19 facts, 20 missions.
+- Three routes, all `public` (no car):
+  1. `jp-kyoto-nara-osaka`, 8 days, March to May and October to December, effort 2.
+  2. `jp-neve-terme-castelli`, 12 days, December to March, effort 2 (now called "Terme, castelli e case sull'acqua": snow cannot be promised; the id stays): Osaka, Himeji, Kinosaki, Amanohashidate, Ine, Kyoto.
+  3. `jp-monti-sacri`, 14 days, April, May, October, November, effort 3: Osaka, Koyasan, Kumano, Nachi, Nara, Kyoto.
+- No route from June to September: rain, heat up to 40 degrees, typhoons. "Buono a sapersi" says so.
+
+**Checks**, repeated after the second check in a separate copy with placeholder photos, `main` of 24 December merged: validator OK (no refusal), `prova-abbina.js` 22 of 22, `prova-componi.js` 37 of 37, the three trips opened at 390x844, all days and tabs: no error, nothing wider than the screen.
+
+**Second check** (24 December 2026, more than 100 pages and price tables opened again)
+- About 690 statements read again (sentences and single data, counted by a script); 93 text or data fields corrected, 23 of the 40 places and 8 of the 18 rides among them. About 15 claims taken out because no source said them (crowds and best hours at four temples, "the shogun trusted nobody", restaurants in Kinosaki closing early, and similar).
+- Most important corrections: Koyasan-Tanabe 4.5 h and 37 euros (was 4 h and 49); Osaka-Koyasan 2.5 h (was 2.25); Kurama 5 euros (was 3); Nijo finished 23 years after 1603; New Year closures mostly on 1 January; `entry.safety` now names robberies and drugged drinks; the winter route no longer promises snow.
+- Eight days now have a `plan_b` for closed dates: Nijo palace, Osaka castle, aquarium, Himeji castle, stork park, and Ine with heavy snow.
+- Routes checked on paper day by day: all can be done by train, bus and on foot. First day: last trains leave KIX about 23:00 for Kyoto, just before midnight for Namba. Kumano effort 3 is right: 7.5 km, 190 m up, 2-3 h, easy grade on the official scale.
+
+**Photos** (24 December 2026, asked by Daniele: "from another website")
+- 29 photos from Flickr, 1024 px, all CC BY or CC BY-SA. The licence was read on the page of each photo and each photo was looked at. Pages only with the web reader (Flickr's robots.txt allows it, not a script), never the search pages.
+- `hosshinmon` is stone steps in the forest: its page says "Kumano Kodō", but not which stretch, and it is a little blurred. So the cover of route 3 is `nachi` (day 7), chosen by the coordinating chat. A sharp photo of the stretch from Hosshinmon-oji to Hongu is welcome. `yunomine` is black and white: the sign of the Azumaya inn proves the place. `gion` is the real Shirakawa canal but plain: a nicer one is welcome. `amanohashidate` shows the beach and the pine strip from the water: 11 pages of views from above read, none open. `kinosaki` (cover of the winter route) is the Goshono-yu bath house at dusk.
+- `cicogne` is missing: about ten Flickr pages read, none with an open licence. iNaturalist: Daniele allowed the two hosts on 24 December, but the robots.txt of `api.inaturalist.org` refuses programs, so it is closed for us: do not search there again. The one search made before reading that rule gave one CC BY photo, https://www.inaturalist.org/observations/401722163 : an Oriental stork, but the page says only "Japan" (position hidden on purpose) and the licence version was not read. Not used. **Daniele decided on 24 December 2026: the stork park stays out for now.** Do not ask again; it can come back with a good photo, for example one of their own. When there is a photo of the park or of storks in Toyooka: move `jp-cicogne` to `blocchi.json`, and in route 2 put back `jp-kinosaki` on day 5 at 16:00 (without `kind`), and on day 6 "Le cicogne tornate a casa" with `jp-cicogne` at 10:30, art `cicogna`, and this `plan_b`: "Il parco è chiuso il lunedì (se è festa, il giorno dopo) e dal 28 dicembre al 4 gennaio. In quei giorni si resta a Kinosaki: si sale al tempio Onsenji, quello del santo delle terme, e si provano i bagni che il giorno prima erano chiusi."
+- Checked with the photos, `main` 9f8bb41 merged: validator OK (no refusal), `prova-abbina.js` 22 of 22, `prova-componi.js` 54 of 54, the three trips at 390x844: no error, nothing wider than the screen.
+
+**Known gaps**
+- Not verified: times of the Kumano buses (Tanabe-Hongu, Hongu-Hosshinmon, Hongu-Shingu). The site with the timetables is refused by the network. Look at them before proposing real dates.
+- Not verified: whether Jishu shrine, behind Kiyomizudera, is open now (the love stones in the book); positions were only checked for plausibility, not on a map; whether buses to Ine stop with snow.
+- The official page for the immigration QR codes cannot be opened from here: the text rests on viaggiaresicuri.
+- Unknown prices: Uji-Nara and Himeji-Kinosaki trains. The time Himeji-Kinosaki (2 h 45) is the time of the whole ride from Osaka, so it is an upper limit. Uji-Nara (1 h) comes from the 45 minutes of the whole Kyoto-Nara ride plus the wait: also an upper limit.
+- `duration_h` of a visit is our estimate, except where the source gives it (Kiyomizudera, Kinkakuji, Ryoanji, Ginkakuji, Byodoin). Times of day in the routes are ours too.
+- Approximate positions: Horyuji, Hosshinmon-oji, Yunomine. The hubs (Uji, Kurama, Ohara, Ine) use the position of the place, not of the stop.
+- `leave_before` is `[1]`: our calculation from clock and length of the flight, not from an airline.
+- `before_min` of KIX is unknown: the airport site refuses automatic reading (403).
+- `busy` is missing for Himeji and Amanohashidate, and says nothing about cherry trees and autumn leaves in Kyoto: no source read says to book those beds ahead.
+- Works to check again before a trip: Satono-yu bath in Kinosaki closed; road in Koyasan closed since 2024, longer bus route. Both are in the `warning` of the place or ride.
+- No variant: only one airport has been studied.
+
+**Sources**: mostly japan-guide.com, with the official sites of temples, castles, Kinosaki, Kumano (tb-kumano.jp), JR West, the Japan Meteorological Agency, viaggiaresicuri.it and the consulate in Osaka. Closed for us (403): mofa.go.jp, kansai-airport.or.jp. Wikimedia answered 429. Daniele added 20 sites on 24 December: do not ask again.
+
+**Requests to the app chat**
+- Done and online since 24 December 2026: flight times on a trip without a car. The train from the airport follows the flight.
+- The app says "one or two dates earlier" for every far destination and does not read `leave_before` yet. For Japan it should say one.
+- Weekly closing days cannot be written as data (stork park on Monday, Nijo palace on Tuesday in some months, each Kinosaki bath one day). They are only in `warning` and in the `plan_b` of the routes. A key such as `closed_days` would let the app move the stop.
+- The same for closed dates (Osaka castle 28 December to 1 January, Himeji 29 and 30 December): `months` is too coarse.
+- `public`: a place up to 40 minutes away by car counts as near, but by bus it can take twice as long (Yunomine, Nachi, stork park). A real time by public transport in the block would help.
+- "Autobus da ... a Amanohashidate" and "si dorme a Amanohashidate" should be "ad" before a word that starts with "a".
+
 ## Next
 
 0. **Daniele's ok, 24 December 2026:** the new places of Iceland and Japan can be published by the coordinating chat without asking again, when the photos are in and **all** the tests pass. Places without a good photo stay out. Tell Daniele what changed.
-1. Japan, Kyoto and Osaka (`giappone-kansai`): photos are in. It waits for the app: flight times on trips without a car. Branch `claude/giappone-kansai`.
+1. Japan: online. Still open: the stork park (photo), a sharp photo of the Kumano walk, times of the Kumano buses.
 2. Iceland: photos for the other 33 drafts, then the last days. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
 3. The app chat has its requests below.
 4. From the numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
@@ -341,5 +400,6 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 10. A night near the airport can use the `sleep` of the airport, which is not a base. AES and RAK have none: use the nearest base.
 11. Read the booking site's own rules on search links, and try every `search` on a real phone. **Tried from the catalogue chat on 24 December 2026:** the terms page of `www.booking.com` answers with a "not a robot" check, so it was not read and no `search` was tried: this was not got around. Only its `robots.txt` opened; for general robots it does not name the search results page, but that is not a permission to link. A person must read the terms in a normal browser before the links go online.
 12. Things to book: car days and hotel nights follow the adapted trip.
+13. When a flight does not fit, do not drop the main visit of a day only because a small stop of the same day still fits: with `is-sugandisey` (30 minutes) on `is-selvaggia` 2, a late landing loses `is-latrabjarg` instead of offering one more night. When this is done, `is-sugandisey` at 08:00 can go in.
 
 Five smaller requests are in the section about New Zealand.
