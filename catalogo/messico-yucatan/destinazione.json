@@ -1,0 +1,606 @@
+{
+ "format": 2,
+ "id": "messico-yucatan",
+ "name": "Messico: Yucatán",
+ "country": "Messico",
+ "continent": "america-nord",
+ "language": "spagnolo",
+ "thanks": "¡Gracias!",
+ "timezone": "America/Merida",
+ "currency": {
+  "code": "MXN",
+  "symbol": "$",
+  "name": "peso messicano",
+  "per_eur": 21.28,
+  "checked_at": "2026-12-24",
+  "sources": [
+   "https://open.er-api.com/v6/latest/EUR"
+  ]
+ },
+ "text": "Città maya nella foresta, pozze d'acqua dolce dove si nuota, paesi coloniali colorati, fenicotteri e il Mar dei Caraibi. La penisola è piatta e si gira bene in auto, con calma. Il periodo migliore va da dicembre a marzo, quando in Italia fa freddo.",
+ "cover": "uxmal",
+ "categories": {
+  "maya": "Città maya",
+  "cenote": "Cenote",
+  "citta": "Città e paesi",
+  "natura": "Natura",
+  "mare": "Mare e laguna",
+  "arte": "Musei e arte"
+ },
+ "counters": [
+  [
+   "città maya",
+   [
+    "maya"
+   ]
+  ],
+  [
+   "cenote",
+   [
+    "cenote"
+   ]
+  ],
+  [
+   "città e paesi",
+   [
+    "citta"
+   ]
+  ],
+  [
+   "soste al mare e in laguna",
+   [
+    "mare"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Cancún",
+   21.1619,
+   -86.8515,
+   "c"
+  ],
+  [
+   "Chetumal",
+   18.4939,
+   -88.2979,
+   "c"
+  ],
+  [
+   "Playa del Carmen",
+   20.6281,
+   -87.0755,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "CUN",
+   "name": "Cancún",
+   "ll": [
+    21.0367,
+    -86.8769
+   ],
+   "before_min": 180,
+   "to_town": "Dai terminal 2, 3 e 4 parte circa 30 volte al giorno l'autobus ADO per la stazione del centro di Cancún: 45-65 minuti secondo il terminal. In alternativa solo i taxi dell'aeroporto, pagati prima al banco ufficiale.",
+   "sources": [
+    "https://international.ado.com.mx/ado-bus/cancun-airport-to-valladolid",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf",
+    "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "code": "MID",
+   "name": "Mérida",
+   "ll": [
+    20.9369,
+    -89.6578
+   ]
+  },
+  {
+   "code": "TQO",
+   "name": "Tulum",
+   "ll": [
+    20.1722,
+    -87.6606
+   ]
+  }
+ ],
+ "bases": [
+  {
+   "id": "puerto-morelos",
+   "name": "Puerto Morelos",
+   "ll": [
+    20.8478,
+    -86.8755
+   ],
+   "sleep": {
+    "area": "In paese, vicino alla piazza e alla spiaggia",
+    "why": "È un paese di pescatori a circa 20 minuti dall'aeroporto di Cancún, più tranquillo delle zone di grandi alberghi. Comodo per la prima e per l'ultima notte.",
+    "busy": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "search": "Puerto Morelos, Quintana Roo, Messico",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Puerto_Morelos",
+     "https://caribemexicano.travel/destinos/puerto-morelos"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  {
+   "id": "valladolid",
+   "name": "Valladolid",
+   "ll": [
+    20.6896,
+    -88.2017
+   ],
+   "sleep": {
+    "area": "In centro, tra la piazza e la Calzada de los Frailes",
+    "why": "La città è piccola e la sera si gira a piedi. Da qui sono vicini Chichén Itzá, Ek Balam e molti cenote.",
+    "search": "Valladolid, Yucatán, Messico",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Valladolid_(Mexico)",
+     "https://en.wikivoyage.org/wiki/Chichen_Itza"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  {
+   "id": "izamal",
+   "name": "Izamal",
+   "ll": [
+    20.9313,
+    -89.0178
+   ],
+   "sleep": {
+    "area": "In paese, a pochi isolati dal convento",
+    "why": "Il centro giallo si vede a piedi, la sera senza i gruppi in giornata. Ci sono piccoli alberghi con giardino.",
+    "search": "Izamal, Yucatán, Messico",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Izamal"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  {
+   "id": "merida",
+   "name": "Mérida",
+   "ll": [
+    20.967,
+    -89.6237
+   ],
+   "sleep": {
+    "area": "In centro, tra la Plaza Grande e il Paseo de Montejo",
+    "why": "Piazza, musei e ristoranti si raggiungono a piedi, e l'auto resta ferma.",
+    "search": "Mérida centro, Yucatán, Messico",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/M%C3%A9rida_(Yucat%C3%A1n)",
+     "https://yucatan.travel/en/region/merida/"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  {
+   "id": "uxmal",
+   "name": "Uxmal",
+   "ll": [
+    20.3636,
+    -89.769
+   ],
+   "sleep": {
+    "area": "Accanto alle rovine",
+    "why": "Gli alberghi sono pochi e vicini all'ingresso: si entra alle 8, prima dei gruppi e del caldo.",
+    "search": "Uxmal, Yucatán, Messico",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Uxmal"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  {
+   "id": "campeche",
+   "name": "Campeche",
+   "ll": [
+    19.8454,
+    -90.537
+   ],
+   "sleep": {
+    "area": "Dentro le mura o sul lungomare",
+    "why": "In centro gli alberghi costano meno e si gira a piedi; quelli sul lungomare sono più cari. In tutto non sono molti: si prenota prima.",
+    "search": "San Francisco de Campeche, Messico",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Campeche"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  {
+   "id": "xpujil",
+   "name": "Xpujil",
+   "ll": [
+    18.5076,
+    -89.3956
+   ],
+   "sleep": {
+    "area": "In paese, lungo la strada 186",
+    "why": "È la base più comoda per Calakmul e per le altre città maya della foresta. Gli alberghi sono semplici.",
+    "search": "Xpujil, Campeche, Messico",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Xpujil",
+     "https://en.wikivoyage.org/wiki/Calakmul"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  {
+   "id": "bacalar",
+   "name": "Bacalar",
+   "ll": [
+    18.678,
+    -88.389
+   ],
+   "sleep": {
+    "area": "In paese, sulla riva della laguna",
+    "why": "Gli alberghi sono quasi tutti lungo la riva ovest. In paese si gira a piedi o in bicicletta.",
+    "search": "Bacalar, Quintana Roo, Messico",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Bacalar"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  {
+   "id": "tulum",
+   "name": "Tulum",
+   "ll": [
+    20.2115,
+    -87.464
+   ],
+   "sleep": {
+    "area": "In paese, vicino alla stazione ADO, o lungo la strada che va al mare",
+    "why": "Costa molto meno della zona degli alberghi sulla spiaggia, e si parte presto per le rovine.",
+    "avoid": "La sera si gira con prudenza anche in centro: qui i furti di soldi e documenti sono frequenti.",
+    "busy": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "search": "Tulum centro, Quintana Roo, Messico",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Tulum",
+     "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  {
+   "id": "holbox",
+   "name": "Holbox",
+   "ll": [
+    21.5225,
+    -87.379
+   ],
+   "sleep": {
+    "area": "In paese o lungo la spiaggia vicina",
+    "why": "Sull'isola non circolano auto e le strade sono di sabbia: dal paese si va a piedi al molo e alla spiaggia.",
+    "parking": "L'auto resta a Chiquilá, in un parcheggio custodito vicino al molo.",
+    "busy": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "search": "Holbox, Quintana Roo, Messico",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Holbox",
+     "https://caribemexicano.travel/destinos/isla-holbox"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  }
+ ],
+ "hubs": [
+  {
+   "id": "chiquila",
+   "name": "Molo di Chiquilá",
+   "kind": "port",
+   "ll": [
+    21.429,
+    -87.336
+   ]
+  },
+  {
+   "id": "puerto-juarez",
+   "name": "Molo di Puerto Juárez",
+   "kind": "port",
+   "ll": [
+    21.183,
+    -86.807
+   ]
+  }
+ ],
+ "climate": {
+  "base": "tulum",
+  "tmax_c": [
+   29,
+   30,
+   31,
+   32,
+   33,
+   33,
+   33,
+   34,
+   33,
+   32,
+   31,
+   30
+  ],
+  "tmin_c": [
+   19,
+   20,
+   21,
+   23,
+   24,
+   24,
+   24,
+   24,
+   24,
+   23,
+   21,
+   20
+  ],
+  "years": "1991–2020",
+  "sources": [
+   "https://caribemexicano.travel/clima-en-el-caribe-mexicano"
+  ],
+  "checked_at": "2026-12-24"
+ },
+ "good_to_know": [
+  {
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "È il periodo più secco e meno caldo, e anche il più affollato sulla costa. Per Natale, Capodanno e Pasqua si prenota molto prima."
+  },
+  {
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "text": "Ogni tanto arriva un «norte»: vento, nuvole e mare mosso per qualche giorno. Il capitano di porto può fermare barche e traghetti. Si chiede la sera prima, e non si mette un'isola proprio il giorno del volo."
+  },
+  {
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "text": "Sulla costa dei Caraibi può arrivare il sargasso, un'alga che copre le spiagge, soprattutto da maggio ad agosto. Holbox e la spiaggia nord di Isla Mujeres ne ricevono meno; cenote e laguna di Bacalar per niente."
+  },
+  {
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "text": "È la stagione degli uragani, dal 1° giugno al 30 novembre, più probabili tra metà agosto e metà ottobre. Per questo i nostri viaggi partono da dicembre."
+  },
+  {
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "text": "Sono i mesi con meno pioggia, ma nell'interno il caldo sale: a Valladolid le massime vanno da 28 gradi di gennaio a 36 di maggio. Le rovine si visitano appena aprono."
+  },
+  {
+   "months": null,
+   "text": "Ci sono due orari. Cancún, Puerto Morelos, Tulum, Holbox e Bacalar sono un'ora avanti rispetto a Valladolid, Mérida, Uxmal, Campeche e Xpujil. Andando a est si perde un'ora: attenzione il giorno del volo. Nel programma gli orari sono sempre quelli del posto."
+  },
+  {
+   "months": null,
+   "text": "In quasi tutte le grandi rovine si pagano due biglietti, uno federale e uno dello Stato, spesso a due sportelli. I prezzi cambiano ogni gennaio. Servono contanti in pesos."
+  },
+  {
+   "months": null,
+   "text": "Nei cenote, in laguna e in mare non si usa la crema solare, nemmeno quella biodegradabile: ci si copre con una maglietta."
+  }
+ ],
+ "packing": [
+  [
+   "maglietta",
+   "Maglietta da bagno e cappello",
+   "In acqua la crema solare non si usa, e nelle rovine c'è poca ombra"
+  ],
+  [
+   "repellente",
+   "Repellente per zanzare",
+   "Ci sono dengue e altre malattie portate dalle zanzare"
+  ],
+  [
+   "scarpe",
+   "Scarpe chiuse comode",
+   "I gradini maya sono ripidi e irregolari"
+  ],
+  [
+   "scoglio",
+   "Scarpette da acqua",
+   "Nei cenote le rocce e le scale sono scivolose"
+  ],
+  [
+   "asciugamano",
+   "Asciugamano leggero",
+   "Per i bagni nei cenote"
+  ],
+  [
+   "antipioggia",
+   "Giacca leggera antivento",
+   "Per le barche e per i giorni di «norte»"
+  ],
+  [
+   "contanti",
+   "Contanti in pesos, anche piccoli",
+   "Biglietti, parcheggi, benzinai e cenote"
+  ],
+  [
+   "adattatore",
+   "Adattatore per prese americane",
+   "Prese di tipo A e B, corrente a 127 volt"
+  ],
+  [
+   "borraccia",
+   "Borraccia",
+   "L'acqua del rubinetto non si beve: si riempie con quella in bottiglia"
+  ],
+  [
+   "binocolo",
+   "Binocolo",
+   "Fenicotteri a Celestún, scimmie e uccelli a Calakmul"
+  ],
+  [
+   "medicine",
+   "Medicine nella scatola originale, con la ricetta",
+   "Lo chiede la dogana"
+  ],
+  [
+   "passaporto",
+   "Passaporto e una fotocopia",
+   "Il timbro o il biglietto d'ingresso si conserva fino all'uscita"
+  ]
+ ],
+ "phrases": [
+  [
+   "Buenos días",
+   "Buongiorno"
+  ],
+  [
+   "Por favor",
+   "Per favore"
+  ],
+  [
+   "¿Cuánto cuesta?",
+   "Quanto costa?"
+  ],
+  [
+   "La cuenta, por favor",
+   "Il conto, per favore"
+  ],
+  [
+   "Sin picante, por favor",
+   "Senza piccante, per favore"
+  ],
+  [
+   "¿Se puede nadar aquí?",
+   "Si può nuotare qui?"
+  ],
+  [
+   "¿A qué hora cierran?",
+   "A che ora chiudete?"
+  ],
+  [
+   "Lleno, por favor",
+   "Il pieno, per favore"
+  ],
+  [
+   "Agua embotellada, sin hielo",
+   "Acqua in bottiglia, senza ghiaccio"
+  ]
+ ],
+ "entry": {
+  "documents": "Serve il passaporto, valido ancora almeno sei mesi dall'arrivo. Il controllo può chiedere la prenotazione dell'alloggio, il volo d'uscita e i mezzi per il soggiorno: si tengono a portata di mano. Con uno scalo negli Stati Uniti serve l'ESTA, in Canada l'eTA, anche solo per il transito. Le sigarette elettroniche e le ricariche non si possono portare.",
+  "visa": "Non serve per turismo fino a 180 giorni, ma i giorni li decide il controllo: si legge subito il timbro o il biglietto dei varchi elettronici e lo si conserva fino all'uscita. In Quintana Roo si paga anche la tassa Visitax, circa 15-21 dollari a persona: spesso la raccoglie l'albergo, altrimenti solo sul sito ufficiale.",
+  "health": "Nessuna vaccinazione obbligatoria. Ci sono dengue in forte aumento, chikungunya e Zika: ci si protegge dalle zanzare. Non si beve l'acqua del rubinetto, si evitano ghiaccio e cibo di strada. Le cure private costano moltissimo: serve un'assicurazione con spese mediche e rimpatrio.",
+  "safety": "A Cancún, Playa del Carmen e Tulum sono frequenti i furti di soldi e documenti. Si usano solo taxi dell'aeroporto, dell'albergo o delle stazioni ufficiali. In auto si viaggia solo di giorno, sulle strade principali: la costiera Cancún-Tulum ha spesso incidenti. In lagune e mangrovie vivono coccodrilli: si nuota solo dove è permesso. L'uso di droga è reato.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf",
+   "https://www.gov.uk/foreign-travel-advice/mexico/entry-requirements",
+   "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security",
+   "https://www.gov.uk/foreign-travel-advice/mexico/health",
+   "https://caribemexicano.travel/informacion-de-viaje",
+   "https://www.cbp.gov/travel/international-visitors/esta/frequently-asked-questions-about-visa-waiver-program-vwp-and-electronic-system-travel",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit.html"
+  ],
+  "checked_at": "2026-12-24",
+  "border": true
+ },
+ "driving": {
+  "rules": [
+   "La Farnesina raccomanda la patente internazionale per noleggiare l'auto. Con sé si tengono anche patente italiana, passaporto e documenti dell'auto.",
+   "Si guida a destra e solo di giorno: di notte pedoni e animali sulla strada non si vedono.",
+   "Serve un'assicurazione messicana per danni a terzi: quella italiana non vale. Conviene la copertura completa, con assistenza legale: dopo un incidente si può essere trattenuti.",
+   "I «topes» sono dossi alti all'ingresso dei paesi, spesso senza cartello: si rallenta sempre.",
+   "Quando c'è, si prende la strada a pagamento («cuota»). La 180D tra Mérida e Cancún evita 43 paesi e 146 dossi.",
+   "Al distributore serve il benzinaio: si controlla che la pompa parta da zero e si lascia una piccola mancia. Verso Calakmul e Xpujil si parte con il pieno.",
+   "Ai posti di blocco ci si ferma sempre. Ci sono finti poliziotti, o agenti che chiedono soldi a chi ha l'auto a noleggio: non si consegnano denaro né passaporto.",
+   "Si resta sulle strade principali, lontano da quelle isolate.",
+   "Gli Ángeles Verdes aiutano chi ha un guasto sulle strade a pagamento, dalle 8 alle 18: numero 078."
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf",
+   "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security",
+   "https://travel.gc.ca/destinations/mexico",
+   "https://yucatantoday.com/en/blog/driving-tips",
+   "https://yucatantoday.com/en/blog/toll-road-in-yucatan"
+  ],
+  "checked_at": "2026-12-24",
+  "dark": "never"
+ },
+ "emergency": {
+  "numbers": [
+   [
+    "911",
+    "Tutte le emergenze"
+   ],
+   [
+    "078",
+    "Ángeles Verdes, guasti sulla strada, 8-18"
+   ],
+   [
+    "+52 55 5437 2596",
+    "Ambasciata d'Italia, emergenze fuori orario"
+   ],
+   [
+    "+52 998 251 3522",
+    "Consolato onorario d'Italia a Cancún"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf",
+   "https://travel.gc.ca/destinations/mexico",
+   "https://ambcittadelmessico.esteri.it/it/chi-siamo/contatti/"
+  ],
+  "checked_at": "2026-12-24"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia a Città del Messico",
+  "address": "Paseo de las Palmas 1994, Lomas de Chapultepec, 11000 Città del Messico",
+  "phone": "+52 55 5596 3655",
+  "sources": [
+   "https://ambcittadelmessico.esteri.it/it/chi-siamo/contatti/"
+  ],
+  "checked_at": "2026-12-24"
+ }
+}
