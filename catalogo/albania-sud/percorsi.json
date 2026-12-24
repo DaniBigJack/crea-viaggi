@@ -11,8 +11,8 @@
       "wild": 3,
       "vehicle": "car",
       "airport": "TIA",
-      "budget_day_eur": 72,
-      "budget_note": "Stima del programma di prova 2027, a persona e senza volo.",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare: manca il prezzo del parcheggio a Bënjë.",
       "days": [
         {
           "title": "Arrivo e la città delle finestre",

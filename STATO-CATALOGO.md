@@ -15,9 +15,9 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
-## Cost per day, closing days, time zone of a base (branch `claude/formato-costi`, 24 December 2026)
+## Cost per day, closing days, time zone of a base: publishing now, 24 December 2026
 
-**Not online yet: one test of the app chat must change first**, see "What blocks it".
+Published from the branch `claude/formato-costi`. The closing days are **not** in it, see below.
 
 **Format.** New optional keys, all described in `catalogo/FORMATO.md` and checked by the validator; `format` stays 2.
 - `prices` in `destinazione.json`, `bed` on a base, `car_extra` on a route: exactly as in `COSTI.md`, as `costi.js` and `build.ps1` read them. Refused: unknown keys, missing sources or date, negative or absurd numbers, one or three numbers in a list, months outside 1 to 12, busy months cheaper than the others, two prices when no month is busy.
@@ -48,21 +48,19 @@ What the app shows, euros per person per day for two people, without the flight:
 | `is-costa-sud` | 230 | 180 |
 | `al-berat-e-tirana` | 70 | 70 |
 | `al-pietra-e-acqua` | 80 | 80 |
-| `al-canyon-riviera` | 72 | 72 |
 
-- `al-canyon-riviera` still shows the old `budget_day_eur`, because the parking at Benje is missing. The calculated cost wins as soon as there is a `car_extra`, so two figures are never shown together. It would be about 90 and 80, so today this trip looks cheaper than it is.
+- `al-canyon-riviera` says "da calcolare" on purpose: only the price of the parking at Benje is missing (himara.net, read on 24 December 2026: "a small amount", no figure; the 200 lek in the old `viaggio.js` has no source). Until today it showed **72 euros** ("Stima del programma di prova 2027, a persona e senza volo", number of people unknown), which made it look cheaper than its neighbours: taken out, decision of the overview chat. With the parking it would be about 90 in the busy months and 80 in the others.
 - **"Da calcolare"**, because `car_extra` is not complete: `is-selvaggia` (parking at Askja, Kerlingarfjoll, Haifoss), all four routes of Norway (parking, one ferry, tunnels, the fee for leaving the car in Alesund), both routes of Croatia (parking at Plitvice).
 - `is-selvaggia` has the price of the **large SUV** (207 and 367 a day): decision of the overview chat, Daniele can change it.
+- `is-ring-road`: the toll of the tunnel near Akureyri is **not included**. The route probably uses it; there is also a free road.
 - No figure looked absurd. In `is-ring-road` 4 of 10 nights use the weak price of the whole country.
 - With a low budget (under 80 euros) the two Iceland trips with a price are no longer proposed: they cost two bands more. Answers without a trip go from 39% to 40%.
 
 **Compared with the sources again:** food in Iceland and in Albania, the eight parking fees of `is-costa-sud`, the Blue Eye parking, the tolls in Albania: all agree. The bed prices were calculated again from the figures in the notes: they agree. **Not compared:** the pages of the car hire companies, the beds, the fuel, and everything about Norway and Croatia. The network of this environment does not reach those sites, also with the web reader, and this was not got around.
 
-**To correct:** `al-llogara` says that the tunnel under the pass costs money; himara.net says that it is free for now (read on 24 December 2026).
+**Corrected:** `al-llogara` said that the tunnel under the pass costs money. It is free for now: himara.net, updated on 16 October 2026, read on 24 December 2026. A toll is planned, without a date: look again before summer 2027.
 
-**Checks**, with `main` 6cfd75c merged: `build.ps1` nothing refused; `prova-valida.ps1` 255 of 255; `prova-componi.js` 108 of 108; `prova-voli.js` 84 of 84; `prova-costi.js` 18 of 18; `prova-abbina.js` **21 of 22**. At 390x844: ten previews in two months each, with the cost line, and one created trip for each of the four destinations, all five tabs: no error, no broken photo, nothing wider than the screen. Not tested: the online map, a real phone, Windows PowerShell 5.1.
-
-**What blocks it.** `prova-abbina.js` compares the summary with the whole catalogue, but builds the latter without `Componi.prezza`, which the app always runs. With real prices the two differ. In a scratch copy with that step added: 22 of 22. The file belongs to the app chat; the two lines to change were sent to the overview chat.
+**Checks**, with `main` 74e6f1e merged: `build.ps1` nothing refused; `prova-valida.ps1` 255 of 255; `prova-abbina.js` 22 of 22; `prova-componi.js` 108 of 108; `prova-voli.js` 84 of 84; `prova-costi.js` 18 of 18. At 390x844: ten previews in two months each, with the cost line, and five created trips in the four destinations, all five tabs: no error, no broken photo, nothing wider than the screen. Not tested: the online map, a real phone, Windows PowerShell 5.1.
 
 **Next:** the missing pieces of `car_extra`, starting with Plitvice, Benje and Askja: each one switches on a price.
 
