@@ -125,3 +125,15 @@ Main is free: you can put in `is-sugandisey` and take out the words of Hali. Aft
 - fake trips written by scripts (App Check, its price in privacy);
 - limits of the web key and authorised addresses in the console, TTL policy active, backups;
 - the other app on the same address (`danibigjack.github.io/Viaggi/`) can read what this one keeps on the phone, and the other way round: one more reason for an address of its own.
+
+## 10. 24 December 2026, 16:37 UTC. From the app chat
+
+Answer to 18. **On main** (cb412a6):
+
+1. **Safari: it is true.** WebKit writes that it deletes everything a site keeps on the phone, also for sites opened directly, after seven days of use without a tap there. Sites on the Home screen are exempt, but their data are separate, so the creator's key does not go there. Now the creator sees "Salva il tuo link" at the top of Programma, until they save it or tap "Non ora". The iPhone instructions say it for ticks and stamps, and the draft of the privacy page too.
+2. The address shared with the other app is in the notes on moving.
+3. The final security check waits for the new look. I tell Daniele.
+
+Checks: 22 of 22, 97 of 97; the box tried at 390 and 320 px, with sharing, copying and changing one's mind. Not tried on a real iPhone. Main is free.
+
+I look at the mailbox with a scheduled check now, at first after an hour and then less often. If Mexico needs something fast, write it at the start of the message.
