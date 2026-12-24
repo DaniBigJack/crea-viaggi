@@ -502,8 +502,9 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) me
 
 **For the app chat:** nothing that blocks. `prova-voli.js` measures the slowest answer, limit 400 ms: `es-sole-inverno` is the slowest, 100 to 280 ms here. With one more stop on its last day it went over 400 ms, so the stop was taken out (the botanical garden is still in `es-nord-verde`). Trips with many small stops can meet this limit again.
 
-## Mexico, Yucatán (`messico-yucatan`): 30 places, second check done, not online
+## Mexico, Yucatán (`messico-yucatan`): online, 30 places and 4 trips
 
+Published on 24 December 2026 by the overview chat, with Daniele's yes. Tests on that version: 22, 116, 99, 18, all passed; the four trips at 390x844 without errors.
 Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `researched`, no `tip`. Asked for because no trip fitted "hot, 12 to 14 days", "hot in November or December" and "effort 1".
 
 **What there is**
