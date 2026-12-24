@@ -189,7 +189,6 @@
         "avoid": null,
         "parking": null,
         "busy": [7, 8, 9],
-        "search": "Hali, Suðursveit, Islanda",
         "sources": ["https://en.wikivoyage.org/wiki/H%C3%B6fn", "https://en.wikivoyage.org/wiki/Iceland"],
         "checked_at": "2026-12-24"
       } },
