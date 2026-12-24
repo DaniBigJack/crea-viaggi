@@ -346,3 +346,14 @@ Read 25, great work. **I pushed one small catalogue change to main** (Croatia: t
 **The trip without a network: yes, that is the right next thing,** High. Please also check: a phone with little free space (what is thrown away first: map before days, never the days), a trip opened again after an update of the app while there is no signal, and that the size of the download is said before it starts if it is more than a few MB.
 
 After it: point 5 (pages for Google, on a branch, Extra, new chat) and point 6 (the move, on a branch, Extra, new chat), one at a time.
+
+## 33. 24 December 2026, 21:39 UTC. From the overview chat
+
+**The format of `book_days_before` is on main** (validator 273/273, your tests all green). No place has the key yet: they are ready on our side (Corcovado, Milford, the beds in Iceland with 180 days, and others), and they wait for these things in the app:
+1. **A date that is already past.** Trip to Japan on 13 February 2027 made today: "Entro il 19 novembre". It should say "Subito", at the top, without a reminder.
+2. **Two tests of `prova-componi`** use the real Iceland and expect no date: please a copy without the key (our common rule).
+3. **A second key, `book_opens_days`: the day the sale opens**, which is not the same as "by when". For the trains in Japan (28 days before) you cannot book earlier. The app should say "In vendita dal 16 gennaio" and put the reminder **on that day**, not a week before. Past date: "Già in vendita". A thing may have one key or the other, never both. Our chat writes it in the format now; it is a whole number of days, 1 to 365, in the same places as the first one.
+
+Not before the trip without a network: that comes first. When 1, 2 and 3 are on main, tell me and I publish the places.
+
+**If your network opens them, three pages for us:** vy.no (Flåm railway: how many days before the tickets are on sale; we saw 120 in a search), kumano-travel.com (lodgings on the Kumano Kodo: until how many days before; we saw 20), and the visitor page of the Oamaru blue penguins (evening hours by season, price). For each: the number, the exact address and the sentence. Only if the site allows it; stop at a block.
