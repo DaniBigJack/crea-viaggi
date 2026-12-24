@@ -199,10 +199,10 @@
       ],
       "sleep": {
         "area": "Lungo la strada costiera, vicino alle rocce",
-        "why": "Gli alloggi sono pochi e sparsi, sulla spiaggia o nel bosco: motel, casette e un ostello.",
+        "why": "Gli alloggi sono sparsi, sulla spiaggia o nel bosco: motel, casette, un albergo e un ostello.",
         "avoid": null,
         "parking": null,
-        "busy": [12, 1],
+        "busy": null,
         "search": "Punakaiki, Nuova Zelanda",
         "sources": ["https://en.wikivoyage.org/wiki/Punakaiki", "https://en.wikivoyage.org/wiki/New_Zealand"],
         "checked_at": "2026-12-24"
@@ -220,7 +220,7 @@
         "why": "È la vecchia via principale, nata con la corsa all'oro. Da qui si vede a piedi quasi tutto.",
         "avoid": null,
         "parking": null,
-        "busy": [12, 1],
+        "busy": null,
         "search": "Revell Street, Hokitika, Nuova Zelanda",
         "sources": ["https://en.wikivoyage.org/wiki/Hokitika", "https://en.wikivoyage.org/wiki/New_Zealand"],
         "checked_at": "2026-12-24"
@@ -235,7 +235,7 @@
       ],
       "sleep": {
         "area": "Nel villaggio di Franz Josef",
-        "why": "Ostelli, motel e alberghi sono quasi tutti nel villaggio, ai piedi del ghiacciaio, lungo la statale e nelle vie accanto.",
+        "why": "Alberghi e motel sono sulla statale che attraversa il villaggio e in Cron Street, la via accanto. Altri sono fuori, a pochi chilometri, sulla stessa statale.",
         "avoid": null,
         "parking": null,
         "busy": [12, 1],
@@ -256,7 +256,7 @@
         "why": "Il paese è raccolto sulla riva: negozi e ristoranti si raggiungono a piedi. D'estate è pieno di neozelandesi in vacanza.",
         "avoid": null,
         "parking": null,
-        "busy": [12, 1, 2],
+        "busy": [12, 1],
         "search": "Wānaka, Nuova Zelanda",
         "sources": ["https://en.wikivoyage.org/wiki/Wanaka", "https://en.wikivoyage.org/wiki/New_Zealand"],
         "checked_at": "2026-12-24"
@@ -273,8 +273,8 @@
         "area": "In centro, o poco fuori se si cerca silenzio",
         "why": "Il centro è piccolo e si gira a piedi, ma i locali restano aperti fino a tardi: in mezzo si sente il rumore.",
         "avoid": null,
-        "parking": "Di giorno è difficile trovare posto: conviene un albergo con il parcheggio. In auto non si lascia niente in vista, perché i furti capitano.",
-        "busy": [12, 1, 2],
+        "parking": "Di giorno è difficile trovare posto. I furti nelle auto sono il reato più comune contro i turisti: non si lascia niente dentro.",
+        "busy": [12, 1],
         "search": "Queenstown, Nuova Zelanda",
         "sources": ["https://en.wikivoyage.org/wiki/Queenstown_(New_Zealand)", "https://en.wikivoyage.org/wiki/New_Zealand"],
         "checked_at": "2026-12-24"
@@ -325,7 +325,7 @@
       ],
       "sleep": {
         "area": "In centro",
-        "why": "I palazzi vittoriani di pietra bianca sono qui. Gli alloggi sono tanti, e di solito i prezzi sono ragionevoli.",
+        "why": "Il paese è piccolo, e i palazzi vittoriani di pietra bianca sono verso il porto. Gli alloggi sono tanti, e di solito i prezzi sono ragionevoli.",
         "avoid": null,
         "parking": null,
         "busy": null,
@@ -343,7 +343,7 @@
       ],
       "sleep": {
         "area": "Aoraki / Mount Cook Village",
-        "why": "Si dorme già dentro le montagne, vicino ai sentieri, ma gli alloggi sono pochi. Se è pieno si cerca a Twizel, a circa un'ora.",
+        "why": "Si dorme già dentro le montagne, con tanti sentieri intorno al villaggio. Se è pieno si cerca a Twizel, a circa un'ora.",
         "avoid": null,
         "parking": null,
         "busy": [12, 1],
@@ -361,7 +361,7 @@
       ],
       "sleep": {
         "area": "In paese, vicino al lago",
-        "why": "Il paese è piccolo: la chiesetta, il lago e i ristoranti si raggiungono a piedi, anche la sera.",
+        "why": "Il paese è raccolto: la chiesetta, il lago e i ristoranti si raggiungono a piedi.",
         "avoid": null,
         "parking": null,
         "busy": [12, 1],

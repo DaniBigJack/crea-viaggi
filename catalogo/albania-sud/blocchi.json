@@ -20,7 +20,7 @@
       "art": "finestre",
       "chapter": "berat",
       "level": "researched",
-      "sources": ["https://whc.unesco.org/en/list/569", "https://www.saltinourhair.com/albania/berat/"],
+      "sources": ["https://whc.unesco.org/en/list/569", "https://www.saltinourhair.com/albania/berat/", "https://en.wikivoyage.org/wiki/Berat"],
       "checked_at": "2026-12-23",
       "open": "any"
     },
@@ -71,8 +71,7 @@
       "chapter": "bogove",
       "level": "researched",
       "sources": ["https://www.walkmyworld.com/posts/bogove-waterfall", "https://www.lonelyplanet.com/points-of-interest/bogove-waterfall/1252534"],
-      "checked_at": "2026-12-23",
-      "open": "light"
+      "checked_at": "2026-12-23"
     },
     {
       "id": "al-kala",

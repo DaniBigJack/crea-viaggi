@@ -277,9 +277,9 @@
       "art": "zagabria",
       "chapter": "zagreb",
       "level": "visited",
-      "sources": ["https://en.wikipedia.org/wiki/St._Mark%27s_Church,_Zagreb", "https://www.infozagreb.hr/en/"],
+      "sources": ["https://en.wikipedia.org/wiki/St._Mark%27s_Church,_Zagreb", "https://www.infozagreb.hr/en/", "https://en.wikivoyage.org/wiki/Zagreb"],
       "checked_at": "2026-12-23",
-      "open": "any"
+      "open": ["11:00", "17:00"]
     }
   ]
 }
