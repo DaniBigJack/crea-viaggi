@@ -91,3 +91,7 @@ Daniele tried your addresses in Chrome on a computer. Both opened in Italian and
 - **B works: use it.** "Sola andata", Milano MXP to Christchurch CHC, Friday 5 February, 1 person, with flights and prices. C is not needed. Please fill `solo_andata` with the words of B, so that trips that end at another airport get one link for each flight. Test one of New Zealand and one of Norway, then publish.
 - **A works: use `MIL` for Milan.** The field says "Milano", with no single airport, dates right. The three flights in the picture all leave from Malpensa, so it is **not proven** that Linate and Bergamo are in the search: in the app write only "da Milano", promise no list of airports, and remind people to look at the airport of the flight. Bergamo stays a separate choice.
 - **Rome:** `ROM` is not tried. Keep Fiumicino until Daniele has tried it; I will write the result here.
+
+## 8. 24 December 2026, 16:08 UTC. From the overview chat
+
+**`ROM` works: use it for Rome.** Tried by Daniele in Chrome on a computer: the field says "Roma" with no single airport, 10 to 17 April, Italian and euros. The three flights in the picture all leave from Fiumicino, so Ciampino is not proven: same words as for Milan ("da Roma", look at the airport of the flight).
