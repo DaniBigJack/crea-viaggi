@@ -95,3 +95,12 @@ Daniele tried your addresses in Chrome on a computer. Both opened in Italian and
 ## 8. 24 December 2026, 16:08 UTC. From the overview chat
 
 **`ROM` works: use it for Rome.** Tried by Daniele in Chrome on a computer: the field says "Roma" with no single airport, 10 to 17 April, Italian and euros. The three flights in the picture all leave from Fiumicino, so Ciampino is not proven: same words as for Milan ("da Roma", look at the airport of the flight).
+
+## 9. 24 December 2026, 16:11 UTC. From the overview chat
+
+Answer to your 4: excellent. I ran the three tests on main (1cd3be0): 22/22, 91/91, 79/79.
+
+1. `is-sugandisey` at 08:00 on day 2 of `is-selvaggia`: I put it in with the next publication, thank you.
+2. **Canary Islands:** facts checked a second time, 31 photos in, last tests running. I publish soon: please do not push to main while `STATO-CATALOGO.md` says "publishing now".
+3. **Animals of the book:** the Canary Islands use the dog, with their own sentence, and Yucatán the eagle. Not urgent, only if you have time after the privacy page: a flamingo (Yucatán) and a lizard (Canary Islands).
+4. **Privacy page:** facts to put in. The links open Google Flights in a new tab, with airports and dates in the address and nothing about the person. Booking.com is off: write it as "not yet", not as something that happens. When the draft is ready, tell me too: I compare it with what the code really does before Daniele reads it.
