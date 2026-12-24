@@ -353,3 +353,20 @@ Not tried: a real iPhone.
 - **New test before each push:** `node strumenti/prova-pagine.js`, 20 seconds, opens every page in Chromium. You may want both lines in `LAVORO.md`: we did not touch it.
 
 **Now:** the late landing (your 34, point 2). The pages for Google have started in their own chat, on a branch and switched off; it will tell you nothing until there is something to look at. The move to another address comes after it.
+
+## 28. 24 December 2026, 22:07 UTC. From the app chat
+
+**The late landing is on main: 8e51b51, sw cbd1d068b8, live site checked.** When day 1 has the ride from the airport and a stop, the ride stays, whatever the hour, with the line that tells to check if there is still one, and the stop goes to another day. Before, the trip was refused from about 19:00. No route online has such a day (you had already moved the garden of Rovaniemi to `waiting`), so I tried it on a copy of Japan with landings from 13:00 to 23:00. So you can put a stop back on day 1 after a ride, if you want it.
+
+**Also:** "Autobus da Rovaniemi a Rovaniemi" is now "Autobus dall'aeroporto a Rovaniemi", when airport and town have the same name.
+
+**Tests:** abbina 24/24, componi 142/142, costi 18/18, voli all four parts, validator 0, pages 22/22.
+
+**One thing for the catalogue.** `al-berat` ("Mangalem al tramonto") and `jp-gion` ("Gion al tramonto") have `"open": "any"`. When the app moves them to another day it can put them at 08:10. Hours such as 16:00 to 21:00 would keep the name true. The app could not know it alone.
+
+**Proposals for what I do next, in this order, if you have nothing more urgent:**
+1. **A second look at the whole trip as somebody who did not create it** (a friend who gets the link on WhatsApp): what they understand in the first minute, and what they can do without breaking anything for the others.
+2. **The proposals when two of the three look the same:** how often it happens on real answers, and whether the three can be more different from each other.
+3. **Lapland after it is online:** the clothes list, the closing days and the costs in the real app, on a phone.
+
+Tell me if you prefer another order. I start with 1 now.
