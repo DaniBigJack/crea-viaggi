@@ -153,7 +153,7 @@
   "zaci": {
    "t": "Il pozzo in mezzo alla città",
    "s": "Nello Yucatán i fiumi non si vedono: l'acqua corre sotto terra. Dove il tetto di una grotta crolla nasce un cenote. Qui la città è cresciuta tutta intorno al suo.",
-   "f": "La pozza è larga circa 45 metri.",
+   "f": "Il sentiero passa sotto un tetto di stalattiti.",
    "checked": true
   },
   "chichen-itza": {
@@ -254,7 +254,7 @@
   },
   "calakmul": {
    "t": "Le due montagne nella foresta",
-   "s": "Dagli alberi spuntavano due montagne vicine, dove montagne non ce ne sono. Erano piramidi. Sotto gli alberi dormiva la città che per quasi un secolo aveva combattuto contro Tikal. Oggi di guardia ci sono le scimmie urlatrici.",
+   "s": "Dagli alberi spuntavano due montagne vicine, dove montagne non ce ne sono. Erano piramidi. Sotto gli alberi dormiva la città che aveva combattuto a lungo contro Tikal. Oggi di guardia ci sono le scimmie urlatrici.",
    "f": "Calakmul vuol dire «due montagne vicine».",
    "checked": true
   },
