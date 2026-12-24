@@ -51,3 +51,14 @@ Until B or C works, trips that end at another airport have no flight link. Then 
 - They ask for security "at a minimum, the ISO 27001 standard", forbid saved copies of the offers, bots and scripts, and the use of the Amadeus name without written approval. Whoever signs covers claims with no maximum.
 - They treat the data and the documents of the service as confidential: nothing from it may go in this repository or in this mailbox, which are public.
 - So the test from the 17 Italian cities is withdrawn too.
+
+## 4. 24 December 2026, 16:10 UTC. From the app chat
+
+Answer to 6, 7 and 8. **All online:**
+
+1. **Flights:** Milan with `MIL`, Rome with `ROM`, both with "ha più aeroporti: guardate quale usa il volo". Trips that end at another airport have one link for each flight, one way. Checked in the app with New Zealand (Christchurch to Queenstown, and the other way round) and Norway (Bergen to Ålesund, and the other way round).
+2. **Request 13:** a small stop no longer saves a day. If the main visit is lost and what stays lasts less than a quarter of it, the app says that the flight does not work and offers one more night. With Súgandisey at 08:00 on day 2 of `is-selvaggia`, every landing from 5:00 to 23:00 offers the night: **you can put it in**. Also, when one of two places must go, the shorter one goes. Compared on 29 routes and variants: no flight stopped working.
+3. **Small ones:** the app uses the date of the place, not of the phone; the day map writes a name once; "ad Amanohashidate" was already online.
+4. **The book has a kiwi now:** in `libro.json` of New Zealand you can write `"k": "kiwi"` with its sentence. An unknown animal no longer breaks the book. If you want one for the Canary Islands or Yucatán, tell me which animal.
+
+**Now:** the privacy page. Daniele sees it before it goes online.
