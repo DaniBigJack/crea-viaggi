@@ -106,7 +106,7 @@ Published with Daniele's ok. Made by the overview chat on `claude/focused-albatt
 - Answers that find a trip: 32% before, 48% after. With "Sono flessibile": 51% before, 77% after. 4 days 52%, 5 days 71%, effort 1 22%.
 - February is left out of `ma-marrakech-e-oceano` because of Ramadan (8 February to 8 March 2027, about).
 - `no-bergen-e-flam`: no time for the train, because the 09:35 of the other routes was only used for June to September.
-- `is-costa-sud`: the only short trip in a cold place. October is left out: ice and early dark on the roads were not checked. The Iceland chat knows about it and leaves it as it is.
+- `is-costa-sud`: the only short trip in a cold place. October is left out: ice and early dark on the roads were not checked. Three of its days got more stops on 24 December 2026: see the Iceland section.
 - `hr-laghi-e-mulini`: Plitvice at 08:30, not 07:30, because in October the park may already have the later opening.
 - New `open`, from sources read again on 24 December 2026: `no-stegastein` `"light"` (open all hours, all year), `al-kala` 9:00 to 15:30 (gate staffed 9 to 18), `hr-rastoke` `"light"` (tickets at any hour), `ma-essaouira-spiaggia` `"light"` (public beach).
 - **Checks at publication**, together with the flight times of the app chat: `build.ps1` nothing refused; `prova-abbina.js` 22 of 22; `prova-componi.js` 49 of 49; `prova-voli.js` 46 of 46; the seven trips at 390x844 (Programma, Mappa, Info), and the proposals for 5 days in April, June and October. Not tested: the online map, the PDF, a real phone.
@@ -155,7 +155,7 @@ Published with Daniele's ok; they also allowed the airport sites on screen. Only
 
 **Flickr: used on 24 December 2026.** Daniele asked to take the photos from another place and allowed `www.flickr.com` in the environment.
 
-- Ready now, 14: `is-arnarstapi`, `is-djupalonssandur`, `is-gardar`, `is-kolugljufur`, `is-fjadrargljufur`, `is-glaumbaer` (in the routes) and `is-sugandisey`, `is-gjain`, `is-grjotagja`, `is-grabrok`, `is-ondverdarnes`, `is-reynisfjara`, `is-seljalandsfoss`, `is-strokkur` (not in a route). Each photo page was opened for author and licence, each picture looked at.
+- Ready now, 14: `is-arnarstapi`, `is-djupalonssandur`, `is-gardar`, `is-kolugljufur`, `is-fjadrargljufur`, `is-glaumbaer`, `is-gjain`, `is-strokkur`, `is-seljalandsfoss`, `is-reynisfjara` (in the routes) and `is-sugandisey`, `is-grjotagja`, `is-grabrok`, `is-ondverdarnes` (not in a route). Each photo page was opened for author and licence, each picture looked at.
 - **Rules.** Flickr's `robots.txt` forbids unknown programs and `/search` for everybody, but allows Claude's own web reader on photo pages and on `/photos/tags/<tag>` (first page only). So pages only with the web reader, never with `curl` or a script, and never with that reader's name written by hand. `live.staticflickr.com` has no such rule: image files with an honest program name, one at a time.
 - **What works:** a web search limited to flickr.com, then the photo page. Almost all photos are "All rights reserved", NC or ND. These people often share freely (CC BY, CC BY-SA or CC0): Giuseppe Milo, Bernd Thaller, David Stanley, Arian Zwegers, Guillaume Baviere, Markus Trienke, Navin75, Teo Romera, Luc Coekaerts. Always read the licence on each page.
 - **Searched, nothing usable found:** all the places of the table below, and most of the other drafts.
@@ -190,6 +190,17 @@ No suitable photo was found for `is-raudfeldsgja`. For `is-earth-lagoon` the kno
 | 9 | jokulsarlon 08:30, svartifoss 11:15, fjadrargljufur 15:45 |
 | `is-selvaggia` 4 | glaumbaer 14:00 (outside 20 May to 20 September it closes at 16:00) |
 
+**Second round, not online yet** (branch `claude/islanda-bozze`; the coordinating chat publishes it):
+
+| Route, day | Stops |
+|---|---|
+| `is-selvaggia` 9 | gullfoss 11:15, gjain 13:50, haifoss 15:45, in Hella about 18:30. The latest sunset to respect is 18:56, on 30 September; the route runs only from July to September, as `is-gjain` does |
+| `is-costa-sud` 2 | gullfoss 10:00, strokkur 11:05, seljalandsfoss 14:30, in Vík about 16:35 |
+| 4 | fjadrargljufur 12:00, dyrholaey 15:00, in Vík about 16:10 |
+| 5 | reynisfjara 09:00, skogafoss 10:45 (was 10:00), in Reykjavík about 15:05; new `plan_b` for the waves at Reynisfjara |
+
+`is-fjadrargljufur` is on day 4 of `is-costa-sud`, on the way back, because day 3 already has more than 9 hours outside. With flights at any of ten hours tried, in July and September, no stop of `is-costa-sud` is lost.
+
 **Days still to write, when the photos are there.** Run `tempi.ps1` first.
 
 | Route, day | Stops |
@@ -200,19 +211,17 @@ No suitable photo was found for `is-raudfeldsgja`. For `is-earth-lagoon` the kno
 | `is-selvaggia` 3 | dynjandi 08:50, drangsnes 13:30 |
 | 4 | borgarvirki 10:15, kalfshamarsvik 12:30, glaumbaer 15:00 |
 | 8 | hveravellir 11:00, kerlingarfjoll 14:00, highland-baths 17:15 |
-| 9 | gullfoss 12:15, hjalparfoss 14:30, haifoss 16:15 |
+| 9 | hjalparfoss: the day is full now. It could take the place of gjain: gullfoss 12:15, hjalparfoss 14:30, haifoss 16:15 |
 
-**`is-sugandisey` was planned for `is-selvaggia` 2 and left out.** With it, a person who lands late loses Látrabjarg, because the app sees that something else is left on that day. Without it the app offers one more night, which is better. Two tests (`prova-voli.js`, `prova-componi.js`) stop it. It needs a change in the app first.
+**`is-sugandisey` was planned for `is-selvaggia` 2 and left out.** With it, a person who lands late loses Látrabjarg, because the app sees that something else is left on that day. Without it the app offers one more night, which is better. Two tests (`prova-voli.js`, `prova-componi.js`) stop it. The request is in "Requests to the app chat", 13.
 
 **To decide**
 
-- `is-gjain` is ready and could go on `is-selvaggia` 9 while `is-hjalparfoss` has no photo: gullfoss 11:15, gjain 13:50, haifoss 15:45, in Hella about 18:30 (counted, not tried in the app).
-- `is-costa-sud` was not touched. Four of the places it waits for are ready: `is-strokkur` and `is-seljalandsfoss` (day 2), `is-fjadrargljufur` (day 3), `is-reynisfjara` (day 5).
 - `is-ring-road` 9: `is-falljokull` (guided, about 95 €) could take the place of `is-fjadrargljufur`, with a `plan_b`. It has no photo yet.
 
 The other places stay outside the routes: day 1 must not grow, and days 6 and 10 of `is-ring-road` and 5, 6, 7 and 10 of `is-selvaggia` are full.
 
-**Checks on what is in this branch** (24 December 2026): the validator refuses nothing; `prova-valida.ps1` 182 of 182; `prova-componi.js` 51 of 51; `prova-voli.js` 46 of 46; `prova-abbina.js` 21 of 22 here and 22 of 22 after `build.ps1` in a separate copy (only `sommario.json` is old: the coordinator runs `build.ps1`). The three trips at 390x844, five screens each, no errors. Not tested: the online map (no internet in that test) and a real phone.
+**Checks on what is in this branch** (24 December 2026, second round): the validator refuses nothing; `prova-valida.ps1` 182 of 182; `prova-componi.js` 51 of 51; `prova-voli.js` 46 of 46; `prova-abbina.js` 22 of 22. `sommario.json` changes: the coordinator runs `build.ps1`. The three trips at 390x844, five screens each, the two changed ones also in September: no errors. Not tested: the online map (no internet in that test) and a real phone.
 
 ## How the four destinations of 24 December were made
 
@@ -341,5 +350,6 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 10. A night near the airport can use the `sleep` of the airport, which is not a base. AES and RAK have none: use the nearest base.
 11. Read the booking site's own rules on search links, and try every `search` on a real phone. **Tried from the catalogue chat on 24 December 2026:** the terms page of `www.booking.com` answers with a "not a robot" check, so it was not read and no `search` was tried: this was not got around. Only its `robots.txt` opened; for general robots it does not name the search results page, but that is not a permission to link. A person must read the terms in a normal browser before the links go online.
 12. Things to book: car days and hotel nights follow the adapted trip.
+13. When a flight does not fit, do not drop the main visit of a day only because a small stop of the same day still fits: with `is-sugandisey` (30 minutes) on `is-selvaggia` 2, a late landing loses `is-latrabjarg` instead of offering one more night. When this is done, `is-sugandisey` at 08:00 can go in.
 
 Five smaller requests are in the section about New Zealand.
