@@ -1082,6 +1082,232 @@
         { "title": "La passerella sul vuoto, poi Bergen", "art": "naeroy", "base": "bergen", "stops": [{ "block": "no-stegastein", "at": "09:00" }, { "block": "no-bryggen", "at": "15:30" }] },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "stops": [] }
       ]
+    },
+    {
+      "id": "no-fiordi-piano",
+      "name": "I fiordi, un passo alla volta",
+      "text": "Otto giorni con quattro alberghi e poca fretta: Bergen, tre notti a Flåm, due a Loen, l'ultima ad Ålesund. Il treno e il battello hanno un giorno ciascuno. A maggio le cascate sono al massimo; a luglio e agosto c'è più gente.",
+      "photo": "stegastein",
+      "months": [5, 6, 7, 8, 9, 10],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "BGO",
+      "airport_out": "AES",
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Bergen dall'alto",
+          "art": "arrivo",
+          "base": "bergen",
+          "kind": "arrival",
+          "stops": [
+            { "block": "no-floyen", "at": "17:30" }
+          ]
+        },
+        {
+          "title": "Le case di legno e la cascata",
+          "art": "cascatais",
+          "base": "flam",
+          "stops": [
+            { "block": "no-bryggen", "at": "09:00" },
+            { "block": "no-steinsdalsfossen", "at": "12:30" }
+          ]
+        },
+        {
+          "title": "La passerella sul vuoto e il treno",
+          "art": "ryfylke",
+          "base": "flam",
+          "plan_b": "Il treno si può spostare a un altro orario: allora si sale a Stegastein verso sera, quando c'è meno gente.",
+          "stops": [
+            { "block": "no-stegastein", "at": "09:00" },
+            { "block": "no-flamsbana" }
+          ]
+        },
+        {
+          "title": "Il fiordo stretto",
+          "art": "naeroy",
+          "base": "flam",
+          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo.",
+          "stops": [
+            { "block": "no-naeroyfjord" }
+          ]
+        },
+        {
+          "title": "Il ghiacciaio accanto alla strada",
+          "art": "ghiacciai",
+          "base": "loen",
+          "stops": [
+            { "link": "no-traghetto-fodnes-mannheller", "at": "10:30" },
+            { "block": "no-boyabreen", "at": "13:00" }
+          ]
+        },
+        {
+          "title": "Loen, tra cielo e ghiaccio",
+          "art": "laghi",
+          "base": "loen",
+          "plan_b": "Se il vento ferma la funivia, o la cima è nelle nuvole, si resta di più al lago Lovatnet.",
+          "stops": [
+            { "block": "no-briksdalsbreen", "at": "09:30" },
+            { "block": "no-lovatnet", "at": "13:15" },
+            { "block": "no-loen-skylift", "at": "15:30" }
+          ]
+        },
+        {
+          "title": "Geiranger dall'alto, poi Ålesund",
+          "art": "geiranger",
+          "base": "alesund",
+          "plan_b": "A maggio e a ottobre la strada di montagna per Geiranger può essere chiusa per neve: si guarda la sera prima. Allora si va direttamente ad Ålesund, meno di tre ore, e si ha tutto il pomeriggio in città.",
+          "stops": [
+            { "block": "no-flydalsjuvet", "at": "10:30" },
+            { "block": "no-ornesvingen", "at": "12:15" },
+            { "link": "no-traghetto-eidsdal-linge" },
+            { "block": "no-aksla", "at": "15:30" }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "no-fiordi-due-settimane",
+      "name": "Due settimane di fiordi",
+      "text": "Tredici giorni da Bergen ad Ålesund, con due notti quasi ovunque: Flåm, Loen, Geiranger, Åndalsnes. I fiordi si guardano dal battello, dal treno e dai belvedere accanto alla strada, senza salite lunghe. E un giorno di pioggia non rovina il viaggio.",
+      "photo": "flydalsjuvet",
+      "months": [6, 7, 8, 9],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "BGO",
+      "airport_out": "AES",
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Arrivo a Bergen",
+          "art": "arrivo",
+          "base": "bergen",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Bergen, dal porto alla cima",
+          "art": "naeroy",
+          "base": "bergen",
+          "keep": "Il primo giorno intero è a piedi, senza auto.",
+          "stops": [
+            { "block": "no-bryggen", "at": "10:00" },
+            { "block": "no-floyen", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Dietro la cascata, fino a Flåm",
+          "art": "cascatais",
+          "base": "flam",
+          "stops": [
+            { "block": "no-steinsdalsfossen", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "La passerella sul vuoto e il treno",
+          "art": "ryfylke",
+          "base": "flam",
+          "plan_b": "Il treno si può spostare a un altro orario: allora si sale a Stegastein verso sera, quando c'è meno gente.",
+          "stops": [
+            { "block": "no-stegastein", "at": "09:00" },
+            { "block": "no-flamsbana" }
+          ]
+        },
+        {
+          "title": "Il fiordo stretto",
+          "art": "naeroy",
+          "base": "flam",
+          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo.",
+          "stops": [
+            { "block": "no-naeroyfjord" }
+          ]
+        },
+        {
+          "title": "La strada della neve e la chiesa dei draghi",
+          "art": "telemark",
+          "base": "sogndal",
+          "plan_b": "Se l'Aurlandsfjellet è chiuso si passa dalla galleria di Lærdal, 24,5 km. Il resto della giornata non cambia.",
+          "stops": [
+            { "block": "no-aurlandsfjellet", "at": "10:00" },
+            { "block": "no-borgund", "at": "12:30" },
+            { "link": "no-traghetto-fodnes-mannheller" }
+          ]
+        },
+        {
+          "title": "Il ghiacciaio accanto alla strada",
+          "art": "ghiacciai",
+          "base": "loen",
+          "stops": [
+            { "block": "no-boyabreen", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Loen, tra cielo e lago",
+          "art": "laghi",
+          "base": "loen",
+          "plan_b": "Se il vento ferma la funivia, o la cima è nelle nuvole, si scambia con il giorno dopo.",
+          "stops": [
+            { "block": "no-loen-skylift", "at": "10:30" },
+            { "block": "no-lovatnet", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Verso Geiranger",
+          "art": "geiranger",
+          "base": "geiranger",
+          "plan_b": "Se la vecchia strada di Stryn è chiusa si resta sulla strada 15 e si arriva prima a Geiranger.",
+          "stops": [
+            { "block": "no-videfossen", "at": "10:30" },
+            { "block": "no-flydalsjuvet", "at": "12:15" }
+          ]
+        },
+        {
+          "title": "Il fiordo delle Sette Sorelle",
+          "art": "geiranger",
+          "base": "geiranger",
+          "keep": "Una giornata intera a Geiranger, con l'auto ferma quasi sempre.",
+          "stops": [
+            { "block": "no-geirangerfjord", "at": "10:30" },
+            { "block": "no-ornesvingen", "at": "16:00" }
+          ]
+        },
+        {
+          "title": "Troll e tornanti",
+          "art": "trollstigen",
+          "base": "andalsnes",
+          "plan_b": "Se Trollstigen è chiusa: ci si arriva da Valldal fino al belvedere, se la strada fin lì è aperta, poi si torna indietro e si raggiunge Åndalsnes passando da Vestnes, con almeno due ore di guida in più.",
+          "stops": [
+            { "link": "no-traghetto-eidsdal-linge", "at": "10:00" },
+            { "block": "no-gudbrandsjuvet" },
+            { "block": "no-trollstigen" }
+          ]
+        },
+        {
+          "title": "Il muro dei troll, poi Ålesund",
+          "art": "trollstigen",
+          "base": "alesund",
+          "stops": [
+            { "block": "no-trollveggen", "at": "10:00" },
+            { "block": "no-aksla", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
     }
   ]
 }
