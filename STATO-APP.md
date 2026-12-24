@@ -268,13 +268,13 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 
 ## Cost per day
 
-**Calculation online since 24 December 2026; the prices are not in the catalogue yet**, so every route still says "da calcolare", except southern Albania with its old figure. Daniele agreed to the method on 24 December 2026, on a card. The method, the keys proposed for the catalogue and what is missing are in `documenti/COSTI.md`; the prices collected, with pages and dates, in `documenti/prezzi.json`.
+**Calculation online since 24 December 2026; the prices are not in the catalogue yet**, so every route still says "da calcolare", except southern Albania with its old figure. Daniele agreed to the method on 24 December 2026, on a card. The method, the keys proposed for the catalogue and what is missing are in `COSTI.md`; the prices collected, with pages and dates, in `strumenti/prezzi.json`.
 
 - `costi.js` calculates the cost per person per day from car, road, beds, food and tickets, for the month and the number of people. `Costi.calcola()` gives nothing when one part is missing, and the proposals keep saying "da calcolare".
 - `abbina.js` uses the calculated figure, for two people, for the budget question and on the cards. `componi.js` (`prezza()`) and `strumenti/build.ps1` count the kilometres in the same way. In the preview `conto()` in `crea.js` shows the parts, and changes with the number of people.
 - Until a route has the parts, its `budget_day_eur` is used as before, with one correction: for one person the preview no longer gives a total, because a figure made for two is too low.
 - Checks: `node strumenti/prova-costi.js`. Tried with invented prices at 390 and 320 px wide. Not tried: a real iPhone, and the build in Windows PowerShell 5.1.
-- Order: this code online (done), then the new keys in the format and in the validator, then the prices. The bed prices are still to be found: see `documenti/COSTI.md`.
+- Order: this code online (done), then the new keys in the format and in the validator, then the prices. The bed prices are still to be found: see `COSTI.md`.
 
 ## Requests to the other chat
 
@@ -284,4 +284,4 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - `nuova-zelanda-sud`, mission "La prima foto di gruppo sotto il cielo di Christchurch": it has no `block`, but with the variant `contrario` people land in Queenstown. The app leaves it out there; a text without the town would work for everybody.
 - `al-berat` is called "Mangalem al tramonto", but nothing in its data says that it belongs to the evening: with some flights the app moves it to the morning (09:45). Please give it a neutral name, or add a key for places that need the sunset.
 
-The cost per day is still missing on every route except southern Albania, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele. The app side is online: see "Cost per day". Please add the keys of `documenti/COSTI.md` to the format and to the validator, or tell the app chat what to change in them.
+The cost per day is still missing on every route except southern Albania, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele. The app side is online: see "Cost per day". Please add the keys of `COSTI.md` to the format and to the validator, or tell the app chat what to change in them.

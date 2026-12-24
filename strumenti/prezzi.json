@@ -1,0 +1,340 @@
+{
+ "_about": "Proposed prices for the catalogue, not used by the app. Beds are missing on purpose. See COSTI.md.",
+ "destinations": {
+  "islanda": {
+   "high": [
+    7,
+    8
+   ],
+   "car": {
+    "eur": [
+     85,
+     120
+    ],
+    "status": "ok",
+    "note": "Small car. Average of the lowest and highest price of one company for 7 days: June and September, July and August. Insurance without big excess (SCDW) included. 1,550 ISK a day of road tax added (price of another company).",
+    "sources": [
+     "https://www.gocarrental.is/car-rental-iceland-prices/",
+     "https://www.bluecarrental.is/blog/iceland-fuel-prices-2026-did-car-rental-get-cheaper/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "car_big": {
+    "eur": [
+     123,
+     147
+    ],
+    "status": "ok",
+    "note": "Family car, same way.",
+    "sources": [
+     "https://www.gocarrental.is/car-rental-iceland-prices/",
+     "https://www.bluecarrental.is/blog/iceland-fuel-prices-2026-did-car-rental-get-cheaper/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "car_4x4": {
+    "eur": [
+     207,
+     367
+    ],
+    "status": "ok",
+    "note": "Large SUV, same way. A mid SUV would be 132 and 207: ask which class is enough for the F roads and fords of is-selvaggia.",
+    "sources": [
+     "https://www.gocarrental.is/car-rental-iceland-prices/",
+     "https://www.bluecarrental.is/blog/iceland-fuel-prices-2026-did-car-rental-get-cheaper/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "fuel": {
+    "eur": 1.9,
+    "status": "ok",
+    "note": "Petrol 244 to 274 ISK a litre at the start of December 2026.",
+    "sources": [
+     "https://www.bluecarrental.is/blog/iceland-fuel-prices-2026-did-car-rental-get-cheaper/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "food": {
+    "eur": 54,
+    "status": "ok",
+    "note": "Breakfast and lunch from the supermarket, one restaurant dinner: 6,200 to 8,400 ISK.",
+    "sources": [
+     "https://guidetoiceland.is/travel-info/food-prices-in-iceland"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  "norvegia-occidentale": {
+   "high": [
+    6,
+    7,
+    8
+   ],
+   "car": {
+    "eur": 80,
+    "status": "weak",
+    "note": "Toyota Yaris 849 NOK a day in Bergen, insurance and 150 km a day included, then 3 NOK a km. Price list read in December: ask for July. A travel site gives 60 to 100 euros for June to August; another says 3,500 to 4,500 NOK in July.",
+    "sources": [
+     "https://www.hyre.no/bergen/",
+     "https://norwegianroutes.com/car-rental-norway/",
+     "https://itinerary.expert/norway/car-rental-in-norway/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "car_big": {
+    "eur": 113,
+    "status": "weak",
+    "note": "Family car, 1,199 NOK a day, same company and same limits.",
+    "sources": [
+     "https://www.hyre.no/bergen/",
+     "https://www.hyre.no/priser/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "fuel": {
+    "eur": 2.2,
+    "status": "ok",
+    "note": "Petrol 23.40 NOK a litre, average of November 2026 (Statistics Norway).",
+    "sources": [
+     "https://www.fuel-prices.eu/live/norway/en/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "food": {
+    "eur": 41,
+    "status": "ok",
+    "note": "Breakfast and lunch from the supermarket 100 to 180 NOK, one main course 250 to 350 NOK, water.",
+    "sources": [
+     "https://www.visitnorway.com/plan-your-trip/travel-tips-a-z/budget-travel",
+     "https://loudavymkrokem.cz/en/norway-trip-cost/",
+     "https://norway-umber.vercel.app/guides/how-expensive-is-norway-for-tourists"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  "croazia": {
+   "high": [
+    7,
+    8
+   ],
+   "car": {
+    "eur": [
+     35,
+     55
+    ],
+    "status": "weak",
+    "note": "Middle of the ranges of a travel site: 25 to 45 euros in May, June, September and October, 40 to 70 in July and August, with an excess of 800 to 1,500. A Croatian rental company writes 20 to 45 and 40 to 80.",
+    "sources": [
+     "https://viabalkan.world/croatia/car-rental-tips",
+     "https://www.avaxrent.com/blog/is-it-worth-renting-a-car-in-croatia"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "car_big": {
+    "eur": [
+     50,
+     80
+    ],
+    "status": "weak",
+    "note": "Mid-size, same page: 35 to 65 and 60 to 100 euros.",
+    "sources": [
+     "https://viabalkan.world/croatia/car-rental-tips"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "fuel": {
+    "eur": 1.59,
+    "status": "ok",
+    "note": "Petrol, 30 November 2026, weekly bulletin of the European Commission.",
+    "sources": [
+     "https://www.fuel-prices.eu/weekly/2026-11-30/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "food": {
+    "eur": 40,
+    "status": "ok",
+    "note": "Bakery breakfast and coffee 4.50, daily menu at lunch 8 to 12, restaurant dinner 20 to 30.",
+    "sources": [
+     "https://winiety24.eu/en/artykul/food-prices-croatia-2026",
+     "https://croatiawise.com/prices-in-croatia.html"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  },
+  "albania-sud": {
+   "high": [
+    7,
+    8
+   ],
+   "car": {
+    "eur": [
+     37,
+     41
+    ],
+    "status": "ok",
+    "note": "Small manual car: median of the offers of a Tirana marketplace for 7 days, 25 euros in June and September, 29 in July and August, plus 8 to 15 a day for the damage insurance. A rental company writes 20 to 30 and 25 to 35 (booked early), plus 10 to 15.",
+    "sources": [
+     "https://rideprise.com/blog/car-rental-albania-cost",
+     "https://tirental.al/tirana-airport-car-rental-complete-guide/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "car_big": {
+    "eur": [
+     56,
+     59
+    ],
+    "status": "ok",
+    "note": "SUV, same page: 44 and 47 euros, plus the insurance.",
+    "sources": [
+     "https://rideprise.com/blog/car-rental-albania-cost"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "fuel": {
+    "eur": 1.97,
+    "status": "weak",
+    "note": "Petrol 176 lek a litre on 2 June 2026: look for a newer price.",
+    "sources": [
+     "https://www.balkanweb.com/en/bordi-i-transparences-publikon-cmimet-e-reja-rritet-nafta-dhe-benzina-ja-me-sa-do-te-tregtohen/"
+    ],
+    "checked_at": "2026-12-24"
+   },
+   "food": {
+    "eur": 28,
+    "status": "ok",
+    "note": "Bakery breakfast 1 to 3, simple lunch 3 to 15, restaurant dinner 12 to 25.",
+    "sources": [
+     "https://himara.net/blog/himara-food-budget-guide"
+    ],
+    "checked_at": "2026-12-24"
+   }
+  }
+ },
+ "car_extra": {
+  "is-ring-road": {
+   "eur": 68,
+   "status": "ok",
+   "note": "Parking: 5,300 ISK from the catalogue, 3,950 from the second page (Kirkjufell, Dynjandi, Hverir, Hengifoss).",
+   "sources": [
+    "https://www.gocampers.is/guides/money/parking-fees-iceland/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "is-selvaggia": {
+   "eur": 42,
+   "status": "ok",
+   "note": "Parking: 3,780 ISK from the catalogue, 1,950 from the page (Dynjandi, Hverir). Missing: Askja, Kerlingarfjoll, Haifoss. Landmannalaugar is 1,500 ISK in the catalogue and 450 on the page.",
+   "sources": [
+    "https://www.gocampers.is/guides/money/parking-fees-iceland/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": false
+  },
+  "is-costa-sud": {
+   "eur": 62,
+   "status": "ok",
+   "note": "Parking, all from the catalogue.",
+   "sources": [],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "no-fiordi-grande-traversata": {
+   "eur": 82,
+   "status": "ok",
+   "note": "In NOK: Ryfylke tunnel 119, Hundvag tunnel 27, Hardanger bridge 143, ferries 69 and 81, Preikestolen parking 275, Nigardsbreen road 90, Alesund 31 twice. Missing: Hjelmeland ferry, parking at Stegastein and Briksdal, tunnels to Alesund airport, and the fee for leaving the car in another town: two travel sites give 50 to 100 euros and 1,000 to 2,500 NOK.",
+   "sources": [
+    "https://www.fuel-prices.eu/tolls/norway/",
+    "https://ferde.no/en/toll-stations-and-prices/ryfast",
+    "https://norwegianroutes.com/car-rental-norway/",
+    "https://itinerary.expert/norway/car-rental-in-norway/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": false
+  },
+  "no-bergen-alesund": {
+   "eur": 40,
+   "status": "ok",
+   "note": "In NOK: Bergen 64 twice, ferries 69 and 81, Nigardsbreen road 90, Alesund 31 twice. Missing: parking, tunnels to Alesund airport, and the fee for leaving the car in another town: two travel sites give 50 to 100 euros and 1,000 to 2,500 NOK.",
+   "sources": [
+    "https://www.fuel-prices.eu/tolls/norway/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": false
+  },
+  "no-settimana-dei-fiordi": {
+   "eur": 39,
+   "status": "ok",
+   "note": "In NOK: Hardanger bridge 143, counted twice, Bergen 64 twice. Missing: parking, and whether the way back from Odda uses the bridge or the Jondal ferry.",
+   "sources": [
+    "https://www.fuel-prices.eu/tolls/norway/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": false
+  },
+  "no-bergen-e-flam": {
+   "eur": 12,
+   "status": "ok",
+   "note": "In NOK: Bergen 64 twice. Missing: parking in Bergen and at Stegastein.",
+   "sources": [
+    "https://www.fuel-prices.eu/tolls/norway/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": false
+  },
+  "hr-laghi-canyon": {
+   "eur": 32,
+   "status": "ok",
+   "note": "Motorway: Zagreb to Skradin 21.60, Delnice to Zagreb 7.40, plus 10% in July and August. Upper limit: part of the way is on free roads. Missing: parking at Plitvice.",
+   "sources": [
+    "https://www.hac.hr/en/toll/toll-rates/a1",
+    "https://travelinformation.eu/croatia/toll-roads/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": false
+  },
+  "hr-laghi-e-mulini": {
+   "eur": 11,
+   "status": "ok",
+   "note": "Motorway: Zagreb to Karlovac 2.80, Delnice to Zagreb 7.40, plus 10% in July and August. Missing: parking at Plitvice.",
+   "sources": [
+    "https://www.hac.hr/en/toll/toll-rates/a1",
+    "https://travelinformation.eu/croatia/toll-roads/"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": false
+  },
+  "al-canyon-riviera": {
+   "eur": 8,
+   "status": "ok",
+   "note": "Parking: 300 lek at the Blue Eye, 400 at Gjipe, from the catalogue. No toll on these roads in the page read. Missing: parking at Benje.",
+   "sources": [
+    "https://himara.net/blog/albania-tolls-and-tunnel-fees"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": false
+  },
+  "al-pietra-e-acqua": {
+   "eur": 3,
+   "status": "ok",
+   "note": "Parking: 300 lek at the Blue Eye, from the catalogue.",
+   "sources": [
+    "https://himara.net/blog/albania-tolls-and-tunnel-fees"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  },
+  "al-berat-e-tirana": {
+   "eur": 0,
+   "status": "ok",
+   "note": "No toll or paid parking found on this route.",
+   "sources": [
+    "https://himara.net/blog/albania-tolls-and-tunnel-fees"
+   ],
+   "checked_at": "2026-12-24",
+   "complete": true
+  }
+ }
+}
