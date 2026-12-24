@@ -1,6 +1,8 @@
 # Proposal: flights and nights (24 December 2026)
 
-Daniele said yes on 24 December 2026: build it as proposed. The keys become valid when `FORMATO.md` and the validator change. **Nothing goes to `main` without Daniele's ok.**
+Daniele said yes on 24 December 2026: build it as proposed. **Nothing goes to `main` without Daniele's ok.**
+
+Step 1 is built: every key below is valid with the same name, and `FORMATO.md` is now the reference. This file keeps the reasons and the examples. Made precise while building: `sources` and `checked_at` of an airport are for `before_min` and `to_town`, because `sleep` has its own; a variant with only a new `airport` keeps the way home of the route, also in a round trip; `open` may have the same time twice (one fixed start).
 
 **Idea:** people type when they land and when they fly back. The app **calculates** what fits, with driving times, sunset and the limits we already have. The catalogue adds only what cannot be calculated. Checked with a throwaway program on all 16 routes.
 
