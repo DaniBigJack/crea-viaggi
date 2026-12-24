@@ -12,8 +12,8 @@
       "duration_h": 1.5,
       "difficulty": 2,
       "wild": 3,
-      "cost_eur": null,
-      "cost_note": "Prezzo non trovato sulla pagina ufficiale; circa 65 € nel programma 2027.",
+      "cost_eur": 66,
+      "cost_note": "Da 71 dollari per la visita guidata, circa 66 € (2026).",
       "optional": true,
       "alternative": "Chi non entra aspetta in superficie, sul campo di lava.",
       "weather": false,
@@ -22,7 +22,12 @@
       "art": "grotta",
       "chapter": "vidgelmir",
       "level": "researched",
-      "sources": ["https://thecave.is/tours/", "https://thecave.is/", "https://guidetoiceland.is/travel-iceland/drive/vidgelmir"],
+      "sources": [
+        "https://guidetoiceland.is/book-holiday-trips/cave-explorer",
+        "https://thecave.is/tours/",
+        "https://thecave.is/",
+        "https://guidetoiceland.is/travel-iceland/drive/vidgelmir"
+      ],
       "checked_at": "2026-12-23"
     },
     {
