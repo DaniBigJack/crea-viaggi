@@ -217,7 +217,8 @@
       "wild": 3,
       "cost_eur": 0,
       "cost_note": "Si visita con il biglietto di Siida, negli stessi orari.",
-      "optional": false,
+      "optional": true,
+      "alternative": "Più tempo dentro Siida, al caldo: la mostra è grande.",
       "weather": true,
       "open": [
         "10:00",

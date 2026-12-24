@@ -114,22 +114,18 @@
           ]
         },
         {
-          "title": "Il fiume di giorno, il lago di sera",
-          "art": "auroralago",
+          "title": "Il fiume accanto al villaggio",
+          "art": "rapide",
           "base": "inari",
           "waiting": [
             "fi-renne",
             "fi-sajos"
           ],
-          "plan_b": "Con freddo forte si fa solo un pezzo di sentiero, poi si torna al caldo. Se la sera è nuvolosa si riprova la sera dopo.",
+          "plan_b": "Con freddo forte si fa solo un pezzo di sentiero, poi si torna al caldo.",
           "stops": [
             {
               "block": "fi-juutua",
               "at": "11:00"
-            },
-            {
-              "block": "fi-lago-inari",
-              "at": "20:30"
             }
           ]
         },
@@ -146,40 +142,46 @@
             {
               "block": "fi-siida-aperto",
               "at": "13:00"
+            },
+            {
+              "block": "fi-lago-inari",
+              "at": "20:30"
             }
           ]
         },
         {
-          "title": "Il bosco di Saariselkä",
-          "art": "bosco",
+          "title": "Una mattina lenta, poi Saariselkä",
+          "art": "bus",
           "base": "saariselka",
           "waiting": [
             "fi-savusauna"
           ],
-          "plan_b": "Con vento o freddo forte la passeggiata si accorcia: i sentieri partono dal villaggio, si torna indietro quando si vuole.",
+          "kind": "transfer",
+          "plan_b": "La mattina è libera: c'è il tempo per quello che è saltato nei giorni prima.",
           "stops": [
             {
               "link": "fi-inari-saariselka",
-              "at": "09:00"
-            },
-            {
-              "block": "fi-saariselka-bosco",
-              "at": "11:30"
+              "at": "14:00"
             }
           ]
         },
         {
-          "title": "Ultima neve e volo",
-          "art": "rientro",
+          "title": "Il bosco di Saariselkä e il volo",
+          "art": "bosco",
           "base": null,
           "waiting": [
             "fi-kaunispaa"
           ],
           "kind": "departure",
+          "plan_b": "Con vento o freddo forte la passeggiata si accorcia: i sentieri partono dal villaggio, si torna indietro quando si vuole.",
           "stops": [
             {
+              "block": "fi-saariselka-bosco",
+              "at": "10:00"
+            },
+            {
               "link": "fi-ivalo-saariselka",
-              "at": "11:00",
+              "at": "13:00",
               "back": true
             }
           ]
