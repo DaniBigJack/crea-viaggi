@@ -15,6 +15,49 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
+When `claude/percorsi-nuovi` is online the routes become: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
+
+## Ten more routes from the places already ready (24 December 2026): branch `claude/percorsi-nuovi`, not online yet
+
+**Why.** Fewer people who answer the six questions and get no trip. No new places, no new photos, no limit in `regole.json` changed. Counted with `abbina.js` on all 29,700 answers (4 to 14 days, 12 months, 3 budgets, 3 climates, 5 levels of wild, 5 of effort).
+
+**Answers without a trip: from 34.3% to 11.9%** (10,183 to 3,533). After the Canary Islands 24.8%, New Zealand and Iceland 16.9%, Croatia and Norway 13.3%, Japan 11.9%. Still weak: warm with effort 1 (29%), cold (22%), 4 days (19%), April (20%).
+
+| Route | Days | Months | `difficulty` | Beds (nights) |
+|---|---|---|---|---|
+| `es-tenerife-tre-case` | 10 | all | 1 | Los Cristianos 4, La Laguna 2, Puerto de la Cruz 3 |
+| `es-due-isole-piano` | 13 | all | 1 | Los Cristianos 3, Valle Gran Rey 3, San Sebastián 1, La Laguna 2, Puerto de la Cruz 3 |
+| `nz-stelle-e-pinguini` | 10 | all | 1 | Christchurch 2, Oamaru 1, Dunedin 2, Tekapo 2, Christchurch 2 |
+| `nz-balene-tutto-anno` | 13 | all | 2 * | Christchurch 2, Kaikōura 2, Christchurch 1, Oamaru 1, Dunedin 2, Tekapo 2, Christchurch 2 |
+| `is-quattro-giorni` | 4 | May to Sep | 2 * | Hella 1, Vík 1, Reykjavík 1 |
+| `is-ghiaccio-piano` | 7 | May to Sep | 2 * | Hella 2, Vík 1, Suðursveit 2, Hella 1 |
+| `hr-plitvice-inverno` | 5 | Nov to Mar | 1 | Zagreb 1, Slunj 2, Zagreb 1 |
+| `no-fiordi-piano` | 8 | May to Oct | 2 * | Bergen 1, Flåm 3, Loen 2, Ålesund 1 |
+| `no-fiordi-due-settimane` | 13 | Jun to Sep | 2 * | Bergen 2, Flåm 3, Sogndal 1, Loen 2, Geiranger 2, Åndalsnes 1, Ålesund 1 |
+| `jp-tre-citta-piano` | 13 | Oct to May | 2 * | Osaka 4, Nara 2, Kyoto 6 |
+
+\* Also proposed for effort 1: the app takes out at most two stops of difficulty 2, no day stays empty, and the title of the day does not name them.
+
+**Decisions**
+- 13 days and not 14: with one day of margin the same route answers 12, 13 and 14 days, and no day is a filler.
+- `car_extra` only for the two Iceland routes, where every parking fee is known (31 and 46 euros per car). Everywhere else something is missing, so the cost is "da calcolare".
+- Winter is written honestly: snow and ice on the road to Tekapo (`plan_b`, and a free day before the flight), short days and closed paths at Plitvice, the New Year closures in Japan.
+- `hr-plitvice`, `cost_note`: added the winter price, 10 euros from 1 November 2026 to 31 March 2027 (official price list). `cost_eur` stays the summer one, so nobody pays more than the app says.
+- New Zealand, `good_to_know`: the sentence on winter now says which trips run all year (whales, albatrosses, stars) and which do not (Milford).
+- `official_domains`: added `gob.mx` and `caribemexicano.travel`, as asked by the Mexico chat.
+- **For who does the costs:** the parking price at Plitvice is now in the official price list (1.50 euros an hour in Mar–May and Oct–Nov, 2 in Jun–Sep). It was the piece missing for `car_extra` of `hr-laghi-canyon` and `hr-laghi-e-mulini`. Not changed here.
+
+**Not certain**
+- New Zealand: the official road site and the page of the Oamaru penguins could not be read from here. The hour of the penguins changes with the season: the route says to ask and book.
+- Norway in May and October: the mountain road to Geiranger can be closed (`plan_b`: straight to Ålesund). The fee for leaving the car in another town is unknown.
+- Croatia: the rules on winter tyres were not read (`hak.hr` is blocked here): the text only says to ask the car hire. The photos of Plitvice are of the good season, and the text says so.
+- The two New Zealand routes share many places with each other, and so do the two Canary ones.
+- Legs longer than 3 hours without a stop on the way: `is-ghiaccio-piano` day 6 (3.1 h), New Zealand up to 3.9 h.
+
+**Tests:** `build.ps1` refuses nothing; `prova-abbina` 22 of 22, `prova-componi` 129 of 129, `prova-voli` 110 of 110, `prova-costi` 18 of 18. In the browser at 390 x 844: every route in two months, one with effort 1 and one with 2 or 3, preview with all the days, trip created with a false database, all the days and the five tabs: no error, no missing photo, nothing wider than the screen. Not tried: a real iPhone, map tiles and weather (no network here).
+
+**Seen in the app, not touched:** the length of daylight can read "16h60" instead of "17h00" (`no-fiordi-piano`, 7 May 2027).
+
 ## Cost per day, closing days, time zone of a base: publishing now, 24 December 2026
 
 Published from the branch `claude/formato-costi`. The closing days are **not** in it, see below.
@@ -554,7 +597,7 @@ Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `research
 **Requests to the app chat**
 - A time zone for each base: done.
 - `closed_days` for weekly closing days (asked for Japan too): done.
-- `official_domains` in `regole.json`: add `gob.mx` and `caribemexicano.travel`.
+- `official_domains` in `regole.json`: add `gob.mx` and `caribemexicano.travel`: done on `claude/percorsi-nuovi`.
 
 ## Next
 
