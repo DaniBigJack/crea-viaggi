@@ -1,0 +1,492 @@
+{
+  "format": 2,
+  "id": "norvegia-occidentale",
+  "name": "Norvegia dei fiordi",
+  "country": "Norvegia",
+  "continent": "europa",
+  "language": "norvegese",
+  "thanks": "Takk!",
+  "timezone": "Europe/Oslo",
+  "currency": {
+    "code": "NOK",
+    "symbol": "kr",
+    "name": "corona norvegese",
+    "per_eur": 10.62,
+    "checked_at": "2026-12-23",
+    "sources": [
+      "https://open.er-api.com/v6/latest/EUR"
+    ]
+  },
+  "text": "I fiordi della Norvegia occidentale: pareti di roccia a picco sull'acqua, cascate a bordo strada, ghiacciai, chiese di legno e strade che si arrampicano tra i monti. Un viaggio in auto, da maggio a settembre.",
+  "cover": "geirangerfjord",
+  "categories": {
+    "cascata": "Cascata",
+    "ghiacciaio": "Ghiacciaio",
+    "panorama": "Panorama",
+    "escursione": "Escursione",
+    "battello": "Battello",
+    "strada": "Strada panoramica",
+    "canyon": "Canyon",
+    "lago": "Lago",
+    "treno": "Treno",
+    "funivia": "Funivia",
+    "storia": "Storia",
+    "citta": "Città",
+    "natura": "Natura"
+  },
+  "counters": [
+    [
+      "cascate",
+      [
+        "cascata"
+      ]
+    ],
+    [
+      "ghiacciai",
+      [
+        "ghiacciaio"
+      ]
+    ],
+    [
+      "belvedere",
+      [
+        "panorama"
+      ]
+    ],
+    [
+      "giri in battello",
+      [
+        "battello"
+      ]
+    ]
+  ],
+  "labels": [
+    [
+      "Stavanger",
+      58.97,
+      5.733,
+      "c"
+    ],
+    [
+      "Bergen",
+      60.393,
+      5.324,
+      "c"
+    ],
+    [
+      "Voss",
+      60.628,
+      6.416,
+      "c"
+    ],
+    [
+      "Stryn",
+      61.904,
+      6.719,
+      "c"
+    ],
+    [
+      "Ålesund",
+      62.472,
+      6.155,
+      "c"
+    ]
+  ],
+  "airports": [
+    {
+      "code": "SVG",
+      "name": "Stavanger",
+      "ll": [
+        58.8767,
+        5.6378
+      ]
+    },
+    {
+      "code": "BGO",
+      "name": "Bergen",
+      "ll": [
+        60.2934,
+        5.2181
+      ]
+    },
+    {
+      "code": "AES",
+      "name": "Ålesund",
+      "ll": [
+        62.5625,
+        6.1197
+      ]
+    }
+  ],
+  "bases": [
+    {
+      "id": "jorpeland",
+      "name": "Jørpeland",
+      "ll": [
+        59.022,
+        6.041
+      ]
+    },
+    {
+      "id": "odda",
+      "name": "Odda",
+      "ll": [
+        60.069,
+        6.546
+      ]
+    },
+    {
+      "id": "bergen",
+      "name": "Bergen",
+      "ll": [
+        60.393,
+        5.324
+      ]
+    },
+    {
+      "id": "flam",
+      "name": "Flåm",
+      "ll": [
+        60.8628,
+        7.1134
+      ]
+    },
+    {
+      "id": "sogndal",
+      "name": "Sogndal",
+      "ll": [
+        61.2296,
+        7.1006
+      ]
+    },
+    {
+      "id": "loen",
+      "name": "Loen",
+      "ll": [
+        61.871,
+        6.849
+      ]
+    },
+    {
+      "id": "geiranger",
+      "name": "Geiranger",
+      "ll": [
+        62.1008,
+        7.2059
+      ]
+    },
+    {
+      "id": "andalsnes",
+      "name": "Åndalsnes",
+      "ll": [
+        62.5675,
+        7.687
+      ]
+    },
+    {
+      "id": "alesund",
+      "name": "Ålesund",
+      "ll": [
+        62.4723,
+        6.1549
+      ]
+    }
+  ],
+  "hubs": [
+    {
+      "id": "hjelmeland",
+      "name": "Molo di Hjelmeland",
+      "kind": "port",
+      "ll": [
+        59.2351,
+        6.1767
+      ]
+    },
+    {
+      "id": "nesvik",
+      "name": "Molo di Nesvik",
+      "kind": "port",
+      "ll": [
+        59.2653,
+        6.1745
+      ]
+    },
+    {
+      "id": "fodnes",
+      "name": "Molo di Fodnes",
+      "kind": "port",
+      "ll": [
+        61.1487,
+        7.383
+      ]
+    },
+    {
+      "id": "mannheller",
+      "name": "Molo di Mannheller",
+      "kind": "port",
+      "ll": [
+        61.165,
+        7.337
+      ]
+    },
+    {
+      "id": "eidsdal",
+      "name": "Molo di Eidsdal",
+      "kind": "port",
+      "ll": [
+        62.263,
+        7.167
+      ]
+    },
+    {
+      "id": "linge",
+      "name": "Molo di Linge",
+      "kind": "port",
+      "ll": [
+        62.284513,
+        7.187762
+      ]
+    }
+  ],
+  "climate": {
+    "base": "bergen",
+    "tmax_c": [
+      5,
+      5,
+      7,
+      11,
+      15,
+      18,
+      20,
+      19,
+      16,
+      12,
+      8,
+      5
+    ],
+    "tmin_c": [
+      1,
+      0,
+      1,
+      4,
+      7,
+      10,
+      12,
+      12,
+      10,
+      6,
+      3,
+      1
+    ],
+    "years": "1991–2020",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bergen"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "good_to_know": [
+    {
+      "months": [
+        5,
+        6
+      ],
+      "text": "A maggio e giugno le cascate sono al massimo, ma le strade più alte possono essere ancora chiuse per neve: Aurlandsfjellet, Trollstigen, Strynefjellet e Saudafjellet."
+    },
+    {
+      "months": [
+        7,
+        8
+      ],
+      "text": "Luglio e agosto sono i mesi più affollati: Preikestolen, Flåm e Geiranger si vivono meglio la mattina presto. Battelli, treno e alberghi vanno prenotati per tempo."
+    },
+    {
+      "months": [
+        9,
+        10
+      ],
+      "text": "A settembre le strade di montagna possono chiudere con la prima neve e molti orari estivi finiscono. Controllare sempre lo stato delle strade."
+    },
+    {
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "text": "Le strade panoramiche più alte sono chiuse e molti sentieri hanno neve e ghiaccio: è un viaggio diverso da questo."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Il traghetto Geiranger-Hellesylt è sospeso dal 4 settembre 2026, fino a nuovo avviso. Il fiordo si vede con i battelli turistici."
+    }
+  ],
+  "packing": [
+    [
+      "guscio",
+      "Giacca impermeabile",
+      "Nella zona di Bergen piove spesso, anche d'estate"
+    ],
+    [
+      "scarpe",
+      "Scarpe da trekking",
+      "Preikestolen, Rampestreken e sentieri bagnati"
+    ],
+    [
+      "strati",
+      "Pile e strati caldi",
+      "Sui passi fa freddo anche a luglio"
+    ],
+    [
+      "berretto",
+      "Berretto e guanti leggeri",
+      "Per i battelli e i ghiacciai"
+    ],
+    [
+      "zaino",
+      "Zaino con copertura antipioggia",
+      "Per le escursioni di mezza giornata"
+    ],
+    [
+      "borraccia",
+      "Borraccia",
+      "L'acqua del rubinetto è buona ovunque"
+    ],
+    [
+      "mascherina",
+      "Mascherina per dormire",
+      "A giugno e luglio non fa mai buio del tutto"
+    ],
+    [
+      "costume",
+      "Costume e asciugamano",
+      "Per la sauna o un tuffo nel fiordo"
+    ],
+    [
+      "patente",
+      "Patente e carta di credito",
+      "Quasi tutto si paga con la carta, contanti quasi mai"
+    ],
+    [
+      "power",
+      "Powerbank e cavo per l'auto",
+      "Mappe offline sul telefono"
+    ]
+  ],
+  "phrases": [
+    [
+      "Hei",
+      "Ciao"
+    ],
+    [
+      "God dag",
+      "Buongiorno"
+    ],
+    [
+      "Takk / Tusen takk",
+      "Grazie / Grazie mille"
+    ],
+    [
+      "Vær så god",
+      "Prego"
+    ],
+    [
+      "Unnskyld",
+      "Mi scusi"
+    ],
+    [
+      "Snakker du engelsk?",
+      "Parla inglese?"
+    ],
+    [
+      "Hva koster det?",
+      "Quanto costa?"
+    ],
+    [
+      "Skål!",
+      "Salute!"
+    ]
+  ],
+  "entry": {
+    "documents": "Passaporto oppure carta d'identità elettronica (CIE) valida per l'espatrio, validi per tutto il soggiorno. Le vecchie carte d'identità di carta non valgono più per l'estero dal 3 agosto 2026. La Norvegia è in area Schengen. Alcune operazioni in banca richiedono il passaporto.",
+    "visa": "Non serve per i turisti italiani.",
+    "health": "Nessuna vaccinazione obbligatoria. La tessera sanitaria europea copre le cure urgenti; la Farnesina consiglia anche un'assicurazione con spese mediche e rimpatrio.",
+    "safety": "Paese molto sicuro, con poca microcriminalità: normale attenzione in stazioni e luoghi affollati. I rischi veri sono nella natura: controllare il meteo prima di fiordi, monti e ghiacciai e dire a qualcuno dove si va. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/NOR",
+      "https://www.fjordnorway.com/en/frequently-asked-questions"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "driving": {
+    "rules": [
+      "La patente italiana è valida.",
+      "Limiti: 30-50 km/h nei paesi, 60-80 fuori, 80-100 in autostrada, 110 solo in alcuni tratti. Vale sempre il cartello.",
+      "Anabbaglianti sempre accesi, anche di giorno. Cinture per tutti, niente telefono in mano.",
+      "Tasso alcolico massimo 0,2 g/l, con pene molto severe.",
+      "Attenzione ad alci, renne e cervi, soprattutto all'alba e al tramonto. Dopo un urto con un animale si chiama il 175.",
+      "Pedaggi e molti traghetti si pagano senza fermarsi, con la lettura della targa: chiedere all'autonoleggio come arriva il conto.",
+      "Le strade sono strette e lente: 100 km possono voler dire due ore. Informazioni su chiusure e lavori: 175, dall'estero +47 22 175 175."
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/NOR",
+      "https://www.vegvesen.no/en/driving-licences/driving-licence-holders/foreign-driving-licence-in-norway/using-an-eueea-driving-licence-in-norway/",
+      "https://www.nasjonaleturistveger.no/en/routes/",
+      "https://www.fjordnorway.com/en/frequently-asked-questions"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "emergency": {
+    "numbers": [
+      [
+        "112",
+        "Polizia"
+      ],
+      [
+        "113",
+        "Ambulanza"
+      ],
+      [
+        "110",
+        "Vigili del fuoco"
+      ],
+      [
+        "116117",
+        "Medico, per casi non urgenti"
+      ],
+      [
+        "175",
+        "Informazioni stradali"
+      ]
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/NOR",
+      "https://www.fjordnorway.com/en/frequently-asked-questions"
+    ],
+    "checked_at": "2026-12-23"
+  },
+  "embassy": {
+    "name": "Ambasciata d'Italia a Oslo",
+    "address": "Inkognitogata 7, 0258 Oslo",
+    "phone": "+47 23 08 49 00",
+    "sources": [
+      "https://amboslo.esteri.it/it/contatti/",
+      "https://www.viaggiaresicuri.it/find-country/country/NOR"
+    ],
+    "checked_at": "2026-12-23"
+  }
+}

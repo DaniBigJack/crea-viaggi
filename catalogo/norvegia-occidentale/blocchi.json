@@ -1,0 +1,1055 @@
+{
+  "format": 2,
+  "blocks": [
+    {
+      "id": "no-preikestolen",
+      "destination": "norvegia-occidentale",
+      "base": "jorpeland",
+      "name": "Preikestolen",
+      "category": "escursione",
+      "ll": [
+        58.991,
+        6.1382
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 5,
+      "difficulty": 3,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Sentiero gratuito. Il parcheggio costa 275 NOK per auto oltre le 2 ore.",
+      "optional": false,
+      "weather": true,
+      "warning": "In cima non ci sono parapetti: restare lontani dal bordo. Con nebbia, vento forte o ghiaccio non si sale.",
+      "walk": {
+        "km": 8,
+        "up_m": 500,
+        "hours": 4
+      },
+      "text": "Il Pulpito: una terrazza di roccia quasi piatta, 604 metri a picco sul Lysefjord. Sono 4 km a tratta su un sentiero di pietra ben tenuto, circa 2 ore a salire. D'estate conviene partire prima delle 8 o dopo le 16.",
+      "photo": "preikestolen",
+      "art": "preikestolen",
+      "chapter": "preikestolen",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/preikestolen",
+        "https://preikestolen365.com/parking-at-preikestolen/",
+        "https://en.wikipedia.org/wiki/Preikestolen"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-svandalsfossen",
+      "destination": "norvegia-occidentale",
+      "base": "odda",
+      "name": "Svandalsfossen",
+      "category": "cascata",
+      "ll": [
+        59.62537531,
+        6.29210259
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 0.75,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Gradini scivolosi quando sono bagnati.",
+      "text": "Una cascata potente a due passi dalla strada, sul fiordo di Sauda. 540 gradini salgono accanto all'acqua, in mezzo a un bosco verdissimo. Quando il fiume è gonfio è uno spettacolo.",
+      "photo": "svandalsfossen",
+      "art": "cascatais",
+      "chapter": "svandalsfossen",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/ryfylke/svandalsfossen/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-allmannajuvet",
+      "destination": "norvegia-occidentale",
+      "base": "odda",
+      "name": "Miniere di zinco di Allmannajuvet",
+      "category": "storia",
+      "ll": [
+        59.65261189,
+        6.46475341
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 1.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "L'esterno è libero. Visita guidata in miniera (circa 1 ora e mezza): 250 NOK adulti, 150 bambini. Nella stagione turistica alle 10:30 e alle 13:30.",
+      "optional": false,
+      "weather": false,
+      "text": "Una gola dove dal 1881 al 1899 si estraeva lo zinco. Oggi ci sono la vecchia strada dei minatori e alcuni edifici spogli, in stile industriale, che ne raccontano la storia. D'estate le visite guidate entrano nella miniera con casco e torcia.",
+      "photo": "allmannajuvet",
+      "art": "ryfylke",
+      "chapter": "allmannajuvet",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/ryfylke/allmannajuvet/",
+        "https://www.nasjonaleturistveger.no/en/routes/ryfylke/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-latefossen",
+      "destination": "norvegia-occidentale",
+      "base": "odda",
+      "name": "Låtefossen",
+      "category": "cascata",
+      "ll": [
+        59.94836158,
+        6.58365582
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.4,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Si cammina accanto alla strada statale: attenzione alle auto.",
+      "text": "Due cascate gemelle scendono fianco a fianco e si uniscono proprio davanti alla strada. Gli spruzzi bagnano le auto che passano, mentre il fiume corre sotto un vecchio ponte di pietra.",
+      "photo": "latefossen",
+      "art": "cascatais",
+      "chapter": "latefossen",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/hardanger/latefossen/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-voringsfossen",
+      "destination": "norvegia-occidentale",
+      "base": "odda",
+      "name": "Vøringsfossen",
+      "category": "cascata",
+      "ll": [
+        60.42669,
+        7.251631
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 1.25,
+      "difficulty": 2,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Fuori dai sentieri protetti il bordo della gola è pericoloso. In inverno parte dell'area è chiusa.",
+      "text": "L'acqua dell'altopiano dell'Hardangervidda precipita per 182 metri nella valle di Måbødalen. Oltre un chilometro di sentieri protetti collega i belvedere, e un ponte a gradini passa proprio sopra la cascata.",
+      "photo": "voringsfossen",
+      "art": "cascatais",
+      "chapter": "voringsfossen",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/hardangervidda/voringsfossen/",
+        "https://www.fjordnorway.com/en/see-and-do/voringsfossen",
+        "https://en.wikipedia.org/wiki/V%C3%B8ringsfossen"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-skjervsfossen",
+      "destination": "norvegia-occidentale",
+      "base": "flam",
+      "name": "Skjervsfossen",
+      "category": "cascata",
+      "ll": [
+        60.588169,
+        6.634626
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 0.6,
+      "difficulty": 2,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Due salti uno dopo l'altro, 150 metri in tutto, tra Granvin e Voss. Sentieri e scale portano in cima e ai piedi della cascata, in un punto chiamato «la Doccia»: il nome dice tutto.",
+      "photo": "skjervsfossen",
+      "art": "cascatais",
+      "chapter": "skjervsfossen",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/hardanger/skjervsfossen/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-steinsdalsfossen",
+      "destination": "norvegia-occidentale",
+      "base": "bergen",
+      "name": "Steinsdalsfossen",
+      "category": "cascata",
+      "ll": [
+        60.370222,
+        6.108141
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 0.6,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "La cascata dietro cui si cammina: il sentiero passa tra la roccia e l'acqua, senza bagnarsi. Dà il meglio tra maggio e giugno, quando si scioglie la neve.",
+      "photo": "steinsdalsfossen",
+      "art": "cascatais",
+      "chapter": "steinsdalsfossen",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/hardanger/steinsdalsfossen/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-bryggen",
+      "destination": "norvegia-occidentale",
+      "base": "bergen",
+      "name": "Bryggen",
+      "category": "citta",
+      "ll": [
+        60.39721,
+        5.32309
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Le case di legno colorate dei mercanti anseatici, sul porto di Bergen, patrimonio UNESCO. Dietro le facciate c'è un labirinto di vicoli, ballatoi e botteghe di artigiani.",
+      "photo": "bryggen",
+      "art": "arrivo",
+      "chapter": "bryggen",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/bryggen-in-bergen",
+        "https://www.fjordnorway.com/en/attractions/bergen"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-floyen",
+      "destination": "norvegia-occidentale",
+      "base": "bergen",
+      "name": "Monte Fløyen",
+      "category": "panorama",
+      "ll": [
+        60.39635,
+        5.32837
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 22,
+      "cost_note": "Andata e ritorno da aprile a settembre 230 NOK alla biglietteria, 210 NOK con l'app o online; negli altri mesi 150 NOK. La pagina ufficiale non indica l'anno.",
+      "optional": true,
+      "alternative": "Si sale a piedi per la strada nel bosco, oppure si resta a passeggiare al porto.",
+      "weather": false,
+      "text": "La funicolare Fløibanen parte dal centro di Bergen e sale sopra i tetti della città. In cima ci sono la terrazza panoramica sul porto e sulle isole e molti sentieri facili nel bosco.",
+      "photo": "floyen",
+      "art": "telemark",
+      "chapter": "floyen",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/floibanen-funicular",
+        "https://www.floyen.no/en/floibanen/prices-and-ticket-types"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-flamsbana",
+      "destination": "norvegia-occidentale",
+      "base": "flam",
+      "name": "Ferrovia di Flåm",
+      "category": "treno",
+      "ll": [
+        60.8628,
+        7.1134
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 64,
+      "cost_note": "Da 675 NOK andata e ritorno. Meglio prenotare.",
+      "optional": true,
+      "alternative": "Passeggiata a Flåm, sul fiordo, mentre gli altri sono in treno.",
+      "weather": false,
+      "text": "Venti chilometri dal fiordo ai monti di Myrdal, a 867 metri, su una delle ferrovie a scartamento normale più ripide del mondo. Passa 20 gallerie, 18 scavate a mano, e si ferma alla cascata di Kjosfossen. Andata e ritorno in circa 2 ore.",
+      "photo": "flamsbana",
+      "art": "dovre",
+      "chapter": "flamsbana",
+      "level": "researched",
+      "sources": [
+        "https://www.norwaysbest.com/en/flam/things-to-do/the-flam-railway-round-trip",
+        "https://en.wikipedia.org/wiki/Fl%C3%A5m_Line"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-naeroyfjord",
+      "destination": "norvegia-occidentale",
+      "base": "flam",
+      "name": "Nærøyfjord in battello",
+      "category": "battello",
+      "ll": [
+        60.8628,
+        7.1134
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 60,
+      "cost_note": "Giro completo battello e bus da 640 NOK. Si prenota. Gli orari cambiano con il mese: ci sono partenze sia la mattina sia il pomeriggio.",
+      "optional": false,
+      "weather": false,
+      "text": "Da Flåm a Gudvangen su un battello elettrico, dentro un fiordo strettissimo, patrimonio UNESCO. Le montagne intorno arrivano a 1.800 metri, tra cascate e piccoli paesi. Si torna a Flåm con il bus navetta.",
+      "photo": "naeroyfjord",
+      "art": "naeroy",
+      "chapter": "naeroyfjord",
+      "level": "researched",
+      "sources": [
+        "https://www.norwaysbest.com/en/flam/things-to-do/naroyfjord-round-trip-bus-and-boat-from-flam",
+        "https://www.norwaysbest.com/en/flam/things-to-do/shuttle-bus-flam-gudvangen"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-stegastein",
+      "destination": "norvegia-occidentale",
+      "base": "flam",
+      "name": "Belvedere di Stegastein",
+      "category": "panorama",
+      "ll": [
+        60.90836182,
+        7.21279388
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 0.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "Il belvedere è gratuito, il parcheggio è a pagamento e d'estate si può restare al massimo 30 minuti.",
+      "optional": false,
+      "weather": false,
+      "text": "Una passerella di legno e acciaio esce per 30 metri dalla montagna, 650 metri sopra l'Aurlandsfjord, e finisce con un vetro sul vuoto. La strada è stretta: meglio la mattina presto o la sera.",
+      "photo": "stegastein",
+      "art": "naeroy",
+      "chapter": "stegastein",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/aurlandsfjellet/stegastein/",
+        "https://www.fjordnorway.com/en/see-and-do/stegastein-viewpoint",
+        "https://www.norwaysbest.com/en/flam/things-to-do/stegastein-viewpoint"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-aurlandsfjellet",
+      "destination": "norvegia-occidentale",
+      "base": "flam",
+      "name": "Aurlandsfjellet, la strada della neve",
+      "category": "strada",
+      "ll": [
+        61.03176844,
+        7.32773954
+      ],
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "warning": "Chiusa in inverno: negli ultimi anni ha aperto tra il 7 maggio e il 3 giugno. Con il maltempo può chiudere anche dopo: controllare le strade prima di partire.",
+      "text": "47 km sopra gli alberi, da Aurland a Lærdal, fino a 1.308 metri: lassù la neve resta a terra per gran parte dell'anno. A Vedahaugane una lunga panca curva porta a un'opera d'arte.",
+      "photo": "vedahaugane",
+      "art": "dovre",
+      "chapter": "vedahaugane",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/aurlandsfjellet/",
+        "https://www.nasjonaleturistveger.no/en/routes/aurlandsfjellet/vedahaugane/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-borgund",
+      "destination": "norvegia-occidentale",
+      "base": "flam",
+      "name": "Chiesa di legno di Borgund",
+      "category": "storia",
+      "ll": [
+        61.0474,
+        7.81111
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 14,
+      "cost_note": "150 NOK adulti, 100 bambini (2026). Chiusa il 17 maggio.",
+      "optional": false,
+      "weather": false,
+      "text": "La chiesa di legno medievale meglio conservata della Norvegia, costruita intorno al 1180: tetti a gradoni, teste di drago e portali scolpiti. Dentro entrano al massimo 20 persone per volta. Accanto c'è il centro visitatori.",
+      "photo": "borgund",
+      "art": "telemark",
+      "chapter": "borgund",
+      "level": "researched",
+      "sources": [
+        "https://fortidsminneforeningen.no/en/museum/borgund-stave-church/",
+        "https://www.fjordnorway.com/en/see-and-do/borgund-stave-church"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-nigardsbreen",
+      "destination": "norvegia-occidentale",
+      "base": "sogndal",
+      "name": "Ghiacciaio di Nigardsbreen",
+      "category": "ghiacciaio",
+      "ll": [
+        61.67196,
+        7.23531
+      ],
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 8,
+      "cost_note": "Barca andata e ritorno 85 NOK (listino 2025), si paga a bordo e non si prenota. In più il pedaggio della strada: 90 NOK per auto.",
+      "optional": true,
+      "alternative": "Museo dei ghiacciai del Breheimsenteret, con vista sulla valle.",
+      "weather": true,
+      "warning": "Mai superare le corde né avvicinarsi al fronte: il ghiaccio cade all'improvviso. Sul ghiacciaio si sale solo con una guida.",
+      "walk": {
+        "km": 3,
+        "up_m": null,
+        "hours": 1.5
+      },
+      "text": "Una lingua del Jostedalsbreen, il ghiacciaio più grande dell'Europa continentale. Una barca attraversa il lago in un quarto d'ora, poi si cammina per un chilometro e mezzo fino al belvedere davanti al ghiaccio.",
+      "photo": "nigardsbreen",
+      "art": "ghiacciai",
+      "chapter": "nigardsbreen",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/guided-hike-to-nigardsbreen-viewpoint",
+        "https://www.fjordnorway.com/en/see-and-do/brevegen-nigardsbreen-glacier",
+        "https://www.fjordnorway.com/en/see-and-do/nigardsbreen-glacierguiding",
+        "https://www.jostedal.com/en/the-glacier-boat/",
+        "https://www.jostedal.com/en/the-glacier-road/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-boyabreen",
+      "destination": "norvegia-occidentale",
+      "base": "sogndal",
+      "name": "Ghiacciaio di Bøyabreen",
+      "category": "ghiacciaio",
+      "ll": [
+        61.48079,
+        6.74516
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 0.6,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Non avvicinarsi alla parete: possono cadere ghiaccio e sassi.",
+      "text": "Il braccio del Jostedalsbreen più facile da raggiungere: si vede da vicino, a due passi dalla strada di Fjærland. Dentro la morena c'è un ristorante con la vista sul ghiaccio.",
+      "photo": "boyabreen",
+      "art": "ghiacciai",
+      "chapter": "boyabreen",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/attractions/fjaerland",
+        "https://www.fjordnorway.com/en/food-and-drink/braevasshytta-fjaerland-talbeaiet4gc9jlhmrwjog"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-loen-skylift",
+      "destination": "norvegia-occidentale",
+      "base": "loen",
+      "name": "Loen Skylift",
+      "category": "funivia",
+      "ll": [
+        61.8747,
+        6.8388
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 63,
+      "cost_note": "Andata e ritorno 670 NOK adulti, 360 bambini da 6 a 15 anni, dal 1º maggio al 10 ottobre 2027.",
+      "optional": true,
+      "alternative": "Passeggiata sul fiordo a Loen, o più tempo al lago Lovatnet.",
+      "weather": true,
+      "text": "In cinque minuti dal fiordo ai 1.011 metri del monte Hoven, su una delle funivie più ripide del mondo. In cima ci sono sentieri segnati, un ristorante e la vista su tutto il Nordfjord.",
+      "photo": "skylift",
+      "art": "laghi",
+      "chapter": "skylift",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/loen-skylift",
+        "https://en.loenskylift.no/opening-hours-and-prices",
+        "https://www.fjordnorway.com/en/attractions/loen"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-lovatnet",
+      "destination": "norvegia-occidentale",
+      "base": "loen",
+      "name": "Lago Lovatnet",
+      "category": "lago",
+      "ll": [
+        61.80135,
+        6.999102
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Un lago verde smeraldo tra pareti altissime e cascate. Il colore viene dalla polvere di roccia portata dai ghiacciai. Qui, nel 1905 e nel 1936, due grandi frane cancellarono i paesi sulle rive.",
+      "photo": "lovatnet",
+      "art": "laghi",
+      "chapter": "lovatnet",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/attractions/loen"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-briksdalsbreen",
+      "destination": "norvegia-occidentale",
+      "base": "loen",
+      "name": "Ghiacciaio di Briksdalsbreen",
+      "category": "ghiacciaio",
+      "ll": [
+        61.66122,
+        6.81967
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Sentiero gratuito. Parcheggio e troll car a pagamento, prezzi da verificare.",
+      "optional": false,
+      "weather": false,
+      "walk": {
+        "km": 6,
+        "up_m": null,
+        "hours": 2
+      },
+      "text": "Tre chilometri di sentiero dal Mountain Lodge fino al lago sotto il ghiacciaio. Il ghiaccio negli ultimi vent'anni si è ritirato in alto sulla roccia. Una parte della strada si può fare con i «troll car».",
+      "photo": "briksdalsbreen",
+      "art": "ghiacciai",
+      "chapter": "briksdalsbreen",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/briksdalsbreen-glacier",
+        "https://en.wikipedia.org/wiki/Briksdalsbreen"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-videfossen",
+      "destination": "norvegia-occidentale",
+      "base": "loen",
+      "name": "Videfossen e la vecchia strada di Stryn",
+      "category": "cascata",
+      "ll": [
+        61.940525,
+        7.274086
+      ],
+      "months": [
+        7,
+        8
+      ],
+      "duration_h": 0.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": true,
+      "alternative": "Si passa dalla strada 15, che attraversa la montagna in galleria.",
+      "weather": true,
+      "warning": "La vecchia strada è chiusa in inverno: negli ultimi anni ha aperto tra il 15 maggio e il 29 giugno e ha chiuso tra il 15 settembre e l'11 ottobre.",
+      "text": "Un belvedere proprio sopra la cascata, sulla valle di Hjelledalen. Da qui parte la vecchia strada di Stryn: 27 km tra laghi e neve, in parte ancora sterrati, con i muri di pietra dell'Ottocento.",
+      "photo": "videfossen",
+      "art": "dovre",
+      "chapter": "videfossen",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/gamle-strynefjellsvegen/videfossen/",
+        "https://www.nasjonaleturistveger.no/en/routes/gamle-strynefjellsvegen/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-flydalsjuvet",
+      "destination": "norvegia-occidentale",
+      "base": "geiranger",
+      "name": "Belvedere di Flydalsjuvet",
+      "category": "panorama",
+      "ll": [
+        62.089302,
+        7.223597
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 0.4,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "La foto più famosa del Geirangerfjord si fa da qui: due terrazze collegate da una passerella, sopra il paese e il fiordo. È a 4 km dal centro di Geiranger.",
+      "photo": "flydalsjuvet",
+      "art": "geiranger",
+      "chapter": "flydalsjuvet",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/geiranger-trollstigen/flydalsjuvet/",
+        "https://www.fjordnorway.com/en/see-and-do/flydalsjuvet"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-geirangerfjord",
+      "destination": "norvegia-occidentale",
+      "base": "geiranger",
+      "name": "Geirangerfjord in battello",
+      "category": "battello",
+      "ll": [
+        62.1022222,
+        7.2052778
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 60,
+      "cost_note": "641 NOK il giro da 75 minuti, 695 quello da 2 ore. Metà prezzo per i bambini. Si prenota.",
+      "optional": false,
+      "weather": false,
+      "text": "Un'ora e un quarto sul fiordo più famoso della Norvegia, patrimonio UNESCO, tra le cascate delle Sette Sorelle, il Pretendente e le vecchie fattorie appese alle pareti. Il battello è ibrido ed elettrico.",
+      "photo": "geirangerfjord",
+      "art": "geiranger",
+      "chapter": "geirangerfjord",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/fjordsightseeing-in-geiranger",
+        "https://www.fjordnorway.com/en/attractions/geiranger"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-ornesvingen",
+      "destination": "norvegia-occidentale",
+      "base": "geiranger",
+      "name": "Ørnesvingen, la curva delle aquile",
+      "category": "panorama",
+      "ll": [
+        62.12626334,
+        7.16721732
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 0.4,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "L'ultima curva della strada delle Aquile, che sale da Geiranger con 11 tornanti. Da qui si vedono tutto il fiordo, le Sette Sorelle e la fattoria di Knivsflå. Sotto la terrazza scorre una cascata.",
+      "photo": "ornesvingen",
+      "art": "geiranger",
+      "chapter": "ornesvingen",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/geiranger-trollstigen/ornesvingen/"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-gudbrandsjuvet",
+      "destination": "norvegia-occidentale",
+      "base": "andalsnes",
+      "name": "Gola di Gudbrandsjuvet",
+      "category": "canyon",
+      "ll": [
+        62.330758,
+        7.471132
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 0.6,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Il fiume Valldøla si infila in una gola larga 5 metri e alta più di 20, piena di buche scavate dall'acqua. Una passerella la percorre dall'alto, fino al caffè sul bordo.",
+      "photo": "gudbrandsjuvet",
+      "art": "canyon",
+      "chapter": "gudbrandsjuvet",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/geiranger-trollstigen/gudbrandsjuvet/",
+        "https://www.fjordnorway.com/en/see-and-do/gudbrandsjuvet"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-trollstigen",
+      "destination": "norvegia-occidentale",
+      "base": "andalsnes",
+      "name": "Trollstigen",
+      "category": "strada",
+      "ll": [
+        62.453301,
+        7.663136
+      ],
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "warning": "Chiusa in inverno, può chiudere all'improvviso per frane o lavori: controllare lo stato della strada il giorno prima. Info strade: +47 22 175 175.",
+      "text": "La scala dei troll: 11 tornanti scavati nella montagna, accanto a una cascata. In cima passerelle e terrazze di acciaio si affacciano 200 metri sopra la strada.",
+      "photo": "trollstigen",
+      "art": "trollstigen",
+      "chapter": "trollstigen",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/geiranger-trollstigen/trollstigen/",
+        "https://www.fjordnorway.com/en/inspiration/information-about-the-closure-of-trollstigen-road",
+        "https://en.wikipedia.org/wiki/Trollstigen"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-rampestreken",
+      "destination": "norvegia-occidentale",
+      "base": "andalsnes",
+      "name": "Belvedere di Rampestreken",
+      "category": "escursione",
+      "ll": [
+        62.56364,
+        7.69159
+      ],
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 3,
+      "difficulty": 4,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Sentiero gratuito. La funivia costa 525 NOK andata e ritorno.",
+      "optional": true,
+      "alternative": "Si sale con la funivia Romsdalsgondolen (circa 7 minuti) e si scende a piedi fino al belvedere in un quarto d'ora.",
+      "weather": true,
+      "warning": "Sentiero ripido, scivoloso dopo la pioggia.",
+      "walk": {
+        "km": 4,
+        "up_m": 515,
+        "hours": 2.5
+      },
+      "text": "Una passerella di metallo nel vuoto, 537 metri sopra Åndalsnes e il Romsdalsfjord. Il sentiero è corto ma molto ripido: 2 km e oltre 500 metri di salita, circa un'ora e mezza.",
+      "photo": "rampestreken",
+      "art": "preikestolen",
+      "chapter": "rampestreken",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/hike-to-rampestreken",
+        "https://www.fjordnorway.com/en/see-and-do/romsdalen-gondola"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-trollveggen",
+      "destination": "norvegia-occidentale",
+      "base": "andalsnes",
+      "name": "Trollveggen, il muro dei troll",
+      "category": "panorama",
+      "ll": [
+        62.48923,
+        7.76064
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 0.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "L'enorme parete di roccia della valle di Romsdalen, vista dal basso lungo la strada E136. È una meta famosa per gli alpinisti. Accanto ci sono un centro visitatori e un film sulla storia dei lanci con il paracadute.",
+      "photo": "trollveggen",
+      "art": "trollstigen",
+      "chapter": "trollveggen",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/trollveggen"
+      ],
+      "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-aksla",
+      "destination": "norvegia-occidentale",
+      "base": "alesund",
+      "name": "Belvedere di Aksla",
+      "category": "panorama",
+      "ll": [
+        62.47429,
+        6.16401
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.25,
+      "difficulty": 2,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "418 gradini dal parco di Ålesund fino al belvedere sul centro, sulle isole e sulle Alpi di Sunnmøre. Si arriva anche in auto o in taxi. In cima c'è un caffè.",
+      "photo": "aksla",
+      "art": "arrivo",
+      "chapter": "aksla",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/aksla-viewpoint"
+      ],
+      "checked_at": "2026-12-23"
+    }
+  ]
+}
