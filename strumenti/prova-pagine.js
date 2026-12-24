@@ -23,11 +23,16 @@ const server = http.createServer((q, r) => {
     return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name };
   });
 
+  const CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
+  const DOC = { name: 'projects/x/databases/(default)/documents/viaggi/' + CODICE, fields: campi({ dest: 'islanda', route: 'is-ring-road', start: anno + '-07-03', persone: 3, citta: 'roma', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 } }) };
+
   // Apre una pagina con il telefono vuoto, o con quello che c'è in "memoria", e raccoglie gli errori. Fuori dal nostro sito non si va
-  async function apri(indirizzo, { memoria = {}, altro = {} } = {}) {
+  async function apri(indirizzo, { memoria = {}, altro = {}, database } = {}) {
     const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: 'block', ...altro }), p = await cx.newPage(), errori = [];
     p.setDefaultTimeout(10000);
     await cx.route(u => !u.href.startsWith(U), r => r.abort());
+    // database: il viaggio che risponde al posto di quello vero, a chiunque lo chieda
+    if (database) await cx.route('https://firestore.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: r.request().method() === 'GET' ? JSON.stringify(database) : '{}' }));
     p.on('pageerror', e => errori.push(e.message));
     p.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_FAILED|ERR_INTERNET/.test(m.text()) && errori.push(m.text().slice(0, 200)));
     await p.addInitScript(o => { for (const k in o) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(o[k])); }, memoria);
@@ -36,8 +41,8 @@ const server = http.createServer((q, r) => {
   }
   const largo = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   // Una pagina va bene se compare quello che deve esserci (aspetta), senza errori e senza uscire dai bordi
-  const pagina = (nome, indirizzo, aspetta, { memoria, poi } = {}) => async () => {
-    const visto = {}, { p, errori, chiudi } = await apri(indirizzo, { memoria });
+  const pagina = (nome, indirizzo, aspetta, { memoria, poi, database } = {}) => async () => {
+    const visto = {}, { p, errori, chiudi } = await apri(indirizzo, { memoria, database });
     try {
       await p.locator(aspetta).first().waitFor();
       if (poi) await poi(p, visto);
@@ -78,6 +83,17 @@ const server = http.createServer((q, r) => {
     pagina('Pagina di Daniele', '?daniele', 'main h2'),
     pagina('Link sbagliato', '?v=non-esiste', '.empty .btn'),
     ...VIAGGI.map(v => pagina('Viaggio ' + v.id, '?v=' + v.id, '#v-programma .acc', { poi: sezioni })),
+    // Chi riceve il link: un codice segreto, un telefono dove non c'è ancora niente. Sceglie, e manda scelte ed elenco agli altri
+    pagina('Il viaggio di un amico, dal link', '?v=' + CODICE, '#amico', {
+      database: DOC, async poi(p, visto) {
+        await p.evaluate(() => { window.mandati = []; navigator.share = async x => { mandati.push(x.text); }; });
+        await p.locator('#amico button').click(); await p.locator('#amico').waitFor({ state: 'detached' });
+        await p.locator('.optsum').first().click(); await p.locator('.rsvp .si').first().click(); await p.locator('[data-act="scelte"]').click();
+        await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#todo-volo').check(); await p.locator('[data-act="todo-manda"]').click();
+        const [a, b] = await p.evaluate(() => mandati);
+        if (!/^Le mie scelte.*\nSì: .+\nhttp.*\?v=\w{22}$/.test(a || '') || !/Da fare:\n- [^]*Già fatto:\n- Prenotare i voli\nhttp/.test(b || '') || /undefined|null/.test(a + b)) visto.mandati = [a, b];
+      }
+    }),
     pagina('Foglio SOS e libro', '?v=' + VIAGGI[0].id, '#v-programma .acc', {
       async poi(p) {
         await p.locator('.sosbtn').click(); await p.locator('.sheet .sosn').first().waitFor();

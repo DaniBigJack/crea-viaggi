@@ -284,6 +284,10 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - The cards say things once: no "da calcolare" box when the cost is missing (the warning says it), no "Dura 7 giorni, come vuoi tu", and who knows the places is written once below when it is the same for all. In the days, "Visitato da Daniele" and "Da fonti controllate" are on every stop only when a trip has both.
 - "Scegli la data" near the top of a trip goes to the form. In the form the flight search comes right after the city, and "Avete già i voli?" is closed: it opens by itself after a tap on the search, and is open when a created trip is changed.
 
+### Three proposals that are not the same
+
+`proponi()` in `abbina.js`: the first is always the trip with the most points. For the second and the third, a trip in the same destination as one already chosen counts 5 points less (out of 100), and up to 10 more if it passes by the same places (`UGUALI`). So a good trip somewhere else comes before the twin of the first, but not one that fits much worse. On 4,000 random visits with the catalogue of 24 December 2026, two proposals in the same destination went from 896 to 630; the rest are answers that only one destination fits. Average cost: a third of a point.
+
 ### When no trip fits
 
 **Online since the evening of 24 December 2026**, asked by the overview chat. Before, the screen said that the catalogue is small, then showed the answers, then the nearest trips.
@@ -347,6 +351,12 @@ Info opens with "Che cosa prenotare e quando" instead of one long list, and the 
 The keys of the ticks did not change, so nobody loses them. The example trip has no groups and keeps one list.
 
 **Reminders** (`promemoria()`): "Aggiungi al calendario" also writes, only for what has no tick, a day one week before each date (for `book_opens_days` the very day it opens, nothing if it is past), one a month before the trip and one a week before. They are days like the others in the file: the private link is never in it. They do not follow later ticks: whoever imports the file again gets the same events updated (same UID), if the calendar does so.
+
+### The friend who gets the link
+
+Who opens a secret link without having created the trip sees one box at the top, once (`amicoHTML()` in `app.js`, `ui:amico`): what the page is, that the app books nothing, that choices and ticks stay on their phone, and a link to make a trip of their own.
+
+Because nothing is shared between phones, two buttons send a text with the share sheet of the phone (or copy it): "Manda le mie scelte" under the optional activities, when there is at least one choice, and "Manda l'elenco agli altri" in Info, with what is still to do, the dates and what has a tick. The text ends with the link of the trip, like "Manda il viaggio". Nothing goes to the database.
 
 ### Without a network
 

@@ -372,14 +372,14 @@ function renderProg() {
   ${T.costo ? `<details class="road" id="costo"><summary><span><b>${esc(T.costo.giorno)}</b><small>Per ${esc(T.costo.per)}, senza il volo</small></span></summary><div class="rbody"><p>${esc(T.costo.tutto)}</p><dl class="costo">${T.costo.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(T.costo.nota)}</p></div></details>` : ''}
   ${T.chiusure ? `<div class="box${T.chiusure.restano ? ' guaio' : ''}" id="chiusure"><b>Giorni di chiusura</b><ul class="small">${T.chiusure.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
   ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b><ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}${cambiaHTML('Cambia i voli o la data')}</div>` : siCambia() ? `<div class="box" id="voli"><b>Avete preso i voli?</b><p class="small">Scrivete gli orari: il primo e l'ultimo giorno si adattano. Qui si cambiano anche la data, in quanti siete e la città da cui partite.</p>${cambiaHTML('Scrivi i voli o cambia la data')}</div>` : ''}
-  ${opts.length ? `<h2>Attività facoltative</h2>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true">›</span></a>`; }).join('')}` : ''}`;
+  ${opts.length ? `<h2>Attività facoltative</h2><p class="small mute">Aprile e scegli: sì, forse o no. Gli altri vedono le tue scelte solo se le mandi.</p>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true">›</span></a>`; }).join('')}${opts.some(s => scelta(s.opt.id)) ? '<button class="btn sec manda" type="button" data-act="scelte">Manda le mie scelte</button>' : ''}` : ''}`;
   const giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${cover(d, 'thumb')}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev" aria-hidden="true">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>`;
   // In viaggio prima oggi e i giorni, poi il resto
-  el.innerHTML = (ph === 'during' ? `${oggiHTML(dayIdx(today()))}${novita}${giorni}<h2>Tutto il viaggio</h2>${fatti}${salvaLinkHTML()}${viaggio}`
+  el.innerHTML = (ph === 'during' ? `${oggiHTML(dayIdx(today()))}${novita}${amicoHTML()}${giorni}<h2>Tutto il viaggio</h2>${fatti}${salvaLinkHTML()}${viaggio}`
     : `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
   ${fatti}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
-  ${novita}${contoHTML(ph)}
+  ${amicoHTML()}${novita}${contoHTML(ph)}
   ${salvaLinkHTML()}${viaggio}${giorni}`) + `
   <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
 }
@@ -810,6 +810,25 @@ const manda = async (url, detto, text) => {
   try { await navigator.clipboard.writeText(url); toast(detto); } catch (e) { prompt('Il link', url); }
   return true;
 };
+// Un testo da mandare agli altri: con il foglio del telefono, o copiato
+const mandaTesto = async (txt, detto) => {
+  if (navigator.share) return navigator.share({ text: txt }).catch(() => {});
+  try { await navigator.clipboard.writeText(txt); toast(detto); } catch (e) { prompt('Il messaggio', txt); }
+};
+const linkViaggio = () => new URL(location.search || './', location.href).href;
+// Le scelte e le spunte restano sul telefono di chi le fa: per decidere insieme si mandano nel gruppo
+function scelteTesto() {
+  const S = DAYS.flatMap(d => d.stops.filter(s => s.opt)).map(s => [scelta(s.opt.id), s.n]), riga = (k, t) => { const L = S.filter(x => x[0] === k).map(x => x[1]); return L.length ? `${t}: ${L.join(', ')}` : ''; };
+  return [`Le mie scelte per "${T.titolo}"`, riga('si', 'Sì'), riga('forse', 'Forse'), riga('no', 'No'), linkViaggio()].filter(Boolean).join('\n');
+}
+function todoTesto() {
+  const s = ls('todo') || {}, L = gruppiTodo().flatMap(g => g.L).filter(x => x[3]?.q !== 'fine'), quando = x => { const c = x[3]?.q === 'data' && Componi.scadenza(x[3], today()); return !c ? '' : c.subito ? ' (subito)' : c.apre ? ` (${dal(c.d)})` : ` (entro ${il(c.d)})`; };
+  const notti = x => { const d = /^notte-/.test(x[0]) && x[2].match(/Dal(?:l'| )[^,]*/); return d ? ', ' + d[0].replace('D', 'd') : ''; };   // due notti nello stesso posto si distinguono dalle date
+  const manca = L.filter(x => !s[x[0]]).map(x => '- ' + x[1] + notti(x) + quando(x)), fatto = L.filter(x => s[x[0]]).map(x => '- ' + x[1] + notti(x));
+  return [`${T.titolo}, ${dayRange()}`, ...(manca.length ? ['Da fare:', ...manca] : []), ...(fatto.length ? ['Già fatto:', ...fatto] : []), linkViaggio()].join('\n');
+}
+// Chi apre il link di un altro, la prima volta: che cos'è questa pagina, e che cosa vedono gli altri
+const amicoHTML = () => segreto() && !chiave() && !ls('amico') && phase() !== 'post' ? `<div class="box creatore" id="amico"><b>Questo è il vostro viaggio</b><p class="small">Un programma giorno per giorno, fatto con l'app I Viaggi di Daniele. L'app non prenota niente: in Info c'è che cosa prenotare e quando. Le tue scelte e le tue spunte restano su questo telefono.</p><div class="row"><button class="btn sec" type="button" data-act="amico-ok">Ho capito</button><a class="btn ghost" href="./">Crea un viaggio tuo</a></div></div>` : '';
 // Safari cancella quello che un sito tiene sul telefono dopo sette giorni d'uso senza toccare il sito (webkit.org/tracking-prevention), se non è nella schermata Home.
 // Chi ha creato il viaggio perderebbe la chiave: glielo si dice in cima, finché non salva il link o tocca "Non ora"
 const salvaLinkHTML = () => chiave() && !ls('link-mio') ? `<div class="box creatore" id="salvalink"><b>Salva il tuo link</b><p class="small">Con il tuo link personale ritrovi questo viaggio e puoi ${window.CAMBIA ? 'cambiarlo o ' : ''}cancellarlo per tutti. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni. Tienilo per te: per gli altri c'è «Manda il viaggio».</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>` : '';
@@ -818,6 +837,7 @@ function renderInfo() {
   const gruppi = gruppiTodo();
   let h = gruppi.length > 1 ? `<h2>Che cosa prenotare e quando</h2>${gruppi.map(g => `<h3 class="gruppo">${g.t}</h3>${g.nota ? `<p class="small mute">${g.nota}</p>` : ''}${listaTodo('todo', g.L)}`).join('')}` : `<h2>Prima di partire</h2>${listaTodo('todo', gruppi[0]?.L || [])}`;
   if (promemoria().length) h += `<button class="btn sec promemoria" type="button" data-act="ics">Promemoria nel calendario</button>`;
+  if (gruppi.length > 1) h += ` <button class="btn sec promemoria" type="button" data-act="todo-manda">Manda l'elenco agli altri</button>`;
   if (T.ingresso) h += `<h2>Entrare${inP}</h2><ul class="tips">${T.ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>`;
   else if (T.ingresso === null) h += `<h2>Entrare${inP}</h2><p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>`;
   if ((T.sapere || []).length) h += `<h2>Buono a sapersi</h2><ul class="tips">${T.sapere.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -973,6 +993,9 @@ document.addEventListener('click', async e => {
     case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
     case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in fondo a Info'); break;
+    case 'amico-ok': ls('amico', 1); $('#amico')?.remove(); break;
+    case 'scelte': mandaTesto(scelteTesto(), 'Le tue scelte sono copiate: incollale nel gruppo'); break;
+    case 'todo-manda': mandaTesto(todoTesto(), 'L\'elenco è copiato: incollalo nel gruppo'); break;
     case 'cancella': {
       if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto. Non si può tornare indietro.', 'Cancella per tutti')) break;
       a.disabled = true;

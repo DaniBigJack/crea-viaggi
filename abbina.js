@@ -119,10 +119,17 @@
     return { ...o, mesi: tutti.map(x => x.mese).sort((a, b) => a - b) };
   }
 
+  // Quanti punti (su 100) perde un viaggio nello stesso posto di uno già proposto, e quanti in più se i luoghi sono tutti gli stessi
+  const UGUALI = { paese: 5, luoghi: 10 };
   function proponi(cat, r, dal) {
     const R = cat.regole.matching;
-    return cat.destinazioni.flatMap(D => D.routes.map(x => r.mese ? valuta(x, D, r, R) : flessibile(x, D, r, R, dal))).filter(Boolean)
-      .sort((a, b) => b.punti - a.punti).slice(0, R.options_max);
+    const L = cat.destinazioni.flatMap(D => D.routes.map(x => r.mese ? valuta(x, D, r, R) : flessibile(x, D, r, R, dal))).filter(Boolean).sort((a, b) => b.punti - a.punti);
+    // Il primo è sempre quello con più punti. Gli altri si scelgono anche perché siano diversi: chi sta nello stesso posto di uno già scelto parte più indietro, di più se passa dagli stessi luoghi
+    const luoghi = new Map(L.map(o => [o, new Set(o.days.flatMap(d => d.tappe.map(t => t.b.id)))])), scelti = [];
+    const comuni = (a, b) => { const [x, y] = [luoghi.get(a), luoghi.get(b)], n = Math.min(x.size, y.size); return n ? [...x].filter(k => y.has(k)).length / n : 0; };
+    const vale = o => o.punti - Math.max(0, ...scelti.map(s => s.D === o.D ? UGUALI.paese + UGUALI.luoghi * comuni(s, o) : 0));
+    while (L.length && scelti.length < R.options_max) scelti.push(...L.splice(L.reduce((m, o, i) => vale(o) > vale(L[m]) ? i : m, 0), 1));
+    return scelti;
   }
 
   // Chi arriva da una pagina su un viaggio (strumenti/pagine.js) non ha risposto alle domande: si prendono le risposte che quel viaggio soddisfa in più mesi, con il mese ancora da scegliere
