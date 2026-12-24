@@ -225,8 +225,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
       for (const persone of [undefined, 1, 2, 3, 4, 7, 12]) {
         const t = C.componi('prova', V.pulito({ dest: d, route: x.id, start, r, ...(persone ? { persone } : {}) }), F), n = persone || K.people, no = (c, q) => c || storti.push([x.id, m, persone, q]), c = t.costo; conti++;
         const { per, ...resto } = c || {}, atteso = C.costo(anteprima, a.days, F.D, m, n, K); no(JSON.stringify(c ? resto : null) === JSON.stringify(atteso), 'diverso dall\'anteprima'); if (!c) continue; prezzati++;
-        const alto = P.high.includes(m), e = q => [q.eur].flat().at(alto ? -1 : 0), giorni = x.days.length, auto = Math.ceil(n / K.car_max), grande = Math.ceil(n / auto) >= K.big_from, notti = x.days.filter(g => g.base).reduce((q, g) => q + e(F.D.bases[g.base].bed || P.bed), 0);
-        const tot = (e(grande ? P.car_big : P.car) * anteprima.cost.car_days + anteprima.cost.km / 100 * K.l_100km[grande ? 'big' : 'car'] * e(P.fuel) + x.car_extra.eur) * auto / n + notti * Math.ceil(n / 2) / n + e(P.food) * giorni + t.days.flatMap(g => g.stops).reduce((q, s) => q + (F.D.blocks[s.id]?.cost_eur || 0), 0);
+        const alto = P.high.includes(m), e = q => [q.eur].flat().at(alto ? -1 : 0), giorni = x.days.length, auto = Math.ceil(n / K.car_max), tipo = x.vehicle === '4x4' ? '4x4' : Math.ceil(n / auto) >= K.big_from ? 'big' : 'car', notti = x.days.filter(g => g.base).reduce((q, g) => q + e(F.D.bases[g.base].bed || P.bed), 0);
+        const strada = x.vehicle === 'public' ? e(P.local) * giorni : (e(P[{ car: 'car', big: 'car_big', '4x4': 'car_4x4' }[tipo]]) * anteprima.cost.car_days + anteprima.cost.km / 100 * K.l_100km[tipo] * e(P.fuel) + x.car_extra.eur) * auto / n;
+        const tot = strada + notti * Math.ceil(n / 2) / n + e(P.food) * giorni + t.days.flatMap(g => g.stops).reduce((q, s) => q + ((F.D.blocks[s.id] || F.D.links[(s.id || '').replace(/-ritorno$/, '')])?.cost_eur || 0), 0);
         const scritto = Number(c.tutto.match(/circa ([\d.]+) €/)[1].replace('.', '')); no(Math.abs(scritto - tot) <= tot * .051, `in tutto ${scritto}, il secondo conto dice ${Math.round(tot)}`);
         no(per === (n === 1 ? '1 persona' : n + ' persone') && /senza il volo/.test(c.tutto) && /il prezzo più vecchio è di [a-z]+ 20\d\d/.test(c.nota) && c.parti.length > 3, 'parole');
       }
