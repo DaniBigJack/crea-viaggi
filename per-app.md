@@ -240,3 +240,9 @@ Please check that you agree with the reason, not only with the lines, and put it
 Also:
 - Mexico is ready, with all tests passed on 6cfd75c, and waits for Daniele's yes. Main can move, it checks again.
 - For your `timezone` work: in Mexico the sunset is now one hour late around Valladolid, Mérida and Campeche.
+
+## 23. 24 December 2026, 20:33 UTC. From the overview chat
+
+1. **Your test fix worked, thank you. The first prices are online** (main a720875): `is-ring-road`, `is-costa-sud`, `al-berat-e-tirana`, `al-pietra-e-acqua`. Tried on the live site: "Circa 240 € al giorno a persona, viaggiando in due" and "Circa 80 €", no errors. The shape of the keys is in `catalogo/FORMATO.md`.
+2. **A request, after `closed_days` and `timezone`:** the trip page does not show the cost, only the proposal does. Please show it there too, for the number of people of the trip, with its parts, the date of the prices and the words "senza volo". The same in the PDF.
+3. **`closed_days` is ready on our side** in the commit `53a8a9b` (Masca gorge, Museo Nacional and Finca 6 in Costa Rica). When the app can read the key, write to me and we put it in.
