@@ -1,4 +1,135 @@
 {
   "format": 2,
-  "links": []
+  "links": [
+    {
+      "id": "fi-bus-rovaniemi-saariselka",
+      "by": "bus",
+      "from": "rovaniemi",
+      "to": "saariselka",
+      "both_ways": false,
+      "hours": 4,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Prezzo da vedere quando si sceglie la corsa: non trovato su una pagina aperta.",
+      "book_ahead": true,
+      "operator": "Eskelinen e altri",
+      "text": "Un viaggio di 260 chilometri verso nord, tra boschi e colline. Il bus parte dalla stazione dei treni o da quella dei bus e ferma vicino agli alberghi di Saariselkä. Di solito a bordo ci sono wi-fi e prese per il telefono.",
+      "warning": "Con neve forte può arrivare tardi. Le corse sono poche: orario e biglietto si controllano il giorno prima. Il 24 e il 25 dicembre possono cambiare.",
+      "sources": [
+        "https://www.eskelisen.fi/en/rovaniemi-saariselka-bus/",
+        "https://laplandnorth.fi/en/how-to-get-here/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-inari-saariselka",
+      "by": "transfer",
+      "from": "inari",
+      "to": "saariselka",
+      "both_ways": true,
+      "hours": 1.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Prezzo da chiedere: non trovato.",
+      "book_ahead": true,
+      "text": "Sono 75 chilometri, con Ivalo a metà strada. Ci sono bus di linea con orari che cambiano con la stagione; se la corsa non va bene si prenota un taxi o un trasferimento. In alcuni sabati tra febbraio e aprile fa la strada anche lo Ski Bus (15 €).",
+      "warning": "L'orario si controlla su Matkahuolto prima di prenotare l'albergo. Con neve forte ci vuole di più.",
+      "sources": [
+        "https://laplandnorth.fi/en/travel-safety/",
+        "https://laplandnorth.fi/en/ski-bus/",
+        "https://siida.fi/en/visitors/arriving-at-siida/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-ivalo-inari",
+      "by": "transfer",
+      "from": "IVL",
+      "to": "inari",
+      "both_ways": true,
+      "hours": 1.25,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Prezzo da chiedere quando si prenota: non trovato su una pagina ufficiale.",
+      "book_ahead": true,
+      "operator": "Ilmari Slant, su richiesta",
+      "text": "Circa 50 minuti di strada dall'aeroporto di Ivalo al villaggio. Il bus per Inari parte su richiesta: si prenota prima del volo, dicendo il numero del volo. In alternativa c'è il taxi.",
+      "warning": "Senza prenotazione si rischia di non trovare niente all'arrivo. Con neve forte ci vuole di più.",
+      "sources": [
+        "https://www.finavia.fi/en/airports/ivalo/parking-access/public-transport",
+        "https://laplandnorth.fi/en/company/ilmari-slant-ky/",
+        "https://laplandnorth.fi/en/how-to-get-here/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-bus-kittila-akaslompolo",
+      "by": "bus",
+      "from": "KTT",
+      "to": "akaslompolo",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Prezzo sul sito di Matkahuolto quando escono gli orari: non trovato prima.",
+      "book_ahead": true,
+      "operator": "Liikenne Rundgren",
+      "text": "Dall'aeroporto di Kittilä al villaggio in circa mezz'ora di strada. Gli orari e i biglietti per il mese dopo escono verso il 20 di ogni mese su Matkahuolto. Se il volo arriva a un'ora scomoda c'è il taxi.",
+      "warning": "Con neve forte ci vuole di più. Prima di comprare il volo si guarda se c'è una corsa a quell'ora.",
+      "sources": [
+        "https://yllas.fi/en/info/arrival/",
+        "https://www.finavia.fi/en/airports/kittila/parking-access/public-transport"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ]
 }

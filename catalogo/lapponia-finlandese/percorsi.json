@@ -1,4 +1,400 @@
 {
   "format": 2,
-  "routes": []
+  "routes": [
+    {
+      "id": "fi-rovaniemi-piano",
+      "name": "Quattro giorni di neve, senza fretta",
+      "text": "Un fine settimana lungo nella capitale della Lapponia, senza auto e senza fatica: il museo dell'Artico, la città disegnata come una renna, le rapide che non gelano e le sere sul fiume a cercare l'aurora. Tutto è vicino, e nei giorni più freddi c'è sempre un posto caldo.",
+      "photo": "arktikum",
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "RVN",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per bus, trasferimenti e alberghi. Nelle feste di Natale gli alberghi costano di più.",
+      "days": [
+        {
+          "title": "Arrivo e prima neve",
+          "art": "arrivo",
+          "base": "rovaniemi",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "fi-giardino-artico",
+              "at": "20:30"
+            }
+          ]
+        },
+        {
+          "title": "L'Artico spiegato bene",
+          "art": "arktikum",
+          "base": "rovaniemi",
+          "plan_b": "Da marzo l'Arktikum è chiuso il lunedì: si scambia questo giorno con il prossimo.",
+          "stops": [
+            {
+              "block": "fi-arktikum",
+              "at": "10:30"
+            },
+            {
+              "block": "fi-korundi",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Le rapide e il Circolo polare",
+          "art": "rapide",
+          "base": "rovaniemi",
+          "plan_b": "Con freddo sotto i -20, neve forte o bus scomodi si salta la gita alle rapide: si cammina di giorno nel giardino artico e nel pomeriggio si va al Circolo polare.",
+          "stops": [
+            {
+              "block": "fi-vikakongas",
+              "at": "10:30"
+            },
+            {
+              "block": "fi-circolo-polare",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Corna di renna e volo",
+          "art": "citta",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "fi-aalto",
+              "at": "10:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi-inari-sami",
+      "name": "Inari, la terra dei sami",
+      "text": "Cinque giorni nel nord più profondo, con calma. Si dorme sul lago Inari, si ascolta la storia dei sami nel loro museo, si va a trovare chi alleva le renne. Poi il bosco di Saariselkä e la sauna di Kiilopää. Nessuna salita, poca strada e notti molto buie.",
+      "photo": "siida",
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "difficulty": 1,
+      "wild": 4,
+      "vehicle": "public",
+      "airport": "IVL",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per bus, trasferimenti e alberghi. Nelle feste di Natale gli alberghi costano di più.",
+      "days": [
+        {
+          "title": "Arrivo sul lago gelato",
+          "art": "aurora_lago",
+          "base": "inari",
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "fi-ivalo-inari",
+              "at": "15:00"
+            },
+            {
+              "block": "fi-lago-inari",
+              "at": "20:30"
+            }
+          ]
+        },
+        {
+          "title": "Queste terre sono i nostri figli",
+          "art": "siida",
+          "base": "inari",
+          "plan_b": "Se il museo all'aperto è chiuso per neve o gelo si resta dentro: la mostra è grande e il ristorante è aperto. La domenica Siida è chiuso: si scambia con il giorno dopo.",
+          "stops": [
+            {
+              "block": "fi-siida",
+              "at": "10:00"
+            },
+            {
+              "block": "fi-siida-aperto",
+              "at": "13:00"
+            }
+          ]
+        },
+        {
+          "title": "Renne e parlamento",
+          "art": "renna",
+          "base": "inari",
+          "stops": [
+            {
+              "block": "fi-renne",
+              "at": "10:00"
+            },
+            {
+              "block": "fi-sajos",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Bosco e sauna di fumo",
+          "art": "sauna",
+          "base": "saariselka",
+          "plan_b": "Con vento o freddo forte la passeggiata si accorcia, e resta la sauna. La domenica la sauna di fumo non si accende: si prenota per un altro giorno.",
+          "stops": [
+            {
+              "link": "fi-inari-saariselka",
+              "at": "09:00"
+            },
+            {
+              "block": "fi-saariselka-bosco",
+              "at": "11:30"
+            },
+            {
+              "block": "fi-savusauna",
+              "at": "16:30"
+            }
+          ]
+        },
+        {
+          "title": "Ultimo sguardo dalla collina",
+          "art": "collina",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Con nebbia o vento si resta nel villaggio: dalla cima non si vedrebbe niente.",
+          "stops": [
+            {
+              "block": "fi-kaunispaa",
+              "at": "10:30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi-grande-nord",
+      "name": "Dal Circolo polare al lago Inari",
+      "text": "Una settimana verso nord senza tornare indietro: si arriva a Rovaniemi e si riparte da Ivalo. In mezzo ci sono un viaggio in bus nella neve, le colline di Kiilopää, la sauna di fumo e i giorni a Inari con la cultura dei sami. Si cammina ogni giorno, ma mai a lungo.",
+      "photo": "kaunispaa",
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "public",
+      "airport": "RVN",
+      "airport_out": "IVL",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per bus, trasferimenti e alberghi. Nelle feste di Natale gli alberghi costano di più.",
+      "days": [
+        {
+          "title": "Arrivo al Circolo polare",
+          "art": "arrivo",
+          "base": "rovaniemi",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "fi-giardino-artico",
+              "at": "20:30"
+            }
+          ]
+        },
+        {
+          "title": "Il bosco sopra la città",
+          "art": "bosco",
+          "base": "rovaniemi",
+          "plan_b": "Con ghiaccio, vento o freddo forte si salta il sentiero e si sta di più all'Arktikum. Da marzo il lunedì il museo è chiuso: si scambia con la mattina dopo o si va al Korundi.",
+          "stops": [
+            {
+              "block": "fi-ounasvaara",
+              "at": "10:00"
+            },
+            {
+              "block": "fi-arktikum",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "In bus verso nord",
+          "art": "bus",
+          "base": "saariselka",
+          "kind": "transfer",
+          "stops": [
+            {
+              "block": "fi-aalto",
+              "at": "09:30"
+            },
+            {
+              "link": "fi-bus-rovaniemi-saariselka",
+              "at": "11:20"
+            }
+          ]
+        },
+        {
+          "title": "Kiilopää e la sauna di fumo",
+          "art": "sauna",
+          "base": "saariselka",
+          "plan_b": "Con vento, nebbia o freddo forte non si sale: si cammina nel bosco e poi si va in sauna. La domenica la sauna di fumo è spenta: si scambia con un altro giorno.",
+          "stops": [
+            {
+              "block": "fi-kiilopaa",
+              "at": "10:30"
+            },
+            {
+              "block": "fi-savusauna",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "La collina e il lago",
+          "art": "collina",
+          "base": "inari",
+          "plan_b": "Con nebbia o vento niente cima: si parte prima per Inari e si cammina sull'anello dello Juutua.",
+          "stops": [
+            {
+              "block": "fi-kaunispaa",
+              "at": "10:30"
+            },
+            {
+              "link": "fi-inari-saariselka",
+              "at": "14:00",
+              "back": true
+            },
+            {
+              "block": "fi-lago-inari",
+              "at": "20:30"
+            }
+          ]
+        },
+        {
+          "title": "Nella casa dei sami",
+          "art": "siida",
+          "base": "inari",
+          "plan_b": "La domenica Siida è chiuso: si scambia con un altro giorno. Se nevica forte si salta la passeggiata sul fiume.",
+          "stops": [
+            {
+              "block": "fi-siida",
+              "at": "10:00"
+            },
+            {
+              "block": "fi-siida-aperto",
+              "at": "13:00"
+            },
+            {
+              "block": "fi-juutua",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Il volo da Ivalo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "link": "fi-ivalo-inari",
+              "at": "10:00",
+              "back": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi-yllas-sette-colline",
+      "name": "Le sette colline di Ylläs",
+      "text": "Cinque giorni in un villaggio tra le colline, con le ciaspole ai piedi. Sentieri segnati nel bosco, un caffè di legno con la cioccolata calda, la cabinovia per vedere tutto dall'alto e un lago aperto verso nord, dalla parte dell'aurora. Una sola casa per tutto il viaggio.",
+      "photo": "akaslompolo",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "public",
+      "airport": "KTT",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per bus, trasferimenti e alberghi. Nelle feste di Natale gli alberghi costano di più.",
+      "days": [
+        {
+          "title": "Arrivo nel villaggio",
+          "art": "arrivo",
+          "base": "akaslompolo",
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "fi-bus-kittila-akaslompolo",
+              "at": "15:00"
+            },
+            {
+              "block": "fi-lago-akaslompolo",
+              "at": "21:00"
+            }
+          ]
+        },
+        {
+          "title": "Le prime ciaspole",
+          "art": "ciaspole",
+          "base": "akaslompolo",
+          "plan_b": "Con ghiaccio o vento forte si cammina sui sentieri battuti del villaggio e si prova un altro giorno.",
+          "stops": [
+            {
+              "block": "fi-varkaankuru",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "La vista sulle sette colline",
+          "art": "collina",
+          "base": "akaslompolo",
+          "plan_b": "Con vento, nebbia o freddo forte non si sale: si cammina nel bosco e ci si ferma in un caffè.",
+          "stops": [
+            {
+              "block": "fi-kuertunturi",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Sopra tutto, senza fatica",
+          "art": "cabina",
+          "base": "akaslompolo",
+          "plan_b": "Con vento forte la cabinovia è ferma: si scambia con un altro giorno o si fa una passeggiata a Ylläsjärvi.",
+          "stops": [
+            {
+              "block": "fi-yllas-cima",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "Ultima neve e volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "link": "fi-bus-kittila-akaslompolo",
+              "at": "11:00",
+              "back": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
