@@ -1,4 +1,4 @@
-// I viaggi creati da chi usa l'app. Un viaggio è solo: destinazione, percorso, data di partenza, le sei risposte e, se dette, quante persone sono e da quale città partono.
+// I viaggi creati da chi usa l'app. Un viaggio è solo: destinazione, percorso, data del giorno 1, le sei risposte e, se detti, quante persone sono, da quale città partono e gli orari dei voli.
 // Sta nel database (database.js) sotto un codice segreto, che è il suo link: ?v=<codice>.
 // I primi viaggi non erano nel database: hanno tutto scritto nel link (croazia.hr-laghi-canyon.2027-06-12.6-8-1-2-3-3) e devono continuare ad aprirsi.
 // Giorni, testi e foto si rimettono insieme dal catalogo (componi.js). Qui si tiene l'elenco dei viaggi aperti su questo telefono.
@@ -20,11 +20,20 @@
   }
 
   // Quello che arriva dal database lo può aver scritto chiunque: passa dallo stesso controllo
+  // Gli orari dei voli, nell'ora del posto: arrivo = atterraggio, rientro = decollo (solo la data se l'ora non si sa). Di notte si atterra con la data dopo il giorno 1
+  const QUANDO = /^\d{4}-\d\d-\d\d(T([01]\d|2[0-3]):[0-5]\d)?$/, dopo = (s, n) => new Date(Date.parse(s + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  function voli(x, start) {
+    const buono = s => typeof s === 'string' && QUANDO.test(s) && dataVera(s.slice(0, 10)), V = {};
+    if (buono(x?.arrivo) && x.arrivo.length > 10 && [start, dopo(start, 1)].includes(x.arrivo.slice(0, 10))) V.arrivo = x.arrivo;
+    if (buono(x?.rientro) && x.rientro.slice(0, 10) > start && x.rientro.slice(0, 10) <= dopo(start, 60)) V.rientro = x.rientro;
+    return Object.keys(V).length ? V : null;
+  }
   // persone, citta e flessibile (il mese lo ha scelto l'app) mancano nei primi viaggi: se non ci sono, o non vanno bene, si lasciano fuori
   const dettagli = d => ({
     ...(Number.isInteger(d.persone) && d.persone >= PERSONE[0] && d.persone <= PERSONE[1] ? { persone: d.persone } : {}),
     ...(typeof d.citta === 'string' && Object.hasOwn(A.CITTA, d.citta) ? { citta: d.citta } : {}),
-    ...(d.flessibile === true ? { flessibile: true } : {})
+    ...(d.flessibile === true ? { flessibile: true } : {}),
+    ...(voli(d.voli, d.start) ? { voli: voli(d.voli, d.start) } : {})
   });
   const pulito = d => { try { const v = leggi(scrivi(d)); return v && { ...v, ...dettagli(d) }; } catch (e) { return null; } };
   // Un viaggio dell'elenco: { id, nome } e, se è nel database, v (percorso, data, risposte) e k, la chiave di chi l'ha creato

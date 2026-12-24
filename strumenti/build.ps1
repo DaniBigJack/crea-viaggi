@@ -36,7 +36,7 @@ $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
   if (Test-Path -LiteralPath "$root/catalogo/$id/disegni.js") { $row.drawings = $true }
   ConvertTo-Json $row -Depth 12 -Compress
 }
-$sum = "{`n`"format`":$($rules.format),`n`"regole`":" + (ConvertTo-Json (Get-Part $rules @('limits', 'matching')) -Depth 6 -Compress) + ",`n`"destinazioni`":[`n" + (@($rows) -join ",`n") + "`n]}`n"
+$sum = "{`n`"format`":$($rules.format),`n`"regole`":" + (ConvertTo-Json (Get-Part $rules @('limits', 'matching', 'flights')) -Depth 6 -Compress) + ",`n`"destinazioni`":[`n" + (@($rows) -join ",`n") + "`n]}`n"
 [IO.File]::WriteAllText("$root/catalogo/sommario.json", $sum, $utf8)
 
 $files = @(); $sb = New-Object Text.StringBuilder

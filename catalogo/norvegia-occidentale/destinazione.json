@@ -99,7 +99,21 @@
       "ll": [
         58.8767,
         5.6378
-      ]
+      ],
+      "before_min": 120,
+      "to_town": "L'autobus dell'aeroporto arriva in centro a Stavanger in 20-30 minuti. Passa meno spesso la mattina presto, la sera tardi e nei fine settimana.",
+      "sleep": {
+        "area": "Sola, accanto all'aeroporto",
+        "why": "Ci sono diversi alberghi vicini, uno a pochi metri dagli arrivi. Anche la spiaggia di Sola è a poca distanza.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Sola, Norvegia",
+        "sources": ["https://www.avinor.no/en/airport/stavanger/info/hotel-and-conference/", "https://en.wikivoyage.org/wiki/Stavanger"],
+        "checked_at": "2026-12-24"
+      },
+      "sources": ["https://www.avinor.no/en/practical-info/check-in/", "https://www.avinor.no/en/airport/stavanger/info/to-and-from-the-airport/", "https://en.wikivoyage.org/wiki/Stavanger"],
+      "checked_at": "2026-12-24"
     },
     {
       "code": "BGO",
@@ -107,7 +121,21 @@
       "ll": [
         60.2934,
         5.2181
-      ]
+      ],
+      "before_min": 120,
+      "to_town": "Il tram, linea 1, parte dal piano inferiore del terminal e arriva in centro in circa 45 minuti. L'autobus Flybussen parte davanti al terminal: circa 20 minuti fino alla stazione degli autobus.",
+      "sleep": {
+        "area": "Flesland, accanto all'aeroporto",
+        "why": "Ci sono diversi alberghi, due a pochi minuti a piedi dal terminal, dove passano anche il tram e l'autobus per il centro.",
+        "avoid": null,
+        "parking": null,
+        "busy": [5, 6, 7, 8, 9],
+        "search": "Flesland, Bergen, Norvegia",
+        "sources": ["https://www.avinor.no/en/airport/bergen/info/hotel-and-conference/", "https://en.wikivoyage.org/wiki/Bergen"],
+        "checked_at": "2026-12-24"
+      },
+      "sources": ["https://www.avinor.no/en/practical-info/check-in/", "https://www.avinor.no/en/airport/bergen/info/public-transportation/", "https://en.wikivoyage.org/wiki/Bergen"],
+      "checked_at": "2026-12-24"
     },
     {
       "code": "AES",
@@ -115,7 +143,12 @@
       "ll": [
         62.5625,
         6.1197
-      ]
+      ],
+      "before_min": 120,
+      "to_town": "L'autobus dell'aeroporto arriva in centro ad Ålesund in circa 25 minuti, per la maggior parte dei voli principali. In taxi ci vogliono 15-20 minuti.",
+      "sleep": null,
+      "sources": ["https://www.avinor.no/en/practical-info/check-in/", "https://www.avinor.no/en/airport/alesund/info/public-transportation/", "https://www.avinor.no/en/airport/alesund/info/taxi/"],
+      "checked_at": "2026-12-24"
     }
   ],
   "bases": [

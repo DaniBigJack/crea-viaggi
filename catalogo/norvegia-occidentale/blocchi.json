@@ -472,7 +472,8 @@
         "https://www.fjordnorway.com/en/see-and-do/stegastein-viewpoint",
         "https://www.norwaysbest.com/en/flam/things-to-do/stegastein-viewpoint"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-aurlandsfjellet",
