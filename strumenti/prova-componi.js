@@ -287,6 +287,10 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const attributi = [pagina, codice].join('\n').match(/<[a-z][^<>`]*\son[a-z]+=["'][^<>]*>|javascript:/g), scritti = pagina.match(/<script(?![^>]*\ssrc=)[^>]*>/g);
   prova('  e quindi nell\'app non c\'è codice scritto dentro l\'HTML (onclick="…"): non partirebbe', !attributi && !scritti, [attributi, scritti]);
 
+  // Il link in un messaggio: l'immagine c'è, pesa poco (WhatsApp ne vuole una leggera) e niente toglie il codice dal link
+  const og = Object.fromEntries([...pagina.matchAll(/<meta property="(og:[a-z:_]+)" content="([^"]*)"/g)].map(x => x.slice(1))), sito = 'https://danibigjack.github.io/crea-viaggi/', figura = path.join(dir, '..', (og['og:image'] || '').replace(sito, ''));
+  prova('il link in un messaggio ha la sua immagine e il suo testo, uguali per tutti i viaggi', og['og:image']?.startsWith(sito) && fs.statSync(figura).size < 300e3 && og['og:title'] && og['og:description'] && !('og:url' in og) && !/rel="canonical"/.test(pagina), og);
+
   // Con tante destinazioni le proposte restano veloci
   const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };
   let lento = 0; for (const rr of [{ mese: 0, giorni: 5, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }, { mese: 11, giorni: 5, budget: 0, clima: 2, selvaggio: 1, fatica: 1 }, { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 }, { mese: 2, giorni: 4, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }]) { const z = performance.now(); A.proponi(tante, rr).length || A.quasi(tante, rr); lento = Math.max(lento, performance.now() - z); }

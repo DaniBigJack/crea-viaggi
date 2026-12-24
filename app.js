@@ -712,8 +712,8 @@ async function dettagliSheet() {
   });
 }
 // true se il link è partito o è stato copiato, false se ci si è ripensato
-const manda = async (url, detto) => {
-  if (navigator.share) return navigator.share({ title: T.titolo, url }).then(() => true, () => false);
+const manda = async (url, detto, text) => {
+  if (navigator.share) return navigator.share({ title: T.titolo, ...(text ? { text } : {}), url }).then(() => true, () => false);
   try { await navigator.clipboard.writeText(url); toast(detto); } catch (e) { prompt('Il link', url); }
   return true;
 };
@@ -821,7 +821,7 @@ document.addEventListener('click', async e => {
     case 'ics': calendarExport(); break;
     case 'pdf': pdfSheet(); break;
     case 'dettagli': dettagliSheet(); break;
-    case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio'); break;
+    case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
     case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in fondo a Info'); break;
     case 'cancella': {
