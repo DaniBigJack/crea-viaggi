@@ -78,10 +78,26 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('auto lasciata prima del treno: quel giorno non si guida', q.days[0].km === 0 && !q.days[0].strada && q.days[2].km >= 0, q.days.map(g => g.km));
 
   // Mete lontane: il giorno 1 è l'arrivo, e l'aereo parte prima
-  const lontane = ['Pacific/Auckland', 'Asia/Tokyo', 'Europe/Oslo', 'Atlantic/Reykjavik', 'Africa/Casablanca', 'America/Costa_Rica'].filter(z => C.lontano(z, '2027-02-06') || C.lontano(z, '2027-07-06'));
+  const lontane = ['Pacific/Auckland', 'Asia/Tokyo', 'Europe/Oslo', 'Atlantic/Reykjavik', 'Africa/Casablanca', 'America/Costa_Rica'].filter(timezone => C.anticipo({ timezone }, '2027-02-06') || C.anticipo({ timezone }, '2027-07-06'));
   prova('mete lontane: solo dove si arriva una o due date dopo', lontane.join() === 'Pacific/Auckland,Asia/Tokyo', lontane);
 
-  prova('mete lontane: i giorni in cui partire dall\'Italia', C.partenza('2027-02-06') === 'il 4 o il 5 febbraio' && C.partenza('2027-02-09') === 'il 7 o l\'8 febbraio' && C.partenza('2027-03-02') === 'il 28 febbraio o il 1° marzo', ['2027-02-06', '2027-02-09', '2027-03-02'].map(C.partenza));
+  const nz = { timezone: 'Pacific/Auckland', leave_before: [1, 2] }, uno = { timezone: 'Asia/Tokyo', leave_before: [1] };
+  prova('mete lontane: i giorni in cui partire dall\'Italia', C.partenza(nz, '2027-02-06') === 'il 4 o il 5 febbraio' && C.partenza(nz, '2027-02-09') === 'il 7 o l\'8 febbraio' && C.partenza(nz, '2027-03-02') === 'il 28 febbraio o il 1° marzo', ['2027-02-06', '2027-02-09', '2027-03-02'].map(g => C.partenza(nz, g)));
+  prova('  quanti giorni prima lo dice il catalogo', C.partenza(uno, '2027-02-06') === 'il 5 febbraio' && C.partenza({ timezone: 'Europe/Rome' }, '2027-02-06') === null, C.partenza(uno, '2027-02-06'));
+
+  // Con gli orari dei voli (i calcoli si provano in prova-voli.js: qui come arrivano nel viaggio)
+  const isl = await file('islanda'), costa = await file('costa-rica'), vIs = { dest: 'islanda', route: 'is-ring-road', start: '2027-07-10', r: { mese: 7, giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 3 } };
+  const w = C.componi('prova', V.pulito({ ...vIs, voli: { arrivo: '2027-07-10T16:00', rientro: '2027-07-20T13:30' } }), isl), zero = C.componi('prova', vIs, isl);
+  prova('voli: atterraggio e decollo nel viaggio, con quando essere in aeroporto', w.days[0].stops[0].h === '16:00' && !w.days[0].stops[0].s && w.days.at(-1).stops.at(-1).h === '13:30' && /entro le 11:30/.test(w.days.at(-1).stops.at(-1).info), [w.days[0].stops[0], w.days.at(-1).stops.at(-1)]);
+  prova('  la grotta che non ci sta non è più in nessun giorno, e si dice', !JSON.stringify([w.days, w.scopri, w.todo]).includes('Víðgelmir') && w.voli.frasi.some(f => f.includes('Víðgelmir')), w.voli);
+  prova('  senza orari il viaggio non cambia e non ne parla', !zero.voli && zero.days[0].stops.some(s => s.id === 'is-vidgelmir') && zero.days[0].stops[0].s === 'check', zero.days[0].stops);
+  const crT = C.componi('prova', V.pulito({ dest: 'costa-rica', route: 'cr-vulcano-nuvole-pacifico', start: '2027-02-13', r: { mese: 2, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 }, voli: { arrivo: '2027-02-13T19:00', rientro: '2027-02-20T09:30' } }), costa), auto = crT.todo.find(q => q[0] === 'auto')[2], notti = crT.todo.filter(q => /^notte/.test(q[0]));
+  prova('voli: auto e alberghi seguono i giorni nuovi', auto === 'Dal 14 febbraio al 19 febbraio' && notti.length === 5 && /San José/.test(notti.at(-1)[1]) && crT.days[6].base === 'San José' && !crT.days[0].km && !crT.days[7].km, [auto, notti]);
+  prova('  ritiro e riconsegna dell\'auto hanno il loro posto', crT.days[1].stops[0].id === 'auto-ritiro' && crT.days[6].stops.at(-1).id === 'auto-riconsegna' && crT.days.flatMap(g => g.stops).every(s => s.n && Array.isArray(s.ll)), crT.days.map(g => g.stops.map(s => s.n)));
+  const rottoV = C.componi('prova', V.pulito({ ...vIs, route: 'is-selvaggia', r: { ...vIs.r, fatica: 5 }, voli: { arrivo: '2027-07-10T16:00' } }), isl);
+  prova('  un volo che non funziona più: il viaggio si apre com\'è scritto, e lo dice', rottoV.voli.guaio && rottoV.days.length === 11, rottoV.voli);
+  const pv = x => V.pulito({ ...vIs, voli: x }).voli;
+  prova('dal database: orari dei voli sbagliati si lasciano fuori', JSON.stringify(pv({ arrivo: '2027-07-11T01:30', rientro: '2027-07-21' })) === '{"arrivo":"2027-07-11T01:30","rientro":"2027-07-21"}' && [{ arrivo: '2027-07-10' }, { arrivo: '2027-07-13T10:00' }, { arrivo: '2027-07-10T25:00' }, { rientro: '2027-07-10T10:00' }, { rientro: '2028-07-10' }, { rientro: '<b>' }, 'x', [], { altro: 1 }, null].every(x => pv(x) === undefined), pv({ arrivo: '2027-07-10' }));
 
   // Con tante destinazioni le proposte restano veloci
   const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };
