@@ -265,20 +265,20 @@ async function viaggio(id) {
   prova = { id, route, D, tempi, date, r: rr, o, days: o.days, tolte: o.tolte, regole: cat.regole, chi, conto, salva: salvaChi,
     altroMese: r.mese ? `Hai chiesto ${A.MESI[r.mese - 1]}: per un altro mese cambia la prima risposta.` : `Hai scelto ${A.MESI[rr.mese - 1]}: per un altro mese toccalo qui sopra, in "In che mese?".` };
   mostra(`${cima(o)}${fatti(o)}<p class="credit">${credito(o, o.route.photo)}</p>
-    <p class="racconto">${esc(o.route.text)}</p>${date.length ? '<button class="btn wide" type="button" data-date>Scegli la data</button>' : ''}
+    <div class="colonne"><div><p class="racconto">${esc(o.route.text)}</p>${date.length ? '<button class="btn wide" type="button" data-date>Scegli la data</button>' : ''}
     ${!o.costo && o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
     ${o.ingressi ? `<p class="small mute">Ingressi e attività con prezzo noto, senza le facoltative: circa ${euro(o.ingressi)} a persona in tutto.</p>` : ''}
     ${o.biglietti ? `<p class="small mute">Treni, traghetti e altri passaggi con prezzo noto: circa ${euro(o.biglietti)} a persona in tutto.</p>` : ''}
     ${lista(avvisi(o), 'attenti')}${conosciuti(o)}
     ${s.mesi?.length > 1 ? `<h2>In che mese?</h2><p class="small mute">Questo viaggio va bene ${esc(neiMesi(s.mesi))}. Cambiando mese possono cambiare il clima e qualche tappa.</p>
     <div class="chips wrap" role="group" aria-label="Mese del viaggio">${s.mesi.map(m => `<button type="button" data-mese="${m}" aria-pressed="${m === rr.mese}">${esc(maiu(A.MESI[m - 1]))}</button>`).join('')}</div>` : ''}${altroAeroporto(vie, scritto, porto, rr.mese, varianti[id] || '')}<h2>Giorno per giorno</h2>${o.days.map(giorno).join('')}
-    <p class="credit">Foto dei giorni: ${[...new Set(figure.filter(Boolean))].map(k => credito(o, k).replace('Foto: ', '')).join(', ')}.</p>
-    ${date.length ? `<form class="box parti" data-parti><h2>Gli ultimi dettagli</h2>
+    <p class="credit">Foto dei giorni: ${[...new Set(figure.filter(Boolean))].map(k => credito(o, k).replace('Foto: ', '')).join(', ')}.</p></div>
+    <div class="fianco">${date.length ? `<form class="box parti" data-parti><h2>Gli ultimi dettagli</h2>
       ${Dettagli.campi(prova)}
       <p class="small">Daniele può vedere i viaggi creati qui, per migliorarli e aiutarti. Non servono dati personali. <a href="?privacy">Che cosa si salva</a></p>
       <button class="btn wide" type="submit">Crea il mio viaggio</button>
       <p class="small mute">Si apre come un'app, con mappa, foto, storie e giochi.</p></form>`
-    : `<div class="nota">Con queste risposte non c'è un giorno di partenza adatto ${esc(A.aMese(rr.mese))}: il viaggio finirebbe in un mese in cui non si può fare.</div>`}`, 'anteprima');
+    : `<div class="nota">Con queste risposte non c'è un giorno di partenza adatto ${esc(A.aMese(rr.mese))}: il viaggio finirebbe in un mese in cui non si può fare.</div>`}</div></div>`, 'anteprima');
   modulo = date.length ? Dettagli.attiva(box.querySelector('[data-parti]'), prova) : null;
 }
 

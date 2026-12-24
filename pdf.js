@@ -109,7 +109,17 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
   const usate = new Set(pic ? [pic.k] : []), piccole = {};
   const FX = MX + 34, FW = LARGO - 34, fw = 30, fh = 22;   // a sinistra la foto, a destra il testo
   for (const s of T.days.flatMap(d => d.stops)) if (s.foto && !(s.foto in piccole) && SC.some(z => z.k === s.foto)) piccole[s.foto] = await ritaglio(img(s.foto), 480, 352);
-  pagina();
+  // Prima tutto il viaggio in una tabella: è la pagina che si stampa e si tiene in tasca
+  pagina(); titolo('Il viaggio in una pagina');
+  for (const [i, d] of T.days.entries()) intero(() => {
+    const C1 = 26, C3 = 42, fine = [], su = y + 1.2, colonna = f => { y = su; f(); fine.push(y); };
+    if (!prova) { doc.setDrawColor(LINEA); doc.setLineWidth(.3); doc.line(MX, y, MX + LARGO, y); }
+    colonna(() => { par({ t: 'Giorno ' + (i + 1), b: 1 }, { w: C1, dim: 9.5, col: BLU, dopo: 0 }); par(data(d.d), { w: C1, dim: 8.5, col: GRIGIO, dopo: 0 }); });
+    colonna(() => { const o = { x: MX + C1, w: LARGO - C1 - C3 - 4 }; par({ t: d.t, b: 1 }, { ...o, dim: 9.5, dopo: 0 }); par(d.stops.map(s => [s.h, s.n + (s.opt ? ' (facoltativa)' : '')].filter(Boolean).join(' ')).join(' · '), { ...o, dim: 8.5, col: GRIGIO, dopo: 0 }); });
+    colonna(() => { const o = { x: MX + LARGO - C3, w: C3 }; par({ t: d.base ? `Notte ${prepA(d.base)} ${d.base}` : d.notte ? 'Notte ' + d.notte : '', b: 1 }, { ...o, dim: 9, dopo: 0 }); par([d.drive && 'guida ' + d.drive, d.km && `${km(d.km)} km`].filter(Boolean).join(' · '), { ...o, dim: 8.5, col: GRIGIO, dopo: 0 }); });
+    y = Math.max(...fine) + 1.8;
+  });
+  y += 6;
   for (const [i, d] of T.days.entries()) {
     posto(58); if (i) y += 3;
     doc.setFillColor(CHIARO); const alto = doc.setFont('titoli', 'normal').setFontSize(13).splitTextToSize(pulito(`Giorno ${i + 1} · ${d.t}`), LARGO - 10).length * 6.5 + 7;

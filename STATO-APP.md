@@ -51,7 +51,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `viaggi.js`: the old address (`destination.route.date.answers`), the list on this phone, the offline copy.
 - `daniele.js`: the created trips, for Daniele only, after Google sign-in. The only page that loads the Firebase library (`vendor/firebase-*`).
 - `chiedi.js`: the "Chiedi a Daniele" box, in a trip (Programma, Info) and under the proposals, where it asks for a missing destination. It opens WhatsApp with the message written; the link never has the creator's key. The number is read from `pubblico/contatto` and kept on the phone. Never write it in this public repository.
-- `pdf.js`: the trip as an A4 PDF, made on the phone from "Il viaggio in PDF" in Programma: cover, map, days, things to book, entry rules, emergencies, driving, suitcase, phrases, photo credits. No stories or games. `pdfSheet()` in `app.js` loads it with the library (`vendor/jspdf-4.2.1/`, MIT) and the fonts (OFL; cut to Latin, Greek, Cyrillic and currency signs) only when asked, so after the first time it also works offline. On iPhone the share menu opens only right after a tap: for this there is a button once the file is ready. The link inside never has the creator's key. Phrases in other alphabets are printed with their pronunciation. To check a change, make the PDF of every destination and look at the pages.
+- `pdf.js`: the trip as an A4 PDF, made on the phone from "Il viaggio in PDF" in Programma: cover, map, "Il viaggio in una pagina" (a table with one row per day: stops with times, night, driving; the page to print), days, things to book, entry rules, emergencies, driving, suitcase, phrases, photo credits. No stories or games. `pdfSheet()` in `app.js` loads it with the library (`vendor/jspdf-4.2.1/`, MIT) and the fonts (OFL; cut to Latin, Greek, Cyrillic and currency signs) only when asked, so after the first time it also works offline. On iPhone the share menu opens only right after a tap: for this there is a button once the file is ready. The link inside never has the creator's key. Phrases in other alphabets are printed with their pronunciation. To check a change, make the PDF of every destination and look at the pages.
 - `componi.js`: builds the whole trip from the catalogue, on the phone, without AI. Only that destination is read.
 - `partner.js`: the links to search and book. See "Links to search and book".
 - `voli.js`: from the flight times to the adapted days. Calculations only, no texts from outside the catalogue. See "Flights and nights".
@@ -136,6 +136,13 @@ Asked by Daniele on 24 December 2026 ("more visually satisfying, catchier"). **O
 - Preview: photo to the top, one photo for each day (the first place of the day with a photo not used yet), all the authors under the list. "Il più adatto a te" is only on a first proposal with more points than the second.
 - Computers (from 900 px): photo on the left, choices on the right; proposals side by side.
 - Checked on 24 December 2026: 390, 320, 820 and 1440 px, phone turned sideways, light and dark, without photos, reduced motion, variants, back to the proposals at the same point, a trip created. Not tried: a real iPhone.
+
+### On a computer (from 900 px)
+
+One block at the end of `app.css`; below 900 px nothing changes (compared element by element with the version before, at 390 and 820 px: the same positions).
+
+- `.colonne` holds two columns, which on a phone are simply one after the other. In a trip (`renderProg()`): the trip and the map on the left, the days on the right. Before creating it (`viaggio()` in `crea.js`): the days on the left, the form with the date on the right. The form moves together with the page and stops when its button is in view (`position: sticky; bottom: 0; align-self: end`), so it can be higher than the screen; "Scegli la data" is hidden there, because the form is already next to it.
+- The cover photo goes from edge to edge. In "Mappa" the stops of the day are next to the map (`.lato` in `index.html`); in "Scopri" the places are two in a row. "Giochi", "Info" and the page of today during the trip keep the narrow column.
 
 ## Flights and nights
 

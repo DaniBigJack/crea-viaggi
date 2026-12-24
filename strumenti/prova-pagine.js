@@ -68,6 +68,7 @@ const server = http.createServer((q, r) => {
     if (await largo(p)) (visto.largo ||= []).push('giorno aperto');
   };
 
+  const COMPUTER = { viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false };
   const lavori = [
     pagina('Prima domanda, telefono nuovo', '', '.scelte button', {
       async poi(p, visto) {   // si risponde a tutte e sei con il dito, fino alle proposte
@@ -84,6 +85,17 @@ const server = http.createServer((q, r) => {
     pagina('Proposte quando niente va bene', '#proposte', '#crea h2', { memoria: { [K]: { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 } } }),
     pagina('Un viaggio prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, poi: apriTutto }),
     pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
+    // Sul computer: il modulo accanto ai giorni, con il bottone in vista mentre si leggono; nel viaggio i giorni accanto alla mappa, e la foto larga come lo schermo
+    pagina('Sul computer: prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, altro: COMPUTER, async poi(p, visto) {
+      await p.locator('.pday').nth(5).evaluate(x => x.scrollIntoView({ block: 'center' })); await p.waitForTimeout(150);
+      const [g, f, b] = await Promise.all(['.pday >> nth=5', '[data-parti]', '[data-parti] [type=submit]'].map(x => p.locator(x).boundingBox()));
+      if (f.x < g.x + g.width || b.y < 0 || b.y + b.height > 900) visto.accanto = { g, f, b };
+    } }),
+    pagina('Sul computer: il viaggio', '?t=albania-sud', '#v-programma .acc', { altro: COMPUTER, async poi(p, visto) {
+      const [m, g, foto] = await Promise.all(['.hero.vmap', '#acc', '.vcover'].map(x => p.locator(x).first().boundingBox()));
+      if (g.x < m.x + m.width || foto.x > 0 || foto.width < 1425) visto.accanto = { m, g, foto };
+      await sezioni(p, visto);
+    } }),
     pagina('Privacy', '?privacy', 'main h2'),
     pagina('Pagina di Daniele', '?daniele', 'main h2'),
     pagina('Link sbagliato', '?v=non-esiste', '.empty .btn'),
