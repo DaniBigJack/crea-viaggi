@@ -55,6 +55,7 @@ A destination is one trip area, not always a whole country: a big country is spl
 | `bases[].sleep` **F** | Where to look for a bed: see "Place to sleep" |
 | `bases[].timezone` | Optional, a time zone name such as `America/Cancun`. Only where the clock differs from `timezone` of the destination: the same one is refused |
 | `prices`, `bases[].bed` | Optional, for the cost per day: see "Prices" |
+| `bases[].book_days_before` | Optional: how many days before the night to book the bed. Needs `sleep`, whose `sources` hold the page. See "When to book" |
 | `phrases` | `[phrase, Italian]`, or `[phrase, Italian, how to say it]` when the alphabet is not ours |
 
 `emergency` and `embassy` are always required. If Italy has no embassy there, use the one that covers the country and say so in `name`.
@@ -99,6 +100,20 @@ Each price is `{ "eur", "sources", "checked_at" }`, and nothing else:
 
 `budget_day_eur` of the route is shown only until its cost can be calculated. Then the calculated cost wins everywhere, and nobody sees the old number.
 
+## When to book
+
+`book_days_before`, on a block, a link or a base: one whole number from 1 to 365, counted back from the visit, the ride or the night. The app uses it for the list of what to book and when. Optional: no key, or `null`, means not known, also when booking is a good idea.
+
+Write it **only if a page that opens says the number**, and that page is among the `sources` of the same entry (for a base, of its `sleep`). Two cases:
+- **A term.** "At least two weeks before" = `14`, "a month" = `30`, "48 hours" = `2`, "by six in the evening of the day before" = `1`. Of "four to six weeks", the longer: `42`. If it changes with the season, the one of the busy months.
+- **The first day it can be booked**, if that is at most 120 days before. "Released eight weeks before" = `56`. Here take the shorter, so that it is really open: "three to four months" = `90`, "one month" = `28` (February). Also say in the text of the entry that it cannot be had earlier: the number alone does not tell the two cases apart.
+
+Leave the key out when the page says:
+- no number: "book early", "it sells out weeks ahead";
+- what others do: "most people book four weeks ahead";
+- a sale that opens a year before, or on one date for the whole season;
+- the last day on which a site still takes bookings, for something that is full long before: people would wait for that day.
+
 ## Block
 
 | Key | Required | Meaning |
@@ -124,6 +139,7 @@ Each price is `{ "eur", "sources", "checked_at" }`, and nothing else:
 | `tip` | no | Advice in the owner's own words, only with `level` `visited`. **AI never writes or invents one** |
 | `open` | no, **F** | When a visit can **start**: first and last time `["08:00", "14:00"]` (twice the same = one fixed start), `"light"` (only in daylight) or `"any"`. If it changes with the season, the shortest. Without it the app cannot move the stop. First needed for the first two and last two days of a route |
 | `closed_days` | no | Weekdays when it is closed the whole day, all year: `[1]`, from 1 = Monday to 7 = Sunday. Only if a source says so. No key = not known, or open every day. Holidays, seasons and "if Monday is a holiday, Tuesday" stay in `warning` or in the `plan_b` of the day |
+| `book_days_before` | no | How many days before the visit to book: `30`. See "When to book" |
 | `photo` | yes | Key in `foto.json` |
 | `art`, `chapter` | no | Drawing name; chapter key in `libro.json` |
 | `level` | yes | `visited` only if the owner of the app said so, otherwise `researched` |
@@ -145,6 +161,7 @@ Each price is `{ "eur", "sources", "checked_at" }`, and nothing else:
 | `cost_eur`, `cost_note` | yes, no | As for blocks, per adult one way |
 | `sources`, `checked_at` | yes | As for blocks |
 | `book_ahead` | no | `true` if it sells out or must be booked |
+| `book_days_before` | no | How many days before the ride to book. Needs `book_ahead` `true`. See "When to book" |
 | `overnight` | no | `true` if the night is spent on board |
 | `takes_car` | no | `true` if the hire car comes too |
 | `operator`, `text`, `warning` | no | |

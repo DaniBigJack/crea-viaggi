@@ -17,6 +17,41 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
 
+## Days before to book: `book_days_before` (branch `claude/formato-costi`, 24 December 2026)
+
+**Not online yet.** The format, the validator and its 18 new cases are ready for `main` when the overview chat says so. The filled places wait in **one commit, `c8960dd`**: `git cherry-pick c8960dd`, then `build.ps1` and the checks. The app reads the key since main `f8bf13c`, but four things come first, see below.
+
+- One whole number, 1 to 365, on a block, a link or a base (there it is the bed). On a base it needs `sleep`, whose `sources` hold the page; on a link `book_ahead` must be `true`. Which terms count: "When to book" in `catalogo/FORMATO.md`.
+**Before the places go online** (tried with `c8960dd` on main `f8bf13c`; app code and app tests are not touched here):
+1. **Two tests of `prova-componi` turn red** (132 of 134). Both start from the real Iceland and expect no `entro` and every early bed in "primi": with places filled in that is no longer so. They need a copy without the key, like the four fixed routes of `prova-abbina`.
+2. **A date can be already past.** The app writes "Entro il 19 novembre" for Kinosaki in a trip of 13 February 2027, made on 24 December 2026. There it should say to book now.
+3. **The number has two meanings**, "by this day at the latest" and "from this day, not before". The app writes "Entro" and puts a reminder a week earlier: for the four trains of Japan the reminder comes some days before the seats are on sale. The same for the first-day cases Kinosaki and `es-pico-teide` (draft). Either these six wait, or the format says which case it is.
+4. **The number is for the busy months.** A trip in May on the south coast of Iceland gets 180 days, while the same site says two to four months for spring; Milford Sound gets 42 also in April. Too early, not harmful. On a base the app could use the number only in the months of `busy`.
+
+| Filled | Days | What the page says |
+|---|---|---|
+| `cr-corcovado` | 30 | Permit by email at least 30 days before (visitcostarica.com). The FAQ of the same site says 30 days in one answer and six months in another |
+| `nz-milford-sound`, draft `nz-doubtful-sound` | 42 | Four to six weeks from December to February (RealNZ, 11 November 2026) |
+| `nz-queenstown` | 28 | "TSS Earnslaw and Walter Peak Gourmet BBQ Dining: book 2 to 4 weeks ahead" in the busy weeks (RealNZ). The least clear: it may mean the dinner more than the ship |
+| `jp-treno-himeji-kinosaki`, `-amanohashidate-kyoto`, `-koyasan-tanabe`, `-katsuura-osaka` | 28 | Seats open one month before (japan-guide.com, JR West) |
+| base `kinosaki` | 90 | New rooms three to four months before, on the site of the town |
+| bases `reykjavik`, `hella`, `vik`, `sudursveit`, `myvatn` | 180 | Three to six months before for the summer; another page of the same site says six to nine for Vik and Jokulsarlon: six fits both. The site, guidetoiceland.is, also sells rooms |
+| draft `es-pico-teide` | 56 | Places open every Monday for the next 56 days (Gobierno de Canarias) |
+
+**Looked at, no number: key left out.** "Well in advance" or "in advance" only: Majorelle, whales in Kaikoura, Floibanen, Geiranger, Plitvice, Kerlingarfjoll (rooms), Mistico. Sells out "days ahead", no term: Teide cable car, Monteverde (sale opens a year before). Nothing about it: Masca gorge, ferry to La Gomera, Chichen Itza, Calakmul, Holbox. `nz-grotte-te-anau`: "a week is usually enough", but only outside the busy weeks. `is-vidgelmir`: "most travellers book about 4 weeks ahead" is what others do. `cr-barca-drake`: only the way back is booked the day before.
+
+**A number exists, but the page could not be opened from here** (the network of this environment does not allow the site; seen only in a web search, so not used):
+- Flam train, vy.no: on sale 120 days before. Would be `120` on `no-flamsbana`.
+- Kumano lodgings, kumano-travel.com: at least 20 days before. Would be for `hongu`, `tanabe`, `katsuura`.
+- Landmannalaugar parking, parka.is: the sale of 2026 opened on 1 April for the whole season. This key cannot say a fixed date.
+- Koyasan temples, eng-shukubo.net (page not tried): the form closes 7 days before. Left out on purpose: people would wait until then.
+
+Also not reachable: the sites of Kaiyukan, the Oamaru penguins, the Baldur ferry and Highland Base. tenerifeon.es and volcanoteide.com refused us before and were not tried again. Wikivoyage answered 429 at the second page: stopped, so 82 of its pages were not read.
+
+**How:** 595 of our source pages were asked for, 481 opened and were searched for booking terms; then about 60 more, mostly on the same sites. Wikipedia was left out. A sentence written in another way can have been missed.
+
+**Checks**, on the branch with main `3806592` merged (the part with the places: `f8bf13c`). Without the places: `build.ps1` refuses nothing; `prova-valida` 273 of 273, `prova-abbina` 24 of 24, `prova-componi` 134 of 134, `prova-voli` 110 of 110, `prova-costi` 18 of 18. With the places: the same, except the two tests of point 1; five trips (two in Japan, one each in Costa Rica, New Zealand and Iceland) opened at 390x844 without errors. Every number was compared again with the saved page. Not checked: Windows PowerShell 5.1, a real phone.
+
 ## Prices of all ten destinations (24 December 2026)
 
 Copied from `strumenti/prezzi.json` (sources and how strong each price is: there and in `COSTI.md`). Two people, euros a day each, without the flight: Morocco 80 to 90, Albania 70 to 90, Japan 80 to 100, Canary Islands and Mexico 100 to 120, Costa Rica 110 to 160, New Zealand 120 to 180, Norway 180 to 200, Iceland 160 to 240, "Islanda selvaggia" 260 to 360 (large 4x4).
@@ -75,9 +110,9 @@ Copied from `strumenti/prezzi.json` (sources and how strong each price is: there
 
 **Seen in the app, not touched:** the length of daylight can read "16h60" instead of "17h00" (`no-fiordi-piano`, 7 May 2027).
 
-## Cost per day, closing days, time zone of a base: publishing now, 24 December 2026
+## Cost per day, closing days, time zone of a base: online since 24 December 2026
 
-Published from the branch `claude/formato-costi`. The closing days are **not** in it, see below.
+Published from the branch `claude/formato-costi`.
 
 **Format.** New optional keys, all described in `catalogo/FORMATO.md` and checked by the validator; `format` stays 2.
 - `prices` in `destinazione.json`, `bed` on a base, `car_extra` on a route: exactly as in `COSTI.md`, as `costi.js` and `build.ps1` read them. Refused: unknown keys, missing sources or date, negative or absurd numbers, one or three numbers in a list, months outside 1 to 12, busy months cheaper than the others, two prices when no month is busy.

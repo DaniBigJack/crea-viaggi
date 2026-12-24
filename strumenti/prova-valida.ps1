@@ -80,7 +80,7 @@ function New-Full {   # the good trip with every key for flights, nights and pri
   foreach ($k in $d.bases) { Set-Key $k 'sleep' (ConvertFrom-Json $full).sleep }
   Set-Key $c.blocchi.blocks[0] 'open' @('08:00', '14:00'); Set-Key $c.blocchi.blocks[1] 'open' 'light'
   Set-Key $d 'prices' $x.prices; Set-Key $d.bases[1] 'bed' $x.bed; Set-Key $d.bases[1] 'timezone' 'Europe/Zagreb'; Set-Key $c.percorsi.routes[0] 'car_extra' $x.car_extra
-  Set-Key $c.blocchi.blocks[0] 'closed_days' @(1); Set-Key $c.blocchi.blocks[1] 'closed_days' @(1, 2, 7)
+  Set-Key $c.blocchi.blocks[0] 'closed_days' @(1); Set-Key $c.blocchi.blocks[1] 'closed_days' @(1, 2, 7); Set-Key $c.blocchi.blocks[0] 'book_days_before' 30
   Set-Key $c.percorsi.routes[0].days[1] 'keep' 'Il lago e il motivo del viaggio.'; Set-Key $c.percorsi.routes[0] 'variants' $x.variants
   $c
 }
@@ -309,6 +309,20 @@ $tests = @(
   @('closed days: half a day', { $b.closed_days = @(1.5) }, "'closed_days' must be a list of weekdays", 2),
   @('closed days: the same day twice', { $b.closed_days = @(1, 1) }, "'closed_days' repeats a day", 2),
   @('closed days: all seven', { $b.closed_days = @(1..7) }, "'closed_days' has all seven days", 2),
+  @('booking: the same day', { $b.book_days_before = 0 }, "pr-lago \| 'book_days_before' must be a whole number", 2),
+  @('booking: a negative number', { $b.book_days_before = -30 }, "'book_days_before' must be a whole number", 2),
+  @('booking: more than a year', { $b.book_days_before = 366 }, "'book_days_before' must be a whole number", 2),
+  @('booking: half a day', { $b.book_days_before = 1.5 }, "'book_days_before' must be a whole number", 2),
+  @('booking: a number written as text', { $b.book_days_before = '30' }, "'book_days_before' must be a whole number", 2),
+  @('booking: words', { $b.book_days_before = 'un mese' }, "'book_days_before' must be a whole number", 2),
+  @('booking: true instead of a number', { $b.book_days_before = $true }, "'book_days_before' must be a whole number", 2),
+  @('booking: from and to', { $b.book_days_before = @(30, 60) }, "'book_days_before' must be a whole number", 2),
+  @('booking: a base, wrong number', { Set-Key $d.bases[1] 'book_days_before' 0 }, "base beta \| 'book_days_before' must be a whole number", 2),
+  @('booking: a base without a place to sleep, so without a source', { Set-Key $d.bases[1] 'book_days_before' 60; $d.bases[1].sleep = $null }, "base beta \| 'book_days_before' needs 'sleep'", 2),
+  @('booking: an airport', { Set-Key $a 'book_days_before' 30 }, "airport AAA \| unknown key 'book_days_before'", 2),
+  @('booking: a train, wrong number', { Set-Key $l 'book_days_before' 400 }, "link pr-treno \| 'book_days_before' must be a whole number", 1),
+  @('booking: a train that need not be booked', { Set-Key $l 'book_days_before' 30; $l.book_ahead = $false }, "link pr-treno \| 'book_days_before' is there, so 'book_ahead' must be true", 1),
+  @('booking: a train, book_ahead forgotten', { Set-Key $l 'book_days_before' 30; Remove-Key $l 'book_ahead' }, "link pr-treno \| 'book_days_before' is there, so 'book_ahead' must be true", 1),
   @('time zone: only the town', { $d.bases[1].timezone = 'Zagreb' }, "base beta \| 'timezone' must be a name like", 2),
   @('time zone: hours instead of a name', { $d.bases[1].timezone = 'UTC+1' }, "base beta \| 'timezone' must be a name like", 2),
   @('time zone: a number', { $d.bases[1].timezone = -5 }, "base beta \| 'timezone' must be a name like", 2),
@@ -354,6 +368,10 @@ $passes = @(
   @('prices: a number written in the route is not used any more', { $r.budget_day_eur = 72 }, 2, "'budget_day_eur' is not shown any more"),
   @('prices: a number written in the route, until they are complete', { $r.budget_day_eur = 72; $r.car_extra = $null }, 2, 'the app shows budget_day_eur. Missing'),
   @('closed days: open one day a week, or not known', { $b.closed_days = @(1, 2, 3, 4, 5, 6); $g.closed_days = $null }, 2),
+  @('booking: a day or a year before, a base too', { $b.book_days_before = 1; Set-Key $g 'book_days_before' 365; Set-Key $d.bases[1] 'book_days_before' 90 }, 2),
+  @('booking: not known', { $b.book_days_before = $null; Set-Key $d.bases[1] 'book_days_before' $null; $d.bases[1].sleep = $null }, 2),
+  @('booking: a train, a month before', { Set-Key $l 'book_days_before' 30 }),
+  @('booking: a train that need not be booked, not known', { Set-Key $l 'book_days_before' $null; $l.book_ahead = $false }),
   @('time zone: a name in three parts, or not known', { $d.bases[1].timezone = 'America/Argentina/Salta'; Set-Key $d.bases[0] 'timezone' $null }, 2),
   @('variant: the notes of the route are not said twice', { }, 2, 'not:variant'),
   @('variant: a note about its own days, also when the route has the same one', { $c.tempi.min[2][0] = 200; $c.tempi.min[2][5] = 200 }, 2, 'variant ritorno-da-b day 4 \| 3.3 h of driving without a stop')
