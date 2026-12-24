@@ -253,6 +253,7 @@
       "optional": true,
       "alternative": "Il villaggio di Masca visto dall'alto, senza scendere nella gola.",
       "weather": true,
+      "closed_days": [1, 2, 7],
       "warning": "Solo da mercoledì a sabato, dagli 8 anni, con scarponi e almeno un litro e mezzo d'acqua. Senza il biglietto della gola, quello della barca già comprato, quello del bus 355 e un documento non si entra. Il bagno è vietato nelle pozze e la spiaggia di Masca è chiusa. Se la barca non può arrivare si risale a piedi: almeno 4 ore.",
       "walk": {
         "km": 5,
