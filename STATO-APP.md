@@ -13,7 +13,7 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 3, part 2 | Database: private links, Daniele's page | Online. Small things left, below |
 | 3, part 3 | What was missing, below | Online. Left: a try on a real iPhone |
 | 3, part 4 | Test with 10 friends | **Cancelled** by Daniele on 24 December 2026: do not wait for it |
-| Next | "Altro aeroporto?" (ready, waits for Daniele's ok), then from the airport to the town. See "Flights and nights" | One part at a time, each shown to Daniele before it goes online |
+| Next | From the airport to the town (`to_town`). See "Flights and nights" | One part at a time, each shown to Daniele before it goes online |
 | 4 | AI, with cost limits | **Paused.** It was waiting for the friends' test, now cancelled: ask Daniele before starting. Scope in the brief (Daniele has it, not in the repository) |
 | 5 | Privacy page and final security check | To do, before the app is made public |
 
@@ -104,8 +104,8 @@ Requests of the catalogue chat: `STATO-CATALOGO.md`, "Requests to the app chat".
 | 3 `open`, 4 careful numbers when something is not known | Online for the flights. `before_min` of the airport comes first |
 | 8 saving in the trip | Flights done. The rules already accept `variante` (a short id), so 6 needs no second paste; the app writes it since "Altro aeroporto?" |
 | Japan, flight times without a car (four points, on branch `claude/giappone-kansai`) | **Online since 24 December 2026.** Tried on 24 December 2026 in a copy with the three Japan trips: `prova-voli.js` 61 of 61, and the app at 390 and 320 px. The trips online do not change |
-| Japan, the other small ones there | "da ... ad Amanohashidate" is done, together with "Altro aeroporto?". To do: `closed_days` and real times by public transport need new keys first. `leave_before` is already read |
-| 6 and 7 `variants`, "Altro aeroporto?" | **Ready on `claude/project-thread-dyterw`, not online:** it waits for Daniele's ok. See "Another airport" |
+| Japan, the other small ones there | "da ... ad Amanohashidate" is online. To do: `closed_days` and real times by public transport need new keys first. `leave_before` is already read |
+| 6 and 7 `variants`, "Altro aeroporto?" | **Online since 24 December 2026.** See "Another airport" |
 | `to_town` of the airports | To do: where the trip says "Da verificare: come andare in albergo senza auto", show it |
 | 9 where to sleep: area, why, what to avoid, parking, when to book early | **Online since 24 December 2026.** See "Where to sleep" |
 | 11 search link of a booking site | Left out by Daniele for now (24 December 2026): the rules of the site have not been read yet |
