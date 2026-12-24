@@ -27,14 +27,24 @@ service cloud.firestore {
         && tra(r.mese, 1, 12) && tra(r.giorni, 1, 60) && tra(r.budget, 0, 2)
         && tra(r.clima, 0, 2) && tra(r.selvaggio, 1, 5) && tra(r.fatica, 1, 5);
     }
-    // In quanti, da dove e se il mese era flessibile: possono mancare
+    // In quanti, da dove, se il mese era flessibile, i voli e la variante del percorso (altro aeroporto): possono mancare
     function dettagli(d) {
       return (!('persone' in d) || tra(d.persone, 1, 12))
         && (!('citta' in d) || nome(d.citta))
-        && (!('flessibile' in d) || d.flessibile == true);
+        && (!('flessibile' in d) || d.flessibile == true)
+        && (!('voli' in d) || voli(d.voli))
+        && (!('variante' in d) || nome(d.variante));
+    }
+    // Gli orari dei voli scritti da chi viaggia: solo date e ore, mai numeri di volo o codici di prenotazione
+    function volo(x) {
+      return x is string && x.matches('^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9](T[0-2][0-9]:[0-5][0-9])?$');
+    }
+    function voli(v) {
+      return v is map && v.size() > 0 && v.keys().hasOnly(['arrivo', 'rientro'])
+        && (!('arrivo' in v) || volo(v.arrivo)) && (!('rientro' in v) || volo(v.rientro));
     }
     function viaggio(d) {
-      return d.keys().hasOnly(['dest', 'route', 'start', 'r', 'persone', 'citta', 'flessibile', 'impronta', 'creato', 'aperto', 'scade'])
+      return d.keys().hasOnly(['dest', 'route', 'start', 'r', 'persone', 'citta', 'flessibile', 'voli', 'variante', 'impronta', 'creato', 'aperto', 'scade'])
         && dettagli(d)
         && nome(d.dest) && nome(d.route)
         && d.start is string && d.start.matches('^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]$')

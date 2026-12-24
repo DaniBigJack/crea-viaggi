@@ -4,6 +4,7 @@
 const V = window.Viaggi, B = window.Database, A = window.Abbina, box = document.getElementById('crea');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const data = s => new Date(s).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+const quando = s => `il ${data(s.slice(0, 10) + 'T12:00')}${s.length > 10 ? ' alle ' + s.slice(11) : ''}`;
 const BUDGET = ['basso', 'medio', 'alto'], CLIMA = ['freddo', 'mite', 'caldo'];
 const { url, ...conf } = window.FIREBASE;   // url c'è solo nelle prove
 const auth = firebase.initializeApp(conf).auth(), gettone = () => auth.currentUser.getIdToken();
@@ -14,8 +15,9 @@ const mostra = html => { box.innerHTML = html; };
 const riga = d => {
   const v = V.pulito(d), n = v && nomi[v.dest + '/' + v.route], r = v?.r;
   if (!v) return `<li><b>Viaggio non leggibile</b><small>creato il ${esc(data(d.creato))}</small><div class="row"><button class="btn ghost" type="button" data-via="${esc(d.id)}">Cancella</button></div></li>`;
-  return `<li><b>${esc(n ? n.route : v.route)}</b><small>${esc(n ? n.dest : v.dest)} · parte il ${esc(data(v.start + 'T12:00'))}</small>
+  return `<li><b>${esc(n ? n.route : v.route)}</b><small>${esc(n ? n.dest : v.dest)} · giorno 1: ${esc(data(v.start + 'T12:00'))}</small>
     <p class="small">${v.persone ? (v.persone === 1 ? '1 persona' : v.persone + ' persone') : 'Persone non dette'}, ${v.citta ? 'da ' + esc(A.CITTA[v.citta]) : 'città non detta'}</p>
+    ${v.voli ? `<p class="small">Voli: ${[v.voli.arrivo && 'atterra ' + quando(v.voli.arrivo), v.voli.rientro && 'riparte ' + quando(v.voli.rientro)].filter(Boolean).map(esc).join(', ')}</p>` : ''}
     <p class="small">${v.flessibile ? 'Mese flessibile, ' : ''}${r.giorni} giorni, budget ${BUDGET[r.budget]}, clima ${CLIMA[r.clima]}, selvaggio ${r.selvaggio} su 5, fatica ${r.fatica} su 5</p>
     <p class="small mute">Creato il ${esc(data(d.creato))} · aperto il ${esc(data(d.aperto))}</p>
     <div class="row">${n ? `<a class="btn sec" href="?v=${esc(d.id)}">Apri</a>` : ''}<button class="btn ghost" type="button" data-via="${esc(d.id)}">Cancella per tutti</button></div></li>`;

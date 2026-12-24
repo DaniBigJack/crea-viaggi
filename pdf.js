@@ -94,6 +94,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, data, dat
   par(T.testo, { dopo: 2 });
   par(T.conosciuti, { dim: 9, col: GRIGIO });
   par(T.nota, { dim: 9, col: GRIGIO });
+  if (T.voli) { par({ t: T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli', b: 1 }, { dim: 9.5, dopo: .5 }); par([...T.voli.frasi, T.voli.conti].filter(Boolean).join(' '), { dim: 9, col: GRIGIO }); }
   par([{ t: 'Sul telefono, con mappa, storie e giochi:', b: 1 }, { t: link, col: BLU }], { dim: 9, url: link, dopo: 3 });
   // La mappa prende lo spazio che resta nella prima pagina
   const forma = mappa(mapSVG(), 10).ratio, mh = Math.min(FONDO - y, LARGO * forma), mw = mh / forma, m = mappa(mapSVG(Math.max(300, mw * 4.3)), 1500);   // nomi alti circa 3 mm
