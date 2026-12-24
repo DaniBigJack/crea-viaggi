@@ -107,8 +107,9 @@ Requests of the catalogue chat: `STATO-CATALOGO.md`, "Requests to the app chat".
 | Japan, the other small ones there | To do: "da ... a Amanohashidate" should be "ad"; `closed_days` and real times by public transport need new keys first. `leave_before` is already read |
 | 6 and 7 `variants`, "Altro aeroporto?" | To do |
 | `to_town` of the airports | To do: where the trip says "Da verificare: come andare in albergo senza auto", show it |
-| 9 and 11 where to sleep: area, parking, search link | To do |
-| 10 night near the airport with the airport's own `sleep` | To do. The data is in the catalogue since 24 December 2026. Now the app uses the nearest base, at most 60 minutes away |
+| 9 where to sleep: area, why, what to avoid, parking, when to book early | **Ready on branch `claude/project-thread-jrdpl4`, waiting for Daniele's yes.** See "Where to sleep" |
+| 11 search link of a booking site | Left out by Daniele for now (24 December 2026): the rules of the site have not been read yet |
+| 10 night near the airport with the airport's own `sleep` | **Ready, same branch as 9** |
 | The four small ones left under New Zealand | To do: phone on Italian time (`oggi()`), names twice on the simple map (check: the big map was corrected), book animals |
 
 How the flights work:
@@ -126,14 +127,22 @@ Good to know:
 
 - Many trips stay as written with a landing between 5:00 and about 14:00 and a take-off after about 14:00.
 - `is-ring-road` always loses the optional cave Víðgelmir when a landing time is typed (3 hours of driving at most on the landing day). `is-selvaggia` always needs one more night.
-- Early flights from Keflavík: the nearest base is Reykjavík, 52 minutes away, and the airport asks for 3 hours, so people get up in the night. The airport's `sleep` (Keflavík town) solves it: first thing to do of the next requests.
 - Checked on 24 December 2026: 390 and 320 px, light and dark, eight trips, PDFs looked at, rules on the emulator (60 of 60). Not on a real iPhone.
 
 The new database rules (`voli`, `variante`) were pasted by Daniele on 24 December 2026 and tried with a test trip on the real database.
 
 Decided by Daniele on 24 December 2026: the test with friends is cancelled, so new work about flights can be published again, with Daniele's ok each time. Order: trips without a car (requested for Japan), 9 and 10 (no booking links for now: their rules have not been read yet), 6 and 7, `to_town`.
 
-Next: the order above, in a new chat.
+### Where to sleep
+
+- `dormire()` in `componi.js` puts `letto` on each day with a base; `lettoRighe()` in `app.js` writes it, also for the PDF. The first night of a stay has everything, the next ones only the area and "come la notte prima". "Prima di partire" has the area and "Prenotare presto" too.
+- "Prenotate presto" only if one of the nights is in a month of `busy`. Otherwise nothing is said: `busy` unknown does not mean that there is room.
+- Parking only when the hire car is with them that night. No `sleep` = "non abbiamo ancora controllato".
+- The `sleep` of an airport is an extra bed, `notte-<code>`, made by `completa()` in `abbina.js` from `area` (its name is what comes before the first comma) and `ll`. It is in `D.bases`, never in `dest.bases`. Minutes from the airport are a wide estimate, at least 10. `strade()` in `voli.js` gives the driving times also for these beds.
+- When the bed must be near the airport: the nearest base, or the airport's area if they would reach the room after 22:00 or must be at the airport before 8:00 (section 3 of the proposal). The bed of the route stays, unless it is more than 40 minutes away and that flight means arriving after 22:00 or leaving before 5:00: so for early flights from Keflavík the last night is in Keflavík, not in Reykjavík. It never costs a place: losing fewer places comes first.
+- Compared with the version before, all 23 routes, landing or take-off at every hour (1,104 cases): 82 changed; none loses more places or stops working, and 23 lose fewer places, or work now and did not before.
+
+Next: 6 and 7 ("Altro aeroporto?"), then `to_town`.
 
 ## Requests to the other chat
 
