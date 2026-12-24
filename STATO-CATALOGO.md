@@ -25,11 +25,9 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 - `timezone` on a base, only when it differs from the destination. Nobody uses it yet: the first is Mexico.
 - The validator now also refuses a key with a wrong capital letter, and a time zone of a destination that is not a real name. Its note on the cost per day says what is missing for each route.
 
-**Closing days filled in**, only where our text and a source say it: `es-barranco-masca` `[1, 2, 7]`, `cr-museo-nazionale` `[1]`, `cr-sfere` `[1]`, and the draft `jp-cicogne` `[1]`. Their pages were opened again on 24 December 2026. Left out on purpose:
+**Closing days: found, not in the published catalogue yet.** The app cannot read `closed_days` and `timezone` yet; the app chat is doing it. The four places are ready in one commit: when the app can read them, `git cherry-pick 53a8a9b`, then `build.ps1` and the checks. They are only where our text and a source say it: `es-barranco-masca` `[1, 2, 7]`, `cr-museo-nazionale` `[1]`, `cr-sfere` `[1]`, and the draft `jp-cicogne` `[1]`. Their pages were opened again on 24 December 2026. Left out on purpose:
 - only in some months: `jp-nijo` (the palace, on Tuesdays), `al-gjiro` (Mondays from October to April: `al-pietra-e-acqua` goes there in October too), the Onufri museum in `al-kala`;
 - not certain, or not the whole place: `cr-manuel-antonio` (Monday or Tuesday, the sources disagree), `es-stelle` ("usually" not on Sundays), `jp-kinosaki` (each bath has its own day), one entrance of `cr-cahuita`.
-
-The app chat asked on 24 December 2026 (its message 20) to keep `closed_days` and `timezone` out of the **published** catalogue until the app reads them. If the prices go online first, take out the three lines `closed_days` in `blocchi.json` and put them back afterwards. The draft can stay: nobody sees it.
 
 **Prices in the catalogue**: Iceland, Western Norway, Croatia, southern Albania, copied from `strumenti/prezzi.json`, where the notes say how each one was made.
 
