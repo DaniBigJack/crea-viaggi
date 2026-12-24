@@ -25,6 +25,8 @@
   const inFila = async L => { for (const f of L) await carica(f); };   // l'ordine conta
   const json = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
   const q = new URLSearchParams(location.search), t = q.get('t'), v = q.get('v');
+  // Il codice di Google serve solo alla pagina di Daniele: nelle altre la regola in cima a index.html si stringe ai soli file del nostro sito
+  if (!q.has('daniele')) document.head.append(Object.assign(document.createElement('meta'), { httpEquiv: 'Content-Security-Policy', content: "script-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'" }));
   const cancellato = () => avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Se hai appena ricevuto il link, controlla che sia intero.');
   const nonTrovato = () => avviso('Viaggio non trovato', 'Il link è incompleto o sbagliato.');
   const errore = e => { console.error(e); avviso('Non riesco ad aprire il viaggio', 'Controlla la connessione e riprova.'); };
