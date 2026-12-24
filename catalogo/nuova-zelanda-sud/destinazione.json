@@ -527,7 +527,8 @@
       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771",
       "https://www.gov.uk/foreign-travel-advice/new-zealand/safety-and-security"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "border": true
   },
   "driving": {
     "rules": [
@@ -548,7 +549,8 @@
       "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/places-to-go/milford-sound-piopiotahi-area/milford-road-journey-tips/",
       "https://en.wikivoyage.org/wiki/Driving_in_New_Zealand"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "dark": null
   },
   "emergency": {
     "numbers": [
@@ -576,5 +578,6 @@
       "https://ambwellington.esteri.it/it/chi-siamo/contatti/"
     ],
     "checked_at": "2026-12-23"
-  }
+  },
+  "leave_before": [1, 2]
 }

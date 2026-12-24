@@ -446,7 +446,8 @@
       "https://www.viaggiaresicuri.it/find-country/country/CAN",
       "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit.html"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "border": true
   },
   "driving": {
     "rules": [
@@ -468,7 +469,8 @@
       "https://www.visitcostarica.com/sites/default/files/legacy/pdf/36_Seguridad%20para%20conductores%20v3.pdf",
       "https://en.wikivoyage.org/wiki/Costa_Rica"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "dark": "never"
   },
   "emergency": {
     "numbers": [

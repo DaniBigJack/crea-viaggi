@@ -116,7 +116,8 @@
       "https://island.is/en/entry-requirements-to-iceland",
       "https://www.gov.uk/foreign-travel-advice/iceland/health"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "border": false
   },
   "driving": {
     "rules": [
@@ -134,7 +135,8 @@
       "https://travel.gc.ca/destinations/iceland",
       "https://www.vegagerdin.is/en/the-transportation-system/the-road-system/roads/opening-of-mountain-roads"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "dark": null
   },
   "emergency": {
     "numbers": [["112", "Numero unico di emergenza"], ["1777", "Informazioni sulle strade"]],

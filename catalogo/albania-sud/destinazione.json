@@ -94,7 +94,8 @@
       "https://www.gov.uk/foreign-travel-advice/albania/entry-requirements",
       "https://www.gov.uk/foreign-travel-advice/albania/health"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "border": true
   },
   "driving": {
     "rules": [
@@ -106,7 +107,8 @@
       "Per il canyon dell'Osum si passa da Berat: le strade alternative hanno tratti sterrati."
     ],
     "sources": ["https://travel.gc.ca/destinations/albania", "https://www.albania-spirit.com/guides/driving-in-albania/"],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "dark": "avoid"
   },
   "emergency": {
     "numbers": [["112", "Numero unico di emergenza"], ["129", "Polizia"], ["127", "Ambulanza"], ["128", "Vigili del fuoco"]],

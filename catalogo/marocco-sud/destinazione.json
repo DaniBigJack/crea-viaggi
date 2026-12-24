@@ -450,7 +450,8 @@
       "https://www.gov.uk/foreign-travel-advice/morocco/entry-requirements",
       "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "border": true
   },
   "driving": {
     "rules": [
@@ -469,7 +470,8 @@
       "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security",
       "https://en.wikipedia.org/wiki/Speed_limits_in_Morocco"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-23",
+    "dark": "never"
   },
   "emergency": {
     "numbers": [
@@ -510,5 +512,6 @@
       "https://ambrabat.esteri.it/it/chi-siamo/la-rete-consolare/"
     ],
     "checked_at": "2026-12-23"
-  }
+  },
+  "utc_h": 0
 }
