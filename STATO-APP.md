@@ -92,7 +92,6 @@ Still to do:
 - For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
 - With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". Many people will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
-- Asked by the catalogue chat, still open (small, in `STATO-CATALOGO.md` under New Zealand): phone still on Italian time, book animals.
 
 ## Flights and nights
 
@@ -112,7 +111,7 @@ Requests of the catalogue chat: `STATO-CATALOGO.md`, "Requests to the app chat".
 | 9 where to sleep: area, why, what to avoid, parking, when to book early | **Online since 24 December 2026.** See "Where to sleep" |
 | 11 search link of a booking site | **Built, switched off.** See "Links to search and book" |
 | 10 night near the airport with the airport's own `sleep` | **Online since 24 December 2026** |
-| The four small ones left under New Zealand | To do: phone on Italian time (`oggi()`), names twice on the simple map (check: the big map was corrected), book animals |
+| The small ones under New Zealand, and 13 (small stops) | **Online since 24 December 2026** |
 
 How the flights work:
 
@@ -122,6 +121,7 @@ How the flights work:
 - The limits (`drive_h`, `drive_h_far`) use the minutes of `tempi.json`; the clock uses the same minutes times `slow`.
 - **Without a car** (needed by Japan): a train, bus or transfer between the airport and the town follows the flight, because the hour in the catalogue is only an example. After landing it leaves when people are out of the airport; before take-off it leaves as late as possible. The new hour is said and marked "Da verificare". Before 6:00 or after 21:00 (`wake`, `base_until`) the app says that it does not know if there is one, and never refuses the flight for this. Boats, ferries and flights keep their hour. One more night = a free day in the same town, so the rides stay as they are.
 - One day more or less than written is allowed. More nights: no.
+- **A small stop does not save a day** (request 13). The second and the last but one day cannot lose everything. A day also counts as lost when its main visit goes (the longest one that is not optional) and what stays lasts less than a quarter of it: then the flight "does not work" and one more night is offered. If one more night does not help either, the short day stays: better than nothing. With the same number of places lost, the shorter ones go (`svuota()` and `minuti()` in `voli.js`). Compared on 24 December 2026, 23 routes and 6 variants, 6,144 cases: no flight stopped working; in about 80 the longer visit now stays (Tirana and not the Llogara pass).
 - All the changes are said in Programma, in the PDF and, before creating, in the form.
 - `strumenti/prova-voli.js`: every route, month and hour, checked again with separate calculations, plus the examples of the proposal. A made-up trip by train is inside the file, so the cases without a car run also when the catalogue has none. About 20 seconds.
 
@@ -173,16 +173,25 @@ Asked by the overview chat (mailbox, messages 2, 3 and 5). **Online: "Cerca i vo
 - **Google Flights** has no partner and no commission (`commissione: false`), so it does not wait for the lawyer. Daniele tried the pattern on a computer on 24 December 2026: Italian, euros, right airports and dates. Google does not document it, so it can stop working: the words near the link then still say what to type. It opens for one adult, and the words say so.
 - Where: in "Avete già i voli?", until both times are written, and in the things to book of a trip, also in the PDF. Without a city the form invites to choose it; a trip already created without a city has no link.
 - The outward date is the day people leave Italy. With two possible dates (`leave_before`: New Zealand) there are two links. A landing in the night, before 5:00, means leaving the evening before.
-- **Return from another airport** (some routes and variants in Norway and New Zealand): no link yet. `solo_andata` waits for the words for a one-way search, to be tried by Daniele: then two links appear by themselves, there and back. A pattern that cannot say the return airport is never used for these trips.
-- Milan searches from Malpensa and Rome from Fiumicino (`CODICI` and `AEROPORTO` in `abbina.js`, codes checked on the OurAirports list), and the words say it. The codes of the whole city, `MIL` and `ROM`, were not tried.
+- **Return from another airport** (some routes and variants in Norway and New Zealand): one link for each flight, one way (`solo_andata`, words tried by Daniele on 24 December 2026). A pattern that cannot say the return airport is never used for these trips.
+- Milan uses `MIL`, the whole city: Daniele tried it and it works, but it is not proven that Linate and Bergamo are in the search. So the app promises no list and asks people to look at the airport of the flight (`PIU_AEROPORTI`). Rome searches from Fiumicino and says so (`AEROPORTO`): `ROM` was not tried yet. Bergamo is a separate choice. The codes are in `CODICI` in `abbina.js`, checked on the OurAirports list.
 - **Partners, all off:** `hotel` under "Dove dormire" has its place, one search for each stay (all the nights in a row in the same bed), also in the PDF. `auto`, `biglietti` and `esim` have only their row. "Se prenotate da qui, Daniele può ricevere una commissione." is written next to every link that does not say `commissione: false`. That the price does not change may be added only after reading it in the programme's conditions.
 - `componi.js` puts only the data in the trip (`letto.cerca`, and `volo` in the first thing to book), so a change in `config.js` also works for trips already created.
 - Nothing leaves the phone before the tap, and the address never has the code of the trip.
 - Before switching a partner on: Daniele closes the question of the commissions; the pattern comes from a test link of the account page, never guessed; try 12 people, special letters, a real phone; add it to the privacy page (phase 5).
-- Checked on 24 December 2026: `prova-componi.js` 90 of 90 (all the areas for 1 and 12 people, thousands of stays, the flights of all routes and variants), `prova-voli.js` all, `prova-abbina.js` 22 of 22; 930 trips compared with the version before: the same, except these links. At 390 and 320 px, light and dark: form, trip, PDF. Not tried from here: what Google shows (blocked), a real iPhone.
+- Checked on 24 December 2026: `prova-componi.js` 91 of 91 (all the areas for 1 and 12 people, thousands of stays, the flights of all routes and variants), `prova-voli.js` all, `prova-abbina.js` 22 of 22; 930 trips compared with the version before: the same, except these links. At 390 and 320 px, light and dark: form, trip, PDF. Not tried from here: what Google shows (blocked), a real iPhone.
 - Comparison of flight search services (24 December 2026): in the mailbox, `per-panoramica.md`. The free link is the base line; Daniele decides if to ask for more.
 
-Next, agreed with the overview chat: request 13 (a small stop must not push out the main visit of a day), then the small ones of Japan and New Zealand. `closed_days` waits for the format.
+### Small ones of New Zealand and Japan
+
+Online since 24 December 2026:
+
+- `realToday()` in `app.js` is the date of the place, not of the phone (`utc_h` for Morocco): a phone still on Italian time shows the right day. The weather and the calendar file follow the same clock.
+- The simple map of a day writes a name once when a stop has the name of the town of the night.
+- The back of the book has a **kiwi** too: the catalogue can write `"k": "kiwi"`. The animals are `aquila`, `alce`, `bue`, `volpe`, `pulcinella`, `dalmata`, `kiwi`. An unknown name no longer breaks the book: the rune goes there, without the sentence.
+- "ad" before a word that starts with "a" was already online.
+
+Next, decided by the overview chat (mailbox, message 6): the privacy page of phase 5, shown to Daniele before it goes online; then the final security check. AI trips stay paused. `closed_days` waits for the format.
 
 ## Requests to the other chat
 

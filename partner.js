@@ -26,7 +26,7 @@
   }
   const giorno = s => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(/^1 /, '1° ');
   // Accanto ai link: che cosa è già scritto nella ricerca, che cosa si trova di là e, salvo dove non ce n'è, la commissione
-  const spiega = (tipo, dati, L, tabella = root.PARTNER) => { const p = tabella[tipo]; return [dati.detto + (L[0].persone ? `, ${dati.persone === 1 ? '1 persona' : dati.persone + ' persone'}.` : '.'), p.nota, p.commissione === false ? '' : NOTA].filter(Boolean).join(' '); };
+  const spiega = (tipo, dati, L, tabella = root.PARTNER) => { const p = tabella[tipo]; return [dati.detto + (L[0].persone ? `, ${dati.persone === 1 ? '1 persona' : dati.persone + ' persone'}.` : '.'), dati.avviso, p.nota, p.commissione === false ? '' : NOTA].filter(Boolean).join(' '); };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function html(tipo, dati) {

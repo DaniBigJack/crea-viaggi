@@ -56,6 +56,7 @@
   function cercaVoli(dest, route, { citta, persone = 2 }, start, atterra, riparte) {
     const a = route.airport, rientro_da = route.airport_out || a, da = A.CODICI[citta], prima = anticipo(dest, atterra), nome = c => dest.airports.find(x => x.code === c).name;
     return { da, a, rientro_da, andate: prima ? prima.map(n => piu(atterra, -n)).sort() : [start], ritorno: riparte, persone,
+      ...(A.PIU_AEROPORTI.includes(citta) ? { avviso: `${A.CITTA[citta]} ha più aeroporti: guardate quale usa il volo.` } : {}),
       detto: `${da ? `Da ${A.AEROPORTO[citta] || A.CITTA[citta]} a` : 'A'}${A.prepA(nome(a)).slice(1)} ${nome(a)}, andata ${partenza(dest, atterra) || con('il', start)}, ritorno${rientro_da === a ? '' : ' da ' + nome(rientro_da)} ${con('il', riparte)}` };
   }
 
