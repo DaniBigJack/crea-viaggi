@@ -128,8 +128,13 @@
         -45.45,
         167.15
       ],
+      "book_days_before": 42,
       "text": "Il fiordo silenzioso: barca, bus su un passo e altra barca, quasi sette ore. Da verificare: la strada di Wilmot Pass era a una corsia dopo le piogge di dicembre 2026.",
-      "level": "researched"
+      "level": "researched",
+      "sources": [
+        "https://www.realnz.com/en/blog/best-day-trips-from-queenstown/"
+      ],
+      "checked_at": "2026-12-24"
     },
     {
       "id": "nz-elicottero-franz",
