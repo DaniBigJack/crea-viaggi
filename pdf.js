@@ -79,8 +79,8 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, pr
   }
   const titolo = (t, dim = 16) => { posto(dim + 12); y += 4; par({ t, f: 'titoli' }, { dim, col: BLU, dopo: 2.5 }); };
   const punti = L => L.forEach(p => { posto(6); doc.setFillColor(ARANCIO); doc.circle(MX + 1.2, y + 3, .7, 'F'); par(p, { x: MX + 5, w: LARGO - 5, dopo: 1.2 }); });
-  // Il link a un sito partner, solo se è acceso (partner.js)
-  const cerca = (tipo, dati, x, w) => { const l = dati && window.Partner?.link(tipo, dati); if (l) par([{ t: l.testo + '.', b: 1, col: BLU, url: l.url }, { t: `${dati.detto} ${Partner.NOTA}`, col: GRIGIO }], { x, w, dim: 9, dopo: 1 }); };
+  // I link per cercare e prenotare, solo se sono accesi (partner.js)
+  const cerca = (tipo, dati, x, w) => { const L = dati && window.Partner?.links(tipo, dati) || []; if (L.length) par([...L.map(l => ({ t: l.testo + '.', b: 1, col: BLU, url: l.url })), { t: Partner.spiega(tipo, dati, L), col: GRIGIO }], { x, w, dim: 9, dopo: 1 }); };
   const caselle = L => L.forEach(([, a, b, c]) => { posto(11); doc.setDrawColor(GRIGIO); doc.setLineWidth(.3); doc.rect(MX, y + 1, 3.6, 3.6); par({ t: a, b: 1 }, { x: MX + 7, w: LARGO - 7, dopo: b ? 0 : 2 }); par(b, { x: MX + 7, w: LARGO - 7, dim: 9, col: GRIGIO, dopo: c ? .5 : 2 }); if (c) { cerca('volo', c.volo, MX + 7, LARGO - 7); y += 1.5; } });
 
   // ——— copertina ———

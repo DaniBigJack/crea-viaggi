@@ -265,7 +265,7 @@ function optBox(o) {
   <div class="rsvp" role="group" aria-label="La fate?">${[['si', 'Sì'], ['forse', 'Forse'], ['no', 'No']].map(([v, t]) => `<button type="button" class="${v}" data-act="opz" data-opt="${esc(o.id)}" data-v="${v}" aria-pressed="${scelta(o.id) === v}">${t}</button>`).join('')}</div>
   <p class="alt">${esc(o.alt)}</p></div>`;
 }
-// I link ai siti dei partner: si vedono solo se sono accesi in config.js
+// I link per cercare e prenotare: si vedono solo se sono accesi in config.js
 const cercaHTML = (tipo, dati) => dati && window.Partner ? Partner.html(tipo, dati) : '';
 // Sotto la notte: la zona dove cercare da dormire. I pezzi [etichetta, testo] li usa anche il PDF. Manca nel viaggio d'esempio
 const lettoRighe = l => l.manca ? [['Dove dormire:', 'non abbiamo ancora controllato quale zona conviene.']] : [

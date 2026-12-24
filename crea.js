@@ -248,11 +248,14 @@ function orariVoli() {
   return Object.keys(v).length ? v : null;
 }
 const perVoli = start => ({ days: prova.o.days, tolte: prova.o.tolte, route: prova.route, D: prova.D, tempi: prova.tempi, regole: cat.regole, start });
-// "Cerca i voli", con quello che si è già scritto nel modulo. Si vede solo se il sito partner è acceso in config.js e finché manca un orario
+// "Cerca i voli", con quello che si è già scritto nel modulo. Si vede solo se è acceso in config.js e finché manca un orario
 function cerca() {
   const q = box.querySelector('#cercavoli'); if (!q) return;
   const g = campo('parti'), serve = prova.date.includes(primoGiorno()) && !(campo('atterra') && campo('decolla'));
-  q.innerHTML = serve ? Partner.html('volo', C.cercaVoli(prova.D.dest, prova.route, chi, g, campo('riparti') || ultimoGiorno())) : '';
+  const x = serve && C.cercaVoli(prova.D.dest, prova.route, chi, primoGiorno(), g, campo('riparti') || ultimoGiorno());
+  // Senza città non c'è ricerca: si invita a sceglierla, se poi il link ci sarebbe
+  q.innerHTML = !x ? '' : x.da ? (h => h && h + '<p class="small"><b>Avete scelto?</b> Scrivete qui sotto gli orari: il viaggio si adatta.</p>')(Partner.html('volo', x))
+    : Partner.links('volo', { ...x, da: 'XXX' }).length ? '<p class="small">Per cercare i voli da qui, scegliete sopra la città da cui partite.</p>' : '';
 }
 let esito = null;   // l'ultimo risultato: null = non ci sono orari da guardare
 function voli() {

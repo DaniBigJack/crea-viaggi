@@ -51,13 +51,12 @@
   }
 
   // Quello che serve ai siti per cercare (partner.js), e "detto": le stesse cose in parole, accanto al link. Senza il numero di persone si cerca per 2, come propone il modulo
-  const inQuanti = n => n === 1 ? '1 persona' : n + ' persone';
-  const cercaLetto = (cerca, arrivo, partenza, persone = 2) => ({ cerca, arrivo, partenza, persone, detto: `${Maiu(con('dal', arrivo))} ${con('al', partenza)}, ${inQuanti(persone)}.` });
-  // atterra e riparte: le date del posto. Si parte dall'Italia nella prima delle date possibili: meglio arrivare una notte prima che perdere il giorno 1
-  function cercaVoli(dest, route, { citta, persone = 2 }, atterra, riparte) {
-    const a = route.airport, rientro_da = route.airport_out || a, da = A.CODICI[citta], andata = piu(atterra, -Math.max(0, ...(anticipo(dest, atterra) || []))), nome = c => dest.airports.find(x => x.code === c).name;
-    return { da, a, rientro_da, andata, ritorno: riparte, persone,
-      detto: `${da ? `Da ${A.CITTA[citta]} a` : 'A'}${A.prepA(nome(a)).slice(1)} ${nome(a)} ${con('il', andata)}, ritorno${rientro_da === a ? '' : ' da ' + nome(rientro_da)} ${con('il', riparte)}, ${inQuanti(persone)}.` };
+  const cercaLetto = (cerca, arrivo, partenza, persone = 2) => ({ cerca, arrivo, partenza, persone, detto: `${Maiu(con('dal', arrivo))} ${con('al', partenza)}` });
+  // start: il giorno 1. atterra e riparte: le date del posto. andate: quando si parte dall'Italia, anche due date per le mete lontane. Chi atterra di notte è partito la sera prima, cioè il giorno 1
+  function cercaVoli(dest, route, { citta, persone = 2 }, start, atterra, riparte) {
+    const a = route.airport, rientro_da = route.airport_out || a, da = A.CODICI[citta], prima = anticipo(dest, atterra), nome = c => dest.airports.find(x => x.code === c).name;
+    return { da, a, rientro_da, andate: prima ? prima.map(n => piu(atterra, -n)).sort() : [start], ritorno: riparte, persone,
+      detto: `${da ? `Da ${A.AEROPORTO[citta] || A.CITTA[citta]} a` : 'A'}${A.prepA(nome(a)).slice(1)} ${nome(a)}, andata ${partenza(dest, atterra) || con('il', start)}, ritorno${rientro_da === a ? '' : ' da ' + nome(rientro_da)} ${con('il', riparte)}` };
   }
 
   // Minuti e km in auto di ogni giorno, con le stesse regole del validatore (Move-To in valida.ps1)
@@ -208,7 +207,7 @@
     }
     const ultima = inAuto.lastIndexOf(true), prima = inAuto.indexOf(true), quando = (x, z) => `${Maiu(con('dal', giorno(x)))} ${con('al', giorno(z))}`;
     const todo = [
-      ['volo', VA && VR ? 'Ricontrollare gli orari dei voli' : 'Prenotare i voli', `${via ? `Partenza dall'Italia ${via}, arrivo` : 'Arrivo'} ${A.prepA(arrivo.name)} ${arrivo.name} ${con('il', atterra)}${quando1(VA)}, rientro da ${rientro.name} ${con('il', v.voli?.rientro?.slice(0, 10) || giorno(N - 1))}${quando1(VR)}${quanti ? ', ' + quanti : ''}.${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`, ...(VA && VR ? [] : [{ volo: cercaVoli(d0, route, v, atterra, v.voli?.rientro?.slice(0, 10) || giorno(N - 1)) }])],
+      ['volo', VA && VR ? 'Ricontrollare gli orari dei voli' : 'Prenotare i voli', `${via ? `Partenza dall'Italia ${via}, arrivo` : 'Arrivo'} ${A.prepA(arrivo.name)} ${arrivo.name} ${con('il', atterra)}${quando1(VA)}, rientro da ${rientro.name} ${con('il', v.voli?.rientro?.slice(0, 10) || giorno(N - 1))}${quando1(VR)}${quanti ? ', ' + quanti : ''}.${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`, ...(VA && VR ? [] : [{ volo: cercaVoli(d0, route, v, inizio, atterra, v.voli?.rientro?.slice(0, 10) || giorno(N - 1)) }])],
       ...(d0.entry ? [] : [['ingresso', 'Controllare le regole d\'ingresso', `${d0.country}: documenti, visto, salute e sicurezza su viaggiaresicuri.it`]]),
       ...(prima < 0 ? [] : [['auto', a.days.some((d, i) => G[i].modo === '4x4') ? 'Prenotare il 4x4' : 'Prenotare l\'auto', quando(prima, ultima) + (v.persone > 3 ? `, con posto per ${quanti} e i bagagli` : '')]]),
       ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided'))]] : []),

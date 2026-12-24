@@ -8,8 +8,9 @@
   const prepA = s => /^[aàáâåä]/i.test(s) ? 'ad' : 'a';
   // Le città da cui si può partire: quelle con un aeroporto da cui di solito si vola, da nord a sud
   const CITTA = { torino: 'Torino', milano: 'Milano', bergamo: 'Bergamo', venezia: 'Venezia', verona: 'Verona', bologna: 'Bologna', firenze: 'Firenze', pisa: 'Pisa', roma: 'Roma', napoli: 'Napoli', bari: 'Bari', brindisi: 'Brindisi', 'lamezia-terme': 'Lamezia Terme', olbia: 'Olbia', cagliari: 'Cagliari', palermo: 'Palermo', catania: 'Catania' };
-  // I codici per cercare i voli (partner.js). Milano e Roma hanno quello della città, che vale per tutti i loro aeroporti
-  const CODICI = { torino: 'TRN', milano: 'MIL', bergamo: 'BGY', venezia: 'VCE', verona: 'VRN', bologna: 'BLQ', firenze: 'FLR', pisa: 'PSA', roma: 'ROM', napoli: 'NAP', bari: 'BRI', brindisi: 'BDS', 'lamezia-terme': 'SUF', olbia: 'OLB', cagliari: 'CAG', palermo: 'PMO', catania: 'CTA' };
+  // I codici per cercare i voli (partner.js). A Milano e Roma si cerca dall'aeroporto più grande, e lo si dice (AEROPORTO)
+  const CODICI = { torino: 'TRN', milano: 'MXP', bergamo: 'BGY', venezia: 'VCE', verona: 'VRN', bologna: 'BLQ', firenze: 'FLR', pisa: 'PSA', roma: 'FCO', napoli: 'NAP', bari: 'BRI', brindisi: 'BDS', 'lamezia-terme': 'SUF', olbia: 'OLB', cagliari: 'CAG', palermo: 'PMO', catania: 'CTA' };
+  const AEROPORTO = { milano: 'Milano Malpensa', roma: 'Roma Fiumicino' };
   const fascia = (v, [a, b], sopra) => sopra ? (v < a ? 0 : v < b ? 1 : 2) : (v <= a ? 0 : v <= b ? 1 : 2);
   const fasciaBudget = (eur, R) => eur == null ? null : fascia(eur, R.budget_day_eur);          // 0 basso, 1 medio, 2 alto
   const fasciaClima = (tmax, R) => fascia(tmax, R.tmax_c, true);                                // 0 freddo, 1 mite, 2 caldo
@@ -166,6 +167,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, CITTA, CODICI, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, quasi, carica, completa, nomePassaggio };
+  const api = { MESI, aMese, prepA, CITTA, CODICI, AEROPORTO, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, quasi, carica, completa, nomePassaggio };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

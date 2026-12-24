@@ -7,15 +7,22 @@ window.FIREBASE = {
   appId: '1:147300101739:web:798929a7c20471d9ab0b2e'
 };
 
-// I link ai siti dei partner (partner.js). Un link per ogni bisogno, mai un elenco di marche. Riga spenta o senza indirizzo = nell'app non si vede niente.
+// I link ai siti dove si cerca e si prenota (partner.js). Un link per ogni bisogno, mai un elenco di marche. Riga spenta o senza indirizzo = nell'app non si vede niente.
 // url: l'indirizzo della ricerca, con {pezzi} da riempire. Può essere un elenco: vale il primo che va bene. via: l'indirizzo del partner che porta lì, con {link} al posto della ricerca. Numeri pubblici sì, token e chiavi mai.
 //   hotel: {cerca} le parole del catalogo, {arrivo} {partenza} le notti, {persone}
-//   volo: {da} la città italiana, {a} dove si atterra, {rientro_da} da dove si riparte (codici a tre lettere), {andata} {ritorno} le date, {persone}
+//   volo: {da} l'aeroporto italiano, {a} dove si atterra, {rientro_da} da dove si riparte (codici a tre lettere), {andata} {ritorno} le date, {persone}
 //   Le date sono 2027-06-12; per un'altra forma {andata:GGMM}, {arrivo:GG/MM/AAAA}
-// auto, biglietti ed esim non hanno ancora un posto nell'app. Prima di accenderne una serve la parola di Daniele (STATO-APP.md, "Partner links").
+// solo_andata, per i voli: come si cerca un volo solo, quando si riparte da un altro aeroporto. Vuoto = in quei viaggi non c'è link.
+// nota: due parole su quello che si trova di là. commissione: false solo se Daniele non riceve niente; altrimenti accanto al link si dice.
+// auto, biglietti ed esim non hanno ancora un posto nell'app. Prima di accendere un partner serve la parola di Daniele (STATO-APP.md, "Links to search and book").
+// Google Voli: nessun partner e nessuna commissione. Questo indirizzo Google non lo spiega da nessuna parte: provato da Daniele il 24 dicembre 2026, può smettere di funzionare.
 window.PARTNER = {
   hotel: { attivo: false, testo: 'Cerca su Booking.com', url: '', via: '' },
-  volo: { attivo: false, testo: 'Cerca i voli', url: '', via: '' },
+  volo: {
+    attivo: true, testo: 'Cerca i voli', commissione: false,
+    url: 'https://www.google.com/travel/flights?q=Flights%20from%20{da}%20to%20{a}%20on%20{andata}%20through%20{ritorno}&hl=it&curr=EUR', solo_andata: '', via: '',
+    nota: 'Si apre Google Voli per una persona: il numero si cambia lì. Se la pagina è vuota, scrivete lì le stesse città e date, o riprovate più avanti.'
+  },
   auto: { attivo: false, testo: 'Cerca l\'auto', url: '', via: '' },
   biglietti: { attivo: false, testo: 'Cerca i biglietti', url: '', via: '' },
   esim: { attivo: false, testo: 'Cerca una eSIM', url: '', via: '' }

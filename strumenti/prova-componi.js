@@ -82,16 +82,22 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
 
   // I link ai siti dei partner. Gli indirizzi qui sotto sono finti: quelli veri stanno solo in config.js
   const P = require('../partner.js'), casa = {}; require('vm').runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'config.js'), 'utf8'), { window: casa });
-  const TIPI = ['hotel', 'volo', 'auto', 'biglietti', 'esim'], pieno = { cerca: 'x', arrivo: '2027-06-01', partenza: '2027-06-02', persone: 2, da: 'ROM', a: 'KEF', rientro_da: 'KEF', andata: '2027-06-01', ritorno: '2027-06-08' };
-  prova('partner: in config.js ci sono tutti i tipi, e una riga accesa ha un indirizzo che funziona', TIPI.join() === Object.keys(casa.PARTNER).join() && TIPI.every(k => { const p = casa.PARTNER[k], l = P.link(k, pieno, casa.PARTNER); return typeof p.attivo === 'boolean' && p.testo && (p.attivo ? l : l === null); }), casa.PARTNER);
+  const TIPI = ['hotel', 'volo', 'auto', 'biglietti', 'esim'], pieno = { cerca: 'x', arrivo: '2027-06-01', partenza: '2027-06-02', persone: 2, da: 'FCO', a: 'KEF', rientro_da: 'KEF', andate: ['2027-06-01'], ritorno: '2027-06-08', detto: 'Prova' }, primoLink = (...x) => P.links(...x)[0] || null;
+  prova('partner: in config.js ci sono tutti i tipi, e una riga accesa ha un indirizzo che funziona', TIPI.join() === Object.keys(casa.PARTNER).join() && TIPI.every(k => { const p = casa.PARTNER[k], l = primoLink(k, pieno, casa.PARTNER); return typeof p.attivo === 'boolean' && p.testo && (p.attivo ? l : l === null); }), casa.PARTNER);
   const riga = (url, altro) => ({ hotel: { attivo: true, testo: 'Cerca', url, ...altro }, volo: { attivo: true, testo: 'Cerca', url, ...altro } }), HO = 'https://hotel.example/s?ss={cerca}&in={arrivo}&out={partenza}&n={persone}', VO = 'https://voli.example/s?da={da}&a={a}&g={andata}&r={ritorno}&n={persone}', VO2 = VO + '&rda={rientro_da}';
-  prova('  spento, senza indirizzo, a metà o non https: nessun link', [riga(HO, { attivo: false }), riga(''), riga([]), riga(undefined), {}, undefined, riga(HO + '&x={altro}'), riga(HO + '&x={}'), riga('http://hotel.example/{cerca}'), riga('javascript:{cerca}')].every(t => P.link('hotel', pieno, t) === null) && P.link('hotel', { ...pieno, cerca: '' }, riga(HO)) === null && P.link('hotel', undefined, riga(HO)) === null);
-  prova('  le date nella forma che vuole il sito', P.link('volo', pieno, riga('https://voli.example/{da}{andata:GGMM}{a}{ritorno:GGMM}?x={andata:GG/MM/AAAA}&y={andata:AAMMGG}')).url === 'https://voli.example/ROM0106KEF0806?x=01%2F06%2F2027&y=270601', P.link('volo', pieno, riga('https://voli.example/{da}{andata:GGMM}{a}{ritorno:GGMM}?x={andata:GG/MM/AAAA}&y={andata:AAMMGG}')));
-  const dentro = P.link('hotel', { ...pieno, cerca: "N'Kob & Përmet, 100% (Vík)" }, riga(HO, { via: 'https://partner.example/r?id=1&u={link}' })).url;
+  prova('  spento, senza indirizzo, a metà o non https: nessun link', [riga(HO, { attivo: false }), riga(''), riga([]), riga(undefined), {}, undefined, riga(HO + '&x={altro}'), riga(HO + '&x={}'), riga('http://hotel.example/{cerca}'), riga('javascript:{cerca}')].every(t => primoLink('hotel', pieno, t) === null) && primoLink('hotel', { ...pieno, cerca: '' }, riga(HO)) === null && primoLink('hotel', undefined, riga(HO)) === null);
+  prova('  le date nella forma che vuole il sito', primoLink('volo', pieno, riga('https://voli.example/{da}{andata:GGMM}{a}{ritorno:GGMM}?x={andata:GG/MM/AAAA}&y={andata:AAMMGG}')).url === 'https://voli.example/FCO0106KEF0806?x=01%2F06%2F2027&y=270601', primoLink('volo', pieno, riga('https://voli.example/{da}{andata:GGMM}{a}{ritorno:GGMM}?x={andata:GG/MM/AAAA}&y={andata:AAMMGG}')));
+  const dentro = primoLink('hotel', { ...pieno, cerca: "N'Kob & Përmet, 100% (Vík)" }, riga(HO, { via: 'https://partner.example/r?id=1&u={link}' })).url;
   prova('  passando dal sito del partner, la ricerca arriva intera', !/['()]/.test(dentro) && new URL(new URL(dentro).searchParams.get('u')).searchParams.get('ss') === "N'Kob & Përmet, 100% (Vík)", dentro);
-  const open = { ...pieno, rientro_da: 'BGO' };
-  prova('  si riparte da un altro aeroporto: solo un modello che lo dice', P.link('volo', open, riga(VO)) === null && new URL(P.link('volo', open, riga([VO, VO2])).url).searchParams.get('rda') === 'BGO' && !P.link('volo', pieno, riga([VO, VO2])).url.includes('rda'));
-  prova('  senza città: il modello che non la chiede, o niente', P.link('volo', { ...pieno, da: undefined }, riga(VO)) === null && P.link('volo', { ...pieno, da: undefined }, riga([VO, 'https://voli.example/s?a={a}'])).url === 'https://voli.example/s?a=KEF');
+  const open = { ...pieno, rientro_da: 'BGO' }, singolo = { solo_andata: 'https://voli.example/s?da={da}&a={a}&g={andata}' }, cerca = (...x) => P.links(...x).map(l => l.testo + ' ' + new URL(l.url).search);
+  prova('  si riparte da un altro aeroporto: solo un modello che lo dice', primoLink('volo', open, riga(VO)) === null && new URL(primoLink('volo', open, riga([VO, VO2])).url).searchParams.get('rda') === 'BGO' && !primoLink('volo', pieno, riga([VO, VO2])).url.includes('rda'));
+  prova('  o, se il sito cerca un volo solo, uno all\'andata e uno al ritorno', cerca('volo', open, riga(VO, singolo)).join() === 'Volo di andata: 1° giugno ?da=FCO&a=KEF&g=2027-06-01,Volo di ritorno: 8 giugno ?da=BGO&a=FCO&g=2027-06-08' && !cerca('volo', { ...open, da: undefined }, riga(VO, singolo)).length && cerca('volo', pieno, riga(VO, singolo)).length === 1, cerca('volo', open, riga(VO, singolo)));
+  const lontano = { ...pieno, andate: ['2027-05-30', '2027-05-31'] };
+  prova('  due date possibili: una ricerca per ognuna', cerca('volo', lontano, riga(VO)).join() === 'Cerca: 30 maggio ?da=FCO&a=KEF&g=2027-05-30&r=2027-06-08&n=2,Cerca: 31 maggio ?da=FCO&a=KEF&g=2027-05-31&r=2027-06-08&n=2', cerca('volo', lontano, riga(VO)));
+  const accanto = (url, altro) => { const t = riga(url, altro); return P.spiega('volo', pieno, P.links('volo', pieno, t), t); };
+  prova('  la commissione si dice sempre, salvo dove non c\'è; le persone solo se il sito le riceve', accanto(VO) === 'Prova, 2 persone. ' + P.NOTA && accanto('https://voli.example/{a}', { commissione: false, nota: 'Nota.' }) === 'Prova. Nota.', [accanto(VO), accanto('https://voli.example/{a}', { commissione: false, nota: 'Nota.' })]);
+  prova('  Google Voli: l\'indirizzo provato da Daniele, e nessun partner acceso', primoLink('volo', { ...pieno, da: 'MXP', andate: ['2027-04-10'], ritorno: '2027-04-17' }, casa.PARTNER)?.url === 'https://www.google.com/travel/flights?q=Flights%20from%20MXP%20to%20KEF%20on%202027-04-10%20through%202027-04-17&hl=it&curr=EUR' && casa.PARTNER.volo.commissione === false && TIPI.every(k => k === 'volo' || !casa.PARTNER[k].attivo), casa.PARTNER.volo);
+  prova('  senza città: il modello che non la chiede, o niente', primoLink('volo', { ...pieno, da: undefined }, riga(VO)) === null && primoLink('volo', { ...pieno, da: undefined }, riga([VO, 'https://voli.example/s?a={a}'])).url === 'https://voli.example/s?a=KEF');
   prova('  ogni città da cui si parte ha il suo codice', Object.keys(A.CITTA).every(c => /^[A-Z]{3}$/.test(A.CODICI[c])) && new Set(Object.values(A.CODICI)).size === Object.keys(A.CITTA).length && Object.keys(A.CODICI).length === Object.keys(A.CITTA).length, A.CODICI);
 
   // Tutto il catalogo: le parole di ogni zona, le notti di ogni viaggio, gli aeroporti di ogni variante
@@ -99,12 +105,12 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   for (const { id: d } of cat.destinazioni) {
     const F0 = await file(d), no = m => guaiP.add(d + ' ' + m);
     for (const s of [...Object.values(F0.D.bases), ...F0.D.dest.airports].map(x => x.sleep?.search).filter(Boolean)) for (const persone of [1, 12]) {
-      zone++; const q = new URL(P.link('hotel', { cerca: s, arrivo: '2027-12-30', partenza: '2028-01-02', persone }, riga(HO)).url).searchParams;
+      zone++; const q = new URL(primoLink('hotel', { cerca: s, arrivo: '2027-12-30', partenza: '2028-01-02', persone }, riga(HO)).url).searchParams;
       if (q.get('ss') !== s || q.get('in') !== '2027-12-30' || q.get('out') !== '2028-01-02' || q.get('n') !== String(persone)) no('zona ' + s);
     }
-    for (const [y, variante] of F0.D.routes.flatMap(y => [[y], ...(y.variants || []).map(w => [A.variante(y, F0.D, w.id), w.id])])) for (const mese of new Set([y.months[0], y.months.at(-1), ...y.months.filter(m => m === 12)])) for (const persone of [undefined, 1, 12]) {
+    for (const [y, variante] of F0.D.routes.flatMap(y => [[y], ...(y.variants || []).map(w => [A.variante(y, F0.D, w.id), w.id])])) for (const mese of new Set([y.months[0], y.months.at(-1), ...y.months.filter(m => m === 12)])) for (const persone of [undefined, 12]) {
       const r = { mese, giorni: y.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, L = C.partenze(y, F0.D, r, '2026-12-23', R), start = L.at(-1), n = y.days.length - 1; if (!start) continue;
-      for (const voli of [undefined, { arrivo: start + 'T21:30' }, { rientro: C.piu(start, n + 1) + 'T08:30' }, { arrivo: start + 'T12:00', rientro: C.piu(start, n) + 'T15:00' }]) {
+      for (const voli of [undefined, { arrivo: start + 'T21:30' }, { arrivo: C.piu(start, 1) + 'T00:40' }, { rientro: C.piu(start, n + 1) + 'T08:30' }, { arrivo: start + 'T12:00', rientro: C.piu(start, n) + 'T15:00' }]) {
         const t = C.componi('codicesegreto', V.pulito({ dest: d, route: y.id, start, variante, voli, persone, citta: 'roma', r }), F0), chi = `${y.id} ${variante || ''} ${JSON.stringify(voli)}: `;
         // Ogni notte sta in una ricerca sola, e la ricerca finisce quando si cambia letto
         t.days.forEach((g, i) => {
@@ -113,19 +119,19 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
           if (prima ? k : !k) return no(chi + 'ricerca doppia o mancante, giorno ' + (i + 1));
           if (prima) return; soste++;
           let z = i; while (t.days[z].base === g.base) z++;
-          const u = P.link('hotel', k, riga(HO)).url, q = new URL(u).searchParams;
+          const u = primoLink('hotel', k, riga(HO)).url, q = new URL(u).searchParams;
           if (q.get('in') !== g.d || q.get('out') !== t.days[z].d || q.get('n') !== String(persone || 2) || !q.get('ss') || u.includes('codicesegreto')) no(chi + 'notti ' + u);
         });
         const x = t.todo[0][3]?.volo, tutti = t.voli && !t.voli.guaio && voli.arrivo && voli.rientro;
         if (tutti ? x : !x) { no(chi + 'voli da cercare'); continue; } if (tutti) continue;
-        const q = new URL(P.link('volo', x, riga(VO2)).url).searchParams, prima = Math.max(0, ...(C.anticipo(F0.D.dest, start) || []));
-        if (q.get('da') !== 'ROM' || q.get('a') !== y.airport || q.get('rda') !== (y.airport_out || y.airport) || C.piu(q.get('g'), prima) !== (voli?.arrivo?.slice(0, 10) || t.start) || q.get('r') !== (voli?.rientro?.slice(0, 10) || t.end) || q.get('n') !== String(persone || 2)) no(chi + 'voli ' + q);
+        const L = P.links('volo', x, riga(VO2)).map(l => new URL(l.url).searchParams), prima = (C.anticipo(F0.D.dest, start) || [0]).slice().sort().reverse(), atterra = voli?.arrivo?.slice(0, 10) || t.start;
+        if (L.length !== prima.length || L.some((q, i) => q.get('da') !== 'FCO' || q.get('a') !== y.airport || q.get('rda') !== (y.airport_out || y.airport) || C.piu(q.get('g'), prima[i]) !== (atterra > t.start && !prima[i] ? t.start : atterra) || q.get('r') !== (voli?.rientro?.slice(0, 10) || t.end) || q.get('n') !== String(persone || 2))) no(chi + 'voli ' + L);
       }
     }
   }
-  prova(`  ${zone / 2} zone per 1 e 12 persone, ${soste} soste e i voli di ogni percorso e variante: date, parole e aeroporti giusti`, zone > 100 && soste > 500 && !guaiP.size, [guaiP.size, ...guaiP].slice(0, 6));
+  prova(`  ${zone / 2} zone per 1 e 12 persone, ${soste} soste e i voli di ogni percorso e variante: date, parole e aeroporti giusti`, zone > 100 && soste > 400 && !guaiP.size, [guaiP.size, ...guaiP].slice(0, 6));
   const nzP = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06', undefined, { citta: 'milano', persone: 1 }).todo[0][3].volo, noP = vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-11', undefined, { persone: 12 }).todo[0][3].volo;
-  prova('  accanto al link c\'è scritto che cosa si cerca', nzP.detto === 'Da Milano a Christchurch il 4 febbraio, ritorno da Queenstown il 14 febbraio, 1 persona.' && noP.detto === 'A Bergen l\'11 luglio, ritorno da Ålesund il 20 luglio, 12 persone.' && con.days[0].letto.cerca.detto === 'Dal 12 giugno al 13 giugno, 4 persone.', [nzP.detto, noP.detto, con.days[0].letto.cerca]);
+  prova('  accanto al link c\'è scritto che cosa si cerca', nzP.detto === 'Da Milano Malpensa a Christchurch, andata il 4 o il 5 febbraio, ritorno da Queenstown il 14 febbraio' && noP.detto === 'A Bergen, andata l\'11 luglio, ritorno da Ålesund il 20 luglio' && con.days[0].letto.cerca.detto === 'Dal 12 giugno al 13 giugno', [nzP.detto, noP.detto, con.days[0].letto.cerca]);
 
   // Dall'aeroporto alla città (to_town), quando si è senza auto
   const citta = {}, guaiC = new Set(), CITTA = { TIA: 'Tirana', ZAG: 'Zagabria', KEF: 'Reykjavík', SVG: null, BGO: 'Bergen', AES: 'Ålesund', RAK: 'Marrakech', SJO: 'San José', CHC: 'Christchurch', ZQN: 'Queenstown', KIX: /^(Kyoto|Osaka)$/ };
