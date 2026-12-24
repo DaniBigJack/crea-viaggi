@@ -16,6 +16,16 @@ h2{font-size:22px;font-weight:800;margin:28px 0 12px}
 a{color:var(--fjord2)}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
+header :focus-visible,.testa :focus-visible,.pfoto :focus-visible,.vcover :focus-visible{outline-color:#fff}
+/* Titoli dove si arriva cambiando pagina o aprendo un foglio: non sono pulsanti, niente contorno. Con il dito il contorno non serve (.tocco, loader.js) */
+[tabindex="-1"]:focus,.tocco :is(a,button,summary,[role=button]):focus-visible{outline:none}
+/* Con la tastiera, quello su cui si è non finisce sotto la testata o le sezioni */
+html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}main :is(a,button,input,select,summary){scroll-margin-top:calc(env(safe-area-inset-top) + 74px)}
+/* Parole solo per chi ascolta */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.salta{position:fixed;left:12px;top:-80px;z-index:80;display:flex;gap:8px}.salta:focus-within{top:calc(env(safe-area-inset-top) + 8px)}
+.salta button{min-height:44px;padding:0 16px;border:2px solid var(--fjord);border-radius:22px;background:#fff;color:var(--fjord);font:700 15px Montserrat,sans-serif}
+body:not(.viaggio) .salta button+button{display:none}
 .mute{color:var(--mute)}.small{font-size:14px}
 .hand{font:600 22px Caveat,cursive}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -31,7 +41,7 @@ header .sp{flex:1}
 .me{text-decoration:none;width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font:800 15px Montserrat,sans-serif;color:#fff;cursor:pointer;flex:none}
 main{max-width:640px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom))}
 section[data-v]{display:none}section[data-v].on{display:block}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));overflow-x:auto;scrollbar-width:none;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav.tabs a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;text-decoration:none;color:var(--mute);font:700 11px Montserrat,sans-serif;border-radius:14px}
 nav.tabs a[aria-current=page]{color:var(--or2)}
 nav.tabs svg{width:52px;height:30px;padding:3px 14px;border-radius:15px;transition:background-color .2s;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -46,7 +56,7 @@ nav.tabs .dot{position:absolute;top:6px;left:calc(50% + 8px);width:9px;height:9p
 .btn.wide:not(.sec,.ghost,:disabled){box-shadow:0 12px 22px -14px var(--orb)}
 .btn:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips{position:relative;display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
 .chips.wrap{flex-wrap:wrap;overflow:visible}
 .chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--orb);border-color:var(--orb);color:#fff}
@@ -110,10 +120,10 @@ textarea.i{min-height:90px;resize:vertical}
 .day{background:var(--card);border-radius:20px;padding:18px 16px;margin:8px 0 14px}
 .day h3{font-size:24px;font-weight:800}
 .day .sub{color:var(--mute);margin:4px 0 12px;font-size:15px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.facts.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.facts.f4 div{padding:10px 8px}.facts.f4 b{font-size:14px;white-space:nowrap}
-@media(max-width:369px){.facts.f4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(min-content,1fr));gap:8px;margin:0 0 14px}
+.facts.f4{display:flex;flex-wrap:wrap}
+.facts.f4 div{flex:1 0 calc(25% - 8px);min-width:min-content;padding:10px 8px}.facts.f4 b{font-size:14px;white-space:nowrap}
+@media(max-width:369px){.facts.f4 div{flex-basis:calc(50% - 8px)}}
 .facts div{background:var(--bg);border-radius:14px;padding:10px}
 .facts small{display:block;color:var(--mute);font-size:13px}
 .facts b{font:800 17px Montserrat,sans-serif}
@@ -345,8 +355,8 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .entry q{font-style:italic}
 .passport{background:var(--card);border-radius:20px;padding:16px;margin:16px 0}
 .passport .pct{font:800 22px Montserrat,sans-serif;color:var(--or2)}
-.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;margin-top:14px}
-.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.badges{display:flex;flex-wrap:wrap;gap:12px 6px;margin-top:14px}
+.badge{flex:0 1 calc(25% - 5px);min-width:min-content;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
 .badge b{font:700 11px/1.2 Montserrat,sans-serif}
 .badge small{font-size:12px;color:var(--mute)}
 .badge:not(.on) b{color:var(--mute)}
@@ -376,7 +386,7 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .rw .rwlogo.sm{width:56px;height:56px}
 .rw .rwb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:center}
 .rw .rwb small{display:block;color:#cfe0ea;font-size:13px;margin-top:4px}
-@media(max-width:380px){.badges{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:380px){.badge{flex-basis:calc(33.3% - 4px)}}
 @media(max-width:480px){.trek{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){header{gap:8px;padding-left:12px;padding-right:12px}header h1{font-size:17px}header .logo{width:30px;height:30px}}
 
@@ -401,7 +411,6 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .sc{margin:18px -16px 8px}
 .scimg{position:relative;max-height:78vh;aspect-ratio:4/5;overflow:hidden;background:var(--fjord)}
 .scimg img{width:100%;height:100%;object-fit:cover;display:block}
-.scimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,32,0) 50%,rgba(8,22,32,.85) 100%)}
 .sctx{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;color:#fff}
 .sctx small{font:700 13px Montserrat,sans-serif;color:#ffd2b8}
 .sctx h3{font-size:32px;margin:2px 0}
@@ -446,6 +455,7 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .gcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--card);border:0;border-radius:20px;padding:10px;cursor:pointer;color:inherit;text-decoration:none;width:100%}
 .gimg{width:84px;height:84px;border-radius:14px;overflow:hidden;display:block}
 .gimg img{width:100%;height:100%;object-fit:cover;display:block}
+.gicon,.chev{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .gicon{width:84px;height:84px;border-radius:14px;display:grid;place-items:center;font:800 34px Montserrat,sans-serif;color:#fff;background:var(--fjord)}
 .gicon small{font-size:14px}
 .gicon.b{background:#23756b}.gicon.p{background:#7a4c8e}.gicon.c{background:var(--orb)}.gicon.s{background:#7a5a00}
@@ -770,7 +780,7 @@ body.hubdark .hub a:not(.hubc){color:#ffd0b5}
 .lnk{background:none;border:0;padding:6px 0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;min-height:32px}
 .lnk:disabled{text-decoration:none;opacity:.85}
 .hubver{font-size:12.5px;color:rgba(255,255,255,.6);margin:22px 0 0;text-align:center}
-.seg.tema{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
+.seg.tema{display:flex;flex-wrap:wrap;margin-top:8px}.seg.tema button{flex:1 0 30%;min-width:max-content;padding:0 6px}.seg.esp-sf button{flex-basis:45%}
 /* Telefono: titolo, frase e nome del luogo restano fissi in alto; le schede scorrono sotto. Il trailer resta libero in alto. */
 .hubcap{display:none}
 @media (max-width:700px){
@@ -791,7 +801,12 @@ body.hubdark .hub a:not(.hubc){color:#ffd0b5}
 /* ——— crea-viaggi: quello che non c'era nell'app dei partecipanti ——— */
 .vcover{position:relative;margin:0 -16px;height:min(62vh,460px);overflow:hidden;background:var(--fjord);color:#fff}
 .vcover img{width:100%;height:100%;object-fit:cover;display:block}
-.vcover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,32,.05) 35%,rgba(8,22,32,.86))}
+/* Le parole bianche si devono leggere anche sulla foto più chiara (4,5 a 1, provato con tutte le copertine): il velo scuro sta dietro
+   al testo e cresce con lui, se il titolo è lungo o se i caratteri del telefono sono grandi. --su: quanto sale sopra il testo prima di sparire */
+.vtx,.pfoto .ptx,.sctx{isolation:isolate}
+.vtx::before,.pfoto .ptx::before,.sctx::before,.scritta::before{--su:110px;content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:-60px;top:calc(-1*var(--su));pointer-events:none;background:linear-gradient(0deg,rgba(8,22,32,.88),rgba(8,22,32,.7) 90px,rgba(8,22,32,var(--alto,.63)) calc(100% - var(--su)),rgba(8,22,32,0))}
+.sctx::before,.scritta:not(:has(.intro))::before{--alto:.68}   /* qui in cima c'è una riga piccola */
+.scritta{position:relative}.scritta::before{left:-20px;right:-20px;bottom:-44px}
 .vtx{position:absolute;left:16px;right:16px;bottom:46px;z-index:1}
 .vtx .hand{font-size:26px;color:#ffd2b8;line-height:1}
 .vtx h2{margin:2px 0 6px;font-size:34px;line-height:1.08}
@@ -807,13 +822,13 @@ body.hubdark .hub a:not(.hubc){color:#ffd0b5}
 
 /* ——— crea-viaggi: le sei domande e le proposte ——— */
 header .casa{flex:none;display:block;border-radius:50%}header .casa .logo{display:block}
-body.home nav.tabs,body.home .sosbtn,#crea:not([hidden])~section{display:none}
+body:not(.viaggio) nav.tabs,body:not(.viaggio) .sosbtn,#crea:not([hidden])~section{display:none}
 #crea h2:focus{outline:none}
 /* Una domanda: la foto riempie tutto lo spazio che le scelte lasciano libero, e le scelte restano in basso, vicino al pollice */
 body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:none}
 .domanda main{max-width:none;padding:0}
 .domanda #crea{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.testa{flex:1;position:relative;isolation:isolate;min-height:270px;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 112px) 20px 44px;color:#fff;text-shadow:0 1px 12px rgba(8,22,32,.45)}
+.testa{flex:1;position:relative;isolation:isolate;min-height:270px;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 112px) 20px 44px;background:linear-gradient(200deg,#2f6a8d,#1c4a66 45%,#0c2536);color:#fff;text-shadow:0 1px 12px rgba(8,22,32,.45)}
 .testa h2{font-size:clamp(27px,8.2vw,34px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 6px;text-wrap:balance}
 .testa p{margin:0;max-width:34em}
 .testa .quale{font:700 14px Montserrat,sans-serif;color:#ffd2b8}
@@ -823,11 +838,13 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 .passi i::before{content:"";display:block;height:100%;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:left}
 .passi .fatto::before{transform:none}.passi .ora::before{transform:none;animation:riempi .5s ease-out}
 @keyframes riempi{from{transform:scaleX(0)}}
-.scena{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(200deg,#2f6a8d,#1c4a66 45%,#0c2536)}
-.scena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:sfuma .85s ease-out}
+/* La foto sta sotto al velo del testo, il nome del posto sopra: per questo .scena non ha uno z-index suo */
+.scena{position:absolute;inset:0;overflow:hidden}
+.scena img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;animation:sfuma .85s ease-out}
 @keyframes sfuma{from{opacity:0}}
-.scena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,32,.62),rgba(8,22,32,0) 110px),linear-gradient(0deg,rgba(8,22,32,.9),rgba(8,22,32,.6) 140px,rgba(8,22,32,.36) 215px,rgba(8,22,32,0) 320px)}
-.testa .dove{position:absolute;z-index:1;right:16px;top:calc(env(safe-area-inset-top) + 76px);display:flex;align-items:center;gap:5px;font:700 13px Montserrat,sans-serif}
+.scena::after{z-index:-2}
+.scena::after,.anteprima .pfoto.grande::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,32,.66),rgba(8,22,32,.5) 48px,rgba(8,22,32,0) 130px)}
+.testa .dove{position:absolute;z-index:1;right:16px;top:calc(env(safe-area-inset-top) + 76px);display:flex;align-items:center;gap:5px;padding:4px 10px 4px 7px;border-radius:13px;background:rgba(8,22,32,.6);text-shadow:none;font:700 13px Montserrat,sans-serif}
 .testa .dove[hidden]{display:none}
 .dove svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}
 .foglio{position:relative;background:var(--bg);border-radius:26px 26px 0 0;margin-top:-26px;padding:20px 16px calc(14px + env(safe-area-inset-bottom))}
@@ -835,8 +852,8 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 @keyframes sali{from{opacity:0;transform:translateY(14px)}}
 .foglio .scelte>button,.proposte>*{animation:sali .38s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--n,0)*24ms)}
 .scelte{display:grid;gap:10px;margin:20px 0}
-.scelte.quattro{grid-template-columns:repeat(4,minmax(0,1fr))}
-.scelte .largo{grid-column:1/-1}
+.scelte.quattro{display:flex;flex-wrap:wrap}.scelte.quattro button{flex:0 0 calc(25% - 7.5px);min-width:max-content}
+.scelte.quattro .largo{flex-basis:100%}.scelte.quattro:has(.largo) button{flex-grow:1}
 .scelte button{min-height:54px;padding:10px 8px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .12s,background-color .15s}
 .scelte button:active:not(:disabled),.btn:active:not(:disabled){transform:scale(.965)}
 @media(hover:hover){.scelte button:hover:not(:disabled,[aria-pressed=true]){border-color:var(--or)}}
@@ -875,16 +892,14 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 .primo{position:absolute;z-index:1;top:14px;left:14px;padding:6px 12px;border-radius:15px;background:#fff;color:#a8430f;font:800 13px Montserrat,sans-serif}
 .pfoto{position:relative;display:block;height:310px;overflow:hidden;background:var(--fjord);color:#fff}
 .pfoto.grande{height:min(68vh,540px);margin:0 calc(50% - 50vw)}
-.anteprima .pfoto.grande::after{background:linear-gradient(180deg,rgba(8,22,32,.55),rgba(8,22,32,0) 130px),linear-gradient(0deg,rgba(8,22,32,.9),rgba(8,22,32,.5) 130px,rgba(8,22,32,0) 270px)}
 .anteprima .ptx{left:max(20px,calc(50vw - 304px));right:20px;bottom:48px}
 .anteprima .ptx h2{font-size:36px;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 .racconto{font-size:18px;line-height:1.55}
 .pfoto img{width:100%;height:100%;object-fit:cover;display:block}
-.pfoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,32,0) 35%,rgba(8,22,32,.86))}
 .ptx{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
 .ptx .hand{color:#ffd2b8;font-size:26px;line-height:1}
 .ptx h2,.ptx h3{margin:2px 0 0;font-size:28px;letter-spacing:-.015em;font-weight:800;text-wrap:balance}
-#crea .facts{grid-template-columns:1fr 1.27fr .92fr;margin:12px 0}#crea .facts.f2{grid-template-columns:1fr 1fr}#crea .facts b{font-size:15px}
+#crea .facts{grid-template-columns:minmax(min-content,1fr) minmax(min-content,1.27fr) minmax(min-content,.92fr);margin:12px 0}#crea .facts.f2{grid-template-columns:1fr 1fr}#crea .facts b{font-size:15px}
 /* I tre numeri del viaggio stanno a cavallo del bordo della foto, nell'anteprima e nel viaggio creato */
 #crea .pfoto.grande+.facts,.vcover+.facts{position:relative;z-index:2;gap:0;margin:-30px 0 0;padding:14px 4px;border-radius:20px;background:light-dark(#fff,#1b2b35);box-shadow:0 1px 2px rgba(15,40,56,.12),0 16px 32px -18px rgba(15,40,56,.55)}
 #crea .pfoto.grande+.facts div,#v-programma>.vcover+.facts div{background:none;border-radius:0;padding:0 12px}
@@ -892,7 +907,7 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
 .si li,.attenti li{position:relative;padding:3px 0 3px 26px}
 .si li::before,.attenti li::before{position:absolute;left:4px;font-weight:800}
-.si li::before{content:"✓";color:var(--fjord2)}.attenti li::before{content:"!";left:8px;color:var(--or2)}
+.si li::before{content:"✓";content:"✓"/"";color:var(--fjord2)}.attenti li::before{content:"!";content:"!"/"Attenzione:";left:8px;color:var(--or2)}
 .cambi{margin:10px 0 2px;font:800 19px/1.3 Montserrat,sans-serif}.cambi+p{margin:0}.annulla s{color:var(--mute)}.annulla .btn{min-height:44px;padding:0 6px}
 .vicino{position:relative}.vicino .btn::after{content:"";position:absolute;inset:0;border-radius:26px}.vicino .credit a{position:relative;z-index:1}
 /* Un transform sul pulsante premuto stringerebbe l'area toccabile al pulsante solo, e il tocco sulla foto andrebbe perso */
@@ -946,9 +961,10 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
   .domanda header{padding-left:48px;padding-right:48px}
   .testa{height:100vh;position:sticky;top:0;padding:120px 48px 64px}
   .testa h2{font-size:52px}
+  .scritta::before{left:-48px;right:-48px;bottom:-64px}
   .passi,.testa .dove{left:48px;right:48px}.testa .dove{left:auto}
   .foglio{margin:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:90px clamp(32px,5vw,88px) 32px}
   .domanda .temabtn{background:var(--card);color:var(--ink)}
-  .home:not(.domanda,.anteprima) main:has(.proposte){max-width:1080px}
+  body:not(.viaggio,.domanda,.anteprima) main:has(.proposte){max-width:1080px}
   .proposte{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.proposte>:only-child{max-width:480px}
 }

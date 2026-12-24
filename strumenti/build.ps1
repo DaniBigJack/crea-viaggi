@@ -3,7 +3,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $utf8 = New-Object Text.UTF8Encoding($false)
 $skipDir = '^(strumenti|documenti|\.[^/]+)/'
 $skip = @('sw.js', 'CLAUDE.md', 'README.md')
-$onUse = '^(catalogo/[^/]+/|catalogo/(indice|regole)\.json$|vendor/|audio/|icons/anteprima)'   # not saved at install: destinations are saved when they are opened, the rest is heavy or already in sommario.json
+$onUse = '^(catalogo/[^/]+/|catalogo/(indice|regole)\.json$|foto/|vendor/|audio/|icons/(anteprima|icon-512|maskable)|logo\.png$|.*\.txt$)'   # not saved at install: destinations and photos are saved when they are opened, the rest is heavy, or not needed without network, or already in sommario.json
 
 # the catalogue is checked first: nothing is written if an entry is refused
 & (Get-Process -Id $PID).Path -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot/valida.ps1" -Brief
@@ -80,6 +80,15 @@ $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
 }
 $sum = "{`n`"format`":$($rules.format),`n`"regole`":" + (ConvertTo-Json (Get-Part $rules @('limits', 'matching', 'flights')) -Depth 6 -Compress) + ",`n`"destinazioni`":[`n" + (@($rows) -join ",`n") + "`n]}`n"
 [IO.File]::WriteAllText("$root/catalogo/sommario.json", $sum, $utf8)
+
+# --- foto/: the light copies of the photos, made by foto-leggere.py. A copy of a photo that has changed or is gone is deleted: the app then shows the photo of the catalogue ---
+$made = ConvertFrom-Json ([IO.File]::ReadAllText("$root/foto/fonti.json", $utf8)); $todo = 0
+Get-ChildItem "$root/foto" -Recurse -Filter '*.avif' | ForEach-Object {
+  $n = $_.Directory.Name + '/' + ($_.BaseName -replace '-p$', ''); $src = "$root/catalogo/$($n.Replace('/', '/img/')).jpg"
+  if (-not $made.$n -or -not (Test-Path -LiteralPath $src) -or (Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash -ne $made.$n) { Remove-Item -LiteralPath $_.FullName }
+}
+foreach ($id in (Read-Cat 'indice.json').destinations) { Get-ChildItem "$root/catalogo/$id/img" -Filter '*.jpg' | ForEach-Object { if (-not (Test-Path -LiteralPath "$root/foto/$id/$($_.BaseName).avif")) { $todo++ } } }
+if ($todo) { "foto: $todo photos have no light copy. The app works, but these are slow on a phone. Make them with: python strumenti/foto-leggere.py, then run this again" }
 
 $files = @(); $sb = New-Object Text.StringBuilder
 $tpl = [IO.File]::ReadAllText("$PSScriptRoot/sw-modello.js", $utf8)
