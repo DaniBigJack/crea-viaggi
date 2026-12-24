@@ -144,7 +144,7 @@
     },
     "balene": {
       "t": "I vicini di casa del mare",
-      "s": "I globicefali non sono di passaggio: a sud-ovest di Tenerife ci vivono tutto l'anno, in famiglia, insieme ai tursiopi. Per mangiare scendono fino a mille metri, nel buio completo, e restano sotto più di venti minuti. Poi tornano su a respirare e a riposare, e le barche si fermano a guardarli da lontano.",
+      "s": "I globicefali non sono di passaggio: a sud-ovest di Tenerife ci vivono tutto l'anno, in famiglia, insieme ai tursiopi. Per inseguire i calamari possono scendere oltre i 600 metri, nel buio completo. Poi tornano su a respirare e a riposare, e le barche si fermano a guardarli da lontano.",
       "f": "In queste acque sono state contate 21 specie, dalla balenottera azzurra all'orca.",
       "checked": true
     },
@@ -161,14 +161,14 @@
       "checked": true
     },
     "masca": {
-      "t": "Il villaggio perduto",
-      "s": "Fino agli anni Ottanta a Masca non arrivava nessuna strada. Si andava a piedi, con il cavallo o con l'asino, e per questo la chiamavano il villaggio perduto. Si racconta anche che fosse un covo di pirati. È una bella storia, ma nessuno ha mai trovato una prova.",
-      "f": "A Masca abitano circa cento persone, a 650 metri di altezza.",
+      "t": "L'acqua e la strada",
+      "s": "Masca è lontana da tutto, ma ha una cosa rara a Tenerife: l'acqua, che nella gola scorreva tutto l'anno. Per questo ci vivevano già i Guanci. Chi venne dopo tagliò la montagna a gradini per coltivarla, senza nemmeno una strada. Si racconta anche che fosse un covo di pirati: è una bella leggenda.",
+      "f": "Il villaggio è a 650 metri di altezza; le sue cipolle sono una specialità.",
       "checked": true
     },
     "barranco-masca": {
       "t": "Una gola a senso unico",
-      "s": "La gola di Masca si può camminare solo in una direzione: verso il mare. In cinque chilometri si scende da un villaggio di montagna a una spiaggia, tra pareti che lasciano vedere solo una striscia di cielo. Alla fine non c'è una strada: c'è una barca, se il mare lo permette.",
+      "s": "La gola di Masca si può camminare solo in una direzione: verso il mare. In cinque chilometri si scende da un villaggio di montagna fino al mare, tra pareti che lasciano vedere solo una striscia di cielo. Alla fine non c'è una strada: c'è una barca, se il mare lo permette.",
       "f": "Prima di partire ognuno riceve un casco.",
       "checked": true
     },
@@ -197,9 +197,9 @@
       "checked": true
     },
     "vilaflor": {
-      "t": "Il pino più grande",
-      "s": "Vilaflor è il paese più alto di Tenerife, sul fianco del vulcano. L'acqua delle sue sorgenti finisce nelle bottiglie di tutta l'isola. Subito fuori, sulla strada per il Teide, c'è un pino così grande che nessuno riesce ad abbracciarlo da solo: lo chiamano Pino Gordo, il pino grasso.",
-      "f": "Il Pino Gordo è alto circa 60 metri.",
+      "t": "Il paese dei pini",
+      "s": "Vilaflor è uno dei paesi più alti di Spagna, sul fianco del vulcano. Intorno cominciano i boschi di pino delle Canarie, che salgono verso il Teide. Da qui passava l'antico Camino de Chasna, la via a piedi tra il sud e il nord dell'isola.",
+      "f": "Il paese è a circa 1.400 metri di altezza.",
       "checked": true
     },
     "paisaje-lunar": {
@@ -216,19 +216,19 @@
     },
     "icod-drago": {
       "t": "L'albero che sembra un drago",
-      "s": "Il drago è un parente degli asparagi, ma vive secoli. Da giovane ha un tronco solo; dopo dieci o quindici anni fiorisce e comincia a dividersi in rami. Se si taglia la corteccia esce una resina rossa: la chiamano sangue di drago. Quello di Icod è il più grande che si conosca.",
+      "s": "Il drago è un parente degli asparagi, ma vive secoli. Da giovane ha un tronco solo; dopo la prima fioritura comincia a dividersi in rami. La sua linfa è rossa: la chiamano sangue di drago, e un tempo si usava come medicina. Quello di Icod è alto 16 metri.",
       "f": "È monumento nazionale dal 1917.",
       "checked": true
     },
     "la-orotava": {
       "t": "I tappeti che durano un giorno",
       "s": "Nel 1847 Leonor del Castillo fece un tappeto di fiori davanti alla casa della sua famiglia, per il passaggio del Corpus Domini. L'idea piacque a tutti. Ancora oggi, tra maggio e giugno, le strade si coprono di fiori, e la piazza di un tappeto enorme fatto con le sabbie colorate del Teide. Dura una festa sola.",
-      "f": "Nel centro ci sono ancora nove antichi mulini ad acqua.",
+      "f": "Il centro storico è protetto come monumento dal 1976.",
       "checked": true
     },
     "puerto-de-la-cruz": {
       "t": "L'artista che disegnò un lago",
-      "s": "A Puerto de la Cruz le onde sono forti e la sabbia è grossa. César Manrique, l'artista di Lanzarote, guidò la squadra che costruì un lago di acqua di mare accanto all'oceano, con piscine, piante dell'isola e sculture. Si nuota dentro la sua opera, con le onde vere dall'altra parte.",
+      "s": "A Puerto de la Cruz l'oceano arriva con le onde. César Manrique, l'artista di Lanzarote, guidò la squadra che costruì un lago di acqua di mare accanto all'oceano, con piscine, piante dell'isola e sculture. Si nuota dentro la sua opera, con le onde vere dall'altra parte.",
       "f": "Il lago contiene 27.000 metri cubi di acqua di mare.",
       "checked": true
     },
@@ -239,9 +239,9 @@
       "checked": true
     },
     "la-laguna": {
-      "t": "Il lago che non c'è più",
-      "s": "Il nome viene da un grande lago che una volta riempiva la valle: per i Guanci era un luogo sacro. Gli spagnoli fondarono qui la loro capitale nel 1496. Le sue strade piacquero tanto che furono copiate dall'altra parte dell'oceano, nelle nuove città d'America. Il lago è sparito, la città no.",
-      "f": "Fu capitale fino al 1723, quando il titolo passò a Santa Cruz.",
+      "t": "La laguna che non c'è più",
+      "s": "Il nome viene da una laguna che un tempo stava accanto alla città. Gli spagnoli fondarono qui la loro prima capitale alla fine del Quattrocento, senza mura intorno. Le sue strade piacquero tanto che furono copiate dall'altra parte dell'oceano, nelle nuove città d'America. La laguna è sparita, la città no.",
+      "f": "È patrimonio dell'UNESCO dal 1999.",
       "checked": true
     },
     "santa-cruz": {
@@ -259,13 +259,13 @@
     "anaga-enigmi": {
       "t": "Le domande del bosco",
       "s": "Il Bosco degli Enigmi fa domande a chi cammina: come funziona una foresta? Chi aiuta chi? Una risposta è sopra la testa: gli alberi bevono anche dalla nebbia, che passa tra le foglie e scende goccia dopo goccia. In questo bosco si gira in tondo e si torna con qualche domanda in più.",
-      "f": "Anaga è tra le parti più antiche dell'isola: emerse dal mare circa 7 milioni di anni fa.",
+      "f": "Anaga è una riserva della biosfera dell'UNESCO.",
       "checked": true
     },
     "san-sebastian": {
       "t": "L'ultimo porto prima dell'ignoto",
       "s": "Nel 1492 Cristoforo Colombo si fermò qui per riparare le navi e riempire le botti di acqua e cibo. Il 6 settembre salpò verso ovest: dietro di lui restava La Gomera, davanti nessuno sapeva cosa ci fosse. L'ultima terra toccata era stata questa piccola isola.",
-      "f": "La Torre del Conde ha muri spessi due metri ed è alta 15.",
+      "f": "La Torre del Conde fu costruita nel Quattrocento dagli spagnoli come fortezza.",
       "checked": true
     },
     "los-roques": {
@@ -289,7 +289,7 @@
     "el-cedro": {
       "t": "La foresta che viene dal passato",
       "s": "Milioni di anni fa boschi così crescevano tutto intorno al Mediterraneo. Poi il clima cambiò e scomparvero. Qui, in mezzo all'oceano, la nebbia li ha salvati. Si cammina dentro un pezzo di mondo antico, e il nome è uno scherzo: di cedri non ce n'è nemmeno uno.",
-      "f": "Nell'agosto del 2012 un incendio bruciò un quarto del parco: il bosco sta ricrescendo.",
+      "f": "Nell'agosto del 2012 un incendio bruciò circa un quinto del parco: il bosco sta ricrescendo.",
       "checked": true
     },
     "hermigua": {
@@ -318,7 +318,7 @@
     },
     "valle-gran-rey": {
       "t": "La valle del re e degli hippy",
-      "s": "La valle ricorda un antico re dell'isola, e nel 1488 fu il capo Hupalupa a guidare qui la rivolta contro gli spagnoli. Molto più tardi arrivarono altri ribelli: gli hippy, che qui trovarono il loro rifugio. Qualcosa di quell'aria è rimasto, soprattutto a Vueltas e al tramonto.",
+      "s": "Qui viveva Hupalupa, che molti chiamano re di La Gomera: nel 1488 fu tra i capi della rivolta contro gli spagnoli. Molto più tardi arrivarono altri ribelli: gli hippy, che qui trovarono il loro rifugio. Qualcosa di quell'aria è rimasto, soprattutto d'inverno, quando al tramonto si suonano i tamburi.",
       "f": "A Vueltas il molo ferma le onde: è una delle spiagge più tranquille.",
       "checked": true
     }

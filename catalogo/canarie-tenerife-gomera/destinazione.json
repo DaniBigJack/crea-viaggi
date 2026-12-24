@@ -95,10 +95,10 @@
         -16.5725
       ],
       "before_min": null,
-      "to_town": "Autobus TITSA: la linea 40 va a Los Cristianos e Costa Adeje, la 10 a Santa Cruz, la 343 a Puerto de la Cruz e la 711 fa il giro di notte. In auto Los Cristianos è a 15 minuti.",
+      "to_town": "Autobus TITSA: la linea 40 va a Los Cristianos e Costa Adeje, la 10 a Santa Cruz, la 343 a Puerto de la Cruz e la 711 fa il giro di notte. In auto Los Cristianos è a meno di mezz'ora.",
       "sleep": {
         "area": "El Médano, il paese sul mare vicino all'aeroporto",
-        "why": "È un piccolo paese con una grande spiaggia, a una corsa di taxi dall'aeroporto. C'è spesso vento forte.",
+        "why": "È un piccolo paese con una grande spiaggia, a 6 chilometri dall'aeroporto. C'è spesso vento forte.",
         "avoid": null,
         "parking": null,
         "busy": null,
@@ -108,13 +108,12 @@
           -16.5389
         ],
         "sources": [
-          "https://en.wikivoyage.org/wiki/El_M%C3%A9dano"
+          "https://www.webtenerife.co.uk/what-to-do/routes/driving/vilaflor/"
         ],
         "checked_at": "2026-12-24"
       },
       "sources": [
-        "https://titsa.com/index.php/en/tenerife-by-bus/getting-to-the-airport/tenerife-south-airport",
-        "https://en.wikivoyage.org/wiki/Los_Cristianos"
+        "https://titsa.com/index.php/en/tenerife-by-bus/getting-to-the-airport/tenerife-south-airport"
       ],
       "checked_at": "2026-12-24"
     }
@@ -129,14 +128,14 @@
       ],
       "sleep": {
         "area": "In paese, tra il porto e la spiaggia",
-        "why": "È il più autentico dei paesi del sud: tutto si gira a piedi, l'aeroporto è a 15 minuti e le navi per La Gomera partono da qui. Il sole c'è quasi tutto l'anno.",
-        "avoid": "Playa de las Américas, a 2 chilometri, è la zona dei locali notturni: può essere rumorosa.",
+        "why": "Un paese vero sul mare, dove tutto si gira a piedi. L'aeroporto è a meno di mezz'ora e le navi per La Gomera partono da qui. È sulla costa sud, la più calda e asciutta.",
+        "avoid": "Playa de las Américas, lì vicino: è una delle zone dove la Farnesina chiede più attenzione ai furti.",
         "parking": null,
         "busy": null,
         "search": "Los Cristianos, Tenerife",
         "sources": [
-          "https://en.wikivoyage.org/wiki/Los_Cristianos",
-          "https://en.wikivoyage.org/wiki/Tenerife"
+          "https://www.webtenerife.co.uk/what-see/beaches/los-cristianos/",
+          "https://www.viaggiaresicuri.it/find-country/country/ESP"
         ],
         "checked_at": "2026-12-24"
       }
@@ -150,14 +149,13 @@
       ],
       "sleep": {
         "area": "Nella parte vecchia, vicino al porto",
-        "why": "Vicoli, piazze e ristoranti dove va anche la gente del posto. Il nord è più verde ma ha più nuvole del sud. Lontano dal centro le strade salgono molto.",
+        "why": "Vicoli, piazze e il mare a pochi passi. Il nord è più verde e più fresco del sud. È comodo per La Orotava, Icod e Garachico.",
         "avoid": null,
-        "parking": "Il grande parcheggio vicino al porto è gratis. Le strade del centro sono strette e a senso unico.",
+        "parking": null,
         "busy": null,
         "search": "Puerto de la Cruz, Tenerife",
         "sources": [
-          "https://en.wikivoyage.org/wiki/Puerto_de_la_Cruz",
-          "https://en.wikivoyage.org/wiki/Tenerife"
+          "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/puerto-cruz/"
         ],
         "checked_at": "2026-12-24"
       }
@@ -173,11 +171,12 @@
         "area": "Nel centro storico",
         "why": "Si esce di casa e si è già tra i palazzi antichi, senza auto. È vicina ai boschi di Anaga. Fa più fresco che sul mare: la sera serve una giacca.",
         "avoid": null,
-        "parking": "Il centro è chiuso alle auto: si lascia la macchina a Las Quinteras o in un altro parcheggio fuori, e i posti finiscono presto.",
+        "parking": "Il centro storico è pedonale: l'auto si lascia fuori. Conviene chiedere all'albergo dove.",
         "busy": null,
         "search": "San Cristóbal de La Laguna, Tenerife",
         "sources": [
-          "https://en.wikivoyage.org/wiki/San_Crist%C3%B3bal_de_La_Laguna"
+          "https://whc.unesco.org/en/list/929",
+          "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/la-laguna/"
         ],
         "checked_at": "2026-12-24"
       }
@@ -191,13 +190,14 @@
       ],
       "sleep": {
         "area": "In paese, vicino al porto",
-        "why": "Le navi arrivano qui e tutto è a pochi passi. Da qui partono anche gli autobus per il resto dell'isola.",
+        "why": "Le navi arrivano qui e tutto è a pochi passi: la torre, la chiesa e la spiaggia.",
         "avoid": null,
         "parking": null,
         "busy": null,
         "search": "San Sebastián de La Gomera",
         "sources": [
-          "https://en.wikivoyage.org/wiki/La_Gomera"
+          "https://lagomera.travel/en/places-full-of-charm/la-gomera/san-sebastian-de-la-gomera-old-town/",
+          "https://lagomera.travel/en/how-to-get-la-gomera/"
         ],
         "checked_at": "2026-12-24"
       }
@@ -211,13 +211,13 @@
       ],
       "sleep": {
         "area": "Lungo la valle",
-        "why": "Una valle verde e silenziosa, comoda per il bosco di El Cedro e per il nord dell'isola. Si dorme in case e appartamenti di campagna.",
+        "why": "Una valle verde e silenziosa, comoda per il bosco di El Cedro e per il nord dell'isola.",
         "avoid": null,
         "parking": null,
         "busy": null,
         "search": "Hermigua, La Gomera",
         "sources": [
-          "https://en.wikivoyage.org/wiki/La_Gomera"
+          "https://lagomera.travel/en/experiences/hermigua/"
         ],
         "checked_at": "2026-12-24"
       }
@@ -230,15 +230,16 @@
         -17.3357
       ],
       "sleep": {
-        "area": "La Calera per la calma, Vueltas o La Playa per stare sul mare",
-        "why": "La Calera è tranquilla, Vueltas è intorno al porto e ha più vita la sera, La Playa è più moderna. Per dormire nella valle alta serve l'auto.",
+        "area": "Vicino al mare, a Vueltas, La Playa o La Calera",
+        "why": "Vueltas è intorno al porto, con la spiaggia più riparata e molti ristoranti. La Playa e La Calera sono accanto alla spiaggia più lunga, quella del tramonto.",
         "avoid": null,
         "parking": null,
         "busy": null,
         "search": "Valle Gran Rey, La Gomera",
         "sources": [
-          "https://en.wikivoyage.org/wiki/Valle_Gran_Rey",
-          "https://en.wikivoyage.org/wiki/La_Gomera"
+          "https://lagomera.travel/en/beaches/la-gomera/vueltas-beach/",
+          "https://lagomera.travel/en/experiences/sunset-in-valle-gran-rey/",
+          "https://lagomera.travel/en/experiences/valle-gran-rey/"
         ],
         "checked_at": "2026-12-24"
       }
@@ -296,7 +297,7 @@
         12,
         1
       ],
-      "text": "I centri visitatori dei parchi chiudono il 25 dicembre e l'1 gennaio; quelli del Teide e di Anaga anche il 6 gennaio. In quei giorni si cammina lo stesso, ma senza mostre e informazioni."
+      "text": "I centri visitatori dei parchi chiudono il 25 dicembre e l'1 gennaio; quelli del Teide e di Anaga anche il 6 gennaio, e quello di Anaga anche il 24 e il 31 dicembre. In quei giorni si cammina lo stesso, ma senza mostre e informazioni."
     },
     {
       "months": [
@@ -313,7 +314,7 @@
         11,
         12
       ],
-      "text": "Le Canarie sono un'ora indietro rispetto all'Italia, tutto l'anno. D'inverno il sole sorge verso le 7:30 e tramonta verso le 18:30."
+      "text": "Le Canarie sono un'ora indietro rispetto all'Italia, tutto l'anno. In dicembre e gennaio il sole sorge verso le 8 e tramonta tra le 18:10 e le 18:40: i sentieri si finiscono prima."
     },
     {
       "months": [
@@ -364,15 +365,33 @@
         11,
         12
       ],
-      "text": "La strada per Punta de Teno è chiusa per frana dal 29 ottobre 2026. A La Gomera è chiusa la strada tra Juego de Bolas e Laguna Grande. Prima di partire si guarda se hanno riaperto."
+      "text": "La strada per Punta de Teno è chiusa per frana dal 29 ottobre 2026. A La Gomera ci sono lavori su alcune strade del bosco, come la CV-14 di El Rejo. Prima di partire si guarda se sono aperte."
     },
     {
       "months": [
+        6,
         7,
         8,
         9
       ],
-      "text": "D'estate, quando il rischio di incendio è alto, i boschi e i sentieri possono essere chiusi da un giorno all'altro."
+      "text": "D'estate, quando il rischio di incendio è alto, a Tenerife i boschi e quasi tutti i sentieri possono chiudere da un giorno all'altro, e la strada di Masca può essere vietata alle auto private. Si guarda tenerifeon.es la sera prima e la mattina stessa."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Nel parco del Teide i parcheggi sono pochi. Nella prima metà del 2027 dovrebbero partire i bus navetta, e sono in programma parcheggi su prenotazione e a pagamento per le auto a noleggio: al 24 dicembre 2026 non abbiamo trovato una data né un prezzo. Prima di salire si guarda tenerifeon.es."
     }
   ],
   "packing": [
@@ -470,13 +489,15 @@
       "Cinture per tutti, anche dietro. I bambini sotto i 135 cm vanno nel seggiolino.",
       "Chi scende dall'auto ferma fuori città deve indossare il gilet riflettente.",
       "Chi non abita in Spagna paga subito la multa, altrimenti l'auto viene bloccata.",
-      "A La Gomera le strade sono tutte curve: di solito non si superano i 50 km/h.",
-      "Verso Masca la strada è stretta e ripida: si va piano e si parte presto."
+      "A La Gomera le strade sono tutte curve: i tempi sono lunghi anche per pochi chilometri.",
+      "Verso Masca la strada è stretta e ripida: si va piano e si parte presto. Con alto rischio di incendio può essere vietata alle auto private.",
+      "Dal 2026 in Spagna ogni auto deve avere la luce di emergenza V-16 al posto dei triangoli: al ritiro si chiede dov'è, insieme al gilet."
     ],
     "sources": [
       "https://www.viaggiaresicuri.it/find-country/country/ESP",
-      "https://en.wikivoyage.org/wiki/La_Gomera",
-      "https://en.wikivoyage.org/wiki/Masca"
+      "https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/",
+      "https://caminobarrancodemasca.new.volcanoteide.com/en/masca/getting-here/",
+      "https://www.tenerifeon.es/images/Documentos/Alertas_image_20260925_154501_pdf.pdf"
     ],
     "checked_at": "2026-12-24"
   },

@@ -368,7 +368,7 @@ Published with Daniele's ok, after the app chat corrected flight times on trips 
 - `public`: a place up to 40 minutes away by car counts as near, but by bus it can take twice as long (Yunomine, Nachi, stork park). A real time by public transport in the block would help.
 - "Autobus da ... a Amanohashidate" and "si dorme a Amanohashidate" should be "ad" before a word that starts with "a".
 
-## Canary Islands, Tenerife and La Gomera (`canarie-tenerife-gomera`): ready with photos, waits for the second check, not in `indice.json`
+## Canary Islands, Tenerife and La Gomera (`canarie-tenerife-gomera`): second check done, ready to publish
 
 Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) merged. Never merged into `main` or published. Researched on 24 December 2026.
 
@@ -400,24 +400,44 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) me
 - What helped: the words "Some rights reserved" in the web search, then the tag pages of a person who shares freely (`/photos/<person>/tags/<place>/`). Guillaume Baviere walked almost the same trails on La Gomera in February 2018, with exact captions.
 - Covers: `roques-belvedere`, `roques-giro`, `vallehermoso` (instead of `alto-garajonay`: that photo shows the summit sign in the fog), `la-laguna`, `el-cedro`.
 - The app cuts photos upright: `teleferico`, `hermigua`, `los-roques` and `stelle` were cropped so that the subject stays inside, and the white frame of `la-laguna` was cut off.
-- **Look at these again in the second check**, because the photo shows the area and not the exact spot:
-  - `paisaje-lunar`: pines and clouds, title "Clouds on the way to Pico del Teide from Vilaflor", not the white cones. The walk also climbs through pine forest above Vilaflor, but the exact spot of the photo is not known. No free photo of the cones: about 25 pages read. The only one with an open licence (27323761@N02/2610664096) is 500 px wide and has the © of another person on it, so it was not used. If this is not good enough: put the place back in `bozze.json` and give day 2 of `es-sentieri-due-isole` another stop.
+- **Good to know**, because the photo shows the area and not the exact spot:
+  - `paisaje-lunar`: pines and clouds, title "Clouds on the way to Pico del Teide from Vilaflor", not the white cones. The walk also climbs through pine forest above Vilaflor, but the exact spot of the photo is not known. No free photo of the cones: about 25 pages read. The only one with an open licence (27323761@N02/2610664096) is 500 px wide and has the © of another person on it, so it was not used. If this is not good enough: put the place back in `bozze.json` and give day 2 of `es-sentieri-due-isole` another stop. The text of the place says what the photo shows; the same for `laguna-grande` and `el-cedro`.
   - `laguna-grande`: forest in Garajonay park, the caption says only the park. `el-cedro`: the caption says only the park too, but it was taken on the same day as the photographer's arrival at El Cedro.
   - `roques-giro`: the Teide with one of the rocks, title "Los Roques de García". `barranco-masca`: the valley from above, not the bottom of the gorge.
   - `anaga-sentidos`, `anaga-enigmi`: title "Cruz del Carmen", where both walks start.
   - `san-sebastian`: title only "del Conde"; it is the Torre del Conde, compared with another photo that has the full name.
 
-**Checks**, in a separate copy with the real photos and the id in `indice.json`, on `main` d8f9cbb (the phone pages on 1cd3be0; only a test file changed after that):
+**Checks**, after the second check, with the corrected texts, the real photos and the id in `indice.json`, on `main` d8f9cbb:
 - Validator and `build.ps1`: nothing refused, 31 photos. One note to know: Paisaje Lunar is a 13.1 km walk, and it is the only stop of its day.
 - `prova-abbina.js` 22 of 22, `prova-voli.js` 84 of 84.
 - `prova-componi.js` 96 of 96, with the test file of `main` as it is.
 - The five routes at 390x844: all days open, all five tabs, the simple map day by day, the quiz, the first chapters of the book. No error, nothing wider than the screen. One route also at 320 px in dark mode.
-- All 86 source pages were opened. A script compared the numbers of places and chapters with their pages, and the ones it did not find were looked at by hand. Texts were compared with the pages by this chat only: no second chat has checked them, as was done for Japan.
+- All 86 source pages were opened. A script compared the numbers of places and chapters with their pages, and the ones it did not find were looked at by hand. The second check, by another chat, is below.
 - **Not tested:** the online map, the PDF, the calendar file, a real phone, `prova-valida.ps1` and the database rules (nothing there was changed).
 
-**To finish**
-1. Second check of the facts and of the photos above (overview chat).
-2. Last step: the id in `indice.json`, then `build.ps1` and all tests.
+**Second check** (24 December 2026, another chat, branch `claude/canarie-controllo`)
+- The sources were opened again, plus more official pages: 161 pages read. All 351 longer texts (places, routes, bases, rules, book, quiz) were compared with them. 105 fields changed, 1 warning and 1 hour taken out. No place was added.
+- **Corrected, safety first:**
+  - Masca gorge: open Wednesday to Saturday only, from 8 years. Without the gorge ticket, the boat ticket, the bus 355 ticket and a document nobody enters. Masca beach is closed. If the boat cannot come, people walk back up, at least 4 hours. Free change only up to 72 hours before.
+  - Fire risk (official table of 25 September 2026): at grade 2 and 3 private cars cannot drive to Masca; at grade 3 the trails in the risk area close. Now in the warnings, in `good_to_know` and in the `plan_b` of the Teide, Anaga and Masca days. This is what makes the "all year" routes true in August. `es-masca` and `es-anaga-sentidos` now have `weather: true`.
+  - Cable car: not for people who have difficulty walking (evacuation is on foot), no animals, be there 20 minutes before.
+  - Swimming: La Caleta and Vallehermoso have strong waves (the text called La Caleta calm); Charco del Conde is sheltered "almost always", not always; Garachico only with a calm sea.
+  - Stars: not every evening, it depends on the language. The fixed hour 19:30 is gone, because in June the sun sets after 21:00.
+  - Winter light: sunrise about 8:00 and not 7:30. The Masca day now starts at 8:00, to see Los Gigantes before dark.
+  - Los Cristianos is less than half an hour from the airport by our own table, not 15 minutes.
+  - Smaller: height and age of the Drago, founder of Garachico, date of La Laguna, burnt part of Garajonay (a fifth), number of plants, closing days of the Anaga centre.
+- **Taken out, no source we could open says it:** population of Los Cristianos and Masca, "lost village" and "until the Eighties", height of the Pino Gordo, nine mills and the year 1504 at La Orotava, the year 1723, Las Quinteras car park, free car park of Puerto de la Cruz, market closing at 14:00, year of the Auditorio and "most photographed", size of the Torre del Conde, age of Anaga, whales down to 1,000 m for 20 minutes (now: more than 600 m), restaurant at Laguna Grande, 50 km/h on La Gomera.
+- **Not checkable from here:** the Wikivoyage and some Wikipedia pages (429, not tried again); sites outside the allowed network (tenerife.es, lagomera.es, the local newspapers, Naviera Armas); the name Canarie from "dogs" (kept, with "probably"); the advice on insurance and the data that hotels and hire companies ask for (not found again on the Farnesina page, kept); market hours; price of the Masca boat; cable car hours of 2027.
+- **Teide in 2027, settled on 24 December 2026.** Read by the overview chat (this chat could not open the pages: its network does not reach them):
+  - [Diario de Avisos, December 2026](https://diariodeavisos.elespanol.com/2026/12/control-accesos-teide-2028/): full access control expected in the first half of 2028, call for tenders for access and parking in January 2027.
+  - [RTVC, 4 December 2026](https://rtvc.es/tenerife-destina-casi-15-millones-euros-compra-cuatro-guaguas-lanzadera-parque-nacional-del-teide-4-diciembre-2026/): shuttle buses expected in the first half of 2027.
+  - [Diario de Avisos, May 2026](https://diariodeavisos.elespanol.com/2026/05/teide-ecotada-guaguas-lanzadera-control/): booked parking and a fee for hire cars are planned, amount not decided.
+  - No approved fee for cars was found. The only fee in force is for the paths to the summit (PNT 07 and PNT 10). The Cabildo's page (www.tenerife.es) blocked the reader: do not try again.
+  - The tip on the Teide park in `destinazione.json` says this; the format has no place for sources there, so they are here. **Look again at the start of April 2027 and before each summer.**
+- **Routes:** all five followed day by day with `tempi.json`. Driving is at most 134 minutes in a day. Effort 1 of `es-sole-inverno` is right (the cable car is optional). Last days need a flight after midday or later: arrival at the airport between 12:20 and 13:25.
+- **Tests**, in a separate copy with placeholder photos: `build.ps1` nothing refused, `prova-abbina.js` 22 of 22, `prova-componi.js` 64 of 64, `prova-voli.js` 71 of 71. The screens were not looked at again.
+
+**To finish:** the overview chat does the last check and publishes. The id is in `indice.json` on this branch.
 
 **Known gaps**
 - Prices not found: whale boats, the pools of Puerto de la Cruz, the boat back from Masca, the visitor centre of Cañada Blanca, Abrante. Cost per day is empty in all routes.
@@ -427,7 +447,7 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) me
 - `duration_h` is our estimate, except the walks, the cable car and the star tour. Climbs of the La Gomera walks are unknown.
 - The outline of La Gomera on the map is coarse (19 points).
 - Teide rules changed on 6 December 2026: the draft `es-pico-teide` waits until permits and fees are clear.
-- Closures. The Garajonay page was read again at the end: CV-14 El Rejo still closes at times, the Meseta de Vallehermoso track is closed to vehicles. tenerifeon.es and volcanoteide.com were read earlier the same day, but at the end they answered 403 to the web reader (the Punta de Teno news 404): we stopped there. Look again before publishing: Punta de Teno road closed since 29 October 2026 (draft); Benijo beach closed by decree since July 2024 (draft); road Juego de Bolas to Laguna Grande closed; CV-14 El Rejo closes at times for works; days closed for mouflon control near Vilaflor.
+- Closures. The Garajonay page was read again at the end: CV-14 El Rejo still closes at times, the Meseta de Vallehermoso track is closed to vehicles. tenerifeon.es and volcanoteide.com were read earlier the same day, but at the end they answered 403 to the web reader (the Punta de Teno news 404): we stopped there. Look again before publishing: Punta de Teno road closed since 29 October 2026 (draft); Benijo beach closed by decree since July 2024 (draft); road Juego de Bolas to Laguna Grande (no page we can open says that it is closed now, so the texts say to check); CV-14 El Rejo closes at times for works; days closed for mouflon control near Vilaflor.
 
 **Sources**: webtenerife.co.uk, tenerifeon.es, volcanoteide.com and its Masca site, lagomera.travel, gobiernodecanarias.org, AEMET, Fred. Olsen, viaggiaresicuri.it, Wikivoyage and Wikipedia. Not readable: museos.lagomera.es (403), some Wikipedia pages (429), the Fred. Olsen page with boarding times. We stopped there. No new site is needed.
 
@@ -440,7 +460,7 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) me
 2. Iceland: photos for the other 33 drafts, then the last days. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
 3. The app chat has its requests below.
 4. From the numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
-5. Canary Islands (`canarie-tenerife-gomera`): ready with 31 photos, waits for the second check, see its section. Branch `claude/canarie-tenerife-gomera`.
+5. Canary Islands (`canarie-tenerife-gomera`): second check done, ready to publish, see its section. Branch `claude/canarie-tenerife-gomera`.
 
 ## Gaps
 

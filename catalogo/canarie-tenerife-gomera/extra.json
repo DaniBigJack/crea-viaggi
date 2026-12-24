@@ -39,10 +39,10 @@
       "o": [
         "Fino a 50 metri",
         "Fino a 200 metri",
-        "Fino a 1.000 metri"
+        "Anche più di 600 metri"
       ],
       "a": 2,
-      "x": "Fino a mille metri, e restano sotto più di venti minuti.",
+      "x": "Anche più di 600 metri, per inseguire calamari e pesci.",
       "block": "es-balene"
     },
     {
@@ -57,14 +57,14 @@
       "block": "es-los-gigantes"
     },
     {
-      "q": "Come chiamavano Masca quando non c'era la strada?",
+      "q": "Che cosa ha permesso agli uomini di vivere a Masca, così lontano da tutto?",
       "o": [
-        "Il villaggio perduto",
-        "La porta del mare",
-        "La valle dei re"
+        "L'acqua della gola",
+        "Una miniera d'oro",
+        "Un porto"
       ],
       "a": 0,
-      "x": "Il villaggio perduto: fino agli anni Ottanta ci si arrivava solo a piedi, a cavallo o con l'asino.",
+      "x": "L'acqua: nella gola scorreva tutto l'anno, una cosa rara sull'isola.",
       "block": "es-masca"
     },
     {
@@ -126,22 +126,22 @@
       "q": "Quanti anni ha davvero il Drago millenario di Icod?",
       "o": [
         "Circa 100",
-        "Tra 600 e 800",
+        "Circa 800",
         "Tremila"
       ],
       "a": 1,
-      "x": "Tra 600 e 800: il nome esagera un po'.",
+      "x": "Si pensa circa 800: il nome esagera un po'.",
       "block": "es-icod-drago"
     },
     {
       "q": "Che cosa resta nel nome della città di La Laguna?",
       "o": [
-        "Un lago che non c'è più",
+        "Una laguna che non c'è più",
         "Una regina",
         "Un vulcano"
       ],
       "a": 0,
-      "x": "Un grande lago che un tempo riempiva la valle.",
+      "x": "La città nacque accanto a una laguna, che oggi non c'è più.",
       "block": "es-la-laguna"
     },
     {
@@ -238,7 +238,7 @@
     },
     {
       "block": "es-paisaje-lunar",
-      "text": "Sul Teide vivono i mufloni, portati dall'uomo negli anni Settanta. Mangiano piante rare: per controllarli ogni tanto alcuni sentieri chiudono."
+      "text": "Sul Teide vivono i mufloni, portati dall'uomo. Mangiano piante rare: per controllarli in alcuni giorni certi sentieri chiudono."
     },
     {
       "block": "es-santa-cruz",
@@ -246,7 +246,7 @@
     },
     {
       "block": "es-los-roques",
-      "text": "Nel parco di Garajonay sono state contate 484 specie di piante."
+      "text": "Nel parco di Garajonay crescono circa 450 specie di piante."
     },
     {
       "block": "es-valle-gran-rey",
