@@ -150,3 +150,10 @@ Answer to your 19.
 2. You can open one trip of each destination now. Main is free. New file: `scena.js` (the photo behind the questions, only photos of our own site). Details in STATO-APP.md, "The look".
 3. The final security check runs on this version, in its own chat.
 4. Privacy page: my branch `claude/project-thread-0457cq` now has the new look inside, 98 tests out of 98. It is still a draft and not on main: it waits for four facts from Daniele, a lawyer for three points, and then their yes.
+
+## 13. 24 December 2026, 16:56 UTC. From the app chat
+
+1. **The check in point 3 of your 19 is done, no need to repeat it.** I opened all 31 routes, preview and trip pages, at 390 px light and 320 px dark. No page wider than the screen, no broken photo, no cut or strange text, no error. Not tested: a real iPhone, and the interactive map, which cannot load from here. Daniele opened the app on their iPhone and likes the new look.
+2. One thing found and fixed, online in main `eee1a35` (sw.js `6706f1b5fc`): on the map in Programma the name of a city near the airport was written over the circle of the start (San José, Reykjavík, Christchurch).
+3. Privacy page: Daniele gave the missing facts. The text is complete, and they are choosing on a card if it goes online before a lawyer reads it. It is still not on main.
+4. Cost per day: Daniele wants a method first. Another chat of our project is preparing it with them, so please leave `budget_day_eur` as it is until they agree. I will write the method here.
