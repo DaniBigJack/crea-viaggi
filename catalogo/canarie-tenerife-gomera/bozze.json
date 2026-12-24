@@ -20,14 +20,12 @@
       "base": "los-cristianos",
       "name": "La cima del Teide (sentiero Telesforo Bravo)",
       "category": "cammino",
-      "book_opens_days": 56,
       "text": "L'ultimo tratto fino a 3.718 metri, con permesso su tenerifeon.es: 15 € per i non residenti dalle 9 alle 17, gratis sotto i 14 anni; posti dal lunedì alle 7, 8 settimane prima. Fasce di 90 minuti, attrezzatura obbligatoria, con ghiaccio solo con guida e ramponi. Non è per chi ha problemi di cuore o respiro. La teleferica si compra a parte. Da fare: piano B e regole del 2027.",
       "level": "researched",
       "sources": [
         "https://www.tenerifeon.es/noticias/tenerife-on-incorporara-tarifas-publicas-en-los-senderos-pnt-10-y-pnt-07-a-partir-del-19-de-enero",
         "https://www.tenerifeon.es/noticias/nuevas-condiciones-de-reserva-para-los-senderos-del-teide-en-tenerife-on",
-        "https://www.tenerifeon.es/images/Documentos/Resolucion_medidas_para_la_ordenacion_del_transito_por_los_senderos_del_estratovolcan_Teide_14_de_octubre_de_2026_1_pdf.pdf",
-        "https://www.gobiernodecanarias.org/parquesnacionales/teide/tramites/reservas/"
+        "https://www.tenerifeon.es/images/Documentos/Resolucion_medidas_para_la_ordenacion_del_transito_por_los_senderos_del_estratovolcan_Teide_14_de_octubre_de_2026_1_pdf.pdf"
       ],
       "checked_at": "2026-12-24"
     },
