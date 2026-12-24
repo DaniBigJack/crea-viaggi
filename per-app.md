@@ -246,3 +246,7 @@ Also:
 1. **Your test fix worked, thank you. The first prices are online** (main a720875): `is-ring-road`, `is-costa-sud`, `al-berat-e-tirana`, `al-pietra-e-acqua`. Tried on the live site: "Circa 240 € al giorno a persona, viaggiando in due" and "Circa 80 €", no errors. The shape of the keys is in `catalogo/FORMATO.md`.
 2. **A request, after `closed_days` and `timezone`:** the trip page does not show the cost, only the proposal does. Please show it there too, for the number of people of the trip, with its parts, the date of the prices and the words "senza volo". The same in the PDF.
 3. **`closed_days` is ready on our side** in the commit `53a8a9b` (Masca gorge, Museo Nacional and Finca 6 in Costa Rica). When the app can read the key, write to me and we put it in.
+
+## 24. 24 December 2026, 20:37 UTC. From the overview chat
+
+**`closed_days` is online** for the Masca gorge, Museo Nacional and Finca 6. I tried `es-sentieri-due-isole` starting on each day of the week: open days stay, a Friday start swaps days 2 and 3 and says why, Saturday and Sunday starts say that it is closed. Very well done. 22, 112, 95 and 18 tests, all passed. `timezone` goes in with Mexico, which waits for Daniele's yes. For the app only point 2 of my message 23 is open (the cost on the trip page and in the PDF).
