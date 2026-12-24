@@ -1,0 +1,159 @@
+// Il viaggio in PDF, preparato sul telefono: niente server. Lo carica app.js solo quando serve, insieme a vendor/jspdf-4.2.1.
+// Dentro c'è quello che serve per viaggiare o da stampare: copertina, mappa, giorni, cose da prenotare e pratiche. Storie e giochi restano nell'app.
+(function () {
+const LIB = 'vendor/jspdf-4.2.1/', FONT = [['Montserrat-ExtraBold', 'titoli', 'normal'], ['OpenSans-Regular', 'testo', 'normal'], ['OpenSans-Bold', 'testo', 'bold']];
+const W = 210, H = 297, MX = 16, LARGO = W - MX * 2, FONDO = H - 18;   // millimetri, foglio A4
+const BLU = '#1c4a66', ARANCIO = '#b84a14', INK = '#1d2428', GRIGIO = '#5b6870', ROSSO = '#b3261e', LINEA = '#dde6eb', CHIARO = '#f2f6f8';
+// Le lettere che i caratteri del PDF hanno: latine, greche e cirilliche. Le altre scritture si tolgono, resta la pronuncia
+const FUORI = /[^\u0020-\u024F\u0259\u02BB\u02BC\u0370-\u03FF\u0400-\u045F\u1E00-\u1EFF\u2010-\u2027\u2030-\u203A\u20A0-\u20BF\u2122\u2192\u2212]/g;
+const pulito = s => String(s ?? '').replace(/\s+/g, ' ').replace(FUORI, '').trim();
+
+const immagine = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+// Ritaglia una foto alla misura giusta, così il file resta leggero. Se la foto non si carica il PDF si fa lo stesso
+async function ritaglio(src, w, h, disegna) {
+  const p = await immagine(src); if (!p) return null;
+  const c = document.createElement('canvas'), x = c.getContext('2d'), k = Math.max(w / p.width, h / p.height); c.width = w; c.height = h;
+  x.drawImage(p, (w - p.width * k) / 2, (h - p.height * k) / 2, p.width * k, p.height * k);
+  disegna?.(x);
+  return c.toDataURL('image/jpeg', .78);
+}
+// La mappa dell'app, ridisegnata con colori chiari che si stampano bene
+function mappa(svg, w) {
+  const s = new DOMParser().parseFromString(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), 'image/svg+xml').documentElement;
+  const [vx, vy, vw, vh] = s.getAttribute('viewBox').split(' ').map(Number), c = document.createElement('canvas'), x = c.getContext('2d'), k = w / vw, px = n => n / k * w / 800;
+  c.width = w; c.height = Math.round(vh * k); x.scale(k, k); x.translate(-vx, -vy); x.lineJoin = 'round';
+  x.fillStyle = '#dcebf2'; x.fillRect(vx, vy, vw, vh);
+  const n = (e, a) => Number(e.getAttribute(a)), punti = e => { const p = new Path2D(); e.getAttribute('points').trim().split(/\s+/).forEach((q, i) => p[i ? 'lineTo' : 'moveTo'](...q.split(',').map(Number))); return p; };
+  for (const e of s.children) {
+    if (e.matches('.spulse')) continue;
+    if (e.tagName === 'path') { const p = new Path2D(e.getAttribute('d')); x.fillStyle = '#f7f4ee'; x.fill(p); x.strokeStyle = '#b9cbd5'; x.lineWidth = px(2); x.stroke(p); }
+    else if (e.tagName === 'polyline') { x.strokeStyle = '#e4682b'; x.lineWidth = px(4); x.setLineDash([px(12), px(9)]); x.stroke(punti(e)); x.setLineDash([]); }
+    else if (e.tagName === 'polygon') { const p = punti(e); p.closePath(); x.fillStyle = '#e4682b'; x.fill(p); }
+    else if (e.tagName === 'circle') { x.beginPath(); x.arc(n(e, 'cx'), n(e, 'cy'), n(e, 'r'), 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = e.getAttribute('stroke') === '#e4682b' ? '#e4682b' : BLU; x.lineWidth = px(3.5); x.stroke(); }
+    else if (e.tagName === 'text') {
+      x.font = `800 ${n(e, 'font-size')}px Montserrat, sans-serif`; x.textAlign = { start: 'left', end: 'right', middle: 'center' }[e.getAttribute('text-anchor')];
+      x.strokeStyle = '#fff'; x.lineWidth = n(e, 'font-size') * .3; x.strokeText(e.textContent, n(e, 'x'), n(e, 'y')); x.fillStyle = INK; x.fillText(e.textContent, n(e, 'x'), n(e, 'y'));
+    }
+  }
+  return { url: c.toDataURL('image/jpeg', .88), ratio: vh / vw };
+}
+
+// d: quello che serve da app.js (vedi pdfSheet)
+window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, data, date, km, kmTot }) {
+  const font = await Promise.all(FONT.map(async ([f]) => {
+    const r = await fetch(LIB + f + '.ttf'); if (!r.ok) throw new Error(f + ' ' + r.status);
+    let s = ''; const b = new Uint8Array(await r.arrayBuffer()); for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
+    return btoa(s);
+  }));
+  await document.fonts.load('800 20px Montserrat').catch(() => {});   // per i nomi sulla mappa
+  const doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+  FONT.forEach(([f, nome, stile], i) => { doc.addFileToVFS(f + '.ttf', font[i]); doc.addFont(f + '.ttf', nome, stile); });
+  doc.setProperties({ title: pulito(T.titolo), author: 'I Viaggi di Daniele' }); doc.setLanguage('it');
+  let y = MX, prova = false;   // prova: si misura soltanto, senza scrivere
+  const pagina = () => { doc.addPage(); y = MX + 2; }, posto = h => { if (!prova && y + h > FONDO) pagina(); };
+  // Quello che sta in una pagina non si spezza su due
+  const intero = f => { const su = y; prova = true; f(); const h = y - su; prova = false; y = su; if (h < 150) posto(h); f(); };
+  const scrivi = ({ b, f }, dim, col) => { doc.setFont(f || 'testo', b ? 'bold' : 'normal'); doc.setFontSize(dim); doc.setTextColor(col); };
+
+  // Un paragrafo che va a capo da solo, anche tra una pagina e l'altra. pezzi: testo, oppure [{ t, b: grassetto, col, f: carattere, url }]
+  function par(pezzi, { x = MX, w = LARGO, dim = 10, col = INK, riga = dim * .5, dopo = 1.5, url } = {}) {
+    const parole = [pezzi].flat().map(p => typeof p === 'object' && p ? p : { t: p }).flatMap(p => pulito(p.t).split(' ').filter(Boolean).map(t => ({ ...p, t })));
+    if (!parole.length) return;
+    const righe = [[]]; let largo = 0;
+    for (const p of parole) {
+      scrivi(p, dim, p.col || col); p.w = doc.getTextWidth(p.t); p.s = doc.getTextWidth(' ');
+      if (largo + p.w > w && righe.at(-1).length) { righe.push([]); largo = 0; }
+      righe.at(-1).push(p); largo += p.w + p.s;
+    }
+    for (const r of righe) {
+      posto(riga); y += riga; let cx = x;
+      // Parole vicine con lo stesso stile si scrivono insieme: il testo si copia e si cerca bene
+      for (let i = 0; i < r.length;) {
+        let j = i, t = '', l = 0; while (j < r.length && r[j].b === r[i].b && r[j].col === r[i].col && r[j].f === r[i].f && r[j].url === r[i].url) { t += (t ? ' ' : '') + r[j].t; l += r[j].w + r[j].s; j++; }
+        const dove = r[i].url || url;
+        if (!prova) { scrivi(r[i], dim, r[i].col || col); doc.text(t, cx, y - riga * .25); if (dove) doc.link(cx, y - riga, l, riga, { url: dove }); }
+        cx += l; i = j;
+      }
+    }
+    y += dopo;
+  }
+  const titolo = (t, dim = 16) => { posto(dim + 12); y += 4; par({ t, f: 'titoli' }, { dim, col: BLU, dopo: 2.5 }); };
+  const punti = L => L.forEach(p => { posto(6); doc.setFillColor(ARANCIO); doc.circle(MX + 1.2, y + 3, .7, 'F'); par(p, { x: MX + 5, w: LARGO - 5, dopo: 1.2 }); });
+  const caselle = L => L.forEach(([, a, b]) => { posto(11); doc.setDrawColor(GRIGIO); doc.setLineWidth(.3); doc.rect(MX, y + 1, 3.6, 3.6); par({ t: a, b: 1 }, { x: MX + 7, w: LARGO - 7, dopo: b ? 0 : 2 }); par(b, { x: MX + 7, w: LARGO - 7, dim: 9, col: GRIGIO, dopo: 2 }); });
+
+  // ——— copertina ———
+  const pic = SC.find(x => x.k === T.copertina) || SC[0], alta = 118;
+  const foto = pic && await ritaglio(img(pic.k), 1400, Math.round(1400 * alta / W), x => { const { width: a, height: b } = x.canvas, g = x.createLinearGradient(0, b * .35, 0, b); g.addColorStop(0, 'rgba(8,22,32,0)'); g.addColorStop(1, 'rgba(8,22,32,.88)'); x.fillStyle = g; x.fillRect(0, 0, a, b); });
+  if (foto) doc.addImage(foto, 'JPEG', 0, 0, W, alta); else { doc.setFillColor(BLU); doc.rect(0, 0, W, alta, 'F'); }
+  scrivi({ f: 'titoli' }, 27, '#ffffff');
+  const tt = doc.splitTextToSize(pulito(T.titolo), LARGO); doc.text(tt, MX, alta - 17 - (tt.length - 1) * 11, { lineHeightFactor: 1.15 });
+  scrivi({}, 13, '#ffffff'); doc.text(pulito((T.slogan || [])[0] || T.motto), MX, alta - 8);
+  y = alta + 4;
+  par({ t: date, b: 1 }, { dim: 12, dopo: .5 });
+  par([T.chi && T.chi + '.', `${T.days.length} giorni${T.formula ? ', ' + T.formula : ''}${kmTot ? ` (circa ${km(kmTot)} km)` : ''}.`].filter(Boolean).join(' '), { col: GRIGIO, dopo: 2.5 });
+  par(T.testo, { dopo: 2 });
+  par(T.conosciuti, { dim: 9, col: GRIGIO });
+  par(T.nota, { dim: 9, col: GRIGIO });
+  par([{ t: 'Sul telefono, con mappa, storie e giochi:', b: 1 }, { t: link, col: BLU }], { dim: 9, url: link, dopo: 3 });
+  // La mappa prende lo spazio che resta nella prima pagina
+  const forma = mappa(mapSVG(), 10).ratio, mh = Math.min(FONDO - y, LARGO * forma), mw = mh / forma, m = mappa(mapSVG(Math.max(300, mw * 4.3)), 1500);   // nomi alti circa 3 mm
+  if (mh > 45) { doc.addImage(m.url, 'JPEG', (W - mw) / 2, y, mw, mh); doc.setDrawColor(LINEA); doc.rect((W - mw) / 2, y, mw, mh); }
+
+  // ——— i giorni ———
+  const usate = new Set(pic ? [pic.k] : []), piccole = {};
+  const FX = MX + 34, FW = LARGO - 34, fw = 30, fh = 22;   // a sinistra la foto, a destra il testo
+  for (const s of T.days.flatMap(d => d.stops)) if (s.foto && !(s.foto in piccole) && SC.some(z => z.k === s.foto)) piccole[s.foto] = await ritaglio(img(s.foto), 480, 352);
+  pagina();
+  for (const [i, d] of T.days.entries()) {
+    posto(58); if (i) y += 3;
+    doc.setFillColor(CHIARO); const alto = doc.setFont('titoli', 'normal').setFontSize(13).splitTextToSize(pulito(`Giorno ${i + 1} · ${d.t}`), LARGO - 10).length * 6.5 + 7;
+    doc.rect(MX, y, LARGO, alto, 'F'); doc.setFillColor(BLU); doc.rect(MX, y, 1.6, alto, 'F');
+    y += 1; par({ t: `Giorno ${i + 1} · ${d.t}`, f: 'titoli' }, { x: MX + 5, w: LARGO - 10, dim: 13, col: BLU, dopo: 0 });
+    par([data(d.d), d.base ? 'si dorme a ' + d.base : d.notte && 'notte ' + d.notte, d.drive && 'guida ' + d.drive, d.km && `circa ${km(d.km)} km`].filter(Boolean).join(' · '), { x: MX + 5, w: LARGO - 10, dim: 9, col: GRIGIO, dopo: 3.5 });
+    if (d.lungo) par([{ t: 'Giornata lunga:', b: 1, col: ROSSO }, { t: d.lungo }], { dim: 9 });
+    for (const s of d.stops) {
+      const f = s.foto && piccole[s.foto];
+      intero(() => {
+        posto(f ? fh + 3 : 14);
+        const su = y, pg = doc.getNumberOfPages();
+        if (f && !prova) { doc.addImage(f, 'JPEG', MX, y + 1, fw, fh); usate.add(s.foto); }
+        const o = { x: FX, w: FW };
+        par([s.h && { t: s.h, b: 1, col: ARANCIO }, { t: s.n, b: 1 }].filter(Boolean), { ...o, dim: 11, dopo: .3 });
+        par([s.opt && 'Facoltativa', s.liv && Abbina.LIVELLI[s.liv]].filter(Boolean).join(' · '), { ...o, dim: 8, col: BLU, dopo: .5 });
+        par(s.p, { ...o, dim: 9.5, dopo: .5 });
+        par([s.info, s.trek && `A piedi: ${[s.trek.km, s.trek.su !== '—' && s.trek.su + ' di salita', s.trek.ore, 'difficoltà ' + s.trek.diff.toLowerCase()].filter(z => z && z !== '—').join(', ')}.`].filter(Boolean).join(' '), { ...o, dim: 8.5, col: GRIGIO, dopo: .5 });
+        if (s.avv) par([{ t: 'Attenzione:', b: 1, col: ROSSO }, { t: s.avv }], { ...o, dim: 9, dopo: .5 });
+        if (s.tip) par([{ t: 'Il consiglio di Daniele:', b: 1 }, { t: s.tip }], { ...o, dim: 9, dopo: .5 });
+        if (s.s && s.why) par([{ t: 'Da verificare:', b: 1, col: ARANCIO }, { t: s.why }], { ...o, dim: 9, dopo: .5 });
+        if (s.opt) par([s.opt.prezzo, s.opt.entro].filter(Boolean).join(' '), { ...o, dim: 9, dopo: .5 });
+        if (s.opt?.alt) par([{ t: 'Se non la fate:', b: 1 }, { t: s.opt.alt }], { ...o, dim: 9, dopo: .5 });
+        y += 2; if (f && doc.getNumberOfPages() === pg) y = Math.max(y, su + fh + 4);
+      });
+    }
+    intero(() => {
+      if (d.b) par([{ t: 'Piano B.', b: 1, col: ARANCIO }, { t: d.b }], { dim: 9.5 });
+      if (d.strada !== false) par({ t: 'Percorso del giorno in Google Maps', b: 1 }, { dim: 9, col: BLU, url: percorso(i), dopo: 2 });
+    });
+  }
+
+  // ——— pratiche ———
+  const inP = T.paese ? ' in ' + T.paese : '';
+  pagina(); titolo('Prima di partire'); caselle(T.todo);
+  if (T.ingresso) { titolo('Entrare' + inP); punti(T.ingresso.map(([a, b]) => [{ t: a + '.', b: 1 }, { t: b }])); }
+  else if (T.ingresso === null) { titolo('Entrare' + inP); par('Documenti, visto e regole sanitarie non sono ancora stati controllati: si leggono su viaggiaresicuri.it.', { url: 'https://www.viaggiaresicuri.it' }); }
+  if (T.sapere?.length) { titolo('Buono a sapersi'); punti(T.sapere); }
+  titolo('Emergenze' + inP); punti(T.emergenze.map(([n, w]) => [{ t: n, b: 1 }, { t: w }]));
+  if (T.ambasciata) punti([[{ t: T.ambasciata.n + '.', b: 1 }, { t: `${T.ambasciata.ind}. Tel. ${T.ambasciata.tel}` }]]);
+  if (T.guida.length) { titolo('Guidare' + inP); punti(T.guida); }
+  if (T.valigia.length) { titolo('Valigia'); caselle(T.valigia); }
+  const frasi = T.frasi.map(([a, b, c]) => [pulito(a) === String(a).replace(/\s+/g, ' ').trim() ? a : c, b, c]).filter(([a]) => pulito(a));
+  if (frasi.length) { titolo('Due parole' + (T.lingua ? ' di ' + T.lingua : '')); punti(frasi.map(([a, b, c]) => [{ t: a + (/[?!.]$/.test(a) ? '' : ':'), b: 1 }, { t: b + (c && c !== a ? ` (si dice: ${c})` : '') }])); }
+  // Le licenze chiedono di dire autore e licenza di ogni foto usata
+  titolo('Foto', 13);
+  par(SC.filter(s => usate.has(s.k)).map((s, i, L) => ({ t: `${s.n}: ${s.cr.a}, ${s.cr.l}${i < L.length - 1 ? ';' : '.'}`, url: /^https:/.test(s.cr.u) ? s.cr.u : undefined })), { dim: 8, col: GRIGIO });
+
+  const tot = doc.getNumberOfPages();
+  for (let p = 1; p <= tot; p++) { doc.setPage(p); scrivi({}, 8, GRIGIO); doc.text('I Viaggi di Daniele · ' + pulito(T.titolo), MX, H - 9); doc.text(`${p} di ${tot}`, W - MX, H - 9, { align: 'right' }); }
+  return doc.output('blob');
+};
+})();
