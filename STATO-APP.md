@@ -23,8 +23,8 @@ Destinations are not a phase: they are worldwide and grow all the time, in the c
 Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 2026: first the questions and the places visited, then "Chiedi a Daniele", then the PDF, then a full check. Each one is shown to Daniele before it goes online.
 
 1. "Sono flessibile", number of people, departure city, places visited or from sources: **online since 24 December 2026**. The new database rules were pasted by Daniele first, and checked with test trips on the real database.
-2. "Chiedi a Daniele" on WhatsApp: **online since 24 December 2026**. The rules are in the console and the number is in Firestore (`pubblico/contatto`, field `whatsapp`, text), written by Daniele. To change the number, change it there; without it the button stays hidden.
-3. The PDF of a trip: being built on branch `claude/project-thread-myn3t9` (`pdf.js`, `vendor/jspdf-4.2.1/`), not online.
+2. "Chiedi a Daniele" on WhatsApp: **online since 24 December 2026**. The rules are in the console and the number is in Firestore (`pubblico/contatto`, field `whatsapp`, text), written by Daniele. To change the number, change it there; without it the button stays hidden. Daniele tried it and it works.
+3. The PDF of a trip: **built and tested on branch `claude/project-thread-myn3t9`, not online.** It waits for Daniele's yes. Not tested on a real iPhone: "Salva o manda" was tried only with a stand-in for the iPhone menu.
 4. A full check, and a try on Daniele's iPhone.
 
 ## How it works
@@ -40,10 +40,11 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `viaggi.js`: the old address (`destination.route.date.answers`), the list on this phone, the offline copy.
 - `daniele.js`: the created trips, for Daniele only, after Google sign-in. The only page that loads the Firebase library (`vendor/firebase-*`).
 - `chiedi.js`: the "Chiedi a Daniele" box, in a trip (Programma, Info) and under the proposals, where it asks for a missing destination. It opens WhatsApp with the message written; the link never has the creator's key. The number is read from `pubblico/contatto` and kept on the phone. Never write it in this public repository.
+- `pdf.js`: the trip as an A4 PDF, made on the phone from "Il viaggio in PDF" in Programma: cover, map, days, things to book, entry rules, emergencies, driving, suitcase, phrases, photo credits. No stories or games. `pdfSheet()` in `app.js` loads it with the library (`vendor/jspdf-4.2.1/`, MIT) and the fonts (OFL; cut to Latin, Greek, Cyrillic and currency signs) only when asked, so after the first time it also works offline. On iPhone the share menu opens only right after a tap: for this there is a button once the file is ready. The link inside never has the creator's key. Phrases in other alphabets are printed with their pronunciation. To check a change, make the PDF of every destination and look at the pages.
 - `componi.js`: builds the whole trip from the catalogue, on the phone, without AI. Only that destination is read.
 - `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book.
 - `pwa.js`, `strumenti/sw-modello.js`: install, offline, updates. Cache names start with `creaviaggi-`, because another app on the same site deletes those that start with `viaggi-`.
-- `strumenti/prova-abbina.js`: the cases with one exact answer run only on Albania, Croatia and Iceland, so a new destination cannot break them. The general rules run on the whole catalogue.
+- `strumenti/prova-abbina.js`: the cases with one exact answer run only on Albania, Croatia and Iceland, so a new destination cannot break them. The general rules run on the whole catalogue. `prova-componi.js` also has a speed check (400 ms): it fails if other heavy programs run at the same time, so run it alone.
 
 ## Phase 3, part 2: how the database works
 

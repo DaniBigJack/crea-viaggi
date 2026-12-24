@@ -117,6 +117,7 @@ function mapSVG(sel, mode, width) {
     const w = l.t.length * l.f * .6, [x, y] = l.p;
     const tries = [[x + l.o, y, 'start'], [x - l.o, y, 'end']];
     if (l.k) tries.push([x, y - l.o - l.f * .35, 'middle'], [x, y + l.o + l.f * .75, 'middle']);
+    if (l.k === 'b') for (const dy of [l.o + l.f * .75, -l.o - l.f * .35]) tries.push([x + l.o, y + dy, 'end'], [x - l.o, y + dy, 'start']);   // vicino al bordo: sopra o sotto, spostato di lato
     for (const [bx, by, a] of tries) {
       const x0 = a === 'start' ? bx : a === 'end' ? bx - w : bx - w / 2, b = [x0, by - l.f * .7, x0 + w, by + l.f * .5];
       if (!(l.k && l.k !== 'p' ? hitL(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
@@ -488,7 +489,7 @@ function pdfSheet() {
       try {
         if (!window.jspdf) await script('vendor/jspdf-4.2.1/jspdf.umd.min.js');
         if (!window.creaPDF) await script('pdf.js');
-        const blob = await creaPDF({ T, SC, link: new URL(location.search || './', location.href).href, img: imgURL, mapSVG: mapSVG(null, 'hero'), percorso: routeURL, data: fmtD, date: dayRange(), km: kmFmt, kmTot: kmTot() });
+        const blob = await creaPDF({ T, SC, link: new URL(location.search || './', location.href).href, img: imgURL, mapSVG: w => mapSVG(null, 'hero', w), percorso: routeURL, data: fmtD, date: dayRange(), km: kmFmt, kmTot: kmTot() });
         const nome = T.titolo.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '') + '.pdf', f = new File([blob], nome, { type: 'application/pdf' }), url = URL.createObjectURL(blob), manda = navigator.canShare?.({ files: [f] });
         // iPhone apre il menu per salvare o mandare solo subito dopo un tocco: per questo c'è un pulsante, e non parte da solo
         box.innerHTML = `<p><b>Il PDF è pronto</b> <span class="mute">(${(blob.size / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB)</span></p><div class="row">${manda ? '<button class="btn" type="button" data-manda>Salva o manda</button>' : ''}<a class="btn${manda ? ' sec' : ''}" href="${url}" download="${esc(nome)}">Scarica</a></div>`;

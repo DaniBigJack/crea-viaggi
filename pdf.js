@@ -96,7 +96,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, data, dat
   par(T.nota, { dim: 9, col: GRIGIO });
   par([{ t: 'Sul telefono, con mappa, storie e giochi:', b: 1 }, { t: link, col: BLU }], { dim: 9, url: link, dopo: 3 });
   // La mappa prende lo spazio che resta nella prima pagina
-  const m = mappa(mapSVG, 1500), mh = Math.min(FONDO - y, LARGO * m.ratio), mw = mh / m.ratio;
+  const forma = mappa(mapSVG(), 10).ratio, mh = Math.min(FONDO - y, LARGO * forma), mw = mh / forma, m = mappa(mapSVG(Math.max(300, mw * 4.3)), 1500);   // nomi alti circa 3 mm
   if (mh > 45) { doc.addImage(m.url, 'JPEG', (W - mw) / 2, y, mw, mh); doc.setDrawColor(LINEA); doc.rect((W - mw) / 2, y, mw, mh); }
 
   // ——— i giorni ———
@@ -130,8 +130,10 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, data, dat
         y += 2; if (f && doc.getNumberOfPages() === pg) y = Math.max(y, su + fh + 4);
       });
     }
-    if (d.b) par([{ t: 'Piano B.', b: 1, col: ARANCIO }, { t: d.b }], { dim: 9.5 });
-    if (d.strada !== false) par({ t: 'Percorso del giorno in Google Maps', b: 1 }, { dim: 9, col: BLU, url: percorso(i), dopo: 2 });
+    intero(() => {
+      if (d.b) par([{ t: 'Piano B.', b: 1, col: ARANCIO }, { t: d.b }], { dim: 9.5 });
+      if (d.strada !== false) par({ t: 'Percorso del giorno in Google Maps', b: 1 }, { dim: 9, col: BLU, url: percorso(i), dopo: 2 });
+    });
   }
 
   // ——— pratiche ———
