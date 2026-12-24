@@ -1,0 +1,490 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Quanti gradini ha in tutto la piramide di Chichén Itzá, con la piattaforma?",
+   "o": [
+    "100",
+    "365",
+    "1.000"
+   ],
+   "a": 1,
+   "x": "Circa 91 per lato, più la piattaforma: come i giorni dell'anno.",
+   "block": "mx-chichen-itza"
+  },
+  {
+   "q": "Che cosa «scende» dalla piramide agli equinozi?",
+   "o": [
+    "Una cascata",
+    "Un serpente d'ombra",
+    "Una palla di gomma"
+   ],
+   "a": 1,
+   "x": "Le ombre disegnano il corpo di Kukulkán, il serpente.",
+   "block": "mx-chichen-itza"
+  },
+  {
+   "q": "Che cos'è un cenote?",
+   "o": [
+    "Una pozza d'acqua in una grotta",
+    "Un ballo",
+    "Un formaggio"
+   ],
+   "a": 0,
+   "x": "Si forma quando crolla il tetto di una grotta con l'acqua.",
+   "block": null
+  },
+  {
+   "q": "Perché nei cenote non si usa la crema solare?",
+   "o": [
+    "Costa troppo",
+    "Sporca l'acqua",
+    "Fa scappare i pesci rossi"
+   ],
+   "a": 1,
+   "x": "L'acqua dei cenote è delicata: per il sole basta una maglietta.",
+   "block": null
+  },
+  {
+   "q": "Che cosa vuol dire Ek Balam?",
+   "o": [
+    "Giaguaro nero, o giaguaro stella",
+    "Casa del vento",
+    "Tre fiumi"
+   ],
+   "a": 0,
+   "x": "«Balam» è il giaguaro.",
+   "block": "mx-ek-balam"
+  },
+  {
+   "q": "Dove si fece seppellire il re di Ek Balam?",
+   "o": [
+    "Sotto un lago",
+    "Dietro la bocca di un mostro",
+    "In una barca"
+   ],
+   "a": 1,
+   "x": "È il mostro della Terra, tutto di stucco.",
+   "block": "mx-ek-balam"
+  },
+  {
+   "q": "Di che colore sono le case di Izamal?",
+   "o": [
+    "Gialle",
+    "Viola",
+    "Nere"
+   ],
+   "a": 0,
+   "x": "Quasi tutte. Per questo la chiamano la città gialla.",
+   "block": "mx-izamal"
+  },
+  {
+   "q": "Su che cosa è costruito il convento di Izamal?",
+   "o": [
+    "Su un vulcano",
+    "Su una nave",
+    "Su una piattaforma maya"
+   ],
+   "a": 2,
+   "x": "Era troppo grande per essere tolta.",
+   "block": "mx-izamal"
+  },
+  {
+   "q": "Che cosa rese ricca Mérida?",
+   "o": [
+    "L'oro",
+    "Una pianta per fare corde",
+    "Le perle"
+   ],
+   "a": 1,
+   "x": "L'agave henequén: la usavano le navi di tutto il mondo.",
+   "block": "mx-paseo-montejo"
+  },
+  {
+   "q": "Di che colore nasce un fenicottero?",
+   "o": [
+    "Rosa",
+    "Bianco o grigio",
+    "Azzurro"
+   ],
+   "a": 1,
+   "x": "Il rosa arriva dopo quattro o cinque anni, con quello che mangia.",
+   "block": "mx-celestun"
+  },
+  {
+   "q": "Quando ci sono più fenicotteri a Celestún?",
+   "o": [
+    "D'inverno",
+    "A Ferragosto",
+    "Mai"
+   ],
+   "a": 0,
+   "x": "Soprattutto da dicembre a febbraio.",
+   "block": "mx-celestun"
+  },
+  {
+   "q": "Perché l'acqua di Las Coloradas è rosa?",
+   "o": [
+    "Per la vernice",
+    "Per alghe e microrganismi",
+    "Per i fenicotteri che ci dormono"
+   ],
+   "a": 1,
+   "x": "Vivono nell'acqua salatissima.",
+   "block": "mx-las-coloradas"
+  },
+  {
+   "q": "Chi costruì la piramide di Uxmal in una notte, secondo la leggenda?",
+   "o": [
+    "Un dio",
+    "Un pirata",
+    "Una scimmia"
+   ],
+   "a": 0,
+   "x": "Itzamná. In realtà ci vollero cinque cantieri.",
+   "block": "mx-uxmal"
+  },
+  {
+   "q": "Di chi è il volto ripetuto sul palazzo di Kabah?",
+   "o": [
+    "Del re di Spagna",
+    "Del dio della pioggia",
+    "Del cuoco"
+   ],
+   "a": 1,
+   "x": "Chaac. Qui non ci sono fiumi, e la pioggia era tutto.",
+   "block": "mx-kabah"
+  },
+  {
+   "q": "Perché Campeche ha le mura?",
+   "o": [
+    "Per il vento",
+    "Per i pirati",
+    "Per le mucche"
+   ],
+   "a": 1,
+   "x": "Arrivavano dal mare, e spesso.",
+   "block": "mx-campeche"
+  },
+  {
+   "q": "Che cosa copriva il viso dei re di Calakmul nella tomba?",
+   "o": [
+    "Una maschera di giada",
+    "Un cappello",
+    "Una foglia"
+   ],
+   "a": 0,
+   "x": "Oggi le maschere sono nel forte di San Miguel, a Campeche.",
+   "block": "mx-fuerte-san-miguel"
+  },
+  {
+   "q": "Che cosa vuol dire Calakmul?",
+   "o": [
+    "Due montagne vicine",
+    "Fiume freddo",
+    "Mille scimmie"
+   ],
+   "a": 0,
+   "x": "Le due montagne sono le sue piramidi più grandi.",
+   "block": "mx-calakmul"
+  },
+  {
+   "q": "Che cosa c'è intorno alla città di Becán?",
+   "o": [
+    "Un fossato",
+    "Una pista da corsa",
+    "Un muro di vetro"
+   ],
+   "a": 0,
+   "x": "Come un castello, ma scavato dai Maya.",
+   "block": "mx-becan"
+  },
+  {
+   "q": "Che cosa sono gli stromatoliti di Bacalar?",
+   "o": [
+    "Pietre vive",
+    "Uova di drago",
+    "Vecchie barche"
+   ],
+   "a": 0,
+   "x": "Le costruiscono creature minuscole. Non si toccano.",
+   "block": "mx-bacalar"
+  },
+  {
+   "q": "La laguna di Bacalar è…",
+   "o": [
+    "Salata",
+    "Dolce",
+    "Frizzante"
+   ],
+   "a": 1,
+   "x": "È acqua dolce, con tanti azzurri diversi.",
+   "block": "mx-bacalar"
+  },
+  {
+   "q": "Come si chiamava forse Tulum in antico?",
+   "o": [
+    "Zamá, «alba»",
+    "Playa Grande",
+    "Nuova Venezia"
+   ],
+   "a": 0,
+   "x": "Guarda a est, verso il sole che nasce.",
+   "block": "mx-tulum"
+  },
+  {
+   "q": "Quanto era lunga la strada bianca più lunga di Cobá?",
+   "o": [
+    "1 chilometro",
+    "10 chilometri",
+    "100 chilometri"
+   ],
+   "a": 2,
+   "x": "Arrivava vicino a Chichén Itzá.",
+   "block": "mx-coba"
+  },
+  {
+   "q": "Che cosa manca nelle strade di Holbox?",
+   "o": [
+    "Le auto",
+    "La sabbia",
+    "I cani"
+   ],
+   "a": 0,
+   "x": "Le auto restano sulla terraferma, a Chiquilá.",
+   "block": "mx-holbox"
+  },
+  {
+   "q": "Che cosa ha piegato il faro di Puerto Morelos?",
+   "o": [
+    "Un elefante",
+    "Un uragano",
+    "Un architetto distratto"
+   ],
+   "a": 1,
+   "x": "L'uragano Beulah, nel 1967.",
+   "block": "mx-puerto-morelos"
+  },
+  {
+   "q": "Che cosa succede all'orologio andando da Mérida a Cancún?",
+   "o": [
+    "Va avanti di un'ora",
+    "Si ferma",
+    "Va indietro di tre ore"
+   ],
+   "a": 0,
+   "x": "Il Quintana Roo ha un'ora in più: attenzione al volo.",
+   "block": null
+  }
+ ],
+ "facts": [
+  {
+   "block": null,
+   "text": "I Maya non sono spariti: nella penisola molte persone parlano ancora la loro lingua."
+  },
+  {
+   "block": null,
+   "text": "Nello Yucatán i fiumi non si vedono: l'acqua corre sotto terra."
+  },
+  {
+   "block": null,
+   "text": "Un «tope» è un dosso. Sulla vecchia strada tra Mérida e Cancún, l'autostrada ne fa evitare 146."
+  },
+  {
+   "block": null,
+   "text": "In questa vacanza esistono due orari: a est è sempre un'ora più tardi."
+  },
+  {
+   "block": "mx-chichen-itza",
+   "text": "Dal 2006 nessun visitatore può più salire sulla grande piramide."
+  },
+  {
+   "block": "mx-chichen-itza",
+   "text": "La palla del gioco maya era di gomma piena e poteva pesare fino a quattro chili."
+  },
+  {
+   "block": "mx-ek-balam",
+   "text": "La tomba del re conteneva più di 7.000 oggetti."
+  },
+  {
+   "block": "mx-izamal",
+   "text": "Il cortile del convento ha 75 archi. Contarli tutti è più difficile di quanto sembra."
+  },
+  {
+   "block": "mx-merida",
+   "text": "Mérida ebbe i tram elettrici e la luce nelle strade prima di Città del Messico."
+  },
+  {
+   "block": "mx-celestun",
+   "text": "I fenicotteri costruiscono nidi di fango a forma di secchiello, con un uovo solo."
+  },
+  {
+   "block": "mx-homun",
+   "text": "A Homún ci sono circa trecento cenote."
+  },
+  {
+   "block": "mx-choco-story",
+   "text": "Per i popoli antichi del Messico il cacao era anche moneta."
+  },
+  {
+   "block": "mx-campeche",
+   "text": "Campeche fu fondata nel 1540, sopra un villaggio maya."
+  },
+  {
+   "block": "mx-calakmul",
+   "text": "A Calakmul sono state trovate almeno 117 stele, grandi pietre scolpite con le storie dei re."
+  },
+  {
+   "block": "mx-calakmul",
+   "text": "Nella foresta di Calakmul vivono più di 280 specie di uccelli."
+  },
+  {
+   "block": "mx-kohunlich",
+   "text": "Dei grandi volti di Kohunlich ne restano cinque su otto."
+  },
+  {
+   "block": "mx-cenote-azul",
+   "text": "Il Cenote Azul scende fino a 90 metri: ci starebbe un palazzo di trenta piani."
+  },
+  {
+   "block": "mx-tulum",
+   "text": "Tulum aveva le mura su tre lati. Il quarto lato era il mare."
+  },
+  {
+   "block": "mx-coba",
+   "text": "A Cobá sono state contate più di 50 strade di pietra bianca."
+  },
+  {
+   "block": "mx-sian-kaan",
+   "text": "Sian Ka'an è patrimonio dell'umanità dal 1987."
+  },
+  {
+   "block": "mx-holbox-tre-isole",
+   "text": "A Yalahau l'acqua dolce esce accanto al mare salato."
+  }
+ ],
+ "missions": [
+  {
+   "block": null,
+   "team": "La prima foto di gruppo al caldo, con la data di oggi scritta sulla sabbia."
+  },
+  {
+   "block": null,
+   "solo": "Saluta in spagnolo cinque persone e conta quante ti rispondono con un sorriso."
+  },
+  {
+   "block": null,
+   "solo": "Assaggia qualcosa che non hai mai mangiato e dai un voto da uno a dieci."
+  },
+  {
+   "block": null,
+   "team": "Chi avvista per primo un «tope» lo grida forte. Chi arriva a dieci sceglie la merenda."
+  },
+  {
+   "block": "mx-valladolid",
+   "solo": "Trova la porta più colorata della Calzada de los Frailes e fotografala."
+  },
+  {
+   "block": "mx-zaci",
+   "team": "Ascoltate l'eco sotto la volta, in silenzio, per un minuto intero."
+  },
+  {
+   "block": "mx-chichen-itza",
+   "team": "Fatevi una foto con la piramide che sembra stare sulla vostra mano."
+  },
+  {
+   "block": "mx-chichen-itza",
+   "solo": "Trova la testa del serpente in fondo alla scala."
+  },
+  {
+   "block": "mx-ek-balam",
+   "solo": "Conta i denti del mostro della Terra."
+  },
+  {
+   "block": "mx-xkeken",
+   "team": "Aspettate il raggio di sole e sceglietegli un nome."
+  },
+  {
+   "block": "mx-rio-lagartos",
+   "solo": "Avvista un uccello che non conosci e disegnalo."
+  },
+  {
+   "block": "mx-izamal",
+   "team": "Trovate in paese tre cose che non sono gialle."
+  },
+  {
+   "block": "mx-merida",
+   "solo": "Trova una pietra con un disegno maya in un muro del centro."
+  },
+  {
+   "block": "mx-paseo-montejo",
+   "team": "Scegliete la villa dove andreste ad abitare, e dite perché."
+  },
+  {
+   "block": "mx-celestun",
+   "team": "Imitate la danza dei fenicotteri. Serve un video."
+  },
+  {
+   "block": "mx-homun",
+   "solo": "Scegli il più bello dei quattro cenote e convinci gli altri."
+  },
+  {
+   "block": "mx-uxmal",
+   "solo": "Trova una maschera di Chaac con il naso ancora intero."
+  },
+  {
+   "block": "mx-campeche",
+   "team": "Entrate da una porta della città e uscite dall'altra."
+  },
+  {
+   "block": "mx-calakmul",
+   "solo": "Ascolta una scimmia urlatrice, e la sera a cena prova a imitarla."
+  },
+  {
+   "block": "mx-kohunlich",
+   "team": "Fatevi una foto con la stessa faccia del re Sole."
+  },
+  {
+   "block": "mx-bacalar",
+   "team": "Contate insieme quanti azzurri diversi vedete."
+  },
+  {
+   "block": "mx-coba",
+   "solo": "Percorri un pezzo di strada maya senza parlare, come un messaggero."
+  },
+  {
+   "block": "mx-tulum",
+   "solo": "Trova un'iguana che prende il sole e resta immobile quanto lei."
+  },
+  {
+   "block": "mx-holbox",
+   "team": "Tramonto a Punta Cocos: una foto prima, una durante e una dopo."
+  },
+  {
+   "block": "mx-puerto-morelos",
+   "solo": "Fatti una foto storta quanto il faro."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto prima del volo, con la cosa più bella che portate a casa."
+  }
+ ],
+ "bingo": [
+  "Iguana al sole",
+  "Fenicottero",
+  "Casa gialla",
+  "Porta azzurra",
+  "Amaca",
+  "Cenote",
+  "Dosso senza cartello",
+  "Piramide con un albero sopra",
+  "Pellicano",
+  "Tucano dipinto",
+  "Carretto della frutta",
+  "Maschera di Chaac",
+  "Cane che dorme in piazza",
+  "Sombrero",
+  "Scimmia",
+  "Faro storto"
+ ]
+}

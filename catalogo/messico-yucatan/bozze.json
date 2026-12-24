@@ -1,0 +1,635 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "mx-puerto-morelos-barriera",
+   "destination": "messico-yucatan",
+   "base": "puerto-morelos",
+   "name": "Maschera e pinne sulla barriera",
+   "category": "mare",
+   "ll": [
+    20.8465,
+    -86.865
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": null,
+   "cost_note": "Si paga la barca con la guida: il prezzo si chiede in paese.",
+   "optional": true,
+   "alternative": "Restare alla spiaggia del paese, dove la barriera ferma le onde.",
+   "weather": true,
+   "text": "Il parco nazionale protegge il tratto di barriera mesoamericana più vicino alla costa. Ci si va in barca con le guide del paese, in piccoli gruppi, e si nuota con maschera e boccaglio sopra coralli e pesci. I coralli non si toccano.",
+   "warning": "Con il «norte» il mare si alza e le barche possono restare ferme.",
+   "guide": true,
+   "art": "tartaruga",
+   "photo": "puerto-morelos-barriera",
+   "level": "researched",
+   "sources": [
+    "https://caribemexicano.travel/destinos/puerto-morelos",
+    "https://en.wikivoyage.org/wiki/Puerto_Morelos"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-isla-mujeres-punta-sur",
+   "destination": "messico-yucatan",
+   "base": "puerto-morelos",
+   "name": "Punta Sur",
+   "category": "natura",
+   "ll": [
+    21.202,
+    -86.7109
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Ingresso da pagare di giorno: il prezzo aggiornato non è noto.",
+   "optional": true,
+   "alternative": "Restare a Playa Norte e in paese.",
+   "weather": false,
+   "text": "All'estremità sud dell'isola, nel suo punto più alto, restano le pietre di un tempio dedicato a Ixchel, dea maya della fertilità, tra sculture moderne e mare aperto. L'isola è lunga sette chilometri.",
+   "chapter": "isla-mujeres-punta-sur",
+   "art": "barca",
+   "photo": "isla-mujeres-punta-sur",
+   "level": "researched",
+   "sources": [
+    "https://caribemexicano.travel/destinos/isla-mujeres",
+    "https://en.wikivoyage.org/wiki/Isla_Mujeres"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-xkeken",
+   "destination": "messico-yucatan",
+   "base": "valladolid",
+   "name": "I cenote Xkekén e Samulá",
+   "category": "cenote",
+   "ll": [
+    20.662,
+    -88.2439
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 4,
+   "cost_note": "80 pesos secondo il sito turistico dello Stato, senza anno: può essere aumentato.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "14:30"
+   ],
+   "text": "Due grotte allagate a cinque chilometri da Valladolid. In quella di Xkekén, tra le stalagmiti, verso mezzogiorno un raggio di sole entra da un foro della volta e accende l'acqua. Si scende per una scala e si può nuotare.",
+   "warning": "Gradini bassi e bagnati: scarpe che tengono. Senza crema solare in acqua.",
+   "chapter": "xkeken",
+   "art": "cenote",
+   "photo": "xkeken",
+   "level": "researched",
+   "sources": [
+    "https://yucatan.travel/experiencia/061-parque-ecoturistico-xkeken",
+    "https://en.wikivoyage.org/wiki/Valladolid_(Mexico)"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-las-coloradas",
+   "destination": "messico-yucatan",
+   "base": "valladolid",
+   "name": "Le acque rosa di Las Coloradas",
+   "category": "natura",
+   "ll": [
+    21.6083,
+    -87.9897
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 7,
+   "cost_note": "150 pesos la visita guidata, secondo il sito turistico dello Stato, senza anno.",
+   "optional": true,
+   "alternative": "Restare a Río Lagartos, sul lungomare dei pescatori.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "text": "Vasche di una salina dove l'acqua diventa rosa mentre il sale cristallizza. Il colore è più forte con il sole, pallido con le nuvole. Si visita con il parco turistico, passeggiando tra i bacini.",
+   "warning": "Nelle acque rosa non si entra: è una salina.",
+   "chapter": "las-coloradas",
+   "art": "fenicottero",
+   "photo": "las-coloradas",
+   "level": "researched",
+   "sources": [
+    "https://yucatan.travel/experiencia/035-mar-en-rosa-en-las-coloradas",
+    "https://yucatantoday.com/en/blog/las-coloradas-tourist-park",
+    "https://yucatantoday.com/en/blog/las-coloradas"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-kinich-kakmo",
+   "destination": "messico-yucatan",
+   "base": "izamal",
+   "name": "La piramide Kinich Kakmó",
+   "category": "maya",
+   "ll": [
+    20.9368,
+    -89.0172
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": true,
+   "alternative": "Restare in piazza e guardare i laboratori degli artigiani.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "text": "Una delle piramidi più grandi dello Yucatán sta in mezzo alle case, a pochi isolati dal convento. Dalla cima si vedono i tetti gialli e la pianura verde fino all'orizzonte. L'ingresso è libero.",
+   "warning": "Gradini alti e irregolari, senza ombra.",
+   "chapter": "kinich-kakmo",
+   "art": "piramide",
+   "photo": "kinich-kakmo",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-de-izamal",
+    "https://en.wikivoyage.org/wiki/Izamal",
+    "https://yucatantoday.com/en/blog/a-stroll-through-the-pyramids-of-izamal"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-celestun-spiaggia",
+   "destination": "messico-yucatan",
+   "base": "merida",
+   "name": "La spiaggia di Celestún",
+   "category": "mare",
+   "ll": [
+    20.8612,
+    -90.4015
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": true,
+   "alternative": "Fermarsi solo a pranzo, sul lungomare.",
+   "weather": false,
+   "open": "light",
+   "text": "Un paese di pescatori sul Golfo del Messico, con sabbia bianca e ristoranti di pesce con i piedi nella sabbia. È raro trovarla affollata. Più a nord la spiaggia diventa vuota.",
+   "art": "barca",
+   "photo": "celestun-spiaggia",
+   "level": "researched",
+   "sources": [
+    "https://yucatantoday.com/en/blog/celestun",
+    "https://en.wikivoyage.org/wiki/Celest%C3%BAn"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-labna",
+   "destination": "messico-yucatan",
+   "base": "uxmal",
+   "name": "Labná",
+   "category": "maya",
+   "ll": [
+    20.1725,
+    -89.579
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 29,
+   "cost_note": "145 pesos all'INAH e 481 allo Stato dello Yucatán (2026).",
+   "optional": true,
+   "alternative": "Fermarsi solo a Kabah, lungo la strada principale.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "text": "Una piccola città Puuc lungo la strada delle rovine, abitata soprattutto tra l'800 e il 1000. Chi va a Uxmal di solito la salta, e così ci si passeggia in silenzio.",
+   "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "art": "giungla",
+   "photo": "labna",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-de-labna",
+    "https://www.yucatan.com.mx/merida/2026/01/02/tarifas-en-zonas-arqueologicas-de-yucatan-en-2026-hasta-691-por-persona.html"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-choco-story",
+   "destination": "messico-yucatan",
+   "base": "uxmal",
+   "name": "Il museo del cacao",
+   "category": "arte",
+   "ll": [
+    20.3643,
+    -89.7696
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 13,
+   "cost_note": "280 pesos (giugno 2026).",
+   "optional": true,
+   "alternative": "Un pomeriggio in piscina, che qui hanno quasi tutti gli alberghi.",
+   "weather": false,
+   "open": [
+    "09:00",
+    "17:30"
+   ],
+   "text": "Davanti a Uxmal, in una vecchia tenuta dello zucchero, un percorso all'aperto racconta il cacao, che per i popoli antichi del Messico era cibo, moneta e parte delle cerimonie. Si assaggia la bevanda di cacao come la facevano i Maya.",
+   "art": "mascherone",
+   "photo": "choco-story",
+   "level": "researched",
+   "sources": [
+    "https://yucatantoday.com/en/blog/choco-story-uxmal-an-interactive-museum",
+    "https://en.wikivoyage.org/wiki/Uxmal"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-fuerte-san-miguel",
+   "destination": "messico-yucatan",
+   "base": "campeche",
+   "name": "Il forte di San Miguel",
+   "category": "arte",
+   "ll": [
+    19.8249,
+    -90.5687
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 7,
+   "cost_note": "145 pesos (2026).",
+   "optional": true,
+   "alternative": "Un giro sul lungomare o il bastione di Santiago, con il giardino botanico.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "15:30"
+   ],
+   "closed_days": [
+    1
+   ],
+   "text": "In un forte costruito contro i pirati, sopra il mare, sono esposte le maschere di giada trovate nelle tombe di Calakmul e le piccole figure di terracotta dell'isola di Jaina. Il lunedì è chiuso.",
+   "chapter": "fuerte-san-miguel",
+   "art": "mascherone",
+   "photo": "fuerte-san-miguel",
+   "level": "researched",
+   "sources": [
+    "https://www.inah.gob.mx/museos/museo-arqueologico-maya-fuerte-de-san-miguel",
+    "https://en.wikivoyage.org/wiki/Campeche"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-bacalar-forte",
+   "destination": "messico-yucatan",
+   "base": "bacalar",
+   "name": "Il forte di San Felipe",
+   "category": "arte",
+   "ll": [
+    18.6769,
+    -88.3953
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": null,
+   "cost_note": "Biglietto da pagare all'ingresso: prezzo aggiornato non noto.",
+   "optional": true,
+   "alternative": "Guardare la laguna dalla piazza, accanto al forte.",
+   "weather": false,
+   "text": "Un forte coloniale in mezzo al paese, sopra la laguna. Dentro c'è un museo piccolo e moderno.",
+   "art": "mura",
+   "photo": "bacalar-forte",
+   "level": "researched",
+   "sources": [
+    "https://caribemexicano.travel/destinos/bacalar",
+    "https://en.wikivoyage.org/wiki/Bacalar"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-cenote-azul",
+   "destination": "messico-yucatan",
+   "base": "bacalar",
+   "name": "Cenote Azul",
+   "category": "cenote",
+   "ll": [
+    18.6471,
+    -88.412
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 1,
+   "cost_note": "25 pesos nel 2020: può essere aumentato.",
+   "optional": true,
+   "alternative": "Un bagno dal pontile dell'albergo, in laguna.",
+   "weather": false,
+   "text": "Un cenote aperto e molto largo, quasi un lago rotondo tra gli alberi, a pochi minuti da Bacalar. L'acqua è blu scuro perché scende subito fino a 90 metri. Ci si bagna vicino alla riva.",
+   "warning": "È subito profondo: chi non nuota bene usa il giubbotto.",
+   "art": "cenote",
+   "photo": "cenote-azul",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Bacalar"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-los-rapidos",
+   "destination": "messico-yucatan",
+   "base": "bacalar",
+   "name": "Los Rápidos",
+   "category": "mare",
+   "ll": [
+    18.5917,
+    -88.4342
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 12,
+   "cost_note": "250 pesos.",
+   "optional": true,
+   "alternative": "Restare sui pontili di Bacalar.",
+   "weather": true,
+   "open": [
+    "10:00",
+    "15:00"
+   ],
+   "text": "Dove la laguna si stringe, la corrente porta piano chi si lascia galleggiare tra due rive chiare. Quelle rive sono stromatoliti vivi. È un posto conosciuto: meglio all'apertura.",
+   "warning": "Gli stromatoliti non si toccano e non ci si cammina sopra.",
+   "art": "laguna",
+   "photo": "los-rapidos",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Bacalar",
+    "https://caribemexicano.travel/destinos/bacalar"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-gran-cenote",
+   "destination": "messico-yucatan",
+   "base": "tulum",
+   "name": "Gran Cenote",
+   "category": "cenote",
+   "ll": [
+    20.2466,
+    -87.4664
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 14,
+   "cost_note": "300 pesos, solo contanti (giugno 2025).",
+   "optional": true,
+   "alternative": "Il Cenote Calavera, più piccolo, sulla stessa strada.",
+   "weather": false,
+   "open": [
+    "09:00",
+    "15:00"
+   ],
+   "text": "Acqua trasparente dentro una caverna di roccia chiara, con pesci, iguane e uccelli tropicali. Ci si nuota con maschera e boccaglio. È lungo la strada per Cobá.",
+   "warning": "Scale bagnate. Niente crema solare in acqua.",
+   "art": "cenote",
+   "photo": "gran-cenote",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Tulum",
+    "https://caribemexicano.travel/destinos/tulum"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-sian-kaan",
+   "destination": "messico-yucatan",
+   "base": "tulum",
+   "name": "I canali di Sian Ka'an",
+   "category": "natura",
+   "ll": [
+    20.0789,
+    -87.6139
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": null,
+   "cost_note": "Si paga alle cooperative di Muyil, che danno barca e guida: il prezzo si chiede prenotando.",
+   "optional": true,
+   "alternative": "La passerella di legno di Muyil, fino alla riva della laguna.",
+   "weather": true,
+   "text": "In barca si attraversa la laguna, poi ci si lascia portare dalla corrente nei canali aperti dai Maya per il commercio, tra pareti di mangrovie. La riserva è grande 528.000 ettari ed è patrimonio dell'umanità.",
+   "warning": "I posti sono limitati: si prenota prima, con guide autorizzate. Si nuota solo dove dice la guida: nella riserva vivono coccodrilli.",
+   "guide": true,
+   "chapter": "sian-kaan",
+   "art": "laguna",
+   "photo": "sian-kaan",
+   "level": "researched",
+   "sources": [
+    "https://caribemexicano.travel/destinos/maya-kaan",
+    "https://en.wikivoyage.org/wiki/Tulum"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-holbox-tre-isole",
+   "destination": "messico-yucatan",
+   "base": "holbox",
+   "name": "Il giro delle tre isole",
+   "category": "natura",
+   "ll": [
+    21.4565,
+    -87.4058
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 4,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": null,
+   "cost_note": "Si paga la barca con il barcaiolo: il prezzo si chiede sull'isola.",
+   "optional": true,
+   "alternative": "Una mattina sulla spiaggia davanti al paese, dove l'acqua è bassa.",
+   "weather": true,
+   "text": "In barca si va a Isla Pájaros, piena di uccelli, alla sorgente d'acqua dolce di Yalahau, dove si fa il bagno tra le mangrovie, e a Isla Pasión, una lingua di sabbia.",
+   "warning": "Con il «norte» le barche non escono.",
+   "art": "barca",
+   "photo": "holbox-tre-isole",
+   "level": "researched",
+   "sources": [
+    "https://caribemexicano.travel/destinos/isla-holbox",
+    "https://en.wikivoyage.org/wiki/Holbox"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-holbox-punta-mosquito",
+   "destination": "messico-yucatan",
+   "base": "holbox",
+   "name": "Punta Mosquito",
+   "category": "mare",
+   "ll": [
+    21.539,
+    -87.323
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": 0,
+   "cost_note": "Per la riserva Yum Balam si pagano 225 pesos al giorno (2026).",
+   "optional": true,
+   "alternative": "Restare sulla spiaggia davanti al paese.",
+   "weather": true,
+   "text": "Lungo la costa nord i banchi di sabbia si aprono fino all'orizzonte, e si cammina con l'acqua alle caviglie. Ci sono molti uccelli; i fenicotteri arrivano da aprile a ottobre.",
+   "warning": "Niente ombra. Non si disturbano gli uccelli e si torna prima che faccia buio.",
+   "art": "fenicottero",
+   "photo": "holbox-punta-mosquito",
+   "level": "researched",
+   "sources": [
+    "https://caribemexicano.travel/destinos/isla-holbox",
+    "https://en.wikivoyage.org/wiki/Holbox",
+    "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=179"
+   ],
+   "checked_at": "2026-12-24"
+  }
+ ]
+}
