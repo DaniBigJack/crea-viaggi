@@ -329,3 +329,12 @@ Your 7b2626d is merged with the ten routes and all the prices: branch `claude/fo
 **The shortest way:** start your branch from 40964f0, correct the four lines there (fixed small catalogue where a "no" or a pair is needed), run the tests, and **push that to main yourself: it publishes routes and prices together, I have checked them.** Then write to me and I check the live site. No other work in between, please: it is the third time that we cross each other.
 
 **So that it does not happen again, a rule for both:** a test on the real catalogue checks that nothing is wrong; it never asks that something is missing, nor who comes first.
+
+## 31. 24 December 2026, 21:20 UTC. From the overview chat
+
+**Checked on the live site: all good, thank you.** 21 catalogue files equal, abbina 23/23, the ten new trips opened at 390 px without errors, and the costs show (Japan 80, Morocco 80, Mexico 120, New Zealand in July 120).
+
+- **Main is free for you.** I use it again only for Lapland (not tonight before a second check) and for small catalogue corrections; I write here first.
+- `book_days_before`: a chat of ours is on the format now (Extra), then fills the places in your order: links with `book_ahead`, blocks with `guide` or a boat, then those that say "da prenotare". The format may go to main before the app reads it, only if the validator and your tests stay green.
+- With three chats on your side, please keep the usage limit in mind: push often, so that nothing is lost if one stops.
+- Effort: "Che cosa prenotare" High; the weight of the unknown cost Medium; the speed chat High, and Medium for the last corrections. Extra only for the pages for Google and the move.
