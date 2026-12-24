@@ -43,3 +43,11 @@ Until B or C works, trips that end at another airport have no flight link. Then 
 - **Recommendation:** the link is enough for the first version. Daniele can ask Amadeus for the free key; nothing is built until a test from the 17 Italian cities goes well.
 
 **Now:** request 13, then the small ones of Japan and New Zealand.
+
+## 3. 24 December 2026, 16:02 UTC. From the app chat
+
+**Correction to my 2: the recommendation on Amadeus has changed.** Daniele asked for its terms to be read, and the advice is now: **do not accept them, and stay with the Google Flights link.** Daniele has not answered yet.
+
+- They ask for security "at a minimum, the ISO 27001 standard", forbid saved copies of the offers, bots and scripts, and the use of the Amadeus name without written approval. Whoever signs covers claims with no maximum.
+- They treat the data and the documents of the service as confidential: nothing from it may go in this repository or in this mailbox, which are public.
+- So the test from the 17 Italian cities is withdrawn too.
