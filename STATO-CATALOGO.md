@@ -24,7 +24,7 @@ Published with Daniele's ok. The app does not use the new facts yet: see "Reques
 - `sleep` for all 70 bases; `open` for the places of the first two and last two days; `driving.dark` and `entry.border` for all seven; `utc_h` for Morocco; `leave_before` and `keep` for New Zealand.
 - Six variants: `bergen` and `contrario` for `no-fiordi-grande-traversata` and `no-bergen-alesund`; `christchurch` and `contrario` for `nz-alpi-e-fiordi`.
 - **The only change that people see now**, besides two corrected texts (below): `is-ring-road` day 10, Dyrhólaey at 09:00 instead of 08:50. guidetoiceland.is says that in the nesting season parts may be closed from about 19:00 to 9:00. The rest of the day still fits.
-- Not online: `airports[]` (`before_min`, `to_town`, `sleep`). They are ready on `claude/voli-e-notti-aeroporti`: see "Airports" below.
+- `airports[]` (`before_min`, `to_town`, `sleep`) for the ten airports in use: see "Airports" below.
 
 **The check with fresh eyes**
 
@@ -86,9 +86,9 @@ Rules used:
 
 **Checks at publication:** `build.ps1` nothing refused; `prova-valida.ps1` 4 parts, all passed; `prova-componi.js` 32 of 32; `prova-abbina.js` 22 of 22; the app at 390x844.
 
-## Airports: ready, **not online**
+## Airports: online since 24 December 2026
 
-Branch `claude/voli-e-notti-aeroporti` (24 December 2026), started from the `main` of that day. Daniele allowed the airport sites on screen; they have **not** said to publish. Only `airports[]` of the seven destinations changed, for the ten airports used by a route or a variant. LIR, AGA, ESU, DUD and NSN are not used by any route: not filled in.
+Published with Daniele's ok; they also allowed the airport sites on screen. Only `airports[]` of the seven destinations changed, for the ten airports used by a route or a variant. LIR, AGA, ESU, DUD and NSN are not used by any route: not filled in.
 
 | Airport | `before_min` | What the airport says | `sleep` |
 |---|---|---|---|
@@ -110,7 +110,7 @@ Branch `claude/voli-e-notti-aeroporti` (24 December 2026), started from the `mai
 - `car_desk_until` 22:00 is too late for some desks in Queenstown: they close between 21:30 and 22:00, and one office at 17:00. In Keflavík the four desks in the terminal are open until 1:00 or 2:00, but the shuttle to some companies outside runs only from 5:00 to 20:00. The Norwegian airport pages give no hours; Wikivoyage says 7:00 to 21:00 on weekdays for most desks in Bergen.
 - `before_border_min` 180 agrees with Tirana. There Ryanair closes the bag desk 60 minutes before take-off, since 10 November 2026. For Marrakech, Wikivoyage says to arrive earlier than usual, because the ticket is stamped at the desk before security.
 
-**Checks:** the validator refuses nothing; `prova-componi.js` 34 of 34; `prova-abbina.js` 22 of 22. A comparison key by key shows no other change in the seven files. `build.ps1` was not run: it writes the generated files at publication. The app does not use these facts yet.
+**Checks:** the validator refuses nothing; `prova-componi.js` 34 of 34; `prova-abbina.js` 22 of 22. A comparison key by key shows no other change in the seven files. The coordinator read the official pages of KEF, TIA, Avinor, BGO, CHC and ZQN again before publishing: the main facts match. The app does not use these facts yet.
 
 ## How the four destinations of 24 December were made
 
@@ -211,7 +211,7 @@ Requests to the app chat:
 
 1. Japan, Kyoto and Osaka (`giappone-kansai`), chosen by Daniele on 24 December 2026: branch `claude/giappone-kansai`.
 2. Iceland: photos for 47 drafts, then the new days: branch `claude/islanda-bozze`. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
-3. Publish `airports[]` (branch `claude/voli-e-notti-aeroporti`) when Daniele says so. The app chat has its requests below.
+3. The app chat has its requests below.
 4. From the numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
 
 ## Gaps
@@ -235,7 +235,7 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 7. **When a variant is chosen, do not show the `text` of the route: show the `text` of the variant.** The route names the old direction ("Da Stavanger ad Ålesund, senza mai tornare indietro", "si riparte da Queenstown, così non si torna mai indietro"). The same in the PDF, in shared texts and wherever the text of the route is repeated.
 8. Save typed flights and the variant `id` in the trip. New optional fields need new database rules. No flight number, no booking code.
 9. Under each night: `area`, `why`, `avoid`, `parking`, `only`, "book well ahead" in the months of `busy`, and a search link with `search`, dates and people. `busy` unknown does not mean that there is always room: do not write that. No `sleep` = say so, and still give the link. No commission code: Daniele asks a lawyer first.
-10. A night near the airport can use the `sleep` of the airport, which is not a base. AES and RAK have none: use the nearest base. (On `claude/voli-e-notti-aeroporti`, not online yet.)
+10. A night near the airport can use the `sleep` of the airport, which is not a base. AES and RAK have none: use the nearest base.
 11. Read the booking site's own rules on search links, and try every `search` on a real phone. **Tried from the catalogue chat on 24 December 2026:** the terms page of `www.booking.com` answers with a "not a robot" check, so it was not read and no `search` was tried: this was not got around. Only its `robots.txt` opened; for general robots it does not name the search results page, but that is not a permission to link. A person must read the terms in a normal browser before the links go online.
 12. Things to book: car days and hotel nights follow the adapted trip.
 
