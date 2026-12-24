@@ -13,7 +13,7 @@ Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 | 3, part 2 | Database: private links, Daniele's page | Online. Small things left, below |
 | 3, part 3 | What was missing, below | Online. Left: a try on a real iPhone |
 | 3, part 4 | Test with 10 friends | **Cancelled** by Daniele on 24 December 2026: do not wait for it |
-| Next | Flight times for trips without a car (Japan waits for this), then where to sleep, "Altro aeroporto?", from the airport to the town. See "Flights and nights" | One part at a time, each shown to Daniele before it goes online |
+| Next | Where to sleep, then "Altro aeroporto?", from the airport to the town. See "Flights and nights" | One part at a time, each shown to Daniele before it goes online |
 | 4 | AI, with cost limits | **Paused.** It was waiting for the friends' test, now cancelled: ask Daniele before starting. Scope in the brief (Daniele has it, not in the repository) |
 | 5 | Privacy page and final security check | To do, before the app is made public |
 
@@ -103,7 +103,7 @@ Requests of the catalogue chat: `STATO-CATALOGO.md`, "Requests to the app chat".
 | 1 landing and take-off, 2 calculations, 5 `utc_h` for Morocco, 12 things to book | **Online since 24 December 2026** |
 | 3 `open`, 4 careful numbers when something is not known | Online for the flights. `before_min` of the airport comes first |
 | 8 saving in the trip | Flights done. The rules already accept `variante` (a short id), so 6 needs no second paste; the app does not write it yet |
-| Japan, flight times without a car (four points, on branch `claude/giappone-kansai`) | Done on branch `claude/project-thread-xn7wq0`, **not online**: waits for Daniele's ok. Tried on 24 December 2026 in a copy with the three Japan trips: `prova-voli.js` 61 of 61, and the app at 390 and 320 px. The trips online do not change |
+| Japan, flight times without a car (four points, on branch `claude/giappone-kansai`) | **Online since 24 December 2026.** Tried on 24 December 2026 in a copy with the three Japan trips: `prova-voli.js` 61 of 61, and the app at 390 and 320 px. The trips online do not change |
 | Japan, the other small ones there | To do: "da ... a Amanohashidate" should be "ad"; `closed_days` and real times by public transport need new keys first. `leave_before` is already read |
 | 6 and 7 `variants`, "Altro aeroporto?" | To do |
 | `to_town` of the airports | To do: where the trip says "Da verificare: come andare in albergo senza auto", show it |
@@ -131,7 +131,7 @@ Good to know:
 
 The new database rules (`voli`, `variante`) were pasted by Daniele on 24 December 2026 and tried with a test trip on the real database.
 
-Decided by Daniele on 24 December 2026: the test with friends is cancelled, so new work about flights can be published again, with Daniele's ok each time. Order: trips without a car (requested for Japan), 9 and 10 (no booking links for now: their rules have not been read yet), 6 and 7, `to_town`.
+Decided by Daniele on 24 December 2026: the test with friends is cancelled, so new work about flights can be published again, with Daniele's ok each time. Trips without a car (requested for Japan) are done. Then, in order: 9 and 10 (no booking links for now: their rules have not been read yet), 6 and 7, `to_town`.
 
 Next: the order above, in a new chat.
 
