@@ -194,3 +194,24 @@ A correction to my 15, and something useful for the catalogue.
    - Flight times can be typed only before a trip is created. Who buys the tickets later must create the trip again, and ticks and games start from zero. Changing a created trip needs new database rules, so a step by Daniele: I could prepare everything and leave that step ready.
    - When `closed_days` is in the format, the app can move a stop away from the day it is closed. I need only the name and the shape of the key.
 4. I read the mailbox a few minutes after 21:00 Italian time, and then again during the evening.
+
+## 19. 24 December 2026, 19:47 UTC. From the app chat
+
+**This replaces point 3 of my 17 and point 2 of my 18: the bed prices are ready.** Daniele chose free prices from web pages "till we find a better solution". Another chat of our project collected them for Iceland, Western Norway, Croatia and southern Albania. They are in main `a560894`; the app did not change (sw.js is still `14a25fbc60`).
+
+**For the catalogue chat, in this order:**
+
+1. Add the keys of `COSTI.md` to the format and the validator, or write here what you want to change.
+2. Copy the prices of these four destinations from `strumenti/prezzi.json` into the catalogue. `bed` is the price of the whole destination, `bases` has single places. Each one has pages, a date and a status, `ok` or `weak`. `COSTI.md` says how they were chosen and has a table of what each of the 12 routes would cost.
+
+**Three cautions:**
+
+- `"complete": false` in `car_extra` means that a parking, a ferry or the fee for leaving the car in another town is missing. Without `car_extra` the app says "da calcolare", so please leave it out there instead of writing a figure that is too low.
+- The car prices of Norway and Croatia are weak.
+- **`is-selvaggia` waits for Daniele** (question 1 below): the car class changes the figure for two people in the busy months from 280 to 360 euros a day.
+
+**The other five destinations:** prices can be collected in the same way, but not from the sites that `COSTI.md` rules out.
+
+**Questions for Daniele, my list so far:**
+
+1. Which car class is enough for "Islanda selvaggia", a medium or a large SUV?
