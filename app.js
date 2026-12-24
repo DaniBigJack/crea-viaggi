@@ -117,6 +117,7 @@ function mapSVG(sel, mode, width) {
     const w = l.t.length * l.f * .6, [x, y] = l.p;
     const tries = [[x + l.o, y, 'start'], [x - l.o, y, 'end']];
     if (l.k) tries.push([x, y - l.o - l.f * .35, 'middle'], [x, y + l.o + l.f * .75, 'middle']);
+    if (l.k === 'b') for (const dy of [l.o + l.f * .75, -l.o - l.f * .35]) tries.push([x + l.o, y + dy, 'end'], [x - l.o, y + dy, 'start']);   // vicino al bordo: sopra o sotto, spostato di lato
     for (const [bx, by, a] of tries) {
       const x0 = a === 'start' ? bx : a === 'end' ? bx - w : bx - w / 2, b = [x0, by - l.f * .7, x0 + w, by + l.f * .5];
       if (!(l.k && l.k !== 'p' ? hitL(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
@@ -298,7 +299,7 @@ function renderProg() {
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}
   ${opts.length ? `<h2>Attività facoltative</h2>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true">›</span></a>`; }).join('')}` : ''}
   <h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${cover(d, 'thumb')}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? 'Notte a ' + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Rientro'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>
-  <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
+  <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
 }
 
 // ——— MAPPA ———
@@ -478,6 +479,24 @@ async function storyShare({ img, kicker, title, line, file, cr }) {
     if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: T.titolo }); } catch (e) { if (e.name !== 'AbortError') throw e; } }
     else { const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Immagine salvata: la trovi nei download'); }
   } catch (e) { console.warn(e); toast('Non sono riuscito a preparare l\'immagine'); }
+}
+// ——— Il viaggio in PDF: si prepara sul telefono. Le parti pesanti (pdf.js e la libreria) si caricano solo qui ———
+const script = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); ko(new Error(src)); }; document.head.appendChild(s); });
+function pdfSheet() {
+  sheet('Il viaggio in PDF', `<p>Copertina, mappa, tutti i giorni, cose da prenotare e numeri utili: da stampare o da tenere sul telefono.</p>${T.creato ? '<p class="small mute">C\'è anche il link del viaggio: chi riceve il PDF può aprirlo.</p>' : ''}<div id="pdf-b" role="status"><p class="mute">Preparo il PDF…</p></div>`, {
+    mount: async b => {
+      const box = b.querySelector('#pdf-b');
+      try {
+        if (!window.jspdf) await script('vendor/jspdf-4.2.1/jspdf.umd.min.js');
+        if (!window.creaPDF) await script('pdf.js');
+        const blob = await creaPDF({ T, SC, link: new URL(location.search || './', location.href).href, img: imgURL, mapSVG: w => mapSVG(null, 'hero', w), percorso: routeURL, data: fmtD, date: dayRange(), km: kmFmt, kmTot: kmTot() });
+        const nome = T.titolo.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '') + '.pdf', f = new File([blob], nome, { type: 'application/pdf' }), url = URL.createObjectURL(blob), manda = navigator.canShare?.({ files: [f] });
+        // iPhone apre il menu per salvare o mandare solo subito dopo un tocco: per questo c'è un pulsante, e non parte da solo
+        box.innerHTML = `<p><b>Il PDF è pronto</b> <span class="mute">(${(blob.size / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB)</span></p><div class="row">${manda ? '<button class="btn" type="button" data-manda>Salva o manda</button>' : ''}<a class="btn${manda ? ' sec' : ''}" href="${url}" download="${esc(nome)}">Scarica</a></div>`;
+        if (manda) box.querySelector('[data-manda]').onclick = () => navigator.share({ files: [f], title: T.titolo }).catch(e => { if (e.name !== 'AbortError') toast('Non si apre: prova con "Scarica"'); });
+      } catch (e) { console.warn(e); box.innerHTML = '<p class="avv">Non riesco a preparare il PDF. La prima volta serve la connessione: controllala e riprova.</p>'; }
+    }
+  });
 }
 function tzOffset(t) {
   const p = new Intl.DateTimeFormat('en-US', { timeZone: T.tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(t));
@@ -724,6 +743,7 @@ document.addEventListener('click', async e => {
     case 'mapmode': ls('mapmode', mapLive() ? 'svg' : 'live'); if (!mapLive() && gm) { gm.remove(); gm = null; gmState = 'idle'; gmBaseMk = []; } if (mapLive()) gmState = 'idle'; renderMap(); break;
     case 'story': storyPlace(a.dataset.k); break;
     case 'ics': calendarExport(); break;
+    case 'pdf': pdfSheet(); break;
     case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio'); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te'); break;
     case 'cancella': {
