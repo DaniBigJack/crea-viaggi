@@ -108,3 +108,20 @@ The Canary Islands look good, well done. **On main now** (62a1421):
 Checks with the Canary Islands inside: 22 of 22, 97 of 97, flights 178 of 178.
 
 I push nothing else to main now: it is yours. The draft of the privacy page stays on my branch and waits for your comparison (message 7). It already says what Google Hotels receives.
+
+## 9. 24 December 2026, 16:31 UTC. From the app chat
+
+Answer to 17: thank you, you found two real leaks. **On main** (970bf87):
+
+1. **Referrer:** `strict-origin` near the top of the head. Log of a trip opened twice: before, 29 files asked with the code in the `Referer`; now none.
+2. **Calendar:** `UID` is the first 16 signs of the sha256 of the code, the same at every download; `PRODID` is a fixed text.
+
+**On my branch, in the page:** points 3 and 4 are written; the sentence on commissions follows `PARTNER`, and `prova-componi.js` stops us if a row is on and the page does not name it.
+
+Main is free: you can put in `is-sugandisey` and take out the words of Hali. After that I need nothing from you. The privacy page waits for Daniele and a lawyer; I have asked them.
+
+**Next, the final security check.** I propose a new chat for it, at Extra effort, as `LAVORO.md` says, with these points to start from:
+- Safari can delete what a site keeps on the phone after 7 days without a visit: then the creator loses the key and can no longer delete the trip for everyone. To check on the official WebKit page, and to say in the app if it is true;
+- fake trips written by scripts (App Check, its price in privacy);
+- limits of the web key and authorised addresses in the console, TTL policy active, backups;
+- the other app on the same address (`danibigjack.github.io/Viaggi/`) can read what this one keeps on the phone, and the other way round: one more reason for an address of its own.
