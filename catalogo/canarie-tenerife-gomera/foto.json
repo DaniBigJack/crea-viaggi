@@ -34,10 +34,10 @@
       "h": 768
     },
     "masca": {
-      "author": "Vasile Cotovanu",
+      "author": "ooggoo",
       "licence": "CC BY 2.0",
       "licence_url": "https://creativecommons.org/licenses/by/2.0/",
-      "url": "https://www.flickr.com/photos/vasile23/8807129755",
+      "url": "https://www.flickr.com/photos/89692639@N02/8524346889",
       "w": 1024,
       "h": 768
     },
@@ -70,7 +70,7 @@
       "licence": "CC BY 2.0",
       "licence_url": "https://creativecommons.org/licenses/by/2.0/",
       "url": "https://www.flickr.com/photos/51548879@N00/2765434461",
-      "w": 1024,
+      "w": 800,
       "h": 683
     },
     "stelle": {
@@ -78,7 +78,7 @@
       "licence": "Pubblico dominio",
       "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "url": "https://www.flickr.com/photos/danibrick/21736019256",
-      "w": 1024,
+      "w": 824,
       "h": 576
     },
     "vilaflor": {
@@ -170,19 +170,19 @@
       "h": 576
     },
     "san-sebastian": {
-      "author": "Guillaume Baviere",
-      "licence": "CC BY-SA 2.0",
-      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "url": "https://www.flickr.com/photos/84554176@N00/40776887572",
-      "w": 1023,
-      "h": 653
+      "author": "Tony Hisgett",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/hisgett/8522549246",
+      "w": 891,
+      "h": 1024
     },
     "los-roques": {
       "author": "Guillaume Baviere",
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "url": "https://www.flickr.com/photos/84554176@N00/39732728314",
-      "w": 1024,
+      "w": 804,
       "h": 539
     },
     "alto-garajonay": {
@@ -214,7 +214,7 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "url": "https://www.flickr.com/photos/efrencd/2669915474",
-      "w": 1024,
+      "w": 844,
       "h": 675
     },
     "agulo-abrante": {
@@ -229,9 +229,9 @@
       "author": "Guillaume Baviere",
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "url": "https://www.flickr.com/photos/84554176@N00/38797029580",
+      "url": "https://www.flickr.com/photos/84554176@N00/25736260307",
       "w": 1024,
-      "h": 651
+      "h": 731
     },
     "arure": {
       "author": "Guillaume Baviere",
