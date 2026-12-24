@@ -662,6 +662,230 @@
           "stops": []
         }
       ]
+    },
+    {
+      "id": "nz-stelle-e-pinguini",
+      "name": "Stelle, albatri e pinguini",
+      "text": "Dieci giorni senza camminate lunghe, belli anche da maggio a settembre, quando laggiù fa freddo e la notte comincia presto. La costa di Oamaru e Dunedin, le sfere di Moeraki, due notti sotto il cielo di Tekapo.",
+      "photo": "moeraki",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "CHC",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Christchurch",
+          "art": "arrivo",
+          "base": "christchurch",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Giornata leggera, per il fuso",
+          "art": "giardino",
+          "base": "christchurch",
+          "plan_b": "Se la stanchezza del volo si fa sentire si dorme di più e si salta la visita: domani si guida e bisogna essere riposati.",
+          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno senza ore di guida.",
+          "stops": [
+            { "block": "nz-christchurch", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Verso sud, fino ai pinguini",
+          "art": "pinguini",
+          "base": "oamaru",
+          "plan_b": "I pinguini tornano a riva quando fa buio, quindi l'ora cambia con la stagione: si prenota e si chiede. Chi è stanco vede solo il quartiere vittoriano, e i pinguini li saluta un'altra volta.",
+          "stops": [
+            { "block": "nz-oamaru", "at": "16:30" }
+          ]
+        },
+        {
+          "title": "Le sfere di pietra",
+          "art": "pinguini",
+          "base": "dunedin",
+          "stops": [
+            { "block": "nz-moeraki", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Gli albatri",
+          "art": "albatro",
+          "base": "dunedin",
+          "stops": [
+            { "block": "nz-albatros", "at": "11:00" }
+          ]
+        },
+        {
+          "title": "Dentro le montagne, fino al lago Tekapo",
+          "art": "specchio",
+          "base": "tekapo",
+          "kind": "transfer",
+          "plan_b": "Si parte dopo colazione, con una pausa a Oamaru. Da maggio a settembre le strade di montagna possono avere neve e ghiaccio: si guarda journeys.nzta.govt.nz la sera prima e si guida solo con la luce. Se la strada non è sicura si resta sulla costa, a Oamaru, e poi si torna a Christchurch.",
+          "stops": []
+        },
+        {
+          "title": "Il lago azzurro e le stelle",
+          "art": "stellesud",
+          "base": "tekapo",
+          "plan_b": "Con le nuvole l'uscita sotto le stelle si può cambiare con quella al chiuso, in paese. L'ora dipende dal buio: d'inverno è presto, d'estate anche dopo le 22:30.",
+          "stops": [
+            { "block": "nz-tekapo", "at": "10:30" },
+            { "block": "nz-stelle" }
+          ]
+        },
+        {
+          "title": "Ritorno a Christchurch",
+          "art": "pecore",
+          "base": "christchurch",
+          "kind": "transfer",
+          "plan_b": "Con neve o ghiaccio si aspetta che la strada sia pulita: domani è un giorno libero apposta. Lo stato delle strade è su journeys.nzta.govt.nz.",
+          "stops": []
+        },
+        {
+          "title": "Akaroa, o riposo",
+          "art": "scogliere",
+          "base": "christchurch",
+          "keep": "È il giorno di margine prima del volo, se una strada chiude.",
+          "stops": [
+            { "block": "nz-akaroa", "at": "11:00" }
+          ]
+        },
+        {
+          "title": "Il volo da Christchurch",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "nz-balene-tutto-anno",
+      "name": "Balene, albatri e pinguini",
+      "text": "Tredici giorni con gli animali della costa est, in ogni stagione: i capodogli di Kaikōura, i pinguini blu di Oamaru, gli albatri di Dunedin. Poi il lago Tekapo e le stelle. Due notti quasi ovunque, e un giorno di riserva per il mare.",
+      "photo": "balene",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "CHC",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "days": [
+        {
+          "title": "Arrivo a Christchurch",
+          "art": "arrivo",
+          "base": "christchurch",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Giornata leggera, per il fuso",
+          "art": "giardino",
+          "base": "christchurch",
+          "plan_b": "Se la stanchezza del volo si fa sentire si dorme di più e si salta la visita: domani si guida e bisogna essere riposati.",
+          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno senza ore di guida.",
+          "stops": [
+            { "block": "nz-christchurch", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Lungo l'oceano fino a Kaikōura",
+          "art": "scogliere",
+          "base": "kaikoura",
+          "kind": "transfer",
+          "plan_b": "Meno di tre ore di strada, e il pomeriggio libero sul mare. Se la statale è chiusa si aspetta a Christchurch: lo stato è su journeys.nzta.govt.nz.",
+          "stops": []
+        },
+        {
+          "title": "Il giorno delle balene",
+          "art": "balena",
+          "base": "kaikoura",
+          "plan_b": "Se il mare è mosso l'uscita salta: si passa a quella del pomeriggio o della mattina dopo, prima di partire. Intanto si va sulla penisola dalle otarie.",
+          "stops": [
+            { "block": "nz-balene", "at": "10:30" },
+            { "block": "nz-kaikoura-penisola", "at": "15:15" }
+          ]
+        },
+        {
+          "title": "Di nuovo a Christchurch, senza fretta",
+          "art": "pecore",
+          "base": "christchurch",
+          "kind": "transfer",
+          "plan_b": "La mattina è la riserva per le balene. Se la strada lungo la costa è chiusa si aspetta: lo stato è su journeys.nzta.govt.nz.",
+          "stops": []
+        },
+        {
+          "title": "Verso sud, fino ai pinguini",
+          "art": "pinguini",
+          "base": "oamaru",
+          "plan_b": "I pinguini tornano a riva quando fa buio, quindi l'ora cambia con la stagione: si prenota e si chiede. Chi è stanco vede solo il quartiere vittoriano, e i pinguini li saluta un'altra volta.",
+          "stops": [
+            { "block": "nz-oamaru", "at": "16:30" }
+          ]
+        },
+        {
+          "title": "Le sfere di pietra",
+          "art": "pinguini",
+          "base": "dunedin",
+          "stops": [
+            { "block": "nz-moeraki", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Gli albatri",
+          "art": "albatro",
+          "base": "dunedin",
+          "stops": [
+            { "block": "nz-albatros", "at": "11:00" }
+          ]
+        },
+        {
+          "title": "Dentro le montagne, fino al lago Tekapo",
+          "art": "specchio",
+          "base": "tekapo",
+          "kind": "transfer",
+          "plan_b": "Si parte dopo colazione, con una pausa a Oamaru. Da maggio a settembre le strade di montagna possono avere neve e ghiaccio: si guarda journeys.nzta.govt.nz la sera prima e si guida solo con la luce. Se la strada non è sicura si resta sulla costa, a Oamaru, e poi si torna a Christchurch.",
+          "stops": []
+        },
+        {
+          "title": "Il lago azzurro e le stelle",
+          "art": "stellesud",
+          "base": "tekapo",
+          "plan_b": "Con le nuvole l'uscita sotto le stelle si può cambiare con quella al chiuso, in paese. L'ora dipende dal buio: d'inverno è presto, d'estate anche dopo le 22:30.",
+          "stops": [
+            { "block": "nz-tekapo", "at": "10:30" },
+            { "block": "nz-stelle" }
+          ]
+        },
+        {
+          "title": "Ritorno a Christchurch",
+          "art": "pecore",
+          "base": "christchurch",
+          "kind": "transfer",
+          "plan_b": "Con neve o ghiaccio si aspetta che la strada sia pulita: domani è un giorno libero apposta. Lo stato delle strade è su journeys.nzta.govt.nz.",
+          "stops": []
+        },
+        {
+          "title": "Akaroa, o riposo",
+          "art": "scogliere",
+          "base": "christchurch",
+          "keep": "È il giorno di margine prima del volo, se una strada chiude.",
+          "stops": [
+            { "block": "nz-akaroa", "at": "11:00" }
+          ]
+        },
+        {
+          "title": "Il volo da Christchurch",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
     }
   ]
 }
