@@ -16,6 +16,7 @@ const iso = dt => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2,
 const prepA = s => /^[aàáâåä]/i.test(s) ? 'ad' : 'a';   // come in abbina.js, che nel viaggio d'esempio non c'è
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const fmtD = s => pd(s).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'long' });
+const dal = s => il(s).replace(/^il /, 'dal ').replace(/^l'/, 'dall\'');
 const il = s => { const t = pd(s).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }).replace(/^1 /, '1° '); return (/^(8|11)\b/.test(t) ? 'l\'' : 'il ') + t; };
 const fmtS = s => pd(s).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
 const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return iso(d); };
@@ -332,7 +333,7 @@ function oggiHTML(i) {
 // Prima di partire: quanto manca e quanto resta da prenotare. Dopo: i luoghi visti
 function contoHTML(ph) {
   const card = (href, a, b) => `<a class="conto" href="${href}"><span><b>${a}</b><small>${b}</small></span></a>`;
-  if (ph === 'pre') { const n = Math.round((pd(T.start) - pd(today())) / 864e5), L = mancaTodo(), m = L.length, x = L.find(x => x[3]?.entro >= today()); return T.todo.length ? card('#info', n === 1 ? 'Si arriva domani' : `Mancano ${n} giorni all'arrivo`, m ? `Da prenotare o controllare: ${m === 1 ? 'una cosa' : m + ' cose'}${m < T.todo.length ? ` su ${T.todo.length}` : ''}${x ? `. Entro ${il(x[3].entro)}: ${esc(cosa(x))}` : ''}` : 'Avete segnato tutto come fatto') : ''; }
+  if (ph === 'pre') { const n = Math.round((pd(T.start) - pd(today())) / 864e5), L = mancaTodo(), m = L.length, x = scade(L)[0]; return T.todo.length ? card('#info', n === 1 ? 'Si arriva domani' : `Mancano ${n} giorni all'arrivo`, m ? `Da prenotare o controllare: ${m === 1 ? 'una cosa' : m + ' cose'}${m < T.todo.length ? ` su ${T.todo.length}` : ''}${x ? `. ${x.subito ? 'Subito' : x.apre ? 'Si prenota ' + dal(x.d) : 'Entro ' + il(x.d)}: ${esc(cosa(x.x))}` : ''}` : 'Avete segnato tutto come fatto') : ''; }
   const { all, seen } = passport(); return all.length ? card('#giochi', 'Com\'è andata?', seen.length ? `Avete segnato ${seen.length} luoghi su ${all.length}` : `Segnate i luoghi che avete visto: sono ${all.length}`) : '';
 }
 
@@ -586,14 +587,15 @@ function zoned(ds, hm, tz) {
 }
 // ——— Il viaggio nel calendario del telefono: un evento per giorno, più la partenza ———
 // Il codice del viaggio apre il viaggio: nel file, che finisce in calendari di altri, va solo la sua impronta. È sempre la stessa, così importarlo due volte non raddoppia i giorni
-// I promemoria per il calendario, solo di quello che non è ancora segnato: una settimana prima di ogni data scritta, un mese prima del viaggio quello che resta, una settimana prima tutto
+// I promemoria per il calendario, solo di quello che non è ancora segnato: una settimana prima di ogni data scritta (o il giorno in cui si comincia a prenotare), un mese prima del viaggio quello che resta, una settimana prima tutto
 function promemoria() {
-  const sposta = (ds, n) => { const p = pd(ds); p.setDate(p.getDate() + n); return iso(p); }, oggi = today(), domani = sposta(oggi, 1), M = mancaTodo(), righe = L => L.map(x => '- ' + x[1]).join('\n'), P = [];
+  const sposta = (ds, n) => { const p = pd(ds); p.setDate(p.getDate() + n); return iso(p); }, oggi = today(), domani = sposta(oggi, 1), M = mancaTodo(), righe = (L, d) => L.map(x => `- ${x[1]}${x[3]?.apre > d ? ` (${dal(x[3].apre)})` : ''}`).join('\n'), P = [];
   if (phase() !== 'pre') return P;
-  for (const x of M) if (x[3]?.entro >= oggi) { const d = sposta(x[3].entro, -7); P.push({ k: 'e-' + x[0], d: d > oggi ? d : domani, t: `Da prenotare entro ${il(x[3].entro)}: ${cosa(x)}`, p: x[2] }); }
+  for (const { x, d, apre } of scade(M)) if (apre) P.push({ k: 'e-' + x[0], d, t: `Da oggi si prenota: ${cosa(x)}`, p: x[2] });
+    else if (d) { const prima = sposta(d, -7); P.push({ k: 'e-' + x[0], d: prima > oggi ? prima : domani, t: `Da prenotare entro ${il(d)}: ${cosa(x)}`, p: x[2] }); }
   const resto = M.filter(x => x[3]?.q !== 'fine'), mese = sposta(T.start, -30), settimana = sposta(T.start, -7);
-  if (mese > oggi && resto.length) P.push({ k: 'p30', d: mese, t: `${T.titolo}: manca un mese`, p: 'Da prenotare:\n' + righe(resto) });
-  if (settimana > oggi && M.length) P.push({ k: 'p7', d: settimana, t: `${T.titolo}: manca una settimana`, p: 'Da fare o ricontrollare:\n' + righe(M) });
+  if (mese > oggi && resto.length) P.push({ k: 'p30', d: mese, t: `${T.titolo}: manca un mese`, p: 'Da prenotare:\n' + righe(resto, mese) });
+  if (settimana > oggi && M.length) P.push({ k: 'p7', d: settimana, t: `${T.titolo}: manca una settimana`, p: 'Da fare o ricontrollare:\n' + righe(M, settimana) });
   return P;
 }
 async function calendarExport() {
@@ -712,17 +714,21 @@ function party(icon, title, sub) {
 }
 
 // ——— INFO ———
-// Le cose da prenotare in ordine di urgenza. componi.js dice il gruppo (q) e, dove la fonte lo scrive, la data (entro). Il viaggio d'esempio non li ha: resta un elenco solo
+// Le cose da prenotare in ordine di urgenza. componi.js dice il gruppo (q) e, dove la fonte lo scrive, la data (entro, o apre se prima non si può). Il viaggio d'esempio non li ha: resta un elenco solo
 function gruppiTodo() {
-  const G = q => T.todo.filter(x => x[3]?.q === q), primi = G('primi'), voli = primi.some(x => x[0] === 'volo');
   if (!T.todo.some(x => x[3]?.q)) return [{ t: '', nota: '', L: T.todo }];
+  // Quello con la data già passata, o che si può già prenotare, sale tra le prime cose, subito dopo i voli
+  const G = q => T.todo.filter(x => x[3]?.q === q), P = G('primi'), D = G('data').map(([k, a, b, c]) => { const s = Componi.scadenza(c, today()); return { d: s.d, x: [k, a, phase() === 'pre' || s.d ? `${s.testo} ${b}` : b, c] }; });
+  const voli = P.some(x => x[0] === 'volo'), primi = [...P.filter(x => x[0] === 'volo'), ...D.filter(x => !x.d).map(x => x.x), ...P.filter(x => x[0] !== 'volo')];
   return [
     { t: 'Per primi', nota: [voli && 'I voli decidono le date.', primi.some(x => /^notte-/.test(x[0])) && 'In questo periodo i letti si prenotano con largo anticipo.'].filter(Boolean).join(' '), L: primi },
-    { t: 'Con una data', nota: '', L: G('entro').sort((a, b) => a[3].entro < b[3].entro ? -1 : 1).map(([k, a, b, c]) => [k, a, `Entro ${il(c.entro)}. ${b}`, c]) },
+    { t: 'Con una data', nota: '', L: D.filter(x => x.d).sort((a, b) => a.d < b.d ? -1 : 1).map(x => x.x) },
     { t: voli ? 'Quando avete i voli' : 'Poi', nota: '', L: G('dopo') },
     { t: 'Prima di partire', nota: '', L: G('fine') }
   ].filter(g => g.L.length);
 }
+// Le cose con una data, prima quelle da fare subito e poi in ordine
+const scade = L => L.map(x => ({ x, ...(x[3]?.q === 'data' && Componi.scadenza(x[3], today())) })).filter(x => x.d || x.subito).sort((a, b) => (a.d || '') < (b.d || '') ? -1 : a.d === b.d ? 0 : 1);
 // Il nome della cosa, senza "Prenotare": "entro il 28 maggio: la guida: Te Anau"
 const cosa = x => x[1].replace(/^Prenotare:? /, '');
 const mancaTodo = () => { const s = ls('todo') || {}; return gruppiTodo().flatMap(g => g.L).filter(x => !s[x[0]]); };

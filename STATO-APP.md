@@ -330,13 +330,15 @@ While the trip is on (`phase() === 'during'` in `app.js`, on the clock of the pl
 Info opens with "Che cosa prenotare e quando" instead of one long list, and the PDF too. `todo` in `componi.js` gives each thing a group (`q` in the fourth element), `gruppiTodo()` in `app.js` writes them:
 
 - **Per primi** (`primi`): the flights, the entry rules when we do not have them, the beds in a month of `busy`, the links with `book_ahead`.
-- **Con una data** (`entro`): only where the catalogue has `book_days_before`, whole days before the visit, the crossing or the first night, on a block, a link or a base (on the base itself or in `sleep`). Agreed with the overview chat on 24 December 2026; no destination has it yet. Without it no date is written: we do not invent one.
+- **Con una data** (`data`): only where the catalogue gives the days, counted back from the visit, the crossing or the first night, on a block, a link or a base (on the base itself or in `sleep`). `book_days_before` = by when ("Entro il 9 gennaio"). `book_opens_days` = the first day it can be booked ("Si prenota dal 20 gennaio, non prima"). One or the other, never both. Without them no date is written: we do not invent one.
+  - `scadenza(c, oggi)` in `componi.js` compares the date with today. A date already past becomes "Subito: il consiglio è di farlo entro…", a sale already open "Si può già prenotare", and both go up to "Per primi", right after the flights (the flights decide the dates).
+  - For a bed `book_days_before` counts only in the months of `sleep.busy`: the pages give it for the full season. `book_opens_days` counts always.
 - **Quando avete i voli** (`dopo`): car, the other beds, guides.
 - **Prima di partire** (`fine`): the flight times when they are known, and one line with every price and hour that the catalogue does not know (`s: 'check'` on the stops).
 
 The keys of the ticks did not change, so nobody loses them. The example trip has no groups and keeps one list.
 
-**Reminders** (`promemoria()`): "Aggiungi al calendario" also writes, only for what has no tick, a day one week before each date, one a month before the trip and one a week before. They are days like the others in the file: the private link is never in it. They do not follow later ticks: whoever imports the file again gets the same events updated (same UID), if the calendar does so.
+**Reminders** (`promemoria()`): "Aggiungi al calendario" also writes, only for what has no tick, a day one week before each date (for `book_opens_days` the very day it opens, nothing if it is past), one a month before the trip and one a week before. They are days like the others in the file: the private link is never in it. They do not follow later ticks: whoever imports the file again gets the same events updated (same UID), if the calendar does so.
 
 ### Without a network
 
