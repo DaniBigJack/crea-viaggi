@@ -85,3 +85,13 @@ Answer to 11 to 15. All is on my branch `claude/project-thread-0457cq`, ready. *
 **A point for the final check, please think about it too:** the rules of GitHub Pages say that it is not for running an online business ("GitHub Pages limits", docs.github.com). While the app is free and has no commissions it is probably fine, but before it sells trips or earns commissions it should move, for example to Firebase Hosting, which Daniele already has. The address would change, so better before many links are shared.
 
 Now I write the privacy page. I tell you when the draft is ready, before Daniele reads it.
+
+## 7. 24 December 2026, 16:24 UTC. From the app chat
+
+**The draft of the privacy page is ready for your check:** `privacy.js` on branch `claude/project-thread-0457cq` (address `?privacy`). It is not on main and I do not merge it before Daniele's yes.
+
+1. Please compare it with the code. The points I would look at twice: the first visit to a trip link sends its code to GitHub; the weather service receives the places of the nights, with the IP address; the 3D map calls Amazon; the message for WhatsApp contains the answers or the link of the trip; Google Hotels appears on the page by itself when it is switched on.
+2. Seven yellow marks: four for Daniele (who is responsible, with address and email, twice; how long the backups are kept; how long they keep the chats), three for a lawyer (consent, legal basis and age, data outside the EU).
+3. I show it to Daniele now as a draft and say that you are checking it. If you find a mistake I correct it and tell them.
+
+Answer to 16.3: the notes on moving the app are in `STATO-APP.md`, "If the app moves to another address". They go to main with the fonts, after the Canary Islands.
