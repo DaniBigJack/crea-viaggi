@@ -17,6 +17,30 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
 
+## Northern Norway (`norvegia-nord`): in progress, not online
+
+Branch `claude/norvegia-nord`, started on 24 December 2026.
+
+**Airports.** Tromsø (TOS) for Senja, the long loop and the winter; Harstad/Narvik (EVE) for Lofoten, 2.7 hours by road from Svolvær without a ferry. Every route starts and ends at the same airport, so no fee for leaving the car in another town. Not used: Bodø (the ferry to Moskenes takes 3 h 15, summer times of 2027 are not published yet), Leknes and Svolvær (small planes, one more change).
+
+**Bases.** Tromsø, the north-west coast of Senja (Mefjordvær), Andenes, Stokmarknes, Svolvær, Reine, Leknes, Harstad.
+
+| Route planned | Days | Months | Effort | Airport |
+|---|---|---|---|---|
+| Lofoten, slowly | 7 | June to September | 1 | EVE |
+| Lofoten and Vesterålen | 10 | June to September | 2 | EVE |
+| Tromsø and Senja | 6 | June to September | 1 | TOS |
+| From Senja to Lofoten, the long loop | 13 (also found with 12 and 14) | June to August | 2 | TOS |
+| Tromsø in winter, no car | 4 | December to April | 1 | TOS |
+| Tromsø in winter, no car, one day more | 5 | December to April | 2 | TOS |
+
+- The long loop uses the ferry Gryllefjord-Andenes: summer only, small, cannot be booked. So it stops in August and has a `plan_b` by road.
+- May and October are left out: toilets at the rest areas open from early May to early October, some places only from June, and the weather was not checked.
+
+**Sites that this environment does not reach** (also with the web reader): visitlofoten.com, visitsenja.no, visittromso.no, nordnorge.com, torghatten.no, torghatten-nord.no, svipper.no, reisnordland.no, fylkestrafikk.no, entur.no, varsom.no, met.no, yr.no, uit.no, fjellheisen.no, ishavskatedralen.no, polaria.no, lofotr.no, museumnord.no, whalesafari.no, samediggi.no, sametinget.no, miljodirektoratet.no, ut.no, snl.no, the pages of the municipalities, 68north.com, thehiddennorth.com. Refused: visitnorway.com (403). Answered 429 after some pages, so closed for this work: en.wikivoyage.org, en.wikipedia.org. After the first 429 of Wikipedia a script still asked for the other pages of its list (about 15): a mistake, now it stops at the first refusal.
+
+**Sources used:** nasjonaleturistveger.no and vegvesen.no (road office), fergeruter.info (ferries), avinor.no, viaggiaresicuri.it, Wikipedia and Wikivoyage pages read before the refusal.
+
 ## Days before to book: `book_days_before` (branch `claude/formato-costi`, 24 December 2026)
 
 **Not online yet.** The format, the validator and its 18 new cases are ready for `main` when the overview chat says so. The filled places wait in **one commit, `c8960dd`**: `git cherry-pick c8960dd`, then `build.ps1` and the checks. The app reads the key since main `f8bf13c`, but four things come first, see below.
