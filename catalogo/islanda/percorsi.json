@@ -12,6 +12,7 @@
       "vehicle": "car",
       "airport": "KEF",
       "budget_day_eur": null,
+      "car_extra": { "eur": 68, "sources": ["https://www.gocampers.is/guides/money/parking-fees-iceland/", "https://guidetoiceland.is/travel-iceland/drive/jokulsarlon", "https://guidetoiceland.is/travel-iceland/drive/svartifoss", "https://guidetoiceland.is/travel-iceland/drive/fjadrargljufur", "https://guidetoiceland.is/travel-iceland/drive/skogafoss", "https://guidetoiceland.is/travel-iceland/drive/gullfoss"], "checked_at": "2026-12-24" },
       "days": [
         {
           "title": "Lava e colonne di basalto",
@@ -216,6 +217,7 @@
       "vehicle": "car",
       "airport": "KEF",
       "budget_day_eur": null,
+      "car_extra": { "eur": 62, "sources": ["https://guidetoiceland.is/travel-iceland/drive/gullfoss", "https://guidetoiceland.is/travel-iceland/drive/strokkur", "https://guidetoiceland.is/travel-iceland/drive/seljalandsfoss", "https://guidetoiceland.is/travel-iceland/drive/svartifoss", "https://guidetoiceland.is/travel-iceland/drive/jokulsarlon", "https://guidetoiceland.is/travel-iceland/drive/fjadrargljufur", "https://guidetoiceland.is/travel-iceland/drive/reynisfjara", "https://guidetoiceland.is/travel-iceland/drive/skogafoss"], "checked_at": "2026-12-24" },
       "days": [
         { "title": "Arrivo e prima notte in campagna", "art": "arrivo", "base": "hella", "kind": "arrival", "stops": [] },
         { "title": "La cascata d'oro, poi il mare", "art": "cascatais", "base": "vik", "stops": [{ "block": "is-gullfoss", "at": "10:00" }, { "block": "is-strokkur", "at": "11:05" }, { "block": "is-seljalandsfoss", "at": "14:30" }] },

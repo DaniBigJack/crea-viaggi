@@ -89,6 +89,7 @@
       "vehicle": "car",
       "airport": "TIA",
       "budget_day_eur": null,
+      "car_extra": { "eur": 0, "sources": ["https://himara.net/blog/albania-tolls-and-tunnel-fees"], "checked_at": "2026-12-24" },
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
       "days": [
         { "title": "Arrivo e la città delle finestre", "art": "finestre", "base": "berat", "kind": "arrival", "drive_h": 2, "plan_b": "Se il volo arriva tardi: cena vicino all'alloggio, e il ponte di Gorica si fa la sera dopo.", "stops": [{ "block": "al-berat", "at": "19:00" }] },
@@ -108,6 +109,7 @@
       "vehicle": "car",
       "airport": "TIA",
       "budget_day_eur": null,
+      "car_extra": { "eur": 3, "sources": ["https://himara.net/blog/blue-eye-albania-guide", "https://himara.net/blog/albania-tolls-and-tunnel-fees"], "checked_at": "2026-12-24" },
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
       "days": [
         { "title": "Arrivo e la città delle finestre", "art": "finestre", "base": "berat", "kind": "arrival", "drive_h": 2, "plan_b": "Se il volo arriva tardi: cena vicino all'alloggio, e il ponte di Gorica si fa la sera dopo.", "stops": [{ "block": "al-berat", "at": "19:00" }] },
