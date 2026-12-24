@@ -12,7 +12,7 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 ## All four new destinations
 
-Branch `claude/awesome-hawking-sa2qko` holds Norway, Morocco, Costa Rica and New Zealand together, with the latest `main`. Only Norway is in `indice.json`; Morocco has its photos and waits for the app chat; Costa Rica and New Zealand miss theirs.
+Branch `claude/awesome-hawking-sa2qko` holds Norway, Morocco, Costa Rica and New Zealand together, with the latest `main`. Only Norway is in `indice.json`; Morocco and Costa Rica have their photos and wait for the app chat; New Zealand misses its photos.
 
 - **Photos can be downloaded from the cloud**, slowly. Wikimedia refuses 1024 px (error 400): ask for 1280 px, or 960, and make it 1024 here. Error 429 is a temporary limit: wait the seconds in `retry-after`, one request at a time. On 23 December 2026 Norway took about half an hour, then Wikimedia refused 20 times in a row: stop there and try again later. Look at every photo: one showed another waterfall.
 - Tried all together with placeholder photos: the validator, `prova-componi.js` (27 of 27) and the 12 new trips at 390x844, five screens each, passed. `prova-abbina.js` gives 16 of 18, and 18 of 18 with the app chat's new version on branch `claude/project-thread-gv0t0u`: that must go online before Morocco, Costa Rica or New Zealand. Norway passes with the old one.
@@ -56,15 +56,16 @@ Good to know:
 - The longest driving day is about 5 hours (Boumalne, Todra, Merzouga).
 - Request to the app chat: two checks in `strumenti/prova-abbina.js` expect no trip in November ("novembre: si propone il mese più vicino, settembre" and "novembre, 5 giorni: servono due cambi"). With Morocco in the index they fail, because Morocco has November trips. Update them when it goes in.
 
-## Half done: Costa Rica
+## Costa Rica: photos ready, waits for the app chat
 
-Branch `claude/catalogo-costa-rica`, folder `costa-rica`. Not online and not in `indice.json`.
+Branch `claude/awesome-hawking-sa2qko`, folder `costa-rica`. Not online and not in `indice.json`.
 
 - Why the whole country: it is small, and its two coasts have opposite seasons, so there is a good trip in the European winter and also in September and October.
 - Ready: 28 places, 12 drafts, 3 car routes from San José: 8 days (December to April), 10 days on the Caribbean side (February, March, April, September, October), 15 days (December to March). Also entry rules, driving, embassy, book, quiz, drawings, map, driving times, and two public boats in `collegamenti.json`. All `researched`, no `tip`.
-- **Missing: the 28 photos.** `foto-da-scaricare.json` lists file, author and licence for each place, with one or two spares. None has been seen yet: they were chosen from title and description. The whale photo is from Mexico: Daniele said yes, do not ask again (its spare is from Iceland). The turtle page does not name a place: no good ones from Costa Rica were found. Download them from Daniele's computer, then delete that list when `foto.json` is complete.
-- With placeholder photos, in a separate copy, the validator, `prova-componi.js` (18 of 18) and the app at 390x844 passed. `prova-abbina.js` gives 17 of 18: see the request below. The online map was not tested (its tile server is blocked there).
-- Then: photos and credits, id in `indice.json`, `build.ps1`, tests, and Daniele's ok to publish.
+- The 28 photos were looked at one by one, six were replaced with a spare, and author and licence checked on Wikimedia Commons (24 December 2026). `foto.json` is complete. The whale photo is from Mexico: Daniele said yes, do not ask again. The turtle page does not name a place. The photo of Los Quetzales (the park sign, black and white) is weak: change it if a better free one appears.
+- Book: the numbers and the main claims of the 28 chapters were checked again (24 December 2026); one was corrected (Walter Ferguson was born in Panama).
+- Tried in a separate copy with the real photos, together with Norway and Morocco, and the app chat's new `prova-abbina.js`: the validator, `prova-abbina.js` (18 of 18), `prova-componi.js` (24 of 24) and the three trips at 390x844 passed. The online map was not tested.
+- Then: the app chat's new test online, id in `indice.json`, `build.ps1`, tests, and Daniele's ok to publish.
 - Trial numbers: about 30 minutes for everything except photos.
 
 Good to know:
