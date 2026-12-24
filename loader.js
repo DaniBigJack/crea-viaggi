@@ -85,7 +85,7 @@
     const vale = k && db && await Database.impronta(k) === db.impronta;
     if (vale || (k && noto?.k)) history.replaceState(null, '', location.pathname + location.search);
     if (dati.disegni) { await carica(dir + '/disegni.js'); TRIP.disegni = window.DISEGNI; }
-    Viaggi.ricorda(v, TRIP.titolo, segreto ? { v: { dest: rec.dest, route: rec.route, start: rec.start, r: rec.r }, ...(vale ? { k } : {}) } : {});
+    Viaggi.ricorda(v, TRIP.titolo, segreto ? { v: rec, ...(vale ? { k } : {}) } : {});
     await inFila([dir + '/mappa.js', ...SCHERMATE]);
     tieni([dir + '/mappa.js', ...(dati.disegni ? [dir + '/disegni.js'] : [])]);
   })().catch(errore);

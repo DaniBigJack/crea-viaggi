@@ -15,7 +15,8 @@ const riga = d => {
   const v = V.pulito(d), n = v && nomi[v.dest + '/' + v.route], r = v?.r;
   if (!v) return `<li><b>Viaggio non leggibile</b><small>creato il ${esc(data(d.creato))}</small><div class="row"><button class="btn ghost" type="button" data-via="${esc(d.id)}">Cancella</button></div></li>`;
   return `<li><b>${esc(n ? n.route : v.route)}</b><small>${esc(n ? n.dest : v.dest)} · parte il ${esc(data(v.start + 'T12:00'))}</small>
-    <p class="small">${r.giorni} giorni, budget ${BUDGET[r.budget]}, clima ${CLIMA[r.clima]}, selvaggio ${r.selvaggio} su 5, fatica ${r.fatica} su 5</p>
+    <p class="small">${v.persone ? (v.persone === 1 ? '1 persona' : v.persone + ' persone') : 'Persone non dette'}, ${v.citta ? 'da ' + esc(A.CITTA[v.citta]) : 'città non detta'}</p>
+    <p class="small">${v.flessibile ? 'Mese flessibile, ' : ''}${r.giorni} giorni, budget ${BUDGET[r.budget]}, clima ${CLIMA[r.clima]}, selvaggio ${r.selvaggio} su 5, fatica ${r.fatica} su 5</p>
     <p class="small mute">Creato il ${esc(data(d.creato))} · aperto il ${esc(data(d.aperto))}</p>
     <div class="row">${n ? `<a class="btn sec" href="?v=${esc(d.id)}">Apri</a>` : ''}<button class="btn ghost" type="button" data-via="${esc(d.id)}">Cancella per tutti</button></div></li>`;
 };

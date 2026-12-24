@@ -27,8 +27,15 @@ service cloud.firestore {
         && tra(r.mese, 1, 12) && tra(r.giorni, 1, 60) && tra(r.budget, 0, 2)
         && tra(r.clima, 0, 2) && tra(r.selvaggio, 1, 5) && tra(r.fatica, 1, 5);
     }
+    // In quanti, da dove e se il mese era flessibile: possono mancare
+    function dettagli(d) {
+      return (!('persone' in d) || tra(d.persone, 1, 12))
+        && (!('citta' in d) || nome(d.citta))
+        && (!('flessibile' in d) || d.flessibile == true);
+    }
     function viaggio(d) {
-      return d.keys().hasOnly(['dest', 'route', 'start', 'r', 'impronta', 'creato', 'aperto', 'scade'])
+      return d.keys().hasOnly(['dest', 'route', 'start', 'r', 'persone', 'citta', 'flessibile', 'impronta', 'creato', 'aperto', 'scade'])
+        && dettagli(d)
         && nome(d.dest) && nome(d.route)
         && d.start is string && d.start.matches('^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]$')
         && d.r is map && risposte(d.r)

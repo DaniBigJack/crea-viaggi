@@ -22,17 +22,18 @@ Destinations are not a phase: they are worldwide and grow all the time, in the c
 
 Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 2026: first the questions and the places visited, then "Chiedi a Daniele", then the PDF, then a full check. Each one is shown to Daniele before it goes online.
 
-- "Sono flessibile" as an answer to the month question.
-- Number of people and departure city, asked after choosing a trip. They are not in the database rules yet: a trip that has them is refused until `regole-database.rules` accepts them (as optional, so older trips keep working) and Daniele has pasted the new rules in the console. Rules first, then the app.
-- Show which places Daniele has visited and which are only researched (`level` in the catalogue). Daniele confirmed the ones marked `visited` in Croatia and Iceland (`STATO-CATALOGO.md`).
-- "Chiedi a Daniele": a message with the link of the trip. It was in phase 5; it must be ready before the test. The message goes to WhatsApp (Daniele, 24 December 2026). This repository is public: the number must not be in it. When no trip fits, the same button asks for a missing destination.
-- The PDF of a trip.
+1. **Questions, people, city, places visited: built and tested on branch `claude/project-thread-myn3t9`, not online.** Two steps are left, in this order: Daniele pastes the new `strumenti/regole-database.rules` in the console (the online app keeps working with them), then the branch goes on `main` with their ok. In the other order nobody can create a trip.
+2. "Chiedi a Daniele": a message with the link of the trip. It was in phase 5; it must be ready before the test. The message goes to WhatsApp (Daniele, 24 December 2026). This repository is public: the number must not be in it. When no trip fits, the same button asks for a missing destination.
+3. The PDF of a trip.
+4. A full check, and a try on Daniele's iPhone.
 
 ## How it works
 
 Static site, no framework. `build.ps1` only writes the generated files.
 
 - `loader.js`: theme, then what the address asks for. Nothing = questions; `?v=<code>` = a created trip; `?t=albania-sud` = the example; `?daniele` = Daniele's page.
+- "Sono flessibile" is `mese: 0`, only in the questions. `flessibile()` in `abbina.js` tries every month of a route and keeps the best; the person can change it in the preview. A created trip always has the real month, plus `flessibile: true`.
+- `persone` (1 to 12) and `citta` (a key of `CITTA` in `abbina.js`) are asked in the preview, after the choice. They may be missing: older trips, or "Un'altra, o non lo so ancora". They go in the things to book and in the total cost, when the cost per day is known. The app has no flight data and says so.
 - `abbina.js`: from six answers to proposals. Calculations only. Reads only `catalogo/sommario.json`, so the app opens fast with any number of destinations.
 - `crea.js`: questions, proposals, preview, "Quando parti?", "I tuoi viaggi".
 - `database.js`: created trips in Firestore, through its web service (no library). `config.js`: which Firebase project (public values).
@@ -45,7 +46,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 
 ## Phase 3, part 2: how the database works
 
-- A trip is one document, `viaggi/<code>`: destination, route, date, six answers, created, last opened, expiry, and the hash of the creator's key. Nothing about the person. Days and texts still come from the catalogue.
+- A trip is one document, `viaggi/<code>`: destination, route, date, six answers, how many people, departure city, flexible month, created, last opened, expiry, and the hash of the creator's key. Nothing about the person. Days and texts still come from the catalogue.
 - The code is 22 random characters and is the link: `?v=<code>`. The creator also has `?v=<code>#creatore=<key>`: only the key can delete the trip for everyone. The key stays on their phone, the database has only its hash. If it is lost, Daniele can delete the trip from `?daniele`.
 - Deleting: the trip is emptied with the key, then removed. Other phones drop their copy the next time they open it online.
 - Opening moves the expiry to 12 months later, at most once a day. After it the rules refuse to read the trip; Google removes it (TTL policy on `scade`).
@@ -72,10 +73,9 @@ Still to do:
 
 ## Known points
 
-- The app already shows `tip`, `guide`, `pickup` and `entry`, but no real entry has them yet: look at the first ones. `tested` on a route is not shown.
+- The app already shows `tip`, `guide` and `pickup`, but no real place has them yet: look at the first ones. `tested` on a route is not shown.
 - For phase 5: fonts come from Google, the map from OpenFreeMap, created trips are in Firestore (Google, Milan). All must be on the privacy page. Scheduled backups are on in Firestore (billed, with no free amount): a deleted trip stays in them until they expire, 14 weeks at most. Look at the retention in the Google Cloud console (Databases, Scheduled backups, Edit settings), then say it on that page or turn them off. What the app says today about deleting is still true: the link stops for everyone.
 - For phase 5: anyone can create trips, so someone could fill the database with fake ones. The rules keep each one tiny and well formed; App Check would stop scripts, but it adds Google reCAPTCHA.
-- On the very first visit the page reloads once, when the service worker takes over (`pwa.js`). A tap in that instant is lost. Harmless, but not nice. To fix before the test with friends.
 - With four destinations 13% of the possible answers find a trip (`prova-abbina.js` counts them), and with any month allowed 37%. In the test many friends will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
 - Asked by the catalogue chat, for far destinations: day 1 is the day of arrival, but people leave Italy one or two dates earlier. "Quando parti?" and "Prenotare i voli" should say so before New Zealand goes online. Smaller ones, in `STATO-CATALOGO.md` under New Zealand: phone still on Italian time, rune font without macrons, a name written twice on the simple map, book animals.
 

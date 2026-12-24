@@ -11,9 +11,9 @@
   }
   const impronta = async chiave => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(chiave)))].map(n => n.toString(16).padStart(2, '0')).join('');
 
-  const scrivi = v => typeof v === 'number' ? { integerValue: String(v) } : v instanceof Date ? { timestampValue: v.toISOString() } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v };
+  const scrivi = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'boolean' ? { booleanValue: v } : v instanceof Date ? { timestampValue: v.toISOString() } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v };
   const campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, scrivi(v)]));
-  const leggi = f => 'integerValue' in f ? Number(f.integerValue) : 'mapValue' in f ? valori(f.mapValue.fields) : f.timestampValue || f.stringValue;
+  const leggi = f => 'integerValue' in f ? Number(f.integerValue) : 'booleanValue' in f ? f.booleanValue : 'mapValue' in f ? valori(f.mapValue.fields) : f.timestampValue || f.stringValue;
   const valori = (o = {}) => Object.fromEntries(Object.entries(o).map(([k, f]) => [k, leggi(f)]));
   const viaggio = d => ({ id: d.name.split('/').pop(), ...valori(d.fields) });
 
@@ -39,9 +39,10 @@
     }
     return {
       prendi,
-      async crea(id, chiave, { dest, route, start, r }) {
+      // v: il viaggio come lo restituisce Viaggi.pulito
+      async crea(id, chiave, v) {
         try {
-          await cambia({ update: { name: `${nome}/viaggi/${id}`, fields: campi({ dest, route, start, r, impronta: await impronta(chiave), scade: new Date(Date.now() + ANNO) }) }, updateTransforms: adesso('creato', 'aperto'), currentDocument: { exists: false } });
+          await cambia({ update: { name: `${nome}/viaggi/${id}`, fields: campi({ ...v, impronta: await impronta(chiave), scade: new Date(Date.now() + ANNO) }) }, updateTransforms: adesso('creato', 'aperto'), currentDocument: { exists: false } });
         } catch (e) { if (e.stato !== 'ALREADY_EXISTS') throw e; }   // la prima prova era arrivata, ma non la risposta
       },
       // Aperto oggi: la scadenza riparte da 12 mesi. Al massimo una volta al giorno

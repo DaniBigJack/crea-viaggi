@@ -28,7 +28,7 @@ $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
       $x = Get-Part $_ @('id', 'name', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'budget_day_eur')
       $x.days = @($_.days | ForEach-Object { $y = [ordered]@{ stops = @($_.stops | Where-Object { $_ } | ForEach-Object { Get-Part $_ @('block', 'link', 'back') }) }; if ($_.over_limit) { $y.over_limit = 1 }; $y })
       $x })
-    blocks = @($all | Where-Object { $usedB -ccontains $_.id } | ForEach-Object { $x = Get-Part $_ @('id', 'name', 'months', 'difficulty', 'cost_eur', 'optional', 'photo'); if ($_.alternative) { $x.alternative = 1 }; $x })
+    blocks = @($all | Where-Object { $usedB -ccontains $_.id } | ForEach-Object { $x = Get-Part $_ @('id', 'name', 'months', 'difficulty', 'cost_eur', 'optional', 'photo'); if ($_.alternative) { $x.alternative = 1 }; if ($_.level -ceq 'visited') { $x.visited = 1 }; $x })
     links = @($links | ForEach-Object { Get-Part $_ @('id', 'by', 'from', 'to', 'months', 'cost_eur', 'overnight') })
     photos = $covers
     places = $places
