@@ -87,6 +87,8 @@ function domanda(i) {
   const q = Q[i], date = Object.fromEntries(Q.filter((x, j) => j !== i && valida(x)).map(x => [x.k, r[x.k]]));
   // Con le altre risposte già date, queste non danno ancora un viaggio: si dice prima, e si possono toccare lo stesso
   const vuote = new Set(q.v.map(([v]) => v).filter(v => !A.esce(cat, { ...date, [q.k]: v }))), no = v => vuote.has(v);
+  // Se non ne dà nessuna, la colpa è delle altre risposte: segnarle tutte non aiuta a scegliere
+  const chiuso = vuote.size === q.v.length; if (chiuso) vuote.clear();
   const ora = r[q.k], mezzo = ora || [3, 4, 2, 5, 1].find(v => !no(v)) || 3;
   const scelte = q.forma === 'cursore'
     ? `<div class="cursore"><output id="cval">${esc(SELVAGGIO[mezzo - 1])}</output>${vuote.size ? '<p class="cno"></p>' : ''}<input type="range" min="1" max="5" step="1" value="${mezzo}" aria-label="Da comodo a selvaggio"><div class="estremi" aria-hidden="true"><span>Comodo</span><span>Selvaggio</span></div></div><button class="btn wide" type="button" data-avanti>Avanti</button>`
@@ -94,7 +96,7 @@ function domanda(i) {
   mostra(`<div class="testa"><div class="passi" aria-hidden="true">${Q.map((_, n) => `<i${n < i ? ' class="fatto"' : n === i ? ' class="ora"' : ''}></i>`).join('')}</div>
       ${i || valida(q) ? '' : '<p class="intro">Sei domande, e ti proponiamo fino a tre viaggi già pronti, giorno per giorno.</p>'}
       <p class="quale">Domanda ${i + 1} di ${Q.length}</p><h2>${esc(q.t)}</h2><p>${esc(q.p)}</p></div>
-    <div class="foglio">${scelte}
+    <div class="foglio">${scelte}${chiuso ? '<p class="small mute legenda">Con le altre risposte non c\'è ancora un viaggio: poi ti diciamo che cosa cambiare.</p>' : ''}
       ${i || mancante() < 0 ? `<div class="row piede">${i ? `<a class="btn ghost" href="#${i}">Indietro</a>` : ''}${mancante() < 0 ? '<a class="btn ghost" href="#proposte">Torna alle proposte</a>' : ''}</div>` : ''}
       ${i ? '' : '<p class="small mute esempio">Vuoi vedere prima un esempio? <a href="?t=albania-sud">Apri l\'Albania del Sud</a> · <a href="?privacy">Privacy</a></p>' + miei()}
       <p class="credit" data-credito></p></div>`, 'domanda');
