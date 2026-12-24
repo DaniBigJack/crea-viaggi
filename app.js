@@ -309,11 +309,12 @@ function renderProg() {
   el.innerHTML = `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
   <div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
+  ${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p></div>` : ''}
   <p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.chi ? `<p class="mute">${esc(T.chi)}.</p>` : ''}${T.testo ? `<p>${esc(T.testo)}</p>` : ''}${T.conosciuti ? `<p class="small mute">${esc(T.conosciuti)}</p>` : ''}
   ${salvaLinkHTML()}
   <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero')}</a></div>
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}
-  ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b>${T.voli.cambiato ? '<p class="small avv"><b>Il programma è cambiato</b> dall\'ultima volta che lo avete aperto: abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>' : ''}<ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}</div>` : ''}
+  ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b>${T.voli.cambiato ? '<p class="small avv"><b>Il programma è cambiato</b> dall\'ultima volta che lo avete aperto: abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>' : ''}<ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}${cambiaHTML('Cambia i voli o la data')}</div>` : siCambia() ? `<div class="box" id="voli"><b>Avete preso i voli?</b><p class="small">Scrivete gli orari: il primo e l'ultimo giorno si adattano. Qui si cambiano anche la data, in quanti siete e la città da cui partite.</p>${cambiaHTML('Scrivi i voli o cambia la data')}</div>` : ''}
   ${opts.length ? `<h2>Attività facoltative</h2>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true">›</span></a>`; }).join('')}` : ''}
   <h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${cover(d, 'thumb')}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>
   <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
@@ -671,7 +672,40 @@ function linkHTML() {
   const via = '<button class="btn sec" type="button" data-act="togli">Togli da questo telefono</button>';
   if (!segreto()) return `<p class="small mute">Il link del viaggio contiene solo il percorso, la data e le tue sei risposte. Chi lo riceve può aprire il viaggio.</p>${via}`;
   return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso, la data, le risposte, in quanti siete, da dove partite e gli orari dei voli, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p>${chiave()
-    ? `<div class="box creatore"><b>Hai creato tu questo viaggio</b><p class="small">Puoi cancellarlo per tutti, da questo telefono o con il tuo link personale. Salva il link in un posto sicuro e non mandarlo agli altri.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn sec" type="button" data-act="cancella">Cancella per tutti</button></div></div>` : ''}${via}`;
+    ? `<div class="box creatore"><b>Hai creato tu questo viaggio</b><p class="small">Puoi ${window.CAMBIA ? 'cambiarne i dettagli e ' : ''}cancellarlo per tutti, da questo telefono o con il tuo link personale. Salva il link in un posto sicuro e non mandarlo agli altri.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button>${cambiaHTML('Cambia i dettagli')}<button class="btn sec" type="button" data-act="cancella">Cancella per tutti</button></div></div>` : ''}${via}`;
+}
+// Chi ha creato il viaggio ne cambia i dettagli finché non è finito. Serve il catalogo (pezzi, da loader.js) e si salva solo con la rete
+const siCambia = () => window.CAMBIA && chiave() && VIAGGIO.pezzi && today() <= T.end;
+const cambiaHTML = testo => siCambia() ? `<button class="btn sec" type="button" data-act="dettagli">${testo}</button>` : '';
+async function dettagliSheet() {
+  try { if (!window.Dettagli) await script('dettagli.js'); } catch (e) { return toast('Non riesco ad aprire il modulo: controlla la connessione e riprova'); }
+  const { v, D, tempi, regole } = VIAGGIO.pezzi, route = Abbina.variante(D.routes.find(x => x.id === v.route), D, v.variante), a = Abbina.adatta(route, D, v.r, regole.matching), via = v.start <= realToday();
+  const p = {
+    route, D, tempi, regole, days: a.days, tolte: a.tolte, r: v.r, ora: v, chi: { persone: v.persone, citta: v.citta || 'altra' },
+    // Il giorno di adesso va sempre bene. A viaggio cominciato si cambia solo il ritorno
+    date: via ? [v.start] : [...new Set([v.start, ...Dettagli.date(route, D, v.r, regole)])].sort(),
+    altroMese: `Questo viaggio è preparato per ${Abbina.MESI[v.r.mese - 1]}: per un altro mese creane uno nuovo.`
+  };
+  sheet('Cambia i dettagli', `<form class="parti">${Dettagli.campi(p)}<p class="small mute">Timbri, giochi e scelte restano. Chi ha il link vede il programma nuovo.</p><button class="btn wide" type="submit">Salva</button></form>`, {
+    mount: (b, chiudi) => {
+      const f = b.querySelector('form'), m = Dettagli.attiva(f, p), btn = f.querySelector('[type=submit]');
+      if (via) for (const c of ['#parti', '#atterra']) if (f.querySelector(c)) f.querySelector(c).disabled = true;
+      f.addEventListener('submit', async e => {
+        e.preventDefault();
+        const no = m.problema(); if (no) return m.avvisa(no);
+        const n = Viaggi.pulito({ ...v, ...p.chi, ...m.leggi() });
+        if (JSON.stringify(n) === JSON.stringify(v)) return chiudi();
+        btn.disabled = true; btn.textContent = 'Salvo…'; m.avvisa('');
+        try { await Database.aggiorna(T.id, chiave(), n); } catch (err) {
+          console.error(err); btn.disabled = false; btn.textContent = 'Salva';
+          return m.avvisa('Non riesco a salvare. Controlla la connessione e riprova.');
+        }
+        Viaggi.ricorda(T.id, T.titolo, { v: n });
+        // Si riapre da Programma: lì c'è scritto che cosa è cambiato
+        history.replaceState(null, '', location.pathname + location.search + '#programma'); location.reload();
+      });
+    }
+  });
 }
 // true se il link è partito o è stato copiato, false se ci si è ripensato
 const manda = async (url, detto) => {
@@ -681,7 +715,7 @@ const manda = async (url, detto) => {
 };
 // Safari cancella quello che un sito tiene sul telefono dopo sette giorni d'uso senza toccare il sito (webkit.org/tracking-prevention), se non è nella schermata Home.
 // Chi ha creato il viaggio perderebbe la chiave: glielo si dice in cima, finché non salva il link o tocca "Non ora"
-const salvaLinkHTML = () => chiave() && !ls('link-mio') ? `<div class="box creatore" id="salvalink"><b>Salva il tuo link</b><p class="small">Con il tuo link personale ritrovi questo viaggio e puoi cancellarlo per tutti. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni. Tienilo per te: per gli altri c'è «Manda il viaggio».</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>` : '';
+const salvaLinkHTML = () => chiave() && !ls('link-mio') ? `<div class="box creatore" id="salvalink"><b>Salva il tuo link</b><p class="small">Con il tuo link personale ritrovi questo viaggio e puoi ${window.CAMBIA ? 'cambiarlo o ' : ''}cancellarlo per tutti. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni. Tienilo per te: per gli altri c'è «Manda il viaggio».</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>` : '';
 function renderInfo() {
   const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '';
   let h = `<h2>Prima di partire</h2>${listaTodo('todo', T.todo)}`;
@@ -782,6 +816,7 @@ document.addEventListener('click', async e => {
     case 'story': storyPlace(a.dataset.k); break;
     case 'ics': calendarExport(); break;
     case 'pdf': pdfSheet(); break;
+    case 'dettagli': dettagliSheet(); break;
     case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio'); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
     case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in fondo a Info'); break;
@@ -791,7 +826,7 @@ document.addEventListener('click', async e => {
       try { await Database.cancella(T.id, chiave()); } catch (e) { console.error(e); a.disabled = false; toast('Non riesco a cancellarlo: controlla la connessione e riprova'); break; }
       await Viaggi.dimentica(T.id); location.href = './'; break;
     }
-    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi e spunte su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
+    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi e spunte su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
     case 'sos': sosSheet(); break;
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } break;
   }

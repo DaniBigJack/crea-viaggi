@@ -25,7 +25,7 @@ box.innerHTML = `<div class="privacy">
 <h3>Che cosa resta sul tuo telefono</h3>
 ${lista([
   'Le tue risposte alle sei domande, in quanti siete e da quale città partite.',
-  'L\'elenco dei viaggi che hai aperto. Per quelli creati da te c\'è anche la chiave che serve a cancellarli.',
+  'L\'elenco dei viaggi che hai aperto. Per quelli creati da te c\'è anche la chiave che serve a ' + (window.CAMBIA ? 'cambiarli e ' : '') + 'cancellarli.',
   'Spunte, timbri, giochi, tema chiaro o scuro e le ultime previsioni del tempo.',
   'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'
 ])}
@@ -33,22 +33,22 @@ ${lista([
 <p>Sono dati tecnici: servono solo a fare quello che chiedi all'app, e nessuno li usa per seguirti. Per questo non trovi un avviso con il consenso.</p>
 
 <h3>Che cosa va nel database</h3>
-<p>Solo quando tocchi «Crea il mio viaggio». Si salvano:</p>
+<p>Solo quando tocchi «Crea il mio viaggio»${window.CAMBIA ? ', o «Salva» quando ne cambi uno' : ''}. Si salvano:</p>
 ${lista([
   'la destinazione, il percorso, il giorno di arrivo e le tue sei risposte;',
   'se li hai detti: in quanti siete, da quale città partite, le date e gli orari dei voli, l\'altro aeroporto e se eri flessibile sul mese;',
   'quando il viaggio è stato creato, quando è stato aperto l\'ultima volta e quando scade;',
-  'una sigla che serve a riconoscere la tua chiave. Dalla sigla non si può risalire alla chiave.'
+  'una sigla che serve a riconoscere la tua chiave. Dalla sigla non si può risalire alla chiave.' + (window.CAMBIA ? ' Quando cambi il viaggio, la chiave passa dal database il tempo di controllarla, e chi ha il link non la vede.' : '')
 ])}
 <p>Non ci sono nomi, email, numeri di telefono, numeri di volo o di prenotazione.</p>
 <p><b>Chi lo vede.</b> Chi ha il link del viaggio, e Daniele, che vede l'elenco dei viaggi creati. Il database è di Google (Firestore), che lo gestisce per Daniele a Milano.</p>
-<p><b>Per quanto tempo.</b> Fino a 12 mesi dopo l'ultima volta che qualcuno lo apre. Poi il link non funziona più e Google cancella il viaggio, di solito entro un giorno. Chi l'ha creato può cancellarlo prima, con «Cancella per tutti» in Info. Un viaggio cancellato resta ancora nelle copie di sicurezza del database, che si cancellano da sole dopo 98 giorni.</p>
+<p><b>Per quanto tempo.</b> Fino a 12 mesi dopo l'ultima volta che qualcuno lo apre. Poi il link non funziona più e Google cancella il viaggio, di solito entro un giorno. Chi l'ha creato può ${window.CAMBIA ? 'cambiarne i dettagli, o ' : ''}cancellarlo prima, con «Cancella per tutti» in Info. Un viaggio cancellato resta ancora nelle copie di sicurezza del database, che si cancellano da sole dopo 98 giorni.</p>
 
 <h3>I servizi che l'app usa da sola</h3>
 <p>Ogni volta che il telefono chiede qualcosa a un sito, quel sito vede il tuo indirizzo IP (il numero con cui sei collegato a internet), l'ora e il tipo di browser. L'app ne usa cinque:</p>
 <ul class="servizi">${servizi([
   ['GitHub', 'Quando apri o aggiorni l\'app. È il posto dove stanno le pagine e le foto.', 'La prima volta che apri il link di un viaggio riceve anche il codice del viaggio. Registra gli indirizzi IP per motivi di sicurezza.', 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'Privacy di GitHub'],
-  ['Google (Firestore)', 'Quando apri l\'app e quando crei, apri o cancelli un viaggio.', 'Riceve il codice del viaggio e i dati scritti qui sopra.', 'https://firebase.google.com/support/privacy', 'Privacy di Firebase'],
+  ['Google (Firestore)', 'Quando apri l\'app e quando crei, apri' + (window.CAMBIA ? ', cambi' : '') + ' o cancelli un viaggio.', 'Riceve il codice del viaggio e i dati scritti qui sopra.', 'https://firebase.google.com/support/privacy', 'Privacy di Firebase'],
   ['OpenFreeMap', 'Quando apri la mappa.', 'Riceve quale zona della mappa stai guardando, non dove sei. È un servizio ungherese che passa da Cloudflare, un\'azienda degli Stati Uniti.', 'https://openfreemap.org/privacy/', 'Privacy di OpenFreeMap'],
   ['Amazon (Terrain Tiles)', 'Solo se sulla mappa tocchi «3D».', 'Riceve quale zona della mappa stai guardando.', 'https://aws.amazon.com/privacy/', 'Privacy di Amazon Web Services'],
   ['MET Norway', 'Da nove giorni prima e durante il viaggio, per le previsioni del tempo.', 'Riceve le coordinate dei posti dove si dorme e, l\'ultimo giorno, dell\'aeroporto, non la tua posizione. Registra gli indirizzi IP insieme alle coordinate chieste.', 'https://www.met.no/en/About-us/privacy', 'Privacy di MET Norway']

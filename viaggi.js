@@ -50,12 +50,38 @@
   const salvaCopia = async (id, dati) => { try { await (await caches.open(DATI)).put(copia(id), new Response(JSON.stringify(dati), { headers: { 'Content-Type': 'application/json' } })); } catch (e) {} };
   const leggiCopia = async id => { try { const x = await (await caches.open(DATI)).match(copia(id)); return x ? await x.json() : null; } catch (e) { return null; } };
 
+  // Il programma è cambiato (prima, ora: due TRIP). Quello che la persona ha segnato con il numero del giorno o della domanda si sposta sulla stessa cosa di prima; se non c'è più si toglie.
+  // Le cose da fare con altre date o altre persone tornano da fare, se a cambiare i dettagli è stato chi ha creato il viaggio (cambiato): un letto prenotato per la notte sbagliata va rivisto
+  function riporta(id, prima, ora, cambiato) {
+    const nuovi = { timbri: {}, giochi: {}, 'ui:todo': {} }, dove = (L, f) => { const i = (L || []).findIndex(f); return i < 0 ? null : i; };
+    prima.days.forEach((d, i) => d.stops.forEach((s, j) => {
+      if (s.id) return;   // gli altri timbri hanno il nome della tappa
+      const a = dove(ora.days, x => x.stops.some(y => !y.id && y.n === s.n));
+      nuovi.timbri[i + '-' + j] = a == null ? null : a + '-' + ora.days[a].stops.findIndex(y => !y.id && y.n === s.n);
+    }));
+    prima.quiz.forEach((q, i) => { const a = dove(ora.quiz, x => x.q === q.q); nuovi.giochi['quiz_' + i] = a == null ? null : 'quiz_' + a; });
+    prima.missioni.forEach((m, i) => { for (const k of ['s', 'p']) if (m[k]) { const a = dove(ora.missioni, x => x[k] === m[k]); nuovi.giochi[`mis_${i}_${k}`] = a == null ? null : `mis_${a}_${k}`; } });
+    for (const [k, titolo, testo] of prima.todo) {
+      const x = ora.todo.find(y => y[1] === titolo && y[2] === testo) || (!cambiato && (ora.todo.find(y => y[0] === k && y[1] === titolo) || ora.todo.find(y => y[1] === titolo) || ora.todo.find(y => y[0] === k)));
+      nuovi['ui:todo'][k] = x ? x[0] : null;
+    }
+    for (const [c, N] of Object.entries(nuovi)) {
+      if (Object.entries(N).every(([a, b]) => a === b)) continue;
+      const K = `trip:${id}:${c}`;
+      try {
+        const x = JSON.parse(localStorage.getItem(K)); if (!x) continue;
+        const y = Object.entries(x).map(([k, v]) => [k in N ? N[k] : k, v]).filter(([k]) => k != null);
+        localStorage.setItem(K, JSON.stringify(Object.fromEntries(y.map(([k, v]) => [k, v?.id ? { ...v, id: k } : v]))));
+      } catch (e) {}
+    }
+  }
+
   async function dimentica(id) {
     tieni(miei().filter(x => x.id !== id));
     try { for (const k of Object.keys(localStorage)) if (k.startsWith('trip:' + id + ':') || (k.startsWith('crea-viaggi:libro:') && k.endsWith(':' + id))) localStorage.removeItem(k); } catch (e) {}
     try { await (await caches.open(DATI)).delete(copia(id)); } catch (e) {}
   }
 
-  const api = { PERSONE, scrivi, leggi, pulito, dati, miei, mio, ricorda, dimentica, salvaCopia, leggiCopia };
+  const api = { PERSONE, scrivi, leggi, pulito, dati, miei, mio, ricorda, riporta, dimentica, salvaCopia, leggiCopia };
   if (typeof module === 'object') module.exports = api; else root.Viaggi = api;
 })(this);
