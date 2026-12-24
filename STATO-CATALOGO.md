@@ -399,8 +399,25 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (fe7d29e) me
 - Validator and `build.ps1`: nothing refused. One note to know: Paisaje Lunar is a 13.1 km walk, and it is the only stop of its day.
 - `prova-abbina.js` 22 of 22, `prova-voli.js` 71 of 71, `prova-componi.js` 64 of 64.
 - The five routes at 390x844: all days open, all five tabs, the simple map day by day, the quiz, the first chapter of the book. No error, nothing wider than the screen. One route also at 320 px in dark mode.
-- All 86 source pages were opened. A script compared the numbers of places and chapters with their pages, and the ones it did not find were looked at by hand. Texts were compared with the pages by this chat only: no second chat has checked them, as was done for Japan.
+- All 86 source pages were opened. A script compared the numbers of places and chapters with their pages, and the ones it did not find were looked at by hand. The second check, by another chat, is below.
 - **Not tested:** the online map, the PDF, the calendar file, real photos, a real phone, `prova-valida.ps1` and the database rules (nothing there was changed).
+
+**Second check** (24 December 2026, another chat, branch `claude/canarie-controllo`)
+- The sources were opened again, plus more official pages: 161 pages read. All 351 longer texts (places, routes, bases, rules, book, quiz) were compared with them. 105 fields changed, 1 warning and 1 hour taken out. No place was added.
+- **Corrected, safety first:**
+  - Masca gorge: open Wednesday to Saturday only, from 8 years. Without the gorge ticket, the boat ticket, the bus 355 ticket and a document nobody enters. Masca beach is closed. If the boat cannot come, people walk back up, at least 4 hours. Free change only up to 72 hours before.
+  - Fire risk (official table of 25 September 2026): at grade 2 and 3 private cars cannot drive to Masca; at grade 3 the trails in the risk area close. Now in the warnings, in `good_to_know` and in the `plan_b` of the Teide, Anaga and Masca days. This is what makes the "all year" routes true in August. `es-masca` and `es-anaga-sentidos` now have `weather: true`.
+  - Cable car: not for people who have difficulty walking (evacuation is on foot), no animals, be there 20 minutes before.
+  - Swimming: La Caleta and Vallehermoso have strong waves (the text called La Caleta calm); Charco del Conde is sheltered "almost always", not always; Garachico only with a calm sea.
+  - Stars: not every evening, it depends on the language. The fixed hour 19:30 is gone, because in June the sun sets after 21:00.
+  - Winter light: sunrise about 8:00 and not 7:30. The Masca day now starts at 8:00, to see Los Gigantes before dark.
+  - Los Cristianos is less than half an hour from the airport by our own table, not 15 minutes.
+  - Smaller: height and age of the Drago, founder of Garachico, date of La Laguna, burnt part of Garajonay (a fifth), number of plants, closing days of the Anaga centre.
+- **Taken out, no source we could open says it:** population of Los Cristianos and Masca, "lost village" and "until the Eighties", height of the Pino Gordo, nine mills and the year 1504 at La Orotava, the year 1723, Las Quinteras car park, free car park of Puerto de la Cruz, market closing at 14:00, year of the Auditorio and "most photographed", size of the Torre del Conde, age of Anaga, whales down to 1,000 m for 20 minutes (now: more than 600 m), restaurant at Laguna Grande, 50 km/h on La Gomera.
+- **Not checkable from here:** the Wikivoyage and some Wikipedia pages (429, not tried again); sites outside the allowed network (tenerife.es, lagomera.es, the local newspapers, Naviera Armas); the name Canarie from "dogs" (kept, with "probably"); the advice on insurance and the data that hotels and hire companies ask for (not found again on the Farnesina page, kept); market hours; price of the Masca boat; cable car hours of 2027.
+- **To settle before publishing: Teide in 2027.** Search results point to a visitor fee ("ecotasa") and shuttle buses in the national park, on tenerife.es and in local papers. We could not open those pages, so the catalogue does not state it: it only says that rules can change during 2027 and to look at tenerifeon.es. Someone must read the Cabildo page.
+- **Routes:** all five followed day by day with `tempi.json`. Driving is at most 134 minutes in a day. Effort 1 of `es-sole-inverno` is right (the cable car is optional). Last days need a flight after midday or later: arrival at the airport between 12:20 and 13:25.
+- **Tests**, in a separate copy with placeholder photos: `build.ps1` nothing refused, `prova-abbina.js` 22 of 22, `prova-componi.js` 64 of 64, `prova-voli.js` 71 of 71. The screens were not looked at again.
 
 **To finish**
 1. One photo for each of the 31 places in `img/<key>.jpg`, credits in `foto.json` (design chat). No photo was looked for. Keys: `los-cristianos`, `balene`, `el-medano`, `los-gigantes`, `masca`, `barranco-masca`, `roques-belvedere`, `roques-giro`, `teleferico`, `stelle`, `vilaflor`, `paisaje-lunar`, `garachico`, `icod-drago`, `la-orotava`, `puerto-de-la-cruz`, `giardino-botanico`, `la-laguna`, `santa-cruz`, `anaga-sentidos`, `anaga-enigmi`, `san-sebastian`, `los-roques`, `alto-garajonay`, `laguna-grande`, `el-cedro`, `hermigua`, `agulo-abrante`, `vallehermoso`, `arure`, `valle-gran-rey`. `anaga-sentidos` is in no route: it can wait.
@@ -417,7 +434,7 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (fe7d29e) me
 - `duration_h` is our estimate, except the walks, the cable car and the star tour. Climbs of the La Gomera walks are unknown.
 - The outline of La Gomera on the map is coarse (19 points).
 - Teide rules changed on 6 December 2026: the draft `es-pico-teide` waits until permits and fees are clear.
-- Look again before publishing, all from official pages: Punta de Teno road closed since 29 October 2026 (draft); Benijo beach closed by decree since July 2024 (draft); road Juego de Bolas to Laguna Grande closed; CV-14 El Rejo closes at times for works; days closed for mouflon control near Vilaflor.
+- Look again before publishing, all from official pages: Punta de Teno road closed since 29 October 2026 (draft); Benijo beach closed by decree since July 2024 (draft); road Juego de Bolas to Laguna Grande (no page we can open says that it is closed now, so the texts say to check); CV-14 El Rejo closes at times for works; days closed for mouflon control near Vilaflor.
 
 **Sources**: webtenerife.co.uk, tenerifeon.es, volcanoteide.com and its Masca site, lagomera.travel, gobiernodecanarias.org, AEMET, Fred. Olsen, viaggiaresicuri.it, Wikivoyage and Wikipedia. Not readable: museos.lagomera.es (403), some Wikipedia pages (429), the Fred. Olsen page with boarding times. We stopped there. No new site is needed.
 
