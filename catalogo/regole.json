@@ -42,5 +42,5 @@
   "link_types": ["train", "bus", "ferry", "boat", "flight", "transfer", "cable_car"],
   "continents": ["africa", "america-nord", "america-centro", "america-sud", "antartide", "asia", "europa", "oceania"],
   "licences": ["Licenza Unsplash", "Licenza Pexels", "Pubblico dominio", "CC0 1.0", "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 2.5", "CC BY-SA 3.0", "CC BY-SA 4.0"],
-  "official_domains": ["esteri.it", "viaggiaresicuri.it", "europa.eu", "gov.al", "gov.hr", "hakom.hr", "government.is", "island.is", "112.is", "road.is", "vegagerdin.is", "vegvesen.no", "nasjonaleturistveger.no", "canada.ca", "gc.ca", "gouv.fr", "gov.uk", "gov.ma", "visitcostarica.com", "cbp.gov", "govt.nz", "homeaffairs.gov.au"]
+  "official_domains": ["esteri.it", "viaggiaresicuri.it", "europa.eu", "gov.al", "gov.hr", "hakom.hr", "government.is", "island.is", "112.is", "road.is", "vegagerdin.is", "vegvesen.no", "nasjonaleturistveger.no", "canada.ca", "gc.ca", "gouv.fr", "gov.uk", "gov.ma", "visitcostarica.com", "cbp.gov", "govt.nz", "homeaffairs.gov.au", "gob.mx", "caribemexicano.travel"]
 }
