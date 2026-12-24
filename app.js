@@ -247,7 +247,7 @@ async function loadMeteo(el) {
     const i = +el.dataset.meteo, d = DAYS[i], c = await meteoFor(d.ll, d.tz), x = c && c.days[d.d];
     if (!x) { el.remove(); return; }
     const [ic, lab] = metSym(x.sym), old = Date.now() - c.t > 3 * 36e5;
-    el.innerHTML = `<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(x.max)}° / ${Math.round(x.min)}°</b> · ${esc(lab || 'Previsione')}${x.mm >= 0.5 ? ` · ${String(x.mm).replace('.', ',')} mm` : ''}<small>${d.base ? prepA(d.base) + ' ' + esc(d.base) : ''}${old ? ` · previsione delle ${new Date(c.t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : ''}</small></span>`;
+    el.innerHTML = `<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(x.max)}° / ${Math.round(x.min)}°</b> · ${esc(lab || 'Previsione')}${x.mm >= 0.5 ? ` · ${String(x.mm).replace('.', ',')} mm` : ''}<small>${d.base ? prepA(d.base) + ' ' + esc(d.base) : ''}${old ? ` · previsione ${new Date(c.t).toDateString() === new Date().toDateString() ? '' : `del ${fmtS(iso(new Date(c.t)))}, `}delle ${new Date(c.t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : ''}</small></span>`;
 }
 
 // ——— luoghi e chilometri ———
@@ -797,11 +797,13 @@ function renderInfo() {
   if (T.frasi.length) h += `<h2>Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}</h2><ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>`;
   h += chiediHTML();
   h += `<h2>Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
+  h += `<h2>Senza rete</h2><div class="box" id="rete">${reteHTML()}</div>`;
   h += installHTML();
   h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi e timbri restano solo su questo telefono. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
   if (T.creato) h += linkHTML();
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   el.innerHTML = h;
+  if (!rete.manca && !rete.ferma) reteGuarda();
   const nok = $('#nok'), eur = $('#eur');
   if (nok) { const c = T.valuta.cambio || 1; nok.oninput = () => eur.value = r2((+nok.value || 0) / c); eur.oninput = () => nok.value = r2((+eur.value || 0) * c); nok.oninput(); }
 }
@@ -837,6 +839,55 @@ const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.p
 function installHTML() {
   if (standalone()) return '';
   return `<h2>Mettilo sul telefono</h2><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Fallo presto: nell'icona spunte, timbri e giochi ripartono da zero, ma restano. In Safari si possono cancellare dopo sette giorni senza aprire il viaggio.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
+}
+
+// ——— Senza rete: foto e previsioni si salvano sul telefono, e in Info si legge a che punto siamo ———
+// manca: gli indirizzi delle foto non ancora salvate (null = non si è ancora guardato). ferma: questo browser non tiene niente (navigazione privata, o vecchio)
+const rete = { manca: null, inizio: false, lavora: false, ferma: false };
+const tieneTutto = 'serviceWorker' in navigator && !!window.caches;
+async function reteGuarda() {
+  if (!tieneTutto) { rete.ferma = true; return reteScrivi(); }
+  // Durante il viaggio prima le foto di oggi e dei giorni vicini
+  try {
+    const c = await caches.open('creaviaggi-img'), oggi = pd(today()), lontano = s => Math.abs(pd(DAYS[s.day]?.d || today()) - oggi), L = [];
+    for (const s of [...SC].sort((a, b) => lontano(a) - lontano(b))) if (!await c.match(imgURL(s.k))) L.push(imgURL(s.k));
+    rete.manca = L;
+  } catch (e) { rete.ferma = true; }
+  reteScrivi();
+}
+function reteHTML() {
+  const n = SC.length, m = rete.manca?.length, foto = x => x === 1 ? 'una foto' : x + ' foto';
+  if (rete.ferma) return '<b>Qui il viaggio non si salva</b><p class="small">Questo browser, o la navigazione privata, non tiene le pagine. Per avere il programma senza rete salva il PDF.</p>';
+  if (m == null) return '<p class="small mute">Guardo che cosa c\'è già su questo telefono…</p>';
+  if (!m) return `<b>Pronto senza rete</b><p class="small">Programma, storie, mappa semplice${n ? ` e ${foto(n)}` : ''} sono su questo telefono.</p><p class="small mute">Senza rete mancano solo la mappa interattiva, la musica e il meteo nuovo.</p>`;
+  if (rete.lavora) return `<b>Salvo le foto: ${n - m} di ${n}</b><p class="small">Tieni aperto il viaggio ancora un momento.</p>`;
+  return `<b>${m === 1 ? 'Manca' : 'Mancano'} ${foto(m)}</b><p class="small">Il programma e le storie ci sono già. Le foto si salvano quando apri il viaggio con la rete.</p>${navigator.onLine ? `<button class="btn sec" type="button" data-act="foto-salva">Salva ${m === 1 ? 'la foto' : `${m} foto (qualche MB)`}</button>` : ''}`;
+}
+const reteScrivi = () => { const e = $('#rete'); if (e) e.innerHTML = reteHTML(); };
+// Una foto nella memoria del telefono. Se non c'è più posto si butta la mappa interattiva, che è la più pesante e si riscarica: mai i giorni
+async function salvaFoto(u) {
+  const c = await caches.open('creaviaggi-img');
+  try { await c.add(u); return true; } catch (e) {
+    if (e.name !== 'QuotaExceededError' || !await caches.delete('creaviaggi-map')) return false;
+    return c.add(u).then(() => true, () => false);
+  }
+}
+async function salvaTutto() {
+  if (rete.inizio || !tieneTutto) return;
+  rete.inizio = true;
+  // Alla prima visita si aspetta che l'app sia salvata: con una rete lenta può volerci un po'
+  await Promise.race([navigator.serviceWorker.ready, new Promise(ok => setTimeout(ok, 30000))]);
+  if (!await navigator.serviceWorker.getRegistration().catch(() => null)) rete.ferma = true;
+  if (standalone()) navigator.storage?.persist?.().catch(() => {});   // chi l'ha messa sulla schermata Home non la perde quando il telefono è pieno
+  await reteGuarda();
+  if (!rete.ferma && navigator.onLine) {
+    rete.lavora = true;
+    for (const u of [...rete.manca]) { if (await salvaFoto(u)) rete.manca = rete.manca.filter(x => x !== u); else if (!navigator.onLine) break; reteScrivi(); }
+    rete.lavora = false; reteScrivi();
+    // E le previsioni dei giorni vicini, un posto alla volta
+    for (const [i, d] of DAYS.entries()) if (meteoSlot(i)) await meteoFor(d.ll, d.tz);
+  }
+  rete.inizio = false;
 }
 
 // ——— festa per un badge nuovo ———
@@ -896,6 +947,7 @@ document.addEventListener('click', async e => {
     }
     case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi e spunte su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
     case 'sos': sosSheet(); break;
+    case 'foto-salva': salvaTutto(); break;
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } break;
   }
 });
@@ -933,6 +985,7 @@ document.addEventListener('visibilitychange', () => {
 });
 route();
 checkBadges();
-// Le foto si scaricano in sottofondo, così ci sono anche senza rete durante il viaggio
-if (navigator.onLine && 'serviceWorker' in navigator) setTimeout(() => SC.forEach((x, k) => setTimeout(() => fetch(imgURL(x.k)).catch(() => {}), k * 300)), 15000);
+// Poco dopo l'apertura, una alla volta: chi apre il viaggio per mezzo minuto a casa lo ritrova intero dove non c'è segnale
+if (!navigator.connection?.saveData) setTimeout(salvaTutto, 4000);
+addEventListener('online', () => { if (!navigator.connection?.saveData) salvaTutto(); });
 })();
