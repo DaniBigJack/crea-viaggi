@@ -162,7 +162,8 @@ How the flights work:
 - One day more or less than written is allowed. More nights: no.
 - **A small stop does not save a day** (request 13). The second and the last but one day cannot lose everything. A day also counts as lost when its main visit goes (the longest one that is not optional) and what stays lasts less than a quarter of it: then the flight "does not work" and one more night is offered. If one more night does not help either, the short day stays: better than nothing. With the same number of places lost, the shorter ones go (`svuota()` and `minuti()` in `voli.js`). Compared on 24 December 2026, 23 routes and 6 variants, 6,144 cases: no flight stopped working; in about 80 the longer visit now stays (Tirana and not the Llogara pass).
 - All the changes are said in Programma, in the PDF and, before creating, in the form.
-- `strumenti/prova-voli.js`: every route, month and hour, checked again with separate calculations, plus the examples of the proposal. A made-up trip by train is inside the file, so the cases without a car run also when the catalogue has none. About 20 seconds.
+- `strumenti/prova-voli.js`: every route, month and hour, checked again with separate calculations, plus the examples of the proposal. A made-up trip by train is inside the file, so the cases without a car run also when the catalogue has none. About 40 seconds with 31 routes. The slowest answer must stay under 400 ms (a slow one is tried again twice, because a pause of the computer does not count).
+- **Speed** (24 December 2026): `voli.js` keeps what it has already worked out (a stop tried in a day, the first days for a landing time, the copies of the days), so the same question is not asked again. The answers are the same as before, compared one by one on about 30,000 pairs of flights, all routes and variants, and they come in half the time or less. These copies are shared: do not change a day in place inside `officina()`, make a new object.
 
 Good to know:
 
@@ -265,15 +266,15 @@ Online since 24 December 2026:
 
 The privacy page and the final security check of phase 5 are done. What comes next is decided by the overview chat, in the mailbox. AI trips stay paused. `closed_days` waits for the format.
 
-## Cost per day (ready on the branch, NOT online)
+## Cost per day
 
-On branch `claude/project-thread-a10avm`, 24 December 2026. **Do not publish it until Daniele agrees to the method.** The question is open in their project, with a document that explains it. All the details, the keys proposed for the catalogue and what is missing are in `documenti/COSTI.md`; the prices collected, with pages and dates, in `documenti/prezzi.json`.
+**Calculation online since 24 December 2026; the prices are not in the catalogue yet**, so every route still says "da calcolare", except southern Albania with its old figure. Daniele agreed to the method on 24 December 2026, on a card. The method, the keys proposed for the catalogue and what is missing are in `documenti/COSTI.md`; the prices collected, with pages and dates, in `documenti/prezzi.json`.
 
-- `costi.js` (new) calculates the cost per person per day from car, road, beds, food and tickets, for the month and the number of people. `Costi.calcola()` gives nothing when one part is missing, and the proposals keep saying "da calcolare".
+- `costi.js` calculates the cost per person per day from car, road, beds, food and tickets, for the month and the number of people. `Costi.calcola()` gives nothing when one part is missing, and the proposals keep saying "da calcolare".
 - `abbina.js` uses the calculated figure, for two people, for the budget question and on the cards. `componi.js` (`prezza()`) and `strumenti/build.ps1` count the kilometres in the same way. In the preview `conto()` in `crea.js` shows the parts, and changes with the number of people.
 - Until a route has the parts, its `budget_day_eur` is used as before, with one correction: for one person the preview no longer gives a total, because a figure made for two is too low.
 - Checks: `node strumenti/prova-costi.js`. Tried with invented prices at 390 and 320 px wide. Not tried: a real iPhone, and the build in Windows PowerShell 5.1.
-- Order: Daniele's yes, then this code online, then the new keys in the format and in the validator, then the prices.
+- Order: this code online (done), then the new keys in the format and in the validator, then the prices. The bed prices are still to be found: see `documenti/COSTI.md`.
 
 ## Requests to the other chat
 
@@ -283,4 +284,4 @@ On branch `claude/project-thread-a10avm`, 24 December 2026. **Do not publish it 
 - `nuova-zelanda-sud`, mission "La prima foto di gruppo sotto il cielo di Christchurch": it has no `block`, but with the variant `contrario` people land in Queenstown. The app leaves it out there; a text without the town would work for everybody.
 - `al-berat` is called "Mangalem al tramonto", but nothing in its data says that it belongs to the evening: with some flights the app moves it to the morning (09:45). Please give it a neutral name, or add a key for places that need the sunset.
 
-The cost per day is still missing on every route except southern Albania, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele. The app side is ready, not online: see "Cost per day". Please do not add the price keys before that code is online.
+The cost per day is still missing on every route except southern Albania, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele. The app side is online: see "Cost per day". Please add the keys of `documenti/COSTI.md` to the format and to the validator, or tell the app chat what to change in them.
