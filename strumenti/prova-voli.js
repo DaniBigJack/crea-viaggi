@@ -108,6 +108,12 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   r = fai(caso('no-settimana-dei-fiordi', 7), '19:00'); prova('Bergen alle 19:00: Bryggen e il Fløyen si vedono il giorno 6', r.ok && dove(r, 'no-bryggen') === 6 && dove(r, 'no-floyen') === 6 && !r.perse.length, r.frasi);
   r = fai(caso('al-canyon-riviera', 7), '16:00'); prova('Albania alle 16:00: Berat, la copertina, passa alla sera del giorno 2', r.ok && dove(r, 'al-berat') === 2, r.frasi);
   r = fai(caso('is-selvaggia', 7), '10:00'); prova('Islanda selvaggia: non funziona, si dice perché e si propone una notte in più', !r.ok && r.offerta && r.perche.length > 20, r);
+  // Una sosta breve non salva la giornata: Súgandisey (mezz'ora) nel giorno di Látrabjarg (due ore e mezza), un'aggiunta finta
+  const isola = (mese, giorno) => { const x = caso('is-selvaggia', mese, giorno), b = x.D.blocks['is-sugandisey'], t = { b, at: '08:00' }; return { ...x, days: x.days.map((d, i) => i === 1 ? { ...d, programma: [t, ...d.programma], tappe: [t, ...d.tappe] } : d) }; };
+  r = ['10:00', '16:00', '20:30'].map(h => fai(isola(8), h)); prova('  resta solo una sosta breve e si perde la visita principale: non funziona, e si propone una notte in più', r.every(q => !q.ok && q.offerta && q.perche.length > 20), r.map(q => q.frasi || q.perche));
+  r = fai(isola(9, 20), '16:00'); prova('  ma se una notte in più non si può avere, meglio la sosta breve che niente, e si dice che cosa si perde', r.ok && !r.offerta && dove(r, 'is-sugandisey') && !dove(r, 'is-latrabjarg') && /Látrabjarg/.test(r.frasi.join()), r);
+  r = fai(caso('al-canyon-riviera', 6), null, '06:00'); prova('  tra due tappe da perdere si perde la più breve: Tirana resta, il passo di Llogara no', r.ok && dove(r, 'al-tirana') && !dove(r, 'al-llogara'), r.frasi);
+  r = fai(caso('is-ring-road', 7), '23:30'); prova('  atterrando di sera tardi l\'anello d\'Islanda si fa ancora', r.ok, r);
 
   // ——— altro aeroporto ———
   x = caso('no-fiordi-grande-traversata:bergen', 7); r = fai(x, '10:00', '15:00');

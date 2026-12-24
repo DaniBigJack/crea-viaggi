@@ -125,13 +125,15 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
         const x = t.todo[0][3]?.volo, tutti = t.voli && !t.voli.guaio && voli.arrivo && voli.rientro;
         if (tutti ? x : !x) { no(chi + 'voli da cercare'); continue; } if (tutti) continue;
         const L = P.links('volo', x, riga(VO2)).map(l => new URL(l.url).searchParams), prima = (C.anticipo(F0.D.dest, start) || [0]).slice().sort().reverse(), atterra = voli?.arrivo?.slice(0, 10) || t.start;
-        if (L.length !== prima.length || L.some((q, i) => q.get('da') !== 'FCO' || q.get('a') !== y.airport || q.get('rda') !== (y.airport_out || y.airport) || C.piu(q.get('g'), prima[i]) !== (atterra > t.start && !prima[i] ? t.start : atterra) || q.get('r') !== (voli?.rientro?.slice(0, 10) || t.end) || q.get('n') !== String(persone || 2))) no(chi + 'voli ' + L);
+        if (L.length !== prima.length || L.some((q, i) => q.get('da') !== 'ROM' || q.get('a') !== y.airport || q.get('rda') !== (y.airport_out || y.airport) || C.piu(q.get('g'), prima[i]) !== (atterra > t.start && !prima[i] ? t.start : atterra) || q.get('r') !== (voli?.rientro?.slice(0, 10) || t.end) || q.get('n') !== String(persone || 2))) no(chi + 'voli ' + L);
       }
     }
   }
   prova(`  ${zone / 2} zone per 1 e 12 persone, ${soste} soste e i voli di ogni percorso e variante: date, parole e aeroporti giusti`, zone > 100 && soste > 400 && !guaiP.size, [guaiP.size, ...guaiP].slice(0, 6));
   const nzP = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06', undefined, { citta: 'milano', persone: 1 }).todo[0][3].volo, noP = vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-11', undefined, { persone: 12 }).todo[0][3].volo;
-  prova('  accanto al link c\'è scritto che cosa si cerca', nzP.detto === 'Da Milano Malpensa a Christchurch, andata il 4 o il 5 febbraio, ritorno da Queenstown il 14 febbraio' && noP.detto === 'A Bergen, andata l\'11 luglio, ritorno da Ålesund il 20 luglio' && con.days[0].letto.cerca.detto === 'Dal 12 giugno al 13 giugno', [nzP.detto, noP.detto, con.days[0].letto.cerca]);
+  const nzL = P.links('volo', nzP, casa.PARTNER).map(l => l.testo + ' ' + new URL(l.url).searchParams.get('q'));
+  prova('  Google Voli, ritorno da un altro aeroporto: un link per ogni volo', nzL.join() === 'Volo di andata: 4 febbraio Flights from MIL to CHC on 2027-02-04 oneway,Volo di andata: 5 febbraio Flights from MIL to CHC on 2027-02-05 oneway,Volo di ritorno: 14 febbraio Flights from ZQN to MIL on 2027-02-14 oneway' && !P.links('volo', noP, casa.PARTNER).length, nzL);
+  prova('  accanto al link c\'è scritto che cosa si cerca', nzP.detto === 'Da Milano a Christchurch, andata il 4 o il 5 febbraio, ritorno da Queenstown il 14 febbraio' && /più aeroporti/.test(P.spiega('volo', nzP, P.links('volo', nzP, casa.PARTNER), casa.PARTNER)) && !noP.avviso && noP.detto === 'A Bergen, andata l\'11 luglio, ritorno da Ålesund il 20 luglio' && con.days[0].letto.cerca.detto === 'Dal 12 giugno al 13 giugno', [nzP.detto, noP.detto, con.days[0].letto.cerca]);
 
   // Dall'aeroporto alla città (to_town), quando si è senza auto
   const citta = {}, guaiC = new Set(), CITTA = { TIA: 'Tirana', ZAG: 'Zagabria', KEF: 'Reykjavík', SVG: null, BGO: 'Bergen', AES: 'Ålesund', RAK: 'Marrakech', SJO: 'San José', CHC: 'Christchurch', ZQN: 'Queenstown', KIX: /^(Kyoto|Osaka)$/ };

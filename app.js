@@ -28,7 +28,9 @@ const gnav = ll => `https://www.google.com/maps/dir/?api=1&destination=${ll[0]},
 const gmapsAddr = a => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
 
 // ——— date e fasi del viaggio ———
-const realToday = () => iso(new Date());
+// Il giorno del posto dove si va: un telefono rimasto sull'ora italiana, in Nuova Zelanda, sarebbe ancora a ieri. utc: ore fisse (Marocco)
+const giornoLi = t => T.utc == null ? new Intl.DateTimeFormat('sv-SE', { timeZone: T.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(t) : new Date(t.getTime() + T.utc * 36e5).toISOString().slice(0, 10);
+const realToday = () => giornoLi(new Date());
 const today = () => ls('sim') || realToday();
 const dayIdx = s => DAYS.findIndex(d => d.d === s);
 const phase = () => today() < T.start ? 'pre' : today() > T.end ? 'post' : 'during';
@@ -109,7 +111,8 @@ function mapSVG(sel, mode, width) {
   if (mode === 'rw') (T.etichette || []).forEach(([t, la, lo, k]) => L.push({ p: xy([la, lo]), t, f: fs * (k === 'c' ? .86 : .95), o: r * (k === 'c' ? 2 : 1.6), k }));
   if (!hero) {
     bases.forEach(d => { const i = DAYS.indexOf(d); if (sel == null ? bases.findIndex(e => e.base === d.base) === bases.indexOf(d) : i === sel) L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs, o: r * 2.2 }); });
-    if (sel != null) DAYS[sel].stops.forEach(s => L.push({ p: xy(s.ll), t: s.n.split(',')[0].replace(/^(Traghetto|Strada) /, '').split(' – ')[0], f: fs * .85, o: r * 1.6 }));
+    // Un luogo con lo stesso nome del posto dove si dorme (Te Anau, Dunedin) si scrive una volta sola
+    if (sel != null) DAYS[sel].stops.forEach(s => { const t = s.n.split(',')[0].replace(/^(Traghetto|Strada) /, '').split(' – ')[0]; if (!L.some(l => l.t === t)) L.push({ p: xy(s.ll), t, f: fs * .85, o: r * 1.6 }); });
   }
   const box = [], dots = mode === 'hero' ? notti.map(d => xy(d.ll)) : [...all.filter(on).map(s => xy(s.ll)), ...bases.map(d => xy(d.ll))];
   const hit = b => b[0] < vx || b[2] > vx + vw || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) || dots.some(([x, y]) => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
@@ -202,8 +205,8 @@ const cover = (d, cls = 'cover') => d.art && window.ART ? `<div class="${cls}" a
 // Si chiede una volta ogni 2 ore per posto e si tiene in memoria: senza rete resta l'ultima previsione.
 const MET_SYM = [[/thunder/, '⛈️', 'Temporale'], [/snow/, '❄️', 'Neve'], [/sleet/, '🌨️', 'Nevischio'], [/showers/, '🌦️', 'Rovesci'], [/heavyrain/, '🌧️', 'Pioggia forte'], [/lightrain/, '🌧️', 'Pioggia debole'], [/rain/, '🌧️', 'Pioggia'], [/fog/, '🌫️', 'Nebbia'], [/cloudy/, '☁️', 'Nuvoloso'], [/partlycloudy/, '⛅', 'Parzialmente nuvoloso'], [/fair/, '🌤️', 'Poco nuvoloso'], [/clearsky/, '☀️', 'Sereno']];
 const metSym = c => { c = String(c || '').replace(/_(day|night|polartwilight)$/, ''); if (c === 'partlycloudy') return ['⛅', 'Parzialmente nuvoloso']; const m = MET_SYM.find(([r]) => r.test(c)); return m ? [m[1], m[2]] : ['', '']; };
-const tzDate = t => new Intl.DateTimeFormat('sv-SE', { timeZone: T.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
-const tzHour = t => +new Intl.DateTimeFormat('en-GB', { timeZone: T.tz, hour: '2-digit', hourCycle: 'h23' }).format(new Date(t));
+const tzDate = t => giornoLi(new Date(t));
+const tzHour = t => T.utc != null ? new Date(t + T.utc * 36e5).getUTCHours() : +new Intl.DateTimeFormat('en-GB', { timeZone: T.tz, hour: '2-digit', hourCycle: 'h23' }).format(new Date(t));
 const meteoMem = {}, meteoBusy = {};
 function meteoSummaries(series) {
   const out = {};
@@ -525,6 +528,7 @@ function pdfSheet() {
   });
 }
 function tzOffset(t) {
+  if (T.utc != null) return T.utc * 36e5;
   const p = new Intl.DateTimeFormat('en-US', { timeZone: T.tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(t));
   const g = k => +p.find(x => x.type === k).value;
   return Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute'), g('second')) - t;

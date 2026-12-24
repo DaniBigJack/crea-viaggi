@@ -15,12 +15,13 @@ window.FIREBASE = {
 // solo_andata, per i voli: come si cerca un volo solo, quando si riparte da un altro aeroporto. Vuoto = in quei viaggi non c'è link.
 // nota: due parole su quello che si trova di là. commissione: false solo se Daniele non riceve niente; altrimenti accanto al link si dice.
 // auto, biglietti ed esim non hanno ancora un posto nell'app. Prima di accendere un partner serve la parola di Daniele (STATO-APP.md, "Links to search and book").
-// Google Voli: nessun partner e nessuna commissione. Questo indirizzo Google non lo spiega da nessuna parte: provato da Daniele il 24 dicembre 2026, può smettere di funzionare.
+// Google Voli: nessun partner e nessuna commissione. Questi indirizzi Google non li spiega da nessuna parte: provati da Daniele il 24 dicembre 2026, possono smettere di funzionare.
 window.PARTNER = {
   hotel: { attivo: false, testo: 'Cerca su Booking.com', url: '', via: '' },
   volo: {
     attivo: true, testo: 'Cerca i voli', commissione: false,
-    url: 'https://www.google.com/travel/flights?q=Flights%20from%20{da}%20to%20{a}%20on%20{andata}%20through%20{ritorno}&hl=it&curr=EUR', solo_andata: '', via: '',
+    url: 'https://www.google.com/travel/flights?q=Flights%20from%20{da}%20to%20{a}%20on%20{andata}%20through%20{ritorno}&hl=it&curr=EUR', via: '',
+    solo_andata: 'https://www.google.com/travel/flights?q=Flights%20from%20{da}%20to%20{a}%20on%20{andata}%20oneway&hl=it&curr=EUR',
     nota: 'Si apre Google Voli per una persona: il numero si cambia lì. Se la pagina è vuota, scrivete lì le stesse città e date, o riprovate più avanti.'
   },
   auto: { attivo: false, testo: 'Cerca l\'auto', url: '', via: '' },
