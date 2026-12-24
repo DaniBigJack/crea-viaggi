@@ -23,8 +23,8 @@ Destinations are not a phase: they are worldwide and grow all the time, in the c
 Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 2026: first the questions and the places visited, then "Chiedi a Daniele", then the PDF, then a full check. Each one is shown to Daniele before it goes online.
 
 1. "Sono flessibile", number of people, departure city, places visited or from sources: **online since 24 December 2026**. The new database rules were pasted by Daniele first, and checked with test trips on the real database.
-2. "Chiedi a Daniele" on WhatsApp: **built and tested on branch `claude/project-thread-myn3t9`, not online.** Before it goes on `main`: Daniele pastes the new `strumenti/regole-database.rules` in the console and writes their number in Firestore (`pubblico/contatto`, field `whatsapp`, text). Until the number is there the button stays hidden and nothing else changes.
-3. The PDF of a trip.
+2. "Chiedi a Daniele" on WhatsApp: **online since 24 December 2026**. The rules are in the console and the number is in Firestore (`pubblico/contatto`, field `whatsapp`, text), written by Daniele. To change the number, change it there; without it the button stays hidden.
+3. The PDF of a trip: being built on branch `claude/project-thread-myn3t9` (`pdf.js`, `vendor/jspdf-4.2.1/`), not online.
 4. A full check, and a try on Daniele's iPhone.
 
 ## How it works
