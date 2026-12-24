@@ -122,6 +122,16 @@
       .sort((a, b) => b.punti - a.punti).slice(0, R.options_max);
   }
 
+  // Mentre si risponde: con le risposte già date, e quelle che mancano libere, può ancora uscire un viaggio?
+  // I punti di ogni risposta non dipendono dalle altre: per ogni viaggio basta provare le risposte libere che gli vanno meglio
+  function esce(cat, r) {
+    const R = cat.regole.matching, data = k => r[k] != null, provo = (k, L) => data(k) ? [r[k]] : L;
+    return cat.destinazioni.some(D => D.routes.some(x => (r.mese ? [r.mese] : x.months).some(mese => {
+      const q = { ...r, mese, giorni: r.giorni ?? Math.min(R.days[1], Math.max(R.days[0], x.days.length)), clima: r.clima ?? fasciaClima(D.dest.climate.tmax_c[mese - 1], R), selvaggio: r.selvaggio ?? x.wild };
+      return provo('fatica', [1, 2, 3, 4, 5]).some(fatica => provo('budget', [0, 1, 2]).some(budget => valuta(x, D, { ...q, fatica, budget }, R)));
+    })));
+  }
+
   // Quanto pesa cambiare una risposta: un giorno, un mese o un gradino di fatica contano 1, le risposte a tre scelte di più
   const PESO = { giorni: 1, mese: 1, clima: 2, fatica: 1, budget: 2, selvaggio: 1 };
   const pesa = (r, k, v) => { const d = Math.abs(v - r[k]); return PESO[k] * (k === 'mese' ? Math.min(d, 12 - d) : d); };
@@ -198,6 +208,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, quasi, cambi, carica, completa, nomePassaggio };
+  const api = { MESI, aMese, prepA, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, esce, quasi, cambi, carica, completa, nomePassaggio };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

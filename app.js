@@ -48,8 +48,8 @@ function sun(ds, lat, lng, tz) {
   const cw = (Math.sin(-.833 * r) - Math.sin(lat * r) * sd) / (Math.cos(lat * r) * cd);
   if (cw < -1) return { rise: '—', set: '—', len: '24h', h: 24 };
   const w = Math.acos(cw) / r / 360, t = j => new Date((j - 2440587.5) * 864e5 + (!tz && T.utc || 0) * 36e5).toLocaleTimeString('it-IT', { timeZone: tz || (T.utc == null ? T.tz : 'UTC'), hour: '2-digit', minute: '2-digit' });
-  const h = w * 48;
-  return { rise: t(Jt - w), set: t(Jt + w), len: Math.floor(h) + 'h' + String(Math.round(h % 1 * 60)).padStart(2, '0'), h };
+  const h = w * 48, min = Math.round(h * 60);   // prima i minuti, poi le ore: mai "11h60"
+  return { rise: t(Jt - w), set: t(Jt + w), len: Math.floor(min / 60) + 'h' + String(min % 60).padStart(2, '0'), h };
 }
 
 // ——— livelli: foglio, conferma, avviso breve ———

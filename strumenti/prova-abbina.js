@@ -87,6 +87,12 @@ A.carica(leggi).then(async cat => {
       }
     }
   }
+  // Le domande dicono prima quali risposte non hanno ancora un viaggio: deve essere vero, con le altre risposte date o ancora libere
+  const campi = { mese: da(0, 12), giorni: da(...R.days), budget: da(0, 2), clima: da(0, 2), selvaggio: da(1, 5), fatica: da(1, 5) }, K = Object.keys(campi), bugie = [];
+  const forza = r => { const k = K.find(k => r[k] == null); return k ? campi[k].some(v => forza({ ...r, [k]: v })) : A.proponi(cat, r, 12).length > 0; };
+  let provate = 0, chiuse = 0, seme = 7; const caso = L => L[(seme = seme * 16807 % 2147483647) % L.length];
+  for (let i = 0; i < 900; i++) { const r = {}, quante = 2 + i % 5; for (const k of K.slice(0, quante)) r[k] = caso(campi[k]); if (i % 3 === 0) delete r[caso(K.slice(0, quante))]; const e = A.esce(cat, r); provate++; if (!e) chiuse++; if (e !== forza(r)) bugie.push([e, r]); }
+  prova(`${provate} risposte a metà: l'app sa dire se può ancora uscire un viaggio (${chiuse} volte no)`, !bugie.length && chiuse > 20, bugie.slice(0, 3));
   prova(`${n} combinazioni: mese, durata, clima e fatica sempre rispettati`, !guai.size, [...guai]);
   prova('il sommario dà le stesse proposte del catalogo intero', !diverse, diverse);
   prova(`quando non c'è niente, un viaggio vicino si trova sempre, e il cambio proposto lo fa uscire (una combinazione su 31, ${lista} altri cambi, ${coppie} volte due cambi piccoli)`, !mute && !storte.length && lista > 50 && coppie > 0, [mute, storte.length, ...storte.slice(0, 4)]);
