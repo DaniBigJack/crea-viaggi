@@ -88,7 +88,22 @@
       "ll": [
         9.9939,
         -84.2089
-      ]
+      ],
+      "before_min": null,
+      "to_town": "La fermata degli autobus per San José è a meno di cinque minuti a piedi: con poco traffico il viaggio dura meno di mezz'ora. I taxi ufficiali sono arancioni, con la scritta \"Taxi Aeropuerto\".",
+      "sleep": {
+        "area": "Alajuela",
+        "why": "È la città più vicina all'aeroporto, a 2-3 km dal centro: ci si arriva prima e spendendo meno che a San José. Comoda per la prima o l'ultima notte.",
+        "avoid": null,
+        "parking": null,
+        "busy": [1, 2, 3, 4, 12],
+        "search": "Alajuela, Costa Rica",
+        "ll": [10.0167, -84.2167],
+        "sources": ["https://en.wikivoyage.org/wiki/Alajuela", "https://www.visitcostarica.com/plan-your-trip/when-to-visit"],
+        "checked_at": "2026-12-24"
+      },
+      "sources": ["https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)"],
+      "checked_at": "2026-12-24"
     },
     {
       "code": "LIR",

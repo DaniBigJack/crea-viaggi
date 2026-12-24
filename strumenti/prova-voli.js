@@ -22,7 +22,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   function controlla(x, V, r) {
     const { D, route, tempi } = x, guai = [], no = (c, m) => c || guai.push(m), n = Object.fromEntries(tempi.points.map((p, i) => [p, i]));
     const strada = (a, z) => a === z ? 0 : tempi.min[n[a]][n[z]], IN = route.airport, OUT = route.airport_out || IN, detto = r.frasi.join(' ');
-    const confine = D.dest.entry.border !== false, prima = confine ? F.before_border_min : F.before_min, mai = D.dest.driving.dark === 'never', vecchi = ids(x.days), nuovi = ids(r.days);
+    const confine = D.dest.entry.border !== false, prima = D.dest.airports.find(a => a.code === OUT).before_min ?? (confine ? F.before_border_min : F.before_min), mai = D.dest.driving.dark === 'never', vecchi = ids(x.days), nuovi = ids(r.days);
     const auto = d => ['car', '4x4'].includes(d.vehicle || route.vehicle), T1 = V.arrivo && O.volo(V.arrivo, F).min, T2 = V.rientro && O.volo(V.rientro, F).min;
     no(new Set(nuovi).size === nuovi.length && nuovi.every(b => vecchi.includes(b)), 'tappe doppie o inventate');
     for (const b of vecchi) if (!nuovi.includes(b)) no(detto.includes(D.blocks[b].name), 'persa senza dirlo: ' + b);

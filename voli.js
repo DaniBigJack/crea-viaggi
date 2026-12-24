@@ -406,7 +406,7 @@
     return { days, frasi: frasi.length ? frasi : ['Con questi orari il programma resta com\'è scritto.'], cambia: !!frasi.length, perse: S.perse.map(x => x.b), volo: { arrivo: arrivoTesto, rientro: rientroTesto }, conti: conti(O, T), taxi: { arrivo: !!a?.domani, rientro: !!z?.sera } };
   }
   const pulisci = (d, programma) => { const p = programma.map(({ nom, g, mossa, daGiorno, finoA, ...x }) => x); return { ...d, programma: p, tappe: p.filter(x => x.b) }; };
-  const conti = (O, T) => T.arrivo == null && T.rientro == null ? '' : `Abbiamo contato ${[T.arrivo != null && `${durata(O.uscita)} per uscire dall'aeroporto`, O.auto(O.scritti[0]) && `${durata(O.F.car_out_min)} per ${T.arrivo == null ? 'riconsegnare' : 'ritirare'} l'auto`, T.rientro != null && `${durata(O.prima(O.OUT))} in aeroporto prima del decollo`].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Sono margini nostri: controllate cosa chiede la compagnia.`;
+  const conti = (O, T) => T.arrivo == null && T.rientro == null ? '' : `Abbiamo contato ${[T.arrivo != null && `${durata(O.uscita)} per uscire dall'aeroporto`, O.auto(O.scritti[0]) && `${durata(O.F.car_out_min)} per ${T.arrivo == null ? 'riconsegnare' : 'ritirare'} l'auto`, T.rientro != null && `${durata(O.prima(O.OUT))} in aeroporto prima del decollo`].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Sono stime prudenti: controllate cosa chiede la compagnia.`;
 
   // Le ore che vanno bene per uno dei due voli, ogni mezz'ora. intere = solo quelle che non fanno perdere niente
   function buoni(O, diff, dove, T, intere) {

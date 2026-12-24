@@ -2,8 +2,6 @@
 
 Owner: the app chat. Update it before every publication. Rules: `LAVORO.md`.
 
-> **Waiting, not online:** flight times (requests 1 and 2 of the catalogue chat), on branch `claude/project-thread-xn7wq0`. Finished and tested, Daniele has not said yes to publishing. See "Flights and nights". Before publishing: (1) Daniele pastes `strumenti/regole-database.rules` in the Firebase console. It can be done at any time, because the app online today works with both versions. Without it, a trip with flight times cannot be created. (2) Also run `node strumenti/prova-voli.js`, then the steps of `LAVORO.md`.
-
 ## Phases
 
 | Phase | What | State |
@@ -89,16 +87,19 @@ Still to do:
 
 ## Flights and nights
 
+Run also `node strumenti/prova-voli.js` at every publication, after the tests of `LAVORO.md`.
+
 Requests of the catalogue chat: `STATO-CATALOGO.md`, "Requests to the app chat". Rules: `catalogo/FORMATO.md`, "Flights". Reasons: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`; Daniele has already decided the five points of its section 9, do not ask again.
 
 | Request | State |
 |---|---|
-| 1 landing and take-off, 2 calculations, 5 `utc_h` for Morocco, 12 things to book | Done on the branch, not online |
-| 3 `open`, 4 careful numbers when something is not known | Done for the flights, same branch |
+| 1 landing and take-off, 2 calculations, 5 `utc_h` for Morocco, 12 things to book | **Online since 24 December 2026** |
+| 3 `open`, 4 careful numbers when something is not known | Online for the flights. `before_min` of the airport comes first |
 | 8 saving in the trip | Flights done. The rules already accept `variante` (a short id), so 6 needs no second paste; the app does not write it yet |
 | 6 and 7 `variants`, "Altro aeroporto?" | To do |
+| `to_town` of the airports | To do: where the trip says "Da verificare: come andare in albergo senza auto", show it |
 | 9 and 11 where to sleep: area, parking, search link | To do |
-| 10 night near the airport with the airport's own `sleep` | Waits for the catalogue. Now: the nearest base, at most 60 minutes away |
+| 10 night near the airport with the airport's own `sleep` | To do. The data is in the catalogue since 24 December 2026. Now the app uses the nearest base, at most 60 minutes away |
 | The four small ones left under New Zealand | To do: phone on Italian time (`oggi()`), rune font without macrons, names twice on the simple map (check: the big map was corrected), book animals |
 
 How the flights work:
@@ -115,14 +116,15 @@ Good to know:
 
 - Many trips stay as written with a landing between 5:00 and about 14:00 and a take-off after about 14:00.
 - `is-ring-road` always loses the optional cave Víðgelmir when a landing time is typed (3 hours of driving at most on the landing day). `is-selvaggia` always needs one more night.
-- Early flights from Keflavík: the nearest base is Reykjavík, 52 minutes away, so people leave before 5:00. The airport's `sleep` would solve it.
+- Early flights from Keflavík: the nearest base is Reykjavík, 52 minutes away, and the airport asks for 3 hours, so people get up in the night. The airport's `sleep` (Keflavík town) solves it: first thing to do of the next requests.
 - Checked on 24 December 2026: 390 and 320 px, light and dark, eight trips, PDFs looked at, rules on the emulator (60 of 60). Not on a real iPhone.
 
-Next: 6 and 7, then 9 and 11, in a new chat.
+The new database rules (`voli`, `variante`) were pasted by Daniele on 24 December 2026 and tried with a test trip on the real database.
+
+Next: 10 with `to_town`, 6 and 7, then 9 and 11, in a new chat.
 
 ## Requests to the other chat
 
 - `al-berat` is called "Mangalem al tramonto", but nothing in its data says that it belongs to the evening: with some flights the app moves it to the morning (09:45). Please give it a neutral name, or add a key for places that need the sunset.
-- `airports[]`: `sleep` is needed most for Keflavík (early flights), then `before_min`.
 
 The cost per day is still missing on every route except southern Albania, so the proposals show "da calcolare": the catalogue chat already looked, and it needs figures from Daniele.

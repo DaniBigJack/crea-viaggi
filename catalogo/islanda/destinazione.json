@@ -43,7 +43,22 @@
     ["Egilsstaðir", 65.266, -14.395, "c"],
     ["Höfn", 64.254, -15.209, "c"]
   ],
-  "airports": [{ "code": "KEF", "name": "Keflavík", "ll": [63.985, -22.627] }],
+  "airports": [{ "code": "KEF", "name": "Keflavík", "ll": [63.985, -22.627],
+      "before_min": 180,
+      "to_town": "Il Flybus parte circa 40 minuti dopo ogni atterraggio e in 45 minuti arriva alla stazione BSÍ di Reykjavík. C'è anche l'autobus pubblico 55, ma non a tutte le ore. Taxi 24 ore su 24.",
+      "sleep": {
+        "area": "Keflavík, la cittadina a 5 km dall'aeroporto",
+        "why": "Comoda la notte prima di un volo presto: Reykjavík è a circa 50 km. Altri alberghi sono sul lato est dell'aeroporto.",
+        "avoid": "In aeroporto non si può dormire: è vietato passarci la notte.",
+        "parking": null,
+        "busy": null,
+        "search": "Keflavík, Islanda",
+        "ll": [64.0, -22.547],
+        "sources": ["https://en.wikivoyage.org/wiki/Keflav%C3%ADk", "https://en.wikivoyage.org/wiki/Keflav%C3%ADk_International_Airport", "https://www.kefairport.com/services/to-and-from"],
+        "checked_at": "2026-12-24"
+      },
+      "sources": ["https://www.kefairport.com/check-in-information", "https://www.kefairport.com/services/bus", "https://www.kefairport.com/services/to-and-from", "https://en.wikivoyage.org/wiki/Keflav%C3%ADk_International_Airport"],
+      "checked_at": "2026-12-24" }],
   "bases": [
     { "id": "reykjavik", "name": "Reykjavík", "ll": [64.146, -21.942],
       "sleep": {

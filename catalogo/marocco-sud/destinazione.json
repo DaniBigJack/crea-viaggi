@@ -103,7 +103,12 @@
       "ll": [
         31.6069,
         -8.0363
-      ]
+      ],
+      "before_min": null,
+      "to_town": "L'autobus L19 arriva a piazza Jemaa el-Fna in 15-20 minuti: parte ogni mezz'ora dalle 6:00 alle 23:30. Il taxi ha un prezzo fisso, che si paga prima a una macchinetta, e ci mette 10-15 minuti.",
+      "sleep": null,
+      "sources": ["https://en.wikivoyage.org/wiki/Marrakech"],
+      "checked_at": "2026-12-24"
     },
     {
       "code": "AGA",
