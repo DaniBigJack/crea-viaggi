@@ -15,6 +15,57 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
+## Cost per day, closing days, time zone of a base (branch `claude/formato-costi`, 24 December 2026)
+
+**Not online yet: one test of the app chat must change first**, see "What blocks it".
+
+**Format.** New optional keys, all described in `catalogo/FORMATO.md` and checked by the validator; `format` stays 2.
+- `prices` in `destinazione.json`, `bed` on a base, `car_extra` on a route: exactly as in `COSTI.md`, as `costi.js` and `build.ps1` read them. Refused: unknown keys, missing sources or date, negative or absurd numbers, one or three numbers in a list, months outside 1 to 12, busy months cheaper than the others, two prices when no month is busy.
+- `closed_days` on a place: `[1]`, 1 = Monday to 7 = Sunday.
+- `timezone` on a base, only when it differs from the destination. Nobody uses it yet: the first is Mexico.
+- The validator now also refuses a key with a wrong capital letter, and a time zone of a destination that is not a real name. Its note on the cost per day says what is missing for each route.
+
+**Closing days filled in**, only where our text and a source say it: `es-barranco-masca` `[1, 2, 7]`, `cr-museo-nazionale` `[1]`, `cr-sfere` `[1]`, and the draft `jp-cicogne` `[1]`. Their pages were opened again on 24 December 2026. Left out on purpose:
+- only in some months: `jp-nijo` (the palace, on Tuesdays), `al-gjiro` (Mondays from October to April: `al-pietra-e-acqua` goes there in October too), the Onufri museum in `al-kala`;
+- not certain, or not the whole place: `cr-manuel-antonio` (Monday or Tuesday, the sources disagree), `es-stelle` ("usually" not on Sundays), `jp-kinosaki` (each bath has its own day), one entrance of `cr-cahuita`.
+
+**Prices in the catalogue**: Iceland, Western Norway, Croatia, southern Albania, copied from `strumenti/prezzi.json`, where the notes say how each one was made.
+
+Weak prices (an estimate of a travel site, an old price, or no season given):
+
+| | Weak |
+|---|---|
+| Iceland | `bed` of the whole country, used for Eldborg, Budardalur, Bordeyri, Saudarkrokur, Varmahlid, Myvatn, Hunavellir |
+| Norway | `car`, `car_big`; `bed` of the whole country (Odda, Loen), Geiranger, Andalsnes |
+| Croatia | `car`, `car_big`; `bed` of Skradin, Slunj, Lokve, Zagreb |
+| Albania | `fuel` (June 2026); `bed` of Permet and Tirana |
+
+What the app shows, euros per person per day for two people, without the flight:
+
+| Route | Busy months | Other months |
+|---|---|---|
+| `is-ring-road` | 240 | 190 |
+| `is-costa-sud` | 230 | 180 |
+| `al-berat-e-tirana` | 70 | 70 |
+| `al-pietra-e-acqua` | 80 | 80 |
+| `al-canyon-riviera` | 72 | 72 |
+
+- `al-canyon-riviera` still shows the old `budget_day_eur`, because the parking at Benje is missing. The calculated cost wins as soon as there is a `car_extra`, so two figures are never shown together. It would be about 90 and 80, so today this trip looks cheaper than it is.
+- **"Da calcolare"**, because `car_extra` is not complete: `is-selvaggia` (parking at Askja, Kerlingarfjoll, Haifoss), all four routes of Norway (parking, one ferry, tunnels, the fee for leaving the car in Alesund), both routes of Croatia (parking at Plitvice).
+- `is-selvaggia` has the price of the **large SUV** (207 and 367 a day): decision of the overview chat, Daniele can change it.
+- No figure looked absurd. In `is-ring-road` 4 of 10 nights use the weak price of the whole country.
+- With a low budget (under 80 euros) the two Iceland trips with a price are no longer proposed: they cost two bands more. Answers without a trip go from 39% to 40%.
+
+**Compared with the sources again:** food in Iceland and in Albania, the eight parking fees of `is-costa-sud`, the Blue Eye parking, the tolls in Albania: all agree. The bed prices were calculated again from the figures in the notes: they agree. **Not compared:** the pages of the car hire companies, the beds, the fuel, and everything about Norway and Croatia. The network of this environment does not reach those sites, also with the web reader, and this was not got around.
+
+**To correct:** `al-llogara` says that the tunnel under the pass costs money; himara.net says that it is free for now (read on 24 December 2026).
+
+**Checks**, with `main` 6cfd75c merged: `build.ps1` nothing refused; `prova-valida.ps1` 255 of 255; `prova-componi.js` 108 of 108; `prova-voli.js` 84 of 84; `prova-costi.js` 18 of 18; `prova-abbina.js` **21 of 22**. At 390x844: ten previews in two months each, with the cost line, and one created trip for each of the four destinations, all five tabs: no error, no broken photo, nothing wider than the screen. Not tested: the online map, a real phone, Windows PowerShell 5.1.
+
+**What blocks it.** `prova-abbina.js` compares the summary with the whole catalogue, but builds the latter without `Componi.prezza`, which the app always runs. With real prices the two differ. In a scratch copy with that step added: 22 of 22. The file belongs to the app chat; the two lines to change were sent to the overview chat.
+
+**Next:** the missing pieces of `car_extra`, starting with Plitvice, Benje and Askja: each one switches on a price.
+
 ## Flights and nights: online since 24 December 2026
 
 Published with Daniele's ok. The app does not use the new facts yet: see "Requests to the app chat". Design and Daniele's five decisions: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`, section 9, do not ask again.

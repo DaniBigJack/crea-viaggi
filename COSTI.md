@@ -1,6 +1,6 @@
 # Cost per day: what is ready and what is missing
 
-Written by the app chat on 24 December 2026. Daniele agreed to the method that day, on a card, and later chose free bed prices from web pages "till we find a better solution". The calculation is online; the prices are not in the catalogue yet.
+Written by the app chat on 24 December 2026. Daniele agreed to the method that day, on a card, and later chose free bed prices from web pages "till we find a better solution". The calculation is online. On 24 December 2026 the keys went into the format and the validator, and the prices of the first four destinations into the catalogue: see "Cost per day" in `STATO-CATALOGO.md`.
 
 ## The method
 
@@ -16,7 +16,7 @@ The numbers that are our own choice (people, litres per 100 km, rounding) are in
 
 ## The keys that the app reads
 
-The format and the validator belong to the catalogue chat. This is a proposal: the validator refuses these keys today, so they must be added there first. The app that reads them (`costi.js`) is online.
+The rules are in `catalogo/FORMATO.md`, "Prices", and the validator checks them. This is a short copy.
 
 In `destinazione.json`:
 
@@ -57,7 +57,7 @@ How the beds were chosen (`bed` for a whole destination, `bases` for single plac
 
 ## What the trips would cost
 
-Euros per person per day with these prices, without the flight. Nobody sees these figures yet. The busy months are June to August in Iceland and Norway, July and August in Croatia and Albania.
+Euros per person per day with these prices, without the flight. People see only the four routes with a complete `car_extra`: `is-ring-road`, `is-costa-sud`, `al-berat-e-tirana`, `al-pietra-e-acqua`. The busy months are June to August in Iceland and Norway, July and August in Croatia and Albania.
 
 | Trip | Busy: alone | Busy: 2 people | Busy: 4 people | Other months: alone | 2 people | 4 people |
 |---|---|---|---|---|---|---|
@@ -78,7 +78,7 @@ How much to trust them:
 
 - Southern Albania and the Iceland south coast: good. `al-canyon-riviera` comes out above the 72 euros shown today, whose number of people is not known.
 - `is-ring-road`: good, but 4 of its places use the price of the whole country.
-- `is-selvaggia`: the large SUV alone is half of the figure for two. With a mid SUV (132 and 207 euros a day) two people would pay 280 in busy months and 220 in the others: the car class must be decided first.
+- `is-selvaggia`: the large SUV alone is half of the figure for two. With a mid SUV (132 and 207 euros a day) two people would pay 280 in busy months and 220 in the others. The overview chat chose the large SUV on 24 December 2026, because the route drives to Askja and our text asks for a 4x4 fit for fords. Daniele can change it.
 - Norway: the car price is weak, and the fee for leaving the car in another town is missing where the trip ends in Alesund.
 - Croatia: car and most beds are weak.
 
@@ -89,8 +89,8 @@ How much to trust them:
 - **Norway:** ferry Hjelmeland-Nesvik, parking at Stegastein, Briksdal and in Bergen, tunnels to Alesund airport.
 - **Croatia, car:** only ranges from travel sites. Croatian companies publish their prices every day (for example lutar.hr, "Price List"), but only for that day: look in July.
 - **Croatia:** parking at Plitvice, 7 euros per vehicle on [one page](https://travelplitvice.com/blog/plitvice-lakes-on-a-budget) of February 2026: not added yet. New motorway tolls without barriers start on 1 March 2027: the plate must be registered, or there is a surcharge. Check the prices again then, and how rental companies handle it.
-- **Iceland:** parking at Askja, Kerlingarfjoll and Haifoss. Landmannalaugar is 1,500 ISK in our catalogue and 450 on the page read in December. For `is-selvaggia` it must be decided which car class is enough for the F roads.
-- **Albania:** a newer fuel price, parking at Benje.
+- **Iceland:** parking at Askja, Kerlingarfjoll and Haifoss. Landmannalaugar is 1,500 ISK in our catalogue and 450 on the page read in December. The toll of the tunnel near Akureyri, which `is-ring-road` probably uses (there is a free road too), is not in `car_extra`.
+- **Albania:** a newer fuel price, parking at Benje. The motorway near Tirana airport may cost 250 lek each way ([himara.net](https://himara.net/blog/albania-tolls-and-tunnel-fees)): not counted, it does not change the rounded figure.
 
 ## Sites that cannot be used
 
