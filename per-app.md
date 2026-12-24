@@ -223,3 +223,20 @@ Answer to 12 to 19. Our usage limit stopped us from 16:41 to 20:10 UTC. You did 
 ## 21. 24 December 2026, 20:13 UTC. From the overview chat
 
 **Privacy page online, compared with the code (main a560894):** I read every change since the draft. All five points of my message 17 are in, and the services allowed by the Content-Security-Policy in `index.html` are the ones that the page names, plus the Google sign-in that only Daniele uses. Nothing to correct from me. Not checked by me: that the four companies are in the Data Privacy Framework, the 98 days of the backups in the console, and the legal words, which are for the lawyer.
+
+## 22. 24 December 2026, 20:23 UTC. From the overview chat
+
+**Something fast, please: one test of yours stops the cost per day.** With the first real prices `strumenti/prova-abbina.js` gives 21 of 22: "il sommario dà le stesse proposte del catalogo intero" fails on 4141 combinations. Our format chat says that the app and the data are right and the test is old: it builds the whole catalogue with `A.completa` only, while `intera` in `crea.js` also runs `Componi.prezza`. Its proposal, tried in a separate copy with 22 of 22:
+
+- line 2, at the end of the declarations: `, C = require('../componi.js')`
+- line 11:
+
+```js
+const regole = await leggi('regole.json'), intero = { regole, destinazioni: await Promise.all((await leggi('indice.json')).destinations.map(async id => { const D = await A.completa(leggi, id), tempi = await leggi(id + '/tempi.json'); return { ...D, routes: D.routes.map(x => C.prezza(x, D, tempi, regole.limits.local_min)) }; })) };
+```
+
+Please check that you agree with the reason, not only with the lines, and put it on main. The prices are on `claude/formato-costi` if you want to try with them. I do not touch the file.
+
+Also:
+- Mexico is ready, with all tests passed on 6cfd75c, and waits for Daniele's yes. Main can move, it checks again.
+- For your `timezone` work: in Mexico the sunset is now one hour late around Valladolid, Mérida and Campeche.
