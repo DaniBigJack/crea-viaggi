@@ -915,8 +915,8 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
 .voli{border:1px solid var(--line);border-radius:14px;padding:2px 14px 14px;margin:18px 0 14px;min-width:0}
 .voli legend{font:700 16px Montserrat,sans-serif;padding:0 6px;margin-left:-6px}
 .voli input{min-width:0}.voli .due{display:grid;grid-template-columns:3fr 2fr;gap:8px}
-#esito .nota{background:var(--bg);margin-bottom:0}#esito .guaio,.box.guaio{border-left:4px solid var(--risk)}
-.cosa,#voli ul{margin:8px 0;padding-left:18px;font-size:15px}.cosa li,#voli li{margin:4px 0}#voli{margin:14px 0}#voli p{margin:6px 0}
+#esito .nota,#chiusi .nota{background:var(--bg);margin-bottom:0}#esito .guaio,#chiusi .guaio,.box.guaio{border-left:4px solid var(--risk)}
+.cosa,#voli ul,#chiusure ul{margin:8px 0;padding-left:18px;font-size:15px}.cosa li,#voli li,#chiusure li{margin:4px 0}#voli,#chiusure{margin:14px 0}#voli p{margin:6px 0}
 
 /* Computer: la foto a sinistra a tutta altezza, le scelte a destra; le proposte una accanto all'altra */
 @media(min-width:900px){

@@ -24,18 +24,20 @@ const min = O.min, due = n => String(n).padStart(2, '0');
     const { D, route, tempi } = x, guai = [], no = (c, m) => c || guai.push(m), n = Object.fromEntries(tempi.points.map((p, i) => [p, i]));
     // Un letto accanto all'aeroporto conta come l'aeroporto, più il pezzo fin lì
     const porto = p => D.bases[p]?.porto, strada = (a, z) => { if (a === z) return 0; const p = porto(a) || a, q = porto(z) || z; return (p === q ? 0 : tempi.min[n[p]][n[q]]) + (porto(a) ? D.bases[a].min : 0) + (porto(z) ? D.bases[z].min : 0); };
-    const IN = route.airport, OUT = route.airport_out || IN, detto = r.frasi.join(' ');
+    const IN = route.airport, OUT = route.airport_out || IN, detto = [...r.frasi, ...r.date].join(' ');
     const confine = D.dest.entry.border !== false, prima = D.dest.airports.find(a => a.code === OUT).before_min ?? (confine ? F.before_border_min : F.before_min), mai = D.dest.driving?.dark === 'never', vecchi = ids(x.days), nuovi = ids(r.days);
     const auto = d => ['car', '4x4'].includes(d.vehicle || route.vehicle), T1 = V.arrivo && O.volo(V.arrivo, F).min, T2 = V.rientro && O.volo(V.rientro, F).min;
     no(new Set(nuovi).size === nuovi.length && nuovi.every(b => vecchi.includes(b)), 'tappe doppie o inventate');
     for (const b of vecchi) if (!nuovi.includes(b)) no(detto.includes(D.blocks[b].name), 'persa senza dirlo: ' + b);
     no(nuovi.some(b => D.blocks[b].photo === route.photo), 'copertina persa');
     const tieni = x.days.filter(d => d.keep).map(d => d.title); no(tieni.every(t => r.days.some(d => d.title === t || d.keep)), 'giorno da tenere saltato');
-    for (const b of nuovi) { const i = x.days.findIndex(d => d.tappe.some(t => t.b.id === b)), j = r.days.findIndex(d => d.tappe.some(t => t.b.id === b)); if (r.giorni === r.previsti && i !== j) no(detto.includes(D.blocks[b].name), 'spostata senza dirlo: ' + b); }
+    for (const b of nuovi) { const i = x.days.findIndex(d => d.tappe.some(t => t.b.id === b)), j = r.days.findIndex(d => d.tappe.some(t => t.b.id === b)); if (r.giorni === r.previsti && i !== j) no(detto.includes(D.blocks[b].name) || detto.includes(`"${x.days[i].title}"`), 'spostata senza dirlo: ' + b); }
     if (r.giorni === r.previsti) r.days.forEach((d, i) => { if (d.base !== x.days[i].base) no(/notte è ad? /.test(detto), 'letto cambiato senza dirlo'); });
     // Treni e autobus non si perdono: ci sono tutti quelli dei giorni rimasti, nello stesso ordine
     const corse = L => L.flatMap(d => d.programma.filter(y => y.l).map(y => y.l.id + !!y.back)), rimasti = x.days.filter(d => !detto.includes(`si salta "${d.title}"`));
-    no(JSON.stringify(corse(r.days)) === JSON.stringify(corse(rimasti)), 'corse perse o cambiate');
+    // Con le giornate scambiate cambia l'ordine tra un giorno e l'altro, non dentro il giorno
+    const perGiorno = L => JSON.stringify(/scambiato due|l'ordine dei giorni/.test(detto) ? L.map(d => corse([d]).join()).filter(Boolean).sort() : corse(L));
+    no(perGiorno(r.days) === perGiorno(rimasti), 'corse perse o cambiate');
     const N = r.days.length; no(N === r.giorni, 'giorni ' + N);
     // Un letto cambiato, con l'aeroporto prima delle 8 o la camera dopo le 22, sta nella zona accanto all'aeroporto, se il catalogo la dice
     const Z = D.bases['notte-' + OUT], u = r.days[N - 2].base, uVecchio = x.days.at(-2).base;
@@ -168,6 +170,36 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   prova('  due giorni in più o in meno: è un altro viaggio', !fai(x, '13:00', '13:00', -2).ok && !fai(x, '13:00', '13:00', 2).ok && !O.adatta(x, { arrivo: '2027-07-10T10:00', rientro: '2027-07-01T10:00' }).ok);
   r = O.adatta(x, { rientro: O.piu(x.start, 8) }); prova('  solo la data del rientro, un giorno dopo: si aggiunge una notte', r.ok && r.days.length === 9, r);
   prova('senza orari non c\'è niente da adattare', O.adatta(x, null) === null && O.adatta(x, {}) === null && O.adatta({ ...x, regole: { ...regole, flights: undefined } }, voli(x, '10:00')) === null);
+
+  // ——— giorni di chiusura: ogni tappa di ogni percorso, chiusa proprio nel giorno in cui ci si va ———
+  const lettera = (g, n = 0) => (new Date(O.piu(g, n) + 'T00:00Z').getUTCDay() || 7), sette = [1, 2, 3, 4, 5, 6, 7], esiti = { scambio: 0, spostata: 0, resta: 0 }, brutti = [];
+  let conVoli = 0;
+  for (const id in tutti) {
+    const route = tutti[id].route, y = caso(id, route.months[Math.floor(route.months.length / 2)], 4); if (!y) continue;
+    for (const [i, d] of y.days.entries()) for (const { b } of d.tappe) {
+      b.closed_days = [lettera(y.start, i)];
+      const guasto = (come, r) => {
+        const no = (c, m) => c || brutti.push(`${id} ${b.id} ${come}: ${m}`); if (!no(!!r, 'nessun risultato')) return;
+        r.days.forEach((g, j) => g.tappe.forEach(t => { const k = t.b === b && lettera(r.start, j) === b.closed_days[0]; no(!!t.chiuso === k && r.chiuse.includes(t.b) === (t.b === b && r.days.some((h, m) => h.tappe.some(z => z.b === b) && lettera(r.start, m) === b.closed_days[0])), 'chiusa e non detta, o detta e aperta'); if (k) no(r.date.some(f => f.startsWith(b.name) && /non si può visitare/.test(f)), 'chiusa senza dirlo'); }));
+        no(!r.days.some(g => g.programma.some(t => 'perChiuso' in t)), 'segni rimasti');
+      };
+      const r = O.adatta(y, null); guasto('senza voli', r);
+      if (r) {
+        if (JSON.stringify(ids(r.days).sort()) !== JSON.stringify(ids(y.days).sort()) || r.days.some((g, j) => g.base !== y.days[j].base) || !r.date.length) brutti.push(`${id} ${b.id}: tappe o letti diversi`);
+        if (r.days.some((g, j) => j && j < r.days.length - 1 && !g.programma.length && y.days.every(h => h.title !== g.title || h.programma.length))) brutti.push(`${id} ${b.id}: giorno vuoto`);
+        brutti.push(...controlla(y, {}, r).map(m => `${id} ${b.id} controllo: ${m}`));
+        esiti[r.chiuse.length ? 'resta' : /l'ordine dei giorni|scambiato due/.test(r.date[0]) ? 'scambio' : 'spostata']++;
+      }
+      for (const V of [['11:00', '15:00'], ['20:30', null], [null, '08:30']]) { const q = fai(y, ...V); if (!q?.ok) continue; conVoli++; guasto(V.join('-'), q); brutti.push(...controlla(y, voli(y, ...V), q).map(m => `${id} ${b.id} ${V.join('-')}: ${m}`)); }
+      delete b.closed_days;
+    }
+  }
+  prova(`una tappa chiusa nel suo giorno: ${esiti.scambio} volte si scambiano le giornate, ${esiti.spostata} si sposta, ${esiti.resta} resta e si dice; con i voli ${conVoli} casi`, !brutti.length && Math.min(...Object.values(esiti)) > 20 && conVoli > 500, [brutti.length, ...brutti.slice(0, 6)]);
+  x = caso('jp-kyoto-nara-osaka', 10, 4); const castello = x.D.blocks['jp-nijo'] || x.days[2].tappe[0].b, suo = x.days.findIndex(d => d.tappe.some(t => t.b === castello));
+  castello.closed_days = sette.filter(n => n !== lettera(x.start, suo)); prova('chiusa tutti gli altri giorni: non si tocca niente', O.adatta(x, null) === null);
+  castello.closed_days = sette; r = O.adatta(x, null); prova('chiusa sempre: resta dov\'è, con la spiegazione', r.chiuse[0] === castello && dove(r, castello.id) === suo + 1 && /non ci sta/.test(r.date[0]), r?.date);
+  delete castello.closed_days; prova('senza closed_days non cambia niente', O.adatta(x, null) === null);
+  prova('i giorni di chiusura a parole', O.chiusure({ closed_days: [1, 2, 7] }) === 'Chiuso il lunedì, il martedì e la domenica' && O.chiusure({}) === '' && O.chiusure({ closed_days: [] }) === '');
 
   // ——— quello che non si sa: la scelta prudente ———
   const cieco = (id, cambia) => { const y = JSON.parse(JSON.stringify(caso(id, 7))); y.days.forEach(d => { d.tappe = d.programma.filter(t => t.b); }); cambia(y); return y; };
