@@ -1,4 +1,1349 @@
 {
   "format": 2,
-  "blocks": []
+  "blocks": [
+    {
+      "id": "jp-kiyomizu",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Kiyomizudera e i vicoli di Higashiyama",
+      "category": "tempio",
+      "ll": [
+        34.9948,
+        135.785
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 1,
+      "cost_eur": 3,
+      "cost_note": "500 yen per il tempio (2026). I vicoli sono liberi.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "06:00",
+        "15:30"
+      ],
+      "text": "Un tempio su una collina, con una terrazza di legno alta 13 metri costruita senza chiodi. Sotto c'è la cascata Otowa, da cui il tempio è nato nel 780. Si scende poi a piedi per i vicoli in pietra di Higashiyama, tra case di legno, ceramiche e dolci. I vicoli sono molto frequentati, ma il tempio apre già alle 6.",
+      "photo": "kiyomizu",
+      "art": "pagoda",
+      "chapter": "kiyomizu",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3901.html",
+        "https://www.japan-guide.com/e/e3959.html",
+        "https://www.kiyomizudera.or.jp/en/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-fushimi-inari",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Fushimi Inari, i mille portali rossi",
+      "category": "tempio",
+      "ll": [
+        34.9672,
+        135.7732
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "Ingresso gratuito.",
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "text": "Migliaia di torii rosso-arancio, uno dietro l'altro, salgono nel bosco di un monte alto 233 metri. È il santuario di Inari, che protegge il riso, e le volpi di pietra sono i suoi messaggeri. In 30–45 minuti di scale si arriva al bivio di Yotsutsuji, con la vista su Kyoto; il giro completo chiede 2–3 ore. Oltre il bivio i portali sono più radi e molti tornano indietro. È sempre aperto.",
+      "photo": "fushimi-inari",
+      "art": "torii",
+      "chapter": "fushimi-inari",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3915.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-gion",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Gion al tramonto",
+      "category": "citta",
+      "ll": [
+        35.0038,
+        135.7751
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Passeggiata libera.",
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "text": "Il quartiere delle geiko, le geisha di Kyoto, e delle maiko che studiano per diventarlo. Le case di legno sono larghe 5 o 6 metri e profonde fino a 20, perché un tempo la tassa si pagava sulla facciata. Lungo il canale Shirakawa, con i salici, c'è meno gente che nella via principale.",
+      "photo": "gion",
+      "art": "gion",
+      "chapter": "gion",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3902.html"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "I vicoli privati sono vietati ai turisti e lì non si fotografa: ci sono i cartelli. Le geiko e le maiko non si inseguono e non si fermano."
+    },
+    {
+      "id": "jp-nijo",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Il castello di Nijo e i pavimenti che cantano",
+      "category": "castello",
+      "ll": [
+        35.0129,
+        135.7512
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 8,
+      "cost_note": "800 yen per il castello più 500 per il palazzo Ninomaru (2026). Il palazzo Honmaru costa altri 1000 yen, su prenotazione.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:45",
+        "15:30"
+      ],
+      "text": "La casa di Kyoto degli shogun Tokugawa: cominciata nel 1603, finita 23 anni dopo. Nel palazzo Ninomaru si cammina su assi che cigolano come usignoli: così si sentiva chi si avvicinava. Intorno ci sono fossati, mura e giardini.",
+      "photo": "nijo",
+      "art": "gion",
+      "chapter": "nijo",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3918.html",
+        "https://nijo-jocastle.city.kyoto.lg.jp/?lang=en"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "Chiuso dal 29 al 31 dicembre. Il palazzo Ninomaru è chiuso anche dal 26 al 28 dicembre, dall'1 al 3 gennaio e i martedì di gennaio, luglio, agosto e dicembre (se il martedì è festa, il giorno dopo)."
+    },
+    {
+      "id": "jp-arashiyama",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Arashiyama: il bambù e il giardino di Tenryuji",
+      "category": "natura",
+      "ll": [
+        35.0157,
+        135.6738
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 3,
+      "cost_note": "500 yen per il giardino di Tenryuji, altri 300 per le sale (2026). Il bosco di bambù è libero.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:30",
+        "13:30"
+      ],
+      "text": "Un sentiero tra canne di bambù altissime, il ponte Togetsukyo sul fiume e il giardino zen di Tenryuji, che ha ancora la forma data nel Trecento dal monaco Muso Soseki, con le colline come sfondo. Da Kyoto il treno JR impiega 15 minuti. Con un po' di vento le canne ondeggiano piano.",
+      "photo": "arashiyama",
+      "art": "bambu",
+      "chapter": "arashiyama",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3912.html",
+        "https://www.japan-guide.com/e/e3913.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-kinkakuji",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Kinkakuji, il padiglione d'oro",
+      "category": "tempio",
+      "ll": [
+        35.0395,
+        135.7284
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 3,
+      "cost_note": "500 yen (2026).",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "16:15"
+      ],
+      "text": "Un padiglione con i due piani più alti coperti di foglia d'oro, che si specchia in uno stagno. Ogni piano ha uno stile diverso. Era la villa di uno shogun; quello di oggi è del 1955, rifatto dopo l'incendio appiccato da un monaco nel 1950. Non si entra: si gira intorno allo stagno e si attraversa il giardino.",
+      "photo": "kinkakuji",
+      "art": "padiglione",
+      "chapter": "kinkakuji",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3908.html",
+        "https://www.shokoku-ji.jp/en/kinkakuji/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-ryoanji",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Ryoanji, il giardino delle quindici pietre",
+      "category": "tempio",
+      "ll": [
+        35.0345,
+        135.7185
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 3,
+      "cost_note": "600 yen (2026).",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:30",
+        "15:45"
+      ],
+      "text": "Ghiaia bianca pettinata e quindici pietre: nient'altro. Da qualunque punto della veranda si guardi, almeno una pietra resta nascosta. Nessuno sa con certezza che cosa volesse dire chi l'ha fatto. Ci si siede e si sta zitti. È a 20 minuti a piedi dal padiglione d'oro.",
+      "photo": "ryoanji",
+      "art": "padiglione",
+      "chapter": "ryoanji",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3909.html",
+        "https://www.japan-guide.com/e/e3908.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-ginkakuji",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Ginkakuji e il Sentiero del filosofo",
+      "category": "tempio",
+      "ll": [
+        35.0265,
+        135.798
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 6,
+      "cost_note": "1000 yen per il tempio (2026). Il sentiero è libero.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "14:30"
+      ],
+      "text": "Si chiama padiglione d'argento, ma l'argento non c'è mai stato. Accanto ci sono un cono di sabbia e un giardino di muschio. Da qui parte il Sentiero del filosofo: due chilometri lungo un canale con centinaia di ciliegi, dove Nishida Kitaro camminava ogni giorno per pensare.",
+      "photo": "ginkakuji",
+      "art": "padiglione",
+      "chapter": "ginkakuji",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3907.html",
+        "https://www.japan-guide.com/e/e3906.html"
+      ],
+      "checked_at": "2026-12-24",
+      "walk": {
+        "km": 2,
+        "up_m": null,
+        "hours": null
+      }
+    },
+    {
+      "id": "jp-kurama-kibune",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Da Kurama a Kibune, a piedi nel bosco",
+      "category": "cammino",
+      "ll": [
+        35.1137,
+        135.7732
+      ],
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 3.5,
+      "difficulty": 3,
+      "wild": 3,
+      "cost_eur": 3,
+      "cost_note": "500 yen per il tempio di Kurama, più 200 se si prende la funicolare nel primo tratto (2026). Kibune è gratuito.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "09:00",
+        "12:30"
+      ],
+      "text": "Due villaggi di montagna a nord di Kyoto. Si sale per 30–45 minuti al tempio di Kurama, si attraversa il bosco di cedri e si scende a Kibune, dove il santuario dell'acqua dà le profezie su foglietti bianchi: le parole appaiono quando la carta si bagna. La traversata chiede circa un'ora e in alcuni punti è ripida.",
+      "photo": "kurama-kibune",
+      "art": "cedri",
+      "chapter": "kurama-kibune",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3933.html",
+        "https://www.japan-guide.com/e/e3967.html"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "In alcuni punti il sentiero è ripido: servono scarpe con una buona suola. Con la pioggia forte si rinuncia alla traversata."
+    },
+    {
+      "id": "jp-ohara",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Ohara e il muschio di Sanzen-in",
+      "category": "tempio",
+      "ll": [
+        35.1198,
+        135.8342
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 4,
+      "cost_note": "700 yen (2026).",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "14:30"
+      ],
+      "text": "Un paese di campagna tra le montagne. Dal bus si sale dieci minuti a piedi fino a Sanzen-in: sale di legno, un giardino di muschio e piccole statue buffe che spuntano dal verde. Gli aceri qui cambiano colore verso metà novembre, prima che in città.",
+      "photo": "ohara",
+      "art": "cedri",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3955.html",
+        "https://www.japan-guide.com/e/e3950.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-uji",
+      "destination": "giappone-kansai",
+      "base": "kyoto",
+      "name": "Uji, il tè e la sala della Fenice",
+      "category": "tempio",
+      "ll": [
+        34.8893,
+        135.8077
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 4,
+      "cost_note": "700 yen per il Byodoin; altri 300 per la visita della sala della Fenice, dalle 9:30 alle 16:10 (2026).",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:45",
+        "14:30"
+      ],
+      "text": "Una cittadina sul fiume, famosa per il tè verde. Il Byodoin era una villa di campagna del 998, diventata tempio: la sua sala della Fenice, del 1053, sembra posata sull'acqua. È disegnata sulla moneta da 10 yen, basta confrontarle. Le visite all'interno sono in giapponese e partono ogni 20 minuti.",
+      "photo": "uji",
+      "art": "padiglione",
+      "chapter": "uji",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3923.html",
+        "https://www.japan-guide.com/e/e3976.html",
+        "https://www.japan-guide.com/e/e3977.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-castello-osaka",
+      "destination": "giappone-kansai",
+      "base": "osaka",
+      "name": "Il castello di Osaka",
+      "category": "castello",
+      "ll": [
+        34.6874,
+        135.5258
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 7,
+      "cost_note": "1200 yen per la torre e il museo delle antiche mura (2026). Il parco è libero.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "16:00"
+      ],
+      "text": "Toyotomi Hideyoshi lo volle nel 1583 come centro di un Giappone unito. Fu distrutto nel 1615 e un fulmine bruciò la torre nel 1665. Quella di oggi è del 1931, in cemento, con un museo dentro e la vista in cima. Mura e fossati sono enormi e tutto intorno c'è un grande parco.",
+      "photo": "castello-osaka",
+      "art": "castello",
+      "chapter": "castello-osaka",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4000.html"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "La torre è chiusa dal 28 dicembre all'1 gennaio. Nei giorni pieni c'è coda: si può comprare il biglietto online."
+    },
+    {
+      "id": "jp-dotonbori",
+      "destination": "giappone-kansai",
+      "base": "osaka",
+      "name": "Dotonbori, le luci e lo street food",
+      "category": "citta",
+      "ll": [
+        34.6689,
+        135.5013
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Passeggiata libera, si paga quello che si mangia.",
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "text": "Un canale, le insegne al neon e il corridore della Glico con le braccia alzate. Qui si dice «kuidaore»: mangiare fino a crollare. Si provano i takoyaki, palline con il polpo, l'okonomiyaki alla piastra e i kushikatsu, spiedini fritti. È bello soprattutto quando fa buio.",
+      "photo": "dotonbori",
+      "art": "neon",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4001.html",
+        "https://www.japan-guide.com/e/e4022.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-sumiyoshi",
+      "destination": "giappone-kansai",
+      "base": "osaka",
+      "name": "Sumiyoshi Taisha, il ponte ad arco",
+      "category": "tempio",
+      "ll": [
+        34.6124,
+        135.4932
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Ingresso gratuito.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "06:30",
+        "15:45"
+      ],
+      "text": "Uno dei santuari più antichi del Giappone, del terzo secolo, costruito in uno stile tutto giapponese, senza influenze del continente. Protegge chi viaggia e chi va per mare: un buon posto per cominciare. Si entra dal ponte Sorihashi, così curvo che sembra una gobba. Dieci minuti di treno locale da Namba: i treni veloci non fermano.",
+      "photo": "sumiyoshi",
+      "art": "ponte",
+      "chapter": "sumiyoshi",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4007.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-kaiyukan",
+      "destination": "giappone-kansai",
+      "base": "osaka",
+      "name": "Kaiyukan, l'acquario dello squalo balena",
+      "category": "animali",
+      "ll": [
+        34.6545,
+        135.429
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 20,
+      "cost_note": "Da 2700 a 3500 yen secondo la data (2026): qui è contato il prezzo più alto.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "10:00",
+        "17:00"
+      ],
+      "text": "Si sale all'ottavo piano e si scende girando intorno a vasche alte più piani, un tratto di Pacifico alla volta. In quella centrale, profonda 9 metri, nuota lo squalo balena. È al coperto: va bene con la pioggia e con il freddo.",
+      "photo": "kaiyukan",
+      "art": "acquario",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4004.html"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "Gli orari cambiano da un giorno all'altro e c'è qualche giorno di chiusura: si controlla il calendario prima di andare."
+    },
+    {
+      "id": "jp-shinsekai",
+      "destination": "giappone-kansai",
+      "base": "osaka",
+      "name": "Shinsekai, il futuro di cento anni fa",
+      "category": "citta",
+      "ll": [
+        34.6525,
+        135.5063
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 9,
+      "cost_note": "1500 yen per salire sulla torre Tsutenkaku, con orario di ingresso (2026). Il quartiere è libero.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "19:45"
+      ],
+      "text": "Il suo nome vuol dire «nuovo mondo»: all'inizio del Novecento lo rifecero copiando un po' Parigi e un po' Coney Island. Oggi è un quartiere popolare e un po' rétro, con la torre Tsutenkaku, rifatta nel 1956 e alta 103 metri, e tanti locali di kushikatsu, gli spiedini fritti.",
+      "photo": "shinsekai",
+      "art": "neon",
+      "chapter": "shinsekai",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4012.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-todaiji",
+      "destination": "giappone-kansai",
+      "base": "nara",
+      "name": "Todaiji, il grande Buddha e i cervi",
+      "category": "tempio",
+      "ll": [
+        34.689,
+        135.8398
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 5,
+      "cost_note": "800 yen per la sala del Buddha (2026). Il parco è libero.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:00",
+        "14:30"
+      ],
+      "text": "Un tempio del 752 con un Buddha di bronzo alto 15 metri, dentro una sala di legno gigantesca. Un pilastro ha un buco grande come la sua narice: chi ci passa, dicono, avrà l'illuminazione nella prossima vita. Fuori, nel parco, vivono più di mille cervi liberi, e alcuni si inchinano per avere un cracker.",
+      "photo": "todaiji",
+      "art": "cervi",
+      "chapter": "todaiji",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4100.html",
+        "https://www.japan-guide.com/e/e4103.html",
+        "https://www.todaiji.or.jp/en/?p=8117"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "I cervi sono animali selvatici: se capiscono che c'è da mangiare possono diventare aggressivi. Il cibo si dà subito, senza farli aspettare."
+    },
+    {
+      "id": "jp-kasuga",
+      "destination": "giappone-kansai",
+      "base": "nara",
+      "name": "Kasuga Taisha, il santuario delle lanterne",
+      "category": "tempio",
+      "ll": [
+        34.681,
+        135.8484
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 4,
+      "cost_note": "700 yen per la parte interna (2026); il resto è libero.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "14:30"
+      ],
+      "text": "Si arriva a piedi tra centinaia di lanterne di pietra, donate dai fedeli. Altre centinaia, di bronzo, sono appese agli edifici del santuario. Le accendono solo due volte l'anno, a inizio febbraio e a metà agosto. Dietro c'è una foresta sacra antichissima, chiusa al pubblico.",
+      "photo": "kasuga",
+      "art": "cedri",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4102.html"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "La parte interna ogni tanto è chiusa: si guarda l'avviso del santuario. Il resto è sempre visitabile negli orari di apertura."
+    },
+    {
+      "id": "jp-horyuji",
+      "destination": "giappone-kansai",
+      "base": "nara",
+      "name": "Horyuji, il legno più antico del mondo",
+      "category": "tempio",
+      "ll": [
+        34.6147,
+        135.7342
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 12,
+      "cost_note": "2000 yen (2026).",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:00",
+        "14:30"
+      ],
+      "text": "Fu fondato nel 607 dal principe Shotoku, tra i primi a diffondere il buddismo in Giappone. La pagoda e la sala principale sono tra gli edifici di legno più antichi del mondo ancora in piedi. È fuori città: 12 minuti di treno da Nara e poi 20 a piedi, o il bus.",
+      "photo": "horyuji",
+      "art": "pagoda",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4104.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-himeji",
+      "destination": "giappone-kansai",
+      "base": "himeji",
+      "name": "Himeji, l'airone bianco",
+      "category": "castello",
+      "ll": [
+        34.8394,
+        134.6939
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 1,
+      "cost_eur": 14,
+      "cost_note": "2500 yen; 2600 insieme al giardino Kokoen (2026). Gratis sotto i 18 anni.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "14:30"
+      ],
+      "text": "Per molti il castello più spettacolare del Giappone, bianco come un airone che prende il volo. È quello vero, finito nel 1609: guerre, terremoti e incendi non l'hanno mai distrutto. Il cammino verso la torre è un labirinto di porte, fatto per confondere i nemici. Dentro si sale senza scarpe per scale di legno molto ripide.",
+      "photo": "himeji",
+      "art": "castello",
+      "chapter": "himeji",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3501.html",
+        "https://www.himejicastle.jp/en/"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "Chiuso il 29 e il 30 dicembre. Le scale interne sono molto ripide e si fanno senza scarpe: servono calze spesse. All'ingresso danno una borsa per portare le scarpe con sé. Nei giorni affollati si aspetta."
+    },
+    {
+      "id": "jp-kinosaki",
+      "destination": "giappone-kansai",
+      "base": "kinosaki",
+      "name": "Kinosaki, in yukata da un'onda all'altra",
+      "category": "terme",
+      "ll": [
+        35.6274,
+        134.8155
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 9,
+      "cost_note": "1500 yen per il biglietto di un giorno (2026); chi dorme in un ryokan del paese di solito lo riceve gratis.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "15:00",
+        "20:00"
+      ],
+      "text": "Un paese di terme lungo un piccolo fiume. Si esce dalla locanda in yukata e zoccoli di legno e si va da un bagno pubblico all'altro. La leggenda dice che la prima sorgente l'ha trovata una cicogna ferita, che veniva a curarsi nell'acqua calda. D'inverno di solito nevica, ma non si sa mai quando; da novembre a marzo è la stagione del granchio.",
+      "photo": "kinosaki",
+      "art": "terme",
+      "chapter": "kinosaki",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3527.html",
+        "https://visitkinosaki.com/about-kinosaki/the-7-mystic-onsen/",
+        "https://visitkinosaki.com/plan/visitor-info/seasons/",
+        "https://visitkinosaki.com/things-to-do/kono-yu/"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "Ci si bagna nudi, uomini e donne separati. I tatuaggi qui sono ammessi. Il Satono-yu è chiuso per lavori. Gli altri sei bagni chiudono un giorno a testa: Jizo lunedì, Kono martedì, Mandara e Ichino mercoledì, Goshono e Yanagi giovedì. Almeno quattro restano aperti."
+    },
+    {
+      "id": "jp-amanohashidate",
+      "destination": "giappone-kansai",
+      "base": "amanohashidate",
+      "name": "Amanohashidate, il ponte del cielo",
+      "category": "costa",
+      "ll": [
+        35.5674,
+        135.1901
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 6,
+      "cost_note": "1000 yen per salire ad Amanohashidate View Land, andata e ritorno (2026). La lingua di sabbia è libera. Il battello costa 800 yen, solo andata.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "14:00"
+      ],
+      "text": "Una striscia di sabbia lunga tre chilometri, con circa ottomila pini, che attraversa la baia. È uno dei tre panorami più famosi del Giappone. Dalla collina si guarda chinandosi a testa in giù, tra le gambe: sembra un ponte verso il cielo. Poi si attraversa a piedi in 45 minuti o in bici in 15. Dall'altra parte si torna anche in battello, in 12 minuti.",
+      "photo": "amanohashidate",
+      "art": "pineta",
+      "chapter": "amanohashidate",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3992.html",
+        "https://www.japan-guide.com/e/e3991.html"
+      ],
+      "checked_at": "2026-12-24",
+      "walk": {
+        "km": 3,
+        "up_m": null,
+        "hours": 0.75
+      },
+      "warning": "La salita a View Land chiude qualche giorno all'anno per manutenzione. In inverno si ferma alle 17 e i biglietti finiscono mezz'ora prima."
+    },
+    {
+      "id": "jp-ine",
+      "destination": "giappone-kansai",
+      "base": "amanohashidate",
+      "name": "Ine, le case sull'acqua",
+      "category": "costa",
+      "ll": [
+        35.6715,
+        135.2891
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 7,
+      "cost_note": "1200 yen per il giro in barca di 25 minuti (2026).",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "09:00",
+        "13:30"
+      ],
+      "text": "Un paese di pescatori con più di duecento funaya: case di legno sul filo dell'acqua, con la barca al piano di sotto, come un garage, e le stanze al piano di sopra. Si vedono meglio dal mare, con il battello o con il taxi-barca di un pescatore.",
+      "photo": "ine",
+      "art": "funaya",
+      "chapter": "ine",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e3996.html"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "Con il mare molto brutto le barche non escono. Le funaya sono case private: non si entra e non si curiosa dalle finestre."
+    },
+    {
+      "id": "jp-garan",
+      "destination": "giappone-kansai",
+      "base": "koyasan",
+      "name": "Koyasan: il Garan e il tempio Kongobuji",
+      "category": "tempio",
+      "ll": [
+        34.2133,
+        135.5797
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 12,
+      "cost_note": "1000 yen per Kongobuji e 500 per ognuna delle due sale del Garan (2026). C'è anche un biglietto unico da 2500 yen.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:30",
+        "14:00"
+      ],
+      "text": "Un paese di templi in cima a una montagna, fondato dal monaco Kobo Daishi. Si racconta che dalla Cina lanciò uno strumento sacro verso il Giappone, e lo ritrovò qui, tra i rami di un pino. Accanto sorge la grande pagoda rossa. A Kongobuji c'è il più grande giardino di pietre del Paese: due draghi tra le nuvole.",
+      "photo": "garan",
+      "art": "pagoda",
+      "chapter": "garan",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4902.html",
+        "https://www.japan-guide.com/e/e4903.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-okunoin",
+      "destination": "giappone-kansai",
+      "base": "koyasan",
+      "name": "Okunoin, il cammino delle lanterne",
+      "category": "tempio",
+      "ll": [
+        34.223,
+        135.6058
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Ingresso gratuito.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "06:00",
+        "15:00"
+      ],
+      "text": "Quasi due chilometri nel bosco, tra più di duecentomila tombe di monaci e signori della guerra. In fondo, dietro la sala delle lanterne sempre accese, i fedeli credono che Kobo Daishi non sia morto, ma stia meditando. Si torna dal percorso più corto e moderno, dove una ditta ha voluto un monumento alle termiti. La sala apre alle 6.",
+      "photo": "okunoin",
+      "art": "cedri",
+      "chapter": "okunoin",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4901.html"
+      ],
+      "checked_at": "2026-12-24",
+      "walk": {
+        "km": 2,
+        "up_m": null,
+        "hours": null
+      },
+      "warning": "Dopo il ponte Gobyobashi non si fotografa, non si mangia e si tiene la voce bassa."
+    },
+    {
+      "id": "jp-hongu",
+      "destination": "giappone-kansai",
+      "base": "hongu",
+      "name": "Kumano Hongu Taisha e il torii gigante",
+      "category": "tempio",
+      "ll": [
+        33.8405,
+        135.7737
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Ingresso gratuito.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:00",
+        "15:30"
+      ],
+      "text": "È il centro della rete dei cammini di Kumano, dove i sentieri dei pellegrini si incontrano. Nel 1889, dopo le alluvioni, il santuario fu spostato di un chilometro, in un posto più sicuro. Davanti al posto di prima, Oyunohara, c'è il torii più grande del mondo: è alto 33 metri e chi ci passa sotto sembra una formica.",
+      "photo": "hongu",
+      "art": "torii",
+      "chapter": "hongu",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4953.html"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "jp-hosshinmon",
+      "destination": "giappone-kansai",
+      "base": "hongu",
+      "name": "Il Kumano Kodo da Hosshinmon-oji a Hongu",
+      "category": "cammino",
+      "ll": [
+        33.8718,
+        135.7297
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3,
+      "difficulty": 3,
+      "wild": 4,
+      "cost_eur": 0,
+      "cost_note": "Il cammino è gratuito; il bus per la partenza si paga a parte.",
+      "optional": false,
+      "weather": true,
+      "open": "light",
+      "text": "L'ultimo tratto dell'antico cammino dei pellegrini: circa 7,5 chilometri, 2–3 ore, tra boschi, piantagioni di tè e piccoli santuari, più in discesa che in salita. «Hosshinmon» è la porta del risveglio: da qui si entra nel territorio sacro. Si arriva a piedi davanti a Kumano Hongu, come i pellegrini di un tempo.",
+      "photo": "hosshinmon",
+      "art": "cedri",
+      "chapter": "hosshinmon",
+      "level": "researched",
+      "sources": [
+        "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/tsugizakura-oji-to-kumano-hongu-taisha/hosshinmon-oji-to-kumano-hongu-taisha/",
+        "https://www.japan-guide.com/e/e4953.html",
+        "https://www.tb-kumano.jp/en/kumano-kodo/tips/"
+      ],
+      "checked_at": "2026-12-24",
+      "walk": {
+        "km": 7.5,
+        "up_m": 190,
+        "hours": 3
+      },
+      "warning": "Si parte con il bus da Hongu, 20 minuti: ne passano pochi, l'orario si controlla il giorno prima. Dopo piogge forti il sentiero può essere chiuso. Servono acqua, scarpe con la suola buona e giacca per la pioggia, qui frequente."
+    },
+    {
+      "id": "jp-yunomine",
+      "destination": "giappone-kansai",
+      "base": "hongu",
+      "name": "Yunomine e il bagno dei pellegrini",
+      "category": "terme",
+      "ll": [
+        33.8297,
+        135.7575
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 5,
+      "cost_note": "800 yen per Tsuboyu, compreso il bagno pubblico del paese (2026). Solo il bagno pubblico: 400 yen.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "06:00",
+        "19:30"
+      ],
+      "text": "Un villaggio minuscolo in fondo a una valle che fuma. Tsuboyu è una capanna di legno sul torrente, con una vasca per una o due persone: mezz'ora e poi tocca ad altri. I pellegrini si lavavano qui da secoli. In una vasca comune, nell'acqua della sorgente, si cuociono le uova.",
+      "photo": "yunomine",
+      "art": "terme",
+      "chapter": "yunomine",
+      "level": "researched",
+      "sources": [
+        "https://www.tb-kumano.jp/en/places/yunomine/",
+        "https://www.japan-guide.com/e/e4953.html"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "Non si prenota: si prende un numero e si aspetta il proprio turno, nei giorni pieni anche a lungo. Niente costume, sapone o shampoo. Ogni tanto chiude per pulizia."
+    },
+    {
+      "id": "jp-nachi",
+      "destination": "giappone-kansai",
+      "base": "katsuura",
+      "name": "Nachi: la scalinata, la pagoda e la cascata",
+      "category": "cascata",
+      "ll": [
+        33.6688,
+        135.8901
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 3.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 6,
+      "cost_note": "500 yen per la pagoda e 500 per la terrazza della cascata (2026). Il santuario è gratuito.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "07:00",
+        "13:00"
+      ],
+      "text": "Si sale per Daimon-zaka, 267 gradini di pietra tra cedri secolari, fino al santuario di Nachi e al tempio Seigantoji, uno accanto all'altro. Dietro la pagoda rossa cade la cascata più alta del Giappone in un solo salto: 133 metri. Già prima dei templi, era lei a essere venerata.",
+      "photo": "nachi",
+      "art": "nachi",
+      "chapter": "nachi",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4955.html",
+        "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/daimon-zaka/"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "La salita è tutta a gradini, anche dopo Daimon-zaka: altri 20 minuti fino al santuario. La pagoda apre dalle 9 alle 16, ultimo ingresso alle 15:40."
+    }
+  ]
 }

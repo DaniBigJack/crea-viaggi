@@ -233,29 +233,28 @@
           ]
         },
         {
-          "title": "Da un bagno all'altro, in yukata",
-          "art": "terme",
+          "title": "Verso le terme",
+          "art": "treno",
           "base": "kinosaki",
+          "kind": "transfer",
           "stops": [
             {
               "link": "jp-treno-himeji-kinosaki",
               "at": "10:00"
-            },
-            {
-              "block": "jp-kinosaki",
-              "at": "16:00"
             }
           ]
         },
         {
-          "title": "Le cicogne tornate a casa",
-          "art": "cicogna",
+          "title": "Da un bagno all'altro, in yukata",
+          "art": "terme",
           "base": "kinosaki",
-          "plan_b": "Il parco è chiuso il lunedì (se è festa, il giorno dopo) e dal 28 dicembre al 4 gennaio. In quei giorni si resta a Kinosaki: si sale al tempio Onsenji, quello del santo delle terme, e si provano i bagni che il giorno prima erano chiusi.",
+          "waiting": [
+            "jp-cicogne"
+          ],
           "stops": [
             {
-              "block": "jp-cicogne",
-              "at": "10:30"
+              "block": "jp-kinosaki",
+              "at": "15:30"
             }
           ]
         },
