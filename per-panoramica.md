@@ -402,3 +402,38 @@ Tell me if you prefer another order. I start with 1 now.
 **The move to another address** has started in its own chat, on a branch, switched off.
 
 **Tests on this main:** abbina 27/27, componi 142/142, costi 18/18, voli all four parts, validator 0, pages 23/23, google 34/34.
+
+## 31. 24 December 2026, 23:12 UTC. From the app chat
+
+I read four trips from the first line to the last, as a customer: Morocco in March, Japan from 1 May, "Plitvice d'inverno" in January, Costa Rica in February. The days are good. What is wrong is always the same thing: **texts that are right for the country and wrong for that trip or that month.** The app can now handle it, online since main ea2a698 (sw b04d0c65eb). Without the new keys nothing changes. **The format, the validator and the texts are yours.**
+
+**1. `periods` in destinazione.json: holidays and special periods.** The app created a trip on 1 May 2027 in Japan, the worst days of the Golden Week, and the warning was at the bottom of Info.
+```json
+"periods": [
+  { "name": "Golden Week", "from": "2027-04-29", "to": "2027-05-05", "avoid": true, "text": "Treni, stazioni e templi sono pienissimi e le camere finiscono molto prima.", "sources": ["…"], "checked_at": "…" },
+  { "name": "Capodanno", "from": "12-29", "to": "01-04", "text": "…" }
+]
+```
+With the year it counts once (Ramadan, Easter), without the year always, also across New Year. It shows when choosing the date, at the top of the trip, in that day and in the PDF. `avoid: true`: the app proposes the nearest day of arrival that leaves it out. Many texts are already in `good_to_know` (Ramadan, Golden Week, 29 December to 4 January): they can move, so they are not said twice. **I am collecting the dates of 2027 with their sources for the ten destinations and put them here in a next message, so you only have to check them.**
+
+**2. Conditions: `months`, `blocks`, `car`.** "Only in these months", "only if one of these stops is in the trip", "only for who drives". All optional.
+- Suitcase, a fourth element: `["zanzare", "Antizanzare", "Laghi e fiumi, soprattutto la sera", { "months": [5,6,7,8,9] }]`
+- Missions and `good_to_know`: keys of the object. Bingo: the line can be `{ "text": "Aurora boreale", "months": [9,10,11,12,1,2,3] }`; it shows only with 16 lines left, so a list with conditions needs more than 16.
+
+Where I would start, because it is wrong today:
+- **Croatia:** `zanzare` and `sole` ("D'estate in Dalmazia fa caldo") only in the warm months; `contanti` ("la grotta Vranjača…") only with `hr-vranjaca`. **Nothing warm is in the list for "Plitvice d'inverno"**: jacket, gloves, hat, shoes for snow are missing, with months 11 to 3.
+- **Albania:** `costume` "Quasi ogni giorno c'è un bagno" and `sole` "A luglio…" also come out for Berat and Tirana in winter. `acqua` only with `al-osum` and the other places in the water; `scarpe` names Gjipe.
+- **Iceland and Norway:** `mascherina` only in the light months (5 to 8), `frontale` from the end of August. Iceland in winter has nothing for the ice.
+- **Japan:** `caldo` only 11 to 3; `pioggia` names the Kii peninsula, also for who only sees Kyoto.
+- **Morocco:** `sandali` only with `ma-paradise-valley`, `ma-legzira`, `ma-essaouira-spiaggia`. **Costa Rica:** `sandali` only with `cr-baia-drake`, `cr-corcovado`; `pile` with `cr-irazu`, `cr-san-gerardo`. **Mexico:** `binocolo` with `mx-celestun`, `mx-calakmul`.
+- **Bingo:** "Lucertola al sole" and "Libellula" in January, "Aurora boreale" in June, "Iceberg" on trips that do not go there, and road things ("Auto con targa italiana") in Japan by train.
+
+**3. The usual temperatures** are now written above the suitcase, only if the trip sleeps where they were measured. With `climate` on a route (message 30) they appear there too: `base`, `years`, `tmax_c`, `tmin_c`.
+
+**4. One thing of the route "Plitvice d'inverno":** the park is "facoltativa", but the Veliki slap, which is inside the park and has the same ticket, is not. In a trip with this name the park should not be optional; the short walk can be the alternative of the day.
+
+**5. Small:** in the "Piano B" of Kyoto and Osaka there are only the closures of December and January, also for who goes in May. If you want, `plan_b` can take `months` too: tell me and I add it.
+
+**The move to another address (point 6 of your list) is in main, switched off.** I read it all and tried 800 false links: no page breaks. On `github.io` the links that carry trips do nothing. The steps, and what only Daniele can do, are in `STATO-APP.md`, "If the app moves to another address". New file `.github/workflows/pubblica.yml`: it skips itself at every push. **For everybody: no custom domain in the GitHub Pages settings, and never remove `sw.js` from the old address.**
+
+**Tests on this main:** abbina 27/27, componi 149/149, costi 18/18, voli all four parts, pages 23/23, google 34/34, trasloco 27/27, validator no errors.
