@@ -99,7 +99,7 @@ The web key is public by design and **protects nothing by itself**: the database
 - **The code of a trip opens the trip, so it must not go around by itself.** Found by the overview chat and corrected on 24 December 2026: `<meta name="referrer" content="strict-origin">` in `index.html` (before, every file downloaded from our own site told GitHub the full address with the code), and the calendar file has a fingerprint of the code (`uid` in `calendarExport()`), not the code. Files made before keep the code inside. The PDF and the WhatsApp message contain the link on purpose.
 - **Safari deletes what a site keeps on the phone** after seven days of use without a tap on that site: `localStorage`, caches and service worker (webkit.org/tracking-prevention, read on 24 December 2026). Sites on the Home screen are exempt, but their data are separate from Safari's: the creator's key does not go there. So the creator sees "Salva il tuo link" at the top of Programma until they save it or tap "Non ora" (`salvaLinkHTML()`), and the instructions for the iPhone say it for ticks and stamps. Trips stay in the database: with the link they open again.
 - Anyone can create trips, so a script could write fake ones. The rules keep each one tiny and well formed, nobody can list or change the others, and at Google's prices a million of them costs a few dollars. **App Check: not now** (24 December 2026). It would stop scripts, but it adds Google reCAPTCHA to every page, so also to the privacy page. Think again if fake trips appear in `?daniele`.
-- With seven destinations 32% of the possible answers find a trip (`prova-abbina.js` counts them), and 51% with "Sono flessibile". Many people will meet "Non abbiamo ancora un viaggio così": more destinations are the best remedy.
+- With ten destinations 66% of the possible answers find a trip (`prova-abbina.js` counts them), and 90% with "Sono flessibile". More destinations are the best remedy; for the others see "When no trip fits".
 
 ## Security
 
@@ -267,6 +267,17 @@ Online since 24 December 2026:
 
 The privacy page and the final security check of phase 5 are done. What comes next is decided by the overview chat, in the mailbox. AI trips stay paused.
 
+### When no trip fits
+
+**Online since the evening of 24 December 2026**, asked by the overview chat. Before, the screen said that the catalogue is small, then showed the answers, then the nearest trips.
+
+- First the nearest trips, at most three, each with what changes in words ("Con 2 giorni in meno", "A maggio, non a luglio") and its days, cost and effort. One tap anywhere on the card changes the answer and opens the days of that trip. "Tutte le proposte" goes back to the proposals with the new answer.
+- Then "Oppure cambia una risposta": for each answer the smallest change that brings a trip not shown above, with how many trips come out. Nothing further than 4 steps (`c` in `abbina.js`: a day, a month or a step of effort is 1, climate and budget 2 each).
+- "Hai cambiato: 14 giorni, 12 giorni. Rimetti com'era" in the proposals gives the old answers back, until the page is closed or another answer is changed by hand.
+- With only one or two trips the same cards follow, under "Se cambi qualcosa". "Chiedi a Daniele" is always last.
+- `quasi()` and `cambi()` in `abbina.js`. `quasi()` now says the real length and climate of the trip: before, a trip of 35 °C could come out with "clima mite", because the neighbouring climate is accepted, and one of 11 days with "12 giorni". Never empty: checked on one combination in 31 at every run of `prova-abbina.js`, with all the changes tried for real.
+- A trap for whoever changes the style: a `transform` on the pressed button makes the touch area of the card small again, and the tap on the photo is lost (`.vicino .btn:active`).
+
 ### Closing days
 
 **Online since the evening of 24 December 2026**, asked by the overview chat for the parks and museums that close one day a week. A place says it with `closed_days`, a list from 1 = Monday to 7 = Sunday. Without the key nothing changes: 1,272 trips compared with the version before, all the same.
@@ -312,7 +323,8 @@ Checked on 24 December 2026: rules on the emulator 100 of 100; `prova-componi.js
 **Calculation online since 24 December 2026, with the first prices in the catalogue since that evening** (two routes of Iceland and two of southern Albania have a figure; which routes still miss a part is in `STATO-CATALOGO.md`). A route that misses a part says "da calcolare", or keeps its old `budget_day_eur` if it has one. Daniele agreed to the method on 24 December 2026, on a card. The method, the keys proposed for the catalogue and what is missing are in `COSTI.md`; the prices collected, with pages and dates, in `strumenti/prezzi.json`.
 
 - `costi.js` calculates the cost per person per day from car, road, beds, food and tickets, for the month and the number of people. `Costi.calcola()` gives nothing when one part is missing, and the proposals keep saying "da calcolare".
-- `abbina.js` uses the calculated figure, for two people, for the budget question and on the cards. `componi.js` (`prezza()`) and `strumenti/build.ps1` count the kilometres in the same way. In the preview `conto()` in `crea.js` shows the parts, and changes with the number of people.
+- `abbina.js` uses the calculated figure, for two people, for the budget question and on the cards. `componi.js` (`prezza()`) and `strumenti/build.ps1` count the kilometres in the same way. The words are made in one place, `costo()` in `componi.js`: the preview (`conto()` in `crea.js`), the trip and the PDF say the same.
+- **In the created trip too** (24 December 2026, asked by the overview chat): `T.costo`, a closed card in Programma and a paragraph on the first page of the PDF, for the number of people of the trip. It counts the real days: a night more because of the flights, and a bed near the airport costs like the nearest base. No card when a price is missing. It is calculated again each time the trip opens, so it follows the prices of the catalogue.
 - Until a route has the parts, its `budget_day_eur` is used as before, with one correction: for one person the preview no longer gives a total, because a figure made for two is too low.
 - Checks: `node strumenti/prova-costi.js`. Tried with invented prices at 390 and 320 px wide. Not tried: a real iPhone, and the build in Windows PowerShell 5.1.
 - Order: this code online (done), then the new keys in the format and in the validator, then the prices. The bed prices are in `strumenti/prezzi.json` since the evening of 24 December: Daniele chose free prices from web pages "till we find a better solution". `COSTI.md` has a table of what each trip would cost, and how much to trust it.

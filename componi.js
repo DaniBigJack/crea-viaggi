@@ -94,6 +94,27 @@
     return { ...route, cost: Costi.scheda(route, D, guida(giorni, route, D, tempi, vicino).filter(g => AUTO.includes(g.modo)).reduce((s, g) => s + g.km, 0)) };
   }
 
+  // Il costo a parole, uguale nell'anteprima, nel viaggio e nel PDF. route e days: il percorso già prezzato e i giorni veri, che con i voli possono essere uno in più o in meno.
+  // null se manca un prezzo: non si indovina
+  const PARTI = { noleggio: 'Auto a noleggio', strada: 'Carburante, pedaggi e parcheggi', letti: 'Letti', cibo: 'Cibo', biglietti: 'Ingressi e biglietti' };
+  function costo(route, days, D, m, n, K) {
+    const eur = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €', cose = days.flatMap(d => d.programma).map(x => x.b || x.l).filter(Boolean);
+    const x = Costi.calcola(route, D, { mese: m, persone: n, biglietti: cose.reduce((s, y) => s + (y.cost_eur || 0), 0) }, K); if (!x) return null;
+    const [anno, quando] = x.data.split('-'), senza = cose.some(y => y.cost_eur == null), voi = n === 1 ? 'una persona' : n + ' persone';
+    return {
+      giorno: `Circa ${eur(x.giorno)} al giorno a persona`, tutto: `In tutto circa ${eur(x.persona)}${n > 1 ? ` a testa, ${eur(x.tutti)} per ${voi}` : ''}, senza il volo.`,
+      parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? 'Autobus e metro in città' : PARTI[k], eur(v)]),
+      nota: `Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno. Non ci sono l'assicurazione di viaggio e gli acquisti${senza ? ', e i biglietti con il prezzo da verificare' : ''}.`
+    };
+  }
+  // Nel viaggio valgono i letti e i giorni veri; i km restano quelli del percorso. Un letto accanto all'aeroporto costa come nella base più vicina
+  function costoVero(route, days, D, tempi, m, n, R) {
+    if (!R.matching.costs) return null;
+    const lontano = (b, p) => Math.hypot(b.ll[0] - p.ll[0], (b.ll[1] - p.ll[1]) * Math.cos(p.ll[0] * Math.PI / 180)), vicina = p => D.dest.bases.reduce((s, b) => lontano(b, p) < lontano(s, p) ? b : s).id;
+    const veri = { ...route, days: days.map(d => ({ ...d, base: D.bases[d.base]?.porto ? vicina(D.bases[d.base]) : d.base })) };
+    return costo({ ...veri, cost: Costi.scheda(veri, D, prezza(route, D, tempi, R.limits.local_min).cost.km) }, days, D, m, n, R.matching.costs);
+  }
+
   // "~3h30", arrotondato al quarto d'ora
   const guidaTesto = o => { const h = Math.round(o * 4) / 4; return !o ? '' : '~' + (h >= 1 ? Math.floor(h) + 'h' + (h % 1 ? String(h % 1 * 60).padStart(2, '0') : '') : Math.max(5, Math.round(o * 12) * 5) + ' min'); };
 
@@ -241,6 +262,7 @@
       chi: [quanti, citta && 'partenza da ' + citta].filter(Boolean).join(', '), conosciuti: A.conosciuti(tutte),
       ...(volato ? { voli: { frasi: volato.ok ? volato.frasi : [volato.perche, 'Il programma qui sotto è quello scritto, senza tenere conto dei voli.'], conti: volato.ok ? volato.conti : '', guaio: !volato.ok } } : {}),
       ...(W?.date.length ? { chiusure: { frasi: W.date, restano: W.chiuse.length } } : {}),
+      ...(c => c && { costo: { ...c, per: quanti || regole.matching.costs.people + ' persone' } })(costoVero(route, a.days, D, tempi, v.r.mese, v.persone || regole.matching.costs?.people, regole)),
       copertina: route.photo, slogan: [d0.name], etichette: d0.labels,
       formula: `da ${arrivo.name}${rientro === arrivo ? '' : ` ${A.prepA(rientro.name)} ${rientro.name}`}${{ car: ' in auto', '4x4': ' in 4x4', guided: ' con guida o autista', public: ' senza auto' }[route.vehicle]}`,
       nota: `${controllo ? `Prezzi e orari sono stati controllati a ${data(controllo, { month: 'long', year: 'numeric' })} o dopo. ` : ''}Niente è prenotato: quello che è segnato "Da verificare" va controllato prima di partire.`,
@@ -259,6 +281,6 @@
     };
   }
 
-  const api = { componi, problema, partenze, piu, con, guida, prezza, guidaTesto, anticipo, partenza, cercaVoli };
+  const api = { componi, problema, partenze, piu, con, guida, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);

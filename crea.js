@@ -1,7 +1,7 @@
 // Le sei domande e le proposte. La pagina segue l'indirizzo: #1…#6 le domande, #proposte, #viaggio-<id>.
 // Così il tasto indietro funziona da solo. Le risposte restano su questo telefono.
 (function () {
-const A = window.Abbina, C = window.Componi, V = window.Viaggi, B = window.Database, Costi = window.Costi, box = document.getElementById('crea'), K = 'crea-viaggi:risposte', K_CHI = 'crea-viaggi:chi';
+const A = window.Abbina, C = window.Componi, V = window.Viaggi, B = window.Database, box = document.getElementById('crea'), K = 'crea-viaggi:risposte', K_CHI = 'crea-viaggi:chi';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const maiu = s => s[0].toUpperCase() + s.slice(1);
 const euro = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €';
@@ -10,7 +10,7 @@ const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m %
 
 const leggi = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
 const oggi = () => new Date().toLocaleDateString('sv-SE');   // aaaa-mm-gg, nell'ora del telefono
-const proponi = () => A.proponi(cat, r, Number(oggi().slice(5, 7)));
+const proponi = () => A.proponi(cat, r, mese0());
 // "da giugno a settembre", "a maggio e settembre"; i mesi vanno in tondo: "da novembre a febbraio"
 function neiMesi(L) {
   if (L.length === 12) return 'tutto l\'anno';
@@ -105,7 +105,7 @@ function domanda(i) {
 }
 function rispondi(v) {
   const i = Number(location.hash.slice(1) || 1) - 1, completa = mancante() < 0;
-  r[Q[i].k] = v; salva();
+  r[Q[i].k] = v; prima = null; salva();
   const m = mancante();
   // Chi sta cambiando una risposta torna subito alle proposte
   location.hash = completa || m < 0 ? 'proposte' : m + 1;
@@ -162,17 +162,40 @@ const manca = titolo => Chiedi.box(titolo, 'Scrivi a Daniele che viaggio vorrest
   `Ciao Daniele! Nella tua app non ho trovato il viaggio che cerco.\nLe mie risposte: ${Q.map(q => q.s(r[q.k])).join(', ')}.\n\nMi piacerebbe andare a: `);
 const RICOMINCIA = '<p class="piede"><button class="btn ghost" type="button" data-ricomincia>Ricomincia da capo</button></p>';
 
+// Un cambio detto a parole: "con 2 giorni in meno", "ad aprile, non a luglio"
+function aParole(k, v) {
+  const d = v - r[k], n = Math.abs(d);
+  return {
+    mese: () => `${A.aMese(v)}, non ${A.aMese(r.mese)}`,
+    giorni: () => `con ${n === 1 ? 'un giorno' : n + ' giorni'} in ${d > 0 ? 'più' : 'meno'}`,
+    clima: () => `con un clima ${CLIMA[v].toLowerCase()}, non ${CLIMA[r.clima].toLowerCase()}`,
+    budget: () => `con un budget ${BUDGET[v].toLowerCase()}, non ${BUDGET[r.budget].toLowerCase()}`,
+    selvaggio: () => d > 0 ? 'più selvaggio' : 'più comodo',
+    fatica: () => `con ${d > 0 ? 'più' : 'meno'} fatica, ${v} su 5`
+  }[k]();
+}
+const mese0 = () => Number(oggi().slice(5, 7)), viaggi = n => n === 1 ? '1 viaggio' : n + ' viaggi';
+// Un viaggio che va bene cambiando una risposta, o due: un tocco, in qualunque punto della scheda, e si vedono i giorni
+const vicino = ({ cambi, o }) => `<article class="prop vicino"><div class="pfoto">${testata(o, 'h3')}</div><div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>
+    <p class="cambi">${esc(maiu(Object.entries(cambi).map(([k, v]) => aParole(k, v)).join(' e ')))}</p>${o.mesi ? `<p class="small mute">Va bene ${esc(neiMesi(o.mesi))}.</p>` : ''}${fatti(o)}
+    <button class="btn wide" type="button" data-cambi="${esc(JSON.stringify(cambi))}" data-apri="${esc(o.id)}" aria-label="Cambia e guarda: ${esc(o.route.name)}">Cambia e guarda</button></div></article>`;
+// Le risposte che, cambiate da sole, fanno uscire altri viaggi
+const altre = L => L.length ? `<div class="scelte vie altre">${L.map(({ k, v, n }) => `<button type="button" data-cambi="${esc(JSON.stringify({ [k]: v }))}"><b>${esc(maiu(aParole(k, v)))}</b><small>${viaggi(n)}</small></button>`).join('')}</div>` : '';
+let prima = null;   // le risposte com'erano prima dell'ultimo cambio toccato qui: si possono rimettere
+const annulla = () => prima ? `<p class="small mute annulla">Hai cambiato: ${Q.filter(q => prima[q.k] !== r[q.k]).map(q => `<s>${esc(q.s(prima[q.k]))}</s> <b>${esc(q.s(r[q.k]))}</b>`).join(', ')}. <button class="btn ghost" type="button" data-prima>Rimetti com'era</button></p>` : '';
+
 function proposte() {
-  const P = proponi();
+  const P = proponi(), max = R().options_max, visti = P.map(o => o.id), N = P.length < max ? A.quasi(cat, r, mese0(), visti).slice(0, P.length ? max - P.length : max) : [], L = P.length < max ? A.cambi(cat, r, mese0(), [...visti, ...N.map(x => x.o.id)]).filter(x => x.c <= 4) : [];   // oltre è un altro viaggio
   if (P.length) return mostra(`<h2>${P.length === 1 ? 'Un viaggio adatto a te' : P.length + ' viaggi adatti a te'}</h2>
-    <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}${miei()}
-    ${P.length < R().options_max ? '<p class="small mute">Ti mostriamo solo quelli che vanno bene davvero.</p>' : ''}<div class="proposte">${P.map((o, i) => scheda(o, !i && P[1]?.punti < o.punti)).join('')}</div>${manca('Cerchi un altro posto?')}${RICOMINCIA}`);
-  const N = A.quasi(cat, r, Number(oggi().slice(5, 7))), q = k => Q.find(x => x.k === k);
+    <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}${annulla()}${miei()}
+    ${P.length < max ? '<p class="small mute">Qui ci sono solo quelli che vanno bene davvero.</p>' : ''}<div class="proposte">${P.map((o, i) => scheda(o, !i && P[1]?.punti < o.punti)).join('')}</div>
+    ${N.length ? `<h2 class="vicini">Se cambi qualcosa</h2><div class="proposte">${N.map(vicino).join('')}</div>${altre(L)}` : ''}${manca('Cerchi un altro posto?')}${RICOMINCIA}`);
+  const una = Object.keys(N[0]?.cambi || {}).length === 1;
   mostra(`<h2>Non abbiamo ancora un viaggio così</h2>
-    <p class="mute">Il catalogo per ora ha ${cat.destinazioni.length > 6 ? cat.destinazioni.length + ' destinazioni' : cat.destinazioni.map(d => d.dest.name).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Preferiamo dirtelo che proporti un viaggio che non va bene.</p>${riassunto()}${manca('Vuoi proprio questo viaggio?')}${miei()}
-    ${N.length ? '<h2 class="vicini">I più vicini</h2>' : ''}<div class="proposte">${N.map(({ cambi, o }) => `<article class="prop"><div class="pfoto">${testata(o, 'h3')}</div><div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>
-      <p class="cambi">Cambiando: ${Object.entries(cambi).map(([k, v]) => `<s>${esc(q(k).s(r[k]))}</s> <b>${esc(q(k).s(v))}</b>`).join(' e ')}</p>
-      <button class="btn wide" type="button" data-cambi="${esc(JSON.stringify(cambi))}">Cambia e guarda</button></div></article>`).join('')}</div>${RICOMINCIA}`);
+    <p class="mute">${una ? 'Ma ci siamo quasi: basta cambiare una risposta.' : 'Questi sono i più vicini: cambiano due risposte o più.'}</p>${annulla()}
+    <div class="proposte">${N.map(vicino).join('')}</div>
+    <h2 class="vicini">${L.length ? 'Oppure cambia una risposta' : 'Le tue risposte'}</h2>${altre(L)}<p class="small mute">${L.length ? 'Le tue risposte: toccane' : 'Toccane'} una per cambiarla.</p>${riassunto()}
+    ${miei()}${manca('Vuoi proprio questo viaggio?')}${RICOMINCIA}`);
 }
 
 // ——— un viaggio, giorno per giorno ———
@@ -260,15 +283,11 @@ async function cambiaVia(b) {
 }
 
 // Il costo per quanti si è, con le parti di cui è fatto. Il numero scritto nel percorso non dice per quante persone vale: da soli non basta, e non si fa un totale
-const PARTI = { noleggio: 'Auto a noleggio', strada: 'Carburante, pedaggi e parcheggi', letti: 'Letti', cibo: 'Cibo', biglietti: 'Ingressi e biglietti' };
 function conto(n) {
-  const { o, route, D, r: rr } = prova, x = Costi.calcola(route, D, { mese: rr.mese, persone: n, biglietti: o.spese }, R().costs), voi = n === 1 ? 'una persona' : n + ' persone';
+  const { o, route, D, r: rr } = prova, x = C.costo(route, o.days, D, rr.mese, n, R().costs), voi = n === 1 ? 'una persona' : n + ' persone';
   if (!x) return o.costo ? `<p class="small mute">Il costo per ${voi} è ancora da calcolare.</p>` : !route.budget_day_eur ? '' : `<p class="small mute">${n === 1 ? `Da soli si spende più di ${euro(route.budget_day_eur)} al giorno: ${route.vehicle === 'public' ? 'la camera non si divide' : 'l\'auto e la camera non si dividono'}.`
     : `In tutto circa ${euro(Math.round(route.budget_day_eur * route.days.length * n / 10) * 10)} per ${voi}, senza il volo.`}</p>`;
-  const senza = o.senzaPrezzo.length || o.passaggiSenzaPrezzo.length, [a, m] = x.data.split('-');
-  return `<p><b>Circa ${euro(x.giorno)} al giorno a persona.</b> In tutto circa ${euro(x.persona)}${n > 1 ? ` a testa, ${euro(x.tutti)} per ${voi}` : ''}, senza il volo.</p>
-    <dl class="costo">${Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => `<dt>${k === 'strada' && !route.cost.car_days ? 'Autobus e metro in città' : PARTI[k]}</dt><dd>${euro(v)}</dd>`).join('')}</dl>
-    <p class="small mute">Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[m - 1]} ${a}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno. Non ci sono l'assicurazione di viaggio e gli acquisti${senza ? ', e i biglietti con il prezzo da verificare' : ''}.</p>`;
+  return `<p><b>${esc(x.giorno)}.</b> ${esc(x.tutto)}</p><dl class="costo">${x.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(x.nota)}</p>`;
 }
 // In quanti e da dove si ricorda per la prossima volta
 const salvaChi = () => { try { localStorage.setItem(K_CHI, JSON.stringify(chi)); } catch (e) {} };
@@ -316,8 +335,9 @@ document.addEventListener('click', e => {
   else if (b.dataset.v) rispondi(Number(b.dataset.v));
   else if ('avanti' in b.dataset) rispondi(Number(box.querySelector('input[type=range]').value));
   else if (b.dataset.vai) location.hash = b.dataset.vai;
-  else if (b.dataset.cambi) { Object.assign(r, JSON.parse(b.dataset.cambi)); salva(); proposte(); }
-  else if ('ricomincia' in b.dataset) { r = {}; salva(); location.hash = 1; }
+  else if (b.dataset.cambi) { prima = { ...r }; Object.assign(r, JSON.parse(b.dataset.cambi)); salva(); posto = 0; if (b.dataset.apri) location.hash = 'viaggio-' + b.dataset.apri; else proposte(); }
+  else if ('prima' in b.dataset) { r = prima; prima = null; salva(); proposte(); }
+  else if ('ricomincia' in b.dataset) { r = {}; prima = null; salva(); location.hash = 1; }
   else if ('riprova' in b.dataset) location.reload();
 });
 
