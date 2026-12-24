@@ -8,7 +8,7 @@ const BLU = '#1c4a66', ARANCIO = '#b84a14', INK = '#1d2428', GRIGIO = '#5b6870',
 const FUORI = /[^\u0020-\u024F\u0259\u02BB\u02BC\u0370-\u03FF\u0400-\u045F\u1E00-\u1EFF\u2010-\u2027\u2030-\u203A\u20A0-\u20BF\u2122\u2192\u2212]/g;
 const pulito = s => String(s ?? '').replace(/\s+/g, ' ').replace(FUORI, '').trim();
 
-const immagine = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+const immagine = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { const d = Foto.dopo(i.src); if (d) i.src = d; else ok(null); }; i.src = src; });
 // Ritaglia una foto alla misura giusta, così il file resta leggero. Se la foto non si carica il PDF si fa lo stesso
 async function ritaglio(src, w, h, disegna) {
   const p = await immagine(src); if (!p) return null;

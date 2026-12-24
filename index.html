@@ -20,11 +20,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Il mio viaggio">
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="esperimenti.css">
+<!-- Quello che loader.js chiede sia per le domande sia per un viaggio: si comincia a scaricarlo subito, così su un telefono lento si aspetta meno -->
+<link rel="preload" as="script" href="config.js"><link rel="preload" as="script" href="partner.js"><link rel="preload" as="script" href="database.js"><link rel="preload" as="script" href="costi.js"><link rel="preload" as="script" href="abbina.js"><link rel="preload" as="script" href="voli.js"><link rel="preload" as="script" href="componi.js"><link rel="preload" as="script" href="viaggi.js">
+<link rel="preload" as="fetch" crossorigin href="catalogo/sommario.json">
 </head>
 <body>
+<div class="salta"><button type="button" data-salta="main h2">Vai al contenuto</button><button type="button" data-salta="nav.tabs a">Vai alle sezioni</button></div>
 <header>
-  <a class="casa" href="./" aria-label="Crea un viaggio"><img class="logo" src="logo.png" alt="" width="34" height="34"></a><h1 id="ttl">I Viaggi di Daniele</h1><span class="motto" id="motto"></span>
+  <a class="casa" href="./" aria-label="Crea un viaggio"><img class="logo" src="icons/logo.png" alt="" width="34" height="34"></a><h1 id="ttl">I Viaggi di Daniele</h1><span class="motto" id="motto"></span>
   <span class="sp"></span>
   <button class="temabtn" id="temabtn" type="button" data-act="tema-flip" aria-label="Tema chiaro o scuro"></button>
   <button class="sosbtn" type="button" data-act="sos" aria-label="Emergenza: numeri utili e posizione">SOS</button>

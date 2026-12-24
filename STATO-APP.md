@@ -57,6 +57,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `voli.js`: from the flight times to the adapted days. Calculations only, no texts from outside the catalogue. See "Flights and nights".
 - `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book.
 - `pwa.js`, `strumenti/sw-modello.js`: install, offline, updates. Cache names start with `creaviaggi-`, because another app on the same site deletes those that start with `viaggi-`.
+- `foto/`: light copies of the photos, made by `strumenti/foto-leggere.py`. See "Speed and access".
 - `strumenti/prova-abbina.js`: the cases with one exact answer run only on four fixed routes of Albania, Croatia and Iceland (`percorsi`), so a new destination or route cannot break them. The general rules run on the whole catalogue. `prova-componi.js` also has a speed check (400 ms): it fails if other heavy programs run at the same time, so run it alone. Their cost is fixed in the test too. **A rule for both chats: a test on the real catalogue checks that nothing is wrong; it never asks that something is missing, nor which trip comes first.**
 
 ## Phase 3, part 2: how the database works
@@ -91,7 +92,7 @@ The web key is public by design and **protects nothing by itself**: the database
 
 ## Known points
 
-- **The first page did not open for whoever already had a trip on the phone** ("Non riesco a caricare i viaggi"), from the commit 6cfd75c until the late evening of 24 December 2026: `miei()` in `crea.js` called a function that had moved to `dettagli.js`. Corrected. The tests in node do not open the pages, so always try the first page also with a trip in the list.
+- **The first page did not open for whoever already had a trip on the phone** ("Non riesco a caricare i viaggi"), from the commit 6cfd75c until the late evening of 24 December 2026: `miei()` in `crea.js` called a function that had moved to `dettagli.js`. Corrected. Now `strumenti/prova-pagine.js` opens that page too: see "Speed and access".
 - Flight times can be typed only before the trip is created. Changing them later is ready but **off**: see "Changing a created trip".
 - The app already shows `tip`, `guide` and `pickup`, but no real place has them yet: look at the first ones. `tested` on a route is not shown.
 - For phase 5: "Cerca i voli" opens Google Flights, only when it is tapped, with airports and dates.
@@ -330,13 +331,15 @@ While the trip is on (`phase() === 'during'` in `app.js`, on the clock of the pl
 Info opens with "Che cosa prenotare e quando" instead of one long list, and the PDF too. `todo` in `componi.js` gives each thing a group (`q` in the fourth element), `gruppiTodo()` in `app.js` writes them:
 
 - **Per primi** (`primi`): the flights, the entry rules when we do not have them, the beds in a month of `busy`, the links with `book_ahead`.
-- **Con una data** (`entro`): only where the catalogue has `book_days_before`, whole days before the visit, the crossing or the first night, on a block, a link or a base (on the base itself or in `sleep`). Agreed with the overview chat on 24 December 2026; no destination has it yet. Without it no date is written: we do not invent one.
+- **Con una data** (`data`): only where the catalogue gives the days, counted back from the visit, the crossing or the first night, on a block, a link or a base (on the base itself or in `sleep`). `book_days_before` = by when ("Entro il 9 gennaio"). `book_opens_days` = the first day it can be booked ("Si prenota dal 20 gennaio, non prima"). One or the other, never both. Without them no date is written: we do not invent one.
+  - `scadenza(c, oggi)` in `componi.js` compares the date with today. A date already past becomes "Subito: il consiglio è di farlo entro…", a sale already open "Si può già prenotare", and both go up to "Per primi", right after the flights (the flights decide the dates).
+  - For a bed `book_days_before` counts only in the months of `sleep.busy`: the pages give it for the full season. `book_opens_days` counts always.
 - **Quando avete i voli** (`dopo`): car, the other beds, guides.
 - **Prima di partire** (`fine`): the flight times when they are known, and one line with every price and hour that the catalogue does not know (`s: 'check'` on the stops).
 
 The keys of the ticks did not change, so nobody loses them. The example trip has no groups and keeps one list.
 
-**Reminders** (`promemoria()`): "Aggiungi al calendario" also writes, only for what has no tick, a day one week before each date, one a month before the trip and one a week before. They are days like the others in the file: the private link is never in it. They do not follow later ticks: whoever imports the file again gets the same events updated (same UID), if the calendar does so.
+**Reminders** (`promemoria()`): "Aggiungi al calendario" also writes, only for what has no tick, a day one week before each date (for `book_opens_days` the very day it opens, nothing if it is past), one a month before the trip and one a week before. They are days like the others in the file: the private link is never in it. They do not follow later ticks: whoever imports the file again gets the same events updated (same UID), if the calendar does so.
 
 ### Without a network
 
@@ -347,6 +350,42 @@ A trip opened once with a network opens again without one: days, stories, simple
 - **Updates:** a new version is installed only if every file that the pages load is there (`CORE` in `strumenti/sw-modello.js`; a test compares it with `loader.js`). Missing one, the phone keeps the old version, which works.
 - Tried in Chromium at 390x844: opened for 5 to 9 seconds and then offline (Iceland, Morocco), storage full (simulated), app updated with the network and trip opened without, also when the update came on the first page. **Not tried:** a real iPhone.
 - `T.todo` has a line "Aprire il viaggio su ogni telefono" (key `rete`, before leaving).
+
+## Speed and access
+
+Asked by the overview chat, done on 24 December 2026. **Online since that evening.**
+
+**Speed, first visit.** Chromium, slow phone (processor 4 times slower, 1.6 Mbps, 150 ms), middle of three runs:
+
+| | Before | After |
+|---|---|---|
+| First question can be answered | 4.1 s | 1.8 s |
+| Its photo is there | 4.6-5.1 s | 2.2 s |
+| A trip opened from a link can be used | 5.4 s | 3.0 s |
+| Its photo is there | 7.6 s | 3.5 s |
+| Downloaded before that: question / trip | 250 / 1,042 KB | 199 / 504 KB |
+
+The second visit was already fast (0.2 and 1 s) and still is.
+
+- **Light copies of the photos** in `foto/<destination>/`: `<photo>.avif` (as wide as in the catalogue, 80 KB instead of 230) and `<photo>-p.avif` (320 wide, for the small pictures). `strumenti/foto-leggere.py` makes them from the catalogue, which it never changes. **Run it before `build.ps1` when the catalogue has new or changed photos:** `pip install "pillow>=11.3"`, then `python strumenti/foto-leggere.py` (one minute for all, a moment for a few). `build.ps1` says how many are missing and deletes those whose photo has changed.
+- Forgetting it breaks nothing: `Foto` in `loader.js` goes from the small copy to the light one, then to the photo of the catalogue. The same for phones that cannot open AVIF (`Foto.niente`, iPhones that stop at iOS 15). In the code always use `Foto.url()` or `imgURL()`, never the address of a photo.
+- `loader.js` downloads the files all together and runs them in order. The files that every page needs are also in `index.html` as `preload`: a new file in the first list of `loader.js` goes there too. `esperimenti.css` and the book fonts load only in a trip.
+- On the first visit the service worker starts 3 seconds after the page is ready (`calma()` in `pwa.js`), so it does not take the line from the photos.
+
+**Words on photos.** White words need contrast 4.5 to 1 (3 to 1 if large). Before, on some covers most of them failed (the name of the place on 38 of 44). Now none fails on 44 covers and 53 places at 390 and 1440 px, also with text at 150%. The dark veil is behind the text and grows with it: `.vtx`, `.ptx`, `.sctx`, `.scritta` in `app.css`. New words on a photo go in one of these.
+
+**Keyboard and screen reader.**
+
+- A sheet takes the focus when it opens, gives it back when it closes, and what is under it cannot be reached (`sheet()`, `sotto()`). When a part of the page is drawn again, `resta()` keeps the focus on the same button: use it in new code that redraws. Changing section goes to its title.
+- In the book only the open page can be reached, and the reader hears the chapter. Phrases have their language (`LINGUE` in `app.js`), so they are read with the right voice.
+- axe finds one thing only, the months ("Gen" shown, "Gennaio" read). Left on purpose: it is what should be heard.
+- `body.viaggio` = inside a trip (before it was `body.home` for the contrary): sections and SOS exist only there.
+
+**Large text.** Every page tried at 130, 150 and 200%: at 150% nothing is on top of something else, and only the title in the header is shortened. At 200% the bar at the bottom scrolls a little to show "Info". Android enlarges the text by itself. An iPhone does not do it in web pages, so `loader.js` reads the size chosen in the settings and follows it up to 150%.
+
+**Not tried:** a real iPhone. Look there at the larger text (Settings, Display, Text size) and VoiceOver.
+
+`strumenti/prova-pagine.js` (Playwright, 20 seconds) opens every page like a phone: the six questions, the first page with a trip in the list, one trip for each destination with its five sections, SOS, book, no network after the first visit, light photos missing. It fails on any error of the browser and on anything wider than the screen. **Run it before every publication:** on the version of that afternoon it finds the fault of the first page, which the other tests did not see.
 
 ## Changing a created trip
 
@@ -384,6 +423,7 @@ A trip whose cost is still to be calculated comes after one with a true price ju
 
 ## Requests to the other chat
 
+- **Photos:** after adding or changing photos in the catalogue run `python strumenti/foto-leggere.py`, before `build.ps1`, and publish the folder `foto/` too. Without it everything works, but those photos stay heavy. See "Speed and access".
 - Airports: a key with the last departure to the town (for example `to_town_until`: "23:30") would let the app say "at that hour there is no bus" instead of "check". Today, landing in Osaka at 22:30, the app proposes a train to Kyoto at 23:45, and `to_town` says that the last one leaves at about 23.
 - Airports: how to get to Jørpeland from Stavanger without a car. It is the only bed near an airport that `to_town` does not reach.
 - Variants: please allow an optional `name`, for routes whose name says the direction ("Da Bergen ad Ålesund"). The app already reads it; until then it makes one from the airports.
