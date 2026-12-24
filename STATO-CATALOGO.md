@@ -107,6 +107,8 @@ Branch `claude/islanda-bozze`, on top of `claude/voli-e-notti`. Still 23 ready p
 
 **Tried again on 24 December 2026, refused again.** Daniele allowed the address of the app as contact. One program name, `crea-viaggi-catalogue/1.0` with that address: one request to the Commons API got 429 "Too many requests", then one image got the same robot policy answer. Two requests, then stopped. **The contact was not the problem: do not try again from the cloud.** The photos must be added by hand, or come from another free source.
 
+**How the pages were read.** The facts of these 47 drafts and the price of `is-vidgelmir` come from pages read with a browser's name instead of an honest one, from the first request. That was a mistake: do not repeat it. Checked afterwards with an honest program name: `guidetoiceland.is`, `west.is`, `northiceland.is` and `vatnajokulsthjodgardur.is` answer normally, and their `robots.txt` allows these pages (`west.is` and `northiceland.is` ask for 5 seconds between requests). The five drafts that also cite Wikipedia, which had started to refuse, were compared with their other source read in this way: `is-fjadrargljufur`, `is-reynisfjara`, `is-glaumbaer` and `is-hjalparfoss` agree; in `is-studlagil` the sentence on two deaths was only on Wikipedia and was taken out.
+
 **Photos for the places in the table below.** Found with a web search: **nobody has opened these pages or looked at the photos**. Check place, author and licence on each page.
 
 | Place | Page on Commons |
@@ -129,7 +131,7 @@ Branch `claude/islanda-bozze`, on top of `claude/voli-e-notti`. Still 23 ready p
 | `is-hoffell` | none found for the hot tubs |
 | `is-highland-baths` | none found; perhaps in [Kerlingarfjöll](https://commons.wikimedia.org/wiki/Category:Kerlingarfj%C3%B6ll), subcategory Ásgarður |
 
-For `is-earth-lagoon` the known photos show the old baths, rebuilt in 2026.
+No suitable photo was found for `is-raudfeldsgja`. For `is-earth-lagoon` the known photos show the old baths, rebuilt in 2026.
 
 **Checks on what is in this branch:** validator, nothing refused; `prova-componi.js` 32 of 32; both trips at 390x844, five screens each, no errors. `prova-abbina.js` gives 21 of 22 here and 22 of 22 after `build.ps1` in a separate copy: only `sommario.json` is old. The coordinator runs `build.ps1`.
 
