@@ -49,7 +49,9 @@ document.addEventListener('click', e => {
 addEventListener('pointerdown', e => document.documentElement.classList.toggle('tocco', e.pointerType === 'touch'), true);
 addEventListener('keydown', () => document.documentElement.classList.remove('tocco'), true);
 // Un link con i viaggi (vedi sotto) incollato dove l'app è già aperta cambia solo la fine dell'indirizzo: si riparte da capo, così li si trova
-addEventListener('hashchange', e => { if (location.hash.startsWith('#trasloco=')) { e.stopImmediatePropagation(); location.reload(); } });
+// Sull'indirizzo di oggi (GitHub) questi link non valgono: servono solo dopo un cambio di indirizzo, e fino ad allora nessuno deve poter mettere viaggi sul telefono di un altro con un link
+const TRASLOCO = !/(^|\.)github\.io$/.test(location.hostname);
+addEventListener('hashchange', e => { if (TRASLOCO && location.hash.startsWith('#trasloco=')) { e.stopImmediatePropagation(); location.reload(); } });
 
 // Senza indirizzo si aprono le sei domande (crea.js). Con ?v=<viaggio> si apre un viaggio creato (viaggi.js), con ?t=<id> un viaggio finito d'esempio, con ?daniele la pagina di Daniele (daniele.js), con ?privacy quella sulla privacy (privacy.js).
 // window.pronta: finisce quando la pagina è pronta (o ha detto che cosa non va). pwa.js aspetta questo momento per salvare l'app sul telefono
@@ -60,7 +62,7 @@ window.pronta = (function apri() {
   const carica = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.async = false; s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
   const inFila = L => Promise.all(L.map(carica));
   // Chi arriva dal vecchio indirizzo dell'app porta con sé i suoi viaggi, dopo #trasloco= (trasloco.js). Prima si toglie tutto dall'indirizzo, perché ci sono anche le chiavi, poi si mette al suo posto e si parte
-  const [trasloco, pacco, resto] = location.hash.match(/^#trasloco=([\w-]*)~?(.*)$/) || [];
+  const [trasloco, pacco, resto] = TRASLOCO && location.hash.match(/^#trasloco=([\w-]*)~?(.*)$/) || [];
   if (trasloco) {
     history.replaceState(null, '', location.pathname + location.search + (resto && '#' + resto));
     return carica('trasloco.js').then(() => Trasloco.metti(pacco, localStorage)).then(n => { temaSet(temaGet()); if (n) Trasloco.avviso(n); }).catch(e => console.error(e)).then(apri);

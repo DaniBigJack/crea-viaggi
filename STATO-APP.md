@@ -260,7 +260,8 @@ Advised: **a name of Daniele's own** (a `.it` costs about 11 euros a year), with
 
 - The browser ties what it saves to an address: list of trips, creators' keys, ticks, stamps, copies for offline use. So the old address keeps a **small page** (`strumenti/vecchio-indirizzo/`) that opens the new one with the same `?v=` and `#creatore=`, and hands over what the phone had.
 - It travels in the link after `#trasloco=`, compressed: what is after `#` is never sent to a server. `trasloco.js` packs and unpacks, `loader.js` loads it only for these links and cleans the address first, because the keys are in there. Like the personal link, it stays in the history of that person's own browser.
-- Such a link can be written by anybody: only known keys with simple values are accepted, and nothing that is already there changes. The same pack is opened once, so what somebody deletes does not come back.
+- **On `github.io` these links do nothing** (`TRASLOCO` in `loader.js`), so today nothing of this can be used on the live site. If the new address were ever another `github.io` one, change that line.
+- Such a link can be written by anybody: only known keys with simple values are accepted, and nothing that is already there changes. Tried with some 800 links with wrong values in every place: no page breaks. The same pack is opened once, so what somebody deletes does not come back.
 - **The last `sw.js` of the old address** replaces the app's one like any update. It shows the small page if the new address answers within four seconds; if not, it opens the old saved copy, so who is travelling without network still has the programme.
 - Icon on the Home screen: it goes on working through the small page, which explains how to change it. On iPhone the new icon starts without ticks and stamps, and the page says so.
 - "Salva il tuo link" appears again on purpose: the personal link has the new address.
