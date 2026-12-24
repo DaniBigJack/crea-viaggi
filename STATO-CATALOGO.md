@@ -368,6 +368,61 @@ Published with Daniele's ok, after the app chat corrected flight times on trips 
 - `public`: a place up to 40 minutes away by car counts as near, but by bus it can take twice as long (Yunomine, Nachi, stork park). A real time by public transport in the block would help.
 - "Autobus da ... a Amanohashidate" and "si dorme a Amanohashidate" should be "ad" before a word that starts with "a".
 
+## Canary Islands, Tenerife and La Gomera (`canarie-tenerife-gomera`): ready except the photos, not in `indice.json`
+
+Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (fe7d29e) merged. Never merged into `main` or published. Researched on 24 December 2026.
+
+**What there is**
+- 31 complete places and 9 real drafts, all in `bozze.json`: the 31 lack only the photo. 6 bases with `sleep`, airport TFS, one ferry, `tempi.json`, map, 18 drawings, book (31 chapters, all checked), 19 quiz questions, 10 facts, 15 missions, 16 bingo squares.
+- Five routes, all by hire car, from and to Tenerife South:
+
+| Route | Days | Months | Effort | Bases |
+|---|---|---|---|---|
+| `es-sole-inverno` | 5 | all | 1 | Los Cristianos, Puerto de la Cruz |
+| `es-quattro-giorni` | 4 | all | 2 | Los Cristianos |
+| `es-due-isole` | 7 | all | 2 | Los Cristianos, San Sebastián, Valle Gran Rey |
+| `es-nord-verde` | 6 | all | 2 | La Laguna, Puerto de la Cruz |
+| `es-sentieri-due-isole` | 10 | January to June, October to December | 3 | both islands |
+
+- Answers without a trip, in `prova-abbina.js`: from 46% to 39%.
+
+**Changes to the plan, and why**
+- One route more than asked, `es-nord-verde`: La Laguna, Santa Cruz and Anaga have good sources and did not fit in the others.
+- 31 places and not 28: each one has its own sources.
+- All months for the four easy routes: AEMET averages (1981 to 2010) are mild all year on the south coast, and the places are open. In the cold months the Teide can have snow and wind: those days have a `plan_b`.
+- The walking route leaves out July to September: heat, and trails closed for fire risk.
+- 4 days is effort 2, because of the 3.5 km walk around the Roques de García.
+- Two hire cars, one on each island: the ferry takes cars, but the hire company must allow it. The app says so.
+- TFN is not used by any route, so it is not in the airports.
+
+**Checks**, in a separate copy with placeholder photos, the 31 places in `blocchi.json` and the id in `indice.json`:
+- Validator and `build.ps1`: nothing refused. One note to know: Paisaje Lunar is a 13.1 km walk, and it is the only stop of its day.
+- `prova-abbina.js` 22 of 22, `prova-voli.js` 71 of 71, `prova-componi.js` 64 of 64.
+- The five routes at 390x844: all days open, all five tabs, the simple map day by day, the quiz, the first chapter of the book. No error, nothing wider than the screen. One route also at 320 px in dark mode.
+- All 86 source pages were opened. A script compared the numbers of places and chapters with their pages, and the ones it did not find were looked at by hand. Texts were compared with the pages by this chat only: no second chat has checked them, as was done for Japan.
+- **Not tested:** the online map, the PDF, the calendar file, real photos, a real phone, `prova-valida.ps1` and the database rules (nothing there was changed).
+
+**To finish**
+1. One photo for each of the 31 places in `img/<key>.jpg`, credits in `foto.json` (design chat). No photo was looked for. Keys: `los-cristianos`, `balene`, `el-medano`, `los-gigantes`, `masca`, `barranco-masca`, `roques-belvedere`, `roques-giro`, `teleferico`, `stelle`, `vilaflor`, `paisaje-lunar`, `garachico`, `icod-drago`, `la-orotava`, `puerto-de-la-cruz`, `giardino-botanico`, `la-laguna`, `santa-cruz`, `anaga-sentidos`, `anaga-enigmi`, `san-sebastian`, `los-roques`, `alto-garajonay`, `laguna-grande`, `el-cedro`, `hermigua`, `agulo-abrante`, `vallehermoso`, `arure`, `valle-gran-rey`. `anaga-sentidos` is in no route: it can wait.
+2. Covers, needed first: `roques-belvedere` (`es-sole-inverno`), `roques-giro` (`es-quattro-giorni`), `alto-garajonay` (`es-due-isole`), `la-laguna` (`es-nord-verde`), `el-cedro` (`es-sentieri-due-isole`).
+3. Move the complete places from `bozze.json` to `blocchi.json`. `tempi.json` already has them; run `tempi.ps1` again only if a place moves.
+4. Look again at the closures below, then all tests with the real photos.
+5. Last step: the id in `indice.json`, then `build.ps1`.
+
+**Known gaps**
+- Prices not found: whale boats, the pools of Puerto de la Cruz, the boat back from Masca, the visitor centre of Cañada Blanca, Abrante. Cost per day is empty in all routes.
+- Hours not found: Abrante viewpoint, Torre del Conde and the museums of San Sebastián. Cable car and gorge prices are of 2026: the 2027 hours of the cable car were not on the page.
+- `before_min` of TFS and `driving.dark` are unknown. `busy` is empty for all bases: no source read says when to book early.
+- Ferry: Fred. Olsen only. The hours in the routes are ours (there are up to five departures a day), so look at the real timetable. The other company's site cannot be reached from here.
+- `duration_h` is our estimate, except the walks, the cable car and the star tour. Climbs of the La Gomera walks are unknown.
+- The outline of La Gomera on the map is coarse (19 points).
+- Teide rules changed on 6 December 2026: the draft `es-pico-teide` waits until permits and fees are clear.
+- Look again before publishing, all from official pages: Punta de Teno road closed since 29 October 2026 (draft); Benijo beach closed by decree since July 2024 (draft); road Juego de Bolas to Laguna Grande closed; CV-14 El Rejo closes at times for works; days closed for mouflon control near Vilaflor.
+
+**Sources**: webtenerife.co.uk, tenerifeon.es, volcanoteide.com and its Masca site, lagomera.travel, gobiernodecanarias.org, AEMET, Fred. Olsen, viaggiaresicuri.it, Wikivoyage and Wikipedia. Not readable: museos.lagomera.es (403), some Wikipedia pages (429), the Fred. Olsen page with boarding times. We stopped there. No new site is needed.
+
+**For the app chat:** nothing that blocks. `prova-voli.js` measures the slowest answer, limit 400 ms: `es-sole-inverno` is the slowest, 100 to 280 ms here. With one more stop on its last day it went over 400 ms, so the stop was taken out (the botanical garden is still in `es-nord-verde`). Trips with many small stops can meet this limit again.
+
 ## Next
 
 0. **Daniele's ok, 24 December 2026:** the new places of Iceland and Japan can be published by the coordinating chat without asking again, when the photos are in and **all** the tests pass. Places without a good photo stay out. Tell Daniele what changed.
@@ -375,6 +430,7 @@ Published with Daniele's ok, after the app chat corrected flight times on trips 
 2. Iceland: photos for the other 33 drafts, then the last days. Daniele allowed the public address of the app as contact for Wikimedia, nothing else about them.
 3. The app chat has its requests below.
 4. From the numbers, decide the size of the daily work, then schedule it. Weekly: one finished destination and a check of old data. Alternate continents.
+5. Canary Islands (`canarie-tenerife-gomera`): waits for 31 photos, see its section. Branch `claude/canarie-tenerife-gomera`.
 
 ## Gaps
 

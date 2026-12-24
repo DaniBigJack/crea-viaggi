@@ -356,6 +356,7 @@
       "chapter": "roques-giro",
       "level": "researched",
       "sources": [
+        "https://www.volcanoteide.com/en/national_park",
         "https://www.tenerifeon.es/itinerarios/sendero/pnt-03-roques-de-garcia",
         "https://www.webtenerife.co.uk/what-to-do/nature/hiking/trails/roques-garcia/"
       ],
@@ -448,7 +449,8 @@
       "chapter": "stelle",
       "level": "researched",
       "sources": [
-        "https://www.volcanoteide.com/en/stars/astronomical_observation_on_teide"
+        "https://www.volcanoteide.com/en/volcano_teide/stars/astronomical_observation_on_teide",
+        "https://en.wikivoyage.org/wiki/Teide_National_Park"
       ],
       "checked_at": "2026-12-24"
     },
@@ -525,7 +527,7 @@
       "walk": {
         "km": 13.1,
         "up_m": 853,
-        "hours": 5.2
+        "hours": 5.17
       },
       "open": [
         "08:00",
@@ -670,6 +672,7 @@
       "chapter": "la-orotava",
       "level": "researched",
       "sources": [
+        "https://www.webtenerife.co.uk/what-to-do/culture/traditions/alfombras-del-corpus/",
         "https://en.wikivoyage.org/wiki/La_Orotava",
         "https://www.webtenerife.co.uk/tenerife/the-island/commecial-areas/la-orotava/"
       ],
@@ -847,6 +850,7 @@
       "chapter": "santa-cruz",
       "level": "researched",
       "sources": [
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/santa-cruz-tenerife/places-interest/auditorio-tenerife/",
         "https://www.webtenerife.co.uk/what-to-do/leisure/shopping/markets/mercado-nuestra-senora-de-africa/",
         "https://en.wikivoyage.org/wiki/Santa_Cruz_de_Tenerife"
       ],
@@ -886,7 +890,7 @@
       "walk": {
         "km": 1,
         "up_m": 68,
-        "hours": 0.4
+        "hours": 0.33
       },
       "open": [
         "09:30",
@@ -937,7 +941,7 @@
       "walk": {
         "km": 4.8,
         "up_m": 233,
-        "hours": 1.7
+        "hours": 1.67
       },
       "open": [
         "09:00",
@@ -1128,7 +1132,7 @@
       "walk": {
         "km": 0.7,
         "up_m": null,
-        "hours": 0.4
+        "hours": 0.33
       },
       "open": "light",
       "text": "Una radura rotonda in mezzo alla foresta di alloro: si racconta che di notte qui si facessero riti antichi. Un sentiero di 700 metri gira tra tronchi storti e muschio, e il centro informazioni del parco spiega come gli alberi prendono l'acqua dalla nebbia. Ci sono giochi per i bambini e un ristorante.",
@@ -1137,6 +1141,7 @@
       "chapter": "laguna-grande",
       "level": "researched",
       "sources": [
+        "https://en.wikipedia.org/wiki/Garajonay_National_Park",
         "https://lagomera.travel/en/hiking/la-gomera/la-laguna-grande-i/",
         "https://lagomera.travel/en/leisure-centers-and-tourist-attractions/la-gomera/la-laguna-grande/",
         "https://en.wikivoyage.org/wiki/La_Gomera",
@@ -1187,6 +1192,7 @@
       "chapter": "el-cedro",
       "level": "researched",
       "sources": [
+        "https://www.gobiernodecanarias.org/parquesnacionales/garajonay/visita/incidencias/",
         "https://lagomera.travel/en/hiking/la-gomera/reventon-oscuro-el-cedro-reventon-oscuro/",
         "https://en.wikivoyage.org/wiki/La_Gomera"
       ],
@@ -1404,6 +1410,7 @@
       "chapter": "valle-gran-rey",
       "level": "researched",
       "sources": [
+        "https://lagomera.travel/en/experiences/valle-gran-rey/",
         "https://lagomera.travel/en/beaches/la-gomera/vueltas-beach/",
         "https://lagomera.travel/en/natural-pools/la-gomera/charco-del-conde/",
         "https://lagomera.travel/en/experiences/sunset-in-valle-gran-rey/",
