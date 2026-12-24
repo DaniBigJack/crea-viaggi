@@ -1,6 +1,6 @@
 # Cost per day: what is ready and what is missing
 
-Written by the app chat on 24 December 2026. Daniele agreed to the method that day, on a card, and later chose free bed prices from web pages "till we find a better solution". The calculation is online. On 24 December 2026 the keys went into the format and the validator, and the prices of the first four destinations into the catalogue: see "Cost per day" in `STATO-CATALOGO.md`. Later the same evening the prices of the other six destinations and the missing parking fees were added here: the catalogue has still to copy them.
+Written by the app chat on 24 December 2026. Daniele agreed to the method that day, on a card, and later chose free bed prices from web pages "till we find a better solution". The calculation is online. On 24 December 2026 the keys went into the format and the validator, and the prices of the first four destinations into the catalogue: see "Cost per day" in `STATO-CATALOGO.md`. Later the same evening the prices of the other six destinations and the missing parking fees were added here, and the catalogue copied them.
 
 ## The method
 
@@ -60,7 +60,7 @@ How the beds were chosen (`bed` for a whole destination, `bases` for single plac
 
 ## What the trips would cost
 
-Euros per person per day with these prices, without the flight. People see a figure when the prices are in the catalogue and `car_extra` is complete: only three routes still miss a part, `no-fiordi-grande-traversata`, `no-bergen-alesund` and `nz-alpi-e-fiordi`, all for the fee for leaving the car in another town. The busy months are June to August in Iceland and Norway, July and August in Croatia and Albania, December to February plus July and August in the Canary Islands, December to April in Mexico and Costa Rica, December to February in New Zealand, March to May plus October and November in Japan.
+Euros per person per day with these prices, without the flight. People see a figure when the prices are in the catalogue and `car_extra` is complete: in this table only `no-fiordi-grande-traversata`, `no-bergen-alesund` and `nz-alpi-e-fiordi` still miss a part, the fee for leaving the car in another town. The table has the routes whose prices were worked out here; for the newer ones see `STATO-CATALOGO.md`. The busy months are June to August in Iceland and Norway, July and August in Croatia and Albania, December to February plus July and August in the Canary Islands, December to April in Mexico and Costa Rica, December to February in New Zealand, March to May plus October and November in Japan.
 
 | Trip | Busy: alone | Busy: 2 people | Busy: 4 people | Other months: alone | 2 people | 4 people |
 |---|---|---|---|---|---|---|
@@ -73,6 +73,7 @@ Euros per person per day with these prices, without the flight. People see a fig
 | Bergen e il fiordo stretto (`no-bergen-e-flam`), 5 days | 330 | 200 | 180 | 300 | 190 | 170 |
 | Laghi, cascate e canyon (`hr-laghi-canyon`), 8 days | 220 | 140 | 120 | 180 | 120 | 110 |
 | Laghi e mulini (`hr-laghi-e-mulini`), 5 days | 190 | 120 | 110 | 160 | 110 | 100 |
+| Plitvice d'inverno (`hr-plitvice-inverno`), 5 days | – | – | – | 180 | 110 | 100 |
 | Canyon, pietra e Riviera (`al-canyon-riviera`), 8 days | 140 | 90 | 80 | 130 | 80 | 80 |
 | Berat e Tirana (`al-berat-e-tirana`), 4 days | 120 | 70 | 70 | 110 | 70 | 60 |
 | Città di pietra e acqua blu (`al-pietra-e-acqua`), 6 days | 130 | 80 | 70 | 130 | 80 | 70 |
@@ -108,7 +109,7 @@ How much to trust them:
 - `is-ring-road`: good, but 4 of its places use the price of the whole country.
 - `is-selvaggia`: the large SUV alone is half of the figure for two. With a mid SUV (132 and 207 euros a day) two people would pay 280 in busy months and 220 in the others. The overview chat chose the large SUV on 24 December 2026, because the route drives to Askja and our text asks for a 4x4 fit for fords. Daniele can change it.
 - Norway: the car price is weak, and the fee for leaving the car in another town is missing where the trip ends in Alesund.
-- Croatia: car and most beds are weak.
+- Croatia: car and most beds are weak. The parking in Skradin (about 10 euros a day, three days) is weak too, but it moves the figure for two people by less than 5 euros a day.
 - Canary Islands: good. The beds rest on official averages; the car is an estimate from four pages (30 to 54 euros a day) that name no season.
 - Morocco: car and beds are weak, because no page gives a season. Spring, October and the holidays can cost more.
 - Mexico: fair. The car depends on the insurance: the price here is with wide cover. The ticket of Tulum is not known, so `mx-laguna-e-foresta` is a little low.
@@ -125,6 +126,7 @@ How much to trust them:
 - **Norway and New Zealand, the fee for leaving the car in another town.** Bergen to Alesund: two travellers were quoted 450 to 700 dollars in 2025, two travel sites say 50 to 100 euros and 1,000 to 2,500 NOK. Christchurch to Queenstown: GO Rentals says 100 to 2,000 NZD. Only a real quote helps.
 - **Norway:** the ferry Hjelmeland-Nesvik has its price in a list of vegvesen.no that automatic readers may not open. It is counted 88 NOK, the price of a longer crossing.
 - **Croatia, car:** only ranges from travel sites. Croatian companies publish their prices every day (for example lutar.hr, "Price List"), but only for that day: look in July.
+- **Croatia, parking:** the city car parks of Skradin have no price list online, and a guide says the park's own car parks do not allow overnight parking, so ask the guesthouse. Zeleni vir: no fee found. The road down to it was closed to cars in June 2026 for works ([Novi list](https://www.novilist.hr/?p=1698019)), which were in their last phase in September ([Novi list](https://www.novilist.hr/?p=1752200)): check before the season. Plitvice has no parking price for December to February.
 - **Croatia:** new motorway tolls without barriers start on 1 March 2027: the plate must be registered, or there is a surcharge. Check the prices again then, and how rental companies handle it.
 - **Iceland:** Landmannalaugar is 1,500 ISK in our catalogue and 450 on one page read in December. The toll of the tunnel near Akureyri, which `is-ring-road` probably uses (there is a free road too), is not in `car_extra`. No fee was found for Askja, Kerlingarfjoll and Haifoss: they count as zero.
 - **Albania:** a newer fuel price. The motorway near Tirana airport may cost 250 lek each way ([himara.net](https://himara.net/blog/albania-tolls-and-tunnel-fees)): not counted, it does not change the rounded figure.
