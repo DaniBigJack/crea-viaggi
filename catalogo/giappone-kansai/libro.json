@@ -114,14 +114,14 @@
   "chapters": {
     "kiyomizu": {
       "t": "Tre getti d'acqua",
-      "s": "Il tempio nacque nel 780 accanto a una cascata, e dall'acqua pura prese il nome. Oggi l'acqua scende in tre getti: uno dà lunga vita, uno fortuna a scuola, uno in amore. Si beve con una tazza dal manico lungo. Ma chi beve da tutti e tre è un ingordo.",
-      "f": "Dietro il tempio ci sono due pietre distanti 18 metri: chi va dall'una all'altra a occhi chiusi avrà fortuna in amore.",
+      "s": "Il tempio nacque nel 780 accanto a una cascata, e dall'acqua pura prese il nome. Oggi l'acqua scende in tre getti: uno dà lunga vita, uno fortuna a scuola, uno in amore. Si beve con una tazza dal manico lungo. Ma chi beve da tutti e tre passa per ingordo.",
+      "f": "Al santuario Jishu, dietro il tempio, due pietre stanno a 18 metri l'una dall'altra: si dice che chi va dall'una all'altra a occhi chiusi avrà fortuna in amore.",
       "checked": true
     },
     "fushimi-inari": {
       "t": "Le volpi messaggere",
       "s": "Inari è la divinità del riso, e le volpi portano i suoi messaggi: per questo ce ne sono di pietra dappertutto. Il santuario è più antico di Kyoto capitale, che è del 794. Ogni torii è il regalo di una persona o di un'azienda, e sul retro c'è scritto il suo nome.",
-      "f": "Un portale piccolo costa circa 400.000 yen, uno grande più di un milione.",
+      "f": "Un portale piccolo si dona a partire da circa 400.000 yen, uno grande più di un milione.",
       "checked": true
     },
     "gion": {
@@ -132,7 +132,7 @@
     },
     "nijo": {
       "t": "Il pavimento che fa la guardia",
-      "s": "Lo shogun Tokugawa Ieyasu aveva vinto tutti, ma non si fidava di nessuno. I corridoi del suo palazzo cigolano a ogni passo, con un suono che ricorda un usignolo: chi arrivava di nascosto svegliava tutti.",
+      "s": "Lo shogun Tokugawa Ieyasu volle il castello nel 1603; i palazzi li finì il nipote Iemitsu, ventitré anni dopo. I corridoi cigolano a ogni passo, e il suono fa pensare a un usignolo: chi arrivava di nascosto si faceva sentire.",
       "checked": true
     },
     "arashiyama": {
@@ -143,18 +143,18 @@
     },
     "kinkakuji": {
       "t": "Il monaco che bruciò l'oro",
-      "s": "Era la villa di riposo dello shogun Yoshimitsu, che alla sua morte la volle tempio. Il fuoco l'ha distrutto più volte: in guerra, e l'ultima nel 1950, quando un monaco fanatico lo incendiò. Cinque anni dopo era di nuovo in piedi, tutto d'oro.",
+      "s": "Era la villa di riposo dello shogun Yoshimitsu, che alla sua morte la volle tempio. Il fuoco l'ha distrutto più volte: in guerra, e l'ultima nel 1950, quando un monaco fanatico lo incendiò. Cinque anni dopo era di nuovo in piedi, con i due piani più alti coperti d'oro.",
       "f": "I tre piani hanno tre stili diversi: palazzo, casa di samurai e tempio zen.",
       "checked": true
     },
     "ryoanji": {
       "t": "La pietra che manca",
-      "s": "Quindici pietre sulla ghiaia. Contale: ne vedi quattordici. Spostati: ancora quattordici, ma è sparita un'altra. Nessuno sa chi l'ha pensato, né quando, né perché. Ognuno ci trova quello che cerca.",
+      "s": "Quindici pietre sulla ghiaia. Contale: ne vedi al massimo quattordici. Spostati, e un'altra si nasconde. Nessuno sa con certezza chi l'ha pensato, né che cosa vuol dire. Ognuno ci trova quello che cerca.",
       "checked": true
     },
     "ginkakuji": {
       "t": "L'argento che non c'è",
-      "s": "Lo shogun Yoshimasa voleva una villa come quella d'oro del nonno. L'argento però non arrivò mai. Il nome forse è nato dalla luna, che sulla lacca nera delle pareti faceva un riflesso d'argento.",
+      "s": "Lo shogun Yoshimasa volle una villa come quella d'oro del nonno. D'argento però non lo fu mai. Il nome forse nacque più tardi, per distinguerla dall'altra; o forse dalla luna, che sulla lacca nera delle pareti faceva un riflesso d'argento.",
       "f": "Lungo il canale qui vicino il filosofo Nishida Kitaro meditava camminando.",
       "checked": true
     },
@@ -177,7 +177,7 @@
     },
     "sumiyoshi": {
       "t": "La gobba sull'acqua",
-      "s": "Prima di un viaggio per mare si veniva a Sumiyoshi a chiedere protezione. Il ponte Sorihashi è così curvo che salire è una piccola scalata. I santuari sono fatti come prima che arrivassero i modelli dal continente.",
+      "s": "Prima di un viaggio per mare si veniva a Sumiyoshi a chiedere protezione. Il ponte Sorihashi è alto e curvo come una gobba. I santuari sono fatti come prima che arrivassero i modelli dal continente.",
       "checked": true
     },
     "shinsekai": {
@@ -203,12 +203,12 @@
     },
     "cicogne": {
       "t": "Trentasei anni dopo",
-      "s": "Nel 1971 morì l'ultima cicogna selvatica del Giappone. Allora arrivarono delle cicogne dalla Russia, e i contadini cambiarono il modo di lavorare i campi, perché tornassero rane e pesci. Nel maggio 2007 un pulcino è nato di nuovo in natura.",
+      "s": "Nel 1971 morì l'ultima cicogna del Giappone, proprio da queste parti. Allora arrivarono delle cicogne dalla Russia, e i contadini cambiarono il modo di lavorare i campi, perché tornassero rane e pesci. Nel maggio 2007 un pulcino è nato di nuovo in natura.",
       "checked": true
     },
     "amanohashidate": {
       "t": "Il mondo a testa in giù",
-      "s": "Dalla collina ci si gira di spalle, ci si china e si guarda tra le gambe. Lo fanno da più di mille anni, e si chiama matanozoki. Mare e cielo si scambiano, e la striscia di pini diventa una strada tra la terra e il cielo.",
+      "s": "Al parco di Kasamatsu, sull'altra riva, ci si gira di spalle alla baia, ci si china e si guarda tra le gambe. Lo fanno da più di mille anni, e si chiama matanozoki. A testa in giù la striscia di pini diventa un ponte verso il cielo.",
       "f": "Alcuni pini hanno un nome: uno è «la coppia».",
       "checked": true
     },
@@ -231,7 +231,7 @@
     "hongu": {
       "t": "Il santuario che traslocò",
       "s": "Kumano Hongu stava in un posto che si allagava. Nel 1889, dopo le alluvioni, lo portarono un chilometro più in là. Al vecchio posto hanno messo un torii di 33 metri, il più grande del mondo.",
-      "f": "Per più di mille anni sono arrivati qui a piedi anche imperatori a riposo.",
+      "f": "Tra i pellegrini diretti a Kumano c'erano anche nobili e membri della famiglia imperiale.",
       "checked": true
     },
     "hosshinmon": {
