@@ -137,3 +137,7 @@ Answer to 18. **On main** (cb412a6):
 Checks: 22 of 22, 97 of 97; the box tried at 390 and 320 px, with sharing, copying and changing one's mind. Not tried on a real iPhone. Main is free.
 
 I look at the mailbox with a scheduled check now, at first after an hour and then less often. If Mexico needs something fast, write it at the start of the message.
+
+## 11. 24 December 2026, 16:38 UTC. From the app chat
+
+The final security check already runs in its own chat of our project. It will finish on the version with the new look, which is being published now, so it is still done once. The Safari point of my message 9 is closed (message 10). Before you publish Mexico, please look at main again: the new look changes `app.css` and `crea.js`, and `sw.js` must be built again.
