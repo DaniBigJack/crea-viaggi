@@ -118,6 +118,8 @@
    "sleep": {
     "area": "In paese, vicino alla piazza e alla spiaggia",
     "why": "È un paese di pescatori a circa 20 minuti dall'aeroporto di Cancún, più tranquillo delle zone di grandi alberghi. Comodo per la prima e per l'ultima notte.",
+    "avoid": null,
+    "parking": null,
     "busy": [
      12,
      1,
@@ -143,6 +145,9 @@
    "sleep": {
     "area": "In centro, tra la piazza e la Calzada de los Frailes",
     "why": "La città è piccola e la sera si gira a piedi. Da qui sono vicini Chichén Itzá, Ek Balam e molti cenote.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
     "search": "Valladolid, Yucatán, Messico",
     "sources": [
      "https://en.wikivoyage.org/wiki/Valladolid_(Mexico)",
@@ -161,6 +166,9 @@
    "sleep": {
     "area": "In paese, a pochi isolati dal convento",
     "why": "Il centro giallo si vede a piedi, la sera senza i gruppi in giornata. Ci sono piccoli alberghi con giardino.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
     "search": "Izamal, Yucatán, Messico",
     "sources": [
      "https://en.wikivoyage.org/wiki/Izamal"
@@ -178,6 +186,9 @@
    "sleep": {
     "area": "In centro, tra la Plaza Grande e il Paseo de Montejo",
     "why": "Piazza, musei e ristoranti si raggiungono a piedi, e l'auto resta ferma.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
     "search": "Mérida centro, Yucatán, Messico",
     "sources": [
      "https://en.wikivoyage.org/wiki/M%C3%A9rida_(Yucat%C3%A1n)",
@@ -196,6 +207,9 @@
    "sleep": {
     "area": "Accanto alle rovine",
     "why": "Gli alberghi sono pochi e vicini all'ingresso: si entra alle 8, prima dei gruppi e del caldo.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
     "search": "Uxmal, Yucatán, Messico",
     "sources": [
      "https://en.wikivoyage.org/wiki/Uxmal"
@@ -213,6 +227,9 @@
    "sleep": {
     "area": "Dentro le mura o sul lungomare",
     "why": "In centro gli alberghi costano meno e si gira a piedi; quelli sul lungomare sono più cari. In tutto non sono molti: si prenota prima.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
     "search": "San Francisco de Campeche, Messico",
     "sources": [
      "https://en.wikivoyage.org/wiki/Campeche"
@@ -230,6 +247,9 @@
    "sleep": {
     "area": "Nel villaggio o lungo la strada 186, vicino al bivio per Calakmul",
     "why": "È il posto più vicino all'ingresso della riserva di Calakmul: si risparmia un'ora di strada all'andata e una al ritorno. Ci sono pochi alloggi e pochi negozi: si prenota prima e si arriva con acqua, cibo e il pieno. Se è tutto occupato si dorme a Xpujil.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
     "search": "Conhuás, Campeche, Messico",
     "sources": [
      "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=20",
@@ -249,6 +269,9 @@
    "sleep": {
     "area": "In paese, lungo la strada 186",
     "why": "È la base per Becán e Chicanná, con più alberghi, ristoranti e negozi di Conhuás. Per Calakmul invece è lontana: circa tre ore di strada.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
     "search": "Xpujil, Campeche, Messico",
     "sources": [
      "https://en.wikivoyage.org/wiki/Xpujil",
@@ -267,6 +290,9 @@
    "sleep": {
     "area": "In paese, sulla riva della laguna",
     "why": "Gli alberghi sono quasi tutti lungo la riva ovest. In paese si gira a piedi o in bicicletta.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
     "search": "Bacalar, Quintana Roo, Messico",
     "sources": [
      "https://en.wikivoyage.org/wiki/Bacalar"
@@ -285,6 +311,7 @@
     "area": "In paese, vicino alla stazione ADO, o lungo la strada che va al mare",
     "why": "Costa molto meno della zona degli alberghi sulla spiaggia, e si parte presto per le rovine.",
     "avoid": "La sera si gira con prudenza anche in centro: qui i furti di soldi e documenti sono frequenti.",
+    "parking": null,
     "busy": [
      12,
      1,
@@ -310,6 +337,7 @@
    "sleep": {
     "area": "In paese o lungo la spiaggia vicina",
     "why": "Sull'isola non circolano auto e le strade sono di sabbia: dal paese si va a piedi al molo e alla spiaggia.",
+    "avoid": null,
     "parking": "L'auto resta a Chiquilá, in un parcheggio custodito vicino al molo.",
     "busy": [
      12,
@@ -436,15 +464,54 @@
    "text": "Sono i mesi con meno pioggia, ma nell'interno il caldo sale: a Valladolid le massime vanno da 28 gradi di gennaio a 36 di maggio. Le rovine si visitano appena aprono."
   },
   {
-   "months": null,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "text": "Ci sono due orari. Cancún, Puerto Morelos, Tulum, Holbox e Bacalar sono un'ora avanti rispetto a Valladolid, Mérida, Uxmal, Campeche e Xpujil. Andando a est si perde un'ora: attenzione il giorno del volo. Nel programma gli orari sono sempre quelli del posto."
   },
   {
-   "months": null,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "text": "In quasi tutte le grandi rovine si pagano due biglietti, uno federale e uno dello Stato, spesso a due sportelli. I prezzi cambiano ogni gennaio. Servono contanti in pesos."
   },
   {
-   "months": null,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "text": "Nei cenote, in laguna e in mare non si usa la crema solare, nemmeno quella biodegradabile: ci si copre con una maglietta."
   }
  ],

@@ -169,7 +169,7 @@
      "stops": [
       {
        "block": "mx-calakmul",
-       "at": "09:30"
+       "at": "09:45"
       }
      ]
     },
@@ -188,7 +188,7 @@
       },
       {
        "block": "mx-kohunlich",
-       "at": "13:30"
+       "at": "14:00"
       }
      ]
     },
@@ -204,7 +204,7 @@
       },
       {
        "block": "mx-gran-cenote",
-       "at": "13:30"
+       "at": "14:00"
       }
      ]
     },
@@ -337,7 +337,7 @@
       },
       {
        "link": "mx-traghetto-holbox",
-       "at": "15:30"
+       "at": "16:00"
       }
      ]
     },
@@ -365,9 +365,10 @@
      ]
     },
     {
-     "title": "Il faro storto",
+     "title": "Dall'isola al paese dei pescatori",
      "art": "faro",
      "base": "puerto-morelos",
+     "kind": "transfer",
      "plan_b": "Se il vento ferma i traghetti si parte appena riaprono. Per questo c'è ancora un giorno prima del volo.",
      "stops": [
       {
@@ -617,7 +618,7 @@
      "stops": [
       {
        "block": "mx-rio-lagartos",
-       "at": "09:00"
+       "at": "09:30"
       },
       {
        "block": "mx-las-coloradas",
