@@ -48,15 +48,23 @@ document.addEventListener('click', e => {
 // Il contorno arancio dice dov'è la tastiera: chi tocca con il dito non ne ha bisogno
 addEventListener('pointerdown', e => document.documentElement.classList.toggle('tocco', e.pointerType === 'touch'), true);
 addEventListener('keydown', () => document.documentElement.classList.remove('tocco'), true);
+// Un link con i viaggi (vedi sotto) incollato dove l'app è già aperta cambia solo la fine dell'indirizzo: si riparte da capo, così li si trova
+addEventListener('hashchange', e => { if (location.hash.startsWith('#trasloco=')) { e.stopImmediatePropagation(); location.reload(); } });
 
 // Senza indirizzo si aprono le sei domande (crea.js). Con ?v=<viaggio> si apre un viaggio creato (viaggi.js), con ?t=<id> un viaggio finito d'esempio, con ?daniele la pagina di Daniele (daniele.js), con ?privacy quella sulla privacy (privacy.js).
 // window.pronta: finisce quando la pagina è pronta (o ha detto che cosa non va). pwa.js aspetta questo momento per salvare l'app sul telefono
-window.pronta = (function () {
+window.pronta = (function apri() {
   const ESEMPI = { 'albania-sud': 'catalogo/albania-sud' };
   const avviso = (t, p) => { document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
   // async = false: i file si scaricano tutti insieme ma si eseguono nell'ordine in cui sono scritti, e l'ordine conta
   const carica = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.async = false; s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
   const inFila = L => Promise.all(L.map(carica));
+  // Chi arriva dal vecchio indirizzo dell'app porta con sé i suoi viaggi, dopo #trasloco= (trasloco.js). Prima si toglie tutto dall'indirizzo, perché ci sono anche le chiavi, poi si mette al suo posto e si parte
+  const [trasloco, pacco, resto] = location.hash.match(/^#trasloco=([\w-]*)~?(.*)$/) || [];
+  if (trasloco) {
+    history.replaceState(null, '', location.pathname + location.search + (resto && '#' + resto));
+    return carica('trasloco.js').then(() => Trasloco.metti(pacco, localStorage)).then(n => { temaSet(temaGet()); if (n) Trasloco.avviso(n); }).catch(e => console.error(e)).then(apri);
+  }
   // Si comincia a scaricare quello che servirà fra poco, senza aspettare che tocchi a lui. "poi" = dopo il resto
   const presto = (L, poi) => L.forEach(href => document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: /\.css$/.test(href) ? 'style' : 'script', href, fetchPriority: poi ? 'low' : 'auto' })));
   // I quattro caratteri e lo stile del libro servono solo dentro un viaggio

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- La paginetta che resta al vecchio indirizzo: porta nel nuovo, con lo stesso viaggio e con quello che il telefono teneva qui. La prepara strumenti/pubblica.js, che mette gli indirizzi al posto di __NUOVO__ e __QUI__. Serve anche da 404.html, quindi i link sono interi -->
+<html lang="it" data-nuovo="__NUOVO__" data-qui="__QUI__">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>I Viaggi di Daniele</title>
+<meta name="description" content="Il viaggio giorno per giorno: programma, mappa, dove dormire e le storie dei luoghi. Si apre subito, senza scaricare niente.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="I Viaggi di Daniele"><meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Il viaggio, giorno per giorno"><meta property="og:description" content="Programma, mappa, dove dormire e le storie dei luoghi. Si apre subito, senza scaricare niente.">
+<meta property="og:image" content="__NUOVO__icons/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c4a66">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:1.05rem/1.5 system-ui,-apple-system,sans-serif;background:light-dark(#f3f7f9,#0f2230);color:light-dark(#1b2b35,#e8f0f4)}
+main{max-width:26rem;padding:max(24px,env(safe-area-inset-top)) 20px 32px}
+h1{font-size:1.45rem;line-height:1.25;margin:0 0 .5rem}
+p{margin:0 0 1rem}
+ol{margin:0 0 1rem;padding-left:1.3rem}
+li{margin-bottom:.4rem}
+.b{display:block;box-sizing:border-box;width:100%;min-height:52px;padding:14px;border:0;border-radius:14px;background:#b8480f;color:#fff;font:700 1.05rem system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.b.due{background:transparent;color:inherit;border:2px solid currentColor}
+.b:focus-visible{outline:3px solid light-dark(#1c4a66,#fff);outline-offset:3px}
+.poco{font-size:.92rem;opacity:.85}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div id="vai"><h1>Ti porto al tuo viaggio…</h1><p>L'app ha un indirizzo nuovo. Se non si apre da sola, <a id="link" href="__NUOVO__">aprila da qui</a>.</p></div>
+  <div id="icona" hidden>
+    <h1>L'app ha un indirizzo nuovo</h1>
+    <p>I tuoi viaggi e le tue spunte vengono con te.</p>
+    <p><a class="b" id="apri" href="__NUOVO__">Apri i miei viaggi</a></p>
+    <p>Questa icona continua a funzionare, ma passa sempre da qui. Quando vuoi, cambiala:</p>
+    <div id="iphone" hidden>
+      <ol><li>Tocca «Copia il mio link».</li><li>Apri Safari e incollalo in alto, dove si scrive l'indirizzo.</li><li>Tocca Condividi, poi «Aggiungi alla schermata Home».</li><li>Cancella questa icona.</li></ol>
+      <p><button class="b due" id="copia" type="button">Copia il mio link</button></p>
+      <p class="poco" id="nota" role="status">Il link è solo per te: dentro ci sono i tuoi viaggi.</p>
+      <p class="poco">Nell'icona nuova spunte e timbri ripartono da zero: cambiala prima di partire, o a viaggio finito.</p>
+    </div>
+    <ol id="android" hidden><li>Tocca «Apri i miei viaggi».</li><li>In un viaggio, in Info, cerca «Mettilo sul telefono».</li><li>Cancella questa icona.</li></ol>
+  </div>
+  <noscript><p><a href="__NUOVO__">Apri l'app al nuovo indirizzo</a></p></noscript>
+</main>
+<script src="__QUI__passa.js"></script>
+</body>
+</html>

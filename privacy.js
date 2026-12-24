@@ -6,6 +6,8 @@ const box = document.getElementById('crea'), P = window.PARTNER;
 const TITOLARE = 'Daniele Giaccone', EMAIL = 'danielegiaccone02@gmail.com', scrivi = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
 const fuori = (url, t) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 const lista = L => `<ul class="tips">${L.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul>`;
+// Chi tiene in linea l'app si capisce dall'indirizzo: durante un cambio la stessa pagina dice il vero nel vecchio posto e nel nuovo. Su un computer di prova vale quello di oggi, GitHub
+const GITHUB = /(^|\.)(github\.io|localhost)$|^127\./.test(location.hostname);
 const servizi = L => L.map(([chi, quando, che, url, dove]) => `<li><b>${chi}</b><p>${quando}</p><p class="small mute">${che} ${fuori(url, dove)}</p></li>`).join('');
 
 box.innerHTML = `<div class="privacy">
@@ -47,7 +49,8 @@ ${lista([
 <h3>I servizi che l'app usa da sola</h3>
 <p>Ogni volta che il telefono chiede qualcosa a un sito, quel sito vede il tuo indirizzo IP (il numero con cui sei collegato a internet), l'ora e il tipo di browser. L'app ne usa cinque:</p>
 <ul class="servizi">${servizi([
-  ['GitHub', 'Quando apri o aggiorni l\'app. È il posto dove stanno le pagine e le foto.', 'La prima volta che apri il link di un viaggio riceve anche il codice del viaggio. Registra gli indirizzi IP per motivi di sicurezza.', 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'Privacy di GitHub'],
+  GITHUB ? ['GitHub', 'Quando apri o aggiorni l\'app. È il posto dove stanno le pagine e le foto.', 'La prima volta che apri il link di un viaggio riceve anche il codice del viaggio. Registra gli indirizzi IP per motivi di sicurezza.', 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'Privacy di GitHub']
+    : ['Google (Firebase Hosting)', 'Quando apri o aggiorni l\'app. È il posto dove stanno le pagine e le foto.', 'La prima volta che apri il link di un viaggio riceve anche il codice del viaggio. Tiene gli indirizzi IP per qualche mese, per scoprire gli abusi.', 'https://firebase.google.com/support/privacy', 'Privacy di Firebase'],
   ['Google (Firestore)', 'Quando apri l\'app e quando crei, apri' + (window.CAMBIA ? ', cambi' : '') + ' o cancelli un viaggio.', 'Riceve il codice del viaggio e i dati scritti qui sopra.', 'https://firebase.google.com/support/privacy', 'Privacy di Firebase'],
   ['OpenFreeMap', 'Quando apri la mappa.', 'Riceve quale zona della mappa stai guardando, non dove sei. È un servizio ungherese che passa da Cloudflare, un\'azienda degli Stati Uniti.', 'https://openfreemap.org/privacy/', 'Privacy di OpenFreeMap'],
   ['Amazon (Terrain Tiles)', 'Solo se sulla mappa tocchi «3D».', 'Riceve quale zona della mappa stai guardando.', 'https://aws.amazon.com/privacy/', 'Privacy di Amazon Web Services'],
@@ -75,7 +78,7 @@ ${lista([
 <h3>Perché usiamo questi dati</h3>
 <p>Per creare il viaggio, riaprirlo, mandarlo a chi parte con te, rispondere se scrivi a Daniele e migliorare i viaggi. Non li vendiamo e non li usiamo per la pubblicità. Creare un viaggio è una tua scelta: domande e proposte funzionano anche senza. Le proposte le calcola il telefono con regole uguali per tutti.</p>
 <p>La legge chiede di dire anche su che base li usiamo (articolo 6 del GDPR). Creare e riaprire il viaggio e rispondere ai messaggi servono a darti quello che hai chiesto (lettera b). Le copie di sicurezza e l'elenco dei viaggi che Daniele guarda per migliorarli sono un suo interesse legittimo (lettera f): puoi opporti scrivendo all'email qui sotto.</p>
-<p>GitHub, Google, Amazon e Cloudflare sono aziende degli Stati Uniti, e i dati possono arrivare lì. Tutte e quattro dichiarano di seguire il ${fuori('https://www.dataprivacyframework.gov/', 'Data Privacy Framework')}, l'accordo con cui l'Unione Europea considera protetti i dati mandati alle aziende che lo seguono. WhatsApp in Europa è di WhatsApp Ireland, del gruppo Meta: anche i suoi dati possono arrivare negli Stati Uniti, con le sue regole.</p>
+<p>${GITHUB ? 'GitHub, Google' : 'Google'}, Amazon e Cloudflare sono aziende degli Stati Uniti, e i dati possono arrivare lì. Tutte e ${GITHUB ? 'quattro' : 'tre'} dichiarano di seguire il ${fuori('https://www.dataprivacyframework.gov/', 'Data Privacy Framework')}, l'accordo con cui l'Unione Europea considera protetti i dati mandati alle aziende che lo seguono. WhatsApp in Europa è di WhatsApp Ireland, del gruppo Meta: anche i suoi dati possono arrivare negli Stati Uniti, con le sue regole.</p>
 
 <h3>I tuoi diritti</h3>
 <p>Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l'uso o di opporti. Scrivi a ${scrivi}: la risposta arriva entro un mese. Nel database non c'è il tuo nome: per trovare il tuo viaggio serve il suo link.</p>

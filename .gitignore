@@ -7,3 +7,5 @@ CLAUDE.md
 node_modules/
 firestore-debug.log
 firebase-debug.log
+# Le cartelle pronte da mettere in linea, fatte da strumenti/pubblica.js
+strumenti/uscita/

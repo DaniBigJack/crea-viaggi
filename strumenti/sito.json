@@ -1,6 +1,8 @@
 {
-  "leggimi": "L'indirizzo del sito sta solo qui. Dopo averlo cambiato: node strumenti/pagine.js, poi build.ps1. pagine: true mette in linea le pagine per Google (cartella viaggi/), false le toglie. google: il codice che da' Search Console con il metodo 'file HTML', per esempio google1234567890abcdef.html, oppure vuoto. Le regole sono in STATO-APP.md, 'Pages for Google'.",
+  "leggimi": "L'indirizzo del sito sta solo qui. Dopo averlo cambiato: node strumenti/pagine.js, poi build.ps1. pagine: true mette in linea le pagine per Google (cartella viaggi/), false le toglie. google: il codice che da' Search Console con il metodo 'file HTML', per esempio google1234567890abcdef.html, oppure vuoto. vecchio e firebase servono solo per cambiare indirizzo: vecchio e' quello di prima, firebase il nome del sito in Firebase Hosting. Le regole sono in STATO-APP.md, 'Pages for Google' e 'If the app moves to another address'.",
   "indirizzo": "https://danibigjack.github.io/crea-viaggi/",
+  "vecchio": "",
+  "firebase": "",
   "pagine": false,
   "google": ""
 }
