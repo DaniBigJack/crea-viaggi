@@ -163,6 +163,14 @@
       ]
     }
   ],
+  "prices": {
+    "high": [1, 2, 12],
+    "car": {"eur": [50, 98], "sources": ["https://thenaturestrail.com/south-island-trip-cost.php", "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html", "https://www.newzealandatoz.com/nz-14-day-south-island", "https://lifetimes.co.nz/blog/trip-planning/how-much-does-a-trip-to-new-zealand-really-cost-per-day-per-itinerary-breakdown", "https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/"], "checked_at": "2026-12-24"},
+    "car_big": {"eur": [77, 131], "sources": ["https://thenaturestrail.com/south-island-trip-cost.php", "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html"], "checked_at": "2026-12-24"},
+    "fuel": {"eur": 1.48, "sources": ["https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-statistics-and-modelling/energy-statistics/weekly-fuel-price-monitoring/price-for-fuel-response-support"], "checked_at": "2026-12-24"},
+    "food": {"eur": 42, "sources": ["https://thenaturestrail.com/south-island-trip-cost.php", "https://www.newzealandatoz.com/nz-14-day-south-island", "https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/"], "checked_at": "2026-12-24"},
+    "bed": {"eur": [86, 114], "sources": ["https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html", "https://lifetimes.co.nz/blog/trip-planning/how-much-does-a-trip-to-new-zealand-really-cost-per-day-per-itinerary-breakdown", "https://newzealandatoz.com/nz-accommodation-prices", "https://thenaturestrail.com/south-island-trip-cost.php"], "checked_at": "2026-12-24"}
+  },
   "bases": [
     {
       "id": "christchurch",
@@ -171,6 +179,7 @@
         -43.5312,
         172.6273
       ],
+      "bed": {"eur": [94, 126], "sources": ["https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/", "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Il centro, vicino all'Arts Centre",
         "why": "Giardino botanico, Arts Centre e galleria d'arte sono a pochi passi l'uno dall'altro. La scelta è grande: ostelli, motel, bed and breakfast e appartamenti.",
@@ -243,6 +252,7 @@
         -42.7156,
         170.9681
       ],
+      "bed": {"eur": [73, 98], "sources": ["https://newzealandatoz.com/nz-accommodation-prices", "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "In centro, intorno a Revell Street",
         "why": "È la vecchia via principale, nata con la corsa all'oro. Da qui si vede a piedi quasi tutto.",
@@ -297,6 +307,7 @@
         -45.0311,
         168.6625
       ],
+      "bed": {"eur": [106, 141], "sources": ["https://newzealandatoz.com/nz-accommodation-prices", "https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "In centro, o poco fuori se si cerca silenzio",
         "why": "Il centro è piccolo e si gira a piedi, ma i locali restano aperti fino a tardi: in mezzo si sente il rumore.",
@@ -369,6 +380,7 @@
         -43.734,
         170.096
       ],
+      "bed": {"eur": [107, 143], "sources": ["https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/", "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Aoraki / Mount Cook Village",
         "why": "Si dorme già dentro le montagne, con tanti sentieri intorno al villaggio. Se è pieno si cerca a Twizel, a circa un'ora.",

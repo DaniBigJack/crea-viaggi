@@ -111,6 +111,7 @@
       "vehicle": "4x4",
       "airport": "KEF",
       "budget_day_eur": null,
+      "car_extra": {"eur": 42, "sources": ["https://www.gocampers.is/guides/money/parking-fees-iceland/", "https://www.vatnajokulsthjodgardur.is/en/pricelist", "https://ust.is/english/visiting-iceland/protected-areas/south/kerlingarfjoll/access-and-services/", "https://www.icelandtours.is/travel-guide/parking-in-iceland/"], "checked_at": "2026-12-24"},
       "days": [
         {
           "title": "Crateri e la prima grotta di lava",

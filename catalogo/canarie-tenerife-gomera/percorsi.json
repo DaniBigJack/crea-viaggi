@@ -25,6 +25,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 14, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {
@@ -132,6 +133,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 0, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {
@@ -220,6 +222,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 0, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm", "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {
@@ -363,6 +366,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 70, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {
@@ -474,6 +478,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 0, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm", "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {
@@ -653,6 +658,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 70, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {
@@ -758,6 +764,7 @@
       "vehicle": "car",
       "airport": "TFS",
       "budget_day_eur": null,
+      "car_extra": {"eur": 70, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
       "days": [
         {

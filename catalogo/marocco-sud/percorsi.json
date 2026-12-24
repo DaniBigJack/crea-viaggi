@@ -18,6 +18,7 @@
       "vehicle": "car",
       "airport": "RAK",
       "budget_day_eur": null,
+      "car_extra": {"eur": 36, "sources": ["https://top10marrakech.com/marrakech-parking-guide/", "https://www.machupicchu.org/essaouira-guide-2026-moroccos-windswept-atlantic-port.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
       "days": [
         {
@@ -137,6 +138,7 @@
       "vehicle": "car",
       "airport": "RAK",
       "budget_day_eur": null,
+      "car_extra": {"eur": 31, "sources": ["https://top10marrakech.com/marrakech-parking-guide/"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, alberghi e campo nel deserto.",
       "days": [
         {
@@ -301,6 +303,7 @@
       "vehicle": "car",
       "airport": "RAK",
       "budget_day_eur": null,
+      "car_extra": {"eur": 23, "sources": ["https://top10marrakech.com/marrakech-parking-guide/", "https://www.machupicchu.org/essaouira-guide-2026-moroccos-windswept-atlantic-port.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, alberghi e campo nel deserto.",
       "days": [
         {
@@ -528,6 +531,7 @@
       "vehicle": "car",
       "airport": "RAK",
       "budget_day_eur": null,
+      "car_extra": {"eur": 26, "sources": ["https://top10marrakech.com/marrakech-parking-guide/", "https://www.machupicchu.org/essaouira-guide-2026-moroccos-windswept-atlantic-port.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
       "days": [
         { "title": "Arrivo a Marrakech", "art": "medina", "base": "marrakech", "kind": "arrival", "stops": [] },
@@ -548,6 +552,7 @@
       "vehicle": "car",
       "airport": "RAK",
       "budget_day_eur": null,
+      "car_extra": {"eur": 21, "sources": ["https://top10marrakech.com/marrakech-parking-guide/"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
       "days": [
         { "title": "Arrivo a Marrakech", "art": "medina", "base": "marrakech", "kind": "arrival", "stops": [] },

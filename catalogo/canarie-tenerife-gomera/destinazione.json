@@ -118,6 +118,13 @@
       "checked_at": "2026-12-24"
     }
   ],
+  "prices": {
+    "high": [1, 2, 7, 8, 12],
+    "car": {"eur": 39, "sources": ["https://gotripzi.com/destinations/tenerife-es/cost", "https://www.tourlane.com/europe/spain/travel-cost-tenerife/", "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm", "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"], "checked_at": "2026-12-24"},
+    "car_big": {"eur": 51, "sources": ["https://www.tourlane.com/europe/spain/travel-cost-tenerife/", "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"], "checked_at": "2026-12-24"},
+    "fuel": {"eur": 1.46, "sources": ["https://rtvc.es/gasolina-gasoleo-bajan-mas-caros-hace-un-ano-3-diciembre-2026/"], "checked_at": "2026-12-24"},
+    "food": {"eur": 37, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm", "https://gotripzi.com/destinations/tenerife-es/cost"], "checked_at": "2026-12-24"}
+  },
   "bases": [
     {
       "id": "los-cristianos",
@@ -126,6 +133,7 @@
         28.0524,
         -16.716
       ],
+      "bed": {"eur": [74, 87], "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm", "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_Tenerife_2025_EN.pdf"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "In paese, tra il porto e la spiaggia",
         "why": "Un paese vero sul mare, dove tutto si gira a piedi. L'aeroporto è a meno di mezz'ora e le navi per La Gomera partono da qui. È sulla costa sud, la più calda e asciutta.",
@@ -147,6 +155,7 @@
         28.4141,
         -16.548
       ],
+      "bed": {"eur": [75, 89], "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm", "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_Tenerife_2025_EN.pdf"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Nella parte vecchia, vicino al porto",
         "why": "Vicoli, piazze e il mare a pochi passi. Il nord è più verde e più fresco del sud. È comodo per La Orotava, Icod e Garachico.",
@@ -167,6 +176,7 @@
         28.4886,
         -16.314
       ],
+      "bed": {"eur": [85, 99], "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm", "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_Tenerife_2025_EN.pdf"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Nel centro storico",
         "why": "Si esce di casa e si è già tra i palazzi antichi, senza auto. È vicina ai boschi di Anaga. Fa più fresco che sul mare: la sera serve una giacca.",
@@ -188,6 +198,7 @@
         28.0906,
         -17.1116
       ],
+      "bed": {"eur": 65, "sources": ["https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm", "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_La%20Gomera_2025.pdf"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "In paese, vicino al porto",
         "why": "Le navi arrivano qui e tutto è a pochi passi: la torre, la chiesa e la spiaggia.",
@@ -209,6 +220,7 @@
         28.1629,
         -17.1985
       ],
+      "bed": {"eur": 69, "sources": ["https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm", "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_La%20Gomera_2025.pdf"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Lungo la valle",
         "why": "Una valle verde e silenziosa, comoda per il bosco di El Cedro e per il nord dell'isola.",
@@ -229,6 +241,7 @@
         28.0926,
         -17.3357
       ],
+      "bed": {"eur": 75, "sources": ["https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm", "https://investigacion.turismodeislascanarias.com/sites/default/files/2026-03/Promotur_municipios_La%20Gomera_2025.pdf"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Vicino al mare, a Vueltas, La Playa o La Calera",
         "why": "Vueltas è intorno al porto, con la spiaggia più riparata e molti ristoranti. La Playa e La Calera sono accanto alla spiaggia più lunga, quella del tramonto.",

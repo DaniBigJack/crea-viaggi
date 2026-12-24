@@ -109,6 +109,14 @@
    ]
   }
  ],
+  "prices": {
+    "high": [1, 2, 3, 4, 12],
+    "car": {"eur": 51, "sources": ["https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta", "https://thetraveler.org/yucatan-peninsula-road-trip-guide-cenotes-ruins-beaches/", "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm"], "checked_at": "2026-12-24"},
+    "car_big": {"eur": 72, "sources": ["https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta", "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm"], "checked_at": "2026-12-24"},
+    "fuel": {"eur": 1.19, "sources": ["https://www.poresto.com/quintana-roo/2026/8/4/quintana-roo-continua-con-gasolina-y-diesel-entre-los-mas-caros-de-mexico.html"], "checked_at": "2026-12-24"},
+    "food": {"eur": 36, "sources": ["https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm", "https://www.voyagemexique.info/en/yucatan-travel-budget/"], "checked_at": "2026-12-24"},
+    "bed": {"eur": [43, 62], "sources": ["https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm", "https://www.voyagemexique.info/en/yucatan-travel-budget/"], "checked_at": "2026-12-24"}
+  },
  "bases": [
   {
    "id": "puerto-morelos",
@@ -117,6 +125,7 @@
     20.8478,
     -86.8755
    ],
+   "bed": {"eur": [73, 105], "sources": ["https://tulum.gob.mx/Transparenciaftp/2026/Turismo/Art77/XIV/2do%20Trim/ART%2077%20FRACCI%c3%93N%20XIV_C.2%20SEMANA%201%202DO%20TRIMESTRE%20REPORTE%20TURISTICO-SEDETUR.pdf", "https://cancuntripinsider.com/guides/puerto-morelos/puerto-morelos-hotels"], "checked_at": "2026-12-24"},
    "sleep": {
     "area": "In paese, vicino alla piazza e alla spiaggia",
     "why": "È un paese di pescatori a circa 20 minuti dall'aeroporto di Cancún, più tranquillo delle zone di grandi alberghi. Comodo per la prima e per l'ultima notte.",
@@ -144,6 +153,7 @@
     20.6896,
     -88.2017
    ],
+   "bed": {"eur": [40, 57], "sources": ["https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm", "https://www.voyagemexique.info/en/yucatan-travel-budget/"], "checked_at": "2026-12-24"},
    "timezone": "America/Merida",
    "sleep": {
     "area": "In centro, tra la piazza e la Calzada de los Frailes",
@@ -187,6 +197,7 @@
     20.967,
     -89.6237
    ],
+   "bed": {"eur": [50, 71], "sources": ["https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm", "https://www.voyagemexique.info/en/yucatan-travel-budget/"], "checked_at": "2026-12-24"},
    "timezone": "America/Merida",
    "sleep": {
     "area": "In centro, tra la Plaza Grande e il Paseo de Montejo",
@@ -251,6 +262,7 @@
     18.545,
     -89.93
    ],
+   "bed": {"eur": 61, "sources": ["https://www.cabanas-calakmul.com/calakmul-cabins.php", "https://www.machupicchu.org/how-to-visit-calakmul-campeche-2026-complete-logistics-guide.htm"], "checked_at": "2026-12-24"},
    "timezone": "America/Merida",
    "sleep": {
     "area": "Nel villaggio o lungo la strada 186, vicino al bivio per Calakmul",
@@ -296,6 +308,7 @@
     18.678,
     -88.389
    ],
+   "bed": {"eur": [61, 87], "sources": ["https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm", "https://www.voyagemexique.info/en/yucatan-travel-budget/", "https://tulum.gob.mx/Transparenciaftp/2026/Turismo/Art77/XIV/2do%20Trim/ART%2077%20FRACCI%c3%93N%20XIV_C.2%20SEMANA%201%202DO%20TRIMESTRE%20REPORTE%20TURISTICO-SEDETUR.pdf"], "checked_at": "2026-12-24"},
    "sleep": {
     "area": "In paese, sulla riva della laguna",
     "why": "Gli alberghi sono quasi tutti lungo la riva ovest. In paese si gira a piedi o in bicicletta.",
@@ -316,6 +329,7 @@
     20.2115,
     -87.464
    ],
+   "bed": {"eur": [65, 94], "sources": ["https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm", "https://www.voyagemexique.info/en/yucatan-travel-budget/", "https://tulum.gob.mx/Transparenciaftp/2026/Turismo/Art77/XIV/2do%20Trim/ART%2077%20FRACCI%c3%93N%20XIV_C.2%20SEMANA%201%202DO%20TRIMESTRE%20REPORTE%20TURISTICO-SEDETUR.pdf"], "checked_at": "2026-12-24"},
    "sleep": {
     "area": "In paese, vicino alla stazione ADO, o lungo la strada che va al mare",
     "why": "Costa molto meno della zona degli alberghi sulla spiaggia, e si parte presto per le rovine.",
@@ -343,6 +357,7 @@
     21.5225,
     -87.379
    ],
+   "bed": {"eur": [77, 110], "sources": ["https://www.voyagemexique.info/en/yucatan-travel-budget/", "https://vibesite-1i9.pages.dev/blog/best-hotels-holbox/", "https://tulum.gob.mx/Transparenciaftp/2026/Turismo/Art77/XIV/2do%20Trim/ART%2077%20FRACCI%c3%93N%20XIV_C.2%20SEMANA%201%202DO%20TRIMESTRE%20REPORTE%20TURISTICO-SEDETUR.pdf"], "checked_at": "2026-12-24"},
    "sleep": {
     "area": "In paese o lungo la spiaggia vicina",
     "why": "Sull'isola non circolano auto e le strade sono di sabbia: dal paese si va a piedi al molo e alla spiaggia.",

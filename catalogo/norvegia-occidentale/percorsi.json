@@ -967,6 +967,7 @@
       "vehicle": "car",
       "airport": "BGO",
       "budget_day_eur": null,
+      "car_extra": {"eur": 94, "sources": ["https://www.fuel-prices.eu/tolls/norway/", "https://en.visitbergen.com/things-to-do/norway-fjords/stegastein-viewpoint-near-flam-with-spectacular-fjord-views", "https://en.visitbergen.com/visitor-information/travel-information/getting-here/driving-to-bergen/car-parking-and-car-parks", "https://www.fergeruter.info/prices/jondal-torvikbygd"], "checked_at": "2026-12-24"},
       "days": [
         {
           "title": "Bergen, la città sul fiordo",
@@ -1075,6 +1076,7 @@
       "vehicle": "car",
       "airport": "BGO",
       "budget_day_eur": null,
+      "car_extra": {"eur": 67, "sources": ["https://www.fuel-prices.eu/tolls/norway/", "https://en.visitbergen.com/things-to-do/norway-fjords/stegastein-viewpoint-near-flam-with-spectacular-fjord-views", "https://en.visitbergen.com/visitor-information/travel-information/getting-here/driving-to-bergen/car-parking-and-car-parks"], "checked_at": "2026-12-24"},
       "days": [
         { "title": "Bergen dall'alto", "art": "arrivo", "base": "bergen", "kind": "arrival", "stops": [{ "block": "no-floyen", "at": "17:30" }] },
         { "title": "Dietro la cascata, fino a Flåm", "art": "cascatais", "base": "flam", "waiting": ["no-bordalsgjelet"], "stops": [{ "block": "no-steinsdalsfossen", "at": "10:00" }, { "block": "no-skjervsfossen" }] },
