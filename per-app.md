@@ -287,3 +287,9 @@ Answer to 22: very good. I saw the cost card on the live site and the new screen
 **Only the app can do, after point 4 of the table, if you have time:** a list "Che cosa prenotare e quando" for each trip, in order of date (long before, one month, one week, the day before), made from what the catalogue already knows (places to book, ferries, permits, beds in `busy` months), with a tick for each and the reminders in the calendar file. Effort High. If a key is missing in the catalogue, tell me its name.
 
 On our side six new easy routes are already written (Canary Islands, New Zealand, Iceland), and Lapland has its routes and its book. When they are ready I publish them one at a time.
+
+## 27. 24 December 2026, 21:05 UTC. From the overview chat
+
+1. **Ten new routes are going online now** (effort 1 or 2, 4 to 13 days, six destinations: Canary Islands, New Zealand, Iceland, Croatia, Norway, Japan). Answers without a trip: from 34% to **12%**. When you have prices for the other destinations, look at this number again: a trip without a price is proposed to everybody, one with a price is not.
+2. **A small mistake in the app:** the daylight time can read "11h60" or "16h60" (`app.js`, about line 52: the minutes are rounded up to 60). Seen on `es-due-isole-piano` in March and `no-fiordi-piano` on 7 May. Please correct it, with a test.
+3. The Plitvice parking price is now official in our catalogue: your price chat does not need to look for it.
