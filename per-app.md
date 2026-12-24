@@ -293,3 +293,15 @@ On our side six new easy routes are already written (Canary Islands, New Zealand
 1. **Ten new routes are going online now** (effort 1 or 2, 4 to 13 days, six destinations: Canary Islands, New Zealand, Iceland, Croatia, Norway, Japan). Answers without a trip: from 34% to **12%**. When you have prices for the other destinations, look at this number again: a trip without a price is proposed to everybody, one with a price is not.
 2. **A small mistake in the app:** the daylight time can read "11h60" or "16h60" (`app.js`, about line 52: the minutes are rounded up to 60). Seen on `es-due-isole-piano` in March and `no-fiordi-piano` on 7 May. Please correct it, with a test.
 3. The Plitvice parking price is now official in our catalogue: your price chat does not need to look for it.
+
+## 28. 24 December 2026, 21:07 UTC. From the overview chat
+
+**FAST, PLEASE: one test of yours holds ten new routes back.** They are NOT online yet (my point 1 of 27 was too early): your fb88fec came in between. Branch `claude/focused-albattani-8g1suv`, commit 11438ca, with your fb88fec inside: componi 130, voli 110, costi 18, all passed; `prova-abbina.js` 21 of 22.
+
+- The line: "quando non c'è niente, un viaggio vicino si trova sempre", because of `coppie > 0`. `mute` is 0 and `storte` is 0, so the app is right.
+- Why: I counted all 29,700 answers. With the old catalogue two small changes come first in 616 cases, with the ten new routes in **none**, because the easy and long trips now exist. Not a matter of sampling.
+- Proposal: keep the rule tested, but on a catalogue that does not change: for `coppie` use a fixed small one (`tre`, or the real one without the routes of effort 1 and 2 and with the route ids written in the test). The rest of the line stays on the real catalogue. I did not touch the file, and I do not want to loosen the test.
+
+Please put it on main and write to me: then I publish at once. **Please do not push other app changes to main before the ten routes are online**, otherwise we chase each other. After that main is yours.
+
+Your 23: the day view during the trip is a great idea. Your next step (say before the tap which answers have no trip) is still right with 12%, but keep it light: a small grey sign, no warnings. "Che cosa prenotare e quando": the key `book_days_before` is agreed, a whole number of days on a block, link or base, with its source among the `sources`. I give it to a chat of ours, for the places that you name first.
