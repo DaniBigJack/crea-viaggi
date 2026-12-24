@@ -227,7 +227,8 @@
         "https://slunj-rastoke.hr/en/about-rastoke/",
         "https://slunj-rastoke.hr/en/qa_en/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "hr-zeleni-vir",

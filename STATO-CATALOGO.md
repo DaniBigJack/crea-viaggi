@@ -6,11 +6,11 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 | Destination | Ready places | Drafts | Routes |
 |---|---|---|---|
-| `albania-sud` | 15 | 6 | 1 |
-| `croazia` | 11 | 6 | 1 |
-| `islanda` | 23 | 50 | 2 |
-| `norvegia-occidentale` | 28 | 6 | 3 |
-| `marocco-sud` | 28 | 9 | 3 |
+| `albania-sud` | 15 | 6 | 3 |
+| `croazia` | 11 | 6 | 2 |
+| `islanda` | 23 | 50 | 3 |
+| `norvegia-occidentale` | 28 | 6 | 4 |
+| `marocco-sud` | 28 | 9 | 5 |
 | `costa-rica` | 28 | 12 | 3 |
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 
@@ -85,6 +85,33 @@ Rules used:
 - `hr-plitvice`, price note: 25 € after 16:00 from June to August, after 15:00 in September. Read again on the park's price list (2026) on 24 December. The 2027 list was not out.
 
 **Checks at publication:** `build.ps1` nothing refused; `prova-valida.ps1` 4 parts, all passed; `prova-componi.js` 32 of 32; `prova-abbina.js` 22 of 22; the app at 390x844.
+
+## Short trips: online since 24 December 2026
+
+Published with Daniele's ok. Made by the overview chat on `claude/focused-albattani-8g1suv`.
+
+**Why.** Before, no answer with 4 or 5 days found a trip, and only 8% of those with effort 1.
+
+| Route | Days | Months | Effort |
+|---|---|---|---|
+| `ma-marrakech-e-oceano` | 5 | January, March to May, October to December | 1 |
+| `ma-marrakech-e-montagna` | 5 | March to May, October, November | 2 |
+| `hr-laghi-e-mulini` | 5 | May to October | 2 |
+| `no-bergen-e-flam` | 5 | May to October | 2 |
+| `al-berat-e-tirana` | 4 | May to October | 2 |
+| `al-pietra-e-acqua` | 6 | May to October | 2 |
+| `is-costa-sud` | 6 | May to September | 3 |
+
+- Only ready places, photos and driving times already in the catalogue. Existing routes are unchanged. Cost per day is empty, as for the others.
+- Answers that find a trip: 32% before, 48% after. With "Sono flessibile": 51% before, 77% after. 4 days 52%, 5 days 71%, effort 1 22%.
+- February is left out of `ma-marrakech-e-oceano` because of Ramadan (8 February to 8 March 2027, about).
+- `no-bergen-e-flam`: no time for the train, because the 09:35 of the other routes was only used for June to September.
+- `is-costa-sud`: the only short trip in a cold place. October is left out: ice and early dark on the roads were not checked. The Iceland chat knows about it and leaves it as it is.
+- `hr-laghi-e-mulini`: Plitvice at 08:30, not 07:30, because in October the park may already have the later opening.
+- New `open`, from sources read again on 24 December 2026: `no-stegastein` `"light"` (open all hours, all year), `al-kala` 9:00 to 15:30 (gate staffed 9 to 18), `hr-rastoke` `"light"` (tickets at any hour), `ma-essaouira-spiaggia` `"light"` (public beach).
+- **Checks at publication**, together with the flight times of the app chat: `build.ps1` nothing refused; `prova-abbina.js` 22 of 22; `prova-componi.js` 49 of 49; `prova-voli.js` 46 of 46; the seven trips at 390x844 (Programma, Mappa, Info), and the proposals for 5 days in April, June and October. Not tested: the online map, the PDF, a real phone.
+
+**What would help most next** (a rough count with made-up routes and approximate climates, not facts): after Japan, a winter-sun place with short trips such as the Canary Islands (+8 points), then Sri Lanka, Scotland, northern Vietnam, Finnish Lapland. Still weak: cold climate (28%), effort 1 (22%), 13 and 14 days. Daniele decides.
 
 ## Airports: online since 24 December 2026
 

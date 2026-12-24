@@ -204,6 +204,26 @@
         },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 1.5, "stops": [] }
       ]
+    },
+    {
+      "id": "is-costa-sud",
+      "name": "La costa sud, fino agli iceberg",
+      "text": "Sei giorni per la prima volta in Islanda: Gullfoss, la cascata nera di basalto, gli iceberg di Jökulsárlón, le scogliere di Dyrhólaey e Skógafoss, poi una notte a Reykjavík. Tutto su strade per auto normali.",
+      "photo": "skogafoss",
+      "months": [5, 6, 7, 8, 9],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "KEF",
+      "budget_day_eur": null,
+      "days": [
+        { "title": "Arrivo e prima notte in campagna", "art": "arrivo", "base": "hella", "kind": "arrival", "stops": [] },
+        { "title": "La cascata d'oro, poi il mare", "art": "cascatais", "base": "vik", "waiting": ["is-strokkur", "is-seljalandsfoss"], "stops": [{ "block": "is-gullfoss", "at": "10:00" }] },
+        { "title": "Basalto nero e iceberg", "art": "iceberg", "base": "sudursveit", "waiting": ["is-fjadrargljufur", "is-falljokull"], "stops": [{ "block": "is-svartifoss", "at": "10:30" }, { "block": "is-jokulsarlon", "at": "15:30" }] },
+        { "title": "Di nuovo a ovest, fino al promontorio", "art": "scogliere", "base": "vik", "stops": [{ "block": "is-dyrholaey", "at": "15:00" }] },
+        { "title": "Skógafoss e la capitale", "art": "cascatais", "base": "reykjavik", "waiting": ["is-reynisfjara", "is-kvernufoss"], "stops": [{ "block": "is-skogafoss", "at": "10:00" }] },
+        { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.75, "stops": [] }
+      ]
     }
   ]
 }

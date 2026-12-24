@@ -1145,7 +1145,8 @@
         "https://en.wikivoyage.org/wiki/Essaouira",
         "https://en.wikipedia.org/wiki/Essaouira"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     }
   ]
 }
