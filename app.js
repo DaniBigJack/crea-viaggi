@@ -107,7 +107,7 @@ function mapSVG(sel, mode, width) {
   notti.forEach(d => L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs * .92, o: r * 2, k: 'b' }));
   if (mode === 'rw') (T.etichette || []).forEach(([t, la, lo, k]) => L.push({ p: xy([la, lo]), t, f: fs * (k === 'c' ? .86 : .95), o: r * (k === 'c' ? 2 : 1.6), k }));
   if (!hero) {
-    bases.forEach(d => { const i = DAYS.indexOf(d); if (sel == null || i === sel) L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs, o: r * 2.2 }); });
+    bases.forEach(d => { const i = DAYS.indexOf(d); if (sel == null ? bases.findIndex(e => e.base === d.base) === bases.indexOf(d) : i === sel) L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs, o: r * 2.2 }); });
     if (sel != null) DAYS[sel].stops.forEach(s => L.push({ p: xy(s.ll), t: s.n.split(',')[0].replace(/^(Traghetto|Strada) /, '').split(' – ')[0], f: fs * .85, o: r * 1.6 }));
   }
   const box = [], dots = mode === 'hero' ? notti.map(d => xy(d.ll)) : [...all.filter(on).map(s => xy(s.ll)), ...bases.map(d => xy(d.ll))];
