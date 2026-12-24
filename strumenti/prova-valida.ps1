@@ -56,6 +56,10 @@ $full = @'
 {
  "before_min": 120, "to_town": "Con il bus numero 1.", "sources": ["https://aeroporto.org/"], "checked_at": "2026-12-01",
  "sleep": { "area": "Centro", "why": "Si fa tutto a piedi.", "avoid": null, "parking": "Garage vicino alla stazione.", "busy": [7, 8], "search": "Alfa, Provalandia", "ll": [45.12, 15.1], "only": "Rifugio Alfa", "sources": ["https://dormire.org/"], "checked_at": "2026-12-01" },
+ "prices": { "high": [7, 8], "car": { "eur": [40, 60], "sources": ["https://auto.org/"], "checked_at": "2026-12-01" }, "car_big": { "eur": [60, 90], "sources": ["https://auto.org/"], "checked_at": "2026-12-01" },
+  "car_4x4": { "eur": [90, 120], "sources": ["https://auto.org/"], "checked_at": "2026-12-01" }, "fuel": { "eur": 1.8, "sources": ["https://benzina.org/"], "checked_at": "2026-12-01" }, "food": { "eur": 30, "sources": ["https://cibo.org/"], "checked_at": "2026-12-01" },
+  "local": { "eur": 5, "sources": ["https://metro.org/"], "checked_at": "2026-12-01" }, "bed": { "eur": [70, 90], "sources": ["https://letti.org/"], "checked_at": "2026-12-01" } },
+ "bed": { "eur": 55, "sources": ["https://letti.org/"], "checked_at": "2026-12-01" }, "car_extra": { "eur": 24, "sources": ["https://pedaggi.org/"], "checked_at": "2026-12-01" },
  "variants": [
   { "id": "ritorno-da-b", "airport_out": "BBB", "replace": [3, 4], "text": "Si riparte dall'altro aeroporto.", "months": [6], "days": [
    { "title": "Grotta", "art": "grotta", "base": "beta", "stops": [{ "block": "pr-grotta", "at": "14:00" }] },
@@ -67,7 +71,7 @@ $full = @'
    { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "stops": [] } ] } ]
 }
 '@
-function New-Full {   # the good trip with every key for flights and nights, a second airport (BBB, 20 minutes from everything) and two variants
+function New-Full {   # the good trip with every key for flights, nights and prices, a second airport (BBB, 20 minutes from everything) and two variants
   $c = New-Case; $x = ConvertFrom-Json $full; $d = $c.destinazione
   $d.airports += [pscustomobject]@{ code = 'BBB'; name = 'Altro'; ll = @(45.2, 15.2) }
   $c.tempi.points += 'BBB'; $c.tempi.min = @($c.tempi.min | ForEach-Object { , (@($_) + 20) }) + , @(20, 20, 20, 20, 20, 0); $c.tempi.km = $c.tempi.min
@@ -75,13 +79,15 @@ function New-Full {   # the good trip with every key for flights and nights, a s
   foreach ($a in $d.airports) { foreach ($k in 'before_min', 'to_town', 'sleep', 'sources', 'checked_at') { Set-Key $a $k (ConvertFrom-Json $full).$k } }
   foreach ($k in $d.bases) { Set-Key $k 'sleep' (ConvertFrom-Json $full).sleep }
   Set-Key $c.blocchi.blocks[0] 'open' @('08:00', '14:00'); Set-Key $c.blocchi.blocks[1] 'open' 'light'
+  Set-Key $d 'prices' $x.prices; Set-Key $d.bases[1] 'bed' $x.bed; Set-Key $d.bases[1] 'timezone' 'Europe/Zagreb'; Set-Key $c.percorsi.routes[0] 'car_extra' $x.car_extra
+  Set-Key $c.blocchi.blocks[0] 'closed_days' @(1); Set-Key $c.blocchi.blocks[1] 'closed_days' @(1, 2, 7)
   Set-Key $c.percorsi.routes[0].days[1] 'keep' 'Il lago e il motivo del viaggio.'; Set-Key $c.percorsi.routes[0] 'variants' $x.variants
   $c
 }
 function Get-Case($kind) { if ($kind -eq 1) { New-Train } elseif ($kind -eq 2) { New-Full } else { New-Case } }
 $names = {   # short names for the cases below
   $b = $c.blocchi.blocks[0]; $g = $c.blocchi.blocks[1]; $d = $c.destinazione; $r = $c.percorsi.routes[0]; $l = $c.collegamenti.links | Select-Object -First 1
-  $f = $c.regole.flights; $a = $d.airports[0]; $n = $d.bases[0].sleep; $v = @($r.variants)[0]
+  $f = $c.regole.flights; $a = $d.airports[0]; $n = $d.bases[0].sleep; $v = @($r.variants)[0]; $p = $d.prices
 }
 function Write-Case($c) {
   foreach ($f in 'destinazione', 'blocchi', 'bozze', 'percorsi', 'foto', 'extra', 'libro', 'tempi') { [IO.File]::WriteAllText("$dir/$f.json", (ConvertTo-Json $c.$f -Depth 12), $utf8) }
@@ -93,8 +99,9 @@ function Write-Case($c) {
   Get-ChildItem "$dir/img" -File | Where-Object { $_.Name -ne 'uno.jpg' } | Remove-Item -Force
 }
 
-# name, what is broken, text the validator must answer with, and which trip: nothing = by car, 1 = by train, 2 = with flights and nights
-# $c = whole case, $b = first block, $g = second block, $d = destination, $r = route, $l = the train, $f = flights in regole.json, $a = first airport, $n = where to sleep in the first base, $v = first variant
+# name, what is broken, text the validator must answer with, and which trip: nothing = by car, 1 = by train, 2 = with flights, nights and prices
+# $c = whole case, $b = first block, $g = second block, $d = destination, $r = route, $l = the train, $f = flights in regole.json, $a = first airport, $n = where to sleep in the first base, $v = first variant, $p = prices
+$zones = try { [void][TimeZoneInfo]::FindSystemTimeZoneById('Europe/Rome'); $true } catch { $false }   # Windows PowerShell 5.1 knows no IANA names
 $tests = @(
   @('block: no sources', { Remove-Key $b 'sources' }, "'sources' is missing"),
   @('block: empty sources', { $b.sources = @() }, "'sources' is missing or empty"),
@@ -249,6 +256,65 @@ $tests = @(
   @('variant: no bed in the middle', { $v.days[0].base = $null }, 'variant ritorno-da-b day 3 \| no base to sleep in', 2),
   @('variant: too short', { $v.days = @($v.days[1]) }, 'variant ritorno-da-b \| a route has 4 to 21 days, this one has 3', 2),
   @('variant: without the place on the cover', { $v.replace = @(2, 3); foreach ($k in $v.days) { $k.stops = @(); $k.base = 'beta'; Set-Key $k 'kind' 'transfer' } }, "variant ritorno-da-b \| the place on the cover \(photo 'uno'\) is not in any day", 2),
+  @('prices: which months are busy', { Remove-Key $p 'high' }, "prices \| 'high' is missing", 2),
+  @('prices: busy months, not a list', { $p.high = 7 }, "'high' must be a list of months", 2),
+  @('prices: month 13', { $p.high = @(7, 13) }, "'high' has a wrong value: 13", 2),
+  @('prices: month 0', { $p.high = @(0) }, "'high' has a wrong value: 0", 2),
+  @('prices: month as text', { $p.high = @('7') }, "'high' has a wrong value: 7", 2),
+  @('prices: the same month twice', { $p.high = @(7, 7) }, "'high' repeats a month", 2),
+  @('prices: every month is busy', { $p.high = @(1..12) }, "'high' has all the months", 2),
+  @('prices: two prices, but no busy month', { $p.high = @() }, "prices car \| 'eur' has two prices, but 'high'", 2),
+  @('prices: not an object', { $d.prices = @(40, 60) }, "prices \| it must be", 2),
+  @('prices: typing mistake in a key', { Set-Key $p 'petrol' $p.fuel }, "prices \| unknown key 'petrol'", 2),
+  @('prices: a capital letter in a key', { Remove-Key $p 'food'; Set-Key $p 'Food' $p.fuel }, "prices \| unknown key 'Food'", 2),
+  @('prices: only a number', { $p.car = 40 }, "'car' must be \{ eur, sources, checked_at \}", 2),
+  @('prices: no price', { Remove-Key $p.car 'eur' }, "prices car \| 'eur' is missing", 2),
+  @('prices: null', { $p.fuel.eur = $null }, "prices fuel \| 'eur' must be one number, or two", 2),
+  @('prices: text', { $p.food.eur = '30' }, "prices food \| 'eur' must be one number, or two", 2),
+  @('prices: three numbers', { $p.car.eur = @(40, 50, 60) }, "prices car \| 'eur' must be one number, or two", 2),
+  @('prices: a list with one number', { $p.car.eur = @(40) }, "prices car \| 'eur' must be one number, or two", 2),
+  @('prices: one of two is text', { $p.car.eur = @(40, '60') }, "prices car \| 'eur' must be one number, or two", 2),
+  @('prices: negative', { $p.car.eur = -40 }, "prices car \| 'eur' is -40, it must be from 5 to 600", 2),
+  @('prices: free petrol', { $p.fuel.eur = 0 }, "prices fuel \| 'eur' is 0, it must be", 2),
+  @('prices: petrol in local money', { $p.fuel.eur = 176 }, "prices fuel \| 'eur' is 176, it must be", 2),
+  @('prices: absurd in the busy months', { $p.car_4x4.eur = @(207, 3670) }, "prices car_4x4 \| 'eur' is 3670, it must be", 2),
+  @('prices: absurd city transport', { $p.local.eur = 500 }, "prices local \| 'eur' is 500, it must be", 2),
+  @('prices: absurd food', { $p.food.eur = 2 }, "prices food \| 'eur' is 2, it must be", 2),
+  @('prices: busy months cheaper', { $p.car_big.eur = @(90, 60) }, "prices car_big \| 'eur' is \[normal months, busy months\]", 2),
+  @('prices: no source', { Remove-Key $p.food 'sources' }, "prices food \| 'sources' is missing", 2),
+  @('prices: empty sources', { $p.food.sources = @() }, "prices food \| 'sources' is missing or empty", 2),
+  @('prices: source is not an address', { $p.food.sources = @('un amico') }, "prices food \| source is not a web address", 2),
+  @('prices: no check date', { Remove-Key $p.bed 'checked_at' }, "prices bed \| 'checked_at' is missing", 2),
+  @('prices: impossible date', { $p.bed.checked_at = '24-12-2026' }, "prices bed \| 'checked_at' must be a real date", 2),
+  @('prices: date in the future', { $p.bed.checked_at = '2027-01-10' }, 'prices bed \| .checked_at. is in the future', 2),
+  @('prices: a note, which nobody reads', { Set-Key $p.car 'note' 'Stima.' }, "prices car \| unknown key 'note'", 2),
+  @('bed: only a number', { $d.bases[1].bed = 55 }, "base beta \| 'bed' must be \{ eur, sources, checked_at \}", 2),
+  @('bed: three numbers', { $d.bases[1].bed.eur = @(50, 60, 70) }, "base beta bed \| 'eur' must be one number, or two", 2),
+  @('bed: absurd', { $d.bases[1].bed.eur = 28000 }, "base beta bed \| 'eur' is 28000, it must be from 10 to 1000", 2),
+  @('bed: no source', { $d.bases[1].bed.sources = $null }, "base beta bed \| 'sources' is missing or empty", 2),
+  @('bed: two prices, and nobody says which months are busy', { $d.bases[1].bed.eur = @(50, 60); Remove-Key $d 'prices' }, "base beta bed \| 'eur' has two prices, but 'high'", 2),
+  @('car extra: only a number', { $r.car_extra = 24 }, "route giro \| 'car_extra' must be \{ eur, sources, checked_at \}", 2),
+  @('car extra: two numbers', { $r.car_extra.eur = @(24, 30) }, "route giro car_extra \| 'eur' must be one number", 2),
+  @('car extra: negative', { $r.car_extra.eur = -1 }, "route giro car_extra \| 'eur' is -1, it must be from 0 to 2000", 2),
+  @('car extra: absurd', { $r.car_extra.eur = 5300 }, "route giro car_extra \| 'eur' is 5300, it must be", 2),
+  @('car extra: no source', { $r.car_extra.sources = @() }, "route giro car_extra \| 'sources' is missing or empty", 2),
+  @('car extra: no check date', { Remove-Key $r.car_extra 'checked_at' }, "route giro car_extra \| 'checked_at' is missing", 2),
+  @('car extra: a trip by train', { Set-Key $r 'car_extra' (ConvertFrom-Json $full).car_extra }, "'car_extra' is only for routes with a hire car", 1),
+  @('car extra: on a variant', { Set-Key $v 'car_extra' $r.car_extra }, "variant ritorno-da-b \| unknown key 'car_extra'", 2),
+  @('closed days: not a list', { $b.closed_days = 1 }, "pr-lago \| 'closed_days' must be a list of weekdays", 2),
+  @('closed days: empty', { $b.closed_days = @() }, "'closed_days' must be a list of weekdays", 2),
+  @('closed days: day 0', { $b.closed_days = @(0) }, "'closed_days' must be a list of weekdays", 2),
+  @('closed days: day 8', { $b.closed_days = @(1, 8) }, "'closed_days' must be a list of weekdays", 2),
+  @('closed days: text', { $b.closed_days = @('lunedi') }, "'closed_days' must be a list of weekdays", 2),
+  @('closed days: half a day', { $b.closed_days = @(1.5) }, "'closed_days' must be a list of weekdays", 2),
+  @('closed days: the same day twice', { $b.closed_days = @(1, 1) }, "'closed_days' repeats a day", 2),
+  @('closed days: all seven', { $b.closed_days = @(1..7) }, "'closed_days' has all seven days", 2),
+  @('time zone: only the town', { $d.bases[1].timezone = 'Zagreb' }, "base beta \| 'timezone' must be a name like", 2),
+  @('time zone: hours instead of a name', { $d.bases[1].timezone = 'UTC+1' }, "base beta \| 'timezone' must be a name like", 2),
+  @('time zone: a number', { $d.bases[1].timezone = -5 }, "base beta \| 'timezone' must be a name like", 2),
+  @('time zone: the same as the destination', { $d.bases[1].timezone = 'Europe/Rome' }, "base beta \| 'timezone' is the one of the destination", 2),
+  @('time zone: wrong for the destination too', { $d.timezone = 'Roma' }, "destinazione.json \| 'timezone' must be a name like", 2),
+  @('time zone: forgotten for the destination', { $d.timezone = '' }, "destinazione.json \| 'timezone' must be a name like"),
   @('file: broken JSON', { $script:after = { [IO.File]::WriteAllText("$dir/blocchi.json", '{ "blocks": [') } }, 'not valid JSON'),
   @('file: missing', { $script:after = { Remove-Item "$dir/extra.json" } }, 'file is missing')
 )
@@ -276,9 +342,24 @@ $passes = @(
   @('open: any time', { $b.open = 'any'; $r.days[1].stops[0].at = '22:30' }, 2),
   @('variant: another arrival, the way home stays', { $r.variants = @($r.variants[1]); $r.variants[0].replace = @(1, 1); $r.variants[0].days = @($r.variants[0].days[0]); $r.variants[0].days[0].base = 'alfa'; $c.tempi.min[2][5] = 400 }, 2),
   @('variant: one day more, with a note', { $v.days = @($v.days[0], (ConvertFrom-Json '{ "title": "Beta", "art": "grotta", "base": "beta", "kind": "transfer", "stops": [] }'), $v.days[1]) }, 2, 'variant ritorno-da-b \| it replaces 2 days with 3'),
+  @('prices: all there, no gap', { }, 2, 'not:cost per day'),
+  @('prices: one number for the whole year, no busy months', { $p.high = @(); foreach ($k in 'car', 'car_big', 'car_4x4', 'bed') { $p.$k.eur = 60 } }, 2, 'not:cost per day'),
+  @('prices: two equal numbers, and decimals', { $p.car.eur = @(40.5, 40.5); $p.food.eur = @(30, 35) }, 2),
+  @('prices: the tolls can be 0', { $r.car_extra.eur = 0 }, 2, 'not:cost per day'),
+  @('prices: only a part, one note says what is missing', { foreach ($k in 'fuel', 'bed', 'car_big') { Remove-Key $p $k }; $r.car_extra = $null }, 2, "route giro \| GAP: cost per day not calculated. Missing: 'car_big' \(only from 4 people\); 'fuel'; 'bed' of alfa; 'car_extra'"),
+  @('prices: a 4x4 has its own', { $r.vehicle = '4x4'; $p.car_4x4 = $null }, 2, "Missing: 'car_4x4'\s"),
+  @('prices: none, as before', { Remove-Key $d 'prices'; Remove-Key $d.bases[1] 'bed'; Remove-Key $r 'car_extra' }, 2, "Missing: 'prices'; 'car_extra'"),
+  @('prices: by train the city transport is needed', { Set-Key $d 'prices' (ConvertFrom-Json $full).prices; $d.prices.local = $null }, 1, "Missing: 'local'\s"),
+  @('prices: by train, all there', { Set-Key $d 'prices' (ConvertFrom-Json $full).prices }, 1, 'not:cost per day'),
+  @('prices: a number written in the route is not used any more', { $r.budget_day_eur = 72 }, 2, "'budget_day_eur' is not shown any more"),
+  @('prices: a number written in the route, until they are complete', { $r.budget_day_eur = 72; $r.car_extra = $null }, 2, 'the app shows budget_day_eur. Missing'),
+  @('closed days: open one day a week, or not known', { $b.closed_days = @(1, 2, 3, 4, 5, 6); $g.closed_days = $null }, 2),
+  @('time zone: a name in three parts, or not known', { $d.bases[1].timezone = 'America/Argentina/Salta'; Set-Key $d.bases[0] 'timezone' $null }, 2),
   @('variant: the notes of the route are not said twice', { }, 2, 'not:variant'),
   @('variant: a note about its own days, also when the route has the same one', { $c.tempi.min[2][0] = 200; $c.tempi.min[2][5] = 200 }, 2, 'variant ritorno-da-b day 4 \| 3.3 h of driving without a stop')
 )
+
+if ($zones) { $tests += , @('time zone: a town that does not exist', { $d.bases[1].timezone = 'America/Cancunn' }, "base beta \| 'timezone' must be a name like", 2) }
 
 function Invoke-Valida([string]$day = '2026-12-23') { $out = & "$PSScriptRoot/valida.ps1" -Catalogue $tmp -Today $day | Out-String; @{ code = $LASTEXITCODE; out = $out } }
 if ($Of -gt 1) { $k = 0; $tests = @($tests | Where-Object { ($k++ % $Of) -eq ($Part - 1) }) }
@@ -294,7 +375,7 @@ try {
   $c = New-Case; Set-Key $c.percorsi.routes[0].days[1] 'drive_h' 7; Set-Key $c.percorsi.routes[0].days[1] 'over_limit' 'Pista lenta.'; Write-Case $c; $x = Invoke-Valida
   if ($x.code -ne 0 -or $x.out -notmatch 'OVER LIMIT, explained') { $fail++; 'FAIL  an explained long day should pass with a note' } else { 'ok    a long day passes only when explained' }
   $c = New-Full; Write-Case $c; $x = Invoke-Valida '2027-12-02'
-  if ($x.code -ne 0 -or $x.out -notmatch 'base alfa sleep \| STALE' -or $x.out -notmatch 'airport AAA \| STALE') { $fail++; "FAIL  old checks of airports and places to sleep are not flagged:`n$($x.out)" } else { 'ok    checks of airports and places to sleep grow old too' }
+  if ($x.code -ne 0 -or $x.out -notmatch 'base alfa sleep \| STALE' -or $x.out -notmatch 'airport AAA \| STALE' -or $x.out -notmatch 'prices car \| STALE' -or $x.out -notmatch 'base beta bed \| STALE' -or $x.out -notmatch 'route giro car_extra \| STALE') { $fail++; "FAIL  old checks of airports, places to sleep and prices are not flagged:`n$($x.out)" } else { 'ok    checks of airports, places to sleep and prices grow old too' }
   foreach ($t in $passes) {
     $c = Get-Case $(if ($t.Count -gt 2) { $t[2] } else { 1 }); . $names
     . $t[1]
