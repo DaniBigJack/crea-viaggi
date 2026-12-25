@@ -1,0 +1,967 @@
+{
+  "format": 2,
+  "blocks": [
+    {
+      "id": "no-svolvaer",
+      "destination": "norvegia-nord",
+      "base": "svolvaer",
+      "name": "Svolvær",
+      "category": "citta",
+      "ll": [
+        68.2343,
+        14.5636
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "La passeggiata è gratuita. Il prezzo del museo della guerra non è stato trovato.",
+      "optional": false,
+      "weather": false,
+      "text": "Il paese più grande delle Lofoten: 4.500 abitanti, un porto pieno di barche e montagne appena dietro le case. Al parco di Langåsen, gratuito e sempre aperto, c'è una piccola copia della famosa «capra» di roccia. Vicino all'attracco dei battelli c'è anche il museo della guerra: orari da controllare.",
+      "photo": "svolvaer",
+      "art": "porto",
+      "chapter": "svolvaer",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Lofoten"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "any"
+    },
+    {
+      "id": "no-trollfjord",
+      "destination": "norvegia-nord",
+      "base": "svolvaer",
+      "name": "Trollfjord in battello",
+      "category": "battello",
+      "ll": [
+        68.2325,
+        14.565
+      ],
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 3.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": null,
+      "cost_note": "Il prezzo cambia con la compagnia e il tipo di barca: non trovato su una pagina aperta da noi.",
+      "optional": false,
+      "weather": true,
+      "warning": "In barca fa freddo anche a luglio. In primavera l'ingresso nel fiordo è vietato per la caduta di sassi. La durata è una stima. Orari e partenze dipendono dalla compagnia: si controllano, soprattutto a settembre, e si prenota prima di partire. La foto mostra una grande nave della costa: la gita si fa su un battello più piccolo.",
+      "text": "Un fiordo così stretto che quasi tutte le navi della linea costiera, per uscire, devono girare su se stesse in tre manovre. Ci si arriva solo dal mare, con i battelli che partono da Svolvær. Lungo il percorso spesso si cercano le aquile di mare: si possono vedere, ma nessuno le garantisce.",
+      "photo": "trollfjord",
+      "art": "stretto",
+      "chapter": "trollfjord",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Lofoten",
+        "https://www.nasjonaleturistveger.no/en/routes/lofoten/"
+      ],
+      "checked_at": "2026-12-25",
+      "open": [
+        "09:00",
+        "15:00"
+      ],
+      "book_ahead": true
+    },
+    {
+      "id": "no-kabelvag",
+      "destination": "norvegia-nord",
+      "base": "svolvaer",
+      "name": "Kabelvåg",
+      "category": "villaggio",
+      "ll": [
+        68.2107,
+        14.4755
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Il villaggio di pescatori più antico delle Lofoten. Qui vicino sorgeva Vågar, la prima città conosciuta del nord della Norvegia, cresciuta con il commercio del merluzzo secco. Oggi è un porticciolo tranquillo, con caffè, l'acquario e il museo delle Lofoten poco fuori dal centro.",
+      "photo": "kabelvag",
+      "art": "porto",
+      "chapter": "kabelvag",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Lofoten",
+        "https://en.wikipedia.org/wiki/Kabelv%C3%A5g"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "any"
+    },
+    {
+      "id": "no-chiesa-vagan",
+      "destination": "norvegia-nord",
+      "base": "svolvaer",
+      "name": "Chiesa di Vågan",
+      "category": "storia",
+      "ll": [
+        68.2157,
+        14.4832
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Da fuori è gratuita. Il prezzo della visita interna non è stato trovato.",
+      "optional": false,
+      "weather": false,
+      "text": "La chiamano «la cattedrale delle Lofoten»: una grande chiesa di legno giallo del 1898, con circa 1.200 posti, pensata per i pescatori che arrivavano d'inverno per la pesca del merluzzo. Da fuori si vede sempre; per entrare gli orari vanno controllati.",
+      "photo": "chiesa-vagan",
+      "art": "chiesa",
+      "chapter": "chiesa-vagan",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/V%C3%A5gan_Church",
+        "https://en.wikivoyage.org/wiki/Lofoten"
+      ],
+      "checked_at": "2026-12-24",
+      "open": "any"
+    },
+    {
+      "id": "no-henningsvaer",
+      "destination": "norvegia-nord",
+      "base": "svolvaer",
+      "name": "Henningsvær",
+      "category": "villaggio",
+      "ll": [
+        68.1529,
+        14.2008
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "La strada e i ponti sono stretti: si lascia l'auto nei parcheggi segnati e si gira a piedi.",
+      "text": "Un villaggio di circa 500 abitanti sparso su alcune isolette, unito alla costa da ponti. Case di legno e barche si guardano dai due lati del porto. In fondo al paese c'è il campo da calcio in mezzo agli scogli, famoso in tutto il mondo per le foto dall'alto.",
+      "photo": "henningsvaer",
+      "art": "rorbu",
+      "chapter": "henningsvaer",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Henningsv%C3%A6r",
+        "https://en.wikivoyage.org/wiki/Lofoten"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "any"
+    },
+    {
+      "id": "no-gimsoya",
+      "destination": "norvegia-nord",
+      "base": "svolvaer",
+      "name": "Gimsøya e il Gimsøystraumen",
+      "category": "panorama",
+      "ll": [
+        68.2608,
+        14.2699
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Sul ponte il vento può essere forte. Ci si ferma solo nell'area di sosta, mai sul ponte.",
+      "text": "Un braccio di mare lungo 18 km separa Austvågøya dalla piatta Gimsøya, con i suoi prati aperti sull'acqua. La sosta è un'area panoramica accanto al ponte: il piccolo edificio ricorda un masso lasciato dai ghiacci. I servizi sono aperti tutto l'anno.",
+      "photo": "gimsoya",
+      "art": "ponte",
+      "chapter": "gimsoya",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/lofoten/gimsoystraumen/"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light"
+    },
+    {
+      "id": "no-austnesfjorden",
+      "destination": "norvegia-nord",
+      "base": "svolvaer",
+      "name": "Austnesfjorden e Sildpollnes",
+      "category": "panorama",
+      "ll": [
+        68.31497,
+        14.71419
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Una passerella di legno porta in pochi passi in cima ad Austneset. Da lì si vede il fiordo chiuso tra le montagne e, su una punta in mezzo all'acqua, la piccola chiesa di Sildpollnes. È una delle soste più belle della strada E10, con servizi tutto l'anno.",
+      "photo": "austnesfjorden",
+      "art": "chiesa",
+      "chapter": "austnesfjorden",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/lofoten/austnesfjorden/"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light"
+    },
+    {
+      "id": "no-haukland",
+      "destination": "norvegia-nord",
+      "base": "leknes",
+      "name": "Spiaggia di Haukland",
+      "category": "spiaggia",
+      "ll": [
+        68.19942,
+        13.53214
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "La spiaggia è gratuita. Prezzo del parcheggio non trovato.",
+      "optional": false,
+      "weather": false,
+      "warning": "È un'area protetta: si parcheggia solo negli spazi segnati. L'acqua è fredda anche d'estate. Il parcheggio può essere a pagamento: prezzo non trovato.",
+      "text": "Sabbia chiara e acqua verde tra le montagne: per il giornale norvegese Dagbladet è la spiaggia più bella del Paese. Si cammina sulla riva, ci si siede al caffè e si guarda la luce che cambia. Ci sono circa 100 parcheggi e servizi aperti tutto l'anno.",
+      "photo": "haukland",
+      "art": "spiaggia",
+      "chapter": "haukland",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/lofoten/hauklandstranda/",
+        "https://en.wikivoyage.org/wiki/Lofoten"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light"
+    },
+    {
+      "id": "no-hamnoy",
+      "destination": "norvegia-nord",
+      "base": "reine",
+      "name": "Hamnøy e Sakrisøy",
+      "category": "villaggio",
+      "ll": [
+        67.9455,
+        13.133
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "La strada è stretta e i ponti anche: si parcheggia solo dove è permesso e si cammina sul bordo con attenzione. Le rorbu sono case private o alloggi.",
+      "text": "Due isolette unite dalla strada E10, subito prima di Reine. Le rorbu, le casette dei pescatori, stanno su pali sopra l'acqua, e molte sono dipinte di rosso. Dietro, le montagne salgono dritte dal mare. È una delle viste più fotografate delle Lofoten.",
+      "photo": "hamnoy",
+      "art": "rorbu",
+      "chapter": "hamnoy",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Reine,_Norway",
+        "https://en.wikivoyage.org/wiki/Lofoten"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light"
+    },
+    {
+      "id": "no-reine",
+      "destination": "norvegia-nord",
+      "base": "reine",
+      "name": "Reine",
+      "category": "villaggio",
+      "ll": [
+        67.93243,
+        13.08869
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "La salita al Reinebringen (448 m) è ripidissima e bagnata: non fa parte di questa visita.",
+      "text": "Trecento abitanti su una lingua di terra, con il fiordo da una parte e il mare aperto dall'altra. Commerciava già nel 1743; negli anni Settanta una rivista lo scelse come villaggio più bello della Norvegia. Il punto per la foto è l'area di Reinehalsen, all'ingresso del paese.",
+      "photo": "reine",
+      "art": "rorbu",
+      "chapter": "reine",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Reine,_Norway",
+        "https://www.nasjonaleturistveger.no/en/routes/lofoten/reinehalsen/"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light"
+    },
+    {
+      "id": "no-aa",
+      "destination": "norvegia-nord",
+      "base": "reine",
+      "name": "Å, dove finisce la strada",
+      "category": "villaggio",
+      "ll": [
+        67.87936,
+        12.98121
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "Il villaggio è gratuito. I prezzi dei due musei non sono stati trovati.",
+      "optional": false,
+      "weather": false,
+      "warning": "Il sentiero intorno al lago è sassoso e bagnato: basta affacciarsi alla riva. I musei cambiano orario con la stagione, e uno può essere chiuso: si controlla prima. La foto è presa da un sentiero di montagna che non fa parte della visita.",
+      "text": "Un villaggio con il nome di una sola lettera, che vuol dire «ruscello»: qui finisce la strada delle Lofoten. Case di legno su palafitte, un museo del villaggio dei pescatori e uno dello stoccafisso. A due passi c'è il lago Ågvatnet, chiuso tra le montagne.",
+      "photo": "aa",
+      "art": "lago",
+      "chapter": "aa",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Lofoten"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light"
+    },
+    {
+      "id": "no-trondenes",
+      "destination": "norvegia-nord",
+      "base": "harstad",
+      "name": "Chiesa di Trondenes",
+      "category": "storia",
+      "ll": [
+        68.8219,
+        16.5623
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Da fuori è gratuita. Il prezzo del centro storico non è stato trovato.",
+      "optional": false,
+      "weather": false,
+      "warning": "Gli orari per entrare nella chiesa e nel centro storico vanno controllati prima.",
+      "text": "La chiesa medievale di pietra più a nord della Norvegia, finita verso il 1440, guarda il mare da una piccola penisola. Qui abitavano capi vichinghi: il centro storico accanto racconta oltre 2.000 anni di questa terra. Dal centro di Harstad ci vogliono 15 minuti in autobus.",
+      "photo": "trondenes",
+      "art": "chiesa",
+      "chapter": "trondenes",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Harstad"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light"
+    },
+    {
+      "id": "no-harstad-porto",
+      "destination": "norvegia-nord",
+      "base": "harstad",
+      "name": "Harstad, la passeggiata sul mare",
+      "category": "citta",
+      "ll": [
+        68.8,
+        16.5437
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Il centro di Harstad si gira a piedi, tra il porto, la piazza Rikard Kaarbø e le case del primo Novecento. Da qui parte la passeggiata lungo il mare che arriva fino a Trondenes. Sull'acqua c'è la fontana Selsbanes Seil, che la guida chiama la più alta della Norvegia.",
+      "photo": "harstad-porto",
+      "art": "porto",
+      "chapter": "harstad-porto",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Harstad"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "any"
+    },
+    {
+      "id": "no-ersfjord",
+      "destination": "norvegia-nord",
+      "base": "mefjordvaer",
+      "name": "Spiaggia di Ersfjord",
+      "category": "spiaggia",
+      "ll": [
+        69.47903,
+        17.39421
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "L'acqua è molto fredda e non risulta sorveglianza: si cammina, il bagno è solo per un attimo. I servizi aprono da inizio maggio a inizio ottobre.",
+      "text": "Sabbia bianca e fine in fondo a un fiordo, con le montagne a denti di sega tutto intorno. È famosa anche per la «toilette d'oro», un piccolo triangolo lucente del 2014. Dal 2026 c'è un nuovo edificio con servizi e un chiosco.",
+      "photo": "ersfjord",
+      "art": "spiaggia",
+      "chapter": "ersfjord",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/senja/ersfjordstranda/"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light"
+    },
+    {
+      "id": "no-husoy",
+      "destination": "norvegia-nord",
+      "base": "mefjordvaer",
+      "name": "Husøy, il villaggio in mezzo al fiordo",
+      "category": "villaggio",
+      "ll": [
+        69.54222,
+        17.66254
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 1.75,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "La strada è stretta e con molte curve: si scende piano e si lascia passare chi sale. È un villaggio di pescatori al lavoro: non si entra nelle banchine.",
+      "text": "Un'isoletta piatta tutta occupata dalle case, in mezzo a un fiordo di montagne. La strada scende verso il fiordo e dall'alto si vede il villaggio intero, legato alla terra da una diga. Al caffè Skarvesteinen si prova la torta di Kvæfjord, con meringa e crema.",
+      "photo": "husoy",
+      "art": "isola",
+      "chapter": "husoy",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Senja",
+        "https://www.nasjonaleturistveger.no/en/routes/senja/"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light"
+    },
+    {
+      "id": "no-sommaroy",
+      "destination": "norvegia-nord",
+      "base": "tromso",
+      "name": "Sommarøy",
+      "category": "spiaggia",
+      "ll": [
+        69.6336,
+        18.0073
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.75,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "La strada lungo la costa è stretta; d'inverno può essere ghiacciata. L'acqua è fredda tutto l'anno.",
+      "text": "Un villaggio di 300 persone su isolette basse, con spiagge bianche e mare turchese, a 36 km da Tromsø. Dal 18 maggio al 26 luglio il sole non tramonta mai. Nel 2019 fece il giro del mondo come «isola senza orologi»: era solo una trovata pubblicitaria.",
+      "photo": "sommaroy",
+      "art": "spiaggia",
+      "chapter": "sommaroy",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sommar%C3%B8y"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light"
+    },
+    {
+      "id": "no-funivia-tromso",
+      "destination": "norvegia-nord",
+      "base": "tromso",
+      "name": "Funivia di Storsteinen",
+      "category": "funivia",
+      "ll": [
+        69.64096,
+        18.98724
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.75,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 51,
+      "cost_note": "545 NOK andata e ritorno (marzo 2025): il prezzo può essere cambiato.",
+      "optional": false,
+      "weather": true,
+      "warning": "Con vento forte non parte. In cima, d'inverno, possono esserci neve e ghiaccio: si resta vicino all'edificio. D'inverno di solito gira dalle 10 alle 22. Orari e lavori alle stazioni si controllano il giorno prima.",
+      "text": "In quattro minuti la funivia sale a 420 metri: sotto ci sono Tromsø sulla sua isola, il ponte e i fiordi. D'estate c'è chi sale a mezzanotte per il sole; d'inverno, con il buio, si vedono le luci della città. In cima ci sono una terrazza e un ristorante.",
+      "photo": "funivia-tromso",
+      "art": "cabina",
+      "chapter": "funivia-tromso",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fjellheisen",
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+      ],
+      "checked_at": "2026-12-25",
+      "open": [
+        "10:00",
+        "20:00"
+      ]
+    },
+    {
+      "id": "no-cattedrale-artica",
+      "destination": "norvegia-nord",
+      "base": "tromso",
+      "name": "Cattedrale artica",
+      "category": "storia",
+      "ll": [
+        69.64807,
+        18.98741
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 8,
+      "cost_note": "90 NOK per entrare (marzo 2026).",
+      "optional": false,
+      "weather": false,
+      "warning": "Fuori dall'estate gli orari per entrare sono ridotti e possono cambiare: si controllano il giorno prima.",
+      "text": "Grandi triangoli bianchi di cemento e alluminio, come una tenda o un'isola di ghiaccio: è la chiesa di Tromsdalen, del 1965, di fronte alla città. Dentro, una parete intera è una vetrata colorata di Victor Sparre del 1972. Da fuori si vede a ogni ora.",
+      "photo": "cattedrale-artica",
+      "art": "cattedrale",
+      "chapter": "cattedrale-artica",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Arctic_Cathedral",
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "any"
+    },
+    {
+      "id": "no-museo-polare",
+      "destination": "norvegia-nord",
+      "base": "tromso",
+      "name": "Museo polare",
+      "category": "museo",
+      "ll": [
+        69.65227,
+        18.96338
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 11,
+      "cost_note": "120 NOK sulla guida letta: il prezzo può essere salito.",
+      "optional": false,
+      "weather": false,
+      "warning": "Le sale sulla caccia possono fare impressione ai bambini piccoli. Nei giorni di festa gli orari possono cambiare: si controllano prima.",
+      "text": "In un vecchio magazzino del 1830, vicino al porto, le storie dei cacciatori dell'Artico e delle grandi spedizioni partite da Tromsø. Alcune sale mostrano la caccia agli animali con molta franchezza. I testi sono spesso solo in norvegese: serve la guida stampata.",
+      "photo": "museo-polare",
+      "art": "molo",
+      "chapter": "museo-polare",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+      ],
+      "checked_at": "2026-12-25",
+      "open": [
+        "11:00",
+        "15:30"
+      ]
+    },
+    {
+      "id": "no-polaria",
+      "destination": "norvegia-nord",
+      "base": "tromso",
+      "name": "Polaria",
+      "category": "museo",
+      "ll": [
+        69.6437,
+        18.9501
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": null,
+      "cost_note": "Prezzo da controllare: non trovato su una pagina aperta da noi.",
+      "optional": false,
+      "weather": false,
+      "warning": "Orari da controllare prima. Nelle vasche le foche vivono in cattività: c'è chi preferisce non andarci.",
+      "text": "Un edificio che sembra una fila di lastre di ghiaccio cadute l'una sull'altra. Dentro ci sono l'acquario più a nord del mondo, le foche barbate, un cinema panoramico e la vita sulle isole Svalbard. È al caldo, a pochi passi dal centro: perfetto con il brutto tempo.",
+      "photo": "polaria",
+      "art": "molo",
+      "chapter": "polaria",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Polaria",
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "no-storgata",
+      "destination": "norvegia-nord",
+      "base": "tromso",
+      "name": "Storgata e la cattedrale di legno",
+      "category": "citta",
+      "ll": [
+        69.64877,
+        18.95682
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "La domenica i negozi sono chiusi. La cattedrale apre martedì e venerdì, dalle 12 alle 16. D'inverno i marciapiedi sono spesso ghiacciati.",
+      "text": "La via principale di Tromsø: un chilometro di vecchie case di legno colorate, negozi e caffè. A metà c'è la Domkirke del 1861, l'unica cattedrale norvegese tutta di legno. I primi viaggiatori, stupiti dalla moda e dal francese, chiamarono la città «la Parigi del Nord».",
+      "photo": "storgata",
+      "art": "citta",
+      "chapter": "storgata",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8",
+        "https://en.wikipedia.org/wiki/Arctic_Cathedral"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "any"
+    },
+    {
+      "id": "no-aurora",
+      "destination": "norvegia-nord",
+      "base": "tromso",
+      "name": "In cerca dell'aurora boreale",
+      "category": "aurora",
+      "ll": [
+        69.6496,
+        18.956
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        12
+      ],
+      "duration_h": 6,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 231,
+      "cost_note": "2.450 NOK a persona in piccolo gruppo (novembre 2026). Prezzo di una sola compagnia: le altre vanno chieste.",
+      "optional": true,
+      "alternative": "Con il cielo sereno si può guardare gratis da un punto più buio della città, a piedi, senza allontanarsi dalle strade.",
+      "weather": true,
+      "warning": "L'aurora non è mai garantita. Si torna molto tardi e fa molto freddo. Meglio una guida che guidare di notte sul ghiaccio.",
+      "text": "Una guida e un pulmino cercano un pezzo di cielo senza nuvole, anche a molta distanza da Tromsø. Si aspetta al buio, con le tute calde. L'aurora si vede di solito tra le 18 e mezzanotte, ma dipende dalle nuvole: può anche non arrivare.",
+      "photo": "aurora",
+      "art": "aurora",
+      "chapter": "aurora",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+      ],
+      "checked_at": "2026-12-25",
+      "open": [
+        "18:00",
+        "19:00"
+      ],
+      "guide": true,
+      "book_ahead": true
+    },
+    {
+      "id": "no-orto-botanico",
+      "destination": "norvegia-nord",
+      "base": "tromso",
+      "name": "Giardino botanico artico-alpino",
+      "category": "natura",
+      "ll": [
+        69.67682,
+        18.97556
+      ],
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Il giardino botanico più a nord del mondo, gratuito e sempre aperto: piante delle montagne artiche e papaveri azzurri dell'Himalaya. La fioritura dipende dalla stagione: a settembre molti fiori possono essere già passati. D'estate c'è un piccolo caffè, di solito dalle 11:30 alle 15:30.",
+      "photo": "orto-botanico",
+      "art": "citta",
+      "chapter": "orto-botanico",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light"
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "format": 2,
+  "quiz": [
+    {
+      "q": "Perché quasi tutte le navi fanno tre manovre nel Trollfjord?",
+      "o": [
+        "Per salutare",
+        "Perché è troppo stretto per girare",
+        "Per cercare i pesci"
+      ],
+      "a": 1,
+      "x": "È così stretto che non c'è spazio per una curva.",
+      "block": "no-trollfjord"
+    },
+    {
+      "q": "Quante persone vivono a Svolvær, il paese più grande delle Lofoten?",
+      "o": [
+        "Circa 450",
+        "Circa 4.500",
+        "Circa 45.000"
+      ],
+      "a": 1,
+      "x": "Circa 4.500: e basta per essere il più grande.",
+      "block": "no-svolvaer"
+    },
+    {
+      "q": "Che cos'era Vágar?",
+      "o": [
+        "La prima città del nord della Norvegia",
+        "Un drago",
+        "Una nave"
+      ],
+      "a": 0,
+      "x": "Una città cresciuta grazie al merluzzo, tra l'anno 1000 e il 1400.",
+      "block": "no-kabelvag"
+    },
+    {
+      "q": "Quanti posti ha la «cattedrale delle Lofoten»?",
+      "o": [
+        "Circa 120",
+        "Circa 400",
+        "Circa 1.200"
+      ],
+      "a": 2,
+      "x": "Circa 1.200, per i pescatori dell'inverno.",
+      "block": "no-chiesa-vagan"
+    },
+    {
+      "q": "Per che cosa è famoso Henningsvær nelle foto dall'alto?",
+      "o": [
+        "Un castello",
+        "Un campo da calcio tra gli scogli",
+        "Un vulcano"
+      ],
+      "a": 1,
+      "x": "Il campo è circondato dal mare quasi da ogni lato.",
+      "block": "no-henningsvaer"
+    },
+    {
+      "q": "A che cosa somiglia l'edificio della sosta sul Gimsøystraumen?",
+      "o": [
+        "A un masso dell'era glaciale",
+        "A una balena",
+        "A una barca"
+      ],
+      "a": 0,
+      "x": "È disegnato come una pietra lasciata dal ghiaccio.",
+      "block": "no-gimsoya"
+    },
+    {
+      "q": "Che cosa si trova a Haukland?",
+      "o": [
+        "Una miniera",
+        "Una spiaggia chiara",
+        "Una pista da sci"
+      ],
+      "a": 1,
+      "x": "Per un giornale norvegese è la spiaggia più bella del Paese.",
+      "block": "no-haukland"
+    },
+    {
+      "q": "Che cos'è una rorbu?",
+      "o": [
+        "Un dolce",
+        "Una casetta di pescatori",
+        "Una barca a vela"
+      ],
+      "a": 1,
+      "x": "Una casetta di legno, spesso su pali sopra l'acqua.",
+      "block": "no-hamnoy"
+    },
+    {
+      "q": "Da quando Reine è un posto di commerci?",
+      "o": [
+        "Dal 1743",
+        "Dal 1943",
+        "Dal 1993"
+      ],
+      "a": 0,
+      "x": "Dal 1743.",
+      "block": "no-reine"
+    },
+    {
+      "q": "Che cosa vuol dire il nome del villaggio di Å?",
+      "o": [
+        "Fine",
+        "Ruscello",
+        "Merluzzo"
+      ],
+      "a": 1,
+      "x": "Ruscello: un nome lungo una lettera sola.",
+      "block": "no-aa"
+    },
+    {
+      "q": "Chi naufragò alle Lofoten nel 1432?",
+      "o": [
+        "Cristoforo Colombo",
+        "Marco Polo",
+        "Pietro Querini"
+      ],
+      "a": 2,
+      "x": "Un mercante veneziano: si dice che portò lo stoccafisso in Italia.",
+      "block": "no-aa"
+    },
+    {
+      "q": "Di che cosa è fatta la chiesa medievale di Trondenes?",
+      "o": [
+        "Di legno",
+        "Di pietra",
+        "Di ghiaccio"
+      ],
+      "a": 1,
+      "x": "È la chiesa medievale di pietra più a nord della Norvegia.",
+      "block": "no-trondenes"
+    },
+    {
+      "q": "Che cos'è il triangolo d'oro di Ersfjordstranda?",
+      "o": [
+        "Una tomba vichinga",
+        "Una scultura",
+        "Un bagno pubblico"
+      ],
+      "a": 2,
+      "x": "È il bagno pubblico più fotografato di Senja.",
+      "block": "no-ersfjord"
+    },
+    {
+      "q": "Che cosa vuol dire Husøy?",
+      "o": [
+        "Isola delle case",
+        "Isola dei gatti",
+        "Isola del vento"
+      ],
+      "a": 0,
+      "x": "E infatti le case la coprono quasi tutta.",
+      "block": "no-husoy"
+    },
+    {
+      "q": "Per quanti giorni il sole non tramonta a Sommarøy?",
+      "o": [
+        "9",
+        "29",
+        "69"
+      ],
+      "a": 2,
+      "x": "69 giorni, dal 18 maggio al 26 luglio.",
+      "block": "no-sommaroy"
+    },
+    {
+      "q": "Quanto dura la salita in funivia a Tromsø?",
+      "o": [
+        "4 minuti",
+        "14 minuti",
+        "40 minuti"
+      ],
+      "a": 0,
+      "x": "Quattro minuti, fino a 420 metri.",
+      "block": "no-funivia-tromso"
+    },
+    {
+      "q": "La Cattedrale artica è davvero una cattedrale?",
+      "o": [
+        "Sì",
+        "No, è una parrocchia",
+        "No, è un museo"
+      ],
+      "a": 1,
+      "x": "È la chiesa di Tromsdalen: «cattedrale» è un soprannome.",
+      "block": "no-cattedrale-artica"
+    },
+    {
+      "q": "Che cosa cadde vicino al Polo Nord nel 1928?",
+      "o": [
+        "Una mongolfiera",
+        "Il dirigibile Italia",
+        "Un satellite"
+      ],
+      "a": 1,
+      "x": "Le spedizioni di soccorso partirono da Tromsø.",
+      "block": "no-museo-polare"
+    },
+    {
+      "q": "Quali animali nuotano a Polaria?",
+      "o": [
+        "Le foche barbate",
+        "I pinguini",
+        "I coccodrilli"
+      ],
+      "a": 0,
+      "x": "I pinguini vivono dall'altra parte del mondo.",
+      "block": "no-polaria"
+    },
+    {
+      "q": "Come chiamavano Tromsø i primi viaggiatori?",
+      "o": [
+        "La Venezia fredda",
+        "La Parigi del Nord",
+        "La Roma bianca"
+      ],
+      "a": 1,
+      "x": "Trovarono gente elegante che parlava francese.",
+      "block": "no-storgata"
+    },
+    {
+      "q": "Di che colore è il papavero dell'Himalaya?",
+      "o": [
+        "Azzurro",
+        "Nero",
+        "Verde"
+      ],
+      "a": 0,
+      "x": "Azzurro come il cielo d'estate.",
+      "block": "no-orto-botanico"
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "In estate, qui, il sole di mezzanotte non è un modo di dire: a Tromsø non tramonta dal 18 maggio al 26 luglio."
+    },
+    {
+      "block": null,
+      "text": "In inverno a Tromsø il sole resta sotto l'orizzonte per settimane, ma verso mezzogiorno ci sono alcune ore di luce azzurra."
+    },
+    {
+      "block": null,
+      "text": "Nelle giornate calde pecore e renne entrano nelle gallerie in cerca di riparo. Per questo si entra piano."
+    },
+    {
+      "block": null,
+      "text": "I bagni delle soste panoramiche non sono fatti per svuotare il WC dei camper: per quello ci sono posti apposta, anche a Svolvær, Leknes e Reine."
+    },
+    {
+      "block": null,
+      "text": "A Tromsø, in inverno, il centro sembra a volte una pista di ghiaccio: servono suole che tengono bene."
+    },
+    {
+      "block": null,
+      "text": "In Norvegia le Strade panoramiche nazionali sono 18: tre sono da queste parti, alle Lofoten, a Senja e ad Andøya."
+    },
+    {
+      "block": "no-trollfjord",
+      "text": "Alle Lofoten si va in barca anche a cercare le aquile di mare: guarda in alto."
+    },
+    {
+      "block": "no-chiesa-vagan",
+      "text": "Il re Øystein fece costruire la prima chiesa di Vågan all'inizio del XII secolo."
+    },
+    {
+      "block": "no-henningsvaer",
+      "text": "Nel 2018 dei bambini dipinsero il campo da calcio a pallonate, con i palloni pieni di colore."
+    },
+    {
+      "block": "no-haukland",
+      "text": "Vicino a Haukland c'è un'altra spiaggia famosa, Utakleiv: d'estate guarda il sole di mezzanotte."
+    },
+    {
+      "block": "no-reine",
+      "text": "Una rivista norvegese ha scelto Reine come il villaggio più bello del Paese."
+    },
+    {
+      "block": "no-aa",
+      "text": "Il Moskstraumen, davanti alla punta delle Lofoten, è una corrente così forte che ne parlarono Edgar Allan Poe e Jules Verne."
+    },
+    {
+      "block": "no-trondenes",
+      "text": "La chiesa di Trondenes fu finita verso il 1440, mezzo secolo prima del viaggio di Colombo."
+    },
+    {
+      "block": "no-husoy",
+      "text": "Senja è un'isola, ma ci si arriva anche in auto: un ponte la unisce alla terraferma."
+    },
+    {
+      "block": "no-ersfjord",
+      "text": "L'interno di Senja è un altro mondo: boschi, laghi, montagne rotonde e un piccolo parco nazionale, l'Ånderdalen."
+    },
+    {
+      "block": "no-sommaroy",
+      "text": "Sommarøy ha circa 300 abitanti e spiagge che sembrano tropicali. L'acqua, no."
+    },
+    {
+      "block": "no-cattedrale-artica",
+      "text": "La vetrata della Cattedrale artica è arrivata sette anni dopo la chiesa, nel 1972."
+    },
+    {
+      "block": "no-museo-polare",
+      "text": "Amundsen e Nansen venivano a Tromsø a cercare marinai."
+    },
+    {
+      "block": "no-storgata",
+      "text": "La cattedrale di Tromsø, del 1861, è l'unica cattedrale norvegese di legno."
+    },
+    {
+      "block": "no-aurora",
+      "text": "A Tromsø marzo è il mese più asciutto dell'inverno, e le giornate sono già lunghe. Ma il cielo sereno non lo promette nessuno."
+    }
+  ],
+  "missions": [
+    {
+      "block": null,
+      "team": "La prima foto di gruppo oltre il Circolo polare: tutti con la giacca chiusa fino al mento."
+    },
+    {
+      "block": null,
+      "solo": "Impara a dire «takk» e usalo almeno dieci volte in un giorno."
+    },
+    {
+      "block": "no-svolvaer",
+      "solo": "Trova la piccola copia della «capra» di Svolvær e fotografala."
+    },
+    {
+      "block": "no-trollfjord",
+      "team": "Foto di gruppo in battello, con le pareti di roccia dietro e i capelli al vento."
+    },
+    {
+      "block": "no-henningsvaer",
+      "solo": "Fotografa la barca con il nome più bello del porto."
+    },
+    {
+      "block": "no-austnesfjorden",
+      "solo": "Fotografa la chiesetta di Sildpollnes tra due dita, come se fosse un giocattolo."
+    },
+    {
+      "block": "no-haukland",
+      "team": "Scrivete i vostri nomi sulla sabbia e fotografateli prima che arrivi l'onda."
+    },
+    {
+      "block": "no-hamnoy",
+      "solo": "Conta le rorbu rosse che vedi, senza stare sulla strada."
+    },
+    {
+      "block": "no-reine",
+      "team": "La foto da cartolina: tutti davanti a Reine, con le montagne dietro."
+    },
+    {
+      "block": "no-aa",
+      "team": "Foto di gruppo con il cartello più corto del mondo: Å."
+    },
+    {
+      "block": "no-trondenes",
+      "solo": "Trova la finestra più piccola della chiesa di Trondenes."
+    },
+    {
+      "block": "no-ersfjord",
+      "team": "Foto di gruppo davanti alla toilette d'oro."
+    },
+    {
+      "block": "no-husoy",
+      "solo": "Da un posto sicuro, lontano dalle auto, fotografa tutto il villaggio di Husøy in una sola immagine."
+    },
+    {
+      "block": "no-sommaroy",
+      "solo": "Togliti l'orologio per un'ora e prova a indovinare che ore sono."
+    },
+    {
+      "block": "no-funivia-tromso",
+      "team": "Dall'alto, trovate la Cattedrale artica e indicatela tutti insieme."
+    },
+    {
+      "block": "no-cattedrale-artica",
+      "solo": "Conta i triangoli della facciata laterale."
+    },
+    {
+      "block": "no-museo-polare",
+      "solo": "Trova nel museo l'oggetto che porteresti al Polo."
+    },
+    {
+      "block": "no-storgata",
+      "solo": "Fotografa la casa di legno del colore che preferisci."
+    },
+    {
+      "block": "no-aurora",
+      "team": "Foto di gruppo al buio, fermi come statue, anche se l'aurora non arriva."
+    },
+    {
+      "block": null,
+      "team": "L'ultima foto di gruppo, prima del volo, con la mappa del viaggio in mano."
+    }
+  ],
+  "bingo": [
+    {
+      "text": "Pecora in mezzo alla strada",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "car": true
+    },
+    {
+      "text": "Traghetto preso al volo",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "car": true
+    },
+    {
+      "text": "Sole dopo le dieci di sera",
+      "months": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "text": "Merluzzi appesi a seccare",
+      "blocks": [
+        "no-hamnoy",
+        "no-reine",
+        "no-aa"
+      ]
+    },
+    {
+      "text": "Luce azzurra a mezzogiorno",
+      "months": [
+        12,
+        1
+      ]
+    },
+    {
+      "text": "Fiocco di neve sulla manica",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Scivolata senza cadere",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "Casa rossa sull'acqua",
+    "Renna",
+    "Aquila di mare",
+    "Ponte che sembra una rampa",
+    "Qualcuno dice «takk»",
+    "Arcobaleno",
+    "Brunost mangiato",
+    "Barca con un nome buffo",
+    "Neve sulle cime",
+    "Pioggia e sole insieme",
+    "Cartello «attenzione alci»",
+    "Mani calde attorno a una tazza",
+    "Berretto di lana dimenticato",
+    "Gabbiano molto curioso",
+    "Un nome con la lettera ø",
+    "Cielo rosa"
+  ]
+}

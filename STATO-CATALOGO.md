@@ -49,6 +49,65 @@ Done in steps, one commit each. **Step 1, Croatia:**
 - Croatia: a line on shops closed on Sundays (law of July 2023) in `good_to_know`.
 - **Left out:** Finnish winter school holidays (no official page opens: fi.wikipedia, yllas.fi with www, oph.fi are closed for this network); Iceland and Albania (no holiday found that changes a trip from May to September or October, except perhaps Eid al-Adha in Albania, for which we have no page).
 
+## Northern Norway (`norvegia-nord`): online since 25 December 2026
+
+Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with photo, 16 drafts, 4 links, 6 routes. Of the aim of 25 to 30 places, two are missing: they wait for free photos.
+
+| Route | Days | Months | Effort | Airport |
+|---|---|---|---|---|
+| `no-lofoten-piano` | 7 | June to September | 1 | EVE |
+| `no-lofoten-dieci` (Lofoten and Harstad) | 10 | June to September | 1 | EVE |
+| `no-grande-nord` (Tromso, Senja, Andoya, Lofoten) | 14 | June to August | 2 | TOS |
+| `no-tromso-senja` | 6 | June to September | 1 | TOS |
+| `no-tromso-inverno`, no car | 4 | December to April | 1 | TOS |
+| `no-tromso-aurora`, no car | 5 | December to March | 2 | TOS |
+
+**Airports.** Tromso (TOS) and Harstad/Narvik (EVE, 2.7 hours by road from Svolvaer, no ferry). Every route starts and ends at the same airport, so there is no fee for leaving the car in another town. Not used: Bodo (ferry to Moskenes 3 h 15, summer times of 2027 not published yet), Leknes and Svolvaer (one more change of plane).
+
+**What is uncertain**
+- Ferry Gryllefjord-Andenes (long loop): summer only, small, cannot be booked, times of 2027 not published. The 3 hours are our estimate, queue included. fergeruter.info says that passengers are free; a blog seen only in a search says there is a fee in 2026. The day has a `plan_b` by road.
+- Ferry Brensholmen-Botnhamn: the times read are those of June 2027. July to September must be checked, and the text says so.
+- Day 13 of the long loop is 4.9 hours of driving (301 km). Days 5 and 6 have no ready stop, only ferries: their places are drafts, and since the second check title and `plan_b` say that they are travel days.
+- Not found on a page we could open: prices of the Trollfjord boats and of Polaria, opening hours of Polaria, prices of the museums in A, the car park of Haukland. The length of the Trollfjord trip is an estimate. The price of the aurora trip is from one company.
+- Hours and prices in Tromso come from Wikivoyage, not from the sites of the places, which this environment does not reach.
+- Climate: the page does not say the years of the averages, so the text says "degli anni passati".
+- Sami culture: no Sami or official page was reachable, so the line and the names (Romsa, Sážžá, Gávvalváhki) were taken out. Only the draft of the Tromso Museum still says that one of its rooms is about it.
+- Avalanches: only a general warning. varsom.no is not reachable; the text names it because the Farnesina page recommends it.
+
+**Cost per day: "to be calculated" on purpose.** Car, fuel and food are the ones of `norvegia-occidentale`, `local` is the 24 hour bus ticket of Tromso (140 NOK). Missing: `bed` (no price for Tromso, Lofoten or Senja could be read; the average of the whole country would be too low) and `car_extra` (ferries are known, tolls and parking are not).
+
+**Drafts, all without a free wide photo:** Borg, Eggum, Nusfjord, Ramberg, Akkarvikodden, Reinebringen (true effort and warnings, always optional), Tungeneset, Bergsbotn, Mefjordvaer, Tromso Museum, Prestvannet, Kleivodden, Bleik, Andenes lighthouse, Nyksund, the coastal steamer museum in Stokmarknes. They are already in `waiting` of the right days. Kvalvika has a good free photo but no page to read: left out. May and October are left out: ferries, toilets and weather were not all confirmed.
+
+**Photos.** Flickr pages read with the web reader for author and licence, images from live.staticflickr.com one at a time, every picture looked at. No Wikimedia, no Openverse.
+
+**Sites that this environment does not reach**: visitlofoten.com, booking.visitlofoten.com, visitsenja.no, visittromso.no, nordnorge.com, torghatten.no, torghatten-nord.no, svipper.no, reisnordland.no, fylkestrafikk.no, entur.no, varsom.no, met.no, yr.no, uit.no, en.uit.no, fjellheisen.no, ishavskatedralen.no, polaria.no, lofotr.no, museumnord.no, whalesafari.no, samediggi.no, sametinget.no, miljodirektoratet.no, ut.no, snl.no, botnhamn.com, nhoreiseliv.no, guidetolofoten.com, thephotohikes.com, loudavymkrokem.cz, civitatis.com, klook.com, booking.bestarctic.com, 68north.com, thehiddennorth.com, the pages of the municipalities. Refused: visitnorway.com (403). Answered 429 after some pages, so closed for this work: en.wikivoyage.org, en.wikipedia.org. After the first 429 of Wikipedia a script still asked for the other pages of its list (about 15): a mistake, then corrected to stop at the first refusal.
+
+**Sources used:** nasjonaleturistveger.no and vegvesen.no (road office), fergeruter.info (ferries), avinor.no, viaggiaresicuri.it, roughguides.com, Wikipedia and Wikivoyage pages read before the refusal.
+
+### Second check, 25 December 2026
+
+All texts read again (561 lines with 203 numbers, drafts included) and compared with the pages that open from here. 66 lines changed or taken out, 78 written. No route lost a month.
+
+**Main corrections**
+- **Works, missing before.** E10 tunnel Nappstraumtunnelen, between Leknes and Reine: until December 2027 cars pass behind a pilot car once or twice an hour, closed 23:00-06:00 with one passage. New E10/rv. 85 near Harstad and E8 near Tromso: until 2028. Now in `good_to_know`, in the driving rules and in the `plan_b` of the days concerned (vegvesen.no).
+- **Ferries.** Melbu: 06:20 (Sunday 07:50) to 21:30; before we gave the times of the other direction. Brensholmen: on Saturday the 17:00 (back 16:00) is the last one. "Two or three a day" for Gryllefjord had no source and is out.
+- **Winter.** Cable car at 11:30, in the light, and Arctic Cathedral at 14:00, because in winter it opens for a few hours, probably in the afternoon. Warnings for 24-26 and 31 December, 1 January and Easter 2027.
+- **Promises taken out:** snow in titles and texts, "luce blu" on a trip up to April, blue poppies in September. The two winter trips have new names; the ids are the same.
+- **Without a source, out or changed:** "red" warehouse of the Polar Museum (the photo shows it dark brown), colours of the rorbu of Sakrisoy, sheep in tunnels because of the wind (the road office says heat), sleeping bans and the 150 metres for tents, Viking grave of Senja, age of the pines of Anderdalen. After hitting an animal: police 02800 (vegvesen.no) or 175 (Farnesina).
+- **Photos:** the 23 licences read again on Flickr, all right. The text now says that the photo of A is from a mountain path and that the ship in the Trollfjord is bigger than the tour boat.
+- **Tromso, busy months:** now January to April, June, September. Wikivoyage says March, April, June and September to November; January is the film festival; February comes from a search only.
+
+**Still uncertain**
+- Brensholmen-Botnhamn from 30 June 2027 and Gryllefjord-Andenes for all of 2027: no times published. Search only: in 2026 Gryllefjord ran from 13 May to 27 September, and a new contract starts in May 2027, so the company may change.
+- Nappstraumtunnelen, summer stop of 2027: the page gives 15 July to 15 August without saying clearly which year. The text says only that it may be free.
+- Seen only in a search, so written as "to be checked": works at the cable car stations, one of the two museums in A closed, short hours of the Arctic Cathedral in winter, holiday closing times. No page about Norwegian holidays opens from here, so there are no `periods` yet; Easter 2027 (28 March) is the calendar.
+- Not found: hours of the churches of Trondenes and Vagan, prices, times and season of the Trollfjord boats (September above all), price and hours of Polaria.
+- Vagan church (1898, about 1,200 seats, vote of 1814) was not read again: Wikipedia answered 429 before that page, and nothing more was asked. Seats and year are also on the Flickr page of the photo.
+- The sources of car, fuel and food prices do not open from here: they are the same as in `norvegia-occidentale`. Cost per day stays "to be calculated".
+- Not reachable, besides the list above: polarmuseum.no, lifeinnorway.net, visitbergen.com, norden.org, timeanddate.com, lovdata.no, norgesbank.no, sciencenorway.no, nrk.no, regjeringen.no.
+
+**Checks, repeated with main `8dba181` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` alone 166 of 166, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18, `prova-pagine` 34 of 34, `prova-vecchi` 4 of 4, `prova-google` 34 of 34 (one failed at first: a title was too long, corrected), `prova-trasloco` 27 of 27. Light copies are there for the 23 photos. The 24 trips (each route in each of its months) opened at 390x844 with all days open: no error, nothing wider than the screen, no broken photo; screenshots looked at in a sample of nine. Not seen: online map and weather, closed here. Not run: `prova-valida` (this branch does not change the validator), Windows PowerShell 5.1.
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
@@ -764,7 +823,7 @@ Branch `claude/tatra-cracovia`, 25 December 2026. In `indice.json` of the branch
 | `pl-cracovia-zakopane-inverno`, Kraków and Zakopane | 6 | December to March | 2 | 90, 60, 60 |
 | `pl-cracovia-zakopane-calma`, Kraków, the mine and Zakopane | 7 | April to November | 2 | 100, 70, 70 |
 
-No car. Airport KRK, bases Kraków and Zakopane. Answers with no trip, before and with this destination: cold and low budget 37% to 22%, cold in April 33% to 16%, cold in October 20% to 17%, all together 7.8% to 5.5%.
+No car. Airport KRK, bases Kraków and Zakopane. Answers with no trip, before and with this destination (northern Norway already counted): cold and low budget 27% to 19%, cold in April 28% to 16%, cold in October 20% to 17%, all together 6.5% to 5.1%.
 
 **Not done as asked: the route of effort 3 with the valleys of the Tatra.** It needs the rules of the park and the avalanche bulletin, and those sites are closed for this network. The 7 day route stays in the town and says so; it is effort 2.
 
@@ -801,7 +860,7 @@ Wikivoyage (3 pages) and Wikipedia (about 20) were read, then answered 429: stop
 - Do not share: sinava, kalakeli, yvonneoelsner, alessandrorossini, kh-67, anselmoportes, lopamudrabarman, dayseraph, peterolthof, adamnowak, polandmfa, ntrinkhaus, bazylek, mikebertino90, photoshopnogo.
 - Winter photos: only Villa Koliba (January 2009), the cover of the winter route. The others are of summer.
 
-**Tests on 25 December 2026, with `main` merged:** `build.ps1` with nothing refused; `prova-componi.js` alone 163 of 163; `prova-abbina.js` 27 of 27, `prova-voli.js` 122 of 122, `prova-costi.js` 18 of 18, `prova-pagine.js` 38 of 38, `prova-google.js` 34 of 34, `prova-trasloco.js` 27 of 27, `prova-vecchi.js` 4 of 4. The three routes at 390x844 in each of their months (24 trips, five pages each): no error, nothing wider than the screen. Screenshots looked at: the first screen of all 24 (programme, places, info, map), and in full the programme of December, August and October, the info page of December and the places of August. Not looked at: the book, the PDF, dark mode, a real phone.
+**Tests on 25 December 2026, with `main` merged (northern Norway included):** `build.ps1` with nothing refused; `prova-componi.js` alone 169 of 169; `prova-abbina.js` 27 of 27, `prova-voli.js` 130 of 130, `prova-costi.js` 18 of 18, `prova-pagine.js` 39 of 39, `prova-google.js` 34 of 34, `prova-trasloco.js` 27 of 27, `prova-vecchi.js` 4 of 4. The three routes at 390x844 in each of their months (24 trips, five pages each): no error, nothing wider than the screen. Screenshots looked at: the first screen of all 24 (programme, places, info, map), and in full the programme of December, August and October, the info page of December and the places of August. Not looked at: the book, the PDF, dark mode, a real phone.
 
 **Request to the app chat (small):** the map draws neighbour countries in the colour of the sea. Near Zakopane Slovakia looks like water. The same happens in Lapland.
 
