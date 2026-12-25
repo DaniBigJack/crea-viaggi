@@ -83,9 +83,11 @@
         30.7982
       ],
       "before_min": null,
-      "to_town": "Tram T1A dal terminal 1 verso il centro e la stazione degli autobus, 40-50 minuti; dal terminal 2 si prende prima la navetta gratuita, circa 20 minuti. Di notte c'è il bus 600G.",
+      "to_town": "I voli internazionali usano il terminal 2: davanti alle partenze passa la navetta gratuita per il terminal 1, circa 20 minuti. Da lì il tram T1A va verso il centro e la stazione degli autobus, 40-50 minuti. Di notte c'è il bus 600G.",
       "sleep": null,
       "sources": [
+        "https://www.antalya-airport.aero/",
+        "https://www.antalya-airport.aero/passengers-visitors/transportation/buses-and-mass-transport",
         "https://lycian-way.com/transport/place/antalya-airport/",
         "https://lycian-way.com/transport/route/kas/antalya-airport/"
       ],
@@ -306,41 +308,47 @@
       "avoid": true,
       "text": "È la festa religiosa più importante dell'anno: la vigilia è il 15, poi quattro giorni, e il 19 è anche festa nazionale. Autobus e alberghi sono pieni e cari. Il 16 molti negozi sono chiusi, e musei e siti di solito restano chiusi la mattina.",
       "sources": [
+        "https://ambankara.esteri.it/it/chi-siamo/gli-uffici/",
         "https://turkeytravelplanner.com/religion/kurban_bayrami_dates.html",
         "https://turkeytravelplanner.com/religion/kurban_bayrami.html",
         "https://turkeytravelplanner.com/WhenToGo/national_holidays.html",
         "https://turkeytravelplanner.com/WhenToGo/IslamicHolidays.html"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-25",
+      "before": "Si preleva, si fa la spesa e si compra il biglietto dell'autobus: dal 16 molti negozi sono chiusi e gli autobus sono pieni."
     },
     {
       "name": "Festa del lavoro",
       "from": "05-01",
       "to": "05-01",
-      "text": "È festa nazionale: gli autobus possono essere pieni, e il biglietto si compra il giorno prima.",
+      "text": "È festa nazionale: gli autobus possono essere pieni.",
       "sources": [
         "https://turkeytravelplanner.com/WhenToGo/national_holidays.html"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-25",
+      "before": "Domani è festa e gli autobus possono essere pieni: il biglietto si compra oggi."
     },
     {
       "name": "Festa della Repubblica",
       "from": "10-28",
       "to": "10-29",
-      "text": "Il 29 è festa nazionale, e il 28 è festa per mezza giornata. In questi giorni gli autobus costano di più e sono pieni: il biglietto si compra il giorno prima.",
+      "text": "Il 29 è festa nazionale, e il 28 è festa per mezza giornata. In questi giorni gli autobus costano di più e sono pieni.",
       "sources": [
-        "https://turkeytravelplanner.com/WhenToGo/national_holidays.html"
+        "https://turkeytravelplanner.com/WhenToGo/national_holidays.html",
+        "https://ambankara.esteri.it/it/chi-siamo/gli-uffici/"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-25",
+      "before": "Domani comincia la festa e gli autobus si riempiono: i biglietti per i prossimi due giorni si comprano oggi."
     }
   ],
   "entry": {
-    "documents": "Passaporto o carta d'identità elettronica valida per l'estero, integra e con almeno cinque mesi di validità.",
-    "visa": "Non serve per turismo sotto i 90 giorni.",
-    "health": "Nessuna vaccinazione obbligatoria per chi arriva dall'Italia. L'acqua del rubinetto non si beve. Dopo un morso o un graffio di un cane si va subito in ospedale. Meglio un'assicurazione con spese mediche e rimpatrio.",
-    "safety": "Tutto il paese è ad alto rischio di terremoti e d'estate ci sono incendi nei boschi. Attenzione nei luoghi affollati e turistici. Chi torna in barca da un'isola greca senza timbro d'ingresso è considerato irregolare.",
+    "documents": "Passaporto o carta d'identità elettronica valida per l'espatrio, integri e con almeno cinque mesi di validità. Nel passaporto serve almeno una pagina libera. Si controlla che il timbro ci sia sia all'entrata sia all'uscita. Chi ha una carta d'identità rinnovata legge prima l'approfondimento «Documenti di viaggio» di Viaggiare Sicuri.",
+    "visa": "Non serve per turismo sotto i 90 giorni. Serve per altri motivi di viaggio, e a chi in passato è stato respinto o espulso dalla Turchia.",
+    "health": "Nessuna vaccinazione obbligatoria per chi arriva dall'Italia. L'acqua non è potabile. Ci sono molti cani randagi: non ci si avvicina, e dopo un'aggressione si va subito in ospedale per la profilassi contro la rabbia. Nei piccoli centri ci sono ancora infezioni intestinali ed epatite. Le cure si pagano, a volte molto: la Farnesina raccomanda un'assicurazione con spese mediche e rimpatrio.",
+    "safety": "Negli anni passati ci sono stati attentati: la Farnesina chiede cautela nelle città e nei luoghi turistici e di mare, e di evitare manifestazioni e folla vicino a sedi militari, di polizia e luoghi di culto. Questa costa non è tra le zone sconsigliate, che sono nel sud-est e verso Siria, Iraq e Iran. Tutto il paese è a forte rischio di terremoti. D'estate sulla costa possono esserci molti incendi.",
     "sources": [
-      "https://www.viaggiaresicuri.it/find-country/country/TUR"
+      "https://www.viaggiaresicuri.it/find-country/country/TUR",
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/TUR.pdf"
     ],
     "checked_at": "2026-12-25",
     "border": true
@@ -456,7 +464,7 @@
         11,
         12
       ],
-      "text": "Le offerte per il telefono valide nell'Unione europea non coprono la Turchia: prima di accendere i dati si chiede il prezzo al proprio operatore."
+      "text": "Le offerte per il telefono valide nell'Unione europea non coprono la Turchia: prima di accendere i dati si chiede il prezzo al proprio operatore. Per comprare una SIM turca serve il passaporto."
     },
     {
       "months": [
@@ -490,7 +498,7 @@
         11,
         12
       ],
-      "text": "Molte città antiche hanno il prezzo in euro, ma si paga in lire al cambio del giorno."
+      "text": "Molte città antiche hanno il prezzo in euro, ma si paga in lire al cambio del giorno. I ragazzi stranieri pagano come gli adulti già dagli 8 anni."
     },
     {
       "months": [
@@ -544,6 +552,81 @@
         9
       ],
       "text": "Tra le 11 e le 16 il sole è forte: le rovine e le salite si fanno la mattina, e nelle ore calde si sta al mare o all'ombra."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Si portano sempre i documenti con sé. Non si fotografano zone ed edifici militari, e si rispettano la bandiera, Atatürk e il Capo dello Stato. Meglio registrare il viaggio sull'app Viaggiare Sicuri."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Chi va in barca a un'isola greca, al ritorno si fa mettere il timbro d'ingresso: senza, per la Turchia è un ingresso illegale, con espulsione e divieto di tornare."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "blocks": [
+        "tr-cirali-spiaggia"
+      ],
+      "text": "A Çıralı il prezzo del letto è la parte meno sicura del conto: per due persone è calcolata una pensione semplice da circa 51 euro a notte, ma un albergo del villaggio ne chiede 170. Prima di comprare il volo si chiede il prezzo a due o tre pensioni."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "blocks": [
+        "tr-babadag",
+        "tr-oludeniz"
+      ],
+      "text": "Chi vuole volare in parapendio controlla prima il meteo, le credenziali dell'operatore e che la sua assicurazione sia adeguata: lo consiglia la Farnesina."
     }
   ],
   "phrases": [
@@ -621,10 +704,16 @@
       [
         "+90 242 243 0486",
         "Polizia turistica di Antalya"
+      ],
+      [
+        "+90 532 677 3273",
+        "Consolato d'Italia a Izmir: solo emergenze, di notte e nei festivi"
       ]
     ],
     "sources": [
       "https://www.viaggiaresicuri.it/find-country/country/TUR",
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/TUR.pdf",
+      "https://ambankara.esteri.it/it/chi-siamo/gli-uffici/",
       "https://lycian-way.com/safety/"
     ],
     "checked_at": "2026-12-25"
@@ -634,7 +723,8 @@
     "address": "Heris Tower, Akdeniz, Şehit Fethi Bey Cd. 55, 35210 Konak, Izmir",
     "phone": "+90 232 463 6676",
     "sources": [
-      "https://www.viaggiaresicuri.it/find-country/country/TUR"
+      "https://www.viaggiaresicuri.it/find-country/country/TUR",
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/TUR.pdf"
     ],
     "checked_at": "2026-12-25"
   }

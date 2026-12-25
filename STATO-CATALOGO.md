@@ -793,6 +793,45 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) me
 
 **For the app chat:** nothing that blocks. `prova-voli.js` measures the slowest answer, limit 400 ms: `es-sole-inverno` is the slowest, 100 to 280 ms here. With one more stop on its last day it went over 400 ms, so the stop was taken out (the botanical garden is still in `es-nord-verde`). Trips with many small stops can meet this limit again.
 
+### Spare places for «Su misura» (online since 25 December 2026)
+
+Five new places, in no route. They are there so that the app can offer them instead of a stop (`scambi.js`). Routes, ids and older texts were not touched.
+
+| Place | Kind | Bed | Without a car |
+|---|---|---|---|
+| `es-rambla-castro` | walk | Puerto de la Cruz | Yes: bus 363 from Puerto (also 330 and 546), stop San Agustín, 400 m from the San Pedro viewpoint |
+| `es-san-juan-rambla` | village | Puerto de la Cruz | Yes: bus 363 from Puerto stops at San Juan de la Rambla. Las Aguas is a walk away: length not read on an official page |
+| `es-la-caldera` | nature | Puerto de la Cruz | Partly: buses 345 (from Puerto) and 346 (from La Orotava) stop at Aguamansa, and only some runs go up to La Caldera, a few of them only from March to October |
+| `es-montana-amarilla` | volcano | Los Cristianos | Yes: bus 467 from Los Cristianos to Costa del Silencio, then on foot. Distance from the stop not read |
+| `es-la-encantadora` | nature | Valle Gran Rey (La Gomera) | Not checked: count it as car only |
+
+**Stops that can be swapped**, with the same rules as `scambi.js`, all tastes, all months:
+
+| Route | Free stops | Before | Now |
+|---|---|---|---|
+| `es-sole-inverno` | 2 | 0 | 2 |
+| `es-tenerife-tre-case` | 4 | 0 | 4 |
+| `es-due-isole-piano` | 4 | 0 | 4 |
+| `es-sentieri-due-isole` | 1 | 0 | 1 |
+| the other six | 0 | 0 | 0 |
+
+In the four routes the button now appears for every answer tried. The six others have no free stop: a `plan_b`, a ride, a booking or the name of the place in the texts keeps each day as it is. So the three bus trips never swap, and a place that only a car reaches is never offered there today. But the format cannot say "not reachable without a car": see the requests to the app chat.
+
+**Judgement calls, to look at again**
+- `weather: false` on all five, or the app would never offer them. After a storm or with a fire alert the island closes protected areas (it did in November 2026): the warnings say to look at tenerifeon.es that morning. `es-la-caldera` leaves out July to September for the fire risk.
+- `es-rambla-castro` has difficulty 1 because the text proposes only the first part, there and back. The whole trail is 4.36 km one way, 1 h 50, 312 m up in all (tenerifeon.es), so there is no `walk`: the length of the first part is not known. The side paths to the coast were closed for falling rocks on 15 May 2026, and rocks fell on Playa de Castro on 2 August 2026: no later news found.
+- The sources do not agree on the age of the fort of San Fernando (16th or 18th century): the texts give no date.
+- `es-montana-amarilla`: no official page on closures was found, only no news of any. `es-la-encantadora`: one-way road since March 2026, from the press; not known if it is still so.
+- Pages of the municipality of San Juan de la Rambla are closed to our network: safety works on its coast could not be read.
+
+**Photos**: all from Flickr, licence read on the page of each photo: `rambla-castro` and `san-juan-rambla` (Javier Sanchez Portero, 2008), `montana-amarilla` (Jose Mesa, 2007), `la-encantadora` (Guillaume Baviere, 2018) CC BY-SA 2.0, `la-caldera` (Around Tenerife, 2016) CC BY 2.0. `la-encantadora`: the caption says only "leaving Vallehermoso"; the place was recognised by the lake and the curved dam. `san-juan-rambla` shows Las Aguas, and the text says so.
+
+**Second check, 25 December 2026, by the coordinating chat:** the five texts compared again with the pages of tenerifeon.es, webtenerife.co.uk and lagomera.travel: they agree. La Caldera is free and without booking for normal visitors (only groups book). The five photos looked at: right place, clear. The drawing `scogliere` (with puffins) became `falesie` in the Canaries (`es-los-gigantes`) and in New Zealand (4 places, their plates, 6 days).
+
+**New keys, 25 December 2026.** `car_free` `true` only on `es-rambla-castro` and `es-san-juan-rambla`: bus 363 leaves Puerto de la Cruz every half hour, also on Saturdays, Sundays and holidays (titsa.com). Without the key: `es-montana-amarilla` (bus 467 takes 35 minutes, double the drive, and then there is a walk), `es-la-caldera` (few runs go up there), `es-la-encantadora` (no bus read). `swappable` is on 26 days of the four routes with a car: most are `[]`, because the title or the `plan_b` speaks of the stop ("Il Drago e la lava" is the tree and Garachico). It replaces the table above: the stops that can really change are `es-puerto-de-la-cruz` (`es-sole-inverno`, day 4), `es-los-roques` and `es-vallehermoso` (`es-sentieri-due-isole`, days 5 and 6), `es-vallehermoso` and `es-agulo-abrante` (`es-due-isole-piano`, day 7). `es-montana-amarilla` has no stop to replace today: it waits for a new route.
+
+**Looked at and left out:** Agua García (Tacoronte: a very good one, easy forest path, bus 054 from La Laguna; only a free photo is missing), Chorros de Epina and El Socorro beach (no free photo), Adeje old town (photos only of painted walls), San Marcos beach (pollution, closed), El Bollullo (falling rocks, surf), Camino de las Pencas (closed), Casa del Vino (closed on Mondays).
+
 ## Mexico, Yucatán (`messico-yucatan`): online, 30 places and 4 trips
 
 Published on 24 December 2026 by the overview chat, with Daniele's yes. Tests on that version: 22, 116, 99, 18, all passed; the four trips at 390x844 without errors.
@@ -934,13 +973,16 @@ Corrected, the most serious first:
 
 | Still open | Why, and what the text says |
 |---|---|
-| Hours of the SKA1 train | The site of Koleje Małopolskie is closed to this network. The times in the programme are called indicative; buses 209, 300, 902 and 304, or a taxi, are the other way |
+| Hours of the SKA1 train | **Read on 25 December 2026** (PDF of Koleje Małopolskie, valid 13 December 2026 to 13 March 2027): every half hour from 6:17 to 22:17 from the airport, first 4:17, last 23:17 and 0:57; to the airport first 3:06 and 4:36, last 23:36; about half of the trains on 24 and 25 December. Airport to the centre 17 minutes, centre to the mine 23. **To read again in the middle of March 2027.** No `runs` / `runs_back` for now: the hours are read for three months only and the ride is offered all year |
 | Price and hours of the Wieliczka mine | They depend on the day, `api.kopalnia.pl` not opened. The last price seen was 143 zloty (Wikivoyage, November 2025): about 8 euros a day more on the 4 day route |
 | Buses to the valleys, price of the taxi | The park names the stops (`/cep-koscieliska`, `/turystyka-piesza`, trail page of the Chochołowska). No timetable read |
-| Is Villa Koliba closed for works? | Two more wide searches: no page says open or closed. It stays a stop from outside only, and the cover of the winter route |
+| Is Villa Koliba closed for works? | **No, it is open** (muzeumtatrzanskie.pl, 25 December 2026): closed on Tuesdays, 24 to 26 December, 1 and 6 January; 28 zloty. The texts say it now. The stop stays from the street, so there is no closing key |
 | Szwagropol after 10 January 2027 | The two buses we use run every day on the timetable read, which ends there. The text says it |
 | Castle on 26 December, 1 and 6 January | Not on the pages that opened today: "to be checked". 24 and 25 December closed: read |
 | Tower of St Mary's, hours of huts, tea house, wooden church, stalls, price of the cemetery | Not read, or two sources disagree (tower: May or June) |
+| Fare to the mine | The price goes by kilometres: 7.50 zloty up to 15 km, 9.50 up to 20 (tariff from 13 December 2026). The kilometres were not read: we count 9.50 |
+
+**Corrected on 25 December 2026 with the sites that had just opened:** Old Synagogue and Barbican cost 22 zloty on the museum's own page (we had 18, from the city page); the synagogue is closed also on 6 January and Easter Sunday; Barbican, walls and town hall tower are closed now. The numbers of the embassy and of the honorary consulate are the same as on ambvarsavia.esteri.it. `www.zakopane.pl` is still closed to our network (without www it sends there).
 
 **New keys:** `closed_dates` 25 December on the mine; `before` on Easter (shops and Szwagropol buses). No key on the Old Synagogue: it is worth the stop from outside, so 31 December, 1 January and the second Thursday of the month stay in its warning. No `before` on Christmas: no page read says when shops close on the 24th.
 
@@ -1035,6 +1077,28 @@ Five smaller requests are in the section about New Zealand.
 
 Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2026, last with "Publish Turkish coast".** Now routes, their airports and their number of days do not change: see `retired` in FORMATO.md.
 
+**Second check, 25 December 2026, branch `claude/turchia-controllo`: the corrections below are ONLINE since the same day. Still to do: read again the bus times, the last buses and the pages about Fethiye, Babadag and Kekova.** Those 13 sites are open since 12:15 UTC, and the same chat is reading them. The first texts said less than the ministry does, and a mission asked people to drink from a fountain.
+
+*Corrected*
+- Entry, from the page and the PDF sheet of the ministry (updated 9 December 2026): past attacks and caution in cities, tourist and seaside places; no crowds near military, police and worship places; which areas are advised against (not this coast); earthquakes, fires, stray dogs and rabies, infections; one free passport page, stamps, renewed identity card. Also the Greek island stamp, documents always carried, no photos of military zones, the emergency number of the consulate, paragliding.
+- Paspatur: a mission and the book told people to drink at the fountain. The ministry says the water is not drinkable.
+- Olympos: the gate belongs to a small temple; the year of the end of the pirates is out, because two ministry pages give two different years.
+- Airport of Antalya: international flights use terminal 2, the tram leaves from terminal 1, with a free shuttle.
+- First evening: the last minibus from the junction to Cirali is at 17:40. By our calculation, who lands after 13:00 may miss it. The app still offers the 16:15 and 20:15 bus: the text and plan B now say it. The real cure is the key `runs`, when the format has it.
+- The weak price of the bed in Cirali is now said to the traveller, in "Buono a sapersi".
+- `before` on the feast, on 1 May and on 29 October. The feast (16 May 2027) has its second, independent page: the Italian embassy in Ankara.
+
+*Checked and right:* the ticket prices of the ten ministry sites, their winter hours (Olympos, Phaselis, Patara, Myra, St Nicholas), the exchange rate, the 25 photos against their place, 22 Flickr licences and authors, the book chapters that rest on ministry pages. Cost for two on the 8 day trip of 12 May: about 70 euros a day each. No source gives a whole closed day, so no `closed_dates`.
+
+*Not checked again:* every bus time, price and last bus, Cirali-Kas included; Aminta, Babadag, Oludeniz, Kayakoy churches, Saklikent; the Kekova boat; the Yanartas ticket; the hours until 1 May 2027 on the province page; the beds; the 3 Unsplash licences; the book chapters that rest on those sites.
+
+*Tests after the corrections, on a copy with the main of 25 December 2026 (700e93f):* `build.ps1` refuses nothing; `prova-abbina` 32, `prova-componi` 191, `prova-costi` 18, `prova-google` 34, `prova-pagine` 59, `prova-scambi` 27, `prova-trasloco` 27 (alone: with all the others at the same time it ran out of its 15 seconds), `prova-vecchi` 4, `prova-voli` 160, all green. `prova-regole` not run.
+
+*Weak for the traveller*
+- 12 May 2027, 8 day trip: day 5 has Xanthos at 10:00 on 16 May, the first morning of the feast, when sites usually open only after midday. The app says it at the top of the programme, but does not move the visit.
+- No text says where to buy the ticket for Cirali-Kas, or what to do when the bus to Dalaman is missed.
+- Leads from web searches, pages not opened: Kaputas 60 lira a person in 2026 (`cost_eur` stays empty); from May to October the Cirali minibus may run every hour from 8:40 to 19:40.
+
 **Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. The app calculates **about 70 euros a day each for two people**, by bus and in simple pensions.
 
 **Ready:** 25 places with photo, 3 drafts, 16 rides, map, driving times, 12 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (25 chapters), games (32 questions, 27 facts, 31 missions, bingo). **The validator refuses nothing.**
@@ -1077,7 +1141,7 @@ Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2
 - Our estimates: length of visits, last start, the waiting added to the rides. The help for the pronunciation is ours, from the rules of turkeytravelplanner.com.
 - `before_min` and a bed near the airport: not known.
 
-**Holidays:** the feast of the sacrifice, 15 to 19 May 2027, has `avoid`. The dates of the religious feasts come from two pages of the same site (turkeytravelplanner.com): a second, independent page is still to be found. A web search on 25 December 2026 gave the same days from several Turkish newspapers, but none of those pages opens here (cnnturk.com, dunya.com, turkgun.com, officeholidays.com, vakithesaplama.diyanet.gov.tr are closed), so they are not among the sources. 19 May is a national holiday every year: after 2027 it needs its own line.
+**Holidays:** the feast of the sacrifice, 15 to 19 May 2027, has `avoid`. The dates of the religious feasts come from turkeytravelplanner.com and, for 16 May 2027, from the page of the Italian embassy in Ankara. 19 May is a national holiday every year: after 2027 it needs its own line.
 
 **Decided:** Cirali stays in the 8 day route (two independent pages agree on the bus to Kas). The Antalya Museum stays out: closed at least until 1 May 2027. No boat trip to Kastellorizo in a route.
 
@@ -1087,4 +1151,4 @@ Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2
 
 **Asks other files:** nothing any more: `ktb.gov.tr` and `muze.gov.tr` are in `official_domains`, and the prefix `tr-` is in `prova-voli`.
 
-**Next:** 1. the second page for the feast (`vakithesaplama.diyanet.gov.tr`, the official calendar, has to be opened in the environment: asked, not answered yet); 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. the neighbour countries on the map (`strumenti/mappa-vicini.js`): Greek islands, not done.
+**Next:** 1. read again the 13 sites, open now; 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. nothing for the neighbour countries on the map: the tool finds only sea in the frame.

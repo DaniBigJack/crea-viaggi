@@ -26,9 +26,11 @@
       "cost_eur": 0.9,
       "cost_note": "50 lire con la carta di credito, novembre 2026.",
       "operator": "Antray",
-      "text": "Il tram T1A va dall'aeroporto alla fermata di İsmetpaşa, vicino alla città vecchia, in circa 40 minuti. Parte dal terminal 1: dal terminal 2, quello dei voli internazionali, c'è una navetta gratuita.",
+      "text": "Il tram T1A va dall'aeroporto alla fermata di İsmetpaşa, vicino alla città vecchia, in circa 40 minuti. Parte dal terminal 1: dal terminal 2, quello dei voli internazionali, c'è una navetta gratuita, che ferma davanti alle partenze.",
       "warning": "Solo un tram su due va all'aeroporto: deve avere la scritta HAVALİMANI. Dall'aeroporto circola dalle 6:31 a mezzanotte circa.",
       "sources": [
+        "https://www.antalya-airport.aero/passengers-visitors/transportation/buses-and-mass-transport",
+        "https://www.antalya-airport.aero/",
         "https://lycian-way.com/transport/place/kaleici/",
         "https://lycian-way.com/transport/place/antalya-airport/"
       ],
@@ -55,7 +57,7 @@
       "cost_note": "Circa 440 lire in tutto, novembre 2026.",
       "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
       "text": "Tram fino alla stazione degli autobus di Antalya, autobus della costa fino al bivio di Çıralı, poi minibus fino al villaggio.",
-      "warning": "L'ultimo minibus dal bivio al villaggio parte alle 17:40, uno ogni ora dalle 9:40. Dopo serve un taxi, da chiedere alla pensione. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "warning": "L'ultimo minibus dal bivio al villaggio parte alle 17:40, uno ogni ora dalle 9:40: chi atterra dopo le 13 rischia di perderlo. Dopo serve un taxi, da chiedere alla pensione prima di partire. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
       "sources": [
         "https://lycian-way.com/transport/place/cirali/",
         "https://lycian-way.com/transport/place/antalya-airport/",
@@ -112,7 +114,7 @@
       "cost_note": "120 lire il minibus e 360 l'autobus, novembre 2026.",
       "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
       "text": "Minibus dal villaggio alla strada principale, 20 minuti, poi l'autobus della costa: circa 20 corse al giorno, 2 ore e 40 minuti fino alla stazione in centro a Kaş.",
-      "warning": "Dal villaggio il minibus parte ogni ora, dalle 9 alle 17. Al bivio l'autobus si ferma con un cenno della mano: sul vetro ha scritto BATI ANTALYA. Nei giorni di festa è pieno. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "warning": "Dal villaggio il minibus parte ogni ora, dalle 9 alle 17. Al bivio l'autobus si ferma con un cenno della mano: sul vetro ha scritto BATI ANTALYA. Nei giorni di festa è pieno. Gli orari sono di novembre 2026 e cambiano con la stagione: a Çıralı non c'è una stazione, si chiede in pensione il giorno prima.",
       "sources": [
         "https://lycian-way.com/transport/route/cirali/fethiye/",
         "https://lycian-way.com/transport/route/kas/ulupinar/",

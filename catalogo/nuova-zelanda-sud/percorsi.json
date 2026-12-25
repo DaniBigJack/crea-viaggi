@@ -342,7 +342,7 @@
         },
         {
           "title": "Lungo l'oceano fino a Kaikōura",
-          "art": "scogliere",
+          "art": "falesie",
           "base": "kaikoura",
           "stops": [
             {
@@ -385,7 +385,7 @@
         },
         {
           "title": "Le rocce a frittella",
-          "art": "scogliere",
+          "art": "falesie",
           "base": "punakaiki",
           "plan_b": "L'orario della sosta si sposta secondo l'alta marea: se è la mattina, si vede il giorno dopo.",
           "stops": [
@@ -424,7 +424,7 @@
         },
         {
           "title": "Akaroa, o riposo",
-          "art": "scogliere",
+          "art": "falesie",
           "base": "christchurch",
           "stops": [
             {
@@ -749,7 +749,7 @@
         },
         {
           "title": "Akaroa, o riposo",
-          "art": "scogliere",
+          "art": "falesie",
           "base": "christchurch",
           "keep": "È il giorno di margine prima del volo, se una strada chiude.",
           "stops": [
@@ -798,7 +798,7 @@
         },
         {
           "title": "Lungo l'oceano fino a Kaikōura",
-          "art": "scogliere",
+          "art": "falesie",
           "base": "kaikoura",
           "kind": "transfer",
           "plan_b": "Meno di tre ore di strada, e il pomeriggio libero sul mare. Se la statale è chiusa si aspetta a Christchurch: lo stato è su journeys.nzta.govt.nz.",
@@ -875,7 +875,7 @@
         },
         {
           "title": "Akaroa, o riposo",
-          "art": "scogliere",
+          "art": "falesie",
           "base": "christchurch",
           "keep": "È il giorno di margine prima del volo, se una strada chiude.",
           "stops": [
