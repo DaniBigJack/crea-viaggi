@@ -225,7 +225,7 @@
    "from": "12-24",
    "to": "12-26",
    "avoid": true,
-   "text": "Tra il 24 e il 26 dicembre molto è chiuso, e la vigilia si finisce presto. Il 25 la miniera di Wieliczka è chiusa e i bus Szwagropol per Zakopane non viaggiano; il 24 e il 25 sono chiuse anche le mostre del castello. Zakopane si riempie: il letto si prenota molto prima.",
+   "text": "Tra il 24 e il 26 dicembre molto è chiuso, e la vigilia molti posti possono chiudere prima. Il 25 la miniera di Wieliczka è chiusa e i bus Szwagropol tra Cracovia e Zakopane non viaggiano; il 24 e il 25 sono chiuse anche le mostre del castello. Zakopane si riempie: il letto si prenota molto prima.",
    "sources": [
     "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
     "https://wawel.krakow.pl/en/zwiedzanie",
@@ -263,10 +263,11 @@
   },
   {
    "name": "Pasqua",
+   "before": "La spesa si fa oggi. Domani i bus Szwagropol tra Cracovia e Zakopane non viaggiano: ci si sposta oggi o si cerca un treno.",
    "from": "2027-03-28",
    "to": "2027-03-29",
    "avoid": true,
-   "text": "Domenica e lunedì di Pasqua quasi tutto si ferma: chiese piene, negozi chiusi, musei e miniera da controllare. La domenica i bus Szwagropol per Zakopane non viaggiano.",
+   "text": "Domenica e lunedì di Pasqua quasi tutto si ferma: chiese piene, negozi chiusi, musei e miniera da controllare. La domenica i bus Szwagropol tra Cracovia e Zakopane non viaggiano, in nessuna direzione: ci si sposta il sabato o si cerca un treno su intercity.pl.",
    "sources": [
     "https://www.szwagropol.pl/pl/linie-autobusowe/rozklad-jazdy/?rozklad=1&kierunek=2",
     "https://www.roughguides.com/poland/travel-advice/",

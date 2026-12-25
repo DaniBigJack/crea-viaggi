@@ -803,7 +803,7 @@
     "up_m": null,
     "hours": 3
    },
-   "warning": "Ci sono circa 800 scalini, 380 all'inizio; si risale in ascensore. Lo zaino può misurare al massimo 20 × 20 × 35 cm. Non è adatta a chi soffre gli spazi chiusi. I biglietti si comprano prima sul sito: per le visite in italiano è obbligatorio. Il giorno e l'ora si controllano lì; il 25 dicembre è chiusa.",
+   "warning": "Ci sono circa 800 scalini, 380 all'inizio; si risale in ascensore. Lo zaino può misurare al massimo 20 × 20 × 35 cm. Non è adatta a chi soffre gli spazi chiusi. I biglietti si comprano prima sul sito: per le visite in italiano è obbligatorio. Il giorno e l'ora si controllano lì.",
    "text": "Dal Duecento gli uomini hanno scavato sale qui sotto, su nove livelli. La visita con la guida segue tre chilometri e mezzo di gallerie, tra travi di legno, statue di sale e la cappella di Santa Kinga. Sottoterra ci sono 17-18 gradi tutto l'anno: è una buona giornata anche con la pioggia o con il gelo.",
    "photo": "wieliczka",
    "art": "miniera",
@@ -815,7 +815,10 @@
     "https://whc.unesco.org/en/list/32/",
     "https://www.routard.com/fr/guide/europe/pologne/cracovie/mines-de-wieliczka"
    ],
-   "checked_at": "2026-12-25"
+   "checked_at": "2026-12-25",
+   "closed_dates": [
+    "12-25"
+   ]
   },
   {
    "id": "pl-krupowki",

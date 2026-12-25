@@ -879,7 +879,7 @@ Corrected, the most serious first:
 | Castle on 26 December, 1 and 6 January | Not on the pages that opened today: "to be checked". 24 and 25 December closed: read |
 | Tower of St Mary's, hours of huts, tea house, wooden church, stalls, price of the cemetery | Not read, or two sources disagree (tower: May or June) |
 
-**For the new keys, not used here because the task said they were not on `main`. They are now:** `closed_dates` for Wieliczka 25 December; for the Old Synagogue 31 December and 1 January. The Old Synagogue is also closed on the second Thursday of the month: no key for that. Today all this is in the warnings. `before` for Christmas and New Year: "La spesa si fa entro la mattina del 24" needs a source first.
+**New keys:** `closed_dates` 25 December on the mine; `before` on Easter (shops and Szwagropol buses). No key on the Old Synagogue: it is worth the stop from outside, so 31 December, 1 January and the second Thursday of the month stay in its warning. No `before` on Christmas: no page read says when shops close on the 24th.
 
 **Request to the app chat (small):** a link with `both_ways` and `book_ahead`, used there and back **on the same day**, gives two rows with the same id in the list of things to book (`p-<day>-<link>`, `componi.js`). `prova-componi` finds it ("todo doppi"). Here we got round it with two links, `pl-taxi-…` and `pl-taxi-…-ritorno`.
 
