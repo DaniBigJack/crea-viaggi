@@ -30,7 +30,7 @@ Euros per person per day, without the flight, exact numbers before the rounding 
 | `gr-heraklion-piano` | 5 | Heraklion 4 | 118.3 | 85.5 | 90 |
 | `gr-rethymno-piano` | 5 | Rethymno 4 | 113.8 | 80.6 | 80 |
 | `gr-palazzi-e-mare` | 9 (was 8) | Heraklion 2, Agia Galini 4, Heraklion 2 | 111.2 | 79.9 plus taxi | 80 |
-| `gr-tre-porti` (HER to CHQ) | 8 | Heraklion 2, Rethymno 3, Chania 2 | 124.9 | 85.9 | 90 |
+| `gr-tre-porti` (HER to CHQ) | 8 | Heraklion 2, Rethymno 3, Chania 2 | 126.2 | 87.2 | 90 |
 | `gr-sud-e-nord` | 11 | Heraklion 3, Agia Galini 4, Heraklion 1, Rethymno 2 | 117.2 | 84.0 plus taxi | 80 |
 | `gr-creta-piano` | 13 | Heraklion 2, Agia Galini 5, Heraklion 1, Rethymno 4 | 115.9 | 82.3 plus taxi | 80 |
 
@@ -66,6 +66,10 @@ Euros per person per day, without the flight, exact numbers before the rounding 
 - `official_domains`, request for the app chat: `ktelherlas.gr`, `astiko-irakleiou.gr`, `incrediblecrete.gr`, `chq-airport.gr`, `necca.gov.gr`, `culture.gov.gr`, `amch.gr`, `hh.gr`, `cretaquarium.gr`.
 
 **Answers that find no trip**, before and after Crete, on all combinations of April, May, June, September and October: 661 to 175 of 12,375. Low budget with a mild or warm place: 265 to 33 of 2,750. The same in May and June: 212 to 17 of 1,100 (May 119 to 17, June 93 to 0).
+
+**Corrected in the evening of 25 December (notes of the coordinating catalogue chat):** `gr-tre-porti` promised two palaces and the castle of Heraklion, but had one palace and no castle: Koules is now on day 3 (09:00, bus at 12:30) and the text says only Knossos. Its cost for two goes from 85.9 to 87.2. Koules has `closed_days` [2] and the holidays of hh.gr.
+
+**Open question, sent to the app chat (62):** the label of the budget compares the rounded cost. `gr-palazzi-e-mare` is 80.5 without the taxi and is offered as low budget. The same for `no-fiordi-senza-fretta` (154 without one train, shown 150).
 
 **Before publishing, with main bb0fa6c merged:** build refuses nothing; componi 204, voli 120 + 129 + 139, abbina 32, costi 18, pagine 62, google 34, trasloco 27, vecchi 4, scambi 27, all green; the six routes at 390x844 without errors. The three trips with the taxi say in their first text that it is not in the total.
 
