@@ -17,6 +17,18 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
 
+## Texts that fit the trip and the month (branch `claude/testi-stagioni`, 25 December 2026)
+
+Done in steps, one commit each. **Step 1, Croatia:**
+
+- `climate` of `hr-plitvice-inverno` and `hr-laghi-e-mulini`: Zagreb, 1991-2020 (Wikipedia, table of the Croatian weather service: December 5 by day, -1 by night). Slunj and Smoljanac have no table we could open, and meteo.hr is closed for this network. Zagreb is milder than Plitvice: the app says that elsewhere it can be different.
+- Two places only for the cold months: `hr-plitvice-inverno` (viewpoint near entrance 1, effort 1, with the park ticket of 10 euros) and `hr-plitvice-breve` (programme B, 4 km, effort 2). Neither is optional. The long tour is in the text of the second, for days when the upper lakes are open. Summer routes keep `hr-plitvice` as Daniele decided on 23 December.
+- Who chose effort 1 sees the viewpoint and is told that the short tour was taken out. That is why the ticket and the cover are on the viewpoint: with the cover on the short tour, trips already created with effort 1 would not open.
+- Both are `researched`: Daniele confirmed the places in the good season, not these visits. So the winter trip now says 2 places of 4 visited.
+- Cover: first snow at Plitvice, 30 October 2012, Liga Eglite, CC BY 2.0. The licence was read on its Flickr page.
+- Not known: whether boat and train run every day in winter. The park page of 25 December gives their hours without a season; in January 2023 the upper lakes were closed. The `plan_b` says to phone.
+- `archive-api.open-meteo.com` has a `robots.txt` that refuses programs (read on 25 December 2026). The climate of Albania, Croatia and Iceland comes from there: do not ask it again; use a national service or a table with its years.
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
