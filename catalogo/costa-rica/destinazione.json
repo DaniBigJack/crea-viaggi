@@ -367,6 +367,14 @@
     ],
     "checked_at": "2026-12-23"
   },
+  "periods": [
+    { "name": "Natale e Capodanno", "from": "12-24", "to": "01-01",
+      "text": "È uno dei momenti dell'anno in cui si viaggia di più. Alberghi, parchi con l'orario e auto si prenotano mesi prima.",
+      "sources": ["https://en.wikivoyage.org/wiki/Costa_Rica"], "checked_at": "2026-12-25" },
+    { "name": "Settimana santa", "from": "2027-03-21", "to": "2027-03-28",
+      "text": "È la settimana in cui si muove tutto il paese: alberghi, parchi con l'orario e auto si prenotano mesi prima. Giovedì 25 e venerdì 26 marzo sono festivi, e in alcune zone in quei due giorni non si vendono alcolici.",
+      "sources": ["https://en.wikivoyage.org/wiki/Costa_Rica", "https://en.wikipedia.org/wiki/Public_holidays_in_Costa_Rica", "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"], "checked_at": "2026-12-25" }
+  ],
   "good_to_know": [
     {
       "months": [
@@ -376,7 +384,7 @@
         3,
         4
       ],
-      "text": "È la stagione secca sul Pacifico e nella valle centrale, e la più affollata. Alberghi, parchi con l'orario e auto si prenotano mesi prima, soprattutto tra Natale e Capodanno e nella settimana di Pasqua, quando si muove tutto il paese."
+      "text": "È la stagione secca sul Pacifico e nella valle centrale, e la più affollata. Alberghi, parchi con l'orario e auto si prenotano mesi prima."
     },
     {
       "months": [
