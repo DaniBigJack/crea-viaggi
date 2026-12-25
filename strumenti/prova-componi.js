@@ -288,6 +288,10 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  una persona in più: i letti tornano da prenotare', inTre.todo.filter(x => /^notte-/.test(x[0])).every(x => !scritto('ui:todo')[x[0]]) && scritto('timbri')[z]?.id === z, scritto('ui:todo'));
   segna(); V.riporta('X', corto, { ...corto, todo: corto.todo.map(([k, a, b]) => [k, a, b + ' Corretto.']) }, false);
   prova('una correzione nel catalogo non toglie le spunte', Object.keys(scritto('ui:todo')).length === corto.todo.length);
+  segna(); V.riporta('X', corto, { ...corto, bingo: ['Una casella solo d\'inverno', 'Un\'altra', ...corto.bingo.filter((_, i) => i !== 5)] }, false);
+  prova('caselle nuove in cima al bingo: il segno resta sulla sua casella', scritto('giochi').bingo_5?.id === 'bingo_5' && !scritto('giochi').bingo_3 && scritto('giochi').quiz_2, scritto('giochi'));
+  segna(); V.riporta('X', corto, { ...corto, bingo: corto.bingo.filter((_, i) => i !== 3) }, false);
+  prova('  una casella che non c\'è più non lascia il segno su un\'altra', !Object.keys(scritto('giochi')).some(k => /^bingo/.test(k)), scritto('giochi'));
   delete memoria['trip:X:timbri']; memoria['trip:X:giochi'] = 'rotto'; V.riporta('X', corto, lungo, true);
   prova('  senza niente di segnato, o con dati rovinati, non si rompe', !memoria['trip:X:timbri'] && memoria['trip:X:giochi'] === 'rotto');
   delete global.localStorage;
@@ -366,7 +370,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     delete b.book_opens_days; const senza = di(nel(copia), 'g-' + b.id); b.book_ahead = true; const con = di(nel(copia), 'g-' + b.id);
     prova('  una tappa da prenotare (book_ahead) è nell\'elenco anche quando la fonte non dice quanto prima, e senza data', !senza && con?.q === 'dopo' && !con.entro && !con.apre, [senza, con]);
     const S = (c, g) => { const x = C.scadenza(c, g); return [x.d || (x.subito ? 'subito' : '?'), x.testo].join(' | '); }, viste = [S({ entro: '2027-01-08' }, '2027-01-08'), S({ entro: '2027-01-08' }, '2027-01-09'), S({ apre: '2027-01-08' }, '2027-01-07'), S({ apre: '2027-01-08' }, '2027-01-08')];
-    prova('  una data passata diventa "subito", una vendita aperta "si può già prenotare"', JSON.stringify(viste) === JSON.stringify(["2027-01-08 | Entro l'8 gennaio.", "subito | Subito: il consiglio è di farlo entro l'8 gennaio.", "2027-01-08 | Si prenota dall'8 gennaio, non prima.", 'subito | Si può già prenotare.']) && C.scadenza({ q: 'primi' }, '2027-01-08') === null, viste);
+    prova('  una data passata diventa "subito", una vendita aperta "si può già prenotare"', JSON.stringify(viste) === JSON.stringify(["2027-01-08 | Entro l'8 gennaio.", "subito | Subito: il consiglio è di farlo entro l'8 gennaio.", "2027-01-08 | Si prenota da circa l'8 gennaio.", 'subito | Si può già prenotare.']) && C.scadenza({ q: 'primi' }, '2027-01-08') === null, viste);
   }
 
   // Con tante destinazioni le proposte restano veloci

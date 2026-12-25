@@ -52,7 +52,7 @@ Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with pho
 
 **Sources used:** nasjonaleturistveger.no and vegvesen.no (road office), fergeruter.info (ferries), avinor.no, viaggiaresicuri.it, roughguides.com, Wikipedia and Wikivoyage pages read before the refusal.
 
-**Checks, 25 December 2026, with main `ae30822` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` 159 of 159, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18. Answers without a trip: 2227 before, 1851 now, of 29,700. Every route opened at 390x844 in each of its months (24 trips), all days open: no error of the app, nothing wider than the screen, no broken photo. Texts of all six routes read in at least one month, screenshots looked at in a sample. Not seen: the online map and the weather, whose sites are closed here (tiles.openfreemap.org, api.met.no). Not run: `prova-valida`, `prova-pagine`, `prova-google`, `prova-trasloco`.
+**Checks, 25 December 2026, with main `ad0d72d` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` 161 of 161, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18. Answers without a trip: 2227 before, 1851 now, of 29,700. Every route opened at 390x844 in each of its months (24 trips), all days open: no error of the app, nothing wider than the screen, no broken photo. Texts of all six routes read in at least one month, screenshots looked at in a sample. Not seen: the online map and the weather, whose sites are closed here (tiles.openfreemap.org, api.met.no). Not run: `prova-valida`, `prova-pagine`, `prova-google`, `prova-trasloco`.
 
 ## Format for texts that fit the trip (25 December 2026)
 
