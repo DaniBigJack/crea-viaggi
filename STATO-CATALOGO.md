@@ -720,6 +720,36 @@ Branch `claude/inverno-nord`, checked again on 24 and 25 December 2026. 8 ready 
 
 Sledges with dogs are in no route; the visit to a reindeer family is a draft, optional, with the guidance of the Sámi Parliament.
 
+## Kraków and the Tatra mountains (`tatra-cracovia`): in progress, not online
+
+Branch `claude/tatra-cracovia`, started on 25 December 2026. **Not in `indice.json`, not to be published.**
+
+**Plan**
+- Airport: KRK (Kraków). Trains to the city every 30 minutes, about 20 minutes (Wikivoyage, price of January 2025). No car.
+- Bases: Kraków, Zakopane.
+
+| Route | Days | Months | Effort | State |
+|---|---|---|---|---|
+| Kraków on foot, with the salt mine | 4 | all | 1 | to write: the sources open |
+| Kraków and Zakopane in winter, without mountain trails | 6 | December to March | 2 | to write: town, wooden houses, cemetery, funicular |
+| Kraków and the valleys of the Tatra | 7 or 8 | summer and autumn | 3 | **stopped**: needs the rules of the park |
+
+The first one is the answer to "cold in April, cold in October": average maximum in Kraków 15.8 in April and 14.6 in October (Wikivoyage), under the limit of 16.
+
+**Blocker: the official sites are closed to this environment.** The network settings refuse them, for curl and for the web reader. They were not got around.
+- Safety and trails: tpn.gov.pl, tpn.pl, topr.pl, lawiny.topr.pl, hzs.sk, tanap.sk
+- Rides: intercity.pl, majerbus.pl, szwagropol.pl, strama.eu, mpk.krakow.pl, krakowairport.pl
+- Places: krakow.travel, wawel.krakow.pl, wieliczka-saltmine.com, kopalnia.pl, muzeumkrakowa.pl, mnk.pl, muzeumtatrzanskie.pl, zakopane.pl, pkl.pl, auschwitz.org
+- Holidays, prices, embassy: gov.pl, stat.gov.pl, krakow.stat.gov.pl, ambvarsavia.esteri.it
+
+Wikivoyage (3 pages read) and Wikipedia (about 20 pages read) then answered 429: stopped there.
+
+**What this means**
+- No mountain trail goes in a route. Seen only in web searches, so **not used as facts**: walking in the park at night is said to be forbidden from 22 to 5 all year since February 2026; the whole park was closed for snow at the end of March 2026.
+- Slovak side: left out. Neither the closed season of the high trails nor a bus could be read on an official page.
+- Auschwitz-Birkenau: left out. It needs the official visiting rules.
+- Cost per day: no page with food or bed prices opens, so it stays "da calcolare".
+
 ## Next
 
 0. **Daniele's ok, 24 December 2026:** the new places of Iceland and Japan can be published by the coordinating chat without asking again, when the photos are in and **all** the tests pass. Places without a good photo stay out. Tell Daniele what changed.
