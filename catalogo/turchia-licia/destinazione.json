@@ -18,7 +18,7 @@
     "checked_at": "2026-12-25"
   },
   "text": "Montagne che finiscono nel mare, città antiche tra i pini, tombe scolpite nella roccia. Si va da Antalya a Fethiye con gli autobus della costa, dormendo in pensioni semplici.",
-  "cover": null,
+  "cover": "oludeniz",
   "categories": {
     "mare": "Mare e spiagge",
     "storia": "Città antiche",
@@ -135,7 +135,29 @@
       "ll": [
         36.8866,
         30.703
-      ]
+      ],
+      "bed": {
+        "eur": [
+          58,
+          87
+        ],
+        "sources": [
+          "https://theturkiyeguide.com/hotels/antalya/",
+          "https://istanbuljoy.com/is-antalya-expensive-for-tourists/",
+          "https://twarp.com/antalya/hotels/"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "sleep": {
+        "area": "Kaleiçi, la città vecchia",
+        "why": "Dentro le vecchie mura ci sono molte pensioni e piccoli alberghi. Il porto antico, la porta di Adriano e i ristoranti si raggiungono a piedi, e dalla fermata di İsmetpaşa parte il tram per l'aeroporto e per la stazione degli autobus.",
+        "search": "Kaleiçi, Antalya, Turchia",
+        "sources": [
+          "https://turkeytravelplanner.com/go/med/Antalya/index.html",
+          "https://lycian-way.com/transport/place/kaleici/"
+        ],
+        "checked_at": "2026-12-25"
+      }
     },
     {
       "id": "cirali",
@@ -143,7 +165,31 @@
       "ll": [
         36.4125,
         30.479
-      ]
+      ],
+      "bed": {
+        "eur": [
+          51,
+          76
+        ],
+        "sources": [
+          "https://traveldojo.com/turkey/costs/",
+          "https://myturkeyadventure.com/blog/olympos-treehouse-stay-2026-turkey-backpacker-guide",
+          "https://ciralihotel.com/eng/bungalow.html"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "sleep": {
+        "area": "Il villaggio di Çıralı, dietro la spiaggia",
+        "why": "Pensioni e bungalow tra i giardini. Il villaggio è lungo circa tre chilometri: si gira bene in bicicletta, e alla spiaggia si va a piedi.",
+        "avoid": "Le pensioni di Olimpos sono su un'altra strada: i due posti si confondono facilmente, anche quando si prenota.",
+        "search": "Çıralı, Kemer, Turchia",
+        "sources": [
+          "https://turkeytravelplanner.com/go/med/olimpos/cirali.html",
+          "https://lycian-way.com/transport/place/cirali/",
+          "https://lycian-way.com/plan/"
+        ],
+        "checked_at": "2026-12-25"
+      }
     },
     {
       "id": "kas",
@@ -151,7 +197,29 @@
       "ll": [
         36.2039,
         29.638
-      ]
+      ],
+      "bed": {
+        "eur": [
+          49,
+          74
+        ],
+        "sources": [
+          "https://theturkiyeguide.com/hotels/kas/",
+          "https://traveldojo.com/turkey/costs/"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "sleep": {
+        "area": "In centro, vicino al porto e alla stazione degli autobus di paese",
+        "why": "Dalla stazione in centro partono gli autobus per Demre e Antalya e i minibus per Patara e Kınık. Molti alberghi sono sulle colline dietro il paese: hanno una bella vista sulla baia, ma si sale.",
+        "avoid": "La piazza principale di giorno è tranquilla, ma dopo il tramonto si riempie di gente: chi ha il sonno leggero sceglie una via più lontana.",
+        "search": "Kaş, Antalya, Turchia",
+        "sources": [
+          "https://turkeytravelplanner.com/go/med/kas/index.html",
+          "https://lycian-way.com/transport/place/kas/"
+        ],
+        "checked_at": "2026-12-25"
+      }
     },
     {
       "id": "fethiye",
@@ -159,7 +227,28 @@
       "ll": [
         36.624,
         29.1316
-      ]
+      ],
+      "bed": {
+        "eur": [
+          54,
+          81
+        ],
+        "sources": [
+          "https://theturkiyeguide.com/hotels/fethiye/",
+          "https://twarp.com/fethiye/hotels/"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "sleep": {
+        "area": "Vicino alla città vecchia, Paspatur, e al porto",
+        "why": "Il bazar, il lungomare e la tomba di Aminta si raggiungono a piedi. Ci sono pensioni semplici e appartamenti con la cucina. I minibus per Ölüdeniz e Kayaköy partono dalla fermata vicino alla stazione degli autobus.",
+        "search": "Fethiye, Muğla, Turchia",
+        "sources": [
+          "https://turkeytravelplanner.com/go/med/fethiye/index.html",
+          "https://lycian-way.com/transport/place/fethiye/"
+        ],
+        "checked_at": "2026-12-25"
+      }
     }
   ],
   "driving": null,
@@ -199,6 +288,42 @@
     ],
     "checked_at": "2026-12-25"
   },
+  "periods": [
+    {
+      "name": "Festa del Sacrificio",
+      "from": "2027-05-15",
+      "to": "2027-05-19",
+      "avoid": true,
+      "text": "È la festa religiosa più importante dell'anno: la vigilia è il 15, poi quattro giorni, e il 19 è anche festa nazionale. Autobus e alberghi sono pieni e cari. Il 16 molti negozi sono chiusi, e musei e siti di solito restano chiusi la mattina.",
+      "sources": [
+        "https://turkeytravelplanner.com/religion/kurban_bayrami_dates.html",
+        "https://turkeytravelplanner.com/religion/kurban_bayrami.html",
+        "https://turkeytravelplanner.com/WhenToGo/national_holidays.html",
+        "https://turkeytravelplanner.com/WhenToGo/IslamicHolidays.html"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "name": "Festa del lavoro",
+      "from": "05-01",
+      "to": "05-01",
+      "text": "È festa nazionale: gli autobus possono essere pieni, e il biglietto si compra il giorno prima.",
+      "sources": [
+        "https://turkeytravelplanner.com/WhenToGo/national_holidays.html"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "name": "Festa della Repubblica",
+      "from": "10-28",
+      "to": "10-29",
+      "text": "Il 29 è festa nazionale, e il 28 è festa per mezza giornata. In questi giorni gli autobus costano di più e sono pieni: il biglietto si compra il giorno prima.",
+      "sources": [
+        "https://turkeytravelplanner.com/WhenToGo/national_holidays.html"
+      ],
+      "checked_at": "2026-12-25"
+    }
+  ],
   "entry": {
     "documents": "Passaporto o carta d'identità elettronica valida per l'estero, integra e con almeno cinque mesi di validità.",
     "visa": "Non serve per turismo sotto i 90 giorni.",
@@ -210,6 +335,269 @@
     "checked_at": "2026-12-25",
     "border": true
   },
+  "prices": {
+    "high": [
+      7,
+      8
+    ],
+    "local": {
+      "eur": 4,
+      "sources": [
+        "https://simbye.com/blogs/blog/turkey-travel-costs-2026-budget-guide-istanbul-antalya-cappadocia",
+        "https://www.alatourqo.com/blog/turkey-travel-budget-2026-day-by-day-costs-for-every-region"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    "food": {
+      "eur": 31,
+      "sources": [
+        "https://going2turkey.com/turkey-travel-budget-per-day-2026/",
+        "https://simbye.com/blogs/blog/turkey-travel-costs-2026-budget-guide-istanbul-antalya-cappadocia",
+        "https://voyagoo.com.tr/en/blog/turkey-travel-costs-2026",
+        "https://vooygo.com/turkey-trip-cost/",
+        "https://etnafishhouse.com/en/blog/kas-restaurant-prices/"
+      ],
+      "checked_at": "2026-12-25"
+    }
+  },
+  "packing": [
+    [
+      "torcia",
+      "Torcia a testa",
+      "Il sentiero per le fiamme di Yanartaş è ripido e senza luci",
+      {
+        "blocks": [
+          "tr-yanartas"
+        ]
+      }
+    ],
+    [
+      "costume",
+      "Costume e asciugamano",
+      "Spiagge e baie su tutta la costa",
+      {
+        "months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    [
+      "giacca",
+      "Giacca leggera",
+      "La sera e la mattina presto può fare fresco",
+      {
+        "months": [
+          4,
+          5,
+          10,
+          11
+        ]
+      }
+    ],
+    [
+      "documento",
+      "Passaporto o carta d'identità elettronica",
+      "Integri e con almeno cinque mesi di validità"
+    ],
+    [
+      "scarpe",
+      "Scarpe chiuse con la suola spessa",
+      "Tra le rovine e sui sentieri ci sono pietre, e a volte vipere"
+    ],
+    [
+      "sole",
+      "Cappello, occhiali e crema solare",
+      "Nelle città antiche c'è pochissima ombra"
+    ],
+    [
+      "borraccia",
+      "Borraccia grande",
+      "Nei siti antichi e sui sentieri spesso non si trova da bere"
+    ],
+    [
+      "foulard",
+      "Foulard e maglia leggera",
+      "Nei villaggi si tengono coperti spalle, petto e ginocchia"
+    ],
+    [
+      "contanti",
+      "Lire turche in contanti",
+      "Le pensioni piccole e alcune biglietterie non prendono le carte"
+    ]
+  ],
+  "good_to_know": [
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Le offerte per il telefono valide nell'Unione europea non coprono la Turchia: prima di accendere i dati si chiede il prezzo al proprio operatore."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Gli autobus della costa si prendono anche per strada, alzando la mano al bivio. Gli orari cambiano con la stagione: si controllano il giorno prima alla stazione o in pensione."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Molte città antiche hanno il prezzo in euro, ma si paga in lire al cambio del giorno."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Al ristorante si lascia di solito una mancia tra il 10 e il 15%, in contanti. In taxi si arrotonda."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Le prese elettriche sono quelle europee, a 220 volt."
+    },
+    {
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "text": "Da maggio a ottobre, per il pericolo di incendi, entrare nei boschi può essere vietato e un sentiero può chiudere: prima di partire si chiede in pensione. Non si accendono fuochi."
+    },
+    {
+      "months": [
+        5,
+        6,
+        9
+      ],
+      "text": "Tra le 11 e le 16 il sole è forte: le rovine e le salite si fanno la mattina, e nelle ore calde si sta al mare o all'ombra."
+    }
+  ],
+  "phrases": [
+    [
+      "Merhaba",
+      "Ciao, buongiorno",
+      "merhabà, con l'acca che si sente"
+    ],
+    [
+      "Günaydın",
+      "Buongiorno, la mattina",
+      "ghiunaidìn"
+    ],
+    [
+      "Lütfen",
+      "Per favore",
+      "liutfen"
+    ],
+    [
+      "Teşekkür ederim",
+      "Grazie",
+      "tescekkiùr ederim"
+    ],
+    [
+      "Sağol",
+      "Grazie, tra amici",
+      "saaòl"
+    ],
+    [
+      "Evet / Hayır",
+      "Sì / No",
+      "evet / haìr"
+    ],
+    [
+      "Ne kadar?",
+      "Quanto costa?",
+      "ne kadàr"
+    ],
+    [
+      "Bir bilet, lütfen",
+      "Un biglietto, per favore",
+      "bir bilèt liutfen"
+    ],
+    [
+      "Müze nerede?",
+      "Dov'è il museo?",
+      "miuzè nèrede"
+    ],
+    [
+      "Çay",
+      "Tè",
+      "ciài"
+    ],
+    [
+      "Afiyet olsun",
+      "Buon appetito",
+      "afièt olsùn"
+    ],
+    [
+      "Görüşürüz",
+      "Ci vediamo",
+      "ghioriusciuriùz"
+    ]
+  ],
   "emergency": {
     "numbers": [
       [
