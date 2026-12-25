@@ -15,11 +15,11 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
-Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7 (10 with the branch `claude/tenerife-bus`). `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026.
+Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 10. `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026.
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
-## Tenerife without a car (branch `claude/tenerife-bus`, 25 December 2026)
+## Tenerife without a car (online since 25 December 2026)
 
 Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, all months, Tenerife only. Old places, rides and routes are the same, except the texts on Anaga (below).
 
