@@ -50,7 +50,8 @@ function Get-Cost($r, $d) {
   $c
 }
 $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
-  $d = Read-Cat "$id/destinazione.json"; $routes = @((Read-Cat "$id/percorsi.json").routes); $photos = (Read-Cat "$id/foto.json").photos
+  $d = Read-Cat "$id/destinazione.json"; $routes = @((Read-Cat "$id/percorsi.json").routes | Where-Object { $_.retired -ne $true });   # a retired route is not offered any more: only the trips already made with it still open
+  $photos = (Read-Cat "$id/foto.json").photos
   $stops = @($routes | ForEach-Object { $_.days } | ForEach-Object { $_.stops } | Where-Object { $_ })
   $usedB = @($stops | ForEach-Object { $_.block }); $usedL = @($stops | ForEach-Object { $_.link })
   $all = @((Read-Cat "$id/blocchi.json").blocks); $links = @((Read-Cat "$id/collegamenti.json").links | Where-Object { $_ -and $usedL -ccontains $_.id })

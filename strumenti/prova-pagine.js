@@ -18,7 +18,7 @@ const server = http.createServer((q, r) => {
   const K = 'crea-viaggi:risposte', RISPOSTE = { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
   // Un viaggio vero per ogni destinazione, con il link che ha tutto dentro: primo percorso, primo mese buono, l'anno prossimo
   const anno = new Date().getFullYear() + 1, due = n => String(n).padStart(2, '0');
-  const POSTI = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'sommario.json'), 'utf8')).destinazioni;
+  const POSTI = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'sommario.json'), 'utf8')).destinazioni.filter(d => d.routes.length);   // una destinazione può avere solo percorsi ritirati
   const VIAGGI = POSTI.map(d => {
     const r = d.routes[0], m = r.months[0];
     return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name };
@@ -137,6 +137,9 @@ const server = http.createServer((q, r) => {
         await p.locator('#meteo-valigia:not(:empty)').waitFor(); const t = await p.locator('#meteo-valigia').innerText(); if (!/^Previsioni per i primi \d giorni: da 9° a 9°, pioggia in \d giorni su \d\.$/.test(t)) visto.valigia = t;
       }
     }),
+    // Il catalogo è cambiato dopo la creazione del viaggio: si apre lo stesso e dice che cosa rivedere. Solo se il percorso non c'è proprio più, si dice quello
+    pagina('Un viaggio che in quel mese non va più bene', '?v=' + CODICE, '#rivedere li', { database: { ...DOC, fields: { ...DOC.fields, ...campi({ start: anno + '-01-10', r: { mese: 1, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 } }) } } }),
+    pagina('Un viaggio con un percorso che non c\'è più', '?v=' + CODICE, '.empty h2:has-text("non si apre più")', { database: { ...DOC, fields: { ...DOC.fields, ...campi({ route: 'is-che-non-esiste' }) } } }),
     pagina('Foglio SOS e libro', '?v=' + VIAGGI[0].id, '#v-programma .acc', {
       async poi(p) {
         await p.locator('.sosbtn').click(); await p.locator('.sheet .sosn').first().waitFor();

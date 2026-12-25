@@ -9,7 +9,7 @@ const leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 // Serve catalogo/sommario.json aggiornato: prima si lancia build.ps1
 A.carica(leggi).then(async cat => {
   // Il catalogo intero come lo vede l'app: anche il costo al giorno si calcola qui (Componi.prezza), nel sommario lo scrive build.ps1
-  const regole = await leggi('regole.json'), prezzata = async id => { const D = await A.completa(leggi, id), tempi = await leggi(id + '/tempi.json'); return { ...D, routes: D.routes.map(x => C.prezza(x, D, tempi, regole.limits.local_min)) }; };
+  const regole = await leggi('regole.json'), prezzata = async id => { const D = await A.completa(leggi, id), tempi = await leggi(id + '/tempi.json'); return { ...D, routes: D.routes.filter(x => !x.retired).map(x => C.prezza(x, D, tempi, regole.limits.local_min)) }; };
   const intero = { regole, destinazioni: await Promise.all((await leggi('indice.json')).destinations.map(prezzata)) };
   const R = cat.regole.matching, base = { mese: 7, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
   // Una destinazione o un percorso nuovo può dare, giustamente, un'altra risposta a questi casi: qui contano solo questi quattro percorsi

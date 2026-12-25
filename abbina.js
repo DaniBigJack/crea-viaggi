@@ -48,15 +48,16 @@
   }
 
   // Le tappe del percorso per questo mese e questa fatica. null = il percorso non si può adattare.
-  function adatta(route, D, r, R) {
+  // comunque = il viaggio esiste già, e da allora il catalogo è cambiato: si apre lo stesso, senza le tappe chiuse in quel mese (tolteDopo) e con i giorni rimasti senza visite (vuoti). Che cosa non va lo dice componi.js
+  function adatta(route, D, r, R, comunque) {
     const tolte = [];
     let fuori = 0;
-    if (route.days.some(d => d.stops.some(s => s.link && !D.links[s.link].months.includes(r.mese)))) return null;   // un traghetto o un treno fermo non si può togliere
+    if (!comunque && route.days.some(d => d.stops.some(s => s.link && !D.links[s.link].months.includes(r.mese)))) return null;   // un traghetto o un treno fermo non si può togliere
     // programma = luoghi { b } e passaggi { l } in ordine; tappe = solo i luoghi
     const days = route.days.map(d => senzaGiriAVuoto(d.stops.map(s => s.link ? { l: D.links[s.link], at: s.at, back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block], at: s.at }).filter(({ l, b }) => {
       if (l) return true;
       const mese = b.months.includes(r.mese), facile = b.difficulty <= r.fatica;
-      if (mese && (facile || (b.optional && b.alternative))) return true;
+      if (mese && (facile || comunque || (b.optional && b.alternative))) return true;
       tolte.push({ b, perche: mese ? 'fatica' : 'mese' });
       if (!b.optional) fuori++;
       return false;
@@ -65,13 +66,13 @@
       // Il piano B parla delle tappe del giorno: se quella delicata è stata tolta non serve più
       return { ...d, programma, tappe: programma.filter(x => x.b), via, plan_b: !via.length || programma.some(x => (x.b || x.l).weather) ? d.plan_b : undefined };
     });
-    if (fuori > R.removed_max) return null;
-    if (tolte.some(t => !t.b.optional && t.b.photo === route.photo)) return null;
-    if (days.some((d, i) => route.days[i].stops.some(s => s.block) && !d.tappe.length)) return null;
+    const vuoti = days.map((d, i) => route.days[i].stops.some(s => s.block) && !d.tappe.length);
+    if (!comunque && (fuori > R.removed_max || vuoti.includes(true) || tolte.some(t => !t.b.optional && t.b.photo === route.photo))) return null;
     const ferme = days.flatMap(d => d.tappe).filter(t => !t.b.optional).map(t => t.b.difficulty);
     // Se qualcosa cambia, la fatica è quella delle tappe rimaste; altrimenti quella del percorso
     const cambia = tolte.some(t => t.perche === 'fatica') || route.difficulty > r.fatica;
     const fatica = cambia ? Math.max(1, ...ferme) : route.difficulty;
+    if (comunque) return { days, tolte, fatica, tolteDopo: tolte.filter(t => !t.b.optional).map(t => t.b), vuoti: vuoti.flatMap((x, i) => x ? [i] : []) };
     return fatica > r.fatica ? null : { days, tolte, fatica };
   }
 

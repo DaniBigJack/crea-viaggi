@@ -368,6 +368,14 @@
       "budget_day_eur": null,
       "car_extra": {"eur": 70, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto, nave e alberghi.",
+      "climate": {
+        "base": "la-laguna",
+        "tmax_c": [16, 17, 18, 18, 20, 22, 25, 26, 25, 22, 20, 17],
+        "tmin_c": [10, 10, 11, 11, 12, 14, 16, 17, 16, 15, 13, 12],
+        "years": "1981–2010",
+        "sources": ["https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C447A&k=coo"],
+        "checked_at": "2026-12-25"
+      },
       "days": [
         {
           "title": "Arrivo a La Laguna",

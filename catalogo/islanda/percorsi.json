@@ -219,6 +219,14 @@
       "airport": "KEF",
       "budget_day_eur": null,
       "car_extra": { "eur": 62, "sources": ["https://guidetoiceland.is/travel-iceland/drive/gullfoss", "https://guidetoiceland.is/travel-iceland/drive/strokkur", "https://guidetoiceland.is/travel-iceland/drive/seljalandsfoss", "https://guidetoiceland.is/travel-iceland/drive/svartifoss", "https://guidetoiceland.is/travel-iceland/drive/jokulsarlon", "https://guidetoiceland.is/travel-iceland/drive/fjadrargljufur", "https://guidetoiceland.is/travel-iceland/drive/reynisfjara", "https://guidetoiceland.is/travel-iceland/drive/skogafoss"], "checked_at": "2026-12-24" },
+      "climate": {
+        "base": "reykjavik",
+        "tmax_c": [3, 3, 4, 7, 10, 13, 15, 14, 11, 8, 5, 3],
+        "tmin_c": [-2, -2, -1, 1, 4, 7, 9, 9, 6, 3, 0, -2],
+        "years": "1991–2020",
+        "sources": ["https://en.wikipedia.org/wiki/Reykjav%C3%ADk"],
+        "checked_at": "2026-12-25"
+      },
       "days": [
         { "title": "Arrivo e prima notte in campagna", "art": "arrivo", "base": "hella", "kind": "arrival", "stops": [] },
         { "title": "La cascata d'oro, poi il mare", "art": "cascatais", "base": "vik", "stops": [{ "block": "is-gullfoss", "at": "10:00" }, { "block": "is-strokkur", "at": "11:05" }, { "block": "is-seljalandsfoss", "at": "14:30" }] },
@@ -240,6 +248,14 @@
       "airport": "KEF",
       "budget_day_eur": null,
       "car_extra": { "eur": 31, "sources": ["https://guidetoiceland.is/travel-iceland/drive/strokkur", "https://guidetoiceland.is/travel-iceland/drive/gullfoss", "https://guidetoiceland.is/travel-iceland/drive/reynisfjara", "https://guidetoiceland.is/travel-iceland/drive/skogafoss"], "checked_at": "2026-12-24" },
+      "climate": {
+        "base": "reykjavik",
+        "tmax_c": [3, 3, 4, 7, 10, 13, 15, 14, 11, 8, 5, 3],
+        "tmin_c": [-2, -2, -1, 1, 4, 7, 9, 9, 6, 3, 0, -2],
+        "years": "1991–2020",
+        "sources": ["https://en.wikipedia.org/wiki/Reykjav%C3%ADk"],
+        "checked_at": "2026-12-25"
+      },
       "days": [
         {
           "title": "Arrivo e prima notte in campagna",
@@ -290,6 +306,14 @@
       "airport": "KEF",
       "budget_day_eur": null,
       "car_extra": { "eur": 46, "sources": ["https://guidetoiceland.is/travel-iceland/drive/strokkur", "https://guidetoiceland.is/travel-iceland/drive/gullfoss", "https://guidetoiceland.is/travel-iceland/drive/seljalandsfoss", "https://guidetoiceland.is/travel-iceland/drive/skogafoss", "https://guidetoiceland.is/travel-iceland/drive/jokulsarlon", "https://guidetoiceland.is/travel-iceland/drive/reynisfjara"], "checked_at": "2026-12-24" },
+      "climate": {
+        "base": "vik",
+        "tmax_c": [4, 4, 4, 6, 9, 11, 13, 13, 10, 7, 5, 4],
+        "tmin_c": [-1, -1, -1, 1, 4, 7, 8, 8, 5, 3, 0, -1],
+        "years": "1961–1990",
+        "sources": ["https://en.wikipedia.org/wiki/V%C3%ADk_%C3%AD_M%C3%BDrdal"],
+        "checked_at": "2026-12-25"
+      },
       "days": [
         {
           "title": "Arrivo e prima notte in campagna",

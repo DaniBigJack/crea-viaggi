@@ -330,7 +330,8 @@ function Get-Drawings($file) {   # names of the drawings: "  laghi() {" inside a
 
 # --- one route, or a route with a variant. $w = the name in the messages. It uses the tables of Test-Destination, like Move-To ---
 function Test-Route($r, $w) {
-  Test-Fields $w $r @('id', 'name', 'text', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'airport', 'budget_day_eur', 'days') @('budget_note', 'airport_out', 'tested', 'variants', 'car_extra', 'climate')
+  Test-Fields $w $r @('id', 'name', 'text', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'airport', 'budget_day_eur', 'days') @('budget_note', 'airport_out', 'tested', 'variants', 'car_extra', 'climate', 'retired')
+  if ((Test-Has $r 'retired') -and -not (($r.retired -is [bool]) -and $r.retired)) { Add-Err $w "'retired' can only be true: leave it out for a route that is offered" }
   if (-not (Test-Text $r.name)) { Add-Err $w "'name' is empty" }
   Test-Prose $w 'text' $r.text
   Test-Months $w $r.months

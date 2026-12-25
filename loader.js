@@ -78,7 +78,21 @@ window.pronta = (function apri() {
   if (!q.has('daniele')) document.head.append(Object.assign(document.createElement('meta'), { httpEquiv: 'Content-Security-Policy', content: "script-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'" }));
   const cancellato = () => avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Se hai appena ricevuto il link, controlla che sia intero.');
   const nonTrovato = () => avviso('Viaggio non trovato', 'Il link è incompleto o sbagliato.');
-  const errore = e => { console.error(e); avviso('Non riesco ad aprire il viaggio', 'Controlla la connessione e riprova.'); };
+  const sparito = () => avviso('Questo viaggio non si apre più', 'Il percorso che usava non è più nel nostro catalogo. Se qualcuno del gruppo lo ha già aperto sul suo telefono, lì si apre ancora: da Info si può salvare il PDF e mandarlo a tutti.');
+  // La meta può essere più nuova dell'app salvata su questo telefono: allora l'app si aggiorna e la pagina si riapre da sola (pwa.js). Una volta sola, per non girare a vuoto
+  const aggiorna = async v => {
+    try { if (!navigator.serviceWorker?.controller || sessionStorage.getItem('aggiornata') === v) return false; sessionStorage.setItem('aggiornata', v); } catch (e) { return false; }
+    avviso('Un momento', 'Aggiorno l\'app per aprire questo viaggio.');
+    for (let i = 0; i < 40 && !window.appControlla; i++) await new Promise(ok => setTimeout(ok, 250));
+    return !!window.appControlla && await window.appControlla().catch(() => '') === 'aggiorno';
+  };
+  // Se torna la rete si riprova da soli
+  const riprova = titolo => e => {
+    console.error(e); avviso(titolo, 'Controlla la connessione e riprova.');
+    const b = Object.assign(document.createElement('button'), { className: 'btn', type: 'button', textContent: 'Riprova', onclick: () => location.reload() }), a = document.querySelector('#v-programma a');
+    a.className = 'btn ghost'; a.before(b, ' '); addEventListener('online', () => location.reload(), { once: true });
+  };
+  const errore = riprova('Non riesco ad aprire il viaggio');
   // Alla prima visita il service worker non c'è ancora: questi file si salvano da qui, così il viaggio si riapre senza rete
   const tieni = L => { if (window.caches) caches.open('creaviaggi-dati').then(c => Promise.all(L.map(async u => await c.match(u) || c.add(u)))).catch(() => {}); };
   const oggi = () => new Date().toLocaleDateString('sv-SE');
@@ -100,7 +114,7 @@ window.pronta = (function apri() {
     return inFila(['config.js', 'privacy.js']).catch(errore);
   }
   if (!v) {
-    return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js', 'dettagli.js', 'chiedi.js', 'scena.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
+    return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js', 'dettagli.js', 'chiedi.js', 'scena.js', 'crea.js']).catch(riprova('Non riesco ad aprire la pagina'));
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
@@ -113,7 +127,8 @@ window.pronta = (function apri() {
     const k = segreto && (location.hash.match(/^#creatore=(\w{22})$/) || [])[1];
     let rec = segreto ? noto && Viaggi.dati(noto) : Viaggi.leggi(v), db = null;
     if (segreto) {
-      const chiesto = Database.prendi(v), via = async () => { await Viaggi.dimentica(v); cancellato(); };
+      const attesa = !rec && setTimeout(() => { const p = document.querySelector('#v-programma .empty'); if (p) p.textContent = 'Ci vuole più del solito: la rete è lenta…'; }, 4000);
+      const chiesto = Database.prendi(v).finally(() => clearTimeout(attesa)), via = async () => { await Viaggi.dimentica(v); cancellato(); };
       // Un viaggio già aperto qui si apre subito anche se la rete è lenta o manca. Appena arriva la risposta si guarda se è stato cancellato, o cambiato da chi l'ha creato
       const x = await (rec ? Promise.race([chiesto.catch(() => 'aspetta'), new Promise(ok => setTimeout(ok, k ? 12000 : 2500, 'aspetta'))]) : chiesto.catch(e => { if (e.stato === 'PERMISSION_DENIED') return null; throw e; }));
       if (x === null) return via();
@@ -137,13 +152,18 @@ window.pronta = (function apri() {
       const prima = await Viaggi.leggiCopia(v), vecchio = prima?.v || (noto && Viaggi.dati(noto)), T1 = prima?.trip, T2 = dati.trip, giorni = t => JSON.stringify(t.days.map(d => [d.d, d.base, d.stops.map(s => [s.id, s.h])]));
       const cambiato = segreto && vecchio && JSON.stringify(vecchio) !== JSON.stringify(rec);
       if (cambiato || T1?.rifatto === oggi()) T2.rifatto = oggi();
-      else if (T1 && (T1.cambiato === oggi() || giorni(T1) !== giorni(T2))) T2.cambiato = oggi();
+      else if (T1) {
+        // Le notti che ora sono in un altro posto si dicono una per una, e per una settimana: qualcuno può aver già prenotato
+        const notti = T2.days.flatMap(d => { const era = T1.days.find(x => x.d === d.d)?.base; return era && d.base && era !== d.base ? [`${Componi.con('il', d.d)}: ora si dorme ${Abbina.prepA(d.base)} ${d.base}, prima ${Abbina.prepA(era)} ${era}.`] : []; }).map(x => x[0].toUpperCase() + x.slice(1));
+        if (giorni(T1) !== giorni(T2)) { const dette = (T1.notti || []).filter(x => !notti.some(y => y.split(':')[0] === x.split(':')[0])); Object.assign(T2, { cambiato: oggi() }, notti.length + dette.length ? { notti: [...notti, ...dette] } : {}); }
+        else if (T1.cambiato) Object.assign(T2, { cambiato: T1.cambiato }, T1.notti ? { notti: T1.notti } : {});
+      }
       if (T1) Viaggi.riporta(v, T1, T2, cambiato);
       pezzi = { v: rec, D, tempi, regole: cat.regole };
       Viaggi.salvaCopia(v, dati);
     } catch (e) {
       dati = await Viaggi.leggiCopia(v);
-      if (!dati && /non trovat/.test(e.message)) return nonTrovato();
+      if (!dati && /non trovat/.test(e.message)) return await aggiorna(v) || (segreto ? sparito() : nonTrovato());
       if (!dati) throw e;
       console.warn('uso la copia salvata', e);
     }

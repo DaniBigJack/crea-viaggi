@@ -67,7 +67,8 @@
     (prima.bingo || []).forEach((x, i) => { const a = dove(ora.bingo, y => y === x); nuovi.giochi['bingo_' + i] = a == null ? null : 'bingo_' + a; });
     prima.missioni.forEach((m, i) => { for (const k of ['s', 'p']) if (m[k]) { const a = dove(ora.missioni, x => x[k] === m[k]); nuovi.giochi[`mis_${i}_${k}`] = a == null ? null : `mis_${a}_${k}`; } });
     for (const [k, titolo, testo] of prima.todo) {
-      const x = ora.todo.find(y => y[1] === titolo && y[2] === testo) || (!cambiato && (ora.todo.find(y => y[0] === k && y[1] === titolo) || ora.todo.find(y => y[1] === titolo) || ora.todo.find(y => y[0] === k)));
+      // Una correzione nel catalogo non toglie le spunte, tranne quella di un letto che ora è in un altro posto
+      const x = ora.todo.find(y => y[1] === titolo && y[2] === testo) || (!cambiato && (ora.todo.find(y => y[0] === k && y[1] === titolo) || ora.todo.find(y => y[1] === titolo) || (!k.startsWith('notte-') && ora.todo.find(y => y[0] === k))));
       nuovi['ui:todo'][k] = x ? x[0] : null;
     }
     for (const [c, N] of Object.entries(nuovi)) {
