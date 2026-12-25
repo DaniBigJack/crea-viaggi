@@ -405,6 +405,21 @@
    }
   ],
   [
+   "ottobre",
+   "Ramponcini, berretto e guanti",
+   "In ottobre nelle valli può esserci già ghiaccio",
+   {
+    "months": [
+     10
+    ],
+    "blocks": [
+     "pl-strazyska",
+     "pl-koscieliska",
+     "pl-chocholowska"
+    ]
+   }
+  ],
+  [
    "scarponi",
    "Scarpe da cammino già usate",
    "Nelle valli si cammina per ore su strade di sassi",
@@ -513,10 +528,37 @@
     10
    ],
    "blocks": [
+    "pl-strazyska",
     "pl-koscieliska",
     "pl-chocholowska"
    ],
-   "text": "Nelle valli si parte la mattina e si torna presto: d'estate i temporali arrivano spesso nel pomeriggio, in ottobre fa buio prima. Il telefono può non avere campo: l'ora del ritorno con il taxi si decide prima di entrare, e il biglietto si compra prima."
+   "text": "Nelle valli si parte presto e si torna presto: secondo il parco i temporali arrivano soprattutto a giugno e a luglio, verso mezzogiorno, e in ottobre fa buio prima. Il telefono può non avere campo: l'ora del ritorno si decide prima di entrare, e si dice in albergo dove si va. Il biglietto si compra prima."
+  },
+  {
+   "months": [
+    10
+   ],
+   "blocks": [
+    "pl-strazyska",
+    "pl-koscieliska",
+    "pl-chocholowska"
+   ],
+   "text": "In ottobre nei Tatra possono esserci già neve e ghiaccio, anche sui sentieri bassi. La mattina si legge l'avviso su tpn.gov.pl: se parla di ghiaccio e non si hanno ramponcini e bastoncini, si resta in paese."
+  },
+  {
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "blocks": [
+    "pl-strazyska",
+    "pl-koscieliska",
+    "pl-chocholowska"
+   ],
+   "text": "Nei Tatra vivono gli orsi. Si resta sul sentiero e non si lascia cibo in giro. Se se ne vede uno si tiene la distanza e ci si allontana piano, senza correre. L'acqua dei ruscelli non si beve."
   },
   {
    "months": [
@@ -559,7 +601,7 @@
    "blocks": [
     "pl-krupowki"
    ],
-   "text": "Il parco non chiude i sentieri per le valanghe: ognuno decide da sé. Questo viaggio non prevede sentieri di montagna in questa stagione. Chi pensa di andarci legge il bollettino su lawiny.topr.pl e chiede a una guida."
+   "text": "Di solito il parco non chiude i sentieri per le valanghe: un sentiero aperto non è un sentiero sicuro. Tre tratti in alto sono chiusi dal 1° dicembre al 15 maggio. Questo viaggio non prevede sentieri di montagna in questa stagione. Chi pensa di andarci legge il bollettino su lawiny.topr.pl e va con una guida."
   },
   {
    "months": [

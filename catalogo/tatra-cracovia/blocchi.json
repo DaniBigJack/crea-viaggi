@@ -1060,14 +1060,14 @@
    "weather": true,
    "open": [
     "09:00",
-    "14:00"
+    "13:00"
    ],
    "walk": {
     "km": 4.6,
     "up_m": 160,
     "hours": null
    },
-   "warning": "Il parco non dà un tempo per questa sola parte: le due ore e mezza, con le soste, sono una nostra stima. Si arriva a piedi da Zakopane per via Strążyska. Con pioggia, ghiaccio o temporale non si va. I cani non entrano.",
+   "warning": "L'ingresso della valle è a circa 4 chilometri di strada dal centro: più o meno un'ora a piedi, e un'altra al ritorno. Le due ore e mezza nella valle, con le soste, sono una nostra stima. Con pioggia, ghiaccio o temporale non si va; se il cielo si fa scuro si torna subito indietro. Acqua e qualcosa da mangiare si portano: non abbiamo letto gli orari della casa del tè. I cani non entrano.",
    "text": "Due chilometri nel bosco di faggi e abeti, lungo un ruscello, fino a una radura con due vecchie capanne e una casa del tè. Davanti c'è la parete del Giewont. Da lì un sentiero di 300 metri porta alla cascata Siklawica, alta circa 20 metri: dopo giorni senza pioggia è quasi asciutta. Si torna per la stessa strada.",
    "photo": "strazyska",
    "art": "valle",
@@ -1076,7 +1076,8 @@
    "sources": [
     "https://tpn.gov.pl/szlaki-turystyczne/dolina-strazyska-polana-strazyska-siklawica-strazyska-sarnia-skala-dolina-bialego-wielka-krokiew",
     "https://tpn.gov.pl/wstep-do-parku",
-    "https://tpn.gov.pl/komunikat-turystyczny"
+    "https://tpn.gov.pl/komunikat-turystyczny",
+    "https://tpn.gov.pl/zasady-bezpieczenstwa-w-gorach"
    ],
    "checked_at": "2026-12-25"
   },
@@ -1109,7 +1110,7 @@
     "up_m": 300,
     "hours": 5
    },
-   "warning": "Si parte da Kiry, a circa 8 chilometri da Zakopane. Il taxi si prenota il giorno prima con l'albergo, anche per il ritorno; c'è una fermata dei bus, ma non abbiamo letto gli orari. Se non c'è posto si va a piedi alla valle Strążyska. La gola Kraków ha una scala e pietre bagnate: si può saltare.",
+   "warning": "Si parte da Kiry, a circa 8 chilometri da Zakopane. Il ritorno dipende da un taxi, da fissare il giorno prima con l'albergo, o da un bus di cui non abbiamo letto gli orari: senza un ritorno sicuro non si va. Se il cielo si fa scuro si torna subito indietro. La gola Kraków si può saltare; chi entra si ferma prima della scala: da lì il sentiero è a senso unico e passa in una grotta buia.",
    "open": [
     "08:00",
     "10:00"
@@ -1122,7 +1123,10 @@
    "sources": [
     "https://tpn.gov.pl/szlaki-turystyczne/kiry-polana-pisana-wawoz-krakow-schronisko-ornak-smreczynski-staw-kiry",
     "https://tpn.gov.pl/wstep-do-parku",
-    "https://tpn.gov.pl/komunikat-turystyczny"
+    "https://tpn.gov.pl/komunikat-turystyczny",
+    "https://tpn.gov.pl/cep-koscieliska",
+    "https://tpn.gov.pl/turystyka-piesza",
+    "https://tpn.gov.pl/zasady-bezpieczenstwa-w-gorach"
    ],
    "checked_at": "2026-12-25"
   },
@@ -1155,7 +1159,7 @@
     "up_m": 240,
     "hours": 4.5
    },
-   "warning": "Si parte da Siwa Polana, a circa 11 chilometri da Zakopane. Il taxi si prenota il giorno prima con l'albergo, anche per il ritorno; c'è una fermata dei minibus, ma non abbiamo letto gli orari. Se non c'è posto si resta in paese o si torna alla valle Strążyska.",
+   "warning": "Si parte da Siwa Polana, a circa 11 chilometri da Zakopane. Il ritorno dipende da un taxi, da fissare il giorno prima con l'albergo, o da un minibus di cui non abbiamo letto gli orari: senza un ritorno sicuro non si va. Se il cielo si fa scuro si torna subito indietro. Acqua e qualcosa da mangiare si portano: non abbiamo letto gli orari del rifugio.",
    "open": [
     "08:00",
     "10:00"
@@ -1168,7 +1172,9 @@
    "sources": [
     "https://tpn.gov.pl/szlaki-turystyczne/siwa-polana-polana-huciska-polana-chocholowska",
     "https://tpn.gov.pl/wstep-do-parku",
-    "https://tpn.gov.pl/komunikat-turystyczny"
+    "https://tpn.gov.pl/komunikat-turystyczny",
+    "https://tpn.gov.pl/turystyka-piesza",
+    "https://tpn.gov.pl/zasady-bezpieczenstwa-w-gorach"
    ],
    "checked_at": "2026-12-25"
   }

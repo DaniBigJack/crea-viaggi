@@ -524,7 +524,7 @@
   {
    "id": "pl-cracovia-valli-tatra",
    "name": "Cracovia e le valli dei Tatra",
-   "text": "Otto giorni senza auto: Cracovia, poi quattro notti a Zakopane per camminare in tre valli del parco dei Tatra. Due giornate sono lunghe, 14 e 15 chilometri, ma su strade larghe e poco ripide, dove si torna indietro quando si vuole. Non si sale sulle cime. In estate può arrivare un temporale, in ottobre fa freddo e può esserci già neve: ogni valle ha un'alternativa in paese.",
+   "text": "Otto giorni senza auto: Cracovia, poi quattro notti a Zakopane per camminare in tre valli del parco dei Tatra. Due giornate sono lunghe, 14 e 15 chilometri, circa cinque ore di cammino più le soste, ma su strade larghe e poco ripide, dove si torna indietro quando si vuole. Non si sale sulle cime. In estate può arrivare un temporale, in ottobre fa freddo e può esserci già neve: ogni valle ha un'alternativa in paese.",
    "photo": "chocholowska",
    "months": [
     6,
@@ -602,14 +602,14 @@
      "title": "La valle Strążyska e la vecchia chiesa",
      "art": "valle",
      "base": "zakopane",
-     "plan_b": "Con pioggia o temporale non si entra nel bosco: si comincia dalla chiesa di legno e dal cimitero, poi ci si ferma al caldo in un caffè. La valle si prova il giorno dopo.",
+     "plan_b": "Con pioggia o temporale non si entra nel bosco: il Centro del parco, in via Chałubińskiego 42a, ha una mostra gratis al coperto (dal lunedì al sabato, da prenotare su internet). Quando smette si va alla chiesa di legno e al cimitero. La valle si prova il giorno dopo.",
      "waiting": [
       "pl-gubalowka"
      ],
      "stops": [
       {
        "block": "pl-strazyska",
-       "at": "09:30"
+       "at": "09:00"
       },
       {
        "block": "pl-chiesa-legno",
@@ -625,12 +625,12 @@
      "title": "Tra le porte di roccia della Kościeliska",
      "art": "valle",
      "base": "zakopane",
-     "over_limit": "Sono 14 chilometri in tutto, tre ore a salire e due a scendere secondo il parco, su una strada larga. Chi è stanco si ferma prima e torna indietro: è la stessa strada.",
-     "plan_b": "Se piove forte, se c'è ghiaccio o se il parco avvisa di un pericolo, si resta in paese: il mercato, via Krupówki e un caffè al caldo. Se manca solo il taxi, si va a piedi alla valle Strążyska.",
+     "over_limit": "È una giornata intera, anche se la strada è facile: 14 chilometri in tutto, tre ore a salire e due a scendere secondo il parco, più le soste. Chi è stanco si ferma prima e torna indietro: è la stessa strada.",
+     "plan_b": "Se piove, se c'è ghiaccio o se il parco avvisa di un pericolo, si resta in paese: il Centro del parco, in via Chałubińskiego 42a, ha una mostra gratis al coperto (dal lunedì al sabato, da prenotare su internet), poi il mercato e un caffè caldo. Se manca solo un ritorno sicuro, si va a piedi alla valle Strążyska, che si può rivedere con più calma.",
      "stops": [
       {
        "block": "pl-koscieliska",
-       "at": "09:00"
+       "at": "08:00"
       }
      ]
     },
@@ -638,12 +638,12 @@
      "title": "Le capanne dei pastori",
      "art": "valle",
      "base": "zakopane",
-     "over_limit": "Sono 15 chilometri in tutto, circa quattro ore e mezza di cammino secondo il parco, con una salita dolce. Chi è stanco gira a Polana Huciska, dove finisce l'asfalto, e torna indietro.",
-     "plan_b": "Se il tempo è brutto o le gambe sono stanche, si passa la giornata in paese, tra le case di legno e via Krupówki. In montagna non si va per forza.",
+     "over_limit": "È una giornata intera, anche se la salita è dolce: 15 chilometri in tutto, circa quattro ore e mezza di cammino secondo il parco, più le soste. Chi è stanco gira a Polana Huciska, dove finisce l'asfalto, e torna indietro.",
+     "plan_b": "Se il tempo è brutto, se manca un ritorno sicuro o se le gambe sono stanche, si passa la giornata in paese: le case di legno, via Krupówki e, se non è domenica, la mostra del Centro del parco. In montagna non si va per forza.",
      "stops": [
       {
        "block": "pl-chocholowska",
-       "at": "09:00"
+       "at": "08:00"
       }
      ]
     },
