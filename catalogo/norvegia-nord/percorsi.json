@@ -155,6 +155,7 @@
       "budget_day_eur": null,
       "car_extra": {"eur": 140, "sources": ["https://vagan.kommune.no/narmiljo-og-infrastruktur/parkering/finn-parkering-priser-og-betaling/", "https://loudavymkrokem.cz/en/henningsvaer-norway/", "https://loudavymkrokem.cz/en/lofoten-norway-campervan/", "https://www.scandichotels.com/en/hotels/scandic-leknes-lofoten", "https://www.norwaytourism.org/lofoten-itinerary/", "https://www.norwayinsider.com/lofoten/things-to-do/aa-village-lofoten", "https://loudavymkrokem.cz/en/nusfjord-norway-lofoten/", "https://bpsnord.no/prosjekter/bypakke-harstad/", "https://parkeringsregler.no/byer/harstad", "https://www.vol.no/nyheter/i/Ey3ekP/haalogalandsveien-faar-aatte-bomstasjoner-slik-blir-kostnaden"], "checked_at": "2026-12-25"},
       "budget_note": "D'estate letti e auto costano molto e finiscono presto: si prenotano il prima possibile.",
+      "early_visits": ["no-harstad-porto"],
       "days": [
         {
           "title": "Arrivo a Harstad",
@@ -313,6 +314,7 @@
       "budget_day_eur": null,
       "car_extra": {"eur": 390, "sources": ["https://www.meganstarr.com/parking-in-tromso/", "https://parkeringsregler.no/en/byer/tromso", "https://bpsnord.no/bypakke-tenk-tromso/", "https://www.parkeringsguiden.com/strender/parkering-ersfjord-senja/", "https://vagan.kommune.no/narmiljo-og-infrastruktur/parkering/finn-parkering-priser-og-betaling/", "https://loudavymkrokem.cz/en/henningsvaer-norway/", "https://loudavymkrokem.cz/en/lofoten-norway-campervan/", "https://www.scandichotels.com/en/hotels/scandic-leknes-lofoten", "https://www.norwaytourism.org/lofoten-itinerary/", "https://www.norwayinsider.com/lofoten/things-to-do/aa-village-lofoten", "https://loudavymkrokem.cz/en/nusfjord-norway-lofoten/", "https://bpsnord.no/prosjekter/bypakke-harstad/", "https://parkeringsregler.no/byer/harstad", "https://www.vol.no/nyheter/i/Ey3ekP/haalogalandsveien-faar-aatte-bomstasjoner-slik-blir-kostnaden"], "checked_at": "2026-12-25"},
       "budget_note": "Il traghetto Gryllefjord-Andenes è caro per l'auto: 925 NOK nel 2026. Alloggi da prenotare il prima possibile.",
+      "early_visits": ["no-orto-botanico"],
       "days": [
         {
           "title": "Arrivo a Tromsø",
@@ -564,6 +566,7 @@
       "budget_day_eur": null,
       "car_extra": {"eur": 190, "sources": ["https://www.meganstarr.com/parking-in-tromso/", "https://parkeringsregler.no/en/byer/tromso", "https://bpsnord.no/bypakke-tenk-tromso/", "https://www.parkeringsguiden.com/strender/parkering-ersfjord-senja/"], "checked_at": "2026-12-25"},
       "budget_note": "A Senja gli alloggi sono pochi: si prenotano per primi.",
+      "early_visits": ["no-storgata"],
       "days": [
         {
           "title": "Arrivo a Tromsø",

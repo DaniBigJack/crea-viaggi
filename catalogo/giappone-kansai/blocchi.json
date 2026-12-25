@@ -628,6 +628,7 @@
       "cost_note": "Ingresso gratuito.",
       "optional": false,
       "weather": false,
+      "car_free": true,
       "open": [
         "06:30",
         "15:45"

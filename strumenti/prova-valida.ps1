@@ -93,12 +93,19 @@ function New-Full {   # the good trip with every key for flights, nights and pri
   $c.extra.missions += New-When @{ block = $null; team = 'Bagno di sera'; months = @(6) }; $c.extra.bingo = @((New-When @{ text = 'Lucertola'; months = @(6, 7) })) + $c.extra.bingo
   $c
 }
+function New-Early {   # the good trip with a park 10 minutes from alfa, for who lands early
+  $c = New-Case
+  $c.blocchi.blocks += ConvertFrom-Json '{ "id": "pr-parco", "destination": "prova", "base": "alfa", "name": "Parco", "category": "lago", "ll": [45.12, 15.11], "months": [5,6,7], "duration_h": 2, "difficulty": 1, "wild": 1, "cost_eur": 0, "optional": false, "weather": false, "open": "any", "car_free": true, "text": "Un parco.", "photo": "uno", "level": "researched", "sources": ["https://parco.org/"], "checked_at": "2026-12-01" }'
+  $c.tempi.points += 'pr-parco'; $c.tempi.min = @($c.tempi.min | ForEach-Object { , (@($_) + 10) }) + , @(10, 10, 10, 10, 10, 0); $c.tempi.km = $c.tempi.min
+  Set-Key $c.percorsi.routes[0] 'early_visits' @('pr-parco')
+  $c
+}
 function New-Stop($name, $lat, $lng) { [pscustomobject]@{ name = $name; ll = @($lat, $lng) } }   # where people get on
-function Get-Case($kind) { if ($kind -eq 1) { New-Train } elseif ($kind -eq 2) { New-Full } else { New-Case } }
+function Get-Case($kind) { if ($kind -eq 1) { New-Train } elseif ($kind -eq 2) { New-Full } elseif ($kind -eq 3) { New-Early } else { New-Case } }
 $names = {   # short names for the cases below
   $b = $c.blocchi.blocks[0]; $g = $c.blocchi.blocks[1]; $d = $c.destinazione; $r = $c.percorsi.routes[0]; $l = $c.collegamenti.links | Select-Object -First 1
   $f = $c.regole.flights; $a = $d.airports[0]; $n = $d.bases[0].sleep; $v = @($r.variants)[0]; $p = $d.prices
-  $e = $c.extra; $h = @($d.periods)[0]
+  $e = $c.extra; $h = @($d.periods)[0]; $u = $c.blocchi.blocks | Select-Object -Skip 2 -First 1
 }
 function Write-Case($c) {
   foreach ($f in 'destinazione', 'blocchi', 'bozze', 'percorsi', 'foto', 'extra', 'libro', 'tempi') { [IO.File]::WriteAllText("$dir/$f.json", (ConvertTo-Json $c.$f -Depth 12), $utf8) }
@@ -110,8 +117,8 @@ function Write-Case($c) {
   Get-ChildItem "$dir/img" -File | Where-Object { $_.Name -ne 'uno.jpg' } | Remove-Item -Force
 }
 
-# name, what is broken, text the validator must answer with, and which trip: nothing = by car, 1 = by train, 2 = with flights, nights and prices
-# $c = whole case, $b = first block, $g = second block, $d = destination, $r = route, $l = the train, $f = flights in regole.json, $a = first airport, $n = where to sleep in the first base, $v = first variant, $p = prices, $e = extra, $h = first holiday
+# name, what is broken, text the validator must answer with, and which trip: nothing = by car, 1 = by train, 2 = with flights, nights and prices, 3 = by car, with a place for who lands early
+# $c = whole case, $b = first block, $g = second block, $d = destination, $r = route, $l = the train, $f = flights in regole.json, $a = first airport, $n = where to sleep in the first base, $v = first variant, $p = prices, $e = extra, $h = first holiday, $u = the place for who lands early
 $zones = try { [void][TimeZoneInfo]::FindSystemTimeZoneById('Europe/Rome'); $true } catch { $false }   # Windows PowerShell 5.1 knows no IANA names
 $tests = @(
   @('block: no sources', { Remove-Key $b 'sources' }, "'sources' is missing"),
@@ -470,6 +477,58 @@ $tests = @(
   @('rides: typing mistake in the key', { Set-Key $l 'run_back' @('05:30', '21:40') }, "unknown key 'run_back'", 1),
   @('rides: the trip leaves before the first', { Set-Key $l 'runs' @('08:01', '21:40') }, "day 3 \| 'pr-treno' at 08:00: the rides are only between 08:01 and 21:40 \('runs'\)", 1),
   @('rides: the trip goes back after the last', { Set-Key $l 'runs_back' @('05:30', '18:00'); Set-Key $r.days[3].stops[0] 'at' '18:05' }, "day 4 \| 'pr-treno' at 18:05: the rides are only between 05:30 and 18:00 \('runs_back'\)", 1),
+  @('often: zero minutes', { $l.book_ahead = $false; Set-Key $l 'every_min' 0 }, "link pr-treno \| 'every_min' must be whole minutes between two rides, from 1 to 240, like 30: '0'", 1),
+  @('often: less than zero', { $l.book_ahead = $false; Set-Key $l 'every_min' -30 }, "'every_min' must be whole minutes between two rides, from 1 to 240, like 30: '-30'", 1),
+  @('often: half a minute', { $l.book_ahead = $false; Set-Key $l 'every_min' 12.5 }, "'every_min' must be whole minutes between two rides, from 1 to 240", 1),
+  @('often: in words', { $l.book_ahead = $false; Set-Key $l 'every_min' '30' }, "'every_min' must be whole minutes between two rides, from 1 to 240", 1),
+  @('often: true', { $l.book_ahead = $false; Set-Key $l 'every_min' $true }, "'every_min' must be whole minutes between two rides, from 1 to 240", 1),
+  @('often: a list, one for each way', { $l.book_ahead = $false; Set-Key $l 'every_min' @(30, 40) }, "'every_min' must be whole minutes between two rides, from 1 to 240", 1),
+  @('often: more than four hours', { $l.book_ahead = $false; Set-Key $l 'every_min' 241 }, "'every_min' must be whole minutes between two rides, from 1 to 240, like 30: '241'. A ride that comes less often has no 'every_min'", 1),
+  @('often: more than a day', { $l.book_ahead = $false; Set-Key $l 'every_min' 1500 }, "'every_min' must be whole minutes between two rides, from 1 to 240, like 30: '1500'", 1),
+  @('often: a ferry', { $l.book_ahead = $false; $l.by = 'ferry'; Set-Key $l 'every_min' 30 }, "link pr-treno \| 'every_min' is only for a train, a bus or a cable car: a ferry leaves at its own hours", 1),
+  @('often: a boat', { $l.book_ahead = $false; $l.by = 'boat'; Set-Key $l 'every_min' 30 }, "'every_min' is only for a train, a bus or a cable car: a boat leaves at its own hours", 1),
+  @('often: a flight', { $l.book_ahead = $false; $l.by = 'flight'; Set-Key $l 'every_min' 60 }, "'every_min' is only for a train, a bus or a cable car: a flight leaves at its own hours", 1),
+  @('often: a ride by car', { $l.book_ahead = $false; $l.by = 'transfer'; Set-Key $l 'every_min' 30 }, "'every_min' is only for a train, a bus or a cable car: a transfer comes when it is called", 1),
+  @('often: a seat to be booked', { Set-Key $l 'every_min' 30 }, "link pr-treno \| 'every_min' with 'book_ahead' true: a booked seat is on one ride", 1),
+  @('often: a night on board', { $l.book_ahead = $false; Set-Key $l 'overnight' $true; Set-Key $l 'every_min' 60 }, "link pr-treno \| 'every_min' with 'overnight' true", 1),
+  @('often: longer than from the first to the last ride', { $l.book_ahead = $false; Set-Key $l 'runs' @('08:00', '09:00'); Set-Key $l 'every_min' 61 }, "link pr-treno \| 'every_min' is 61, but from the first to the last ride there are only 60 minutes \('runs'\)", 1),
+  @('often: one ride a day, on the way back', { $l.book_ahead = $false; Set-Key $l 'runs_back' @('18:00', '18:00'); Set-Key $l 'every_min' 30 }, "'every_min' is 30, but from the first to the last ride there are only 0 minutes \('runs_back'\)", 1),
+  @('often: the trip still leaves inside the hours', { $l.book_ahead = $false; Set-Key $l 'runs' @('08:30', '21:40'); Set-Key $l 'every_min' 30 }, "day 3 \| 'pr-treno' at 08:00: the rides are only between 08:30 and 21:40 \('runs'\)", 1),
+  @('often: typing mistake in the key', { $l.book_ahead = $false; Set-Key $l 'every_mins' 30 }, "link pr-treno \| unknown key 'every_mins'", 1),
+  @('often: on a place', { Set-Key $b 'every_min' 30 }, "pr-lago \| unknown key 'every_min'"),
+  @('often: on a stop of the day', { Set-Key $r.days[2].stops[0] 'every_min' 30 }, "day 3 link pr-treno \| unknown key 'every_min'", 1),
+  @('early: one place not in a list', { $r.early_visits = 'pr-parco' }, "route giro \| 'early_visits' must be a list of one or two places", 3),
+  @('early: an empty list', { $r.early_visits = @() }, "route giro \| 'early_visits' must be a list of one or two places", 3),
+  @('early: not known', { $r.early_visits = $null }, "route giro \| 'early_visits' must be a list of one or two places", 3),
+  @('early: three places', { $r.early_visits = @('pr-parco', 'pr-lago', 'pr-grotta') }, "route giro \| 'early_visits' must be a list of one or two places", 3),
+  @('early: a number', { $r.early_visits = @(1) }, "route giro \| 'early_visits' must be a list of one or two places", 3),
+  @('early: the same place twice', { $r.early_visits = @('pr-parco', 'pr-parco') }, "route giro \| 'early_visits' repeats a place", 3),
+  @('early: a place that does not exist', { $r.early_visits = @('pr-parco', 'pr-mare') }, "route giro \| 'early_visits': 'pr-mare' does not exist or is still a draft", 3),
+  @('early: a draft', { $r.early_visits = @('pr-bozza') }, "route giro \| 'early_visits': 'pr-bozza' does not exist or is still a draft", 3),
+  @('early: a place of another day', { $r.days[2].stops += [pscustomobject]@{ block = 'pr-parco' } }, "'early_visits': 'pr-parco' does not fit: the route or a variant already goes there$", 3),
+  @('early: a place of a variant', { Set-Key $r 'variants' @((ConvertFrom-Json $full).variants[0]); Remove-Key $r.variants[0] 'airport_out'; $r.variants[0].days[0].stops += [pscustomobject]@{ block = 'pr-parco'; at = '18:00' } }, "'early_visits': 'pr-parco' does not fit: the route or a variant already goes there", 3),
+  @('early: not for everybody', { $u.difficulty = 2 }, "'early_visits': 'pr-parco' does not fit: 'difficulty' is 2, not 1", 3),
+  @('early: too long', { $u.duration_h = 2.5 }, "'pr-parco' does not fit: it lasts 2.5 h, more than 2", 3),
+  @('early: hours not known', { Remove-Key $u 'open' }, "'pr-parco' does not fit: 'open' is not known", 3),
+  @('early: hours null', { $u.open = $null }, "'pr-parco' does not fit: 'open' is not known", 3),
+  @('early: a ticket', { $u.cost_eur = 3 }, "'pr-parco' does not fit: 'cost_eur' is not 0", 3),
+  @('early: price not known', { $u.cost_eur = $null; Set-Key $u 'cost_note' 'prezzo non trovato' }, "'pr-parco' does not fit: 'cost_eur' is not 0", 3),
+  @('early: it depends on the weather', { $u.weather = $true }, "'pr-parco' does not fit: 'weather' is true", 3),
+  @('early: with a guide', { Set-Key $u 'guide' $true }, "'pr-parco' does not fit: 'guide' is true", 3),
+  @('early: people are collected', { Set-Key $u 'pickup' $true }, "'pr-parco' does not fit: 'pickup' is true", 3),
+  @('early: to be booked', { Set-Key $u 'book_ahead' $true }, "'pr-parco' does not fit: 'book_ahead' is true", 3),
+  @('early: to be booked by a day', { Set-Key $u 'book_days_before' 7 }, "'pr-parco' does not fit: it has 'book_days_before'", 3),
+  @('early: on sale from a day', { Set-Key $u 'book_opens_days' 30 }, "'pr-parco' does not fit: it has 'book_opens_days'", 3),
+  @('early: closed in a month of the route', { $u.months = @(5, 7) }, "'pr-parco' does not fit: closed or unsafe in month 6", 3),
+  @('early: far from the first bed', { $c.tempi.min[1][5] = 41 }, "'pr-parco' does not fit: it is 41 minutes from 'alfa', the first bed \(limit 40\)", 3),
+  @('early: it needs a 4x4, by normal car', { Remove-Key $u 'car_free'; Set-Key $u 'vehicle' '4x4' }, "'pr-parco' does not fit: it needs a 4x4", 3),
+  @('early: without a car, not known if one gets there', { $r.vehicle = 'public'; $c.tempi.min[1][2] = 30; Remove-Key $u 'car_free' }, "'pr-parco' does not fit: there is no car, and 'car_free' is not true", 3),
+  @('early: without a car on the first day only', { Set-Key $r.days[0] 'vehicle' 'public'; $u.car_free = $false }, "'pr-parco' does not fit: there is no car, and 'car_free' is not true", 3),
+  @('early: without a car, a place of another bed', { $r.vehicle = 'public'; $u.base = 'beta' }, "'pr-parco' does not fit: there is no car, and its 'base' is 'beta', not the first bed 'alfa'", 3),
+  @('early: the second place is wrong too', { $r.early_visits = @('pr-parco', 'pr-grotta') }, "'pr-grotta' does not fit: the route or a variant already goes there; 'difficulty' is 3, not 1; 'open' is not known; 'cost_eur' is not 0; it is 50 minutes from 'alfa', the first bed \(limit 40\)", 3),
+  @('early: on a day', { Set-Key $r.days[0] 'early_visits' @('pr-parco') }, "route giro day 1 \| unknown key 'early_visits'", 3),
+  @('early: on a variant', { Set-Key $v 'early_visits' @('pr-lago') }, "variant ritorno-da-b \| unknown key 'early_visits'", 2),
+  @('early: typing mistake in the key', { Set-Key $r 'early_visit' @('pr-parco') }, "route giro \| unknown key 'early_visit'", 3),
   @('board: only a name, not in braces', { Set-Key $l 'board' 'Stazione di Alfa' }, "link pr-treno \| 'board' must be { name, ll }", 1),
   @('board: a list', { Set-Key $l 'board' @((New-Stop 'Stazione di Alfa' 45.1 15.1)) }, "link pr-treno \| 'board' must be { name, ll }", 1),
   @('board: no name', { Set-Key $l 'board' ([pscustomobject]@{ ll = @(45.1, 15.1) }) }, "link pr-treno board \| 'name' is missing", 1),
@@ -589,6 +648,22 @@ $passes = @(
   @('rides: not known', { Set-Key $l 'runs' $null; Set-Key $l 'runs_back' $null }, 1, 'not:nobody sees the first and last ride'),
   @('rides: away from the airports, or on a ship, is only a note', { Set-Key $l 'runs' @('05:30', '21:40') }, 1, 'link pr-treno \| nobody sees the first and last ride'),
   @('rides: a ship from the airport is only a note', { $l.from = 'AAA'; $l.by = 'boat'; Set-Key $l 'runs' @('05:30', '21:40') }, 1, 'link pr-treno \| nobody sees the first and last ride'),
+  @('often: a train that the route takes at an hour', { $l.book_ahead = $false; Set-Key $l 'every_min' 30; Set-Key $l 'runs' @('05:30', '21:40') }, 1, "not:every_min|nobody sees"),
+  @('often: a bus, one minute, last ride not known', { $l.by = 'bus'; $l.book_ahead = $false; Set-Key $l 'every_min' 1 }, 1, 'not:every_min'),
+  @('often: a cable car, every four hours', { $l.by = 'cable_car'; $l.book_ahead = $false; Set-Key $l 'every_min' 240; Set-Key $l 'runs' @('06:00', '18:00') }, 1, 'not:every_min'),
+  @('often: as long as from the first to the last ride', { $l.book_ahead = $false; Set-Key $l 'runs' @('08:00', '09:00'); Set-Key $l 'every_min' 60 }, 1, 'not:every_min'),
+  @('often: until after midnight', { $l.book_ahead = $false; Set-Key $l 'runs' @('05:30', '24:35'); Set-Key $l 'runs_back' @('05:30', '25:35'); Set-Key $l 'every_min' 20 }, 1, 'not:every_min'),
+  @('often: not known', { Set-Key $l 'every_min' $null }, 1, 'not:every_min'),
+  @('often: no hour in the route is only a note', { $l.book_ahead = $false; Set-Key $l 'every_min' 30; Remove-Key $r.days[2].stops[0] 'at' }, 1, "link pr-treno \| nobody reads 'every_min': it needs an 'at' in a route"),
+  @('often: a ride from the airport is only a note', { $l.from = 'AAA'; $l.book_ahead = $false; Set-Key $l 'every_min' 30; Set-Key $l 'runs' @('05:30', '21:40') }, 1, "link pr-treno \| nobody reads 'every_min'"),
+  @('early: by car', { }, 3, 'not:early_visits'),
+  @('early: just near enough, fixed hours, closed on Mondays', { $c.tempi.min[1][5] = 40; $u.open = @('09:00', '16:00'); Set-Key $u 'closed_days' @(1) }, 3, 'not:early_visits'),
+  @('early: by car it may belong to another bed, without saying if one gets there on foot', { $u.base = 'beta'; Remove-Key $u 'car_free' }, 3, 'not:early_visits'),
+  @('early: a 4x4 for a 4x4', { Remove-Key $u 'car_free'; Set-Key $u 'vehicle' '4x4'; $r.vehicle = '4x4' }, 3, 'not:early_visits'),
+  @('early: without a car', { $r.vehicle = 'public'; $c.tempi.min[1][2] = 30; $c.tempi.min[1][4] = 30; $c.tempi.min[2][0] = 30; $c.tempi.min[4][2] = 10 }, 3, 'not:early_visits'),
+  @('early: two places, book_ahead false', { $x = ConvertFrom-Json (ConvertTo-Json $u); $x.id = 'pr-ponte'; Set-Key $x 'book_ahead' $false; $c.blocchi.blocks += $x; $c.tempi.points += 'pr-ponte'; $c.tempi.min = @($c.tempi.min | ForEach-Object { , (@($_) + 5) }) + , @(5, 5, 5, 5, 5, 5, 0); $c.tempi.km = $c.tempi.min; $r.early_visits = @('pr-ponte', 'pr-parco') }, 3, 'not:early_visits'),
+  @('early: a variant that starts from another bed, far away', { Set-Key $r 'variants' @((ConvertFrom-Json $full).variants[1]); Remove-Key $r.variants[0] 'airport'; $c.tempi.min[2][5] = 90 }, 3, 'not:early_visits'),
+  @('early: a first day with a visit is only a note', { $r.days[0].stops = @([pscustomobject]@{ block = 'pr-lago' }); Set-Key $r.days[0] 'plan_b' 'Museo.'; $r.days[1].stops = @(); Set-Key $r.days[1] 'kind' 'transfer' }, 3, "route giro \| nobody sees 'early_visits': day 1 has a visit already"),
   @('board: both ends', { Set-Key $l 'board' (New-Stop 'Stazione di Alfa' 45.105 15.098); Set-Key $l 'board_back' (New-Stop 'Fermata del ponte, lato fiume' 45.201 15.199) }, 1, "not:board"),
   @('board: only one end is known', { Set-Key $l 'board' (New-Stop 'Stazione di Alfa' 45.1 15.1); Set-Key $l 'board_back' $null }, 1, "not:board"),
   @('board: only the way back is known', { Set-Key $l 'board_back' (New-Stop 'Stazione di Beta' 45.2 15.2) }, 1, "not:board"),

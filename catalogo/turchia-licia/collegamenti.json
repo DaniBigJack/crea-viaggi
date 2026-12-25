@@ -88,6 +88,11 @@
       "weather": false,
       "cost_eur": 7.1,
       "cost_note": "270 lire l'autobus e 120 il minibus, 2026.",
+      "runs_back": [
+        "09:00",
+        "17:00"
+      ],
+      "every_min": 60,
       "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
       "text": "Dal terminal İlçeler, dentro la stazione degli autobus, partono 38 corse al giorno. Si scende al bivio di Çıralı dopo circa un'ora e un quarto e si prende il minibus per il villaggio, 20 minuti di tornanti.",
       "warning": "Dal bivio il minibus parte ogni ora, dalle 9:40 alle 17:40; dal villaggio dalle 9 alle 17. I bivi di Olympos e di Çıralı sono diversi e a un chilometro: si dice bene il nome all'autista. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
@@ -116,6 +121,11 @@
       "weather": false,
       "cost_eur": 8.7,
       "cost_note": "120 lire il minibus e 360 l'autobus, novembre 2026.",
+      "runs": [
+        "09:00",
+        "17:00"
+      ],
+      "every_min": 60,
       "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
       "text": "Minibus dal villaggio alla strada principale, 20 minuti, poi l'autobus della costa: circa 20 corse al giorno, 2 ore e 40 minuti fino alla stazione in centro a Kaş.",
       "warning": "Dal villaggio il minibus parte ogni ora, dalle 9 alle 17. Al bivio l'autobus si ferma con un cenno della mano: sul vetro ha scritto BATI ANTALYA. Nei giorni di festa è pieno. Gli orari sono di novembre 2026 e cambiano con la stagione: a Çıralı non c'è una stazione, si chiede in pensione il giorno prima.",

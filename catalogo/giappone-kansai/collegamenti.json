@@ -120,6 +120,7 @@
       "weather": false,
       "cost_eur": 4,
       "cost_note": "720 yen (2026).",
+      "every_min": 30,
       "text": "Il rapido Miyakoji va dalla stazione di Kyoto alla stazione JR di Nara in 45 minuti e passa ogni 30. I treni Kintetsu, circa allo stesso prezzo, partono anche loro dalla stazione di Kyoto e arrivano a Kintetsu Nara, più vicino al parco.",
       "operator": "JR West o Kintetsu",
       "sources": [
@@ -151,6 +152,7 @@
       "weather": false,
       "cost_eur": null,
       "cost_note": "Non abbiamo trovato il prezzo da Uji. Tutta la tratta da Kyoto a Nara costa 720 yen.",
+      "every_min": 30,
       "text": "Uji è sulla linea JR tra Kyoto e Nara: si continua senza tornare indietro. Si sale alla stazione JR di Uji, non a quella Keihan, che è di là dal ponte. Durante la visita le valigie piccole stanno negli armadietti della stazione; quelle grandi si spediscono da Kyoto a Nara il giorno prima.",
       "operator": "JR West",
       "sources": [
@@ -215,6 +217,7 @@
       "weather": false,
       "cost_eur": 8,
       "cost_note": "1460 yen con il treno rapido speciale (2026). Lo Shinkansen costa circa 3500 yen.",
+      "every_min": 15,
       "text": "Un'ora dalla stazione di Osaka, con un treno ogni 15 minuti circa. Da Namba prima si prende la metropolitana.",
       "operator": "JR West",
       "sources": [
@@ -282,6 +285,7 @@
       "weather": false,
       "cost_eur": 8,
       "cost_note": "1400 yen in tutto: 200 fino a Toyooka e 1200 fino ad Amanohashidate (2026).",
+      "every_min": 60,
       "text": "Quindici minuti fino a Toyooka, poi settanta minuti su una piccola linea locale. Circa un treno l'ora.",
       "operator": "JR West e Kyoto Tango Railway",
       "sources": [
@@ -347,6 +351,7 @@
       "weather": false,
       "cost_eur": 2,
       "cost_note": "400 yen (2026).",
+      "every_min": 60,
       "text": "Il bus lungo la costa parte dalla stazione di Amanohashidate, circa uno ogni ora.",
       "warning": "I bus sono pochi: si guarda subito l'orario del ritorno.",
       "sources": [
@@ -378,6 +383,7 @@
       "weather": false,
       "cost_eur": 11,
       "cost_note": "1890 yen: 930 il treno, 500 la funicolare, 460 il bus (2026).",
+      "every_min": 30,
       "text": "Treno Nankai dalla stazione di Namba, funicolare e bus fino al paese dei templi, a circa mille metri di quota. La fermata al centro del paese è Senjuinbashi. Quasi sempre si cambia a Hashimoto.",
       "operator": "Nankai",
       "sources": [
@@ -546,6 +552,7 @@
       "weather": false,
       "cost_eur": 5,
       "cost_note": "920 yen dalla stazione di Kyoto: 150 fino a Tofukuji, 300 fino a Demachi-Yanagi e 470 per la linea Eizan (2026).",
+      "every_min": 20,
       "text": "Il trenino parte da Demachi-Yanagi e sale nel bosco in 30 minuti, uno ogni 15–20. Al ritorno si prende da Kibune-guchi: dal santuario 20–30 minuti a piedi, o il bus.",
       "operator": "Eizan",
       "sources": [
@@ -578,6 +585,7 @@
       "weather": false,
       "cost_eur": 4,
       "cost_note": "690 yen: 290 la metropolitana e 400 il bus (2026).",
+      "every_min": 30,
       "text": "Metropolitana fino a Kokusaikaikan, poi il bus 19: venti minuti e venti minuti, più l'attesa.",
       "sources": [
         "https://www.japan-guide.com/e/e3955.html"

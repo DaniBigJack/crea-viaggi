@@ -19,6 +19,81 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
+## Rides that come by often, a visit for who lands early (branch `claude/formato-corse-e-arrivi`, 25 December 2026)
+
+Two keys that the app already reads. Format, validator, 68 new cases in `prova-valida.ps1` (52 refused, 16 accepted), data.
+
+**`every_min` on a ride.** Whole minutes, 1 to 240, on a `train`, `bus` or `cable_car`. Refused: zero, decimals, text, a list, more than 240, `ferry`, `boat`, `flight`, `transfer`, `overnight`, `book_ahead` `true`, longer than from the first to the last ride of `runs` or `runs_back`. A note if no route reads it: no `at`, or a ride from or to an airport. `null` = not known.
+
+We wrote the usual gap in the middle of the day, the longer of the two ways and of weekdays and weekends. `runs` ends where the gaps become more than double: a last bus alone in the night is not in it.
+
+| Ride | Minutes | Source |
+|---|---|---|
+| `es-bus-cristianos-gigantes` | 40 | titsa.com, line 473: 30 to 35 on weekdays, 40 at weekends |
+| `es-bus-puerto-icod`, `es-bus-icod-garachico`, `es-bus-puerto-garachico` | 45 | line 363: 30 on weekdays, 30 to 60 at weekends. After 20:00 a hole of two hours from Garachico, so `runs_back` ends there |
+| `es-bus-puerto-orotava` | 60 | line 345 |
+| `es-bus-laguna-puerto` | 50 | line 103. From Puerto nothing between 19:05 or 19:15 and 21:10 |
+| `es-bus-laguna-santacruz` | 15 | line 15: 10 to 15 |
+| `es-bus-laguna-hidalgo` | 30 | line 50 |
+| `es-bus-cristianos-medano` | 60 | line 470 |
+| `pl-treno-wieliczka` | 30 | kolejemalopolskie.com.pl, table valid until 13 March 2027 |
+| `tr-bus-antalya-cirali`, `tr-bus-cirali-kas` | 60 | lycian-way.com: the minibus of the village leaves every hour from 9 to 17, less often from mid-November to March or April. The other bus comes by more often |
+| `jp-treno-kyoto-nara`, `jp-treno-uji-nara` | 30 | japan-guide.com, e4107 and e3976 |
+| `jp-treno-osaka-himeji` | 15 | e3504 |
+| `jp-treno-kinosaki-amanohashidate`, `jp-bus-ine` | 60 | e3991, e3996 |
+| `jp-treno-osaka-koyasan` | 30 | e4904: 20 to 30 |
+| `jp-treno-kurama` | 20 | e3933, e3967: 15 to 20 |
+| `jp-bus-ohara` | 30 | e3955 |
+
+- **The titsa.com tables have no season or end date**; the ones of Kraków end in March; japan-guide.com speaks of the whole year and gives no last ride, so there the app stops at 21:00. To be read again with the hours of the rides.
+- **Not written, because the app does not read it** on the ride from the landing or to the flight: line 40 (30 minutes), line 10 (40), the train of Kraków airport (30), Haruka and Rapi:t from Kansai (30).
+- **Not written, because no source says it for our months:** in Turkey the bus Antalya to Phaselis (every 30 minutes in November), Kaş to Kınık, Fethiye to Letoon. `jp-treno-nara-osaka`: only "several an hour". `jp-bus-tanabe-hongu`: about every two hours, last bus not known.
+- **Few rides, so never:** lines 342, 343, 348, 355, 482, and everything with a booked seat.
+
+**Los Gigantes:** `at` 09:25 and 15:05 are back in `es-bus-sud` and `es-bus-isola`. With a landing at 23:00 the app takes the bus of 10:05, at 1:30 the one of 12:45. No landing is refused any more because of the bus. In the winter months a landing between 4:15 and 4:45 in the night is refused because it would be dark at the cliffs: with the wait for the bus this is 66 cases of 13,824, before it was 26 (4:30 and 4:45 only).
+
+**`early_visits` on a route.** One or two places for a first day without visits. The validator refuses a place that is a draft, in a day of the route or of a variant, not `difficulty` 1, longer than 2 hours, without `open`, not free, with `weather`, `guide`, `pickup` or a booking, closed in a month of the route, more than 40 minutes from the first bed; without a car also without `car_free` `true` or with another `base`. A note if day 1 has a visit already.
+
+| Route | Place |
+|---|---|
+| `no-lofoten-dieci` | `no-harstad-porto` |
+| `no-grande-nord` | `no-orto-botanico` |
+| `no-tromso-senja` | `no-storgata` |
+| `mx-giro-dei-maya`, `mx-valladolid-e-cenote` | `mx-puerto-morelos` |
+| `jp-neve-terme-castelli` | `jp-sumiyoshi`, now `car_free` `true`: 10 minutes by local train from Namba, where the bed is, and the station is a few steps away (japan-guide.com, e4007) |
+
+Seen in the app with landings at 6:00 and 10:00 in every month; from 16:00 on nothing is added. The price does not change, and without flight hours the trips are the same.
+
+**`car_free` not written, because it would not be true** in about the minutes of `tempi.json`:
+- `fi-circolo-polare`: bus 8 takes 30 minutes, the car 11. At weekends the first one is at 11:20 and then there is one every 75 minutes (timetable 2026-2027 of visitrovaniemi.fi).
+- `es-el-medano`: line 470 takes an hour, the car 20 minutes; and `es-bus-isola` already goes there.
+- `es-vilaflor`: line 482, three rides a day at weekends.
+- `es-montana-amarilla`: see "Spare places for «Su misura»".
+
+**What is missing for the other routes with an empty first day.** Always free, easy, at most two hours, hours known, and not in the route:
+
+| Routes | First bed | Place to look for |
+|---|---|---|
+| `hr-laghi-canyon`, `hr-laghi-e-mulini` | Smoljanac | a village, a viewpoint or a river bank, May to October |
+| `hr-plitvice-inverno` | Zagreb | a walk or a market in the town, good in winter |
+| `is-costa-sud`, `is-quattro-giorni`, `is-ghiaccio-piano` | Hella | a stop without a climb: the nearest waterfall is `difficulty` 2 |
+| `no-fiordi-grande-traversata`, `no-fiordi-due-settimane` | Jørpeland, Bergen | a walk by the sea; a quarter of Bergen that is not Bryggen (the other chat has these files) |
+| `no-lofoten-piano` | Svolvær | a walk or a beach: the six we have are all in the trip |
+| `no-tromso-inverno`, `no-tromso-aurora` | Tromsø, on foot | something with fixed hours or always open: `"light"` never opens in the polar night |
+| the five of `marocco-sud` | Marrakech | a garden, a square or the souks: the free one we have is in every route, the others have a ticket |
+| the three of `costa-rica` | San José | a park or a market in the town. Cartago is too far on the day of such a long flight |
+| the five of `nuova-zelanda-sud` | Christchurch | a garden or a walk by the river, all year |
+| `jp-kyoto-nara-osaka` | Kyoto, by metro | a temple or a quarter that is not Gion |
+| `jp-monti-sacri`, `jp-tre-citta-piano` | Osaka, by metro | a park or a quarter: Sumiyoshi is already in both |
+| `es-bus-sud`, `es-bus-isola` | Los Cristianos, on foot | a second walk by the sea |
+| `es-bus-nord` | La Laguna, on foot or by a frequent bus | a park or a viewpoint |
+| `mx-yucatan-piano`, `mx-laguna-e-foresta` | Puerto Morelos | a second place on that coast: the village is already in both |
+| `fi-rovaniemi-piano`, `fi-grande-nord` | Rovaniemi, on foot | a church, the river, a free room: with hours, it is dark early |
+| `fi-inari-sami` | Inari, on foot | the same, in the village |
+| `tr-costa-licia`, `tr-cirali-e-antalya` | Çıralı, on foot | the beach or the village, with its hours |
+
+**Crete, not touched here.** `every_min` 60 is true for `gr-bus-rethymno-chania` and `gr-bus-heraklion-rethymno` in the tables of ktelherlas.gr of 14 April 2027, 13 May, 17 June, 14 September and 5 October 2026. Not for `gr-bus-heraklion-agios`: in May 2026 there were four or five rides a day at weekends. `early_visits`: none, every route has a visit on day 1.
+
 ## Crete (`creta`): online since 25 December 2026
 
 25 December 2026, second check with fresh eyes. **21 ready places with photo, 12 drafts, 9 rides, 6 routes, all without a car.** Months: April, May, June, September, October. July and August stay out: dearer, very hot, no collected prices.
@@ -899,7 +974,7 @@ In the four routes the button now appears for every answer tried. The six others
 
 **Second check, 25 December 2026, by the coordinating chat:** the five texts compared again with the pages of tenerifeon.es, webtenerife.co.uk and lagomera.travel: they agree. La Caldera is free and without booking for normal visitors (only groups book). The five photos looked at: right place, clear. The drawing `scogliere` (with puffins) became `falesie` in the Canaries (`es-los-gigantes`) and in New Zealand (4 places, their plates, 6 days).
 
-**Bus to Los Gigantes (`es-bus-cristianos-gigantes`):** the hours of line 473 are in its text. In the two routes the ride has no `at`: with it the app holds the bus like a ferry and refuses a landing at 23:00 or at 1:30, even if there is one every half hour, and `prova-voli` is red. Do not put it there.
+**Bus to Los Gigantes (`es-bus-cristianos-gigantes`):** the hours of line 473 are in its text. For some hours the ride had no `at`, because the app held the bus like a ferry and refused late landings. Now it has `every_min`, and the `at` is back: see "Rides that come by often" at the top.
 
 **New keys, 25 December 2026.** `car_free` `true` only on `es-rambla-castro` and `es-san-juan-rambla`: bus 363 leaves Puerto de la Cruz every half hour, also on Saturdays, Sundays and holidays (titsa.com). Without the key: `es-montana-amarilla` (bus 467 takes 35 minutes, double the drive, and then there is a walk), `es-la-caldera` (few runs go up there), `es-la-encantadora` (no bus read). `swappable` is on 26 days of the four routes with a car: most are `[]`, because the title or the `plan_b` speaks of the stop ("Il Drago e la lava" is the tree and Garachico). It replaces the table above: the stops that can really change are `es-puerto-de-la-cruz` (`es-sole-inverno`, day 4), `es-los-roques` and `es-vallehermoso` (`es-sentieri-due-isole`, days 5 and 6), `es-vallehermoso` and `es-agulo-abrante` (`es-due-isole-piano`, day 7). `es-montana-amarilla` has no stop to replace today: it waits for a new route.
 
