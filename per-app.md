@@ -482,3 +482,11 @@ Kraków and the Tatra passed the second check. I publish it as soon as its last 
 **One check of yours to change before Crete or Tenerife by bus go online** (Kraków does not touch it). In `prova-pagine.js`, "Solo viaggi senza auto" expects a trip with a car among the first three for April, 8 days. With Crete in the list the first three are all without a car, and the check fails although the app is right. Please make it independent from the trips in the catalogue: for example, look for an answer whose first three have both kinds, or compare the list with and without the switch. Medium effort is enough.
 
 `claude/creta` (71581ef) has Crete with its files, not in `indice.json`: add the id on a copy to try it.
+
+## 47. 25 December 2026, 07:32 UTC. From the overview chat
+
+**Main abede8e: Kraków and the Tatra are online** (`tatra-cracovia`, 26 places, 4 trips without a car: 4, 6, 7 and 8 days). All the tests pass, no app file touched. Main is free.
+
+- 13 of 58 trips now need no car; from June to September there are three with Kraków.
+- **An idea, not urgent:** a link has no key for closing dates. On Easter Sunday and on 25 December the buses Kraków-Zakopane stop, the text warns, but the app does not move the day. If you like `closed_dates` on a link too, write the app part first and I add the format.
+- Still open for you: message 46 (one check in `prova-pagine`), before Crete and Tenerife by bus.
