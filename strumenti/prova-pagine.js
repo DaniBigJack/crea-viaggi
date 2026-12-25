@@ -3,12 +3,12 @@
 // Uso: node strumenti/prova-pagine.js, dopo build.ps1. Serve Playwright con Chromium (npm install playwright, npx playwright install chromium, in una cartella fuori da qui)
 const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright');
 const radice = path.join(__dirname, '..'), TIPI = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', avif: 'image/avif', woff2: 'font/woff2' };
-let ok = 0, ko = 0, senzaFoto = false;
+let ok = 0, ko = 0, senzaFoto = false; const mancanti = new Set();   // i file che l'app ha chiesto e che non ci sono
 const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto))); };
 
 const server = http.createServer((q, r) => {
   const f = path.join(radice, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
-  if (!f.startsWith(radice + path.sep) || (senzaFoto && f.endsWith('.avif')) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  if (!f.startsWith(radice + path.sep) || (senzaFoto && f.endsWith('.avif')) || !fs.existsSync(f)) { if (!senzaFoto) mancanti.add(q.url); r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'Content-Type': TIPI[path.extname(f).slice(1)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); fs.createReadStream(f).pipe(r);
 });
 
@@ -140,6 +140,11 @@ const server = http.createServer((q, r) => {
     // Il catalogo è cambiato dopo la creazione del viaggio: si apre lo stesso e dice che cosa rivedere. Solo se il percorso non c'è proprio più, si dice quello
     pagina('Un viaggio che in quel mese non va più bene', '?v=' + CODICE, '#rivedere li', { database: { ...DOC, fields: { ...DOC.fields, ...campi({ start: anno + '-01-10', r: { mese: 1, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 } }) } } }),
     pagina('Un viaggio con un percorso che non c\'è più', '?v=' + CODICE, '.empty h2:has-text("non si apre più")', { database: { ...DOC, fields: { ...DOC.fields, ...campi({ route: 'is-che-non-esiste' }) } } }),
+    // Il libro ha una musica per il Nord e una per il Sud: un viaggio per ogni stile
+    ...[...new Map(POSTI.map((d, i) => [JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'libro.json'), 'utf8')).style, i]))].map(([stile, i]) =>
+      pagina(`Il libro e la sua musica, stile ${stile}`, `?v=${VIAGGI[i].id}#scopri`, '[data-esp-book]:visible', {
+        async poi(p) { const musica = p.waitForResponse(/\/audio\//); await p.locator('[data-esp-book]:visible').first().click(); const r = await musica; if (!r.ok()) throw Error(r.url() + ' ' + r.status()); }
+      })),
     pagina('Foglio SOS e libro', '?v=' + VIAGGI[0].id, '#v-programma .acc', {
       async poi(p) {
         await p.locator('.sosbtn').click(); await p.locator('.sheet .sosn').first().waitFor();
@@ -163,6 +168,8 @@ const server = http.createServer((q, r) => {
     }
   ];
   await Promise.all([0, 1, 2].map(async () => { while (lavori.length) await lavori.shift()(); }));
+
+  prova('Tutti i file chiesti dalle pagine ci sono', !mancanti.size, [...mancanti]);
 
   // Se la copia leggera di una foto manca si vede quella del catalogo. Per ultima: toglie le copie al server
   senzaFoto = true;

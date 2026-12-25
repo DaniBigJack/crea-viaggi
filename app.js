@@ -18,15 +18,11 @@ const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y,
 const fmtD = s => pd(s).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'long' });
 const il = s => { const t = pd(s).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }).replace(/^1 /, '1° '); return (/^(8|11)\b/.test(t) ? 'l\'' : 'il ') + t; };
 const fmtS = s => pd(s).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
-const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return iso(d); };
 const r2 = n => Math.round(n * 100) / 100;
-const fmtE = n => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
-const fmtK = n => Math.round(n).toLocaleString('it-IT') + ' ' + T.valuta.simbolo;
 const ls = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('trip:' + T.id + ':ui:' + k)); localStorage.setItem('trip:' + T.id + ':ui:' + k, JSON.stringify(v)); } catch (e) { return null; } };
 // "Portami lì": apre il punto su Google Maps (da lì, se serve, si chiedono le indicazioni)
 const gmaps = ll => `https://www.google.com/maps/search/?api=1&query=${ll[0]},${ll[1]}`;
 const gnav = ll => `https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}`;   // "Naviga": indicazioni stradali
-const gmapsAddr = a => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
 
 // ——— date e fasi del viaggio ———
 // Il giorno del posto dove si va: un telefono rimasto sull'ora italiana, in Nuova Zelanda, sarebbe ancora a ieri. utc: ore fisse (Marocco)
@@ -216,8 +212,6 @@ function passport() {
 }
 const badgeSVG = (b, size = 56) => `<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="${b.done ? b.c : 'var(--card)'}" stroke="${b.done ? '#fff' : 'var(--line)'}" stroke-width="2" ${b.done ? '' : 'stroke-dasharray="4 3"'}/><circle cx="24" cy="24" r="17" fill="none" stroke="${b.done ? 'rgba(255,255,255,.35)' : 'var(--line)'}" stroke-width="1"/><g transform="translate(12 12)" fill="none" stroke="${b.done ? '#fff' : 'var(--mute)'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${b.g}"/></g></svg>`;
 // articolo davanti a un numero: "gli 8", "gli 11", "i 17"
-const artN = n => (/^(8\d*|11|11\d{3})$/.test(String(n)) ? 'gli ' : 'i ') + n;
-const greet = () => { const h = new Date().getHours(); return h < 5 ? 'Buonanotte' : h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera'; };
 function routeURL(i) {
   const d = DAYS[i], from = i ? DAYS[i - 1].ll : d.stops[0].ll, to = d.base ? d.ll : d.stops[d.stops.length - 1].ll;
   const wp = d.stops.filter(s => s.c !== 'volo').map(s => s.ll).filter(ll => ll.join() !== from.join() && ll.join() !== to.join()).slice(0, 8);
