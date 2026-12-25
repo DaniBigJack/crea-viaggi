@@ -73,7 +73,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 The steps are in `LAVORO.md`. For this app:
 
 - **See it:** any static server in the folder (`python3 -m http.server 8766`, or `strumenti/server.ps1`), then `http://localhost:8766/`. The example is `?t=albania-sud`. A trip without the database: `?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5` (destination, route, date, answers).
-- **Tests** (`node strumenti/prova-….js`, all with exit code 1 when something fails): `abbina`, `costi`, `vecchi` a few seconds each; `componi` about a minute; `voli` some minutes, so in parts at the same time (`'^(al|hr|is)-'`, `'^(no|mx)-'`, `'^(ma|cr)-'`, `'^(nz|jp|es)-'`, `'^fi-'`; a new destination needs its part). `pagine`, `google` and `trasloco` need Playwright, half a minute each. `regole` only when the database rules change (chapter 9).
+- **Tests** (`node strumenti/prova-….js`, all with exit code 1 when something fails): `abbina`, `costi`, `vecchi` a few seconds each; `componi` about a minute; `voli` some minutes, so in parts at the same time (the text after the name says which routes: `'^(al|hr|is)-'`, `'^(ma|cr)-'`, `'^(nz|jp|es)-'`, `'^(fi-|no-(lofoten|grande-nord|tromso))'`, `'^(mx-|no-(?!lofoten|grande-nord|tromso))'`; a new destination must be in one of them). `pagine`, `google` and `trasloco` need Playwright, half a minute each. `regole` only when the database rules change (chapter 9).
 - `prova-componi` and `prova-voli` have a speed check: if only that one fails, run it again alone.
 - Look at what you changed at 390 x 844, 320 and 1440 px, light and dark.
 
