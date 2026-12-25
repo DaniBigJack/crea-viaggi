@@ -110,6 +110,7 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 
 ## Last changes
 
+- 25 December 2026, night: **"Il giorno 6 →" in Scopri goes to that very place of the day** (chapter 6). Before, it opened the top of the day, and half of the places were further down, some by two screens. "Back" returns to the point where one was, in every section: before, only sometimes.
 - 25 December 2026, night: **who lands early and would have an empty first day gets one light visit** from the route's `early_visits` (chapter 4). No route has the key yet, so nothing changes for anybody: the answers to 6,885 pairs of flights on the real trips are the same as before.
 - 25 December 2026, night: **the days have a real photo** in the list of the trip, of a place of that day, the same before and after creating it (chapter 6). Before: 74 days of 531 had a drawing already used in the same trip, and some drawings did not match the title. Arrivals and returns keep the drawing.
 - 25 December 2026, evening: **a new version of the app no longer waits until the next opening.** Sometimes the phone began to download it before `pwa.js` was looking, and then nothing applied it. This was also why `prova-trasloco` failed now and then: made slow on purpose, it failed 3 times out of 3 before and passed 3 out of 3 after. **Under the cost per day the app says what is left out because it has no price**, rides with their day and visits by name (chapter 13). Nine official Greek sites in `official_domains`. The test of `to_town` accepts a night in Stavanger.

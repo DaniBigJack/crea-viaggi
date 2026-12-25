@@ -76,7 +76,12 @@ const resta = fai => {
 };
 const vaiA = e => { if (!e) return; if (e.tabIndex < 0) e.tabIndex = -1; e.focus({ preventScroll: true }); };
 let toccato;   // su iPhone un pulsante toccato non prende il fuoco: si tiene a mente, per tornarci
-document.addEventListener('click', e => { toccato = e.target.closest('button,a'); }, true);
+// Un link che cambia sezione lascia scritto nella cronologia a che punto si era: con "indietro" si torna lì (route). Da solo il browser ci riesce solo qualche volta
+const partenze = [];
+document.addEventListener('click', e => {
+  toccato = e.target.closest('button,a');
+  if (RENDER[toccato?.hash?.slice(1)]) history.replaceState({ ...history.state, y: scrollY, n: toccato.dataset.act ? partenze.push(toccato.cloneNode()) - 1 : null }, '');
+}, true);
 // Sotto un foglio aperto non si arriva: né con Tab né ascoltando
 const sotto = () => { const F = [...layer.children]; document.querySelectorAll('.salta,header,main,nav.tabs').forEach(e => { e.inert = F.length > 0; }); F.forEach((f, i) => { f.inert = i < F.length - 1; }); };
 function sheet(title, html, { mount, lock, fine } = {}) {
@@ -714,8 +719,8 @@ const heartSVG = f => `<svg viewBox="0 0 24 24" width="14" height="14" fill="${f
 function renderScopri() {
   const el = $('#v-scopri');
   el.innerHTML = `<div class="schead"><span class="hand">scopri</span><h2>Dove andiamo</h2><p class="mute">${SC.length} luoghi in ${DAYS.length} giorni. Tocca "Non vedo l'ora" su quelli che ti piacciono di più.</p></div>
-  ${SC.map(s => { const mine = !!Store.get('attese', s.k), d = DAYS[s.day]; return `<article class="sc" id="sc-${s.k}"><div class="scimg"><img src="${imgURL(s.k)}" alt="${esc(s.n)}" loading="lazy" width="${s.w}" height="${s.h}"><div class="sctx"><small>Giorno ${s.day + 1} · ${fmtD(d.d)}</small><h3>${esc(s.n)}</h3><span class="hand">${esc(s.hook)}</span></div></div>
-  <div class="scb">${livTag(s)}<p>${esc(s.txt)}</p><div class="row"><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Storia</button><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mine}">${heartSVG(mine)} Non vedo l'ora</button><a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}">Il giorno ${s.day + 1} →</a></div><p class="credit">${credit(s)}</p></div></article>`; }).join('')}
+  ${SC.map(s => { const mine = !!Store.get('attese', s.k), d = DAYS[s.day], j = d.stops.findIndex(x => x.foto === s.k); return `<article class="sc" id="sc-${s.k}"><div class="scimg"><img src="${imgURL(s.k)}" alt="${esc(s.n)}" loading="lazy" width="${s.w}" height="${s.h}"><div class="sctx"><small>Giorno ${s.day + 1} · ${fmtD(d.d)}</small><h3>${esc(s.n)}</h3><span class="hand">${esc(s.hook)}</span></div></div>
+  <div class="scb">${livTag(s)}<p>${esc(s.txt)}</p><div class="row"><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Storia</button><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mine}">${heartSVG(mine)} Non vedo l'ora</button><a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}"${j < 0 ? '' : ` data-j="${j}"`}>Il giorno ${s.day + 1} →</a></div><p class="credit">${credit(s)}</p></div></article>`; }).join('')}
   <p class="small mute">Autore e licenza sono indicati sotto ogni foto.</p>`;
   if (scTarget) { const t = $('#sc-' + scTarget); scTarget = null; t && setTimeout(() => { t.scrollIntoView({ block: 'start' }); vaiA(t.querySelector('h3')); }, 40); }
 }
@@ -1089,7 +1094,10 @@ function route() {
   document.querySelectorAll('section[data-v]').forEach(s => s.classList.toggle('on', s.dataset.v === v));
   document.querySelectorAll('nav.tabs a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   RENDER[v](); renderHeader();
-  if (changed) { scrollTo(0, 0); if (!prima) vaiA($(`#v-${v} h2`)); }   // cambiata sezione si riparte dal suo titolo
+  if (!changed) return;
+  scrollTo(0, 0); if (prima) return;
+  const da = history.state;   // c'è solo tornando indietro. Un attimo dopo, come in resta()
+  vaiA(stesso(partenze[da?.n]) || $(`#v-${v} h2`)); if (da?.y) queueMicrotask(() => scrollTo(0, da.y));   // se no, cambiata sezione si riparte dal suo titolo
 }
 let pend = false;
 function schedule() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; resta(RENDER[curView]); }); }

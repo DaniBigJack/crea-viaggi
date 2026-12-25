@@ -52,6 +52,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
           // La foto di ogni giorno: di un suo posto, mai due volte la stessa. Se manca, i suoi posti non ne hanno o si sono già viste
           const figure = A.figure(t.days.map(g => ({ t: g.t, L: g.stops.map(s => ({ k: s.foto, n: s.n, opt: s.opt })) })));
           sbaglia(new Set(figure.filter(Boolean)).size === figure.filter(Boolean).length && t.days.every((g, i) => figure[i] ? g.stops.some(s => s.foto === figure[i]) : g.stops.every(s => !s.foto || figure.slice(0, i).includes(s.foto))), 'foto dei giorni ' + figure);
+          sbaglia(t.scopri.every(s => t.days[s.day].stops.some(q => q.foto === s.k)), 'il giorno scritto in Scopri non ha quel posto');
           sbaglia(t.scopri.some(s => s.k === t.copertina), 'copertina'); sbaglia(t.quiz.length >= 5, 'quiz corto ' + t.quiz.length);
           sbaglia(new Set(t.todo.map(q => q[0])).size === t.todo.length, 'todo doppi');
           const soste = Z.soste(t.days); sbaglia(soste.map(q => `notte-${q.i} Dormire ${A.prepA(q.base)} ${q.base}`).join() === t.todo.filter(q => /^notte-/.test(q[0])).map(q => q[0] + ' ' + q[1]).join() && soste.every(q => q.a === C.piu(q.da, q.fine - q.i)), 'alloggi: le soste non sono quelle da prenotare');

@@ -238,6 +238,17 @@ const server = http.createServer((q, r) => {
       }
     })),
     pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
+    // Da un luogo di Scopri al suo punto del giorno, non in cima; e con "indietro" dove si era, nei due sensi. Lo scorrimento è quello morbido, come su un telefono
+    ...[['islanda.is-ring-road.2027-07-03.7-11-2-0-3-5', 'v'], ['albania-sud', 't']].map(([id, q]) => pagina('Da Scopri al giorno: ' + id, `?${q}=${id}#scopri`, '#v-scopri.on .sc', { altro: { reducedMotion: 'no-preference' }, async poi(p, visto) {
+      const ferma = () => p.waitForFunction(() => { const y = scrollY, f = window.fermo === y; window.fermo = y; return f; }, null, { polling: 250 }), y = () => p.evaluate(() => Math.round(scrollY)), n = await p.locator('.sc').count();
+      for (const k of [0, n >> 1, n - 1]) {
+        const s = p.locator('.sc').nth(k), nome = await s.locator('h3').innerText(), link = s.locator('[data-act=open-day]'); await link.scrollIntoViewIfNeeded(); await ferma(); const prima = await y();
+        await link.click(); const li = p.locator('#v-programma.on .stops>li:focus'); await li.waitFor(); await ferma();
+        const [foto, b] = [await li.locator('.sthumb').getAttribute('data-k'), await li.boundingBox()]; if ('sc-' + foto !== await s.getAttribute('id') || b.y < 40 || b.y > 400) visto[nome] = { foto, y: b.y };
+        const giorno = await y(); await li.locator('.sthumb').click(); await p.locator('#sc-' + foto + ' h3:focus').waitFor(); await ferma(); await p.goBack(); await p.locator('#v-programma.on').waitFor(); await ferma(); if (Math.abs(await y() - giorno) > 30) visto[nome + ', dalla foto e indietro'] = [giorno, await y()];
+        await p.goBack(); await p.locator('#v-scopri.on').waitFor(); await ferma(); if (Math.abs(await y() - prima) > 30) visto[nome + ', indietro'] = [prima, await y()];
+      }
+    } })),
     // Ogni giorno ha la foto di un suo posto, la stessa prima e dopo aver creato il viaggio. Se le foto non si caricano restano i disegni
     pagina('Le foto dei giorni', '#viaggio-hr-laghi-canyon', '.pday .fig img', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
       const chiavi = s => p.locator(s).evaluateAll(L => L.map(i => i.getAttribute('src').match(/([^/]+?)(-p)?\.\w+$/)[1])), prima = await chiavi('.pday .fig img');
