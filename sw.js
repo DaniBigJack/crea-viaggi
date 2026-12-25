@@ -1,7 +1,7 @@
 // Service worker: tiene l'app sul telefono per usarla anche senza rete.
 // sw.js è generato da strumenti/build.ps1: si modifica questo modello, mai sw.js.
 // I nomi delle cache iniziano con "creaviaggi-" e non con "viaggi-": l'app dei partecipanti, se sta sullo stesso sito, cancella le sue.
-const VERSION = 'fdb6c6947e';
+const VERSION = '666e3fb4fd';
 const CACHE = 'creaviaggi-' + VERSION;
 const TIENI = ['creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
 const FILES = [

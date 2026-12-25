@@ -211,6 +211,7 @@ Leave both keys out when the page says:
 | `book_opens_days` | no | On sale from this many days before the ride: `28`. Needs `book_ahead` `true`. Never with `book_days_before` |
 | `overnight` | no | `true` if the night is spent on board |
 | `takes_car` | no | `true` if the hire car comes too |
+| `closed_days`, `closed_days_months`, `closed_dates` | no | As for blocks: the days with **no ride at all**, in both directions. Fewer rides stay in `warning`. The app changes the order of the days if it can, or says it: do not write the same dates in `warning`, only what to do instead |
 | `operator`, `text`, `warning` | no | |
 
 If something required is not known, do not write the link.
