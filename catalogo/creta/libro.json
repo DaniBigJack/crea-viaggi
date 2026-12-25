@@ -1,0 +1,225 @@
+{
+ "format": 2,
+ "style": "hr",
+ "cover": [
+  "Il libro delle storie",
+  "Leggende e curiosità di Creta, un capitolo per luogo."
+ ],
+ "animal": {
+  "k": "aquila",
+  "testo": "Sul retro del libro, l'aquila, l'uccello di Zeus: secondo la leggenda il re degli dei nacque in una grotta del monte Ida, al centro di Creta."
+ },
+ "plates": {
+  "fontana-leoni": [
+   "fontana",
+   0
+  ],
+  "cnosso": [
+   "palazzo",
+   0
+  ],
+  "museo-heraklion": [
+   "palazzo",
+   1
+  ],
+  "koules": [
+   "castello",
+   0
+  ],
+  "san-marco": [
+   "fontana",
+   1
+  ],
+  "acquario": [
+   "marecreta",
+   0
+  ],
+  "archanes": [
+   "uliveto",
+   0
+  ],
+  "agios-nikolaos": [
+   "lago",
+   0
+  ],
+  "elounda": [
+   "mulini",
+   0
+  ],
+  "kritsa": [
+   "chiesa",
+   0
+  ],
+  "agia-galini": [
+   "galini",
+   0
+  ],
+  "agia-galini-spiaggia": [
+   "marecreta",
+   1
+  ],
+  "festo": [
+   "festo",
+   0
+  ],
+  "matala": [
+   "grotte",
+   0
+  ],
+  "gortina": [
+   "uliveto",
+   1
+  ],
+  "rethymno-porto": [
+   "portocreta",
+   0
+  ],
+  "rethymno-faro": [
+   "farocreta",
+   0
+  ],
+  "fortezza": [
+   "castello",
+   1
+  ],
+  "arkadi": [
+   "chiesa",
+   1
+  ],
+  "chania-porto": [
+   "portocreta",
+   1
+  ],
+  "chania-vicoli": [
+   "vicolocreta",
+   0
+  ]
+ },
+ "chapters": {
+  "fontana-leoni": {
+   "t": "Quattro leoni e un acquedotto",
+   "s": "La fontana è del 1629, quando Heraklion si chiamava Candia ed era veneziana. Quattro leoni reggono la vasca più alta: il leone è il simbolo di Venezia. La gente la chiama semplicemente piazza dei Leoni, e ci si dà appuntamento lì da generazioni.",
+   "f": "Si contano i leoni, e poi si cercano gli altri leoni di Venezia: ce ne sono sui muri del castello, al porto.",
+   "checked": true
+  },
+  "cnosso": {
+   "t": "Il re, il toro e il labirinto",
+   "s": "Il re Minosse non volle sacrificare un toro agli dei. Per punirlo, Poseidone fece innamorare la regina di quel toro, e nacque il Minotauro, metà uomo e metà bestia. Fu chiuso in un labirinto, finché arrivò Teseo. Chi cammina tra le mille stanze di Cnosso capisce da dove è nata la storia.",
+   "f": "Il palazzo aveva pozzi di luce per far entrare il sole e l'aria, e tubi per l'acqua.",
+   "checked": true
+  },
+  "museo-heraklion": {
+   "t": "Il museo contro i terremoti",
+   "s": "Qui c'era un monastero di frati, distrutto dal terremoto del 1856. Negli anni Trenta l'architetto Patroklos Karantinos costruì un museo pensato per resistere alle scosse, pieno di luce dall'alto. I marmi colorati ricordano le pareti dipinte dei palazzi minoici.",
+   "f": "Gli affreschi che si vedono a Cnosso sono copie: gli originali sono in queste sale.",
+   "checked": true
+  },
+  "koules": {
+   "t": "Un castello nel mare",
+   "s": "I veneziani lo finirono nel 1540, con pietre portate anche dall'isola di Dia. Al piano terra c'erano ventisei stanze: magazzini, ma anche celle, dove furono chiusi molti ribelli cretesi. Di sopra c'erano il forno, il mulino e una piccola chiesa.",
+   "f": "Il nome Koules viene dal turco e vuol dire torre.",
+   "checked": true
+  },
+  "san-marco": {
+   "t": "Una città, tre religioni",
+   "s": "La chiesa di San Tito racconta tutta Heraklion. Nacque dopo il 961, fu cattolica con i veneziani, moschea con gli ottomani, e crollò nel terremoto del 1856. Fu ricostruita, e nel 1925 tornò chiesa ortodossa. Accanto, un grande platano fa ombra a tutti.",
+   "f": "San Marco, la chiesa dei veneziani, oggi è una galleria d'arte.",
+   "checked": true
+  },
+  "acquario": {
+   "t": "Il mare in sessanta vasche",
+   "s": "L'acquario aprì nel dicembre 2005. Le vasche vanno da 125 a 900.000 litri: in tutto un milione e settecentomila litri di acqua di mare. Dentro ci sono anche paesaggi di Creta ricostruiti sott'acqua, come le rocce di Matala.",
+   "f": "Gli animali sono circa 2.500: si va dagli squali ai cavallucci marini.",
+   "checked": true
+  },
+  "archanes": {
+   "t": "La collina dei tesori",
+   "s": "Sotto le case di Archanes c'è un palazzo minoico, e sulla collina di Fourni una necropoli usata per secoli. Nelle tombe c'erano gioielli, sigilli e persino scarabei egizi: già allora Creta parlava con tutto il Mediterraneo.",
+   "f": "Sul monte Yuhtas, qui sopra, i minoici avevano un santuario sulla cima.",
+   "checked": true
+  },
+  "agios-nikolaos": {
+   "t": "Un lago tra le case",
+   "s": "Agios Nikolaos ha un lago in mezzo alla città, con le barche e i tavolini delle taverne sulla riva. Fino a non molti anni fa era famosa per le notti di festa. Oggi si viene per camminare piano e per partire verso Elounda e Spinalonga.",
+   "f": "Il museo della città conserva più di trentamila oggetti trovati nella Creta orientale.",
+   "checked": true
+  },
+  "elounda": {
+   "t": "Davanti all'isola chiusa",
+   "s": "Davanti alla baia di Elounda c'è Spinalonga. I veneziani ne fecero una fortezza dal 1579, poi fu un villaggio ottomano. Dal 1903 al 1957 ci vissero i malati di lebbra, lontani da tutti. Una scrittrice inglese, Victoria Hislop, ne ha fatto un romanzo letto in tutto il mondo.",
+   "f": "Il romanzo si chiama «L'isola».",
+   "checked": true
+  },
+  "kritsa": {
+   "t": "Il libro dipinto sui muri",
+   "s": "Chi entrava a Panagia Kera nel Medioevo spesso non sapeva leggere: le storie erano sui muri. La navata centrale racconta i Vangeli, quella di sant'Anna la vita di Maria, quella di sant'Antonio il ritorno di Cristo.",
+   "f": "La chiesa è cresciuta poco alla volta: prima la navata in mezzo, poi le altre due.",
+   "checked": true
+  },
+  "agia-galini": {
+   "t": "L'imperatrice nella tempesta",
+   "s": "Verso il 441 l'imperatrice Eudocia, mandata in esilio in Africa, fu sorpresa da una tempesta in questo golfo. Pregò la Madonna, la nave si salvò, e lei fece costruire una chiesa alla Vergine della serenità. In greco galini vuol dire calma. È solo una delle leggende sul nome.",
+   "f": "Un'altra dice che il nome viene da «aei galini», sempre calmo, come il porto.",
+   "checked": true
+  },
+  "agia-galini-spiaggia": {
+   "t": "Il porto di prima",
+   "s": "Al tempo dei minoici qui c'era già una città: si chiamava Soulia, ed era il porto di Syvritos, più in alto tra i monti. Le barche tiravano a riva dove oggi si stendono gli asciugamani, o poco lontano. Davanti c'è il mare Libico, e poi l'Africa.",
+   "checked": true
+  },
+  "festo": {
+   "t": "Il fratello di Minosse",
+   "s": "Secondo il mito Festo era la città di Radamanto, figlio di Zeus e fratello di Minosse. Il primo palazzo bruciò intorno al 1700 avanti Cristo. Ne fecero uno più bello, e anche quello fu distrutto. Nelle stanze a nord fu trovato un disco d'argilla pieno di piccoli segni.",
+   "f": "Nei magazzini c'erano grandi giare per il vino, l'olio, il miele e il grano.",
+   "checked": true
+  },
+  "matala": {
+   "t": "Dalle galee ai figli dei fiori",
+   "s": "La roccia di Matala è tenera: il mare, il vento e il sale ci hanno scavato decine di grotte. Qui i minoici avevano il porto di Festo, e più tardi i romani quello di Gortina. Negli anni Sessanta e Settanta arrivarono giovani da tutto il mondo.",
+   "f": "Ogni anno un festival di musica ricorda quei tempi.",
+   "checked": true
+  },
+  "gortina": {
+   "t": "Le leggi scritte sul muro",
+   "s": "In una grande città non bastava avere le leggi: tutti dovevano poterle vedere. A Gortina furono scolpite nella pietra. Secoli dopo i romani, che ne avevano fatto la loro capitale, lasciarono la Grande Iscrizione nel muro dell'Odeon.",
+   "f": "Gortina comandava su Creta e su un pezzo di Libia.",
+   "checked": true
+  },
+  "rethymno-porto": {
+   "t": "La fontana del rettore",
+   "s": "Nel 1626 il rettore veneziano Rimondi regalò alla città una fontana, in quella che era la piazza principale. L'acqua esce da tre teste di leone. Intorno ci sono ancora vicoli veneziani, balconi ottomani e minareti: qui le epoche non si sono cancellate, si sono messe vicine.",
+   "f": "Sulla pietra si legge ancora la parola latina LIBERALITATIS, della generosità.",
+   "checked": true
+  },
+  "rethymno-faro": {
+   "t": "I due fari gemelli",
+   "s": "A Creta ci sono due fari che chiamano egiziani: uno è a Chania e l'altro qui, a Rethymno, in fondo al molo del porto vecchio. Chi arriva dal mare vede prima il faro, poi la Fortezza, poi le case.",
+   "f": "Dopo il porto comincia una spiaggia lunga più di venti chilometri.",
+   "checked": true
+  },
+  "fortezza": {
+   "t": "Il castello troppo piccolo",
+   "s": "Dopo l'assalto del 1571 i veneziani promisero un castello grande abbastanza per tutte le case della città. Ma la collina era piccola: quando fu finito, verso il 1580, dentro stava solo la guarnigione. La gente ricostruì le sue case fuori dalle mura.",
+   "f": "Prima del castello, sulla collina c'era un tempio di Artemide.",
+   "checked": true
+  },
+  "arkadi": {
+   "t": "Novembre 1866",
+   "s": "Durante la rivolta contro gli ottomani centinaia di persone si chiusero nel monastero. Quando i soldati sfondarono la porta, qualcuno diede fuoco alla polveriera. A Creta tutti conoscono questo nome, e ogni novembre lo si ricorda.",
+   "f": "L'architetto della facciata aveva studiato i libri di due italiani: Serlio e Palladio.",
+   "checked": true
+  },
+  "chania-porto": {
+   "t": "Le case delle galee",
+   "s": "I veneziani tenevano le navi al coperto: per questo sul porto ci sono ancora i neoria, capannoni altissimi di pietra dove si costruivano e si riparavano le galee. Dall'altra parte c'è la moschea sull'acqua, e in fondo al molo il faro.",
+   "f": "Il faro di Chania è chiamato egiziano, come quello di Rethymno.",
+   "checked": true
+  },
+  "chania-vicoli": {
+   "t": "Una città sopra le altre",
+   "s": "Sotto Chania c'è Kydonia, una città minoica. Sopra ci hanno costruito romani, bizantini, veneziani e ottomani. Il 1° dicembre 1913, sul forte Firkas, si alzò la bandiera che diceva: Creta è Grecia.",
+   "f": "Firka vuol dire caserma, in turco.",
+   "checked": true
+  }
+ }
+}

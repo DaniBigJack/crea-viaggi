@@ -1,0 +1,607 @@
+{
+ "format": 2,
+ "id": "creta",
+ "name": "Creta",
+ "country": "Grecia",
+ "continent": "europa",
+ "language": "greco",
+ "thanks": "Efcharistó!",
+ "timezone": "Europe/Athens",
+ "currency": {
+  "code": "EUR",
+  "symbol": "€",
+  "name": "euro",
+  "per_eur": 1,
+  "checked_at": "2026-12-25"
+ },
+ "text": "Un'isola grande da girare piano, in autobus: i palazzi dei minoici, tre porti veneziani, un paese bianco sul mare Libico e molte taverne. In primavera e in autunno di giorno spesso fa mite o caldo, e ci si muove senza auto.",
+ "cover": "chania-porto",
+ "categories": {
+  "palazzo": "Palazzi minoici",
+  "museo": "Musei",
+  "storia": "Storia",
+  "citta": "Città",
+  "villaggio": "Villaggi",
+  "mare": "Mare",
+  "animali": "Animali"
+ },
+ "counters": [
+  [
+   "palazzi e luoghi di storia",
+   [
+    "palazzo",
+    "storia",
+    "museo"
+   ]
+  ],
+  [
+   "tappe sul mare",
+   [
+    "mare"
+   ]
+  ],
+  [
+   "città e villaggi",
+   [
+    "citta",
+    "villaggio"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Heraklion",
+   35.3392,
+   25.1331,
+   "c"
+  ],
+  [
+   "Rethymno",
+   35.3705,
+   24.475,
+   "c"
+  ],
+  [
+   "Chania",
+   35.517,
+   24.017,
+   "c"
+  ],
+  [
+   "Agia Galini",
+   35.0964,
+   24.6881,
+   "c"
+  ],
+  [
+   "Agios Nikolaos",
+   35.1908,
+   25.717,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "HER",
+   "name": "Heraklion",
+   "ll": [
+    35.3397,
+    25.1803
+   ],
+   "before_min": null,
+   "to_town": "L'aeroporto è vicino alla città: in centro si va con l'autobus di città (linea 1) o in taxi. La stazione degli autobus per Rethymno, Chania e la costa sud è vicino al porto. Se si arriva tardi conviene il taxi.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Heraklion"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "code": "CHQ",
+   "name": "Chania",
+   "ll": [
+    35.5317,
+    24.1497
+   ],
+   "before_min": null,
+   "to_town": "Un autobus pubblico collega l'aeroporto con Chania: la fermata è davanti alle partenze e il biglietto si compra dall'autista. Gli orari sono su e-ktel.com. In taxi ci vogliono circa 20 minuti.",
+   "sources": [
+    "https://www.chq-airport.gr/en/flights--more/airport-information",
+    "https://www.chq-airport.gr/en/category-detailed/ctg_id-69/nd_id-500",
+    "https://en.wikivoyage.org/wiki/Chania"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ],
+ "prices": {
+  "high": [
+   7,
+   8
+  ],
+  "local": {
+   "eur": 4,
+   "sources": [
+    "https://www.apokoronaslife.gr/%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CF%8C-%CE%BA%CF%84%CE%B5%CE%BB-%CF%87%CE%B1%CE%BD%CE%AF%CF%89%CE%BD-%CE%BF%CE%B9-%CE%BD%CE%AD%CE%B5%CF%82-%CF%84%CE%B9%CE%BC%CE%AD%CF%82-%CF%83%CE%B5-%CE%B6%CF%8E%CE%BD/",
+    "https://greekislandbuses.com/guides/how-to-get-around-crete-by-bus"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  "food": {
+   "eur": 34,
+   "sources": [
+    "https://crete.direct/en/articles/crete-budget-travel-guide",
+    "https://daiztrip.com/blog/crete-budget-per-day-2024",
+    "https://1001traveltips.com/rethymno/",
+    "https://www.cretetip.com/how-expensive-will-crete-be-next-year/"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ },
+ "bases": [
+  {
+   "id": "heraklion",
+   "name": "Heraklion",
+   "ll": [
+    35.3387,
+    25.1332
+   ],
+   "bed": {
+    "eur": 82,
+    "sources": [
+     "https://blog.best.so/where-to-stay-crete-2026/",
+     "https://www.ame-boheme.fr/en/where-to-stay-crete",
+     "https://1001traveltips.com/heraklion/",
+     "https://www.traveldojo.com/heraklion/"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "In centro, dentro le mura, tra la fontana dei leoni e il porto",
+    "why": "Il museo, il porto e le taverne sono a piedi. La stazione degli autobus è vicino al porto, poco fuori dalle mura.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Heraklion, Creta",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Heraklion",
+     "https://www.incrediblecrete.gr/en/place/venetian-walls/"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "agia-galini",
+   "name": "Agia Galini",
+   "ll": [
+    35.0964,
+    24.6881
+   ],
+   "bed": {
+    "eur": 59,
+    "sources": [
+     "https://crete.direct/en/articles/crete-budget-travel-guide",
+     "https://www.ame-boheme.fr/en/where-to-stay-crete",
+     "https://paleochorahouses.gr/reservations/",
+     "https://www.stochos.gr/en/reservations/",
+     "https://www.ostria-agiagalini.com/ostria_english.php",
+     "https://www.hotelhariklia.gr/"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "Nel paese, che è piccolo",
+    "why": "Tutto è a piedi: porto, taverne e spiaggia. Le case sono in salita sopra il porto: con le valigie si sceglie un alloggio vicino alla strada dove arriva l'autobus.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Agia Galini, Creta",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Agia_Galini",
+     "https://www.incrediblecrete.gr/en/place/agia-galini/"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "rethymno",
+   "name": "Rethymno",
+   "ll": [
+    35.368,
+    24.474
+   ],
+   "bed": {
+    "eur": 83,
+    "sources": [
+     "https://blog.best.so/where-to-stay-crete-2026/",
+     "https://www.ame-boheme.fr/en/where-to-stay-crete",
+     "https://1001traveltips.com/rethymno/",
+     "https://crete.direct/en/articles/crete-budget-travel-guide"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "Nella città vecchia o vicino all'inizio della spiaggia",
+    "why": "Porto, vicoli, Fortezza e spiaggia si raggiungono a piedi. La stazione degli autobus è appena a ovest del centro.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Rethymno, Creta",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Rethymno",
+     "https://www.incrediblecrete.gr/en/rethymnon/"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "chania",
+   "name": "Chania",
+   "ll": [
+    35.5135,
+    24.018
+   ],
+   "bed": {
+    "eur": 106,
+    "sources": [
+     "https://www.ame-boheme.fr/en/where-to-stay-crete",
+     "https://1001traveltips.com/chania-travel-guide/",
+     "https://blog.best.so/where-to-stay-crete-2026/",
+     "https://daiztrip.com/blog/crete-budget-per-day-2024",
+     "https://casakallergi.com/en/811452/rates"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "Nella città vecchia o subito fuori, vicino alla stazione degli autobus",
+    "why": "Il porto e i vicoli sono a piedi. Fuori dalle mura di solito si spende meno.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Chania, Creta",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Chania",
+     "https://www.incrediblecrete.gr/en/chania/"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  }
+ ],
+ "climate": {
+  "base": "heraklion",
+  "tmax_c": [
+   15.2,
+   15.3,
+   16.8,
+   20.1,
+   24.3,
+   28.5,
+   30.3,
+   30.2,
+   27.5,
+   24.0,
+   20.1,
+   16.7
+  ],
+  "tmin_c": [
+   9.4,
+   9.2,
+   10.2,
+   12.8,
+   16.2,
+   20.3,
+   22.7,
+   22.9,
+   20.4,
+   17.5,
+   14.0,
+   11.0
+  ],
+  "years": "1991–2020",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Heraklion"
+  ],
+  "checked_at": "2026-12-25"
+ },
+ "periods": [
+  {
+   "name": "Pasqua ortodossa 2027",
+   "before": "Domani è Venerdì santo: la spesa si fa oggi e si controllano gli orari degli autobus.",
+   "from": "2027-04-30",
+   "to": "2027-05-03",
+   "text": "È la festa più importante in Grecia: nel 2027 la Pasqua è il 2 maggio. Dal Venerdì santo al lunedì musei, palazzi e negozi possono chiudere o cambiare orario, e gli autobus possono essere meno. In questi giorni non si mette Cnosso, e l'alloggio si prenota molto prima.",
+   "sources": [
+    "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/greece.py",
+    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Primo maggio",
+   "from": "05-01",
+   "to": "05-01",
+   "text": "È festa nazionale: palazzi, musei e negozi possono essere chiusi e gli autobus possono avere un altro orario. È un buon giorno per il mare o per i vicoli. Se cade nei giorni di Pasqua, la festa si può spostare di qualche giorno.",
+   "before": "Domani è festa: si controllano oggi gli orari di musei e autobus.",
+   "sources": [
+    "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/greece.py",
+    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Lunedì di Pentecoste 2027",
+   "from": "2027-06-21",
+   "to": "2027-06-21",
+   "text": "In Grecia è un giorno di festa per molti: uffici e alcuni negozi possono essere chiusi, e gli autobus possono avere un altro orario. Si controlla prima.",
+   "sources": [
+    "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/greece.py",
+    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Festa del 28 ottobre",
+   "from": "10-28",
+   "to": "10-28",
+   "text": "È la festa nazionale del «No» del 1940. Negozi e uffici chiudono, musei e autobus possono cambiare orario: si controlla prima.",
+   "before": "Domani è festa nazionale: la spesa si fa oggi.",
+   "sources": [
+    "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/greece.py",
+    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "text": "Gli orari degli autobus scritti qui sono del 2026. Per il 2027 il sito ktelherlas.gr arrivava solo al 25 aprile quando lo abbiamo letto (dicembre 2026). Prima di partire, e poi la sera prima di ogni viaggio, si guardano quelli nuovi."
+  },
+  {
+   "months": [
+    4,
+    5
+   ],
+   "text": "In primavera a Heraklion di giorno ci sono in media 20 gradi in aprile e 24 in maggio, ma la sera serve una giacca. Il mare è ancora fresco: in media 17 gradi in aprile e 19-20 in maggio."
+  },
+  {
+   "months": [
+    6,
+    9
+   ],
+   "text": "In giugno e settembre di giorno ci sono in media 27-28 gradi, e nei palazzi c'è poca ombra: le visite si fanno la mattina, e nelle ore calde si sta al fresco."
+  },
+  {
+   "months": [
+    10
+   ],
+   "text": "In ottobre a Heraklion ci sono in media 24 gradi e il mare è ancora sui 23. Le giornate però si accorciano, e può piovere."
+  },
+  {
+   "months": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "text": "Nelle taverne si mangia bene spendendo poco: insalate, formaggi freschi come la myzithra, verdure, agnello, e anche lumache. A fine pasto spesso arriva un bicchierino di raki."
+  },
+  {
+   "months": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "text": "In città si comprano i biglietti dell'autobus alle macchinette o in edicola: a bordo costano di più. Per i taxi si chiede sempre il prezzo prima."
+  },
+  {
+   "months": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "text": "Palazzi e musei nel 2026 hanno cambiato prezzi e orari. Prima di decidere il giorno si guarda il sito ufficiale, perché quelli scritti nelle guide spesso sono vecchi."
+  },
+  {
+   "months": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "text": "In molte chiese e nei monasteri si entra con spalle e ginocchia coperte. Un foulard leggero nello zaino risolve tutto."
+  }
+ ],
+ "packing": [
+  [
+   "scarpe",
+   "Scarpe comode con la suola che tiene",
+   "Nei palazzi e nei vicoli si cammina su pietre lisce"
+  ],
+  [
+   "cappello",
+   "Cappello, occhiali e crema solare",
+   "A Cnosso e negli altri siti c'è poca ombra"
+  ],
+  [
+   "borraccia",
+   "Borraccia",
+   "Si riempie la mattina, prima delle visite"
+  ],
+  [
+   "giacca",
+   "Giacca leggera e una felpa",
+   "Per la sera e per il vento sul mare",
+   {
+    "months": [
+     4,
+     5,
+     10
+    ]
+   }
+  ],
+  [
+   "impermeabile",
+   "Impermeabile sottile",
+   "In primavera e in autunno può piovere",
+   {
+    "months": [
+     4,
+     5,
+     10
+    ]
+   }
+  ],
+  [
+   "costume",
+   "Costume e asciugamano",
+   "La spiaggia è vicina quasi dappertutto"
+  ],
+  [
+   "scarpette",
+   "Scarpette da scoglio",
+   "Utili nelle piccole baie della costa sud",
+   {
+    "blocks": [
+     "gr-agia-galini-spiaggia",
+     "gr-matala"
+    ]
+   }
+  ],
+  [
+   "foulard",
+   "Foulard o maglia con le maniche",
+   "Per entrare nelle chiese e nei monasteri",
+   {
+    "blocks": [
+     "gr-arkadi",
+     "gr-kritsa"
+    ]
+   }
+  ],
+  [
+   "valigia",
+   "Valigia piccola",
+   "Si viaggia in autobus: nella stiva si portano due bagagli a testa senza pagare"
+  ],
+  [
+   "documento",
+   "Passaporto o carta d'identità elettronica",
+   "La carta d'identità di carta non è più valida per viaggiare"
+  ],
+  [
+   "tessera",
+   "Tessera sanitaria europea",
+   "Serve per le cure pubbliche, insieme a un'assicurazione"
+  ]
+ ],
+ "phrases": [
+  [
+   "Καλημέρα",
+   "Buongiorno",
+   "calimèra"
+  ],
+  [
+   "Ευχαριστώ",
+   "Grazie",
+   "efcaristò"
+  ],
+  [
+   "Παρακαλώ",
+   "Per favore, prego",
+   "paracalò"
+  ],
+  [
+   "Ναι / Όχι",
+   "Sì / No",
+   "ne / òchi"
+  ],
+  [
+   "Πόσο κάνει;",
+   "Quanto costa?",
+   "pòso càni?"
+  ],
+  [
+   "Πού είναι η στάση;",
+   "Dov'è la fermata?",
+   "pu ìne i stàsi?"
+  ],
+  [
+   "Τον λογαριασμό, παρακαλώ",
+   "Il conto, per favore",
+   "ton logariazmò, paracalò"
+  ],
+  [
+   "Στην υγειά μας",
+   "Alla nostra salute",
+   "stin ighià mas"
+  ],
+  [
+   "Γεια σας",
+   "Salve, arrivederci",
+   "ià sas"
+  ]
+ ],
+ "entry": {
+  "documents": "Passaporto o carta d'identità elettronica, validi. La carta d'identità di carta non vale più per l'espatrio dal 3 agosto 2026.",
+  "visa": "Non serve: la Grecia è nell'Unione europea e in Schengen.",
+  "health": "Nessuna vaccinazione obbligatoria. Si porta la tessera sanitaria europea e conviene un'assicurazione con spese mediche e rimpatrio. Contro le zanzare serve il repellente: c'è il virus del Nilo occidentale.",
+  "safety": "Nelle zone turistiche ci sono piccoli furti. Creta è una zona di terremoti, e d'estate ci possono essere incendi: si seguono le indicazioni delle autorità. Attenzione a scooter e quad a noleggio. Il campeggio libero è vietato. In inverno forti piogge possono allagare le strade.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/find-country/country/GRC",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/GRC.pdf"
+  ],
+  "checked_at": "2026-12-25",
+  "border": false
+ },
+ "driving": null,
+ "emergency": {
+  "numbers": [
+   [
+    "112",
+    "Tutte le emergenze"
+   ],
+   [
+    "166",
+    "Ambulanza"
+   ],
+   [
+    "100",
+    "Polizia"
+   ],
+   [
+    "199",
+    "Vigili del fuoco"
+   ],
+   [
+    "1571",
+    "Polizia turistica"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/find-country/country/GRC",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/GRC.pdf"
+  ],
+  "checked_at": "2026-12-25"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia ad Atene",
+  "address": "Odos Sekeri 2, 106 74 Atene. A Heraklion c'è un vice consolato onorario: Odos Zografou 13, +30 2810 342561",
+  "phone": "+30 210 3617260",
+  "sources": [
+   "https://ambatene.esteri.it/it/chi-siamo/contatti/",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/GRC.pdf"
+  ],
+  "checked_at": "2026-12-25"
+ }
+}
