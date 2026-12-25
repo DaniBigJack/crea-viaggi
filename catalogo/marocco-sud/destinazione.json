@@ -391,14 +391,18 @@
     ],
     "checked_at": "2026-12-23"
   },
+  "periods": [
+    { "name": "Ramadan", "from": "2027-02-08", "to": "2027-03-09",
+      "text": "Le date esatte dipendono dalla luna. Di giorno molti ristoranti sono chiusi, meno quelli per i turisti, e i luoghi da visitare possono avere orari più corti: si controlla prima. Per rispetto non si mangia, beve o fuma in pubblico prima del tramonto.",
+      "sources": ["https://en.wikivoyage.org/wiki/Ramadan", "https://en.wikivoyage.org/wiki/Morocco", "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security"], "checked_at": "2026-12-25" },
+    { "name": "Festa di fine Ramadan", "from": "2027-03-10", "to": "2027-03-11",
+      "text": "È l'Eid al-Fitr, e può cadere un giorno prima o dopo: dipende dalla luna. Chiude quasi tutto, in qualche posto anche per diversi giorni, e bus e treni sono pienissimi perché tutti tornano a casa. Meglio non cambiare città in questi giorni.",
+      "sources": ["https://en.wikipedia.org/wiki/2027_in_Morocco", "https://en.wikipedia.org/wiki/Eid_al-Fitr", "https://en.wikivoyage.org/wiki/Morocco"], "checked_at": "2026-12-25" },
+    { "name": "Festa del sacrificio", "from": "2027-05-16", "to": "2027-05-18",
+      "text": "È l'Eid al-Adha, una delle due grandi feste dell'Islam: in Marocco cade intorno al 17 maggio, ma la data dipende dalla luna. È festa in tutto il paese: prima si chiede in albergo che cosa resta aperto e se i bus viaggiano.",
+      "sources": ["https://en.wikipedia.org/wiki/2027_in_Morocco", "https://en.wikipedia.org/wiki/Islamic_holidays", "https://en.wikipedia.org/wiki/Public_holidays_in_Morocco"], "checked_at": "2026-12-25" }
+  ],
   "good_to_know": [
-    {
-      "months": [
-        2,
-        3
-      ],
-      "text": "Nel 2027 il Ramadan va dall'8 febbraio all'8 marzo circa: la data esatta dipende dalla luna. Di giorno molti ristoranti sono chiusi e i luoghi da visitare hanno orari più corti. Non si mangia, beve o fuma in pubblico prima del tramonto. Nei giorni della festa finale chiude quasi tutto."
-    },
     {
       "months": [
         6,

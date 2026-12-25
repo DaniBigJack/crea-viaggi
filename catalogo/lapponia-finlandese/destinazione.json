@@ -270,6 +270,14 @@
     ],
     "checked_at": "2026-12-24"
   },
+  "periods": [
+    { "name": "Vigilia e Natale", "from": "12-24", "to": "12-25",
+      "text": "Molti posti chiudono o fanno orario corto e ci sono meno bus. L'Arktikum è chiuso il 24 e aperto il 25; il museo Siida il 24 apre dalle 10 alle 14 e il 25 dalle 12 alle 17. A Rovaniemi molti ristoranti d'albergo in questi giorni sono solo per i loro ospiti: il tavolo si prenota molto prima.",
+      "sources": ["https://siida.fi/en/visit/", "https://www.visitrovaniemi.fi/restaurants-at-christmas-time/", "https://arktikum.fi/en/visit/opening-hours/"], "checked_at": "2026-12-25" },
+    { "name": "Da Santo Stefano all'Epifania", "from": "12-26", "to": "01-06",
+      "text": "Il 26 dicembre, il 1° e il 6 gennaio sono festivi: molti negozi hanno orario ridotto e i bus possono avere un orario diverso. Si controlla prima, e si compra da mangiare il giorno prima. L'Arktikum è aperto come sempre, e anche Siida se non è domenica. A Rovaniemi il ristorante si prenota molto prima.",
+      "sources": ["https://siida.fi/en/visit/", "https://www.visitrovaniemi.fi/see-do/shopping/", "https://www.visitrovaniemi.fi/restaurants-at-christmas-time/"], "checked_at": "2026-12-25" }
+  ],
   "good_to_know": [
     {
       "months": [
@@ -338,19 +346,6 @@
         3
       ],
       "text": "Con neve o freddo forte voli, treni e bus possono fare molto ritardo. Sotto i -30 i voli possono essere cancellati: nell'inverno 2025/2026 alcuni viaggiatori sono rimasti fermi per giorni. Serve un'assicurazione che copra anche le notti in più. Nel bagaglio a mano si tengono vestiti caldi, acqua e qualcosa da mangiare."
-    },
-    {
-      "months": [
-        12
-      ],
-      "text": "Il 24 e il 25 dicembre molti posti chiudono o fanno orario corto e ci sono meno bus. L'Arktikum è chiuso il 24 e aperto il 25; il museo Siida il 24 apre dalle 10 alle 14 e il 25 dalle 12 alle 17. A Rovaniemi, da Natale a Capodanno, il ristorante si prenota molto prima."
-    },
-    {
-      "months": [
-        12,
-        1
-      ],
-      "text": "Il 26 e il 31 dicembre, il 1° e il 6 gennaio l'Arktikum è aperto come sempre, e anche Siida se non è domenica. In quei giorni i bus possono avere un orario diverso e molti negozi possono essere chiusi: si controlla prima, e si compra da mangiare il giorno prima."
     },
     {
       "months": [

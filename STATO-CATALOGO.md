@@ -37,6 +37,16 @@ Done in steps, one commit each. **Step 1, Croatia:**
 - Mexico: `mx-giro-dei-maya` and `mx-yucatan-piano` Mérida 1991-2020; `mx-valladolid-e-cenote` Valladolid 1981-2000. Iceland and Mexico come from the climate tables of Wikipedia, which name the national services.
 - **Left out: `no-fiordi-grande-traversata`.** Ålesund and Åndalsnes have only daily averages, not highs and lows; Lærdal has them, but no route sleeps there and their source is weak. The app then gives no temperature for a place where the trip does not sleep.
 
+**Step 3, `periods` (holidays):** nine destinations, 21 periods, every date opened again on 25 December 2026. Texts that were in `good_to_know` moved here.
+
+- Dates with the year are over after 2027: the validator prints a note, write the next ones. Easter 2027 is 28 March (Wikipedia, list of dates): Ascension 6 May and Whit Monday 17 May follow from it.
+- Morocco: Ramadan 8 February to 8 or 9 March, feast on 10 March, Eid al-Adha around 17 May. The pages differ by one or two days (16 to 18 May) because the moon decides: the texts say so. No page we opened tells what closes in Morocco for Eid al-Adha, so the text says to ask.
+- Mexico: the school holidays are 22 March to 3 April 2027 (bulletin 235 of the ministry), not to 2 April.
+- Santa Cruz carnival: no page we opened says that rooms are full, so it is not written.
+- Lapland, Arktikum: hours read on 24 December; on 25 December the site showed a verification page and we did not go around it. Siida and the restaurants were read again.
+- Croatia: a line on shops closed on Sundays (law of July 2023) in `good_to_know`.
+- **Left out:** Finnish winter school holidays (no official page opens: fi.wikipedia, yllas.fi with www, oph.fi are closed for this network); Iceland and Albania (no holiday found that changes a trip from May to September or October, except perhaps Eid al-Adha in Albania, for which we have no page).
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.

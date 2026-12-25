@@ -422,6 +422,17 @@
     ],
     "checked_at": "2026-12-23"
   },
+  "periods": [
+    { "name": "Festa del lavoro", "from": "05-01", "to": "05-01",
+      "text": "È festivo: quasi tutti i negozi sono chiusi e i mezzi pubblici possono avere meno corse. Molti ristoranti sono aperti.",
+      "sources": ["https://www.visitnorway.com/plan-your-trip/travel-tips-a-z/"], "checked_at": "2026-12-25" },
+    { "name": "Ascensione", "from": "2027-05-06", "to": "2027-05-06",
+      "text": "È festivo: quasi tutti i negozi sono chiusi e i mezzi pubblici possono avere meno corse. Si compra da mangiare il giorno prima.",
+      "sources": ["https://www.visitnorway.com/plan-your-trip/travel-tips-a-z/", "https://en.wikipedia.org/wiki/Public_holidays_in_Norway", "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"], "checked_at": "2026-12-25" },
+    { "name": "Festa nazionale e Pentecoste", "from": "2027-05-16", "to": "2027-05-17",
+      "text": "Il 17 maggio è la festa nazionale, con sfilate in strada: nel 2027 è anche il lunedì di Pentecoste. In questi due giorni quasi tutti i negozi sono chiusi e i mezzi pubblici possono avere meno corse. Per il 17 si prenota prima il tavolo al ristorante, e si compra da mangiare il sabato.",
+      "sources": ["https://www.visitnorway.com/typically-norwegian/norways-national-day/", "https://www.visitnorway.com/plan-your-trip/travel-tips-a-z/", "https://en.wikipedia.org/wiki/Public_holidays_in_Norway", "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"], "checked_at": "2026-12-25" }
+  ],
   "good_to_know": [
     {
       "months": [
