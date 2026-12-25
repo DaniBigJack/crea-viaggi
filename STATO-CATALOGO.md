@@ -15,7 +15,7 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
-Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
+Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7. `tatra-cracovia` (26 places, 13 drafts, 4 routes) is in the list only on its branch until it is published.
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
@@ -840,37 +840,55 @@ Branch `claude/inverno-nord`, checked again on 24 and 25 December 2026. 8 ready 
 
 Sledges with dogs are in no route; the visit to a reindeer family is a draft, optional, with the guidance of the Sámi Parliament.
 
-## Kraków and the Tatra mountains (`tatra-cracovia`): rewritten from the official pages, still out of `indice.json`
+## Kraków and the Tatra mountains (`tatra-cracovia`): second check done, id in `indice.json` on its branch, not published
 
-Branch `claude/tatra-cracovia`, 25 December 2026. 26 ready places with photo, 13 drafts, 3 links, 4 routes, 20 quiz questions, 22 facts, 21 missions, 26 book chapters, 12 drawings of its own. Everything is `researched`. No car, airport KRK, bases Kraków and Zakopane.
+Branch `claude/tatra-cracovia`, 25 December 2026. 26 ready places with photo, 13 drafts, 7 links, 4 routes, 20 quiz questions, 22 facts, 21 missions, 26 book chapters, 12 drawings of its own. Everything is `researched`. No car, airport KRK, bases Kraków and Zakopane.
 
 | Route | Days | Months | Effort | Cost per day (1, 2, 4 people) |
 |---|---|---|---|---|
 | `pl-cracovia-a-piedi`, Kraków and the salt mine | 4 | all | 1 | 90, 60, 60 |
 | `pl-cracovia-zakopane-inverno`, Kraków and Zakopane | 6 | December to March | 2 | 90, 60, 60 |
-| `pl-cracovia-zakopane-calma`, Kraków, the mine and Zakopane | 7 | April to November | 2 | 100, 60, 60 |
+| `pl-cracovia-zakopane-calma`, Kraków, the mine and Zakopane | 7 | April to November | 2 | 100, 70, 70 |
 | `pl-cracovia-valli-tatra`, Kraków and three valleys of the Tatra | 8 | June to October | 3 | 90, 60, 60 |
 
 Answers with no trip, today and once it is offered: cold and low budget 27% to 17%, cold in April 28% to 16%, cold in October 20% to 17%, all together 6.5% to 4.9%.
 
-**Why the id is not in `indice.json`: these lines have no official page.** The texts state no figure for them and say what to check and what to do instead, but a traveller needs them:
+**Second check, 25 December 2026, by another chat with fresh eyes.** The id was added to `indice.json` on the branch: every open line below is said plainly in the texts, with what to do instead. Publishing is the choice of the coordinating chat.
 
-| Still open | Why |
+Corrected, the most serious first:
+1. **Way back from the two long valleys.** It was one line inside a warning. Now the taxi there and the taxi back are two rides in the programme, to be booked, price to check, in the list "Che cosa prenotare". No sure way back = no walk.
+2. **Storms.** The park says June and July, around midday; we said "in the afternoon" and started at 9:00. Now 8:00 (Strążyska 9:00), and turn back when the sky darkens.
+3. **Kraków gorge.** After the ladder the trail is one-way and goes through a dark cave: the text says to stop before the ladder.
+4. **Avalanches.** "The park does not close trails" was too absolute: three high stretches are closed from 1 December to 15 May, and an open trail is not a safe one.
+5. **October.** Snow and ice can be there on low trails too: a line, small crampons in the suitcase, and "stay in town" without them.
+6. **Honest length.** The two long days are called whole days. Effort stays 3 (easy ground, like `es-paisaje-lunar`). Strążyska: the 4 km of road from the centre, and back, are now said.
+7. **Plan for a bad day:** the park's own centre in Zakopane (ul. Chałubińskiego 42a, Monday to Saturday, free exhibition booked online) instead of Villa Koliba. Bears and stream water: one line, from the park.
+8. **St Mary's:** 10 zloty (it was "not found"); the altar opens at 11:50 Monday to Saturday only, on Sundays it is open all day.
+9. **Kazimierz:** the Jews of Kraków were forced to move there after the fire of 1494; "side by side for centuries" was too kind. Old Synagogue: "one of the oldest", a museum since the end of the fifties.
+10. Frost, fog and Christmas no longer appear in summer trips. Slovakia is on the map: it had the colour of the sea.
+
+**Still open. The app says all of them:**
+
+| Still open | Why, and what the text says |
 |---|---|
-| Hours of the SKA1 train, airport-Kraków-Wieliczka (all routes; to the mine in two) | The site of Koleje Małopolskie and the national timetable are closed to this network. The airport page gives line and price, not the hours. The 15:00, 13:00, 09:00 and 13:15 in the programme are plans, not departures |
-| Price and hours of the Wieliczka mine | On its site they depend on the day and come from `api.kopalnia.pl`, not opened. No `open`, no price: the app says "to be checked". The last price seen was 143 zloty (Wikivoyage, November 2025): it would add about 8 euros a day to the 4 day route |
-| Rides to the valleys Kościeliska (8 km) and Chochołowska (11 km) | The park says that both have a bus stop; no timetable read. The text says a taxi booked the day before through the hotel, and the Strążyska valley on foot if there is none. No price for the taxi |
-| Is Villa Koliba closed for works? | The coordinating chat saw in a web search that it may be closed for a year; no dates and no official page read (muzeumtatrzanskie.pl and zakopane.pl are closed to this network). So it is a stop **from outside only**: no entry time, no ticket, and the text says that the front may be covered. It is still the cover of the winter route, our only winter photo. If the front is covered, both need another place |
-| Price of St Mary's and the cemetery | Not on the pages read |
+| Hours of the SKA1 train | The site of Koleje Małopolskie is closed to this network. The times in the programme are called indicative; buses 209, 300, 902 and 304, or a taxi, are the other way |
+| Price and hours of the Wieliczka mine | They depend on the day, `api.kopalnia.pl` not opened. The last price seen was 143 zloty (Wikivoyage, November 2025): about 8 euros a day more on the 4 day route |
+| Buses to the valleys, price of the taxi | The park names the stops (`/cep-koscieliska`, `/turystyka-piesza`, trail page of the Chochołowska). No timetable read |
+| Is Villa Koliba closed for works? | Two more wide searches: no page says open or closed. It stays a stop from outside only, and the cover of the winter route |
+| Szwagropol after 10 January 2027 | The two buses we use run every day on the timetable read, which ends there. The text says it |
+| Castle on 26 December, 1 and 6 January | Not on the pages that opened today: "to be checked". 24 and 25 December closed: read |
+| Tower of St Mary's, hours of huts, tea house, wooden church, stalls, price of the cemetery | Not read, or two sources disagree (tower: May or June) |
 
-If the coordinating chat accepts them as they are written, add the id, run `foto-leggere.py`, `build.ps1` and the tests: with the id in the list they all pass (below).
+**For the new keys, not used here because the task said they were not on `main`. They are now:** `closed_dates` for Wieliczka 25 December; for the Old Synagogue 31 December and 1 January. The Old Synagogue is also closed on the second Thursday of the month: no key for that. Today all this is in the warnings. `before` for Christmas and New Year: "La spesa si fa entro la mattina del 24" needs a source first.
+
+**Request to the app chat (small):** a link with `both_ways` and `book_ahead`, used there and back **on the same day**, gives two rows with the same id in the list of things to book (`p-<day>-<link>`, `componi.js`). `prova-componi` finds it ("todo doppi"). Here we got round it with two links, `pl-taxi-…` and `pl-taxi-…-ritorno`.
 
 **Read on official pages, 25 December 2026, and corrected** (addresses in `sources`):
-- Park, tpn.gov.pl: ticket 11 zloty; night ban (dusk to dawn March to November, 22:00 to 5:00 December to February); dogs; trails are not closed for avalanches; length, time and altitude of the trails. Rescue 985 and +48 601 100 300, topr.pl; bulletin lawiny.topr.pl. All now in "good to know", in the emergency numbers and in the places.
+- Park, tpn.gov.pl: ticket 11 zloty; night ban (dusk to dawn March to November, 22:00 to 5:00 December to February); dogs; trails are as a rule not closed for avalanches; length, time and altitude of the trails. Rescue 985 and +48 601 100 300, topr.pl; bulletin lawiny.topr.pl. All now in "good to know", in the emergency numbers and in the places.
 - Bus, szwagropol.pl: 10:50 to Zakopane and 11:25 back, both on the timetable of December 2026; 37 zloty; no buses on 25 December and Easter Sunday; fewer on the other holidays. The routes now use these two departures. The timetable will change: the text says so.
 - Airport train: 20 zloty; buses 209 and 300, night 902 (a guide said 208). City ticket 20 zloty for 24 hours, zone I.
 - Mine: 3.5 km (not 2), about 800 steps, bag 20 x 20 x 35 cm, Italian tours only bought before, closed on 25 December.
-- Wawel: hill from 6:00 to dusk; exhibitions closed 24 and 25 December and 1 January. "Closed on 11 November" was not found on any page: taken out.
+- Wawel: hill from 6:00 to dusk; exhibitions closed 24 and 25 December. "Closed on 11 November" was not found on any page: taken out.
 - krakow.travel: hours and prices of the cathedral (church free), St Mary's hours, Collegium Maius courtyard, Barbican and walls, dragon's cave, Old Synagogue, Remuh, Tempel, Schindler's factory, St Adalbert. Towers of 81 and 69 metres; "eight gates" taken out; the bell is "more than ten tons" (11 on this site, 13 in the guides).
 
 **The route with the valleys.** Strążyska (on foot from the town), Kościeliska (14 km, 5 hours) and Chochołowska (15 km, 4 and a half hours): lengths, times and altitudes are of the park. For Strążyska the park gives the time only for the long loop: the two and a half hours are ours, and the text says so. The climbs of 160, 300 and 240 metres are our subtraction of its altitudes. Every valley day has an alternative in the town, and the two long days have `over_limit`. June to October: the park keeps the high connecting trails closed until 15 May, and October can already have snow. No mountain trail in the winter route.
@@ -883,13 +901,13 @@ If the coordinating chat accepts them as they are written, add the id, run `foto
 
 **Closed to this network, not got around:** hzs.sk, tanap.sk, majerbus.pl, gov.pl, Koleje Małopolskie, portalpasazera.pl, rozklad-pkp.pl, muzeumtatrzanskie.pl, zakopane.pl, pkl.pl, kopalnia.pl, muzeumkrakowa.pl, mnk.pl, mpk.krakow.pl, auschwitz.org, ambvarsavia.esteri.it. Wikipedia answered 429: stopped.
 
-**For the second check:**
+**Not solved by the second check:**
 1. The open lines of the table above.
-2. Polish winter school holidays: no official page, so no dates; the text says to ask the hotel. Corpus Christi is in `good_to_know` without a date. Holidays are from Rough Guides, Routard and gov.uk.
+2. Polish winter school holidays: web searches agree on 18 January to 28 February 2027 (Małopolska 15 to 28 February), but no page could be opened, so no dates; the text says to ask the hotel. Corpus Christi is in `good_to_know` without a date. Holidays are from Rough Guides, Routard and gov.uk.
 3. Climate of Kraków: from Wikivoyage, years not given. In April the average maximum is 15.8, just under the limit of 16 for "cold": a newer table could change the answer. The three routes that sleep in Zakopane have their own `climate` (1991-2020, table on Wikipedia).
 4. History and descriptions still rest on guides and Wikipedia. Position of the wooden church, the cemetery and the market in Zakopane, of the theatre, St Adalbert, Plac Nowy and via Floriańska: placed by us on the right street with OSRM. The starts of the three valleys come from the GPS tracks of the park.
 
-**Cost per day:** beds and food are weak (guides, no month): see `COSTI.md`. The mine, St Mary's and the taxis count as zero, so the real figure is higher.
+**Cost per day:** beds and food are weak (guides, no month): see `COSTI.md`. The mine and the taxis count as zero, so the real figure is higher.
 
 **Safety:** one sober line on the shooting of November 2026 in Kraków, from gov.uk.
 
@@ -900,7 +918,7 @@ If the coordinating chat accepts them as they are written, add the id, run `foto
 - Do not share: sinava, kalakeli, yvonneoelsner, alessandrorossini, kh-67, anselmoportes, lopamudrabarman, dayseraph, peterolthof, adamnowak, polandmfa, ntrinkhaus, bazylek, mikebertino90, photoshopnogo.
 - Winter photos: only Villa Koliba (January 2009), the cover of the winter route.
 
-**Tests on 25 December 2026, with the `main` of that day merged:** `build.ps1` with nothing refused. With the id in `indice.json` / without it, as pushed: `prova-componi.js` alone 176 of 176 / 172 of 172; `prova-abbina.js` 32 of 32; `prova-voli.js` 136 of 136 / 128 of 128; `prova-costi.js` 18 of 18; `prova-pagine.js` 57 of 57 / 56 of 56; `prova-google.js` 34 of 34; `prova-trasloco.js` 27 of 27; `prova-vecchi.js` 4 of 4; `prova-scambi.js` 16 of 16. With the id, the four routes at 390x844 in each of their months (29 trips, five pages each): no error, nothing wider than the screen. Looked at: the first screen of all 29, the whole programme of the valley route in October; in dark mode the programme, map, info and SOS; the book up to chapter VII. Not looked at: the PDF, a real phone.
+**Tests of the second check, 25 December 2026, `main` 55dfbf7 merged, id in `indice.json`:** `build.ps1` with nothing refused; `prova-componi.js` alone 176 of 176; `prova-abbina.js` 32 of 32; `prova-voli.js` 138 of 138; `prova-costi.js` 18 of 18; `prova-pagine.js` 57 of 57; `prova-google.js` 34 of 34; `prova-trasloco.js` 27 of 27; `prova-vecchi.js` 4 of 4; `prova-scambi.js` 16 of 16. The four routes at 390x844 in each of their months (29 trips, five pages each): no error, nothing wider than the screen. Looked at: the first screen of all 29; the PDF of the valley route in October, all ten pages (the one of the winter route was made, not read); the programme of both in dark mode; the book up to chapter IV, light and dark; the map. All 26 photos looked at, ten Flickr licences read again. Not looked at: a real phone, the live interactive map.
 
 ## Next
 
