@@ -321,7 +321,7 @@
       // Le corse comprese in una tessera: quale, e in quali giorni serve
       ...[...passaggi.filter(x => x.l.cost_eur === 0 && x.l.cost_note && !x.l.takes_car).reduce((m, x) => { const t = biglietto(x.l); return m.set(t, (m.get(t) || new Set()).add(x.i + 1)); }, new Map())].map(([t, g], k) => ['tessera' + (k || ''), 'Biglietti dei mezzi', `${Maiu(t)}. Le corse sono ${g.size > 1 ? 'nei giorni' : 'nel giorno'} ${O.elenco([...g].map(String))}.`, { q: 'fine' }]),
       ...tutte.filter(b => b.guide || b.book_ahead || conData(b)).map(b => ['g-' + b.id, `Prenotare${b.guide ? ' la guida' : ''}: ${b.name}`, `Si va ${con('il', giorno(dentro.get(b.id)))}` + (b.optional ? ', se la fate' : ''), entro(b, dentro.get(b.id), 'dopo')]),
-      ...(Object.keys(ignoto).length ? [['verifica', 'Controllare i dettagli che mancano', Object.entries(ignoto).map(([k, L]) => `${Maiu(k)}: ${[...L].join(', ')}.`).join(' '), { q: 'fine' }]] : []),
+      ...(Object.keys(ignoto).length ? [['verifica', 'Controllare i dettagli che mancano', Object.entries(ignoto).map(([k, L]) => `${Maiu(k)}: ${A.conRitorno(D, passaggi, L).join(', ')}.`).join(' '), { q: 'fine' }]] : []),
       ['rete', 'Aprire il viaggio su ogni telefono', 'Una volta, con la rete: poi programma, storie e foto si leggono anche dove non c\'è segnale', { q: 'fine' }]
     ];
 
