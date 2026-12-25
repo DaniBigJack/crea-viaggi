@@ -19,6 +19,49 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
+## Western Norway without a car (branch `claude/norvegia-treno`, 25 December 2026, not published)
+
+Three routes with `vehicle` `public` in `norvegia-occidentale`, May to September. Places already online keep their id, text and driving times.
+
+| Route | Days | Airports | Effort | Nights | Cost per day, 1 / 2 / 4 people (May and Sept; Jun to Aug) | Total for one of two |
+|---|---|---|---|---|---|---|
+| `no-treno-bergen-flam` | 5 | BGO | 1 | Bergen 2, Flåm 1, Bergen 1 | 220 / 160 / 160; 250 / 170 / 170 | 780; 850 |
+| `no-stavanger-bergen-flam` | 8 | SVG, BGO | 3 | Stavanger 3, Bergen 1, Flåm 2, Bergen 1 | 220 / 160 / 160; 250 / 170 / 170 | 1,200; 1,300 |
+| `no-fiordi-senza-fretta` | 10 | SVG, BGO | 3 | Stavanger 3, Bergen 2, Flåm 3, Bergen 1 | 220 / 150 / 150; 250 / 170 / 170 | 1,500; 1,700 |
+
+- **New:** base `stavanger`; 5 `hubs`; 9 rides; 5 places (`no-stegastein-bus`, `no-gamle-stavanger`, `no-preikestolen-bus`, `no-brekkefossen`, `no-otternes`; the first and third are the same places as the ones for cars, with times and text for the bus); 3 photos from Flickr (CC BY 2.0 and CC BY-SA 2.0), looked at one by one; 3 chapters; quiz, facts and missions; `prices.local`.
+- **Day 2 never has a ride with a fixed time.** With a landing after midnight the rest rule takes it away: `prova-voli` showed it. The last night is always in Bergen.
+- **Missing prices, not counted, and the texts say so:** the train Bergen-Myrdal (Vy shows it only while booking; resellers say 240 to 520 NOK), the airport bus of Stavanger, the tour of Otternes.
+- **The edge of 150 euros:** the 10 day trip for two in May and September comes out at 154 before rounding; the app rounds to 150 and calls it medium. With the train to Myrdal it is above 150. The app counts a missing price as zero.
+
+**Uncertain, to check in spring 2027:**
+- Read for summer 2027: trains (Vy, R40 and Flåm railway), boats and buses of Norway's best. **Not out yet:** bus to Preikestolen, Kystbussen (exact times only in its planner), bus 925 to Steinsdalsfossen (timetable of 2026, it says 8:25 from 22 June to 9 August and 8:55 otherwise: the plan has 8:25, so nobody misses it). The texts say it.
+- First and last airport bus of Stavanger: not known, so the ride has no `runs`.
+- The bed of Stavanger (159 and 169 euros) comes from one earlier reading of a travel site; not opened again. Weak.
+- The months of the guided tour at Otternes are not on its page.
+- Coordinates of Brekkefossen and Otternes: from the results of a web search where two or more sites agree, not from an official page. The two bus stops were placed by hand near the road.
+- Fløyen, already online, not changed: `no-floyen` is open 09:00 to 18:30 in our data, the official page says until midnight. Ours is only stricter.
+- The `text` of the destination says "Un viaggio in auto". No longer true with these routes. Not changed: online text.
+
+**Left out:** the night ship and Geiranger. Missing for them: fares from port to port and sailing days of Havila and Hurtigruten; bus Ålesund-Hellesylt, times and fare; summer boats Hellesylt-Geiranger (suspended since September 2026 in our data, but a price sheet of 2026 exists); day ticket of Ålesund. Ulriken: no official price and no free photo of the cable car. Undredal: no free photo.
+
+**Sites that did not open, useful in the allowed list:** `www.pulpitrock.no` and `gofjords.com` (bus to Preikestolen), `www.flybussen.no` (Stavanger airport: price, first and last bus).
+
+**Requests to the app chat:**
+1. **`strumenti/prova-componi.js`, one check fails because of this branch.** Its table `CITTA` has `SVG: null`: it was written when nobody slept in Stavanger. Now `no-stavanger-bergen-flam` does, and the app correctly says "Dall'aeroporto alla città: Stavanger". Not changed here. Tried on a copy outside the repository: when the base has the same name as the airport, expect that name before looking in the table. With that, all checks pass.
+2. The warning on tickets says "Treno da Bergen a Stazione di Myrdal": the hub needs an article, or a short name.
+
+**Searches with "Solo viaggi senza auto"**, 2,475 combinations of answers a month, without a trip, before and after:
+
+| | May | June | July | August | September |
+|---|---|---|---|---|---|
+| `main` | 512 | 828 | 1,001 | 1,001 | 860 |
+| with these routes | 347 | 747 | 864 | 861 | 725 |
+
+June to September: from 3,690 to 3,197 of 9,900 (37.3% to 32.3%). With mild weather only: from 873 to 773 of 3,300.
+
+**Checks:** with `main` `2d53027` merged. `build.ps1` refuses nothing; `prova-componi` 200 of 201 (request 1), `prova-abbina` 32 of 32, `prova-voli` 170 of 170, `prova-costi` 18 of 18, `prova-pagine` 61 of 61, `prova-google` 34 of 34, `prova-trasloco` 27 of 27, `prova-vecchi` 4 of 4, `prova-scambi` 27 of 27. The three trips at 390x844 in each of their five months with the switch on, and the car trips `no-bergen-e-flam` and `no-fiordi-piano` in July: no page errors, nothing wider than the screen. The live map was not seen, only the drawn one.
+
 ## Tenerife without a car (online since 25 December 2026)
 
 Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, all months, Tenerife only. Old places, rides and routes are the same, except the texts on Anaga (below).

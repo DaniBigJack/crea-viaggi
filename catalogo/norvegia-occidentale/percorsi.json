@@ -1429,7 +1429,7 @@
     {
       "id": "no-stavanger-bergen-flam",
       "name": "Dal Pulpito al fiordo stretto, senza auto",
-      "text": "Otto giorni in autobus, treno e battello, da maggio a settembre: le case bianche di Stavanger, la salita al Preikestolen, il pullman che prende due traghetti fino a Bergen e due notti in fondo al fiordo, a Flåm. Al costo vanno aggiunti l'autobus dall'aeroporto e il treno Bergen-Myrdal: i loro prezzi si vedono solo quando si prenota.",
+      "text": "Otto giorni in autobus, treno e battello, da maggio a settembre: le case bianche di Stavanger, la salita al Preikestolen, il pullman che prende due traghetti fino a Bergen e due notti in fondo al fiordo, a Flåm. Al costo vanno aggiunti l'autobus dall'aeroporto e il treno Bergen-Myrdal: questi prezzi non li abbiamo trovati, si vedono prenotando.",
       "photo": "preikestolen",
       "months": [
         5,
@@ -1596,7 +1596,7 @@
     {
       "id": "no-fiordi-senza-fretta",
       "name": "Fiordi senza auto e senza fretta",
-      "text": "Dieci giorni in autobus, treno e battello, da maggio a settembre: Stavanger e il Preikestolen, Bergen con la cascata dietro cui si cammina, e tre notti a Flåm, per aspettare il cielo giusto sul fiordo. Al costo vanno aggiunti l'autobus dall'aeroporto, il treno Bergen-Myrdal e la visita a Otternes: i loro prezzi non sono pubblicati.",
+      "text": "Dieci giorni in autobus, treno e battello, da maggio a settembre: Stavanger e il Preikestolen, Bergen con la cascata dietro cui si cammina, e tre notti a Flåm, per aspettare il cielo giusto sul fiordo. Al costo vanno aggiunti l'autobus dall'aeroporto, il treno Bergen-Myrdal e la visita a Otternes: questi prezzi non li abbiamo trovati.",
       "photo": "naeroyfjord",
       "months": [
         5,
@@ -1683,7 +1683,7 @@
           "stops": [
             {
               "link": "no-bus-bergen-steinsdal",
-              "at": "08:55"
+              "at": "08:25"
             },
             {
               "block": "no-steinsdalsfossen",

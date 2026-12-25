@@ -373,7 +373,7 @@
       "cost_eur": 7.34,
       "cost_note": "78 NOK a tratta, due zone, con la tariffa Skyss di novembre 2026.",
       "operator": "Skyss, linea 925",
-      "text": "La linea 925 va dalla stazione degli autobus di Bergen alla cascata e al paese di Norheimsund, sull'Hardangerfjord, in circa un'ora e mezza. Con l'orario 2026 c'è alle 8:55 e alle 11:55 tutti i giorni; dal 22 giugno al 9 agosto alle 8:25 e alle 11:25. Per tornare, da Norheimsund parte tutti i giorni alle 11:00 e alle 13:00, e più tardi.",
+      "text": "La linea 925 va dalla stazione degli autobus di Bergen alla cascata e al paese di Norheimsund, sull'Hardangerfjord, in circa un'ora e mezza. Nel 2026 parte alle 8:55, ma dal 22 giugno al 9 agosto alle 8:25: qui si va alla stazione per le 8:25, così non si sbaglia. Per tornare, da Norheimsund parte tutti i giorni alle 11:00 e alle 13:00, e più tardi.",
       "warning": "L'orario dell'estate 2027 non è ancora uscito: prima di partire si guarda skyss.no. Se le ore sono cambiate si prende la corsa più vicina, oppure si resta a Bergen.",
       "sources": [
         "https://www.skyss.no/globalassets/reise/rutetabellar/buss/haustruter/hardanger-og-voss/925.pdf",

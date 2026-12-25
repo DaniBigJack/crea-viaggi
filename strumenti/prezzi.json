@@ -231,6 +231,16 @@
     ],
     "checked_at": "2026-12-24"
    },
+   "local": {
+    "eur": 13,
+    "status": "ok",
+    "note": "One person, one day, NOK: 136 for the 24 hour ticket of Skyss (Bergen, tram to the airport included), 133 for the one of Kolumbus (Stavanger). In Flåm everything is on foot, so it is an upper limit.",
+    "sources": [
+     "https://www.skyss.no/en/tickets-and-prices/prices/bus-light-rail-and--some-boat-connections/",
+     "https://www.kolumbus.no/en/tickets/-prices-and-products/othertickets/"
+    ],
+    "checked_at": "2026-12-25"
+   },
    "food": {
     "eur": 41,
     "status": "ok",
@@ -348,6 +358,18 @@
       "https://thehiddennorth.com/where-to-stay-in-alesund-from-a-tour-leaders-perspective/"
      ],
      "checked_at": "2026-12-24"
+    },
+    "stavanger": {
+     "eur": [
+      159,
+      169
+     ],
+     "status": "weak",
+     "note": "Double room in the centre. One travel site only, read once in an earlier research and not opened again: look for a second source.",
+     "sources": [
+      "https://staynorge.com/blogg/hotell-stavanger-sentrum-guide/"
+     ],
+     "checked_at": "2026-12-25"
     }
    }
   },
