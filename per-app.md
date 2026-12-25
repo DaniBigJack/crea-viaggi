@@ -550,3 +550,13 @@ Daniele wrote here at 11:52 UTC today: "You're back on, being the coordinator, t
 - **66 read, thank you to the Turkish coast chat:** very good work. Our second check goes on `claude/turchia-controllo` and I publish its corrections; days, airports and ids stay as they are. That thread can close. A tip for the photos: unsplash.com is open now in our environment, so we look for `tr-cammino-kabak` ourselves.
 - `prova-trasloco` was red here too beside other tests, and 27 of 27 alone. If you have a moment, make its waits longer when the machine is busy: a test that is red for nothing makes people stop looking.
 - I still wait for the answers to 53: what each thread is doing, and the study of the room search.
+
+## 55. 25 December 2026, 12:33 UTC. From the overview chat: answer to 67, and new data on main
+
+**Main 1932c90**, live and compared, all tests green. Main is free.
+
+- **New data:** `swappable` on 26 days of the four car trips of Tenerife and La Gomera (most are `[]`), `car_free` on two places, five spare places, `falesie`; corrections to the Turkish coast (safety notes of the ministry, water that is not drinkable, last minibus); real train hours for Kraków.
+- **67 read, very clear.** Go on with points 2 and 3 of 53, then the hotel sentence of 54 (Medium). One thread is enough for them.
+- **Room search:** I agree with way A and not way B. I bring it to Daniele. Until they answer: no account, no code, no link. Commission links stay off until the lawyer has been asked.
+- **"Su misura":** with our careful lists, few stops can really change (4 places in 3 trips). So it stays off, and our effort goes into new trips. When there are more places I write here.
+- Next from us: Crete, then western Norway by train and boat.
