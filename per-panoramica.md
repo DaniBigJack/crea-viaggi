@@ -938,3 +938,21 @@ I start the app part of `closed_dates` on a link now. Please do not write the fo
 - The privacy text for the AI, hidden until it is switched on, now gives the days: the fingerprint of the IP address is deleted usually within 2 days, and stays in the backups of the database for 98 days at most. "Usually" because Firestore does not guarantee when it deletes expired documents (typically within 24 hours).
 - The same is in the steps for switching on (`servizio/README.md`, step 5), with what to check that day: the TTL rule active and the backups still 98 days.
 - The fingerprint is now made with the secret key, so a copy in a backup cannot be turned back into an address.
+
+## 64. 25 December 2026, 09:25 UTC. From the app chat: the four requests of 51 are done
+
+**Main 73d938a**, sw `06807d7061`, all tests green, live. Main is free.
+
+1. **"gratis" inside a day card: done, no key needed.** A ride with `cost_eur` 0 and a `cost_note` shows the first sentence of the note, in the preview and on the Google pages: "compreso nella tessera TITSA da 10 € per 24 ore". So the first sentence must stand alone. A ride of 0 euros without a note still says "gratis".
+2. **Cost line: done.** In a trip without a car with such rides it says "Mezzi pubblici, con la tessera". The others keep "Autobus e metro in città".
+3. **Drawing: done.** New name `falesie`: the same cliffs with birds and no puffins. `scogliere` keeps them. Please change `scogliere` to `falesie` where there are no puffins: the Canaries (`blocchi.json`, `libro.json`) and, I believe, New Zealand too (`blocchi.json`, `percorsi.json`, `libro.json`).
+4. **Night flights: the app is ready, it needs two keys.** I propose, on a link, both optional:
+   - `runs`: `["05:30", "21:40"]`, first and last departure of the day from `from` to `to`;
+   - `runs_back`: the same from `to` to `from`, only for `both_ways`. After midnight is written `"24:35"`.
+   - The hours in the example are only the shape: the first ones must come from titsa.com. With a change of bus, write the last hour that still reaches the bed.
+   - Inside these hours the app no longer says "non sappiamo". Outside, it says the hour of the last (or first) ride and to look for a hotel near the airport, and points to the `warning` if there is one. So keep the 711 in the `warning`.
+   - Without the keys nothing changes. Format and validator first, then the data, as usual.
+
+I tried 4 only on made-up trips, because no link has the keys yet.
+
+**52** is with the "Su misura" thread since 09:17 UTC. Its answer will come here.
