@@ -90,14 +90,14 @@
    "block": "gr-agios-nikolaos"
   },
   {
-   "q": "Che cosa fu Spinalonga nel Novecento?",
+   "q": "Che cosa resta a Elounda, tra gli ulivi?",
    "o": [
-    "Un casinò",
-    "Un lebbrosario",
-    "Una scuola"
+    "Vecchi mulini a vento",
+    "Un faro egiziano",
+    "Un teatro romano"
    ],
-   "a": 1,
-   "x": "Un lebbrosario, fino al 1957.",
+   "a": 0,
+   "x": "Qualche vecchio mulino a vento di pietra.",
    "block": "gr-elounda"
   },
   {
@@ -200,17 +200,6 @@
    "block": "gr-fortezza"
   },
   {
-   "q": "Che cosa esplose ad Arkadi nel 1866?",
-   "o": [
-    "Un vulcano",
-    "La polveriera",
-    "Una nave"
-   ],
-   "a": 1,
-   "x": "La polveriera, per non arrendersi.",
-   "block": "gr-arkadi"
-  },
-  {
    "q": "A che cosa servivano i neoria di Chania?",
    "o": [
     "A costruire e riparare le galee",
@@ -256,10 +245,6 @@
   {
    "block": null,
    "text": "Nel 2027 la Pasqua ortodossa è il 2 maggio: quella cattolica è più di un mese prima."
-  },
-  {
-   "block": null,
-   "text": "Quasi ogni casa ha un pannello solare sul tetto: serve a scaldare l'acqua."
   },
   {
    "block": "gr-cnosso",
@@ -357,7 +342,7 @@
   },
   {
    "block": "gr-kritsa",
-   "solo": "Trova un santo con un'espressione buffa."
+   "solo": "Trova sui muri una storia che conosci già."
   },
   {
    "block": "gr-agia-galini",
@@ -390,10 +375,6 @@
   {
    "block": "gr-fortezza",
    "solo": "Dai bastioni, indica dove sta la spiaggia più lunga."
-  },
-  {
-   "block": "gr-arkadi",
-   "team": "Un minuto di silenzio davanti alla facciata."
   },
   {
    "block": "gr-chania-porto",

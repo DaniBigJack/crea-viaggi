@@ -89,8 +89,9 @@
     25.1803
    ],
    "before_min": null,
-   "to_town": "L'aeroporto è vicino alla città: in centro si va con l'autobus di città (linea 1) o in taxi. La stazione degli autobus per Rethymno, Chania e la costa sud è vicino al porto. Se si arriva tardi conviene il taxi.",
+   "to_town": "L'aeroporto è vicino alla città: in centro si va con un autobus di città (linee 5, 6, 10, 11 e 12: si chiede all'autista dove ferma) o in taxi. La stazione degli autobus per Rethymno, Chania e la costa sud è vicino al porto. Se si arriva tardi conviene il taxi.",
    "sources": [
+    "https://astiko-irakleiou.gr/",
     "https://en.wikivoyage.org/wiki/Heraklion"
    ],
    "checked_at": "2026-12-25"
@@ -307,10 +308,11 @@
    "before": "Domani è Venerdì santo: la spesa si fa oggi e si controllano gli orari degli autobus.",
    "from": "2027-04-30",
    "to": "2027-05-03",
-   "text": "È la festa più importante in Grecia: nel 2027 la Pasqua è il 2 maggio. Dal Venerdì santo al lunedì musei, palazzi e negozi possono chiudere o cambiare orario, e gli autobus possono essere meno. In questi giorni non si mette Cnosso, e l'alloggio si prenota molto prima.",
+   "text": "È la festa più importante in Grecia: nel 2027 la Pasqua è il 2 maggio. Quel giorno i musei statali sono chiusi; il Venerdì e il Sabato santo hanno orari diversi, il lunedì di solito aprono. Gli autobus seguono un orario di festa, con meno corse. L'alloggio si prenota molto prima.",
    "sources": [
     "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/greece.py",
-    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml"
+    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml",
+    "https://archaeologicalmuseums.culture.gov.gr/el/museum/5df34af3deca5e2d79e8c157"
    ],
    "checked_at": "2026-12-25"
   },
@@ -318,11 +320,12 @@
    "name": "Primo maggio",
    "from": "05-01",
    "to": "05-01",
-   "text": "È festa nazionale: palazzi, musei e negozi possono essere chiusi e gli autobus possono avere un altro orario. È un buon giorno per il mare o per i vicoli. Se cade nei giorni di Pasqua, la festa si può spostare di qualche giorno.",
+   "text": "È festa nazionale: i musei statali sono chiusi, i negozi spesso anche, e gli autobus seguono un orario di festa. È un buon giorno per il mare o per i vicoli.",
    "before": "Domani è festa: si controllano oggi gli orari di musei e autobus.",
    "sources": [
     "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/greece.py",
-    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml"
+    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml",
+    "https://archaeologicalmuseums.culture.gov.gr/el/museum/5df34af3deca5e2d79e8c157"
    ],
    "checked_at": "2026-12-25"
   },
@@ -330,10 +333,11 @@
    "name": "Lunedì di Pentecoste 2027",
    "from": "2027-06-21",
    "to": "2027-06-21",
-   "text": "In Grecia è un giorno di festa per molti: uffici e alcuni negozi possono essere chiusi, e gli autobus possono avere un altro orario. Si controlla prima.",
+   "text": "In Grecia è un giorno di festa per molti: uffici e alcuni negozi possono essere chiusi, e gli autobus seguono un orario di festa. I musei statali sono aperti.",
    "sources": [
     "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/greece.py",
-    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml"
+    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml",
+    "https://archaeologicalmuseums.culture.gov.gr/el/museum/5df34af3deca5e2d79e8c157"
    ],
    "checked_at": "2026-12-25"
   },
@@ -341,11 +345,12 @@
    "name": "Festa del 28 ottobre",
    "from": "10-28",
    "to": "10-28",
-   "text": "È la festa nazionale del «No» del 1940. Negozi e uffici chiudono, musei e autobus possono cambiare orario: si controlla prima.",
+   "text": "È la festa nazionale del «No» del 1940. Negozi e uffici chiudono e gli autobus seguono un orario di festa. I musei statali invece sono aperti, e quel giorno si entra gratis.",
    "before": "Domani è festa nazionale: la spesa si fa oggi.",
    "sources": [
     "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/greece.py",
-    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml"
+    "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/GR.yaml",
+    "https://archaeologicalmuseums.culture.gov.gr/el/museum/5df34af3deca5e2d79e8c157"
    ],
    "checked_at": "2026-12-25"
   }
@@ -373,13 +378,13 @@
     6,
     9
    ],
-   "text": "In giugno e settembre di giorno ci sono in media 27-28 gradi, e nei palazzi c'è poca ombra: le visite si fanno la mattina, e nelle ore calde si sta al fresco."
+   "text": "In giugno e settembre di giorno ci sono in media 27-28 gradi, e nei palazzi c'è poca ombra: le visite si fanno la mattina, e nelle ore calde si sta al fresco. Con un caldo molto forte gli orari dei siti possono cambiare: si guarda la mattina stessa."
   },
   {
    "months": [
     10
    ],
-   "text": "In ottobre a Heraklion ci sono in media 24 gradi e il mare è ancora sui 23. Le giornate però si accorciano, e può piovere."
+   "text": "In ottobre a Heraklion ci sono in media 24 gradi e il mare è ancora sui 22-23. Le giornate però si accorciano, e può piovere."
   },
   {
    "months": [
@@ -409,7 +414,7 @@
     9,
     10
    ],
-   "text": "Prezzi e orari di palazzi e musei cambiano. Prima di decidere il giorno si guarda il sito ufficiale: quelli scritti nelle guide possono essere vecchi."
+   "text": "I biglietti di palazzi e musei sono aumentati da poco: le guide vecchie dicono cifre molto più basse. Quasi tutti i prezzi scritti qui vengono da guide del 2026, e prima di partire si controllano insieme agli orari."
   },
   {
    "months": [
@@ -420,6 +425,29 @@
     10
    ],
    "text": "In molte chiese e nei monasteri si entra con spalle e ginocchia coperte. Un foulard leggero nello zaino risolve tutto."
+  },
+  {
+   "months": [
+    4,
+    5
+   ],
+   "text": "Il 18 aprile e il 18 maggio nei musei e nei siti archeologici statali si entra gratis."
+  },
+  {
+   "months": [
+    9
+   ],
+   "text": "Nell'ultimo fine settimana di settembre nei musei e nei siti archeologici statali si entra gratis."
+  },
+  {
+   "months": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "text": "Sulla costa sud il mare va rispettato: con vento o onde si resta a riva, perché le correnti possono essere forti. Si entra dove c'è un bagnino, e si guarda la bandiera."
   }
  ],
  "packing": [
@@ -556,7 +584,7 @@
   "documents": "Passaporto o carta d'identità elettronica, validi. La carta d'identità di carta non vale più per l'espatrio dal 3 agosto 2026.",
   "visa": "Non serve: la Grecia è nell'Unione europea e in Schengen.",
   "health": "Nessuna vaccinazione obbligatoria. Si porta la tessera sanitaria europea e conviene un'assicurazione con spese mediche e rimpatrio. Contro le zanzare serve il repellente: c'è il virus del Nilo occidentale.",
-  "safety": "Nelle zone turistiche ci sono piccoli furti. Creta è una zona di terremoti, e d'estate ci possono essere incendi: si seguono le indicazioni delle autorità. Attenzione a scooter e quad a noleggio. Il campeggio libero è vietato. In inverno forti piogge possono allagare le strade.",
+  "safety": "Nelle zone turistiche e sui mezzi pubblici ci sono piccoli furti. Creta è una zona di terremoti, e d'estate ci possono essere grandi incendi: si seguono le indicazioni delle autorità, e l'app greca mySafetyPlan mostra i punti di raccolta. Sono possibili scioperi. Attenzione a scooter e quad a noleggio. Il campeggio libero è vietato. In inverno forti piogge possono allagare le strade.",
   "sources": [
    "https://www.viaggiaresicuri.it/find-country/country/GRC",
    "https://www.viaggiaresicuri.it/schede_paese/pdf/GRC.pdf"
