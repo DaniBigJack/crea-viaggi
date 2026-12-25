@@ -284,12 +284,13 @@
       "book_ahead": true,
       "operator": "Pulpit Rock Tours (Boreal)",
       "text": "L'autobus porta in circa 50 minuti dalla stazione degli autobus di Stavanger all'inizio del sentiero, passando sotto il mare. Nel 2026 ce n'erano 6 al giorno a maggio e da metà settembre, 9 al giorno d'estate. L'elenco di Fjord Norway ha una corsa alle 9:00 da maggio a settembre, senza dire di che anno. Il biglietto si compra solo in rete, prima; il ritorno con la stessa compagnia vale fino a quattro giorni.",
-      "warning": "Gli orari del 2027 non sono ancora usciti: quelli di questa giornata sono un'idea, e si sceglie la corsa quando si prenota, su pulpitrock.no. Le ore del ritorno qui non sono scritte: prima di salire a piedi si guarda quella dell'ultimo autobus. Se è tutto pieno c'è Go Fjords, che a maggio e settembre viaggia solo nel fine settimana.",
+      "warning": "Gli orari del 2027 non sono ancora usciti: quelli di questa giornata sono un'idea, e si sceglie la corsa quando si prenota, su pulpitrock.no. Le ore del ritorno qui non sono scritte: prima di salire a piedi si guarda quella dell'ultimo autobus. Se è tutto pieno c'è Go Fjords: parte da un'altra strada, Olav Vs gate 3, torna solo all'ora scritta sul biglietto e nel 2026, a maggio e settembre, viaggiava solo nel fine settimana.",
       "sources": [
         "https://preikestolen365.com/how-to-get-to-preikestolen/",
         "https://www.fjordnorway.com/en/transport/bus-to-preikestolen",
         "https://www.fjordnorway.com/en/transport/preikestolen-express-bus",
-        "https://www.fjordnorway.com/en/inspiration/transport-to-preikestolen"
+        "https://www.fjordnorway.com/en/inspiration/transport-to-preikestolen",
+        "https://gofjords.com/experiences/hiking/stavanger/preikestolen-express-bus-round-trip/"
       ],
       "checked_at": "2026-12-25"
     },

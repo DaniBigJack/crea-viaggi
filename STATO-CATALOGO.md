@@ -37,7 +37,7 @@ Three routes with `vehicle` `public` in `norvegia-occidentale`, May to September
 **Second check, with fresh eyes (25 December 2026).** Every new text, hour, price and warning was read again on its page, except the few in the list of uncertain things below; the bed prices were not read again. Trains, boats, shuttles, tram and prices of the rides match. Changed:
 - Train Bergen-Myrdal: tickets open 115 days before, not 120 (only the Flåm railway has 120); the 12:09 takes about 3 hours.
 - Stegastein: the timetable gives 20 minutes at the top. Our bus back is now 10:50 and 15:50, not 11:00 and 16:00.
-- Preikestolen: no 9:30 bus on any page. Now 9:00, in the list of Fjord Norway from May to September. Go Fjords runs only at weekends in May and September: said.
+- Preikestolen: no 9:30 bus on any page. Now 9:00, in the list of Fjord Norway from May to September. Go Fjords runs only at weekends in May and September, from another street, with a fixed hour for the return: said. Its page has no hours and no price, they are only in its booking calendar.
 - Kystbussen: "up to 14 a day" and "lane 4" were on no page: removed. The fast rides are sold only in advance: said.
 - Return ticket of the Flåm railway: only for who starts in Flåm.
 - `no-floyen`: starts from 08:00 to 21:30, not 09:00 to 18:30. The official page says 7:30 to midnight, 8:00 at weekends. Holidays can be shorter: it showed 9:00 to 20:00 for 25 December.
@@ -57,24 +57,24 @@ Three routes with `vehicle` `public` in `norvegia-occidentale`, May to September
 
 **Left out:** the night ship and Geiranger. Missing for them: fares from port to port and sailing days of Havila and Hurtigruten; bus Ålesund-Hellesylt, times and fare; summer boats Hellesylt-Geiranger (suspended since September 2026 in our data, but a price sheet of 2026 exists); day ticket of Ålesund. Ulriken: no official price and no free photo of the cable car. Undredal: no free photo.
 
-**Sites that did not open, useful in the allowed list:** `www.pulpitrock.no` and `gofjords.com` (bus to Preikestolen), `www.flybussen.no` (Stavanger airport: price, first and last bus).
+**Sites that did not open, useful in the allowed list:** `www.pulpitrock.no` (bus to Preikestolen), `www.flybussen.no` (Stavanger airport: price, first and last bus).
 
 **Requests to the app chat:**
-1. **`strumenti/prova-componi.js`, one check fails because of this branch.** Its table `CITTA` has `SVG: null`: it was written when nobody slept in Stavanger. Now `no-stavanger-bergen-flam` does, and the app correctly says "Dall'aeroporto alla città: Stavanger". Not changed here. Tried on a copy outside the repository: when the base has the same name as the airport, expect that name before looking in the table. With that, all checks pass.
+1. Done in `main`: the check on Stavanger in `prova-componi.js` accepts both answers.
 2. The warning on tickets says "Treno da Bergen a Stazione di Myrdal": the hub needs an article, or a short name.
-3. **A missing price counts as zero** in `costi.js`. A trip with tickets still "da verificare" can look cheaper than it is and fall into a lower band. Wish: with `senzaPrezzo` or a ride without a price, write "più di 160 €" instead of "circa 160 €", and near an edge use the higher band.
+3. **A missing price still counts as zero in the total and in the band** (`costi.js`). `main` now writes under the cost what is left out, by name: good, and it covers our train, airport bus and Otternes. Still open: near an edge, a trip with something left out should go in the higher band. Here the ticket of the museum does it, with little margin.
 4. Small wish: a drawing with a town of wooden houses and one with an old farm. Today the nearest ones are `arrivo` and `naeroy`.
 
 **Searches with "Solo viaggi senza auto"**, 2,475 combinations of answers a month, without a trip, before and after:
 
 | | May | June | July | August | September |
 |---|---|---|---|---|---|
-| `main` | 512 | 828 | 1,001 | 1,001 | 860 |
-| with these routes | 409 | 747 | 864 | 861 | 770 |
+| `main` | 211 | 415 | 1,001 | 1,001 | 450 |
+| with these routes | 138 | 371 | 864 | 861 | 395 |
 
-June to September: from 3,690 to 3,242 of 9,900 (37.3% to 32.7%). May and September gain less than before the second check, because the 10 day trip is no longer called medium.
+June to September: from 2,867 to 2,491 of 9,900 (29.0% to 25.2%). `main` has Crete now, so the numbers are lower than in the first version of this table. May and September gain a little less than before the second check, because the 10 day trip is no longer called medium.
 
-**Checks (second check):** with `main` `4c35fd7` merged. `build.ps1` refuses nothing; `prova-componi` 202 of 203 (request 1), `prova-abbina` 32 of 32, `prova-voli` 174 of 174, `prova-costi` 18 of 18, `prova-pagine` 64 of 64, `prova-google` 34 of 34, `prova-trasloco` 27 of 27, `prova-vecchi` 4 of 4, `prova-scambi` 27 of 27. The three trips at 390x844 in May, July and September, and two of them with the lowest effort: every day and section opened, no page errors, nothing wider than the screen. The live map was not seen: this network does not load it.
+**Checks (second check):** with `main` `ca7c691` merged. `build.ps1` refuses nothing; `prova-componi` 217 of 217, `prova-voli` in three parts 175 + 170 + 202, `prova-abbina` 34 of 34, `prova-costi` 18 of 18, `prova-pagine` 69 of 69, `prova-google` 34 of 34, `prova-trasloco` 28 of 28, `prova-vecchi` 4 of 4, `prova-scambi` 27 of 27. The three trips at 390x844 in May, July and September, and two of them with the lowest effort: every day and section opened, no page errors, nothing wider than the screen. The live map was not seen: this check does not load it.
 
 ## Crete (`creta`): online since 25 December 2026
 
