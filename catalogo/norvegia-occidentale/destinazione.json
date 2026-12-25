@@ -17,7 +17,7 @@
       "https://open.er-api.com/v6/latest/EUR"
     ]
   },
-  "text": "I fiordi della Norvegia occidentale: pareti di roccia a picco sull'acqua, cascate a bordo strada, ghiacciai, chiese di legno e strade che si arrampicano tra i monti. Un viaggio in auto, da maggio a settembre.",
+  "text": "I fiordi della Norvegia occidentale: pareti di roccia a picco sull'acqua, cascate a bordo strada, ghiacciai, chiese di legno e strade che si arrampicano tra i monti. Da maggio a settembre, in auto oppure in treno, autobus e battello.",
   "cover": "geirangerfjord",
   "categories": {
     "cascata": "Cascata",
@@ -183,7 +183,7 @@
         "sources": [
           "https://www.fjordnorway.com/en/transport/bus-to-preikestolen",
           "https://www.fjordnorway.com/en/transport/airport-shuttle-flybussen-stavanger",
-          "https://www.lifeinnorway.net/where-to-stay-in-stavanger/"
+          "https://preikestolen365.com/how-to-get-to-preikestolen/"
         ],
         "checked_at": "2026-12-25"
       }
@@ -235,7 +235,7 @@
       "bed": { "eur": [154, 193], "sources": ["https://www.bergen-trip.com/guides/bergen-travel-budget/", "https://www.nhoreiseliv.no/contentassets/cf0f3167a250470480a581f4eea6936e/hotelloversikten-1.-halvarsrapport-2026.pdf"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Centro, vicino alla stazione",
-        "why": "Bryggen, il porto e la funicolare sono a piedi, e l'auto resta ferma. Non ci sono zone poco sicure.",
+        "why": "Bryggen, il porto e la funicolare sono a piedi, e chi ha l'auto la lascia ferma. Non ci sono zone poco sicure.",
         "avoid": null,
         "parking": "In centro è vietato quasi dappertutto: si usa un garage, come il grande Bygarasjen, accanto alla stazione.",
         "busy": [5, 6, 7, 8, 9],
@@ -528,16 +528,18 @@
         5,
         6
       ],
-      "text": "A maggio e giugno le cascate sono al massimo, ma le strade più alte possono essere ancora chiuse per neve: Aurlandsfjellet, Trollstigen, Strynefjellet e Saudafjellet."
+      "text": "A maggio e giugno le cascate sono al massimo."
     },
+    { "months": [5, 6], "car": true, "text": "A maggio e giugno le strade più alte possono essere ancora chiuse per neve: Aurlandsfjellet, Trollstigen, Strynefjellet e Saudafjellet." },
     { "months": [7, 8], "text": "Luglio e agosto sono i mesi più affollati: i posti più famosi si vivono meglio la mattina presto. Battelli, treno e alberghi vanno prenotati per tempo." },
     {
       "months": [
         9,
         10
       ],
-      "text": "Da settembre le strade di montagna possono chiudere con la prima neve e molti orari estivi finiscono. Controllare sempre lo stato delle strade."
+      "text": "Da settembre molti orari estivi finiscono: le ore di treni, battelli e musei si ricontrollano prima di partire."
     },
+    { "months": [9, 10], "car": true, "text": "Da settembre le strade di montagna possono chiudere con la prima neve. Controllare sempre lo stato delle strade." },
     { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["no-geirangerfjord", "no-flydalsjuvet", "no-ornesvingen"], "text": "Il traghetto Geiranger-Hellesylt è sospeso dal 4 settembre 2026, fino a nuovo avviso. Il fiordo si vede con i battelli turistici." }
   ],
   "packing": [
@@ -567,12 +569,12 @@
     ],
     [
       "patente",
-      "Patente e carta di credito",
+      "Carta di credito, e la patente per chi guida",
       "Quasi tutto si paga con la carta, contanti quasi mai"
     ],
     [
       "power",
-      "Powerbank e cavo per l'auto",
+      "Powerbank e cavo",
       "Mappe offline sul telefono"
     ]
   ],

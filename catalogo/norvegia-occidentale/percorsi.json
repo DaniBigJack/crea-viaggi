@@ -1395,7 +1395,7 @@
             },
             {
               "link": "no-bus-flam-stegastein",
-              "at": "11:00",
+              "at": "10:50",
               "back": true
             },
             {
@@ -1478,11 +1478,11 @@
           "stops": [
             {
               "link": "no-bus-stavanger-preikestolen",
-              "at": "09:30"
+              "at": "09:00"
             },
             {
               "block": "no-preikestolen-bus",
-              "at": "10:30"
+              "at": "10:00"
             },
             {
               "link": "no-bus-stavanger-preikestolen",
@@ -1496,7 +1496,7 @@
           "art": "ryfylke",
           "base": "bergen",
           "kind": "transfer",
-          "plan_b": "Se il mare ferma i traghetti il pullman può tardare o saltare: ce ne sono fino a 14 al giorno, e si chiede di salire su quello dopo. Bryggen si può guardare anche tra tre giorni, quando si torna a Bergen.",
+          "plan_b": "Se il mare ferma i traghetti il pullman può tardare o saltare: ce n'è più di uno al giorno, e si chiede di salire su quello dopo. Bryggen si può guardare anche tra tre giorni, quando si torna a Bergen.",
           "stops": [
             {
               "link": "no-kystbussen",
@@ -1549,7 +1549,7 @@
             },
             {
               "link": "no-bus-flam-stegastein",
-              "at": "16:00",
+              "at": "15:50",
               "back": true
             }
           ]
@@ -1645,11 +1645,11 @@
           "stops": [
             {
               "link": "no-bus-stavanger-preikestolen",
-              "at": "09:30"
+              "at": "09:00"
             },
             {
               "block": "no-preikestolen-bus",
-              "at": "10:30"
+              "at": "10:00"
             },
             {
               "link": "no-bus-stavanger-preikestolen",
@@ -1663,7 +1663,7 @@
           "art": "ryfylke",
           "base": "bergen",
           "kind": "transfer",
-          "plan_b": "Se il mare ferma i traghetti il pullman può tardare o saltare: ce ne sono fino a 14 al giorno, e si chiede di salire su quello dopo. Bryggen si può guardare anche domani, tornando dalla cascata.",
+          "plan_b": "Se il mare ferma i traghetti il pullman può tardare o saltare: ce n'è più di uno al giorno, e si chiede di salire su quello dopo. Bryggen si può guardare anche domani, tornando dalla cascata.",
           "stops": [
             {
               "link": "no-kystbussen",
@@ -1741,7 +1741,7 @@
             },
             {
               "link": "no-bus-flam-stegastein",
-              "at": "16:00",
+              "at": "15:50",
               "back": true
             }
           ]

@@ -222,17 +222,6 @@
       "block": "no-trollveggen"
     },
     {
-      "q": "In circa quanti giorni all'anno piove a Bergen?",
-      "o": [
-        "80",
-        "150",
-        "230"
-      ],
-      "a": 2,
-      "x": "Circa 230: la giacca impermeabile serve anche a luglio.",
-      "block": "no-bryggen"
-    },
-    {
       "q": "Quante persone porta una carrozza della funicolare di Bergen?",
       "o": [
         "Circa 10",
@@ -310,14 +299,14 @@
       "block": "no-brekkefossen"
     },
     {
-      "q": "Quante case ha la fattoria di Otternes?",
+      "q": "Quanti edifici ha la fattoria di Otternes?",
       "o": [
         "6",
         "26",
         "126"
       ],
       "a": 1,
-      "x": "26, strette una all'altra sopra l'Aurlandsfjord.",
+      "x": "26 di legno, stretti uno all'altro sopra l'Aurlandsfjord.",
       "block": "no-otternes"
     }
   ],
@@ -408,7 +397,7 @@
     },
     {
       "block": "no-floyen",
-      "text": "Bergen sta tra il mare e sette montagne: molti abitanti cominciano la giornata con una salita a piedi."
+      "text": "Bergen sta tra il mare e sette montagne: la più alta è l'Ulriken, e ci si sale a piedi o in funivia."
     },
     {
       "block": "no-gamle-stavanger",
@@ -420,7 +409,7 @@
     },
     {
       "block": "no-brekkefossen",
-      "text": "Gli sherpa del Nepal hanno costruito i gradini di Brekkefossen, quelli del Preikestolen e i 1.333 dell'Ulriken, la montagna più alta di Bergen."
+      "text": "Gli sherpa del Nepal hanno costruito i gradini di Brekkefossen, quelli dei tratti più ripidi del Preikestolen e centinaia di altre scale sui monti della Norvegia."
     },
     {
       "block": "no-otternes",
