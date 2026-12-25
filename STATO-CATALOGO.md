@@ -171,6 +171,8 @@ Euros per person per day, without the flight, exact numbers before the rounding 
 
 **"Plus taxi":** the taxi of the day of Phaistos and Matala has no price list we could read. It counts zero and the app says "da verificare". As an example only: a day for 100 euros shared by two adds 5.6 a day on 9 days, 4.5 on 11, 3.8 on 13. So no route is really below 80 for two. Also not counted: transport to Arkadi and Kritsa, the bus to Archanes. The caves of Matala (5) add 0.4 to 0.6 a day to the numbers above.
 
+**Decided on 25 December 2026 by the owner: the taxi stays uncounted**, marked "da verificare". Do not add an estimate. If a real price list is found, it can be counted.
+
 **Corrected**
 
 - `gr-palazzi-e-mare`: Knossos and the museum are now on day 2, and there is a calm day before the flight (San Marco, Archanes). It works for every landing and take-off hour of `prova-voli.js`, and one missing bus from the south no longer puts the flight at risk.
