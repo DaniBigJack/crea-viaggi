@@ -76,7 +76,8 @@
     return giorni.map((d, i) => {
       g = { modo: d.vehicle || route.vehicle, min: 0, km: 0 };
       if (g.modo !== prima) auto = null; prima = g.modo;
-      for (const x of d.programma) {
+      for (const [k, x] of d.programma.entries()) {
+        if (d.bagagli === k) vai(d.base);   // si lasciano i bagagli prima di cominciare (voli.js)
         if (x.b) { vai(x.b.id); continue; }
         if (x.auto) { if (x.auto === 'ritiro') pos = x.porto; else { vai(x.porto); resa = true; } continue; }   // l'auto si ritira la mattina dopo o si riconsegna la sera prima (voli.js)
         const [a, z] = x.back ? [x.l.to, x.l.from] : [x.l.from, x.l.to];
@@ -108,14 +109,24 @@
   // null se manca un prezzo: non si indovina
   // Chi non guida: i mezzi di ogni giorno. In una città sono autobus e metro; dove anche le corse lunghe sono nella tessera (cost_eur 0) sono tutti
   const PARTI = { noleggio: 'Auto a noleggio', strada: 'Carburante, pedaggi e parcheggi', letti: 'Letti', cibo: 'Cibo', biglietti: 'Ingressi e biglietti' };
+  // Quello che il conto non può contare, perché manca il prezzo: le corse con il loro giorno, le visite per nome se sono una o due
+  const elenco = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' e ' + L.at(-1) : L.join('');
+  const CORSE = { train: ['il treno', 'i treni'], bus: ['l\'autobus', 'gli autobus'], ferry: ['il traghetto', 'i traghetti'], boat: ['il battello', 'i battelli'], flight: ['il volo interno', 'i voli interni'], transfer: ['il trasferimento', 'i trasferimenti'], cable_car: ['la funivia', 'le funivie'] };
+  function fuoriConto(days) {
+    const corse = new Map(), visite = new Map();
+    days.forEach((d, i) => d.programma.forEach(({ b, l }) => { if ((b || l)?.cost_eur !== null) return; b ? visite.set(b.id, b.name) : corse.set(l.by, [...(corse.get(l.by) || []), i + 1]); }));
+    const L = [...corse].map(([by, g]) => { const quali = [...new Set(g)].map(String); return `${CORSE[by][g.length > 1 ? 1 : 0]} ${quali.length > 1 ? 'dei giorni' : 'del giorno'} ${elenco(quali)}`; }), nomi = [...visite.values()].map(x => `«${x}»`);
+    if (nomi.length > 2) L.push(nomi.length + ' visite'); else L.push(...nomi);
+    return L.length ? `Fuori dal conto, perché non ne abbiamo il prezzo: ${elenco(L)}.` : '';
+  }
   function costo(route, days, D, m, n, K) {
     const eur = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €', cose = days.flatMap(d => d.programma).map(x => x.b || x.l).filter(Boolean);
     const x = Costi.calcola(route, D, { mese: m, persone: n, biglietti: cose.reduce((s, y) => s + (y.cost_eur || 0), 0) }, K); if (!x) return null;
-    const [anno, quando] = x.data.split('-'), senza = cose.some(y => y.cost_eur == null), voi = n === 1 ? 'una persona' : n + ' persone';
+    const [anno, quando] = x.data.split('-'), fuori = fuoriConto(days), voi = n === 1 ? 'una persona' : n + ' persone';
     return {
       giorno: `Circa ${eur(x.giorno)} al giorno a persona`, tutto: `In tutto circa ${eur(x.persona)}${n > 1 ? ` a testa, ${eur(x.tutti)} per ${voi}` : ''}, senza il volo.`,
       parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? cose.some(y => y.by && y.cost_eur === 0 && !y.takes_car) ? 'Mezzi pubblici, con la tessera' : 'Autobus e metro in città' : PARTI[k], eur(v)]),
-      nota: `Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno. Non ci sono l'assicurazione di viaggio e gli acquisti${senza ? ', e i biglietti con il prezzo da verificare' : ''}.`
+      nota: `Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno. Non ci sono l'assicurazione di viaggio e gli acquisti${fuori ? ', e quello che è scritto fuori dal conto' : ''}.`, ...(fuori && { fuori })
     };
   }
   // Nel viaggio valgono i letti e i giorni veri; i km restano quelli del percorso. Un letto accanto all'aeroporto costa come nella base più vicina
@@ -134,7 +145,7 @@
   // Il biglietto di una corsa in due parole. Zero euro vuol dire gratis su un traghetto che porta l'auto; su un autobus è compreso in qualcos'altro (la tessera di un giorno), e lo dice la prima frase della nota
   const biglietto = l => l.cost_eur == null ? 'prezzo da verificare' : l.cost_eur ? '~' + l.cost_eur.toLocaleString('it-IT') + ' €' : l.takes_car ? 'gratis per i passeggeri, l\'auto si paga a parte' : l.cost_note ? l.cost_note.replace(/[.!?](\s.*)?$/s, '').replace(/^./, c => c.toLowerCase()) : 'gratis';
   // chiuso: "il lunedì" o "il 25 dicembre", se in questa data il posto è chiuso (voli.js). Negli altri giorni si dice solo quando chiude
-  function tappa({ b, at, chiuso }, D, fermo, quel) {
+  function tappa({ b, at, chiuso, inPiu }, D, fermo, quel) {
     const w = b.walk, chiude = !chiuso && O.chiusure(b, quel), info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b), chiude && chiude + '.'].filter(Boolean).join(' ');
     return {
       id: b.id, n: b.name, foto: D.photos[b.photo] ? b.photo : undefined, c: b.category, h: at, dur: b.duration_h, ll: b.ll, p: b.text, info, liv: b.level,
@@ -143,6 +154,7 @@
       ...(b.cost_eur == null ? { s: 'check', why: 'il prezzo' } : {}),
       ...(b.optional ? { opt: { id: b.id, prezzo: b.guide ? 'Si fa solo con una guida.' : '', entro: b.pickup ? `Vi vengono a prendere a ${D.bases[b.base].name}.` : '', alt: b.alternative } } : {}),
       ...(!b.optional && (b.guide || b.pickup) ? { info: [info, b.guide && 'Si fa solo con una guida.', b.pickup && `Vi vengono a prendere a ${D.bases[b.base].name}.`].filter(Boolean).join(' ') } : {}),
+      ...(inPiu ? { info: info + ' È una visita in più, perché atterrate presto: se siete stanchi saltatela.' } : {}),
       ...(w ? { trek: { km: w.km == null ? '—' : num(w.km) + ' km', su: w.up_m == null ? '—' : num(w.up_m) + ' m', ore: w.hours == null ? '—' : ore(w.hours), diff: FATICA[b.difficulty - 1] } } : {})
     };
   }
@@ -239,7 +251,8 @@
     // Chi atterra la mattina presto ha ore libere prima della camera e della prima visita: si dice, invece di lasciare un buco nel programma
     const minuti = h => h.split(':').reduce((x, y) => x * 60 + +y, 0);
     const libero = (d, stessoGiorno) => { const fuori = minuti(VA.fuori), prima = d.tappe[0], h = prima?.at && minuti(prima.at);
-      return !stessoGiorno || !d.base || fuori > 720 || minuti(VA.ora) > fuori || prima && (h == null || h - fuori < 300) ? '' : ` ${prima ? `Poi il programma è libero fino alle ${prima.at}` : 'Poi la giornata è libera'}: chiedete all'alloggio se potete lasciare i bagagli prima dell'ora d'ingresso.`; };
+      const presto = stessoGiorno && d.base && fuori <= 720 && minuti(VA.ora) <= fuori, buco = !prima || h != null && h - fuori >= 300;
+      return !presto || !buco && !VA.bagagli ? '' : ` ${!prima ? 'Poi la giornata è libera' : buco ? `Poi il programma è libero fino alle ${prima.at}` : 'Prima di cominciare si passa dall\'albergo'}: chiedete all'alloggio se potete lasciare i bagagli prima dell'ora d'ingresso.`; };
     const days = a.days.map((d, i) => {
       const m = mese(giorno(i)), fermo = x => !(x.b || x.l).months.includes(m);
       const stops = d.programma.map(x => x.auto ? noleggio(x, D, D.bases[d.base]) : (x.b ? tappa : passaggio)(x, D, fermo(x), giorno(i))), g = G[i];
@@ -255,7 +268,7 @@
         d: giorno(i), ...(() => { const tz = O.fuso(D, d.base || route.airport_out || route.airport); return tz ? { tz } : {}; })(), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
         drive: guidaTesto(g.h), km: Math.round(g.km),
         ...(g.modo === 'public' ? { piedi: true } : {}), strada: g.modo !== 'public' && !d.programma.some(x => x.l), notte: !base && i < N - 1 ? 'in viaggio' : undefined,
-        stops, b: d.plan_b, ...(d.programma.some(x => (x.b || x.l)?.weather) ? { meteo: true } : {}), lungo: d.over_limit, sap: sap[i]
+        stops, b: d.plan_b, ...(d.programma.some(x => (x.b || x.l)?.weather) ? { meteo: true } : {}), lungo: d.over_limit, ...(d.bagagli != null ? { bagagli: d.bagagli } : {}), sap: sap[i]
       };
     });
     // Quello che non va più bene, perché il catalogo è stato corretto dopo la creazione del viaggio. Per un viaggio appena creato non c'è mai niente: la data è già passata da problema()
@@ -309,7 +322,8 @@
       ['rete', 'Aprire il viaggio su ogni telefono', 'Una volta, con la rete: poi programma, storie e foto si leggono anche dove non c\'è segnale', { q: 'fine' }]
     ];
 
-    const capitoli = {}, usate = tutte.filter(b => b.chapter && libro.chapters[b.chapter]);
+    // Nel libro solo i luoghi del viaggio: non la visita aggiunta a chi atterra presto (early_visits, voli.js)
+    const capitoli = {}, usate = a.days.flatMap(d => d.tappe.filter(t => !t.inPiu).map(t => t.b)).filter(b => b.chapter && libro.chapters[b.chapter]);
     for (const b of usate) capitoli[b.photo] = libro.chapters[b.chapter];
     const tavole = Object.fromEntries(usate.map(b => [b.photo, libro.plates[b.chapter]]));
     const controllo = [...tutte, ...passaggi.map(x => x.l), ...[arrivo, rientro].filter(p => p.to_town && days.some(g => g.stops.some(q => q.mezzi?.[1] === p.to_town)))].map(x => x.checked_at).sort()[0];

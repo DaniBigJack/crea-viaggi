@@ -238,6 +238,38 @@ const server = http.createServer((q, r) => {
       }
     })),
     pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
+    // I consigli di Daniele: solo nei posti dove è stato. Qui i testi sono finti: quelli veri li scrive solo Daniele
+    pagina('Il consiglio di Daniele', '?privacy', 'main h2', { async poi(p, visto) {
+      const FINTO = 'Testo di prova <b>1 & 2</b>'; let visitati = 0;
+      await p.route('**/islanda/blocchi.json*', async r => { const x = await r.fetch(), J = await x.json(); for (const b of J.blocks) { b.tip = b.level === 'visited' ? FINTO : 'NON VISITATO'; visitati += b.level === 'visited'; } await r.fulfill({ response: x, json: J }); });
+      const V = '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5'; await p.goto(U + V); await p.locator('#acc .acc').first().waitFor(); while (await p.locator('#acc .acc:not(.open)').count()) await p.locator('#acc .acc:not(.open)>button').first().click();
+      const n = await p.evaluate(() => TRIP.days.flatMap(d => d.stops).filter(s => s.liv === 'visited').length), giorni = p.locator('.stops .consiglio'), L = await giorni.locator('p').allInnerTexts();
+      if (!visitati || !n || L.length !== n || L.some(t => t !== FINTO)) visto.giorni = { visitati, n, L: L.slice(0, 2) };
+      await p.goto(U + V + '#scopri'); await p.locator('#v-scopri.on .sc').first().waitFor(); const posti = p.locator('.sc', { hasText: 'Visitato da Daniele' }), s = await posti.count(); if (!s || await p.locator('.sc .consiglio').count() !== s || await posti.locator('.consiglio').count() !== s) visto.scopri = s;
+      if ((await p.locator('main').innerHTML()).includes('NON VISITATO')) visto.inventato = true;
+      // In viaggio, il 4 luglio alle 9:30: la riga di Kirkjufell dice che lì c'è un consiglio, e porta lì
+      await p.clock.setFixedTime(new Date('2027-07-04T09:30:00Z')); await p.goto(U + '?privacy'); await p.goto(U + V); const riga = p.locator('.adesso .che', { has: p.locator('.dritta') }); await riga.first().waitFor(); if (await riga.count() !== 1) visto.adesso = await riga.count();
+      await riga.first().click(); const li = p.locator('.stops>li:focus'); await li.waitFor(); if (!await li.locator('.consiglio').isVisible()) visto.arrivo = await li.innerText();
+    } }),
+    // Da un luogo di Scopri al suo punto del giorno, non in cima; e con "indietro" dove si era, nei due sensi. Lo scorrimento è quello morbido, come su un telefono
+    ...[['islanda.is-ring-road.2027-07-03.7-11-2-0-3-5', 'v'], ['albania-sud', 't']].map(([id, q]) => pagina('Da Scopri al giorno: ' + id, `?${q}=${id}#scopri`, '#v-scopri.on .sc', { altro: { reducedMotion: 'no-preference' }, async poi(p, visto) {
+      const ferma = () => p.waitForFunction(() => { const y = scrollY, f = window.fermo === y; window.fermo = y; return f; }, null, { polling: 250 }), y = () => p.evaluate(() => Math.round(scrollY)), n = await p.locator('.sc').count();
+      for (const k of [0, n >> 1, n - 1]) {
+        const s = p.locator('.sc').nth(k), nome = await s.locator('h3').innerText(), link = s.locator('[data-act=open-day]'); await link.scrollIntoViewIfNeeded(); await ferma(); const prima = await y();
+        await link.click(); const li = p.locator('#v-programma.on .stops>li:focus'); await li.waitFor(); await ferma();
+        const [foto, b] = [await li.locator('.sthumb').getAttribute('data-k'), await li.boundingBox()]; if ('sc-' + foto !== await s.getAttribute('id') || b.y < 40 || b.y > 400) visto[nome] = { foto, y: b.y };
+        const giorno = await y(); await li.locator('.sthumb').click(); await p.locator('#sc-' + foto + ' h3:focus').waitFor(); await ferma(); await p.goBack(); await p.locator('#v-programma.on').waitFor(); await ferma(); if (Math.abs(await y() - giorno) > 30) visto[nome + ', dalla foto e indietro'] = [giorno, await y()];
+        await p.goBack(); await p.locator('#v-scopri.on').waitFor(); await ferma(); if (Math.abs(await y() - prima) > 30) visto[nome + ', indietro'] = [prima, await y()];
+      }
+    } })),
+    // Ogni giorno ha la foto di un suo posto, la stessa prima e dopo aver creato il viaggio. Se le foto non si caricano restano i disegni
+    pagina('Le foto dei giorni', '#viaggio-hr-laghi-canyon', '.pday .fig img', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const chiavi = s => p.locator(s).evaluateAll(L => L.map(i => i.getAttribute('src').match(/([^/]+?)(-p)?\.\w+$/)[1])), prima = await chiavi('.pday .fig img');
+      const R = Object.values(RISPOSTE).join('-'), V = `?v=croazia.hr-laghi-canyon.${anno}-06-12.${R}`; await p.goto(U + V); await p.locator('#acc .thumb img').first().waitFor();
+      const dopo = await chiavi('#acc .thumb img'), giorni = await p.evaluate(() => TRIP.days.length); await p.waitForFunction(() => [...document.querySelectorAll('#acc .thumb img')].every(i => i.complete && i.naturalWidth));
+      if (dopo.length < 5 || prima.join() !== dopo.join() || await p.locator('#acc .thumb').count() !== giorni) visto.foto = { prima, dopo, giorni };
+      await p.route(/\/(foto|img)\//, r => r.abort()); await p.goto(U + '?privacy'); await p.goto(U + V); await p.waitForFunction(n => document.querySelectorAll('#acc .thumb svg').length === n && !document.querySelector('#acc .thumb img'), giorni);
+    } }),
     // Sul computer: il modulo accanto ai giorni, con il bottone in vista mentre si leggono; nel viaggio i giorni accanto alla mappa, e la foto larga come lo schermo
     pagina('Sul computer: prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, altro: COMPUTER, async poi(p, visto) {
       await p.locator('.pday').nth(5).evaluate(x => x.scrollIntoView({ block: 'center' })); await p.waitForTimeout(150);

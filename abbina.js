@@ -16,8 +16,17 @@
   const fasciaBudget = (eur, R) => eur == null ? null : fascia(eur, R.budget_day_eur);          // 0 basso, 1 medio, 2 alto
   const fasciaClima = (tmax, R) => fascia(tmax, R.tmax_c, true);                                // 0 freddo, 1 mite, 2 caldo
 
-  // Tolta una tappa, andata e ritorno possono restare attaccati: allora non servono più
-  const senzaGiriAVuoto = L => L.reduce((a, x) => { const p = a[a.length - 1]; if (x.l && p?.l === x.l && p.back !== x.back) a.pop(); else a.push(x); return a; }, []);
+  // Il programma di un giorno con le sole tappe che vanno bene a tiene(). Tolta una tappa, le corse che portavano solo lì non servono più: via tutto il giro che torna da dove è partito, anche se il ritorno è un'altra corsa.
+  // Un giro che il catalogo scrive senza visite resta
+  function tieni(L, tiene) {
+    const capi = x => x.back ? [x.l.to, x.l.from] : [x.l.from, x.l.to], a = []; let tolta = 0;   // tolta: quante cose c'erano prima dell'ultima tappa tolta
+    for (const x of L) {
+      if (x.b && !tiene(x)) { tolta = a.length; continue; }
+      const k = x.l ? a.findIndex((y, i) => i < tolta && y.l && capi(y)[0] === capi(x)[1] && a.slice(i).every(z => z.l)) : -1;
+      if (k < 0) a.push(x); else a.length = tolta = k;
+    }
+    return a;
+  }
 
   // "Treno da Tokyo a Kyoto"
   const MEZZI = { train: 'Treno', bus: 'Autobus', ferry: 'Traghetto', boat: 'Battello', flight: 'Volo', transfer: 'Trasferimento', cable_car: 'Funivia' };
@@ -31,6 +40,19 @@
     const L = [...new Set(bb)], n = L.filter(b => b.visited || b.level === 'visited').length;
     if (!n) return 'Daniele non ha ancora visitato questi luoghi: vengono da fonti controllate.';
     return `Luoghi visitati da Daniele: ${n} su ${L.length}.${n < L.length ? ' Gli altri vengono da fonti controllate.' : ''}`;
+  }
+
+  // La foto di ogni giorno, sulla pagina del viaggio e nel programma: quella del posto che il titolo nomina, se no della prima tappa, e una facoltativa per ultima. Mai la stessa due volte: senza foto resta il numero, o il disegno.
+  // giorni: [{ t: il titolo, L: [{ k: la foto, n: il nome, opt: facoltativa }] }]. Le parole si confrontano dall'inizio: "Geiranger" trova "Geirangerfjord", "giardini" trova "Giardino"
+  const VUOTE = new Set('della dello delle degli dalla dallo dalle dagli nella nello nelle negli sulla sullo sulle sugli alla alle allo agli verso fino dopo lungo tutto senza prima ancora'.split(' '));
+  const radici = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^\p{L}]+/u).filter(w => w.length > 3 && !VUOTE.has(w)).map(w => w.slice(0, 5));
+  function figure(giorni) {
+    const viste = new Set();
+    return giorni.map(({ t, L }) => {
+      const R = radici(t), posto = s => radici(s.n).some(w => R.includes(w)) ? 0 : s.opt ? 2 : 1;
+      const k = L.filter(s => s.k && !viste.has(s.k)).sort((a, b) => posto(a) - posto(b))[0]?.k;
+      viste.add(k); return k;
+    });
   }
 
   // Lo stesso viaggio da un altro aeroporto, o al contrario (variants in FORMATO.md): il percorso intero con i giorni nuovi, che poi vale come tutti gli altri.
@@ -54,14 +76,13 @@
     let fuori = 0;
     if (!comunque && route.days.some(d => d.stops.some(s => s.link && !D.links[s.link].months.includes(r.mese)))) return null;   // un traghetto o un treno fermo non si può togliere
     // programma = luoghi { b } e passaggi { l } in ordine; tappe = solo i luoghi
-    const days = route.days.map(d => senzaGiriAVuoto(d.stops.map(s => s.link ? { l: D.links[s.link], at: s.at, back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block], at: s.at }).filter(({ l, b }) => {
-      if (l) return true;
+    const days = route.days.map(d => tieni(d.stops.map(s => s.link ? { l: D.links[s.link], at: s.at, back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block], at: s.at }), ({ b }) => {
       const mese = b.months.includes(r.mese), facile = b.difficulty <= r.fatica;
       if (mese && (facile || comunque || (b.optional && b.alternative))) return true;
       tolte.push({ b, perche: mese ? 'fatica' : 'mese' });
       if (!b.optional) fuori++;
       return false;
-    }))).map((programma, i) => {
+    })).map((programma, i) => {
       const d = route.days[i], via = tolte.filter(t => d.stops.some(s => s.block === t.b.id)).map(t => t.b);
       // Il piano B parla delle tappe del giorno: se quella delicata è stata tolta non serve più
       return { ...d, programma, tappe: programma.filter(x => x.b), via, plan_b: !via.length || programma.some(x => (x.b || x.l).weather) ? d.plan_b : undefined };
@@ -233,6 +254,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio };
+  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

@@ -99,7 +99,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
   par(T.testo, { dopo: 2 });
   par(T.conosciuti, { dim: 9, col: GRIGIO });
   par(T.nota, { dim: 9, col: GRIGIO });
-  if (T.costo) { par({ t: `${T.costo.giorno}, senza il volo`, b: 1 }, { dim: 9.5, dopo: .5 }); par(`${T.costo.tutto} Al giorno a persona: ${T.costo.parti.map(([k, v]) => k.toLowerCase() + ' ' + v).join('; ')}. ${T.costo.nota.replace('Euro al giorno a persona, con', 'Con')}`, { dim: 9, col: GRIGIO, dopo: 3 }); }
+  if (T.costo) { par({ t: `${T.costo.giorno}, senza il volo`, b: 1 }, { dim: 9.5, dopo: .5 }); par(`${T.costo.tutto} ${T.costo.fuori ? T.costo.fuori + ' ' : ''}Al giorno a persona: ${T.costo.parti.map(([k, v]) => k.toLowerCase() + ' ' + v).join('; ')}. ${T.costo.nota.replace('Euro al giorno a persona, con', 'Con')}`, { dim: 9, col: GRIGIO, dopo: 3 }); }
   if (T.feste?.length) { par({ t: 'Nei giorni del viaggio', b: 1 }, { dim: 9.5, dopo: .5 }); par(T.feste.map(f => `${f.nome}, ${f.quando}. ${f.testo}`).join(' '), { dim: 9, col: GRIGIO, dopo: 3 }); }
   if (T.rivedere) { par({ t: 'Da rivedere', b: 1 }, { dim: 9.5, dopo: .5 }); par('Da quando questo viaggio è stato creato il catalogo è stato corretto. ' + T.rivedere.join(' '), { dim: 9, dopo: 3 }); }
   if (T.chiusure) { par({ t: 'Giorni di chiusura', b: 1 }, { dim: 9.5, dopo: .5 }); par(T.chiusure.frasi.join(' '), { dim: 9, col: GRIGIO, dopo: 3 }); }
@@ -145,7 +145,11 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
         par(s.p, { ...o, dim: 9.5, dopo: .5 });
         par([s.info, s.trek && `A piedi: ${[s.trek.km, s.trek.su !== '—' && s.trek.su + ' di salita', s.trek.ore, 'difficoltà ' + s.trek.diff.toLowerCase()].filter(z => z && z !== '—').join(', ')}.`].filter(Boolean).join(' '), { ...o, dim: 8.5, col: GRIGIO, dopo: .5 });
         if (s.avv) par([{ t: 'Attenzione:', b: 1, col: ROSSO }, { t: s.avv }], { ...o, dim: 9, dopo: .5 });
-        if (s.tip) par([{ t: 'Il consiglio di Daniele:', b: 1 }, { t: s.tip }], { ...o, dim: 9, dopo: .5 });
+        if (s.tip) {   // con una riga a fianco, come il fumetto nell'app
+          y += .8; const da = y, qui = doc.getNumberOfPages(); par([{ t: 'Il consiglio di Daniele:', b: 1, col: BLU }, { t: s.tip }], { x: FX + 4, w: FW - 4, dim: 9.5, dopo: 0 });
+          if (!prova && doc.getNumberOfPages() === qui) { doc.setFillColor(BLU); doc.rect(FX, da + .6, 1, y - da - .2, 'F'); }
+          y += 1.6;
+        }
         if (s.mezzi) par([{ t: s.mezzi[0], b: 1 }, { t: s.mezzi[1] }], { ...o, dim: 9, dopo: .5 });
         if (s.s && s.why) par([{ t: 'Da verificare:', b: 1, col: ARANCIO }, { t: s.why }], { ...o, dim: 9, dopo: .5 });
         if (s.opt) par([s.opt.prezzo, s.opt.entro].filter(Boolean).join(' '), { ...o, dim: 9, dopo: .5 });

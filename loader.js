@@ -37,7 +37,7 @@ window.Foto = {
   dopo(src) { const [, dest, k, p] = String(src).match(/foto\/([^/]+)\/([^/]+?)(-p)?\.avif$/) || []; return !k ? '' : p ? `foto/${dest}/${k}.avif` : `catalogo/${dest}/img/${k}.jpg`; }
 };
 Object.assign(new Image(), { onerror() { Foto.niente = true; }, src: 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJAAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAEAAAABAAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALG1kYXQSAAoJGAz/2iAhoNCAMhUf94eFFd///+LAAAB1fVm9zd5egOA=' });
-document.addEventListener('error', e => { const d = e.target.tagName === 'IMG' && Foto.dopo(e.target.src); if (d) e.target.src = d; }, true);
+document.addEventListener('error', e => { if (e.target.tagName !== 'IMG') return; const d = Foto.dopo(e.target.src); if (d) e.target.src = d; else e.target.classList.add('manca'); }, true);
 
 // "Vai al contenuto" e "Vai alle sezioni", per chi usa la tastiera: si vedono solo quando ci si arriva con Tab
 document.addEventListener('click', e => {
@@ -104,7 +104,7 @@ window.pronta = (function apri() {
     window.VIAGGIO = { id: t, dir };
     stileLibro();
     const file = [dir + '/disegni.js', dir + '/viaggio.js', dir + '/mappa.js'];
-    return inFila([...file, ...SCHERMATE]).then(() => tieni(file)).catch(errore);
+    return inFila(['abbina.js', ...file, ...SCHERMATE]).then(() => tieni(file)).catch(errore);
   }
   if (q.has('daniele')) {
     const F = 'vendor/firebase-13.5.1/firebase-';

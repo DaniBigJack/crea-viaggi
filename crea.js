@@ -349,8 +349,7 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   const passaggio = x => `<li><b>${esc(A.nomePassaggio(o.D, x))}</b><small>${[x.at && 'ore ' + x.at, 'circa ' + ore(x.l.hours), C.biglietto(x.l), x.l.overnight && 'di notte', x.l.book_ahead && 'da prenotare prima'].filter(Boolean).join(' · ')}</small>
     ${C.salita(x) ? `<p>Si sale qui: ${esc(C.salita(x).name)}.</p>` : ''}${x.l.text ? `<p>${esc(x.l.text)}</p>` : ''}${x.new_car ? '<p class="small">All\'arrivo si prende un\'altra auto a noleggio.</p>' : ''}${chiude(x.l) ? `<p class="small">${esc(chiude(x.l))}.</p>` : ''}${x.l.warning ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.l.warning)}</p>` : ''}</li>`;
   const G = C.guida(o.days, route, D, tempi, cat.regole.limits.local_min);
-  // La foto di un giorno è quella della sua prima tappa. Se la tappa ne usa una già vista si prova la successiva; senza foto resta il numero
-  const viste = new Set(), figure = o.days.map(d => { const k = d.tappe.map(t => t.b.photo).find(k => k && !viste.has(k)); viste.add(k); return k; });
+  const figure = A.figure(o.days.map(d => ({ t: d.title, L: d.tappe.map(({ b }) => ({ k: b.photo, n: b.name, opt: b.optional })) })));
   // Si apre il primo giorno in cui c'è qualcosa da vedere: quello di arrivo spesso è vuoto
   const aperto = Math.max(0, o.days.findIndex(d => d.programma.length));
   const giorno = (d, i) => {
@@ -441,7 +440,7 @@ function conto(n) {
   const { o, route, D, r: rr } = prova, x = C.costo(route, o.days, D, rr.mese, n, R().costs), voi = n === 1 ? 'una persona' : n + ' persone';
   if (!x) return o.costo ? `<p class="small mute">Il costo per ${voi} è ancora da calcolare.</p>` : !route.budget_day_eur ? '' : `<p class="small mute">${n === 1 ? `Da soli si spende più di ${euro(route.budget_day_eur)} al giorno: ${route.vehicle === 'public' ? 'la camera non si divide' : 'l\'auto e la camera non si dividono'}.`
     : `In tutto circa ${euro(Math.round(route.budget_day_eur * route.days.length * n / 10) * 10)} per ${voi}, senza il volo.`}</p>`;
-  return `<p><b>${esc(x.giorno)}.</b> ${esc(x.tutto)}</p><dl class="costo">${x.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(x.nota)}</p>`;
+  return `<p><b>${esc(x.giorno)}.</b> ${esc(x.tutto)}</p>${x.fuori ? `<p>${esc(x.fuori)}</p>` : ''}<dl class="costo">${x.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(x.nota)}</p>`;
 }
 // In quanti e da dove si ricorda per la prossima volta
 const salvaChi = () => { try { localStorage.setItem(K_CHI, JSON.stringify(chi)); } catch (e) {} };

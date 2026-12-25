@@ -49,6 +49,10 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
             if (s) { sbaglia(l.zona === s.area && l.solo === (s.only || undefined) && (l.ancora ? t.days[i - 1].base === g.base : l.perche === s.why && (l.evita || null) === s.avoid), 'dove dormire ' + g.base); sbaglia(!s.busy?.includes(Number(g.d.slice(5, 7))) || l.presto, 'prenotare presto non detto ' + g.base); sbaglia(!l.presto || s.busy, 'prenotare presto inventato ' + g.base); sbaglia(!lb.parcheggio || lb.parcheggio === s.parking && x.vehicle !== 'public', 'parcheggio ' + g.base); }
           });
           sbaglia(t.scopri.every(s => s.cr.a && s.cr.l && s.cr.lu && s.cr.u && fs.existsSync(path.join(dir, d, 'img', s.k + '.jpg'))), 'foto o crediti');
+          // La foto di ogni giorno: di un suo posto, mai due volte la stessa. Se manca, i suoi posti non ne hanno o si sono già viste
+          const figure = A.figure(t.days.map(g => ({ t: g.t, L: g.stops.map(s => ({ k: s.foto, n: s.n, opt: s.opt })) })));
+          sbaglia(new Set(figure.filter(Boolean)).size === figure.filter(Boolean).length && t.days.every((g, i) => figure[i] ? g.stops.some(s => s.foto === figure[i]) : g.stops.every(s => !s.foto || figure.slice(0, i).includes(s.foto))), 'foto dei giorni ' + figure);
+          sbaglia(t.scopri.every(s => t.days[s.day].stops.some(q => q.foto === s.k)), 'il giorno scritto in Scopri non ha quel posto');
           sbaglia(t.scopri.some(s => s.k === t.copertina), 'copertina'); sbaglia(t.quiz.length >= 5, 'quiz corto ' + t.quiz.length);
           sbaglia(new Set(t.todo.map(q => q[0])).size === t.todo.length, 'todo doppi');
           const soste = Z.soste(t.days); sbaglia(soste.map(q => `notte-${q.i} Dormire ${A.prepA(q.base)} ${q.base}`).join() === t.todo.filter(q => /^notte-/.test(q[0])).map(q => q[0] + ' ' + q[1]).join() && soste.every(q => q.a === C.piu(q.da, q.fine - q.i)), 'alloggi: le soste non sono quelle da prenotare');
@@ -197,7 +201,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
       for (const voli of [undefined, { arrivo: giorno(0) + 'T14:00', rientro: giorno(ultimo) + 'T15:00' }, { arrivo: giorno(0) + 'T20:30', rientro: giorno(ultimo) + 'T09:30' }, { arrivo: giorno(0) + 'T23:00' }, { rientro: giorno(ultimo) + 'T07:15' }, { arrivo: giorno(0) + 'T23:00', rientro: giorno(ultimo + 1) + 'T08:30' }]) {
         const t = C.componi('prova', V.pulito({ dest: d, route: y.id, start, variante, voli, r: { mese: y.months[0], giorni: ultimo + 1, budget: 1, clima: 1, selvaggio: 3, fatica: 5 } }), F0), no = m => guaiC.add(`${y.id} ${variante || ''} ${JSON.stringify(voli)}: ${m}`);
         t.days.forEach((g, i) => g.stops.forEach(s => {
-          const c = i ? y.airport_out || y.airport : y.airport, senza = !i && s.c === 'volo' && /albergo|corse|come andare da/.test(s.why) || s.id === 'auto-riconsegna', p = porto(c), atteso = Object.hasOwn(CITTA, c) ? CITTA[c] : p.to_town?.includes(g.base) || g.base === p.name ? g.base : undefined, inZona = g.base === p.sleep?.area.split(',')[0] || /aeroporto/.test(g.base);
+          const c = i ? y.airport_out || y.airport : y.airport, senza = !i && s.c === 'volo' && /albergo|corse|come andare da/.test(s.why) || s.id === 'auto-riconsegna', p = porto(c), atteso = Object.hasOwn(CITTA, c) ? CITTA[c] ?? (g.base === 'Stavanger' ? g.base : null) : p.to_town?.includes(g.base) || g.base === p.name ? g.base : undefined, inZona = g.base === p.sleep?.area.split(',')[0] || /aeroporto/.test(g.base);
           if (!senza && !(y.vehicle === 'public' && !i && s.c === 'volo')) return s.mezzi && no('detto dove non serve: ' + s.n);
           if (inZona) { if (s.mezzi || !/^come andare in albergo/.test(s.why)) no('indicazioni per la città, ma si dorme all\'aeroporto'); return; }
           if (atteso === undefined) { if (s.mezzi) no('indicazioni per un altro paese: ' + s.mezzi[0]); return; }
@@ -251,6 +255,20 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  i giorni senza auto lo dicono, per le indicazioni', fa().days.every(g => g.piedi));
   const vuoto = JSON.parse(JSON.stringify(await file('croazia'))); vuoto.D.routes[0].days[0].stops = [];
   const arrivo = h => C.componi('finto', { ...suoi, voli: { arrivo: '2027-06-08T' + h } }, vuoto).days[0].stops[0].info; prova('  chi atterra presto sa che la giornata è libera, chi atterra tardi non legge niente', /giornata è libera: chiedete all'alloggio/.test(arrivo('07:00')) && !/libera/.test(arrivo('15:00') + arrivo('21:00')), arrivo('07:00'));
+  // La tappa che l'ultimo giorno perde e che va al primo: prima si passa dall'albergo
+  const mosso = JSON.parse(JSON.stringify(vuoto)), giorniZ = mosso.D.routes[0].days, zagabria = mosso.D.blocks['hr-zagabria']; Object.assign(zagabria, { name: 'Torre Azzurra', duration_h: 2, open: ['09:00', '18:00'] }); mosso.D.routes[0].vehicle = 'car';
+  giorniZ[0].base = 'zagabria'; Object.assign(giorniZ.at(-2), { title: 'Riposo', stops: [] }); giorniZ.at(-1).stops = [{ block: 'hr-zagabria', at: '10:00' }];
+  const conVoli = C.componi('finto', { ...suoi, voli: { arrivo: '2027-06-08T09:30', rientro: '2027-06-15T11:00' } }, mosso).days[0], T1 = require('../voli.js').strade(mosso.D, mosso.tempi).km;
+  prova('  se al primo giorno arriva una tappa dell\'ultimo, prima si passa dall\'albergo e si chiede per i bagagli', conVoli.stops[1]?.n === zagabria.name && conVoli.stops.length === 2 && /Prima di cominciare si passa dall'albergo: chiedete all'alloggio se potete lasciare i bagagli/.test(conVoli.stops[0].info), conVoli.stops);
+  prova('  e i km di quel giorno contano anche la strada fino all\'albergo', conVoli.bagagli === 0 && conVoli.km === Math.round(T1('ZAG', 'zagabria') + T1('zagabria', 'hr-zagabria') + T1('hr-zagabria', 'zagabria')) && conVoli.km > Math.round(T1('ZAG', 'hr-zagabria') + T1('hr-zagabria', 'zagabria')), [conVoli.km, conVoli.bagagli, T1('ZAG', 'zagabria'), T1('zagabria', 'hr-zagabria'), T1('ZAG', 'hr-zagabria')]);
+  // La visita in più di chi atterra presto (early_visits): sulla tappa si dice perché c'è, nel libro non entra, e il costo non cambia
+  {
+  const lista = JSON.parse(JSON.stringify(vuoto)), via = lista.D.routes[0], z = lista.D.blocks['hr-zagabria'];
+  via.days.forEach(g => { g.stops = g.stops.filter(t => t.block !== 'hr-zagabria'); }); via.days[0].base = 'zagabria'; via.vehicle = 'car'; via.early_visits = ['hr-zagabria']; Object.assign(z, { duration_h: 1.5, cost_eur: 0, difficulty: 1, open: ['09:00', '18:00'] });
+  const fatto = (early, h = '09:30') => { via.early_visits = early; return C.componi('finto', { ...suoi, voli: { arrivo: '2027-06-08T' + h } }, lista); }, conPiu = fatto(['hr-zagabria']), senzaPiu = fatto(undefined), extra = conPiu.days[0].stops.find(t => t.id === 'hr-zagabria');
+  prova('  chi atterra presto trova la visita in più, e sulla tappa si dice perché', extra?.h && /È una visita in più, perché atterrate presto: se siete stanchi saltatela\.$/.test(extra.info) && conPiu.days[0].stops.length === senzaPiu.days[0].stops.length + 1 && conPiu.voli.frasi.some(f => f.startsWith('Atterrate presto: ')) && !fatto(['hr-zagabria'], '19:00').days[0].stops.some(t => t.id === 'hr-zagabria'), [conPiu.days[0].stops, conPiu.voli]);
+  prova('  nel libro non entra, e il costo è lo stesso', z.chapter && !conPiu.libro.capitoli[z.photo] && !(z.chapter in senzaPiu.libro.tavole) && !conPiu.libro.tavole[z.photo] && JSON.stringify(conPiu.costo) === JSON.stringify(senzaPiu.costo) && conPiu.scopri.some(t => t.k === z.photo), [Object.keys(conPiu.libro.capitoli), conPiu.costo, senzaPiu.costo]);
+  }
   for (const k of ['board', 'board_back']) delete L1[k]; Object.assign(L1, { cost_eur: 12, cost_note: undefined }); y.days[0].stops = [{ link: 'hr-treno', at: '10:00' }]; y.days[1].stops = gita;
   prova('  un biglietto da 0 euro: compreso nella tessera sull\'autobus, gratis solo sul traghetto con l\'auto', C.biglietto({ by: 'bus', cost_eur: 0, cost_note: 'Compreso nella tessera da 10,50 € per 24 ore. Il resto non si sa.' }) === 'compreso nella tessera da 10,50 € per 24 ore' && /^gratis per i passeggeri/.test(C.biglietto({ by: 'ferry', takes_car: true, cost_eur: 0, cost_note: 'Passeggeri gratis.' })) && C.biglietto({ cost_eur: 0 }) === 'gratis' && C.biglietto({ cost_eur: null }) === 'prezzo da verificare' && C.biglietto({ cost_eur: 12.5 }) === '~12,5 €');
   H.D.links['hr-treno'].closed_dates = ['06-08'];
@@ -283,6 +301,12 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const rottoV = C.componi('prova', V.pulito({ ...vIs, route: 'is-selvaggia', r: { ...vIs.r, fatica: 5 }, voli: { arrivo: '2027-07-10T16:00' } }), isl);
   prova('  un volo che non funziona più: il viaggio si apre com\'è scritto, e lo dice', rottoV.voli.guaio && rottoV.days.length === 11, rottoV.voli);
   // Il costo nel viaggio: lo stesso dell'anteprima, su tutti i percorsi che hanno i prezzi, da 1 a 12 persone. Il secondo conto si rifà qui, con i numeri del catalogo
+  // Quello che manca dal conto si dice, con il giorno delle corse; se c'è tutto non si dice niente
+  const inventati = L => C.costo({ days: L, vehicle: 'public', cost: { car_days: 0, bed: [100, 100], bed_at: '2026-12-01' } }, L.map(programma => ({ programma })), { dest: { prices: { high: [], food: { eur: 40, checked_at: '2026-12-01' }, local: { eur: 5, checked_at: '2026-12-01' } } } }, 5, 2, R.costs);
+  const corsa = (by, cost_eur) => ({ l: { id: by, by, cost_eur } }), visita = (n, cost_eur) => ({ b: { id: 'v' + n, name: 'Visita ' + n, cost_eur } }), dice = L => inventati(L).fuori;
+  prova('fuori dal conto: niente se i prezzi ci sono, anche a zero', dice([[corsa('bus', 0), visita(1, 0)], [visita(2, 12)]]) === undefined, dice([[corsa('bus', 0)]]));
+  prova('  una corsa con il suo giorno, due visite per nome', dice([[corsa('bus', 3)], [corsa('transfer', null), visita(1, null)], [visita(2, null)]]) === 'Fuori dal conto, perché non ne abbiamo il prezzo: il trasferimento del giorno 2, «Visita 1» e «Visita 2».', dice([[corsa('bus', 3)], [corsa('transfer', null), visita(1, null)], [visita(2, null)]]));
+  prova('  andata e ritorno lo stesso giorno e in giorni diversi, e tante visite solo contate', dice([[corsa('transfer', null), corsa('transfer', null)], [corsa('train', null), visita(1, null), visita(2, null)], [corsa('train', null), visita(3, null)]]) === 'Fuori dal conto, perché non ne abbiamo il prezzo: i trasferimenti del giorno 1, i treni dei giorni 2 e 3 e 3 visite.', dice([[corsa('transfer', null), corsa('transfer', null)], [corsa('train', null), visita(1, null), visita(2, null)], [corsa('train', null), visita(3, null)]]));
   const storti = []; let conti = 0, prezzati = 0;
   for (const { id: d } of cat.destinazioni) {
     const F = await file(d), P = F.D.dest.prices, K = R.costs;
@@ -325,6 +349,11 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('una tappa chiusa in certe date: si sposta o si dice, venti giorni dopo non se ne parla', inData.chiusure.frasi.length && (dentroIl ? /^Dal(l')? ?\d.* è chiuso: in questa data non si può visitare/.test(ora.avv) : /Chiuso dal/.test(ora.info) && inData.chiusure.restano === 0) && !dopo.chiusure && !/[Cc]hiuso/.test(tap(dopo).info), [inData.chiusure, ora, tap(dopo).info]);
   delete ferma.closed_dates;
 
+  {
+    const g = (t, ...L) => ({ t, L: L.map(([k, n, opt]) => ({ k, n, opt })) }), va = (...G) => A.figure(G).map(k => k || '-').join(' ');
+    const visto = va(g('Verso Geiranger', ['a', 'Belvedere di Flydalsjuvet'], ['b', 'Geirangerfjord in battello']), g('Balconi e giardini', ['c', 'Il centro storico'], ['d', 'Il Giardino botanico']), g('Un giorno di sabbia', ['e', 'Museo', true], ['f', 'Le dune']), g('Dalla costa alla città', ['g', 'Il porto dalla collina'], ['h', 'Il mercato']), g('Di nuovo al Giardino', ['d', 'Il Giardino botanico'], ['c', 'Il centro storico']), g('Rientro', [undefined, 'Volo'], ['d', 'Il Giardino botanico']));
+    prova('la foto di un giorno: il posto del titolo, poi la prima tappa, le facoltative per ultime, mai due volte', visto === 'b d f g c -', visto);
+  }
   // Gli alloggi salvati (alloggi.js) seguono il posto e le notti
   {
     const isola = C.componi('X', V.pulito({ ...vIs, persone: 2 }), isl), S = Z.soste(isola.days), salvati = S.map((s, i) => ({ id: s.da, nome: 'Casa ' + i, indirizzo: '', codice: 'C' + i, dove: s.base, da: s.da, a: s.a }));
