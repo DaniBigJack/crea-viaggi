@@ -569,7 +569,7 @@
         3,
         4
       ],
-      "text": "In centro a Tromsø i marciapiedi sono spesso ghiacciati: servono suole che tengono bene o i ramponcini da scarpe. Fuori dai percorsi battuti c'è pericolo di valanghe: il bollettino, in inglese, è su varsom.no."
+      "text": "In centro a Tromsø i marciapiedi sono spesso ghiacciati: servono suole che tengono bene o i ramponcini da scarpe. Fuori dai percorsi battuti c'è pericolo di valanghe: il bollettino, in inglese, esce ogni giorno entro le 16, dal 1° dicembre al 31 maggio, su varsom.no."
     },
     {
       "months": [
@@ -606,7 +606,7 @@
     [
       "strati",
       "Pile e strati caldi",
-      "Le massime medie di Tromsø vanno da 16 gradi a luglio a −1 a gennaio"
+      "Anche a luglio e ad agosto possono capitare giornate fredde"
     ],
     [
       "scarpe",
@@ -722,7 +722,14 @@
     [
       "carta",
       "Carta di credito",
-      "Gli autobus di Tromsø non prendono contanti"
+      "Gli autobus di Tromsø non prendono contanti",
+      {
+        "blocks": [
+          "no-funivia-tromso",
+          "no-museo-polare",
+          "no-storgata"
+        ]
+      }
     ]
   ],
   "phrases": [
