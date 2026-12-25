@@ -66,7 +66,7 @@
        "at": "07:30"
       }
      ],
-     "plan_b": "Se il treno è pieno, alle 9:20 ne parte uno lento da Hua Lamphong, senza prenotazione: arriva alle 13:50."
+     "plan_b": "Se il treno è pieno ne parte uno lento da Hua Lamphong, senza prenotazione, alle 9:20 (alle 9:35 dal 15 marzo 2027): arriva verso le 14."
     },
     {
      "title": "La stazione dei re e la spiaggia",
@@ -87,12 +87,12 @@
      "stops": [
       {
        "link": "th-treno-hua-hin",
-       "at": "14:36",
+       "at": "14:15",
        "back": true
       },
       {
        "block": "th-chinatown",
-       "at": "19:00"
+       "at": "19:30"
       }
      ],
      "plan_b": "La mattina è libera, per la spiaggia. Chi arriva stanco cena vicino all'albergo: Chinatown c'è anche l'ultima sera."
@@ -219,7 +219,7 @@
        "at": "16:00"
       }
      ],
-     "plan_b": "Chi non vuole alzarsi presto prende il treno delle 13:55: arriva alle 16:21 e il ponte si vede al tramonto o la mattina dopo.",
+     "plan_b": "Chi non vuole alzarsi presto prende il treno delle 13:55 (13:30 dal 15 marzo 2027): arriva alle 16:21 e il ponte si vede al tramonto o la mattina dopo.",
      "waiting": [
       "th-centro-ferrovia"
      ]
@@ -261,7 +261,7 @@
       },
       {
        "block": "th-chinatown",
-       "at": "19:00"
+       "at": "19:30"
       }
      ],
      "plan_b": "La mattina è libera: il cimitero di guerra è vicino alla stazione, e i musei anche. Chi arriva stanco lascia Chinatown per l'ultima sera.",
@@ -436,10 +436,10 @@
      "stops": [
       {
        "link": "th-treno-bus-sukhothai",
-       "at": "12:16"
+       "at": "07:56"
       }
      ],
-     "plan_b": "Se il treno arriva tardi a Phitsanulok e l'ultimo autobus è partito, si prende un taxi o si dorme lì e si riparte la mattina."
+     "plan_b": "Se si perde questo treno ne passa uno più lento poco dopo, alle 8:38 (alle 8:59 dal 15 marzo 2027): arriva verso le 14. Se l'autobus è pieno si prende il minivan o un taxi."
     },
     {
      "title": "In bicicletta tra i Buddha",
@@ -533,7 +533,7 @@
        "at": "18:20"
       }
      ],
-     "plan_b": "Se le cuccette sono finite c'è un altro treno alle 17:05, oppure quello di giorno delle 7:30, che arriva alle 17:40."
+     "plan_b": "Se le cuccette sono finite c'è un altro treno alle 17:05. Oppure quello di giorno: parte alle 7:30 e arriva alle 17:40; dal 15 marzo 2027 parte alle 7:55 e arriva alle 20:20."
     },
     {
      "title": "Una sera a Chinatown",
@@ -628,10 +628,10 @@
       },
       {
        "link": "th-notte-bangkok-surat",
-       "at": "19:50"
+       "at": "19:30"
       }
      ],
-     "plan_b": "Le valigie restano in albergo fino al pomeriggio. Se le cuccette sono finite ci sono altri treni alle 18:50 e alle 20:30.",
+     "plan_b": "Le valigie restano in albergo fino al pomeriggio: verso le 17:30 si va alla stazione nuova, che è a circa 50 minuti. Se le cuccette sono finite ci sono altri treni alle 18:50 e dopo le 20.",
      "keep": "Il treno di notte è prenotato per questa sera.",
      "waiting": [
       "th-jim-thompson"
@@ -745,10 +745,10 @@
       },
       {
        "link": "th-notte-surat-bangkok",
-       "at": "19:31"
+       "at": "19:29"
       }
      ],
-     "plan_b": "Se il traghetto o la strada fanno perdere il treno delle 19:31, ce n'è un altro alle 20:23: si chiede di cambiare il biglietto.",
+     "plan_b": "Se il traghetto o la strada fanno perdere il treno, ce n'è un altro dopo le 20: si chiede in stazione di cambiare il biglietto.",
      "keep": "È il giorno di ritorno dal sud, con il treno prenotato."
     },
     {
@@ -786,7 +786,7 @@
   {
    "id": "th-grande-nord",
    "name": "Dal Siam al regno del nord",
-   "text": "Due settimane dalla capitale fino a Chiang Rai: le rovine di Ayutthaya e Sukhothai, i templi di legno di Chiang Mai, la montagna del Doi Suthep, il Tempio Bianco e quello blu. Si sale piano, con treni e autobus, e si torna in una notte.",
+   "text": "Tredici giorni dalla capitale fino a Chiang Rai: le rovine di Ayutthaya e Sukhothai, i templi di legno di Chiang Mai, la montagna del Doi Suthep, il Tempio Bianco e quello blu. Si sale piano, con treni e autobus, e si torna in una notte.",
    "photo": "tempio-bianco",
    "months": [
     11,
@@ -837,7 +837,7 @@
      "plan_b": "Con pioggia o troppo caldo si resta al coperto nel Wat Pho e si rimanda il Wat Arun: lo si guarda dalla riva, illuminato. Se il Grande Palazzo è chiuso per una cerimonia, si scambia con un altro giorno a Bangkok."
     },
     {
-     "title": "Il treno lento per Ayutthaya",
+     "title": "Il treno lento e le torri di Ayutthaya",
      "art": "thtreno",
      "base": "ayutthaya",
      "stops": [
@@ -847,26 +847,27 @@
       },
       {
        "block": "th-mahathat-ayutthaya",
-       "at": "15:00"
+       "at": "14:30"
+      },
+      {
+       "block": "th-si-sanphet",
+       "at": "16:30"
       }
      ],
-     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00."
+     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00. Chi arriva tardi, o è stanco, vede un tempio solo: sono vicini, e chiudono alle 18."
     },
     {
-     "title": "Tre torri e un treno",
-     "art": "thchedi",
+     "title": "Verso Sukhothai",
+     "art": "thtreno",
      "base": "sukhothai",
      "stops": [
       {
-       "block": "th-si-sanphet",
-       "at": "08:30"
-      },
-      {
        "link": "th-treno-bus-sukhothai",
-       "at": "12:16"
+       "at": "07:56"
       }
      ],
-     "plan_b": "Se il treno arriva tardi a Phitsanulok e l'ultimo autobus è partito, si prende un taxi o si dorme lì e si riparte la mattina."
+     "plan_b": "Se si perde questo treno ne passa uno più lento poco dopo, alle 8:38 (alle 8:59 dal 15 marzo 2027): arriva verso le 14. Se l'autobus è pieno si prende il minivan o un taxi.",
+     "kind": "transfer"
     },
     {
      "title": "In bicicletta tra i Buddha",

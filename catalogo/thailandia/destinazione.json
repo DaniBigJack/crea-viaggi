@@ -291,7 +291,7 @@
     98.987
    ],
    "bed": {
-    "eur": 34,
+    "eur": 40,
     "sources": [
      "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
     ],
@@ -347,10 +347,7 @@
     99.9577
    ],
    "bed": {
-    "eur": [
-     48,
-     68
-    ],
+    "eur": 48,
     "sources": [
      "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
     ],
@@ -382,8 +379,8 @@
    ],
    "bed": {
     "eur": [
-     48,
-     68
+     60,
+     85
     ],
     "sources": [
      "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
@@ -416,8 +413,8 @@
    ],
    "bed": {
     "eur": [
-     48,
-     68
+     60,
+     85
     ],
     "sources": [
      "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
@@ -523,7 +520,7 @@
     2,
     3
    ],
-   "text": "A dicembre 2026 il governo ha approvato una tassa d'ingresso di 450 baht per i turisti stranieri. Comincia per chi arriva in aereo 180 giorni dopo la pubblicazione della legge: prima di partire si controlla se è già in vigore."
+   "text": "A dicembre 2026 il governo ha approvato una tassa d'ingresso di 450 baht per i turisti stranieri. Comincia per chi arriva in aereo 180 giorni dopo la pubblicazione della legge: prima di partire si controlla se è già in vigore. Nel costo del viaggio non è contata."
   },
   {
    "months": [
@@ -553,7 +550,17 @@
     2,
     3
    ],
-   "text": "I treni si comprano su dticket.railway.co.th. Le cuccette si prenotano appena si sanno le date. I treni di terza classe per Ayutthaya e Kanchanaburi invece non si prenotano: si compra il biglietto in stazione."
+   "text": "Le medicine con ricetta viaggiano nella loro scatola, con una ricetta in inglese, e si dichiarano in aeroporto prima della dogana, all'ufficio Food and Drug Administration. Per Xanax, Valium e simili serve un permesso da chiedere prima di partire."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "I treni si comprano su dticket.railway.co.th. Le cuccette sono in vendita fino a sei mesi prima, i treni più corti con il posto 30 giorni prima. Quelli di terza classe per Ayutthaya e Kanchanaburi non si prenotano: si compra il biglietto in stazione. Il 15 marzo 2027 cambia l'orario."
   },
   {
    "months": [
@@ -600,11 +607,13 @@
    ],
    "blocks": [
     "th-ao-nang",
+    "th-railay",
+    "th-phra-nang",
     "th-phra-ae",
     "th-klong-dao",
     "th-hua-hin"
    ],
-   "text": "Al mare si guardano le bandiere: con quella rossa non si entra in acqua. Se il mare si ritira di colpo o la terra trema forte, si va subito in alto, lontano dalla riva."
+   "text": "Al mare si guardano le bandiere: con quella rossa non si entra in acqua. Nel mare delle Andamane di recente ci sono stati annegamenti per correnti e onde improvvise, anche vicino a riva. Se il mare si ritira di colpo o la terra trema forte, si va subito in alto."
   }
  ],
  "packing": [
@@ -688,8 +697,8 @@
   ],
   [
    "ricetta",
-   "Ricetta in inglese per le medicine",
-   "Alcune medicine comuni qui sono controllate"
+   "Medicine nella loro scatola, con la ricetta in inglese",
+   "Si dichiarano in aeroporto, prima della dogana"
   ],
   [
    "passaporto",
@@ -755,10 +764,10 @@
   ]
  ],
  "entry": {
-  "documents": "Serve il passaporto, valido ancora almeno sei mesi, non rovinato e con due pagine libere. Si compila online la carta d'arrivo TDAC nei tre giorni prima dell'arrivo: è gratis. Possono chiedere il biglietto di uscita e la prova di avere soldi per il viaggio, di norma 20.000 baht a persona. In giro si porta l'originale.",
+  "documents": "Serve il passaporto, valido ancora almeno sei mesi, non rovinato, con due pagine libere e senza timbri ricordo di luoghi turistici. Si compila online la carta d'arrivo TDAC nei tre giorni prima dell'arrivo: è gratis. Possono chiedere il biglietto di uscita e la prova di avere soldi per il viaggio, di norma 20.000 baht a persona. In giro si porta l'originale.",
   "visa": "Non serve per turismo fino a 30 giorni: è la regola nuova, in vigore dal 15 settembre 2026. L'esenzione vale di norma al massimo due volte in un anno solare. Una proroga di 30 giorni si chiede all'ufficio immigrazione.",
-  "health": "Nessuna vaccinazione obbligatoria arrivando dall'Italia. Ci sono dengue e chikungunya, e in alcune zone malaria: ci si protegge dalle zanzare. Si beve solo acqua in bottiglia. Attenzione agli alcolici di origine incerta. Serve un'assicurazione con spese mediche e rimpatrio: gli ospedali privati costano molto. Vaccini consigliati: si chiede al medico prima di partire.",
-  "safety": "La strada è il pericolo più grande, soprattutto in scooter. Sono sconsigliate le province di Yala, Pattani, Narathiwat e alcuni distretti di Songkhla, il confine con la Cambogia e le zone vicino al Myanmar: questi viaggi non ci passano. In mare contano le bandiere. Attenzione a borseggi, truffe sui gioielli e bevande offerte da sconosciuti. Prima di partire si legge Viaggiare Sicuri.",
+  "health": "Nessun vaccino obbligatorio arrivando dall'Italia; dopo uno scalo di più di 12 ore in un paese a rischio di febbre gialla serve il certificato. Ci sono dengue, chikungunya e, in alcune zone, malaria: ci si protegge dalle zanzare. Acqua solo in bottiglia, attenzione agli alcolici di origine incerta. Serve un'assicurazione con spese mediche e rimpatrio. Per i vaccini consigliati si chiede al medico.",
+  "safety": "La strada è il pericolo più grande, soprattutto in scooter. Sono sconsigliate le province di Yala, Pattani, Narathiwat e parte di Songkhla, il confine con la Cambogia e le zone vicino al Myanmar: questi viaggi non ci passano. In mare contano le bandiere, e le correnti cambiano di colpo. Attenzione a borseggi, truffe sui gioielli e bevande offerte da sconosciuti. Prima di partire si legge Viaggiare Sicuri.",
   "sources": [
    "https://www.viaggiaresicuri.it/schede_paese/pdf/THA.pdf",
    "https://www.viaggiaresicuri.it/find-country/country/THA",

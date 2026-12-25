@@ -107,7 +107,7 @@
    "cost_eur": 5.5,
    "optional": false,
    "weather": false,
-   "text": "Una torre alta e tutta decorata sulla riva del fiume, a cui i thailandesi collegano i raggi del sole che nasce. Si arriva con un traghetto che attraversa il fiume dal molo Tha Tien, vicino al Wat Pho, e costa pochi baht. Verso sera la torre si accende, e la vista più bella è dall'altra riva.",
+   "text": "Una torre alta e tutta decorata sulla riva del fiume, a cui i thailandesi collegano i raggi del sole che nasce. Si arriva con un traghetto che attraversa il fiume dal molo Tha Tien, vicino al Wat Pho, e costa pochi baht. La sera la torre è illuminata, e si vede bene dall'altra riva.",
    "open": [
     "08:00",
     "17:00"
@@ -308,21 +308,22 @@
    "cost_eur": 2.2,
    "optional": false,
    "weather": false,
-   "text": "Tre torri a campana, tutte in fila, nel posto dove sorgeva il primo palazzo dei re. Era il tempio più importante di Ayutthaya e servì da modello per quello del Buddha di Smeraldo a Bangkok. La mattina presto la luce è bella e c'è ancora poca gente.",
+   "text": "Tre torri a campana, tutte in fila, nel posto dove sorgeva il primo palazzo dei re. Era il tempio più importante di Ayutthaya e servì da modello per quello del Buddha di Smeraldo a Bangkok. Appena apre, e prima della chiusura, ci sono meno gruppi.",
    "open": [
     "08:00",
     "17:00"
    ],
    "art": "thchedi",
    "car_free": true,
-   "cost_note": "80 baht per gli stranieri secondo una guida aggiornata ad agosto 2026: la pagina ufficiale non si apriva. I prezzi di questi parchi possono salire fino a 200 baht. Esiste anche un biglietto unico per più templi.",
+   "cost_note": "80 baht per gli stranieri, anche secondo un giornale thailandese di dicembre 2026. I prezzi di questi parchi possono salire fino a 200 baht. Esiste anche un biglietto unico per più templi, 300 baht secondo una guida.",
    "warning": "Aperto dalle 8:00 alle 18:00. A fine dicembre, per la festa di Capodanno, il parco è molto pieno.",
    "photo": "si-sanphet",
    "chapter": "si-sanphet",
    "level": "researched",
    "sources": [
     "https://ayutthaya-history.com/wat-phra-si-sanphet-1.html",
-    "https://en.wikivoyage.org/wiki/Ayutthaya"
+    "https://en.wikivoyage.org/wiki/Ayutthaya",
+    "https://www.nationthailand.com/news/tourism/40075042"
    ],
    "checked_at": "2026-12-25"
   },
@@ -349,7 +350,7 @@
    "cost_eur": 2.2,
    "optional": false,
    "weather": false,
-   "text": "Una torre alta e scura che si specchia in uno stagno pieno di verde. Fu costruita dove venne cremato il re che fondò Ayutthaya. È accanto agli altri templi, ma molti la saltano: qui si cammina quasi da soli.",
+   "text": "Una torre alta accanto a uno stagno pieno di verde. Fu costruita dove venne cremato il re che fondò Ayutthaya. È vicino agli altri templi, e la punta della torre è ancora intera.",
    "open": [
     "08:00",
     "17:00"
@@ -364,7 +365,8 @@
     "https://ayutthaya-history.com/wat-phra-ram-1.html",
     "https://en.wikivoyage.org/wiki/Ayutthaya"
    ],
-   "checked_at": "2026-12-25"
+   "checked_at": "2026-12-25",
+   "warning": "Aperto dalle 8:00 alle 18:00. C'è poca ombra."
   },
   {
    "id": "th-ponte-kwai",
@@ -623,7 +625,7 @@
    ],
    "art": "thchedi",
    "car_free": true,
-   "cost_note": "50 baht secondo una guida: può essere cambiato.",
+   "cost_note": "50 baht secondo una guida del 2023: può essere cambiato.",
    "photo": "chedi-luang",
    "chapter": "chedi-luang",
    "level": "researched",
@@ -776,7 +778,7 @@
    ],
    "art": "thbianco",
    "cost_note": "200 baht dal 1° gennaio 2026 (giornale thailandese), con la grotta delle opere. Gratis sotto 120 cm e da 70 anni.",
-   "warning": "Spalle e ginocchia coperte. Dentro non si fanno foto. Secondo una guida un po' vecchia chiude alle 17:00: si va la mattina.",
+   "warning": "Spalle e ginocchia coperte. Dentro non si fanno foto. Secondo una guida chiude alle 17:00, e alle 17:30 nel fine settimana: si va la mattina.",
    "photo": "tempio-bianco",
    "chapter": "tempio-bianco",
    "level": "researched",
@@ -815,7 +817,7 @@
    ],
    "art": "thblu",
    "car_free": true,
-   "cost_note": "Le guide non parlano di un biglietto. Il tuk-tuk si concorda prima di salire.",
+   "cost_note": "L'ingresso è gratis secondo una guida. Il tuk-tuk dal centro costa circa 80 baht, e si concorda prima di salire.",
    "photo": "tempio-blu",
    "chapter": "tempio-blu",
    "level": "researched",
@@ -887,14 +889,14 @@
    "cost_eur": 0,
    "optional": false,
    "weather": false,
-   "text": "Una spiaggia lunga con le barche di legno in fila e grandi rocce verdi sul mare. È il punto di partenza per tutta la costa. Per fare il bagno con più calma si cammina fino a Nopparat Thara, la spiaggia accanto. Al tramonto ci si ritrova tutti qui.",
+   "text": "Una spiaggia lunga con le barche di legno in fila e grandi rocce verdi sul mare. È il punto di partenza per tutta la costa. Per fare il bagno con più calma si cammina fino a Nopparat Thara, la spiaggia accanto. La sera il sole scende sul mare.",
    "open": [
     "08:00",
     "18:00"
    ],
    "art": "thfaraglioni",
    "car_free": true,
-   "warning": "Con la bandiera rossa non si entra in acqua. Attenzione alle barche a motore vicino a riva.",
+   "warning": "Con la bandiera rossa non si entra in acqua. Nel mare delle Andamane le correnti cambiano di colpo, anche vicino a riva. Attenzione alle barche a motore.",
    "photo": "ao-nang",
    "chapter": "ao-nang",
    "level": "researched",
@@ -933,7 +935,7 @@
    ],
    "art": "thfaraglioni",
    "cost_note": "La barca si paga a parte.",
-   "warning": "Ci sono le scimmie: non si dà da mangiare (c'è la multa) e si tiene il cibo chiuso nella borsa.",
+   "warning": "Con la bandiera rossa non si entra in acqua. Nel mare delle Andamane le correnti cambiano di colpo, anche vicino a riva. Le scimmie rubano il cibo: si tiene chiuso nella borsa e non se ne dà (c'è la multa).",
    "photo": "railay",
    "chapter": "railay",
    "level": "researched",
@@ -971,7 +973,7 @@
     "15:00"
    ],
    "art": "thfaraglioni",
-   "warning": "Il sentiero da Railay passa sotto le rocce ed è facile. Con la bandiera rossa non si entra in acqua.",
+   "warning": "Il sentiero da Railay passa sotto le rocce ed è facile. Con la bandiera rossa non si entra in acqua. Nel mare delle Andamane le correnti cambiano di colpo, anche vicino a riva.",
    "photo": "phra-nang",
    "chapter": "phra-nang",
    "level": "researched",
@@ -1003,7 +1005,7 @@
    "cost_eur": 0,
    "optional": true,
    "weather": true,
-   "text": "Il Wat Tham Suea è un monastero tra le grotte, vicino a Krabi. Una scala di 1.260 gradini, molto ripida, porta a un grande Buddha dorato in cima alla roccia, con la vista fino al mare. La tigre è solo nel nome: non ci sono animali in gabbia.",
+   "text": "Il Wat Tham Suea è un monastero tra le grotte, vicino a Krabi. Una scala di 1.260 gradini, molto ripida, porta a un grande Buddha dorato in cima alla roccia, con la vista fino al mare. La tigre è nel nome della grotta.",
    "open": [
     "07:00",
     "15:00"
@@ -1011,7 +1013,7 @@
    "art": "thmontagna",
    "alternative": "Una mattina di mare a Nopparat Thara, la spiaggia tranquilla accanto ad Ao Nang.",
    "cost_note": "Nessuna guida letta parla di un biglietto. Il taxi da Ao Nang si concorda prima: il prezzo non l'abbiamo letto.",
-   "warning": "Si sale presto, con molta acqua, e non con la pioggia o con problemi di cuore. Spalle e ginocchia coperte.",
+   "warning": "Si sale presto, con molta acqua, e non con la pioggia o con problemi di cuore. Le scimmie rubano il cibo: si tiene chiuso nella borsa. Spalle e ginocchia coperte.",
    "photo": "grotta-tigre",
    "chapter": "grotta-tigre",
    "level": "researched",
@@ -1078,14 +1080,14 @@
    "cost_eur": 0,
    "optional": false,
    "weather": false,
-   "text": "Cinque chilometri di sabbia e alberi, a dieci minuti dal porto. Guarda a ovest, quindi ogni sera il sole scende dritto nel mare. Si cammina, si fa il bagno, poi si cena con i piedi nella sabbia.",
+   "text": "Cinque chilometri di sabbia e alberi, a dieci minuti dal porto. Guarda a ovest: con il cielo pulito il sole tramonta nel mare. Si cammina, si fa il bagno, poi si cena sulla spiaggia.",
    "open": [
     "08:00",
     "18:00"
    ],
    "art": "thtramonto",
    "car_free": true,
-   "warning": "Con la bandiera rossa non si entra in acqua.",
+   "warning": "Con la bandiera rossa non si entra in acqua. Nel mare delle Andamane le correnti cambiano di colpo, anche vicino a riva. Qui l'acqua diventa alta in fretta: attenzione con i bambini.",
    "photo": "phra-ae",
    "chapter": "phra-ae",
    "level": "researched",
@@ -1116,14 +1118,14 @@
    "cost_eur": 0,
    "optional": false,
    "weather": false,
-   "text": "La spiaggia più vicina al porto di Saladan, larga e piatta: con la bassa marea la sabbia sembra non finire. L'acqua scende piano, e per questo piace alle famiglie. Qui si fa poco, ed è il bello.",
+   "text": "La spiaggia più vicina al porto di Saladan: tre chilometri di sabbia chiara. La forma della baia tiene l'acqua calma, e per questo piace alle famiglie. Dietro ci sono ristoranti. Qui si fa poco, ed è il bello.",
    "open": [
     "08:00",
     "16:00"
    ],
    "art": "thtramonto",
    "car_free": true,
-   "warning": "Con la bandiera rossa non si entra in acqua.",
+   "warning": "Con la bandiera rossa non si entra in acqua. Nel mare delle Andamane le correnti cambiano di colpo, anche vicino a riva.",
    "photo": "klong-dao",
    "level": "researched",
    "sources": [
@@ -1153,7 +1155,7 @@
    "cost_eur": 0,
    "optional": false,
    "weather": false,
-   "text": "Prima ci vivevano gli zingari del mare, poi divenne il porto dei mercanti. Oggi la via principale ha case di legno, lanterne cinesi e botteghe. Dietro, le case stanno in piedi sull'acqua: si beve qualcosa su una terrazza e si guardano le isole.",
+   "text": "Nacque come villaggio del popolo del mare, poi arrivarono i mercanti. Oggi la via principale ha case di legno, lanterne cinesi e botteghe. Dietro, le case stanno in piedi sull'acqua: si beve qualcosa su una terrazza e si guardano le isole.",
    "open": [
     "09:00",
     "16:00"

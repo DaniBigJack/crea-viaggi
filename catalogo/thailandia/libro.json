@@ -134,13 +134,13 @@
   },
   "wat-arun": {
    "t": "Il tempio del sole che nasce",
-   "s": "Il suo nome parla dell'alba, e i thailandesi legano questo tempio ai raggi del sole che sorge: ci vanno a pregare per avere fortuna nella vita. Ma il momento più bello, per chi guarda, è la sera, quando il sole scende dietro la torre e il fiume diventa arancione.",
+   "s": "Il suo nome parla dell'alba, e i thailandesi legano questo tempio ai raggi del sole che sorge: ci vanno a pregare per avere fortuna nella vita. La sera invece il sole scende dietro la torre, e dall'altra riva la si vede illuminata.",
    "f": "Il traghetto che attraversa il fiume costa solo pochi baht, meno di un caffè.",
    "checked": true
   },
   "wat-suthat": {
    "t": "L'altalena dei bramini",
-   "s": "Davanti al tempio due pali rossi reggono un'altalena gigante. Una volta, durante le cerimonie dei bramini, c'era chi ci saliva davvero. L'uso finì sotto il re Rama VII, circa un secolo fa. L'altalena è rimasta, e oggi ci passano sotto i motorini.",
+   "s": "Davanti al tempio due pali rossi reggono un'altalena gigante. Una volta, durante le cerimonie dei bramini, c'era chi ci saliva davvero. L'uso finì sotto il re Rama VII, circa un secolo fa. L'altalena è rimasta, davanti al tempio.",
    "f": "Dentro il tempio i fedeli chiedono a due Buddha di aiutarli a vedere più lontano nei momenti difficili.",
    "checked": true
   },
@@ -182,7 +182,7 @@
   },
   "ferrovia-nam-tok": {
    "t": "Il treno che cammina piano",
-   "s": "Della ferrovia per la Birmania resta solo il tratto fino a Nam Tok. Sul viadotto di Wampo, appoggiato alla roccia, il treno rallenta e passa piano sul legno che scricchiola, con il fiume sotto. Ottant'anni fa era una linea di guerra; oggi ci viaggiano studenti, contadini e viaggiatori.",
+   "s": "Della ferrovia per la Birmania resta solo il tratto fino a Nam Tok. Sul viadotto di Wampo, appoggiato alla roccia, il treno rallenta e passa piano sul legno che scricchiola, con il fiume sotto. Ottant'anni fa era una linea di guerra; oggi è un treno di tutti i giorni, con i finestrini aperti.",
    "f": "Sul ponte i treni non possono andare a più di 10 km all'ora.",
    "checked": true
   },
@@ -212,7 +212,7 @@
   },
   "chedi-luang": {
    "t": "La torre senza punta",
-   "s": "Fu cominciata verso il 1391 e diventò la torre più grande della città. Poi, nel 1545, la terra tremò e la cima cadde. Nessuno l'ha più ricostruita, e forse è meglio così: la torre rotta racconta la storia della città più di una torre nuova.",
+   "s": "Fu cominciata verso il 1391 e diventò la torre più grande della città. Poi, nel 1545, la terra tremò e la cima cadde. La punta non c'è più, e la torre rotta ricorda ancora quel giorno.",
    "f": "Chedi è la parola thailandese per queste torri, che custodiscono reliquie.",
    "checked": true
   },
@@ -248,13 +248,13 @@
   },
   "ao-nang": {
    "t": "La spiaggia delle partenze",
-   "s": "Ad Ao Nang la mattina è una stazione, ma di barche. Hanno la prua alta e un motore con un'asta lunghissima: per questo si chiamano barche dalla coda lunga. Una dopo l'altra portano la gente a Railay e alle isole, e la sera tornano tutte a dormire sulla sabbia.",
-   "f": "Molte barche hanno nastri colorati sulla prua.",
-   "checked": false
+   "s": "Ao Nang è una lunga baia di sabbia, tra pareti di roccia che scendono nel mare. Da qui partono le barche di legno dalla coda lunga, per Railay e per le isole. Accanto c'è un'altra spiaggia, Nopparat Thara, più tranquilla: con la bassa marea si cammina lontano sulla sabbia.",
+   "f": "In barca, da qui a Railay ci vuole circa un quarto d'ora.",
+   "checked": true
   },
   "railay": {
    "t": "Un pezzo di terra che sembra un'isola",
-   "s": "Railay è attaccata alla terraferma, ma le pareti di roccia sono così alte che nessuna strada è mai arrivata. Si entra e si esce solo dal mare, con i piedi nell'acqua. Senza auto e senza motorini, la sera, quando partono le ultime barche, diventa silenziosa.",
+   "s": "Railay è attaccata alla terraferma, ma le pareti di roccia sono così alte che nessuna strada è mai arrivata. Si entra e si esce solo dal mare, con i piedi nell'acqua. Non ci sono auto: si va a piedi da una spiaggia all'altra.",
    "f": "Gli scalatori arrivano da tutto il mondo per queste pareti.",
    "checked": true
   },
@@ -266,19 +266,19 @@
   },
   "grotta-tigre": {
    "t": "Milleduecentosessanta",
-   "s": "Il monastero sta in basso, tra le grotte dove i monaci meditano. Il grande Buddha dorato sta in cima alla roccia, e in mezzo ci sono 1.260 gradini. Chi sale piano arriva quasi sempre; chi corre si ferma a metà. In alto c'è silenzio e si vede tutta la campagna intorno.",
+   "s": "Il monastero sta in basso, tra le grotte dove i monaci meditano. Il grande Buddha dorato sta in cima alla roccia, e in mezzo ci sono 1.260 gradini. Una guida ne conta 1.237, un'altra 1.260: chi sale può contarli. Dall'alto la vista arriva fino al mare.",
    "f": "È come salire a piedi un palazzo molto, molto alto, senza ascensore.",
    "checked": true
   },
   "phra-ae": {
    "t": "La spiaggia che guarda a ovest",
-   "s": "Phra Ae è il nome vero; per tutti è Long Beach, la spiaggia lunga. Sono cinque chilometri, con alberi al posto dei palazzi. Guarda a ovest, e quindi ogni sera c'è lo stesso spettacolo gratis: il sole che entra nel mare. Verso le sei la gente si siede sulla sabbia e smette di parlare.",
+   "s": "Phra Ae è il nome vero; per tutti è Long Beach, la spiaggia lunga. Sono cinque chilometri, con alberi al posto dei palazzi. Guarda a ovest, e con il cielo pulito si vede il sole che entra nel mare.",
    "f": "L'isola è lunga circa 30 km e larga 6.",
    "checked": true
   },
   "lanta-old-town": {
-   "t": "Zingari del mare, mercanti e lanterne",
-   "s": "I primi a vivere qui furono gli zingari del mare. Poi arrivarono i mercanti, molti cinesi, e il villaggio diventò il porto più importante dell'isola. Le case stanno su palafitte: davanti la via con le botteghe, dietro l'acqua. Quando il commercio si spostò, il tempo rallentò, e si vede.",
+   "t": "Il popolo del mare, i mercanti e le lanterne",
+   "s": "I primi a vivere qui furono le famiglie del popolo del mare. Poi arrivarono i mercanti, molti cinesi, e il villaggio diventò il porto più importante dell'isola. Le case stanno su palafitte: davanti la via con le botteghe, dietro l'acqua. Poi il commercio si spostò, e il villaggio è rimasto tranquillo.",
    "f": "Con l'alta marea il mare passa sotto i pavimenti.",
    "checked": true
   }
