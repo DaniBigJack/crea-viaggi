@@ -9,7 +9,7 @@ Per person per day = car + road (fuel, tolls, parking) + beds + food + tickets, 
 - Two prices for car and beds: busy months (`high`) and all the others.
 - Car and road are split between the people in the car, a double room between two. One person alone pays all of it.
 - From four people the car is a bigger class. More than five people take more cars.
-- The figure is rounded to 10 euros and shown as "circa". If one part is missing, the trip says "da calcolare".
+- The figure is rounded to 5 euros (`costs.round` in `regole.json`) and shown as "circa". The total is that figure times the days, so whoever multiplies finds the same number. A trip can be 2.5 euros a day away from the exact cost. If one part is missing, the trip says "da calcolare".
 - Not included: flight, travel insurance, shopping, extra tours. Guided trips never get a calculated figure.
 
 The numbers that are our own choice (people, litres per 100 km, rounding) are in `matching.costs` of `catalogo/regole.json`.

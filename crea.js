@@ -140,7 +140,8 @@ function avvisi(o) {
   const L = [], n = o.route.days.length;
   if (o.scarto) L.push(`Dura ${n} giorni, ${['', 'uno', 'due', 'tre'][Math.abs(o.scarto)] || Math.abs(o.scarto)} ${o.scarto > 0 ? 'in più' : 'in meno'} di quelli che hai chiesto.`);
   if (o.dClima) L.push(`Il clima è ${CLIMA[o.clima].toLowerCase()}, non ${CLIMA[r.clima].toLowerCase()}: ${A.aMese(o.mese)} la massima media è ${gradi(o.tmax)}.`);
-  if (o.dBudget > 0) L.push('Costa più del budget che hai scelto.');
+  // "Circa 80 €" con un budget fino a 80 €: è il resto, senza prezzo, che lo porta oltre
+  if (o.dBudget > 0) L.push(o.costo && o.alGiorno <= R().budget_day_eur[r.budget] ? 'È al limite del budget che hai scelto, e qualcosa non ha ancora un prezzo: può superarlo.' : 'Costa più del budget che hai scelto.');
   if (o.dBudget == null) L.push('Costo al giorno ancora da calcolare: può superare il tuo budget.');
   if (o.senzaPrezzo.length) L.push(`Prezzo da verificare: ${nomi(o.senzaPrezzo)}.`);
   if (o.passaggiSenzaPrezzo.length) {
@@ -161,7 +162,7 @@ function perche(o) {
   const L = [];
   if (o.mesi) L.push(o.mesi.length === 1 ? `Va bene solo ${neiMesi(o.mesi)}` : `Va bene ${neiMesi(o.mesi)}`);
   if (!o.dClima) L.push(`Clima ${CLIMA[o.clima].toLowerCase()}: ${A.aMese(o.mese)} la massima media è ${gradi(o.tmax)}`);
-  if (o.dBudget != null && o.dBudget <= 0) L.push(`Circa ${euro(o.alGiorno)} al giorno${o.costo ? ` a persona, ${IN(o.costo.persone)}` : ''}, ${o.dBudget ? 'sotto il' : 'nel'} tuo budget`);
+  if (o.dBudget != null && o.dBudget <= 0) L.push(`Circa ${euro(o.alGiorno)} al giorno${o.costo ? ` a persona, ${IN(o.costo.persone)}` : ''}${(L => L.length ? `, più ${window.Voli.elenco(L)}` : '')(fuoriConto(o))}: ${o.dBudget ? 'sotto il' : 'nel'} tuo budget`);
   if (Math.abs(o.route.wild - r.selvaggio) <= 1) L.push(`${SELVAGGIO[o.route.wild - 1]}: vicino a quello che cerchi`);
   return L;
 }
@@ -185,7 +186,7 @@ function stagione(o, D, route, mese) {
   return !L.length ? '' : `<details class="road stagione"${L.length <= 3 ? ' open' : ''}><summary><span><b>Da sapere ${esc(A.aMese(mese))}</b><small>${L.length === 1 ? 'Una cosa' : `${L.length} cose`} su questa stagione</small></span></summary><div class="rbody">${L.map(g => `<p class="small">${esc(g.text)}</p>`).join('')}</div></details>`;
 }
 // Senza il costo restano due caselle: che manca lo dice l'avviso
-const fatti = o => `<div class="facts${o.alGiorno == null ? ' f2' : ''}"><div><small>Durata</small><b>${o.route.days.length} giorni</b></div>${o.alGiorno == null ? '' : `<div><small>Al giorno</small><b>~${euro(o.alGiorno)}</b></div>`}<div><small>Fatica</small><b>${o.fatica} su 5</b></div></div>`;
+const fatti = o => `<div class="facts${o.alGiorno == null ? ' f2' : ''}"><div><small>Durata</small><b>${o.route.days.length} giorni</b></div>${o.alGiorno == null ? '' : `<div><small>Al giorno</small><b>~${euro(o.alGiorno)}</b>${(L => L.length ? `<span>+ ${esc(L.length > 1 ? 'altro' : L[0])}</span>` : '')(fuoriConto(o))}</div>`}<div><small>Fatica</small><b>${o.fatica} su 5</b></div></div>`;
 // Serve qualcuno che guidi? Si dice su ogni viaggio, prima di aprirlo
 const AUTOBUS = '<path d="M5 17V6.5C5 4.6 8 4 12 4s7 .6 7 2.5V17zM5 12h14M8 17v2.5M16 17v2.5M8.3 14.6h.1M15.6 14.6h.1"/>', AUTO = '<path d="M4 17v-4.2l2-5.3C6.3 6.6 7 6 8 6h8c1 0 1.7.6 2 1.5l2 5.3V17zM4.2 12.5h15.6M6.5 17v2M17.5 17v2M7.5 14.8h.1M16.4 14.8h.1"/>';
 function mezzo({ route }) {
@@ -195,7 +196,15 @@ function mezzo({ route }) {
 }
 // Il totale sotto al costo al giorno. Il conto è per quanti dice regole.json: quanti si è davvero si chiede nell'anteprima, e lì il totale si rifà
 const IN = n => 'viaggiando in ' + (['', 'uno', 'due', 'tre', 'quattro'][n] || n);
-const totale = o => !o.costo ? '' : `<p class="totale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h14.5c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5h-13C4.7 19.5 4 18.8 4 18zM4 7.5c0-1.4.9-2.1 2-2.3L16.5 4v3.5M16 13.5h.1"/></svg><span>In tutto ~${euro(o.costo.persona)} a testa <small>${IN(o.costo.persone)}, senza il volo</small></span></p>`;
+// Quello che nel costo non c'è perché manca il prezzo, in due parole accanto al numero: "2 trasferimenti", "una visita". Per esteso, con i giorni, nella pagina del viaggio (Componi.costo)
+const CORSE = { train: ['un treno', 'treni'], bus: ['un autobus', 'autobus'], ferry: ['un traghetto', 'traghetti'], boat: ['un battello', 'battelli'], flight: ['un volo interno', 'voli interni'], transfer: ['un trasferimento', 'trasferimenti'], cable_car: ['una funivia', 'funivie'] };
+function fuoriConto(o) {
+  if (!o.costo) return [];
+  const n = {}; for (const x of o.passaggiSenzaPrezzo) n[x.l.by] = (n[x.l.by] || 0) + 1;
+  const L = Object.entries(n).map(([by, q]) => q === 1 ? CORSE[by][0] : q + ' ' + CORSE[by][1]), v = o.senzaPrezzo.length;
+  return v ? [...L, v === 1 ? 'una visita' : v + ' visite'] : L;
+}
+const totale = o => !o.costo ? '' : `<p class="totale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h14.5c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5h-13C4.7 19.5 4 18.8 4 18zM4 7.5c0-1.4.9-2.1 2-2.3L16.5 4v3.5M16 13.5h.1"/></svg><span>In tutto ~${euro(o.costo.persona)} a testa <small>${IN(o.costo.persone)}, senza ${window.Voli.elenco(['il volo', ...fuoriConto(o)])}</small></span></p>`;
 // Ingressi e attività: con e senza le facoltative, che nel costo al giorno sono contate
 function ingressi(o) {
   const extra = o.facoltative.reduce((s, b) => s + (b.cost_eur || 0), 0); if (!o.ingressi && !extra) return '';

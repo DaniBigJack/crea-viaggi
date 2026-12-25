@@ -179,6 +179,8 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 - In a created trip the cost counts the real days and people, and is calculated again at every opening.
 - Routes that end in another town miss the fee for leaving the car there: only a real quote helps.
 - **Optional visits with a price are in the cost.** The row ("Ingressi, biglietti e attività facoltative") and the note say it, and how much they weigh. The line above the days (`ingressi()` in `crea.js`) gives both numbers, without and with them. The cards show the total for each person (`totale()`), for the number of people of `matching.costs.people`.
+- **The budget people choose** (`valuta()` in `abbina.js`): the figure on the screen against the limits of `regole.json`. When something has no price the exact cost counts instead, and exactly at the limit is already above, because the real cost is higher. **A few euros above** (one rounding) put a trip further down and are said on its card, but do not take it away by themselves: 85 euros for who chose up to 80 is better than no answer. Two bands above is always out.
+- On the cards of the proposals what is left out is next to the price in two words (`fuoriConto()` in `crea.js`): "+ 2 trasferimenti".
 - **What is left out** (`fuoriConto()` in `componi.js`): every ride and visit with `cost_eur` null, in one sentence next to the total, in the proposal, the trip, the PDF and the pages for Google. Rides with their day, visits by name up to two, then only how many. With no gap there is no sentence.
 
 ## 14. Photos, speed, access
