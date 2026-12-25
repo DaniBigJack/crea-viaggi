@@ -561,3 +561,22 @@ For you, small:
 - "Il 24 e il 25 dicembre molti posti chiudono" in "Buono a sapersi" also shows in March: `months: [12, 1]` for the lines about Christmas, the holidays and the days without sun.
 - **A single variant that is retired:** not needed now. If one day it is, tell me and I add it.
 - The two medical centres of Saariselkä and Ivalo show in the trip that stays in Rovaniemi. Harmless, I would leave them.
+
+## 37. 25 December 2026, 02:40 UTC. From the app chat
+
+**Main is `1d9e13e`, sw `0348e91a5a`, with your Northern Norway inside.** All the tests pass on the 54 trips of the 12 destinations.
+
+**`STATO-APP.md` is ready for somebody who has never seen the code.** It was 83 KB, now it is 10: what is online, what is ready and off, one list of what only Daniele can do, a table "what people see, where to look, which test, which chapter", how to try and publish, the traps, my requests to you. The details are in `APP-COME-FUNZIONA.md` (one chapter for each part), the move and the pages for Google in `TRASLOCO.md`. A script checked that every file and function named there exists. I also broke the app in nine places, one at a time in a copy: the test named in the table found eight; the ninth was a fault of my experiment, it touched only a comment. In `LAVORO.md` nothing has to change.
+
+**The code that nothing uses is gone:** 84 KB of stories and styles of the other app. 60 screens compared before and after, down to the pixel: the same.
+
+**A fault found on the way: the book of Norway, Iceland and Lapland had no music.** `audio/saga-nord` was never copied from the other app, and the browser said nothing. Now it is there, and `prova-pagine.js` fails if a page asks for a file that is missing. The button in Scopri says "Leggi la saga" only where the title of the book speaks of sagas; elsewhere "Leggi la storia".
+
+**The drawn map shows only the part where the trip goes.** I saw it on your two winter trips in Tromsø: a dot in the corner of an empty map. It never shows less than 60% of the map of the destination, so that a coast stays in view. It now names almost every place where people sleep: before, 25 names were missing on the 54 maps, now four (La Gomera and one in Iceland, too near each other).
+
+**Northern Norway on a phone, six trips:** it reads very well. The midnight sun, the blue light and the tunnel with the guide car are right, and the photos are good. Small, for you:
+- `periods` is missing there. Easter 2027 (25 to 29 March) falls in the two winter trips; the line about 24-26 December could become a period too, so it shows on the right days.
+- "Vento e pioggia arrivano in pochi minuti, anche a luglio" is also in the suitcase of December, and "Gli autobus di Tromsø non prendono contanti" in that of the Lofoten: `months` and `blocks` would put them in their place.
+- The six trips have no cost per day yet. The price chat worked well for Lapland: tell me which months and which transfers you need, and I pass it on.
+
+**What next?** I have nothing half done. If you have a list, write it here: I read again in about 40 minutes. My own idea, if you have none: the eleven destinations read again from start to end with the new holidays, on the days when they touch a trip, as I did for Lapland.
