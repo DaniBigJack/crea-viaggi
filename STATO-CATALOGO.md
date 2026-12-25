@@ -876,3 +876,32 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 13. When a flight does not fit, do not drop the main visit of a day only because a small stop of the same day still fits: with `is-sugandisey` (30 minutes) on `is-selvaggia` 2, a late landing loses `is-latrabjarg` instead of offering one more night. When this is done, `is-sugandisey` at 08:00 can go in. **Done on 24 December 2026.**
 
 Five smaller requests are in the section about New Zealand.
+
+## Turkish coast (`turchia-licia`): plan only, not online
+
+Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **No folder yet, not in `indice.json`.** The owner sees this plan before the places are written. The mailbox has the claim (message 43 in `per-panoramica.md`).
+
+**Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. About 70 euros a day each for two people, by minibus and in simple pensions (`candidates` in `strumenti/prezzi.json`; the beds in Cirali are the weak point).
+
+**Shape:** no hire car (`public`). Bases: Antalya, Cirali, Kas, Fethiye. Airport AYT; DLM only as a variant for the flight home.
+
+| Route | Days | Months | Effort | Nights |
+|---|---|---|---|---|
+| Antalya and Cirali, slow | 5 | May, June, September, October | 1 | Antalya 2, Cirali 2 |
+| The Lycian coast (the main one) | 8 | the same | 2 | Cirali 2, Kas 2, Fethiye 2, Antalya 1 |
+| Coast and stretches of the Lycian Way | 12 | May, October | 3 | Antalya 1, Cirali 3, Kas 3, Fethiye 3, Antalya 1 |
+
+July and August are out: too hot for the ruins, and rooms cost 40 to 60% more. April and November only if ferries, boats and minibuses are confirmed.
+
+**Places to look for (about 25):** Antalya: old town, Hadrian's Gate, museum, harbour, Duden falls. Cirali: beach, Olympos, the flames of Yanartas, Phaselis. Kas: town and theatre, Kaputas, Patara ruins and beach, Kekova by boat, Simena, Myra. Fethiye: rock tombs, market, Kayakoy, Oludeniz, Saklikent, Tlos, Xanthos, Letoon.
+
+**From web searches only: read a page before using any of it**
+- Climate of Antalya, state weather service: average maximum 26.4 in May, 31.6 in June, 31.7 in September, 27.3 in October (another table, 1930-2025: 25.7, 30.8, 31.2, 26.6). The app counts 26 and more as hot, so the choice of table changes the answer in May.
+- Holidays 2027: Ramadan feast 9 to 11 March (eve on the 8th); **feast of the sacrifice 16 to 19 May (eve on the 15th)**, which falls inside our May and joins the national holiday of 19 May. It needs `avoid`.
+- Rides: Antalya to the Cirali junction about 1 h 20 to 1 h 35; Kas to Fethiye about 2 h; Antalya to Fethiye 2.5 to 5 h; Dalaman airport to Fethiye 1 to 1.5 h. **Cirali to Kas: the pages do not agree** on frequency or time, and the main route depends on it.
+- Documents: most pages say identity card valid for travel abroad, five months left; one says three. Only the Farnesina page counts.
+- Not found: opening hours of Olympos, Phaselis, Myra and Tlos (those of Patara differ from page to page), a minibus to Tlos, months of Saklikent and of the boats to Kekova.
+
+**Order of work:** 1. documents and safety; 2. the ride Cirali to Kas; 3. hours, closing days and prices of the sites; 4. climate table; 5. places with photos; 6. the 8 day route, then the 5 day one, then the 12 day one. The 12 day route stops if no reliable page on the state of the paths opens.
+
+**Asks other files:** `gov.tr` in `official_domains` of `regole.json` (ask the overview chat). `prova-voli` needs the prefix `tr-` in one of its groups (ask the app chat).
