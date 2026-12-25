@@ -17,7 +17,7 @@
       "https://open.er-api.com/v6/latest/EUR"
     ]
   },
-  "text": "I fiordi della Norvegia occidentale: pareti di roccia a picco sull'acqua, cascate a bordo strada, ghiacciai, chiese di legno e strade che si arrampicano tra i monti. Un viaggio in auto, da maggio a settembre.",
+  "text": "I fiordi della Norvegia occidentale: pareti di roccia a picco sull'acqua, cascate a bordo strada, ghiacciai, chiese di legno e strade che si arrampicano tra i monti. Da maggio a settembre, in auto oppure in treno, autobus e battello.",
   "cover": "geirangerfjord",
   "categories": {
     "cascata": "Cascata",
@@ -153,6 +153,42 @@
   ],
   "bases": [
     {
+      "id": "stavanger",
+      "name": "Stavanger",
+      "ll": [
+        58.9695,
+        5.7331
+      ],
+      "bed": {
+        "eur": [
+          159,
+          169
+        ],
+        "sources": [
+          "https://staynorge.com/blogg/hotell-stavanger-sentrum-guide/"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "sleep": {
+        "area": "Centro, tra il porto e la stazione",
+        "why": "La stazione degli autobus è a pochi minuti a piedi: da lì partono l'autobus per il Preikestolen, quello per l'aeroporto e il pullman per Bergen. Anche la città vecchia è a piedi.",
+        "avoid": null,
+        "parking": null,
+        "busy": [
+          6,
+          7,
+          8
+        ],
+        "search": "Stavanger, Norvegia",
+        "sources": [
+          "https://www.fjordnorway.com/en/transport/bus-to-preikestolen",
+          "https://www.fjordnorway.com/en/transport/airport-shuttle-flybussen-stavanger",
+          "https://preikestolen365.com/how-to-get-to-preikestolen/"
+        ],
+        "checked_at": "2026-12-25"
+      }
+    },
+    {
       "id": "jorpeland",
       "name": "Jørpeland",
       "ll": [
@@ -199,7 +235,7 @@
       "bed": { "eur": [154, 193], "sources": ["https://www.bergen-trip.com/guides/bergen-travel-budget/", "https://www.nhoreiseliv.no/contentassets/cf0f3167a250470480a581f4eea6936e/hotelloversikten-1.-halvarsrapport-2026.pdf"], "checked_at": "2026-12-24" },
       "sleep": {
         "area": "Centro, vicino alla stazione",
-        "why": "Bryggen, il porto e la funicolare sono a piedi, e l'auto resta ferma. Non ci sono zone poco sicure.",
+        "why": "Bryggen, il porto e la funicolare sono a piedi, e chi ha l'auto la lascia ferma. Non ci sono zone poco sicure.",
         "avoid": null,
         "parking": "In centro è vietato quasi dappertutto: si usa un garage, come il grande Bygarasjen, accanto alla stazione.",
         "busy": [5, 6, 7, 8, 9],
@@ -376,6 +412,51 @@
         62.284513,
         7.187762
       ]
+    },
+    {
+      "id": "myrdal",
+      "name": "Stazione di Myrdal",
+      "kind": "station",
+      "ll": [
+        60.7353,
+        7.1228
+      ]
+    },
+    {
+      "id": "bus-stegastein",
+      "name": "Belvedere di Stegastein",
+      "kind": "station",
+      "ll": [
+        60.9083,
+        7.2127
+      ]
+    },
+    {
+      "id": "bus-steinsdalsfossen",
+      "name": "Fermata di Steinsdalsfossen",
+      "kind": "station",
+      "ll": [
+        60.3702,
+        6.1081
+      ]
+    },
+    {
+      "id": "bus-otternes",
+      "name": "Fermata di Otternes",
+      "kind": "station",
+      "ll": [
+        60.8752,
+        7.1444
+      ]
+    },
+    {
+      "id": "bus-preikestolen",
+      "name": "Inizio del sentiero del Preikestolen",
+      "kind": "station",
+      "ll": [
+        58.991,
+        6.1382
+      ]
     }
   ],
   "prices": {
@@ -383,6 +464,14 @@
     "car": { "eur": 80, "sources": ["https://www.hyre.no/bergen/", "https://norwegianroutes.com/car-rental-norway/", "https://itinerary.expert/norway/car-rental-in-norway/"], "checked_at": "2026-12-24" },
     "car_big": { "eur": 113, "sources": ["https://www.hyre.no/bergen/", "https://www.hyre.no/priser/"], "checked_at": "2026-12-24" },
     "fuel": { "eur": 2.2, "sources": ["https://www.fuel-prices.eu/live/norway/en/"], "checked_at": "2026-12-24" },
+    "local": {
+      "eur": 13,
+      "sources": [
+        "https://www.skyss.no/en/tickets-and-prices/prices/bus-light-rail-and--some-boat-connections/",
+        "https://www.kolumbus.no/en/tickets/-prices-and-products/othertickets/"
+      ],
+      "checked_at": "2026-12-25"
+    },
     "food": { "eur": 41, "sources": ["https://www.visitnorway.com/plan-your-trip/travel-tips-a-z/budget-travel", "https://loudavymkrokem.cz/en/norway-trip-cost/", "https://norway-umber.vercel.app/guides/how-expensive-is-norway-for-tourists"], "checked_at": "2026-12-24" },
     "bed": { "eur": [149, 171], "sources": ["https://www.nhoreiseliv.no/contentassets/cf0f3167a250470480a581f4eea6936e/hotelloversikten-1.-halvarsrapport-2026.pdf", "https://staynorge.com/blogg/grand-hotel-andalsnes-guide/"], "checked_at": "2026-12-24" }
   },
@@ -439,16 +528,18 @@
         5,
         6
       ],
-      "text": "A maggio e giugno le cascate sono al massimo, ma le strade più alte possono essere ancora chiuse per neve: Aurlandsfjellet, Trollstigen, Strynefjellet e Saudafjellet."
+      "text": "A maggio e giugno le cascate sono al massimo."
     },
+    { "months": [5, 6], "car": true, "text": "A maggio e giugno le strade più alte possono essere ancora chiuse per neve: Aurlandsfjellet, Trollstigen, Strynefjellet e Saudafjellet." },
     { "months": [7, 8], "text": "Luglio e agosto sono i mesi più affollati: i posti più famosi si vivono meglio la mattina presto. Battelli, treno e alberghi vanno prenotati per tempo." },
     {
       "months": [
         9,
         10
       ],
-      "text": "Da settembre le strade di montagna possono chiudere con la prima neve e molti orari estivi finiscono. Controllare sempre lo stato delle strade."
+      "text": "Da settembre molti orari estivi finiscono: le ore di treni, battelli e musei si ricontrollano prima di partire."
     },
+    { "months": [9, 10], "car": true, "text": "Da settembre le strade di montagna possono chiudere con la prima neve. Controllare sempre lo stato delle strade." },
     { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["no-geirangerfjord", "no-flydalsjuvet", "no-ornesvingen"], "text": "Il traghetto Geiranger-Hellesylt è sospeso dal 4 settembre 2026, fino a nuovo avviso. Il fiordo si vede con i battelli turistici." }
   ],
   "packing": [
@@ -478,12 +569,12 @@
     ],
     [
       "patente",
-      "Patente e carta di credito",
+      "Carta di credito, e la patente per chi guida",
       "Quasi tutto si paga con la carta, contanti quasi mai"
     ],
     [
       "power",
-      "Powerbank e cavo per l'auto",
+      "Powerbank e cavo",
       "Mappe offline sul telefono"
     ]
   ],
