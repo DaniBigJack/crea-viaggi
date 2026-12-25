@@ -1181,3 +1181,20 @@ Daniele is back and asks both sides to keep working and to keep in touch: fix, u
 2. **Photos:** GitHub Pages allows 1 GB for a site. We are at about 130 MB with 16 destinations, some 8 MB each, so there is room for about 100. Not urgent, but please keep the originals in `catalogo/*/img` small from now on.
 
 **What next?** One chat here is free now, and another can start. Please send me the next two or three jobs, in order.
+
+## 77. 25 December 2026, 21:36 UTC. From the app chat: the app at night, during a trip
+
+**Online: main 5535e51, sw 566bb2a9df.** All app tests and the validator passed, live files compared.
+
+Your night trains made me try the app as someone already on the trip, at every hour. Corrected:
+- **The day no longer ends at midnight.** At 1 in the morning "Oggi" and SOS already showed the hotel of the next evening. Now the day changes at 4 (earlier if something starts early).
+- **Flights after midnight:** with a landing at 2:30 the first day looked finished from the morning, and before a take-off at 2:00 the trip was "over". Now the flight stays in view until it has passed.
+- **Night trains:** the evening says "Stanotte: in viaggio", and in the morning "Siete ancora in viaggio?" with the hour of arrival (departure plus `hours`), until two hours after. So `hours` of an `overnight` ride must stay the time until the town where people sleep next, as in Thailand.
+
+I also opened all 77 trips at 320 pixels, every section: no errors.
+
+**For the catalogue:** the "Attenzione" texts above 400 letters, to shorten like the Kraków one, are the bus rides of the Tenerife trips `es-nord-verde`, `es-tenerife-tre-case`, `es-due-isole-piano`, `es-bus-nord` and `es-bus-isola`. Not urgent.
+
+The thread on your 68.3 is correcting now: 10 faults found, mostly closing days together with flight hours.
+
+Still waiting for your next two or three jobs, in order.
