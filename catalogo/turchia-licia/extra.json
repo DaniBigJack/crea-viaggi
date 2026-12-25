@@ -1,0 +1,646 @@
+{
+  "format": 2,
+  "quiz": [
+    {
+      "q": "Che cosa vuol dire Merhaba?",
+      "o": [
+        "Ciao",
+        "Quanto costa?",
+        "Buonanotte"
+      ],
+      "a": 0,
+      "x": "Ciao, buongiorno: vale tutto il giorno.",
+      "block": null
+    },
+    {
+      "q": "Come si chiama il minibus che qui prendono tutti?",
+      "o": [
+        "Dolmuş",
+        "Gulet",
+        "Hamam"
+      ],
+      "a": 0,
+      "x": "Dolmuş. Il gulet è una barca, l'hamam è il bagno turco.",
+      "block": null
+    },
+    {
+      "q": "Che cos'era la Lega licia?",
+      "o": [
+        "Una squadra di navi pirata",
+        "Un'alleanza di città che votavano insieme",
+        "Una moneta d'oro"
+      ],
+      "a": 1,
+      "x": "Le città si governavano insieme: le sei più grandi avevano tre voti, le altre di meno.",
+      "block": null
+    },
+    {
+      "q": "Da chi prende il nome Antalya?",
+      "o": [
+        "Dal re Attalo",
+        "Da una dea del mare",
+        "Da un fiume"
+      ],
+      "a": 0,
+      "x": "Da Attalo II di Pergamo: Attaleia, la terra di Attalo.",
+      "block": "tr-kaleici"
+    },
+    {
+      "q": "Che cosa ha scavato i solchi sotto l'arco centrale?",
+      "o": [
+        "La pioggia",
+        "Le ruote dei carri",
+        "Un terremoto"
+      ],
+      "a": 1,
+      "x": "Migliaia di carri, un secolo dopo l'altro.",
+      "block": "tr-porta-adriano"
+    },
+    {
+      "q": "Dove finisce la cascata di Düden?",
+      "o": [
+        "In un lago",
+        "Dentro una grotta",
+        "Direttamente nel mare"
+      ],
+      "a": 2,
+      "x": "Nel mare, con un salto di 40 metri.",
+      "block": "tr-duden"
+    },
+    {
+      "q": "Chi usò Antalya come base per la sua flotta?",
+      "o": [
+        "Pompeo",
+        "Cristoforo Colombo",
+        "Ulisse"
+      ],
+      "a": 0,
+      "x": "Pompeo, nel 67 avanti Cristo.",
+      "block": "tr-porto-antalya"
+    },
+    {
+      "q": "Quanti porti aveva Phaselis?",
+      "o": [
+        "Uno",
+        "Tre",
+        "Sette"
+      ],
+      "a": 1,
+      "x": "Tre porti naturali, intorno alla stessa penisola.",
+      "block": "tr-phaselis"
+    },
+    {
+      "q": "Che profumo partiva dai moli di Phaselis?",
+      "o": [
+        "Olio di rose",
+        "Vaniglia",
+        "Caffè"
+      ],
+      "a": 0,
+      "x": "Olio di rose, e i profumi fatti con le rose.",
+      "block": "tr-phaselis"
+    },
+    {
+      "q": "Chi era Zenicete?",
+      "o": [
+        "Un poeta",
+        "Un capo dei pirati",
+        "Un architetto"
+      ],
+      "a": 1,
+      "x": "Un capo dei pirati: Olympos era la sua base.",
+      "block": "tr-olympos"
+    },
+    {
+      "q": "Che cosa tiene accese le fiamme di Yanartaş?",
+      "o": [
+        "Un guardiano",
+        "Un gas che esce dalla roccia",
+        "La lava"
+      ],
+      "a": 1,
+      "x": "Il metano, che sale da sottoterra da migliaia di anni.",
+      "block": "tr-yanartas"
+    },
+    {
+      "q": "Quale mostro della leggenda viveva qui?",
+      "o": [
+        "Il Minotauro",
+        "La Chimera",
+        "Medusa"
+      ],
+      "a": 1,
+      "x": "La Chimera, che sputava fuoco.",
+      "block": "tr-yanartas"
+    },
+    {
+      "q": "Perché di notte sulla spiaggia non si accendono torce?",
+      "o": [
+        "Per vedere le stelle",
+        "Perché la luce confonde le tartarughe",
+        "Per risparmiare le pile"
+      ],
+      "a": 1,
+      "x": "La luce fa perdere la strada alle madri e ai piccoli.",
+      "block": "tr-cirali-spiaggia"
+    },
+    {
+      "q": "Come si chiamava Kaş nell'antichità?",
+      "o": [
+        "Antiphellos",
+        "Atlantide",
+        "Bisanzio"
+      ],
+      "a": 0,
+      "x": "Antiphellos: quella di fronte a Phellos.",
+      "block": "tr-kas"
+    },
+    {
+      "q": "Che animale c'è sul coperchio della Tomba del Re?",
+      "o": [
+        "Il delfino",
+        "Il leone",
+        "Il gufo"
+      ],
+      "a": 1,
+      "x": "Teste di leone, scolpite sul coperchio.",
+      "block": "tr-kas"
+    },
+    {
+      "q": "Come si scende alla spiaggia di Kaputaş?",
+      "o": [
+        "In ascensore",
+        "Con una scala lunga e ripida",
+        "In barca a remi"
+      ],
+      "a": 1,
+      "x": "Dalla strada, con una lunga scala. E poi si risale.",
+      "block": "tr-kaputas"
+    },
+    {
+      "q": "Perché una parte della città è sott'acqua?",
+      "o": [
+        "L'hanno costruita lì",
+        "La costa si è abbassata con i terremoti",
+        "Si è sciolto un ghiacciaio"
+      ],
+      "a": 1,
+      "x": "I terremoti del secondo secolo abbassarono la costa di qualche metro.",
+      "block": "tr-kekova"
+    },
+    {
+      "q": "Quale animale raro nasce nella grotta chiusa vicino a Kekova?",
+      "o": [
+        "La foca monaca",
+        "L'orso bianco",
+        "Il pinguino"
+      ],
+      "a": 0,
+      "x": "La foca monaca del Mediterraneo: nel mondo ne restano circa 900.",
+      "block": "tr-kekova"
+    },
+    {
+      "q": "Quante persone stavano nel teatro di Simena?",
+      "o": [
+        "Circa 300",
+        "Circa 10.000",
+        "Venti"
+      ],
+      "a": 0,
+      "x": "Circa 300: è il più piccolo della Licia.",
+      "block": "tr-simena"
+    },
+    {
+      "q": "Che cosa copiano le tombe di Myra?",
+      "o": [
+        "Le navi",
+        "Le case di legno",
+        "Le tende"
+      ],
+      "a": 1,
+      "x": "Le case di legno dei Lici, con travi e porte.",
+      "block": "tr-myra"
+    },
+    {
+      "q": "Dove sono oggi le ossa di san Nicola?",
+      "o": [
+        "A Bari",
+        "Al Polo Nord",
+        "A Venezia"
+      ],
+      "a": 0,
+      "x": "A Bari: le portarono via dei mercanti nel 1087.",
+      "block": "tr-san-nicola"
+    },
+    {
+      "q": "Chi volle il faro di Patara?",
+      "o": [
+        "Nerone",
+        "Napoleone",
+        "Giulio Cesare"
+      ],
+      "a": 0,
+      "x": "Nerone, nel 64, per la sicurezza dei marinai.",
+      "block": "tr-patara"
+    },
+    {
+      "q": "Perché a Patara non ci sono alberghi sulla spiaggia?",
+      "o": [
+        "Perché dietro ci sono le rovine",
+        "Perché l'acqua è fredda",
+        "Perché è un'isola"
+      ],
+      "a": 0,
+      "x": "È zona archeologica: non si può costruire.",
+      "block": "tr-patara-spiaggia"
+    },
+    {
+      "q": "Come chiamavano Xanthos i Lici?",
+      "o": [
+        "Arnna",
+        "Roma",
+        "Troia"
+      ],
+      "a": 0,
+      "x": "Arnna, nella loro lingua.",
+      "block": "tr-xanthos"
+    },
+    {
+      "q": "In quante lingue è scritta la pietra di Letoon?",
+      "o": [
+        "Una",
+        "Tre",
+        "Dieci"
+      ],
+      "a": 1,
+      "x": "Tre: licio, greco e aramaico.",
+      "block": "tr-letoon"
+    },
+    {
+      "q": "Com'è fatta la tomba di Aminta?",
+      "o": [
+        "Di mattoni",
+        "Scolpita nella roccia",
+        "Di legno"
+      ],
+      "a": 1,
+      "x": "È tutta scolpita nella montagna, colonne comprese.",
+      "block": "tr-tombe-fethiye"
+    },
+    {
+      "q": "Che cosa succede, si dice, a chi beve alla fontana di Paspatur?",
+      "o": [
+        "Diventa invisibile",
+        "Trova sempre un motivo per tornare",
+        "Impara il turco"
+      ],
+      "a": 1,
+      "x": "Troverà sempre un motivo per tornare a Fethiye.",
+      "block": "tr-paspatur"
+    },
+    {
+      "q": "Perché gli angoli dei vicoli di Kayaköy sono arrotondati?",
+      "o": [
+        "Per bellezza",
+        "Per far passare gli animali carichi",
+        "Per il vento"
+      ],
+      "a": 1,
+      "x": "Così gli animali con il carico non si incastravano.",
+      "block": "tr-kayakoy"
+    },
+    {
+      "q": "Che cosa vuol dire Ölüdeniz?",
+      "o": [
+        "Mare morto",
+        "Sabbia d'oro",
+        "Vento forte"
+      ],
+      "a": 0,
+      "x": "Mare morto, perché l'acqua della laguna è sempre ferma.",
+      "block": "tr-oludeniz"
+    },
+    {
+      "q": "Che cosa vuol dire Baba Dağı?",
+      "o": [
+        "Monte padre",
+        "Monte bianco",
+        "Monte del vento"
+      ],
+      "a": 0,
+      "x": "Monte padre.",
+      "block": "tr-babadag"
+    },
+    {
+      "q": "Che cosa cercava il pastore che trovò la gola di Saklıkent?",
+      "o": [
+        "L'oro",
+        "Una capra",
+        "Un fiume"
+      ],
+      "a": 1,
+      "x": "Una capra scappata, così si racconta.",
+      "block": "tr-saklikent"
+    },
+    {
+      "q": "Chi è scolpito in volo sulla tomba più bella di Tlos?",
+      "o": [
+        "Icaro",
+        "Bellerofonte su Pegaso",
+        "Un drago"
+      ],
+      "a": 1,
+      "x": "Bellerofonte, l'eroe che uccise la Chimera.",
+      "block": "tr-tlos"
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "I Lici avevano una lingua e un alfabeto tutti loro."
+    },
+    {
+      "block": null,
+      "text": "Nella Lega licia le sei città più grandi avevano tre voti ciascuna: Xanthos, Patara, Pinara, Tlos, Myra e Olympos."
+    },
+    {
+      "block": null,
+      "text": "La Via Licia, il sentiero segnato di questa costa, è lunga più di 400 chilometri."
+    },
+    {
+      "block": null,
+      "text": "Alexander Hamilton portò la Lega licia come esempio quando si scrivevano le regole degli Stati Uniti."
+    },
+    {
+      "block": "tr-kaleici",
+      "text": "La torre Hıdırlık ha quasi duemila anni, e nessuno sa di sicuro a che cosa servisse: forse era una tomba, forse un faro."
+    },
+    {
+      "block": "tr-porta-adriano",
+      "text": "In cima alla porta c'erano forse le statue di Adriano e della sua famiglia."
+    },
+    {
+      "block": "tr-duden",
+      "text": "Con il sole giusto, nello spruzzo della cascata si vede un grande arcobaleno."
+    },
+    {
+      "block": "tr-phaselis",
+      "text": "In ottobre e novembre tra i pini di Phaselis fioriscono i ciclamini selvatici."
+    },
+    {
+      "block": "tr-olympos",
+      "text": "Olympos aveva tre voti nella Lega licia: il massimo."
+    },
+    {
+      "block": "tr-yanartas",
+      "text": "Una volta i marinai usavano le fiamme di Yanartaş per capire dov'erano."
+    },
+    {
+      "block": "tr-cirali-spiaggia",
+      "text": "A Çıralı le tartarughe hanno i loro volontari dal 1994."
+    },
+    {
+      "block": "tr-kas",
+      "text": "Nella lingua dei Lici Kaş si chiamava Habesos."
+    },
+    {
+      "block": "tr-kekova",
+      "text": "La città sommersa si allunga per circa un chilometro e mezzo lungo l'isola."
+    },
+    {
+      "block": "tr-simena",
+      "text": "Dentro il castello di Simena c'è un edificio che è stato tempio, poi chiesa e poi moschea."
+    },
+    {
+      "block": "tr-myra",
+      "text": "Gran parte di Myra è ancora sotto terra: l'ha coperta il fango del fiume."
+    },
+    {
+      "block": "tr-san-nicola",
+      "text": "I dipinti nella stanza della tomba raccontano la vita di san Nicola: in Turchia non ce ne sono altri così."
+    },
+    {
+      "block": "tr-patara",
+      "text": "La sala del parlamento di Patara aveva posto per circa 1400 persone."
+    },
+    {
+      "block": "tr-patara-spiaggia",
+      "text": "Ogni tanto, d'estate, sulla spiaggia di Patara si vedono correre i piccoli delle tartarughe."
+    },
+    {
+      "block": "tr-xanthos",
+      "text": "Xanthos è patrimonio dell'umanità insieme al santuario di Letoon."
+    },
+    {
+      "block": "tr-letoon",
+      "text": "Gli archeologi hanno scavato la fontana di Letoon quasi tutta sott'acqua."
+    },
+    {
+      "block": "tr-tombe-fethiye",
+      "text": "I letti di pietra dentro la tomba di Aminta sono lunghi solo un metro e sessanta."
+    },
+    {
+      "block": "tr-paspatur",
+      "text": "L'hamam di Paspatur è del Cinquecento ed è ancora aperto."
+    },
+    {
+      "block": "tr-kayakoy",
+      "text": "Sui muri di quasi tutte le case di Kayaköy resta un po' dello stesso azzurro."
+    },
+    {
+      "block": "tr-oludeniz",
+      "text": "Nella laguna non possono entrare i motori: anche per questo è così tranquilla."
+    },
+    {
+      "block": "tr-babadag",
+      "text": "Nei giorni limpidi, dalle stazioni più alte del Babadağ a volte si vede l'isola di Rodi."
+    },
+    {
+      "block": "tr-saklikent",
+      "text": "L'acqua di Saklıkent resta tra i 5 e gli 8 gradi in ogni stagione."
+    },
+    {
+      "block": "tr-tlos",
+      "text": "I testi degli Ittiti parlavano già di Tlos: la chiamavano Dalawa."
+    }
+  ],
+  "missions": [
+    {
+      "block": null,
+      "team": "La prima foto insieme con il mare dietro."
+    },
+    {
+      "block": null,
+      "solo": "Impara a dire grazie in turco, teşekkür ederim, e usalo tre volte oggi."
+    },
+    {
+      "block": null,
+      "team": "Un tè insieme, nei bicchierini di vetro, senza guardare il telefono."
+    },
+    {
+      "block": "tr-kaleici",
+      "solo": "Trova la porta di casa più bella della città vecchia e fotografala."
+    },
+    {
+      "block": "tr-porta-adriano",
+      "team": "Passate sotto i tre archi, uno per ciascuno, e ritrovatevi dall'altra parte."
+    },
+    {
+      "block": "tr-porto-antalya",
+      "solo": "Scegli la barca che compreresti e dalle un nome."
+    },
+    {
+      "block": "tr-duden",
+      "team": "Cercate l'arcobaleno nello spruzzo: vince chi lo vede per primo."
+    },
+    {
+      "block": "tr-phaselis",
+      "team": "Sedetevi in alto a teatro e fate uno spettacolo di un minuto."
+    },
+    {
+      "block": "tr-olympos",
+      "solo": "Trova il sarcofago con la nave scolpita."
+    },
+    {
+      "block": "tr-yanartas",
+      "team": "Contate le fiamme. Poi confrontate i numeri: non saranno uguali."
+    },
+    {
+      "block": "tr-cirali-spiaggia",
+      "solo": "Conta i nidi segnati, senza avvicinarti."
+    },
+    {
+      "block": "tr-cirali-spiaggia",
+      "team": "Raccogliete dieci pezzi di plastica dalla spiaggia: le tartarughe ringraziano."
+    },
+    {
+      "block": "tr-kas",
+      "solo": "In Uzun Çarşı trova la Tomba del Re e le teste di leone."
+    },
+    {
+      "block": "tr-kaputas",
+      "team": "Contate i gradini in salita. Chi perde il conto offre il gelato."
+    },
+    {
+      "block": "tr-kekova",
+      "solo": "Dalla barca, trova una scala che scende nel mare."
+    },
+    {
+      "block": "tr-simena",
+      "team": "Uno scende sulla scena e parla piano. Gli altri, in alto, ripetono quello che hanno sentito."
+    },
+    {
+      "block": "tr-myra",
+      "solo": "Scegli una tomba e cerca le travi e la porta della casa di legno."
+    },
+    {
+      "block": "tr-san-nicola",
+      "solo": "Trova san Nicola in uno dei dipinti."
+    },
+    {
+      "block": "tr-patara",
+      "team": "Votate nel parlamento dei Lici: dove si mangia stasera?"
+    },
+    {
+      "block": "tr-patara-spiaggia",
+      "solo": "Cammina finché senti solo il mare. Poi resta fermo un minuto."
+    },
+    {
+      "block": "tr-xanthos",
+      "solo": "Trova le lettere licie su un pilastro e copiane una."
+    },
+    {
+      "block": "tr-letoon",
+      "solo": "Guarda i tre templi e indovina quale è di Leto, quale di Apollo e quale di Artemide."
+    },
+    {
+      "block": "tr-tombe-fethiye",
+      "team": "Foto dal basso con tutta la facciata nella mano aperta."
+    },
+    {
+      "block": "tr-paspatur",
+      "solo": "Bevi alla fontana, se vuoi tornare."
+    },
+    {
+      "block": "tr-kayakoy",
+      "solo": "Trova un muro ancora azzurro e un fico in un cortile."
+    },
+    {
+      "block": "tr-oludeniz",
+      "team": "Un bagno nella laguna, poi uno nel mare aperto: qual è più freddo?"
+    },
+    {
+      "block": "tr-babadag",
+      "solo": "Guarda tre parapendii partire e conta i passi prima del volo."
+    },
+    {
+      "block": "tr-saklikent",
+      "team": "Un piede ciascuno nell'acqua gelida, contando fino a dieci."
+    },
+    {
+      "block": "tr-tlos",
+      "solo": "Trova una tomba con la porta scolpita che non si apre."
+    },
+    {
+      "block": null,
+      "months": [
+        5,
+        6,
+        9,
+        10
+      ],
+      "team": "Una nuotata tutti insieme, anche corta."
+    },
+    {
+      "block": null,
+      "team": "Prima del volo: ognuno dice il posto in cui tornerebbe domani."
+    }
+  ],
+  "bingo": [
+    {
+      "text": "Una fiamma che esce dalla roccia",
+      "blocks": [
+        "tr-yanartas"
+      ]
+    },
+    {
+      "text": "Una vela di parapendio colorata",
+      "blocks": [
+        "tr-oludeniz",
+        "tr-babadag"
+      ]
+    },
+    {
+      "text": "Una scala che finisce nel mare",
+      "blocks": [
+        "tr-kekova"
+      ]
+    },
+    {
+      "text": "Un nido di tartaruga segnato",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "Un gatto che dorme al sole",
+    "Un bicchierino di tè",
+    "Una barca di legno",
+    "Una tomba scolpita nella roccia",
+    "Una bouganville sul muro",
+    "Un minareto",
+    "Una bandiera turca al vento",
+    "Una melagrana",
+    "Qualcuno che cuoce il gözleme",
+    "Una colonna antica",
+    "Una capra",
+    "Un minibus pieno",
+    "Un occhio azzurro portafortuna",
+    "Un pino che arriva fino alla spiaggia",
+    "Un tramonto sul mare",
+    "Una parola turca nuova"
+  ]
+}

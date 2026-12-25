@@ -40,7 +40,8 @@
         "https://turkeytravelplanner.com/go/med/Antalya/sights/hidirlik.html"
       ],
       "checked_at": "2026-12-25",
-      "photo": "kaleici"
+      "photo": "kaleici",
+      "chapter": "kaleici"
     },
     {
       "id": "tr-porta-adriano",
@@ -80,7 +81,8 @@
         "https://turkeytravelplanner.com/go/med/Antalya/sights/hadrian_gate.html"
       ],
       "checked_at": "2026-12-25",
-      "photo": "porta-adriano"
+      "photo": "porta-adriano",
+      "chapter": "porta-adriano"
     },
     {
       "id": "tr-duden",
@@ -121,7 +123,8 @@
         "https://lycian-way.com/transport/place/kaleici/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "duden"
+      "photo": "duden",
+      "chapter": "duden"
     },
     {
       "id": "tr-phaselis",
@@ -162,7 +165,8 @@
         "https://turkeytravelplanner.com/go/med/phaselis/index.html"
       ],
       "checked_at": "2026-12-25",
-      "photo": "phaselis"
+      "photo": "phaselis",
+      "chapter": "phaselis"
     },
     {
       "id": "tr-olympos",
@@ -205,7 +209,8 @@
         "https://www.fethiyetours.com/best-of-fethiye/tlos-ancient-city/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "olympos"
+      "photo": "olympos",
+      "chapter": "olympos"
     },
     {
       "id": "tr-yanartas",
@@ -248,7 +253,8 @@
         "https://www.fethiyetours.com/best-of-fethiye/tlos-ancient-city/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "yanartas"
+      "photo": "yanartas",
+      "chapter": "yanartas"
     },
     {
       "id": "tr-kas",
@@ -288,7 +294,8 @@
         "https://turkeytravelplanner.com/go/med/kas/index.html"
       ],
       "checked_at": "2026-12-25",
-      "photo": "kas"
+      "photo": "kas",
+      "chapter": "kas"
     },
     {
       "id": "tr-kaputas",
@@ -324,7 +331,8 @@
         "https://www.ktb.gov.tr/EN-36176/where-to-visit.html"
       ],
       "checked_at": "2026-12-25",
-      "photo": "kaputas"
+      "photo": "kaputas",
+      "chapter": "kaputas"
     },
     {
       "id": "tr-patara",
@@ -365,7 +373,8 @@
         "https://turkeytravelplanner.com/go/med/Patara/index.html"
       ],
       "checked_at": "2026-12-25",
-      "photo": "patara"
+      "photo": "patara",
+      "chapter": "patara"
     },
     {
       "id": "tr-simena",
@@ -405,7 +414,8 @@
         "https://kekovaboattour.com/questions/can-you-reach-kalekoy-by-land/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "simena"
+      "photo": "simena",
+      "chapter": "simena"
     },
     {
       "id": "tr-san-nicola",
@@ -451,7 +461,8 @@
         "https://kekovaboattour.com/things-to-do-in-demre/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "san-nicola"
+      "photo": "san-nicola",
+      "chapter": "san-nicola"
     },
     {
       "id": "tr-tombe-fethiye",
@@ -495,7 +506,8 @@
         "https://www.fethiyetours.com/best-of-fethiye/amyntas-rock-tombs/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "tombe-fethiye"
+      "photo": "tombe-fethiye",
+      "chapter": "tombe-fethiye"
     },
     {
       "id": "tr-paspatur",
@@ -534,7 +546,8 @@
         "https://www.fethiyetours.com/best-of-fethiye/old-town/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "paspatur"
+      "photo": "paspatur",
+      "chapter": "paspatur"
     },
     {
       "id": "tr-kayakoy",
@@ -574,7 +587,8 @@
         "https://lycian-way.com/transport/route/fethiye/kayakoy/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "kayakoy"
+      "photo": "kayakoy",
+      "chapter": "kayakoy"
     },
     {
       "id": "tr-oludeniz",
@@ -613,7 +627,8 @@
         "https://lycian-way.com/transport/route/fethiye/oludeniz/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "oludeniz"
+      "photo": "oludeniz",
+      "chapter": "oludeniz"
     },
     {
       "id": "tr-xanthos",
@@ -653,7 +668,8 @@
         "https://lycian-way.com/sections/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "xanthos"
+      "photo": "xanthos",
+      "chapter": "xanthos"
     },
     {
       "id": "tr-letoon",
@@ -692,7 +708,8 @@
         "https://lycian-way.com/sections/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "letoon"
+      "photo": "letoon",
+      "chapter": "letoon"
     },
     {
       "id": "tr-porto-antalya",
@@ -732,7 +749,8 @@
         "https://turkeytravelplanner.com/go/med/Antalya/sights/harbor.html"
       ],
       "checked_at": "2026-12-25",
-      "photo": "porto-antalya"
+      "photo": "porto-antalya",
+      "chapter": "porto-antalya"
     },
     {
       "id": "tr-cirali-spiaggia",
@@ -771,7 +789,8 @@
         "https://turkeytravelplanner.com/go/med/olimpos/index.html"
       ],
       "checked_at": "2026-12-25",
-      "photo": "cirali-spiaggia"
+      "photo": "cirali-spiaggia",
+      "chapter": "cirali-spiaggia"
     },
     {
       "id": "tr-kekova",
@@ -815,7 +834,8 @@
         "https://www.turkishmuseums.com/museum/detail/1972-antalya-simena-archeological-site/1972/4"
       ],
       "checked_at": "2026-12-25",
-      "photo": "kekova"
+      "photo": "kekova",
+      "chapter": "kekova"
     },
     {
       "id": "tr-myra",
@@ -856,7 +876,8 @@
         "https://kekovaboattour.com/things-to-do-in-demre/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "myra"
+      "photo": "myra",
+      "chapter": "myra"
     },
     {
       "id": "tr-babadag",
@@ -897,7 +918,132 @@
         "https://www.fethiyetours.com/best-of-fethiye/babadag-cable-car/"
       ],
       "checked_at": "2026-12-25",
-      "photo": "babadag"
+      "photo": "babadag",
+      "chapter": "babadag"
+    },
+    {
+      "id": "tr-patara-spiaggia",
+      "destination": "turchia-licia",
+      "base": "kas",
+      "name": "La spiaggia di Patara",
+      "category": "mare",
+      "ll": [
+        36.252,
+        29.309
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": null,
+      "cost_note": "Si arriva passando dalle rovine. Se il biglietto del sito, 15 €, serva anche per la sola spiaggia non è stato trovato scritto.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "08:30",
+        "16:00"
+      ],
+      "warning": "Dal 1° maggio a fine settembre la spiaggia è chiusa di notte, di solito dalle 20 alle 8. C'è poca ombra. Con il vento la sabbia vola e ci sono onde.",
+      "text": "Una striscia di sabbia larga e lunghissima, con le dune alle spalle e nessun albergo: qui non si può costruire, perché dietro ci sono le rovine. Anche nei giorni pieni basta camminare un po' per restare quasi soli. Le tartarughe Caretta caretta vengono a deporre le uova.",
+      "level": "researched",
+      "sources": [
+        "https://turkeytravelplanner.com/go/med/Patara/index.html",
+        "https://lycian-way.com/plan/",
+        "https://lycian-way.com/transport/route/patara/kas/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "patara-spiaggia",
+      "chapter": "patara-spiaggia"
+    },
+    {
+      "id": "tr-saklikent",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "La gola di Saklıkent",
+      "category": "natura",
+      "ll": [
+        36.4738,
+        29.4009
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 2.5,
+      "difficulty": 3,
+      "wild": 3,
+      "cost_eur": 4.5,
+      "cost_note": "250 lire gli adulti e 125 gli studenti, a dicembre 2026: circa 4,50 €. Casco e scarpe da fiume si affittano a parte.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "09:00",
+        "15:00"
+      ],
+      "warning": "Dopo la pioggia l'acqua può salire all'improvviso e la gola chiude, anche d'estate; a maggio e a ottobre il tratto nel fiume può essere vietato. L'acqua è tra 5 e 8 gradi. Il casco è obbligatorio. Se la corrente sembra forte non si attraversa: la passerella basta già per la visita.",
+      "text": "Una spaccatura nella montagna, con pareti alte circa 300 metri che in certi punti distano solo due o quattro. Una passerella di legno corre sopra il torrente fino alle sorgenti. Chi vuole andare avanti attraversa a piedi l'acqua gelida, tenendosi a una corda, e poi cammina sul letto del fiume.",
+      "level": "researched",
+      "sources": [
+        "https://www.fethiyetours.com/best-of-fethiye/saklikent-gorge/",
+        "https://lycian-way.com/transport/place/fethiye/",
+        "https://lycian-way.com/transport/place/kas/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "saklikent",
+      "chapter": "saklikent"
+    },
+    {
+      "id": "tr-tlos",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "Tlos e Saklıkent, in giornata con la guida",
+      "category": "storia",
+      "ll": [
+        36.5525,
+        29.4208
+      ],
+      "months": [
+        5,
+        6,
+        9,
+        10
+      ],
+      "duration_h": 8.75,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 47.5,
+      "cost_note": "40 € la gita con pranzo e trasporto, più gli ingressi: 3 € a Tlos, solo in contanti e in lire, e circa 4,50 € a Saklıkent.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "08:30",
+        "08:30"
+      ],
+      "warning": "A Tlos ci sono precipizi senza ringhiera e poca ombra: scarpe con buona suola. A Tlos non arriva un minibus che si sia potuto verificare: senza gita serve un taxi.",
+      "guide": true,
+      "pickup": true,
+      "book_ahead": true,
+      "text": "Tlos è una delle città licie più antiche: una rupe piena di tombe, con in cima la casa fortificata di un signore ottomano, e sotto uno stadio, le terme e un teatro. I suoi abitanti consideravano Bellerofonte, l'eroe del cavallo alato, uno di loro. La gita comprende anche il pranzo alla cascata di Gizlikent e due ore nella gola di Saklıkent.",
+      "level": "researched",
+      "sources": [
+        "https://www.fethiyetours.com/tour/tlos-saklikent-gizlikent-tour/",
+        "https://www.fethiyetours.com/best-of-fethiye/tlos-ancient-city/",
+        "https://www.turkishmuseums.com/museum/detail/2194-mugla-tlos-archaeological-site/2194/4"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "tlos",
+      "chapter": "tlos"
     }
   ]
 }

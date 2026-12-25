@@ -176,6 +176,30 @@
       "url": "https://www.flickr.com/photos/129206170@N04/15539967819",
       "w": 1024,
       "h": 594
+    },
+    "patara-spiaggia": {
+      "author": "Alpay Aktas",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/noMzPzQEZLw",
+      "w": 1024,
+      "h": 576
+    },
+    "saklikent": {
+      "author": "Igor Sporynin",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/PqMKK8nPdB0",
+      "w": 1024,
+      "h": 768
+    },
+    "tlos": {
+      "author": "nafi durmuş",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/Btmbr2ibiQs",
+      "w": 1024,
+      "h": 768
     }
   }
 }

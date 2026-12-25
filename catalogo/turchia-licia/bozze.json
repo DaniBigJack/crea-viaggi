@@ -42,45 +42,6 @@
       "checked_at": "2026-12-25"
     },
     {
-      "id": "tr-patara-spiaggia",
-      "destination": "turchia-licia",
-      "base": "kas",
-      "name": "La spiaggia di Patara",
-      "category": "mare",
-      "ll": [
-        36.252,
-        29.309
-      ],
-      "months": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "duration_h": 2.5,
-      "difficulty": 1,
-      "wild": 4,
-      "cost_eur": null,
-      "cost_note": "Si arriva passando dalle rovine. Se il biglietto del sito, 15 €, serva anche per la sola spiaggia non è stato trovato scritto.",
-      "optional": false,
-      "weather": true,
-      "open": [
-        "08:30",
-        "16:00"
-      ],
-      "warning": "Dal 1° maggio a fine settembre la spiaggia è chiusa di notte, di solito dalle 20 alle 8. C'è poca ombra. Con il vento la sabbia vola e ci sono onde.",
-      "text": "Una striscia di sabbia larga e lunghissima, con le dune alle spalle e nessun albergo: qui non si può costruire, perché dietro ci sono le rovine. Anche nei giorni pieni basta camminare un po' per restare quasi soli. Le tartarughe Caretta caretta vengono a deporre le uova.",
-      "level": "researched",
-      "sources": [
-        "https://turkeytravelplanner.com/go/med/Patara/index.html",
-        "https://lycian-way.com/plan/",
-        "https://lycian-way.com/transport/route/patara/kas/"
-      ],
-      "checked_at": "2026-12-25"
-    },
-    {
       "id": "tr-mercato-fethiye",
       "destination": "turchia-licia",
       "base": "fethiye",
@@ -127,85 +88,6 @@
       "level": "researched",
       "sources": [
         "https://www.fethiyetours.com/best-of-fethiye/tuesday-market/"
-      ],
-      "checked_at": "2026-12-25"
-    },
-    {
-      "id": "tr-saklikent",
-      "destination": "turchia-licia",
-      "base": "fethiye",
-      "name": "La gola di Saklıkent",
-      "category": "natura",
-      "ll": [
-        36.4738,
-        29.4009
-      ],
-      "months": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "duration_h": 2.5,
-      "difficulty": 3,
-      "wild": 3,
-      "cost_eur": 4.5,
-      "cost_note": "250 lire gli adulti e 125 gli studenti, a dicembre 2026: circa 4,50 €. Casco e scarpe da fiume si affittano a parte.",
-      "optional": false,
-      "weather": true,
-      "open": [
-        "09:00",
-        "15:00"
-      ],
-      "warning": "Dopo la pioggia l'acqua può salire all'improvviso e la gola chiude, anche d'estate; a maggio e a ottobre il tratto nel fiume può essere vietato. L'acqua è tra 5 e 8 gradi. Il casco è obbligatorio. Se la corrente sembra forte non si attraversa: la passerella basta già per la visita.",
-      "text": "Una spaccatura nella montagna, con pareti alte circa 300 metri che in certi punti distano solo due o quattro. Una passerella di legno corre sopra il torrente fino alle sorgenti. Chi vuole andare avanti attraversa a piedi l'acqua gelida, tenendosi a una corda, e poi cammina sul letto del fiume.",
-      "level": "researched",
-      "sources": [
-        "https://www.fethiyetours.com/best-of-fethiye/saklikent-gorge/",
-        "https://lycian-way.com/transport/place/fethiye/",
-        "https://lycian-way.com/transport/place/kas/"
-      ],
-      "checked_at": "2026-12-25"
-    },
-    {
-      "id": "tr-tlos",
-      "destination": "turchia-licia",
-      "base": "fethiye",
-      "name": "Tlos e Saklıkent, in giornata con la guida",
-      "category": "storia",
-      "ll": [
-        36.5525,
-        29.4208
-      ],
-      "months": [
-        5,
-        6,
-        9,
-        10
-      ],
-      "duration_h": 8.75,
-      "difficulty": 2,
-      "wild": 3,
-      "cost_eur": 47.5,
-      "cost_note": "40 € la gita con pranzo e trasporto, più gli ingressi: 3 € a Tlos, solo in contanti e in lire, e circa 4,50 € a Saklıkent.",
-      "optional": false,
-      "weather": true,
-      "open": [
-        "08:30",
-        "08:30"
-      ],
-      "warning": "A Tlos ci sono precipizi senza ringhiera e poca ombra: scarpe con buona suola. A Tlos non arriva un minibus che si sia potuto verificare: senza gita serve un taxi.",
-      "guide": true,
-      "pickup": true,
-      "book_ahead": true,
-      "text": "Tlos è una delle città licie più antiche: una rupe piena di tombe, con in cima la casa fortificata di un signore ottomano, e sotto uno stadio, le terme e un teatro. I suoi abitanti consideravano Bellerofonte, l'eroe del cavallo alato, uno di loro. La gita comprende anche il pranzo alla cascata di Gizlikent e due ore nella gola di Saklıkent.",
-      "level": "researched",
-      "sources": [
-        "https://www.fethiyetours.com/tour/tlos-saklikent-gizlikent-tour/",
-        "https://www.fethiyetours.com/best-of-fethiye/tlos-ancient-city/",
-        "https://www.turkishmuseums.com/museum/detail/2194-mugla-tlos-archaeological-site/2194/4"
       ],
       "checked_at": "2026-12-25"
     },
