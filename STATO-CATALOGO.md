@@ -27,16 +27,18 @@ Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, 
 |---|---|---|---|---|
 | `es-bus-sud` | 5 | 1 | Los Cristianos 4 | 110 / 90 / 90; 130 / 90 / 90 |
 | `es-bus-nord` | 8 | 2 | La Laguna 4, Puerto de la Cruz 3 | 120 / 80 / 80; 130 / 90 / 90 |
-| `es-bus-isola` | 12 | 1 | Los Cristianos 3, Puerto 4, La Laguna 4 | 120 / 90 / 90; 140 / 90 / 90 |
+| `es-bus-isola` | 11 | 1 | Los Cristianos 3, Puerto 4, La Laguna 3 | 120 / 90 / 90; 130 / 90 / 90 |
 
 - **New:** 21 rides `es-bus-…`, 11 `hubs` (bus stops with short names), 3 places (`es-roques-ruleta`, `es-masca-guagua`: the same places as the ones for cars, with times and text for the bus; `es-punta-hidalgo`), `prices.local`, two lines of `good_to_know` tied to the new places, 2 missions, 1 chapter, 1 photo (public domain, 664 px wide: small).
 - **Timetables:** read one by one on titsa.com on 25 December 2026: 010, 015, 040, 050, 103, 110, 341, 342, 343, 345, 348, 352, 355, 363, 470, 473, 477, 673, 711. The texts say they are of December 2026. **Read them all again before summer 2027.**
 - **The Teide:** one bus up and one down a day, 342 from the south and 348 from the north. New find: line 341, a shuttle inside the park (12:15 and 13:15), joins the Roques and the cable car. All three together make both places possible in one day.
-- **Day card:** 10 euros for 24 hours, 50 for 7 days, "unlimited use on all bus lines and the tram". The page leaves out the Teide only for residents' passes and never names it for the tourist card: the text says to ask. With `local` at 10 euros a day the 8 and 12 day trips are counted a little too dear: the 7 day card costs less.
+- **Day card:** 10 euros for 24 hours, 50 for 7 days, "unlimited use on all bus lines and the tram". The page leaves out the Teide only for residents' passes and never names it for the tourist card: the text says to ask. With `local` at 10 euros a day the 8 and 11 day trips are counted a little too dear: the 7 day card costs less.
 - **Rides have `cost_eur` 0** and the note says they are in the day card: with the price of single tickets the ride would be paid twice, with `null` the list of things to check becomes twenty lines long.
-- **Climate:** the 8 and 12 day trips have the table of La Laguna (AEMET, 1981-2010). No AEMET table found for Puerto de la Cruz, which is warmer.
+- **Climate:** the 8 and 11 day trips have the table of La Laguna (AEMET, 1981-2010). No AEMET table found for Puerto de la Cruz, where the 11 day trip sleeps one night more.
 - **Order of the days:** the second day can start late and the second-last ends by half past four, so every hour of landing and take-off works. 3,456 pairs of hours in January and July tried: always a trip, and never a stop far from where the last bus left people.
-- **Left out:** the gorge of Masca, the stars at night (no bus), Vilaflor, the Lunar Landscape, Punta de Teno (closed road). El Medano is only in the 12 day trip.
+- **Left out:** the gorge of Masca, the stars at night (no bus), Vilaflor, the Lunar Landscape, Punta de Teno (closed road). El Medano is only in the 11 day trip.
+
+- **Why 11 days:** all the answers with 10 days and no car were empty. Tried on the whole year, empty answers for 10 / 11 / 12 days: with a 12 day trip 100 / 36 / 25%, with 11 days 40 / 26 / 34%, with 10 days 29 / 36 / 64%. In all: 35.1, 32.0 and 32.3%. No place was lost: Santa Cruz and Punta del Hidalgo are now on the same day, as in the 8 day trip.
 
 **Uncertain, to check:**
 - The time when 341 and 342 pass at the Parador and at the cable car is not on the page: worked out from the length of the line. The text says it.
