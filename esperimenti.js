@@ -1055,7 +1055,7 @@
     const inf = document.getElementById('v-info'), tema = inf && inf.querySelector('.seg.tema:not(.esp-sf)');
     if (tema && !inf.querySelector('.esp-sf')) {
       const v = lsG('sfondo2', 'semplice'), after = tema.nextElementSibling && tema.nextElementSibling.tagName === 'P' ? tema.nextElementSibling : tema;
-      after.insertAdjacentHTML('afterend', `<h3 style="margin:18px 0 0">Sfondo</h3><div class="seg tema esp-sf" role="group" aria-label="Sfondo delle pagine">${BGS.map(([k, n]) => `<button type="button" data-esp-bg="${k}" aria-pressed="${k === v}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Disegno cambia da una sezione all'altra · Aurora: il cielo di notte con l'aurora boreale (sempre scuro) · Diario: carta con schizzi e rune.</p>`);
+      after.insertAdjacentHTML('afterend', `<h3 style="margin:18px 0 0">Sfondo</h3><div class="seg tema esp-sf" role="group" aria-label="Sfondo delle pagine">${BGS.map(([k, n]) => `<button type="button" data-esp-bg="${k}" aria-pressed="${k === v}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Disegno: cambia da una sezione all'altra · Aurora: il cielo di notte con l'aurora boreale (sempre scuro) · Diario: carta con schizzi e rune.</p>`);
     }
   }
   document.addEventListener('click', e => {
