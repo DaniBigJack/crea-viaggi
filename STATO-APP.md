@@ -55,7 +55,7 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `componi.js`: builds the whole trip from the catalogue, on the phone, without AI. Only that destination is read.
 - `partner.js`: the links to search and book. See "Links to search and book".
 - `voli.js`: from the flight times to the adapted days. Calculations only, no texts from outside the catalogue. See "Flights and nights".
-- `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book.
+- `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book. Its texts, cover, animal and plates come only from `libro.json` of the destination (25 December 2026: the old stories of the other app are gone). The music is `audio/saga-sud` for the style `hr`, `audio/saga-nord` for `no` and `is`: until that day `saga-nord` was missing and the book of Norway, Iceland and Lapland was silent. `prova-pagine.js` now fails if a page asks for a file that is not there.
 - `pwa.js`, `strumenti/sw-modello.js`: install, offline, updates. Cache names start with `creaviaggi-`, because another app on the same site deletes those that start with `viaggi-`.
 - `strumenti/pagine.js`, `pagine.css`, `sito.json`: the pages that Google can find, switched off. See "Pages for Google".
 - `trasloco.js`, `strumenti/pubblica.js`, `strumenti/vecchio-indirizzo/`: the move to another address, ready and switched off. See "If the app moves to another address".
