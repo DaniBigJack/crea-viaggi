@@ -513,7 +513,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
 
   // Con tante destinazioni le proposte restano veloci
   const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };
-  let lento = 0; for (const rr of [{ mese: 0, giorni: 5, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }, { mese: 11, giorni: 5, budget: 0, clima: 2, selvaggio: 1, fatica: 1 }, { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 }, { mese: 2, giorni: 4, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }]) { const z = performance.now(); A.proponi(tante, rr).length || A.quasi(tante, rr); lento = Math.max(lento, performance.now() - z); }
+  let lento = 0; for (const rr of [{ mese: 0, giorni: 5, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }, { mese: 11, giorni: 5, budget: 0, clima: 2, selvaggio: 1, fatica: 1 }, { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 }, { mese: 2, giorni: 4, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }]) { const z = process.cpuUsage(); A.proponi(tante, rr).length || A.quasi(tante, rr); const u = process.cpuUsage(z); lento = Math.max(lento, (u.user + u.system) / 1000); }
   prova(`60 destinazioni: risposta in ${Math.round(lento)} ms`, lento < 400, lento);
 
   console.log(`\n${ok} prove su ${ok + ko} superate`);
