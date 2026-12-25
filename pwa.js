@@ -39,6 +39,8 @@
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
       const watch = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) banner(w); });
       if (reg.waiting && navigator.serviceWorker.controller) banner(reg.waiting);
+      // Può essere già cominciato: il browser controlla da solo a ogni apertura, anche prima che questa riga giri. Senza, l'aggiornamento resterebbe fermo fino alla volta dopo
+      watch(reg.installing);
       reg.addEventListener('updatefound', () => watch(reg.installing));
       const check = () => reg.update().catch(() => {});
       // Controlla gli aggiornamenti quando l'app torna in primo piano, e ogni 2 minuti mentre è aperta

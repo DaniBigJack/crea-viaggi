@@ -197,7 +197,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
       for (const voli of [undefined, { arrivo: giorno(0) + 'T14:00', rientro: giorno(ultimo) + 'T15:00' }, { arrivo: giorno(0) + 'T20:30', rientro: giorno(ultimo) + 'T09:30' }, { arrivo: giorno(0) + 'T23:00' }, { rientro: giorno(ultimo) + 'T07:15' }, { arrivo: giorno(0) + 'T23:00', rientro: giorno(ultimo + 1) + 'T08:30' }]) {
         const t = C.componi('prova', V.pulito({ dest: d, route: y.id, start, variante, voli, r: { mese: y.months[0], giorni: ultimo + 1, budget: 1, clima: 1, selvaggio: 3, fatica: 5 } }), F0), no = m => guaiC.add(`${y.id} ${variante || ''} ${JSON.stringify(voli)}: ${m}`);
         t.days.forEach((g, i) => g.stops.forEach(s => {
-          const c = i ? y.airport_out || y.airport : y.airport, senza = !i && s.c === 'volo' && /albergo|corse|come andare da/.test(s.why) || s.id === 'auto-riconsegna', p = porto(c), atteso = Object.hasOwn(CITTA, c) ? CITTA[c] : p.to_town?.includes(g.base) || g.base === p.name ? g.base : undefined, inZona = g.base === p.sleep?.area.split(',')[0] || /aeroporto/.test(g.base);
+          const c = i ? y.airport_out || y.airport : y.airport, senza = !i && s.c === 'volo' && /albergo|corse|come andare da/.test(s.why) || s.id === 'auto-riconsegna', p = porto(c), atteso = Object.hasOwn(CITTA, c) ? CITTA[c] ?? (g.base === 'Stavanger' ? g.base : null) : p.to_town?.includes(g.base) || g.base === p.name ? g.base : undefined, inZona = g.base === p.sleep?.area.split(',')[0] || /aeroporto/.test(g.base);
           if (!senza && !(y.vehicle === 'public' && !i && s.c === 'volo')) return s.mezzi && no('detto dove non serve: ' + s.n);
           if (inZona) { if (s.mezzi || !/^come andare in albergo/.test(s.why)) no('indicazioni per la città, ma si dorme all\'aeroporto'); return; }
           if (atteso === undefined) { if (s.mezzi) no('indicazioni per un altro paese: ' + s.mezzi[0]); return; }
@@ -289,6 +289,12 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const rottoV = C.componi('prova', V.pulito({ ...vIs, route: 'is-selvaggia', r: { ...vIs.r, fatica: 5 }, voli: { arrivo: '2027-07-10T16:00' } }), isl);
   prova('  un volo che non funziona più: il viaggio si apre com\'è scritto, e lo dice', rottoV.voli.guaio && rottoV.days.length === 11, rottoV.voli);
   // Il costo nel viaggio: lo stesso dell'anteprima, su tutti i percorsi che hanno i prezzi, da 1 a 12 persone. Il secondo conto si rifà qui, con i numeri del catalogo
+  // Quello che manca dal conto si dice, con il giorno delle corse; se c'è tutto non si dice niente
+  const inventati = L => C.costo({ days: L, vehicle: 'public', cost: { car_days: 0, bed: [100, 100], bed_at: '2026-12-01' } }, L.map(programma => ({ programma })), { dest: { prices: { high: [], food: { eur: 40, checked_at: '2026-12-01' }, local: { eur: 5, checked_at: '2026-12-01' } } } }, 5, 2, R.costs);
+  const corsa = (by, cost_eur) => ({ l: { id: by, by, cost_eur } }), visita = (n, cost_eur) => ({ b: { id: 'v' + n, name: 'Visita ' + n, cost_eur } }), dice = L => inventati(L).fuori;
+  prova('fuori dal conto: niente se i prezzi ci sono, anche a zero', dice([[corsa('bus', 0), visita(1, 0)], [visita(2, 12)]]) === undefined, dice([[corsa('bus', 0)]]));
+  prova('  una corsa con il suo giorno, due visite per nome', dice([[corsa('bus', 3)], [corsa('transfer', null), visita(1, null)], [visita(2, null)]]) === 'Fuori dal conto, perché non ne abbiamo il prezzo: il trasferimento del giorno 2, «Visita 1» e «Visita 2».', dice([[corsa('bus', 3)], [corsa('transfer', null), visita(1, null)], [visita(2, null)]]));
+  prova('  andata e ritorno lo stesso giorno e in giorni diversi, e tante visite solo contate', dice([[corsa('transfer', null), corsa('transfer', null)], [corsa('train', null), visita(1, null), visita(2, null)], [corsa('train', null), visita(3, null)]]) === 'Fuori dal conto, perché non ne abbiamo il prezzo: i trasferimenti del giorno 1, i treni dei giorni 2 e 3 e 3 visite.', dice([[corsa('transfer', null), corsa('transfer', null)], [corsa('train', null), visita(1, null), visita(2, null)], [corsa('train', null), visita(3, null)]]));
   const storti = []; let conti = 0, prezzati = 0;
   for (const { id: d } of cat.destinazioni) {
     const F = await file(d), P = F.D.dest.prices, K = R.costs;

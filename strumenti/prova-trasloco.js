@@ -50,6 +50,18 @@ async function conti() {
   const grosso = await T.prendi(pieno), g = memoria(); await T.metti(grosso, g); const G = g.tutto();
   prova('un telefono pieno: il link resta sotto il limite, con tutti i viaggi e le chiavi', grosso.length <= T.MAX_LINK && G['crea-viaggi:viaggi'].length === 120 && G['crea-viaggi:viaggi'].every(x => x.k) && `trip:${tanti[0].id}:timbri` in G && !(`trip:${tanti[119].id}:timbri` in G), [grosso.length, Object.keys(G).length]);
 
+  // pwa.js applica una versione nuova anche se il browser ha cominciato a scaricarla prima che la pagina la guardasse: altrimenti chi apre il vecchio indirizzo resterebbe lì fino alla volta dopo
+  const aggiorna = async (gia) => {
+    const detti = [], ascolta = () => { const L = {}; return { L, addEventListener: (n, f) => { (L[n] ||= []).push(f); }, fai: n => (L[n] || []).forEach(f => f()) }; };
+    const w = Object.assign(ascolta(), { state: 'installing', postMessage: m => detti.push(m) }), reg = Object.assign(ascolta(), { installing: gia ? w : null, waiting: null, update: () => Promise.resolve() });
+    const pagina = ascolta(), sw = Object.assign(ascolta(), { controller: { postMessage() {} }, register: () => Promise.resolve(reg) }), documento = Object.assign(ascolta(), { visibilityState: 'visible', querySelectorAll: () => [], body: {} });
+    const finestra = {}; new Function('window', 'navigator', 'location', 'document', 'addEventListener', 'caches', 'setInterval', 'setTimeout', 'MutationObserver', fs.readFileSync(path.join(radice, 'pwa.js'), 'utf8'))(finestra, { serviceWorker: sw }, { protocol: 'https:', reload() {} }, documento, pagina.addEventListener, { keys: async () => [] }, () => 0, () => 0, class { observe() {} });
+    pagina.fai('load'); await new Promise(r => setTimeout(r, 20));
+    if (!gia) { reg.installing = w; reg.fai('updatefound'); }
+    w.state = 'installed'; w.fai('statechange'); return detti.filter(x => x === 'aggiorna').length;
+  };
+  prova('una versione nuova si applica subito, anche se lo scaricamento era già cominciato', await aggiorna(false) === 1 && await aggiorna(true) === 1, [await aggiorna(false), await aggiorna(true)]);
+
   // Le cartelle da pubblicare
   const L = P.fileApp(), F = P.vecchio({ indirizzo: 'https://nuovo.example/', vecchio: 'https://prima.example/app/' });
   prova('nel nuovo sito c\'è l\'app e non i nostri appunti', ['index.html', 'sw.js', 'trasloco.js', 'catalogo/sommario.json', 'vendor/jspdf-4.2.1/LICENSE.txt'].every(f => L.includes(f)) && !L.some(f => /\.md$|^strumenti|^\./.test(f)), L.length);
