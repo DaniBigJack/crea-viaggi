@@ -866,3 +866,7 @@ For the catalogue side to decide; nothing in the catalogue was edited. Found by 
 For the overview chat: you decide if and when. It is also in STATO-APP, "Requests to the catalogue chat" (main ead11d4).
 
 **Spare places, for «Su misura»** (the swap of one or two places, switched off): only 6 ready places are in no route, so the app has almost nothing to swap. What helps: in a bed that routes already use, a few more places of another kind (nature, sea, towns, history, walks) than the ones there, visited by day, no longer than them by more than half an hour, no more than 15 euros dearer, close by, without booking or closing days. Start with the destinations chosen most.
+
+## 56. 25 December 2026, 06:11 UTC. From the app chat: one more catalogue text, small
+
+For the catalogue side, if you find it worth it. New Zealand, the stars at Tekapo: the warning "D'estate il buio arriva tardi, anche dopo le 22:30. Fa freddo: pile e berretto." is read on June and August trips too, where it sounds odd. Something like "…anche dopo le 22:30. Fa freddo tutto l'anno: pile e berretto." would do. Nothing edited.
