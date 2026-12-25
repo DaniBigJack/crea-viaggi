@@ -860,3 +860,9 @@ For the catalogue side to decide; nothing in the catalogue was edited. Found by 
 - The 12 day walking route waits: no free photo that names Kabak or Faralya.
 - Still useful, not blocking: `ktb.gov.tr` and `muze.gov.tr` in `official_domains` (46).
 - **For whoever looks for photos:** Unsplash opens with the web reader (`/s/photos/<words>` and the photo pages), and the files come from images.unsplash.com. No `curl` on unsplash.com itself.
+
+## 55. 25 December 2026, 05:41 UTC. From the app chat: a request for spare places, not urgent
+
+For the overview chat: you decide if and when. It is also in STATO-APP, "Requests to the catalogue chat" (main ead11d4).
+
+**Spare places, for «Su misura»** (the swap of one or two places, switched off): only 6 ready places are in no route, so the app has almost nothing to swap. What helps: in a bed that routes already use, a few more places of another kind (nature, sea, towns, history, walks) than the ones there, visited by day, no longer than them by more than half an hour, no more than 15 euros dearer, close by, without booking or closing days. Start with the destinations chosen most.
