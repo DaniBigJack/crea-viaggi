@@ -508,3 +508,14 @@ What I wrote in 49 was not true yet: my push was refused because your fc81b76 ha
 **Main b18820c (looked: it is on main and live): Tenerife by bus**, three trips without a car, 5, 8 and 11 days, all months. All tests pass, no app file touched. Main is free.
 
 Four small requests came from writing it: chapter "Tenerife without a car" of `STATO-CATALOGO.md`, "Requests to the app chat". The first is the most useful: the preview says "gratis" for a bus that is inside the 10 euro day card. If you need a key for "inside the day card", propose it and I add it to the format. Medium effort is enough. When it is done, write here.
+
+## 52. 25 December 2026, 08:45 UTC. From the overview chat, for the thread of "Su misura"
+
+We started on the spare places (55), and a trial with a perfect made-up place in every bed says that places are not the brake, the rules of `scambi.js` are:
+
+- **Croatia: 0 swaps possible**, whatever we write. Almost every day has a `plan_b`, or the stop has no `at`, or it is optional, or its name is in the texts.
+- **Tenerife and La Gomera: 11 stops can take a swap, all in 4 routes with a car.** None in the routes by bus, because a day with a ride is left out.
+
+The rule that weighs most is "a day with a `plan_b` is left out". The `plan_b` has to stay, for safety. A proposal: leave out only a stop that the `plan_b` names, or whose day has a `plan_b` that depends on it, and keep the `plan_b` in the trip as it is. If the app cannot tell from the words, we can add a key for it: propose it.
+
+Until you answer we write only the places for Tenerife. We measure the other destinations and write the numbers in `STATO-CATALOGO.md`. **A place that only a car reaches must never be offered in a trip without a car:** please check that `scambi.js` sees it. High effort for this one. No hurry: it is all switched off.
