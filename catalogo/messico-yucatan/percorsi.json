@@ -20,6 +20,14 @@
    "budget_day_eur": null,
    "car_extra": {"eur": 48, "sources": ["https://www.poresto.com/yucatan/2026/7/3/caseta-meridacancun-estos-son-los-costos-por-vehiculo-en-verano-2026.html", "https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta", "https://www.machupicchu.org/uxmal-2026-complete-unesco-maya-ruins-travel-guide.htm"], "checked_at": "2026-12-24"},
    "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. I biglietti delle grandi rovine da soli costano 25-35 euro a persona.",
+   "climate": {
+     "base": "merida",
+     "tmax_c": [31, 32, 34, 36, 37, 35, 35, 35, 34, 33, 32, 31],
+     "tmin_c": [17, 18, 19, 21, 22, 23, 23, 23, 23, 21, 19, 18],
+     "years": "1991–2020",
+     "sources": ["https://en.wikipedia.org/wiki/M%C3%A9rida,_Yucat%C3%A1n"],
+     "checked_at": "2026-12-25"
+   },
    "days": [
     {
      "title": "Arrivo sul Mar dei Caraibi",
@@ -244,6 +252,14 @@
    "budget_day_eur": null,
    "car_extra": {"eur": 83, "sources": ["https://www.poresto.com/yucatan/2026/7/3/caseta-meridacancun-estos-son-los-costos-por-vehiculo-en-verano-2026.html", "https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta"], "checked_at": "2026-12-24"},
    "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. I biglietti delle grandi rovine da soli costano 25-35 euro a persona.",
+   "climate": {
+     "base": "merida",
+     "tmax_c": [31, 32, 34, 36, 37, 35, 35, 35, 34, 33, 32, 31],
+     "tmin_c": [17, 18, 19, 21, 22, 23, 23, 23, 23, 21, 19, 18],
+     "years": "1991–2020",
+     "sources": ["https://en.wikipedia.org/wiki/M%C3%A9rida,_Yucat%C3%A1n"],
+     "checked_at": "2026-12-25"
+   },
    "days": [
     {
      "title": "Arrivo sul Mar dei Caraibi",
@@ -566,6 +582,14 @@
    "budget_day_eur": null,
    "car_extra": {"eur": 51, "sources": ["https://www.poresto.com/yucatan/2026/7/3/caseta-meridacancun-estos-son-los-costos-por-vehiculo-en-verano-2026.html", "https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta"], "checked_at": "2026-12-24"},
    "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi. I biglietti delle grandi rovine da soli costano 25-35 euro a persona.",
+   "climate": {
+     "base": "valladolid",
+     "tmax_c": [30, 31, 33, 35, 36, 34, 35, 35, 34, 32, 31, 30],
+     "tmin_c": [17, 18, 18, 21, 22, 23, 22, 22, 22, 21, 19, 18],
+     "years": "1981–2000",
+     "sources": ["https://en.wikipedia.org/wiki/Valladolid,_Yucat%C3%A1n"],
+     "checked_at": "2026-12-25"
+   },
    "days": [
     {
      "title": "Arrivo sul Mar dei Caraibi",

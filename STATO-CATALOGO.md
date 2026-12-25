@@ -17,6 +17,38 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
 
+**Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
+
+## Texts that fit the trip and the month (branch `claude/testi-stagioni`, 25 December 2026)
+
+Done in steps, one commit each. **Step 1, Croatia:**
+
+- `climate` of `hr-plitvice-inverno` and `hr-laghi-e-mulini`: Zagreb, 1991-2020 (Wikipedia, table of the Croatian weather service: December 5 by day, -1 by night). Slunj and Smoljanac have no table we could open, and meteo.hr is closed for this network. Zagreb is milder than Plitvice: the app says that elsewhere it can be different.
+- Two places only for the cold months: `hr-plitvice-inverno` (viewpoint near entrance 1, effort 1, with the park ticket of 10 euros) and `hr-plitvice-breve` (programme B, 4 km, effort 2). Neither is optional. The long tour is in the text of the second, for days when the upper lakes are open. Summer routes keep `hr-plitvice` as Daniele decided on 23 December.
+- Who chose effort 1 sees the viewpoint and is told that the short tour was taken out. That is why the ticket and the cover are on the viewpoint: with the cover on the short tour, trips already created with effort 1 would not open.
+- Both are `researched`: Daniele confirmed the places in the good season, not these visits. So the winter trip now says 2 places of 4 visited.
+- Cover: first snow at Plitvice, 30 October 2012, Liga Eglite, CC BY 2.0. The licence was read on its Flickr page.
+- Not known: whether boat and train run every day in winter. The park page of 25 December gives their hours without a season; in January 2023 the upper lakes were closed. The `plan_b` says to phone.
+- `archive-api.open-meteo.com` has a `robots.txt` that refuses programs (read on 25 December 2026). The climate of Albania, Croatia and Iceland comes from there: do not ask it again; use a national service or a table with its years.
+
+**Step 2, `climate` of the other routes:**
+
+- Tenerife, `es-nord-verde`: La Laguna, 1981-2010, station C447A of AEMET.
+- Costa Rica, `cr-caraibi-e-valli-antiche`: Puerto Viejo has no table; the numbers are of Limón airport, on the same coast, 2005-2025, from the PDF of the national weather service (IMN). The text says so.
+- Iceland: `is-costa-sud` and `is-quattro-giorni` Reykjavík 1991-2020; `is-ghiaccio-piano` Vík 1961-1990, the only table for Vík that opened: old, and the years are written.
+- Mexico: `mx-giro-dei-maya` and `mx-yucatan-piano` Mérida 1991-2020; `mx-valladolid-e-cenote` Valladolid 1981-2000. Iceland and Mexico come from the climate tables of Wikipedia, which name the national services.
+- **Left out: `no-fiordi-grande-traversata`.** Ålesund and Åndalsnes have only daily averages, not highs and lows; Lærdal has them, but no route sleeps there and their source is weak. The app then gives no temperature for a place where the trip does not sleep.
+
+**Step 3, `periods` (holidays):** nine destinations, 21 periods, every date opened again on 25 December 2026. Texts that were in `good_to_know` moved here.
+
+- Dates with the year are over after 2027: the validator prints a note, write the next ones. Easter 2027 is 28 March (Wikipedia, list of dates): Ascension 6 May and Whit Monday 17 May follow from it.
+- Morocco: Ramadan 8 February to 8 or 9 March, feast on 10 March, Eid al-Adha around 17 May. The pages differ by one or two days (16 to 18 May) because the moon decides: the texts say so. No page we opened tells what closes in Morocco for Eid al-Adha, so the text says to ask.
+- Mexico: the school holidays are 22 March to 3 April 2027 (bulletin 235 of the ministry), not to 2 April.
+- Santa Cruz carnival: no page we opened says that rooms are full, so it is not written.
+- Lapland, Arktikum: hours read on 24 December; on 25 December the site showed a verification page and we did not go around it. Siida and the restaurants were read again.
+- Croatia: a line on shops closed on Sundays (law of July 2023) in `good_to_know`.
+- **Left out:** Finnish winter school holidays (no official page opens: fi.wikipedia, yllas.fi with www, oph.fi are closed for this network); Iceland and Albania (no holiday found that changes a trip from May to September or October, except perhaps Eid al-Adha in Albania, for which we have no page).
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
@@ -677,6 +709,8 @@ Branch `claude/inverno-nord`, checked again on 24 and 25 December 2026. 8 ready 
 | `fi-rovaniemi-piano` | 4 | 12, 1, 2, 3 | 1 | RVN |
 | `fi-inari-sami` | 5 | 12, 1, 2, 3 | 1 | IVL |
 | `fi-grande-nord` | 7 | 12, 1, 2, 3 | 2 | RVN, then IVL |
+
+**Costs, 25 December 2026:** from `strumenti/prezzi.json` (searched by the app account; those pages are closed to the catalogue environment, so nobody read them twice). Rovaniemi beds and the bus Rovaniemi-Saariselkä are weak. December is too low for 20 December to 3 January, and the text of December says so. Inari-Saariselkä is 95 EUR each for two people: one person alone pays 190.
 
 **What the second check changed**
 - **Juutua:** the loop crosses the Jäniskoski suspension bridge, closed with barriers since 14 December 2026, maybe until summer 2027 or later. The text now says: one bank, back the same way. It is steep in places and the lamps are far apart, so it is only for the light hours (start 10 to 13). In `fi-grande-nord` it was at 15:30, in the dark: now it is at 10.

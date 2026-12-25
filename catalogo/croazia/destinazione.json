@@ -121,23 +121,50 @@
     "sources": ["https://open-meteo.com/en/docs/historical-weather-api"],
     "checked_at": "2026-12-23"
   },
+  "periods": [
+    { "name": "Feste di Natale", "from": "12-24", "to": "01-06",
+      "text": "Il 25 e il 26 dicembre, il 1° e il 6 gennaio sono festivi. Il 24 e il 31 dicembre molti negozi chiudono prima, anche alle 14: si compra da mangiare la mattina.",
+      "sources": ["https://en.wikipedia.org/wiki/Public_holidays_in_Croatia"], "checked_at": "2026-12-25" },
+    { "name": "Pasqua", "from": "2027-03-28", "to": "2027-03-29",
+      "text": "Domenica e lunedì sono festivi: si compra da mangiare il sabato.",
+      "sources": ["https://en.wikipedia.org/wiki/Public_holidays_in_Croatia", "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"], "checked_at": "2026-12-25" }
+  ],
   "good_to_know": [
     {
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "text": "La domenica molti negozi sono chiusi: per legge ognuno può aprire solo 16 domeniche all'anno. Restano aperti quelli delle stazioni, dei porti e dei distributori, e le edicole dalle 7 alle 13. Si compra da mangiare il sabato."
+    },
+    {
       "months": [6, 7, 8, 9],
-      "text": "A Plitvice e alla Krka conviene comprare il biglietto online ed entrare all'apertura: sono i mesi più cari e più affollati."
+      "blocks": ["hr-plitvice"],
+      "text": "A Plitvice conviene comprare il biglietto online ed entrare all'apertura: sono i mesi più cari e più affollati."
+    },
+    {
+      "months": [6, 7, 8, 9],
+      "blocks": ["hr-krka"],
+      "text": "Anche alla Krka conviene comprare il biglietto online ed entrare all'apertura."
     },
     {
       "months": [11, 12, 1, 2, 3],
-      "text": "I battelli della Krka non viaggiano e la grotta Vranjača apre solo su appuntamento. A Plitvice può nevicare. Da novembre ad aprile è obbligatorio avere in auto gomme da neve o catene: si chiedono al noleggio."
+      "blocks": ["hr-plitvice-inverno"],
+      "text": "A Plitvice la neve può essere tanta: il 16 febbraio 2018 il parco ne ha misurati 78 centimetri, e alcuni sentieri non si potevano percorrere."
+    },
+    {
+      "months": [11, 12, 1, 2, 3, 4],
+      "car": true,
+      "text": "Da novembre ad aprile è obbligatorio avere in auto gomme da neve o catene: si chiedono al noleggio."
     }
   ],
   "packing": [
-    ["scarpe", "Scarpe da trekking leggere", "Passerelle bagnate e sentieri nei canyon"],
-    ["felpa", "Felpa o giacchetta", "Nelle grotte ci sono circa 15 °C"],
-    ["sole", "Cappello, occhiali e crema solare", "D'estate in Dalmazia fa caldo"],
+    ["giacca", "Giacca pesante e strati caldi", "Da dicembre a febbraio a Zagabria la notte è in media sotto zero", { "months": [11, 12, 1, 2, 3] }],
+    ["guanti", "Guanti, berretto e sciarpa", "Ai laghi si sta fuori per ore", { "months": [11, 12, 1, 2, 3] }],
+    ["scarponcini", "Scarponcini impermeabili con la suola che fa presa", "Passerelle bagnate, a volte con neve o ghiaccio", { "months": [11, 12, 1, 2, 3] }],
+    ["scarpe", "Scarpe da trekking leggere", "Passerelle bagnate e sentieri nei canyon", { "months": [4, 5, 6, 7, 8, 9, 10] }],
+    ["felpa", "Felpa o giacchetta", "La sera nell'entroterra fa fresco, anche d'estate", { "months": [4, 5, 6, 7, 8, 9, 10] }],
+    ["sole", "Cappello, occhiali e crema solare", "Si sta all'aperto quasi tutto il giorno", { "months": [4, 5, 6, 7, 8, 9] }],
     ["borraccia", "Borraccia", "Nei parchi si cammina per ore"],
-    ["contanti", "Un po' di contanti", "La grotta Vranjača accetta solo contanti"],
-    ["zanzare", "Antizanzare", "Laghi e fiumi, soprattutto la sera"],
+    ["contanti", "Un po' di contanti", "La grotta Vranjača accetta solo contanti", { "blocks": ["hr-vranjaca"] }],
+    ["zanzare", "Antizanzare", "Laghi e fiumi, soprattutto la sera", { "months": [5, 6, 7, 8, 9] }],
     ["patente", "Patente e carta di credito", "Per chi guida le auto a noleggio"],
     ["power", "Powerbank e cavo per l'auto", "Mappe offline sul telefono"]
   ],

@@ -79,6 +79,14 @@
       "airport": "ZAG",
       "budget_day_eur": null,
       "car_extra": {"eur": 41, "sources": ["https://www.hac.hr/en/toll/toll-rates/a1", "https://travelinformation.eu/croatia/toll-roads/", "https://np-plitvicka-jezera.hr/en/?p=2955", "https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/", "https://skrad.hr/izletiste-zeleni-vir-i-vrazji-prolaz/", "https://zelenivir.com.hr/en/journey-here/", "https://www.takeyourbackpack.com/backpacking-in-croatia/visit-zeleni-vir/", "https://zagrebparking.hr/activities/public-garages/garages-prices-and-terms-of-parking/public-garage-tuskanac-453/453", "https://bookiscout.com/guides/zagreb-parking"], "checked_at": "2026-12-24"},
+      "climate": {
+        "base": "zagabria",
+        "tmax_c": [5, 8, 13, 18, 22, 26, 28, 28, 23, 17, 11, 5],
+        "tmin_c": [-2, -1, 2, 7, 11, 15, 16, 16, 12, 8, 3, -1],
+        "years": "1991–2020",
+        "sources": ["https://en.wikipedia.org/wiki/Zagreb"],
+        "checked_at": "2026-12-25"
+      },
       "days": [
         { "title": "Arrivo e porte di Plitvice", "art": "arrivo", "base": "smoljanac", "kind": "arrival", "drive_h": 2, "stops": [] },
         { "title": "I laghi, poi i mulini", "art": "laghi", "base": "slunj", "plan_b": "Se c'è troppa coda o piove forte: si fa solo il giro dei laghi inferiori (2–3 ore) e si va prima a Rastoke.", "stops": [{ "block": "hr-plitvice", "at": "08:30" }, { "block": "hr-veliki-slap" }, { "block": "hr-rastoke" }] },
@@ -90,15 +98,23 @@
     {
       "id": "hr-plitvice-inverno",
       "name": "Plitvice d'inverno",
-      "text": "Cinque giorni da novembre a marzo, lontano dalla folla dell'estate: i laghi di Plitvice, i mulini di Rastoke e la città alta di Zagabria. Può nevicare, ma nessuno può prometterlo. Due notti a Slunj, a mezz'ora dal parco, così il giorno dei laghi si sceglie con il tempo. Le foto sono state fatte nella bella stagione.",
-      "photo": "plit2",
+      "text": "Cinque giorni da novembre a marzo, lontano dalla folla dell'estate: i laghi di Plitvice con il giro breve del parco, i mulini di Rastoke e la città alta di Zagabria. Può nevicare, ma nessuno può prometterlo. Due notti a Slunj, a mezz'ora dal parco, così il giorno dei laghi si sceglie con il tempo. La foto di copertina è della prima neve, a fine ottobre; le altre sono della bella stagione.",
+      "photo": "plitneve",
       "months": [1, 2, 3, 11, 12],
-      "difficulty": 1,
+      "difficulty": 2,
       "wild": 2,
       "vehicle": "car",
       "airport": "ZAG",
       "budget_day_eur": null,
       "car_extra": {"eur": 44, "sources": ["https://www.hac.hr/en/toll/toll-rates/a1", "https://travelinformation.eu/croatia/toll-roads/", "https://np-plitvicka-jezera.hr/en/?p=2955", "https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/", "https://zagrebparking.hr/activities/public-garages/garages-prices-and-terms-of-parking/public-garage-tuskanac-453/453", "https://bookiscout.com/guides/zagreb-parking"], "checked_at": "2026-12-24"},
+      "climate": {
+        "base": "zagabria",
+        "tmax_c": [5, 8, 13, 18, 22, 26, 28, 28, 23, 17, 11, 5],
+        "tmin_c": [-2, -1, 2, 7, 11, 15, 16, 16, 12, 8, 3, -1],
+        "years": "1991–2020",
+        "sources": ["https://en.wikipedia.org/wiki/Zagreb"],
+        "checked_at": "2026-12-25"
+      },
       "days": [
         {
           "title": "Arrivo a Zagabria",
@@ -120,10 +136,10 @@
           "title": "I laghi nella stagione fredda",
           "art": "laghi",
           "base": "slunj",
-          "plan_b": "Con neve e ghiaccio alcuni sentieri possono chiudere: prima di partire si telefona al parco, +385 53 751 015. Chi vuole camminare poco fa il giro breve. Se il tempo è brutto si scambia con il giorno di Rastoke. D'inverno i biglietti si vendono solo fino alle 13.",
+          "plan_b": "Con neve e ghiaccio alcuni sentieri possono chiudere: prima di partire si telefona al parco, +385 53 751 015. A volte i laghi superiori restano chiusi. Chi vuole camminare poco si ferma al belvedere. Se il tempo è brutto si scambia con il giorno di Rastoke. D'inverno i biglietti si vendono solo fino alle 13.",
           "stops": [
-            { "block": "hr-plitvice", "at": "09:00" },
-            { "block": "hr-veliki-slap" }
+            { "block": "hr-plitvice-inverno", "at": "09:00" },
+            { "block": "hr-plitvice-breve" }
           ]
         },
         {

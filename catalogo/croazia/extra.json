@@ -1,6 +1,10 @@
 {
   "format": 2,
   "quiz": [
+    { "q": "Quanto è alto il Veliki slap di Plitvice?", "o": ["38 metri", "78 metri", "138 metri"], "a": 1, "x": "Salta per 78 metri: è la cascata più alta della Croazia.", "block": "hr-plitvice-inverno" },
+    { "q": "Quanti laghi ci sono a Plitvice?", "o": ["6", "16", "60"], "a": 1, "x": "Sono 16, separati da barriere di travertino.", "block": "hr-plitvice-inverno" },
+    { "q": "Da che anno Plitvice è patrimonio UNESCO?", "o": ["1949", "1979", "2005"], "a": 1, "x": "Dal 1979. È parco nazionale dal 1949.", "block": "hr-plitvice-inverno" },
+    { "q": "Quali film si girarono a Plitvice negli anni Sessanta?", "o": ["I film di Winnetou", "I film di James Bond", "I film di Sissi"], "a": 0, "x": "I western di Winnetou, tratti dai romanzi di Karl May.", "block": "hr-plitvice-inverno" },
     {
       "q": "Quanto è alto il Veliki slap di Plitvice?",
       "o": ["38 metri", "78 metri", "138 metri"],
@@ -172,6 +176,11 @@
     }
   ],
   "facts": [
+    { "block": "hr-plitvice-inverno", "text": "Plitvice è il parco nazionale più antico e più grande della Croazia: è nato nel 1949 e dal 1979 è patrimonio UNESCO." },
+    { "block": "hr-plitvice-inverno", "text": "I 16 laghi sono separati da barriere di travertino: il calcare sciolto nell'acqua si deposita su muschi e alghe e costruisce dighe naturali che continuano a crescere." },
+    { "block": "hr-plitvice-inverno", "text": "Il Veliki slap salta per 78 metri: è la cascata più alta della Croazia." },
+    { "block": "hr-plitvice-inverno", "text": "Negli anni Sessanta a Plitvice si girarono i film di Winnetou, tratti dai romanzi di Karl May: i laghi facevano da Far West." },
+    { "block": "hr-plitvice-breve", "text": "Il Kozjak è il lago più grande del parco: lo attraversa il battello elettrico che collega i laghi inferiori a quelli superiori." },
     {
       "block": null,
       "text": "La Croazia usa l'euro ed è entrata nell'area Schengen il 1° gennaio 2023: niente cambio e niente controlli alla frontiera."
@@ -276,6 +285,8 @@
     { "block": null, "solo": "Alla prima cena assaggia un piatto o un formaggio della Lika che non hai mai provato, e fotografalo." },
     { "block": "hr-veliki-slap", "team": "Foto di gruppo dal belvedere sopra i laghi inferiori, con il Veliki slap alle spalle." },
     { "block": "hr-plitvice", "solo": "Avvista una trota o un'anatra in uno dei laghi e fotografala." },
+    { "block": "hr-plitvice-inverno", "team": "Foto di gruppo dal belvedere sopra i laghi inferiori, con il Veliki slap alle spalle." },
+    { "block": "hr-plitvice-breve", "solo": "Avvista una trota o un'anatra in uno dei laghi e fotografala." },
     { "block": "hr-krka", "team": "Foto di gruppo sul battello che risale la Krka verso le cascate." },
     { "block": "hr-krka", "solo": "Trova uno dei vecchi mulini ad acqua lungo il sentiero di Skradinski buk e fotografa la macina." },
     { "block": "hr-cetina", "team": "Foto di gruppo davanti all'Occhio della Terra, dal punto in cui si vede la forma dell'occhio." },

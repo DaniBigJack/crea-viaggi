@@ -32,6 +32,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
           const testo = JSON.stringify(t);
           sbaglia(!/undefined|NaN|\[object|null null/.test(testo), 'testo rotto ' + testo.match(/.{40}(undefined|NaN|\[object).{20}/)?.[0]);
           sbaglia(t.days.length === x.days.length && t.end === t.days.at(-1).d, 'giorni');
+          sbaglia(!t.rivedere, 'da rivedere, appena creato: ' + t.rivedere?.[0]);
           t.days.forEach((g, i) => {
             sbaglia(g.stops.length || g.base, 'giorno vuoto ' + (i + 1));
             sbaglia([g.ll, ...g.stops.map(s => s.ll)].every(l => Array.isArray(l) && l.every(Number.isFinite)), 'coordinate ' + (i + 1));
@@ -79,7 +80,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('periodi: con l\'anno valgono una volta, senza anno sempre, anche a cavallo di Capodanno', nomi('2027-05-05', '2027-05-12') === 'Golden Week 2027-04-29' && nomi('2028-05-01', '2028-05-08') === '' && nomi('2028-01-03', '2028-01-10') === 'Capodanno 2027-12-29' && nomi('2027-12-20', '2027-12-29') === 'Capodanno 2027-12-29' && nomi('2027-05-06', '2027-05-12') === '', [nomi('2028-01-03', '2028-01-10'), nomi('2027-12-20', '2027-12-29')]);
   const oro = treni(jpF); prova('  nel viaggio si dicono in cima e nei loro giorni, non negli altri', oro.feste.length === 1 && oro.feste[0].quando === 'dal 29 aprile al 5 maggio' && oro.days.every(g => (g.festa === 'Golden Week') === (g.d <= '2027-05-05')), oro.days.map(g => g.festa));
   delete jpF.D.dest.periods; prova('  senza periodi nel catalogo non cambia niente', !('feste' in treni(jpF)) && treni(jpF).days.every(g => !('festa' in g)));
-  hrF.D.dest.packing = [['sempre', 'Zaino', 'x'], ['zanzare', 'Antizanzare', 'x', { months: [6, 7, 8] }], ['neve', 'Guanti', 'x', { months: [12, 1, 2] }], ['krka', 'Costume', 'x', { blocks: ['hr-krka'] }], ['laghi', 'Scarpe', 'x', { blocks: ['hr-plitvice', 'hr-krka'], months: [1] }], ['patente', 'Patente', 'x', { car: true }]];
+  const unaSua = hrF.D.routes.find(x => x.id === 'hr-plitvice-inverno').days.flatMap(d => d.stops).find(s => s.block).block;   // una sua tappa, qualunque sia oggi
+  hrF.D.dest.packing = [['sempre', 'Zaino', 'x'], ['zanzare', 'Antizanzare', 'x', { months: [6, 7, 8] }], ['neve', 'Guanti', 'x', { months: [12, 1, 2] }], ['krka', 'Costume', 'x', { blocks: ['hr-krka'] }], ['laghi', 'Scarpe', 'x', { blocks: [unaSua, 'hr-krka'], months: [1] }], ['patente', 'Patente', 'x', { car: true }]];
   prova('valigia: solo quello che serve in quel mese, in quelle tappe e a chi guida', inverno().valigia.map(x => x.join()).join('|') === 'sempre,Zaino,x|neve,Guanti,x|laghi,Scarpe,x|patente,Patente,x', inverno().valigia);
   jpF.D.dest.packing = [['patente', 'Patente', 'x', { car: true }], ['sempre', 'Zaino', 'x']]; prova('  in treno la patente non serve', treni(jpF).valigia.map(x => x[0]).join() === 'sempre', treni(jpF).valigia);
   hrF.extra.bingo = ['Gatto', { text: 'Lucertola al sole', months: [6, 7] }, { text: 'Neve', months: [1] }]; hrF.extra.missions = [{ block: null, team: 'Bagno di sera', months: [7] }, { block: null, team: 'Pupazzo di neve', months: [1] }];
@@ -288,6 +290,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  una persona in più: i letti tornano da prenotare', inTre.todo.filter(x => /^notte-/.test(x[0])).every(x => !scritto('ui:todo')[x[0]]) && scritto('timbri')[z]?.id === z, scritto('ui:todo'));
   segna(); V.riporta('X', corto, { ...corto, todo: corto.todo.map(([k, a, b]) => [k, a, b + ' Corretto.']) }, false);
   prova('una correzione nel catalogo non toglie le spunte', Object.keys(scritto('ui:todo')).length === corto.todo.length);
+  const letto1 = corto.todo.find(x => /^notte-/.test(x[0])); segna(); V.riporta('X', corto, { ...corto, todo: corto.todo.map(x => x === letto1 ? [x[0], 'Dormire altrove', x[2]] : x) }, false);
+  prova('  tranne quella di un letto che ora è in un altro posto', !(letto1[0] in scritto('ui:todo')) && Object.keys(scritto('ui:todo')).length === corto.todo.length - 1, scritto('ui:todo'));
   segna(); V.riporta('X', corto, { ...corto, bingo: ['Una casella solo d\'inverno', 'Un\'altra', ...corto.bingo.filter((_, i) => i !== 5)] }, false);
   prova('caselle nuove in cima al bingo: il segno resta sulla sua casella', scritto('giochi').bingo_5?.id === 'bingo_5' && !scritto('giochi').bingo_3 && scritto('giochi').quiz_2, scritto('giochi'));
   segna(); V.riporta('X', corto, { ...corto, bingo: corto.bingo.filter((_, i) => i !== 3) }, false);
@@ -371,6 +375,25 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     prova('  una tappa da prenotare (book_ahead) è nell\'elenco anche quando la fonte non dice quanto prima, e senza data', !senza && con?.q === 'dopo' && !con.entro && !con.apre, [senza, con]);
     const S = (c, g) => { const x = C.scadenza(c, g); return [x.d || (x.subito ? 'subito' : '?'), x.testo].join(' | '); }, viste = [S({ entro: '2027-01-08' }, '2027-01-08'), S({ entro: '2027-01-08' }, '2027-01-09'), S({ apre: '2027-01-08' }, '2027-01-07'), S({ apre: '2027-01-08' }, '2027-01-08')];
     prova('  una data passata diventa "subito", una vendita aperta "si può già prenotare"', JSON.stringify(viste) === JSON.stringify(["2027-01-08 | Entro l'8 gennaio.", "subito | Subito: il consiglio è di farlo entro l'8 gennaio.", "2027-01-08 | Si prenota da circa l'8 gennaio.", 'subito | Si può già prenotare.']) && C.scadenza({ q: 'primi' }, '2027-01-08') === null, viste);
+  }
+
+  // Un viaggio già creato si apre sempre, anche se poi il catalogo è cambiato e il percorso in quel mese non va più bene: si dice che cosa rivedere
+  {
+    const rotti = [], muti = []; let n = 0;
+    for (const { id: d } of cat.destinazioni) {
+      const F = await file(d);
+      for (const x of F.D.routes) for (const variante of [undefined, ...(x.variants || []).map(w => w.id)]) for (let mese = 1; mese <= 12; mese++) for (const fatica of mese % 3 ? [1] : [1, 5]) {
+        const r = { mese, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica }, w = A.variante(x, F.D, variante); if (A.adatta(w, F.D, r, R) && w.months.includes(mese)) continue; n++;
+        try { const t = C.componi('prova', { dest: d, route: x.id, start: `2027-${String(mese).padStart(2, '0')}-10`, r, variante }, F); if (/undefined|NaN|\[object/.test(JSON.stringify(t)) || t.days.length !== w.days.length) throw new Error('testo rotto'); if (!t.rivedere?.length) muti.push([x.id, mese, fatica]); }
+        catch (e) { rotti.push([x.id, variante, mese, fatica, e.message]); }
+      }
+    }
+    prova(`un viaggio che oggi non si potrebbe creare si apre lo stesso (${n} casi)`, n > 300 && !rotti.length, rotti);
+    prova('  e dice sempre che cosa non va più bene', !muti.length, muti);
+    const F = await file('croazia'), x = F.D.routes.find(q => q.id === 'hr-laghi-canyon'), v = V.leggi(id), ferma = x.days.map((g, i) => i && g.stops.filter(q => q.block && !F.D.blocks[q.block].optional).map(q => F.D.blocks[q.block])).find(L => L && L.length > 1)[0];
+    ferma.months = [1]; const t = C.componi(id, v, F), D2 = await file('croazia'); D2.D.routes = D2.D.routes.filter(q => q.id !== x.id);
+    prova('  una tappa che chiude dopo la creazione non resta in silenzio, o non c\'è più', !t.days.some(g => g.stops.some(q => q.id === ferma.id && !/non è disponibile/.test(q.avv))), t.rivedere);
+    let mai; try { C.componi(id, v, D2); } catch (e) { mai = e.message; } prova('  un percorso tolto dal catalogo dà un errore che loader.js riconosce', /non trovat/.test(mai), mai);
   }
 
   // Con tante destinazioni le proposte restano veloci

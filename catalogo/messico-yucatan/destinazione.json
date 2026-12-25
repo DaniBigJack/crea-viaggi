@@ -434,6 +434,14 @@
   ],
   "checked_at": "2026-12-24"
  },
+ "periods": [
+  { "name": "Natale e Capodanno", "from": "12-21", "to": "01-05",
+   "text": "Le scuole messicane sono chiuse all'incirca in questi giorni, e sulla costa c'è molta gente. Si prenota molto prima.",
+   "sources": ["https://www.gob.mx/sep/prensa/boletin-235-publica-sep-calendario-escolar-2026-2027-para-educacion-basica-y-normal?idiom=es"], "checked_at": "2026-12-25" },
+  { "name": "Vacanze di Pasqua", "from": "2027-03-22", "to": "2027-04-03",
+   "text": "Le scuole messicane sono chiuse per due settimane e Pasqua è il 28 marzo. Si prenota molto prima.",
+   "sources": ["https://www.gob.mx/sep/prensa/boletin-235-publica-sep-calendario-escolar-2026-2027-para-educacion-basica-y-normal?idiom=es", "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"], "checked_at": "2026-12-25" }
+ ],
  "good_to_know": [
   {
    "months": [
@@ -442,7 +450,7 @@
     2,
     3
    ],
-   "text": "È il periodo più secco e meno caldo, e anche il più affollato sulla costa. Per Natale, Capodanno e Pasqua si prenota molto prima."
+   "text": "È il periodo più secco e meno caldo, e anche il più affollato sulla costa."
   },
   {
    "months": [
@@ -485,7 +493,7 @@
     4,
     5
    ],
-   "text": "Sono i mesi con meno pioggia, ma nell'interno il caldo sale: a Valladolid le massime vanno da 28 gradi di gennaio a 36 di maggio. Le rovine si visitano appena aprono."
+   "text": "Sono i mesi con meno pioggia, ma nell'interno il caldo sale: a Valladolid le massime vanno dai 30 gradi di gennaio ai 36 di maggio. Le rovine si visitano appena aprono."
   },
   {
    "months": [
