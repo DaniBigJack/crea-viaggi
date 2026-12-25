@@ -1,0 +1,492 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Da dove veniva il Buddha di Smeraldo, prima di Bangkok?",
+   "o": [
+    "Dal mare delle Andamane",
+    "Fu trovato a Chiang Rai, nel nord",
+    "Da Venezia"
+   ],
+   "a": 1,
+   "x": "Fu trovato in un tempio di Chiang Rai.",
+   "block": "th-grande-palazzo"
+  },
+  {
+   "q": "Per che cosa è famoso il Wat Pho, oltre al Buddha sdraiato?",
+   "o": [
+    "Per il massaggio",
+    "Per il gelato",
+    "Per le corse in barca"
+   ],
+   "a": 0,
+   "x": "È la casa del massaggio thailandese.",
+   "block": "th-wat-pho"
+  },
+  {
+   "q": "Che cosa ricorda il nome del Wat Arun?",
+   "o": [
+    "La luna",
+    "Il temporale",
+    "L'alba"
+   ],
+   "a": 2,
+   "x": "È il tempio dell'alba.",
+   "block": "th-wat-arun"
+  },
+  {
+   "q": "A che cosa servivano i due grandi pali rossi?",
+   "o": [
+    "A un'altalena gigante",
+    "Ad asciugare le reti",
+    "A segnare le ore"
+   ],
+   "a": 0,
+   "x": "Reggevano un'altalena usata nelle cerimonie dei bramini.",
+   "block": "th-wat-suthat"
+  },
+  {
+   "q": "Perché nel 1782 i mercanti cinesi si spostarono?",
+   "o": [
+    "Per una piena del fiume",
+    "Perché il re voleva costruire lì il suo palazzo",
+    "Per stare vicino alla stazione"
+   ],
+   "a": 1,
+   "x": "Lasciarono il posto al palazzo e andarono a Sampeng.",
+   "block": "th-chinatown"
+  },
+  {
+   "q": "Quanto costa il treno lento da Bangkok ad Ayutthaya?",
+   "o": [
+    "20 baht",
+    "200 baht",
+    "2.000 baht"
+   ],
+   "a": 0,
+   "x": "20 baht: meno di un euro.",
+   "block": "th-hua-lamphong"
+  },
+  {
+   "q": "Come ci si comporta davanti alla testa tra le radici?",
+   "o": [
+    "Ci si arrampica",
+    "La si tocca per fortuna",
+    "Ci si abbassa, per non stare più in alto del Buddha"
+   ],
+   "a": 2,
+   "x": "È un segno di rispetto.",
+   "block": "th-mahathat-ayutthaya"
+  },
+  {
+   "q": "Quanti abitanti aveva Ayutthaya nel Seicento?",
+   "o": [
+    "Diecimila",
+    "Circa un milione",
+    "Cento milioni"
+   ],
+   "a": 1,
+   "x": "Era una delle città più grandi del mondo.",
+   "block": "th-mahathat-ayutthaya"
+  },
+  {
+   "q": "Che cosa c'era qui prima delle tre torri?",
+   "o": [
+    "Un palazzo reale",
+    "Un mercato",
+    "Un porto"
+   ],
+   "a": 0,
+   "x": "Il primo palazzo dei re di Ayutthaya.",
+   "block": "th-si-sanphet"
+  },
+  {
+   "q": "Quali archi del ponte sono ancora quelli del 1943?",
+   "o": [
+    "Quelli curvi",
+    "Quelli diritti",
+    "Nessuno"
+   ],
+   "a": 0,
+   "x": "I due diritti sono stati messi dopo la guerra.",
+   "block": "th-ponte-kwai"
+  },
+  {
+   "q": "Di che cosa è fatto il viadotto di Wampo?",
+   "o": [
+    "Di bambù",
+    "Di vetro",
+    "Di legno"
+   ],
+   "a": 2,
+   "x": "Per questo il treno ci passa piano.",
+   "block": "th-ferrovia-nam-tok"
+  },
+  {
+   "q": "Che forma ha la punta della torre di Sukhothai?",
+   "o": [
+    "Un ananas",
+    "Un bocciolo di loto",
+    "Una stella"
+   ],
+   "a": 1,
+   "x": "È la firma dei templi di Sukhothai.",
+   "block": "th-mahathat-sukhothai"
+  },
+  {
+   "q": "Quanto è alto il Buddha del Wat Si Chum?",
+   "o": [
+    "Come una porta",
+    "Circa 15 metri",
+    "Circa 100 metri"
+   ],
+   "a": 1,
+   "x": "Circa 15 metri, come una casa di cinque piani.",
+   "block": "th-si-chum"
+  },
+  {
+   "q": "Che cosa fece cadere la cima della torre nel 1545?",
+   "o": [
+    "Un fulmine",
+    "Un terremoto",
+    "Un elefante"
+   ],
+   "a": 1,
+   "x": "Un terremoto.",
+   "block": "th-chedi-luang"
+  },
+  {
+   "q": "Quali animali di pietra portano la torre?",
+   "o": [
+    "Elefanti",
+    "Tartarughe",
+    "Galli"
+   ],
+   "a": 0,
+   "x": "Sono quindici elefanti.",
+   "block": "th-chiang-man"
+  },
+  {
+   "q": "Che cosa c'è ai lati della scala?",
+   "o": [
+    "Due file di gatti",
+    "Due fontane",
+    "Due serpenti con sette teste"
+   ],
+   "a": 2,
+   "x": "Fanno da corrimano e da guardiani.",
+   "block": "th-doi-suthep"
+  },
+  {
+   "q": "Chi si trova dipinto dentro il Tempio Bianco?",
+   "o": [
+    "Superman",
+    "Pinocchio",
+    "Cristoforo Colombo"
+   ],
+   "a": 0,
+   "x": "Anche Superman, accanto alle scene sacre.",
+   "block": "th-tempio-bianco"
+  },
+  {
+   "q": "Quale animale c'è nel nome del Tempio Blu?",
+   "o": [
+    "Il pavone",
+    "La tigre",
+    "Il coccodrillo"
+   ],
+   "a": 1,
+   "x": "Si racconta che qui le tigri saltavano il fiume.",
+   "block": "th-tempio-blu"
+  },
+  {
+   "q": "Che cosa vuol dire Klai Kangwon, il nome della casa del re?",
+   "o": [
+    "Lontano dai pensieri",
+    "Casa del pesce",
+    "Sabbia bianca"
+   ],
+   "a": 0,
+   "x": "Lontano dai pensieri: un bel nome per una casa al mare.",
+   "block": "th-hua-hin"
+  },
+  {
+   "q": "Come si arriva a Railay?",
+   "o": [
+    "In treno",
+    "In funivia",
+    "Solo in barca"
+   ],
+   "a": 2,
+   "x": "Le rocce chiudono la strada.",
+   "block": "th-railay"
+  },
+  {
+   "q": "Chi porta le offerte alla grotta della principessa?",
+   "o": [
+    "I pescatori",
+    "I postini",
+    "I cuochi"
+   ],
+   "a": 0,
+   "x": "Le chiedono di tornare sani e salvi.",
+   "block": "th-phra-nang"
+  },
+  {
+   "q": "Quanti gradini ci sono fino al Buddha in cima?",
+   "o": [
+    "126",
+    "1.260",
+    "12.600"
+   ],
+   "a": 1,
+   "x": "1.260, e si sentono tutti.",
+   "block": "th-grotta-tigre"
+  },
+  {
+   "q": "Chi viveva per primo nel villaggio di Lanta?",
+   "o": [
+    "Gli zingari del mare",
+    "I vichinghi",
+    "I soldati romani"
+   ],
+   "a": 0,
+   "x": "Poi arrivarono i mercanti.",
+   "block": "th-lanta-old-town"
+  },
+  {
+   "q": "Quando in Italia, in inverno, sono le 12, che ora è in Thailandia?",
+   "o": [
+    "Le 6",
+    "Le 15",
+    "Le 18"
+   ],
+   "a": 2,
+   "x": "In inverno la Thailandia è sei ore avanti.",
+   "block": null
+  },
+  {
+   "q": "Che cosa si toglie prima di entrare in un tempio?",
+   "o": [
+    "Le scarpe",
+    "Gli occhiali",
+    "Lo zaino"
+   ],
+   "a": 0,
+   "x": "Si entra scalzi.",
+   "block": null
+  }
+ ],
+ "facts": [
+  {
+   "block": null,
+   "text": "Per dire grazie: khop khun. Un uomo aggiunge khrap, una donna kha."
+  },
+  {
+   "block": null,
+   "text": "Quando in Italia, in inverno, sono le 12, in Thailandia sono le 18."
+  },
+  {
+   "block": null,
+   "text": "In Thailandia si guida a sinistra: prima di attraversare si guarda dalla parte giusta."
+  },
+  {
+   "block": null,
+   "text": "Il numero della polizia turistica è 1155: rispondono anche in inglese."
+  },
+  {
+   "block": "th-wat-pho",
+   "text": "I bambini più bassi di 120 cm al Wat Pho non pagano."
+  },
+  {
+   "block": "th-chinatown",
+   "text": "Chinatown è lì dal 1782: ha la stessa età di Bangkok capitale."
+  },
+  {
+   "block": "th-hua-lamphong",
+   "text": "I treni lunghi hanno lasciato questa stazione il 19 gennaio 2023."
+  },
+  {
+   "block": "th-mahathat-ayutthaya",
+   "text": "Ayutthaya fu capitale per più di quattro secoli, con 33 re."
+  },
+  {
+   "block": "th-phra-ram",
+   "text": "Il Wat Phra Ram sorge dove fu cremato il re che fondò la città."
+  },
+  {
+   "block": "th-ponte-kwai",
+   "text": "Il treno passa ancora sul ponte, tre volte al giorno in ogni direzione."
+  },
+  {
+   "block": "th-mahathat-sukhothai",
+   "text": "Il parco di Sukhothai ha 193 rovine in circa 70 km quadrati."
+  },
+  {
+   "block": "th-chiang-man",
+   "text": "Chiang Mai è nata nel 1296."
+  },
+  {
+   "block": "th-doi-suthep",
+   "text": "Dalla porta nord di Chiang Mai il furgoncino per il Doi Suthep parte quando è pieno."
+  },
+  {
+   "block": "th-tempio-bianco",
+   "text": "L'autobus per il Tempio Bianco costa 20 baht."
+  },
+  {
+   "block": "th-hua-hin",
+   "text": "Il Railway Hotel di Hua Hin aprì nel 1922."
+  },
+  {
+   "block": "th-lanta-old-town",
+   "text": "Ko Lanta è lunga circa 30 km e larga 6."
+  }
+ ],
+ "missions": [
+  {
+   "block": null,
+   "team": "La prima foto di gruppo con un tuk-tuk dietro."
+  },
+  {
+   "block": null,
+   "solo": "Saluta qualcuno con le mani giunte e di' «sawatdi»."
+  },
+  {
+   "block": null,
+   "solo": "Ordina un piatto «mai phet», non piccante, e scopri se è vero."
+  },
+  {
+   "block": null,
+   "team": "Mangiate un frutto che nessuno di voi ha mai assaggiato."
+  },
+  {
+   "block": "th-grande-palazzo",
+   "solo": "Trova il gigante di pietra con la faccia più arrabbiata."
+  },
+  {
+   "block": "th-wat-pho",
+   "team": "Provate a far entrare tutto il Buddha sdraiato in una sola foto."
+  },
+  {
+   "block": "th-wat-arun",
+   "team": "Una foto della torre dal traghetto, senza farla storta."
+  },
+  {
+   "block": "th-chinatown",
+   "team": "Cena in tre tappe: tre bancarelle, un piatto a testa."
+  },
+  {
+   "block": "th-mahathat-ayutthaya",
+   "solo": "Fai la foto alla testa tra le radici stando più in basso di lei."
+  },
+  {
+   "block": "th-si-sanphet",
+   "team": "Tre torri, tre persone, stessa posa."
+  },
+  {
+   "block": "th-ponte-kwai",
+   "team": "Attraversate il ponte a piedi, in silenzio."
+  },
+  {
+   "block": "th-ferrovia-nam-tok",
+   "solo": "Conta quante volte il treno rallenta."
+  },
+  {
+   "block": "th-mahathat-sukhothai",
+   "solo": "Trova un fiore di loto aperto: la mattina è più facile."
+  },
+  {
+   "block": "th-si-chum",
+   "solo": "Guarda il Buddha dalla fessura prima di entrare."
+  },
+  {
+   "block": "th-chiang-man",
+   "solo": "Conta gli elefanti intorno alla torre."
+  },
+  {
+   "block": "th-mercato-chiang-mai",
+   "team": "Assaggiate il khao soi e date un voto da 1 a 10."
+  },
+  {
+   "block": "th-doi-suthep",
+   "solo": "Conta i gradini. Poi confronta il numero con gli altri."
+  },
+  {
+   "block": "th-tempio-bianco",
+   "team": "Attraversate il ponte senza tornare indietro."
+  },
+  {
+   "block": "th-hua-hin",
+   "team": "Una foto davanti al padiglione dei re, seri come re."
+  },
+  {
+   "block": "th-railay",
+   "team": "Scendete dalla barca senza bagnare i vestiti."
+  },
+  {
+   "block": "th-grotta-tigre",
+   "solo": "Fermati ogni 200 gradini e bevi."
+  },
+  {
+   "block": "th-phra-ae",
+   "team": "Un tramonto intero senza guardare il telefono."
+  },
+  {
+   "block": "th-lanta-old-town",
+   "solo": "Trova la lanterna più grande della via."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto prima del volo, nella stessa posizione della prima."
+  }
+ ],
+ "bingo": [
+  {
+   "text": "Un gigante di pietra",
+   "blocks": [
+    "th-grande-palazzo"
+   ]
+  },
+  {
+   "text": "Un fiore di loto aperto",
+   "blocks": [
+    "th-mahathat-sukhothai"
+   ]
+  },
+  {
+   "text": "Un elefante di pietra",
+   "blocks": [
+    "th-chiang-man"
+   ]
+  },
+  {
+   "text": "Una barca con i nastri colorati",
+   "blocks": [
+    "th-ao-nang"
+   ]
+  },
+  {
+   "text": "Un treno sul ponte",
+   "blocks": [
+    "th-ponte-kwai"
+   ]
+  },
+  "Un monaco vestito di arancione",
+  "Un tuk-tuk colorato",
+  "Un gatto che dorme in un tempio",
+  "Una scarpiera piena davanti a un tempio",
+  "Un altarino con una bibita offerta agli spiriti",
+  "Un mango con il riso",
+  "Una zuppa mangiata per strada",
+  "Una persona che saluta a mani giunte",
+  "Un motorino con tre persone",
+  "Un treno con i finestrini aperti",
+  "Una lanterna rossa",
+  "Una torre tutta d'oro",
+  "Un cartello solo in thailandese",
+  "Un venditore di frutta",
+  "Un ombrello usato contro il sole",
+  "Un tramonto"
+ ]
+}

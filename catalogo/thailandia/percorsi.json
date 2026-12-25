@@ -1,0 +1,1039 @@
+{
+ "format": 2,
+ "routes": [
+  {
+   "id": "th-templi-e-mare-piano",
+   "name": "Bangkok, Ayutthaya e il mare dei re",
+   "text": "Il viaggio più facile: una settimana con tre soli posti dove dormire. I templi di Bangkok, una notte tra le rovine di Ayutthaya e due notti a Hua Hin, sul mare, tutto con treni di giorno. Una o due cose al giorno, e il pomeriggio spesso libero.",
+   "photo": "wat-arun",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "vehicle": "public",
+   "airport": "BKK",
+   "budget_day_eur": null,
+   "budget_note": "Prezzi raccolti a dicembre 2026. Quelli del Grande Palazzo, del Wat Pho e dei treni vengono da pagine ufficiali o molto precise; altri templi, autobus e minivan da guide. Letti e cibo sono medie di una guida: a Capodanno al mare costano di più. Mancano i taxi e i tuk-tuk che si concordano sul posto.",
+   "early_visits": [
+    "th-hua-lamphong"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Bangkok",
+     "art": "arrivo",
+     "base": "bangkok",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "th-treno-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Se si arriva di notte si prende il taxi ufficiale, con il tassametro. La prima sera si riposa: il corpo è ancora sull'ora italiana."
+    },
+    {
+     "title": "Tetti d'oro e un tempio sul fiume",
+     "art": "thpalazzo",
+     "base": "bangkok",
+     "stops": [
+      {
+       "block": "th-grande-palazzo",
+       "at": "08:30"
+      },
+      {
+       "block": "th-wat-pho",
+       "at": "12:30"
+      },
+      {
+       "block": "th-wat-arun",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con pioggia o troppo caldo si resta al coperto nel Wat Pho e si rimanda il Wat Arun: lo si guarda dalla riva, illuminato. Se il Grande Palazzo è chiuso per una cerimonia, si scambia con un altro giorno a Bangkok."
+    },
+    {
+     "title": "Il treno lento per Ayutthaya",
+     "art": "thtreno",
+     "base": "ayutthaya",
+     "stops": [
+      {
+       "link": "th-treno-ayutthaya",
+       "at": "10:15"
+      },
+      {
+       "block": "th-mahathat-ayutthaya",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00. Con pioggia si aspetta: di solito passa in fretta."
+    },
+    {
+     "title": "Tre torri al mattino, Chinatown la sera",
+     "art": "thchedi",
+     "base": "bangkok",
+     "stops": [
+      {
+       "block": "th-si-sanphet",
+       "at": "08:30"
+      },
+      {
+       "link": "th-treno-ayutthaya",
+       "at": "11:55",
+       "back": true
+      },
+      {
+       "block": "th-chinatown",
+       "at": "17:30"
+      }
+     ],
+     "plan_b": "Chi vuole restare di più prende il treno delle 12:52: dopo, fino a sera, ce ne sono pochi."
+    },
+    {
+     "title": "In treno verso il mare",
+     "art": "thstazione",
+     "base": "hua-hin",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "th-treno-hua-hin",
+       "at": "07:30"
+      }
+     ],
+     "plan_b": "Se il treno è pieno, alle 9:20 ne parte uno lento da Hua Lamphong, senza prenotazione: arriva alle 13:50."
+    },
+    {
+     "title": "La stazione dei re e la spiaggia",
+     "art": "thtramonto",
+     "base": "hua-hin",
+     "stops": [
+      {
+       "block": "th-hua-hin",
+       "at": "08:30"
+      }
+     ],
+     "plan_b": "Con mare mosso o pioggia si resta tra la stazione, i caffè e il mercato coperto. La sera si mangia pesce al mercato di notte."
+    },
+    {
+     "title": "Ultimo bagno e ritorno a Bangkok",
+     "art": "thtreno",
+     "base": "bangkok",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "th-treno-hua-hin",
+       "at": "14:36",
+       "back": true
+      }
+     ],
+     "plan_b": "La mattina è libera, per la spiaggia. C'è anche un treno lento alle 14:56, che arriva a Hua Lamphong alle 19:20."
+    },
+    {
+     "title": "L'altalena gigante e il volo",
+     "art": "rientro",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "th-wat-suthat",
+       "at": "09:00"
+      },
+      {
+       "link": "th-treno-aeroporto",
+       "at": "11:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la mattina si va dritti in aeroporto. Con un volo la sera si lasciano le valigie in albergo e si gira ancora un po'."
+    }
+   ]
+  },
+  {
+   "id": "th-fiume-kwai-piano",
+   "name": "Il treno lento del fiume Kwai",
+   "text": "Nove giorni senza fretta vicino a Bangkok, tutti in treno di giorno: i templi della capitale, il ponte sul fiume Kwai con la ferrovia costruita dai prigionieri, e due notti ad Ayutthaya tra le torri di mattoni. È il viaggio che costa meno.",
+   "photo": "ponte-kwai",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "difficulty": 1,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "BKK",
+   "budget_day_eur": null,
+   "budget_note": "Prezzi raccolti a dicembre 2026. Quelli del Grande Palazzo, del Wat Pho e dei treni vengono da pagine ufficiali o molto precise; altri templi, autobus e minivan da guide. Letti e cibo sono medie di una guida: a Capodanno al mare costano di più. Mancano i taxi e i tuk-tuk che si concordano sul posto.",
+   "early_visits": [
+    "th-hua-lamphong"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Bangkok",
+     "art": "arrivo",
+     "base": "bangkok",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "th-treno-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Se si arriva di notte si prende il taxi ufficiale, con il tassametro. La prima sera si riposa: il corpo è ancora sull'ora italiana."
+    },
+    {
+     "title": "Tetti d'oro e un tempio sul fiume",
+     "art": "thpalazzo",
+     "base": "bangkok",
+     "stops": [
+      {
+       "block": "th-grande-palazzo",
+       "at": "08:30"
+      },
+      {
+       "block": "th-wat-pho",
+       "at": "12:30"
+      },
+      {
+       "block": "th-wat-arun",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con pioggia o troppo caldo si resta al coperto nel Wat Pho e si rimanda il Wat Arun: lo si guarda dalla riva, illuminato. Se il Grande Palazzo è chiuso per una cerimonia, si scambia con un altro giorno a Bangkok."
+    },
+    {
+     "title": "Il ponte sul fiume Kwai",
+     "art": "thponte",
+     "base": "kanchanaburi",
+     "stops": [
+      {
+       "link": "th-treno-kanchanaburi",
+       "at": "07:45"
+      },
+      {
+       "block": "th-ponte-kwai",
+       "at": "16:00"
+      }
+     ],
+     "plan_b": "Chi non vuole alzarsi presto prende il treno delle 13:55: arriva alle 16:21 e il ponte si vede al tramonto o la mattina dopo.",
+     "waiting": [
+      "th-centro-ferrovia"
+     ]
+    },
+    {
+     "title": "Il viadotto di legno",
+     "art": "thviadotto",
+     "base": "kanchanaburi",
+     "stops": [
+      {
+       "link": "th-treno-nam-tok",
+       "at": "10:32"
+      },
+      {
+       "block": "th-ferrovia-nam-tok",
+       "at": "12:10"
+      },
+      {
+       "link": "th-treno-nam-tok",
+       "at": "13:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Se il treno arriva a Nam Tok in ritardo si prende quello delle 15:30. Con pioggia forte si resta in città, tra i musei della ferrovia.",
+     "waiting": [
+      "th-erawan"
+     ]
+    },
+    {
+     "title": "Una mattina sul fiume e ritorno",
+     "art": "thtreno",
+     "base": "bangkok",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "th-treno-kanchanaburi",
+       "at": "14:43",
+       "back": true
+      }
+     ],
+     "plan_b": "La mattina è libera: il cimitero di guerra è vicino alla stazione, e i musei anche. Chi preferisce arrivare presto parte alle 7:05.",
+     "waiting": [
+      "th-cimitero-don-rak"
+     ]
+    },
+    {
+     "title": "La testa tra le radici",
+     "art": "thradici",
+     "base": "ayutthaya",
+     "stops": [
+      {
+       "link": "th-treno-ayutthaya",
+       "at": "10:15"
+      },
+      {
+       "block": "th-mahathat-ayutthaya",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00."
+    },
+    {
+     "title": "Torri di mattoni e uno stagno",
+     "art": "thchedi",
+     "base": "ayutthaya",
+     "stops": [
+      {
+       "block": "th-si-sanphet",
+       "at": "08:30"
+      },
+      {
+       "block": "th-phra-ram",
+       "at": "10:15"
+      }
+     ],
+     "plan_b": "Con molto caldo si torna in albergo a mezzogiorno e si riesce verso le 16. In bicicletta le distanze sono brevi; chi non pedala prende un tuk-tuk a ore.",
+     "waiting": [
+      "th-chaiwatthanaram",
+      "th-yai-chai-mongkhon"
+     ]
+    },
+    {
+     "title": "Ritorno in città e Chinatown",
+     "art": "thmercato",
+     "base": "bangkok",
+     "stops": [
+      {
+       "link": "th-treno-ayutthaya",
+       "at": "11:55",
+       "back": true
+      },
+      {
+       "block": "th-chinatown",
+       "at": "17:30"
+      }
+     ],
+     "plan_b": "Dopo il treno delle 12:52 ce ne sono pochi fino a sera: si parte prima di pranzo."
+    },
+    {
+     "title": "L'altalena gigante e il volo",
+     "art": "rientro",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "th-wat-suthat",
+       "at": "09:00"
+      },
+      {
+       "link": "th-treno-aeroporto",
+       "at": "11:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la mattina si va dritti in aeroporto. Con un volo la sera si lasciano le valigie in albergo e si gira ancora un po'."
+    }
+   ]
+  },
+  {
+   "id": "th-capitali-del-siam",
+   "name": "Le antiche capitali del Siam",
+   "text": "Da sud a nord seguendo la storia: Bangkok, Ayutthaya, Sukhothai e Chiang Mai, le città dei re. Si viaggia in treno e in autobus, si gira in bicicletta tra gli stagni di loto e si torna con una notte in cuccetta.",
+   "photo": "mahathat-sukhothai",
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "BKK",
+   "budget_day_eur": null,
+   "budget_note": "Prezzi raccolti a dicembre 2026. Quelli del Grande Palazzo, del Wat Pho e dei treni vengono da pagine ufficiali o molto precise; altri templi, autobus e minivan da guide. Letti e cibo sono medie di una guida: a Capodanno al mare costano di più. Mancano i taxi e i tuk-tuk che si concordano sul posto.",
+   "early_visits": [
+    "th-hua-lamphong"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Bangkok",
+     "art": "arrivo",
+     "base": "bangkok",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "th-treno-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Se si arriva di notte si prende il taxi ufficiale, con il tassametro. La prima sera si riposa: il corpo è ancora sull'ora italiana."
+    },
+    {
+     "title": "Tetti d'oro e un tempio sul fiume",
+     "art": "thpalazzo",
+     "base": "bangkok",
+     "stops": [
+      {
+       "block": "th-grande-palazzo",
+       "at": "08:30"
+      },
+      {
+       "block": "th-wat-pho",
+       "at": "12:30"
+      },
+      {
+       "block": "th-wat-arun",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con pioggia o troppo caldo si resta al coperto nel Wat Pho e si rimanda il Wat Arun: lo si guarda dalla riva, illuminato. Se il Grande Palazzo è chiuso per una cerimonia, si scambia con un altro giorno a Bangkok."
+    },
+    {
+     "title": "Il treno lento per Ayutthaya",
+     "art": "thtreno",
+     "base": "ayutthaya",
+     "stops": [
+      {
+       "link": "th-treno-ayutthaya",
+       "at": "10:15"
+      },
+      {
+       "block": "th-mahathat-ayutthaya",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00."
+    },
+    {
+     "title": "Torri di mattoni e uno stagno",
+     "art": "thchedi",
+     "base": "ayutthaya",
+     "stops": [
+      {
+       "block": "th-si-sanphet",
+       "at": "08:30"
+      },
+      {
+       "block": "th-phra-ram",
+       "at": "10:15"
+      }
+     ],
+     "plan_b": "Con molto caldo ci si ferma a mezzogiorno e si riesce verso le 16.",
+     "waiting": [
+      "th-chaiwatthanaram",
+      "th-yai-chai-mongkhon"
+     ]
+    },
+    {
+     "title": "Verso Sukhothai",
+     "art": "thtreno",
+     "base": "sukhothai",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "th-treno-bus-sukhothai",
+       "at": "12:16"
+      }
+     ],
+     "plan_b": "Se il treno arriva tardi a Phitsanulok e l'ultimo autobus è partito, si prende un taxi o si dorme lì e si riparte la mattina."
+    },
+    {
+     "title": "In bicicletta tra i Buddha",
+     "art": "thloto",
+     "base": "sukhothai",
+     "stops": [
+      {
+       "block": "th-mahathat-sukhothai",
+       "at": "08:00"
+      },
+      {
+       "block": "th-wat-sa-si",
+       "at": "10:00"
+      },
+      {
+       "block": "th-si-chum",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con troppo sole ci si ferma dalle 11 alle 15. Chi non va in bicicletta prende il trenino elettrico o un tuk-tuk.",
+     "waiting": [
+      "th-museo-sukhothai",
+      "th-si-satchanalai"
+     ]
+    },
+    {
+     "title": "In autobus verso il nord",
+     "art": "thmontagna",
+     "base": "chiang-mai",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "th-bus-sukhothai-chiang-mai"
+      }
+     ],
+     "plan_b": "Gli orari si chiedono in stazione il giorno prima: si sceglie un autobus della mattina, per arrivare con la luce."
+    },
+    {
+     "title": "I templi della città vecchia",
+     "art": "thtempionord",
+     "base": "chiang-mai",
+     "stops": [
+      {
+       "block": "th-phra-singh",
+       "at": "09:00"
+      },
+      {
+       "block": "th-chedi-luang",
+       "at": "11:00"
+      },
+      {
+       "block": "th-mercato-chiang-mai",
+       "at": "18:00"
+      }
+     ],
+     "plan_b": "Con pioggia i templi si visitano lo stesso: le sale sono coperte. Se è domenica, il mercato è quello grande."
+    },
+    {
+     "title": "Il tempio sulla montagna",
+     "art": "thmontagna",
+     "base": "chiang-mai",
+     "stops": [
+      {
+       "link": "th-songthaew-doi-suthep",
+       "at": "08:30"
+      },
+      {
+       "block": "th-doi-suthep",
+       "at": "09:30"
+      },
+      {
+       "link": "th-songthaew-doi-suthep",
+       "at": "11:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con nuvole basse o aria sporca dalla terrazza non si vede niente: si scambia con il giorno dopo."
+    },
+    {
+     "title": "Ultime ore al nord e notte in treno",
+     "art": "thnotte",
+     "base": null,
+     "kind": "transfer",
+     "stops": [
+      {
+       "block": "th-chiang-man",
+       "at": "10:00"
+      },
+      {
+       "link": "th-notte-chiang-mai-bangkok",
+       "at": "18:20"
+      }
+     ],
+     "plan_b": "Se le cuccette sono finite c'è un altro treno alle 17:05, oppure quello di giorno delle 7:30, che arriva alle 17:40."
+    },
+    {
+     "title": "Una sera a Chinatown",
+     "art": "thmercato",
+     "base": "bangkok",
+     "stops": [
+      {
+       "block": "th-chinatown",
+       "at": "17:30"
+      }
+     ],
+     "plan_b": "Il treno può arrivare con una o due ore di ritardo: la giornata è vuota apposta. Si lasciano le valigie in albergo, si dorme un po' e si esce verso sera."
+    },
+    {
+     "title": "L'altalena gigante e il volo",
+     "art": "rientro",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "th-wat-suthat",
+       "at": "09:00"
+      },
+      {
+       "link": "th-treno-aeroporto",
+       "at": "11:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la mattina si va dritti in aeroporto. Con un volo la sera si lasciano le valigie in albergo e si gira ancora un po'."
+    }
+   ]
+  },
+  {
+   "id": "th-andamane-in-treno",
+   "name": "In treno al mare delle Andamane",
+   "text": "Due notti in cuccetta e sei notti di mare: le rocce di Ao Nang e Railay, dove si arriva solo in barca, e poi Ko Lanta, l'isola lunga e calma dei tramonti. Prima e dopo, i templi e le cucine di strada di Bangkok.",
+   "photo": "phra-nang",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "BKK",
+   "budget_day_eur": null,
+   "budget_note": "Prezzi raccolti a dicembre 2026. Quelli del Grande Palazzo, del Wat Pho e dei treni vengono da pagine ufficiali o molto precise; altri templi, autobus e minivan da guide. Letti e cibo sono medie di una guida: a Capodanno al mare costano di più. Mancano i taxi e i tuk-tuk che si concordano sul posto.",
+   "early_visits": [
+    "th-hua-lamphong"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Bangkok",
+     "art": "arrivo",
+     "base": "bangkok",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "th-treno-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Se si arriva di notte si prende il taxi ufficiale, con il tassametro. La prima sera si riposa: il corpo è ancora sull'ora italiana."
+    },
+    {
+     "title": "Tetti d'oro, poi la notte in treno",
+     "art": "thnotte",
+     "base": null,
+     "stops": [
+      {
+       "block": "th-grande-palazzo",
+       "at": "08:30"
+      },
+      {
+       "block": "th-wat-pho",
+       "at": "12:30"
+      },
+      {
+       "link": "th-notte-bangkok-surat",
+       "at": "19:50"
+      }
+     ],
+     "plan_b": "Le valigie restano in albergo fino al pomeriggio. Se le cuccette sono finite ci sono altri treni alle 18:50 e alle 20:30.",
+     "keep": "Il treno di notte è prenotato per questa sera."
+    },
+    {
+     "title": "Dalla stazione alla spiaggia",
+     "art": "thfaraglioni",
+     "base": "ao-nang",
+     "stops": [
+      {
+       "link": "th-van-surat-ao-nang",
+       "at": "09:00"
+      },
+      {
+       "block": "th-ao-nang",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "Se il treno è in ritardo si prende il minivan delle 10:30 o delle 12:00."
+    },
+    {
+     "title": "Railay e la grotta della principessa",
+     "art": "thfaraglioni",
+     "base": "ao-nang",
+     "stops": [
+      {
+       "link": "th-barca-railay",
+       "at": "09:00"
+      },
+      {
+       "block": "th-railay",
+       "at": "09:40"
+      },
+      {
+       "block": "th-phra-nang",
+       "at": "12:00"
+      },
+      {
+       "link": "th-barca-railay",
+       "at": "15:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con mare mosso le barche non partono, e va bene così: si cammina fino a Nopparat Thara e si scambia con il giorno dopo."
+    },
+    {
+     "title": "I 1.260 gradini, o niente",
+     "art": "thmontagna",
+     "base": "ao-nang",
+     "stops": [
+      {
+       "block": "th-grotta-tigre",
+       "at": "08:00"
+      }
+     ],
+     "plan_b": "Con pioggia, o senza voglia di salire, è una giornata di spiaggia. Chi ha perso Railay ci va oggi."
+    },
+    {
+     "title": "L'isola lunga",
+     "art": "thtramonto",
+     "base": "lanta",
+     "stops": [
+      {
+       "link": "th-van-lanta",
+       "at": "09:00"
+      },
+      {
+       "block": "th-phra-ae",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "Se c'è coda al traghetto si arriva più tardi: il tramonto a Phra Ae c'è anche domani."
+    },
+    {
+     "title": "Il villaggio sulle palafitte",
+     "art": "thpalafitte",
+     "base": "lanta",
+     "stops": [
+      {
+       "block": "th-lanta-old-town",
+       "at": "10:00"
+      }
+     ],
+     "plan_b": "Con pioggia ci si ripara nelle botteghe e nei caffè del villaggio. Il pomeriggio è libero.",
+     "waiting": [
+      "th-parco-lanta"
+     ]
+    },
+    {
+     "title": "Un giorno di niente",
+     "art": "thtramonto",
+     "base": "lanta",
+     "stops": [
+      {
+       "block": "th-klong-dao",
+       "at": "09:30"
+      }
+     ],
+     "plan_b": "Con la bandiera rossa si resta a riva: la spiaggia è larga e buona per camminare."
+    },
+    {
+     "title": "Verso il treno della notte",
+     "art": "thnotte",
+     "base": null,
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "th-van-lanta-surat",
+       "at": "08:30"
+      },
+      {
+       "link": "th-notte-surat-bangkok",
+       "at": "19:31"
+      }
+     ],
+     "plan_b": "Se il traghetto o la strada fanno perdere il treno delle 19:31, ce n'è un altro alle 20:23: si chiede di cambiare il biglietto.",
+     "keep": "È il giorno di ritorno dal sud, con il treno prenotato."
+    },
+    {
+     "title": "Una sera a Chinatown",
+     "art": "thmercato",
+     "base": "bangkok",
+     "stops": [
+      {
+       "block": "th-chinatown",
+       "at": "17:30"
+      }
+     ],
+     "plan_b": "Il treno può arrivare con una o due ore di ritardo: la giornata è vuota apposta. Si lasciano le valigie in albergo, si dorme un po' e si esce verso sera."
+    },
+    {
+     "title": "Il tempio sul fiume, con calma",
+     "art": "thwatarun",
+     "base": "bangkok",
+     "stops": [
+      {
+       "block": "th-wat-arun",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Il giorno è leggero apposta: se il treno dal sud salta, serve da riserva.",
+     "waiting": [
+      "th-jim-thompson"
+     ]
+    },
+    {
+     "title": "L'altalena gigante e il volo",
+     "art": "rientro",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "th-wat-suthat",
+       "at": "09:00"
+      },
+      {
+       "link": "th-treno-aeroporto",
+       "at": "11:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la mattina si va dritti in aeroporto. Con un volo la sera si lasciano le valigie in albergo e si gira ancora un po'."
+    }
+   ]
+  },
+  {
+   "id": "th-grande-nord",
+   "name": "Dal Siam al regno del nord",
+   "text": "Due settimane dalla capitale fino a Chiang Rai: le rovine di Ayutthaya e Sukhothai, i templi di legno di Chiang Mai, la montagna del Doi Suthep, il Tempio Bianco e quello blu. Si sale piano, con treni e autobus, e si torna in una notte.",
+   "photo": "tempio-bianco",
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "BKK",
+   "budget_day_eur": null,
+   "budget_note": "Prezzi raccolti a dicembre 2026. Quelli del Grande Palazzo, del Wat Pho e dei treni vengono da pagine ufficiali o molto precise; altri templi, autobus e minivan da guide. Letti e cibo sono medie di una guida: a Capodanno al mare costano di più. Mancano i taxi e i tuk-tuk che si concordano sul posto.",
+   "early_visits": [
+    "th-hua-lamphong"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Bangkok",
+     "art": "arrivo",
+     "base": "bangkok",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "th-treno-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Se si arriva di notte si prende il taxi ufficiale, con il tassametro. La prima sera si riposa: il corpo è ancora sull'ora italiana."
+    },
+    {
+     "title": "Tetti d'oro e un tempio sul fiume",
+     "art": "thpalazzo",
+     "base": "bangkok",
+     "stops": [
+      {
+       "block": "th-grande-palazzo",
+       "at": "08:30"
+      },
+      {
+       "block": "th-wat-pho",
+       "at": "12:30"
+      },
+      {
+       "block": "th-wat-arun",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con pioggia o troppo caldo si resta al coperto nel Wat Pho e si rimanda il Wat Arun: lo si guarda dalla riva, illuminato. Se il Grande Palazzo è chiuso per una cerimonia, si scambia con un altro giorno a Bangkok."
+    },
+    {
+     "title": "Il treno lento per Ayutthaya",
+     "art": "thtreno",
+     "base": "ayutthaya",
+     "stops": [
+      {
+       "link": "th-treno-ayutthaya",
+       "at": "10:15"
+      },
+      {
+       "block": "th-mahathat-ayutthaya",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00."
+    },
+    {
+     "title": "Tre torri e un treno",
+     "art": "thchedi",
+     "base": "sukhothai",
+     "stops": [
+      {
+       "block": "th-si-sanphet",
+       "at": "08:30"
+      },
+      {
+       "link": "th-treno-bus-sukhothai",
+       "at": "12:16"
+      }
+     ],
+     "plan_b": "Se il treno arriva tardi a Phitsanulok e l'ultimo autobus è partito, si prende un taxi o si dorme lì e si riparte la mattina."
+    },
+    {
+     "title": "In bicicletta tra i Buddha",
+     "art": "thloto",
+     "base": "sukhothai",
+     "stops": [
+      {
+       "block": "th-mahathat-sukhothai",
+       "at": "08:00"
+      },
+      {
+       "block": "th-wat-sa-si",
+       "at": "10:00"
+      },
+      {
+       "block": "th-si-chum",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con troppo sole ci si ferma dalle 11 alle 15. Chi non va in bicicletta prende il trenino elettrico o un tuk-tuk.",
+     "waiting": [
+      "th-museo-sukhothai",
+      "th-si-satchanalai"
+     ]
+    },
+    {
+     "title": "In autobus verso il nord",
+     "art": "thmontagna",
+     "base": "chiang-mai",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "th-bus-sukhothai-chiang-mai"
+      }
+     ],
+     "plan_b": "Gli orari si chiedono in stazione il giorno prima: si sceglie un autobus della mattina, per arrivare con la luce."
+    },
+    {
+     "title": "I templi della città vecchia",
+     "art": "thtempionord",
+     "base": "chiang-mai",
+     "stops": [
+      {
+       "block": "th-phra-singh",
+       "at": "09:00"
+      },
+      {
+       "block": "th-chedi-luang",
+       "at": "11:00"
+      },
+      {
+       "block": "th-mercato-chiang-mai",
+       "at": "18:00"
+      }
+     ],
+     "plan_b": "Con pioggia i templi si visitano lo stesso: le sale sono coperte. Se è domenica, il mercato è quello grande."
+    },
+    {
+     "title": "Il tempio sulla montagna",
+     "art": "thmontagna",
+     "base": "chiang-mai",
+     "stops": [
+      {
+       "link": "th-songthaew-doi-suthep",
+       "at": "08:30"
+      },
+      {
+       "block": "th-doi-suthep",
+       "at": "09:30"
+      },
+      {
+       "link": "th-songthaew-doi-suthep",
+       "at": "11:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con nuvole basse o aria sporca dalla terrazza non si vede niente: si scambia con il giorno prima."
+    },
+    {
+     "title": "Verso Chiang Rai",
+     "art": "thmontagna",
+     "base": "chiang-rai",
+     "stops": [
+      {
+       "link": "th-bus-chiang-rai",
+       "at": "09:30"
+      },
+      {
+       "block": "th-tempio-blu",
+       "at": "16:00"
+      }
+     ],
+     "plan_b": "Se si arriva tardi, il Tempio Blu si vede il giorno dopo, nel pomeriggio."
+    },
+    {
+     "title": "Il Tempio Bianco",
+     "art": "thbianco",
+     "base": "chiang-rai",
+     "stops": [
+      {
+       "link": "th-bus-tempio-bianco",
+       "at": "08:30"
+      },
+      {
+       "block": "th-tempio-bianco",
+       "at": "09:15"
+      },
+      {
+       "link": "th-bus-tempio-bianco",
+       "at": "11:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con pioggia si va lo stesso, con l'ombrello: il bianco è bello anche sotto le nuvole. La sera c'è il mercato vicino alla stazione degli autobus.",
+     "waiting": [
+      "th-casa-nera"
+     ]
+    },
+    {
+     "title": "Ritorno a Chiang Mai e notte in treno",
+     "art": "thnotte",
+     "base": null,
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "th-bus-chiang-rai",
+       "at": "08:30",
+       "back": true
+      },
+      {
+       "link": "th-notte-chiang-mai-bangkok",
+       "at": "18:20"
+      }
+     ],
+     "plan_b": "C'è tempo in mezzo: se l'autobus ritarda, il treno parte solo alle 18:20. Le valigie si lasciano al deposito della stazione."
+    },
+    {
+     "title": "Una sera a Chinatown",
+     "art": "thmercato",
+     "base": "bangkok",
+     "stops": [
+      {
+       "block": "th-chinatown",
+       "at": "17:30"
+      }
+     ],
+     "plan_b": "Il treno può arrivare con una o due ore di ritardo: la giornata è vuota apposta. Si lasciano le valigie in albergo, si dorme un po' e si esce verso sera."
+    },
+    {
+     "title": "L'altalena gigante e il volo",
+     "art": "rientro",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "th-wat-suthat",
+       "at": "09:00"
+      },
+      {
+       "link": "th-treno-aeroporto",
+       "at": "11:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la mattina si va dritti in aeroporto. Con un volo la sera si lasciano le valigie in albergo e si gira ancora un po'."
+    }
+   ]
+  }
+ ]
+}

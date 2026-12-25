@@ -1,0 +1,813 @@
+{
+ "format": 2,
+ "id": "thailandia",
+ "name": "Thailandia",
+ "country": "Thailandia",
+ "continent": "asia",
+ "language": "thailandese",
+ "thanks": "ขอบคุณ (khop khun)",
+ "timezone": "Asia/Bangkok",
+ "currency": {
+  "code": "THB",
+  "symbol": "฿",
+  "name": "baht",
+  "per_eur": 36.28,
+  "checked_at": "2026-12-25",
+  "sources": [
+   "https://open.er-api.com/v6/latest/EUR"
+  ]
+ },
+ "text": "Templi d'oro, città antiche tra gli alberi, treni di notte e spiagge calme, nei mesi in cui piove poco. Si gira senza auto, con treni, autobus e barche, e si spende poco. A Bangkok fa caldo anche d'inverno.",
+ "cover": "mahathat-sukhothai",
+ "categories": {
+  "templi": "Templi",
+  "rovine": "Città antiche",
+  "citta": "Città",
+  "treno": "In treno",
+  "mare": "Mare",
+  "storia": "Storia",
+  "villaggio": "Villaggi"
+ },
+ "counters": [
+  [
+   "templi",
+   [
+    "templi"
+   ]
+  ],
+  [
+   "luoghi di storia",
+   [
+    "rovine",
+    "storia",
+    "treno"
+   ]
+  ],
+  [
+   "tappe sul mare",
+   [
+    "mare"
+   ]
+  ],
+  [
+   "passeggiate in città",
+   [
+    "citta",
+    "villaggio"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Bangkok",
+   13.741,
+   100.508,
+   "c"
+  ],
+  [
+   "Ayutthaya",
+   14.356,
+   100.568,
+   "c"
+  ],
+  [
+   "Kanchanaburi",
+   14.032,
+   99.526,
+   "c"
+  ],
+  [
+   "Sukhothai",
+   17.017,
+   99.708,
+   "c"
+  ],
+  [
+   "Chiang Mai",
+   18.788,
+   98.987,
+   "c"
+  ],
+  [
+   "Chiang Rai",
+   19.9072,
+   99.831,
+   "c"
+  ],
+  [
+   "Hua Hin",
+   12.5684,
+   99.9577,
+   "c"
+  ],
+  [
+   "Surat Thani",
+   9.1088,
+   99.231,
+   "c"
+  ],
+  [
+   "Ao Nang",
+   8.032,
+   98.823,
+   "c"
+  ],
+  [
+   "Ko Lanta",
+   7.62,
+   99.034,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "BKK",
+   "name": "Bangkok Suvarnabhumi",
+   "ll": [
+    13.69,
+    100.7501
+   ],
+   "before_min": null,
+   "to_town": "Il treno Airport Rail Link parte dall'aeroporto circa ogni 15 minuti, dalle 6 a mezzanotte. A Makkasan (22 minuti, 35 baht) si passa alla metropolitana blu, che ferma a Hua Lamphong e a Chinatown. Di notte si prende un taxi.",
+   "sleep": null,
+   "sources": [
+    "https://www.seat61.com/Thailand.htm"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ],
+ "hubs": [
+  {
+   "id": "surat-thani",
+   "name": "Stazione di Surat Thani",
+   "kind": "station",
+   "ll": [
+    9.1088,
+    99.231
+   ]
+  }
+ ],
+ "prices": {
+  "high": [
+   12,
+   1,
+   2
+  ],
+  "local": {
+   "eur": 4,
+   "sources": [
+    "https://www.seat61.com/Thailand.htm",
+    "https://www.nationthailand.com/news/general/40073637",
+    "https://en.wikivoyage.org/wiki/Ayutthaya"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  "food": {
+   "eur": 17,
+   "sources": [
+    "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande",
+    "https://www.cktravels.com/things-to-do-ao-nang-beach-krabi-thailand/"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ },
+ "bases": [
+  {
+   "id": "bangkok",
+   "name": "Bangkok",
+   "ll": [
+    13.741,
+    100.508
+   ],
+   "bed": {
+    "eur": 48,
+    "sources": [
+     "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "Tra la stazione di Hua Lamphong e Chinatown, vicino a una fermata della metropolitana blu",
+    "why": "Da qui partono i treni per Ayutthaya e la metropolitana va diretta alla grande stazione Krung Thep Aphiwat, da dove partono i treni lunghi. Il Grande Palazzo è a poche fermate, e la sera si mangia a Chinatown.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Hua Lamphong, Bangkok",
+    "sources": [
+     "https://www.seat61.com/Thailand.htm",
+     "https://en.wikivoyage.org/wiki/Bangkok"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "ayutthaya",
+   "name": "Ayutthaya",
+   "ll": [
+    14.356,
+    100.568
+   ],
+   "bed": {
+    "eur": 34,
+    "sources": [
+     "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "Sull'isola, vicino al Wat Mahathat e al parco storico",
+    "why": "I templi più belli si raggiungono a piedi o in bicicletta. La stazione è sull'altra riva: ci si va in tuk-tuk, o con un traghetto che costa pochi baht.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Ayutthaya, Thailandia",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Ayutthaya"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "kanchanaburi",
+   "name": "Kanchanaburi",
+   "ll": [
+    14.032,
+    99.526
+   ],
+   "bed": {
+    "eur": 34,
+    "sources": [
+     "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "Tra la stazione e il ponte, dalla parte del fiume",
+    "why": "Il ponte, il cimitero di guerra e i musei sono in città, e il treno per Nam Tok ferma sia in stazione sia al ponte.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Kanchanaburi, Thailandia",
+    "sources": [
+     "https://www.seat61.com/bridge-on-the-river-kwai.htm",
+     "https://www.routard.com/fr/guide/asie/thailande/plaine-centrale/kanchanaburi"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "sukhothai",
+   "name": "Sukhothai",
+   "ll": [
+    17.017,
+    99.708
+   ],
+   "bed": {
+    "eur": 34,
+    "sources": [
+     "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "A Old Sukhothai, vicino all'ingresso del parco storico",
+    "why": "Le rovine sono alla porta: si va in bicicletta la mattina presto, quando fa più fresco e i gruppi non sono arrivati. La città nuova è a 12 km.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Old Sukhothai, Thailandia",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Sukhothai",
+     "https://www.roughguides.com/thailand/central-plains/sukhothai/"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "chiang-mai",
+   "name": "Chiang Mai",
+   "ll": [
+    18.788,
+    98.987
+   ],
+   "bed": {
+    "eur": 34,
+    "sources": [
+     "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "Nella città vecchia, dentro il quadrato dei canali",
+    "why": "I templi più antichi sono tutti qui e si visitano a piedi. Dalla porta nord partono i songthaew, i taxi collettivi, per il Doi Suthep.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Old City, Chiang Mai",
+    "sources": [
+     "https://www.roughguides.com/thailand/north/chiang-mai/",
+     "https://www.thainationalparks.com/doi-suthep-pui-national-park/get-there"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "chiang-rai",
+   "name": "Chiang Rai",
+   "ll": [
+    19.9072,
+    99.831
+   ],
+   "bed": {
+    "eur": 34,
+    "sources": [
+     "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "In centro, tra la torre dell'orologio e il Terminal 1 degli autobus",
+    "why": "Dal Terminal 1 partono gli autobus per Chiang Mai e quello per il Tempio Bianco. La sera il mercato è a due passi.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Chiang Rai, Thailandia",
+    "sources": [
+     "https://www.cktravels.com/white-temple-chiang-rai-thailand/",
+     "https://www.routard.com/fr/guide/asie/thailande/nord-montagneux/chiang-rai"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "hua-hin",
+   "name": "Hua Hin",
+   "ll": [
+    12.5684,
+    99.9577
+   ],
+   "bed": {
+    "eur": [
+     48,
+     68
+    ],
+    "sources": [
+     "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "In centro, tra la stazione vecchia e la spiaggia",
+    "why": "Stazione, mercato di notte e mare si raggiungono a piedi.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1
+    ],
+    "search": "Hua Hin, Thailandia",
+    "sources": [
+     "https://www.routard.com/fr/guide/asie/thailande/golfe-de-thailande/hua-hin",
+     "https://www.roughguides.com/thailand/southern-thailand-gulf-coast/hua-hin/"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "ao-nang",
+   "name": "Ao Nang",
+   "ll": [
+    8.032,
+    98.823
+   ],
+   "bed": {
+    "eur": [
+     48,
+     68
+    ],
+    "sources": [
+     "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "A pochi minuti a piedi dalla spiaggia e dal botteghino delle barche",
+    "why": "Le barche per Railay partono dalla spiaggia. È un posto pieno di gente e di ristoranti: chi vuole più silenzio guarda verso Nopparat Thara, la spiaggia accanto.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1
+    ],
+    "search": "Ao Nang, Krabi",
+    "sources": [
+     "https://www.routard.com/fr/guide/asie/thailande/sud-et-iles-de-la-mer-d-andaman/krabi/plage-de-ao-nang",
+     "https://www.cktravels.com/things-to-do-ao-nang-beach-krabi-thailand/"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "lanta",
+   "name": "Ko Lanta",
+   "ll": [
+    7.62,
+    99.034
+   ],
+   "bed": {
+    "eur": [
+     48,
+     68
+    ],
+    "sources": [
+     "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "sleep": {
+    "area": "A Klong Dao o a Phra Ae, la spiaggia lunga",
+    "why": "Sono le spiagge larghe più vicine al porto di Saladan, con ristoranti e negozi. Guardano a ovest: si vede il tramonto sul mare.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1
+    ],
+    "search": "Phra Ae, Ko Lanta",
+    "sources": [
+     "https://amazinglanta.com/long-beach-koh-lanta/",
+     "https://amazinglanta.com/klong-dao-beach-koh-lanta/"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  }
+ ],
+ "climate": {
+  "base": "bangkok",
+  "tmax_c": [
+   32.8,
+   34.0,
+   34.9,
+   36.0,
+   35.6,
+   34.4,
+   33.7,
+   33.7,
+   33.5,
+   33.3,
+   33.6,
+   32.6
+  ],
+  "tmin_c": [
+   23.5,
+   25.3,
+   26.7,
+   27.4,
+   27.4,
+   26.8,
+   26.3,
+   26.2,
+   25.6,
+   25.6,
+   25.2,
+   23.6
+  ],
+  "years": "1991–2020",
+  "sources": [
+   "https://www.data.jma.go.jp/cpd/monitor/climatview/graph_mkhtml.php?n=48455"
+  ],
+  "checked_at": "2026-12-25"
+ },
+ "periods": [
+  {
+   "name": "Capodanno",
+   "from": "12-29",
+   "to": "01-03",
+   "before": "Domani cominciano i giorni di Capodanno: biglietti di treni e autobus si comprano oggi.",
+   "text": "Tutti si muovono: i treni con le cuccette si riempiono settimane prima e gli alberghi al mare costano di più. A Bangkok il Wat Arun e il fiume sono pieni di gente per il conto alla rovescia, e ad Ayutthaya la festa è al Wat Phra Si Sanphet.",
+   "sources": [
+    "https://www.seat61.com/Thailand.htm",
+    "https://www.nationthailand.com/news/tourism/40075030",
+    "https://www.nationthailand.com/news/tourism/40075042",
+    "https://www.routard.com/fr/guide/a/argent-et-budget/asie/thailande"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Makha Bucha",
+   "from": "2027-02-20",
+   "to": "2027-02-22",
+   "text": "Festa buddhista, con il lunedì festivo: molti thailandesi vanno nei templi o fuori città. I templi sono più pieni e ci si veste e ci si muove con più rispetto.",
+   "sources": [
+    "https://www.nationthailand.com/news/general/40070369"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Prima di partire si compila la carta d'arrivo digitale TDAC, su tdac.immigration.go.th, nei tre giorni prima dell'arrivo. È gratis: i siti che chiedono soldi sono falsi."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "A dicembre 2026 il governo ha approvato una tassa d'ingresso di 450 baht per i turisti stranieri. Comincia per chi arriva in aereo 180 giorni dopo la pubblicazione della legge: prima di partire si controlla se è già in vigore."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Nei templi si entra con spalle e ginocchia coperte e senza scarpe. Non ci si siede con i piedi verso un Buddha e non si tocca la testa a nessuno. Le offese alla famiglia reale sono un reato grave, con anni di prigione."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Le sigarette elettroniche sono vietate: non si portano nemmeno in valigia. Su molte spiagge è vietato anche fumare. La cannabis si può avere solo con una ricetta."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "I treni si comprano su dticket.railway.co.th. Le cuccette si prenotano appena si sanno le date. I treni di terza classe per Ayutthaya e Kanchanaburi invece non si prenotano: si compra il biglietto in stazione."
+  },
+  {
+   "months": [
+    2,
+    3
+   ],
+   "text": "Da metà febbraio a metà aprile nel nord si bruciano i campi e a Chiang Mai e Chiang Rai l'aria diventa molto cattiva. Per questo i viaggi nel nord qui finiscono a gennaio."
+  },
+  {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "text": "Anche a Bangkok nei mesi secchi ci sono giorni di smog. Chi ha asma o problemi di cuore guarda la qualità dell'aria la mattina e porta una mascherina."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Scegliamo di non proporre passeggiate sugli elefanti, spettacoli con animali o posti con tigri in gabbia. Se qualcuno li offre per strada, basta dire di no."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Per lo scooter la patente B italiana non basta, e gli incidenti sono tanti: l'assicurazione può non pagare. Il passaporto non si lascia mai in pegno."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "blocks": [
+    "th-ao-nang",
+    "th-phra-ae",
+    "th-klong-dao",
+    "th-hua-hin"
+   ],
+   "text": "Al mare si guardano le bandiere: con quella rossa non si entra in acqua. Se il mare si ritira di colpo o la terra trema forte, si va subito in alto, lontano dalla riva."
+  }
+ ],
+ "packing": [
+  [
+   "coperti",
+   "Pantaloni lunghi leggeri e una maglia con le maniche",
+   "Senza, al Grande Palazzo e in molti templi non si entra"
+  ],
+  [
+   "scarpe",
+   "Scarpe facili da togliere",
+   "Nei templi si entra scalzi, molte volte al giorno"
+  ],
+  [
+   "sole",
+   "Cappello e crema solare",
+   "Tra le rovine c'è poca ombra e il sole è forte"
+  ],
+  [
+   "zanzare",
+   "Repellente per zanzare",
+   "C'è la dengue: si mette anche di giorno"
+  ],
+  [
+   "felpa",
+   "Una felpa",
+   "Treni e autobus tengono l'aria condizionata molto fredda"
+  ],
+  [
+   "nord",
+   "Una giacca leggera",
+   "A Chiang Mai e Chiang Rai a gennaio la notte scende verso i 15 gradi",
+   {
+    "blocks": [
+     "th-phra-singh",
+     "th-tempio-bianco"
+    ]
+   }
+  ],
+  [
+   "costume",
+   "Costume e asciugamano leggero",
+   "Per il mare",
+   {
+    "blocks": [
+     "th-ao-nang",
+     "th-hua-hin"
+    ]
+   }
+  ],
+  [
+   "sacca",
+   "Sacca impermeabile",
+   "Sulle barche per Railay si sale e si scende con i piedi in acqua",
+   {
+    "blocks": [
+     "th-railay"
+    ]
+   }
+  ],
+  [
+   "mascherina",
+   "Qualche mascherina",
+   "Per i giorni di smog in città"
+  ],
+  [
+   "contanti",
+   "Banconote piccole",
+   "Barche, tuk-tuk e bancarelle vogliono contanti"
+  ],
+  [
+   "tappi",
+   "Tappi per le orecchie e mascherina per dormire",
+   "Per la notte in treno",
+   {
+    "blocks": [
+     "th-phra-singh",
+     "th-ao-nang"
+    ]
+   }
+  ],
+  [
+   "ricetta",
+   "Ricetta in inglese per le medicine",
+   "Alcune medicine comuni qui sono controllate"
+  ],
+  [
+   "passaporto",
+   "Una fotocopia del passaporto",
+   "L'originale si porta con sé, la copia sta in valigia"
+  ]
+ ],
+ "phrases": [
+  [
+   "สวัสดี ครับ / ค่ะ",
+   "Buongiorno, ciao (dice «khrap» un uomo, «kha» una donna)",
+   "sauàt-dii khràp / khà"
+  ],
+  [
+   "ขอบคุณ",
+   "Grazie",
+   "khòp khun"
+  ],
+  [
+   "ขอโทษ",
+   "Scusi",
+   "khó thòot"
+  ],
+  [
+   "ใช่ / ไม่ใช่",
+   "Sì / No",
+   "ciài / mài ciài"
+  ],
+  [
+   "เท่าไหร่",
+   "Quanto costa?",
+   "thào rài"
+  ],
+  [
+   "ไม่เผ็ด",
+   "Non piccante",
+   "mài phèt"
+  ],
+  [
+   "อร่อย",
+   "Buono!",
+   "aròi"
+  ],
+  [
+   "น้ำเปล่า",
+   "Acqua",
+   "nàam plàao"
+  ],
+  [
+   "ห้องน้ำอยู่ที่ไหน",
+   "Dov'è il bagno?",
+   "hòng nàam iù thìi nái"
+  ],
+  [
+   "เช็คบิล",
+   "Il conto",
+   "cèk bin"
+  ],
+  [
+   "ช่วยด้วย",
+   "Aiuto!",
+   "ciùai dùai"
+  ]
+ ],
+ "entry": {
+  "documents": "Serve il passaporto, valido ancora almeno sei mesi, non rovinato e con due pagine libere. Si compila online la carta d'arrivo TDAC nei tre giorni prima dell'arrivo: è gratis. Possono chiedere il biglietto di uscita e la prova di avere soldi per il viaggio, di norma 20.000 baht a persona. In giro si porta l'originale.",
+  "visa": "Non serve per turismo fino a 30 giorni: è la regola nuova, in vigore dal 15 settembre 2026. L'esenzione vale di norma al massimo due volte in un anno solare. Una proroga di 30 giorni si chiede all'ufficio immigrazione.",
+  "health": "Nessuna vaccinazione obbligatoria arrivando dall'Italia. Ci sono dengue e chikungunya, e in alcune zone malaria: ci si protegge dalle zanzare. Si beve solo acqua in bottiglia. Attenzione agli alcolici di origine incerta. Serve un'assicurazione con spese mediche e rimpatrio: gli ospedali privati costano molto. Vaccini consigliati: si chiede al medico prima di partire.",
+  "safety": "La strada è il pericolo più grande, soprattutto in scooter. Sono sconsigliate le province di Yala, Pattani, Narathiwat e alcuni distretti di Songkhla, il confine con la Cambogia e le zone vicino al Myanmar: questi viaggi non ci passano. In mare contano le bandiere. Attenzione a borseggi, truffe sui gioielli e bevande offerte da sconosciuti. Prima di partire si legge Viaggiare Sicuri.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/THA.pdf",
+   "https://www.viaggiaresicuri.it/find-country/country/THA",
+   "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+   "https://tdac.immigration.go.th/"
+  ],
+  "checked_at": "2026-12-25",
+  "border": true
+ },
+ "driving": null,
+ "leave_before": [
+  1
+ ],
+ "emergency": {
+  "numbers": [
+   [
+    "191",
+    "Polizia"
+   ],
+   [
+    "1669",
+    "Ambulanza"
+   ],
+   [
+    "1155",
+    "Polizia turistica, anche in inglese"
+   ],
+   [
+    "1784",
+    "Protezione civile"
+   ],
+   [
+    "+66 81 825 6103",
+    "Ambasciata d'Italia, emergenze fuori orario"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/THA.pdf"
+  ],
+  "checked_at": "2026-12-25"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia a Bangkok",
+  "address": "CRC Tower, piani 27 e 40, All Seasons Place, 87 Wireless Road, Lumphini, Pathumwan, Bangkok 10330. Consolati onorari: Chiang Mai +66 95 676 7505, Phuket +66 88 761 2637",
+  "phone": "+66 2 250 4970",
+  "sources": [
+   "https://ambbangkok.esteri.it/",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/THA.pdf"
+  ],
+  "checked_at": "2026-12-25"
+ }
+}

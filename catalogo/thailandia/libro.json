@@ -1,0 +1,286 @@
+{
+ "format": 2,
+ "style": "hr",
+ "cover": [
+  "Il libro delle storie",
+  "Re, treni lenti e serpenti di pietra: un capitolo per ogni luogo della Thailandia."
+ ],
+ "animal": {
+  "k": "aquila",
+  "testo": "Sul retro del libro, un'aquila: ricorda il Garuda, l'uomo uccello delle leggende, che si vede sui templi e sui palazzi dei re."
+ },
+ "plates": {
+  "grande-palazzo": [
+   "thpalazzo",
+   0
+  ],
+  "wat-pho": [
+   "thbuddha",
+   0
+  ],
+  "wat-arun": [
+   "thwatarun",
+   0
+  ],
+  "wat-suthat": [
+   "thbuddha",
+   1
+  ],
+  "chinatown": [
+   "thmercato",
+   0
+  ],
+  "hua-lamphong": [
+   "thtreno",
+   0
+  ],
+  "mahathat-ayutthaya": [
+   "thradici",
+   0
+  ],
+  "si-sanphet": [
+   "thchedi",
+   0
+  ],
+  "phra-ram": [
+   "thchedi",
+   1
+  ],
+  "ponte-kwai": [
+   "thponte",
+   0
+  ],
+  "ferrovia-nam-tok": [
+   "thviadotto",
+   0
+  ],
+  "mahathat-sukhothai": [
+   "thloto",
+   0
+  ],
+  "wat-sa-si": [
+   "thloto",
+   1
+  ],
+  "si-chum": [
+   "thbuddha",
+   0
+  ],
+  "phra-singh": [
+   "thtempionord",
+   0
+  ],
+  "chedi-luang": [
+   "thchedi",
+   0
+  ],
+  "chiang-man": [
+   "thtempionord",
+   1
+  ],
+  "doi-suthep": [
+   "thmontagna",
+   0
+  ],
+  "tempio-bianco": [
+   "thbianco",
+   0
+  ],
+  "tempio-blu": [
+   "thblu",
+   0
+  ],
+  "hua-hin": [
+   "thstazione",
+   0
+  ],
+  "ao-nang": [
+   "thfaraglioni",
+   0
+  ],
+  "railay": [
+   "thfaraglioni",
+   1
+  ],
+  "phra-nang": [
+   "thfaraglioni",
+   0
+  ],
+  "grotta-tigre": [
+   "thmontagna",
+   1
+  ],
+  "phra-ae": [
+   "thtramonto",
+   0
+  ],
+  "lanta-old-town": [
+   "thpalafitte",
+   0
+  ]
+ },
+ "chapters": {
+  "grande-palazzo": {
+   "t": "La casa dei re e di un piccolo Buddha",
+   "s": "Nel 1782 il re Rama I spostò la capitale sulla riva est del fiume e scelse questo posto per il suo palazzo. Chi abitava qui, la comunità cinese, dovette traslocare più a valle. Accanto alle sale reali fece costruire il tempio del Buddha di Smeraldo, il più sacro del paese, sul modello di quello dei re di Ayutthaya.",
+   "f": "Il Buddha di Smeraldo, prima di arrivare qui, fu trovato molto più a nord, in un tempio di Chiang Rai.",
+   "checked": true
+  },
+  "wat-pho": {
+   "t": "Il tempio più vecchio della capitale",
+   "s": "Quando Bangkok diventò capitale, il Wat Pho c'era già. Oggi la gente viene per il grande Buddha sdraiato e per la scuola di massaggio, la più famosa del paese. Chi ha camminato troppo tra i templi trova qui la soluzione, a pochi metri dal problema.",
+   "f": "Il massaggio più corto costa quasi come il biglietto del tempio.",
+   "checked": true
+  },
+  "wat-arun": {
+   "t": "Il tempio del sole che nasce",
+   "s": "Il suo nome parla dell'alba, e i thailandesi legano questo tempio ai raggi del sole che sorge: ci vanno a pregare per avere fortuna nella vita. Ma il momento più bello, per chi guarda, è la sera, quando il sole scende dietro la torre e il fiume diventa arancione.",
+   "f": "Il traghetto che attraversa il fiume costa solo pochi baht, meno di un caffè.",
+   "checked": true
+  },
+  "wat-suthat": {
+   "t": "L'altalena dei bramini",
+   "s": "Davanti al tempio due pali rossi reggono un'altalena gigante. Una volta, durante le cerimonie dei bramini, c'era chi ci saliva davvero. L'uso finì sotto il re Rama VII, circa un secolo fa. L'altalena è rimasta, e oggi ci passano sotto i motorini.",
+   "f": "Dentro il tempio i fedeli chiedono a due Buddha di aiutarli a vedere più lontano nei momenti difficili.",
+   "checked": true
+  },
+  "chinatown": {
+   "t": "Un quartiere nato da un trasloco",
+   "s": "Il re voleva costruire il palazzo proprio dove vivevano i mercanti cinesi. Così nel 1782 la comunità si spostò a Sampeng, lungo il fiume. Due secoli dopo è il quartiere cinese più grande del paese: vicoli stretti, templi, botteghe e, di sera, le cucine sulla strada.",
+   "f": "I vicini di casa sono indiani: il quartiere accanto, Pahurat, è pieno di stoffe e di spezie.",
+   "checked": true
+  },
+  "hua-lamphong": {
+   "t": "La stazione che non voleva andare in pensione",
+   "s": "Per tanti anni tutti i treni della Thailandia sono partiti da qui. Il 19 gennaio 2023 i treni lunghi si sono spostati nella stazione nuova, enorme, a 11 km. Ma i treni lenti della terza classe partono ancora da questa, e il biglietto per Ayutthaya costa meno di un euro.",
+   "f": "Anche oggi qui si possono comprare i biglietti per i treni che partono dall'altra stazione.",
+   "checked": true
+  },
+  "mahathat-ayutthaya": {
+   "t": "Il re che vide una luce",
+   "s": "Una cronaca racconta che un mattino il re Ramesuan, mentre pregava, guardò verso est e vide una reliquia del Buddha fare un miracolo. Fece piantare dei pali in quel punto e lì nacque il tempio. Un'altra cronaca lo dice più vecchio, del 1374. Nel Seicento la grande torre crollò, e venne rifatta.",
+   "f": "Qui viveva il capo dei monaci di città. Quello dei monaci della foresta stava in un altro tempio, fuori dalle mura.",
+   "checked": true
+  },
+  "si-sanphet": {
+   "t": "Il palazzo che diventò un tempio",
+   "s": "Nel 1350 il principe U-Thong si fece costruire qui un palazzo con tre edifici di legno, e l'anno dopo fondò Ayutthaya. Un secolo più tardi il re Borom Trailokanat si trasferì sulla riva del fiume e lasciò tutto al tempio. Da allora i re pregavano dove i loro nonni avevano dormito.",
+   "f": "Quando si costruì il tempio del Buddha di Smeraldo a Bangkok, si prese a modello questo.",
+   "checked": true
+  },
+  "phra-ram": {
+   "t": "Il tempio nato da un addio",
+   "s": "Il re che aveva fondato Ayutthaya morì nel 1369 e fu cremato in questo posto, in mezzo a una palude. Suo figlio Ramesuan cominciò subito un tempio nello stesso punto. Però regnò solo un anno, poi lasciò il trono: i lavori li continuò un altro re.",
+   "f": "Le cronache non sono d'accordo sulle date: una parla del 1369, altre del 1434.",
+   "checked": true
+  },
+  "ponte-kwai": {
+   "t": "I due ponti sul fiume",
+   "s": "I ponti in realtà furono due, costruiti dai prigionieri di guerra: uno di legno, finito nel febbraio 1943, e pochi mesi dopo quello di ferro che si vede oggi. La linea era lunga 415 km. Costò la vita a circa 16.000 prigionieri e a circa 100.000 lavoratori asiatici: per questo qui si cammina con rispetto.",
+   "f": "Gli archi curvi arrivarono da Giava. I due diritti sono giapponesi e sostituiscono quelli distrutti dalle bombe.",
+   "checked": true
+  },
+  "ferrovia-nam-tok": {
+   "t": "Il treno che cammina piano",
+   "s": "Della ferrovia per la Birmania resta solo il tratto fino a Nam Tok. Sul viadotto di Wampo, appoggiato alla roccia, il treno rallenta e passa piano sul legno che scricchiola, con il fiume sotto. Ottant'anni fa era una linea di guerra; oggi ci viaggiano studenti, contadini e viaggiatori.",
+   "f": "Sul ponte i treni non possono andare a più di 10 km all'ora.",
+   "checked": true
+  },
+  "mahathat-sukhothai": {
+   "t": "Il bocciolo di loto",
+   "s": "Sukhothai diventò capitale nel 1238 e lo rimase per circa un secolo e mezzo. Il suo tempio più importante ha una torre con la punta a bocciolo di loto, la firma di quei tempi. Intorno ci sono colonne che reggevano un tetto di legno: il tetto non c'è più, e il soffitto adesso è il cielo.",
+   "f": "Il nome Mahathat vuol dire tempio della grande reliquia: per questo se ne trova uno in quasi ogni città antica.",
+   "checked": true
+  },
+  "wat-sa-si": {
+   "t": "Un'isola per pregare",
+   "s": "Lo stagno intorno al tempio è stato scavato dagli uomini. Al centro hanno lasciato un'isola, con un Buddha bianco seduto e una torre a campana. L'acqua separa il tempio dal resto della città: per arrivarci bisogna rallentare e passare il ponte.",
+   "f": "Da qui si vede la statua del re Ramkhamhaeng, che regnò a Sukhothai alla fine del Duecento.",
+   "checked": true
+  },
+  "si-chum": {
+   "t": "Il gigante nella stanza",
+   "s": "Il Buddha è alto circa 15 metri e sta seduto in una stanza fatta apposta per lui, senza tetto. Da fuori, dalla fessura nel muro, si vede solo una parte del viso. Entrando, invece, gli occhi arrivano prima alle dita, e solo dopo, molto più su, allo sguardo.",
+   "f": "È nella zona nord del parco, che ha un biglietto suo.",
+   "checked": true
+  },
+  "phra-singh": {
+   "t": "Il gioiello di Lai Kham",
+   "s": "Il tempio nacque nel 1345, mezzo secolo dopo la città. Era il tempo del regno di Lanna, che aveva la sua lingua, la sua cucina e il suo modo di costruire. La sala Lai Kham, bassa e scura, con i tetti che scendono uno sull'altro, è il modo migliore per capirlo.",
+   "f": "Lanna fu a lungo un regno a parte: per questo al nord i templi sembrano diversi da quelli di Bangkok.",
+   "checked": true
+  },
+  "chedi-luang": {
+   "t": "La torre senza punta",
+   "s": "Fu cominciata verso il 1391 e diventò la torre più grande della città. Poi, nel 1545, la terra tremò e la cima cadde. Nessuno l'ha più ricostruita, e forse è meglio così: la torre rotta racconta la storia della città più di una torre nuova.",
+   "f": "Chedi è la parola thailandese per queste torri, che custodiscono reliquie.",
+   "checked": true
+  },
+  "chiang-man": {
+   "t": "Dove è cominciata Chiang Mai",
+   "s": "Il re Mengrai fondò Chiang Mai nel 1296, e questo fu il primo tempio della città nuova. La torre dietro la sala si chiama chedi degli elefanti: ce ne sono quindici di pietra tutto intorno, e sembra che la portino sulle spalle.",
+   "f": "Il re Mengrai è ancora venerato in decine di altari, più di settecento anni dopo.",
+   "checked": true
+  },
+  "doi-suthep": {
+   "t": "La scala dei serpenti",
+   "s": "Per arrivare al tempio si salgono più di 300 gradini. Ai lati corrono due serpenti con sette teste, che fanno da corrimano e da guardiani. In cima ci sono la torre d'oro, le campane e, nei giorni puliti, tutta la città sotto i piedi. Di sera si sentono i monaci cantare.",
+   "f": "La montagna è alta 1.676 metri ed è un parco nazionale.",
+   "checked": true
+  },
+  "tempio-bianco": {
+   "t": "Un artista, il suo tempio e i supereroi",
+   "s": "Nel 1997 l'artista Chalermchai Kositpipat ha cominciato a costruire un tempio tutto bianco. All'ingresso c'è un mare di braccia che cercano di afferrare chi passa: sono i desideri da lasciare indietro. Dentro, sui muri, accanto alle scene sacre ci sono Superman e Doraemon.",
+   "f": "Vicino al tempio c'è anche un bagno pubblico tutto d'oro.",
+   "checked": true
+  },
+  "tempio-blu": {
+   "t": "Le tigri e il fiume",
+   "s": "Il nome, Wat Rong Suea Ten, viene dalle tigri. Si racconta che qui, un tempo, le tigri saltassero da una riva all'altra del fiume. Le tigri non ci sono più. Il tempio invece è nuovissimo: è stato finito nel 2016, blu come la notte.",
+   "f": "Al centro della sala blu c'è un Buddha tutto bianco.",
+   "checked": true
+  },
+  "hua-hin": {
+   "t": "Il treno che inventò le vacanze",
+   "s": "Hua Hin era un villaggio di pescatori. Poi passò la ferrovia verso la Malesia, e negli anni Venti Bangkok scoprì il mare. Nel 1922 aprì il Railway Hotel, per chi doveva fermarsi una notte. Nel 1926 anche il re si fece una casa sulla spiaggia, e la chiamò Klai Kangwon: lontano dai pensieri.",
+   "f": "La stazione nuova ha aperto nel dicembre 2023, ma quella vecchia è stata conservata.",
+   "checked": true
+  },
+  "ao-nang": {
+   "t": "La spiaggia delle partenze",
+   "s": "Ad Ao Nang la mattina è una stazione, ma di barche. Hanno la prua alta e un motore con un'asta lunghissima: per questo si chiamano barche dalla coda lunga. Una dopo l'altra portano la gente a Railay e alle isole, e la sera tornano tutte a dormire sulla sabbia.",
+   "f": "Molte barche hanno nastri colorati sulla prua.",
+   "checked": false
+  },
+  "railay": {
+   "t": "Un pezzo di terra che sembra un'isola",
+   "s": "Railay è attaccata alla terraferma, ma le pareti di roccia sono così alte che nessuna strada è mai arrivata. Si entra e si esce solo dal mare, con i piedi nell'acqua. Senza auto e senza motorini, la sera, quando partono le ultime barche, diventa silenziosa.",
+   "f": "Gli scalatori arrivano da tutto il mondo per queste pareti.",
+   "checked": true
+  },
+  "phra-nang": {
+   "t": "La grotta della principessa",
+   "s": "In fondo alla spiaggia c'è una grotta dedicata a una principessa. I pescatori, prima di uscire in mare, le portano regali: statue di legno colorato a forma di fallo. Non è uno scherzo: è un modo antico per chiedere fortuna e tornare a casa.",
+   "f": "È un luogo di preghiera: si guarda, si può fare una foto, ma non si tocca niente.",
+   "checked": true
+  },
+  "grotta-tigre": {
+   "t": "Milleduecentosessanta",
+   "s": "Il monastero sta in basso, tra le grotte dove i monaci meditano. Il grande Buddha dorato sta in cima alla roccia, e in mezzo ci sono 1.260 gradini. Chi sale piano arriva quasi sempre; chi corre si ferma a metà. In alto c'è silenzio e si vede tutta la campagna intorno.",
+   "f": "È come salire a piedi un palazzo molto, molto alto, senza ascensore.",
+   "checked": true
+  },
+  "phra-ae": {
+   "t": "La spiaggia che guarda a ovest",
+   "s": "Phra Ae è il nome vero; per tutti è Long Beach, la spiaggia lunga. Sono cinque chilometri, con alberi al posto dei palazzi. Guarda a ovest, e quindi ogni sera c'è lo stesso spettacolo gratis: il sole che entra nel mare. Verso le sei la gente si siede sulla sabbia e smette di parlare.",
+   "f": "L'isola è lunga circa 30 km e larga 6.",
+   "checked": true
+  },
+  "lanta-old-town": {
+   "t": "Zingari del mare, mercanti e lanterne",
+   "s": "I primi a vivere qui furono gli zingari del mare. Poi arrivarono i mercanti, molti cinesi, e il villaggio diventò il porto più importante dell'isola. Le case stanno su palafitte: davanti la via con le botteghe, dietro l'acqua. Quando il commercio si spostò, il tempo rallentò, e si vede.",
+   "f": "Con l'alta marea il mare passa sotto i pavimenti.",
+   "checked": true
+  }
+ }
+}

@@ -1,0 +1,1172 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "th-grande-palazzo",
+   "destination": "thailandia",
+   "base": "bangkok",
+   "name": "Il Grande Palazzo e il Buddha di Smeraldo",
+   "category": "templi",
+   "ll": [
+    13.7516,
+    100.4915
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 13.8,
+   "optional": false,
+   "weather": false,
+   "text": "Mura bianche, tetti d'oro e giganti di pietra colorata a guardia delle porte. Qui abitavano i re, e qui c'è il Wat Phra Kaew, il tempio più sacro del paese, con il Buddha di Smeraldo. Si va all'apertura, prima del caldo e dei gruppi. La metropolitana ferma a Sanam Chai; in barca si scende a Tha Chang.",
+   "open": [
+    "08:30",
+    "15:00"
+   ],
+   "art": "thpalazzo",
+   "car_free": true,
+   "cost_note": "500 baht (sito ufficiale, dicembre 2026), con il Wat Phra Kaew e il museo dei tessuti.",
+   "warning": "I biglietti si vendono dalle 8:30 alle 15:30. Spalle e ginocchia coperte. Se per strada qualcuno dice che è chiuso, si va lo stesso a guardare alla porta. Nelle cerimonie reali una parte può chiudere.",
+   "photo": "grande-palazzo",
+   "chapter": "grande-palazzo",
+   "level": "researched",
+   "sources": [
+    "https://www.royalgrandpalace.th/en/visit/practical-information",
+    "https://www.roughguides.com/thailand/bangkok/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-wat-pho",
+   "destination": "thailandia",
+   "base": "bangkok",
+   "name": "Il Wat Pho e il Buddha sdraiato",
+   "category": "templi",
+   "ll": [
+    13.7465,
+    100.4931
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 8.3,
+   "optional": false,
+   "weather": false,
+   "text": "Un Buddha sdraiato tutto d'oro, così grande che non entra in una fotografia. Intorno ci sono cortili tranquilli con torri di ceramica colorata. Il tempio è più vecchio della capitale ed è la casa del massaggio thailandese: si può provare qui, a pagamento.",
+   "open": [
+    "08:00",
+    "18:00"
+   ],
+   "art": "thbuddha",
+   "car_free": true,
+   "cost_note": "300 baht (sito ufficiale, dicembre 2026). I bambini sotto 120 cm non pagano. Il massaggio si paga a parte, da 340 baht.",
+   "warning": "Aperto dalle 8:00 alle 19:30. Niente pantaloncini.",
+   "photo": "wat-pho",
+   "chapter": "wat-pho",
+   "level": "researched",
+   "sources": [
+    "https://www.watpho.com/en/contact/plan",
+    "https://www.watpho.com/en/contact/trip",
+    "https://www.roughguides.com/thailand/bangkok/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-wat-arun",
+   "destination": "thailandia",
+   "base": "bangkok",
+   "name": "Il Wat Arun, il tempio dell'alba",
+   "category": "templi",
+   "ll": [
+    13.7437,
+    100.4889
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 5.5,
+   "optional": false,
+   "weather": false,
+   "text": "Una torre alta e tutta decorata sulla riva del fiume, a cui i thailandesi collegano i raggi del sole che nasce. Si arriva con un traghetto che attraversa il fiume dal molo Tha Tien, vicino al Wat Pho, e costa pochi baht. Verso sera la torre si accende, e la vista più bella è dall'altra riva.",
+   "open": [
+    "08:00",
+    "17:00"
+   ],
+   "art": "thwatarun",
+   "car_free": true,
+   "cost_note": "Contiamo 200 baht, il prezzo che danno le guide: su una pagina ufficiale non l'abbiamo letto.",
+   "warning": "Aperto dalle 8:00 alle 18:00. Le scale della torre sono molto ripide: si può restare in basso. A fine dicembre, per il conto alla rovescia, c'è molta folla.",
+   "photo": "wat-arun",
+   "chapter": "wat-arun",
+   "level": "researched",
+   "sources": [
+    "https://www.nationthailand.com/life/art-culture/40044234",
+    "https://en.wikivoyage.org/wiki/Bangkok"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-wat-suthat",
+   "destination": "thailandia",
+   "base": "bangkok",
+   "name": "Il Wat Suthat e l'altalena gigante",
+   "category": "templi",
+   "ll": [
+    13.7512,
+    100.5011
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0.6,
+   "optional": false,
+   "weather": false,
+   "text": "Davanti al tempio ci sono due pali rossi altissimi: è quello che resta di un'altalena gigante, usata un tempo nelle cerimonie dei bramini. Dentro, intorno al cortile, file di Buddha dorati seduti uno accanto all'altro. È più calmo del Grande Palazzo, e si visita bene la mattina.",
+   "open": [
+    "08:30",
+    "19:00"
+   ],
+   "art": "thbuddha",
+   "car_free": true,
+   "cost_note": "20 baht per gli stranieri, secondo un giornale thailandese: può essere cambiato. L'altalena, in strada, è gratis.",
+   "warning": "Aperto dalle 8:30 alle 21:00. Spalle e ginocchia coperte.",
+   "photo": "wat-suthat",
+   "chapter": "wat-suthat",
+   "level": "researched",
+   "sources": [
+    "https://www.nationthailand.com/life/art-culture/40044234",
+    "https://en.wikivoyage.org/wiki/Bangkok"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-chinatown",
+   "destination": "thailandia",
+   "base": "bangkok",
+   "name": "Chinatown e la via Yaowarat",
+   "category": "citta",
+   "ll": [
+    13.741,
+    100.508
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "La comunità cinese si spostò qui nel 1782, quando il re volle il suo palazzo dove lei abitava. Oggi è un groviglio di vicoli, templi e botteghe. Di sera la via Yaowarat si accende di insegne e i marciapiedi si riempiono di cucine: si cena così, un piatto alla volta.",
+   "open": "any",
+   "art": "thmercato",
+   "car_free": true,
+   "cost_note": "Si paga solo quello che si mangia.",
+   "warning": "Di sera c'è molta gente: borsa davanti e attenzione ai motorini.",
+   "photo": "chinatown",
+   "chapter": "chinatown",
+   "level": "researched",
+   "sources": [
+    "https://www.roughguides.com/thailand/bangkok/",
+    "https://en.wikivoyage.org/wiki/Bangkok"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-hua-lamphong",
+   "destination": "thailandia",
+   "base": "bangkok",
+   "name": "La vecchia stazione di Hua Lamphong",
+   "category": "treno",
+   "ll": [
+    13.7389,
+    100.5167
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "La vecchia stazione di Bangkok ha un grande tetto ad arco. I treni lunghi dal 2023 partono dalla stazione nuova, ma da qui escono ancora quelli lenti per Ayutthaya e per Hua Hin. È un bel posto per guardare locomotive colorate, viaggiatori e venditori, e per comprare i biglietti.",
+   "open": [
+    "08:00",
+    "20:00"
+   ],
+   "art": "thtreno",
+   "car_free": true,
+   "photo": "hua-lamphong",
+   "chapter": "hua-lamphong",
+   "level": "researched",
+   "sources": [
+    "https://www.seat61.com/Thailand.htm",
+    "https://en.wikivoyage.org/wiki/Bangkok"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-mahathat-ayutthaya",
+   "destination": "thailandia",
+   "base": "ayutthaya",
+   "name": "La testa del Buddha tra le radici",
+   "category": "rovine",
+   "ll": [
+    14.357,
+    100.5674
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 2.2,
+   "optional": false,
+   "weather": false,
+   "text": "Al Wat Mahathat un albero ha abbracciato con le radici la testa di un Buddha di pietra. Il tempio risale al 1374 e la sua torre superava i 40 metri. Ayutthaya fu la capitale del regno per più di quattro secoli, con un milione di abitanti: poi, nel 1767, venne distrutta.",
+   "open": [
+    "08:00",
+    "17:00"
+   ],
+   "art": "thradici",
+   "car_free": true,
+   "cost_note": "80 baht per gli stranieri secondo una guida aggiornata ad agosto 2026: la pagina ufficiale non si apriva. I prezzi di questi parchi possono salire fino a 200 baht. Esiste anche un biglietto unico per più templi.",
+   "warning": "Per la foto con la testa ci si abbassa: non si sta mai più in alto del Buddha. C'è poca ombra. Aperto dalle 8:00 alle 18:00.",
+   "photo": "mahathat-ayutthaya",
+   "chapter": "mahathat-ayutthaya",
+   "level": "researched",
+   "sources": [
+    "https://ayutthaya-history.com/wat-maha-that.html",
+    "https://en.wikivoyage.org/wiki/Ayutthaya",
+    "https://whc.unesco.org/en/list/576"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-si-sanphet",
+   "destination": "thailandia",
+   "base": "ayutthaya",
+   "name": "Le tre torri del Wat Phra Si Sanphet",
+   "category": "rovine",
+   "ll": [
+    14.356,
+    100.5585
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 2.2,
+   "optional": false,
+   "weather": false,
+   "text": "Tre torri a campana, tutte in fila, nel posto dove sorgeva il primo palazzo dei re. Era il tempio più importante di Ayutthaya e servì da modello per quello del Buddha di Smeraldo a Bangkok. La mattina presto la luce è bella e c'è ancora poca gente.",
+   "open": [
+    "08:00",
+    "17:00"
+   ],
+   "art": "thchedi",
+   "car_free": true,
+   "cost_note": "80 baht per gli stranieri secondo una guida aggiornata ad agosto 2026: la pagina ufficiale non si apriva. I prezzi di questi parchi possono salire fino a 200 baht. Esiste anche un biglietto unico per più templi.",
+   "warning": "Aperto dalle 8:00 alle 18:00. A fine dicembre, per la festa di Capodanno, il parco è molto pieno.",
+   "photo": "si-sanphet",
+   "chapter": "si-sanphet",
+   "level": "researched",
+   "sources": [
+    "https://ayutthaya-history.com/wat-phra-si-sanphet-1.html",
+    "https://en.wikivoyage.org/wiki/Ayutthaya"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-phra-ram",
+   "destination": "thailandia",
+   "base": "ayutthaya",
+   "name": "Il Wat Phra Ram sullo stagno",
+   "category": "rovine",
+   "ll": [
+    14.3542,
+    100.5618
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 0.8,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 2.2,
+   "optional": false,
+   "weather": false,
+   "text": "Una torre alta e scura che si specchia in uno stagno pieno di verde. Fu costruita dove venne cremato il re che fondò Ayutthaya. È accanto agli altri templi, ma molti la saltano: qui si cammina quasi da soli.",
+   "open": [
+    "08:00",
+    "17:00"
+   ],
+   "art": "thchedi",
+   "car_free": true,
+   "cost_note": "80 baht per gli stranieri secondo una guida aggiornata ad agosto 2026: la pagina ufficiale non si apriva. I prezzi di questi parchi possono salire fino a 200 baht. Esiste anche un biglietto unico per più templi.",
+   "photo": "phra-ram",
+   "chapter": "phra-ram",
+   "level": "researched",
+   "sources": [
+    "https://ayutthaya-history.com/wat-phra-ram-1.html",
+    "https://en.wikivoyage.org/wiki/Ayutthaya"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-ponte-kwai",
+   "destination": "thailandia",
+   "base": "kanchanaburi",
+   "name": "Il ponte sul fiume Kwai",
+   "category": "storia",
+   "ll": [
+    14.041,
+    99.5037
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Il ponte di ferro della ferrovia tra Thailandia e Birmania, costruita durante la Seconda guerra mondiale da prigionieri e lavoratori forzati: ne morirono più di centomila. Gli archi curvi sono quelli del 1943, i due diritti sono stati rifatti. Si attraversa a piedi, e quando arriva il treno ci si fa da parte.",
+   "open": "any",
+   "art": "thponte",
+   "car_free": true,
+   "warning": "Sul ponte passano ancora i treni, piano: quando suonano ci si fa da parte e non si corre. Tra fine novembre e dicembre c'è la festa del ponte, con molta folla la sera.",
+   "photo": "ponte-kwai",
+   "chapter": "ponte-kwai",
+   "level": "researched",
+   "sources": [
+    "https://www.seat61.com/bridge-on-the-river-kwai.htm",
+    "https://www.routard.com/fr/guide/asie/thailande/plaine-centrale/kanchanaburi"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-ferrovia-nam-tok",
+   "destination": "thailandia",
+   "base": "kanchanaburi",
+   "name": "La ferrovia della Birmania fino a Nam Tok",
+   "category": "treno",
+   "ll": [
+    14.2324,
+    99.0681
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 0.7,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Il treno lento attraversa il ponte e poi segue il fiume Kwai Noi. Il punto più bello è il viadotto di legno di Wampo: il treno rallenta quasi a passo d'uomo, tra la roccia e l'acqua. Si scende a Nam Tok, dove oggi finisce la linea, si mangia qualcosa vicino alla stazione e si torna indietro.",
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "art": "thviadotto",
+   "cost_note": "Il treno si paga a parte.",
+   "warning": "Non ci si sporge dai finestrini sul viadotto. Il treno può fare tardi. La foto mostra i binari a Nong Pladuk, dove la linea comincia.",
+   "photo": "ferrovia-nam-tok",
+   "chapter": "ferrovia-nam-tok",
+   "level": "researched",
+   "sources": [
+    "https://www.seat61.com/bridge-on-the-river-kwai.htm"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-mahathat-sukhothai",
+   "destination": "thailandia",
+   "base": "sukhothai",
+   "name": "Il Wat Mahathat di Sukhothai",
+   "category": "rovine",
+   "ll": [
+    17.0169,
+    99.7034
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 2.8,
+   "optional": false,
+   "weather": false,
+   "text": "Il cuore della prima capitale del Siam: un grande Buddha seduto, file di colonne senza tetto e una torre a forma di bocciolo di loto, tra stagni pieni di fiori. Il parco è largo e verde. Si gira in bicicletta, la mattina presto, quando fa più fresco e i gruppi non ci sono ancora.",
+   "open": [
+    "06:30",
+    "17:00"
+   ],
+   "art": "thloto",
+   "car_free": true,
+   "cost_note": "100 baht per la zona centrale e 10 per entrare con la bicicletta, secondo una guida. La pagina ufficiale non si apriva.",
+   "warning": "C'è poca ombra: acqua e cappello.",
+   "photo": "mahathat-sukhothai",
+   "chapter": "mahathat-sukhothai",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Sukhothai",
+    "https://whc.unesco.org/en/list/574",
+    "https://www.roughguides.com/thailand/central-plains/sukhothai/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-wat-sa-si",
+   "destination": "thailandia",
+   "base": "sukhothai",
+   "name": "Il Wat Sa Si sull'isola",
+   "category": "rovine",
+   "ll": [
+    17.0196,
+    99.7015
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 0.7,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Un piccolo tempio su un'isola in mezzo a uno stagno, con un Buddha bianco e una torre a campana. Ci si arriva per un ponticello. Nel tardo pomeriggio l'acqua è uno specchio.",
+   "open": [
+    "06:30",
+    "17:00"
+   ],
+   "art": "thloto",
+   "car_free": true,
+   "cost_note": "È dentro la zona centrale: basta il biglietto del Wat Mahathat.",
+   "photo": "wat-sa-si",
+   "chapter": "wat-sa-si",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Sukhothai"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-si-chum",
+   "destination": "thailandia",
+   "base": "sukhothai",
+   "name": "Il Buddha gigante del Wat Si Chum",
+   "category": "rovine",
+   "ll": [
+    17.0271,
+    99.6933
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 0.7,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 2.8,
+   "optional": false,
+   "weather": false,
+   "text": "Da fuori si vede solo un muro alto con una fessura. Poi si entra, e dentro c'è un Buddha di circa 15 metri che riempie tutta la stanza, con le dita lunghissime coperte d'oro. È nella zona nord del parco, a pochi minuti in bicicletta.",
+   "open": [
+    "07:00",
+    "16:00"
+   ],
+   "art": "thbuddha",
+   "car_free": true,
+   "cost_note": "100 baht per la zona nord, secondo una guida. La pagina ufficiale non si apriva.",
+   "photo": "si-chum",
+   "chapter": "si-chum",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Sukhothai",
+    "https://www.routard.com/fr/guide/asie/thailande/plaine-centrale/sukhothai"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-phra-singh",
+   "destination": "thailandia",
+   "base": "chiang-mai",
+   "name": "Il Wat Phra Singh",
+   "category": "templi",
+   "ll": [
+    18.7885,
+    98.9814
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": null,
+   "optional": false,
+   "weather": false,
+   "text": "Il tempio più amato della città vecchia, fondato nel 1345. La sala piccola, in legno scolpito, si chiama Lai Kham ed è un gioiello dell'arte del nord. Intorno passano i monaci, e nel cortile c'è una grande torre a campana.",
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "art": "thtempionord",
+   "car_free": true,
+   "cost_note": "Il prezzo della sala principale non l'abbiamo letto su una pagina ufficiale: sono pochi baht. Il giardino si vede senza pagare, secondo le guide.",
+   "photo": "phra-singh",
+   "chapter": "phra-singh",
+   "level": "researched",
+   "sources": [
+    "https://www.roughguides.com/thailand/north/chiang-mai/",
+    "https://www.cktravels.com/best-chiang-mai-temples-thailand/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-chedi-luang",
+   "destination": "thailandia",
+   "base": "chiang-mai",
+   "name": "La grande torre del Chedi Luang",
+   "category": "templi",
+   "ll": [
+    18.787,
+    98.9866
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 1.4,
+   "optional": false,
+   "weather": false,
+   "text": "Una torre di mattoni enorme e spezzata: un terremoto, nel 1545, ne fece cadere la cima. È alta anche così, in mezzo a un grande cortile, e la città vecchia è tutta intorno.",
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "art": "thchedi",
+   "car_free": true,
+   "cost_note": "50 baht secondo una guida: può essere cambiato.",
+   "photo": "chedi-luang",
+   "chapter": "chedi-luang",
+   "level": "researched",
+   "sources": [
+    "https://www.roughguides.com/thailand/north/chiang-mai/",
+    "https://www.cktravels.com/best-chiang-mai-temples-thailand/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-chiang-man",
+   "destination": "thailandia",
+   "base": "chiang-mai",
+   "name": "Il Wat Chiang Man, il primo tempio",
+   "category": "templi",
+   "ll": [
+    18.7939,
+    98.9892
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 0.8,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Chiang Mai è nata qui nel 1296, e questo è il suo tempio più antico. Dietro la sala c'è una torre dorata che sembra portata sulla schiena da una fila di elefanti di pietra. È piccolo, tranquillo e a due passi dalla porta nord.",
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "art": "thtempionord",
+   "car_free": true,
+   "cost_note": "Nessuna guida letta parla di un biglietto: si lascia un'offerta.",
+   "photo": "chiang-man",
+   "chapter": "chiang-man",
+   "level": "researched",
+   "sources": [
+    "https://www.roughguides.com/thailand/north/chiang-mai/",
+    "https://www.routard.com/fr/guide/asie/thailande/nord-montagneux/chiang-mai-chieng-mai"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-mercato-chiang-mai",
+   "destination": "thailandia",
+   "base": "chiang-mai",
+   "name": "Il mercato di notte a Chiang Mai",
+   "category": "citta",
+   "ll": [
+    18.7878,
+    98.9933
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Quando fa buio, le strade si riempiono di bancarelle e tavoli all'aperto. Si assaggia il khao soi, la zuppa di spaghetti al curry del nord. La domenica il mercato è molto più grande e occupa la via che attraversa la città vecchia, dalla porta Tha Phae.",
+   "open": [
+    "17:30",
+    "20:00"
+   ],
+   "art": "thmercato",
+   "car_free": true,
+   "cost_note": "Si paga solo quello che si mangia.",
+   "photo": "mercato-chiang-mai",
+   "level": "researched",
+   "sources": [
+    "https://www.cktravels.com/chiang-mai-things-to-do/",
+    "https://www.cktravels.com/best-chiang-mai-temples-thailand/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-doi-suthep",
+   "destination": "thailandia",
+   "base": "chiang-mai",
+   "name": "Il tempio sulla montagna, Doi Suthep",
+   "category": "templi",
+   "ll": [
+    18.8049,
+    98.9216
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 1.4,
+   "optional": false,
+   "weather": false,
+   "text": "Una torre tutta d'oro a più di mille metri, sopra la città. Si sale con una scala di circa 300 gradini, tra due serpenti dalla coda lunghissima, oppure con una piccola funicolare. Dalla terrazza, se l'aria è pulita, si vede tutta Chiang Mai.",
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "art": "thmontagna",
+   "cost_note": "Contiamo 50 baht: le guide danno tra 30 e 50 baht, un po' vecchi. La funicolare si paga a parte.",
+   "warning": "I gradini sono tanti e la mattina possono essere umidi. In cima fa più fresco che in città.",
+   "photo": "doi-suthep",
+   "chapter": "doi-suthep",
+   "level": "researched",
+   "sources": [
+    "https://www.thainationalparks.com/doi-suthep-pui-national-park/get-there",
+    "https://www.thainationalparks.com/doi-suthep-pui-national-park",
+    "https://www.routard.com/fr/guide/asie/thailande/nord-montagneux/chiang-mai-chieng-mai",
+    "https://www.cktravels.com/best-chiang-mai-temples-thailand/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-tempio-bianco",
+   "destination": "thailandia",
+   "base": "chiang-rai",
+   "name": "Il Tempio Bianco",
+   "category": "templi",
+   "ll": [
+    19.8242,
+    99.7632
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 5.5,
+   "optional": false,
+   "weather": false,
+   "text": "Sembra fatto di zucchero e specchi. L'artista Chalermchai Kositpipat lo ha cominciato nel 1997. Per entrare si passa un ponte sopra un mare di braccia che escono dalla terra. Dentro, tra i dipinti, spuntano anche supereroi e personaggi dei film.",
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "art": "thbianco",
+   "cost_note": "200 baht dal 1° gennaio 2026 (giornale thailandese), con la grotta delle opere. Gratis sotto 120 cm e da 70 anni.",
+   "warning": "Spalle e ginocchia coperte. Dentro non si fanno foto. Secondo una guida un po' vecchia chiude alle 17:00: si va la mattina.",
+   "photo": "tempio-bianco",
+   "chapter": "tempio-bianco",
+   "level": "researched",
+   "sources": [
+    "https://www.khaosodenglish.com/tourism/2025/11/10/chiang-rais-white-temple-doubles-admission-fee-for-foreign-tourists/",
+    "https://www.cktravels.com/white-temple-chiang-rai-thailand/",
+    "https://www.routard.com/fr/guide/asie/thailande/nord-montagneux/chiang-rai"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-tempio-blu",
+   "destination": "thailandia",
+   "base": "chiang-rai",
+   "name": "Il Tempio Blu",
+   "category": "templi",
+   "ll": [
+    19.9234,
+    99.8418
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Il Wat Rong Suea Ten è tutto blu e oro, dentro e fuori, con un grande Buddha bianco al centro. È stato finito nel 2016. Il nome vuol dire che qui un tempo le tigri saltavano il fiume. È appena fuori dal centro: ci si va in tuk-tuk.",
+   "open": [
+    "08:00",
+    "17:00"
+   ],
+   "art": "thblu",
+   "car_free": true,
+   "cost_note": "Le guide non parlano di un biglietto. Il tuk-tuk si concorda prima di salire.",
+   "photo": "tempio-blu",
+   "chapter": "tempio-blu",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/asie/thailande/nord-montagneux/chiang-rai",
+    "https://www.cktravels.com/top-things-to-do-chiang-rai-northern-thailand/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-hua-hin",
+   "destination": "thailandia",
+   "base": "hua-hin",
+   "name": "Hua Hin, la stazione e la spiaggia dei re",
+   "category": "mare",
+   "ll": [
+    12.5673,
+    99.9547
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 3,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Accanto ai binari c'è un padiglione di legno colorato, dove i re aspettavano il treno. Negli anni Venti la ferrovia portò qui i primi villeggianti, e i sovrani ci costruirono un palazzo. Poi si scende alla spiaggia, lunga e piatta, buona per camminare. La sera il mercato di notte cucina pesce fresco.",
+   "open": [
+    "07:00",
+    "16:00"
+   ],
+   "art": "thstazione",
+   "car_free": true,
+   "warning": "Sulla spiaggia si guardano le bandiere.",
+   "photo": "hua-hin",
+   "chapter": "hua-hin",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/asie/thailande/golfe-de-thailande/hua-hin",
+    "https://www.roughguides.com/thailand/southern-thailand-gulf-coast/hua-hin/",
+    "https://www.seat61.com/Thailand.htm"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-ao-nang",
+   "destination": "thailandia",
+   "base": "ao-nang",
+   "name": "Il tramonto ad Ao Nang",
+   "category": "mare",
+   "ll": [
+    8.0316,
+    98.8222
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Una spiaggia lunga con le barche di legno in fila e grandi rocce verdi sul mare. È il punto di partenza per tutta la costa. Per fare il bagno con più calma si cammina fino a Nopparat Thara, la spiaggia accanto. Al tramonto ci si ritrova tutti qui.",
+   "open": [
+    "08:00",
+    "18:00"
+   ],
+   "art": "thfaraglioni",
+   "car_free": true,
+   "warning": "Con la bandiera rossa non si entra in acqua. Attenzione alle barche a motore vicino a riva.",
+   "photo": "ao-nang",
+   "chapter": "ao-nang",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/asie/thailande/sud-et-iles-de-la-mer-d-andaman/krabi/plage-de-ao-nang",
+    "https://www.cktravels.com/things-to-do-ao-nang-beach-krabi-thailand/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-railay",
+   "destination": "thailandia",
+   "base": "ao-nang",
+   "name": "Railay, dove si arriva solo in barca",
+   "category": "mare",
+   "ll": [
+    8.0116,
+    98.837
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Le pareti di roccia chiudono la strada: a Railay si arriva solo dal mare, e non ci sono auto. La spiaggia ovest è larga, con sabbia chiara e scalatori appesi alle rocce. In pochi minuti a piedi si passa dall'altra parte, tra le mangrovie.",
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "art": "thfaraglioni",
+   "cost_note": "La barca si paga a parte.",
+   "warning": "Ci sono le scimmie: non si dà da mangiare (c'è la multa) e si tiene il cibo chiuso nella borsa.",
+   "photo": "railay",
+   "chapter": "railay",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/asie/thailande/sud-et-iles-de-la-mer-d-andaman/krabi/plages-de-railay",
+    "https://www.cktravels.com/krabi-ao-nang-to-railay-beach-longtail-boat/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-phra-nang",
+   "destination": "thailandia",
+   "base": "ao-nang",
+   "name": "La spiaggia di Phra Nang e la grotta della principessa",
+   "category": "mare",
+   "ll": [
+    8.0052,
+    98.8374
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Per molti è la spiaggia più bella di tutte: acqua verde e un grande scoglio coperto d'alberi. In fondo c'è la grotta della principessa. I pescatori le portano offerte di legno colorato, a forma di fallo, per tornare a casa sani e salvi.",
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "art": "thfaraglioni",
+   "warning": "Il sentiero da Railay passa sotto le rocce ed è facile. Con la bandiera rossa non si entra in acqua.",
+   "photo": "phra-nang",
+   "chapter": "phra-nang",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/asie/thailande/sud-et-iles-de-la-mer-d-andaman/krabi/plages-de-railay",
+    "https://www.cktravels.com/things-to-do-railay-beach-phra-nang-cave-krabi/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-grotta-tigre",
+   "destination": "thailandia",
+   "base": "ao-nang",
+   "name": "I 1.260 gradini del tempio della Tigre",
+   "category": "templi",
+   "ll": [
+    8.1256,
+    98.9243
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2.5,
+   "difficulty": 3,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": true,
+   "weather": true,
+   "text": "Il Wat Tham Suea è un monastero tra le grotte, vicino a Krabi. Una scala di 1.260 gradini, molto ripida, porta a un grande Buddha dorato in cima alla roccia, con la vista fino al mare. La tigre è solo nel nome: non ci sono animali in gabbia.",
+   "open": [
+    "07:00",
+    "15:00"
+   ],
+   "art": "thmontagna",
+   "alternative": "Una mattina di mare a Nopparat Thara, la spiaggia tranquilla accanto ad Ao Nang.",
+   "cost_note": "Nessuna guida letta parla di un biglietto. Il taxi da Ao Nang si concorda prima: il prezzo non l'abbiamo letto.",
+   "warning": "Si sale presto, con molta acqua, e non con la pioggia o con problemi di cuore. Spalle e ginocchia coperte.",
+   "photo": "grotta-tigre",
+   "chapter": "grotta-tigre",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/asie/thailande/sud-et-iles-de-la-mer-d-andaman/krabi",
+    "https://www.roughguides.com/thailand/southern-thailand-andaman-coast/krabi-town/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-krabi-fiume",
+   "destination": "thailandia",
+   "base": "ao-nang",
+   "name": "Il lungofiume di Krabi",
+   "category": "citta",
+   "ll": [
+    8.0617,
+    98.9192
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Krabi è una cittadina calma sul fiume, con le mangrovie sull'altra riva e due rocce alte che escono dall'acqua. Si cammina lungo il fiume fino al porto dei pescatori. All'incrocio principale i semafori sono retti da statue di scimmioni.",
+   "open": [
+    "08:00",
+    "18:00"
+   ],
+   "art": "thfaraglioni",
+   "photo": "krabi-fiume",
+   "level": "researched",
+   "sources": [
+    "https://www.roughguides.com/thailand/southern-thailand-andaman-coast/krabi-town/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-phra-ae",
+   "destination": "thailandia",
+   "base": "lanta",
+   "name": "Il tramonto a Phra Ae, la spiaggia lunga",
+   "category": "mare",
+   "ll": [
+    7.608,
+    99.034
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Cinque chilometri di sabbia e alberi, a dieci minuti dal porto. Guarda a ovest, quindi ogni sera il sole scende dritto nel mare. Si cammina, si fa il bagno, poi si cena con i piedi nella sabbia.",
+   "open": [
+    "08:00",
+    "18:00"
+   ],
+   "art": "thtramonto",
+   "car_free": true,
+   "warning": "Con la bandiera rossa non si entra in acqua.",
+   "photo": "phra-ae",
+   "chapter": "phra-ae",
+   "level": "researched",
+   "sources": [
+    "https://amazinglanta.com/long-beach-koh-lanta/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-klong-dao",
+   "destination": "thailandia",
+   "base": "lanta",
+   "name": "Una mattina a Klong Dao",
+   "category": "mare",
+   "ll": [
+    7.64,
+    99.0275
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "La spiaggia più vicina al porto di Saladan, larga e piatta: con la bassa marea la sabbia sembra non finire. L'acqua scende piano, e per questo piace alle famiglie. Qui si fa poco, ed è il bello.",
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "art": "thtramonto",
+   "car_free": true,
+   "warning": "Con la bandiera rossa non si entra in acqua.",
+   "photo": "klong-dao",
+   "level": "researched",
+   "sources": [
+    "https://amazinglanta.com/klong-dao-beach-koh-lanta/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-lanta-old-town",
+   "destination": "thailandia",
+   "base": "lanta",
+   "name": "Il villaggio sulle palafitte",
+   "category": "villaggio",
+   "ll": [
+    7.533,
+    99.095
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Prima ci vivevano gli zingari del mare, poi divenne il porto dei mercanti. Oggi la via principale ha case di legno, lanterne cinesi e botteghe. Dietro, le case stanno in piedi sull'acqua: si beve qualcosa su una terrazza e si guardano le isole.",
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "art": "thpalafitte",
+   "warning": "È sull'altra costa dell'isola: ci si va in tuk-tuk o in taxi, e il prezzo del ritorno si fissa prima di partire.",
+   "photo": "lanta-old-town",
+   "chapter": "lanta-old-town",
+   "level": "researched",
+   "sources": [
+    "https://amazinglanta.com/koh-lanta-old-town/"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ]
+}
