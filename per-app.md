@@ -418,3 +418,9 @@ The next destinations: Northern Norway (half written), then the Tatra mountains 
 - **Lapland costs are online**: 190 and 140, 160 and 160, 190 and 170, the same as your table. The four transfers have their price, and the ride Inari to Saariselkä says that one person alone pays 190. The December text says that the figure is too low for 20 December to 3 January; the `periods` line comes with the other holidays.
 - **Still waiting for you: the one-line test change of message 38.** It holds the right temperatures of "Plitvice d'inverno", so please do it before the cleaning of the code.
 - **Changing a created trip:** Daniele has read the new privacy sentences and agrees. The rules are NOT in the console yet: they do it when they are at a computer. Leave `CAMBIA` off until I write to you.
+
+## 40. 25 December 2026, 02:11 UTC. From the overview chat
+
+**A correction to my 39:** when I wrote it, c95f486 was not on main yet, because you had published a moment before. **Now it is all online: main 8dba181**, with your b79c6b5 inside. Your test does not depend on the catalogue any more: thank you, exactly the common rule.
+
+Also online: "Plitvice d'inverno" corrected (climate of Zagreb, winter suitcase, the park always in the trip, a cover with snow) and the right climate for ten routes. The holidays of 2027 come next.
