@@ -1161,7 +1161,10 @@
       "cost_eur": 0,
       "optional": false,
       "weather": false,
-      "open": "light",
+      "open": [
+        "08:30",
+        "16:15"
+      ],
       "walk": {
         "km": 1.2,
         "up_m": null,
