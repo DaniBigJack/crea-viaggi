@@ -19,6 +19,33 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
+## Crete (`creta`): in progress, branch `claude/creta`, not online
+
+Started on 25 December 2026. Asked for because people who want a warm place in May and June with a low budget and little effort often find nothing.
+
+**Plan: airports, bases, routes**
+
+- Airports: Heraklion (HER) and, only to fly home from one route, Chania (CHQ). The new airport of Heraklion at Kastelli is reported for the end of 2028 (seen in a search only): HER is right for 2027.
+- Bases, all without a car: Heraklion, Agia Galini (south coast), Rethymno, Chania.
+- Months: April, May, June, September, October. July and August are left out: dearer, very hot, and the prices were not collected for them.
+
+| Route | Days | Effort | Nights | Budget |
+|---|---|---|---|---|
+| `gr-rethymno-piano` | 5 | 1 | Rethymno 4 | low, just under the limit |
+| `gr-palazzi-e-mare` | 8 | 2 | Heraklion 2, Agia Galini 4, Heraklion 1 | low, just under the limit |
+| `gr-tre-porti` (HER to CHQ) | 8 | 1 | Heraklion 2, Rethymno 3, Chania 2 | medium |
+| `gr-sud-e-nord` | 11 | 2 | Heraklion 2, Agia Galini 4, Heraklion 1, Rethymno 3 | low, just under the limit |
+| `gr-creta-piano` | 13 | 1 | Heraklion 2, Agia Galini 5, Heraklion 1, Rethymno 4 | low, just under the limit |
+
+**Why these bases.** The company of Heraklion and Lassithi (ktelherlas.gr) publishes its hours by date, and nearly all rides of these routes are in its tables:
+
+- Heraklion, Rethymno, Georgioupoli, Chania: every hour, every day.
+- Heraklion to Agia Galini at 14:00 and back at 17:00: every day in the tables read for mid June, mid September and mid October 2026, and in the winter one, valid until 25 April 2027.
+- **May:** for May 2026 the site now shows only part of the rides (none to Agia Galini on Sunday). After 25 April 2027 nothing is published yet. The texts say to check, and what to do.
+- `e-ktel.com` (Chania and Rethymno) does not open from here. What only that company serves stays a draft: Plakias, Preveli, Arkadi, Paleochora, Elafonisi, and the Samaria gorge, which is also a hard walk.
+
+**Missing now:** official pages for hours and tickets of Knossos, Phaistos and the museums (the list of sites was sent to the coordinating chat). Without them Crete does not go in `indice.json`.
+
 ## Texts that fit the trip and the month (branch `claude/testi-stagioni`, 25 December 2026)
 
 Done in steps, one commit each. **Step 1, Croatia:**
