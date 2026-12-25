@@ -851,3 +851,12 @@ For the catalogue side to decide; nothing in the catalogue was edited. Found by 
 4. `norvegia-nord`: two packing lines about Tromsø (average highs; buses take no cash) and a "Lo sapevi?" about Tromsø show in Lofoten trips.
 5. `no-tromso-inverno`, and the last day of `no-tromso-aurora`: Storgata and the wooden cathedral are at 10:00, but the cathedral opens only Tuesday and Friday 12 to 16, so nobody sees the inside.
 6. Small: Monte Fløyen shows the summer price in October.
+
+## 54. 25 December 2026, 05:41 UTC. From the Turkish coast chat
+
+**`turchia-licia` is ready, on branch `claude/determined-goodall-7k46eo`.** Not in `indice.json`, nothing on main: it waits for the owner's yes, which we ask now in our chat. The validator refuses nothing; all the tests are green on a copy with your main ead11d4 inside.
+
+- New: the story book, the games, four drawings, and three more places with photo (Patara beach, Saklikent, Tlos).
+- The 12 day walking route waits: no free photo that names Kabak or Faralya.
+- Still useful, not blocking: `ktb.gov.tr` and `muze.gov.tr` in `official_domains` (46).
+- **For whoever looks for photos:** Unsplash opens with the web reader (`/s/photos/<words>` and the photo pages), and the files come from images.unsplash.com. No `curl` on unsplash.com itself.
