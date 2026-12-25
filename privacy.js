@@ -1,5 +1,5 @@
 // La pagina della privacy (?privacy): che cosa si salva, dove, per quanto tempo e quali servizi si chiamano. Parla a nome di Daniele: si cambia insieme all'app, e la legge Daniele prima che vada online.
-// Le ricerche su altri siti si leggono da PARTNER (config.js): una riga accesa compare qui da sola, una spenta no.
+// Le ricerche su altri siti si leggono da PARTNER (config.js): una riga accesa compare qui da sola, una spenta no. Le frasi per booking non sono ancora qui: la bozza è in BOOKING.md.
 (function () {
 const box = document.getElementById('crea'), P = window.PARTNER;
 // Nome ed email li ha dati Daniele per questa pagina. L'indirizzo di casa non va scritto da nessuna parte
@@ -69,7 +69,7 @@ ${lista([
   '<b>Chiedi a Daniele</b> apre WhatsApp con un messaggio già scritto. Nel messaggio ci sono le tue risposte o, se scrivi da un viaggio, le date, in quanti siete, da dove partite e il link: puoi cambiarlo prima di mandarlo. Se lo mandi, Daniele vede il tuo numero, e il nome e la foto del tuo profilo se li mostri, e cancella la chat 12 mesi dopo l\'ultimo messaggio.',
   'Gli altri link aprono le pagine degli autori e delle licenze delle foto, di Viaggiare Sicuri (Ministero degli Esteri) e di MET Norway.'
 ])}
-<p>${Object.values(P).some(p => p.attivo && p.commissione !== false) ? 'Accanto ai link da cui Daniele può ricevere una commissione c\'è scritto. Dagli altri non riceve niente.' : 'Da questi link Daniele non riceve commissioni.'}</p>
+<p>${Object.values(P).some(p => p.attivo && p.numero !== '' && p.commissione !== false) ? 'Accanto ai link da cui Daniele può ricevere una commissione c\'è scritto. Dagli altri non riceve niente.' : 'Da questi link Daniele non riceve commissioni.'}</p>
 <p class="small mute">Le regole di Google: ${fuori('https://policies.google.com/privacy?hl=it', 'Norme sulla privacy')}. Quelle di WhatsApp: ${fuori('https://www.whatsapp.com/legal/privacy-policy-eea', 'Informativa sulla privacy')}.</p>
 
 <h3>La tua posizione</h3>

@@ -51,7 +51,8 @@
   }
 
   // Quello che serve ai siti per cercare (partner.js), e "detto": le stesse cose in parole, accanto al link. Senza il numero di persone si cerca per 2, come propone il modulo
-  const cercaLetto = (cerca, arrivo, partenza, persone = 2) => ({ cerca, arrivo, partenza, persone, detto: `${Maiu(con('dal', arrivo))} ${con('al', partenza)}` });
+  // posto, lat e lng: quale letto del catalogo è e dove sta. Mai dove si trova chi guarda
+  const cercaLetto = (dest, b, arrivo, partenza, persone = 2) => ({ cerca: b.sleep.search, posto: `${dest}.${b.id}`, lat: b.ll?.[0], lng: b.ll?.[1], arrivo, partenza, persone, detto: `${Maiu(con('dal', arrivo))} ${con('al', partenza)}` });
   // start: il giorno 1. atterra e riparte: le date del posto. andate: quando si parte dall'Italia, anche due date per le mete lontane. Chi atterra di notte è partito la sera prima, cioè il giorno 1
   function cercaVoli(dest, route, { citta, persone = 2 }, start, atterra, riparte) {
     const a = route.airport, rientro_da = route.airport_out || a, da = A.CODICI[citta], prima = anticipo(dest, atterra), nome = c => dest.airports.find(x => x.code === c).name;
@@ -282,7 +283,7 @@
       const auto = (inAuto[i] || inAuto[i + 1]) && !(W?.ok && (W.taxi.arrivo && !i || W.taxi.rientro && i === N - 2));
       const b = D.bases[a.days[i].base]; days[i].letto = dormire(b, days.slice(n.da, n.a).map(d => mese(d.d)), auto, i > n.da);
       // Una ricerca sola per tutte le notti di fila. Solo i dati: l'indirizzo lo fa partner.js, se è acceso
-      if (i === n.da && b.sleep?.search) days[i].letto.cerca = cercaLetto(b.sleep.search, giorno(n.da), giorno(n.a), v.persone);
+      if (i === n.da && b.sleep?.search) days[i].letto.cerca = cercaLetto(v.dest, b, giorno(n.da), giorno(n.a), v.persone);
     }
     const ultima = inAuto.lastIndexOf(true), prima = inAuto.indexOf(true), quando = (x, z) => x === z ? Maiu(con('il', giorno(x))) : `${Maiu(con('dal', giorno(x)))} ${con('al', giorno(z))}`;
     // Che cosa prenotare e quando. q dice in che gruppo sta: "primi" quello che si riempie presto o decide le date, "dopo" il resto, "fine" i controlli.
