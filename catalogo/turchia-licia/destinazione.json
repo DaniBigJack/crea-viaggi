@@ -1,0 +1,243 @@
+{
+  "format": 2,
+  "id": "turchia-licia",
+  "name": "Costa turca, la Licia",
+  "country": "Turchia",
+  "continent": "europa",
+  "language": "turco",
+  "thanks": "Teşekkürler!",
+  "timezone": "Europe/Istanbul",
+  "currency": {
+    "code": "TRY",
+    "symbol": "₺",
+    "name": "lira turca",
+    "per_eur": 55,
+    "sources": [
+      "https://kekovaboattour.com/tr/sorular/bati-antalya-otobus/"
+    ],
+    "checked_at": "2026-12-25"
+  },
+  "text": "Montagne che finiscono nel mare, città antiche tra i pini, tombe scolpite nella roccia. Si va da Antalya a Fethiye con gli autobus della costa, dormendo in pensioni semplici.",
+  "cover": null,
+  "categories": {
+    "mare": "Mare e spiagge",
+    "storia": "Città antiche",
+    "citta": "Città e paesi",
+    "natura": "Natura",
+    "mercato": "Mercati",
+    "panorama": "Panorama",
+    "cammino": "Via Licia"
+  },
+  "counters": [
+    [
+      "città antiche",
+      [
+        "storia"
+      ]
+    ],
+    [
+      "bagni in mare",
+      [
+        "mare"
+      ]
+    ]
+  ],
+  "labels": [
+    [
+      "Antalya",
+      36.8866,
+      30.703,
+      "c"
+    ],
+    [
+      "Çıralı",
+      36.4125,
+      30.479,
+      "c"
+    ],
+    [
+      "Kaş",
+      36.2039,
+      29.638,
+      "c"
+    ],
+    [
+      "Fethiye",
+      36.624,
+      29.1316,
+      "c"
+    ],
+    [
+      "Demre",
+      36.2446,
+      29.9876,
+      "c"
+    ]
+  ],
+  "airports": [
+    {
+      "code": "AYT",
+      "name": "Antalya",
+      "ll": [
+        36.8999,
+        30.7982
+      ],
+      "before_min": null,
+      "to_town": "Tram T1A dal terminal 1 verso il centro e la stazione degli autobus, 40-50 minuti; dal terminal 2 si prende prima la navetta gratuita, circa 20 minuti. Di notte c'è il bus 600G.",
+      "sleep": null,
+      "sources": [
+        "https://lycian-way.com/transport/place/antalya-airport/",
+        "https://lycian-way.com/transport/route/kas/antalya-airport/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "code": "DLM",
+      "name": "Dalaman",
+      "ll": [
+        36.7131,
+        28.7925
+      ],
+      "before_min": null,
+      "to_town": "Autobus Muttaş e Havaş per Fethiye, circa un'ora: partono dopo i voli nazionali, e dopo un volo internazionale si può dover aspettare.",
+      "sleep": null,
+      "sources": [
+        "https://lycian-way.com/transport/route/dalaman-airport/fethiye/",
+        "https://lycian-way.com/transport/route/fethiye/dalaman-airport/"
+      ],
+      "checked_at": "2026-12-25"
+    }
+  ],
+  "hubs": [
+    {
+      "id": "demre",
+      "name": "Stazione degli autobus di Demre",
+      "kind": "station",
+      "ll": [
+        36.2428,
+        29.9865
+      ]
+    },
+    {
+      "id": "kinik",
+      "name": "Kınık, accanto a Xanthos",
+      "kind": "station",
+      "ll": [
+        36.3526,
+        29.3189
+      ]
+    }
+  ],
+  "bases": [
+    {
+      "id": "antalya",
+      "name": "Antalya",
+      "ll": [
+        36.8866,
+        30.703
+      ]
+    },
+    {
+      "id": "cirali",
+      "name": "Çıralı",
+      "ll": [
+        36.4125,
+        30.479
+      ]
+    },
+    {
+      "id": "kas",
+      "name": "Kaş",
+      "ll": [
+        36.2039,
+        29.638
+      ]
+    },
+    {
+      "id": "fethiye",
+      "name": "Fethiye",
+      "ll": [
+        36.624,
+        29.1316
+      ]
+    }
+  ],
+  "driving": null,
+  "climate": {
+    "base": "antalya",
+    "tmax_c": [
+      15.0,
+      15.9,
+      18.4,
+      21.8,
+      26.4,
+      31.6,
+      34.9,
+      34.9,
+      31.7,
+      27.3,
+      21.6,
+      16.7
+    ],
+    "tmin_c": [
+      5.9,
+      6.5,
+      8.3,
+      11.3,
+      15.7,
+      20.1,
+      23.4,
+      23.7,
+      20.1,
+      15.9,
+      10.7,
+      7.5
+    ],
+    "years": "1991-2020",
+    "sources": [
+      "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?k=H&m=ANTALYA"
+    ],
+    "checked_at": "2026-12-25"
+  },
+  "entry": {
+    "documents": "Passaporto o carta d'identità elettronica valida per l'estero, integra e con almeno cinque mesi di validità.",
+    "visa": "Non serve per turismo sotto i 90 giorni.",
+    "health": "Nessuna vaccinazione obbligatoria per chi arriva dall'Italia. L'acqua del rubinetto non si beve. Dopo un morso o un graffio di un cane si va subito in ospedale. Meglio un'assicurazione con spese mediche e rimpatrio.",
+    "safety": "Tutto il paese è ad alto rischio di terremoti e d'estate ci sono incendi nei boschi. Attenzione nei luoghi affollati e turistici. Chi torna in barca da un'isola greca senza timbro d'ingresso è considerato irregolare.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/TUR"
+    ],
+    "checked_at": "2026-12-25",
+    "border": true
+  },
+  "emergency": {
+    "numbers": [
+      [
+        "112",
+        "Tutte le emergenze"
+      ],
+      [
+        "155",
+        "Polizia"
+      ],
+      [
+        "+90 242 243 0486",
+        "Polizia turistica di Antalya"
+      ]
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/TUR",
+      "https://lycian-way.com/safety/"
+    ],
+    "checked_at": "2026-12-25"
+  },
+  "embassy": {
+    "name": "Consolato d'Italia a Izmir (competente per la costa)",
+    "address": "Heris Tower, Akdeniz, Şehit Fethi Bey Cd. 55, 35210 Konak, Izmir",
+    "phone": "+90 232 463 6676",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/TUR"
+    ],
+    "checked_at": "2026-12-25"
+  }
+}

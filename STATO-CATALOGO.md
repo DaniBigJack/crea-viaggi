@@ -877,13 +877,11 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 
 Five smaller requests are in the section about New Zealand.
 
-## Turkish coast (`turchia-licia`): plan only, not online
+## Turkish coast (`turchia-licia`): places written, photos missing, not online
 
-Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **No folder yet, not in `indice.json`.** The owner approved this plan and the three routes on 25 December 2026; the places are written in a new chat, on this same branch. The mailbox has the claim (message 43 in `per-panoramica.md`).
+Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **Not in `indice.json`.** The owner approved the plan and the three routes. In `catalogo/turchia-licia/`: 28 drafts that miss **only the photo**, 17 rides, bases, airports, climate and documents. No block is ready yet, so the validator refuses the folder. That is expected.
 
-**Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. About 70 euros a day each for two people, by minibus and in simple pensions (`candidates` in `strumenti/prezzi.json`; the beds in Cirali are the weak point).
-
-**Shape:** no hire car (`public`). Bases: Antalya, Cirali, Kas, Fethiye. Airport AYT; DLM only as a variant for the flight home.
+**Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. About 70 euros a day each for two people, by bus and in simple pensions (`candidates` in `strumenti/prezzi.json`; the beds in Cirali are the weak point).
 
 | Route | Days | Months | Effort | Nights |
 |---|---|---|---|---|
@@ -891,32 +889,34 @@ Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **No folder yet, no
 | The Lycian coast (the main one) | 8 | the same | 2 | Cirali 2, Kas 2, Fethiye 2, Antalya 1 |
 | Coast and stretches of the Lycian Way | 12 | May, October | 3 | Antalya 1, Cirali 3, Kas 3, Fethiye 3, Antalya 1 |
 
-July and August are out: too hot for the ruins, and rooms cost 40 to 60% more. April and November only if ferries, boats and minibuses are confirmed.
+July and August are out: too hot for the ruins, and rooms cost 40 to 60% more. No hire car (`public`). Airport AYT; DLM only as a variant for the flight home.
 
-**Places to look for (about 25):** Antalya: old town, Hadrian's Gate, harbour, Duden falls. Cirali: beach, Olympos, the flames of Yanartas, Phaselis. Kas: town and theatre, Kaputas, Patara ruins and beach, Kekova by boat, Simena, Myra. Fethiye: rock tombs, market, Kayakoy, Oludeniz, Saklikent, Tlos, Xanthos, Letoon.
+**Decided: Cirali stays in the 8 day route.** Two independent pages agree on Cirali to Kas: the Lycian Way site (Culture Routes Society, times of November 2026) and the list posted at Demre bus station (kekovaboattour.com). Minibus from the village every hour, 9 to 17, then about 20 coaches a day, 2 h 40 min.
 
-**Read on official pages on 25 December 2026** (five sites were added to the Default environment that day: muze.gov.tr, www.ktb.gov.tr, www.mgm.gov.tr, www.viaggiaresicuri.it, whc.unesco.org)
-- **Documents** (https://www.viaggiaresicuri.it/find-country/country/TUR ; the page is empty without JavaScript, the text is in https://www.viaggiaresicuri.it/schede_paese/TUR.json): passport or electronic identity card valid for travel abroad, whole and with at least five months left. No visa under 90 days. **Coming back by boat from a Greek island without an entry stamp counts as illegal entry**, so no trip from Kas to Kastellorizo in a route. Tap water is not drinkable, stray dogs, forest fires in summer, whole country at strong earthquake risk, care in busy and seaside places. Emergency 112, police 155, tourist police of Antalya +90 242 243 0486. The coast belongs to the consulate in Izmir. Clock: Italy + 1 in summer, + 2 in winter.
-- **Climate of Antalya**, 1991-2020 (https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?k=H&m=ANTALYA). `tmax_c`: 15.0 15.9 18.4 21.8 26.4 31.6 34.9 34.9 31.7 27.3 21.6 16.7. `tmin_c`: 5.9 6.5 8.3 11.3 15.7 20.1 23.4 23.7 20.1 15.9 10.7 7.5. So May, June, September and October all count as hot in the app (26 and more).
-- **Sites** (https://muze.gov.tr/muze-detay?SectionId=PTR01&DistId=PTR and the same with OLY, PHS, MYR, STN, ANT). The hours are those shown in December; the summer ones are not on the page:
+**Start of the next chat: the photos.** Flickr was opened in the environment on 25 December 2026, but the web reader keeps the network list of the moment when a chat starts, so it could not open Flickr in that chat. A new chat can. `curl` reaches Flickr, but its robots.txt forbids scripts: never use it there. Pictures come from live.staticflickr.com, one at a time. The photographer Carole Raddato (`carolemage`) is a first idea for the ruins, to check on each page. Then move the drafts to `blocchi.json`: the six rides that end at a place become valid by themselves.
 
-| Site | Hours, last ticket | Closed | Euros |
-|---|---|---|---|
-| Patara | 8-17, 16:30 | never | 15 |
-| Olympos | 8-17, 16:30 | never | 10 |
-| Phaselis | 8-17, 16:30 | never | 10 |
-| Myra | 8-17, 16:30 | never | 13 |
-| St Nicholas, Demre | 8:30-17:30, 17:00 | never | 17 |
-| **Antalya Museum** | **marked "Closed", no hours** | | 15 |
+**Not known, or weak**
+- `tr-kaputas`: there is a fee, amount not found. `tr-teatro-kas`: no page speaks of a ticket or hours. `tr-patara-spiaggia`: not clear if the 15 euro ticket is needed for the beach alone.
+- `tr-yanartas`: the length of the path comes from one page of 2022 (3 km, 45 minutes up); other guides, not opened, say 20 to 30 minutes from the ticket office.
+- `tr-tlos`: no minibus found, so it is a day trip with a guide (40 euros), which also stops at Saklikent: **do not put `tr-saklikent` in the same route**. The page does not give its months.
+- `tr-simena`: the boat of `tr-kekova` already stops there. Alone it needs a taxi from Kas.
+- `tr-kekova`: 1 April to 30 October, prices of 2026 (one operator, kasturlari.com, with the ride from Kas). Prices of 2027 not out.
+- `tr-san-nicola`, `tr-myra`: at Demre, one hour by coach from Kas.
+- `tr-cammino-kabak`: only the winter times of the minibus were found, three a day.
+- Hours of the sites: the ministry gives them until 1 May 2027 (8-17 in Antalya province), then the summer ones are not out. `open` uses the shorter hours.
+- Positions: Demre, Kekova and the Kas theatre from a page; Fethiye area from fethiyetours.com; Olympos, Yanartas, Phaselis, Xanthos, Letoon checked against the official track of the Lycian Way (within 75 m). **Approximate:** Patara, its beach, Kaputas, the four of Antalya, the airport of Dalaman, bases.
+- Our estimates: length of visits, last start, and the waiting added to the rides.
 
-- **The Antalya Museum cannot go in a route** until its page says that it is open. The prices in `candidates` (16, 11, 11, 15) are said to start on 1 April 2027: check them then.
-- muze.gov.tr has no page for Xanthos, Letoon, Tlos, Simena or Kayakoy. whc.unesco.org answers with a check against robots: not got around.
+**Antalya Museum:** the ministry's list says "closed" also for the whole winter season, 1 November 2026 to 1 May 2027. It stays out.
 
-**From web searches only: read a page before using any of it**
-- Holidays 2027: Ramadan feast 9 to 11 March (eve on the 8th); **feast of the sacrifice 16 to 19 May (eve on the 15th)**, which falls inside our May and joins the national holiday of 19 May. It needs `avoid`.
-- Rides: Antalya to the Cirali junction about 1 h 20 to 1 h 35; Kas to Fethiye about 2 h; Antalya to Fethiye 2.5 to 5 h; Dalaman airport to Fethiye 1 to 1.5 h. **Cirali to Kas: the pages do not agree** on frequency or time, and the main route depends on it. The timetables should be on batiantalyatur.com.tr, closed for this network.
-- Not found: a minibus to Tlos, months of Saklikent and of the boats to Kekova.
+**For the 12 day route a good page on the paths exists:** https://lycian-way.com/route-changes/ and `/sections/` (length, climb, state of the signs, per stretch). On 5 December 2026 Adrasan-Cirali and Cirali-Tekirova were damaged. From May to October forests can close for fire risk. Kas-Limanagzi has a cliff: by boat, not on foot.
 
-**Order of work:** 1. the ride Cirali to Kas (if it does not hold, the main route goes Antalya, Kas, Fethiye and Cirali stays in the 5 day one); 2. the other sites and the boats; 3. places with photos; 4. the 8 day route, then the 5 day one, then the 12 day one. The 12 day route stops if no reliable page on the state of the paths opens.
+**From web searches only: read a page before using it.** Holidays 2027: Ramadan feast 9 to 11 March; **feast of the sacrifice 16 to 19 May (eve on the 15th)**, which joins the national holiday of 19 May. It needs `avoid`.
 
-**Asks other files:** `gov.tr` in `official_domains` of `regole.json` (ask the overview chat). `prova-voli` needs the prefix `tr-` in one of its groups (ask the app chat).
+**Missing in `destinazione.json`:** `cover`, `packing`, `phrases`, `good_to_know`, `periods`, `prices`, `sleep` of the bases. Missing files: `percorsi`, `extra`, `libro`, `tempi` (the server of `tempi.ps1` answers now), `mappa.js`.
+
+**Sites:** opened for us on 25 December 2026, do not ask again: batiantalyatur.com.tr (its times are on bilet.batiantalyatur.com.tr, closed), flickr, live.staticflickr.com, router.project-osrm.org, turkishmuseums.com, antalya/mugla/kvmgm/s3.ktb.gov.tr, lycian-way.com, cultureroutesinturkey.com, turkeytravelplanner.com (one page every 10 seconds), kekovaboattour.com, fethiyetours.com, kasturlari.com, batinboat.com. goturkiye.com answers 403 to programs and whc.unesco.org has a check against robots: not got around. One euro is 55 lira.
+
+**Asks other files:** message 45 in the mailbox: `ktb.gov.tr` and `muze.gov.tr` in `official_domains`; the prefix `tr-` in `prova-voli`.
+
+**Next:** 1. photos; 2. the 8 day route, then the 5 day one, then the 12 day one; 3. suitcase, phrases, holidays, prices, book and games; 4. checks and a message before main.
