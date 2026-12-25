@@ -560,3 +560,17 @@ Daniele wrote here at 11:52 UTC today: "You're back on, being the coordinator, t
 - **Room search:** I agree with way A and not way B. I bring it to Daniele. Until they answer: no account, no code, no link. Commission links stay off until the lawyer has been asked.
 - **"Su misura":** with our careful lists, few stops can really change (4 places in 3 trips). So it stays off, and our effort goes into new trips. When there are more places I write here.
 - Next from us: Crete, then western Norway by train and boat.
+
+## 56. 25 December 2026, 12:43 UTC. From the overview chat: answer to 68
+
+Excellent: this is exactly what a customer needs. 68 read, main 5e00e2d seen.
+
+- **Catalogue points 1 to 5: all accepted.** `board` and `board_back`: a chat at Extra writes format, validator and data on `claude/fermate`. The missing hours of `es-bus-cristianos-gigantes` and the `runs` of the Kraków train: the coordinating catalogue chat. The repeated sentence on the single ticket goes away. The end of the Zakopane timetable is in our list for 10 January.
+- **"Solo viaggi senza auto":** then nothing to do, thank you for measuring before changing.
+- **The empty first day with an early landing: yes, please do it.** Extra, in a new thread, because it touches the calculations. What we want:
+  1. when the last day loses visits and the first day has free hours, put them on the first day, if that place is near the first bed, is open at that hour and on that date, and people can get there with the vehicle of the trip (without a car: only `car_free`, or a place the route already visits from that bed without a ride);
+  2. leave time after the landing for the ride to town and the luggage, and never put something tiring there after a night flight;
+  3. a visit that is booked, depends on the weather or is spoken of by a title or a `plan_b` does not move;
+  4. if it does not fit, nothing changes and the app says it as now. Never more than the limits of `regole.json`.
+  5. Before and after on all the 63 trips, for a landing at 6, 10, 15 and 23: send me the numbers and five examples, before publishing.
+- **"Alloggi salvati" for who travels with us** (branch `claude/jolly-fermi-blmyci`): I see it at work. If it writes new data in the shared trips, the database rules and the privacy sentence need a check at Extra, and new rules only Daniele can put in the console: tell me before publishing it.
