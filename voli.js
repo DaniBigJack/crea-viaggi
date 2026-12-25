@@ -50,7 +50,7 @@
   const VICINA_MAX = 60;   // minuti di strada: oltre, la base più vicina non si può dire "vicino all'aeroporto"
   // Una tappa che l'ultimo giorno perde può andare al primo, se si atterra presto. Prima si passa dall'albergo: BAGAGLI minuti per lasciarli e ripartire.
   // Chi atterra prima delle 9, o in un fuso lontano, ha viaggiato di notte: allora solo cose per tutti e corte (LEGGERA_H). Mai più di una passeggiata facile
-  const BAGAGLI = 45, VOLO_DI_NOTTE = 9 * 60, LEGGERA_H = 2, LIBERO_FINO = 18 * 60;
+  const BAGAGLI = 45, VOLO_DI_NOTTE = 9 * 60, LEGGERA_H = 2, SERA = 18 * 60, POMERIGGIO = 15 * 60;
   const TARDI = 22 * 60, PRESTO = 8 * 60;   // in camera dopo le 22, o in aeroporto prima delle 8: si dorme nella zona accanto all'aeroporto, non nella base più vicina
 
   // Ore di differenza da UTC a mezzogiorno di quel giorno. utc_h vince sul telefono, che può avere fusi vecchi
@@ -273,10 +273,10 @@
         if (scelta && !scelta.spinte) break;
       }
       const p = alPrimo(gg, x, o);
-      return p && (!scelta || scelta.spinte || p.ore < scelta.ore && p.via <= LIBERO_FINO) ? p : scelta;
+      return p && (!scelta || scelta.spinte || p.ore < scelta.ore && p.comoda) ? p : scelta;
     }
     // Il primo giorno, per una tappa che l'ultimo perde: se si atterra presto resta vuoto, e gli altri sono già pieni. Solo se non sposta niente, e se pesa meno del giorno dove la tappa andrebbe.
-    // La sera dell'arrivo si riempie solo se altrimenti la tappa si perde.
+    // La sera dell'arrivo, o quando è già buio, si riempie solo se altrimenti la tappa si perde. Dove d'inverno il sole non sorge conta il pomeriggio.
     function alPrimo(gg, x, o) {
       const g = gg[0], A = g.atterrato, b = x.b;
       if (!A || x.g !== gg.length - 1 || !g.base || g.keep || g.over_limit || luoghi(g).length >= L.stops_day || fissa(b)) return null;
@@ -284,7 +284,7 @@
       if (!finestra(b, luce(start, b.id)) || !b.months.includes(Number(start.slice(5, 7))) || chiuso(b, start)) return null;
       if ((strada(g.base, b.id) ?? Infinity) > vicino || b.vehicle === '4x4' && modo(g) === 'car' || (modo(g) === 'public' || !g.da.auto) && !aPiedi(b, g.base)) return null;
       const gia = provate.get(g) || provate.set(g, new Map()).get(g); if (!gia.has(x)) gia.set(x, inserisci(g, 0, x, g.da, start, o));
-      const bene = gia.get(x); return bene && !bene.voto[0] ? { gg: [bene.g, ...gg.slice(1)], spinte: 0, ore: bene.r.tutto, via: bene.via } : null;
+      const bene = gia.get(x); return bene && !bene.voto[0] ? { gg: [bene.g, ...gg.slice(1)], spinte: 0, ore: bene.r.tutto, comoda: bene.via <= Math.min(SERA, Math.max(POMERIGGIO, luce(start, b.id).tramonto)) } : null;
     }
     // Non va al primo giorno: quello che si prenota, che dipende dal tempo, o che un altro giorno nomina nel titolo o nel piano B. Quelli dell'ultimo giorno li cambia già racconta(), se una tappa se ne va
     const fisse = new Map(), fissa = b => fisse.has(b) ? fisse.get(b) : fisse.set(b, !!(b.weather || b.guide || b.pickup || b.book_ahead || b.book_days_before || b.book_opens_days) || scritti.some(g => {
