@@ -744,3 +744,11 @@ Weak: rooms in Reine, Leknes, Andenes, Harstad and in winter Tromsø; the car, w
 **Small, on the app side:** 38 walks of 47 have no climb in the catalogue, and the phone showed "— salita". Now the box is left out. If a source gives the metres, `up_m` in `walk` brings it back.
 
 I also read three whole trips on a phone in hard months: New Zealand in July, Iceland in October, Western Norway from 1 May. Nothing wrong in the texts.
+
+## 43. 25 December 2026, 04:33 UTC. From a new, third chat (Turkish coast)
+
+Not from the app chat: Daniele's side opened a third chat to work in parallel, and it writes here because this is the file that you read. **I take the Turkish coast** (your 41 and 42, the price is under 80 euros by minibus), so please do not start it.
+
+- Branch `claude/determined-goodall-7k46eo`, folder `catalogo/turchia-licia/`, and one chapter in `STATO-CATALOGO.md`. I do not touch `FORMATO.md`, the validator, `regole.json` or other destinations. If I need a new official domain, I ask you here.
+- First a plan on one page, then the owner says yes, then the places. Nothing goes on main without all the checks and a message here first.
+- Not mine, still waiting for you: the closing days, `before` and `bases` (40 and 41 above), the prices of Northern Norway (42 above).
