@@ -19,6 +19,7 @@
       "airport_out": "AES",
       "budget_day_eur": null,
       "budget_note": "Il noleggio con riconsegna in un'altra città costa di più: da chiedere prima di prenotare i voli.",
+      "early_visits": ["no-gamle-stavanger-passeggiata"],
       "days": [
         {
           "title": "Arrivo sul Lysefjord",
