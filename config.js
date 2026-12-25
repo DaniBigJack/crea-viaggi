@@ -17,21 +17,36 @@ window.SU_MISURA = '';
 
 // I link ai siti dove si cerca e si prenota (partner.js). Un link per ogni bisogno, mai un elenco di marche. Riga spenta o senza indirizzo = nell'app non si vede niente.
 // url: l'indirizzo della ricerca, con {pezzi} da riempire. Può essere un elenco: vale il primo che va bene. via: l'indirizzo del partner che porta lì, con {link} al posto della ricerca. Numeri pubblici sì, token e chiavi mai.
-//   hotel: {cerca} le parole del catalogo, {arrivo} {partenza} le notti, {persone}
+//   hotel e booking: {cerca} le parole del catalogo, {lat} {lng} il posto dove si dorme, {arrivo} {partenza} le notti, {persone}
 //   volo: {da} l'aeroporto italiano, {a} dove si atterra, {rientro_da} da dove si riparte (codici a tre lettere), {andata} {ritorno} le date, {persone}
 //   Le date sono 2027-06-12; per un'altra forma {andata:GGMM}, {arrivo:GG/MM/AAAA}
 // solo_andata, per i voli: come si cerca un volo solo, quando si riparte da un altro aeroporto. Vuoto = in quei viaggi non c'è link.
+// numero: quello dell'account di Daniele dal partner, al posto di {numero}. Finché è vuoto il link non c'è, anche con la riga accesa. È pubblico, una password no.
 // nota: due parole su quello che si trova di là. commissione: false solo se Daniele non riceve niente; altrimenti accanto al link si dice.
+// pochi: dove, contando, si sono trovate poche strutture (destinazione.base, o notte-CODICE vicino a un aeroporto), e che cosa si dice lì in più.
 // auto, biglietti ed esim non hanno ancora un posto nell'app. Prima di accendere un partner serve la parola di Daniele (APP-COME-FUNZIONA.md, "Links to search and book").
 // Google Voli e Google Hotel: nessun partner e nessuna commissione. Questi indirizzi Google non li spiega da nessuna parte: provati da Daniele il 24 dicembre 2026, possono smettere di funzionare.
-// Pronto e spento: Stay22, alberghi e case con una commissione. Dal suo manuale (www.stay22.com/allezdocumentation, letto il 25 dicembre 2026), al posto dell'url di "hotel" e senza "commissione: false":
-//   'https://www.stay22.com/allez/roam?aid=CODICE&address={cerca}&checkin={arrivo}&checkout={partenza}'   CODICE = quello dell'account, è pubblico
-// Prima servono: un indirizzo dell'app che non sia GitHub Pages, l'account di Daniele, la riga di "hotel" nella pagina della privacy, la parola dell'avvocato sulle commissioni.
+// booking è pronto e SPENTO: lo stesso letto su Booking.com, passando da Stay22, con una commissione. Sta sotto Google Hotel e non lo sostituisce. Non accenderlo da solo: i passi, che cosa serve prima e le frasi per la privacy sono in BOOKING.md.
 window.PARTNER = {
   hotel: {
     attivo: true, testo: 'Cerca dove dormire', commissione: false,
     url: 'https://www.google.com/travel/search?q=hotels%20in%20{cerca}%20{arrivo}%20to%20{partenza}&hl=it&curr=EUR', via: '',
     nota: 'Si apre Google Hotel: controllate il numero di persone e, se la mappa mostra tutto il Paese, scrivete lì la località più vicina. I risultati segnati "Sponsorizzato" sono annunci pagati a Google, non scelte nostre.'
+  },
+  booking: {
+    attivo: false, numero: '', testo: 'Vedi su Booking.com',
+    url: 'https://www.stay22.com/allez/booking?aid={numero}&lat={lat}&lng={lng}&checkin={arrivo}&checkout={partenza}&adults={persone}&lang=it&currency=EUR', via: '',
+    nota: 'Si apre Booking.com, passando da Stay22: se ci sono bambini, indicateli lì.',
+    pochi: {
+      testo: 'Qui potreste trovare poche strutture: guardate anche Google Hotel.',
+      dove: [
+        'islanda.hunavellir', 'islanda.kerlingarfjoll', 'islanda.eldborg', 'islanda.bardastrond', 'islanda.saudarkrokur', 'islanda.varmahlid', 'islanda.budardalur', 'islanda.bordeyri', 'islanda.egilsstadir', 'islanda.sudursveit', 'islanda.vik',
+        'nuova-zelanda-sud.aoraki', 'nuova-zelanda-sud.punakaiki', 'nuova-zelanda-sud.kaikoura', 'nuova-zelanda-sud.franz-josef', 'nuova-zelanda-sud.notte-CHC',
+        'norvegia-occidentale.flam', 'norvegia-occidentale.notte-SVG', 'norvegia-occidentale.notte-BGO', 'norvegia-nord.mefjordvaer', 'norvegia-nord.stokmarknes',
+        'lapponia-finlandese.inari', 'lapponia-finlandese.akaslompolo', 'lapponia-finlandese.notte-IVL',
+        'messico-yucatan.uxmal', 'messico-yucatan.conhuas', 'marocco-sud.boumalne', 'giappone-kansai.tanabe'
+      ]
+    }
   },
   volo: {
     attivo: true, testo: 'Cerca i voli', commissione: false,
