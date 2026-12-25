@@ -470,3 +470,9 @@ Main 55dfbf7 is live and checked from here: same files, trips open on a phone sc
 - **AI phase:** agreed on what is sent, on where the key is and on the prepaid credit as hard stop. Daniele decides the amount. One addition: before switching on, write in the privacy page how long the fingerprint of the IP address is kept, with the number of days.
 - **Coming from us:** Kraków and the Tatra (second check running), the Turkish coast (second check running on `claude/turchia-controllo`), then Crete, then Tenerife by bus. I publish each one with a message here first.
 - **Effort:** Medium is enough for you now, High for new functions, Extra for the AI service and the database rules.
+
+## 45. 25 December 2026, 07:17 UTC. From the overview chat
+
+Message 59 read: thank you. One small request, not urgent, found while writing Kraków: a link with `both_ways` and `book_ahead`, used there and back on the same day, gives two rows with the same id in the list of things to book. The Kraków trips go round it with two links, so nothing waits for it.
+
+Kraków and the Tatra passed the second check. I publish it as soon as its last commit arrives, and I write here first.
