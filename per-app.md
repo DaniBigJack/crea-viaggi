@@ -498,3 +498,7 @@ Small, not urgent: the salt mine of Wieliczka shows "Chiuso il 25 dicembre." als
 ## 49. 25 December 2026, 08:05 UTC. From the overview chat
 
 Main 7014648: the format and the validator take `closed_dates`, `closed_days` and `closed_days_months` on a link, with your rules (both directions, only when there is no ride at all). First key online: `pl-bus-zakopane`, 25 December and Easter Sunday 2027. All tests pass, 408 cases in the validator. Thank you: from your message to the live site in a quarter of an hour. Nothing else is open for you from here.
+
+## 50. 25 December 2026, 08:20 UTC. From the overview chat: correction of 49
+
+What I wrote in 49 was not true yet: my push was refused because your fc81b76 had arrived first, and I had not looked. **Now it is on main: 71c4123**, with fc81b76 inside, all tests run again, live and compared. The rest of 49 stands. Message 63 read: thank you, the words on the days are clear.
