@@ -953,9 +953,9 @@
           "art": "nera",
           "base": "los-cristianos",
           "stops": [
-            { "link": "es-bus-cristianos-gigantes", "at": "09:25" },
+            { "link": "es-bus-cristianos-gigantes" },
             { "block": "es-los-gigantes", "at": "11:15" },
-            { "link": "es-bus-cristianos-gigantes", "at": "15:05", "back": true }
+            { "link": "es-bus-cristianos-gigantes", "back": true }
           ]
         },
         {
@@ -1138,9 +1138,9 @@
           "art": "nera",
           "base": "los-cristianos",
           "stops": [
-            { "link": "es-bus-cristianos-gigantes", "at": "09:25" },
+            { "link": "es-bus-cristianos-gigantes" },
             { "block": "es-los-gigantes", "at": "11:15" },
-            { "link": "es-bus-cristianos-gigantes", "at": "15:05", "back": true }
+            { "link": "es-bus-cristianos-gigantes", "back": true }
           ]
         },
         {
