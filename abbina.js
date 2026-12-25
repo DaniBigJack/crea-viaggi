@@ -83,6 +83,9 @@
     return { ...route, name, text: v.text, airport, airport_out, months: v.months || route.months, days: [...route.days.slice(0, a - 1), ...v.days, ...route.days.slice(z)] };
   }
 
+  // Una riga di un giorno del catalogo: un luogo { b } o un passaggio { l }, con la sua ora. cambio: l'ora che cambia in una data (at_before), [la data, l'ora prima, l'ora da quel giorno]; quale vale lo dice voli.js (nelGiorno), quando il giorno si sa
+  const riga = (s, D) => ({ ...(s.link ? { l: D.links[s.link], at: s.at, back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block], at: s.at }), ...(s.at_before && { cambio: [...s.at_before, s.at] }) });
+
   // Le tappe del percorso per questo mese e questa fatica. null = il percorso non si può adattare.
   // comunque = il viaggio esiste già, e da allora il catalogo è cambiato: si apre lo stesso, senza le tappe chiuse in quel mese (tolteDopo) e con i giorni rimasti senza visite (vuoti). Che cosa non va lo dice componi.js
   function adatta(route, D, r, R, comunque) {
@@ -90,7 +93,7 @@
     let fuori = 0;
     if (!comunque && route.days.some(d => d.stops.some(s => s.link && !D.links[s.link].months.includes(r.mese)))) return null;   // un traghetto o un treno fermo non si può togliere
     // programma = luoghi { b } e passaggi { l } in ordine; tappe = solo i luoghi
-    const days = route.days.map(d => tieni(d.stops.map(s => s.link ? { l: D.links[s.link], at: s.at, back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block], at: s.at }), ({ b }) => {
+    const days = route.days.map(d => tieni(d.stops.map(s => riga(s, D)), ({ b }) => {
       const mese = b.months.includes(r.mese), facile = b.difficulty <= r.fatica;
       if (mese && (facile || comunque || (b.optional && b.alternative))) return true;
       tolte.push({ b, perche: mese ? 'fatica' : 'mese' });
@@ -274,6 +277,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
+  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, riga, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

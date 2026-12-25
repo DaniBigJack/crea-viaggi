@@ -166,7 +166,7 @@
     return {
       id: l.id + (x.back ? '-ritorno' : ''), n: A.nomePassaggio(D, x), c: 'passaggio', h: x.at, dur: l.hours, ll: D.ll[z], da: D.ll[a], ...(S ? { sale: S.ll } : {}), ...(l.overnight && !chiuso && !fermo ? { notte: l.text } : {}),
       p: [S && `Si sale qui: ${S.name}.`, l.text, l.operator && `Con ${l.operator}.`, x.new_car && 'All\'arrivo si prende un\'altra auto a noleggio.', l.overnight && 'Si viaggia di notte.'].filter(Boolean).join(' '),
-      info: [`Circa ${ore(l.hours)} in tutto.`, prezzo(l), l.book_ahead && 'Da prenotare prima.', ferma && ferma + '.'].filter(Boolean).join(' '),
+      info: [`Circa ${ore(l.hours)} in tutto.`, prezzo(l), l.book_ahead && 'Da prenotare prima.', !chiuso && O.orarioNuovo(x, quel), ferma && ferma + '.'].filter(Boolean).join(' '),
       avv: [fermo && 'In questo mese non c\'è.', chiuso && `${Maiu(chiuso)} non c'è: in questa data serve un altro modo per fare questo tratto.`, l.warning].filter(Boolean).join(' ') || undefined, ...(l.cost_eur == null || x.verifica ? { s: 'check', why: [x.verifica && 'l\'orario di partenza', l.cost_eur == null && 'il prezzo del biglietto'].filter(Boolean).join(' e ') } : {})
     };
   }
@@ -220,7 +220,7 @@
     // Con gli orari dei voli cambiano i primi e gli ultimi giorni. Se non funzionano più (il catalogo è cambiato) resta il programma scritto, e si dice.
     // Con la data cambiano i giorni in cui una tappa è chiusa: questo si guarda anche senza voli
     const adatto = voli => O.adatta({ days: a.days, tolte: a.tolte, route, D, tempi, regole, start: v.start }, voli), volato = v.voli && adatto(v.voli), W = volato?.ok ? volato : adatto(null), inizio = W?.ok ? W.start : v.start;
-    if (W?.ok) a.days = W.days;
+    a.days = W?.ok ? W.days : O.conDate(a.days, inizio);
     const N = a.days.length, giorno = i => piu(inizio, i), G = guida(a.days, route, D, tempi, regole.limits.local_min);
     const citta = A.CITTA[v.citta], quanti = v.persone && (v.persone === 1 ? '1 persona' : v.persone + ' persone');
     const porto = c => d0.airports.find(x => x.code === c), arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);

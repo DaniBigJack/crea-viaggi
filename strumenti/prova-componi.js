@@ -242,6 +242,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  treno: nome, partenza e arrivo', tr.n === 'Treno da Zagabria a Smoljanac' && tr.da[0] === 45.74 && tr.ll[0] === 44.941 && t.todo.some(q => /^Prenotare: Treno/.test(q[1])), tr);
   prova('  notte in traghetto', no.notte === 'in viaggio' && !no.base && no.stops.at(-1).why === 'il prezzo del biglietto' && Array.isArray(no.ll), no);
   prova('  "l\'8 giugno", non "il 8"', t.todo[0][2].includes('l\'8 giugno'), t.todo[0]);
+  // Un treno che cambia orario in una data (at_before): vale quello del suo giorno, e sul nuovo si dice da quando
+  { const prima = y.days[1].stops, con = quando => { y.days[1].stops = [{ link: 'hr-treno', at: '08:00', at_before: [quando, '07:35'], back: true }, ...prima]; return C.componi('finto', { dest: 'croazia', route: y.id, start: '2099-06-08', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H).days[1].stops[0]; }, a = con('2099-06-10'), b = con('2099-06-09'), c = con('2020-06-09'); y.days[1].stops = prima;
+    prova('  un orario che cambia in una data: vale quello del giorno, e quello nuovo si dice', a.h === '07:35' && !/orario nuovo/.test(a.info) && b.h === '08:00' && /È l'orario nuovo, che vale dal 9 giugno 2099: fino all'8 giugno si parte alle 07:35\./.test(b.info) && c.h === '08:00' && !/orario nuovo/.test(c.info), [a.h, a.info, b.h, b.info]); }
   const gita = y.days[1].stops; y.days[1].stops = [{ link: 'hr-treno', at: '08:00', back: true }, ...gita, { link: 'hr-treno', at: '18:00' }];
   const ar = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-08', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H).todo.filter(q => /^Prenotare: Treno/.test(q[1]));
   prova('  lo stesso treno, andata e ritorno in un giorno: due righe, ognuna con la sua spunta', ar.length === 3 && new Set(ar.map(q => q[0])).size === 3 && ar[1][1] !== ar[2][1], ar);

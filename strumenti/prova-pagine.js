@@ -36,6 +36,9 @@ const server = http.createServer((q, r) => {
   const CHIAVE = 'Chiave0Chiave0Chiave01', CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
   const DOC = { name: 'projects/x/databases/(default)/documents/viaggi/' + CODICE, fields: campi({ dest: 'islanda', route: 'is-ring-road', start: anno + '-07-03', persone: 3, citta: 'roma', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 } }) };
 
+  // L'ora di una tappa del catalogo in un certo giorno, se cambia in una data (at_before)
+  const oraDel = (s, giorno) => s.at_before && giorno < s.at_before[0] ? s.at_before[1] : s.at;
+
   const conB = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'islanda', 'percorsi.json'), 'utf8')).routes.find(r => r.id === 'is-ring-road').days.findIndex((g, i) => i && g.plan_b);
 
   // Apre una pagina con il telefono vuoto, o con quello che c'è in "memoria", e raccoglie gli errori. Fuori dal nostro sito non si va
@@ -229,6 +232,20 @@ const server = http.createServer((q, r) => {
       await p.evaluate(() => { location.hash = 'scheda-is-ring-road'; }); await p.locator('.ptx h2', { hasText: 'Ring' }).waitFor(); await mese(6);
       if ((await buio()).length || await p.locator('details.stagione').count()) visto.giugno = 'avvisi fuori stagione';
     } }),
+    // Un orario che cambia in una data (at_before): prima di scegliere si leggono tutte e due le ore, poi solo quella del giorno. Una corsa vera, con un'ora finta fino a metà mese
+    ...[POSTI.flatMap(d => { const D = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'percorsi.json'), 'utf8')), L = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'collegamenti.json'), 'utf8')).links;
+      return D.routes.filter(x => d.routes.some(y => y.id === x.id)).flatMap(x => x.days.flatMap((g, i) => { const s = i > 1 && i < 6 && i < x.days.length - 1 && g.stops[0]; return s?.link && s.at && !s.at_before && g.stops.filter(y => y.link === s.link).length === 1 && L.some(l => l.id === s.link && !l.closed_dates && !l.closed_days) ? [{ d, x, i, s }] : []; })); })[0]].filter(Boolean).flatMap(({ d, x, i, s }) => {
+      const m = x.months[0], quando = `${anno}-${due(m)}-15`, ora = `${anno - 1}-12-20T10:00:00Z`, r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, dal = new RegExp(`ore 05:05, dal(l')? ?15 \\S+ ${anno} ore ${s.at}`), link = start => '?v=' + [d.id, x.id, start, Object.values(r).join('-')].join('.');
+      const doppio = p => p.route('**/percorsi.json*', async q => { const y = await q.fetch(), J = await y.json(); for (const t of J.routes.find(y => y.id === x.id)?.days[i].stops || []) if (t.link === s.link) t.at_before = [quando, '05:05']; await q.fulfill({ response: y, json: J }); });
+      return [pagina('Un orario che cambia in una data', '?privacy', 'main', { ora, async poi(p, visto) {
+        await doppio(p); await p.goto(U + '#scheda-' + x.id); await p.locator('[data-parti]').waitFor(); if (await p.locator(`[data-mese="${m}"]`).count()) { await p.locator(`[data-mese="${m}"]`).click(); await p.locator(`[data-mese="${m}"][aria-pressed=true]`).waitFor(); }
+        await apriTutto(p); const t = (await p.locator('.pday').nth(i).innerText()).replace(/\s+/g, ' '); if (!dal.test(t) || await largo(p)) visto.anteprima = t.slice(0, 400);
+        for (const [nome, start, h, nuovo] of [['prima', O.piu(quando, -i - 1), '05:05', false], ['dal giorno', O.piu(quando, -i), s.at, true]]) {
+          await p.goto(U + '?privacy'); await p.goto(U + link(start)); await p.locator('#acc .acc').first().waitFor(); if (!await p.locator('#day-' + i).count()) await p.locator(`#acc [data-act=acc][data-i="${i}"]`).click();
+          await apriTutto(p); const g = (await p.locator('#day-' + i).innerText()).replace(/\s+/g, ' '); if (!g.includes(h) || g.includes('È l\'orario nuovo') !== nuovo || !nuovo && g.includes(s.at)) visto[nome] = g.slice(0, 700);
+        }
+      } })];
+    }),
     // La mappa del percorso si vede già prima: ogni posto dove si dorme ha il suo nome, e niente esce dal disegno. Si apre il primo giorno con qualcosa da vedere
     pagina('La mappa prima di creare il viaggio, per ogni viaggio', '#mete', '.posti .prop', { async poi(p, visto) {
       for (const x of POSTI.flatMap(D => D.routes)) {
@@ -477,11 +494,11 @@ const server = http.createServer((q, r) => {
     // Il treno di notte: di sera si dice che la notte è in viaggio, all'alba che si è ancora a bordo e quando si arriva, e a mattina fatta non se ne parla più. Il primo viaggio del catalogo che ne ha uno con l'ora
     ...[POSTI.flatMap(d => { const D = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'percorsi.json'), 'utf8')), L = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'collegamenti.json'), 'utf8')).links;
       return D.routes.filter(x => d.routes.some(y => y.id === x.id)).flatMap(x => x.days.flatMap((g, i) => { const s = g.stops.find(s => s.at && L.some(y => y.id === s.link && y.overnight)); return s && x.days[i + 1]?.base ? [{ d, x, i, s, l: L.find(y => y.id === s.link) }] : []; })); })[0]].filter(Boolean).flatMap(({ d, x, i, s, l }) => {
-      const m = x.months[0], start = `${anno}-${due(m)}-12`, posto = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'destinazione.json'), 'utf8')), r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, [h, min] = s.at.split(':').map(Number), arrivo = h * 60 + min + Math.round(l.hours * 60) - 1440, alle = `${due(arrivo / 60 | 0)}:${due(arrivo % 60)}`;
+      const m = x.months[0], start = `${anno}-${due(m)}-12`, posto = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'destinazione.json'), 'utf8')), r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, at = oraDel(s, O.piu(start, i)), [h, min] = at.split(':').map(Number), arrivo = h * 60 + min + Math.round(l.hours * 60) - 1440, alle = `${due(arrivo / 60 | 0)}:${due(arrivo % 60)}`;
       return [['di sera', i, '22:30', false], ['a bordo', i + 1, '05:00', true], ['a mattina fatta', i + 1, '12:00', false]].map(([nome, g, ora, bordo]) => pagina('Il treno di notte, ' + nome, '?v=' + [d.id, x.id, start, Object.values(r).join('-')].join('.'), '.adesso', {
         ora: new Date(Date.parse(`${O.piu(start, g)}T${ora}Z`) - O.scartoUTC(posto, O.piu(start, g)) * 36e5).toISOString(), async poi(p, visto) {
           const t = await p.locator('main').innerText(), n = await p.locator('#bordo').count(), b = n ? await p.locator('#bordo').innerText() : '';
-          if (n !== +bordo || bordo && (!b.includes(s.at) || !b.includes(alle) || !b.includes(l.text)) || g === i && !/stanotte\s+in viaggio/i.test(t)) visto.notte = [n, b.slice(0, 300)];
+          if (n !== +bordo || bordo && (!b.includes(at) || !b.includes(alle) || !b.includes(l.text)) || g === i && !/stanotte\s+in viaggio/i.test(t)) visto.notte = [n, b.slice(0, 300)];
         }
       }));
     }),
@@ -505,7 +522,7 @@ const server = http.createServer((q, r) => {
       return D.routes.filter(x => x.vehicle === 'public' && d.routes.some(y => y.id === x.id)).flatMap(x => x.days.flatMap((g, i) => { const s = i && i < x.days.length - 1 && !g.vehicle && g.stops[0], l = s?.link && L.find(y => y.id === s.link); return l?.warning && l.text && s.at && !x.climate ? [{ d, x, i, s, l }] : []; })); })[0]].filter(Boolean).map(({ d, x, i, s, l }) => {
       const m = x.months[0], start = `${anno}-${due(m)}-12`, giorno = O.piu(start, i), r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 };
       return pagina('In viaggio, la corsa di adesso', '?v=' + [d.id, x.id, start, Object.values(r).join('-')].join('.'), '.adesso .ora', {
-        ora: new Date(Date.parse(`${giorno}T${s.at}Z`) + 3e5 - O.scartoUTC(JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'destinazione.json'), 'utf8')), giorno) * 36e5).toISOString(), async poi(p, visto) {
+        ora: new Date(Date.parse(`${giorno}T${oraDel(s, giorno)}Z`) + 3e5 - O.scartoUTC(JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'destinazione.json'), 'utf8')), giorno) * 36e5).toISOString(), async poi(p, visto) {
           const t = await p.locator('.adesso .ora').innerText(), va = await p.locator('.adesso .ora a.btn').getAttribute('href');
           if (!/^adesso/i.test(t) || !t.includes(l.text) || !t.includes(l.warning) || !va.endsWith('&travelmode=transit')) visto.corsa = [t.slice(0, 200), va];
         }

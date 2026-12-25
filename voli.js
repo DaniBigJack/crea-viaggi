@@ -31,6 +31,16 @@
     if (S) D.unshift(m ? `${S} ${elenco([aMese(m[0]), ...m.slice(1).map(x => MESI[x - 1])])}` : S);
     return D.length ? (b.by ? 'Non c\'è ' : 'Chiuso ') + (S && m ? D.join('; ') : elenco(D)) : '';
   }
+  // Un orario che cambia in una data (il 15 marzo 2027 le ferrovie thailandesi): x.cambio, da abbina.js. Vale l'ora del giorno in cui la tappa cade davvero, anche se un volo o una chiusura la spostano
+  const nelGiorno = (x, giorno) => x.cambio ? { ...x, at: x.cambio[giorno < x.cambio[0] ? 1 : 2] } : x;
+  // I giorni come sono scritti, con le ore di quelle date: quando voli e chiusure non cambiano niente
+  const conDate = (days, start) => days.map((d, i) => { if (!d.programma.some(x => x.cambio)) return d; const programma = d.programma.map(x => nelGiorno(x, piu(start, i))); return { ...d, programma, tappe: programma.filter(x => x.b) }; });
+  // L'ora prima di scegliere la data. giorni: quelli in cui può cadere; se sono di qua e di là dal cambio, o non si sanno, si dicono tutte e due
+  function oraDetta(x, giorni) {
+    if (!x.cambio || !x.at) return x.at ? 'ore ' + x.at : '';
+    const [quando, prima, poi] = x.cambio, L = giorni?.length ? giorni : ['', quando];
+    return L.every(g => g < quando) ? 'ore ' + prima : L.every(g => g >= quando) ? 'ore ' + poi : `ore ${prima}, ${con('dal', quando)} ${quando.slice(0, 4)} ore ${poi}`;
+  }
   // La prima e l'ultima corsa del giorno, se il catalogo le dice: runs da from a to, runs_back al ritorno. "24:35" è mezzanotte e 35. null = c'è, o non si sa; altrimenti quale delle due si è mancata
   function fuoriOrario({ l, back }, v) {
     const R = back ? l.runs_back : l.runs; if (!R) return null;
@@ -244,13 +254,18 @@
     }
 
     // Prima la giornata com'è nel catalogo: dà l'ora alle tappe che non ce l'hanno, e dice cosa supera già di suo
-    let s = { pos: IN, auto: true }, sveglia;   // sveglia: l'ora in cui si arriva, dopo una notte a bordo
-    const scritti = days.map((d, i) => {
-      const g = { ...d, i, programma: d.programma.map(x => ({ ...x })), ...(sveglia && { parte: sveglia }) }, x = prova(g, s, { data: piu(start, i), parte: sveglia || min(F.wake), scritto: true, ultimo: i === days.length - 1 });
+    // i: il giorno del percorso, data: quando cade. sveglia: l'ora in cui si arriva, dopo una notte a bordo
+    const scrivi = (d, i, data, s, sveglia) => {
+      const g = { ...d, i, programma: d.programma.map(x => ({ ...nelGiorno(x, data) })), ...(sveglia && { parte: sveglia }) }, x = prova(g, s, { data, parte: sveglia || min(F.wake), scritto: true, ultimo: i === days.length - 1 });
       g.programma.forEach((p, k) => { if (i || p.at) p.nom = x.orari[k]; });
-      g.scritta = { ...x, da: s }; s = x.stato; sveglia = aBordo(g) && Math.max(min(F.wake), dormito(g, x.fine));
-      return g;
-    });
+      return Object.assign(g, { scritta: { ...x, da: s } });
+    };
+    const giornate = quando => { let s = { pos: IN, auto: true }, sveglia; return days.map((d, i) => { const g = scrivi(d, i, piu(start, quando(i)), s, sveglia); s = g.scritta.stato; sveglia = aBordo(g) && Math.max(min(F.wake), dormito(g, g.scritta.fine)); return g; }); };
+    const scritti = giornate(i => i);
+    // Un giorno spostato può passare la data in cui un orario cambia: allora si riscrive con le ore di quel giorno. Se no resta quello che c'è
+    const altraOra = (g, da, a) => g.programma.some(x => nelGiorno(x, piu(start, da)).at !== nelGiorno(x, piu(start, a)).at);
+    const riscritti = quando => days.some((d, i) => altraOra(d, i, quando(i))) ? giornate(quando) : scritti;
+    const passato = (g, da, a) => altraOra(g, da, a) ? scrivi(g, g.i, piu(start, a), g.scritta.da, g.parte) : g;
     const luoghi = g => g.programma.filter(x => x.b), copertina = b => b.photo === route.photo;
     const con = (g, L) => ({ ...g, programma: tieni(g.programma, x => L.includes(x)) });
 
@@ -317,6 +332,7 @@
     const aPiedi = (b, letto) => b.car_free === false ? false : b.car_free && b.base === letto || scritti.some((g, i) => modo(g) === 'public' && g.programma.some((y, k, P) => y.b === b
       && (g.base === letto && !P.slice(k).some(z => z.l) || i && scritti[i - 1].base === letto && !P.slice(0, k).some(z => z.l))));
     function inserisci(g, j, x, s, data, o) {
+      x = nelGiorno(x, data);
       const nodi = [s.pos, ...luoghi(g).map(y => y.b.id), g.base], A = g.atterrato, P = g.programma;
       if (!nodi.some(p => (strada(p, x.b.id) ?? Infinity) <= vicino)) return null;
       const via = { data, parte: g.parte ?? min(F.wake), ...(A && { atterrato: true, guida: A.guida }) };
@@ -469,7 +485,7 @@
         if (bene.P === I) continue;
         const resta = male(bene.P), perche = I.flatMap(i => fermi(gg[i], i).filter((x, k, L) => !resta.includes(x) && !L.slice(0, k).some(y => x.l && y.l === x.l)).map(x => ({ x, quando: chiuso(cosa(x), piu(start, i)) })));
         scambi.push({ perche, giorni: bene.P.map((era, k) => ({ title: gg[era].title, era, i: I[k] })).filter(x => x.era !== x.i) });
-        const nuovi = [...gg]; bene.P.forEach((era, k) => { nuovi[I[k]] = gg[era]; }); gg = nuovi;
+        const nuovi = [...gg]; bene.P.forEach((era, k) => { nuovi[I[k]] = passato(gg[era], era, I[k]); }); gg = nuovi;
       }
       for (const { x, i } of chiuse(gg).filter(y => y.x.b)) {
         const g = gg[i], K = luoghi(g).filter(y => y !== x), estremo = !i || i === gg.length - 1;
@@ -497,14 +513,14 @@
       if (!diff) return [{ gg: scritti }];
       const a = vicina(IN), z = vicina(OUT), ult = scritti[scritti.length - 1], pen = scritti[scritti.length - 2];
       // Senza auto la corsa da e per l'aeroporto resta dov'è: il giorno in più è libero, nella stessa città
-      const dove = g => g.base || g === pen && D.bases[g.scritta.stato.pos]?.id;   // dopo l'ultima notte in treno, dove si arriva
-      const libero = (in_, k) => { const g = scritti[k], b = dove(g); return { in: in_, dove: b, gg: [...scritti.slice(0, k + 1), { title: `Un giorno in più ${prepA(nome(b))} ${nome(b)}`, art: g.art, base: b, kind: 'transfer', vehicle: g.vehicle, programma: [], i: -1, nuova: true, da: { pos: b, auto: false }, parte: scritti[k + 1].parte }, ...scritti.slice(k + 1)] }; };
+      const dove = g => g.base || g.i === pen.i && D.bases[g.scritta.stato.pos]?.id;   // dopo l'ultima notte in treno, dove si arriva
+      const libero = (in_, k) => { const W = riscritti(i => i > k ? i + 1 : i), g = W[k], b = dove(g); return { in: in_, dove: b, gg: [...W.slice(0, k + 1), { title: `Un giorno in più ${prepA(nome(b))} ${nome(b)}`, art: g.art, base: b, kind: 'transfer', vehicle: g.vehicle, programma: [], i: -1, nuova: true, da: { pos: b, auto: false }, parte: W[k + 1].parte }, ...W.slice(k + 1)] }; };
       const treno = [ult.programma.some(perVolo) && dove(pen), scritti[0].programma.some(daQui) && scritti[0].base];
       if (diff === 1) return [
         treno[0] ? libero('fine', scritti.length - 2) : z && { in: 'fine', dove: z, gg: [...scritti.slice(0, -1), { ...ult, base: z, nuova: true, kind: 'transfer', title: pen.base === z ? `Un giorno in più ${prepA(nome(z))} ${nome(z)}` : `Verso ${nome(z)}`, plan_b: undefined }, { title: 'Rientro da ' + porto(OUT).name, art: 'rientro', base: null, kind: 'departure', programma: [], i: scritti.length, nuova: true, da: { pos: z, auto: auto(ult) } }] },
-        treno[1] ? libero('inizio', 0) : a && scritti[0].base && { in: 'inizio', dove: a, gg: [{ title: `Arrivo e notte ${prepA(nome(a))} ${nome(a)}`, art: 'arrivo', base: a, kind: 'arrival', programma: [], i: -1, nuova: true }, { ...scritti[0], nuova: true, da: { pos: a, auto: true }, title: /arriv/i.test(scritti[0].title) ? `Verso ${nome(scritti[0].base)}` : scritti[0].title }, ...scritti.slice(1)] }
+        treno[1] ? libero('inizio', 0) : a && scritti[0].base && { in: 'inizio', dove: a, gg: (W => [{ title: `Arrivo e notte ${prepA(nome(a))} ${nome(a)}`, art: 'arrivo', base: a, kind: 'arrival', programma: [], i: -1, nuova: true }, { ...W[0], nuova: true, da: { pos: a, auto: true }, title: /arriv/i.test(W[0].title) ? `Verso ${nome(W[0].base)}` : W[0].title }, ...W.slice(1)])(riscritti(i => i + 1)) }
       ].filter(Boolean);
-      if (diff === -1) return scritti.flatMap((g, i) => i && i < scritti.length - 1 && g.base && g.base === scritti[i - 1].base && !g.keep && !luoghi(g).some(x => copertina(x.b)) ? [{ meno: g, gg: scritti.filter((_, j) => j !== i) }] : []);
+      if (diff === -1) return scritti.flatMap((g, i) => i && i < scritti.length - 1 && g.base && g.base === scritti[i - 1].base && !g.keep && !luoghi(g).some(x => copertina(x.b)) ? [{ meno: g, gg: riscritti(j => j > i ? j - 1 : j).filter((_, j) => j !== i) }] : []);
       return [];
     }
     // I mesi si guardano sulle date vere: con un giorno in più, o una tappa spostata, si può passare al mese dopo
@@ -727,6 +743,9 @@
     return { ...orari, fuori };
   }
 
-  const api = { adatta, tutte, insieme, fasce, elenco, chiuso, chiusure, fuso, salto, officina, sole, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, strade, MOTIVI };
+  // Chi legge oggi un orario trova ancora quello di prima: finché il nuovo non è in vigore, su una corsa di un giorno dopo si dice. '' = niente da dire
+  const orarioNuovo = (x, giorno) => { const [quando, prima] = x.cambio || []; return quando && giorno >= quando && new Date().toISOString().slice(0, 10) < quando ? `È l'orario nuovo, che vale ${con('dal', quando)} ${quando.slice(0, 4)}: fino ${con('al', piu(quando, -1))} si parte ${alle(min(prima))}.` : ''; };
+
+  const api = { adatta, nelGiorno, conDate, oraDetta, orarioNuovo, tutte, insieme, fasce, elenco, chiuso, chiusure, fuso, salto, officina, sole, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, strade, MOTIVI };
   if (typeof module === 'object') module.exports = api; else root.Voli = api;
 })(this);

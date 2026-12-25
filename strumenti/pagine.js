@@ -41,7 +41,7 @@ const indirizzoDi = (D, route) => `${CARTELLA}/${D.id}/${route ? route.id.replac
 function prepara(route, D, tempi, regole) {
   const vicino = regole.limits.local_min, K = regole.matching.costs, r = C.prezza(route, D, tempi, vicino);
   // Il viaggio com'è scritto, con tutte le tappe: una pagina non sa in che mese si parte. Quelle che non vanno bene tutto l'anno lo dicono
-  const giorni = route.days.map(d => ({ ...d, programma: d.stops.map(s => s.link ? { l: D.links[s.link], at: s.at, back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block], at: s.at }) }));
+  const giorni = route.days.map(d => ({ ...d, programma: d.stops.map(s => A.riga(s, D)) }));
   const tappe = unici(giorni.flatMap(d => d.programma.map(x => x.b).filter(Boolean))), passaggi = unici(giorni.flatMap(d => d.programma.map(x => x.l).filter(Boolean)));
   const mesi = inFila(route.months).map(m => {
     // Il costo del mese conta solo le tappe che in quel mese si possono fare, come nell'app
@@ -171,9 +171,9 @@ function paginaViaggio(v, S, sito) {
   const quando = b => { const L = route.months.filter(m => b.months.includes(m)); return L.length < route.months.length ? `Solo ${neiMesi(L)}.` : ''; };
   const eur = x => x.cost_eur == null ? 'prezzo da verificare' : x.cost_eur ? '~' + x.cost_eur.toLocaleString('it-IT') + ' €' : 'gratis';
   const viste2 = new Set(), ancora = b => { const x = viste2.has(b.id); viste2.add(b.id); return x ? '' : ` id="${esc(b.id)}"`; };
-  const tappa = ({ b, at }) => `<li${ancora(b)}><h4>${esc(b.name)}</h4><p class="dati">${[at && 'ore ' + at, 'circa ' + ore(b.duration_h), eur(b), b.optional && 'facoltativa', misto && A.LIVELLI[b.level].toLowerCase().replace('daniele', 'Daniele')].filter(Boolean).map(esc).join(' · ')}</p>
+  const tappa = ({ b, at, cambio }) => `<li${ancora(b)}><h4>${esc(b.name)}</h4><p class="dati">${[Voli.oraDetta({ at, cambio }), 'circa ' + ore(b.duration_h), eur(b), b.optional && 'facoltativa', misto && A.LIVELLI[b.level].toLowerCase().replace('daniele', 'Daniele')].filter(Boolean).map(esc).join(' · ')}</p>
 <p>${esc(b.text)}${quando(b) ? ` <b>${esc(quando(b))}</b>` : ''}</p>${b.optional && b.alternative ? `<p class="meno"><b>In alternativa:</b> ${esc(b.alternative)}</p>` : ''}${Voli.chiusure(b) ? `<p class="meno">${esc(Voli.chiusure(b))}.</p>` : ''}${b.warning ? `<p class="meno avviso"><b>Attenzione:</b> ${esc(b.warning)}</p>` : ''}</li>`;
-  const passaggio = x => `<li class="passaggio"><h4>${esc(A.nomePassaggio(D, x))}</h4><p class="dati">${[x.at && 'ore ' + x.at, 'circa ' + ore(x.l.hours), C.biglietto(x.l), x.l.overnight && 'di notte'].filter(Boolean).map(esc).join(' · ')}</p>${C.salita(x) ? `<p>Si sale qui: ${esc(C.salita(x).name)}.</p>` : ''}${x.l.text ? `<p>${esc(x.l.text)}</p>` : ''}${x.new_car ? '<p class="meno">All\'arrivo si prende un\'altra auto a noleggio.</p>' : ''}${Voli.chiusure(x.l) ? `<p class="meno">${esc(Voli.chiusure(x.l))}.</p>` : ''}${x.l.warning ? `<p class="meno avviso"><b>Attenzione:</b> ${esc(x.l.warning)}</p>` : ''}</li>`;
+  const passaggio = x => `<li class="passaggio"><h4>${esc(A.nomePassaggio(D, x))}</h4><p class="dati">${[Voli.oraDetta(x), 'circa ' + ore(x.l.hours), C.biglietto(x.l), x.l.overnight && 'di notte'].filter(Boolean).map(esc).join(' · ')}</p>${C.salita(x) ? `<p>Si sale qui: ${esc(C.salita(x).name)}.</p>` : ''}${x.l.text ? `<p>${esc(x.l.text)}</p>` : ''}${x.new_car ? '<p class="meno">All\'arrivo si prende un\'altra auto a noleggio.</p>' : ''}${Voli.chiusure(x.l) ? `<p class="meno">${esc(Voli.chiusure(x.l))}.</p>` : ''}${x.l.warning ? `<p class="meno avviso"><b>Attenzione:</b> ${esc(x.l.warning)}</p>` : ''}</li>`;
   const giorno = (d, i) => {
     const b = d.base && D.bases[d.base], g = guida[i], riga = [g.h && C.guidaTesto(g.h) + ' di guida', g.h && Math.round(g.km) && num(Math.round(g.km)) + ' km', b ? `notte ${A.prepA(b.name)} ${b.name}` : d.programma.some(x => x.l?.overnight) && 'notte in viaggio'].filter(Boolean);
     return `<section class="giorno" id="giorno-${i + 1}"><h3><span>Giorno ${i + 1}</span> ${esc(d.title)}</h3>${riga.length ? `<p class="dati">${riga.map(esc).join(' · ')}</p>` : ''}
