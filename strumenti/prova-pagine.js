@@ -210,7 +210,8 @@ const server = http.createServer((q, r) => {
     pagina('La mappa prima di creare il viaggio, per ogni viaggio', '#mete', '.posti .prop', { async poi(p, visto) {
       for (const x of POSTI.flatMap(D => D.routes)) {
         await p.evaluate(h => { location.hash = h; }, 'scheda-' + x.id); await p.locator('.ptx h2', { hasText: x.name }).waitFor(); await p.locator('.vmap svg').waitFor();
-        const senza = await p.evaluate(() => { const T = [...document.querySelectorAll('.vmap text')].map(t => t.textContent), dorme = [...document.querySelectorAll('.pday small')].map(s => s.textContent.match(/notte (?:ad?|in) (.+)$/)?.[1]).filter(Boolean); return dorme.filter(n => !T.includes(n.split(' /')[0])); });
+        const senza = await p.evaluate(() => { const T = [...document.querySelectorAll('.vmap text')].map(t => t.textContent), dorme = [...document.querySelectorAll('.pday small')].map(s => s.textContent.match(/notte (?:ad?|in) (.+)$/)?.[1]).filter(n => n && n !== 'viaggio');   // "notte in viaggio": sul treno, non in un posto
+          return dorme.filter(n => !T.includes(n.split(' /')[0])); });
         const f = await fuori(p, '.vmap svg'), i = x.days.findIndex(g => g.stops.length), aperti = await p.locator('.pday').evaluateAll(L => L.flatMap((g, i) => g.open ? [i] : []));
         if (senza.length || f.length || aperti.join() !== String(Math.max(0, i)) || await largo(p)) visto[x.id] = { senza, f, aperti };
       }

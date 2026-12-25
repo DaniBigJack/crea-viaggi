@@ -6,8 +6,10 @@
   // Appena aperta (o riportata in primo piano) l'app si aggiorna da sola; dopo, chiede con la barra "Aggiorna"
   const fresh = () => Date.now() - opened < 20000;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (nuova) { nuova = false; return; } if (!refreshing) { refreshing = true; location.reload(); } });
+  // Un secondo dopo, mai nel momento in cui la versione nuova è pronta: a chi lo chiede subito Chrome a volte non dà mai il cambio (28 volte su 52, contro 0 su 48 aspettando anche solo 0,3 secondi), e si resta sulla vecchia
+  const cambia = w => setTimeout(() => w.postMessage('aggiorna'), 1000);
   function banner(w) {
-    if (fresh()) { w.postMessage('aggiorna'); return; }
+    if (fresh()) { cambia(w); return; }
     if (document.getElementById('upd')) return;
     const d = document.createElement('div');
     d.id = 'upd'; d.className = 'upd'; d.setAttribute('role', 'status');
@@ -54,7 +56,7 @@
         if (sito && io === sito) return 'ok';
         opened = Date.now(); await check();
         for (let i = 0; i < 20 && reg.installing; i++) await pausa(500);
-        if (reg.waiting) { refreshing = false; reg.waiting.postMessage('aggiorna'); return 'aggiorno'; }
+        if (reg.waiting) { refreshing = false; cambia(reg.waiting); return 'aggiorno'; }
         if (!sito) return 'offline';
         const k = await caches.keys(); await Promise.all(k.filter(x => /^creaviaggi-[0-9a-f]{10}$/.test(x)).map(x => caches.delete(x)));
         await check(); await pausa(1500); location.reload(); return 'aggiorno';
