@@ -229,9 +229,10 @@
         134.8134
       ],
       "bed": {"eur": 171, "sources": ["https://tabilane.com/kinosaki-onsen-complete-guide", "https://japanactivity.com/where-to-stay-in-kinosaki-onsen"], "checked_at": "2026-12-24"},
+      "book_opens_days": 90,
       "sleep": {
         "area": "In paese, in un ryokan",
-        "why": "Chi dorme in una locanda del paese ha di solito l'ingresso gratuito ai bagni pubblici e gira in yukata. La cena, con tanti piccoli piatti, è quasi sempre compresa nel prezzo.",
+        "why": "Chi dorme in una locanda del paese ha di solito l'ingresso gratuito ai bagni pubblici e gira in yukata. La cena, con tanti piccoli piatti, è quasi sempre compresa nel prezzo. Sul sito del paese le camere nuove escono di solito tre o quattro mesi prima.",
         "avoid": null,
         "busy": [
           12,
@@ -322,7 +323,7 @@
       "ll": [
         33.8405,
         135.7737
-      ],
+      ], "book_days_before": 180,
       "bed": {"eur": 53, "sources": ["https://www.thebrokebackpacker.com/kumano-kodo-trail/", "https://nomadinjapan.com/kumano-kodo-cost/"], "checked_at": "2026-12-24"},
       "sleep": {
         "area": "Hongu o i villaggi termali vicini: Yunomine, Kawayu, Wataze",
@@ -336,7 +337,7 @@
         ],
         "search": "Hongu, Tanabe, Wakayama, Giappone",
         "sources": [
-          "https://www.tb-kumano.jp/en/places/hongu/",
+          "https://www.tb-kumano.jp/en/?p=10810", "https://www.tb-kumano.jp/en/places/hongu/",
           "https://www.tb-kumano.jp/en/places/yunomine/",
           "https://www.tb-kumano.jp/en/kumano-kodo/tips/"
         ],

@@ -8,8 +8,8 @@ const FILES = __FILES__;
 const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js', './esperimenti.js', './esperimenti.css', './art.js', './abbina.js', './componi.js', './costi.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './dettagli.js', './crea.js', './scena.js', './chiedi.js', './catalogo/sommario.json'];
 
 self.addEventListener('install', e => {
-  // cache: 'reload' = sempre dal server. Si fallisce solo se manca un file indispensabile
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(u => c.add(new Request(u, { cache: 'reload' })).then(() => null, () => u))))
+  // cache: 'no-cache' = si chiede sempre al server, ma un file appena scaricato dalla pagina e non cambiato non si scarica due volte. Si fallisce solo se manca un file indispensabile
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(u => c.add(new Request(u, { cache: 'no-cache' })).then(() => null, () => u))))
     .then(miss => { const bad = miss.filter(u => u && CORE.includes(u)); if (bad.length) throw new Error('mancano ' + bad.join(', ')); }));
 });
 self.addEventListener('activate', e => {
@@ -45,8 +45,9 @@ self.addEventListener('fetch', e => {
   if (url.hostname === 'tiles.openfreemap.org' || (url.hostname === 's3.amazonaws.com' && p.startsWith('/elevation-tiles-prod/'))) return e.respondWith(conCache('creaviaggi-map', req, { aggiorna: true, dopo: trimMap }));
   if (url.origin !== location.origin) return;
   if (p.includes('/vendor/')) return e.respondWith(conCache('creaviaggi-lib', req));
-  if (/\/catalogo\/[^/]+\/img\//.test(p)) return e.respondWith(conCache('creaviaggi-img', req));
+  if (/\/(catalogo\/[^/]+\/img|foto\/[^/]+)\//.test(p)) return e.respondWith(conCache('creaviaggi-img', req));
   if (/\/catalogo\/[^/]+\/[^/]+$/.test(p)) return e.respondWith(destinazione(req));   // una destinazione si salva quando la si apre
+  if (p.startsWith(new URL('viaggi/', registration.scope).pathname)) return;   // le pagine per Google (strumenti/pagine.js) non sono l'app: vengono sempre dalla rete
   if (req.mode === 'navigate') return e.respondWith(caches.match('./index.html', { cacheName: CACHE }).then(r => r || fetch(req)));
   e.respondWith(caches.match(req, { cacheName: CACHE, ignoreSearch: true }).then(r => r || fetch(req)));
 });

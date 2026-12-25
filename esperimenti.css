@@ -30,7 +30,7 @@ html.bg-diario body{background-color:var(--bg);background-image:linear-gradient(
 
 /* ——— 2. IL LIBRO DELLE SAGHE ——— */
 /* mentre il libro è aperto, l'app sotto non si disegna (niente trailer o aurora che lavorano di nascosto) */
-html.esp-book main,html.esp-book header,html.esp-book nav.tabs,html.esp-book .guestbar,html.esp-book #espbg{visibility:hidden}
+html.esp-book .salta,html.esp-book main,html.esp-book header,html.esp-book nav.tabs,html.esp-book .guestbar,html.esp-book #espbg{visibility:hidden}
 html.esp-book #espbg canvas{display:none}
 .carve{display:block;overflow:visible;margin:0 auto}
 /* scheda d'ingresso (Oggi e Scopri) */
