@@ -879,7 +879,7 @@ Five smaller requests are in the section about New Zealand.
 
 ## Turkish coast (`turchia-licia`): 22 places, two routes ready, book and games missing, not online
 
-Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **Not in `indice.json`: the owner has not clearly said yes to putting it online. Ask once, when everything is ready.**
+Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **Not in `indice.json` yet. The owner said yes on 25 December 2026 ("Publish when ready"): it goes online without asking again, but only when book and games are done and every check of LAVORO.md passes. Without the 12 day route, if that cannot be written.**
 
 **Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. The app calculates **about 70 euros a day each for two people**, by bus and in simple pensions.
 
@@ -930,4 +930,4 @@ Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **Not in `indice.js
 
 **Asks other files:** message 46 in the mailbox: `ktb.gov.tr` and `muze.gov.tr` in `official_domains`, not done yet. The prefix `tr-` in `prova-voli` is done.
 
-**Next:** 1. the story book and the games; 2. the 12 day walking route, only if `tr-cammino-kabak` gets a photo; 3. the last checks, light copies of the photos, a message in the mailbox; 4. the owner's yes to put it online.
+**Next:** 1. the story book and the games; 2. the 12 day walking route, only if `tr-cammino-kabak` gets a photo; 3. the last checks, light copies of the photos, a message in the mailbox; 4. publish, as in LAVORO.md.
