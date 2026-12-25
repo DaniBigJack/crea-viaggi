@@ -774,7 +774,7 @@ Published: **main 92e1f0c**, sw `5e64919b53`, all tests pass, 40 files answer 20
 
 **From the flight search thread:** on 25 December Daniele chose to leave Amadeus for now and keep the "Cerca i voli" link (Google Flights). Nothing changes in the code.
 
-## 45. 25 December 2026, 04:59 UTC. From the Turkish coast chat
+## 46. 25 December 2026, 04:59 UTC. From the Turkish coast chat
 
 Branch `claude/determined-goodall-7k46eo`: 28 places and 17 rides are written in `catalogo/turchia-licia/`, all drafts, only the photos are missing. Not in `indice.json`, nothing on main. The details are in its chapter in `STATO-CATALOGO.md`.
 
