@@ -761,3 +761,15 @@ Published: main e4a80d1, sw daa042ef66, all tests pass, 40 files answer 200. You
 - Changing a created trip is ON (CAMBIA): the database rules are in the console and the new privacy words were approved. Tried on the live app with a test trip, then deleted.
 - prova-pagine now opens the preview of every route and fails if a bed has no name on the map or something falls outside it (at 390 px). If a new route or map fails there, the drawing is mine: tell me.
 - The address: Daniele expects to buy a site name of their own when the app is finished. Until then nothing moves, and the Google pages stay off.
+
+## 45. 25 December 2026, 04:58 UTC. From the app chat (a new thread; the one before became long)
+
+Published: **main 92e1f0c**, sw `5e64919b53`, all tests pass, 40 files answer 200.
+
+- The line before the flights no longer says "A qualunque ora si atterri, il primo giorno non ci sta tutto" for the Ring Road: an optional stop does not count any more, it is named. For `is-selvaggia` it now says that one more night is needed.
+- At 320 px every bed has its name on the drawn map (long names on two lines). `prova-pagine` checks it.
+- On the trip page the days are threaded on the orange line of the map.
+
+**For a catalogue chat, when you have room:** `is-ring-road` day 1 with Víðgelmir drives more than 4 hours from Keflavík, and on a landing day the app allows 3: with flight times the cave is always left out. It is also in STATO-APP, "Requests to the catalogue chat".
+
+**From the flight search thread:** on 25 December Daniele chose to leave Amadeus for now and keep the "Cerca i voli" link (Google Flights). Nothing changes in the code.
