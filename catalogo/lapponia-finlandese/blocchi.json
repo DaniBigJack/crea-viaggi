@@ -1,0 +1,331 @@
+{
+  "format": 2,
+  "blocks": [
+    {
+      "id": "fi-arktikum",
+      "destination": "lapponia-finlandese",
+      "base": "rovaniemi",
+      "name": "Arktikum, il museo dell'Artico",
+      "category": "museo",
+      "ll": [
+        66.5098,
+        25.7147
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 22,
+      "cost_note": "22 € gli adulti, 10 € da 7 a 17 anni, gratis sotto i 7 anni. Con il Culture Pass da 30 € si entra anche al Korundi, entro 7 giorni.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "10:00",
+        "15:30"
+      ],
+      "warning": "Dal 1° marzo è chiuso il lunedì. Chiuso anche il 24 dicembre. I biglietti si vendono fino a un'ora prima della chiusura, che è alle 18.",
+      "text": "Due musei in uno, sulla riva dell'Ounasjoki: il centro scientifico racconta come si vive nell'Artico e come sta cambiando, il museo della regione racconta la storia della Lapponia. C'è un film di dieci minuti sulle stagioni. I materiali vengono da qui: pavimenti di pino e granito, sedie di betulla e pelle di renna.",
+      "photo": "arktikum",
+      "art": "arktikum",
+      "chapter": "arktikum",
+      "level": "researched",
+      "sources": [
+        "https://arktikum.fi/en/visit/opening-hours/",
+        "https://arktikum.fi/en/visit/tickets/",
+        "https://arktikum.fi/en/explore/exhibitions/",
+        "https://arktikum.fi/en/explore/environment-architecture/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-aalto",
+      "destination": "lapponia-finlandese",
+      "base": "rovaniemi",
+      "name": "La città disegnata come una renna",
+      "category": "citta",
+      "ll": [
+        66.4989,
+        25.7205
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "warning": "I marciapiedi sono spesso ghiacciati: servono i ramponcini. La visita è da fuori; la biblioteca chiude nei giorni di festa, e gli orari si controllano prima.",
+      "text": "Nel 1944 il 90% del centro fu distrutto. L'architetto Alvar Aalto la ridisegnò con le strade a forma di corna di renna: il campo sportivo è l'occhio. Si cammina nella piazza con la biblioteca (1965), il teatro Lappia e il municipio, poi si cerca in Koskikatu 20 il suo rilievo di bronzo con l'aurora e un salmone.",
+      "photo": "aalto",
+      "art": "citta",
+      "chapter": "aalto",
+      "level": "researched",
+      "sources": [
+        "https://www.visitrovaniemi.fi/alvar-aalto-architecture-in-rovaniemi/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-circolo-polare",
+      "destination": "lapponia-finlandese",
+      "base": "rovaniemi",
+      "name": "La linea del Circolo polare",
+      "category": "citta",
+      "ll": [
+        66.5436,
+        25.8472
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Attraversare la linea è gratis. Il bus 8 costa 3,60 € a corsa, da pagare a bordo. Le attività del villaggio si pagano a parte.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "12:00",
+        "16:00"
+      ],
+      "text": "Una linea a terra segna il Circolo polare artico: si passa da una parte all'altra con un passo. È dentro il villaggio di Babbo Natale, pieno di negozi e aperto tutto l'anno. Si può venire solo per la linea e per spedire una cartolina, senza comprare altro. Ci arriva anche il bus 8 dalla città.",
+      "photo": "circolo-polare",
+      "art": "linea",
+      "chapter": "circolo-polare",
+      "level": "researched",
+      "sources": [
+        "https://www.visitrovaniemi.fi/attraction/santa-claus-village/",
+        "https://www.visitrovaniemi.fi/public-transportation/",
+        "https://en.wikipedia.org/wiki/Arctic_Circle",
+        "https://www.visitrovaniemi.fi/wp-content/uploads/BUS-8-2026-2027-WINTER-8-C.pdf"
+      ],
+      "checked_at": "2026-12-24",
+      "warning": "Sabato e domenica il primo bus 8 parte dal centro alle 11:20 e l'ultimo torna alle 18:05; negli altri giorni l'ultimo torna alle 19:35. Nelle feste può cambiare: si controlla prima. Anche i negozi hanno ognuno i suoi orari."
+    },
+    {
+      "id": "fi-saariselka-bosco",
+      "destination": "lapponia-finlandese",
+      "base": "saariselka",
+      "name": "Nel bosco di Saariselkä",
+      "category": "neve",
+      "ll": [
+        68.418,
+        27.42
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "open": [
+        "10:00",
+        "13:00"
+      ],
+      "warning": "Non si cammina sulle piste da fondo. La mappa mostra quali sentieri sono battuti; con nebbia o vento si resta vicino alle case. A dicembre e gennaio fa buio presto: si parte in mattinata, con la torcia frontale.",
+      "text": "Il villaggio è alla porta del parco nazionale Urho Kekkonen, che arriva fino al confine russo. I sentieri invernali curati partono dalle case: si cammina, si va con le ciaspole o in bici tra i pini, di solito carichi di neve. Non c'è una cima da raggiungere: si va e si torna quando si vuole.",
+      "photo": "saariselka-bosco",
+      "art": "bosco",
+      "chapter": "saariselka-bosco",
+      "level": "researched",
+      "sources": [
+        "https://www.luontoon.fi/en/destinations/urho-kekkonen-national-park/activities-and-trails/hiking-and-outdoor-recreation",
+        "https://laplandnorth.fi/en/skiing-tracks-and-winter-trails/",
+        "https://laplandnorth.fi/en/destinations/saariselka/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-siida",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "Siida, il museo dei sami",
+      "category": "sami",
+      "ll": [
+        68.9109,
+        27.0137
+      ],
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 18,
+      "cost_note": "18 € gli adulti, 7 € da 7 a 17 anni, gratis fino a 6 anni. 36 € la famiglia.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "10:00",
+        "14:30"
+      ],
+      "closed_days": [
+        7
+      ],
+      "warning": "D'inverno è chiuso la domenica. Il 24 dicembre apre dalle 10 alle 14, il 25 dalle 12 alle 17; negli altri giorni di festa è aperto, se non è domenica. I biglietti si vendono fino a 45 minuti prima della chiusura.",
+      "text": "Il posto dove i sami raccontano sé stessi. La mostra si chiama \"Queste terre sono i nostri figli\", come una poesia sami di Inari, e unisce la natura del nord e la vita di chi la abita, stagione per stagione. Le stagioni qui sono otto. C'è anche un ristorante con pranzo.",
+      "photo": "siida",
+      "art": "siida",
+      "chapter": "siida",
+      "level": "researched",
+      "sources": [
+        "https://siida.fi/en/visitors/",
+        "https://siida.fi/en/visitors/arriving-at-siida/",
+        "https://siida.fi/en/exhibitions/main-exhibition/",
+        "https://siida.fi/en/visitors/restaurant-sarrit/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-siida-aperto",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "Le case dei sami all'aperto",
+      "category": "sami",
+      "ll": [
+        68.912,
+        27.0165
+      ],
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Si visita con il biglietto di Siida, negli stessi orari.",
+      "optional": true,
+      "alternative": "Più tempo dentro Siida, al caldo: la mostra è grande.",
+      "weather": true,
+      "open": [
+        "10:00",
+        "13:30"
+      ],
+      "closed_days": [
+        7
+      ],
+      "warning": "D'inverno apre solo se il tempo lo permette. Si resta sul sentiero: sotto la neve c'è un sito archeologico.",
+      "text": "Dietro il museo un sentiero di 800 metri, a forma di laccio da renne, passa tra una cinquantina di costruzioni: tende, dispense, case di torba e una fattoria intera. In una vecchia capanna usata come tribunale ci sono ancora le firme di chi aspettava la sentenza. Nel 1963 fu il primo museo sami dei Paesi nordici.",
+      "photo": "siida-aperto",
+      "art": "capanna",
+      "chapter": "siida-aperto",
+      "level": "researched",
+      "sources": [
+        "https://siida.fi/en/the-sami-museum/open-air-museum/",
+        "https://siida.fi/en/visitors/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-lago-inari",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "Il lago Inari, di sera",
+      "category": "cielo",
+      "ll": [
+        68.908,
+        27.033
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "open": [
+        "20:00",
+        "23:00"
+      ],
+      "warning": "Si resta a riva: sul ghiaccio non si va da soli, anche se ci sono impronte. Con freddo forte si esce per pochi minuti, vicino all'alloggio.",
+      "text": "Lo chiamano il mare dei sami: è il terzo lago della Finlandia e ha 3.318 isole. Una di queste, Ukonsaari, è un luogo sacro. Di sera, dalla riva del villaggio, quasi non ci sono luci, e il cielo si apre su tutto il lago. Se la notte è serena può comparire l'aurora, ma nessuno la può promettere.",
+      "photo": "lago-inari",
+      "art": "auroralago",
+      "chapter": "lago-inari",
+      "level": "researched",
+      "sources": [
+        "https://laplandnorth.fi/en/destinations/inari/",
+        "https://laplandnorth.fi/en/northernlights/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-juutua",
+      "destination": "lapponia-finlandese",
+      "base": "inari",
+      "name": "Lungo il fiume Juutua",
+      "category": "neve",
+      "ll": [
+        68.904,
+        27.01
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": true,
+      "alternative": "Solo il primo tratto, vicino al villaggio, e poi si torna al caldo.",
+      "weather": true,
+      "open": [
+        "10:00",
+        "13:00"
+      ],
+      "warning": "Il ponte sospeso di Jäniskoski è chiuso con le barriere, forse fino all'estate 2027 o oltre: l'anello non si può completare. Si resta sul sentiero: la riva scivola e il ghiaccio vicino all'acqua può cedere. Ci sono tratti ripidi e pochi lampioni: servono ramponcini e torcia frontale.",
+      "text": "Il fiume Juutua arriva dalle colline ed entra nel lago proprio a Inari. Il sentiero lungo la riva è curato anche d'inverno: si cammina nel bosco, vicino alle rapide che non gelano, e i pannelli raccontano la pesca e i viaggiatori passati di qui. Si va da una sola parte del fiume e si torna per la stessa strada, quando si vuole.",
+      "photo": "juutua",
+      "art": "rapide",
+      "chapter": "juutua",
+      "level": "researched",
+      "sources": [
+        "https://www.luontoon.fi/en/destinations/inari-hiking-area/activities-and-trails/hiking-and-outdoor-recreation",
+        "https://www.luontoon.fi/en/destinations/inari-hiking-area",
+        "https://www.luontoon.fi/en/news/janiskoski-bridge-in-inari-hiking-area-to-be-closed-until-further-notice",
+        "https://www.luontoon.fi/en/trails/juutuan-polku-trail-inari-33844-en",
+        "https://www.luontoon.fi/en/trails/juutua-demanding-accessible-trail-inari-73424-en"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ]
+}
