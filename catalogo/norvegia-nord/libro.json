@@ -1,0 +1,253 @@
+{
+  "format": 2,
+  "style": "no",
+  "cover": [
+    "Il libro del grande Nord",
+    "Storie e curiosità della Norvegia oltre il Circolo polare, un capitolo per luogo."
+  ],
+  "animal": {
+    "k": "pulcinella",
+    "testo": "Sul retro del libro, la pulcinella di mare: d'estate fa il nido a Bleiksøya, un'isola a forma di piramide davanti ad Andøya. Oggi ce ne sono molte meno di un tempo."
+  },
+  "plates": {
+    "svolvaer": [
+      "porto",
+      0
+    ],
+    "trollfjord": [
+      "stretto",
+      0,
+      "ship"
+    ],
+    "kabelvag": [
+      "porto",
+      1
+    ],
+    "chiesa-vagan": [
+      "chiesa",
+      1,
+      "church"
+    ],
+    "henningsvaer": [
+      "ponte",
+      0
+    ],
+    "gimsoya": [
+      "ponte",
+      1
+    ],
+    "austnesfjorden": [
+      "chiesa",
+      0,
+      "church"
+    ],
+    "haukland": [
+      "spiaggia",
+      0
+    ],
+    "hamnoy": [
+      "rorbu",
+      0
+    ],
+    "reine": [
+      "rorbu",
+      1
+    ],
+    "aa": [
+      "lago",
+      0
+    ],
+    "trondenes": [
+      "chiesa",
+      1,
+      "church"
+    ],
+    "harstad-porto": [
+      "porto",
+      0
+    ],
+    "ersfjord": [
+      "spiaggia",
+      1
+    ],
+    "husoy": [
+      "isola",
+      0
+    ],
+    "sommaroy": [
+      "spiaggia",
+      0
+    ],
+    "funivia-tromso": [
+      "cabina",
+      0,
+      "cable"
+    ],
+    "cattedrale-artica": [
+      "cattedrale",
+      0
+    ],
+    "museo-polare": [
+      "molo",
+      0,
+      "ship"
+    ],
+    "polaria": [
+      "molo",
+      1
+    ],
+    "storgata": [
+      "citta",
+      0,
+      "church"
+    ],
+    "aurora": [
+      "aurora",
+      0
+    ],
+    "orto-botanico": [
+      "citta",
+      1
+    ]
+  },
+  "chapters": {
+    "svolvaer": {
+      "t": "Il porto tra le montagne",
+      "s": "A Svolvær le montagne cominciano dove finiscono le case. Da qui partono i battelli per il Trollfjord e per vedere gli uccelli di mare, e qui arrivano le navi della costa. In mezzo al paese c'è un piccolo parco di sculture, sempre aperto, con una copia in miniatura della «capra», la roccia a due punte che si vede sopra i tetti.",
+      "f": "Con 4.500 abitanti è il paese più grande delle Lofoten: tutto si raggiunge a piedi.",
+      "checked": true
+    },
+    "trollfjord": {
+      "t": "La nave che gira su se stessa",
+      "s": "Il Trollfjord è così stretto che, quando ci entra una nave della linea costiera, tutti salgono sul ponte a guardare. Arrivata in fondo non può fare una curva: quasi tutte devono girare in tre manovre, come un'auto in un vicolo. Sopra la testa ci sono solo roccia, cascate e cielo.",
+      "f": "In primavera la navigazione è vietata, perché dalle pareti possono cadere sassi.",
+      "checked": true
+    },
+    "kabelvag": {
+      "t": "La città scomparsa",
+      "s": "Mille anni fa, poco lontano da qui, c'era Vágar: la prima città del nord della Norvegia. Viveva di merluzzo. Ogni inverno arrivavano barche da tutta la costa, e il pesce seccato al vento partiva verso il sud dell'Europa. Verso il 1400 la città si svuotò; restarono il villaggio, la chiesa e la pesca.",
+      "f": "Secondo le saghe, a Vágar c'era una specie di città già diversi secoli prima del re Øystein, che nel XII secolo vi fece costruire una chiesa e un ostello per i pescatori.",
+      "checked": true
+    },
+    "chiesa-vagan": {
+      "t": "Una cattedrale per i pescatori",
+      "s": "Perché una chiesa da 1.200 posti in un villaggio così piccolo? Perché d'inverno, quando il merluzzo arrivava alle Lofoten, arrivavano anche migliaia di pescatori. La chiesa del 1898 è tutta di legno ed è una delle costruzioni di legno più grandi del nord della Norvegia.",
+      "f": "Qui, nel 1814, si votò per scegliere chi avrebbe scritto la Costituzione norvegese.",
+      "checked": true
+    },
+    "henningsvaer": {
+      "t": "Un campo da calcio nel mare",
+      "s": "Henningsvær è un villaggio di 507 abitanti appoggiato su isolette unite dai ponti. Dove finiscono le case, gli scogli lasciano spazio a un rettangolo verde: il campo da calcio. Dal basso è un campo come tanti. Dall'alto, con il mare da ogni lato, è diventato famoso in tutto il mondo.",
+      "f": "Il nome vuol dire «villaggio di pescatori di Henning» ed è scritto per la prima volta nel 1567.",
+      "checked": true
+    },
+    "gimsoya": {
+      "t": "Il masso che non è un masso",
+      "s": "Accanto al ponte sul Gimsøystraumen c'è qualcosa che sembra un masso lasciato lì dall'era glaciale. È invece un piccolo edificio dell'area di sosta, disegnato proprio per somigliare a una pietra portata dal ghiaccio. Intorno, il braccio di mare continua per 18 chilometri.",
+      "f": "Lungo la stessa strada, al lago Gårdsvatnet, tre torri alte 6 metri e mezzo servono a guardare gli uccelli.",
+      "checked": true
+    },
+    "austnesfjorden": {
+      "t": "La chiesetta in mezzo al fiordo",
+      "s": "Dal punto panoramico di Austneset si vede una lingua di terra bassa che entra nell'acqua. In cima, tutta sola, c'è la piccola chiesa di Sildpollnes. Le montagne intorno sono così grandi che sembra un giocattolo dimenticato sul tappeto.",
+      "f": "La passerella di legno porta fino in cima ad Austneset: pochi passi, e una delle viste più belle della E10.",
+      "checked": true
+    },
+    "haukland": {
+      "t": "La sabbia più bella di Norvegia",
+      "s": "Chi pensa che al Nord ci siano solo scogli, a Haukland cambia idea: sabbia chiara, acqua verde e montagne che scendono fino alla riva. Un giornale norvegese l'ha messa al primo posto fra tutte le spiagge del Paese. Poi si tocca l'acqua, e ci si ricorda di essere oltre il Circolo polare.",
+      "f": "La spiaggia vicina, Utakleiv, è stata scelta dal Times di Londra come la più romantica d'Europa.",
+      "checked": true
+    },
+    "hamnoy": {
+      "t": "Case con i piedi nell'acqua",
+      "s": "Le rorbu sono le casette dei pescatori: legno, colore rosso e pali piantati tra gli scogli. Servivano a chi arrivava per la stagione del merluzzo, con la barca legata sotto casa. Oggi in molte dormono i viaggiatori, e al mattino si sentono ancora i gabbiani e l'acqua sotto il pavimento.",
+      "f": "Negli inverni di pesca, dopo la stagione, tonnellate di merluzzo restano appese a seccare sulle rastrelliere di legno.",
+      "checked": true
+    },
+    "reine": {
+      "t": "Il villaggio delle cartoline",
+      "s": "Reine commercia con il mare dal 1743. Nel dicembre del 1941 una parte del villaggio fu bruciata dai tedeschi, per vendetta dopo un'incursione inglese. Fu ricostruito, e alla fine degli anni Settanta la rivista più letta del Paese lo scelse come il villaggio più bello della Norvegia.",
+      "f": "Gli abitanti sono 297: d'estate i visitatori sono molti di più.",
+      "checked": true
+    },
+    "aa": {
+      "t": "La fine dell'alfabeto",
+      "s": "La Å è l'ultima lettera dell'alfabeto norvegese, e il villaggio di Å è l'ultimo della strada. Il nome vuol dire semplicemente «ruscello». Dopo le ultime case ci sono solo un lago, le montagne e il mare, dove due volte al giorno si forma una corrente fortissima: il Moskstraumen, il Maelstrom dei romanzi.",
+      "f": "Un mercante veneziano, Pietro Querini, naufragò su queste isole nel 1432. Restò tre mesi con i pescatori e si dice che portò lo stoccafisso in Italia.",
+      "checked": true
+    },
+    "trondenes": {
+      "t": "La pietra più a nord",
+      "s": "Sulla penisola di Trondenes c'erano chiese di legno già nel 1100. Quella di pietra, bianca con il tetto rosso, fu finita verso il 1440 ed è l'edificio medievale più a nord del mondo ancora in piedi. Prima ancora, qui comandavano i capi vichinghi.",
+      "f": "Dal centro di Harstad ci si arriva anche a piedi, in circa tre quarti d'ora, lungo il mare.",
+      "checked": true
+    },
+    "harstad-porto": {
+      "t": "La vela d'acqua",
+      "s": "Nel porto di Harstad l'acqua disegna una vela: è la fontana Selsbanes Seil, dedicata ad Asbjørn Selsbane, un vichingo di queste parti. La piazza accanto porta il nome di Rikard Kaarbø, che fece nascere la città. Intorno ci sono ancora i palazzi del primo Novecento.",
+      "f": "Nei mesi bui la fontana si illumina con i colori dell'aurora.",
+      "checked": true
+    },
+    "ersfjord": {
+      "t": "La toilette d'oro",
+      "s": "In fondo all'Ersfjord ci sono sabbia bianca, montagne appuntite e, dal 2014, un triangolo dorato in mezzo all'erba. Non è un monumento: è il bagno pubblico. È diventato così famoso che la gente si ferma a fotografare prima lui e poi la spiaggia.",
+      "f": "Dal 2026 c'è anche un nuovo edificio, che ricorda i vecchi magazzini sul mare, con un chiosco.",
+      "checked": true
+    },
+    "husoy": {
+      "t": "L'isola delle case",
+      "s": "Il nome Husøy vuol dire «isola delle case», ed è proprio così: un'isoletta piatta coperta di tetti, in mezzo a un fiordo di montagne. La gente vive di pesca e il vento qui non scherza. In cima agli scogli c'è un piccolo faro bianco e rosso.",
+      "f": "L'isola di Senja è la seconda più grande della Norvegia, senza contare le Svalbard. In lingua sami si chiama Sážžá.",
+      "checked": true
+    },
+    "sommaroy": {
+      "t": "L'isola senza orologi",
+      "s": "Nel 2019 i giornali di tutto il mondo raccontarono che Sommarøy voleva abolire il tempo: con il sole sempre alto, a che servono gli orologi? Era una bella storia, ma inventata per fare pubblicità. Il sole però è vero: dal 18 maggio al 26 luglio non tramonta mai, per 69 giorni.",
+      "f": "La notizia comparve in più di 1.650 articoli.",
+      "checked": true
+    },
+    "funivia-tromso": {
+      "t": "Quattro minuti di cielo",
+      "s": "Il 22 febbraio 1961 un armatore di Tromsø aprì una linea che non toccava il mare: la funivia. Da allora due cabine salgono fino a Storsteinen, «la grande pietra», a 420 metri. In quattro minuti la città diventa un'isola piena di luci, con i ponti sottili come fili.",
+      "f": "Chi vuole può salire anche a piedi: dalla stazione in basso ci vuole meno di un'ora, ma d'inverno è meglio la cabina.",
+      "checked": true
+    },
+    "cattedrale-artica": {
+      "t": "La chiesa che sembra un'isola",
+      "s": "Si chiama cattedrale, ma non lo è: è la parrocchia di Tromsdalen, consacrata il 19 novembre 1965. I suoi grandi triangoli bianchi ricordano, si dice, Håja, un'isola a due punte poco lontana. Dentro, la vetrata di Victor Sparre accende di colori tutta la parete.",
+      "f": "L'organo ha 2.940 canne.",
+      "checked": true
+    },
+    "museo-polare": {
+      "t": "Da qui si partiva per il Polo",
+      "s": "All'inizio del Novecento chi voleva andare verso il Polo passava da Tromsø. Amundsen e Nansen qui cercavano marinai abituati al ghiaccio. Nel 1928, quando il dirigibile Italia cadde vicino al Polo Nord, proprio da Tromsø partirono le spedizioni di soccorso.",
+      "f": "Il magazzino rosso del museo è del 1830.",
+      "checked": true
+    },
+    "polaria": {
+      "t": "Le foche dal lungo baffo",
+      "s": "Visto da fuori, Polaria sembra una fila di lastroni di ghiaccio spinti dal mare sulla riva. Dentro nuotano le foche barbate, che hanno baffi folti e un'aria da nonni curiosi. Gli addestratori giocano con loro anche per tenerle sveglie e in salute.",
+      "f": "Nel 2025 ci sono entrate 167.000 persone: più del doppio degli abitanti di Tromsø.",
+      "checked": true
+    },
+    "storgata": {
+      "t": "La Parigi del Nord",
+      "s": "I primi viaggiatori che arrivavano a Tromsø si aspettavano capanne e orsi. Trovarono invece gente che parlava francese, vestita alla moda e informata su tutto. Così la chiamarono «la Parigi del Nord». Storgata, la via principale, conserva le sue case di legno e una cattedrale del 1861.",
+      "f": "Nel 1940, per qualche settimana, Tromsø fu la capitale della Norvegia libera.",
+      "checked": true
+    },
+    "aurora": {
+      "t": "Le luci che non hanno orario",
+      "s": "L'aurora nasce quando le particelle del sole incontrano l'aria, molto in alto. Non ha orari e non accetta prenotazioni: qualche volta riempie il cielo di verde, qualche volta resta un velo pallido, qualche volta non viene. Per questo le guide guardano le nuvole e cambiano strada all'ultimo momento.",
+      "f": "La fotocamera vede più verde dei nostri occhi: è normale, non è un trucco.",
+      "checked": true
+    },
+    "orto-botanico": {
+      "t": "Papaveri azzurri",
+      "s": "A Tromsø, dove la neve resta fino a maggio, cresce uno dei fiori più rari da vedere: il papavero azzurro dell'Himalaya. Le estati fresche gli piacciono. Nel giardino ci sono anche piante della Cina, delle montagne artiche e quelle che un tempo si usavano per le medicine e per le magie.",
+      "f": "È il giardino botanico più a nord del mondo, e non ha cancelli: è aperto giorno e notte.",
+      "checked": true
+    }
+  }
+}

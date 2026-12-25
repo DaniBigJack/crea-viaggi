@@ -1,0 +1,835 @@
+{
+  "format": 2,
+  "routes": [
+    {
+      "id": "no-lofoten-piano",
+      "name": "Le Lofoten, senza fretta",
+      "text": "Una settimana di case rosse, spiagge chiare e montagne sull'acqua, senza salite. Si dorme tre volte a Svolvær, una a Leknes e due a Reine: tappe brevi, villaggi a piedi, un battello nel Trollfjord e tempo per fermarsi quando la luce è bella.",
+      "photo": "reine",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "EVE",
+      "budget_day_eur": null,
+      "budget_note": "D'estate letti e auto costano molto e finiscono presto: si prenotano mesi prima.",
+      "days": [
+        {
+          "title": "Arrivo sulle isole",
+          "art": "arrivo",
+          "base": "svolvaer",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "Il porto e il fiordo stretto",
+          "art": "stretto",
+          "base": "svolvaer",
+          "plan_b": "Se il mare è mosso i battelli non escono: si sposta la gita a domani mattina, oppure si visita l'acquario di Kabelvåg.",
+          "stops": [
+            {
+              "block": "no-svolvaer",
+              "at": "10:00"
+            },
+            {
+              "block": "no-trollfjord",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Henningsvær e i ponti",
+          "art": "ponte",
+          "base": "leknes",
+          "waiting": [
+            "no-eggum",
+            "no-borg"
+          ],
+          "plan_b": "Se piove forte si resta di più a Henningsvær, tra botteghe e caffè, e si va diretti a Leknes.",
+          "stops": [
+            {
+              "block": "no-henningsvaer",
+              "at": "10:30"
+            },
+            {
+              "block": "no-gimsoya",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "La spiaggia, poi le rorbu",
+          "art": "spiaggia",
+          "base": "reine",
+          "waiting": [
+            "no-nusfjord",
+            "no-ramberg"
+          ],
+          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando si apre il cielo, che qui cambia in fretta.",
+          "stops": [
+            {
+              "block": "no-haukland",
+              "at": "10:00"
+            },
+            {
+              "block": "no-hamnoy",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "Reine e la fine della strada",
+          "art": "rorbu",
+          "base": "reine",
+          "waiting": [
+            "no-reinebringen"
+          ],
+          "plan_b": "Con il brutto tempo si comincia da Å, che ha due musei al coperto, e si guarda Reine più tardi.",
+          "stops": [
+            {
+              "block": "no-reine",
+              "at": "10:00"
+            },
+            {
+              "block": "no-aa",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Ritorno per la capitale antica",
+          "art": "porto",
+          "base": "svolvaer",
+          "waiting": [
+            "no-akkarvikodden",
+            "no-borg"
+          ],
+          "stops": [
+            {
+              "block": "no-chiesa-vagan",
+              "at": "14:00"
+            },
+            {
+              "block": "no-kabelvag",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Il fiordo della piccola chiesa",
+          "art": "chiesa",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "no-austnesfjorden"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-lofoten-dieci",
+      "name": "Lofoten larghe e Harstad",
+      "text": "Dieci giorni per vivere le isole con calma: una notte a Harstad appena arrivati, poi due o tre notti in ogni posto. Una giornata intera per la spiaggia, una per Reine e una per Å. Si guida poco e non serve essere allenati.",
+      "photo": "haukland",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "EVE",
+      "budget_day_eur": null,
+      "budget_note": "D'estate letti e auto costano molto e finiscono presto: si prenotano mesi prima.",
+      "days": [
+        {
+          "title": "Arrivo a Harstad",
+          "art": "porto",
+          "base": "harstad",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "I vichinghi, poi le isole",
+          "art": "chiesa",
+          "base": "svolvaer",
+          "stops": [
+            {
+              "block": "no-trondenes",
+              "at": "09:30"
+            },
+            {
+              "block": "no-austnesfjorden"
+            }
+          ]
+        },
+        {
+          "title": "Il porto e il fiordo stretto",
+          "art": "stretto",
+          "base": "svolvaer",
+          "plan_b": "Se il mare è mosso i battelli non escono: si sposta la gita a domani mattina, oppure si visita l'acquario di Kabelvåg.",
+          "stops": [
+            {
+              "block": "no-svolvaer",
+              "at": "10:00"
+            },
+            {
+              "block": "no-trollfjord",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Henningsvær e i ponti",
+          "art": "ponte",
+          "base": "leknes",
+          "plan_b": "Se piove forte si resta di più a Henningsvær, tra botteghe e caffè, e si va diretti a Leknes.",
+          "stops": [
+            {
+              "block": "no-henningsvaer",
+              "at": "10:30"
+            },
+            {
+              "block": "no-gimsoya",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Un giorno di spiaggia",
+          "art": "spiaggia",
+          "base": "leknes",
+          "waiting": [
+            "no-borg",
+            "no-eggum"
+          ],
+          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando si apre il cielo, che qui cambia in fretta.",
+          "stops": [
+            {
+              "block": "no-haukland",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "Verso le rorbu",
+          "art": "rorbu",
+          "base": "reine",
+          "waiting": [
+            "no-nusfjord",
+            "no-ramberg",
+            "no-akkarvikodden"
+          ],
+          "stops": [
+            {
+              "block": "no-hamnoy",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Reine, tutto il giorno",
+          "art": "mezzanotte",
+          "base": "reine",
+          "waiting": [
+            "no-reinebringen"
+          ],
+          "stops": [
+            {
+              "block": "no-reine",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Dove finisce la strada",
+          "art": "lago",
+          "base": "reine",
+          "plan_b": "Con la pioggia i due musei di Å riempiono bene la giornata.",
+          "stops": [
+            {
+              "block": "no-aa",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "Ritorno per la capitale antica",
+          "art": "porto",
+          "base": "svolvaer",
+          "stops": [
+            {
+              "block": "no-chiesa-vagan",
+              "at": "14:00"
+            },
+            {
+              "block": "no-kabelvag",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "no-grande-nord",
+      "name": "Da Tromsø alle Lofoten, il grande giro",
+      "text": "Due settimane e quattro mondi: Tromsø, le montagne a picco di Senja, la costa aperta di Andøya e le Lofoten. Tre traghetti, camminate brevi e qualche giornata lunga in auto. Si parte e si torna a Tromsø, così l'auto si riconsegna dove si è presa.",
+      "photo": "henningsvaer",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "TOS",
+      "budget_day_eur": null,
+      "budget_note": "Il traghetto Gryllefjord-Andenes è caro per l'auto: 925 NOK nel 2026. Alloggi da prenotare mesi prima.",
+      "days": [
+        {
+          "title": "Arrivo a Tromsø",
+          "art": "arrivo",
+          "base": "tromso",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "La città dell'Artico",
+          "art": "cabina",
+          "base": "tromso",
+          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo.",
+          "stops": [
+            {
+              "block": "no-museo-polare",
+              "at": "11:00"
+            },
+            {
+              "block": "no-cattedrale-artica",
+              "at": "14:00"
+            },
+            {
+              "block": "no-funivia-tromso",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Sabbia bianca e primo traghetto",
+          "art": "traghetto",
+          "base": "mefjordvaer",
+          "plan_b": "Se il traghetto non parte o l'orario è cambiato si passa da Finnsnes e dal ponte: circa 4 ore di strada da Tromsø, quindi si parte appena lo si sa.",
+          "stops": [
+            {
+              "block": "no-sommaroy",
+              "at": "13:30"
+            },
+            {
+              "link": "no-traghetto-brensholmen-botnhamn",
+              "at": "16:30"
+            }
+          ]
+        },
+        {
+          "title": "Le montagne di Senja",
+          "art": "isola",
+          "base": "mefjordvaer",
+          "waiting": [
+            "no-tungeneset",
+            "no-bergsbotn",
+            "no-mefjordvaer"
+          ],
+          "plan_b": "Con nuvole basse si comincia dalla spiaggia e si tiene Husøy per il pomeriggio, quando il cielo si apre più spesso.",
+          "stops": [
+            {
+              "block": "no-husoy",
+              "at": "10:30"
+            },
+            {
+              "block": "no-ersfjord",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Il traghetto dell'estate",
+          "art": "traghetto",
+          "base": "andenes",
+          "kind": "transfer",
+          "waiting": [
+            "no-bergsbotn",
+            "no-faro-andenes"
+          ],
+          "plan_b": "Se la nave è piena o ferma si passa da Finnsnes e si dorme a Harstad: quasi 5 ore di strada. Per la notte di Andenes si sceglie una camera che si può annullare.",
+          "stops": [
+            {
+              "link": "no-traghetto-gryllefjord-andenes"
+            }
+          ]
+        },
+        {
+          "title": "La costa di Andøya, verso le Lofoten",
+          "art": "faro",
+          "base": "svolvaer",
+          "kind": "transfer",
+          "waiting": [
+            "no-kleivodden",
+            "no-bleik",
+            "no-nyksund",
+            "no-museo-espresso-costiero"
+          ],
+          "plan_b": "La strada vicino allo spazioporto di Andøya può chiudere fino a 8 ore: si controlla la sera prima e, se serve, si prende la strada interna.",
+          "stops": [
+            {
+              "link": "no-traghetto-melbu-fiskebol"
+            }
+          ]
+        },
+        {
+          "title": "Il porto e il fiordo stretto",
+          "art": "stretto",
+          "base": "svolvaer",
+          "plan_b": "Se il mare è mosso i battelli non escono: si sposta la gita a domani mattina, oppure si visita l'acquario di Kabelvåg.",
+          "stops": [
+            {
+              "block": "no-svolvaer",
+              "at": "10:00"
+            },
+            {
+              "block": "no-trollfjord",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Villaggi di pescatori",
+          "art": "ponte",
+          "base": "leknes",
+          "stops": [
+            {
+              "block": "no-kabelvag",
+              "at": "10:00"
+            },
+            {
+              "block": "no-henningsvaer",
+              "at": "12:30"
+            },
+            {
+              "block": "no-gimsoya",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "La spiaggia, poi le rorbu",
+          "art": "spiaggia",
+          "base": "reine",
+          "waiting": [
+            "no-nusfjord",
+            "no-ramberg"
+          ],
+          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando si apre il cielo, che qui cambia in fretta.",
+          "stops": [
+            {
+              "block": "no-haukland",
+              "at": "10:00"
+            },
+            {
+              "block": "no-hamnoy",
+              "at": "16:00"
+            }
+          ]
+        },
+        {
+          "title": "Reine e la fine della strada",
+          "art": "rorbu",
+          "base": "reine",
+          "waiting": [
+            "no-reinebringen"
+          ],
+          "plan_b": "Con il brutto tempo si comincia da Å, che ha due musei al coperto, e si guarda Reine più tardi.",
+          "stops": [
+            {
+              "block": "no-reine",
+              "at": "10:00"
+            },
+            {
+              "block": "no-aa",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Ritorno verso nord",
+          "art": "strada",
+          "base": "svolvaer",
+          "waiting": [
+            "no-borg",
+            "no-eggum",
+            "no-akkarvikodden"
+          ],
+          "stops": [
+            {
+              "block": "no-chiesa-vagan",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Il fiordo della piccola chiesa e i vichinghi",
+          "art": "chiesa",
+          "base": "harstad",
+          "stops": [
+            {
+              "block": "no-austnesfjorden",
+              "at": "09:30"
+            },
+            {
+              "block": "no-trondenes",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "La strada lunga per Tromsø",
+          "art": "strada",
+          "base": "tromso",
+          "kind": "transfer",
+          "plan_b": "Sono circa 5 ore di guida: ci si ferma ogni ora e mezza e ci si dà il cambio. Chi è stanco dorme a metà strada, verso Nordkjosbotn, e arriva a Tromsø il giorno dopo.",
+          "stops": [
+            {
+              "block": "no-harstad-porto",
+              "at": "09:00"
+            }
+          ]
+        },
+        {
+          "title": "Ultimi passi e rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "no-storgata",
+              "at": "10:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-tromso-senja",
+      "name": "Tromsø e Senja, tra mare e montagne",
+      "text": "Sei giorni comodi in due sole basi: la città con la funivia e i musei, poi un traghetto per Senja, la grande isola che tanti saltano. Spiagge bianche, un villaggio in mezzo al fiordo e strade panoramiche, senza camminate difficili.",
+      "photo": "sommaroy",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "TOS",
+      "budget_day_eur": null,
+      "budget_note": "A Senja gli alloggi sono pochi: si prenotano per primi.",
+      "days": [
+        {
+          "title": "Arrivo a Tromsø",
+          "art": "arrivo",
+          "base": "tromso",
+          "kind": "arrival",
+          "stops": []
+        },
+        {
+          "title": "La città dell'Artico",
+          "art": "cabina",
+          "base": "tromso",
+          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo.",
+          "stops": [
+            {
+              "block": "no-museo-polare",
+              "at": "11:00"
+            },
+            {
+              "block": "no-cattedrale-artica",
+              "at": "14:00"
+            },
+            {
+              "block": "no-funivia-tromso",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Sabbia bianca e traghetto",
+          "art": "traghetto",
+          "base": "mefjordvaer",
+          "plan_b": "Se il traghetto non parte o l'orario è cambiato si passa da Finnsnes e dal ponte: circa 4 ore di strada da Tromsø, quindi si parte appena lo si sa.",
+          "stops": [
+            {
+              "block": "no-sommaroy",
+              "at": "13:30"
+            },
+            {
+              "link": "no-traghetto-brensholmen-botnhamn",
+              "at": "16:30"
+            }
+          ]
+        },
+        {
+          "title": "Le montagne di Senja",
+          "art": "spiaggia",
+          "base": "mefjordvaer",
+          "waiting": [
+            "no-tungeneset",
+            "no-bergsbotn",
+            "no-mefjordvaer"
+          ],
+          "plan_b": "Con nuvole basse si percorre lo stesso la strada della costa, si pranza in un villaggio e si torna in spiaggia la sera: d'estate c'è luce fino a tardi.",
+          "stops": [
+            {
+              "block": "no-ersfjord",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "Il villaggio in mezzo al fiordo",
+          "art": "isola",
+          "base": "tromso",
+          "plan_b": "Se il traghetto non parte si torna da Finnsnes: circa 4 ore di strada da Husøy a Tromsø.",
+          "stops": [
+            {
+              "block": "no-husoy",
+              "at": "11:30"
+            },
+            {
+              "link": "no-traghetto-brensholmen-botnhamn",
+              "at": "15:30",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Papaveri azzurri e rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "waiting": [
+            "no-prestvannet",
+            "no-tromso-museo"
+          ],
+          "stops": [
+            {
+              "block": "no-orto-botanico",
+              "at": "10:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-tromso-inverno",
+      "name": "Quattro giorni a Tromsø, nella luce blu",
+      "text": "Un fine settimana lungo oltre il Circolo polare, senza auto e senza fatica. La Cattedrale artica, la funivia sopra la città illuminata, le storie degli esploratori e le case di legno nella neve. Tutto è a pochi minuti, e c'è sempre un posto caldo vicino.",
+      "photo": "cattedrale-artica",
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "difficulty": 1,
+      "wild": 1,
+      "vehicle": "public",
+      "airport": "TOS",
+      "budget_day_eur": null,
+      "budget_note": "D'inverno gli alberghi di Tromsø sono cari, soprattutto a febbraio: si prenota presto.",
+      "days": [
+        {
+          "title": "Arrivo nella neve",
+          "art": "luceblu",
+          "base": "tromso",
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "no-aeroporto-tromso",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "La cattedrale e la città dall'alto",
+          "art": "cattedrale",
+          "base": "tromso",
+          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo. A dicembre e gennaio il sole non sorge: la luce più bella è verso mezzogiorno.",
+          "stops": [
+            {
+              "block": "no-cattedrale-artica",
+              "at": "12:00"
+            },
+            {
+              "block": "no-funivia-tromso",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Esploratori e foche",
+          "art": "molo",
+          "base": "tromso",
+          "waiting": [
+            "no-tromso-museo"
+          ],
+          "plan_b": "Due posti al caldo: è la giornata da scegliere se arriva la bufera. Si può scambiare con quella di ieri.",
+          "stops": [
+            {
+              "block": "no-museo-polare",
+              "at": "11:00"
+            },
+            {
+              "block": "no-polaria",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Case di legno e rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "waiting": [
+            "no-prestvannet"
+          ],
+          "stops": [
+            {
+              "block": "no-storgata",
+              "at": "10:00"
+            },
+            {
+              "link": "no-aeroporto-tromso",
+              "at": "13:00",
+              "back": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-tromso-aurora",
+      "name": "Cinque giorni a Tromsø, con una notte per l'aurora",
+      "text": "Musei, funivia e passeggiate nella neve, senza auto. Da dicembre a marzo una sera si esce con una guida a cercare l'aurora; le altre notti fanno da riserva se il cielo è coperto. Ad aprile c'è già molta luce: l'uscita si salta e si godono le giornate lunghe.",
+      "photo": "museo-polare",
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "TOS",
+      "budget_day_eur": null,
+      "budget_note": "L'uscita per l'aurora da sola costa circa 230 euro a persona. D'inverno gli alberghi sono cari.",
+      "days": [
+        {
+          "title": "Arrivo nella neve",
+          "art": "luceblu",
+          "base": "tromso",
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "no-aeroporto-tromso",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Esploratori, poi la notte",
+          "art": "aurora",
+          "base": "tromso",
+          "plan_b": "Se la sera è coperta si chiede alla guida di spostare l'uscita a domani o a dopodomani: meglio saperlo prima di prenotare.",
+          "stops": [
+            {
+              "block": "no-museo-polare",
+              "at": "11:00"
+            },
+            {
+              "block": "no-aurora",
+              "at": "18:00"
+            }
+          ]
+        },
+        {
+          "title": "La cattedrale e la città dall'alto",
+          "art": "cattedrale",
+          "base": "tromso",
+          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo. A dicembre e gennaio il sole non sorge: la luce più bella è verso mezzogiorno.",
+          "stops": [
+            {
+              "block": "no-cattedrale-artica",
+              "at": "12:00"
+            },
+            {
+              "block": "no-funivia-tromso",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Foche e tempo libero",
+          "art": "molo",
+          "base": "tromso",
+          "waiting": [
+            "no-tromso-museo",
+            "no-prestvannet"
+          ],
+          "stops": [
+            {
+              "block": "no-polaria",
+              "at": "12:00"
+            }
+          ]
+        },
+        {
+          "title": "Case di legno e rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "no-storgata",
+              "at": "10:00"
+            },
+            {
+              "link": "no-aeroporto-tromso",
+              "at": "13:00",
+              "back": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
