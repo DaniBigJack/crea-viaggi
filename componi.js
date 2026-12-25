@@ -238,7 +238,8 @@
     // Chi atterra la mattina presto ha ore libere prima della camera e della prima visita: si dice, invece di lasciare un buco nel programma
     const minuti = h => h.split(':').reduce((x, y) => x * 60 + +y, 0);
     const libero = (d, stessoGiorno) => { const fuori = minuti(VA.fuori), prima = d.tappe[0], h = prima?.at && minuti(prima.at);
-      return !stessoGiorno || !d.base || fuori > 720 || minuti(VA.ora) > fuori || prima && (h == null || h - fuori < 300) ? '' : ` ${prima ? `Poi il programma è libero fino alle ${prima.at}` : 'Poi la giornata è libera'}: chiedete all'alloggio se potete lasciare i bagagli prima dell'ora d'ingresso.`; };
+      const presto = stessoGiorno && d.base && fuori <= 720 && minuti(VA.ora) <= fuori, buco = !prima || h != null && h - fuori >= 300;
+      return !presto || !buco && !VA.bagagli ? '' : ` ${!prima ? 'Poi la giornata è libera' : buco ? `Poi il programma è libero fino alle ${prima.at}` : 'Prima di cominciare si passa dall\'albergo'}: chiedete all'alloggio se potete lasciare i bagagli prima dell'ora d'ingresso.`; };
     const days = a.days.map((d, i) => {
       const m = mese(giorno(i)), fermo = x => !(x.b || x.l).months.includes(m);
       const stops = d.programma.map(x => x.auto ? noleggio(x, D, D.bases[d.base]) : (x.b ? tappa : passaggio)(x, D, fermo(x), giorno(i))), g = G[i];

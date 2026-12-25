@@ -89,6 +89,32 @@ const min = O.min, due = n => String(n).padStart(2, '0');
     return guai;
   }
 
+  // Una tappa dell'ultimo giorno passata al primo: vicino al primo letto, aperta, facile, con il tempo per la strada e i bagagli, senza spostare le altre
+  const alPrimo = { viaggi: 0, casi: 0 }, dormePrima = (days, i) => i ? days[i - 1].base : null;
+  function primoGiorno(x, V, r) {
+    if (!r.ok || !V.arrivo || !V.rientro || r.giorni !== r.previsti) return [];
+    const { D, route, tempi } = x, d = r.days[0], N = x.days.length, nuove = d.tappe.filter(t => x.days[N - 1].tappe.some(y => y.b === t.b)), guai = [], no = (c, m) => c || guai.push('giorno 1: ' + m); if (!nuove.length) return guai;
+    alPrimo.casi++;
+    const n = Object.fromEntries(tempi.points.map((p, i) => [p, i])), porto = p => D.bases[p]?.porto, min_ = (a, z) => a === z ? 0 : (porto(a) === z || porto(z) === a ? 0 : tempi.min[n[porto(a) || a]][n[porto(z) || z]]) + (porto(a) ? D.bases[a].min : 0) + (porto(z) ? D.bases[z].min : 0);
+    const A = O.volo(V.arrivo, F), auto = ['car', '4x4'].includes(d.vehicle || route.vehicle), lontano = Math.abs(O.scartoUTC(D.dest, r.start) - O.scartoUTC({ timezone: 'Europe/Rome' }, r.start)) >= F.far_h, corsa = d.programma.filter(y => y.l).at(-1);
+    // In albergo: dall'uscita dell'aeroporto, o dalla fine dell'ultima corsa. Poi tre quarti d'ora
+    const inAlbergo = corsa ? min(corsa.at) + corsa.l.hours * 60 : A.min + (D.dest.entry.border !== false ? F.exit_border_min : F.exit_min) + (auto ? F.car_out_min : 0) + min_(route.airport, d.base) * F.slow;
+    const altri = x.days.slice(0, -1).flatMap(g => [g.title, g.plan_b]).join(' ');
+    for (const t of nuove) {
+      const b = t.b, da = min(t.at), W = Array.isArray(b.open) ? b.open.map(min) : null, s = O.sole(D.dest, r.start, D.ll[b.id]);
+      no(min_(d.base, b.id) <= L.local_min, `${b.id} lontano dal primo letto`); no(b.difficulty <= 2 && (A.min >= 540 && !lontano || b.difficulty === 1 && b.duration_h <= 2), b.id + ' faticoso dopo il volo');
+      no(da >= Math.max(480, inAlbergo + 45 + min_(d.base, b.id) * F.slow) - 6 && da + b.duration_h * 60 + min_(b.id, d.base) * F.slow <= min(F.base_until) + 6, `${b.id} alle ${t.at}, in albergo alle ${O.ora(inAlbergo)}`);
+      no(W ? da >= W[0] && da <= W[1] : b.open === 'any' || b.open === 'light' && da >= s.alba - 1 && da + b.duration_h * 60 <= s.tramonto + F.late_min, `${b.id} chiuso alle ${t.at}`); no(!t.chiuso && b.months.includes(Number(r.start.slice(5, 7))), b.id + ' chiuso quel giorno');
+      no(!b.weather && !b.guide && !b.pickup && !b.book_ahead && !b.book_days_before && !b.book_opens_days, b.id + ' si prenota o dipende dal tempo'); no(!altri.includes(b.name.split(/[,:(]/)[0].trim()), b.id + ' nominato in un altro giorno');
+      if (!auto) no(b.car_free && b.base === d.base || x.days.some((g, i) => { const k = g.programma.findIndex(y => y.b === b); return k >= 0 && !g.programma.slice(0, k).some(y => y.l) && dormePrima(x.days, i) === d.base; }), b.id + ' senza auto non si sa come arrivarci');
+      no(r.frasi.some(f => f.startsWith(b.name + ': ora è il giorno 1')), b.id + ' spostato senza dirlo');
+    }
+    // Le tappe che il primo giorno ha già restano alla loro ora, e la giornata sta nei limiti
+    const solo = O.adatta(x, { arrivo: V.arrivo }); if (solo.ok) for (const t of solo.days[0].tappe) no(d.tappe.some(y => y.b === t.b && (!t.at || Math.abs(min(y.at) - min(t.at)) <= F.late_min)), t.b.id + ' cambia ora');
+    no(d.tappe.length <= L.stops_day && d.tappe.reduce((h, t) => h + t.b.duration_h, 0) <= L.day_h && !d.programma.some(y => y.bagagli), 'troppo pieno');
+    return guai;
+  }
+
   // ——— ogni percorso, a tutte le ore ———
   const ARR = Array.from({ length: 24 }, (_, i) => due((i + 5) % 24) + ':' + (i % 2 ? '30' : '00')), RIE = ['05:00', '07:15', '08:30', '10:00', '12:00', '15:00', '19:00', '23:30', '02:00'];
   let lento = 0;
@@ -97,7 +123,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
     const guai = new Set(); let n = 0, si = 0, t0;
     for (const mese of tutti[id].route.months) for (const fatica of [2, 5]) {
       const x = caso(id, mese, 3, fatica); if (!x || fatica === 2 && JSON.stringify(ids(x.days)) === JSON.stringify(ids(caso(id, mese, 3, 5).days))) continue;   // gli stessi giorni si provano una volta sola
-      const una = (V, che) => { t0 = performance.now(); const r = O.adatta(x, V); let ms = performance.now() - t0; for (let k = 0; k < 2 && ms > 200; k++) { t0 = performance.now(); O.adatta(x, V); ms = Math.min(ms, performance.now() - t0); } lento = Math.max(lento, ms); n++;   /* una pausa del computer non conta: si riprova */ if (!r.ok) { if (!r.perche || /undefined|null/.test(r.perche)) guai.add('rifiuto senza motivo ' + che); return; } si++; if (/undefined|NaN|null/.test(r.frasi.join() + r.conti)) guai.add('frase rotta ' + r.frasi); for (const g of controlla(x, V, r)) guai.add(`${mese} ${che}: ${g}`); };
+      const una = (V, che) => { t0 = performance.now(); const r = O.adatta(x, V); let ms = performance.now() - t0; for (let k = 0; k < 2 && ms > 200; k++) { t0 = performance.now(); O.adatta(x, V); ms = Math.min(ms, performance.now() - t0); } lento = Math.max(lento, ms); n++;   /* una pausa del computer non conta: si riprova */ if (!r.ok) { if (!r.perche || /undefined|null/.test(r.perche)) guai.add('rifiuto senza motivo ' + che); return; } si++; if (/undefined|NaN|null/.test(r.frasi.join() + r.conti)) guai.add('frase rotta ' + r.frasi); for (const g of [...controlla(x, V, r), ...primoGiorno(x, V, r)]) guai.add(`${mese} ${che}: ${g}`); };
       ARR.forEach((h, i) => { una(voli(x, h), h + ' -'); una(voli(x, h, RIE[i % RIE.length]), h + ' ' + RIE[i % RIE.length]); });
       for (const h of RIE) una(voli(x, null, h), '- ' + h);
       for (const piu of [-1, 1]) for (const [a, z] of [['09:00', '15:00'], ['18:00', '08:30'], ['23:00', '12:00']]) una(voli(x, a, z, piu), `${a} ${z} ${piu > 0 ? '+1' : '-1'}`);
