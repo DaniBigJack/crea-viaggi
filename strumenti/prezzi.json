@@ -1,5 +1,5 @@
 {
- "_about": "Proposed prices for the catalogue, not used by the app. \"bed\" is the default of a destination, \"bases\" the price of single places (it becomes \"bed\" of the base). \"links\": one ride, one adult, one way, for \"cost_eur\" in collegamenti.json. See COSTI.md.",
+ "_about": "Proposed prices for the catalogue, not used by the app. \"bed\" is the default of a destination, \"bases\" the price of single places (it becomes \"bed\" of the base). \"links\": one ride, one adult, one way, for \"cost_eur\" in collegamenti.json. \"candidates\": places that were not in the catalogue on 25 December 2026, with the same keys; the ids are only names for this file. See COSTI.md.",
  "destinations": {
   "islanda": {
    "high": [
@@ -1391,6 +1391,96 @@
      "checked_at": "2026-12-25"
     }
    }
+  },
+  "norvegia-nord": {
+   "high": [
+    1,
+    2,
+    3,
+    12
+   ],
+   "high_note": "Proposal. The catalogue has [6, 7, 8], copied from Western Norway, but in Tromso a room costs most from December to March, and the second number of a price can never be lower than the first. With the winter as busy time Tromso gets its two prices, and the other places, where our trips sleep only from June to September, one number: the average of those four months. Car, fuel, food and local stay as they are in the catalogue.",
+   "bases": {
+    "tromso": {
+     "eur": [
+      145,
+      241
+     ],
+     "status": "weak",
+     "note": "Double room, NOK, one euro is 10.62. April and June to September: 1,200 to 1,900 in the centre; 1,000 to 2,000; 140 to 200 euros; official average of July 1,176 without 12% VAT and breakfast, so 1,317. April alone is a little lower, 900 to 1,500. December to March: 2,400 to 4,000 in the centre and 1,600 to 2,600 outside; 1,200 to 2,800; 140 to 200 euros; official averages 2,938 in December 2025, 2,831 in January and 2,964 in February 2026, with VAT about 3,260. The summer is sure, the winter is not: the pages go from 170 to 307 euros.",
+     "sources": [
+      "https://www.norwaytourism.org/where-to-stay-in-tromso/",
+      "https://tromsonorwaytours.com/is-tromso-expensive",
+      "https://tromso-trip.com/blog/cheapest-time-tromso/"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "mefjordvaer": {
+     "eur": 251,
+     "status": "ok",
+     "note": "Price list of Mefjord Brygge for 2026/2027, of 26 May 2026: smart double with breakfast 2,595 NOK in June, August and September, 2,895 in July. The small cabin for two is 2,400 and 2,800, without breakfast.",
+     "sources": [
+      "https://www.mefjordbrygge.no/download/Mefjord%20Brygge%20Prices.pdf"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "andenes": {
+     "eur": 230,
+     "status": "weak",
+     "note": "Only one price list: Thon Hotel Andrikken, standard double \"from\" 2,440 NOK, twin 2,390, no season. A blog gives 900 to 1,100 for two simpler hotels and sends the reader to a booking site: left out, less than half.",
+     "sources": [
+      "https://www.thonhotels.com/hotels/norway/andenes/thon-hotel-andrikken/"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "svolvaer": {
+     "eur": 202,
+     "status": "ok",
+     "note": "Two price lists, double room: Svinoya Rorbuer 2,035 NOK in July 2027, Thon Hotel Svolvaer \"from\" 2,253, no season. A guide gives 1,500 to 3,000 for the Scandic. September is about 30% lower, says a second guide.",
+     "sources": [
+      "https://www.norwaytourism.org/where-to-stay-in-lofoten/",
+      "https://www.thonhotels.com/hotels/norway/lofoten/thon-hotel-svolvar/",
+      "https://www.norgetravel.com/en/destinations/lofoten/",
+      "https://nomap-travel.com/en/blog/lofoten-budget-2026"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "leknes": {
+     "eur": 232,
+     "status": "weak",
+     "note": "No price in Leknes itself. Ballstad, 10 km away: Hattvika Lodge 2,800 NOK in July 2027 (its own booking page); Ballstad and Leknes 140 to 320 dollars; the whole of Lofoten 120 to 350 euros from guesthouse to hotel. Cheaper: a twin in the Stamsund hostel, 995 to 1,395 NOK.",
+     "sources": [
+      "https://www.norwaytourism.org/where-to-stay-in-lofoten/",
+      "https://lofotenislands.tours/guides/where-to-stay-in-lofoten",
+      "https://nomap-travel.com/en/blog/lofoten-budget-2026",
+      "https://norwaytop10.com/budget-hotels-lofoten/"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "reine": {
+     "eur": 266,
+     "status": "weak",
+     "note": "The dearest place of the trip. Two people in a fisherman's cabin, July: Reine Rorbuer, smallest room, 2,700 NOK; Eliassen in Hamnoy 3,732; 2,000 to 3,000; about 3,300. The middle is 288 euros; September counted 30% lower, as two guides say. The same site gives about 4,500 for a cabin at Reine Rorbuer.",
+     "sources": [
+      "https://www.norwaytourism.org/where-to-stay-in-lofoten/",
+      "https://www.norwaytourism.org/lofoten-itinerary/",
+      "https://arcticnorwaytours.com/en-us/reine-lofoten-guide/",
+      "https://loudavymkrokem.cz/en/lofoten-norway-road-trip/",
+      "https://nomap-travel.com/en/blog/lofoten-budget-2026"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "harstad": {
+     "eur": 152,
+     "status": "weak",
+     "note": "Two price lists, none for the summer: Thon Hotel Harstad, double \"from\" 1,448 NOK, no season; Quality Hotel Harstad 1,775 for 26 December 2026.",
+     "sources": [
+      "https://www.thonhotels.com/hoteller/norge/harstad/thon-hotel-harstad/",
+      "https://www.choicehotels.com/norway/harstad/quality-inn-hotels/no162"
+     ],
+     "checked_at": "2026-12-25"
+    }
+   }
   }
  },
  "car_extra": {
@@ -1786,6 +1876,78 @@
    ],
    "checked_at": "2026-12-24",
    "complete": false
+  },
+  "no-lofoten-piano": {
+   "eur": 111,
+   "status": "ok",
+   "note": "In NOK, one euro is 10.62: Svolvaer, 3 nights at 200: 600; Henningsvaer, 2 hours: 100; Kabelvag, 1 hour: 28; Haukland, 100 to 200 a day: 150; Reine, 3 to 5 hours: 150; Leknes, 1 night at a hotel: 150. Total 1,178. In A the car park is free. No toll on the road to the islands today: the ones of the new Halogalandsveien start when it is finished, in 2028. No fee found for Gimsoya, Hamnoy, the church of Vagan and Trondenes; in Reine the guests of the cabins are counted as parking for free.",
+   "sources": [
+    "https://vagan.kommune.no/narmiljo-og-infrastruktur/parkering/finn-parkering-priser-og-betaling/",
+    "https://loudavymkrokem.cz/en/henningsvaer-norway/",
+    "https://loudavymkrokem.cz/en/lofoten-norway-campervan/",
+    "https://www.scandichotels.com/en/hotels/scandic-leknes-lofoten",
+    "https://www.norwaytourism.org/lofoten-itinerary/",
+    "https://www.norwayinsider.com/lofoten/things-to-do/aa-village-lofoten",
+    "https://loudavymkrokem.cz/en/nusfjord-norway-lofoten/",
+    "https://www.vol.no/nyheter/i/Ey3ekP/haalogalandsveien-faar-aatte-bomstasjoner-slik-blir-kostnaden"
+   ],
+   "checked_at": "2026-12-25",
+   "complete": true
+  },
+  "no-lofoten-dieci": {
+   "eur": 140,
+   "status": "ok",
+   "note": "In NOK, one euro is 10.62: Svolvaer, 3 nights at 200: 600; Henningsvaer, 2 hours: 100; Kabelvag, 1 hour: 28; Haukland, 100 to 200 a day: 150; Reine, 3 to 5 hours: 150; Leknes, 2 nights at a hotel: 300; Harstad, parking about 3 hours at 32: 100; Harstad tolls, 3 at 20: 60. Total 1,488. In A the car park is free. No toll on the road to the islands today: the ones of the new Halogalandsveien start when it is finished, in 2028. No fee found for Gimsoya, Hamnoy, the church of Vagan and Trondenes; in Reine the guests of the cabins are counted as parking for free.",
+   "sources": [
+    "https://vagan.kommune.no/narmiljo-og-infrastruktur/parkering/finn-parkering-priser-og-betaling/",
+    "https://loudavymkrokem.cz/en/henningsvaer-norway/",
+    "https://loudavymkrokem.cz/en/lofoten-norway-campervan/",
+    "https://www.scandichotels.com/en/hotels/scandic-leknes-lofoten",
+    "https://www.norwaytourism.org/lofoten-itinerary/",
+    "https://www.norwayinsider.com/lofoten/things-to-do/aa-village-lofoten",
+    "https://loudavymkrokem.cz/en/nusfjord-norway-lofoten/",
+    "https://bpsnord.no/prosjekter/bypakke-harstad/",
+    "https://parkeringsregler.no/byer/harstad",
+    "https://www.vol.no/nyheter/i/Ey3ekP/haalogalandsveien-faar-aatte-bomstasjoner-slik-blir-kostnaden"
+   ],
+   "checked_at": "2026-12-25",
+   "complete": true
+  },
+  "no-grande-nord": {
+   "eur": 390,
+   "status": "ok",
+   "note": "In NOK, one euro is 10.62: ferries for the car 228, 925 and 116: 1,269; Tromso garage, 3 nights at 450: 1,350; Tromso tolls, 5 at 14 or 42: 140; Ersfjord beach, 3 hours: 43; Svolvaer, 3 nights at 200: 600; Henningsvaer, 2 hours: 100; Kabelvag, 1 hour: 28; Haukland, 100 to 200 a day: 150; Reine, 3 to 5 hours: 150; Leknes, 1 night at a hotel: 150; Harstad, parking about 3 hours at 32: 100; Harstad tolls, 3 at 20: 60. Total 4,140. In A the car park is free. No toll on the road to the islands today: the ones of the new Halogalandsveien start when it is finished, in 2028. No fee found for Gimsoya, Hamnoy, the church of Vagan and Trondenes; in Reine the guests of the cabins are counted as parking for free. The garage in the centre is the dear choice: the park-and-ride car parks in Tromsdalen and on Kvaloya are free. No fee found for Sommaroy and Husoy. The ferry prices are the ones of our catalogue (2026, car under 6 m).",
+   "sources": [
+    "https://www.meganstarr.com/parking-in-tromso/",
+    "https://parkeringsregler.no/en/byer/tromso",
+    "https://bpsnord.no/bypakke-tenk-tromso/",
+    "https://www.parkeringsguiden.com/strender/parkering-ersfjord-senja/",
+    "https://vagan.kommune.no/narmiljo-og-infrastruktur/parkering/finn-parkering-priser-og-betaling/",
+    "https://loudavymkrokem.cz/en/henningsvaer-norway/",
+    "https://loudavymkrokem.cz/en/lofoten-norway-campervan/",
+    "https://www.scandichotels.com/en/hotels/scandic-leknes-lofoten",
+    "https://www.norwaytourism.org/lofoten-itinerary/",
+    "https://www.norwayinsider.com/lofoten/things-to-do/aa-village-lofoten",
+    "https://loudavymkrokem.cz/en/nusfjord-norway-lofoten/",
+    "https://bpsnord.no/prosjekter/bypakke-harstad/",
+    "https://parkeringsregler.no/byer/harstad",
+    "https://www.vol.no/nyheter/i/Ey3ekP/haalogalandsveien-faar-aatte-bomstasjoner-slik-blir-kostnaden"
+   ],
+   "checked_at": "2026-12-25",
+   "complete": true
+  },
+  "no-tromso-senja": {
+   "eur": 190,
+   "status": "ok",
+   "note": "In NOK, one euro is 10.62: ferry for the car, 228 twice: 456; Tromso garage, 3 nights at 450: 1,350; Tromso tolls, 6 at 14 or 42: 168; Ersfjord beach, 3 hours: 43. Total 2,017. The garage in the centre is the dear choice: the park-and-ride car parks in Tromsdalen and on Kvaloya are free. No fee found for Sommaroy and Husoy. The ferry prices are the ones of our catalogue (2026, car under 6 m).",
+   "sources": [
+    "https://www.meganstarr.com/parking-in-tromso/",
+    "https://parkeringsregler.no/en/byer/tromso",
+    "https://bpsnord.no/bypakke-tenk-tromso/",
+    "https://www.parkeringsguiden.com/strender/parkering-ersfjord-senja/"
+   ],
+   "checked_at": "2026-12-25",
+   "complete": true
   }
  },
  "links": {
@@ -1830,6 +1992,312 @@
     "https://taxikuukkeli.fi/"
    ],
    "checked_at": "2026-12-25"
+  }
+ },
+ "candidates": {
+  "turchia-licia": {
+   "months": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "about": "Coast from Antalya to Fethiye. One euro is 55 lira (24 December 2026). In July and August rooms cost 40 to 60% more, says one guide. Prices in lira move quickly: read them again before the trips start.",
+   "car": {
+    "eur": 33,
+    "status": "weak",
+    "note": "Small car with damage insurance: price list of a company at Antalya airport, 9 October 2026, 1,100 to 1,600 lira in the low season and 1,600 to 2,200 in summer; guides 30 to 60 in season, 20 to 35 low and 40 to 60 in July and August, 30 to 50 dollars outside the high season before insurance.",
+    "sources": [
+     "https://sawrentacar.com/antalya-havalimani-arac-kiralama",
+     "https://traveldojo.com/turkey/costs/",
+     "https://akdeniz.com/en/mediterranean-coast-transport-guide/",
+     "https://www.turkeytraveler.org/turkey-trip-cost-guide-real-prices-daily-budgets/"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "fuel": {
+    "eur": 1.4,
+    "status": "ok",
+    "note": "Petrol in Antalya, 77.20 lira a litre on 21 December 2026.",
+    "sources": [
+     "https://tr.motor1.com/news/819500/akaryakit-fiyatlari-21-aralik-2026"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "food": {
+    "eur": 31,
+    "status": "ok",
+    "note": "One adult, one day: 20 to 35 on a budget and 30 to 55 in the middle; 35; 900 to 1,500 lira; 25 to 35 dollars. A dinner in a fish restaurant in Kas is about 25 a person.",
+    "sources": [
+     "https://going2turkey.com/turkey-travel-budget-per-day-2026/",
+     "https://simbye.com/blogs/blog/turkey-travel-costs-2026-budget-guide-istanbul-antalya-cappadocia",
+     "https://voyagoo.com.tr/en/blog/turkey-travel-costs-2026",
+     "https://vooygo.com/turkey-trip-cost/",
+     "https://etnafishhouse.com/en/blog/kas-restaurant-prices/"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "local": {
+    "eur": 4,
+    "status": "ok",
+    "note": "Minibuses in and around the towns, 0.50 to 3 a ride. The long rides are in \"links\".",
+    "sources": [
+     "https://simbye.com/blogs/blog/turkey-travel-costs-2026-budget-guide-istanbul-antalya-cappadocia",
+     "https://www.alatourqo.com/blog/turkey-travel-budget-2026-day-by-day-costs-for-every-region"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "bases": {
+    "antalya": {
+     "eur": 58,
+     "status": "ok",
+     "note": "Double in a guesthouse: 27 to 60 in the high season; 60 to 90 dollars in the old town in spring and autumn; 45 to 85 dollars.",
+     "sources": [
+      "https://theturkiyeguide.com/hotels/antalya/",
+      "https://istanbuljoy.com/is-antalya-expensive-for-tourists/",
+      "https://twarp.com/antalya/hotels/"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "fethiye": {
+     "eur": 54,
+     "status": "ok",
+     "note": "24 to 60; 50 to 90 dollars. Oludeniz is dearer, 80 to 140 dollars.",
+     "sources": [
+      "https://theturkiyeguide.com/hotels/fethiye/",
+      "https://twarp.com/fethiye/hotels/"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "kas": {
+     "eur": 49,
+     "status": "ok",
+     "note": "30 to 75; pension with breakfast 30 to 60. Mid-range hotels 90 to 240 in the high season.",
+     "sources": [
+      "https://theturkiyeguide.com/hotels/kas/",
+      "https://traveldojo.com/turkey/costs/"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "cirali": {
+     "eur": 51,
+     "status": "weak",
+     "note": "Simple places in and around Olympos: 30 to 60; bungalow for two with half board 50 to 70 dollars in spring and autumn. The village of Cirali can cost much more: Hotel Cirali asks 170 for a double on its own page, which has no year.",
+     "sources": [
+      "https://traveldojo.com/turkey/costs/",
+      "https://myturkeyadventure.com/blog/olympos-treehouse-stay-2026-turkey-backpacker-guide",
+      "https://ciralihotel.com/eng/bungalow.html"
+     ],
+     "checked_at": "2026-12-25"
+    }
+   },
+   "links": {
+    "antalya-olympos": {
+     "eur": 5,
+     "status": "ok",
+     "note": "Bus to the Olympos and Cirali junction on the main road, 270 lira, price list of 23 March 2026. The minibus down to the sea is extra.",
+     "sources": [
+      "https://kekovaboattour.com/tr/sorular/bati-antalya-otobus/"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "antalya-kas": {
+     "eur": 9,
+     "status": "ok",
+     "note": "485 lira, same price list. Used also for Olympos to Kas, which has no price of its own.",
+     "sources": [
+      "https://kekovaboattour.com/tr/sorular/bati-antalya-otobus/"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "kas-fethiye": {
+     "eur": 9,
+     "status": "weak",
+     "note": "5 to 12 euros, one page.",
+     "sources": [
+      "https://www.alatourqo.com/blog/turkey-travel-budget-2026-day-by-day-costs-for-every-region"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "fethiye-antalya": {
+     "eur": 15,
+     "status": "ok",
+     "note": "From 850 lira, December 2026.",
+     "sources": [
+      "https://www.metabilet.com/en/bus-tickets/fethiye-antalya"
+     ],
+     "checked_at": "2026-12-25"
+    }
+   },
+   "tickets": {
+    "eur": 53,
+    "status": "ok",
+    "note": "Patara 16, Olympos 11, Phaselis 11, Myra 15, prices from 1 April 2027. Xanthos and Simena 5 each. Boat trips are 20 to 35 a person.",
+    "sources": [
+     "https://theothertour.com/2026-museum-fees-turkey/"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  "creta": {
+   "months": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "about": "Beds: average of the pages for spring and autumn, plus the tax per room per night that is paid on the spot from April to October (2 euros in rooms to let and hotels up to two stars, 5 in three-star hotels, 8 in holiday flats): 5 added in the towns, 2 on the south coast. September is dearer than the other months in the two price lists that show it (a quarter in Chania, a tenth in Agia Galini). July and August cost 30 to 60% more.",
+   "car": {
+    "eur": 35,
+    "status": "weak",
+    "note": "Small car: a local company, zero excess included, 16 to 25 from April to June and 25 to 32 in September and October 2026; guides 22 to 40, 25 to 40, 35, 35 to 50; one page 35 to 65 in June and September and 20 to 40 in October, plus 8 to 15 for zero excess.",
+    "sources": [
+     "https://www.rental-center-crete.com/blog/what-is-the-average-cost-of-renting-a-car-in-greece/",
+     "https://crete.direct/en/articles/crete-budget-travel-guide",
+     "https://crete.direct/en/articles/car-rental-crete-guide",
+     "https://daiztrip.com/blog/crete-budget-per-day-2024",
+     "https://1001traveltips.com/chania-travel-guide/",
+     "https://1001traveltips.com/rethymno/"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "fuel": {
+    "eur": 1.93,
+    "status": "ok",
+    "note": "Unleaded, average of the Heraklion area, 14 to 20 December 2026, price office of the region.",
+    "sources": [
+     "https://www.cretanmagazine.gr/kafsima-irakleio-meses-times-14-20-dekemvriou-2026/"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "food": {
+    "eur": 34,
+    "status": "ok",
+    "note": "One adult, one day: 20 to 28 with a kitchen and one dinner out, 35 to 50 with two meals out; 25 to 40; two meals out 25 to 35 plus coffee and snacks 8 to 12; a dinner with wine is 35 to 55 for two.",
+    "sources": [
+     "https://crete.direct/en/articles/crete-budget-travel-guide",
+     "https://daiztrip.com/blog/crete-budget-per-day-2024",
+     "https://1001traveltips.com/rethymno/",
+     "https://www.cretetip.com/how-expensive-will-crete-be-next-year/"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "local": {
+    "eur": 4,
+    "status": "ok",
+    "note": "City buses, two or three rides a day: Chania and Heraklion 1.30 and 1.80 by zone if bought before boarding (Heraklion a euro more on board, day ticket 5). The long KTEL rides are in \"links\".",
+    "sources": [
+     "https://www.apokoronaslife.gr/%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CF%8C-%CE%BA%CF%84%CE%B5%CE%BB-%CF%87%CE%B1%CE%BD%CE%AF%CF%89%CE%BD-%CE%BF%CE%B9-%CE%BD%CE%AD%CE%B5%CF%82-%CF%84%CE%B9%CE%BC%CE%AD%CF%82-%CF%83%CE%B5-%CE%B6%CF%8E%CE%BD/",
+     "https://greekislandbuses.com/guides/how-to-get-around-crete-by-bus"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "bases": {
+    "chania": {
+     "eur": 106,
+     "status": "ok",
+     "note": "101 plus the tax. July and August 120 to 250 less 30 to 50%; 50 to 180; 15 to 25% above Rethymno, so about 120 in June; mid-range hotels 90 to 160 less 30 to 40%. A small place in the old town has its own price list: 150 in June and October 2026, 190 in September.",
+     "sources": [
+      "https://www.ame-boheme.fr/en/where-to-stay-crete",
+      "https://1001traveltips.com/chania-travel-guide/",
+      "https://blog.best.so/where-to-stay-crete-2026/",
+      "https://daiztrip.com/blog/crete-budget-per-day-2024",
+      "https://casakallergi.com/en/811452/rates"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "rethymno": {
+     "eur": 83,
+     "status": "ok",
+     "note": "78 plus the tax. 70 to 130 in June and about the same in September; July and August 80 to 180 less 30 to 50%; 60 to 95 for three stars and 80 to 110 for a family hotel in the old town; studios 45 to 65.",
+     "sources": [
+      "https://blog.best.so/where-to-stay-crete-2026/",
+      "https://www.ame-boheme.fr/en/where-to-stay-crete",
+      "https://1001traveltips.com/rethymno/",
+      "https://crete.direct/en/articles/crete-budget-travel-guide"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "heraklion": {
+     "eur": 82,
+     "status": "ok",
+     "note": "77 plus the tax. 55 to 90 in the centre; July and August 70 to 150 less 30 to 50%; 60 to 120; 25 to 150 dollars.",
+     "sources": [
+      "https://blog.best.so/where-to-stay-crete-2026/",
+      "https://www.ame-boheme.fr/en/where-to-stay-crete",
+      "https://1001traveltips.com/heraklion/",
+      "https://www.traveldojo.com/heraklion/"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "costa-sud": {
+     "eur": 59,
+     "status": "ok",
+     "note": "57 plus the tax, for Paleochora, Plakias or Agia Galini. Studios 45 to 65; July and August 60 to 130 less 30 to 50%. Their own price lists go from 30 to 45 (flat for two in Paleochora) and \"from\" 30 and 40 (two hotels in Agia Galini) to 90 in spring and October 2027 and 100 in September (Stochos Studios, Agia Galini).",
+     "sources": [
+      "https://crete.direct/en/articles/crete-budget-travel-guide",
+      "https://www.ame-boheme.fr/en/where-to-stay-crete",
+      "https://paleochorahouses.gr/reservations/",
+      "https://www.stochos.gr/en/reservations/",
+      "https://www.ostria-agiagalini.com/ostria_english.php",
+      "https://www.hotelhariklia.gr/"
+     ],
+     "checked_at": "2026-12-25"
+    }
+   },
+   "links": {
+    "heraklion-chania": {
+     "eur": 17.6,
+     "status": "ok",
+     "note": "KTEL booking page as read by two guides, August and November 2026. Older pages say 14 to 15.",
+     "sources": [
+      "https://greekislandbuses.com/guides/how-to-get-around-crete-by-bus",
+      "https://stayinchania.com/chania-bus-guide"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "heraklion-rethymno": {
+     "eur": 9.9,
+     "status": "ok",
+     "note": "KTEL booking page, August 2026. Other pages say 7.70 to 9.50.",
+     "sources": [
+      "https://greekislandbuses.com/guides/how-to-get-around-crete-by-bus",
+      "https://stayinchania.com/chania-bus-guide"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "rethymno-chania": {
+     "eur": 7.8,
+     "status": "ok",
+     "note": "KTEL booking page, August and November 2026.",
+     "sources": [
+      "https://greekislandbuses.com/guides/how-to-get-around-crete-by-bus",
+      "https://stayinchania.com/chania-bus-guide"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "chania-paleochora": {
+     "eur": 9.1,
+     "status": "ok",
+     "note": "KTEL booking page, August and November 2026.",
+     "sources": [
+      "https://greekislandbuses.com/guides/how-to-get-around-crete-by-bus",
+      "https://stayinchania.com/chania-bus-guide"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "rethymno-plakias": {
+     "eur": 5.5,
+     "status": "ok",
+     "note": "KTEL booking page, August 2026.",
+     "sources": [
+      "https://greekislandbuses.com/guides/how-to-get-around-crete-by-bus",
+      "https://stayinchania.com/chania-bus-guide"
+     ],
+     "checked_at": "2026-12-25"
+    }
+   }
   }
  }
 }
