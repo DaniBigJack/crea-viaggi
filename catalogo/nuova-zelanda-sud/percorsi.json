@@ -21,6 +21,7 @@
       "airport_out": "ZQN",
       "budget_day_eur": null,
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "early_visits": ["nz-otukaikino"],
       "days": [
         {
           "title": "Arrivo a Christchurch",
@@ -319,6 +320,7 @@
       "budget_day_eur": null,
       "car_extra": {"eur": 0, "sources": ["https://nzpocketguide.com/toll-roads-new-zealand/"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "early_visits": ["nz-otukaikino"],
       "days": [
         {
           "title": "Arrivo a Christchurch",
@@ -461,6 +463,7 @@
       "budget_day_eur": null,
       "car_extra": {"eur": 18, "sources": ["https://nzpocketguide.com/toll-roads-new-zealand/"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "early_visits": ["nz-otukaikino"],
       "days": [
         {
           "title": "Arrivo a Christchurch",
@@ -678,6 +681,7 @@
       "budget_day_eur": null,
       "car_extra": {"eur": 0, "sources": ["https://nzpocketguide.com/toll-roads-new-zealand/"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "early_visits": ["nz-otukaikino"],
       "days": [
         {
           "title": "Arrivo a Christchurch",
@@ -778,6 +782,7 @@
       "budget_day_eur": null,
       "car_extra": {"eur": 0, "sources": ["https://nzpocketguide.com/toll-roads-new-zealand/"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "early_visits": ["nz-otukaikino"],
       "days": [
         {
           "title": "Arrivo a Christchurch",

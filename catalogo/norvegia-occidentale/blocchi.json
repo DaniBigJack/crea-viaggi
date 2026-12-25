@@ -1272,6 +1272,49 @@
         "https://en.wikipedia.org/wiki/Otternes"
       ],
       "checked_at": "2026-12-25"
+    },
+    {
+      "id": "no-gamle-stavanger-passeggiata",
+      "destination": "norvegia-occidentale",
+      "base": "stavanger",
+      "name": "Le case bianche di Stavanger, solo la passeggiata",
+      "category": "citta",
+      "ll": [
+        58.9727,
+        5.7253
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Camminare tra le case è gratis. Il parcheggio in città può costare: il prezzo non è stato controllato.",
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "car_free": true,
+      "warning": "In queste case ci vive gente: si guarda da fuori, senza entrare nei giardini.",
+      "text": "Sul lato ovest del porto di Stavanger ci sono 173 case di legno, quasi tutte piccole e bianche. Si cammina tra i vicoli e si guardano da fuori, passando davanti a gallerie e botteghe di artigiani. È un giro breve, buono per sgranchirsi le gambe dopo il volo.",
+      "photo": "gamle-stavanger",
+      "art": "arrivo",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/old-stavanger"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }

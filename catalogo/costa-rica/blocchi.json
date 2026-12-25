@@ -1180,6 +1180,50 @@
         "https://en.wikipedia.org/wiki/Cahuita"
       ],
       "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-bellavista-fuori",
+      "destination": "costa-rica",
+      "base": "san-jose",
+      "name": "Il forte Bellavista e il Parque Nacional",
+      "category": "storia",
+      "ll": [
+        9.9327,
+        -84.0714
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Piazza e parco sono gratis. Il museo dentro il forte ha un biglietto, che qui non è contato. Il prezzo del parcheggio in centro non è stato controllato.",
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "Si va di giorno: con il buio il parco non è un buon posto. In auto non si lascia niente e si parcheggia in un posto chiuso.",
+      "text": "Un giro corto nel centro di San José. Si parte da Plaza de la Democracia, fatta a terrazze nel 1989 per ricordare un piano di pace, e si guardano da fuori le mura gialle del vecchio forte Bellavista: qui, nel 1948, il paese abolì l'esercito. A un isolato c'è il Parque Nacional, con le palme e grandi alberi ombrosi.",
+      "photo": "museo-nazionale",
+      "art": "carreta",
+      "level": "researched",
+      "sources": [
+        "https://www.roughguides.com/costa-rica/san-jose/",
+        "https://www.museocostarica.go.cr/visitar/",
+        "https://en.wikipedia.org/wiki/Costa_Rica"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }
