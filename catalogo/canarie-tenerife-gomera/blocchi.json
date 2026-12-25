@@ -1532,6 +1532,232 @@
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-050"
       ],
       "checked_at": "2026-12-25"
+    },
+    {
+      "id": "es-rambla-castro",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "La Rambla de Castro, palme sull'oceano",
+      "category": "cammino",
+      "ll": [
+        28.3937,
+        -16.5855
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "Si scende e poi si risale a piedi, su pietre e terra: non è adatto alle carrozzine. Le deviazioni verso il mare sono chiuse perché cadono sassi (avviso di maggio 2026): si resta sul sentiero principale. Dopo una tempesta può chiudere tutto: si guarda tenerifeon.es la mattina stessa.",
+      "text": "Dal belvedere di San Pedro un sentiero scende tra le palme fino alla grande casa dei Castro, una tenuta del Cinquecento affacciata sull'oceano. Più avanti c'è il fortino di San Fernando, costruito contro i pirati. Si va fin dove si ha voglia e si torna indietro: il sentiero intero è lungo 4,4 chilometri, solo andata.",
+      "photo": "rambla-castro",
+      "art": "banani",
+      "chapter": "rambla-castro",
+      "level": "researched",
+      "sources": [
+        "https://www.tenerifeon.es/itinerarios/sendero/rambla-de-castro",
+        "https://www.holaislascanarias.com/senderismo/tenerife/rambla-de-castro/",
+        "https://www.webtenerife.co.uk/what-see/outdoor-attractions/rambla-de-castro/",
+        "https://www.tenerifeon.es/noticias/consulta-los-itinerarios-y-equipamientos-cerrados-debido-a-las-consecuencias-de-la-borrasca-theresse",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "es-san-juan-rambla",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "San Juan de la Rambla e il borgo di Las Aguas",
+      "category": "villaggio",
+      "ll": [
+        28.3925,
+        -16.648
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "Qui l'oceano è forte: con le onde si guarda da lontano e non si entra. Il Charco de la Laja, la piscina naturale del paese, va bene solo d'estate e con il mare calmo.",
+      "text": "Un piccolo paese del nord con case antiche, strade tranquille e belvedere sull'oceano. In un palazzo del Seicento stavano insieme il mercato del grano, la sala delle riunioni e la prigione. Vicino c'è il borgo di Las Aguas: case colorate, una spiaggia di ciottoli dove con la bassa marea spuntano grandi scogli, e ristoranti di cucina canaria. Nella foto: Las Aguas.",
+      "photo": "san-juan-rambla",
+      "art": "balconi",
+      "chapter": "san-juan-rambla",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/san-juan-rambla/",
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/san-juan-rambla/places-interest/",
+        "https://www.webtenerife.co.uk/what-see/beaches/playa-aguas/",
+        "https://www.holaislascanarias.com/piscinas-naturales/tenerife/charco-de-la-laja/",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "es-la-caldera",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "La Caldera, il prato nel cratere",
+      "category": "natura",
+      "ll": [
+        28.3566,
+        -16.5015
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "Nebbia e freddo sono normali anche quando al mare c'è il sole: serve una giacca. L'acqua delle fontane non si beve. Alcuni sentieri che partono da qui hanno tratti chiusi: si resta nel prato e lì intorno. Con allerta meteo o rischio di incendio può chiudere: si guarda tenerifeon.es la mattina stessa.",
+      "text": "Sopra la valle di La Orotava, oltre i 1.200 metri, si apre un piccolo cratere di vulcano senza alberi, con il bosco tutto intorno: soprattutto pini delle Canarie. È un posto da passeggiata breve e da pranzo al sacco, con tanti tavoli. Si arriva su strada asfaltata.",
+      "photo": "la-caldera",
+      "art": "pini",
+      "chapter": "la-caldera",
+      "level": "researched",
+      "sources": [
+        "https://www.tenerifeon.es/equipamientos/area-recreativa/la-caldera",
+        "https://www.tenerifeon.es/itinerarios/sendero/pr-tf-35-la-caldera-mamio-la-caldera",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-345",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-346"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "es-montana-amarilla",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "Montaña Amarilla, il vulcano giallo",
+      "category": "vulcano",
+      "ll": [
+        28.0092,
+        -16.6385
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "La riva è di sassi e scogli e non ci sono servizi: si porta l'acqua. Con il mare mosso non si entra. Si cammina solo sui sentieri, lontano dai bordi, e non ci si ferma sotto le pareti di roccia. I posti auto sono meno di 50.",
+      "text": "In fondo a Costa del Silencio finisce la strada e comincia un vulcano giallo, nato da un'eruzione nel mare. Le onde hanno scolpito la roccia in forme strane, e alla base è rimasta una duna fossile. Si arriva a piedi, senza fatica; l'acqua è così limpida che ci vengono i sub. Nella foto: la montagna vista da un giardino sul mare.",
+      "photo": "montana-amarilla",
+      "art": "monterosso",
+      "chapter": "montana-amarilla",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-see/outdoor-attractions/montana-amarilla/",
+        "https://www.webtenerife.co.uk/what-see/beaches/playa-montana-amarilla/",
+        "https://www.gobiernodecanarias.org/boc/2008/208/007.html",
+        "https://www.holaislascanarias.com/puntos-de-inmersion/tenerife/montana-amarilla/",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-467"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "es-la-encantadora",
+      "destination": "canarie-tenerife-gomera",
+      "base": "valle-gran-rey",
+      "name": "La Encantadora, il lago tra le montagne",
+      "category": "natura",
+      "ll": [
+        28.1648,
+        -17.2628
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "Dopo la pioggia il terreno può essere instabile: si resta sulla strada e sui sentieri segnati. La strada è stretta: da marzo 2026 si entra da una parte e si esce dall'altra, si seguono i cartelli. Non è adatto alle carrozzine.",
+      "text": "Sopra Vallehermoso una diga chiude un piccolo lago tra montagne ripide. Dopo le piogge si riempie, e in tanti vengono a guardarlo. Accanto c'è un'area per il picnic: un posto tranquillo per fermarsi, mangiare qualcosa all'aperto e ascoltare l'acqua e gli alberi.",
+      "photo": "la-encantadora",
+      "art": "roques",
+      "chapter": "la-encantadora",
+      "level": "researched",
+      "sources": [
+        "https://lagomera.travel/en/leisure-centers-and-tourist-attractions/la-gomera/picnic-area-at-presa-de-la-encantadora/",
+        "https://lagomera.travel/en/hiking/la-gomera/vallehermoso-el-tion-vallehermoso/",
+        "https://diariodeavisos.elespanol.com/2026/03/acceso-presa-la-encantadora-vallehermoso-la-gomera/",
+        "https://rtvc.es/vallehermoso-fija-un-sistema-de-acceso-a-la-presa-de-la-encantadora-ante-la-afluencia-de-visitantes-29-de-marzo-de-2026/",
+        "https://diariodeavisos.elespanol.com/2021/03/la-ingenieria-de-caminos-canales-y-puertos-en-el-desarrollo-de-canarias-presas-de-la-gomera-el-esfuerzo-continuado-vi/"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }

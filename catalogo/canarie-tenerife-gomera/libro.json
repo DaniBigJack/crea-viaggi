@@ -137,6 +137,26 @@
     "punta-hidalgo": [
       "nera",
       1
+    ],
+    "rambla-castro": [
+      "banani",
+      0
+    ],
+    "san-juan-rambla": [
+      "balconi",
+      1
+    ],
+    "la-caldera": [
+      "pini",
+      0
+    ],
+    "montana-amarilla": [
+      "monterosso",
+      1
+    ],
+    "la-encantadora": [
+      "roques",
+      0
     ]
   },
   "chapters": {
@@ -330,6 +350,36 @@
       "t": "Il faro a gradini",
       "s": "Di solito un faro è una torre rotonda. Questo no: è un fascio di colonne bianche, una più alta dell'altra, come una scala per giganti che sale verso le nuvole. Sotto, le onde si rompono contro gli scogli. Poco più in là qualcuno nuota tranquillo in una piscina piena di oceano, e in fondo alla costa si vede il Teide.",
       "f": "A Bajamar, il paese accanto, le piscine di mare sono tre: due grandi e una piccola per i bambini.",
+      "checked": true
+    },
+    "rambla-castro": {
+      "t": "Una vela all'orizzonte",
+      "s": "Per secoli su questa costa una vela lontana poteva essere una nave di pirati. I Castro avevano qui la loro tenuta tra le palme, e sopra la spiaggia dove si poteva sbarcare fu costruito un piccolo forte. Oggi il forte è ancora lì, e chi guarda l'orizzonte lo fa solo perché è bello.",
+      "f": "Tra le rovine della Gordejuela, lungo lo stesso sentiero, lavorò la prima macchina a vapore di Tenerife per sollevare l'acqua.",
+      "checked": true
+    },
+    "san-juan-rambla": {
+      "t": "Grano, riunioni e prigione",
+      "s": "All'inizio del Seicento il paese costruì una casa per tutto: a due piani, con dentro il mercato del grano, la sala delle riunioni e perfino la prigione. Le prime famiglie erano arrivate per la terra buona, intorno a una cappella. Oggi si viene per le case antiche e per i belvedere sull'oceano.",
+      "f": "Nel 1925 il re diede al paese il titolo onorario di «Villa».",
+      "checked": true
+    },
+    "la-caldera": {
+      "t": "Dove gli alberi non crescono",
+      "s": "Tutto intorno ci sono pini alti. Dentro il cratere no: chi abita qui racconta che non ci è mai cresciuto un albero. Forse è perché spesso si riempie d'acqua. Così in mezzo al bosco è rimasto un prato, e la nebbia ci passa volentieri.",
+      "f": "Il prato è a più di 1.200 metri di altezza.",
+      "checked": true
+    },
+    "montana-amarilla": {
+      "t": "L'insalata dei marinai",
+      "s": "Sotto il vulcano giallo la marea copre e scopre gli scogli, e chi ci vive deve essere paziente. C'è un'alga che si chiama lattuga di mare: i marinai la mangiavano davvero. Più in alto crescono le euforbie, e sopra tutti vola il gheppio.",
+      "f": "Il monumento naturale occupa circa 27 ettari e arriva a 71 metri di altezza.",
+      "checked": true
+    },
+    "la-encantadora": {
+      "t": "L'incantatrice",
+      "s": "Encantadora in spagnolo vuol dire incantatrice, e per una diga è un nome gentile. L'acqua raccolta qui serve ai campi di Vallehermoso. Quando piove tanto il lago si riempie, la voce gira, e la gente arriva solo per guardarlo.",
+      "f": "La diga è di calcestruzzo, e l'acqua in più esce proprio dal centro.",
       "checked": true
     }
   }

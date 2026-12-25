@@ -770,6 +770,41 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) me
 
 **For the app chat:** nothing that blocks. `prova-voli.js` measures the slowest answer, limit 400 ms: `es-sole-inverno` is the slowest, 100 to 280 ms here. With one more stop on its last day it went over 400 ms, so the stop was taken out (the botanical garden is still in `es-nord-verde`). Trips with many small stops can meet this limit again.
 
+### Spare places for «Su misura» (branch `claude/posti-in-piu`, 25 December 2026)
+
+Five new places, in no route. They are there so that the app can offer them instead of a stop (`scambi.js`). Routes, ids and older texts were not touched.
+
+| Place | Kind | Bed | Without a car |
+|---|---|---|---|
+| `es-rambla-castro` | walk | Puerto de la Cruz | Yes: bus 363 from Puerto (also 330 and 546), stop San Agustín, 400 m from the San Pedro viewpoint |
+| `es-san-juan-rambla` | village | Puerto de la Cruz | Yes: bus 363 from Puerto stops at San Juan de la Rambla. Las Aguas is a walk away: length not read on an official page |
+| `es-la-caldera` | nature | Puerto de la Cruz | Partly: buses 345 (from Puerto) and 346 (from La Orotava) stop at Aguamansa, and only some runs go up to La Caldera, a few of them only from March to October |
+| `es-montana-amarilla` | volcano | Los Cristianos | Yes: bus 467 from Los Cristianos to Costa del Silencio, then on foot. Distance from the stop not read |
+| `es-la-encantadora` | nature | Valle Gran Rey (La Gomera) | Not checked: count it as car only |
+
+**Stops that can be swapped**, with the same rules as `scambi.js`, all tastes, all months:
+
+| Route | Free stops | Before | Now |
+|---|---|---|---|
+| `es-sole-inverno` | 2 | 0 | 2 |
+| `es-tenerife-tre-case` | 4 | 0 | 4 |
+| `es-due-isole-piano` | 4 | 0 | 4 |
+| `es-sentieri-due-isole` | 1 | 0 | 1 |
+| the other six | 0 | 0 | 0 |
+
+In the four routes the button now appears for every answer tried. The six others have no free stop: a `plan_b`, a ride, a booking or the name of the place in the texts keeps each day as it is. So the three bus trips never swap, and a place that only a car reaches is never offered there today. But the format cannot say "not reachable without a car": see the requests to the app chat.
+
+**Judgement calls, to look at again**
+- `weather: false` on all five, or the app would never offer them. After a storm or with a fire alert the island closes protected areas (it did in November 2026): the warnings say to look at tenerifeon.es that morning. `es-la-caldera` leaves out July to September for the fire risk.
+- `es-rambla-castro` has difficulty 1 because the text proposes only the first part, there and back. The whole trail is 4.36 km one way, 1 h 50, 312 m up in all (tenerifeon.es), so there is no `walk`: the length of the first part is not known. The side paths to the coast were closed for falling rocks on 15 May 2026, and rocks fell on Playa de Castro on 2 August 2026: no later news found.
+- The sources do not agree on the age of the fort of San Fernando (16th or 18th century): the texts give no date.
+- `es-montana-amarilla`: no official page on closures was found, only no news of any. `es-la-encantadora`: one-way road since March 2026, from the press; not known if it is still so.
+- Pages of the municipality of San Juan de la Rambla are closed to our network: safety works on its coast could not be read.
+
+**Photos**: all from Flickr, licence read on the page of each photo: `rambla-castro` and `san-juan-rambla` (Javier Sanchez Portero, 2008), `montana-amarilla` (Jose Mesa, 2007), `la-encantadora` (Guillaume Baviere, 2018) CC BY-SA 2.0, `la-caldera` (Around Tenerife, 2016) CC BY 2.0. `la-encantadora`: the caption says only "leaving Vallehermoso"; the place was recognised by the lake and the curved dam. `san-juan-rambla` shows Las Aguas, and the text says so.
+
+**Looked at and left out:** Agua García (Tacoronte: a very good one, easy forest path, bus 054 from La Laguna; only a free photo is missing), Chorros de Epina and El Socorro beach (no free photo), Adeje old town (photos only of painted walls), San Marcos beach (pollution, closed), El Bollullo (falling rocks, surf), Camino de las Pencas (closed), Casa del Vino (closed on Mondays).
+
 ## Mexico, Yucatán (`messico-yucatan`): online, 30 places and 4 trips
 
 Published on 24 December 2026 by the overview chat, with Daniele's yes. Tests on that version: 22, 116, 99, 18, all passed; the four trips at 390x844 without errors.
