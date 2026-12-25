@@ -341,8 +341,17 @@
       "weather": false,
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "runs": [
+        "06:50",
+        "21:00"
+      ],
+      "runs_back": [
+        "06:00",
+        "22:30"
+      ],
+      "every_min": 45,
       "operator": "TITSA",
-      "text": "Con la tessera giornaliera. Linea 363, ogni mezz'ora circa: per esempio alle 9:20 nei giorni feriali e alle 9:10 il sabato e la domenica. In 55 minuti si è alla stazione di Icod, poi si va a piedi fino al Drago.",
+      "text": "Con la tessera giornaliera. Linea 363, ogni mezz'ora circa nei giorni feriali, un po' meno spesso il sabato e la domenica: per esempio alle 9:20 nei giorni feriali e alle 9:10 il sabato e la domenica. In 55 minuti si è alla stazione di Icod, poi si va a piedi fino al Drago.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
       "board": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
       "board_back": { "name": "Stazione di Icod de los Vinos", "ll": [28.3694, -16.7198] },
@@ -375,6 +384,15 @@
       "weather": false,
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "runs": [
+        "06:00",
+        "24:35"
+      ],
+      "runs_back": [
+        "05:15",
+        "24:00"
+      ],
+      "every_min": 45,
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Ancora la linea 363, che continua lungo la costa. Alla stazione di Icod passa alle 12:15 e alle 12:45 nei giorni feriali, alle 12:05 e alle 13:15 il sabato e la domenica.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
@@ -409,6 +427,15 @@
       "weather": false,
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "runs": [
+        "06:50",
+        "19:10"
+      ],
+      "runs_back": [
+        "05:15",
+        "20:00"
+      ],
+      "every_min": 45,
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 363, da Puerto de la Cruz a Garachico passando per Icod, senza cambi. Al ritorno le corse partono da Buenavista ogni mezz'ora circa, fino alle 20:00, e passano da Garachico pochi minuti dopo.",
       "warning": "Dopo le 20:00 resta una sola corsa, alle 22:00 nei giorni feriali e alle 22:15 nel fine settimana. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
@@ -511,6 +538,15 @@
       "weather": false,
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "runs": [
+        "05:55",
+        "22:10"
+      ],
+      "runs_back": [
+        "06:15",
+        "22:05"
+      ],
+      "every_min": 60,
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 345, una all'ora: da Puerto parte alle 8:45 e alle 9:45, e in 20 minuti è a La Orotava. Al ritorno passa dalla stazione di La Orotava poco dopo le 12 e poco dopo le 13. In mezzo c'è anche la 352.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
@@ -546,6 +582,15 @@
       "weather": false,
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "runs": [
+        "06:25",
+        "22:30"
+      ],
+      "runs_back": [
+        "05:55",
+        "19:05"
+      ],
+      "every_min": 50,
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 103, diretta: mezz'ora di viaggio, una corsa ogni 40-50 minuti. Da La Laguna parte per esempio alle 9:15 e alle 13:50, da Puerto de la Cruz alle 14:40 e alle 15:30, tutti i giorni. Ferma anche al Giardino botanico. Le due stazioni non sono in centro: quella di La Laguna è a circa 1 km dal centro antico, quella di Puerto a circa 700 metri dal centro vecchio.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
@@ -581,6 +626,15 @@
       "weather": false,
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "runs": [
+        "05:50",
+        "22:00"
+      ],
+      "runs_back": [
+        "06:20",
+        "22:30"
+      ],
+      "every_min": 15,
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 15, diretta: un quarto d'ora di viaggio e una corsa ogni 10-15 minuti, dalla mattina presto fino a notte. La stazione di La Laguna è a circa 1 km dal centro antico: si parte da casa con un po' di anticipo.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
@@ -691,6 +745,15 @@
       "weather": false,
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "runs": [
+        "06:00",
+        "23:00"
+      ],
+      "runs_back": [
+        "06:50",
+        "23:40"
+      ],
+      "every_min": 30,
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 50, una corsa ogni mezz'ora, tutti i giorni: scende fino al mare, ferma a Bajamar e finisce a Punta del Hidalgo. Ci mette 40 minuti. L'ultima torna su verso le 23:40.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
@@ -725,8 +788,17 @@
       "weather": false,
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "runs": [
+        "05:20",
+        "22:15"
+      ],
+      "runs_back": [
+        "06:25",
+        "23:50"
+      ],
+      "every_min": 40,
       "operator": "TITSA",
-      "text": "Con la tessera giornaliera. Linea 473, lungo la costa: un'ora e 20 di viaggio, una corsa ogni mezz'ora circa. Si parte alle 9:25 o alle 9:55; sabato, domenica e nei giorni di festa alle 9:00 o alle 9:40. Da Los Gigantes si torna alle 14:35, 15:05 o 15:35; sabato, domenica e nelle feste alle 14:40, 15:20 o 16:00. Poi ci sono corse fino a sera.",
+      "text": "Con la tessera giornaliera. Linea 473, lungo la costa: un'ora e 20 di viaggio, una corsa ogni 30-40 minuti. Si parte alle 9:25 o alle 9:55; sabato, domenica e nei giorni di festa alle 9:00 o alle 9:40. Da Los Gigantes si torna alle 14:35, 15:05 o 15:35; sabato, domenica e nelle feste alle 14:40, 15:20 o 16:00. Poi ci sono corse fino a sera.",
       "warning": "Il giro è lungo e pieno di fermate. Chi vuole fare prima cambia a Costa Adeje e prende la 477. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
       "board": { "name": "Los Cristianos, fermata principale 7140", "ll": [28.0543, -16.7121] },
       "board_back": { "name": "Los Gigantes, capolinea", "ll": [28.242, -16.8389] },
@@ -760,6 +832,15 @@
       "weather": false,
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "runs": [
+        "06:00",
+        "20:10"
+      ],
+      "runs_back": [
+        "06:30",
+        "20:30"
+      ],
+      "every_min": 60,
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 470, un'ora di viaggio, più o meno una corsa all'ora. Da Los Cristianos parte alle 13:55 nei giorni feriali e il sabato, alle 14:15 la domenica. Al ritorno ce n'è una verso le 17:20-17:30 e una verso le 18:20-18:35.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",

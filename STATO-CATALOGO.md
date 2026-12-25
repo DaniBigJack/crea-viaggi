@@ -15,9 +15,144 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
-Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 10. `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026. `creta` (21 places, 12 drafts, 6 routes) online since 25 December 2026.
+Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 10. `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026. `creta` (21 places, 12 drafts, 6 routes) online since 25 December 2026. `norvegia-occidentale` 9 routes, three of them without a car.
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
+
+## Rides that come by often, a visit for who lands early: online since 25 December 2026
+
+Two keys that the app already reads. Format, validator, 68 new cases in `prova-valida.ps1` (52 refused, 16 accepted), data.
+
+**`every_min` on a ride.** Whole minutes, 1 to 240, on a `train`, `bus` or `cable_car`. Refused: zero, decimals, text, a list, more than 240, `ferry`, `boat`, `flight`, `transfer`, `overnight`, `book_ahead` `true`, longer than from the first to the last ride of `runs` or `runs_back`. A note if no route reads it: no `at`, or a ride from or to an airport. `null` = not known.
+
+We wrote the usual gap in the middle of the day, the longer of the two ways and of weekdays and weekends. `runs` ends where the gaps become more than double: a last bus alone in the night is not in it.
+
+| Ride | Minutes | Source |
+|---|---|---|
+| `es-bus-cristianos-gigantes` | 40 | titsa.com, line 473: 30 to 35 on weekdays, 40 at weekends |
+| `es-bus-puerto-icod`, `es-bus-icod-garachico`, `es-bus-puerto-garachico` | 45 | line 363: 30 on weekdays, 30 to 60 at weekends. After 20:00 a hole of two hours from Garachico, so `runs_back` ends there |
+| `es-bus-puerto-orotava` | 60 | line 345 |
+| `es-bus-laguna-puerto` | 50 | line 103. From Puerto nothing between 19:05 or 19:15 and 21:10 |
+| `es-bus-laguna-santacruz` | 15 | line 15: 10 to 15 |
+| `es-bus-laguna-hidalgo` | 30 | line 50 |
+| `es-bus-cristianos-medano` | 60 | line 470 |
+| `pl-treno-wieliczka` | 30 | kolejemalopolskie.com.pl, table valid until 13 March 2027 |
+| `tr-bus-antalya-cirali`, `tr-bus-cirali-kas` | 60 | lycian-way.com: the minibus of the village leaves every hour from 9 to 17, less often from mid-November to March or April. The other bus comes by more often |
+| `jp-treno-kyoto-nara`, `jp-treno-uji-nara` | 30 | japan-guide.com, e4107 and e3976 |
+| `jp-treno-osaka-himeji` | 15 | e3504 |
+| `jp-treno-kinosaki-amanohashidate`, `jp-bus-ine` | 60 | e3991, e3996 |
+| `jp-treno-osaka-koyasan` | 30 | e4904: 20 to 30 |
+| `jp-treno-kurama` | 20 | e3933, e3967: 15 to 20 |
+| `jp-bus-ohara` | 30 | e3955 |
+
+- **The titsa.com tables have no season or end date**; the ones of Kraków end in March; japan-guide.com speaks of the whole year and gives no last ride, so there the app stops at 21:00. To be read again with the hours of the rides.
+- **Not written, because the app does not read it** on the ride from the landing or to the flight: line 40 (30 minutes), line 10 (40), the train of Kraków airport (30), Haruka and Rapi:t from Kansai (30).
+- **Not written, because no source says it for our months:** in Turkey the bus Antalya to Phaselis (every 30 minutes in November), Kaş to Kınık, Fethiye to Letoon. `jp-treno-nara-osaka`: only "several an hour". `jp-bus-tanabe-hongu`: about every two hours, last bus not known.
+- **Few rides, so never:** lines 342, 343, 348, 355, 482, and everything with a booked seat.
+
+**Los Gigantes:** `at` 09:25 and 15:05 are back in `es-bus-sud` and `es-bus-isola`. With a landing at 23:00 the app takes the bus of 10:05, at 1:30 the one of 12:45. No landing is refused any more because of the bus. In the winter months a landing between 4:15 and 4:45 in the night is refused because it would be dark at the cliffs: with the wait for the bus this is 66 cases of 13,824, before it was 26 (4:30 and 4:45 only).
+
+**`early_visits` on a route.** One or two places for a first day without visits. The validator refuses a place that is a draft, in a day of the route or of a variant, not `difficulty` 1, longer than 2 hours, without `open`, not free, with `weather`, `guide`, `pickup` or a booking, closed in a month of the route, more than 40 minutes from the first bed; without a car also without `car_free` `true` or with another `base`. A note if day 1 has a visit already.
+
+| Route | Place |
+|---|---|
+| `no-lofoten-dieci` | `no-harstad-porto` |
+| `no-grande-nord` | `no-orto-botanico` |
+| `no-tromso-senja` | `no-storgata` |
+| `mx-giro-dei-maya`, `mx-valladolid-e-cenote` | `mx-puerto-morelos` |
+| `jp-neve-terme-castelli` | `jp-sumiyoshi`, now `car_free` `true`: 10 minutes by local train from Namba, where the bed is, and the station is a few steps away (japan-guide.com, e4007) |
+
+Seen in the app with landings at 6:00 and 10:00 in every month; from 16:00 on nothing is added. The price does not change, and without flight hours the trips are the same.
+
+**`car_free` not written, because it would not be true** in about the minutes of `tempi.json`:
+- `fi-circolo-polare`: bus 8 takes 30 minutes, the car 11. At weekends the first one is at 11:20 and then there is one every 75 minutes (timetable 2026-2027 of visitrovaniemi.fi).
+- `es-el-medano`: line 470 takes an hour, the car 20 minutes; and `es-bus-isola` already goes there.
+- `es-vilaflor`: line 482, three rides a day at weekends.
+- `es-montana-amarilla`: see "Spare places for «Su misura»".
+
+**What is missing for the other routes with an empty first day.** Always free, easy, at most two hours, hours known, and not in the route:
+
+| Routes | First bed | Place to look for |
+|---|---|---|
+| `hr-laghi-canyon`, `hr-laghi-e-mulini` | Smoljanac | a village, a viewpoint or a river bank, May to October |
+| `hr-plitvice-inverno` | Zagreb | a walk or a market in the town, good in winter |
+| `is-costa-sud`, `is-quattro-giorni`, `is-ghiaccio-piano` | Hella | a stop without a climb: the nearest waterfall is `difficulty` 2 |
+| `no-fiordi-grande-traversata`, `no-fiordi-due-settimane` | Jørpeland, Bergen | a walk by the sea; a quarter of Bergen that is not Bryggen (the other chat has these files) |
+| `no-treno-bergen-flam`, `no-stavanger-bergen-flam`, `no-fiordi-senza-fretta` | Bergen, Stavanger, on foot | a walk that is not in the trip. Gamle Stavanger is longer than two hours and has a ticket |
+| `no-lofoten-piano` | Svolvær | a walk or a beach: the six we have are all in the trip |
+| `no-tromso-inverno`, `no-tromso-aurora` | Tromsø, on foot | something with fixed hours or always open: `"light"` never opens in the polar night |
+| the five of `marocco-sud` | Marrakech | a garden, a square or the souks: the free one we have is in every route, the others have a ticket |
+| the three of `costa-rica` | San José | a park or a market in the town. Cartago is too far on the day of such a long flight |
+| the five of `nuova-zelanda-sud` | Christchurch | a garden or a walk by the river, all year |
+| `jp-kyoto-nara-osaka` | Kyoto, by metro | a temple or a quarter that is not Gion |
+| `jp-monti-sacri`, `jp-tre-citta-piano` | Osaka, by metro | a park or a quarter: Sumiyoshi is already in both |
+| `es-bus-sud`, `es-bus-isola` | Los Cristianos, on foot | a second walk by the sea |
+| `es-bus-nord` | La Laguna, on foot or by a frequent bus | a park or a viewpoint |
+| `mx-yucatan-piano`, `mx-laguna-e-foresta` | Puerto Morelos | a second place on that coast: the village is already in both |
+| `fi-rovaniemi-piano`, `fi-grande-nord` | Rovaniemi, on foot | a church, the river, a free room: with hours, it is dark early |
+| `fi-inari-sami` | Inari, on foot | the same, in the village |
+| `tr-costa-licia`, `tr-cirali-e-antalya` | Çıralı, on foot | the beach or the village, with its hours |
+
+**Crete, not touched here.** `every_min` 60 is true for `gr-bus-rethymno-chania` and `gr-bus-heraklion-rethymno` in the tables of ktelherlas.gr of 14 April 2027, 13 May, 17 June, 14 September and 5 October 2026. Not for `gr-bus-heraklion-agios`: in May 2026 there were four or five rides a day at weekends. `early_visits`: none, every route has a visit on day 1.
+
+**Checks, with main `f6e0538` merged:** `build.ps1` refuses nothing. `prova-valida` 262 of 262 in each of the three parts, `prova-voli` in seven parts 175, 164, 170, 159, 163, 167, 173, `prova-componi` 217, `prova-abbina` 34, `prova-costi` 18, `prova-pagine` 69, `prova-google` 34, `prova-scambi` 27, `prova-vecchi` 4: all passed. `prova-trasloco` failed once (22 of 28) right after the other tests, then passed 28 of 28 four times out of four alone, and three out of three on `main`. In the failed run the old address kept opening the saved app instead of sending on to the new one. Why is not known: the app chat should look before the address really changes. The nine trips that changed looked at in 390x844: no errors, nothing wider than the screen.
+
+## Western Norway without a car: online since 25 December 2026
+
+Three routes with `vehicle` `public` in `norvegia-occidentale`, May to September. Places already online keep their id, text and driving times; only the hours of `no-floyen` changed.
+
+| Route | Days | Airports | Effort | Nights | Cost per day, 1 / 2 / 4 people (May and Sept; Jun to Aug) | Total for one of two |
+|---|---|---|---|---|---|---|
+| `no-treno-bergen-flam` | 5 | BGO | 1 | Bergen 2, Flåm 1, Bergen 1 | 220 / 160 / 160; 250 / 170 / 170 | 780; 850 |
+| `no-stavanger-bergen-flam` | 8 | SVG, BGO | 3 | Stavanger 3, Bergen 1, Flåm 2, Bergen 1 | 230 / 160 / 160; 250 / 170 / 170 | 1,300; 1,400 |
+| `no-fiordi-senza-fretta` | 10 | SVG, BGO | 3 | Stavanger 3, Bergen 2, Flåm 3, Bergen 1 | 230 / 160 / 160; 250 / 170 / 170 | 1,600; 1,700 |
+
+- **New:** base `stavanger`; 5 `hubs`; 9 rides; 5 places (`no-stegastein-bus`, `no-gamle-stavanger`, `no-preikestolen-bus`, `no-brekkefossen`, `no-otternes`; the first and third are the same places as the ones for cars, with times and text for the bus); 3 photos from Flickr (CC BY 2.0 and CC BY-SA 2.0), looked at one by one; 3 chapters; quiz, facts and missions; `prices.local`.
+- **Day 2 never has a ride with a fixed time.** With a landing after midnight the rest rule takes it away: `prova-voli` showed it. The last night is always in Bergen.
+- **Missing prices, not counted, and the texts say so:** the train Bergen-Myrdal (Vy shows it only while booking), the airport bus of Stavanger, the tour of Otternes. Second check: no official page with these fares could be opened. Some resellers show numbers in search results, but their pages do not open, so none is used.
+- **The edge of 150 euros:** the 10 day trip came out at 154 before rounding and was called medium, without the three missing prices. Now the visit to old Stavanger counts the ticket of the IDDIS museum, which its text always proposed: 170 NOK, 16 euros, read on the page of Fjord Norway. The trip is at 155.9, shown as 160: above medium in every month. The `cost_note` says that walking is free. **The margin is thin:** the 5 day trip is at 155.3, the 10 day one at 155.9; one lower price takes them back to 150. See request 3. Who asks for medium can still see them, as "above your budget", like every trip one band higher.
+
+**Second check, with fresh eyes (25 December 2026).** Every new text, hour, price and warning was read again on its page, except the few in the list of uncertain things below; the bed prices were not read again. Trains, boats, shuttles, tram and prices of the rides match. Changed:
+- Train Bergen-Myrdal: tickets open 115 days before, not 120 (only the Flåm railway has 120); the 12:09 takes about 3 hours.
+- Stegastein: the timetable gives 20 minutes at the top. Our bus back is now 10:50 and 15:50, not 11:00 and 16:00.
+- Preikestolen: no 9:30 bus on any page. Now 9:00, in the list of Fjord Norway from May to September. Go Fjords runs only at weekends in May and September, from another street, with a fixed hour for the return: said. Its page has no hours and no price, they are only in its booking calendar.
+- Kystbussen: "up to 14 a day" and "lane 4" were on no page: removed. The fast rides are sold only in advance: said.
+- Return ticket of the Flåm railway: only for who starts in Flåm.
+- `no-floyen`: starts from 08:00 to 21:30, not 09:00 to 18:30. The official page says 7:30 to midnight, 8:00 at weekends. Holidays can be shorter: it showed 9:00 to 20:00 for 25 December.
+- Otternes: coordinates from the English Wikipedia, which cites the Norwegian mapping authority.
+- Destination: the `text` no longer says "Un viaggio in auto". Suitcase and Bergen `sleep` no longer take a car for granted. The two lines on mountain roads show only with a hire car.
+- Removed, no source: 230 days of rain in Bergen (quiz), people of Bergen who start the day with a climb, 1,333 steps on Ulriken.
+- Drawings: no musk ox above Otternes and no stave church above the trains.
+- Photos: right place, licence and author read on the three Flickr pages.
+
+**Uncertain, to check in spring 2027:**
+- Read for summer 2027: trains (Vy, R40 and Flåm railway), boats and buses of Norway's best. **Not out yet:** bus to Preikestolen, Kystbussen (exact times only in its planner), bus 925 to Steinsdalsfossen (timetable of 2026, it says 8:25 from 22 June to 9 August and 8:55 otherwise: the plan has 8:25, so nobody misses it). The texts say it.
+- First and last airport bus of Stavanger: not known, so the ride has no `runs`.
+- The bed of Stavanger (159 and 169 euros) comes from one travel site, which the network does not open: never read again. No second source could be opened. Kept as weak, because without it the app takes the country bed (149 and 171), and May and September would look cheaper.
+- The months of the guided tour at Otternes are not on its page.
+- Coordinates of Brekkefossen: from a web search where two or more sites agree, not from an official page. The two bus stops were placed by hand near the road.
+- Preikestolen: Fjord Norway does not say the year of its list, and no page we could open gives the hours of the return. Our 16:00 is an idea, and the text says to look at the last bus.
+
+**Left out:** the night ship and Geiranger. Missing for them: fares from port to port and sailing days of Havila and Hurtigruten; bus Ålesund-Hellesylt, times and fare; summer boats Hellesylt-Geiranger (suspended since September 2026 in our data, but a price sheet of 2026 exists); day ticket of Ålesund. Ulriken: no official price and no free photo of the cable car. Undredal: no free photo.
+
+**Sites that did not open, useful in the allowed list:** `www.pulpitrock.no` (bus to Preikestolen), `www.flybussen.no` (Stavanger airport: price, first and last bus).
+
+**Requests to the app chat:**
+1. Done in `main`: the check on Stavanger in `prova-componi.js` accepts both answers.
+2. The warning on tickets says "Treno da Bergen a Stazione di Myrdal": the hub needs an article, or a short name.
+3. **A missing price still counts as zero in the total and in the band** (`costi.js`). `main` now writes under the cost what is left out, by name: good, and it covers our train, airport bus and Otternes. Still open: near an edge, a trip with something left out should go in the higher band. Here the ticket of the museum does it, with little margin.
+4. Small wish: a drawing with a town of wooden houses and one with an old farm. Today the nearest ones are `arrivo` and `naeroy`.
+
+**Searches with "Solo viaggi senza auto"**, 2,475 combinations of answers a month, without a trip, before and after:
+
+| | May | June | July | August | September |
+|---|---|---|---|---|---|
+| `main` | 211 | 415 | 1,001 | 1,001 | 450 |
+| with these routes | 138 | 371 | 864 | 861 | 395 |
+
+June to September: from 2,867 to 2,491 of 9,900 (29.0% to 25.2%). `main` has Crete now, so the numbers are lower than in the first version of this table. May and September gain a little less than before the second check, because the 10 day trip is no longer called medium.
+
+**Checks (second check):** with `main` `ca7c691` merged. `build.ps1` refuses nothing; `prova-componi` 217 of 217, `prova-voli` in three parts 175 + 170 + 202, `prova-abbina` 34 of 34, `prova-costi` 18 of 18, `prova-pagine` 69 of 69, `prova-google` 34 of 34, `prova-trasloco` 28 of 28, `prova-vecchi` 4 of 4, `prova-scambi` 27 of 27. The three trips at 390x844 in May, July and September, and two of them with the lowest effort: every day and section opened, no page errors, nothing wider than the screen. The live map was not seen: this check does not load it.
 
 ## Crete (`creta`): online since 25 December 2026
 
@@ -30,7 +165,7 @@ Euros per person per day, without the flight, exact numbers before the rounding 
 | `gr-heraklion-piano` | 5 | Heraklion 4 | 118.3 | 85.5 | 90 |
 | `gr-rethymno-piano` | 5 | Rethymno 4 | 113.8 | 80.6 | 80 |
 | `gr-palazzi-e-mare` | 9 (was 8) | Heraklion 2, Agia Galini 4, Heraklion 2 | 111.2 | 79.9 plus taxi | 80 |
-| `gr-tre-porti` (HER to CHQ) | 8 | Heraklion 2, Rethymno 3, Chania 2 | 124.9 | 85.9 | 90 |
+| `gr-tre-porti` (HER to CHQ) | 8 | Heraklion 2, Rethymno 3, Chania 2 | 126.2 | 87.2 | 90 |
 | `gr-sud-e-nord` | 11 | Heraklion 3, Agia Galini 4, Heraklion 1, Rethymno 2 | 117.2 | 84.0 plus taxi | 80 |
 | `gr-creta-piano` | 13 | Heraklion 2, Agia Galini 5, Heraklion 1, Rethymno 4 | 115.9 | 82.3 plus taxi | 80 |
 
@@ -66,6 +201,12 @@ Euros per person per day, without the flight, exact numbers before the rounding 
 - `official_domains`, request for the app chat: `ktelherlas.gr`, `astiko-irakleiou.gr`, `incrediblecrete.gr`, `chq-airport.gr`, `necca.gov.gr`, `culture.gov.gr`, `amch.gr`, `hh.gr`, `cretaquarium.gr`.
 
 **Answers that find no trip**, before and after Crete, on all combinations of April, May, June, September and October: 661 to 175 of 12,375. Low budget with a mild or warm place: 265 to 33 of 2,750. The same in May and June: 212 to 17 of 1,100 (May 119 to 17, June 93 to 0).
+
+**Corrected in the evening of 25 December (notes of the coordinating catalogue chat):** `gr-tre-porti` promised two palaces and the castle of Heraklion, but had one palace and no castle: Koules is now on day 3 (09:00, bus at 12:30) and the text says only Knossos. Its cost for two goes from 85.9 to 87.2. Koules has `closed_days` [2] and the holidays of hh.gr.
+
+**Open question, sent to the app chat (62):** the label of the budget compares the rounded cost. `gr-palazzi-e-mare` is 80.5 without the taxi and is offered as low budget. `no-fiordi-senza-fretta` had the same problem (154, shown 150); with the ticket of the IDDIS museum it is 155.9 and is offered as high budget.
+
+**Hourly buses (25 December, evening):** the tables of ktelherlas.gr read for nine days (14, 17, 18 April 2027; 13 and 17 May, 20 June, 14 September, 4 and 5 October 2026), four directions. `every_min` 60 with `runs` on Heraklion to Rethymno and Rethymno to Chania. `gr-tre-porti` leaves Rethymno at 12:00: at weekends in April there is no 11:00.
 
 **Before publishing, with main bb0fa6c merged:** build refuses nothing; componi 204, voli 120 + 129 + 139, abbina 32, costi 18, pagine 62, google 34, trasloco 27, vecchi 4, scambi 27, all green; the six routes at 390x844 without errors. The three trips with the taxi say in their first text that it is not in the total.
 
@@ -895,7 +1036,7 @@ In the four routes the button now appears for every answer tried. The six others
 
 **Second check, 25 December 2026, by the coordinating chat:** the five texts compared again with the pages of tenerifeon.es, webtenerife.co.uk and lagomera.travel: they agree. La Caldera is free and without booking for normal visitors (only groups book). The five photos looked at: right place, clear. The drawing `scogliere` (with puffins) became `falesie` in the Canaries (`es-los-gigantes`) and in New Zealand (4 places, their plates, 6 days).
 
-**Bus to Los Gigantes (`es-bus-cristianos-gigantes`):** the hours of line 473 are in its text. In the two routes the ride has no `at`: with it the app holds the bus like a ferry and refuses a landing at 23:00 or at 1:30, even if there is one every half hour, and `prova-voli` is red. Do not put it there.
+**Bus to Los Gigantes (`es-bus-cristianos-gigantes`):** the hours of line 473 are in its text. For some hours the ride had no `at`, because the app held the bus like a ferry and refused late landings. Now it has `every_min`, and the `at` is back: see "Rides that come by often" at the top.
 
 **New keys, 25 December 2026.** `car_free` `true` only on `es-rambla-castro` and `es-san-juan-rambla`: bus 363 leaves Puerto de la Cruz every half hour, also on Saturdays, Sundays and holidays (titsa.com). Without the key: `es-montana-amarilla` (bus 467 takes 35 minutes, double the drive, and then there is a walk), `es-la-caldera` (few runs go up there), `es-la-encantadora` (no bus read). `swappable` is on 26 days of the four routes with a car: most are `[]`, because the title or the `plan_b` speaks of the stop ("Il Drago e la lava" is the tree and Garachico). It replaces the table above: the stops that can really change are `es-puerto-de-la-cruz` (`es-sole-inverno`, day 4), `es-los-roques` and `es-vallehermoso` (`es-sentieri-due-isole`, days 5 and 6), `es-vallehermoso` and `es-agulo-abrante` (`es-due-isole-piano`, day 7). `es-montana-amarilla` has no stop to replace today: it waits for a new route.
 

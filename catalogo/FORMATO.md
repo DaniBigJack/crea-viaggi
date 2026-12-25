@@ -186,7 +186,7 @@ Leave both keys out when the page says:
 | `book_ahead` | no | `true` if it must be booked and we do not know how long before: the app lists it without a date. Not needed next to one of the two keys below |
 | `book_days_before` | no | Book by this many days before the visit: `30`. See "When to book" |
 | `book_opens_days` | no | On sale from this many days before the visit: `56`. Never with `book_days_before` |
-| `car_free` | no | `true` if people get there from `base` without a car, in about the minutes of `tempi.json`: on foot, by metro, or by a bus that runs all day. Those minutes are for driving, so check it on a source. `false` = not without a car. Only for «Su misura»: see "Stops that can change" |
+| `car_free` | no | `true` if people get there from `base` without a car, in about the minutes of `tempi.json`: on foot, by metro, or by a bus that runs all day. Those minutes are for driving, so check it on a source. `false` = not without a car. For «Su misura» ("Stops that can change") and for the first day ("When people land early") |
 | `photo` | yes | Key in `foto.json` |
 | `art`, `chapter` | no | Drawing name; chapter key in `libro.json` |
 | `level` | yes | `visited` only if the owner of the app said so, otherwise `researched` |
@@ -214,6 +214,7 @@ Leave both keys out when the page says:
 | `takes_car` | no | `true` if the hire car comes too |
 | `closed_days`, `closed_days_months`, `closed_dates` | no | As for blocks: the days with **no ride at all**, in both directions. Fewer rides stay in `warning`. The app changes the order of the days if it can, or says it: do not write the same dates in `warning`, only what to do instead |
 | `runs`, `runs_back` | no | First and last departure of the day, from `from` to `to` and from `to` to `from`: `["05:30", "21:40"]`. See below |
+| `every_min` | no | More or less the minutes between two rides, for a train, bus or cable car that comes by often: `30`. See below |
 | `board`, `board_back` | no | The stop or station where people get on at `from`, and at `to` for the ride back: `{ "name": "Stazione di Alfa", "ll": [45.1, 15.1] }`. See below |
 | `operator`, `text`, `warning` | no | |
 
@@ -235,7 +236,7 @@ The app writes "Si sale qui: …" before the `text` of the ride, and "Naviga" go
 
 With `runs` and `runs_back` the app knows if there is still a ride after a late landing, or already one before an early flight. Inside the two hours it raises no doubt. Outside, it says which one is the first or the last, to look for a bed near the airport, and to read the `warning`. No key, or `null`, means not known: very early and very late the app says so.
 
-- The app reads them only on a `train`, `bus` or `transfer` from or to an airport. Elsewhere they are allowed, with a note.
+- The app reads them on a `train`, `bus` or `transfer` from or to an airport, and on any ride with `every_min`. Elsewhere they are allowed, with a note.
 - Always two times. The first is a time of the day. The last can be after midnight, and then it is written `24:35`: at most `26:59`, because from three o'clock on the app speaks of the first ride of the morning. The same time twice = one ride a day.
 - `runs_back` only with `both_ways` `true`. If only one direction is known, write only that one.
 - **Only hours that are true on every day of the `months`.** If weekdays, Saturdays, Sundays or seasons differ, take the latest of the first rides and the earliest of the last ones, and write the others in `text` or `warning`.
@@ -245,9 +246,20 @@ With `runs` and `runs_back` the app knows if there is still a ride after a late 
 - A separate night line stays in the `warning`, with its hours in both directions: that is where the app sends people.
 - A route cannot have an `at` outside these hours: the validator refuses it.
 
+### A ride that comes by often
+
+The `at` of a ride is held: who reaches the stop later has missed it, and with some flights the app then takes out a place or says no. With `every_min` it takes one of the next rides, `at` plus once, twice… that many minutes, writes the new hour and "controllate gli orari". Never after the last hour of `runs` (`runs_back` on the way back), or after `base_until` when it is not known.
+
+- A whole number of minutes, from 1 to 240. A ride that comes less often is not one to wait for: leave the key out. No key, or `null` = the `at` is held.
+- Only on a `train`, `bus` or `cable_car`. Refused on a `ferry`, `boat` or `flight`, on a `transfer` (it comes when it is called), on an `overnight` ride, and with `book_ahead` `true`: a booked seat is on one ride.
+- **Only from a source that says how often it runs in the `months` of the trip**, or from a timetable read ride by ride. The page goes in the `sources`.
+- Take the usual gap in the middle of the day. If the two directions, or the days of the week, differ, the longer one. With a change, the ride that comes less often.
+- **With `every_min`, `runs` ends where the gaps become more than double**: a last bus alone in the night goes in `text` or `warning`, or the app would promise rides in the hole. Longer than from the first to the last ride is refused.
+- It works only on a ride with an `at` in a route. It is not read on the ride that takes people from the airport after landing, or to it for the flight: those are already free to move. If no route reads it, a note says so.
+
 ## Route
 
-`id`, `name`, `text`, `photo`, `months`, `difficulty`, `wild`, `vehicle`, `airport` (arrival), `airport_out` (only if they leave from another one), `tested` (`true` only if the owner says they did this route), `budget_day_eur` (per person without flight, may be `null`), `car_extra` (optional, see "Prices"), `climate` (optional, see below), `days`, `variants` (optional, below), `retired` (optional, see below).
+`id`, `name`, `text`, `photo`, `months`, `difficulty`, `wild`, `vehicle`, `airport` (arrival), `airport_out` (only if they leave from another one), `tested` (`true` only if the owner says they did this route), `budget_day_eur` (per person without flight, may be `null`), `car_extra` (optional, see "Prices"), `climate` (optional, see below), `days`, `variants` (optional, below), `early_visits` (optional, below), `retired` (optional, see below).
 
 `retired`: `true` on a route that is not offered any more. **A published route, variant or destination is never deleted, and never changes airports or number of days:** the database keeps only the id of the route, and people have their flights. The new route gets a new id, and the old one stays with `"retired": true`. The app leaves it out of the proposals and of the pages for Google, and the trips already made with it still open. It must stay correct like the others. Only whole routes can be retired, not a variant: ask the app chat first. `node strumenti/prova-vecchi.js` checks all this against what is online.
 
@@ -275,6 +287,20 @@ The last day has `base` `null` and ends at the airport.
 - `{ "link", "at", "back", "new_car" }`: a ride. `back: true` = from `to` to `from`. `new_car: true` = another hire car is waiting on arrival. Without it, and without `takes_car`, the car stays where the link started and the validator refuses later drives until they are back.
 
 A route is refused if one of its months is not in the `months` of a link, or of a stop that is not optional, or if no day has the place of its cover `photo`.
+
+### When people land early
+
+`early_visits`: one or two block ids, the best one first, `["al-osum"]`. For a route whose first day has no visits, only the way to the bed. Who lands early has free hours: the app leaves the bags at the hotel and adds the first place that fits, never after 18:00 or in the dark. It is one more thing: the price, the other days and the choice of the trip stay the same, and without flight hours nobody sees it.
+
+The validator refuses a place that is not all of this:
+- a ready block of this destination, in no day of the route or of its variants;
+- for everybody and short: `difficulty` 1, `duration_h` at most 2;
+- `cost_eur` 0, and none of `weather`, `guide`, `pickup`, `book_ahead`, `book_days_before`, `book_opens_days`;
+- `open` written. In winter in the far north a place with `"light"` never opens: it needs hours, or `"any"`;
+- good in all the `months` of the route;
+- at most `local_min` minutes from the first bed. Without a car, `car_free` `true` and that bed as its `base`. By normal car, no `vehicle` `4x4`.
+
+Nothing fits: leave the key out. `[]` and `null` are refused. If the first day already has a visit, a note says that nobody sees the list. A variant that starts from another bed keeps the list: there the app looks again, and leaves out what is far.
 
 ### Stops that can change
 
@@ -338,7 +364,8 @@ People type when they land and when they fly back. The app calculates what fits,
 
 - Never broken: the limits of `regole.json`, `drive_h`, `rest_h`, and with `dark: never` the car parked by sunset. A changed day uses `tempi.json`, not its `drive_h`.
 - **Arrival**, the first that works: as written; later the same day; stop moved to another day that passes nearby; stop taken out, optional ones first, never the cover photo; first night near the airport; one more night; no.
-- **Return**, the same backwards: as written; last stops moved to the evening before; taken out; last night near the airport, with the car returned the evening before; no.
+- **Return**, the same backwards: as written; last stops moved to the evening before, or to the first day, when they land early; taken out; last night near the airport, with the car returned the evening before; no.
+- **Landing early**, with a first day without visits: one place of `early_visits` is added. See "When people land early".
 - When a stop is lost, one more night is offered next to it. When a flight does not work, the app says why and which times do.
 - One day less than the route: the app drops a day that starts and ends at the same base, without the cover photo and without `keep`.
 

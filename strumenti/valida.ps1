@@ -334,7 +334,24 @@ function Test-Runs($w, $l) {
     elseif ($z - $a -ge 1440) { Add-Err $w "'$k' is longer than a day: $($x -join ' - ')" }
   }
   if (($null -ne $l.runs_back) -and ($l.both_ways -ne $true)) { Add-Err $w "'runs_back' is only for a link with 'both_ways' true" }
-  if ((($null -ne $l.runs) -or ($null -ne $l.runs_back)) -and ((@('train', 'bus', 'transfer') -cnotcontains $l.by) -or @($d.airports | Where-Object { @($l.from, $l.to) -ccontains $_.code }).Count -eq 0)) { Add-Note $w "nobody sees the first and last ride: the app reads them only on a train, bus or transfer from or to an airport" }
+  if (($null -eq $l.every_min) -and (($null -ne $l.runs) -or ($null -ne $l.runs_back)) -and ((@('train', 'bus', 'transfer') -cnotcontains $l.by) -or @($d.airports | Where-Object { @($l.from, $l.to) -ccontains $_.code }).Count -eq 0)) { Add-Note $w "nobody sees the first and last ride: the app reads them only on a train, bus or transfer from or to an airport, or with 'every_min'" }
+}
+
+# --- a ride that comes by often: who misses one takes the next. The app (dopo in voli.js) counts from the 'at' of the route, never after the last of 'runs' ---
+$oftenMax = 240   # minutes: a ride every four hours or more is not one to wait for
+function Test-Often($w, $l) {
+  $x = $l.every_min
+  if ($null -eq $x) { return }
+  if (-not (Test-Int $x 1 $oftenMax)) { Add-Err $w "'every_min' must be whole minutes between two rides, from 1 to $oftenMax, like 30: '$x'. A ride that comes less often has no 'every_min'" }
+  if (($rules.link_types -ccontains $l.by) -and (@('train', 'bus', 'cable_car') -cnotcontains $l.by)) { Add-Err $w "'every_min' is only for a train, a bus or a cable car: a $($l.by) $(if ($l.by -ceq 'transfer') { 'comes when it is called' } else { 'leaves at its own hours, and is not taken by chance' })" }
+  if ($l.book_ahead -eq $true) { Add-Err $w "'every_min' with 'book_ahead' true: a booked seat is on one ride, who misses it cannot take the next" }
+  if ($l.overnight -eq $true) { Add-Err $w "'every_min' with 'overnight' true: a night on board is one ride" }
+  if (-not (Test-Int $x 1 1439)) { return }
+  foreach ($k in 'runs', 'runs_back') {
+    if (-not ($l.$k -is [array]) -or $l.$k.Count -ne 2) { continue }
+    $a = Get-Clock $l.$k[0]; $z = Get-Late $l.$k[1]
+    if (($null -ne $a) -and ($null -ne $z) -and ($a -le $z) -and ($x -gt $z - $a)) { Add-Err $w "'every_min' is $x, but from the first to the last ride there are only $($z - $a) minutes ('$k')" }
+  }
 }
 
 # --- the stop or the station where people get on. The app writes "Si sale qui: <name>." and "Naviga" goes there ---
@@ -375,9 +392,10 @@ function Test-Board($w, $l) {
 # --- one link: train, ferry, flight... ---
 function Test-Link($l) {
   $w = "$($ctx.id)/link $($l.id)"
-  Test-Fields $w $l @('id', 'by', 'from', 'to', 'both_ways', 'hours', 'months', 'weather', 'cost_eur', 'sources', 'checked_at') @('cost_note', 'operator', 'text', 'warning', 'book_ahead', 'book_days_before', 'book_opens_days', 'overnight', 'takes_car', 'closed_days', 'closed_days_months', 'closed_dates', 'runs', 'runs_back', 'board', 'board_back')
+  Test-Fields $w $l @('id', 'by', 'from', 'to', 'both_ways', 'hours', 'months', 'weather', 'cost_eur', 'sources', 'checked_at') @('cost_note', 'operator', 'text', 'warning', 'book_ahead', 'book_days_before', 'book_opens_days', 'overnight', 'takes_car', 'closed_days', 'closed_days_months', 'closed_dates', 'runs', 'runs_back', 'every_min', 'board', 'board_back')
   Test-Closed $w $l
   Test-Runs $w $l
+  Test-Often $w $l
   Test-Board $w $l
   if (-not ($l.id -is [string]) -or ($l.id -cnotmatch '^[a-z]{2}-[a-z0-9]+(-[a-z0-9]+)*$')) { Add-Err $w "'id' must look like jp-treno-tokyo-kyoto" }
   if ($rules.link_types -cnotcontains $l.by) { Add-Err $w "'by' must be one of: $($rules.link_types -join ', ')" }
@@ -437,7 +455,7 @@ function Test-Swappable($v, $day, $stops, $r, $edge) {
 
 # --- one route, or a route with a variant. $w = the name in the messages. It uses the tables of Test-Destination, like Move-To ---
 function Test-Route($r, $w) {
-  Test-Fields $w $r @('id', 'name', 'text', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'airport', 'budget_day_eur', 'days') @('budget_note', 'airport_out', 'tested', 'variants', 'car_extra', 'climate', 'retired')
+  Test-Fields $w $r @('id', 'name', 'text', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'airport', 'budget_day_eur', 'days') @('budget_note', 'airport_out', 'tested', 'variants', 'car_extra', 'climate', 'retired', 'early_visits')
   if ((Test-Has $r 'retired') -and -not (($r.retired -is [bool]) -and $r.retired)) { Add-Err $w "'retired' can only be true: leave it out for a route that is offered" }
   if (-not (Test-Text $r.name)) { Add-Err $w "'name' is empty" }
   Test-Prose $w 'text' $r.text
@@ -495,6 +513,7 @@ function Test-Route($r, $w) {
         if ($s.back -eq $true) { $a = $l.to; $z = $l.from; if ($l.both_ways -ne $true) { Add-Err $v "'$($l.id)' does not run in the other direction" } }
         foreach ($mo in $r.months) { if (@($l.months) -notcontains $mo) { Add-Err $v "month ${mo}: '$($l.id)' does not run" } }
         if ($l.weather -eq $true) { $weather = $true }
+        if ($null -ne $at) { $ctx.timed[$l.id] = 1 }
         $k2 = if ($s.back -eq $true) { 'runs_back' } else { 'runs' }
         if (($null -ne $at) -and ($l.$k2 -is [array])) {
           $first = Get-Clock $l.$k2[0]; $until = Get-Late $l.$k2[1]
@@ -542,6 +561,39 @@ function Test-Route($r, $w) {
   if (@($used.Keys | Where-Object { $blocks[$_].photo -ceq $r.photo }).Count -eq 0) { Add-Err $w "the place on the cover (photo '$($r.photo)') is not in any day" }
 }
 
+# --- a place more on day 1, for who lands early (inAnticipo in voli.js). $r is the whole route: the places of its variants count too ---
+$earlyH = 2   # LEGGERA_H in voli.js
+function Test-Early($r, $w) {
+  $x = $r.early_visits
+  if (-not ($x -is [array]) -or $x.Count -lt 1 -or $x.Count -gt 2 -or @($x | Where-Object { Test-Text $_ }).Count -ne $x.Count) { Add-Err $w "'early_visits' must be a list of one or two places, the best first, like ['al-osum']: leave it out if there are none"; return }
+  if (@($x | Select-Object -Unique).Count -ne $x.Count) { Add-Err $w "'early_visits' repeats a place" }
+  $first = @($r.days)[0]; $bed = $first.base
+  $drive = @('car', '4x4') -ccontains $(if (Test-Has $first 'vehicle') { $first.vehicle } else { $r.vehicle }); $rough = $(if (Test-Has $first 'vehicle') { $first.vehicle } else { $r.vehicle }) -ceq '4x4'
+  $days = @($r.days) + @($r.variants | Where-Object { $null -ne $_ } | ForEach-Object { $_.days }); $there = @($days | ForEach-Object { $_.stops } | ForEach-Object { $_.block } | Where-Object { $_ })
+  if (@($first.stops | Where-Object { Test-Has $_ 'block' }).Count) { Add-Note $w "nobody sees 'early_visits': day 1 has a visit already" }
+  if ($null -eq $bed) { Add-Err $w "'early_visits' needs a bed on day 1"; return }
+  foreach ($k in $x) {
+    $b = $blocks[$k]
+    if ($null -eq $b) { Add-Err $w "'early_visits': '$k' does not exist or is still a draft"; continue }
+    $far = Get-Minutes $bed $k; $shut = @($r.months | Where-Object { @($b.months) -notcontains $_ })
+    $why = @(
+      $(if ($there -ccontains $k) { 'the route or a variant already goes there' })
+      $(if ($b.difficulty -ne 1) { "'difficulty' is $($b.difficulty), not 1" })
+      $(if ($b.duration_h -gt $earlyH) { "it lasts $($b.duration_h) h, more than $earlyH" })
+      $(if ($null -eq $b.open) { "'open' is not known" })
+      $(if (-not (Test-Num $b.cost_eur) -or $b.cost_eur -ne 0) { "'cost_eur' is not 0" })
+      @('weather', 'guide', 'pickup', 'book_ahead' | Where-Object { $b.$_ -eq $true } | ForEach-Object { "'$_' is true" })
+      @($bookKeys | Where-Object { $null -ne $b.$_ } | ForEach-Object { "it has '$_'" })
+      $(if ($shut.Count) { "closed or unsafe in month $($shut -join ', ')" })
+      $(if ($null -eq $far) { "minutes from '$bed' not known" } elseif ($far -gt $rules.limits.local_min) { "it is $far minutes from '$bed', the first bed (limit $($rules.limits.local_min))" })
+      $(if ($drive -and -not $rough -and ($b.vehicle -ceq '4x4')) { 'it needs a 4x4' })
+      $(if (-not $drive -and ($b.car_free -ne $true)) { "there is no car, and 'car_free' is not true" })
+      $(if (-not $drive -and ($b.base -cne $bed)) { "there is no car, and its 'base' is '$($b.base)', not the first bed '$bed'" })
+    ) | Where-Object { $_ }
+    if ($why) { Add-Err $w "'early_visits': '$k' does not fit: $($why -join '; ')" }
+  }
+}
+
 # --- a variant: the whole route is built again with its days, and gets the checks of any route ---
 function Test-Variant($r, $x, $w) {
   $vw = "$w variant $($x.id)"
@@ -579,7 +631,7 @@ function Test-Variant($r, $x, $w) {
 # --- one destination ---
 function Test-Destination($did) {
   $dir = Join-Path $Catalogue $did
-  $script:ctx = @{ id = $did; box = $null; bases = @(); categories = @(); places = @(); photos = @(); art = @(); chapters = @(); drives = $false; ports = @{}; edge = @{} }
+  $script:ctx = @{ id = $did; box = $null; bases = @(); categories = @(); places = @(); photos = @(); art = @(); chapters = @(); drives = $false; ports = @{}; edge = @{}; timed = @{} }
   if (-not (Test-Path -LiteralPath $dir)) { Add-Err $did 'folder is missing'; return }
   $d = Read-Json "$dir/destinazione.json" "$did/destinazione.json"
   $bl = Read-Json "$dir/blocchi.json" "$did/blocchi.json"
@@ -768,6 +820,7 @@ function Test-Destination($did) {
     $w = "$did/route $($r.id)"
     if (-not (Test-Text $r.id) -or $seen[$r.id]) { Add-Err $w "'id' is missing or repeated" } else { $seen[$r.id] = 1 }
     Test-Route $r $w
+    if (Test-Has $r 'early_visits') { Test-Early $r $w }   # here and not in Test-Route: once, with the days of all its variants
     if ($null -ne $r.climate) {   # here and not in Test-Route: a variant may sleep elsewhere
       Test-Climate "$w climate" $r.climate
       if ($d.climate.base -ceq $r.climate.base) { Add-Err "$w climate" 'the base is the one of the destination: leave it out' }
@@ -779,6 +832,8 @@ function Test-Destination($did) {
       Test-Variant $r $x $w
     }
   }
+  # the app never reads 'every_min' on the ride from the airport after landing, or to it for the flight
+  foreach ($l in $links.Values) { if (($null -ne $l.every_min) -and (-not $ctx.timed[$l.id] -or @($d.airports | Where-Object { @($l.from, $l.to) -ccontains $_.code }).Count)) { Add-Note "$did/link $($l.id)" "nobody reads 'every_min': it needs an 'at' in a route, on a ride that is not from or to an airport" } }
   if ($d -and $ctx.drives -and ($null -eq $d.driving)) { Add-Err "$did/destinazione.json" "'driving' is null, but a route is by car" }
 
   # suitcase and good to know, with their conditions

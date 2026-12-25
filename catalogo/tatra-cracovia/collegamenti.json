@@ -111,6 +111,15 @@
    "cost_eur": 2.1,
    "cost_note": "Da 7,50 a 9,50 złoty: il prezzo va a chilometri, e qui contiamo il più alto. Si compra alla macchinetta del treno o dal controllore.",
    "book_ahead": false,
+   "runs": [
+    "04:38",
+    "23:38"
+   ],
+   "runs_back": [
+    "04:11",
+    "23:11"
+   ],
+   "every_min": 30,
    "operator": "Koleje Małopolskie",
    "text": "Si prende il treno della linea SKA1 fino a Wieliczka Rynek Kopalnia: 23 minuti, con una partenza ogni mezz'ora per quasi tutto il giorno. Da lì la miniera è a pochi minuti a piedi, e per tornare si sale nella stessa stazione. In alternativa c'è il bus 304, dalla fermata Dworzec Główny Zachód alla fermata Wieliczka Kopalnia Soli, con un biglietto per le zone I e II.",
    "warning": "Fino al 13 marzo 2027 si parte da Cracovia alle 8:08, 8:38, 9:08, 9:38 e così via; si torna alle 12:41, 13:11, 13:41 e così via. Il 24 dicembre c'è circa un treno all'ora. Per dopo, e comunque il giorno prima, si guarda il sito di Koleje Małopolskie. Prima si sceglie l'ora della visita, poi il treno. I tre quarti d'ora, con l'attesa e la strada a piedi, sono una nostra stima.",
