@@ -17,7 +17,7 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
 
-## Northern Norway (`norvegia-nord`): ready for the second check, not online
+## Northern Norway (`norvegia-nord`): second check done, not online
 
 Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with photo, 16 drafts, 4 links, 6 routes. Of the aim of 25 to 30 places, two are missing: they wait for free photos.
 
@@ -35,12 +35,12 @@ Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with pho
 **What is uncertain**
 - Ferry Gryllefjord-Andenes (long loop): summer only, small, cannot be booked, times of 2027 not published. The 3 hours are our estimate, queue included. fergeruter.info says that passengers are free; a blog seen only in a search says there is a fee in 2026. The day has a `plan_b` by road.
 - Ferry Brensholmen-Botnhamn: the times read are those of June 2027. July to September must be checked, and the text says so.
-- Day 13 of the long loop is 4.9 hours of driving (301 km). Days 5 and 6 have no ready stop, only ferries: their places are drafts.
+- Day 13 of the long loop is 4.9 hours of driving (301 km). Days 5 and 6 have no ready stop, only ferries: their places are drafts, and since the second check title and `plan_b` say that they are travel days.
 - Not found on a page we could open: prices of the Trollfjord boats and of Polaria, opening hours of Polaria, prices of the museums in A, the car park of Haukland. The length of the Trollfjord trip is an estimate. The price of the aurora trip is from one company.
 - Hours and prices in Tromso come from Wikivoyage, not from the sites of the places, which this environment does not reach.
 - Climate: the page does not say the years of the averages, so the text says "degli anni passati".
-- Sami culture: only names and one line from general sources. No Sami or official page was reachable, so no place about it was written.
-- Avalanches: only a general warning. varsom.no is not reachable.
+- Sami culture: no Sami or official page was reachable, so the line and the names (Romsa, Sážžá, Gávvalváhki) were taken out. Only the draft of the Tromso Museum still says that one of its rooms is about it.
+- Avalanches: only a general warning. varsom.no is not reachable; the text names it because the Farnesina page recommends it.
 
 **Cost per day: "to be calculated" on purpose.** Car, fuel and food are the ones of `norvegia-occidentale`, `local` is the 24 hour bus ticket of Tromso (140 NOK). Missing: `bed` (no price for Tromso, Lofoten or Senja could be read; the average of the whole country would be too low) and `car_extra` (ferries are known, tolls and parking are not).
 
@@ -52,7 +52,29 @@ Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with pho
 
 **Sources used:** nasjonaleturistveger.no and vegvesen.no (road office), fergeruter.info (ferries), avinor.no, viaggiaresicuri.it, roughguides.com, Wikipedia and Wikivoyage pages read before the refusal.
 
-**Checks, 25 December 2026, with main `ad0d72d` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` 161 of 161, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18. Answers without a trip: 2227 before, 1851 now, of 29,700. Every route opened at 390x844 in each of its months (24 trips), all days open: no error of the app, nothing wider than the screen, no broken photo. Texts of all six routes read in at least one month, screenshots looked at in a sample. Not seen: the online map and the weather, whose sites are closed here (tiles.openfreemap.org, api.met.no). Not run: `prova-valida`, `prova-pagine`, `prova-google`, `prova-trasloco`.
+### Second check, 25 December 2026
+
+All texts read again (561 lines with 203 numbers, drafts included) and compared with the pages that open from here. 66 lines changed or taken out, 78 written. No route lost a month.
+
+**Main corrections**
+- **Works, missing before.** E10 tunnel Nappstraumtunnelen, between Leknes and Reine: until December 2027 cars pass behind a pilot car once or twice an hour, closed 23:00-06:00 with one passage. New E10/rv. 85 near Harstad and E8 near Tromso: until 2028. Now in `good_to_know`, in the driving rules and in the `plan_b` of the days concerned (vegvesen.no).
+- **Ferries.** Melbu: 06:20 (Sunday 07:50) to 21:30; before we gave the times of the other direction. Brensholmen: on Saturday the 17:00 (back 16:00) is the last one. "Two or three a day" for Gryllefjord had no source and is out.
+- **Winter.** Cable car at 11:30, in the light, and Arctic Cathedral at 14:00, because in winter it opens for a few hours, probably in the afternoon. Warnings for 24-26 and 31 December, 1 January and Easter 2027.
+- **Promises taken out:** snow in titles and texts, "luce blu" on a trip up to April, blue poppies in September. The two winter trips have new names; the ids are the same.
+- **Without a source, out or changed:** "red" warehouse of the Polar Museum (the photo shows it dark brown), colours of the rorbu of Sakrisoy, sheep in tunnels because of the wind (the road office says heat), sleeping bans and the 150 metres for tents, Viking grave of Senja, age of the pines of Anderdalen. After hitting an animal: police 02800 (vegvesen.no) or 175 (Farnesina).
+- **Photos:** the 23 licences read again on Flickr, all right. The text now says that the photo of A is from a mountain path and that the ship in the Trollfjord is bigger than the tour boat.
+- **Tromso, busy months:** now January to April, June, September. Wikivoyage says March, April, June and September to November; January is the film festival; February comes from a search only.
+
+**Still uncertain**
+- Brensholmen-Botnhamn from 30 June 2027 and Gryllefjord-Andenes for all of 2027: no times published. Search only: in 2026 Gryllefjord ran from 13 May to 27 September, and a new contract starts in May 2027, so the company may change.
+- Nappstraumtunnelen, summer stop of 2027: the page gives 15 July to 15 August without saying clearly which year. The text says only that it may be free.
+- Seen only in a search, so written as "to be checked": works at the cable car stations, one of the two museums in A closed, short hours of the Arctic Cathedral in winter, holiday closing times. No page about Norwegian holidays opens from here, so there are no `periods` yet; Easter 2027 (28 March) is the calendar.
+- Not found: hours of the churches of Trondenes and Vagan, prices, times and season of the Trollfjord boats (September above all), price and hours of Polaria.
+- Vagan church (1898, about 1,200 seats, vote of 1814) was not read again: Wikipedia answered 429 before that page, and nothing more was asked. Seats and year are also on the Flickr page of the photo.
+- The sources of car, fuel and food prices do not open from here: they are the same as in `norvegia-occidentale`. Cost per day stays "to be calculated".
+- Not reachable, besides the list above: polarmuseum.no, lifeinnorway.net, visitbergen.com, norden.org, timeanddate.com, lovdata.no, norgesbank.no, sciencenorway.no, nrk.no, regjeringen.no.
+
+**Checks, with main `ad0d72d` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` alone 161 of 161, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18, `prova-pagine` 32 of 32, `prova-google` 34 of 34 (one failed at first: a title was too long, corrected), `prova-trasloco` 27 of 27. Light copies are there for the 23 photos. The 24 trips (each route in each of its months) opened at 390x844 with all days open: no error, nothing wider than the screen, no broken photo; screenshots looked at in a sample of nine. Not seen: online map and weather, closed here. Not run: `prova-valida` (the validator did not change), Windows PowerShell 5.1.
 
 ## Format for texts that fit the trip (25 December 2026)
 
