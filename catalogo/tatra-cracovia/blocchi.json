@@ -1037,7 +1037,7 @@
    "id": "pl-strazyska",
    "destination": "tatra-cracovia",
    "base": "zakopane",
-   "name": "La valle Strążyska",
+   "name": "Valle Strążyska",
    "category": "montagna",
    "ll": [
     49.2787,
@@ -1085,7 +1085,7 @@
    "id": "pl-koscieliska",
    "destination": "tatra-cracovia",
    "base": "zakopane",
-   "name": "La valle Kościeliska",
+   "name": "Valle Kościeliska",
    "category": "montagna",
    "ll": [
     49.27545,
@@ -1110,7 +1110,7 @@
     "up_m": 300,
     "hours": 5
    },
-   "warning": "Si parte da Kiry, a circa 8 chilometri da Zakopane. Il ritorno dipende da un taxi, da fissare il giorno prima con l'albergo, o da un bus di cui non abbiamo letto gli orari: senza un ritorno sicuro non si va. Se il cielo si fa scuro si torna subito indietro. La gola Kraków si può saltare; chi entra si ferma prima della scala: da lì il sentiero è a senso unico e passa in una grotta buia.",
+   "warning": "Si parte da Kiry, a circa 8 chilometri da Zakopane: senza un ritorno sicuro, in taxi o in bus, non si va. Se il cielo si fa scuro si torna subito indietro. La gola Kraków si può saltare; chi entra si ferma prima della scala: da lì il sentiero è a senso unico e passa in una grotta buia.",
    "open": [
     "08:00",
     "10:00"
@@ -1134,7 +1134,7 @@
    "id": "pl-chocholowska",
    "destination": "tatra-cracovia",
    "base": "zakopane",
-   "name": "La valle Chochołowska",
+   "name": "Valle Chochołowska",
    "category": "montagna",
    "ll": [
     49.28239,
@@ -1159,7 +1159,7 @@
     "up_m": 240,
     "hours": 4.5
    },
-   "warning": "Si parte da Siwa Polana, a circa 11 chilometri da Zakopane. Il ritorno dipende da un taxi, da fissare il giorno prima con l'albergo, o da un minibus di cui non abbiamo letto gli orari: senza un ritorno sicuro non si va. Se il cielo si fa scuro si torna subito indietro. Acqua e qualcosa da mangiare si portano: non abbiamo letto gli orari del rifugio.",
+   "warning": "Si parte da Siwa Polana, a circa 11 chilometri da Zakopane: senza un ritorno sicuro, in taxi o in minibus, non si va. Se il cielo si fa scuro si torna subito indietro. Acqua e qualcosa da mangiare si portano: non abbiamo letto gli orari del rifugio.",
    "open": [
     "08:00",
     "10:00"

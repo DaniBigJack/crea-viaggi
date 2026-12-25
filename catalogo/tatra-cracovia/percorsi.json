@@ -629,8 +629,16 @@
      "plan_b": "Se piove, se c'è ghiaccio o se il parco avvisa di un pericolo, si resta in paese: il Centro del parco, in via Chałubińskiego 42a, ha una mostra gratis al coperto (dal lunedì al sabato, da prenotare su internet), poi il mercato e un caffè caldo. Se manca solo un ritorno sicuro, si va a piedi alla valle Strążyska, che si può rivedere con più calma.",
      "stops": [
       {
+       "link": "pl-taxi-koscieliska",
+       "at": "07:30"
+      },
+      {
        "block": "pl-koscieliska",
        "at": "08:00"
+      },
+      {
+       "link": "pl-taxi-koscieliska-ritorno",
+       "at": "14:15"
       }
      ]
     },
@@ -642,8 +650,16 @@
      "plan_b": "Se il tempo è brutto, se manca un ritorno sicuro o se le gambe sono stanche, si passa la giornata in paese: le case di legno, via Krupówki e, se non è domenica, la mostra del Centro del parco. In montagna non si va per forza.",
      "stops": [
       {
+       "link": "pl-taxi-chocholowska",
+       "at": "07:30"
+      },
+      {
        "block": "pl-chocholowska",
        "at": "08:00"
+      },
+      {
+       "link": "pl-taxi-chocholowska-ritorno",
+       "at": "13:45"
       }
      ]
     },
