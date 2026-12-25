@@ -590,7 +590,8 @@
       }).filter(Boolean);
       const prima = O.scritti[era], via = prima ? O.luoghi(prima).filter(x => !programma.some(y => y.b === x.b)) : [];
       const estremo = i === 0 || i === N - 1, letto = prima && prima.base !== d.base, cambia = via.length || letto || programma.some(x => x.auto);
-      const out = { ...d };
+      const out = { ...d }, deposito = d.programma.findIndex(x => x.bagagli);
+      if (deposito >= 0) out.bagagli = deposito;   // prima di quale tappa si passa dall'albergo: i km e il percorso lo contano (componi.js, app.js)
       if (nuova || programma.length !== prima.programma.length || via.length || letto) delete out.drive_h;   // contava altre tappe
       if (via.length || letto && i < N - 1 && !nuova) out.title = i === 0 ? `Arrivo e notte ${a_(d.base)}` : i === N - 1 ? 'Rientro da ' + porto(OUT).name : letto || prima.base !== gg[i - 1].base ? `Verso ${nome(d.base)}` : `${nome(d.base)} e dintorni`;
       if (S.in && d.base !== S.dove && i === (S.in === 'inizio' ? 0 : N - 2)) out.title = i ? `Verso ${nome(d.base)}` : `Arrivo e notte ${a_(d.base)}`;

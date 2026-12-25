@@ -112,6 +112,9 @@ const min = O.min, due = n => String(n).padStart(2, '0');
     // Le tappe che il primo giorno ha già restano alla loro ora, e la giornata sta nei limiti
     const solo = O.adatta(x, { arrivo: V.arrivo }); if (solo.ok) for (const t of solo.days[0].tappe) no(d.tappe.some(y => y.b === t.b && (!t.at || Math.abs(min(y.at) - min(t.at)) <= F.late_min)), t.b.id + ' cambia ora');
     no(d.tappe.length <= L.stops_day && d.tappe.reduce((h, t) => h + t.b.duration_h, 0) <= L.day_h && !d.programma.some(y => y.bagagli), 'troppo pieno');
+    no(d.bagagli === d.programma.findIndex(y => nuove.includes(y)) || d.programma.slice(d.bagagli).filter(y => y.b).length > nuove.length, 'non si sa quando si lasciano i bagagli');
+    // In auto le ore di guida contano anche la strada fino all'albergo
+    if (auto && !d.programma.some(y => y.l)) { const giro = [route.airport, ...d.programma.slice(0, d.bagagli).map(y => y.b.id), d.base, ...d.programma.slice(d.bagagli).map(y => y.b.id), d.base]; no(giro.slice(1).reduce((s, z, i) => s + min_(giro[i], z), 0) / 60 <= (lontano ? F.drive_h_far : F.drive_h) + .05, 'troppa guida con il passaggio in albergo'); }
     return guai;
   }
 
