@@ -650,6 +650,11 @@
       if (out.plan_b && prima) out.plan_b = altriGiorni(out.plan_b, inFila(i - 1), inFila(i + 1));
       return pulisci(out, programma);
     });
+    // Due giorni non hanno mai lo stesso titolo: chi legge non li distinguerebbe, e una nota segue il suo giorno dal titolo (note.js). Cambia quello scritto qui, mai quello del catalogo
+    const scrittoQui = days.map((d, i) => d.title !== O.scritti[gg[i].i]?.title), presi = new Set(days.filter((_, i) => !scrittoQui[i]).map(d => d.title));
+    days.forEach((d, i) => { if (!scrittoQui[i]) return;
+      if (presi.has(d.title)) d.title = (/ e dintorni$/.test(d.title) ? [`Una giornata ${a_(d.base)}`, `Un altro giorno ${a_(d.base)}`] : /^Verso /.test(d.title) ? [`In viaggio v${d.title.slice(1)}`, `Ancora v${d.title.slice(1)}`] : []).find(t => !presi.has(t)) || d.title;
+      presi.add(d.title); });
     // Le giornate scambiate perché una tappa sarebbe stata chiusa. Con i voli un giorno scambiato può perdere delle tappe e cambiare titolo: si dice anche quello nuovo, che è quello che si legge nel programma
     // Se con i voli la tappa non ci sta nemmeno lì, lo scambio serve a perdere solo quella e non anche un'altra: si dice insieme, una volta sola
     const andate = new Set();

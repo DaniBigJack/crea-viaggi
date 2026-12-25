@@ -62,9 +62,9 @@ const tappe = r => r.days.map(d => (d.stops || []).map(s => s.block || s.link).j
         const conUno = m => m && [...m.map(riga => [...riga, riga[k]]), [...m[k], 0]];
         const t = { points: [...tempi.points, gemello.id], min: conUno(tempi.min), km: conUno(tempi.km) };
         const r = { mese: route.months[0], giorni: route.days.length, budget: 2, clima: 1, selvaggio: route.wild, fatica: 5 };
-        // giorno: cosa cambiare in quel giorno; luogo e nuovo: nella tappa vera e nel gemello; altri: i percorsi della destinazione; via: in tutto il percorso
-        const si = ({ giorno = {}, luogo = {}, nuovo = {}, altri, percorso = {} } = {}) => S.opzioni(
-          { ...route, ...percorso, days: route.days.map((x, j) => j === i ? { ...x, ...giorno } : x) },
+        // giorno: cosa cambiare in quel giorno; prima: nel giorno prima; luogo e nuovo: nella tappa vera e nel gemello; altri: i percorsi della destinazione; via: in tutto il percorso
+        const si = ({ giorno = {}, luogo = {}, nuovo = {}, altri, percorso = {}, prima = {} } = {}) => S.opzioni(
+          { ...route, ...percorso, days: route.days.map((x, j) => j === i ? { ...x, ...giorno } : j === i - 1 ? { ...x, ...prima } : x) },
           { ...D, routes: altri || D.routes, blocks: { ...D.blocks, [via.id]: { ...via, ...luogo }, [gemello.id]: { ...gemello, ...nuovo } } },
           r, t, cat.regole).some(o => o.giorno === i && o.via === via.id && o.metti === gemello.id);
         if (si()) caso = { si, via, gemello, route, i };
@@ -79,6 +79,8 @@ const tappe = r => r.days.map(d => (d.stops || []).map(s => s.block || s.link).j
     prova('  con una tappa sola in quel giorno: resta', !si({ giorno: { plan_b: 'Con la pioggia si parte un po\' più tardi.', stops: route.days[i].stops.filter(x => x.block === via.id) } }));
     prova('  dipende dal tempo: resta, anche se il catalogo la dà per cambiabile', !si({ luogo: { weather: true }, giorno: { swappable: [via.id] } }));
     prova('  swappable nel catalogo vale più delle parole', si({ giorno: { plan_b: chiusa, swappable: [via.id] }, luogo: torre, nuovo: torre }) && !si({ giorno: { swappable: [] } }));
+    const vicino = { percorso: { airport: route.days[i - 1].base }, nuovo: { base: route.days[i].base } };   // l'aeroporto accanto al letto, come a Bangkok: partire da lì sembrerebbe giusto
+    prova('il giorno dopo un treno di notte non si cambia: si parte da dove il treno arriva, non da un letto', si(vicino) && !si({ ...vicino, prima: { base: null } }));
     prova('titolo che descrive il luogo: quello nuovo deve essere lo stesso genere di cosa', !si({ giorno: { title: 'La torre di mattina' }, luogo: torre, nuovo: { text: '' } }) && si({ giorno: { title: 'La torre di mattina' }, luogo: torre, nuovo: torre }));
     const senzaAuto = { percorso: { vehicle: 'public' }, giorno: { vehicle: undefined } };
     prova('senza auto: un luogo vicino in auto non basta', !si({ ...senzaAuto, altri: [] }));

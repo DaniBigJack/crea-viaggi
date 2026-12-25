@@ -102,6 +102,8 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   // Le frasi dicono il vero, e una visita spostata sta dove si può
   function coerente(x, V, r) {
     const guai = [], no = (c, m) => c || guai.push(m), detto = [...r.frasi, ...r.date], IN = x.route.airport, OUT = x.route.airport_out || IN, eraIl = b => x.days.findIndex(d => d.tappe.some(t => t.b === b)) + 1;
+    // Due giorni con lo stesso titolo non si distinguono, e una nota (note.js) finirebbe nel giorno sbagliato
+    { const T = r.days.map(d => d.title), doppio = T.find((t, i) => T.indexOf(t) !== i); no(!doppio, `due giorni si chiamano "${doppio}"`); }
     // I giorni scambiati si trovano nel programma, con il titolo che si legge
     for (const f of r.date) for (const [, titolo, n, nuovo] of f.matchAll(/"([^"]+)" ora è il giorno (\d+) \([^)]*\)(?:, e si chiama "([^"]+)")?/g)) no(r.days[n - 1]?.title === (nuovo || titolo), `il giorno ${n} non si chiama "${nuovo || titolo}"`);
     r.days.forEach((d, i) => d.tappe.forEach(({ b, at }) => detto.filter(f => f.startsWith(b.name + ':') || f.startsWith(b.name + ' (')).forEach(f => {

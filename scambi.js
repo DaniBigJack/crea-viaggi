@@ -77,7 +77,7 @@
   }
 
   // Un giorno in cui si può toccare qualcosa: non il primo né l'ultimo (i voli), senza treni o traghetti, senza giorni oltre i limiti
-  const libero = (route, i) => i > 0 && i < route.days.length - 1 && route.days[i].stops.length > 0 && route.days[i].stops.every(s => s.block) && !route.days[i].over_limit;
+  const libero = (route, i) => i > 0 && i < route.days.length - 1 && !!route.days[i - 1].base && route.days[i].stops.length > 0 && route.days[i].stops.every(s => s.block) && !route.days[i].over_limit;
 
   // Il luogo nuovo è di quelli che si possono mettere senza cambiare niente altro: niente prenotazioni, chiusure, meteo o mezzi speciali
   function adatto(route, r, via, b) {
