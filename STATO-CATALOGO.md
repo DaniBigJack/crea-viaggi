@@ -1012,6 +1012,28 @@ Five smaller requests are in the section about New Zealand.
 
 Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2026, last with "Publish Turkish coast".** Now routes, their airports and their number of days do not change: see `retired` in FORMATO.md.
 
+**Second check, 25 December 2026, branch `claude/turchia-controllo`. Ready to publish: no, because the bus times, the last buses and the pages about Fethiye, Babadag and Kekova were not read again** (the second session was not allowed to open those 13 sites). The trip went online while this check was running. **The corrections below should go online soon:** the first texts said less than the ministry does, and a mission asked people to drink from a fountain.
+
+*Corrected*
+- Entry, from the page and the PDF sheet of the ministry (updated 9 December 2026): past attacks and caution in cities, tourist and seaside places; no crowds near military, police and worship places; which areas are advised against (not this coast); earthquakes, fires, stray dogs and rabies, infections; one free passport page, stamps, renewed identity card. Also the Greek island stamp, documents always carried, no photos of military zones, the emergency number of the consulate, paragliding.
+- Paspatur: a mission and the book told people to drink at the fountain. The ministry says the water is not drinkable.
+- Olympos: the gate belongs to a small temple; the year of the end of the pirates is out, because two ministry pages give two different years.
+- Airport of Antalya: international flights use terminal 2, the tram leaves from terminal 1, with a free shuttle.
+- First evening: the last minibus from the junction to Cirali is at 17:40. By our calculation, who lands after 13:00 may miss it. The app still offers the 16:15 and 20:15 bus: the text and plan B now say it. The real cure is the key `runs`, when the format has it.
+- The weak price of the bed in Cirali is now said to the traveller, in "Buono a sapersi".
+- `before` on the feast, on 1 May and on 29 October. The feast (16 May 2027) has its second, independent page: the Italian embassy in Ankara.
+
+*Checked and right:* the ticket prices of the ten ministry sites, their winter hours (Olympos, Phaselis, Patara, Myra, St Nicholas), the exchange rate, the 25 photos against their place, 22 Flickr licences and authors, the book chapters that rest on ministry pages. Cost for two on the 8 day trip of 12 May: about 70 euros a day each. No source gives a whole closed day, so no `closed_dates`.
+
+*Not checked again:* every bus time, price and last bus, Cirali-Kas included; Aminta, Babadag, Oludeniz, Kayakoy churches, Saklikent; the Kekova boat; the Yanartas ticket; the hours until 1 May 2027 on the province page; the beds; the 3 Unsplash licences; the book chapters that rest on those sites.
+
+*Tests after the corrections, on a copy with the main of 25 December 2026 (700e93f):* `build.ps1` refuses nothing; `prova-abbina` 32, `prova-componi` 191, `prova-costi` 18, `prova-google` 34, `prova-pagine` 59, `prova-scambi` 27, `prova-trasloco` 27 (alone: with all the others at the same time it ran out of its 15 seconds), `prova-vecchi` 4, `prova-voli` 160, all green. `prova-regole` not run.
+
+*Weak for the traveller*
+- 12 May 2027, 8 day trip: day 5 has Xanthos at 10:00 on 16 May, the first morning of the feast, when sites usually open only after midday. The app says it at the top of the programme, but does not move the visit.
+- No text says where to buy the ticket for Cirali-Kas, or what to do when the bus to Dalaman is missed.
+- Leads from web searches, pages not opened: Kaputas 60 lira a person in 2026 (`cost_eur` stays empty); from May to October the Cirali minibus may run every hour from 8:40 to 19:40.
+
 **Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. The app calculates **about 70 euros a day each for two people**, by bus and in simple pensions.
 
 **Ready:** 25 places with photo, 3 drafts, 16 rides, map, driving times, 12 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (25 chapters), games (32 questions, 27 facts, 31 missions, bingo). **The validator refuses nothing.**
@@ -1054,7 +1076,7 @@ Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2
 - Our estimates: length of visits, last start, the waiting added to the rides. The help for the pronunciation is ours, from the rules of turkeytravelplanner.com.
 - `before_min` and a bed near the airport: not known.
 
-**Holidays:** the feast of the sacrifice, 15 to 19 May 2027, has `avoid`. The dates of the religious feasts come from two pages of the same site (turkeytravelplanner.com): a second, independent page is still to be found. A web search on 25 December 2026 gave the same days from several Turkish newspapers, but none of those pages opens here (cnnturk.com, dunya.com, turkgun.com, officeholidays.com, vakithesaplama.diyanet.gov.tr are closed), so they are not among the sources. 19 May is a national holiday every year: after 2027 it needs its own line.
+**Holidays:** the feast of the sacrifice, 15 to 19 May 2027, has `avoid`. The dates of the religious feasts come from turkeytravelplanner.com and, for 16 May 2027, from the page of the Italian embassy in Ankara. 19 May is a national holiday every year: after 2027 it needs its own line.
 
 **Decided:** Cirali stays in the 8 day route (two independent pages agree on the bus to Kas). The Antalya Museum stays out: closed at least until 1 May 2027. No boat trip to Kastellorizo in a route.
 
@@ -1064,4 +1086,4 @@ Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2
 
 **Asks other files:** nothing any more: `ktb.gov.tr` and `muze.gov.tr` are in `official_domains`, and the prefix `tr-` is in `prova-voli`.
 
-**Next:** 1. the second page for the feast (`vakithesaplama.diyanet.gov.tr`, the official calendar, has to be opened in the environment: asked, not answered yet); 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. the neighbour countries on the map (`strumenti/mappa-vicini.js`): Greek islands, not done.
+**Next:** 1. put the corrections of the second check online, then read again the 13 sites it could not open; 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. the neighbour countries on the map (`strumenti/mappa-vicini.js`): Greek islands, not done.
