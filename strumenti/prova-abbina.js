@@ -47,6 +47,14 @@ A.carica(leggi).then(async cat => {
   const alFreddo = clima => A.proponi({ ...tre, destinazioni: tre.destinazioni.filter(D => D.id === 'albania-sud').map(D => ({ ...D, routes: [{ ...D.routes[0], ...(clima ? { climate: { tmax_c: Array(12).fill(4), tmin_c: Array(12).fill(-3) } } : {}) }] })) }, { ...base, clima: 0 });
   o = [alFreddo(false), alFreddo(true)]; prova('il clima di un percorso vale più di quello della destinazione', !o[0].length && o[1][0]?.tmax === 4 && o[1][0].tmin === -3 && o[1][0].dClima === 0, o.map(L => L.map(x => [x.id, x.tmax])));
 
+  // "Solo viaggi senza auto": gli stessi quattro percorsi, con la Croazia in treno, poi con una guida, poi in treno con un giorno in auto
+  const mezzi = (vehicle, cost) => ({ ...tre, destinazioni: tre.destinazioni.map(D => D.id !== 'croazia' ? D : { ...D, routes: D.routes.map(x => ({ ...x, vehicle, cost })) }) }), a6 = { ...base, mese: 6, senza: true };
+  o = [['car'], ['public'], ['guided'], ['public', { km: 80, car_days: 1 }]].map(([v, c]) => A.proponi(mezzi(v, c), a6)); prova('senza auto: solo i viaggi in cui nessuno guida, neanche per un giorno', o.map(ids).join('|') === '|hr-laghi-canyon|hr-laghi-canyon|', o.map(ids));
+  prova('  i punti non cambiano, e chi non lo chiede vede tutto come prima', o[1][0].punti === A.proponi(mezzi('public'), { ...a6, senza: false }).find(x => x.id === 'hr-laghi-canyon').punti && ids(A.proponi(tre, { ...a6, senza: false })).join() === ids(p({ mese: 6 })).join(), o[1]);
+  o = [A.quasi(mezzi('public'), { ...a6, mese: 7, giorni: 11 }), A.cambi(mezzi('public'), { ...a6, giorni: 11 })]; prova('  anche se bisogna cambiare qualcosa, l\'auto non torna', o[0].length && o[0].every(x => x.o.id === 'hr-laghi-canyon') && o[1].length, [o[0].map(x => [x.cambi, x.o.id]), o[1]]);
+  prova('  e mentre si risponde si sa se ce ne sono', A.esce(mezzi('public'), a6) && !A.esce(tre, a6) && A.esce(tre, { ...a6, senza: false }), [A.esce(mezzi('public'), a6), A.esce(tre, a6)]);
+  const conAuto = intero.destinazioni.flatMap(D => D.routes.filter(x => x.days.some(d => ['car', '4x4'].includes(d.vehicle || x.vehicle)) !== !!A.giorniAuto(x)).map(x => x.id)); prova('  giorni in auto: giusti su tutto il catalogo', !conAuto.length, conAuto);
+
   // Mese flessibile
   const set = A.MESI.indexOf('settembre') + 1, uno = (r, dal) => A.proponi(tre, { ...base, mese: 0, ...r }, dal).find(x => x.id === 'hr-laghi-canyon');
   o = uno(); prova('flessibile: la Croazia, con tutti i mesi in cui va bene', o && o.mesi.length && o.mesi.every(m => p({ mese: m }).some(x => x.id === o.id)) && A.MESI.every((_, i) => o.mesi.includes(i + 1) || !A.valuta(o.route, o.D, { ...base, mese: i + 1 }, R)), o?.mesi);

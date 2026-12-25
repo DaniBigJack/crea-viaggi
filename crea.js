@@ -76,17 +76,17 @@ const mescola = L => { for (let i = L.length - 1; i > 0; i--) { const j = Math.f
 // Dietro ogni domanda ci sono i viaggi che vanno ancora bene con le risposte date prima. Dietro all'ultima, quelli che si stanno per proporre
 function possibili(i) {
   copertine ||= mescola(cat.destinazioni.flatMap(D => D.routes.map(route => ({ D, route, url: foto({ D }, route.photo), nome: D.dest.name, credito: credito({ D }, route.photo) })))).sort((a, b) => APRE.includes(b.route.photo) - APRE.includes(a.route.photo));
-  const mese = i > 0 && r.mese ? copertine.filter(x => x.route.months.includes(r.mese)) : copertine;
+  const tutti = r.senza ? copertine.filter(x => !A.giorniAuto(x.route)) : copertine, mese = i > 0 && r.mese ? tutti.filter(x => x.route.months.includes(r.mese)) : tutti;
   const giorni = i > 1 ? mese.filter(x => Math.abs(x.route.days.length - r.giorni) <= R().days_shift) : mese;
   const ultimi = i === 5 ? A.proponi(cat, { ...r, fatica: 5 }, mese0()).map(o => copertine.find(x => x.route.id === o.id)) : [];
-  return [ultimi, giorni, mese, copertine].find(L => L.length);
+  return [ultimi, giorni, mese, tutti, copertine].find(L => L.length);
 }
 // Il cursore cambia la foto: un viaggio selvaggio quanto si è scelto, se si può nel mese giusto
 const quanto = v => { const d = x => Math.abs(x.route.wild - v), L = possibili(1); return [...L, ...copertine].reduce((a, x) => d(x) < d(a) ? x : a); };
 
 const NIENTE = 'Ancora nessun viaggio';
 function domanda(i) {
-  const q = Q[i], date = Object.fromEntries(Q.filter((x, j) => j !== i && valida(x)).map(x => [x.k, r[x.k]]));
+  const q = Q[i], date = { ...Object.fromEntries(Q.filter((x, j) => j !== i && valida(x)).map(x => [x.k, r[x.k]])), senza: r.senza };
   // Con le altre risposte già date, queste non danno ancora un viaggio: si dice prima, e si possono toccare lo stesso
   const vuote = new Set(q.v.map(([v]) => v).filter(v => !A.esce(cat, { ...date, [q.k]: v }))), no = v => vuote.has(v);
   // Se non ne dà nessuna, la colpa è delle altre risposte: segnarle tutte non aiuta a scegliere
@@ -98,7 +98,7 @@ function domanda(i) {
   mostra(`<div class="testa"><div class="passi" aria-hidden="true">${Q.map((_, n) => `<i${n < i ? ' class="fatto"' : n === i ? ' class="ora"' : ''}></i>`).join('')}</div><div class="scritta">
       ${i || valida(q) ? '' : '<p class="intro">Sei domande, e ti proponiamo fino a tre viaggi già pronti, giorno per giorno.</p>'}
       <p class="quale" id="quale">Domanda ${i + 1} di ${Q.length}</p><h2 aria-describedby="quale spiega">${esc(q.t)}</h2><p id="spiega">${esc(q.p)}</p></div></div>
-    <div class="foglio">${scelte}${chiuso ? '<p class="small mute legenda">Con le altre risposte non c\'è ancora un viaggio: poi ti diciamo che cosa cambiare.</p>' : ''}
+    <div class="foglio">${scelte}${chiuso ? '<p class="small mute legenda">Con le altre risposte non c\'è ancora un viaggio: poi ti diciamo che cosa cambiare.</p>' : ''}${r.senza ? '<p class="small mute legenda">Cerchi solo viaggi senza auto.</p>' : ''}
       ${i || mancante() < 0 ? `<div class="row piede">${i ? `<a class="btn ghost" href="#${i}">Indietro</a>` : ''}${mancante() < 0 ? '<a class="btn ghost" href="#proposte">Torna alle proposte</a>' : ''}</div>` : ''}
       ${i ? '' : '<p class="mete"><b>Sai già dove andare?</b> <a class="btn sec" href="#mete">Tutte le mete</a></p><p class="small mute esempio">Vuoi vedere prima un esempio? <a href="?t=albania-sud">Apri l\'Albania del Sud</a> · <a href="?privacy">Privacy</a></p>' + miei()}
       <p class="credit" data-credito></p></div>`, 'domanda');
@@ -137,9 +137,7 @@ function avvisi(o) {
   }
   const dure = o.facoltative.filter(b => b.difficulty > r.fatica);
   if (dure.length) L.push(`Più faticoso di quanto hai chiesto, ma facoltativo e con un'alternativa: ${nomi(dure)}.`);
-  if (o.route.vehicle === '4x4') L.push('Serve un 4x4 e qualcuno che lo sappia guidare su piste e guadi.');
-  if (o.route.vehicle === 'public') L.push('Si viaggia senza auto a noleggio.');
-  if (o.route.vehicle === 'guided') L.push('Si viaggia con una guida o un autista.');
+  if (o.route.vehicle === '4x4') L.push('Qualcuno deve saper guidare un 4x4 su piste e guadi.');
   if (o.passaggi.some(x => x.l.overnight)) L.push('Almeno una notte si passa in viaggio.');
   if (o.oltre) L.push(o.oltre === 1 ? o.passaggi.length ? 'Un giorno ha più viaggio del solito.' : 'Un giorno ha più guida del solito.' : `${o.oltre} giorni hanno più ${o.passaggi.length ? 'viaggio' : 'guida'} del solito.`);
   return L;
@@ -155,19 +153,31 @@ function perche(o) {
 const conosciuti = o => `<p class="small mute">${esc(A.conosciuti(o.days.flatMap(d => d.tappe.map(t => t.b))))}</p>`;
 // Senza il costo restano due caselle: che manca lo dice l'avviso
 const fatti = o => `<div class="facts${o.alGiorno == null ? ' f2' : ''}"><div><small>Durata</small><b>${o.route.days.length} giorni</b></div>${o.alGiorno == null ? '' : `<div><small>Al giorno</small><b>~${euro(o.alGiorno)}</b></div>`}<div><small>Fatica</small><b>${o.fatica} su 5</b></div></div>`;
+// Serve qualcuno che guidi? Si dice su ogni viaggio, prima di aprirlo
+const AUTOBUS = '<path d="M5 17V6.5C5 4.6 8 4 12 4s7 .6 7 2.5V17zM5 12h14M8 17v2.5M16 17v2.5M8.3 14.6h.1M15.6 14.6h.1"/>', AUTO = '<path d="M4 17v-4.2l2-5.3C6.3 6.6 7 6 8 6h8c1 0 1.7.6 2 1.5l2 5.3V17zM4.2 12.5h15.6M6.5 17v2M17.5 17v2M7.5 14.8h.1M16.4 14.8h.1"/>';
+function mezzo({ route }) {
+  const n = A.giorniAuto(route), v = route.vehicle;
+  const t = n ? v === '4x4' ? 'Serve un 4x4 a noleggio' : 'Serve un\'auto a noleggio' + (v === 'car' ? '' : n === 1 ? ' per un giorno' : ` per ${n} giorni`) : v === 'guided' ? 'Con guida o autista: non serve guidare' : 'Senza auto: non serve guidare';
+  return `<p class="mezzo"><svg viewBox="0 0 24 24" aria-hidden="true">${n ? AUTO : AUTOBUS}</svg>${t}</p>`;
+}
 const lista = (L, c) => L.length ? `<ul class="${c}">${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
 const testata = (o, tag) => `<img src="${foto(o, o.route.photo)}" alt="" loading="lazy"><div class="ptx"><span class="hand">${esc(o.D.dest.name)}</span><${tag}>${esc(o.route.name)}</${tag}></div>`;
 
 // primo: il viaggio con più punti degli altri, quando ce n'è più d'uno
 const scheda = (o, primo, noti) => `<article class="prop"><a class="pfoto" href="#viaggio-${esc(o.id)}">${testata(o, 'h3')}${primo ? '<span class="primo">Il più adatto a te</span>' : ''}</a>
-  <div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>${fatti(o)}${lista(perche(o), 'si')}${lista(avvisi(o), 'attenti')}${noti ? conosciuti(o) : ''}
+  <div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>${fatti(o)}${mezzo(o)}${lista(perche(o), 'si')}${lista(avvisi(o), 'attenti')}${noti ? conosciuti(o) : ''}
   <a class="btn wide" href="#viaggio-${esc(o.id)}">Vedi i giorni</a></div></article>`;
 
 const riassunto = () => `<div class="chips wrap risposte" role="group" aria-label="Le tue risposte: tocca per cambiarle">${Q.map((q, i) => `<button type="button" data-vai="${i + 1}">${esc(q.s(r[q.k]))}</button>`).join('')}</div>`;
 
+// "Solo viaggi senza auto": non è una settima domanda, si accende guardando le proposte. Chi l'ha acceso vede quanti viaggi ci sarebbero se qualcuno guidasse
+function interruttore(quanti) {
+  const n = r.senza ? A.proponi(cat, { ...r, senza: false }, mese0()).length : 0;
+  return `<button class="solo" type="button" role="switch" aria-checked="${!!r.senza}" data-senza><span><b>Solo viaggi senza auto</b><small>${n > quanti ? `Se qualcuno guida, ${n === 1 ? 'ce n\'è uno adatto' : `ce ne sono ${n} adatti`} a te` : 'Per chi non guida'}</small></span><i aria-hidden="true"></i></button>`;
+}
 // Quello che manca nel catalogo si chiede a Daniele, con le sei risposte già scritte
 const manca = titolo => Chiedi.box(titolo, 'Scrivi a Daniele che viaggio vorresti: le destinazioni nuove si preparano su richiesta.',
-  `Ciao Daniele! Nella tua app non ho trovato il viaggio che cerco.\nLe mie risposte: ${Q.map(q => q.s(r[q.k])).join(', ')}.\n\nMi piacerebbe andare a: `);
+  `Ciao Daniele! Nella tua app non ho trovato il viaggio che cerco.\nLe mie risposte: ${[...Q.map(q => q.s(r[q.k])), ...(r.senza ? ['senza auto'] : [])].join(', ')}.\n\nMi piacerebbe andare a: `);
 const TUTTE = '<p class="mete"><b>Sai già dove andare?</b> <a class="btn sec" href="#mete">Tutte le mete</a></p>';
 const RICOMINCIA = '<p class="piede"><button class="btn ghost" type="button" data-ricomincia>Ricomincia da capo</button></p>';
 
@@ -187,24 +197,24 @@ function aParole(k, v) {
 const mese0 = () => Number(C.piu(oggi(), 14).slice(5, 7)), viaggi = n => n === 1 ? '1 viaggio' : n + ' viaggi';
 // Un viaggio che va bene cambiando una risposta, o due: un tocco, in qualunque punto della scheda, e si vedono i giorni
 const vicino = ({ cambi, o }) => `<article class="prop vicino"><div class="pfoto">${testata(o, 'h3')}</div><div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>
-    <p class="cambi">${esc(maiu(Object.entries(cambi).map(([k, v]) => aParole(k, v)).join(' e ')))}</p>${o.mesi ? `<p class="small mute">Va bene ${esc(neiMesi(o.mesi))}.</p>` : ''}${fatti(o)}
+    <p class="cambi">${esc(maiu(Object.entries(cambi).map(([k, v]) => aParole(k, v)).join(' e ')))}</p>${o.mesi ? `<p class="small mute">Va bene ${esc(neiMesi(o.mesi))}.</p>` : ''}${fatti(o)}${mezzo(o)}
     <button class="btn wide" type="button" data-cambi="${esc(JSON.stringify(cambi))}" data-apri="${esc(o.id)}" aria-label="Cambia e guarda: ${esc(o.route.name)}">Cambia e guarda</button></div></article>`;
 // Le risposte che, cambiate da sole, fanno uscire altri viaggi
 const altre = L => L.length ? `<div class="scelte vie altre">${L.map(({ k, v, n }) => `<button type="button" data-cambi="${esc(JSON.stringify({ [k]: v }))}"><b>${esc(maiu(aParole(k, v)))}</b><small>${viaggi(n)}</small></button>`).join('')}</div>` : '';
 let prima = null;   // le risposte com'erano prima dell'ultimo cambio toccato qui: si possono rimettere
-const annulla = () => prima ? `<p class="small mute annulla">Hai cambiato: ${Q.filter(q => prima[q.k] !== r[q.k]).map(q => `<s>${esc(q.s(prima[q.k]))}</s> <b>${esc(q.s(r[q.k]))}</b>`).join(', ')}. <button class="btn ghost" type="button" data-prima>Rimetti com'era</button></p>` : '';
+const annulla = () => prima ? `<p class="small mute annulla">Hai cambiato: ${[...Q.filter(q => prima[q.k] !== r[q.k]).map(q => [q.s(prima[q.k]), q.s(r[q.k])]), ...(!prima.senza === !r.senza ? [] : [['Solo senza auto', 'Anche in auto']])].map(([a, b]) => `<s>${esc(a)}</s> <b>${esc(b)}</b>`).join(', ')}. <button class="btn ghost" type="button" data-prima>Rimetti com'era</button></p>` : '';
 
 function proposte() {
   // Chi conosce questi luoghi: se vale la stessa frase per tutti si dice una volta sola, sotto
   const P = proponi(), max = R().options_max, visti = P.map(o => o.id), N = P.length < max ? A.quasi(cat, r, mese0(), visti).slice(0, P.length ? max - P.length : max) : [], L = P.length < max ? A.cambi(cat, r, mese0(), [...visti, ...N.map(x => x.o.id)]).filter(x => x.c <= 4) : [];   // oltre è un altro viaggio
   const note = new Set(P.map(conosciuti)), insieme = P.length > 1 && note.size === 1;
   if (P.length) return mostra(`<h2>${P.length === 1 ? 'Un viaggio adatto a te' : P.length + ' viaggi adatti a te'}</h2>
-    <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}${annulla()}${miei()}
+    <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}${interruttore(P.length)}${annulla()}${miei()}
     ${P.length < max ? `<p class="small mute">${P.length === 1 ? 'È il più vicino' : 'Sono i più vicini'} a quello che cerchi.</p>` : ''}<div class="proposte">${P.map((o, i) => scheda(o, !i && P[1]?.punti < o.punti, !insieme)).join('')}</div>${insieme ? [...note][0] : ''}
     ${N.length ? `<h2 class="vicini">Se cambi qualcosa</h2><div class="proposte">${N.map(vicino).join('')}</div>${altre(L)}` : ''}${TUTTE}${manca('Cerchi un altro posto?')}${RICOMINCIA}`);
   const quanti = N.map(x => Object.keys(x.cambi).length);
-  mostra(`<h2>Non abbiamo ancora un viaggio così</h2>
-    <p class="mute">${quanti.every(n => n === 1) ? 'Ma ci siamo quasi: basta cambiare una risposta.' : quanti.includes(1) ? 'Questi sono i più vicini a quello che cerchi.' : 'Questi sono i più vicini: cambiano due risposte o più.'}</p>${annulla()}
+  mostra(`<h2>Non abbiamo ancora un viaggio così${r.senza ? ' senza auto' : ''}</h2>
+    <p class="mute">${quanti.every(n => n === 1) ? 'Ma ci siamo quasi: basta cambiare una risposta.' : quanti.includes(1) ? 'Questi sono i più vicini a quello che cerchi.' : 'Questi sono i più vicini: cambiano due risposte o più.'}</p>${interruttore(0)}${annulla()}
     <div class="proposte">${N.map(vicino).join('')}</div>
     <h2 class="vicini">${L.length ? 'Oppure cambia una risposta' : 'Le tue risposte'}</h2>${altre(L)}<p class="small mute">${L.length ? 'Le tue risposte: toccane' : 'Toccane'} una per cambiarla.</p>${riassunto()}
     ${TUTTE}${miei()}${manca('Vuoi proprio questo viaggio?')}${RICOMINCIA}`);
@@ -233,7 +243,7 @@ function meta(id) {
   const posti = o => { const N = o.days.flatMap(d => d.tappe).filter(t => !t.b.optional).map(t => t.b.name), altri = N.length - 4; return altri > 1 ? `${N.slice(0, 4).join(' · ')} · e altri ${altri} luoghi` : N.join(' · '); };
   mostra(`<p class="su"><a class="btn ghost" href="#mete">Tutte le mete</a></p><h2>${esc(D.dest.name)}</h2>
     <div class="proposte">${L.map(o => `<article class="prop"><a class="pfoto" href="#scheda-${esc(o.id)}"><img src="${foto(o, o.route.photo)}" alt="" loading="lazy"><div class="ptx"><h3>${esc(o.route.name)}</h3></div></a>
-      <div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>${fatti(o)}<p class="small">${esc(posti(o))}</p><p class="small mute">Va bene ${esc(neiMesi(o.route.months))}.${o.alGiorno == null ? ' Costo al giorno ancora da calcolare.' : ''}${quando && !o.route.months.includes(quando) ? ` <b>Non ${esc(A.aMese(quando))}.</b>` : ''}</p>
+      <div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>${fatti(o)}${mezzo(o)}<p class="small">${esc(posti(o))}</p><p class="small mute">Va bene ${esc(neiMesi(o.route.months))}.${o.alGiorno == null ? ' Costo al giorno ancora da calcolare.' : ''}${quando && !o.route.months.includes(quando) ? ` <b>Non ${esc(A.aMese(quando))}.</b>` : ''}</p>
       <a class="btn wide" href="#scheda-${esc(o.id)}">Vedi i giorni</a></div></article>`).join('')}</div>${altroPosto()}`);
 }
 // Un viaggio aperto dalle mete: finché si guarda valgono le risposte che gli vanno bene, poi tornano quelle di chi guarda, che non si toccano
@@ -267,7 +277,7 @@ function apri(codice) {
   if (sue) r = sue;
   if (sue && uno(id)) { if (via) varianti[id] = via; }   // una variante che non c'è più la toglie viaggio()
   else if (r = mie || {}, !mie || !uno(id)) r = A.risposte(D.routes.find(x => x.id === id), D, R());
-  prima = mie && V.numeri(mie) !== V.numeri(r) ? mie : null; salva();
+  prima = mie && (V.numeri(mie) !== V.numeri(r) || !mie.senza !== !r.senza) ? mie : null; salva();
   location.replace('#viaggio-' + id);
 }
 // Il link di una proposta, prima che il viaggio esista: porta con sé le risposte e la variante
@@ -321,7 +331,7 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   prova = { id, su, route, D, tempi, date, r: rr, o, days: o.days, tolte: o.tolte, regole: cat.regole, chi, conto, salva: salvaChi,
     altroMese: r.mese ? `Hai chiesto ${A.MESI[r.mese - 1]}: per un altro mese cambia la prima risposta.` : `Hai scelto ${A.MESI[rr.mese - 1]}: per un altro mese toccalo qui sopra, in "In che mese?".` };
   mostra(`${cima(o)}${fatti(o)}<p class="credit">${credito(o, o.route.photo)}</p>
-    <div class="colonne"><div><p class="racconto">${esc(o.route.text)}</p>${date.length ? '<button class="btn wide" type="button" data-date>Scegli la data</button>' : ''}<button class="btn sec wide manda" type="button" data-manda aria-live="polite">Manda a chi viene con te</button>
+    <div class="colonne"><div>${mezzo(o)}<p class="racconto">${esc(o.route.text)}</p>${date.length ? '<button class="btn wide" type="button" data-date>Scegli la data</button>' : ''}<button class="btn sec wide manda" type="button" data-manda aria-live="polite">Manda a chi viene con te</button>
     <div${M ? ' class="conmappa"' : ''}>${M ? `<div class="hero vmap" role="img" aria-label="${esc(`Mappa del percorso. Si arriva ${A.prepA(arrivo)} ${arrivo}, si dorme ${letti.map(n => `${A.prepA(n)} ${n}`).join(', ')}, si riparte da ${rientro}.`)}">${Cartina(C.sullaMappa(o.days, route, D, G), M).svg(null, 'hero', matchMedia('(min-width:900px)').matches ? 300 : Math.min(Math.max(innerWidth - 32, 340), 420))}</div>` : ''}
     <div>${!o.costo && o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
     ${o.ingressi ? `<p class="small mute">Ingressi e attività con prezzo noto, senza le facoltative: circa ${euro(o.ingressi)} a persona in tutto.</p>` : ''}
@@ -426,6 +436,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.vai) location.hash = b.dataset.vai;
   else if (b.dataset.cambi) { prima = { ...r }; Object.assign(r, JSON.parse(b.dataset.cambi)); salva(); posti.proposte = 0; if (b.dataset.apri) location.hash = 'viaggio-' + b.dataset.apri; else proposte(); }
   else if ('date' in b.dataset) { const f = box.querySelector('[data-parti]'), t = f.querySelector('h2'); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.tabIndex = -1; t.focus({ preventScroll: true }); }
+  else if ('senza' in b.dataset) { const y = scrollY; if (r.senza) delete r.senza; else r.senza = true; prima = null; salva(); proposte(); scrollTo(0, y); box.querySelector('[data-senza]').focus({ preventScroll: true }); }
   else if ('prima' in b.dataset) { r = prima; prima = null; salva(); proposte(); }
   else if ('ricomincia' in b.dataset) { r = {}; prima = null; salva(); location.hash = 1; }
   else if ('riprova' in b.dataset) location.reload();

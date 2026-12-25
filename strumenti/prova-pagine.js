@@ -101,6 +101,15 @@ const server = http.createServer((q, r) => {
     }),
     pagina('Prima pagina con un viaggio nell\'elenco', '', '.miei a', { memoria: { 'crea-viaggi:viaggi': VIAGGI.slice(0, 2) } }),
     pagina('Proposte', '#proposte', '.prop', { memoria: { [K]: RISPOSTE } }),
+    // Ogni viaggio dice se serve qualcuno che guidi. Con "Solo viaggi senza auto" quelli in auto spariscono, anche dopo aver riaperto l'app; spento torna tutto com'era
+    ...[['ce ne sono', { ...RISPOSTE, mese: 4, giorni: 8, budget: 2, clima: 1, selvaggio: 1, fatica: 2 }], ['non ce ne sono ancora', RISPOSTE]].map(([nome, r]) => pagina('Solo viaggi senza auto: ' + nome, '#proposte', '.prop', { memoria: { [K]: r }, async poi(p, visto) {
+      const leggi = () => p.locator('.prop').evaluateAll(L => L.map(x => [x.querySelector('h3').textContent, x.querySelector('.mezzo')?.textContent || 'manca'].join(': '))), solo = p.locator('[data-senza]'), auto = t => !/non serve guidare$/.test(t);
+      const prima = await leggi(); if (prima.some(t => /manca$/.test(t)) || !prima.some(auto)) visto.prima = prima;
+      await solo.click(); await p.locator('[data-senza][aria-checked=true]:focus').waitFor(); const senza = await leggi(); if (!senza.length || senza.some(auto)) visto.senza = senza;
+      if (await largo(p)) visto.largo = 'senza auto';
+      await p.reload(); await p.locator('.prop').first().waitFor(); if ((await leggi()).join() !== senza.join()) visto.riaperta = await leggi();
+      await solo.click(); await p.locator('[data-senza][aria-checked=false]').waitFor(); if ((await leggi()).join() !== prima.join() || await p.evaluate(k => localStorage.getItem(k), K) !== JSON.stringify(r)) visto.dopo = await leggi();
+    } })),
     pagina('Proposte quando niente va bene', '#proposte', '#crea h2', { memoria: { [K]: { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 } } }),
     // Chi sa già dove andare: un posto, un mese, un viaggio, la data. Le risposte date prima restano com'erano, e il tasto in alto torna ai viaggi di quel posto
     pagina('Dalle mete a un viaggio', '#mete', '.posti .prop', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
@@ -126,7 +135,7 @@ const server = http.createServer((q, r) => {
       }
     } }),
     // "Manda a chi viene con te": chi riceve il link vede lo stesso viaggio con le stesse risposte, anche se aveva già le sue, e le può rimettere
-    ...[['un telefono nuovo', {}], ['chi aveva già risposto', { [K]: { ...RISPOSTE, mese: 9, giorni: 5, fatica: 1 } }]].map(([chi, memoria]) => pagina('Una proposta mandata a un amico: ' + chi, '#viaggio-no-bergen-alesund', '[data-variante=contrario]', {
+    ...[['un telefono nuovo', {}], ['chi aveva già risposto, e non guida', { [K]: { ...RISPOSTE, mese: 9, giorni: 5, fatica: 1, senza: true } }]].map(([chi, memoria]) => pagina('Una proposta mandata a un amico: ' + chi, '#viaggio-no-bergen-alesund', '[data-variante=contrario]', {
       memoria: { [K]: { ...RISPOSTE, mese: 7, giorni: 10, clima: 1 } }, async poi(p, visto) {
         await p.evaluate(() => { navigator.share = async x => { window.mandato = x; }; });
         await p.locator('[data-variante=contrario]').click(); await p.locator('[data-variante=contrario][aria-pressed=true]').waitFor(); await p.locator('[data-manda]').click();

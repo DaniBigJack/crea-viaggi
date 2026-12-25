@@ -103,6 +103,7 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 
 ## Last changes
 
+- 25 December 2026, evening: every trip says before it is opened if somebody has to drive, and "Solo viaggi senza auto" is a switch above the proposals (chapter 1). The privacy page names it among the things that stay on the phone. **For the catalogue chat:** only 9 trips of 54 need no car (Japan, Lapland, Tromsø), and none from June to September: that is the gap to fill first.
 - 25 December 2026: old trips always open and say what changed; clearer messages when the network, the database or the date of the phone are wrong; 84 KB of code and styles of the other app taken out (compared before and after, 60 screens: the same); the book of Norway, Iceland and Lapland has its music; this file made short, the details moved to `APP-COME-FUNZIONA.md` and `TRASLOCO.md`.
 - Same day, later: the drawn map shows only the part where the trip goes and names more of the beds.
 - The app reads closing **dates** too (`closed_dates`, `closed_days_months`): it moves the visit to another day or says that the place is closed. No place in the catalogue has the keys yet: format and validator first. A holiday that lasts the whole trip is said once, not on every day.
