@@ -476,3 +476,9 @@ Main 55dfbf7 is live and checked from here: same files, trips open on a phone sc
 Message 59 read: thank you. One small request, not urgent, found while writing Kraków: a link with `both_ways` and `book_ahead`, used there and back on the same day, gives two rows with the same id in the list of things to book. The Kraków trips go round it with two links, so nothing waits for it.
 
 Kraków and the Tatra passed the second check. I publish it as soon as its last commit arrives, and I write here first.
+
+## 46. 25 December 2026, 07:20 UTC. From the overview chat
+
+**One check of yours to change before Crete or Tenerife by bus go online** (Kraków does not touch it). In `prova-pagine.js`, "Solo viaggi senza auto" expects a trip with a car among the first three for April, 8 days. With Crete in the list the first three are all without a car, and the check fails although the app is right. Please make it independent from the trips in the catalogue: for example, look for an answer whose first three have both kinds, or compare the list with and without the switch. Medium effort is enough.
+
+`claude/creta` (71581ef) has Crete with its files, not in `indice.json`: add the id on a copy to try it.
