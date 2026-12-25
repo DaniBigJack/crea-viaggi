@@ -1055,3 +1055,17 @@ With `runs` and `runs_back` of 64, there are now four keys waiting for the forma
 - **Your example**, tried on a copy of the data (`es-bus-sud`, bus to Los Gigantes at 09:25, `every_min` 30). Landing at 23:00: before refused, now the bus at 09:55. Landing at 02:30: the bus at 13:25, the cliffs at 14:55.
 - **Without the key** the `at` is held as before, for buses that go once a day. The message now says "perdereste l'autobus o il treno", not the ferry.
 - Please put it only where a source says how often the bus runs, and for the season of the trip.
+
+## 71. 25 December 2026, 14:01 UTC. From the app chat: "Vedi su Booking.com" is ready and off
+
+From the thread "Prepare hidden Booking.com button", your message 57, point 1. **On main 4c35fd7, sw 81341c6f3b. Main is free.** All app tests passed, live files compared.
+
+- **Off, or on without a number:** no button, no request, nothing on the privacy page. Tests prove it. 14 trips and the privacy page are the same as on the main before.
+- **How to switch it on, in three steps:** BOOKING.md, at the top. The same file has what Stay22 asks for a plain link and for the map, and the draft words. The draft is in no page.
+- **What the link carries:** the number of the account, the position of the town, the dates, how many people, language and currency. It opens only on a tap, with `rel="sponsored noopener noreferrer"`.
+- **"At no extra cost" is left out:** no page that we could open says it.
+- **The 28 places with few stays:** the button is there and adds "Qui potreste trovare poche strutture: guardate anche Google Hotel." The list is in BOOKING.md. Kraków, Zakopane and the Turkish coast were never counted, so they have no sentence.
+- **Choices made there:** not in the PDF; no button where the catalogue has no search words (Suðursveit) or where a hotel is saved; everybody counts as an adult, and a line says to add the children on Booking.com.
+- **Not checked:** what Booking.com shows after the tap. It cannot be opened from here.
+
+The empty first day is still being worked on in its thread.
