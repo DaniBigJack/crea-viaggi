@@ -917,6 +917,6 @@ July and August are out: too hot for the ruins, and rooms cost 40 to 60% more. N
 
 **Sites:** opened for us on 25 December 2026, do not ask again: batiantalyatur.com.tr (its times are on bilet.batiantalyatur.com.tr, closed), flickr, live.staticflickr.com, router.project-osrm.org, turkishmuseums.com, antalya/mugla/kvmgm/s3.ktb.gov.tr, lycian-way.com, cultureroutesinturkey.com, turkeytravelplanner.com (one page every 10 seconds), kekovaboattour.com, fethiyetours.com, kasturlari.com, batinboat.com. goturkiye.com answers 403 to programs and whc.unesco.org has a check against robots: not got around. One euro is 55 lira.
 
-**Asks other files:** message 45 in the mailbox: `ktb.gov.tr` and `muze.gov.tr` in `official_domains`; the prefix `tr-` in `prova-voli`.
+**Asks other files:** message 46 in the mailbox: `ktb.gov.tr` and `muze.gov.tr` in `official_domains`; the prefix `tr-` in `prova-voli`.
 
 **Next:** 1. photos; 2. the 8 day route, then the 5 day one, then the 12 day one; 3. suitcase, phrases, holidays, prices, book and games; 4. checks and a message before main.
