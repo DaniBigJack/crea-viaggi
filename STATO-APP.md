@@ -62,7 +62,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 | A photo missing or heavy | `foto/`, `strumenti/foto-leggere.py`, `Foto` in `loader.js` | `prova-pagine` | 14 |
 | An old version stays on the phone, or nothing without a network | `strumenti/sw-modello.js`, `pwa.js` | `prova-pagine`, `prova-componi` | 15 |
 | The book, its music, the backgrounds | `esperimenti.js`, `esperimenti.css`, `libro.json` | `prova-pagine` | 16 |
-| The PDF or the calendar file | `pdf.js`, `calendarExport()` in `app.js` | by eye | 17 |
+| The PDF or the calendar file | `pdf.js`, `calendarExport()` in `app.js` | `prova-pagine` (text off the page or touching, dates of the events), the looks by eye | 17 |
 | "Chiedi a Daniele" is not there | the number in Firestore, `pubblico/contatto` | | 6 |
 | `?daniele` | `daniele.js`, the security rule in `index.html` | by hand | 9, 10 |
 
@@ -106,6 +106,7 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 
 ## Last changes
 
+- 25 December 2026, PDF and calendar made for every route (220 trips: with and without flight times, another airport, a month no longer offered, a stop swapped by «Su misura»). Corrected: in "Il viaggio in una pagina" the dates with long month names ran into the next column; a Japanese photo author left an empty credit; an empty "Foto" title; the calendar file had commas in its name, a place without its country, and two beds in the same town looked like one line written twice in the reminders. One new check in `prova-pagine`.
 - 25 December 2026, phase 4 (AI), all switched off: `scambi.js`, `servizio/`, the box «Su misura per voi» on the trip page and its privacy words, the saved field `scambi` (the database rules in the folder have it; Daniele pastes them only when switching on). Test: `strumenti/prova-scambi.js`, with the other tests.
 - 25 December 2026, trips tried in the hard months (Yucatán April and November, Norway in October, Tromsø and Lapland in winter, Plitvice in January and others, on a phone screen): no page errors. Added: the page of a trip, before choosing it, warns when the sun hardly rises and shows the season notes of the catalogue (hurricanes, snow chains, ice). Before, both were seen only after creating the trip. One new check in `prova-pagine`.
 - 25 December 2026, a general check of the app (54 trips, five moments each, at 320, 390 and 1440 px). Corrected: opening a day closed the cost and made the page jump; the map closed the place just tapped when the browser bar moved; the last day was missing among the days of the map when it has visits; the theme button wiped the currency amounts; the bar of the Passaporto was invisible; long names went under "Naviga" at 320 px; calendar lines were too long; a share menu that does not open now copies, in SOS too. Four new checks in `prova-pagine`.

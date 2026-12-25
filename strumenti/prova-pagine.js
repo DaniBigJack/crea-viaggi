@@ -128,6 +128,33 @@ const server = http.createServer((q, r) => {
       const dopo = await p.evaluate(k => localStorage.getItem(k), K); if (dopo !== JSON.stringify(RISPOSTE)) visto.risposte = dopo;
     } }),
     pagina('Dalle mete, su un telefono nuovo', '#scheda-is-ring-road', '[data-parti]', { async poi(p, visto) { await p.goto(U + '#mete-non-esiste'); await p.locator('.posti').waitFor(); if (await p.evaluate(k => localStorage.getItem(k), K)) visto.risposte = 'scritte'; } }),
+    // Il PDF e il calendario di un viaggio per destinazione, e di uno a settembre (i nomi dei giorni più lunghi): le scritte del PDF si segnano mentre si scrive,
+    // e niente esce dal foglio, si tocca o ha parole rotte. Nel calendario: un evento per giorno con la sua data, righe di 75 byte al massimo
+    pagina('PDF e calendario di un viaggio per destinazione', '?v=' + VIAGGI[0].id + '#programma', '[data-act="pdf"]', { async poi(p, visto) {
+      for (const id of [...VIAGGI.map(v => v.id), `islanda.is-ring-road.${anno}-09-12.9-11-1-1-3-5`]) {
+        await p.goto(U + '?v=' + id + '#programma'); await p.locator('[data-act="pdf"]').waitFor();
+        const [f] = await Promise.all([p.waitForEvent('download'), p.locator('[data-act="ics"]').first().click()]);
+        const ics = fs.readFileSync(await f.path(), 'utf8'), righe = ics.split('\r\n'), intero = ics.replace(/\r\n /g, ''), date = await p.evaluate(() => window.TRIP.days.map(d => d.d.replace(/-/g, '')));
+        const senza = date.filter((d, i) => !new RegExp(`-g${i}@viaggi\r\nDTSTAMP:.{16}\r\nDTSTART;VALUE=DATE:${d}\r\n`).test(intero)), lunghe = righe.filter(l => Buffer.byteLength(l) > 75);
+        await p.addScriptTag({ url: 'vendor/jspdf-4.2.1/jspdf.umd.min.js' });
+        await p.evaluate(() => {
+          const J = jspdf.jsPDF; window.scritte = [];
+          jspdf.jsPDF = function (o) {
+            const d = new J(o), scrivi = d.text.bind(d);
+            d.text = (s, x, y, come) => { const L = [s].flat(), w = Math.max(...L.map(t => d.getTextWidth(t))); scritte.push({ pag: d.internal.getCurrentPageInfo().pageNumber, t: L.join(' '), x: come?.align === 'right' ? x - w : x, y, w }); return scrivi(s, x, y, come); };
+            return d;
+          };
+        });
+        await p.locator('[data-act="pdf"]').click(); await p.locator('#pdf-b a[download]').waitFor();
+        const guai = await p.evaluate(() => {
+          const fuori = scritte.filter(a => a.x < 15.9 || a.x + a.w > 194.1).map(a => 'fuori: ' + a.t);
+          const attaccate = scritte.flatMap(a => scritte.filter(b => b !== a && b.pag === a.pag && Math.abs(b.y - a.y) < 1 && b.x >= a.x && b.x - a.x - a.w < .4).map(b => `attaccate: ${a.t} | ${b.t}`));
+          const rotte = scritte.filter(a => /undefined|NaN|\[object|: ,/.test(a.t)).map(a => 'rotta: ' + a.t);
+          return [...fuori, ...attaccate, ...rotte, ...(scritte.length < 100 ? ['poche scritte: ' + scritte.length] : [])].slice(0, 4);
+        });
+        if (senza.length || lunghe.length || /undefined|NaN|\[object/.test(intero) || guai.length) visto[id.split('.')[1]] = { senza, lunghe, guai };
+      }
+    } }),
     pagina('Un viaggio prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, poi: apriTutto }),
     // Prima di scegliere si legge anche il buio del nord d'inverno e quello che il catalogo scrive solo per quei mesi; d'estate, in Islanda a giugno, niente di tutto questo
     pagina('Il buio e le cose di stagione prima di creare il viaggio', '#scheda-no-tromso-inverno', '[data-parti]', { async poi(p, visto) {

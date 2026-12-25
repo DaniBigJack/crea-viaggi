@@ -298,7 +298,7 @@
     { "name": "Feste di Natale", "from": "12-24", "to": "01-06",
       "text": "I centri visitatori dei parchi chiudono il 25 dicembre e il 1° gennaio; quelli del Teide e di Anaga anche il 6 gennaio, e quello di Anaga anche il 24 e il 31 dicembre. In quei giorni si cammina lo stesso, ma senza mostre e informazioni.",
       "sources": ["https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/centros_y_horarios/index.html", "https://www.gobiernodecanarias.org/parquesnacionales/garajonay/visita/centros_y_horarios/"], "checked_at": "2026-12-25" },
-    { "name": "Carnevale di Santa Cruz", "from": "2027-02-19", "to": "2027-02-28",
+    { "name": "Carnevale di Santa Cruz", "bases": ["los-cristianos", "puerto-de-la-cruz", "la-laguna"], "from": "2027-02-19", "to": "2027-02-28",
       "text": "A Santa Cruz de Tenerife il Carnevale è in strada tutti i giorni. Martedì 23 febbraio c'è la grande sfilata, il Coso, e in città è festa. Chi vuole vederlo resta a Santa Cruz la sera; chi cerca calma quei giorni visita altri posti dell'isola.",
       "sources": ["https://diariodeavisos.elespanol.com/2026/06/programa-carnaval-santa-cruz-tenerife-2027/", "https://rtvc.es/santa-cruz-fija-los-festivos-de-2027-y-ajusta-el-calendario-del-carnaval-27-marzo-2026/"], "checked_at": "2026-12-25" }
   ],
@@ -328,7 +328,9 @@
         11,
         12
       ],
-      "text": "Le Canarie sono un'ora indietro rispetto all'Italia, tutto l'anno. In dicembre e gennaio il sole sorge verso le 8 e tramonta tra le 18:10 e le 18:40: i sentieri si finiscono prima."
+      "text": "Le Canarie sono un'ora indietro rispetto all'Italia, tutto l'anno."
+    },
+    { "months": [12, 1], "text": "Il sole sorge verso le 8 e tramonta tra le 18:10 e le 18:40: i sentieri si finiscono prima."
     },
     {
       "months": [
@@ -403,7 +405,7 @@
     [
       "costume",
       "Costume e asciugamano",
-      "Per le piscine di lava e le spiagge nere, anche a gennaio"
+      "Per le piscine di lava e le spiagge nere, in ogni stagione"
     ],
     [
       "scoglio",

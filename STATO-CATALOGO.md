@@ -77,14 +77,15 @@ Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with pho
 **Airports.** Tromso (TOS) and Harstad/Narvik (EVE, 2.7 hours by road from Svolvaer, no ferry). Every route starts and ends at the same airport, so there is no fee for leaving the car in another town. Not used: Bodo (ferry to Moskenes 3 h 15, summer times of 2027 not published yet), Leknes and Svolvaer (one more change of plane).
 
 **What is uncertain**
-- Ferry Gryllefjord-Andenes (long loop): summer only, small, cannot be booked, times of 2027 not published. The 3 hours are our estimate, queue included. fergeruter.info says that passengers are free; a blog seen only in a search says there is a fee in 2026. The day has a `plan_b` by road.
+- Ferry Gryllefjord-Andenes (long loop): summer only, small, cannot be booked, times of 2027 not published. The 3 hours are our estimate, queue included. Since 15 June 2026 passengers from 30 to 66 years pay 100 NOK and the driver is included (price list of svipper.no, 25 December 2026). Season 2026: 13 May to 27 September, three departures a day from 15 June to 23 August, two before and after. So the long loop could also hold in September when the 2027 timetable is out. The day has a `plan_b` by road.
 - Ferry Brensholmen-Botnhamn: the times read are those of June 2027. July to September must be checked, and the text says so.
 - Day 13 of the long loop is 4.9 hours of driving (301 km). Days 5 and 6 have no ready stop, only ferries: their places are drafts, and since the second check title and `plan_b` say that they are travel days.
 - Not found on a page we could open: prices of the Trollfjord boats and of Polaria, opening hours of Polaria, prices of the museums in A, the car park of Haukland. The length of the Trollfjord trip is an estimate. The price of the aurora trip is from one company.
-- Hours and prices in Tromso come from Wikivoyage, not from the sites of the places, which this environment does not reach.
+- Hours and prices in Tromso were read again on 25 December 2026 on the official pages (fjellheisen.no, ishavskatedralen.no, uit.no, svipper.no). Only Polaria and the wooden cathedral still come from guides. The cable car is being rebuilt: no wheelchair, no parking at the station, old viewing platform closed. Read fjellheisen.no again before the summer.
+- Buses: no cash on board since 1 February 2026 (svipper.no). The museum page still says that cash is accepted: the bus company wins.
 - Climate: the page does not say the years of the averages, so the text says "degli anni passati".
 - Sami culture: no Sami or official page was reachable, so the line and the names (Romsa, Sážžá, Gávvalváhki) were taken out. Only the draft of the Tromso Museum still says that one of its rooms is about it.
-- Avalanches: only a general warning. varsom.no is not reachable; the text names it because the Farnesina page recommends it.
+- Avalanches: only a general warning, with varsom.no (bulletin before 16 every day, 1 December to 31 May, read on 25 December 2026).
 
 **Cost per day: "to be calculated" on purpose.** Car, fuel and food are the ones of `norvegia-occidentale`, `local` is the 24 hour bus ticket of Tromso (140 NOK). Missing: `bed` (no price for Tromso, Lofoten or Senja could be read; the average of the whole country would be too low) and `car_extra` (ferries are known, tolls and parking are not).
 

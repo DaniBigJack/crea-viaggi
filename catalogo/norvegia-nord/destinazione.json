@@ -136,6 +136,7 @@
         69.6494,
         18.9562
       ],
+      "bed": {"eur": [145, 241], "sources": ["https://www.norwaytourism.org/where-to-stay-in-tromso/", "https://tromsonorwaytours.com/is-tromso-expensive", "https://tromso-trip.com/blog/cheapest-time-tromso/"], "checked_at": "2026-12-25"},
       "sleep": {
         "area": "In centro, sull'isola",
         "why": "Storgata, il porto, i musei e la cattedrale di legno sono a piedi. Autobus frequenti per la funivia e la Cattedrale artica, di là dal ponte.",
@@ -163,6 +164,7 @@
         69.5186,
         17.4383
       ],
+      "bed": {"eur": 251, "sources": ["https://www.mefjordbrygge.no/download/Mefjord%20Brygge%20Prices.pdf"], "checked_at": "2026-12-25"},
       "sleep": {
         "area": "Mefjordvær, oppure Senjahopen e Skaland",
         "why": "Sono i villaggi lungo la strada panoramica: spiagge e belvedere restano vicini. Gli alloggi sono pochi, sparsi e piccoli.",
@@ -188,6 +190,7 @@
         69.3144,
         16.1194
       ],
+      "bed": {"eur": 230, "sources": ["https://www.thonhotels.com/hotels/norway/andenes/thon-hotel-andrikken/"], "checked_at": "2026-12-25"},
       "sleep": {
         "area": "In paese",
         "why": "È il porto del traghetto per Senja, in cima all'isola di Andøya. Il villaggio di Bleik, con la grande spiaggia, è poco più a sud.",
@@ -233,6 +236,7 @@
         68.2343,
         14.5636
       ],
+      "bed": {"eur": 202, "sources": ["https://www.norwaytourism.org/where-to-stay-in-lofoten/", "https://www.thonhotels.com/hotels/norway/lofoten/thon-hotel-svolvar/", "https://www.norgetravel.com/en/destinations/lofoten/", "https://nomap-travel.com/en/blog/lofoten-budget-2026"], "checked_at": "2026-12-25"},
       "sleep": {
         "area": "In centro, vicino al porto",
         "why": "È il paese più grande delle Lofoten: negozi, ristoranti e battelli a piedi. Si può dormire anche in una rorbu, la casetta dei pescatori.",
@@ -257,6 +261,7 @@
         67.9324,
         13.0887
       ],
+      "bed": {"eur": 266, "sources": ["https://www.norwaytourism.org/where-to-stay-in-lofoten/", "https://www.norwaytourism.org/lofoten-itinerary/", "https://arcticnorwaytours.com/en-us/reine-lofoten-guide/", "https://loudavymkrokem.cz/en/lofoten-norway-road-trip/", "https://nomap-travel.com/en/blog/lofoten-budget-2026"], "checked_at": "2026-12-25"},
       "sleep": {
         "area": "Reine, oppure Hamnøy e Sakrisøy",
         "why": "Villaggi piccolissimi in mezzo al paesaggio più famoso delle isole. I posti finiscono presto: si prenota con molto anticipo.",
@@ -284,6 +289,7 @@
         68.1475,
         13.6115
       ],
+      "bed": {"eur": 232, "sources": ["https://www.norwaytourism.org/where-to-stay-in-lofoten/", "https://lofotenislands.tours/guides/where-to-stay-in-lofoten", "https://nomap-travel.com/en/blog/lofoten-budget-2026", "https://norwaytop10.com/budget-hotels-lofoten/"], "checked_at": "2026-12-25"},
       "sleep": {
         "area": "In paese, oppure verso Ballstad",
         "why": "Leknes non ha fascino, ma sta in mezzo alle isole, con supermercati e distributori. Spiagge e villaggi sono vicini.",
@@ -308,6 +314,7 @@
         68.7986,
         16.5415
       ],
+      "bed": {"eur": 152, "sources": ["https://www.thonhotels.com/hoteller/norge/harstad/thon-hotel-harstad/", "https://www.choicehotels.com/norway/harstad/quality-inn-hotels/no162"], "checked_at": "2026-12-25"},
       "sleep": {
         "area": "In centro, sul porto",
         "why": "Il centro si gira a piedi e l'aeroporto è a circa 45 km: comodo per l'ultima notte.",
@@ -379,11 +386,7 @@
     }
   ],
   "prices": {
-    "high": [
-      6,
-      7,
-      8
-    ],
+    "high": [1, 2, 3, 12],
     "car": {
       "eur": 80,
       "sources": [
@@ -464,6 +467,7 @@
   "periods": [
     {
       "name": "Natale",
+      "before": "La spesa si fa oggi: domani i negozi possono chiudere prima, e il 25 e il 26 sono festivi.",
       "from": "12-24",
       "to": "12-26",
       "text": "Il 25 e il 26 sono festivi, e il 24 si può chiudere prima. Negozi, musei, funivia, autobus e uscite con la guida possono fermarsi o cambiare orario: si controlla prima di scegliere le date.",
@@ -486,6 +490,7 @@
     },
     {
       "name": "Pasqua",
+      "before": "La spesa si fa oggi: domani, giovedì santo, molti negozi sono chiusi.",
       "from": "2027-03-25",
       "to": "2027-03-29",
       "text": "Giovedì, venerdì, domenica e lunedì sono festivi. Negozi, musei e autobus possono chiudere o cambiare orario: si controlla prima e si compra da mangiare in anticipo.",
@@ -497,6 +502,7 @@
     },
     {
       "name": "Festa del lavoro",
+      "before": "La spesa si fa oggi: domani molti negozi sono chiusi.",
       "from": "05-01",
       "to": "05-01",
       "text": "È festivo: negozi, musei e autobus possono chiudere o cambiare orario. Si controlla prima e si compra da mangiare in anticipo.",
@@ -508,6 +514,7 @@
     },
     {
       "name": "Ascensione",
+      "before": "La spesa si fa oggi: domani molti negozi sono chiusi.",
       "from": "2027-05-06",
       "to": "2027-05-06",
       "text": "È festivo: negozi, musei e autobus possono chiudere o cambiare orario. Si controlla prima e si compra da mangiare in anticipo.",
@@ -519,6 +526,7 @@
     },
     {
       "name": "Pentecoste e festa nazionale",
+      "before": "La spesa si fa oggi: domani e lunedì molti negozi sono chiusi.",
       "from": "2027-05-16",
       "to": "2027-05-17",
       "text": "Il 17 maggio è la festa nazionale, e nel 2027 è anche il lunedì di Pentecoste. Negozi, musei e autobus possono chiudere o cambiare orario: si controlla prima.",
@@ -569,7 +577,7 @@
         3,
         4
       ],
-      "text": "In centro a Tromsø i marciapiedi sono spesso ghiacciati: servono suole che tengono bene o i ramponcini da scarpe. Fuori dai percorsi battuti c'è pericolo di valanghe: il bollettino, in inglese, è su varsom.no."
+      "text": "In centro a Tromsø i marciapiedi sono spesso ghiacciati: servono suole che tengono bene o i ramponcini da scarpe. Fuori dai percorsi battuti c'è pericolo di valanghe: il bollettino, in inglese, esce ogni giorno entro le 16, dal 1° dicembre al 31 maggio, su varsom.no."
     },
     {
       "months": [
@@ -606,7 +614,7 @@
     [
       "strati",
       "Pile e strati caldi",
-      "Le massime medie di Tromsø vanno da 16 gradi a luglio a −1 a gennaio"
+      "Anche a luglio e ad agosto possono capitare giornate fredde"
     ],
     [
       "scarpe",
@@ -722,7 +730,14 @@
     [
       "carta",
       "Carta di credito",
-      "Gli autobus di Tromsø non prendono contanti"
+      "Gli autobus di Tromsø non prendono contanti",
+      {
+        "blocks": [
+          "no-funivia-tromso",
+          "no-museo-polare",
+          "no-storgata"
+        ]
+      }
     ]
   ],
   "phrases": [
