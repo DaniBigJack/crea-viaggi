@@ -121,11 +121,11 @@
   // Se la nota dice già il prezzo (o "compreso nel biglietto") non si ripete
   const prezzo = x => x.cost_note && (!x.cost_eur || x.cost_note.includes(euro(x.cost_eur))) ? x.cost_note : [x.cost_eur ? `Circa ${euro(x.cost_eur < 10 ? x.cost_eur : Math.round(x.cost_eur))} a persona.` : x.cost_eur === 0 && 'Gratis.', x.cost_note].filter(Boolean).join(' ');
   // chiuso: "il lunedì", se in questa data il posto è chiuso (voli.js). Negli altri giorni si dice solo quando chiude
-  function tappa({ b, at, chiuso }, D) {
+  function tappa({ b, at, chiuso }, D, fermo) {
     const w = b.walk, chiude = !chiuso && O.chiusure(b), info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b), chiude && chiude + '.'].filter(Boolean).join(' ');
     return {
       id: b.id, n: b.name, foto: D.photos[b.photo] ? b.photo : undefined, c: b.category, h: at, dur: b.duration_h, ll: b.ll, p: b.text, info, liv: b.level,
-      avv: [chiuso && `${chiuso[0].toUpperCase() + chiuso.slice(1)} è chiuso: in questa data non si può visitare.`, b.warning, b.vehicle === '4x4' && !b.pickup && 'Ci si arriva solo con un 4x4.'].filter(Boolean).join(' ') || undefined,
+      avv: [fermo && 'In questo mese non è disponibile.', chiuso && `${chiuso[0].toUpperCase() + chiuso.slice(1)} è chiuso: in questa data non si può visitare.`, b.warning, b.vehicle === '4x4' && !b.pickup && 'Ci si arriva solo con un 4x4.'].filter(Boolean).join(' ') || undefined,
       tip: b.level === 'visited' ? b.tip : undefined,
       ...(b.cost_eur == null ? { s: 'check', why: 'il prezzo' } : {}),
       ...(b.optional ? { opt: { id: b.id, prezzo: b.guide ? 'Si fa solo con una guida.' : '', entro: b.pickup ? `Vi vengono a prendere a ${D.bases[b.base].name}.` : '', alt: b.alternative } } : {}),
@@ -133,13 +133,13 @@
       ...(w ? { trek: { km: w.km == null ? '—' : num(w.km) + ' km', su: w.up_m == null ? '—' : num(w.up_m) + ' m', ore: w.hours == null ? '—' : ore(w.hours), diff: FATICA[b.difficulty - 1] } } : {})
     };
   }
-  function passaggio(x, D) {
+  function passaggio(x, D, fermo) {
     const { l } = x, [a, z] = x.back ? [l.to, l.from] : [l.from, l.to];
     return {
       id: l.id + (x.back ? '-ritorno' : ''), n: A.nomePassaggio(D, x), c: 'passaggio', h: x.at, dur: l.hours, ll: D.ll[z], da: D.ll[a],
       p: [l.text, l.operator && `Con ${l.operator}.`, x.new_car && 'All\'arrivo si prende un\'altra auto a noleggio.', l.overnight && 'Si viaggia di notte.'].filter(Boolean).join(' '),
       info: [`Circa ${ore(l.hours)} in tutto.`, prezzo(l), l.book_ahead && 'Da prenotare prima.'].filter(Boolean).join(' '),
-      avv: l.warning, ...(l.cost_eur == null || x.verifica ? { s: 'check', why: [x.verifica && 'l\'orario di partenza', l.cost_eur == null && 'il prezzo del biglietto'].filter(Boolean).join(' e ') } : {})
+      avv: [fermo && 'In questo mese non c\'è.', l.warning].filter(Boolean).join(' ') || undefined, ...(l.cost_eur == null || x.verifica ? { s: 'check', why: [x.verifica && 'l\'orario di partenza', l.cost_eur == null && 'il prezzo del biglietto'].filter(Boolean).join(' e ') } : {})
     };
   }
 
@@ -184,8 +184,8 @@
     const scritto = D.routes.find(x => x.id === v.route), d0 = D.dest;
     if (!scritto) throw new Error('percorso non trovato: ' + v.route);
     const route = A.variante(scritto, D, v.variante);
-    const a = A.adatta(route, D, v.r, regole.matching);
-    if (!a) throw new Error('percorso non adatto: ' + v.route);
+    // Il viaggio esiste già: se da allora il catalogo è cambiato e il percorso non andrebbe più bene, si apre lo stesso e si dice che cosa va rivisto
+    const buono = A.adatta(route, D, v.r, regole.matching), a = buono || A.adatta(route, D, v.r, regole.matching, true);
     // Con gli orari dei voli cambiano i primi e gli ultimi giorni. Se non funzionano più (il catalogo è cambiato) resta il programma scritto, e si dice.
     // Con la data cambiano i giorni in cui una tappa è chiusa: questo si guarda anche senza voli
     const adatto = voli => O.adatta({ days: a.days, tolte: a.tolte, route, D, tempi, regole, start: v.start }, voli), volato = v.voli && adatto(v.voli), W = volato?.ok ? volato : adatto(null), inizio = W?.ok ? W.start : v.start;
@@ -219,7 +219,8 @@
     const corsa = a.days[0].programma[0], verso = corsa?.l && !inAuto[0] && D.bases[corsa.back ? corsa.l.from : corsa.l.to], treno = verso && !inCitta(arrivo, verso)?.poi && inCitta(arrivo, verso);
     const resa = W?.ok && W.taxi.rientro && inCitta(rientro, D.bases[a.days[N - 2].base]);
     const days = a.days.map((d, i) => {
-      const stops = d.programma.map(x => x.b ? tappa(x, D) : x.auto ? noleggio(x, D, D.bases[d.base]) : passaggio(x, D)), g = G[i];
+      const m = mese(giorno(i)), fermo = x => !(x.b || x.l).months.includes(m);
+      const stops = d.programma.map(x => x.auto ? noleggio(x, D, D.bases[d.base]) : (x.b ? tappa : passaggio)(x, D, fermo(x))), g = G[i];
       if (!i) stops.unshift({ n: `Arrivo ${A.prepA(arrivo.name)} ${arrivo.name}`, c: 'volo', ll: arrivo.ll, h: VA ? VA.ora : undefined, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.${via ? ` Dall'Italia si parte ${via}.` : ''}`, ritiro: inAuto[0] || undefined,
         ...(VA ? { info: `Fuori dall'aeroporto verso le ${VA.fuori}${VA.auto ? `, in auto verso le ${VA.strada}` : ''}: è una stima prudente.` } : {}),
         ...(treno ? { mezzi: [treno.etichetta, treno.testo] } : {}),
@@ -235,6 +236,16 @@
         stops, b: d.plan_b, lungo: d.over_limit, sap: sap[i]
       };
     });
+    // Quello che non va più bene, perché il catalogo è stato corretto dopo la creazione del viaggio. Per un viaggio appena creato non c'è mai niente: la data è già passata da problema()
+    const rivedere = [
+      ...(route.months.includes(v.r.mese) ? [] : [`${Maiu(A.aMese(v.r.mese))} questo viaggio non lo proponiamo più.`]),
+      ...a.days.flatMap((d, i) => d.programma.filter(x => !x.auto && !(x.b || x.l).months.includes(mese(giorno(i)))).map(x => `${Maiu(con('il', giorno(i)))} ${x.b ? `"${x.b.name}" non è disponibile` : `non c'è: ${A.nomePassaggio(D, x)}`}.`)),
+      ...(buono ? [] : [
+        ...a.tolteDopo.map(b => `"${b.name}" non c'è più nel programma: ${A.aMese(v.r.mese)} non è disponibile.`),
+        ...a.vuoti.map(i => `Il giorno ${i + 1} resta senza visite.`),
+        ...tutte.filter(b => !b.optional && b.difficulty > v.r.fatica).map(b => `"${b.name}" è più faticoso di quanto avevate chiesto.`)
+      ])
+    ];
     // Dove si passa in un altro fuso l'orologio va spostato: si dice nel giorno in cui succede
     a.days.forEach((d, i) => {
       const da = i ? a.days[i - 1].base : route.airport, al = d.base || route.airport_out || route.airport, m = da && O.salto(D, da, al, giorno(i)); if (!m) return;
@@ -288,6 +299,7 @@
       id, titolo: route.name, motto: d0.name, start: inizio, end: giorno(N - 1), tz: d0.timezone, ...(d0.utc_h == null ? {} : { utc: d0.utc_h }), paese: d0.country, lingua: d0.language, testo: route.text,
       chi: [quanti, citta && 'partenza da ' + citta].filter(Boolean).join(', '), conosciuti: A.conosciuti(tutte),
       ...(volato ? { voli: { frasi: volato.ok ? volato.frasi : [volato.perche, 'Il programma qui sotto è quello scritto, senza tenere conto dei voli.'], conti: volato.ok ? volato.conti : '', guaio: !volato.ok } } : {}),
+      ...(rivedere.length ? { rivedere } : {}),
       ...(W?.date.length ? { chiusure: { frasi: W.date, restano: W.chiuse.length } } : {}),
       ...(c => c && { costo: { ...c, per: quanti || regole.matching.costs.people + ' persone' } })(costoVero(route, a.days, D, tempi, v.r.mese, v.persone || regole.matching.costs?.people, regole)),
       copertina: route.photo, slogan: [d0.name], etichette: d0.labels,

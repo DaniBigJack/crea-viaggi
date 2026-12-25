@@ -367,7 +367,8 @@ box.addEventListener('submit', async e => {
   try { await B.crea(id, k, v); } catch (err) {
     console.error(err);
     btn.disabled = false; btn.textContent = testo;
-    modulo.avvisa('Non riesco a creare il viaggio. Controlla la connessione e riprova.');
+    // La scadenza parte dalla data del telefono: se è sbagliata di giorni il database la rifiuta
+    modulo.avvisa(`Non riesco a creare il viaggio. Controlla ${err.stato === 'PERMISSION_DENIED' ? 'che la data del telefono sia giusta' : 'la connessione'} e riprova.`);
     return;
   }
   V.ricorda(id, route.name, { v, k });

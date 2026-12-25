@@ -406,6 +406,19 @@ While the trip is on (`phase() === 'during'` in `app.js`, on the clock of the pl
 
 `sun()` in `app.js` gives sunrise, sunset and hours of light; `luce(d)` turns them into words for the three places that show them (day cards, the line of the night, the day view during the trip). The PDF shows no light. Where the sun does not set: "Non cala" and "resta chiaro anche di notte". Where it does not rise (north of about 67.4° in December): "Non sorge", plus the hours of blue light, from the civil twilight (sun less than 6° below the horizon), or "buio anche a mezzogiorno". With less than 5 hours of sun one line says from when to when it is light, because the hours of sun alone look too few. All computed, nothing from a source. Tested every day of a year from 65.6° to 78.2° north. In `voli.js` `sole()` already had both cases: with no sunrise every hour counts as dark for who drives.
 
+### An old trip always opens
+
+The database holds only the id of the route, the date and the answers: the days are put together again from the catalogue every time. The catalogue changes every day, so (25 December 2026):
+
+- **A route, a variant or a destination is never deleted, and never changes airport or number of days**: people have their flights. It stays with `"retired": true` and the new one gets a new id. A retired route is left out of `sommario.json` (`build.ps1`) and of the pages for Google, so nobody finds it any more, but the trips made with it open. Asked to the catalogue chat for the format and the validator in message 35 of the mailbox.
+- `node strumenti/prova-vecchi.js` compares this folder with `origin/main`: every trip that could be created yesterday must open today. It also lists what somebody with a trip will find changed (a night in another place, a month taken away). Run it before publishing, after `git fetch`.
+- **A route that no longer suits its month opens all the same.** `adatta(…, true)` in `abbina.js` gives the days without the closed stops, and `rivedere` in `componi.js` says what is wrong: box "Da rivedere" at the top of Programma and in the PDF. A trip just created never has it.
+- **"Il programma è cambiato"** (`loader.js` compares with the copy on the phone) now names the nights that moved to another place, for a week, and the tick of that bed goes away.
+- **A destination newer than the app on the phone** (somebody opens a friend's link with an old copy): the app updates itself and opens the trip (`aggiorna` in `loader.js`). Before, it said "Link sbagliato" for a second or two.
+- Only when the route is really gone, on a phone without a copy: "Questo viaggio non si apre più", with the way out (the phone of a friend, the PDF).
+
+**Bad luck, tried one by one** (same day): database that does not answer (after 4 seconds "la rete è lenta", after 12 a button "Riprova", and it tries again by itself when the network is back), database with an error, phone with the wrong date (the database refuses: the message says to check the date), weather or map that never answer (the forecast is left out; after 20 seconds the drawn map).
+
 ### What to book and when
 
 Info opens with "Che cosa prenotare e quando" instead of one long list, and the PDF too. `todo` in `componi.js` gives each thing a group (`q` in the fourth element), `gruppiTodo()` in `app.js` writes them:
