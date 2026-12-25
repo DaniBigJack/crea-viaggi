@@ -60,6 +60,8 @@ async function conti() {
 
 // ——— in un browser vero ———
 const TIPI = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', avif: 'image/avif', woff2: 'font/woff2' };
+// Quanto si aspetta una pagina prima di dire NO: molto, perché con altre prove accese il computer è lento. Se la pagina c'è si va avanti subito
+const PAZIENZA = 60000;
 async function browserVero() {
   const { chromium } = require('playwright'), app = new Set(P.fileApp());
   // Due siti: il vecchio in una cartella, come su GitHub Pages, il nuovo in cima al suo indirizzo. *.localhost è questo computer, ma per il browser sono due siti diversi
@@ -84,14 +86,14 @@ async function browserVero() {
     const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', ...altro }), errori = [];
     await cx.addInitScript(([D, C]) => { const vera = window.fetch; window.fetch = (u, o) => { const s = String(u?.url || u); if (!/^https:/.test(s)) return vera(u, o); if (!navigator.onLine) return Promise.reject(new TypeError('Failed to fetch')); return Promise.resolve(s.includes('/viaggi/' + C) ? new Response(JSON.stringify(D)) : new Response('{"error":{"status":"NOT_FOUND","message":"Document non c\'è"}}', { status: 404 })); }; }, [DOC, CODICE]);
     if (prima) await cx.addInitScript(prima);
-    const p = await cx.newPage(); p.setDefaultTimeout(15000);
+    const p = await cx.newPage(); p.setDefaultTimeout(PAZIENZA);
     p.on('pageerror', e => errori.push(e.message));
     p.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_|Failed to fetch/.test(m.text()) && errori.push(m.text().slice(0, 200)));
     return { cx, p, errori };
   };
   const elenco = p => p.evaluate(() => JSON.parse(localStorage.getItem('crea-viaggi:viaggi') || '[]').map(x => [x.id, x.k || '']));
   // Il service worker comanda la pagina e l'app è tutta salvata
-  const salvata = async p => { for (let i = 0; i < 100; i++) { if (await p.evaluate(async () => !!navigator.serviceWorker.controller && (await caches.keys()).some(k => /^creaviaggi-[0-9a-f]{10}$/.test(k)))) return; await p.waitForTimeout(250); } throw new Error('l\'app non si salva'); };
+  const salvata = async p => { for (const fine = Date.now() + PAZIENZA; Date.now() < fine;) { if (await p.evaluate(async () => !!navigator.serviceWorker.controller && (await caches.keys()).some(k => /^creaviaggi-[0-9a-f]{10}$/.test(k)))) return; await p.waitForTimeout(250); } throw new Error('l\'app non si salva'); };
   const ACC = '#v-programma .acc';
   const passo = async (nome, f) => { const visto = {}; try { await f(visto); } catch (e) { visto.fermo = e.message.split('\n')[0]; } prova(nome, !Object.keys(visto).length, visto); };
 
@@ -102,7 +104,7 @@ async function browserVero() {
     await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#todo-volo').check();
     await p.evaluate(() => { temaSet('scuro'); Store.put('timbri', 'prova', { t: 5 }); localStorage.setItem('trip:no27:ui:me', '"altra app"'); return caches.open('viaggi-altra'); });
     await salvata(p);
-    await p.locator('#rete', { hasText: 'Pronto senza rete' }).waitFor({ timeout: 25000 });
+    await p.locator('#rete', { hasText: 'Pronto senza rete' }).waitFor();
   });
 
   paginetta = pagine; chiesti = [];

@@ -1,7 +1,7 @@
 // Apre le pagine dell'app in un browser vero, come su un telefono: le altre prove non lo fanno, e un errore in una pagina non lo vedono.
 // Dice NO se una pagina non si apre, se il browser segnala un errore, se qualcosa esce dai bordi, o se senza rete il viaggio non si riapre.
 // Uso: node strumenti/prova-pagine.js, dopo build.ps1. Con una parola dopo il nome, solo le pagine che ce l'hanno nel titolo ('alloggio'): per lavorare, non per pubblicare. Serve Playwright con Chromium (npm install playwright, npx playwright install chromium, in una cartella fuori da qui)
-const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright'), A = require('../abbina.js');
+const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright'), A = require('../abbina.js'), O = require('../voli.js');
 const radice = path.join(__dirname, '..'), TIPI = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', avif: 'image/avif', woff2: 'font/woff2' };
 let ok = 0, ko = 0, senzaFoto = false; const mancanti = new Set();   // i file che l'app ha chiesto e che non ci sono
 const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto))); };
@@ -342,6 +342,17 @@ const server = http.createServer((q, r) => {
         await p.locator('.meteo b').first().waitFor(); const x = await p.locator('.pianob').first().evaluate(b => [b.open, b.firstChild.textContent]);
         if (x[0] || /tempo non aiuta/.test(x[1])) visto.pianob = x;
       }
+    }),
+    // Un giorno di autobus: la corsa di adesso dice già in Oggi quale, da dove e che cosa fare se si perde, e "Naviga" chiede i mezzi pubblici. Il primo viaggio del catalogo che ha un giorno così
+    ...[POSTI.flatMap(d => { const D = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'percorsi.json'), 'utf8')), L = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'collegamenti.json'), 'utf8')).links;
+      return D.routes.filter(x => x.vehicle === 'public' && d.routes.some(y => y.id === x.id)).flatMap(x => x.days.flatMap((g, i) => { const s = i && i < x.days.length - 1 && !g.vehicle && g.stops[0], l = s?.link && L.find(y => y.id === s.link); return l?.warning && l.text && s.at && !x.climate ? [{ d, x, i, s, l }] : []; })); })[0]].filter(Boolean).map(({ d, x, i, s, l }) => {
+      const m = x.months[0], start = `${anno}-${due(m)}-12`, giorno = O.piu(start, i), r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 };
+      return pagina('In viaggio, la corsa di adesso', '?v=' + [d.id, x.id, start, Object.values(r).join('-')].join('.'), '.adesso .ora', {
+        ora: new Date(Date.parse(`${giorno}T${s.at}Z`) + 3e5 - O.scartoUTC(JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'destinazione.json'), 'utf8')), giorno) * 36e5).toISOString(), async poi(p, visto) {
+          const t = await p.locator('.adesso .ora').innerText(), va = await p.locator('.adesso .ora a.btn').getAttribute('href');
+          if (!/^adesso/i.test(t) || !t.includes(l.text) || !t.includes(l.warning) || !va.endsWith('&travelmode=transit')) visto.corsa = [t.slice(0, 200), va];
+        }
+      });
     }),
     // In viaggio Info comincia dai numeri di emergenza; le liste di prima della partenza stanno in fondo, chiuse, e restano aperte quando la pagina si ridisegna
     pagina('In viaggio, Info comincia dalle emergenze', '?v=' + CODICE + '#info', '#liste', {

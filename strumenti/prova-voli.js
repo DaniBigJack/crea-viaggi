@@ -66,8 +66,9 @@ const min = O.min, due = n => String(n).padStart(2, '0');
         if (y.b) no(y.b.months.includes(Number(O.piu(r.start, i).slice(5, 7))), z + ' chiuso quel mese');
         const via = Math.max(da + m, at ?? 0);
         if (y.l && ['train', 'bus', 'transfer'].includes(y.l.by) && (primo && !k || ultimo && (y.back ? y.l.from : y.l.to) === OUT)) {
-          if (primo) no(via - da - m < 6, `dall'aeroporto si aspetta fino alle ${y.at}`); else no(Math.abs(via + y.l.hours * 60 + orologio(z, OUT) + prima - T2) < 11, `verso l'aeroporto alle ${y.at}, si decolla alle ${O.ora(T2)}`);
-          const R = y.back ? y.l.runs_back : y.l.runs, u = via % 1440;
+          // Si può aspettare al massimo un'ora e mezza: la prima corsa all'arrivo, o in aeroporto dopo l'ultima
+          const R = y.back ? y.l.runs_back : y.l.runs, u = via % 1440, resta = T2 - prima - orologio(z, OUT) - y.l.hours * 60 - via;
+          if (primo) no(via - da - m < (R && u === min(R[0]) ? 96 : 6), `dall'aeroporto si aspetta fino alle ${y.at}`); else no(Math.abs(resta) < 11 || R && u === min(R[1]) % 1440 && resta > 0 && resta < 101, `verso l'aeroporto alle ${y.at}, si decolla alle ${O.ora(T2)}`);
           if (R) no((u >= min(R[0]) && u <= min(R[1]) || u + 1440 <= min(R[1])) === !/ma (il primo|l'ultimo) è (alle|all')/.test(detto) || T1 != null && T2 != null, `corsa alle ${y.at}, orari ${R}: detto male`);
           else if (u < min(F.wake) || u > min(F.base_until)) no(/non sappiamo se a quell'ora/.test(detto), `corsa alle ${y.at} senza dire che può non esserci`);
         }
@@ -169,6 +170,10 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   const conOre = (a, b, warning) => finto((y, K) => { Object.assign(K.andata, { runs: a, warning }); if (b) K.ritorno.runs_back = b; });
   r = fai(conOre(['05:30', '24:15'], ['03:30', '23:00']), '22:30', '08:00'); prova('  con la prima e l\'ultima corsa nel catalogo: alle 23:45 e alle 04:00 ci sono, e non si mette il dubbio', corsa(r, 0).at === '23:45' && corsa(r, -1).at === '04:00' && !/non sappiamo|ultimo|il primo/.test(r.frasi.join()), r.frasi);
   r = fai(conOre(['05:30', '21:40'], ['05:00', '23:00'], 'Dopo c\'è la 711.'), '22:30', '08:00'); prova('  se non ci sono si dice qual è l\'ultima, o la prima', /verso le 23:45, ma l'ultimo è alle 21:40\. Che cosa sappiamo .*la prima notte/.test(r.frasi.join()) && /verso le 04:00, ma il primo è alle 05:00\. Se non c'è altro.*l'ultima notte/.test(r.frasi.join()) && corsa(r, 0).verifica && corsa(r, -1).verifica, r.frasi);
+  r = fai(conOre(['07:00', '21:40']), '05:20'); prova('  se la prima corsa parte entro un\'ora e mezza la si aspetta, senza cercare un albergo', corsa(r, 0).at === '07:00' && /Il primo treno per .* è alle 07:00\. Fuori dall'aeroporto sarete verso le 06:\d\d: basta aspettarlo/.test(r.frasi.join()) && !/albergo|non sappiamo/.test(r.frasi.join()), r.frasi);
+  r = fai(conOre(['05:30', '21:40']), '03:20'); prova('  chi atterra di notte non aspetta la prima corsa: gli serve un letto', corsa(r, 0).at === '04:35' && /il primo è alle 05:30.*albergo/.test(r.frasi.join()), r.frasi);
+  r = fai(conOre(['08:30', '21:40']), '05:20'); prova('  se manca di più no', /il primo è alle 08:30.*la prima notte/.test(r.frasi.join()), r.frasi);
+  r = fai(conOre(['05:30', '21:40'], ['05:00', '19:00']), null, '23:50'); prova('  per l\'aeroporto si prende l\'ultima, e si aspetta là', corsa(r, -1).at === '19:00' && /L'ultimo treno per l'aeroporto parte da .* alle 19:00: arriverete circa \d+ minuti prima/.test(r.frasi.join()) && !/albergo/.test(r.frasi.join()), r.frasi);
   r = fai(conOre(['05:30', '19:00']), '19:30'); prova('  anche se l\'ultima è presto la sera', /ma l'ultimo è alle 19:00/.test(r.frasi.join()), r.frasi);
   r = fai(conOre(['05:30', '24:45']), '23:15'); prova('  dopo mezzanotte: alle 00:30 c\'è ancora', corsa(r, 0).at === '00:30' && !/ultimo/.test(r.frasi.join()), r.frasi);
   r = fai(x, '04:30'); prova('  atterraggio alle 04:30 della notte dopo: treno alle 05:45, forse troppo presto', corsa(r, 0).at === '05:45' && /ce n'è già uno/.test(r.frasi.join()), r.frasi);

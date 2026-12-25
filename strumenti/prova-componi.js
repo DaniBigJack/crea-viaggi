@@ -232,6 +232,17 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const ar = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-08', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H).todo.filter(q => /^Prenotare: Treno/.test(q[1]));
   prova('  lo stesso treno, andata e ritorno in un giorno: due righe, ognuna con la sua spunta', ar.length === 3 && new Set(ar.map(q => q[0])).size === 3 && ar[1][1] !== ar[2][1], ar);
   y.days[1].stops = gita;
+  // La fermata dove si sale, la tessera, e le ore libere di chi atterra presto
+  const suoi = { dest: 'croazia', route: y.id, start: '2027-06-08', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, L1 = H.D.links['hr-treno'], fa = voli => C.componi('finto', { ...suoi, voli }, H);
+  y.days[1].stops = [{ link: 'hr-treno', at: '08:00', back: true }, ...gita, { link: 'hr-treno', at: '18:00' }];
+  Object.assign(L1, { board: { name: 'Stazione centrale', ll: [45.8, 15.9] }, board_back: { name: 'Fermata del parco', ll: [44.9, 15.6] }, cost_eur: 0, cost_note: 'Compreso nella tessera da 10 € per 24 ore. Altro.' });
+  const sa = fa().days[1].stops.filter(q => q.c === 'passaggio'), te = fa().todo.filter(q => /^tessera/.test(q[0]));
+  prova('  la fermata dove si sale, diversa all\'andata e al ritorno', sa[0].p.startsWith('Si sale qui: Fermata del parco.') && sa[0].sale[0] === 44.9 && sa[1].p.startsWith('Si sale qui: Stazione centrale.') && sa[1].sale[0] === 45.8 && !tr.sale && !/Si sale qui/.test(tr.p), sa);
+  prova('  la tessera: una riga sola, con i giorni', te.length === 1 && te[0][2] === 'Compreso nella tessera da 10 € per 24 ore. Le corse sono nei giorni 1 e 2.', te);
+  prova('  i giorni senza auto lo dicono, per le indicazioni', fa().days.every(g => g.piedi));
+  const vuoto = JSON.parse(JSON.stringify(await file('croazia'))); vuoto.D.routes[0].days[0].stops = [];
+  const arrivo = h => C.componi('finto', { ...suoi, voli: { arrivo: '2027-06-08T' + h } }, vuoto).days[0].stops[0].info; prova('  chi atterra presto sa che la giornata è libera, chi atterra tardi non legge niente', /giornata è libera: chiedete all'alloggio/.test(arrivo('07:00')) && !/libera/.test(arrivo('15:00') + arrivo('21:00')), arrivo('07:00'));
+  for (const k of ['board', 'board_back']) delete L1[k]; Object.assign(L1, { cost_eur: 12, cost_note: undefined }); y.days[0].stops = [{ link: 'hr-treno', at: '10:00' }]; y.days[1].stops = gita;
   prova('  un biglietto da 0 euro: compreso nella tessera sull\'autobus, gratis solo sul traghetto con l\'auto', C.biglietto({ by: 'bus', cost_eur: 0, cost_note: 'Compreso nella tessera da 10,50 € per 24 ore. Il resto non si sa.' }) === 'compreso nella tessera da 10,50 € per 24 ore' && /^gratis per i passeggeri/.test(C.biglietto({ by: 'ferry', takes_car: true, cost_eur: 0, cost_note: 'Passeggeri gratis.' })) && C.biglietto({ cost_eur: 0 }) === 'gratis' && C.biglietto({ cost_eur: null }) === 'prezzo da verificare' && C.biglietto({ cost_eur: 12.5 }) === '~12,5 €');
   H.D.links['hr-treno'].closed_dates = ['06-08'];
   const fermo = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-08', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H), tf = fermo.days[0].stops.find(s => s.id === 'hr-treno'); delete H.D.links['hr-treno'].closed_dates;
