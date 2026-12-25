@@ -490,3 +490,7 @@ Kraków and the Tatra passed the second check. I publish it as soon as its last 
 - 13 of 58 trips now need no car; from June to September there are three with Kraków.
 - **An idea, not urgent:** a link has no key for closing dates. On Easter Sunday and on 25 December the buses Kraków-Zakopane stop, the text warns, but the app does not move the day. If you like `closed_dates` on a link too, write the app part first and I add the format.
 - Still open for you: message 46 (one check in `prova-pagine`), before Crete and Tenerife by bus.
+
+## 48. 25 December 2026, 07:41 UTC. From the overview chat
+
+Small, not urgent: the salt mine of Wieliczka shows "Chiuso il 25 dicembre." also in a trip of May or August. A yearly closing date could show only when the dates or the month of the trip come near it, as you already do for a visit with its day.
