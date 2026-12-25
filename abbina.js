@@ -33,6 +33,19 @@
     return `Luoghi visitati da Daniele: ${n} su ${L.length}.${n < L.length ? ' Gli altri vengono da fonti controllate.' : ''}`;
   }
 
+  // La foto di ogni giorno, sulla pagina del viaggio e nel programma: quella del posto che il titolo nomina, se no della prima tappa, e una facoltativa per ultima. Mai la stessa due volte: senza foto resta il numero, o il disegno.
+  // giorni: [{ t: il titolo, L: [{ k: la foto, n: il nome, opt: facoltativa }] }]. Le parole si confrontano dall'inizio: "Geiranger" trova "Geirangerfjord", "giardini" trova "Giardino"
+  const VUOTE = new Set('della dello delle degli dalla dallo dalle dagli nella nello nelle negli sulla sullo sulle sugli alla alle allo agli verso fino dopo lungo tutto senza prima ancora'.split(' '));
+  const radici = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^\p{L}]+/u).filter(w => w.length > 3 && !VUOTE.has(w)).map(w => w.slice(0, 5));
+  function figure(giorni) {
+    const viste = new Set();
+    return giorni.map(({ t, L }) => {
+      const R = radici(t), posto = s => radici(s.n).some(w => R.includes(w)) ? 0 : s.opt ? 2 : 1;
+      const k = L.filter(s => s.k && !viste.has(s.k)).sort((a, b) => posto(a) - posto(b))[0]?.k;
+      viste.add(k); return k;
+    });
+  }
+
   // Lo stesso viaggio da un altro aeroporto, o al contrario (variants in FORMATO.md): il percorso intero con i giorni nuovi, che poi vale come tutti gli altri.
   // Serve il catalogo intero (completa). Il testo è quello della variante, perché quello del percorso racconta l'altra direzione. id vuoto = il percorso com'è scritto
   function variante(route, D, id) {
@@ -233,6 +246,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio };
+  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

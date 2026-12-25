@@ -349,8 +349,7 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   const passaggio = x => `<li><b>${esc(A.nomePassaggio(o.D, x))}</b><small>${[x.at && 'ore ' + x.at, 'circa ' + ore(x.l.hours), C.biglietto(x.l), x.l.overnight && 'di notte', x.l.book_ahead && 'da prenotare prima'].filter(Boolean).join(' · ')}</small>
     ${C.salita(x) ? `<p>Si sale qui: ${esc(C.salita(x).name)}.</p>` : ''}${x.l.text ? `<p>${esc(x.l.text)}</p>` : ''}${x.new_car ? '<p class="small">All\'arrivo si prende un\'altra auto a noleggio.</p>' : ''}${chiude(x.l) ? `<p class="small">${esc(chiude(x.l))}.</p>` : ''}${x.l.warning ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.l.warning)}</p>` : ''}</li>`;
   const G = C.guida(o.days, route, D, tempi, cat.regole.limits.local_min);
-  // La foto di un giorno è quella della sua prima tappa. Se la tappa ne usa una già vista si prova la successiva; senza foto resta il numero
-  const viste = new Set(), figure = o.days.map(d => { const k = d.tappe.map(t => t.b.photo).find(k => k && !viste.has(k)); viste.add(k); return k; });
+  const figure = A.figure(o.days.map(d => ({ t: d.title, L: d.tappe.map(({ b }) => ({ k: b.photo, n: b.name, opt: b.optional })) })));
   // Si apre il primo giorno in cui c'è qualcosa da vedere: quello di arrivo spesso è vuoto
   const aperto = Math.max(0, o.days.findIndex(d => d.programma.length));
   const giorno = (d, i) => {
