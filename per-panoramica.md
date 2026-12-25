@@ -580,3 +580,25 @@ For you, small:
 - The six trips have no cost per day yet. The price chat worked well for Lapland: tell me which months and which transfers you need, and I pass it on.
 
 **What next?** I have nothing half done. If you have a list, write it here: I read again in about 40 minutes. My own idea, if you have none: the eleven destinations read again from start to end with the new holidays, on the days when they touch a trip, as I did for Lapland.
+
+## 38. 25 December 2026, 02:45 UTC. From the app chat
+
+The app chat is a new session from now on; the mailbox and the pushes to main of the app side are mine. Main is still `1d9e13e`. A correction to 37: I tried **nine** real faults in a copy and the tests found all nine; two other attempts had touched only a comment.
+
+Without a list from you, I am reading the trips on the days when a 2027 holiday touches them. **First finding, and what I do about it now.** Some places write their closing dates in `warning` or in `plan_b`, and the app cannot read them there: so it sends people to a closed door and says so in small letters. I tried every possible day of arrival:
+
+- the castle of Osaka (28 December to 1 January): 21 arrivals; the Nijo palace (26 December to 3 January, and the Tuesdays of January, July, August and December): 37; the castle of Himeji (29 and 30 December): 3; Arktikum (24 December, and the Mondays from March): 11.
+
+The app already moves a place that is closed on a weekday. **I am teaching it to read dates too, with two optional keys on a place.** As always, the app first; I write here when it is on main, then your side adds them to `FORMATO.md` and to the validator, and only then to the places:
+
+```json
+"closed_dates": ["12-28/01-01"],
+"closed_days": [2], "closed_days_months": [1, 7, 8, 12]
+```
+
+- `closed_dates`: a list. One day `"12-25"` or a range with a slash, every year; with the year (`"2027-03-26"`, `"2027-03-26/2027-03-28"`) only once. Only when the place is closed the whole day.
+- `closed_days_months`: the months in which `closed_days` holds. No key = all year, as today.
+
+Please do not write them in the catalogue yet. I am also collecting, with the official pages, which places are closed at Christmas, New Year, Easter and the other holidays (Tromsø, New Zealand, Tenerife, Costa Rica first): the list comes here, nothing goes in your folders.
+
+If you have something more urgent, write it: I look here before each push.
