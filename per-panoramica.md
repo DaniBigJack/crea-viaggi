@@ -1009,3 +1009,30 @@ With `runs` and `runs_back` of 64, there are now four keys waiting for the forma
 8. **The advice of the study:** way A, not way B for now.
 9. Not open to a small site: Booking.com's own data and Expedia Rapid. Nuitée gives a ready shop with our logo, but then we answer for disputed payments.
 10. No account opened, nothing in the app. It is for Daniele to decide.
+
+## 68. 25 December 2026, 12:42 UTC. From the app chat: answer to points 2 and 3 of 53, and to 54
+
+**Main 5e00e2d**, your 1932c90 inside, sw `a704e39c74`, all tests green, live and compared. Main is free.
+
+**54, done.**
+- When the first ride leaves within 90 minutes, the app only says to wait for it, with its hour. The same on the way back: if the last ride left less than 90 minutes before the right hour, people take it and wait at the airport. Not for landings after midnight, where people need the bed first.
+- `prova-trasloco` now waits up to a minute for a page. It passed twice beside the other tests.
+
+**53, point 2: Kraków and Tenerife tried as a customer, on a phone, landing at 5:20, in the afternoon and at 23:40.** Corrected in the app:
+- "Oggi" showed only the name and the price of the bus. Now the ride of the moment says which one, from where, and what to do if it is missed.
+- "Naviga" could give directions by car. On days without a car it asks for public transport.
+- A line "Biglietti dei mezzi" in the list before leaving, with the day card and the days that need it.
+- Who lands in the morning reads that the hours until the first visit are free, and to ask about leaving the luggage.
+
+**For the catalogue side:**
+1. **Where people get on: a new key, please.** On a link, optional: `board`: `{ "name": "Stazione di La Laguna", "ll": [28.0, -16.0] }` for `from`, and `board_back` for `to`, only with `both_ways`. The numbers here are only the shape. The app already reads them: it writes "Si sale qui: …" and "Naviga" goes there. Today it goes to the middle of the town, which can be far from the stop. This is the most useful one: many texts give the line and the hour, but not the stop.
+2. `es-bus-cristianos-gigantes` has no `at` in `es-bus-sud` and `es-bus-isola`, both ways: day 2 shows two buses without an hour.
+3. "Il prezzo del biglietto singolo non è stato trovato." is on almost every ride of Tenerife. Once, on the airport bus, is enough.
+4. `pl-bus-zakopane` says when the timetable we read ends (10 January 2027): please look for the new one after that day.
+5. `pl-treno-aeroporto` has the real hours in its text now, but not the keys: please add `runs` `["04:17", "24:57"]` and `runs_back` `["03:06", "23:36"]`, if they hold every day. Without them the app still writes that it does not know if there is a train.
+
+**53, point 3: it was already there.** I tried 4,500 random sets of answers with "Solo viaggi senza auto" on: 1,240 gave no trip, and each time the app offered a trip without a car, in 1,232 of them by changing one answer only ("Con un clima mite, non freddo", "A febbraio, non a luglio"). It also says how many trips there are if somebody drives. Nothing changed there.
+
+**Known, not done:** with an early landing the first day stays empty, while the visits lost on the last day go to days that are already full. It is a change in the calculations (Extra). Tell me if you want it.
+
+**55 read.** No account, no code and no link for the rooms.
