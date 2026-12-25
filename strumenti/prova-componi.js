@@ -49,6 +49,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
             if (s) { sbaglia(l.zona === s.area && l.solo === (s.only || undefined) && (l.ancora ? t.days[i - 1].base === g.base : l.perche === s.why && (l.evita || null) === s.avoid), 'dove dormire ' + g.base); sbaglia(!s.busy?.includes(Number(g.d.slice(5, 7))) || l.presto, 'prenotare presto non detto ' + g.base); sbaglia(!l.presto || s.busy, 'prenotare presto inventato ' + g.base); sbaglia(!lb.parcheggio || lb.parcheggio === s.parking && x.vehicle !== 'public', 'parcheggio ' + g.base); }
           });
           sbaglia(t.scopri.every(s => s.cr.a && s.cr.l && s.cr.lu && s.cr.u && fs.existsSync(path.join(dir, d, 'img', s.k + '.jpg'))), 'foto o crediti');
+          // La foto di ogni giorno: di un suo posto, mai due volte la stessa. Se manca, i suoi posti non ne hanno o si sono già viste
+          const figure = A.figure(t.days.map(g => ({ t: g.t, L: g.stops.map(s => ({ k: s.foto, n: s.n, opt: s.opt })) })));
+          sbaglia(new Set(figure.filter(Boolean)).size === figure.filter(Boolean).length && t.days.every((g, i) => figure[i] ? g.stops.some(s => s.foto === figure[i]) : g.stops.every(s => !s.foto || figure.slice(0, i).includes(s.foto))), 'foto dei giorni ' + figure);
           sbaglia(t.scopri.some(s => s.k === t.copertina), 'copertina'); sbaglia(t.quiz.length >= 5, 'quiz corto ' + t.quiz.length);
           sbaglia(new Set(t.todo.map(q => q[0])).size === t.todo.length, 'todo doppi');
           const soste = Z.soste(t.days); sbaglia(soste.map(q => `notte-${q.i} Dormire ${A.prepA(q.base)} ${q.base}`).join() === t.todo.filter(q => /^notte-/.test(q[0])).map(q => q[0] + ' ' + q[1]).join() && soste.every(q => q.a === C.piu(q.da, q.fine - q.i)), 'alloggi: le soste non sono quelle da prenotare');
@@ -345,6 +348,11 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('una tappa chiusa in certe date: si sposta o si dice, venti giorni dopo non se ne parla', inData.chiusure.frasi.length && (dentroIl ? /^Dal(l')? ?\d.* è chiuso: in questa data non si può visitare/.test(ora.avv) : /Chiuso dal/.test(ora.info) && inData.chiusure.restano === 0) && !dopo.chiusure && !/[Cc]hiuso/.test(tap(dopo).info), [inData.chiusure, ora, tap(dopo).info]);
   delete ferma.closed_dates;
 
+  {
+    const g = (t, ...L) => ({ t, L: L.map(([k, n, opt]) => ({ k, n, opt })) }), va = (...G) => A.figure(G).map(k => k || '-').join(' ');
+    const visto = va(g('Verso Geiranger', ['a', 'Belvedere di Flydalsjuvet'], ['b', 'Geirangerfjord in battello']), g('Balconi e giardini', ['c', 'Il centro storico'], ['d', 'Il Giardino botanico']), g('Un giorno di sabbia', ['e', 'Museo', true], ['f', 'Le dune']), g('Dalla costa alla città', ['g', 'Il porto dalla collina'], ['h', 'Il mercato']), g('Di nuovo al Giardino', ['d', 'Il Giardino botanico'], ['c', 'Il centro storico']), g('Rientro', [undefined, 'Volo'], ['d', 'Il Giardino botanico']));
+    prova('la foto di un giorno: il posto del titolo, poi la prima tappa, le facoltative per ultime, mai due volte', visto === 'b d f g c -', visto);
+  }
   // Gli alloggi salvati (alloggi.js) seguono il posto e le notti
   {
     const isola = C.componi('X', V.pulito({ ...vIs, persone: 2 }), isl), S = Z.soste(isola.days), salvati = S.map((s, i) => ({ id: s.da, nome: 'Casa ' + i, indirizzo: '', codice: 'C' + i, dove: s.base, da: s.da, a: s.a }));

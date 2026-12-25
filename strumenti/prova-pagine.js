@@ -238,6 +238,14 @@ const server = http.createServer((q, r) => {
       }
     })),
     pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
+    // Ogni giorno ha la foto di un suo posto, la stessa prima e dopo aver creato il viaggio. Se le foto non si caricano restano i disegni
+    pagina('Le foto dei giorni', '#viaggio-hr-laghi-canyon', '.pday .fig img', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const chiavi = s => p.locator(s).evaluateAll(L => L.map(i => i.getAttribute('src').match(/([^/]+?)(-p)?\.\w+$/)[1])), prima = await chiavi('.pday .fig img');
+      const R = Object.values(RISPOSTE).join('-'), V = `?v=croazia.hr-laghi-canyon.${anno}-06-12.${R}`; await p.goto(U + V); await p.locator('#acc .thumb img').first().waitFor();
+      const dopo = await chiavi('#acc .thumb img'), giorni = await p.evaluate(() => TRIP.days.length); await p.waitForFunction(() => [...document.querySelectorAll('#acc .thumb img')].every(i => i.complete && i.naturalWidth));
+      if (dopo.length < 5 || prima.join() !== dopo.join() || await p.locator('#acc .thumb').count() !== giorni) visto.foto = { prima, dopo, giorni };
+      await p.route(/\/(foto|img)\//, r => r.abort()); await p.goto(U + '?privacy'); await p.goto(U + V); await p.waitForFunction(n => document.querySelectorAll('#acc .thumb svg').length === n && !document.querySelector('#acc .thumb img'), giorni);
+    } }),
     // Sul computer: il modulo accanto ai giorni, con il bottone in vista mentre si leggono; nel viaggio i giorni accanto alla mappa, e la foto larga come lo schermo
     pagina('Sul computer: prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, altro: COMPUTER, async poi(p, visto) {
       await p.locator('.pday').nth(5).evaluate(x => x.scrollIntoView({ block: 'center' })); await p.waitForTimeout(150);
