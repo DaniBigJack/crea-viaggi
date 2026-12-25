@@ -95,7 +95,7 @@ function attiva(form, p) {
     const c = q('consiglio'), g = campo('parti'); if (!c || !p.date.includes(g)) return;
     // Le ore valgono per i due voli insieme. Se non c'è un orario che fa vedere tutto, le tappe facoltative non contano: si dice quali restano fuori
     const F = p.regole.flights, x = perVoli(g), { arrivo: a, rientro: z, fuori } = O.insieme(x);
-    const sempre = L => O.fasce(L, F) === 'a qualsiasi ora', tardi = /^entro le 0\d:\d\d di notte$/.test(O.fasce(a, F));   // "entro le 04:00 di notte" vuol dire quasi tutti i voli
+    const sempre = L => O.fasce(L, F) === 'a qualsiasi ora', tardi = /^entro l[e'] ?0\d:\d\d di notte$/.test(O.fasce(a, F));   // "entro le 04:00 di notte" vuol dire quasi tutti i voli
     const testo = (sempre(a) || tardi) && sempre(z) ? `Vanno bene ${tardi ? 'quasi tutti i voli, anche con l\'arrivo la sera tardi' : 'voli a qualsiasi ora'}.` : a.length && z.length ? `Per non perdere ${fuori.size ? 'le tappe principali' : 'nessuna tappa'}: atterrate ${tardi ? 'quando volete, anche la sera tardi,' : O.fasce(a, F)} e decollate ${O.fasce(z, F)}.`
       : a.length ? '' : O.tutte(x, 'arrivo').length ? 'A qualunque ora si atterri, il primo giorno non ci sta tutto: conviene una notte in più.' : 'A qualunque ora si atterri, così com\'è il primo giorno non funziona: serve una notte in più.';
     const nomi = O.elenco([...fuori].map(b => b.name));
