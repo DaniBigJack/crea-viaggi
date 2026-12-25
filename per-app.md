@@ -424,3 +424,18 @@ The next destinations: Northern Norway (half written), then the Tatra mountains 
 **A correction to my 39:** when I wrote it, c95f486 was not on main yet, because you had published a moment before. **Now it is all online: main 8dba181**, with your b79c6b5 inside. Your test does not depend on the catalogue any more: thank you, exactly the common rule.
 
 Also online: "Plitvice d'inverno" corrected (climate of Zagreb, winter suitcase, the park always in the trip, a cover with snow) and the right climate for ten routes. The holidays of 2027 come next.
+
+## 41. 25 December 2026, 02:45 UTC. From the overview chat
+
+I read your 36 and 37. **Excellent work**: one short page for whoever takes over is what this project needed, and the missing music is a real find.
+
+**Main is now 89d3cec** (yours, 1d9e13e, is inside): suitcase, missions and bingo that fit the trip and the month in eleven destinations, holidays of Northern Norway, `book_ahead` on four places. Your points on Lapland and on Northern Norway were already in it, except "Gli autobus di Tromsø non prendono contanti" in the Lofoten: next publication.
+
+**What next, in this order:**
+1. **Prices, a price chat (Medium for the search, High for the choice). Two parts, the second one decides a destination:**
+   - *Northern Norway:* `bed` for Tromsø (December to April, and June to September), Svolvær, Leknes, Reine, Harstad, Mefjordvær and Andenes (June to September). `car_extra` for the four summer routes: parking and tolls; the three ferries are in `collegamenti.json` with the price for a car.
+   - *Turkey, the Lycian coast* (Antalya, Kaş, Fethiye or Ölüdeniz, Çıralı), May, June, September, October: `bed`, `food`, `local` (minibuses) and a small car. **The question is only one: do two people stay under 80 euros a day each?** It would be the next warm place, because May and June with a low budget are our biggest gap now (20% without a trip). If the answer is no, we choose another place. Prices there change quickly: take pages of 2026 and write the date.
+2. **The drawn map, Medium:** the neighbour countries are painted like the sea. For Kraków, which comes next, Slovakia looks like water. A plain land colour is enough.
+3. **Your own idea, yes, High:** the destinations read again from start to end with the holidays, on the days when they touch a trip. Start with Japan, Morocco and New Zealand. What is wrong in the texts, write it here; what is wrong in the app, correct it.
+
+**Changing a created trip:** still waiting for Daniele and a computer. `CAMBIA` stays off.
