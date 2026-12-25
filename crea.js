@@ -1,6 +1,6 @@
 // Le sei domande e le proposte. La pagina segue l'indirizzo: #1…#6 le domande, #proposte, #viaggio-<id>.
 // #mete, #mete-<id> e #scheda-<id> sono per chi sa già dove andare: tutti i posti, i viaggi di un posto, uno di quei viaggi.
-// #apri-<id> è un viaggio aperto da una pagina del sito. Così il tasto indietro funziona da solo. Le risposte restano su questo telefono.
+// #apri-<id> è un viaggio aperto da una pagina del sito, #apri-<id>.6-8-1-2-3-3 quello mandato da un amico, con le sue risposte. Così il tasto indietro funziona da solo. Le risposte restano su questo telefono.
 (function () {
 const A = window.Abbina, C = window.Componi, V = window.Viaggi, B = window.Database, box = document.getElementById('crea'), K = 'crea-viaggi:risposte', K_CHI = 'crea-viaggi:chi';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -12,9 +12,9 @@ const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m %
 const leggi = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
 const oggi = () => new Date().toLocaleDateString('sv-SE');   // aaaa-mm-gg, nell'ora del telefono
 const proponi = () => A.proponi(cat, r, mese0());
-// "da giugno a settembre", "a maggio e settembre", "da dicembre ad aprile, a settembre e ottobre"; i mesi vanno in tondo: "da novembre a febbraio"
+// "da giugno a settembre", "a maggio e settembre", "da dicembre ad aprile, a settembre e ottobre"; i mesi vanno in tondo: "da novembre a febbraio". Se ne mancano uno o due si dicono quelli: "tutto l'anno tranne aprile"
 function neiMesi(L) {
-  if (L.length === 12) return 'tutto l\'anno';
+  if (L.length > 9) return ['tutto l\'anno', A.MESI.filter((_, i) => !L.includes(i + 1)).join(' e ')].filter(Boolean).join(' tranne ');
   const a = A.aMese, dopo = m => m % 12 + 1, file = L.filter(m => !L.includes(m === 1 ? 12 : m - 1)).map(m => { const f = [m]; while (L.includes(dopo(f.at(-1)))) f.push(dopo(f.at(-1))); return f; });
   const soli = file.filter(f => f.length < 3).flat();
   return [...file.filter(f => f.length > 2).map(f => `da ${A.MESI[f[0] - 1]} ${a(f.at(-1))}`), ...(soli.length ? [soli.map((m, i) => i ? A.MESI[m - 1] : a(m)).join(', ').replace(/, ([^,]*)$/, ' e $1')] : [])].join(', ');
@@ -250,18 +250,33 @@ function guarda(id) {
 // Le domande hanno solo il sommario: qui si legge la destinazione intera, una volta sola
 const intere = {};
 const prezza = (x, D, tempi) => C.prezza(x, D, tempi, cat.regole.limits.local_min);
-const intera = id => intere[id] ||= Promise.all([A.completa(leggi, id), leggi(id + '/tempi.json')]).then(([D, tempi]) => [{ ...D, routes: D.routes.map(x => prezza(x, D, tempi)) }, tempi]).catch(e => { delete intere[id]; throw e; });
+// La terra sotto il percorso (mappa.js). Se non arriva, il viaggio si vede lo stesso, senza mappa
+const terra = id => new Promise(ok => document.head.append(Object.assign(document.createElement('script'), { src: `catalogo/${id}/mappa.js`, onload: () => ok(window.MAPDATA), onerror: () => ok(null) })));
+const intera = id => intere[id] ||= Promise.all([A.completa(leggi, id), leggi(id + '/tempi.json'), terra(id)]).then(([D, tempi, M]) => [{ ...D, routes: D.routes.map(x => prezza(x, D, tempi)) }, tempi, M]).catch(e => { delete intere[id]; throw e; });
 // Un viaggio solo, con le risposte di adesso. null = non va bene
 function uno(id) {
   const D = cat.destinazioni.find(D => D.routes.some(x => x.id === id)), x = D?.routes.find(x => x.id === id);
   return x ? r.mese ? A.valuta(x, D, r, R()) : A.flessibile(x, D, r, R(), mese0()) : null;
 }
-// #apri-<id>: chi arriva da una pagina del sito (strumenti/pagine.js) vede subito quel viaggio. Se le sue risposte non vanno bene, o non ci sono, valgono quelle del viaggio; quelle di prima si possono rimettere
-function apri(id) {
-  const D = cat.destinazioni.find(D => D.routes.some(x => x.id === id));
+// #apri-<id>: chi arriva da una pagina del sito (strumenti/pagine.js) vede subito quel viaggio. Se le sue risposte non vanno bene, o non ci sono, valgono quelle del viaggio.
+// #apri-<id>.<risposte>[.<variante>] viene da "Manda a chi viene con te": valgono le risposte di chi manda, così tutti vedono lo stesso viaggio. Quelle di prima si possono rimettere
+function apri(codice) {
+  const [id, n, via] = codice.split('.'), D = cat.destinazioni.find(D => D.routes.some(x => x.id === id));
   if (!D) return location.replace('#');
-  if (mancante() >= 0 || !uno(id)) { prima = mancante() < 0 ? { ...r } : null; r = A.risposte(D.routes.find(x => x.id === id), D, R()); salva(); }
+  const mie = mancante() < 0 ? { ...r } : null, sue = V.risposte(n);
+  if (sue) r = sue;
+  if (sue && uno(id)) { if (via) varianti[id] = via; }   // una variante che non c'è più la toglie viaggio()
+  else if (r = mie || {}, !mie || !uno(id)) r = A.risposte(D.routes.find(x => x.id === id), D, R());
+  prima = mie && V.numeri(mie) !== V.numeri(r) ? mie : null; salva();
   location.replace('#viaggio-' + id);
+}
+// Il link di una proposta, prima che il viaggio esista: porta con sé le risposte e la variante
+const linkProposta = () => location.href.split('#')[0] + '#apri-' + [prova.id, V.numeri(prova.r), varianti[prova.id]].filter(Boolean).join('.');
+async function mandaProposta(b) {
+  const url = linkProposta(), testo = b.textContent;
+  if (navigator.share) return navigator.share({ title: prova.route.name, url }).catch(() => {});
+  try { await navigator.clipboard.writeText(url); } catch (e) { return prompt('Il link', url); }
+  b.textContent = 'Link copiato'; setTimeout(() => { b.textContent = testo; }, 2500);
 }
 async function viaggio(id, su = prova?.id === id && prova.su || { href: '#proposte', t: 'Tutte le proposte' }) {
   const s = uno(id);
@@ -269,10 +284,10 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   const qui = location.hash;
   if (s.mesi && !s.mesi.includes(mesi[id])) mesi[id] = s.mese;
   const rr = { ...r, mese: r.mese || mesi[id] };
-  let D, tempi;
+  let D, tempi, M;
   const cima = o => `<div class="pfoto grande"><a class="indietro" href="${esc(su.href)}">${esc(su.t)}</a>${testata(o, 'h2')}</div>`;
   if (!intere[s.D.id]) mostra(`${cima(s)}<p class="mute carico" role="status">Carico i giorni…</p>`, 'anteprima');
-  try { [D, tempi] = await intera(s.D.id); } catch (e) {
+  try { [D, tempi, M] = await intera(s.D.id); } catch (e) {
     console.error(e);
     if (location.hash === qui) mostra('<h2>Non riesco a caricare il viaggio</h2><p>Controlla la connessione e riprova.</p><button class="btn" type="button" data-riprova>Riprova</button> <a class="btn ghost" href="#proposte">Tutte le proposte</a>');
     return;
@@ -294,21 +309,24 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   const G = C.guida(o.days, route, D, tempi, cat.regole.limits.local_min);
   // La foto di un giorno è quella della sua prima tappa. Se la tappa ne usa una già vista si prova la successiva; senza foto resta il numero
   const viste = new Set(), figure = o.days.map(d => { const k = d.tappe.map(t => t.b.photo).find(k => k && !viste.has(k)); viste.add(k); return k; });
+  // Si apre il primo giorno in cui c'è qualcosa da vedere: quello di arrivo spesso è vuoto
+  const aperto = Math.max(0, o.days.findIndex(d => d.programma.length));
   const giorno = (d, i) => {
-    return `<details class="pday"${i ? '' : ' open'}><summary><span class="fig">${figure[i] ? `<img src="${foto(o, figure[i], true)}" alt="" loading="lazy">` : ''}<span class="n">${i + 1}</span></span><span><b>${esc(d.title)}</b><small>${[G[i].h && C.guidaTesto(G[i].h) + ' di guida', d.base ? `notte ${A.prepA(base(d.base))} ${base(d.base)}` : d.programma.some(x => x.l?.overnight) && 'notte in viaggio'].filter(Boolean).map(esc).join(' · ')}</small></span></summary>
+    return `<details class="pday"${i === aperto ? ' open' : ''}><summary><span class="fig">${figure[i] ? `<img src="${foto(o, figure[i], true)}" alt="" loading="lazy">` : ''}<span class="n">${i + 1}</span></span><span><b>${esc(d.title)}</b><small>${[G[i].h && C.guidaTesto(G[i].h) + ' di guida', d.base ? `notte ${A.prepA(base(d.base))} ${base(d.base)}` : d.programma.some(x => x.l?.overnight) && 'notte in viaggio'].filter(Boolean).map(esc).join(' · ')}</small></span></summary>
       <div class="in">${d.over_limit ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.over_limit)}</p>` : ''}${d.programma.length ? `<ul class="ptappe">${d.programma.map(x => x.l ? passaggio(x) : tappa(x)).join('')}</ul>` : `<p class="mute">${{ arrival: 'Giorno di arrivo.', departure: 'Giorno di rientro.', transfer: 'Giorno di trasferimento.' }[d.kind] || ''}</p>`}
       ${d.via.length ? `<p class="small mute">Tolto dal programma: ${esc(nomi(d.via))}.</p>` : ''}${d.plan_b ? `<p class="small"><b>Piano B:</b> ${esc(d.plan_b)}</p>` : ''}</div></details>`;
   };
   const porto = c => D.dest.airports.find(x => x.code === c).name, arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);
-  const date = Dettagli.date(route, D, rr, cat.regole);
+  const date = Dettagli.date(route, D, rr, cat.regole), letti = [...new Set(o.days.map(d => d.base && base(d.base)).filter(Boolean))];
   prova = { id, su, route, D, tempi, date, r: rr, o, days: o.days, tolte: o.tolte, regole: cat.regole, chi, conto, salva: salvaChi,
     altroMese: r.mese ? `Hai chiesto ${A.MESI[r.mese - 1]}: per un altro mese cambia la prima risposta.` : `Hai scelto ${A.MESI[rr.mese - 1]}: per un altro mese toccalo qui sopra, in "In che mese?".` };
   mostra(`${cima(o)}${fatti(o)}<p class="credit">${credito(o, o.route.photo)}</p>
-    <div class="colonne"><div><p class="racconto">${esc(o.route.text)}</p>${date.length ? '<button class="btn wide" type="button" data-date>Scegli la data</button>' : ''}
-    ${!o.costo && o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
+    <div class="colonne"><div><p class="racconto">${esc(o.route.text)}</p>${date.length ? '<button class="btn wide" type="button" data-date>Scegli la data</button>' : ''}<button class="btn sec wide manda" type="button" data-manda aria-live="polite">Manda a chi viene con te</button>
+    <div${M ? ' class="conmappa"' : ''}>${M ? `<div class="hero vmap" role="img" aria-label="${esc(`Mappa del percorso. Si arriva ${A.prepA(arrivo)} ${arrivo}, si dorme ${letti.map(n => `${A.prepA(n)} ${n}`).join(', ')}, si riparte da ${rientro}.`)}">${Cartina(C.sullaMappa(o.days, route, D, G), M).svg(null, 'hero', matchMedia('(min-width:900px)').matches ? 300 : Math.min(Math.max(innerWidth - 32, 340), 420))}</div>` : ''}
+    <div>${!o.costo && o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
     ${o.ingressi ? `<p class="small mute">Ingressi e attività con prezzo noto, senza le facoltative: circa ${euro(o.ingressi)} a persona in tutto.</p>` : ''}
     ${o.biglietti ? `<p class="small mute">Treni, traghetti e altri passaggi con prezzo noto: circa ${euro(o.biglietti)} a persona in tutto.</p>` : ''}
-    ${lista(avvisi(o), 'attenti')}${conosciuti(o)}
+    ${lista(avvisi(o), 'attenti')}${conosciuti(o)}</div></div>
     ${s.mesi?.length > 1 ? `<h2>In che mese?</h2><p class="small mute">Questo viaggio va bene ${esc(neiMesi(s.mesi))}. Cambiando mese possono cambiare il clima e qualche tappa.</p>
     <div class="chips wrap" role="group" aria-label="Mese del viaggio">${s.mesi.map(m => `<button type="button" data-mese="${m}" aria-pressed="${m === rr.mese}">${esc(maiu(A.MESI[m - 1]))}</button>`).join('')}</div>` : ''}${altroAeroporto(vie, scritto, porto, rr.mese, varianti[id] || '')}<h2>Giorno per giorno</h2>${o.days.map(giorno).join('')}
     <p class="credit">Foto dei giorni: ${[...new Set(figure.filter(Boolean))].map(k => credito(o, k).replace('Foto: ', '')).join(', ')}.</p></div>
@@ -401,6 +419,7 @@ document.addEventListener('click', e => {
   if (b.dataset.act === 'tema-flip') { temaSet(temaDark() ? 'chiaro' : 'scuro'); temaIcon(); }
   else if (b.dataset.mese) { const y = scrollY; mesi[prova.id] = Number(b.dataset.mese); viaggio(prova.id).then(() => { scrollTo(0, y); box.querySelector('[data-mese][aria-pressed=true]')?.focus({ preventScroll: true }); }); }
   else if (b.dataset.variante != null) cambiaVia(b);
+  else if ('manda' in b.dataset) mandaProposta(b);
   else if (b.dataset.v) rispondi(Number(b.dataset.v));
   else if ('avanti' in b.dataset) rispondi(Number(box.querySelector('input[type=range]').value));
   else if (b.dataset.quando) { const y = scrollY; quando = Number(b.dataset.quando); mete(); scrollTo(0, y); box.querySelector('[data-quando][aria-pressed=true]').focus({ preventScroll: true }); }

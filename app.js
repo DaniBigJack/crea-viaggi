@@ -106,83 +106,8 @@ addEventListener('keydown', e => {
 });
 
 // ——— mappa ———
-const xy = ll => [(ll[1] - M.B[0]) * M.K * M.sx, (M.B[3] - ll[0]) * M.sx];
-function routePts() { return DAYS.flatMap(d => [...d.stops.map(s => s.ll), d.ll]).map(xy); }
-function mapSVG(sel, mode, width) {
-  const all = DAYS.flatMap((d, i) => d.stops.map((s, j) => ({ ...s, i, j }))), bases = DAYS.filter(d => d.base);
-  let vb = [0, 0, M.w, M.h];
-  if (sel == null) {   // tutto il viaggio: solo la parte della mappa dove si va (Tromsø senza le Lofoten), con un margine per i nomi e senza uscire dal disegno
-    const pts = routePts(), [xs, ys] = [0, 1].map(k => pts.map(p => p[k]).sort((a, b) => a - b)), lungo = v => v.at(-1) - v[0];
-    const orlo = [[xs, M.w], [ys, M.h]].some(([v, max]) => v[0] < M.w * .025 || v.at(-1) > max - M.w * .025) ? .025 : 0;   // una tappa sul bordo del disegno (Látrabjarg): un filo di margine in più
-    const W = M.w * (1 + orlo * 2), H = M.h * (1 + orlo * 2), z = Math.min(1, Math.max(.6, (lungo(xs) + M.w * .06) * 1.4 / W, (lungo(ys) + M.h * .06) * 1.25 / H)), w = W * z, h = H * z;
-    const da = (v, l, max) => Math.min(max * (1 + orlo) - l, Math.max(-max * orlo, (v[0] + v.at(-1) - l) / 2));
-    vb = [da(xs, w, M.w), da(ys, h, M.h), w, h];
-  } else {
-    const pts = [...DAYS[sel].stops.map(s => s.ll), DAYS[sel].ll, sel ? DAYS[sel - 1].ll : DAYS[0].ll].map(xy);
-    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-    let w = Math.max(Math.max(...xs) - Math.min(...xs), 160) * 1.35, h = Math.max(Math.max(...ys) - Math.min(...ys), 160) * 1.35;
-    const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
-    if (w / h < M.w / M.h) w = h * M.w / M.h; else h = w * M.h / M.w;
-    vb = [cx - w / 2, cy - h / 2, w, h];
-  }
-  const [vx, , vw] = vb, fs = vw / (width || 380) * 13, r = fs * .42, hero = mode === 'hero' || mode === 'rw';
-  const on = s => sel == null || s.i === sel;
-  const L = [];
-  const P0 = routePts()[0];
-  if (mode === 'hero') L.push({ p: P0, t: 'Partenza', f: fs * .9, o: r * 2.6, k: 'p' });
-  // Mappa di Oggi: solo il percorso e i posti dove si dorme, ognuno col suo nome (niente tappe né città di riferimento)
-  const notti = mode === 'hero' ? bases.filter((d, k) => bases.findIndex(e => e.base === d.base) === k) : [];
-  notti.forEach(d => L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs * .92, o: r * 2, k: 'b' }));
-  if (mode === 'rw') (T.etichette || []).forEach(([t, la, lo, k]) => L.push({ p: xy([la, lo]), t, f: fs * (k === 'c' ? .86 : .95), o: r * (k === 'c' ? 2 : 1.6), k }));
-  if (!hero) {
-    bases.forEach(d => { const i = DAYS.indexOf(d); if (sel == null ? bases.findIndex(e => e.base === d.base) === bases.indexOf(d) : i === sel) L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs, o: r * 2.2, base: true }); });
-    // Un luogo con lo stesso nome del posto dove si dorme (Te Anau, Dunedin) si scrive una volta sola
-    if (sel != null) DAYS[sel].stops.forEach(s => { const t = s.n.split(',')[0].replace(/^(Traghetto|Strada) /, '').split(' – ')[0]; if (!L.some(l => l.t === t)) L.push({ p: xy(s.ll), t, f: fs * .85, o: r * 1.6 }); });
-  }
-  const box = [], dots = mode === 'hero' ? notti.map(d => xy(d.ll)) : [...all.filter(on).map(s => xy(s.ll)), ...bases.map(d => xy(d.ll))];
-  const hit = b => b[0] < vx + fs * .4 || b[2] > vx + vw - fs * .4 || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) || dots.some(([x, y]) => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
-  const hitL = b => b[0] < vx + fs * .4 || b[2] > vx + vw - fs * .4 || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);   // nomi della mappa grande: possono passare sopra i puntini
-  const cerchio = b => P0[0] + r * 2.4 > b[0] && P0[0] - r * 2.4 < b[2] && P0[1] + r * 2.4 > b[1] && P0[1] - r * 2.4 < b[3];   // il cerchio della partenza: un nome ci passa sopra solo se non c'è altro posto (San José)
-  const labels = L.map(l => {
-    const w = l.t.length * l.f * .6, [x, y] = l.p;
-    const tries = [[x + l.o, y, 'start'], [x - l.o, y, 'end']];
-    if (l.k || l.base) tries.push([x, y - l.o - l.f * .35, 'middle'], [x, y + l.o + l.f * .75, 'middle']);
-    if (l.k === 'b' || l.base) for (const dy of [l.o + l.f * .75, -l.o - l.f * .35]) tries.push([x + l.o, y + dy, 'end'], [x - l.o, y + dy, 'start']);   // vicino al bordo: sopra o sotto, spostato di lato
-    // prima un posto libero da tutto; se non c'è, il nome di dove si dorme può passare sopra un puntino: meglio che non averlo
-    for (const [bx, by, a, prima] of l.k === 'b' || l.base ? [...tries.map(t => [...t, true]), ...tries] : tries) {
-      const x0 = a === 'start' ? bx : a === 'end' ? bx - w : bx - w / 2, b = [x0, by - l.f * .7, x0 + w, by + l.f * .5];
-      if (!(l.base ? (prima ? hit : hitL)(b) : l.k && l.k !== 'p' ? hitL(b) || prima && cerchio(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
-        box.push(b);
-        const dot = l.k === 'p' ? '' : l.k === 'c' ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * .8).toFixed(1)}" fill="#fff" stroke="#163c54" stroke-width="1" vector-effect="non-scaling-stroke"/>` : '';
-        return dot + `<text x="${bx.toFixed(1)}" y="${(by + l.f * .35).toFixed(1)}" font-size="${l.f.toFixed(1)}" text-anchor="${a}"${l.k ? ` class="ml ml-${l.k}" style="stroke-width:${(l.f * .32).toFixed(1)}px"` : ''}>${esc(l.t)}</text>`;
-      }
-    }
-    return '';
-  }).join('');
-  const sea = hero ? (mode === 'rw' ? '#0b1e2b' : '#163c54') : 'var(--sea)';
-  const VIC = mode === 'rw' ? '#122b3b' : '#1f5070';   // i Paesi vicini (v, da strumenti/mappa-vicini.js): tra il mare e la terra del viaggio
-  const landStyle = hero ? `style="fill:${mode === 'rw' ? '#173549' : '#24597a'};stroke:${mode === 'rw' ? '#24506b' : '#2f6a8d'}"` : '';
-  const RP = routePts(), route = RP.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
-  // Frecce sul percorso (solo mappa grande): a metà dei tratti lunghi, distanziate, nel verso del viaggio
-  let arrows = '';
-  if (mode === 'hero') {
-    const min = vw * .1, gap = vw * .17, sz = r * 1.75, put = [];
-    for (let k = 1; k < RP.length; k++) {
-      const [x1, y1] = RP[k - 1], [x2, y2] = RP[k], dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
-      if (len < min) continue;
-      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-      if (put.some(([px, py]) => Math.hypot(px - mx, py - my) < gap)) continue;
-      put.push([mx, my]);
-      const ux = dx / len, uy = dy / len, f = (a, b) => `${(mx + ux * a - uy * b).toFixed(1)},${(my + uy * a + ux * b).toFixed(1)}`;
-      arrows += `<polygon class="rarr" points="${f(sz, 0)} ${f(-sz * .7, sz * .75)} ${f(-sz * .35, 0)} ${f(-sz * .7, -sz * .75)}"/>`;
-    }
-  }
-  return `<svg viewBox="${vb.join(' ')}" class="mp" ${hero ? 'aria-hidden="true"' : ''}><rect x="-2000" y="-2000" width="6000" height="6000" fill="${sea}"/>${M.v ? `<path class="vicini" d="${M.v}"${hero ? ` style="fill:${VIC};stroke:${VIC}"` : ''}/>` : ''}<path class="land" d="${M.d}" ${landStyle}/>
-  <polyline class="route${mode === 'rw' ? ' route-anim' : mode === 'hero' ? ' route-flow' : ''}" fill="none" ${hero ? `stroke="#e4682b" stroke-width="${mode === 'rw' ? 3 : 2}" stroke-dasharray="${mode === 'rw' ? '' : '6 5'}" vector-effect="non-scaling-stroke"` : ''} points="${route}"/>${arrows}
-  ${(mode === 'hero' ? [] : all).map(s => { const [x, y] = xy(s.ll), v = !!stamp(s.i, s.j); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${v ? r * 1.15 : r}" fill="${v ? '#f6c344' : hero ? '#cfe0ea' : 'var(--fjord2)'}" ${v ? `stroke="${hero ? '#163c54' : 'var(--ink)'}" stroke-width="1.5" vector-effect="non-scaling-stroke"` : ''} class="${on(s) ? '' : 'dim'}"/>`; }).join('')}
-  ${notti.map(d => { const [x, y] = xy(d.ll); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.15).toFixed(1)}" fill="#fff" stroke="#163c54" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`; }).join('')}
-  ${(mode === 'hero' ? [] : bases).map(d => { const [x, y] = xy(d.ll), i = DAYS.indexOf(d), show = sel == null || i === sel || i === sel - 1; return `<rect x="${x - r * 1.5}" y="${y - r * 1.5}" width="${r * 3}" height="${r * 3}" rx="${r * .5}" fill="#e4682b" class="${show ? '' : 'dim'}"/>`; }).join('')}${mode === 'hero' ? `<circle class="spulse" cx="${P0[0].toFixed(1)}" cy="${P0[1].toFixed(1)}" r="${(r * 2.2).toFixed(1)}"/><circle cx="${P0[0].toFixed(1)}" cy="${P0[1].toFixed(1)}" r="${(r * 1.5).toFixed(1)}" fill="#fff" stroke="#e4682b" stroke-width="3" vector-effect="non-scaling-stroke"/>` : ''}${labels}</svg>`;
-}
+// Il disegno sta in cartina.js, che serve anche prima di creare il viaggio
+const { svg: mapSVG } = Cartina(DAYS, M, (i, j) => !!stamp(i, j));
 
 // ——— testata ———
 function renderHeader() {
@@ -395,7 +320,7 @@ function renderProg() {
   const fatti = `<div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>`;
   const novita = `${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p></div>` : T.cambiato >= (T.notti ? iso(new Date(Date.now() - 7 * 864e5)) : iso(new Date())) ? `<div class="box creatore" id="cambiato"><b>Il programma è cambiato</b><p class="small">Dall'ultima volta che lo avete aperto abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>${T.notti ? `<p class="small">Se avete già prenotato, guardate queste notti:</p><ul class="small">${T.notti.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}${T.rivedere ? `<div class="box guaio" id="rivedere"><b>Da rivedere</b><p class="small">Da quando questo viaggio è stato creato abbiamo corretto il catalogo, e qualcosa non va più bene:</p><ul class="small">${T.rivedere.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`;
   const viaggio = `<p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.chi ? `<p class="mute">${esc(T.chi)}.</p>` : ''}${T.testo ? `<p>${esc(T.testo)}</p>` : ''}${T.conosciuti ? `<p class="small mute">${esc(T.conosciuti)}</p>` : ''}
-  <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero')}</a></div>
+  <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero', Math.min(innerWidth - 32, 380))}</a></div>
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}
   ${T.costo ? `<details class="road" id="costo"><summary><span><b>${esc(T.costo.giorno)}</b><small>Per ${esc(T.costo.per)}, senza il volo</small></span></summary><div class="rbody"><p>${esc(T.costo.tutto)}</p><dl class="costo">${T.costo.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(T.costo.nota)}</p></div></details>` : ''}
   ${festeHTML()}

@@ -10,13 +10,20 @@
   const dataVera = s => /^20\d\d-\d\d-\d\d$/.test(s) && !isNaN(Date.parse(s + 'T00:00Z')) && new Date(s + 'T00:00Z').toISOString().slice(0, 10) === s;
 
   // croazia.hr-laghi-canyon.2027-06-12.6-8-1-2-3-3
-  const scrivi = v => [v.dest, v.route, v.start, CHIAVI.map(k => v.r[k]).join('-')].join('.');
+  const scrivi = v => [v.dest, v.route, v.start, numeri(v.r)].join('.');
+  // Le sei risposte come numeri: 6-8-1-2-3-3
+  const numeri = r => CHIAVI.map(k => r[k]).join('-');
+  function risposte(n) {
+    if (!/^\d+(-\d+){5}$/.test(n || '')) return null;
+    const r = Object.fromEntries(n.split('-').map((x, i) => [CHIAVI[i], Number(x)]));
+    return CHIAVI.every(k => r[k] >= LIMITI[k][0] && r[k] <= LIMITI[k][1]) ? r : null;
+  }
   // L'indirizzo può arrivare da chiunque: si accetta solo se ogni pezzo ha la forma giusta
   function leggi(id) {
     const [dest, route, start, n, ...altro] = String(id || '').split('.');
-    if (altro.length || ![dest, route].every(x => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(x || '')) || !dataVera(start) || !/^\d+(-\d+){5}$/.test(n || '')) return null;
-    const r = Object.fromEntries(n.split('-').map((x, i) => [CHIAVI[i], Number(x)]));
-    return CHIAVI.every(k => r[k] >= LIMITI[k][0] && r[k] <= LIMITI[k][1]) && r.mese === Number(start.slice(5, 7)) ? { dest, route, start, r } : null;
+    if (altro.length || ![dest, route].every(x => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(x || '')) || !dataVera(start)) return null;
+    const r = risposte(n);
+    return r?.mese === Number(start.slice(5, 7)) ? { dest, route, start, r } : null;
   }
 
   // Quello che arriva dal database lo può aver scritto chiunque: passa dallo stesso controllo
@@ -88,6 +95,6 @@
     try { await (await caches.open(DATI)).delete(copia(id)); } catch (e) {}
   }
 
-  const api = { PERSONE, scrivi, leggi, pulito, dati, miei, mio, ricorda, riporta, dimentica, salvaCopia, leggiCopia };
+  const api = { PERSONE, scrivi, leggi, numeri, risposte, pulito, dati, miei, mio, ricorda, riporta, dimentica, salvaCopia, leggiCopia };
   if (typeof module === 'object') module.exports = api; else root.Viaggi = api;
 })(this);

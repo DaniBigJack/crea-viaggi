@@ -4,7 +4,7 @@
 // L'indirizzo del sito sta solo in strumenti/sito.json. I link tra le pagine e verso l'app sono relativi: l'indirizzo intero serve a Google e ai messaggi.
 // Le pagine non hanno codice da eseguire e non chiamano nessuno: solo testo, foto e stile (strumenti/pagine.css).
 const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto');
-const A = require('../abbina.js'), C = require('../componi.js'), Costi = require('../costi.js'), Voli = require('../voli.js');
+const A = require('../abbina.js'), C = require('../componi.js'), Costi = require('../costi.js'), Voli = require('../voli.js'), { riquadro } = require('../cartina.js');
 const radice = path.join(__dirname, '..'), CARTELLA = 'viaggi', MARCA = 'I Viaggi di Daniele';
 const testo = f => fs.readFileSync(path.join(radice, f), 'utf8'), leggi = async f => JSON.parse(testo('catalogo/' + f));
 
@@ -63,20 +63,12 @@ async function carica() {
   }));
 }
 
-// ——— la mappa: il percorso e i posti dove si dorme, come la copertina dell'app (mapSVG in app.js). Un file a parte, così la pagina resta leggera ———
+// ——— la mappa: il percorso e i posti dove si dorme, come nell'app (cartina.js). Un file a parte, così la pagina resta leggera ———
 function mappaSVG(v, M) {
   const { D, route, giorni, notti } = v, porto = c => D.dest.airports.find(x => x.code === c), xy = ll => [(ll[1] - M.B[0]) * M.K * M.sx, (M.B[3] - ll[0]) * M.sx];
   const arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);
   const punti = [arrivo.ll, ...giorni.flatMap(d => [...d.programma.flatMap(x => x.b ? [x.b.ll] : [D.ll[x.back ? x.l.to : x.l.from], D.ll[x.back ? x.l.from : x.l.to]]), ...(d.base ? [D.bases[d.base].ll] : [])]), rientro.ll].map(xy).filter((p, i, L) => !i || p[0] !== L[i - 1][0] || p[1] !== L[i - 1][1]);
-  // Un riquadro largo quanto alto, o poco più, intorno al percorso, con il posto per i nomi. Mai oltre il disegno della terra, che lì finisce con un taglio dritto
-  const xs = punti.map(p => p[0]), ys = punti.map(p => p[1]), [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  let w = Math.max((x1 - x0) * 1.35, M.w * .08), h = Math.max((y1 - y0) * 1.25, M.w * .08);
-  if (w / h > 1.5) h = w / 1.5; else if (w / h < .85) w = h * .85;
-  // Dove finisce col mare, come a ovest dell'Islanda, si può andare un po' oltre
-  const N = M.d.match(/-?\d+(\.\d+)?/g).map(Number), X = N.filter((_, i) => i % 2 === 0), Y = N.filter((_, i) => i % 2), mare = M.w * .05;
-  const sx = X.some(n => n < 2) ? 0 : -mare, dx = X.some(n => n > M.w - 2) ? M.w : M.w + mare, su = Y.some(n => n < 2) ? 0 : -mare, giu = Y.some(n => n > M.h - 2) ? M.h : M.h + mare;
-  w = Math.min(w, dx - sx); h = Math.min(h, giu - su);
-  const vx = Math.min(Math.max((x0 + x1 - w) / 2, sx), dx - w), vy = Math.min(Math.max((y0 + y1 - h) / 2, su), giu - h), f = Math.max(w, h * .8) / 30, r = f * .42, n1 = n => n.toFixed(1);
+  const [vx, vy, w, h] = riquadro(punti, M), f = Math.max(w, h * .8) / 30, r = f * .42, n1 = n => n.toFixed(1);
   // Solo i pezzi di terra che si vedono
   const terra = M.d.split(/(?=M)/).filter(p => { const N = p.match(/-?\d+(\.\d+)?/g).map(Number), X = N.filter((_, i) => i % 2 === 0), Y = N.filter((_, i) => i % 2); return Math.max(...X) > vx && Math.min(...X) < vx + w && Math.max(...Y) > vy && Math.min(...Y) < vy + h; }).join('');
   // I due capi del percorso, uno solo se si torna da dove si è partiti

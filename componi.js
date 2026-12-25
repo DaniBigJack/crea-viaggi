@@ -88,6 +88,15 @@
     });
   }
 
+  // I giorni come li vuole la mappa disegnata (cartina.js), prima che il viaggio esista: gli stessi punti di componi(), senza date né testi. G: la guida di quei giorni
+  function sullaMappa(giorni, route, D, G) {
+    const porto = c => ({ ll: D.dest.airports.find(x => x.code === c).ll }), ultimo = giorni.length - 1, rientro = porto(route.airport_out || route.airport);
+    return giorni.map((d, i) => {
+      const b = D.bases[d.base], tappe = d.programma.map(x => { if (x.b) return { ll: x.b.ll }; const L = [D.ll[x.l.from], D.ll[x.l.to]]; if (x.back) L.reverse(); return { da: L[0], ll: L[1] }; });
+      return { base: b ? b.name : '', ll: b ? b.ll : i === ultimo ? rientro.ll : D.ll[G[i].fine], stops: [...(i ? [] : [porto(route.airport)]), ...tappe, ...(i === ultimo ? [rientro] : [])] };
+    });
+  }
+
   // Il percorso con quello che serve per calcolarne il costo (route.cost). I km sono quelli del percorso com'è scritto, anche se poi si toglie una tappa
   function prezza(route, D, tempi, vicino) {
     const giorni = route.days.map(d => ({ ...d, programma: d.stops.map(s => s.link ? { l: D.links[s.link], back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block] }) }));
@@ -336,6 +345,6 @@
     return null;
   }
 
-  const api = { componi, periodi, scadenza, problema, partenze, piu, con, guida, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
+  const api = { componi, periodi, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);
