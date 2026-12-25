@@ -60,7 +60,7 @@ Three routes with `vehicle` `public` in `norvegia-occidentale`, May to September
 
 June to September: from 3,690 to 3,197 of 9,900 (37.3% to 32.3%). With mild weather only: from 873 to 773 of 3,300.
 
-**Checks:** with `main` `2d53027` merged. `build.ps1` refuses nothing; `prova-componi` 200 of 201 (request 1), `prova-abbina` 32 of 32, `prova-voli` 170 of 170, `prova-costi` 18 of 18, `prova-pagine` 61 of 61, `prova-google` 34 of 34, `prova-trasloco` 27 of 27, `prova-vecchi` 4 of 4, `prova-scambi` 27 of 27. The three trips at 390x844 in each of their five months with the switch on, and the car trips `no-bergen-e-flam` and `no-fiordi-piano` in July: no page errors, nothing wider than the screen. The live map was not seen, only the drawn one.
+**Checks:** with `main` `a17ea87` merged (screens and searches with `2d53027`). `build.ps1` refuses nothing; `prova-componi` 200 of 201 (request 1), `prova-abbina` 32 of 32, `prova-voli` 170 of 170, `prova-costi` 18 of 18, `prova-pagine` 61 of 61, `prova-google` 34 of 34, `prova-trasloco` 27 of 27, `prova-vecchi` 4 of 4, `prova-scambi` 27 of 27. The three trips at 390x844 in each of their five months with the switch on, and the car trips `no-bergen-e-flam` and `no-fiordi-piano` in July: no page errors, nothing wider than the screen. The live map was not seen, only the drawn one.
 
 ## Tenerife without a car (online since 25 December 2026)
 
@@ -871,6 +871,8 @@ In the four routes the button now appears for every answer tried. The six others
 
 **Second check, 25 December 2026, by the coordinating chat:** the five texts compared again with the pages of tenerifeon.es, webtenerife.co.uk and lagomera.travel: they agree. La Caldera is free and without booking for normal visitors (only groups book). The five photos looked at: right place, clear. The drawing `scogliere` (with puffins) became `falesie` in the Canaries (`es-los-gigantes`) and in New Zealand (4 places, their plates, 6 days).
 
+**Bus to Los Gigantes (`es-bus-cristianos-gigantes`):** the hours of line 473 are in its text. In the two routes the ride has no `at`: with it the app holds the bus like a ferry and refuses a landing at 23:00 or at 1:30, even if there is one every half hour, and `prova-voli` is red. Do not put it there.
+
 **New keys, 25 December 2026.** `car_free` `true` only on `es-rambla-castro` and `es-san-juan-rambla`: bus 363 leaves Puerto de la Cruz every half hour, also on Saturdays, Sundays and holidays (titsa.com). Without the key: `es-montana-amarilla` (bus 467 takes 35 minutes, double the drive, and then there is a walk), `es-la-caldera` (few runs go up there), `es-la-encantadora` (no bus read). `swappable` is on 26 days of the four routes with a car: most are `[]`, because the title or the `plan_b` speaks of the stop ("Il Drago e la lava" is the tree and Garachico). It replaces the table above: the stops that can really change are `es-puerto-de-la-cruz` (`es-sole-inverno`, day 4), `es-los-roques` and `es-vallehermoso` (`es-sentieri-due-isole`, days 5 and 6), `es-vallehermoso` and `es-agulo-abrante` (`es-due-isole-piano`, day 7). `es-montana-amarilla` has no stop to replace today: it waits for a new route.
 
 **Looked at and left out:** Agua García (Tacoronte: a very good one, easy forest path, bus 054 from La Laguna; only a free photo is missing), Chorros de Epina and El Socorro beach (no free photo), Adeje old town (photos only of painted walls), San Marcos beach (pollution, closed), El Bollullo (falling rocks, surf), Camino de las Pencas (closed), Casa del Vino (closed on Mondays).
@@ -1016,7 +1018,7 @@ Corrected, the most serious first:
 
 | Still open | Why, and what the text says |
 |---|---|
-| Hours of the SKA1 train | **Read on 25 December 2026** (PDF of Koleje Małopolskie, valid 13 December 2026 to 13 March 2027): every half hour from 6:17 to 22:17 from the airport, first 4:17, last 23:17 and 0:57; to the airport first 3:06 and 4:36, last 23:36; about half of the trains on 24 and 25 December. Airport to the centre 17 minutes, centre to the mine 23. **To read again in the middle of March 2027.** No `runs` / `runs_back` for now: the hours are read for three months only and the ride is offered all year |
+| Hours of the SKA1 train | **Read on 25 December 2026** (PDF of Koleje Małopolskie, valid 13 December 2026 to 13 March 2027): every half hour from 6:17 to 22:17 from the airport, first 4:17, last 23:17 and 0:57; to the airport first 3:06 and 4:36, last 23:36; about half of the trains on 24 and 25 December. Airport to the centre 17 minutes, centre to the mine 23. `runs` and `runs_back` are written (25 December, decision of the overview chat): the hours hold on every day of that timetable, also 24 and 25 December. **To read again on 13 March 2027**, and the Szwagropol bus to Zakopane (`pl-bus-zakopane`) on 10 January 2027: their timetables end there |
 | Price and hours of the Wieliczka mine | They depend on the day, `api.kopalnia.pl` not opened. The last price seen was 143 zloty (Wikivoyage, November 2025): about 8 euros a day more on the 4 day route |
 | Buses to the valleys, price of the taxi | The park names the stops (`/cep-koscieliska`, `/turystyka-piesza`, trail page of the Chochołowska). No timetable read |
 | Is Villa Koliba closed for works? | **No, it is open** (muzeumtatrzanskie.pl, 25 December 2026): closed on Tuesdays, 24 to 26 December, 1 and 6 January; 28 zloty. The texts say it now. The stop stays from the street, so there is no closing key |
@@ -1120,26 +1122,26 @@ Five smaller requests are in the section about New Zealand.
 
 Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2026, last with "Publish Turkish coast".** Now routes, their airports and their number of days do not change: see `retired` in FORMATO.md.
 
-**Second check, 25 December 2026, branch `claude/turchia-controllo`: the corrections below are ONLINE since the same day. Still to do: read again the bus times, the last buses and the pages about Fethiye, Babadag and Kekova.** Those 13 sites are open since 12:15 UTC, and the same chat is reading them. The first texts said less than the ministry does, and a mission asked people to drink from a fountain.
+**Second check, 25 December 2026, branch `claude/turchia-controllo`: the corrections below are ONLINE since the same day. The rest was read the same day by the overview chat, which alone edits this folder now: 38 pages of lycian-way.com, fethiyetours.com, kekovaboattour.com and kasturlari.com. Every time, price and last bus that these pages give is the same as ours.** Added: `runs` on the tram from the airport of Antalya (6:31 to 0:05, hours of March 2026), the night bus 600G for who lands later, and what to do for the airport of Dalaman, whose timetable changes every day. The first texts said less than the ministry does, and a mission asked people to drink from a fountain.
 
 *Corrected*
 - Entry, from the page and the PDF sheet of the ministry (updated 9 December 2026): past attacks and caution in cities, tourist and seaside places; no crowds near military, police and worship places; which areas are advised against (not this coast); earthquakes, fires, stray dogs and rabies, infections; one free passport page, stamps, renewed identity card. Also the Greek island stamp, documents always carried, no photos of military zones, the emergency number of the consulate, paragliding.
 - Paspatur: a mission and the book told people to drink at the fountain. The ministry says the water is not drinkable.
 - Olympos: the gate belongs to a small temple; the year of the end of the pirates is out, because two ministry pages give two different years.
 - Airport of Antalya: international flights use terminal 2, the tram leaves from terminal 1, with a free shuttle.
-- First evening: the last minibus from the junction to Cirali is at 17:40. By our calculation, who lands after 13:00 may miss it. The app still offers the 16:15 and 20:15 bus: the text and plan B now say it. The real cure is the key `runs`, when the format has it.
+- First evening: the last minibus from the junction to Cirali is at 17:40. By our calculation, who lands after 13:00 may miss it. The app still offers the 16:15 and 20:15 bus: the text and plan B now say it. `runs` is not written there: the minibus hours are only those of November.
 - The weak price of the bed in Cirali is now said to the traveller, in "Buono a sapersi".
 - `before` on the feast, on 1 May and on 29 October. The feast (16 May 2027) has its second, independent page: the Italian embassy in Ankara.
 
 *Checked and right:* the ticket prices of the ten ministry sites, their winter hours (Olympos, Phaselis, Patara, Myra, St Nicholas), the exchange rate, the 25 photos against their place, 22 Flickr licences and authors, the book chapters that rest on ministry pages. Cost for two on the 8 day trip of 12 May: about 70 euros a day each. No source gives a whole closed day, so no `closed_dates`.
 
-*Not checked again:* every bus time, price and last bus, Cirali-Kas included; Aminta, Babadag, Oludeniz, Kayakoy churches, Saklikent; the Kekova boat; the Yanartas ticket; the hours until 1 May 2027 on the province page; the beds; the 3 Unsplash licences; the book chapters that rest on those sites.
+*Not checked again:* the Yanartas ticket; the hours until 1 May 2027 on the province page; the beds; the 3 Unsplash licences; the book chapters that rest on those sites.
 
 *Tests after the corrections, on a copy with the main of 25 December 2026 (700e93f):* `build.ps1` refuses nothing; `prova-abbina` 32, `prova-componi` 191, `prova-costi` 18, `prova-google` 34, `prova-pagine` 59, `prova-scambi` 27, `prova-trasloco` 27 (alone: with all the others at the same time it ran out of its 15 seconds), `prova-vecchi` 4, `prova-voli` 160, all green. `prova-regole` not run.
 
 *Weak for the traveller*
 - 12 May 2027, 8 day trip: day 5 has Xanthos at 10:00 on 16 May, the first morning of the feast, when sites usually open only after midday. The app says it at the top of the programme, but does not move the visit.
-- No text says where to buy the ticket for Cirali-Kas, or what to do when the bus to Dalaman is missed.
+- No page says where to buy the ticket for Cirali-Kas. No price of a taxi to Dalaman was found.
 - Leads from web searches, pages not opened: Kaputas 60 lira a person in 2026 (`cost_eur` stays empty); from May to October the Cirali minibus may run every hour from 8:40 to 19:40.
 
 **Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. The app calculates **about 70 euros a day each for two people**, by bus and in simple pensions.
