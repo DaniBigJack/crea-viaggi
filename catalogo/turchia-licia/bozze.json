@@ -1,0 +1,139 @@
+{
+  "format": 2,
+  "drafts": [
+    {
+      "id": "tr-teatro-kas",
+      "destination": "turchia-licia",
+      "base": "kas",
+      "name": "Il teatro che guarda il mare",
+      "category": "storia",
+      "ll": [
+        36.19996,
+        29.63495
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": null,
+      "cost_note": "Le pagine ufficiali non parlano di un biglietto: si controlla sul posto.",
+      "optional": false,
+      "weather": false,
+      "text": "Kaş è costruita sopra una città antica, Antiphellos, e questo è il suo pezzo meglio conservato: 26 file di gradini di pietra, senza scena, aperte sul mare. Il ministero scrive che in Anatolia non ce n'è un altro così. La sera ci si siede in alto, e davanti ci sono la baia e l'isola greca di Kastellorizo.",
+      "level": "researched",
+      "sources": [
+        "https://antalya.ktb.gov.tr/TR-312262/antiphellos-kas.html",
+        "https://www.ktb.gov.tr/EN-36176/where-to-visit.html",
+        "https://kekovaboattour.com/kas-kekova-map/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-mercato-fethiye",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "Il mercato del martedì",
+      "category": "mercato",
+      "ll": [
+        36.6254,
+        29.115
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "16:00"
+      ],
+      "warning": "Se una festa religiosa cade di martedì, il mercato può cambiare giorno. Si paga soprattutto in contanti. D'estate si va prima delle 11.",
+      "closed_days": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "text": "Ogni martedì, accanto allo stadio, aprono centinaia di banchi. Da una parte gli abitanti fanno la spesa: verdure, formaggi, olive, spezie. Dall'altra ci sono teli di cotone e vestiti, e lì si contratta. Si mangia il gözleme, una sfoglia sottile ripiena cotta sulla piastra, con una spremuta di melagrana.",
+      "level": "researched",
+      "sources": [
+        "https://www.fethiyetours.com/best-of-fethiye/tuesday-market/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-cammino-kabak",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "La Via Licia da Faralya a Kabak",
+      "category": "cammino",
+      "ll": [
+        36.4615,
+        29.1274
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 4.5,
+      "difficulty": 3,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "open": [
+        "08:00",
+        "10:00"
+      ],
+      "warning": "Almeno tre litri d'acqua a testa, mai nelle ore calde. Con pioggia forte, nebbia o temporali non si parte. Nella stagione degli incendi un tratto può chiudere: si chiede prima. In alcuni punti il telefono non prende. Emergenze: 112.",
+      "walk": {
+        "km": 6,
+        "up_m": 340,
+        "hours": 4
+      },
+      "text": "Mezza giornata sulla Via Licia, il lungo sentiero segnato di questa costa. Si sale piano nel bosco sul fianco del Babadağ, con il mare a destra, fino a 650 metri, e poi si scende verso la valle di Kabak e la sua spiaggia. I segni sul sentiero erano in ottimo stato nella primavera del 2026. Si parte presto, con molta acqua.",
+      "level": "researched",
+      "sources": [
+        "https://lycian-way.com/sections/",
+        "https://lycian-way.com/safety/",
+        "https://lycian-way.com/plan/",
+        "https://lycian-way.com/transport/place/fethiye/"
+      ],
+      "checked_at": "2026-12-25"
+    }
+  ]
+}

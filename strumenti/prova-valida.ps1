@@ -450,6 +450,41 @@ $tests = @(
   @('time zone: the same as the destination', { $d.bases[1].timezone = 'Europe/Rome' }, "base beta \| 'timezone' is the one of the destination", 2),
   @('time zone: wrong for the destination too', { $d.timezone = 'Roma' }, "destinazione.json \| 'timezone' must be a name like", 2),
   @('time zone: forgotten for the destination', { $d.timezone = '' }, "destinazione.json \| 'timezone' must be a name like"),
+  @('rides: one hour not in a list', { Set-Key $l 'runs' '05:30' }, "link pr-treno \| 'runs' must be the first and the last ride", 1),
+  @('rides: only the first', { Set-Key $l 'runs' @('05:30') }, "'runs' must be the first and the last ride", 1),
+  @('rides: three hours', { Set-Key $l 'runs' @('05:30', '12:00', '21:40') }, "'runs' must be the first and the last ride", 1),
+  @('rides: an empty list', { Set-Key $l 'runs' @() }, "'runs' must be the first and the last ride", 1),
+  @('rides: numbers', { Set-Key $l 'runs' @(5.5, 21) }, "'runs' must be the first and the last ride", 1),
+  @('rides: an hour without its zero', { Set-Key $l 'runs' @('5:30', '21:40') }, "'runs': the first ride must be a time from 00:00 to 23:59, like 05:30: '5:30'", 1),
+  @('rides: sixty minutes', { Set-Key $l 'runs' @('05:30', '21:60') }, "'runs': the last ride must be a time like 21:40", 1),
+  @('rides: the last one in words', { Set-Key $l 'runs' @('05:30', 'mezzanotte') }, "'runs': the last ride must be a time like 21:40", 1),
+  @('rides: the first one after midnight', { Set-Key $l 'runs' @('24:10', '26:00') }, "'runs': the first ride must be a time from 00:00 to 23:59", 1),
+  @('rides: the first after the last', { Set-Key $l 'runs' @('21:40', '05:30') }, "'runs' is not in order: 21:40 - 05:30", 1),
+  @('rides: after midnight written as the morning', { Set-Key $l 'runs' @('05:30', '00:35') }, "'runs' is not in order: 05:30 - 00:35. After midnight is written like 24:35", 1),
+  @('rides: the last at three in the night', { Set-Key $l 'runs' @('05:30', '27:00') }, "'runs': the last ride must be a time like 21:40, or 24:35 after midnight, at most 26:59: '27:00'", 1),
+  @('rides: more than a whole day', { Set-Key $l 'runs' @('01:00', '25:00') }, "'runs' is longer than a day: 01:00 - 25:00", 1),
+  @('rides back: a wrong hour', { Set-Key $l 'runs_back' @('05:30', '9:00') }, "'runs_back': the last ride must be a time like 21:40", 1),
+  @('rides back: an empty list', { Set-Key $l 'runs_back' @() }, "'runs_back' must be the first and the last ride", 1),
+  @('rides back: a train that runs one way', { Set-Key $l 'runs_back' @('05:30', '21:40'); $l.both_ways = $false; $r.days[3].stops = @() }, "link pr-treno \| 'runs_back' is only for a link with 'both_ways' true", 1),
+  @('rides: typing mistake in the key', { Set-Key $l 'run_back' @('05:30', '21:40') }, "unknown key 'run_back'", 1),
+  @('rides: the trip leaves before the first', { Set-Key $l 'runs' @('08:01', '21:40') }, "day 3 \| 'pr-treno' at 08:00: the rides are only between 08:01 and 21:40 \('runs'\)", 1),
+  @('rides: the trip goes back after the last', { Set-Key $l 'runs_back' @('05:30', '18:00'); Set-Key $r.days[3].stops[0] 'at' '18:05' }, "day 4 \| 'pr-treno' at 18:05: the rides are only between 05:30 and 18:00 \('runs_back'\)", 1),
+  @('swappable: a place of another day', { Set-Key $r.days[1] 'swappable' @('pr-grotta') }, "route giro day 2 \| 'swappable': 'pr-grotta' is not a stop of this day"),
+  @('swappable: a place that does not exist', { Set-Key $r.days[1] 'swappable' @('pr-lago', 'pr-mare') }, "day 2 \| 'swappable': 'pr-mare' is not a stop of this day"),
+  @('swappable: a place in capital letters', { Set-Key $r.days[1] 'swappable' @('PR-lago') }, "'swappable': 'PR-lago' is not a stop of this day"),
+  @('swappable: a train', { Set-Key $r.days[2] 'swappable' @('pr-treno') }, "day 3 \| 'swappable': 'pr-treno' is not a stop of this day", 1),
+  @('swappable: a draft that waits', { Set-Key $r.days[0] 'swappable' @('pr-bozza') }, "day 1 \| 'swappable': 'pr-bozza' is not a stop of this day"),
+  @('swappable: one place not in a list', { Set-Key $r.days[1] 'swappable' 'pr-lago' }, "day 2 \| 'swappable' must be a list of stops of this day"),
+  @('swappable: true', { Set-Key $r.days[1] 'swappable' $true }, "day 2 \| 'swappable' must be a list of stops of this day"),
+  @('swappable: not known', { Set-Key $r.days[1] 'swappable' $null }, "day 2 \| 'swappable' must be a list of stops of this day"),
+  @('swappable: a place twice', { Set-Key $r.days[1] 'swappable' @('pr-lago', 'pr-lago') }, "day 2 \| 'swappable' repeats a place"),
+  @('swappable: for the whole route', { Set-Key $r 'swappable' @('pr-lago') }, "route giro \| unknown key 'swappable'"),
+  @('swappable: a variant, a place of another day', { Set-Key $v.days[0] 'swappable' @('pr-lago') }, "variant ritorno-da-b day 3 \| 'swappable': 'pr-lago' is not a stop of this day", 2),
+  @('without a car: in words', { Set-Key $b 'car_free' 'si' }, "pr-lago \| 'car_free' must be true or false"),
+  @('without a car: a number', { Set-Key $b 'car_free' 1 }, "pr-lago \| 'car_free' must be true or false"),
+  @('without a car: not known', { Set-Key $b 'car_free' $null }, "pr-lago \| 'car_free' must be true or false"),
+  @('without a car: a place that needs a 4x4', { Set-Key $b 'car_free' $true; Set-Key $b 'vehicle' '4x4'; $r.vehicle = '4x4' }, "pr-lago \| 'car_free' is true, but 'vehicle' says that it needs a 4x4"),
+  @('without a car: on a link', { Set-Key $l 'car_free' $true }, "link pr-treno \| unknown key 'car_free'", 1),
   @('file: broken JSON', { $script:after = { [IO.File]::WriteAllText("$dir/blocchi.json", '{ "blocks": [') } }, 'not valid JSON'),
   @('file: missing', { $script:after = { Remove-Item "$dir/extra.json" } }, 'file is missing')
 )
@@ -518,6 +553,23 @@ $passes = @(
   @('booking: a place, without the days', { Remove-Key $b 'book_days_before'; Set-Key $g 'book_ahead' $false }, 2),
   @('booking: a train that need not be booked, not known', { Set-Key $l 'book_days_before' $null; $l.book_ahead = $false }),
   @('time zone: a name in three parts, or not known', { $d.bases[1].timezone = 'America/Argentina/Salta'; Set-Key $d.bases[0] 'timezone' $null }, 2),
+  @('rides: both directions, read by the app', { $l.from = 'AAA'; Set-Key $l 'runs' @('05:30', '21:40'); Set-Key $l 'runs_back' @('05:00', '24:35') }, 1, 'not:nobody sees the first and last ride'),
+  @('rides: only one direction is known, on a train that runs one way', { $l.both_ways = $false; $r.days[3].stops = @(); $r.airport = 'AAA'; $c.tempi.min[2][0] = 30; Set-Key $l 'runs' @('05:30', '21:40') }),
+  @('rides: only the way back is known', { Set-Key $l 'runs' $null; Set-Key $l 'runs_back' @('05:00', '21:00'); Set-Key $r.days[3].stops[0] 'at' '21:00' }),
+  @('rides: one a day, at the hour of the trip', { Set-Key $l 'runs' @('08:00', '08:00') }),
+  @('rides: all day and all night, or until 26:59', { Set-Key $l 'runs' @('00:00', '23:59'); Set-Key $l 'runs_back' @('03:00', '26:59') }),
+  @('rides: the trip leaves after midnight, before the last', { Set-Key $l 'runs_back' @('05:30', '24:35'); Set-Key $r.days[3].stops[0] 'at' '00:35' }),
+  @('rides: not known', { Set-Key $l 'runs' $null; Set-Key $l 'runs_back' $null }, 1, 'not:nobody sees the first and last ride'),
+  @('rides: away from the airports, or on a ship, is only a note', { Set-Key $l 'runs' @('05:30', '21:40') }, 1, 'link pr-treno \| nobody sees the first and last ride'),
+  @('rides: a ship from the airport is only a note', { $l.from = 'AAA'; $l.by = 'boat'; Set-Key $l 'runs' @('05:30', '21:40') }, 1, 'link pr-treno \| nobody sees the first and last ride'),
+  @('swappable: a stop that can change', { $r.photo = 'due'; Set-Key $c.foto.photos 'due' $c.foto.photos.uno; $g.photo = 'due'; $b.weather = $false; Set-Key $r.days[1] 'swappable' @('pr-lago'); $script:after = { Copy-Item "$dir/img/uno.jpg" "$dir/img/due.jpg" } }, 0, "not:'swappable'"),
+  @('swappable: an empty list, nothing changes here', { Set-Key $r.days[1] 'swappable' @() }, 0, "not:'swappable'"),
+  @('swappable: in a variant', { Set-Key $v.days[0] 'swappable' @('pr-grotta') }, 2, "variant ritorno-da-b day 3 \| 'swappable': the app never changes 'pr-grotta': 'optional' is true, it is the cover photo"),
+  @('swappable: a stop that the app never changes is only a note', { Set-Key $r.days[1] 'swappable' @('pr-lago') }, 0, "day 2 \| 'swappable': the app never changes 'pr-lago': 'weather' is true, it is the cover photo"),
+  @('swappable: a day with a train is only a note', { Set-Key $r.days[2] 'swappable' @('pr-grotta') }, 1, "day 3 \| 'swappable': the app never changes 'pr-grotta': there is a ride on that day"),
+  @('without a car: yes, and no', { Set-Key $b 'car_free' $true; Set-Key $g 'car_free' $false }, 0, "not:'car_free'"),
+  @('without a car: a 4x4 that picks people up', { Set-Key $g 'car_free' $true; Set-Key $g 'vehicle' '4x4'; Set-Key $g 'pickup' $true }),
+  @('without a car: far from its base is only a note', { Set-Key $b 'car_free' $true; $c.tempi.min[1][3] = 41 }, 0, "pr-lago \| 'car_free' is true, but its base is 41 minutes away"),
   @('variant: the notes of the route are not said twice', { }, 2, 'not:variant'),
   @('variant: a note about its own days, also when the route has the same one', { $c.tempi.min[2][0] = 200; $c.tempi.min[2][5] = 200 }, 2, 'variant ritorno-da-b day 4 \| 3.3 h of driving without a stop')
 )
@@ -540,9 +592,10 @@ try {
   $c = New-Full; Write-Case $c; $x = Invoke-Valida '2027-12-02'
   if ($x.code -ne 0 -or $x.out -notmatch 'base alfa sleep \| STALE' -or $x.out -notmatch 'airport AAA \| STALE' -or $x.out -notmatch 'prices car \| STALE' -or $x.out -notmatch 'base beta bed \| STALE' -or $x.out -notmatch 'route giro car_extra \| STALE' -or $x.out -notmatch 'route giro climate \| STALE' -or $x.out -notmatch 'period Capodanno \| STALE') { $fail++; "FAIL  old checks of airports, places to sleep and prices are not flagged:`n$($x.out)" } else { 'ok    checks of airports, places to sleep and prices grow old too' }
   foreach ($t in $passes) {
-    $c = Get-Case $(if ($t.Count -gt 2) { $t[2] } else { 1 }); . $names
+    $c = Get-Case $(if ($t.Count -gt 2) { $t[2] } else { 1 }); . $names; $script:after = $null
     . $t[1]
-    Write-Case $c; $x = Invoke-Valida
+    Write-Case $c; if ($script:after) { . $script:after }
+    $x = Invoke-Valida
     $no = ($t.Count -gt 3) -and $t[3].StartsWith('not:')
     if ($x.code -ne 0) { $fail++; "FAIL  $($t[0]): refused:`n$($x.out)" }
     elseif (($t.Count -gt 3) -and (($x.out -match $t[3].Replace('not:', '')) -eq $no)) { $fail++; "FAIL  $($t[0]): the notes are wrong:`n$($x.out)" }

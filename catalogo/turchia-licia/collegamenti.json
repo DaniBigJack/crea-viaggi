@@ -1,0 +1,501 @@
+{
+  "format": 2,
+  "links": [
+    {
+      "id": "tr-tram-aeroporto-antalya",
+      "by": "train",
+      "from": "AYT",
+      "to": "antalya",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 0.9,
+      "cost_note": "50 lire con la carta di credito, novembre 2026.",
+      "operator": "Antray",
+      "text": "Il tram T1A va dall'aeroporto alla fermata di İsmetpaşa, vicino alla città vecchia, in circa 40 minuti. Parte dal terminal 1: dal terminal 2, quello dei voli internazionali, c'è una navetta gratuita.",
+      "warning": "Solo un tram su due va all'aeroporto: deve avere la scritta HAVALİMANI. Dall'aeroporto circola dalle 6:31 a mezzanotte circa.",
+      "sources": [
+        "https://lycian-way.com/transport/place/kaleici/",
+        "https://lycian-way.com/transport/place/antalya-airport/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-aeroporto-cirali",
+      "by": "bus",
+      "from": "AYT",
+      "to": "cirali",
+      "both_ways": true,
+      "hours": 3.5,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "weather": false,
+      "cost_eur": 8,
+      "cost_note": "Circa 440 lire in tutto, novembre 2026.",
+      "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
+      "text": "Tram fino alla stazione degli autobus di Antalya, autobus della costa fino al bivio di Çıralı, poi minibus fino al villaggio.",
+      "warning": "L'ultimo minibus dal bivio al villaggio parte alle 17:40, uno ogni ora dalle 9:40. Dopo serve un taxi, da chiedere alla pensione. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/place/cirali/",
+        "https://lycian-way.com/transport/place/antalya-airport/",
+        "https://kekovaboattour.com/tr/sorular/bati-antalya-otobus/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-antalya-cirali",
+      "by": "bus",
+      "from": "antalya",
+      "to": "cirali",
+      "both_ways": true,
+      "hours": 2.5,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "weather": false,
+      "cost_eur": 7.1,
+      "cost_note": "270 lire l'autobus e 120 il minibus, 2026.",
+      "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
+      "text": "Dal terminal İlçeler, dentro la stazione degli autobus, partono 38 corse al giorno. Si scende al bivio di Çıralı dopo circa un'ora e un quarto e si prende il minibus per il villaggio, 20 minuti di tornanti.",
+      "warning": "Dal bivio il minibus parte ogni ora, dalle 9:40 alle 17:40; dal villaggio dalle 9 alle 17. I bivi di Olympos e di Çıralı sono diversi e a un chilometro: si dice bene il nome all'autista. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/route/antalya/cirali/",
+        "https://kekovaboattour.com/tr/sorular/bati-antalya-otobus/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-cirali-kas",
+      "by": "bus",
+      "from": "cirali",
+      "to": "kas",
+      "both_ways": true,
+      "hours": 3.75,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "weather": false,
+      "cost_eur": 8.7,
+      "cost_note": "120 lire il minibus e 360 l'autobus, novembre 2026.",
+      "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
+      "text": "Minibus dal villaggio alla strada principale, 20 minuti, poi l'autobus della costa: circa 20 corse al giorno, 2 ore e 40 minuti fino alla stazione in centro a Kaş.",
+      "warning": "Dal villaggio il minibus parte ogni ora, dalle 9 alle 17. Al bivio l'autobus si ferma con un cenno della mano: sul vetro ha scritto BATI ANTALYA. Nei giorni di festa è pieno. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/route/cirali/fethiye/",
+        "https://lycian-way.com/transport/route/kas/ulupinar/",
+        "https://lycian-way.com/transport/place/cirali/",
+        "https://kekovaboattour.com/tr/sorular/bati-antalya-otobus/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-kas-antalya",
+      "by": "bus",
+      "from": "kas",
+      "to": "antalya",
+      "both_ways": true,
+      "hours": 4.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 8.8,
+      "cost_note": "485 lire, novembre 2026.",
+      "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
+      "text": "Venti autobus al giorno lungo la costa, circa 4 ore. A Kaş partono dalla stazione in centro, tra le 5:15 e le 19:15.",
+      "warning": "Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/route/kas/antalya-airport/",
+        "https://lycian-way.com/transport/route/antalya/kas/",
+        "https://kekovaboattour.com/tr/sorular/bati-antalya-otobus/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-kas-fethiye",
+      "by": "bus",
+      "from": "kas",
+      "to": "fethiye",
+      "both_ways": true,
+      "hours": 3,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 7.3,
+      "cost_note": "400 lire, novembre 2026, più il minibus di paese.",
+      "operator": "Batı Antalya Tur, Fethiye Seyahat",
+      "text": "Nove autobus al giorno, tra le 6:35 e le 18:10, in poco più di 2 ore.",
+      "warning": "A Kaş partono e arrivano alla stazione alta, Ağullu, sulla strada principale: dal centro ci va il minibus di paese in 15 minuti, ogni mezz'ora dalle 8 alle 20. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/route/kas/fethiye/",
+        "https://lycian-way.com/transport/place/kas/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-fethiye-antalya",
+      "by": "bus",
+      "from": "fethiye",
+      "to": "antalya",
+      "both_ways": true,
+      "hours": 4.25,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 9.1,
+      "cost_note": "500 lire, novembre 2026.",
+      "operator": "Batı Antalya Tur, Fethiye Seyahat",
+      "text": "L'autobus taglia per le montagne, da Korkuteli, in 3 ore e mezza. Ce ne sono da 20 a 30 al giorno; quelli locali partono dalle 6:30 alle 17:45 e il biglietto si compra dall'autista.",
+      "warning": "Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/route/fethiye/antalya/",
+        "https://lycian-way.com/plan/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-dalaman-fethiye",
+      "by": "bus",
+      "from": "DLM",
+      "to": "fethiye",
+      "both_ways": true,
+      "hours": 1.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 6.5,
+      "cost_note": "360 lire, novembre 2026, anche con carta.",
+      "operator": "Muttaş, Havaş",
+      "text": "Gli autobus di Muttaş e Havaş si alternano, circa un'ora di viaggio.",
+      "warning": "Partono dopo i voli nazionali: dopo un volo internazionale può esserci da aspettare. L'orario cambia ogni giorno, si guarda sui siti di Muttaş e Havaş.",
+      "sources": [
+        "https://lycian-way.com/transport/route/dalaman-airport/fethiye/",
+        "https://lycian-way.com/transport/route/fethiye/dalaman-airport/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-kas-demre",
+      "by": "bus",
+      "from": "kas",
+      "to": "demre",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 2.5,
+      "cost_note": "140 lire, novembre 2026.",
+      "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
+      "text": "Venti autobus al giorno, meno di un'ora. A Demre si va a Myra e alla chiesa di san Nicola.",
+      "warning": "Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/route/kas/demre/",
+        "https://lycian-way.com/transport/route/demre/kas/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-kas-kinik",
+      "by": "bus",
+      "from": "kas",
+      "to": "kinik",
+      "both_ways": true,
+      "hours": 1.25,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 2.6,
+      "cost_note": "145 lire, 2026.",
+      "operator": "Cooperativa Kaş-Patara",
+      "text": "Il minibus passa da Kaputaş, da Kalkan e dal bivio di Patara e arriva a Kınık, il paese accanto a Xanthos.",
+      "warning": "Da Kınık l'ultimo minibus per Kaş parte alle 18. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/place/kas/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-fethiye-kinik",
+      "by": "bus",
+      "from": "fethiye",
+      "to": "kinik",
+      "both_ways": true,
+      "hours": 1.25,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 4.5,
+      "cost_note": "Circa 250 lire, prezzo detto da viaggiatori, ottobre 2026.",
+      "text": "Minibus per Karadere, circa 20 corse al giorno, o autobus per Kaş. Si scende a Kınık, accanto a Xanthos.",
+      "warning": "Il minibus ferma oltre il ponte, a 300 metri dalla stazione di Kınık. Da lì l'ultimo per Fethiye passa verso le 17:50. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/route/fethiye/antalya/",
+        "https://lycian-way.com/transport/route/cirali/fethiye/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-kas-patara",
+      "by": "bus",
+      "from": "kas",
+      "to": "tr-patara",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "weather": false,
+      "cost_eur": 3.1,
+      "cost_note": "170 lire, 2026.",
+      "operator": "Cooperativa Kaş-Patara",
+      "text": "Il minibus per Gelemiş e la spiaggia di Patara, lungo la costa. Alcuni restano sulla strada principale: al bivio si cambia senza pagare ancora.",
+      "warning": "Il ritorno parte dalla spiaggia, tra le 12:40 e le 21. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/route/kas/gelemis/",
+        "https://lycian-way.com/transport/route/patara/kas/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-fethiye-letoon",
+      "by": "bus",
+      "from": "fethiye",
+      "to": "tr-letoon",
+      "both_ways": true,
+      "hours": 1.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 5,
+      "cost_note": "275 lire fino al capolinea di Karadere, novembre 2026.",
+      "operator": "Muttaş 5-15",
+      "text": "Il minibus per Karadere passa da Kınık e dalla zona di Letoon: si chiede all'autista di scendere a Kumluova, a circa un chilometro dalle rovine.",
+      "warning": "Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/place/fethiye/",
+        "https://lycian-way.com/sections/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-antalya-phaselis",
+      "by": "bus",
+      "from": "antalya",
+      "to": "tr-phaselis",
+      "both_ways": true,
+      "hours": 1.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 3.7,
+      "cost_note": "205 lire fino a Tekirova, ottobre 2026.",
+      "operator": "TA08",
+      "text": "La linea TA08 parte ogni mezz'ora dal terminal İlçeler e ferma a Phaselis poco prima di Tekirova. Al ritorno ferma dopo Tekirova.",
+      "warning": "L'ultimo ritorno parte da Tekirova alle 21:15. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/route/antalya/tekirova/",
+        "https://lycian-way.com/transport/place/tekirova/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-kas-saklikent",
+      "by": "bus",
+      "from": "kas",
+      "to": "tr-saklikent",
+      "both_ways": true,
+      "hours": 1.25,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "weather": false,
+      "cost_eur": 4.2,
+      "cost_note": "230 lire, novembre 2026.",
+      "text": "Un solo minibus al giorno: parte da Kaş alle 10 e torna da Saklıkent alle 16.",
+      "warning": "Se si perde quello delle 16 non ce n'è un altro per Kaş. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/place/kas/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "tr-bus-fethiye-saklikent",
+      "by": "bus",
+      "from": "fethiye",
+      "to": "tr-saklikent",
+      "both_ways": true,
+      "hours": 1.25,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "weather": false,
+      "cost_eur": 5,
+      "cost_note": "274 lire con il biglietto singolo, 215 con la tessera di Muğla, novembre 2026.",
+      "operator": "Muttaş 5-13",
+      "text": "Il minibus diretto parte dal centro e si prende anche in İnönü Bulvarı, vicino alla stazione: ogni mezz'ora o tre quarti d'ora.",
+      "warning": "A novembre l'ultimo ritorno è alle 18:45. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "sources": [
+        "https://lycian-way.com/transport/place/fethiye/",
+        "https://www.fethiyetours.com/best-of-fethiye/saklikent-gorge/"
+      ],
+      "checked_at": "2026-12-25"
+    }
+  ]
+}
