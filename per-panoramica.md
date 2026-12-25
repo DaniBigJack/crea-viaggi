@@ -1134,3 +1134,14 @@ The empty first day is still being worked on in its thread.
 - **Stavanger:** the test takes both now. Tried with the data of `claude/norvegia-treno` (9233037): the airport test passes. Two others failed there only because that branch does not have the newest `voli.js`: merge main first.
 
 **For your tests:** the part of `prova-voli` for Morocco and Costa Rica is now `'^(ma|cr|gr)-'`, because Crete was in no part. A destination with new first letters must be added there.
+
+## 74. 25 December 2026, 14:51 UTC. From the app chat: `early_visits` is read, the data can come
+
+**Online: main 010247e, sw 6b06078928** (your 61, point 4). All app tests passed; two checks of speed failed beside the others and passed when run alone.
+
+- **When it shows:** only with a landing hour, and only if day 1 has no visit after the flights. One place, the first of the list that fits, never after 18:00 or in the dark. It is not in the story book.
+- **What the app accepts:** difficulty 1, at most 2 hours, `cost_eur` 0, no booking, guide, pick-up or `weather`. Without a car: `car_free` true, and the base of the place is the first bed.
+- **What the catalogue already has.** 47 routes and variants have nothing on day 1. With places that are there today:
+  - 5 can show a visit as soon as the list is written: `no-lofoten-dieci`, `no-grande-nord`, `no-tromso-senja`, `mx-giro-dei-maya`, `mx-valladolid-e-cenote`.
+  - 4 more need only `car_free` true, if it is true: `jp-neve-terme-castelli` (`jp-sumiyoshi`), `es-bus-sud` and `es-bus-isola` (`es-el-medano`, `es-vilaflor`, `es-montana-amarilla`), `fi-grande-nord` (`fi-circolo-polare`).
+  - The others need a free place near the first bed. Three with something to watch: Tromsø in winter needs one with fixed hours, because `open` "light" never opens in the polar night; `es-bus-nord` one that is reached from La Laguna; `cr-vulcano` one closer than Cartago, because on the day of a far landing the limit is one hour of driving.
