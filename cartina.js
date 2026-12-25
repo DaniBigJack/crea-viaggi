@@ -50,21 +50,31 @@ function svg(sel, mode, width) {
   const hit = b => b[0] < vx + fs * .4 || b[2] > vx + vw - fs * .4 || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) || dots.some(([x, y]) => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
   const hitL = b => b[0] < vx + fs * .4 || b[2] > vx + vw - fs * .4 || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);   // nomi della mappa grande: possono passare sopra i puntini
   const cerchio = b => capi.some(([x, y]) => x + r * 2.4 > b[0] && x - r * 2.4 < b[2] && y + r * 2.4 > b[1] && y - r * 2.4 < b[3]);   // il cerchio della partenza e del rientro: un nome ci passa sopra solo se non c'è altro posto (San José)
+  // Un nome lungo su due righe, il più possibile uguali
+  const spezza = t => { const P = t.split(' '); if (P.length < 2) return null; return P.slice(1).map((_, i) => [P.slice(0, i + 1).join(' '), P.slice(i + 1).join(' ')]).sort((a, b) => Math.max(...a.map(r => r.length)) - Math.max(...b.map(r => r.length)))[0]; };
   const labels = L.map(l => {
-    const w = l.t.length * l.f * .6, [x, y] = l.p;
-    const tries = [[x + l.o, y, 'start'], [x - l.o, y, 'end']];
-    if (l.k || l.base) tries.push([x, y - l.o - l.f * .35, 'middle'], [x, y + l.o + l.f * .75, 'middle']);
-    if (l.k === 'b' || l.base) {
-      const giu = l.o + l.f * .75, su = -l.o - l.f * .35;
-      for (const dy of [giu, su]) tries.push([x + l.o, y + dy, 'end'], [x - l.o, y + dy, 'start']);   // vicino al bordo: sopra o sotto, spostato di lato
-      tries.push([x, y + su - l.f, 'middle'], [x, y + giu + l.f, 'middle']);   // accanto a un altro nome: una riga più in là
-    }
-    // prima un posto libero da tutto; se non c'è, il nome di dove si dorme può passare sopra un puntino: meglio che non averlo
-    for (const [bx, by, a, prima] of l.k === 'b' || l.base ? [...tries.map(t => [...t, true]), ...tries] : tries) {
-      const x0 = a === 'start' ? bx : a === 'end' ? bx - w : bx - w / 2, b = [x0, by - l.f * .7, x0 + w, by + l.f * .5];
-      if (!(l.base ? (prima ? hit : hitL)(b) : l.k && l.k !== 'p' ? hitL(b) || prima && cerchio(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
-        box.push(b);
-        return `<text x="${bx.toFixed(1)}" y="${(by + l.f * .35).toFixed(1)}" font-size="${l.f.toFixed(1)}" text-anchor="${a}"${l.k ? ` class="ml ml-${l.k}" style="stroke-width:${(l.f * .32).toFixed(1)}px"` : ''}>${esc(l.t)}</text>`;
+    const [x, y] = l.p, letto = l.k === 'b' || l.base, due = letto && spezza(l.t);
+    // Il nome di dove si dorme non deve mancare: se non c'è posto si prova su due righe, poi più piccolo (telefoni stretti, viaggi lunghi)
+    const forme = [[l.f, [l.t]]]; if (letto) forme.push(...[due && [l.f, due], [l.f * .85, [l.t]], due && [l.f * .85, due]].filter(Boolean));
+    for (const [n, [f, righe]] of forme.entries()) {
+      const w = Math.max(...righe.map(r => r.length)) * f * .6, mezzo = (righe.length - 1) * f * .55;
+      const tries = [[x + l.o, y, 'start'], [x - l.o, y, 'end']];
+      if (l.k || l.base) tries.push([x, y - l.o - f * .35 - mezzo, 'middle'], [x, y + l.o + f * .75 + mezzo, 'middle']);
+      if (letto) {
+        const giu = l.o + f * .75 + mezzo, su = -l.o - f * .35 - mezzo;
+        for (const dy of [giu, su]) tries.push([x + l.o, y + dy, 'end'], [x - l.o, y + dy, 'start']);   // vicino al bordo: sopra o sotto, spostato di lato
+        tries.push([x, y + su - f, 'middle'], [x, y + giu + f, 'middle']);   // accanto a un altro nome: una riga più in là
+      }
+      // prima un posto libero da tutto; se non c'è, il nome di dove si dorme può passare sopra un puntino: meglio che non averlo
+      for (const [bx, by, a, prima] of letto ? [...tries.map(t => [...t, true]), ...tries] : tries) {
+        const x0 = a === 'start' ? bx : a === 'end' ? bx - w : bx - w / 2, b = [x0, by - f * .7 - mezzo, x0 + w, by + f * .5 + mezzo];
+        // Le forme di riserva cercano prima un posto che non copra nemmeno i puntini
+        const preso = n && prima ? hit(b) || cerchio(b) : l.base ? (prima ? hit : hitL)(b) : l.k && l.k !== 'p' ? hitL(b) || prima && cerchio(b) : hit(b);
+        if (!preso && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
+          box.push(b);
+          const testo = righe.length < 2 ? esc(l.t) : `<tspan x="${bx.toFixed(1)}">${esc(righe[0])} </tspan><tspan x="${bx.toFixed(1)}" dy="${(mezzo * 2).toFixed(1)}">${esc(righe[1])}</tspan>`;
+          return `<text x="${bx.toFixed(1)}" y="${(by + f * .35 - mezzo).toFixed(1)}" font-size="${f.toFixed(1)}" text-anchor="${a}"${l.k ? ` class="ml ml-${l.k}" style="stroke-width:${(f * .32).toFixed(1)}px"` : ''}>${testo}</text>`;
+        }
       }
     }
     return '';

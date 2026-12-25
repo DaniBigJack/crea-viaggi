@@ -125,6 +125,15 @@ const server = http.createServer((q, r) => {
         if (senza.length || f.length || aperti.join() !== String(Math.max(0, i)) || await largo(p)) visto[x.id] = { senza, f, aperti };
       }
     } }),
+    // Sui telefoni stretti (320) la mappa del viaggio è piccola: ogni posto dove si dorme ha comunque il suo nome, se serve su due righe
+    pagina('Telefono stretto: i nomi sulla mappa di ogni viaggio', '#mete', '.posti .prop', { altro: { viewport: { width: 320, height: 640 } }, async poi(p, visto) {
+      for (const D of POSTI) for (const x of D.routes) {
+        const m = x.months[0];
+        await p.goto(U + `?v=${[D.id, x.id, `${anno}-${due(m)}-12`, [m, x.days.length, 1, 1, 3, 5].join('-')].join('.')}`); await p.locator('nav.tabs a[href="#programma"]').click(); await p.locator('.vmap svg').waitFor();
+        const senza = await p.evaluate(() => { const T = [...document.querySelectorAll('.vmap text')].map(t => t.textContent); return [...new Set(window.TRIP.days.map(d => d.base?.split(' /')[0]).filter(n => n && !T.includes(n)))]; });
+        const f = await fuori(p, '.vmap svg'); if (senza.length || f.length) visto[x.id] = { senza, f };
+      }
+    } }),
     // "Manda a chi viene con te": chi riceve il link vede lo stesso viaggio con le stesse risposte, anche se aveva già le sue, e le può rimettere
     ...[['un telefono nuovo', {}], ['chi aveva già risposto', { [K]: { ...RISPOSTE, mese: 9, giorni: 5, fatica: 1 } }]].map(([chi, memoria]) => pagina('Una proposta mandata a un amico: ' + chi, '#viaggio-no-bergen-alesund', '[data-variante=contrario]', {
       memoria: { [K]: { ...RISPOSTE, mese: 7, giorni: 10, clima: 1 } }, async poi(p, visto) {
