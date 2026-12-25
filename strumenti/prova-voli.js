@@ -83,7 +83,10 @@ const min = O.min, due = n => String(n).padStart(2, '0');
         if (y.l) { pos = y.back ? y.l.from : y.l.to; if (!y.l.takes_car) sulFerro = true; }
         if (y.auto) haAuto = y.auto === 'ritiro';
       }
-      if (d.base) { const ultima = d.tappe.at(-1)?.b.id, scritta = x.days.some(g => g.base === d.base && g.tappe.at(-1)?.b.id === ultima); const m = vai(d.base), da = t ?? min(F.start); t = da + m; if (mai && haAuto && m && !scritta && !sulFerro) no(t <= luce.tramonto + 1, `${i + 1}: in albergo al buio, ${O.ora(t)}`); hotel = t; }
+      if (d.base) { const ultima = d.tappe.at(-1)?.b.id, scritta = x.days.some(g => g.base === d.base && g.tappe.at(-1)?.b.id === ultima); const m = vai(d.base), da = t ?? min(F.start); t = da + m; if (mai && haAuto && m && !scritta && !sulFerro) no(t <= luce.tramonto + 1, `${i + 1}: in albergo al buio, ${O.ora(t)}`); hotel = t;
+        // Dove è arrivata una visita non si finisce più tardi delle 21, o di quando finiva già quella giornata. Se l'ultima è una visita della sera spostata, di quando finiva la sua
+        const finiva = g => { const u = g?.tappe.at(-1); return !u ? 0 : !u.at || g.programma.at(-1) !== u ? Infinity : min(u.at) + u.b.duration_h * 60 + (strada(u.b.id, g.base || OUT) ?? 0) * F.slow; }, sua = x.days.find(g => g.tappe.at(-1)?.b.id === ultima);
+        if (arrivata && vecchio && !primo && !ultimo) no(t <= Math.max(min(F.base_until), finiva(vecchio), finiva(sua)) + 6, `${i + 1}: in albergo alle ${O.ora(t)}`); }
       else if (ultimo) {
         const m = vai(OUT), resa = auto(d) ? F.car_in_min : 0, da = d.programma.length ? t : riposo;
         no(da + m + resa + prima <= T2 + 6, `ultimo giorno: in aeroporto alle ${O.ora(da + m + resa)}, si decolla alle ${O.ora(T2)}`);
@@ -93,6 +96,30 @@ const min = O.min, due = n => String(n).padStart(2, '0');
       if (!d.over_limit) no(km / 60 <= max + .06, `${i + 1}: ${(km / 60).toFixed(1)} ore di guida`);
       if (arrivata) no(d.tappe.length <= L.stops_day, `${i + 1}: troppe tappe`);
     });
+    return guai;
+  }
+
+  // Le frasi dicono il vero, e una visita spostata sta dove si può
+  function coerente(x, V, r) {
+    const guai = [], no = (c, m) => c || guai.push(m), detto = [...r.frasi, ...r.date], IN = x.route.airport, OUT = x.route.airport_out || IN, eraIl = b => x.days.findIndex(d => d.tappe.some(t => t.b === b)) + 1;
+    // I giorni scambiati si trovano nel programma, con il titolo che si legge
+    for (const f of r.date) for (const [, titolo, n, nuovo] of f.matchAll(/"([^"]+)" ora è il giorno (\d+) \([^)]*\)(?:, e si chiama "([^"]+)")?/g)) no(r.days[n - 1]?.title === (nuovo || titolo), `il giorno ${n} non si chiama "${nuovo || titolo}"`);
+    r.days.forEach((d, i) => d.tappe.forEach(({ b, at }) => detto.filter(f => f.startsWith(b.name + ':') || f.startsWith(b.name + ' (')).forEach(f => {
+      const [, come, ora, ore, , era] = /: (ora è|resta) il giorno (\d+) \([^)]*\), verso l[e'] ?(\d\d:\d\d)(, e non il giorno (\d+))?/.exec(f) || []; if (!come) return;
+      no(+ora === i + 1 && ore === at, `${b.id} detta il giorno ${ora} alle ${ore}, ma è il ${i + 1} alle ${at}`); if (r.giorni === r.previsti) no(come === 'resta' ? eraIl(b) === i + 1 : +era === eraIl(b) && +era !== i + 1, `${b.id}: ${f}, ma era il giorno ${eraIl(b)}`);
+    })));
+    no(!r.perse.some(b => r.days.some(d => d.tappe.some(t => t.b === b))), 'non ci sta, ma c\'è'); no(!r.frasi.some(f => r.chiuse.some(b => b.name && f.startsWith(b.name + ':'))), 'di una tappa chiusa si dice l\'ora');
+    no(!/ogni 1 or/.test(detto.join()), 'ogni 1 ora');
+    // Le ore nuove si dicono, anche senza voli
+    const prime = x.days.flatMap(d => d.programma), chi = t => t.b || t.l, capi = t => t.back ? [t.l.to, t.l.from] : [t.l.from, t.l.to];
+    for (const t of r.days.flatMap(d => d.programma)) { const S = chi(t) ? prime.filter(y => chi(y) === chi(t) && !!y.back === !!t.back) : [], s = S[0]; if (S.length !== 1 || !s.at || !t.at || t.chiuso || t.l && (capi(t)[0] === IN || capi(t)[1] === OUT)) continue; if (Math.abs(min(t.at) - min(s.at)) > F.late_min + 5) no(detto.some(f => f.startsWith(t.b ? t.b.name : A.nomePassaggio(x.D, t))), `${chi(t).id} dalle ${s.at} alle ${t.at} senza dirlo`); }
+    // Senza auto, in una gita con lo stesso treno all'andata e al ritorno non si infila una visita di un altro giorno
+    r.days.forEach((d, i) => { if ((d.vehicle || x.route.vehicle) === 'public') d.programma.forEach((t, k, P) => { if (t.b) for (const l of new Set(P.slice(0, k).filter(y => y.l && P.slice(k).some(z => z.l === y.l && !!z.back !== !!y.back)).map(y => y.l))) no(x.days.some(g => g.tappe.some(y => y.b === t.b) && g.programma.some(y => y.l === l)), `giorno ${i + 1}: ${t.b.id} dentro la gita ${l.id}`); }); });
+    // La notte in più che si propone c'è davvero, si vede quello che promette, e non fa perdere altro
+    if (r.ok !== false && r.offerta) {
+      const fine = V.rientro ? O.piu(V.rientro.slice(0, 10), 1) + V.rientro.slice(10) : O.piu(r.start, r.giorni), w = O.adatta(x, { ...V, rientro: fine }), viste = q => ids(q.days.map(d => ({ tappe: d.tappe.filter(t => !t.chiuso) })));
+      no(w?.ok && r.offerta.torna.every(b => viste(w).includes(b.id)) && viste(r).every(b => viste(w).includes(b) || x.route.early_visits?.includes(b)), `la notte in più promette ${r.offerta.torna.map(b => b.id)}, e ${w?.ok ? 'si vedono ' + viste(w) : w?.perche}`);
+    }
     return guai;
   }
 
@@ -160,13 +187,23 @@ const min = O.min, due = n => String(n).padStart(2, '0');
     const guai = new Set(); let n = 0, si = 0, t0;
     for (const mese of tutti[id].route.months) for (const fatica of [2, 5]) {
       const x = caso(id, mese, 3, fatica); if (!x || fatica === 2 && JSON.stringify(ids(x.days)) === JSON.stringify(ids(caso(id, mese, 3, 5).days))) continue;   // gli stessi giorni si provano una volta sola
-      const una = (V, che) => { t0 = cpu(); const r = O.adatta(x, V); let ms = cpu() - t0; for (let k = 0; k < 2 && ms > 200; k++) { t0 = cpu(); O.adatta(x, V); ms = Math.min(ms, cpu() - t0); } lento = Math.max(lento, ms); n++;   /* una pausa del computer non conta: si riprova */ if (!r.ok) { if (!r.perche || /undefined|null/.test(r.perche)) guai.add('rifiuto senza motivo ' + che); return; } si++; if (/undefined|NaN|null/.test(r.frasi.join() + r.conti)) guai.add('frase rotta ' + r.frasi); for (const g of [...controlla(x, V, r), ...primoGiorno(x, V, r), ...visitaInPiu(x, V, r)]) guai.add(`${mese} ${che}: ${g}`); };
+      const una = (V, che) => { t0 = cpu(); const r = O.adatta(x, V); let ms = cpu() - t0; for (let k = 0; k < 2 && ms > 200; k++) { t0 = cpu(); O.adatta(x, V); ms = Math.min(ms, cpu() - t0); } lento = Math.max(lento, ms); n++;   /* una pausa del computer non conta: si riprova */ if (!r.ok) { if (!r.perche || /undefined|null/.test(r.perche)) guai.add('rifiuto senza motivo ' + che); return; } si++; if (/undefined|NaN|null/.test(r.frasi.join() + r.conti)) guai.add('frase rotta ' + r.frasi); for (const g of [...controlla(x, V, r), ...primoGiorno(x, V, r), ...visitaInPiu(x, V, r), ...coerente(x, V, r)]) guai.add(`${mese} ${che}: ${g}`); };
       ARR.forEach((h, i) => { una(voli(x, h), h + ' -'); una(voli(x, h, RIE[i % RIE.length]), h + ' ' + RIE[i % RIE.length]); });
       for (const h of RIE) una(voli(x, null, h), '- ' + h);
       for (const piu of [-1, 1]) for (const [a, z] of [['09:00', '15:00'], ['18:00', '08:30'], ['23:00', '12:00']]) una(voli(x, a, z, piu), `${a} ${z} ${piu > 0 ? '+1' : '-1'}`);
     }
     prova(`${id}: ${n} voli, ${si} vanno bene, e tutti tornano con un altro conto`, si && !guai.size, [guai.size, ...guai].slice(0, 6));
   }
+  // Il consiglio prima di comprare i voli: due orari qualsiasi dentro quelli consigliati, insieme, non fanno perdere niente. Le facoltative possono restare fuori solo se è detto
+  const intere = (x, q = O.insieme(x)) => {
+    const ore_ = L => L.flatMap(([a, z]) => Array.from({ length: (z - a) / 30 + 1 }, (_, i) => a + i * 30)), P = ore_(q.arrivo), Z = ore_(q.rientro), no = [], quando = (g, m) => O.piu(g, m >= 1440 ? 1 : 0) + 'T' + O.ora(m), estremi = L => [L[0], L.at(-1)];
+    const coppie = P.length && Z.length ? [...estremi(P).flatMap(m => estremi(Z).map(n => [m, n])), ...Array.from({ length: 12 }, (_, i) => [P[i * 7 % P.length], Z[i * 11 % Z.length]])] : [];
+    for (const [m, n] of coppie) { const r = O.adatta(x, { arrivo: quando(x.start, m), rientro: quando(O.piu(x.start, x.days.length - 1), n) }); if (!r.ok || r.perse.some(b => !q.fuori.has(b) || !b.optional)) no.push(`${x.start} ${O.ora(m)} e ${O.ora(n)}: ${r.ok ? r.perse.map(b => b.id) : r.perche}`); }
+    return { no, coppie: coppie.length };
+  };
+  let consigli = 0; const falsi = [];
+  for (const id in tutti) { if (process.argv[2] && !new RegExp(process.argv[2]).test(id)) continue; const M = tutti[id].route.months; for (const mese of new Set([M[0], M[M.length >> 1]])) { const x = caso(id, mese, 3 + mese % 7), c = x && intere(x); if (c?.coppie) { consigli++; falsi.push(...c.no.map(g => id + ' ' + g)); } } }
+  prova(`il consiglio sulle ore vale per i due voli insieme: ${consigli} consigli`, (consigli || process.argv[2]) && !falsi.length, [falsi.length, ...falsi.slice(0, 5)]);
   console.log(`      (una tappa dell'ultimo giorno passata al primo: ${alPrimo.casi} casi; una visita in più per chi atterra presto: ${inPiu.casi})`);
   prova(`la risposta più lenta arriva in ${Math.round(lento)} ms`, lento < 400, lento);
 
@@ -369,10 +406,10 @@ const min = O.min, due = n => String(n).padStart(2, '0');
       if (r) {
         if (JSON.stringify(ids(r.days).sort()) !== JSON.stringify(ids(y.days).sort()) || r.days.some((g, j) => g.base !== y.days[j].base) || !r.date.length) brutti.push(`${id} ${b.id}: tappe o letti diversi`);
         if (r.days.some((g, j) => j && j < r.days.length - 1 && !g.programma.length && y.days.every(h => h.title !== g.title || h.programma.length))) brutti.push(`${id} ${b.id}: giorno vuoto`);
-        brutti.push(...controlla(y, {}, r).map(m => `${id} ${b.id} controllo: ${m}`));
+        brutti.push(...[...controlla(y, {}, r), ...coerente(y, {}, r)].map(m => `${id} ${b.id} controllo: ${m}`));
         esiti[r.chiuse.length ? 'resta' : /l'ordine dei giorni|scambiato due/.test(r.date[0]) ? 'scambio' : 'spostata']++;
       }
-      if (!inData) for (const V of [['11:00', '15:00'], ['20:30', null], [null, '08:30']]) { const q = fai(y, ...V); if (!q?.ok) continue; conVoli++; guasto(V.join('-'), q); brutti.push(...controlla(y, voli(y, ...V), q).map(m => `${id} ${b.id} ${V.join('-')}: ${m}`)); }
+      if (!inData) for (const V of [['11:00', '15:00'], ['20:30', null], [null, '08:30']]) { const q = fai(y, ...V); if (!q?.ok) continue; conVoli++; guasto(V.join('-'), q); brutti.push(...[...controlla(y, voli(y, ...V), q), ...coerente(y, voli(y, ...V), q)].map(m => `${id} ${b.id} ${V.join('-')}: ${m}`)); }
       delete b.closed_days; delete b.closed_dates;
     }
   }
@@ -421,17 +458,63 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   x = aCavallo({ quattro: '05-01' }); r = O.adatta(x, null);
   prova('finisce in un mese che il percorso non ha: la tappa chiusa resta e si dice', r?.ok && r.chiuse.map(b => b.id).join() === 'quattro' && dove(r, 'quattro') === 4 && /^Posto quattro, giorno 4 .*non si può visitare/.test(r.date[0]), r);
   prova('  con i voli resta il motivo del mese, e senza chiusure non cambia niente', /mese in cui non si può fare/.test(fai(x, '16:00').perche) && O.adatta(aCavallo({}), null) === null, fai(x, '16:00'));
+  // ——— le chiusure insieme agli orari dei voli ———
+  // Si dorme sempre a Lontana, vicino a casa: ogni giorno un posto, e i giorni si possono scambiare. Il giorno 1 è il 10 aprile. Atterrando alle 23:30 il giorno 2 comincia verso le 11
+  const fila = (cambia = () => {}) => finto((y, K) => {
+    const B = y.D.blocks, T = y.tempi.min, g = (title, base, ...programma) => ({ title, art: 'x', base, programma }); y.D.dest.timezone = 'Europe/Rome'; for (const k in y.D.ll) y.D.ll[k] = [41.9, 12.5];
+    for (const [i, id] of [[5, 'tre'], [6, 'quattro']]) { B[id].base = 'lontana'; T[i][0] = T[0][i] = 105; T[i][1] = T[1][i] = 15; T[i][3] = T[3][i] = T[i][4] = T[4][i] = 10; } for (const b of Object.values(B)) b.difficulty = 1;
+    y.route.photo = 'tre'; y.days = [g('Arrivo e treno', 'lontana', { l: K.andata, at: '15:00' }), ...[['Un posto', 'uno'], ['Un altro posto', 'due'], ['Un posto ancora', 'tre'], ['La quinta mattina', 'quattro']].map(([t, id]) => g(t, 'lontana', { b: B[id], at: '10:00' })), g('Rientro', null, { l: K.andata, at: '14:00', back: true })];
+    cambia(y, B, K); y.days.forEach(d => { d.tappe = d.programma.filter(t => t.b); });
+  });
+  const torna = (y, ...V) => { const r = fai(y, ...V); return r.ok ? [...controlla(y, voli(y, ...V), r), ...coerente(y, voli(y, ...V), r)] : [r.perche]; };
+  // Una visita lunga che comincia solo la mattina: nel giorno che un volo accorcia si perde
+  const lunga = b => Object.assign(b, { duration_h: 7, open: ['08:00', '10:30'] });
+  x = fila((y, B) => { lunga(B.due).closed_dates = ['04-12/04-13']; }); r = fai(x, '23:30');
+  prova('chiusa il giorno 3 e il 4, e atterrando tardi il giorno 2 è corto: si scambia con il giorno 5, e si vede tutto', dove(O.adatta(x, null), 'due') === 2 && r.ok && !r.perse.length && !r.chiuse.length && dove(r, 'due') === 5 && !torna(x, '23:30').length, r.date?.concat(r.frasi) || r);
+  x = fila((y, B) => { lunga(B.uno); lunga(B.due).closed_dates = ['04-12/04-15']; B.tre.duration_h = 6; B.quattro.open = 'any'; y.days.splice(4, 1); y.days[2].programma.push({ b: B.quattro, at: '17:30' }); }); r = fai(x, '23:30');
+  prova('  se si può vedere solo il giorno 2 si perde lei sola, e si dice una volta sola perché', r.ok && r.perse.map(b => b.id).join() === 'due' && r.date.length === 1 && /^Posto due \(dal 12 al 15 aprile è chiuso\): con questi voli non ci sta nemmeno negli altri giorni\. Abbiamo scambiato due giorni per perdere il meno possibile\./.test(r.date[0]) && !/Non ci sta/.test(r.frasi.join()) && !torna(x, '23:30').length, r.date?.concat(r.frasi) || r);
+  x = fila((y, B) => { B.uno.open = 'any'; Object.assign(B.quattro, { duration_h: 4, closed_days: sette }); y.days[1].programma = []; y.days[4].programma.push({ b: B.uno, at: '15:00' }); B.uno.closed_dates = ['04-10/04-13', '04-15']; }); r = fai(x, null, '06:00');
+  prova('una tappa chiusa non toglie il posto a una aperta: il penultimo giorno è corto, e resta quella che si vede', r.ok && dove(r, 'uno') === 5 && !dove(r, 'quattro') && !r.perse.length && r.chiuse.map(b => b.id).join() === 'quattro' && r.date.some(f => /^Posto quattro: .* è chiuso, e negli altri giorni non ci sta\. L'abbiamo tolto dal programma\.$/.test(f)) && !torna(x, null, '06:00').length, r.date?.concat(r.frasi) || r);
+  x = fila((y, B) => { B.tre.duration_h = 9; Object.assign(B.due, { duration_h: 6, closed_days: sette }); B.uno.duration_h = 1; Object.assign(B.quattro, { duration_h: 4, closed_dates: ['04-13'] }); y.days[1].programma = [{ b: B.tre, at: '09:00' }]; y.days[2].programma.push({ b: B.uno, at: '17:00' }); y.days[3].programma = []; y.days.splice(4, 1); y.days[4].programma.unshift({ b: B.quattro, at: '09:00' }); }); r = fai(x, null, '11:00');
+  prova('  nemmeno in mezzo al viaggio, dove può andare quella che l\'ultimo giorno si perde', r.ok && dove(r, 'quattro') === 3 && dove(r, 'uno') === 3 && !dove(r, 'due') && !r.perse.length && r.chiuse.length === 1 && !torna(x, null, '11:00').length, r.date?.concat(r.frasi) || r);
+  // Il piano B parla del giorno dopo e di ieri: con i giorni scambiati non sono più quelli. "Il giorno prima" per prenotare vale sempre
+  x = fila((y, B) => { B.due.closed_dates = ['04-12']; y.days.forEach(d => { d.plan_b = 'Con la pioggia si scambia con il giorno dopo. Ieri si è camminato: oggi si riposa. Si prenota il giorno prima.'; }); }); r = O.adatta(x, null);
+  const mossi = r?.days.map((d, i) => d.title !== x.days[i].title), pb = r?.days.map(d => d.plan_b);
+  prova('  i giorni scambiati cambiano anche il piano B, che parla di quelli accanto', r?.ok && mossi.filter(Boolean).length === 2 && mossi.every((m, i) => !m || pb[i] === 'Con la pioggia si scambia con un altro giorno. Si prenota il giorno prima.') && r.days.every((d, i) => mossi[i - 1] || mossi[i] || mossi[i + 1] || d.plan_b === x.days[i].plan_b), pb);
+  // Senza voli: la tappa spostata fa prendere l'autobus dopo, e si dice
+  x = fila((y, B, K) => { const l = y.D.links.spesso = { ...K.mezzo, id: 'spesso', by: 'bus', every_min: 60 }; B.quattro.closed_dates = ['04-11/04-13']; B.due.duration_h = B.tre.duration_h = 9; y.days[1].programma = [{ b: B.quattro, at: '10:00' }, { b: B.uno, at: '14:00' }];
+    y.days[4] = { ...y.days[4], base: 'vicina', programma: [{ l, at: '09:00' }] }; y.days[5].programma = [{ l: K.ritorno, at: '14:00', back: true }]; });
+  r = O.adatta(x, null); prova('  senza voli, le ore che cambiano per una tappa spostata si dicono', r?.ok && dove(r, 'quattro') === 5 && r.date.some(f => /^Autobus da Lontana a Vicina: verso l.* e non alle 09:00\. Ce n'è uno più o meno ogni ora:/.test(f)) && !torna(x).length, [r?.date, r && torna(x)]);
+  // Una visita scritta per la sera, se cambia giorno resta della sera quando si può
+  x = fila((y, B) => { B.uno.open = 'any'; y.days[1].programma = [{ b: B.due, at: '14:00' }]; y.days[2].programma = []; y.days[0].programma.push({ b: B.uno, at: '18:30' }); }); r = fai(x, '22:00');
+  prova('una visita della sera che cambia giorno resta alle 18:30, non va alle 08:00', r.ok && r.days[dove(r, 'uno') - 1]?.tappe.find(t => t.b.id === 'uno').at === '18:30' && !torna(x, '22:00').length, r.frasi || r);
+  // Una visita della sera fa finire tardi la sua giornata, non quella dove va la tappa che le stava accanto
+  x = fila((y, B, K) => { const l = y.D.links.spesso = { ...K.mezzo, id: 'spesso', by: 'bus', every_min: 30 }; B.quattro.base = 'vicina'; const T = y.tempi.min; for (const [i, m] of [[1, 60], [2, 15], [3, 65], [4, 65], [5, 65]]) T[6][i] = T[i][6] = m; B.due.open = 'any'; Object.assign(B.uno, { duration_h: 4, open: ['11:00', '14:30'] }); B.quattro.duration_h = 4.2;
+    y.days = [y.days[0], { ...y.days[1], programma: [{ b: B.uno, at: '14:00' }, { b: B.due, at: '20:00' }] }, { ...y.days[2], base: 'vicina', programma: [{ l, at: '10:00' }, { b: B.quattro, at: '14:00' }] }, { ...y.days[5], programma: [{ l: K.ritorno, at: '14:00', back: true }] }]; y.route.photo = 'due'; B.quattro.open = ['08:00', '20:00']; });
+  { const no = tutteLeOre.flatMap(h => fai(x, h).ok ? torna(x, h).map(g => h + ': ' + g) : []); prova('  e nessun giorno finisce più tardi delle 21 per una visita arrivata da una giornata che finiva tardi', !no.length, no.slice(0, 4)); }
+  // Dentro una gita in treno si è lontani dall'albergo
+  x = conDue((y, b) => { const T = y.tempi.min; for (const i of [2, 5, 6]) T[4][i] = T[i][4] = 20; b.duration_h = 1; b.closed_dates = ['04-11']; y.days[2].programma.splice(2, 1); }); r = fai(x, '16:00', '11:00');
+  prova('senza auto, una visita vicino all\'albergo non va in mezzo a una gita in treno: prima o dopo', r.ok && dove(r, 'due') === 3 && r.days[2].programma.at(-1).b?.id === 'due' && !torna(x, '16:00', '11:00').length, [r.days?.[2].programma.map(t => (t.b || t.l).id + ' ' + t.at), r.frasi || r]);
+  // Una tappa persa può essere anche nella lista di chi atterra presto
+  x = conLista(y => { y.route.early_visits = ['due']; y.days[0].keep = true; Object.assign(y.D.blocks.due, { cost_eur: 0, car_free: true, duration_h: 1, closed_dates: ['04-11/04-12'] }); }); r = fai(x, '10:00', '11:00');
+  prova('non si dice insieme che una tappa non ci sta e che è aggiunta', r.ok && !(r.perse.some(b => b.id === 'due') && dove(r, 'due')) && !torna(x, '10:00', '11:00').length, r.frasi || r);
+  // Atterrare tardi fa passare la tappa del giorno 1 al giorno 2, decollare presto quella dell'ultimo: insieme non ci stanno
+  x = fila((y, B) => { y.days = [y.days[0], y.days[1], y.days[5]]; y.days[0].programma.push({ b: B.due, at: '18:00' }); y.days[1].programma.push({ b: B.quattro, at: '14:00' }); y.days[2].programma.unshift({ b: B.tre, at: '10:00' }); B.quattro.difficulty = 3; y.route.photo = 'uno'; });
+  { const da = O.tutte(x, 'arrivo', true), a = O.tutte(x, 'rientro', true), q = O.insieme(x), c = intere(x, q), quante_ = L => L.reduce((n, [p, z]) => n + (z - p) / 30 + 1, 0); prova('il consiglio sulle ore stringe quelle che vanno bene solo da sole', !c.no.length && c.coppie && quante_(q.arrivo) + quante_(q.rientro) < quante_(da) + quante_(a), { da, a, insieme: [q.arrivo, q.rientro], no: c.no.slice(0, 3) }); }
   // Quelle vere, tutte insieme, arrivando in ognuno dei sette giorni della settimana e intorno alle feste
   for (const [b, c] of vere) CHIAVI.forEach((k, i) => { if (c[i]) b[k] = c[i]; });
-  const male = [], quante = { arrivi: 0, aperti: 0 };
+  const male = [], quante = { arrivi: 0, aperti: 0, voli: 0 }, COPPIE = [['19:00', '10:00'], ['23:00', null], ['02:30', '08:30'], [null, '05:30'], ['08:00', '07:15'], ['20:30', '12:00'], ['17:30', '02:00'], ['05:30', '22:00']];
   for (const id in tutti) for (const mese of tutti[id].route.months) for (const giorno of [4, 5, 6, 7, 8, 9, 10, ...(mese === 12 ? [21, 23, 25, 27, 29, 31] : mese === 1 ? [1, 2, 3] : mese === 3 ? [20, 22, 24, 26, 28] : [])]) {
     const y = caso(id, mese, giorno); if (!y || !y.days.some(d => d.programma.some(t => vere.has(t.b || t.l)))) continue;
     const q = O.adatta(y, null), giorni = q ? q.days : y.days, no = (c, m) => c || male.push(`${id} ${y.start}: ${m}`), chiuse = giorni.flatMap((g, j) => g.programma.filter(t => (t.b || t.l) && serrato(t.b || t.l, O.piu(y.start, j))).map(t => t.b || t.l));
     quante.arrivi++; if (!chiuse.length) quante.aperti++;
     no(chiuse.length === (q?.chiuse.length || 0) && chiuse.every(b => q.chiuse.includes(b) && q.date.some(f => b.by ? /serve un altro modo/.test(f) : f.startsWith(b.name))), 'chiusa senza dirlo');
-    if (q) controlla(y, {}, q).forEach(m => no(false, m));
+    if (!q) continue;
+    [...controlla(y, {}, q), ...coerente(y, {}, q)].forEach(m => no(false, m));
+    // Le chiusure e i voli insieme: due coppie di orari per ogni arrivo, a turno, anche le più scomode
+    for (const V of [0, 1].map(k => COPPIE[(quante.arrivi + k * 4) % COPPIE.length])) { const r = fai(y, ...V); if (!r.ok) continue; quante.voli++; [...controlla(y, voli(y, ...V), r), ...coerente(y, voli(y, ...V), r)].forEach(m => no(false, `${V.join('-')}: ${m}`)); }
   }
-  prova(`le chiusure vere del catalogo: ${vere.size} luoghi, ${quante.arrivi} arrivi, ${quante.aperti} con tutto aperto; il resto si dice`, !male.length, [male.length, ...male.slice(0, 6)]);
+  prova(`le chiusure vere del catalogo: ${vere.size} luoghi, ${quante.arrivi} arrivi, ${quante.aperti} con tutto aperto; il resto si dice, anche con ${quante.voli} coppie di voli`, !male.length, [male.length, ...male.slice(0, 6)]);
   prova('i giorni di chiusura a parole', O.chiusure({ closed_days: [1, 2, 7] }) === 'Chiuso il lunedì, il martedì e la domenica' && O.chiusure({}) === '' && O.chiusure({ closed_days: [] }) === '');
   const nijo = { closed_dates: ['12-26/01-03'], closed_days: [2], closed_days_months: [1, 7, 8, 12] }, feste = { closed_dates: ['12-24', '12-25', '12-31', '01-01', '2026-03-01'] };
   prova('  e le date: a cavallo di Capodanno, solo in certi mesi, solo quelle vicine alla visita', O.chiusure(nijo) === 'Chiuso il martedì a gennaio, luglio, agosto e dicembre; dal 26 dicembre al 3 gennaio' && O.chiusure(nijo, '2027-05-04') === '' && O.chiusure(nijo, '2027-07-06') === 'Chiuso il martedì' && O.chiusure(feste) === 'Chiuso il 24, il 25, il 31 dicembre e il 1° gennaio' && O.chiusure({ closed_dates: ['12-08/12-11'] }) === 'Chiuso dall\'8 all\'11 dicembre'
