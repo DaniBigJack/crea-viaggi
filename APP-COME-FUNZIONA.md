@@ -144,9 +144,10 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 `partner.js` is the only place that makes an address; `PARTNER` in `config.js` has one row for each need, explained there. Off, empty, not `https`, or one piece missing: no link.
 
 - **On:** Google Flights and Google Hotels, without partner or commission, tried by Daniele. Google documents neither, so they can stop working: the words near the link say what to type.
-- **Off:** `auto`, `biglietti`, `esim`. Before switching a partner on: Daniele's word and the question of the commissions (lawyer); the pattern from a test link of the account page, never guessed; the privacy page. "Se prenotate da qui, Daniele può ricevere una commissione." appears by itself next to a link that does not say `commissione: false`.
+- **Off:** `auto`, `biglietti`, `esim`. Before switching a partner on: Daniele's word and the question of the commissions (lawyer); the pattern from a test link of the account page, never guessed; the privacy page. "Se prenotate da qui, Daniele può ricevere una commissione." appears by itself next to a link that does not say `commissione: false`, which also gets `rel="sponsored noopener noreferrer"`.
 - Return from another airport: one link for each flight (`solo_andata`). Milan is `MIL` and Rome `ROM`: it is not proven that all their airports are in the search, so the app promises no list. Codes: `CODICI` in `abbina.js`.
-- **Ready and off: Stay22** (hotels and houses, with a commission): the address is in a comment above `PARTNER` in `config.js`, from their manual, and `prova-componi` fills it. It goes in the row `hotel`, in place of Google. First: an address that is not GitHub Pages, Daniele's account, the lawyer, the line of the privacy page. It searches before the booking; the saved hotels (chapter 8) come after, and nothing passes from one to the other.
+- **Ready and off: "Vedi su Booking.com"** (row `booking`, through Stay22, with a commission), below Google Hotels: everything is in `BOOKING.md`. No button without both the switch and the account number. It searches before the booking; the saved hotels (chapter 8) come after, and nothing passes from one to the other.
+- `pochi` in a row: places where few hotels were found, and the sentence to add there. `numero`: the account number, in place of `{numero}`; empty = no link.
 - One hotel search for each stay. A stay whose `sleep` has no `search` has no link.
 - Nothing leaves the phone before the tap, and the address never has the code of the trip.
 

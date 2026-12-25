@@ -8,6 +8,7 @@ Owner: the app chat. Update it before every publication: short and true. Rules: 
 | `APP-COME-FUNZIONA.md` | How each part works, one chapter each. Open only the one you need |
 | `TRASLOCO.md` | Moving to another address, and the pages for Google. Not needed before Daniele buys their own name |
 | `COSTI.md` | The cost per day: method and prices |
+| `BOOKING.md` | The Booking.com button, switched off: how to switch it on, what Stay22 asks, the draft of the privacy words |
 
 ## In one minute
 
@@ -21,7 +22,7 @@ A static site, no framework: HTML, CSS and JavaScript, published by GitHub Pages
 |---|---|---|
 | «Su misura»: one or two places of a trip swapped for others, chosen by tapping what people like | `SU_MISURA` in `config.js` (`'regole'` = free, without AI; an address = the AI) | More spare places in the catalogue, then Daniele. `servizio/README.md`, chapter 1 |
 | Links with a commission (car, tickets, eSIM) | rows of `PARTNER` in `config.js` | Daniele: "leave out the booking links for now". Chapter 12 |
-| Stay22: hotels with a commission, in place of Google Hotels | row `hotel` of `PARTNER` in `config.js`: the address is ready in the comment above | An address that is not GitHub Pages, Daniele's account, the lawyer, the privacy page. Chapter 12 |
+| "Vedi su Booking.com", below Google Hotels, with a commission (Stay22) | row `booking` of `PARTNER` in `config.js`: `attivo` and `numero` | An address that is not GitHub Pages, the lawyer, Daniele's account. Three steps in `BOOKING.md` |
 | Pages for Google | `pagine` in `strumenti/sito.json` | Daniele's own name, bought when the app is finished. `TRASLOCO.md` |
 | Moving to another address | `SITO_NUOVO` in the settings of GitHub | Daniele's own name, bought when the app is finished. `TRASLOCO.md` |
 
@@ -32,7 +33,7 @@ Who decides what comes next: the overview chat, in the mailbox (`LAVORO.md`). Da
 ## What only Daniele can do
 
 1. **The address:** decided on 25 December 2026: Daniele buys their own name when the app is finished, so there is nothing to ask now and no step in between. It must be before the app sells trips or earns commissions, because the rules of GitHub Pages do not allow that. That day: which name, the steps marked D in `TRASLOCO.md`, a yes to "Firebase" in place of "GitHub" on the privacy page, the pages for Google (one more privacy sentence, whether to say how the texts were made, Search Console).
-2. **A lawyer:** the open points of the privacy page (chapter 11), and the commissions before any partner.
+2. **A lawyer:** the open points of the privacy page (chapter 11), and the commissions before any partner: the words and the five questions are in `BOOKING.md`.
 3. **A real iPhone:** the PDF with "Salva o manda", the interactive map, larger text, VoiceOver, the calendar file, the music of the book, `?daniele`.
 4. **Real quotes:** a car left in another town (Stavanger or Bergen to Ålesund, Christchurch to Queenstown); what the car and the rooms cost on their trips to Norway, Croatia and Iceland; for how many people the 72 euros of Albania were; the car class of `is-selvaggia`.
 5. **Firebase:** check that the TTL policy is active (collection group `viaggi`, field `scade`). No trip expires before December 2027.
@@ -59,7 +60,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 | Ticks or stamps lost | `archivio.js`, `riporta()` in `viaggi.js` | `prova-componi` | 6 |
 | Weather | `app.js`; the service is `api.met.no` | `prova-pagine` | 7 |
 | The interactive map | `app.js`, `vendor/maplibre…`; the service is `tiles.openfreemap.org`. Without it the drawn map stays | `prova-pagine` | 6 |
-| Hotel or flight search opens empty | `PARTNER` in `config.js`: Google may have changed the address | `prova-componi` | 12 |
+| Hotel or flight search opens empty | `PARTNER` in `config.js`: Google may have changed the address | `prova-componi`, `prova-pagine Booking` | 12 |
 | The price per day | `costi.js`, the prices in the catalogue | `prova-costi` | 13 |
 | A photo missing or heavy | `foto/`, `strumenti/foto-leggere.py`, `Foto` in `loader.js` | `prova-pagine` | 14 |
 | An old version stays on the phone, or nothing without a network | `strumenti/sw-modello.js`, `pwa.js` | `prova-pagine`, `prova-componi` | 15 |
@@ -108,6 +109,7 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 
 ## Last changes
 
+- 25 December 2026, afternoon: **the button "Vedi su Booking.com" is ready and switched off** (`BOOKING.md`). Nothing changes for who uses the app. Two tests prove that it cannot be seen or reached while it is off, or on without a number; a third one tries it with a made-up number, without leaving the computer. The browser of `prova-pagine` can no longer reach anything outside.
 - 25 December 2026: the app reads `every_min` on a ride, for buses that run often: who is late takes the next one, and the flight is no longer refused (chapter 4). Without the key the hour is held as before, but the message speaks of the bus or train and not of a ferry. No ride has the key yet: format first.
 - 25 December 2026, night: **a saved hotel can be sent to travel companions** (chapter 8): a message, and a link that shows it on the other phone and saves it after a yes. Four sentences of the privacy page changed.
 - 25 December 2026, trips by bus and train tried as a customer (Kraków, Tenerife), with early, normal and late flights: the first ride of the morning within 90 minutes is waited for, and the last one to the airport is taken if it left less than 90 minutes before (chapter 4); in "Oggi" the ride of the moment says which one, from where and what to do if it is missed; "Naviga" asks for public transport on days without a car; one line "Biglietti dei mezzi" with the days of the day card; who lands in the morning reads that the hours until the first visit are free and to ask about the luggage; the app reads `board` and `board_back`, the stop where people get on. `prova-trasloco` waits up to a minute, so it can run beside the others.

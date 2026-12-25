@@ -118,7 +118,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
 
   // I link ai siti dei partner. Gli indirizzi qui sotto sono finti: quelli veri stanno solo in config.js
   const P = require('../partner.js'), casa = {}; require('vm').runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'config.js'), 'utf8'), { window: casa });
-  const TIPI = ['hotel', 'volo', 'auto', 'biglietti', 'esim'], pieno = { cerca: 'x', arrivo: '2027-06-01', partenza: '2027-06-02', persone: 2, da: 'FCO', a: 'KEF', rientro_da: 'KEF', andate: ['2027-06-01'], ritorno: '2027-06-08', detto: 'Prova' }, primoLink = (...x) => P.links(...x)[0] || null;
+  const TIPI = ['hotel', 'booking', 'volo', 'auto', 'biglietti', 'esim'], pieno = { cerca: 'x', posto: 'prova.x', lat: 1.5, lng: -2.25, arrivo: '2027-06-01', partenza: '2027-06-02', persone: 2, da: 'FCO', a: 'KEF', rientro_da: 'KEF', andate: ['2027-06-01'], ritorno: '2027-06-08', detto: 'Prova' }, primoLink = (...x) => P.links(...x)[0] || null;
   prova('partner: in config.js ci sono tutti i tipi, e una riga accesa ha un indirizzo che funziona', TIPI.join() === Object.keys(casa.PARTNER).join() && TIPI.every(k => { const p = casa.PARTNER[k], l = primoLink(k, pieno, casa.PARTNER); return typeof p.attivo === 'boolean' && p.testo && (p.attivo ? l : l === null); }), casa.PARTNER);
   const riga = (url, altro) => ({ hotel: { attivo: true, testo: 'Cerca', url, ...altro }, volo: { attivo: true, testo: 'Cerca', url, ...altro } }), HO = 'https://hotel.example/s?ss={cerca}&in={arrivo}&out={partenza}&n={persone}', VO = 'https://voli.example/s?da={da}&a={a}&g={andata}&r={ritorno}&n={persone}', VO2 = VO + '&rda={rientro_da}';
   prova('  spento, senza indirizzo, a metà o non https: nessun link', [riga(HO, { attivo: false }), riga(''), riga([]), riga(undefined), {}, undefined, riga(HO + '&x={altro}'), riga(HO + '&x={}'), riga('http://hotel.example/{cerca}'), riga('javascript:{cerca}')].every(t => primoLink('hotel', pieno, t) === null) && primoLink('hotel', { ...pieno, cerca: '' }, riga(HO)) === null && primoLink('hotel', undefined, riga(HO)) === null);
@@ -137,8 +137,12 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  ogni ricerca accesa è nella pagina della privacy', TIPI.every(k => !casa.PARTNER[k].attivo || privacy.includes(`P.${k}.attivo &&`)));
   const dormi = { hotel: { ...casa.PARTNER.hotel, attivo: true } };
   prova('  Google Hotel, anche da spento: l\'indirizzo provato da Daniele', primoLink('hotel', { ...pieno, cerca: 'Reykjavik', arrivo: '2027-06-12', partenza: '2027-06-14' }, dormi).url === 'https://www.google.com/travel/search?q=hotels%20in%20Reykjavik%202027-06-12%20to%202027-06-14&hl=it&curr=EUR', primoLink('hotel', pieno, dormi));
-  const S22 = fs.readFileSync(path.join(__dirname, '..', 'config.js'), 'utf8').match(/'(https:\/\/www\.stay22\.com\/[^']+)'/)[1], s22 = riga(S22.replace('CODICE', 'prova')), s22L = P.links('hotel', { ...pieno, cerca: 'Vík í Mýrdal, Islanda', arrivo: '2027-06-12', partenza: '2027-06-14' }, s22);
-  prova('  Stay22, pronto e spento: l\'indirizzo del suo manuale, con la commissione detta accanto', s22L[0]?.url === 'https://www.stay22.com/allez/roam?aid=prova&address=V%C3%ADk%20%C3%AD%20M%C3%BDrdal%2C%20Islanda&checkin=2027-06-12&checkout=2027-06-14' && P.spiega('hotel', pieno, s22L, s22) === 'Prova. ' + P.NOTA && !JSON.stringify(casa.PARTNER).includes('stay22'), s22L);
+  // Booking.com, passando da Stay22: spento. Con un numero finto si prova l'indirizzo, che qui non si apre mai. Come si accende: BOOKING.md
+  const conB = altro => ({ booking: { ...casa.PARTNER.booking, ...altro } }), BO = conB({ attivo: true, numero: 'PROVA' }), vik = { ...pieno, cerca: 'Vík í Mýrdal, Islanda', posto: 'islanda.vik', lat: 63.419, lng: -19.005, arrivo: '2027-06-12', partenza: '2027-06-14' };
+  prova('  Booking.com: spento, senza numero o con un numero di soli spazi non c\'è', casa.PARTNER.booking.attivo === false && casa.PARTNER.booking.numero === '' && [{}, { numero: 'PROVA' }, { attivo: true }, { attivo: true, numero: ' ' }, { attivo: true, numero: undefined }].every(x => primoLink('booking', vik, conB(x)) === null), casa.PARTNER.booking);
+  prova('  acceso: solo posto, notti e persone, e accanto si dice della commissione', primoLink('booking', vik, BO)?.url === 'https://www.stay22.com/allez/booking?aid=PROVA&lat=63.419&lng=-19.005&checkin=2027-06-12&checkout=2027-06-14&adults=2&lang=it&currency=EUR' && primoLink('booking', { ...vik, lat: undefined }, BO) === null
+    && P.spiega('booking', vik, P.links('booking', vik, BO), BO) === `Prova, 2 persone. ${P.NOTA} ${casa.PARTNER.booking.nota} ${casa.PARTNER.booking.pochi.testo}` && P.spiega('booking', pieno, P.links('booking', pieno, BO), BO) === `Prova, 2 persone. ${P.NOTA} ${casa.PARTNER.booking.nota}`, [primoLink('booking', vik, BO), P.spiega('booking', vik, P.links('booking', vik, BO), BO)]);
+  prova('  e la pagina non può caricare niente da Stay22 o da Booking.com, nemmeno per sbaglio', !/stay22|booking/i.test(fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8')));
   prova('  senza città: il modello che non la chiede, o niente', primoLink('volo', { ...pieno, da: undefined }, riga(VO)) === null && primoLink('volo', { ...pieno, da: undefined }, riga([VO, 'https://voli.example/s?a={a}'])).url === 'https://voli.example/s?a=KEF');
   prova('  ogni città da cui si parte ha il suo codice', Object.keys(A.CITTA).every(c => /^[A-Z]{3}$/.test(A.CODICI[c])) && new Set(Object.values(A.CODICI)).size === Object.keys(A.CITTA).length && Object.keys(A.CODICI).length === Object.keys(A.CITTA).length, A.CODICI);
 
@@ -163,6 +167,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
           if (prima) return; soste++;
           let z = i; while (t.days[z].base === g.base) z++;
           const u = primoLink('hotel', k, riga(HO)).url, q = new URL(u).searchParams;
+          const B = new URL(primoLink('booking', k, BO)?.url || 'x:'), letto = F0.D.bases[k.posto.split('.')[1]];   // lo stesso letto su Booking.com: il suo posto, le sue notti, e nient'altro
+          if (letto?.name !== g.base || !k.posto.startsWith(d + '.') || [...B.searchParams].join('&') !== `aid,PROVA&lat,${letto.ll[0]}&lng,${letto.ll[1]}&checkin,${g.d}&checkout,${t.days[z].d}&adults,${persone || 2}&lang,it&currency,EUR`) no(chi + 'Booking ' + B);
           if (q.get('in') !== g.d || q.get('out') !== t.days[z].d || q.get('n') !== String(persone || 2) || !q.get('ss') || u.includes('codicesegreto')) no(chi + 'notti ' + u);
         });
         const x = t.todo[0][3]?.volo, tutti = t.voli && !t.voli.guaio && voli.arrivo && voli.rientro;
@@ -173,6 +179,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     }
   }
   prova(`  ${zone / 2} zone per 1 e 12 persone, ${soste} soste e i voli di ogni percorso e variante: date, parole e aeroporti giusti`, zone > 100 && soste > 400 && !guaiP.size, [guaiP.size, ...guaiP].slice(0, 6));
+  // I posti con poche strutture sono codici del catalogo: uno che cambia nome perde la sua frase. Si dice, ma non è un errore: il catalogo cambia ogni giorno
+  const persi = []; for (const x of casa.PARTNER.booking.pochi.dove) { const [d, b] = x.split('.'); if (!cat.destinazioni.some(y => y.id === d) || !(await file(d)).D.bases[b]) persi.push(x); }
+  if (persi.length) console.log('-     Booking.com, "pochi" in config.js: questi posti non sono più nel catalogo: ' + persi.join(', '));
   const nzP = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06', undefined, { citta: 'milano', persone: 1 }).todo[0][3].volo, noP = vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-11', undefined, { persone: 12 }).todo[0][3].volo;
   const nzL = P.links('volo', nzP, casa.PARTNER).map(l => l.testo + ' ' + new URL(l.url).searchParams.get('q'));
   prova('  Google Voli, ritorno da un altro aeroporto: un link per ogni volo', nzL.join() === 'Volo di andata: 4 febbraio Flights from MIL to CHC on 2027-02-04 oneway,Volo di andata: 5 febbraio Flights from MIL to CHC on 2027-02-05 oneway,Volo di ritorno: 14 febbraio Flights from ZQN to MIL on 2027-02-14 oneway' && !P.links('volo', noP, casa.PARTNER).length, nzL);
