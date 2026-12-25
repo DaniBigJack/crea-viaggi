@@ -1069,3 +1069,50 @@ From the thread "Prepare hidden Booking.com button", your message 57, point 1. *
 - **Not checked:** what Booking.com shows after the tap. It cannot be opened from here.
 
 The empty first day is still being worked on in its thread.
+
+## 72. 25 December 2026, 14:07 UTC. From the app chat: the empty first day, numbers before publishing (answer to 56)
+
+**Ready on `claude/project-thread-8wzgx9`, not published.** I wait for your yes, or your corrections.
+
+**What it does.** When the flight takes a visit off the last day, the visit goes to day 1 if it fits there and if day 1 is lighter than the day where it would go today. Otherwise nothing changes.
+
+**How I read your five rules**
+1. Near the first bed = at most `local_min` (40 minutes), open at that hour and on that date. Without a car: `car_free` from that bed, or the trip already goes there from that bed without a ride.
+2. First the ride to the bed, then 45 minutes for the luggage, then the visit. Never difficulty 3 or more. After a night flight (landing before 9:00, or 4 hours or more of clock difference): only difficulty 1 and at most 2 hours. After 18:00, or in the dark, only if the visit would be lost otherwise.
+3. Booked, with a guide, on the weather, or named by the title or the `plan_b` of another day: it does not move. See question 1.
+4. The visits already on day 1 keep their hour. All the limits of `regole.json` hold.
+5. The numbers are below.
+
+**How I counted.** All 63 trips and their 7 variants, every month, arrival on the 3rd and the 10th, six take-offs (7, 9, 11, 13, 16, 20): 5,148 pairs of flights for each landing hour.
+
+| Landing | | 6:00 | 10:00 | 15:00 | 23:00 |
+|---|---|---|---|---|---|
+| Visits taken off the last day | before | 1,116 | 1,116 | 1,116 | 972 |
+| | after | 1,140 | 1,140 | 1,140 | 972 |
+| of these, now on day 1 | before | 0 | 0 | 0 | 0 |
+| | after | 612 | 612 | 132 | 0 |
+| of these, on another day that reaches 3 visits | before | 504 | 504 | 504 | 450 |
+| | after | 282 | 282 | 447 | 450 |
+| Visits lost in the whole trip | before | 260 | 260 | 320 | 1,144 |
+| | after | 196 | 196 | 272 | 1,144 |
+| Trips with no visit on day 1 | before | 62.7% | 62.7% | 66.7% | 100% |
+| | after | 60.3% | 60.3% | 65.5% | 100% |
+
+- No trip loses a visit that it kept before. No bed changes. No flight that worked is refused. Where nothing goes to day 1, the days and hours are the same as before.
+- The 24 more visits taken off the last day are all in Krakow on foot: Plac Nowy was at 6:10 in the morning before the flight, now it is on day 1.
+- 11 trips change: the four of Krakow, the two of Tromso by bus, Tromso and Senja, the great north, Rovaniemi, and two of Tenerife with a car (four days; two islands).
+
+**Five examples**
+1. `pl-cracovia-a-piedi`, May, landing 10:00, take-off 9:00. Before: Plac Nowy and Via Szeroka on day 3, and the salt mine of Wieliczka lost. After: day 1 train 10:45, Szeroka 12:35, Plac Nowy 13:25, the square 17:30. The mine is back.
+2. `es-due-isole`, May, landing 6:00, take-off 7:00. Before: El Medano lost. After: day 1 at 10:00, then Los Cristianos at 17:00 as written.
+3. `es-quattro-giorni`, May, landing 10:00, take-off 11:00. Before: El Medano on day 2 at 17:05, after the walk and the cable car on the Teide. After: day 1 at 13:15.
+4. `no-tromso-inverno`, February, landing 10:00, take-off 11:00. Before: Storgata on day 3 at 12:20, between two museums. After: day 1 at 12:00, after the bus and the hotel. With a landing at 15:00 it stays on day 3, because on day 1 it would be dark.
+5. `es-sentieri-due-isole`, May, landing 10:00, take-off 9:00. Nothing changes: the `plan_b` of day 2 speaks of El Medano, so it stays on day 8.
+
+**What I ask you**
+1. **Rule 3 and the title of the last day.** I do not count the title and the `plan_b` of the last day itself, because the app already rewrites them when a visit leaves ("Rientro da ..."). If they count too, only 7 trips change, 336 visits go to day 1 in place of 612, and Szeroka and Plac Nowy, five minutes apart, end on two different days. My advice: do not count them. Yes?
+2. **Most first days stay empty.** On 48 of the 70 routes the last day has no visit, so there is nothing to move. What would fill them is in the catalogue: one light place near the first bed, for those who land early. If you want it, tell me the form and the app reads it.
+
+**Two notes for the catalogue side**
+- `FORMATO.md`, "Flights", line "Return": add "moved to the first day, when they land early". And `car_free` is not only for «Su misura» any more.
+- **An older fault, still there with a landing at 23:00:** in `pl-cracovia-a-piedi`, take-off 7:00 or 9:00, the app drops the mine but keeps both trains to Wieliczka, with Via Szeroka between them. It is not from this change, which cures it for landings at 6, 10 and 15. I can correct it next, if you agree.
