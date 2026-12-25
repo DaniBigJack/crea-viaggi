@@ -21,7 +21,7 @@
       "days": [
         {
           "title": "Arrivo sulle isole",
-          "art": "arrivo",
+          "art": "porto",
           "base": "svolvaer",
           "kind": "arrival",
           "stops": [],
@@ -313,7 +313,7 @@
       "days": [
         {
           "title": "Arrivo a Tromsø",
-          "art": "arrivo",
+          "art": "porto",
           "base": "tromso",
           "kind": "arrival",
           "stops": []
@@ -563,7 +563,7 @@
       "days": [
         {
           "title": "Arrivo a Tromsø",
-          "art": "arrivo",
+          "art": "porto",
           "base": "tromso",
           "kind": "arrival",
           "stops": []
@@ -691,7 +691,7 @@
           "title": "La città dall'alto e la cattedrale",
           "art": "cattedrale",
           "base": "tromso",
-          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo. Dal 26 novembre al 15 gennaio il sole non sorge: la luce più bella è verso mezzogiorno.",
+          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo.",
           "stops": [
             {
               "block": "no-funivia-tromso",
@@ -794,7 +794,7 @@
           "title": "La città dall'alto e la cattedrale",
           "art": "cattedrale",
           "base": "tromso",
-          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo. Dal 26 novembre al 15 gennaio il sole non sorge: la luce più bella è verso mezzogiorno.",
+          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo.",
           "stops": [
             {
               "block": "no-funivia-tromso",
