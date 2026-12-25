@@ -738,7 +738,7 @@ const siCambia = () => window.CAMBIA && chiave() && VIAGGIO.pezzi && today() <= 
 const cambiaHTML = testo => siCambia() ? `<button class="btn sec" type="button" data-act="dettagli">${testo}</button>` : '';
 async function dettagliSheet() {
   try { if (!window.Dettagli) await script('dettagli.js'); } catch (e) { return toast('Non riesco ad aprire il modulo: controlla la connessione e riprova'); }
-  const { v, D, tempi, regole } = VIAGGIO.pezzi, route = Abbina.variante(D.routes.find(x => x.id === v.route), D, v.variante), a = Abbina.adatta(route, D, v.r, regole.matching) || Abbina.adatta(route, D, v.r, regole.matching, true), via = v.start <= realToday();
+  const { v, D, tempi, regole } = VIAGGIO.pezzi, com = Abbina.variante(D.routes.find(x => x.id === v.route), D, v.variante), route = v.scambi ? Scambi.scambiato(com, D, v, tempi, regole) : com, a = Abbina.adatta(route, D, v.r, regole.matching) || Abbina.adatta(route, D, v.r, regole.matching, true), via = v.start <= realToday();
   const p = {
     route, D, tempi, regole, days: a.days, tolte: a.tolte, r: v.r, ora: v, chi: { persone: v.persone, citta: v.citta || 'altra' },
     // Il giorno di adesso va sempre bene. A viaggio cominciato si cambia solo il ritorno

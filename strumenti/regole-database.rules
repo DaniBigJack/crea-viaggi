@@ -33,7 +33,12 @@ service cloud.firestore {
         && (!('citta' in d) || nome(d.citta))
         && (!('flessibile' in d) || d.flessibile == true)
         && (!('voli' in d) || voli(d.voli))
-        && (!('variante' in d) || nome(d.variante));
+        && (!('variante' in d) || nome(d.variante))
+        && (!('scambi' in d) || scambi(d.scambi));
+    }
+    // Le tappe cambiate con «Su misura»: al massimo due, scritte come "g3-luogo-vecchio-luogo-nuovo", separate da ~
+    function scambi(x) {
+      return x is string && x.size() <= 200 && x.matches('^g[0-9]{1,2}(-[a-z0-9]+)+(~g[0-9]{1,2}(-[a-z0-9]+)+)?$');
     }
     // Gli orari dei voli scritti da chi viaggia: solo date e ore, mai numeri di volo o codici di prenotazione
     function volo(x) {
@@ -52,7 +57,7 @@ service cloud.firestore {
       return prova.quando == request.time && impronta(prova.chiave) == giusta;
     }
     function viaggio(d) {
-      return d.keys().hasOnly(['dest', 'route', 'start', 'r', 'persone', 'citta', 'flessibile', 'voli', 'variante', 'impronta', 'creato', 'aperto', 'scade'])
+      return d.keys().hasOnly(['dest', 'route', 'start', 'r', 'persone', 'citta', 'flessibile', 'voli', 'variante', 'scambi', 'impronta', 'creato', 'aperto', 'scade'])
         && dettagli(d)
         && nome(d.dest) && nome(d.route)
         && giorno(d.start)

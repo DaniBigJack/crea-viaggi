@@ -20,6 +20,7 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 - **"Manda a chi viene con te"** sends `#apri-<route>.<answers>[.<variant>]`: the friend sees the same trip with the same answers, and can put their own back ("Rimetti com'era"). Nothing is saved in the database.
 - The preview asks the last details (`dettagli.js`): day of arrival, how many (1 to 12), city (a key of `CITTA`), flight times. All but the day may be missing. For far destinations people leave Italy one or two days before day 1 (`anticipo()`, `partenza()` in `componi.js`; `leave_before` of the destination, or the time difference).
 - If the month asked is the current one, the dates of next year are offered too (`partenze()`). The date proposed is a Saturday at least two weeks away.
+- **«Su misura»** (switched off, `SU_MISURA` in `config.js`): on the preview, people tap what they like and at most two places change for others of the same beds. `scambi.js` lists the allowed swaps (middle days without trains or ferries, daytime visits, same month, no harder, no booking, weather or closing days, timetable and driving almost the same, places named in the texts stay) and `applica()` checks every one again. With a service address the AI (`servizio/`) says which it prefers; it writes no text. Saved as `scambi` ("g4-old-new", two with `~`), also in the link of a proposal; if the catalogue changes and a swap no longer holds, the old place comes back. Test: `prova-scambi.js`.
 
 ## 2. All the places
 
@@ -28,6 +29,7 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 - `#mete`: every destination, a tap on a month leaves only what can be done then. `#mete-<destination>`: its trips. `#scheda-<route>`: the trip, on the same page as from the proposals (`viaggio()` in `crea.js`).
 - The answers of the person are not touched: `guarda()` uses answers that fit the trip and puts the real ones back (`vere`) when the page is left. In `?daniele` a trip created from there has those answers, which are not what the person said.
 - `#apri-<route>` opens a trip from outside (for the pages for Google).
+- **Said before the choice, on the same trip page:** how little daylight there is (`pocoSole()` in `crea.js`: among the beds, the one with the fewest hours on the 15th, when under 8) and, in the box "Da sapere a <mese>", the lines of `good_to_know` that hold only in some months and fit this route and month (`stagione()`, same `vale()` as the created trip). Open when they are three or fewer.
 
 ## 3. From the catalogue to a trip
 
