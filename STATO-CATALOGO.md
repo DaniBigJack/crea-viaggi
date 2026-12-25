@@ -1008,13 +1008,13 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 
 Five smaller requests are in the section about New Zealand.
 
-## Turkish coast (`turchia-licia`): 25 places, two routes, book and games ready, not online
+## Turkish coast (`turchia-licia`): 25 places, two routes, book and games ready, NOT ONLINE YET
 
-Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **Not in `indice.json`: the owner has not clearly said yes to putting it online. Ask once, when everything is ready.**
+Branch `claude/determined-goodall-7k46eo`, with the id already in `indice.json` and everything built. **Not on main.** The owner said yes on 25 December 2026 ("Publish when ready", then "Pass on my yes"), but the push to main was stopped by the safety check of the chat: it needs their word in that chat. Left to do: fetch main (if it moved: merge, build and test again), push to main, check the live site, correct this line and the title. Once online, routes, their airports and their number of days do not change: see `retired` in FORMATO.md.
 
 **Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. The app calculates **about 70 euros a day each for two people**, by bus and in simple pensions.
 
-**Ready:** 25 places with photo, 3 drafts, 16 rides, map, driving times, 12 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (25 chapters), games (32 questions, 27 facts, 31 missions, bingo). **The validator refuses nothing.** Only the owner's yes is missing.
+**Ready:** 25 places with photo, 3 drafts, 16 rides, map, driving times, 12 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (25 chapters), games (32 questions, 27 facts, 31 missions, bingo). **The validator refuses nothing.**
 
 | Route | Days | Months | Nights |
 |---|---|---|---|
@@ -1025,7 +1025,7 @@ Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **Not in `indice.js
 - **Changed from the plan:** the 5 day route starts in Cirali and ends in Antalya. The other way round, a late landing lost the bus to Phaselis and an early flight home left Cirali at night. Its effort is 2, not 1: Olympos, Yanartas and Phaselis are effort 2.
 - July and August are out: too hot, rooms 40 to 60% dearer. No hire car (`public`).
 
-**Tests, 25 December 2026, on a copy outside the repository** with the id in `indice.json`, the real book and games and the main of that day (ead11d4): `prova-abbina` 32, `prova-componi` 175, `prova-costi` 18, `prova-voli '^tr-'` 74 (the other destinations' flights not run: nothing of theirs changed), `prova-pagine` 54, `prova-google` 34, `prova-trasloco` 27, `prova-vecchi` 4, `prova-scambi` 16, all green. Looked at in 390 x 844 on the 8 day trip: programme, places, games menu, cover and first chapters of the book. `prova-regole` needs the database emulator: not run.
+**Tests, 25 December 2026, before publishing, with main f98eba6 inside:** `prova-abbina`, `prova-componi`, `prova-costi`, `prova-voli` (all destinations, in four parts), `prova-pagine`, `prova-google`, `prova-trasloco`, `prova-vecchi`, `prova-scambi`: all green. Both trips looked at in 390 x 844. `prova-regole` needs the database emulator: not run. **Second check of the facts, the same day:** times and fares of the 16 rides and the ticket prices compared again with their pages: all the same. The overview chat had announced its own second check on `claude/turchia-controllo`, a branch that is not on the server: if it brings corrections, they go in as usual.
 
 **The 3 drafts miss only a photo:** `tr-teatro-kas` (in `waiting` on day 3 of the long route), `tr-mercato-fethiye`, `tr-cammino-kabak`. The 12 day walking route needs the last one. Its ride `tr-bus-fethiye-faralya` was taken out, because the validator refuses it: it is complete in commit c84a986, `collegamenti.json`. `tr-patara-spiaggia`, `tr-saklikent` and `tr-tlos` are ready since 25 December 2026, but in no route yet.
 
@@ -1062,6 +1062,6 @@ Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **Not in `indice.js
 
 **Sites opened for us, do not ask again:** batiantalyatur.com.tr, flickr, live.staticflickr.com, router.project-osrm.org, turkishmuseums.com, antalya/mugla/kvmgm/s3.ktb.gov.tr, lycian-way.com, cultureroutesinturkey.com, turkeytravelplanner.com (one page every 10 seconds; food, phrases, holidays, tips), kekovaboattour.com, fethiyetours.com, kasturlari.com, batinboat.com, unsplash.com. Closed: Wikipedia, Wikivoyage, timeanddate, the pages with bed prices. goturkiye.com answers 403 to programs and whc.unesco.org has a check against robots. One euro is 55 lira.
 
-**Asks other files:** message 46 in the mailbox: `ktb.gov.tr` and `muze.gov.tr` in `official_domains`, not done yet. The prefix `tr-` in `prova-voli` is done.
+**Asks other files:** nothing any more: `ktb.gov.tr` and `muze.gov.tr` are in `official_domains`, and the prefix `tr-` is in `prova-voli`.
 
-**Next:** 1. the owner's yes to put it online; 2. then `indice.json`, `foto-leggere.py` (25 new light copies), `build.ps1`, all the tests, a message in the mailbox, main; 3. the second page for the feast; 4. photos for the three drafts, then the 12 day route.
+**Next:** 1. the second page for the feast (`vakithesaplama.diyanet.gov.tr`, the official calendar, has to be opened in the environment: asked, not answered yet); 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. the neighbour countries on the map (`strumenti/mappa-vicini.js`): Greek islands, not done.
