@@ -1237,7 +1237,7 @@ Corrected, the most serious first:
 
 **Tests of the second check, 25 December 2026, `main` 55dfbf7 merged, id in `indice.json`:** `build.ps1` with nothing refused; `prova-componi.js` alone 176 of 176; `prova-abbina.js` 32 of 32; `prova-voli.js` 138 of 138; `prova-costi.js` 18 of 18; `prova-pagine.js` 57 of 57; `prova-google.js` 34 of 34; `prova-trasloco.js` 27 of 27; `prova-vecchi.js` 4 of 4; `prova-scambi.js` 16 of 16. The four routes at 390x844 in each of their months (29 trips, five pages each): no error, nothing wider than the screen. Looked at: the first screen of all 29; the PDF of the valley route in October, all ten pages (the one of the winter route was made, not read); the programme of both in dark mode; the book up to chapter IV, light and dark; the map. All 26 photos looked at, ten Flickr licences read again. Not looked at: a real phone, the live interactive map.
 
-## Thailand without a car (`thailandia`): on branch `claude/thailandia`, not published
+## Thailand without a car (`thailandia`): online since 25 December 2026
 
 25 December 2026. **30 ready places with photo, 12 drafts, 17 rides, 5 routes, all by train, bus, van and boat, from and to Bangkok (BKK).** Made for the searches with a low budget and warm weather from November to March. No elephants, no animal shows, no captive tigers, no domestic flights.
 
