@@ -877,34 +877,37 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 
 Five smaller requests are in the section about New Zealand.
 
-## Turkish coast (`turchia-licia`): 22 places, two routes ready, book and games missing, not online
+## Turkish coast (`turchia-licia`): 25 places, two routes, book and games ready, not online
 
 Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **Not in `indice.json`: the owner has not clearly said yes to putting it online. Ask once, when everything is ready.**
 
 **Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. The app calculates **about 70 euros a day each for two people**, by bus and in simple pensions.
 
-**Ready:** 22 places with photo, 6 drafts, 14 rides, map, driving times, 8 day drawings, climate, beds, prices, holidays, suitcase, phrases. The validator refuses only two missing files: `extra.json` and `libro.json`.
+**Ready:** 25 places with photo, 3 drafts, 16 rides, map, driving times, 12 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (25 chapters), games (32 questions, 27 facts, 31 missions, bingo). **The validator refuses nothing.** Only the owner's yes is missing.
 
 | Route | Days | Months | Nights |
 |---|---|---|---|
 | `tr-costa-licia` (the main one), with the variant `dalaman` for the flight home | 8 | May, June, September, October | Cirali 2, Kas 2, Fethiye 2, Antalya 1 |
 | `tr-cirali-e-antalya` | 5 | the same | Cirali 2, Antalya 2 |
-| Coast and stretches of the Lycian Way, **to write** | 12 | May, October | Antalya 1, Cirali 3, Kas 3, Fethiye 3, Antalya 1 |
+| Coast and stretches of the Lycian Way, **waits for a photo of `tr-cammino-kabak`** | 12 | May, October | Antalya 1, Cirali 3, Kas 3, Fethiye 3, Antalya 1 |
 
 - **Changed from the plan:** the 5 day route starts in Cirali and ends in Antalya. The other way round, a late landing lost the bus to Phaselis and an early flight home left Cirali at night. Its effort is 2, not 1: Olympos, Yanartas and Phaselis are effort 2.
 - July and August are out: too hot, rooms 40 to 60% dearer. No hire car (`public`).
 
-**Tests, 25 December 2026, on a copy outside the repository** with the id in `indice.json` and a stand-in book and games: `prova-abbina` 32, `prova-componi` 175, `prova-costi` 18, `prova-voli '^tr-'` 74, `prova-pagine` 53, `prova-google` 34, `prova-trasloco` 27, `prova-vecchi` 4, all green. Trip pages looked at in 390 x 844. **Do it all again** with the real book and games. `prova-regole` needs the database emulator: not run.
+**Tests, 25 December 2026, on a copy outside the repository** with the id in `indice.json`, the real book and games and the main of that day (ead11d4): `prova-abbina` 32, `prova-componi` 175, `prova-costi` 18, `prova-voli '^tr-'` 74 (the other destinations' flights not run: nothing of theirs changed), `prova-pagine` 54, `prova-google` 34, `prova-trasloco` 27, `prova-vecchi` 4, `prova-scambi` 16, all green. Looked at in 390 x 844 on the 8 day trip: programme, places, games menu, cover and first chapters of the book. `prova-regole` needs the database emulator: not run.
 
-**The 6 drafts miss only a photo:** `tr-teatro-kas` (in `waiting` on day 3 of the long route), `tr-patara-spiaggia`, `tr-mercato-fethiye`, `tr-saklikent`, `tr-tlos`, `tr-cammino-kabak`. The 12 day walking route needs the last one. Three rides end at drafts and were taken out, because the validator refuses them: `tr-bus-kas-saklikent`, `tr-bus-fethiye-saklikent`, `tr-bus-fethiye-faralya`. They are complete in commit c84a986, `collegamenti.json`: put each one back with its place.
+**The 3 drafts miss only a photo:** `tr-teatro-kas` (in `waiting` on day 3 of the long route), `tr-mercato-fethiye`, `tr-cammino-kabak`. The 12 day walking route needs the last one. Its ride `tr-bus-fethiye-faralya` was taken out, because the validator refuses it: it is complete in commit c84a986, `collegamenti.json`. `tr-patara-spiaggia`, `tr-saklikent` and `tr-tlos` are ready since 25 December 2026, but in no route yet.
 
-**Photos.** All from Flickr, licence read on the page of each photo, every picture looked at.
+**Book and games:** every chapter was written from pages opened again on 25 December 2026, the `sources` of its place, so `checked` is true. The page of the foreign ministry says not to drink tap water, lycian-way.com says that it is safe: we follow the ministry, and no game says otherwise.
+
+**Photos.** From Flickr and, for Patara beach, Saklikent and Tlos, from Unsplash. Licence read on the page of each photo, every picture looked at.
 - What worked: a web search on flickr.com in `extended` mode with the words "Some rights reserved", then the albums of the people found.
 - **Share freely:** Fredi Bach (Kas, Oludeniz, Olympos 2014: hundreds, many not looked at, albums 72157648483142217, 72157648889272842, 72157648496518939), Carole Raddato (ruins), Caleb Maclennan (Myra, Olympos), Jorge Franganillo (Fethiye, Kayakoy), Sharon Hahn Darlin (Fethiye). Serhan Sevim: some photos yes, some no.
 - About 290 photo pages opened. All rights reserved or NC: nearly every photographer on the first page of the tags likya, lycian, lycianway, kas, patara, kekova, tlos, letoon, demre, oludeniz, kayakoy, saklikentgorge, babadag, cirali. Do not open them again.
 - The Fethiye market photo of Sharon Hahn Darlin shows the **Friday** market: not used.
 - `kekova` is black and white with a coloured boat: the sarcophagus in the water is behind it. Change it if a better one is found.
-- **Unsplash:** opened in the environment on 25 December 2026. A program gets a check against robots (`/.within.website`): not got around, do not use `curl` there. Its robots.txt also shuts out ClaudeBot and Claude-SearchBot, but not Claude-User, so a **new** chat may try one photo page with the web reader; if it is refused, leave it.
+- **Unsplash works with the web reader** (25 December 2026: search pages `/s/photos/<words>` and photo pages; its robots.txt allows both, only `/photos/*/download` is shut), and the picture files come from images.unsplash.com, whose robots.txt allows everything. Still no `curl` on unsplash.com itself. Searched without success: kabak, faralya, butterfly valley, lycian way, likya yolu, antiphellos, theatre of Kas. Photo 9WJwL2AgXiA shows dried vegetables in Fethiye, but not which market: not used. HHsZb1pYUC4 says only "Turkey, Lycian Way", not which stretch: not used.
+- The three albums of Fredi Bach have only generic titles ("Kas 2014"), and show at most 50 photos each: no title names a missing place. The pictures themselves were not looked at one by one.
 
 **Not known, or weak**
 - Beds in Cirali: the weak point of the price. One hotel asks 170 euros (page without a year); the figure is 51.
@@ -920,7 +923,7 @@ Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **Not in `indice.js
 - Our estimates: length of visits, last start, the waiting added to the rides. The help for the pronunciation is ours, from the rules of turkeytravelplanner.com.
 - `before_min` and a bed near the airport: not known.
 
-**Holidays:** the feast of the sacrifice, 15 to 19 May 2027, has `avoid`. The dates of the religious feasts come from two pages of the same site (turkeytravelplanner.com): a second, independent page is still to be found. 19 May is a national holiday every year: after 2027 it needs its own line.
+**Holidays:** the feast of the sacrifice, 15 to 19 May 2027, has `avoid`. The dates of the religious feasts come from two pages of the same site (turkeytravelplanner.com): a second, independent page is still to be found. A web search on 25 December 2026 gave the same days from several Turkish newspapers, but none of those pages opens here (cnnturk.com, dunya.com, turkgun.com, officeholidays.com, vakithesaplama.diyanet.gov.tr are closed), so they are not among the sources. 19 May is a national holiday every year: after 2027 it needs its own line.
 
 **Decided:** Cirali stays in the 8 day route (two independent pages agree on the bus to Kas). The Antalya Museum stays out: closed at least until 1 May 2027. No boat trip to Kastellorizo in a route.
 
@@ -930,4 +933,4 @@ Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **Not in `indice.js
 
 **Asks other files:** message 46 in the mailbox: `ktb.gov.tr` and `muze.gov.tr` in `official_domains`, not done yet. The prefix `tr-` in `prova-voli` is done.
 
-**Next:** 1. the story book and the games; 2. the 12 day walking route, only if `tr-cammino-kabak` gets a photo; 3. the last checks, light copies of the photos, a message in the mailbox; 4. the owner's yes to put it online.
+**Next:** 1. the owner's yes to put it online; 2. then `indice.json`, `foto-leggere.py` (25 new light copies), `build.ps1`, all the tests, a message in the mailbox, main; 3. the second page for the feast; 4. photos for the three drafts, then the 12 day route.
