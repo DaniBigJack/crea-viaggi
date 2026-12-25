@@ -45,6 +45,51 @@ const tappe = r => r.days.map(d => (d.stops || []).map(s => s.block || s.link).j
   console.log(`      ${percorsi} percorsi, ${cambiati.size} con almeno un cambio possibile: ${[...cambiati].join(', ')}`);
   prova(`ogni cambio proposto rispetta le regole (${quanti} controlli)`, !guai.size && quanti > 0, [...guai]);
 
+  // Il piano B, il titolo del giorno e i viaggi senza auto. Si parte da un cambio che si può fare (un luogo di prova identico accanto a una
+  // tappa vera) e si tocca una cosa alla volta, così le prove non dipendono da quali luoghi ci sono oggi nel catalogo
+  let caso = null;
+  for (const dest of cat.destinazioni) {
+    if (caso) break;
+    const [D, tempi] = await Promise.all([A.completa(leggi, dest.id), leggi(dest.id + '/tempi.json')]);
+    for (const route of D.routes.filter(y => y.vehicle !== 'public')) {
+      for (let i = 1; !caso && i < route.days.length - 1; i++) for (const s of route.days[i].stops) {
+        const via = D.blocks[s.block], k = via ? tempi.points.indexOf(via.id) : -1, prima = route.days[i].stops;
+        if (caso || k < 0 || route.days[i].plan_b || prima.length < 2 || prima.some(x => x.link)) continue;
+        const L2 = [route.days[i - 1].base, ...prima.map(x => x.block), route.days[i].base], n = z => tempi.points.indexOf(z);
+        if (L2.slice(1).some((z, j) => z !== L2[j] && !(tempi.min[n(L2[j])]?.[n(z)] <= L.local_min))) continue;   // tutto vicino: serve alla prova senza auto
+        const gemello = { ...via, id: 'prova-gemello', name: 'Zzz', photo: 'zzz', months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], car_free: undefined };
+        for (const f of ['weather', 'optional', 'closed_days', 'closed_dates', 'book_ahead', 'guide', 'book_days_before', 'book_opens_days', 'pickup']) delete gemello[f];
+        const conUno = m => m && [...m.map(riga => [...riga, riga[k]]), [...m[k], 0]];
+        const t = { points: [...tempi.points, gemello.id], min: conUno(tempi.min), km: conUno(tempi.km) };
+        const r = { mese: route.months[0], giorni: route.days.length, budget: 2, clima: 1, selvaggio: route.wild, fatica: 5 };
+        // giorno: cosa cambiare in quel giorno; luogo e nuovo: nella tappa vera e nel gemello; altri: i percorsi della destinazione; via: in tutto il percorso
+        const si = ({ giorno = {}, luogo = {}, nuovo = {}, altri, percorso = {} } = {}) => S.opzioni(
+          { ...route, ...percorso, days: route.days.map((x, j) => j === i ? { ...x, ...giorno } : x) },
+          { ...D, routes: altri || D.routes, blocks: { ...D.blocks, [via.id]: { ...via, ...luogo }, [gemello.id]: { ...gemello, ...nuovo } } },
+          r, t, cat.regole).some(o => o.giorno === i && o.via === via.id && o.metti === gemello.id);
+        if (si()) caso = { si, via, gemello, route, i };
+      }
+    }
+  }
+  prova('c\'è una tappa su cui provare piano B e viaggi senza auto', !!caso);
+  if (caso) {
+    const { si, via, gemello, route, i } = caso, torre = { text: (via.text || '') + ' Si sale sulla torre.' }, chiusa = 'Se la torre è chiusa si guarda da fuori.';
+    prova('piano B che parla d\'altro: la tappa si può cambiare', si({ giorno: { plan_b: 'Con la pioggia si parte un po\' più tardi.' } }));
+    prova('  che ne fa il nome, o ne dice una cosa («la torre»): resta', !si({ giorno: { plan_b: `Con la pioggia si salta ${via.name}.` } }) && !si({ giorno: { plan_b: chiusa }, luogo: torre, nuovo: torre }));
+    prova('  con una tappa sola in quel giorno: resta', !si({ giorno: { plan_b: 'Con la pioggia si parte un po\' più tardi.', stops: route.days[i].stops.filter(x => x.block === via.id) } }));
+    prova('  dipende dal tempo: resta, anche se il catalogo la dà per cambiabile', !si({ luogo: { weather: true }, giorno: { swappable: [via.id] } }));
+    prova('  swappable nel catalogo vale più delle parole', si({ giorno: { plan_b: chiusa, swappable: [via.id] }, luogo: torre, nuovo: torre }) && !si({ giorno: { swappable: [] } }));
+    prova('titolo che descrive il luogo: quello nuovo deve essere lo stesso genere di cosa', !si({ giorno: { title: 'La torre di mattina' }, luogo: torre, nuovo: { text: '' } }) && si({ giorno: { title: 'La torre di mattina' }, luogo: torre, nuovo: torre }));
+    const senzaAuto = { percorso: { vehicle: 'public' }, giorno: { vehicle: undefined } };
+    prova('senza auto: un luogo vicino in auto non basta', !si({ ...senzaAuto, altri: [] }));
+    prova('  con car_free nel catalogo sì', si({ ...senzaAuto, altri: [], nuovo: { car_free: true } }));
+    const visitato = [{ vehicle: 'public', days: [{ base: gemello.base, stops: [{ block: gemello.id }] }] }];
+    prova('  o se un percorso senza auto lo visita già da quel paese', si({ ...senzaAuto, altri: visitato }) && !si({ ...senzaAuto, altri: visitato, nuovo: { car_free: false } }));
+  }
+  const G = C.guida([{ base: 'b', programma: [{ l: { from: 'a', to: 'b' } }] }, { base: 'b', programma: [{ b: { id: 'c' } }] }], { airport: 'a', vehicle: 'car' }, { blocks: {}, bases: {} },
+    { points: ['a', 'b', 'c'], min: [[0, 90, 90], [90, 0, 20], [90, 20, 0]], km: [[0, 90, 90], [90, 0, 20], [90, 20, 0]] }, L.local_min);
+  prova('  e si sa quando in un viaggio in auto l\'auto è rimasta al porto', G[1].lasciata === true && G[1].min === 0, G);
+
   // Il viaggio creato: la tappa cambiata c'è davvero, con gli stessi controlli di un viaggio normale
   const male = [];
   for (const { o, D, r, extra, libro, tempi, route, variante } of tutti) {

@@ -84,7 +84,7 @@
         pos = z;
       }
       if (d.base) vai(d.base); else if (i === giorni.length - 1) vai(route.airport_out || route.airport);
-      return { ...g, h: g.modo === 'public' ? 0 : Math.max(d.drive_h || 0, g.min / 60), fine: pos };
+      return { ...g, h: g.modo === 'public' ? 0 : Math.max(d.drive_h || 0, g.min / 60), fine: pos, lasciata: !!auto };   // lasciata: l'auto è rimasta a una stazione o a un porto
     });
   }
 
@@ -105,6 +105,7 @@
 
   // Il costo a parole, uguale nell'anteprima, nel viaggio e nel PDF. route e days: il percorso già prezzato e i giorni veri, che con i voli possono essere uno in più o in meno.
   // null se manca un prezzo: non si indovina
+  // Chi non guida: i mezzi di ogni giorno. In una città sono autobus e metro; dove anche le corse lunghe sono nella tessera (cost_eur 0) sono tutti
   const PARTI = { noleggio: 'Auto a noleggio', strada: 'Carburante, pedaggi e parcheggi', letti: 'Letti', cibo: 'Cibo', biglietti: 'Ingressi e biglietti' };
   function costo(route, days, D, m, n, K) {
     const eur = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €', cose = days.flatMap(d => d.programma).map(x => x.b || x.l).filter(Boolean);
@@ -112,7 +113,7 @@
     const [anno, quando] = x.data.split('-'), senza = cose.some(y => y.cost_eur == null), voi = n === 1 ? 'una persona' : n + ' persone';
     return {
       giorno: `Circa ${eur(x.giorno)} al giorno a persona`, tutto: `In tutto circa ${eur(x.persona)}${n > 1 ? ` a testa, ${eur(x.tutti)} per ${voi}` : ''}, senza il volo.`,
-      parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? 'Autobus e metro in città' : PARTI[k], eur(v)]),
+      parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? cose.some(y => y.by && y.cost_eur === 0 && !y.takes_car) ? 'Mezzi pubblici, con la tessera' : 'Autobus e metro in città' : PARTI[k], eur(v)]),
       nota: `Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno. Non ci sono l'assicurazione di viaggio e gli acquisti${senza ? ', e i biglietti con il prezzo da verificare' : ''}.`
     };
   }
@@ -129,6 +130,8 @@
 
   // Se la nota dice già il prezzo (o "compreso nel biglietto") non si ripete
   const prezzo = x => x.cost_note && (!x.cost_eur || x.cost_note.includes(euro(x.cost_eur))) ? x.cost_note : [x.cost_eur ? `Circa ${euro(x.cost_eur < 10 ? x.cost_eur : Math.round(x.cost_eur))} a persona.` : x.cost_eur === 0 && 'Gratis.', x.cost_note].filter(Boolean).join(' ');
+  // Il biglietto di una corsa in due parole. Zero euro vuol dire gratis su un traghetto che porta l'auto; su un autobus è compreso in qualcos'altro (la tessera di un giorno), e lo dice la prima frase della nota
+  const biglietto = l => l.cost_eur == null ? 'prezzo da verificare' : l.cost_eur ? '~' + l.cost_eur.toLocaleString('it-IT') + ' €' : l.takes_car ? 'gratis per i passeggeri, l\'auto si paga a parte' : l.cost_note ? l.cost_note.replace(/[.!?](\s.*)?$/s, '').replace(/^./, c => c.toLowerCase()) : 'gratis';
   // chiuso: "il lunedì" o "il 25 dicembre", se in questa data il posto è chiuso (voli.js). Negli altri giorni si dice solo quando chiude
   function tappa({ b, at, chiuso }, D, fermo, quel) {
     const w = b.walk, chiude = !chiuso && O.chiusure(b, quel), info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b), chiude && chiude + '.'].filter(Boolean).join(' ');
@@ -346,6 +349,6 @@
     return null;
   }
 
-  const api = { componi, periodi, vale, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
+  const api = { componi, periodi, vale, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, biglietto, guidaTesto, anticipo, partenza, cercaVoli };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);

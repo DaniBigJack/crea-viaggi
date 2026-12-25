@@ -803,6 +803,8 @@ In the four routes the button now appears for every answer tried. The six others
 
 **Photos**: all from Flickr, licence read on the page of each photo: `rambla-castro` and `san-juan-rambla` (Javier Sanchez Portero, 2008), `montana-amarilla` (Jose Mesa, 2007), `la-encantadora` (Guillaume Baviere, 2018) CC BY-SA 2.0, `la-caldera` (Around Tenerife, 2016) CC BY 2.0. `la-encantadora`: the caption says only "leaving Vallehermoso"; the place was recognised by the lake and the curved dam. `san-juan-rambla` shows Las Aguas, and the text says so.
 
+**Second check, 25 December 2026, by the coordinating chat:** the five texts compared again with the pages of tenerifeon.es, webtenerife.co.uk and lagomera.travel: they agree. La Caldera is free and without booking for normal visitors (only groups book). The five photos looked at: right place, clear. The drawing `scogliere` (with puffins) became `falesie` in the Canaries (`es-los-gigantes`) and in New Zealand (4 places, their plates, 6 days).
+
 **Looked at and left out:** Agua García (Tacoronte: a very good one, easy forest path, bus 054 from La Laguna; only a free photo is missing), Chorros de Epina and El Socorro beach (no free photo), Adeje old town (photos only of painted walls), San Marcos beach (pollution, closed), El Bollullo (falling rocks, surf), Camino de las Pencas (closed), Casa del Vino (closed on Mondays).
 
 ## Mexico, Yucatán (`messico-yucatan`): online, 30 places and 4 trips
@@ -946,13 +948,16 @@ Corrected, the most serious first:
 
 | Still open | Why, and what the text says |
 |---|---|
-| Hours of the SKA1 train | The site of Koleje Małopolskie is closed to this network. The times in the programme are called indicative; buses 209, 300, 902 and 304, or a taxi, are the other way |
+| Hours of the SKA1 train | **Read on 25 December 2026** (PDF of Koleje Małopolskie, valid 13 December 2026 to 13 March 2027): every half hour from 6:17 to 22:17 from the airport, first 4:17, last 23:17 and 0:57; to the airport first 3:06 and 4:36, last 23:36; about half of the trains on 24 and 25 December. Airport to the centre 17 minutes, centre to the mine 23. **To read again in the middle of March 2027.** No `runs` / `runs_back` for now: the hours are read for three months only and the ride is offered all year |
 | Price and hours of the Wieliczka mine | They depend on the day, `api.kopalnia.pl` not opened. The last price seen was 143 zloty (Wikivoyage, November 2025): about 8 euros a day more on the 4 day route |
 | Buses to the valleys, price of the taxi | The park names the stops (`/cep-koscieliska`, `/turystyka-piesza`, trail page of the Chochołowska). No timetable read |
-| Is Villa Koliba closed for works? | Two more wide searches: no page says open or closed. It stays a stop from outside only, and the cover of the winter route |
+| Is Villa Koliba closed for works? | **No, it is open** (muzeumtatrzanskie.pl, 25 December 2026): closed on Tuesdays, 24 to 26 December, 1 and 6 January; 28 zloty. The texts say it now. The stop stays from the street, so there is no closing key |
 | Szwagropol after 10 January 2027 | The two buses we use run every day on the timetable read, which ends there. The text says it |
 | Castle on 26 December, 1 and 6 January | Not on the pages that opened today: "to be checked". 24 and 25 December closed: read |
 | Tower of St Mary's, hours of huts, tea house, wooden church, stalls, price of the cemetery | Not read, or two sources disagree (tower: May or June) |
+| Fare to the mine | The price goes by kilometres: 7.50 zloty up to 15 km, 9.50 up to 20 (tariff from 13 December 2026). The kilometres were not read: we count 9.50 |
+
+**Corrected on 25 December 2026 with the sites that had just opened:** Old Synagogue and Barbican cost 22 zloty on the museum's own page (we had 18, from the city page); the synagogue is closed also on 6 January and Easter Sunday; Barbican, walls and town hall tower are closed now. The numbers of the embassy and of the honorary consulate are the same as on ambvarsavia.esteri.it. `www.zakopane.pl` is still closed to our network (without www it sends there).
 
 **New keys:** `closed_dates` 25 December on the mine; `before` on Easter (shops and Szwagropol buses). No key on the Old Synagogue: it is worth the stop from outside, so 31 December, 1 January and the second Thursday of the month stay in its warning. No `before` on Christmas: no page read says when shops close on the 24th.
 

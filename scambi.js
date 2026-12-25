@@ -25,11 +25,43 @@
   const TEMI = { cascata: /cascat/, spiaggia: /spiagg/, mare: /\bmar[ei]\b|\bcost[ae]\b/, tempio: /templ|tempi[oi]/, castello: /castell/, lago: /\b(lago|laghi)\b/, vulcano: /vulcan/, ghiacciaio: /ghiacci/, canyon: /canyon|\bgol[ae]\b/, terme: /\bterm[ae]\b/, grotta: /grott/, maya: /\bmaya\b/, animali: /balen|animal|foch|pinguin|delfin/, villaggio: /villagg|\bpaes[ei]\b/, citta: /\bcitta\b/ };
 
   const piano = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  // Di che cosa può parlare un testo senza fare il nome del luogo («la torre», «i villaggi», «la barca»).
+  // Si cerca nel testo del giorno e nella scheda del luogo (categoria, nome, descrizione): se c'è in tutti e due, parlano di lui
+  const COSE = [/spiagg/, /\bmare\b|\bcost[ae]\b|\bbarc|\bbattell|\bnav[ei]\b|crocier|traghett|\bkayak/, /villagg|\bpaes[ei]\b|\bborg[oh]/, /\bcitta\b/, /muse[oi]|acquari/, /chies[ae]|cattedral|basilic/,
+    /\btempl|\btempi[oi]\b|santuari/, /castell|palazz/, /\btorr[ei]\b/, /\bpont[ei]\b/, /cascat/, /\b(lago|laghi)\b/, /fiord/, /ghiacciai/, /vulcan|crater/, /giardin|\bparc[oh]/, /\bbosc|forest|giungl/,
+    /sentier|cammin|passeggiat|\bsalit[ae]\b|escursion|trekk/, /funivi|telefer|skylift|cabinovi|seggiovi/, /\bcim[ae]\b|\bvett[ae]\b|belveder|panoram/, /mercat|\bsouk/, /\bport[oi]\b/,
+    /pinguin|balen|delfin|\bfoch|animal/, /\bterm[ae]\b/, /grott/, /canyon|\bgol[ae]\b/, /cenot/, /desert|\bdun[ae]\b/, /\bisol[ae]\b/, /rorbu/, /vichingh/, /\bstud[ij]/, /finisce la strada|fine della strada/];
   // Parole che da sole non dicono quale luogo è
   const COMUNI = new Set('cascata cascate spiaggia spiagge monte monti lago laghi canyon parco citta centro vecchia vecchio grotta grotte isola isole valle gole museo tempio castello porto strada giro punta capo nazionale sentiero villaggio paese terme fiume ponte chiesa'.split(' '));
   const parole = s => piano(s).split(/[^a-z0-9]+/).filter(w => w.length > 3 && !COMUNI.has(w));
+  // Il testo fa il nome del luogo: una parola del nome, o il nome intero prima della virgola (così si trova anche «Å»)
+  function nomina(testo, b) {
+    const t = new Set(parole(testo));
+    if (parole(b.name).some(w => t.has(w))) return true;
+    const nome = b.name.split(/[,:(]/)[0].trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^\\p{L}])' + nome + '($|[^\\p{L}])', 'u').test(testo || '');
+  }
+  const scheda = b => piano([b.category, b.name, b.text].join(' '));
+  // Le cose di cui il testo parla e che quel luogo è o ha
+  const parlaDi = (testo, b) => { const t = piano(testo), s = scheda(b); return COSE.filter(c => c.test(t) && c.test(s)); };
+  // Parole di un titolo che non dicono di quale luogo parla, e le altre senza l'ultima lettera (pietra e pietre)
+  const VUOTE = new Set('che con del dal tra per poi una uno gli sul nel dei dove come piu ancora delle della dell dalla dallo alla allo alle agli nell nella all degl dentro chi fino verso vicino giorno giornata ritorno prima primo dopo ultimo mezza tutto altro solo anche quasi sera mattina notte'.split(' '));
+  const radici = s => piano(s).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !VUOTE.has(w)).map(w => w.length > 4 ? w.slice(0, -1) : w);
   // I testi sono scritti per il percorso com'è: se nominano il luogo, toglierlo li farebbe mentire
-  const nominato = (route, b) => { const t = new Set(parole([route.name, route.text, ...route.days.flatMap(d => [d.title, d.plan_b])].join(' '))); return parole(b.name).some(w => t.has(w)); };
+  const nominato = (route, b) => nomina([route.name, route.text, ...route.days.flatMap(d => [d.title, d.plan_b])].join(' '), b);
+  // Le tappe a cui il piano B serve restano. Si capisce dalle parole: se il giorno ha una tappa sola, è di quella che parla
+  const servePianoB = (d, b) => !!d.plan_b && (d.stops.length === 1 || nomina(d.plan_b, b) || parlaDi(d.plan_b, b).length > 0);
+
+  // I tempi di tempi.json sono minuti di guida: un luogo vicino può non avere autobus. Senza auto si offre solo un luogo che il catalogo dice
+  // raggiungibile (car_free), o che un percorso senza auto visita già, senza corse, dormendo nel paese di quel luogo
+  function senzaAuto(D) {
+    const visti = new Set();
+    for (const r of D.routes || []) if (r.vehicle === 'public') for (const x of [r, ...(r.variants || [])]) (x.days || []).forEach((d, i) => {
+      if ((d.vehicle || r.vehicle) !== 'public' || (d.stops || []).some(s => s.link)) return;
+      for (const s of d.stops || []) if ([d.base, x.days[i - 1]?.base].includes(D.blocks[s.block].base)) visti.add(s.block);
+    });
+    return b => b.car_free ?? visti.has(b.id);
+  }
 
   const nelPercorso = route => new Set([route, ...(route.variants || [])].flatMap(x => x.days || []).flatMap(d => (d.stops || []).map(s => s.block)).filter(Boolean));
   const conProgramma = (days, D) => days.map(d => ({ ...d, programma: d.stops.map(s => s.link ? { l: D.links[s.link], back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block] }) }));
@@ -43,8 +75,8 @@
     return L.slice(1).map((z, j) => L[j] === z ? 0 : tempi.min[n(L[j])]?.[n(z)] ?? null);
   }
 
-  // Un giorno in cui si può toccare qualcosa: non il primo né l'ultimo (i voli), senza treni o traghetti, senza avvisi scritti su quelle tappe
-  const libero = (route, i) => i > 0 && i < route.days.length - 1 && route.days[i].stops.length > 0 && route.days[i].stops.every(s => s.block) && !route.days[i].plan_b && !route.days[i].over_limit;
+  // Un giorno in cui si può toccare qualcosa: non il primo né l'ultimo (i voli), senza treni o traghetti, senza giorni oltre i limiti
+  const libero = (route, i) => i > 0 && i < route.days.length - 1 && route.days[i].stops.length > 0 && route.days[i].stops.every(s => s.block) && !route.days[i].over_limit;
 
   // Il luogo nuovo è di quelli che si possono mettere senza cambiare niente altro: niente prenotazioni, chiusure, meteo o mezzi speciali
   function adatto(route, r, via, b) {
@@ -56,6 +88,9 @@
       && typeof b.cost_eur === 'number' && b.cost_eur <= (via.cost_eur || 0) + PIU_EURO;
   }
 
+  // Quel giorno non si ha l'auto: il viaggio è senza, o è rimasta a una stazione o a un porto
+  const senzaMacchina = g => g.modo === 'public' || g.lasciata;
+
   // Il percorso con quel cambio, se il giorno e il viaggio reggono ancora; se no null
   function cambia(route, D, r, tempi, regole, i, via, nuovo) {
     const d = route.days[i], k = d.stops.findIndex(s => s.block === via), L = regole.limits;
@@ -66,7 +101,7 @@
     const prima = tratti(route, i, tempi), poi = tratti(dopo, i, tempi);
     if ([k, k + 1].some(j => prima[j] == null || poi[j] == null || poi[j] > prima[j] + PIU_TRATTO_MIN)) return null;
     const g0 = guida(route, D, tempi, L)[i], g = guida(dopo, D, tempi, L)[i];
-    if (g.modo === 'public') { if ([poi[k], poi[k + 1]].some(m => m > L.local_min)) return null; }
+    if (senzaMacchina(g)) { if ([poi[k], poi[k + 1]].some(m => m > L.local_min)) return null; }
     else if ([poi[k], poi[k + 1]].some(m => m > L.drive_h_leg * 60) || g.h > g0.h + PIU_GUIDA_H) return null;
     // Le ore scritte nel catalogo restano, più quelle che il cambio aggiunge
     const ore = d.drive_h == null ? g.h : +(d.drive_h + Math.max(0, g.h - g0.h)).toFixed(2);
@@ -80,18 +115,25 @@
   // r: le sei risposte, con il mese vero. Restituisce [{ id, giorno (da 0), via, metti }]
   function opzioni(route, D, r, tempi, regole) {
     if (!A.valuta(route, D, r, regole.matching)) return [];
-    const dentro = nelPercorso(route), L = [];
+    const dentro = nelPercorso(route), aPiedi = senzaAuto(D), G = guida(route, D, tempi, regole.limits), L = [];
     route.days.forEach((d, i) => {
       if (!libero(route, i)) return;
-      const letti = [d.base, route.days[i - 1].base].filter(Boolean), titolo = piano(d.title);
+      // swappable, nel catalogo: le tappe di quel giorno che si possono cambiare senza rendere falsi titolo e piano B. Se c'è, non si indovina dalle parole
+      const letti = [d.base, route.days[i - 1].base].filter(Boolean), titolo = piano(d.title), senza = senzaMacchina(G[i]), scritte = d.swappable;
       for (const s of d.stops) {
         const via = D.blocks[s.block];
         if (!s.at || s.at < DALLE || s.at > ALLE || SERA.test(piano(via.name))) continue;
-        // Restano: le facoltative, la foto di copertina, le cose da prenotare e quelle che i testi nominano
-        if (via.optional || via.photo === route.photo || via.book_ahead || via.guide || nominato(route, via)) continue;
+        // Restano: le facoltative, la foto di copertina, le cose da prenotare, quelle che i testi nominano, quelle col tempo e quelle del piano B
+        if (via.optional || via.photo === route.photo || via.book_ahead || via.guide || via.weather || nominato(route, via)) continue;
+        if (scritte ? !scritte.includes(via.id) : servePianoB(d, via)) continue;
+        // Il titolo del giorno descrive i luoghi senza nominarli («la torre», «le sfere di pietra»): quello nuovo deve avere le stesse cose
+        const diVia = new Set(radici(scheda(via)));
+        const delTitolo = scritte ? [] : parlaDi(d.title, via), paroleTitolo = scritte ? [] : radici(d.title).filter(w => diVia.has(w));
         for (const b of Object.values(D.blocks)) {
           if (dentro.has(b.id) || !letti.includes(b.base) || !adatto(route, r, via, b) || SERA.test(piano(b.name))) continue;
           if (TEMI[via.category]?.test(titolo) && b.category !== via.category) continue;
+          if (delTitolo.some(c => !c.test(scheda(b))) || (senza && !aPiedi(b)) || (d.plan_b && nomina(d.plan_b, b))) continue;
+          if (paroleTitolo.length && paroleTitolo.some(w => !radici(scheda(b)).includes(w))) continue;
           if (cambia(route, D, r, tempi, regole, i, via.id, b.id)) L.push({ id: `g${i + 1}-${via.id}-${b.id}`, giorno: i, via: via.id, metti: b.id });
         }
       }

@@ -27,9 +27,10 @@
    "cost_note": "20 złoty.",
    "book_ahead": false,
    "operator": "Koleje Małopolskie",
-   "text": "La stazione è accanto al terminal, con un passaggio coperto. I treni della linea SKA1 arrivano alla stazione centrale, vicino al centro storico. Il biglietto si compra alla macchinetta sul treno, dal controllore o sul sito della compagnia.",
-   "warning": "Non abbiamo letto l'orario: l'ora del programma è solo indicativa. Si guarda sul sito di Koleje Małopolskie quando si conosce il volo, e di nuovo il giorno prima. Se non c'è un treno adatto ci sono i bus 209 e 300, di notte il 902, oppure un taxi. La durata comprende l'attesa ed è una nostra stima.",
+   "text": "La stazione è accanto al terminal, con un passaggio coperto. I treni della linea SKA1 arrivano in 17 minuti alla stazione centrale, vicino al centro storico. Dalle 6:17 alle 22:17 ne parte uno ogni mezz'ora; il primo è alle 4:17, gli ultimi alle 23:17 e alle 0:57. Il biglietto si compra alla macchinetta sul treno, dal controllore o sul sito della compagnia.",
+   "warning": "Questi orari valgono fino al 13 marzo 2027: per dopo, e comunque il giorno prima, si guarda il sito di Koleje Małopolskie. Verso l'aeroporto i primi treni partono alle 3:06 e alle 4:36, l'ultimo alle 23:36. Il 24 e il 25 dicembre ne passa circa la metà. Ci sono anche i bus 209 e 300, di notte il 902, oppure un taxi. La durata comprende l'attesa ed è una nostra stima.",
    "sources": [
+    "https://kolejemalopolskie.com.pl/pl/rozklad-jazdy/rozklady-kolejowe/wieliczka-rynek-kopalnia-krakow-glowny-krakow-lotniskoairport",
     "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en",
     "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport"
    ],
@@ -93,13 +94,15 @@
     12
    ],
    "weather": false,
-   "cost_eur": null,
-   "cost_note": "Biglietto alla macchinetta del treno o dal controllore.",
+   "cost_eur": 2.1,
+   "cost_note": "Da 7,50 a 9,50 złoty: il prezzo va a chilometri, e qui contiamo il più alto. Si compra alla macchinetta del treno o dal controllore.",
    "book_ahead": false,
    "operator": "Koleje Małopolskie",
-   "text": "Dalla stazione centrale si prende il treno della linea SKA1 fino a Wieliczka Rynek Kopalnia. Da lì la miniera è a pochi minuti a piedi. In alternativa c'è il bus 304, dalla fermata Dworzec Główny Zachód alla fermata Wieliczka Kopalnia Soli, con un biglietto per le zone I e II.",
-   "warning": "Non abbiamo letto l'orario: l'ora del programma è solo indicativa. Prima si sceglie l'ora della visita, poi il treno, sul sito di Koleje Małopolskie, e lo si ricontrolla il giorno prima, soprattutto nelle feste. Se il treno manca si prende il bus 304 e si parte prima. I tre quarti d'ora sono una nostra stima.",
+   "text": "Dalla stazione centrale si prende il treno della linea SKA1 fino a Wieliczka Rynek Kopalnia: 23 minuti, con una partenza ogni mezz'ora per quasi tutto il giorno. Da lì la miniera è a pochi minuti a piedi. In alternativa c'è il bus 304, dalla fermata Dworzec Główny Zachód alla fermata Wieliczka Kopalnia Soli, con un biglietto per le zone I e II.",
+   "warning": "Fino al 13 marzo 2027 si parte da Cracovia alle 8:08, 8:38, 9:08, 9:38 e così via; si torna alle 12:41, 13:11, 13:41 e così via. Il 24 dicembre c'è circa un treno all'ora. Per dopo, e comunque il giorno prima, si guarda il sito di Koleje Małopolskie. Prima si sceglie l'ora della visita, poi il treno. I tre quarti d'ora, con l'attesa e la strada a piedi, sono una nostra stima.",
    "sources": [
+    "https://kolejemalopolskie.com.pl/pl/rozklad-jazdy/rozklady-kolejowe/wieliczka-rynek-kopalnia-krakow-glowny-krakow-lotniskoairport",
+    "https://kolejemalopolskie.com.pl/pl/dla-pasazera/oferty-taryfy-przepisy/oferty-taryfowe-kolejowe",
     "https://www.wieliczka-saltmine.com/individual-tourist/useful-information/map-and-access",
     "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en"
    ],
