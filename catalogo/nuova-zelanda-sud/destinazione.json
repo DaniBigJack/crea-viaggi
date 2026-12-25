@@ -448,13 +448,13 @@
     "checked_at": "2026-12-23"
   },
   "periods": [
-    { "name": "Natale", "from": "12-25", "to": "12-25",
+    { "name": "Natale", "before": "La spesa si fa oggi: domani i supermercati sono chiusi.", "from": "12-25", "to": "12-25",
       "text": "I negozi sono chiusi, supermercati compresi. Restano aperti di solito solo distributori, farmacie, piccoli alimentari, bar e ristoranti: la spesa si fa prima. Non partono le uscite per le balene di Kaikōura e sono chiuse le terme di Hanmer Springs.",
       "sources": ["https://en.wikipedia.org/wiki/Public_holidays_in_New_Zealand", "https://whalewatch.co.nz/our-tours/faqs/", "https://hanmersprings.co.nz/plan-your-visit/opening-hours/"], "checked_at": "2026-12-25" },
-    { "name": "Pasqua", "from": "2027-03-26", "to": "2027-03-28",
+    { "name": "Pasqua", "before": "La spesa si fa oggi: domani, venerdì santo, i supermercati sono chiusi.", "from": "2027-03-26", "to": "2027-03-28",
       "text": "Il venerdì santo e la domenica di Pasqua quasi tutti i negozi sono chiusi, supermercati compresi: la spesa si fa giovedì o sabato. Restano aperti di solito distributori, farmacie, piccoli alimentari, bar e ristoranti. A Queenstown e in altre zone ci sono eccezioni.",
       "sources": ["https://en.wikipedia.org/wiki/Public_holidays_in_New_Zealand", "https://ccc.govt.nz/consents-and-licences/business-licences-and-consents/easter-sunday-trading", "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"], "checked_at": "2026-12-25" },
-    { "name": "Anzac Day", "from": "04-25", "to": "04-25",
+    { "name": "Anzac Day", "before": "Domani fino alle 13 quasi tutti i negozi sono chiusi: quello che serve si compra oggi.", "from": "04-25", "to": "04-25",
       "text": "È il giorno in cui la Nuova Zelanda ricorda i suoi soldati. Fino alle 13 quasi tutti i negozi sono chiusi, supermercati compresi.",
       "sources": ["https://en.wikipedia.org/wiki/Public_holidays_in_New_Zealand"], "checked_at": "2026-12-25" }
   ],

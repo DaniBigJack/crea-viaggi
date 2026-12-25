@@ -449,7 +449,7 @@
     { "name": "Golden Week", "from": "2027-04-29", "to": "2027-05-05", "avoid": true,
       "text": "Tante feste una vicina all'altra: treni, stazioni e templi sono pienissimi e le camere finiscono molto prima. Nel 2027 il ponte più lungo va dal 1° al 5 maggio, e i giorni peggiori per spostarsi sono il 1°, il 4 e il 5. Meglio evitarli.",
       "sources": ["https://www.japan-guide.com/e/e2282.html", "https://www.japan-guide.com/event/?aMONTH=5&aYEAR=2027"], "checked_at": "2026-12-25" },
-    { "name": "Fine d'anno", "from": "12-29", "to": "01-04",
+    { "name": "Fine d'anno", "before": "Da domani molti ristoranti, musei e luoghi da visitare chiudono almeno un giorno: si controlla ogni posto prima di uscire.", "from": "12-29", "to": "01-04",
       "text": "Molti ristoranti, musei e luoghi da visitare chiudono almeno un giorno, e molti negozi il 1° gennaio. Anche i castelli di Osaka, Himeji e Nijo hanno giorni di chiusura: si guarda l'avviso di ogni posto. I treni sono pienissimi dal 29 al 31 dicembre e dal 2 al 4 gennaio, i santuari famosi nei primi giorni dell'anno.",
       "sources": ["https://www.japan-guide.com/e/e2276.html"], "checked_at": "2026-12-25" }
   ],

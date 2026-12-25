@@ -1,7 +1,7 @@
 // Apre le pagine dell'app in un browser vero, come su un telefono: le altre prove non lo fanno, e un errore in una pagina non lo vedono.
 // Dice NO se una pagina non si apre, se il browser segnala un errore, se qualcosa esce dai bordi, o se senza rete il viaggio non si riapre.
 // Uso: node strumenti/prova-pagine.js, dopo build.ps1. Serve Playwright con Chromium (npm install playwright, npx playwright install chromium, in una cartella fuori da qui)
-const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright'), A = require('../abbina.js');
 const radice = path.join(__dirname, '..'), TIPI = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', avif: 'image/avif', woff2: 'font/woff2' };
 let ok = 0, ko = 0, senzaFoto = false; const mancanti = new Set();   // i file che l'app ha chiesto e che non ci sono
 const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto))); };
@@ -23,6 +23,14 @@ const server = http.createServer((q, r) => {
     const r = d.routes[0], m = r.months[0];
     return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name, mese: due(m) };
   });
+  // Le risposte per provare "Solo viaggi senza auto" si cercano nel catalogo di oggi: così un viaggio nuovo non fa fallire la prova
+  const cat = await A.carica(async f => JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', f), 'utf8'))), ogni = (...L) => L.reduce((T, V) => T.flatMap(t => V.map(v => [...t, v])), [[]]);
+  const COMBINAZIONI = ogni([6, 4, 9, 1, 7, 12], [8, 5, 11], [1, 2, 0], [2, 1, 0], [3, 1, 5], [3, 2, 5]).map(([mese, giorni, budget, clima, selvaggio, fatica]) => ({ mese, giorni, budget, clima, selvaggio, fatica }));
+  const guida = o => A.giorniAuto(o.route) > 0, conSenza = r => A.proponi(cat, { ...r, senza: true });
+  const SENZA = [
+    ['tra le proposte ci sono viaggi in auto e viaggi senza', r => { const P = A.proponi(cat, r); return P.some(guida) && !P.every(guida); }],
+    ['ce ne sono solo in auto', r => A.proponi(cat, r).some(guida) && !conSenza(r).length]
+  ].map(([nome, va]) => [nome, COMBINAZIONI.find(va)]).filter(([nome, r]) => r || console.log(`-     Solo viaggi senza auto, ${nome}: con il catalogo di oggi nessuna risposta è così`));
 
   const CHIAVE = 'Chiave0Chiave0Chiave01', CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
   const DOC = { name: 'projects/x/databases/(default)/documents/viaggi/' + CODICE, fields: campi({ dest: 'islanda', route: 'is-ring-road', start: anno + '-07-03', persone: 3, citta: 'roma', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 } }) };
@@ -106,7 +114,7 @@ const server = http.createServer((q, r) => {
     pagina('Prima pagina con un viaggio nell\'elenco', '', '.miei a', { memoria: { 'crea-viaggi:viaggi': VIAGGI.slice(0, 2) } }),
     pagina('Proposte', '#proposte', '.prop', { memoria: { [K]: RISPOSTE } }),
     // Ogni viaggio dice se serve qualcuno che guidi. Con "Solo viaggi senza auto" quelli in auto spariscono, anche dopo aver riaperto l'app; spento torna tutto com'era
-    ...[['ce ne sono', { ...RISPOSTE, mese: 4, giorni: 8, budget: 2, clima: 1, selvaggio: 1, fatica: 2 }], ['non ce ne sono ancora', RISPOSTE]].map(([nome, r]) => pagina('Solo viaggi senza auto: ' + nome, '#proposte', '.prop', { memoria: { [K]: r }, async poi(p, visto) {
+    ...SENZA.map(([nome, r]) => pagina('Solo viaggi senza auto: ' + nome, '#proposte', '.prop', { memoria: { [K]: r }, async poi(p, visto) {
       const leggi = () => p.locator('.prop').evaluateAll(L => L.map(x => [x.querySelector('h3').textContent, x.querySelector('.mezzo')?.textContent || 'manca'].join(': '))), solo = p.locator('[data-senza]'), auto = t => !/non serve guidare$/.test(t);
       const prima = await leggi(); if (prima.some(t => /manca$/.test(t)) || !prima.some(auto)) visto.prima = prima;
       await solo.click(); await p.locator('[data-senza][aria-checked=true]:focus').waitFor(); const senza = await leggi(); if (!senza.length || senza.some(auto)) visto.senza = senza;
@@ -128,6 +136,33 @@ const server = http.createServer((q, r) => {
       const dopo = await p.evaluate(k => localStorage.getItem(k), K); if (dopo !== JSON.stringify(RISPOSTE)) visto.risposte = dopo;
     } }),
     pagina('Dalle mete, su un telefono nuovo', '#scheda-is-ring-road', '[data-parti]', { async poi(p, visto) { await p.goto(U + '#mete-non-esiste'); await p.locator('.posti').waitFor(); if (await p.evaluate(k => localStorage.getItem(k), K)) visto.risposte = 'scritte'; } }),
+    // Il PDF e il calendario di un viaggio per destinazione, e di uno a settembre (i nomi dei giorni più lunghi): le scritte del PDF si segnano mentre si scrive,
+    // e niente esce dal foglio, si tocca o ha parole rotte. Nel calendario: un evento per giorno con la sua data, righe di 75 byte al massimo
+    pagina('PDF e calendario di un viaggio per destinazione', '?v=' + VIAGGI[0].id + '#programma', '[data-act="pdf"]', { async poi(p, visto) {
+      for (const id of [...VIAGGI.map(v => v.id), `islanda.is-ring-road.${anno}-09-12.9-11-1-1-3-5`]) {
+        await p.goto(U + '?v=' + id + '#programma'); await p.locator('[data-act="pdf"]').waitFor();
+        const [f] = await Promise.all([p.waitForEvent('download'), p.locator('[data-act="ics"]').first().click()]);
+        const ics = fs.readFileSync(await f.path(), 'utf8'), righe = ics.split('\r\n'), intero = ics.replace(/\r\n /g, ''), date = await p.evaluate(() => window.TRIP.days.map(d => d.d.replace(/-/g, '')));
+        const senza = date.filter((d, i) => !new RegExp(`-g${i}@viaggi\r\nDTSTAMP:.{16}\r\nDTSTART;VALUE=DATE:${d}\r\n`).test(intero)), lunghe = righe.filter(l => Buffer.byteLength(l) > 75);
+        await p.addScriptTag({ url: 'vendor/jspdf-4.2.1/jspdf.umd.min.js' });
+        await p.evaluate(() => {
+          const J = jspdf.jsPDF; window.scritte = [];
+          jspdf.jsPDF = function (o) {
+            const d = new J(o), scrivi = d.text.bind(d);
+            d.text = (s, x, y, come) => { const L = [s].flat(), w = Math.max(...L.map(t => d.getTextWidth(t))); scritte.push({ pag: d.internal.getCurrentPageInfo().pageNumber, t: L.join(' '), x: come?.align === 'right' ? x - w : x, y, w }); return scrivi(s, x, y, come); };
+            return d;
+          };
+        });
+        await p.locator('[data-act="pdf"]').click(); await p.locator('#pdf-b a[download]').waitFor();
+        const guai = await p.evaluate(() => {
+          const fuori = scritte.filter(a => a.x < 15.9 || a.x + a.w > 194.1).map(a => 'fuori: ' + a.t);
+          const attaccate = scritte.flatMap(a => scritte.filter(b => b !== a && b.pag === a.pag && Math.abs(b.y - a.y) < 1 && b.x >= a.x && b.x - a.x - a.w < .4).map(b => `attaccate: ${a.t} | ${b.t}`));
+          const rotte = scritte.filter(a => /undefined|NaN|\[object|: ,/.test(a.t)).map(a => 'rotta: ' + a.t);
+          return [...fuori, ...attaccate, ...rotte, ...(scritte.length < 100 ? ['poche scritte: ' + scritte.length] : [])].slice(0, 4);
+        });
+        if (senza.length || lunghe.length || /undefined|NaN|\[object/.test(intero) || guai.length) visto[id.split('.')[1]] = { senza, lunghe, guai };
+      }
+    } }),
     pagina('Un viaggio prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, poi: apriTutto }),
     // Prima di scegliere si legge anche il buio del nord d'inverno e quello che il catalogo scrive solo per quei mesi; d'estate, in Islanda a giugno, niente di tutto questo
     pagina('Il buio e le cose di stagione prima di creare il viaggio', '#scheda-no-tromso-inverno', '[data-parti]', { async poi(p, visto) {
@@ -243,7 +278,23 @@ const server = http.createServer((q, r) => {
         if (nome === 'sole' ? x[0] || /vento/.test(t) : !x[0] || x[1] !== 'meteo' || !/vento 55/.test(t)) visto.pianob = [x, t];
       }
     }))),
-    pagina('Valigia con le previsioni, tre giorni prima', '?v=' + CODICE + '#info', '#meteo-valigia', {
+    // Un piano B che non parla del tempo (qui la stanchezza del volo) anche con il temporale resta chiuso, e il tempo non viene dato per colpevole
+    pagina('In viaggio, con il temporale e un piano B che parla d\'altro', '?v=' + CODICE, '.pianob', {
+      database: { ...DOC, fields: campi({ dest: 'costa-rica', route: 'cr-vulcano-nuvole-pacifico', start: anno + '-12-12', persone: 3, citta: 'roma', r: { mese: 12, giorni: 8, budget: 2, clima: 1, selvaggio: 3, fatica: 3 } }) },
+      ora: `${anno}-12-13T18:00:00Z`, tempo: { segno: 'heavyrainandthunder', mm: 2, vento: 15 }, async poi(p, visto) {
+        await p.locator('.meteo b').first().waitFor(); const x = await p.locator('.pianob').first().evaluate(b => [b.open, b.firstChild.textContent]);
+        if (x[0] || /tempo non aiuta/.test(x[1])) visto.pianob = x;
+      }
+    }),
+    // In viaggio Info comincia dai numeri di emergenza; le liste di prima della partenza stanno in fondo, chiuse, e restano aperte quando la pagina si ridisegna
+    pagina('In viaggio, Info comincia dalle emergenze', '?v=' + CODICE + '#info', '#liste', {
+      database: DOC, ora: `${anno}-07-05T08:00:00Z`, async poi(p, visto) {
+        const primo = await p.locator('#v-info h2').first().innerText(), chiuse = !await p.locator('#liste[open]').count();
+        await p.locator('#liste summary').click(); await p.locator('header [data-act="tema-flip"]').click();
+        if (!/^emergenze/i.test(primo) || !chiuse || !await p.locator('#liste[open] #todo-volo').count()) visto.info = [primo, chiuse];
+      }
+    }),
+    pagina('Valigia con le previsioni, tre giorni prima','?v=' + CODICE + '#info', '#meteo-valigia', {
       database: DOC, ora: `${anno}-06-30T08:00:00Z`, tempo: { segno: 'rain', mm: .2, vento: 3 }, async poi(p, visto) {
         await p.locator('#meteo-valigia:not(:empty)').waitFor(); const t = await p.locator('#meteo-valigia').innerText(); if (!/^Previsioni per i primi \d giorni: da 9° a 9°, pioggia in \d giorni su \d\.$/.test(t)) visto.valigia = t;
       }

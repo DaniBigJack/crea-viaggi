@@ -53,7 +53,7 @@
           "title": "I mille portali e il castello che canta",
           "art": "torii",
           "base": "kyoto",
-          "plan_b": "Il palazzo con i pavimenti che cantano è chiuso i martedì di dicembre e dal 26 dicembre al 3 gennaio; dal 29 al 31 dicembre è chiuso tutto il castello. In quei giorni si va a Ginkakuji e sul Sentiero del filosofo.",
+          "plan_b": "Se il palazzo con i pavimenti che cantano è chiuso (dal 29 al 31 dicembre chiude tutto il castello) si va a Ginkakuji e sul Sentiero del filosofo.",
           "stops": [
             {
               "block": "jp-fushimi-inari",
@@ -126,7 +126,7 @@
           "title": "Osaka, tra il castello e la torre",
           "art": "castello",
           "base": "osaka",
-          "plan_b": "Dal 28 dicembre all'1 gennaio la torre è chiusa: si guardano da fuori le mura e i fossati, nel parco. Poi si può andare al ponte ad arco di Sumiyoshi, che però nei primi giorni di gennaio è pienissimo.",
+          "plan_b": "Se la torre è chiusa si guardano da fuori le mura e i fossati, nel parco. Poi si può andare al ponte ad arco di Sumiyoshi, che però nei primi giorni di gennaio è pienissimo.",
           "stops": [
             {
               "block": "jp-castello-osaka",
@@ -204,7 +204,7 @@
           "title": "Osaka, tra il castello e la torre",
           "art": "neon",
           "base": "osaka",
-          "plan_b": "Dal 28 dicembre all'1 gennaio la torre è chiusa: si guardano da fuori le mura e i fossati, nel parco. Poi si può andare al ponte ad arco di Sumiyoshi, che però nei primi giorni di gennaio è pienissimo.",
+          "plan_b": "Se la torre è chiusa si guardano da fuori le mura e i fossati, nel parco. Poi si può andare al ponte ad arco di Sumiyoshi, che però nei primi giorni di gennaio è pienissimo.",
           "stops": [
             {
               "block": "jp-castello-osaka",
@@ -220,7 +220,7 @@
           "title": "L'airone bianco",
           "art": "castello",
           "base": "himeji",
-          "plan_b": "Il 29 e il 30 dicembre il castello è chiuso, e anche il giardino Kokoen lì accanto: lo si guarda da fuori. Con bus e funivia si può salire al tempio Engyoji, a mezz'ora dalla città; ma d'inverno la funivia si ferma un periodo per manutenzione, quindi si controlla prima.",
+          "plan_b": "Se il castello è chiuso, lo è anche il giardino Kokoen lì accanto: lo si guarda da fuori. Con bus e funivia si può salire al tempio Engyoji, a mezz'ora dalla città; ma d'inverno la funivia si ferma un periodo per manutenzione, quindi si controlla prima.",
           "stops": [
             {
               "link": "jp-treno-osaka-himeji",
@@ -313,7 +313,7 @@
           "title": "Oro, pietre e pavimenti che cantano",
           "art": "padiglione",
           "base": "kyoto",
-          "plan_b": "Il palazzo con i pavimenti che cantano è chiuso i martedì di dicembre e gennaio e dal 26 dicembre al 3 gennaio; dal 29 al 31 dicembre è chiuso tutto il castello. In quei giorni si va a Ginkakuji e sul Sentiero del filosofo.",
+          "plan_b": "Se il palazzo con i pavimenti che cantano è chiuso (dal 29 al 31 dicembre chiude tutto il castello) si va a Ginkakuji e sul Sentiero del filosofo.",
           "stops": [
             {
               "block": "jp-kinkakuji",
@@ -645,7 +645,7 @@
           "title": "Osaka, tra il castello e la torre",
           "art": "castello",
           "base": "osaka",
-          "plan_b": "Dal 28 dicembre all'1 gennaio la torre del castello è chiusa: si guardano da fuori le mura e i fossati, nel parco.",
+          "plan_b": "Se la torre del castello è chiusa si guardano da fuori le mura e i fossati, nel parco.",
           "stops": [
             { "block": "jp-castello-osaka", "at": "10:00" },
             { "block": "jp-shinsekai", "at": "16:30" }
@@ -699,7 +699,7 @@
           "title": "Oro, pietre e pavimenti che cantano",
           "art": "padiglione",
           "base": "kyoto",
-          "plan_b": "Il palazzo con i pavimenti che cantano è chiuso i martedì di dicembre e gennaio e dal 26 dicembre al 3 gennaio; dal 29 al 31 dicembre è chiuso tutto il castello. In quei giorni si scambia con il giorno del bosco di bambù, o si salta il castello.",
+          "plan_b": "Se il palazzo con i pavimenti che cantano è chiuso (dal 29 al 31 dicembre chiude tutto il castello) si scambia con il giorno del bosco di bambù, o si salta il castello.",
           "stops": [
             { "block": "jp-kinkakuji", "at": "09:15" },
             { "block": "jp-ryoanji", "at": "10:45" },

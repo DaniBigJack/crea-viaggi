@@ -133,6 +133,10 @@
     "valle-gran-rey": [
       "nera",
       0
+    ],
+    "punta-hidalgo": [
+      "nera",
+      1
     ]
   },
   "chapters": {
@@ -320,6 +324,12 @@
       "t": "La valle del re e degli hippy",
       "s": "Qui viveva Hupalupa, che molti chiamano re di La Gomera: nel 1488 fu tra i capi della rivolta contro gli spagnoli. Molto più tardi arrivarono altri ribelli: gli hippy, che qui trovarono il loro rifugio. Qualcosa di quell'aria è rimasto, soprattutto d'inverno, quando al tramonto si suonano i tamburi.",
       "f": "A Vueltas il molo ferma le onde: è una delle spiagge più tranquille.",
+      "checked": true
+    },
+    "punta-hidalgo": {
+      "t": "Il faro a gradini",
+      "s": "Di solito un faro è una torre rotonda. Questo no: è un fascio di colonne bianche, una più alta dell'altra, come una scala per giganti che sale verso le nuvole. Sotto, le onde si rompono contro gli scogli. Poco più in là qualcuno nuota tranquillo in una piscina piena di oceano, e in fondo alla costa si vede il Teide.",
+      "f": "A Bajamar, il paese accanto, le piscine di mare sono tre: due grandi e una piccola per i bambini.",
       "checked": true
     }
   }

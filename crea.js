@@ -345,9 +345,9 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   // Visitati da Daniele o solo dalle fonti: se sono tutti uguali basta la frase in alto
   const misto = new Set(o.days.flatMap(d => d.tappe.map(t => t.b.level))).size > 1;
   const tappa = ({ b, at }) => `<li><b>${esc(b.name)}</b>${b.optional ? ' <span class="tag opt">Facoltativa</span>' : ''}${misto ? ` <span class="tag ${b.level === 'visited' ? 'ok' : 'fonti'}">${esc(A.LIVELLI[b.level])}</span>` : ''}<small>${[at && 'ore ' + at, 'circa ' + ore(b.duration_h), b.cost_eur == null ? 'prezzo da verificare' : b.cost_eur ? '~' + b.cost_eur.toLocaleString('it-IT') + ' €' : 'gratis', b.book_ahead && 'da prenotare prima'].filter(Boolean).join(' · ')}</small>
-    <p>${esc(b.text)}</p>${b.optional && b.alternative ? `<p class="small"><b>In alternativa:</b> ${esc(b.alternative)}</p>` : ''}${Voli.chiusure(b) ? `<p class="small">${esc(Voli.chiusure(b))}.</p>` : ''}${b.warning ? `<p class="small avv"><b>Attenzione:</b> ${esc(b.warning)}</p>` : ''}</li>`;
-  const passaggio = x => `<li><b>${esc(A.nomePassaggio(o.D, x))}</b><small>${[x.at && 'ore ' + x.at, 'circa ' + ore(x.l.hours), x.l.cost_eur == null ? 'prezzo da verificare' : x.l.cost_eur ? '~' + x.l.cost_eur.toLocaleString('it-IT') + ' €' : x.l.takes_car ? 'gratis per i passeggeri, l\'auto si paga a parte' : 'gratis', x.l.overnight && 'di notte', x.l.book_ahead && 'da prenotare prima'].filter(Boolean).join(' · ')}</small>
-    ${x.l.text ? `<p>${esc(x.l.text)}</p>` : ''}${x.new_car ? '<p class="small">All\'arrivo si prende un\'altra auto a noleggio.</p>' : ''}${x.l.warning ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.l.warning)}</p>` : ''}</li>`;
+    <p>${esc(b.text)}</p>${b.optional && b.alternative ? `<p class="small"><b>In alternativa:</b> ${esc(b.alternative)}</p>` : ''}${chiude(b) ? `<p class="small">${esc(chiude(b))}.</p>` : ''}${b.warning ? `<p class="small avv"><b>Attenzione:</b> ${esc(b.warning)}</p>` : ''}</li>`;
+  const passaggio = x => `<li><b>${esc(A.nomePassaggio(o.D, x))}</b><small>${[x.at && 'ore ' + x.at, 'circa ' + ore(x.l.hours), C.biglietto(x.l), x.l.overnight && 'di notte', x.l.book_ahead && 'da prenotare prima'].filter(Boolean).join(' · ')}</small>
+    ${x.l.text ? `<p>${esc(x.l.text)}</p>` : ''}${x.new_car ? '<p class="small">All\'arrivo si prende un\'altra auto a noleggio.</p>' : ''}${chiude(x.l) ? `<p class="small">${esc(chiude(x.l))}.</p>` : ''}${x.l.warning ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.l.warning)}</p>` : ''}</li>`;
   const G = C.guida(o.days, route, D, tempi, cat.regole.limits.local_min);
   // La foto di un giorno è quella della sua prima tappa. Se la tappa ne usa una già vista si prova la successiva; senza foto resta il numero
   const viste = new Set(), figure = o.days.map(d => { const k = d.tappe.map(t => t.b.photo).find(k => k && !viste.has(k)); viste.add(k); return k; });
@@ -360,6 +360,8 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   };
   const porto = c => D.dest.airports.find(x => x.code === c).name, arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);
   const date = Dettagli.date(route, D, rr, cat.regole), letti = [...new Set(o.days.map(d => d.base && base(d.base)).filter(Boolean))];
+  // I giorni di chiusura che possono toccare questo viaggio nel mese scelto: il 25 dicembre non interessa a chi parte a maggio
+  const giorniBuoni = date.length ? [...new Set(date.flatMap(g => o.days.map((_, i) => C.piu(g, i))))] : undefined, chiude = b => Voli.chiusure(b, null, giorniBuoni);
   prova = { id, su, route, D, tempi, date, r: rr, o, days: o.days, tolte: o.tolte, regole: cat.regole, chi, conto, salva: salvaChi, cambi, scambiati: fatte.map(f => f.id).join('~'),
     altroMese: r.mese ? `Hai chiesto ${A.MESI[r.mese - 1]}: per un altro mese cambia la prima risposta.` : `Hai scelto ${A.MESI[rr.mese - 1]}: per un altro mese toccalo qui sopra, in "In che mese?".` };
   mostra(`${cima(o)}${fatti(o)}<p class="credit">${credito(o, o.route.photo)}</p>

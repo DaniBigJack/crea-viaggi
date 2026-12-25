@@ -3,6 +3,7 @@
   "blocks": [
     {
       "id": "cr-museo-oro",
+      "closed_dates": ["12-24", "12-25", "12-31", "01-01"],
       "destination": "costa-rica",
       "base": "san-jose",
       "name": "Museo dell'Oro e Teatro Nazionale",
@@ -32,7 +33,7 @@
       "cost_note": "8.800 colón il museo, gratis sotto i 12 anni. L'interno del teatro si paga a parte: prezzo non trovato.",
       "optional": false,
       "weather": false,
-      "warning": "Il museo apre ogni giorno dalle 9 alle 16:30, ma chiude in alcune feste: tra queste il 24, 25 e 31 dicembre e il 1° gennaio.",
+      "warning": "Il museo apre dalle 9 alle 16:30. Può chiudere anche in altre feste: si controlla prima.",
       "text": "Sotto la Plaza de la Cultura, in un museo sotterraneo, ci sono quasi 1.600 oggetti d'oro di prima degli spagnoli: rane, aquile, giaguari, e un guerriero a grandezza naturale coperto d'oro. Sulla stessa piazza c'è il Teatro Nazionale, aperto nel 1897 e pagato con una tassa sul caffè.",
       "photo": "museo-oro",
       "art": "carreta",
@@ -697,6 +698,7 @@
     },
     {
       "id": "cr-manuel-antonio",
+      "closed_days": [2],
       "destination": "costa-rica",
       "base": "manuel-antonio",
       "name": "Parco Manuel Antonio",
@@ -723,19 +725,21 @@
       "cost_note": "16 $ più IVA, 18,08 $ in tutto.",
       "optional": false,
       "weather": false,
-      "warning": "Chiude un giorno alla settimana: le fonti dicono lunedì o martedì, secondo il periodo. Si controlla mentre si compra. Biglietti solo online su serviciosenlinea.sinac.go.cr, con il passaporto. Niente cibo né plastica usa e getta.",
+      "warning": "Il giorno di chiusura è cambiato da lunedì a martedì, ma alcune pagine dicono ancora lunedì: si controlla mentre si compra. Biglietti solo online su serviciosenlinea.sinac.go.cr, con il passaporto. Niente cibo né plastica usa e getta.",
       "text": "Il parco più visitato del paese è anche uno dei più piccoli: foresta che finisce in quattro spiagge chiare. Bradipi, scimmie cappuccine, procioni e la scimmia scoiattolo, che vive in pochissimi posti. Si cammina la mattina e si finisce in mare.",
       "photo": "manuel-antonio",
       "art": "palme",
       "chapter": "manuel-antonio",
       "level": "researched",
       "sources": [
+        "https://ticotimes.net/2026/11/29/manuel-antonio-national-park-closed-december-1-holiday",
+        "https://ict.go.cr/en/top-news/1870-manuel-antonio-to-open-mondays-beginning-april-1.html",
         "https://www.visitcostarica.com/where-to-go/protected-areas/manuel-antonio-national-park",
         "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
         "https://www.visitcostarica.com/faq.md/attractions/manuel-antonio-national-park.md",
         "https://en.wikipedia.org/wiki/Manuel_Antonio_National_Park"
       ],
-      "checked_at": "2026-12-23",
+      "checked_at": "2026-12-25",
       "open": ["07:00", "12:00"]
     },
     {
