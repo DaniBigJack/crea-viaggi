@@ -295,7 +295,7 @@ People type when they land and when they fly back. The app calculates what fits,
 
 Quiz, facts and missions carry `block` (a ready block or a draft) or `null` when they are about the whole country. Show only those whose block is in the trip. Missions with `null` follow the order of the list: put "last photo before the flight" at the end.
 Quiz: at least 10 questions. Missions have `team` or `solo`, or both.
-Bingo: **exactly 16 squares without conditions**, so that every trip has a full card. The app takes the first 16 that hold: write the squares with conditions (see "Only in some trips") at the top, one of them after 16 others is never seen. The ticks are saved by position: a new square moves them in trips that already exist.
+Bingo: **exactly 16 squares without conditions**, so that every trip has a full card. The app takes the first 16 that hold: write the squares with conditions (see "Only in some trips") at the top, one of them after 16 others is never seen. The ticks follow the text of the square: a new order moves nothing, new words lose the tick. For each square with a condition write a plain one at the end of the list: it takes its place when the condition is not true.
 Book chapters carry `checked`: `false` until someone has checked the legend against a source.
 
 ## Adding a destination

@@ -383,6 +383,7 @@
     }
   ],
   "bingo": [
+    { "text": "Neve d'estate", "months": [6, 7, 8] },
     "Casa con l'erba sul tetto",
     "Pecora in mezzo alla strada",
     "Cartello \"attenzione alci\"",
@@ -395,9 +396,9 @@
     "Arcobaleno",
     "Brunost mangiato",
     "Waffle con la marmellata",
-    "Neve d'estate",
     "Tuffo nel fiordo",
     "Qualcuno dice \"wow\" tre volte di fila",
-    "Pioggia e sole insieme"
+    "Pioggia e sole insieme",
+    "Montagna con la cima nelle nuvole"
   ]
 }

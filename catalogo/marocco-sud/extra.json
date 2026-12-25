@@ -413,7 +413,10 @@
     }
   ],
   "bingo": [
-    "Capra su un albero",
+    { "text": "Capra su un albero", "blocks": ["ma-essaouira-medina", "ma-essaouira-spiaggia", "ma-paradise-valley", "ma-souss-massa", "ma-taroudant"] },
+    { "text": "Kasbah di terra", "blocks": ["ma-telouet", "ma-ait-benhaddou", "ma-amridil", "ma-dades", "ma-tamnougalt"] },
+    { "text": "Barca blu", "blocks": ["ma-essaouira-medina", "ma-essaouira-spiaggia"] },
+    { "text": "Neve sulle cime dell'Atlante", "months": [11, 12, 1, 2, 3, 4] },
     "Asino con un carico enorme",
     "Porta con la mano di Fatima",
     "Tè alla menta versato dall'alto",
@@ -421,13 +424,14 @@
     "Dromedario a bordo strada",
     "Cicogna sul nido",
     "Montagna di spezie",
-    "Kasbah di terra",
     "Bambino che saluta la macchina",
     "Tappeti stesi al sole",
     "Tajine fumante",
-    "Barca blu",
-    "Neve sulle cime dell'Atlante",
     "Palma piena di datteri",
-    "Cartello scritto in tre alfabeti"
+    "Cartello scritto in tre alfabeti",
+    "Pane rotondo appena sfornato",
+    "Qualcuno dice «shukran»",
+    "Gatto in vetrina",
+    "Carretto più largo del vicolo"
   ]
 }

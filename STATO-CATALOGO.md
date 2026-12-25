@@ -59,6 +59,8 @@ Done in steps, one commit each. **Step 1, Croatia:**
 
 **Step 5, `book_ahead`:** on `cr-mistico`, `cr-rio-celeste` (tickets only online, 1,200 people a day), `is-landmannalaugar` (parking, from 9 to 16 in summer) and `es-barranco-masca` (gorge and boat). Left out, because no page of the place that we could open says that one must book: `no-naeroyfjord` and `no-geirangerfjord` (only a "book now" button), `nz-oamaru` (penguins.co.nz and newzealand.com are closed for this network; a web search says that the evenings sell out: check it first), `es-anaga-enigmi` (the shuttle 673 is only for who leaves the car). `cr-corcovado` already has the guide to book.
 
+**Bingo (eleven destinations):** 24 squares now have a condition and stand at the top; for each one there is a plain square at the end, so 16 without conditions stay. No old square changed its words, so no tick is lost where the square is still in the card. Months: aurora from September, dragonfly and lizard in Croatia, snow "in January" only in January, lupins in November and December (Lake Tekapo, Wikipedia: mid-November to the end of December, from a search result, page not opened), snow on the Atlas from November to April. Places: iceberg, orange lighthouse, flamingo, kea, deer, kasbah and similar. Not from a source, only common sense: where a goat on a tree or a kea can be met.
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
@@ -67,7 +69,7 @@ Done in steps, one commit each. **Step 1, Croatia:**
 - Conditions `months`, `blocks`, `car` on suitcase, `good_to_know`, missions and bingo: "Only in some trips". What to correct first: message 31, point 2, with the corrections of message 32.
 - `climate` on a route: "Route". The routes that need it: message 30.
 - `book_ahead: true` on a block: "Block". The places: message 34.
-- **Bingo, before writing squares with conditions:** the app takes the first 16 that hold, so they go at the top, and 16 without conditions must stay. The ticks are saved by position: a new square at the top moves the ticks in trips that already exist.
+- **Bingo, before writing squares with conditions:** the app takes the first 16 that hold, so they go at the top, and 16 without conditions must stay. Since main `ad0d72d` the ticks follow the text of the square, no longer its position.
 - Stricter than before, and today's catalogue passes: unknown keys in quiz, facts, missions, suitcase and `good_to_know`; `months` that is not a list; an `id` of the suitcase used twice; a night warmer than the day.
 - New note "nobody sees it now": five lines of `good_to_know` speak of months without routes (Albania 2, Iceland 2, Norway 4, Morocco 2, Japan 10).
 

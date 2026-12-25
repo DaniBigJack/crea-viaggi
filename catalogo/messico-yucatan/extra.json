@@ -470,8 +470,10 @@
   }
  ],
  "bingo": [
+  { "text": "Fenicottero", "blocks": ["mx-celestun", "mx-rio-lagartos"] },
+  { "text": "Maschera di Chaac", "blocks": ["mx-uxmal", "mx-kabah"] },
+  { "text": "Scimmia", "blocks": ["mx-calakmul"] },
   "Iguana al sole",
-  "Fenicottero",
   "Casa gialla",
   "Porta azzurra",
   "Amaca",
@@ -481,10 +483,11 @@
   "Pellicano",
   "Tucano dipinto",
   "Carretto della frutta",
-  "Maschera di Chaac",
   "Cane che dorme in piazza",
   "Sombrero",
-  "Scimmia",
-  "Faro storto"
+  "Faro storto",
+  "Murale colorato",
+  "Lucertola sul muro",
+  "Qualcuno che vende cocco"
  ]
 }

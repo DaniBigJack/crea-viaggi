@@ -444,6 +444,9 @@
     { "block": null, "team": "Ultima foto di gruppo prima del volo: ognuno mima il suo momento preferito." }
   ],
   "bingo": [
+    { "text": "Iceberg", "blocks": ["is-jokulsarlon"] },
+    { "text": "Aurora boreale", "months": [9, 10, 11, 12, 1, 2, 3] },
+    { "text": "Faro arancione", "blocks": ["is-hvalnes"] },
     "Pecore in mezzo alla strada",
     "Cavallo islandese",
     "Ponte a una corsia",
@@ -454,11 +457,11 @@
     "Vapore che esce dal terreno",
     "Qualcuno dice \"takk\"",
     "Hot dog islandese mangiato",
-    "Iceberg",
     "Nome di posto impronunciabile",
-    "Faro arancione",
     "Qualcuno dice \"wow\" tre volte di fila",
     "Pausa caffè con vista",
-    "Aurora boreale"
+    "Cascata senza nome",
+    "Casa con l'erba sul tetto",
+    "Cappello che vola via con il vento"
   ]
 }
