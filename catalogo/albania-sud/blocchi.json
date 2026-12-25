@@ -22,7 +22,7 @@
       "level": "researched",
       "sources": ["https://whc.unesco.org/en/list/569", "https://www.saltinourhair.com/albania/berat/", "https://en.wikivoyage.org/wiki/Berat"],
       "checked_at": "2026-12-23",
-      "open": "any"
+      "open": ["17:00", "20:00"]
     },
     {
       "id": "al-osum",
