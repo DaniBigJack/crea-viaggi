@@ -34,6 +34,12 @@
     // L'aeroporto spesso si chiama come la città: "da Rovaniemi a Rovaniemi" non dice niente
     return `${MEZZI[l.by]} ${uguali && volo(a) ? 'dall\'aeroporto' : 'da ' + D.places[a]} ${uguali && volo(z) ? 'all\'aeroporto' : prepA(D.places[z]) + ' ' + D.places[z]}`; };
 
+  // Andata e ritorno si dicono una volta sola: "Treno da Bergen a Stazione di Myrdal e ritorno". nomi: quelli da scrivere, passaggi: le corse da cui vengono
+  const conRitorno = (D, passaggi, nomi) => {
+    const torna = new Map(passaggi.map(x => [nomePassaggio(D, x), nomePassaggio(D, { l: x.l, back: !x.back })])), L = [...new Set(nomi)];
+    return L.flatMap((n, i) => { const j = L.indexOf(torna.get(n)); return j < 0 || j === i ? [n] : j > i ? [n + ' e ritorno'] : []; });
+  };
+
   // Come si conosce un luogo: lo ha visitato Daniele, o viene solo dalle fonti. Nel sommario c'è "visited", nel catalogo intero "level"
   const LIVELLI = { visited: 'Visitato da Daniele', researched: 'Da fonti controllate' };
   function conosciuti(bb) {
@@ -254,6 +260,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, tieni, figure };
+  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

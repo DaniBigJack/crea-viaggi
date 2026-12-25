@@ -330,6 +330,7 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .meteo .ic{font-size:24px;line-height:1}
 .meteo small{display:block;color:var(--mute);font-size:12px}
 header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){header h1.lungo{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:15.5px;line-height:1.15}}
 .gmap{height:min(68vh,560px);position:relative}
 .gmwait{display:grid;place-items:center;height:100%;margin:0;color:var(--mute)}.gmwait.sopra{position:absolute;inset:0;pointer-events:none}
 .gmbase{display:flex;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;font:700 12px Montserrat,sans-serif;color:#1c2b36}
@@ -531,7 +532,7 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
 .vicino .btn:active{transform:none}
 /* Le mete: i posti con la foto più bassa, così se ne vedono di più */
 .mete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:18px 0 0}.mete b{font:700 15px Montserrat,sans-serif}.mete .btn{min-height:44px}
-.posti{gap:16px}.posti .pfoto{height:190px}.posti .sotto{padding:4px 16px 10px}.posti .sotto p{margin:0}.posti .btn{padding:0;min-height:44px}.posti .sotto>p:first-child{display:flex;align-items:center;gap:12px}.posti .sotto .btn{flex:none}.su{margin:0 0 -8px}.su .btn{padding:0}.su+h2{font-size:30px;letter-spacing:-.02em}.quando{margin:14px 0 6px}
+.posti{gap:16px}.posti .pfoto{height:190px}.posti .sotto{padding:4px 16px 10px}.posti .sotto p{margin:0}.posti .btn{padding:0;min-height:44px}.posti .sotto>p:first-child{display:flex;align-items:center;gap:12px}.posti .sotto .btn{flex:none}.su{margin:0 0 -8px}.su .btn{padding:0}.su+h2{font-size:30px;letter-spacing:-.02em}.quando{margin:14px 0 6px}.chips.wrap.quando{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:480px}.quando button{padding:0}.quando button:first-child{grid-column:1/-1}
 .altre button{display:flex;align-items:center;justify-content:space-between;gap:12px}.altre small{margin:0!important;white-space:nowrap}
 .indietro{position:absolute;z-index:1;left:max(16px,calc(50vw - 304px));top:calc(env(safe-area-inset-top) + 64px);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:rgba(8,22,32,.5);color:#fff;font:700 14px Montserrat,sans-serif;text-decoration:none}
 .indietro::before,.su .btn::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin-left:3px}

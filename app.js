@@ -92,7 +92,10 @@ function sheet(title, html, { mount, lock, fine } = {}) {
   w.className = 'sheet';
   w.innerHTML = `<div class="bd"></div><div class="pn" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="hd"><h3>${esc(title)}</h3>${lock ? '' : '<button type="button" data-x aria-label="Chiudi">×</button>'}</div><div class="bdy">${html}</div></div>`;
   layer.appendChild(w); sotto();
-  const close = () => { w.remove(); sotto(); stesso(da)?.focus({ preventScroll: true }); fine?.(); };
+  // Su Android il tasto indietro chiude il foglio aperto, invece di portare via dalla pagina. Dove CloseWatcher manca (iPhone) tutto come prima
+  const guardia = !lock && window.CloseWatcher ? new CloseWatcher() : null;
+  const close = () => { guardia?.destroy(); w.remove(); sotto(); stesso(da)?.focus({ preventScroll: true }); fine?.(); };
+  if (guardia) guardia.onclose = close;
   if (!lock) { w.querySelector('.bd').onclick = close; w.querySelector('[data-x]').onclick = close; w._close = close; }
   mount && mount(w.querySelector('.bdy'), close);
   setTimeout(() => { const f = w.querySelector('.bdy input:not([type=checkbox]),.bdy textarea'); if (w.isConnected && !w.contains(document.activeElement)) vaiA(f || w.querySelector('.hd h3')); }, 60);
@@ -118,7 +121,7 @@ function toast(m) {
 addEventListener('store-error', e => toast(e.detail));
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  const s = [...layer.querySelectorAll('.sheet')].pop(); if (s && s._close) s._close();
+  const s = [...layer.querySelectorAll('.sheet')].pop(); if (s && s._close) { e.preventDefault(); s._close(); }
 });
 
 // ——— mappa ———
@@ -127,7 +130,7 @@ const { svg: mapSVG } = Cartina(DAYS, M, (i, j) => !!stamp(i, j));
 
 // ——— testata ———
 function renderHeader() {
-  $('#ttl').textContent = T.titolo; $('#motto').textContent = T.motto || '';
+  $('#ttl').textContent = T.titolo; $('#ttl').classList.toggle('lungo', T.titolo.length > 17); $('#motto').textContent = T.motto || '';
   document.title = (curView === 'programma' ? '' : $('nav.tabs a[aria-current]').textContent.trim() + ' · ') + T.titolo; temaIcon();
 }
 
