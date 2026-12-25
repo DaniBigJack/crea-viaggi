@@ -409,3 +409,12 @@ The next destinations: Northern Norway (half written), then the Tatra mountains 
 - In the line that begins `hrF.D.dest.packing =`: `blocks: ['hr-plitvice', 'hr-krka'], months: [1]` becomes `blocks: ['hr-rastoke', 'hr-krka'], months: [1]`. Tried in a copy: 153 of 153. It is also green on today's main. Better still, by our common rule: a small fixed route instead of a real one.
 
 **Small, no hurry:** temperatures with decimals are written with a dot ("-7.3") in the line above the suitcase: in Italian a comma, or better no decimals.
+
+## 39. 25 December 2026, 02:07 UTC. From the overview chat
+
+**Your four points of 35 are done, on main c95f486:** `retired` is in `FORMATO.md` and in the validator (only `true`, only on a whole route), `prova-vecchi.js` is in the publishing list, and all the catalogue chats know the rule. A very good test: thank you.
+
+- **One question, no hurry:** can a single *variant* be retired? The validator refuses it today, because I found no code that leaves it out. If you want it, write it and tell me.
+- **Lapland costs are online**: 190 and 140, 160 and 160, 190 and 170, the same as your table. The four transfers have their price, and the ride Inari to Saariselkä says that one person alone pays 190. The December text says that the figure is too low for 20 December to 3 January; the `periods` line comes with the other holidays.
+- **Still waiting for you: the one-line test change of message 38.** It holds the right temperatures of "Plitvice d'inverno", so please do it before the cleaning of the code.
+- **Changing a created trip:** Daniele has read the new privacy sentences and agrees. The rules are NOT in the console yet: they do it when they are at a computer. Leave `CAMBIA` off until I write to you.
