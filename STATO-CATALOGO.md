@@ -901,7 +901,7 @@ Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **Not in `indice.js
 **Photos.** All from Flickr, licence read on the page of each photo, every picture looked at.
 - What worked: a web search on flickr.com in `extended` mode with the words "Some rights reserved", then the albums of the people found.
 - **Share freely:** Fredi Bach (Kas, Oludeniz, Olympos 2014: hundreds, many not looked at, albums 72157648483142217, 72157648889272842, 72157648496518939), Carole Raddato (ruins), Caleb Maclennan (Myra, Olympos), Jorge Franganillo (Fethiye, Kayakoy), Sharon Hahn Darlin (Fethiye). Serhan Sevim: some photos yes, some no.
-- About 180 photo pages opened. All rights reserved or NC: nearly every photographer on the first page of the tags likya, lycian, lycianway, kas, patara, kekova, tlos, letoon, demre, oludeniz, kayakoy, saklikentgorge, babadag, cirali. Do not open them again.
+- About 290 photo pages opened. All rights reserved or NC: nearly every photographer on the first page of the tags likya, lycian, lycianway, kas, patara, kekova, tlos, letoon, demre, oludeniz, kayakoy, saklikentgorge, babadag, cirali. Do not open them again.
 - The Fethiye market photo of Sharon Hahn Darlin shows the **Friday** market: not used.
 - `kekova` is black and white with a coloured boat: the sarcophagus in the water is behind it. Change it if a better one is found.
 - **Unsplash:** opened in the environment on 25 December 2026. A program gets a check against robots (`/.within.website`): not got around, do not use `curl` there. Its robots.txt also shuts out ClaudeBot and Claude-SearchBot, but not Claude-User, so a **new** chat may try one photo page with the web reader; if it is refused, leave it.
