@@ -829,71 +829,66 @@ Branch `claude/inverno-nord`, checked again on 24 and 25 December 2026. 8 ready 
 
 Sledges with dogs are in no route; the visit to a reindeer family is a draft, optional, with the guidance of the Sámi Parliament.
 
-## Kraków and the Tatra mountains (`tatra-cracovia`): written, NOT to publish until the official sites are read
+## Kraków and the Tatra mountains (`tatra-cracovia`): rewritten from the official pages, still out of `indice.json`
 
-**Out of `indice.json` on purpose: the app does not offer it.** On 25 December 2026 the coordinating chat asked not to write timetables, opening hours or prices from Wikipedia or Wikivoyage alone, and to keep the places as drafts until the official sites open. The message was read only when everything was written. The files stay complete, so that the routes can be tried, but these facts rest **only on Wikivoyage or Wikipedia** and must be read on an official page, or taken out, before the id goes back in `indice.json`:
-
-| Where | Weak fact |
-|---|---|
-| `pl-treno-aeroporto`, `to_town` | every 30 minutes, 4:00 to 0:30, 20 minutes, 20 zloty |
-| `pl-bus-zakopane` | at least one an hour, 2 h to 2 h 20, the names of the companies |
-| `pl-treno-wieliczka` | 24 minutes; bus 304, 40 minutes, 6 zloty |
-| `pl-wieliczka` | open 8 to 18, 143 zloty, bag size, 17-18 degrees, length of the tour |
-| `pl-cimitero`, `pl-koliba` | 2 zloty; 6 zloty (old) |
-| `pl-castello-saline`, `pl-villa-oksza`, `pl-museo-tatra` (drafts) | hours, closing days, price |
-| `prices.local` | 24 hour ticket, 20 zloty |
-| `periods`, 11 November | Wawel closed to normal visits |
-
-The hours of the cathedral, St Mary's, the gate, the walls and the dragon's cave are from the Routard guide: better, but not official. After the id goes back: `build.ps1` and all the tests.
-
-Branch `claude/tatra-cracovia`, 25 December 2026. 23 ready places with photo, 13 drafts, 3 links, 3 routes, 20 quiz questions, 19 facts, 18 missions, 23 book chapters, 11 drawings of its own. Everything is `researched`.
+Branch `claude/tatra-cracovia`, 25 December 2026. 26 ready places with photo, 13 drafts, 3 links, 4 routes, 20 quiz questions, 22 facts, 21 missions, 26 book chapters, 12 drawings of its own. Everything is `researched`. No car, airport KRK, bases Kraków and Zakopane.
 
 | Route | Days | Months | Effort | Cost per day (1, 2, 4 people) |
 |---|---|---|---|---|
-| `pl-cracovia-a-piedi`, Kraków and the salt mine | 4 | all | 1 | 100, 70, 70 |
+| `pl-cracovia-a-piedi`, Kraków and the salt mine | 4 | all | 1 | 90, 60, 60 |
 | `pl-cracovia-zakopane-inverno`, Kraków and Zakopane | 6 | December to March | 2 | 90, 60, 60 |
-| `pl-cracovia-zakopane-calma`, Kraków, the mine and Zakopane | 7 | April to November | 2 | 100, 70, 70 |
+| `pl-cracovia-zakopane-calma`, Kraków, the mine and Zakopane | 7 | April to November | 2 | 100, 60, 60 |
+| `pl-cracovia-valli-tatra`, Kraków and three valleys of the Tatra | 8 | June to October | 3 | 90, 60, 60 |
 
-No car. Airport KRK, bases Kraków and Zakopane. Answers with no trip, today and once this destination is offered (northern Norway already counted): cold and low budget 27% to 18%, cold in April 28% to 16%, cold in October 20% to 17%, all together 6.5% to 5.0%.
+Answers with no trip, today and once it is offered: cold and low budget 27% to 17%, cold in April 28% to 16%, cold in October 20% to 17%, all together 6.5% to 4.9%.
 
-**Not done as asked: the route of effort 3 with the valleys of the Tatra.** It needs the rules of the park and the avalanche bulletin, and those sites are closed for this network. The 7 day route stays in the town and says so; it is effort 2.
+**Why the id is not in `indice.json`: these lines have no official page.** The texts state no figure for them and say what to check and what to do instead, but a traveller needs them:
 
-**Official sites refused by the network settings of this environment** (not got around):
-- Safety and trails: tpn.gov.pl, tpn.pl, topr.pl, lawiny.topr.pl, hzs.sk, tanap.sk
-- Rides: intercity.pl, majerbus.pl, szwagropol.pl, strama.eu, mpk.krakow.pl, krakowairport.pl
-- Places: krakow.travel, wawel.krakow.pl, wieliczka-saltmine.com, kopalnia.pl, muzeumkrakowa.pl, mnk.pl, muzeumtatrzanskie.pl, zakopane.pl, pkl.pl, auschwitz.org
-- Holidays, prices, embassy: gov.pl, stat.gov.pl, krakow.stat.gov.pl, ambvarsavia.esteri.it
+| Still open | Why |
+|---|---|
+| Hours of the SKA1 train, airport-Kraków-Wieliczka (all routes; to the mine in two) | The site of Koleje Małopolskie and the national timetable are closed to this network. The airport page gives line and price, not the hours. The 15:00, 13:00, 09:00 and 13:15 in the programme are plans, not departures |
+| Price and hours of the Wieliczka mine | On its site they depend on the day and come from `api.kopalnia.pl`, not opened. No `open`, no price: the app says "to be checked". The last price seen was 143 zloty (Wikivoyage, November 2025): it would add about 8 euros a day to the 4 day route |
+| Rides to the valleys Kościeliska (8 km) and Chochołowska (11 km) | The park says that both have a bus stop; no timetable read. The text says a taxi booked the day before through the hotel, and the Strążyska valley on foot if there is none. No price for the taxi |
+| Price of St Mary's, Villa Koliba (also opening days), the cemetery | Not on the pages read |
 
-Wikivoyage (3 pages) and Wikipedia (about 20) were read, then answered 429: stopped there.
+If the coordinating chat accepts them as they are written, add the id, run `foto-leggere.py`, `build.ps1` and the tests: with the id in the list they all pass (below).
 
-**So most facts rest on guides, not on official pages:** Routard, Rough Guides, Wikivoyage, Wikipedia, UNESCO, viaggiaresicuri.it, gov.uk. **For the second check, from a network that opens the official sites, in this order:**
-1. Wieliczka: opening on holidays, price (143 zloty is of November 2025), bag size.
-2. Buses Kraków-Zakopane: real hours, price, and 24-26 and 31 December, 1 and 6 January, Easter, 1 and 3 May, 1 and 11 November. No timetable was read: the text says to book only a ride seen on the site, and gives the train as the other way.
-3. Trains to the airport (price of January 2025) and to Wieliczka.
-4. Cathedral, St Mary's (price), Old Synagogue, Remuh, Collegium Maius courtyard, Villa Koliba (price is old), wooden church: hours. Where they were not read, the text says so.
-5. Polish winter school holidays: no official page, so no dates; the text says to ask the hotel. Epiphany is not in the list of Rough Guides: the text says "can be a holiday". Corpus Christi is in `good_to_know` without a date.
-6. Climate of Kraków: from Wikivoyage, years not given. In April the average maximum is 15.8, just under the limit of 16 for "cold": a newer table could change the answer for the 4 day route. The two routes that sleep in Zakopane have their own `climate` (1991-2020, table on Wikipedia).
-7. Position of the wooden church, the cemetery and the market in Zakopane, of the theatre, St Adalbert, Plac Nowy and via Floriańska: placed by us on the right street with OSRM, not read on a page.
+**Read on official pages, 25 December 2026, and corrected** (addresses in `sources`):
+- Park, tpn.gov.pl: ticket 11 zloty; night ban (dusk to dawn March to November, 22:00 to 5:00 December to February); dogs; trails are not closed for avalanches; length, time and altitude of the trails. Rescue 985 and +48 601 100 300, topr.pl; bulletin lawiny.topr.pl. All now in "good to know", in the emergency numbers and in the places.
+- Bus, szwagropol.pl: 10:50 to Zakopane and 11:25 back, both on the timetable of December 2026; 37 zloty; no buses on 25 December and Easter Sunday; fewer on the other holidays. The routes now use these two departures. The timetable will change: the text says so.
+- Airport train: 20 zloty; buses 209 and 300, night 902 (a guide said 208). City ticket 20 zloty for 24 hours, zone I.
+- Mine: 3.5 km (not 2), about 800 steps, bag 20 x 20 x 35 cm, Italian tours only bought before, closed on 25 December.
+- Wawel: hill from 6:00 to dusk; exhibitions closed 24 and 25 December and 1 January. "Closed on 11 November" was not found on any page: taken out.
+- krakow.travel: hours and prices of the cathedral (church free), St Mary's hours, Collegium Maius courtyard, Barbican and walls, dragon's cave, Old Synagogue, Remuh, Tempel, Schindler's factory, St Adalbert. Towers of 81 and 69 metres; "eight gates" taken out; the bell is "more than ten tons" (11 on this site, 13 in the guides).
+
+**The route with the valleys.** Strążyska (on foot from the town), Kościeliska (14 km, 5 hours) and Chochołowska (15 km, 4 and a half hours): lengths, times and altitudes are of the park. For Strążyska the park gives the time only for the long loop: the two and a half hours are ours, and the text says so. The climbs of 160, 300 and 240 metres are our subtraction of its altitudes. Every valley day has an alternative in the town, and the two long days have `over_limit`. June to October: the park keeps the high connecting trails closed until 15 May, and October can already have snow. No mountain trail in the winter route.
 
 **Left out:**
-- Mountain trails, Kasprowy, Morskie Oko (draft). Horse carts are not named at all. Seen only in web searches, so not used as facts: walking in the park at night is said to be forbidden from 22 to 5 since February 2026; the park was closed for snow at the end of March 2026.
-- Slovak side: neither the closed season of the high trails nor a bus could be read on an official page.
-- Auschwitz-Birkenau: it needs the official visiting rules. In Kazimierz there is no quiz, mission or joke about the Shoah.
-- Gubałówka: no usable photo without people in front. Schindler's factory, Czartoryski museum and others: no photo or no price.
+- Slovak side: hzs.sk is refused. The notice of the Polish park says that the Slovak trails above the huts are closed from 1 November to 31 May (the task said 15 June): to be read on a Slovak page first.
+- Morskie Oko (draft): 11.6 km on asphalt. The electric buses of the park have been suspended since 14 November 2026. Since 1 December the park no longer runs the horse carts; the county restarted them on 5 December. We do not offer them. No bus from Zakopane with a timetable that we could read.
+- Auschwitz-Birkenau: the official visiting rules could not be read. In Kazimierz there is no quiz, mission or joke about the Shoah.
+- Hours and prices of the drafts `castello-saline`, `villa-oksza`, `museo-tatra`: taken out, they were only in Wikivoyage. Kasprowy: no hours or price of the cable car.
 
-**Cost per day:** beds and food are weak (guides, no month): see `COSTI.md`. Tickets without a price (St Mary's, the buses to Zakopane) count as zero, so the real figure is a little higher.
+**Closed to this network, not got around:** hzs.sk, tanap.sk, majerbus.pl, gov.pl, Koleje Małopolskie, portalpasazera.pl, rozklad-pkp.pl, muzeumtatrzanskie.pl, zakopane.pl, pkl.pl, kopalnia.pl, muzeumkrakowa.pl, mnk.pl, mpk.krakow.pl, auschwitz.org, ambvarsavia.esteri.it. Wikipedia answered 429: stopped.
+
+**For the second check:**
+1. The open lines of the table above.
+2. Polish winter school holidays: no official page, so no dates; the text says to ask the hotel. Corpus Christi is in `good_to_know` without a date. Holidays are from Rough Guides, Routard and gov.uk.
+3. Climate of Kraków: from Wikivoyage, years not given. In April the average maximum is 15.8, just under the limit of 16 for "cold": a newer table could change the answer. The three routes that sleep in Zakopane have their own `climate` (1991-2020, table on Wikipedia).
+4. History and descriptions still rest on guides and Wikipedia. Position of the wooden church, the cemetery and the market in Zakopane, of the theatre, St Adalbert, Plac Nowy and via Floriańska: placed by us on the right street with OSRM. The starts of the three valleys come from the GPS tracks of the park.
+
+**Cost per day:** beds and food are weak (guides, no month): see `COSTI.md`. The mine, St Mary's and the taxis count as zero, so the real figure is higher.
 
 **Safety:** one sober line on the shooting of November 2026 in Kraków, from gov.uk.
 
-**Photos:** read on each Flickr page.
+**Photos:** licence read on each Flickr page.
 - José Antonio Cardoso Lagares (`sky_hlv`), CC BY 2.0: 18 photos, June and July 2018. His photos have a thin grey frame: 12 pixels were cut on each side (more in `plac-nowy`).
 - Jorge Láscar (`jlascar`), Andrew Milligan sumo, Agnieszka Baranowska (`25777650@N08`), CC BY 2.0. Małopolski Instytut Kultury (`mik_krakow`), CC BY-SA 2.0; it has 113 photos of Zakopane.
+- Valleys: Krok Za Horyzont Blog (`krokzahoryzontblog`), CC0, many good photos of the Chochołowska valley of October 2021; `faxepl` and Lukas Plewnia (`lplewnia`), CC BY-SA 2.0. The cover of the valley route is of October: in June the grass is greener.
 - Do not share: sinava, kalakeli, yvonneoelsner, alessandrorossini, kh-67, anselmoportes, lopamudrabarman, dayseraph, peterolthof, adamnowak, polandmfa, ntrinkhaus, bazylek, mikebertino90, photoshopnogo.
-- Winter photos: only Villa Koliba (January 2009), the cover of the winter route. The others are of summer.
+- Winter photos: only Villa Koliba (January 2009), the cover of the winter route.
 
-**Tests on 25 December 2026, with `main` merged (northern Norway included) and with this destination in `indice.json`; then all of them again without it, also passed:** `build.ps1` with nothing refused; `prova-componi.js` alone 169 of 169; `prova-abbina.js` 27 of 27, `prova-voli.js` 130 of 130, `prova-costi.js` 18 of 18, `prova-pagine.js` 39 of 39, `prova-google.js` 34 of 34, `prova-trasloco.js` 27 of 27, `prova-vecchi.js` 4 of 4. The three routes at 390x844 in each of their months (24 trips, five pages each): no error, nothing wider than the screen. Screenshots looked at: the first screen of all 24 (programme, places, info, map), and in full the programme of December, August and October, the info page of December and the places of August. Not looked at: the book, the PDF, dark mode, a real phone.
-
-**Request to the app chat (small):** the map draws neighbour countries in the colour of the sea. Near Zakopane Slovakia looks like water. The same happens in Lapland.
+**Tests on 25 December 2026, with the `main` of that day merged:** `build.ps1` with nothing refused. With the id in `indice.json` / without it, as pushed: `prova-componi.js` alone 176 of 176 / 172 of 172; `prova-abbina.js` 32 of 32; `prova-voli.js` 136 of 136 / 128 of 128; `prova-costi.js` 18 of 18; `prova-pagine.js` 57 of 57 / 56 of 56; `prova-google.js` 34 of 34; `prova-trasloco.js` 27 of 27; `prova-vecchi.js` 4 of 4; `prova-scambi.js` 16 of 16. With the id, the four routes at 390x844 in each of their months (29 trips, five pages each): no error, nothing wider than the screen. Looked at: the first screen of all 29, the whole programme of the valley route in October; in dark mode the programme, map, info and SOS; the book up to chapter VII. Not looked at: the PDF, a real phone.
 
 ## Next
 
