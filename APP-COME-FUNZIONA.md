@@ -177,7 +177,8 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 ## 17. PDF, calendar, messages
 
 - `pdf.js`, with `vendor/jspdf-4.2.1/` and its fonts, loaded only when asked (`pdfSheet()` in `app.js`). "Il viaggio in una pagina" is the page to print. On iPhone the share menu opens only right after a tap: that is why there is a button once the file is ready. To check a change, make the PDF of every destination and look at the pages.
-- `calendarExport()`: one event for each day, never the private link. Lines of 75 bytes at most, folded between two letters.
+- The fonts of the PDF have Latin, Greek and Cyrillic letters only: `pulito()` takes out the rest, so where only that would be left (a photo author in Japanese) other words are written.
+- `calendarExport()`: one event for each day, never the private link; the place with its country. Lines of 75 bytes at most, folded between two letters.
 - `foglio()` in `app.js` opens the share menu of the phone; if it does not open (after a wait the phone may refuse, as in SOS after the GPS) it copies the text instead. No button stays silent.
 - The preview of a link in WhatsApp is the same for every trip (`og:` in `index.html`). **Never add `og:url` or `rel="canonical"`:** some apps would open that address and lose the code of the trip.
 

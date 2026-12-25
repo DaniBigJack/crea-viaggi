@@ -537,6 +537,8 @@ function storyPronta(f) {
 }
 // La storia di un luogo, da Scopri
 const storyPlace = k => { const s = SC.find(x => x.k === k); if (s) storyShare({ img: imgURL(s.k), kicker: `Giorno ${s.day + 1} · ${s.hook}`, title: s.n, file: s.k, cr: s.cr }); };
+// Il nome dei file che si salvano (PDF e calendario): il titolo senza virgole, apostrofi e spazi
+const nomeFile = est => T.titolo.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '') + '.' + est;
 // ——— Il viaggio in PDF: si prepara sul telefono. Le parti pesanti (pdf.js e la libreria) si caricano solo qui ———
 const script = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); ko(new Error(src)); }; document.head.appendChild(s); });
 function pdfSheet() {
@@ -547,7 +549,7 @@ function pdfSheet() {
         if (!window.jspdf) await script('vendor/jspdf-4.2.1/jspdf.umd.min.js');
         if (!window.creaPDF) await script('pdf.js');
         const blob = await creaPDF({ T, SC, link: new URL(location.search || './', location.href).href, img: imgURL, mapSVG: w => mapSVG(null, 'hero', w), percorso: routeURL, letto: lettoRighe, todo: gruppiTodo(), prepA, data: fmtD, date: dayRange(), km: kmFmt, kmTot: kmTot() });
-        const nome = T.titolo.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '') + '.pdf', f = new File([blob], nome, { type: 'application/pdf' }), url = URL.createObjectURL(blob), manda = navigator.canShare?.({ files: [f] });
+        const nome = nomeFile('pdf'), f = new File([blob], nome, { type: 'application/pdf' }), url = URL.createObjectURL(blob), manda = navigator.canShare?.({ files: [f] });
         // iPhone apre il menu per salvare o mandare solo subito dopo un tocco: per questo c'è un pulsante, e non parte da solo
         box.innerHTML = `<p><b>Il PDF è pronto</b> <span class="mute">(${(blob.size / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB)</span></p><div class="row">${manda ? '<button class="btn" type="button" data-manda>Salva o manda</button>' : ''}<a class="btn${manda ? ' sec' : ''}" href="${url}" download="${esc(nome)}">Scarica</a></div>`;
         if (manda) box.querySelector('[data-manda]').onclick = () => navigator.share({ files: [f], title: T.titolo }).catch(e => { if (e.name !== 'AbortError') toast('Non si apre: prova con "Scarica"'); });
@@ -572,7 +574,7 @@ function zoned(ds, hm, tz) {
 // Il codice del viaggio apre il viaggio: nel file, che finisce in calendari di altri, va solo la sua impronta. È sempre la stessa, così importarlo due volte non raddoppia i giorni
 // I promemoria per il calendario, solo di quello che non è ancora segnato: una settimana prima di ogni data scritta (tre giorni prima di quella in cui si comincia a prenotare, che è circa), un mese prima del viaggio quello che resta, una settimana prima tutto
 function promemoria() {
-  const sposta = (ds, n) => { const p = pd(ds); p.setDate(p.getDate() + n); return iso(p); }, oggi = today(), domani = sposta(oggi, 1), M = mancaTodo(), righe = (L, d) => L.map(x => `- ${x[1]}${x[3]?.apre > d ? ` (da circa ${il(x[3].apre)})` : ''}`).join('\n'), P = [];
+  const sposta = (ds, n) => { const p = pd(ds); p.setDate(p.getDate() + n); return iso(p); }, oggi = today(), domani = sposta(oggi, 1), M = mancaTodo(), notti = x => x[0].startsWith('notte-') ? `, ${x[2].split(',')[0].replace(/^D/, 'd')}` : '', righe = (L, d) => L.map(x => `- ${x[1]}${notti(x)}${x[3]?.apre > d ? ` (da circa ${il(x[3].apre)})` : ''}`).join('\n'), P = [];
   if (phase() !== 'pre') return P;
   for (const { x, d, apre } of scade(M)) if (d) { const prima = sposta(d, apre ? -3 : -7); P.push({ k: 'e-' + x[0], d: prima > oggi ? prima : domani, t: `${apre ? 'Si prenota da circa' : 'Da prenotare entro'} ${il(d)}: ${cosa(x)}`, p: x[2] }); }
   const resto = M.filter(x => x[3]?.q !== 'fine'), mese = sposta(T.start, -30), settimana = sposta(T.start, -7);
@@ -593,14 +595,14 @@ async function calendarExport() {
   DAYS.forEach((d, i) => {
     const stops = d.stops.map(x => (x.h ? x.h + ' ' : '') + x.n).join('\n');
     L.push('BEGIN:VEVENT', `UID:${uid}-g${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(d.d), 'DTEND;VALUE=DATE:' + d8(next(d.d)),
-      'SUMMARY:' + txt(`${T.titolo} · G${i + 1} ${d.t}`), 'DESCRIPTION:' + txt(stops + (d.base ? `\nSi dorme ${prepA(d.base)} ${d.base}` : '')), ...(d.base ? ['LOCATION:' + txt(d.base)] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+      'SUMMARY:' + txt(`${T.titolo} · G${i + 1} ${d.t}`), 'DESCRIPTION:' + txt(stops + (d.base ? `\nSi dorme ${prepA(d.base)} ${d.base}` : '')), ...(d.base ? ['LOCATION:' + txt([d.base, T.paese].filter(Boolean).join(', '))] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
     const r = d.rit;
     if (r && r.h) { const st = zoned(d.d, r.h, d.tz); L.push('BEGIN:VEVENT', `UID:${uid}-r${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART:' + utc(st), 'DTEND:' + utc(st + 15 * 6e4), 'SUMMARY:' + txt('Partenza: ' + d.t), 'DESCRIPTION:' + txt(r.dove || ''), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt('Partenza tra 30 minuti'), 'END:VALARM', 'END:VEVENT'); }
   });
   for (const p of promemoria()) L.push('BEGIN:VEVENT', `UID:${uid}-${p.k}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(p.d), 'DTEND;VALUE=DATE:' + d8(next(p.d)), 'SUMMARY:' + txt(p.t), 'DESCRIPTION:' + txt(p.p), 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'TRIGGER:PT9H', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt(p.t), 'END:VALARM', 'END:VEVENT');
   L.push('END:VCALENDAR');
   const blob = new Blob([L.map(fold).join('\r\n')], { type: 'text/calendar;charset=utf-8' }), u = URL.createObjectURL(blob), a = document.createElement('a');
-  a.href = u; a.download = T.titolo.toLowerCase().replace(/\s+/g, '-') + '.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000);
+  a.href = u; a.download = nomeFile('ics'); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000);
   toast(phase() === 'pre' && mancaTodo().length ? 'Apri il file: nel calendario vanno i giorni e quello che manca' : 'Apri il file per aggiungere i giorni al calendario');
 }
 
