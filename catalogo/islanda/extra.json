@@ -402,8 +402,9 @@
     { "block": null, "text": "In Islanda la birra è stata vietata fino al 1° marzo 1989: oggi quel giorno si festeggia come \"giorno della birra\"." }
   ],
   "missions": [
-    { "block": "is-grabrok", "team": "La prima foto di gruppo in Islanda, sul bordo del cratere di Grábrók." },
-    { "block": "is-vidgelmir", "solo": "Dentro Víðgelmir, fotografa una stalattite di lava con la luce della tua torcia." },
+    { "block": null, "team": "La prima foto di gruppo in Islanda, con il vento nei capelli." },
+    { "block": "is-grabrok", "team": "Foto di gruppo sul bordo del cratere di Grábrók." },
+    { "block": "is-vidgelmir", "solo": "Dentro Víðgelmir, fotografa una stalattite di lava con la luce della torcia." },
     { "block": "is-baldur", "team": "Foto di gruppo sul ponte del traghetto Baldur, con la baia alle spalle." },
     { "block": "is-latrabjarg", "solo": "A Látrabjarg, fotografa l'oceano dal punto più occidentale d'Europa." },
     { "block": "is-dynjandi", "team": "Foto di gruppo ai piedi di Dynjandi, dove arrivano gli spruzzi." },
@@ -413,17 +414,15 @@
     { "block": "is-aldeyjarfoss", "team": "Foto di gruppo davanti ad Aldeyjarfoss, tra le colonne di basalto." },
     { "block": "is-dimmuborgir", "solo": "Trova a Dimmuborgir una roccia che sembra una faccia, e fotografala." },
     { "block": "is-askja", "team": "Foto di gruppo davanti al cratere di Víti, con il lago color latte." },
-    { "block": "is-hverfjall", "team": "Foto di gruppo sul bordo del cratere di Hverfjall, all'alba." },
+    { "block": "is-hverfjall", "team": "Foto di gruppo sul bordo del cratere di Hverfjall." },
     { "block": "is-hljodaklettar", "solo": "Fai l'eco a Hljóðaklettar e fotografa la roccia che ti ha risposto." },
     { "block": "is-kerlingarfjoll", "team": "Foto di gruppo tra i vapori di Hveradalir." },
-    { "block": null, "solo": "Fotografa la pista di Kjölur senza nessuna auto in vista." },
+    { "block": null, "blocks": ["is-kerlingarfjoll"], "solo": "Fotografa la pista di Kjölur senza nessuna auto in vista." },
     { "block": "is-haifoss", "team": "Foto di gruppo con Háifoss alle spalle." },
     { "block": "is-haifoss", "solo": "Fotografa Háifoss e Granni nella stessa inquadratura." },
     { "block": "is-landmannalaugar", "team": "Foto di gruppo sulle montagne colorate di Landmannalaugar." },
     { "block": "is-landmannalaugar", "solo": "Fotografa un pezzo di ossidiana lungo il sentiero (e lascialo lì)." },
-    { "block": null, "team": "Ultima foto di gruppo prima del volo: ognuno mima il suo momento preferito." },
-    { "block": null, "solo": "Fotografa lo scarpone più sporco del gruppo." },
-    { "block": "is-gerduberg", "team": "La prima foto di gruppo in Islanda, davanti alle colonne di Gerðuberg." },
+    { "block": "is-gerduberg", "team": "Foto di gruppo davanti alle colonne di Gerðuberg." },
     { "block": "is-ytri-tunga", "solo": "Fotografa una foca a Ytri Tunga (da lontano, con lo zoom)." },
     { "block": "is-kirkjufell", "team": "Foto di gruppo davanti al Kirkjufell, con le cascatelle." },
     { "block": "is-djupalonssandur", "solo": "Prova a sollevare Amlóði, la pietra più leggera di Djúpalónssandur, e fatti fotografare." },
@@ -441,7 +440,8 @@
     { "block": "is-svartifoss", "solo": "Fotografa le colonne di basalto di Svartifoss dal basso." },
     { "block": "is-seljalandsfoss", "team": "Foto di gruppo dietro la cascata di Seljalandsfoss." },
     { "block": "is-strokkur", "solo": "Fotografa lo Strokkur nel momento esatto dell'eruzione." },
-    { "block": null, "team": "Ultima foto di gruppo a Reykjavík, prima di dormire." }
+    { "block": null, "solo": "Fotografa lo scarpone più sporco del gruppo." },
+    { "block": null, "team": "Ultima foto di gruppo prima del volo: ognuno mima il suo momento preferito." }
   ],
   "bingo": [
     "Pecore in mezzo alla strada",

@@ -510,18 +510,7 @@
       ],
       "text": "Alla frontiera i controlli su cibo, piante, animali e terra sono severissimi. Scarponi, bastoncini e tenda si puliscono bene prima di partire e si dichiarano. Nel dubbio si dichiara sempre: per chi sbaglia c'è una multa immediata di 400 dollari neozelandesi."
     },
-    {
-      "months": [
-        10,
-        11,
-        12,
-        1,
-        2,
-        3,
-        4
-      ],
-      "text": "Milford Sound è affollata soprattutto dalle 9:30 alle 13:30: il parco consiglia di arrivare dopo le 13:30. Dal 27 dicembre 2026 al 10 gennaio 2027 c'è un bus gratuito da Knobs Flat, da prenotare online."
-    },
+    { "months": [10, 11, 12, 1, 2, 3, 4], "blocks": ["nz-milford-sound"], "text": "Milford Sound è affollata soprattutto dalle 9:30 alle 13:30: il parco consiglia di arrivare dopo le 13:30. Dal 27 dicembre 2026 al 10 gennaio 2027 c'è un bus gratuito da Knobs Flat, da prenotare online." },
     {
       "months": [
         5,
@@ -534,15 +523,7 @@
       ],
       "text": "D'inverno ghiaccio, neve e pericolo di valanghe rendono difficile la Milford Road: può chiudere e possono servire le catene. Per questo i viaggi che arrivano a Milford vanno da novembre ad aprile. Quelli della costa est si fanno tutto l'anno: verso Tekapo, però, neve e ghiaccio possono chiudere la strada, quindi si controlla la sera prima e si chiedono le catene al noleggio."
     },
-    {
-      "months": [
-        12,
-        1,
-        2,
-        3
-      ],
-      "text": "A inizio dicembre 2026 forti piogge hanno causato frane e chiusure in Fiordland e sulla strada del passo di Haast (SH6). Nei giorni prima di ogni tappa si controlla lo stato delle strade su journeys.nzta.govt.nz."
-    },
+    { "months": [12, 1, 2, 3], "blocks": ["nz-milford-road", "nz-milford-sound", "nz-costa-haast", "nz-blue-pools"], "text": "A inizio dicembre 2026 forti piogge hanno causato frane e chiusure in Fiordland e sulla strada del passo di Haast (SH6). Nei giorni prima di ogni tappa si controlla lo stato delle strade su journeys.nzta.govt.nz." },
     {
       "months": [
         1,
@@ -560,23 +541,8 @@
       ],
       "text": "Alcuni luoghi sono sacri per i Ngāi Tahu, il principale popolo māori dell'Isola del Sud: tra questi Aoraki e Kura Tāwhiti. Si resta sui sentieri, non si sale sulle rocce scolpite e si trattano con rispetto le figure di legno."
     },
-    {
-      "months": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12
-      ],
-      "text": "I moscerini della costa ovest e del Fiordland pungono: serve un buon repellente. La copertura del telefono manca in molte zone: mappe scaricate e qualcuno che sappia dove si va."
-    },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["nz-milford-road", "nz-milford-sound", "nz-grotte-te-anau", "nz-franz-josef", "nz-matheson", "nz-costa-haast", "nz-hokitika-gorge", "nz-punakaiki"], "text": "I moscerini della costa ovest e del Fiordland pungono: serve un buon repellente." },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "La copertura del telefono manca in molte zone: mappe scaricate e qualcuno che sappia dove si va." },
     {
       "months": [
         1,
@@ -601,16 +567,8 @@
       "Crema solare alta e cappello",
       "Il sole è molto più forte che in Italia, anche con le nuvole"
     ],
-    [
-      "repellente",
-      "Repellente per insetti",
-      "Contro i moscerini della costa ovest e del Fiordland"
-    ],
-    [
-      "giacca",
-      "Giacca impermeabile",
-      "A Milford possono cadere sette metri di pioggia in un anno"
-    ],
+    ["repellente", "Repellente per insetti", "Contro i moscerini della costa ovest e del Fiordland", {"blocks": ["nz-milford-road", "nz-milford-sound", "nz-grotte-te-anau", "nz-franz-josef", "nz-matheson", "nz-costa-haast", "nz-hokitika-gorge", "nz-punakaiki"]}],
+    ["giacca", "Giacca impermeabile", "In montagna e a ovest può piovere molto: a Milford, sette metri in un anno"],
     [
       "strati",
       "Pile e berretto",

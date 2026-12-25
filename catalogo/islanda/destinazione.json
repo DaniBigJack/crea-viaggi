@@ -265,14 +265,8 @@
     "checked_at": "2026-12-23"
   },
   "good_to_know": [
-    {
-      "months": [6, 7, 8, 9],
-      "text": "Le piste F degli Highlands aprono di solito tra giugno e luglio e chiudono da metà settembre: la data cambia ogni anno."
-    },
-    {
-      "months": [10, 11, 12, 1, 2, 3, 4],
-      "text": "Strade ghiacciate, poche ore di luce e molte strade dell'interno e dei fiordi chiuse: i percorsi pronti non sono adatti."
-    },
+    { "months": [6, 7, 8, 9], "blocks": ["is-askja", "is-kerlingarfjoll", "is-landmannalaugar"], "text": "Le piste F degli Highlands aprono di solito tra giugno e luglio e chiudono da metà settembre: la data cambia ogni anno." },
+    { "months": [6, 7, 8, 9], "blocks": ["is-askja", "is-kerlingarfjoll", "is-landmannalaugar"], "text": "Negli Highlands spesso il telefono non ha campo: mappe e indirizzi si scaricano prima." },
     {
       "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       "text": "Il tempo cambia in fretta: ogni mattina si controllano umferdin.is per le strade, vedur.is per il meteo e safetravel.is per la sicurezza."
@@ -283,11 +277,11 @@
     ["pile", "Pile o piumino leggero", "Anche d'estate si sta spesso sotto i 15 °C"],
     ["scarponi", "Scarponi da trekking", "Lava, ghiaia e sentieri bagnati"],
     ["costume", "Costume e asciugamano veloce", "Per le pozze e le vasche calde"],
-    ["frontale", "Frontale o torcia", "Per le grotte e le notti buie da fine agosto"],
+    ["frontale", "Frontale o torcia", "Da fine agosto le notti tornano buie", {"months": [8, 9]}],
     ["guanti", "Guanti e berretto", "Per il vento, le barche e i ghiacciai"],
-    ["mascherina", "Mascherina per dormire", "D'estate c'è luce quasi tutta la notte"],
+    ["mascherina", "Mascherina per dormire", "D'estate c'è luce quasi tutta la notte", {"months": [5, 6, 7, 8]}],
     ["patente", "Patente e carta di credito", "Per chi guida e per i distributori automatici"],
-    ["power", "Powerbank e cavo per l'auto", "Mappe offline: negli Highlands spesso non c'è campo"]
+    ["power", "Powerbank e cavo per l'auto", "Le mappe si scaricano prima di partire"]
   ],
   "phrases": [
     ["Halló / Hæ", "Ciao"],

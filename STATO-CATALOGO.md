@@ -47,6 +47,14 @@ Done in steps, one commit each. **Step 1, Croatia:**
 - Croatia: a line on shops closed on Sundays (law of July 2023) in `good_to_know`.
 - **Left out:** Finnish winter school holidays (no official page opens: fi.wikipedia, yllas.fi with www, oph.fi are closed for this network); Iceland and Albania (no holiday found that changes a trip from May to September or October, except perhaps Eid al-Adha in Albania, for which we have no page).
 
+**Step 4, conditions on suitcase, `good_to_know` and missions (ten destinations):**
+
+- Where one word was wrong only in some trips the text is now true for all (Albania swimsuit, sun and shoes; Morocco warm clothes; Japan rain jacket; Costa Rica jacket and maps; Canaries, where it was "22 degrees at the sea" also in August). Where the thing itself is not needed there is a condition: water shoes, sleeping mask, head torch in Iceland (August and September), warm clothes in Japan (November to March), sandals, fleece in Costa Rica, binoculars and cenote shoes in Mexico, repellent in New Zealand.
+- `good_to_know`: lines on places (Highlands, Tizi n'Tichka, gorges, Kii, north coast of Japan, Manuel Antonio, Río Celeste, Corcovado, Calakmul, Tulum, Milford, Haast, La Gomera) are shown only to who goes there.
+- **Mistake found in Iceland:** the mission "last group photo before the flight" came on day 1, and "in Reykjavík, before sleeping" on the day of the flight, also in trips that do not sleep there. Now there is a first photo, and the last one is last. The app keeps ticks by the text of the mission.
+
+**Step 6, lines that nobody saw:** taken out, because no route has those months: Albania and Norway and Iceland in winter, Morocco and Japan in summer. The same for the Costa Rican line on rain in the Caribbean from November to January and from May to July. If a route in those months is written, look for them in the history of `destinazione.json` before this commit. The validator has no "nobody sees it now" note left.
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.

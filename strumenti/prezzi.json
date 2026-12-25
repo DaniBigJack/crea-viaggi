@@ -1,5 +1,5 @@
 {
- "_about": "Proposed prices for the catalogue, not used by the app. \"bed\" is the default of a destination, \"bases\" the price of single places (it becomes \"bed\" of the base). See COSTI.md.",
+ "_about": "Proposed prices for the catalogue, not used by the app. \"bed\" is the default of a destination, \"bases\" the price of single places (it becomes \"bed\" of the base). \"links\": one ride, one adult, one way, for \"cost_eur\" in collegamenti.json. See COSTI.md.",
  "destinations": {
   "islanda": {
    "high": [
@@ -1325,6 +1325,72 @@
      "checked_at": "2026-12-24"
     }
    }
+  },
+  "lapponia-finlandese": {
+   "high": [
+    12
+   ],
+   "local": {
+    "eur": 7,
+    "status": "ok",
+    "note": "One person, one day: 3.60 to 10. A ride on bus 8 in Rovaniemi is 3.60; now and then a taxi. In Inari and Saariselka everything on these trips is on foot, so there it is an upper limit. Winter prices, December to March.",
+    "sources": [
+     "https://rovaniemi.tours/travel-costs-explained",
+     "https://suomiguide.fi/en/tutustu-suomeen/keskeiset-kaupungit-ja-alueet/winter-finland-10-days-itinerary/"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "food": {
+    "eur": 48,
+    "status": "ok",
+    "note": "One adult, one day: 30 to 45; 30 to 60; 40 to 80. Meals from the supermarket and one simple restaurant. A lunch menu is 13 to 18, a simple main course 15 to 25.",
+    "sources": [
+     "https://laplandtripplanner.com/lapland-costs-budget-guide/",
+     "https://hungrytravelfamily.com/blog/finland/how-expensive-is-a-trip-to-rovaniemi-real-costs-from-locals/",
+     "https://www.laplandescape.com/how-much-does-a-trip-to-rovaniemi-cost-in-2026/"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "bases": {
+    "rovaniemi": {
+     "eur": [
+      210,
+      338
+     ],
+     "status": "weak",
+     "note": "Double room in a simple or three-star hotel: January to March 110 to 200; 140 to 240; 220 to 350. December 250 to 350; 250 to 400; the first page says \"double or triple\" of its price. From 20 December to 3 January from 500: this figure is too low for Christmas. A fourth page says 90 to 160 all winter: left out, less than half of the official average of all hotels in January 2025, 311 (news site Verkkouutiset). Official averages of Lapland, table 11ix of Statistics Finland, quoted by two pages: 324 in December 2025, 261 in January, 263 to 271 in February, 231 in March 2026. Rovaniemi in December 2025: 482, with the glass igloos.",
+     "sources": [
+      "https://rovaniemi.tours/travel-costs-explained",
+      "https://laponie365.com/en/sleep/where-to-stay-rovaniemi/",
+      "https://www.laplandescape.com/how-much-does-a-trip-to-rovaniemi-cost-in-2026/",
+      "https://finnishlapland.com/blog/lapland-trip-cost",
+      "https://laplandtripplanner.com/lapland-tourism-statistics/",
+      "https://www.verkkouutiset.fi/a/rovaniemen-matkailijamaara-kasvoi-63-prosenttia-nain-kavi-hotellien-hinnoille/"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "saariselka": {
+     "eur": 204,
+     "status": "ok",
+     "note": "Simple cottage for two, November to April, 150 to 250 (a local company); standard hotel room 150 to 300; official average of the hotels in the municipality of Inari, which includes Saariselka, in December 2025: 187, with VAT. No page gives a different price for December.",
+     "sources": [
+      "https://majoituskuukkeli.fi/en/accommodation-guide-saariselka-2026-everything-you-need-to-know/",
+      "https://laplandai.com/blog/inari-vs-saariselka-which-to-choose",
+      "https://laplandtripplanner.com/lapland-tourism-statistics/"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "inari": {
+     "eur": 162,
+     "status": "ok",
+     "note": "Price lists for 1 December 2026 to 31 March 2027, two people: Hotel Inari 197 with breakfast, Crow Creek Cabins 127 without. At least three nights from 22 December to 10 January, two from 11 January to 14 March.",
+     "sources": [
+      "https://visitinari.fi/standard-rooms/",
+      "https://visitinari.fi/?p=268852"
+     ],
+     "checked_at": "2026-12-25"
+    }
+   }
   }
  },
  "car_extra": {
@@ -1720,6 +1786,50 @@
    ],
    "checked_at": "2026-12-24",
    "complete": false
+  }
+ },
+ "links": {
+  "fi-aeroporto-rovaniemi": {
+   "eur": 8,
+   "status": "ok",
+   "note": "One adult, one way. Bus Airport Express, ticket on board, by card.",
+   "sources": [
+    "https://www.meganstarr.com/rovaniemi-airport-to-the-city/",
+    "https://rovaniemi.tours/travel-costs-explained",
+    "https://visitfinland.com/fr/product/34243b3c-10a1-4857-a004-e48d6bf30977/airport-express"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  "fi-bus-rovaniemi-saariselka": {
+   "eur": 44,
+   "status": "weak",
+   "note": "One adult, one way: 45 to 51 (prices of last winter); 30 to 50. The price changes with the day and the company: some rides cost less if booked early.",
+   "sources": [
+    "https://laplandtripplanner.com/lapland-costs-budget-guide/",
+    "https://viatovia.com/blog/rovaniemi-airport-to-saariselka"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  "fi-ivalo-inari": {
+   "eur": 40,
+   "status": "ok",
+   "note": "One adult, one way, winter 2026/2027, from the page of Ilmari Slant, the company named in our catalogue. Booked at least 24 hours before. Late in the evening 60, says a guide. Hotel Inari sells its own shuttle for 70, booked 60 hours before.",
+   "sources": [
+    "https://ilmarislantky.com/services/",
+    "https://northernpolar.com/guides/ivalo-airport/",
+    "https://visitinari.fi/airport-shuttle"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  "fi-inari-saariselka": {
+   "eur": 95,
+   "status": "ok",
+   "note": "One way, for each of two people who share the car: private transfer of Ilmari Slant \"from 190\" for the car. One person alone pays 190. Check: the price list of Taxi Kuukkeli in Saariselka (9 to 12 to start, 1.40 a kilometre, 1.30 a minute) gives about 190 to 210 for 75 km. If the times fit, the two airport buses (40 and 15) cost 55.",
+   "sources": [
+    "https://ilmarislantky.com/services/",
+    "https://taxikuukkeli.fi/"
+   ],
+   "checked_at": "2026-12-25"
   }
  }
 }

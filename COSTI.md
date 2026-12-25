@@ -44,7 +44,7 @@ In `percorsi.json`, `car_extra` on a route: tolls, parking, car ferries and the 
 
 ## The prices collected
 
-They are in `strumenti/prezzi.json`, with pages and dates, for all ten destinations. `status` is `ok` or `weak` (an estimate of a travel site, an old price, or a price list that does not name the season). In `car_extra`, `complete: false` means that the note says what is missing: do not use it as it is.
+They are in `strumenti/prezzi.json`, with pages and dates, for ten destinations since 24 December 2026 and for Finnish Lapland since 25 December. `links` holds the prices of single buses and transfers, one adult one way, for `cost_eur` in `collegamenti.json`. `status` is `ok` or `weak` (an estimate of a travel site, an old price, or a price list that does not name the season). In `car_extra`, `complete: false` means that the note says what is missing: do not use it as it is.
 
 How the beds were chosen (`bed` for a whole destination, `bases` for single places):
 
@@ -100,8 +100,11 @@ Euros per person per day with these prices, without the flight. People see a fig
 | Kyoto, Nara e Osaka (`jp-kyoto-nara-osaka`), 8 days | 140 | 100 | 100 | 100 | 80 | 80 |
 | Terme, castelli e case sull'acqua (`jp-neve-terme-castelli`), 12 days | 150 | 100 | 100 | 130 | 90 | 90 |
 | I monti sacri del Kii (`jp-monti-sacri`), 14 days | 140 | 100 | 100 | – | – | – |
+| Il Circolo polare, senza fretta (`fi-rovaniemi-piano`), 4 days | 320 | 190 | 190 | 220 | 140 | 140 |
+| Inari, la terra dei sami (`fi-inari-sami`), 5 days | 230 | 160 | 160 | 230 | 160 | 160 |
+| Dal Circolo polare al lago Inari (`fi-grande-nord`), 7 days | 290 | 190 | 190 | 250 | 170 | 170 |
 
-A dash means that the trip has no month of that kind. Morocco has one price for the whole year.
+In Lapland the busy month is December, the others are January to March. A dash means that the trip has no month of that kind. Morocco has one price for the whole year.
 
 How much to trust them:
 
@@ -116,6 +119,7 @@ How much to trust them:
 - Costa Rica: the car is good, the beds outside La Fortuna are weak. Some of the best things have no price in the catalogue (Corcovado, the canals and turtles of Tortuguero, whales, hot springs), so these trips really cost more.
 - New Zealand: the car in summer is the weakest price of all: the pages go from 90 to 350 NZD a day.
 - Japan: Kyoto and the temples are good. The small towns are weak.
+- Finnish Lapland: Inari is good (two price lists), Saariselka fair, Rovaniemi weak, because the pages differ a lot. In the days of Christmas and New Year Rovaniemi costs much more (rooms from 500 euros), and the figure for December does not show it. The ride between Inari and Saariselka is a private car of 190 euros, counted as shared by two: for one person alone the trips `fi-inari-sami` and `fi-grande-nord` cost 10 to 20 euros a day more than the table.
 - In general, stops whose price is not known (boats, guides, camel rides) count as zero, and the note under the cost in the trip says that they are left out. The app says "da calcolare" only when car, road, beds or food are missing.
 - Tried in a copy of the catalogue with all these prices: the validator accepts them, all the tests pass, and the answers that find no trip go from 34% to 29%.
 
@@ -126,6 +130,7 @@ How much to trust them:
 - **Norway and New Zealand, the fee for leaving the car in another town.** Bergen to Alesund: two travellers were quoted 450 to 700 dollars in 2025, two travel sites say 50 to 100 euros and 1,000 to 2,500 NOK. Christchurch to Queenstown: GO Rentals says 100 to 2,000 NZD. Only a real quote helps.
 - **Norway:** the ferry Hjelmeland-Nesvik has its price in a list of vegvesen.no that automatic readers may not open. It is counted 88 NOK, the price of a longer crossing.
 - **Croatia, car:** only ranges from travel sites. Croatian companies publish their prices every day (for example lutar.hr, "Price List"), but only for that day: look in July.
+- **Finnish Lapland:** the bus from Rovaniemi to Saariselka has no public price list: 44 euros is from two guides, and the booking page shows the real price. No page gives room prices for Christmas in Saariselka. Akaslompolo and the bus from Kittila have no price: no trip uses them yet.
 - **Croatia, parking:** the city car parks of Skradin have no price list online, and a guide says the park's own car parks do not allow overnight parking, so ask the guesthouse. Zeleni vir: no fee found. The road down to it was closed to cars in June 2026 for works ([Novi list](https://www.novilist.hr/?p=1698019)), which were in their last phase in September ([Novi list](https://www.novilist.hr/?p=1752200)): check before the season. Plitvice has no parking price for December to February.
 - **Croatia:** new motorway tolls without barriers start on 1 March 2027: the plate must be registered, or there is a surcharge. Check the prices again then, and how rental companies handle it.
 - **Iceland:** Landmannalaugar is 1,500 ISK in our catalogue and 450 on one page read in December. The toll of the tunnel near Akureyri, which `is-ring-road` probably uses (there is a free road too), is not in `car_extra`. No fee was found for Askja, Kerlingarfjoll and Haifoss: they count as zero.

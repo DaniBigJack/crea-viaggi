@@ -59,7 +59,7 @@ async function carica() {
   return Promise.all(indice.destinations.map(async id => {
     const D = await A.completa(leggi, id), tempi = await leggi(id + '/tempi.json'), w = {};
     new Function('window', testo(`catalogo/${id}/mappa.js`))(w);
-    return { D, mappa: w.MAPDATA, viaggi: D.routes.map(x => prepara(x, D, tempi, regole)), dove: indirizzoDi(D) };
+    return { D, mappa: w.MAPDATA, viaggi: D.routes.filter(x => !x.retired).map(x => prepara(x, D, tempi, regole)), dove: indirizzoDi(D) };
   }));
 }
 

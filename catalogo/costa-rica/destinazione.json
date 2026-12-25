@@ -398,33 +398,8 @@
       ],
       "text": "È la stagione verde: di solito mattine buone e pioggia forte nel pomeriggio. Si visita presto. Dopo molta pioggia le strade di montagna possono avere frane: la sera prima si chiede in albergo se sono aperte."
     },
-    {
-      "months": [
-        9,
-        10
-      ],
-      "text": "Sul Pacifico sono i mesi più piovosi: a Quepos cadono più di 500 mm al mese. Il settore Sirena del Corcovado chiude tutto ottobre e a sud chiudono anche alcuni alberghi. Sui Caraibi invece piove meno: è il momento di Cahuita e Puerto Viejo."
-    },
-    {
-      "months": [
-        11,
-        12,
-        1,
-        5,
-        6,
-        7
-      ],
-      "text": "La costa dei Caraibi non ha una vera stagione secca: a Limón a dicembre, gennaio e luglio piove molto. I mesi migliori sono febbraio, marzo, settembre e ottobre."
-    },
-    {
-      "months": [
-        7,
-        8,
-        9,
-        10
-      ],
-      "text": "A Tortuguero le tartarughe verdi depongono le uova di notte: si vedono solo con guide autorizzate. A Uvita, negli stessi mesi, arrivano le megattere dall'emisfero sud."
-    },
+    { "months": [9, 10], "text": "Sul Pacifico sono i mesi più piovosi: a Quepos cadono più di 500 mm al mese. Sui Caraibi invece piove meno: è il momento di Cahuita e Puerto Viejo." },
+    { "months": [7, 8, 9, 10], "blocks": ["cr-tartarughe"], "text": "A Tortuguero le tartarughe verdi depongono le uova di notte: si vedono solo con guide autorizzate." },
     {
       "months": [
         1,
@@ -442,45 +417,20 @@
       ],
       "text": "Il sole tramonta tra le 17:05 e le 18:05, secondo il mese, e il buio arriva in fretta. Si guida solo di giorno: ogni tappa deve finire entro le 17. I tempi delle mappe sono ottimisti, perché ci sono camion, curve e ponti a una corsia."
     },
-    {
-      "months": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12
-      ],
-      "text": "I parchi nazionali hanno orari corti e alcuni un giorno di chiusura. Manuel Antonio e Río Celeste vogliono il biglietto online prima di arrivare; Corcovado si prenota almeno un mese prima, con la guida."
-    }
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "I parchi nazionali hanno orari corti e alcuni un giorno di chiusura." },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["cr-manuel-antonio"], "text": "Per entrare a Manuel Antonio serve il biglietto online, comprato prima di arrivare." },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["cr-rio-celeste"], "text": "Per entrare a Río Celeste serve il biglietto online, comprato prima di arrivare." },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["cr-corcovado"], "text": "Il Corcovado si prenota almeno un mese prima, con la guida." }
   ],
   "packing": [
-    [
-      "giacca",
-      "Giacca impermeabile leggera",
-      "A Monteverde si cammina dentro le nuvole, e sui Caraibi può piovere sempre"
-    ],
-    [
-      "pile",
-      "Un pile",
-      "Sull'Irazú e a San Gerardo la mattina ci sono pochi gradi"
-    ],
+    ["giacca", "Giacca impermeabile leggera", "Nei boschi di montagna e sui Caraibi può piovere sempre"],
+    ["pile", "Un pile", "In montagna la mattina ci sono pochi gradi", {"blocks": ["cr-irazu", "cr-san-gerardo", "cr-los-quetzales"]}],
     [
       "scarpe",
       "Scarpe chiuse da cammino",
       "Sentieri fangosi, radici e gradini bagnati"
     ],
-    [
-      "sandali",
-      "Sandali che si possono bagnare",
-      "Dalle barche di Drake si scende con i piedi in acqua"
-    ],
+    ["sandali", "Sandali che si possono bagnare", "Dalle barche di Drake si scende con i piedi in acqua", {"blocks": ["cr-baia-drake", "cr-corcovado"]}],
     [
       "repellente",
       "Repellente per zanzare",
@@ -496,11 +446,7 @@
       "Borraccia",
       "In molti parchi la plastica usa e getta non entra"
     ],
-    [
-      "sacco",
-      "Sacco impermeabile",
-      "Per telefono e documenti sulle barche"
-    ],
+    ["sacco", "Sacco impermeabile", "Per telefono e documenti, sulle barche e con la pioggia"],
     [
       "binocolo",
       "Binocolo",
@@ -521,11 +467,7 @@
       "Colón e dollari in piccoli tagli",
       "Barche, parcheggi e piccoli posti vogliono i contanti"
     ],
-    [
-      "mappe",
-      "Mappe offline",
-      "In montagna e a Drake il telefono prende poco"
-    ]
+    ["mappe", "Mappe offline", "In montagna e nei posti lontani il telefono prende poco"]
   ],
   "phrases": [
     [
