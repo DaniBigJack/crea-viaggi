@@ -279,6 +279,7 @@
     "checked_at": "2026-12-24"
   },
   "periods": [
+    {"name": "Settimane più care a Rovaniemi", "from": "12-20", "to": "01-03", "text": "Una camera a Rovaniemi può costare 500 € a notte o più: il costo al giorno indicato per il viaggio è troppo basso per questi giorni. Si prenota mesi prima, oppure si parte da metà gennaio.", "sources": ["https://rovaniemi.tours/travel-costs-explained"], "checked_at": "2026-12-25"},
     { "name": "Vigilia e Natale", "from": "12-24", "to": "12-25",
       "text": "Molti posti chiudono o fanno orario corto e ci sono meno bus. L'Arktikum è chiuso il 24 e aperto il 25; il museo Siida il 24 apre dalle 10 alle 14 e il 25 dalle 12 alle 17. A Rovaniemi molti ristoranti d'albergo in questi giorni sono solo per i loro ospiti: il tavolo si prenota molto prima.",
       "sources": ["https://siida.fi/en/visit/", "https://www.visitrovaniemi.fi/restaurants-at-christmas-time/", "https://arktikum.fi/en/visit/opening-hours/"], "checked_at": "2026-12-25" },
@@ -287,7 +288,6 @@
       "sources": ["https://siida.fi/en/visit/", "https://www.visitrovaniemi.fi/see-do/shopping/", "https://www.visitrovaniemi.fi/restaurants-at-christmas-time/"], "checked_at": "2026-12-25" }
   ],
   "good_to_know": [
-    { "months": [12, 1], "blocks": ["fi-arktikum", "fi-circolo-polare", "fi-aalto"], "text": "Dal 20 dicembre al 3 gennaio a Rovaniemi una camera può costare 500 € a notte o più: il costo al giorno indicato qui è troppo basso per quei giorni." },
     {
       "months": [
         12,
