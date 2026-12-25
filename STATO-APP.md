@@ -37,7 +37,7 @@ Who decides what comes next: the overview chat, in the mailbox (`LAVORO.md`). Da
 4. **Real quotes:** a car left in another town (Stavanger or Bergen to Ålesund, Christchurch to Queenstown); what the car and the rooms cost on their trips to Norway, Croatia and Iceland; for how many people the 72 euros of Albania were; the car class of `is-selvaggia`.
 5. **Firebase:** check that the TTL policy is active (collection group `viaggi`, field `scade`). No trip expires before December 2027.
 6. **WhatsApp:** delete each chat that came from the app 12 months after its last message, as the privacy page says.
-7. Which places they have visited, and their tips: ask, never guess.
+7. Which places they have visited, and their tips: ask, never guess. For the 29 places marked `visited` in Croatia and Iceland, the chat that built the saved hotels made a private page with a question for each (25 December 2026): Daniele fills it in when they have time, and then sees the texts before they go online.
 8. **«Su misura», when there are spare places:** decide whether to switch it on free (`'regole'`) or with the AI. For the AI: an Anthropic account, 5 dollars of credit without automatic top-up, a small function on Google Cloud; then yes to the new database rules and privacy words. Steps in `servizio/README.md`.
 
 ## If something is broken
@@ -107,6 +107,7 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 
 ## Last changes
 
+- 25 December 2026, night: **a saved hotel can be sent to travel companions** (chapter 8): a message, and a link that shows it on the other phone and saves it after a yes. Four sentences of the privacy page changed.
 - 25 December 2026, night: **saved hotels** (chapter 8). People keep name, address and booking code of each hotel on their phone, and "Naviga" takes them there. Three sentences of the privacy page changed. Stay22 is ready and off (chapter 12).
 - 25 December 2026, from the Tenerife trips by bus: a ride of 0 euros without a car on board says what its note says ("compreso nella tessera…"), not "gratis"; the cost line says "Mezzi pubblici, con la tessera" there; a new drawing `falesie`, the cliffs without puffins, for places outside the far north; the app reads `runs` and `runs_back` on a ride, the first and last departure of the day, and says "l'ultimo è alle 21:40" instead of "non sappiamo" (chapter 4). No ride has these keys yet: format and validator first.
 - 25 December 2026: the app reads the closing keys on a link too (a bus that does not run on 25 December). It changes the order of the days, or says it and offers another day of arrival (chapter 5). The catalogue has no such key yet: the overview chat adds the format, then the dates.

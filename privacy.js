@@ -18,7 +18,7 @@ box.innerHTML = `<div class="privacy">
   'Non serve un account, e l\'app non ti chiede nome, email o numero di telefono.',
   'Non ci sono pubblicità, statistiche sulle visite o cookie.',
   'Se crei un viaggio, il viaggio sta in un database a Milano. Il tuo nome no, perché non lo sappiamo.',
-  'Quello che spunti, timbri e giochi, e gli alloggi che salvi, restano sul tuo telefono.',
+  'Quello che spunti, timbri e giochi, e gli alloggi che salvi, restano sul tuo telefono, finché non li mandi tu a qualcuno.',
   'Se tocchi un link di Google, WhatsApp o altri, esci dall\'app e valgono le loro regole.'
 ])}</div>
 
@@ -29,11 +29,11 @@ box.innerHTML = `<div class="privacy">
 ${lista([
   'Le tue risposte alle sei domande, se cerchi solo viaggi senza auto, in quanti siete e da quale città partite.',
   'L\'elenco dei viaggi che hai aperto. Per quelli creati da te c\'è anche la chiave che serve a ' + (window.CAMBIA ? 'cambiarli e ' : '') + 'cancellarli.',
-  'Gli alloggi che salvi in un viaggio: nome, indirizzo e codice della prenotazione. Non vanno nel database, nel PDF o nel calendario. Google Maps riceve l\'indirizzo, o il nome, solo se tocchi «Naviga» o «Portami lì».',
+  'Gli alloggi che salvi in un viaggio: nome, indirizzo e codice della prenotazione. Non vanno nel database, nel PDF o nel calendario. Google Maps riceve l\'indirizzo, o il nome, solo se tocchi «Naviga» o «Portami lì». Con «Manda» prepari un messaggio con gli alloggi che scegli, il codice se lo lasci, e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',
   'Spunte, timbri, giochi, tema chiaro o scuro e le ultime previsioni del tempo.',
   'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'
 ])}
-<p>Queste cose non le riceve nessuno. «Togli da questo telefono», in fondo a Info, cancella un viaggio e quello che ci hai fatto. Per cancellare tutto, cancella i dati di questo sito nelle impostazioni del browser. Safari può farlo da solo se non apri l'app per sette giorni, salvo che sia nella schermata Home.</p>
+<p>Queste cose non le riceve nessuno, se non le mandi tu. «Togli da questo telefono», in fondo a Info, cancella un viaggio e quello che ci hai fatto. Per cancellare tutto, cancella i dati di questo sito nelle impostazioni del browser. Safari può farlo da solo se non apri l'app per sette giorni, salvo che sia nella schermata Home.</p>
 <p>Sono dati tecnici: servono solo a fare quello che chiedi all'app, e nessuno li usa per seguirti. Per questo non trovi un avviso con il consenso.</p>
 
 <h3>Che cosa va nel database</h3>
@@ -76,7 +76,7 @@ ${lista([
 <p>L'app la chiede solo se tocchi il pulsante della posizione sulla mappa, o «Condividi la mia posizione» in SOS, e solo se il telefono ha il tuo permesso. Non la salviamo e non la riceviamo. Sulla mappa ti fa vedere dove sei, quindi OpenFreeMap riceve la zona intorno a te. In SOS prepara un messaggio con un link di Google Maps, e scegli tu a chi mandarlo.</p>
 
 <h3>Link, PDF e immagini</h3>
-<p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link. Il calendario e le immagini no. Il link di una proposta contiene le tue sei risposte: chi lo riceve vede lo stesso viaggio.</p>
+<p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link. Il calendario e le immagini no. Il link di una proposta contiene le tue sei risposte: chi lo riceve vede lo stesso viaggio. Il link degli alloggi contiene nome, indirizzo, notti e, se lo lasci, codice: li legge solo il telefono di chi apre il link, il sito non li riceve.</p>
 
 <h3>Perché usiamo questi dati</h3>
 <p>Per creare il viaggio, riaprirlo, mandarlo a chi parte con te, rispondere se scrivi a Daniele e migliorare i viaggi. Non li vendiamo e non li usiamo per la pubblicità. Creare un viaggio è una tua scelta: domande e proposte funzionano anche senza. Le proposte le calcola il telefono con regole uguali per tutti.</p>
