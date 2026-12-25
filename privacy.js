@@ -76,7 +76,7 @@ ${lista([
 <p>L'app la chiede solo se tocchi il pulsante della posizione sulla mappa, o «Condividi la mia posizione» in SOS, e solo se il telefono ha il tuo permesso. Non la salviamo e non la riceviamo. Sulla mappa ti fa vedere dove sei, quindi OpenFreeMap riceve la zona intorno a te. In SOS prepara un messaggio con un link di Google Maps, e scegli tu a chi mandarlo.</p>
 
 <h3>Link, PDF e immagini</h3>
-<p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link. Il calendario e le immagini no. Il link di una proposta contiene le tue sei risposte: chi lo riceve vede lo stesso viaggio. Il link degli alloggi contiene nome, indirizzo, notti e, se lo lasci, codice: li legge solo il telefono di chi apre il link, il sito non li riceve.</p>
+<p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link. Il calendario e le immagini no. Il link di una proposta contiene le tue sei risposte: chi lo riceve vede lo stesso viaggio. Il link degli alloggi contiene nome, indirizzo, notti e, se lo lasci, codice: chi lo riceve li vede, il sito no.</p>
 
 <h3>Perché usiamo questi dati</h3>
 <p>Per creare il viaggio, riaprirlo, mandarlo a chi parte con te, rispondere se scrivi a Daniele e migliorare i viaggi. Non li vendiamo e non li usiamo per la pubblicità. Creare un viaggio è una tua scelta: domande e proposte funzionano anche senza. Le proposte le calcola il telefono con regole uguali per tutti.</p>
