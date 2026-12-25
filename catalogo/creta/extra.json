@@ -1,0 +1,443 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Quale mostro viveva nel labirinto di Creta?",
+   "o": [
+    "Il Minotauro",
+    "La Medusa",
+    "Un drago"
+   ],
+   "a": 0,
+   "x": "Il Minotauro, metà uomo e metà toro.",
+   "block": "gr-cnosso"
+  },
+  {
+   "q": "Quanto era grande il palazzo di Cnosso?",
+   "o": [
+    "Come due campi da tennis",
+    "Circa 20.000 metri quadrati",
+    "Come tutta la città di oggi"
+   ],
+   "a": 1,
+   "x": "Circa 20.000 metri quadrati, su più piani.",
+   "block": "gr-cnosso"
+  },
+  {
+   "q": "Dove sono gli affreschi originali di Cnosso?",
+   "o": [
+    "Ad Atene",
+    "Al museo di Heraklion",
+    "Sono andati perduti"
+   ],
+   "a": 1,
+   "x": "Al museo archeologico di Heraklion. A Cnosso ci sono le copie.",
+   "block": "gr-museo-heraklion"
+  },
+  {
+   "q": "Quali animali reggono la fontana di Heraklion?",
+   "o": [
+    "Quattro delfini",
+    "Quattro leoni",
+    "Quattro tori"
+   ],
+   "a": 1,
+   "x": "Quattro leoni, il simbolo di Venezia.",
+   "block": "gr-fontana-leoni"
+  },
+  {
+   "q": "Che cosa c'era al piano terra del castello Koules?",
+   "o": [
+    "Magazzini e celle",
+    "Una sala da ballo",
+    "Le cucine del re"
+   ],
+   "a": 0,
+   "x": "Ventisei stanze, usate come magazzini e come prigione.",
+   "block": "gr-koules"
+  },
+  {
+   "q": "Che cosa fu San Tito, oltre che una chiesa?",
+   "o": [
+    "Un teatro",
+    "Una moschea",
+    "Un mercato"
+   ],
+   "a": 1,
+   "x": "Una moschea, al tempo degli ottomani. È tornata chiesa nel 1925.",
+   "block": "gr-san-marco"
+  },
+  {
+   "q": "Quanti animali vivono nell'acquario di Creta?",
+   "o": [
+    "Circa 250",
+    "Circa 2.500",
+    "Circa 25.000"
+   ],
+   "a": 1,
+   "x": "Circa 2.500, in 60 vasche.",
+   "block": "gr-acquario"
+  },
+  {
+   "q": "Che cosa c'è in mezzo alla città di Agios Nikolaos?",
+   "o": [
+    "Un lago",
+    "Un vulcano",
+    "Un labirinto"
+   ],
+   "a": 0,
+   "x": "Un piccolo lago con le barche e le taverne.",
+   "block": "gr-agios-nikolaos"
+  },
+  {
+   "q": "Che cosa resta a Elounda, tra gli ulivi?",
+   "o": [
+    "Vecchi mulini a vento",
+    "Un faro egiziano",
+    "Un teatro romano"
+   ],
+   "a": 0,
+   "x": "Qualche vecchio mulino a vento di pietra.",
+   "block": "gr-elounda"
+  },
+  {
+   "q": "Di che cosa sono coperti i muri di Panagia Kera?",
+   "o": [
+    "Di mosaici d'oro",
+    "Di affreschi",
+    "Di conchiglie"
+   ],
+   "a": 1,
+   "x": "Di affreschi del Duecento e del Trecento.",
+   "block": "gr-kritsa"
+  },
+  {
+   "q": "Che cosa vuol dire galini in greco?",
+   "o": [
+    "Gallina",
+    "Calma",
+    "Porto"
+   ],
+   "a": 1,
+   "x": "Calma, serenità. Le leggende sul nome sono più di una.",
+   "block": "gr-agia-galini"
+  },
+  {
+   "q": "Quale mare c'è davanti ad Agia Galini?",
+   "o": [
+    "Il mar Nero",
+    "Il mare Libico",
+    "L'Adriatico"
+   ],
+   "a": 1,
+   "x": "Il mare Libico: dall'altra parte c'è l'Africa.",
+   "block": "gr-agia-galini-spiaggia"
+  },
+  {
+   "q": "Quale oggetto famoso fu trovato a Festo?",
+   "o": [
+    "Una maschera d'oro",
+    "Un disco d'argilla",
+    "Una spada"
+   ],
+   "a": 1,
+   "x": "Il disco di Festo, pieno di piccoli segni.",
+   "block": "gr-festo"
+  },
+  {
+   "q": "Chi arrivò a Matala negli anni Sessanta e Settanta?",
+   "o": [
+    "Gli hippy",
+    "I pirati",
+    "Gli astronauti"
+   ],
+   "a": 0,
+   "x": "Giovani hippy da tutto il mondo.",
+   "block": "gr-matala"
+  },
+  {
+   "q": "Che cosa è scolpito sul muro dell'Odeon di Gortina?",
+   "o": [
+    "Una mappa",
+    "Le leggi della città",
+    "Una ricetta"
+   ],
+   "a": 1,
+   "x": "Le leggi: è la Grande Iscrizione.",
+   "block": "gr-gortina"
+  },
+  {
+   "q": "Da dove esce l'acqua della fontana Rimondi?",
+   "o": [
+    "Da teste di leone",
+    "Da delfini",
+    "Da un'anfora"
+   ],
+   "a": 0,
+   "x": "Da tre teste di leone.",
+   "block": "gr-rethymno-porto"
+  },
+  {
+   "q": "Come chiamano i vecchi fari di Rethymno e Chania?",
+   "o": [
+    "Egiziani",
+    "Romani",
+    "Gemelli del vento"
+   ],
+   "a": 0,
+   "x": "Fari egiziani.",
+   "block": "gr-rethymno-faro"
+  },
+  {
+   "q": "Perché la Fortezza di Rethymno non ospitò tutta la città?",
+   "o": [
+    "Era troppo piccola",
+    "Era troppo lontana",
+    "Costava troppo"
+   ],
+   "a": 0,
+   "x": "La collina era piccola: dentro stava solo la guarnigione.",
+   "block": "gr-fortezza"
+  },
+  {
+   "q": "A che cosa servivano i neoria di Chania?",
+   "o": [
+    "A costruire e riparare le galee",
+    "A conservare l'olio",
+    "A curare i malati"
+   ],
+   "a": 0,
+   "x": "Erano i cantieri delle navi veneziane.",
+   "block": "gr-chania-porto"
+  },
+  {
+   "q": "Quale città minoica c'è sotto Chania?",
+   "o": [
+    "Kydonia",
+    "Troia",
+    "Sparta"
+   ],
+   "a": 0,
+   "x": "Kydonia.",
+   "block": "gr-chania-vicoli"
+  },
+  {
+   "q": "Quale dio, secondo la leggenda, nacque in una grotta di Creta?",
+   "o": [
+    "Zeus",
+    "Poseidone",
+    "Apollo"
+   ],
+   "a": 0,
+   "x": "Zeus, sul monte Ida.",
+   "block": null
+  }
+ ],
+ "facts": [
+  {
+   "block": null,
+   "text": "A Creta si dice «efcharistó» per ringraziare: si pronuncia efcaristò."
+  },
+  {
+   "block": null,
+   "text": "Quando in Italia sono le 12, a Creta sono le 13."
+  },
+  {
+   "block": null,
+   "text": "Nel 2027 la Pasqua ortodossa è il 2 maggio: quella cattolica è più di un mese prima."
+  },
+  {
+   "block": "gr-cnosso",
+   "text": "A Cnosso la luce arrivava anche nelle stanze interne: passava dai pozzi di luce, aperti verso il cielo."
+  },
+  {
+   "block": "gr-museo-heraklion",
+   "text": "Il museo copre più di 5.500 anni di storia."
+  },
+  {
+   "block": "gr-koules",
+   "text": "Nel 1630 il castello aveva 18 cannoni al piano terra e 25 di sopra."
+  },
+  {
+   "block": "gr-acquario",
+   "text": "La vasca più grande contiene 900.000 litri d'acqua."
+  },
+  {
+   "block": "gr-archanes",
+   "text": "Nelle tombe di Fourni sono stati trovati scarabei egizi."
+  },
+  {
+   "block": "gr-agia-galini",
+   "text": "Il villaggio antico si chiamava Soulia."
+  },
+  {
+   "block": "gr-festo",
+   "text": "Al teatro di Festo ci si sedeva su otto gradoni di pietra."
+  },
+  {
+   "block": "gr-matala",
+   "text": "Le grotte sono scavate in una roccia così tenera che il mare e il vento continuano a cambiarla."
+  },
+  {
+   "block": "gr-rethymno-faro",
+   "text": "La spiaggia di Rethymno è lunga più di 20 chilometri."
+  },
+  {
+   "block": "gr-arkadi",
+   "text": "La chiesa di Arkadi è del 1587: lo dice una scritta sul campanile."
+  },
+  {
+   "block": "gr-kritsa",
+   "text": "La navata centrale di Panagia Kera ha due strati di affreschi, uno sopra l'altro."
+  }
+ ],
+ "missions": [
+  {
+   "block": null,
+   "team": "La prima foto di gruppo con il mare dietro."
+  },
+  {
+   "block": null,
+   "solo": "Ordina qualcosa in greco e di' «efcharistó» alla fine."
+  },
+  {
+   "block": null,
+   "team": "Assaggiate un formaggio che non conoscete e date un voto da 1 a 10."
+  },
+  {
+   "block": "gr-fontana-leoni",
+   "solo": "Conta i leoni della fontana e trova quello con la faccia più simpatica."
+  },
+  {
+   "block": "gr-cnosso",
+   "team": "Trovate tre corna di toro o tre tori, dipinti o di pietra."
+  },
+  {
+   "block": "gr-museo-heraklion",
+   "solo": "Scegli l'oggetto che porteresti a casa e spiega perché."
+  },
+  {
+   "block": "gr-koules",
+   "team": "Trovate un leone alato sui muri."
+  },
+  {
+   "block": "gr-san-marco",
+   "team": "Una foto sotto il grande platano di San Tito."
+  },
+  {
+   "block": "gr-acquario",
+   "solo": "Trova un pesce che somiglia a qualcuno del gruppo."
+  },
+  {
+   "block": "gr-archanes",
+   "team": "Una pausa in piazza senza telefoni, almeno dieci minuti."
+  },
+  {
+   "block": "gr-agios-nikolaos",
+   "team": "Fate il giro della riva del lago e scegliete la barca più bella."
+  },
+  {
+   "block": "gr-elounda",
+   "solo": "Fotografa un mulino in modo che sembri piccolissimo."
+  },
+  {
+   "block": "gr-kritsa",
+   "solo": "Trova sui muri una storia che conosci già."
+  },
+  {
+   "block": "gr-agia-galini",
+   "team": "Salite fino alla casa più alta e guardate il porto."
+  },
+  {
+   "block": "gr-agia-galini-spiaggia",
+   "team": "Costruite un labirinto di sabbia. Chi fa il Minotauro?"
+  },
+  {
+   "block": "gr-festo",
+   "team": "Sedetevi sui gradoni e inventate uno spettacolo di un minuto."
+  },
+  {
+   "block": "gr-matala",
+   "solo": "Scegli la grotta in cui avresti dormito."
+  },
+  {
+   "block": "gr-gortina",
+   "team": "Scrivete tre leggi del vostro viaggio."
+  },
+  {
+   "block": "gr-rethymno-porto",
+   "team": "Trovate la fontana Rimondi senza guardare la mappa."
+  },
+  {
+   "block": "gr-rethymno-faro",
+   "team": "La foto del faro con il cielo della sera."
+  },
+  {
+   "block": "gr-fortezza",
+   "solo": "Dai bastioni, indica dove sta la spiaggia più lunga."
+  },
+  {
+   "block": "gr-chania-porto",
+   "team": "Arrivate a piedi fino al faro, se il mare è calmo."
+  },
+  {
+   "block": "gr-chania-vicoli",
+   "solo": "Trova la porta del colore più bello."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto prima del volo, nella stessa posizione della prima."
+  }
+ ],
+ "bingo": [
+  {
+   "text": "Un toro di pietra o dipinto",
+   "blocks": [
+    "gr-cnosso",
+    "gr-museo-heraklion"
+   ]
+  },
+  {
+   "text": "Un leone alato",
+   "blocks": [
+    "gr-koules",
+    "gr-san-marco"
+   ]
+  },
+  {
+   "text": "Un mulino a vento",
+   "blocks": [
+    "gr-elounda"
+   ]
+  },
+  {
+   "text": "Una grotta nella roccia",
+   "blocks": [
+    "gr-matala"
+   ]
+  },
+  {
+   "text": "Una cupola di moschea",
+   "blocks": [
+    "gr-fortezza",
+    "gr-chania-porto"
+   ]
+  },
+  "Un gatto che dorme al sole",
+  "Un pannello solare sul tetto",
+  "Una barca di legno",
+  "Una porta blu",
+  "Un albero di ulivo",
+  "Una scritta che non sai leggere",
+  "Un pope con la barba",
+  "Una sedia di paglia fuori da un caffè",
+  "Un vaso con il basilico",
+  "Una capra",
+  "Un bicchierino di raki",
+  "Un faro o un molo",
+  "Qualcuno che gioca a tavli",
+  "Una bandiera greca",
+  "Un autobus di linea",
+  "Un tramonto"
+ ]
+}
