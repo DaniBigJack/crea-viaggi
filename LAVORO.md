@@ -34,8 +34,9 @@ The app must understand everything `FORMATO.md` allows. A format change goes onl
 **On 24 December 2026 Daniele gave the overview chat the lead and permission to work completely on its own, publishing included: do not wait for their ok.** Publish when all the checks below pass, then tell them what is new. The app chat does the same once Daniele has told it so in its own chat. Only one chat publishes at a time.
 
 1. `git fetch origin main` and merge it into your branch. For a conflict in `sw.js` or `sommario.json`, take either version: step 2 writes them again.
-2. `strumenti/build.ps1` (checks the catalogue, writes the generated files).
-3. `node strumenti/prova-abbina.js` and `node strumenti/prova-componi.js`. If the validator changed, also `strumenti/prova-valida.ps1`.
+2. After new or changed photos: `python strumenti/foto-leggere.py` (light copies: publish `foto/` too). Then `strumenti/build.ps1` (checks the catalogue, writes the generated files).
+3. All the tests, at the same time to save minutes: `node strumenti/` + `prova-abbina.js`, `prova-componi.js`, `prova-costi.js`, `prova-voli.js`, `prova-pagine.js`, `prova-google.js`, `prova-trasloco.js`. If the validator changed, also `strumenti/prova-valida.ps1`.
+   A test on the real catalogue checks that nothing is wrong. It never asks that something is missing, nor which trip comes first: the catalogue changes every day.
 4. Open the app at phone size (390 x 844) and use what you changed.
 5. **Update your state file**, commit, push to your branch, then to `main`. Never force. If `main` has moved, go back to step 1.
 6. Check that the live site has the new version.

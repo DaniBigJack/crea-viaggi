@@ -80,7 +80,8 @@
       "open": [
         "09:00",
         "15:00"
-      ]
+      ],
+      "book_ahead": true
     },
     {
       "id": "no-kabelvag",
@@ -925,7 +926,8 @@
         "18:00",
         "19:00"
       ],
-      "guide": true
+      "guide": true,
+      "book_ahead": true
     },
     {
       "id": "no-orto-botanico",

@@ -60,6 +60,10 @@ $full = @'
   "car_4x4": { "eur": [90, 120], "sources": ["https://auto.org/"], "checked_at": "2026-12-01" }, "fuel": { "eur": 1.8, "sources": ["https://benzina.org/"], "checked_at": "2026-12-01" }, "food": { "eur": 30, "sources": ["https://cibo.org/"], "checked_at": "2026-12-01" },
   "local": { "eur": 5, "sources": ["https://metro.org/"], "checked_at": "2026-12-01" }, "bed": { "eur": [70, 90], "sources": ["https://letti.org/"], "checked_at": "2026-12-01" } },
  "bed": { "eur": 55, "sources": ["https://letti.org/"], "checked_at": "2026-12-01" }, "car_extra": { "eur": 24, "sources": ["https://pedaggi.org/"], "checked_at": "2026-12-01" },
+ "periods": [
+  { "name": "Festa del lago", "from": "2027-06-10", "to": "2027-06-12", "avoid": true, "text": "Il paese e pieno.", "sources": ["https://festa.org/"], "checked_at": "2026-12-01" },
+  { "name": "Capodanno", "from": "12-29", "to": "01-04", "text": "Quasi tutto chiude.", "sources": ["https://festa.org/"], "checked_at": "2026-12-01" } ],
+ "climate": { "base": "beta", "tmax_c": [1,2,3,4,5,6,7,8,9,10,11,12], "tmin_c": [-5,-4,-3,-2,-1,0,1,2,3,4,5,6], "years": "1991-2020", "sources": ["https://meteo.org/y"], "checked_at": "2026-12-01" },
  "variants": [
   { "id": "ritorno-da-b", "airport_out": "BBB", "replace": [3, 4], "text": "Si riparte dall'altro aeroporto.", "months": [6], "days": [
    { "title": "Grotta", "art": "grotta", "base": "beta", "stops": [{ "block": "pr-grotta", "at": "14:00" }] },
@@ -71,6 +75,7 @@ $full = @'
    { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "stops": [] } ] } ]
 }
 '@
+function New-When($o) { [pscustomobject]$o }   # a line with its conditions
 function New-Full {   # the good trip with every key for flights, nights and prices, a second airport (BBB, 20 minutes from everything) and two variants
   $c = New-Case; $x = ConvertFrom-Json $full; $d = $c.destinazione
   $d.airports += [pscustomobject]@{ code = 'BBB'; name = 'Altro'; ll = @(45.2, 15.2) }
@@ -82,12 +87,17 @@ function New-Full {   # the good trip with every key for flights, nights and pri
   Set-Key $d 'prices' $x.prices; Set-Key $d.bases[1] 'bed' $x.bed; Set-Key $d.bases[1] 'timezone' 'Europe/Zagreb'; Set-Key $c.percorsi.routes[0] 'car_extra' $x.car_extra
   Set-Key $c.blocchi.blocks[0] 'closed_days' @(1); Set-Key $c.blocchi.blocks[1] 'closed_days' @(1, 2, 7); Set-Key $c.blocchi.blocks[0] 'book_days_before' 30
   Set-Key $c.percorsi.routes[0].days[1] 'keep' 'Il lago e il motivo del viaggio.'; Set-Key $c.percorsi.routes[0] 'variants' $x.variants
+  Set-Key $d 'periods' $x.periods; Set-Key $c.percorsi.routes[0] 'climate' $x.climate; Set-Key $c.blocchi.blocks[0] 'book_ahead' $true
+  $d.packing += , @('zanzare', 'Antizanzare', 'x', (New-When @{ months = @(6, 7); blocks = @('pr-lago', 'pr-grotta') })); $d.packing += , @('patente', 'Patente', 'x', (New-When @{ car = $true }))
+  $d.good_to_know += New-When @{ months = @(6); text = 'Al lago si nuota.'; blocks = @('pr-lago'); car = $true }
+  $c.extra.missions += New-When @{ block = $null; team = 'Bagno di sera'; months = @(6) }; $c.extra.bingo = @((New-When @{ text = 'Lucertola'; months = @(6, 7) })) + $c.extra.bingo
   $c
 }
 function Get-Case($kind) { if ($kind -eq 1) { New-Train } elseif ($kind -eq 2) { New-Full } else { New-Case } }
 $names = {   # short names for the cases below
   $b = $c.blocchi.blocks[0]; $g = $c.blocchi.blocks[1]; $d = $c.destinazione; $r = $c.percorsi.routes[0]; $l = $c.collegamenti.links | Select-Object -First 1
   $f = $c.regole.flights; $a = $d.airports[0]; $n = $d.bases[0].sleep; $v = @($r.variants)[0]; $p = $d.prices
+  $e = $c.extra; $h = @($d.periods)[0]
 }
 function Write-Case($c) {
   foreach ($f in 'destinazione', 'blocchi', 'bozze', 'percorsi', 'foto', 'extra', 'libro', 'tempi') { [IO.File]::WriteAllText("$dir/$f.json", (ConvertTo-Json $c.$f -Depth 12), $utf8) }
@@ -100,7 +110,7 @@ function Write-Case($c) {
 }
 
 # name, what is broken, text the validator must answer with, and which trip: nothing = by car, 1 = by train, 2 = with flights, nights and prices
-# $c = whole case, $b = first block, $g = second block, $d = destination, $r = route, $l = the train, $f = flights in regole.json, $a = first airport, $n = where to sleep in the first base, $v = first variant, $p = prices
+# $c = whole case, $b = first block, $g = second block, $d = destination, $r = route, $l = the train, $f = flights in regole.json, $a = first airport, $n = where to sleep in the first base, $v = first variant, $p = prices, $e = extra, $h = first holiday
 $zones = try { [void][TimeZoneInfo]::FindSystemTimeZoneById('Europe/Rome'); $true } catch { $false }   # Windows PowerShell 5.1 knows no IANA names
 $tests = @(
   @('block: no sources', { Remove-Key $b 'sources' }, "'sources' is missing"),
@@ -337,6 +347,74 @@ $tests = @(
   @('on sale: an airport', { Set-Key $a 'book_opens_days' 30 }, "airport AAA \| unknown key 'book_opens_days'", 2),
   @('on sale: a train, wrong number', { Set-Key $l 'book_opens_days' -28 }, "link pr-treno \| 'book_opens_days' must be a whole number", 1),
   @('on sale: a train that need not be booked', { Set-Key $l 'book_opens_days' 28; $l.book_ahead = $false }, "link pr-treno \| 'book_opens_days' is there, so 'book_ahead' must be true", 1),
+  @('holiday: 30 February', { $h.from = '2027-02-30'; $h.to = '2027-03-02' }, "period Festa del lago \| 'from' must be a day that exists", 2),
+  @('holiday: 29 February of a year that has none', { $h.from = '2027-02-20'; $h.to = '2027-02-29' }, "'to' must be a day that exists", 2),
+  @('holiday: 29 February every year', { $h.from = '02-29'; $h.to = '03-02' }, "'from' must be a day that exists", 2),
+  @('holiday: month 13', { $h.from = '13-01'; $h.to = '13-02' }, "'from' must be a day that exists", 2),
+  @('holiday: day and month swapped', { $h.from = '10-06-2027' }, "'from' must be a day that exists", 2),
+  @('holiday: words', { $h.to = 'fine giugno' }, "'to' must be a day that exists", 2),
+  @('holiday: a number', { $h.from = 610 }, "'from' must be a day that exists", 2),
+  @('holiday: the end before the start', { $h.to = '2027-06-09' }, "period Festa del lago \| 'from' is after 'to'", 2),
+  @('holiday: the year only at the start', { $h.to = '06-12' }, "'from' and 'to': the year in both, or in none", 2),
+  @('holiday: the year only at the end', { $h.from = '06-10' }, "'from' and 'to': the year in both, or in none", 2),
+  @('holiday: every year, start and end swapped', { $h.from = '06-12'; $h.to = '06-10' }, 'it lasts 364 days', 2),
+  @('holiday: a whole season', { $h.from = '2027-06-01'; $h.to = '2027-09-01' }, 'it lasts 93 days', 2),
+  @('holiday: no source', { Remove-Key $h 'sources' }, "period Festa del lago \| 'sources' is missing", 2),
+  @('holiday: never checked', { Remove-Key $h 'checked_at' }, "period Festa del lago \| 'checked_at' is missing", 2),
+  @('holiday: no text', { $h.text = ' ' }, "period Festa del lago \| 'text' is empty", 2),
+  @('holiday: no name', { $h.name = '' }, "period 1 \| 'name' is empty", 2),
+  @('holiday: avoid in words', { $h.avoid = 'si' }, "'avoid' must be true or false", 2),
+  @('holiday: unknown key', { Set-Key $h 'until' '2027-06-12' }, "period Festa del lago \| unknown key 'until'", 2),
+  @('holiday: the same one twice', { $d.periods += $h }, 'it is there twice', 2),
+  @('holiday: not a list', { $d.periods = $h }, "'periods' must be a list", 2),
+  @('conditions: suitcase, a place that does not exist', { $d.packing[3][3].blocks = @('pr-lago', 'pr-mare') }, "packing zanzare \| 'pr-mare' does not exist", 2),
+  @('conditions: suitcase, a place in capital letters', { $d.packing[3][3].blocks = @('PR-lago') }, "packing zanzare \| 'PR-lago' does not exist", 2),
+  @('conditions: suitcase, one place not in a list', { $d.packing[3][3].blocks = 'pr-lago' }, "'blocks' must be a list of places", 2),
+  @('conditions: suitcase, an empty list of places', { $d.packing[3][3].blocks = @() }, "'blocks' must be a list of places", 2),
+  @('conditions: suitcase, a place twice', { $d.packing[3][3].blocks = @('pr-lago', 'pr-lago') }, "'blocks' repeats a place", 2),
+  @('conditions: suitcase, month 13', { $d.packing[3][3].months = @(6, 13) }, "packing zanzare \| 'months' has a wrong value: 13", 2),
+  @('conditions: suitcase, one month not in a list', { $d.packing[3][3].months = 6 }, "packing zanzare \| 'months' must be a list", 2),
+  @('conditions: suitcase, no months', { $d.packing[3][3].months = @() }, "packing zanzare \| 'months' is missing or empty", 2),
+  @('conditions: suitcase, only for who does not drive', { $d.packing[4][3].car = $false }, "packing patente \| 'car' can only be true", 2),
+  @('conditions: suitcase, unknown key', { $d.packing += , @('sci', 'Sci', 'x', (New-When @{ month = @(1) })) }, "packing sci \| unknown key 'month'"),
+  @('conditions: suitcase, empty', { $d.packing += , @('sci', 'Sci', 'x', (New-When @{})) }, 'packing sci \| the fourth element must be conditions'),
+  @('conditions: suitcase, words', { $d.packing += , @('sci', 'Sci', 'x', "d'inverno") }, 'packing sci \| the fourth element must be conditions'),
+  @('suitcase: a line of two', { $d.packing += , @('sci', 'Sci') }, 'packing sci \| a line is'),
+  @('suitcase: a line of five', { $d.packing += , @('sci', 'Sci', 'x', (New-When @{ car = $true }), 'y') }, 'packing sci \| a line is'),
+  @('suitcase: a line without the reason', { $d.packing += , @('sci', 'Sci', '') }, 'packing sci \| a line is'),
+  @('suitcase: an id twice', { $d.packing += , @('a', 'Altro', 'x') }, 'packing a \| id used twice'),
+  @('suitcase: an id with a space', { $d.packing += , @('da sci', 'Sci', 'x') }, 'packing da sci \| the id must look like'),
+  @('suitcase: only two lines for everybody', { $d.packing = $d.packing[1..4] }, "'packing' needs at least 3 entries without conditions", 2),
+  @('conditions: good to know, a place that does not exist', { $d.good_to_know[1].blocks = @('pr-mare') }, "good_to_know 2 \| 'pr-mare' does not exist", 2),
+  @('conditions: good to know, months are always there', { Remove-Key $d.good_to_know[1] 'months' }, "good_to_know 2 \| 'months' is missing", 2),
+  @('good to know: unknown key', { Set-Key $d.good_to_know[0] 'block' 'pr-lago' }, "good_to_know 1 \| unknown key 'block'"),
+  @('conditions: a mission, a place that does not exist', { Set-Key $e.missions[0] 'blocks' @('pr-mare') }, "mission 1 \| 'pr-mare' does not exist"),
+  @('conditions: a mission, for who drives, in words', { Set-Key $e.missions[0] 'car' 'si' }, "mission 1 \| 'car' can only be true"),
+  @('mission: unknown key', { Set-Key $e.missions[0] 'month' @(6) }, "mission 1 \| unknown key 'month'"),
+  @('mission: for nobody', { $e.missions[0].team = ''; $e.missions[0].solo = $null }, "mission 1 \| 'team' or 'solo' is missing"),
+  @('conditions: not for the quiz, the app does not read them', { Set-Key $e.quiz[0] 'months' @(6) }, "quiz \| unknown key 'months'"),
+  @('conditions: not for the facts, the app does not read them', { Set-Key $e.facts[0] 'blocks' @('pr-lago') }, "facts \| unknown key 'blocks'"),
+  @('conditions: bingo, a place that does not exist', { Set-Key $e.bingo[0] 'blocks' @('pr-mare') }, "bingo 1 \| 'pr-mare' does not exist", 2),
+  @('conditions: bingo, only 15 squares for everybody', { $e.bingo = $e.bingo[0..15] }, 'the bingo needs 16 squares without conditions, not 15', 2),
+  @('conditions: bingo, a square after 16 for everybody', { $e.bingo += New-When @{ text = 'Neve'; months = @(6) } }, 'bingo 18 \| nobody ever sees it', 2),
+  @('bingo: 17 squares for everybody', { $e.bingo += '17' }, 'the bingo needs 16 squares without conditions, not 17'),
+  @('bingo: a square with a text only', { $e.bingo[0] = New-When @{ text = 'Gatto' } }, 'bingo 1 \| no conditions: write only the text'),
+  @('bingo: a square without a text', { Remove-Key $e.bingo[0] 'text' }, "bingo 1 \| 'text' is missing", 2),
+  @('bingo: an empty square', { $e.bingo[3] = ' ' }, 'bingo 4 \| a square is a text'),
+  @('climate of a route: a base that does not exist', { $r.climate.base = 'gamma' }, "route giro climate \| base 'gamma' does not exist", 2),
+  @('climate of a route: the base of the destination', { $r.climate.base = 'alfa' }, 'route giro climate \| the base is the one of the destination', 2),
+  @('climate of a route: a base where it does not sleep', { $r.days[2].base = 'alfa' }, "route giro climate \| no night of this route is at 'beta'", 2),
+  @('climate of a route: eleven months', { $r.climate.tmin_c = @(1..11) }, "route giro climate \| 'tmin_c' must have 12 numbers", 2),
+  @('climate of a route: a month in words', { $r.climate.tmax_c[3] = 'mite' }, "route giro climate \| 'tmax_c' must have 12 numbers", 2),
+  @('climate of a route: day and night swapped', { $x = $r.climate.tmax_c; $r.climate.tmax_c = $r.climate.tmin_c; $r.climate.tmin_c = $x }, 'route giro climate \| month 1: the night is warmer than the day', 2),
+  @('climate of a route: no years', { Remove-Key $r.climate 'years' }, "route giro climate \| 'years' is missing", 2),
+  @('climate of a route: no source', { $r.climate.sources = @() }, "route giro climate \| 'sources' is missing or empty", 2),
+  @('climate of a route: unknown key', { Set-Key $r.climate 'rain_mm' @(1..12) }, "route giro climate \| unknown key 'rain_mm'", 2),
+  @('climate of the destination: thirteen numbers', { $d.climate.tmax_c += 17 }, "destinazione.json climate \| 'tmax_c' must have 12 numbers"),
+  @('booking: a place, in words', { $b.book_ahead = 'si' }, "pr-lago \| 'book_ahead' must be true or false", 2),
+  @('booking: a place with the days, but not to be booked', { $b.book_ahead = $false }, "pr-lago \| it has the days for booking, so 'book_ahead' cannot be false", 2),
+  @('booking: a base, book_ahead', { Set-Key $d.bases[1] 'book_ahead' $true }, "base beta \| unknown key 'book_ahead'", 2),
+  @('months: one month not in a list', { $r.months = 6 }, "route giro \| 'months' must be a list"),
   @('time zone: only the town', { $d.bases[1].timezone = 'Zagreb' }, "base beta \| 'timezone' must be a name like", 2),
   @('time zone: hours instead of a name', { $d.bases[1].timezone = 'UTC+1' }, "base beta \| 'timezone' must be a name like", 2),
   @('time zone: a number', { $d.bases[1].timezone = -5 }, "base beta \| 'timezone' must be a name like", 2),
@@ -389,6 +467,19 @@ $passes = @(
   @('on sale: one key known, the other not', { Set-Key $b 'book_opens_days' $null; Set-Key $g 'book_days_before' $null; Set-Key $g 'book_opens_days' 56 }, 2),
   @('on sale: a train, a month before', { Set-Key $l 'book_opens_days' 28 }),
   @('on sale: not known', { Set-Key $l 'book_opens_days' $null; $l.book_ahead = $false }),
+  @('holiday: one day, every year', { $h.from = '12-25'; $h.to = '12-25' }, 2),
+  @('holiday: three months, not to be avoided', { $h.from = '2027-06-01'; $h.to = '2027-08-31'; $h.avoid = $false }, 2),
+  @('holiday: 29 February of a year that has it, across New Year with the year', { $h.from = '2028-02-29'; $h.to = '2028-02-29'; $d.periods[1].from = '2027-12-29'; $d.periods[1].to = '2028-01-04' }, 2),
+  @('holiday: the same one in another year', { $x = $h | Select-Object *; $x.from = '2028-06-10'; $x.to = '2028-06-12'; $d.periods += $x }, 2),
+  @('holiday: one that is over is only a note', { $h.from = '2026-06-10'; $h.to = '2026-06-12' }, 2, 'period Festa del lago \| it is over \(2026-06-12\)'),
+  @('holiday: none known', { $d.periods = $null; $r.climate = $null }, 2),
+  @('conditions: what somebody sees gives no note', { }, 2, 'not:nobody sees it now'),
+  @('conditions: a month without routes is only a note', { $d.packing[3][3].months = @(1) }, 2, 'packing zanzare \| nobody sees it now: no route has one of its months and one of its blocks'),
+  @('conditions: a draft is only a note', { Set-Key $e.missions[0] 'blocks' @('pr-bozza') }, 2, 'mission 1 \| nobody sees it now: no route has one of its blocks'),
+  @('conditions: who drives, in a trip by train, is only a note', { $d.packing += , @('patente', 'Patente', 'x', (New-When @{ car = $true })) }, 1, 'packing patente \| nobody sees it now: no route has a hire car'),
+  @('conditions: a place that is only in a variant', { $r.days[2].stops = @(); Set-Key $r.days[2] 'kind' 'transfer'; $d.packing[3][3].blocks = @('pr-grotta') }, 2, 'not:nobody sees it now'),
+  @('conditions: bingo, many squares, the last one before the sixteenth', { $x = New-When @{ text = 'Neve'; blocks = @('pr-lago') }; $e.bingo = @($e.bingo[0..15]) + $x + $e.bingo[16] }, 2),
+  @('booking: a place, without the days', { Remove-Key $b 'book_days_before'; Set-Key $g 'book_ahead' $false }, 2),
   @('booking: a train that need not be booked, not known', { Set-Key $l 'book_days_before' $null; $l.book_ahead = $false }),
   @('time zone: a name in three parts, or not known', { $d.bases[1].timezone = 'America/Argentina/Salta'; Set-Key $d.bases[0] 'timezone' $null }, 2),
   @('variant: the notes of the route are not said twice', { }, 2, 'not:variant'),
@@ -411,7 +502,7 @@ try {
   $c = New-Case; Set-Key $c.percorsi.routes[0].days[1] 'drive_h' 7; Set-Key $c.percorsi.routes[0].days[1] 'over_limit' 'Pista lenta.'; Write-Case $c; $x = Invoke-Valida
   if ($x.code -ne 0 -or $x.out -notmatch 'OVER LIMIT, explained') { $fail++; 'FAIL  an explained long day should pass with a note' } else { 'ok    a long day passes only when explained' }
   $c = New-Full; Write-Case $c; $x = Invoke-Valida '2027-12-02'
-  if ($x.code -ne 0 -or $x.out -notmatch 'base alfa sleep \| STALE' -or $x.out -notmatch 'airport AAA \| STALE' -or $x.out -notmatch 'prices car \| STALE' -or $x.out -notmatch 'base beta bed \| STALE' -or $x.out -notmatch 'route giro car_extra \| STALE') { $fail++; "FAIL  old checks of airports, places to sleep and prices are not flagged:`n$($x.out)" } else { 'ok    checks of airports, places to sleep and prices grow old too' }
+  if ($x.code -ne 0 -or $x.out -notmatch 'base alfa sleep \| STALE' -or $x.out -notmatch 'airport AAA \| STALE' -or $x.out -notmatch 'prices car \| STALE' -or $x.out -notmatch 'base beta bed \| STALE' -or $x.out -notmatch 'route giro car_extra \| STALE' -or $x.out -notmatch 'route giro climate \| STALE' -or $x.out -notmatch 'period Capodanno \| STALE') { $fail++; "FAIL  old checks of airports, places to sleep and prices are not flagged:`n$($x.out)" } else { 'ok    checks of airports, places to sleep and prices grow old too' }
   foreach ($t in $passes) {
     $c = Get-Case $(if ($t.Count -gt 2) { $t[2] } else { 1 }); . $names
     . $t[1]

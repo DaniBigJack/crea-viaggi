@@ -121,7 +121,7 @@
       "cost_note": "Passeggiata libera.",
       "optional": false,
       "weather": false,
-      "open": "any",
+      "open": ["16:00", "18:30"],
       "text": "Il quartiere delle geiko, le geisha di Kyoto, e delle maiko che studiano per diventarlo. Le case di legno sono larghe 5 o 6 metri e profonde fino a 20, perché un tempo la tassa si pagava sulla facciata. Lungo il canale Shirakawa, con i salici, c'è meno gente che nella via principale.",
       "photo": "gion",
       "art": "gion",

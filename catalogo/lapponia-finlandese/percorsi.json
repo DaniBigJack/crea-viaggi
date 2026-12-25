@@ -1,0 +1,329 @@
+{
+  "format": 2,
+  "routes": [
+    {
+      "id": "fi-rovaniemi-piano",
+      "name": "Il Circolo polare, senza fretta",
+      "text": "Un fine settimana lungo nella capitale della Lapponia, senza auto e senza fatica: il museo dell'Artico, la linea del Circolo polare e la città disegnata come una renna. È un programma leggero: c'è una visita al giorno e il resto è tempo libero, per passeggiare, mangiare con calma e riposare al caldo.",
+      "photo": "circolo-polare",
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "RVN",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per bus, trasferimenti e alberghi. Nelle feste di Natale gli alberghi costano di più.",
+      "days": [
+        {
+          "title": "Arrivo a Rovaniemi",
+          "art": "arrivo",
+          "base": "rovaniemi",
+          "waiting": [
+            "fi-giardino-artico"
+          ],
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "fi-aeroporto-rovaniemi",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "L'Artico spiegato bene",
+          "art": "arktikum",
+          "base": "rovaniemi",
+          "waiting": [
+            "fi-korundi"
+          ],
+          "plan_b": "Il pomeriggio è libero. Da marzo l'Arktikum è chiuso il lunedì, e il 24 dicembre è chiuso: si scambia questo giorno con il prossimo.",
+          "stops": [
+            {
+              "block": "fi-arktikum",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Sulla linea del Circolo polare",
+          "art": "linea",
+          "base": "rovaniemi",
+          "waiting": [
+            "fi-vikakongas"
+          ],
+          "plan_b": "La mattina e la sera sono libere: a mezzogiorno c'è più luce. Con freddo sotto i -20 o neve forte si resta poco all'aperto e ci si scalda nei negozi e nei caffè aperti del villaggio.",
+          "stops": [
+            {
+              "block": "fi-circolo-polare",
+              "at": "12:00"
+            }
+          ]
+        },
+        {
+          "title": "Corna di renna e volo",
+          "art": "citta",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "fi-aalto",
+              "at": "10:00"
+            },
+            {
+              "link": "fi-aeroporto-rovaniemi",
+              "at": "13:00",
+              "back": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi-inari-sami",
+      "name": "Inari, la terra dei sami",
+      "text": "Cinque giorni nel nord più profondo, con calma. Si dorme vicino al lago Inari, si ascolta la storia dei sami nel loro museo e si cammina lungo il fiume Juutua, vicino a rapide che non gelano. Poi il bosco di Saariselkä, alla porta di un grande parco. Ci sono molte ore libere e notti molto buie. I passaggi si prenotano prima di partire.",
+      "photo": "siida",
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "difficulty": 1,
+      "wild": 4,
+      "vehicle": "public",
+      "airport": "IVL",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per bus, trasferimenti e alberghi. Nelle feste di Natale gli alberghi costano di più.",
+      "days": [
+        {
+          "title": "Arrivo vicino al grande lago",
+          "art": "arrivo",
+          "base": "inari",
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "fi-ivalo-inari",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Il fiume accanto al villaggio",
+          "art": "rapide",
+          "base": "inari",
+          "waiting": [
+            "fi-renne",
+            "fi-sajos"
+          ],
+          "plan_b": "Il pomeriggio è libero. Con freddo forte si fa solo un pezzo di sentiero, poi si torna al caldo.",
+          "stops": [
+            {
+              "block": "fi-juutua",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "Queste terre sono i nostri figli",
+          "art": "siida",
+          "base": "inari",
+          "plan_b": "Se il museo all'aperto è chiuso per neve o gelo si resta dentro: la mostra è grande. La domenica Siida è chiuso: si scambia con il giorno prima. La sera, con nuvole o freddo forte, si resta al caldo.",
+          "stops": [
+            {
+              "block": "fi-siida",
+              "at": "10:00"
+            },
+            {
+              "block": "fi-siida-aperto",
+              "at": "13:30"
+            },
+            {
+              "block": "fi-lago-inari",
+              "at": "20:30"
+            }
+          ]
+        },
+        {
+          "title": "Una mattina lenta, poi Saariselkä",
+          "art": "bus",
+          "base": "saariselka",
+          "waiting": [
+            "fi-savusauna"
+          ],
+          "kind": "transfer",
+          "plan_b": "La mattina e la sera sono libere. L'ora del passaggio si decide quando si prenota. Se non si trova niente si resta a Inari un'altra notte, e da lì si prenota il trasferimento per l'aeroporto di Ivalo.",
+          "stops": [
+            {
+              "link": "fi-inari-saariselka",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Il bosco di Saariselkä e il volo",
+          "art": "bosco",
+          "base": null,
+          "waiting": [
+            "fi-kaunispaa"
+          ],
+          "kind": "departure",
+          "plan_b": "Il bus segue i voli: a dicembre 2026 passa ogni giorno verso le 11:20 e le 16:45. Se il volo è nel primo pomeriggio la passeggiata si salta. Se è la sera, dopo il bosco c'è tempo libero e per il pranzo. Con vento o freddo forte si torna indietro prima.",
+          "stops": [
+            {
+              "block": "fi-saariselka-bosco",
+              "at": "10:00"
+            },
+            {
+              "link": "fi-ivalo-saariselka",
+              "at": "16:45",
+              "back": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fi-grande-nord",
+      "name": "Dal Circolo polare al lago Inari",
+      "text": "Una settimana verso nord senza tornare indietro: si arriva a Rovaniemi e si riparte da Ivalo. In mezzo ci sono un lungo viaggio in bus verso nord, il bosco di Saariselkä e i giorni a Inari con la cultura dei sami. Si cammina quasi ogni giorno, ma mai a lungo, e restano molte ore libere. Il passaggio da Saariselkä a Inari si prenota prima.",
+      "photo": "saariselka-bosco",
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "public",
+      "airport": "RVN",
+      "airport_out": "IVL",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per bus, trasferimenti e alberghi. Nelle feste di Natale gli alberghi costano di più.",
+      "days": [
+        {
+          "title": "Arrivo al Circolo polare",
+          "art": "arrivo",
+          "base": "rovaniemi",
+          "waiting": [
+            "fi-giardino-artico"
+          ],
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "fi-aeroporto-rovaniemi",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Un museo sotto il vetro",
+          "art": "arktikum",
+          "base": "rovaniemi",
+          "waiting": [
+            "fi-ounasvaara"
+          ],
+          "plan_b": "Il pomeriggio è libero. Da marzo il lunedì il museo è chiuso: meglio non arrivare di domenica. È chiuso anche il 24 dicembre.",
+          "stops": [
+            {
+              "block": "fi-arktikum",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "In bus verso nord",
+          "art": "bus",
+          "base": "saariselka",
+          "kind": "transfer",
+          "stops": [
+            {
+              "block": "fi-aalto",
+              "at": "09:30"
+            },
+            {
+              "link": "fi-bus-rovaniemi-saariselka",
+              "at": "11:20"
+            }
+          ],
+          "plan_b": "Chi perde il bus delle 11:20 ne trova di solito un altro alle 11:45 e uno alle 17:15: si controlla il giorno prima. Il pranzo si compra prima di salire."
+        },
+        {
+          "title": "Un giorno nel bosco",
+          "art": "bosco",
+          "base": "saariselka",
+          "waiting": [
+            "fi-kiilopaa",
+            "fi-savusauna"
+          ],
+          "plan_b": "Il pomeriggio è libero. Con vento, nebbia o freddo forte si resta sui sentieri vicino alle case.",
+          "stops": [
+            {
+              "block": "fi-saariselka-bosco",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Verso il lago Inari",
+          "art": "auroralago",
+          "base": "inari",
+          "waiting": [
+            "fi-kaunispaa"
+          ],
+          "plan_b": "L'ora del passaggio si decide quando si prenota. Se non c'è niente di diretto, il bus dell'aeroporto porta a Ivalo e da lì si prenota il trasferimento per Inari. Con nuvole o freddo forte la sera si resta al caldo: si riprova la sera dopo.",
+          "stops": [
+            {
+              "link": "fi-inari-saariselka",
+              "at": "12:00",
+              "back": true
+            },
+            {
+              "block": "fi-lago-inari",
+              "at": "20:30"
+            }
+          ]
+        },
+        {
+          "title": "Nella casa dei sami",
+          "art": "siida",
+          "base": "inari",
+          "plan_b": "Con neve o freddo forte si salta il fiume e si va subito a Siida, al caldo. Il 24 dicembre Siida chiude alle 14: quel giorno si comincia dal museo, alle 10. La domenica è chiuso: meglio non cominciare il viaggio di martedì. Il pranzo si fa al ristorante del museo.",
+          "stops": [
+            {
+              "block": "fi-juutua",
+              "at": "10:00"
+            },
+            {
+              "block": "fi-siida-aperto",
+              "at": "12:00"
+            },
+            {
+              "block": "fi-siida",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Il volo da Ivalo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "link": "fi-ivalo-inari",
+              "at": "10:00",
+              "back": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

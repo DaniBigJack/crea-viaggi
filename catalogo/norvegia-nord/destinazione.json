@@ -505,18 +505,11 @@
     },
     {
       "months": [
-        1,
-        2,
-        3,
-        4,
         5,
         6,
         7,
         8,
-        9,
-        10,
-        11,
-        12
+        9
       ],
       "text": "Il mare è freddo e le correnti sono forti anche d'estate: sulle spiagge si cammina e si guarda, il bagno è solo per pochi minuti e con prudenza."
     }
@@ -530,7 +523,7 @@
     [
       "strati",
       "Pile e strati caldi",
-      "D'estate a Tromsø la massima media è 13-16 gradi"
+      "Le massime medie di Tromsø vanno da 16 gradi a luglio a −1 a gennaio"
     ],
     [
       "scarpe",
@@ -545,12 +538,29 @@
     [
       "mascherina",
       "Mascherina per dormire",
-      "Da metà maggio a fine luglio non fa buio"
+      "Da metà maggio a fine luglio non fa buio",
+      {
+        "months": [
+          5,
+          6,
+          7
+        ]
+      }
     ],
     [
       "ramponcini",
       "Ramponcini da scarpe",
-      "Solo d'inverno, per i marciapiedi ghiacciati"
+      "Solo d'inverno, per i marciapiedi ghiacciati",
+      {
+        "months": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
     ],
     [
       "costume",
@@ -559,18 +569,32 @@
     ],
     [
       "patente",
-      "Patente e carta di credito",
-      "Gli autobus di Tromsø non prendono contanti"
+      "Patente",
+      "Serve per ritirare l'auto a noleggio",
+      {
+        "car": true
+      }
     ],
     [
       "borraccia",
       "Borraccia e qualcosa da mangiare",
-      "Tra un villaggio e l'altro i negozi sono pochi"
+      "Tra un villaggio e l'altro i negozi sono pochi",
+      {
+        "car": true
+      }
     ],
     [
       "power",
       "Powerbank e cavo per l'auto",
-      "Con il freddo il telefono si scarica prima"
+      "Con il freddo il telefono si scarica prima",
+      {
+        "car": true
+      }
+    ],
+    [
+      "carta",
+      "Carta di credito",
+      "Gli autobus di Tromsø non prendono contanti"
     ]
   ],
   "phrases": [

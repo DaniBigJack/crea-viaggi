@@ -56,10 +56,47 @@ A destination is one trip area, not always a whole country: a big country is spl
 | `bases[].timezone` | Optional, a time zone name such as `America/Cancun`. Only where the clock differs from `timezone` of the destination: the same one is refused |
 | `prices`, `bases[].bed` | Optional, for the cost per day: see "Prices" |
 | `bases[].book_days_before`, `bases[].book_opens_days` | Optional, one of the two: how many days before the night to book the bed, or from when it is on sale. Needs `sleep`, whose `sources` hold the page. See "When to book" |
+| `climate` | Usual temperatures by month, measured in one `base`: `base`, `tmax_c` and `tmin_c` (12 numbers, January first), `years`, `sources`, `checked_at`. A route that never sleeps there can have its own: see "Route" |
+| `periods` | Optional: holidays and special days. See "Holidays and special days" |
+| `packing` | Suitcase: `[id, thing, why]`, or `[id, thing, why, { conditions }]`, see "Only in some trips". At least 3 lines without conditions. The ticks of the user are saved under the `id`: never change it |
+| `good_to_know` | `{ "months", "text" }`. `months` is always there; `blocks` and `car` as in "Only in some trips" |
 | `phrases` | `[phrase, Italian]`, or `[phrase, Italian, how to say it]` when the alphabet is not ours |
 
 `emergency` and `embassy` are always required. If Italy has no embassy there, use the one that covers the country and say so in `name`.
 New official domains (a national park, a road office, a government) go in `official_domains`.
+
+## Holidays and special days
+
+`periods` is a list. The app shows them when people choose the date, at the top of the trip, on that day and in the PDF.
+
+```json
+{ "name": "Golden Week", "from": "2027-04-29", "to": "2027-05-05", "avoid": true, "text": "…", "sources": ["…"], "checked_at": "2026-12-25" }
+```
+
+- `from` and `to`: first and last day, both included; the same day twice for one day.
+  - **With the year** (`2027-04-29`): once. For days that move, such as Easter and Ramadan. When it is over the validator prints a note: write the next one.
+  - **Without the year** (`12-29`): every year, also across New Year (`12-29` to `01-04`). 29 February is refused.
+  - The year in both or in none. At most 92 days: longer is a season, and goes in `good_to_know` with its `months`.
+- `avoid`: optional. `true` = the app proposes the nearest day of arrival that leaves these days out.
+- One source is enough for a date fixed by law; two where the date moves.
+- Do not say the same thing in `good_to_know` too.
+
+## Only in some trips
+
+A line of the suitcase, of `good_to_know`, of the missions or of the bingo can hold only in some trips. All optional; with more than one, all must be true:
+
+| Key | The line is shown |
+|---|---|
+| `months` | if the trip has a day in one of these months: `[5, 6, 7]` |
+| `blocks` | if one of these places is in the trip: `["hr-krka"]`. Always a list; they must exist in this destination |
+| `car` | only `true`: if there is a hire car on at least one day |
+
+- Suitcase: fourth element, `["zanzare", "Antizanzare", "La sera, vicino all'acqua", { "months": [5, 6, 7, 8, 9] }]`.
+- Missions and `good_to_know`: keys of the object.
+- Bingo: `{ "text": "Aurora boreale", "months": [9, 10, 11, 12, 1, 2, 3] }` instead of the text.
+- Not for quiz and facts: the app does not read them there, so they are refused.
+
+"Nobody sees it now" in the notes means that no route has those months, places or a car: a mistake, or a line that waits for a new route.
 
 ## Place to sleep
 
@@ -142,6 +179,7 @@ Leave both keys out when the page says:
 | `tip` | no | Advice in the owner's own words, only with `level` `visited`. **AI never writes or invents one** |
 | `open` | no, **F** | When a visit can **start**: first and last time `["08:00", "14:00"]` (twice the same = one fixed start), `"light"` (only in daylight) or `"any"`. If it changes with the season, the shortest. Without it the app cannot move the stop. First needed for the first two and last two days of a route |
 | `closed_days` | no | Weekdays when it is closed the whole day, all year: `[1]`, from 1 = Monday to 7 = Sunday. Only if a source says so. No key = not known, or open every day. Holidays, seasons and "if Monday is a holiday, Tuesday" stay in `warning` or in the `plan_b` of the day |
+| `book_ahead` | no | `true` if it must be booked and we do not know how long before: the app lists it without a date. Not needed next to one of the two keys below |
 | `book_days_before` | no | Book by this many days before the visit: `30`. See "When to book" |
 | `book_opens_days` | no | On sale from this many days before the visit: `56`. Never with `book_days_before` |
 | `photo` | yes | Key in `foto.json` |
@@ -175,7 +213,9 @@ If something required is not known, do not write the link.
 
 ## Route
 
-`id`, `name`, `text`, `photo`, `months`, `difficulty`, `wild`, `vehicle`, `airport` (arrival), `airport_out` (only if they leave from another one), `tested` (`true` only if the owner says they did this route), `budget_day_eur` (per person without flight, may be `null`), `car_extra` (optional, see "Prices"), `days`, `variants` (optional, below).
+`id`, `name`, `text`, `photo`, `months`, `difficulty`, `wild`, `vehicle`, `airport` (arrival), `airport_out` (only if they leave from another one), `tested` (`true` only if the owner says they did this route), `budget_day_eur` (per person without flight, may be `null`), `car_extra` (optional, see "Prices"), `climate` (optional, see below), `days`, `variants` (optional, below).
+
+`climate` has the same form as in the destination. Write it when no night of the route is where the climate of the destination was measured, or when that place is much warmer or colder. `base` must be a base where this route sleeps, and not the one of the destination. The app uses it for the question on the climate, on the card and above the suitcase.
 
 `vehicle` is how people get around:
 - `car`, `4x4`: hire car. Driving times come from `tempi.json`.
@@ -252,6 +292,8 @@ People type when they land and when they fly back. The app calculates what fits,
 ## Extras
 
 Quiz, facts and missions carry `block` (a ready block or a draft) or `null` when they are about the whole country. Show only those whose block is in the trip. Missions with `null` follow the order of the list: put "last photo before the flight" at the end.
+Quiz: at least 10 questions. Missions have `team` or `solo`, or both.
+Bingo: **exactly 16 squares without conditions**, so that every trip has a full card. The app takes the first 16 that hold: write the squares with conditions (see "Only in some trips") at the top, one of them after 16 others is never seen. The ticks are saved by position: a new square moves them in trips that already exist.
 Book chapters carry `checked`: `false` until someone has checked the legend against a source.
 
 ## Adding a destination

@@ -17,40 +17,66 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
 
-## Northern Norway (`norvegia-nord`): in progress, not online
+## Northern Norway (`norvegia-nord`): ready for the second check, not online
 
-Branch `claude/norvegia-nord`, started on 24 December 2026.
+Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with photo, 16 drafts, 4 links, 6 routes. Of the aim of 25 to 30 places, two are missing: they wait for free photos.
 
-**Airports.** Tromsø (TOS) for Senja, the long loop and the winter; Harstad/Narvik (EVE) for Lofoten, 2.7 hours by road from Svolvær without a ferry. Every route starts and ends at the same airport, so no fee for leaving the car in another town. Not used: Bodø (the ferry to Moskenes takes 3 h 15, summer times of 2027 are not published yet), Leknes and Svolvær (small planes, one more change).
-
-**Bases.** Tromsø, the north-west coast of Senja (Mefjordvær), Andenes, Stokmarknes, Svolvær, Reine, Leknes, Harstad.
-
-| Route planned | Days | Months | Effort | Airport |
+| Route | Days | Months | Effort | Airport |
 |---|---|---|---|---|
-| Lofoten, slowly | 7 | June to September | 1 | EVE |
-| Lofoten and Vesterålen | 10 | June to September | 2 | EVE |
-| Tromsø and Senja | 6 | June to September | 1 | TOS |
-| From Senja to Lofoten, the long loop | 13 (also found with 12 and 14) | June to August | 2 | TOS |
-| Tromsø in winter, no car | 4 | December to April | 1 | TOS |
-| Tromsø in winter, no car, one day more | 5 | December to April | 2 | TOS |
+| `no-lofoten-piano` | 7 | June to September | 1 | EVE |
+| `no-lofoten-dieci` (Lofoten and Harstad) | 10 | June to September | 1 | EVE |
+| `no-grande-nord` (Tromso, Senja, Andoya, Lofoten) | 14 | June to August | 2 | TOS |
+| `no-tromso-senja` | 6 | June to September | 1 | TOS |
+| `no-tromso-inverno`, no car | 4 | December to April | 1 | TOS |
+| `no-tromso-aurora`, no car | 5 | December to March | 2 | TOS |
 
-- The long loop uses the ferry Gryllefjord-Andenes: summer only, small, cannot be booked. So it stops in August and has a `plan_b` by road.
-- May and October are left out: toilets at the rest areas open from early May to early October, some places only from June, and the weather was not checked.
+**Airports.** Tromso (TOS) and Harstad/Narvik (EVE, 2.7 hours by road from Svolvaer, no ferry). Every route starts and ends at the same airport, so there is no fee for leaving the car in another town. Not used: Bodo (ferry to Moskenes 3 h 15, summer times of 2027 not published yet), Leknes and Svolvaer (one more change of plane).
 
-**Sites that this environment does not reach** (also with the web reader): visitlofoten.com, visitsenja.no, visittromso.no, nordnorge.com, torghatten.no, torghatten-nord.no, svipper.no, reisnordland.no, fylkestrafikk.no, entur.no, varsom.no, met.no, yr.no, uit.no, fjellheisen.no, ishavskatedralen.no, polaria.no, lofotr.no, museumnord.no, whalesafari.no, samediggi.no, sametinget.no, miljodirektoratet.no, ut.no, snl.no, the pages of the municipalities, 68north.com, thehiddennorth.com. Refused: visitnorway.com (403). Answered 429 after some pages, so closed for this work: en.wikivoyage.org, en.wikipedia.org. After the first 429 of Wikipedia a script still asked for the other pages of its list (about 15): a mistake, now it stops at the first refusal.
+**What is uncertain**
+- Ferry Gryllefjord-Andenes (long loop): summer only, small, cannot be booked, times of 2027 not published. The 3 hours are our estimate, queue included. fergeruter.info says that passengers are free; a blog seen only in a search says there is a fee in 2026. The day has a `plan_b` by road.
+- Ferry Brensholmen-Botnhamn: the times read are those of June 2027. July to September must be checked, and the text says so.
+- Day 13 of the long loop is 4.9 hours of driving (301 km). Days 5 and 6 have no ready stop, only ferries: their places are drafts.
+- Not found on a page we could open: prices of the Trollfjord boats and of Polaria, opening hours of Polaria, prices of the museums in A, the car park of Haukland. The length of the Trollfjord trip is an estimate. The price of the aurora trip is from one company.
+- Hours and prices in Tromso come from Wikivoyage, not from the sites of the places, which this environment does not reach.
+- Climate: the page does not say the years of the averages, so the text says "degli anni passati".
+- Sami culture: only names and one line from general sources. No Sami or official page was reachable, so no place about it was written.
+- Avalanches: only a general warning. varsom.no is not reachable.
 
-**Sources used:** nasjonaleturistveger.no and vegvesen.no (road office), fergeruter.info (ferries), avinor.no, viaggiaresicuri.it, Wikipedia and Wikivoyage pages read before the refusal.
+**Cost per day: "to be calculated" on purpose.** Car, fuel and food are the ones of `norvegia-occidentale`, `local` is the 24 hour bus ticket of Tromso (140 NOK). Missing: `bed` (no price for Tromso, Lofoten or Senja could be read; the average of the whole country would be too low) and `car_extra` (ferries are known, tolls and parking are not).
+
+**Drafts, all without a free wide photo:** Borg, Eggum, Nusfjord, Ramberg, Akkarvikodden, Reinebringen (true effort and warnings, always optional), Tungeneset, Bergsbotn, Mefjordvaer, Tromso Museum, Prestvannet, Kleivodden, Bleik, Andenes lighthouse, Nyksund, the coastal steamer museum in Stokmarknes. They are already in `waiting` of the right days. Kvalvika has a good free photo but no page to read: left out. May and October are left out: ferries, toilets and weather were not all confirmed.
+
+**Photos.** Flickr pages read with the web reader for author and licence, images from live.staticflickr.com one at a time, every picture looked at. No Wikimedia, no Openverse.
+
+**Sites that this environment does not reach**: visitlofoten.com, booking.visitlofoten.com, visitsenja.no, visittromso.no, nordnorge.com, torghatten.no, torghatten-nord.no, svipper.no, reisnordland.no, fylkestrafikk.no, entur.no, varsom.no, met.no, yr.no, uit.no, en.uit.no, fjellheisen.no, ishavskatedralen.no, polaria.no, lofotr.no, museumnord.no, whalesafari.no, samediggi.no, sametinget.no, miljodirektoratet.no, ut.no, snl.no, botnhamn.com, nhoreiseliv.no, guidetolofoten.com, thephotohikes.com, loudavymkrokem.cz, civitatis.com, klook.com, booking.bestarctic.com, 68north.com, thehiddennorth.com, the pages of the municipalities. Refused: visitnorway.com (403). Answered 429 after some pages, so closed for this work: en.wikivoyage.org, en.wikipedia.org. After the first 429 of Wikipedia a script still asked for the other pages of its list (about 15): a mistake, then corrected to stop at the first refusal.
+
+**Sources used:** nasjonaleturistveger.no and vegvesen.no (road office), fergeruter.info (ferries), avinor.no, viaggiaresicuri.it, roughguides.com, Wikipedia and Wikivoyage pages read before the refusal.
+
+**Checks, 25 December 2026, with main `ae30822` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` 159 of 159, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18. Answers without a trip: 2227 before, 1851 now, of 29,700. Every route opened at 390x844 in each of its months (24 trips), all days open: no error of the app, nothing wider than the screen, no broken photo. Texts of all six routes read in at least one month, screenshots looked at in a sample. Not seen: the online map and the weather, whose sites are closed here (tiles.openfreemap.org, api.met.no). Not run: `prova-valida`, `prova-pagine`, `prova-google`, `prova-trasloco`.
+
+## Format for texts that fit the trip (25 December 2026)
+
+**Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
+
+- `periods` in `destinazione.json`: "Holidays and special days". The dates of 2027 are ready in the mailbox (`claude/posta`, `per-panoramica.md`, message 32), to be checked before they are written.
+- Conditions `months`, `blocks`, `car` on suitcase, `good_to_know`, missions and bingo: "Only in some trips". What to correct first: message 31, point 2, with the corrections of message 32.
+- `climate` on a route: "Route". The routes that need it: message 30.
+- `book_ahead: true` on a block: "Block". The places: message 34.
+- **Bingo, before writing squares with conditions:** the app takes the first 16 that hold, so they go at the top, and 16 without conditions must stay. The ticks are saved by position: a new square at the top moves the ticks in trips that already exist.
+- Stricter than before, and today's catalogue passes: unknown keys in quiz, facts, missions, suitcase and `good_to_know`; `months` that is not a list; an `id` of the suitcase used twice; a night warmer than the day.
+- New note "nobody sees it now": five lines of `good_to_know` speak of months without routes (Albania 2, Iceland 2, Norway 4, Morocco 2, Japan 10).
+
+**Checks**: `prova-valida` 372 of 372 (81 new cases), `build.ps1` refuses nothing in the eleven destinations (Lapland too), `prova-abbina` 27 of 27, `prova-componi` 153 of 153, `prova-costi` 18 of 18, `prova-voli` 116 of 116, `prova-pagine` 30 of 30, `prova-google` 34 of 34, `prova-trasloco` 27 of 27. A copy of Croatia with all the new keys passed the validator and came out right in two trips, one in January and one in July. Not checked: Windows PowerShell 5.1.
 
 ## Days before to book: `book_days_before` and `book_opens_days` (24 December 2026)
 
-`book_days_before` (format and validator) is on `main`. The second key, `book_opens_days`, waits on `claude/formato-costi` with its cases. Both keys and the places are online since 24 December 2026, evening.
+Both keys and the places are online since 24 December 2026, evening.
 
 - `book_days_before`: book by this day. `book_opens_days`: on sale from this day, not before. One whole number, 1 to 365, on a block, a link or a base (there it is the bed), never both on the same thing. A block needs `sources`, a base `sleep` (its `sources` hold the page), a link `book_ahead` `true`. Which numbers count: "When to book" in `catalogo/FORMATO.md`.
 
-**Added at publication**, read by the app account (this network does not open the pages): `no-flamsbana` on sale 120 days before (vy.no), base `hongu` 180 (tb-kumano.jp: about six months in spring and autumn; bookings close 20 days before), hours and price of the Oamaru penguins (newzealand.com, page of October 2025). They came in two commits:
-- **`4239ae0`, "book by"**: when the app no longer writes a date that is already past, and its two tests of `prova-componi` ("ogni cosa ha il suo gruppo", "i letti che si riempiono presto") use a copy without the key.
-- **`d9c1461`, "on sale from"**: when the app reads `book_opens_days`.
-- The numbers are for the busy months. In May the beds on the south coast of Iceland also get 180 days, while the same site says two to four months for spring. Too early, not harmful. On a base the app could use the number only in the months of `busy`.
+**Added at publication**, read by the app account (this network does not open the pages): `no-flamsbana` on sale 120 days before (vy.no), base `hongu` 180 (tb-kumano.jp: about six months in spring and autumn; bookings close 20 days before), hours and price of the Oamaru penguins (newzealand.com, page of October 2025). They came in two commits.
+- The numbers are for the busy months. On a base the app uses `book_days_before` only in the months of `busy`.
+- "One month before" is written as 28 days, so for a train of 17 February the app says "Si prenota dal 20 gennaio, non prima", while the sale opens on the 17th: up to three days too strict. The text of the link, "da un mese prima", is right.
 
 | Filled | Key | Days | What the page says |
 |---|---|---|---|
@@ -676,6 +702,60 @@ Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `research
 - A time zone for each base: done.
 - `closed_days` for weekly closing days (asked for Japan too): done.
 - `official_domains` in `regole.json`: add `gob.mx` and `caribemexicano.travel`: done on `claude/percorsi-nuovi`.
+
+## Finnish Lapland (`lapponia-finlandese`): online since 25 December 2026
+
+Branch `claude/inverno-nord`, checked again on 24 and 25 December 2026. 8 ready places, 19 drafts, 6 links, 3 routes, all without a car. Months: December to March.
+
+**Why Finnish Lapland and not Tromsø:** official pages open and up to date for winter 2026/2027 (Finavia, VR, Eskelinen, Metsähallitus, Meteorological Institute, Siida, Sámi Parliament), marked and groomed winter trails near towns with a bus, and a new country for the app.
+
+| Route | Days | Months | Effort | Airports |
+|---|---|---|---|---|
+| `fi-rovaniemi-piano` | 4 | 12, 1, 2, 3 | 1 | RVN |
+| `fi-inari-sami` | 5 | 12, 1, 2, 3 | 1 | IVL |
+| `fi-grande-nord` | 7 | 12, 1, 2, 3 | 2 | RVN, then IVL |
+
+**What the second check changed**
+- **Juutua:** the loop crosses the Jäniskoski suspension bridge, closed with barriers since 14 December 2026, maybe until summer 2027 or later. The text now says: one bank, back the same way. It is steep in places and the lamps are far apart, so it is only for the light hours (start 10 to 13). In `fi-grande-nord` it was at 15:30, in the dark: now it is at 10.
+- **Inari-Saariselkä:** no ride with a sure time was found at 14:00. The link now names who to call, and both routes say what to do if there is nothing. Weekdays only: Inari 16:00 to Ivalo 16:40 (Ivalo Taxiservice). The Ski Bus from Inari runs on eight Saturdays only, 27 February to 17 April 2027.
+- **Saariselkä to Ivalo airport:** the 13:00 of the route did not exist on most days. In December 2026 there is a bus every day at about 11:20 and 16:45, also on 24, 25, 26 and 31 December; the 7:20 does not run on the 25th.
+- **Ivalo airport to Inari:** on request, at least 24 hours before. `book_days_before` is not filled: it is the last moment to book, and people would wait for it.
+- **Bus 8 to the Arctic Circle:** official timetable 12 August 2026 to 6 June 2027. On Saturday and Sunday it starts at 11:20, last way back 18:05; on weekdays 19:35. 3.60 EUR. The visit moved from 15:00 to 12:00, for the light.
+- **Holidays:** Arktikum closed only on 24 December. Siida 24 December 10-14, 25 December 12-17, open on the other holidays if not Sunday. Both are in the texts.
+- **Safety:** what to do from -20 down, when someone is too cold, and when someone falls through the ice; flights cancelled below -30 (Farnesina); the nurse of the Ivalo health centre.
+- **Free time is said** on each half day. No text promises snow or northern lights.
+- Smaller: the Arctic Circle has no exact degrees any more (the real line moves, now about 2 km north of the painted one); the title of the Siida exhibition is the name of a poem; the sun comes back about 8 January in Saariselkä and 10 January in Inari (our calculation).
+
+**Checks, with `main` at `86a9cb7` merged in:** `valida.ps1` all 11 destinations OK; `build.ps1` OK; `prova-componi.js` 153 of 153 (the polar night is solved in the app); `prova-voli.js` 116 of 116; `prova-abbina.js` 27 of 27; `prova-costi.js` 18 of 18; `prova-pagine.js` 31 of 31. The three routes at 390x844, five dates each from December to March, every tab and every day (190 screens): no error, nothing out of the edges. `prova-regole.js` (needs the database emulator) and `prova-valida.ps1` (validator not changed) not run.
+
+**Requests to the app chat**
+- `official_domains`: finavia.fi, luontoon.fi, ilmatieteenlaitos.fi, samediggi.fi, siida.fi, visitrovaniemi.fi, laplandnorth.fi, yllas.fi, arktikum.fi, eskelisen.fi, inari.fi, if they are not there yet.
+- Closing days that hold only in some months (Arktikum: Monday from March) are only in `warning` and `plan_b`.
+
+**A fourth route waits for photos:** `fi-yllas-sette-colline` (5 days, effort 2, January to March, KTT, base Äkäslompolo). It is complete in `percorsi.json` of commit `1ce0036`, but none of its places has a good free photo: `fi-lago-akaslompolo`, `fi-varkaankuru`, `fi-kuertunturi` and `fi-yllas-cima`. Base, airport and bus are already in the files.
+
+**Photos** (8, all from Flickr: 5 CC BY 2.0, 1 CC BY 4.0, 1 CC BY-SA 2.0, 1 Public Domain Mark). Every licence page was read again with the web reader and all match. `lago-inari`: the page says "Public domain", with the Public Domain Mark 1.0 (not CC0), put by the author on their own photo.
+- 14 drafts are complete and miss only the photo: kuertunturi (the free ones by kooikkari carry the author's mark), giardino-artico, korundi, ounasvaara, vikakongas, kaunispaa, kiilopaa, savusauna, tankavaara, sajos, renne, varkaankuru, lago-akaslompolo, yllas-cima. The ones for a written route are in `waiting` on their day.
+- About 140 Flickr pages opened, no refusal. Almost everybody there keeps all rights: visbeek, photoshopnogo, Captures.ch, Jon Jikkas, Travelling Slonik, Lauri Sten, Kybernautti, Raino Lampinen, Northern Adventures, Jani Ylinampa, saariselka, fotogenik-eu: do not open them again. Ninara, Timo Newton-Syms, Markus Trienke and kooikkari share freely.
+- Weak: `aalto` (inside of the library, May), `juutua` (snow and ice, but taken on 9 May). `sajos` has a free photo by Ninara (50154603882), taken in summer: left out because the trip is in winter.
+
+**Uncertain or not known**
+- **Scheduled buses between Rovaniemi, Saariselkä and Inari on 24, 25, 26 and 31 December, 1 and 6 January:** times not found. The text says so.
+- Eskelinen has not published the January airport timetable yet: it changes every month. Read it again when it is out.
+- Daily coaches also pass Inari, but their times are on Matkahuolto, which is closed for us. A search result (not opened, not used) shows 10:43 and 14:28 from Inari.
+- Airport Express in Rovaniemi: it exists, times and price not read (airportbus.fi closed for us).
+- Prices not found: Rovaniemi airport bus, bus Rovaniemi-Saariselkä, transfer Inari-Saariselkä, transfer Ivalo airport-Inari, bus Kittilä-Äkäslompolo.
+- **Cost per day: left out, the app says "da calcolare".** The pages with food and bed prices are closed for us, so there is no `food` with a source. Also, two routes need long transfers whose price is not known: the figure would be too low. A start for beds: Statistics Finland gives 301 EUR as the average hotel room in Rovaniemi in December 2022 (seen in a search result, not opened).
+- Opening hours of the Rovaniemi library and of single shops at the Arctic Circle: not found. The texts say to check.
+- Our estimates: length of the visits, first and last start of most outdoor places, half an hour for the Rovaniemi airport bus. Positions of vikakongas, ounasvaara, aalto, juutua, yllas-cima, kuertunturi, the lakes and the village of Ivalo are approximate.
+- Climate from Wikipedia (Finnish Meteorological Institute, 1991-2020), only Rovaniemi: Inari is colder.
+- Siida: only the winter hours were read, so the months of the place are 11 to 4.
+- Hours and prices of Korundi, Sajos, Tankavaara and of the visits to reindeer families: to ask.
+- April left out: the snow late in the month is not sure.
+
+**Closed for us, not got around:** matkahuolto (liput., reittiopas.), onnibus.com, flixbus.fi, ilmarislantky.com, airportbus.fi, santasexpress.fi, linkkari.fi, santaclausvillage.info, visitinari.fi, saariselka.com, saariselkatourism.com, skisaariselka.com, laplandtripplanner.com, visitfinland.com, rovaniemi.fi, suomi.fi, 112.fi, korundi.fi, metsa.fi, classic.nationalparks.fi, project-osrm.org, openstreetmap.org, uarctic.org, and the travel sites with prices (meganstarr.com, ontheluce.com, machupicchu.org, levi.fi, bigworldsmallpockets.com, bridgesandballoons.com, thetraveler.org, tourlane.de). open-meteo answered 429.
+
+Sledges with dogs are in no route; the visit to a reindeer family is a draft, optional, with the guidance of the Sámi Parliament.
 
 ## Next
 

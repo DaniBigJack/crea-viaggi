@@ -402,21 +402,89 @@
     }
   ],
   "bingo": [
+    {
+      "text": "Pecora in mezzo alla strada",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "car": true
+    },
+    {
+      "text": "Traghetto preso al volo",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "car": true
+    },
+    {
+      "text": "Sole dopo le dieci di sera",
+      "months": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "text": "Merluzzi appesi a seccare",
+      "blocks": [
+        "no-hamnoy",
+        "no-reine",
+        "no-aa"
+      ]
+    },
+    {
+      "text": "Luce azzurra a mezzogiorno",
+      "months": [
+        12,
+        1
+      ]
+    },
+    {
+      "text": "Fiocco di neve sulla manica",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Scivolata senza cadere",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
     "Casa rossa sull'acqua",
-    "Pecora in mezzo alla strada",
     "Renna",
     "Aquila di mare",
-    "Merluzzi appesi a seccare",
-    "Traghetto preso al volo",
     "Ponte che sembra una rampa",
     "Qualcuno dice «takk»",
-    "Sole dopo le dieci di sera",
     "Arcobaleno",
     "Brunost mangiato",
     "Barca con un nome buffo",
     "Neve sulle cime",
-    "Piede nell'acqua gelata",
     "Pioggia e sole insieme",
-    "Cartello «attenzione alci»"
+    "Cartello «attenzione alci»",
+    "Mani calde attorno a una tazza",
+    "Berretto di lana dimenticato",
+    "Gabbiano molto curioso",
+    "Un nome con la lettera ø",
+    "Cielo rosa"
   ]
 }
