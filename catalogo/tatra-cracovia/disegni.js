@@ -66,6 +66,12 @@ window.DISEGNI = ({ sky, water, range, sun, wrap, rng, birds, stars, C }) => {
       return wrap([s.def], s.svg + tatra(164, 66) + `<path d="M0,170 Q100,140 210,158 T400,146 V240 H0Z" fill="#54785a"/>` + abete(24, 178, .8) + abete(376, 176, .8) + chalet(82, 200, .82) + chalet(318, 200, .82) + `<path d="M0,240 V204 Q200,190 400,204 V240Z" fill="#c4b7a4"/><path d="M150,240 L190,196 H212 L252,240Z" fill="#d9cdb9"/>` +
         `<path d="M164,198 h72 v-24 h-72Z" fill="#7b4f35"/><path d="M156,176 q44,-26 88,0Z" fill="#f2ead6"/>` + [172, 186, 200, 214].map(x => `<path d="M${x},192 q6,-12 12,0 q-6,10 -12,0Z" fill="#d99a3c"/>`).join('') + persona(148, 226, .8, C.or) + persona(258, 226, .8, '#2f6a8d'), 'Le case di legno di Zakopane e un banco di formaggi, con i monti dietro');
     },
+    valle() {
+      const s = sky([[0, '#6fa3cf'], [1, '#f4e8cf']]);
+      return wrap([s.def], s.svg + sun(66, 46, 12, '#fff4d6', '#ffe0a8') + birds(286, 40) + tatra(150, 52) + `<path d="M0,240 V120 Q70,128 150,176 L172,240Z M400,240 V112 Q330,126 254,174 L236,240Z" fill="#4b6f52"/><path d="M0,240 V178 Q200,158 400,176 V240Z" fill="#a8ad5c"/>` +
+        [[22, 178, 1.3], [62, 184, 1], [100, 180, .7], [382, 178, 1.4], [340, 184, 1], [302, 178, .7]].map(a => abete(...a)).join('') + `<path d="M196,170 Q216,186 178,204 Q150,220 176,240 H262 Q214,218 226,202 Q240,184 204,170Z" fill="#d8c8a6"/><path d="M210,170 Q262,190 262,206 Q264,222 318,240 H350 Q286,218 280,202 Q272,184 216,170Z" fill="#7fb4c9"/>` +
+        `<rect x="98" y="190" width="50" height="20" fill="#8a5a34"/><path d="M98,197 H148 M98,204 H148" stroke="#5f3b20" stroke-width="1.6"/><path d="M90,192 L112,164 H134 L156,192Z" fill="#4a3022"/>` + persona(196, 226, .8, C.or) + persona(216, 222, .7, '#2f6a8d'), 'Una valle dei Tatra con il sentiero, il torrente e una capanna di pastori');
+    },
     funicolare() {
       const s = sky([[0, '#4f86bf'], [1, '#e8eef2']]);
       return wrap([s.def], s.svg + tatra(150, 54) + `<path d="M0,240 V146 H400 V240Z" fill="#cfdbe4"/><path d="M0,240 V200 Q140,178 260,120 Q330,92 400,86 V240Z" fill="#dfe8ee"/><path d="M0,240 V212 Q150,190 270,132 Q336,106 400,100 V240Z" fill="${C.snow}"/><path d="M40,240 L352,92 L364,96 L70,240Z" fill="#8d8f92"/><path d="M50,240 L355,94 M62,240 L361,96" stroke="#3a4650" stroke-width="2"/>` +

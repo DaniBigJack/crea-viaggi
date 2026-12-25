@@ -520,6 +520,214 @@
     ],
     "checked_at": "2026-12-25"
    }
+  },
+  {
+   "id": "pl-cracovia-valli-tatra",
+   "name": "Cracovia e le valli dei Tatra",
+   "text": "Otto giorni senza auto: Cracovia, poi quattro notti a Zakopane per camminare in tre valli del parco dei Tatra. Due giornate sono lunghe, 14 e 15 chilometri, ma su strade larghe e poco ripide, dove si torna indietro quando si vuole. Non si sale sulle cime. In estate può arrivare un temporale, in ottobre fa freddo e può esserci già neve: ogni valle ha un'alternativa in paese.",
+   "photo": "chocholowska",
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "difficulty": 3,
+   "wild": 3,
+   "vehicle": "public",
+   "airport": "KRK",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima. I taxi per le valli Kościeliska e Chochołowska non sono compresi: il prezzo si chiede in albergo. In agosto Zakopane costa di più.",
+   "days": [
+    {
+     "title": "Arrivo e prima sera in piazza",
+     "art": "arrivo",
+     "base": "krakow",
+     "kind": "arrival",
+     "plan_b": "Se il volo tarda, per la nebbia o per altro, niente paura: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "stops": [
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "15:00"
+      },
+      {
+       "block": "pl-rynek",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Dalla porta della città al Wawel",
+     "art": "castello",
+     "base": "krakow",
+     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. Se è un giorno di festa e la cattedrale è chiusa, si resta tra il colle, il cortile del castello e il fiume.",
+     "waiting": [
+      "pl-grotta-drago",
+      "pl-santi-pietro-paolo"
+     ],
+     "stops": [
+      {
+       "block": "pl-porta-florian",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-wawel-cattedrale",
+       "at": "12:30"
+      },
+      {
+       "block": "pl-santa-maria",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "In bus verso i monti",
+     "art": "autobus",
+     "base": "zakopane",
+     "kind": "transfer",
+     "plan_b": "Se il bus è pieno o la strada è bloccata si prende una corsa dopo, oppure il treno. Se non parte nulla si resta a Cracovia un'altra notte e si visita il centro con più calma.",
+     "stops": [
+      {
+       "link": "pl-bus-zakopane",
+       "at": "10:50"
+      },
+      {
+       "block": "pl-krupowki",
+       "at": "14:00"
+      }
+     ]
+    },
+    {
+     "title": "La valle Strążyska e la vecchia chiesa",
+     "art": "valle",
+     "base": "zakopane",
+     "plan_b": "Con pioggia o temporale non si entra nel bosco: si comincia dalla chiesa di legno e dal cimitero, poi si va a Villa Koliba. La valle si prova il giorno dopo.",
+     "waiting": [
+      "pl-gubalowka"
+     ],
+     "stops": [
+      {
+       "block": "pl-strazyska",
+       "at": "09:30"
+      },
+      {
+       "block": "pl-chiesa-legno",
+       "at": "14:30"
+      },
+      {
+       "block": "pl-cimitero",
+       "at": "15:15"
+      }
+     ]
+    },
+    {
+     "title": "Tra le porte di roccia della Kościeliska",
+     "art": "valle",
+     "base": "zakopane",
+     "over_limit": "Sono 14 chilometri in tutto, tre ore a salire e due a scendere secondo il parco, su una strada larga. Chi è stanco si ferma prima e torna indietro: è la stessa strada.",
+     "plan_b": "Se piove forte, se c'è ghiaccio o se il parco avvisa di un pericolo, si resta in paese: Villa Koliba, il mercato e un caffè al caldo. Se manca solo il taxi, si va a piedi alla valle Strążyska.",
+     "stops": [
+      {
+       "block": "pl-koscieliska",
+       "at": "09:00"
+      }
+     ]
+    },
+    {
+     "title": "Le capanne dei pastori",
+     "art": "valle",
+     "base": "zakopane",
+     "over_limit": "Sono 15 chilometri in tutto, circa quattro ore e mezza di cammino secondo il parco, quasi in piano. Chi è stanco gira a Polana Huciska, dove finisce l'asfalto, e torna indietro.",
+     "plan_b": "Se il tempo è brutto o le gambe sono stanche, si passa la giornata in paese, tra le case di legno e via Krupówki. In montagna non si va per forza.",
+     "stops": [
+      {
+       "block": "pl-chocholowska",
+       "at": "09:00"
+      }
+     ]
+    },
+    {
+     "title": "Formaggi al mercato e ritorno a Cracovia",
+     "art": "paese",
+     "base": "krakow",
+     "kind": "transfer",
+     "plan_b": "Se il bus è in ritardo o la strada è bloccata si prende la corsa dopo o il treno. Dopo c'è ancora una notte a Cracovia, così il volo non è a rischio.",
+     "keep": "È la notte di sicurezza prima del volo: con il maltempo o il traffico il bus può tardare.",
+     "stops": [
+      {
+       "block": "pl-mercato",
+       "at": "09:30"
+      },
+      {
+       "link": "pl-bus-zakopane",
+       "at": "11:25",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Kazimierz, poi il volo",
+     "art": "kazimierz",
+     "base": null,
+     "kind": "departure",
+     "waiting": [
+      "pl-corpus-domini",
+      "pl-sinagoga-tempel"
+     ],
+     "stops": [
+      {
+       "block": "pl-szeroka",
+       "at": "09:30"
+      },
+      {
+       "block": "pl-plac-nowy",
+       "at": "10:45"
+      },
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "13:00",
+       "back": true
+      }
+     ]
+    }
+   ],
+   "climate": {
+    "base": "zakopane",
+    "tmax_c": [
+     1.1,
+     2.0,
+     5.4,
+     11.3,
+     16.0,
+     19.5,
+     21.2,
+     21.3,
+     16.3,
+     11.8,
+     6.6,
+     1.8
+    ],
+    "tmin_c": [
+     -7.0,
+     -6.3,
+     -3.5,
+     1.2,
+     5.7,
+     9.3,
+     10.8,
+     10.5,
+     6.5,
+     2.3,
+     -1.5,
+     -5.8
+    ],
+    "years": "1991–2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Zakopane"
+    ],
+    "checked_at": "2026-12-25"
+   }
   }
  ]
 }

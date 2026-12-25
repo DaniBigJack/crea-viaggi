@@ -184,6 +184,30 @@
    "url": "https://www.flickr.com/photos/sky_hlv/43565011950",
    "w": 1000,
    "h": 744
+  },
+  "strazyska": {
+   "author": "Lukas Plewnia",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://www.flickr.com/photos/lplewnia/14358812627",
+   "w": 1024,
+   "h": 683
+  },
+  "koscieliska": {
+   "author": "faxepl",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://www.flickr.com/photos/faxepl/28111886681",
+   "w": 1024,
+   "h": 768
+  },
+  "chocholowska": {
+   "author": "Krok Za Horyzont Blog",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://www.flickr.com/photos/krokzahoryzontblog/52158598110",
+   "w": 1024,
+   "h": 683
   }
  }
 }

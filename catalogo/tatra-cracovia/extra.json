@@ -224,6 +224,18 @@
  ],
  "facts": [
   {
+   "block": "pl-strazyska",
+   "text": "La cascata Siklawica fa due salti, per circa 20 metri in tutto. D'inverno diventa ghiaccio."
+  },
+  {
+   "block": "pl-koscieliska",
+   "text": "La roccia Jarcowa, all'inizio della valle, conserva fossili di circa 50 milioni di anni fa: qui c'era un mare basso."
+  },
+  {
+   "block": "pl-chocholowska",
+   "text": "Nella radura Chochołowska, secondo il parco, fioriscono circa 14 milioni di crochi: di solito nella prima metà di aprile."
+  },
+  {
    "block": "pl-rynek",
    "text": "Dal Duecento a oggi il livello della piazza si è alzato, in alcuni punti anche di cinque metri. Sotto ci sono grandi cantine."
   },
@@ -301,6 +313,18 @@
   }
  ],
  "missions": [
+  {
+   "block": "pl-strazyska",
+   "solo": "Trova la grande pietra che chiamano Sfinge e decidi a che animale somiglia davvero."
+  },
+  {
+   "block": "pl-koscieliska",
+   "solo": "Fermati un minuto accanto al torrente e conta quanti suoni diversi senti."
+  },
+  {
+   "block": "pl-chocholowska",
+   "solo": "Scegli la capanna più bella della radura e disegna il suo tetto."
+  },
   {
    "block": null,
    "team": "La prima foto di gruppo a Cracovia, con tutti i berretti o tutti senza."

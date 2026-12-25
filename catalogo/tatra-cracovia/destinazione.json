@@ -405,6 +405,28 @@
    }
   ],
   [
+   "scarponi",
+   "Scarpe da cammino già usate",
+   "Nelle valli si cammina per ore su strade di sassi",
+   {
+    "blocks": [
+     "pl-koscieliska",
+     "pl-chocholowska"
+    ]
+   }
+  ],
+  [
+   "acqua",
+   "Acqua, qualcosa da mangiare e contanti",
+   "Alla valle Chochołowska spesso si paga solo in contanti",
+   {
+    "blocks": [
+     "pl-koscieliska",
+     "pl-chocholowska"
+    ]
+   }
+  ],
+  [
    "zecche",
    "Repellente per le zecche",
    "Per i prati e i boschi, in primavera e in estate",
@@ -481,6 +503,20 @@
     "pl-krupowki"
    ],
    "text": "Nel parco dei Tatra si entra con un biglietto di 11 złoty. I cani non entrano, tranne sul fondo della valle Chochołowska e sulla Droga pod Reglami, al guinzaglio. Il giorno in cui si va si legge prima l'avviso del parco, su tpn.gov.pl."
+  },
+  {
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "blocks": [
+    "pl-koscieliska",
+    "pl-chocholowska"
+   ],
+   "text": "Nelle valli si parte la mattina e si torna presto: d'estate i temporali arrivano spesso nel pomeriggio, in ottobre fa buio prima. Il telefono può non avere campo: l'ora del ritorno con il taxi si decide prima di entrare, e il biglietto si compra prima."
   },
   {
    "months": [
