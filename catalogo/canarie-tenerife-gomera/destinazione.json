@@ -118,11 +118,80 @@
       "checked_at": "2026-12-24"
     }
   ],
+  "hubs": [
+    {
+      "id": "parador-teide",
+      "name": "Parador del Teide",
+      "kind": "station",
+      "ll": [28.2238, -16.6262]
+    },
+    {
+      "id": "funivia-teide",
+      "name": "Teleferica del Teide",
+      "kind": "station",
+      "ll": [28.2544, -16.6257]
+    },
+    {
+      "id": "cruz-del-carmen",
+      "name": "Cruz del Carmen (Anaga)",
+      "kind": "station",
+      "ll": [28.5311, -16.2797]
+    },
+    {
+      "id": "bus-icod",
+      "name": "Icod de los Vinos",
+      "kind": "station",
+      "ll": [28.3666, -16.7223]
+    },
+    {
+      "id": "bus-garachico",
+      "name": "Garachico",
+      "kind": "station",
+      "ll": [28.373, -16.765]
+    },
+    {
+      "id": "bus-la-orotava",
+      "name": "La Orotava",
+      "kind": "station",
+      "ll": [28.3906, -16.5232]
+    },
+    {
+      "id": "bus-santa-cruz",
+      "name": "Santa Cruz",
+      "kind": "station",
+      "ll": [28.4631, -16.2517]
+    },
+    {
+      "id": "bus-masca",
+      "name": "Masca",
+      "kind": "station",
+      "ll": [28.3054, -16.8395]
+    },
+    {
+      "id": "bus-punta-hidalgo",
+      "name": "Punta del Hidalgo",
+      "kind": "station",
+      "ll": [28.5767, -16.3283]
+    },
+    {
+      "id": "bus-los-gigantes",
+      "name": "Los Gigantes",
+      "kind": "station",
+      "ll": [28.242, -16.8388]
+    },
+    {
+      "id": "bus-el-medano",
+      "name": "El Médano",
+      "kind": "station",
+      "ll": [28.0442, -16.5389]
+    }
+  ],
   "prices": {
     "high": [1, 2, 7, 8, 12],
     "car": {"eur": 39, "sources": ["https://gotripzi.com/destinations/tenerife-es/cost", "https://www.tourlane.com/europe/spain/travel-cost-tenerife/", "https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm", "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"], "checked_at": "2026-12-24"},
     "car_big": {"eur": 51, "sources": ["https://www.tourlane.com/europe/spain/travel-cost-tenerife/", "https://www.machupicchu.org/la-gomera-travel-guide-2026-silbo-gomero-ancient-forests-2.htm"], "checked_at": "2026-12-24"},
     "fuel": {"eur": 1.46, "sources": ["https://rtvc.es/gasolina-gasoleo-bajan-mas-caros-hace-un-ano-3-diciembre-2026/"], "checked_at": "2026-12-24"},
+    "local": {"eur": 10, "sources": ["https://titsa.com/index.php/en/your-buses/fares-and-discounts", "https://titsa.com/index.php/tus-guaguas/billetes-y-tarifas/billetes-y-titulos-de-pago"], "checked_at": "2026-12-25"},
     "food": {"eur": 37, "sources": ["https://www.machupicchu.org/tenerife-budget-guide-2027-complete-travel-cost-breakdown.htm", "https://gotripzi.com/destinations/tenerife-es/cost"], "checked_at": "2026-12-24"}
   },
   "bases": [
@@ -393,7 +462,9 @@
         12
       ],
       "text": "Nel parco del Teide i parcheggi sono pochi. Nella prima metà del 2027 dovrebbero partire i bus navetta, e sono in programma parcheggi su prenotazione e a pagamento per le auto a noleggio: al 24 dicembre 2026 non abbiamo trovato una data né un prezzo. Prima di salire si guarda tenerifeon.es."
-    }
+    },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["es-roques-ruleta", "es-punta-hidalgo"], "text": "Senza auto si gira con gli autobus verdi TITSA. La tessera per turisti costa 10 € per 24 ore, o 50 € per 7 giorni, e vale su tutte le linee e sul tram. La tessera di carta costa 2 €; con l'app ten+ móvil non serve. Si compra alle macchinette dell'aeroporto, nelle stazioni e alle fermate del tram." },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["es-roques-ruleta", "es-punta-hidalgo"], "text": "Gli orari degli autobus in questo viaggio sono quelli di dicembre 2026. Prima di partire, soprattutto per l'estate 2027, si ricontrollano uno per uno su titsa.com: sul Teide sale un solo autobus al giorno." }
   ],
   "packing": [
     ["strati", "Pile e giacca a vento", "In cima al Teide può gelare anche quando al mare fa caldo: lo stesso giorno si usa tutto"],

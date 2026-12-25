@@ -84,7 +84,7 @@
         pos = z;
       }
       if (d.base) vai(d.base); else if (i === giorni.length - 1) vai(route.airport_out || route.airport);
-      return { ...g, h: g.modo === 'public' ? 0 : Math.max(d.drive_h || 0, g.min / 60), fine: pos };
+      return { ...g, h: g.modo === 'public' ? 0 : Math.max(d.drive_h || 0, g.min / 60), fine: pos, lasciata: !!auto };   // lasciata: l'auto è rimasta a una stazione o a un porto
     });
   }
 
@@ -105,6 +105,7 @@
 
   // Il costo a parole, uguale nell'anteprima, nel viaggio e nel PDF. route e days: il percorso già prezzato e i giorni veri, che con i voli possono essere uno in più o in meno.
   // null se manca un prezzo: non si indovina
+  // Chi non guida: i mezzi di ogni giorno. In una città sono autobus e metro; dove anche le corse lunghe sono nella tessera (cost_eur 0) sono tutti
   const PARTI = { noleggio: 'Auto a noleggio', strada: 'Carburante, pedaggi e parcheggi', letti: 'Letti', cibo: 'Cibo', biglietti: 'Ingressi e biglietti' };
   function costo(route, days, D, m, n, K) {
     const eur = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €', cose = days.flatMap(d => d.programma).map(x => x.b || x.l).filter(Boolean);
@@ -112,7 +113,7 @@
     const [anno, quando] = x.data.split('-'), senza = cose.some(y => y.cost_eur == null), voi = n === 1 ? 'una persona' : n + ' persone';
     return {
       giorno: `Circa ${eur(x.giorno)} al giorno a persona`, tutto: `In tutto circa ${eur(x.persona)}${n > 1 ? ` a testa, ${eur(x.tutti)} per ${voi}` : ''}, senza il volo.`,
-      parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? 'Autobus e metro in città' : PARTI[k], eur(v)]),
+      parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? cose.some(y => y.by && y.cost_eur === 0 && !y.takes_car) ? 'Mezzi pubblici, con la tessera' : 'Autobus e metro in città' : PARTI[k], eur(v)]),
       nota: `Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno. Non ci sono l'assicurazione di viaggio e gli acquisti${senza ? ', e i biglietti con il prezzo da verificare' : ''}.`
     };
   }
@@ -129,6 +130,8 @@
 
   // Se la nota dice già il prezzo (o "compreso nel biglietto") non si ripete
   const prezzo = x => x.cost_note && (!x.cost_eur || x.cost_note.includes(euro(x.cost_eur))) ? x.cost_note : [x.cost_eur ? `Circa ${euro(x.cost_eur < 10 ? x.cost_eur : Math.round(x.cost_eur))} a persona.` : x.cost_eur === 0 && 'Gratis.', x.cost_note].filter(Boolean).join(' ');
+  // Il biglietto di una corsa in due parole. Zero euro vuol dire gratis su un traghetto che porta l'auto; su un autobus è compreso in qualcos'altro (la tessera di un giorno), e lo dice la prima frase della nota
+  const biglietto = l => l.cost_eur == null ? 'prezzo da verificare' : l.cost_eur ? '~' + l.cost_eur.toLocaleString('it-IT') + ' €' : l.takes_car ? 'gratis per i passeggeri, l\'auto si paga a parte' : l.cost_note ? l.cost_note.replace(/[.!?](\s.*)?$/s, '').replace(/^./, c => c.toLowerCase()) : 'gratis';
   // chiuso: "il lunedì" o "il 25 dicembre", se in questa data il posto è chiuso (voli.js). Negli altri giorni si dice solo quando chiude
   function tappa({ b, at, chiuso }, D, fermo, quel) {
     const w = b.walk, chiude = !chiuso && O.chiusure(b, quel), info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b), chiude && chiude + '.'].filter(Boolean).join(' ');
@@ -142,13 +145,13 @@
       ...(w ? { trek: { km: w.km == null ? '—' : num(w.km) + ' km', su: w.up_m == null ? '—' : num(w.up_m) + ' m', ore: w.hours == null ? '—' : ore(w.hours), diff: FATICA[b.difficulty - 1] } } : {})
     };
   }
-  function passaggio(x, D, fermo) {
-    const { l } = x, [a, z] = x.back ? [l.to, l.from] : [l.from, l.to];
+  function passaggio(x, D, fermo, quel) {
+    const { l, chiuso } = x, ferma = !chiuso && O.chiusure(l, quel), [a, z] = x.back ? [l.to, l.from] : [l.from, l.to];
     return {
       id: l.id + (x.back ? '-ritorno' : ''), n: A.nomePassaggio(D, x), c: 'passaggio', h: x.at, dur: l.hours, ll: D.ll[z], da: D.ll[a],
       p: [l.text, l.operator && `Con ${l.operator}.`, x.new_car && 'All\'arrivo si prende un\'altra auto a noleggio.', l.overnight && 'Si viaggia di notte.'].filter(Boolean).join(' '),
-      info: [`Circa ${ore(l.hours)} in tutto.`, prezzo(l), l.book_ahead && 'Da prenotare prima.'].filter(Boolean).join(' '),
-      avv: [fermo && 'In questo mese non c\'è.', l.warning].filter(Boolean).join(' ') || undefined, ...(l.cost_eur == null || x.verifica ? { s: 'check', why: [x.verifica && 'l\'orario di partenza', l.cost_eur == null && 'il prezzo del biglietto'].filter(Boolean).join(' e ') } : {})
+      info: [`Circa ${ore(l.hours)} in tutto.`, prezzo(l), l.book_ahead && 'Da prenotare prima.', ferma && ferma + '.'].filter(Boolean).join(' '),
+      avv: [fermo && 'In questo mese non c\'è.', chiuso && `${Maiu(chiuso)} non c'è: in questa data serve un altro modo per fare questo tratto.`, l.warning].filter(Boolean).join(' ') || undefined, ...(l.cost_eur == null || x.verifica ? { s: 'check', why: [x.verifica && 'l\'orario di partenza', l.cost_eur == null && 'il prezzo del biglietto'].filter(Boolean).join(' e ') } : {})
     };
   }
 
@@ -245,7 +248,7 @@
         d: giorno(i), ...(() => { const tz = O.fuso(D, d.base || route.airport_out || route.airport); return tz ? { tz } : {}; })(), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
         drive: guidaTesto(g.h), km: Math.round(g.km),
         strada: g.modo !== 'public' && !d.programma.some(x => x.l), notte: !base && i < N - 1 ? 'in viaggio' : undefined,
-        stops, b: d.plan_b, lungo: d.over_limit, sap: sap[i]
+        stops, b: d.plan_b, ...(d.programma.some(x => (x.b || x.l)?.weather) ? { meteo: true } : {}), lungo: d.over_limit, sap: sap[i]
       };
     });
     // Quello che non va più bene, perché il catalogo è stato corretto dopo la creazione del viaggio. Per un viaggio appena creato non c'è mai niente: la data è già passata da problema()
@@ -290,7 +293,8 @@
       ...(prima < 0 ? [] : [['auto', a.days.some((d, i) => G[i].modo === '4x4') ? 'Prenotare il 4x4' : 'Prenotare l\'auto', quando(prima, ultima) + (v.persone > 3 ? `, con posto per ${quanti} e i bagagli` : ''), { q: 'dopo' }]]),
       ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided')), { q: 'dopo' }]] : []),
       ...notti.map(n => { const l = days[n.da].letto, b = D.bases[a.days[n.da].base]; return [`notte-${n.da}`, `Dormire ${A.prepA(n.base)} ${n.base}`, `${quando(n.da, n.a)}, ${n.a - n.da} ${n.a - n.da === 1 ? 'notte' : 'notti'}${quanti ? ', ' + quanti : ''}${l.manca ? '' : `. ${l.solo ? 'Il posto: ' + l.solo : 'Zona: ' + l.zona}`}`, letto(b, n.da, l.presto)]; }),
-      ...passaggi.filter(x => x.l.book_ahead || conData(x.l)).map(x => [`p-${x.i}-${x.l.id}`, 'Prenotare: ' + A.nomePassaggio(D, x), `Si parte ${con('il', giorno(x.i))}`, entro(x.l, x.i, 'primi')]),
+      // Andata e ritorno lo stesso giorno sono due biglietti: ognuno ha la sua spunta
+      ...passaggi.filter(x => x.chiuso || x.l.book_ahead || conData(x.l)).map((x, k, L) => [`p-${x.i}-${x.l.id}${L.slice(0, k).some(y => y.i === x.i && y.l === x.l) ? '-ritorno' : ''}`, ...(x.chiuso ? ['Trovare un altro modo: ' + A.nomePassaggio(D, x), `${Maiu(con('il', giorno(x.i)))} non c'è`, { q: 'primi' }] : ['Prenotare: ' + A.nomePassaggio(D, x), `Si parte ${con('il', giorno(x.i))}`, entro(x.l, x.i, 'primi')])]),
       ...tutte.filter(b => b.guide || b.book_ahead || conData(b)).map(b => ['g-' + b.id, `Prenotare${b.guide ? ' la guida' : ''}: ${b.name}`, `Si va ${con('il', giorno(dentro.get(b.id)))}` + (b.optional ? ', se la fate' : ''), entro(b, dentro.get(b.id), 'dopo')]),
       ...(Object.keys(ignoto).length ? [['verifica', 'Controllare i dettagli che mancano', Object.entries(ignoto).map(([k, L]) => `${Maiu(k)}: ${[...L].join(', ')}.`).join(' '), { q: 'fine' }]] : []),
       ['rete', 'Aprire il viaggio su ogni telefono', 'Una volta, con la rete: poi programma, storie e foto si leggono anche dove non c\'è segnale', { q: 'fine' }]
@@ -345,6 +349,6 @@
     return null;
   }
 
-  const api = { componi, periodi, vale, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
+  const api = { componi, periodi, vale, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, biglietto, guidaTesto, anticipo, partenza, cercaVoli };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);

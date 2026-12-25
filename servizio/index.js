@@ -25,16 +25,17 @@ async function modello(testo, quanti) {
   return r.parsed_output.scelte;
 }
 
-// Quante richieste oggi, in tutto e per persona. La persona è un'impronta dell'indirizzo IP che cambia ogni giorno.
-// I conti dei giorni passati si cancellano alla prima richiesta di un giorno nuovo, e comunque da soli con la scadenza (campo "scade", vedi README.md)
+// Quante richieste oggi, in tutto e per persona. La persona è un'impronta dell'indirizzo IP che cambia ogni giorno, fatta con la chiave segreta:
+// senza la chiave, che non è nel database né nelle sue copie, dall'impronta non si torna all'indirizzo.
+// I conti dei giorni passati si cancellano alla prima richiesta di un giorno nuovo, e comunque da soli: scadono a fine giornata (campo "scade", vedi README.md)
 const db = new Firestore();
 async function conta(ip) {
-  const oggi = new Date().toISOString().slice(0, 10), chi = crypto.createHash('sha256').update(oggi + '|' + ip).digest('hex').slice(0, 16);
+  const oggi = new Date().toISOString().slice(0, 10), chi = crypto.createHmac('sha256', process.env.ANTHROPIC_API_KEY).update(oggi + '|' + ip).digest('hex').slice(0, 16);
   const conti = db.collection('ai'), doc = conti.doc(oggi);
   const [si, primo] = await db.runTransaction(async t => {
     const x = await t.get(doc), d = x.data() || { totale: 0, persone: {} }, mie = d.persone[chi] || 0;
     if (d.totale >= LIMITI.giorno || mie >= LIMITI.persona) return [false, false];
-    t.set(doc, { totale: d.totale + 1, persone: { ...d.persone, [chi]: mie + 1 }, scade: Timestamp.fromMillis(Date.now() + 2 * 864e5) });
+    t.set(doc, { totale: d.totale + 1, persone: { ...d.persone, [chi]: mie + 1 }, scade: Timestamp.fromMillis(Date.parse(oggi) + 864e5) });
     return [true, !x.exists];
   });
   if (primo) await conti.listDocuments().then(L => Promise.all(L.filter(x => x.id < oggi).map(x => x.delete()))).catch(e => console.warn(e.message));

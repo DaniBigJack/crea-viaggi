@@ -18,7 +18,7 @@ box.innerHTML = `<div class="privacy">
   'Non serve un account, e l\'app non ti chiede nome, email o numero di telefono.',
   'Non ci sono pubblicità, statistiche sulle visite o cookie.',
   'Se crei un viaggio, il viaggio sta in un database a Milano. Il tuo nome no, perché non lo sappiamo.',
-  'Quello che spunti, timbri e giochi resta sul tuo telefono.',
+  'Quello che spunti, timbri e giochi, e gli alloggi che salvi, restano sul tuo telefono.',
   'Se tocchi un link di Google, WhatsApp o altri, esci dall\'app e valgono le loro regole.'
 ])}</div>
 
@@ -29,6 +29,7 @@ box.innerHTML = `<div class="privacy">
 ${lista([
   'Le tue risposte alle sei domande, se cerchi solo viaggi senza auto, in quanti siete e da quale città partite.',
   'L\'elenco dei viaggi che hai aperto. Per quelli creati da te c\'è anche la chiave che serve a ' + (window.CAMBIA ? 'cambiarli e ' : '') + 'cancellarli.',
+  'Gli alloggi che salvi in un viaggio: nome, indirizzo e codice della prenotazione. Non vanno nel database, nel PDF o nel calendario. Google Maps riceve l\'indirizzo, o il nome, solo se tocchi «Naviga» o «Portami lì».',
   'Spunte, timbri, giochi, tema chiaro o scuro e le ultime previsioni del tempo.',
   'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'
 ])}
@@ -56,7 +57,7 @@ ${lista([
   ['OpenFreeMap', 'Quando apri la mappa.', 'Riceve quale zona della mappa stai guardando, non dove sei. È un servizio ungherese che passa da Cloudflare, un\'azienda degli Stati Uniti.', 'https://openfreemap.org/privacy/', 'Privacy di OpenFreeMap'],
   ['Amazon (Terrain Tiles)', 'Solo se sulla mappa tocchi «3D».', 'Riceve quale zona della mappa stai guardando.', 'https://aws.amazon.com/privacy/', 'Privacy di Amazon Web Services'],
   ['MET Norway', 'Da nove giorni prima e durante il viaggio, per le previsioni del tempo.', 'Riceve le coordinate dei posti dove si dorme e, l\'ultimo giorno, dell\'aeroporto, non la tua posizione. Registra gli indirizzi IP insieme alle coordinate chieste.', 'https://www.met.no/en/About-us/privacy', 'Privacy di MET Norway'],
-  ...(CON_AI ? [['Google (Cloud Run) e Anthropic', 'Solo quando tocchi «Adatta le tappe».', 'Arrivano la meta, le tappe che si possono cambiare e quello che hai scelto, senza nomi né altri dati tuoi. Il nostro servizio su Google li passa ad Anthropic, un\'azienda degli Stati Uniti, e la sua intelligenza artificiale (Claude) sceglie le tappe. Google registra la richiesta con l\'indirizzo IP per 30 giorni; per limitare il numero di richieste ne teniamo anche un\'impronta per pochi giorni.', 'https://www.anthropic.com/legal/privacy', 'Privacy di Anthropic']] : [])
+  ...(CON_AI ? [['Google (Cloud Run) e Anthropic', 'Solo quando tocchi «Adatta le tappe».', 'Arrivano la meta, le tappe che si possono cambiare e quello che hai scelto, senza nomi né altri dati tuoi. Il nostro servizio su Google li passa ad Anthropic, un\'azienda degli Stati Uniti, e la sua intelligenza artificiale (Claude) sceglie le tappe. Google registra la richiesta con l\'indirizzo IP per 30 giorni. Per limitare il numero di richieste ne teniamo anche un\'impronta, da cui senza una chiave segreta non si torna all\'indirizzo: si cancella di solito entro 2 giorni, e resta nelle copie di sicurezza del database al massimo 98 giorni.', 'https://www.anthropic.com/legal/privacy', 'Privacy di Anthropic']] : [])
 ])}</ul>
 
 <h3>I link che apri tu</h3>
@@ -64,7 +65,7 @@ ${lista([
 ${lista([
   P.volo.attivo && '<b>Cerca i voli</b> apre Google Voli con gli aeroporti e le date.',
   P.hotel.attivo && '<b>Cerca dove dormire</b> apre Google Hotel con la zona e le date.',
-  '<b>Naviga</b> e gli altri pulsanti con la mappa aprono Google Maps con i posti del programma.',
+  '<b>Naviga</b> e gli altri pulsanti con la mappa aprono Google Maps con i posti del programma o, se hai salvato un alloggio, con il suo indirizzo o il suo nome.',
   '<b>Chiedi a Daniele</b> apre WhatsApp con un messaggio già scritto. Nel messaggio ci sono le tue risposte o, se scrivi da un viaggio, le date, in quanti siete, da dove partite e il link: puoi cambiarlo prima di mandarlo. Se lo mandi, Daniele vede il tuo numero, e il nome e la foto del tuo profilo se li mostri, e cancella la chat 12 mesi dopo l\'ultimo messaggio.',
   'Gli altri link aprono le pagine degli autori e delle licenze delle foto, di Viaggiare Sicuri (Ministero degli Esteri) e di MET Norway.'
 ])}

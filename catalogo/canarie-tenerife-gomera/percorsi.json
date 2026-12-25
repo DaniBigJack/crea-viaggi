@@ -393,7 +393,7 @@
           "title": "Il mercato e il bosco",
           "art": "laurisilva",
           "base": "la-laguna",
-          "plan_b": "Con pioggia o nebbia si fa solo il centro visitatori di Cruz del Carmen, poi si torna tra i palazzi di La Laguna. Se i sentieri sono chiusi per vento o rischio di incendio si resta in città.",
+          "plan_b": "Con pioggia o nebbia si fa solo il centro visitatori di Cruz del Carmen, poi si torna tra i palazzi di La Laguna. Se i sentieri sono chiusi, o se non c'è posto sulla navetta, si resta in città.",
           "stops": [
             {
               "block": "es-santa-cruz",
@@ -719,7 +719,7 @@
           "title": "Il mercato, poi il bosco dei sensi",
           "art": "laurisilva",
           "base": "la-laguna",
-          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna.",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna. Si fa così anche se non c'è posto sulla navetta.",
           "stops": [
             { "block": "es-santa-cruz", "at": "09:00" },
             { "block": "es-anaga-sentidos", "at": "14:00" }
@@ -859,7 +859,7 @@
           "title": "Il mercato, poi il bosco dei sensi",
           "art": "laurisilva",
           "base": "la-laguna",
-          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna.",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna. Si fa così anche se non c'è posto sulla navetta.",
           "stops": [
             { "block": "es-santa-cruz", "at": "09:00" },
             { "block": "es-anaga-sentidos", "at": "14:00" }
@@ -898,6 +898,328 @@
           "base": null,
           "kind": "departure",
           "stops": []
+        }
+      ]
+    },
+    {
+      "id": "es-bus-sud",
+      "name": "Il sud al sole, senza auto",
+      "text": "Cinque giorni al caldo senza guidare e senza cambiare letto: si dorme sempre a Los Cristianos. In autobus si arriva sul Teide e alle scogliere di Los Gigantes; la barca delle balene parte dal porto, a pochi passi. Ogni giorno ha una meta sola, e tempo per il mare.",
+      "photo": "roques-belvedere",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Arrivo e primo mare",
+          "art": "arrivo",
+          "base": "los-cristianos",
+          "kind": "arrival",
+          "stops": [
+            { "link": "es-bus-aeroporto-cristianos", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Le scogliere del Muro dell'Inferno",
+          "art": "nera",
+          "base": "los-cristianos",
+          "stops": [
+            { "link": "es-bus-cristianos-gigantes" },
+            { "block": "es-los-gigantes", "at": "11:15" },
+            { "link": "es-bus-cristianos-gigantes", "back": true }
+          ]
+        },
+        {
+          "title": "Il Teide, con l'autobus delle 9:40",
+          "art": "teide",
+          "base": "los-cristianos",
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta al mare e si scambia con un altro giorno. La teleferica si annulla gratis fino alle 18 del giorno prima. Se è chiusa solo la teleferica, si resta ai Roques fino all'autobus delle 16:00.",
+          "stops": [
+            { "link": "es-bus-cristianos-parador", "at": "09:40" },
+            { "block": "es-roques-ruleta", "at": "11:25" },
+            { "link": "es-bus-parador-funivia", "at": "12:15" },
+            { "block": "es-teleferico", "at": "12:35" },
+            { "link": "es-bus-cristianos-funivia", "at": "15:40", "back": true }
+          ]
+        },
+        {
+          "title": "Le balene, poi la spiaggia",
+          "art": "balena",
+          "base": "los-cristianos",
+          "plan_b": "Se le barche non escono si resta in spiaggia, oppure si va a El Médano, il paese del vento, con la linea 470: un'ora di viaggio.",
+          "stops": [
+            { "block": "es-balene", "at": "10:00" },
+            { "block": "es-los-cristianos", "at": "14:30" }
+          ]
+        },
+        {
+          "title": "Ultimo mare, poi il volo",
+          "art": "porto",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            { "link": "es-bus-aeroporto-cristianos", "at": "11:30", "back": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-bus-nord",
+      "name": "Il nord verde, in autobus",
+      "text": "Otto giorni tra città antiche, bosco e vulcano, senza auto: quattro notti a La Laguna e tre a Puerto de la Cruz. Tra una città e l'altra le corse sono tante. Per il Teide e per il bosco di Anaga, invece, si sceglie prima la corsa: qui è già scritto quale.",
+      "photo": "icod-drago",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "climate": {
+        "base": "la-laguna",
+        "tmax_c": [16, 17, 18, 18, 20, 22, 25, 26, 25, 22, 20, 17],
+        "tmin_c": [10, 10, 11, 11, 12, 14, 16, 17, 16, 15, 13, 12],
+        "years": "1981–2010",
+        "sources": [
+          "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C447A&k=coo"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "days": [
+        {
+          "title": "Arrivo a La Laguna",
+          "art": "arrivo",
+          "base": "la-laguna",
+          "kind": "arrival",
+          "stops": [
+            { "link": "es-bus-aeroporto-laguna", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "La città modello, con calma",
+          "art": "balconi",
+          "base": "la-laguna",
+          "stops": [
+            { "block": "es-la-laguna", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "Il mercato, poi le piscine di mare",
+          "art": "auditorio",
+          "base": "la-laguna",
+          "stops": [
+            { "link": "es-bus-laguna-santacruz", "at": "09:00" },
+            { "block": "es-santa-cruz", "at": "09:30" },
+            { "link": "es-bus-laguna-santacruz", "at": "13:45", "back": true },
+            { "link": "es-bus-laguna-hidalgo", "at": "14:30" },
+            { "block": "es-punta-hidalgo", "at": "15:15" },
+            { "link": "es-bus-laguna-hidalgo", "at": "18:20", "back": true }
+          ]
+        },
+        {
+          "title": "Dal bosco di nuvole al giardino del re",
+          "art": "laurisilva",
+          "base": "puerto-de-la-cruz",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere, e la navetta può fermarsi: si resta tra i palazzi di La Laguna e si prende la 103 per Puerto de la Cruz quando si vuole.",
+          "stops": [
+            { "link": "es-bus-laguna-anaga", "at": "08:15" },
+            { "block": "es-anaga-enigmi", "at": "09:00" },
+            { "link": "es-bus-anaga-laguna", "at": "11:55" },
+            { "link": "es-bus-laguna-puerto", "at": "13:50" },
+            { "block": "es-giardino-botanico", "at": "15:15" }
+          ]
+        },
+        {
+          "title": "Il Teide, dal lato dei pini",
+          "art": "teide",
+          "base": "puerto-de-la-cruz",
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz e si scambia con il giorno del Drago.",
+          "stops": [
+            { "link": "es-bus-puerto-parador", "at": "09:30" },
+            { "block": "es-roques-giro", "at": "11:30" },
+            { "link": "es-bus-puerto-parador", "at": "16:00", "back": true }
+          ]
+        },
+        {
+          "title": "Il Drago e la lava",
+          "art": "drago",
+          "base": "puerto-de-la-cruz",
+          "stops": [
+            { "link": "es-bus-puerto-icod", "at": "09:15" },
+            { "block": "es-icod-drago", "at": "10:30" },
+            { "link": "es-bus-icod-garachico", "at": "12:15" },
+            { "block": "es-garachico", "at": "13:15" },
+            { "link": "es-bus-puerto-garachico", "at": "16:00", "back": true }
+          ]
+        },
+        {
+          "title": "Balconi, poi di nuovo a La Laguna",
+          "art": "balconi",
+          "base": "la-laguna",
+          "stops": [
+            { "link": "es-bus-puerto-orotava", "at": "09:45" },
+            { "block": "es-la-orotava", "at": "10:15" },
+            { "link": "es-bus-puerto-orotava", "at": "13:10", "back": true },
+            { "link": "es-bus-laguna-puerto", "at": "14:40", "back": true }
+          ]
+        },
+        {
+          "title": "Ultima passeggiata, poi il volo",
+          "art": "arrivo",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            { "link": "es-bus-aeroporto-laguna", "at": "12:00", "back": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-bus-isola",
+      "name": "Tutta Tenerife, senza guidare",
+      "text": "Undici giorni e tre case, con calma: tre notti al sole di Los Cristianos, quattro a Puerto de la Cruz e tre a La Laguna. Balene, vulcano, il Drago, Masca, il bosco e le piscine di mare, sempre in autobus. Le salite sono poche: dove serve un po' di fatica c'è sempre un'altra scelta.",
+      "photo": "puerto-de-la-cruz",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "climate": {
+        "base": "la-laguna",
+        "tmax_c": [16, 17, 18, 18, 20, 22, 25, 26, 25, 22, 20, 17],
+        "tmin_c": [10, 10, 11, 11, 12, 14, 16, 17, 16, 15, 13, 12],
+        "years": "1981–2010",
+        "sources": [
+          "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C447A&k=coo"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "days": [
+        {
+          "title": "Arrivo e primo mare",
+          "art": "arrivo",
+          "base": "los-cristianos",
+          "kind": "arrival",
+          "stops": [
+            { "link": "es-bus-aeroporto-cristianos", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Le scogliere del Muro dell'Inferno",
+          "art": "nera",
+          "base": "los-cristianos",
+          "stops": [
+            { "link": "es-bus-cristianos-gigantes" },
+            { "block": "es-los-gigantes", "at": "11:15" },
+            { "link": "es-bus-cristianos-gigantes", "back": true }
+          ]
+        },
+        {
+          "title": "Le balene, poi il paese del vento",
+          "art": "balena",
+          "base": "los-cristianos",
+          "plan_b": "Se le barche non escono si resta in spiaggia, e a El Médano si va con calma già dalla mattina.",
+          "stops": [
+            { "block": "es-balene", "at": "10:00" },
+            { "link": "es-bus-cristianos-medano", "at": "14:00" },
+            { "block": "es-el-medano", "at": "15:15" },
+            { "link": "es-bus-cristianos-medano", "at": "17:20", "back": true }
+          ]
+        },
+        {
+          "title": "Dal lungomare al nord verde",
+          "art": "giardino",
+          "base": "puerto-de-la-cruz",
+          "stops": [
+            { "block": "es-los-cristianos", "at": "09:00" },
+            { "link": "es-bus-cristianos-puerto", "at": "11:15" },
+            { "block": "es-giardino-botanico", "at": "15:15" }
+          ]
+        },
+        {
+          "title": "Il Drago, poi il vecchio porto",
+          "art": "drago",
+          "base": "puerto-de-la-cruz",
+          "stops": [
+            { "link": "es-bus-puerto-icod", "at": "09:15" },
+            { "block": "es-icod-drago", "at": "10:30" },
+            { "link": "es-bus-puerto-icod", "at": "12:30", "back": true },
+            { "block": "es-puerto-de-la-cruz", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Il Teide, con l'autobus delle 9:30",
+          "art": "teide",
+          "base": "puerto-de-la-cruz",
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz e si scambia con un altro giorno. La teleferica si annulla gratis fino alle 18 del giorno prima. Se è chiusa solo la teleferica, si resta ai Roques fino all'autobus delle 16:00.",
+          "stops": [
+            { "link": "es-bus-puerto-parador", "at": "09:30" },
+            { "block": "es-roques-ruleta", "at": "11:15" },
+            { "link": "es-bus-parador-funivia", "at": "12:15" },
+            { "block": "es-teleferico", "at": "12:35" },
+            { "link": "es-bus-puerto-funivia", "at": "16:05", "back": true }
+          ]
+        },
+        {
+          "title": "Masca e le piscine di lava",
+          "art": "masca",
+          "base": "puerto-de-la-cruz",
+          "plan_b": "Con pioggia forte, vento o strada chiusa si salta Masca: con la 363 si va dritti a Garachico e ci si resta tutto il giorno.",
+          "stops": [
+            { "link": "es-bus-puerto-masca", "at": "08:10" },
+            { "block": "es-masca-guagua", "at": "11:15" },
+            { "link": "es-bus-masca-garachico", "at": "13:40" },
+            { "block": "es-garachico", "at": "15:30" },
+            { "link": "es-bus-puerto-garachico", "at": "17:30", "back": true }
+          ]
+        },
+        {
+          "title": "Balconi, poi la città antica",
+          "art": "balconi",
+          "base": "la-laguna",
+          "stops": [
+            { "link": "es-bus-puerto-orotava", "at": "09:45" },
+            { "block": "es-la-orotava", "at": "10:15" },
+            { "link": "es-bus-puerto-orotava", "at": "13:10", "back": true },
+            { "link": "es-bus-laguna-puerto", "at": "14:40", "back": true }
+          ]
+        },
+        {
+          "title": "Il mercato, poi le piscine di mare",
+          "art": "auditorio",
+          "base": "la-laguna",
+          "stops": [
+            { "link": "es-bus-laguna-santacruz", "at": "09:00" },
+            { "block": "es-santa-cruz", "at": "09:30" },
+            { "link": "es-bus-laguna-santacruz", "at": "13:45", "back": true },
+            { "link": "es-bus-laguna-hidalgo", "at": "14:30" },
+            { "block": "es-punta-hidalgo", "at": "15:15" },
+            { "link": "es-bus-laguna-hidalgo", "at": "18:20", "back": true }
+          ]
+        },
+        {
+          "title": "Il bosco da toccare e annusare",
+          "art": "laurisilva",
+          "base": "la-laguna",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere, e la navetta può fermarsi: si resta tra i palazzi di La Laguna.",
+          "stops": [
+            { "link": "es-bus-laguna-anaga", "at": "09:15" },
+            { "block": "es-anaga-sentidos", "at": "10:00" },
+            { "link": "es-bus-anaga-laguna", "at": "11:55" }
+          ]
+        },
+        {
+          "title": "La città modello, poi il volo",
+          "art": "balconi",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            { "block": "es-la-laguna", "at": "09:00" },
+            { "link": "es-bus-aeroporto-laguna", "at": "12:00", "back": true }
+          ]
         }
       ]
     }
