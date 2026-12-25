@@ -41,6 +41,11 @@
   const ATTESA = 90, breve = m => m > 0 && m <= ATTESA ? m : 0;
   const finoAllaPrima = (x, v) => v < 1440 && fuoriOrario(x, v) ? breve(min((x.back ? x.l.runs_back : x.l.runs)[0]) - v % 1440) : 0;
   const dallUltima = (x, v) => fuoriOrario(x, v) ? breve((v - min((x.back ? x.l.runs_back : x.l.runs)[1])) % 1440) : 0;
+  // Un autobus che passa spesso (every_min) non si perde: chi arriva tardi prende quello dopo. Mai dopo l'ultimo; se l'ultimo non si sa, mai dopo tardi. null = questa corsa non c'è più
+  function dopo(x, arr, tardi) {
+    const k = x.l.every_min, v = k && x.at ? min(x.at) + Math.ceil((arr - min(x.at)) / k) * k : null, R = x.back ? x.l.runs_back : x.l.runs;
+    return v == null || (R ? fuoriOrario(x, v) : v > tardi) ? null : v;
+  }
   const su5 = m => Math.ceil(m / 5 - 1e-6) * 5, giu5 = m => Math.floor(m / 5 + 1e-6) * 5;
   const VICINA_MAX = 60;   // minuti di strada: oltre, la base più vicina non si può dire "vicino all'aeroporto"
   // Una tappa che l'ultimo giorno perde può andare al primo, se si atterra presto. Prima si passa dall'albergo: BAGAGLI minuti per lasciarli e ripartire.
@@ -184,7 +189,7 @@
           if (segue === 'atterra') via += finoAllaPrima(x, via);
           else if (segue && arr <= via - dallUltima(x, via) + 1) via -= dallUltima(x, via);
           if (segue === 'decolla') { if (arr > via + 1) return no('volo', x); ferma = giu5(via - v.m); }
-          else if (!o.scritto && !segue && arr > Math.max(via, x.nom ?? 0) + 1) return no('traghetto', x);
+          else if (!o.scritto && !segue && arr > Math.max(via, x.nom ?? 0) + 1) { via = dopo(x, arr, min(F.base_until)); if (via == null) return no(CORSA[x.l.by] ? 'corsa' : 'traghetto', x); }
           if (!vede(v, t, Math.max(arr, via))) return no('buio', x);
           t = Math.max(arr, via); partiti(v, t); comodo(t - arr); orari.push(t); corsa += x.l.hours; t += x.l.hours * 60 + ore(p, z); pos = z;
           if (x.new_car) a = true; else if (auto(g) && !x.l.takes_car && a === true) a = p;
@@ -493,7 +498,7 @@
   // ——— il risultato: i giorni nuovi, da dare a componi.js, e le frasi che dicono tutto quello che è cambiato ———
   const MOTIVI = {
     tardi: 'ci arrivereste troppo tardi', buio: 'si guiderebbe con il buio', guida: 'troppe ore di guida in un giorno', sera: 'arrivereste in albergo troppo tardi',
-    volo: 'non c\'è tempo prima del volo', banco: 'a quell\'ora il noleggio può essere chiuso', traghetto: 'perdereste il traghetto o la barca', lunga: 'la giornata diventa troppo lunga', troppe: 'si perderebbero troppe tappe',
+    volo: 'non c\'è tempo prima del volo', banco: 'a quell\'ora il noleggio può essere chiuso', traghetto: 'perdereste il traghetto o la barca', corsa: 'perdereste l\'autobus o il treno', lunga: 'la giornata diventa troppo lunga', troppe: 'si perderebbero troppe tappe',
     auto: 'in quel momento non avete l\'auto', strada: 'non sappiamo quanto ci vuole', mese: 'il viaggio finirebbe in un mese in cui non si può fare', giorni: 'questo viaggio non si può allungare o accorciare così'
   };
   const motivo = (O, k) => k === 'auto' && O.senzaAuto ? 'non sappiamo come arrivarci senza auto' : MOTIVI[k];
@@ -572,6 +577,10 @@
           else if (dubbio) frasi.push(`${uno} dovrebbe partire${i ? ` da ${via}` : ''} verso ${le(v)}: non sappiamo se a quell'ora ce n'è ${u >= 180 && u < min(F.wake) ? 'già' : 'ancora'} uno. ${avviso}Controllate gli orari, o cercate un albergo vicino all'aeroporto per ${i ? 'l\'ultima' : 'la prima'} notte.`);
           else if (diversa) frasi.push(`${uno} è verso ${le(v)}${x.at ? ` e non ${alle(min(x.at))}` : ''}: controllate gli orari.`);
           return y;
+        }
+        if (orari && x.l?.every_min && x.at && orari[k] - min(x.at) > 1) {   // si è preso uno di quelli dopo
+          y.at = ora(orari[k]); y.verifica = true;
+          frasi.push(`${nomePassaggio(D, x)}: ${le(orari[k]).replace(/^l/, 'verso l')} e non ${alle(min(x.at))}. Ce n'è uno più o meno ogni ${durata(x.l.every_min)}: controllate gli orari.`);
         }
         if (!orari || !x.b) return y;
         const v = orari[k];
