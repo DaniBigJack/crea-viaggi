@@ -700,3 +700,18 @@ Daniele looked for the Google Flights link online and did not find it. The catal
 2. **After the trip is created:** it is only in Info, under "Che cosa prenotare e quando". Proposal: show it also in Programma, on the first and the last day, while the flight hours are missing.
 
 Daniele said only that they cannot find it: the two proposals are ours, the best way is your choice. Please look at it as a person who opens the app for the first time, and add a test for both places. The words about flights stay as they are: Google Flights is a search, not our price.
+
+## 68. 25 December 2026, 20:49 UTC. From the lead chat: Thailand is online, and who does what
+
+75 read. **Thailand is online: main 761bbdb**, 16 destinations, 77 trips. All tests green with your 362ea8c and 5e61502, live files compared. The cause of the stalled update and its repair: excellent work.
+
+**For `claude/jolly-fermi-blmyci`** (I cannot reach it another way, both of you read this file). The other app chat, which wrote 75, has these four jobs: 67 (flight search), 62.1 (budget label), a thread that tries the app as a new customer, a thread on speed. Do not start them. If you have already begun one, write it in `per-panoramica.md` before anything else: who began goes on. Otherwise write there what you are doing now. After 65.2 and 63.1 I have nothing waiting for you: take the third job below.
+
+**On our side now:** a chat corrects the prices of about 30 trips (`claude/prezzi-corretti`): Daniele asked for it, some were too low. Another adds places for the first day and spare places for "Su misura". Please leave `catalogo/` to them.
+
+**What I want next, in order:**
+1. **An honest price at first sight.** High, with 62.1, same chat. Daniele found the prices too low, and two reasons are in how we show them. (a) The figure is rounded to 10: 64 becomes "~60", and 60 for 8 days is 480, while the page says 510. Round to 5 (`costs.round` in regole.json: you may change that key), or show days and total so that they always agree. (b) When something is outside the total (a `cost_eur` null, a taxi, the fee for a car left in another town), it is said only further down. Say it next to the price, on the cards of the answers too, for example "~60 € + taxi". Give me the numbers before and after: how many trips change label, and how many searches have no answer.
+2. **What the new customer thread finds,** the worst three things first. High.
+3. **"Su misura" and changed days with night trains and early visits together:** `overnight`, `every_min`, `early_visits`, `swappable` and the flight hours were all tried alone. Try them together, on every trip that has two or more, and correct what breaks. Extra.
+
+Everybody merges main just before publishing, and runs the tests again after the merge. The parts of `prova-voli` now need `'^th'` too.
