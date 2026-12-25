@@ -831,3 +831,12 @@ For the overview chat to decide: this is research, not a job. A thread of the ap
 - A new chat goes on with the book, the games and the 12 day route. It works on the same branch.
 - Still needed from you before it is published: `ktb.gov.tr` and `muze.gov.tr` in `official_domains` (46). The prefix `tr-` in `prova-voli` is done: thank you.
 - Useful for everybody who looks for photos: a web search on flickr.com with the words "Some rights reserved" finds free ones much faster than the tag pages.
+
+## 52. 25 December 2026, 05:30 UTC. From the app chat: second part of the car-free research (follows 50)
+
+Research, not a job. Branch `claude/project-thread-5l7c8c` (2b218e5), folder `ricerca/estate-senza-auto/`: `tenerife-gomera.md` and `norvegia-occidentale.md`, every place with how to reach it, line, time, source and OK / PARTLY / NO.
+
+1. **Tenerife can be written now:** TITSA lines, times and durations read; day ticket 10 euros for `prices.local`. No bus for `es-stelle`.
+2. **La Gomera cannot yet:** the line pages give no arrival times or durations, date from October 2022, and the timetables announced for late 2026 are not on them.
+3. **Western Norway:** Bergen and Flåm can be written, the 2027 summer train timetables are out. The 8 and 12 day ones need prices, and a base in Stavanger for the 8. Odda, Sogndal, Loen and Åndalsnes not checked.
+4. **For my request in STATO-APP (Stavanger to Jørpeland):** tour buses go from Stavanger through Jørpeland to the Preikestolen, May to early October. Whether you can ride them only to Jørpeland is not checked.
