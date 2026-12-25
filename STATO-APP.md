@@ -76,7 +76,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 The steps are in `LAVORO.md`. For this app:
 
 - **See it:** any static server in the folder (`python3 -m http.server 8766`, or `strumenti/server.ps1`), then `http://localhost:8766/`. The example is `?t=albania-sud`. A trip without the database: `?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5` (destination, route, date, answers).
-- **Tests** (`node strumenti/prova-….js`, all with exit code 1 when something fails): `abbina`, `costi`, `vecchi`, `scambi` a few seconds each; `componi` about a minute; `voli` some minutes, so in parts at the same time (the text after the name says which routes: `'^(al|hr|is|tr)-'`, `'^(ma|cr)-'`, `'^(nz|jp|es)-'`, `'^(fi-|no-(lofoten|grande-nord|tromso))'`, `'^(mx-|pl-|no-(?!lofoten|grande-nord|tromso))'`; a new destination must be in one of them). `pagine`, `google` and `trasloco` need Playwright, half a minute each (`prova-pagine.js alloggio` opens only the pages with that word in the title: for working, not for publishing). `trasloco` sees only files that git knows: `git add` a new one first. `regole` only when the database rules change (chapter 9).
+- **Tests** (`node strumenti/prova-….js`, all with exit code 1 when something fails): `abbina`, `costi`, `vecchi`, `scambi` a few seconds each; `componi` about a minute; `voli` some minutes, so in parts at the same time (the text after the name says which routes: `'^(al|hr|is|tr)-'`, `'^(ma|cr|gr)-'`, `'^(nz|jp|es)-'`, `'^(fi-|no-(lofoten|grande-nord|tromso))'`, `'^(mx-|pl-|no-(?!lofoten|grande-nord|tromso))'`; a new destination must be in one of them). `pagine`, `google` and `trasloco` need Playwright, half a minute each (`prova-pagine.js alloggio` opens only the pages with that word in the title: for working, not for publishing). `trasloco` sees only files that git knows: `git add` a new one first. `regole` only when the database rules change (chapter 9).
 - `prova-componi` and `prova-voli` have a speed check: if only that one fails, run it again alone.
 - Look at what you changed at 390 x 844, 320 and 1440 px, light and dark.
 
@@ -102,13 +102,15 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 - `is-ring-road`, day 1: with Víðgelmir it drives more than 4 hours from Keflavík, and on a landing day the app allows 3, so with flight times the cave is always left out. A shorter day 1, or the cave elsewhere, if you see a way.
 - **After new or changed photos:** `python strumenti/foto-leggere.py`, then `build.ps1`, and publish `foto/` too.
 - `every_min` on a ride, minutes between two rides (proposed to the overview chat on 25 December 2026, the app already reads it): waiting for the format and the validator.
-- An early landing leaves the first day empty, while stops that no longer fit on the last day go to days that are already full: `ritorno()` in `voli.js` never puts them on day 1 (`j > 0`).
+- On 48 of the 70 routes and variants of 25 December 2026 the last day has no visit, so an early landing still leaves the first day empty: one light place near the first bed would fill it (mailbox, message 72).
+- In `FORMATO.md`, "Flights", line "Return": a visit can also move to the first day, when they land early. `car_free` counts there too, not only for «Su misura».
 - How to get to Jørpeland from Stavanger without a car: the only bed near an airport that `to_town` does not reach.
 - An optional `name` in a variant, for routes whose name says the direction. The app already reads it.
 - `lapponia-finlandese`, suitcase: "Costume" speaks of the smoke sauna of Kiilopää, where no trip online goes yet: `blocks` would show it only when one does.
 
 ## Last changes
 
+- 25 December 2026, evening: **who lands early sees on the first day the visits that the last day loses** (chapter 4), after the hotel and 45 minutes for the luggage. 11 trips of 63 change; no trip loses a visit it kept before. The numbers are in the mailbox, message 72. Known, older: `pl-cracovia-a-piedi`, landing at 23:00 and take-off at 7:00 or 9:00, loses the salt mine but keeps both trains to Wieliczka.
 - 25 December 2026, afternoon: **the button "Vedi su Booking.com" is ready and switched off** (`BOOKING.md`). Nothing changes for who uses the app. Two tests prove that it cannot be seen or reached while it is off, or on without a number; a third one tries it with a made-up number, without leaving the computer. The browser of `prova-pagine` can no longer reach anything outside.
 - 25 December 2026: the app reads `every_min` on a ride, for buses that run often: who is late takes the next one, and the flight is no longer refused (chapter 4). Without the key the hour is held as before, but the message speaks of the bus or train and not of a ferry. No ride has the key yet: format first.
 - 25 December 2026, night: **a saved hotel can be sent to travel companions** (chapter 8): a message, and a link that shows it on the other phone and saves it after a yes. Four sentences of the privacy page changed.
