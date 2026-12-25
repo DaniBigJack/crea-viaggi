@@ -924,7 +924,7 @@
         },
         {
           "title": "Le scogliere del Muro dell'Inferno",
-          "art": "scogliere",
+          "art": "nera",
           "base": "los-cristianos",
           "stops": [
             { "link": "es-bus-cristianos-gigantes" },
@@ -1109,7 +1109,7 @@
         },
         {
           "title": "Le scogliere del Muro dell'Inferno",
-          "art": "scogliere",
+          "art": "nera",
           "base": "los-cristianos",
           "stops": [
             { "link": "es-bus-cristianos-gigantes" },

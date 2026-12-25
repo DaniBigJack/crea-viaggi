@@ -121,21 +121,69 @@
   "hubs": [
     {
       "id": "parador-teide",
-      "name": "Fermata del Parador, sul Teide",
+      "name": "Parador del Teide",
       "kind": "station",
       "ll": [28.2238, -16.6262]
     },
     {
       "id": "funivia-teide",
-      "name": "Fermata della teleferica del Teide",
+      "name": "Teleferica del Teide",
       "kind": "station",
       "ll": [28.2544, -16.6257]
     },
     {
       "id": "cruz-del-carmen",
-      "name": "Cruz del Carmen, nel bosco di Anaga",
+      "name": "Cruz del Carmen (Anaga)",
       "kind": "station",
       "ll": [28.5311, -16.2797]
+    },
+    {
+      "id": "bus-icod",
+      "name": "Icod de los Vinos",
+      "kind": "station",
+      "ll": [28.3666, -16.7223]
+    },
+    {
+      "id": "bus-garachico",
+      "name": "Garachico",
+      "kind": "station",
+      "ll": [28.373, -16.765]
+    },
+    {
+      "id": "bus-la-orotava",
+      "name": "La Orotava",
+      "kind": "station",
+      "ll": [28.3906, -16.5232]
+    },
+    {
+      "id": "bus-santa-cruz",
+      "name": "Santa Cruz",
+      "kind": "station",
+      "ll": [28.4631, -16.2517]
+    },
+    {
+      "id": "bus-masca",
+      "name": "Masca",
+      "kind": "station",
+      "ll": [28.3054, -16.8395]
+    },
+    {
+      "id": "bus-punta-hidalgo",
+      "name": "Punta del Hidalgo",
+      "kind": "station",
+      "ll": [28.5767, -16.3283]
+    },
+    {
+      "id": "bus-los-gigantes",
+      "name": "Los Gigantes",
+      "kind": "station",
+      "ll": [28.242, -16.8388]
+    },
+    {
+      "id": "bus-el-medano",
+      "name": "El Médano",
+      "kind": "station",
+      "ll": [28.0442, -16.5389]
     }
   ],
   "prices": {
