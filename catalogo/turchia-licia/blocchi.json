@@ -198,7 +198,7 @@
         "14:00"
       ],
       "warning": "Dal 1° novembre al 1° maggio chiude alle 17, con ultimo biglietto alle 16:30. Ad Olympos non c'è un bancomat: si portano contanti.",
-      "text": "Una città antica nascosta tra gli alberi, lungo un piccolo fiume che arriva in spiaggia. Era una delle sei grandi della Lega licia e per un periodo fu un covo di pirati. Si cammina tra tombe, terme, chiese e i resti di un grande tempio, senza fretta. Da Çıralı ci si arriva a piedi lungo il mare, in un quarto d'ora.",
+      "text": "Una città antica nascosta tra gli alberi, lungo un piccolo fiume che arriva in spiaggia. Era una delle sei grandi della Lega licia e per un periodo fu un covo di pirati. Si cammina tra tombe, terme, chiese e la grande porta di un piccolo tempio, senza fretta. Da Çıralı ci si arriva a piedi lungo il mare, in un quarto d'ora.",
       "level": "researched",
       "sources": [
         "https://muze.gov.tr/muze-detay?SectionId=OLY01&DistId=OLY",
@@ -547,7 +547,8 @@
       ],
       "checked_at": "2026-12-25",
       "photo": "paspatur",
-      "chapter": "paspatur"
+      "chapter": "paspatur",
+      "warning": "L'acqua della fontana non si beve: la Farnesina avverte che in Turchia l'acqua non è potabile."
     },
     {
       "id": "tr-kayakoy",
@@ -742,7 +743,7 @@
       "optional": false,
       "weather": false,
       "open": "any",
-      "text": "Antalya è nata per questo porto, chiuso tra le mura e la scogliera. I Romani lo ingrandirono, e per secoli da qui è passato tutto. Oggi ci sono yacht e barche di legno, i caicchi, con i caffè tutto intorno. È il posto giusto per un tè la prima sera, senza programma.",
+      "text": "Antalya è nata per questo porto, chiuso tra le mura e la scogliera. I Romani lo ingrandirono, e per secoli da qui è passato tutto. Oggi ci sono yacht e barche di legno, i caicchi, con i caffè tutto intorno. È il posto giusto per un tè la sera, senza programma.",
       "level": "researched",
       "sources": [
         "https://antalya.ktb.gov.tr/TR-67575/kaleici.html",

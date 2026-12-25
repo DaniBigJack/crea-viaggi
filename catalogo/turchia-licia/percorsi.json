@@ -24,7 +24,7 @@
           "art": "arrivo",
           "base": "cirali",
           "kind": "arrival",
-          "plan_b": "L'ultimo minibus dal bivio al villaggio parte alle 17:40. Chi arriva più tardi chiede un taxi alla pensione, prima di partire.",
+          "plan_b": "L'ultimo minibus dal bivio al villaggio è alle 17:40. Secondo i nostri conti chi atterra dopo le 13 rischia di perderlo, anche se l'autobus della costa c'è ancora. In quel caso, prima di partire, si chiede alla pensione un taxi dal bivio e il suo prezzo, oppure si dorme la prima notte ad Antalya e si parte la mattina dopo.",
           "stops": [
             {
               "link": "tr-bus-aeroporto-cirali",
@@ -243,7 +243,7 @@
           "art": "arrivo",
           "base": "cirali",
           "kind": "arrival",
-          "plan_b": "L'ultimo minibus dal bivio al villaggio parte alle 17:40. Chi arriva più tardi chiede un taxi alla pensione, prima di partire.",
+          "plan_b": "L'ultimo minibus dal bivio al villaggio è alle 17:40. Secondo i nostri conti chi atterra dopo le 13 rischia di perderlo, anche se l'autobus della costa c'è ancora. In quel caso, prima di partire, si chiede alla pensione un taxi dal bivio e il suo prezzo, oppure si dorme la prima notte ad Antalya e si parte la mattina dopo.",
           "stops": [
             {
               "link": "tr-bus-aeroporto-cirali",
