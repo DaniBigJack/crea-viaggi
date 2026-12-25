@@ -19,12 +19,13 @@
     return p ? quandoChiude(p) : b.closed_days?.includes(n) && settimanale(b, giorno) ? SETTIMANA[n] : null;
   }
   const quandoChiude = ({ da, a, ogni }) => { const [x, z] = [da, a].map(g => ogni ? '2000-' + g : g); return x === z ? con('il', x) : `${con('dal', x).replace(x.slice(0, 7) === z.slice(0, 7) ? / \S+$/ : '', '')} ${con('al', z)}`; };
-  // Quando chiude, in una frase. giorno: quello della visita, allora si dicono solo le date lì vicino e i mesi non servono. Senza giorno si dice tutto, meno gli anni passati
-  function chiusure(b, giorno) {
-    const P = (b.closed_dates || []).map(periodo).filter(p => giorno ? [...Array(15)].some((_, i) => cade(p, piu(giorno, i - 7))) : p.ogni || p.a >= new Date().toISOString().slice(0, 10));
+  // Quando chiude, in una frase. giorno: quello della visita, allora si dicono solo le date lì vicino e i mesi non servono. giorni: tutti quelli in cui il viaggio può cadere, quando la data non è ancora scelta.
+  // Senza niente si dice tutto, meno gli anni passati
+  function chiusure(b, giorno, giorni) {
+    const P = (b.closed_dates || []).map(periodo).filter(p => giorno ? [...Array(15)].some((_, i) => cade(p, piu(giorno, i - 7))) : giorni ? giorni.some(g => cade(p, g)) : p.ogni || p.a >= new Date().toISOString().slice(0, 10));
     // "il 24, il 25 e il 31 dicembre": il mese una volta sola
     const D = P.map((p, i) => { const q = P[i + 1], t = quandoChiude(p); return q && p.da === p.a && q.da === q.a && p.da.slice(0, -3) === q.da.slice(0, -3) ? t.replace(/ \S+$/, '') : t; });
-    const m = !giorno && b.closed_days_months, S = b.closed_days?.length && (!giorno || settimanale(b, giorno)) && elenco(b.closed_days.map(n => SETTIMANA[n]));
+    const m = !giorno && b.closed_days_months, S = b.closed_days?.length && (giorno ? settimanale(b, giorno) : !giorni || giorni.some(g => settimanale(b, g))) && elenco(b.closed_days.map(n => SETTIMANA[n]));
     if (S) D.unshift(m ? `${S} ${elenco([aMese(m[0]), ...m.slice(1).map(x => MESI[x - 1])])}` : S);
     return D.length ? 'Chiuso ' + (S && m ? D.join('; ') : elenco(D)) : '';
   }
