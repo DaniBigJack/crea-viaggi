@@ -461,6 +461,74 @@
     ],
     "checked_at": "2026-12-25"
   },
+  "periods": [
+    {
+      "name": "Natale",
+      "from": "12-24",
+      "to": "12-26",
+      "text": "Il 25 e il 26 sono festivi, e il 24 si può chiudere prima. Negozi, musei, funivia, autobus e uscite con la guida possono fermarsi o cambiare orario: si controlla prima di scegliere le date.",
+      "sources": [
+        "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/norway.py",
+        "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/NO.yaml"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "name": "Capodanno",
+      "from": "12-31",
+      "to": "01-01",
+      "text": "Il 1° gennaio è festivo, e il 31 dicembre si può chiudere prima. Negozi, musei, funivia e autobus possono cambiare orario: si controlla prima.",
+      "sources": [
+        "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/norway.py",
+        "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/NO.yaml"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "name": "Pasqua",
+      "from": "2027-03-25",
+      "to": "2027-03-29",
+      "text": "Giovedì, venerdì, domenica e lunedì sono festivi. Negozi, musei e autobus possono chiudere o cambiare orario: si controlla prima e si compra da mangiare in anticipo.",
+      "sources": [
+        "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/norway.py",
+        "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/NO.yaml"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "name": "Festa del lavoro",
+      "from": "05-01",
+      "to": "05-01",
+      "text": "È festivo: negozi, musei e autobus possono chiudere o cambiare orario. Si controlla prima e si compra da mangiare in anticipo.",
+      "sources": [
+        "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/norway.py",
+        "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/NO.yaml"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "name": "Ascensione",
+      "from": "2027-05-06",
+      "to": "2027-05-06",
+      "text": "È festivo: negozi, musei e autobus possono chiudere o cambiare orario. Si controlla prima e si compra da mangiare in anticipo.",
+      "sources": [
+        "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/norway.py",
+        "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/NO.yaml"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "name": "Pentecoste e festa nazionale",
+      "from": "2027-05-16",
+      "to": "2027-05-17",
+      "text": "Il 17 maggio è la festa nazionale, e nel 2027 è anche il lunedì di Pentecoste. Negozi, musei e autobus possono chiudere o cambiare orario: si controlla prima.",
+      "sources": [
+        "https://raw.githubusercontent.com/vacanza/holidays/dev/holidays/countries/norway.py",
+        "https://raw.githubusercontent.com/commenthol/date-holidays/master/data/countries/NO.yaml"
+      ],
+      "checked_at": "2026-12-25"
+    }
+  ],
   "good_to_know": [
     {
       "months": [
@@ -515,19 +583,6 @@
     },
     {
       "months": [
-        12,
-        1
-      ],
-      "text": "Il 24, 25, 26 e 31 dicembre e il 1° gennaio negozi, musei, funivia e autobus possono chiudere o cambiare orario: si controlla prima di scegliere le date."
-    },
-    {
-      "months": [
-        3
-      ],
-      "text": "Nel 2027 Pasqua è il 28 marzo: dal giovedì al lunedì, cioè dal 25 al 29, negozi e musei possono chiudere o cambiare orario. Si controlla prima."
-    },
-    {
-      "months": [
         6,
         7,
         8,
@@ -546,7 +601,7 @@
     [
       "guscio",
       "Giacca antivento e impermeabile",
-      "Vento e pioggia arrivano in pochi minuti, anche a luglio"
+      "Vento e pioggia possono arrivare in pochi minuti, in ogni stagione"
     ],
     [
       "strati",
@@ -556,12 +611,36 @@
     [
       "scarpe",
       "Scarpe impermeabili con buona suola",
-      "Passerelle, scogli e sentieri bagnati"
+      "Passerelle, scogli e sentieri possono essere bagnati",
+      {
+        "months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    [
+      "scarponi",
+      "Scarponi caldi e impermeabili",
+      "Per camminare in città su neve e ghiaccio, se ci sono",
+      {
+        "months": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
     ],
     [
       "berretto",
       "Berretto e guanti",
-      "Sui traghetti e sulle barche fa freddo tutto l'anno"
+      "Con il vento fa freddo tutto l'anno, anche sui traghetti"
     ],
     [
       "mascherina",
@@ -591,9 +670,30 @@
       }
     ],
     [
+      "luce",
+      "Torcia e catarifrangenti",
+      "Nelle settimane senza sole è buio per molte ore: chi guida deve vedere chi cammina",
+      {
+        "months": [
+          11,
+          12,
+          1
+        ]
+      }
+    ],
+    [
       "costume",
       "Costume e asciugamano",
-      "Per la sauna, o per un tuffo molto breve"
+      "Per un tuffo molto breve: il mare è freddo anche d'estate",
+      {
+        "months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
     ],
     [
       "patente",

@@ -39,6 +39,16 @@ Done in steps, one commit each. **Step 1, Croatia:**
 - Mexico: `mx-giro-dei-maya` and `mx-yucatan-piano` Mérida 1991-2020; `mx-valladolid-e-cenote` Valladolid 1981-2000. Iceland and Mexico come from the climate tables of Wikipedia, which name the national services.
 - **Left out: `no-fiordi-grande-traversata`.** Ålesund and Åndalsnes have only daily averages, not highs and lows; Lærdal has them, but no route sleeps there and their source is weak. The app then gives no temperature for a place where the trip does not sleep.
 
+**Step 3, `periods` (holidays):** nine destinations, 21 periods, every date opened again on 25 December 2026. Texts that were in `good_to_know` moved here.
+
+- Dates with the year are over after 2027: the validator prints a note, write the next ones. Easter 2027 is 28 March (Wikipedia, list of dates): Ascension 6 May and Whit Monday 17 May follow from it.
+- Morocco: Ramadan 8 February to 8 or 9 March, feast on 10 March, Eid al-Adha around 17 May. The pages differ by one or two days (16 to 18 May) because the moon decides: the texts say so. No page we opened tells what closes in Morocco for Eid al-Adha, so the text says to ask.
+- Mexico: the school holidays are 22 March to 3 April 2027 (bulletin 235 of the ministry), not to 2 April.
+- Santa Cruz carnival: no page we opened says that rooms are full, so it is not written.
+- Lapland, Arktikum: hours read on 24 December; on 25 December the site showed a verification page and we did not go around it. Siida and the restaurants were read again.
+- Croatia: a line on shops closed on Sundays (law of July 2023) in `good_to_know`.
+- **Left out:** Finnish winter school holidays (no official page opens: fi.wikipedia, yllas.fi with www, oph.fi are closed for this network); Iceland and Albania (no holiday found that changes a trip from May to September or October, except perhaps Eid al-Adha in Albania, for which we have no page).
+
 ## Northern Norway (`norvegia-nord`): second check done, not online
 
 Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with photo, 16 drafts, 4 links, 6 routes. Of the aim of 25 to 30 places, two are missing: they wait for free photos.
@@ -85,18 +95,22 @@ All texts read again (561 lines with 203 numbers, drafts included) and compared 
 - **Promises taken out:** snow in titles and texts, "luce blu" on a trip up to April, blue poppies in September. The two winter trips have new names; the ids are the same.
 - **Without a source, out or changed:** "red" warehouse of the Polar Museum (the photo shows it dark brown), colours of the rorbu of Sakrisoy, sheep in tunnels because of the wind (the road office says heat), sleeping bans and the 150 metres for tents, Viking grave of Senja, age of the pines of Anderdalen. After hitting an animal: police 02800 (vegvesen.no) or 175 (Farnesina).
 - **Photos:** the 23 licences read again on Flickr, all right. The text now says that the photo of A is from a mountain path and that the ship in the Trollfjord is bigger than the tour boat.
+- **Suitcase:** shoes, lamp and swimsuit now have their months; bingo squares with conditions were already at the top.
 - **Tromso, busy months:** now January to April, June, September. Wikivoyage says March, April, June and September to November; January is the film festival; February comes from a search only.
 
 **Still uncertain**
 - Brensholmen-Botnhamn from 30 June 2027 and Gryllefjord-Andenes for all of 2027: no times published. Search only: in 2026 Gryllefjord ran from 13 May to 27 September, and a new contract starts in May 2027, so the company may change.
 - Nappstraumtunnelen, summer stop of 2027: the page gives 15 July to 15 August without saying clearly which year. The text says only that it may be free.
-- Seen only in a search, so written as "to be checked": works at the cable car stations, one of the two museums in A closed, short hours of the Arctic Cathedral in winter, holiday closing times. No page about Norwegian holidays opens from here, so there are no `periods` yet; Easter 2027 (28 March) is the calendar.
+- Seen only in a search, so written as "to be checked": works at the cable car stations, one of the two museums in A closed, short hours of the Arctic Cathedral in winter, holiday closing times.
+- `periods`: Christmas, New Year, Easter, 1 May, Ascension, 17 May with Pentecost. The days come from two public lists of holidays that opened here (`holidays` and `date-holidays` on GitHub, which name the Norwegian law). What closes was not read on a page, so the text says "possono". Nobody sees the three of May now: no route has that month. Winter school holidays: no page opened, left out.
+- `climate` for the three routes that sleep far from Tromso (`no-lofoten-piano`, `no-lofoten-dieci`) or partly (`no-grande-nord`): no table for the Lofoten opened (Wikipedia is closed for this work, met.no is not reachable). The app shows Tromso and says that elsewhere it can be different.
+- `book_ahead` is on the Trollfjord boat and the aurora trip. No ferry has it: the three ferries are not booked.
 - Not found: hours of the churches of Trondenes and Vagan, prices, times and season of the Trollfjord boats (September above all), price and hours of Polaria.
 - Vagan church (1898, about 1,200 seats, vote of 1814) was not read again: Wikipedia answered 429 before that page, and nothing more was asked. Seats and year are also on the Flickr page of the photo.
 - The sources of car, fuel and food prices do not open from here: they are the same as in `norvegia-occidentale`. Cost per day stays "to be calculated".
 - Not reachable, besides the list above: polarmuseum.no, lifeinnorway.net, visitbergen.com, norden.org, timeanddate.com, lovdata.no, norgesbank.no, sciencenorway.no, nrk.no, regjeringen.no.
 
-**Checks, repeated with main `8dba181` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` alone 166 of 166, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18, `prova-pagine` 34 of 34, `prova-vecchi` 4 of 4, `prova-google` 34 of 34 (one failed at first: a title was too long, corrected), `prova-trasloco` 27 of 27. Light copies are there for the 23 photos. The 24 trips (each route in each of its months) opened at 390x844 with all days open: no error, nothing wider than the screen, no broken photo; screenshots looked at in a sample of nine. Not seen: online map and weather, closed here. Not run: `prova-valida` (this branch does not change the validator), Windows PowerShell 5.1.
+**Checks, repeated with main `8923db9` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` alone 166 of 166, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18, `prova-pagine` 34 of 34, `prova-vecchi` 4 of 4, `prova-google` 34 of 34 (one failed at first: a title was too long, corrected), `prova-trasloco` 27 of 27. Light copies are there for the 23 photos. The 24 trips (each route in each of its months) opened at 390x844 with all days open: no error, nothing wider than the screen, no broken photo; screenshots looked at in a sample of nine. Not seen: online map and weather, closed here. Not run: `prova-valida` (this branch does not change the validator), Windows PowerShell 5.1.
 
 ## Format for texts that fit the trip (25 December 2026)
 
