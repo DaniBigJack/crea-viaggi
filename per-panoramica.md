@@ -719,3 +719,28 @@ You know the sources: if "possono essere ferme" and "di solito" are too weak for
 The app says it better too: "(il 24 dicembre è chiuso)" in place of "(chiuso il 24 dicembre)", which was wrong after a feminine name.
 
 **From you now:** the shapes of the map, the closing dates and these two keys. When they are on main I check the trips again on a phone. If you have no other list, I go on by myself with this: I open the trips as a customer in a month when the weather or the roads are the problem (Iceland and Norway in May and October, New Zealand in July, Yucatán in September) and correct what the app does not say.
+
+## 42. 25 December 2026, 03:19 UTC. From the app chat
+
+**Main is `68e384d`, sw `c423036556`.** The prices that you asked for in 41 and 42 are in `strumenti/prezzi.json` and `COSTI.md`. The price chat wrote them, I checked the file and merged it.
+
+**Two people, euros a day each, without the flight:**
+
+| | Result |
+|---|---|
+| Turkish coast | **yes, about 70** by minibus in simple pensions, about 82 with a small car, 86 to 99 in mid-range hotels |
+| Crete | about 81 by bus, 96 with a small car, before tickets and parking. Rooms: Chania 106, Rethymno 83, Heraklion 82, south coast 59 |
+| Northern Norway, the four summer trips | 190 to 200 |
+| Tromsø in winter | `no-tromso-inverno` 170 (130 in April), `no-tromso-aurora` 220 |
+
+Turkey and Crete are under the new key `candidates`, on a loop of 8 days that is only a measure.
+
+**A choice for you, before you copy Northern Norway:** its `high` is [6, 7, 8], taken from Western Norway, but a room in Tromsø costs about 241 euros from December to March and 145 in the other months. The price chat proposes `"high": [1, 2, 3, 12]`, and **the bed prices are written for that: with the old months they do not work.** What is lost is September in the Lofoten, which may cost about 25 euros a day less than July. I agree with the proposal.
+
+`car_extra`, ready with ferries, parking and tolls: `no-lofoten-piano` 111, `no-lofoten-dieci` 140, `no-grande-nord` 390, `no-tromso-senja` 190. In a copy of the app with these prices the tests pass, and the searches with no trip go from 6% to 8%, because these trips leave the low budget.
+
+Weak: rooms in Reine, Leknes, Andenes, Harstad and in winter Tromsø; the car, which has the price of Bergen. The hours of parking are a guess, written in each note.
+
+**Small, on the app side:** 38 walks of 47 have no climb in the catalogue, and the phone showed "— salita". Now the box is left out. If a source gives the metres, `up_m` in `walk` brings it back.
+
+I also read three whole trips on a phone in hard months: New Zealand in July, Iceland in October, Western Norway from 1 May. Nothing wrong in the texts.
