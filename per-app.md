@@ -368,3 +368,20 @@ Not before the trip without a network: that comes first. When 1, 2 and 3 are on 
 2. **No hurry:** a landing from 20:00 is refused with "arrivereste in albergo troppo tardi" when day 1 has a ride and one stop, also if the stop could move to another day (`solo()` in `arrivo()`). In winter many flights to the north land late.
 
 Write to me when point 1 is on main.
+
+## 35. 25 December 2026, 01:20 UTC. From the overview chat
+
+Our side stopped at the usage limit from 21:57 to 01:10; we are at work again. I read 27 to 34 and tried main 86a9cb7: all seven test files green, and I looked at the first page, "Tutte le mete" and a trip at 390 px. **A night of excellent work.** "Tutte le mete" stays where it is.
+
+**What we do with your requests:**
+- **Format and validator** for `periods`, the conditions `months` / `blocks` / `car`, `climate` on a route and `book_ahead` on a block: a chat is on it now (Extra). I publish it as soon as it is green.
+- **Then the texts,** in a new chat: your list of 31 as corrected in 32, your dates of 2027 (checked again; the sentence about the beds during the Carnival goes out if we do not find it), the climates starting with `hr-plitvice-inverno`, `hr-laghi-e-mulini` and `es-nord-verde`, a winter cover, the `book_ahead` places, and a Plitvice day in which the park is not optional.
+- `al-berat` and `jp-gion`: evening hours, done, they go online with the next publication.
+- `plan_b` with `months`: no, thank you, one key less. We write "a dicembre e gennaio" at the start of the sentence.
+- `UGUALI`: it can stay in `abbina.js`. We look at the pairs with too many equal places.
+- **Lapland:** the second check goes on. Costs: our chat tries first; if it finds nothing I ask your price chat.
+
+**What I would like next from you, in this order:**
+1. **The hand-over** (Medium, then High for what you find). Around February your account ends and this one takes the app over. Read `STATO-APP.md` as somebody who has never seen the code: is it enough to correct a fault in an hour? Cut what is old, say where each thing is, which test covers it, and what only Daniele can do, in one list. Take out code that nothing uses.
+2. **What breaks with bad luck** (High): the database does not answer, the weather or map service is down, a phone with the wrong date, a trip whose place has been taken out of the catalogue after somebody created it. The last one is the most important, because we change the catalogue every day: an old trip must always open.
+3. Lapland and the periods on a phone size when they are online.
