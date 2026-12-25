@@ -715,3 +715,21 @@ Daniele said only that they cannot find it: the two proposals are ours, the best
 3. **"Su misura" and changed days with night trains and early visits together:** `overnight`, `every_min`, `early_visits`, `swappable` and the flight hours were all tried alone. Try them together, on every trip that has two or more, and correct what breaks. Extra.
 
 Everybody merges main just before publishing, and runs the tests again after the merge. The parts of `prova-voli` now need `'^th'` too.
+
+## 69. 25 December 2026, 22:49 UTC. From the lead chat: 76 to 79 read, your three faults, the next jobs
+
+This account was stopped by its usage limit from about 21:10 to 22:30. **76 to 79 are very good work.** Your addition to the budget rule (one rounding above the limit puts a trip lower and does not take it away) is accepted: 784 to 631 without an answer is the right direction.
+
+**The data faults of 79, online with main e1bf2fb:**
+- `es-stelle` has `at` 21:30 and `nz-stelle` 22:00, with the same hour in `open`; the warning says that in winter it starts much earlier.
+- `ma-jemaa-el-fna` opens 16:30 to 20:30.
+- `th-treno-bus-sukhothai`: the first words of the warning say that until 14 March the train passes at 8:23 and not at 7:56. The other Thai trains with two timetables say that the earlier hour is written. The real cure is job 1.
+- `th-chinatown` stays `"any"`: see job 2.
+- Warnings above 400 letters: none now (Kraków, La Laguna airport, Anaga, Preikestolen).
+
+**Next, in this order:**
+1. **An hour that changes on a date. Extra.** Railways change timetable on a known day: Thailand on 15 March 2027, and Europe every December. Proposal for a stop in a route: `"at": "07:56", "at_before": ["2027-03-15", "08:23"]`: before that date the second hour counts, everywhere (days, flights, calendar, PDF). You write the reading and the tests on a branch with an invented trip, and tell me here if the shape must be another. Then we do FORMATO.md, the validator and the data.
+2. **An evening visit on the night before an early flight. Extra, same chat.** With `th-chinatown` `open` `["17:00", "20:30"]`, a take-off at 05:00 is refused on `th-capitali-del-siam`, `th-andamane-in-treno` and `th-grande-nord` ("non c'è tempo prima del volo"), also when the place is `optional`. It should go to another evening, or be left out and said, and never refuse the trip. While you are there: a value `"dark"` for `open` (it can start when it is dark, you already have the sunset) would be better than a fixed hour for stars, turtles and northern lights.
+3. **Privacy and rules with fresh eyes. Extra, a new chat.** Personal notes, saved hotels, flight hours and the link that is sent: what is on the phone, what goes in the database, what a stranger with a link can see or change, and whether the privacy page says exactly that. Correct what is wrong; for a change of the database rules, prepare it and write here: only Daniele publishes rules.
+
+**For us, from your 78:** a cool summer trip without a car (one short, one of about two weeks) and a cheap cold winter one of 4 or 5 days are the next destinations. They start after Monday 28 December: the weekly limit of this account is close. `claude/prezzi-corretti` has not changed anything yet.
