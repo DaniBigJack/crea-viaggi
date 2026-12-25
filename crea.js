@@ -124,6 +124,17 @@ function rispondi(v) {
 const foto = (o, k, piccola) => Foto.url(o.D.id, k, piccola);
 const credito = (o, k) => { const f = o.D.photos[k]; return `Foto: <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.author)}</a> · <a href="${esc(f.licence_url)}" target="_blank" rel="noopener">${esc(f.licence)}</a>`; };
 const nomi = bb => bb.map(b => b.name).join(', ');
+// Sotto i giorni un autore si nomina una volta sola, con i giorni delle sue foto: ogni numero porta alla sua. figure: la foto di ogni giorno, o niente
+function creditiGiorni(o, figure) {
+  const G = new Map();
+  figure.forEach((k, i) => { if (!k) return; const f = o.D.photos[k], c = f.author + '|' + f.licence; (G.get(c) || G.set(c, []).get(c)).push({ k, f, g: i + 1 }); });
+  const a = (url, testo, nome) => `<a href="${esc(url)}" target="_blank" rel="noopener"${nome ? ` aria-label="${esc(nome)}"` : ''}>${esc(testo)}</a>`;
+  return [...G.values()].map(L => {
+    const { f } = L[0];
+    if (new Set(L.map(x => x.k)).size === 1) return credito(o, L[0].k).replace('Foto: ', '');
+    return `${esc(f.author)} (giorni ${L.map(x => a(x.f.url, x.g, `Foto del giorno ${x.g}, di ${f.author}`)).join(', ')}) · ${a(f.licence_url, f.licence)}`;
+  }).join('; ');
+}
 
 function avvisi(o) {
   const L = [], n = o.route.days.length;
@@ -132,7 +143,10 @@ function avvisi(o) {
   if (o.dBudget > 0) L.push('Costa più del budget che hai scelto.');
   if (o.dBudget == null) L.push('Costo al giorno ancora da calcolare: può superare il tuo budget.');
   if (o.senzaPrezzo.length) L.push(`Prezzo da verificare: ${nomi(o.senzaPrezzo)}.`);
-  if (o.passaggiSenzaPrezzo.length) L.push(`Biglietto da verificare: ${[...new Set(o.passaggiSenzaPrezzo.map(x => A.nomePassaggio(o.D, x)))].join(', ')}.`);
+  if (o.passaggiSenzaPrezzo.length) {
+    const nomi = A.conRitorno(o.D, o.passaggiSenzaPrezzo, o.passaggiSenzaPrezzo.map(x => A.nomePassaggio(o.D, x)));
+    L.push(`${nomi.length > 1 || nomi[0].endsWith(' e ritorno') ? 'Biglietti' : 'Biglietto'} da verificare: ${nomi.join(', ')}.`);
+  }
   for (const [perche, testo] of [['fatica', 'Tolto perché troppo faticoso'], ['mese', `Non disponibile ${A.aMese(o.mese)}`]]) {
     const t = o.tolte.filter(x => x.perche === perche).map(x => x.b); if (t.length) L.push(`${testo}: ${nomi(t)}.`);
   }
@@ -380,7 +394,7 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
     ${lista([pocoSole(o, D, rr.mese), ...avvisi(o)].filter(Boolean), 'attenti')}${stagione(o, D, route, rr.mese)}${conosciuti(o)}</div></div>
     ${s.mesi?.length > 1 ? `<h2>In che mese?</h2><p class="small mute">Questo viaggio va bene ${esc(neiMesi(s.mesi))}. Cambiando mese possono cambiare il clima e qualche tappa.</p>
     <div class="chips wrap" role="group" aria-label="Mese del viaggio">${s.mesi.map(m => `<button type="button" data-mese="${m}" aria-pressed="${m === rr.mese}">${esc(maiu(A.MESI[m - 1]))}</button>`).join('')}</div>` : ''}${altroAeroporto(vie, scritto, porto, rr.mese, varianti[id] || '')}${m ? suMisura(D, m, cambi, fatte) : ''}<h2>Giorno per giorno</h2><div class="giorni">${o.days.map(giorno).join('')}</div>
-    <p class="credit">Foto dei giorni: ${[...new Set(figure.filter(Boolean))].map(k => credito(o, k).replace('Foto: ', '')).join(', ')}.</p></div>
+    <p class="credit">Foto dei giorni: ${creditiGiorni(o, figure)}.</p></div>
     <div class="fianco">${date.length ? `<form class="box parti" data-parti><h2>Gli ultimi dettagli</h2>
       ${Dettagli.campi(prova)}
       <p class="small">Daniele può vedere i viaggi creati qui, per migliorarli e aiutarti. Non servono dati personali. <a href="?privacy">Che cosa si salva</a></p>
