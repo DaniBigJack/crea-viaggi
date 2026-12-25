@@ -67,7 +67,9 @@ const min = O.min, due = n => String(n).padStart(2, '0');
         const via = Math.max(da + m, at ?? 0);
         if (y.l && ['train', 'bus', 'transfer'].includes(y.l.by) && (primo && !k || ultimo && (y.back ? y.l.from : y.l.to) === OUT)) {
           if (primo) no(via - da - m < 6, `dall'aeroporto si aspetta fino alle ${y.at}`); else no(Math.abs(via + y.l.hours * 60 + orologio(z, OUT) + prima - T2) < 11, `verso l'aeroporto alle ${y.at}, si decolla alle ${O.ora(T2)}`);
-          if (via % 1440 < min(F.wake) || via % 1440 > min(F.base_until)) no(/non sappiamo se a quell'ora/.test(detto), `corsa alle ${y.at} senza dire che può non esserci`);
+          const R = y.back ? y.l.runs_back : y.l.runs, u = via % 1440;
+          if (R) no((u >= min(R[0]) && u <= min(R[1]) || u + 1440 <= min(R[1])) === !/ma (il primo|l'ultimo) è (alle|all')/.test(detto) || T1 != null && T2 != null, `corsa alle ${y.at}, orari ${R}: detto male`);
+          else if (u < min(F.wake) || u > min(F.base_until)) no(/non sappiamo se a quell'ora/.test(detto), `corsa alle ${y.at} senza dire che può non esserci`);
         }
         if (mai && haAuto && m && !sulFerro && !vecchio) no(da + m <= luceA(z).tramonto + 1 && via >= luceA(z).alba, `${i + 1} ${z}: strada al buio`);
         t = via + (y.b ? y.b.duration_h * 60 : y.auto ? y.auto === 'ritiro' ? F.car_out_min : F.car_in_min : y.l.hours * 60 + orologio(z, y.back ? y.l.from : y.l.to));
@@ -163,6 +165,12 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   }
   x = finto(); r = fai(x, '16:00', '13:00'); prova('  atterraggio alle 16:00: treno alle 17:15, detto e da verificare; quello del ritorno resta alle 09:00', corsa(r, 0).at === '17:15' && corsa(r, 0).verifica && /treno per Lontana è verso le 17:15 e non alle 15:00/.test(r.frasi.join()) && corsa(r, -1).at === '09:00' && !corsa(r, -1).verifica && r.volo?.rientro.ferma === '09:00', r.frasi);
   r = fai(x, '22:30', '08:00'); prova('  alle 22:30: treno alle 23:45, e si dice che può non esserci; lo stesso alle 04:00 per il volo delle 08:00', corsa(r, 0).at === '23:45' && corsa(r, -1).at === '04:00' && r.cambia && r.frasi.filter(f => /non sappiamo se a quell'ora/.test(f)).length === 2, r.frasi);
+  // Quando il catalogo dice la prima e l'ultima corsa (runs, runs_back) non si dice "non sappiamo": o c'è, o si dice qual è
+  const conOre = (a, b, warning) => finto((y, K) => { Object.assign(K.andata, { runs: a, warning }); if (b) K.ritorno.runs_back = b; });
+  r = fai(conOre(['05:30', '24:15'], ['03:30', '23:00']), '22:30', '08:00'); prova('  con la prima e l\'ultima corsa nel catalogo: alle 23:45 e alle 04:00 ci sono, e non si mette il dubbio', corsa(r, 0).at === '23:45' && corsa(r, -1).at === '04:00' && !/non sappiamo|ultimo|il primo/.test(r.frasi.join()), r.frasi);
+  r = fai(conOre(['05:30', '21:40'], ['05:00', '23:00'], 'Dopo c\'è la 711.'), '22:30', '08:00'); prova('  se non ci sono si dice qual è l\'ultima, o la prima', /verso le 23:45, ma l'ultimo è alle 21:40\. Che cosa sappiamo .*la prima notte/.test(r.frasi.join()) && /verso le 04:00, ma il primo è alle 05:00\. Se non c'è altro.*l'ultima notte/.test(r.frasi.join()) && corsa(r, 0).verifica && corsa(r, -1).verifica, r.frasi);
+  r = fai(conOre(['05:30', '19:00']), '19:30'); prova('  anche se l\'ultima è presto la sera', /ma l'ultimo è alle 19:00/.test(r.frasi.join()), r.frasi);
+  r = fai(conOre(['05:30', '24:45']), '23:15'); prova('  dopo mezzanotte: alle 00:30 c\'è ancora', corsa(r, 0).at === '00:30' && !/ultimo/.test(r.frasi.join()), r.frasi);
   r = fai(x, '04:30'); prova('  atterraggio alle 04:30 della notte dopo: treno alle 05:45, forse troppo presto', corsa(r, 0).at === '05:45' && /ce n'è già uno/.test(r.frasi.join()), r.frasi);
   r = fai(x, null, '23:00'); prova('  decollo alle 23:00: non si va in aeroporto la mattina', corsa(r, -1).at === '19:00' && r.volo?.rientro.entro === '20:00', r.frasi);
   r = fai(x, '10:00', '13:00', 1); prova('  una notte in più: un giorno libero nella stessa città, i treni restano', r.ok && r.days.length === 6 && corsa(r, 0).l && corsa(r, -1).l && !controlla(x, voli(x, '10:00', '13:00', 1), r).length, r.frasi);

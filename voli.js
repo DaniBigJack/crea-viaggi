@@ -30,6 +30,12 @@
     if (S) D.unshift(m ? `${S} ${elenco([aMese(m[0]), ...m.slice(1).map(x => MESI[x - 1])])}` : S);
     return D.length ? (b.by ? 'Non c\'è ' : 'Chiuso ') + (S && m ? D.join('; ') : elenco(D)) : '';
   }
+  // La prima e l'ultima corsa del giorno, se il catalogo le dice: runs da from a to, runs_back al ritorno. "24:35" è mezzanotte e 35. null = c'è, o non si sa; altrimenti quale delle due si è mancata
+  function fuoriOrario({ l, back }, v) {
+    const R = back ? l.runs_back : l.runs; if (!R) return null;
+    const [a, z] = R.map(min), u = v % 1440; if (u >= a && u <= z || u + 1440 <= z) return null;
+    return u < a && u >= 180 ? { prima: a } : { ultima: z };
+  }
   const su5 = m => Math.ceil(m / 5 - 1e-6) * 5, giu5 = m => Math.floor(m / 5 + 1e-6) * 5;
   const VICINA_MAX = 60;   // minuti di strada: oltre, la base più vicina non si può dire "vicino all'aeroporto"
   const TARDI = 22 * 60, PRESTO = 8 * 60;   // in camera dopo le 22, o in aeroporto prima delle 8: si dorme nella zona accanto all'aeroporto, non nella base più vicina
@@ -514,10 +520,11 @@
         if (orari && x.l && (i === 0 && a && O.capi(x)[0] === IN || i === N - 1 && z && O.capi(x)[1] === OUT)) {
           const v = orari[k], c = CORSA[x.l.by], dove = D.places[O.capi(x)[1]], via = D.places[O.capi(x)[0]];
           if (!c) return y;
-          const uno = `${c} ${i ? 'per l\'aeroporto' : 'per ' + dove}`, u = v % 1440, dubbio = u < min(F.wake) || u > min(F.base_until), diversa = x.at == null || Math.abs(v - min(x.at)) > 1;
+          const uno = `${c} ${i ? 'per l\'aeroporto' : 'per ' + dove}`, u = v % 1440, detto = x.back ? x.l.runs_back : x.l.runs, manca = fuoriOrario(x, v), dubbio = detto ? !!manca : u < min(F.wake) || u > min(F.base_until), diversa = x.at == null || Math.abs(v - min(x.at)) > 1;
           if (diversa) y.at = ora(v);
           if (diversa || dubbio) y.verifica = true;
-          if (dubbio) frasi.push(`${uno} dovrebbe partire${i ? ` da ${via}` : ''} verso ${le(v)}: non sappiamo se a quell'ora ce n'è ${u >= 180 && u < min(F.wake) ? 'già' : 'ancora'} uno. Controllate gli orari, o cercate un albergo vicino all'aeroporto per ${i ? 'l\'ultima' : 'la prima'} notte.`);
+          if (manca) frasi.push(`${uno} dovrebbe partire${i ? ` da ${via}` : ''} verso ${le(v)}, ma ${manca.prima != null ? `il primo è ${alle(manca.prima)}` : `l'ultimo è ${alle(manca.ultima)}`}. ${x.l.warning ? 'Che cosa sappiamo delle altre ore è scritto nell\'avviso di questa corsa. ' : ''}Se non c'è altro, cercate un albergo vicino all'aeroporto per ${i ? 'l\'ultima' : 'la prima'} notte.`);
+          else if (dubbio) frasi.push(`${uno} dovrebbe partire${i ? ` da ${via}` : ''} verso ${le(v)}: non sappiamo se a quell'ora ce n'è ${u >= 180 && u < min(F.wake) ? 'già' : 'ancora'} uno. Controllate gli orari, o cercate un albergo vicino all'aeroporto per ${i ? 'l\'ultima' : 'la prima'} notte.`);
           else if (diversa) frasi.push(`${uno} è verso ${le(v)}${x.at ? ` e non ${alle(min(x.at))}` : ''}: controllate gli orari.`);
           return y;
         }
