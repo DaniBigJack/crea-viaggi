@@ -229,6 +229,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const ar = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-08', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H).todo.filter(q => /^Prenotare: Treno/.test(q[1]));
   prova('  lo stesso treno, andata e ritorno in un giorno: due righe, ognuna con la sua spunta', ar.length === 3 && new Set(ar.map(q => q[0])).size === 3 && ar[1][1] !== ar[2][1], ar);
   y.days[1].stops = gita;
+  H.D.links['hr-treno'].closed_dates = ['06-08'];
+  const fermo = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-08', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H), tf = fermo.days[0].stops.find(s => s.id === 'hr-treno'); delete H.D.links['hr-treno'].closed_dates;
+  prova('  un treno che quel giorno non c\'è: si dice sulla tratta, in cima e nell\'elenco, e non si manda a prenotarlo', /^L'8 giugno non c'è: in questa data serve un altro modo/.test(tf.avv) && fermo.chiusure.restano === 1 && fermo.todo.some(q => q[1] === 'Trovare un altro modo: Treno da Zagabria a Smoljanac' && q[2] === 'L\'8 giugno non c\'è') && !fermo.todo.some(q => /^Prenotare: Treno/.test(q[1])), [tf.avv, fermo.chiusure, fermo.todo.map(q => q.slice(0, 3))]);
   y.vehicle = 'car';
   const q = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-12', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H);
   prova('auto lasciata prima del treno: quel giorno non si guida', q.days[0].km === 0 && !q.days[0].strada && q.days[2].km >= 0, q.days.map(g => g.km));

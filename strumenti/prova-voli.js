@@ -183,7 +183,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   const lettera = (g, n = 0) => (new Date(O.piu(g, n) + 'T00:00Z').getUTCDay() || 7), sette = [1, 2, 3, 4, 5, 6, 7], esiti = { scambio: 0, spostata: 0, resta: 0 }, brutti = [];
   let conVoli = 0;
   // Le chiusure vere del catalogo si mettono da parte: qui se ne prova una alla volta
-  const CHIAVI = ['closed_days', 'closed_days_months', 'closed_dates'], vere = new Map(Object.values(tutti).flatMap(t => Object.values(t.D.blocks)).filter(b => b.closed_days || b.closed_dates).map(b => [b, CHIAVI.map(k => b[k])])); for (const b of vere.keys()) for (const k of CHIAVI) delete b[k];
+  const CHIAVI = ['closed_days', 'closed_days_months', 'closed_dates'], vere = new Map(Object.values(tutti).flatMap(t => [...Object.values(t.D.blocks), ...Object.values(t.D.links)]).filter(b => b.closed_days || b.closed_dates).map(b => [b, CHIAVI.map(k => b[k])])); for (const b of vere.keys()) for (const k of CHIAVI) delete b[k];
   // È chiuso quel giorno? Con un altro conto: le date chiuse si scrivono tutte, una per una
   const serrato = (b, g) => {
     if (b.closed_days?.includes(lettera(g)) && (b.closed_days_months || [Number(g.slice(5, 7))]).includes(Number(g.slice(5, 7)))) return true;
@@ -217,6 +217,38 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   castello.closed_dates = [O.piu(x.start, suo).slice(5) + '/' + O.piu(x.start, suo + 1).slice(5)]; castello.closed_days = [lettera(x.start, suo)]; castello.closed_days_months = [1]; r = O.adatta(x, null);
   prova('chiusa in due date: va altrove, e dice da quando a quando; il giorno della settimana vale solo nel suo mese', !r.chiuse.length && !serrato(castello, O.piu(x.start, dove(r, castello.id) - 1)) && /\(dal(l')? ?\d.* è chiuso\)/.test(r.date[0]), r.date);
   delete castello.closed_dates; prova('  fuori da quel mese non si tocca niente', O.adatta(x, null) === null); delete castello.closed_days; delete castello.closed_days_months;
+  // I treni, gli autobus e i traghetti di ogni percorso, fermi proprio nel giorno in cui si prendono: la giornata si scambia, o si dice. Mai spostati da soli
+  const mezzi = { scambio: 0, resta: 0 }, storti = [], righe = (r, l) => r.days.flatMap((d, j) => d.programma.filter(t => t.l === l).map(t => ({ t, fermo: serrato(l, O.piu(r.start, j)) })));
+  for (const id in tutti) {
+    const route = tutti[id].route, y = caso(id, route.months[Math.floor(route.months.length / 2)], 4); if (!y) continue;
+    for (const [i, d] of y.days.entries()) for (const l of new Set(d.programma.filter(t => t.l).map(t => t.l))) {
+      l.closed_dates = [O.piu(y.start, i).slice(5)];
+      for (const V of [null, ['11:00', '15:00']]) {
+        const r = V ? fai(y, ...V) : O.adatta(y, null), no = (c, m) => c || storti.push(`${id} ${l.id} ${V || 'senza voli'}: ${m}`);
+        if (V && !r?.ok) continue; if (!r) { no(false, 'nessun risultato'); continue; }
+        const L = righe(r, l), nome = A.nomePassaggio(y.D, L[0].t), fermi = L.filter(x => x.fermo);
+        no(L.every(x => !!x.t.chiuso === x.fermo) && r.chiuse.filter(c => c === l).length === fermi.length, 'fermo e non detto, o detto e parte');
+        no(fermi.length ? r.date.some(f => /non c'è, e cambiare l'ordine dei giorni non basta/.test(f) && /serve un altro modo/.test(f)) : r.date.some(f => /non c'è\)/.test(f)), 'niente da leggere: ' + r.date);
+        controlla(y, V ? voli(y, ...V) : {}, r).forEach(m => no(false, m)); if (!V) mezzi[fermi.length ? 'resta' : 'scambio']++;
+      }
+      delete l.closed_dates;
+    }
+  }
+  prova(`un treno o un autobus fermo nel suo giorno: ${mezzi.scambio} volte si scambiano le giornate, ${mezzi.resta} si dice`, !storti.length, [storti.length, ...storti.slice(0, 6)]);
+  // Una gita in giornata con l'autobus si può scambiare con un altro giorno; il treno che porta in un altro letto no
+  const gita = (chiudi = {}) => { const y = finto((y, K) => {
+    y.D.dest.timezone = 'Europe/Rome';   // vicino a casa: in un viaggio lontano il secondo giorno non si scambia
+    K.gita = { id: 'gita', by: 'bus', from: 'lontana', to: 'vicina', both_ways: true, hours: 1, months: [4], cost_eur: 5 };
+    const [a, b, ...resto] = y.days; b.programma = [{ b: y.D.blocks.uno, at: '10:00' }]; const g = { title: 'Gita a Vicina', art: 'x', base: 'lontana', programma: [{ l: K.gita, at: '09:00' }, { b: y.D.blocks.quattro, at: '10:30' }, { l: K.gita, at: '15:00', back: true }] };
+    resto[1].programma = []; y.days = [a, b, g, ...resto]; y.days.forEach(d => { d.tappe = d.programma.filter(t => t.b); });
+  }); for (const [k, g] of Object.entries(chiudi)) y.D.links[k].closed_dates = [g]; return y; };
+  x = gita({ gita: '04-12' }); r = O.adatta(x, null);
+  prova('  la gita in autobus cambia giorno, e si dice una volta sola perché', r?.ok && r.days[1].title === 'Gita a Vicina' && !r.chiuse.length && r.date.length === 1 && /^Autobus da Lontana a Vicina \(il 12 aprile non c'è\): per questo abbiamo scambiato due giorni/.test(r.date[0]), r?.date);
+  x = gita({ gita: '04-11/04-12' }); r = O.adatta(x, null);
+  prova('  se non c\'è in nessuno dei due giorni resta e si dice, andata e ritorno insieme', r?.ok && r.days[2].title === 'Gita a Vicina' && r.chiuse.length === 2 && r.date.length === 1 && /^Autobus da Lontana a Vicina e ritorno, giorno 3 \(12 aprile\): dall'11 al 12 aprile non c'è, .*serve un altro modo/.test(r.date[0]) && r.days[2].programma.filter(t => t.chiuso).length === 2, r?.date);
+  x = gita({ mezzo: '04-13' }); r = O.adatta(x, null);
+  prova('  il treno per un altro letto non si sposta: si dice', r?.ok && JSON.stringify(r.days.map(d => d.title)) === JSON.stringify(x.days.map(d => d.title)) && r.chiuse[0] === x.D.links.mezzo && /^Treno da Lontana a Vicina, giorno 4 \(13 aprile\): quel giorno non c'è/.test(r.date[0]), r?.date);
+  prova('  a parole è "non c\'è", non "chiuso"; senza chiusure non cambia niente', O.chiusure({ by: 'bus', closed_dates: ['12-25', '2027-03-28'] }) === 'Non c\'è il 25 dicembre e il 28 marzo' && O.adatta(gita(), null) === null, O.chiusure({ by: 'bus', closed_dates: ['12-25', '2027-03-28'] }));
   // Un viaggio creato prima può finire in un mese che il percorso non ha più: con i voli si rifiuta, senza voli si apre, e le chiusure si dicono lo stesso
   const aCavallo = chiudi => { const y = finto(y => { y.route.months = [4]; }); y.start = '2027-04-28'; for (const [b, g] of Object.entries(chiudi)) y.D.blocks[b].closed_dates = [g]; return y; };
   x = aCavallo({ quattro: '05-01' }); r = O.adatta(x, null);
@@ -226,10 +258,10 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   for (const [b, c] of vere) CHIAVI.forEach((k, i) => { if (c[i]) b[k] = c[i]; });
   const male = [], quante = { arrivi: 0, aperti: 0 };
   for (const id in tutti) for (const mese of tutti[id].route.months) for (const giorno of [4, 5, 6, 7, 8, 9, 10, ...(mese === 12 ? [21, 23, 25, 27, 29, 31] : mese === 1 ? [1, 2, 3] : mese === 3 ? [20, 22, 24, 26, 28] : [])]) {
-    const y = caso(id, mese, giorno); if (!y || !y.days.some(d => d.tappe.some(t => vere.has(t.b)))) continue;
-    const q = O.adatta(y, null), giorni = q ? q.days : y.days, no = (c, m) => c || male.push(`${id} ${y.start}: ${m}`), chiuse = giorni.flatMap((g, j) => g.tappe.filter(t => serrato(t.b, O.piu(y.start, j))).map(t => t.b));
+    const y = caso(id, mese, giorno); if (!y || !y.days.some(d => d.programma.some(t => vere.has(t.b || t.l)))) continue;
+    const q = O.adatta(y, null), giorni = q ? q.days : y.days, no = (c, m) => c || male.push(`${id} ${y.start}: ${m}`), chiuse = giorni.flatMap((g, j) => g.programma.filter(t => (t.b || t.l) && serrato(t.b || t.l, O.piu(y.start, j))).map(t => t.b || t.l));
     quante.arrivi++; if (!chiuse.length) quante.aperti++;
-    no(chiuse.length === (q?.chiuse.length || 0) && chiuse.every(b => q.chiuse.includes(b) && q.date.some(f => f.startsWith(b.name))), 'chiusa senza dirlo');
+    no(chiuse.length === (q?.chiuse.length || 0) && chiuse.every(b => q.chiuse.includes(b) && q.date.some(f => b.by ? /serve un altro modo/.test(f) : f.startsWith(b.name))), 'chiusa senza dirlo');
     if (q) controlla(y, {}, q).forEach(m => no(false, m));
   }
   prova(`le chiusure vere del catalogo: ${vere.size} luoghi, ${quante.arrivi} arrivi, ${quante.aperti} con tutto aperto; il resto si dice`, !male.length, [male.length, ...male.slice(0, 6)]);
