@@ -309,7 +309,7 @@ function alloggioSheet(i, vecchio) {
         Store.put('alloggi', s.da, { ...n, dove: s.base, da: s.da, a: s.a });
       });
       if (x) f.querySelector('[data-togli]').onclick = async () => { if (await togliCasa(x)) chiudi(); };
-      f.addEventListener('paste', e => { const L = Alloggi.dalLink(e.clipboardData?.getData('text') || ''); if (L) { e.preventDefault(); chiudi(); riceviAlloggi(L); } });
+      f.addEventListener('paste', e => incollato(e, chiudi));
     }
   });
 }
@@ -353,11 +353,85 @@ function riceviAlloggi(L, fine) {
     }
   });
 }
-// Il link può arrivare con il viaggio chiuso o già aperto. Gli alloggi escono dall'indirizzo quando si è deciso, non prima: se intanto la pagina riparte, il foglio torna
-function arrivaAlloggi() {
-  const L = Alloggi.dalLink(location.hash); if (!L) return;
+// Il link può arrivare con il viaggio chiuso o già aperto. Alloggi e note escono dall'indirizzo quando si è deciso, non prima: se intanto la pagina riparte, il foglio torna
+function arrivati() {
+  const A = Alloggi.dalLink(location.hash), N = Note.dalLink(location.hash); if (!A && !N) return;
   const fine = () => history.replaceState(null, '', location.pathname + location.search);
-  if (T.creato) riceviAlloggi(L, fine); else fine();
+  if (!T.creato) fine(); else if (A) riceviAlloggi(A, fine); else riceviNote(N, fine);
+}
+// ——— le note di chi parte (note.js): solo su questo telefono, come gli alloggi. Nel viaggio d'esempio non ci sono ———
+const note = () => T.creato ? Note.abbina(DAYS, Store.all('note')) : { giorni: DAYS.map(() => []), restano: [] }, noteDi = i => note().giorni[i];
+const quanteNote = n => n === 1 ? 'una nota' : n + ' note', giornoNota = x => il(x.d);
+const scriviNota = (i, altra) => T.creato ? `<button class="lnk scrivi" type="button" data-act="nota" data-i="${i}" aria-label="Aggiungi ${altra ? 'un\'altra' : 'una'} nota al giorno ${i + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5 19.5 8 8.5 19zM13.5 7L17 10.5"/></svg>${altra ? 'Aggiungi un\'altra nota' : 'Aggiungi una nota'}</button>` : '';
+const notaHTML = (x, i) => `<div class="appunto"><p>${esc(x.testo)}</p>${x.spostata ? `<p class="avv">Scritta per ${giornoNota(x)}: questo giorno si è spostato.</p>` : x.diverso ? `<p class="avv">Scritta per «${esc(x.t)}»: il programma di questo giorno è cambiato.</p>` : ''}<div class="row"><button class="lnk" type="button" data-act="nota" data-i="${i}" data-k="${esc(x.id)}" aria-label="Modifica la nota: ${esc(x.testo.slice(0, 40))}">Modifica</button><button class="lnk" type="button" data-act="nota-manda" data-k="${esc(x.id)}" aria-label="Manda la nota agli altri: ${esc(x.testo.slice(0, 40))}">Manda</button></div></div>`;
+const noteHTML = i => { const L = noteDi(i); return L.map(x => notaHTML(x, i)).join('') + scriviNota(i, L.length); };
+// Il giorno di una nota non c'è più: si dice in cima a Programma, e la nota si può portare in un altro giorno
+const noteRivedi = () => { const L = note().restano; return L.length ? `<div class="box guaio" id="note"><b>Note da rivedere</b><p class="small">Nel programma i loro giorni non ci sono più.</p><ul class="small">${L.map(x => `<li><q>${esc(x.testo)}</q> Scritta per ${giornoNota(x)}, «${esc(x.t)}».<span class="row"><button class="lnk" type="button" data-act="nota" data-k="${esc(x.id)}" aria-label="Sposta la nota: ${esc(x.testo.slice(0, 40))}">Sposta</button><button class="lnk" type="button" data-act="nota-via" data-k="${esc(x.id)}" aria-label="Togli la nota: ${esc(x.testo.slice(0, 40))}">Togli</button></span></li>`).join('')}</ul></div>` : ''; };
+const togliNota = async k => { if (!await ask('La nota sparisce da questo telefono.', 'Togli')) return false; delete bozze[k]; Store.del('note', k); return true; };
+// Quello che si è scritto senza salvare: un tocco fuori dal foglio non deve farlo perdere
+const bozze = {};
+// i: il giorno, vuoto per una nota rimasta senza. k: la nota da cambiare
+function notaSheet(i, k) {
+  const x = k && Store.get('note', k), chi = k || 'giorno-' + i, b0 = bozze[chi], dove = i == null || i === '';
+  sheet(dove ? 'Sposta la nota' : `${x ? 'Nota' : 'Nuova nota'} per ${il(DAYS[i].d)}`, `<form class="parti alloggio">
+  ${dove ? `<label for="nt-giorno">Giorno</label><select id="nt-giorno" name="giorno">${DAYS.map((d, j) => `<option value="${j}">${esc(`${j + 1}. ${d.t}`)}</option>`).join('')}</select>` : ''}
+  <label for="nt-testo">Nota</label><textarea id="nt-testo" name="testo" rows="5" maxlength="${Note.MAX}" required placeholder="Cena alle 20:30, prenotata da Marco">${esc(b0 ?? x?.testo ?? '')}</textarea>
+  ${b0 != null ? '<p class="small mute">Avevi scritto questo senza salvarlo.</p>' : ''}${x ? '' : '<p class="small mute">Te l\'ha mandata chi parte con te? Incolla qui sopra tutto il messaggio.</p>'}
+  <p class="small mute">Resta solo su questo telefono, finché non la mandi tu, e si legge anche senza rete. Non scrivere password o numeri di carte. Quello che non puoi perdere tienilo anche altrove: il browser può cancellare quello che salva.</p>
+  <button class="btn wide" type="submit">Salva</button>${x ? '<button class="btn ghost" type="button" data-togli>Togli da questo telefono</button>' : ''}</form>`, {
+    mount: (b, chiudi) => {
+      const f = b.querySelector('form'), c = f.elements.testo;
+      c.addEventListener('input', () => { if (c.value.trim() && c.value !== x?.testo) bozze[chi] = c.value; else delete bozze[chi]; });
+      f.addEventListener('submit', e => {
+        e.preventDefault();
+        const testo = Note.pulito(c.value), g = DAYS[dove ? f.elements.giorno.value : i]; if (!testo) { c.value = ''; return f.reportValidity(); }
+        delete bozze[chi]; chiudi(); toast('Nota salvata su questo telefono');   // prima di salvare, come per gli alloggi
+        Store.put('note', x ? k : Note.nuova(), { testo, d: g.d, t: g.t });
+      });
+      if (x) f.querySelector('[data-togli]').onclick = async () => { if (await togliNota(k)) chiudi(); };
+      f.addEventListener('paste', e => incollato(e, chiudi));
+    }
+  });
+}
+const rigaNota = (x, i) => `<b>${i == null ? esc(x.t) : `Giorno ${i + 1}, ${esc(DAYS[i].t)}`}</b><small class="acapo">${esc(x.testo)}</small>`;
+const noteTesto = L => [`${L.length === 1 ? 'Una nota' : 'Le note'} per il viaggio: ${T.titolo}`, ...L.map(({ x, i }) => `Giorno ${i + 1}, ${fmtD(DAYS[i].d)}: ${DAYS[i].t}\n${x.testo}`), `Per ${L.length === 1 ? 'salvarla' : 'salvarle'} nell'app, apri il link:\n${linkViaggio()}#note=${Note.nelLink(L.map(({ x, i }) => ({ d: DAYS[i].d, t: DAYS[i].t, testo: x.testo })))}`].join('\n\n');
+// k: la nota da cui si parte. Le altre si possono aggiungere
+function mandaNote(k) {
+  const L = note().giorni.flatMap((N, i) => N.map(x => ({ x, i }))), uno = L.length === 1;
+  sheet('Manda agli altri', `<form class="parti alloggio"><ul class="todo">${L.map(({ x, i }, j) => `<li>${uno ? '' : `<input type="checkbox" name="s" value="${j}" id="nm-${j}" ${x.id === k ? 'checked' : ''}>`}<label ${uno ? '' : `for="nm-${j}"`}>${rigaNota(x, i)}</label></li>`).join('')}</ul>
+  <p class="small mute">Il messaggio contiene anche il link del viaggio. Chi lo apre può salvare ${uno ? 'la nota' : 'le note'} con un tocco.</p><button class="btn wide" type="submit">Manda</button></form>`, {
+    mount: (b, chiudi) => b.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const si = new FormData(e.target).getAll('s'), M = L.filter((_, j) => uno || si.includes(String(j))), txt = noteTesto(M);
+      if (!M.length) return toast('Scegli almeno una nota');
+      if (txt.length > 12000) return toast('Sono troppe per un messaggio solo: scegline di meno');   // le chat tagliano i messaggi lunghi, e il link non sarebbe intero
+      chiudi(); mandaTesto(txt, 'Il messaggio è copiato: incollalo nel gruppo');
+    })
+  });
+}
+// Quelle che arrivano da un altro telefono: si fanno vedere e si chiede. Si aggiungono alle proprie, non prendono mai il posto di un'altra
+function riceviNote(L, fine) {
+  const G = note().giorni, R = L.map(x => { const i = Note.abbina(DAYS, [x]).giorni.findIndex(N => N.length); return { x, i: i < 0 ? null : i, gia: i >= 0 && G[i].some(y => y.testo === x.testo) }; });
+  const N = R.filter(r => r.i != null && !r.gia), uno = R.length === 1;
+  if (!L.length || R.every(r => r.gia)) { toast(L.length ? `${uno ? 'Questa nota è' : 'Queste note sono'} già su questo telefono` : 'Il link della nota non è intero: fattelo rimandare'); return fine?.(); }
+  const nota = r => r.gia ? 'Già salvata su questo telefono.' : r.i == null ? 'Nel tuo programma quel giorno non c\'è.' : '', scelgo = r => !uno && N.includes(r);
+  sheet(uno ? 'Nota ricevuta' : 'Note ricevute', `<form class="parti alloggio"><ul class="todo">${R.map((r, j) => `<li>${scelgo(r) ? `<input type="checkbox" name="r" value="${j}" id="nr-${j}" checked>` : ''}<label ${scelgo(r) ? `for="nr-${j}"` : ''}>${rigaNota(r.x, r.i)}${nota(r) ? `<small class="avv">${nota(r)}</small>` : ''}</label></li>`).join('')}</ul>
+  ${N.length ? `${isIOS() && !standalone() ? '<p class="small mute">Usi l\'icona sulla schermata Home? Lì le note vanno salvate a parte: copia il messaggio, apri l\'icona, tocca «Aggiungi una nota» e incollalo.</p>' : ''}<button class="btn wide" type="submit">Salva su questo telefono</button>` : ''}<button class="btn ghost" type="button" data-no>${N.length ? 'Non ora' : 'Chiudi'}</button></form>`, {
+    fine, mount: (b, chiudi) => {
+      const f = b.querySelector('form'); f.querySelector('[data-no]').onclick = chiudi;
+      f.addEventListener('submit', e => {
+        e.preventDefault();
+        const si = new FormData(f).getAll('r'), M = N.filter(r => uno || si.includes(String(R.indexOf(r)))); if (!M.length) return toast('Scegli almeno una nota');
+        chiudi(); toast(M.length === 1 ? 'Nota salvata su questo telefono' : 'Note salvate su questo telefono');
+        for (const { x, i } of M) Store.put('note', Note.nuova(), { testo: x.testo, d: DAYS[i].d, t: DAYS[i].t });
+      });
+    }
+  });
+}
+// Il messaggio intero incollato in un modulo, degli alloggi o delle note: si riconosce dal link
+function incollato(e, chiudi) {
+  const s = e.clipboardData?.getData('text') || '', A = Alloggi.dalLink(s), N = A ? null : Note.dalLink(s); if (!A && !N) return;
+  e.preventDefault(); chiudi(); A ? riceviAlloggi(A) : riceviNote(N);
 }
 function dayHTML(d, i) {
   const l = luce(d), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
@@ -378,6 +452,7 @@ function dayHTML(d, i) {
   ${d.lungo ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.lungo)}</p>` : ''}
   ${meteoSlot(i)}
   ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso del giorno in Google Maps</a>`}
+  ${noteHTML(i)}
   <ol class="stops">${d.stops.map(li).join('')}
   ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>${l.alba}${d.drive ? ` · guida del giorno ${esc(d.drive)}${kmTxt(d)}` : ''}</p>${d.letto ? lettoHTML(d.letto, i) : ''}</li>` : ''}</ol>
   ${d.b ? `<div class="planb"><b>Piano B.</b> ${esc(d.b)}</div>` : ''}
@@ -395,7 +470,7 @@ function aChePunto(i, ora) {
   return a;
 }
 function oggiHTML(i) {
-  const d = DAYS[i], ora = oraLi(d.tz), a = aChePunto(i, ora), finite = a >= d.stops.length, dopo = DAYS[i + 1], pic = SC.find(x => d.stops.some(s => s.foto === x.k)) || SC.find(x => x.k === T.copertina) || SC[0], primo = dopo?.stops[0], casa = sosta(i);
+  const d = DAYS[i], ora = oraLi(d.tz), a = aChePunto(i, ora), finite = a >= d.stops.length, dopo = DAYS[i + 1], pic = SC.find(x => d.stops.some(s => s.foto === x.k)) || SC.find(x => x.k === T.copertina) || SC[0], primo = dopo?.stops[0], casa = sosta(i), conNote = noteDi(i).length;
   // Per un volo contano anche l'ora in cui muoversi e quella in cui si è fuori dall'aeroporto; per la tappa di adesso orari e biglietti
   // Per la corsa di adesso serve tutto: quale, da dove parte, e che cosa fare se si perde
   const dice = t => t ? `<small class="orari">${t}</small>` : '', nota = s => !s ? '' : (s.c === 'passaggio' ? dice(esc(s.p)) + dice(s.avv && `<strong>Attenzione:</strong> ${esc(s.avv)}`) : '') + dice(esc(s.info)), volo = s => s?.c === 'volo';
@@ -406,12 +481,14 @@ function oggiHTML(i) {
   ${luceFrase(luce(d))}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   ${festaHTML(d, true)}${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}${finite ? '' : meteoSlot(i)}
+  ${conNote ? noteHTML(i) : ''}
   ${d.stops.length ? `<ol class="adesso">${d.stops.map(riga).join('')}</ol>` : ''}
   ${!i && volo(d.stops[0]) && a < 2 ? `<details class="road tardi"><summary>Il volo è in ritardo?</summary><div class="rbody"><p>Avvisate ${d.stops[0].ritiro ? 'chi noleggia l\'auto e ' : ''}l'alloggio di stanotte${d.base ? `, ${prepA(d.base)} ${esc(d.base)}` : ''}: la sera possono chiudere.${d.stops.length > 1 ? ' Se si fa tardi andate dritti a dormire e saltate le altre tappe di oggi.' : ''}</p></div></details>` : ''}
   ${finite ? '' : pianoB(i, 'Qualcosa non va? C\'è un piano B')}
   ${!d.base ? '' : casa?.x ? `<div class="stanotte"><span><small>Stanotte ${prepA(d.base)} ${esc(d.base)}</small><b>${esc(casa.x.nome)}</b>${[esc(casa.x.indirizzo), codiceHTML(casa.x)].filter(Boolean).map(t => `<small>${t}</small>`).join('')}</span><a class="btn sec" href="${esc(casaMaps(casa))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(casa.x.nome)}">Naviga</a></div>`
     : `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b>${casa ? salvaCasa(casa) : ''}</span><a class="btn sec" href="${gnav(d.ll, d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>`}
-  ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${!dopo && finite ? contoHTML('post') : ''}`;
+  ${conNote ? '' : scriviNota(i)}
+  ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${noteDi(i + 1).map(x => `<div class="appunto"><p>${esc(x.testo)}</p></div>`).join('')}${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${!dopo && finite ? contoHTML('post') : ''}`;
 }
 // Prima di partire: quanto manca e quanto resta da prenotare. Dopo: i luoghi visti
 function contoHTML(ph) {
@@ -436,7 +513,7 @@ function renderProg() {
   const el = $('#v-programma'), pic = SC.find(x => x.k === T.copertina) || SC[0], notti = DAYS.filter(d => d.base).length, ph = phase();
   const opts = DAYS.flatMap((d, i) => d.stops.filter(s => s.opt).map(s => ({ ...s, i }))), LAB = { si: 'sì', forse: 'forse', no: 'no' };
   const fatti = `<div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>`;
-  const novita = `${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p></div>` : T.cambiato >= (T.notti ? iso(new Date(Date.now() - 7 * 864e5)) : iso(new Date())) ? `<div class="box creatore" id="cambiato"><b>Il programma è cambiato</b><p class="small">Dall'ultima volta che lo avete aperto abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>${T.notti ? `<p class="small">Se avete già prenotato, guardate queste notti:</p><ul class="small">${T.notti.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}${T.rivedere ? `<div class="box guaio" id="rivedere"><b>Da rivedere</b><p class="small">Da quando questo viaggio è stato creato abbiamo corretto il catalogo, e qualcosa non va più bene:</p><ul class="small">${T.rivedere.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${casaRivedi()}`;
+  const novita = `${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p></div>` : T.cambiato >= (T.notti ? iso(new Date(Date.now() - 7 * 864e5)) : iso(new Date())) ? `<div class="box creatore" id="cambiato"><b>Il programma è cambiato</b><p class="small">Dall'ultima volta che lo avete aperto abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>${T.notti ? `<p class="small">Se avete già prenotato, guardate queste notti:</p><ul class="small">${T.notti.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}${T.rivedere ? `<div class="box guaio" id="rivedere"><b>Da rivedere</b><p class="small">Da quando questo viaggio è stato creato abbiamo corretto il catalogo, e qualcosa non va più bene:</p><ul class="small">${T.rivedere.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${casaRivedi()}${noteRivedi()}`;
   const viaggio = `<p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.chi ? `<p class="mute">${esc(T.chi)}.</p>` : ''}${T.testo ? `<p>${esc(T.testo)}</p>` : ''}${T.conosciuti ? `<p class="small mute">${esc(T.conosciuti)}</p>` : ''}
   <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero', Math.min(innerWidth - 32, 380))}</a></div>
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}
@@ -445,7 +522,7 @@ function renderProg() {
   ${T.chiusure ? `<div class="box${T.chiusure.restano ? ' guaio' : ''}" id="chiusure"><b>Giorni di chiusura</b><ul class="small">${T.chiusure.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
   ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b><ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}${cambiaHTML('Cambia i voli o la data')}</div>` : siCambia() ? `<div class="box" id="voli"><b>Avete preso i voli?</b><p class="small">Scrivete gli orari: il primo e l'ultimo giorno si adattano. Qui si cambiano anche la data, in quanti siete e la città da cui partite.</p>${cambiaHTML('Scrivi i voli o cambia la data')}</div>` : ''}
   ${opts.length ? `<h2>Attività facoltative</h2><p class="small mute">Aprile e scegli: sì, forse o no. Gli altri vedono le tue scelte solo se le mandi.</p>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true">›</span></a>`; }).join('')}${opts.some(s => scelta(s.opt.id)) ? '<button class="btn sec manda" type="button" data-act="scelte">Manda le mie scelte</button>' : ''}` : ''}`;
-  const giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${figura(i)}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}</span></span><span class="chev" aria-hidden="true">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>`;
+  const conta = note().giorni, giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${figura(i)}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}${conta[i].length ? ` · <b>${quanteNote(conta[i].length)}</b>` : ''}</span></span><span class="chev" aria-hidden="true">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>`;
   // In viaggio prima oggi e i giorni, poi il resto
   el.innerHTML = (ph === 'during' ? `${oggiHTML(dayIdx(today()))}${novita}${amicoHTML()}${giorni}<h2>Tutto il viaggio</h2>${fatti}${salvaLinkHTML()}${viaggio}`
     : `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
@@ -860,7 +937,7 @@ async function dettagliSheet() {
     date: via ? [v.start] : [...new Set([v.start, ...Dettagli.date(route, D, v.r, regole)])].sort(),
     altroMese: `Questo viaggio è preparato per ${Abbina.MESI[v.r.mese - 1]}: per un altro mese creane uno nuovo.`
   };
-  sheet('Cambia i dettagli', `<form class="parti">${Dettagli.campi(p)}<p class="small mute">Timbri, giochi, scelte e alloggi salvati restano. Chi ha il link vede il programma nuovo.</p><button class="btn wide" type="submit">Salva</button></form>`, {
+  sheet('Cambia i dettagli', `<form class="parti">${Dettagli.campi(p)}<p class="small mute">Timbri, giochi, scelte, note e alloggi salvati restano. Chi ha il link vede il programma nuovo.</p><button class="btn wide" type="submit">Salva</button></form>`, {
     mount: (b, chiudi) => {
       const f = b.querySelector('form'), m = Dettagli.attiva(f, p), btn = f.querySelector('[type=submit]');
       if (via) for (const c of ['#parti', '#atterra']) if (f.querySelector(c)) f.querySelector(c).disabled = true;
@@ -930,7 +1007,7 @@ function renderInfo() {
   h += `${H('App e dati')}Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
   h += `<h2>Senza rete</h2><div class="box" id="rete">${reteHTML()}</div>`;
   h += installHTML();
-  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi, timbri e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
+  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi, timbri, note e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
   if (T.creato) h += linkHTML();
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   // Le sezioni sono tante: in cima un pulsante per ognuna, nell'ordine della pagina
@@ -1072,6 +1149,9 @@ document.addEventListener('click', async e => {
     case 'alloggio': alloggioSheet(i, a.dataset.k); break;
     case 'alloggio-manda': mandaAlloggi(a.dataset.i); break;
     case 'alloggio-via': togliCasa(Store.get('alloggi', a.dataset.k)); break;
+    case 'nota': notaSheet(a.dataset.i, a.dataset.k); break;
+    case 'nota-manda': mandaNote(a.dataset.k); break;
+    case 'nota-via': togliNota(a.dataset.k); break;
     case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
     case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in fondo a Info'); break;
@@ -1079,12 +1159,12 @@ document.addEventListener('click', async e => {
     case 'scelte': mandaTesto(scelteTesto(), 'Le tue scelte sono copiate: incollale nel gruppo'); break;
     case 'todo-manda': mandaTesto(todoTesto(), 'L\'elenco è copiato: incollalo nel gruppo'); break;
     case 'cancella': {
-      if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto.' + (Store.all('alloggi').length ? ' Spariscono anche gli alloggi che hai salvato.' : '') + ' Non si può tornare indietro.', 'Cancella per tutti')) break;
+      if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto.' + (L => L.length ? ` Spariscono anche ${L.join(' e ')} che hai salvato.` : '')([Store.all('alloggi').length && 'gli alloggi', Store.all('note').length && 'le note'].filter(Boolean)) + ' Non si può tornare indietro.', 'Cancella per tutti')) break;
       a.disabled = true;
       try { await Database.cancella(T.id, chiave()); } catch (e) { console.error(e); a.disabled = false; toast('Non riesco a cancellarlo: controlla la connessione e riprova'); break; }
       await Viaggi.dimentica(T.id); location.href = './'; break;
     }
-    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi, spunte e alloggi salvati su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
+    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi, spunte, note e alloggi salvati su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
     case 'sos': sosSheet(); break;
     case 'foto-salva': salvaTutto(); break;
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } break;
@@ -1112,7 +1192,7 @@ let pend = false;
 function schedule() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; resta(RENDER[curView]); }); }
 Store.on('*', schedule);
 Store.on('timbri', () => setTimeout(checkBadges, 0));
-addEventListener('hashchange', () => { route(); arrivaAlloggi(); });
+addEventListener('hashchange', () => { route(); arrivati(); });
 // Conta solo la larghezza: l'altezza cambia ogni volta che la barra del browser va e viene, e ridisegnando si chiuderebbe il posto appena toccato
 let largo = innerWidth;
 addEventListener('resize', () => { if (innerWidth === largo) return; largo = innerWidth; if (curView === 'mappa') resta(renderMap); });
@@ -1127,7 +1207,7 @@ document.addEventListener('visibilitychange', () => {
   if (nuovo) { giornoVisto = today(); openDays.clear(); if (ph === 'during') openDays.add(dayIdx(giornoVisto)); scrollTo(0, 0); }
   resta(renderProg);
 });
-route(); arrivaAlloggi();
+route(); arrivati();
 checkBadges();
 // Poco dopo l'apertura, una alla volta: chi apre il viaggio per mezzo minuto a casa lo ritrova intero dove non c'è segnale
 if (!navigator.connection?.saveData) setTimeout(salvaTutto, 4000);

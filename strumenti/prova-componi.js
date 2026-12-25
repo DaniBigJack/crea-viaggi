@@ -1,5 +1,5 @@
 // Prove dei viaggi creati: indirizzo, date, composizione di ogni percorso del catalogo. Uso: node strumenti/prova-componi.js (dopo build.ps1)
-const fs = require('fs'), path = require('path'), A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js'), Z = require('../alloggi.js');
+const fs = require('fs'), path = require('path'), A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js'), Z = require('../alloggi.js'), N = require('../note.js');
 const dir = path.join(__dirname, '..', 'catalogo'), leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 let ok = 0, ko = 0;
 const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto)?.slice(0, 600))); };
@@ -37,6 +37,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
           const a = A.adatta(x, F.D, r, R), prima = C.sullaMappa(a.days, x, F.D, C.guida(a.days, x, F.D, F.tempi, cat.regole.limits.local_min)), nomi = L => L.join(), punti = L => JSON.stringify(L.map(g => [g.base, g.ll, g.stops.map(s => [s.da, s.ll])]));
           sbaglia(nomi(t.days.flatMap(g => g.stops.filter(s => s.id).map(s => s.id))) !== nomi(a.days.flatMap(g => g.programma.map(q => q.b ? q.b.id : q.l.id + (q.back ? '-ritorno' : '')))) || punti(t.days) === punti(prima), 'mappa prima di creare');
           sbaglia(t.days.length === x.days.length && t.end === t.days.at(-1).d, 'giorni');
+          sbaglia(new Set(t.days.map(g => g.t)).size === t.days.length, 'due giorni con lo stesso titolo: una nota (note.js) finirebbe nel giorno sbagliato');
           sbaglia(!t.rivedere, 'da rivedere, appena creato: ' + t.rivedere?.[0]);
           t.days.forEach((g, i) => {
             sbaglia(g.stops.length || g.base, 'giorno vuoto ' + (i + 1));
@@ -374,6 +375,17 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     prova('  a Google Maps: l\'indirizzo com\'è se dice già la città o sono coordinate, se no con il posto e il Paese', JSON.stringify([g('Hotel Prova', 'Klettsvegur 1, 870 Vík'), g('Hotel Prova', '63.4187, -19.0065'), g('Hotel Prova', 'Klettsvegur 1'), g('Hotel Prova Vík', ''), g('Casa', '', 'Keflavík (aeroporto)'), g('Casa', '', 'Aoraki / Mount Cook', null)]) === JSON.stringify(['Klettsvegur 1, 870 Vík', '63.4187, -19.0065', 'Klettsvegur 1, Vík, Islanda', 'Hotel Prova Vík, Islanda', 'Casa, Keflavík, Islanda', 'Casa, Aoraki Mount Cook']), g('Hotel Prova Vík', ''));
     const strano = Z.pulito({ nome: '  <b>Da "Nino"</b>\n`x`\\ ', indirizzo: 'x'.repeat(500), codice: undefined, altro: 1 });
     prova('  il testo salvato non ha i segni che trasloco.js lascerebbe indietro', strano.nome === "b Da 'Nino' /b 'x'" && strano.indirizzo.length === 160 && strano.codice === '' && Object.keys(strano).join() === 'nome,indirizzo,codice', strano);
+  }
+
+  // Le note (note.js) seguono il giorno: lo stesso titolo, poi la stessa data
+  {
+    const G = (t, d) => ({ t, d: '2027-06-' + d }), n = (id, t, d) => ({ id, testo: id, ...G(t, d) }), L = [n('c', 'Tre', 12), n('a', 'Uno', 10), n('b', 'Uno', 10)], con = (...g) => { const r = N.abbina(g, L); return r.giorni.map(D => D.map(x => x.id + (x.spostata ? '>' : x.diverso ? '!' : '')).join('') || '-').join() + ' | ' + r.restano.map(x => x.id).join(''); };
+    const visti = [con(G('Uno', 10), G('Due', 11), G('Tre', 12)), con(G('Uno', 20), G('Due', 21), G('Tre', 22)), con(G('Zero', 10), G('Uno', 11), G('Tre', 12)), con(G('Altro', 10), G('Due', 11)), con(G('Due', 25))]; prova('note: seguono il loro giorno se la data cambia, dicono se il programma è un altro, e non se ne perde nessuna', visti.join(' / ') === 'ab,-,c |  / a>b>,-,c> |  / -,a>b>,c |  / a!b!,- | c / - | abc', visti);
+    const nomi = Array.from({ length: 50 }, N.nuova); prova('  ogni nota ha il suo nome, in ordine di tempo', new Set(nomi).size === 50 && [...nomi].sort().join() === nomi.join(), nomi.slice(0, 3));
+    const strane = [{ d: '2027-07-05', t: 'Dynjandi e Látrabjarg', testo: 'Cena alle 20:30 ñ 日本 🎉\nda «Marco»' }, { d: '2027-07-06', t: 'Dai fiordi al Nord', testo: 'x' }], link = N.nelLink(strane), brutto = L => N.dalLink('#note=' + Buffer.from(JSON.stringify(L)).toString('base64url') + 'f');
+    prova('note mandate: dal link tornano uguali, e alloggi e note non si confondono', JSON.stringify(N.dalLink('Ciao\nhttps://esempio.it/?v=x#note=' + link + '\n\na presto')) === JSON.stringify(strane) && N.dalLink('#alloggi=' + link) === null && Z.dalLink('#note=' + link) === null && /^[\w-]+f$/.test(link), N.dalLink('#note=' + link));
+    prova('note mandate: un link tagliato o scritto male non porta niente', Array.from({ length: link.length }, (_, k) => N.dalLink('#note=' + link.slice(0, k))).every(L => L && !L.length) && [[['2027-13-05', 'T', 'x']], [['2027-07-05', '', 'x']], [['2027-07-05', 'T', ' \n ']], [[5, {}, []]], [null], { a: 1 }, 'ciao'].every(x => !brutto(x).length) && brutto(Array(500).fill(['2027-07-05', 'T', 'x'])).length <= 40, link);
+    const p = N.pulito('  <3 "Nino"  \\ `x`\r\n\n\n\n  fine -> \n ' + 'y'.repeat(900)); prova('  il testo resta leggibile, con i suoi a capo, senza i segni che trasloco.js lascerebbe indietro', p.startsWith("‹3 'Nino' / 'x'\n\nfine -›\nyyy") && p.length === N.MAX && !/[<>"`\\]/.test(p) && N.pulito(p) === p, p.slice(0, 60));
   }
 
   // Chi ha creato il viaggio cambia i dettagli: quello che si è segnato resta attaccato alla cosa giusta

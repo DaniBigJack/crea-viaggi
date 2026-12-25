@@ -12,10 +12,10 @@
 
   const leggi = s => { try { return JSON.parse(s); } catch (e) {} };
   const oggetto = x => !!x && typeof x === 'object' && !Array.isArray(x);
-  // Numeri, sì e no, parole corte senza i segni con cui si scrive una pagina. Il resto si lascia fuori, pezzo per pezzo
+  // Numeri, sì e no, testi corti (il più lungo è una nota, note.js) senza i segni con cui si scrive una pagina. Il resto si lascia fuori, pezzo per pezzo
   function pulito(x, sotto = 4) {
     if (x === null || typeof x === 'boolean' || Number.isFinite(x)) return x;
-    if (typeof x === 'string') return x.length <= 200 && !/[<>"`\\]/.test(x) ? x : undefined;
+    if (typeof x === 'string') return x.length <= 500 && !/[<>"`\\]/.test(x) ? x : undefined;
     if (!sotto || typeof x !== 'object') return;
     if (Array.isArray(x)) return x.slice(0, 500).map(y => pulito(y, sotto - 1)).filter(y => y !== undefined);
     return Object.fromEntries(Object.entries(x).slice(0, 2000).filter(([k]) => /^[\w.:-]{1,120}$/.test(k) && k !== '__proto__').map(([k, y]) => [k, pulito(y, sotto - 1)]).filter(([, y]) => y !== undefined));

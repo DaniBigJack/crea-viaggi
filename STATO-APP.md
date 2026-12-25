@@ -57,6 +57,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 | Programma, Mappa, Scopri, Giochi, Info, SOS | `app.js`, `app.css` | `prova-pagine` | 6, 7 |
 | The drawn map: a name missing, a stop outside | `cartina.js`, `mappa.js` of the destination | `prova-pagine`, `prova-componi` | 18 |
 | A saved hotel missing, or "Naviga" goes to the wrong place | `alloggi.js`; Safari may have deleted it, or it was saved in Safari and not in the icon | `prova-componi`, `prova-pagine alloggio` | 8 |
+| A note missing, or in the wrong day | `note.js`; Safari may have deleted it, or it was saved in Safari and not in the icon | `prova-componi`, `prova-pagine nota` | 6 |
 | Ticks or stamps lost | `archivio.js`, `riporta()` in `viaggi.js` | `prova-componi` | 6 |
 | Weather | `app.js`; the service is `api.met.no` | `prova-pagine` | 7 |
 | The interactive map | `app.js`, `vendor/maplibre…`; the service is `tiles.openfreemap.org`. Without it the drawn map stays | `prova-pagine` | 6 |
@@ -110,6 +111,8 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 
 ## Last changes
 
+- 25 December 2026, night: **why `prova-trasloco` stalls** (looked at, not fixed). On plain main 4a1847e it stalled in 11 runs out of 28 of the update step alone. `pwa.js` does its part: it sees the new worker and sends `aggiorna`. The new worker receives it and calls `skipWaiting()`, which never ends, also when asked again after 5 seconds; the old worker has no open request. So the message is not lost, and more listeners in `pwa.js` do not help. Not known: if it happens outside the test browser too.
+- 25 December 2026, night: **personal notes in each day** (`note.js`, chapter 6), only on the phone, sent with "Manda" like the hotels. The privacy page says it, in three places. `trasloco.js` now carries texts up to 500 letters, not 200: a note must arrive whole.
 - 25 December 2026, night: **the prices say the same thing everywhere** (chapter 13). The cost per day has always counted the optional visits, without saying it, while the preview wrote the tickets "senza le facoltative": 8 € in one place and 170 € in the other, in the Iceland ring road. It touched 35 trips of 69. The cards of the proposals now have the total for each person too.
 - 25 December 2026, night: **Info has an index** (chapter 6): it was 7 to 10 screens long.
 - 25 December 2026, night: **Daniele's tips have their own box** (chapter 6), in the day, in Scopri, in "Oggi" and in the PDF. Nothing to see yet: no place has a tip until Daniele writes them ("What only Daniele can do", 7).
