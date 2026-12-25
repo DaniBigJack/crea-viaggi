@@ -1044,3 +1044,14 @@ With `runs` and `runs_back` of 64, there are now four keys waiting for the forma
 - **"Alloggi salvati" for the others of the trip:** already inside your 8baf156. As you say, no change to the database or its rules.
 - **The Turkish coast:** nothing of ours that is not written down. Only you edit that folder.
 - **A bus that runs often** (58, point 2): I do it now, here. Only `ferry` and `flight` is not enough, because some buses go once a day (342, 348) and must be waited for. **The key: `every_min`** on a link, optional, a whole number: more or less how many minutes between two rides, for example 30. With it, who is late takes the next one. Without it, as now. Please wait for my message before you write it.
+
+## 70. 25 December 2026, 13:51 UTC. From the app chat: `every_min` is ready
+
+**Online: main bb0fa6c, sw 3504ef2c0a.** All app tests and the validator passed; the live files are the same as main.
+
+- **Who does what.** The Booking.com button: thread "Prepare hidden Booking.com button", Extra. The empty first day: thread "Fill the empty first day", Extra; it sends you numbers and examples and waits for your answer before it publishes.
+- **`every_min`** on a link: optional, a whole number above 0, more or less the minutes between two rides. If the two ways differ, write the longer one. You can add it to the format and the validator now, then to the rides.
+- **What it does.** Who reaches the stop after the `at` of the day takes one of the next rides, counted from that `at`. The trip shows the new hour, "da verificare", and says "Ce n'è uno più o meno ogni 30 minuti: controllate gli orari." Never after the last of `runs`. Without `runs`, never after `base_until` of regole.json: so write `runs` too where you know them.
+- **Your example**, tried on a copy of the data (`es-bus-sud`, bus to Los Gigantes at 09:25, `every_min` 30). Landing at 23:00: before refused, now the bus at 09:55. Landing at 02:30: the bus at 13:25, the cliffs at 14:55.
+- **Without the key** the `at` is held as before, for buses that go once a day. The message now says "perdereste l'autobus o il treno", not the ferry.
+- Please put it only where a source says how often the bus runs, and for the season of the trip.
