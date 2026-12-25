@@ -14,7 +14,7 @@ const server = http.createServer((q, r) => {
 
 (async () => {
   await new Promise(fatto => server.listen(0, '127.0.0.1', fatto));
-  const U = `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch();
+  const U = `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch({ args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });   // nemmeno un collegamento preparato in anticipo esce da qui
   const K = 'crea-viaggi:risposte', RISPOSTE = { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
   // Un viaggio vero per ogni destinazione, con il link che ha tutto dentro: primo percorso, primo mese buono, l'anno prossimo
   const anno = new Date().getFullYear() + 1, due = n => String(n).padStart(2, '0');
@@ -38,7 +38,7 @@ const server = http.createServer((q, r) => {
   const conB = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'islanda', 'percorsi.json'), 'utf8')).routes.find(r => r.id === 'is-ring-road').days.findIndex((g, i) => i && g.plan_b);
 
   // Apre una pagina con il telefono vuoto, o con quello che c'è in "memoria", e raccoglie gli errori. Fuori dal nostro sito non si va
-  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo, vicini, feste } = {}) {
+  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo, vicini, feste, booking } = {}) {
     const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: 'block', ...altro }), p = await cx.newPage(), errori = [];
     p.setDefaultTimeout(10000);
     await cx.route(u => !u.href.startsWith(U), r => r.abort());
@@ -51,6 +51,8 @@ const server = http.createServer((q, r) => {
     if (vicini) await cx.route('**/mappa.js', async r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(radice, new URL(r.request().url()).pathname), 'utf8') + `;MAPDATA.v="${vicini}";` }));
     // feste: al posto di quelle scritte nel catalogo
     if (feste) await cx.route('**/destinazione.json', async r => r.fulfill({ json: { ...JSON.parse(fs.readFileSync(path.join(radice, new URL(r.request().url()).pathname), 'utf8')), periods: feste } }));
+    // booking: la riga di Booking.com in config.js come se fosse accesa, o con un numero (finto)
+    if (booking) await cx.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(radice, 'config.js'), 'utf8') + `;Object.assign(PARTNER.booking, ${JSON.stringify(booking)});` }));
     p.on('pageerror', e => errori.push(e.message));
     p.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_FAILED|ERR_INTERNET/.test(m.text()) && errori.push(m.text().slice(0, 200)));
     await p.addInitScript(o => { for (const k in o) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(o[k])); }, memoria);
@@ -91,7 +93,37 @@ const server = http.createServer((q, r) => {
 
   const VICINI = 'M0,0L90,0L90,90Z';
   const COMPUTER = { viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false };
+  // Tutto quello che un viaggio fa leggere: ogni giorno aperto, la mappa, le liste. E quello che la pagina chiede a Stay22 o a Booking.com
+  const NOMI = /stay22|booking\.com/i;
+  const leggiTutto = async p => {
+    let t = ''; for (const s of ['mappa', 'scopri', 'giochi', 'info', 'programma']) { await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(`#v-${s}.on h2`).first().waitFor(); t += await p.locator('main').innerHTML(); }
+    for (let i = 0, n = await p.locator('#acc .acc').count(); i < n; i++) { const g = p.locator('#acc .acc').nth(i); if (!await g.evaluate(x => x.classList.contains('open'))) await g.locator('> button').click(); await g.locator('.day').waitFor(); t += await g.innerHTML(); }
+    return t;
+  };
+  const spia = p => { const L = []; p.context().on('request', q => { if (NOMI.test(new URL(q.url()).hostname)) L.push(q.url()); }); return L; };
   const lavori = [
+    // Booking.com è pronto e spento (BOOKING.md): non si vede, non si chiede e la privacy non ne parla. Lo stesso se qualcuno accende la riga senza il numero
+    ...[['com\'è online', undefined], ['acceso ma senza numero', { attivo: true, numero: '' }]].map(([come, booking]) => pagina('Booking.com spento, ' + come, '?v=' + VIAGGI[0].id, '#v-programma .acc', { booking, async poi(p, visto) {
+      const chiesti = spia(p); if (booking === undefined && await p.evaluate(() => PARTNER.booking.attivo)) return void (visto.acceso = 'in config.js la riga booking è accesa: questa prova va cambiata insieme (BOOKING.md)');
+      const t = await leggiTutto(p); if (NOMI.test(t) || !/Cerca dove dormire/.test(t)) visto.viaggio = t.match(/.{60}(stay22|booking\.com).{60}/i)?.[0] || 'manca Google Hotel';
+      await p.goto(U + '?privacy'); await p.locator('.privacy').waitFor(); const q = await p.locator('main').innerHTML(); if (NOMI.test(q) || !/Da questi link Daniele non riceve commissioni/.test(q)) visto.privacy = 'ne parla';
+      if (chiesti.length) visto.chiesti = chiesti;
+    } })),
+    // Acceso, con un numero finto e le richieste fermate qui: sta sotto Google Hotel, ogni volta, e finché non si tocca non parte niente. Toccando vanno via solo posto, notti e persone
+    pagina('Booking.com acceso per prova', '?v=' + CODICE, '#v-programma .acc', { database: DOC, booking: { attivo: true, numero: 'PROVA' }, async poi(p, visto) {
+      const chiesti = spia(p), t = await leggiTutto(p), quanti = r => (t.match(r) || []).length, google = quanti(/>Cerca dove dormire</g); if (!google || quanti(/>Vedi su Booking\.com</g) !== google) visto.quanti = [google, quanti(/>Vedi su Booking\.com</g)];
+      if (chiesti.length) visto.prima = chiesti;
+      const g = p.locator('#acc .acc').first(); if (!await g.evaluate(x => x.classList.contains('open'))) await g.locator('> button').click();
+      const D = g.locator('.dormi'), a = D.locator('a', { hasText: 'Vedi su Booking.com' }), testi = await D.locator('.cerca').allInnerTexts(); if (!/^Cerca dove dormire/.test(testi[0]) || !/^Vedi su Booking\.com[^]*3 persone[^]*Daniele può ricevere una commissione/.test(testi[1]) || testi.length !== 2) visto.testi = testi;
+      if (await a.getAttribute('rel') !== 'sponsored noopener noreferrer' || await a.getAttribute('target') !== '_blank') visto.rel = await a.getAttribute('rel');
+      const [q] = await Promise.all([p.context().waitForEvent('request', q => NOMI.test(q.url())), a.click()]), u = new URL(q.url()), h = await q.allHeaders();
+      if (u.origin + u.pathname !== 'https://www.stay22.com/allez/booking' || [...u.searchParams.keys()].join() !== 'aid,lat,lng,checkin,checkout,adults,lang,currency' || u.searchParams.get('checkin') !== anno + '-07-03' || u.searchParams.get('adults') !== '3' || q.url().includes(CODICE) || h.referer || q.postData()) visto.tocco = [q.url(), h.referer];
+      if (chiesti.length !== 1) visto.chiesti = chiesti;
+      // Il PDF va anche ad altri: lì il link non c'è
+      await p.addScriptTag({ url: 'vendor/jspdf-4.2.1/jspdf.umd.min.js' });
+      await p.evaluate(() => { const J = jspdf.jsPDF; window.link = []; jspdf.jsPDF = function (o) { const d = new J(o); for (const f of ['link', 'textWithLink']) { const fai = d[f]?.bind(d); if (fai) d[f] = (...x) => { link.push(JSON.stringify(x)); return fai(...x); }; } return d; }; });
+      await p.locator('[data-act="pdf"]').first().click(); await p.locator('#pdf-b a[download]').waitFor(); const L = await p.evaluate(() => link); if (!L.some(x => /google\.com\/travel/.test(x)) || L.some(x => NOMI.test(x))) visto.pdf = L.filter(x => NOMI.test(x)).concat(L.length);
+    } }),
     pagina('I Paesi vicini sulla mappa: sotto la terra del viaggio, in ogni disegno', '?v=' + VIAGGI[0].id, '.vmap svg', { vicini: VICINI, async poi(p, visto) {
       for (const [s, d] of [['programma', '.vmap svg'], ['mappa', '#map']]) { await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(d).waitFor(); if (!await p.evaluate(([d, v]) => document.querySelector(d + ' .land').previousElementSibling.matches(`.vicini[d="${v}"]`), [d, VICINI])) visto[s] = 'mancano'; }
     } }),

@@ -17,6 +17,7 @@
   // url può essere un elenco: vale il primo modello che va bene. Uno che non dice da dove si riparte cercherebbe il volo sbagliato: si salta
   function links(tipo, dati, tabella = root.PARTNER) {
     const p = tabella?.[tipo]; if (!p?.attivo || !dati) return [];
+    dati = { ...dati, numero: p.numero?.trim() };   // un numero vuoto è un pezzo che manca: niente link
     const fai = (modelli, d, testo) => { for (const m of modelli) { const u = m && riempi(m, d), url = u && p.via ? riempi(p.via, { link: u }) : u; if (url) return { testo, url, persone: /\{persone[:}]/.test(m) }; } };
     const buoni = [p.url].flat().filter(m => m && (dati.rientro_da === dati.a || /\{rientro_da[:}]/.test(m)));
     const date = dati.andate || [null], quando = (testo, g) => `${testo}: ${giorno(g)}`;
@@ -25,13 +26,14 @@
     return L.every(Boolean) ? L : [];
   }
   const giorno = s => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(/^1 /, '1° ');
-  // Accanto ai link: che cosa è già scritto nella ricerca, che cosa si trova di là e, salvo dove non ce n'è, la commissione
-  const spiega = (tipo, dati, L, tabella = root.PARTNER) => { const p = tabella[tipo]; return [dati.detto + (L[0].persone ? `, ${dati.persone === 1 ? '1 persona' : dati.persone + ' persone'}.` : '.'), dati.avviso, p.nota, p.commissione === false ? '' : NOTA].filter(Boolean).join(' '); };
+  // Accanto ai link: che cosa è già scritto nella ricerca, la commissione (subito, salvo dove non ce n'è), che cosa si trova di là e se lì c'è poco
+  const spiega = (tipo, dati, L, tabella = root.PARTNER) => { const p = tabella[tipo]; return [dati.detto + (L[0].persone ? `, ${dati.persone === 1 ? '1 persona' : dati.persone + ' persone'}.` : '.'), p.commissione === false ? '' : NOTA, dati.avviso, p.nota, p.pochi?.dove.includes(dati.posto) && p.pochi.testo].filter(Boolean).join(' '); };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function html(tipo, dati) {
     const L = links(tipo, dati); if (!L.length) return '';
-    const rel = root.PARTNER[tipo].commissione === false ? 'noopener noreferrer' : 'noopener nofollow sponsored';
+    // noreferrer: chi riceve non sa da quale pagina si arriva. sponsored: è un link che può rendere qualcosa
+    const rel = root.PARTNER[tipo].commissione === false ? 'noopener noreferrer' : 'sponsored noopener noreferrer';
     return `<div class="cerca">${L.map(l => `<a class="btn sec" href="${esc(l.url)}" target="_blank" rel="${rel}">${esc(l.testo)}</a>`).join('')}<p class="small mute">${esc(spiega(tipo, dati, L))}</p></div>`;
   }
 
