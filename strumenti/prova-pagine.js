@@ -238,6 +238,17 @@ const server = http.createServer((q, r) => {
       }
     })),
     pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
+    // Info è lunga: in cima un pulsante per ogni parte, che ci porta (e apre le liste, chiuse durante il viaggio); "Info" toccato di nuovo torna in cima
+    ...[['prima', '2027-02-01T10:00:00Z'], ['in viaggio', '2027-07-06T10:00:00Z']].map(([quando, ora]) => pagina('L\'indice di Info, ' + quando, '?privacy', 'main h2', { async poi(p, visto) {
+      await p.clock.setFixedTime(new Date(ora)); await p.goto(U + '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#info'); await p.locator('#v-info.on .indice').waitFor(); const B = p.locator('.indice button'), n = await B.count(), titoli = await p.locator('#v-info h2[data-s]').count(); if (n < 8 || n !== titoli) visto.voci = [n, titoli];
+      for (let i = 0; i < n; i++) { const v = await B.nth(i).innerText(); await B.nth(i).click(); await p.waitForTimeout(60); const [s, y, vede] = await p.evaluate(() => { const e = document.activeElement; return [e.dataset.s, Math.round(e.getBoundingClientRect().top), !!e.getClientRects().length]; }), fondo = await p.evaluate(() => innerHeight + scrollY >= document.body.scrollHeight - 2); if (s !== v || !vede || !fondo && Math.abs(y - 74) > 6) visto[v] = [s, y, vede]; }
+      await p.locator('nav.tabs a[href="#info"]').click(); await p.waitForTimeout(80); if (await p.evaluate(() => scrollY)) visto.cima = 'non torna in cima';
+    } })),
+    // Il totale sulla proposta è quello dell'anteprima, e i due punti che parlano di ingressi dicono lo stesso
+    pagina('I prezzi: la proposta e l\'anteprima', '#mete-islanda', '.prop .facts', { memoria: { 'crea-viaggi:chi': { persone: 2 } }, async poi(p, visto) {
+      const s = p.locator('.prop', { has: p.locator('a[href="#scheda-is-ring-road"]') }), t = (await s.innerText()).match(/In tutto ~([\d.]+) € a testa\s+viaggiando in due, senza il volo/)?.[1]; await s.locator('.btn').click(); await p.locator('[data-parti] dl.costo').waitFor(); const x = await p.locator('main').innerText(), d = x.match(/In tutto circa ([\d.]+) € a testa/)?.[1];
+      const [, a, b] = x.match(/con prezzo noto: circa (\d+) € a persona in tutto, (\d+) € se fate anche le facoltative/) || [], f = x.match(/facoltative sono già nel conto, circa (\d+) €/)?.[1]; if (!t || t !== d || !f || Math.abs(b - a - f) > 1) visto.prezzi = { t, d, a, b, f };
+    } }),
     // I consigli di Daniele: solo nei posti dove è stato. Qui i testi sono finti: quelli veri li scrive solo Daniele
     pagina('Il consiglio di Daniele', '?privacy', 'main h2', { async poi(p, visto) {
       const FINTO = 'Testo di prova <b>1 & 2</b>'; let visitati = 0;

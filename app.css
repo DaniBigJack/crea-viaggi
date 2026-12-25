@@ -55,6 +55,7 @@ nav.tabs a[aria-current=page] svg{background:light-dark(#fde7da,#3a2416)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .chips{position:relative;display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
 .chips.wrap{flex-wrap:wrap;overflow:visible}
+.indice{margin-top:16px}.indice button{padding:0 13px;font-size:14px}
 .chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--orb);border-color:var(--orb);color:#fff}
 .card{background:var(--card);border-radius:20px;padding:16px;margin:10px 0}
@@ -367,7 +368,7 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* Foto del giorno */
 
 /* oggi, durante il viaggio */
-[id^=day-],.stops>li,.parti{scroll-margin-top:calc(env(safe-area-inset-top) + 74px)}
+[id^=day-],.stops>li,.parti,[data-s]{scroll-margin-top:calc(env(safe-area-inset-top) + 74px)}
 .vcover.oggi{height:min(44vh,330px)}
 .adesso{list-style:none;margin:16px 0 0;padding:0}
 .adesso li,.stanotte{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -488,7 +489,7 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 .piede{margin-top:16px}.foglio .piede{margin-top:8px}.esempio{margin:16px 0 0}.foglio .credit:empty{display:none}
 .risposte{margin-bottom:6px}.risposte button{font-size:14px;padding:0 14px}
 /* Serve l'auto? Una riga con il suo segno su ogni viaggio, e l'interruttore sopra le proposte */
-.mezzo{display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:700;font-size:15px}.mezzo svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--fjord2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mezzo,.totale{display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:700;font-size:15px}.totale small{display:block;font-weight:400;font-size:14px;color:var(--mute)}.totale+.mezzo{margin-top:-4px}.mezzo svg,.totale svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--fjord2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .solo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;margin:6px 0 10px;padding:8px 14px 8px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
 .solo{max-width:420px}.solo b{display:block;font:700 15px Montserrat,sans-serif}.solo small{display:block;color:var(--mute);font-size:13px}
 .solo i{position:relative;flex:none;width:48px;height:28px;border:2px solid var(--mute);border-radius:14px;transition:background-color .2s,border-color .2s}

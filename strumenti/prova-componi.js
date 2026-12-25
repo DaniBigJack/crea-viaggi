@@ -319,6 +319,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
         const strada = x.vehicle === 'public' ? e(P.local) * giorni : (e(P[{ car: 'car', big: 'car_big', '4x4': 'car_4x4' }[tipo]]) * anteprima.cost.car_days + anteprima.cost.km / 100 * K.l_100km[tipo] * e(P.fuel) + x.car_extra.eur) * auto / n;
         const tot = strada + notti * Math.ceil(n / 2) / n + e(P.food) * giorni + t.days.flatMap(g => g.stops).reduce((q, s) => q + ((F.D.blocks[s.id] || F.D.links[(s.id || '').replace(/-ritorno$/, '')])?.cost_eur || 0), 0);
         const scritto = Number(c.tutto.match(/circa ([\d.]+) €/)[1].replace('.', '')); no(Math.abs(scritto - tot) <= tot * .051, `in tutto ${scritto}, il secondo conto dice ${Math.round(tot)}`);
+        // Le facoltative a pagamento sono nel conto: si dice nella voce e nella nota, con quanto pesano. Se non ce ne sono non si dice niente
+        const opz = t.days.flatMap(g => g.stops).reduce((q, s) => q + (F.D.blocks[s.id]?.optional && F.D.blocks[s.id].cost_eur || 0), 0), detto = c.nota.match(/facoltative sono già nel conto, circa ([\d.]+) €/); no(opz ? detto && Math.abs(Number(detto[1].replace('.', '')) - opz) <= .5 && c.parti.some(([k]) => /facoltative/.test(k)) : !detto && !c.parti.some(([k]) => /facoltative/.test(k)), 'facoltative ' + opz);
         no(per === (n === 1 ? '1 persona' : n + ' persone') && /senza il volo/.test(c.tutto) && /il prezzo più vecchio è di [a-z]+ 20\d\d/.test(c.nota) && c.parti.length > 3, 'parole');
       }
     }

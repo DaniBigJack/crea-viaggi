@@ -74,12 +74,15 @@ const resta = fai => {
   // Un attimo dopo, quando esperimenti.js ha rimesso il libro: misurando la pagina prima, Chrome la farebbe scorrere di quel pezzo
   queueMicrotask(() => { if (a !== document.activeElement) stesso(a)?.focus({ preventScroll: true }); });
 };
+const morbido = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
 const vaiA = e => { if (!e) return; if (e.tabIndex < 0) e.tabIndex = -1; e.focus({ preventScroll: true }); };
 let toccato;   // su iPhone un pulsante toccato non prende il fuoco: si tiene a mente, per tornarci
 // Un link che cambia sezione lascia scritto nella cronologia a che punto si era: con "indietro" si torna lì (route). Da solo il browser ci riesce solo qualche volta
 const partenze = [];
 document.addEventListener('click', e => {
   toccato = e.target.closest('button,a');
+  // La sezione in cui si è già, toccata di nuovo in basso, torna in cima
+  if (toccato?.matches('nav.tabs [aria-current]')) { scrollTo({ top: 0, behavior: morbido() }); vaiA($(`#v-${curView} h2`)); }
   if (RENDER[toccato?.hash?.slice(1)]) history.replaceState({ ...history.state, y: scrollY, n: toccato.dataset.act ? partenze.push(toccato.cloneNode()) - 1 : null }, '');
 }, true);
 // Sotto un foglio aperto non si arriva: né con Tab né ascoltando
@@ -906,30 +909,33 @@ const amicoHTML = () => segreto() && !chiave() && !ls('amico') && phase() !== 'p
 // Chi ha creato il viaggio perderebbe la chiave: glielo si dice in cima, finché non salva il link o tocca "Non ora"
 const salvaLinkHTML = () => chiave() && !ls('link-mio') ? `<div class="box creatore" id="salvalink"><b>Salva il tuo link</b><p class="small">Con il tuo link personale ritrovi questo viaggio e puoi ${window.CAMBIA ? 'cambiarlo o ' : ''}cancellarlo per tutti. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni. Tienilo per te: per gli altri c'è «Manda il viaggio».</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>` : '';
 function renderInfo() {
+  const H = v => `<h2 data-s="${v}">`;   // v: il nome breve, per l'indice in cima
   const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '';
   const gruppi = gruppiTodo(), lingua = LINGUE[T.lingua] ? ` lang="${LINGUE[T.lingua]}"` : '';
-  let liste = gruppi.length > 1 ? `<h2>Che cosa prenotare e quando</h2>${gruppi.map(g => `<h3 class="gruppo">${g.t}</h3>${g.nota ? `<p class="small mute">${g.nota}</p>` : ''}${listaTodo('todo', g.L)}`).join('')}` : `<h2>Prima di partire</h2>${listaTodo('todo', gruppi[0]?.L || [])}`;
+  let liste = gruppi.length > 1 ? `${H('Prenotare')}Che cosa prenotare e quando</h2>${gruppi.map(g => `<h3 class="gruppo">${g.t}</h3>${g.nota ? `<p class="small mute">${g.nota}</p>` : ''}${listaTodo('todo', g.L)}`).join('')}` : `${H('Prenotare')}Prima di partire</h2>${listaTodo('todo', gruppi[0]?.L || [])}`;
   if (promemoria().length) liste += `<button class="btn sec promemoria" type="button" data-act="ics">Promemoria nel calendario</button>`;
   if (gruppi.length > 1) liste += ` <button class="btn sec promemoria" type="button" data-act="todo-manda">Manda l'elenco agli altri</button>`;
   if (alloggi().soste.some(siManda)) liste += ` <button class="btn sec promemoria" type="button" data-act="alloggio-manda">Manda gli alloggi agli altri</button>`;
-  if (T.ingresso) liste += `<h2>Entrare${inP}</h2><ul class="tips">${T.ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>`;
-  else if (T.ingresso === null) liste += `<h2>Entrare${inP}</h2><p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>`;
-  const sapere = (T.sapere || []).length ? `<h2>Buono a sapersi</h2><ul class="tips">${T.sapere.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-  const valigia = `<h2>Valigia</h2>${phase() === 'pre' ? '<p class="small" id="meteo-valigia"></p>' : ''}${T.tempo ? `<p class="small mute">${esc(T.tempo)}</p>` : ''}${listaTodo('bag', T.valigia)}`;
-  let numeri = `<h2>Emergenze${inP}</h2><div class="grid2">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`;
-  if (T.guida.length) numeri += `<h2>Guidare${inP}</h2><ul class="tips">${T.guida.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  if (!EURO) numeri += `<h2>Cambio</h2><div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`;
-  if (T.frasi.length) numeri += `<h2>Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}</h2><ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>`;
+  if (T.ingresso) liste += `${H('Documenti')}Entrare${inP}</h2><ul class="tips">${T.ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>`;
+  else if (T.ingresso === null) liste += `${H('Documenti')}Entrare${inP}</h2><p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>`;
+  const sapere = (T.sapere || []).length ? `${H('Da sapere')}Buono a sapersi</h2><ul class="tips">${T.sapere.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const valigia = `${H('Valigia')}Valigia</h2>${phase() === 'pre' ? '<p class="small" id="meteo-valigia"></p>' : ''}${T.tempo ? `<p class="small mute">${esc(T.tempo)}</p>` : ''}${listaTodo('bag', T.valigia)}`;
+  let numeri = `${H('Emergenze')}Emergenze${inP}</h2><div class="grid2">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`;
+  if (T.guida.length) numeri += `${H('Guidare')}Guidare${inP}</h2><ul class="tips">${T.guida.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  if (!EURO) numeri += `${H('Cambio')}Cambio</h2><div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`;
+  if (T.frasi.length) numeri += `${H('Frasi')}Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}</h2><ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>`;
   // Prima di partire si comincia da quello che c'è da fare. In viaggio e dopo, chi apre Info cerca numeri, strada e parole: le liste vanno in fondo, chiuse
   let h = phase() === 'pre' ? liste + sapere + valigia + numeri : `${numeri}${sapere}<details class="road" id="liste"><summary><span><b>Prenotazioni, documenti e valigia</b><small>Le liste di prima della partenza, con le vostre spunte</small></span></summary><div class="rbody">${liste}${valigia}</div></details>`;
   h += chiediHTML();
-  h += `<h2>Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
+  h += `${H('App e dati')}Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
   h += `<h2>Senza rete</h2><div class="box" id="rete">${reteHTML()}</div>`;
   h += installHTML();
   h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi, timbri e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
   if (T.creato) h += linkHTML();
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
-  el.innerHTML = h; if (phase() === 'pre') meteoValigia();
+  // Le sezioni sono tante: in cima un pulsante per ognuna, nell'ordine della pagina
+  const voci = [...h.matchAll(/<h2 data-s="([^"]+)"/g)].map(x => x[1]);
+  el.innerHTML = `<nav class="chips wrap indice" aria-label="Le parti di Info">${voci.map(v => `<button type="button" data-act="info-vai" data-k="${v}">${v}</button>`).join('')}</nav>${h}`; if (phase() === 'pre') meteoValigia();
   if (!rete.manca && !rete.ferma) reteGuarda();
   const nok = $('#nok'), eur = $('#eur');
   if (nok) { const c = T.valuta.cambio || 1; nok.oninput = () => eur.value = r2((+nok.value || 0) / c); eur.oninput = () => nok.value = r2((+eur.value || 0) * c); nok.oninput(); }
@@ -1052,13 +1058,14 @@ document.addEventListener('click', async e => {
     case 'acc': openDays.has(i) ? openDays.delete(i) : openDays.add(i); resta(renderProg); break;
     case 'open-day': {
       openDays.add(i);
-      const go = () => setTimeout(() => { const d = a.dataset.j ? document.querySelectorAll(`#day-${i} .stops>li`)[a.dataset.j] : $('#day-' + i); if (!d) return; d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); vaiA(a.dataset.j ? d : d.closest('.acc')?.querySelector('button') || d); }, 60);
+      const go = () => setTimeout(() => { const d = a.dataset.j ? document.querySelectorAll(`#day-${i} .stops>li`)[a.dataset.j] : $('#day-' + i); if (!d) return; d.scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(a.dataset.j ? d : d.closest('.acc')?.querySelector('button') || d); }, 60);
       if (curView === 'programma') { e.preventDefault(); resta(renderProg); }
       go(); break;
     }
     case 'msel': msel = a.dataset.i === '' ? null : i; if (location.hash !== '#mappa') location.hash = '#mappa'; resta(renderMap); break;
     case 'mapmode': if (mapLive() && gmState === 'fail') { gmState = 'idle'; $('#gmnote').hidden = true; renderMap(); break; } ls('mapmode', mapLive() ? 'svg' : 'live'); if (!mapLive() && gm) { gm.remove(); gm = null; gmState = 'idle'; gmBaseMk = []; } if (mapLive()) gmState = 'idle'; renderMap(); break;
     case 'story': storyPlace(a.dataset.k); break;
+    case 'info-vai': { const h = $(`#v-info [data-s="${a.dataset.k}"]`), d = h.closest('details'); if (d) d.open = true; h.scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(h); break; }
     case 'ics': calendarExport(); break;
     case 'pdf': pdfSheet(); break;
     case 'dettagli': dettagliSheet(); break;

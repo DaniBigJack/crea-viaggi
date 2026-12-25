@@ -110,6 +110,8 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 
 ## Last changes
 
+- 25 December 2026, night: **the prices say the same thing everywhere** (chapter 13). The cost per day has always counted the optional visits, without saying it, while the preview wrote the tickets "senza le facoltative": 8 € in one place and 170 € in the other, in the Iceland ring road. It touched 35 trips of 69. The cards of the proposals now have the total for each person too.
+- 25 December 2026, night: **Info has an index** (chapter 6): it was 7 to 10 screens long.
 - 25 December 2026, night: **Daniele's tips have their own box** (chapter 6), in the day, in Scopri, in "Oggi" and in the PDF. Nothing to see yet: no place has a tip until Daniele writes them ("What only Daniele can do", 7).
 - 25 December 2026, night: **"Il giorno 6 →" in Scopri goes to that very place of the day** (chapter 6). Before, it opened the top of the day, and half of the places were further down, some by two screens. "Back" returns to the point where one was, in every section: before, only sometimes.
 - 25 December 2026, night: **who lands early and would have an empty first day gets one light visit** from the route's `early_visits` (chapter 4). No route has the key yet, so nothing changes for anybody: the answers to 6,885 pairs of flights on the real trips are the same as before.

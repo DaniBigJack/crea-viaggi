@@ -147,7 +147,7 @@ function perche(o) {
   const L = [];
   if (o.mesi) L.push(o.mesi.length === 1 ? `Va bene solo ${neiMesi(o.mesi)}` : `Va bene ${neiMesi(o.mesi)}`);
   if (!o.dClima) L.push(`Clima ${CLIMA[o.clima].toLowerCase()}: ${A.aMese(o.mese)} la massima media è ${gradi(o.tmax)}`);
-  if (o.dBudget != null && o.dBudget <= 0) L.push(`Circa ${euro(o.alGiorno)} al giorno${o.costo ? ` a persona, viaggiando in ${['', 'uno', 'due', 'tre', 'quattro'][o.costo.persone] || o.costo.persone}` : ''}, ${o.dBudget ? 'sotto il' : 'nel'} tuo budget`);
+  if (o.dBudget != null && o.dBudget <= 0) L.push(`Circa ${euro(o.alGiorno)} al giorno${o.costo ? ` a persona, ${IN(o.costo.persone)}` : ''}, ${o.dBudget ? 'sotto il' : 'nel'} tuo budget`);
   if (Math.abs(o.route.wild - r.selvaggio) <= 1) L.push(`${SELVAGGIO[o.route.wild - 1]}: vicino a quello che cerchi`);
   return L;
 }
@@ -179,12 +179,20 @@ function mezzo({ route }) {
   const t = n ? v === '4x4' ? 'Serve un 4x4 a noleggio' : 'Serve un\'auto a noleggio' + (v === 'car' ? '' : n === 1 ? ' per un giorno' : ` per ${n} giorni`) : v === 'guided' ? 'Con guida o autista: non serve guidare' : 'Senza auto: non serve guidare';
   return `<p class="mezzo"><svg viewBox="0 0 24 24" aria-hidden="true">${n ? AUTO : AUTOBUS}</svg>${t}</p>`;
 }
+// Il totale sotto al costo al giorno. Il conto è per quanti dice regole.json: quanti si è davvero si chiede nell'anteprima, e lì il totale si rifà
+const IN = n => 'viaggiando in ' + (['', 'uno', 'due', 'tre', 'quattro'][n] || n);
+const totale = o => !o.costo ? '' : `<p class="totale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h14.5c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5h-13C4.7 19.5 4 18.8 4 18zM4 7.5c0-1.4.9-2.1 2-2.3L16.5 4v3.5M16 13.5h.1"/></svg><span>In tutto ~${euro(o.costo.persona)} a testa <small>${IN(o.costo.persone)}, senza il volo</small></span></p>`;
+// Ingressi e attività: con e senza le facoltative, che nel costo al giorno sono contate
+function ingressi(o) {
+  const extra = o.facoltative.reduce((s, b) => s + (b.cost_eur || 0), 0); if (!o.ingressi && !extra) return '';
+  return `<p class="small mute">${o.ingressi ? `Ingressi e attività con prezzo noto: circa ${euro(o.ingressi)} a persona in tutto${extra ? `, ${euro(o.ingressi + extra)} se fate anche le facoltative` : ''}.` : `Attività con prezzo noto: solo quelle facoltative, circa ${euro(extra)} a persona in tutto.`}</p>`;
+}
 const lista = (L, c) => L.length ? `<ul class="${c}">${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
 const testata = (o, tag) => `<img src="${foto(o, o.route.photo)}" alt="" loading="lazy"><div class="ptx"><span class="hand">${esc(o.D.dest.name)}</span><${tag}>${esc(o.route.name)}</${tag}></div>`;
 
 // primo: il viaggio con più punti degli altri, quando ce n'è più d'uno
 const scheda = (o, primo, noti) => `<article class="prop"><a class="pfoto" href="#viaggio-${esc(o.id)}">${testata(o, 'h3')}${primo ? '<span class="primo">Il più adatto a te</span>' : ''}</a>
-  <div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>${fatti(o)}${mezzo(o)}${lista(perche(o), 'si')}${lista(avvisi(o), 'attenti')}${noti ? conosciuti(o) : ''}
+  <div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>${fatti(o)}${totale(o)}${mezzo(o)}${lista(perche(o), 'si')}${lista(avvisi(o), 'attenti')}${noti ? conosciuti(o) : ''}
   <a class="btn wide" href="#viaggio-${esc(o.id)}">Vedi i giorni</a></div></article>`;
 
 const riassunto = () => `<div class="chips wrap risposte" role="group" aria-label="Le tue risposte: tocca per cambiarle">${Q.map((q, i) => `<button type="button" data-vai="${i + 1}">${esc(q.s(r[q.k]))}</button>`).join('')}</div>`;
@@ -262,7 +270,7 @@ function meta(id) {
   const posti = o => { const N = o.days.flatMap(d => d.tappe).filter(t => !t.b.optional).map(t => t.b.name), altri = N.length - 4; return altri > 1 ? `${N.slice(0, 4).join(' · ')} · e altri ${altri} luoghi` : N.join(' · '); };
   mostra(`<p class="su"><a class="btn ghost" href="#mete">Tutte le mete</a></p><h2>${esc(D.dest.name)}</h2>
     <div class="proposte">${L.map(o => `<article class="prop"><a class="pfoto" href="#scheda-${esc(o.id)}"><img src="${foto(o, o.route.photo)}" alt="" loading="lazy"><div class="ptx"><h3>${esc(o.route.name)}</h3></div></a>
-      <div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>${fatti(o)}${mezzo(o)}<p class="small">${esc(posti(o))}</p><p class="small mute">Va bene ${esc(neiMesi(o.route.months))}.${o.alGiorno == null ? ' Costo al giorno ancora da calcolare.' : ''}${quando && !o.route.months.includes(quando) ? ` <b>Non ${esc(A.aMese(quando))}.</b>` : ''}</p>
+      <div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>${fatti(o)}${totale(o)}${mezzo(o)}<p class="small">${esc(posti(o))}</p><p class="small mute">Va bene ${esc(neiMesi(o.route.months))}.${o.alGiorno == null ? ' Costo al giorno ancora da calcolare.' : ''}${quando && !o.route.months.includes(quando) ? ` <b>Non ${esc(A.aMese(quando))}.</b>` : ''}</p>
       <a class="btn wide" href="#scheda-${esc(o.id)}">Vedi i giorni</a></div></article>`).join('')}</div>${altroPosto()}`);
 }
 // Un viaggio aperto dalle mete: finché si guarda valgono le risposte che gli vanno bene, poi tornano quelle di chi guarda, che non si toccano
@@ -367,7 +375,7 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
     <div class="colonne"><div>${mezzo(o)}<p class="racconto">${esc(o.route.text)}</p>${date.length ? '<button class="btn wide" type="button" data-date>Scegli la data</button>' : ''}<button class="btn sec wide manda" type="button" data-manda aria-live="polite">Manda a chi viene con te</button>
     <div${M ? ' class="conmappa"' : ''}>${M ? `<div class="hero vmap" role="img" aria-label="${esc(`Mappa del percorso. Si arriva ${A.prepA(arrivo)} ${arrivo}, si dorme ${letti.map(n => `${A.prepA(n)} ${n}`).join(', ')}, si riparte da ${rientro}.`)}">${Cartina(C.sullaMappa(o.days, route, D, G), M).svg(null, 'hero', matchMedia('(min-width:900px)').matches ? 300 : Math.min(Math.max(innerWidth - 32, 340), 420))}</div>` : ''}
     <div>${!o.costo && o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
-    ${o.ingressi ? `<p class="small mute">Ingressi e attività con prezzo noto, senza le facoltative: circa ${euro(o.ingressi)} a persona in tutto.</p>` : ''}
+    ${ingressi(o)}
     ${o.biglietti ? `<p class="small mute">Treni, traghetti e altri passaggi con prezzo noto: circa ${euro(o.biglietti)} a persona in tutto.</p>` : ''}
     ${lista([pocoSole(o, D, rr.mese), ...avvisi(o)].filter(Boolean), 'attenti')}${stagione(o, D, route, rr.mese)}${conosciuti(o)}</div></div>
     ${s.mesi?.length > 1 ? `<h2>In che mese?</h2><p class="small mute">Questo viaggio va bene ${esc(neiMesi(s.mesi))}. Cambiando mese possono cambiare il clima e qualche tappa.</p>
