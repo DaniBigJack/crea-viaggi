@@ -78,7 +78,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   jpF.D.dest.periods = [{ name: 'Capodanno', from: '12-29', to: '01-04', text: 'Molto chiude.' }, { name: 'Golden Week', from: '2027-04-29', to: '2027-05-05', text: 'Tutto pieno.', avoid: true }];
   const nomi = (da, a) => C.periodi(jpF.D.dest, da, a).map(x => x.nome + ' ' + x.da).join();
   prova('periodi: con l\'anno valgono una volta, senza anno sempre, anche a cavallo di Capodanno', nomi('2027-05-05', '2027-05-12') === 'Golden Week 2027-04-29' && nomi('2028-05-01', '2028-05-08') === '' && nomi('2028-01-03', '2028-01-10') === 'Capodanno 2027-12-29' && nomi('2027-12-20', '2027-12-29') === 'Capodanno 2027-12-29' && nomi('2027-05-06', '2027-05-12') === '', [nomi('2028-01-03', '2028-01-10'), nomi('2027-12-20', '2027-12-29')]);
-  const oro = treni(jpF); prova('  nel viaggio si dicono in cima e nei loro giorni, non negli altri', oro.feste.length === 1 && oro.feste[0].quando === 'dal 29 aprile al 5 maggio' && oro.days.every(g => (g.festa === 'Golden Week') === (g.d <= '2027-05-05')), oro.days.map(g => g.festa));
+  const oro = treni(jpF); prova('  nel viaggio si dicono in cima e nei loro giorni, non negli altri', oro.feste.length === 1 && oro.feste[0].quando === 'dal 29 aprile al 5 maggio' && oro.days.every(g => (g.festa?.join(' ') === 'In questi giorni: Golden Week.') === (g.d <= '2027-05-05')), oro.days.map(g => g.festa));
+  jpF.D.dest.periods = [{ name: 'Stagione', from: '04-20', to: '05-20', text: 'Lunga.' }, { name: 'Festa', from: '05-03', to: '05-03', text: 'Breve.' }]; const lunga = treni(jpF);
+  prova('  un periodo che dura tutto il viaggio si dice solo in cima', lunga.feste.length === 2 && lunga.days.every(g => (g.festa?.join(' ') || '') === (g.d === '2027-05-03' ? 'In questo giorno: Festa.' : '')), lunga.days.map(g => g.festa));
   delete jpF.D.dest.periods; prova('  senza periodi nel catalogo non cambia niente', !('feste' in treni(jpF)) && treni(jpF).days.every(g => !('festa' in g)));
   const unaSua = hrF.D.routes.find(x => x.id === 'hr-plitvice-inverno').days.flatMap(d => d.stops).find(s => s.block).block;   // una sua tappa, qualunque sia oggi
   hrF.D.dest.packing = [['sempre', 'Zaino', 'x'], ['zanzare', 'Antizanzare', 'x', { months: [6, 7, 8] }], ['neve', 'Guanti', 'x', { months: [12, 1, 2] }], ['krka', 'Costume', 'x', { blocks: ['hr-krka'] }], ['laghi', 'Scarpe', 'x', { blocks: [unaSua, 'hr-krka'], months: [1] }], ['patente', 'Patente', 'x', { car: true }]];
@@ -272,6 +274,10 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('una tappa chiusa quel giorno: si sposta o si dice, anche con i voli', chi.chiusure.frasi.length && sincera(chi) && sincera(inVolo) && inVolo.voli && !chi.voli, [chi.chiusure, tap(chi)]);
   prova('  con un altro giorno di arrivo è aperta: niente da dire, solo quando chiude', !rotta.chiusure && /Chiuso (il|la) /.test(tap(rotta).info) && !/è chiuso/.test(tap(rotta).avv || ''), tap(rotta));
   delete ferma.closed_days;
+  // Lo stesso con una data: "chiuso dal … al …", e negli altri mesi non se ne parla
+  const suo = pari.days[2].d; ferma.closed_dates = [`${C.piu(suo, -1).slice(5)}/${suo.slice(5)}`]; const inData = C.componi('prova', V.pulito(vIs), isl), dopo = C.componi('prova', V.pulito({ ...vIs, start: C.piu(vIs.start, 20) }), isl), ora = tap(inData), dentroIl = ora.d >= C.piu(suo, -1) && ora.d <= suo;
+  prova('una tappa chiusa in certe date: si sposta o si dice, venti giorni dopo non se ne parla', inData.chiusure.frasi.length && (dentroIl ? /^Dal(l')? ?\d.* è chiuso: in questa data non si può visitare/.test(ora.avv) : /Chiuso dal/.test(ora.info) && inData.chiusure.restano === 0) && !dopo.chiusure && !/[Cc]hiuso/.test(tap(dopo).info), [inData.chiusure, ora, tap(dopo).info]);
+  delete ferma.closed_dates;
 
   // Chi ha creato il viaggio cambia i dettagli: quello che si è segnato resta attaccato alla cosa giusta
   const memoria = {}, scritto = k => JSON.parse(memoria['trip:X:' + k] || 'null'); global.localStorage = { getItem: k => memoria[k] ?? null, setItem: (k, v) => { memoria[k] = v; } };

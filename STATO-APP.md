@@ -74,7 +74,7 @@ The steps are in `LAVORO.md`. For this app:
 
 - **See it:** any static server in the folder (`python3 -m http.server 8766`, or `strumenti/server.ps1`), then `http://localhost:8766/`. The example is `?t=albania-sud`. A trip without the database: `?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5` (destination, route, date, answers).
 - **Tests** (`node strumenti/prova-….js`, all with exit code 1 when something fails): `abbina`, `costi`, `vecchi` a few seconds each; `componi` about a minute; `voli` some minutes, so in parts at the same time (the text after the name says which routes: `'^(al|hr|is)-'`, `'^(ma|cr)-'`, `'^(nz|jp|es)-'`, `'^(fi-|no-(lofoten|grande-nord|tromso))'`, `'^(mx-|no-(?!lofoten|grande-nord|tromso))'`; a new destination must be in one of them). `pagine`, `google` and `trasloco` need Playwright, half a minute each. `regole` only when the database rules change (chapter 9).
-- `prova-componi` and `prova-voli` have a speed check: if only that one fails, run it again alone.
+- `prova-componi` and `prova-voli` have a speed check: if only that one fails, run it again alone. The same for `prova-trasloco`, which waits for real pages.
 - Look at what you changed at 390 x 844, 320 and 1440 px, light and dark.
 
 ## Traps
@@ -106,4 +106,5 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 
 - 25 December 2026: old trips always open and say what changed; clearer messages when the network, the database or the date of the phone are wrong; 84 KB of code and styles of the other app taken out (compared before and after, 60 screens: the same); the book of Norway, Iceland and Lapland has its music; this file made short, the details moved to `APP-COME-FUNZIONA.md` and `TRASLOCO.md`.
 - Same day, later: the drawn map shows only the part where the trip goes and names more of the beds.
+- The app reads closing **dates** too (`closed_dates`, `closed_days_months`): it moves the visit to another day or says that the place is closed. No place in the catalogue has the keys yet: format and validator first. A holiday that lasts the whole trip is said once, not on every day.
 - Before: `git log`. The long history of 24 December is in this file at commit `acdc2f8`.

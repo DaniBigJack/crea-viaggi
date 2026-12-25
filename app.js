@@ -378,7 +378,7 @@ function contoHTML(ph) {
 
 // Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno
 const festeHTML = () => (T.feste || []).length ? `<div class="box" id="feste"><b>Nei giorni del viaggio</b><ul class="small">${T.feste.map(f => `<li><b>${esc(f.nome)}</b>, ${esc(f.quando)}. ${esc(f.testo)}</li>`).join('')}</ul></div>` : '';
-const festaHTML = d => d.festa ? `<p class="small"><b>In questo giorno:</b> ${esc(d.festa)}.</p>` : '';
+const festaHTML = d => d.festa ? `<p class="small"><b>${esc(d.festa[0])}</b> ${esc(d.festa[1])}</p>` : '';
 
 // ——— PROGRAMMA: copertina, mappa, giorni ———
 const openDays = new Set();
