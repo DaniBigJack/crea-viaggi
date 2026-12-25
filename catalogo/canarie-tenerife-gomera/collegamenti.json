@@ -518,7 +518,7 @@
       "cost_eur": 0,
       "cost_note": "È compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
-      "text": "Linea 103, diretta: mezz'ora di viaggio, una corsa ogni 40-50 minuti. Da La Laguna parte alle 9:15 tutti i giorni; da Puerto de la Cruz alle 14:40 e alle 15:30.",
+      "text": "Linea 103, diretta: mezz'ora di viaggio, una corsa ogni 40-50 minuti. Da La Laguna parte per esempio alle 9:15 e alle 13:50, da Puerto de la Cruz alle 14:40 e alle 15:30, tutti i giorni. Ferma anche al Giardino botanico.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-103",
@@ -563,7 +563,7 @@
       "by": "bus",
       "from": "la-laguna",
       "to": "cruz-del-carmen",
-      "both_ways": true,
+      "both_ways": false,
       "hours": 0.75,
       "months": [
         1,
@@ -585,7 +585,7 @@
       "book_ahead": true,
       "book_opens_days": 7,
       "operator": "TITSA",
-      "text": "La navetta 673 sale nel bosco in 25 minuti, tutti i giorni: parte da Las Quinteras, vicino al municipio di La Laguna, alle 8:55, 9:25, 9:55 e 10:25, e torna alle 11:55, 13:50 e 14:35. Il posto è gratis ma va prenotato su tenerifeon.es, una volta per l'andata e una per il ritorno.",
+      "text": "La navetta 673 sale nel bosco in 25 minuti, tutti i giorni: parte da Las Quinteras, vicino al municipio di La Laguna, per esempio alle 8:55, 9:25, 9:55 e 10:25. Il posto è gratis ma va prenotato su tenerifeon.es, separato da quello del ritorno.",
       "warning": "Ogni lunedì alle 7:00, ora delle Canarie, si aprono i posti per i 14 giorni dopo. La navetta non aspetta; chi non viene e non annulla può restare bloccato tre mesi. Senza prenotazione salgono anche la 275 nei giorni feriali e la 273 nel fine settimana. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-673",
@@ -593,6 +593,42 @@
         "https://www.tenerifeon.es/itinerarios/traslados-en-guagua-para-senderos/lanzadera-la-laguna-anaga",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-275",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-273"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "es-bus-anaga-laguna",
+      "by": "bus",
+      "from": "cruz-del-carmen",
+      "to": "la-laguna",
+      "both_ways": false,
+      "hours": 0.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": true,
+      "cost_eur": 0,
+      "cost_note": "1,45 € a corsa, con le tessere TITSA. La prenotazione è gratis.",
+      "book_ahead": true,
+      "book_opens_days": 7,
+      "operator": "TITSA",
+      "text": "La stessa navetta 673 scende da Cruz del Carmen alle 11:55, 13:50, 14:35, 15:35, 16:35 e 17:35. Anche questo posto si prenota su tenerifeon.es: gratis, ma a parte.",
+      "warning": "La navetta parte all'ora scritta e non aspetta. L'ultima è alle 17:35: chi resta su senza bus deve chiamare un taxi. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "sources": [
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-673",
+        "https://www.tenerifeon.es/noticias/tenerife-on-incorpora-las-reservas-para-la-nueva-lanzadera-entre-la-laguna-y-anaga",
+        "https://www.tenerifeon.es/itinerarios/traslados-en-guagua-para-senderos/lanzadera-la-laguna-anaga"
       ],
       "checked_at": "2026-12-25"
     },

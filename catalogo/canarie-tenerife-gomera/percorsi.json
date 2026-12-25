@@ -904,7 +904,7 @@
     {
       "id": "es-bus-sud",
       "name": "Il sud al sole, senza auto",
-      "text": "Cinque giorni al caldo senza guidare e senza cambiare letto: si dorme sempre a Los Cristianos. In autobus si arriva sul Teide, alle scogliere di Los Gigantes e nel paese del vento; la barca delle balene parte dal porto. Ogni giorno ha una meta sola, o due vicine, e tempo per il mare.",
+      "text": "Cinque giorni al caldo senza guidare e senza cambiare letto: si dorme sempre a Los Cristianos. In autobus si arriva sul Teide e alle scogliere di Los Gigantes; la barca delle balene parte dal porto, a pochi passi. Ogni giorno ha una meta sola, e tempo per il mare.",
       "photo": "roques-belvedere",
       "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       "difficulty": 1,
@@ -927,9 +927,9 @@
           "art": "scogliere",
           "base": "los-cristianos",
           "stops": [
-            { "link": "es-bus-cristianos-gigantes", "at": "09:30" },
+            { "link": "es-bus-cristianos-gigantes" },
             { "block": "es-los-gigantes", "at": "11:15" },
-            { "link": "es-bus-cristianos-gigantes", "at": "14:30", "back": true }
+            { "link": "es-bus-cristianos-gigantes", "back": true }
           ]
         },
         {
@@ -946,24 +946,21 @@
           ]
         },
         {
-          "title": "Le balene, poi il paese del vento",
+          "title": "Le balene, poi la spiaggia",
           "art": "balena",
           "base": "los-cristianos",
-          "plan_b": "Se le barche non escono si resta in spiaggia, e a El Médano si va con calma già dalla mattina.",
+          "plan_b": "Se le barche non escono si resta in spiaggia, oppure si va a El Médano, il paese del vento, con la linea 470: un'ora di viaggio.",
           "stops": [
             { "block": "es-balene", "at": "10:00" },
-            { "link": "es-bus-cristianos-medano", "at": "14:00" },
-            { "block": "es-el-medano", "at": "15:15" },
-            { "link": "es-bus-cristianos-medano", "at": "17:20", "back": true }
+            { "block": "es-los-cristianos", "at": "14:30" }
           ]
         },
         {
-          "title": "Ultima passeggiata, poi il volo",
+          "title": "Ultimo mare, poi il volo",
           "art": "porto",
           "base": null,
           "kind": "departure",
           "stops": [
-            { "block": "es-los-cristianos", "at": "09:00" },
             { "link": "es-bus-aeroporto-cristianos", "at": "11:30", "back": true }
           ]
         }
@@ -1001,44 +998,44 @@
           ]
         },
         {
-          "title": "Il mercato e la grande ala bianca",
+          "title": "La città modello, con calma",
+          "art": "balconi",
+          "base": "la-laguna",
+          "stops": [
+            { "block": "es-la-laguna", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "Il mercato, poi le piscine di mare",
           "art": "auditorio",
           "base": "la-laguna",
           "stops": [
             { "link": "es-bus-laguna-santacruz", "at": "09:00" },
             { "block": "es-santa-cruz", "at": "09:30" },
-            { "link": "es-bus-laguna-santacruz", "at": "15:00", "back": true }
-          ]
-        },
-        {
-          "title": "Dal bosco di nuvole al mare",
-          "art": "laurisilva",
-          "base": "la-laguna",
-          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere, e la navetta può fermarsi: si va subito al mare, a Punta del Hidalgo, oppure si resta tra i palazzi di La Laguna.",
-          "stops": [
-            { "link": "es-bus-laguna-anaga", "at": "09:15" },
-            { "block": "es-anaga-enigmi", "at": "10:00" },
-            { "link": "es-bus-laguna-anaga", "at": "13:50", "back": true },
-            { "link": "es-bus-laguna-hidalgo", "at": "15:00" },
-            { "block": "es-punta-hidalgo", "at": "15:45" },
+            { "link": "es-bus-laguna-santacruz", "at": "13:45", "back": true },
+            { "link": "es-bus-laguna-hidalgo", "at": "14:30" },
+            { "block": "es-punta-hidalgo", "at": "15:15" },
             { "link": "es-bus-laguna-hidalgo", "at": "18:20", "back": true }
           ]
         },
         {
-          "title": "Il giardino del re e il vecchio porto",
-          "art": "giardino",
+          "title": "Dal bosco di nuvole al giardino del re",
+          "art": "laurisilva",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere, e la navetta può fermarsi: si resta tra i palazzi di La Laguna e si prende la 103 per Puerto de la Cruz quando si vuole.",
           "stops": [
-            { "link": "es-bus-laguna-puerto", "at": "09:15" },
-            { "block": "es-giardino-botanico", "at": "11:00" },
-            { "block": "es-puerto-de-la-cruz", "at": "14:30" }
+            { "link": "es-bus-laguna-anaga", "at": "08:15" },
+            { "block": "es-anaga-enigmi", "at": "09:00" },
+            { "link": "es-bus-anaga-laguna", "at": "11:55" },
+            { "link": "es-bus-laguna-puerto", "at": "13:50" },
+            { "block": "es-giardino-botanico", "at": "15:15" }
           ]
         },
         {
           "title": "Il Teide, dal lato dei pini",
           "art": "teide",
           "base": "puerto-de-la-cruz",
-          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz e si scambia con il giorno del Drago o di La Orotava.",
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz e si scambia con il giorno del Drago.",
           "stops": [
             { "link": "es-bus-puerto-parador", "at": "09:30" },
             { "block": "es-roques-giro", "at": "11:30" },
@@ -1065,16 +1062,15 @@
             { "link": "es-bus-puerto-orotava", "at": "09:45" },
             { "block": "es-la-orotava", "at": "10:15" },
             { "link": "es-bus-puerto-orotava", "at": "13:10", "back": true },
-            { "link": "es-bus-laguna-puerto", "at": "15:30", "back": true }
+            { "link": "es-bus-laguna-puerto", "at": "14:40", "back": true }
           ]
         },
         {
-          "title": "La città modello, poi il volo",
-          "art": "balconi",
+          "title": "Ultima passeggiata, poi il volo",
+          "art": "arrivo",
           "base": null,
           "kind": "departure",
           "stops": [
-            { "block": "es-la-laguna", "at": "09:00" },
             { "link": "es-bus-aeroporto-laguna", "at": "12:00", "back": true }
           ]
         }
@@ -1113,6 +1109,16 @@
           ]
         },
         {
+          "title": "Le scogliere del Muro dell'Inferno",
+          "art": "scogliere",
+          "base": "los-cristianos",
+          "stops": [
+            { "link": "es-bus-cristianos-gigantes" },
+            { "block": "es-los-gigantes", "at": "11:15" },
+            { "link": "es-bus-cristianos-gigantes", "back": true }
+          ]
+        },
+        {
           "title": "Le balene, poi il paese del vento",
           "art": "balena",
           "base": "los-cristianos",
@@ -1122,16 +1128,6 @@
             { "link": "es-bus-cristianos-medano", "at": "14:00" },
             { "block": "es-el-medano", "at": "15:15" },
             { "link": "es-bus-cristianos-medano", "at": "17:20", "back": true }
-          ]
-        },
-        {
-          "title": "Le scogliere del Muro dell'Inferno",
-          "art": "scogliere",
-          "base": "los-cristianos",
-          "stops": [
-            { "link": "es-bus-cristianos-gigantes", "at": "09:30" },
-            { "block": "es-los-gigantes", "at": "11:15" },
-            { "link": "es-bus-cristianos-gigantes", "at": "14:30", "back": true }
           ]
         },
         {
@@ -1188,7 +1184,7 @@
             { "link": "es-bus-puerto-orotava", "at": "09:45" },
             { "block": "es-la-orotava", "at": "10:15" },
             { "link": "es-bus-puerto-orotava", "at": "13:10", "back": true },
-            { "link": "es-bus-laguna-puerto", "at": "15:30", "back": true }
+            { "link": "es-bus-laguna-puerto", "at": "14:40", "back": true }
           ]
         },
         {
@@ -1209,7 +1205,7 @@
           "stops": [
             { "link": "es-bus-laguna-anaga", "at": "09:15" },
             { "block": "es-anaga-sentidos", "at": "10:00" },
-            { "link": "es-bus-laguna-anaga", "at": "11:55", "back": true }
+            { "link": "es-bus-anaga-laguna", "at": "11:55" }
           ]
         },
         {
@@ -1217,9 +1213,9 @@
           "art": "nera",
           "base": "la-laguna",
           "stops": [
-            { "link": "es-bus-laguna-hidalgo", "at": "10:30" },
-            { "block": "es-punta-hidalgo", "at": "11:30" },
-            { "link": "es-bus-laguna-hidalgo", "at": "15:20", "back": true }
+            { "link": "es-bus-laguna-hidalgo", "at": "10:00" },
+            { "block": "es-punta-hidalgo", "at": "11:00" },
+            { "link": "es-bus-laguna-hidalgo", "at": "14:50", "back": true }
           ]
         },
         {
