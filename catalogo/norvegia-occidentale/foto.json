@@ -224,6 +224,30 @@
       "url": "https://commons.wikimedia.org/wiki/File:Skjervfossen.jpg",
       "w": 1024,
       "h": 686
+    },
+    "gamle-stavanger": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/6127913054",
+      "w": 1024,
+      "h": 691
+    },
+    "brekkefossen": {
+      "author": "mendhak",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/69135870@N00/31748069918",
+      "w": 1023,
+      "h": 389
+    },
+    "otternes": {
+      "author": "Rüdiger Stehn",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/rstehn/37073547812",
+      "w": 1024,
+      "h": 676
     }
   }
 }

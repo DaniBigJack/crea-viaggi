@@ -230,6 +230,157 @@
         "https://www.norwaysbest.com/en/things-to-do/bus-services"
       ],
       "checked_at": "2026-12-25"
+    },
+    {
+      "id": "no-bus-svg-stavanger",
+      "by": "bus",
+      "from": "SVG",
+      "to": "stavanger",
+      "both_ways": true,
+      "hours": 0.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Il prezzo non è stato trovato su una pagina ufficiale aperta: qui non è contato. In rete costa meno che a bordo.",
+      "operator": "Flybussen (Boreal)",
+      "text": "L'autobus dell'aeroporto va diretto alla stazione degli autobus e dei treni di Stavanger, in centro, in 25-30 minuti. Di giorno ce n'è uno ogni 20 minuti circa. Il biglietto si compra in rete o a bordo, con la carta.",
+      "warning": "La mattina presto, la sera tardi e nel fine settimana passa meno spesso, e la prima e l'ultima corsa qui non sono scritte: si guardano su flybussen.no. In alternativa ci sono i taxi, davanti al terminal.",
+      "sources": [
+        "https://www.fjordnorway.com/en/transport/airport-shuttle-flybussen-stavanger",
+        "https://www.avinor.no/en/airport/stavanger/info/to-and-from-the-airport/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "no-bus-stavanger-preikestolen",
+      "by": "bus",
+      "from": "stavanger",
+      "to": "bus-preikestolen",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "weather": true,
+      "cost_eur": 23.45,
+      "cost_note": "Da 498 NOK andata e ritorno con Pulpit Rock Tours, 550 NOK con Go Fjords (2026): qui è diviso in due.",
+      "book_ahead": true,
+      "operator": "Pulpit Rock Tours (Boreal)",
+      "text": "L'autobus porta in circa 50 minuti dalla stazione degli autobus di Stavanger all'inizio del sentiero, passando sotto il mare. Nel 2026 ce n'erano 6 al giorno a maggio e da metà settembre, 9 al giorno d'estate. Il biglietto si compra solo in rete, prima; il ritorno con la stessa compagnia vale fino a quattro giorni.",
+      "warning": "Gli orari del 2027 non sono ancora usciti: quelli di questa giornata sono un'idea, e si sceglie la corsa quando si prenota, su pulpitrock.no. Prima di salire a piedi si guarda l'ora dell'ultimo autobus. Se è tutto pieno c'è Go Fjords.",
+      "sources": [
+        "https://preikestolen365.com/how-to-get-to-preikestolen/",
+        "https://www.fjordnorway.com/en/transport/bus-to-preikestolen",
+        "https://www.fjordnorway.com/en/transport/preikestolen-express-bus",
+        "https://www.fjordnorway.com/en/inspiration/transport-to-preikestolen"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "no-kystbussen",
+      "by": "bus",
+      "from": "stavanger",
+      "to": "bergen",
+      "both_ways": true,
+      "hours": 5.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 18.74,
+      "cost_note": "Da 199 NOK a persona, traghetti e bagaglio compresi. Vicino alla partenza costa di più.",
+      "book_ahead": true,
+      "operator": "NOR-WAY, Kystbussen",
+      "text": "Il pullman della costa, da una stazione degli autobus all'altra: due traghetti, 22 e 40 minuti, in cui si scende a prendere aria e a mangiare qualcosa. Fino a 14 partenze al giorno, tutti i giorni. Le corse «Strake veien» ci mettono circa 4 ore e mezza, le altre 5 ore e 25.",
+      "warning": "Gli orari esatti si vedono solo sul sito, nor-way.no, quando si sceglie il giorno: l'ora scritta qui è un'idea. Da Stavanger si parte dalla corsia 4.",
+      "sources": [
+        "https://www.nor-way.no/en/routes/kystbussen/",
+        "https://www.fjordnorway.com/en/transport/kystbussen-stavanger-bergen",
+        "https://www.nor-way.no/kampanjer/raskere-reise-med-strake-veien-stavanger-bergen/",
+        "https://www.nor-way.no/kampanjer/lavpris-paa-kystbussen/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "no-bus-flam-otternes",
+      "by": "bus",
+      "from": "flam",
+      "to": "bus-otternes",
+      "both_ways": true,
+      "hours": 0.25,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "weather": false,
+      "cost_eur": 11.77,
+      "cost_note": "Da 125 NOK a persona. Si può anche andare a piedi, 4 chilometri lungo il fiordo.",
+      "operator": "Norway's best",
+      "text": "La navetta per Aurland parte dalla fermata A/B di Flåm e in cinque minuti è alla fermata di Otternes, sulla strada. Tutti i giorni, da maggio a settembre 2027, parte alle 9:30, 10:30, 12:30, 14:00 e altre volte. Verso Flåm ripassa alle 10:53, 12:53, 14:23 e più tardi. La fattoria è 500 metri più su.",
+      "warning": "L'ultimo pezzo a piedi è ripido. Alla fermata si arriva qualche minuto prima.",
+      "sources": [
+        "https://www.norwaysbest.com/en/flam/things-to-do/shuttlebus-flam-aurland",
+        "https://www.norwaysbest.com/en/things-to-do/bus-services"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "no-bus-bergen-steinsdal",
+      "by": "bus",
+      "from": "bergen",
+      "to": "bus-steinsdalsfossen",
+      "both_ways": true,
+      "hours": 1.5,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "weather": false,
+      "cost_eur": 7.34,
+      "cost_note": "78 NOK a tratta, due zone, con la tariffa Skyss di novembre 2026.",
+      "operator": "Skyss, linea 925",
+      "text": "La linea 925 va dalla stazione degli autobus di Bergen alla cascata e al paese di Norheimsund, sull'Hardangerfjord, in circa un'ora e mezza. Con l'orario 2026 c'è alle 8:55 e alle 11:55 tutti i giorni; dal 22 giugno al 9 agosto alle 8:25 e alle 11:25. Per tornare, da Norheimsund parte tutti i giorni alle 11:00 e alle 13:00, e più tardi.",
+      "warning": "L'orario dell'estate 2027 non è ancora uscito: prima di partire si guarda skyss.no. Se le ore sono cambiate si prende la corsa più vicina, oppure si resta a Bergen.",
+      "sources": [
+        "https://www.skyss.no/globalassets/reise/rutetabellar/buss/haustruter/hardanger-og-voss/925.pdf",
+        "https://www.skyss.no/contentassets/51f24999d84e4886bbdad67e04e201db/skyss_turistfolder2026.pdf",
+        "https://www.skyss.no/en/tickets-and-prices/prices/bus-light-rail-and--some-boat-connections/"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }

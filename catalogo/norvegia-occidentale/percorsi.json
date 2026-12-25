@@ -1425,6 +1425,382 @@
           ]
         }
       ]
+    },
+    {
+      "id": "no-stavanger-bergen-flam",
+      "name": "Dal Pulpito al fiordo stretto, senza auto",
+      "text": "Otto giorni in autobus, treno e battello, da maggio a settembre: le case bianche di Stavanger, la salita al Preikestolen, il pullman che prende due traghetti fino a Bergen e due notti in fondo al fiordo, a Flåm. Al costo vanno aggiunti l'autobus dall'aeroporto e il treno Bergen-Myrdal: i loro prezzi si vedono solo quando si prenota.",
+      "photo": "preikestolen",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "SVG",
+      "airport_out": "BGO",
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Arrivo a Stavanger",
+          "art": "arrivo",
+          "base": "stavanger",
+          "kind": "arrival",
+          "plan_b": "Se l'autobus dell'aeroporto non passa, davanti al terminal ci sono i taxi.",
+          "stops": [
+            {
+              "link": "no-bus-svg-stavanger",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Le case bianche sul porto",
+          "art": "arrivo",
+          "base": "stavanger",
+          "plan_b": "Se domani il tempo è brutto e oggi è bello, i due giorni si scambiano: oggi il Preikestolen, domani la città.",
+          "stops": [
+            {
+              "block": "no-gamle-stavanger",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "Sul Pulpito, sopra il Lysefjord",
+          "art": "preikestolen",
+          "base": "stavanger",
+          "plan_b": "Con vento forte, nebbia o temporali non si sale. Se è cattivo solo la mattina, si prende un autobus più tardi; altrimenti si resta a Stavanger, tra i caffè della via colorata e il museo delle scatolette.",
+          "stops": [
+            {
+              "link": "no-bus-stavanger-preikestolen",
+              "at": "09:30"
+            },
+            {
+              "block": "no-preikestolen-bus",
+              "at": "10:30"
+            },
+            {
+              "link": "no-bus-stavanger-preikestolen",
+              "at": "16:00",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Due traghetti fino a Bergen",
+          "art": "ryfylke",
+          "base": "bergen",
+          "kind": "transfer",
+          "plan_b": "Se il mare ferma i traghetti il pullman può tardare o saltare: ce ne sono fino a 14 al giorno, e si chiede di salire su quello dopo. Bryggen si può guardare anche tra tre giorni, quando si torna a Bergen.",
+          "stops": [
+            {
+              "link": "no-kystbussen",
+              "at": "10:00"
+            },
+            {
+              "block": "no-bryggen",
+              "at": "17:00"
+            }
+          ]
+        },
+        {
+          "title": "In treno fino in fondo al fiordo",
+          "art": "telemark",
+          "base": "flam",
+          "kind": "transfer",
+          "plan_b": "Se si perde la coincidenza a Myrdal, il treno dopo scende alle 13:24. Se la ferrovia di Flåm è ferma si scende a Voss: alle 13:00 un bus passa da Gudvangen e arriva a Flåm alle 14:25. Con la pioggia forte la passeggiata si salta: c'è il museo della ferrovia, gratis.",
+          "stops": [
+            {
+              "link": "no-treno-bergen-myrdal",
+              "at": "09:23"
+            },
+            {
+              "link": "no-treno-myrdal-flam",
+              "at": "12:06"
+            },
+            {
+              "block": "no-brekkefossen",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Il fiordo stretto e il belvedere",
+          "art": "naeroy",
+          "base": "flam",
+          "plan_b": "Se il battello del mattino è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Se le nuvole coprono Stegastein, o il bus non sale, si resta a Flåm: il museo della ferrovia è gratis, accanto alla stazione.",
+          "stops": [
+            {
+              "block": "no-naeroyfjord",
+              "at": "09:30"
+            },
+            {
+              "link": "no-bus-flam-stegastein",
+              "at": "15:00"
+            },
+            {
+              "block": "no-stegastein-bus",
+              "at": "15:30"
+            },
+            {
+              "link": "no-bus-flam-stegastein",
+              "at": "16:00",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Di nuovo a Bergen, vista dall'alto",
+          "art": "telemark",
+          "base": "bergen",
+          "kind": "transfer",
+          "plan_b": "Chi vuole una mattina lenta sale con il treno delle 13:30: a Bergen si arriva alle 16:54. Se la ferrovia è ferma, alle 16:45 parte il bus per Voss, e da lì il treno delle 19:14 arriva a Bergen alle 20:38.",
+          "stops": [
+            {
+              "link": "no-treno-myrdal-flam",
+              "at": "08:20",
+              "back": true
+            },
+            {
+              "link": "no-treno-bergen-myrdal",
+              "at": "09:28",
+              "back": true
+            },
+            {
+              "block": "no-floyen",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Ultima passeggiata, poi il volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Se il tram è fermo per lavori ci sono gli autobus sostitutivi, oppure Flybussen dalla stazione degli autobus: circa 20 minuti.",
+          "stops": [
+            {
+              "link": "no-tram-bgo-bergen",
+              "at": "12:00",
+              "back": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-fiordi-senza-fretta",
+      "name": "Fiordi senza auto e senza fretta",
+      "text": "Dieci giorni in autobus, treno e battello, da maggio a settembre: Stavanger e il Preikestolen, Bergen con la cascata dietro cui si cammina, e tre notti a Flåm, per aspettare il cielo giusto sul fiordo. Al costo vanno aggiunti l'autobus dall'aeroporto, il treno Bergen-Myrdal e la visita a Otternes: i loro prezzi non sono pubblicati.",
+      "photo": "naeroyfjord",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "SVG",
+      "airport_out": "BGO",
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Arrivo a Stavanger",
+          "art": "arrivo",
+          "base": "stavanger",
+          "kind": "arrival",
+          "plan_b": "Se l'autobus dell'aeroporto non passa, davanti al terminal ci sono i taxi.",
+          "stops": [
+            {
+              "link": "no-bus-svg-stavanger",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Le case bianche sul porto",
+          "art": "arrivo",
+          "base": "stavanger",
+          "plan_b": "Se domani il tempo è brutto e oggi è bello, i due giorni si scambiano: oggi il Preikestolen, domani la città.",
+          "stops": [
+            {
+              "block": "no-gamle-stavanger",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "Sul Pulpito, sopra il Lysefjord",
+          "art": "preikestolen",
+          "base": "stavanger",
+          "plan_b": "Con vento forte, nebbia o temporali non si sale. Se è cattivo solo la mattina, si prende un autobus più tardi; altrimenti si resta a Stavanger, tra i caffè della via colorata e il museo delle scatolette.",
+          "stops": [
+            {
+              "link": "no-bus-stavanger-preikestolen",
+              "at": "09:30"
+            },
+            {
+              "block": "no-preikestolen-bus",
+              "at": "10:30"
+            },
+            {
+              "link": "no-bus-stavanger-preikestolen",
+              "at": "16:00",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Due traghetti fino a Bergen",
+          "art": "ryfylke",
+          "base": "bergen",
+          "kind": "transfer",
+          "plan_b": "Se il mare ferma i traghetti il pullman può tardare o saltare: ce ne sono fino a 14 al giorno, e si chiede di salire su quello dopo. Bryggen si può guardare anche domani, tornando dalla cascata.",
+          "stops": [
+            {
+              "link": "no-kystbussen",
+              "at": "10:00"
+            },
+            {
+              "block": "no-bryggen",
+              "at": "17:00"
+            }
+          ]
+        },
+        {
+          "title": "Dietro la cascata, poi sopra i tetti",
+          "art": "cascatais",
+          "base": "bergen",
+          "plan_b": "Se l'autobus per la cascata ha cambiato orario si prende la corsa più vicina. Con la pioggia forte si resta a Bergen: la cascata è più bella ancora con tanta acqua, ma la strada è lunga. Fløyen aspetta che si alzino le nuvole.",
+          "stops": [
+            {
+              "link": "no-bus-bergen-steinsdal",
+              "at": "08:55"
+            },
+            {
+              "block": "no-steinsdalsfossen",
+              "at": "10:30"
+            },
+            {
+              "link": "no-bus-bergen-steinsdal",
+              "at": "13:00",
+              "back": true
+            },
+            {
+              "block": "no-floyen",
+              "at": "16:30"
+            }
+          ]
+        },
+        {
+          "title": "In treno fino in fondo al fiordo",
+          "art": "telemark",
+          "base": "flam",
+          "kind": "transfer",
+          "plan_b": "Se si perde la coincidenza a Myrdal, il treno dopo scende alle 13:24. Se la ferrovia di Flåm è ferma si scende a Voss: alle 13:00 un bus passa da Gudvangen e arriva a Flåm alle 14:25. Con la pioggia forte la passeggiata si salta: c'è il museo della ferrovia, gratis.",
+          "stops": [
+            {
+              "link": "no-treno-bergen-myrdal",
+              "at": "09:23"
+            },
+            {
+              "link": "no-treno-myrdal-flam",
+              "at": "12:06"
+            },
+            {
+              "block": "no-brekkefossen",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "Il fiordo stretto e il belvedere",
+          "art": "naeroy",
+          "base": "flam",
+          "plan_b": "Se il battello del mattino è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Se le nuvole coprono Stegastein, o il bus non sale, si resta a Flåm: il museo della ferrovia è gratis, accanto alla stazione.",
+          "stops": [
+            {
+              "block": "no-naeroyfjord",
+              "at": "09:30"
+            },
+            {
+              "link": "no-bus-flam-stegastein",
+              "at": "15:00"
+            },
+            {
+              "block": "no-stegastein-bus",
+              "at": "15:30"
+            },
+            {
+              "link": "no-bus-flam-stegastein",
+              "at": "16:00",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Una mattina di trecento anni fa",
+          "art": "dovre",
+          "base": "flam",
+          "plan_b": "È il giorno di riserva: se ieri il battello non è partito, o Stegastein era nelle nuvole, ci si va oggi. Se la visita di Otternes non c'è, si va lo stesso a guardare il fiordo da lassù, o si prende la navetta fino ad Aurland.",
+          "stops": [
+            {
+              "link": "no-bus-flam-otternes",
+              "at": "10:30"
+            },
+            {
+              "block": "no-otternes",
+              "at": "11:00"
+            },
+            {
+              "link": "no-bus-flam-otternes",
+              "at": "12:53",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Di nuovo su in treno, fino a Bergen",
+          "art": "telemark",
+          "base": "bergen",
+          "kind": "transfer",
+          "plan_b": "Se il treno delle 13:30 è pieno c'è quello delle 14:45. Se la ferrovia è ferma, alle 16:45 parte il bus per Voss, e da lì il treno delle 19:14 arriva a Bergen alle 20:38.",
+          "stops": [
+            {
+              "link": "no-treno-myrdal-flam",
+              "at": "13:30",
+              "back": true
+            },
+            {
+              "link": "no-treno-bergen-myrdal",
+              "at": "14:38",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Ultima passeggiata, poi il volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Se il tram è fermo per lavori ci sono gli autobus sostitutivi, oppure Flybussen dalla stazione degli autobus: circa 20 minuti.",
+          "stops": [
+            {
+              "link": "no-tram-bgo-bergen",
+              "at": "12:00",
+              "back": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

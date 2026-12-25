@@ -135,6 +135,18 @@
     "aksla": [
       "arrivo",
       1
+    ],
+    "gamle-stavanger": [
+      "arrivo",
+      1
+    ],
+    "brekkefossen": [
+      "cascatais",
+      0
+    ],
+    "otternes": [
+      "dovre",
+      0
     ]
   },
   "chapters": {
@@ -310,6 +322,24 @@
       "t": "La città rinata dal fuoco",
       "s": "Nel gennaio del 1904 un incendio cominciato di notte distrusse quasi tutto il centro di Ålesund. La città fu ricostruita in pochi anni, in pietra e nello stile che andava di moda allora, l'Art Nouveau: per questo ha torrette, fiori e facce scolpite sui muri. Dall'Aksla si vede tutta, con il mare intorno.",
       "f": "I gradini per salire sono 418 e partono dal parco della città.",
+      "checked": true
+    },
+    "gamle-stavanger": {
+      "t": "Le case che viaggiavano",
+      "s": "Una volta, in Norvegia, chi cambiava paese poteva portarsi dietro la casa. Le pareti erano di tronchi incastrati: si smontavano, si caricavano e si rimontavano dall'altra parte. Diverse case della vecchia Stavanger sono arrivate così. Oggi sono 173, quasi tutte bianche, e dentro ci vive ancora qualcuno.",
+      "f": "In città le etichette delle scatolette si chiamano iddis: hanno dato il nome al museo.",
+      "checked": true
+    },
+    "brekkefossen": {
+      "t": "Gradini arrivati dal Nepal",
+      "s": "Il sentiero per Brekkefossen è ripido e pieno di sassi. Per renderlo più facile sono venuti gli sherpa, i costruttori di sentieri del Nepal: nella primavera del 2020 la scala di pietra era finita. Adesso in cima si arriva con calma: da un lato la cascata, dall'altro Flåm che sembra un plastico, e in fondo il fiordo.",
+      "f": "In tutto sono 5 chilometri, andata e ritorno dal paese, con 155 metri di salita.",
+      "checked": true
+    },
+    "otternes": {
+      "t": "Un paese in una fattoria sola",
+      "s": "A Otternes non c'è una casa sola, ma un piccolo paese: ventisei edifici di legno, tra case e fienili, uno accanto all'altro sopra il fiordo. Le famiglie di contadini ci hanno vissuto e lavorato per generazioni. Oggi ci si cammina in mezzo, e chi guida la visita ha una storia per ogni porta.",
+      "f": "Gli edifici più vecchi sono del Settecento.",
       "checked": true
     }
   }

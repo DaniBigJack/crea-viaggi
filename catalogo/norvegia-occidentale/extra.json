@@ -264,6 +264,61 @@
       "a": 1,
       "x": "650 metri, e la passerella esce dalla montagna per 30.",
       "block": "no-stegastein-bus"
+    },
+    {
+      "q": "Che cosa facevano una volta i norvegesi quando cambiavano paese?",
+      "o": [
+        "Bruciavano la casa",
+        "Smontavano la casa e la portavano via",
+        "Dipingevano la casa di rosso"
+      ],
+      "a": 1,
+      "x": "Le case erano di tronchi incastrati: diverse, nella vecchia Stavanger, sono arrivate così.",
+      "block": "no-gamle-stavanger"
+    },
+    {
+      "q": "Che cos'è un «iddis», a Stavanger?",
+      "o": [
+        "L'etichetta di una scatoletta",
+        "Un dolce",
+        "Un vento del mare"
+      ],
+      "a": 0,
+      "x": "È l'etichetta delle scatolette di sardine. C'è un museo, in mezzo alla città vecchia.",
+      "block": "no-gamle-stavanger"
+    },
+    {
+      "q": "Quanto è alto il Pulpito sopra il Lysefjord?",
+      "o": [
+        "204 metri",
+        "604 metri",
+        "1.004 metri"
+      ],
+      "a": 1,
+      "x": "604 metri, a picco sull'acqua. In cima non ci sono parapetti.",
+      "block": "no-preikestolen-bus"
+    },
+    {
+      "q": "Chi ha posato i gradini di pietra di Brekkefossen?",
+      "o": [
+        "I Vichinghi",
+        "Gli sherpa del Nepal",
+        "I ferrovieri di Flåm"
+      ],
+      "a": 1,
+      "x": "Gli sherpa: hanno finito nella primavera del 2020.",
+      "block": "no-brekkefossen"
+    },
+    {
+      "q": "Quante case ha la fattoria di Otternes?",
+      "o": [
+        "6",
+        "26",
+        "126"
+      ],
+      "a": 1,
+      "x": "26, strette una all'altra sopra l'Aurlandsfjord.",
+      "block": "no-otternes"
     }
   ],
   "facts": [
@@ -354,6 +409,22 @@
     {
       "block": "no-floyen",
       "text": "Bergen sta tra il mare e sette montagne: molti abitanti cominciano la giornata con una salita a piedi."
+    },
+    {
+      "block": "no-gamle-stavanger",
+      "text": "A Stavanger ci sono circa 8.000 case di legno. La via più colorata, Øvre Holmegate, è nata da un'idea di un parrucchiere."
+    },
+    {
+      "block": "no-preikestolen-bus",
+      "text": "L'autobus per il Preikestolen passa sotto il mare: la galleria del Ryfylke è lunga 14,4 chilometri e scende fino a 292 metri sotto l'acqua."
+    },
+    {
+      "block": "no-brekkefossen",
+      "text": "Gli sherpa del Nepal hanno costruito i gradini di Brekkefossen, quelli del Preikestolen e i 1.333 dell'Ulriken, la montagna più alta di Bergen."
+    },
+    {
+      "block": "no-otternes",
+      "text": "Otternes è il gruppo di case contadine storiche più grande della Norvegia occidentale."
     }
   ],
   "missions": [
@@ -436,6 +507,22 @@
     {
       "block": "no-floyen",
       "solo": "Dalla terrazza di Fløyen trova il tetto del vostro albergo e fotografalo."
+    },
+    {
+      "block": "no-gamle-stavanger",
+      "solo": "Trova la porta più colorata della vecchia Stavanger e fotografala dalla strada."
+    },
+    {
+      "block": "no-preikestolen-bus",
+      "team": "Foto di gruppo sul Pulpito, seduti e lontani dal bordo."
+    },
+    {
+      "block": "no-brekkefossen",
+      "team": "Foto di gruppo sul prato davanti a Brekkefossen, con Flåm alle spalle."
+    },
+    {
+      "block": "no-otternes",
+      "solo": "Trova a Otternes la casa più piccola e fotografala con il fiordo dietro."
     },
     {
       "block": null,

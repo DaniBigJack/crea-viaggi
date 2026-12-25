@@ -153,6 +153,42 @@
   ],
   "bases": [
     {
+      "id": "stavanger",
+      "name": "Stavanger",
+      "ll": [
+        58.9695,
+        5.7331
+      ],
+      "bed": {
+        "eur": [
+          159,
+          169
+        ],
+        "sources": [
+          "https://staynorge.com/blogg/hotell-stavanger-sentrum-guide/"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "sleep": {
+        "area": "Centro, tra il porto e la stazione",
+        "why": "La stazione degli autobus è a pochi minuti a piedi: da lì partono l'autobus per il Preikestolen, quello per l'aeroporto e il pullman per Bergen. Anche la città vecchia è a piedi.",
+        "avoid": null,
+        "parking": null,
+        "busy": [
+          6,
+          7,
+          8
+        ],
+        "search": "Stavanger, Norvegia",
+        "sources": [
+          "https://www.fjordnorway.com/en/transport/bus-to-preikestolen",
+          "https://www.fjordnorway.com/en/transport/airport-shuttle-flybussen-stavanger",
+          "https://www.lifeinnorway.net/where-to-stay-in-stavanger/"
+        ],
+        "checked_at": "2026-12-25"
+      }
+    },
+    {
       "id": "jorpeland",
       "name": "Jørpeland",
       "ll": [
@@ -393,6 +429,33 @@
       "ll": [
         60.9083,
         7.2127
+      ]
+    },
+    {
+      "id": "bus-steinsdalsfossen",
+      "name": "Fermata di Steinsdalsfossen",
+      "kind": "station",
+      "ll": [
+        60.3702,
+        6.1081
+      ]
+    },
+    {
+      "id": "bus-otternes",
+      "name": "Fermata di Otternes",
+      "kind": "station",
+      "ll": [
+        60.8752,
+        7.1444
+      ]
+    },
+    {
+      "id": "bus-preikestolen",
+      "name": "Inizio del sentiero del Preikestolen",
+      "kind": "station",
+      "ll": [
+        58.991,
+        6.1382
       ]
     }
   ],

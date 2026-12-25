@@ -1099,6 +1099,176 @@
       "open": "light",
       "cost_note": "Il belvedere è gratuito: si paga il bus da Flåm.",
       "warning": "Il bus aspetta 20-30 minuti e poi riparte. Con le nuvole basse non si vede niente: se la prenotazione lo permette si cambia ora."
+    },
+    {
+      "id": "no-gamle-stavanger",
+      "destination": "norvegia-occidentale",
+      "base": "stavanger",
+      "name": "La vecchia Stavanger",
+      "category": "citta",
+      "ll": [
+        58.9727,
+        5.7253
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "text": "Accanto al porto, 173 case di legno, quasi tutte piccole e bianche, tra vicoli di ciottoli e rose. Diverse sono arrivate da altri posti, smontate tronco per tronco. In mezzo c'è il museo delle scatolette di sardine. Dall'altra parte del porto, Øvre Holmegate è la via con una casa di ogni colore.",
+      "warning": "In queste case ci vive gente: si guarda da fuori, senza entrare nei giardini.",
+      "photo": "gamle-stavanger",
+      "art": "arrivo",
+      "chapter": "gamle-stavanger",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/old-stavanger",
+        "https://www.fjordnorway.com/en/see-and-do/ovre-holmegate---the-colourful-street",
+        "https://www.fjordnorway.com/en/see-and-do/iddis-the-norwegian-printing-museum-and-the-norwegian-canning-museum"
+      ],
+      "checked_at": "2026-12-25",
+      "car_free": true
+    },
+    {
+      "id": "no-preikestolen-bus",
+      "destination": "norvegia-occidentale",
+      "base": "stavanger",
+      "name": "Preikestolen, con l'autobus",
+      "category": "escursione",
+      "ll": [
+        58.991,
+        6.1382
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 5,
+      "difficulty": 3,
+      "wild": 3,
+      "cost_eur": 0,
+      "cost_note": "Il sentiero è gratuito: si paga l'autobus.",
+      "optional": true,
+      "weather": true,
+      "warning": "In cima non ci sono parapetti: si resta lontani dal bordo. Con vento forte, nebbia o temporali non si sale. Dopo la pioggia la roccia è scivolosa: scarponi, giacca, cibo e acqua. Sul sentiero non ci sono bagni.",
+      "walk": {
+        "km": 8,
+        "up_m": 500,
+        "hours": 4
+      },
+      "text": "Il Pulpito: una terrazza di roccia quasi piatta, 604 metri a picco sul Lysefjord. L'autobus lascia dove comincia il sentiero: 4 chilometri a tratta, su gradini di pietra e passerelle, circa 2 ore a salire e 2 a scendere. In mezzo c'è tutto il tempo per un panino con vista.",
+      "photo": "preikestolen",
+      "art": "preikestolen",
+      "chapter": "preikestolen",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/preikestolen",
+        "https://preikestolen365.com/how-to-get-to-preikestolen/",
+        "https://www.fjordnorway.com/en/inspiration/transport-to-preikestolen"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light",
+      "alternative": "Si resta a Stavanger, tra i caffè della via colorata, Øvre Holmegate, e il museo delle scatolette di sardine."
+    },
+    {
+      "id": "no-brekkefossen",
+      "destination": "norvegia-occidentale",
+      "base": "flam",
+      "name": "La cascata Brekkefossen",
+      "category": "escursione",
+      "ll": [
+        60.8521,
+        7.1007
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 2,
+      "difficulty": 2,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": true,
+      "alternative": "Una passeggiata in piano sul molo di Flåm, tra il fiordo e il museo della ferrovia, che è gratis.",
+      "weather": true,
+      "open": "light",
+      "walk": {
+        "km": 5,
+        "up_m": 155,
+        "hours": 1.75
+      },
+      "warning": "I gradini sono ripidi e, dopo la pioggia, scivolosi: scarpe con la suola buona.",
+      "text": "Una passeggiata da Flåm, senza guida: un chilometro e mezzo in piano lungo il fiume, poi gradini di pietra posati dagli sherpa del Nepal nel 2020. In una mezz'ora di salita si arriva a un prato davanti alla cascata, con tutto il paese e il fiordo sotto. È bella anche la sera.",
+      "photo": "brekkefossen",
+      "art": "cascatais",
+      "chapter": "brekkefossen",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/brekkefossen-waterfall-hike",
+        "https://www.norwaysbest.com/en/inspiration/hidden-gems-in-flam-and-myrkdalen",
+        "https://www.vy.no/en/train/routes/the-flam-railway"
+      ],
+      "checked_at": "2026-12-25",
+      "car_free": true
+    },
+    {
+      "id": "no-otternes",
+      "destination": "norvegia-occidentale",
+      "base": "flam",
+      "name": "Otternes, la fattoria sopra il fiordo",
+      "category": "storia",
+      "ll": [
+        60.8755,
+        7.149
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": null,
+      "cost_note": "Il prezzo della visita guidata non è scritto sulla pagina ufficiale: qui non è contato.",
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "La visita guidata, in inglese, è alle 11:00, 14:00 e 16:00: la pagina non dice in quali mesi, quindi si controlla prima. Ci sono anche un piccolo bar e i bagni.",
+      "text": "Ventisei case di legno strette una all'altra su una terrazza sopra l'Aurlandsfjord: le più vecchie sono del Settecento. Tra le case e i fienili ci hanno vissuto e lavorato famiglie di contadini, per generazioni. La visita dura circa un'ora, poi ci si siede sull'erba con il fiordo davanti.",
+      "photo": "otternes",
+      "art": "dovre",
+      "chapter": "otternes",
+      "level": "researched",
+      "sources": [
+        "https://www.norwaysbest.com/en/flam/things-to-do/historical-farm-tour-at-otternes",
+        "https://www.norwaysbest.com/en/inspiration/hidden-gems-in-flam-and-myrkdalen"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }
