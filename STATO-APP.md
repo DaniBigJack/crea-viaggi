@@ -21,6 +21,7 @@ A static site, no framework: HTML, CSS and JavaScript, published by GitHub Pages
 |---|---|---|
 | «Su misura»: one or two places of a trip swapped for others, chosen by tapping what people like | `SU_MISURA` in `config.js` (`'regole'` = free, without AI; an address = the AI) | More spare places in the catalogue, then Daniele. `servizio/README.md`, chapter 1 |
 | Links with a commission (car, tickets, eSIM) | rows of `PARTNER` in `config.js` | Daniele: "leave out the booking links for now". Chapter 12 |
+| Stay22: hotels with a commission, in place of Google Hotels | row `hotel` of `PARTNER` in `config.js`: the address is ready in the comment above | An address that is not GitHub Pages, Daniele's account, the lawyer, the privacy page. Chapter 12 |
 | Pages for Google | `pagine` in `strumenti/sito.json` | Daniele's own name, bought when the app is finished. `TRASLOCO.md` |
 | Moving to another address | `SITO_NUOVO` in the settings of GitHub | Daniele's own name, bought when the app is finished. `TRASLOCO.md` |
 
@@ -54,6 +55,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 | Wrong on a closing day, a holiday or in another time zone | `riordina()` and `fuso()` in `voli.js`, `periodi()` in `componi.js` | `prova-voli`, `prova-componi` | 5 |
 | Programma, Mappa, Scopri, Giochi, Info, SOS | `app.js`, `app.css` | `prova-pagine` | 6, 7 |
 | The drawn map: a name missing, a stop outside | `cartina.js`, `mappa.js` of the destination | `prova-pagine`, `prova-componi` | 18 |
+| A saved hotel missing, or "Naviga" goes to the wrong place | `alloggi.js`; Safari may have deleted it, or it was saved in Safari and not in the icon | `prova-componi`, `prova-pagine alloggio` | 8 |
 | Ticks or stamps lost | `archivio.js`, `riporta()` in `viaggi.js` | `prova-componi` | 6 |
 | Weather | `app.js`; the service is `api.met.no` | `prova-pagine` | 7 |
 | The interactive map | `app.js`, `vendor/maplibre…`; the service is `tiles.openfreemap.org`. Without it the drawn map stays | `prova-pagine` | 6 |
@@ -73,7 +75,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 The steps are in `LAVORO.md`. For this app:
 
 - **See it:** any static server in the folder (`python3 -m http.server 8766`, or `strumenti/server.ps1`), then `http://localhost:8766/`. The example is `?t=albania-sud`. A trip without the database: `?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5` (destination, route, date, answers).
-- **Tests** (`node strumenti/prova-….js`, all with exit code 1 when something fails): `abbina`, `costi`, `vecchi`, `scambi` a few seconds each; `componi` about a minute; `voli` some minutes, so in parts at the same time (the text after the name says which routes: `'^(al|hr|is|tr)-'`, `'^(ma|cr)-'`, `'^(nz|jp|es)-'`, `'^(fi-|no-(lofoten|grande-nord|tromso))'`, `'^(mx-|pl-|no-(?!lofoten|grande-nord|tromso))'`; a new destination must be in one of them). `pagine`, `google` and `trasloco` need Playwright, half a minute each. `regole` only when the database rules change (chapter 9).
+- **Tests** (`node strumenti/prova-….js`, all with exit code 1 when something fails): `abbina`, `costi`, `vecchi`, `scambi` a few seconds each; `componi` about a minute; `voli` some minutes, so in parts at the same time (the text after the name says which routes: `'^(al|hr|is|tr)-'`, `'^(ma|cr)-'`, `'^(nz|jp|es)-'`, `'^(fi-|no-(lofoten|grande-nord|tromso))'`, `'^(mx-|pl-|no-(?!lofoten|grande-nord|tromso))'`; a new destination must be in one of them). `pagine`, `google` and `trasloco` need Playwright, half a minute each (`prova-pagine.js alloggio` opens only the pages with that word in the title: for working, not for publishing). `trasloco` sees only files that git knows: `git add` a new one first. `regole` only when the database rules change (chapter 9).
 - `prova-componi` and `prova-voli` have a speed check: if only that one fails, run it again alone. The same for `prova-trasloco`, which waits for real pages.
 - Look at what you changed at 390 x 844, 320 and 1440 px, light and dark.
 
@@ -105,6 +107,7 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 
 ## Last changes
 
+- 25 December 2026, night: **saved hotels** (chapter 8). People keep name, address and booking code of each hotel on their phone, and "Naviga" takes them there. Three sentences of the privacy page changed. Stay22 is ready and off (chapter 12).
 - 25 December 2026, from the Tenerife trips by bus: a ride of 0 euros without a car on board says what its note says ("compreso nella tessera…"), not "gratis"; the cost line says "Mezzi pubblici, con la tessera" there; a new drawing `falesie`, the cliffs without puffins, for places outside the far north; the app reads `runs` and `runs_back` on a ride, the first and last departure of the day, and says "l'ultimo è alle 21:40" instead of "non sappiamo" (chapter 4). No ride has these keys yet: format and validator first.
 - 25 December 2026: the app reads the closing keys on a link too (a bus that does not run on 25 December). It changes the order of the days, or says it and offers another day of arrival (chapter 5). The catalogue has no such key yet: the overview chat adds the format, then the dates.
 - 25 December 2026: a train or bus to book, there and back on the same day, is two rows with a tick each in "Che cosa prenotare" (before, one tick for both). `prova-pagine` looks for its own answers in the catalogue of the day to try "Solo viaggi senza auto", so a new destination does not turn it red. The trip page no longer says "Chiuso il 25 dicembre" to people who leave in May.

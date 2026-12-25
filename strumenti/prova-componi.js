@@ -1,5 +1,5 @@
 // Prove dei viaggi creati: indirizzo, date, composizione di ogni percorso del catalogo. Uso: node strumenti/prova-componi.js (dopo build.ps1)
-const fs = require('fs'), path = require('path'), A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js');
+const fs = require('fs'), path = require('path'), A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js'), Z = require('../alloggi.js');
 const dir = path.join(__dirname, '..', 'catalogo'), leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 let ok = 0, ko = 0;
 const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto)?.slice(0, 600))); };
@@ -51,6 +51,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
           sbaglia(t.scopri.every(s => s.cr.a && s.cr.l && s.cr.lu && s.cr.u && fs.existsSync(path.join(dir, d, 'img', s.k + '.jpg'))), 'foto o crediti');
           sbaglia(t.scopri.some(s => s.k === t.copertina), 'copertina'); sbaglia(t.quiz.length >= 5, 'quiz corto ' + t.quiz.length);
           sbaglia(new Set(t.todo.map(q => q[0])).size === t.todo.length, 'todo doppi');
+          const soste = Z.soste(t.days); sbaglia(soste.map(q => `notte-${q.i} Dormire ${A.prepA(q.base)} ${q.base}`).join() === t.todo.filter(q => /^notte-/.test(q[0])).map(q => q[0] + ' ' + q[1]).join() && soste.every(q => q.a === C.piu(q.da, q.fine - q.i)), 'alloggi: le soste non sono quelle da prenotare');
           sbaglia(t.scopri.every(s => !t.libro.capitoli[s.k] || t.libro.tavole[s.k]), 'tavole');
         }
       }
@@ -136,6 +137,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  ogni ricerca accesa è nella pagina della privacy', TIPI.every(k => !casa.PARTNER[k].attivo || privacy.includes(`P.${k}.attivo &&`)));
   const dormi = { hotel: { ...casa.PARTNER.hotel, attivo: true } };
   prova('  Google Hotel, anche da spento: l\'indirizzo provato da Daniele', primoLink('hotel', { ...pieno, cerca: 'Reykjavik', arrivo: '2027-06-12', partenza: '2027-06-14' }, dormi).url === 'https://www.google.com/travel/search?q=hotels%20in%20Reykjavik%202027-06-12%20to%202027-06-14&hl=it&curr=EUR', primoLink('hotel', pieno, dormi));
+  const S22 = fs.readFileSync(path.join(__dirname, '..', 'config.js'), 'utf8').match(/'(https:\/\/www\.stay22\.com\/[^']+)'/)[1], s22 = riga(S22.replace('CODICE', 'prova')), s22L = P.links('hotel', { ...pieno, cerca: 'Vík í Mýrdal, Islanda', arrivo: '2027-06-12', partenza: '2027-06-14' }, s22);
+  prova('  Stay22, pronto e spento: l\'indirizzo del suo manuale, con la commissione detta accanto', s22L[0]?.url === 'https://www.stay22.com/allez/roam?aid=prova&address=V%C3%ADk%20%C3%AD%20M%C3%BDrdal%2C%20Islanda&checkin=2027-06-12&checkout=2027-06-14' && P.spiega('hotel', pieno, s22L, s22) === 'Prova. ' + P.NOTA && !JSON.stringify(casa.PARTNER).includes('stay22'), s22L);
   prova('  senza città: il modello che non la chiede, o niente', primoLink('volo', { ...pieno, da: undefined }, riga(VO)) === null && primoLink('volo', { ...pieno, da: undefined }, riga([VO, 'https://voli.example/s?a={a}'])).url === 'https://voli.example/s?a=KEF');
   prova('  ogni città da cui si parte ha il suo codice', Object.keys(A.CITTA).every(c => /^[A-Z]{3}$/.test(A.CODICI[c])) && new Set(Object.values(A.CODICI)).size === Object.keys(A.CITTA).length && Object.keys(A.CODICI).length === Object.keys(A.CITTA).length, A.CODICI);
 
@@ -301,6 +304,20 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const suo = pari.days[2].d; ferma.closed_dates = [`${C.piu(suo, -1).slice(5)}/${suo.slice(5)}`]; const inData = C.componi('prova', V.pulito(vIs), isl), dopo = C.componi('prova', V.pulito({ ...vIs, start: C.piu(vIs.start, 20) }), isl), ora = tap(inData), dentroIl = ora.d >= C.piu(suo, -1) && ora.d <= suo;
   prova('una tappa chiusa in certe date: si sposta o si dice, venti giorni dopo non se ne parla', inData.chiusure.frasi.length && (dentroIl ? /^Dal(l')? ?\d.* è chiuso: in questa data non si può visitare/.test(ora.avv) : /Chiuso dal/.test(ora.info) && inData.chiusure.restano === 0) && !dopo.chiusure && !/[Cc]hiuso/.test(tap(dopo).info), [inData.chiusure, ora, tap(dopo).info]);
   delete ferma.closed_dates;
+
+  // Gli alloggi salvati (alloggi.js) seguono il posto e le notti
+  {
+    const isola = C.componi('X', V.pulito({ ...vIs, persone: 2 }), isl), S = Z.soste(isola.days), salvati = S.map((s, i) => ({ id: s.da, nome: 'Casa ' + i, indirizzo: '', codice: 'C' + i, dove: s.base, da: s.da, a: s.a }));
+    const nomi = L => L.map(s => (s.x ? s.x.nome : '-') + (s.diverso ? '!' : '')).join(), giusti = Z.abbina(S, salvati);
+    prova('alloggi salvati: ognuno sotto la sua sosta', S.length > 4 && nomi(giusti.soste) === salvati.map(x => x.nome).join() && !giusti.restano.length && !Z.abbina(S, []).soste.some(s => s.x), nomi(giusti.soste));
+    const D = (base, g) => ({ base, d: '2027-06-' + g }), prima = Z.soste([D('A', 10), D('A', 11), D('B', 12), D('A', 13), D('', 14)]), L = prima.map((s, i) => ({ id: s.da, nome: String(i), dove: s.base, da: s.da, a: s.a })), con = (...g) => { const r = Z.abbina(Z.soste(g), L); return nomi(r.soste) + ' | ' + r.restano.map(({ x, s }) => x.nome + (s ? '>' + s.da.slice(8) : '')).join(); };
+    prova('  un giorno in più all\'inizio, una notte tolta, un posto che non c\'è più: niente si perde e niente finisce sotto un altro posto', JSON.stringify([con(D('A', 10), D('A', 11), D('B', 12), D('A', 13)), con(D('A', '09'), D('A', 10), D('A', 11), D('B', 12), D('A', 13)), con(D('A', 11), D('B', 12), D('A', 13)), con(D('A', 10), D('A', 11), D('C', 12), D('A', 13)), con(D('A', 20), D('B', 21))]) === JSON.stringify(['0,1,2 | ', '0!,1,2 | ', '0!,1,2 | ', '0,-,2 | 1', '-,- | 0>20,1>21,2']), con(D('A', '09'), D('A', 10), D('A', 11), D('B', 12), D('A', 13)));
+    prova('  una notte "in viaggio" divide due soste nello stesso posto', Z.soste([D('A', 30), D(undefined, 30), D('A', 30)]).length === 2 && Z.soste([D('A', 30)])[0].a === '2027-07-01');
+    const g = (nome, indirizzo, base = 'Vík', paese = 'Islanda') => Z.cerca(Z.pulito({ nome, indirizzo }), base, paese);
+    prova('  a Google Maps: l\'indirizzo com\'è se dice già la città o sono coordinate, se no con il posto e il Paese', JSON.stringify([g('Hotel Prova', 'Klettsvegur 1, 870 Vík'), g('Hotel Prova', '63.4187, -19.0065'), g('Hotel Prova', 'Klettsvegur 1'), g('Hotel Prova Vík', ''), g('Casa', '', 'Keflavík (aeroporto)'), g('Casa', '', 'Aoraki / Mount Cook', null)]) === JSON.stringify(['Klettsvegur 1, 870 Vík', '63.4187, -19.0065', 'Klettsvegur 1, Vík, Islanda', 'Hotel Prova Vík, Islanda', 'Casa, Keflavík, Islanda', 'Casa, Aoraki Mount Cook']), g('Hotel Prova Vík', ''));
+    const strano = Z.pulito({ nome: '  <b>Da "Nino"</b>\n`x`\\ ', indirizzo: 'x'.repeat(500), codice: undefined, altro: 1 });
+    prova('  il testo salvato non ha i segni che trasloco.js lascerebbe indietro', strano.nome === "b Da 'Nino' /b 'x'" && strano.indirizzo.length === 160 && strano.codice === '' && Object.keys(strano).join() === 'nome,indirizzo,codice', strano);
+  }
 
   // Chi ha creato il viaggio cambia i dettagli: quello che si è segnato resta attaccato alla cosa giusta
   const memoria = {}, scritto = k => JSON.parse(memoria['trip:X:' + k] || 'null'); global.localStorage = { getItem: k => memoria[k] ?? null, setItem: (k, v) => { memoria[k] = v; } };

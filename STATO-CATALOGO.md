@@ -1008,9 +1008,9 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 
 Five smaller requests are in the section about New Zealand.
 
-## Turkish coast (`turchia-licia`): 25 places, two routes, book and games ready, NOT ONLINE YET
+## Turkish coast (`turchia-licia`): 25 places, two routes, book and games, ONLINE since 25 December 2026
 
-Branch `claude/determined-goodall-7k46eo`, with the id already in `indice.json` and everything built. **Not on main.** The owner said yes on 25 December 2026 ("Publish when ready", then "Pass on my yes"), but the push to main was stopped by the safety check of the chat: it needs their word in that chat. Left to do: fetch main (if it moved: merge, build and test again), push to main, check the live site, correct this line and the title. Once online, routes, their airports and their number of days do not change: see `retired` in FORMATO.md.
+Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2026, last with "Publish Turkish coast".** Now routes, their airports and their number of days do not change: see `retired` in FORMATO.md.
 
 **Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. The app calculates **about 70 euros a day each for two people**, by bus and in simple pensions.
 
@@ -1025,7 +1025,7 @@ Branch `claude/determined-goodall-7k46eo`, with the id already in `indice.json` 
 - **Changed from the plan:** the 5 day route starts in Cirali and ends in Antalya. The other way round, a late landing lost the bus to Phaselis and an early flight home left Cirali at night. Its effort is 2, not 1: Olympos, Yanartas and Phaselis are effort 2.
 - July and August are out: too hot, rooms 40 to 60% dearer. No hire car (`public`).
 
-**Tests, 25 December 2026, before publishing, with main f98eba6 inside:** `prova-abbina`, `prova-componi`, `prova-costi`, `prova-voli` (all destinations, in four parts), `prova-pagine`, `prova-google`, `prova-trasloco`, `prova-vecchi`, `prova-scambi`: all green. Both trips looked at in 390 x 844. `prova-regole` needs the database emulator: not run. **Second check of the facts, the same day:** times and fares of the 16 rides and the ticket prices compared again with their pages: all the same. The overview chat had announced its own second check on `claude/turchia-controllo`, a branch that is not on the server: if it brings corrections, they go in as usual.
+**Tests, 25 December 2026, before publishing, with main ee2c556 inside:** `prova-abbina`, `prova-componi`, `prova-costi`, `prova-voli` (all destinations, in four parts), `prova-pagine`, `prova-google`, `prova-trasloco`, `prova-vecchi`, `prova-scambi`: all green. Both trips looked at in 390 x 844. `prova-regole` needs the database emulator: not run. **Second check of the facts, the same day:** times and fares of the 16 rides and the ticket prices compared again with their pages: all the same. The overview chat had announced its own second check on `claude/turchia-controllo`, a branch that is not on the server: if it brings corrections, they go in as usual.
 
 **The 3 drafts miss only a photo:** `tr-teatro-kas` (in `waiting` on day 3 of the long route), `tr-mercato-fethiye`, `tr-cammino-kabak`. The 12 day walking route needs the last one. Its ride `tr-bus-fethiye-faralya` was taken out, because the validator refuses it: it is complete in commit c84a986, `collegamenti.json`. `tr-patara-spiaggia`, `tr-saklikent` and `tr-tlos` are ready since 25 December 2026, but in no route yet.
 

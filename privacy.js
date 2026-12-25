@@ -18,7 +18,7 @@ box.innerHTML = `<div class="privacy">
   'Non serve un account, e l\'app non ti chiede nome, email o numero di telefono.',
   'Non ci sono pubblicità, statistiche sulle visite o cookie.',
   'Se crei un viaggio, il viaggio sta in un database a Milano. Il tuo nome no, perché non lo sappiamo.',
-  'Quello che spunti, timbri e giochi resta sul tuo telefono.',
+  'Quello che spunti, timbri e giochi, e gli alloggi che salvi, restano sul tuo telefono.',
   'Se tocchi un link di Google, WhatsApp o altri, esci dall\'app e valgono le loro regole.'
 ])}</div>
 
@@ -29,6 +29,7 @@ box.innerHTML = `<div class="privacy">
 ${lista([
   'Le tue risposte alle sei domande, se cerchi solo viaggi senza auto, in quanti siete e da quale città partite.',
   'L\'elenco dei viaggi che hai aperto. Per quelli creati da te c\'è anche la chiave che serve a ' + (window.CAMBIA ? 'cambiarli e ' : '') + 'cancellarli.',
+  'Gli alloggi che salvi in un viaggio: nome, indirizzo e codice della prenotazione. Non vanno nel database, nel PDF o nel calendario. Google Maps riceve l\'indirizzo, o il nome, solo se tocchi «Naviga» o «Portami lì».',
   'Spunte, timbri, giochi, tema chiaro o scuro e le ultime previsioni del tempo.',
   'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'
 ])}
@@ -64,7 +65,7 @@ ${lista([
 ${lista([
   P.volo.attivo && '<b>Cerca i voli</b> apre Google Voli con gli aeroporti e le date.',
   P.hotel.attivo && '<b>Cerca dove dormire</b> apre Google Hotel con la zona e le date.',
-  '<b>Naviga</b> e gli altri pulsanti con la mappa aprono Google Maps con i posti del programma.',
+  '<b>Naviga</b> e gli altri pulsanti con la mappa aprono Google Maps con i posti del programma o, se hai salvato un alloggio, con il suo indirizzo o il suo nome.',
   '<b>Chiedi a Daniele</b> apre WhatsApp con un messaggio già scritto. Nel messaggio ci sono le tue risposte o, se scrivi da un viaggio, le date, in quanti siete, da dove partite e il link: puoi cambiarlo prima di mandarlo. Se lo mandi, Daniele vede il tuo numero, e il nome e la foto del tuo profilo se li mostri, e cancella la chat 12 mesi dopo l\'ultimo messaggio.',
   'Gli altri link aprono le pagine degli autori e delle licenze delle foto, di Viaggiare Sicuri (Ministero degli Esteri) e di MET Norway.'
 ])}
