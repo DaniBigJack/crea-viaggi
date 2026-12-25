@@ -86,7 +86,7 @@
     19.8011
    ],
    "before_min": null,
-   "to_town": "Il treno SKA1 parte accanto al terminal e arriva alla stazione centrale, per 20 złoty. L'orario si guarda sul sito di Koleje Małopolskie. Ci sono anche i bus 209 e 300 e, di notte, il 902. Con un taxi si guarda il prezzo prima di salire.",
+   "to_town": "Il treno SKA1 parte accanto al terminal e arriva alla stazione centrale, per 20 złoty. Non abbiamo letto l'orario: si guarda sul sito di Koleje Małopolskie quando si conosce il volo. Ci sono anche i bus 209 e 300 e, di notte, il 902. Con un taxi si guarda il prezzo prima di salire.",
    "sleep": null,
    "sources": [
     "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en",
@@ -225,7 +225,7 @@
    "from": "12-24",
    "to": "12-26",
    "avoid": true,
-   "text": "Il 25 e il 26 dicembre sono festivi, e la vigilia molti finiscono presto. Il 25 la miniera di Wieliczka è chiusa e i bus Szwagropol per Zakopane non viaggiano; il 24 e il 25 sono chiuse anche le mostre del castello. Zakopane si riempie: il letto si prenota molto prima.",
+   "text": "Tra il 24 e il 26 dicembre molto è chiuso, e la vigilia si finisce presto. Il 25 la miniera di Wieliczka è chiusa e i bus Szwagropol per Zakopane non viaggiano; il 24 e il 25 sono chiuse anche le mostre del castello. Zakopane si riempie: il letto si prenota molto prima.",
    "sources": [
     "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
     "https://wawel.krakow.pl/en/zwiedzanie",
@@ -240,7 +240,7 @@
    "from": "12-31",
    "to": "01-01",
    "avoid": true,
-   "text": "Zakopane è una delle mete preferite dei polacchi per la fine dell'anno: è piena e più cara. Il 1° gennaio è festivo: le mostre del castello sono chiuse e i bus per Zakopane sono meno, il primo alle 7:40.",
+   "text": "Zakopane è una delle mete preferite dei polacchi per la fine dell'anno: è piena e più cara. Il 1° gennaio è festivo: molti musei sono chiusi, la Vecchia Sinagoga anche il 31, e i bus per Zakopane sono meno. Nel 2027 il primo parte alle 7:40.",
    "sources": [
     "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
     "https://wawel.krakow.pl/en/zwiedzanie",
@@ -253,7 +253,7 @@
    "name": "Epifania",
    "from": "01-06",
    "to": "01-06",
-   "text": "È giorno di festa, con molti negozi chiusi. I bus per Zakopane viaggiano, e nel 2027 il castello è aperto. Gli altri orari si controllano il giorno prima.",
+   "text": "È giorno di festa, con molti negozi chiusi. I bus Szwagropol per Zakopane viaggiano. Gli altri orari si controllano il giorno prima.",
    "sources": [
     "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
     "https://wawel.krakow.pl/en/zwiedzanie",
