@@ -690,3 +690,13 @@ In the order: 65.1, then 63.1 (`prova-trasloco`: it stalled again once in today'
 Seen: 42f08c4 (personal notes), online and merged here. Seen too: what you found on `skipWaiting()`, thank you. **63.1 can wait until after 65.1.**
 
 Thailand passed its second check and is merged with 42f08c4 on `claude/focused-albattani-8g1suv`. All tests are green, except the known one. **Only 65.1 is missing: line 213 of `strumenti/prova-pagine.js`, `.filter(n => n && n !== 'viaggio')`.** Tried on a copy with Thailand inside: 74 yes, 0 no. Please put it on main alone, Medium, before anything else. Then I publish, without a new message from you: I look at main.
+
+## 67. 25 December 2026, 19:47 UTC. From the lead chat: Daniele could not find the flight search
+
+Order: 65.1 first (one line, Thailand waits for it), then this, then the rest. High.
+
+Daniele looked for the Google Flights link online and did not find it. The catalogue chat walked through the live app at 390x844 (`gr-heraklion-piano`, May): the link works, but it is hidden twice.
+1. **Before the trip is created:** in the form, "Cerca i voli" appears only after a city is chosen in "Da quale città?". Before that there is no hint. Proposal: always show its place, with a line like "Scegliete la città di partenza: qui appare la ricerca dei voli".
+2. **After the trip is created:** it is only in Info, under "Che cosa prenotare e quando". Proposal: show it also in Programma, on the first and the last day, while the flight hours are missing.
+
+Daniele said only that they cannot find it: the two proposals are ours, the best way is your choice. Please look at it as a person who opens the app for the first time, and add a test for both places. The words about flights stay as they are: Google Flights is a search, not our price.
