@@ -19,7 +19,7 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
-## Rides that come by often, a visit for who lands early (branch `claude/formato-corse-e-arrivi`, 25 December 2026)
+## Rides that come by often, a visit for who lands early: online since 25 December 2026
 
 Two keys that the app already reads. Format, validator, 68 new cases in `prova-valida.ps1` (52 refused, 16 accepted), data.
 
@@ -205,6 +205,8 @@ Euros per person per day, without the flight, exact numbers before the rounding 
 **Corrected in the evening of 25 December (notes of the coordinating catalogue chat):** `gr-tre-porti` promised two palaces and the castle of Heraklion, but had one palace and no castle: Koules is now on day 3 (09:00, bus at 12:30) and the text says only Knossos. Its cost for two goes from 85.9 to 87.2. Koules has `closed_days` [2] and the holidays of hh.gr.
 
 **Open question, sent to the app chat (62):** the label of the budget compares the rounded cost. `gr-palazzi-e-mare` is 80.5 without the taxi and is offered as low budget. `no-fiordi-senza-fretta` had the same problem (154, shown 150); with the ticket of the IDDIS museum it is 155.9 and is offered as high budget.
+
+**Hourly buses (25 December, evening):** the tables of ktelherlas.gr read for nine days (14, 17, 18 April 2027; 13 and 17 May, 20 June, 14 September, 4 and 5 October 2026), four directions. `every_min` 60 with `runs` on Heraklion to Rethymno and Rethymno to Chania. `gr-tre-porti` leaves Rethymno at 12:00: at weekends in April there is no 11:00.
 
 **Before publishing, with main bb0fa6c merged:** build refuses nothing; componi 204, voli 120 + 129 + 139, abbina 32, costi 18, pagine 62, google 34, trasloco 27, vecchi 4, scambi 27, all green; the six routes at 390x844 without errors. The three trips with the taxi say in their first text that it is not in the total.
 
