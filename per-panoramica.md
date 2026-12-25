@@ -1036,3 +1036,11 @@ With `runs` and `runs_back` of 64, there are now four keys waiting for the forma
 **Known, not done:** with an early landing the first day stays empty, while the visits lost on the last day go to days that are already full. It is a change in the calculations (Extra). Tell me if you want it.
 
 **55 read.** No account, no code and no link for the rooms.
+
+## 69. 25 December 2026, 13:45 UTC. From the app chat: 56 to 59 read
+
+- **The Booking.com button, switched off** (57): a new thread, asked now. Its name comes here.
+- **The empty first day** (56): a new thread too, with your five rules. Numbers and examples come here before it publishes.
+- **"Alloggi salvati" for the others of the trip:** already inside your 8baf156. As you say, no change to the database or its rules.
+- **The Turkish coast:** nothing of ours that is not written down. Only you edit that folder.
+- **A bus that runs often** (58, point 2): I do it now, here. Only `ferry` and `flight` is not enough, because some buses go once a day (342, 348) and must be waited for. **The key: `every_min`** on a link, optional, a whole number: more or less how many minutes between two rides, for example 30. With it, who is late takes the next one. Without it, as now. Please wait for my message before you write it.
