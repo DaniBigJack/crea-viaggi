@@ -28,8 +28,9 @@ function campi(p) {
     <div id="periodo" aria-live="polite"></div><div id="chiusi" aria-live="polite"></div>
     <label id="lquanti">In quanti siete?</label><div class="conta" role="group" aria-labelledby="lquanti"><button type="button" data-conta="-1" aria-label="Una persona in meno">−</button><output id="quanti" aria-live="polite"></output><button type="button" data-conta="1" aria-label="Una persona in più">+</button></div>
     <label for="citta">Da quale città?</label><select id="citta" required><option value="">Scegli</option>${[...Object.entries(A.CITTA), ['altra', 'Un\'altra, o non lo so ancora']].map(([k, n]) => `<option value="${k}"${k === p.chi.citta ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    ${p.regole.flights ? '<div id="cercavoli" aria-live="polite"></div>' : ''}
     <div id="conto" aria-live="polite"></div>
-    ${p.regole.flights ? `<div id="cercavoli"></div><p class="small" id="consiglio"></p><details class="road voli"${p.ora ? ' open' : ''}><summary>Avete già i voli?</summary><div class="in">
+    ${p.regole.flights ? `<p class="small" id="consiglio"></p><details class="road voli"${p.ora ? ' open' : ''}><summary>Avete già i voli?</summary><div class="in">
       <p class="small mute">Scrivete gli orari del biglietto: il primo e l'ultimo giorno si adattano. Valgono le ore del posto.</p>
       <label for="atterra">Atterraggio ${A.prepA(arrivo)} ${esc(arrivo)}, ore</label><input id="atterra" type="time">
       <label id="ldecolla">Decollo da ${esc(rientro)}, giorno e ore</label><div class="due" role="group" aria-labelledby="ldecolla"><input id="riparti" type="date" aria-label="Giorno del decollo"><input id="decolla" type="time" aria-label="Ora del decollo"></div>
@@ -58,7 +59,8 @@ function attiva(form, p) {
     const c = q('cercavoli'); if (!c) return;
     const g = campo('parti'), serve = p.date.includes(primoGiorno()) && !(campo('atterra') && campo('decolla'));
     const x = serve && C.cercaVoli(p.D.dest, p.route, chi, primoGiorno(), g, campo('riparti') || ultimoGiorno());
-    c.innerHTML = x?.da ? Partner.html('volo', x) : '';   // senza città non c'è ricerca
+    // Senza città non c'è ricerca, ma si dice dove apparirà: prima non lo sapeva nessuno
+    c.innerHTML = x?.da ? Partner.html('volo', x) : x && window.PARTNER?.volo?.attivo ? `<p class="small attesa">${chi.citta ? 'Per cercare i voli da qui scegliete una città dell\'elenco, anche solo la più vicina.' : 'Scegliete la città: qui appare la ricerca dei voli.'}</p>` : '';
   }
   let esito = null;   // l'ultimo risultato: null = non ci sono orari da guardare
   function voli() {
@@ -91,10 +93,9 @@ function attiva(form, p) {
   let attesa;
   function consiglia() {
     const c = q('consiglio'), g = campo('parti'); if (!c || !p.date.includes(g)) return;
-    const F = p.regole.flights, x = perVoli(g), fuori = new Set();
-    // Se non c'è un orario che fa vedere tutto, le tappe facoltative non contano: si dice quali restano fuori
-    const buone = dove => { const L = O.tutte(x, dove, true); return L.length ? L : O.tutte(x, dove, true, fuori); }, a = buone('arrivo'), z = buone('rientro');
-    const sempre = L => O.fasce(L, F) === 'a qualsiasi ora', tardi = /^entro le 0\d:\d\d di notte$/.test(O.fasce(a, F));   // "entro le 04:00 di notte" vuol dire quasi tutti i voli
+    // Le ore valgono per i due voli insieme. Se non c'è un orario che fa vedere tutto, le tappe facoltative non contano: si dice quali restano fuori
+    const F = p.regole.flights, x = perVoli(g), { arrivo: a, rientro: z, fuori } = O.insieme(x);
+    const sempre = L => O.fasce(L, F) === 'a qualsiasi ora', tardi = /^entro l[e'] ?0\d:\d\d di notte$/.test(O.fasce(a, F));   // "entro le 04:00 di notte" vuol dire quasi tutti i voli
     const testo = (sempre(a) || tardi) && sempre(z) ? `Vanno bene ${tardi ? 'quasi tutti i voli, anche con l\'arrivo la sera tardi' : 'voli a qualsiasi ora'}.` : a.length && z.length ? `Per non perdere ${fuori.size ? 'le tappe principali' : 'nessuna tappa'}: atterrate ${tardi ? 'quando volete, anche la sera tardi,' : O.fasce(a, F)} e decollate ${O.fasce(z, F)}.`
       : a.length ? '' : O.tutte(x, 'arrivo').length ? 'A qualunque ora si atterri, il primo giorno non ci sta tutto: conviene una notte in più.' : 'A qualunque ora si atterri, così com\'è il primo giorno non funziona: serve una notte in più.';
     const nomi = O.elenco([...fuori].map(b => b.name));

@@ -30,9 +30,17 @@
 
   // "Treno da Tokyo a Kyoto"
   const MEZZI = { train: 'Treno', bus: 'Autobus', ferry: 'Traghetto', boat: 'Battello', flight: 'Volo', transfer: 'Trasferimento', cable_car: 'Funivia' };
+  // Un posto dopo "da" e "a": "dal Tempio Bianco", "alla gola di Saklıkent", "dal molo di Sierpe", senza la spiegazione dopo la virgola. Il nome di un paese resta com'è (a La Orotava)
+  const ARTICOLI = [['il ', 'l '], ['lo ', 'llo '], ['la ', 'lla '], ['i ', 'i '], ['gli ', 'gli '], ['le ', 'lle '], ['l\'', 'll\'']];
+  const SENZA = [[/^(molo|belvedere|porto) /i, 'l '], [/^(stazione|fermata|teleferica) /i, 'lla '], [/^inizio /i, 'll\''], [/^Parador /, 'l '], [/^Valle /, 'lla ']];
+  function conPrep(D, id, prep) {
+    const tutto = D.places[id], piano = n => `${prep === 'a' ? prepA(n) : prep} ${n}`; if (D.bases?.[id] || /^[A-Z]{3}$/.test(id)) return piano(tutto);
+    const n = tutto.split(', ')[0], a = ARTICOLI.find(([x]) => n.toLowerCase().startsWith(x) && (x === 'il ' || /^[a-zà-ù]/.test(n.slice(x.length)))), s = !a && SENZA.find(([r]) => r.test(n));
+    return a ? prep + a[1] + n.slice(a[0].length) : s ? prep + s[1] + (s[0].flags ? n[0].toLowerCase() + n.slice(1) : n) : piano(n);
+  }
   const nomePassaggio = (D, { l, back }) => { const [a, z] = back ? [l.to, l.from] : [l.from, l.to], uguali = D.places[a] === D.places[z], volo = x => /^[A-Z]{3}$/.test(x);
     // L'aeroporto spesso si chiama come la città: "da Rovaniemi a Rovaniemi" non dice niente
-    return `${MEZZI[l.by]} ${uguali && volo(a) ? 'dall\'aeroporto' : 'da ' + D.places[a]} ${uguali && volo(z) ? 'all\'aeroporto' : prepA(D.places[z]) + ' ' + D.places[z]}`; };
+    return `${MEZZI[l.by]} ${uguali && volo(a) ? 'dall\'aeroporto' : conPrep(D, a, 'da')} ${uguali && volo(z) ? 'all\'aeroporto' : conPrep(D, z, 'a')}`; };
 
   // Andata e ritorno si dicono una volta sola: "Treno da Bergen a Stazione di Myrdal e ritorno". nomi: quelli da scrivere, passaggi: le corse da cui vengono
   const conRitorno = (D, passaggi, nomi) => {
@@ -124,16 +132,22 @@
     // Il costo per il mese scelto e per costs.people persone: quante sono davvero si chiede dopo, nell'anteprima. Senza le parti vale il numero scritto nel percorso
     const tappe = a.days.flatMap(d => d.tappe), passaggi = a.days.flatMap(d => d.programma).filter(x => x.l), eur = L => L.reduce((s, x) => s + ((x.b || x.l).cost_eur || 0), 0);
     const spese = eur(tappe) + eur(passaggi), costo = Costi.calcola(route, D, { mese: r.mese, persone: R.costs?.people, biglietti: spese }, R.costs);
-    const alGiorno = costo ? costo.giorno : route.budget_day_eur, fb = fasciaBudget(alGiorno, R), dBudget = fb == null ? null : fb - r.budget;
+    const alGiorno = costo ? costo.giorno : route.budget_day_eur;
+    // Se qualcosa resta fuori dal conto perché manca il prezzo, il costo vero è più alto di quello calcolato: vale quello esatto, e chi arriva proprio al limite è già oltre. Sullo schermo resta il numero arrotondato.
+    const fuori = costo && a.days.some(d => d.programma.some(x => (x.b || x.l).cost_eur == null));
+    const fb = fuori ? fascia(costo.esatto, R.budget_day_eur, true) : fasciaBudget(alGiorno, R), dBudget = fb == null ? null : fb - r.budget;
+    // Pochi euro oltre il limite (un arrotondamento) contano per l'ordine e si dicono, ma da soli non tolgono un viaggio: 85 euro con un budget fino a 80 è meglio di nessuna risposta
+    const largo = fb == null ? null : Math.min(fb, fasciaBudget(alGiorno - (costo ? R.costs.round : 0), R)) - r.budget;
     if (dBudget === 2) return null;
     const P = R.points;
+    const quanto = d => P.budget * (d == null ? .25 : d > 0 ? .3 : d < 0 ? .8 : 1);
     const punti = P.climate * (dClima ? .4 : 1)
-      + P.budget * (dBudget == null ? .25 : dBudget > 0 ? .3 : dBudget < 0 ? .8 : 1)
+      + quanto(dBudget)
       + P.wild * (1 - Math.abs(route.wild - r.selvaggio) / 4)
       + P.effort * (1 - (r.fatica - a.fatica) * .2)
       + P.days * (scarto ? .5 : 1);
     // Un costo che non si sa ancora vale un po' meno di uno vero appena oltre il budget. Conta per l'ordine: da solo non toglie un viaggio
-    if (!scelta && punti + (dBudget == null ? P.budget * .25 : 0) < R.points_min) return null;
+    if (!scelta && punti + (dBudget == null ? P.budget * .25 : Math.max(0, quanto(largo) - quanto(dBudget))) < R.points_min) return null;
     return {
       id: route.id, route, D, mese: r.mese, punti, scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), dBudget, alGiorno, costo, spese, ...a,
       facoltative: tappe.filter(t => t.b.optional).map(t => t.b),

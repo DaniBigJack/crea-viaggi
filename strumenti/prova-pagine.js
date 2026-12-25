@@ -127,6 +127,26 @@ const server = http.createServer((q, r) => {
       await p.evaluate(() => { const J = jspdf.jsPDF; window.link = []; jspdf.jsPDF = function (o) { const d = new J(o); for (const f of ['link', 'textWithLink']) { const fai = d[f]?.bind(d); if (fai) d[f] = (...x) => { link.push(JSON.stringify(x)); return fai(...x); }; } return d; }; });
       await p.locator('[data-act="pdf"]').first().click(); await p.locator('#pdf-b a[download]').waitFor(); const L = await p.evaluate(() => link); if (!L.some(x => /google\.com\/travel/.test(x)) || L.some(x => NOMI.test(x))) visto.pdf = L.filter(x => NOMI.test(x)).concat(L.length);
     } }),
+    // La ricerca dei voli si trova: nel modulo c'è il suo posto prima ancora di scegliere la città, e nel viaggio sta nel primo e nell'ultimo giorno finché manca l'ora
+    ...(o => o ? [pagina('Cerca i voli, prima di creare il viaggio', '#scheda-' + o.route.id, '#cercavoli', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const C = p.locator('#cercavoli'), testo = async () => (await C.innerText()).replace(/\s+/g, ' ');
+      if (await p.locator('#citta').inputValue() || !/^Scegliete la città/.test(await testo())) visto.prima = await testo();
+      await p.locator('#citta').selectOption('altra'); if (!/una città dell'elenco/.test(await testo()) || await C.locator('a').count()) visto.altra = await testo();
+      await p.locator('#citta').selectOption('roma'); if (!/^Cerca i voli .*Da Roma a/.test(await testo()) || !/^https:\/\/www\.google\.com\/travel\/flights\?/.test(await C.locator('a').first().getAttribute('href'))) visto.roma = await testo();
+      const [c, v] = [await p.locator('#citta').boundingBox(), await C.boundingBox()]; if (v.y < c.y || v.y - c.y - c.height > 40) visto.lontano = [c, v];
+    } })] : [])(A.proponi(cat, RISPOSTE)[0]),
+    ...[['di chi l\'ha creato', CHIAVE, 'roma', 2], ['di un altro', undefined, 'roma', 2], ['senza una città, di chi l\'ha creato', CHIAVE, 'altra', 0], ['senza una città, di un altro', undefined, 'altra', 0]].map(([nome, k, citta, link]) => pagina('Cerca i voli, nel viaggio ' + nome, '?v=' + CODICE + (k ? '#creatore=' + k : ''), '#v-programma .acc', {
+      database: { ...DOC, fields: { ...DOC.fields, ...campi({ citta, impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) } }, async poi(p, visto) {
+        // Si vede anche senza aprire nessun giorno, nel riquadro dei voli
+        const R = p.locator('#voli'), r = [await R.count(), await R.locator('a').count(), await R.locator('button').count()].join(); if (r !== (link ? k ? '1,1,1' : '1,1,0' : k ? '1,0,1' : '0,0,0')) visto.riquadro = r;
+        const n = await p.locator('#acc .acc').count(), dove = []; for (let i = 0; i < n; i++) { const g = p.locator('#acc .acc').nth(i); if (!await g.evaluate(x => x.classList.contains('open'))) await g.locator('> button').click(); await g.locator('.day').waitFor(); if (await g.locator('.volo').count()) dove.push(i); }
+        const V = p.locator('#acc .volo'); if (dove.join() !== (link || k ? `0,${n - 1}` : '')) visto.dove = dove; if (await V.locator('a').count() !== link) visto.link = await V.allInnerTexts();
+        const b = await V.locator('button').allInnerTexts(); if (b.join() !== (!k ? '' : link ? 'Scrivi gli orari dei voli,Scrivi gli orari dei voli' : 'Scegli la città e cerca i voli,Scegli la città e cerca i voli')) visto.pulsanti = b;
+        if (k) { await V.locator('button').first().click(); await p.locator('#atterra, #citta').first().waitFor(); }
+      } })),
+    pagina('Cerca i voli, nel viaggio con gli orari già scritti: non serve più', '?v=' + CODICE, '#v-programma .acc', { database: { ...DOC, fields: { ...DOC.fields, ...campi({ voli: { arrivo: anno + '-07-03T14:00' } }) } }, async poi(p, visto) {
+      const A = p.locator('#acc .acc'), n = await A.count(); for (const i of [0, n - 1]) { if (!await A.nth(i).evaluate(x => x.classList.contains('open'))) await A.nth(i).locator('> button').click(); await A.nth(i).locator('.day').waitFor(); if (await A.nth(i).locator('.volo a').count() !== (i ? 1 : 0)) visto[i] = await A.nth(i).locator('.volo').allInnerTexts(); }
+    } }),
     pagina('I Paesi vicini sulla mappa: sotto la terra del viaggio, in ogni disegno', '?v=' + VIAGGI[0].id, '.vmap svg', { vicini: VICINI, async poi(p, visto) {
       for (const [s, d] of [['programma', '.vmap svg'], ['mappa', '#map']]) { await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(d).waitFor(); if (!await p.evaluate(([d, v]) => document.querySelector(d + ' .land').previousElementSibling.matches(`.vicini[d="${v}"]`), [d, VICINI])) visto[s] = 'mancano'; }
     } }),
@@ -362,7 +382,7 @@ const server = http.createServer((q, r) => {
         const giorno = async (ora, dove) => { await p.clock.setFixedTime(new Date(ora)); await p.goto(U + '?privacy'); await p.goto(U + '?v=' + CODICE + dove); await p.locator('#v-programma .acc').first().waitFor(); };
         const PORTA = 'https://www.google.com/maps/dir/?api=1&destination=Hverfisgata%205%2C%20101%20Reykjav%C3%ADk';
         await giorno(`${anno}-07-03T20:00:00Z`, ''); const st = p.locator('.stanotte'); if (!/Casa 'Blu' b/.test(await st.innerText()) || !/ZX81/.test(await st.innerText()) || await st.locator('a').getAttribute('href') !== PORTA) visto.stanotte = [await st.innerText(), await st.locator('a').getAttribute('href')];
-        const casa = p.locator('.day .casa').first(); if (await casa.locator('a').getAttribute('href') !== PORTA || await p.locator('.day').first().locator('.cerca').count()) visto.giorno = await casa.innerText();
+        const casa = p.locator('.day .casa').first(); if (await casa.locator('a').getAttribute('href') !== PORTA || await p.locator('.day').first().locator('.base .cerca').count()) visto.giorno = await casa.innerText();
         await p.locator('.sosbtn').click(); if (!/Hverfisgata 5/.test(await p.locator('.sheet').innerText()) || !/query=Hverfisgata/.test(await p.locator('.sheet a', { hasText: 'Portami' }).getAttribute('href'))) visto.sos = await p.locator('.sheet').innerText(); await p.keyboard.press('Escape'); await p.locator('.sheet').waitFor({ state: 'detached' });
         await casa.locator('[data-act="alloggio"]').click(); await p.locator('#al-indirizzo').fill(''); await p.locator('.sheet [type=submit]').click(); const base = await p.evaluate(() => TRIP.days[0].base); await st.locator(`a[href$="destination=${encodeURIComponent(`Casa 'Blu' b, ${base}, Islanda`)}"]`).waitFor();
         // La data cambia: l'alloggio non sparisce, si dice in cima con il suo codice, e con un tocco passa alle notti nuove. Se il posto non c'è più si può solo togliere, e si conferma
@@ -454,6 +474,32 @@ const server = http.createServer((q, r) => {
         if (x[0] || /tempo non aiuta/.test(x[1])) visto.pianob = x;
       }
     }),
+    // Il treno di notte: di sera si dice che la notte è in viaggio, all'alba che si è ancora a bordo e quando si arriva, e a mattina fatta non se ne parla più. Il primo viaggio del catalogo che ne ha uno con l'ora
+    ...[POSTI.flatMap(d => { const D = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'percorsi.json'), 'utf8')), L = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'collegamenti.json'), 'utf8')).links;
+      return D.routes.filter(x => d.routes.some(y => y.id === x.id)).flatMap(x => x.days.flatMap((g, i) => { const s = g.stops.find(s => s.at && L.some(y => y.id === s.link && y.overnight)); return s && x.days[i + 1]?.base ? [{ d, x, i, s, l: L.find(y => y.id === s.link) }] : []; })); })[0]].filter(Boolean).flatMap(({ d, x, i, s, l }) => {
+      const m = x.months[0], start = `${anno}-${due(m)}-12`, posto = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'destinazione.json'), 'utf8')), r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, [h, min] = s.at.split(':').map(Number), arrivo = h * 60 + min + Math.round(l.hours * 60) - 1440, alle = `${due(arrivo / 60 | 0)}:${due(arrivo % 60)}`;
+      return [['di sera', i, '22:30', false], ['a bordo', i + 1, '05:00', true], ['a mattina fatta', i + 1, '12:00', false]].map(([nome, g, ora, bordo]) => pagina('Il treno di notte, ' + nome, '?v=' + [d.id, x.id, start, Object.values(r).join('-')].join('.'), '.adesso', {
+        ora: new Date(Date.parse(`${O.piu(start, g)}T${ora}Z`) - O.scartoUTC(posto, O.piu(start, g)) * 36e5).toISOString(), async poi(p, visto) {
+          const t = await p.locator('main').innerText(), n = await p.locator('#bordo').count(), b = n ? await p.locator('#bordo').innerText() : '';
+          if (n !== +bordo || bordo && (!b.includes(s.at) || !b.includes(alle) || !b.includes(l.text)) || g === i && !/stanotte\s+in viaggio/i.test(t)) visto.notte = [n, b.slice(0, 300)];
+        }
+      }));
+    }),
+    // La giornata non finisce a mezzanotte: di notte "Oggi" e la scheda delle emergenze parlano ancora dell'albergo di quella sera. Un volo alle 2:30 è la fine della giornata, non il suo mattino, e resta in vista finché non è passato
+    ...[['di giorno, si atterra dopo mezzanotte', '07-03T15:00', 1, /prossima tappa, dopo mezzanotte\s+02:30\s+arrivo/i], ['prima di atterrare', '07-04T01:00', 1, /prossima tappa\s+02:30\s+arrivo/i], ['appena atterrati', '07-04T03:00', 1, /adesso\s+02:30\s+arrivo/i], ['la mattina dopo', '07-04T07:00', 2, /prossima tappa/i],
+      ['una notte qualunque', '07-07T01:00', 4, /stanotte/i], ['e la sua mattina', '07-07T06:30', 5, /prossima tappa/i], ['il pomeriggio prima di un volo di notte', '07-13T16:00', 11, /rientro da/i], ['prima del volo', '07-14T00:30', 11, /prossima tappa\s+02:00\s+rientro/i], ['dopo il volo', '07-14T07:00', 0, /./]
+    ].map(([nome, ora, giorno, c]) => pagina('La notte in viaggio, ' + nome, '?v=' + CODICE, '#v-programma .acc', {
+      database: { ...DOC, fields: { ...DOC.fields, ...campi({ voli: { arrivo: anno + '-07-04T02:30', rientro: anno + '-07-14T02:00' } }) } }, ora: `${anno}-${ora}:00Z`, async poi(p, visto) {
+        const t = await p.locator('main').innerText(), g = +(t.match(/oggi, giorno (\d+) di 11/i) || [])[1] || 0; if (g !== giorno || !c.test(t)) visto.notte = [g, t.slice(0, 500)];
+        if (giorno !== 4) return; const casa = (t.match(/stanotte\s+an? ([^\n]+)/i) || [])[1]; await p.locator('[data-act="sos"]').first().click(); const e = await p.locator('.sos-sheet').innerText(); if (!casa || !e.includes(casa)) visto.sos = [casa, e.slice(0, 300)];
+      }
+    })),
+    // In viaggio si tocca camminando e di fretta: SOS, "Naviga" e "Segna come visto" prendono il dito su almeno 44 punti
+    pagina('I pulsanti si toccano bene', '?v=' + VIAGGI[0].id + '#programma', '.sosbtn', { async poi(p, visto) {
+      await p.locator('#acc .acc > button').nth(1).click(); await p.locator('.stops .nav').first().scrollIntoViewIfNeeded();
+      const stretti = await p.evaluate(() => ['header .casa', '.temabtn', '.sosbtn', '.stops .nav', '.stampbtn', 'nav.tabs a'].filter(q => { const e = document.querySelector(q), r = e.getBoundingClientRect(), y = r.top + r.height / 2; return [y - 21, y + 21].some(v => !e.contains(document.elementFromPoint(r.left + r.width / 2, v))); }));
+      if (stretti.length) visto.stretti = stretti;
+    } }),
     // Un giorno di autobus: la corsa di adesso dice già in Oggi quale, da dove e che cosa fare se si perde, e "Naviga" chiede i mezzi pubblici. Il primo viaggio del catalogo che ha un giorno così
     ...[POSTI.flatMap(d => { const D = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'percorsi.json'), 'utf8')), L = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'collegamenti.json'), 'utf8')).links;
       return D.routes.filter(x => x.vehicle === 'public' && d.routes.some(y => y.id === x.id)).flatMap(x => x.days.flatMap((g, i) => { const s = i && i < x.days.length - 1 && !g.vehicle && g.stops[0], l = s?.link && L.find(y => y.id === s.link); return l?.warning && l.text && s.at && !x.climate ? [{ d, x, i, s, l }] : []; })); })[0]].filter(Boolean).map(({ d, x, i, s, l }) => {
