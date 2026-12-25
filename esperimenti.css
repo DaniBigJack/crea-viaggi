@@ -4,33 +4,29 @@
 
 /* ——— 1. SFONDI DA PROVARE (Info → Aspetto → Sfondo) ——— */
 #espbg{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none}
-html.bg-foto #espbg,html.bg-disegno #espbg,html.bg-aurora #espbg{display:block}
+html.bg-disegno #espbg,html.bg-aurora #espbg{display:block}
 #espbg .s{position:absolute;inset:-12px;background:center/cover no-repeat;opacity:0;transition:opacity .9s ease,transform 12s linear;transform:scale(1.04)}
 #espbg .s.on{opacity:1;transform:scale(1)}
 #espbg canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
 html.bg-aurora #espbg canvas{display:block}
 html.bg-aurora #espbg .s{display:none}
 #espbg .wash{position:absolute;inset:0}
-html.bg-foto #espbg .wash{background:linear-gradient(180deg,light-dark(rgba(255,255,255,.28),rgba(10,18,24,.40)) 0,light-dark(rgba(255,255,255,.55),rgba(10,18,24,.6)) 40%,light-dark(rgba(255,255,255,.62),rgba(10,18,24,.66)) 100%)}
 /* Profilo e impostazioni: la foto resta solo come un'ombra sfocata dietro, così le scelte si leggono bene */
-html.bg-foto[data-espsec=info] #espbg .s{animation:none;filter:blur(14px) saturate(.7);transform:scale(1.08)}
-html.bg-foto[data-espsec=info] #espbg .wash{background:light-dark(rgba(250,252,253,.84),rgba(10,18,24,.84))}
 html.bg-disegno #espbg .wash{background:light-dark(rgba(255,255,255,.38),rgba(10,18,24,.5))}
 /* sopra le foto e i disegni le schede diventano di vetro smerigliato, così si legge tutto */
 html.bgfx{--card:light-dark(rgba(246,249,251,.86),rgba(18,30,38,.86));--line:light-dark(rgba(180,196,206,.7),rgba(60,80,92,.7))}
-html.bgfx .card,html.bgfx .board,html.bgfx .exp,html.bgfx .seg,html.bgfx .sc{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.bgfx .card,html.bgfx .seg,html.bgfx .sc{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 html.bgfx main h2{text-shadow:0 1px 0 light-dark(rgba(255,255,255,.7),rgba(0,0,0,.5))}
 :root.bg-aurora,:root.bg-aurora[data-theme]{color-scheme:dark}
 html.bg-aurora main h2{text-shadow:0 1px 8px light-dark(rgba(255,255,255,.8),rgba(0,0,0,.6))}
 /* Diario: carta calda e quadretti a puntini, come un quaderno di viaggio */
 html.bg-diario{--bg:light-dark(#fbf5e9,#17140f);--card:light-dark(#f2e9d7,#241e17);--line:light-dark(#e3d7bf,#352c21)}
 html.bg-diario body{background-color:var(--bg);background-image:linear-gradient(90deg,transparent 22px,light-dark(rgba(200,70,60,.22),rgba(220,110,90,.16)) 22px 23.5px,transparent 23.5px),radial-gradient(circle,light-dark(rgba(120,90,50,.30),rgba(240,220,180,.13)) 1.1px,transparent 1.5px);background-size:100% 100%,22px 22px;background-attachment:fixed}
-.esp-tag{display:inline-block;font:700 10px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:light-dark(#efe3fb,#2c2140);color:light-dark(#6b3fa0,#c9a7f0);border-radius:8px;padding:2px 6px;vertical-align:middle;margin-left:6px}
 .seg.esp-sf{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
 
 /* ——— 2. IL LIBRO DELLE SAGHE ——— */
 /* mentre il libro è aperto, l'app sotto non si disegna (niente trailer o aurora che lavorano di nascosto) */
-html.esp-book .salta,html.esp-book main,html.esp-book header,html.esp-book nav.tabs,html.esp-book .guestbar,html.esp-book #espbg{visibility:hidden}
+html.esp-book .salta,html.esp-book main,html.esp-book header,html.esp-book nav.tabs,html.esp-book #espbg{visibility:hidden}
 html.esp-book #espbg canvas{display:none}
 .carve{display:block;overflow:visible;margin:0 auto}
 /* scheda d'ingresso (Oggi e Scopri) */
@@ -290,21 +286,18 @@ html.esp-book #espbg canvas{display:none}
 .bk .toc .tp{flex:none;font-style:italic;color:#8a5a2b}
 .bk .toc .here .td{color:#7a1e12}
 .bk .center{text-align:center}
-.bk .disc{font:italic 13px/1.4 Fell,Georgia,serif;color:#8a6a4a;text-align:center;margin-top:20px}
 @media(prefers-reduced-motion:reduce){.bk *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 
 /* testo appoggiato sugli sfondi movimentati: alone del colore della pagina, così resta leggibile su foto, aurora e disegni */
 html.bgfx .esp-onbg{text-shadow:0 0 2px var(--bg),0 0 2px var(--bg),0 0 4px var(--bg),0 0 8px var(--bg),0 0 14px var(--bg),0 0 22px var(--bg)}
-html.bgfx .esp-onbg:is(.mute,.small,small,.podhint,.credit,.ro),html.bgfx :is(.mute,.small,small) .esp-onbg{color:var(--ink)}
+html.bgfx .esp-onbg:is(.mute,.small,small,.credit,.ro),html.bgfx :is(.mute,.small,small) .esp-onbg{color:var(--ink)}
 html.bgfx main .empty{background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:16px;padding:16px 18px}
 
 /* ——— animazioni degli sfondi delle sezioni ——— */
 #espbg .par{position:absolute;inset:0 0 -14vh 0}
-@supports (animation-timeline: scroll()){html.bg-foto #espbg .par,html.bg-disegno #espbg .par{animation:espPar linear both;animation-timeline:scroll(root)}}
+@supports (animation-timeline: scroll()){html.bg-disegno #espbg .par{animation:espPar linear both;animation-timeline:scroll(root)}}
 @keyframes espPar{to{transform:translateY(-14vh)}}
 /* foto: lento zoom cinematografico */
-html.bg-foto #espbg .s{animation:espKB 38s ease-in-out infinite alternate}
-@keyframes espKB{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.13) translate(-2.2%,-1.6%)}}
 /* disegno: nuvole che passano e stormi di uccelli */
 #espbg .fx{position:absolute;inset:0;overflow:hidden;display:none}
 html.bg-disegno #espbg .fx,html.bg-aurora #espbg .fx{display:block}
@@ -337,9 +330,9 @@ html.bg-aurora #espbg .shoot{display:block}
 #espdoodle .new path:nth-child(3n+2){animation-delay:.35s}#espdoodle .new path:nth-child(3n){animation-delay:.7s}
 @media(min-width:1000px){#espdoodle b{opacity:.7}#espdoodle .rb{width:16px;left:max(3px,calc(50% - 320px - 60px));-webkit-mask-size:16px 166px;mask-size:16px 166px}#espdoodle .rb.r{right:max(3px,calc(50% - 320px - 60px));-webkit-mask-position:0 83px;mask-position:0 83px}}
 /* sul diario le schede sono un po' trasparenti, come carta sottile: gli schizzi sotto si intravedono */
-html.bg-diario main :is(.card,.board,.box,.day,.kpis div,.transfer,.news li,.gcard,.postcard,.wish,.meteo,.misc,.road,.priv,.passport,.nudge){background-color:color-mix(in srgb,var(--card) 80%,transparent)}
+html.bg-diario main :is(.card,.box,.day,.transfer,.gcard,.wish,.meteo,.road,.passport){background-color:color-mix(in srgb,var(--card) 80%,transparent)}
 html.esp-book #espdoodle{display:none}
-html.bg-diario .hero{background:transparent;color:var(--ink)}html.bg-diario .hero p{color:var(--mute)}html.bg-diario .hero .hi{color:var(--or2)}
+html.bg-diario .hero{background:transparent;color:var(--ink)}html.bg-diario .hero p{color:var(--mute)}
 @keyframes espDraw{to{stroke-dashoffset:0}}
 /* ——— il tavolo del libro prende vita ——— */
 .bk .bk-desk .dk-ship,.bk .bk-desk .dk-boat{transform-origin:50% 85%;animation:espRock 6.5s ease-in-out infinite alternate}
@@ -352,7 +345,6 @@ html.bg-diario .hero{background:transparent;color:var(--ink)}html.bg-diario .her
 @keyframes espTw{from{opacity:.35}to{opacity:1}}
 .bk .bk-desk .dk-whale,.bk .bk-desk .dk-volcano,.bk .bk-desk .dk-lighthouse{transform-origin:50% 60%;animation:espBob2 8s ease-in-out infinite alternate}
 @keyframes espBob2{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-@keyframes espMarch{to{stroke-dashoffset:-22}}
 @keyframes espMoth{0%{transform:rotate(0);opacity:0}6%{opacity:1}40%{transform:rotate(900deg);opacity:1}46%,100%{transform:rotate(1000deg);opacity:0}}
 .bk .bk-desk .dk-ship,.bk .bk-desk .dk-boat,.bk .bk-desk .dk-compass,.bk .bk-desk .dk-quill,.bk .bk-desk .dk-whale,.bk .bk-desk .dk-volcano,.bk .bk-desk .dk-lighthouse{will-change:transform}
 .bk.moving .bk-desk .dk,.bk.moving .bk-desk .smk,.bk.moving .bk-desk .mothw,.bk.moving .bk-desk .moths,.bk.moving .bk-desk .route,.bk.turning .bk-desk .route{animation-play-state:paused}
