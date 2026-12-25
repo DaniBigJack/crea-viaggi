@@ -148,6 +148,8 @@
     },
     {
       "id": "al-gjiro",
+      "closed_days": [1],
+      "closed_days_months": [1, 2, 3, 4, 10, 11, 12],
       "destination": "albania-sud",
       "base": "argirocastro",
       "name": "Castello di Argirocastro",
@@ -158,7 +160,7 @@
       "difficulty": 2,
       "wild": 1,
       "cost_eur": 4.5,
-      "cost_note": "400 lek (2026). Da maggio a settembre 9–19 tutti i giorni; da ottobre ad aprile orario ridotto e chiuso il lunedì.",
+      "cost_note": "400 lek (2026). Da maggio a settembre 9–19 tutti i giorni; da ottobre ad aprile orario ridotto.",
       "optional": false,
       "weather": false,
       "text": "Una fortezza enorme sopra i tetti di pietra, con gallerie di cannoni, la torre dell'orologio e un aereo americano sui bastioni.",

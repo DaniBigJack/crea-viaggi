@@ -41,7 +41,7 @@
           "waiting": [
             "fi-korundi"
           ],
-          "plan_b": "Il pomeriggio è libero. Da marzo l'Arktikum è chiuso il lunedì, e il 24 dicembre è chiuso: si scambia questo giorno con il prossimo.",
+          "plan_b": "Il pomeriggio è libero. Se l'Arktikum è chiuso si scambia questo giorno con il prossimo.",
           "stops": [
             {
               "block": "fi-arktikum",
@@ -229,7 +229,7 @@
           "waiting": [
             "fi-ounasvaara"
           ],
-          "plan_b": "Il pomeriggio è libero. Da marzo il lunedì il museo è chiuso: meglio non arrivare di domenica. È chiuso anche il 24 dicembre.",
+          "plan_b": "Il pomeriggio è libero. Se il museo è chiuso si anticipa la casa di Aalto di domani.",
           "stops": [
             {
               "block": "fi-arktikum",

@@ -380,6 +380,7 @@
     },
     {
       "id": "es-teleferico",
+      "closed_dates": ["12-25"],
       "destination": "canarie-tenerife-gomera",
       "base": "los-cristianos",
       "name": "La teleferica del Teide",
@@ -421,12 +422,13 @@
       "chapter": "teleferico",
       "level": "researched",
       "sources": [
+        "https://help.volcanoteide.com/hc/en-us/articles/115011056708-The-Cable-Car-is-it-open-all-year",
         "https://www.volcanoteide.com/en/teide_cable_car/prices_and_opening_times",
         "https://www.volcanoteide.com/en/teide_cable_car",
         "https://www.volcanoteide.com/en/the_company/rules_access_cable_car",
         "https://www.volcanoteide.com/en/the_company/terms_and_conditions"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "es-stelle",
@@ -741,6 +743,7 @@
     },
     {
       "id": "es-giardino-botanico",
+      "closed_dates": ["01-01", "12-25", "2027-03-26"],
       "destination": "canarie-tenerife-gomera",
       "base": "puerto-de-la-cruz",
       "name": "Il Giardino botanico di Puerto de la Cruz",
@@ -779,9 +782,10 @@
       "chapter": "giardino-botanico",
       "level": "researched",
       "sources": [
+        "https://www.webtenerife.co.uk/what-see/gardens-and-parks/jardin-botanico/",
         "https://www.webtenerife.co.uk/what-see/gardens-and-parks/jardin-botanico/"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "es-la-laguna",

@@ -41,7 +41,7 @@
      "title": "Verso Valladolid",
      "art": "convento",
      "base": "valladolid",
-     "plan_b": "A Valladolid l'orologio torna indietro di un'ora: gli orari di oggi sono già quelli locali. Il sole tramonta poco dopo le 17: si parte da Puerto Morelos in mattinata.",
+     "plan_b": "A Valladolid l'orologio torna indietro di un'ora: gli orari di oggi sono già quelli locali. D'inverno il sole tramonta presto, anche poco dopo le 17: si parte da Puerto Morelos in mattinata.",
      "stops": [
       {
        "block": "mx-valladolid",
@@ -175,7 +175,7 @@
      "title": "Calakmul",
      "art": "giungla",
      "base": "conhuas",
-     "plan_b": "Si parte da Conhuás alle 7 con il pieno, il pranzo e l'acqua: lungo la strada non c'è niente. Si lascia il sito entro le 14, perché il sole tramonta poco dopo le 17.",
+     "plan_b": "Si parte da Conhuás alle 7 con il pieno, il pranzo e l'acqua: lungo la strada non c'è niente. Si lascia il sito entro le 14, perché d'inverno il sole tramonta anche poco dopo le 17.",
      "stops": [
       {
        "block": "mx-calakmul",
@@ -273,7 +273,7 @@
      "title": "Verso Valladolid",
      "art": "convento",
      "base": "valladolid",
-     "plan_b": "A Valladolid l'orologio torna indietro di un'ora: gli orari di oggi sono già quelli locali. Il sole tramonta poco dopo le 17: si riparte da Puerto Morelos entro le 11.",
+     "plan_b": "A Valladolid l'orologio torna indietro di un'ora: gli orari di oggi sono già quelli locali. D'inverno il sole tramonta presto, anche poco dopo le 17: si riparte da Puerto Morelos entro le 11.",
      "stops": [
       {
        "block": "mx-puerto-morelos",
@@ -603,7 +603,7 @@
      "title": "Verso Valladolid",
      "art": "convento",
      "base": "valladolid",
-     "plan_b": "A Valladolid l'orologio torna indietro di un'ora: gli orari di oggi sono già quelli locali. Il sole tramonta poco dopo le 17: si parte da Puerto Morelos in mattinata.",
+     "plan_b": "A Valladolid l'orologio torna indietro di un'ora: gli orari di oggi sono già quelli locali. D'inverno il sole tramonta presto, anche poco dopo le 17: si parte da Puerto Morelos in mattinata.",
      "stops": [
       {
        "block": "mx-valladolid",
