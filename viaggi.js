@@ -54,7 +54,7 @@
   };
   const leggiCopia = async id => { try { const x = await (await caches.open(DATI)).match(copia(id)); return x ? await x.json() : null; } catch (e) { return null; } };
 
-  // Il programma è cambiato (prima, ora: due TRIP). Quello che la persona ha segnato con il numero del giorno o della domanda si sposta sulla stessa cosa di prima; se non c'è più si toglie.
+  // Il programma è cambiato (prima, ora: due TRIP). Quello che la persona ha segnato con il numero del giorno, della domanda o della casella del bingo si sposta sulla stessa cosa di prima; se non c'è più si toglie.
   // Le cose da fare con altre date o altre persone tornano da fare, se a cambiare i dettagli è stato chi ha creato il viaggio (cambiato): un letto prenotato per la notte sbagliata va rivisto
   function riporta(id, prima, ora, cambiato) {
     const nuovi = { timbri: {}, giochi: {}, 'ui:todo': {} }, dove = (L, f) => { const i = (L || []).findIndex(f); return i < 0 ? null : i; };
@@ -64,6 +64,7 @@
       nuovi.timbri[i + '-' + j] = a == null ? null : a + '-' + ora.days[a].stops.findIndex(y => !y.id && y.n === s.n);
     }));
     prima.quiz.forEach((q, i) => { const a = dove(ora.quiz, x => x.q === q.q); nuovi.giochi['quiz_' + i] = a == null ? null : 'quiz_' + a; });
+    (prima.bingo || []).forEach((x, i) => { const a = dove(ora.bingo, y => y === x); nuovi.giochi['bingo_' + i] = a == null ? null : 'bingo_' + a; });
     prima.missioni.forEach((m, i) => { for (const k of ['s', 'p']) if (m[k]) { const a = dove(ora.missioni, x => x[k] === m[k]); nuovi.giochi[`mis_${i}_${k}`] = a == null ? null : `mis_${a}_${k}`; } });
     for (const [k, titolo, testo] of prima.todo) {
       const x = ora.todo.find(y => y[1] === titolo && y[2] === testo) || (!cambiato && (ora.todo.find(y => y[0] === k && y[1] === titolo) || ora.todo.find(y => y[1] === titolo) || ora.todo.find(y => y[0] === k)));

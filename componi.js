@@ -254,7 +254,7 @@
     }
     const ultima = inAuto.lastIndexOf(true), prima = inAuto.indexOf(true), quando = (x, z) => x === z ? Maiu(con('il', giorno(x))) : `${Maiu(con('dal', giorno(x)))} ${con('al', giorno(z))}`;
     // Che cosa prenotare e quando. q dice in che gruppo sta: "primi" quello che si riempie presto o decide le date, "dopo" il resto, "fine" i controlli.
-    // Con i giorni di anticipo scritti dalla fonte c'è una data: entro quando (book_days_before) o da quando, non prima (book_opens_days). Senza, non se ne inventa una
+    // Con i giorni di anticipo scritti dalla fonte c'è una data: entro quando (book_days_before) o da quando (book_opens_days; "circa", perché "un mese prima" nel catalogo sono 28 giorni). Senza, non se ne inventa una
     const conData = x => x?.book_days_before != null || x?.book_opens_days != null;
     const entro = (x, i, q) => x?.book_opens_days != null ? { q: 'data', apre: piu(giorno(i), -x.book_opens_days) } : x?.book_days_before != null ? { q: 'data', entro: piu(giorno(i), -x.book_days_before) } : { q };
     // Per un letto l'anticipo scritto vale nei mesi pieni: negli altri la data non si dice. Da quando si prenota vale sempre
@@ -310,7 +310,7 @@
 
   // Una cosa da prenotare con la sua data, vista oggi. d: il giorno che conta. subito: è già ora
   function scadenza(c, oggi) {
-    if (c?.apre) return c.apre > oggi ? { d: c.apre, apre: true, testo: `Si prenota ${con('dal', c.apre)}, non prima.` } : { subito: true, testo: 'Si può già prenotare.' };
+    if (c?.apre) return c.apre > oggi ? { d: c.apre, apre: true, testo: `Si prenota da circa ${con('il', c.apre)}.` } : { subito: true, testo: 'Si può già prenotare.' };
     if (c?.entro) return c.entro >= oggi ? { d: c.entro, testo: `Entro ${con('il', c.entro)}.` } : { subito: true, testo: `Subito: il consiglio è di farlo entro ${con('il', c.entro)}.` };
     return null;
   }
