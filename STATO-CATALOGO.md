@@ -29,6 +29,14 @@ Done in steps, one commit each. **Step 1, Croatia:**
 - Not known: whether boat and train run every day in winter. The park page of 25 December gives their hours without a season; in January 2023 the upper lakes were closed. The `plan_b` says to phone.
 - `archive-api.open-meteo.com` has a `robots.txt` that refuses programs (read on 25 December 2026). The climate of Albania, Croatia and Iceland comes from there: do not ask it again; use a national service or a table with its years.
 
+**Step 2, `climate` of the other routes:**
+
+- Tenerife, `es-nord-verde`: La Laguna, 1981-2010, station C447A of AEMET.
+- Costa Rica, `cr-caraibi-e-valli-antiche`: Puerto Viejo has no table; the numbers are of Limón airport, on the same coast, 2005-2025, from the PDF of the national weather service (IMN). The text says so.
+- Iceland: `is-costa-sud` and `is-quattro-giorni` Reykjavík 1991-2020; `is-ghiaccio-piano` Vík 1961-1990, the only table for Vík that opened: old, and the years are written.
+- Mexico: `mx-giro-dei-maya` and `mx-yucatan-piano` Mérida 1991-2020; `mx-valladolid-e-cenote` Valladolid 1981-2000. Iceland and Mexico come from the climate tables of Wikipedia, which name the national services.
+- **Left out: `no-fiordi-grande-traversata`.** Ålesund and Åndalsnes have only daily averages, not highs and lows; Lærdal has them, but no route sleeps there and their source is weak. The app then gives no temperature for a place where the trip does not sleep.
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
