@@ -32,7 +32,7 @@
      "art": "arrivo",
      "base": "krakow",
      "kind": "arrival",
-     "plan_b": "Con la nebbia, frequente d'inverno, il volo può tardare: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "plan_b": "Se il volo tarda, per la nebbia o per altro, niente paura: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
      "stops": [
       {
        "link": "pl-treno-aeroporto",
@@ -126,16 +126,13 @@
   {
    "id": "pl-cracovia-zakopane-inverno",
    "name": "Cracovia e Zakopane, tra legno e monti",
-   "text": "Tre notti a Cracovia e due a Zakopane, il paese ai piedi dei Tatra, nei mesi freddi. Si gira in bus e a piedi, tra case di legno, un mercato di formaggi e la via del passeggio. Non ci sono sentieri di montagna: in questa stagione servono esperienza e bollettini. La neve in paese è possibile, ma nessuno può prometterla.",
+   "text": "Tre notti a Cracovia e due a Zakopane, il paese ai piedi dei Tatra, d'inverno. Si gira in bus e a piedi, tra case di legno, un mercato di formaggi e la via del passeggio. Non ci sono sentieri di montagna: in questa stagione servono esperienza e bollettini. La neve in paese è possibile, ma nessuno può prometterla.",
    "photo": "koliba",
    "months": [
-    10,
-    11,
     12,
     1,
     2,
-    3,
-    4
+    3
    ],
    "difficulty": 2,
    "wild": 2,
@@ -149,7 +146,7 @@
      "art": "arrivo",
      "base": "krakow",
      "kind": "arrival",
-     "plan_b": "Con la nebbia, frequente d'inverno, il volo può tardare: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "plan_b": "Se il volo tarda, per la nebbia o per altro, niente paura: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
      "stops": [
       {
        "link": "pl-treno-aeroporto",
@@ -190,7 +187,7 @@
      "art": "autobus",
      "base": "zakopane",
      "kind": "transfer",
-     "plan_b": "Con neve forte o strada bloccata si prende una corsa dopo, oppure il treno. Se non parte nulla si resta a Cracovia un'altra notte e si visita il centro con più calma.",
+     "plan_b": "Se il bus è pieno o la strada è bloccata si prende una corsa dopo, oppure il treno. Se non parte nulla si resta a Cracovia un'altra notte e si visita il centro con più calma.",
      "stops": [
       {
        "link": "pl-bus-zakopane",
@@ -206,7 +203,7 @@
      "title": "Le case di legno di Zakopane",
      "art": "legno",
      "base": "zakopane",
-     "plan_b": "Il giorno è leggero apposta: con vento, neve o pioggia ci si ferma al caldo in un caffè e si riparte. Se il museo è chiuso, Villa Koliba si guarda da fuori.",
+     "plan_b": "Il giorno è leggero apposta: con vento, freddo o pioggia ci si ferma al caldo in un caffè e si riparte. Se il museo è chiuso, Villa Koliba si guarda da fuori.",
      "waiting": [
       "pl-gubalowka",
       "pl-museo-tatra",
@@ -233,7 +230,7 @@
      "base": "krakow",
      "kind": "transfer",
      "plan_b": "Se il bus è in ritardo o la strada è bloccata si prende la corsa dopo o il treno. Dopo c'è ancora una notte a Cracovia, così il volo non è a rischio.",
-     "keep": "È la notte di sicurezza prima del volo: con neve o traffico il bus può tardare.",
+     "keep": "È la notte di sicurezza prima del volo: con il maltempo o il traffico il bus può tardare.",
      "stops": [
       {
        "block": "pl-mercato",
@@ -300,7 +297,7 @@
      "art": "arrivo",
      "base": "krakow",
      "kind": "arrival",
-     "plan_b": "Con la nebbia, frequente d'inverno, il volo può tardare: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "plan_b": "Se il volo tarda, per la nebbia o per altro, niente paura: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
      "stops": [
       {
        "link": "pl-treno-aeroporto",
@@ -369,7 +366,7 @@
      "art": "autobus",
      "base": "zakopane",
      "kind": "transfer",
-     "plan_b": "Con neve forte o strada bloccata si prende una corsa dopo, oppure il treno. Se non parte nulla si resta a Cracovia un'altra notte e si visita il centro con più calma.",
+     "plan_b": "Se il bus è pieno o la strada è bloccata si prende una corsa dopo, oppure il treno. Se non parte nulla si resta a Cracovia un'altra notte e si visita il centro con più calma.",
      "stops": [
       {
        "link": "pl-bus-zakopane",
@@ -383,9 +380,9 @@
     },
     {
      "title": "Le case di legno di Zakopane",
-     "art": "legno",
+     "art": "cimitero",
      "base": "zakopane",
-     "plan_b": "Il giorno è leggero apposta: con vento, neve o pioggia ci si ferma al caldo in un caffè e si riparte. Se il museo è chiuso, Villa Koliba si guarda da fuori.",
+     "plan_b": "Il giorno è leggero apposta: con vento, freddo o pioggia ci si ferma al caldo in un caffè e si riparte. Se il museo è chiuso, Villa Koliba si guarda da fuori.",
      "waiting": [
       "pl-gubalowka",
       "pl-museo-tatra",
@@ -412,7 +409,7 @@
      "base": "krakow",
      "kind": "transfer",
      "plan_b": "Se il bus è in ritardo o la strada è bloccata si prende la corsa dopo o il treno. Dopo c'è ancora una notte a Cracovia, così il volo non è a rischio.",
-     "keep": "È la notte di sicurezza prima del volo: con neve o traffico il bus può tardare.",
+     "keep": "È la notte di sicurezza prima del volo: con il maltempo o il traffico il bus può tardare.",
      "stops": [
       {
        "block": "pl-mercato",

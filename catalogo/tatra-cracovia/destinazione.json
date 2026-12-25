@@ -185,7 +185,7 @@
    1.7,
    -2.2
   ],
-  "years": "Periodo non indicato dalla fonte",
+  "years": "non indicati dalla fonte",
   "sources": [
    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
   ],
@@ -319,17 +319,27 @@
   [
    "giacca",
    "Giacca contro vento e pioggia",
-   "A Zakopane il tempo cambia in fretta, in ogni stagione"
+   "Si gira quasi sempre a piedi e il tempo può cambiare in fretta"
   ],
   [
    "strati",
    "Una maglia in più",
-   "Nella miniera ci sono 17-18 gradi anche in agosto"
+   "Nella miniera ci sono 17-18 gradi anche in agosto",
+   {
+    "blocks": [
+     "pl-wieliczka"
+    ]
+   }
   ],
   [
    "zainetto",
    "Zaino piccolo",
-   "In miniera si entra al massimo con 20 × 20 × 35 cm"
+   "In miniera si entra al massimo con 20 × 20 × 35 cm",
+   {
+    "blocks": [
+     "pl-wieliczka"
+    ]
+   }
   ],
   [
    "sciarpa",
@@ -424,7 +434,7 @@
    "blocks": [
     "pl-krupowki"
    ],
-   "text": "Zakopane è più in alto di Cracovia, tra 800 e 1.100 metri, e fa più freddo: in gennaio la massima media è di circa un grado e la minima di sette sotto zero. La neve non è garantita."
+   "text": "Zakopane è più in alto di Cracovia, tra 800 e 1.100 metri, e fa più freddo: in gennaio la massima media è di circa un grado e la minima di sette sotto zero, in aprile e in ottobre circa 11-12 gradi di giorno e 1-2 di notte. La neve non è garantita."
   },
   {
    "months": [
@@ -578,8 +588,8 @@
  },
  "embassy": {
   "name": "Ambasciata d'Italia a Varsavia",
-  "address": "Plac Dąbrowskiego 6, Varsavia. A Cracovia c'è un consolato onorario: Rynek Główny 12, +48 12 617 02 08",
-  "phone": "+48 22 8263471; per emergenze +48 605 322 772",
+  "address": "Plac Dąbrowskiego 6, Varsavia. A Cracovia c'è un consolato onorario: Rynek Główny 12, +48 12 617 02 08. Per emergenze a Varsavia: +48 605 322 772",
+  "phone": "+48 22 8263471",
   "sources": [
    "https://www.viaggiaresicuri.it/schede_paese/pdf/POL.pdf"
   ],

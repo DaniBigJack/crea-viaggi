@@ -754,35 +754,54 @@ Branch `claude/inverno-nord`, checked again on 24 and 25 December 2026. 8 ready 
 
 Sledges with dogs are in no route; the visit to a reindeer family is a draft, optional, with the guidance of the Sámi Parliament.
 
-## Kraków and the Tatra mountains (`tatra-cracovia`): in progress, not online
+## Kraków and the Tatra mountains (`tatra-cracovia`): written, waits for the second check
 
-Branch `claude/tatra-cracovia`, started on 25 December 2026. **Not in `indice.json`, not to be published.**
+Branch `claude/tatra-cracovia`, 25 December 2026. In `indice.json` of the branch, **not online**. 23 ready places with photo, 13 drafts, 3 links, 3 routes, 20 quiz questions, 19 facts, 18 missions, 23 book chapters, 11 drawings of its own. Everything is `researched`.
 
-**Plan**
-- Airport: KRK (Kraków). Trains to the city every 30 minutes, about 20 minutes (Wikivoyage, price of January 2025). No car.
-- Bases: Kraków, Zakopane.
-
-| Route | Days | Months | Effort | State |
+| Route | Days | Months | Effort | Cost per day (1, 2, 4 people) |
 |---|---|---|---|---|
-| Kraków on foot, with the salt mine | 4 | all | 1 | to write: the sources open |
-| Kraków and Zakopane in winter, without mountain trails | 6 | December to March | 2 | to write: town, wooden houses, cemetery, funicular |
-| Kraków and the valleys of the Tatra | 7 or 8 | summer and autumn | 3 | **stopped**: needs the rules of the park |
+| `pl-cracovia-a-piedi`, Kraków and the salt mine | 4 | all | 1 | 100, 70, 70 |
+| `pl-cracovia-zakopane-inverno`, Kraków and Zakopane | 6 | December to March | 2 | 90, 60, 60 |
+| `pl-cracovia-zakopane-calma`, Kraków, the mine and Zakopane | 7 | April to November | 2 | 100, 70, 70 |
 
-The first one is the answer to "cold in April, cold in October": average maximum in Kraków 15.8 in April and 14.6 in October (Wikivoyage), under the limit of 16.
+No car. Airport KRK, bases Kraków and Zakopane. Answers with no trip, before and with this destination: cold and low budget 37% to 22%, cold in April 33% to 16%, cold in October 20% to 17%, all together 7.8% to 5.5%.
 
-**Blocker: the official sites are closed to this environment.** The network settings refuse them, for curl and for the web reader. They were not got around.
+**Not done as asked: the route of effort 3 with the valleys of the Tatra.** It needs the rules of the park and the avalanche bulletin, and those sites are closed for this network. The 7 day route stays in the town and says so; it is effort 2.
+
+**Official sites refused by the network settings of this environment** (not got around):
 - Safety and trails: tpn.gov.pl, tpn.pl, topr.pl, lawiny.topr.pl, hzs.sk, tanap.sk
 - Rides: intercity.pl, majerbus.pl, szwagropol.pl, strama.eu, mpk.krakow.pl, krakowairport.pl
 - Places: krakow.travel, wawel.krakow.pl, wieliczka-saltmine.com, kopalnia.pl, muzeumkrakowa.pl, mnk.pl, muzeumtatrzanskie.pl, zakopane.pl, pkl.pl, auschwitz.org
 - Holidays, prices, embassy: gov.pl, stat.gov.pl, krakow.stat.gov.pl, ambvarsavia.esteri.it
 
-Wikivoyage (3 pages read) and Wikipedia (about 20 pages read) then answered 429: stopped there.
+Wikivoyage (3 pages) and Wikipedia (about 20) were read, then answered 429: stopped there.
 
-**What this means**
-- No mountain trail goes in a route. Seen only in web searches, so **not used as facts**: walking in the park at night is said to be forbidden from 22 to 5 all year since February 2026; the whole park was closed for snow at the end of March 2026.
-- Slovak side: left out. Neither the closed season of the high trails nor a bus could be read on an official page.
-- Auschwitz-Birkenau: left out. It needs the official visiting rules.
-- Cost per day: no page with food or bed prices opens, so it stays "da calcolare".
+**So most facts rest on guides, not on official pages:** Routard, Rough Guides, Wikivoyage, Wikipedia, UNESCO, viaggiaresicuri.it, gov.uk. **For the second check, from a network that opens the official sites, in this order:**
+1. Wieliczka: opening on holidays, price (143 zloty is of November 2025), bag size.
+2. Buses Kraków-Zakopane: real hours, price, and 24-26 and 31 December, 1 and 6 January, Easter, 1 and 3 May, 1 and 11 November. No timetable was read: the text says to book only a ride seen on the site, and gives the train as the other way.
+3. Trains to the airport (price of January 2025) and to Wieliczka.
+4. Cathedral, St Mary's (price), Old Synagogue, Remuh, Collegium Maius courtyard, Villa Koliba (price is old), wooden church: hours. Where they were not read, the text says so.
+5. Polish winter school holidays: no official page, so no dates; the text says to ask the hotel. Epiphany is not in the list of Rough Guides: the text says "can be a holiday". Corpus Christi is in `good_to_know` without a date.
+6. Climate of Kraków: from Wikivoyage, years not given. In April the average maximum is 15.8, just under the limit of 16 for "cold": a newer table could change the answers for April.
+7. Position of the wooden church, the cemetery and the market in Zakopane, of the theatre, St Adalbert, Plac Nowy and via Floriańska: placed by us on the right street with OSRM, not read on a page.
+
+**Left out:**
+- Mountain trails, Kasprowy, Morskie Oko (draft). Horse carts are not named at all. Seen only in web searches, so not used as facts: walking in the park at night is said to be forbidden from 22 to 5 since February 2026; the park was closed for snow at the end of March 2026.
+- Slovak side: neither the closed season of the high trails nor a bus could be read on an official page.
+- Auschwitz-Birkenau: it needs the official visiting rules. In Kazimierz there is no quiz, mission or joke about the Shoah.
+- Gubałówka: no usable photo without people in front. Schindler's factory, Czartoryski museum and others: no photo or no price.
+
+**Cost per day:** beds and food are weak (guides, no month): see `COSTI.md`. Tickets without a price (St Mary's, the buses to Zakopane) count as zero, so the real figure is a little higher.
+
+**Safety:** one sober line on the shooting of November 2026 in Kraków, from gov.uk.
+
+**Photos:** read on each Flickr page.
+- José Antonio Cardoso Lagares (`sky_hlv`), CC BY 2.0: 18 photos, June and July 2018. His photos have a thin grey frame: 12 pixels were cut on each side (more in `plac-nowy`).
+- Jorge Láscar (`jlascar`), Andrew Milligan sumo, Agnieszka Baranowska (`25777650@N08`), CC BY 2.0. Małopolski Instytut Kultury (`mik_krakow`), CC BY-SA 2.0; it has 113 photos of Zakopane.
+- Do not share: sinava, kalakeli, yvonneoelsner, alessandrorossini, kh-67, anselmoportes, lopamudrabarman, dayseraph, peterolthof, adamnowak, polandmfa, ntrinkhaus, bazylek, mikebertino90, photoshopnogo.
+- Winter photos: only Villa Koliba (January 2009), the cover of the winter route. The others are of summer.
+
+**Request to the app chat (small):** the map draws neighbour countries in the colour of the sea. Near Zakopane Slovakia looks like water. The same happens in Lapland.
 
 ## Next
 

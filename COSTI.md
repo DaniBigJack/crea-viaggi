@@ -44,7 +44,7 @@ In `percorsi.json`, `car_extra` on a route: tolls, parking, car ferries and the 
 
 ## The prices collected
 
-They are in `strumenti/prezzi.json`, with pages and dates, for ten destinations since 24 December 2026 and for Finnish Lapland since 25 December. `links` holds the prices of single buses and transfers, one adult one way, for `cost_eur` in `collegamenti.json`. `status` is `ok` or `weak` (an estimate of a travel site, an old price, or a price list that does not name the season). In `car_extra`, `complete: false` means that the note says what is missing: do not use it as it is.
+They are in `strumenti/prezzi.json`, with pages and dates, for ten destinations since 24 December 2026 and for Finnish Lapland and Kraków since 25 December. `links` holds the prices of single buses and transfers, one adult one way, for `cost_eur` in `collegamenti.json`. `status` is `ok` or `weak` (an estimate of a travel site, an old price, or a price list that does not name the season). In `car_extra`, `complete: false` means that the note says what is missing: do not use it as it is.
 
 How the beds were chosen (`bed` for a whole destination, `bases` for single places):
 
@@ -103,8 +103,11 @@ Euros per person per day with these prices, without the flight. People see a fig
 | Il Circolo polare, senza fretta (`fi-rovaniemi-piano`), 4 days | 320 | 190 | 190 | 220 | 140 | 140 |
 | Inari, la terra dei sami (`fi-inari-sami`), 5 days | 230 | 160 | 160 | 230 | 160 | 160 |
 | Dal Circolo polare al lago Inari (`fi-grande-nord`), 7 days | 290 | 190 | 190 | 250 | 170 | 170 |
+| Cracovia a piedi e la miniera di sale (`pl-cracovia-a-piedi`), 4 days | – | – | – | 100 | 70 | 70 |
+| Cracovia e Zakopane, tra legno e monti (`pl-cracovia-zakopane-inverno`), 6 days | – | – | – | 90 | 60 | 60 |
+| Cracovia, il sale e Zakopane con calma (`pl-cracovia-zakopane-calma`), 7 days | – | – | – | 100 | 70 | 70 |
 
-In Lapland the busy month is December, the others are January to March. A dash means that the trip has no month of that kind. Morocco has one price for the whole year.
+In Lapland the busy month is December, the others are January to March. A dash means that the trip has no month of that kind. Morocco and Kraków have one price for the whole year.
 
 How much to trust them:
 
@@ -120,6 +123,7 @@ How much to trust them:
 - New Zealand: the car in summer is the weakest price of all: the pages go from 90 to 350 NZD a day.
 - Japan: Kyoto and the temples are good. The small towns are weak.
 - Finnish Lapland: Inari is good (two price lists), Saariselka fair, Rovaniemi weak, because the pages differ a lot. In the days of Christmas and New Year Rovaniemi costs much more (rooms from 500 euros), and the figure for December does not show it. The ride between Inari and Saariselka is a private car of 190 euros, counted as shared by two: for one person alone the trips `fi-inari-sami` and `fi-grande-nord` cost 10 to 20 euros a day more than the table.
+- Kraków and Zakopane: beds and food are weak. They come from three travel guides, and no page gives prices by month, so there is one price for the whole year: Christmas, New Year, winter school holidays and August in Zakopane cost more. The bus between Kraków and Zakopane has no price and counts as zero.
 - In general, stops whose price is not known (boats, guides, camel rides) count as zero, and the note under the cost in the trip says that they are left out. The app says "da calcolare" only when car, road, beds or food are missing.
 - Tried in a copy of the catalogue with all these prices: the validator accepts them, all the tests pass, and the answers that find no trip go from 34% to 29%.
 
