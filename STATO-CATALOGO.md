@@ -879,7 +879,7 @@ Five smaller requests are in the section about New Zealand.
 
 ## Turkish coast (`turchia-licia`): plan only, not online
 
-Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **No folder yet, not in `indice.json`.** The owner sees this plan before the places are written. The mailbox has the claim (message 43 in `per-panoramica.md`).
+Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **No folder yet, not in `indice.json`.** The owner approved this plan and the three routes on 25 December 2026; the places are written in a new chat, on this same branch. The mailbox has the claim (message 43 in `per-panoramica.md`).
 
 **Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. About 70 euros a day each for two people, by minibus and in simple pensions (`candidates` in `strumenti/prezzi.json`; the beds in Cirali are the weak point).
 
