@@ -41,7 +41,7 @@ Listed by Daniele on 23 December 2026. Order agreed with them on 24 December 202
 Static site, no framework. `build.ps1` only writes the generated files.
 
 - `loader.js`: theme, then what the address asks for. Nothing = questions; `?v=<code>` = a created trip; `?t=albania-sud` = the example; `?daniele` = Daniele's page.
-- "Sono flessibile" is `mese: 0`, only in the questions. `flessibile()` in `abbina.js` tries every month of a route and keeps the best; the person can change it in the preview. A created trip always has the real month, plus `flessibile: true`.
+- "Sono flessibile" is `mese: 0`, only in the questions. `flessibile()` in `abbina.js` tries every month of a route and keeps the best, at the same points the first one starting two weeks from today (on 25 December it offers January, not the December after); the person can change it in the preview. A created trip always has the real month, plus `flessibile: true`.
 - `persone` (1 to 12) and `citta` (a key of `CITTA` in `abbina.js`) are asked in the preview, after the choice. They may be missing: older trips, or "Un'altra, o non lo so ancora". They go in the things to book and in the total cost, when the cost per day is known. The app has no flight data and says so.
 - `abbina.js`: from six answers to proposals. Calculations only. Reads only `catalogo/sommario.json`, so the app opens fast with any number of destinations.
 - `scena.js`: the photo behind the questions. See "The look".

@@ -6,7 +6,7 @@ const A = window.Abbina, C = window.Componi, V = window.Viaggi, B = window.Datab
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const maiu = s => s[0].toUpperCase() + s.slice(1);
 const euro = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €';
-const gradi = n => n.toLocaleString('it-IT') + '\u00a0°C';
+const gradi = n => String(Math.round(n)).replace('-', '−') + '\u00a0°C';
 const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m % 60; return [o && o + ' h', r && r + ' min'].filter(Boolean).join(' '); };
 
 const leggi = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
@@ -78,7 +78,7 @@ function possibili(i) {
   copertine ||= mescola(cat.destinazioni.flatMap(D => D.routes.map(route => ({ D, route, url: foto({ D }, route.photo), nome: D.dest.name, credito: credito({ D }, route.photo) })))).sort((a, b) => APRE.includes(b.route.photo) - APRE.includes(a.route.photo));
   const mese = i > 0 && r.mese ? copertine.filter(x => x.route.months.includes(r.mese)) : copertine;
   const giorni = i > 1 ? mese.filter(x => Math.abs(x.route.days.length - r.giorni) <= R().days_shift) : mese;
-  const ultimi = i === 5 ? A.proponi(cat, { ...r, fatica: 5 }, Number(oggi().slice(5, 7))).map(o => copertine.find(x => x.route.id === o.id)) : [];
+  const ultimi = i === 5 ? A.proponi(cat, { ...r, fatica: 5 }, mese0()).map(o => copertine.find(x => x.route.id === o.id)) : [];
   return [ultimi, giorni, mese, copertine].find(L => L.length);
 }
 // Il cursore cambia la foto: un viaggio selvaggio quanto si è scelto, se si può nel mese giusto
@@ -183,7 +183,8 @@ function aParole(k, v) {
     fatica: () => `con ${d > 0 ? 'più' : 'meno'} fatica, ${v} su 5`
   }[k]();
 }
-const mese0 = () => Number(oggi().slice(5, 7)), viaggi = n => n === 1 ? '1 viaggio' : n + ' viaggi';
+// Chi è flessibile sul mese parte da quello di fra due settimane: il 25 dicembre si propone gennaio, non il dicembre dell'anno dopo
+const mese0 = () => Number(C.piu(oggi(), 14).slice(5, 7)), viaggi = n => n === 1 ? '1 viaggio' : n + ' viaggi';
 // Un viaggio che va bene cambiando una risposta, o due: un tocco, in qualunque punto della scheda, e si vedono i giorni
 const vicino = ({ cambi, o }) => `<article class="prop vicino"><div class="pfoto">${testata(o, 'h3')}</div><div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>
     <p class="cambi">${esc(maiu(Object.entries(cambi).map(([k, v]) => aParole(k, v)).join(' e ')))}</p>${o.mesi ? `<p class="small mute">Va bene ${esc(neiMesi(o.mesi))}.</p>` : ''}${fatti(o)}
