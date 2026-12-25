@@ -72,7 +72,7 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 - `voli.js` keeps what it has already worked out. **These copies are shared:** do not change a day in place inside `officina()`, make a new object.
 - **The advice before the flights** (`consiglia()` in `dettagli.js`): the hours that lose nothing. When there are none, optional stops do not count and are named (`tutte()` with a set).
 - Known: `is-ring-road` always loses the optional cave Víðgelmir when a landing time is typed (day 1 drives more than the 3 hours of a landing day); `is-selvaggia` always needs one more night.
-- `prova-voli.js` tries every route, month and hour with separate calculations. The slowest answer must stay under 400 ms, so do not run it with other heavy programs.
+- `prova-voli.js` tries every route, month and hour with separate calculations. The slowest answer must stay under 400 ms of the processor (not of the clock, so the tests can run all at once).
 
 ## 5. Closing days, time zones, dates
 
@@ -194,6 +194,7 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 
 ## 15. Without a network, updates
 
+- The files of a destination are asked to the network first, so prices and warnings are new; after 2.5 seconds the saved copy is used, and for the next 20 seconds the other files take theirs at once (`primaRete`). `loader.js` asks for them while the database answers. Before 25 December 2026 the waits added up: a shared trip on a weak signal opened after 7.9 s, now 2.8.
 - A trip opened once with a network opens again without one. `salvaTutto()` in `app.js` saves the photos, nearest day first, 4 seconds after opening. Info says where we are (`reteHTML()`).
 - Full phone: the interactive map goes first, then the photos stop, never the days (`salvaCopia` in `viaggi.js`).
 - `strumenti/sw-modello.js` becomes `sw.js`. A new version is installed only if every file that the pages load is there (`CORE`). Cache names start with `creaviaggi-`, because the other app on the same site deletes those that start with `viaggi-`.

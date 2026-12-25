@@ -126,6 +126,15 @@ window.pronta = (function apri() {
     // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cambiarlo e cancellarlo
     const k = segreto && (location.hash.match(/^#creatore=(\w{22})$/) || [])[1];
     let rec = segreto ? noto && Viaggi.dati(noto) : Viaggi.leggi(v), db = null;
+    // Solo la destinazione di questo viaggio, più la sua mappa. Se la si conosce già si comincia subito, mentre il database risponde: su una rete lenta le due attese non si sommano
+    const leggiMeta = async id => {
+      const cat = await Abbina.carica(json), S = cat.destinazioni.find(D => D.id === id);
+      if (!S) throw new Error('destinazione non trovata: ' + id);
+      presto(['mappa.js', ...(S.drawings ? ['disegni.js'] : [])].map(f => `catalogo/${id}/${f}`));
+      return [cat, S, ...await Promise.all([Abbina.completa(json, id), ...['extra', 'libro', 'tempi'].map(f => json(`${id}/${f}.json`))])];
+    };
+    const inAnticipo = rec && { dest: rec.dest, p: leggiMeta(rec.dest) };
+    inAnticipo?.p.catch(() => {});   // l'errore si vede più sotto, quando i file servono
     if (segreto) {
       const attesa = !rec && setTimeout(() => { const p = document.querySelector('#v-programma .empty'); if (p) p.textContent = 'Ci vuole più del solito: la rete è lenta…'; }, 4000);
       const chiesto = Database.prendi(v).finally(() => clearTimeout(attesa)), via = async () => { await Viaggi.dimentica(v); cancellato(); };
@@ -141,12 +150,10 @@ window.pronta = (function apri() {
       else { db = x; rec = Viaggi.pulito(x); Database.segna(x).catch(e => console.warn(e)); }
     }
     if (!rec) return nonTrovato();
-    // Si legge solo la destinazione di questo viaggio. Se manca qualcosa si usa l'ultima copia buona
+    // Se manca qualcosa della destinazione si usa l'ultima copia buona
     let dati, pezzi;
     try {
-      const cat = await Abbina.carica(json), S = cat.destinazioni.find(D => D.id === rec.dest);
-      if (!S) throw new Error('destinazione non trovata: ' + rec.dest);
-      const [D, extra, libro, tempi] = await Promise.all([Abbina.completa(json, rec.dest), ...['extra', 'libro', 'tempi'].map(f => json(`${rec.dest}/${f}.json`))]);
+      const [cat, S, D, extra, libro, tempi] = await (inAnticipo?.dest === rec.dest ? inAnticipo.p : leggiMeta(rec.dest));
       dati = { trip: Componi.componi(v, rec, { D, extra, libro, tempi, regole: cat.regole }), disegni: !!S.drawings, v: rec };
       // Il programma si ricompone ogni volta: può essere cambiato perché chi ha creato il viaggio ha cambiato i dettagli, o per una correzione nel catalogo. Nei due casi si dice, per tutto il giorno
       const prima = await Viaggi.leggiCopia(v), vecchio = prima?.v || (noto && Viaggi.dati(noto)), T1 = prima?.trip, T2 = dati.trip, giorni = t => JSON.stringify(t.days.map(d => [d.d, d.base, d.stops.map(s => [s.id, s.h])]));

@@ -1,5 +1,5 @@
 // Prove dei voli: ogni percorso, ogni mese, ogni ora di atterraggio e di decollo. Uso: node strumenti/prova-voli.js
-// Per fare più in fretta: node strumenti/prova-voli.js '^no-' prova a tutte le ore solo i percorsi con quel nome. Se se ne lanciano più insieme, la prova della velocità può non passare
+// Per fare più in fretta: node strumenti/prova-voli.js '^no-' prova a tutte le ore solo i percorsi con quel nome.
 // Il risultato di voli.js si ricontrolla da capo, con un altro conto: orari, strada, luce, notti, e che ogni cambiamento sia detto.
 const fs = require('fs'), path = require('path'), A = require('../abbina.js'), O = require('../voli.js');
 const dir = path.join(__dirname, '..', 'catalogo'), leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
@@ -152,13 +152,15 @@ const min = O.min, due = n => String(n).padStart(2, '0');
 
   // ——— ogni percorso, a tutte le ore ———
   const ARR = Array.from({ length: 24 }, (_, i) => due((i + 5) % 24) + ':' + (i % 2 ? '30' : '00')), RIE = ['05:00', '07:15', '08:30', '10:00', '12:00', '15:00', '19:00', '23:30', '02:00'];
+  // Il tempo di calcolo del processo, non quello dell'orologio: con tutte le prove insieme si aspetta il proprio turno, e l'attesa non è lentezza dell'app
+  const cpu = () => { const u = process.cpuUsage(); return (u.user + u.system) / 1000; };
   let lento = 0;
   for (const id in tutti) {
     if (process.argv[2] && !new RegExp(process.argv[2]).test(id)) continue;
     const guai = new Set(); let n = 0, si = 0, t0;
     for (const mese of tutti[id].route.months) for (const fatica of [2, 5]) {
       const x = caso(id, mese, 3, fatica); if (!x || fatica === 2 && JSON.stringify(ids(x.days)) === JSON.stringify(ids(caso(id, mese, 3, 5).days))) continue;   // gli stessi giorni si provano una volta sola
-      const una = (V, che) => { t0 = performance.now(); const r = O.adatta(x, V); let ms = performance.now() - t0; for (let k = 0; k < 2 && ms > 200; k++) { t0 = performance.now(); O.adatta(x, V); ms = Math.min(ms, performance.now() - t0); } lento = Math.max(lento, ms); n++;   /* una pausa del computer non conta: si riprova */ if (!r.ok) { if (!r.perche || /undefined|null/.test(r.perche)) guai.add('rifiuto senza motivo ' + che); return; } si++; if (/undefined|NaN|null/.test(r.frasi.join() + r.conti)) guai.add('frase rotta ' + r.frasi); for (const g of [...controlla(x, V, r), ...primoGiorno(x, V, r), ...visitaInPiu(x, V, r)]) guai.add(`${mese} ${che}: ${g}`); };
+      const una = (V, che) => { t0 = cpu(); const r = O.adatta(x, V); let ms = cpu() - t0; for (let k = 0; k < 2 && ms > 200; k++) { t0 = cpu(); O.adatta(x, V); ms = Math.min(ms, cpu() - t0); } lento = Math.max(lento, ms); n++;   /* una pausa del computer non conta: si riprova */ if (!r.ok) { if (!r.perche || /undefined|null/.test(r.perche)) guai.add('rifiuto senza motivo ' + che); return; } si++; if (/undefined|NaN|null/.test(r.frasi.join() + r.conti)) guai.add('frase rotta ' + r.frasi); for (const g of [...controlla(x, V, r), ...primoGiorno(x, V, r), ...visitaInPiu(x, V, r)]) guai.add(`${mese} ${che}: ${g}`); };
       ARR.forEach((h, i) => { una(voli(x, h), h + ' -'); una(voli(x, h, RIE[i % RIE.length]), h + ' ' + RIE[i % RIE.length]); });
       for (const h of RIE) una(voli(x, null, h), '- ' + h);
       for (const piu of [-1, 1]) for (const [a, z] of [['09:00', '15:00'], ['18:00', '08:30'], ['23:00', '12:00']]) una(voli(x, a, z, piu), `${a} ${z} ${piu > 0 ? '+1' : '-1'}`);
