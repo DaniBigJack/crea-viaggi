@@ -1099,13 +1099,12 @@
       },
       "days": [
         {
-          "title": "Arrivo e prima passeggiata sul mare",
+          "title": "Arrivo e primo mare",
           "art": "arrivo",
           "base": "los-cristianos",
           "kind": "arrival",
           "stops": [
-            { "link": "es-bus-aeroporto-cristianos", "at": "15:00" },
-            { "block": "es-los-cristianos", "at": "17:00" }
+            { "link": "es-bus-aeroporto-cristianos", "at": "15:00" }
           ]
         },
         {
@@ -1131,10 +1130,11 @@
           ]
         },
         {
-          "title": "Verso il nord verde",
+          "title": "Dal lungomare al nord verde",
           "art": "giardino",
           "base": "puerto-de-la-cruz",
           "stops": [
+            { "block": "es-los-cristianos", "at": "09:00" },
             { "link": "es-bus-cristianos-puerto", "at": "11:15" },
             { "block": "es-giardino-botanico", "at": "15:15" }
           ]
