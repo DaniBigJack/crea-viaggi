@@ -29,7 +29,7 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 - Stricter than before, and today's catalogue passes: unknown keys in quiz, facts, missions, suitcase and `good_to_know`; `months` that is not a list; an `id` of the suitcase used twice; a night warmer than the day.
 - New note "nobody sees it now": five lines of `good_to_know` speak of months without routes (Albania 2, Iceland 2, Norway 4, Morocco 2, Japan 10).
 
-**Checks**: `prova-valida` 372 of 372 (81 new cases), `build.ps1` refuses nothing in the ten destinations, `prova-abbina` 27 of 27, `prova-componi` 150 of 150, `prova-costi` 18 of 18, `prova-voli` 110 of 110, `prova-pagine` 30 of 30, `prova-google` 34 of 34, `prova-trasloco` 27 of 27. A copy of Croatia with all the new keys passed the validator and came out right in two trips, one in January and one in July. Not checked: Windows PowerShell 5.1.
+**Checks**: `prova-valida` 372 of 372 (81 new cases), `build.ps1` refuses nothing in the eleven destinations (Lapland too), `prova-abbina` 27 of 27, `prova-componi` 153 of 153, `prova-costi` 18 of 18, `prova-voli` 116 of 116, `prova-pagine` 30 of 30, `prova-google` 34 of 34, `prova-trasloco` 27 of 27. A copy of Croatia with all the new keys passed the validator and came out right in two trips, one in January and one in July. Not checked: Windows PowerShell 5.1.
 
 ## Days before to book: `book_days_before` and `book_opens_days` (24 December 2026)
 
