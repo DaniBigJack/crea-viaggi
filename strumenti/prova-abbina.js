@@ -77,6 +77,10 @@ A.carica(leggi).then(async cat => {
   prova('  se non parte in quel mese, niente viaggio', f() && !f(null, { mese: 8 }) && !!A.proponi({ ...tre, destinazioni: tre.destinazioni.filter(D => D.id === 'croazia') }, { ...base, mese: 8 }).length);
   o = f((D, x) => { x.days[2].stops = [x.days[2].stops[1], { link: 'hr-traghetto' }, { block: 'hr-visovac' }, { link: 'hr-traghetto', back: true }]; D.blocks['hr-visovac'].months = [6]; });
   prova('  tolta l\'isola, spariscono andata e ritorno', o && o.tolte.some(t => t.b.id === 'hr-visovac') && o.days[2].programma.length === 1, o && o.days[2].programma);
+  // Le corse che portavano solo a una tappa tolta: programmi inventati, scritti con le sigle. Le maiuscole sono corse, da dove a dove; le minuscole visite
+  const giorno = s => s.split(' ').map(k => /^[a-z]/.test(k) ? { b: k } : { l: { id: k, from: k[0], to: k[1] }, at: '09:00' }), resta = (s, ...via) => A.tieni(giorno(s), x => !via.includes(x.b)).map(x => x.b || x.l.id).join(' ');
+  prova('  anche se si torna con un\'altra corsa, o in due passi', resta('AB uno BA due', 'uno') === 'due' && resta('AB BC uno CA due', 'uno') === 'due' && resta('AB BC uno CB BA', 'uno') === '' && resta('AB uno BC due CA', 'uno', 'due') === '');
+  prova('  ma non se resta qualcosa da vedere, se si va a dormire altrove o se il giro era scritto senza visite', resta('AB uno due BA', 'uno') === 'AB due BA' && resta('AB uno BC due CA', 'uno') === 'AB BC due CA' && resta('AB uno BC', 'uno') === 'AB BC' && resta('AB BA uno due', 'uno') === 'AB BA due' && resta('uno AB BA', 'uno') === 'AB BA');
 
   // Tutte le combinazioni: i filtri duri non si passano mai
   const guai = new Set(), da = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);

@@ -37,8 +37,11 @@ const min = O.min, due = n => String(n).padStart(2, '0');
     const tieni = x.days.filter(d => d.keep).map(d => d.title); no(tieni.every(t => r.days.some(d => d.title === t || d.keep)), 'giorno da tenere saltato');
     for (const b of nuovi) { const i = x.days.findIndex(d => d.tappe.some(t => t.b.id === b)), j = r.days.findIndex(d => d.tappe.some(t => t.b.id === b)); if (r.giorni === r.previsti && i !== j) no(detto.includes(D.blocks[b].name) || detto.includes(`"${x.days[i].title}"`), 'spostata senza dirlo: ' + b); }
     if (r.giorni === r.previsti) r.days.forEach((d, i) => { if (d.base !== x.days[i].base) no(/notte è ad? /.test(detto), 'letto cambiato senza dirlo'); });
-    // Treni e autobus non si perdono: ci sono tutti quelli dei giorni rimasti, nello stesso ordine
-    const corse = L => L.flatMap(d => d.programma.filter(y => y.l).map(y => y.l.id + !!y.back)), rimasti = x.days.filter(d => !detto.includes(`si salta "${d.title}"`));
+    // Treni e autobus non si perdono: ci sono tutti quelli dei giorni rimasti, nello stesso ordine. Tranne un giro che torna da dove è partito, quando nel viaggio non c'è più nessuna delle sue visite
+    const capi = y => y.back ? [y.l.to, y.l.from] : [y.l.from, y.l.to], ci = new Set(r.days.flatMap(d => d.tappe.map(t => t.b.id)));
+    const inutili = P => new Set(P.flatMap((y, a) => y.l ? P.flatMap((w, z) => { const V = P.slice(a, z + 1).filter(t => t.b); return z > a && w.l && capi(y)[0] === capi(w)[1] && V.length && !V.some(t => ci.has(t.b.id)) ? P.slice(a, z + 1) : []; }) : []));
+    const senzaInutili = d => { const via = inutili(d.programma); return { ...d, programma: d.programma.filter(y => !via.has(y)) }; };
+    const corse = L => L.flatMap(d => d.programma.filter(y => y.l).map(y => y.l.id + !!y.back)), rimasti = x.days.filter(d => !detto.includes(`si salta "${d.title}"`)).map(senzaInutili);
     // Con le giornate scambiate cambia l'ordine tra un giorno e l'altro, non dentro il giorno
     const perGiorno = L => JSON.stringify(/scambiato due|l'ordine dei giorni/.test(detto) ? L.map(d => corse([d]).join()).filter(Boolean).sort() : corse(L));
     no(perGiorno(r.days) === perGiorno(rimasti), 'corse perse o cambiate');
