@@ -49,6 +49,18 @@ Done in steps, one commit each. **Step 1, Croatia:**
 - Croatia: a line on shops closed on Sundays (law of July 2023) in `good_to_know`.
 - **Left out:** Finnish winter school holidays (no official page opens: fi.wikipedia, yllas.fi with www, oph.fi are closed for this network); Iceland and Albania (no holiday found that changes a trip from May to September or October, except perhaps Eid al-Adha in Albania, for which we have no page).
 
+**Step 4, conditions on suitcase, `good_to_know` and missions (ten destinations):**
+
+- Where one word was wrong only in some trips the text is now true for all (Albania swimsuit, sun and shoes; Morocco warm clothes; Japan rain jacket; Costa Rica jacket and maps; Canaries, where it was "22 degrees at the sea" also in August). Where the thing itself is not needed there is a condition: water shoes, sleeping mask, head torch in Iceland (August and September), warm clothes in Japan (November to March), sandals, fleece in Costa Rica, binoculars and cenote shoes in Mexico, repellent in New Zealand.
+- `good_to_know`: lines on places (Highlands, Tizi n'Tichka, gorges, Kii, north coast of Japan, Manuel Antonio, Río Celeste, Corcovado, Calakmul, Tulum, Milford, Haast, La Gomera) are shown only to who goes there.
+- **Mistake found in Iceland:** the mission "last group photo before the flight" came on day 1, and "in Reykjavík, before sleeping" on the day of the flight, also in trips that do not sleep there. Now there is a first photo, and the last one is last. The app keeps ticks by the text of the mission.
+
+**Step 6, lines that nobody saw:** taken out, because no route has those months: Albania and Norway and Iceland in winter, Morocco and Japan in summer. The same for the Costa Rican line on rain in the Caribbean from November to January and from May to July. If a route in those months is written, look for them in the history of `destinazione.json` before this commit. The validator has no "nobody sees it now" note left.
+
+**Step 5, `book_ahead`:** on `cr-mistico`, `cr-rio-celeste` (tickets only online, 1,200 people a day), `is-landmannalaugar` (parking, from 9 to 16 in summer) and `es-barranco-masca` (gorge and boat). Left out, because no page of the place that we could open says that one must book: `no-naeroyfjord` and `no-geirangerfjord` (only a "book now" button), `nz-oamaru` (penguins.co.nz and newzealand.com are closed for this network; a web search says that the evenings sell out: check it first), `es-anaga-enigmi` (the shuttle 673 is only for who leaves the car). `cr-corcovado` already has the guide to book.
+
+**Bingo (eleven destinations):** 24 squares now have a condition and stand at the top; for each one there is a plain square at the end, so 16 without conditions stay. No old square changed its words, so no tick is lost where the square is still in the card. Months: aurora from September, dragonfly and lizard in Croatia, snow "in January" only in January, lupins in November and December (Lake Tekapo, Wikipedia: mid-November to the end of December, from a search result, page not opened), snow on the Atlas from November to April. Places: iceberg, orange lighthouse, flamingo, kea, deer, kasbah and similar. Not from a source, only common sense: where a goat on a tree or a kea can be met.
+
 ## Northern Norway (`norvegia-nord`): online since 25 December 2026
 
 Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with photo, 16 drafts, 4 links, 6 routes. Of the aim of 25 to 30 places, two are missing: they wait for free photos.
@@ -95,18 +107,22 @@ All texts read again (561 lines with 203 numbers, drafts included) and compared 
 - **Promises taken out:** snow in titles and texts, "luce blu" on a trip up to April, blue poppies in September. The two winter trips have new names; the ids are the same.
 - **Without a source, out or changed:** "red" warehouse of the Polar Museum (the photo shows it dark brown), colours of the rorbu of Sakrisoy, sheep in tunnels because of the wind (the road office says heat), sleeping bans and the 150 metres for tents, Viking grave of Senja, age of the pines of Anderdalen. After hitting an animal: police 02800 (vegvesen.no) or 175 (Farnesina).
 - **Photos:** the 23 licences read again on Flickr, all right. The text now says that the photo of A is from a mountain path and that the ship in the Trollfjord is bigger than the tour boat.
+- **Suitcase:** shoes, lamp and swimsuit now have their months; bingo squares with conditions were already at the top.
 - **Tromso, busy months:** now January to April, June, September. Wikivoyage says March, April, June and September to November; January is the film festival; February comes from a search only.
 
 **Still uncertain**
 - Brensholmen-Botnhamn from 30 June 2027 and Gryllefjord-Andenes for all of 2027: no times published. Search only: in 2026 Gryllefjord ran from 13 May to 27 September, and a new contract starts in May 2027, so the company may change.
 - Nappstraumtunnelen, summer stop of 2027: the page gives 15 July to 15 August without saying clearly which year. The text says only that it may be free.
-- Seen only in a search, so written as "to be checked": works at the cable car stations, one of the two museums in A closed, short hours of the Arctic Cathedral in winter, holiday closing times. No page about Norwegian holidays opens from here, so there are no `periods` yet; Easter 2027 (28 March) is the calendar.
+- Seen only in a search, so written as "to be checked": works at the cable car stations, one of the two museums in A closed, short hours of the Arctic Cathedral in winter, holiday closing times.
+- `periods`: Christmas, New Year, Easter, 1 May, Ascension, 17 May with Pentecost. The days come from two public lists of holidays that opened here (`holidays` and `date-holidays` on GitHub, which name the Norwegian law). What closes was not read on a page, so the text says "possono". Nobody sees the three of May now: no route has that month. Winter school holidays: no page opened, left out.
+- `climate` for the three routes that sleep far from Tromso (`no-lofoten-piano`, `no-lofoten-dieci`) or partly (`no-grande-nord`): no table for the Lofoten opened (Wikipedia is closed for this work, met.no is not reachable). The app shows Tromso and says that elsewhere it can be different.
+- `book_ahead` is on the Trollfjord boat and the aurora trip. No ferry has it: the three ferries are not booked.
 - Not found: hours of the churches of Trondenes and Vagan, prices, times and season of the Trollfjord boats (September above all), price and hours of Polaria.
 - Vagan church (1898, about 1,200 seats, vote of 1814) was not read again: Wikipedia answered 429 before that page, and nothing more was asked. Seats and year are also on the Flickr page of the photo.
 - The sources of car, fuel and food prices do not open from here: they are the same as in `norvegia-occidentale`. Cost per day stays "to be calculated".
 - Not reachable, besides the list above: polarmuseum.no, lifeinnorway.net, visitbergen.com, norden.org, timeanddate.com, lovdata.no, norgesbank.no, sciencenorway.no, nrk.no, regjeringen.no.
 
-**Checks, repeated with main `8dba181` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` alone 166 of 166, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18, `prova-pagine` 34 of 34, `prova-vecchi` 4 of 4, `prova-google` 34 of 34 (one failed at first: a title was too long, corrected), `prova-trasloco` 27 of 27. Light copies are there for the 23 photos. The 24 trips (each route in each of its months) opened at 390x844 with all days open: no error, nothing wider than the screen, no broken photo; screenshots looked at in a sample of nine. Not seen: online map and weather, closed here. Not run: `prova-valida` (this branch does not change the validator), Windows PowerShell 5.1.
+**Checks, repeated with main `8923db9` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` alone 166 of 166, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18, `prova-pagine` 34 of 34, `prova-vecchi` 4 of 4, `prova-google` 34 of 34 (one failed at first: a title was too long, corrected), `prova-trasloco` 27 of 27. Light copies are there for the 23 photos. The 24 trips (each route in each of its months) opened at 390x844 with all days open: no error, nothing wider than the screen, no broken photo; screenshots looked at in a sample of nine. Not seen: online map and weather, closed here. Not run: `prova-valida` (this branch does not change the validator), Windows PowerShell 5.1.
 
 ## Format for texts that fit the trip (25 December 2026)
 
@@ -116,7 +132,7 @@ All texts read again (561 lines with 203 numbers, drafts included) and compared 
 - Conditions `months`, `blocks`, `car` on suitcase, `good_to_know`, missions and bingo: "Only in some trips". What to correct first: message 31, point 2, with the corrections of message 32.
 - `climate` on a route: "Route". The routes that need it: message 30.
 - `book_ahead: true` on a block: "Block". The places: message 34.
-- **Bingo, before writing squares with conditions:** the app takes the first 16 that hold, so they go at the top, and 16 without conditions must stay. The ticks are saved by position: a new square at the top moves the ticks in trips that already exist.
+- **Bingo, before writing squares with conditions:** the app takes the first 16 that hold, so they go at the top, and 16 without conditions must stay. Since main `ad0d72d` the ticks follow the text of the square, no longer its position.
 - Stricter than before, and today's catalogue passes: unknown keys in quiz, facts, missions, suitcase and `good_to_know`; `months` that is not a list; an `id` of the suitcase used twice; a night warmer than the day.
 - New note "nobody sees it now": five lines of `good_to_know` speak of months without routes (Albania 2, Iceland 2, Norway 4, Morocco 2, Japan 10).
 

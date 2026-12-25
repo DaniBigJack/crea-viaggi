@@ -2,14 +2,32 @@
 // Le regole sono in catalogo/FORMATO.md ("Flights"), i numeri in catalogo/regole.json ("flights"): margini prudenti nostri, non fatti su un aeroporto.
 // I minuti si contano dalla mezzanotte del giorno, nell'ora del posto: 26:30 è l'una e mezza della notte dopo.
 (function (root) {
-  const { prepA } = typeof module === 'object' ? require('./abbina.js') : root.Abbina;
+  const { prepA, aMese, MESI } = typeof module === 'object' ? require('./abbina.js') : root.Abbina;
   const minuti_ = {}, min = s => minuti_[s] ??= Number(s.slice(0, s.indexOf(':'))) * 60 + Number(s.slice(s.indexOf(':') + 1));   // le stesse ore si leggono migliaia di volte
   const ora = m => { const x = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
   const date_ = {}, piu = (s, n) => (date_[s] ||= {})[n] ||= new Date(Date.parse(s + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
   const giorniTra = (a, z) => Math.round((Date.parse(z + 'T00:00Z') - Date.parse(a + 'T00:00Z')) / 864e5);
-  // Il giorno della settimana, 1 = lunedì … 7 = domenica, come closed_days nel catalogo: i giorni in cui un posto resta chiuso. Non scritto = non si sa, o sempre aperto
+  // Quando un posto resta chiuso tutto il giorno. closed_days: i giorni della settimana, 1 = lunedì … 7 = domenica, solo in certi mesi se c'è closed_days_months.
+  // closed_dates: "12-25" o "12-28/01-01" ogni anno, con l'anno ("2027-03-26") una volta sola. Non scritto = non si sa, o sempre aperto
   const SETTIMANA = ['', 'il lunedì', 'il martedì', 'il mercoledì', 'il giovedì', 'il venerdì', 'il sabato', 'la domenica'], settimana = s => new Date(s + 'T00:00Z').getUTCDay() || 7;
-  const chiuso = (b, giorno) => !!b.closed_days?.includes(settimana(giorno)), chiusure = b => b.closed_days?.length ? 'Chiuso ' + elenco(b.closed_days.map(n => SETTIMANA[n])) : '';
+  const periodo = e => { const [da, a = da] = e.split('/'); return { da, a, ogni: da.length < 6 }; };
+  const cade = ({ da, a, ogni }, giorno) => { const g = ogni ? giorno.slice(5) : giorno; return da <= a ? g >= da && g <= a : g >= da || g <= a; };
+  const settimanale = (b, giorno) => !b.closed_days_months || b.closed_days_months.includes(Number(giorno.slice(5, 7)));
+  // In quel giorno è chiuso? null, o il perché da mettere prima di "è chiuso": "il lunedì", "dal 28 dicembre al 1° gennaio"
+  function chiuso(b, giorno) {
+    const p = b.closed_dates?.map(periodo).find(x => cade(x, giorno)), n = settimana(giorno);
+    return p ? quandoChiude(p) : b.closed_days?.includes(n) && settimanale(b, giorno) ? SETTIMANA[n] : null;
+  }
+  const quandoChiude = ({ da, a, ogni }) => { const [x, z] = [da, a].map(g => ogni ? '2000-' + g : g); return x === z ? con('il', x) : `${con('dal', x).replace(x.slice(0, 7) === z.slice(0, 7) ? / \S+$/ : '', '')} ${con('al', z)}`; };
+  // Quando chiude, in una frase. giorno: quello della visita, allora si dicono solo le date lì vicino e i mesi non servono. Senza giorno si dice tutto, meno gli anni passati
+  function chiusure(b, giorno) {
+    const P = (b.closed_dates || []).map(periodo).filter(p => giorno ? [...Array(15)].some((_, i) => cade(p, piu(giorno, i - 7))) : p.ogni || p.a >= new Date().toISOString().slice(0, 10));
+    // "il 24, il 25 e il 31 dicembre": il mese una volta sola
+    const D = P.map((p, i) => { const q = P[i + 1], t = quandoChiude(p); return q && p.da === p.a && q.da === q.a && p.da.slice(0, -3) === q.da.slice(0, -3) ? t.replace(/ \S+$/, '') : t; });
+    const m = !giorno && b.closed_days_months, S = b.closed_days?.length && (!giorno || settimanale(b, giorno)) && elenco(b.closed_days.map(n => SETTIMANA[n]));
+    if (S) D.unshift(m ? `${S} ${elenco([aMese(m[0]), ...m.slice(1).map(x => MESI[x - 1])])}` : S);
+    return D.length ? 'Chiuso ' + (S && m ? D.join('; ') : elenco(D)) : '';
+  }
   const su5 = m => Math.ceil(m / 5 - 1e-6) * 5, giu5 = m => Math.floor(m / 5 + 1e-6) * 5;
   const VICINA_MAX = 60;   // minuti di strada: oltre, la base più vicina non si può dire "vicino all'aeroporto"
   const TARDI = 22 * 60, PRESTO = 8 * 60;   // in camera dopo le 22, o in aeroporto prima delle 8: si dorme nella zona accanto all'aeroporto, non nella base più vicina
@@ -366,8 +384,8 @@
         let bene = { P: I, voto: [...pesa(prima), 0, 0] };
         for (const P of ordini) if (dentro(P)) { const voto = [...pesa(male(P)), P.filter((era, k) => era !== I[k]).length, P.reduce((t, era, k) => t + Math.abs(era - I[k]), 0)]; if (meglio(voto, bene.voto)) bene = { P, voto }; }
         if (bene.P === I) continue;
-        const resta = male(bene.P);
-        scambi.push({ perche: prima.filter(x => !resta.includes(x)).map(x => x.b), giorni: bene.P.map((era, k) => ({ title: gg[era].title, era, i: I[k] })).filter(x => x.era !== x.i) });
+        const resta = male(bene.P), perche = I.flatMap(i => luoghi(gg[i]).filter(x => !resta.includes(x)).map(x => ({ b: x.b, quando: chiuso(x.b, piu(start, i)) }))).filter(x => x.quando);
+        scambi.push({ perche, giorni: bene.P.map((era, k) => ({ title: gg[era].title, era, i: I[k] })).filter(x => x.era !== x.i) });
         const nuovi = [...gg]; bene.P.forEach((era, k) => { nuovi[I[k]] = gg[era]; }); gg = nuovi;
       }
       for (const { x, i } of chiuse(gg)) {
@@ -434,14 +452,14 @@
   const durata = m => { const h = Math.floor(m / 60), r = m % 60; return [h && (h === 1 ? '1 ora' : h + ' ore'), r && r + ' minuti'].filter(Boolean).join(' e '); };
   const alle = m => { const s = ora(m); return /^01:/.test(s) ? 'all\'' + s : 'alle ' + s; }, le = m => { const s = ora(m); return /^01:/.test(s) ? 'l\'' + s : 'le ' + s; };
   const giorno = s => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(/^1 /, '1° ');
-  const con = (prep, s) => { const t = giorno(s); return /^(8|11)\b/.test(t) ? { il: 'l\'', al: 'all\'' }[prep] + t : prep + ' ' + t; };
+  const con = (prep, s) => { const t = giorno(s); return /^(8|11)\b/.test(t) ? { il: 'l\'', al: 'all\'', dal: 'dall\'' }[prep] + t : prep + ' ' + t; };
   const nomi = L => elenco(L.map(x => x.b.name));
 
   // x = { days, tolte, route, D, tempi, regole, start }; voli = { arrivo: 'aaaa-mm-ggThh:mm', rientro: idem, o solo la data se l'ora non si sa }
   // start conta solo se manca arrivo. voli può mancare: allora si guardano solo i giorni di chiusura. null = non c'è niente da adattare
   function adatta(x, voli) {
     const F = x.regole.flights, con = !!(voli?.arrivo || voli?.rientro);
-    if (!F || !con && !x.days.some(d => d.tappe.some(t => t.b.closed_days))) return null;
+    if (!F || !con && !x.days.some(d => d.tappe.some(t => t.b.closed_days || t.b.closed_dates))) return null;
     voli ||= {};
     const A = volo(voli.arrivo, F), Z = volo(voli.rientro, F), start = A ? A.giorno : x.start, O = officina({ ...x, start });
     const N = Z ? giorniTra(start, Z.giorno) + 1 : O.N, diff = N - O.N, T = { arrivo: A?.min ?? null, rientro: Z?.min ?? null };
@@ -480,8 +498,7 @@
     if (z?.letto && S.in !== 'fine') frasi.push(`L'ultima notte è ${letto(z.base)}, e non ${a_(S.ultimaBase)}${z.notte ? ': per il volo partireste nel cuore della notte' : ''}.`);
     if (z?.sera) frasi.push(`L'auto si riconsegna il giorno prima del volo, ${con('il', data(N - 2))}.`);
     // Le giornate scambiate perché una tappa sarebbe stata chiusa
-    const quando = L => { const N = [...new Set(L.flatMap(b => b.closed_days))].sort(); return elenco(N.map(n => SETTIMANA[n])); };
-    for (const { perche, giorni } of S.scambi || []) date.push(`${elenco(perche.map(b => `${b.name} (chiuso ${quando([b])})`))}: per questo ${giorni.length > 2 ? 'abbiamo cambiato l\'ordine dei giorni' : 'abbiamo scambiato due giorni'}. ${giorni.map(x => `"${x.title}" ora è il ${quale(x.i)}`).join(', ')}.`);
+    for (const { perche, giorni } of S.scambi || []) date.push(`${elenco(perche.map(x => `${x.b.name} (${x.quando} è chiuso)`))}: per questo ${giorni.length > 2 ? 'abbiamo cambiato l\'ordine dei giorni' : 'abbiamo scambiato due giorni'}. ${giorni.map(x => `"${x.title}" ora è il ${quale(x.i)}`).join(', ')}.`);
     const days = gg.map((g, i) => {
       const { scritta, orari, da, fine, partenza, ferma, tocca, sera, domani, parte, nuova, i: era, ...d } = g;
       if (!tocca && !nuova) return pulisci(d, d.programma);
@@ -501,7 +518,7 @@
         }
         if (!orari || !x.b) return y;
         const v = orari[k];
-        if (mossa) { y.at = ora(v); (perChiuso ? date : frasi).push(`${x.b.name}${perChiuso ? ` (chiuso ${quando([x.b])})` : ''}: ora è il ${quale(i)}, verso ${le(v)}, e non il giorno ${daGiorno + 1}.`); }
+        if (mossa) { y.at = ora(v); (perChiuso ? date : frasi).push(`${x.b.name}${perChiuso ? ` (${chiuso(x.b, data(daGiorno))} è chiuso)` : ''}: ora è il ${quale(i)}, verso ${le(v)}, e non il giorno ${daGiorno + 1}.`); }
         else if (nom != null && Math.abs(v - nom) > 1 && (x.at || Math.abs(v - nom) > F.late_min)) { y.at = ora(v); if (Math.abs(v - nom) > F.late_min) frasi.push(`${x.b.name}: si comincia ${alle(v)}${x.at ? ` e non ${alle(min(x.at))}` : ''}.`); }
         return y;
       });
@@ -520,7 +537,7 @@
     });
     // Quello che resta in un giorno in cui è chiuso si dice, e la tappa lo porta con sé
     const ferme = O.chiuse(gg);
-    for (const { x, i } of ferme) { const n = SETTIMANA[settimana(data(i))]; for (const L of [days[i].programma, days[i].tappe]) L.forEach((y, k) => { if (y.b === x.b) L[k] = { ...y, chiuso: n }; }); date.push(`${x.b.name}, ${quale(i)}: ${n} è chiuso, e negli altri giorni non ci sta. Quel giorno non si può visitare.`); }
+    for (const { x, i } of ferme) { const n = chiuso(x.b, data(i)); for (const L of [days[i].programma, days[i].tappe]) L.forEach((y, k) => { if (y.b === x.b) L[k] = { ...y, chiuso: n }; }); date.push(`${x.b.name}, ${quale(i)}: ${n === con('il', data(i)) ? 'quel giorno' : n} è chiuso, e negli altri giorni non ci sta. In questa data non si può visitare.`); }
     const cause = { ...a?.perche, ...z?.perche }, gruppi = {};
     for (const x of S.perse) (gruppi[cause[x.b.id] || ''] ||= []).push(x);
     for (const [c, L] of Object.entries(gruppi)) frasi.push(`Non ${L.length > 1 ? 'ci stanno' : 'ci sta'}: ${nomi(L)}${c ? ` (${motivo(O, c)})` : ''}.`);
@@ -532,10 +549,17 @@
   const pulisci = (d, programma) => { const p = programma.map(({ nom, g, mossa, daGiorno, finoA, perChiuso, ...x }) => x); return { ...d, programma: p, tappe: p.filter(x => x.b) }; };
   const conti = (O, T) => T.arrivo == null && T.rientro == null ? '' : `Abbiamo contato ${[T.arrivo != null && `${durata(O.uscita)} per uscire dall'aeroporto`, O.auto(O.scritti[0]) && `${durata(O.F.car_out_min)} per ${T.arrivo == null ? 'riconsegnare' : 'ritirare'} l'auto`, T.rientro != null && `${durata(O.prima(O.OUT))} in aeroporto prima del decollo`].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Sono stime prudenti: controllate cosa chiede la compagnia.`;
 
-  // Le ore che vanno bene per uno dei due voli, ogni mezz'ora. intere = solo quelle che non fanno perdere niente
-  function buoni(O, diff, dove, T, intere) {
+  // Le ore che vanno bene per uno dei due voli, ogni mezz'ora. intere = solo quelle che non fanno perdere niente.
+  // fuori = un insieme: con intere, le tappe facoltative non contano, e ci finiscono quelle che a quelle ore restano fuori
+  function buoni(O, diff, dove, T, intere, fuori) {
     const L = [];
-    for (let m = min(O.F.night_until); m < min(O.F.night_until) + 1440; m += 30) { const S = O.risolvi(diff, { ...T, [dove]: m }); if (!S.no && !S.buio && !(intere && (S.perse.length || S.saltate.length))) { const u = L[L.length - 1]; if (u && u[1] === m - 30) u[1] = m; else L.push([m, m]); } }
+    for (let m = min(O.F.night_until); m < min(O.F.night_until) + 1440; m += 30) {
+      const S = O.risolvi(diff, { ...T, [dove]: m }); if (S.no || S.buio) continue;
+      const perse = [...S.perse, ...S.saltate].map(y => y.b);
+      if (intere && perse.some(b => !fuori || !b.optional)) continue;
+      if (intere) perse.forEach(b => fuori?.add(b));
+      const u = L[L.length - 1]; if (u && u[1] === m - 30) u[1] = m; else L.push([m, m]);
+    }
     return L;
   }
   // "entro le 14:30", "dalle 09:00 in poi", "a qualsiasi ora"
@@ -543,7 +567,7 @@
     const da = min(F.night_until), a = da + 1410;
     return elenco(L.map(([x, y]) => x === da && y === a ? 'a qualsiasi ora' : x === da ? `entro ${le(y)}${notturna(y)}` : y === a ? `da${le(x).replace(/^le /, 'lle ').replace(/^l'/, 'll\'')} in poi` : `tra ${le(x)} e ${le(y)}${notturna(y)}`)).replace(' e tra', ' o tra').replace(' e da', ' o da');
   }
-  const tutte = (x, dove, intere) => { const O = officina(x); return buoni(O, 0, dove, {}, intere); };
+  const tutte = (x, dove, intere, fuori) => buoni(officina(x), 0, dove, {}, intere, fuori);
 
   const api = { adatta, tutte, fasce, elenco, chiuso, chiusure, fuso, salto, officina, sole, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, strade, MOTIVI };
   if (typeof module === 'object') module.exports = api; else root.Voli = api;

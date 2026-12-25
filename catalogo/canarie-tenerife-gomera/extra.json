@@ -316,14 +316,14 @@
     }
   ],
   "bingo": [
+    { "text": "Una vela da windsurf", "blocks": ["es-el-medano"] },
+    { "text": "Una pinna in mare", "blocks": ["es-balene", "es-san-sebastian"] },
     "Una lucertola al sole",
     "Un balcone di legno",
     "Il Teide sopra le nuvole",
     "Una spiaggia nera",
     "Un campo di banane",
     "Un pino gigante",
-    "Una vela da windsurf",
-    "Una pinna in mare",
     "Un cartello con scritto guagua",
     "Papas arrugadas nel piatto",
     "Qualcuno che fischia",
@@ -331,6 +331,8 @@
     "Un albero di drago",
     "Una roccia che sembra un animale",
     "Una nave per un'altra isola",
-    "Un tramonto nell'oceano"
+    "Un tramonto nell'oceano",
+    "Una casa di un colore acceso",
+    "Qualcuno in costume e qualcuno in giacca, insieme"
   ]
 }

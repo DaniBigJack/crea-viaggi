@@ -21,16 +21,16 @@ const server = http.createServer((q, r) => {
   const POSTI = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'sommario.json'), 'utf8')).destinazioni.filter(d => d.routes.length);   // una destinazione può avere solo percorsi ritirati
   const VIAGGI = POSTI.map(d => {
     const r = d.routes[0], m = r.months[0];
-    return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name };
+    return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name, mese: due(m) };
   });
 
-  const CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
+  const CHIAVE = 'Chiave0Chiave0Chiave01', CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
   const DOC = { name: 'projects/x/databases/(default)/documents/viaggi/' + CODICE, fields: campi({ dest: 'islanda', route: 'is-ring-road', start: anno + '-07-03', persone: 3, citta: 'roma', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 } }) };
 
   const conB = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'islanda', 'percorsi.json'), 'utf8')).routes.find(r => r.id === 'is-ring-road').days.findIndex((g, i) => i && g.plan_b);
 
   // Apre una pagina con il telefono vuoto, o con quello che c'è in "memoria", e raccoglie gli errori. Fuori dal nostro sito non si va
-  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo } = {}) {
+  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo, vicini, feste } = {}) {
     const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: 'block', ...altro }), p = await cx.newPage(), errori = [];
     p.setDefaultTimeout(10000);
     await cx.route(u => !u.href.startsWith(U), r => r.abort());
@@ -39,6 +39,10 @@ const server = http.createServer((q, r) => {
     // ora: il telefono crede che sia quel momento. tempo: le previsioni di quei giorni, uguali a tutte le ore
     if (ora) await p.clock.setFixedTime(new Date(ora));
     if (tempo) await cx.route('https://api.met.no/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ properties: { timeseries: Array.from({ length: 200 }, (_, i) => ({ time: new Date(Date.parse(ora) + i * 36e5).toISOString(), data: { instant: { details: { air_temperature: 9, wind_speed: tempo.vento } }, next_1_hours: { summary: { symbol_code: tempo.segno }, details: { precipitation_amount: tempo.mm } } } })) } }) }));
+    // vicini: un Paese accanto nella forma della mappa, anche se nel catalogo non c'è
+    if (vicini) await cx.route('**/mappa.js', async r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(radice, new URL(r.request().url()).pathname), 'utf8') + `;MAPDATA.v="${vicini}";` }));
+    // feste: al posto di quelle scritte nel catalogo
+    if (feste) await cx.route('**/destinazione.json', async r => r.fulfill({ json: { ...JSON.parse(fs.readFileSync(path.join(radice, new URL(r.request().url()).pathname), 'utf8')), periods: feste } }));
     p.on('pageerror', e => errori.push(e.message));
     p.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_FAILED|ERR_INTERNET/.test(m.text()) && errori.push(m.text().slice(0, 200)));
     await p.addInitScript(o => { for (const k in o) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(o[k])); }, memoria);
@@ -72,8 +76,23 @@ const server = http.createServer((q, r) => {
     if (await largo(p)) (visto.largo ||= []).push('giorno aperto');
   };
 
+  // Un viaggio che l'ultimo giorno, prima del volo, fa vedere ancora qualcosa. E il telefono che non apre il foglio "Condividi"
+  const ULTIMO = POSTI.flatMap(d => d.routes.filter(r => r.days.at(-1).stops.length).map(r => { const m = r.months[0]; return { giorni: r.days.length, id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.') }; }))[0];
+  const muto = p => p.evaluate(() => { window.copiati = []; navigator.share = async () => { throw new DOMException('no', 'NotAllowedError'); }; Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { copiati.push(t); } } }); });
+
+  const VICINI = 'M0,0L90,0L90,90Z';
   const COMPUTER = { viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false };
   const lavori = [
+    pagina('I Paesi vicini sulla mappa: sotto la terra del viaggio, in ogni disegno', '?v=' + VIAGGI[0].id, '.vmap svg', { vicini: VICINI, async poi(p, visto) {
+      for (const [s, d] of [['programma', '.vmap svg'], ['mappa', '#map']]) { await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(d).waitFor(); if (!await p.evaluate(([d, v]) => document.querySelector(d + ' .land').previousElementSibling.matches(`.vicini[d="${v}"]`), [d, VICINI])) visto[s] = 'mancano'; }
+    } }),
+    // In viaggio, il giorno prima di una festa e il giorno stesso: prima si legge subito che cosa fare, poi la spiegazione si apre
+    ...[['la vigilia', 13], ['il giorno', 14]].map(([nome, g]) => pagina('In viaggio, una festa: ' + nome, '?v=' + VIAGGI[0].id, '.vcover.oggi', {
+      feste: [{ name: 'Festa di prova', from: VIAGGI[0].mese + '-14', to: VIAGGI[0].mese + '-14', text: 'I negozi sono chiusi.', before: 'La spesa si fa oggi.' }], ora: `${anno}-${VIAGGI[0].mese}-${g}T10:00:00Z`, async poi(p, visto) {
+        const O = p.locator('.vcover.oggi').locator('xpath=..'), t = g === 13 ? await O.locator('.vigilia').innerText() : (await O.locator('details', { hasText: 'In questo giorno:' }).locator('summary').click(), await O.locator('details[open]').first().innerText()).replace(/\s+/g, ' ').trim();
+        if (t !== (g === 13 ? 'Domani: Festa di prova. La spesa si fa oggi.' : 'In questo giorno: Festa di prova. I negozi sono chiusi.') || g === 14 && await O.locator('.vigilia').count()) visto.festa = t;
+      }
+    })),
     pagina('Prima domanda, telefono nuovo', '', '.scelte button', {
       async poi(p, visto) {   // si risponde a tutte e sei con il dito, fino alle proposte
         for (let i = 0; i < 6; i++) {
@@ -86,6 +105,15 @@ const server = http.createServer((q, r) => {
     }),
     pagina('Prima pagina con un viaggio nell\'elenco', '', '.miei a', { memoria: { 'crea-viaggi:viaggi': VIAGGI.slice(0, 2) } }),
     pagina('Proposte', '#proposte', '.prop', { memoria: { [K]: RISPOSTE } }),
+    // Ogni viaggio dice se serve qualcuno che guidi. Con "Solo viaggi senza auto" quelli in auto spariscono, anche dopo aver riaperto l'app; spento torna tutto com'era
+    ...[['ce ne sono', { ...RISPOSTE, mese: 4, giorni: 8, budget: 2, clima: 1, selvaggio: 1, fatica: 2 }], ['non ce ne sono ancora', RISPOSTE]].map(([nome, r]) => pagina('Solo viaggi senza auto: ' + nome, '#proposte', '.prop', { memoria: { [K]: r }, async poi(p, visto) {
+      const leggi = () => p.locator('.prop').evaluateAll(L => L.map(x => [x.querySelector('h3').textContent, x.querySelector('.mezzo')?.textContent || 'manca'].join(': '))), solo = p.locator('[data-senza]'), auto = t => !/non serve guidare$/.test(t);
+      const prima = await leggi(); if (prima.some(t => /manca$/.test(t)) || !prima.some(auto)) visto.prima = prima;
+      await solo.click(); await p.locator('[data-senza][aria-checked=true]:focus').waitFor(); const senza = await leggi(); if (!senza.length || senza.some(auto)) visto.senza = senza;
+      if (await largo(p)) visto.largo = 'senza auto';
+      await p.reload(); await p.locator('.prop').first().waitFor(); if ((await leggi()).join() !== senza.join()) visto.riaperta = await leggi();
+      await solo.click(); await p.locator('[data-senza][aria-checked=false]').waitFor(); if ((await leggi()).join() !== prima.join() || await p.evaluate(k => localStorage.getItem(k), K) !== JSON.stringify(r)) visto.dopo = await leggi();
+    } })),
     pagina('Proposte quando niente va bene', '#proposte', '#crea h2', { memoria: { [K]: { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 } } }),
     // Chi sa già dove andare: un posto, un mese, un viaggio, la data. Le risposte date prima restano com'erano, e il tasto in alto torna ai viaggi di quel posto
     pagina('Dalle mete a un viaggio', '#mete', '.posti .prop', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
@@ -100,7 +128,74 @@ const server = http.createServer((q, r) => {
       const dopo = await p.evaluate(k => localStorage.getItem(k), K); if (dopo !== JSON.stringify(RISPOSTE)) visto.risposte = dopo;
     } }),
     pagina('Dalle mete, su un telefono nuovo', '#scheda-is-ring-road', '[data-parti]', { async poi(p, visto) { await p.goto(U + '#mete-non-esiste'); await p.locator('.posti').waitFor(); if (await p.evaluate(k => localStorage.getItem(k), K)) visto.risposte = 'scritte'; } }),
+    // Il PDF e il calendario di un viaggio per destinazione, e di uno a settembre (i nomi dei giorni più lunghi): le scritte del PDF si segnano mentre si scrive,
+    // e niente esce dal foglio, si tocca o ha parole rotte. Nel calendario: un evento per giorno con la sua data, righe di 75 byte al massimo
+    pagina('PDF e calendario di un viaggio per destinazione', '?v=' + VIAGGI[0].id + '#programma', '[data-act="pdf"]', { async poi(p, visto) {
+      for (const id of [...VIAGGI.map(v => v.id), `islanda.is-ring-road.${anno}-09-12.9-11-1-1-3-5`]) {
+        await p.goto(U + '?v=' + id + '#programma'); await p.locator('[data-act="pdf"]').waitFor();
+        const [f] = await Promise.all([p.waitForEvent('download'), p.locator('[data-act="ics"]').first().click()]);
+        const ics = fs.readFileSync(await f.path(), 'utf8'), righe = ics.split('\r\n'), intero = ics.replace(/\r\n /g, ''), date = await p.evaluate(() => window.TRIP.days.map(d => d.d.replace(/-/g, '')));
+        const senza = date.filter((d, i) => !new RegExp(`-g${i}@viaggi\r\nDTSTAMP:.{16}\r\nDTSTART;VALUE=DATE:${d}\r\n`).test(intero)), lunghe = righe.filter(l => Buffer.byteLength(l) > 75);
+        await p.addScriptTag({ url: 'vendor/jspdf-4.2.1/jspdf.umd.min.js' });
+        await p.evaluate(() => {
+          const J = jspdf.jsPDF; window.scritte = [];
+          jspdf.jsPDF = function (o) {
+            const d = new J(o), scrivi = d.text.bind(d);
+            d.text = (s, x, y, come) => { const L = [s].flat(), w = Math.max(...L.map(t => d.getTextWidth(t))); scritte.push({ pag: d.internal.getCurrentPageInfo().pageNumber, t: L.join(' '), x: come?.align === 'right' ? x - w : x, y, w }); return scrivi(s, x, y, come); };
+            return d;
+          };
+        });
+        await p.locator('[data-act="pdf"]').click(); await p.locator('#pdf-b a[download]').waitFor();
+        const guai = await p.evaluate(() => {
+          const fuori = scritte.filter(a => a.x < 15.9 || a.x + a.w > 194.1).map(a => 'fuori: ' + a.t);
+          const attaccate = scritte.flatMap(a => scritte.filter(b => b !== a && b.pag === a.pag && Math.abs(b.y - a.y) < 1 && b.x >= a.x && b.x - a.x - a.w < .4).map(b => `attaccate: ${a.t} | ${b.t}`));
+          const rotte = scritte.filter(a => /undefined|NaN|\[object|: ,/.test(a.t)).map(a => 'rotta: ' + a.t);
+          return [...fuori, ...attaccate, ...rotte, ...(scritte.length < 100 ? ['poche scritte: ' + scritte.length] : [])].slice(0, 4);
+        });
+        if (senza.length || lunghe.length || /undefined|NaN|\[object/.test(intero) || guai.length) visto[id.split('.')[1]] = { senza, lunghe, guai };
+      }
+    } }),
     pagina('Un viaggio prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, poi: apriTutto }),
+    // Prima di scegliere si legge anche il buio del nord d'inverno e quello che il catalogo scrive solo per quei mesi; d'estate, in Islanda a giugno, niente di tutto questo
+    pagina('Il buio e le cose di stagione prima di creare il viaggio', '#scheda-no-tromso-inverno', '[data-parti]', { async poi(p, visto) {
+      const buio = () => p.locator('.attenti li', { hasText: 'sole' }).allInnerTexts(), mese = async m => { await p.locator(`[data-mese="${m}"]`).click(); await p.locator(`[data-mese="${m}"][aria-pressed=true]`).waitFor(); };
+      await mese(12); const d = await buio(); if (!/non sorge/.test(d[0])) visto.dicembre = d;
+      await mese(1); const g = await buio(); if (!/A gennaio a Tromsø c'è poco sole/.test(g[0])) visto.gennaio = g;
+      if (!await p.locator('details.stagione[open] .rbody p').count()) visto.stagione = 'manca';
+      await p.evaluate(() => { location.hash = 'scheda-is-ring-road'; }); await p.locator('.ptx h2', { hasText: 'Ring' }).waitFor(); await mese(6);
+      if ((await buio()).length || await p.locator('details.stagione').count()) visto.giugno = 'avvisi fuori stagione';
+    } }),
+    // La mappa del percorso si vede già prima: ogni posto dove si dorme ha il suo nome, e niente esce dal disegno. Si apre il primo giorno con qualcosa da vedere
+    pagina('La mappa prima di creare il viaggio, per ogni viaggio', '#mete', '.posti .prop', { async poi(p, visto) {
+      for (const x of POSTI.flatMap(D => D.routes)) {
+        await p.evaluate(h => { location.hash = h; }, 'scheda-' + x.id); await p.locator('.ptx h2', { hasText: x.name }).waitFor(); await p.locator('.vmap svg').waitFor();
+        const senza = await p.evaluate(() => { const T = [...document.querySelectorAll('.vmap text')].map(t => t.textContent), dorme = [...document.querySelectorAll('.pday small')].map(s => s.textContent.match(/notte (?:ad?|in) (.+)$/)?.[1]).filter(Boolean); return dorme.filter(n => !T.includes(n.split(' /')[0])); });
+        const f = await fuori(p, '.vmap svg'), i = x.days.findIndex(g => g.stops.length), aperti = await p.locator('.pday').evaluateAll(L => L.flatMap((g, i) => g.open ? [i] : []));
+        if (senza.length || f.length || aperti.join() !== String(Math.max(0, i)) || await largo(p)) visto[x.id] = { senza, f, aperti };
+      }
+    } }),
+    // Sui telefoni stretti (320) la mappa del viaggio è piccola: ogni posto dove si dorme ha comunque il suo nome, se serve su due righe
+    pagina('Telefono stretto: i nomi sulla mappa di ogni viaggio', '#mete', '.posti .prop', { altro: { viewport: { width: 320, height: 640 } }, async poi(p, visto) {
+      for (const D of POSTI) for (const x of D.routes) {
+        const m = x.months[0];
+        await p.goto(U + `?v=${[D.id, x.id, `${anno}-${due(m)}-12`, [m, x.days.length, 1, 1, 3, 5].join('-')].join('.')}`); await p.locator('nav.tabs a[href="#programma"]').click(); await p.locator('.vmap svg').waitFor();
+        const senza = await p.evaluate(() => { const T = [...document.querySelectorAll('.vmap text')].map(t => t.textContent); return [...new Set(window.TRIP.days.map(d => d.base?.split(' /')[0]).filter(n => n && !T.includes(n)))]; });
+        const f = await fuori(p, '.vmap svg'); if (senza.length || f.length) visto[x.id] = { senza, f };
+      }
+    } }),
+    // "Manda a chi viene con te": chi riceve il link vede lo stesso viaggio con le stesse risposte, anche se aveva già le sue, e le può rimettere
+    ...[['un telefono nuovo', {}], ['chi aveva già risposto, e non guida', { [K]: { ...RISPOSTE, mese: 9, giorni: 5, fatica: 1, senza: true } }]].map(([chi, memoria]) => pagina('Una proposta mandata a un amico: ' + chi, '#viaggio-no-bergen-alesund', '[data-variante=contrario]', {
+      memoria: { [K]: { ...RISPOSTE, mese: 7, giorni: 10, clima: 1 } }, async poi(p, visto) {
+        await p.evaluate(() => { navigator.share = async x => { window.mandato = x; }; });
+        await p.locator('[data-variante=contrario]').click(); await p.locator('[data-variante=contrario][aria-pressed=true]').waitFor(); await p.locator('[data-manda]').click();
+        const vede = q => q.locator('.pday summary').allInnerTexts().then(L => L.join()), { url, title } = await p.evaluate(() => window.mandato), amico = await apri(url.replace(U, ''), { memoria }), q = amico.p;
+        await q.locator('[data-variante=contrario][aria-pressed=true]').waitFor(); if (await vede(p) !== await vede(q) || !title) visto.diverso = url;
+        await q.locator('.indietro').click(); await q.locator('.risposte').waitFor(); if (!/^Luglio 10 giorni/.test((await q.locator('.risposte').innerText()).replace(/\s+/g, ' '))) visto.risposte = await q.locator('.risposte').innerText();
+        const rimetti = q.locator('[data-prima]'); if (await rimetti.count() !== (memoria[K] ? 1 : 0)) visto.rimetti = await rimetti.count();
+        if (memoria[K]) { await rimetti.click(); if (await q.evaluate(k => localStorage.getItem(k), K) !== JSON.stringify(memoria[K])) visto.mie = 'non sono tornate'; }
+        if (amico.errori.length) visto.amico = amico.errori; await amico.chiudi();
+      }
+    })),
     pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
     // Sul computer: il modulo accanto ai giorni, con il bottone in vista mentre si leggono; nel viaggio i giorni accanto alla mappa, e la foto larga come lo schermo
     pagina('Sul computer: prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, altro: COMPUTER, async poi(p, visto) {
@@ -126,6 +221,46 @@ const server = http.createServer((q, r) => {
         await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#todo-volo').check(); await p.locator('[data-act="todo-manda"]').click();
         const [a, b] = await p.evaluate(() => mandati);
         if (!/^Le mie scelte.*\nSì: .+\nhttp.*\?v=\w{22}$/.test(a || '') || !/Da fare:\n- [^]*Già fatto:\n- Prenotare i voli\nhttp/.test(b || '') || /undefined|null/.test(a + b)) visto.mandati = [a, b];
+      }
+    }),
+    // La pagina si ridisegna spesso (un giorno aperto, un timbro, il tema, la barra del browser): quello che si è aperto o scritto resta, e niente salta
+    pagina('Nel viaggio, ridisegnando non si perde niente', '?v=' + CODICE, '#costo', {
+      database: DOC, async poi(p, visto) {
+        const giorno = p.locator('#acc .acc > button').nth(2), y = async () => Math.round((await giorno.boundingBox()).y);
+        await p.locator('#costo summary').click(); await giorno.scrollIntoViewIfNeeded(); const prima = await y(); await giorno.click(); await p.locator('#acc .acc.open').waitFor();
+        if (!await p.locator('#costo[open]').count() || Math.abs(await y() - prima) > 2) visto.costo = [prima, await y()];
+        await p.locator('nav.tabs a[href="#mappa"]').click(); await p.locator('#mchips [data-i="2"]').click(); await p.locator('#mlist .day').waitFor();
+        const segna = () => p.locator('#mlist .day').evaluate(e => { e.segnato = 1; }), resta = async (w, h) => { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(150); return p.locator('#mlist .day').evaluate(e => !!e.segnato); };
+        await segna(); if (!await resta(390, 760)) visto.barra = 'ridisegna'; if (await resta(700, 390)) visto.girato = 'non ridisegna';
+        await p.setViewportSize({ width: 390, height: 844 }); await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#nok').fill('5000'); const euro = await p.locator('#eur').inputValue();
+        await p.locator('header [data-act="tema-flip"]').click(); const dopo = [await p.locator('#nok').inputValue(), await p.locator('#eur').inputValue(), await p.locator('[data-act="tema"][aria-pressed="true"]').getAttribute('data-k')];
+        if (dopo.join() !== ['5000', euro, 'scuro'].join()) visto.cambio = dopo;
+      }
+    }),
+    ...(ULTIMO ? [pagina('Sulla mappa si sceglie anche l\'ultimo giorno, se c\'è qualcosa da vedere', '?v=' + ULTIMO.id + '#mappa', '#mchips button', { async poi(p, visto) {
+      await p.locator('#mchips button').last().click(); await p.locator('#mlist .day .stops > li').first().waitFor(); const g = await p.locator('#mchips [aria-pressed=true]').innerText(); if (!g.startsWith('G' + ULTIMO.giorni)) visto.ultimo = g;
+    } })] : []),
+    // Il calendario: ogni riga al massimo 75 byte, come vuole il formato, e nessuna lettera tagliata a metà
+    pagina('Il file del calendario', '?v=' + CODICE, '[data-act="ics"]', { database: DOC, async poi(p, visto) {
+      const scarica = p.waitForEvent('download'); await p.locator('[data-act="ics"]').first().click(); const f = fs.readFileSync(await (await scarica).path()), righe = f.toString('utf8').split('\r\n');
+      const lunghe = righe.filter(r => Buffer.byteLength(r) > 75); if (lunghe.length || f.includes('\uFFFD') || righe[0] !== 'BEGIN:VCALENDAR' || righe.at(-1) !== 'END:VCALENDAR' || !/[^\x00-\x7f]/.test(f.toString('utf8'))) visto.righe = [lunghe.slice(0, 3), righe.at(-1)];
+      const giorni = await p.locator('#acc .acc').count(), eventi = righe.filter(r => /^UID:.*-g\d+@viaggi$/.test(r)).length; if (eventi !== giorni) visto.eventi = [eventi, giorni];
+    } }),
+    // Se il telefono non apre il foglio per condividere, si copia: nessun pulsante resta muto, nemmeno in SOS
+    pagina('Se non si apre il foglio per condividere, si copia', '?v=' + CODICE, '[data-act="condividi"]', { database: DOC, altro: { permissions: ['geolocation'], geolocation: { latitude: 64.1, longitude: -21.9 } }, async poi(p, visto) {
+      await muto(p); await p.locator('[data-act="condividi"]').first().click(); await p.waitForFunction(() => copiati.length === 1);
+      await p.locator('.sosbtn').click(); await p.locator('[data-sos-loc]').click(); await p.waitForFunction(() => copiati.length === 2);
+      const [a, b] = await p.evaluate(() => copiati); if (!a.endsWith('?v=' + CODICE) || !b.endsWith('?q=64.10000,-21.90000')) visto.copiati = [a, b];
+      await p.goto(U + '#scheda-is-ring-road'); await p.reload(); await p.locator('[data-manda]').waitFor(); await muto(p); await p.locator('[data-manda]').click(); await p.waitForFunction(() => copiati.length === 1);
+      if (!/#apri-is-ring-road/.test((await p.evaluate(() => copiati))[0]) || await p.locator('[data-manda]').innerText() !== 'Link copiato') visto.proposta = await p.evaluate(() => copiati);
+    } }),
+    // Chi ha creato il viaggio ne cambia i dettagli: parte la prova con la chiave, insieme ai soli campi che si possono cambiare
+    pagina('Chi ha creato il viaggio ne cambia i dettagli', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', {
+      database: { ...DOC, fields: { ...DOC.fields, ...campi({ impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) } }, async poi(p, visto) {
+        await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#v-info .box.creatore [data-act="dettagli"]').click(); await p.locator('.sheet [data-conta="1"]').click();
+        const scritta = p.waitForRequest(r => r.url().includes(':commit') && r.postData().includes('/prove/')), riaperta = p.waitForEvent('load'); await p.locator('.sheet [type=submit]').click();
+        const [prova, v] = (await scritta).postDataJSON().writes; await riaperta; await p.locator('#v-programma .acc').first().waitFor();
+        if (!prova.update.name.endsWith('/prove/' + CODICE) || prova.update.fields.chiave.stringValue !== CHIAVE || v.updateMask.fieldPaths.join() !== 'start,voli,persone,citta,variante' || v.update.fields.persone.integerValue !== '4' || 'r' in v.update.fields) visto.scritta = [prova, v];
       }
     }),
     // In viaggio, in un giorno che ha un piano B: con il sole sta chiuso, con il temporale si apre da solo sotto la previsione. Prima di partire le previsioni stanno sopra la valigia

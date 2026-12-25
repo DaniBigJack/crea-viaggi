@@ -265,6 +265,7 @@
       "art": "masca",
       "chapter": "barranco-masca",
       "level": "researched",
+      "book_ahead": true,
       "sources": [
         "https://caminobarrancodemasca.new.volcanoteide.com/en/activities/booking/book-your-visit-to-the-masca-trail/",
         "https://caminobarrancodemasca.new.volcanoteide.com/en/masca/getting-here/",

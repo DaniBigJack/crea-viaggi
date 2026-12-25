@@ -1,14 +1,14 @@
 # Two things that are ready and switched off
 
-The move to another address, and the pages that Google can find. Both wait for Daniele to choose the address: see "What only Daniele can do" in `STATO-APP.md`. Nobody needs this file before that day.
+The move to another address, and the pages that Google can find. Both wait for the day when Daniele buys their own name, decided on 25 December 2026 for when the app is finished: see "What only Daniele can do" in `STATO-APP.md`. Nobody needs this file before that day.
 
 ## If the app moves to another address
 
-**Ready since the night of 24 December 2026, switched off.** Nothing is decided: it waits for Daniele to choose the address. Better before many links are shared.
+**Ready since the night of 24 December 2026, switched off.** Decided on 25 December 2026: the new address is a name of Daniele's own, bought when the app is finished; until then the app stays on GitHub, without a step in between. It must happen before the app sells trips or earns commissions.
 
 Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there. A second good reason: the app shares its address with the other app of Daniele (`danibigjack.github.io/Viaggi/`), and pages of the same address can read what the other keeps on the phone. That repository is never touched.
 
-Advised: **a name of Daniele's own** (a `.it` costs about 11 euros a year), with the files on **Firebase Hosting**, in the project that already has the database. With a name of their own the host can change again and nobody notices. Free part: 10 GB of files and 360 MB of transfer a day, then $0.026 and $0.15 per GB, with no spending cap (firebase.google.com/pricing, 24 December 2026). Measured that day: about 1 MB for the first page with the app saved, 1 to 2.5 MB more for a trip with all its photos, almost nothing afterwards; so some 100 new people a day are free. Not good: Netlify's free plan (every publication costs credits, about 20 a month), Vercel's (not for business). Cloudflare is free without a limit, but its static files do not answer to requests for a piece of a file, which Safari needs for the music of the book.
+The plan: **a name of Daniele's own** (a `.it` costs about 11 euros a year), with the files on **Firebase Hosting**, in the project that already has the database. With a name of their own the host can change again and nobody notices. Free part: 10 GB of files and 360 MB of transfer a day, then $0.026 and $0.15 per GB, with no spending cap (firebase.google.com/pricing, 24 December 2026). Measured that day: about 1 MB for the first page with the app saved, 1 to 2.5 MB more for a trip with all its photos, almost nothing afterwards; so some 100 new people a day are free. Not good: Netlify's free plan (every publication costs credits, about 20 a month), Vercel's (not for business). Cloudflare is free without a limit, but its static files do not answer to requests for a piece of a file, which Safari needs for the music of the book.
 
 **How trips survive** (all tried by `prova-trasloco.js`)
 
@@ -58,7 +58,7 @@ echo "projects/$N/providers/crea-viaggi"
 
 ## Pages for Google
 
-Asked by the overview chat (point 5 of its list), done on 24 December 2026. **Ready and switched off: nothing of this is online.** It waits for Daniele to choose the final address.
+Asked by the overview chat (point 5 of its list), done on 24 December 2026. **Ready and switched off: nothing of this is online.** It waits for Daniele's own name, bought when the app is finished.
 
 Why: the app is one page that asks questions, so Google has nothing to read, and `index.html` has `noindex` on purpose: the private trips (`?v=`) use the same file. The pages for Google are separate, in `viaggi/`: one list, one page for each destination, one for each route. On 25 December 2026: 60.
 
@@ -83,7 +83,7 @@ After a change: `node strumenti/pagine.js`, then `build.ps1`. Never edit `viaggi
 
 **To switch them on**
 
-1. Daniele chooses the address ("If the app moves to another address"). Better before than after: Google needs weeks to follow a change.
+1. Daniele buys the name ("If the app moves to another address"). Better before than after: Google needs weeks to follow a change.
 2. The line of the service worker has been online for some days.
 3. `indirizzo` and `pagine` in `sito.json`, build, all the tests, publish.
 4. Daniele signs in to Google Search Console and adds the site; the file name goes in `google`, publish again, then give Search Console `sitemap.xml`. In a folder such as `/crea-viaggi/` Google does not read `robots.txt`: not a problem, without one everything may be read.

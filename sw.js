@@ -1,7 +1,7 @@
 // Service worker: tiene l'app sul telefono per usarla anche senza rete.
 // sw.js è generato da strumenti/build.ps1: si modifica questo modello, mai sw.js.
 // I nomi delle cache iniziano con "creaviaggi-" e non con "viaggi-": l'app dei partecipanti, se sta sullo stesso sito, cancella le sue.
-const VERSION = 'b56d1a4ba2';
+const VERSION = 'a481038bb5';
 const CACHE = 'creaviaggi-' + VERSION;
 const TIENI = ['creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
 const FILES = [
@@ -11,6 +11,7 @@ const FILES = [
   "./app.js",
   "./archivio.js",
   "./art.js",
+  "./cartina.js",
   "./catalogo/sommario.json",
   "./chiedi.js",
   "./componi.js",
@@ -40,12 +41,16 @@ const FILES = [
   "./pdf.js",
   "./privacy.js",
   "./pwa.js",
+  "./scambi.js",
   "./scena.js",
+  "./servizio/index.js",
+  "./servizio/package.json",
+  "./servizio/servizio.js",
   "./trasloco.js",
   "./viaggi.js",
   "./voli.js"
 ];
-const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './archivio.js', './esperimenti.js', './esperimenti.css', './art.js', './abbina.js', './componi.js', './costi.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './dettagli.js', './crea.js', './scena.js', './chiedi.js', './catalogo/sommario.json'];
+const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './cartina.js', './archivio.js', './esperimenti.js', './esperimenti.css', './art.js', './abbina.js', './componi.js', './scambi.js', './costi.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './dettagli.js', './crea.js', './scena.js', './chiedi.js', './catalogo/sommario.json'];
 
 self.addEventListener('install', e => {
   // cache: 'no-cache' = si chiede sempre al server, ma un file appena scaricato dalla pagina e non cambiato non si scarica due volte. Si fallisce solo se manca un file indispensabile

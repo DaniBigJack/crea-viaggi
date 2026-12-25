@@ -7,7 +7,7 @@
 @font-face{font-family:"Caveat";font-weight:600;src:url(fonts/caveat-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* ——— base ——— */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e171d);--card:light-dark(#f2f6f8,#16232b);--line:light-dark(#dde6eb,#24343e);--ink:light-dark(#1d2428,#e9eff2);--mute:light-dark(#5b6870,#9aabb5);--fjord:#1c4a66;--fjord2:light-dark(#1c4a66,#7fb3d1);--or:#e4682b;--orb:#bf4f17;--or2:light-dark(#b84a14,#f08a55);--risk:light-dark(#b3261e,#ff8a80);--sea:light-dark(#dcebf2,#0f2433);--land:light-dark(#f7f4ee,#1c2a32);--shore:light-dark(#b9cbd5,#2e4654);--pos:light-dark(#1c4a66,#7fb3d1);--neg:light-dark(#c4521a,#f08a55)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e171d);--card:light-dark(#f2f6f8,#16232b);--line:light-dark(#dde6eb,#24343e);--ink:light-dark(#1d2428,#e9eff2);--mute:light-dark(#5b6870,#9aabb5);--fjord:#1c4a66;--fjord2:light-dark(#1c4a66,#7fb3d1);--or:#e4682b;--orb:#bf4f17;--or2:light-dark(#b84a14,#f08a55);--risk:light-dark(#b3261e,#ff8a80);--sea:light-dark(#dcebf2,#0f2433);--land:light-dark(#f7f4ee,#1c2a32);--vicini:light-dark(#e6e6e1,#16262f);--shore:light-dark(#b9cbd5,#2e4654);--pos:light-dark(#1c4a66,#7fb3d1);--neg:light-dark(#c4521a,#f08a55)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Open Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -99,6 +99,7 @@ textarea.i{min-height:90px;resize:vertical}
 .facts div{background:var(--bg);border-radius:14px;padding:10px}
 .facts small{display:block;color:var(--mute);font-size:13px}
 .facts b{font:800 17px Montserrat,sans-serif}
+@media(max-width:359px){.facts:not(.f4) b{font-size:15px;white-space:nowrap}.facts:not(.f4) div{padding:10px 8px}}   /* "15 giorni" e "2.348 km" su una riga anche sui telefoni più stretti */
 .stops{list-style:none;margin:0;padding:0}
 .stops li{position:relative;padding:0 0 16px 30px}
 .stops li::before{content:"";position:absolute;left:8px;top:8px;bottom:-8px;width:2px;background:var(--line)}
@@ -141,6 +142,7 @@ textarea.i{min-height:90px;resize:vertical}
 .mapbox{margin:0 -16px;background:var(--sea)}
 #map{display:block;width:100%;height:auto}
 .mp .land{fill:var(--land);stroke:var(--shore);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.mp .vicini{fill:var(--vicini);stroke:var(--vicini);stroke-width:3;vector-effect:non-scaling-stroke}
 .mp .route{fill:none;stroke:var(--or);stroke-width:2.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .mp .dim{opacity:.18}
 .mp text{font-family:Montserrat,sans-serif;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px;stroke-linejoin:round}
@@ -152,7 +154,7 @@ textarea.i{min-height:90px;resize:vertical}
 .cat{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:5px 0}
 .cat .bar{height:10px;border-radius:5px;background:var(--fjord2)}
 .dh{font:800 14px Montserrat,sans-serif;color:var(--mute);margin:18px 0 0}
-.prog{height:14px;border-radius:7px;background:var(--card);overflow:hidden;margin:10px 0}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}
 .prog i{display:block;height:100%;background:var(--or);border-radius:7px}
 
 /* ——— foto ——— */
@@ -173,6 +175,7 @@ textarea.i{min-height:90px;resize:vertical}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .box{background:var(--card);border-radius:18px;padding:14px}
 .box b{font-family:Montserrat,sans-serif}
+.sumisura{margin-top:24px}.sumisura h2{margin-top:0}.sumisura ul{padding-left:18px}.sumisura .btn:disabled{opacity:.5}
 .sos{font:800 30px Montserrat,sans-serif;color:var(--risk);display:block;text-decoration:none}.sos.lungo{font-size:19px;padding:6px 0}
 .conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
 .conv label{font-size:14px;color:var(--mute);display:block}
@@ -182,19 +185,6 @@ textarea.i{min-height:90px;resize:vertical}
 .phr b{font-family:Montserrat,sans-serif}.phr span{color:var(--mute)}
 .tips{margin:0;padding-left:20px}.tips li{margin:6px 0}
 .ver{font-size:13px;color:var(--mute);margin:28px 0 0}
-
-/* ——— rewind ——— */
-.rw{position:fixed;inset:0;z-index:80;background:#0b1e2b;color:#fff;display:flex;flex-direction:column;user-select:none}
-@keyframes fill{to{width:100%}}
-.rw .close{position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 20px);z-index:3;border:0;background:rgba(255,255,255,.14);color:#fff;width:44px;height:44px;border-radius:22px;font-size:22px;cursor:pointer}
-.rw h2{font-size:42px;line-height:1.05;margin:0}
-.rw .hand{color:#ffd2b8;font-size:30px}
-.rw .route-anim{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 3.2s ease-in-out .3s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.rw q{display:block;font:600 26px/1.2 Caveat,cursive;color:#fff;margin:4px 0}
-.rw .next{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px}
-.rw .next b{font-family:Montserrat,sans-serif;font-size:18px}
-.rw .btn{position:relative;z-index:4;align-self:flex-start}
 
 /* ——— v0.3: logo, cartoline, passaporto, alloggio, diario, benvenuto ——— */
 header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
@@ -208,7 +198,7 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .hero.art{position:relative;padding:0;overflow:hidden;min-height:300px;display:flex;align-items:flex-end}
 .hero.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,30,43,0) 20%,rgba(12,30,43,.82) 78%)}
 .hero.art p{color:#e6eef3}
-.trek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.trek{display:grid;grid-template-columns:repeat(4,minmax(min-content,1fr));gap:6px;margin:10px 0 4px}.trek.n3{grid-template-columns:repeat(3,minmax(min-content,1fr))}.trek.n2{grid-template-columns:repeat(2,minmax(min-content,1fr))}
 .trek div{background:var(--bg);border-radius:12px;padding:8px 6px;text-align:center}
 .trek b{display:block;font:800 15px Montserrat,sans-serif}
 .trek small{font-size:12px;color:var(--mute)}
@@ -238,7 +228,8 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .cele b{font:800 22px Montserrat,sans-serif}
 .cele .btn{margin-top:10px}
 @media(max-width:380px){.badge{flex-basis:calc(33.3% - 4px)}}
-@media(max-width:480px){.trek{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.trek.n4{grid-template-columns:repeat(2,minmax(min-content,1fr))}}
+@media(max-width:360px){.adesso .che>span{flex-wrap:wrap;gap:0 10px}}   /* un nome lungo (Briksdalsbreen) va sotto l'ora, non sotto "Naviga" */
 @media(max-width:360px){header{gap:8px;padding-left:12px;padding-right:12px}header h1{font-size:17px}header .logo{width:30px;height:30px}}
 
 /* ——— v0.3.1: Scopri, foto vere dei luoghi ——— */
@@ -338,13 +329,8 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 }
 /* Missione del giorno */
 .gicon.m{background:#2f7a4e}
-/* Modalità ospite */
-/* Pannello d'ingresso */
-/* Trailer del viaggio */
 /* Nomi sulla mappa grande */
 .mp text.ml{font-family:Montserrat,sans-serif;paint-order:stroke;stroke:#163c54;stroke-linejoin:round}
-.mp text.ml-l{font-weight:800;fill:#ffd7b8}
-.mp text.ml-c{font-weight:600;fill:#e8f1f6}
 .mp text.ml-b{font-weight:700;fill:#fff}
 /* Verso del viaggio sulla mappa grande */
 .mp .rarr{fill:#ffb98a;stroke:#163c54;stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
@@ -413,6 +399,7 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .facts+.credit{margin:10px 0 14px!important}
 .hero.vmap{margin:14px 0;padding:0;border-radius:18px}
 .hero.vmap svg{margin-top:0}
+.anteprima .hero.vmap{max-width:420px;margin-inline:auto}.btn.wide+.manda{margin-top:12px}
 .nota{background:var(--card);border-left:4px solid var(--or);border-radius:10px;padding:10px 12px;font-size:15px;margin:14px 0}
 .stops .verif{font-size:14px;color:light-dark(#9e3b0b,#f08a55)}
 .day .prep{margin:-4px 0 12px}
@@ -483,6 +470,13 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 .estremi{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
 .piede{margin-top:16px}.foglio .piede{margin-top:8px}.esempio{margin:16px 0 0}.foglio .credit:empty{display:none}
 .risposte{margin-bottom:6px}.risposte button{font-size:14px;padding:0 14px}
+/* Serve l'auto? Una riga con il suo segno su ogni viaggio, e l'interruttore sopra le proposte */
+.mezzo{display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:700;font-size:15px}.mezzo svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--fjord2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.solo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;margin:6px 0 10px;padding:8px 14px 8px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
+.solo{max-width:420px}.solo b{display:block;font:700 15px Montserrat,sans-serif}.solo small{display:block;color:var(--mute);font-size:13px}
+.solo i{position:relative;flex:none;width:48px;height:28px;border:2px solid var(--mute);border-radius:14px;transition:background-color .2s,border-color .2s}
+.solo i::before{content:"";position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:var(--mute);transition:transform .2s,background-color .2s}
+.solo[aria-checked=true] i{background:var(--orb);border-color:var(--orb)}.solo[aria-checked=true] i::before{background:#fff;transform:translateX(20px)}
 #crea>h2:first-child{font-size:30px;letter-spacing:-.02em}
 .proposte{display:grid;gap:22px;margin:18px 0 28px}
 .prop{background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 1px 2px rgba(15,40,56,.1),0 18px 36px -22px rgba(15,40,56,.55)}
@@ -517,7 +511,9 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
 .altre button{display:flex;align-items:center;justify-content:space-between;gap:12px}.altre small{margin:0!important;white-space:nowrap}
 .indietro{position:absolute;z-index:1;left:max(16px,calc(50vw - 304px));top:calc(env(safe-area-inset-top) + 64px);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:rgba(8,22,32,.5);color:#fff;font:700 14px Montserrat,sans-serif;text-decoration:none}
 .indietro::before,.su .btn::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin-left:3px}
-.pday{background:var(--card);border-radius:20px;margin:10px 0}
+/* Giorno per giorno: le giornate sono infilate sulla strada, con lo stesso tratteggio arancione della mappa. La linea passa per il centro delle foto, e si vede tra una giornata e l'altra */
+.pday{background:var(--card);border-radius:20px;margin:0 0 18px;position:relative}
+.giorni .pday+.pday::before{content:"";position:absolute;left:47px;bottom:100%;height:18px;border-left:3px dashed var(--or);pointer-events:none}
 .pday summary{display:flex;gap:12px;align-items:center;padding:8px 16px 8px 8px;min-height:56px;cursor:pointer;list-style:none}
 .pday summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.pday[open] summary::after{transform:rotate(225deg)}
 .fig{position:relative;flex:none;width:82px;height:72px;border-radius:14px;background:linear-gradient(200deg,#2f6a8d,var(--fjord));display:grid;place-items:center}
@@ -578,7 +574,9 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
   .anteprima main:has(.colonne){max-width:1080px}.anteprima:has(.colonne) :is(.ptx,.indietro){left:max(20px,calc(50vw - 524px))}
   .colonne{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-items:start}.colonne>div>:first-child{margin-top:16px}
   /* Prima di creare il viaggio il modulo con la data scende insieme ai giorni e si ferma quando se ne vede il fondo, con il bottone */
-  .colonne:has(>.fianco){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.fianco{position:sticky;bottom:0;align-self:end}.colonne:has([data-parti]) [data-date]{display:none}
+  .colonne:has(>.fianco){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.fianco{position:sticky;bottom:0;align-self:end}.colonne:has([data-parti]) [data-date]{display:none}.btn.wide+.manda{margin-top:0}
+  /* Accanto alla mappa del percorso stanno i costi e gli avvisi */
+  .conmappa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}.conmappa>div>:first-child{margin-top:14px}
   #v-mappa.on{display:grid;grid-template:repeat(6,auto) 1fr/minmax(0,3fr) minmax(0,2fr);gap:0 32px}
   #v-mappa>*{grid-column:1}#v-mappa>.lato{grid-column:2;grid-row:3/8}#v-mappa .mapbox{margin:0;border-radius:20px;overflow:hidden}#v-mappa .gmap{height:min(74vh,720px)}
   #v-scopri.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#v-scopri>:not(.sc){grid-column:1/-1}

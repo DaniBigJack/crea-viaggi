@@ -10,6 +10,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const rotti = ['', 'croazia', id + '.x', id.replace('croazia', '../x'), id.replace('croazia', 'a/b'), id.replace('06-12', '06-31'), id.replace('06-12', '13-01'), id.replace('6-8-1', '7-8-1'), id.replace('-3-3', '-3-9'), id.replace('-3-3', '-3'), id.replace('hr-', '<b>')];
   prova('indirizzo: quelli sbagliati si rifiutano', rotti.every(x => V.leggi(x) === null), rotti.filter(x => V.leggi(x)));
 
+  prova('risposte: i sei numeri si leggono e si riscrivono uguali, e quelli sbagliati si rifiutano', V.numeri(V.risposte('6-8-1-2-3-3')) === '6-8-1-2-3-3' && ['', undefined, '6-8-1-2-3', '0-8-1-2-3-3', '6-8-1-2-3-9', '6-8-1-2-3-3-1', '6-8-1-2-3-x'].every(x => V.risposte(x) === null));
+
   const v0 = { ...V.leggi(id), persone: 4, citta: 'palermo', flessibile: true }, meno = d => Object.keys(V.pulito({ ...v0, ...d })).length;
   prova('dal database: persone, città e flessibile restano', JSON.stringify(V.pulito({ ...v0, creato: 'x' })) === JSON.stringify(v0), V.pulito(v0));
   prova('  quelli sbagliati si lasciano fuori, il viaggio si apre', meno({ persone: 0 }) === 6 && meno({ persone: '4' }) === 6 && meno({ citta: '<b>' }) === 6 && meno({ citta: 'constructor' }) === 6 && meno({ flessibile: 'si' }) === 6);
@@ -31,6 +33,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
           const t = C.componi('prova', { dest: d, route: x.id, start, r, variante }, F), sbaglia = (c, m) => c || guai.add(m);
           const testo = JSON.stringify(t);
           sbaglia(!/undefined|NaN|\[object|null null/.test(testo), 'testo rotto ' + testo.match(/.{40}(undefined|NaN|\[object).{20}/)?.[0]);
+          // La mappa che si vede prima di creare il viaggio passa dagli stessi punti, se la data non sposta niente
+          const a = A.adatta(x, F.D, r, R), prima = C.sullaMappa(a.days, x, F.D, C.guida(a.days, x, F.D, F.tempi, cat.regole.limits.local_min)), nomi = L => L.join(), punti = L => JSON.stringify(L.map(g => [g.base, g.ll, g.stops.map(s => [s.da, s.ll])]));
+          sbaglia(nomi(t.days.flatMap(g => g.stops.filter(s => s.id).map(s => s.id))) !== nomi(a.days.flatMap(g => g.programma.map(q => q.b ? q.b.id : q.l.id + (q.back ? '-ritorno' : '')))) || punti(t.days) === punti(prima), 'mappa prima di creare');
           sbaglia(t.days.length === x.days.length && t.end === t.days.at(-1).d, 'giorni');
           sbaglia(!t.rivedere, 'da rivedere, appena creato: ' + t.rivedere?.[0]);
           t.days.forEach((g, i) => {
@@ -78,7 +83,16 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   jpF.D.dest.periods = [{ name: 'Capodanno', from: '12-29', to: '01-04', text: 'Molto chiude.' }, { name: 'Golden Week', from: '2027-04-29', to: '2027-05-05', text: 'Tutto pieno.', avoid: true }];
   const nomi = (da, a) => C.periodi(jpF.D.dest, da, a).map(x => x.nome + ' ' + x.da).join();
   prova('periodi: con l\'anno valgono una volta, senza anno sempre, anche a cavallo di Capodanno', nomi('2027-05-05', '2027-05-12') === 'Golden Week 2027-04-29' && nomi('2028-05-01', '2028-05-08') === '' && nomi('2028-01-03', '2028-01-10') === 'Capodanno 2027-12-29' && nomi('2027-12-20', '2027-12-29') === 'Capodanno 2027-12-29' && nomi('2027-05-06', '2027-05-12') === '', [nomi('2028-01-03', '2028-01-10'), nomi('2027-12-20', '2027-12-29')]);
-  const oro = treni(jpF); prova('  nel viaggio si dicono in cima e nei loro giorni, non negli altri', oro.feste.length === 1 && oro.feste[0].quando === 'dal 29 aprile al 5 maggio' && oro.days.every(g => (g.festa === 'Golden Week') === (g.d <= '2027-05-05')), oro.days.map(g => g.festa));
+  const oro = treni(jpF); prova('  nel viaggio si dicono in cima e nei loro giorni, non negli altri', oro.feste.length === 1 && oro.feste[0].quando === 'dal 29 aprile al 5 maggio' && oro.days.every(g => (g.festa?.slice(0, 2).join(' ') === 'In questi giorni: Golden Week.') === (g.d <= '2027-05-05')), oro.days.map(g => g.festa));
+  jpF.D.dest.periods = [{ name: 'Stagione', from: '04-20', to: '05-20', text: 'Lunga.' }, { name: 'Festa', from: '05-03', to: '05-03', text: 'Breve.' }]; const lunga = treni(jpF);
+  prova('  un periodo che dura tutto il viaggio si dice solo in cima', lunga.feste.length === 2 && lunga.days.every(g => (g.festa?.slice(0, 2).join(' ') || '') === (g.d === '2027-05-03' ? 'In questo giorno: Festa.' : '')), lunga.days.map(g => g.festa));
+  const vigilia = T => T.days.filter(g => g.vigilia).map(g => `${g.d} ${g.vigilia[0]} ${g.vigilia[2].map(k => T.feste[k].testo).join(' ')}`).join('|');
+  prova('  il giorno prima di una festa si dice che domani comincia, con quale; mai per quella già in corso', vigilia(lunga) === '2027-05-02 Domani: Breve.' && vigilia(oro) === '' && lunga.days.filter(g => g.festa).every(g => lunga.feste[g.festa[2][0]].nome === 'Festa'), [vigilia(lunga), vigilia(oro)]);
+  jpF.D.dest.periods = [{ name: 'Ponte', from: '05-03', to: '05-04', text: 'Due giorni.' }, { name: 'Festa', from: '05-03', to: '05-03', text: 'Breve.', before: 'Si fa la spesa.' }]; const ponte = treni(jpF);
+  prova('  due che cominciano insieme si dicono insieme, con quello che c\'è da fare prima', vigilia(ponte) === '2027-05-02 Da domani: Due giorni. Breve.' && ponte.days.find(g => g.vigilia).vigilia[1] === 'Ponte, Festa. Si fa la spesa.', ponte.days.map(g => g.vigilia));
+  const letti = jpF.D.routes.find(x => x.id === 'jp-kyoto-nara-osaka').days.map(d => d.base), mezzo = letti.find(b => b !== letti[0]);
+  jpF.D.dest.periods = [{ name: 'Fiera', from: '04-20', to: '05-07', text: 'In una città.', bases: [mezzo] }, { name: 'Altrove', from: '05-02', to: '05-03', text: 'Lontano.', bases: ['nessuna'] }]; const fiera = treni(jpF);
+  prova('  un periodo di un posto solo vale per chi dorme lì, nei giorni in cui è lì', fiera.feste.map(f => f.nome).join() === 'Fiera' && fiera.days.every((g, i) => !!g.festa === (g.d <= '2027-05-07' && (letti[i] === mezzo || letti[i - 1] === mezzo))), [fiera.feste, fiera.days.map(g => g.festa)]);
   delete jpF.D.dest.periods; prova('  senza periodi nel catalogo non cambia niente', !('feste' in treni(jpF)) && treni(jpF).days.every(g => !('festa' in g)));
   const unaSua = hrF.D.routes.find(x => x.id === 'hr-plitvice-inverno').days.flatMap(d => d.stops).find(s => s.block).block;   // una sua tappa, qualunque sia oggi
   hrF.D.dest.packing = [['sempre', 'Zaino', 'x'], ['zanzare', 'Antizanzare', 'x', { months: [6, 7, 8] }], ['neve', 'Guanti', 'x', { months: [12, 1, 2] }], ['krka', 'Costume', 'x', { blocks: ['hr-krka'] }], ['laghi', 'Scarpe', 'x', { blocks: [unaSua, 'hr-krka'], months: [1] }], ['patente', 'Patente', 'x', { car: true }]];
@@ -272,6 +286,10 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('una tappa chiusa quel giorno: si sposta o si dice, anche con i voli', chi.chiusure.frasi.length && sincera(chi) && sincera(inVolo) && inVolo.voli && !chi.voli, [chi.chiusure, tap(chi)]);
   prova('  con un altro giorno di arrivo è aperta: niente da dire, solo quando chiude', !rotta.chiusure && /Chiuso (il|la) /.test(tap(rotta).info) && !/è chiuso/.test(tap(rotta).avv || ''), tap(rotta));
   delete ferma.closed_days;
+  // Lo stesso con una data: "chiuso dal … al …", e negli altri mesi non se ne parla
+  const suo = pari.days[2].d; ferma.closed_dates = [`${C.piu(suo, -1).slice(5)}/${suo.slice(5)}`]; const inData = C.componi('prova', V.pulito(vIs), isl), dopo = C.componi('prova', V.pulito({ ...vIs, start: C.piu(vIs.start, 20) }), isl), ora = tap(inData), dentroIl = ora.d >= C.piu(suo, -1) && ora.d <= suo;
+  prova('una tappa chiusa in certe date: si sposta o si dice, venti giorni dopo non se ne parla', inData.chiusure.frasi.length && (dentroIl ? /^Dal(l')? ?\d.* è chiuso: in questa data non si può visitare/.test(ora.avv) : /Chiuso dal/.test(ora.info) && inData.chiusure.restano === 0) && !dopo.chiusure && !/[Cc]hiuso/.test(tap(dopo).info), [inData.chiusure, ora, tap(dopo).info]);
+  delete ferma.closed_dates;
 
   // Chi ha creato il viaggio cambia i dettagli: quello che si è segnato resta attaccato alla cosa giusta
   const memoria = {}, scritto = k => JSON.parse(memoria['trip:X:' + k] || 'null'); global.localStorage = { getItem: k => memoria[k] ?? null, setItem: (k, v) => { memoria[k] = v; } };

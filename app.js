@@ -65,7 +65,14 @@ const luceFrase = l => l.frase ? `<p class="small mute">${l.frase}</p>` : '';
 const layer = $('#layer');
 // Per la tastiera e per chi ascolta: ridisegnando la pagina il pulsante appena usato rinasce, e si resta su quello
 const stesso = e => !e || e === document.body ? null : e.isConnected ? e : [...(layer.lastElementChild || document).querySelectorAll(e.tagName + [...e.attributes].filter(a => /^(data-|id$)/.test(a.name)).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join(''))].find(x => x.getClientRects().length);
-const resta = fai => { const a = document.activeElement; fai(); if (a !== document.activeElement) stesso(a)?.focus({ preventScroll: true }); };
+// Anche i riquadri che si aprono (il costo, il piano B…) restano aperti: se si richiudono, la pagina salta
+const riquadro = d => (d.id || d.dataset.pb || '') + d.querySelector('summary')?.textContent;
+const resta = fai => {
+  const a = document.activeElement, sez = '#v-' + curView + ' details', aperti = new Set([...document.querySelectorAll(sez + '[open]')].map(riquadro)); fai();
+  if (aperti.size) document.querySelectorAll(sez).forEach(d => { if (aperti.has(riquadro(d))) d.open = true; });
+  // Un attimo dopo, quando esperimenti.js ha rimesso il libro: misurando la pagina prima, Chrome la farebbe scorrere di quel pezzo
+  queueMicrotask(() => { if (a !== document.activeElement) stesso(a)?.focus({ preventScroll: true }); });
+};
 const vaiA = e => { if (!e) return; if (e.tabIndex < 0) e.tabIndex = -1; e.focus({ preventScroll: true }); };
 let toccato;   // su iPhone un pulsante toccato non prende il fuoco: si tiene a mente, per tornarci
 document.addEventListener('click', e => { toccato = e.target.closest('button,a'); }, true);
@@ -106,82 +113,8 @@ addEventListener('keydown', e => {
 });
 
 // ——— mappa ———
-const xy = ll => [(ll[1] - M.B[0]) * M.K * M.sx, (M.B[3] - ll[0]) * M.sx];
-function routePts() { return DAYS.flatMap(d => [...d.stops.map(s => s.ll), d.ll]).map(xy); }
-function mapSVG(sel, mode, width) {
-  const all = DAYS.flatMap((d, i) => d.stops.map((s, j) => ({ ...s, i, j }))), bases = DAYS.filter(d => d.base);
-  let vb = [0, 0, M.w, M.h];
-  if (sel == null) {   // tutto il viaggio: solo la parte della mappa dove si va (Tromsø senza le Lofoten), con un margine per i nomi e senza uscire dal disegno
-    const pts = routePts(), [xs, ys] = [0, 1].map(k => pts.map(p => p[k]).sort((a, b) => a - b)), lungo = v => v.at(-1) - v[0];
-    const orlo = [[xs, M.w], [ys, M.h]].some(([v, max]) => v[0] < M.w * .025 || v.at(-1) > max - M.w * .025) ? .025 : 0;   // una tappa sul bordo del disegno (Látrabjarg): un filo di margine in più
-    const W = M.w * (1 + orlo * 2), H = M.h * (1 + orlo * 2), z = Math.min(1, Math.max(.6, (lungo(xs) + M.w * .06) * 1.4 / W, (lungo(ys) + M.h * .06) * 1.25 / H)), w = W * z, h = H * z;
-    const da = (v, l, max) => Math.min(max * (1 + orlo) - l, Math.max(-max * orlo, (v[0] + v.at(-1) - l) / 2));
-    vb = [da(xs, w, M.w), da(ys, h, M.h), w, h];
-  } else {
-    const pts = [...DAYS[sel].stops.map(s => s.ll), DAYS[sel].ll, sel ? DAYS[sel - 1].ll : DAYS[0].ll].map(xy);
-    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-    let w = Math.max(Math.max(...xs) - Math.min(...xs), 160) * 1.35, h = Math.max(Math.max(...ys) - Math.min(...ys), 160) * 1.35;
-    const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
-    if (w / h < M.w / M.h) w = h * M.w / M.h; else h = w * M.h / M.w;
-    vb = [cx - w / 2, cy - h / 2, w, h];
-  }
-  const [vx, , vw] = vb, fs = vw / (width || 380) * 13, r = fs * .42, hero = mode === 'hero' || mode === 'rw';
-  const on = s => sel == null || s.i === sel;
-  const L = [];
-  const P0 = routePts()[0];
-  if (mode === 'hero') L.push({ p: P0, t: 'Partenza', f: fs * .9, o: r * 2.6, k: 'p' });
-  // Mappa di Oggi: solo il percorso e i posti dove si dorme, ognuno col suo nome (niente tappe né città di riferimento)
-  const notti = mode === 'hero' ? bases.filter((d, k) => bases.findIndex(e => e.base === d.base) === k) : [];
-  notti.forEach(d => L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs * .92, o: r * 2, k: 'b' }));
-  if (mode === 'rw') (T.etichette || []).forEach(([t, la, lo, k]) => L.push({ p: xy([la, lo]), t, f: fs * (k === 'c' ? .86 : .95), o: r * (k === 'c' ? 2 : 1.6), k }));
-  if (!hero) {
-    bases.forEach(d => { const i = DAYS.indexOf(d); if (sel == null ? bases.findIndex(e => e.base === d.base) === bases.indexOf(d) : i === sel) L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs, o: r * 2.2, base: true }); });
-    // Un luogo con lo stesso nome del posto dove si dorme (Te Anau, Dunedin) si scrive una volta sola
-    if (sel != null) DAYS[sel].stops.forEach(s => { const t = s.n.split(',')[0].replace(/^(Traghetto|Strada) /, '').split(' – ')[0]; if (!L.some(l => l.t === t)) L.push({ p: xy(s.ll), t, f: fs * .85, o: r * 1.6 }); });
-  }
-  const box = [], dots = mode === 'hero' ? notti.map(d => xy(d.ll)) : [...all.filter(on).map(s => xy(s.ll)), ...bases.map(d => xy(d.ll))];
-  const hit = b => b[0] < vx + fs * .4 || b[2] > vx + vw - fs * .4 || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) || dots.some(([x, y]) => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
-  const hitL = b => b[0] < vx + fs * .4 || b[2] > vx + vw - fs * .4 || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);   // nomi della mappa grande: possono passare sopra i puntini
-  const cerchio = b => P0[0] + r * 2.4 > b[0] && P0[0] - r * 2.4 < b[2] && P0[1] + r * 2.4 > b[1] && P0[1] - r * 2.4 < b[3];   // il cerchio della partenza: un nome ci passa sopra solo se non c'è altro posto (San José)
-  const labels = L.map(l => {
-    const w = l.t.length * l.f * .6, [x, y] = l.p;
-    const tries = [[x + l.o, y, 'start'], [x - l.o, y, 'end']];
-    if (l.k || l.base) tries.push([x, y - l.o - l.f * .35, 'middle'], [x, y + l.o + l.f * .75, 'middle']);
-    if (l.k === 'b' || l.base) for (const dy of [l.o + l.f * .75, -l.o - l.f * .35]) tries.push([x + l.o, y + dy, 'end'], [x - l.o, y + dy, 'start']);   // vicino al bordo: sopra o sotto, spostato di lato
-    // prima un posto libero da tutto; se non c'è, il nome di dove si dorme può passare sopra un puntino: meglio che non averlo
-    for (const [bx, by, a, prima] of l.k === 'b' || l.base ? [...tries.map(t => [...t, true]), ...tries] : tries) {
-      const x0 = a === 'start' ? bx : a === 'end' ? bx - w : bx - w / 2, b = [x0, by - l.f * .7, x0 + w, by + l.f * .5];
-      if (!(l.base ? (prima ? hit : hitL)(b) : l.k && l.k !== 'p' ? hitL(b) || prima && cerchio(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
-        box.push(b);
-        const dot = l.k === 'p' ? '' : l.k === 'c' ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * .8).toFixed(1)}" fill="#fff" stroke="#163c54" stroke-width="1" vector-effect="non-scaling-stroke"/>` : '';
-        return dot + `<text x="${bx.toFixed(1)}" y="${(by + l.f * .35).toFixed(1)}" font-size="${l.f.toFixed(1)}" text-anchor="${a}"${l.k ? ` class="ml ml-${l.k}" style="stroke-width:${(l.f * .32).toFixed(1)}px"` : ''}>${esc(l.t)}</text>`;
-      }
-    }
-    return '';
-  }).join('');
-  const sea = hero ? (mode === 'rw' ? '#0b1e2b' : '#163c54') : 'var(--sea)';
-  const landStyle = hero ? `style="fill:${mode === 'rw' ? '#173549' : '#24597a'};stroke:${mode === 'rw' ? '#24506b' : '#2f6a8d'}"` : '';
-  const RP = routePts(), route = RP.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
-  // Frecce sul percorso (solo mappa grande): a metà dei tratti lunghi, distanziate, nel verso del viaggio
-  let arrows = '';
-  if (mode === 'hero') {
-    const min = vw * .1, gap = vw * .17, sz = r * 1.75, put = [];
-    for (let k = 1; k < RP.length; k++) {
-      const [x1, y1] = RP[k - 1], [x2, y2] = RP[k], dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
-      if (len < min) continue;
-      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-      if (put.some(([px, py]) => Math.hypot(px - mx, py - my) < gap)) continue;
-      put.push([mx, my]);
-      const ux = dx / len, uy = dy / len, f = (a, b) => `${(mx + ux * a - uy * b).toFixed(1)},${(my + uy * a + ux * b).toFixed(1)}`;
-      arrows += `<polygon class="rarr" points="${f(sz, 0)} ${f(-sz * .7, sz * .75)} ${f(-sz * .35, 0)} ${f(-sz * .7, -sz * .75)}"/>`;
-    }
-  }
-  return `<svg viewBox="${vb.join(' ')}" class="mp" ${hero ? 'aria-hidden="true"' : ''}><rect x="-2000" y="-2000" width="6000" height="6000" fill="${sea}"/><path class="land" d="${M.d}" ${landStyle}/>
-  <polyline class="route${mode === 'rw' ? ' route-anim' : mode === 'hero' ? ' route-flow' : ''}" fill="none" ${hero ? `stroke="#e4682b" stroke-width="${mode === 'rw' ? 3 : 2}" stroke-dasharray="${mode === 'rw' ? '' : '6 5'}" vector-effect="non-scaling-stroke"` : ''} points="${route}"/>${arrows}
-  ${(mode === 'hero' ? [] : all).map(s => { const [x, y] = xy(s.ll), v = !!stamp(s.i, s.j); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${v ? r * 1.15 : r}" fill="${v ? '#f6c344' : hero ? '#cfe0ea' : 'var(--fjord2)'}" ${v ? `stroke="${hero ? '#163c54' : 'var(--ink)'}" stroke-width="1.5" vector-effect="non-scaling-stroke"` : ''} class="${on(s) ? '' : 'dim'}"/>`; }).join('')}
-  ${notti.map(d => { const [x, y] = xy(d.ll); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.15).toFixed(1)}" fill="#fff" stroke="#163c54" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`; }).join('')}
-  ${(mode === 'hero' ? [] : bases).map(d => { const [x, y] = xy(d.ll), i = DAYS.indexOf(d), show = sel == null || i === sel || i === sel - 1; return `<rect x="${x - r * 1.5}" y="${y - r * 1.5}" width="${r * 3}" height="${r * 3}" rx="${r * .5}" fill="#e4682b" class="${show ? '' : 'dim'}"/>`; }).join('')}${mode === 'hero' ? `<circle class="spulse" cx="${P0[0].toFixed(1)}" cy="${P0[1].toFixed(1)}" r="${(r * 2.2).toFixed(1)}"/><circle cx="${P0[0].toFixed(1)}" cy="${P0[1].toFixed(1)}" r="${(r * 1.5).toFixed(1)}" fill="#fff" stroke="#e4682b" stroke-width="3" vector-effect="non-scaling-stroke"/>` : ''}${labels}</svg>`;
-}
+// Il disegno sta in cartina.js, che serve anche prima di creare il viaggio
+const { svg: mapSVG } = Cartina(DAYS, M, (i, j) => !!stamp(i, j));
 
 // ——— testata ———
 function renderHeader() {
@@ -323,7 +256,7 @@ function dayHTML(d, i) {
     const st = !!stamp(i, j), stampable = !SPOSTA.includes(x.c);
     return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto, true)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${livTag(x)}<p>${esc(x.p)}</p>
     ${x.info ? `<p class="small mute">${esc(x.info)}</p>` : ''}${x.avv ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${x.tip ? `<p class="small"><b>Il consiglio di Daniele:</b> ${esc(x.tip)}</p>` : ''}
-    ${x.trek ? `<div class="trek"><div><b>${esc(x.trek.km)}</b><small>distanza</small></div><div><b>${esc(x.trek.su)}</b><small>salita</small></div><div><b>${esc(x.trek.ore)}</b><small>a piedi</small></div><div><b>${esc(x.trek.diff)}</b><small>difficoltà</small></div></div>` : ''}
+    ${x.trek ? trekHTML(x.trek) : ''}
     ${x.mezzi ? `<p class="small"><b>${esc(x.mezzi[0])}</b> ${esc(x.mezzi[1])}</p>` : ''}
     ${x.s && x.why ? `<p class="verif"><b>Da verificare:</b> ${esc(x.why)}</p>` : ''}
     ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(x.da || x.ll)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}</div></li>`;
@@ -362,9 +295,9 @@ function oggiHTML(i) {
   <div class="facts">${d.drive ? `<div><small>Guida</small><b>${esc(d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(luce(d).box.slice(0, 1))}</div>
   ${luceFrase(luce(d))}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
-  ${festaHTML(d)}${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}${finite ? '' : meteoSlot(i)}
+  ${festaHTML(d, true)}${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}${finite ? '' : meteoSlot(i)}
   ${d.stops.length ? `<ol class="adesso">${d.stops.map(riga).join('')}</ol>` : ''}
-  ${!i && volo(d.stops[0]) && a < 2 ? `<details class="road tardi"><summary>Il volo è in ritardo?</summary><p class="small">Avvisate ${d.stops[0].ritiro ? 'chi noleggia l\'auto e ' : ''}l'alloggio di stanotte${d.base ? `, ${prepA(d.base)} ${esc(d.base)}` : ''}: la sera possono chiudere.${d.stops.length > 1 ? ' Se si fa tardi andate dritti a dormire e saltate le altre tappe di oggi.' : ''}</p></details>` : ''}
+  ${!i && volo(d.stops[0]) && a < 2 ? `<details class="road tardi"><summary>Il volo è in ritardo?</summary><div class="rbody"><p>Avvisate ${d.stops[0].ritiro ? 'chi noleggia l\'auto e ' : ''}l'alloggio di stanotte${d.base ? `, ${prepA(d.base)} ${esc(d.base)}` : ''}: la sera possono chiudere.${d.stops.length > 1 ? ' Se si fa tardi andate dritti a dormire e saltate le altre tappe di oggi.' : ''}</p></div></details>` : ''}
   ${finite ? '' : pianoB(i, 'Qualcosa non va? C\'è un piano B')}
   ${d.base ? `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b></span><a class="btn sec" href="${gnav(d.ll)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>` : ''}
   ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${!dopo && finite ? contoHTML('post') : ''}`;
@@ -376,9 +309,15 @@ function contoHTML(ph) {
   const { all, seen } = passport(); return all.length ? card('#giochi', 'Com\'è andata?', seen.length ? `Avete segnato ${seen.length} luoghi su ${all.length}` : `Segnate i luoghi che avete visto: sono ${all.length}`) : '';
 }
 
-// Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno
+// Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno e nel giorno prima.
+// In Oggi la spiegazione si apre con un tocco; quello che c'è da fare il giorno prima (before nel catalogo) si vede subito
+// Una passeggiata in numeri: quello che il catalogo non sa ("—") non prende posto
+const trekHTML = t => { const L = [[t.km, 'distanza'], [t.su, 'salita'], [t.ore, 'a piedi'], [t.diff, 'difficoltà']].filter(([v]) => v && v !== '—'); return `<div class="trek n${L.length}">${L.map(([v, n]) => `<div><b>${esc(v)}</b><small>${n}</small></div>`).join('')}</div>`; };
 const festeHTML = () => (T.feste || []).length ? `<div class="box" id="feste"><b>Nei giorni del viaggio</b><ul class="small">${T.feste.map(f => `<li><b>${esc(f.nome)}</b>, ${esc(f.quando)}. ${esc(f.testo)}</li>`).join('')}</ul></div>` : '';
-const festaHTML = d => d.festa ? `<p class="small"><b>In questo giorno:</b> ${esc(d.festa)}.</p>` : '';
+const festaHTML = (d, oggi) => [d.festa, d.vigilia].filter(Boolean).map(f => {
+  const riga = `<b>${esc(f[0])}</b> ${esc(f[1])}`, L = oggi ? (f[2] || []).map(k => T.feste[k]).filter(Boolean) : [];
+  return f === d.vigilia && L.some(x => x.prima) ? `<p class="planb vigilia">${riga}</p>` : L.length ? `<details class="road tardi"><summary><span>${riga}</span></summary><div class="rbody">${L.map(x => `<p>${esc(x.testo)}</p>`).join('')}</div></details>` : `<p class="small">${riga}</p>`;
+}).join('');
 
 // ——— PROGRAMMA: copertina, mappa, giorni ———
 const openDays = new Set();
@@ -388,7 +327,7 @@ function renderProg() {
   const fatti = `<div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>`;
   const novita = `${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p></div>` : T.cambiato >= (T.notti ? iso(new Date(Date.now() - 7 * 864e5)) : iso(new Date())) ? `<div class="box creatore" id="cambiato"><b>Il programma è cambiato</b><p class="small">Dall'ultima volta che lo avete aperto abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>${T.notti ? `<p class="small">Se avete già prenotato, guardate queste notti:</p><ul class="small">${T.notti.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}${T.rivedere ? `<div class="box guaio" id="rivedere"><b>Da rivedere</b><p class="small">Da quando questo viaggio è stato creato abbiamo corretto il catalogo, e qualcosa non va più bene:</p><ul class="small">${T.rivedere.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`;
   const viaggio = `<p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.chi ? `<p class="mute">${esc(T.chi)}.</p>` : ''}${T.testo ? `<p>${esc(T.testo)}</p>` : ''}${T.conosciuti ? `<p class="small mute">${esc(T.conosciuti)}</p>` : ''}
-  <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero')}</a></div>
+  <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero', Math.min(innerWidth - 32, 380))}</a></div>
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}
   ${T.costo ? `<details class="road" id="costo"><summary><span><b>${esc(T.costo.giorno)}</b><small>Per ${esc(T.costo.per)}, senza il volo</small></span></summary><div class="rbody"><p>${esc(T.costo.tutto)}</p><dl class="costo">${T.costo.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(T.costo.nota)}</p></div></details>` : ''}
   ${festeHTML()}
@@ -543,7 +482,7 @@ function passHTML() {
 }
 function renderMap() {
   const c = $('#mchips');
-  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.slice(0, DAYS.length - 1).map((d, i) => `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">G${i + 1}<span class="sr">, giorno ${i + 1}: ${esc(d.t)}</span></button>`).join('');
+  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.map((d, i) => i < DAYS.length - 1 || d.stops.some(s => s.c !== 'volo') ? `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">G${i + 1}<span class="sr">, giorno ${i + 1}: ${esc(d.t)}</span></button>` : '').join('');   // l'ultimo giorno solo se c'è altro oltre al volo
   const m = $('#map'), w = m.clientWidth || Math.min(innerWidth, 640), tmp = document.createElement('div');
   tmp.innerHTML = mapSVG(msel, null, w); const s = tmp.firstElementChild;
   m.setAttribute('viewBox', s.getAttribute('viewBox')); m.innerHTML = s.innerHTML;
@@ -598,6 +537,8 @@ function storyPronta(f) {
 }
 // La storia di un luogo, da Scopri
 const storyPlace = k => { const s = SC.find(x => x.k === k); if (s) storyShare({ img: imgURL(s.k), kicker: `Giorno ${s.day + 1} · ${s.hook}`, title: s.n, file: s.k, cr: s.cr }); };
+// Il nome dei file che si salvano (PDF e calendario): il titolo senza virgole, apostrofi e spazi
+const nomeFile = est => T.titolo.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '') + '.' + est;
 // ——— Il viaggio in PDF: si prepara sul telefono. Le parti pesanti (pdf.js e la libreria) si caricano solo qui ———
 const script = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); ko(new Error(src)); }; document.head.appendChild(s); });
 function pdfSheet() {
@@ -608,7 +549,7 @@ function pdfSheet() {
         if (!window.jspdf) await script('vendor/jspdf-4.2.1/jspdf.umd.min.js');
         if (!window.creaPDF) await script('pdf.js');
         const blob = await creaPDF({ T, SC, link: new URL(location.search || './', location.href).href, img: imgURL, mapSVG: w => mapSVG(null, 'hero', w), percorso: routeURL, letto: lettoRighe, todo: gruppiTodo(), prepA, data: fmtD, date: dayRange(), km: kmFmt, kmTot: kmTot() });
-        const nome = T.titolo.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '') + '.pdf', f = new File([blob], nome, { type: 'application/pdf' }), url = URL.createObjectURL(blob), manda = navigator.canShare?.({ files: [f] });
+        const nome = nomeFile('pdf'), f = new File([blob], nome, { type: 'application/pdf' }), url = URL.createObjectURL(blob), manda = navigator.canShare?.({ files: [f] });
         // iPhone apre il menu per salvare o mandare solo subito dopo un tocco: per questo c'è un pulsante, e non parte da solo
         box.innerHTML = `<p><b>Il PDF è pronto</b> <span class="mute">(${(blob.size / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB)</span></p><div class="row">${manda ? '<button class="btn" type="button" data-manda>Salva o manda</button>' : ''}<a class="btn${manda ? ' sec' : ''}" href="${url}" download="${esc(nome)}">Scarica</a></div>`;
         if (manda) box.querySelector('[data-manda]').onclick = () => navigator.share({ files: [f], title: T.titolo }).catch(e => { if (e.name !== 'AbortError') toast('Non si apre: prova con "Scarica"'); });
@@ -633,7 +574,7 @@ function zoned(ds, hm, tz) {
 // Il codice del viaggio apre il viaggio: nel file, che finisce in calendari di altri, va solo la sua impronta. È sempre la stessa, così importarlo due volte non raddoppia i giorni
 // I promemoria per il calendario, solo di quello che non è ancora segnato: una settimana prima di ogni data scritta (tre giorni prima di quella in cui si comincia a prenotare, che è circa), un mese prima del viaggio quello che resta, una settimana prima tutto
 function promemoria() {
-  const sposta = (ds, n) => { const p = pd(ds); p.setDate(p.getDate() + n); return iso(p); }, oggi = today(), domani = sposta(oggi, 1), M = mancaTodo(), righe = (L, d) => L.map(x => `- ${x[1]}${x[3]?.apre > d ? ` (da circa ${il(x[3].apre)})` : ''}`).join('\n'), P = [];
+  const sposta = (ds, n) => { const p = pd(ds); p.setDate(p.getDate() + n); return iso(p); }, oggi = today(), domani = sposta(oggi, 1), M = mancaTodo(), notti = x => x[0].startsWith('notte-') ? `, ${x[2].split(',')[0].replace(/^D/, 'd')}` : '', righe = (L, d) => L.map(x => `- ${x[1]}${notti(x)}${x[3]?.apre > d ? ` (da circa ${il(x[3].apre)})` : ''}`).join('\n'), P = [];
   if (phase() !== 'pre') return P;
   for (const { x, d, apre } of scade(M)) if (d) { const prima = sposta(d, apre ? -3 : -7); P.push({ k: 'e-' + x[0], d: prima > oggi ? prima : domani, t: `${apre ? 'Si prenota da circa' : 'Da prenotare entro'} ${il(d)}: ${cosa(x)}`, p: x[2] }); }
   const resto = M.filter(x => x[3]?.q !== 'fine'), mese = sposta(T.start, -30), settimana = sposta(T.start, -7);
@@ -645,21 +586,23 @@ async function calendarExport() {
   const pad = n => String(n).padStart(2, '0'), d8 = ds => ds.replace(/-/g, '');
   const utc = ms => { const d = new Date(ms); return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`; };
   const txt = v => String(v || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, m => '\\' + m);
-  const fold = l => l.length <= 74 ? l : l.match(/.{1,74}/g).join('\r\n ');
+  // Una riga di calendario ha al massimo 75 byte, e una lettera accentata ne occupa due: si va a capo contando i byte, mai a metà di una lettera
+  const byte = c => new TextEncoder().encode(c).length;
+  const fold = l => { let n = 0, r = ''; for (const c of l) { const b = byte(c); if (n + b > 74) { r += '\r\n '; n = 1; } r += c; n += b; } return r; };
   const next = ds => { const [y, m, d] = ds.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10); };
   const uid = T.creato ? (await Database.impronta(T.id)).slice(0, 16) : T.id;
   const now = utc(Date.now()), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//I Viaggi di Daniele//Crea Viaggi//IT', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + txt(T.titolo)];
   DAYS.forEach((d, i) => {
     const stops = d.stops.map(x => (x.h ? x.h + ' ' : '') + x.n).join('\n');
     L.push('BEGIN:VEVENT', `UID:${uid}-g${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(d.d), 'DTEND;VALUE=DATE:' + d8(next(d.d)),
-      'SUMMARY:' + txt(`${T.titolo} · G${i + 1} ${d.t}`), 'DESCRIPTION:' + txt(stops + (d.base ? `\nSi dorme ${prepA(d.base)} ${d.base}` : '')), ...(d.base ? ['LOCATION:' + txt(d.base)] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+      'SUMMARY:' + txt(`${T.titolo} · G${i + 1} ${d.t}`), 'DESCRIPTION:' + txt(stops + (d.base ? `\nSi dorme ${prepA(d.base)} ${d.base}` : '')), ...(d.base ? ['LOCATION:' + txt([d.base, T.paese].filter(Boolean).join(', '))] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
     const r = d.rit;
     if (r && r.h) { const st = zoned(d.d, r.h, d.tz); L.push('BEGIN:VEVENT', `UID:${uid}-r${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART:' + utc(st), 'DTEND:' + utc(st + 15 * 6e4), 'SUMMARY:' + txt('Partenza: ' + d.t), 'DESCRIPTION:' + txt(r.dove || ''), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt('Partenza tra 30 minuti'), 'END:VALARM', 'END:VEVENT'); }
   });
   for (const p of promemoria()) L.push('BEGIN:VEVENT', `UID:${uid}-${p.k}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(p.d), 'DTEND;VALUE=DATE:' + d8(next(p.d)), 'SUMMARY:' + txt(p.t), 'DESCRIPTION:' + txt(p.p), 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'TRIGGER:PT9H', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt(p.t), 'END:VALARM', 'END:VEVENT');
   L.push('END:VCALENDAR');
   const blob = new Blob([L.map(fold).join('\r\n')], { type: 'text/calendar;charset=utf-8' }), u = URL.createObjectURL(blob), a = document.createElement('a');
-  a.href = u; a.download = T.titolo.toLowerCase().replace(/\s+/g, '-') + '.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000);
+  a.href = u; a.download = nomeFile('ics'); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000);
   toast(phase() === 'pre' && mancaTodo().length ? 'Apri il file: nel calendario vanno i giorni e quello che manca' : 'Apri il file per aggiungere i giorni al calendario');
 }
 
@@ -797,7 +740,7 @@ const siCambia = () => window.CAMBIA && chiave() && VIAGGIO.pezzi && today() <= 
 const cambiaHTML = testo => siCambia() ? `<button class="btn sec" type="button" data-act="dettagli">${testo}</button>` : '';
 async function dettagliSheet() {
   try { if (!window.Dettagli) await script('dettagli.js'); } catch (e) { return toast('Non riesco ad aprire il modulo: controlla la connessione e riprova'); }
-  const { v, D, tempi, regole } = VIAGGIO.pezzi, route = Abbina.variante(D.routes.find(x => x.id === v.route), D, v.variante), a = Abbina.adatta(route, D, v.r, regole.matching) || Abbina.adatta(route, D, v.r, regole.matching, true), via = v.start <= realToday();
+  const { v, D, tempi, regole } = VIAGGIO.pezzi, com = Abbina.variante(D.routes.find(x => x.id === v.route), D, v.variante), route = v.scambi ? Scambi.scambiato(com, D, v, tempi, regole) : com, a = Abbina.adatta(route, D, v.r, regole.matching) || Abbina.adatta(route, D, v.r, regole.matching, true), via = v.start <= realToday();
   const p = {
     route, D, tempi, regole, days: a.days, tolte: a.tolte, r: v.r, ora: v, chi: { persone: v.persone, citta: v.citta || 'altra' },
     // Il giorno di adesso va sempre bene. A viaggio cominciato si cambia solo il ritorno
@@ -826,16 +769,15 @@ async function dettagliSheet() {
   });
 }
 // true se il link è partito o è stato copiato, false se ci si è ripensato
-const manda = async (url, detto, text) => {
-  if (navigator.share) return navigator.share({ title: T.titolo, ...(text ? { text } : {}), url }).then(() => true, () => false);
-  try { await navigator.clipboard.writeText(url); toast(detto); } catch (e) { prompt('Il link', url); }
-  return true;
-};
+const manda = (url, detto, text) => foglio({ title: T.titolo, ...(text ? { text } : {}), url }, url, detto, 'Il link');
 // Un testo da mandare agli altri: con il foglio del telefono, o copiato
-const mandaTesto = async (txt, detto) => {
-  if (navigator.share) return navigator.share({ text: txt }).catch(() => {});
-  try { await navigator.clipboard.writeText(txt); toast(detto); } catch (e) { prompt('Il messaggio', txt); }
-};
+const mandaTesto = (txt, detto) => foglio({ text: txt }, txt, detto, 'Il messaggio');
+// Se il foglio del telefono non si apre, il pulsante non resta muto: si copia
+async function foglio(cosa, testo, detto, titolo) {
+  if (navigator.share) try { await navigator.share(cosa); return true; } catch (e) { if (e.name === 'AbortError') return false; }
+  try { await navigator.clipboard.writeText(testo); toast(detto); } catch (e) { prompt(titolo, testo); }
+  return true;
+}
 const linkViaggio = () => new URL(location.search || './', location.href).href;
 // Le scelte e le spunte restano sul telefono di chi le fa: per decidere insieme si mandano nel gruppo
 function scelteTesto() {
@@ -895,9 +837,7 @@ function sosSheet() {
         navigator.geolocation.getCurrentPosition(p => {
           fine();
           const txt = `La mia posizione: https://maps.google.com/?q=${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`;
-          if (navigator.share) navigator.share({ text: txt }).catch(() => {});
-          else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('Posizione copiata: incollala in un messaggio'));
-          else prompt('La tua posizione', txt);
+          mandaTesto(txt, 'Posizione copiata: incollala in un messaggio');   // il GPS può metterci tanto, e allora il telefono non apre più il foglio: si copia
         }, () => { fine(); toast('Posizione non disponibile: controlla che il GPS sia acceso'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
       };
     }
@@ -988,8 +928,7 @@ document.addEventListener('click', async e => {
   const a = e.target.closest('[data-act]'); if (!a) return;
   const i = +a.dataset.i;
   switch (a.dataset.act) {
-    case 'tema': temaSet(a.dataset.k); a.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === a)); temaIcon(); break;
-    case 'tema-flip': temaSet(temaDark() ? 'chiaro' : 'scuro'); temaIcon(); if (curView === 'info') renderInfo(); break;
+    case 'tema': case 'tema-flip': temaSet(a.dataset.k || (temaDark() ? 'chiaro' : 'scuro')); temaIcon(); document.querySelectorAll('[data-act="tema"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === temaGet())); break;
     case 'g-quiz': quizSheet(); break;
     case 'g-mis': misSheet(); break;
     case 'g-bingo': bingoSheet(); break;
@@ -1002,7 +941,7 @@ document.addEventListener('click', async e => {
     case 'open-day': {
       openDays.add(i);
       const go = () => setTimeout(() => { const d = a.dataset.j ? document.querySelectorAll(`#day-${i} .stops>li`)[a.dataset.j] : $('#day-' + i); if (!d) return; d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); vaiA(a.dataset.j ? d : d.closest('.acc')?.querySelector('button') || d); }, 60);
-      if (curView === 'programma') { e.preventDefault(); renderProg(); }
+      if (curView === 'programma') { e.preventDefault(); resta(renderProg); }
       go(); break;
     }
     case 'msel': msel = a.dataset.i === '' ? null : i; if (location.hash !== '#mappa') location.hash = '#mappa'; resta(renderMap); break;
@@ -1049,7 +988,9 @@ function schedule() { if (pend) return; pend = true; requestAnimationFrame(() =>
 Store.on('*', schedule);
 Store.on('timbri', () => setTimeout(checkBadges, 0));
 addEventListener('hashchange', route);
-addEventListener('resize', () => { if (curView === 'mappa') renderMap(); });
+// Conta solo la larghezza: l'altezza cambia ogni volta che la barra del browser va e viene, e ridisegnando si chiuderebbe il posto appena toccato
+let largo = innerWidth;
+addEventListener('resize', () => { if (innerWidth === largo) return; largo = innerWidth; if (curView === 'mappa') resta(renderMap); });
 
 if (phase() === 'during') openDays.add(dayIdx(today()));   // in viaggio si apre già il giorno di oggi
 // L'app resta aperta in tasca: quando si riprende in mano, "Adesso" e il giorno sono quelli giusti
@@ -1059,7 +1000,7 @@ document.addEventListener('visibilitychange', () => {
   const nuovo = today() !== giornoVisto, ph = phase();
   if (curView !== 'programma' || !nuovo && (ph !== 'during' || Date.now() - visto < 6e4)) return;
   if (nuovo) { giornoVisto = today(); openDays.clear(); if (ph === 'during') openDays.add(dayIdx(giornoVisto)); scrollTo(0, 0); }
-  renderProg();
+  resta(renderProg);
 });
 route();
 checkBadges();

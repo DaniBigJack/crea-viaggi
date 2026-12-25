@@ -132,22 +132,21 @@
       "months": [6, 7, 8, 9],
       "text": "Fa molto caldo, soprattutto nell'interno: attività a piedi solo la mattina presto o nel tardo pomeriggio, e pausa nelle ore centrali."
     },
-    { "months": [11, 12, 1, 2, 3], "text": "Molti castelli hanno orari ridotti e chiudono il lunedì. Il passo di Llogara può essere chiuso per neve." },
     {
       "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       "text": "L'Albania è fuori dall'Unione europea: il roaming può costare. Conviene controllare la propria tariffa o prendere una eSIM."
     }
   ],
   "packing": [
-    ["acqua", "Scarpe da acqua o vecchie scarpe da ginnastica", "Per l'Osum, la Langarica e gli scogli"],
-    ["costume", "Costume e telo leggero", "Quasi ogni giorno c'è un bagno"],
-    ["scarpe", "Scarpe comode con buona suola", "Per Gjipe e per le strade lastricate, che scivolano"],
-    ["sole", "Cappello, occhiali e crema solare", "A luglio nell'interno si superano spesso i 35 °C"],
+    ["acqua", "Scarpe da acqua o vecchie scarpe da ginnastica", "Per camminare nel fiume, nelle pozze e sugli scogli", {"blocks": ["al-osum", "al-benje", "al-gjipe"]}],
+    ["costume", "Costume e telo leggero", "Per chi vuole un bagno, anche in acqua gelida"],
+    ["scarpe", "Scarpe comode con buona suola", "Per i sentieri e per le strade lastricate, che scivolano"],
+    ["sole", "Cappello, occhiali e crema solare", "Per le ore all'aperto, nei castelli e sui sentieri"],
     ["borraccia", "Borraccia da almeno un litro", "Due litri d'acqua a testa nei giorni a piedi"],
     ["contanti", "Contanti in lek", "Castelli, parcheggi e sorgenti spesso non prendono la carta"],
     ["documento", "Carta d'identità elettronica (CIE) o passaporto", "Validi almeno 3 mesi dopo il rientro"],
     ["patente", "Patente e carta di credito", "Per chi guida l'auto a noleggio"],
-    ["felpa", "Felpa leggera", "Al passo di Llogara e nei tunnel fa fresco"]
+    ["felpa", "Felpa leggera", "Per la sera e per i posti in alto"]
   ],
   "phrases": [
     ["Përshëndetje", "Salve"],

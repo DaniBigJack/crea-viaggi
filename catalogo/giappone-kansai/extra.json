@@ -361,10 +361,10 @@
     }
   ],
   "bingo": [
+    { "text": "Cervo che si inchina", "blocks": ["jp-todaiji", "jp-kasuga"] },
     "Volpe di pietra",
     "Treno in orario al minuto",
     "Distributore di bibite in un posto assurdo",
-    "Cervo che si inchina",
     "Qualcuno in kimono",
     "Un torii in mezzo al niente",
     "Ciotola di ramen fumante",
@@ -376,6 +376,7 @@
     "Monaco che cammina",
     "Cibo finto in vetrina",
     "Ponte a gobba",
-    "Statua con un bavaglino rosso"
+    "Statua con un bavaglino rosso",
+    "Pupazzo che fa pubblicità a qualcosa"
   ]
 }

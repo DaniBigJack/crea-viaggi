@@ -451,10 +451,10 @@
     }
   ],
   "bingo": [
+    { "text": "Ara rossa in volo", "blocks": ["cr-carara", "cr-corcovado", "cr-baia-drake"] },
     "Bradipo appeso a un ramo",
     "Scimmia che ruba qualcosa",
     "Tucano",
-    "Ara rossa in volo",
     "Iguana al sole",
     "Colibrì fermo in aria",
     "Coccodrillo",
@@ -466,6 +466,7 @@
     "Camion pieno di frutta",
     "Farfalla blu",
     "Granchio che scappa",
-    "Ramo piantato in una buca"
+    "Ramo piantato in una buca",
+    "Pappagalli che fanno chiasso"
   ]
 }

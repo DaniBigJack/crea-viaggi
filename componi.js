@@ -88,6 +88,15 @@
     });
   }
 
+  // I giorni come li vuole la mappa disegnata (cartina.js), prima che il viaggio esista: gli stessi punti di componi(), senza date né testi. G: la guida di quei giorni
+  function sullaMappa(giorni, route, D, G) {
+    const porto = c => ({ ll: D.dest.airports.find(x => x.code === c).ll }), ultimo = giorni.length - 1, rientro = porto(route.airport_out || route.airport);
+    return giorni.map((d, i) => {
+      const b = D.bases[d.base], tappe = d.programma.map(x => { if (x.b) return { ll: x.b.ll }; const L = [D.ll[x.l.from], D.ll[x.l.to]]; if (x.back) L.reverse(); return { da: L[0], ll: L[1] }; });
+      return { base: b ? b.name : '', ll: b ? b.ll : i === ultimo ? rientro.ll : D.ll[G[i].fine], stops: [...(i ? [] : [porto(route.airport)]), ...tappe, ...(i === ultimo ? [rientro] : [])] };
+    });
+  }
+
   // Il percorso con quello che serve per calcolarne il costo (route.cost). I km sono quelli del percorso com'è scritto, anche se poi si toglie una tappa
   function prezza(route, D, tempi, vicino) {
     const giorni = route.days.map(d => ({ ...d, programma: d.stops.map(s => s.link ? { l: D.links[s.link], back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block] }) }));
@@ -120,9 +129,9 @@
 
   // Se la nota dice già il prezzo (o "compreso nel biglietto") non si ripete
   const prezzo = x => x.cost_note && (!x.cost_eur || x.cost_note.includes(euro(x.cost_eur))) ? x.cost_note : [x.cost_eur ? `Circa ${euro(x.cost_eur < 10 ? x.cost_eur : Math.round(x.cost_eur))} a persona.` : x.cost_eur === 0 && 'Gratis.', x.cost_note].filter(Boolean).join(' ');
-  // chiuso: "il lunedì", se in questa data il posto è chiuso (voli.js). Negli altri giorni si dice solo quando chiude
-  function tappa({ b, at, chiuso }, D, fermo) {
-    const w = b.walk, chiude = !chiuso && O.chiusure(b), info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b), chiude && chiude + '.'].filter(Boolean).join(' ');
+  // chiuso: "il lunedì" o "il 25 dicembre", se in questa data il posto è chiuso (voli.js). Negli altri giorni si dice solo quando chiude
+  function tappa({ b, at, chiuso }, D, fermo, quel) {
+    const w = b.walk, chiude = !chiuso && O.chiusure(b, quel), info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b), chiude && chiude + '.'].filter(Boolean).join(' ');
     return {
       id: b.id, n: b.name, foto: D.photos[b.photo] ? b.photo : undefined, c: b.category, h: at, dur: b.duration_h, ll: b.ll, p: b.text, info, liv: b.level,
       avv: [fermo && 'In questo mese non è disponibile.', chiuso && `${chiuso[0].toUpperCase() + chiuso.slice(1)} è chiuso: in questa data non si può visitare.`, b.warning, b.vehicle === '4x4' && !b.pickup && 'Ci si arriva solo con un 4x4.'].filter(Boolean).join(' ') || undefined,
@@ -170,10 +179,13 @@
   }
 
   // Feste e periodi in cui il Paese cambia passo (periods in destinazione.json): quelli che toccano i giorni da-a, in ordine.
-  // from e to con l'anno valgono una volta sola ("2027-02-08": il Ramadan ogni anno si sposta), senza anno valgono sempre ("12-24"). avoid: se si può, meglio altre date
-  function periodi(dest, da, a) {
+  // from e to con l'anno valgono una volta sola ("2027-02-08": il Ramadan ogni anno si sposta), senza anno valgono sempre ("12-24"). avoid: se si può, meglio altre date. before: che cosa fare il giorno prima.
+  // bases: vale solo per chi dorme in quei posti, nei giorni in cui è lì. basi: dove si dorme, giorno per giorno a partire da "da"
+  const qui = (p, basi, i) => !p.basi || p.basi.includes(basi[i]) || p.basi.includes(basi[i - 1]);
+  function periodi(dest, da, a, basi) {
     const y = Number(da.slice(0, 4)), anni = p => p.from.length > 5 ? [[p.from, p.to]] : [y - 1, y, y + 1].map(n => [`${n}-${p.from}`, `${p.to < p.from ? n + 1 : n}-${p.to}`]);
-    return (dest.periods || []).flatMap(p => anni(p).filter(([x, z]) => x <= a && z >= da).map(([x, z]) => ({ nome: p.name, da: x, a: z, quando: x === z ? con('il', x) : `${con('dal', x)} ${con('al', z)}`, testo: p.text, ...(p.avoid ? { evita: true } : {}) })))
+    return (dest.periods || []).flatMap(p => anni(p).filter(([x, z]) => x <= a && z >= da).map(([x, z]) => ({ nome: p.name, da: x, a: z, quando: x === z ? con('il', x) : `${con('dal', x, x.slice(0, 7) === z.slice(0, 7) ? { day: 'numeric' } : undefined)} ${con('al', z)}`, testo: p.text, ...(p.before ? { prima: p.before } : {}), ...(p.bases ? { basi: p.bases } : {}), ...(p.avoid ? { evita: true } : {}) })))
+      .filter(p => !basi || basi.some((_, i) => p.da <= piu(da, i) && p.a >= piu(da, i) && qui(p, basi, i)))
       .sort((p, q) => p.da < q.da ? -1 : p.da > q.da ? 1 : 0);
   }
   // Una voce della valigia, della tombola, delle missioni o di "Buono a sapersi" può valere solo in certi mesi (months), per certe tappe (blocks) o per chi guida (car). Senza, vale sempre
@@ -183,7 +195,7 @@
   function componi(id, v, { D, extra, libro, tempi, regole }) {
     const scritto = D.routes.find(x => x.id === v.route), d0 = D.dest;
     if (!scritto) throw new Error('percorso non trovato: ' + v.route);
-    const route = A.variante(scritto, D, v.variante);
+    const com = A.variante(scritto, D, v.variante), route = v.scambi ? (typeof module === 'object' ? require('./scambi.js') : root.Scambi).scambiato(com, D, v, tempi, regole) : com;
     // Il viaggio esiste già: se da allora il catalogo è cambiato e il percorso non andrebbe più bene, si apre lo stesso e si dice che cosa va rivisto
     const buono = A.adatta(route, D, v.r, regole.matching), a = buono || A.adatta(route, D, v.r, regole.matching, true);
     // Con gli orari dei voli cambiano i primi e gli ultimi giorni. Se non funzionano più (il catalogo è cambiato) resta il programma scritto, e si dice.
@@ -220,7 +232,7 @@
     const resa = W?.ok && W.taxi.rientro && inCitta(rientro, D.bases[a.days[N - 2].base]);
     const days = a.days.map((d, i) => {
       const m = mese(giorno(i)), fermo = x => !(x.b || x.l).months.includes(m);
-      const stops = d.programma.map(x => x.auto ? noleggio(x, D, D.bases[d.base]) : (x.b ? tappa : passaggio)(x, D, fermo(x))), g = G[i];
+      const stops = d.programma.map(x => x.auto ? noleggio(x, D, D.bases[d.base]) : (x.b ? tappa : passaggio)(x, D, fermo(x), giorno(i))), g = G[i];
       if (!i) stops.unshift({ n: `Arrivo ${A.prepA(arrivo.name)} ${arrivo.name}`, c: 'volo', ll: arrivo.ll, h: VA ? VA.ora : undefined, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.${via ? ` Dall'Italia si parte ${via}.` : ''}`, ritiro: inAuto[0] || undefined,
         ...(VA ? { info: `Fuori dall'aeroporto verso le ${VA.fuori}${VA.auto ? `, in auto verso le ${VA.strada}` : ''}: è una stima prudente.` } : {}),
         ...(treno ? { mezzi: [treno.etichetta, treno.testo] } : {}),
@@ -292,9 +304,15 @@
     // Le temperature di solito, per la valigia: solo se si dorme dove sono state misurate, altrimenti direbbero il tempo di un altro posto
     const cl = A.clima(route, D), dove = cl.base && days.some(d => d.base === D.bases[cl.base]?.name) && D.bases[cl.base].name;
     const gradi = n => String(Math.round(n)).replace('-', '−'), tempo = dove && `${Maiu(A.prepA(dove))} ${dove} di solito ci sono ${[...mesi].map((m, i) => `${gradi(cl.tmax_c[m - 1])}${i ? '' : ' °C'} di giorno e ${gradi(cl.tmin_c[m - 1])}${i ? '' : ' °C'} di notte ${A.aMese(m)}`).join(', ')}. Sono le medie degli anni ${cl.years}: altrove, soprattutto in montagna, può essere diverso.`;
-    // Le feste che cadono nel viaggio, in cima e nel loro giorno
-    const feste = periodi(d0, inizio, giorno(N - 1));
-    for (const g of days) { const L = feste.filter(p => p.da <= g.d && p.a >= g.d); if (L.length) g.festa = L.map(p => p.nome).join(', '); }
+    // Le feste che cadono nel viaggio, in cima e nel loro giorno. Un periodo che dura tutto il viaggio si dice solo in cima.
+    // g.festa vale quel giorno, g.vigilia il giorno prima che cominci, con quello che c'è da fare (before): [come si dice, i nomi e il resto, quali di "feste"]
+    const basi = a.days.map(d => d.base), feste = periodi(d0, inizio, giorno(N - 1), basi), sempre = p => p.da <= inizio && p.a >= giorno(N - 1);
+    const dette = (L, uno, tanti, prima = '') => [L.every(p => p.da === p.a) ? uno : tanti, L.map(p => p.nome).join(', ') + '.' + prima, L.map(p => feste.indexOf(p))];
+    days.forEach((g, i) => {
+      const L = feste.filter(p => p.da <= g.d && p.a >= g.d && !sempre(p) && qui(p, basi, i)), V = feste.filter(p => p.da === days[i + 1]?.d && qui(p, basi, i + 1));
+      if (L.length) g.festa = dette(L, 'In questo giorno:', 'In questi giorni:');
+      if (V.length) g.vigilia = dette(V, 'Domani:', 'Da domani:', V.map(p => p.prima ? ' ' + p.prima : '').join(''));
+    });
     return {
       id, titolo: route.name, motto: d0.name, start: inizio, end: giorno(N - 1), tz: d0.timezone, ...(d0.utc_h == null ? {} : { utc: d0.utc_h }), paese: d0.country, lingua: d0.language, testo: route.text,
       chi: [quanti, citta && 'partenza da ' + citta].filter(Boolean).join(', '), conosciuti: A.conosciuti(tutte),
@@ -309,7 +327,7 @@
       categorie: d0.categories, days, creato: true,
       scopri: foto.map(([k, { b, i }]) => { const f = D.photos[k]; return { k, day: i, n: b.name, liv: b.level, hook: d0.categories[b.category], txt: b.text, w: f.w, h: f.h, cr: { a: f.author, l: f.licence, lu: f.licence_url, u: f.url } }; }),
       missioni, quiz: extra.quiz.filter(q => q.block === null || dentro.has(q.block)), bingo: extra.bingo.filter(x => vale(x, adesso)).map(x => x.text || x),
-      todo, valigia: d0.packing.filter(x => vale(x[3], adesso)).map(x => x.slice(0, 3)), ...(tempo ? { tempo } : {}), ...(feste.length ? { feste: feste.map(({ nome, quando, testo }) => ({ nome, quando, testo })) } : {}), frasi: d0.phrases, guida: inAuto.includes(true) && d0.driving ? d0.driving.rules : [],
+      todo, valigia: d0.packing.filter(x => vale(x[3], adesso)).map(x => x.slice(0, 3)), ...(tempo ? { tempo } : {}), ...(feste.length ? { feste: feste.map(({ nome, quando, testo, prima }) => ({ nome, quando, testo, ...(prima ? { prima } : {}) })) } : {}), frasi: d0.phrases, guida: inAuto.includes(true) && d0.driving ? d0.driving.rules : [],
       sapere: d0.good_to_know.filter(g => vale(g, adesso)).map(g => g.text),
       ingresso: d0.entry ? [['Documenti', d0.entry.documents], ['Visto', d0.entry.visa], ['Salute', d0.entry.health], ['Sicurezza', d0.entry.safety]] : null,
       emergenze: d0.emergency.numbers, ambasciata: { n: d0.embassy.name, ind: d0.embassy.address, tel: d0.embassy.phone },
@@ -327,6 +345,6 @@
     return null;
   }
 
-  const api = { componi, periodi, scadenza, problema, partenze, piu, con, guida, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
+  const api = { componi, periodi, vale, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);

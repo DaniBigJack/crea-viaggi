@@ -232,21 +232,23 @@
     { "block": null, "solo": "Fotografa il souvenir più strano che porti a casa." }
   ],
   "bingo": [
+    { "text": "Tornante con vista mare", "blocks": ["al-llogara", "al-himare", "al-gjipe", "al-butrint"] },
+    { "text": "Tetto di lastre di pietra", "blocks": ["al-gjiro", "al-bazar"] },
     "Un bunker in un posto assurdo",
     "Aquila a due teste",
     "Capre in mezzo alla strada",
     "Qualcuno dice \"faleminderit\"",
     "Byrek mangiato",
     "Asino",
-    "Tetto di lastre di pietra",
     "Auto con targa italiana",
     "Qualcuno che ci parla in italiano",
     "Caffè offerto",
     "Autolavaggio \"Lavazh\"",
     "Pergola d'uva",
     "Bagno in acqua gelida",
-    "Tornante con vista mare",
     "Gatto che dorme all'ombra",
-    "Qualcuno dice \"wow\" tre volte di fila"
+    "Qualcuno dice \"wow\" tre volte di fila",
+    "Nome di paese impronunciabile",
+    "Pausa caffè con vista"
   ]
 }

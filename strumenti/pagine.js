@@ -4,7 +4,7 @@
 // L'indirizzo del sito sta solo in strumenti/sito.json. I link tra le pagine e verso l'app sono relativi: l'indirizzo intero serve a Google e ai messaggi.
 // Le pagine non hanno codice da eseguire e non chiamano nessuno: solo testo, foto e stile (strumenti/pagine.css).
 const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto');
-const A = require('../abbina.js'), C = require('../componi.js'), Costi = require('../costi.js'), Voli = require('../voli.js');
+const A = require('../abbina.js'), C = require('../componi.js'), Costi = require('../costi.js'), Voli = require('../voli.js'), { riquadro } = require('../cartina.js');
 const radice = path.join(__dirname, '..'), CARTELLA = 'viaggi', MARCA = 'I Viaggi di Daniele';
 const testo = f => fs.readFileSync(path.join(radice, f), 'utf8'), leggi = async f => JSON.parse(testo('catalogo/' + f));
 
@@ -63,20 +63,12 @@ async function carica() {
   }));
 }
 
-// ——— la mappa: il percorso e i posti dove si dorme, come la copertina dell'app (mapSVG in app.js). Un file a parte, così la pagina resta leggera ———
+// ——— la mappa: il percorso e i posti dove si dorme, come nell'app (cartina.js). Un file a parte, così la pagina resta leggera ———
 function mappaSVG(v, M) {
   const { D, route, giorni, notti } = v, porto = c => D.dest.airports.find(x => x.code === c), xy = ll => [(ll[1] - M.B[0]) * M.K * M.sx, (M.B[3] - ll[0]) * M.sx];
   const arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);
   const punti = [arrivo.ll, ...giorni.flatMap(d => [...d.programma.flatMap(x => x.b ? [x.b.ll] : [D.ll[x.back ? x.l.to : x.l.from], D.ll[x.back ? x.l.from : x.l.to]]), ...(d.base ? [D.bases[d.base].ll] : [])]), rientro.ll].map(xy).filter((p, i, L) => !i || p[0] !== L[i - 1][0] || p[1] !== L[i - 1][1]);
-  // Un riquadro largo quanto alto, o poco più, intorno al percorso, con il posto per i nomi. Mai oltre il disegno della terra, che lì finisce con un taglio dritto
-  const xs = punti.map(p => p[0]), ys = punti.map(p => p[1]), [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  let w = Math.max((x1 - x0) * 1.35, M.w * .08), h = Math.max((y1 - y0) * 1.25, M.w * .08);
-  if (w / h > 1.5) h = w / 1.5; else if (w / h < .85) w = h * .85;
-  // Dove finisce col mare, come a ovest dell'Islanda, si può andare un po' oltre
-  const N = M.d.match(/-?\d+(\.\d+)?/g).map(Number), X = N.filter((_, i) => i % 2 === 0), Y = N.filter((_, i) => i % 2), mare = M.w * .05;
-  const sx = X.some(n => n < 2) ? 0 : -mare, dx = X.some(n => n > M.w - 2) ? M.w : M.w + mare, su = Y.some(n => n < 2) ? 0 : -mare, giu = Y.some(n => n > M.h - 2) ? M.h : M.h + mare;
-  w = Math.min(w, dx - sx); h = Math.min(h, giu - su);
-  const vx = Math.min(Math.max((x0 + x1 - w) / 2, sx), dx - w), vy = Math.min(Math.max((y0 + y1 - h) / 2, su), giu - h), f = Math.max(w, h * .8) / 30, r = f * .42, n1 = n => n.toFixed(1);
+  const [vx, vy, w, h] = riquadro(punti, M), f = Math.max(w, h * .8) / 30, r = f * .42, n1 = n => n.toFixed(1);
   // Solo i pezzi di terra che si vedono
   const terra = M.d.split(/(?=M)/).filter(p => { const N = p.match(/-?\d+(\.\d+)?/g).map(Number), X = N.filter((_, i) => i % 2 === 0), Y = N.filter((_, i) => i % 2); return Math.max(...X) > vx && Math.min(...X) < vx + w && Math.max(...Y) > vy && Math.min(...Y) < vy + h; }).join('');
   // I due capi del percorso, uno solo se si torna da dove si è partiti
@@ -92,7 +84,7 @@ function mappaSVG(v, M) {
     return `<text x="${n1(tx)}" y="${n1(ty + f * .35)}" class="${c}">${esc(t)}</text>`;
   }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${[vx, vy, w, h].map(n1).join(' ')}" width="640" height="${Math.round(640 * h / w)}"><style>text{font:600 ${n1(f)}px system-ui,sans-serif;fill:#fff;stroke:#163c54;stroke-width:${n1(f * .3)}px;stroke-linejoin:round;paint-order:stroke}.p{fill:#ffd2b8}</style>`
-    + `<rect x="${n1(vx)}" y="${n1(vy)}" width="${n1(w)}" height="${n1(h)}" fill="#163c54"/><path d="${terra}" fill="#24597a" stroke="#2f6a8d" stroke-width="${n1(f * .08)}"/>`
+    + `<rect x="${n1(vx)}" y="${n1(vy)}" width="${n1(w)}" height="${n1(h)}" fill="#163c54"/>${M.v ? `<path d="${M.v}" fill="#1f5070"/>` : ''}<path d="${terra}" fill="#24597a" stroke="#2f6a8d" stroke-width="${n1(f * .08)}"/>`
     + `<polyline points="${punti.map(p => p.map(n1).join(',')).join(' ')}" fill="none" stroke="#e4682b" stroke-width="${n1(f * .2)}" stroke-dasharray="${n1(f * .55)} ${n1(f * .4)}" stroke-linejoin="round" stroke-linecap="round"/>`
     + letti.map(({ p: [x, y] }) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="#fff" stroke="#163c54" stroke-width="${n1(r * .35)}"/>`).join('')
     + `${capi.map(({ p: [x, y] }) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * 1.4)}" fill="#fff" stroke="#e4682b" stroke-width="${n1(r * .7)}"/>`).join('')}${scritte}</svg>\n`;
@@ -180,7 +172,7 @@ function paginaViaggio(v, S, sito) {
   const eur = x => x.cost_eur == null ? 'prezzo da verificare' : x.cost_eur ? '~' + x.cost_eur.toLocaleString('it-IT') + ' €' : x.takes_car ? 'gratis per i passeggeri, l\'auto si paga a parte' : 'gratis';
   const viste2 = new Set(), ancora = b => { const x = viste2.has(b.id); viste2.add(b.id); return x ? '' : ` id="${esc(b.id)}"`; };
   const tappa = ({ b, at }) => `<li${ancora(b)}><h4>${esc(b.name)}</h4><p class="dati">${[at && 'ore ' + at, 'circa ' + ore(b.duration_h), eur(b), b.optional && 'facoltativa', misto && A.LIVELLI[b.level].toLowerCase().replace('daniele', 'Daniele')].filter(Boolean).map(esc).join(' · ')}</p>
-<p>${esc(b.text)}${quando(b) ? ` <b>${esc(quando(b))}</b>` : ''}</p>${b.optional && b.alternative ? `<p class="meno"><b>In alternativa:</b> ${esc(b.alternative)}</p>` : ''}${b.closed_days?.length ? `<p class="meno">${esc(Voli.chiusure(b))}.</p>` : ''}${b.warning ? `<p class="meno avviso"><b>Attenzione:</b> ${esc(b.warning)}</p>` : ''}</li>`;
+<p>${esc(b.text)}${quando(b) ? ` <b>${esc(quando(b))}</b>` : ''}</p>${b.optional && b.alternative ? `<p class="meno"><b>In alternativa:</b> ${esc(b.alternative)}</p>` : ''}${Voli.chiusure(b) ? `<p class="meno">${esc(Voli.chiusure(b))}.</p>` : ''}${b.warning ? `<p class="meno avviso"><b>Attenzione:</b> ${esc(b.warning)}</p>` : ''}</li>`;
   const passaggio = x => `<li class="passaggio"><h4>${esc(A.nomePassaggio(D, x))}</h4><p class="dati">${[x.at && 'ore ' + x.at, 'circa ' + ore(x.l.hours), eur(x.l), x.l.overnight && 'di notte'].filter(Boolean).map(esc).join(' · ')}</p>${x.l.text ? `<p>${esc(x.l.text)}</p>` : ''}${x.new_car ? '<p class="meno">All\'arrivo si prende un\'altra auto a noleggio.</p>' : ''}${x.l.warning ? `<p class="meno avviso"><b>Attenzione:</b> ${esc(x.l.warning)}</p>` : ''}</li>`;
   const giorno = (d, i) => {
     const b = d.base && D.bases[d.base], g = guida[i], riga = [g.h && C.guidaTesto(g.h) + ' di guida', g.h && Math.round(g.km) && num(Math.round(g.km)) + ' km', b ? `notte ${A.prepA(b.name)} ${b.name}` : d.programma.some(x => x.l?.overnight) && 'notte in viaggio'].filter(Boolean);

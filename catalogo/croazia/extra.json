@@ -301,6 +301,8 @@
     { "block": null, "solo": "Fotografa il souvenir più strano che porti a casa." }
   ],
   "bingo": [
+    { "text": "Libellula", "months": [5, 6, 7, 8, 9] },
+    { "text": "Lucertola al sole", "months": [4, 5, 6, 7, 8, 9, 10] },
     "Cartello \"attenzione orsi\"",
     "Mulino ad acqua",
     "Bandiera croata a scacchi",
@@ -311,11 +313,11 @@
     "Nome di paese impronunciabile",
     "Trota nel piatto",
     "Passerella di legno sull'acqua",
-    "Libellula",
     "Auto con targa italiana",
     "Gelato mangiato",
-    "Lucertola al sole",
     "Qualcuno dice \"wow\" tre volte di fila",
-    "Pausa caffè con vista"
+    "Pausa caffè con vista",
+    "Gatto alla finestra",
+    "Camino acceso"
   ]
 }

@@ -427,12 +427,13 @@
     }
   ],
   "bingo": [
+    { "text": "Un cartello in lingua sami", "blocks": ["fi-siida", "fi-siida-aperto", "fi-lago-inari", "fi-juutua", "fi-saariselka-bosco"] },
+    { "text": "La luce blu di mezzogiorno", "months": [12, 1] },
     "Una renna",
     "L'aurora, o anche solo le stelle",
     "Un abete piegato dalla neve",
     "Una slitta parcheggiata davanti a un negozio",
     "Tracce di lepre",
-    "Un cartello in lingua sami",
     "Le ciglia bianche",
     "Una casa rossa di legno",
     "Una sauna accesa",
@@ -440,8 +441,9 @@
     "Acqua che corre tra il ghiaccio",
     "Un thermos",
     "Un bus in orario nella neve",
-    "La luce blu di mezzogiorno",
     "Un cane felice nella neve",
-    "Un salmone nel piatto"
+    "Un salmone nel piatto",
+    "Un pupazzo di neve",
+    "Il sole sulla neve"
   ]
 }

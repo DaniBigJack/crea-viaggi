@@ -27,6 +27,12 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   prova('  e si rilegge uguale', dd.persone === 4 && dd.citta === 'lamezia-terme' && dd.flessibile === true && JSON.stringify([dd.voli.arrivo, dd.voli.rientro]) === JSON.stringify(Object.values(voli)), dd);
   prova('  chi l\'ha creato lo cancella', await esito(D.cancella(idd, k)) === 'ok' && await D.prendi(idd) === null);
   prova('un codice che non esiste: non c\'è', await D.prendi(B.codice()) === null);
+  const ids = B.codice(), scambi = 'g2-hr-vecchio-luogo-hr-nuovo-luogo~g4-a-b';
+  prova('con le tappe cambiate («Su misura») si crea e si rilegge', await esito(D.crea(ids, k, { ...v, scambi })) === 'ok' && (await D.prendi(ids)).scambi === scambi);
+  prova('  e chi l\'ha creato cambia ancora i dettagli', await esito(D.aggiorna(ids, k, { ...v, persone: 2 })) === 'ok' && (await D.prendi(ids)).scambi === scambi);
+  const storte = ['', 'x', 'g2-a-b~g3-c-d~g4-e-f', 'g2-<b>', 'g2-' + 'a'.repeat(300), 5], esiti = [];
+  for (const x of storte) esiti.push(await esito(D.crea(B.codice(), k, { ...v, scambi: x })));
+  prova('  scritte male, il database le rifiuta', esiti.every(x => x !== 'ok'), esiti);
 
   // Nessuno elenca
   const estraneo = gettone('estraneo');
