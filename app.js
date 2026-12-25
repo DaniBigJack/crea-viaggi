@@ -272,6 +272,8 @@ const lettoRighe = l => l.manca ? [['Dove dormire:', 'non abbiamo ancora control
 ].filter(Boolean);
 const righeHTML = L => L.map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('');
 // Con l'alloggio salvato la zona dove cercare non serve più: restano le cose da sapere arrivando
+// Nel primo e nell'ultimo giorno, finché manca l'ora: la ricerca, e per chi ha creato il viaggio il modulo dove scriverla (o dove scegliere la città, che nella ricerca serve)
+const voloHTML = c => { const h = cercaHTML('volo', c), b = cambiaHTML(h || c.da ? 'Scrivi gli orari dei voli' : 'Scegli la città e cerca i voli'); return h || b ? `<div class="volo">${h}${b}</div>` : ''; };
 const lettoHTML = (l, i) => { const s = sosta(i); return s?.x ? casaHTML(s, righeHTML(lettoRighe(l).filter(([a]) => /^(Attenzione|Parcheggio):/.test(a)))) : `<div class="dormi">${righeHTML(lettoRighe(l))}${cercaHTML('hotel', l.cerca)}${cercaHTML('booking', l.cerca)}${s?.i === i ? `<p class="gia">Avete già prenotato? ${salvaCasa(s)}</p>` : ''}</div>`; };
 
 // ——— gli alloggi già prenotati (alloggi.js): nome, indirizzo e codice, solo su questo telefono. Nel viaggio d'esempio non ci sono ———
@@ -444,6 +446,7 @@ function dayHTML(d, i) {
     ${x.info ? `<p class="small mute">${esc(x.info)}</p>` : ''}${x.avv ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${consiglio(x.tip)}
     ${x.trek ? trekHTML(x.trek) : ''}
     ${x.mezzi ? `<p class="small"><b>${esc(x.mezzi[0])}</b> ${esc(x.mezzi[1])}</p>` : ''}
+    ${x.cerca && d.d >= today() ? voloHTML(x.cerca) : ''}
     ${x.s && x.why ? `<p class="verif"><b>Da verificare:</b> ${esc(x.why)}</p>` : ''}
     ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(dove(x), d)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}</div></li>`;
   };

@@ -18,12 +18,12 @@
   function links(tipo, dati, tabella = root.PARTNER) {
     const p = tabella?.[tipo]; if (!p?.attivo || !dati) return [];
     dati = { ...dati, numero: p.numero?.trim() };   // un numero vuoto è un pezzo che manca: niente link
-    const fai = (modelli, d, testo) => { for (const m of modelli) { const u = m && riempi(m, d), url = u && p.via ? riempi(p.via, { link: u }) : u; if (url) return { testo, url, persone: /\{persone[:}]/.test(m) }; } };
+    const fai = (modelli, d, testo, verso) => { for (const m of modelli) { const u = m && riempi(m, d), url = u && p.via ? riempi(p.via, { link: u }) : u; if (url) return { testo, url, ...(verso && { verso }), persone: /\{persone[:}]/.test(m) }; } };
     const buoni = [p.url].flat().filter(m => m && (dati.rientro_da === dati.a || /\{rientro_da[:}]/.test(m)));
     const date = dati.andate || [null], quando = (testo, g) => `${testo}: ${giorno(g)}`;
     const L = buoni.length ? date.map(andata => fai(buoni, { ...dati, andata }, date.length > 1 ? quando(p.testo, andata) : p.testo))
-      : p.solo_andata && dati.andate ? [...date.map(andata => fai([p.solo_andata], { ...dati, andata }, quando('Volo di andata', andata))), fai([p.solo_andata], { da: dati.rientro_da, a: dati.da, andata: dati.ritorno, persone: dati.persone }, quando('Volo di ritorno', dati.ritorno))] : [];
-    return L.every(Boolean) ? L : [];
+      : p.solo_andata && dati.andate ? [...date.map(andata => fai([p.solo_andata], { ...dati, andata }, quando('Volo di andata', andata), 'andata')), fai([p.solo_andata], { da: dati.rientro_da, a: dati.da, andata: dati.ritorno, persone: dati.persone }, quando('Volo di ritorno', dati.ritorno), 'ritorno')] : [];
+    return L.every(Boolean) ? L.filter(l => !dati.verso || !l.verso || l.verso === dati.verso) : [];   // verso: chi chiede vuole solo l'andata o solo il ritorno
   }
   const giorno = s => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(/^1 /, '1° ');
   // Accanto ai link: che cosa è già scritto nella ricerca, la commissione (subito, salvo dove non ce n'è), che cosa si trova di là e se lì c'è poco
