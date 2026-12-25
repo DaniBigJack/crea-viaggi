@@ -247,6 +247,8 @@ const factIdx = {};
 const dayRange = () => `${fmtD(T.start)} – ${fmtD(T.end)} ${T.end.slice(0, 4)}`;
 // Solo nei viaggi del catalogo: il luogo lo ha visitato Daniele, o viene dalle fonti
 const livTag = x => x.liv ? ` <span class="tag ${x.liv === 'visited' ? 'ok' : 'fonti'}">${esc(Abbina.LIVELLI[x.liv])}</span>` : '';
+// Il consiglio di Daniele: c'è solo dove è stato di persona, e sono parole sue (tip nel catalogo)
+const consiglio = t => t ? `<div class="consiglio"><b class="hand">Il consiglio di Daniele</b><p>${esc(t)}</p></div>` : '';
 const scelta = id => (Store.get('facoltative', id) || {}).v;
 // Attività facoltativa: prezzo, come si prenota, la scelta di chi viaggia e sempre un'alternativa per chi la salta
 function optBox(o) {
@@ -359,7 +361,7 @@ function dayHTML(d, i) {
   const li = (x, j) => {
     const st = !!stamp(i, j), stampable = !SPOSTA.includes(x.c);
     return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto, true)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${livTag(x)}<p>${esc(x.p)}</p>
-    ${x.info ? `<p class="small mute">${esc(x.info)}</p>` : ''}${x.avv ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${x.tip ? `<p class="small"><b>Il consiglio di Daniele:</b> ${esc(x.tip)}</p>` : ''}
+    ${x.info ? `<p class="small mute">${esc(x.info)}</p>` : ''}${x.avv ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${consiglio(x.tip)}
     ${x.trek ? trekHTML(x.trek) : ''}
     ${x.mezzi ? `<p class="small"><b>${esc(x.mezzi[0])}</b> ${esc(x.mezzi[1])}</p>` : ''}
     ${x.s && x.why ? `<p class="verif"><b>Da verificare:</b> ${esc(x.why)}</p>` : ''}
@@ -395,7 +397,7 @@ function oggiHTML(i) {
   // Per la corsa di adesso serve tutto: quale, da dove parte, e che cosa fare se si perde
   const dice = t => t ? `<small class="orari">${t}</small>` : '', nota = s => !s ? '' : (s.c === 'passaggio' ? dice(esc(s.p)) + dice(s.avv && `<strong>Attenzione:</strong> ${esc(s.avv)}`) : '') + dice(esc(s.info)), volo = s => s?.c === 'volo';
   const riga = (s, j) => { const st = !!stamp(i, j), adesso = j === a && inMin(s.h) != null && ora >= inMin(s.h);
-    return `<li class="${j < a ? 'via' : j === a ? 'ora' : ''}"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}">${j === a ? `<small class="tag">${adesso ? 'Adesso' : 'Prossima tappa'}</small>` : ''}<span>${s.h ? `<time>${esc(s.h)}</time>` : ''}<b>${esc(s.n)}${st ? ' <span class="ink" aria-label="vista">✓</span>' : ''}</b></span>${j === a || j > a && volo(s) ? nota(s) : ''}</a><a class="btn sec" href="${gnav(dove(s), d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.n)}">Naviga</a></li>`; };
+    return `<li class="${j < a ? 'via' : j === a ? 'ora' : ''}"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}">${j === a ? `<small class="tag">${adesso ? 'Adesso' : 'Prossima tappa'}</small>` : ''}<span>${s.h ? `<time>${esc(s.h)}</time>` : ''}<b>${esc(s.n)}${st ? ' <span class="ink" aria-label="vista">✓</span>' : ''}</b></span>${j === a || j > a && volo(s) ? nota(s) : ''}${j >= a && s.tip ? '<small class="dritta">Un consiglio di Daniele</small>' : ''}</a><a class="btn sec" href="${gnav(dove(s), d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.n)}">Naviga</a></li>`; };
   return `<div class="vcover oggi">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Oggi, giorno ${i + 1} di ${DAYS.length}</span><h2>${esc(d.t)}</h2><p>${fmtD(d.d)}</p></div></div>
   <div class="facts">${d.drive ? `<div><small>Guida</small><b>${esc(d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(luce(d).box.slice(0, 1))}</div>
   ${luceFrase(luce(d))}
@@ -720,7 +722,7 @@ function renderScopri() {
   const el = $('#v-scopri');
   el.innerHTML = `<div class="schead"><span class="hand">scopri</span><h2>Dove andiamo</h2><p class="mute">${SC.length} luoghi in ${DAYS.length} giorni. Tocca "Non vedo l'ora" su quelli che ti piacciono di più.</p></div>
   ${SC.map(s => { const mine = !!Store.get('attese', s.k), d = DAYS[s.day], j = d.stops.findIndex(x => x.foto === s.k); return `<article class="sc" id="sc-${s.k}"><div class="scimg"><img src="${imgURL(s.k)}" alt="${esc(s.n)}" loading="lazy" width="${s.w}" height="${s.h}"><div class="sctx"><small>Giorno ${s.day + 1} · ${fmtD(d.d)}</small><h3>${esc(s.n)}</h3><span class="hand">${esc(s.hook)}</span></div></div>
-  <div class="scb">${livTag(s)}<p>${esc(s.txt)}</p><div class="row"><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Storia</button><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mine}">${heartSVG(mine)} Non vedo l'ora</button><a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}"${j < 0 ? '' : ` data-j="${j}"`}>Il giorno ${s.day + 1} →</a></div><p class="credit">${credit(s)}</p></div></article>`; }).join('')}
+  <div class="scb">${livTag(s)}<p>${esc(s.txt)}</p>${consiglio(d.stops[j]?.tip)}<div class="row"><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Storia</button><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mine}">${heartSVG(mine)} Non vedo l'ora</button><a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}"${j < 0 ? '' : ` data-j="${j}"`}>Il giorno ${s.day + 1} →</a></div><p class="credit">${credit(s)}</p></div></article>`; }).join('')}
   <p class="small mute">Autore e licenza sono indicati sotto ogni foto.</p>`;
   if (scTarget) { const t = $('#sc-' + scTarget); scTarget = null; t && setTimeout(() => { t.scrollIntoView({ block: 'start' }); vaiA(t.querySelector('h3')); }, 40); }
 }

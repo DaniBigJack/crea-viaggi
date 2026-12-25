@@ -111,6 +111,13 @@ textarea.i{min-height:90px;resize:vertical}
 .stops .n{font-weight:700}
 .stops p{margin:2px 0 0;font-size:15px;color:var(--mute)}
 .nav{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:14px;font-weight:700;text-decoration:none;min-height:32px}
+/* Lo stesso azzurro di "Visitato da Daniele", con la punta verso il posto di cui parla */
+.consiglio,.dritta{background:light-dark(#e1edf4,#1a3242)}
+.consiglio{position:relative;margin:14px 0 10px;padding:9px 14px 12px;border-radius:16px}
+.consiglio::before{content:"";position:absolute;left:20px;top:-8px;width:18px;height:9px;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.consiglio .hand{display:block;color:var(--fjord2);font-size:25px;line-height:1.1}
+.consiglio p{margin:3px 0 0;color:var(--ink);font-size:16px}
+.dritta{align-self:flex-start;margin-top:4px;padding:4px 10px;border-radius:10px;color:var(--fjord2);font-weight:700}
 .planb{background:var(--bg);border-left:4px solid var(--or);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:4px}
 .planb b{font-family:Montserrat,sans-serif}
 .optbox{background:var(--bg);border-radius:14px;padding:12px;margin-top:8px}

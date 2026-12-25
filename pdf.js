@@ -145,7 +145,11 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
         par(s.p, { ...o, dim: 9.5, dopo: .5 });
         par([s.info, s.trek && `A piedi: ${[s.trek.km, s.trek.su !== '—' && s.trek.su + ' di salita', s.trek.ore, 'difficoltà ' + s.trek.diff.toLowerCase()].filter(z => z && z !== '—').join(', ')}.`].filter(Boolean).join(' '), { ...o, dim: 8.5, col: GRIGIO, dopo: .5 });
         if (s.avv) par([{ t: 'Attenzione:', b: 1, col: ROSSO }, { t: s.avv }], { ...o, dim: 9, dopo: .5 });
-        if (s.tip) par([{ t: 'Il consiglio di Daniele:', b: 1 }, { t: s.tip }], { ...o, dim: 9, dopo: .5 });
+        if (s.tip) {   // con una riga a fianco, come il fumetto nell'app
+          y += .8; const da = y, qui = doc.getNumberOfPages(); par([{ t: 'Il consiglio di Daniele:', b: 1, col: BLU }, { t: s.tip }], { x: FX + 4, w: FW - 4, dim: 9.5, dopo: 0 });
+          if (!prova && doc.getNumberOfPages() === qui) { doc.setFillColor(BLU); doc.rect(FX, da + .6, 1, y - da - .2, 'F'); }
+          y += 1.6;
+        }
         if (s.mezzi) par([{ t: s.mezzi[0], b: 1 }, { t: s.mezzi[1] }], { ...o, dim: 9, dopo: .5 });
         if (s.s && s.why) par([{ t: 'Da verificare:', b: 1, col: ARANCIO }, { t: s.why }], { ...o, dim: 9, dopo: .5 });
         if (s.opt) par([s.opt.prezzo, s.opt.entro].filter(Boolean).join(' '), { ...o, dim: 9, dopo: .5 });
