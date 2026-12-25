@@ -363,7 +363,7 @@
   [
    "caldo",
    "Berretto, guanti e calze pesanti",
-   "Tra novembre e marzo di notte la temperatura va spesso sotto zero",
+   "Tra novembre e marzo di notte la temperatura può andare sotto zero",
    {
     "months": [
      11,
@@ -397,7 +397,8 @@
     "months": [
      12,
      1,
-     2
+     2,
+     3
     ],
     "blocks": [
      "pl-krupowki"
@@ -625,7 +626,6 @@
   },
   {
    "months": [
-    7,
     8
    ],
    "blocks": [

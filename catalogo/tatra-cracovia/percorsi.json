@@ -72,7 +72,7 @@
      "title": "Sottoterra, nella miniera di sale",
      "art": "miniera",
      "base": "krakow",
-     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. A Natale la miniera è chiusa; nelle altre feste si controllano prima miniera e treno.",
+     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. Il 25 dicembre la miniera è chiusa; nelle altre feste si controllano prima miniera e treno.",
      "waiting": [
       "pl-castello-saline"
      ],
@@ -333,7 +333,7 @@
      "art": "arrivo",
      "base": "krakow",
      "kind": "arrival",
-     "plan_b": "Se il volo tarda, per la nebbia o per altro, niente paura: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "plan_b": "Se il volo tarda, niente paura: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
      "stops": [
       {
        "link": "pl-treno-aeroporto",
@@ -349,7 +349,7 @@
      "title": "Dalla porta della città al Wawel",
      "art": "castello",
      "base": "krakow",
-     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. Se è un giorno di festa e la cattedrale è chiusa, si resta tra il colle, il cortile del castello e il fiume.",
+     "plan_b": "Con la pioggia si accorcia la passeggiata e si resta più a lungo in cattedrale. Se è un giorno di festa e la cattedrale è chiusa, si resta tra il colle, il cortile del castello e il fiume.",
      "waiting": [
       "pl-grotta-drago",
       "pl-santi-pietro-paolo"
@@ -373,7 +373,7 @@
      "title": "Sottoterra, nella miniera di sale",
      "art": "miniera",
      "base": "krakow",
-     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. A Natale la miniera è chiusa; nelle altre feste si controllano prima miniera e treno.",
+     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. Nei giorni di festa si controllano prima miniera e treno.",
      "waiting": [
       "pl-castello-saline"
      ],
@@ -545,7 +545,7 @@
      "art": "arrivo",
      "base": "krakow",
      "kind": "arrival",
-     "plan_b": "Se il volo tarda, per la nebbia o per altro, niente paura: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "plan_b": "Se il volo tarda, niente paura: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
      "stops": [
       {
        "link": "pl-treno-aeroporto",
@@ -561,7 +561,7 @@
      "title": "Dalla porta della città al Wawel",
      "art": "castello",
      "base": "krakow",
-     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. Se è un giorno di festa e la cattedrale è chiusa, si resta tra il colle, il cortile del castello e il fiume.",
+     "plan_b": "Con la pioggia si accorcia la passeggiata e si resta più a lungo in cattedrale. Se è un giorno di festa e la cattedrale è chiusa, si resta tra il colle, il cortile del castello e il fiume.",
      "waiting": [
       "pl-grotta-drago",
       "pl-santi-pietro-paolo"

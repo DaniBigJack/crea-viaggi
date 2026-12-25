@@ -154,7 +154,7 @@
   },
   "barbacane": {
    "t": "Il bottone del borghese",
-   "s": "Il Barbacane fu costruito in fretta, intorno al 1498, per paura di un attacco dei Turchi. Una targa ricorda Marcin Oracewicz, un abitante della città. La leggenda dice che difese le mura sparando a un colonnello russo un bottone del suo cappotto al posto della pallottola.",
+   "s": "Il Barbacane fu costruito in fretta, intorno al 1498, per paura di un attacco dei Turchi. Una targa ricorda Marcin Oracewicz, un abitante della città. La leggenda dice che difese le mura sparando a un comandante russo un bottone del suo cappotto al posto della pallottola.",
    "f": "Ha sette torrette, 130 feritoie e muri spessi tre metri.",
    "checked": true
   },
@@ -202,8 +202,8 @@
   },
   "vecchia-sinagoga": {
    "t": "Muri spessi",
-   "s": "Nel 1570 Matteo Gucci, un architetto italiano, ricostruì la sinagoga con muri forti e finestre alte, perché potesse resistere a un assedio. Resistette ai secoli. Nel 1939 fu profanata e svuotata. Fu restaurata dopo la guerra, e oggi racconta la vita di chi la riempiva.",
-   "f": "È un museo dal 1958.",
+   "s": "Nel 1570 Matteo Gucci, un architetto italiano, ricostruì la sinagoga con muri forti e finestre alte, perché potesse resistere a un assedio. Resistette ai secoli. Durante l'occupazione tedesca fu profanata e svuotata. Fu restaurata dopo la guerra, e oggi racconta la vita di chi la riempiva.",
+   "f": "È un museo dalla fine degli anni Cinquanta.",
    "checked": true
   },
   "remuh": {
