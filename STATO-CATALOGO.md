@@ -70,7 +70,7 @@ Seen in the app with landings at 6:00 and 10:00 in every month; from 16:00 on no
 - `es-vilaflor`: line 482, three rides a day at weekends.
 - `es-montana-amarilla`: see "Spare places for «Su misura»".
 
-**Second round, 25 December 2026, branch `claude/posti-primo-giorno`.** Five new places, all free, easy, at most 1.5 hours. Routes with `early_visits`: 23 of 77, before 11. Routes with at least one swap in `prova-scambi`: 8, before 6 (new: `jp-monti-sacri`, Sumiyoshi for the castle park; `cr-da-un-parco-all-altro`, Cartago for Bellavista).
+**Second round, online since 25 December 2026.** Five new places, all free, easy, at most 1.5 hours. Routes with `early_visits`: 23 of 77, before 11. Routes with at least one swap in `prova-scambi`: 8, before 6 (new: `jp-monti-sacri`, Sumiyoshi for the castle park; `cr-da-un-parco-all-altro`, Cartago for Bellavista).
 
 | Routes | Place | Photo | Notes |
 |---|---|---|---|
