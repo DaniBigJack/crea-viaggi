@@ -44,7 +44,7 @@ In `percorsi.json`, `car_extra` on a route: tolls, parking, car ferries and the 
 
 ## The prices collected
 
-They are in `strumenti/prezzi.json`, with pages and dates, for ten destinations since 24 December 2026 and for Finnish Lapland and Northern Norway since 25 December. `candidates` holds two places that were not in the catalogue that day, the Turkish coast and Crete: see "Turkey and Crete". `links` holds the prices of single buses and transfers, one adult one way, for `cost_eur` in `collegamenti.json`. `status` is `ok` or `weak` (an estimate of a travel site, an old price, or a price list that does not name the season). In `car_extra`, `complete: false` means that the note says what is missing: do not use it as it is.
+They are in `strumenti/prezzi.json`, with pages and dates, for ten destinations since 24 December 2026 and for Finnish Lapland, Northern Norway and Kraków since 25 December. `candidates` holds two places that were not in the catalogue that day, the Turkish coast and Crete: see "Turkey and Crete". `links` holds the prices of single buses and transfers, one adult one way, for `cost_eur` in `collegamenti.json`. `status` is `ok` or `weak` (an estimate of a travel site, an old price, or a price list that does not name the season). In `car_extra`, `complete: false` means that the note says what is missing: do not use it as it is.
 
 How the beds were chosen (`bed` for a whole destination, `bases` for single places):
 
@@ -109,8 +109,12 @@ Euros per person per day with these prices, without the flight. People see a fig
 | Tromsø e Senja, tra mare e montagne (`no-tromso-senja`), 6 days | – | – | – | 330 | 190 | 170 |
 | Tromsø d'inverno, senza auto (`no-tromso-inverno`), 4 days | 260 | 170 | 170 | 190 | 130 | 130 |
 | Tromsø d'inverno, in cerca dell'aurora (`no-tromso-aurora`), 5 days | 310 | 220 | 220 | – | – | – |
+| Cracovia a piedi e la miniera di sale (`pl-cracovia-a-piedi`), 4 days | – | – | – | 90 | 60 | 60 |
+| Cracovia e Zakopane, tra legno e monti (`pl-cracovia-zakopane-inverno`), 6 days | – | – | – | 90 | 60 | 60 |
+| Cracovia, il sale e Zakopane con calma (`pl-cracovia-zakopane-calma`), 7 days | – | – | – | 100 | 70 | 70 |
+| Cracovia e le valli dei Tatra (`pl-cracovia-valli-tatra`), 8 days | – | – | – | 90 | 60 | 60 |
 
-In Lapland the busy month is December, the others are January to March. In Northern Norway the busy months are the winter ones, when a room in Tromso costs most, so its summer trips stand under "other months". A dash means that the trip has no month of that kind. Morocco has one price for the whole year.
+In Lapland the busy month is December, the others are January to March. In Northern Norway the busy months are the winter ones, when a room in Tromso costs most, so its summer trips stand under "other months". A dash means that the trip has no month of that kind. Morocco and Kraków have one price for the whole year.
 
 How much to trust them:
 
@@ -127,6 +131,7 @@ How much to trust them:
 - Japan: Kyoto and the temples are good. The small towns are weak.
 - Finnish Lapland: Inari is good (two price lists), Saariselka fair, Rovaniemi weak, because the pages differ a lot. In the days of Christmas and New Year Rovaniemi costs much more (rooms from 500 euros), and the figure for December does not show it. The ride between Inari and Saariselka is a private car of 190 euros, counted as shared by two: for one person alone the trips `fi-inari-sami` and `fi-grande-nord` cost 10 to 20 euros a day more than the table.
 - Northern Norway: the summer trips are fair. Mefjordvaer and Svolvaer rest on price lists; Reine, Leknes, Andenes and Harstad are weak. The car (80 euros a day) is the weak price of Bergen: no price was looked for at Tromso or Evenes airport. Tromso in winter is weak: the pages go from 170 to 307 euros a night, and the figure uses 241.
+- Kraków and Zakopane: beds and food are weak. They come from three travel guides, and no page gives prices by month, so there is one price for the whole year: Christmas, New Year, winter school holidays and August in Zakopane cost more. The bus between Kraków and Zakopane is 37 zloty (price list of Szwagropol). St Mary's is 10 zloty (krakow.travel). The salt mine (its price changes with the day) and the taxis to the valleys have no price and count as zero.
 - In general, stops whose price is not known (boats, guides, camel rides) count as zero, and the note under the cost in the trip says that they are left out. The app says "da calcolare" only when car, road, beds or food are missing.
 - Tried in a copy of the catalogue with all these prices: the validator accepts them, all the tests pass, and the answers that find no trip go from 34% to 29%.
 

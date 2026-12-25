@@ -311,6 +311,14 @@
       "team": "L'ultimo minuto di sole, contato ad alta voce."
     },
     {
+      "block": "es-roques-ruleta",
+      "team": "La foto con il Teide e il Roque Cinchado, come sulla banconota."
+    },
+    {
+      "block": "es-punta-hidalgo",
+      "solo": "Conta le colonne bianche del faro: quante sono?"
+    },
+    {
       "block": null,
       "team": "L'ultima foto prima del volo, con la sabbia nera ancora nelle scarpe."
     }

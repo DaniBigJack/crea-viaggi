@@ -37,6 +37,17 @@
   function wrap(defs, body, label) { return `<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" preserveAspectRatio="xMidYMid slice"><defs>${defs.join('')}</defs>${body}</svg>`; }
   function birds(x, y) { return `<path d="M${x},${y} q4,-4 8,0 q4,-4 8,0 M${x + 22},${y - 8} q3,-3 6,0 q3,-3 6,0" stroke="${C.deep}" stroke-width="1.4" fill="none" opacity=".6"/>`; }
 
+  // Scogliere sull'oceano. Con le pulcinelle solo dove ci sono davvero: Islanda, Norvegia. Altrove "falesie"
+  const costa = pulcinelle => {
+    const s = sky([[0, '#86b4d0'], [1, '#e8f0ee']]), w = water(170, '#2c6688', '#173f58', 81), r = rng(83);
+    let waves = ''; for (let i = 0; i < 8; i++) { const y = 176 + r() * 56; waves += `<path d="M${(r() * 380).toFixed(0)},${y.toFixed(0)} q8,-4 16,0" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5"/>`; }
+    const puff = (x, y, sc) => `<g transform="translate(${x} ${y}) scale(${sc})"><ellipse cx="0" cy="0" rx="9" ry="12" fill="#1f1f24"/><ellipse cx="2" cy="3" rx="6" ry="8" fill="#f4f1ea"/><circle cx="1" cy="-12" r="7" fill="#1f1f24"/><circle cx="3" cy="-12" r="4.6" fill="#e9e6df"/><path d="M7,-13 L15,-10 L7,-7Z" fill="#e4682b"/><path d="M7,-11 L14,-10" stroke="#f2c14e" stroke-width="1.4"/><circle cx="3" cy="-13" r="1.1" fill="#1f1f24"/><path d="M-3,12 l-3,4 M3,12 l2,4" stroke="#e4682b" stroke-width="2"/></g>`;
+    return wrap([s.def, w.def], s.svg + birds(250, 40) + birds(310, 70) + w.svg + waves +
+      `<path d="M0,70 L150,64 Q170,62 178,80 L200,240 L0,240Z" fill="#4a3e36"/><path d="M0,64 L150,58 Q172,58 180,72 L176,78 Q160,68 0,74Z" fill="#6f9a52"/>` +
+      Array.from({ length: 7 }, (_, i) => `<path d="M${20 + i * 22},${80 + i * 2} L${26 + i * 22},240" stroke="#3a302a" stroke-width="2" opacity=".6"/>`).join('') +
+      `<path d="M240,240 L262,150 Q280,140 300,150 L318,240Z" fill="#3e342e"/>` +
+      (pulcinelle ? puff(80, 50, 1.1) + puff(118, 48, .9) : birds(96, 46) + birds(216, 96)), pulcinelle ? 'Pulcinella di mare sulle scogliere sopra l\'oceano' : 'Scogliere a picco sull\'oceano, con gli uccelli in volo');
+  };
   const S = {
     arrivo() {
       const s = sky([[0, '#0f2a3d'], [.55, '#3c5f7d'], [1, '#f2a46f']]), w = water(196, '#24506b', '#10293a', 3);
@@ -214,13 +225,10 @@
     },
     // ——— Islanda ———
     scogliere() {
-      const s = sky([[0, '#86b4d0'], [1, '#e8f0ee']]), w = water(170, '#2c6688', '#173f58', 81), r = rng(83);
-      let waves = ''; for (let i = 0; i < 8; i++) { const y = 176 + r() * 56; waves += `<path d="M${(r() * 380).toFixed(0)},${y.toFixed(0)} q8,-4 16,0" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5"/>`; }
-      const puff = (x, y, sc) => `<g transform="translate(${x} ${y}) scale(${sc})"><ellipse cx="0" cy="0" rx="9" ry="12" fill="#1f1f24"/><ellipse cx="2" cy="3" rx="6" ry="8" fill="#f4f1ea"/><circle cx="1" cy="-12" r="7" fill="#1f1f24"/><circle cx="3" cy="-12" r="4.6" fill="#e9e6df"/><path d="M7,-13 L15,-10 L7,-7Z" fill="#e4682b"/><path d="M7,-11 L14,-10" stroke="#f2c14e" stroke-width="1.4"/><circle cx="3" cy="-13" r="1.1" fill="#1f1f24"/><path d="M-3,12 l-3,4 M3,12 l2,4" stroke="#e4682b" stroke-width="2"/></g>`;
-      return wrap([s.def, w.def], s.svg + birds(250, 40) + birds(310, 70) + w.svg + waves +
-        `<path d="M0,70 L150,64 Q170,62 178,80 L200,240 L0,240Z" fill="#4a3e36"/><path d="M0,64 L150,58 Q172,58 180,72 L176,78 Q160,68 0,74Z" fill="#6f9a52"/>` +
-        Array.from({ length: 7 }, (_, i) => `<path d="M${20 + i * 22},${80 + i * 2} L${26 + i * 22},240" stroke="#3a302a" stroke-width="2" opacity=".6"/>`).join('') +
-        `<path d="M240,240 L262,150 Q280,140 300,150 L318,240Z" fill="#3e342e"/>` + puff(80, 50, 1.1) + puff(118, 48, .9), 'Pulcinella di mare sulle scogliere sopra l\'oceano');
+      return costa(true);
+    },
+    falesie() {
+      return costa(false);
     },
     vulcano() {
       const s = sky([[0, '#8fb0c4'], [1, '#ece6dc']]);

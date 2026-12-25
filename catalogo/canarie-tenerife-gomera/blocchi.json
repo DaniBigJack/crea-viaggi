@@ -782,7 +782,6 @@
       "chapter": "giardino-botanico",
       "level": "researched",
       "sources": [
-        "https://www.webtenerife.co.uk/what-see/gardens-and-parks/jardin-botanico/",
         "https://www.webtenerife.co.uk/what-see/gardens-and-parks/jardin-botanico/"
       ],
       "checked_at": "2026-12-25"
@@ -907,7 +906,8 @@
       "cost_eur": 0,
       "optional": false,
       "weather": true,
-      "warning": "Il centro visitatori chiude il 24, 25 e 31 dicembre, l'1 e il 6 gennaio. Con la nebbia il terreno è umido e si scivola. Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si guarda tenerifeon.es.",
+      "book_opens_days": 7,
+      "warning": "Dal 15 dicembre 2026 il governo dell'isola chiede di arrivare a questo sentiero in autobus e con una prenotazione su tenerifeon.es; la pagina del sentiero parla ancora di accesso libero, quindi si controlla prima. Chi ha l'auto la lascia a La Laguna, dove parte la navetta 673: si prenotano andata e ritorno, 1,45 € a corsa. Il centro visitatori chiude il 24, 25 e 31 dicembre, l'1 e il 6 gennaio. Con la nebbia il terreno è umido e si scivola. Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si guarda tenerifeon.es.",
       "walk": {
         "km": 1,
         "up_m": 68,
@@ -923,12 +923,14 @@
       "chapter": "anaga-sentidos",
       "level": "researched",
       "sources": [
+        "https://diariodeavisos.elespanol.com/2026/12/nueva-guagua-lanzadera-de-anaga-entra-en-funcionamiento/",
+        "https://www.tenerifeon.es/itinerarios/traslados-en-guagua-para-senderos/lanzadera-la-laguna-anaga",
         "https://www.tenerifeon.es/itinerarios/sendero/sendero-de-los-sentidos-2-dejate-sorprender",
         "https://www.tenerifeon.es/equipamientos/centro-de-visitantes/centro-de-visitantes-cruz-del-carmen-parque-rural-de-anaga",
         "https://www.tenerifeon.es/images/Documentos/Alertas_image_20260925_154501_pdf.pdf",
         "https://www.tenerifeon.es/alertas"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "es-anaga-enigmi",
@@ -960,7 +962,8 @@
       "cost_eur": 0,
       "optional": false,
       "weather": true,
-      "warning": "Con pioggia o nebbia si scivola: servono scarpe con una buona suola. Con maltempo o alto rischio di incendio il sentiero può chiudere: si guarda tenerifeon.es. I posti auto sono pochi; da La Laguna c'è anche una navetta, la 673, da prenotare lì sia per l'andata sia per il ritorno.",
+      "book_opens_days": 7,
+      "warning": "Dal 15 dicembre 2026 il governo dell'isola chiede di arrivare a questo sentiero in autobus e con una prenotazione su tenerifeon.es; la pagina del sentiero parla ancora di accesso libero, quindi si controlla prima. Chi ha l'auto la lascia a La Laguna, dove parte la navetta 673: si prenotano andata e ritorno, 1,45 € a corsa. Con pioggia o nebbia si scivola: servono scarpe con una buona suola. Con maltempo o alto rischio di incendio il sentiero può chiudere.",
       "walk": {
         "km": 4.8,
         "up_m": 233,
@@ -976,12 +979,14 @@
       "chapter": "anaga-enigmi",
       "level": "researched",
       "sources": [
+        "https://diariodeavisos.elespanol.com/2026/12/nueva-guagua-lanzadera-de-anaga-entra-en-funcionamiento/",
+        "https://www.tenerifeon.es/itinerarios/traslados-en-guagua-para-senderos/lanzadera-la-laguna-anaga",
         "https://www.tenerifeon.es/itinerarios/sendero/pran-2-bosque-de-los-enigmas",
         "https://www.tenerifeon.es/noticias/tenerife-on-incorpora-las-reservas-para-la-nueva-lanzadera-entre-la-laguna-y-anaga",
         "https://www.tenerifeon.es/images/Documentos/Alertas_image_20260925_154501_pdf.pdf",
         "https://www.tenerifeon.es/alertas"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "es-san-sebastian",
@@ -1437,6 +1442,96 @@
         "https://lagomera.travel/en/experiences/sunset-in-valle-gran-rey/"
       ],
       "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-roques-ruleta",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "Il belvedere dei Roques, in autobus",
+      "category": "vulcano",
+      "ll": [28.2238, -16.6274],
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 0,
+      "cost_note": "Il belvedere è gratis. Il centro visitatori di Cañada Blanca ha un biglietto, da comprare su tenerifeon.es o alla macchina all'ingresso: il prezzo non è stato trovato.",
+      "optional": false,
+      "weather": true,
+      "open": "light",
+      "warning": "Il centro visitatori apre dalle 9 alle 16, ultimo ingresso alle 15:30; chiuso il 25 dicembre, l'1 e il 6 gennaio. In tutto il parco è vietato fumare.",
+      "text": "Torri di roccia modellate dal vento, con il Teide dietro: è la vista che stava sulla banconota da mille pesetas. La fermata è quella del Parador, e il primo tratto del sentiero è piano e accessibile a tutti. Siamo a più di 2.000 metri: l'aria è fresca anche col sole. Accanto c'è il centro visitatori di Cañada Blanca.",
+      "photo": "roques-belvedere",
+      "art": "teide",
+      "chapter": "roques-belvedere",
+      "level": "researched",
+      "sources": [
+        "https://www.tenerifeon.es/itinerarios/sendero/pnt-03-roques-de-garcia",
+        "https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/centros_y_horarios/index.html",
+        "https://www.volcanoteide.com/en/national_park",
+        "https://www.tenerifeon.es/noticias/las-entradas-del-centro-de-visitantes-canada-blanca-ya-se-gestionan-en-tenerife-on",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-348"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "es-masca-guagua",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "Masca, arrivando in autobus",
+      "category": "villaggio",
+      "ll": [28.3054, -16.8395],
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "duration_h": 1.5,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": true,
+      "alternative": "Si va dritti a Garachico con la linea 363 e ci si resta tutto il giorno, tra le piscine di lava e il castello.",
+      "weather": true,
+      "open": "light",
+      "warning": "La strada è stretta e piena di curve: chi soffre l'auto si siede davanti. Gli autobus sono pochi: appena arrivati si guarda alla fermata l'ora di quello del ritorno. Con pioggia forte, vento o rischio di incendio si guarda tenerifeon.es la mattina stessa.",
+      "text": "Poche case su una cresta a 650 metri, tra palme, terrazze coltivate e pareti verdi. Per secoli non c'è stata nessuna strada, e chi viveva qui coltivava la montagna a gradini. Si passeggia sui vicoli in discesa fino alla piccola chiesa, con la gola davanti. In autobus non c'è da cercare un parcheggio, e le curve le guarda chi guida.",
+      "photo": "masca",
+      "art": "masca",
+      "chapter": "masca",
+      "level": "researched",
+      "sources": [
+        "https://caminobarrancodemasca.new.volcanoteide.com/en/masca/masca-hamlet/",
+        "https://www.tenerifeon.es/alertas",
+        "https://caminobarrancodemasca.new.volcanoteide.com/en/masca/getting-here/",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-355"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "es-punta-hidalgo",
+      "destination": "canarie-tenerife-gomera",
+      "base": "la-laguna",
+      "name": "Punta del Hidalgo e le piscine di mare",
+      "category": "mare",
+      "ll": [28.5767, -16.3283],
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": null,
+      "cost_note": "Le pagine del turismo non parlano di un biglietto per le piscine: da verificare sul posto. La passeggiata sul mare è gratis.",
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "Qui l'oceano è forte: si fa il bagno solo nelle piscine e quando il bagnino lo permette. Con le onde alte si guarda da lontano.",
+      "text": "Un paese sulla costa di La Laguna, con un faro bianco che sembra fatto di canne d'organo. Ci si bagna in piscine di acqua di mare con docce e bagnino, poi si cammina lungo la costa con il Teide in fondo e si mangia pesce fresco. Lo stesso autobus ferma anche a Bajamar: due grandi piscine, e una piccola per i bambini.",
+      "photo": "punta-hidalgo",
+      "art": "nera",
+      "chapter": "punta-hidalgo",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.com/que-visitar/piscinas-naturales/punta-del-hidalgo/",
+        "https://www.webtenerife.com/que-visitar/piscinas-naturales/bajamar/",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-050"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }

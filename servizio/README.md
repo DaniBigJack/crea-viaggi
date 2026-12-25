@@ -27,7 +27,7 @@ Con l'AI, nell'ordine:
    - Firestore, TTL: nuova regola sul gruppo `ai`, campo `scade`.
    - Billing, Budget: un avviso via email a 3 euro al mese.
 4. In un solo commit: l'indirizzo della funzione in `config.js` (`window.SU_MISURA`) e in `connect-src` della sicurezza di `index.html`.
-5. Daniele approva le frasi nuove della privacy (in `privacy.js`, compaiono da sole quando `SU_MISURA` è acceso).
+5. Daniele approva le frasi nuove della privacy (in `privacy.js`, compaiono da sole quando `SU_MISURA` è acceso). Devono dire **per quanti giorni** resta l'impronta dell'indirizzo IP: di solito entro 2 giorni nel database (scade a fine giornata, e Firestore cancella i documenti scaduti di solito entro 24 ore, senza garanzia) e al massimo 98 giorni nelle copie di sicurezza. Prima di accendere controllare che la regola TTL del passo 3 sia attiva e che le copie durino ancora 98 giorni; se no, cambiare la frase.
 6. Prova dal telefono; poi controllare che il limite per persona conti davvero le persone e non un indirizzo di Google (documento di oggi nella raccolta `ai`: due telefoni su reti diverse devono avere due righe).
 
 I passi nella console di Google vanno ricontrollati quel giorno: cambiano spesso.
