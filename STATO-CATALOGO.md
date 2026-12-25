@@ -49,7 +49,7 @@ Done in steps, one commit each. **Step 1, Croatia:**
 - Croatia: a line on shops closed on Sundays (law of July 2023) in `good_to_know`.
 - **Left out:** Finnish winter school holidays (no official page opens: fi.wikipedia, yllas.fi with www, oph.fi are closed for this network); Iceland and Albania (no holiday found that changes a trip from May to September or October, except perhaps Eid al-Adha in Albania, for which we have no page).
 
-## Northern Norway (`norvegia-nord`): second check done, not online
+## Northern Norway (`norvegia-nord`): online since 25 December 2026
 
 Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with photo, 16 drafts, 4 links, 6 routes. Of the aim of 25 to 30 places, two are missing: they wait for free photos.
 
