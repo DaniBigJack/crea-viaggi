@@ -803,6 +803,46 @@
       "level": "researched",
       "sources": ["https://guidetoiceland.is/travel-iceland/drive/ljotipollur"],
       "checked_at": "2026-12-24"
+    },
+    {
+      "id": "is-aegissidufoss",
+      "destination": "islanda",
+      "base": "hella",
+      "name": "Ægissíðufoss",
+      "category": "cascata",
+      "ll": [
+        63.8195,
+        -20.4167
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "Foto mancante. L'ultimo tratto è una stradina fino al parcheggio: lo stato in inverno e in primavera non è stato controllato.",
+      "text": "Una cascata larga e bassa sul fiume Ytri-Rangá, 4 chilometri e mezzo a sud di Hella. Accanto c'è una scala per i salmoni, e nei giorni limpidi dietro si vede il vulcano Hekla.",
+      "art": "cascatais",
+      "level": "researched",
+      "sources": [
+        "https://guidetoiceland.is/travel-iceland/drive/aegissidufoss-waterfall"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }

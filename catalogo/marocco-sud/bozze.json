@@ -109,6 +109,49 @@
       ],
       "text": "Un villaggio del miele oltre Paradise Valley, con il souk del giovedì. Le cascate si vedono di solito solo da gennaio a marzo: da verificare.",
       "level": "researched"
+    },
+    {
+      "id": "ma-menara",
+      "destination": "marocco-sud",
+      "base": "marrakech",
+      "name": "I giardini della Menara",
+      "category": "giardino",
+      "ll": [
+        31.613,
+        -8.0215
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "16:00"
+      ],
+      "warning": "Foto mancante. Orari e ingresso gratuito vengono da una pagina del 2018: da confermare.",
+      "text": "Un grande bacino d'acqua tra frutteti e ulivi, con un padiglione del Cinquecento rifatto nel 1869. Non è un giardino di fiori, e non è tenuto benissimo: ci si va per il bacino e il padiglione. È tra l'aeroporto e la città.",
+      "art": "zellige",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Marrakech"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }
