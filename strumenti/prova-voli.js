@@ -179,6 +179,13 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   r = fai(x, '04:30'); prova('  atterraggio alle 04:30 della notte dopo: treno alle 05:45, forse troppo presto', corsa(r, 0).at === '05:45' && /ce n'è già uno/.test(r.frasi.join()), r.frasi);
   r = fai(x, null, '23:00'); prova('  decollo alle 23:00: non si va in aeroporto la mattina', corsa(r, -1).at === '19:00' && r.volo?.rientro.entro === '20:00', r.frasi);
   r = fai(x, '10:00', '13:00', 1); prova('  una notte in più: un giorno libero nella stessa città, i treni restano', r.ok && r.days.length === 6 && corsa(r, 0).l && corsa(r, -1).l && !controlla(x, voli(x, '10:00', '13:00', 1), r).length, r.frasi);
+  // Il giorno 2 si va in un posto in autobus e si torna: chi è arrivato di notte esce tardi
+  const inGiro = altro => finto((y, K) => { const l = { ...K.mezzo, id: 'giro', by: 'bus', from: 'lontana', to: 'uno', hours: .5, both_ways: true, ...altro }; y.D.links.giro = l; y.D.places.uno = 'Posto uno'; y.days[1] = { ...y.days[1], programma: [{ l, at: '08:00' }, { b: y.D.blocks.uno }, { l, at: '16:00', back: true }], tappe: [{ b: y.D.blocks.uno }] }; });
+  const andata = r => r.days?.[1].programma[0] || {};
+  r = fai(inGiro(), '23:30'); prova('  un autobus con la sua ora: se si perde si dice, e non si parla di traghetti', !r.ok && /perdereste l'autobus o il treno/.test(r.perche), r);
+  r = fai(inGiro({ every_min: 40 }), '23:30'); prova('  un autobus che passa spesso: si prende quello dopo, e si dice', r.ok && min(andata(r).at) > 480 && (min(andata(r).at) - 480) % 40 === 0 && andata(r).verifica && /Autobus da Lontana a Posto uno: verso .* e non alle 08:00\. Ce n'è uno più o meno ogni 40 minuti/.test(r.frasi.join()) && !controlla(inGiro({ every_min: 40 }), voli(inGiro(), '23:30'), r).length, r.frasi || r);
+  r = fai(inGiro({ every_min: 40, runs: ['06:00', '08:20'] }), '23:30'); prova('  ma non dopo l\'ultimo', !r.ok && /perdereste l'autobus/.test(r.perche), r.frasi || r);
+  r = fai(inGiro({ every_min: 40 }), '15:00'); prova('  chi arriva in tempo prende il suo', andata(r).at === '08:00' && !andata(r).verifica, r.frasi);
   r = fai(finto((y, K) => { K.andata.by = 'boat'; }), '16:00'); prova('  una barca invece ha la sua ora: se non si arriva in tempo si dice', !r.ok && /perdereste il traghetto o la barca/.test(r.perche) && r.orari?.arrivo.at(-1)?.[1] === 810, r);
   r = fai(finto((y, K) => { K.andata.by = 'bus'; }), '16:00'); prova('  l\'autobus ha il suo articolo', /L'autobus per Lontana è verso/.test(r.frasi.join()), r.frasi);
   r = fai(finto(y => { y.days[0].programma = []; }), '10:00'); prova('  se il treno manca nel catalogo non si parla di un\'auto che non c\'è', !r.ok && /senza auto/.test(r.perche) && !/non avete l'auto/.test(r.perche), r.perche);
