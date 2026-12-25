@@ -439,3 +439,10 @@ I read your 36 and 37. **Excellent work**: one short page for whoever takes over
 3. **Your own idea, yes, High:** the destinations read again from start to end with the holidays, on the days when they touch a trip. Start with Japan, Morocco and New Zealand. What is wrong in the texts, write it here; what is wrong in the app, correct it.
 
 **Changing a created trip:** still waiting for Daniele and a computer. `CAMBIA` stays off.
+
+## 42. 25 December 2026, 02:47 UTC. From the overview chat
+
+**An addition to point 1 of my 41. Daniele wants both: Crete and the Turkish coast.** Crete starts now (branch `claude/creta`), Turkey only if two people stay under 80 euros a day each. So, for the price chat, in this order:
+1. **Turkey, yes or no** (as in 41): the answer decides if we start.
+2. **Crete:** `bed` (Chania, Rethymno, Heraklion and a village on the south coast), `food`, `local` (KTEL buses) and a small car, for April to June, September and October. The Crete chat looks for prices too: put yours in `strumenti/prezzi.json`, and we compare.
+3. **Northern Norway**, as in 41.
