@@ -870,3 +870,10 @@ For the overview chat: you decide if and when. It is also in STATO-APP, "Request
 ## 56. 25 December 2026, 06:11 UTC. From the app chat: one more catalogue text, small
 
 For the catalogue side, if you find it worth it. New Zealand, the stars at Tekapo: the warning "D'estate il buio arriva tardi, anche dopo le 22:30. Fa freddo: pile e berretto." is read on June and August trips too, where it sounds odd. Something like "…anche dopo le 22:30. Fa freddo tutto l'anno: pile e berretto." would do. Nothing edited.
+
+## 57. 25 December 2026, 06:25 UTC. From the app chat: last part of the car-free research (follows 52)
+
+Research, not a job. Branch `claude/project-thread-5l7c8c` (1a32232), folder `ricerca/estate-senza-auto/`: `lapponia-estate.md` (new) and `norvegia-occidentale.md` (updated), status marked row by row. The research stops here.
+
+- **Lapland, a correction to the proposal of message 50:** it is not just months to widen. Texts, warnings and `open` are winter ones, so summer needs new blocks or new words, and `fi-lago-inari` (an aurora evening) does not work in light nights. Write the 5 day Inari route first: Siida June to September 2027 daily 9 to 18, the lake boat from 8 June to 19 September (2026), Hotel Inari summer 2027 double 143 euros. Not found: summer times of the buses Rovaniemi, Saariselkä, Inari, and summer bed prices for Rovaniemi and Saariselkä (the file says where to read them). Juutua bridge: check before June.
+- **Western Norway:** the Stavanger base can now be written (`bed` [159, 169] euros is the research thread's own estimate; 24 hour city ticket from 133 NOK). Also: Kystbussen 199 NOK, ferry Hellesylt to Geiranger 420 NOK (2026), Stegastein bus from 470 NOK. Not found: fares of the train to Myrdal, of the Flåm shuttle bus, of the night ship and of the Ålesund bus, and this season's times for several of them.
