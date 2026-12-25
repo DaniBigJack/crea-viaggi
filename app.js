@@ -31,8 +31,25 @@ const gnav = (ll, d) => `https://www.google.com/maps/dir/?api=1&destination=${ll
 const giornoIn = (t, tz) => T.utc == null || tz ? new Intl.DateTimeFormat('sv-SE', { timeZone: tz || T.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(t) : new Date(t.getTime() + T.utc * 36e5).toISOString().slice(0, 10);
 const giornoLi = t => { const g = giornoIn(t), tz = DAYS.find(d => d.d === g)?.tz; return tz ? giornoIn(t, tz) : g; };
 const realToday = () => giornoLi(new Date());
-const today = () => ls('sim') || realToday();
 const dayIdx = s => DAYS.findIndex(d => d.d === s);
+// I minuti dalla mezzanotte di adesso, sull'orologio del posto
+const oraLi = tz => { const t = Date.now(); if (T.utc != null && !tz) { const d = new Date(t + T.utc * 36e5); return d.getUTCHours() * 60 + d.getUTCMinutes(); } const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: tz || T.tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t).split(':'); return h * 60 + +m; };
+const inMin = h => h ? h.split(':').reduce((a, b) => a * 60 + +b, 0) : null;
+// I minuti di ogni tappa del giorno i. Le ore dopo mezzanotte sono la fine di quella giornata, non il suo mattino: contano 24 ore in più. Un volo prima delle 5 è sempre della sera prima (night_until in regole.json, come in voli.js), e le tappe intorno con lui
+function minuti(i) {
+  const S = DAYS[i].stops, notturno = s => s.c === 'volo' && s.h && inMin(s.h) < 300, vola = S.some(notturno), atterra = S.length && notturno(S[0]); let prima = -1;
+  return S.map((s, j) => { let m = inMin(s.h); if (m == null) return null; if (atterra || m < 300 && (vola || m < prima)) m += 1440; return prima = m; });
+}
+// La giornata non finisce a mezzanotte: fino alle 4 "oggi" è ancora il giorno di ieri, con il suo albergo, e se c'è un volo di notte finché non è passato. Se la mattina si parte presto si cambia prima. Dà il giorno di ieri, o -1
+function nottata(g) {
+  const oggi = dayIdx(g), u = DAYS.length - 1, i = oggi < 0 ? (Math.round((pd(g) - pd(DAYS[u].d)) / 864e5) === 1 ? u : -1) : oggi - 1; if (i < 0) return -1;
+  const ora = oraLi(DAYS[i].tz); if (ora >= 720) return -1;
+  const S = DAYS[i].stops, tardi = minuti(i).reduce((x, m, j) => m >= 1440 && !S[j].notte ? m - 1440 + (S[j].dur || 2) * 60 + 30 : x, 0), P = oggi < 0 ? [] : minuti(oggi), k = P.findIndex(m => m != null), presto = k < 0 ? 240 : P[k] - (DAYS[oggi].stops[k].c === 'volo' ? 300 : 120);
+  return ora < Math.max(tardi, Math.min(240, presto)) ? i : -1;
+}
+const today = () => { const s = ls('sim'); if (s) return s; const g = realToday(), i = nottata(g); return i < 0 ? g : DAYS[i].d; };
+// L'ora di adesso nel giorno i: dopo mezzanotte, se è ancora la giornata di ieri, 24 ore in più
+const oraDi = i => oraLi(DAYS[i].tz) + (!ls('sim') && DAYS[i].d < realToday() ? 1440 : 0);
 const phase = () => today() < T.start ? 'pre' : today() > T.end ? 'post' : 'during';
 const dayLabel = i => i < 0 ? 'Prima della partenza' : i >= DAYS.length ? 'Dopo il rientro' : `G${i + 1} · ${fmtS(DAYS[i].d)}`;
 
@@ -472,32 +489,37 @@ function dayHTML(d, i) {
 }
 
 // ——— OGGI: durante il viaggio è la prima cosa che si vede ———
-// I minuti dalla mezzanotte di adesso, sull'orologio del posto
-const oraLi = tz => { const t = Date.now(); if (T.utc != null && !tz) { const d = new Date(t + T.utc * 36e5); return d.getUTCHours() * 60 + d.getUTCMinutes(); } const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: tz || T.tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t).split(':'); return h * 60 + +m; };
-const inMin = h => h ? h.split(':').reduce((a, b) => a * 60 + +b, 0) : null;
 // Una tappa è passata se è segnata come vista, se quella dopo è già cominciata, o se il suo tempo è finito da mezz'ora. Dopo l'ultima passata viene quella di adesso
 function aChePunto(i, ora) {
-  const S = DAYS[i].stops, finita = (s, j) => stamp(i, j) || inMin(s.h) != null && ora > inMin(s.h) + (s.dur || 2) * 60 + 30, iniziata = s => inMin(s.h) != null && ora >= inMin(s.h);
-  let a = 0; S.forEach((s, j) => { if (finita(s, j)) a = j + 1; else if (iniziata(s)) a = j; });
+  const S = DAYS[i].stops, M = minuti(i), finita = (s, j) => stamp(i, j) || M[j] != null && ora > M[j] + (s.dur || 2) * 60 + 30, iniziata = j => M[j] != null && ora >= M[j];
+  let a = 0; S.forEach((s, j) => { if (finita(s, j)) a = j + 1; else if (iniziata(j)) a = j; });
   return a;
 }
+// La mattina dopo, chi ha preso il treno di notte è ancora a bordo: finché non arriva, e per due ore di possibile ritardo, si dice qui
+function aBordoHTML(i) {
+  const j = i ? DAYS[i - 1].stops.findIndex(s => s.notte && s.h && s.dur) : -1, s = DAYS[i - 1]?.stops[j], arrivo = s && minuti(i - 1)[j] + Math.round(s.dur * 60) - 1440;
+  if (!s || arrivo <= 0 || oraDi(i) > arrivo + 120) return '';
+  const alle = [arrivo / 60 | 0, arrivo % 60].map(n => String(n).padStart(2, '0')).join(':'), dove = DAYS[i].base;
+  return `<div class="stanotte" id="bordo"><span><small>Siete ancora in viaggio?</small><b>${esc(s.n)}</b><small>È partito ieri alle ${esc(s.h)}.${dove ? ` Se è in orario siete ${prepA(dove)} ${esc(dove)} verso le ${alle}.` : ''}</small><small>${esc(s.notte)}</small>${s.avv ? `<small><strong>Attenzione:</strong> ${esc(s.avv)}</small>` : ''}</span></div>`;
+}
 function oggiHTML(i) {
-  const d = DAYS[i], ora = oraLi(d.tz), a = aChePunto(i, ora), finite = a >= d.stops.length, dopo = DAYS[i + 1], pic = SC.find(x => d.stops.some(s => s.foto === x.k)) || SC.find(x => x.k === T.copertina) || SC[0], primo = dopo?.stops[0], casa = sosta(i), conNote = noteDi(i).length;
+  const d = DAYS[i], ora = oraDi(i), M = minuti(i), a = aChePunto(i, ora), finite = a >= d.stops.length, dopo = DAYS[i + 1], pic = SC.find(x => d.stops.some(s => s.foto === x.k)) || SC.find(x => x.k === T.copertina) || SC[0], primo = dopo?.stops[0], casa = sosta(i), conNote = noteDi(i).length;
   // Per un volo contano anche l'ora in cui muoversi e quella in cui si è fuori dall'aeroporto; per la tappa di adesso orari e biglietti
   // Per la corsa di adesso serve tutto: quale, da dove parte, e che cosa fare se si perde
   const dice = t => t ? `<small class="orari">${t}</small>` : '', nota = s => !s ? '' : (s.c === 'passaggio' ? dice(esc(s.p)) + dice(s.avv && `<strong>Attenzione:</strong> ${esc(s.avv)}`) : '') + dice(esc(s.info)), volo = s => s?.c === 'volo';
-  const riga = (s, j) => { const st = !!stamp(i, j), adesso = j === a && inMin(s.h) != null && ora >= inMin(s.h);
-    return `<li class="${j < a ? 'via' : j === a ? 'ora' : ''}"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}">${j === a ? `<small class="tag">${adesso ? 'Adesso' : 'Prossima tappa'}</small>` : ''}<span>${s.h ? `<time>${esc(s.h)}</time>` : ''}<b>${esc(s.n)}${st ? ' <span class="ink" aria-label="vista">✓</span>' : ''}</b></span>${j === a || j > a && volo(s) ? nota(s) : ''}${j >= a && s.tip ? '<small class="dritta">Un consiglio di Daniele</small>' : ''}</a><a class="btn sec" href="${gnav(dove(s), d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.n)}">Naviga</a></li>`; };
+  const riga = (s, j) => { const st = !!stamp(i, j), adesso = j === a && M[j] != null && ora >= M[j];
+    return `<li class="${j < a ? 'via' : j === a ? 'ora' : ''}"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}">${j === a ? `<small class="tag">${adesso ? 'Adesso' : 'Prossima tappa' + (M[j] >= 1440 && ora < 1440 ? ', dopo mezzanotte' : '')}</small>` : ''}<span>${s.h ? `<time>${esc(s.h)}</time>` : ''}<b>${esc(s.n)}${st ? ' <span class="ink" aria-label="vista">✓</span>' : ''}</b></span>${j === a || j > a && volo(s) ? nota(s) : ''}${j >= a && s.tip ? '<small class="dritta">Un consiglio di Daniele</small>' : ''}</a><a class="btn sec" href="${gnav(dove(s), d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.n)}">Naviga</a></li>`; };
   return `<div class="vcover oggi">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Oggi, giorno ${i + 1} di ${DAYS.length}</span><h2>${esc(d.t)}</h2><p>${fmtD(d.d)}</p></div></div>
   <div class="facts">${d.drive ? `<div><small>Guida</small><b>${esc(d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(luce(d).box.slice(0, 1))}</div>
   ${luceFrase(luce(d))}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   ${festaHTML(d, true)}${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}${finite ? '' : meteoSlot(i)}
   ${conNote ? noteHTML(i) : ''}
+  ${aBordoHTML(i)}
   ${d.stops.length ? `<ol class="adesso">${d.stops.map(riga).join('')}</ol>` : ''}
   ${!i && volo(d.stops[0]) && a < 2 ? `<details class="road tardi"><summary>Il volo è in ritardo?</summary><div class="rbody"><p>Avvisate ${d.stops[0].ritiro ? 'chi noleggia l\'auto e ' : ''}l'alloggio di stanotte${d.base ? `, ${prepA(d.base)} ${esc(d.base)}` : ''}: la sera possono chiudere.${d.stops.length > 1 ? ' Se si fa tardi andate dritti a dormire e saltate le altre tappe di oggi.' : ''}</p></div></details>` : ''}
   ${finite ? '' : pianoB(i, 'Qualcosa non va? C\'è un piano B')}
-  ${!d.base ? '' : casa?.x ? `<div class="stanotte"><span><small>Stanotte ${prepA(d.base)} ${esc(d.base)}</small><b>${esc(casa.x.nome)}</b>${[esc(casa.x.indirizzo), codiceHTML(casa.x)].filter(Boolean).map(t => `<small>${t}</small>`).join('')}</span><a class="btn sec" href="${esc(casaMaps(casa))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(casa.x.nome)}">Naviga</a></div>`
+  ${!d.base ? (d.notte ? `<div class="stanotte"><span><small>Stanotte</small><b>In viaggio</b></span></div>` : '') : casa?.x ? `<div class="stanotte"><span><small>Stanotte ${prepA(d.base)} ${esc(d.base)}</small><b>${esc(casa.x.nome)}</b>${[esc(casa.x.indirizzo), codiceHTML(casa.x)].filter(Boolean).map(t => `<small>${t}</small>`).join('')}</span><a class="btn sec" href="${esc(casaMaps(casa))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(casa.x.nome)}">Naviga</a></div>`
     : `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b>${casa ? salvaCasa(casa) : ''}</span><a class="btn sec" href="${gnav(d.ll, d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>`}
   ${conNote ? '' : scriviNota(i)}
   ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${noteDi(i + 1).map(x => `<div class="appunto"><p>${esc(x.testo)}</p></div>`).join('')}${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${!dopo && finite ? contoHTML('post') : ''}`;
@@ -795,7 +817,7 @@ async function calendarExport() {
   DAYS.forEach((d, i) => {
     const stops = d.stops.map(x => (x.h ? x.h + ' ' : '') + x.n).join('\n');
     L.push('BEGIN:VEVENT', `UID:${uid}-g${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(d.d), 'DTEND;VALUE=DATE:' + d8(next(d.d)),
-      'SUMMARY:' + txt(`${T.titolo} · G${i + 1} ${d.t}`), 'DESCRIPTION:' + txt(stops + (d.base ? `\nSi dorme ${prepA(d.base)} ${d.base}` : '')), ...(d.base ? ['LOCATION:' + txt([d.base, T.paese].filter(Boolean).join(', '))] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+      'SUMMARY:' + txt(`${T.titolo} · G${i + 1} ${d.t}`), 'DESCRIPTION:' + txt(stops + (d.base ? `\nSi dorme ${prepA(d.base)} ${d.base}` : d.notte ? '\nNotte ' + d.notte : '')), ...(d.base ? ['LOCATION:' + txt([d.base, T.paese].filter(Boolean).join(', '))] : []), 'TRANSP:TRANSPARENT', 'END:VEVENT');
     const r = d.rit;
     if (r && r.h) { const st = zoned(d.d, r.h, d.tz); L.push('BEGIN:VEVENT', `UID:${uid}-r${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART:' + utc(st), 'DTEND:' + utc(st + 15 * 6e4), 'SUMMARY:' + txt('Partenza: ' + d.t), 'DESCRIPTION:' + txt(r.dove || ''), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt('Partenza tra 30 minuti'), 'END:VALARM', 'END:VEVENT'); }
   });

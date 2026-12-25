@@ -118,6 +118,7 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 
 ## Last changes
 
+- 25 December 2026, night: **the app at night, during a trip** (chapter 6). At midnight "Oggi" and SOS jumped to the next day, so at 1 in the morning they showed the hotel of the next evening; with a landing at 2:30 the first day looked finished from the morning, and before a take-off at 2:00 the trip was "over". Now the day changes at 4, or when the flight has passed. With a night train the app says "In viaggio" for the night, and in the morning when it arrives. 12 new tests in `prova-pagine`.
 - 25 December 2026, night: the box **"Avete preso i voli?"** in Programma has the flight search too, for everybody and not only for who created the trip. With the search only inside day 1, a trip just opened showed no "Cerca i voli" at all: the days are closed.
 - 25 December 2026, night: **an honest price at first sight** (chapter 13, mailbox 62 and 68). The cost per day is rounded to 5 euros and not to 10, and the total is that figure times the days. What has no price is said next to the figure on the cards. A trip with something left out is compared with the budget by its exact cost: 11 trips change band, all upwards. On all 29,700 answers no one loses its only trip, and those without a trip go from 784 to 631.
 - 25 December 2026, night: **a saved trip on a weak signal opens in under 3 seconds, not 8** (chapter 15). The two speed tests passed only when run alone because they counted the clock: they count the processor now.
