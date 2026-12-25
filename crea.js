@@ -441,7 +441,7 @@ function conto(n) {
   const { o, route, D, r: rr } = prova, x = C.costo(route, o.days, D, rr.mese, n, R().costs), voi = n === 1 ? 'una persona' : n + ' persone';
   if (!x) return o.costo ? `<p class="small mute">Il costo per ${voi} è ancora da calcolare.</p>` : !route.budget_day_eur ? '' : `<p class="small mute">${n === 1 ? `Da soli si spende più di ${euro(route.budget_day_eur)} al giorno: ${route.vehicle === 'public' ? 'la camera non si divide' : 'l\'auto e la camera non si dividono'}.`
     : `In tutto circa ${euro(Math.round(route.budget_day_eur * route.days.length * n / 10) * 10)} per ${voi}, senza il volo.`}</p>`;
-  return `<p><b>${esc(x.giorno)}.</b> ${esc(x.tutto)}</p><dl class="costo">${x.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(x.nota)}</p>`;
+  return `<p><b>${esc(x.giorno)}.</b> ${esc(x.tutto)}</p>${x.fuori ? `<p>${esc(x.fuori)}</p>` : ''}<dl class="costo">${x.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(x.nota)}</p>`;
 }
 // In quanti e da dove si ricorda per la prossima volta
 const salvaChi = () => { try { localStorage.setItem(K_CHI, JSON.stringify(chi)); } catch (e) {} };
