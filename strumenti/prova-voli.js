@@ -238,6 +238,10 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   prova('  e le date: a cavallo di Capodanno, solo in certi mesi, solo quelle vicine alla visita', O.chiusure(nijo) === 'Chiuso il martedì a gennaio, luglio, agosto e dicembre; dal 26 dicembre al 3 gennaio' && O.chiusure(nijo, '2027-05-04') === '' && O.chiusure(nijo, '2027-07-06') === 'Chiuso il martedì' && O.chiusure(feste) === 'Chiuso il 24, il 25, il 31 dicembre e il 1° gennaio' && O.chiusure({ closed_dates: ['12-08/12-11'] }) === 'Chiuso dall\'8 all\'11 dicembre'
     && O.chiuso(nijo, '2027-01-02') === 'dal 26 dicembre al 3 gennaio' && O.chiuso(nijo, '2027-01-05') === 'il martedì' && O.chiuso(nijo, '2027-05-04') === null && O.chiuso(feste, '2027-12-25') === 'il 25 dicembre' && O.chiuso(feste, '2026-03-01') === 'il 1° marzo' && O.chiuso(feste, '2027-03-01') === null, [O.chiusure(nijo), O.chiusure(feste), O.chiuso(feste, '2026-03-01')]);
 
+  const nelMese = (m, n = 30) => Array.from({ length: n }, (_, i) => O.piu(`2027-${m}-01`, i));
+  prova('  senza la data, solo quello che può toccare il viaggio in quel mese', O.chiusure(feste, null, nelMese('05')) === '' && O.chiusure(feste, null, nelMese('12', 28)) === 'Chiuso il 24 e il 25 dicembre' && O.chiusure(nijo, null, nelMese('05')) === '' && O.chiusure(nijo, null, nelMese('07')) === 'Chiuso il martedì a gennaio, luglio, agosto e dicembre' && O.chiusure({ closed_days: [2] }, null, nelMese('05')) === 'Chiuso il martedì',
+    [O.chiusure(feste, null, nelMese('05')), O.chiusure(feste, null, nelMese('12', 28)), O.chiusure(nijo, null, nelMese('05')), O.chiusure(nijo, null, nelMese('07'))]);
+
   // ——— quello che non si sa: la scelta prudente ———
   const cieco = (id, cambia) => { const y = JSON.parse(JSON.stringify(caso(id, 7))); y.days.forEach(d => { d.tappe = d.programma.filter(t => t.b); }); cambia(y); return y; };
   x = cieco('hr-laghi-canyon', y => { delete y.D.dest.entry.border; }); prova('controllo passaporti non noto: si conta', fai(x, '10:00').volo.arrivo.fuori === '11:15', fai(x, '10:00').volo);

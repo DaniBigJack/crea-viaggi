@@ -15,9 +15,45 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
-Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7. `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026.
+Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7 (10 with the branch `claude/tenerife-bus`). `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026.
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
+
+## Tenerife without a car (branch `claude/tenerife-bus`, 25 December 2026)
+
+Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, all months, Tenerife only. Old places, rides and routes are the same, byte for byte in their content.
+
+| Route | Days | Effort | Nights | Cost per day, 1 / 2 / 4 people (April; July) |
+|---|---|---|---|---|
+| `es-bus-sud` | 5 | 1 | Los Cristianos 4 | 110 / 90 / 90; 130 / 90 / 90 |
+| `es-bus-nord` | 8 | 2 | La Laguna 4, Puerto de la Cruz 3 | 120 / 80 / 80; 130 / 90 / 90 |
+| `es-bus-isola` | 12 | 1 | Los Cristianos 3, Puerto 4, La Laguna 4 | 120 / 90 / 90; 140 / 90 / 90 |
+
+- **New:** 21 rides `es-bus-…`, 11 `hubs` (bus stops with short names), 3 places (`es-roques-ruleta`, `es-masca-guagua`: the same places as the ones for cars, with times and text for the bus; `es-punta-hidalgo`), `prices.local`, two lines of `good_to_know` tied to the new places, 2 missions, 1 chapter, 1 photo (public domain, 664 px wide: small).
+- **Timetables:** read one by one on titsa.com on 25 December 2026: 010, 015, 040, 050, 103, 110, 341, 342, 343, 345, 348, 352, 355, 363, 470, 473, 477, 673, 711. The texts say they are of December 2026. **Read them all again before summer 2027.**
+- **The Teide:** one bus up and one down a day, 342 from the south and 348 from the north. New find: line 341, a shuttle inside the park (12:15 and 13:15), joins the Roques and the cable car. All three together make both places possible in one day.
+- **Day card:** 10 euros for 24 hours, 50 for 7 days, "unlimited use on all bus lines and the tram". The page leaves out the Teide only for residents' passes and never names it for the tourist card: the text says to ask. With `local` at 10 euros a day the 8 and 12 day trips are counted a little too dear: the 7 day card costs less.
+- **Rides have `cost_eur` 0** and the note says they are in the day card: with the price of single tickets the ride would be paid twice, with `null` the list of things to check becomes twenty lines long.
+- **Climate:** the 8 and 12 day trips have the table of La Laguna (AEMET, 1981-2010). No AEMET table found for Puerto de la Cruz, which is warmer.
+- **Order of the days:** the second day can start late and the second-last ends by half past four, so every hour of landing and take-off works. 3,456 pairs of hours in January and July tried: always a trip, and never a stop far from where the last bus left people.
+- **Left out:** the gorge of Masca, the stars at night (no bus), Vilaflor, the Lunar Landscape, Punta de Teno (closed road). El Medano is only in the 12 day trip.
+
+**Uncertain, to check:**
+- The time when 341 and 342 pass at the Parador and at the cable car is not on the page: worked out from the length of the line. The text says it.
+- Price of single tickets, of the whale boats, of the pools of Punta del Hidalgo and of the visitor centre: not found.
+- Coordinates of Punta del Hidalgo (the lighthouse) and of the Parador stop: not on the pages read, placed by hand.
+- Shuttle 673 to Anaga started on 15 December 2026, its starting stop is provisional. The page says that places open every Monday for the next 14 days: `book_opens_days` 7, the careful choice.
+- **For the car routes too:** a councillor quoted by rtvc.es (11 December 2026) says that from 15 December the four trails from Cruz del Carmen need public transport and a booking on Tenerife ON. The pages of the two trails on tenerifeon.es still say free access without booking for visitors. The car routes `es-nord-verde` and `es-tenerife-tre-case` go there by car: not touched, to be decided.
+
+**Requests to the app chat:**
+1. The preview (`crea.js`, `passaggio`; also `strumenti/pagine.js`) writes "gratis" for a ride with `cost_eur` 0. For buses inside a day card it is not true: show `cost_note`, or "compreso nella tessera".
+2. The cost line says "Autobus e metro in città": here it is the whole island.
+3. The drawing `scogliere` has puffins: wrong for the Canaries. The new days use `nera`; the place `es-los-gigantes` still has it.
+4. With a night flight the app says "non sappiamo se a quell'ora ce n'è ancora uno". Here we know (040 until 21:40, 010 until 22:05, then 711), and it is written in the warning of the ride.
+
+**Checks**, with main `29e55a2` merged: `build.ps1` refuses nothing; `prova-componi` alone 180 of 180, `prova-abbina` 32 of 32, `prova-voli` 145 of 145, `prova-costi` 18 of 18, `prova-pagine` 57 of 57, `prova-google` 34 of 34, `prova-trasloco` 27 of 27, `prova-vecchi` 4 of 4, `prova-scambi` 16 of 16. The three trips at 390x844 in January, April, July and October: no page errors, nothing wider than the screen. The live map was not seen (its tiles are closed for this network), only the drawn one.
+
+**Searches with "Solo viaggi senza auto", June to September** (9,900 combinations of answers): 0% before both branches; 41.1% with the Tatra alone; 44.9% with the first version of these trips alone; 61.8% with both.
 
 ## Closing dates, the day before a holiday, prices of the north (25 December 2026)
 
