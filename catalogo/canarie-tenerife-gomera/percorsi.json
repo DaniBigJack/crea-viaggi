@@ -393,7 +393,7 @@
           "title": "Il mercato e il bosco",
           "art": "laurisilva",
           "base": "la-laguna",
-          "plan_b": "Con pioggia o nebbia si fa solo il centro visitatori di Cruz del Carmen, poi si torna tra i palazzi di La Laguna. Se i sentieri sono chiusi per vento o rischio di incendio si resta in città.",
+          "plan_b": "Con pioggia o nebbia si fa solo il centro visitatori di Cruz del Carmen, poi si torna tra i palazzi di La Laguna. Se i sentieri sono chiusi, o se non c'è posto sulla navetta, si resta in città.",
           "stops": [
             {
               "block": "es-santa-cruz",
@@ -719,7 +719,7 @@
           "title": "Il mercato, poi il bosco dei sensi",
           "art": "laurisilva",
           "base": "la-laguna",
-          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna.",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna. Si fa così anche se non c'è posto sulla navetta.",
           "stops": [
             { "block": "es-santa-cruz", "at": "09:00" },
             { "block": "es-anaga-sentidos", "at": "14:00" }
@@ -859,7 +859,7 @@
           "title": "Il mercato, poi il bosco dei sensi",
           "art": "laurisilva",
           "base": "la-laguna",
-          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna.",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna. Si fa così anche se non c'è posto sulla navetta.",
           "stops": [
             { "block": "es-santa-cruz", "at": "09:00" },
             { "block": "es-anaga-sentidos", "at": "14:00" }
@@ -1079,7 +1079,7 @@
     {
       "id": "es-bus-isola",
       "name": "Tutta Tenerife, senza guidare",
-      "text": "Dodici giorni e tre case, con calma: tre notti al sole di Los Cristianos, quattro a Puerto de la Cruz e quattro a La Laguna. Balene, vulcano, il Drago, Masca, il bosco e le piscine di mare, sempre in autobus. Le salite sono poche: dove serve un po' di fatica c'è sempre un'altra scelta.",
+      "text": "Undici giorni e tre case, con calma: tre notti al sole di Los Cristianos, quattro a Puerto de la Cruz e tre a La Laguna. Balene, vulcano, il Drago, Masca, il bosco e le piscine di lava, sempre in autobus. Le salite sono poche: dove serve un po' di fatica c'è sempre un'altra scelta.",
       "photo": "puerto-de-la-cruz",
       "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       "difficulty": 1,
@@ -1206,16 +1206,6 @@
             { "link": "es-bus-laguna-anaga", "at": "09:15" },
             { "block": "es-anaga-sentidos", "at": "10:00" },
             { "link": "es-bus-anaga-laguna", "at": "11:55" }
-          ]
-        },
-        {
-          "title": "Piscine di mare e un faro bianco",
-          "art": "nera",
-          "base": "la-laguna",
-          "stops": [
-            { "link": "es-bus-laguna-hidalgo", "at": "10:00" },
-            { "block": "es-punta-hidalgo", "at": "11:00" },
-            { "link": "es-bus-laguna-hidalgo", "at": "14:50", "back": true }
           ]
         },
         {

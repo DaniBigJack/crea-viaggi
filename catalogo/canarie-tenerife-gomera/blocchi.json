@@ -906,7 +906,8 @@
       "cost_eur": 0,
       "optional": false,
       "weather": true,
-      "warning": "Il centro visitatori chiude il 24, 25 e 31 dicembre, l'1 e il 6 gennaio. Con la nebbia il terreno è umido e si scivola. Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si guarda tenerifeon.es.",
+      "book_opens_days": 7,
+      "warning": "Dal 15 dicembre 2026 il governo dell'isola chiede di arrivare a questo sentiero in autobus e con una prenotazione su tenerifeon.es; la pagina del sentiero parla ancora di accesso libero, quindi si controlla prima. Chi ha l'auto la lascia a La Laguna, dove parte la navetta 673: si prenotano andata e ritorno, 1,45 € a corsa. Il centro visitatori chiude il 24, 25 e 31 dicembre, l'1 e il 6 gennaio. Con la nebbia il terreno è umido e si scivola. Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si guarda tenerifeon.es.",
       "walk": {
         "km": 1,
         "up_m": 68,
@@ -922,12 +923,14 @@
       "chapter": "anaga-sentidos",
       "level": "researched",
       "sources": [
+        "https://diariodeavisos.elespanol.com/2026/12/nueva-guagua-lanzadera-de-anaga-entra-en-funcionamiento/",
+        "https://www.tenerifeon.es/itinerarios/traslados-en-guagua-para-senderos/lanzadera-la-laguna-anaga",
         "https://www.tenerifeon.es/itinerarios/sendero/sendero-de-los-sentidos-2-dejate-sorprender",
         "https://www.tenerifeon.es/equipamientos/centro-de-visitantes/centro-de-visitantes-cruz-del-carmen-parque-rural-de-anaga",
         "https://www.tenerifeon.es/images/Documentos/Alertas_image_20260925_154501_pdf.pdf",
         "https://www.tenerifeon.es/alertas"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "es-anaga-enigmi",
@@ -959,7 +962,8 @@
       "cost_eur": 0,
       "optional": false,
       "weather": true,
-      "warning": "Con pioggia o nebbia si scivola: servono scarpe con una buona suola. Con maltempo o alto rischio di incendio il sentiero può chiudere: si guarda tenerifeon.es. I posti auto sono pochi; da La Laguna c'è anche una navetta, la 673, da prenotare lì sia per l'andata sia per il ritorno.",
+      "book_opens_days": 7,
+      "warning": "Dal 15 dicembre 2026 il governo dell'isola chiede di arrivare a questo sentiero in autobus e con una prenotazione su tenerifeon.es; la pagina del sentiero parla ancora di accesso libero, quindi si controlla prima. Chi ha l'auto la lascia a La Laguna, dove parte la navetta 673: si prenotano andata e ritorno, 1,45 € a corsa. Con pioggia o nebbia si scivola: servono scarpe con una buona suola. Con maltempo o alto rischio di incendio il sentiero può chiudere.",
       "walk": {
         "km": 4.8,
         "up_m": 233,
@@ -975,12 +979,14 @@
       "chapter": "anaga-enigmi",
       "level": "researched",
       "sources": [
+        "https://diariodeavisos.elespanol.com/2026/12/nueva-guagua-lanzadera-de-anaga-entra-en-funcionamiento/",
+        "https://www.tenerifeon.es/itinerarios/traslados-en-guagua-para-senderos/lanzadera-la-laguna-anaga",
         "https://www.tenerifeon.es/itinerarios/sendero/pran-2-bosque-de-los-enigmas",
         "https://www.tenerifeon.es/noticias/tenerife-on-incorpora-las-reservas-para-la-nueva-lanzadera-entre-la-laguna-y-anaga",
         "https://www.tenerifeon.es/images/Documentos/Alertas_image_20260925_154501_pdf.pdf",
         "https://www.tenerifeon.es/alertas"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "es-san-sebastian",
