@@ -15,17 +15,20 @@
         3
       ],
       "weather": false,
-      "cost_eur": null,
-      "cost_note": "Prezzo a bordo: non trovato su una pagina ufficiale.",
+      "cost_eur": 8,
+      "cost_note": "Circa 8 € a persona, a bordo e con carta.",
       "book_ahead": false,
       "operator": "Airport Express",
       "text": "In inverno l'Airport Express collega l'aeroporto, il villaggio di Babbo Natale e la città. Il biglietto si compra a bordo, senza prenotare. In alternativa c'è il taxi.",
       "warning": "Gli orari cambiano con la stagione e nelle feste: si guardano su airportbus.fi prima del volo, e se non c'è una corsa si prende il taxi. La mezz'ora è una nostra stima.",
       "sources": [
         "https://www.finavia.fi/en/airports/rovaniemi/parking-access/public-transport",
-        "https://www.visitrovaniemi.fi/public-transportation/"
+        "https://www.visitrovaniemi.fi/public-transportation/",
+        "https://www.meganstarr.com/rovaniemi-airport-to-the-city/",
+        "https://rovaniemi.tours/travel-costs-explained",
+        "https://visitfinland.com/fr/product/34243b3c-10a1-4857-a004-e48d6bf30977/airport-express"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "fi-ivalo-saariselka",
@@ -74,17 +77,19 @@
         12
       ],
       "weather": false,
-      "cost_eur": null,
-      "cost_note": "Prezzo da vedere quando si sceglie la corsa: non trovato su una pagina aperta.",
+      "cost_eur": 44,
+      "cost_note": "Circa 44 € a persona, dalle guide: il prezzo cambia con il giorno e la corsa. Quello vero si vede quando si prenota.",
       "book_ahead": true,
       "operator": "Eskelinen e altri",
       "text": "Un viaggio di 260 chilometri verso nord, tra boschi e colline. Nell'inverno 2026/2027 ci sono partenze verso le 8:00, le 11:20, le 11:45 e le 17:15, con compagnie diverse. Il bus parte dalla stazione dei treni o da quella dei bus e ferma vicino agli alberghi di Saariselkä.",
       "warning": "Con neve forte può arrivare tardi. Orario, stazione e biglietto si controllano il giorno prima, e si arriva 15 minuti in anticipo. Non abbiamo trovato gli orari del 24, 25, 26 e 31 dicembre, del 1° e del 6 gennaio: possono cambiare. Chi perde la corsa delle 11:20 guarda quella dopo.",
       "sources": [
         "https://www.eskelisen.fi/en/rovaniemi-saariselka-bus/",
-        "https://laplandnorth.fi/en/how-to-get-here/"
+        "https://laplandnorth.fi/en/how-to-get-here/",
+        "https://laplandtripplanner.com/lapland-costs-budget-guide/",
+        "https://viatovia.com/blog/rovaniemi-airport-to-saariselka"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "fi-inari-saariselka",
@@ -108,8 +113,8 @@
         12
       ],
       "weather": false,
-      "cost_eur": null,
-      "cost_note": "Prezzo da chiedere: non trovato.",
+      "cost_eur": 95,
+      "cost_note": "95 € a persona in due: è un'auto privata, da 190 € in tutto. Chi viaggia da solo paga 190 €.",
       "book_ahead": true,
       "text": "Sono 75 chilometri, con Ivalo a metà strada. Il modo più sicuro è un taxi o un trasferimento prenotato: Ilmari Slant (sales@ilmarislantky.com), Inarin Taksipalvelu (+358 400 982 477) o Taksi Saariselkä (+358 100 84669). Passano anche bus di linea, ma non abbiamo trovato orari certi. Lo Ski Bus la fa solo in otto sabati, dal 27 febbraio al 17 aprile 2027 (15 €).",
       "warning": "Si prenota, e si chiede il prezzo, prima di pagare gli alberghi: senza prenotazione si rischia di non trovare niente. L'ora del programma è solo un'idea. Con neve forte ci vuole di più.",
@@ -119,9 +124,11 @@
         "https://siida.fi/en/visitors/arriving-at-siida/",
         "https://www.inari.fi/fi/matkailu/liikenneyhteydet.html",
         "https://www.inari.fi/en/for-travellers-2/how-to-get-here.html",
-        "https://www.inari.fi/media/skibus-aikataulu-a3_2026_2027.pdf"
+        "https://www.inari.fi/media/skibus-aikataulu-a3_2026_2027.pdf",
+        "https://ilmarislantky.com/services/",
+        "https://taxikuukkeli.fi/"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "fi-ivalo-inari",
@@ -145,8 +152,8 @@
         12
       ],
       "weather": false,
-      "cost_eur": null,
-      "cost_note": "Prezzo da chiedere quando si prenota: non trovato su una pagina ufficiale.",
+      "cost_eur": 40,
+      "cost_note": "40 € a persona per l'inverno 2026/2027, prenotando almeno 24 ore prima. La sera tardi può costare di più.",
       "book_ahead": true,
       "operator": "Ilmari Slant, su richiesta",
       "text": "Circa 50 minuti di strada dall'aeroporto di Ivalo al villaggio. Il trasferimento parte su richiesta: si prenota almeno 24 ore prima (sales@ilmarislantky.com, +358 40 125 7106), dicendo il numero del volo. In alternativa c'è il taxi, che si può prenotare prima.",
@@ -155,9 +162,12 @@
         "https://www.finavia.fi/en/airports/ivalo/parking-access/public-transport",
         "https://laplandnorth.fi/en/company/ilmari-slant-ky/",
         "https://laplandnorth.fi/en/how-to-get-here/",
-        "https://www.luontoon.fi/en/destinations/inari-hiking-area/directions/public-transport"
+        "https://www.luontoon.fi/en/destinations/inari-hiking-area/directions/public-transport",
+        "https://ilmarislantky.com/services/",
+        "https://northernpolar.com/guides/ivalo-airport/",
+        "https://visitinari.fi/airport-shuttle"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "fi-bus-kittila-akaslompolo",
