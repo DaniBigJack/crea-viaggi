@@ -16,8 +16,17 @@
   const fasciaBudget = (eur, R) => eur == null ? null : fascia(eur, R.budget_day_eur);          // 0 basso, 1 medio, 2 alto
   const fasciaClima = (tmax, R) => fascia(tmax, R.tmax_c, true);                                // 0 freddo, 1 mite, 2 caldo
 
-  // Tolta una tappa, andata e ritorno possono restare attaccati: allora non servono più
-  const senzaGiriAVuoto = L => L.reduce((a, x) => { const p = a[a.length - 1]; if (x.l && p?.l === x.l && p.back !== x.back) a.pop(); else a.push(x); return a; }, []);
+  // Il programma di un giorno con le sole tappe che vanno bene a tiene(). Tolta una tappa, le corse che portavano solo lì non servono più: via tutto il giro che torna da dove è partito, anche se il ritorno è un'altra corsa.
+  // Un giro che il catalogo scrive senza visite resta
+  function tieni(L, tiene) {
+    const capi = x => x.back ? [x.l.to, x.l.from] : [x.l.from, x.l.to], a = []; let tolta = 0;   // tolta: quante cose c'erano prima dell'ultima tappa tolta
+    for (const x of L) {
+      if (x.b && !tiene(x)) { tolta = a.length; continue; }
+      const k = x.l ? a.findIndex((y, i) => i < tolta && y.l && capi(y)[0] === capi(x)[1] && a.slice(i).every(z => z.l)) : -1;
+      if (k < 0) a.push(x); else a.length = tolta = k;
+    }
+    return a;
+  }
 
   // "Treno da Tokyo a Kyoto"
   const MEZZI = { train: 'Treno', bus: 'Autobus', ferry: 'Traghetto', boat: 'Battello', flight: 'Volo', transfer: 'Trasferimento', cable_car: 'Funivia' };
@@ -67,14 +76,13 @@
     let fuori = 0;
     if (!comunque && route.days.some(d => d.stops.some(s => s.link && !D.links[s.link].months.includes(r.mese)))) return null;   // un traghetto o un treno fermo non si può togliere
     // programma = luoghi { b } e passaggi { l } in ordine; tappe = solo i luoghi
-    const days = route.days.map(d => senzaGiriAVuoto(d.stops.map(s => s.link ? { l: D.links[s.link], at: s.at, back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block], at: s.at }).filter(({ l, b }) => {
-      if (l) return true;
+    const days = route.days.map(d => tieni(d.stops.map(s => s.link ? { l: D.links[s.link], at: s.at, back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block], at: s.at }), ({ b }) => {
       const mese = b.months.includes(r.mese), facile = b.difficulty <= r.fatica;
       if (mese && (facile || comunque || (b.optional && b.alternative))) return true;
       tolte.push({ b, perche: mese ? 'fatica' : 'mese' });
       if (!b.optional) fuori++;
       return false;
-    }))).map((programma, i) => {
+    })).map((programma, i) => {
       const d = route.days[i], via = tolte.filter(t => d.stops.some(s => s.block === t.b.id)).map(t => t.b);
       // Il piano B parla delle tappe del giorno: se quella delicata è stata tolta non serve più
       return { ...d, programma, tappe: programma.filter(x => x.b), via, plan_b: !via.length || programma.some(x => (x.b || x.l).weather) ? d.plan_b : undefined };
@@ -246,6 +254,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, figure };
+  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

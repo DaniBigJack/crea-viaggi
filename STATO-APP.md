@@ -102,7 +102,8 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 - `is-ring-road`, day 1: with Víðgelmir it drives more than 4 hours from Keflavík, and on a landing day the app allows 3, so with flight times the cave is always left out. A shorter day 1, or the cave elsewhere, if you see a way.
 - **After new or changed photos:** `python strumenti/foto-leggere.py`, then `build.ps1`, and publish `foto/` too.
 - `every_min` on a ride, minutes between two rides (proposed to the overview chat on 25 December 2026, the app already reads it): waiting for the format and the validator.
-- An early landing leaves the first day empty, while stops that no longer fit on the last day go to days that are already full: `ritorno()` in `voli.js` never puts them on day 1 (`j > 0`).
+- On 48 of the 70 routes and variants of 25 December 2026 the last day has no visit, so an early landing still leaves the first day empty: one light place near the first bed would fill it (mailbox, message 72).
+- In `FORMATO.md`, "Flights", line "Return": a visit can also move to the first day, when they land early. `car_free` counts there too, not only for «Su misura».
 - How to get to Jørpeland from Stavanger without a car: the only bed near an airport that `to_town` does not reach.
 - An optional `name` in a variant, for routes whose name says the direction. The app already reads it.
 - `lapponia-finlandese`, suitcase: "Costume" speaks of the smoke sauna of Kiilopää, where no trip online goes yet: `blocks` would show it only when one does.
@@ -110,6 +111,8 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 ## Last changes
 
 - 25 December 2026, night: **the days have a real photo** in the list of the trip, of a place of that day, the same before and after creating it (chapter 6). Before: 74 days of 531 had a drawing already used in the same trip, and some drawings did not match the title. Arrivals and returns keep the drawing.
+- 25 December 2026, evening: **no more rides to nowhere** (chapter 4). In `pl-cracovia-a-piedi`, landing at 23:00 with a take-off at 7:00 or 9:00, the salt mine was lost but both trains to Wieliczka stayed. The same for old trips whose visits the catalogue no longer offers (taxis of the Tatra valleys and of Phaistos). Without a car, a closed place is no longer moved to a day without the bus that goes there: the app says it is closed.
+- 25 December 2026, evening: **who lands early sees on the first day the visits that the last day loses** (chapter 4), after the hotel and 45 minutes for the luggage. 12 trips of 69 change; no trip loses a visit it kept before. The numbers are in the mailbox, message 72.
 - 25 December 2026, afternoon: **the button "Vedi su Booking.com" is ready and switched off** (`BOOKING.md`). Nothing changes for who uses the app. Two tests prove that it cannot be seen or reached while it is off, or on without a number; a third one tries it with a made-up number, without leaving the computer. The browser of `prova-pagine` can no longer reach anything outside.
 - 25 December 2026: the app reads `every_min` on a ride, for buses that run often: who is late takes the next one, and the flight is no longer refused (chapter 4). Without the key the hour is held as before, but the message speaks of the bus or train and not of a ferry. No ride has the key yet: format first.
 - 25 December 2026, night: **a saved hotel can be sent to travel companions** (chapter 8): a message, and a link that shows it on the other phone and saves it after a yes. Four sentences of the privacy page changed.

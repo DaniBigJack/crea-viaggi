@@ -155,7 +155,8 @@ const badgeSVG = (b, size = 56) => `<svg viewBox="0 0 48 48" width="${size}" hei
 // articolo davanti a un numero: "gli 8", "gli 11", "i 17"
 function routeURL(i) {
   const d = DAYS[i], from = i ? DAYS[i - 1].ll : d.stops[0].ll, to = d.base ? d.ll : d.stops[d.stops.length - 1].ll;
-  const wp = d.stops.filter(s => s.c !== 'volo').map(s => s.ll).filter(ll => ll.join() !== from.join() && ll.join() !== to.join()).slice(0, 8);
+  const L = d.stops.filter(s => s.c !== 'volo').map(s => s.ll), tra = L => L.filter(ll => ll.join() !== from.join() && ll.join() !== to.join()), k = d.bagagli;   // k: prima di quale tappa si passa dall'albergo
+  const wp = (k == null ? tra(L) : [...tra(L.slice(0, k)), to, ...tra(L.slice(k))]).slice(0, 8);
   return `https://www.google.com/maps/dir/?api=1&origin=${from.join(',')}&destination=${to.join(',')}${wp.length ? '&waypoints=' + wp.map(l => l.join(',')).join('%7C') : ''}&travelmode=driving`;
 }
 const cover = (d, cls = 'cover') => d.art && window.ART ? `<div class="${cls}" aria-hidden="true">${ART.card(d.art)}</div>` : '';

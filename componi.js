@@ -76,7 +76,8 @@
     return giorni.map((d, i) => {
       g = { modo: d.vehicle || route.vehicle, min: 0, km: 0 };
       if (g.modo !== prima) auto = null; prima = g.modo;
-      for (const x of d.programma) {
+      for (const [k, x] of d.programma.entries()) {
+        if (d.bagagli === k) vai(d.base);   // si lasciano i bagagli prima di cominciare (voli.js)
         if (x.b) { vai(x.b.id); continue; }
         if (x.auto) { if (x.auto === 'ritiro') pos = x.porto; else { vai(x.porto); resa = true; } continue; }   // l'auto si ritira la mattina dopo o si riconsegna la sera prima (voli.js)
         const [a, z] = x.back ? [x.l.to, x.l.from] : [x.l.from, x.l.to];
@@ -239,7 +240,8 @@
     // Chi atterra la mattina presto ha ore libere prima della camera e della prima visita: si dice, invece di lasciare un buco nel programma
     const minuti = h => h.split(':').reduce((x, y) => x * 60 + +y, 0);
     const libero = (d, stessoGiorno) => { const fuori = minuti(VA.fuori), prima = d.tappe[0], h = prima?.at && minuti(prima.at);
-      return !stessoGiorno || !d.base || fuori > 720 || minuti(VA.ora) > fuori || prima && (h == null || h - fuori < 300) ? '' : ` ${prima ? `Poi il programma è libero fino alle ${prima.at}` : 'Poi la giornata è libera'}: chiedete all'alloggio se potete lasciare i bagagli prima dell'ora d'ingresso.`; };
+      const presto = stessoGiorno && d.base && fuori <= 720 && minuti(VA.ora) <= fuori, buco = !prima || h != null && h - fuori >= 300;
+      return !presto || !buco && !VA.bagagli ? '' : ` ${!prima ? 'Poi la giornata è libera' : buco ? `Poi il programma è libero fino alle ${prima.at}` : 'Prima di cominciare si passa dall\'albergo'}: chiedete all'alloggio se potete lasciare i bagagli prima dell'ora d'ingresso.`; };
     const days = a.days.map((d, i) => {
       const m = mese(giorno(i)), fermo = x => !(x.b || x.l).months.includes(m);
       const stops = d.programma.map(x => x.auto ? noleggio(x, D, D.bases[d.base]) : (x.b ? tappa : passaggio)(x, D, fermo(x), giorno(i))), g = G[i];
@@ -255,7 +257,7 @@
         d: giorno(i), ...(() => { const tz = O.fuso(D, d.base || route.airport_out || route.airport); return tz ? { tz } : {}; })(), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
         drive: guidaTesto(g.h), km: Math.round(g.km),
         ...(g.modo === 'public' ? { piedi: true } : {}), strada: g.modo !== 'public' && !d.programma.some(x => x.l), notte: !base && i < N - 1 ? 'in viaggio' : undefined,
-        stops, b: d.plan_b, ...(d.programma.some(x => (x.b || x.l)?.weather) ? { meteo: true } : {}), lungo: d.over_limit, sap: sap[i]
+        stops, b: d.plan_b, ...(d.programma.some(x => (x.b || x.l)?.weather) ? { meteo: true } : {}), lungo: d.over_limit, ...(d.bagagli != null ? { bagagli: d.bagagli } : {}), sap: sap[i]
       };
     });
     // Quello che non va più bene, perché il catalogo è stato corretto dopo la creazione del viaggio. Per un viaggio appena creato non c'è mai niente: la data è già passata da problema()

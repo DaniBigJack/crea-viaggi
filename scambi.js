@@ -35,9 +35,10 @@
   const COMUNI = new Set('cascata cascate spiaggia spiagge monte monti lago laghi canyon parco citta centro vecchia vecchio grotta grotte isola isole valle gole museo tempio castello porto strada giro punta capo nazionale sentiero villaggio paese terme fiume ponte chiesa'.split(' '));
   const parole = s => piano(s).split(/[^a-z0-9]+/).filter(w => w.length > 3 && !COMUNI.has(w));
   // Il testo fa il nome del luogo: una parola del nome, o il nome intero prima della virgola (così si trova anche «Å»)
-  function nomina(testo, b) {
-    const t = new Set(parole(testo));
-    if (parole(b.name).some(w => t.has(w))) return true;
+  // altri: i luoghi di cui quel testo parla di sicuro. Una parola che è anche nel loro nome («la cattedrale») è loro
+  function nomina(testo, b, altri = []) {
+    const t = new Set(parole(testo)), loro = new Set(altri.flatMap(x => radici(x.name)));
+    if (parole(b.name).some(w => t.has(w) && !radici(w).some(r => loro.has(r)))) return true;
     const nome = b.name.split(/[,:(]/)[0].trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return new RegExp('(^|[^\\p{L}])' + nome + '($|[^\\p{L}])', 'u').test(testo || '');
   }
@@ -173,6 +174,6 @@
   // Il percorso di un viaggio creato, con i cambi salvati ("id~id"). Se il catalogo è cambiato e un cambio non regge più, quella tappa torna com'era
   const scambiato = (route, D, v, tempi, regole) => v.scambi ? applica(route, D, v.r, tempi, regole, v.scambi.split('~')).route : route;
 
-  const api = { GUSTI, MASSIMI, opzioni, gusti, scegli, applica, scambiato };
+  const api = { GUSTI, MASSIMI, nomina, opzioni, gusti, scegli, applica, scambiato };
   if (typeof module === 'object') module.exports = api; else root.Scambi = api;
 })(this);
