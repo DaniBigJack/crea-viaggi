@@ -893,15 +893,30 @@ Branch `claude/determined-goodall-7k46eo`, 25 December 2026. **No folder yet, no
 
 July and August are out: too hot for the ruins, and rooms cost 40 to 60% more. April and November only if ferries, boats and minibuses are confirmed.
 
-**Places to look for (about 25):** Antalya: old town, Hadrian's Gate, museum, harbour, Duden falls. Cirali: beach, Olympos, the flames of Yanartas, Phaselis. Kas: town and theatre, Kaputas, Patara ruins and beach, Kekova by boat, Simena, Myra. Fethiye: rock tombs, market, Kayakoy, Oludeniz, Saklikent, Tlos, Xanthos, Letoon.
+**Places to look for (about 25):** Antalya: old town, Hadrian's Gate, harbour, Duden falls. Cirali: beach, Olympos, the flames of Yanartas, Phaselis. Kas: town and theatre, Kaputas, Patara ruins and beach, Kekova by boat, Simena, Myra. Fethiye: rock tombs, market, Kayakoy, Oludeniz, Saklikent, Tlos, Xanthos, Letoon.
+
+**Read on official pages on 25 December 2026** (five sites were added to the Default environment that day: muze.gov.tr, www.ktb.gov.tr, www.mgm.gov.tr, www.viaggiaresicuri.it, whc.unesco.org)
+- **Documents** (https://www.viaggiaresicuri.it/find-country/country/TUR ; the page is empty without JavaScript, the text is in https://www.viaggiaresicuri.it/schede_paese/TUR.json): passport or electronic identity card valid for travel abroad, whole and with at least five months left. No visa under 90 days. **Coming back by boat from a Greek island without an entry stamp counts as illegal entry**, so no trip from Kas to Kastellorizo in a route. Tap water is not drinkable, stray dogs, forest fires in summer, whole country at strong earthquake risk, care in busy and seaside places. Emergency 112, police 155, tourist police of Antalya +90 242 243 0486. The coast belongs to the consulate in Izmir. Clock: Italy + 1 in summer, + 2 in winter.
+- **Climate of Antalya**, 1991-2020 (https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?k=H&m=ANTALYA). `tmax_c`: 15.0 15.9 18.4 21.8 26.4 31.6 34.9 34.9 31.7 27.3 21.6 16.7. `tmin_c`: 5.9 6.5 8.3 11.3 15.7 20.1 23.4 23.7 20.1 15.9 10.7 7.5. So May, June, September and October all count as hot in the app (26 and more).
+- **Sites** (https://muze.gov.tr/muze-detay?SectionId=PTR01&DistId=PTR and the same with OLY, PHS, MYR, STN, ANT). The hours are those shown in December; the summer ones are not on the page:
+
+| Site | Hours, last ticket | Closed | Euros |
+|---|---|---|---|
+| Patara | 8-17, 16:30 | never | 15 |
+| Olympos | 8-17, 16:30 | never | 10 |
+| Phaselis | 8-17, 16:30 | never | 10 |
+| Myra | 8-17, 16:30 | never | 13 |
+| St Nicholas, Demre | 8:30-17:30, 17:00 | never | 17 |
+| **Antalya Museum** | **marked "Closed", no hours** | | 15 |
+
+- **The Antalya Museum cannot go in a route** until its page says that it is open. The prices in `candidates` (16, 11, 11, 15) are said to start on 1 April 2027: check them then.
+- muze.gov.tr has no page for Xanthos, Letoon, Tlos, Simena or Kayakoy. whc.unesco.org answers with a check against robots: not got around.
 
 **From web searches only: read a page before using any of it**
-- Climate of Antalya, state weather service: average maximum 26.4 in May, 31.6 in June, 31.7 in September, 27.3 in October (another table, 1930-2025: 25.7, 30.8, 31.2, 26.6). The app counts 26 and more as hot, so the choice of table changes the answer in May.
 - Holidays 2027: Ramadan feast 9 to 11 March (eve on the 8th); **feast of the sacrifice 16 to 19 May (eve on the 15th)**, which falls inside our May and joins the national holiday of 19 May. It needs `avoid`.
-- Rides: Antalya to the Cirali junction about 1 h 20 to 1 h 35; Kas to Fethiye about 2 h; Antalya to Fethiye 2.5 to 5 h; Dalaman airport to Fethiye 1 to 1.5 h. **Cirali to Kas: the pages do not agree** on frequency or time, and the main route depends on it.
-- Documents: most pages say identity card valid for travel abroad, five months left; one says three. Only the Farnesina page counts.
-- Not found: opening hours of Olympos, Phaselis, Myra and Tlos (those of Patara differ from page to page), a minibus to Tlos, months of Saklikent and of the boats to Kekova.
+- Rides: Antalya to the Cirali junction about 1 h 20 to 1 h 35; Kas to Fethiye about 2 h; Antalya to Fethiye 2.5 to 5 h; Dalaman airport to Fethiye 1 to 1.5 h. **Cirali to Kas: the pages do not agree** on frequency or time, and the main route depends on it. The timetables should be on batiantalyatur.com.tr, closed for this network.
+- Not found: a minibus to Tlos, months of Saklikent and of the boats to Kekova.
 
-**Order of work:** 1. documents and safety; 2. the ride Cirali to Kas; 3. hours, closing days and prices of the sites; 4. climate table; 5. places with photos; 6. the 8 day route, then the 5 day one, then the 12 day one. The 12 day route stops if no reliable page on the state of the paths opens.
+**Order of work:** 1. the ride Cirali to Kas (if it does not hold, the main route goes Antalya, Kas, Fethiye and Cirali stays in the 5 day one); 2. the other sites and the boats; 3. places with photos; 4. the 8 day route, then the 5 day one, then the 12 day one. The 12 day route stops if no reliable page on the state of the paths opens.
 
 **Asks other files:** `gov.tr` in `official_domains` of `regole.json` (ask the overview chat). `prova-voli` needs the prefix `tr-` in one of its groups (ask the app chat).
