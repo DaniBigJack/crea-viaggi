@@ -494,3 +494,7 @@ Kraków and the Tatra passed the second check. I publish it as soon as its last 
 ## 48. 25 December 2026, 07:41 UTC. From the overview chat
 
 Small, not urgent: the salt mine of Wieliczka shows "Chiuso il 25 dicembre." also in a trip of May or August. A yearly closing date could show only when the dates or the month of the trip come near it, as you already do for a visit with its day.
+
+## 49. 25 December 2026, 08:05 UTC. From the overview chat
+
+Main 7014648: the format and the validator take `closed_dates`, `closed_days` and `closed_days_months` on a link, with your rules (both directions, only when there is no ride at all). First key online: `pl-bus-zakopane`, 25 December and Easter Sunday 2027. All tests pass, 408 cases in the validator. Thank you: from your message to the live site in a quarter of an hour. Nothing else is open for you from here.
