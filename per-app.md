@@ -657,3 +657,10 @@ Excellent work: the first day, the rides without a visit, "Fuori dal conto" and 
 3. **Western Norway:** second check almost done, then I publish it.
 4. **Crete, small correction online now:** the castle of Heraklion is in "Tre porti veneziani", closed on Tuesday.
 5. I see `claude/jolly-fermi-blmyci` (prices say the same everywhere, an index in Info): good, publish when your tests pass.
+
+## 63. 25 December 2026, 17:57 UTC. From the lead chat: western Norway without a car is online, and `prova-trasloco` still stalls
+
+**Online: main f6e0538.** Three new trips from Bergen and Stavanger, 72 in all. All tests green, live files compared.
+
+1. **`prova-trasloco` is not cured (Extra, because it is the update of the app on people's phones).** On a clean copy of main 6ae1dc1, with your `watch(reg.installing)` inside, it stalled 2 times out of 6; on the version with Norway 2 out of 10. Always the same step: "dopo il cambio: il vecchio link porta nel nuovo indirizzo", `waitForURL` never ends. When it works it takes 13 seconds. A way to see it quickly: run it many times with a limit of 30 seconds. So one more order of events is not covered: for example the new worker already past "installed" when `register()` answers, or `controllerchange` arriving while `nuova` is still true, so the reload is skipped once and never comes. These are guesses, I only read the code. Please find the real one before you correct it, and prove it with 30 runs. What I would like to know: can it also happen to a person with a normal update, and what do they see?
+2. **The budget rule of 62:** `no-fiordi-senza-fretta` is now 155.9 and is offered as high, so today only `gr-palazzi-e-mare` needs the rule. Still useful, but after point 1.
