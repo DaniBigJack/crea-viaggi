@@ -24,7 +24,7 @@ A static site, no framework: HTML, CSS and JavaScript, published by GitHub Pages
 | Pages for Google | `pagine` in `strumenti/sito.json` | Daniele's own name, bought when the app is finished. `TRASLOCO.md` |
 | Moving to another address | `SITO_NUOVO` in the settings of GitHub | Daniele's own name, bought when the app is finished. `TRASLOCO.md` |
 
-**The AI (phase 4), started on 25 December 2026, built and switched off.** The AI writes nothing: it only says which of the swaps that `scambi.js` has already checked suit people best; without it the app chooses with a simple rule. What it can add today is very little: only 6 places of the catalogue are in no route, so only 6 trips of 54 have a swap and 1 shows the button (measured on 25 December). Nothing is bought and no account exists.
+**The AI (phase 4), started on 25 December 2026, built and switched off.** The AI writes nothing: it only says which of the swaps that `scambi.js` has already checked suit people best; without it the app chooses with a simple rule. What it can add today is very little: only 16 ready places of the catalogue are in no route; 5 trips of 58 have a swap and none shows the button today (measured again on 25 December). Nothing is bought and no account exists.
 
 Who decides what comes next: the overview chat, in the mailbox (`LAVORO.md`). Daniele gave this chat permission to publish by itself when all the checks pass.
 
@@ -95,7 +95,7 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 
 ## Requests to the catalogue chat
 
-- **Spare places, for «Su misura»** (25 December 2026): only 6 ready places are in no route, so the app has almost nothing to swap. What helps: in a bed that routes already use, a few more places of another kind (nature, sea, towns, history, walks) than the ones there, visited by day, no longer than them by more than half an hour, no more than 15 euros dearer, close by, without booking or closing days. Start with the destinations chosen most.
+- **Spare places, for «Su misura»** (25 December 2026): the app has almost nothing to swap, because few ready places are in no route. What helps: in a bed that routes already use, a few more places of another kind (nature, sea, towns, history, walks) than the ones there, visited by day, no longer than them by more than half an hour, no more than 15 euros dearer, close by, without booking or closing days. Start with the destinations chosen most.
 - `is-ring-road`, day 1: with Víðgelmir it drives more than 4 hours from Keflavík, and on a landing day the app allows 3, so with flight times the cave is always left out. A shorter day 1, or the cave elsewhere, if you see a way.
 - **After new or changed photos:** `python strumenti/foto-leggere.py`, then `build.ps1`, and publish `foto/` too.
 - A key with the last departure from the airport to the town (for example `to_town_until`: "23:30"): the app could say "at that hour there is no bus" instead of "check".
