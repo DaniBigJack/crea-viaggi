@@ -292,9 +292,15 @@
     // Le temperature di solito, per la valigia: solo se si dorme dove sono state misurate, altrimenti direbbero il tempo di un altro posto
     const cl = A.clima(route, D), dove = cl.base && days.some(d => d.base === D.bases[cl.base]?.name) && D.bases[cl.base].name;
     const gradi = n => String(Math.round(n)).replace('-', '−'), tempo = dove && `${Maiu(A.prepA(dove))} ${dove} di solito ci sono ${[...mesi].map((m, i) => `${gradi(cl.tmax_c[m - 1])}${i ? '' : ' °C'} di giorno e ${gradi(cl.tmin_c[m - 1])}${i ? '' : ' °C'} di notte ${A.aMese(m)}`).join(', ')}. Sono le medie degli anni ${cl.years}: altrove, soprattutto in montagna, può essere diverso.`;
-    // Le feste che cadono nel viaggio, in cima e nel loro giorno. Un periodo che dura tutto il viaggio si dice solo in cima
+    // Le feste che cadono nel viaggio, in cima e nel loro giorno. Un periodo che dura tutto il viaggio si dice solo in cima.
+    // g.festa vale quel giorno, g.vigilia il giorno prima che cominci (molte chiedono di fare la spesa prima): [come si dice, i nomi, quali di "feste"]
     const feste = periodi(d0, inizio, giorno(N - 1)), sempre = p => p.da <= inizio && p.a >= giorno(N - 1);
-    for (const g of days) { const L = feste.filter(p => p.da <= g.d && p.a >= g.d && !sempre(p)); if (L.length) g.festa = [L.every(p => p.da === p.a) ? 'In questo giorno:' : 'In questi giorni:', L.map(p => p.nome).join(', ') + '.']; }
+    const dette = (L, uno, tanti) => [L.every(p => p.da === p.a) ? uno : tanti, L.map(p => p.nome).join(', ') + '.', L.map(p => feste.indexOf(p))];
+    days.forEach((g, i) => {
+      const L = feste.filter(p => p.da <= g.d && p.a >= g.d && !sempre(p)), V = feste.filter(p => p.da === days[i + 1]?.d);
+      if (L.length) g.festa = dette(L, 'In questo giorno:', 'In questi giorni:');
+      if (V.length) g.vigilia = dette(V, 'Domani:', 'Da domani:');
+    });
     return {
       id, titolo: route.name, motto: d0.name, start: inizio, end: giorno(N - 1), tz: d0.timezone, ...(d0.utc_h == null ? {} : { utc: d0.utc_h }), paese: d0.country, lingua: d0.language, testo: route.text,
       chi: [quanti, citta && 'partenza da ' + citta].filter(Boolean).join(', '), conosciuti: A.conosciuti(tutte),

@@ -160,6 +160,7 @@ function mapSVG(sel, mode, width) {
     return '';
   }).join('');
   const sea = hero ? (mode === 'rw' ? '#0b1e2b' : '#163c54') : 'var(--sea)';
+  const VIC = mode === 'rw' ? '#122b3b' : '#1f5070';   // i Paesi vicini (v, da strumenti/mappa-vicini.js): tra il mare e la terra del viaggio
   const landStyle = hero ? `style="fill:${mode === 'rw' ? '#173549' : '#24597a'};stroke:${mode === 'rw' ? '#24506b' : '#2f6a8d'}"` : '';
   const RP = routePts(), route = RP.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
   // Frecce sul percorso (solo mappa grande): a metà dei tratti lunghi, distanziate, nel verso del viaggio
@@ -176,7 +177,7 @@ function mapSVG(sel, mode, width) {
       arrows += `<polygon class="rarr" points="${f(sz, 0)} ${f(-sz * .7, sz * .75)} ${f(-sz * .35, 0)} ${f(-sz * .7, -sz * .75)}"/>`;
     }
   }
-  return `<svg viewBox="${vb.join(' ')}" class="mp" ${hero ? 'aria-hidden="true"' : ''}><rect x="-2000" y="-2000" width="6000" height="6000" fill="${sea}"/><path class="land" d="${M.d}" ${landStyle}/>
+  return `<svg viewBox="${vb.join(' ')}" class="mp" ${hero ? 'aria-hidden="true"' : ''}><rect x="-2000" y="-2000" width="6000" height="6000" fill="${sea}"/>${M.v ? `<path class="vicini" d="${M.v}"${hero ? ` style="fill:${VIC};stroke:${VIC}"` : ''}/>` : ''}<path class="land" d="${M.d}" ${landStyle}/>
   <polyline class="route${mode === 'rw' ? ' route-anim' : mode === 'hero' ? ' route-flow' : ''}" fill="none" ${hero ? `stroke="#e4682b" stroke-width="${mode === 'rw' ? 3 : 2}" stroke-dasharray="${mode === 'rw' ? '' : '6 5'}" vector-effect="non-scaling-stroke"` : ''} points="${route}"/>${arrows}
   ${(mode === 'hero' ? [] : all).map(s => { const [x, y] = xy(s.ll), v = !!stamp(s.i, s.j); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${v ? r * 1.15 : r}" fill="${v ? '#f6c344' : hero ? '#cfe0ea' : 'var(--fjord2)'}" ${v ? `stroke="${hero ? '#163c54' : 'var(--ink)'}" stroke-width="1.5" vector-effect="non-scaling-stroke"` : ''} class="${on(s) ? '' : 'dim'}"/>`; }).join('')}
   ${notti.map(d => { const [x, y] = xy(d.ll); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.15).toFixed(1)}" fill="#fff" stroke="#163c54" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`; }).join('')}
@@ -362,9 +363,9 @@ function oggiHTML(i) {
   <div class="facts">${d.drive ? `<div><small>Guida</small><b>${esc(d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(luce(d).box.slice(0, 1))}</div>
   ${luceFrase(luce(d))}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
-  ${festaHTML(d)}${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}${finite ? '' : meteoSlot(i)}
+  ${festaHTML(d, true)}${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}${finite ? '' : meteoSlot(i)}
   ${d.stops.length ? `<ol class="adesso">${d.stops.map(riga).join('')}</ol>` : ''}
-  ${!i && volo(d.stops[0]) && a < 2 ? `<details class="road tardi"><summary>Il volo è in ritardo?</summary><p class="small">Avvisate ${d.stops[0].ritiro ? 'chi noleggia l\'auto e ' : ''}l'alloggio di stanotte${d.base ? `, ${prepA(d.base)} ${esc(d.base)}` : ''}: la sera possono chiudere.${d.stops.length > 1 ? ' Se si fa tardi andate dritti a dormire e saltate le altre tappe di oggi.' : ''}</p></details>` : ''}
+  ${!i && volo(d.stops[0]) && a < 2 ? `<details class="road tardi"><summary>Il volo è in ritardo?</summary><div class="rbody"><p>Avvisate ${d.stops[0].ritiro ? 'chi noleggia l\'auto e ' : ''}l'alloggio di stanotte${d.base ? `, ${prepA(d.base)} ${esc(d.base)}` : ''}: la sera possono chiudere.${d.stops.length > 1 ? ' Se si fa tardi andate dritti a dormire e saltate le altre tappe di oggi.' : ''}</p></div></details>` : ''}
   ${finite ? '' : pianoB(i, 'Qualcosa non va? C\'è un piano B')}
   ${d.base ? `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b></span><a class="btn sec" href="${gnav(d.ll)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>` : ''}
   ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${!dopo && finite ? contoHTML('post') : ''}`;
@@ -376,9 +377,15 @@ function contoHTML(ph) {
   const { all, seen } = passport(); return all.length ? card('#giochi', 'Com\'è andata?', seen.length ? `Avete segnato ${seen.length} luoghi su ${all.length}` : `Segnate i luoghi che avete visto: sono ${all.length}`) : '';
 }
 
-// Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno
+// Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno e nel giorno prima.
+// In Oggi il giorno prima si legge tutto, quando si può ancora fare la spesa; nei giorni della festa la spiegazione si apre con un tocco
 const festeHTML = () => (T.feste || []).length ? `<div class="box" id="feste"><b>Nei giorni del viaggio</b><ul class="small">${T.feste.map(f => `<li><b>${esc(f.nome)}</b>, ${esc(f.quando)}. ${esc(f.testo)}</li>`).join('')}</ul></div>` : '';
-const festaHTML = d => d.festa ? `<p class="small"><b>${esc(d.festa[0])}</b> ${esc(d.festa[1])}</p>` : '';
+const festaHTML = (d, oggi) => {
+  const riga = f => `<b>${esc(f[0])}</b> ${esc(f[1])}`, testi = f => (f[2] || []).map(k => T.feste[k]).filter(Boolean), p = x => `<p class="small">${x}</p>`, f = d.festa, v = d.vigilia;
+  if (!oggi) return [f, v].filter(Boolean).map(x => p(riga(x))).join('');
+  return (f ? `<details class="road tardi"><summary><span>${riga(f)}</span></summary><div class="rbody">${testi(f).map(x => `<p>${esc(x.testo)}</p>`).join('')}</div></details>` : '')
+    + (v ? `<p class="planb vigilia"><b>${esc(v[0])}</b> ${testi(v).map(x => `${esc(x.nome)}. ${esc(x.testo)}`).join(' ')}</p>` : '');
+};
 
 // ——— PROGRAMMA: copertina, mappa, giorni ———
 const openDays = new Set();

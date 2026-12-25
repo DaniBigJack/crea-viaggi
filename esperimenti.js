@@ -533,7 +533,7 @@
       <defs><filter id="mf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${P2(bl)}"/></filter>
       <mask id="mk" maskUnits="userSpaceOnUse" x="${P2(x - w)}" y="${P2(y - h)}" width="${P2(w * 3)}" height="${P2(h * 3)}"><rect x="${P2(ins)}" y="${P2(ins)}" width="${P2(m.M.w - 2 * ins)}" height="${P2(m.M.h - 2 * ins)}" fill="#fff" filter="url(#mf)"/></mask></defs>
       <g mask="url(#mk)"><path d="${waves}" stroke="#5d7d92" stroke-width="${P2(u * .5)}" opacity=".28"/>
-      <path d="${m.M.d}" fill="none" stroke="#5d7d92" stroke-width="${P2(u * 7)}" stroke-linejoin="round" opacity=".22"/>
+      ${m.M.v ? `<path d="${m.M.v}" fill="#e9dcb8" stroke="#e9dcb8" stroke-width="${P2(u * 1.5)}"/>` : ''}<path d="${m.M.d}" fill="none" stroke="#5d7d92" stroke-width="${P2(u * 7)}" stroke-linejoin="round" opacity=".22"/>
       <path d="${m.M.d}" fill="#ead9ad" stroke="#6a4424" stroke-width="${P2(u * 1.3)}" stroke-linejoin="round"/></g>
       <path d="M${route}" fill="none" stroke="#8a2a12" stroke-width="${P2(u * 1.6)}" stroke-dasharray="${P2(u * 4)} ${P2(u * 3)}" stroke-linecap="round" opacity=".8"/>
       ${rose(x + w * .84, y + h * .26, w * .07)}</svg>`;

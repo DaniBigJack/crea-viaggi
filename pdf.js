@@ -26,7 +26,7 @@ function mappa(svg, w) {
   const n = (e, a) => Number(e.getAttribute(a)), punti = e => { const p = new Path2D(); e.getAttribute('points').trim().split(/\s+/).forEach((q, i) => p[i ? 'lineTo' : 'moveTo'](...q.split(',').map(Number))); return p; };
   for (const e of s.children) {
     if (e.matches('.spulse')) continue;
-    if (e.tagName === 'path') { const p = new Path2D(e.getAttribute('d')); x.fillStyle = '#f7f4ee'; x.fill(p); x.strokeStyle = '#b9cbd5'; x.lineWidth = px(2); x.stroke(p); }
+    if (e.tagName === 'path') { const p = new Path2D(e.getAttribute('d')), v = e.matches('.vicini'); x.fillStyle = v ? '#e6e6e1' : '#f7f4ee'; x.fill(p); x.strokeStyle = v ? '#e6e6e1' : '#b9cbd5'; x.lineWidth = px(2); x.stroke(p); }
     else if (e.tagName === 'polyline') { x.strokeStyle = '#e4682b'; x.lineWidth = px(4); x.setLineDash([px(12), px(9)]); x.stroke(punti(e)); x.setLineDash([]); }
     else if (e.tagName === 'polygon') { const p = punti(e); p.closePath(); x.fillStyle = '#e4682b'; x.fill(p); }
     else if (e.tagName === 'circle') { x.beginPath(); x.arc(n(e, 'cx'), n(e, 'cy'), n(e, 'r'), 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = e.getAttribute('stroke') === '#e4682b' ? '#e4682b' : BLU; x.lineWidth = px(3.5); x.stroke(); }
@@ -127,7 +127,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
     doc.rect(MX, y, LARGO, alto, 'F'); doc.setFillColor(BLU); doc.rect(MX, y, 1.6, alto, 'F');
     y += 1; par({ t: `Giorno ${i + 1} · ${d.t}`, f: 'titoli' }, { x: MX + 5, w: LARGO - 10, dim: 13, col: BLU, dopo: 0 });
     par([data(d.d), d.base ? `si dorme ${prepA(d.base)} ${d.base}` : d.notte && 'notte ' + d.notte, d.drive && 'guida ' + d.drive, d.km && `circa ${km(d.km)} km`].filter(Boolean).join(' · '), { x: MX + 5, w: LARGO - 10, dim: 9, col: GRIGIO, dopo: 3.5 });
-    if (d.festa) par([{ t: d.festa[0], b: 1 }, { t: d.festa[1] }], { dim: 9 });
+    for (const f of [d.festa, d.vigilia]) if (f) par([{ t: f[0], b: 1 }, { t: f[1] }], { dim: 9 });
     if (d.orologio) par([{ t: 'Orologio:', b: 1 }, { t: d.orologio }], { dim: 9 });
     if (d.lungo) par([{ t: 'Giornata lunga:', b: 1, col: ROSSO }, { t: d.lungo }], { dim: 9 });
     for (const s of d.stops) {

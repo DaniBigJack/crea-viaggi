@@ -21,7 +21,7 @@ const server = http.createServer((q, r) => {
   const POSTI = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'sommario.json'), 'utf8')).destinazioni.filter(d => d.routes.length);   // una destinazione può avere solo percorsi ritirati
   const VIAGGI = POSTI.map(d => {
     const r = d.routes[0], m = r.months[0];
-    return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name };
+    return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name, mese: due(m) };
   });
 
   const CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
@@ -30,7 +30,7 @@ const server = http.createServer((q, r) => {
   const conB = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'islanda', 'percorsi.json'), 'utf8')).routes.find(r => r.id === 'is-ring-road').days.findIndex((g, i) => i && g.plan_b);
 
   // Apre una pagina con il telefono vuoto, o con quello che c'è in "memoria", e raccoglie gli errori. Fuori dal nostro sito non si va
-  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo } = {}) {
+  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo, vicini, feste } = {}) {
     const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: 'block', ...altro }), p = await cx.newPage(), errori = [];
     p.setDefaultTimeout(10000);
     await cx.route(u => !u.href.startsWith(U), r => r.abort());
@@ -39,6 +39,10 @@ const server = http.createServer((q, r) => {
     // ora: il telefono crede che sia quel momento. tempo: le previsioni di quei giorni, uguali a tutte le ore
     if (ora) await p.clock.setFixedTime(new Date(ora));
     if (tempo) await cx.route('https://api.met.no/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ properties: { timeseries: Array.from({ length: 200 }, (_, i) => ({ time: new Date(Date.parse(ora) + i * 36e5).toISOString(), data: { instant: { details: { air_temperature: 9, wind_speed: tempo.vento } }, next_1_hours: { summary: { symbol_code: tempo.segno }, details: { precipitation_amount: tempo.mm } } } })) } }) }));
+    // vicini: un Paese accanto nella forma della mappa, anche se nel catalogo non c'è
+    if (vicini) await cx.route('**/mappa.js', async r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(radice, new URL(r.request().url()).pathname), 'utf8') + `;MAPDATA.v="${vicini}";` }));
+    // feste: al posto di quelle scritte nel catalogo
+    if (feste) await cx.route('**/destinazione.json', async r => r.fulfill({ json: { ...JSON.parse(fs.readFileSync(path.join(radice, new URL(r.request().url()).pathname), 'utf8')), periods: feste } }));
     p.on('pageerror', e => errori.push(e.message));
     p.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_FAILED|ERR_INTERNET/.test(m.text()) && errori.push(m.text().slice(0, 200)));
     await p.addInitScript(o => { for (const k in o) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(o[k])); }, memoria);
@@ -72,8 +76,19 @@ const server = http.createServer((q, r) => {
     if (await largo(p)) (visto.largo ||= []).push('giorno aperto');
   };
 
+  const VICINI = 'M0,0L90,0L90,90Z';
   const COMPUTER = { viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false };
   const lavori = [
+    pagina('I Paesi vicini sulla mappa: sotto la terra del viaggio, in ogni disegno', '?v=' + VIAGGI[0].id, '.vmap svg', { vicini: VICINI, async poi(p, visto) {
+      for (const [s, d] of [['programma', '.vmap svg'], ['mappa', '#map']]) { await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(d).waitFor(); if (!await p.evaluate(([d, v]) => document.querySelector(d + ' .land').previousElementSibling.matches(`.vicini[d="${v}"]`), [d, VICINI])) visto[s] = 'mancano'; }
+    } }),
+    // In viaggio, il giorno prima di una festa e il giorno stesso: prima si legge tutto, poi la spiegazione si apre
+    ...[['la vigilia', 13], ['il giorno', 14]].map(([nome, g]) => pagina('In viaggio, una festa: ' + nome, '?v=' + VIAGGI[0].id, '.vcover.oggi', {
+      feste: [{ name: 'Festa di prova', from: VIAGGI[0].mese + '-14', to: VIAGGI[0].mese + '-14', text: 'I negozi sono chiusi.' }], ora: `${anno}-${VIAGGI[0].mese}-${g}T10:00:00Z`, async poi(p, visto) {
+        const O = p.locator('.vcover.oggi').locator('xpath=..'), t = g === 13 ? await O.locator('.vigilia').innerText() : (await O.locator('details', { hasText: 'In questo giorno:' }).locator('summary').click(), await O.locator('details[open]').first().innerText()).replace(/\s+/g, ' ').trim();
+        if (t !== (g === 13 ? 'Domani: Festa di prova. I negozi sono chiusi.' : 'In questo giorno: Festa di prova. I negozi sono chiusi.') || g === 14 && await O.locator('.vigilia').count()) visto.festa = t;
+      }
+    })),
     pagina('Prima domanda, telefono nuovo', '', '.scelte button', {
       async poi(p, visto) {   // si risponde a tutte e sei con il dito, fino alle proposte
         for (let i = 0; i < 6; i++) {

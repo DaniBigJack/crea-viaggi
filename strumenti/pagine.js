@@ -92,7 +92,7 @@ function mappaSVG(v, M) {
     return `<text x="${n1(tx)}" y="${n1(ty + f * .35)}" class="${c}">${esc(t)}</text>`;
   }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${[vx, vy, w, h].map(n1).join(' ')}" width="640" height="${Math.round(640 * h / w)}"><style>text{font:600 ${n1(f)}px system-ui,sans-serif;fill:#fff;stroke:#163c54;stroke-width:${n1(f * .3)}px;stroke-linejoin:round;paint-order:stroke}.p{fill:#ffd2b8}</style>`
-    + `<rect x="${n1(vx)}" y="${n1(vy)}" width="${n1(w)}" height="${n1(h)}" fill="#163c54"/><path d="${terra}" fill="#24597a" stroke="#2f6a8d" stroke-width="${n1(f * .08)}"/>`
+    + `<rect x="${n1(vx)}" y="${n1(vy)}" width="${n1(w)}" height="${n1(h)}" fill="#163c54"/>${M.v ? `<path d="${M.v}" fill="#1f5070"/>` : ''}<path d="${terra}" fill="#24597a" stroke="#2f6a8d" stroke-width="${n1(f * .08)}"/>`
     + `<polyline points="${punti.map(p => p.map(n1).join(',')).join(' ')}" fill="none" stroke="#e4682b" stroke-width="${n1(f * .2)}" stroke-dasharray="${n1(f * .55)} ${n1(f * .4)}" stroke-linejoin="round" stroke-linecap="round"/>`
     + letti.map(({ p: [x, y] }) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="#fff" stroke="#163c54" stroke-width="${n1(r * .35)}"/>`).join('')
     + `${capi.map(({ p: [x, y] }) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * 1.4)}" fill="#fff" stroke="#e4682b" stroke-width="${n1(r * .7)}"/>`).join('')}${scritte}</svg>\n`;
