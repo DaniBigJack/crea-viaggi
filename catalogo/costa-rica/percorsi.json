@@ -149,6 +149,14 @@
       "budget_day_eur": null,
       "car_extra": {"eur": 25, "sources": ["https://www.costaricavibes.com/transportation-to-tortuguero/", "https://www.teletica.com/amp/nacional/nuevas-tarifas-de-peajes-entran-en-vigencia-este-martes_412670"], "checked_at": "2026-12-24"},
       "budget_note": "Costo al giorno da calcolare con preventivi veri per auto e alberghi.",
+      "climate": {
+        "base": "puerto-viejo",
+        "tmax_c": [31, 31, 31, 32, 32, 32, 32, 32, 33, 32, 32, 31],
+        "tmin_c": [19, 19, 19, 20, 21, 22, 21, 21, 20, 21, 20, 20],
+        "years": "2005–2025, misurate a Limón, sulla stessa costa",
+        "sources": ["https://imn.ac.cr/documents/10179/38326/Climatolog%C3%ADa+de+Lim%C3%B3n/ddd8ca1f-bee4-4a2b-8459-fb01d139fe3e"],
+        "checked_at": "2026-12-25"
+      },
       "days": [
         {
           "title": "Arrivo a San José",
