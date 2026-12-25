@@ -860,7 +860,8 @@ Answers with no trip, today and once it is offered: cold and low budget 27% to 1
 | Hours of the SKA1 train, airport-Kraków-Wieliczka (all routes; to the mine in two) | The site of Koleje Małopolskie and the national timetable are closed to this network. The airport page gives line and price, not the hours. The 15:00, 13:00, 09:00 and 13:15 in the programme are plans, not departures |
 | Price and hours of the Wieliczka mine | On its site they depend on the day and come from `api.kopalnia.pl`, not opened. No `open`, no price: the app says "to be checked". The last price seen was 143 zloty (Wikivoyage, November 2025): it would add about 8 euros a day to the 4 day route |
 | Rides to the valleys Kościeliska (8 km) and Chochołowska (11 km) | The park says that both have a bus stop; no timetable read. The text says a taxi booked the day before through the hotel, and the Strążyska valley on foot if there is none. No price for the taxi |
-| Price of St Mary's, Villa Koliba (also opening days), the cemetery | Not on the pages read |
+| Is Villa Koliba closed for works? | The coordinating chat saw in a web search that it may be closed for a year; no dates and no official page read (muzeumtatrzanskie.pl and zakopane.pl are closed to this network). So it is a stop **from outside only**: no entry time, no ticket, and the text says that the front may be covered. It is still the cover of the winter route, our only winter photo. If the front is covered, both need another place |
+| Price of St Mary's and the cemetery | Not on the pages read |
 
 If the coordinating chat accepts them as they are written, add the id, run `foto-leggere.py`, `build.ps1` and the tests: with the id in the list they all pass (below).
 

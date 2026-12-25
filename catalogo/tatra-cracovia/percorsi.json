@@ -203,7 +203,7 @@
      "title": "Le case di legno di Zakopane",
      "art": "legno",
      "base": "zakopane",
-     "plan_b": "Il giorno è leggero apposta: con vento, freddo o pioggia ci si ferma al caldo in un caffè e si riparte. Se il museo è chiuso, Villa Koliba si guarda da fuori.",
+     "plan_b": "Il giorno è leggero apposta: con vento, freddo o pioggia ci si ferma al caldo in un caffè e si riparte. Villa Koliba si guarda solo da fuori: se è coperta per i lavori, si resta in via Krupówki.",
      "waiting": [
       "pl-gubalowka",
       "pl-museo-tatra",
@@ -418,7 +418,7 @@
      "title": "Le case di legno di Zakopane",
      "art": "cimitero",
      "base": "zakopane",
-     "plan_b": "Il giorno è leggero apposta: con vento, freddo o pioggia ci si ferma al caldo in un caffè e si riparte. Se il museo è chiuso, Villa Koliba si guarda da fuori.",
+     "plan_b": "Il giorno è leggero apposta: con vento, freddo o pioggia ci si ferma al caldo in un caffè e si riparte. Villa Koliba si guarda solo da fuori: se è coperta per i lavori, si resta in via Krupówki.",
      "waiting": [
       "pl-gubalowka",
       "pl-museo-tatra",
@@ -602,7 +602,7 @@
      "title": "La valle Strążyska e la vecchia chiesa",
      "art": "valle",
      "base": "zakopane",
-     "plan_b": "Con pioggia o temporale non si entra nel bosco: si comincia dalla chiesa di legno e dal cimitero, poi si va a Villa Koliba. La valle si prova il giorno dopo.",
+     "plan_b": "Con pioggia o temporale non si entra nel bosco: si comincia dalla chiesa di legno e dal cimitero, poi ci si ferma al caldo in un caffè. La valle si prova il giorno dopo.",
      "waiting": [
       "pl-gubalowka"
      ],
@@ -626,7 +626,7 @@
      "art": "valle",
      "base": "zakopane",
      "over_limit": "Sono 14 chilometri in tutto, tre ore a salire e due a scendere secondo il parco, su una strada larga. Chi è stanco si ferma prima e torna indietro: è la stessa strada.",
-     "plan_b": "Se piove forte, se c'è ghiaccio o se il parco avvisa di un pericolo, si resta in paese: Villa Koliba, il mercato e un caffè al caldo. Se manca solo il taxi, si va a piedi alla valle Strążyska.",
+     "plan_b": "Se piove forte, se c'è ghiaccio o se il parco avvisa di un pericolo, si resta in paese: il mercato, via Krupówki e un caffè al caldo. Se manca solo il taxi, si va a piedi alla valle Strążyska.",
      "stops": [
       {
        "block": "pl-koscieliska",
