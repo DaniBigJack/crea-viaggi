@@ -70,7 +70,7 @@
             "no-nusfjord",
             "no-ramberg"
           ],
-          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando si apre il cielo, che qui cambia in fretta.",
+          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando smette.",
           "stops": [
             {
               "block": "no-haukland",
@@ -212,7 +212,7 @@
             "no-borg",
             "no-eggum"
           ],
-          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando si apre il cielo, che qui cambia in fretta.",
+          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando smette.",
           "stops": [
             {
               "block": "no-haukland",
@@ -355,7 +355,7 @@
             "no-bergsbotn",
             "no-mefjordvaer"
           ],
-          "plan_b": "Con nuvole basse si comincia dalla spiaggia e si tiene Husøy per il pomeriggio, quando il cielo si apre più spesso.",
+          "plan_b": "Con nuvole basse si comincia dalla spiaggia e si tiene Husøy per il pomeriggio: le montagne sono alte tutto intorno, e senza nuvole si vedono meglio.",
           "stops": [
             {
               "block": "no-husoy",
@@ -444,7 +444,7 @@
             "no-nusfjord",
             "no-ramberg"
           ],
-          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando si apre il cielo, che qui cambia in fretta.",
+          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando smette.",
           "stops": [
             {
               "block": "no-haukland",
@@ -649,7 +649,7 @@
     {
       "id": "no-tromso-inverno",
       "name": "Quattro giorni a Tromsø, nella luce blu",
-      "text": "Un fine settimana lungo oltre il Circolo polare, senza auto e senza fatica. La Cattedrale artica, la funivia sopra la città illuminata, le storie degli esploratori e le case di legno nella neve. Tutto è a pochi minuti, e c'è sempre un posto caldo vicino.",
+      "text": "Quattro giorni oltre il Circolo polare, senza auto e senza fatica. La Cattedrale artica, la funivia sopra la città illuminata, le storie degli esploratori e le case di legno nella neve. Tutto è a pochi minuti, e c'è sempre un posto caldo vicino.",
       "photo": "cattedrale-artica",
       "months": [
         12,
@@ -737,14 +737,13 @@
     {
       "id": "no-tromso-aurora",
       "name": "Cinque giorni a Tromsø, con una notte per l'aurora",
-      "text": "Musei, funivia e passeggiate nella neve, senza auto. Da dicembre a marzo una sera si esce con una guida a cercare l'aurora; le altre notti fanno da riserva se il cielo è coperto. Ad aprile c'è già molta luce: l'uscita si salta e si godono le giornate lunghe.",
+      "text": "Musei, funivia e passeggiate nella neve, senza auto. Una sera si esce con una guida a cercare l'aurora; le altre notti fanno da riserva se il cielo è coperto. Vederla non è mai sicuro.",
       "photo": "museo-polare",
       "months": [
         12,
         1,
         2,
-        3,
-        4
+        3
       ],
       "difficulty": 2,
       "wild": 2,
