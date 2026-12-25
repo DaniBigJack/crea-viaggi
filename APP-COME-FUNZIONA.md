@@ -52,7 +52,8 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 - **Bed near the airport:** if they would reach the room after 22:00 or must be at the airport before 8:00. The bed of the route stays, unless it is more than 40 minutes away and that flight means arriving after 22:00 or leaving before 5:00. It never costs a place.
 - `drive_h` and `drive_h_far` use the minutes of `tempi.json`; the clock uses the same minutes times `slow`.
 - `voli.js` keeps what it has already worked out. **These copies are shared:** do not change a day in place inside `officina()`, make a new object.
-- Known: `is-ring-road` always loses the optional cave Víðgelmir when a landing time is typed; `is-selvaggia` always needs one more night.
+- **The advice before the flights** (`consiglia()` in `dettagli.js`): the hours that lose nothing. When there are none, optional stops do not count and are named (`tutte()` with a set).
+- Known: `is-ring-road` always loses the optional cave Víðgelmir when a landing time is typed (day 1 drives more than the 3 hours of a landing day); `is-selvaggia` always needs one more night.
 - `prova-voli.js` tries every route, month and hour with separate calculations. The slowest answer must stay under 400 ms, so do not run it with other heavy programs.
 
 ## 5. Closing days, time zones, dates
@@ -183,5 +184,6 @@ Chosen by Daniele on 24 December 2026.
 - Each question has a photo at the top and the choices near the thumb. `possibili()` in `crea.js` picks the photos among the covers of the routes that still fit; `scena.js` changes one every five seconds, never with "reduce motion". `APRE` is a short list of covers to start with.
 - Photos are 1024 pixels wide: do not make them fill a whole phone screen.
 - From 900 px (the end of `app.css`): `.colonne` holds two columns. Below 900 px nothing changes.
-- The drawn map is `cartina.js`: in the preview, in the trip and in the PDF; the pages for Google use its frame, `riquadro()`. It shows a frame around the route, wider when no coast or border would be in view (Rovaniemi), and never past the cut edge of the land. It writes the name of every place where one sleeps, if needed one line further away. `prova-pagine.js` opens the preview of every route and fails if a stop or a name is outside, or a bed has no name (at 390 px; on a very narrow phone one can miss).
+- The drawn map is `cartina.js`: in the preview, in the trip and in the PDF; the pages for Google use its frame, `riquadro()`. It shows a frame around the route, wider when no coast or border would be in view (Rovaniemi), and never past the cut edge of the land. It writes the name of every place where one sleeps, if needed one line further away, on two lines or smaller. A two-line name is two `tspan`: `pdf.js` draws them one by one. `prova-pagine.js` opens the preview of every route (390 px) and every trip (320 px) and fails if a stop or a name is outside, or a bed has no name.
+- In the preview the days are threaded on a dashed orange line, the stroke of the route on the map (`.giorni` in `app.css`).
 - The neighbour countries on that map, in the PDF and in the book are the key `v` of `mappa.js`, in a colour between the sea and the land. `strumenti/mappa-vicini.js` writes it (Natural Earth, public domain; how to run it is at the top of the file), after every new or changed map. Without `v` they look like sea.
