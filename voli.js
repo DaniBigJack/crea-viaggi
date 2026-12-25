@@ -279,13 +279,31 @@
     // Il primo giorno, per una tappa che l'ultimo perde: se si atterra presto resta vuoto, e gli altri sono già pieni. Solo se non sposta niente, e se pesa meno del giorno dove la tappa andrebbe.
     // La sera dell'arrivo, o quando è già buio, si riempie solo se altrimenti la tappa si perde. Dove d'inverno il sole non sorge conta il pomeriggio.
     function alPrimo(gg, x, o) {
+      return x.g === gg.length - 1 && !gg[0].keep && !fissa(x.b) ? nelPrimo(gg, x, o) : null;
+    }
+    // La tappa nel primo giorno di chi è atterrato, se ci sta con le regole del giorno di arrivo e senza spostare niente. comoda = non comincia di sera, né con il buio
+    function nelPrimo(gg, x, o) {
       const g = gg[0], A = g.atterrato, b = x.b;
-      if (!A || x.g !== gg.length - 1 || !g.base || g.keep || g.over_limit || luoghi(g).length >= L.stops_day || fissa(b)) return null;
+      if (!A || !g.base || g.over_limit || luoghi(g).length >= L.stops_day) return null;
       if (b.difficulty > (A.notte ? 1 : 2) || A.notte && b.duration_h > LEGGERA_H) return null;
       if (!finestra(b, luce(start, b.id)) || !b.months.includes(Number(start.slice(5, 7))) || chiuso(b, start)) return null;
       if ((strada(g.base, b.id) ?? Infinity) > vicino || b.vehicle === '4x4' && modo(g) === 'car' || (modo(g) === 'public' || !g.da.auto) && !aPiedi(b, g.base)) return null;
       const gia = provate.get(g) || provate.set(g, new Map()).get(g); if (!gia.has(x)) gia.set(x, inserisci(g, 0, x, g.da, start, o));
       const bene = gia.get(x); return bene && !bene.voto[0] ? { gg: [bene.g, ...gg.slice(1)], spinte: 0, ore: bene.r.tutto, comoda: bene.via <= Math.min(SERA, Math.max(POMERIGGIO, luce(start, b.id).tramonto)) } : null;
+    }
+    // Chi atterra presto e ha ancora il primo giorno senza visite: un posto leggero vicino al primo letto, preso dalla lista del percorso (early_visits, il migliore per primo).
+    // Uno solo, il primo che ci sta, mai di sera né con il buio; se non ci sta nessuno non cambia niente. È in più: si aggiunge a viaggio già scelto, e nella scelta non conta.
+    // Il catalogo mette in lista solo cose per tutti, corte, gratis e senza prenotare: qui si ricontrolla, perché il totale del viaggio non deve cambiare. Vale anche in un giorno con keep: la lista è scritta per quello
+    const leggera = b => b.difficulty === 1 && b.duration_h <= LEGGERA_H && b.cost_eur === 0 && !(b.weather || b.guide || b.pickup || b.book_ahead || b.book_days_before || b.book_opens_days);
+    function inAnticipo(gg) {
+      if (!gg[0].atterrato || luoghi(gg[0]).length) return gg;
+      for (const id of route.early_visits || []) {
+        const b = D.blocks[id];
+        if (!b || !leggera(b) || gg.some(g => g.programma.some(y => y.b === b))) continue;
+        const y = nelPrimo(gg, { b, g: 0, inPiu: true }, { buio: false });
+        if (y?.comoda) return y.gg;
+      }
+      return gg;
     }
     // Non va al primo giorno: quello che si prenota, che dipende dal tempo, o che un altro giorno nomina nel titolo o nel piano B. Quelli dell'ultimo giorno li cambia già racconta(), se una tappa se ne va
     const fisse = new Map(), fissa = b => fisse.has(b) ? fisse.get(b) : fisse.set(b, !!(b.weather || b.guide || b.pickup || b.book_ahead || b.book_days_before || b.book_opens_days) || scritti.some(g => {
@@ -493,7 +511,7 @@
       }
       return bene || no;
     }
-    return { F, L, IN, OUT, capi, porto, uscita, prima, auto, buio, lontano, vicina, nome, luoghi, scritti, risolvi, prova, strada, route, D, start, confine, chiuse, senzaAuto: !scritti.some(auto), N: scritti.length };
+    return { F, L, IN, OUT, capi, porto, uscita, prima, auto, buio, lontano, vicina, nome, luoghi, scritti, risolvi, inAnticipo, prova, strada, route, D, start, confine, chiuse, senzaAuto: !scritti.some(auto), N: scritti.length };
   }
 
   // ——— il risultato: i giorni nuovi, da dare a componi.js, e le frasi che dicono tutto quello che è cambiato ———
@@ -539,7 +557,7 @@
       const dove = S.dove === 'arrivo' ? `Atterrando ${alle(T.arrivo)}` : S.dove === 'rientro' ? `Con il decollo ${alle(T.rientro)}` : diff < 0 ? 'Con un giorno in meno' : diff > 0 ? 'Con un giorno in più' : 'Con questi voli';
       return { ...base, ok: false, perche: `${dove} questo viaggio non funziona: ${motivo(O, S.no) || MOTIVI.tardi}.`, orari: { arrivo: T.arrivo == null ? null : buoni(O, diff, 'arrivo', T), rientro: T.rientro == null ? null : buoni(O, diff, 'rientro', T) }, offerta: notte };
     }
-    return { ...base, ok: true, ...racconta(O, S, T, diff), offerta: S.perse.length || S.saltate.length || S.buio ? offre() : null };
+    return { ...base, ok: true, ...racconta(O, { ...S, gg: O.inAnticipo(S.gg) }, T, diff), offerta: S.perse.length || S.saltate.length || S.buio ? offre() : null };
   }
 
   function racconta(O, S, T, diff) {
@@ -585,7 +603,8 @@
         }
         if (!orari || !x.b) return y;
         const v = orari[k];
-        if (mossa) { y.at = ora(v); (perChiuso ? date : frasi).push(`${x.b.name}${perChiuso ? ` (${chiuso(x.b, data(daGiorno))} è chiuso)` : ''}: ora è il ${quale(i)}, verso ${le(v)}, e non il giorno ${daGiorno + 1}${d.programma.find(z => z.mossa) === x && atterrato ? ', dopo aver lasciato i bagagli in albergo' : ''}.`); }
+        if (y.inPiu) { y.at = ora(v); frasi.push(`Atterrate presto: il ${quale(i)} abbiamo aggiunto ${x.b.name}, verso ${le(v)}, dopo aver lasciato i bagagli in albergo.`); }
+        else if (mossa) { y.at = ora(v); (perChiuso ? date : frasi).push(`${x.b.name}${perChiuso ? ` (${chiuso(x.b, data(daGiorno))} è chiuso)` : ''}: ora è il ${quale(i)}, verso ${le(v)}, e non il giorno ${daGiorno + 1}${d.programma.find(z => z.mossa) === x && atterrato ? ', dopo aver lasciato i bagagli in albergo' : ''}.`); }
         else if (nom != null && Math.abs(v - nom) > 1 && (x.at || Math.abs(v - nom) > F.late_min)) { y.at = ora(v); if (Math.abs(v - nom) > F.late_min) frasi.push(`${x.b.name}: si comincia ${alle(v)}${x.at ? ` e non ${alle(min(x.at))}` : ''}.`); }
         return y;
       }).filter(Boolean);

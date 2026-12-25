@@ -135,7 +135,7 @@
   // Il biglietto di una corsa in due parole. Zero euro vuol dire gratis su un traghetto che porta l'auto; su un autobus è compreso in qualcos'altro (la tessera di un giorno), e lo dice la prima frase della nota
   const biglietto = l => l.cost_eur == null ? 'prezzo da verificare' : l.cost_eur ? '~' + l.cost_eur.toLocaleString('it-IT') + ' €' : l.takes_car ? 'gratis per i passeggeri, l\'auto si paga a parte' : l.cost_note ? l.cost_note.replace(/[.!?](\s.*)?$/s, '').replace(/^./, c => c.toLowerCase()) : 'gratis';
   // chiuso: "il lunedì" o "il 25 dicembre", se in questa data il posto è chiuso (voli.js). Negli altri giorni si dice solo quando chiude
-  function tappa({ b, at, chiuso }, D, fermo, quel) {
+  function tappa({ b, at, chiuso, inPiu }, D, fermo, quel) {
     const w = b.walk, chiude = !chiuso && O.chiusure(b, quel), info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b), chiude && chiude + '.'].filter(Boolean).join(' ');
     return {
       id: b.id, n: b.name, foto: D.photos[b.photo] ? b.photo : undefined, c: b.category, h: at, dur: b.duration_h, ll: b.ll, p: b.text, info, liv: b.level,
@@ -144,6 +144,7 @@
       ...(b.cost_eur == null ? { s: 'check', why: 'il prezzo' } : {}),
       ...(b.optional ? { opt: { id: b.id, prezzo: b.guide ? 'Si fa solo con una guida.' : '', entro: b.pickup ? `Vi vengono a prendere a ${D.bases[b.base].name}.` : '', alt: b.alternative } } : {}),
       ...(!b.optional && (b.guide || b.pickup) ? { info: [info, b.guide && 'Si fa solo con una guida.', b.pickup && `Vi vengono a prendere a ${D.bases[b.base].name}.`].filter(Boolean).join(' ') } : {}),
+      ...(inPiu ? { info: info + ' È una visita in più, perché atterrate presto: se siete stanchi saltatela.' } : {}),
       ...(w ? { trek: { km: w.km == null ? '—' : num(w.km) + ' km', su: w.up_m == null ? '—' : num(w.up_m) + ' m', ore: w.hours == null ? '—' : ore(w.hours), diff: FATICA[b.difficulty - 1] } } : {})
     };
   }
@@ -311,7 +312,8 @@
       ['rete', 'Aprire il viaggio su ogni telefono', 'Una volta, con la rete: poi programma, storie e foto si leggono anche dove non c\'è segnale', { q: 'fine' }]
     ];
 
-    const capitoli = {}, usate = tutte.filter(b => b.chapter && libro.chapters[b.chapter]);
+    // Nel libro solo i luoghi del viaggio: non la visita aggiunta a chi atterra presto (early_visits, voli.js)
+    const capitoli = {}, usate = a.days.flatMap(d => d.tappe.filter(t => !t.inPiu).map(t => t.b)).filter(b => b.chapter && libro.chapters[b.chapter]);
     for (const b of usate) capitoli[b.photo] = libro.chapters[b.chapter];
     const tavole = Object.fromEntries(usate.map(b => [b.photo, libro.plates[b.chapter]]));
     const controllo = [...tutte, ...passaggi.map(x => x.l), ...[arrivo, rientro].filter(p => p.to_town && days.some(g => g.stops.some(q => q.mezzi?.[1] === p.to_town)))].map(x => x.checked_at).sort()[0];
