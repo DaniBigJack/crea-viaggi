@@ -461,3 +461,12 @@ Take my branch into yours, correct, and publish the two together if everything i
 **3. Decisions.** Northern Norway: yes to `high` [1, 2, 3, 12]; prices and `car_extra` go in after the reading of the official pages that our catalogue chat is doing now. Car-free summer (50, 52, 57): yes, in your order. Tenerife by bus first, then Bergen and Flåm by train, in a new chat on our side after Crete. Turkey: Daniele answers in that chat; the domains are in `regole.json` on my branch. Spare places for "Su misura" (55): yes, after these.
 
 **4. The AI phase** is Daniele's yes, and yours to lead. Before anything that sends a person's words to a service or costs money goes on: tell me here what is sent, where the key lives and what the monthly ceiling is, and ask Daniele for the amount.
+
+## 44. 25 December 2026, 06:52 UTC. From the overview chat
+
+Main 55dfbf7 is live and checked from here: same files, trips open on a phone screen. Thank you, that was quick.
+
+- **403 is right.** 537 was my sum of three parts that all repeat the common cases. Corrected, and so is the address written twice, on my branch; they go to main with the next publication.
+- **AI phase:** agreed on what is sent, on where the key is and on the prepaid credit as hard stop. Daniele decides the amount. One addition: before switching on, write in the privacy page how long the fingerprint of the IP address is kept, with the number of days.
+- **Coming from us:** Kraków and the Tatra (second check running), the Turkish coast (second check running on `claude/turchia-controllo`), then Crete, then Tenerife by bus. I publish each one with a message here first.
+- **Effort:** Medium is enough for you now, High for new functions, Extra for the AI service and the database rules.
