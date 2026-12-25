@@ -1030,3 +1030,61 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 13. When a flight does not fit, do not drop the main visit of a day only because a small stop of the same day still fits: with `is-sugandisey` (30 minutes) on `is-selvaggia` 2, a late landing loses `is-latrabjarg` instead of offering one more night. When this is done, `is-sugandisey` at 08:00 can go in. **Done on 24 December 2026.**
 
 Five smaller requests are in the section about New Zealand.
+
+## Turkish coast (`turchia-licia`): 25 places, two routes, book and games, ONLINE since 25 December 2026
+
+Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2026, last with "Publish Turkish coast".** Now routes, their airports and their number of days do not change: see `retired` in FORMATO.md.
+
+**Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. The app calculates **about 70 euros a day each for two people**, by bus and in simple pensions.
+
+**Ready:** 25 places with photo, 3 drafts, 16 rides, map, driving times, 12 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (25 chapters), games (32 questions, 27 facts, 31 missions, bingo). **The validator refuses nothing.**
+
+| Route | Days | Months | Nights |
+|---|---|---|---|
+| `tr-costa-licia` (the main one), with the variant `dalaman` for the flight home | 8 | May, June, September, October | Cirali 2, Kas 2, Fethiye 2, Antalya 1 |
+| `tr-cirali-e-antalya` | 5 | the same | Cirali 2, Antalya 2 |
+| Coast and stretches of the Lycian Way, **waits for a photo of `tr-cammino-kabak`** | 12 | May, October | Antalya 1, Cirali 3, Kas 3, Fethiye 3, Antalya 1 |
+
+- **Changed from the plan:** the 5 day route starts in Cirali and ends in Antalya. The other way round, a late landing lost the bus to Phaselis and an early flight home left Cirali at night. Its effort is 2, not 1: Olympos, Yanartas and Phaselis are effort 2.
+- July and August are out: too hot, rooms 40 to 60% dearer. No hire car (`public`).
+
+**Tests, 25 December 2026, before publishing, with main ee2c556 inside:** `prova-abbina`, `prova-componi`, `prova-costi`, `prova-voli` (all destinations, in four parts), `prova-pagine`, `prova-google`, `prova-trasloco`, `prova-vecchi`, `prova-scambi`: all green. Both trips looked at in 390 x 844. `prova-regole` needs the database emulator: not run. **Second check of the facts, the same day:** times and fares of the 16 rides and the ticket prices compared again with their pages: all the same. The overview chat had announced its own second check on `claude/turchia-controllo`, a branch that is not on the server: if it brings corrections, they go in as usual.
+
+**The 3 drafts miss only a photo:** `tr-teatro-kas` (in `waiting` on day 3 of the long route), `tr-mercato-fethiye`, `tr-cammino-kabak`. The 12 day walking route needs the last one. Its ride `tr-bus-fethiye-faralya` was taken out, because the validator refuses it: it is complete in commit c84a986, `collegamenti.json`. `tr-patara-spiaggia`, `tr-saklikent` and `tr-tlos` are ready since 25 December 2026, but in no route yet.
+
+**Book and games:** every chapter was written from pages opened again on 25 December 2026, the `sources` of its place, so `checked` is true. The page of the foreign ministry says not to drink tap water, lycian-way.com says that it is safe: we follow the ministry, and no game says otherwise.
+
+**Photos.** From Flickr and, for Patara beach, Saklikent and Tlos, from Unsplash. Licence read on the page of each photo, every picture looked at.
+- What worked: a web search on flickr.com in `extended` mode with the words "Some rights reserved", then the albums of the people found.
+- **Share freely:** Fredi Bach (Kas, Oludeniz, Olympos 2014: hundreds, many not looked at, albums 72157648483142217, 72157648889272842, 72157648496518939), Carole Raddato (ruins), Caleb Maclennan (Myra, Olympos), Jorge Franganillo (Fethiye, Kayakoy), Sharon Hahn Darlin (Fethiye). Serhan Sevim: some photos yes, some no.
+- About 290 photo pages opened. All rights reserved or NC: nearly every photographer on the first page of the tags likya, lycian, lycianway, kas, patara, kekova, tlos, letoon, demre, oludeniz, kayakoy, saklikentgorge, babadag, cirali. Do not open them again.
+- The Fethiye market photo of Sharon Hahn Darlin shows the **Friday** market: not used.
+- `kekova` is black and white with a coloured boat: the sarcophagus in the water is behind it. Change it if a better one is found.
+- **Unsplash works with the web reader** (25 December 2026: search pages `/s/photos/<words>` and photo pages; its robots.txt allows both, only `/photos/*/download` is shut), and the picture files come from images.unsplash.com, whose robots.txt allows everything. Still no `curl` on unsplash.com itself. Searched without success: kabak, faralya, butterfly valley, lycian way, likya yolu, antiphellos, theatre of Kas. Photo 9WJwL2AgXiA shows dried vegetables in Fethiye, but not which market: not used. HHsZb1pYUC4 says only "Turkey, Lycian Way", not which stretch: not used.
+- The three albums of Fredi Bach have only generic titles ("Kas 2014"), and show at most 50 photos each: no title names a missing place. The pictures themselves were not looked at one by one.
+
+**Not known, or weak**
+- Beds in Cirali: the weak point of the price. One hotel asks 170 euros (page without a year); the figure is 51.
+- Prices of `prices` and of the beds come from `strumenti/prezzi.json`, copied: the pages were read by the price chat, not here. The busy price is the normal one plus 50%, the middle of "40 to 60% more".
+- `tr-kaputas`: there is a fee, amount not found. `tr-teatro-kas`: no page speaks of a ticket or hours. `tr-patara-spiaggia`: not clear if the 15 euro ticket is needed for the beach alone.
+- `tr-olympos`: by road 37 minutes from Cirali, on foot along the beach a quarter of an hour. The app counts the road.
+- Day 5 of the long route: no luggage deposit was found at Xanthos; the plan B says it.
+- `tr-yanartas`: the length of the path comes from one page of 2022. `tr-tlos`: only a day trip with a guide, which also stops at Saklikent: **never `tr-saklikent` in the same route**. `tr-simena`: the boat of `tr-kekova` already stops there.
+- `tr-kekova`: 1 April to 30 October, prices of 2026. Prices of 2027 not out.
+- `tr-cammino-kabak`: only the winter times of the minibus were found, three a day.
+- Hours of the sites: the ministry gives them until 1 May 2027 (8-17 in Antalya province). `open` uses the shorter hours. Ride times are of November 2026: read them again in April.
+- Positions: approximate for Patara, its beach, Kaputas, the four of Antalya, the airport of Dalaman, bases.
+- Our estimates: length of visits, last start, the waiting added to the rides. The help for the pronunciation is ours, from the rules of turkeytravelplanner.com.
+- `before_min` and a bed near the airport: not known.
+
+**Holidays:** the feast of the sacrifice, 15 to 19 May 2027, has `avoid`. The dates of the religious feasts come from two pages of the same site (turkeytravelplanner.com): a second, independent page is still to be found. A web search on 25 December 2026 gave the same days from several Turkish newspapers, but none of those pages opens here (cnnturk.com, dunya.com, turkgun.com, officeholidays.com, vakithesaplama.diyanet.gov.tr are closed), so they are not among the sources. 19 May is a national holiday every year: after 2027 it needs its own line.
+
+**Decided:** Cirali stays in the 8 day route (two independent pages agree on the bus to Kas). The Antalya Museum stays out: closed at least until 1 May 2027. No boat trip to Kastellorizo in a route.
+
+**For the 12 day route:** https://lycian-way.com/route-changes/ and `/sections/` (length, climb, state of the signs, per stretch). On 5 December 2026 Adrasan-Cirali and Cirali-Tekirova were damaged. From May to October forests can close for fire risk. Kas-Limanagzi has a cliff: by boat, not on foot.
+
+**Sites opened for us, do not ask again:** batiantalyatur.com.tr, flickr, live.staticflickr.com, router.project-osrm.org, turkishmuseums.com, antalya/mugla/kvmgm/s3.ktb.gov.tr, lycian-way.com, cultureroutesinturkey.com, turkeytravelplanner.com (one page every 10 seconds; food, phrases, holidays, tips), kekovaboattour.com, fethiyetours.com, kasturlari.com, batinboat.com, unsplash.com. Closed: Wikipedia, Wikivoyage, timeanddate, the pages with bed prices. goturkiye.com answers 403 to programs and whc.unesco.org has a check against robots. One euro is 55 lira.
+
+**Asks other files:** nothing any more: `ktb.gov.tr` and `muze.gov.tr` are in `official_domains`, and the prefix `tr-` is in `prova-voli`.
+
+**Next:** 1. the second page for the feast (`vakithesaplama.diyanet.gov.tr`, the official calendar, has to be opened in the environment: asked, not answered yet); 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. the neighbour countries on the map (`strumenti/mappa-vicini.js`): Greek islands, not done.

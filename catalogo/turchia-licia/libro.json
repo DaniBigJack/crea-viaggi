@@ -1,0 +1,267 @@
+{
+  "format": 2,
+  "style": "hr",
+  "cover": [
+    "Il libro delle storie",
+    "Pirati, mostri di fuoco e città sommerse: un capitolo per ogni luogo della costa licia."
+  ],
+  "animal": {
+    "k": "aquila",
+    "testo": "Sul retro del libro, l'aquila reale: ogni tanto se ne vede una lungo la cresta del Babadağ, sopra i parapendii."
+  },
+  "plates": {
+    "kaleici": [
+      "porto",
+      0
+    ],
+    "porta-adriano": [
+      "porta",
+      0
+    ],
+    "duden": [
+      "cascata",
+      0
+    ],
+    "porto-antalya": [
+      "porto",
+      1
+    ],
+    "phaselis": [
+      "rovine",
+      0
+    ],
+    "olympos": [
+      "rovine",
+      1
+    ],
+    "yanartas": [
+      "fiamme",
+      0
+    ],
+    "cirali-spiaggia": [
+      "tartarughe",
+      0
+    ],
+    "kas": [
+      "tempio",
+      1
+    ],
+    "kaputas": [
+      "gola",
+      0
+    ],
+    "patara": [
+      "rovine",
+      0
+    ],
+    "simena": [
+      "kekova",
+      0
+    ],
+    "kekova": [
+      "kekova",
+      1
+    ],
+    "san-nicola": [
+      "chiesa",
+      0
+    ],
+    "myra": [
+      "tempio",
+      1
+    ],
+    "tombe-fethiye": [
+      "tempio",
+      0
+    ],
+    "paspatur": [
+      "porto",
+      0
+    ],
+    "kayakoy": [
+      "villaggio",
+      0
+    ],
+    "oludeniz": [
+      "laguna",
+      0
+    ],
+    "babadag": [
+      "laguna",
+      1,
+      "cable"
+    ],
+    "xanthos": [
+      "rovine",
+      1
+    ],
+    "letoon": [
+      "rovine",
+      0
+    ],
+    "patara-spiaggia": [
+      "tartarughe",
+      1
+    ],
+    "saklikent": [
+      "canyon",
+      0
+    ],
+    "tlos": [
+      "tempio",
+      1
+    ]
+  },
+  "chapters": {
+    "kaleici": {
+      "t": "La terra di Attalo",
+      "s": "La fondò Attalo II, re di Pergamo, e la chiamò Attaleia: la terra di Attalo. Il nome, consumato dai secoli, è diventato Antalya. Per duemila anni la città è rimasta tutta qui, dentro le mura: romana, bizantina, selgiuchide, ottomana. Quella grande che si vede intorno è cresciuta solo dopo la Seconda guerra mondiale.",
+      "f": "Il Minareto Tronco sta accanto a un edificio che è stato tempio romano, chiesa bizantina e moschea.",
+      "checked": true
+    },
+    "porta-adriano": {
+      "t": "I solchi dei carri",
+      "s": "Nel 130 l'imperatore Adriano venne in visita, e la città lo accolse con tre archi di marmo. Le statue che forse stavano in cima non ci sono più. Restano i segni dei carri: per secoli le ruote sono passate sotto l'arco centrale e hanno scavato la pietra così a fondo che oggi ci si cammina sopra una passerella trasparente.",
+      "f": "Le due torri non sono sorelle: una è romana, l'altra la rifece un sultano selgiuchide nel Duecento.",
+      "checked": true
+    },
+    "duden": {
+      "t": "Il fiume che finisce in un salto",
+      "s": "Di solito un fiume arriva al mare piano piano. Il Düden no: attraversa la città, arriva sul bordo della scogliera e si butta. Quaranta metri d'aria, poi le onde. Se il sole è dalla parte giusta, nello spruzzo si accende un arcobaleno. Intorno la gente beve il tè, come se fosse una cosa normale.",
+      "f": "Questa cascata ha anche un altro nome: Karpuzkaldıran.",
+      "checked": true
+    },
+    "porto-antalya": {
+      "t": "La ragione di tutto",
+      "s": "Prima del porto non c'era la città: Antalya è nata per questo piccolo specchio d'acqua. Ci sono passati i pirati, e poi la flotta di Pompeo, che ne fece una sua base. Da qui partiva quello che cresceva nella grande pianura, fino ai piedi dei monti del Tauro. Oggi partono solo gite, e chi resta a terra guarda.",
+      "f": "Nel 1984 il restauro della città vecchia vinse la Mela d'Oro, un premio internazionale del turismo.",
+      "checked": true
+    },
+    "phaselis": {
+      "t": "Profumo di rose",
+      "s": "Duemila anni fa da questi moli partivano olio di rose, profumi e il legno dei boschi. Le navi avevano tre porti tra cui scegliere. A teatro si andava per lo spettacolo, ma dietro la scena c'erano i monti: anche la commedia più noiosa aveva un bel fondale. Ci si siede in alto e si capisce subito.",
+      "f": "Quando venne Adriano, gli costruirono una porta anche qui, all'ingresso del porto sud.",
+      "checked": true
+    },
+    "olympos": {
+      "t": "Il capitano e la sua nave",
+      "s": "Zenicete era un capo dei pirati e fece di Olympos il suo covo. Durò fino al 67 avanti Cristo, quando i Romani ripulirono il mare. Vicino alla foce del fiume, in una nicchia della roccia, riposa un altro uomo di mare: il capitano Eudemo. Sul suo sarcofago ci sono dei versi per lui e, scolpita di lato, la sua nave.",
+      "f": "Il fiume divideva la città in due: le rive erano moli, unite da un ponte. Se ne vede ancora un pilone.",
+      "checked": true
+    },
+    "yanartas": {
+      "t": "Il respiro della Chimera",
+      "s": "La Chimera era un mostro che sputava fuoco. Il re della Licia mandò Bellerofonte a ucciderla, e lui ci riuscì in groppa a Pegaso, il cavallo alato. Ma il fuoco è rimasto: continua a uscire dalla roccia, notte e giorno. Gli antichi pensarono che fosse la casa di Efesto, il dio fabbro, e gli fecero un santuario.",
+      "f": "Yanartaş vuol dire pietra che brucia. Chi cammina sulla Via Licia a volte ci scalda il tè.",
+      "checked": true
+    },
+    "cirali-spiaggia": {
+      "t": "La spiaggia che di notte è chiusa",
+      "s": "Di giorno la spiaggia è di tutti, di notte è delle tartarughe. Escono dal mare, scavano una buca, lasciano le uova e tornano in acqua. I piccoli nascono e corrono verso il mare: una torcia accesa può confonderli. Per questo, la sera, qui si spegne tutto. I volontari proteggono i nidi dal 1994.",
+      "f": "Le mattine d'estate si aprono i nidi già lasciati, per aiutare chi è rimasto indietro.",
+      "checked": true
+    },
+    "kas": {
+      "t": "Il posto di fronte",
+      "s": "Sui monti c'era Phellos, il paese delle pietre. Giù, sul mare, il suo porto: Antiphellos, cioè quello di fronte a Phellos. Poi arrivarono i commerci e il porto diventò più ricco e più grande della città che lo aveva fondato. Oggi si chiama Kaş, e tra le case spuntano ancora le tombe dei suoi primi abitanti.",
+      "f": "In una tomba nella roccia, vicino al teatro, sono scolpite 24 donne che danzano.",
+      "checked": true
+    },
+    "kaputas": {
+      "t": "Dove la montagna si apre",
+      "s": "La strada corre alta sul mare, una curva dopo l'altra, tutta roccia. Poi la montagna si apre in una fessura, e in fondo c'è un pezzetto di sabbia. L'acqua è di un turchese che in foto sembra finto. Si scende ridendo e si risale in silenzio: la scala è lunga, e i gradini si contano sempre al ritorno.",
+      "f": "A piedi nudi i sassolini scottano: le scarpe da scoglio qui servono davvero.",
+      "checked": true
+    },
+    "patara": {
+      "t": "Il parlamento nella sabbia",
+      "s": "I Lici avevano un parlamento. Ogni città mandava i suoi rappresentanti, le grandi di più e le piccole di meno, e ci si riuniva qui, in una sala con venti file di gradini. Duemila anni dopo, Alexander Hamilton portò la Lega licia come esempio a chi stava scrivendo le regole degli Stati Uniti. Poi la sabbia coprì quasi tutto.",
+      "f": "Sul faro, in lettere di bronzo dorato, c'era scritto che Nerone lo aveva voluto per la sicurezza dei marinai.",
+      "checked": true
+    },
+    "simena": {
+      "t": "Il guardiano dello stretto",
+      "s": "Tra l'isola di Kekova e la costa restano solo due passaggi stretti. Chi navigava qui doveva per forza usarne uno, e il castello stava lì a guardare. Dentro le mura c'è una sorpresa: un teatro piccolissimo, scavato nella roccia. Dall'ultima fila non si vede solo la scena, si vede tutto lo stretto.",
+      "f": "Con circa 300 posti è il teatro più piccolo della Licia.",
+      "checked": true
+    },
+    "kekova": {
+      "t": "La città che è scivolata giù",
+      "s": "Nel secondo secolo una serie di terremoti abbassò la costa di qualche metro. Mezza città finì in acqua, ma non crollò: scese. Per questo si vedono ancora le scale che entrano nel mare, i muri dei magazzini, le pietre di un molo. Nessuno può fermarsi né nuotare qui sopra, ed è il motivo per cui è ancora tutto al suo posto.",
+      "f": "Una grotta qui vicino è chiusa da una catena dal 2025: ci nascono i piccoli della foca monaca, che è rarissima.",
+      "checked": true
+    },
+    "san-nicola": {
+      "t": "Il santo portato via",
+      "s": "Nicola fu vescovo di Myra, e tanti anni dopo la sua morte i pellegrini diretti a Gerusalemme si fermavano qui per lui. Nel 1087 si fermarono anche dei mercanti di Bari. Aprirono la tomba, presero le ossa e ripartirono: per questo oggi san Nicola è a Bari. Qui resta la sua storia, dipinta sui muri.",
+      "f": "Un secolo dopo il fiume cambiò letto e il fango coprì la città e la chiesa.",
+      "checked": true
+    },
+    "myra": {
+      "t": "Case per sempre",
+      "s": "I Lici costruivano le case in legno, e le case sono sparite. Ma per i morti copiarono la stessa casa nella roccia: le travi, le porte, i tetti. Così guardando le tombe si vede come vivevano i vivi. In una c'è tutta la famiglia, scolpita accanto a chi se n'era andato.",
+      "f": "I documenti antichi chiamavano Myra la città più splendente.",
+      "checked": true
+    },
+    "tombe-fethiye": {
+      "t": "La firma del viaggiatore",
+      "s": "Chi era Aminta? Nessuno lo sa bene: restano il suo nome e quello del padre, incisi accanto alle colonne. La porta è di pietra e imita il legno, con i chiodi e tutto. Dentro ci sono tre letti, sempre di pietra. Nell'Ottocento il francese Charles Texier disegnò la tomba e, già che c'era, ci lasciò la firma.",
+      "f": "La firma è in alto a sinistra sulla facciata. Oggi non si fa più: la pietra si guarda e basta.",
+      "checked": true
+    },
+    "paspatur": {
+      "t": "La fontana del ritorno",
+      "s": "Nel 1957 un terremoto distrusse gran parte di Fethiye, e quasi tutto fu rifatto nuovo. Paspatur restò: pochi vicoli, le botteghe, un bagno turco del Cinquecento dove ci si lava ancora. In mezzo c'è una fontana. Dicono che chi beve una volta troverà sempre una ragione per tornare.",
+      "f": "La via degli ombrelli è più bella la mattina presto, prima che aprano i negozi.",
+      "checked": true
+    },
+    "kayakoy": {
+      "t": "Quelli che partirono",
+      "s": "Fino al 1923 qui si chiamava Levissi. C'erano la farmacia, l'ufficio postale, le scuole, il mercato. Poi Grecia e Turchia decisero di scambiarsi le persone, e tutti dovettero partire. Molti arrivarono vicino ad Atene e diedero al nuovo paese il nome di casa: Nea Makri, la nuova Makri. Nei cortili i loro fichi crescono ancora.",
+      "f": "Negli angoli dei vicoli i muri sono arrotondati: così gli animali con il carico passavano senza incastrarsi.",
+      "checked": true
+    },
+    "oludeniz": {
+      "t": "Belcekız che aspettava",
+      "s": "Un giovane marinaio partì con il mare cattivo, anche se tutti gli dicevano di no. Non tornò. Belcekız, la ragazza che lo amava, morì di dolore, e la spiaggia aperta porta il suo nome. Accanto, la laguna è sempre ferma, anche quando fuori ci sono le onde: per questo Ölüdeniz vuol dire mare morto.",
+      "f": "È una delle versioni della leggenda: a Fethiye se ne raccontano altre.",
+      "checked": true
+    },
+    "babadag": {
+      "t": "Il padre dei monti",
+      "s": "Baba Dağı vuol dire monte padre: sale dritto dal mare per quasi duemila metri, e fino a marzo può avere la neve in cima. In basso ci sono i pini della costa, più su i cedri. Sulla terrazza le vele si stendono a terra, si gonfiano, e dopo tre passi sono già in aria. Chi resta trattiene il fiato per loro.",
+      "f": "Lungo la cresta passano ogni tanto le capre selvatiche.",
+      "checked": true
+    },
+    "xanthos": {
+      "t": "La città che si chiamava Arnna",
+      "s": "I Greci la chiamarono Xanthos, ma nella loro lingua i Lici dicevano Arnna. Quando arrivò il generale persiano Arpago, verso il 545 avanti Cristo, si difesero con tutte le forze, e il loro coraggio diventò famoso. Molto dopo arrivò un inglese, Charles Fellows: nel 1842 i monumenti più belli partirono per Londra.",
+      "f": "Sono ancora là, al British Museum: tra gli altri il monumento delle Nereidi e la tomba di Payava.",
+      "checked": true
+    },
+    "letoon": {
+      "t": "La pietra in tre lingue",
+      "s": "Nel 1973 gli archeologi trovarono una pietra scritta in licio, in greco e in aramaico: la stessa storia, raccontata tre volte. Parla di un nuovo culto e delle sue regole. Chi non le rispetta, avverte, dovrà risponderne a Leto, ai suoi figli e alle Ninfe. E le Ninfe qui sono di casa: la loro fontana è ancora in parte sott'acqua.",
+      "f": "I templi sono tre, uno accanto all'altro: quello di Artemide, in mezzo, è il più piccolo.",
+      "checked": true
+    },
+    "patara-spiaggia": {
+      "t": "Venti chilometri di niente",
+      "s": "Quasi venti chilometri di sabbia, e nessun albergo: le rovine qui dietro non hanno difeso solo sé stesse, hanno difeso anche la spiaggia. Le dune si muovono con il vento, e sotto potrebbe esserci ancora qualche pezzo di città. Si cammina finché si vuole. Quando non si sente più nessuno, si è arrivati.",
+      "f": "Secondo una leggenda greca, a Patara nacque Apollo.",
+      "checked": true
+    },
+    "saklikent": {
+      "t": "Il pastore e la capra",
+      "s": "Saklıkent vuol dire città nascosta. Si racconta che negli anni Ottanta un pastore cercasse una capra scappata: la seguì tra le rocce e trovò l'ingresso della gola. Dentro, le pareti salgono per trecento metri e in certi punti quasi si toccano. L'acqua viene da sorgenti profonde ed è gelida anche ad agosto.",
+      "f": "La gola è lunga quasi 18 chilometri: se ne visita solo l'inizio.",
+      "checked": true
+    },
+    "tlos": {
+      "t": "Il cavaliere di Pegaso",
+      "s": "La gente di Tlos diceva che Bellerofonte era uno di loro: l'eroe che domò Pegaso e uccise la Chimera. Sulla tomba più bella lo scolpirono in volo, sul cavallo alato. Oggi si guarda solo da lontano. In cima alla rupe, nell'Ottocento, un signore ottomano, Kanlı Ali Ağa, si costruì la casa con le pietre degli antichi.",
+      "f": "Il paese è cresciuto accanto alle rovine: tra le tombe si incontrano galline e capre.",
+      "checked": true
+    }
+  }
+}
