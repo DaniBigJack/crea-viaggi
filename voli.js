@@ -312,8 +312,8 @@
       const modi = (x.at ? [min(x.at), null] : [null]).map(nom => ({ ...nuova, nom }));   // prima alla sua ora, se si può; poi appena si arriva
       if (!A) { for (let k = 0; k <= P.length; k++) modi.some(y => guarda([...P.slice(0, k), y, ...P.slice(k)], y)); return bene; }
       // Appena atterrati: dopo la corsa dall'aeroporto, dopo l'albergo e dopo le tappe già arrivate dall'ultimo giorno. Il primo posto buono è il primo della giornata
-      const dopo = f => P.reduce((n, y, i) => f(y) ? i + 1 : n, 0), da = dopo(y => y.l), gia = P.some(y => y.bagagli);
-      for (let k = dopo(y => y.l || y.bagagli || y.mossa); k <= P.length && !(bene && !bene.voto[0]); k++)
+      const oltre = f => P.reduce((n, y, i) => f(y) ? i + 1 : n, 0), da = oltre(y => y.l), gia = P.some(y => y.bagagli);
+      for (let k = oltre(y => y.l || y.bagagli || y.mossa); k <= P.length && !(bene && !bene.voto[0]); k++)
         for (const h of new Set([da, k])) if (modi.some(y => guarda([...P.slice(0, h), ...(gia ? [] : [{ bagagli: true }]), ...P.slice(h, k), y, ...P.slice(k)], y))) break;
       return bene;
     }
