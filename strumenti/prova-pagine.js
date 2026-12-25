@@ -76,6 +76,10 @@ const server = http.createServer((q, r) => {
     if (await largo(p)) (visto.largo ||= []).push('giorno aperto');
   };
 
+  // Un viaggio che l'ultimo giorno, prima del volo, fa vedere ancora qualcosa. E il telefono che non apre il foglio "Condividi"
+  const ULTIMO = POSTI.flatMap(d => d.routes.filter(r => r.days.at(-1).stops.length).map(r => { const m = r.months[0]; return { giorni: r.days.length, id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.') }; }))[0];
+  const muto = p => p.evaluate(() => { window.copiati = []; navigator.share = async () => { throw new DOMException('no', 'NotAllowedError'); }; Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { copiati.push(t); } } }); });
+
   const VICINI = 'M0,0L90,0L90,90Z';
   const COMPUTER = { viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false };
   const lavori = [
@@ -183,6 +187,37 @@ const server = http.createServer((q, r) => {
         if (!/^Le mie scelte.*\nSì: .+\nhttp.*\?v=\w{22}$/.test(a || '') || !/Da fare:\n- [^]*Già fatto:\n- Prenotare i voli\nhttp/.test(b || '') || /undefined|null/.test(a + b)) visto.mandati = [a, b];
       }
     }),
+    // La pagina si ridisegna spesso (un giorno aperto, un timbro, il tema, la barra del browser): quello che si è aperto o scritto resta, e niente salta
+    pagina('Nel viaggio, ridisegnando non si perde niente', '?v=' + CODICE, '#costo', {
+      database: DOC, async poi(p, visto) {
+        const giorno = p.locator('#acc .acc > button').nth(2), y = async () => Math.round((await giorno.boundingBox()).y);
+        await p.locator('#costo summary').click(); await giorno.scrollIntoViewIfNeeded(); const prima = await y(); await giorno.click(); await p.locator('#acc .acc.open').waitFor();
+        if (!await p.locator('#costo[open]').count() || Math.abs(await y() - prima) > 2) visto.costo = [prima, await y()];
+        await p.locator('nav.tabs a[href="#mappa"]').click(); await p.locator('#mchips [data-i="2"]').click(); await p.locator('#mlist .day').waitFor();
+        const segna = () => p.locator('#mlist .day').evaluate(e => { e.segnato = 1; }), resta = async (w, h) => { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(150); return p.locator('#mlist .day').evaluate(e => !!e.segnato); };
+        await segna(); if (!await resta(390, 760)) visto.barra = 'ridisegna'; if (await resta(700, 390)) visto.girato = 'non ridisegna';
+        await p.setViewportSize({ width: 390, height: 844 }); await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#nok').fill('5000'); const euro = await p.locator('#eur').inputValue();
+        await p.locator('header [data-act="tema-flip"]').click(); const dopo = [await p.locator('#nok').inputValue(), await p.locator('#eur').inputValue(), await p.locator('[data-act="tema"][aria-pressed="true"]').getAttribute('data-k')];
+        if (dopo.join() !== ['5000', euro, 'scuro'].join()) visto.cambio = dopo;
+      }
+    }),
+    ...(ULTIMO ? [pagina('Sulla mappa si sceglie anche l\'ultimo giorno, se c\'è qualcosa da vedere', '?v=' + ULTIMO.id + '#mappa', '#mchips button', { async poi(p, visto) {
+      await p.locator('#mchips button').last().click(); await p.locator('#mlist .day .stops > li').first().waitFor(); const g = await p.locator('#mchips [aria-pressed=true]').innerText(); if (!g.startsWith('G' + ULTIMO.giorni)) visto.ultimo = g;
+    } })] : []),
+    // Il calendario: ogni riga al massimo 75 byte, come vuole il formato, e nessuna lettera tagliata a metà
+    pagina('Il file del calendario', '?v=' + CODICE, '[data-act="ics"]', { database: DOC, async poi(p, visto) {
+      const scarica = p.waitForEvent('download'); await p.locator('[data-act="ics"]').first().click(); const f = fs.readFileSync(await (await scarica).path()), righe = f.toString('utf8').split('\r\n');
+      const lunghe = righe.filter(r => Buffer.byteLength(r) > 75); if (lunghe.length || f.includes('\uFFFD') || righe[0] !== 'BEGIN:VCALENDAR' || righe.at(-1) !== 'END:VCALENDAR' || !/[^\x00-\x7f]/.test(f.toString('utf8'))) visto.righe = [lunghe.slice(0, 3), righe.at(-1)];
+      const giorni = await p.locator('#acc .acc').count(), eventi = righe.filter(r => /^UID:.*-g\d+@viaggi$/.test(r)).length; if (eventi !== giorni) visto.eventi = [eventi, giorni];
+    } }),
+    // Se il telefono non apre il foglio per condividere, si copia: nessun pulsante resta muto, nemmeno in SOS
+    pagina('Se non si apre il foglio per condividere, si copia', '?v=' + CODICE, '[data-act="condividi"]', { database: DOC, altro: { permissions: ['geolocation'], geolocation: { latitude: 64.1, longitude: -21.9 } }, async poi(p, visto) {
+      await muto(p); await p.locator('[data-act="condividi"]').first().click(); await p.waitForFunction(() => copiati.length === 1);
+      await p.locator('.sosbtn').click(); await p.locator('[data-sos-loc]').click(); await p.waitForFunction(() => copiati.length === 2);
+      const [a, b] = await p.evaluate(() => copiati); if (!a.endsWith('?v=' + CODICE) || !b.endsWith('?q=64.10000,-21.90000')) visto.copiati = [a, b];
+      await p.goto(U + '#scheda-is-ring-road'); await p.reload(); await p.locator('[data-manda]').waitFor(); await muto(p); await p.locator('[data-manda]').click(); await p.waitForFunction(() => copiati.length === 1);
+      if (!/#apri-is-ring-road/.test((await p.evaluate(() => copiati))[0]) || await p.locator('[data-manda]').innerText() !== 'Link copiato') visto.proposta = await p.evaluate(() => copiati);
+    } }),
     // Chi ha creato il viaggio ne cambia i dettagli: parte la prova con la chiave, insieme ai soli campi che si possono cambiare
     pagina('Chi ha creato il viaggio ne cambia i dettagli', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', {
       database: { ...DOC, fields: { ...DOC.fields, ...campi({ impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) } }, async poi(p, visto) {

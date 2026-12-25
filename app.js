@@ -65,7 +65,14 @@ const luceFrase = l => l.frase ? `<p class="small mute">${l.frase}</p>` : '';
 const layer = $('#layer');
 // Per la tastiera e per chi ascolta: ridisegnando la pagina il pulsante appena usato rinasce, e si resta su quello
 const stesso = e => !e || e === document.body ? null : e.isConnected ? e : [...(layer.lastElementChild || document).querySelectorAll(e.tagName + [...e.attributes].filter(a => /^(data-|id$)/.test(a.name)).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join(''))].find(x => x.getClientRects().length);
-const resta = fai => { const a = document.activeElement; fai(); if (a !== document.activeElement) stesso(a)?.focus({ preventScroll: true }); };
+// Anche i riquadri che si aprono (il costo, il piano B…) restano aperti: se si richiudono, la pagina salta
+const riquadro = d => (d.id || d.dataset.pb || '') + d.querySelector('summary')?.textContent;
+const resta = fai => {
+  const a = document.activeElement, sez = '#v-' + curView + ' details', aperti = new Set([...document.querySelectorAll(sez + '[open]')].map(riquadro)); fai();
+  if (aperti.size) document.querySelectorAll(sez).forEach(d => { if (aperti.has(riquadro(d))) d.open = true; });
+  // Un attimo dopo, quando esperimenti.js ha rimesso il libro: misurando la pagina prima, Chrome la farebbe scorrere di quel pezzo
+  queueMicrotask(() => { if (a !== document.activeElement) stesso(a)?.focus({ preventScroll: true }); });
+};
 const vaiA = e => { if (!e) return; if (e.tabIndex < 0) e.tabIndex = -1; e.focus({ preventScroll: true }); };
 let toccato;   // su iPhone un pulsante toccato non prende il fuoco: si tiene a mente, per tornarci
 document.addEventListener('click', e => { toccato = e.target.closest('button,a'); }, true);
@@ -475,7 +482,7 @@ function passHTML() {
 }
 function renderMap() {
   const c = $('#mchips');
-  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.slice(0, DAYS.length - 1).map((d, i) => `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">G${i + 1}<span class="sr">, giorno ${i + 1}: ${esc(d.t)}</span></button>`).join('');
+  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.map((d, i) => i < DAYS.length - 1 || d.stops.some(s => s.c !== 'volo') ? `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">G${i + 1}<span class="sr">, giorno ${i + 1}: ${esc(d.t)}</span></button>` : '').join('');   // l'ultimo giorno solo se c'è altro oltre al volo
   const m = $('#map'), w = m.clientWidth || Math.min(innerWidth, 640), tmp = document.createElement('div');
   tmp.innerHTML = mapSVG(msel, null, w); const s = tmp.firstElementChild;
   m.setAttribute('viewBox', s.getAttribute('viewBox')); m.innerHTML = s.innerHTML;
@@ -577,7 +584,9 @@ async function calendarExport() {
   const pad = n => String(n).padStart(2, '0'), d8 = ds => ds.replace(/-/g, '');
   const utc = ms => { const d = new Date(ms); return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`; };
   const txt = v => String(v || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, m => '\\' + m);
-  const fold = l => l.length <= 74 ? l : l.match(/.{1,74}/g).join('\r\n ');
+  // Una riga di calendario ha al massimo 75 byte, e una lettera accentata ne occupa due: si va a capo contando i byte, mai a metà di una lettera
+  const byte = c => new TextEncoder().encode(c).length;
+  const fold = l => { let n = 0, r = ''; for (const c of l) { const b = byte(c); if (n + b > 74) { r += '\r\n '; n = 1; } r += c; n += b; } return r; };
   const next = ds => { const [y, m, d] = ds.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10); };
   const uid = T.creato ? (await Database.impronta(T.id)).slice(0, 16) : T.id;
   const now = utc(Date.now()), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//I Viaggi di Daniele//Crea Viaggi//IT', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + txt(T.titolo)];
@@ -758,16 +767,15 @@ async function dettagliSheet() {
   });
 }
 // true se il link è partito o è stato copiato, false se ci si è ripensato
-const manda = async (url, detto, text) => {
-  if (navigator.share) return navigator.share({ title: T.titolo, ...(text ? { text } : {}), url }).then(() => true, () => false);
-  try { await navigator.clipboard.writeText(url); toast(detto); } catch (e) { prompt('Il link', url); }
-  return true;
-};
+const manda = (url, detto, text) => foglio({ title: T.titolo, ...(text ? { text } : {}), url }, url, detto, 'Il link');
 // Un testo da mandare agli altri: con il foglio del telefono, o copiato
-const mandaTesto = async (txt, detto) => {
-  if (navigator.share) return navigator.share({ text: txt }).catch(() => {});
-  try { await navigator.clipboard.writeText(txt); toast(detto); } catch (e) { prompt('Il messaggio', txt); }
-};
+const mandaTesto = (txt, detto) => foglio({ text: txt }, txt, detto, 'Il messaggio');
+// Se il foglio del telefono non si apre, il pulsante non resta muto: si copia
+async function foglio(cosa, testo, detto, titolo) {
+  if (navigator.share) try { await navigator.share(cosa); return true; } catch (e) { if (e.name === 'AbortError') return false; }
+  try { await navigator.clipboard.writeText(testo); toast(detto); } catch (e) { prompt(titolo, testo); }
+  return true;
+}
 const linkViaggio = () => new URL(location.search || './', location.href).href;
 // Le scelte e le spunte restano sul telefono di chi le fa: per decidere insieme si mandano nel gruppo
 function scelteTesto() {
@@ -827,9 +835,7 @@ function sosSheet() {
         navigator.geolocation.getCurrentPosition(p => {
           fine();
           const txt = `La mia posizione: https://maps.google.com/?q=${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`;
-          if (navigator.share) navigator.share({ text: txt }).catch(() => {});
-          else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('Posizione copiata: incollala in un messaggio'));
-          else prompt('La tua posizione', txt);
+          mandaTesto(txt, 'Posizione copiata: incollala in un messaggio');   // il GPS può metterci tanto, e allora il telefono non apre più il foglio: si copia
         }, () => { fine(); toast('Posizione non disponibile: controlla che il GPS sia acceso'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
       };
     }
@@ -920,8 +926,7 @@ document.addEventListener('click', async e => {
   const a = e.target.closest('[data-act]'); if (!a) return;
   const i = +a.dataset.i;
   switch (a.dataset.act) {
-    case 'tema': temaSet(a.dataset.k); a.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === a)); temaIcon(); break;
-    case 'tema-flip': temaSet(temaDark() ? 'chiaro' : 'scuro'); temaIcon(); if (curView === 'info') renderInfo(); break;
+    case 'tema': case 'tema-flip': temaSet(a.dataset.k || (temaDark() ? 'chiaro' : 'scuro')); temaIcon(); document.querySelectorAll('[data-act="tema"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === temaGet())); break;
     case 'g-quiz': quizSheet(); break;
     case 'g-mis': misSheet(); break;
     case 'g-bingo': bingoSheet(); break;
@@ -934,7 +939,7 @@ document.addEventListener('click', async e => {
     case 'open-day': {
       openDays.add(i);
       const go = () => setTimeout(() => { const d = a.dataset.j ? document.querySelectorAll(`#day-${i} .stops>li`)[a.dataset.j] : $('#day-' + i); if (!d) return; d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); vaiA(a.dataset.j ? d : d.closest('.acc')?.querySelector('button') || d); }, 60);
-      if (curView === 'programma') { e.preventDefault(); renderProg(); }
+      if (curView === 'programma') { e.preventDefault(); resta(renderProg); }
       go(); break;
     }
     case 'msel': msel = a.dataset.i === '' ? null : i; if (location.hash !== '#mappa') location.hash = '#mappa'; resta(renderMap); break;
@@ -981,7 +986,9 @@ function schedule() { if (pend) return; pend = true; requestAnimationFrame(() =>
 Store.on('*', schedule);
 Store.on('timbri', () => setTimeout(checkBadges, 0));
 addEventListener('hashchange', route);
-addEventListener('resize', () => { if (curView === 'mappa') renderMap(); });
+// Conta solo la larghezza: l'altezza cambia ogni volta che la barra del browser va e viene, e ridisegnando si chiuderebbe il posto appena toccato
+let largo = innerWidth;
+addEventListener('resize', () => { if (innerWidth === largo) return; largo = innerWidth; if (curView === 'mappa') resta(renderMap); });
 
 if (phase() === 'during') openDays.add(dayIdx(today()));   // in viaggio si apre già il giorno di oggi
 // L'app resta aperta in tasca: quando si riprende in mano, "Adesso" e il giorno sono quelli giusti
@@ -991,7 +998,7 @@ document.addEventListener('visibilitychange', () => {
   const nuovo = today() !== giornoVisto, ph = phase();
   if (curView !== 'programma' || !nuovo && (ph !== 'during' || Date.now() - visto < 6e4)) return;
   if (nuovo) { giornoVisto = today(); openDays.clear(); if (ph === 'during') openDays.add(dayIdx(giornoVisto)); scrollTo(0, 0); }
-  renderProg();
+  resta(renderProg);
 });
 route();
 checkBadges();
