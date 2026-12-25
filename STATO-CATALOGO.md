@@ -64,6 +64,8 @@ Euros per person per day, without the flight, exact numbers before the rounding 
 
 **Answers that find no trip**, before and after Crete, on all combinations of April, May, June, September and October: 661 to 175 of 12,375. Low budget with a mild or warm place: 265 to 33 of 2,750. The same in May and June: 212 to 17 of 1,100 (May 119 to 17, June 93 to 0).
 
+**Tests, 25 December 2026, with main 5e00e2d merged and `creta` in `indice.json`:** `build.ps1` refuses nothing; `prova-componi.js` alone 201 of 201; `prova-abbina` 32, `prova-voli` 176, `prova-costi` 18, `prova-pagine` 61, `prova-google` 34, `prova-trasloco` 27, `prova-vecchi` 4, `prova-scambi` 27, all green. `prova-valida.ps1` 460 of 460, run before that merge. `prova-regole` not run. In the browser at 390x844, before the merge: the six routes in each of the five months, five pages each: no page error, nothing wider than the screen. After the merge: seven trips with all the days open, no page error. Looked at: the days of four of them, two in part; the PDF; the book up to chapter II; dark mode. Not looked at: every screenshot, a real phone, the live map.
+
 **Drafts:** Spinalonga, Gournia, Plakias, Preveli (they have a photo; boats, buses or hours are missing), Elafonisi, Samaria (hard walk), Paleochora, Kommos, Agia Triada, the walls of Heraklion, the museum of Chania (official: 15 euros, closed on Tuesday), Lato.
 
 ## Tenerife without a car (online since 25 December 2026)
