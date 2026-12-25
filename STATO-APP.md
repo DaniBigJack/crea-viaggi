@@ -101,7 +101,6 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 - A key with the last departure from the airport to the town (for example `to_town_until`: "23:30"): the app could say "at that hour there is no bus" instead of "check".
 - How to get to Jørpeland from Stavanger without a car: the only bed near an airport that `to_town` does not reach.
 - An optional `name` in a variant, for routes whose name says the direction. The app already reads it.
-- `nuova-zelanda-sud`, the mission "La prima foto di gruppo sotto il cielo di Christchurch": with the variant `contrario` people land in Queenstown, and the app leaves it out. A text without the town would always work.
 - `lapponia-finlandese`, suitcase: "Costume" speaks of the smoke sauna of Kiilopää, where no trip online goes yet: `blocks` would show it only when one does.
 
 ## Last changes
