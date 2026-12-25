@@ -212,7 +212,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   castello.closed_days = sette; r = O.adatta(x, null); prova('chiusa sempre: resta dov\'è, con la spiegazione', r.chiuse[0] === castello && dove(r, castello.id) === suo + 1 && /non ci sta/.test(r.date[0]), r?.date);
   delete castello.closed_days; prova('senza closed_days non cambia niente', O.adatta(x, null) === null);
   castello.closed_dates = [O.piu(x.start, suo).slice(5) + '/' + O.piu(x.start, suo + 1).slice(5)]; castello.closed_days = [lettera(x.start, suo)]; castello.closed_days_months = [1]; r = O.adatta(x, null);
-  prova('chiusa in due date: va altrove, e dice da quando a quando; il giorno della settimana vale solo nel suo mese', !r.chiuse.length && !serrato(castello, O.piu(x.start, dove(r, castello.id) - 1)) && /\(chiuso dal(l')? ?\d/.test(r.date[0]), r.date);
+  prova('chiusa in due date: va altrove, e dice da quando a quando; il giorno della settimana vale solo nel suo mese', !r.chiuse.length && !serrato(castello, O.piu(x.start, dove(r, castello.id) - 1)) && /\(dal(l')? ?\d.* è chiuso\)/.test(r.date[0]), r.date);
   delete castello.closed_dates; prova('  fuori da quel mese non si tocca niente', O.adatta(x, null) === null); delete castello.closed_days; delete castello.closed_days_months;
   // Quelle vere, tutte insieme, arrivando in ognuno dei sette giorni della settimana e intorno alle feste
   for (const [b, c] of vere) CHIAVI.forEach((k, i) => { if (c[i]) b[k] = c[i]; });

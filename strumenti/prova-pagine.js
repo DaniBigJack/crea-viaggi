@@ -82,11 +82,11 @@ const server = http.createServer((q, r) => {
     pagina('I Paesi vicini sulla mappa: sotto la terra del viaggio, in ogni disegno', '?v=' + VIAGGI[0].id, '.vmap svg', { vicini: VICINI, async poi(p, visto) {
       for (const [s, d] of [['programma', '.vmap svg'], ['mappa', '#map']]) { await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(d).waitFor(); if (!await p.evaluate(([d, v]) => document.querySelector(d + ' .land').previousElementSibling.matches(`.vicini[d="${v}"]`), [d, VICINI])) visto[s] = 'mancano'; }
     } }),
-    // In viaggio, il giorno prima di una festa e il giorno stesso: prima si legge tutto, poi la spiegazione si apre
+    // In viaggio, il giorno prima di una festa e il giorno stesso: prima si legge subito che cosa fare, poi la spiegazione si apre
     ...[['la vigilia', 13], ['il giorno', 14]].map(([nome, g]) => pagina('In viaggio, una festa: ' + nome, '?v=' + VIAGGI[0].id, '.vcover.oggi', {
-      feste: [{ name: 'Festa di prova', from: VIAGGI[0].mese + '-14', to: VIAGGI[0].mese + '-14', text: 'I negozi sono chiusi.' }], ora: `${anno}-${VIAGGI[0].mese}-${g}T10:00:00Z`, async poi(p, visto) {
+      feste: [{ name: 'Festa di prova', from: VIAGGI[0].mese + '-14', to: VIAGGI[0].mese + '-14', text: 'I negozi sono chiusi.', before: 'La spesa si fa oggi.' }], ora: `${anno}-${VIAGGI[0].mese}-${g}T10:00:00Z`, async poi(p, visto) {
         const O = p.locator('.vcover.oggi').locator('xpath=..'), t = g === 13 ? await O.locator('.vigilia').innerText() : (await O.locator('details', { hasText: 'In questo giorno:' }).locator('summary').click(), await O.locator('details[open]').first().innerText()).replace(/\s+/g, ' ').trim();
-        if (t !== (g === 13 ? 'Domani: Festa di prova. I negozi sono chiusi.' : 'In questo giorno: Festa di prova. I negozi sono chiusi.') || g === 14 && await O.locator('.vigilia').count()) visto.festa = t;
+        if (t !== (g === 13 ? 'Domani: Festa di prova. La spesa si fa oggi.' : 'In questo giorno: Festa di prova. I negozi sono chiusi.') || g === 14 && await O.locator('.vigilia').count()) visto.festa = t;
       }
     })),
     pagina('Prima domanda, telefono nuovo', '', '.scelte button', {

@@ -17,7 +17,7 @@ function date(route, D, r, regole) {
 }
 
 // Le feste e i periodi particolari del Paese in un viaggio che comincia quel giorno. Il giorno proposto lascia fuori quelli da evitare, se il mese lo permette
-const feste = (p, da, a = C.piu(da, p.route.days.length - 1)) => C.periodi(p.D.dest, da, a), brutto = L => L.some(x => x.evita);
+const feste = (p, da, a = C.piu(da, p.route.days.length - 1)) => C.periodi(p.D.dest, da, a, p.days.map(d => d.base)), brutto = L => L.some(x => x.evita);
 const proposto = p => { const L = p.date.filter(g => !brutto(feste(p, g))); return sabato(L.length ? L : p.date); };
 // p: route, D, tempi, days e tolte (da Abbina), regole, r (le risposte, con il mese), date (i giorni che vanno bene), chi (persone e citta: si aggiorna mentre si sceglie),
 //    ora (se il viaggio c'è già: start e voli), conto(n) = il costo per n persone, salva() = chi è cambiato, altroMese = che cosa fare per un altro mese

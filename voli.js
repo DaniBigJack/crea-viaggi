@@ -13,7 +13,7 @@
   const periodo = e => { const [da, a = da] = e.split('/'); return { da, a, ogni: da.length < 6 }; };
   const cade = ({ da, a, ogni }, giorno) => { const g = ogni ? giorno.slice(5) : giorno; return da <= a ? g >= da && g <= a : g >= da || g <= a; };
   const settimanale = (b, giorno) => !b.closed_days_months || b.closed_days_months.includes(Number(giorno.slice(5, 7)));
-  // In quel giorno è chiuso? null, o il perché da mettere dopo "chiuso": "il lunedì", "dal 28 dicembre al 1° gennaio"
+  // In quel giorno è chiuso? null, o il perché da mettere prima di "è chiuso": "il lunedì", "dal 28 dicembre al 1° gennaio"
   function chiuso(b, giorno) {
     const p = b.closed_dates?.map(periodo).find(x => cade(x, giorno)), n = settimana(giorno);
     return p ? quandoChiude(p) : b.closed_days?.includes(n) && settimanale(b, giorno) ? SETTIMANA[n] : null;
@@ -498,7 +498,7 @@
     if (z?.letto && S.in !== 'fine') frasi.push(`L'ultima notte è ${letto(z.base)}, e non ${a_(S.ultimaBase)}${z.notte ? ': per il volo partireste nel cuore della notte' : ''}.`);
     if (z?.sera) frasi.push(`L'auto si riconsegna il giorno prima del volo, ${con('il', data(N - 2))}.`);
     // Le giornate scambiate perché una tappa sarebbe stata chiusa
-    for (const { perche, giorni } of S.scambi || []) date.push(`${elenco(perche.map(x => `${x.b.name} (chiuso ${x.quando})`))}: per questo ${giorni.length > 2 ? 'abbiamo cambiato l\'ordine dei giorni' : 'abbiamo scambiato due giorni'}. ${giorni.map(x => `"${x.title}" ora è il ${quale(x.i)}`).join(', ')}.`);
+    for (const { perche, giorni } of S.scambi || []) date.push(`${elenco(perche.map(x => `${x.b.name} (${x.quando} è chiuso)`))}: per questo ${giorni.length > 2 ? 'abbiamo cambiato l\'ordine dei giorni' : 'abbiamo scambiato due giorni'}. ${giorni.map(x => `"${x.title}" ora è il ${quale(x.i)}`).join(', ')}.`);
     const days = gg.map((g, i) => {
       const { scritta, orari, da, fine, partenza, ferma, tocca, sera, domani, parte, nuova, i: era, ...d } = g;
       if (!tocca && !nuova) return pulisci(d, d.programma);
@@ -518,7 +518,7 @@
         }
         if (!orari || !x.b) return y;
         const v = orari[k];
-        if (mossa) { y.at = ora(v); (perChiuso ? date : frasi).push(`${x.b.name}${perChiuso ? ` (chiuso ${chiuso(x.b, data(daGiorno))})` : ''}: ora è il ${quale(i)}, verso ${le(v)}, e non il giorno ${daGiorno + 1}.`); }
+        if (mossa) { y.at = ora(v); (perChiuso ? date : frasi).push(`${x.b.name}${perChiuso ? ` (${chiuso(x.b, data(daGiorno))} è chiuso)` : ''}: ora è il ${quale(i)}, verso ${le(v)}, e non il giorno ${daGiorno + 1}.`); }
         else if (nom != null && Math.abs(v - nom) > 1 && (x.at || Math.abs(v - nom) > F.late_min)) { y.at = ora(v); if (Math.abs(v - nom) > F.late_min) frasi.push(`${x.b.name}: si comincia ${alle(v)}${x.at ? ` e non ${alle(min(x.at))}` : ''}.`); }
         return y;
       });
@@ -537,7 +537,7 @@
     });
     // Quello che resta in un giorno in cui è chiuso si dice, e la tappa lo porta con sé
     const ferme = O.chiuse(gg);
-    for (const { x, i } of ferme) { const n = chiuso(x.b, data(i)); for (const L of [days[i].programma, days[i].tappe]) L.forEach((y, k) => { if (y.b === x.b) L[k] = { ...y, chiuso: n }; }); date.push(`${x.b.name}, ${quale(i)}: ${n} è chiuso, e negli altri giorni non ci sta. Quel giorno non si può visitare.`); }
+    for (const { x, i } of ferme) { const n = chiuso(x.b, data(i)); for (const L of [days[i].programma, days[i].tappe]) L.forEach((y, k) => { if (y.b === x.b) L[k] = { ...y, chiuso: n }; }); date.push(`${x.b.name}, ${quale(i)}: ${n === con('il', data(i)) ? 'quel giorno' : n} è chiuso, e negli altri giorni non ci sta. In questa data non si può visitare.`); }
     const cause = { ...a?.perche, ...z?.perche }, gruppi = {};
     for (const x of S.perse) (gruppi[cause[x.b.id] || ''] ||= []).push(x);
     for (const [c, L] of Object.entries(gruppi)) frasi.push(`Non ${L.length > 1 ? 'ci stanno' : 'ci sta'}: ${nomi(L)}${c ? ` (${motivo(O, c)})` : ''}.`);

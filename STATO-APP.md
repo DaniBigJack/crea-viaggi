@@ -108,5 +108,5 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 - Same day, later: the drawn map shows only the part where the trip goes and names more of the beds.
 - The app reads closing **dates** too (`closed_dates`, `closed_days_months`): it moves the visit to another day or says that the place is closed. No place in the catalogue has the keys yet: format and validator first. A holiday that lasts the whole trip is said once, not on every day.
 - The drawn map can show the neighbour countries: they appear when the catalogue chat has run `strumenti/mappa-vicini.js` (chapter 18).
-- During the trip, Oggi tells the day before that a holiday starts tomorrow, with the whole text (chapter 5).
+- During the trip, the day before a holiday says "Domani: …", with what to do (`before`); a period can hold only for some beds (`bases`). Both are keys of `periods`: format and validator first (chapter 5).
 - Before: `git log`. The long history of 24 December is in this file at commit `acdc2f8`.

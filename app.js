@@ -378,14 +378,12 @@ function contoHTML(ph) {
 }
 
 // Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno e nel giorno prima.
-// In Oggi il giorno prima si legge tutto, quando si può ancora fare la spesa; nei giorni della festa la spiegazione si apre con un tocco
+// In Oggi la spiegazione si apre con un tocco; quello che c'è da fare il giorno prima (before nel catalogo) si vede subito
 const festeHTML = () => (T.feste || []).length ? `<div class="box" id="feste"><b>Nei giorni del viaggio</b><ul class="small">${T.feste.map(f => `<li><b>${esc(f.nome)}</b>, ${esc(f.quando)}. ${esc(f.testo)}</li>`).join('')}</ul></div>` : '';
-const festaHTML = (d, oggi) => {
-  const riga = f => `<b>${esc(f[0])}</b> ${esc(f[1])}`, testi = f => (f[2] || []).map(k => T.feste[k]).filter(Boolean), p = x => `<p class="small">${x}</p>`, f = d.festa, v = d.vigilia;
-  if (!oggi) return [f, v].filter(Boolean).map(x => p(riga(x))).join('');
-  return (f ? `<details class="road tardi"><summary><span>${riga(f)}</span></summary><div class="rbody">${testi(f).map(x => `<p>${esc(x.testo)}</p>`).join('')}</div></details>` : '')
-    + (v ? `<p class="planb vigilia"><b>${esc(v[0])}</b> ${testi(v).map(x => `${esc(x.nome)}. ${esc(x.testo)}`).join(' ')}</p>` : '');
-};
+const festaHTML = (d, oggi) => [d.festa, d.vigilia].filter(Boolean).map(f => {
+  const riga = `<b>${esc(f[0])}</b> ${esc(f[1])}`, L = oggi ? (f[2] || []).map(k => T.feste[k]).filter(Boolean) : [];
+  return f === d.vigilia && L.some(x => x.prima) ? `<p class="planb vigilia">${riga}</p>` : L.length ? `<details class="road tardi"><summary><span>${riga}</span></summary><div class="rbody">${L.map(x => `<p>${esc(x.testo)}</p>`).join('')}</div></details>` : `<p class="small">${riga}</p>`;
+}).join('');
 
 // ——— PROGRAMMA: copertina, mappa, giorni ———
 const openDays = new Set();
