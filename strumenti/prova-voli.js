@@ -112,7 +112,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   prova('  le ore per le tappe principali comprendono quelle per tutte, e restano fuori solo facoltative', molli.length && dure.every(dentro) && [...fuori].every(b => b.optional), [dure, molli, [...fuori].map(b => b.id)]);
   r = fai(x, '16:00', '15:00', 1); prova('  e infatti: prima notte a Reykjavík, niente perso', r.ok && r.days.length === 12 && !r.perse.length && r.days[0].base === 'reykjavik' && dove(r, 'is-vidgelmir') === 2, r.frasi);
   r = fai(caso('is-ring-road', 9, 15), '16:00'); prova('  a metà settembre sarebbe buio: prima notte a Reykjavík', r.ok && r.days[0].base === 'reykjavik' && r.days[1].base === 'budardalur', r.frasi);
-  x = caso('cr-vulcano-nuvole-pacifico', 2); r = fai(x, null, '09:30');
+  x = caso('cr-vulcano-nuvole-pacifico', 2, 11); r = fai(x, null, '09:30');   // l'11, così Manuel Antonio cade di mercoledì: il martedì è chiuso
   prova('B. Costa Rica alle 09:30: ultima notte vicino all\'aeroporto, auto resa la sera prima, niente perso', r.ok && r.days[6].base === 'notte-SJO' && r.taxi.rientro && r.volo.rientro.entro === '06:30' && !r.perse.length && dove(r, 'cr-manuel-antonio') === 7, r.frasi);
   r = fai(x, null, '14:00'); prova('  alle 14:00 il viaggio resta com\'è', r.ok && !r.cambia && JSON.stringify(ids(r.days)) === JSON.stringify(ids(x.days)), r.frasi);
   r = fai(caso('no-settimana-dei-fiordi', 7), '19:00'); prova('Bergen alle 19:00: Bryggen e il Fløyen si vedono il giorno 6', r.ok && dove(r, 'no-bryggen') === 6 && dove(r, 'no-floyen') === 6 && !r.perse.length, r.frasi);
@@ -217,6 +217,11 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   castello.closed_dates = [O.piu(x.start, suo).slice(5) + '/' + O.piu(x.start, suo + 1).slice(5)]; castello.closed_days = [lettera(x.start, suo)]; castello.closed_days_months = [1]; r = O.adatta(x, null);
   prova('chiusa in due date: va altrove, e dice da quando a quando; il giorno della settimana vale solo nel suo mese', !r.chiuse.length && !serrato(castello, O.piu(x.start, dove(r, castello.id) - 1)) && /\(dal(l')? ?\d.* è chiuso\)/.test(r.date[0]), r.date);
   delete castello.closed_dates; prova('  fuori da quel mese non si tocca niente', O.adatta(x, null) === null); delete castello.closed_days; delete castello.closed_days_months;
+  // Un viaggio creato prima può finire in un mese che il percorso non ha più: con i voli si rifiuta, senza voli si apre, e le chiusure si dicono lo stesso
+  const aCavallo = chiudi => { const y = finto(y => { y.route.months = [4]; }); y.start = '2027-04-28'; for (const [b, g] of Object.entries(chiudi)) y.D.blocks[b].closed_dates = [g]; return y; };
+  x = aCavallo({ quattro: '05-01' }); r = O.adatta(x, null);
+  prova('finisce in un mese che il percorso non ha: la tappa chiusa resta e si dice', r?.ok && r.chiuse.map(b => b.id).join() === 'quattro' && dove(r, 'quattro') === 4 && /^Posto quattro, giorno 4 .*non si può visitare/.test(r.date[0]), r);
+  prova('  con i voli resta il motivo del mese, e senza chiusure non cambia niente', /mese in cui non si può fare/.test(fai(x, '16:00').perche) && O.adatta(aCavallo({}), null) === null, fai(x, '16:00'));
   // Quelle vere, tutte insieme, arrivando in ognuno dei sette giorni della settimana e intorno alle feste
   for (const [b, c] of vere) CHIAVI.forEach((k, i) => { if (c[i]) b[k] = c[i]; });
   const male = [], quante = { arrivi: 0, aperti: 0 };
