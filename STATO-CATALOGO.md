@@ -1235,6 +1235,60 @@ Corrected, the most serious first:
 
 **Tests of the second check, 25 December 2026, `main` 55dfbf7 merged, id in `indice.json`:** `build.ps1` with nothing refused; `prova-componi.js` alone 176 of 176; `prova-abbina.js` 32 of 32; `prova-voli.js` 138 of 138; `prova-costi.js` 18 of 18; `prova-pagine.js` 57 of 57; `prova-google.js` 34 of 34; `prova-trasloco.js` 27 of 27; `prova-vecchi.js` 4 of 4; `prova-scambi.js` 16 of 16. The four routes at 390x844 in each of their months (29 trips, five pages each): no error, nothing wider than the screen. Looked at: the first screen of all 29; the PDF of the valley route in October, all ten pages (the one of the winter route was made, not read); the programme of both in dark mode; the book up to chapter IV, light and dark; the map. All 26 photos looked at, ten Flickr licences read again. Not looked at: a real phone, the live interactive map.
 
+## Thailand without a car (`thailandia`): on branch `claude/thailandia`, not published
+
+25 December 2026. **30 ready places with photo, 12 drafts, 17 rides, 5 routes, all by train, bus, van and boat, from and to Bangkok (BKK).** Made for the searches with a low budget and warm weather from November to March. No elephants, no animal shows, no captive tigers, no domestic flights.
+
+Euros per person per day, without the flight, before the rounding of the app. "Busy" = December, January, February.
+
+| Route | Days | Effort | Months | Alone | 2 or 4 people | The app shows for two |
+|---|---|---|---|---|---|---|
+| `th-templi-e-mare-piano`: Bangkok, Hua Hin, Ayutthaya | 8 | 1 | 12, 1, 2, 3 | 73.9 busy, 68.9 March | 51.2 busy, 48.7 March | 50 |
+| `th-fiume-kwai-piano`: Bangkok, Kanchanaburi, Ayutthaya | 9 | 1 | 11, 12, 1, 2, 3 | 63.2 | 45.0 | 40 |
+| `th-capitali-del-siam`: Bangkok, Ayutthaya, Sukhothai, Chiang Mai, night train back | 12 | 2 | 11, 12, 1 | 61.9 | 46.0 | 50 |
+| `th-andamane-in-treno`: Bangkok, night train, Ao Nang, Ko Lanta, night train back | 12 | 2 | 12, 1, 2, 3 | 79.2 busy, 69.2 March | 56.2 busy, 51.2 March | 60 busy, 50 March |
+| `th-grande-nord`: as above, plus Chiang Rai | 13 | 2 | 11, 12, 1 | 62.8 | 46.8 | 50 |
+
+Not in the total: taxis and tuk-tuks agreed on the spot, the taxi to Thonburi station, insurance. The busy price of the beds is an estimate; at New Year on the sea it can be more.
+
+**Months.** The north only from November to January: from mid-February to mid-April there is smoke from the fires. Sea and Hua Hin from December to March: November still has rain there. April and May are too hot, from June to October it rains. Ko Lanta is reached by van with the car ferry, not by the boats that sail only in some months. Night trains: times read on seat61.com, valid until **14 March 2027**. After that date read them again.
+
+**Answers that find no trip**, before (main 4a1847e) and after:
+- all 29,700 of `prova-abbina.js`: 961 to 784;
+- low budget and warm, all answers of effort, wild and 4 to 14 days: January 77 to 41, December 77 to 41, February 70 to 46, November 46 to 33, March 45 to 24;
+- the same with 7, 8, 10, 12 and 14 days only: 141 to 39 of 625.
+- This is not the count of the lead chat (6% of 4,860), which was made in another way.
+
+**Official, or very exact**
+- Grand Palace 500 baht and Wat Pho 300 (their own sites). Documents, visa, TDAC card, health, safety: viaggiaresicuri.it, updated on 22 and 23 September 2026, and gov.uk. **30 days without a visa since 15 September 2026.** Climate: Thai and Japanese weather offices. Greenbus: length and terminals from its own page.
+- Train times and fares: seat61.com, not the railway: `www.railway.co.th` did not open.
+- Newspapers: Wat Suthat 20 baht, White Temple 200 from 1 January 2026, the entry fee of 450 baht approved in December 2026, not in force yet (it starts 180 days after the law is published).
+
+**Only from guides, and the texts say it**
+- Temples of Ayutthaya 80 baht each, Sukhothai 100 a zone, Wat Arun 200, Chedi Luang 50, Doi Suthep 50 and the songthaew 60.
+- Greenbus 250 (an old price), Sukhothai to Chiang Mai counted 350 (read: 195 to 350), Krabi to Lanta counted 600 (380 to 800), Railay boat 100 (2024), van to Ao Nang 60 (not confirmed).
+- Beds and food: averages of one guide (Routard). They are more than half of the total: **the weakest point of the costs.**
+
+**Not read**
+- Phra Singh: the price of the main hall (`null`, a few baht). Train Ayutthaya to Phitsanulok: counted 558, the fare of the whole line, so the real one is lower. Times of the bus Sukhothai to Chiang Mai: the text says to ask at the station. Page of the Thai foreign ministry on visas: it sends to a blocked host.
+- Positions of many places come from our knowledge, checked only against the nearest road of OSRM. `before_min` and beds near the airport: not known.
+- One chapter of the book (`ao-nang`) is general description, so it has `checked` false.
+- Four photos are narrow (673 to 683 pixels): Grand Palace, Phra Ram, Nam Tok railway, Wat Sa Si. No free photo of the beach of Hua Hin was found: the place shows the royal pavilion of the station.
+
+**Drafts:** Jim Thompson house (its site was not reachable: `jimthompsonhouse.org`) and Si Satchanalai (bus not read) have a photo and are complete for the validator, but stay drafts on purpose. A photo is missing for Don Rak cemetery, railway centre, Erawan, Chaiwatthanaram, Yai Chai Mongkhon, Bang Pa-In, museum of Sukhothai, Black House, Khao Takiab, park of Ko Lanta.
+
+**Closed or refused, do not try again:** Wikimedia, Wikivoyage and Openverse (429), tourismthailand.org (403) and tatnews.org, dnp.go.th (block page), metro.bemplc.co.th (its robots.txt says no).
+
+**Night trains: the first real ones in the catalogue. Requests to the app chat**
+1. `strumenti/prova-pagine.js`, line 213, reads "notte in viaggio" as a town called "viaggio", so **one test is red**. The app itself is right. With `.filter(n => n && n !== 'viaggio')` in place of `.filter(Boolean)` it is green (tried on a copy).
+2. `voli.js` counts the hours of an `overnight` ride as hours of the day. A night train on day 2 or on the day before the last makes every flight hour "non funziona: la giornata diventa troppo lunga". The routes here avoid those days. Proposal: `corsa += x.l.overnight ? 0 : x.l.hours`.
+3. `voli.js`, near line 616: the new title of a changed day calls `nome(d.base)`, and stops with an error when `base` is `null`. It was seen with an earlier form of `th-andamane-in-treno`, not with the routes of today. Proposal: keep `prima.title` when there is no `base`. **Both proposals tried together on a copy, with the first form of that route (night train on day 2, commit 06a1488):** from 48 to 252 flight times of 252, and no stop.
+4. The filter of `prova-voli.js` takes any letters: `'^th'` works already. `th` has to be added to the parts that are run before publishing.
+
+**Tests, 25 December 2026:** the build refuses nothing. `prova-componi` 222, `prova-voli` in three parts 187 + 198 + 182 (every landing and take-off hour works on the five routes), `prova-abbina` 34, `prova-costi` 18, `prova-google` 34, `prova-trasloco` 28 (it stalled once, then passed alone), `prova-vecchi` 4, `prova-scambi` 27, `prova-valida.ps1` 564: all passed. **`prova-pagine` 72 passed, 1 not: request 1.** `prova-regole` not run. The five routes at 390x844, each in its first and last month, every section: no page errors, nothing wider than the screen. The live map was not seen.
+
+**Next:** 1. a second check with fresh eyes, first the prices that come only from guides; 2. the line of the test above; 3. the train times after 14 March 2027; 4. the entry fee of 450 baht.
+
 ## Next
 
 0. **Daniele's ok, 24 December 2026:** the new places of Iceland and Japan can be published by the coordinating chat without asking again, when the photos are in and **all** the tests pass. Places without a good photo stay out. Tell Daniele what changed.

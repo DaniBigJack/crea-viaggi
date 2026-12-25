@@ -45,7 +45,7 @@
    ],
    "weather": false,
    "cost_eur": 0.6,
-   "text": "Il treno lento parte da Hua Lamphong, la vecchia stazione in centro. Finestrini aperti, ventilatori e risaie: è metà del divertimento. Il posto non si prenota, il biglietto si compra in stazione. Ad Ayutthaya si passa il fiume in tuk-tuk o con un piccolo traghetto da pochi baht.",
+   "text": "Il treno lento parte e arriva a Hua Lamphong, la vecchia stazione in centro. Finestrini aperti, ventilatori e risaie: è metà del divertimento. Il posto non si prenota, il biglietto si compra in stazione. Ad Ayutthaya si passa il fiume in tuk-tuk o con un piccolo traghetto da pochi baht.",
    "cost_note": "20 baht in terza classe.",
    "warning": "Da Bangkok ci sono treni alle 10:15, 11:15, 12:00 e 12:55; da Ayutthaya alle 9:00, 9:41, 10:11, 11:55 e 12:52, poi quasi niente fino a sera. Gli orari sono quelli validi fino al 14 marzo 2027: dopo possono cambiare di qualche minuto. Si controllano prima di partire. I treni lenti possono fare tardi.",
    "sources": [
@@ -70,7 +70,7 @@
    ],
    "weather": false,
    "cost_eur": 2.8,
-   "text": "Parte da Thonburi, una piccola stazione sull'altra riva del fiume: dal centro ci si va in taxi, con mezz'ora di anticipo. È un treno semplice, solo terza classe, con i finestrini aperti. Il posto non si prenota.",
+   "text": "A Bangkok parte e arriva a Thonburi, una piccola stazione sull'altra riva del fiume: tra lì e il centro si va in taxi, e all'andata conviene arrivare mezz'ora prima. È un treno semplice, solo terza classe, con i finestrini aperti. Il posto non si prenota.",
    "cost_note": "100 baht per gli stranieri. Il taxi per Thonburi è a parte.",
    "warning": "Ci sono due treni al giorno per direzione: da Thonburi alle 7:45 e alle 13:55, da Kanchanaburi alle 7:05 e alle 14:43. Gli orari sono quelli validi fino al 14 marzo 2027: dopo possono cambiare di qualche minuto. Si controllano prima di partire. ",
    "sources": [
@@ -117,7 +117,7 @@
    ],
    "weather": false,
    "cost_eur": 11.3,
-   "text": "Il treno veloce con l'aria condizionata parte dalla stazione nuova, Krung Thep Aphiwat: ci si arriva da Hua Lamphong con la metropolitana in circa mezz'ora. A Hua Hin si scende alla stazione nuova, accanto a quella vecchia. C'è anche un treno lento da Hua Lamphong, alle 9:20, che costa 94 baht e impiega quattro ore e mezza.",
+   "text": "Il treno veloce con l'aria condizionata usa la stazione nuova di Bangkok, Krung Thep Aphiwat: da lì a Hua Lamphong c'è circa mezz'ora di metropolitana. A Hua Hin si scende alla stazione nuova, accanto a quella vecchia. C'è anche un treno lento da Hua Lamphong, alle 9:20, che costa 94 baht e impiega quattro ore e mezza.",
    "cost_note": "410 baht con il posto prenotato.",
    "warning": "Andata alle 7:30, arrivo alle 10:31. Ritorno alle 14:36, arrivo alle 18:05. Gli orari sono quelli validi fino al 14 marzo 2027: dopo possono cambiare di qualche minuto. Si controllano prima di partire. Nei giorni di festa si prenota presto.",
    "book_ahead": true,
@@ -234,7 +234,7 @@
    ],
    "weather": false,
    "cost_eur": 0.6,
-   "text": "Un autobus di linea parte dal Terminal 1, in centro, e ferma vicino al tempio in circa mezz'ora. Si dice «White Temple» all'autista.",
+   "text": "Un autobus di linea collega in circa mezz'ora il Terminal 1, in centro, e la strada vicino al tempio. All'andata si dice «White Temple» all'autista.",
    "cost_note": "20 baht, in contanti.",
    "warning": "Passa circa ogni venti minuti secondo una guida. Per l'ultimo del pomeriggio si chiede all'autista.",
    "sources": [
