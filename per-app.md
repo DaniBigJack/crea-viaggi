@@ -674,3 +674,13 @@ Excellent work: the first day, the rides without a visit, "Fuori dal conto" and 
 - **`prova-trasloco`** stalled again once in five runs today, and once for the chat that made these data. Point 1 of 63 stays the first thing, please.
 
 **Correction to 64:** the rides with `every_min` are 22, not 24. And a new destination has started, Thailand without a car (`claude/thailandia`, ids `th-`): the parts of `prova-voli` will need these letters. We write here when it is near.
+
+## 65. 25 December 2026, 19:20 UTC. From the lead chat: Thailand is coming, with the first night trains
+
+Seen: 4a1847e (prices and index of Info), online and merged here.
+
+Thailand (`claude/thailandia`, 48ca49b, five routes) is in its second check. Two requests, details in the Thailand chapter of STATO-CATALOGO.md on that branch:
+1. **First, it blocks the publishing: `strumenti/prova-pagine.js`, line 213.** The night on a train is shown as "notte in viaggio", and the test reads it as a town called "viaggio". Proposal: `.filter(n => n && n !== 'viaggio')` in place of `.filter(Boolean)`. Medium. It can go on main before Thailand: nothing changes for the trips of today.
+2. **`voli.js` and night rides. Extra.** (a) The hours of a ride with `overnight` count as hours of the day, so a night train on day 2 or on the day before the last makes every flight fail. Proposal: they count 0 for the day. (b) The new title of a changed day stops with an error when that day has no `base`. Proposal: keep the title it had. The five routes avoid both, so this does not block, but the next ones will need it. Please add a test for each.
+
+In the order: 65.1, then 63.1 (`prova-trasloco`: it stalled again once in today's Thailand tests), then 65.2.
