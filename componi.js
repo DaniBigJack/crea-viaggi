@@ -142,13 +142,13 @@
       ...(w ? { trek: { km: w.km == null ? '—' : num(w.km) + ' km', su: w.up_m == null ? '—' : num(w.up_m) + ' m', ore: w.hours == null ? '—' : ore(w.hours), diff: FATICA[b.difficulty - 1] } } : {})
     };
   }
-  function passaggio(x, D, fermo) {
-    const { l } = x, [a, z] = x.back ? [l.to, l.from] : [l.from, l.to];
+  function passaggio(x, D, fermo, quel) {
+    const { l, chiuso } = x, ferma = !chiuso && O.chiusure(l, quel), [a, z] = x.back ? [l.to, l.from] : [l.from, l.to];
     return {
       id: l.id + (x.back ? '-ritorno' : ''), n: A.nomePassaggio(D, x), c: 'passaggio', h: x.at, dur: l.hours, ll: D.ll[z], da: D.ll[a],
       p: [l.text, l.operator && `Con ${l.operator}.`, x.new_car && 'All\'arrivo si prende un\'altra auto a noleggio.', l.overnight && 'Si viaggia di notte.'].filter(Boolean).join(' '),
-      info: [`Circa ${ore(l.hours)} in tutto.`, prezzo(l), l.book_ahead && 'Da prenotare prima.'].filter(Boolean).join(' '),
-      avv: [fermo && 'In questo mese non c\'è.', l.warning].filter(Boolean).join(' ') || undefined, ...(l.cost_eur == null || x.verifica ? { s: 'check', why: [x.verifica && 'l\'orario di partenza', l.cost_eur == null && 'il prezzo del biglietto'].filter(Boolean).join(' e ') } : {})
+      info: [`Circa ${ore(l.hours)} in tutto.`, prezzo(l), l.book_ahead && 'Da prenotare prima.', ferma && ferma + '.'].filter(Boolean).join(' '),
+      avv: [fermo && 'In questo mese non c\'è.', chiuso && `${Maiu(chiuso)} non c'è: in questa data serve un altro modo per fare questo tratto.`, l.warning].filter(Boolean).join(' ') || undefined, ...(l.cost_eur == null || x.verifica ? { s: 'check', why: [x.verifica && 'l\'orario di partenza', l.cost_eur == null && 'il prezzo del biglietto'].filter(Boolean).join(' e ') } : {})
     };
   }
 
@@ -291,7 +291,7 @@
       ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided')), { q: 'dopo' }]] : []),
       ...notti.map(n => { const l = days[n.da].letto, b = D.bases[a.days[n.da].base]; return [`notte-${n.da}`, `Dormire ${A.prepA(n.base)} ${n.base}`, `${quando(n.da, n.a)}, ${n.a - n.da} ${n.a - n.da === 1 ? 'notte' : 'notti'}${quanti ? ', ' + quanti : ''}${l.manca ? '' : `. ${l.solo ? 'Il posto: ' + l.solo : 'Zona: ' + l.zona}`}`, letto(b, n.da, l.presto)]; }),
       // Andata e ritorno lo stesso giorno sono due biglietti: ognuno ha la sua spunta
-      ...passaggi.filter(x => x.l.book_ahead || conData(x.l)).map((x, k, L) => [`p-${x.i}-${x.l.id}${L.slice(0, k).some(y => y.i === x.i && y.l === x.l) ? '-ritorno' : ''}`, 'Prenotare: ' + A.nomePassaggio(D, x), `Si parte ${con('il', giorno(x.i))}`, entro(x.l, x.i, 'primi')]),
+      ...passaggi.filter(x => x.chiuso || x.l.book_ahead || conData(x.l)).map((x, k, L) => [`p-${x.i}-${x.l.id}${L.slice(0, k).some(y => y.i === x.i && y.l === x.l) ? '-ritorno' : ''}`, ...(x.chiuso ? ['Trovare un altro modo: ' + A.nomePassaggio(D, x), `${Maiu(con('il', giorno(x.i)))} non c'è`, { q: 'primi' }] : ['Prenotare: ' + A.nomePassaggio(D, x), `Si parte ${con('il', giorno(x.i))}`, entro(x.l, x.i, 'primi')])]),
       ...tutte.filter(b => b.guide || b.book_ahead || conData(b)).map(b => ['g-' + b.id, `Prenotare${b.guide ? ' la guida' : ''}: ${b.name}`, `Si va ${con('il', giorno(dentro.get(b.id)))}` + (b.optional ? ', se la fate' : ''), entro(b, dentro.get(b.id), 'dopo')]),
       ...(Object.keys(ignoto).length ? [['verifica', 'Controllare i dettagli che mancano', Object.entries(ignoto).map(([k, L]) => `${Maiu(k)}: ${[...L].join(', ')}.`).join(' '), { q: 'fine' }]] : []),
       ['rete', 'Aprire il viaggio su ogni telefono', 'Una volta, con la rete: poi programma, storie e foto si leggono anche dove non c\'è segnale', { q: 'fine' }]

@@ -41,6 +41,7 @@ Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, 
 **Uncertain, to check:**
 - The time when 341 and 342 pass at the Parador and at the cable car is not on the page: worked out from the length of the line. The text says it.
 - Price of single tickets, of the whale boats, of the pools of Punta del Hidalgo and of the visitor centre: not found.
+- Days without buses (25 December, 1 January): the timetable pages only say "public holidays", so the new closing keys on a ride are not used here.
 - Coordinates of Punta del Hidalgo (the lighthouse) and of the Parador stop: not on the pages read, placed by hand.
 - Shuttle 673 to Anaga started on 15 December 2026, its starting stop is provisional. The page says that places open every Monday for the next 14 days: `book_opens_days` 7, the careful choice.
 - **For the car routes too:** a councillor quoted by rtvc.es (11 December 2026) says that from 15 December the four trails from Cruz del Carmen need public transport and a booking on Tenerife ON. The pages of the two trails on tenerifeon.es still say free access without booking for visitors. The car routes `es-nord-verde` and `es-tenerife-tre-case` go there by car: not touched, to be decided.
@@ -51,7 +52,7 @@ Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, 
 3. The drawing `scogliere` has puffins: wrong for the Canaries. The new days use `nera`; the place `es-los-gigantes` still has it.
 4. With a night flight the app says "non sappiamo se a quell'ora ce n'è ancora uno". Here we know (040 until 21:40, 010 until 22:05, then 711), and it is written in the warning of the ride.
 
-**Checks**, with main `29e55a2` merged: `build.ps1` refuses nothing; `prova-componi` alone 180 of 180, `prova-abbina` 32 of 32, `prova-voli` 145 of 145, `prova-costi` 18 of 18, `prova-pagine` 57 of 57, `prova-google` 34 of 34, `prova-trasloco` 27 of 27, `prova-vecchi` 4 of 4, `prova-scambi` 16 of 16. The three trips at 390x844 in January, April, July and October: no page errors, nothing wider than the screen. The live map was not seen (its tiles are closed for this network), only the drawn one.
+**Checks**, with main `e391983` merged: `build.ps1` refuses nothing; `prova-componi` alone 181 of 181, `prova-abbina` 32 of 32, `prova-voli` 150 of 150, `prova-costi` 18 of 18, `prova-pagine` 57 of 57, `prova-google` 34 of 34, `prova-trasloco` 27 of 27, `prova-vecchi` 4 of 4, `prova-scambi` 16 of 16. The three trips at 390x844 in January, April, July and October: no page errors, nothing wider than the screen. The live map was not seen (its tiles are closed for this network), only the drawn one.
 
 **Searches with "Solo viaggi senza auto", June to September** (9,900 combinations of answers): 0% before both branches; 41.1% with the Tatra alone; 44.9% with the first version of these trips alone; 61.8% with both.
 
