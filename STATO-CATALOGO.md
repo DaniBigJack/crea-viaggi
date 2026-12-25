@@ -19,6 +19,16 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
+## Closing dates, the day before a holiday, prices of the north (25 December 2026)
+
+- **New keys** in the format and in the validator: `closed_dates` and `closed_days_months` on a place, `before` and `bases` on a period. The app wrote them first (mailbox 38 to 41). 26 new test cases, 537 in all.
+- **Places with closing keys:** Osaka, Himeji and Nijo castles, Arktikum, Teide cable car, botanic garden of Puerto de la Cruz, gold museum of San Jose, whales of Kaikoura, Manuel Antonio (Tuesday), Bacalar (Wednesday), the clock tower fortress `al-gjiro` (Monday from October to April), Polar Museum of Tromso. The same dates were taken out of `warning` and of the plans B, because the app writes them.
+- **No key on purpose:** `es-stelle` ("the Sunday is usually off", and the evening depends on the language), the Arctic Cathedral on 24 December (it is worth the stop from outside), Moroccan monuments at the two Eids (the date depends on the moon).
+- To read again before Easter 2028: the Good Friday of the botanic garden (`2027-03-26`).
+- **Maps:** the neighbour countries are drawn in Albania, Croatia, Costa Rica, Yucatan, Morocco, Lapland and Northern Norway. Run `strumenti/mappa-vicini.js` for each new destination.
+- **Northern Norway has its costs:** `high` is now December to March, beds and `car_extra` from `strumenti/prezzi.json`. Weak: Reine, Leknes, Andenes, Harstad, Tromso in winter, and the car, which has the price of Bergen.
+- `is-ring-road`, day 1: with flight times the cave Vidgelmir is always left out. Left so: it is optional and the app says it.
+
 ## Texts that fit the trip and the month (branch `claude/testi-stagioni`, 25 December 2026)
 
 Done in steps, one commit each. **Step 1, Croatia:**
