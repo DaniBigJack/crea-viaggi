@@ -86,10 +86,11 @@
     19.8011
    ],
    "before_min": null,
-   "to_town": "Il treno parte circa ogni mezz'ora, dalle 4 di mattina a mezzanotte e mezza, e in una ventina di minuti arriva alla stazione centrale. Ci sono anche i bus 208 e, di notte, 902. Con un taxi si guarda il prezzo prima di salire.",
+   "to_town": "Il treno SKA1 parte accanto al terminal e arriva alla stazione centrale, per 20 złoty. L'orario si guarda sul sito di Koleje Małopolskie. Ci sono anche i bus 209 e 300 e, di notte, il 902. Con un taxi si guarda il prezzo prima di salire.",
    "sleep": null,
    "sources": [
-    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en",
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport"
    ],
    "checked_at": "2026-12-25"
   }
@@ -205,7 +206,7 @@
   "local": {
    "eur": 4.5,
    "sources": [
-    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport"
    ],
    "checked_at": "2026-12-25"
   },
@@ -224,8 +225,11 @@
    "from": "12-24",
    "to": "12-26",
    "avoid": true,
-   "text": "Il 25 e il 26 dicembre sono festivi, e la vigilia molti finiscono presto. Musei, miniera, treni e bus si controllano uno per uno. Zakopane si riempie: il letto si prenota molto prima.",
+   "text": "Il 25 e il 26 dicembre sono festivi, e la vigilia molti finiscono presto. Il 25 la miniera di Wieliczka è chiusa e i bus Szwagropol per Zakopane non viaggiano; il 24 e il 25 sono chiuse anche le mostre del castello. Zakopane si riempie: il letto si prenota molto prima.",
    "sources": [
+    "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
+    "https://wawel.krakow.pl/en/zwiedzanie",
+    "https://www.wieliczka-saltmine.com/individual-tourist/tourist-route",
     "https://www.roughguides.com/poland/travel-advice/",
     "https://en.wikivoyage.org/wiki/Zakopane"
    ],
@@ -236,8 +240,10 @@
    "from": "12-31",
    "to": "01-01",
    "avoid": true,
-   "text": "Zakopane è una delle mete preferite dei polacchi per la fine dell'anno: è piena e più cara. Il 1° gennaio è festivo, e bus e visite vanno controllati prima.",
+   "text": "Zakopane è una delle mete preferite dei polacchi per la fine dell'anno: è piena e più cara. Il 1° gennaio è festivo: le mostre del castello sono chiuse e i bus per Zakopane sono meno, il primo alle 7:40.",
    "sources": [
+    "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
+    "https://wawel.krakow.pl/en/zwiedzanie",
     "https://www.roughguides.com/poland/travel-advice/",
     "https://en.wikivoyage.org/wiki/Zakopane"
    ],
@@ -247,8 +253,10 @@
    "name": "Epifania",
    "from": "01-06",
    "to": "01-06",
-   "text": "Può essere giorno di festa, con negozi chiusi e meno corse: orari di treni, bus e musei si controllano il giorno prima.",
+   "text": "È giorno di festa, con molti negozi chiusi. I bus per Zakopane viaggiano, e nel 2027 il castello è aperto. Gli altri orari si controllano il giorno prima.",
    "sources": [
+    "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
+    "https://wawel.krakow.pl/en/zwiedzanie",
     "https://www.routard.com/fr/guide/a/transports/europe/pologne"
    ],
    "checked_at": "2026-12-25"
@@ -258,8 +266,9 @@
    "from": "2027-03-28",
    "to": "2027-03-29",
    "avoid": true,
-   "text": "Domenica e lunedì di Pasqua quasi tutto si ferma: chiese piene, negozi chiusi, musei e miniera da controllare. Alcuni bus non viaggiano.",
+   "text": "Domenica e lunedì di Pasqua quasi tutto si ferma: chiese piene, negozi chiusi, musei e miniera da controllare. La domenica i bus Szwagropol per Zakopane non viaggiano.",
    "sources": [
+    "https://www.szwagropol.pl/pl/linie-autobusowe/rozklad-jazdy/?rozklad=1&kierunek=2",
     "https://www.roughguides.com/poland/travel-advice/",
     "https://www.gov.uk/bank-holidays",
     "https://www.routard.com/fr/guide/a/transports/europe/pologne"
@@ -302,7 +311,7 @@
    "name": "Festa dell'Indipendenza",
    "from": "11-11",
    "to": "11-11",
-   "text": "Cracovia festeggia con grandi cortei. Il Wawel è chiuso alle visite normali: la cattedrale si sposta a un altro giorno.",
+   "text": "Cracovia festeggia con grandi cortei. Gli orari del castello e della cattedrale possono cambiare: si guardano prima sui loro siti.",
    "sources": [
     "https://en.wikivoyage.org/wiki/Krak%C3%B3w",
     "https://www.roughguides.com/poland/travel-advice/"
@@ -471,7 +480,70 @@
    "blocks": [
     "pl-krupowki"
    ],
-   "text": "Questo viaggio resta in paese. I sentieri dei Tatra hanno regole, chiusure e pericolo di valanghe: chi vuole andarci legge prima il sito del parco (tpn.gov.pl) e il bollettino del soccorso alpino (topr.pl)."
+   "text": "Nel parco dei Tatra si entra con un biglietto di 11 złoty. I cani non entrano, tranne sul fondo della valle Chochołowska e sulla Droga pod Reglami, al guinzaglio. Il giorno in cui si va si legge prima l'avviso del parco, su tpn.gov.pl."
+  },
+  {
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "Nel parco è vietato camminare di notte: da marzo a novembre dal tramonto all'alba."
+  },
+  {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "Nel parco è vietato camminare di notte: da dicembre a febbraio dalle 22 alle 5. Fa buio presto, e si rientra molto prima."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "Il parco non chiude i sentieri per le valanghe: ognuno decide da sé. Questo viaggio non prevede sentieri di montagna in questa stagione. Chi pensa di andarci legge il bollettino su lawiny.topr.pl e chiede a una guida."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "Il soccorso alpino dei Tatra risponde al 985 e al +48 601 100 300. Vale anche il 112."
   },
   {
    "months": [
@@ -579,10 +651,20 @@
    [
     "999",
     "Ambulanza"
+   ],
+   [
+    "985",
+    "Soccorso alpino nei Tatra"
+   ],
+   [
+    "+48 601 100 300",
+    "Soccorso alpino, dal cellulare"
    ]
   ],
   "sources": [
-   "https://www.viaggiaresicuri.it/schede_paese/pdf/POL.pdf"
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/POL.pdf",
+   "https://topr.pl/",
+   "https://tpn.gov.pl/numer-alarmowy-topr"
   ],
   "checked_at": "2026-12-25"
  },

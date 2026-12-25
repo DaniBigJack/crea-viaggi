@@ -57,14 +57,14 @@
    "block": "pl-santa-maria"
   },
   {
-   "q": "Quante porte aveva la città medievale?",
+   "q": "Quanto è alta la porta di San Floriano?",
    "o": [
-    "Tre",
-    "Otto",
-    "Venti"
+    "Circa 10 metri",
+    "Circa 34 metri",
+    "Circa 90 metri"
    ],
    "a": 1,
-   "x": "Oggi resta solo quella di San Floriano.",
+   "x": "È una torre di 34 metri e mezzo, l'unica porta medievale rimasta.",
    "block": "pl-porta-florian"
   },
   {
@@ -104,8 +104,8 @@
    "q": "Quanto pesa circa la campana di Sigismondo?",
    "o": [
     "Una tonnellata",
-    "Tredici tonnellate",
-    "Cinquanta tonnellate"
+    "Più di dieci tonnellate",
+    "Più di cinquanta tonnellate"
    ],
    "a": 1,
    "x": "È del 1520 e sta nella cattedrale del Wawel.",
@@ -233,7 +233,7 @@
   },
   {
    "block": "pl-santa-maria",
-   "text": "Le due torri di Santa Maria non sono uguali: una è 13 metri più alta dell'altra."
+   "text": "Le due torri di Santa Maria non sono uguali: una è 12 metri più alta dell'altra."
   },
   {
    "block": "pl-sant-adalberto",

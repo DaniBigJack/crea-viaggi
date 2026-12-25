@@ -25,7 +25,7 @@
    "vehicle": "public",
    "airport": "KRK",
    "budget_day_eur": null,
-   "budget_note": "Il costo al giorno è una stima: letti e pasti vengono da guide di viaggio, non da preventivi.",
+   "budget_note": "Il costo al giorno è una stima: letti e pasti vengono da guide di viaggio, non da preventivi. Il biglietto della miniera non è compreso: il prezzo cambia con il giorno.",
    "days": [
     {
      "title": "Arrivo e prima sera in piazza",
@@ -48,7 +48,7 @@
      "title": "Dalla porta della città al Wawel",
      "art": "castello",
      "base": "krakow",
-     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. L'11 novembre il Wawel è chiuso alle visite: si scambia questo giorno con il successivo.",
+     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. Se è un giorno di festa e la cattedrale è chiusa, si resta tra il colle, il cortile del castello e il fiume.",
      "waiting": [
       "pl-grotta-drago",
       "pl-santi-pietro-paolo"
@@ -72,7 +72,7 @@
      "title": "Sottoterra, nella miniera di sale",
      "art": "miniera",
      "base": "krakow",
-     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. Nei giorni di festa si controllano prima miniera e treno.",
+     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. A Natale la miniera è chiusa; nelle altre feste si controllano prima miniera e treno.",
      "waiting": [
       "pl-castello-saline"
      ],
@@ -162,7 +162,7 @@
      "title": "Dalla porta della città al Wawel",
      "art": "castello",
      "base": "krakow",
-     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. L'11 novembre il Wawel è chiuso alle visite: si scambia questo giorno con il successivo.",
+     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. Se è un giorno di festa e la cattedrale è chiusa, si resta tra il colle, il cortile del castello e il fiume.",
      "waiting": [
       "pl-grotta-drago",
       "pl-santi-pietro-paolo"
@@ -191,7 +191,7 @@
      "stops": [
       {
        "link": "pl-bus-zakopane",
-       "at": "10:00"
+       "at": "10:50"
       },
       {
        "block": "pl-krupowki",
@@ -238,7 +238,7 @@
       },
       {
        "link": "pl-bus-zakopane",
-       "at": "12:00",
+       "at": "11:25",
        "back": true
       }
      ]
@@ -309,7 +309,7 @@
   {
    "id": "pl-cracovia-zakopane-calma",
    "name": "Cracovia, il sale e Zakopane con calma",
-   "text": "Una settimana senza auto tra la città dei re, la miniera di sale e il paese di legno sotto i Tatra. Ogni giorno ha due o tre visite e il resto è libero. I sentieri di montagna non sono compresi: chi vuole camminare in quota chiede prima le regole e il tempo all'ufficio del parco.",
+   "text": "Una settimana senza auto tra la città dei re, la miniera di sale e il paese di legno sotto i Tatra. Ogni giorno ha due o tre visite e il resto è libero. I sentieri di montagna non sono compresi: chi vuole camminare in quota chiede prima le regole e il tempo all'ufficio del parco, in via Chałubińskiego 44.",
    "photo": "chiesa-legno",
    "months": [
     4,
@@ -326,7 +326,7 @@
    "vehicle": "public",
    "airport": "KRK",
    "budget_day_eur": null,
-   "budget_note": "Il costo al giorno è una stima. In agosto e nei ponti Zakopane costa di più.",
+   "budget_note": "Il costo al giorno è una stima. In agosto e nei ponti Zakopane costa di più. Il biglietto della miniera non è compreso: il prezzo cambia con il giorno.",
    "days": [
     {
      "title": "Arrivo e prima sera in piazza",
@@ -349,7 +349,7 @@
      "title": "Dalla porta della città al Wawel",
      "art": "castello",
      "base": "krakow",
-     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. L'11 novembre il Wawel è chiuso alle visite: si scambia questo giorno con il successivo.",
+     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. Se è un giorno di festa e la cattedrale è chiusa, si resta tra il colle, il cortile del castello e il fiume.",
      "waiting": [
       "pl-grotta-drago",
       "pl-santi-pietro-paolo"
@@ -373,7 +373,7 @@
      "title": "Sottoterra, nella miniera di sale",
      "art": "miniera",
      "base": "krakow",
-     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. Nei giorni di festa si controllano prima miniera e treno.",
+     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. A Natale la miniera è chiusa; nelle altre feste si controllano prima miniera e treno.",
      "waiting": [
       "pl-castello-saline"
      ],
@@ -406,7 +406,7 @@
      "stops": [
       {
        "link": "pl-bus-zakopane",
-       "at": "10:00"
+       "at": "10:50"
       },
       {
        "block": "pl-krupowki",
@@ -453,7 +453,7 @@
       },
       {
        "link": "pl-bus-zakopane",
-       "at": "12:00",
+       "at": "11:25",
        "back": true
       }
      ]

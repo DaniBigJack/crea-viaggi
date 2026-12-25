@@ -57,10 +57,12 @@
    "cost_note": "Prezzo non letto.",
    "optional": false,
    "weather": true,
-   "text": "Una funivia del 1936 porta a 1.987 metri, sul confine tra Polonia e Slovacchia. Servono le regole del parco e il bollettino delle valanghe, che da qui non si sono potuti leggere.",
+   "text": "Una funivia del 1936 porta a 1.987 metri, sul confine tra Polonia e Slovacchia. In cima può fare dieci gradi in meno che in paese. D'inverno si legge prima il bollettino delle valanghe. Mancano orari e prezzo della funivia.",
    "level": "researched",
    "sources": [
-    "https://en.wikipedia.org/wiki/Kasprowy_Wierch"
+    "https://en.wikipedia.org/wiki/Kasprowy_Wierch",
+    "https://tpn.gov.pl/zasady-bezpieczenstwa-w-gorach",
+    "https://lawiny.topr.pl/"
    ],
    "checked_at": "2026-12-25"
   },
@@ -76,15 +78,17 @@
    ],
    "difficulty": 3,
    "wild": 3,
-   "cost_eur": null,
-   "cost_note": "Biglietto del parco da leggere su una pagina ufficiale.",
+   "cost_eur": 2.5,
+   "cost_note": "11 złoty per entrare nel parco. Manca un bus da Zakopane con un orario letto.",
    "optional": false,
    "weather": true,
-   "text": "Il lago più famoso dei Tatra polacchi. Si raggiunge a piedi su una strada asfaltata di circa 9 chilometri. Mancano le regole ufficiali del parco: chiusure, valanghe, biglietto, orari permessi.",
+   "text": "Il lago più grande dei Tatra, a 1.395 metri. Dal parcheggio di Palenica Białczańska si cammina su una strada asfaltata: 11,6 chilometri secondo il parco, con il giro del lago. Dal 14 novembre 2026 i bus elettrici del parco sono sospesi. Il parco non organizza più i carri con i cavalli e sta studiando come sostituirli in parte: qui non li proponiamo. Poco prima del lago, d'inverno, possono scendere valanghe sulla strada.",
    "level": "researched",
    "sources": [
-    "https://en.wikipedia.org/wiki/Morskie_Oko",
-    "https://www.routard.com/fr/guide/europe/pologne/carpates/massif-des-tatras"
+    "https://tpn.gov.pl/szlaki-turystyczne/palenica-bialczanska-morskie-oko-i-spacer-wokol-morskiego-oka",
+    "https://tpn.gov.pl/przewozy-konne",
+    "https://tpn.gov.pl/e-busy-do-morskiego-oka",
+    "https://tpn.gov.pl/wstep-do-parku"
    ],
    "checked_at": "2026-12-25"
   },
@@ -98,9 +102,6 @@
     49.2948,
     19.9499
    ],
-   "closed_days": [
-    1
-   ],
    "difficulty": 1,
    "wild": 1,
    "duration_h": 1.5,
@@ -111,8 +112,8 @@
    "text": "Il museo della montagna e della sua gente, in un edificio di Stanisław Witkiewicz in via Krupówki 10.",
    "level": "researched",
    "sources": [
-    "https://en.wikivoyage.org/wiki/Zakopane",
-    "https://en.wikipedia.org/wiki/Zakopane"
+    "https://en.wikipedia.org/wiki/Zakopane",
+    "https://en.wikivoyage.org/wiki/Zakopane"
    ],
    "checked_at": "2026-12-25"
   },
@@ -126,14 +127,6 @@
     49.288705,
     19.966292
    ],
-   "closed_days": [
-    1,
-    2
-   ],
-   "open": [
-    "11:00",
-    "15:00"
-   ],
    "difficulty": 1,
    "wild": 1,
    "duration_h": 1,
@@ -144,8 +137,8 @@
    "text": "Una villa di Stanisław Witkiewicz del 1894-95, oggi galleria d'arte del Novecento.",
    "level": "researched",
    "sources": [
-    "https://en.wikivoyage.org/wiki/Zakopane",
-    "https://en.wikipedia.org/wiki/Zakopane"
+    "https://en.wikipedia.org/wiki/Zakopane",
+    "https://en.wikivoyage.org/wiki/Zakopane"
    ],
    "checked_at": "2026-12-25"
   },
@@ -170,18 +163,19 @@
    "difficulty": 2,
    "wild": 1,
    "duration_h": 0.5,
-   "cost_eur": null,
-   "cost_note": "Prezzo non trovato.",
+   "cost_eur": 2,
+   "cost_note": "9 złoty, alla macchinetta vicino all'ingresso.",
    "optional": false,
    "weather": false,
    "open": [
-    "09:00",
-    "16:30"
+    "10:00",
+    "17:00"
    ],
    "art": "drago",
    "text": "Una grotta sotto il Wawel: è lunga 270 metri e se ne visitano 81, scendendo una scala a chiocciola fino alla statua del drago.",
    "level": "researched",
    "sources": [
+    "https://krakow.travel/3-krakow-smocza-jama",
     "https://www.routard.com/fr/guide/europe/pologne/cracovie/smocza-jama-grotte-du-dragon"
    ],
    "checked_at": "2026-12-25"
@@ -196,13 +190,18 @@
    "difficulty": 1,
    "wild": 1,
    "duration_h": 2,
-   "cost_eur": null,
-   "cost_note": "Prezzo non trovato.",
+   "open": [
+    "10:00",
+    "13:00"
+   ],
+   "cost_eur": 8.1,
+   "cost_note": "36 złoty; il lunedì gratis, con un ingresso da ritirare.",
    "optional": false,
    "weather": false,
-   "text": "Nella fabbrica di via Lipowa 4, dove circa 1.200 lavoratori ebrei furono salvati, dal 2010 un museo racconta Cracovia sotto l'occupazione. Si prenota online.",
+   "text": "Nella fabbrica di via Lipowa 4, dove circa 1.200 lavoratori ebrei furono salvati, dal 2010 un museo racconta Cracovia sotto l'occupazione. Si prenota online. È consigliato dai 14 anni in su. Il primo martedì del mese è chiuso.",
    "level": "researched",
    "sources": [
+    "https://krakow.travel/20-krakow-fabryka-emalia-oskara-schindlera",
     "https://www.routard.com/fr/guide/europe/pologne/cracovie/fabryka-emalia-oskara-schindler-usine-de-ceramique-d-oskar-schindler"
    ],
    "checked_at": "2026-12-25"
@@ -273,6 +272,10 @@
    "closed_days": [
     6
    ],
+   "open": [
+    "10:00",
+    "13:00"
+   ],
    "months": [
     1,
     2,
@@ -290,14 +293,14 @@
    "difficulty": 1,
    "wild": 1,
    "duration_h": 0.5,
-   "cost_eur": null,
-   "cost_note": "Offerta di 10-15 złoty.",
+   "cost_eur": 2.3,
+   "cost_note": "10 złoty.",
    "optional": false,
    "weather": false,
    "text": "Una sinagoga dell'Ottocento, in via Miodowa 24, chiusa il sabato.",
    "level": "researched",
    "sources": [
-    "https://www.routard.com/fr/guide/europe/pologne/cracovie/tempel-synagogue"
+    "https://krakow.travel/271-krakow-synagoga-tempel"
    ],
    "checked_at": "2026-12-25"
   },
@@ -348,13 +351,6 @@
     49.983956,
     20.059923
    ],
-   "closed_days": [
-    1
-   ],
-   "open": [
-    "10:00",
-    "18:00"
-   ],
    "months": [
     1,
     2,
@@ -372,8 +368,8 @@
    "difficulty": 1,
    "wild": 1,
    "duration_h": 1.5,
-   "cost_eur": 4.5,
-   "cost_note": "20 złoty; gratis il sabato.",
+   "cost_eur": null,
+   "cost_note": "Prezzo e orari non letti su una pagina ufficiale.",
    "optional": false,
    "weather": false,
    "art": "miniera",

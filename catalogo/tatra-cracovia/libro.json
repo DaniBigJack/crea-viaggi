@@ -119,7 +119,7 @@
   "santa-maria": {
    "t": "Dodici anni per un altare",
    "s": "Veit Stoss cominciò l'altare nel 1477 e lo finì nel 1489: dodici anni di legno, scalpello e colore. Le figure hanno rughe e mani vere, come persone incontrate al mercato. Ogni mattina, dieci minuti prima di mezzogiorno, le grandi ante si aprono.",
-   "f": "Le due torri sono alte 82 e 69 metri.",
+   "f": "Le due torri sono alte 81 e 69 metri.",
    "checked": true
   },
   "sant-adalberto": {
@@ -130,7 +130,7 @@
   },
   "porta-florian": {
    "t": "La porta dei pellicciai",
-   "s": "Ogni torre aveva i suoi difensori. A quella di San Floriano pensavano i pellicciai. Sotto il suo arco passavano re, ambasciatori e cortei, diretti alla piazza e poi al castello. Delle otto porte della città è rimasta solo questa.",
+   "s": "Ogni torre aveva i suoi difensori. A quella di San Floriano pensavano i pellicciai. Sotto il suo arco passavano re, ambasciatori e cortei, diretti alla piazza e poi al castello. Delle porte della città è rimasta solo questa.",
    "f": "Il santo è scolpito dalla parte della città; dall'altra parte c'è un'aquila.",
    "checked": true
   },
@@ -173,7 +173,7 @@
   "wawel-cattedrale": {
    "t": "La terza chiesa",
    "s": "La prima chiesa sul colle fu distrutta, la seconda bruciò nel 1305. La terza è quella di oggi, consacrata nel 1364. Qui venivano incoronati i re, e qui sono sepolti. La grande campana si chiama Sigismondo, come il re che la volle.",
-   "f": "La campana è del 1520 e pesa circa tredici tonnellate.",
+   "f": "La campana è del 1520 e pesa più di dieci tonnellate.",
    "checked": true
   },
   "vistola": {

@@ -124,15 +124,15 @@
     "14:00",
     "17:00"
    ],
-   "warning": "Visite dalle 11:30 alle 18, la domenica e nei giorni di festa dalle 14. Durante le funzioni non si gira per la chiesa. La torre si sale solo da maggio a ottobre.",
-   "text": "Due torri diverse, una di 82 metri e una di 69, e dentro un grande altare di legno scolpito da Veit Stoss tra il 1477 e il 1489. Le ante dell'altare si aprono ogni giorno alle 11:50. C'è un ingresso per chi visita e un altro per chi viene a pregare: si entra in silenzio.",
+   "warning": "Visite dalle 11:30 alle 18, la domenica dalle 14. Nei giorni di festa l'orario si controlla prima. Durante le funzioni non si gira per la chiesa. La torre si sale solo da maggio a ottobre.",
+   "text": "Due torri diverse, una di 81 metri e una di 69, e dentro un grande altare di legno scolpito da Veit Stoss tra il 1477 e il 1489. Le ante dell'altare si aprono ogni giorno alle 11:50. C'è un ingresso per chi visita e un altro per chi viene a pregare: si entra in silenzio.",
    "photo": "santa-maria",
    "art": "piazza",
    "chapter": "santa-maria",
    "level": "researched",
    "sources": [
-    "https://www.routard.com/fr/guide/europe/pologne/cracovie/kosciol-mariacki-eglise-notre-dame-sainte-marie",
-    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    "https://krakow.travel/46-krakow-kosciol-mariacki",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/kosciol-mariacki-eglise-notre-dame-sainte-marie"
    ],
    "checked_at": "2026-12-25"
   },
@@ -164,9 +164,10 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
+   "cost_note": "Entrare in chiesa è gratis. Il piccolo museo sotto il pavimento è aperto da giugno a settembre, dal lunedì al sabato dalle 10 alle 16, con un biglietto di 4 złoty.",
    "optional": false,
    "weather": false,
-   "warning": "Gli orari non sono sicuri: se la porta è chiusa si guarda da fuori.",
+   "warning": "Non abbiamo letto gli orari della chiesa: se la porta è chiusa si guarda da fuori.",
    "text": "È piccola, bassa e più vecchia della piazza che la circonda. Una chiesa di legno stava qui già intorno all'anno mille, quella di pietra è di circa un secolo dopo. In mille anni la piazza si è alzata, e la chiesetta è rimasta un po' più sotto. Bastano pochi minuti e un po' di silenzio.",
    "photo": "sant-adalberto",
    "art": "piazza",
@@ -174,7 +175,7 @@
    "level": "researched",
    "sources": [
     "https://www.routard.com/fr/guide/europe/pologne/cracovie/kosciol-sw-wojciecha-eglise-saint-adalbert",
-    "https://en.wikipedia.org/wiki/Main_Square,_Krak%C3%B3w"
+    "https://krakow.travel/355-krakow-kosciol-sw-wojciecha"
    ],
    "checked_at": "2026-12-25"
   },
@@ -206,18 +207,18 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
-   "cost_note": "Passare sotto la porta è gratis. L'interno e le mura si visitano con un biglietto, solo da aprile a ottobre.",
+   "cost_note": "Passare sotto la porta è gratis. L'interno e le mura si visitano con un biglietto, nella bella stagione.",
    "optional": false,
    "weather": false,
    "open": "any",
-   "text": "Delle otto porte della città è l'unica rimasta: una torre di pietra di più di 33 metri, nominata per la prima volta nel 1307. Da qui comincia la Strada Reale, che i re percorrevano fino al Wawel. Si passa sotto l'arco, si guarda il santo scolpito dalla parte della città e si prosegue per via Floriańska.",
+   "text": "Delle porte medievali della città è l'unica rimasta: una torre di 34 metri e mezzo, nominata per la prima volta nel 1307. Da qui comincia la Strada Reale, che i re percorrevano fino al Wawel. Si passa sotto l'arco, si guarda il santo scolpito dalla parte della città e si prosegue per via Floriańska.",
    "photo": "porta-florian",
    "art": "porta",
    "chapter": "porta-florian",
    "level": "researched",
    "sources": [
-    "https://en.wikipedia.org/wiki/St._Florian%27s_Gate",
-    "https://www.routard.com/fr/guide/europe/pologne/cracovie/brama-florianska-porte-florian"
+    "https://krakow.travel/17748-krakow-brama-florianska",
+    "https://en.wikipedia.org/wiki/St._Florian%27s_Gate"
    ],
    "checked_at": "2026-12-25"
   },
@@ -249,7 +250,7 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
-   "cost_note": "Da fuori è gratis. Il camminamento è aperto da aprile a ottobre, dal martedì alla domenica, con biglietto.",
+   "cost_note": "Da fuori è gratis. Il camminamento si visita con il biglietto del Barbacane, 18 złoty, da aprile a ottobre.",
    "optional": false,
    "weather": false,
    "open": "light",
@@ -260,8 +261,8 @@
    "chapter": "mura",
    "level": "researched",
    "sources": [
-    "https://www.routard.com/fr/guide/europe/pologne/cracovie/remparts-de-cracovie",
-    "https://en.wikipedia.org/wiki/St._Florian%27s_Gate"
+    "https://krakow.travel/18007-krakow-barbakan-i-mury-obronne",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/remparts-de-cracovie"
    ],
    "checked_at": "2026-12-25"
   },
@@ -293,7 +294,7 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
-   "cost_note": "Da fuori è gratis. Per l'interno servono biglietto e orario del giorno.",
+   "cost_note": "Da fuori è gratis. L'interno costa 18 złoty: si visita dai primi di aprile alla fine di ottobre, dal martedì alla domenica dalle 10 alle 18.",
    "optional": false,
    "weather": false,
    "open": "light",
@@ -303,7 +304,8 @@
    "chapter": "barbacane",
    "level": "researched",
    "sources": [
-    "https://en.wikipedia.org/wiki/Krak%C3%B3w_Barbican",
+    "https://krakow.travel/18007-krakow-barbakan-i-mury-obronne",
+    "https://krakow.travel/22-krakow-barbakan",
     "https://www.routard.com/fr/guide/europe/pologne/cracovie/remparts-de-cracovie"
    ],
    "checked_at": "2026-12-25"
@@ -377,17 +379,22 @@
    "duration_h": 0.75,
    "difficulty": 1,
    "wild": 1,
-   "cost_eur": null,
-   "cost_note": "Le sale si visitano con un biglietto: prezzo e orari si controllano prima.",
+   "cost_eur": 0,
+   "cost_note": "Il cortile è gratis. Le sale si visitano con un biglietto: prezzo e orari si controllano prima.",
    "optional": false,
    "weather": false,
-   "warning": "Non abbiamo letto l'orario del cortile: se il portone è chiuso si torna il giorno dopo.",
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "warning": "Il cortile è aperto ogni giorno dalle 9 alle 17. Nei giorni di festa si controlla prima.",
    "text": "L'università di Cracovia nacque nel 1364, e tra i suoi studenti ci fu Niccolò Copernico. Il Collegium Maius è uno dei suoi edifici storici: un cortile di mattoni rossi con un portico ad archi, un pozzo al centro e un orologio sul muro. Il cortile è un angolo tranquillo a due passi dalla piazza.",
    "photo": "collegium-maius",
    "art": "porta",
    "chapter": "collegium-maius",
    "level": "researched",
    "sources": [
+    "https://krakow.travel/17706-krakow-collegium-maius-i-uniwersytet-jagiellonski",
     "https://www.routard.com/fr/guide/europe/pologne/cracovie/universite-jagiellonski"
    ],
    "checked_at": "2026-12-25"
@@ -462,20 +469,22 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
-   "cost_note": "Colle e cortile sono gratis. Ogni mostra del castello ha il suo biglietto.",
+   "cost_note": "Colle e cortile sono gratis. Ogni mostra del castello ha il suo biglietto; il lunedì alcune sono gratis, con biglietti contati da ritirare alla cassa.",
    "optional": false,
    "weather": false,
    "open": "light",
-   "warning": "L'11 novembre il Wawel è chiuso alle visite normali. D'inverno il selciato può essere ghiacciato.",
+   "warning": "Il colle apre ogni giorno alle 6 e chiude al tramonto. Il 24 e il 25 dicembre e il 1° gennaio le mostre del castello sono chiuse. D'inverno il selciato può essere ghiacciato.",
    "text": "Un colle di calcare sopra la Vistola, dove i re di Polonia hanno abitato per secoli. Si sale a piedi lungo le mura di mattoni e in cima si trovano la cattedrale, il cortile rinascimentale del castello e la vista sul fiume. Il colle e il cortile sono aperti a tutti; le sale del castello hanno biglietti a parte, in numero limitato.",
    "photo": "wawel-collina",
    "art": "castello",
    "chapter": "wawel-collina",
    "level": "researched",
    "sources": [
+    "https://wawel.krakow.pl/en/wawel-hill-visitor-policies",
+    "https://wawel.krakow.pl/en/zwiedzanie",
+    "https://wawel.krakow.pl/en/strona/11834-free-mondays",
     "https://www.routard.com/fr/guide/europe/pologne/cracovie/zamek-chateau-de-wawel",
-    "https://en.wikipedia.org/wiki/Wawel_Castle",
-    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    "https://en.wikipedia.org/wiki/Wawel_Castle"
    ],
    "checked_at": "2026-12-25"
   },
@@ -507,23 +516,23 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
-   "cost_note": "La navata è gratis. Tombe reali, campanile e museo si visitano con un biglietto: prezzo da controllare.",
+   "cost_note": "La chiesa è gratis. Tombe reali, campanile e museo si visitano con un solo biglietto di 14 złoty, circa 3 €.",
    "optional": false,
    "weather": false,
    "open": [
     "12:30",
     "14:30"
    ],
-   "warning": "Da novembre a marzo chiude alle 16, la domenica apre alle 12:30, e la biglietteria chiude mezz'ora prima. L'11 novembre il Wawel è chiuso alle visite normali. È una chiesa: spalle coperte e voce bassa.",
-   "text": "Qui i re di Polonia venivano incoronati e qui riposano. La chiesa di oggi è la terza sullo stesso posto e fu consacrata nel 1364. Fuori è un insieme di torri e cappelle di epoche diverse, una con la cupola dorata. In alto c'è la campana di Sigismondo, del 1520, che pesa circa tredici tonnellate.",
+   "warning": "Apre alle 9, la domenica alle 12:30. Chiude alle 17 da aprile a ottobre e alle 16 negli altri mesi. Nei giorni di festa e durante le messe le visite possono fermarsi: si controlla prima. È una chiesa: spalle coperte e voce bassa.",
+   "text": "Qui i re di Polonia venivano incoronati e qui riposano. La chiesa di oggi è la terza sullo stesso posto e fu consacrata nel 1364. Fuori è un insieme di torri e cappelle di epoche diverse, una con la cupola dorata. In alto c'è la campana di Sigismondo, del 1520, che pesa più di dieci tonnellate.",
    "photo": "wawel-cattedrale",
    "art": "castello",
    "chapter": "wawel-cattedrale",
    "level": "researched",
    "sources": [
+    "https://krakow.travel/4-krakow-katedra-na-wawelu",
     "https://www.routard.com/fr/guide/europe/pologne/cracovie/katedra-na-wawelu-cathedrale",
-    "https://en.wikipedia.org/wiki/Wawel_Cathedral",
-    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    "https://en.wikipedia.org/wiki/Wawel_Cathedral"
    ],
    "checked_at": "2026-12-25"
   },
@@ -555,7 +564,7 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
-   "cost_note": "La riva e la statua sono gratis. La grotta si paga ed è aperta solo nella bella stagione.",
+   "cost_note": "La riva e la statua sono gratis. La grotta costa 9 złoty ed è aperta dal 23 aprile al 31 ottobre, dalle 10 alle 17:30.",
    "optional": false,
    "weather": false,
    "open": "any",
@@ -567,8 +576,8 @@
    "level": "researched",
    "sources": [
     "https://en.wikipedia.org/wiki/Wawel_Dragon_(statue)",
-    "https://www.routard.com/fr/guide/europe/pologne/cracovie/smocza-jama-grotte-du-dragon",
-    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    "https://krakow.travel/3-krakow-smocza-jama",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/smocza-jama-grotte-du-dragon"
    ],
    "checked_at": "2026-12-25"
   },
@@ -642,17 +651,22 @@
    "duration_h": 0.75,
    "difficulty": 1,
    "wild": 1,
-   "cost_eur": null,
-   "cost_note": "Da fuori è gratis. Il museo ha un biglietto: prezzo e orari si controllano prima.",
+   "cost_eur": 4.1,
+   "cost_note": "18 złoty; il lunedì è gratis. Da fuori non si paga.",
    "optional": false,
    "weather": false,
-   "warning": "Non abbiamo letto gli orari del museo: se è chiuso ci si ferma davanti, in silenzio.",
+   "open": [
+    "10:00",
+    "14:00"
+   ],
+   "warning": "Il lunedì è aperta dalle 10 alle 15, gli altri giorni dalle 9 alle 17. Il secondo giovedì del mese, il 31 dicembre e il 1° gennaio è chiusa.",
    "text": "È la sinagoga più antica ancora in piedi in Polonia. Nel 1570 l'architetto italiano Matteo Gucci la ricostruì come una piccola fortezza, con muri spessi e finestre molto alte. Durante l'occupazione tedesca fu devastata, e contro il suo muro nel 1943 furono fucilati trenta ostaggi polacchi. Dal 1958 è un museo sulla vita degli ebrei di Cracovia.",
    "photo": "vecchia-sinagoga",
    "art": "kazimierz",
    "chapter": "vecchia-sinagoga",
    "level": "researched",
    "sources": [
+    "https://krakow.travel/21-krakow-stara-synagoga",
     "https://en.wikipedia.org/wiki/Old_Synagogue_(Krak%C3%B3w)",
     "https://en.wikipedia.org/wiki/Kazimierz"
    ],
@@ -685,19 +699,26 @@
    "duration_h": 0.75,
    "difficulty": 1,
    "wild": 1,
-   "cost_eur": null,
-   "cost_note": "Biglietto e orari si controllano sul posto.",
+   "cost_eur": 2.3,
+   "cost_note": "10 złoty.",
    "optional": false,
    "weather": false,
-   "warning": "Il sabato e nelle feste ebraiche si va a pregare, non a visitare. Si entra con le spalle coperte; può essere chiesto di coprire il capo.",
+   "open": [
+    "10:00",
+    "13:00"
+   ],
+   "closed_days": [
+    6
+   ],
+   "warning": "Apre alle 10. Il venerdì chiude prima, alle 14 nei mesi freddi. Il sabato e nelle feste ebraiche si prega e non si visita. Si entra con le spalle coperte; può essere chiesto di coprire il capo.",
    "text": "Dietro un piccolo arco c'è una sinagoga del Cinquecento dove si prega ancora. Porta il nome del rabbino Moses Isserles, grande studioso della legge ebraica. Accanto c'è l'antico cimitero. Sui muri del cortile le lapidi ricordano gli ebrei di Cracovia uccisi nella Shoah: è un luogo di preghiera e di memoria, e si visita così.",
    "photo": "remuh",
    "art": "kazimierz",
    "chapter": "remuh",
    "level": "researched",
    "sources": [
-    "https://en.wikipedia.org/wiki/Remah_Synagogue",
-    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    "https://krakow.travel/17798-krakow-synagoga-i-cmentarz-remuh",
+    "https://en.wikipedia.org/wiki/Remah_Synagogue"
    ],
    "checked_at": "2026-12-25"
   },
@@ -770,8 +791,8 @@
    "duration_h": 3,
    "difficulty": 2,
    "wild": 1,
-   "cost_eur": 32,
-   "cost_note": "143 złoty (prezzo di novembre 2025), circa 32 €. La guida è compresa e obbligatoria.",
+   "cost_eur": null,
+   "cost_note": "Il prezzo dipende dal giorno e si vede sul sito della miniera quando si sceglie l'ora. La guida è compresa e obbligatoria; i bambini sotto i 4 anni non pagano.",
    "optional": true,
    "weather": false,
    "open": [
@@ -780,22 +801,23 @@
    ],
    "book_ahead": true,
    "guide": true,
-   "alternative": "Chi non può scendere le scale chiede prima il percorso per chi si muove con fatica, oppure resta in città tra il Collegium Maius e il teatro Słowacki.",
+   "alternative": "Chi non può fare le scale scrive prima alla miniera per la visita adattata, oppure resta in città tra il Collegium Maius e il teatro Słowacki.",
    "walk": {
-    "km": 2,
+    "km": 3.5,
     "up_m": null,
-    "hours": 2
+    "hours": 3
    },
-   "warning": "Si scendono diverse centinaia di scalini e si risale in ascensore. Lo zaino può misurare al massimo 20 × 20 × 35 cm. Non è adatta a chi soffre gli spazi chiusi. Nei giorni di festa l'apertura va controllata.",
-   "text": "Dal Duecento gli uomini hanno scavato sale qui sotto, su nove livelli. La visita con la guida segue circa due chilometri di gallerie, tra travi di legno, statue di sale e la cappella di Santa Kinga. Sottoterra ci sono 17-18 gradi tutto l'anno: è una buona giornata anche con la pioggia o con il gelo.",
+   "warning": "Ci sono circa 800 scalini, 380 all'inizio; si risale in ascensore. Lo zaino può misurare al massimo 20 × 20 × 35 cm. Non è adatta a chi soffre gli spazi chiusi. I biglietti si comprano prima sul sito: per le visite in italiano è obbligatorio. Il giorno e l'ora si controllano lì; a Natale è chiusa.",
+   "text": "Dal Duecento gli uomini hanno scavato sale qui sotto, su nove livelli. La visita con la guida segue tre chilometri e mezzo di gallerie, tra travi di legno, statue di sale e la cappella di Santa Kinga. Sottoterra ci sono 17-18 gradi tutto l'anno: è una buona giornata anche con la pioggia o con il gelo.",
    "photo": "wieliczka",
    "art": "miniera",
    "chapter": "wieliczka",
    "level": "researched",
    "sources": [
-    "https://en.wikivoyage.org/wiki/Wieliczka",
-    "https://www.routard.com/fr/guide/europe/pologne/cracovie/mines-de-wieliczka",
-    "https://whc.unesco.org/en/list/32/"
+    "https://www.wieliczka-saltmine.com/individual-tourist/useful-information/important-information/tourist-route",
+    "https://www.wieliczka-saltmine.com/individual-tourist/tourist-route",
+    "https://whc.unesco.org/en/list/32/",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/mines-de-wieliczka"
    ],
    "checked_at": "2026-12-25"
   },
@@ -912,8 +934,8 @@
    "duration_h": 0.5,
    "difficulty": 1,
    "wild": 2,
-   "cost_eur": 0.5,
-   "cost_note": "2 złoty (giugno 2025), meglio in monete.",
+   "cost_eur": null,
+   "cost_note": "Può essere chiesto un piccolo biglietto: si tiene qualche moneta.",
    "optional": false,
    "weather": false,
    "open": "light",
@@ -956,8 +978,8 @@
    "duration_h": 1,
    "difficulty": 1,
    "wild": 2,
-   "cost_eur": 1.5,
-   "cost_note": "Circa 6 złoty per il museo: è un prezzo vecchio, oggi può essere di più. Da fuori è gratis.",
+   "cost_eur": null,
+   "cost_note": "Da fuori è gratis. Il museo si paga: prezzo da controllare.",
    "optional": false,
    "weather": false,
    "warning": "Non abbiamo letto i giorni di apertura del museo: si controllano prima, e se è chiuso si guarda la casa dalla strada.",

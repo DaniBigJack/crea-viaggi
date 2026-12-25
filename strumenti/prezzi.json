@@ -1487,9 +1487,9 @@
    "local": {
     "eur": 4.5,
     "status": "ok",
-    "note": "A 24 hour city ticket is 20 zloty (2026). On these trips almost everything is on foot, so it is an upper limit. 1 EUR = 4.4245 PLN (open.er-api.com, 25 December 2026) for all the prices here.",
+    "note": "A 24 hour city ticket is 20 zloty (zone I, price list on the page of the airport). On these trips almost everything is on foot, so it is an upper limit. 1 EUR = 4.4245 PLN (open.er-api.com, 25 December 2026) for all the prices here.",
     "sources": [
-     "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+     "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport"
     ],
     "checked_at": "2026-12-25"
    },
@@ -2035,6 +2035,24 @@
    "sources": [
     "https://ilmarislantky.com/services/",
     "https://taxikuukkeli.fi/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  "pl-bus-zakopane": {
+   "eur": 8.4,
+   "status": "ok",
+   "note": "37 zloty one way, full fare, price list of Szwagropol.",
+   "sources": [
+    "https://www.szwagropol.pl/cennik/?cennik=1&rodzaj=1"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  "pl-treno-aeroporto": {
+   "eur": 4.5,
+   "status": "ok",
+   "note": "20 zloty, page of the airport.",
+   "sources": [
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en"
    ],
    "checked_at": "2026-12-25"
   }
