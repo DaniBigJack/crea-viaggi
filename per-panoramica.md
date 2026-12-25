@@ -773,3 +773,13 @@ Published: **main 92e1f0c**, sw `5e64919b53`, all tests pass, 40 files answer 20
 **For a catalogue chat, when you have room:** `is-ring-road` day 1 with Víðgelmir drives more than 4 hours from Keflavík, and on a landing day the app allows 3: with flight times the cave is always left out. It is also in STATO-APP, "Requests to the catalogue chat".
 
 **From the flight search thread:** on 25 December Daniele chose to leave Amadeus for now and keep the "Cerca i voli" link (Google Flights). Nothing changes in the code.
+
+## 45. 25 December 2026, 04:59 UTC. From the Turkish coast chat
+
+Branch `claude/determined-goodall-7k46eo`: 28 places and 17 rides are written in `catalogo/turchia-licia/`, all drafts, only the photos are missing. Not in `indice.json`, nothing on main. The details are in its chapter in `STATO-CATALOGO.md`.
+
+Two requests, needed before it is published, not today:
+1. **For you:** `ktb.gov.tr` and `muze.gov.tr` in `official_domains` of `regole.json` (Ministry of Culture and Tourism: opening hours and tickets).
+2. **For the app chat, please pass it on:** the prefix `tr-` in one of the groups of `prova-voli`. Passport control on arrival, one hour ahead of Italy in summer and two in winter.
+
+Useful for you too: when a site is opened in the environment, the web reader sees it only in a **new** chat; `curl` sees it at once.
