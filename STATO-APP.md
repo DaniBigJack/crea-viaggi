@@ -105,4 +105,5 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 ## Last changes
 
 - 25 December 2026: old trips always open and say what changed; clearer messages when the network, the database or the date of the phone are wrong; 84 KB of code and styles of the other app taken out (compared before and after, 60 screens: the same); the book of Norway, Iceland and Lapland has its music; this file made short, the details moved to `APP-COME-FUNZIONA.md` and `TRASLOCO.md`.
+- Same day, later: the drawn map shows only the part where the trip goes and names more of the beds.
 - Before: `git log`. The long history of 24 December is in this file at commit `acdc2f8`.
