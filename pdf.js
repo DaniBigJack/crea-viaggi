@@ -99,7 +99,7 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
   par(T.testo, { dopo: 2 });
   par(T.conosciuti, { dim: 9, col: GRIGIO });
   par(T.nota, { dim: 9, col: GRIGIO });
-  if (T.costo) { par({ t: `${T.costo.giorno}, senza il volo`, b: 1 }, { dim: 9.5, dopo: .5 }); par(`${T.costo.tutto} Al giorno a persona: ${T.costo.parti.map(([k, v]) => k.toLowerCase() + ' ' + v).join('; ')}. ${T.costo.nota.replace('Euro al giorno a persona, con', 'Con')}`, { dim: 9, col: GRIGIO, dopo: 3 }); }
+  if (T.costo) { par({ t: `${T.costo.giorno}, senza il volo`, b: 1 }, { dim: 9.5, dopo: .5 }); par(`${T.costo.tutto} ${T.costo.fuori ? T.costo.fuori + ' ' : ''}Al giorno a persona: ${T.costo.parti.map(([k, v]) => k.toLowerCase() + ' ' + v).join('; ')}. ${T.costo.nota.replace('Euro al giorno a persona, con', 'Con')}`, { dim: 9, col: GRIGIO, dopo: 3 }); }
   if (T.feste?.length) { par({ t: 'Nei giorni del viaggio', b: 1 }, { dim: 9.5, dopo: .5 }); par(T.feste.map(f => `${f.nome}, ${f.quando}. ${f.testo}`).join(' '), { dim: 9, col: GRIGIO, dopo: 3 }); }
   if (T.rivedere) { par({ t: 'Da rivedere', b: 1 }, { dim: 9.5, dopo: .5 }); par('Da quando questo viaggio è stato creato il catalogo è stato corretto. ' + T.rivedere.join(' '), { dim: 9, dopo: 3 }); }
   if (T.chiusure) { par({ t: 'Giorni di chiusura', b: 1 }, { dim: 9.5, dopo: .5 }); par(T.chiusure.frasi.join(' '), { dim: 9, col: GRIGIO, dopo: 3 }); }

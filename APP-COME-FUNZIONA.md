@@ -167,6 +167,7 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 - The words are made in one place, `costo()` in `componi.js`, for preview, trip and PDF. The kilometres are counted in the same way by `prezza()` in `componi.js` and by `build.ps1`.
 - In a created trip the cost counts the real days and people, and is calculated again at every opening.
 - Routes that end in another town miss the fee for leaving the car there: only a real quote helps.
+- **What is left out** (`fuoriConto()` in `componi.js`): every ride and visit with `cost_eur` null, in one sentence next to the total, in the proposal, the trip, the PDF and the pages for Google. Rides with their day, visits by name up to two, then only how many. With no gap there is no sentence.
 
 ## 14. Photos, speed, access
 
@@ -182,6 +183,7 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 - A trip opened once with a network opens again without one. `salvaTutto()` in `app.js` saves the photos, nearest day first, 4 seconds after opening. Info says where we are (`reteHTML()`).
 - Full phone: the interactive map goes first, then the photos stop, never the days (`salvaCopia` in `viaggi.js`).
 - `strumenti/sw-modello.js` becomes `sw.js`. A new version is installed only if every file that the pages load is there (`CORE`). Cache names start with `creaviaggi-`, because the other app on the same site deletes those that start with `viaggi-`.
+- `pwa.js` looks at `reg.installing` at once and not only at `updatefound`: the browser can start the download of a new version by itself before that line runs.
 - On the first visit the service worker starts 3 seconds after the page is ready (`calma()` in `pwa.js`).
 - An old copy of the app that opens a trip of a newer destination updates itself (`aggiorna` in `loader.js`).
 
