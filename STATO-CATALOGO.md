@@ -813,9 +813,24 @@ Branch `claude/inverno-nord`, checked again on 24 and 25 December 2026. 8 ready 
 
 Sledges with dogs are in no route; the visit to a reindeer family is a draft, optional, with the guidance of the Sámi Parliament.
 
-## Kraków and the Tatra mountains (`tatra-cracovia`): written, waits for the second check
+## Kraków and the Tatra mountains (`tatra-cracovia`): written, NOT to publish until the official sites are read
 
-Branch `claude/tatra-cracovia`, 25 December 2026. In `indice.json` of the branch, **not online**. 23 ready places with photo, 13 drafts, 3 links, 3 routes, 20 quiz questions, 19 facts, 18 missions, 23 book chapters, 11 drawings of its own. Everything is `researched`.
+**Out of `indice.json` on purpose: the app does not offer it.** On 25 December 2026 the coordinating chat asked not to write timetables, opening hours or prices from Wikipedia or Wikivoyage alone, and to keep the places as drafts until the official sites open. The message was read only when everything was written. The files stay complete, so that the routes can be tried, but these facts rest **only on Wikivoyage or Wikipedia** and must be read on an official page, or taken out, before the id goes back in `indice.json`:
+
+| Where | Weak fact |
+|---|---|
+| `pl-treno-aeroporto`, `to_town` | every 30 minutes, 4:00 to 0:30, 20 minutes, 20 zloty |
+| `pl-bus-zakopane` | at least one an hour, 2 h to 2 h 20, the names of the companies |
+| `pl-treno-wieliczka` | 24 minutes; bus 304, 40 minutes, 6 zloty |
+| `pl-wieliczka` | open 8 to 18, 143 zloty, bag size, 17-18 degrees, length of the tour |
+| `pl-cimitero`, `pl-koliba` | 2 zloty; 6 zloty (old) |
+| `pl-castello-saline`, `pl-villa-oksza`, `pl-museo-tatra` (drafts) | hours, closing days, price |
+| `prices.local` | 24 hour ticket, 20 zloty |
+| `periods`, 11 November | Wawel closed to normal visits |
+
+The hours of the cathedral, St Mary's, the gate, the walls and the dragon's cave are from the Routard guide: better, but not official. After the id goes back: `build.ps1` and all the tests.
+
+Branch `claude/tatra-cracovia`, 25 December 2026. 23 ready places with photo, 13 drafts, 3 links, 3 routes, 20 quiz questions, 19 facts, 18 missions, 23 book chapters, 11 drawings of its own. Everything is `researched`.
 
 | Route | Days | Months | Effort | Cost per day (1, 2, 4 people) |
 |---|---|---|---|---|
@@ -823,7 +838,7 @@ Branch `claude/tatra-cracovia`, 25 December 2026. In `indice.json` of the branch
 | `pl-cracovia-zakopane-inverno`, Kraków and Zakopane | 6 | December to March | 2 | 90, 60, 60 |
 | `pl-cracovia-zakopane-calma`, Kraków, the mine and Zakopane | 7 | April to November | 2 | 100, 70, 70 |
 
-No car. Airport KRK, bases Kraków and Zakopane. Answers with no trip, before and with this destination (northern Norway already counted): cold and low budget 27% to 19%, cold in April 28% to 16%, cold in October 20% to 17%, all together 6.5% to 5.1%.
+No car. Airport KRK, bases Kraków and Zakopane. Answers with no trip, today and once this destination is offered (northern Norway already counted): cold and low budget 27% to 18%, cold in April 28% to 16%, cold in October 20% to 17%, all together 6.5% to 5.0%.
 
 **Not done as asked: the route of effort 3 with the valleys of the Tatra.** It needs the rules of the park and the avalanche bulletin, and those sites are closed for this network. The 7 day route stays in the town and says so; it is effort 2.
 
@@ -841,7 +856,7 @@ Wikivoyage (3 pages) and Wikipedia (about 20) were read, then answered 429: stop
 3. Trains to the airport (price of January 2025) and to Wieliczka.
 4. Cathedral, St Mary's (price), Old Synagogue, Remuh, Collegium Maius courtyard, Villa Koliba (price is old), wooden church: hours. Where they were not read, the text says so.
 5. Polish winter school holidays: no official page, so no dates; the text says to ask the hotel. Epiphany is not in the list of Rough Guides: the text says "can be a holiday". Corpus Christi is in `good_to_know` without a date.
-6. Climate of Kraków: from Wikivoyage, years not given. In April the average maximum is 15.8, just under the limit of 16 for "cold": a newer table could change the answers for April.
+6. Climate of Kraków: from Wikivoyage, years not given. In April the average maximum is 15.8, just under the limit of 16 for "cold": a newer table could change the answer for the 4 day route. The two routes that sleep in Zakopane have their own `climate` (1991-2020, table on Wikipedia).
 7. Position of the wooden church, the cemetery and the market in Zakopane, of the theatre, St Adalbert, Plac Nowy and via Floriańska: placed by us on the right street with OSRM, not read on a page.
 
 **Left out:**
@@ -860,7 +875,7 @@ Wikivoyage (3 pages) and Wikipedia (about 20) were read, then answered 429: stop
 - Do not share: sinava, kalakeli, yvonneoelsner, alessandrorossini, kh-67, anselmoportes, lopamudrabarman, dayseraph, peterolthof, adamnowak, polandmfa, ntrinkhaus, bazylek, mikebertino90, photoshopnogo.
 - Winter photos: only Villa Koliba (January 2009), the cover of the winter route. The others are of summer.
 
-**Tests on 25 December 2026, with `main` merged (northern Norway included):** `build.ps1` with nothing refused; `prova-componi.js` alone 169 of 169; `prova-abbina.js` 27 of 27, `prova-voli.js` 130 of 130, `prova-costi.js` 18 of 18, `prova-pagine.js` 39 of 39, `prova-google.js` 34 of 34, `prova-trasloco.js` 27 of 27, `prova-vecchi.js` 4 of 4. The three routes at 390x844 in each of their months (24 trips, five pages each): no error, nothing wider than the screen. Screenshots looked at: the first screen of all 24 (programme, places, info, map), and in full the programme of December, August and October, the info page of December and the places of August. Not looked at: the book, the PDF, dark mode, a real phone.
+**Tests on 25 December 2026, with `main` merged (northern Norway included) and with this destination in `indice.json`; then all of them again without it, also passed:** `build.ps1` with nothing refused; `prova-componi.js` alone 169 of 169; `prova-abbina.js` 27 of 27, `prova-voli.js` 130 of 130, `prova-costi.js` 18 of 18, `prova-pagine.js` 39 of 39, `prova-google.js` 34 of 34, `prova-trasloco.js` 27 of 27, `prova-vecchi.js` 4 of 4. The three routes at 390x844 in each of their months (24 trips, five pages each): no error, nothing wider than the screen. Screenshots looked at: the first screen of all 24 (programme, places, info, map), and in full the programme of December, August and October, the info page of December and the places of August. Not looked at: the book, the PDF, dark mode, a real phone.
 
 **Request to the app chat (small):** the map draws neighbour countries in the colour of the sea. Near Zakopane Slovakia looks like water. The same happens in Lapland.
 

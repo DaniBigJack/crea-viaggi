@@ -1,5 +1,5 @@
 # Mette l'app sul nuovo indirizzo, in Firebase Hosting, a ogni push su main. SPENTO: parte solo quando nelle impostazioni del repository
-# (Settings, Secrets and variables, Actions, Variables) ci sono SITO_NUOVO = si e ACCESSO_GOOGLE. I passi sono in STATO-APP.md, "If the app moves to another address".
+# (Settings, Secrets and variables, Actions, Variables) ci sono SITO_NUOVO = si e ACCESSO_GOOGLE. I passi sono in TRASLOCO.md.
 # Nessuna chiave da tenere segreta: GitHub e Google si riconoscono tra loro, e solo per il ramo main di questo repository.
 name: Nuovo indirizzo
 on:

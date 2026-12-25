@@ -18,7 +18,7 @@ window.CAMBIA = false;
 //   Le date sono 2027-06-12; per un'altra forma {andata:GGMM}, {arrivo:GG/MM/AAAA}
 // solo_andata, per i voli: come si cerca un volo solo, quando si riparte da un altro aeroporto. Vuoto = in quei viaggi non c'è link.
 // nota: due parole su quello che si trova di là. commissione: false solo se Daniele non riceve niente; altrimenti accanto al link si dice.
-// auto, biglietti ed esim non hanno ancora un posto nell'app. Prima di accendere un partner serve la parola di Daniele (STATO-APP.md, "Links to search and book").
+// auto, biglietti ed esim non hanno ancora un posto nell'app. Prima di accendere un partner serve la parola di Daniele (APP-COME-FUNZIONA.md, "Links to search and book").
 // Google Voli e Google Hotel: nessun partner e nessuna commissione. Questi indirizzi Google non li spiega da nessuna parte: provati da Daniele il 24 dicembre 2026, possono smettere di funzionare.
 window.PARTNER = {
   hotel: {

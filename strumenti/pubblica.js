@@ -2,7 +2,7 @@
 //   node strumenti/pubblica.js
 // uscita/sito/     l'app per Firebase Hosting: public/ con i soli file che servono (niente .md, niente strumenti/) e firebase.json con le intestazioni. La pubblica .github/workflows/pubblica.yml
 // uscita/vecchio/  la paginetta per il vecchio indirizzo (strumenti/vecchio-indirizzo/), se in strumenti/sito.json c'è "vecchio"
-// L'ordine delle cose da fare è in STATO-APP.md, "If the app moves to another address".
+// L'ordine delle cose da fare è in TRASLOCO.md.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const radice = path.join(__dirname, '..'), USCITA = path.join(__dirname, 'uscita');
 const testo = f => fs.readFileSync(path.join(radice, f), 'utf8');

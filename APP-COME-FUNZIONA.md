@@ -1,0 +1,184 @@
+# How the parts of the app work
+
+The details, one chapter for each part. Open only the chapter you need: `STATO-APP.md` says which. If a chapter and the code disagree, the code is right: correct the chapter in the same commit.
+
+1. Questions and proposals · 2. All the places · 3. From the catalogue to a trip · 4. Flights and nights · 5. Closing days, time zones, dates · 6. The created trip · 7. During the trip · 8. What to book · 9. Database · 10. Security · 11. Privacy page · 12. Links to search and book · 13. Cost per day · 14. Photos, speed, access · 15. Without a network, updates · 16. The story book · 17. PDF, calendar, messages · 18. The look
+
+## 1. Questions and proposals
+
+`crea.js` draws, `abbina.js` calculates, `scena.js` is the photo behind the questions.
+
+- `abbina.js` reads only `catalogo/sommario.json` (written by `build.ps1`), so the app opens fast with any number of destinations. Weights and limits: `matching` in `catalogo/regole.json`.
+- **"Sono flessibile"** is `mese: 0`, only in the questions. `flessibile()` tries every month of a route and keeps the best; with equal points, the first one starting two weeks from today. A created trip always has the real month, plus `flessibile: true`.
+- **Each question says which answers have no trip yet** with the ones already given (`esce`, `domanda()`): dashed, "Ancora nessun viaggio", still possible to tap. If no answer at all helps, nothing is dashed and one line says that the others are to change.
+- **Three proposals that are not the same** (`proponi()`): the first is always the trip with the most points. For the others, a trip in a destination already chosen counts 5 points less, and up to 10 more if it passes by the same places (`UGUALI`).
+- **When no trip fits** (`quasi()`, `cambi()`): the nearest trips, at most three, each with what changes in words; then the smallest change for each answer that brings another trip, never further than 4 steps. When the only single changes are big (`grosso`), a trip with two small changes comes first. "Rimetti com'era" gives the old answers back. A trap: a `transform` on the pressed button makes the touch area of these cards small again (`.vicino .btn:active`).
+- `climate` can also be on a route: then that one counts, not the one of the destination.
+- The preview asks the last details (`dettagli.js`): day of arrival, how many (1 to 12), city (a key of `CITTA`), flight times. All but the day may be missing. For far destinations people leave Italy one or two days before day 1 (`anticipo()`, `partenza()` in `componi.js`; `leave_before` of the destination, or the time difference).
+- If the month asked is the current one, the dates of next year are offered too (`partenze()`). The date proposed is a Saturday at least two weeks away.
+
+## 2. All the places
+
+"Sai già dove andare? Tutte le mete", on the first question and under the proposals: for who already knows where to go.
+
+- `#mete`: every destination, a tap on a month leaves only what can be done then. `#mete-<destination>`: its trips. `#scheda-<route>`: the trip, on the same page as from the proposals (`viaggio()` in `crea.js`).
+- The answers of the person are not touched: `guarda()` uses answers that fit the trip and puts the real ones back (`vere`) when the page is left. In `?daniele` a trip created from there has those answers, which are not what the person said.
+- `#apri-<route>` opens a trip from outside (for the pages for Google).
+
+## 3. From the catalogue to a trip
+
+`componi.js` builds the whole trip on the phone, from that destination only, without AI. `Componi.componi()` gives the object `T` that `app.js`, `pdf.js` and `esperimenti.js` read.
+
+- **The database holds only the id of the route, the date and the answers.** The days are put together again from the catalogue every time a trip opens, so a correction in the catalogue reaches the old trips too.
+- **So a route, a variant or a destination is never deleted, and never changes airport or number of days:** people have their flights. It stays with `"retired": true` and the new one gets a new id. A retired route is not in `sommario.json` and not in the pages for Google, but its trips open.
+- `prova-vecchi.js` compares this folder with `origin/main`: every trip that could be created yesterday must open today. It also lists what people will find changed.
+- A route that no longer suits its month opens all the same: `adatta(…, true)` in `abbina.js` takes out the closed stops and `rivedere` says what is wrong (box "Da rivedere" in Programma and in the PDF). A trip just created never has it.
+- "Il programma è cambiato": `loader.js` compares with the copy on the phone and names the nights that moved, for a week.
+- Only when the route is really gone, on a phone without a copy: "Questo viaggio non si apre più" (`sparito` in `loader.js`).
+- **Another airport** (`variants`): `variante()` in `abbina.js` builds the whole route with the new days, airports and `text`; after that it is a route like the others. It is saved as `variante`. An unknown id is an error, never the written route in silence. If the name of the route names an airport that changes, the app writes another name.
+- **From the airport to the town** (`to_town`): `inCitta()` and `senzaAuto()` put `mezzi` on a stop, word for word. Only when people have no hire car at that moment and the bed is in that town. The app never judges the hours inside the text: "Da verificare: se a quell'ora ci sono corse" is always there.
+- **Where to sleep** (`sleep`): `dormire()` puts `letto` on each day, `lettoRighe()` in `app.js` writes it. No `sleep` = "non abbiamo ancora controllato". The `sleep` of an airport is an extra bed, `notte-<code>`, made by `completa()` in `abbina.js`; it is in `D.bases`, never in `dest.bases`.
+
+## 4. Flights and nights
+
+`voli.js`, only calculations. Rules: `catalogo/FORMATO.md`, "Flights". Reasons: `catalogo/PROPOSTA-VOLI-E-NOTTI.md`; Daniele decided the five points of its section 9, do not ask again.
+
+- Only what was typed is saved: `voli: { arrivo, rientro }`, a date with or without time, local time of the place. The days are calculated again at every opening. If the flights no longer work, the written programme stays, with a notice.
+- `Voli.adatta()` tries the ways of the format and keeps the one with the lowest cost, in this order: places lost (not optional, then optional), bed changed, visits before 8:00, places moved, car the next morning or the evening before, delays. Driving in the dark only if nothing else works, and it is said. One day more or less than written is allowed; more nights, no.
+- **A small stop does not save a day:** the second and the last but one day count as lost also when the main visit goes and what stays lasts less than a quarter of it (`svuota()`, `minuti()`). Then one more night is offered.
+- **Without a car**, a train, bus or transfer follows the flight, because the hour in the catalogue is only an example. Before 6:00 or after 21:00 the app says that it does not know if there is one, and never refuses the flight for this. Boats and ferries keep their hour.
+- **Bed near the airport:** if they would reach the room after 22:00 or must be at the airport before 8:00. The bed of the route stays, unless it is more than 40 minutes away and that flight means arriving after 22:00 or leaving before 5:00. It never costs a place.
+- `drive_h` and `drive_h_far` use the minutes of `tempi.json`; the clock uses the same minutes times `slow`.
+- `voli.js` keeps what it has already worked out. **These copies are shared:** do not change a day in place inside `officina()`, make a new object.
+- Known: `is-ring-road` always loses the optional cave Víðgelmir when a landing time is typed; `is-selvaggia` always needs one more night.
+- `prova-voli.js` tries every route, month and hour with separate calculations. The slowest answer must stay under 400 ms, so do not run it with other heavy programs.
+
+## 5. Closing days, time zones, dates
+
+- **`closed_days`** on a place, 1 = Monday. `riordina()` in `voli.js`, before the flights: two whole days change place, then a single place moves, then it stays and the app says so, offering the nearest day of arrival with everything open (not when flights are typed). It never moves the second day of a far trip, nor a day whose title says "primo" or "ultimo".
+- **`timezone`** on a base, when it differs from the destination (Quintana Roo). `fuso()` gives the zone of a place, `salto()` the minutes between two. All hours are those of the place where they happen. A stop in one zone visited from a bed in the other needs its own key: none today.
+- **`periods`**: holidays and special periods, with the year ("2027-02-08", once) or without ("12-24", every year, also across New Year). `periodi()` in `componi.js`. With `avoid: true` the app proposes the nearest day of arrival that leaves them out.
+- **Conditions** `months`, `blocks`, `car` on suitcase, missions, "Buono a sapersi" and bingo lines. One function for all, `vale()`.
+- Usual temperatures above the suitcase, from `climate`: only if the trip sleeps where they were measured.
+- **Light:** `sun()` and `luce()` in `app.js`, all computed. Midnight sun: "Non cala". Polar night: "Non sorge", plus the hours of blue light.
+
+## 6. The created trip
+
+`app.js`: Programma, Mappa, Scopri, Giochi, Info. `archivio.js`: what the person does, only on their phone. `art.js`: drawings.
+
+- `loader.js` decides from the address: nothing = questions; `?v=<code>` = a created trip; `?t=albania-sud` = the example; `?privacy`; `?daniele`. `body.viaggio` = inside a trip.
+- Buttons: `data-act` and one listener. Drawing again: `resta()` keeps the focus. Sheets: `sheet()`.
+- What people mark follows the thing, not its place in the list (`riporta()` in `viaggi.js`): stamps, missions, quiz, bingo. A thing to do comes undone when its dates or number of people change.
+- **The friend who gets the link** sees one box, once (`amicoHTML()`). Nothing is shared between phones: "Manda le mie scelte" and "Manda l'elenco agli altri" send a text.
+- **The creator** has a key in the link (`#creatore=`). "Salva il tuo link" stays at the top until they save it (`salvaLinkHTML()`), because Safari deletes what a site keeps after seven days of use without a tap on that site. Trips stay in the database.
+- **Changing a created trip: ready, switched off** (`CAMBIA` in `config.js`). Day of arrival, flights, people, city; the route and the answers stay. To switch it on, in this order: Daniele pastes `strumenti/regole-database.rules` in the console and says yes to the new sentences of the privacy page (in `privacy.js`, where `CAMBIA` is); the app chat tries it on the real database with a test trip (create, change, read again, delete); then `CAMBIA = true`. `Database.aggiorna()` writes the change and `prove/<code>` with the key together; the rules compare it with the hash, nobody can read `prove`, and the app removes it right after. The rules also accept a change of `variante`.
+- "Chiedi a Daniele" (`chiedi.js`) opens WhatsApp with the message written, never with the creator's key. The number is in Firestore, `pubblico/contatto`, field `whatsapp`: change it there, never write it here. Without it the button stays hidden.
+
+## 7. During the trip
+
+`phase()` in `app.js`, on the clock of the place (`realToday()`), not of the phone.
+
+- Programma opens on today (`oggiHTML()`): the day, weather, the stops, where we sleep tonight, from 17:00 tomorrow. `aChePunto()` says "Adesso" or "Prossima tappa".
+- Bad weather (`brutto()`): the day's plan B opens by itself. Before leaving, `meteoValigia()` sums up the forecast above the suitcase. The forecast is that of the bed, not of each stop.
+- To see another date: `localStorage['trip:<id>:ui:sim'] = '"2027-06-14"'`, or a fake clock in Playwright (`page.clock.setFixedTime`).
+
+## 8. What to book
+
+`todo` in `componi.js`, `gruppiTodo()` in `app.js`: "Per primi", "Con una data", "Quando avete i voli", "Prima di partire".
+
+- A date only where the catalogue gives the days: `book_days_before` = by when, `book_opens_days` = when the sale opens. One or the other. `scadenza()` compares them with today. For a bed `book_days_before` counts only in the months of `sleep.busy`.
+- `book_ahead: true` without days: in the list, without a date.
+- The calendar file has reminders (`promemoria()`) for what has no tick.
+
+## 9. Database
+
+`database.js` talks to Firestore through its web service, without a library. Project `trip-planner-dani`, `europe-west8`, pay-as-you-go plan (automatic deletion needs it), separate from the other app. Its values in `config.js` are public by design; no other key may go there.
+
+- A trip is one document, `viaggi/<code>`: destination, route, date, answers, how many, city, flights, variant, created, last opened, expiry, and the hash of the creator's key. Nothing about the person.
+- The code is 22 random characters and is the link. **It opens the trip, so it must not go around by itself:** `referrer` in `index.html`, a fingerprint in the calendar file. The PDF and the message contain the link on purpose.
+- Opening moves the expiry to 12 months later, at most once a day. Then the rules refuse to read it and Google removes it (TTL policy on `scade`). Daily backups are kept 98 days.
+- Deleting: the trip is emptied with the key, then removed. Only a clear "document not found" deletes the copy on a phone, never an error.
+- Old links (with dots) hold everything in the address: they keep working and are not in the database.
+- Daniele is whoever has a document in `organizzatori` named with their user code, made by hand in the console.
+- **Rules:** `strumenti/regole-database.rules`. Change them there, test, then Daniele pastes them. Test, from `strumenti` (Java 21): `npx firebase-tools@15 emulators:exec --only firestore --project demo-crea "node prova-regole.js"`.
+- Anyone can create trips, so a script could write fake ones: each is tiny, nobody can list or change the others, a million cost a few dollars. App Check: not now, it adds Google reCAPTCHA to every page. Think again if fake trips appear in `?daniele`.
+- When something does not answer: after 4 seconds "la rete è lenta", after 12 a button "Riprova" (`riprova()` in `loader.js`), again by itself when the network is back.
+
+## 10. Security
+
+Checked on 24 December 2026: rules, texts and links that come from an address or from the database, the outside libraries, the whole history of the repository.
+
+- **The rule that limits the page** (Content-Security-Policy) is in `index.html`; `loader.js` makes it stricter on every page except `?daniele`. A new outside service must be added there **and to the privacy page**, or the browser blocks it and only the console says so. `prova-componi.js` fails if the code uses an address that is not in the rule.
+- No code inside the HTML (`onclick`, `<script>` with text): it would not run.
+- The rule also blocks the database emulator: use a proxy that answers for `firestore.googleapis.com`, or `bypassCSP` in Playwright.
+- Only `?daniele` loads the Firebase library (`vendor/`). If its sign-in stops with "Accesso non riuscito", look at this rule first.
+- Safari's engine without an iPhone: `apt-get install webkit2gtk-driver xvfb`, then `WebKitWebDriver`. Close, not the same.
+
+## 11. Privacy page
+
+`privacy.js`, address `?privacy`. It speaks in Daniele's name: **a change of what it promises needs their yes.** Whoever changes what the app saves, calls or opens changes this page in the same commit.
+
+- Name and email are on the page, **never the home address**. WhatsApp chats are deleted by hand 12 months after the last message. Backups 98 days: if that setting changes, change the page.
+- The search links come from `PARTNER`: a row that is on needs its line there.
+- No lawyer has read it. To be confirmed: no consent banner, because only technical data stay on the phone (Garante, guidelines of 10 June 2021); legal basis, letters b and f of article 6; the Data Privacy Framework, in force with an appeal pending (C-703/25 P); a line on the age of the users; address and VAT number if the app helps to sell trips (d.lgs. 70/2003, article 7).
+
+## 12. Links to search and book
+
+`partner.js` is the only place that makes an address; `PARTNER` in `config.js` has one row for each need, explained there. Off, empty, not `https`, or one piece missing: no link.
+
+- **On:** Google Flights and Google Hotels, without partner or commission, tried by Daniele. Google documents neither, so they can stop working: the words near the link say what to type.
+- **Off:** `auto`, `biglietti`, `esim`. Before switching a partner on: Daniele's word and the question of the commissions (lawyer); the pattern from a test link of the account page, never guessed; the privacy page. "Se prenotate da qui, Daniele può ricevere una commissione." appears by itself next to a link that does not say `commissione: false`.
+- Return from another airport: one link for each flight (`solo_andata`). Milan is `MIL` and Rome `ROM`: it is not proven that all their airports are in the search, so the app promises no list. Codes: `CODICI` in `abbina.js`.
+- One hotel search for each stay. A stay whose `sleep` has no `search` has no link.
+- Nothing leaves the phone before the tap, and the address never has the code of the trip.
+
+## 13. Cost per day
+
+`costi.js`, method and prices in `COSTI.md` and `strumenti/prezzi.json`. Daniele agreed to the method on 24 December 2026, with free prices "till we find a better solution".
+
+- `Costi.calcola()` gives nothing when one part is missing: the app says "da calcolare", or uses the old `budget_day_eur` of the route.
+- The words are made in one place, `costo()` in `componi.js`, for preview, trip and PDF. The kilometres are counted in the same way by `prezza()` in `componi.js` and by `build.ps1`.
+- In a created trip the cost counts the real days and people, and is calculated again at every opening.
+- Routes that end in another town miss the fee for leaving the car there: only a real quote helps.
+
+## 14. Photos, speed, access
+
+- **Light copies of the photos** in `foto/<destination>/`: `<photo>.avif` and `<photo>-p.avif` (320 wide). `strumenti/foto-leggere.py` makes them, before `build.ps1`. In the code always `Foto.url()` or `imgURL()`, never the address of a photo: they go back to the photo of the catalogue by themselves.
+- `loader.js` downloads the files together and runs them in order. The files that every page needs are also in `index.html` as `preload`: a new file in the first list goes there too. `esperimenti.css` and the book fonts load only in a trip.
+- **White words on a photo** go in one of `.vtx`, `.ptx`, `.sctx`, `.scritta`: the dark veil is behind the text and grows with it.
+- Keyboard and screen reader: a sheet takes the focus and gives it back, what is under it cannot be reached. Phrases have their language (`LINGUE`).
+- Large text: every page was tried up to 200%. An iPhone does not enlarge web pages by itself, so `loader.js` follows its setting up to 150%.
+- Fonts are in `fonts/`, never from Google's server.
+
+## 15. Without a network, updates
+
+- A trip opened once with a network opens again without one. `salvaTutto()` in `app.js` saves the photos, nearest day first, 4 seconds after opening. Info says where we are (`reteHTML()`).
+- Full phone: the interactive map goes first, then the photos stop, never the days (`salvaCopia` in `viaggi.js`).
+- `strumenti/sw-modello.js` becomes `sw.js`. A new version is installed only if every file that the pages load is there (`CORE`). Cache names start with `creaviaggi-`, because the other app on the same site deletes those that start with `viaggi-`.
+- On the first visit the service worker starts 3 seconds after the page is ready (`calma()` in `pwa.js`).
+- An old copy of the app that opens a trip of a newer destination updates itself (`aggiorna` in `loader.js`).
+
+## 16. The story book
+
+`esperimenti.js` and `esperimenti.css`, also the backgrounds of Info, Aspetto.
+
+- Texts, cover, animal and plates come only from `libro.json` of the destination (`T.libro`). `style`: `no`, `is` or `hr` = table, colours and music.
+- Music: `audio/saga-sud` for `hr`, `audio/saga-nord` for `no` and `is`. It always comes from the network.
+- Animals: `aquila`, `alce`, `bue`, `volpe`, `pulcinella`, `dalmata`, `kiwi`, `fenicottero`, `lucertola`. With an unknown name the rune goes there.
+- A plate is a drawing of `art.js`, mirrored or not, and may have a third element: a detail of `OVER` (`church`, `train`, `ship`, `troll`…).
+- A chapter is one page and the whole book scrolls (`typeset()`, `fit()`). A tall open book has no 3D scene (`.flat`): Chrome does not draw the bottom of pages higher than the screen otherwise.
+
+## 17. PDF, calendar, messages
+
+- `pdf.js`, with `vendor/jspdf-4.2.1/` and its fonts, loaded only when asked (`pdfSheet()` in `app.js`). "Il viaggio in una pagina" is the page to print. On iPhone the share menu opens only right after a tap: that is why there is a button once the file is ready. To check a change, make the PDF of every destination and look at the pages.
+- `calendarExport()`: one event for each day, never the private link.
+- The preview of a link in WhatsApp is the same for every trip (`og:` in `index.html`). **Never add `og:url` or `rel="canonical"`:** some apps would open that address and lose the code of the trip.
+
+## 18. The look
+
+Chosen by Daniele on 24 December 2026.
+
+- Each question has a photo at the top and the choices near the thumb. `possibili()` in `crea.js` picks the photos among the covers of the routes that still fit; `scena.js` changes one every five seconds, never with "reduce motion". `APRE` is a short list of covers to start with.
+- Photos are 1024 pixels wide: do not make them fill a whole phone screen.
+- From 900 px (the end of `app.css`): `.colonne` holds two columns. Below 900 px nothing changes.
+- The simple map (`mapSVG()`) writes a name only where there is room.
