@@ -84,7 +84,7 @@
         pos = z;
       }
       if (d.base) vai(d.base); else if (i === giorni.length - 1) vai(route.airport_out || route.airport);
-      return { ...g, h: g.modo === 'public' ? 0 : Math.max(d.drive_h || 0, g.min / 60), fine: pos };
+      return { ...g, h: g.modo === 'public' ? 0 : Math.max(d.drive_h || 0, g.min / 60), fine: pos, lasciata: !!auto };   // lasciata: l'auto è rimasta a una stazione o a un porto
     });
   }
 
