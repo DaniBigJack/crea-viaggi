@@ -2,7 +2,7 @@
 // Le regole sono in catalogo/FORMATO.md ("Flights"), i numeri in catalogo/regole.json ("flights"): margini prudenti nostri, non fatti su un aeroporto.
 // I minuti si contano dalla mezzanotte del giorno, nell'ora del posto: 26:30 è l'una e mezza della notte dopo.
 (function (root) {
-  const { prepA, aMese, MESI, nomePassaggio } = typeof module === 'object' ? require('./abbina.js') : root.Abbina;
+  const { prepA, aMese, MESI, nomePassaggio, tieni } = typeof module === 'object' ? require('./abbina.js') : root.Abbina;
   const Scambi = () => typeof module === 'object' ? require('./scambi.js') : root.Scambi;   // si carica dopo questo file: si prende solo quando serve
   const minuti_ = {}, min = s => minuti_[s] ??= Number(s.slice(0, s.indexOf(':'))) * 60 + Number(s.slice(s.indexOf(':') + 1));   // le stesse ore si leggono migliaia di volte
   const ora = m => { const x = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
@@ -250,7 +250,7 @@
       return g;
     });
     const luoghi = g => g.programma.filter(x => x.b), copertina = b => b.photo === route.photo;
-    const con = (g, L) => ({ ...g, programma: g.programma.filter(x => !x.b || L.includes(x)) });
+    const con = (g, L) => ({ ...g, programma: tieni(g.programma, x => L.includes(x)) });
 
     // Lo stato all'inizio di un giorno: quello del catalogo, salvo dove i giorni prima sono cambiati
     const inizio = (gg, i) => gg[i].da || gg[i].scritta?.da || { pos: gg[i - 1].base, auto: true };
@@ -266,6 +266,7 @@
         const g = gg[j], data = piu(start, j);
         if (!finestra(x.b, luce(data, x.b.id)) || !x.b.months.includes(Number(data.slice(5, 7))) || chiuso(x.b, data) || luoghi(g).length >= L.stops_day || !g.base) continue;
         if (x.b.vehicle === '4x4' && !x.b.pickup && modo(g) === 'car') continue;
+        if (modo(g) === 'public' && ![g.base, gg[j - 1]?.base].some(l => l && aPiedi(x.b, l))) continue;   // senza auto, dove ci porta una corsa non si va in un giorno che non ha quella corsa
         const s = inizio(gg, j), gia = s === g.da || s === g.scritta?.da ? (provate.get(g) || provate.set(g, new Map()).get(g)) : new Map();
         let bene = gia.get(x);
         if (bene === undefined) gia.set(x, bene = inserisci(g, j, x, s, data, o));
