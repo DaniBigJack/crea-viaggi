@@ -35,7 +35,7 @@ The app must understand everything `FORMATO.md` allows. A format change goes onl
 
 1. `git fetch origin main` and merge it into your branch. For a conflict in `sw.js` or `sommario.json`, take either version: step 2 writes them again.
 2. After new or changed photos: `python strumenti/foto-leggere.py` (light copies: publish `foto/` too). Then `strumenti/build.ps1` (checks the catalogue, writes the generated files).
-3. All the tests, at the same time to save minutes: `node strumenti/` + `prova-abbina.js`, `prova-componi.js`, `prova-costi.js`, `prova-voli.js`, `prova-pagine.js`, `prova-google.js`, `prova-trasloco.js`. If the validator changed, also `strumenti/prova-valida.ps1`.
+3. All the tests, at the same time to save minutes: `node strumenti/` + `prova-abbina.js`, `prova-componi.js`, `prova-costi.js`, `prova-voli.js`, `prova-pagine.js`, `prova-google.js`, `prova-trasloco.js`, `prova-vecchi.js` (after `git fetch`: every trip already made must still open; read its list of what people find changed). If the validator changed, also `strumenti/prova-valida.ps1`.
    A test on the real catalogue checks that nothing is wrong. It never asks that something is missing, nor which trip comes first: the catalogue changes every day.
 4. Open the app at phone size (390 x 844) and use what you changed.
 5. **Update your state file**, commit, push to your branch, then to `main`. Never force. If `main` has moved, go back to step 1.
