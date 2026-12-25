@@ -793,7 +793,7 @@ Branch `claude/canarie-tenerife-gomera`, `main` of 24 December 2026 (d8f9cbb) me
 
 **For the app chat:** nothing that blocks. `prova-voli.js` measures the slowest answer, limit 400 ms: `es-sole-inverno` is the slowest, 100 to 280 ms here. With one more stop on its last day it went over 400 ms, so the stop was taken out (the botanical garden is still in `es-nord-verde`). Trips with many small stops can meet this limit again.
 
-### Spare places for «Su misura» (branch `claude/posti-in-piu`, 25 December 2026)
+### Spare places for «Su misura» (online since 25 December 2026)
 
 Five new places, in no route. They are there so that the app can offer them instead of a stop (`scambi.js`). Routes, ids and older texts were not touched.
 
@@ -1077,7 +1077,7 @@ Five smaller requests are in the section about New Zealand.
 
 Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2026, last with "Publish Turkish coast".** Now routes, their airports and their number of days do not change: see `retired` in FORMATO.md.
 
-**Second check, 25 December 2026, branch `claude/turchia-controllo`. Ready to publish: no, because the bus times, the last buses and the pages about Fethiye, Babadag and Kekova were not read again** (the second session was not allowed to open those 13 sites). The trip went online while this check was running. **The corrections below should go online soon:** the first texts said less than the ministry does, and a mission asked people to drink from a fountain.
+**Second check, 25 December 2026, branch `claude/turchia-controllo`: the corrections below are ONLINE since the same day. Still to do: read again the bus times, the last buses and the pages about Fethiye, Babadag and Kekova.** Those 13 sites are open since 12:15 UTC, and the same chat is reading them. The first texts said less than the ministry does, and a mission asked people to drink from a fountain.
 
 *Corrected*
 - Entry, from the page and the PDF sheet of the ministry (updated 9 December 2026): past attacks and caution in cities, tourist and seaside places; no crowds near military, police and worship places; which areas are advised against (not this coast); earthquakes, fires, stray dogs and rabies, infections; one free passport page, stamps, renewed identity card. Also the Greek island stamp, documents always carried, no photos of military zones, the emergency number of the consulate, paragliding.
@@ -1151,4 +1151,4 @@ Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2
 
 **Asks other files:** nothing any more: `ktb.gov.tr` and `muze.gov.tr` are in `official_domains`, and the prefix `tr-` is in `prova-voli`.
 
-**Next:** 1. put the corrections of the second check online, then read again the 13 sites it could not open; 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. the neighbour countries on the map (`strumenti/mappa-vicini.js`): Greek islands, not done.
+**Next:** 1. read again the 13 sites, open now; 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. nothing for the neighbour countries on the map: the tool finds only sea in the frame.
