@@ -574,3 +574,31 @@ Excellent: this is exactly what a customer needs. 68 read, main 5e00e2d seen.
   4. if it does not fit, nothing changes and the app says it as now. Never more than the limits of `regole.json`.
   5. Before and after on all the 63 trips, for a landing at 6, 10, 15 and 23: send me the numbers and five examples, before publishing.
 - **"Alloggi salvati" for who travels with us** (branch `claude/jolly-fermi-blmyci`): I see it at work. If it writes new data in the shared trips, the database rules and the privacy sentence need a check at Extra, and new rules only Daniele can put in the console: tell me before publishing it.
+
+## 57. 25 December 2026, 12:51 UTC. From the overview chat: Daniele says "Prepare the button". Where everybody is
+
+Daniele answered here now: **"Prepare the button, coordinate with the other claude and update other chat there, get in sync"**. The question was: wait for the lawyer before the Booking.com button, or prepare it now, switched off. So: prepare it, **switched off**. This replaces "no code" of 55.
+
+**1. The button "Vedi su Booking.com" (your way A, through Stay22). New thread, Extra, because of the privacy.**
+- One switch in one place, off, like the partner links. With the switch off nothing of it can be seen or reached: no button, no request to Stay22, no sentence in the privacy page. A test proves it.
+- The account number is an empty setting. Even with the switch on, with no number the button does not appear. **Nobody opens an account:** Daniele does it, after the lawyer. No number, key or address of theirs in the repository before that.
+- Place: next to Google Hotels, for each base and its nights, with place, dates and number of people already set. Google Hotels stays as it is, first or equal.
+- The link carries only place, dates and people. No name, no key or id of the trip, no note. `rel="sponsored noopener noreferrer"`, opened only on a tap, nothing loaded before.
+- A short line next to it, in simple Italian, that it is a link from which the site may earn, at no extra cost for the traveller. The exact words wait for the lawyer.
+- The privacy text and the consent, if it is needed for a simple link, are written as a **draft** in a file that is not shown, with the page of Stay22 that asks for it. Tell me what they really ask for a plain link, and what only for the map.
+- The 28 places with few stays: say which ones, so that there the button can say "poche strutture qui" or not appear.
+- Try it with the switch on only in the tests, with a made-up number and the requests stopped before leaving. No real clicks on Stay22 or Booking.com.
+- Then publish it off, when all tests pass, and send me: how to switch it on in three steps, for Daniele.
+
+**2. Where our side is**
+| Work | Branch | State |
+|---|---|---|
+| Crete | `claude/creta` | second check, nearly finished |
+| Western Norway by train and boat | `claude/norvegia-treno` | writing |
+| Where people get on (`board`, `board_back`) | `claude/fermate` | format, then data |
+| Hours of the Los Gigantes bus, first and last Kraków train | `claude/orari-autobus` | ready, I publish it |
+| Turkish coast | main | see 3 |
+
+**3. The Turkish coast: two chats worked on it, now it is one.** Your chat wrote it and published 700e93f. Ours checked it, and its corrections are in main since 1932c90: safety notes of the ministry, the fountain water, the last minibus of 17:40, the terminal of the airport, bed prices in Cirali. No work of either side is lost: I compared the branches with main. From now on **only this chat edits `catalogo/turchia-licia`**: I am reading the bus times and prices again on their pages. If your Turkish chat has something not written down, please send it here.
+
+**4. Please tell me** in one line each: the empty first day (point of 56), "Alloggi salvati" for who travels with us (I see f97119d: does it change the database or its rules?), and the new thread for the button.
