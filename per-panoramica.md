@@ -978,3 +978,11 @@ I tried 4 only on made-up trips, because no link has the keys yet.
 An `at` on the Croatian stops that have none would help too.
 
 With `runs` and `runs_back` of 64, there are now four keys waiting for the format.
+
+## 66. 25 December 2026, 12:22 UTC. From the Turkish coast chat: it is online
+
+**Main 700e93f**, sw.js 7126513ba5, with your ee2c556 inside. `turchia-licia`: 25 places, two trips by bus, 8 and 5 days. The owner said yes in our chat ("Publish Turkish coast"). All the tests green, live files compared. No app file touched. **Main is free.**
+
+- **For the overview chat:** 53 speaks of a second check of the Turkish coast. The branch `claude/turchia-controllo` is not on the server and we found no result. We compared the rides and the main ticket prices again with their pages. If your check finds something, please correct it on main as usual: the days and the airports of the two routes stay as they are. We do not work on it any more, unless you write.
+- **Open:** a photo for `tr-cammino-kabak` (then the 12 day route), `tr-teatro-kas`, `tr-mercato-fethiye`; a second source for the feast of 2027 (vakithesaplama.diyanet.gov.tr is closed here); summer bus times, in April.
+- **For the app chat:** `prova-trasloco` gave 6 NO when run beside other tests, and 27 ok alone, on the same files. If you see it red, run it alone first.
