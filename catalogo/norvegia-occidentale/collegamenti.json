@@ -100,6 +100,136 @@
         "https://www.fjord1.no/eng/Timetables/Moere-og-Romsdal/Eidsdal-Linge"
       ],
       "checked_at": "2026-12-23"
+    },
+    {
+      "id": "no-tram-bgo-bergen",
+      "by": "train",
+      "from": "BGO",
+      "to": "bergen",
+      "both_ways": true,
+      "hours": 0.8,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 0,
+      "cost_note": "Compreso nel biglietto Skyss di 24 ore da 136 NOK (prezzi da novembre 2026). Una corsa sola costa 51 NOK.",
+      "operator": "Skyss, Bybanen linea 1",
+      "text": "Con il biglietto di 24 ore. Il tram, linea 1, parte dal piano inferiore del terminal e arriva alla stazione e a Byparken, in centro, in 45 minuti. Passa ogni 10-15 minuti, tutti i giorni: dall'aeroporto il primo è alle 5:11, da Byparken alle 5:45.",
+      "warning": "Dall'aeroporto l'ultimo tram parte verso mezzanotte: poi c'è il taxi, e nelle notti di venerdì e sabato qualche corsa notturna. Nell'estate 2026, dal 29 giugno al 26 luglio, al posto del tram c'erano autobus per lavori: prima di partire si guarda skyss.no. In alternativa c'è l'autobus Flybussen, circa 20 minuti.",
+      "runs": [
+        "05:11",
+        "23:52"
+      ],
+      "runs_back": [
+        "05:45",
+        "24:30"
+      ],
+      "sources": [
+        "https://www.skyss.no/globalassets/reise/rutetabellar/bybanen/1.pdf",
+        "https://www.skyss.no/en/tickets-and-prices/prices/bus-light-rail-and--some-boat-connections/",
+        "https://www.avinor.no/en/airport/bergen/info/public-transportation/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "no-treno-bergen-myrdal",
+      "by": "train",
+      "from": "bergen",
+      "to": "myrdal",
+      "both_ways": true,
+      "hours": 2.25,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Vy mostra il prezzo solo quando si prenota: qui non è contato, quindi il totale del viaggio è più alto.",
+      "book_ahead": true,
+      "book_opens_days": 120,
+      "operator": "Vy, linea R40",
+      "text": "La ferrovia di Bergen, lungo i fiordi fino a Voss e poi su, fino agli 867 metri di Myrdal. Tutti i giorni dal 1° maggio al 30 settembre 2027 si parte da Bergen, per esempio, alle 8:29, 9:23, 10:36 e 12:09; da Myrdal alle 9:28, 10:37, 11:53, 14:38, 15:56 e 18:49. Il viaggio dura tra le 2 ore e le 2 ore e mezza.",
+      "warning": "Il 1°, 6 e 17 maggio vale l'orario festivo, con qualche corsa in meno. I biglietti Skyss non valgono su questa tratta, e le tariffe Lowfare non si cambiano. Per lavori un treno può diventare un autobus: il giorno prima si guarda l'app di Vy.",
+      "sources": [
+        "https://www.vy.no/files/eyx1eny7/vyno-production/383045a19b4e3039c66f0edd75932b27bef90a4f.pdf",
+        "https://www.vy.no/en/traffic/times",
+        "https://www.vy.no/en/buy-tickets/train-tickets/lowfare",
+        "https://www.skyss.no/en/tickets-and-prices/prices/train-travel/",
+        "https://www.vy.no/en/customer-service/frequently-asked-questions/how-long-ahead-of-departure-can-i-purchase-a-train-ticket"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "no-treno-myrdal-flam",
+      "by": "train",
+      "from": "myrdal",
+      "to": "flam",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "weather": false,
+      "cost_eur": 37.57,
+      "cost_note": "Da 399 NOK a tratta, adulti. L'andata e ritorno da 675 NOK conviene solo a chi sale e scende con lo stesso biglietto.",
+      "book_ahead": true,
+      "book_opens_days": 120,
+      "operator": "Ferrovia di Flåm (Vy)",
+      "text": "Venti chilometri ripidissimi tra Myrdal e il fiordo, con la sosta alla cascata di Kjosfossen. Tutti i giorni dal 29 aprile al 7 ottobre 2027: da Myrdal si scende, per esempio, alle 9:30, 10:45, 12:06, 13:24, 14:41 e 15:55; da Flåm si sale alle 8:20, 9:35, 10:50, 12:10, 13:30, 14:45, 16:00 e 17:10.",
+      "warning": "A Myrdal si cambia treno e c'è poco tempo: con i treni delle 9:35, 10:50 e 12:10 da Flåm restano solo 5 minuti. Meglio le 8:20, le 13:30 o le 14:45. A Myrdal ci sono bagni, sala d'attesa e un bar, non il deposito bagagli.",
+      "sources": [
+        "https://www.vy.no/files/eyx1eny7/vyno-production/21ed9eee5970aea8b687294c028dc344977d66da.pdf",
+        "https://www.vy.no/en/train/routes/the-flam-railway",
+        "https://www.vy.no/en/traffic/stations/myrdal-station",
+        "https://www.vy.no/en/customer-service/frequently-asked-questions/how-long-ahead-of-departure-can-i-purchase-a-train-ticket"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "no-bus-flam-stegastein",
+      "by": "bus",
+      "from": "flam",
+      "to": "bus-stegastein",
+      "both_ways": true,
+      "hours": 0.5,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "weather": true,
+      "cost_eur": 20.7,
+      "cost_note": "Il giro completo costa da 440 NOK a persona, solo andata e ritorno: qui è diviso in due.",
+      "book_ahead": true,
+      "operator": "Norway's best",
+      "text": "Il bus panoramico parte dalla fermata C di Flåm, sale i tornanti, aspetta 20-30 minuti al belvedere e torna giù: in tutto un'ora e mezza. Nel 2027, a maggio e settembre, parte ogni ora dalle 10:00 alle 16:00 e alle 18:00; da giugno ad agosto ogni ora dalle 8:00 alle 20:00.",
+      "warning": "La strada è stretta: in alta stagione il bus può avere 10-16 minuti di ritardo, e con il brutto tempo o la strada chiusa la corsa salta. Al belvedere si guarda l'ora: si torna giù con lo stesso bus.",
+      "sources": [
+        "https://www.norwaysbest.com/en/flam/things-to-do/stegastein-viewpoint",
+        "https://www.norwaysbest.com/en/things-to-do/bus-services"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }

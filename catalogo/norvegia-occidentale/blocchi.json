@@ -1062,6 +1062,43 @@
       ],
       "checked_at": "2026-12-23",
       "open": "light"
+    },
+    {
+      "id": "no-stegastein-bus",
+      "destination": "norvegia-occidentale",
+      "base": "flam",
+      "name": "Stegastein, con il bus",
+      "category": "panorama",
+      "ll": [
+        60.90836182,
+        7.21279388
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 0.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Una passerella di legno e acciaio esce per 30 metri dalla montagna, 650 metri sopra l'Aurlandsfjord, e finisce con un vetro sul vuoto. Con il bus la strada stretta e piena di tornanti la fa un altro: noi guardiamo il fiordo che scende sotto i piedi.",
+      "photo": "stegastein",
+      "art": "naeroy",
+      "chapter": "stegastein",
+      "level": "researched",
+      "sources": [
+        "https://www.norwaysbest.com/en/flam/things-to-do/stegastein-viewpoint",
+        "https://www.nasjonaleturistveger.no/en/routes/aurlandsfjellet/stegastein/"
+      ],
+      "checked_at": "2026-12-25",
+      "open": "light",
+      "cost_note": "Il belvedere è gratuito: si paga il bus da Flåm.",
+      "warning": "Il bus aspetta 20-30 minuti e poi riparte. Con le nuvole basse non si vede niente: se la prenotazione lo permette si cambia ora."
     }
   ]
 }

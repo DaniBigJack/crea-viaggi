@@ -1310,6 +1310,121 @@
           "stops": []
         }
       ]
+    },
+    {
+      "id": "no-treno-bergen-flam",
+      "name": "Bergen e il fiordo stretto, in treno",
+      "text": "Cinque giorni senza auto, da maggio a settembre: Bergen dall'alto, la ferrovia che scende al fiordo, il Nærøyfjord in battello e il belvedere di Stegastein. L'ultima notte è a Bergen, vicino all'aeroporto. Al costo va aggiunto il treno Bergen-Myrdal, andata e ritorno: il prezzo si vede solo quando si prenota.",
+      "photo": "naeroyfjord",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "BGO",
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Arrivo a Bergen",
+          "art": "arrivo",
+          "base": "bergen",
+          "kind": "arrival",
+          "plan_b": "Se il tram è fermo per lavori ci sono gli autobus sostitutivi, oppure Flybussen, davanti al terminal: circa 20 minuti.",
+          "stops": [
+            {
+              "link": "no-tram-bgo-bergen",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Le case di legno e la città dall'alto",
+          "art": "telemark",
+          "base": "bergen",
+          "stops": [
+            {
+              "block": "no-bryggen",
+              "at": "11:00"
+            },
+            {
+              "block": "no-floyen",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "In treno fino al fiordo stretto",
+          "art": "naeroy",
+          "base": "flam",
+          "kind": "transfer",
+          "plan_b": "Il battello delle 15:15 arriva a Gudvangen alle 17:15, e il bus delle 17:45 riporta a Flåm. Se il battello non parte, c'è quello delle 9:30 di domani, prima del treno. Se si perde la coincidenza a Myrdal si arriva a Flåm alle 14:22, ancora in tempo. Se la ferrovia di Flåm è ferma si scende a Voss: alle 13:00 un bus arriva a Flåm alle 14:25.",
+          "stops": [
+            {
+              "link": "no-treno-bergen-myrdal",
+              "at": "09:23"
+            },
+            {
+              "link": "no-treno-myrdal-flam",
+              "at": "12:06"
+            },
+            {
+              "block": "no-naeroyfjord",
+              "at": "15:15"
+            }
+          ]
+        },
+        {
+          "title": "Sopra il fiordo, poi di nuovo a Bergen",
+          "art": "naeroy",
+          "base": "bergen",
+          "kind": "transfer",
+          "plan_b": "Se le nuvole coprono Stegastein, o il bus non sale, si resta a Flåm: il museo della ferrovia è gratis, accanto alla stazione. Se il treno delle 13:30 è pieno c'è quello delle 14:45. Se la ferrovia è ferma, alle 16:45 parte il bus per Voss, e da lì il treno delle 19:14 arriva a Bergen alle 20:38.",
+          "stops": [
+            {
+              "link": "no-bus-flam-stegastein",
+              "at": "10:00"
+            },
+            {
+              "block": "no-stegastein-bus",
+              "at": "10:30"
+            },
+            {
+              "link": "no-bus-flam-stegastein",
+              "at": "11:00",
+              "back": true
+            },
+            {
+              "link": "no-treno-myrdal-flam",
+              "at": "13:30",
+              "back": true
+            },
+            {
+              "link": "no-treno-bergen-myrdal",
+              "at": "14:38",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Ultima passeggiata, poi il volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Se il tram è fermo per lavori ci sono gli autobus sostitutivi, oppure Flybussen dalla stazione degli autobus: circa 20 minuti.",
+          "stops": [
+            {
+              "link": "no-tram-bgo-bergen",
+              "at": "12:00",
+              "back": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }
