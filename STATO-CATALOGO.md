@@ -58,6 +58,13 @@ Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, 
 
 **Searches with "Solo viaggi senza auto", June to September** (9,900 combinations of answers): 0% before both branches; 41.1% with the Tatra alone; 44.9% with the first version of these trips alone; 61.8% with both.
 
+## Where people get on: `board` and `board_back` (branch `claude/fermate`, 25 December 2026)
+
+Two optional keys on a link, asked by the app chat (mailbox, message 68), already read by the app: "Si sale qui: …", and "Naviga" goes there. Rules: `catalogo/FORMATO.md`, "Where people get on".
+
+- Limits chosen: 40 letters for the name (one line at 390 px holds about 36 to 40), 15 km from `from` or `to` (Kraków airport is 9.8 km from its town, Antalya 8.6, Tenerife South 14.1 from Los Cristianos). Two ends can be nearer than 15 km, so a stop nearer to the other end gives a note, and both of them swapped is refused.
+- **Checks**, with main `5e00e2d`: `prova-valida` in three parts, 229, 229 and 228, all passed (36 new cases); `build.ps1` refuses nothing and `sw.js` does not change; all the app tests passed. `prova-trasloco` fails if it runs beside `prova-pagine` on a small machine (its pages wait 60 seconds): alone 27 of 27.
+
 ## First and last ride, stops that can change, places without a car (25 December 2026)
 
 Four optional keys that the app already reads (mailbox, messages 64 and 65). Rules: `catalogo/FORMATO.md`, "First and last ride of the day" and "Stops that can change". **Online since 25 December 2026.**

@@ -214,9 +214,22 @@ Leave both keys out when the page says:
 | `takes_car` | no | `true` if the hire car comes too |
 | `closed_days`, `closed_days_months`, `closed_dates` | no | As for blocks: the days with **no ride at all**, in both directions. Fewer rides stay in `warning`. The app changes the order of the days if it can, or says it: do not write the same dates in `warning`, only what to do instead |
 | `runs`, `runs_back` | no | First and last departure of the day, from `from` to `to` and from `to` to `from`: `["05:30", "21:40"]`. See below |
+| `board`, `board_back` | no | The stop or station where people get on at `from`, and at `to` for the ride back: `{ "name": "Stazione di Alfa", "ll": [45.1, 15.1] }`. See below |
 | `operator`, `text`, `warning` | no | |
 
 If something required is not known, do not write the link.
+
+### Where people get on
+
+The app writes "Si sale qui: …" before the `text` of the ride, and "Naviga" goes to that point. Without the key it goes to `from`, or to `to` on the way back: often the middle of the town, far from the stop.
+
+- `board` is at `from`, `board_back` at `to`. `board_back` only with `both_ways` `true`. One can be there without the other. No key, or `null`, means not known.
+- Always both `name` and `ll`, and nothing else.
+- `name`: the name written at the stop, in one line of a phone: at most 40 letters, no full stop at the end (the app adds it). The number of the line, the platform and the side of the road go in `text`.
+- `ll`: at most 15 km from `from` or `to`. A note says when it is nearer to the other end; both nearer to the other end = swapped, refused.
+- **Name and position only from a source**: the operator, the airport, an official tourist page, or the stop on an open map. The page goes in the `sources` of the link. **Never a position from memory.** If only the name is certain, no key: write the stop in `text`.
+- `text` does not say the stop again. It says how far the beds are from it, when they are far.
+- A taxi or a transfer that comes to the door has no `board`.
 
 ### First and last ride of the day
 
