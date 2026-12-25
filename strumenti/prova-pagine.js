@@ -296,6 +296,38 @@ const server = http.createServer((q, r) => {
         if (mandato.length) visto.mandato = mandato;
       }
     }),
+    // Gli alloggi mandati a chi parte con noi: il messaggio si legge da solo, il link li fa salvare sull'altro telefono ma solo dopo un sì. Il sito non li riceve
+    pagina('Un alloggio mandato agli altri', '?v=' + CODICE + '#info', '#v-info .todo', {
+      database: DOC, async poi(p, visto) {
+        const K2 = `trip:${CODICE}:alloggi`, mandato = [], ascolta = x => x.on('request', r => { if (/Casa|ZX81|alloggi=/.test(decodeURIComponent(r.url()) + (r.postData() || ''))) mandato.push(r.url()); });
+        const S = await p.evaluate(k => { const S = Alloggi.soste(TRIP.days).slice(0, 3); localStorage.setItem(k, JSON.stringify(Object.fromEntries(S.map((s, i) => [s.da, { id: s.da, dove: s.base, da: s.da, a: s.a, nome: 'Casa ' + (i + 1), indirizzo: i ? '' : 'Hverfisgata 5, 101 Reykjavík', codice: i === 1 ? '' : 'ZX81' + i }])))); return S; }, K2);
+        const pronto = async () => { await p.goto(U + '?privacy'); await p.goto(U + '?v=' + CODICE + '#info'); await p.locator('#v-info .todo').first().waitFor(); await p.evaluate(() => { window.partiti = []; navigator.share = async x => { partiti.push(x.text); }; }); }, manda = p.locator('.sheet [type=submit]'), testo = () => p.evaluate(() => partiti.at(-1));
+        await pronto(); await p.locator('#v-info [data-act="alloggio-manda"]').click(); if (await p.locator('.sheet input[name=s]:checked').count() !== 3) visto.tutti = 'non sono tutti scelti'; if (await largo(p)) visto.largo = 'manda';
+        await p.locator('.sheet #am-' + S[1].i).uncheck(); await manda.click(); await p.locator('.sheet').waitFor({ state: 'detached' }); const T1 = await testo();
+        if (!T1.includes(`\n\nCasa 1\n`) || !T1.includes('\nHverfisgata 5, 101 Reykjavík\nCodice: ZX810\n') || /Casa 2/.test(T1) || !/\n\nCasa 3\n.+\nCodice: ZX812\n/.test(T1) || !/\/\?v=\w+#alloggi=[\w-]+f$/.test(T1)) visto.testo = T1;
+        // Dal giorno parte solo quello, e il codice si può lasciare a casa: allora non c'è nemmeno nel link
+        await p.locator('nav.tabs a[href="#programma"]').click(); await p.locator('#acc [data-act=acc][data-i="0"]').click(); await p.locator('.day .casa [data-act="alloggio-manda"]').first().click(); if (await p.locator('.sheet input[name=s]:checked').count() !== 1) visto.uno = 'non è uno solo';
+        await p.locator('.sheet #am-codici').uncheck(); await manda.click(); const T2 = await testo(), L2 = await p.evaluate(t => Alloggi.dalLink(t), T2); if (/ZX81|Casa 3/.test(T2) || JSON.stringify(L2.map(x => [x.nome, x.codice])) !== '[["Casa 1",""]]') visto.senzaCodice = [T2, L2];
+        // L'altro telefono: prima del sì non si salva niente
+        const link = T1.match(/#alloggi=.*$/)[0], q = await apri('?v=' + CODICE + link, { database: DOC }), P2 = q.p, foglio = P2.locator('.sheet'), tiene = () => P2.evaluate(k => Object.values(JSON.parse(localStorage.getItem(k) || '{}')).map(x => [x.nome, x.codice]).sort(), K2), va = async h => { await P2.evaluate(h => { location.hash = h; }, h); }; ascolta(P2);
+        try {
+          await foglio.waitFor(); if ((await tiene()).length || !/Casa 1[\s\S]*Hverfisgata 5[\s\S]*ZX810[\s\S]*Casa 3/.test(await foglio.innerText()) || await largo(P2)) visto.arrivo = [await tiene(), await foglio.innerText()];
+          await foglio.locator('[data-no]').click(); if ((await tiene()).length || new URL(P2.url()).hash) visto.no = [await tiene(), P2.url()];
+          await va(link); await foglio.locator('[type=submit]').click(); await foglio.waitFor({ state: 'detached' }); if (JSON.stringify(await tiene()) !== '[["Casa 1","ZX810"],["Casa 3","ZX812"]]' || new URL(P2.url()).hash) visto.salvato = [await tiene(), P2.url()];
+          await va('info'); if (!await P2.locator('#todo-notte-' + S[0].i).isChecked() || await P2.locator('#todo-notte-' + S[1].i).isChecked()) visto.spunte = 'le cose da fare non seguono';
+          await va(link); await P2.locator('.toast', { hasText: 'già su questo telefono' }).waitFor(); if (await foglio.count()) visto.gia = await foglio.innerText();
+          // Chi ha già un altro alloggio per quelle notti lo perde solo se lo sceglie. Lo stesso alloggio senza codice non cancella il codice che c'è
+          await P2.evaluate(k => { const x = JSON.parse(localStorage.getItem(k)), y = Object.values(x).find(y => y.nome === 'Casa 1'); y.nome = 'Mia'; localStorage.setItem(k, JSON.stringify(x)); }, K2); await P2.reload(); await P2.locator('#v-info .todo, .acc').first().waitFor();
+          await va(link); await foglio.waitFor(); if (!/Prende il posto di «Mia»/.test(await foglio.innerText()) || await foglio.locator('input:checked').count()) visto.posto = await foglio.innerText(); await foglio.locator('[type=submit]').click(); if (!/Mia/.test(JSON.stringify(await tiene()))) visto.posto = await tiene(); await foglio.locator('input').check(); await foglio.locator('[type=submit]').click(); await foglio.waitFor({ state: 'detached' }); if (!/Casa 1/.test(JSON.stringify(await tiene()))) visto.posto = await tiene();
+          await va(link.slice(0, -9)); await P2.locator('.toast', { hasText: 'non è intero' }).waitFor(); if (await foglio.count() || (await tiene()).length !== 2) visto.tagliato = await tiene();
+          // Il messaggio intero incollato nel modulo: serve a chi usa l'icona sulla schermata Home
+          await P2.evaluate(k => localStorage.removeItem(k), K2); await P2.goto(U + '?privacy'); await P2.goto(U + '?v=' + CODICE + '#info'); await P2.locator('#v-info [data-act="alloggio"]').first().click();
+          await P2.locator('#al-nome').evaluate((e, t) => { const d = new DataTransfer(); d.setData('text', t); e.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); }, T1); await foglio.locator('text=Alloggi ricevuti').waitFor(); await foglio.locator('[type=submit]').click(); if ((await tiene()).length !== 2) visto.incollato = await tiene();
+          if (q.errori.length) visto.errori2 = q.errori;
+        } finally { await q.chiudi(); }
+        if (mandato.length) visto.mandato = mandato;
+      }
+    }),
     // In viaggio, in un giorno che ha un piano B: con il sole sta chiuso, con il temporale si apre da solo sotto la previsione. Prima di partire le previsioni stanno sopra la valigia
     ...(conB < 0 ? [] : [['sole', { segno: 'clearsky_day', mm: 0, vento: 3 }], ['temporale', { segno: 'heavyrainandthunder', mm: 2, vento: 15 }]].map(([nome, tempo]) => pagina('In viaggio, con il ' + nome, '?v=' + CODICE, '.pianob', {
       database: DOC, ora: `${anno}-07-${due(3 + conB)}T08:00:00Z`, tempo, async poi(p, visto) {
