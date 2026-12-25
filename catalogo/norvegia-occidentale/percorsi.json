@@ -1344,7 +1344,7 @@
         },
         {
           "title": "Le case di legno e la città dall'alto",
-          "art": "telemark",
+          "art": "arrivo",
           "base": "bergen",
           "stops": [
             {
@@ -1493,7 +1493,7 @@
         },
         {
           "title": "Due traghetti fino a Bergen",
-          "art": "ryfylke",
+          "art": "naeroy",
           "base": "bergen",
           "kind": "transfer",
           "plan_b": "Se il mare ferma i traghetti il pullman può tardare o saltare: ce n'è più di uno al giorno, e si chiede di salire su quello dopo. Bryggen si può guardare anche tra tre giorni, quando si torna a Bergen.",
@@ -1510,7 +1510,7 @@
         },
         {
           "title": "In treno fino in fondo al fiordo",
-          "art": "telemark",
+          "art": "ryfylke",
           "base": "flam",
           "kind": "transfer",
           "plan_b": "Se si perde la coincidenza a Myrdal, il treno dopo scende alle 13:24. Se la ferrovia di Flåm è ferma si scende a Voss: alle 13:00 un bus passa da Gudvangen e arriva a Flåm alle 14:25. Con la pioggia forte la passeggiata si salta: c'è il museo della ferrovia, gratis.",
@@ -1556,7 +1556,7 @@
         },
         {
           "title": "Di nuovo a Bergen, vista dall'alto",
-          "art": "telemark",
+          "art": "arrivo",
           "base": "bergen",
           "kind": "transfer",
           "plan_b": "Chi vuole una mattina lenta sale con il treno delle 13:30: a Bergen si arriva alle 16:54. Se la ferrovia è ferma, alle 16:45 parte il bus per Voss, e da lì il treno delle 19:14 arriva a Bergen alle 20:38.",
@@ -1660,7 +1660,7 @@
         },
         {
           "title": "Due traghetti fino a Bergen",
-          "art": "ryfylke",
+          "art": "naeroy",
           "base": "bergen",
           "kind": "transfer",
           "plan_b": "Se il mare ferma i traghetti il pullman può tardare o saltare: ce n'è più di uno al giorno, e si chiede di salire su quello dopo. Bryggen si può guardare anche domani, tornando dalla cascata.",
@@ -1702,7 +1702,7 @@
         },
         {
           "title": "In treno fino in fondo al fiordo",
-          "art": "telemark",
+          "art": "ryfylke",
           "base": "flam",
           "kind": "transfer",
           "plan_b": "Se si perde la coincidenza a Myrdal, il treno dopo scende alle 13:24. Se la ferrovia di Flåm è ferma si scende a Voss: alle 13:00 un bus passa da Gudvangen e arriva a Flåm alle 14:25. Con la pioggia forte la passeggiata si salta: c'è il museo della ferrovia, gratis.",
@@ -1748,7 +1748,7 @@
         },
         {
           "title": "Una mattina di trecento anni fa",
-          "art": "dovre",
+          "art": "naeroy",
           "base": "flam",
           "plan_b": "È il giorno di riserva: se ieri il battello non è partito, o Stegastein era nelle nuvole, ci si va oggi. Se la visita di Otternes non c'è, si va lo stesso a guardare il fiordo da lassù, o si prende la navetta fino ad Aurland.",
           "stops": [
@@ -1769,7 +1769,7 @@
         },
         {
           "title": "Di nuovo su in treno, fino a Bergen",
-          "art": "telemark",
+          "art": "ryfylke",
           "base": "bergen",
           "kind": "transfer",
           "plan_b": "Se il treno delle 13:30 è pieno c'è quello delle 14:45. Se la ferrovia è ferma, alle 16:45 parte il bus per Voss, e da lì il treno delle 19:14 arriva a Bergen alle 20:38.",
