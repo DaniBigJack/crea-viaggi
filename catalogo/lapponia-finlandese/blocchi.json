@@ -96,10 +96,13 @@
       "difficulty": 1,
       "wild": 1,
       "cost_eur": 0,
-      "cost_note": "Attraversare la linea è gratis. Le attività del villaggio si pagano a parte.",
+      "cost_note": "Attraversare la linea è gratis. Il bus 8 costa 3,60 € a corsa, da pagare a bordo. Le attività del villaggio si pagano a parte.",
       "optional": false,
       "weather": false,
-      "open": "any",
+      "open": [
+        "12:00",
+        "16:00"
+      ],
       "text": "Una linea a terra segna il Circolo polare artico: si passa da una parte all'altra con un passo. È dentro il villaggio di Babbo Natale, pieno di negozi e aperto tutto l'anno. Si può venire solo per la linea e per spedire una cartolina, senza comprare altro. Ci arriva anche il bus 8 dalla città.",
       "photo": "circolo-polare",
       "art": "linea",
@@ -108,16 +111,17 @@
       "sources": [
         "https://www.visitrovaniemi.fi/attraction/santa-claus-village/",
         "https://www.visitrovaniemi.fi/public-transportation/",
-        "https://en.wikipedia.org/wiki/Arctic_Circle"
+        "https://en.wikipedia.org/wiki/Arctic_Circle",
+        "https://www.visitrovaniemi.fi/wp-content/uploads/BUS-8-2026-2027-WINTER-8-C.pdf"
       ],
       "checked_at": "2026-12-24",
-      "warning": "I negozi e i caffè hanno ognuno i suoi orari: si controllano prima, soprattutto a Natale e a Capodanno. Prima di partire si guarda anche l'ora dell'ultimo bus."
+      "warning": "Sabato e domenica il primo bus 8 parte dal centro alle 11:20 e l'ultimo torna alle 18:05; negli altri giorni l'ultimo torna alle 19:35. Nelle feste può cambiare: si controlla prima. Anche i negozi hanno ognuno i suoi orari."
     },
     {
       "id": "fi-saariselka-bosco",
       "destination": "lapponia-finlandese",
       "base": "saariselka",
-      "name": "Nel bosco innevato di Saariselkä",
+      "name": "Nel bosco di Saariselkä",
       "category": "neve",
       "ll": [
         68.418,
@@ -140,7 +144,7 @@
         "13:00"
       ],
       "warning": "Non si cammina sulle piste da fondo. La mappa mostra quali sentieri sono battuti; con nebbia o vento si resta vicino alle case. A dicembre e gennaio fa buio presto: si parte in mattinata, con la torcia frontale.",
-      "text": "Il villaggio è alla porta del parco nazionale Urho Kekkonen, che arriva fino al confine russo. I sentieri invernali curati partono dalle case: si cammina, si va con le ciaspole o in bici tra i pini carichi di neve. Non c'è una cima da raggiungere: si va e si torna quando si vuole.",
+      "text": "Il villaggio è alla porta del parco nazionale Urho Kekkonen, che arriva fino al confine russo. I sentieri invernali curati partono dalle case: si cammina, si va con le ciaspole o in bici tra i pini, di solito carichi di neve. Non c'è una cima da raggiungere: si va e si torna quando si vuole.",
       "photo": "saariselka-bosco",
       "art": "bosco",
       "chapter": "saariselka-bosco",
@@ -184,7 +188,7 @@
       "closed_days": [
         7
       ],
-      "warning": "D'inverno è chiuso la domenica. Il 24 dicembre apre dalle 10 alle 14, il 25 dalle 12 alle 17. I biglietti si vendono fino a 45 minuti prima della chiusura.",
+      "warning": "D'inverno è chiuso la domenica. Il 24 dicembre apre dalle 10 alle 14, il 25 dalle 12 alle 17; negli altri giorni di festa è aperto, se non è domenica. I biglietti si vendono fino a 45 minuti prima della chiusura.",
       "text": "Il posto dove i sami raccontano sé stessi. La mostra si chiama \"Queste terre sono i nostri figli\", come una poesia sami di Inari, e unisce la natura del nord e la vita di chi la abita, stagione per stagione. Le stagioni qui sono otto. C'è anche un ristorante con pranzo.",
       "photo": "siida",
       "art": "siida",
@@ -202,7 +206,7 @@
       "id": "fi-siida-aperto",
       "destination": "lapponia-finlandese",
       "base": "inari",
-      "name": "Le case dei sami nella neve",
+      "name": "Le case dei sami all'aperto",
       "category": "sami",
       "ll": [
         68.912,
@@ -270,7 +274,7 @@
         "23:00"
       ],
       "warning": "Si resta a riva: sul ghiaccio non si va da soli, anche se ci sono impronte. Con freddo forte si esce per pochi minuti, vicino all'alloggio.",
-      "text": "Lo chiamano il mare dei sami: è il terzo lago della Finlandia e ha 3.318 isole. Una di queste, Ukonsaari, è un luogo sacro. Di sera, dalla riva del villaggio, ci sono solo buio e neve, e il cielo si apre su tutto il lago. Se la notte è serena può comparire l'aurora, ma nessuno la può promettere.",
+      "text": "Lo chiamano il mare dei sami: è il terzo lago della Finlandia e ha 3.318 isole. Una di queste, Ukonsaari, è un luogo sacro. Di sera, dalla riva del villaggio, quasi non ci sono luci, e il cielo si apre su tutto il lago. Se la notte è serena può comparire l'aurora, ma nessuno la può promettere.",
       "photo": "lago-inari",
       "art": "auroralago",
       "chapter": "lago-inari",

@@ -14,7 +14,7 @@
     "per_eur": 1,
     "checked_at": "2026-12-24"
   },
-  "text": "Il nord d'inverno, a passo lento: boschi pieni di neve, laghi gelati, la sauna e la cultura dei sami raccontata da loro. Si gira senza auto, con bus e trasferimenti. L'aurora può arrivare, ma nessuno la può promettere.",
+  "text": "Il nord d'inverno, a passo lento: boschi e laghi, di solito sotto la neve, la sauna e la cultura dei sami raccontata da loro. Si gira senza auto, con bus e trasferimenti. L'aurora può arrivare, ma nessuno la può promettere.",
   "cover": "siida-aperto",
   "categories": {
     "neve": "Bosco e neve",
@@ -283,7 +283,7 @@
         2,
         3
       ],
-      "text": "La luce torna in fretta: in febbraio il giorno dura in media 8 ore, in marzo 12. In marzo la neve è ancora alta e fa meno freddo: è il periodo più facile per chi non ama il buio."
+      "text": "La luce torna in fretta: in febbraio il giorno dura in media 8 ore, in marzo 12. In marzo di solito la neve è ancora alta e fa meno freddo: è il periodo più facile per chi non ama il buio."
     },
     {
       "months": [
@@ -343,7 +343,14 @@
       "months": [
         12
       ],
-      "text": "Il 24 e il 25 dicembre molti posti chiudono o fanno orario corto e ci sono meno bus. L'Arktikum è chiuso il 24; il museo Siida il 24 apre dalle 10 alle 14 e il 25 dalle 12 alle 17. A Rovaniemi, da Natale a Capodanno, il ristorante si prenota molto prima."
+      "text": "Il 24 e il 25 dicembre molti posti chiudono o fanno orario corto e ci sono meno bus. L'Arktikum è chiuso il 24 e aperto il 25; il museo Siida il 24 apre dalle 10 alle 14 e il 25 dalle 12 alle 17. A Rovaniemi, da Natale a Capodanno, il ristorante si prenota molto prima."
+    },
+    {
+      "months": [
+        12,
+        1
+      ],
+      "text": "Il 26 e il 31 dicembre, il 1° e il 6 gennaio l'Arktikum è aperto come sempre, e anche Siida se non è domenica. In quei giorni i bus possono avere un orario diverso e molti negozi possono essere chiusi: si controlla prima, e si compra da mangiare il giorno prima."
     },
     {
       "months": [
@@ -353,6 +360,15 @@
         3
       ],
       "text": "Le renne che si incontrano hanno sempre un proprietario. Spaventarle è vietato dalla legge: ci si ferma, si aspetta e si va a trovarle solo con chi le alleva."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "text": "Di solito in questi mesi il terreno è coperto di neve. È più alta a metà marzo: in media tra 60 e 90 centimetri nell'est e nel nord della Finlandia. Ogni inverno però è diverso, e nessuno può promettere la neve."
     }
   ],
   "packing": [

@@ -20,7 +20,7 @@
       "book_ahead": false,
       "operator": "Airport Express",
       "text": "In inverno l'Airport Express collega l'aeroporto, il villaggio di Babbo Natale e la città. Il biglietto si compra a bordo, senza prenotare. In alternativa c'è il taxi.",
-      "warning": "Gli orari cambiano con la stagione: si guardano prima del volo. La mezz'ora è una nostra stima.",
+      "warning": "Gli orari cambiano con la stagione e nelle feste: si guardano su airportbus.fi prima del volo, e se non c'è una corsa si prende il taxi. La mezz'ora è una nostra stima.",
       "sources": [
         "https://www.finavia.fi/en/airports/rovaniemi/parking-access/public-transport",
         "https://www.visitrovaniemi.fi/public-transportation/"
@@ -45,7 +45,7 @@
       "book_ahead": false,
       "operator": "Eskelinen",
       "text": "Il bus dell'aeroporto segue gli orari dei voli e in circa mezz'ora arriva a Saariselkä. Si paga all'autista, senza prenotare. Al ritorno passa dagli alberghi quasi due ore prima del volo.",
-      "warning": "L'orario cambia ogni mese: si controlla prima della partenza, soprattutto a Natale. Se il volo è cancellato il bus non parte. Dall'aeroporto può partire prima dell'ora scritta, appena tutti sono a bordo.",
+      "warning": "L'orario cambia ogni mese: quello di dicembre 2026 non vale per gennaio, quindi si controlla prima. Il 25 dicembre manca la corsa del mattino presto. Se il volo è cancellato il bus non parte. Dall'aeroporto può partire prima dell'ora scritta, appena tutti sono a bordo.",
       "sources": [
         "https://www.eskelisen.fi/en/airport-and-railway-station-transfers/",
         "https://www.eskelisen.fi/wp-content/uploads/2026/11/lentokenttaaikataulu-joulukuu-2026.pdf"
@@ -79,7 +79,7 @@
       "book_ahead": true,
       "operator": "Eskelinen e altri",
       "text": "Un viaggio di 260 chilometri verso nord, tra boschi e colline. Nell'inverno 2026/2027 ci sono partenze verso le 8:00, le 11:20, le 11:45 e le 17:15, con compagnie diverse. Il bus parte dalla stazione dei treni o da quella dei bus e ferma vicino agli alberghi di Saariselkä.",
-      "warning": "Con neve forte può arrivare tardi. Orario, stazione e biglietto si controllano il giorno prima, e si arriva 15 minuti in anticipo. Il 24 e il 25 dicembre le corse possono cambiare. Chi perde la corsa delle 11:20 guarda quella dopo.",
+      "warning": "Con neve forte può arrivare tardi. Orario, stazione e biglietto si controllano il giorno prima, e si arriva 15 minuti in anticipo. Non abbiamo trovato gli orari del 24, 25, 26 e 31 dicembre, del 1° e del 6 gennaio: possono cambiare. Chi perde la corsa delle 11:20 guarda quella dopo.",
       "sources": [
         "https://www.eskelisen.fi/en/rovaniemi-saariselka-bus/",
         "https://laplandnorth.fi/en/how-to-get-here/"

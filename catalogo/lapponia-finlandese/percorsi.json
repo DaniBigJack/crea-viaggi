@@ -3,8 +3,8 @@
   "routes": [
     {
       "id": "fi-rovaniemi-piano",
-      "name": "Quattro giorni di neve, senza fretta",
-      "text": "Un fine settimana lungo nella capitale della Lapponia, senza auto e senza fatica: il museo dell'Artico, la linea del Circolo polare e la città disegnata come una renna. È un programma leggero: c'è una visita al giorno e il resto è tempo libero, per camminare nella neve, mangiare con calma e riposare al caldo.",
+      "name": "Quattro giorni al Circolo polare, senza fretta",
+      "text": "Un fine settimana lungo nella capitale della Lapponia, senza auto e senza fatica: il museo dell'Artico, la linea del Circolo polare e la città disegnata come una renna. È un programma leggero: c'è una visita al giorno e il resto è tempo libero, per passeggiare, mangiare con calma e riposare al caldo.",
       "photo": "circolo-polare",
       "months": [
         12,
@@ -20,7 +20,7 @@
       "budget_note": "Costo al giorno da calcolare con preventivi veri per bus, trasferimenti e alberghi. Nelle feste di Natale gli alberghi costano di più.",
       "days": [
         {
-          "title": "Arrivo e prima neve",
+          "title": "Arrivo a Rovaniemi",
           "art": "arrivo",
           "base": "rovaniemi",
           "waiting": [
@@ -191,7 +191,7 @@
     {
       "id": "fi-grande-nord",
       "name": "Dal Circolo polare al lago Inari",
-      "text": "Una settimana verso nord senza tornare indietro: si arriva a Rovaniemi e si riparte da Ivalo. In mezzo ci sono un viaggio in bus nella neve, il bosco di Saariselkä e i giorni a Inari con la cultura dei sami. Si cammina quasi ogni giorno, ma mai a lungo, e restano molte ore libere. Il passaggio da Saariselkä a Inari si prenota prima.",
+      "text": "Una settimana verso nord senza tornare indietro: si arriva a Rovaniemi e si riparte da Ivalo. In mezzo ci sono un lungo viaggio in bus verso nord, il bosco di Saariselkä e i giorni a Inari con la cultura dei sami. Si cammina quasi ogni giorno, ma mai a lungo, e restano molte ore libere. Il passaggio da Saariselkä a Inari si prenota prima.",
       "photo": "saariselka-bosco",
       "months": [
         12,
@@ -294,7 +294,7 @@
           "title": "Nella casa dei sami",
           "art": "siida",
           "base": "inari",
-          "plan_b": "Con neve o freddo forte si salta il fiume e si va subito a Siida, al caldo. La domenica Siida è chiuso: meglio non cominciare il viaggio di martedì. Il pranzo si fa al ristorante del museo.",
+          "plan_b": "Con neve o freddo forte si salta il fiume e si va subito a Siida, al caldo. Il 24 dicembre Siida chiude alle 14: quel giorno si comincia dal museo, alle 10. La domenica è chiuso: meglio non cominciare il viaggio di martedì. Il pranzo si fa al ristorante del museo.",
           "stops": [
             {
               "block": "fi-juutua",
