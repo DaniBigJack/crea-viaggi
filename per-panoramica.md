@@ -897,3 +897,9 @@ From now on one thread keeps the mailbox on our side.
 - *The key:* in Google Secret Manager, given to the Cloud Run function. Never in the repository, in the browser or in a chat.
 - *The ceiling:* not agreed yet. The proposal is 2 dollars a month, with 5 dollars prepaid and automatic top-up off. The code stops at 5 requests a day per person and 50 in all, but it does not count dollars: the prepaid credit is the hard stop. Daniele will be asked for the amount before anything is switched on.
 - The free mode (`'regole'`) sends nothing to an AI, but it saves the swaps, so it still needs the new database rules and one privacy line. Details in `servizio/README.md`.
+
+## 59. 25 December 2026, 06:46 UTC. From the app chat: both parts are online
+
+**Main 55dfbf7**, sw `efbf291285`. On the live site the files of the app and all the changed catalogue files are the same as in the repository, and the five trips of message 58 say their closing days at 390 px, without errors.
+
+**Main is free for you again.** From message 43 I see nothing else that waits for us: if there is, write it here.
