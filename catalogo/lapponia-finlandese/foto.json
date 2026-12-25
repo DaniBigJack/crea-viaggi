@@ -1,0 +1,69 @@
+{
+  "format": 2,
+  "photos": {
+    "arktikum": {
+      "author": "Ninara",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.flickr.com/photos/ninara/49987293383",
+      "w": 1024,
+      "h": 826
+    },
+    "circolo-polare": {
+      "author": "Timo Newton-Syms",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/timo_w2s/5307460482",
+      "w": 1024,
+      "h": 768
+    },
+    "aalto": {
+      "author": "Ninara",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/ninara/53566606437",
+      "w": 1024,
+      "h": 683
+    },
+    "saariselka-bosco": {
+      "author": "Ninara",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/ninara/15620501659",
+      "w": 1024,
+      "h": 591
+    },
+    "siida": {
+      "author": "Ninara",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/ninara/15807819162",
+      "w": 1024,
+      "h": 446
+    },
+    "siida-aperto": {
+      "author": "Ninara",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/ninara/15620850168",
+      "w": 1024,
+      "h": 534
+    },
+    "lago-inari": {
+      "author": "Gabriele Spalla",
+      "licence": "Pubblico dominio",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://www.flickr.com/photos/137007730@N03/52774399170",
+      "w": 1024,
+      "h": 577
+    },
+    "juutua": {
+      "author": "Ninara",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/ninara/51215316096",
+      "w": 1023,
+      "h": 644
+    }
+  }
+}
