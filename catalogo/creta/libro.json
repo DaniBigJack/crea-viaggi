@@ -97,15 +97,15 @@
  },
  "chapters": {
   "fontana-leoni": {
-   "t": "Quattro leoni e un acquedotto",
+   "t": "Quattro leoni in mezzo alla piazza",
    "s": "La fontana è del 1629, quando Heraklion si chiamava Candia ed era veneziana. Quattro leoni reggono la vasca più alta: il leone è il simbolo di Venezia. La gente la chiama semplicemente piazza dei Leoni, e ci si dà appuntamento lì da generazioni.",
    "f": "Si contano i leoni, e poi si cercano gli altri leoni di Venezia: ce ne sono sui muri del castello, al porto.",
    "checked": true
   },
   "cnosso": {
    "t": "Il re, il toro e il labirinto",
-   "s": "Il re Minosse non volle sacrificare un toro agli dei. Per punirlo, Poseidone fece innamorare la regina di quel toro, e nacque il Minotauro, metà uomo e metà bestia. Fu chiuso in un labirinto, finché arrivò Teseo. Chi cammina tra le mille stanze di Cnosso capisce da dove è nata la storia.",
-   "f": "Il palazzo aveva pozzi di luce per far entrare il sole e l'aria, e tubi per l'acqua.",
+   "s": "Il re Minosse non volle sacrificare un toro agli dei. Per punirlo, Poseidone fece innamorare la regina di quel toro, e nacque il Minotauro, metà uomo e metà bestia. Fu chiuso in un labirinto, finché arrivò Teseo. Chi cammina tra le tante stanze di Cnosso capisce da dove è nata la storia.",
+   "f": "Il palazzo aveva pozzi di luce, per portare il sole e l'aria nelle stanze interne.",
    "checked": true
   },
   "museo-heraklion": {
@@ -140,8 +140,8 @@
   },
   "agios-nikolaos": {
    "t": "Un lago tra le case",
-   "s": "Agios Nikolaos ha un lago in mezzo alla città, con le barche e i tavolini delle taverne sulla riva. Fino a non molti anni fa era famosa per le notti di festa. Oggi si viene per camminare piano e per partire verso Elounda e Spinalonga.",
-   "f": "Il museo della città conserva più di trentamila oggetti trovati nella Creta orientale.",
+   "s": "Agios Nikolaos ha un lago in mezzo alla città, con le barche e i tavolini delle taverne sulla riva. Si viene per camminare piano, per guardare l'acqua e per partire verso Elounda e Spinalonga.",
+   "f": "La città ha anche un museo archeologico, chiuso il martedì.",
    "checked": true
   },
   "elounda": {

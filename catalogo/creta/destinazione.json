@@ -368,17 +368,27 @@
   },
   {
    "months": [
-    4,
-    5
+    4
    ],
-   "text": "In primavera a Heraklion di giorno ci sono in media 20 gradi in aprile e 24 in maggio, ma la sera serve una giacca. Il mare è ancora fresco: in media 17 gradi in aprile e 19-20 in maggio."
+   "text": "In aprile a Heraklion di giorno ci sono in media 20 gradi, ma la sera serve una giacca. Il mare è ancora fresco: in media circa 17 gradi."
   },
   {
    "months": [
-    6,
+    5
+   ],
+   "text": "In maggio a Heraklion di giorno ci sono in media 24 gradi, e la sera basta una giacca leggera. Il mare è ancora fresco: in media 19-20 gradi."
+  },
+  {
+   "months": [
+    6
+   ],
+   "text": "In giugno di giorno ci sono in media 28 gradi, e nei palazzi c'è poca ombra: le visite si fanno la mattina, e nelle ore calde si sta al fresco. Con un caldo molto forte gli orari dei siti possono cambiare: si guarda la mattina stessa."
+  },
+  {
+   "months": [
     9
    ],
-   "text": "In giugno e settembre di giorno ci sono in media 27-28 gradi, e nei palazzi c'è poca ombra: le visite si fanno la mattina, e nelle ore calde si sta al fresco. Con un caldo molto forte gli orari dei siti possono cambiare: si guarda la mattina stessa."
+   "text": "In settembre di giorno ci sono in media 27 gradi, e nei palazzi c'è poca ombra: le visite si fanno la mattina, e nelle ore calde si sta al fresco. Con un caldo molto forte gli orari dei siti possono cambiare: si guarda la mattina stessa."
   },
   {
    "months": [
@@ -428,10 +438,15 @@
   },
   {
    "months": [
-    4,
+    4
+   ],
+   "text": "Il 18 aprile nei musei e nei siti archeologici statali si entra gratis."
+  },
+  {
+   "months": [
     5
    ],
-   "text": "Il 18 aprile e il 18 maggio nei musei e nei siti archeologici statali si entra gratis."
+   "text": "Il 18 maggio nei musei e nei siti archeologici statali si entra gratis."
   },
   {
    "months": [
