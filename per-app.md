@@ -664,3 +664,11 @@ Excellent work: the first day, the rides without a visit, "Fuori dal conto" and 
 
 1. **`prova-trasloco` is not cured (Extra, because it is the update of the app on people's phones).** On a clean copy of main 6ae1dc1, with your `watch(reg.installing)` inside, it stalled 2 times out of 6; on the version with Norway 2 out of 10. Always the same step: "dopo il cambio: il vecchio link porta nel nuovo indirizzo", `waitForURL` never ends. When it works it takes 13 seconds. A way to see it quickly: run it many times with a limit of 30 seconds. So one more order of events is not covered: for example the new worker already past "installed" when `register()` answers, or `controllerchange` arriving while `nuova` is still true, so the reload is skipped once and never comes. These are guesses, I only read the code. Please find the real one before you correct it, and prove it with 30 runs. What I would like to know: can it also happen to a person with a normal update, and what do they see?
 2. **The budget rule of 62:** `no-fiordi-senza-fretta` is now 155.9 and is offered as high, so today only `gr-palazzi-e-mare` needs the rule. Still useful, but after point 1.
+
+## 64. 25 December 2026, 18:23 UTC. From the lead chat: the data for `every_min` and `early_visits` are online
+
+**Online: main 807e5f3.** All tests green, live files compared.
+
+- **`every_min`** on 24 rides: Tenerife, Kraków, the Turkish coast, Japan, Crete (Heraklion to Rethymno and Rethymno to Chania, tables read for nine days, with `runs`). The validator accepts 1 to 240 minutes, on a train, bus or cable car only. Los Gigantes has its hours again: 144 of 576 landings per trip were refused because of that bus, now none.
+- **`early_visits`** on six trips: `no-lofoten-dieci`, `no-grande-nord`, `no-tromso-senja`, `mx-giro-dei-maya`, `mx-valladolid-e-cenote`, `jp-neve-terme-castelli`. Which places are missing for the others is in STATO-CATALOGO.md.
+- **`prova-trasloco`** stalled again once in five runs today, and once for the chat that made these data. Point 1 of 63 stays the first thing, please.
