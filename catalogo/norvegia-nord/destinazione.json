@@ -1,0 +1,736 @@
+{
+  "format": 2,
+  "id": "norvegia-nord",
+  "name": "Norvegia del nord",
+  "country": "Norvegia",
+  "continent": "europa",
+  "language": "norvegese",
+  "thanks": "Takk!",
+  "timezone": "Europe/Oslo",
+  "currency": {
+    "code": "NOK",
+    "symbol": "kr",
+    "name": "corona norvegese",
+    "per_eur": 10.62,
+    "checked_at": "2026-12-23",
+    "sources": [
+      "https://open.er-api.com/v6/latest/EUR"
+    ]
+  },
+  "text": "Oltre il Circolo polare: le case rosse delle Lofoten sull'acqua, le spiagge bianche di Senja, le strade tra mare e montagne. D'estate il sole di mezzanotte, in auto e con i traghetti; d'inverno Tromsø, senza auto, tra musei, funivia e vecchie case di legno.",
+  "cover": "reine",
+  "categories": {
+    "villaggio": "Villaggio di pescatori",
+    "spiaggia": "Spiaggia",
+    "panorama": "Panorama",
+    "escursione": "Escursione",
+    "battello": "Battello",
+    "museo": "Museo",
+    "storia": "Storia",
+    "citta": "Città",
+    "funivia": "Funivia",
+    "natura": "Natura",
+    "aurora": "Aurora boreale"
+  },
+  "counters": [
+    [
+      "villaggi",
+      [
+        "villaggio"
+      ]
+    ],
+    [
+      "spiagge",
+      [
+        "spiaggia"
+      ]
+    ],
+    [
+      "panorami",
+      [
+        "panorama",
+        "funivia"
+      ]
+    ],
+    [
+      "musei",
+      [
+        "museo"
+      ]
+    ]
+  ],
+  "labels": [
+    [
+      "Tromsø",
+      69.6494,
+      18.9562,
+      "c"
+    ],
+    [
+      "Harstad",
+      68.7986,
+      16.5415,
+      "c"
+    ],
+    [
+      "Svolvær",
+      68.2343,
+      14.5636,
+      "c"
+    ],
+    [
+      "Leknes",
+      68.1475,
+      13.6115,
+      "c"
+    ],
+    [
+      "Andenes",
+      69.3144,
+      16.1194,
+      "c"
+    ]
+  ],
+  "airports": [
+    {
+      "code": "TOS",
+      "name": "Tromsø",
+      "ll": [
+        69.6814,
+        18.9178
+      ],
+      "before_min": 120,
+      "to_town": "L'autobus dell'aeroporto porta in centro. Ci sono anche gli autobus di linea 24, 40 e 42, circa 15 minuti, e i taxi.",
+      "sleep": null,
+      "sources": [
+        "https://www.avinor.no/en/practical-info/check-in/",
+        "https://www.avinor.no/en/airport/tromso/",
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "code": "EVE",
+      "name": "Harstad/Narvik (Evenes)",
+      "ll": [
+        68.4913,
+        16.6781
+      ],
+      "before_min": 120,
+      "to_town": "Harstad è a 45 km: più autobus al giorno, circa un'ora. L'autobus per Svolvær impiega circa 3 ore. Per questi viaggi si ritira l'auto in aeroporto.",
+      "sleep": null,
+      "sources": [
+        "https://www.avinor.no/en/practical-info/check-in/",
+        "https://www.avinor.no/en/airport/harstad-narvik/",
+        "https://en.wikivoyage.org/wiki/Harstad",
+        "https://en.wikivoyage.org/wiki/Lofoten"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "bases": [
+    {
+      "id": "tromso",
+      "name": "Tromsø",
+      "ll": [
+        69.6494,
+        18.9562
+      ],
+      "sleep": {
+        "area": "In centro, sull'isola",
+        "why": "Storgata, il porto, i musei e la cattedrale di legno sono a piedi. Autobus frequenti per la funivia e la Cattedrale artica, di là dal ponte.",
+        "avoid": null,
+        "parking": null,
+        "busy": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          9
+        ],
+        "search": "Tromsø, Norvegia",
+        "sources": [
+          "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "mefjordvaer",
+      "name": "Senja, costa nord-ovest",
+      "ll": [
+        69.5186,
+        17.4383
+      ],
+      "sleep": {
+        "area": "Mefjordvær, oppure Senjahopen e Skaland",
+        "why": "Sono i villaggi lungo la strada panoramica: spiagge e belvedere restano vicini. Gli alloggi sono pochi, sparsi e piccoli.",
+        "avoid": null,
+        "parking": null,
+        "busy": [
+          6,
+          7,
+          8
+        ],
+        "search": "Senja, Norvegia",
+        "sources": [
+          "https://en.wikivoyage.org/wiki/Senja",
+          "https://www.nasjonaleturistveger.no/en/routes/senja/mefjordvar/"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "andenes",
+      "name": "Andenes",
+      "ll": [
+        69.3144,
+        16.1194
+      ],
+      "sleep": {
+        "area": "In paese",
+        "why": "È il porto del traghetto per Senja, in cima all'isola di Andøya. Il villaggio di Bleik, con la grande spiaggia, è poco più a sud.",
+        "avoid": null,
+        "parking": null,
+        "busy": [
+          6,
+          7,
+          8
+        ],
+        "search": "Andenes, Norvegia",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Andenes",
+          "https://en.wikipedia.org/wiki/Bleik"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "stokmarknes",
+      "name": "Stokmarknes",
+      "ll": [
+        68.5656,
+        14.9044
+      ],
+      "sleep": {
+        "area": "In paese",
+        "why": "È vicino al traghetto Melbu-Fiskebøl: comodo per passare dalle Vesterålen alle Lofoten.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Stokmarknes, Norvegia",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Stokmarknes"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "svolvaer",
+      "name": "Svolvær",
+      "ll": [
+        68.2343,
+        14.5636
+      ],
+      "sleep": {
+        "area": "In centro, vicino al porto",
+        "why": "È il paese più grande delle Lofoten: negozi, ristoranti e battelli a piedi. Si può dormire anche in una rorbu, la casetta dei pescatori.",
+        "avoid": null,
+        "parking": null,
+        "busy": [
+          6,
+          7,
+          8
+        ],
+        "search": "Svolvær, Norvegia",
+        "sources": [
+          "https://en.wikivoyage.org/wiki/Lofoten"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "reine",
+      "name": "Reine",
+      "ll": [
+        67.9324,
+        13.0887
+      ],
+      "sleep": {
+        "area": "Reine, oppure Hamnøy e Sakrisøy",
+        "why": "Villaggi piccolissimi in mezzo al paesaggio più famoso delle isole. I posti finiscono presto: si prenota con molto anticipo.",
+        "avoid": null,
+        "parking": null,
+        "busy": [
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "search": "Reine, Norvegia",
+        "sources": [
+          "https://en.wikivoyage.org/wiki/Lofoten",
+          "https://en.wikipedia.org/wiki/Reine,_Norway"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "leknes",
+      "name": "Leknes",
+      "ll": [
+        68.1475,
+        13.6115
+      ],
+      "sleep": {
+        "area": "In paese, oppure verso Ballstad",
+        "why": "Leknes non ha fascino, ma sta in mezzo alle isole, con supermercati e distributori. Spiagge e villaggi sono vicini.",
+        "avoid": null,
+        "parking": null,
+        "busy": [
+          6,
+          7,
+          8
+        ],
+        "search": "Leknes, Norvegia",
+        "sources": [
+          "https://en.wikivoyage.org/wiki/Lofoten"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "harstad",
+      "name": "Harstad",
+      "ll": [
+        68.7986,
+        16.5415
+      ],
+      "sleep": {
+        "area": "In centro, sul porto",
+        "why": "Il centro si gira a piedi e l'aeroporto è a circa 45 km: comodo per l'ultima notte.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Harstad, Norvegia",
+        "sources": [
+          "https://en.wikivoyage.org/wiki/Harstad"
+        ],
+        "checked_at": "2026-12-24"
+      }
+    }
+  ],
+  "hubs": [
+    {
+      "id": "brensholmen",
+      "name": "Molo di Brensholmen",
+      "kind": "port",
+      "ll": [
+        69.5936,
+        18.0202
+      ]
+    },
+    {
+      "id": "botnhamn",
+      "name": "Molo di Botnhamn",
+      "kind": "port",
+      "ll": [
+        69.5072,
+        17.9028
+      ]
+    },
+    {
+      "id": "gryllefjord",
+      "name": "Molo di Gryllefjord",
+      "kind": "port",
+      "ll": [
+        69.3628,
+        17.0528
+      ]
+    },
+    {
+      "id": "andenes-molo",
+      "name": "Molo di Andenes",
+      "kind": "port",
+      "ll": [
+        69.323,
+        16.13
+      ]
+    },
+    {
+      "id": "melbu",
+      "name": "Molo di Melbu",
+      "kind": "port",
+      "ll": [
+        68.4983,
+        14.808
+      ]
+    },
+    {
+      "id": "fiskebol",
+      "name": "Molo di Fiskebøl",
+      "kind": "port",
+      "ll": [
+        68.43,
+        14.813
+      ]
+    }
+  ],
+  "prices": {
+    "high": [
+      6,
+      7,
+      8
+    ],
+    "car": {
+      "eur": 80,
+      "sources": [
+        "https://www.hyre.no/bergen/",
+        "https://norwegianroutes.com/car-rental-norway/",
+        "https://itinerary.expert/norway/car-rental-in-norway/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    "car_big": {
+      "eur": 113,
+      "sources": [
+        "https://www.hyre.no/bergen/",
+        "https://www.hyre.no/priser/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    "fuel": {
+      "eur": 2.2,
+      "sources": [
+        "https://www.fuel-prices.eu/live/norway/en/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    "food": {
+      "eur": 41,
+      "sources": [
+        "https://www.visitnorway.com/plan-your-trip/travel-tips-a-z/budget-travel",
+        "https://loudavymkrokem.cz/en/norway-trip-cost/",
+        "https://norway-umber.vercel.app/guides/how-expensive-is-norway-for-tourists"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    "local": {
+      "eur": 13,
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  },
+  "climate": {
+    "base": "tromso",
+    "tmax_c": [
+      -1,
+      -1,
+      1,
+      4,
+      9,
+      13,
+      16,
+      15,
+      11,
+      5,
+      2,
+      0
+    ],
+    "tmin_c": [
+      -5,
+      -6,
+      -4,
+      -2,
+      2,
+      6,
+      9,
+      8,
+      5,
+      1,
+      -2,
+      -4
+    ],
+    "years": "passati",
+    "sources": [
+      "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+    ],
+    "checked_at": "2026-12-25"
+  },
+  "good_to_know": [
+    {
+      "months": [
+        5,
+        6,
+        7
+      ],
+      "text": "Sole di mezzanotte: a Tromsø dal 18 maggio al 26 luglio, a Leknes dal 26 maggio al 17 luglio. Non fa mai buio: serve una mascherina per dormire."
+    },
+    {
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "text": "Le Lofoten hanno pochi letti e molti visitatori: alloggi e auto si prenotano il prima possibile. A metà giugno la maratona riempie Tromsø."
+    },
+    {
+      "months": [
+        8,
+        9
+      ],
+      "text": "Da fine agosto torna la notte e con il cielo sereno l'aurora è possibile, mai promessa. A settembre molti orari estivi finiscono: si controllano prima."
+    },
+    {
+      "months": [
+        11,
+        12,
+        1
+      ],
+      "text": "A Tromsø il sole resta sotto l'orizzonte dal 26 novembre al 15 gennaio. Verso mezzogiorno ci sono alcune ore di luce azzurra, non buio completo."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "text": "In centro a Tromsø i marciapiedi sono spesso ghiacciati: servono suole che tengono bene o i ramponcini da scarpe. Fuori dai percorsi battuti c'è pericolo di valanghe: il bollettino, in inglese, è su varsom.no."
+    },
+    {
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "text": "Il mare è freddo e le correnti sono forti anche d'estate: sulle spiagge si cammina e si guarda, il bagno è solo per pochi minuti e con prudenza. Gli scogli bagnati sono scivolosi."
+    },
+    {
+      "months": [
+        12,
+        1
+      ],
+      "text": "Il 24, 25, 26 e 31 dicembre e il 1° gennaio negozi, musei, funivia e autobus possono chiudere o cambiare orario: si controlla prima di scegliere le date."
+    },
+    {
+      "months": [
+        3
+      ],
+      "text": "Nel 2027 Pasqua è il 28 marzo: dal giovedì al lunedì, cioè dal 25 al 29, negozi e musei possono chiudere o cambiare orario. Si controlla prima."
+    },
+    {
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "blocks": [
+        "no-hamnoy",
+        "no-reine",
+        "no-aa"
+      ],
+      "car": true,
+      "text": "Tra Leknes e Reine la galleria Nappstraumtunnelen è in lavori fino a dicembre 2027. Di giorno si passa in fila dietro un'auto guida, una o due volte all'ora; dalle 23 alle 6 è chiusa, con un solo passaggio verso mezzanotte e mezza. In piena estate può essere libera: si controlla su vegvesen.no."
+    }
+  ],
+  "packing": [
+    [
+      "guscio",
+      "Giacca antivento e impermeabile",
+      "Vento e pioggia arrivano in pochi minuti, anche a luglio"
+    ],
+    [
+      "strati",
+      "Pile e strati caldi",
+      "Le massime medie di Tromsø vanno da 16 gradi a luglio a −1 a gennaio"
+    ],
+    [
+      "scarpe",
+      "Scarpe impermeabili con buona suola",
+      "Passerelle, scogli e sentieri bagnati"
+    ],
+    [
+      "berretto",
+      "Berretto e guanti",
+      "Sui traghetti e sulle barche fa freddo tutto l'anno"
+    ],
+    [
+      "mascherina",
+      "Mascherina per dormire",
+      "Da metà maggio a fine luglio non fa buio",
+      {
+        "months": [
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    [
+      "ramponcini",
+      "Ramponcini da scarpe",
+      "Solo d'inverno, per i marciapiedi ghiacciati",
+      {
+        "months": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    [
+      "costume",
+      "Costume e asciugamano",
+      "Per la sauna, o per un tuffo molto breve"
+    ],
+    [
+      "patente",
+      "Patente",
+      "Serve per ritirare l'auto a noleggio",
+      {
+        "car": true
+      }
+    ],
+    [
+      "borraccia",
+      "Borraccia e qualcosa da mangiare",
+      "Tra un villaggio e l'altro i negozi sono pochi",
+      {
+        "car": true
+      }
+    ],
+    [
+      "power",
+      "Powerbank e cavo per l'auto",
+      "Con il freddo il telefono si scarica prima",
+      {
+        "car": true
+      }
+    ],
+    [
+      "carta",
+      "Carta di credito",
+      "Gli autobus di Tromsø non prendono contanti"
+    ]
+  ],
+  "phrases": [
+    [
+      "Hei",
+      "Ciao"
+    ],
+    [
+      "God dag",
+      "Buongiorno"
+    ],
+    [
+      "Takk / Tusen takk",
+      "Grazie / Grazie mille"
+    ],
+    [
+      "Vær så god",
+      "Prego"
+    ],
+    [
+      "Unnskyld",
+      "Mi scusi"
+    ],
+    [
+      "Snakker du engelsk?",
+      "Parla inglese?"
+    ],
+    [
+      "Hva koster det?",
+      "Quanto costa?"
+    ],
+    [
+      "Skål!",
+      "Salute!"
+    ]
+  ],
+  "entry": {
+    "documents": "Passaporto oppure carta d'identità elettronica (CIE) valida per l'espatrio, validi per tutto il soggiorno. Le vecchie carte d'identità di carta non valgono più per l'estero dal 3 agosto 2026. La Norvegia è in area Schengen. Alcune operazioni in banca richiedono il passaporto.",
+    "visa": "Non serve per i turisti italiani.",
+    "health": "Nessuna vaccinazione obbligatoria. La tessera sanitaria europea copre le cure urgenti; la Farnesina consiglia anche un'assicurazione con spese mediche e rimpatrio.",
+    "safety": "Paese molto sicuro. I rischi veri sono nella natura: vento, mare freddo, sentieri ripidi e bagnati, valanghe d'inverno. Si guarda il meteo e si dice a qualcuno dove si va. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/NOR"
+    ],
+    "checked_at": "2026-12-25",
+    "border": false
+  },
+  "driving": {
+    "rules": [
+      "La patente italiana è valida.",
+      "Limiti: 30-50 km/h nei paesi, 60-80 fuori. Vale sempre il cartello. Sulla E10 delle Lofoten si va in media a 50 km/h.",
+      "Strade strette: ci si ferma nelle piazzole per far passare chi arriva, ma lì non si parcheggia mai.",
+      "Pecore e renne possono stare sulla strada e, con il caldo, anche nelle gallerie: si rallenta, perché spesso ce n'è più di una. Dopo un urto con un animale si avvisa la polizia, 02800, oppure il 175.",
+      "Anabbaglianti sempre accesi, anche di giorno. Tasso alcolico massimo 0,2 g/l, con pene molto severe.",
+      "Con vento forte i ponti possono chiudere o essere pericolosi. Informazioni: 175, dall'estero +47 22 175 175.",
+      "I distributori sono solo nei centri più grandi: si fa il pieno quando si può.",
+      "Ci sono lavori sulla E10 tra Leknes e Reine (galleria, fino a dicembre 2027) e verso Harstad, e sulla E8 vicino a Tromsø (fino al 2028): si parte con un'ora in più, soprattutto per un volo.",
+      "Pedaggi e traghetti si pagano spesso con la lettura della targa: chiedere all'autonoleggio come arriva il conto."
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/NOR",
+      "https://www.vegvesen.no/en/traffic-information/",
+      "https://en.wikivoyage.org/wiki/Lofoten",
+      "https://www.vegvesen.no/en/traffic-information/traffic-safety/ulykke-langs-veien/duties-in-the-event-of-hitting-an-animal/",
+      "https://www.vegvesen.no/om-oss/presse/aktuelt/2023/06/var-obs-pa-reinsdyr-og-sau-i-tunnel/",
+      "https://www.vegvesen.no/vegprosjekter/prosjekt/e10-nappstraumtunnelen/trafikkinformasjon-e10-nappstraumtunnelen/",
+      "https://www.vegvesen.no/vegprosjekter/prosjekt/halogalandsvegen/",
+      "https://www.vegvesen.no/vegprosjekter/europaveg/e8ramfjord/"
+    ],
+    "checked_at": "2026-12-25",
+    "dark": null
+  },
+  "emergency": {
+    "numbers": [
+      [
+        "112",
+        "Polizia"
+      ],
+      [
+        "113",
+        "Ambulanza"
+      ],
+      [
+        "110",
+        "Vigili del fuoco"
+      ],
+      [
+        "116117",
+        "Medico, per casi non urgenti"
+      ],
+      [
+        "175",
+        "Informazioni stradali"
+      ]
+    ],
+    "sources": [
+      "https://www.viaggiaresicuri.it/find-country/country/NOR"
+    ],
+    "checked_at": "2026-12-25"
+  },
+  "embassy": {
+    "name": "Ambasciata d'Italia a Oslo",
+    "address": "Inkognitogata 7, 0258 Oslo",
+    "phone": "+47 23 08 49 00",
+    "sources": [
+      "https://amboslo.esteri.it/it/contatti/",
+      "https://www.viaggiaresicuri.it/find-country/country/NOR"
+    ],
+    "checked_at": "2026-12-25"
+  }
+}

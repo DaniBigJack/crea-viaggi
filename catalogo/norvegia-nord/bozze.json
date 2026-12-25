@@ -1,0 +1,569 @@
+{
+  "format": 2,
+  "drafts": [
+    {
+      "id": "no-borg",
+      "destination": "norvegia-nord",
+      "base": "leknes",
+      "name": "Museo vichingo di Borg",
+      "category": "museo",
+      "ll": [
+        68.24,
+        13.7531
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": null,
+      "cost_note": "Prezzo non trovato.",
+      "optional": false,
+      "weather": false,
+      "text": "La casa di un capo vichingo ricostruita a grandezza naturale: 83 metri di lunghezza e 9 di altezza. Fu trovata nel 1983 e risale all'epoca vichinga. Dentro ci sono fuochi, tessuti e persone in costume; vicino, una nave vichinga.",
+      "photo": null,
+      "art": "rorbu",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lofotr_Viking_Museum"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-eggum",
+      "destination": "norvegia-nord",
+      "base": "leknes",
+      "name": "Eggum",
+      "category": "panorama",
+      "ll": [
+        68.307,
+        13.65
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Un villaggio affacciato a nord, sul mare aperto: d'estate è uno dei posti migliori per il sole di mezzanotte. L'area di sosta è un piccolo anfiteatro di pietra. Lungo il sentiero, una testa di ferro cambia forma mentre le si gira intorno.",
+      "photo": null,
+      "art": "mezzanotte",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/lofoten/eggum/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-nusfjord",
+      "destination": "norvegia-nord",
+      "base": "leknes",
+      "name": "Nusfjord",
+      "category": "villaggio",
+      "ll": [
+        68.0353,
+        13.3478
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": null,
+      "cost_note": "D'estate può esserci un biglietto d'ingresso: prezzo non trovato.",
+      "optional": false,
+      "weather": false,
+      "text": "Uno dei villaggi di pescatori meglio conservati della Norvegia, chiuso in una baia stretta: rorbu rosse, passerelle di legno e gabbiani. Si gira in un'ora.",
+      "photo": null,
+      "art": "rorbu",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nusfjord",
+        "https://en.wikivoyage.org/wiki/Lofoten"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-ramberg",
+      "destination": "norvegia-nord",
+      "base": "leknes",
+      "name": "Spiaggia di Ramberg",
+      "category": "spiaggia",
+      "ll": [
+        68.09839,
+        13.24626
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Una lunga spiaggia chiara lungo la E10. L'area di sosta è chiusa fino a giugno 2027: si parcheggia in paese, a circa 900 metri.",
+      "photo": null,
+      "art": "spiaggia",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/lofoten/rambergstranda/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-akkarvikodden",
+      "destination": "norvegia-nord",
+      "base": "reine",
+      "name": "Akkarvikodden",
+      "category": "panorama",
+      "ll": [
+        67.96265,
+        13.15437
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 0.4,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Un'area di sosta tra la montagna e il mare aperto, poco prima di Hamnøy: tavoli riparati dal vento e scogli piatti. I servizi chiudono da ottobre a inizio maggio.",
+      "photo": null,
+      "art": "strada",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/lofoten/akkarvikodden/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-reinebringen",
+      "destination": "norvegia-nord",
+      "base": "reine",
+      "name": "Reinebringen",
+      "category": "escursione",
+      "ll": [
+        67.92781,
+        13.07448
+      ],
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 4,
+      "difficulty": 4,
+      "wild": 4,
+      "cost_eur": 0,
+      "optional": true,
+      "alternative": "Si guarda Reine dal belvedere di Reinehalsen, senza salire.",
+      "weather": true,
+      "warning": "Molto ripido: con pioggia, vento, neve o ghiaccio non si sale. Non è adatto a chi soffre di vertigini.",
+      "text": "La vista più famosa delle Lofoten, 448 metri sopra Reine. Si sale su una scala di pietra ripidissima, costruita tra il 2016 e il 2019.",
+      "photo": null,
+      "art": "rorbu",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Reine,_Norway",
+        "https://en.wikivoyage.org/wiki/Lofoten"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-tungeneset",
+      "destination": "norvegia-nord",
+      "base": "mefjordvaer",
+      "name": "Tungeneset",
+      "category": "panorama",
+      "ll": [
+        69.48696,
+        17.33326
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Fuori dalla passerella gli scogli sono scivolosi: si resta lontani dalle onde.",
+      "text": "Una passerella di larice porta sugli scogli, tra due fiordi. Davanti ci sono il mare aperto e le punte aguzze dell'Oksen, i «denti» di Senja.",
+      "photo": null,
+      "art": "isola",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/senja/tungeneset/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-bergsbotn",
+      "destination": "norvegia-nord",
+      "base": "mefjordvaer",
+      "name": "Terrazza di Bergsbotn",
+      "category": "panorama",
+      "ll": [
+        69.42289,
+        17.50426
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 0.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Una terrazza lunga 44 metri sospesa sopra il Bergsfjord, a bordo strada, con le isolette e le montagne davanti.",
+      "photo": null,
+      "art": "isola",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/senja/bergsbotn/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-mefjordvaer",
+      "destination": "norvegia-nord",
+      "base": "mefjordvaer",
+      "name": "Mefjordvær",
+      "category": "villaggio",
+      "ll": [
+        69.5208,
+        17.43906
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Un villaggio di pescatori in fondo alla strada, con una passeggiata sul molo che protegge il porto. Ci sono solo 4 posti auto e servizi tutto l'anno.",
+      "photo": null,
+      "art": "porto",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/senja/mefjordvar/"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-tromso-museo",
+      "destination": "norvegia-nord",
+      "base": "tromso",
+      "name": "Museo universitario di Tromsø",
+      "category": "museo",
+      "ll": [
+        69.63486,
+        18.91257
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": null,
+      "cost_note": "Prezzo non trovato.",
+      "optional": false,
+      "weather": false,
+      "text": "Fondato nel 1872, è il museo per capire il Nord: una sala importante racconta la cultura sami, poi archeologia, arte sacra e aurora. Ci si arriva con l'autobus 37.",
+      "photo": null,
+      "art": "molo",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Troms%C3%B8_Museum",
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-prestvannet",
+      "destination": "norvegia-nord",
+      "base": "tromso",
+      "name": "Lago Prestvannet",
+      "category": "natura",
+      "ll": [
+        69.6594,
+        18.9359
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "Sul ghiaccio si va solo quando è dichiarato sicuro. D'inverno il sentiero è scivoloso.",
+      "text": "Un piccolo lago in cima all'isola, riserva naturale, con un sentiero tutto intorno. Fino al 1921 dava l'acqua alla città; d'inverno ci si pattina.",
+      "photo": null,
+      "art": "lago",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Prestvannet"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-kleivodden",
+      "destination": "norvegia-nord",
+      "base": "andenes",
+      "name": "Kleivodden e l'isola di Bleik",
+      "category": "panorama",
+      "ll": [
+        69.29753,
+        15.99351
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 0.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "warning": "La strada vicino a Børvågen può chiudere fino a 8 ore per i lanci dello spazioporto.",
+      "text": "Una terrazza sulla scogliera, a nord di Bleik: davanti c'è Bleiksøya, la montagna in mezzo al mare dove d'estate fanno il nido le pulcinelle.",
+      "photo": null,
+      "art": "faro",
+      "level": "researched",
+      "sources": [
+        "https://www.nasjonaleturistveger.no/en/routes/andoya/kleivodden/",
+        "https://en.wikipedia.org/wiki/Bleiks%C3%B8ya"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-bleik",
+      "destination": "norvegia-nord",
+      "base": "andenes",
+      "name": "Bleik",
+      "category": "spiaggia",
+      "ll": [
+        69.2726,
+        15.9554
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Un villaggio di circa 450 abitanti davanti a una delle spiagge più lunghe della Norvegia, con le montagne alle spalle e il mare aperto davanti.",
+      "photo": null,
+      "art": "spiaggia",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bleik"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-faro-andenes",
+      "destination": "norvegia-nord",
+      "base": "andenes",
+      "name": "Faro di Andenes",
+      "category": "storia",
+      "ll": [
+        69.324,
+        16.117
+      ],
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": null,
+      "cost_note": "Prezzo non trovato.",
+      "optional": false,
+      "weather": false,
+      "text": "Un faro rosso di ghisa alto 40 metri, acceso nel 1859. D'estate ci sono visite guidate; le fonti non sono d'accordo sugli altri mesi.",
+      "photo": null,
+      "art": "faro",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Andenes_Lighthouse"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-nyksund",
+      "destination": "norvegia-nord",
+      "base": "stokmarknes",
+      "name": "Nyksund",
+      "category": "villaggio",
+      "ll": [
+        68.9958,
+        15.0135
+      ],
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Un villaggio di pescatori abbandonato negli anni Settanta e poi riportato in vita: d'estate ci abitano 30 o 40 persone.",
+      "photo": null,
+      "art": "rorbu",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nyksund"
+      ],
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-museo-espresso-costiero",
+      "destination": "norvegia-nord",
+      "base": "stokmarknes",
+      "name": "Museo dell'espresso costiero",
+      "category": "museo",
+      "ll": [
+        68.5656,
+        14.91
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": null,
+      "cost_note": "Prezzo e orari non trovati.",
+      "optional": false,
+      "weather": false,
+      "text": "A Stokmarknes c'è la storia della linea di navi che da più di un secolo unisce la costa: dentro il museo si sale su una nave vera, la Finnmarken del 1956.",
+      "photo": null,
+      "art": "porto",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Stokmarknes"
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ]
+}
