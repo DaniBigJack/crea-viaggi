@@ -52,15 +52,17 @@ async function conti() {
 
   // pwa.js applica una versione nuova anche se il browser ha cominciato a scaricarla prima che la pagina la guardasse: altrimenti chi apre il vecchio indirizzo resterebbe lì fino alla volta dopo
   const aggiorna = async (gia) => {
-    const detti = [], ascolta = () => { const L = {}; return { L, addEventListener: (n, f) => { (L[n] ||= []).push(f); }, fai: n => (L[n] || []).forEach(f => f()) }; };
+    const detti = [], attese = [], ascolta = () => { const L = {}; return { L, addEventListener: (n, f) => { (L[n] ||= []).push(f); }, fai: n => (L[n] || []).forEach(f => f()) }; };
     const w = Object.assign(ascolta(), { state: 'installing', postMessage: m => detti.push(m) }), reg = Object.assign(ascolta(), { installing: gia ? w : null, waiting: null, update: () => Promise.resolve() });
     const pagina = ascolta(), sw = Object.assign(ascolta(), { controller: { postMessage() {} }, register: () => Promise.resolve(reg) }), documento = Object.assign(ascolta(), { visibilityState: 'visible', querySelectorAll: () => [], body: {} });
-    const finestra = {}; new Function('window', 'navigator', 'location', 'document', 'addEventListener', 'caches', 'setInterval', 'setTimeout', 'MutationObserver', fs.readFileSync(path.join(radice, 'pwa.js'), 'utf8'))(finestra, { serviceWorker: sw }, { protocol: 'https:', reload() {} }, documento, pagina.addEventListener, { keys: async () => [] }, () => 0, () => 0, class { observe() {} });
+    const finestra = {}; new Function('window', 'navigator', 'location', 'document', 'addEventListener', 'caches', 'setInterval', 'setTimeout', 'MutationObserver', fs.readFileSync(path.join(radice, 'pwa.js'), 'utf8'))(finestra, { serviceWorker: sw }, { protocol: 'https:', reload() {} }, documento, pagina.addEventListener, { keys: async () => [] }, () => 0, (f, ms) => { attese.push([f, ms]); return 0; }, class { observe() {} });
     pagina.fai('load'); await new Promise(r => setTimeout(r, 20));
     if (!gia) { reg.installing = w; reg.fai('updatefound'); }
-    w.state = 'installed'; w.fai('statechange'); return detti.filter(x => x === 'aggiorna').length;
+    // Mai nel momento in cui è pronta: Chrome a volte non darebbe mai il cambio (pwa.js)
+    const quanti = () => detti.filter(x => x === 'aggiorna').length; attese.length = 0; w.state = 'installed'; w.fai('statechange'); const subito = quanti();
+    attese.filter(([, ms]) => ms >= 300 && ms <= 1500).forEach(([f]) => f()); return [subito, quanti()].join();
   };
-  prova('una versione nuova si applica subito, anche se lo scaricamento era già cominciato', await aggiorna(false) === 1 && await aggiorna(true) === 1, [await aggiorna(false), await aggiorna(true)]);
+  prova('una versione nuova si applica da sola, un attimo dopo che è pronta, anche se lo scaricamento era già cominciato', await aggiorna(false) === '0,1' && await aggiorna(true) === '0,1', [await aggiorna(false), await aggiorna(true)]);
 
   // Le cartelle da pubblicare
   const L = P.fileApp(), F = P.vecchio({ indirizzo: 'https://nuovo.example/', vecchio: 'https://prima.example/app/' });

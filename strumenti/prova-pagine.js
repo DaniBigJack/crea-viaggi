@@ -16,11 +16,12 @@ const server = http.createServer((q, r) => {
   await new Promise(fatto => server.listen(0, '127.0.0.1', fatto));
   const U = `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch({ args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });   // nemmeno un collegamento preparato in anticipo esce da qui
   const K = 'crea-viaggi:risposte', RISPOSTE = { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
-  // Un viaggio vero per ogni destinazione, con il link che ha tutto dentro: primo percorso, primo mese buono, l'anno prossimo
+  // Un viaggio vero per ogni destinazione, con il link che ha tutto dentro: il primo percorso con una notte in treno, o se non ce n'è il primo, primo mese buono, l'anno prossimo
   const anno = new Date().getFullYear() + 1, due = n => String(n).padStart(2, '0');
   const POSTI = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'sommario.json'), 'utf8')).destinazioni.filter(d => d.routes.length);   // una destinazione può avere solo percorsi ritirati
   const VIAGGI = POSTI.map(d => {
-    const r = d.routes[0], m = r.months[0];
+    const bordo = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'percorsi.json'), 'utf8')).routes.filter(x => x.days.slice(0, -1).some(g => !g.base)).map(x => x.id);
+    const r = d.routes.find(x => bordo.includes(x.id)) || d.routes[0], m = r.months[0];
     return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name, mese: due(m) };
   });
   // Le risposte per provare "Solo viaggi senza auto" si cercano nel catalogo di oggi: così un viaggio nuovo non fa fallire la prova
@@ -78,6 +79,8 @@ const server = http.createServer((q, r) => {
   // La mappa disegnata inquadra solo la parte dove si va: niente deve restare fuori, né un punto né un nome
   const fuori = (p, dove) => p.evaluate(dove => { const s = document.querySelector(dove), [x, y, w, h] = s.getAttribute('viewBox').split(' ').map(Number); return [...s.querySelectorAll('circle, rect[rx], text')].filter(e => { const b = e.getBBox(); return b.x < x || b.y < y || b.x + b.width > x + w || b.y + b.height > y + h; }).map(e => e.textContent || e.tagName); }, dove);
   const sezioni = async (p, visto) => {
+    // Anche le notti in treno sono notti
+    const [giorni, notti] = (await p.locator('#v-programma .facts b').allTextContents()).map(x => parseInt(x)); if (notti !== giorni - 1) visto.notti = `${giorni} giorni, ${notti} notti`;
     for (const s of ['mappa', 'scopri', 'giochi', 'info', 'programma']) {
       await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(`#v-${s}.on h2`).first().waitFor();
       await apriTutto(p); if (await largo(p)) (visto.largo ||= []).push(s);
@@ -210,7 +213,8 @@ const server = http.createServer((q, r) => {
     pagina('La mappa prima di creare il viaggio, per ogni viaggio', '#mete', '.posti .prop', { async poi(p, visto) {
       for (const x of POSTI.flatMap(D => D.routes)) {
         await p.evaluate(h => { location.hash = h; }, 'scheda-' + x.id); await p.locator('.ptx h2', { hasText: x.name }).waitFor(); await p.locator('.vmap svg').waitFor();
-        const senza = await p.evaluate(() => { const T = [...document.querySelectorAll('.vmap text')].map(t => t.textContent), dorme = [...document.querySelectorAll('.pday small')].map(s => s.textContent.match(/notte (?:ad?|in) (.+)$/)?.[1]).filter(Boolean); return dorme.filter(n => !T.includes(n.split(' /')[0])); });
+        const senza = await p.evaluate(() => { const T = [...document.querySelectorAll('.vmap text')].map(t => t.textContent), dorme = [...document.querySelectorAll('.pday small')].map(s => s.textContent.match(/notte (?:ad?|in) (.+)$/)?.[1]).filter(n => n && n !== 'viaggio');   // "notte in viaggio": sul treno, non in un posto
+          return dorme.filter(n => !T.includes(n.split(' /')[0])); });
         const f = await fuori(p, '.vmap svg'), i = x.days.findIndex(g => g.stops.length), aperti = await p.locator('.pday').evaluateAll(L => L.flatMap((g, i) => g.open ? [i] : []));
         if (senza.length || f.length || aperti.join() !== String(Math.max(0, i)) || await largo(p)) visto[x.id] = { senza, f, aperti };
       }
