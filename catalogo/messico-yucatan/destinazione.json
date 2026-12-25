@@ -512,23 +512,10 @@
    ],
    "text": "Ci sono due orari. Cancún, Puerto Morelos, Tulum, Cobá, Bacalar e Holbox sono un'ora avanti rispetto a Valladolid, Mérida, Uxmal, Campeche e Calakmul. Nel programma ogni orario è quello del posto. Nella zona di Valladolid, Mérida e Campeche in inverno il sole tramonta già poco dopo le 17."
   },
-  {
-   "months": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "text": "Nello Stato dello Yucatán le rovine più famose (Chichén Itzá, Uxmal, Kabah, Ek Balam) hanno due biglietti, uno federale e uno dello Stato. A Calakmul e a Tulum si paga anche l'area protetta. I prezzi cambiano ogni gennaio. Servono contanti in pesos."
-  },
+  { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["mx-chichen-itza", "mx-uxmal", "mx-kabah", "mx-ek-balam"], "text": "Nello Stato dello Yucatán le rovine più famose (Chichén Itzá, Uxmal, Kabah, Ek Balam) hanno due biglietti, uno federale e uno dello Stato." },
+  { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["mx-calakmul"], "text": "A Calakmul si paga anche l'ingresso all'area protetta." },
+  { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["mx-tulum"], "text": "A Tulum si paga anche l'ingresso all'area protetta." },
+  { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "I prezzi dei biglietti cambiano ogni gennaio. Servono contanti in pesos." },
   {
    "months": [
     1,
@@ -580,16 +567,8 @@
    "Scarpe chiuse comode",
    "I gradini maya sono ripidi e irregolari"
   ],
-  [
-   "scoglio",
-   "Scarpette da acqua",
-   "Nei cenote le rocce e le scale sono scivolose"
-  ],
-  [
-   "asciugamano",
-   "Asciugamano leggero",
-   "Per i bagni nei cenote"
-  ],
+  ["scoglio", "Scarpette da acqua", "Nei cenote le rocce e le scale sono scivolose", {"blocks": ["mx-zaci", "mx-homun", "mx-xkeken", "mx-gran-cenote"]}],
+  ["asciugamano", "Asciugamano leggero", "Per i bagni"],
   [
    "antipioggia",
    "Giacca leggera antivento",
@@ -610,11 +589,7 @@
    "Borraccia",
    "L'acqua del rubinetto non si beve: si riempie con quella in bottiglia"
   ],
-  [
-   "binocolo",
-   "Binocolo",
-   "Fenicotteri a Celestún, scimmie e uccelli a Calakmul"
-  ],
+  ["binocolo", "Binocolo", "Per fenicotteri, scimmie e uccelli", {"blocks": ["mx-celestun", "mx-calakmul", "mx-rio-lagartos"]}],
   [
    "medicine",
    "Medicine nella scatola originale, con la ricetta",

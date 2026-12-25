@@ -403,36 +403,8 @@
       "sources": ["https://en.wikipedia.org/wiki/2027_in_Morocco", "https://en.wikipedia.org/wiki/Islamic_holidays", "https://en.wikipedia.org/wiki/Public_holidays_in_Morocco"], "checked_at": "2026-12-25" }
   ],
   "good_to_know": [
-    {
-      "months": [
-        6,
-        7,
-        8,
-        9
-      ],
-      "text": "Nel deserto e nelle valli del sud l'estate è caldissima: a Marrakech la media di luglio è 38 °C, a Taroudant sono stati misurati 48 °C. Per Merzouga i mesi buoni vanno da ottobre ad aprile."
-    },
-    {
-      "months": [
-        11,
-        12,
-        1,
-        2,
-        3
-      ],
-      "text": "Sul Tizi n'Tichka può nevicare da novembre a marzo e la strada può chiudere. La sera prima si chiede in albergo se il passo è aperto. Nel deserto le notti invernali sono fredde."
-    },
-    {
-      "months": [
-        3,
-        4,
-        5,
-        9,
-        10,
-        11
-      ],
-      "text": "Dopo i temporali i fiumi asciutti si riempiono in pochi minuti. Con pioggia forte non si entra nelle gole e non si attraversano i guadi."
-    },
+    { "months": [11, 12, 1, 2, 3], "blocks": ["ma-tizi-n-tichka"], "text": "Sul Tizi n'Tichka può nevicare da novembre a marzo e la strada può chiudere. La sera prima si chiede in albergo se il passo è aperto. Nel deserto le notti invernali sono fredde." },
+    { "months": [3, 4, 5, 9, 10, 11], "blocks": ["ma-ouzoud", "ma-imlil", "ma-dades", "ma-todra", "ma-tizi-n-tichka", "ma-ait-mansour", "ma-paradise-valley"], "text": "Dopo i temporali i fiumi asciutti si riempiono in pochi minuti. Con pioggia forte non si entra nelle gole e non si attraversano i guadi." },
     {
       "months": [
         1,
@@ -491,26 +463,10 @@
       "Foulard leggero",
       "Contro sabbia, sole e vento, e per coprirsi le spalle"
     ],
-    [
-      "strati",
-      "Pile e giacca",
-      "Le notti nel deserto e sull'Atlante sono fredde"
-    ],
-    [
-      "scarpe",
-      "Scarpe chiuse e comode",
-      "Per vicoli, dune e sentieri di montagna"
-    ],
-    [
-      "sandali",
-      "Sandali",
-      "Per le pozze di Paradise Valley e la spiaggia"
-    ],
-    [
-      "sole",
-      "Crema solare e cappello",
-      "Il sole è forte anche in primavera"
-    ],
+    ["strati", "Pile e giacca", "La sera può fare freddo, soprattutto nel deserto e sull'Atlante"],
+    ["scarpe", "Scarpe chiuse e comode", "Per i vicoli e per i sentieri"],
+    ["sandali", "Sandali", "Per la spiaggia e per le pozze", {"blocks": ["ma-paradise-valley", "ma-legzira", "ma-essaouira-spiaggia"]}],
+    ["sole", "Crema solare e cappello", "Per le ore all'aperto"],
     [
       "borraccia",
       "Borraccia",
@@ -521,11 +477,7 @@
       "Contanti in dirham",
       "Molti distributori e piccoli posti non accettano carte"
     ],
-    [
-      "torcia",
-      "Torcia frontale",
-      "Per il campo nelle dune e i vicoli la sera"
-    ],
+    ["torcia", "Torcia frontale", "Per i vicoli la sera, e nel deserto per il campo"],
     [
       "passaporto",
       "Passaporto",

@@ -364,23 +364,8 @@
       ],
       "text": "Molti sentieri famosi vogliono la prenotazione, a volte settimane prima: la gola di Masca, la cima del Teide, il Barranco del Infierno. Per la cima del Teide le regole sono cambiate il 6 dicembre 2026: si controlla sempre tenerifeon.es."
     },
-    {
-      "months": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12
-      ],
-      "text": "La strada per Punta de Teno è chiusa per frana dal 29 ottobre 2026. A La Gomera ci sono lavori su alcune strade del bosco, come la CV-14 di El Rejo. Prima di partire si guarda se sono aperte."
-    },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "La strada per Punta de Teno è chiusa per frana dal 29 ottobre 2026: prima di partire si guarda se è aperta." },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["es-san-sebastian"], "text": "A La Gomera ci sono lavori su alcune strade del bosco, come la CV-14 di El Rejo. Prima di partire si guarda se sono aperte." },
     {
       "months": [
         6,
@@ -409,11 +394,7 @@
     }
   ],
   "packing": [
-    [
-      "strati",
-      "Pile e giacca a vento",
-      "Sul mare ci sono 22 gradi, in cima al Teide può gelare: lo stesso giorno si usa tutto"
-    ],
+    ["strati", "Pile e giacca a vento", "In cima al Teide può gelare anche quando al mare fa caldo: lo stesso giorno si usa tutto"],
     [
       "scarpe",
       "Scarpe chiuse con la suola buona",
@@ -439,11 +420,7 @@
       "Borraccia",
       "Sui sentieri l'acqua si porta da casa"
     ],
-    [
-      "nausea",
-      "Qualcosa per il mal di mare",
-      "Per la nave e per l'uscita con le balene"
-    ],
+    ["nausea", "Qualcosa per il mal di mare", "Per le uscite in barca", {"blocks": ["es-balene", "es-san-sebastian"]}],
     [
       "documento",
       "Carta d'identità valida",

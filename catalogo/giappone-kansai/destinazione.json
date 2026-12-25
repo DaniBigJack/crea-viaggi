@@ -536,24 +536,8 @@
       ],
       "text": "Le foglie rosse a Kyoto sono più belle di solito nella seconda metà di novembre; a Ohara circa una settimana prima. Anche questi giorni sono molto affollati."
     },
-    {
-      "months": [
-        12,
-        1,
-        2,
-        3
-      ],
-      "text": "Sulla costa nord, a Kinosaki e Amanohashidate, d'inverno la neve è normale, soprattutto a gennaio e febbraio, ma nessuno può prometterla. Servono scarpe adatte e un po' di margine sugli orari. È anche la stagione del granchio: le locande si riempiono."
-    },
-    {
-      "months": [
-        6,
-        7,
-        8,
-        9
-      ],
-      "text": "Da giugno a metà luglio c'è la stagione delle piogge, poi un caldo umido fortissimo, con punte di 40 gradi nelle città. Tra agosto e settembre passano i tifoni, che possono fermare treni e aerei. Per questo qui non proponiamo viaggi in questi mesi."
-    },
+    { "months": [12, 1, 2, 3], "blocks": ["jp-kinosaki", "jp-amanohashidate", "jp-ine"], "text": "Sulla costa nord, a Kinosaki e Amanohashidate, d'inverno la neve è normale, soprattutto a gennaio e febbraio, ma nessuno può prometterla. Servono scarpe adatte e un po' di margine sugli orari. È anche la stagione del granchio: le locande si riempiono." },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["jp-okunoin", "jp-hongu", "jp-hosshinmon", "jp-nachi"], "text": "Nella penisola di Kii piove spesso: sentieri, radici e gradini di pietra possono essere bagnati." },
     {
       "months": [
         10
@@ -582,21 +566,9 @@
       "Scarpe con la suola che tiene",
       "Gradini di pietra e radici, spesso bagnati"
     ],
-    [
-      "pioggia",
-      "Giacca impermeabile",
-      "Nella penisola di Kii piove spesso"
-    ],
-    [
-      "caldo",
-      "Piumino, guanti e berretto",
-      "D'inverno fa freddo e sulla costa nord può nevicare"
-    ],
-    [
-      "asciugamano",
-      "Asciugamano piccolo",
-      "Nelle terme pubbliche spesso non è compreso"
-    ],
+    ["pioggia", "Giacca impermeabile", "Può piovere in ogni mese"],
+    ["caldo", "Piumino, guanti e berretto", "Di notte fa freddo, e d'inverno anche di giorno", {"months": [11, 12, 1, 2, 3]}],
+    ["asciugamano", "Asciugamano piccolo", "Nelle terme pubbliche spesso non è compreso", {"blocks": ["jp-kinosaki", "jp-yunomine"]}],
     [
       "medicine",
       "Medicine con la ricetta",

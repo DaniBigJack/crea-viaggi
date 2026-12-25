@@ -481,9 +481,11 @@
     }
   ],
   "bingo": [
+    { "text": "Montagna con la neve a gennaio", "months": [1] },
+    { "text": "Lupini fioriti", "months": [11, 12] },
+    { "text": "Kea che guarda la macchina", "blocks": ["nz-milford-road", "nz-devils-punchbowl", "nz-hooker", "nz-tasman", "nz-franz-josef"] },
     "Pecore in mezzo alla strada",
     "Ponte a una corsia sola",
-    "Kea che guarda la macchina",
     "Otaria che dorme",
     "Felce più alta di te",
     "Cartello con un nome māori lunghissimo",
@@ -493,9 +495,10 @@
     "Arcobaleno",
     "Pinguino, vero o su un cartello",
     "Qualcuno a piedi nudi in un negozio",
-    "Montagna con la neve a gennaio",
     "Barca con il nome di un uccello",
-    "Lupini fioriti",
-    "La Croce del Sud"
+    "La Croce del Sud",
+    "Montagna con la cima nelle nuvole",
+    "Gabbiano che ruba una patatina",
+    "Nuvola lunga e bianca"
   ]
 }

@@ -49,6 +49,18 @@ Done in steps, one commit each. **Step 1, Croatia:**
 - Croatia: a line on shops closed on Sundays (law of July 2023) in `good_to_know`.
 - **Left out:** Finnish winter school holidays (no official page opens: fi.wikipedia, yllas.fi with www, oph.fi are closed for this network); Iceland and Albania (no holiday found that changes a trip from May to September or October, except perhaps Eid al-Adha in Albania, for which we have no page).
 
+**Step 4, conditions on suitcase, `good_to_know` and missions (ten destinations):**
+
+- Where one word was wrong only in some trips the text is now true for all (Albania swimsuit, sun and shoes; Morocco warm clothes; Japan rain jacket; Costa Rica jacket and maps; Canaries, where it was "22 degrees at the sea" also in August). Where the thing itself is not needed there is a condition: water shoes, sleeping mask, head torch in Iceland (August and September), warm clothes in Japan (November to March), sandals, fleece in Costa Rica, binoculars and cenote shoes in Mexico, repellent in New Zealand.
+- `good_to_know`: lines on places (Highlands, Tizi n'Tichka, gorges, Kii, north coast of Japan, Manuel Antonio, Río Celeste, Corcovado, Calakmul, Tulum, Milford, Haast, La Gomera) are shown only to who goes there.
+- **Mistake found in Iceland:** the mission "last group photo before the flight" came on day 1, and "in Reykjavík, before sleeping" on the day of the flight, also in trips that do not sleep there. Now there is a first photo, and the last one is last. The app keeps ticks by the text of the mission.
+
+**Step 6, lines that nobody saw:** taken out, because no route has those months: Albania and Norway and Iceland in winter, Morocco and Japan in summer. The same for the Costa Rican line on rain in the Caribbean from November to January and from May to July. If a route in those months is written, look for them in the history of `destinazione.json` before this commit. The validator has no "nobody sees it now" note left.
+
+**Step 5, `book_ahead`:** on `cr-mistico`, `cr-rio-celeste` (tickets only online, 1,200 people a day), `is-landmannalaugar` (parking, from 9 to 16 in summer) and `es-barranco-masca` (gorge and boat). Left out, because no page of the place that we could open says that one must book: `no-naeroyfjord` and `no-geirangerfjord` (only a "book now" button), `nz-oamaru` (penguins.co.nz and newzealand.com are closed for this network; a web search says that the evenings sell out: check it first), `es-anaga-enigmi` (the shuttle 673 is only for who leaves the car). `cr-corcovado` already has the guide to book.
+
+**Bingo (eleven destinations):** 24 squares now have a condition and stand at the top; for each one there is a plain square at the end, so 16 without conditions stay. No old square changed its words, so no tick is lost where the square is still in the card. Months: aurora from September, dragonfly and lizard in Croatia, snow "in January" only in January, lupins in November and December (Lake Tekapo, Wikipedia: mid-November to the end of December, from a search result, page not opened), snow on the Atlas from November to April. Places: iceberg, orange lighthouse, flamingo, kea, deer, kasbah and similar. Not from a source, only common sense: where a goat on a tree or a kea can be met.
+
 ## Northern Norway (`norvegia-nord`): online since 25 December 2026
 
 Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with photo, 16 drafts, 4 links, 6 routes. Of the aim of 25 to 30 places, two are missing: they wait for free photos.
@@ -116,7 +128,7 @@ All texts read again (561 lines with 203 numbers, drafts included) and compared 
 - Conditions `months`, `blocks`, `car` on suitcase, `good_to_know`, missions and bingo: "Only in some trips". What to correct first: message 31, point 2, with the corrections of message 32.
 - `climate` on a route: "Route". The routes that need it: message 30.
 - `book_ahead: true` on a block: "Block". The places: message 34.
-- **Bingo, before writing squares with conditions:** the app takes the first 16 that hold, so they go at the top, and 16 without conditions must stay. The ticks are saved by position: a new square at the top moves the ticks in trips that already exist.
+- **Bingo, before writing squares with conditions:** the app takes the first 16 that hold, so they go at the top, and 16 without conditions must stay. Since main `ad0d72d` the ticks follow the text of the square, no longer its position.
 - Stricter than before, and today's catalogue passes: unknown keys in quiz, facts, missions, suitcase and `good_to_know`; `months` that is not a list; an `id` of the suitcase used twice; a night warmer than the day.
 - New note "nobody sees it now": five lines of `good_to_know` speak of months without routes (Albania 2, Iceland 2, Norway 4, Morocco 2, Japan 10).
 

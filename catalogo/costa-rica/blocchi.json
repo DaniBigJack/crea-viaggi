@@ -473,6 +473,7 @@
       "art": "ponti",
       "chapter": "mistico",
       "level": "researched",
+      "book_ahead": true,
       "sources": [
         "https://misticopark.com/tours/self-guided-hanging-bridges/",
         "https://misticopark.com/faq/"
@@ -557,7 +558,9 @@
       "art": "celeste",
       "chapter": "rio-celeste",
       "level": "researched",
+      "book_ahead": true,
       "sources": [
+        "https://www.sinac.go.cr/es/ac/acat/pnvt/paginas/default.aspx",
         "https://www.visitcostarica.com/where-to-go/protected-areas/tenorio-volcano-national-park",
         "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
         "https://en.wikipedia.org/wiki/Celeste_River"

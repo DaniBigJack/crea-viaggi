@@ -441,13 +441,7 @@
       ],
       "text": "A maggio e giugno le cascate sono al massimo, ma le strade più alte possono essere ancora chiuse per neve: Aurlandsfjellet, Trollstigen, Strynefjellet e Saudafjellet."
     },
-    {
-      "months": [
-        7,
-        8
-      ],
-      "text": "Luglio e agosto sono i mesi più affollati: Preikestolen, Flåm e Geiranger si vivono meglio la mattina presto. Battelli, treno e alberghi vanno prenotati per tempo."
-    },
+    { "months": [7, 8], "text": "Luglio e agosto sono i mesi più affollati: i posti più famosi si vivono meglio la mattina presto. Battelli, treno e alberghi vanno prenotati per tempo." },
     {
       "months": [
         9,
@@ -455,34 +449,7 @@
       ],
       "text": "A settembre le strade di montagna possono chiudere con la prima neve e molti orari estivi finiscono. Controllare sempre lo stato delle strade."
     },
-    {
-      "months": [
-        11,
-        12,
-        1,
-        2,
-        3,
-        4
-      ],
-      "text": "Le strade panoramiche più alte sono chiuse e molti sentieri hanno neve e ghiaccio: è un viaggio diverso da questo."
-    },
-    {
-      "months": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12
-      ],
-      "text": "Il traghetto Geiranger-Hellesylt è sospeso dal 4 settembre 2026, fino a nuovo avviso. Il fiordo si vede con i battelli turistici."
-    }
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["no-geirangerfjord", "no-flydalsjuvet", "no-ornesvingen"], "text": "Il traghetto Geiranger-Hellesylt è sospeso dal 4 settembre 2026, fino a nuovo avviso. Il fiordo si vede con i battelli turistici." }
   ],
   "packing": [
     [
@@ -490,21 +457,9 @@
       "Giacca impermeabile",
       "Nella zona di Bergen piove spesso, anche d'estate"
     ],
-    [
-      "scarpe",
-      "Scarpe da trekking",
-      "Preikestolen, Rampestreken e sentieri bagnati"
-    ],
-    [
-      "strati",
-      "Pile e strati caldi",
-      "Sui passi fa freddo anche a luglio"
-    ],
-    [
-      "berretto",
-      "Berretto e guanti leggeri",
-      "Per i battelli e i ghiacciai"
-    ],
+    ["scarpe", "Scarpe da trekking", "Per i sentieri, spesso bagnati"],
+    ["strati", "Pile e strati caldi", "In alto fa freddo anche a luglio"],
+    ["berretto", "Berretto e guanti leggeri", "Per il vento, sui battelli e in alto"],
     [
       "zaino",
       "Zaino con copertura antipioggia",
@@ -515,11 +470,7 @@
       "Borraccia",
       "L'acqua del rubinetto è buona ovunque"
     ],
-    [
-      "mascherina",
-      "Mascherina per dormire",
-      "A giugno e luglio non fa mai buio del tutto"
-    ],
+    ["mascherina", "Mascherina per dormire", "Le notti sono corte, e a giugno e luglio non fa mai buio del tutto", {"months": [5, 6, 7, 8]}],
     [
       "costume",
       "Costume e asciugamano",

@@ -365,7 +365,9 @@
       "art": "riolite",
       "chapter": "landmannalaugar",
       "level": "researched",
+      "book_ahead": true,
       "sources": [
+        "https://guidetoiceland.is/travel-iceland/drive/landmannalaugar",
         "https://www.ust.is/english/visiting-iceland/protected-areas/south/fjallabak-nature-reserve/landmannalaugar/faq/",
         "https://parka.is/parking/landmannalaugar/",
         "https://www.fi.is/en/hiking-trails/landmannalaugar",
