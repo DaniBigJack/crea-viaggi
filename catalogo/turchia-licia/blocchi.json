@@ -1,0 +1,1049 @@
+{
+  "format": 2,
+  "blocks": [
+    {
+      "id": "tr-kaleici",
+      "destination": "turchia-licia",
+      "base": "antalya",
+      "name": "Kaleiçi, la città vecchia",
+      "category": "citta",
+      "ll": [
+        36.884,
+        30.7045
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "text": "Dentro le mura a ferro di cavallo stanno le case con i tetti di tegole, le bouganville e gli aranci amari. I vicoli salgono dal porto antico, che oggi è pieno di barche. Si passa dal minareto scanalato, Yivli Minare, e si arriva alla torre Hıdırlık, alta 14 metri, sul bordo della scogliera. Al tramonto si vede tutto il golfo.",
+      "level": "researched",
+      "sources": [
+        "https://antalya.ktb.gov.tr/TR-67575/kaleici.html",
+        "https://turkeytravelplanner.com/go/med/Antalya/sights/kaleici.html",
+        "https://turkeytravelplanner.com/go/med/Antalya/sights/hidirlik.html"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "kaleici",
+      "chapter": "kaleici"
+    },
+    {
+      "id": "tr-porta-adriano",
+      "destination": "turchia-licia",
+      "base": "antalya",
+      "name": "La porta di Adriano",
+      "category": "storia",
+      "ll": [
+        36.8853,
+        30.7085
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "text": "Tre archi romani nelle mura della città vecchia, con il nome dell'imperatore Adriano, che visitò Antalya nel 130. In turco si chiama Üç Kapılar, le tre porte. Da una parte c'è il viale moderno con i negozi, dall'altra cominciano i vicoli di Kaleiçi: è il modo più bello di entrarci.",
+      "level": "researched",
+      "sources": [
+        "https://antalya.ktb.gov.tr/TR-67575/kaleici.html",
+        "https://turkeytravelplanner.com/go/med/Antalya/sights/hadrian_gate.html"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "porta-adriano",
+      "chapter": "porta-adriano"
+    },
+    {
+      "id": "tr-duden",
+      "destination": "turchia-licia",
+      "base": "antalya",
+      "name": "La cascata di Düden, dritta nel mare",
+      "category": "natura",
+      "ll": [
+        36.8513,
+        30.7835
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "warning": "C'è anche una cascata di Düden più a monte, da un'altra parte della città: questa è quella di Lara, sul mare.",
+      "text": "Il fiume Düden attraversa la città e finisce con un salto di 40 metri, direttamente nel mare. Si guarda dal parco sulla scogliera, il Gençlik Parkı, dove ci sono caffè e tavoli all'ombra. Con il sole, a volte, nello spruzzo compare l'arcobaleno. È a circa 8 km dal centro e ci si arriva con l'autobus di città.",
+      "level": "researched",
+      "sources": [
+        "https://turkeytravelplanner.com/lower-duden-waterfall-antalya/",
+        "https://lycian-way.com/transport/place/kaleici/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "duden",
+      "chapter": "duden"
+    },
+    {
+      "id": "tr-phaselis",
+      "destination": "turchia-licia",
+      "base": "antalya",
+      "name": "Phaselis, la città dei tre porti",
+      "category": "storia",
+      "ll": [
+        36.5236,
+        30.5522
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 3,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 10,
+      "cost_note": "10 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:00",
+        "14:00"
+      ],
+      "warning": "Dal 1° novembre al 1° maggio chiude alle 17, con ultimo biglietto alle 16:30. Sulle spiagge non ci sono docce né cabine.",
+      "text": "Una città fondata, si racconta, da gente di Rodi intorno al 690 avanti Cristo, su una penisola con tre porti naturali. La strada antica unisce il porto centrale a quello a sud, tra le terme, le piazze e un teatro per 1500 persone che guarda i monti. Poi si fa il bagno, tra i pini e le rovine.",
+      "level": "researched",
+      "sources": [
+        "https://turkishmuseums.com/museum/detail/1970-antalya-myra-archaeological-site/1970/4",
+        "https://muze.gov.tr/muze-detay?SectionId=PHS01&DistId=PHS",
+        "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
+        "https://turkeytravelplanner.com/go/med/phaselis/index.html"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "phaselis",
+      "chapter": "phaselis"
+    },
+    {
+      "id": "tr-olympos",
+      "destination": "turchia-licia",
+      "base": "cirali",
+      "name": "Olympos, le rovine nel bosco",
+      "category": "storia",
+      "ll": [
+        36.3967,
+        30.4733
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 10,
+      "cost_note": "10 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:00",
+        "14:00"
+      ],
+      "warning": "Dal 1° novembre al 1° maggio chiude alle 17, con ultimo biglietto alle 16:30. Ad Olympos non c'è un bancomat: si portano contanti.",
+      "text": "Una città antica nascosta tra gli alberi, lungo un piccolo fiume che arriva in spiaggia. Era una delle sei grandi della Lega licia e per un periodo fu un covo di pirati. Si cammina tra tombe, terme, chiese e i resti di un grande tempio, senza fretta. Da Çıralı ci si arriva a piedi lungo il mare, in un quarto d'ora.",
+      "level": "researched",
+      "sources": [
+        "https://muze.gov.tr/muze-detay?SectionId=OLY01&DistId=OLY",
+        "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
+        "https://www.turkishmuseums.com/museum/detail/1967-antalya-olympos-oren-yeri/1967/1",
+        "https://turkeytravelplanner.com/go/med/olimpos/cirali.html",
+        "https://turkeytravelplanner.com/go/med/olimpos/index.html",
+        "https://www.fethiyetours.com/best-of-fethiye/tlos-ancient-city/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "olympos",
+      "chapter": "olympos"
+    },
+    {
+      "id": "tr-yanartas",
+      "destination": "turchia-licia",
+      "base": "cirali",
+      "name": "Yanartaş, le fiamme che non si spengono",
+      "category": "natura",
+      "ll": [
+        36.4317,
+        30.4556
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 8.5,
+      "cost_note": "475 lire a dicembre 2026 per gli stranieri, circa 8,50 €. Il prezzo sale ogni anno.",
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "warning": "Il sentiero è di pietre, ripido e senza luci: la sera serve una torcia a testa e scarpe chiuse. Alle fiamme non c'è acqua: si riempie la borraccia alla biglietteria. Ci si va in gruppo, mai da soli al buio.",
+      "walk": {
+        "km": 6,
+        "up_m": null,
+        "hours": 1.5
+      },
+      "text": "Sul fianco del monte una decina di fiamme esce dalla roccia nuda. Le accende un gas, il metano, che sale da sottoterra da migliaia di anni. Per gli antichi era il respiro della Chimera, il mostro ucciso da Bellerofonte sul cavallo alato, e i marinai le usavano come faro. Con il buio sono più belle.",
+      "level": "researched",
+      "sources": [
+        "https://turkeytravelplanner.com/go/med/olimpos/chimera.html",
+        "https://lycian-way.com/sections/",
+        "https://www.turkishmuseums.com/museum/detail/1967-antalya-olympos-oren-yeri/1967/1",
+        "https://www.fethiyetours.com/best-of-fethiye/tlos-ancient-city/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "yanartas",
+      "chapter": "yanartas"
+    },
+    {
+      "id": "tr-kas",
+      "destination": "turchia-licia",
+      "base": "kas",
+      "name": "Kaş, il paese sotto la montagna",
+      "category": "citta",
+      "ll": [
+        36.1997,
+        29.6399
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "text": "Un porto di pescatori diventato paese di vacanza, con una parete di montagna dietro e il mare davanti. In Uzun Çarşı, tra le botteghe, c'è un sarcofago licio del quarto secolo avanti Cristo: la gente lo chiama la Tomba del Re. Ha teste di leone sul coperchio e otto righe scritte che nessuno ha ancora capito.",
+      "level": "researched",
+      "sources": [
+        "https://antalya.ktb.gov.tr/TR-312262/antiphellos-kas.html",
+        "https://turkeytravelplanner.com/go/med/kas/index.html"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "kas",
+      "chapter": "kas"
+    },
+    {
+      "id": "tr-kaputas",
+      "destination": "turchia-licia",
+      "base": "kas",
+      "name": "Kaputaş, la spiaggia nella gola",
+      "category": "mare",
+      "ll": [
+        36.229,
+        29.4491
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 2,
+      "cost_eur": null,
+      "cost_note": "C'è un ingresso da pagare, ma il prezzo non è stato trovato. Il minibus costa 90 lire a tratta (novembre 2026), circa 1,60 €.",
+      "optional": false,
+      "weather": true,
+      "warning": "Con le onde alte non si entra in acqua. C'è poca ombra: meglio il mattino.",
+      "text": "Una piccola spiaggia di sabbia dove una gola stretta arriva al mare, tra due pareti di roccia. L'acqua è di un turchese acceso. Si scende dalla strada costiera con una scala lunga e ripida, che al ritorno si sente nelle gambe. Il minibus tra Kaş e Kalkan ferma proprio sopra.",
+      "level": "researched",
+      "sources": [
+        "https://www.fethiyetours.com/tour/kas-kalkan-patara-tour-from-fethiye/",
+        "https://lycian-way.com/transport/place/kas/",
+        "https://www.ktb.gov.tr/EN-36176/where-to-visit.html"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "kaputas",
+      "chapter": "kaputas"
+    },
+    {
+      "id": "tr-patara",
+      "destination": "turchia-licia",
+      "base": "kas",
+      "name": "Patara, la capitale dei Lici",
+      "category": "storia",
+      "ll": [
+        36.2603,
+        29.3143
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 2.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 15,
+      "cost_note": "15 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:30",
+        "14:00"
+      ],
+      "warning": "Dal 1° novembre al 1° maggio chiude alle 17, con ultimo biglietto alle 16:30. C'è pochissima ombra: acqua e cappello.",
+      "text": "Era il porto e la capitale della Lega licia. Il teatro ha 34 file e ci stavano 5000 persone; la via del porto, larga 12 metri, è tra le meglio conservate dell'Anatolia. C'è anche la base di un faro fatto costruire da Nerone nel 64, per la sicurezza dei marinai. Qui, si dice, nacque san Nicola.",
+      "level": "researched",
+      "sources": [
+        "https://www.turkishmuseums.com/museum/detail/1968-antalya-patara/1968/4",
+        "https://muze.gov.tr/muze-detay?SectionId=PTR01&DistId=PTR",
+        "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
+        "https://turkeytravelplanner.com/go/med/Patara/index.html"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "patara",
+      "chapter": "patara"
+    },
+    {
+      "id": "tr-simena",
+      "destination": "turchia-licia",
+      "base": "kas",
+      "name": "Simena, il castello di Kaleköy",
+      "category": "storia",
+      "ll": [
+        36.1904,
+        29.8616
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 1.5,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 4,
+      "cost_note": "4 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:30",
+        "15:00"
+      ],
+      "warning": "Il sentiero è di pietre e quasi senza ombra: scarpe chiuse. Da Kaş a Üçağız non c'è un minibus diretto: serve un taxi, oppure la gita in barca, che si ferma già qui.",
+      "text": "Un villaggio senza strade per le auto, sotto un piccolo castello. Dentro le mura c'è un teatro scavato nella roccia, con sette file per circa 300 persone. Intorno ci sono sarcofagi lici e tombe scavate nella roccia. Da Üçağız ci si arriva in barca, in un quarto d'ora, oppure per strada e poi con dieci minuti a piedi.",
+      "level": "researched",
+      "sources": [
+        "https://www.turkishmuseums.com/museum/detail/1972-antalya-simena-archeological-site/1972/4",
+        "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
+        "https://kekovaboattour.com/questions/can-you-reach-kalekoy-by-land/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "simena",
+      "chapter": "simena"
+    },
+    {
+      "id": "tr-san-nicola",
+      "destination": "turchia-licia",
+      "base": "kas",
+      "name": "La chiesa di san Nicola a Demre",
+      "category": "storia",
+      "ll": [
+        36.2447,
+        29.9854
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 17,
+      "cost_note": "17 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:30",
+        "15:30"
+      ],
+      "text": "L'uomo da cui è nato Babbo Natale era Nicola, vescovo di Myra, qui accanto. La chiesa a lui dedicata è bizantina, con affreschi e pavimenti di marmo intarsiato. Nel 1087 dei mercanti di Bari aprirono la tomba e portarono via le ossa: per questo oggi il santo è a Bari.",
+      "level": "researched",
+      "sources": [
+        "https://www.turkishmuseums.com/museum/detail/1956-antalya-st-nicholas-memorial-museum/1956/4",
+        "https://muze.gov.tr/muze-detay?SectionId=STN01&DistId=STN",
+        "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
+        "https://kekovaboattour.com/things-to-do-in-demre/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "san-nicola",
+      "chapter": "san-nicola"
+    },
+    {
+      "id": "tr-tombe-fethiye",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "La tomba di Aminta",
+      "category": "storia",
+      "ll": [
+        36.6191,
+        29.1156
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 2,
+      "wild": 1,
+      "cost_eur": 3,
+      "cost_note": "3 €, da pagare in lire al cambio del giorno.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:30",
+        "15:30"
+      ],
+      "warning": "I gradini sono ripidi, scivolosi quando sono umidi, e in alto non c'è ombra. D'estate apre di solito dalle 8:30 alle 20, con ultimo ingresso verso le 19:30; d'inverno chiude prima, a un'ora che va controllata.",
+      "text": "Sopra i tetti di Fethiye una facciata di tempio esce dalla montagna, con le sue colonne: non è costruita, è scolpita nella roccia. Una scritta in greco dice «di Aminta, figlio di Ermapia». Si sale con più di cento gradini e si può entrare. Nel tardo pomeriggio il sole la illumina, e sotto c'è tutta la baia.",
+      "level": "researched",
+      "sources": [
+        "https://www.fethiyetours.com/best-of-fethiye/amyntas-rock-tombs/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "tombe-fethiye",
+      "chapter": "tombe-fethiye"
+    },
+    {
+      "id": "tr-paspatur",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "Paspatur, il vecchio bazar di Fethiye",
+      "category": "citta",
+      "ll": [
+        36.622,
+        29.1079
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "text": "Pochi vicoli di pietra in ombra: uno dei rari pezzi della Fethiye di prima del terremoto del 1957. Ci sono la via degli ombrelli, un hamam del Cinquecento ancora in funzione e una fontana: chi beve, dice la leggenda, troverà sempre un motivo per tornare. Poi si scende al porto, tra barche e ristoranti di pesce.",
+      "level": "researched",
+      "sources": [
+        "https://www.fethiyetours.com/best-of-fethiye/old-town/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "paspatur",
+      "chapter": "paspatur"
+    },
+    {
+      "id": "tr-kayakoy",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "Kayaköy, il villaggio vuoto",
+      "category": "storia",
+      "ll": [
+        36.5748,
+        29.0863
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 2,
+      "difficulty": 2,
+      "wild": 2,
+      "cost_eur": 3,
+      "cost_note": "3 €, solo in contanti e in lire, al cambio del giorno.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "15:00"
+      ],
+      "warning": "Le due chiese sono chiuse per sicurezza: si guardano da fuori. Attenzione ai muri instabili e alle cisterne aperte al livello del terreno. È vietato fumare. Dopo la biglietteria non si trova da bere.",
+      "text": "Centinaia di case di pietra senza tetto salgono sulla collina. Si chiamava Levissi e ci vivevano greci ortodossi, fino allo scambio di popolazioni del 1923: dovettero partire tutti. Le case furono costruite in modo che nessuna togliesse luce o vista a un'altra. Sugli intonaci resta un po' di azzurro.",
+      "level": "researched",
+      "sources": [
+        "https://www.turkishmuseums.com/museum/detail/2187-mugla-kayakoy-archaeological-site/2187/4",
+        "https://www.fethiyetours.com/best-of-fethiye/kayakoy-ghost-town/",
+        "https://lycian-way.com/transport/route/fethiye/kayakoy/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "kayakoy",
+      "chapter": "kayakoy"
+    },
+    {
+      "id": "tr-oludeniz",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "Ölüdeniz, la laguna blu",
+      "category": "mare",
+      "ll": [
+        36.5463,
+        29.115
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 4,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 2.7,
+      "cost_note": "150 lire a piedi per la laguna (Kumburnu), circa 2,70 €, a dicembre 2026. La spiaggia di Belcekız è gratuita.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "08:30",
+        "15:00"
+      ],
+      "warning": "A Belcekız il fondo scende in fretta e ci possono essere onde: chi nuota poco sta nella laguna. C'è poca ombra naturale.",
+      "text": "Una lingua di sabbia chiude una laguna calma e bassa, dentro un parco naturale, con i monti coperti di pini tutto intorno. Accanto c'è Belcekız, la spiaggia aperta e gratuita, dove per tutto il giorno atterrano i parapendii partiti dal monte Babadağ. A maggio l'acqua è ancora fresca, a settembre è calda.",
+      "level": "researched",
+      "sources": [
+        "https://www.fethiyetours.com/best-of-fethiye/oludeniz-blue-lagoon/",
+        "https://lycian-way.com/transport/route/fethiye/oludeniz/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "oludeniz",
+      "chapter": "oludeniz"
+    },
+    {
+      "id": "tr-xanthos",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "Xanthos, la capitale sulle colline",
+      "category": "storia",
+      "ll": [
+        36.3566,
+        29.3185
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 1.5,
+      "difficulty": 2,
+      "wild": 2,
+      "cost_eur": 3,
+      "cost_note": "3 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:30",
+        "15:00"
+      ],
+      "warning": "Dal 1° novembre al 1° maggio chiude alle 17. C'è poca ombra.",
+      "text": "Era il centro della Lega licia, su due colline sopra la pianura. Accanto al teatro stanno le tombe a pilastro: la più famosa, delle Arpie, e una scritta in licio e in greco. Quando arrivarono i Persiani, nel sesto secolo avanti Cristo, i suoi abitanti resistettero a lungo prima di cedere. È patrimonio dell'Unesco con Letoon.",
+      "level": "researched",
+      "sources": [
+        "https://www.turkishmuseums.com/museum/detail/1975-antalya-xanthos-archeological-site/1975/4",
+        "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
+        "https://lycian-way.com/sections/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "xanthos",
+      "chapter": "xanthos"
+    },
+    {
+      "id": "tr-letoon",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "Letoon, i templi nell'acqua",
+      "category": "storia",
+      "ll": [
+        36.3323,
+        29.289
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 3,
+      "cost_note": "3 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:30",
+        "15:30"
+      ],
+      "warning": "Il minibus ferma a Kumluova, a circa un chilometro.",
+      "text": "Il santuario di tutti i Lici, con tre templi uno accanto all'altro: per Leto e per i suoi figli, Artemide e Apollo. La grande fontana della sorgente sacra è ancora in parte sott'acqua. Qui è stata trovata una pietra scritta in tre lingue, licio, greco e aramaico. Poco lontano c'è un teatro ben conservato.",
+      "level": "researched",
+      "sources": [
+        "https://www.turkishmuseums.com/museum/detail/2190-mugla-letoon-archaeological-site/2190/4",
+        "https://lycian-way.com/sections/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "letoon",
+      "chapter": "letoon"
+    },
+    {
+      "id": "tr-porto-antalya",
+      "destination": "turchia-licia",
+      "base": "antalya",
+      "name": "Il porto antico di Antalya",
+      "category": "mare",
+      "ll": [
+        36.8842,
+        30.7021
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "text": "Antalya è nata per questo porto, chiuso tra le mura e la scogliera. I Romani lo ingrandirono, e per secoli da qui è passato tutto. Oggi ci sono yacht e barche di legno, i caicchi, con i caffè tutto intorno. È il posto giusto per un tè la prima sera, senza programma.",
+      "level": "researched",
+      "sources": [
+        "https://antalya.ktb.gov.tr/TR-67575/kaleici.html",
+        "https://turkeytravelplanner.com/go/med/Antalya/sights/harbor.html"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "porto-antalya",
+      "chapter": "porto-antalya"
+    },
+    {
+      "id": "tr-cirali-spiaggia",
+      "destination": "turchia-licia",
+      "base": "cirali",
+      "name": "La spiaggia di Çıralı",
+      "category": "mare",
+      "ll": [
+        36.409,
+        30.48
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "open": [
+        "08:00",
+        "17:00"
+      ],
+      "warning": "Dal 1° maggio a fine settembre la spiaggia è chiusa di notte, di solito dalle 20 alle 8: l'orario giusto è sul cartello. Niente torce sulla sabbia e niente fuochi, non si toccano i nidi. Le multe sono altissime.",
+      "text": "Circa tre chilometri di spiaggia tra i monti e il mare, dietro un villaggio di giardini e pensioni dove ci si muove in bicicletta. Qui le tartarughe Caretta caretta depongono le uova: dal 1994 i volontari proteggono i nidi. Le mattine d'estate aprono quelli già lasciati dai piccoli, e a volte si può guardare.",
+      "level": "researched",
+      "sources": [
+        "https://lycian-way.com/plan/",
+        "https://turkeytravelplanner.com/go/med/olimpos/cirali.html",
+        "https://turkeytravelplanner.com/go/med/olimpos/index.html"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "cirali-spiaggia",
+      "chapter": "cirali-spiaggia"
+    },
+    {
+      "id": "tr-kekova",
+      "destination": "turchia-licia",
+      "base": "kas",
+      "name": "Kekova in barca, sopra la città sommersa",
+      "category": "mare",
+      "ll": [
+        36.1824,
+        29.8775
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 8.75,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 45,
+      "cost_note": "2.500 lire nel 2026, circa 45 €, con il pulmino da Kaş, il pranzo e l'ingresso al castello. Altre barche costano da 2.000 a 2.500 lire. I prezzi del 2027 non sono ancora usciti.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "09:30",
+        "09:30"
+      ],
+      "warning": "Sopra la città sommersa è vietato nuotare e fermarsi. Con vento o mare mosso la barca non parte. Ad aprile e all'inizio di maggio l'acqua è ancora fredda, circa 19 gradi.",
+      "pickup": true,
+      "book_ahead": true,
+      "text": "La mattina un pulmino porta da Kaş a Üçağız, dove aspetta la barca. Lungo l'isola di Kekova si passa piano sopra muri, scale e moli di una città licia scesa in mare con i terremoti. Poi baie per nuotare, il pranzo a bordo e una sosta a Kaleköy, l'antica Simena: case, sarcofagi e un castello in cima.",
+      "level": "researched",
+      "sources": [
+        "https://www.kasturlari.com/kas-kekova-tekne-turu/",
+        "https://kekovaboattour.com/kekova-boat-tour-prices/",
+        "https://kekovaboattour.com/weather/",
+        "https://www.turkishmuseums.com/museum/detail/1972-antalya-simena-archeological-site/1972/4"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "kekova",
+      "chapter": "kekova"
+    },
+    {
+      "id": "tr-myra",
+      "destination": "turchia-licia",
+      "base": "kas",
+      "name": "Myra, le tombe nella parete",
+      "category": "storia",
+      "ll": [
+        36.2587,
+        29.9852
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 13,
+      "cost_note": "13 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:30",
+        "15:00"
+      ],
+      "warning": "Dal 1° novembre al 1° maggio chiude alle 17. Ci sono restauri in corso: qualche parte può essere chiusa. Non c'è ombra.",
+      "text": "Una parete di roccia piena di tombe licie, scavate una sopra l'altra come facciate di case di legno. Alcune hanno ancora le figure scolpite del morto e della sua famiglia. Accanto c'è un grande teatro romano. Gran parte della città è ancora sotto la terra portata dal fiume.",
+      "level": "researched",
+      "sources": [
+        "https://www.turkishmuseums.com/museum/detail/1966-antalya-myra-archaeological-site/1966/4",
+        "https://muze.gov.tr/muze-detay?SectionId=MYR01&DistId=MYR",
+        "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
+        "https://kekovaboattour.com/things-to-do-in-demre/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "myra",
+      "chapter": "myra"
+    },
+    {
+      "id": "tr-babadag",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "In funivia sul Babadağ",
+      "category": "panorama",
+      "ll": [
+        36.5614,
+        29.1305
+      ],
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 17,
+      "cost_note": "950 lire andata e ritorno a dicembre 2026, circa 17 €. Se le stazioni alte sono chiuse il prezzo resta uguale.",
+      "optional": true,
+      "alternative": "Restare sulla spiaggia di Belcekız a guardare i parapendii che atterrano: non costa niente.",
+      "weather": true,
+      "open": [
+        "11:00",
+        "16:30"
+      ],
+      "warning": "Si ferma con vento forte, fulmini o nebbia. Prima di comprare il biglietto si chiede quali stazioni sono aperte. Serve una giacca.",
+      "text": "Un quarto d'ora di funivia sopra la pineta. Da giugno a ottobre si arriva a 1700 metri, dove i parapendii corrono e si buttano nel vuoto, con la laguna di Ölüdeniz piccola in basso. Negli altri mesi ci si ferma alla stazione di 1200 metri, che ha già una bella vista. In cima fa anche 10 o 15 gradi in meno.",
+      "level": "researched",
+      "sources": [
+        "https://www.fethiyetours.com/best-of-fethiye/babadag-cable-car/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "babadag",
+      "chapter": "babadag"
+    },
+    {
+      "id": "tr-patara-spiaggia",
+      "destination": "turchia-licia",
+      "base": "kas",
+      "name": "La spiaggia di Patara",
+      "category": "mare",
+      "ll": [
+        36.252,
+        29.309
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": null,
+      "cost_note": "Si arriva passando dalle rovine. Se il biglietto del sito, 15 €, serva anche per la sola spiaggia non è stato trovato scritto.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "08:30",
+        "16:00"
+      ],
+      "warning": "Dal 1° maggio a fine settembre la spiaggia è chiusa di notte, di solito dalle 20 alle 8. C'è poca ombra. Con il vento la sabbia vola e ci sono onde.",
+      "text": "Una striscia di sabbia larga e lunghissima, con le dune alle spalle e nessun albergo: qui non si può costruire, perché dietro ci sono le rovine. Anche nei giorni pieni basta camminare un po' per restare quasi soli. Le tartarughe Caretta caretta vengono a deporre le uova.",
+      "level": "researched",
+      "sources": [
+        "https://turkeytravelplanner.com/go/med/Patara/index.html",
+        "https://lycian-way.com/plan/",
+        "https://lycian-way.com/transport/route/patara/kas/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "patara-spiaggia",
+      "chapter": "patara-spiaggia"
+    },
+    {
+      "id": "tr-saklikent",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "La gola di Saklıkent",
+      "category": "natura",
+      "ll": [
+        36.4738,
+        29.4009
+      ],
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duration_h": 2.5,
+      "difficulty": 3,
+      "wild": 3,
+      "cost_eur": 4.5,
+      "cost_note": "250 lire gli adulti e 125 gli studenti, a dicembre 2026: circa 4,50 €. Casco e scarpe da fiume si affittano a parte.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "09:00",
+        "15:00"
+      ],
+      "warning": "Dopo la pioggia l'acqua può salire all'improvviso e la gola chiude, anche d'estate; a maggio e a ottobre il tratto nel fiume può essere vietato. L'acqua è tra 5 e 8 gradi. Il casco è obbligatorio. Se la corrente sembra forte non si attraversa: la passerella basta già per la visita.",
+      "text": "Una spaccatura nella montagna, con pareti alte circa 300 metri che in certi punti distano solo due o quattro. Una passerella di legno corre sopra il torrente fino alle sorgenti. Chi vuole andare avanti attraversa a piedi l'acqua gelida, tenendosi a una corda, e poi cammina sul letto del fiume.",
+      "level": "researched",
+      "sources": [
+        "https://www.fethiyetours.com/best-of-fethiye/saklikent-gorge/",
+        "https://lycian-way.com/transport/place/fethiye/",
+        "https://lycian-way.com/transport/place/kas/"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "saklikent",
+      "chapter": "saklikent"
+    },
+    {
+      "id": "tr-tlos",
+      "destination": "turchia-licia",
+      "base": "fethiye",
+      "name": "Tlos e Saklıkent, in giornata con la guida",
+      "category": "storia",
+      "ll": [
+        36.5525,
+        29.4208
+      ],
+      "months": [
+        5,
+        6,
+        9,
+        10
+      ],
+      "duration_h": 8.75,
+      "difficulty": 2,
+      "wild": 3,
+      "cost_eur": 47.5,
+      "cost_note": "40 € la gita con pranzo e trasporto, più gli ingressi: 3 € a Tlos, solo in contanti e in lire, e circa 4,50 € a Saklıkent.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "08:30",
+        "08:30"
+      ],
+      "warning": "A Tlos ci sono precipizi senza ringhiera e poca ombra: scarpe con buona suola. A Tlos non arriva un minibus che si sia potuto verificare: senza gita serve un taxi.",
+      "guide": true,
+      "pickup": true,
+      "book_ahead": true,
+      "text": "Tlos è una delle città licie più antiche: una rupe piena di tombe, con in cima la casa fortificata di un signore ottomano, e sotto uno stadio, le terme e un teatro. I suoi abitanti consideravano Bellerofonte, l'eroe del cavallo alato, uno di loro. La gita comprende anche il pranzo alla cascata di Gizlikent e due ore nella gola di Saklıkent.",
+      "level": "researched",
+      "sources": [
+        "https://www.fethiyetours.com/tour/tlos-saklikent-gizlikent-tour/",
+        "https://www.fethiyetours.com/best-of-fethiye/tlos-ancient-city/",
+        "https://www.turkishmuseums.com/museum/detail/2194-mugla-tlos-archaeological-site/2194/4"
+      ],
+      "checked_at": "2026-12-25",
+      "photo": "tlos",
+      "chapter": "tlos"
+    }
+  ]
+}

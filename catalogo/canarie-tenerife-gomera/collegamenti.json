@@ -60,8 +60,10 @@
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
       "operator": "TITSA",
-      "text": "Con la tessera giornaliera. Linea 40, tutti i giorni. Dall'aeroporto la prima parte alle 6:30, poi ce n'è una ogni mezz'ora circa fino alle 21:40; verso l'aeroporto gli orari sono simili. Il giro intero dura 40 minuti: nel tempo c'è anche l'attesa.",
-      "warning": "Dopo le 21:40 c'è la 711 di notte: dall'aeroporto alle 23:00, 23:30, 0:05, 1:00, 1:35 e ancora fino alle 4:50. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "text": "Con la tessera giornaliera. Linea 40, tutti i giorni. Dall'aeroporto la prima parte alle 6:30, poi ce n'è una ogni mezz'ora circa fino alle 21:40. Verso l'aeroporto parte dalla stazione di Costa Adeje alle 5:30, poi dalle 7:00 alle 21:40, e passa a Los Cristianos qualche minuto dopo. Il giro intero dura 40 minuti: nel tempo c'è anche l'attesa.",
+      "warning": "Dopo le 21:40 c'è la 711 di notte: dall'aeroporto alle 23:00, 23:30, 0:05, 1:00, 1:35 e ancora fino alle 4:50. Verso l'aeroporto passa a Los Cristianos alle 22:20, 22:50, 23:25, 0:20, 0:55 e ancora fino alle 4:10, poi alle 6:05 e alle 6:35. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "runs": ["06:30", "21:40"],
+      "runs_back": ["05:30", "21:40"],
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-040",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-711"
@@ -93,8 +95,10 @@
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
       "operator": "TITSA",
-      "text": "Con la tessera giornaliera. Due autobus. La linea 10 va dall'aeroporto alla stazione di Santa Cruz in 55 minuti: ce n'è una ogni 40 minuti circa. Lì si sale sulla 15, che in un quarto d'ora è a La Laguna e passa ogni 10-15 minuti. Al ritorno si fa lo stesso giro al contrario.",
-      "warning": "L'ultima 10 parte dall'aeroporto alle 22:05. Dopo c'è la 711 di notte fino a Santa Cruz (22:40, 23:10, 23:45, 0:40), poi la 15: chi atterra tardi fa prima a dormire vicino all'aeroporto, o a prendere un taxi. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "text": "Con la tessera giornaliera. Due autobus. La linea 10 va dall'aeroporto alla stazione di Santa Cruz in 55 minuti: ce n'è una ogni 40 minuti circa, dalle 6:35 alle 22:05. Lì si sale sulla 15, che in un quarto d'ora è a La Laguna e passa ogni 10-15 minuti. Al ritorno si fa lo stesso giro al contrario.",
+      "warning": "L'ultima 10 parte dall'aeroporto alle 22:05. Dopo c'è la 711 di notte fino a Santa Cruz (22:40, 23:10, 23:45, 0:40), poi la 15: chi atterra tardi fa prima a dormire vicino all'aeroporto, o a prendere un taxi. Verso l'aeroporto l'ultima 10 lascia Santa Cruz alle 21:30, poi c'è la 711, dalle 22:10 alle 4:00. La prima 15 da La Laguna è alle 5:20 nei giorni feriali, alle 5:50 negli altri. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "runs": ["06:35", "22:05"],
+      "runs_back": ["05:50", "21:00"],
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-010",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-015",

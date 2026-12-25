@@ -58,6 +58,29 @@ Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, 
 
 **Searches with "Solo viaggi senza auto", June to September** (9,900 combinations of answers): 0% before both branches; 41.1% with the Tatra alone; 44.9% with the first version of these trips alone; 61.8% with both.
 
+## First and last ride, stops that can change, places without a car (25 December 2026)
+
+Four optional keys that the app already reads (mailbox, messages 64 and 65). Rules: `catalogo/FORMATO.md`, "First and last ride of the day" and "Stops that can change". **Online since 25 December 2026.**
+
+- `runs`, `runs_back` on a link. `null` = not known. The last hour is at most `26:59`: from 03:00 on `fuoriOrario()` speaks of the first ride of the morning. A route cannot have an `at` outside them.
+- `swappable` on a day. **`[]` = nothing can change here**, as `scambi.js` reads it; no key = nobody has looked, and the app guesses. `null` is refused, so that the two are never confused.
+- `car_free` on a block: `true` or `false`. With `false` the app never offers it without a car, even if a route without a car goes there.
+- `swappable` and `car_free` are not written anywhere yet: another branch does it. A note says when a stop is in the list but the app never changes it.
+
+**Hours written, from titsa.com, read on 25 December 2026** (lines 040, 010 and 711 have one timetable for every day, line 015 has three):
+
+| Link | `runs` | `runs_back` | Why |
+|---|---|---|---|
+| `es-bus-aeroporto-cristianos` | 06:30, 21:40 | 05:30, 21:40 | Line 040. Towards the airport the hours are those of the terminus in Costa Adeje: Los Cristianos is a few minutes later. Between 5:30 and 7:00 there is only the 711 (6:05, 6:35), written in the warning |
+| `es-bus-aeroporto-laguna` | 06:35, 22:05 | 05:50, 21:00 | Line 010: the 6:10 from the airport runs on weekdays only. The 22:05 is in Santa Cruz at 23:00, and a 015 leaves after that every day (23:30 on weekdays). Back: first 015 at 5:20 on weekdays, 5:50 on the other days; the last 010 leaves Santa Cruz at 21:30, so the 015 of 21:00, with a quarter of an hour for the change |
+
+The night line 711 stays in the two warnings, now in both directions.
+**Kraków airport train: no hours.** The airport's page sends to the site of Koleje Małopolskie, which this network does not open.
+
+**For the app chat:** 1. a first ride 25 minutes away (landing at 5:20, bus at 6:30) also gets "cercate un albergo": there it is enough to wait. 2. Message 65 says that with `swappable` the app no longer guesses from the words, but a stop that a text of the route calls by name still never changes, and the title still asks for the same category. It is the careful side, and `FORMATO.md` says it.
+
+**Checks**, with main `ee2c556` merged: `build.ps1` refuses nothing; `prova-valida` in three parts, 210 of 210 each (460 different cases, 52 new); `prova-componi` 188 of 188, `prova-voli` 154 of 154, `prova-pagine` 58 of 58, `prova-google` 34 of 34, `prova-abbina` 32 of 32, `prova-trasloco` 27 of 27, `prova-scambi` 27 of 27, `prova-costi` 18 of 18, `prova-vecchi` 4 of 4. The arrival day of `es-bus-sud` and `es-bus-nord` at 390x844: warning whole, no errors. Not checked: Windows PowerShell 5.1.
+
 ## Closing dates, the day before a holiday, prices of the north (25 December 2026)
 
 - **New keys** in the format and in the validator: `closed_dates` and `closed_days_months` on a place, `before` and `bases` on a period. The app wrote them first (mailbox 38 to 41). 403 test cases, 408 with the links.
@@ -805,6 +828,8 @@ In the four routes the button now appears for every answer tried. The six others
 
 **Second check, 25 December 2026, by the coordinating chat:** the five texts compared again with the pages of tenerifeon.es, webtenerife.co.uk and lagomera.travel: they agree. La Caldera is free and without booking for normal visitors (only groups book). The five photos looked at: right place, clear. The drawing `scogliere` (with puffins) became `falesie` in the Canaries (`es-los-gigantes`) and in New Zealand (4 places, their plates, 6 days).
 
+**New keys, 25 December 2026.** `car_free` `true` only on `es-rambla-castro` and `es-san-juan-rambla`: bus 363 leaves Puerto de la Cruz every half hour, also on Saturdays, Sundays and holidays (titsa.com). Without the key: `es-montana-amarilla` (bus 467 takes 35 minutes, double the drive, and then there is a walk), `es-la-caldera` (few runs go up there), `es-la-encantadora` (no bus read). `swappable` is on 26 days of the four routes with a car: most are `[]`, because the title or the `plan_b` speaks of the stop ("Il Drago e la lava" is the tree and Garachico). It replaces the table above: the stops that can really change are `es-puerto-de-la-cruz` (`es-sole-inverno`, day 4), `es-los-roques` and `es-vallehermoso` (`es-sentieri-due-isole`, days 5 and 6), `es-vallehermoso` and `es-agulo-abrante` (`es-due-isole-piano`, day 7). `es-montana-amarilla` has no stop to replace today: it waits for a new route.
+
 **Looked at and left out:** Agua García (Tacoronte: a very good one, easy forest path, bus 054 from La Laguna; only a free photo is missing), Chorros de Epina and El Socorro beach (no free photo), Adeje old town (photos only of painted walls), San Marcos beach (pollution, closed), El Bollullo (falling rocks, surf), Camino de las Pencas (closed), Casa del Vino (closed on Mondays).
 
 ## Mexico, Yucatán (`messico-yucatan`): online, 30 places and 4 trips
@@ -1047,3 +1072,61 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 13. When a flight does not fit, do not drop the main visit of a day only because a small stop of the same day still fits: with `is-sugandisey` (30 minutes) on `is-selvaggia` 2, a late landing loses `is-latrabjarg` instead of offering one more night. When this is done, `is-sugandisey` at 08:00 can go in. **Done on 24 December 2026.**
 
 Five smaller requests are in the section about New Zealand.
+
+## Turkish coast (`turchia-licia`): 25 places, two routes, book and games, ONLINE since 25 December 2026
+
+Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2026, last with "Publish Turkish coast".** Now routes, their airports and their number of days do not change: see `retired` in FORMATO.md.
+
+**Why:** a warm place with a low budget in May and June, where 20% of the searches find no trip. The app calculates **about 70 euros a day each for two people**, by bus and in simple pensions.
+
+**Ready:** 25 places with photo, 3 drafts, 16 rides, map, driving times, 12 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (25 chapters), games (32 questions, 27 facts, 31 missions, bingo). **The validator refuses nothing.**
+
+| Route | Days | Months | Nights |
+|---|---|---|---|
+| `tr-costa-licia` (the main one), with the variant `dalaman` for the flight home | 8 | May, June, September, October | Cirali 2, Kas 2, Fethiye 2, Antalya 1 |
+| `tr-cirali-e-antalya` | 5 | the same | Cirali 2, Antalya 2 |
+| Coast and stretches of the Lycian Way, **waits for a photo of `tr-cammino-kabak`** | 12 | May, October | Antalya 1, Cirali 3, Kas 3, Fethiye 3, Antalya 1 |
+
+- **Changed from the plan:** the 5 day route starts in Cirali and ends in Antalya. The other way round, a late landing lost the bus to Phaselis and an early flight home left Cirali at night. Its effort is 2, not 1: Olympos, Yanartas and Phaselis are effort 2.
+- July and August are out: too hot, rooms 40 to 60% dearer. No hire car (`public`).
+
+**Tests, 25 December 2026, before publishing, with main ee2c556 inside:** `prova-abbina`, `prova-componi`, `prova-costi`, `prova-voli` (all destinations, in four parts), `prova-pagine`, `prova-google`, `prova-trasloco`, `prova-vecchi`, `prova-scambi`: all green. Both trips looked at in 390 x 844. `prova-regole` needs the database emulator: not run. **Second check of the facts, the same day:** times and fares of the 16 rides and the ticket prices compared again with their pages: all the same. The overview chat had announced its own second check on `claude/turchia-controllo`, a branch that is not on the server: if it brings corrections, they go in as usual.
+
+**The 3 drafts miss only a photo:** `tr-teatro-kas` (in `waiting` on day 3 of the long route), `tr-mercato-fethiye`, `tr-cammino-kabak`. The 12 day walking route needs the last one. Its ride `tr-bus-fethiye-faralya` was taken out, because the validator refuses it: it is complete in commit c84a986, `collegamenti.json`. `tr-patara-spiaggia`, `tr-saklikent` and `tr-tlos` are ready since 25 December 2026, but in no route yet.
+
+**Book and games:** every chapter was written from pages opened again on 25 December 2026, the `sources` of its place, so `checked` is true. The page of the foreign ministry says not to drink tap water, lycian-way.com says that it is safe: we follow the ministry, and no game says otherwise.
+
+**Photos.** From Flickr and, for Patara beach, Saklikent and Tlos, from Unsplash. Licence read on the page of each photo, every picture looked at.
+- What worked: a web search on flickr.com in `extended` mode with the words "Some rights reserved", then the albums of the people found.
+- **Share freely:** Fredi Bach (Kas, Oludeniz, Olympos 2014: hundreds, many not looked at, albums 72157648483142217, 72157648889272842, 72157648496518939), Carole Raddato (ruins), Caleb Maclennan (Myra, Olympos), Jorge Franganillo (Fethiye, Kayakoy), Sharon Hahn Darlin (Fethiye). Serhan Sevim: some photos yes, some no.
+- About 290 photo pages opened. All rights reserved or NC: nearly every photographer on the first page of the tags likya, lycian, lycianway, kas, patara, kekova, tlos, letoon, demre, oludeniz, kayakoy, saklikentgorge, babadag, cirali. Do not open them again.
+- The Fethiye market photo of Sharon Hahn Darlin shows the **Friday** market: not used.
+- `kekova` is black and white with a coloured boat: the sarcophagus in the water is behind it. Change it if a better one is found.
+- **Unsplash works with the web reader** (25 December 2026: search pages `/s/photos/<words>` and photo pages; its robots.txt allows both, only `/photos/*/download` is shut), and the picture files come from images.unsplash.com, whose robots.txt allows everything. Still no `curl` on unsplash.com itself. Searched without success: kabak, faralya, butterfly valley, lycian way, likya yolu, antiphellos, theatre of Kas. Photo 9WJwL2AgXiA shows dried vegetables in Fethiye, but not which market: not used. HHsZb1pYUC4 says only "Turkey, Lycian Way", not which stretch: not used.
+- The three albums of Fredi Bach have only generic titles ("Kas 2014"), and show at most 50 photos each: no title names a missing place. The pictures themselves were not looked at one by one.
+
+**Not known, or weak**
+- Beds in Cirali: the weak point of the price. One hotel asks 170 euros (page without a year); the figure is 51.
+- Prices of `prices` and of the beds come from `strumenti/prezzi.json`, copied: the pages were read by the price chat, not here. The busy price is the normal one plus 50%, the middle of "40 to 60% more".
+- `tr-kaputas`: there is a fee, amount not found. `tr-teatro-kas`: no page speaks of a ticket or hours. `tr-patara-spiaggia`: not clear if the 15 euro ticket is needed for the beach alone.
+- `tr-olympos`: by road 37 minutes from Cirali, on foot along the beach a quarter of an hour. The app counts the road.
+- Day 5 of the long route: no luggage deposit was found at Xanthos; the plan B says it.
+- `tr-yanartas`: the length of the path comes from one page of 2022. `tr-tlos`: only a day trip with a guide, which also stops at Saklikent: **never `tr-saklikent` in the same route**. `tr-simena`: the boat of `tr-kekova` already stops there.
+- `tr-kekova`: 1 April to 30 October, prices of 2026. Prices of 2027 not out.
+- `tr-cammino-kabak`: only the winter times of the minibus were found, three a day.
+- Hours of the sites: the ministry gives them until 1 May 2027 (8-17 in Antalya province). `open` uses the shorter hours. Ride times are of November 2026: read them again in April.
+- Positions: approximate for Patara, its beach, Kaputas, the four of Antalya, the airport of Dalaman, bases.
+- Our estimates: length of visits, last start, the waiting added to the rides. The help for the pronunciation is ours, from the rules of turkeytravelplanner.com.
+- `before_min` and a bed near the airport: not known.
+
+**Holidays:** the feast of the sacrifice, 15 to 19 May 2027, has `avoid`. The dates of the religious feasts come from two pages of the same site (turkeytravelplanner.com): a second, independent page is still to be found. A web search on 25 December 2026 gave the same days from several Turkish newspapers, but none of those pages opens here (cnnturk.com, dunya.com, turkgun.com, officeholidays.com, vakithesaplama.diyanet.gov.tr are closed), so they are not among the sources. 19 May is a national holiday every year: after 2027 it needs its own line.
+
+**Decided:** Cirali stays in the 8 day route (two independent pages agree on the bus to Kas). The Antalya Museum stays out: closed at least until 1 May 2027. No boat trip to Kastellorizo in a route.
+
+**For the 12 day route:** https://lycian-way.com/route-changes/ and `/sections/` (length, climb, state of the signs, per stretch). On 5 December 2026 Adrasan-Cirali and Cirali-Tekirova were damaged. From May to October forests can close for fire risk. Kas-Limanagzi has a cliff: by boat, not on foot.
+
+**Sites opened for us, do not ask again:** batiantalyatur.com.tr, flickr, live.staticflickr.com, router.project-osrm.org, turkishmuseums.com, antalya/mugla/kvmgm/s3.ktb.gov.tr, lycian-way.com, cultureroutesinturkey.com, turkeytravelplanner.com (one page every 10 seconds; food, phrases, holidays, tips), kekovaboattour.com, fethiyetours.com, kasturlari.com, batinboat.com, unsplash.com. Closed: Wikipedia, Wikivoyage, timeanddate, the pages with bed prices. goturkiye.com answers 403 to programs and whc.unesco.org has a check against robots. One euro is 55 lira.
+
+**Asks other files:** nothing any more: `ktb.gov.tr` and `muze.gov.tr` are in `official_domains`, and the prefix `tr-` is in `prova-voli`.
+
+**Next:** 1. the second page for the feast (`vakithesaplama.diyanet.gov.tr`, the official calendar, has to be opened in the environment: asked, not answered yet); 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. the neighbour countries on the map (`strumenti/mappa-vicini.js`): Greek islands, not done.

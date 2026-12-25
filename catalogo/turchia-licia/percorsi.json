@@ -1,0 +1,340 @@
+{
+  "format": 2,
+  "routes": [
+    {
+      "id": "tr-costa-licia",
+      "name": "La costa licia in autobus",
+      "text": "Da Çıralı a Fethiye lungo la strada del mare, senza auto: rovine nel bosco, fiamme che escono dalla roccia, una barca sopra la città sommersa, il villaggio vuoto e la laguna blu. Autobus frequenti, pensioni semplici e bagni quasi ogni giorno.",
+      "photo": "oludeniz",
+      "months": [
+        5,
+        6,
+        9,
+        10
+      ],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "AYT",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per autobus e pensioni.",
+      "days": [
+        {
+          "title": "Arrivo e autobus per Çıralı",
+          "art": "arrivo",
+          "base": "cirali",
+          "kind": "arrival",
+          "plan_b": "L'ultimo minibus dal bivio al villaggio parte alle 17:40. Chi arriva più tardi chiede un taxi alla pensione, prima di partire.",
+          "stops": [
+            {
+              "link": "tr-bus-aeroporto-cirali",
+              "at": "12:00"
+            }
+          ]
+        },
+        {
+          "title": "Rovine nel bosco, mare e fuoco nella roccia",
+          "art": "fiamme",
+          "base": "cirali",
+          "plan_b": "Se il mare è mosso si resta tra le rovine, all'ombra degli alberi, e si gira il villaggio in bicicletta. Se piove, la salita alle fiamme si sposta: le pietre bagnate scivolano.",
+          "stops": [
+            {
+              "block": "tr-olympos",
+              "at": "09:00"
+            },
+            {
+              "block": "tr-cirali-spiaggia",
+              "at": "14:00"
+            },
+            {
+              "block": "tr-yanartas",
+              "at": "19:30"
+            }
+          ]
+        },
+        {
+          "title": "Lungo il mare fino a Kaş",
+          "art": "tartarughe",
+          "base": "kas",
+          "waiting": [
+            "tr-teatro-kas"
+          ],
+          "stops": [
+            {
+              "link": "tr-bus-cirali-kas",
+              "at": "09:00"
+            },
+            {
+              "block": "tr-kas",
+              "at": "17:00"
+            }
+          ]
+        },
+        {
+          "title": "In barca sopra la città sommersa",
+          "art": "kekova",
+          "base": "kas",
+          "plan_b": "Con vento o mare mosso la barca non parte. Si va in autobus a Demre, un'ora: lì ci sono le tombe di Myra e la chiesa di san Nicola.",
+          "stops": [
+            {
+              "block": "tr-kekova",
+              "at": "09:30"
+            }
+          ]
+        },
+        {
+          "title": "Xanthos e la tomba di Aminta",
+          "art": "tempio",
+          "base": "fethiye",
+          "plan_b": "Si viaggia con gli zaini, e un deposito a Xanthos non è stato trovato: si tengono leggeri, oppure si chiede in biglietteria. Con troppo caldo si salta Xanthos e si prende l'autobus diretto da Kaş a Fethiye, che parte dalla stazione alta.",
+          "stops": [
+            {
+              "link": "tr-bus-kas-kinik",
+              "at": "08:30"
+            },
+            {
+              "block": "tr-xanthos",
+              "at": "10:00"
+            },
+            {
+              "link": "tr-bus-fethiye-kinik",
+              "at": "12:00",
+              "back": true
+            },
+            {
+              "block": "tr-tombe-fethiye",
+              "at": "15:00"
+            },
+            {
+              "block": "tr-paspatur",
+              "at": "17:00"
+            }
+          ]
+        },
+        {
+          "title": "Il villaggio vuoto e la laguna blu",
+          "art": "laguna",
+          "base": "fethiye",
+          "plan_b": "Se il mare è mosso si fa il bagno nella laguna, che è riparata. Con vento forte la funivia si ferma: si guardano i parapendii dalla spiaggia. Se è martedì, al mattino c'è anche il grande mercato di Fethiye.",
+          "stops": [
+            {
+              "block": "tr-kayakoy",
+              "at": "09:00"
+            },
+            {
+              "block": "tr-oludeniz",
+              "at": "12:00"
+            },
+            {
+              "block": "tr-babadag",
+              "at": "16:30"
+            }
+          ]
+        },
+        {
+          "title": "Oltre le montagne, fino ad Antalya",
+          "art": "porto",
+          "base": "antalya",
+          "stops": [
+            {
+              "link": "tr-bus-fethiye-antalya",
+              "at": "09:00"
+            },
+            {
+              "block": "tr-porta-adriano",
+              "at": "16:00"
+            },
+            {
+              "block": "tr-kaleici",
+              "at": "16:45"
+            },
+            {
+              "block": "tr-porto-antalya",
+              "at": "19:00"
+            }
+          ]
+        },
+        {
+          "title": "La cascata nel mare e il volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "tr-duden",
+              "at": "09:00"
+            },
+            {
+              "link": "tr-tram-aeroporto-antalya",
+              "at": "11:30",
+              "back": true
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "dalaman",
+          "text": "Si riparte dall'aeroporto di Dalaman, a un'ora e mezza da Fethiye: niente Antalya, e un giorno in più per i templi di Letoon.",
+          "replace": [
+            7,
+            8
+          ],
+          "airport_out": "DLM",
+          "days": [
+            {
+              "title": "I templi nell'acqua",
+              "art": "rovine",
+              "base": "fethiye",
+              "plan_b": "Con troppo caldo si resta a Fethiye: il lungomare, il porto e il bazar sono tutti a piedi. Se è martedì si va al mercato.",
+              "stops": [
+                {
+                  "link": "tr-bus-fethiye-letoon",
+                  "at": "09:00"
+                },
+                {
+                  "block": "tr-letoon",
+                  "at": "10:30"
+                },
+                {
+                  "link": "tr-bus-fethiye-letoon",
+                  "at": "12:00",
+                  "back": true
+                }
+              ]
+            },
+            {
+              "title": "Autobus per Dalaman e volo",
+              "art": "rientro",
+              "base": null,
+              "kind": "departure",
+              "stops": [
+                {
+                  "link": "tr-bus-dalaman-fethiye",
+                  "at": "09:00",
+                  "back": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tr-cirali-e-antalya",
+      "name": "Çıralı e Antalya, con calma",
+      "text": "Cinque giorni al caldo con pochi spostamenti: prima il villaggio di Çıralı, con la lunga spiaggia, Olympos nel bosco e le fiamme di Yanartaş la sera. Poi la città vecchia di Antalya e un bagno tra le rovine di Phaselis.",
+      "photo": "cirali-spiaggia",
+      "months": [
+        5,
+        6,
+        9,
+        10
+      ],
+      "difficulty": 2,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "AYT",
+      "budget_day_eur": null,
+      "budget_note": "Costo al giorno da calcolare con preventivi veri per autobus e pensioni.",
+      "days": [
+        {
+          "title": "Arrivo e autobus per Çıralı",
+          "art": "arrivo",
+          "base": "cirali",
+          "kind": "arrival",
+          "plan_b": "L'ultimo minibus dal bivio al villaggio parte alle 17:40. Chi arriva più tardi chiede un taxi alla pensione, prima di partire.",
+          "stops": [
+            {
+              "link": "tr-bus-aeroporto-cirali",
+              "at": "12:00"
+            }
+          ]
+        },
+        {
+          "title": "Olympos nel bosco e le fiamme",
+          "art": "fiamme",
+          "base": "cirali",
+          "plan_b": "Il pomeriggio è libero, per un primo bagno. Se piove, la salita alle fiamme si sposta: le pietre bagnate scivolano.",
+          "stops": [
+            {
+              "block": "tr-olympos",
+              "at": "09:00"
+            },
+            {
+              "block": "tr-yanartas",
+              "at": "19:30"
+            }
+          ]
+        },
+        {
+          "title": "Una mattina al mare, poi Antalya",
+          "art": "tartarughe",
+          "base": "antalya",
+          "plan_b": "Se il mare è mosso si gira il villaggio in bicicletta, tra i giardini, oppure si parte prima per Antalya.",
+          "stops": [
+            {
+              "block": "tr-cirali-spiaggia",
+              "at": "08:30"
+            },
+            {
+              "link": "tr-bus-antalya-cirali",
+              "at": "13:00",
+              "back": true
+            },
+            {
+              "block": "tr-porta-adriano",
+              "at": "17:30"
+            },
+            {
+              "block": "tr-porto-antalya",
+              "at": "18:15"
+            }
+          ]
+        },
+        {
+          "title": "Phaselis, rovine e tre baie",
+          "art": "rovine",
+          "base": "antalya",
+          "plan_b": "Con il mare mosso Phaselis si visita lo stesso: la strada antica, le terme e il teatro sono tra i pini.",
+          "stops": [
+            {
+              "link": "tr-bus-antalya-phaselis",
+              "at": "08:30"
+            },
+            {
+              "block": "tr-phaselis",
+              "at": "10:30"
+            },
+            {
+              "link": "tr-bus-antalya-phaselis",
+              "at": "13:30",
+              "back": true
+            },
+            {
+              "block": "tr-kaleici",
+              "at": "17:30"
+            }
+          ]
+        },
+        {
+          "title": "La cascata nel mare e il volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "block": "tr-duden",
+              "at": "09:00"
+            },
+            {
+              "link": "tr-tram-aeroporto-antalya",
+              "at": "11:30",
+              "back": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
