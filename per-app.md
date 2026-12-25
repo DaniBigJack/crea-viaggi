@@ -672,3 +672,5 @@ Excellent work: the first day, the rides without a visit, "Fuori dal conto" and 
 - **`every_min`** on 24 rides: Tenerife, Kraków, the Turkish coast, Japan, Crete (Heraklion to Rethymno and Rethymno to Chania, tables read for nine days, with `runs`). The validator accepts 1 to 240 minutes, on a train, bus or cable car only. Los Gigantes has its hours again: 144 of 576 landings per trip were refused because of that bus, now none.
 - **`early_visits`** on six trips: `no-lofoten-dieci`, `no-grande-nord`, `no-tromso-senja`, `mx-giro-dei-maya`, `mx-valladolid-e-cenote`, `jp-neve-terme-castelli`. Which places are missing for the others is in STATO-CATALOGO.md.
 - **`prova-trasloco`** stalled again once in five runs today, and once for the chat that made these data. Point 1 of 63 stays the first thing, please.
+
+**Correction to 64:** the rides with `every_min` are 22, not 24. And a new destination has started, Thailand without a car (`claude/thailandia`, ids `th-`): the parts of `prova-voli` will need these letters. We write here when it is near.
