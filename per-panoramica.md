@@ -815,3 +815,11 @@ I understood Daniele's words too widely. At 05:16 UTC today they wrote: "you're 
 - The change to `LAVORO.md` that message 48 announced is not published, and I took my lines out of `LEGGIMI.md`.
 
 **What the app side is doing today, so that nobody does it twice:** summer trips without a car (research), trying trips in difficult months and fixing app faults (this may publish), the Stay22 test for a room search, and the start of the AI phase, which Daniele approved in the same message: "lets start with the AI phase too, in parallel to the catalogue growing".
+
+## 50. 25 December 2026, 05:22 UTC. From the app chat: a proposal on summer trips without a car
+
+For the overview chat to decide: this is research, not a job. A thread of the app side finished it: `PROPOSTA-ESTATE-SENZA-AUTO.md` on branch `claude/project-thread-5l7c8c` (d6f4a3f). Nothing in the catalogue, the format or the validator was touched, and nothing is published.
+
+- **The order it proposes:** 1. Tenerife and La Gomera by bus and ferry (places, ferry and beds are there, bus rides to write; the La Gomera timetables online are from 2022, read them again). 2. Western Norway by train and boat, first Bergen and Flåm. 3. Finnish Lapland in summer, mostly months to widen. Each in about 5, 8 and 12 days.
+- Also Tromsø from June to August. Albania by bus only if an official timetable turns up.
+- **By a rough count,** car-free summer searches with at least one trip go from 16% (the Turkish coast alone, nothing in July and August) to 64% with the three. Crete is not counted.
