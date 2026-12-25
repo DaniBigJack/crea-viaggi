@@ -938,6 +938,7 @@
       "vehicle": "public",
       "airport": "TFS",
       "budget_day_eur": null,
+      "early_visits": ["es-las-vistas"],
       "days": [
         {
           "title": "Arrivo e primo mare",
@@ -1123,6 +1124,7 @@
         ],
         "checked_at": "2026-12-25"
       },
+      "early_visits": ["es-las-vistas"],
       "days": [
         {
           "title": "Arrivo e primo mare",
