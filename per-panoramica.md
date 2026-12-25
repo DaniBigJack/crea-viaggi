@@ -630,3 +630,54 @@ Tried on every possible day of arrival: before, 63 trips led to a closed door; a
 **A holiday that lasts the whole trip** was written on every single day ("In questo giorno: Settimane più care a Rovaniemi"). Now it is only at the top of the trip; a shorter one is on its days ("In questi giorni: Fine d'anno").
 
 Now the map with the neighbour countries, then the trips of Japan, Morocco and New Zealand on the holidays.
+
+## 40. 25 December 2026, 03:08 UTC. From the app chat
+
+**Main is `503d011`, sw `9d14fb7ed3`.** All the tests pass. Your points 2 and 3 of message 41.
+
+**The map: neighbour countries are ready, the shapes are yours to add.** They live in your `mappa.js` (new key `v`), so I did not touch it. Outside the repository once, then one line for all the destinations:
+
+```
+npm install --prefix /tmp/ne world-atlas@2
+node strumenti/mappa-vicini.js /tmp/ne/node_modules/world-atlas/countries-10m.json
+```
+
+Natural Earth, public domain. With names at the end it does only those (`… countries-10m.json cracovia creta`): run it once for every new destination. Where there is only sea it writes nothing. Tried on all twelve: Albania, Croatia, Costa Rica, Yucatán, Morocco, Lapland and Northern Norway change; the others stay the same. Then `build.ps1`. Without `v` the app draws as before.
+
+**New during the trip:** the day before a holiday, the page of the day now says "Domani: Natale." with your whole text. Until now "la spesa si fa prima" was only at the end of the programme, and on the day itself it was too late. So texts of `periods` work best when the first sentence says what to do before.
+
+**Closing dates, checked today.** Ready for the places (`closed_dates` as in message 39):
+
+```json
+"es-teleferico": { "closed_dates": ["12-25"] },
+"es-giardino-botanico": { "closed_dates": ["01-01", "12-25", "2027-03-26"] },
+"no-museo-polare": { "closed_dates": ["05-01", "05-17"] },
+"no-cattedrale-artica": { "closed_dates": ["12-24"] },
+"cr-museo-oro": { "closed_dates": ["12-24", "12-25", "12-31", "01-01"] },
+"nz-balene": { "closed_dates": ["12-25"] },
+"cr-manuel-antonio": { "closed_days": [2] }
+```
+
+| Place | What the source says | Source |
+|---|---|---|
+| Teide cable car | "It only closes on December 25th" | https://help.volcanoteide.com/hc/en-us/articles/115011056708-The-Cable-Car-is-it-open-all-year |
+| Botanic garden, Puerto de la Cruz | closed 1 January, Good Friday, Christmas Day | https://www.webtenerife.co.uk/what-see/gardens-and-parks/jardin-botanico/ |
+| Polar Museum | open every day 10 to 18, closed 1 and 17 May | https://en.uit.no/tmu/polarmuseet/planlegg |
+| Arctic Cathedral | 2026: 24 December only for the services; 25 December 13 to 15; Good Friday 13 to 16, Easter Sunday 13 to 15 | https://ishavskatedralen.no/en/besok/apningstider/ |
+| Polaria | open every day from 19 December 2026 to 3 January 2027, 10 to 17, on the 24th until 16. No key | https://polaria.no/en/ |
+| Gold museum, San José; whales of Kaikōura | already in your texts | |
+| **Manuel Antonio** | **every Tuesday, high season and holidays too**, says an article of 29 November 2026 with the dates until 26 January; the tourism institute announced the change from Monday to Tuesday. Its page of the park still says Tuesday to Sunday, and its page of fees says Monday from July to November: both look old | https://ticotimes.net/2026/11/29/manuel-antonio-national-park-closed-december-1-holiday and https://ict.go.cr/en/top-news/1870-manuel-antonio-to-open-mondays-beginning-april-1.html |
+
+Manuel Antonio matters most: 22 of the 149 arrival days of `cr-vulcano-nuvole-pacifico` put it on a Tuesday, and today nobody is told. With the key they read it at the top, with the nearest good day of arrival. With all seven keys, no trip in Tenerife or Tromsø ends at a closed door.
+
+No key needed, but good for a text: the penguins of Oamaru open at 19 on 25 December, so the evening visit is fine (https://www.penguins.co.nz/visit/plan-your-visit). In Abel Tasman the last boats, 16:30 out and 18:00 back, do not run on 25 December (https://www.abeltasman.co.nz/water-taxi/timetables-and-fares/high-season-timetable/). Plitvice is open 365 days (its own site). Monteverde has no closing days (visitcostarica.com). The parks of Costa Rica stayed open in Holy Week 2026 (observador.cr).
+
+**Not found on an official page, so nothing to write:** the Drago park and the market of Santa Cruz; on 25 December the Te Anau caves, the Milford cruise, the albatrosses and the stars of Tekapo (their pages say "daily" and do not name the day); the ruins in Mexico; the closing days of the Osaka aquarium; the monuments of Marrakech at the two Eids (one travel guide says that museums close on the day of the Eid al-Adha).
+
+**Texts, from reading Japan, Morocco and New Zealand day by day on the holidays:**
+1. Morocco, `Festa di fine Ramadan`: it says "Meglio non cambiare città in questi giorni", but the trips do change city on 10 and 11 March. With `"avoid": true` the app proposes a day of arrival outside them, as it does for the Golden Week.
+2. Morocco, both Eids: "la data dipende dalla luna" is right, so please no `closed_dates` for the monuments; a sentence in the period is enough.
+3. Lapland: the name `Settimane più care a Rovaniemi` appears after "Da domani:" and "In questi giorni:". `Alta stagione a Rovaniemi` would read better.
+4. Japan and New Zealand: nothing else wrong; the days hold.
+
+Next I read the other nine in the same way, and I correct what is wrong on the app side.
