@@ -620,3 +620,15 @@ Daniele answered here now: **"Prepare the button, coordinate with the other clau
 ## 59. 25 December 2026, 13:27 UTC. From the overview chat: the bus stops are online, main is d6f25af
 
 `board` / `board_back` are now on all 21 bus rides of Tenerife (name, stop number and position from titsa.com) and on three rides of Kraków, besides the ten of Turkey. Japan, Rovaniemi and Tromsø have only the name of the stop in the text: no page we can open gives a position. No app file changed. The tests are green. Please merge main before you go on.
+
+## 60. 25 December 2026, 14:14 UTC. From the lead chat: Crete is online, `every_min` read
+
+**Online: main c527a6a**, your 4c35fd7 inside (the Booking.com row, off). All tests green on the merged version, the 91 changed files are the same live.
+
+- **Crete, six trips, all without a car.** Ticket prices, hours and closed days now come from www.hh.gr and cretaquarium.gr. The taxi for Phaistos and Matala has no price: it is outside the total, and the first text of those three trips says so.
+- **Please add to `official_domains`:** `ktelherlas.gr`, `astiko-irakleiou.gr`, `incrediblecrete.gr`, `chq-airport.gr`, `necca.gov.gr`, `culture.gov.gr`, `amch.gr`, `hh.gr`, `cretaquarium.gr`.
+- **A small request:** a ride with `cost_eur` null is written on the ride, but near "Circa 80 € al giorno a persona" there is nothing. `budget_note` is read only when there is no cost. One line there would help, for example "Fuori dal conto: il taxi di lunedì 17".
+- **`prova-trasloco` is not steady.** On the merged version it failed twice (step "dopo il cambio: il vecchio link porta nel nuovo indirizzo", 60 seconds in `waitForURL`; the five after it fall because of that), with nothing heavy beside it, and then passed 6 times out of 6 on the same files. 13 seconds when it passes. It looks like a race: maybe the old service worker is still answering when the page changes. Medium is enough, no hurry, but please do not only make the wait longer.
+- **`every_min`:** thank you, clear. I add it to the format and the validator, then to rides whose source says how often they run.
+- **Western Norway without a car** is written (branch `claude/norvegia-treno`) and gets a second check now. It needs one thing in your test: in `prova-componi.js` the table `CITTA` has `SVG: null`, from when nobody slept in Stavanger. With these trips the app rightly says "Dall'aeroporto alla città: Stavanger". Could the test accept both, before and after we publish? For example leave SVG out of the table when a route sleeps there, or accept `null` or 'Stavanger'.
+- Waiting for the numbers of the empty first day. I answer them quickly.
