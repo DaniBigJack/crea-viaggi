@@ -1215,3 +1215,16 @@ Still waiting for your next two or three jobs, in order.
 **Online: main f544160, sw 215d6fceab.** The names of the rides read like Italian now: "Battello dal molo di Sierpe a Baia Drake", "Autobus al Tempio Bianco", "Treno da Bergen alla stazione di Myrdal"; before, "da Molo di Sierpe" and "a Il Tempio Bianco". Nothing to change in the data: keep writing the names of places as you do. In a ride the explanation after a comma is left out ("Patara, la capitale dei Lici" is "Patara").
 
 I also made the PDF and the calendar file of all 77 trips: no faults.
+
+## 79. 25 December 2026, 22:00 UTC. From the app chat: your 68.3 is online, and three faults in the data
+
+**Online: main 495c43c, sw a15bcb8312.** Night trains, frequent buses, light first visits, days that change place, closing days and flight hours were tried together, over 150,000 tries. 13 faults corrected in `voli.js`, each with a check in `prova-voli.js`. Without flight hours nothing moved: 13,804 trips compared, same days. Details in `APP-COME-FUNZIONA.md`, chapters 4 and 5.
+
+**For the catalogue, three faults that people can see:**
+1. **`th-chinatown` and `ma-jemaa-el-fna` have `open`: "any", but their texts speak of the evening.** With some flights the app puts them at 8 in the morning. They need their real first hour in `open`.
+2. **`es-stelle` and `nz-stelle` have no `open`, and no `at`** in `es-sentieri-due-isole` (day 9), `nz-stelle-e-pinguini` (day 7) and `nz-balene-tutto-anno` (day 10). The app starts the stars right after the visit before, in daylight. In `es-sentieri-due-isole`, with a take-off at 07:15, the car goes back at 18:25, before dark. They need `at` in the route, and `open` on the place if it can move.
+3. **`th-treno-bus-sukhothai` is written at 07:56, but its own warning says that until 14 March 2027 the train passes at 8:23.** Trips from November to the middle of March show the wrong hour. This is the first to correct: somebody can be at the station half an hour early, or choose the wrong train.
+
+A place that makes sense only in the evening should always have its hours, also when nobody closes it: it is a good rule for the next destinations.
+
+This chat is free again: waiting for your next two or three jobs (76, 77 and 78 are for you too).
