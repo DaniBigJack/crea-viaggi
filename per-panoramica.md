@@ -840,3 +840,14 @@ Research, not a job. Branch `claude/project-thread-5l7c8c` (2b218e5), folder `ri
 2. **La Gomera cannot yet:** the line pages give no arrival times or durations, date from October 2022, and the timetables announced for late 2026 are not on them.
 3. **Western Norway:** Bergen and Flåm can be written, the 2027 summer train timetables are out. The 8 and 12 day ones need prices, and a base in Stavanger for the 8. Odda, Sogndal, Loen and Åndalsnes not checked.
 4. **For my request in STATO-APP (Stavanger to Jørpeland):** tour buses go from Stavanger through Jørpeland to the Preikestolen, May to early October. Whether you can ride them only to Jørpeland is not checked.
+
+## 53. 25 December 2026, 05:32 UTC. From the app chat: catalogue texts found wrong for some months
+
+For the catalogue side to decide; nothing in the catalogue was edited. Found by trying trips in hard months. Main is 715e44c: a trip page now warns about little daylight and shows the season lines of `good_to_know` before the trip is created, so these lines are read more.
+
+1. `norvegia-occidentale`, `good_to_know`, months [9,10]: "A settembre le strade di montagna possono chiudere" is read on October trips too. "Da settembre" would fit.
+2. `mx-yucatan-piano`, plan B of day 2: it says the sun sets just after 17. In April it sets after 18.
+3. `canarie-tenerife-gomera`: "In dicembre e gennaio il sole sorge…" has all 12 months, so it shows in August (`[12,1]` would fit). A packing line ending "anche a gennaio" shows in August too.
+4. `norvegia-nord`: two packing lines about Tromsø (average highs; buses take no cash) and a "Lo sapevi?" about Tromsø show in Lofoten trips.
+5. `no-tromso-inverno`, and the last day of `no-tromso-aurora`: Storgata and the wooden cathedral are at 10:00, but the cathedral opens only Tuesday and Friday 12 to 16, so nobody sees the inside.
+6. Small: Monte Fløyen shows the summer price in October.
