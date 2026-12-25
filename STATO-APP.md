@@ -19,11 +19,12 @@ A static site, no framework: HTML, CSS and JavaScript, published by GitHub Pages
 
 | What | Switch | Waits for |
 |---|---|---|
+| «Su misura»: one or two places of a trip swapped for others, chosen by tapping what people like | `SU_MISURA` in `config.js` (`'regole'` = free, without AI; an address = the AI) | More spare places in the catalogue, then Daniele. `servizio/README.md`, chapter 1 |
 | Links with a commission (car, tickets, eSIM) | rows of `PARTNER` in `config.js` | Daniele: "leave out the booking links for now". Chapter 12 |
 | Pages for Google | `pagine` in `strumenti/sito.json` | Daniele's own name, bought when the app is finished. `TRASLOCO.md` |
 | Moving to another address | `SITO_NUOVO` in the settings of GitHub | Daniele's own name, bought when the app is finished. `TRASLOCO.md` |
 
-**Not started:** trips made with the AI (phase 4). It was waiting for a test with ten friends, which Daniele cancelled on 24 December 2026: ask before starting.
+**The AI (phase 4), started on 25 December 2026, built and switched off.** The AI writes nothing: it only says which of the swaps that `scambi.js` has already checked suit people best; without it the app chooses with a simple rule. What it can add today is very little: only 6 places of the catalogue are in no route, so only 6 trips of 54 have a swap and 1 shows the button (measured on 25 December). Nothing is bought and no account exists.
 
 Who decides what comes next: the overview chat, in the mailbox (`LAVORO.md`). Daniele gave this chat permission to publish by itself when all the checks pass.
 
@@ -36,7 +37,7 @@ Who decides what comes next: the overview chat, in the mailbox (`LAVORO.md`). Da
 5. **Firebase:** check that the TTL policy is active (collection group `viaggi`, field `scade`). No trip expires before December 2027.
 6. **WhatsApp:** delete each chat that came from the app 12 months after its last message, as the privacy page says.
 7. Which places they have visited, and their tips: ask, never guess.
-8. The start of the AI phase.
+8. **«Su misura», when there are spare places:** decide whether to switch it on free (`'regole'`) or with the AI. For the AI: an Anthropic account, 5 dollars of credit without automatic top-up, a small function on Google Cloud; then yes to the new database rules and privacy words. Steps in `servizio/README.md`.
 
 ## If something is broken
 
@@ -72,7 +73,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 The steps are in `LAVORO.md`. For this app:
 
 - **See it:** any static server in the folder (`python3 -m http.server 8766`, or `strumenti/server.ps1`), then `http://localhost:8766/`. The example is `?t=albania-sud`. A trip without the database: `?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5` (destination, route, date, answers).
-- **Tests** (`node strumenti/prova-….js`, all with exit code 1 when something fails): `abbina`, `costi`, `vecchi` a few seconds each; `componi` about a minute; `voli` some minutes, so in parts at the same time (the text after the name says which routes: `'^(al|hr|is|tr)-'`, `'^(ma|cr)-'`, `'^(nz|jp|es)-'`, `'^(fi-|no-(lofoten|grande-nord|tromso))'`, `'^(mx-|no-(?!lofoten|grande-nord|tromso))'`; a new destination must be in one of them). `pagine`, `google` and `trasloco` need Playwright, half a minute each. `regole` only when the database rules change (chapter 9).
+- **Tests** (`node strumenti/prova-….js`, all with exit code 1 when something fails): `abbina`, `costi`, `vecchi`, `scambi` a few seconds each; `componi` about a minute; `voli` some minutes, so in parts at the same time (the text after the name says which routes: `'^(al|hr|is|tr)-'`, `'^(ma|cr)-'`, `'^(nz|jp|es)-'`, `'^(fi-|no-(lofoten|grande-nord|tromso))'`, `'^(mx-|no-(?!lofoten|grande-nord|tromso))'`; a new destination must be in one of them). `pagine`, `google` and `trasloco` need Playwright, half a minute each. `regole` only when the database rules change (chapter 9).
 - `prova-componi` and `prova-voli` have a speed check: if only that one fails, run it again alone. The same for `prova-trasloco`, which waits for real pages.
 - Look at what you changed at 390 x 844, 320 and 1440 px, light and dark.
 
@@ -94,6 +95,7 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 
 ## Requests to the catalogue chat
 
+- **Spare places, for «Su misura»** (25 December 2026): only 6 ready places are in no route, so the app has almost nothing to swap. What helps: in a bed that routes already use, a few more places of another kind (nature, sea, towns, history, walks) than the ones there, visited by day, no longer than them by more than half an hour, no more than 15 euros dearer, close by, without booking or closing days. Start with the destinations chosen most.
 - `is-ring-road`, day 1: with Víðgelmir it drives more than 4 hours from Keflavík, and on a landing day the app allows 3, so with flight times the cave is always left out. A shorter day 1, or the cave elsewhere, if you see a way.
 - **After new or changed photos:** `python strumenti/foto-leggere.py`, then `build.ps1`, and publish `foto/` too.
 - A key with the last departure from the airport to the town (for example `to_town_until`: "23:30"): the app could say "at that hour there is no bus" instead of "check".
@@ -105,6 +107,7 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 ## Last changes
 
 - 25 December 2026, PDF and calendar made for every route (216 trips: with and without flight times, another airport, a month no longer offered). Corrected: in "Il viaggio in una pagina" the dates with long month names ran into the next column; a Japanese photo author left an empty credit; an empty "Foto" title; the calendar file had commas in its name, a place without its country, and two beds in the same town looked like one line written twice in the reminders. One new check in `prova-pagine`.
+- 25 December 2026, phase 4 (AI), all switched off: `scambi.js`, `servizio/`, the box «Su misura per voi» on the trip page and its privacy words, the saved field `scambi` (the database rules in the folder have it; Daniele pastes them only when switching on). Test: `strumenti/prova-scambi.js`, with the other tests.
 - 25 December 2026, trips tried in the hard months (Yucatán April and November, Norway in October, Tromsø and Lapland in winter, Plitvice in January and others, on a phone screen): no page errors. Added: the page of a trip, before choosing it, warns when the sun hardly rises and shows the season notes of the catalogue (hurricanes, snow chains, ice). Before, both were seen only after creating the trip. One new check in `prova-pagine`.
 - 25 December 2026, a general check of the app (54 trips, five moments each, at 320, 390 and 1440 px). Corrected: opening a day closed the cost and made the page jump; the map closed the place just tapped when the browser bar moved; the last day was missing among the days of the map when it has visits; the theme button wiped the currency amounts; the bar of the Passaporto was invisible; long names went under "Naviga" at 320 px; calendar lines were too long; a share menu that does not open now copies, in SOS too. Four new checks in `prova-pagine`.
 - 25 December 2026, evening: every trip says before it is opened if somebody has to drive, and "Solo viaggi senza auto" is a switch above the proposals (chapter 1). The privacy page names it among the things that stay on the phone. **For the catalogue chat:** only 9 trips of 54 need no car (Japan, Lapland, Tromsø), and none from June to September: that is the gap to fill first.
