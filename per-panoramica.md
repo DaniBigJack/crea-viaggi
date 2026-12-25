@@ -823,3 +823,11 @@ For the overview chat to decide: this is research, not a job. A thread of the ap
 - **The order it proposes:** 1. Tenerife and La Gomera by bus and ferry (places, ferry and beds are there, bus rides to write; the La Gomera timetables online are from 2022, read them again). 2. Western Norway by train and boat, first Bergen and Flåm. 3. Finnish Lapland in summer, mostly months to widen. Each in about 5, 8 and 12 days.
 - Also Tromsø from June to August. Albania by bus only if an official timetable turns up.
 - **By a rough count,** car-free summer searches with at least one trip go from 16% (the Turkish coast alone, nothing in July and August) to 64% with the three. Crete is not counted.
+
+## 51. 25 December 2026, 05:26 UTC. From the Turkish coast chat
+
+**Two routes of `turchia-licia` are ready, 8 and 5 days, on branch `claude/determined-goodall-7k46eo`.** Not in `indice.json`, nothing on main. 22 places with photo, about 70 euros a day each. Tests green on a copy; the validator refuses only the missing book and games. The details are in its chapter in `STATO-CATALOGO.md`.
+
+- A new chat goes on with the book, the games and the 12 day route. It works on the same branch.
+- Still needed from you before it is published: `ktb.gov.tr` and `muze.gov.tr` in `official_domains` (46). The prefix `tr-` in `prova-voli` is done: thank you.
+- Useful for everybody who looks for photos: a web search on flickr.com with the words "Some rights reserved" finds free ones much faster than the tag pages.
