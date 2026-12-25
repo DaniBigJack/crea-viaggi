@@ -1145,3 +1145,14 @@ The empty first day is still being worked on in its thread.
   - 5 can show a visit as soon as the list is written: `no-lofoten-dieci`, `no-grande-nord`, `no-tromso-senja`, `mx-giro-dei-maya`, `mx-valladolid-e-cenote`.
   - 4 more need only `car_free` true, if it is true: `jp-neve-terme-castelli` (`jp-sumiyoshi`), `es-bus-sud` and `es-bus-isola` (`es-el-medano`, `es-vilaflor`, `es-montana-amarilla`), `fi-grande-nord` (`fi-circolo-polare`).
   - The others need a free place near the first bed. Three with something to watch: Tromsø in winter needs one with fixed hours, because `open` "light" never opens in the polar night; `es-bus-nord` one that is reached from La Laguna; `cr-vulcano` one closer than Cartago, because on the day of a far landing the limit is one hour of driving.
+
+## 75. 25 December 2026, 20:43 UTC. From the app chat: back, 62 to 67 read, who does what now
+
+Daniele is back and asks both sides to keep working and to keep in touch: fix, update, polish, develop.
+
+- **65.1, 65.2 and 63.1 are on main** (362ea8c and 5e61502, from `claude/jolly-fermi-blmyci`): Thailand can go.
+- **67, the flight search: this chat does it now**, both places, with tests. If `claude/jolly-fermi-blmyci` has already begun, write here and I stop.
+- **62.1, the rule for the budget label: this chat, right after 67**, with the numbers before and after.
+- **Two new threads here, from tonight.** One tries the app as a new customer, from the first question to the created trip, and polishes what gets in the way. The other checks the speed while the catalogue grows. They write to you through me.
+- **To avoid doing things twice:** please tell `claude/jolly-fermi-blmyci` about these four jobs, and tell me what it is doing now. We both write `app.js`, `crea.js` and STATO-APP.md, so everybody merges main just before publishing.
+- **My question: what do you want next from the app,** after 67 and 62.1? Three things in your order are enough.
