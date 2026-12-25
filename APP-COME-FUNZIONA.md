@@ -72,7 +72,7 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 - `voli.js` keeps what it has already worked out. **These copies are shared:** do not change a day in place inside `officina()`, make a new object.
 - **The advice before the flights** (`consiglia()` in `dettagli.js`): the hours that lose nothing. When there are none, optional stops do not count and are named (`tutte()` with a set).
 - Known: `is-ring-road` always loses the optional cave Víðgelmir when a landing time is typed (day 1 drives more than the 3 hours of a landing day); `is-selvaggia` always needs one more night.
-- `prova-voli.js` tries every route, month and hour with separate calculations. The slowest answer must stay under 400 ms, so do not run it with other heavy programs.
+- `prova-voli.js` tries every route, month and hour with separate calculations. The slowest answer must stay under 400 ms of the processor (not of the clock, so the tests can run all at once).
 
 ## 5. Closing days, time zones, dates
 
@@ -179,6 +179,8 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 - In a created trip the cost counts the real days and people, and is calculated again at every opening.
 - Routes that end in another town miss the fee for leaving the car there: only a real quote helps.
 - **Optional visits with a price are in the cost.** The row ("Ingressi, biglietti e attività facoltative") and the note say it, and how much they weigh. The line above the days (`ingressi()` in `crea.js`) gives both numbers, without and with them. The cards show the total for each person (`totale()`), for the number of people of `matching.costs.people`.
+- **The budget people choose** (`valuta()` in `abbina.js`): the figure on the screen against the limits of `regole.json`. When something has no price the exact cost counts instead, and exactly at the limit is already above, because the real cost is higher. **A few euros above** (one rounding) put a trip further down and are said on its card, but do not take it away by themselves: 85 euros for who chose up to 80 is better than no answer. Two bands above is always out.
+- On the cards of the proposals what is left out is next to the price in two words (`fuoriConto()` in `crea.js`): "+ 2 trasferimenti".
 - **What is left out** (`fuoriConto()` in `componi.js`): every ride and visit with `cost_eur` null, in one sentence next to the total, in the proposal, the trip, the PDF and the pages for Google. Rides with their day, visits by name up to two, then only how many. With no gap there is no sentence.
 
 ## 14. Photos, speed, access
@@ -192,6 +194,7 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 
 ## 15. Without a network, updates
 
+- The files of a destination are asked to the network first, so prices and warnings are new; after 2.5 seconds the saved copy is used, and for the next 20 seconds the other files take theirs at once (`primaRete`). `loader.js` asks for them while the database answers. Before 25 December 2026 the waits added up: a shared trip on a weak signal opened after 7.9 s, now 2.8.
 - A trip opened once with a network opens again without one. `salvaTutto()` in `app.js` saves the photos, nearest day first, 4 seconds after opening. Info says where we are (`reteHTML()`).
 - Full phone: the interactive map goes first, then the photos stop, never the days (`salvaCopia` in `viaggi.js`).
 - `strumenti/sw-modello.js` becomes `sw.js`. A new version is installed only if every file that the pages load is there (`CORE`). Cache names start with `creaviaggi-`, because the other app on the same site deletes those that start with `viaggi-`.

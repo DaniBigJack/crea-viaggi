@@ -1,7 +1,7 @@
 // Service worker: tiene l'app sul telefono per usarla anche senza rete.
 // sw.js è generato da strumenti/build.ps1: si modifica questo modello, mai sw.js.
 // I nomi delle cache iniziano con "creaviaggi-" e non con "viaggi-": l'app dei partecipanti, se sta sullo stesso sito, cancella le sue.
-const VERSION = 'c0c507f4af';
+const VERSION = 'ad4d60c85a';
 const CACHE = 'creaviaggi-' + VERSION;
 const TIENI = ['creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
 const FILES = [
@@ -75,12 +75,18 @@ const conCache = (nome, req, { aggiorna = false, dopo } = {}) => caches.open(nom
   if (hit) { net.catch(() => {}); return hit; }
   return net;
 });
-// Prima la rete, così prezzi e avvisi sono quelli nuovi; la copia salvata serve senza rete o se la rete è lenta
+// Prima la rete, così prezzi e avvisi sono quelli nuovi; la copia salvata serve senza rete o se la rete è lenta.
+// Un viaggio chiede i suoi file in più riprese: se uno ha già aspettato invano, per un po' gli altri prendono subito la copia, se no su un telefono con poco segnale le attese si sommano
+let lentaFino = 0;
 const primaRete = nome => async req => {
   const c = await caches.open(nome), hit = await c.match(req);
   const net = fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
   if (!hit) return net;
-  return Promise.race([net.then(r => r.ok ? r : hit, () => hit), new Promise(ok => setTimeout(ok, 2500, hit))]);
+  if (Date.now() < lentaFino) { net.catch(() => {}); return hit; }
+  return new Promise(ok => {
+    const attesa = setTimeout(() => { lentaFino = Date.now() + 20000; ok(hit); }, 2500);
+    net.then(r => r.ok ? r : hit, () => hit).then(r => { clearTimeout(attesa); ok(r); });
+  });
 };
 const destinazione = primaRete('creaviaggi-dati');
 const trimMap = async c => { if (Math.random() > 0.02) return; const k = await c.keys(); for (const x of k.slice(0, Math.max(0, k.length - 3000))) await c.delete(x); };

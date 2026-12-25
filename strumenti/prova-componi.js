@@ -319,7 +319,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
         const alto = P.high.includes(m), e = q => [q.eur].flat().at(alto ? -1 : 0), giorni = x.days.length, auto = Math.ceil(n / K.car_max), tipo = x.vehicle === '4x4' ? '4x4' : Math.ceil(n / auto) >= K.big_from ? 'big' : 'car', notti = x.days.filter(g => g.base).reduce((q, g) => q + e(F.D.bases[g.base].bed || P.bed), 0);
         const strada = x.vehicle === 'public' ? e(P.local) * giorni : (e(P[{ car: 'car', big: 'car_big', '4x4': 'car_4x4' }[tipo]]) * anteprima.cost.car_days + anteprima.cost.km / 100 * K.l_100km[tipo] * e(P.fuel) + x.car_extra.eur) * auto / n;
         const tot = strada + notti * Math.ceil(n / 2) / n + e(P.food) * giorni + t.days.flatMap(g => g.stops).reduce((q, s) => q + ((F.D.blocks[s.id] || F.D.links[(s.id || '').replace(/-ritorno$/, '')])?.cost_eur || 0), 0);
-        const scritto = Number(c.tutto.match(/circa ([\d.]+) €/)[1].replace('.', '')); no(Math.abs(scritto - tot) <= tot * .051, `in tutto ${scritto}, il secondo conto dice ${Math.round(tot)}`);
+        const scritto = Number(c.tutto.match(/circa ([\d.]+) €/)[1].replace('.', '')); no(Math.abs(scritto - tot) <= K.round / 2 * giorni + 1 && scritto === Number(c.giorno.match(/([\d.]+) €/)[1].replace('.', '')) * giorni, `in tutto ${scritto}, il secondo conto dice ${Math.round(tot)}`);
         // Le facoltative a pagamento sono nel conto: si dice nella voce e nella nota, con quanto pesano. Se non ce ne sono non si dice niente
         const opz = t.days.flatMap(g => g.stops).reduce((q, s) => q + (F.D.blocks[s.id]?.optional && F.D.blocks[s.id].cost_eur || 0), 0), detto = c.nota.match(/facoltative sono già nel conto, circa ([\d.]+) €/); no(opz ? detto && Math.abs(Number(detto[1].replace('.', '')) - opz) <= .5 && c.parti.some(([k]) => /facoltative/.test(k)) : !detto && !c.parti.some(([k]) => /facoltative/.test(k)), 'facoltative ' + opz);
         no(per === (n === 1 ? '1 persona' : n + ' persone') && /senza il volo/.test(c.tutto) && /il prezzo più vecchio è di [a-z]+ 20\d\d/.test(c.nota) && c.parti.length > 3, 'parole');
@@ -513,7 +513,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
 
   // Con tante destinazioni le proposte restano veloci
   const tante = { ...cat, destinazioni: Array.from({ length: 60 }, (_, i) => cat.destinazioni[i % cat.destinazioni.length]).map((D, i) => ({ ...D, id: D.id + i, routes: D.routes.map(z => ({ ...z, id: z.id + i })) })) };
-  let lento = 0; for (const rr of [{ mese: 0, giorni: 5, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }, { mese: 11, giorni: 5, budget: 0, clima: 2, selvaggio: 1, fatica: 1 }, { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 }, { mese: 2, giorni: 4, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }]) { const z = performance.now(); A.proponi(tante, rr).length || A.quasi(tante, rr); lento = Math.max(lento, performance.now() - z); }
+  let lento = 0; for (const rr of [{ mese: 0, giorni: 5, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }, { mese: 11, giorni: 5, budget: 0, clima: 2, selvaggio: 1, fatica: 1 }, { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 }, { mese: 2, giorni: 4, budget: 0, clima: 0, selvaggio: 1, fatica: 1 }]) { const z = process.cpuUsage(); A.proponi(tante, rr).length || A.quasi(tante, rr); const u = process.cpuUsage(z); lento = Math.max(lento, (u.user + u.system) / 1000); }
   prova(`60 destinazioni: risposta in ${Math.round(lento)} ms`, lento < 400, lento);
 
   console.log(`\n${ok} prove su ${ok + ko} superate`);
