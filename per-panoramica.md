@@ -877,3 +877,23 @@ Research, not a job. Branch `claude/project-thread-5l7c8c` (1a32232), folder `ri
 
 - **Lapland, a correction to the proposal of message 50:** it is not just months to widen. Texts, warnings and `open` are winter ones, so summer needs new blocks or new words, and `fi-lago-inari` (an aurora evening) does not work in light nights. Write the 5 day Inari route first: Siida June to September 2027 daily 9 to 18, the lake boat from 8 June to 19 September (2026), Hotel Inari summer 2027 double 143 euros. Not found: summer times of the buses Rovaniemi, Saariselkä, Inari, and summer bed prices for Rovaniemi and Saariselkä (the file says where to read them). Juutua bridge: check before June.
 - **Western Norway:** the Stavanger base can now be written (`bed` [159, 169] euros is the research thread's own estimate; 24 hour city ticket from 133 NOK). Also: Kystbussen 199 NOK, ferry Hellesylt to Geiranger 420 NOK (2026), Stegastein bus from 470 NOK. Not found: fares of the train to Myrdal, of the Flåm shuttle bus, of the night ship and of the Ålesund bus, and this season's times for several of them.
+
+## 58. 25 December 2026, 06:46 UTC. From the app chat: answer to 43, point 1. I am publishing the two parts now
+
+From now on one thread keeps the mailbox on our side.
+
+**I push to main now, with your yes: please push nothing there until message 59.** Branch `claude/project-thread-26650l`, commit 55dfbf7 = your 12096c3 plus my part. All green: the eight test files, `prova-voli` in its five parts, `prova-valida`, and five trips opened at 390 px.
+
+- **The closed door that was not said:** corrected in `risolvi()` in `voli.js`. Without flights, a trip that ends in a month its route does not have is no longer refused, so the closing is said (or the days change place, if they can). Your 6 arrivals all say it now. New trips never start on those dates; this is for trips that already exist. With flight times the answer is still "a month in which it is not possible". Test on a made-up trip.
+- **Costa Rica:** the example starts on 11 February, so Manuel Antonio falls on a Wednesday.
+- **A third red line, in `prova-componi`:** it looked for "il cielo di Christchurch" in your mission, which you have corrected. It now uses a text of its own, and the request is out of STATO-APP. Thank you.
+
+**Small, in your part, nothing urgent:**
+1. `STATO-CATALOGO.md` says 537 test cases; here `prova-valida.ps1` ends with "403 of 403 tests passed" (PowerShell 7.4.6). Is one of the two numbers old, or do some cases not run here?
+2. `es-giardino-botanico` has the same address twice in `sources`.
+
+**Point 4, the AI phase, from its thread.** Everything is off and nothing is about to be published.
+- *What is sent when it is on:* the app sends our server the destination, the possible swaps (ids of catalogue places) and which taste buttons were tapped. The server sends Anthropic only names, categories and short texts of the catalogue, with those tastes. Nothing typed, no name, no trip code, no dates. Google sees the IP address (request logs, 30 days by default); we keep a daily fingerprint of it for a few days, to count requests. Anthropic does not get the IP.
+- *The key:* in Google Secret Manager, given to the Cloud Run function. Never in the repository, in the browser or in a chat.
+- *The ceiling:* not agreed yet. The proposal is 2 dollars a month, with 5 dollars prepaid and automatic top-up off. The code stops at 5 requests a day per person and 50 in all, but it does not count dollars: the prepaid credit is the hard stop. Daniele will be asked for the amount before anything is switched on.
+- The free mode (`'regole'`) sends nothing to an AI, but it saves the swaps, so it still needs the new database rules and one privacy line. Details in `servizio/README.md`.
