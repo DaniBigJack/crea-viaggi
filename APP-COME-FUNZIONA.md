@@ -86,7 +86,8 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 `phase()` in `app.js`, on the clock of the place (`realToday()`), not of the phone.
 
 - Programma opens on today (`oggiHTML()`): the day, weather, the stops, where we sleep tonight, from 17:00 tomorrow. `aChePunto()` says "Adesso" or "Prossima tappa".
-- Bad weather (`brutto()`): the day's plan B opens by itself. Before leaving, `meteoValigia()` sums up the forecast above the suitcase. The forecast is that of the bed, not of each stop.
+- Bad weather (`brutto()`): the day's plan B opens by itself, titled "Il tempo non aiuta", only if weather matters that day (`delTempo()`: a stop the catalogue marks `weather`, or a plan B that speaks of it). A plan B about something else (tired from the flight, a full boat) stays closed. Before leaving, `meteoValigia()` sums up the forecast above the suitcase. The forecast is that of the bed, not of each stop.
+- Info before leaving starts with what to book and pack. During and after the trip it starts with the emergency numbers, and the lists are at the bottom, closed (`#liste`, in `renderInfo()`).
 - To see another date: `localStorage['trip:<id>:ui:sim'] = '"2027-06-14"'`, or a fake clock in Playwright (`page.clock.setFixedTime`).
 
 ## 8. What to book
