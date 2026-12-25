@@ -96,7 +96,7 @@ window.pronta = (function apri() {
   // Alla prima visita il service worker non c'è ancora: questi file si salvano da qui, così il viaggio si riapre senza rete
   const tieni = L => { if (window.caches) caches.open('creaviaggi-dati').then(c => Promise.all(L.map(async u => await c.match(u) || c.add(u)))).catch(() => {}); };
   const oggi = () => new Date().toLocaleDateString('sv-SE');
-  const SCHERMATE = ['art.js', 'archivio.js', 'cartina.js', 'app.js', 'esperimenti.js'];
+  const SCHERMATE = ['art.js', 'archivio.js', 'alloggi.js', 'cartina.js', 'app.js', 'esperimenti.js'];
 
   if (t) {
     if (!Object.hasOwn(ESEMPI, t)) return nonTrovato();

@@ -242,7 +242,48 @@ const lettoRighe = l => l.manca ? [['Dove dormire:', 'non abbiamo ancora control
   l.solo && ['Il posto:', l.solo + '.'], l.presto && ['Prenotate presto:', 'in questo periodo i letti si prenotano con largo anticipo.'],
   l.evita && ['Da evitare:', l.evita], l.attenti && ['Attenzione:', l.attenti], l.parcheggio && ['Parcheggio:', l.parcheggio]
 ].filter(Boolean);
-const lettoHTML = l => `<div class="dormi">${lettoRighe(l).map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('')}${cercaHTML('hotel', l.cerca)}</div>`;
+const righeHTML = L => L.map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('');
+// Con l'alloggio salvato la zona dove cercare non serve più: restano le cose da sapere arrivando
+const lettoHTML = (l, i) => { const s = sosta(i); return s?.x ? casaHTML(s, righeHTML(lettoRighe(l).filter(([a]) => /^(Attenzione|Parcheggio):/.test(a)))) : `<div class="dormi">${righeHTML(lettoRighe(l))}${cercaHTML('hotel', l.cerca)}${s?.i === i ? `<p class="gia">Avete già prenotato? ${salvaCasa(s)}</p>` : ''}</div>`; };
+
+// ——— gli alloggi già prenotati (alloggi.js): nome, indirizzo e codice, solo su questo telefono. Nel viaggio d'esempio non ci sono ———
+const SOSTE = T.creato ? Alloggi.soste(DAYS) : [], alloggi = () => Alloggi.abbina(SOSTE, Store.all('alloggi')), sosta = i => alloggi().soste.find(s => s.i <= i && i < s.fine);
+const notti = (da, a) => `${Componi.con('dal', da, da.slice(0, 7) === a.slice(0, 7) ? { day: 'numeric' } : undefined)} ${Componi.con('al', a)}`;
+const casaMaps = (s, modo = 'dir/?api=1&destination=') => `https://www.google.com/maps/${modo}${encodeURIComponent(Alloggi.cerca(s.x, s.base, T.paese))}`;
+const salvaCasa = (s, testo = 'Salva l\'alloggio') => `<button class="lnk" type="button" data-act="alloggio" data-i="${s.i}"${s.vecchio ? ` data-k="${esc(s.x.id)}"` : ''}${s.x ? ` aria-label="Modifica ${esc(s.x.nome)}"` : ` aria-label="Salva l'alloggio ${prepA(s.base)} ${esc(s.base)}"`}>${s.x ? 'Modifica' : testo}</button>`;
+const codiceHTML = x => x.codice ? `Codice: <span class="cod">${esc(x.codice)}</span>` : '';
+const casaHTML = (s, altro = '') => `<div class="dormi casa"><p><b>${esc(s.x.nome)}</b></p>${s.x.indirizzo ? `<p>${esc(s.x.indirizzo)}</p>` : ''}${s.x.codice ? `<p>${codiceHTML(s.x)}</p>` : ''}${s.diverso ? `<p class="avv">Salvato ${notti(s.x.da, s.x.a)}: ora si dorme qui ${notti(s.da, s.a)}.</p>` : ''}${altro}<div class="row"><a class="btn sec" href="${esc(casaMaps(s))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.x.nome)}">Naviga</a>${salvaCasa(s)}</div></div>`;
+// Il programma è cambiato e la prenotazione forse non va più bene. Si dice in cima a Programma, con il codice: serve per sistemarla
+const casaRivedi = () => {
+  const { soste, restano } = alloggi(), qui = x => `<b>${esc(x.nome)}</b> ${prepA(x.dove)} ${esc(x.dove)}`, cod = x => x.codice ? ` ${codiceHTML(x)}.` : '';
+  const L = [...[...soste.filter(s => s.diverso), ...restano.filter(r => r.s).map(({ x, s }) => ({ ...s, x, vecchio: true }))].map(s => `${qui(s.x)}: salvato ${notti(s.x.da, s.x.a)}, ora si dorme lì ${notti(s.da, s.a)}.${cod(s.x)} ${salvaCasa(s)}`),
+    ...restano.filter(r => !r.s).map(({ x }) => `${qui(x)}, ${notti(x.da, x.a)}: nel programma quelle notti non ci sono più.${cod(x)} <button class="lnk" type="button" data-act="alloggio-via" data-k="${esc(x.id)}" aria-label="Togli ${esc(x.nome)}">Togli</button>`)];
+  return L.length ? `<div class="box guaio" id="alloggi"><b>Alloggi da rivedere</b><ul class="small">${L.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '';
+};
+// Salvare un alloggio spunta "Dormire a …" tra le cose da prenotare, toglierlo la rimette da fare
+const spunta = (i, si) => { const s = ls('todo') || {}; s['notte-' + i] = si; ls('todo', s); };
+const togliCasa = async x => { if (!await ask(`${x.nome} sparisce da questo telefono. La prenotazione resta: per disdirla bisogna scrivere all'alloggio.`, 'Togli')) return false; const s = alloggi().soste.find(s => s.x === x); if (s) spunta(s.i, false); Store.del('alloggi', x.id); return true; };
+// vecchio: un alloggio salvato per notti che non ci sono più, da portare in questa sosta
+function alloggioSheet(i, vecchio) {
+  const s = sosta(i), x = Store.get('alloggi', vecchio) || s.x, campo = (k, nome, altro) => `<label for="al-${k}">${nome}</label><input id="al-${k}" name="${k}" maxlength="${Alloggi.MAX[k]}" value="${esc(x?.[k] || '')}" autocomplete="off" ${altro}>`;
+  sheet(`Alloggio ${prepA(s.base)} ${s.base}`, `<form class="parti alloggio"><p class="small mute">${notti(s.da, s.a).replace('d', 'D')}, ${s.fine - s.i} ${s.fine - s.i === 1 ? 'notte' : 'notti'}.</p>
+  ${x && (x.da !== s.da || x.a !== s.a) ? `<p class="small avv">L'hai salvato ${notti(x.da, x.a)}. Se la prenotazione è a posto per le notti nuove, tocca Salva.</p>` : ''}
+  ${campo('nome', 'Nome', 'required')}${campo('indirizzo', 'Indirizzo', 'aria-describedby="al-citta"')}<p class="small mute" id="al-citta">Con la città: lo usa il tasto Naviga.</p>${campo('codice', 'Codice della prenotazione', 'autocapitalize="off" spellcheck="false"')}
+  <p class="small mute">Resta solo su questo telefono, e si legge anche senza rete. Tieni comunque la conferma della prenotazione: il browser può cancellare quello che salva.</p>
+  <button class="btn wide" type="submit">Salva</button>${x ? '<button class="btn ghost" type="button" data-togli>Togli da questo telefono</button>' : ''}</form>`, {
+    mount: (b, chiudi) => {
+      const f = b.querySelector('form');
+      f.addEventListener('submit', e => {
+        e.preventDefault();
+        const n = Alloggi.pulito(Object.fromEntries(new FormData(f))); if (!n.nome) { f.elements.nome.value = ''; return f.reportValidity(); }
+        chiudi(); spunta(s.i, true); toast('Alloggio salvato su questo telefono');   // prima di salvare: se non riesce, l'avviso di archivio.js prende il posto di questo
+        if (x && x.id !== s.da) Store.del('alloggi', x.id);
+        Store.put('alloggi', s.da, { ...n, dove: s.base, da: s.da, a: s.a });
+      });
+      if (x) f.querySelector('[data-togli]').onclick = async () => { if (await togliCasa(x)) chiudi(); };
+    }
+  });
+}
 function dayHTML(d, i) {
   const l = luce(d), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
   const li = (x, j) => {
@@ -263,7 +304,7 @@ function dayHTML(d, i) {
   ${meteoSlot(i)}
   ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso del giorno in Google Maps</a>`}
   <ol class="stops">${d.stops.map(li).join('')}
-  ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>${l.alba}${d.drive ? ` · guida del giorno ${esc(d.drive)}${kmTxt(d)}` : ''}</p>${d.letto ? lettoHTML(d.letto) : ''}</li>` : ''}</ol>
+  ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>${l.alba}${d.drive ? ` · guida del giorno ${esc(d.drive)}${kmTxt(d)}` : ''}</p>${d.letto ? lettoHTML(d.letto, i) : ''}</li>` : ''}</ol>
   ${d.b ? `<div class="planb"><b>Piano B.</b> ${esc(d.b)}</div>` : ''}
   ${facts.length ? `<div class="fact"><span class="hand">Lo sapevi?</span><p>${esc(facts[fi])}</p>${facts.length > 1 ? `<button type="button" data-act="fact" data-i="${i}">Un'altra curiosità →</button>` : ''}</div>` : ''}</div></div>`;
 }
@@ -279,7 +320,7 @@ function aChePunto(i, ora) {
   return a;
 }
 function oggiHTML(i) {
-  const d = DAYS[i], ora = oraLi(d.tz), a = aChePunto(i, ora), finite = a >= d.stops.length, dopo = DAYS[i + 1], pic = SC.find(x => d.stops.some(s => s.foto === x.k)) || SC.find(x => x.k === T.copertina) || SC[0], primo = dopo?.stops[0];
+  const d = DAYS[i], ora = oraLi(d.tz), a = aChePunto(i, ora), finite = a >= d.stops.length, dopo = DAYS[i + 1], pic = SC.find(x => d.stops.some(s => s.foto === x.k)) || SC.find(x => x.k === T.copertina) || SC[0], primo = dopo?.stops[0], casa = sosta(i);
   // Per un volo contano anche l'ora in cui muoversi e quella in cui si è fuori dall'aeroporto; per la tappa di adesso orari e biglietti
   const nota = s => s?.info ? `<small class="orari">${esc(s.info)}</small>` : '', volo = s => s?.c === 'volo';
   const riga = (s, j) => { const st = !!stamp(i, j), adesso = j === a && inMin(s.h) != null && ora >= inMin(s.h);
@@ -292,7 +333,8 @@ function oggiHTML(i) {
   ${d.stops.length ? `<ol class="adesso">${d.stops.map(riga).join('')}</ol>` : ''}
   ${!i && volo(d.stops[0]) && a < 2 ? `<details class="road tardi"><summary>Il volo è in ritardo?</summary><div class="rbody"><p>Avvisate ${d.stops[0].ritiro ? 'chi noleggia l\'auto e ' : ''}l'alloggio di stanotte${d.base ? `, ${prepA(d.base)} ${esc(d.base)}` : ''}: la sera possono chiudere.${d.stops.length > 1 ? ' Se si fa tardi andate dritti a dormire e saltate le altre tappe di oggi.' : ''}</p></div></details>` : ''}
   ${finite ? '' : pianoB(i, 'Qualcosa non va? C\'è un piano B')}
-  ${d.base ? `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b></span><a class="btn sec" href="${gnav(d.ll)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>` : ''}
+  ${!d.base ? '' : casa?.x ? `<div class="stanotte"><span><small>Stanotte ${prepA(d.base)} ${esc(d.base)}</small><b>${esc(casa.x.nome)}</b>${[esc(casa.x.indirizzo), codiceHTML(casa.x)].filter(Boolean).map(t => `<small>${t}</small>`).join('')}</span><a class="btn sec" href="${esc(casaMaps(casa))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(casa.x.nome)}">Naviga</a></div>`
+    : `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b>${casa ? salvaCasa(casa) : ''}</span><a class="btn sec" href="${gnav(d.ll)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>`}
   ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${!dopo && finite ? contoHTML('post') : ''}`;
 }
 // Prima di partire: quanto manca e quanto resta da prenotare. Dopo: i luoghi visti
@@ -318,7 +360,7 @@ function renderProg() {
   const el = $('#v-programma'), pic = SC.find(x => x.k === T.copertina) || SC[0], notti = DAYS.filter(d => d.base).length, ph = phase();
   const opts = DAYS.flatMap((d, i) => d.stops.filter(s => s.opt).map(s => ({ ...s, i }))), LAB = { si: 'sì', forse: 'forse', no: 'no' };
   const fatti = `<div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>`;
-  const novita = `${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p></div>` : T.cambiato >= (T.notti ? iso(new Date(Date.now() - 7 * 864e5)) : iso(new Date())) ? `<div class="box creatore" id="cambiato"><b>Il programma è cambiato</b><p class="small">Dall'ultima volta che lo avete aperto abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>${T.notti ? `<p class="small">Se avete già prenotato, guardate queste notti:</p><ul class="small">${T.notti.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}${T.rivedere ? `<div class="box guaio" id="rivedere"><b>Da rivedere</b><p class="small">Da quando questo viaggio è stato creato abbiamo corretto il catalogo, e qualcosa non va più bene:</p><ul class="small">${T.rivedere.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`;
+  const novita = `${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p></div>` : T.cambiato >= (T.notti ? iso(new Date(Date.now() - 7 * 864e5)) : iso(new Date())) ? `<div class="box creatore" id="cambiato"><b>Il programma è cambiato</b><p class="small">Dall'ultima volta che lo avete aperto abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>${T.notti ? `<p class="small">Se avete già prenotato, guardate queste notti:</p><ul class="small">${T.notti.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}${T.rivedere ? `<div class="box guaio" id="rivedere"><b>Da rivedere</b><p class="small">Da quando questo viaggio è stato creato abbiamo corretto il catalogo, e qualcosa non va più bene:</p><ul class="small">${T.rivedere.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${casaRivedi()}`;
   const viaggio = `<p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.chi ? `<p class="mute">${esc(T.chi)}.</p>` : ''}${T.testo ? `<p>${esc(T.testo)}</p>` : ''}${T.conosciuti ? `<p class="small mute">${esc(T.conosciuti)}</p>` : ''}
   <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero', Math.min(innerWidth - 32, 380))}</a></div>
   ${T.nota ? `<p class="nota">${esc(T.nota)}</p>` : ''}
@@ -710,7 +752,9 @@ const scade = L => L.map(x => ({ x, ...(x[3]?.q === 'data' && Componi.scadenza(x
 // Il nome della cosa, senza "Prenotare": "entro il 28 maggio: la guida: Te Anau"
 const cosa = x => x[1].replace(/^Prenotare:? /, '');
 const mancaTodo = () => { const s = ls('todo') || {}; return gruppiTodo().flatMap(g => g.L).filter(x => !s[x[0]]); };
-const listaTodo = (id, L) => { const s = ls(id) || {}; return `<ul class="todo">${L.map(([k, a, b, c]) => `<li class="${s[k] ? 'done' : ''}"><input type="checkbox" data-lista="${id}" data-k="${esc(k)}" id="${id}-${esc(k)}" ${s[k] ? 'checked' : ''}><label for="${id}-${esc(k)}"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ''}</label>${cercaHTML('volo', c?.volo)}</li>`).join('')}</ul>`; };
+const listaTodo = (id, L) => { const s = ls(id) || {}; return `<ul class="todo">${L.map(([k, a, b, c]) => `<li class="${s[k] ? 'done' : ''}"><input type="checkbox" data-lista="${id}" data-k="${esc(k)}" id="${id}-${esc(k)}" ${s[k] ? 'checked' : ''}><label for="${id}-${esc(k)}"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ''}</label>${cercaHTML('volo', c?.volo)}${id === 'todo' ? casaTodo(k) : ''}</li>`).join('')}</ul>`; };
+// Sotto "Dormire a …": l'alloggio salvato, o il pulsante per salvarlo
+const casaTodo = k => { const s = /^notte-/.test(k) && sosta(+k.slice(6)); return s ? `<div class="gia">${s.x ? `<span>${esc(s.x.nome)}</span>${s.x.codice ? `<small>${codiceHTML(s.x)}</small>` : ''}` : ''}${salvaCasa(s, 'Già prenotato? Salva l\'alloggio')}</div>` : ''; };
 const telHref = n => 'tel:' + String(n).replace(/[^\d+]/g, '');
 const ambHTML = () => { const a = T.ambasciata; return a ? `<div class="box" style="margin-top:10px"><b>${esc(a.n)}</b><p class="small" style="margin:4px 0 8px">${esc(a.ind)}</p><a class="btn sec" href="${telHref(a.tel)}">${esc(a.tel)}</a></div>` : ''; };
 // Senza la chiave: chi riceve il messaggio apre il viaggio, non lo cancella
@@ -736,7 +780,7 @@ async function dettagliSheet() {
     date: via ? [v.start] : [...new Set([v.start, ...Dettagli.date(route, D, v.r, regole)])].sort(),
     altroMese: `Questo viaggio è preparato per ${Abbina.MESI[v.r.mese - 1]}: per un altro mese creane uno nuovo.`
   };
-  sheet('Cambia i dettagli', `<form class="parti">${Dettagli.campi(p)}<p class="small mute">Timbri, giochi e scelte restano. Chi ha il link vede il programma nuovo.</p><button class="btn wide" type="submit">Salva</button></form>`, {
+  sheet('Cambia i dettagli', `<form class="parti">${Dettagli.campi(p)}<p class="small mute">Timbri, giochi, scelte e alloggi salvati restano. Chi ha il link vede il programma nuovo.</p><button class="btn wide" type="submit">Salva</button></form>`, {
     mount: (b, chiudi) => {
       const f = b.querySelector('form'), m = Dettagli.attiva(f, p), btn = f.querySelector('[type=submit]');
       if (via) for (const c of ['#parti', '#atterra']) if (f.querySelector(c)) f.querySelector(c).disabled = true;
@@ -804,7 +848,7 @@ function renderInfo() {
   h += `<h2>Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
   h += `<h2>Senza rete</h2><div class="box" id="rete">${reteHTML()}</div>`;
   h += installHTML();
-  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi e timbri restano solo su questo telefono. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
+  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi, timbri e alloggi salvati restano solo su questo telefono. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
   if (T.creato) h += linkHTML();
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   el.innerHTML = h; if (phase() === 'pre') meteoValigia();
@@ -813,10 +857,10 @@ function renderInfo() {
   if (nok) { const c = T.valuta.cambio || 1; nok.oninput = () => eur.value = r2((+nok.value || 0) / c); eur.oninput = () => nok.value = r2((+eur.value || 0) * c); nok.oninput(); }
 }
 function sosSheet() {
-  const ph = phase(), i = ph === 'during' ? dayIdx(today()) : ph === 'pre' ? 0 : -1, d = DAYS[i];
+  const ph = phase(), i = ph === 'during' ? dayIdx(today()) : ph === 'pre' ? 0 : -1, d = DAYS[i], casa = sosta(i);
   sheet('Emergenza', `<div class="sosgrid">${T.emergenze.map(([n, w]) => `<a class="sosn" href="${telHref(n)}"><b>${esc(n)}</b><span>${esc(w)}</span></a>`).join('')}</div>
   <h3>Dove sono</h3><p class="small mute" style="margin:0 0 8px">Manda la tua posizione a chi vuoi.</p><button class="btn sec" type="button" data-sos-loc>Condividi la mia posizione</button>
-  ${d && d.base ? `<h3>${ph === 'pre' ? 'Prima notte' : 'Stanotte'} · ${esc(d.base)}</h3><a class="btn sec" href="${gmaps(d.ll)}" target="_blank" rel="noopener">Portami lì</a>` : ''}
+  ${d && d.base ? `<h3>${ph === 'pre' ? 'Prima notte' : 'Stanotte'} · ${esc(d.base)}</h3>${casa?.x ? `<p style="margin:0 0 8px"><b>${esc(casa.x.nome)}</b>${casa.x.indirizzo ? `<br>${esc(casa.x.indirizzo)}` : ''}</p>` : ''}<a class="btn sec" href="${casa?.x ? esc(casaMaps(casa, 'search/?api=1&query=')) : gmaps(d.ll)}" target="_blank" rel="noopener">Portami lì</a>` : ''}
   ${ambHTML()}`, {
     mount: b => {
       b.closest('.sheet').classList.add('sos-sheet');
@@ -843,7 +887,7 @@ const standalone = () => matchMedia('(display-mode: standalone)').matches || nav
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function installHTML() {
   if (standalone()) return '';
-  return `<h2>Mettilo sul telefono</h2><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Fallo presto: nell'icona spunte, timbri e giochi ripartono da zero, ma restano. In Safari si possono cancellare dopo sette giorni senza aprire il viaggio.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
+  return `<h2>Mettilo sul telefono</h2><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Fallo presto: nell'icona spunte, timbri, giochi e alloggi salvati ripartono da zero, ma restano. In Safari si possono cancellare dopo sette giorni senza aprire il viaggio.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
 }
 
 // ——— Senza rete: foto e previsioni si salvano sul telefono, e in Info si legge a che punto siamo ———
@@ -943,6 +987,8 @@ document.addEventListener('click', async e => {
     case 'ics': calendarExport(); break;
     case 'pdf': pdfSheet(); break;
     case 'dettagli': dettagliSheet(); break;
+    case 'alloggio': alloggioSheet(i, a.dataset.k); break;
+    case 'alloggio-via': togliCasa(Store.get('alloggi', a.dataset.k)); break;
     case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
     case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in fondo a Info'); break;
@@ -950,12 +996,12 @@ document.addEventListener('click', async e => {
     case 'scelte': mandaTesto(scelteTesto(), 'Le tue scelte sono copiate: incollale nel gruppo'); break;
     case 'todo-manda': mandaTesto(todoTesto(), 'L\'elenco è copiato: incollalo nel gruppo'); break;
     case 'cancella': {
-      if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto. Non si può tornare indietro.', 'Cancella per tutti')) break;
+      if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto.' + (Store.all('alloggi').length ? ' Spariscono anche gli alloggi che hai salvato.' : '') + ' Non si può tornare indietro.', 'Cancella per tutti')) break;
       a.disabled = true;
       try { await Database.cancella(T.id, chiave()); } catch (e) { console.error(e); a.disabled = false; toast('Non riesco a cancellarlo: controlla la connessione e riprova'); break; }
       await Viaggi.dimentica(T.id); location.href = './'; break;
     }
-    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi e spunte su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
+    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi, spunte e alloggi salvati su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
     case 'sos': sosSheet(); break;
     case 'foto-salva': salvaTutto(); break;
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } break;

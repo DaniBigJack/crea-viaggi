@@ -94,6 +94,8 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 - A date only where the catalogue gives the days: `book_days_before` = by when, `book_opens_days` = when the sale opens. One or the other. `scadenza()` compares them with today. For a bed `book_days_before` counts only in the months of `sleep.busy`.
 - `book_ahead: true` without days: in the list, without a date.
 - The calendar file has reminders (`promemoria()`) for what has no tick.
+- **Saved hotels** (`alloggi.js`, drawn by `app.js`): name, address and booking code of what people have already booked, only on their phone (`Store`, collection `alloggi`), never in the database, the PDF, the calendar file or a message. Saved from the night, from "Dormire a …" in Info or from "Stanotte"; saving ticks the thing to do, removing it unticks it. Then the hotel takes the place of the search link, and "Naviga" and SOS go there (`Alloggi.cerca()`: the address as it is if it has a comma, if not with the place and the country).
+- A hotel belongs to a place and its dates, not to the number of the day: `Alloggi.abbina()` finds it again when the programme changes. If the nights are no longer the same, or are gone, "Alloggi da rivedere" at the top of Programma says so, with the code, and "Modifica" moves it to the new nights without typing again. The app never throws one away by itself; only "Togli" and deleting the trip do. Not in the example trip.
 
 ## 9. Database
 
@@ -134,6 +136,7 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 - **On:** Google Flights and Google Hotels, without partner or commission, tried by Daniele. Google documents neither, so they can stop working: the words near the link say what to type.
 - **Off:** `auto`, `biglietti`, `esim`. Before switching a partner on: Daniele's word and the question of the commissions (lawyer); the pattern from a test link of the account page, never guessed; the privacy page. "Se prenotate da qui, Daniele può ricevere una commissione." appears by itself next to a link that does not say `commissione: false`.
 - Return from another airport: one link for each flight (`solo_andata`). Milan is `MIL` and Rome `ROM`: it is not proven that all their airports are in the search, so the app promises no list. Codes: `CODICI` in `abbina.js`.
+- **Ready and off: Stay22** (hotels and houses, with a commission): the address is in a comment above `PARTNER` in `config.js`, from their manual, and `prova-componi` fills it. It goes in the row `hotel`, in place of Google. First: an address that is not GitHub Pages, Daniele's account, the lawyer, the line of the privacy page. It searches before the booking; the saved hotels (chapter 8) come after, and nothing passes from one to the other.
 - One hotel search for each stay. A stay whose `sleep` has no `search` has no link.
 - Nothing leaves the phone before the tap, and the address never has the code of the trip.
 
