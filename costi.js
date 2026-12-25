@@ -5,8 +5,6 @@
   const due = n => Array.isArray(n) ? n : [n, n];   // un prezzo solo vale tutto l'anno, due sono [mesi normali, mesi cari]
   const somma = L => L.reduce((s, x) => s + x, 0);
   const tondo = (n, a) => Math.round(n / a) * a;
-  // I totali con due cifre vere: 1.170 euro farebbe credere a una precisione che non c'è
-  const circa = n => Number(n.toPrecision(2));
 
   // Quello che del percorso serve al conto. Nel sommario lo scrive build.ps1, nel catalogo intero Componi.prezza(): deve venire uguale.
   // bed: una camera per tutte le notti, [mesi normali, mesi cari], e bed_at il controllo più vecchio. Mancano se manca il prezzo di una notte
@@ -26,7 +24,7 @@
   }
 
   // biglietti: ingressi, treni e traghetti di tutto il viaggio, a persona.
-  // Restituisce { persone, alta, giorno, persona, tutti, parti, data }: giorno è già arrotondato, parti sono euro al giorno a persona
+  // Restituisce { persone, alta, giorno, persona, tutti, parti, data }: giorno è già arrotondato (esatto no), parti sono euro al giorno a persona
   function calcola(route, D, { mese, persone, biglietti }, K) {
     const P = D.dest.prices, c = route.cost, n = route.days.length;
     if (!K || !P || !c?.bed || !P.food || route.vehicle === 'guided') return null;
@@ -43,7 +41,9 @@
     // Una camera ogni due: chi è dispari dorme da solo, e il costo si divide tra tutti
     const letti = c.bed[alta ? 1 : 0] * Math.ceil(persone / 2) / persone, totale = noleggio + strada + letti + eur(P.food) * n + biglietti;
     const parti = Object.fromEntries(Object.entries({ noleggio, strada, letti, cibo: eur(P.food) * n, biglietti }).map(([k, x]) => [k, Math.round(x / n)]));
-    return { persone, alta, giorno: tondo(totale / n, K.round), persona: circa(totale), tutti: circa(totale) * persone, parti, data: date.sort()[0] };
+    // Il totale è il giorno per i giorni, tutti e due come si leggono: 65 per 8 fa 520, e chi fa il conto lo ritrova
+    const giorno = tondo(totale / n, K.round);
+    return { persone, alta, giorno, esatto: totale / n, persona: giorno * n, tutti: giorno * n * persone, parti, data: date.sort()[0] };
   }
 
   const api = { scheda, auto, calcola };

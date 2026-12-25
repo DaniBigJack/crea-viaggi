@@ -137,6 +137,8 @@ const server = http.createServer((q, r) => {
     } })] : [])(A.proponi(cat, RISPOSTE)[0]),
     ...[['di chi l\'ha creato', CHIAVE, 'roma', 2], ['di un altro', undefined, 'roma', 2], ['senza una città, di chi l\'ha creato', CHIAVE, 'altra', 0], ['senza una città, di un altro', undefined, 'altra', 0]].map(([nome, k, citta, link]) => pagina('Cerca i voli, nel viaggio ' + nome, '?v=' + CODICE + (k ? '#creatore=' + k : ''), '#v-programma .acc', {
       database: { ...DOC, fields: { ...DOC.fields, ...campi({ citta, impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) } }, async poi(p, visto) {
+        // Si vede anche senza aprire nessun giorno, nel riquadro dei voli
+        const R = p.locator('#voli'), r = [await R.count(), await R.locator('a').count(), await R.locator('button').count()].join(); if (r !== (link ? k ? '1,1,1' : '1,1,0' : k ? '1,0,1' : '0,0,0')) visto.riquadro = r;
         const n = await p.locator('#acc .acc').count(), dove = []; for (let i = 0; i < n; i++) { const g = p.locator('#acc .acc').nth(i); if (!await g.evaluate(x => x.classList.contains('open'))) await g.locator('> button').click(); await g.locator('.day').waitFor(); if (await g.locator('.volo').count()) dove.push(i); }
         const V = p.locator('#acc .volo'); if (dove.join() !== (link || k ? `0,${n - 1}` : '')) visto.dove = dove; if (await V.locator('a').count() !== link) visto.link = await V.allInnerTexts();
         const b = await V.locator('button').allInnerTexts(); if (b.join() !== (!k ? '' : link ? 'Scrivi gli orari dei voli,Scrivi gli orari dei voli' : 'Scegli la città e cerca i voli,Scegli la città e cerca i voli')) visto.pulsanti = b;
@@ -472,6 +474,26 @@ const server = http.createServer((q, r) => {
         if (x[0] || /tempo non aiuta/.test(x[1])) visto.pianob = x;
       }
     }),
+    // Il treno di notte: di sera si dice che la notte è in viaggio, all'alba che si è ancora a bordo e quando si arriva, e a mattina fatta non se ne parla più. Il primo viaggio del catalogo che ne ha uno con l'ora
+    ...[POSTI.flatMap(d => { const D = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'percorsi.json'), 'utf8')), L = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'collegamenti.json'), 'utf8')).links;
+      return D.routes.filter(x => d.routes.some(y => y.id === x.id)).flatMap(x => x.days.flatMap((g, i) => { const s = g.stops.find(s => s.at && L.some(y => y.id === s.link && y.overnight)); return s && x.days[i + 1]?.base ? [{ d, x, i, s, l: L.find(y => y.id === s.link) }] : []; })); })[0]].filter(Boolean).flatMap(({ d, x, i, s, l }) => {
+      const m = x.months[0], start = `${anno}-${due(m)}-12`, posto = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'destinazione.json'), 'utf8')), r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, [h, min] = s.at.split(':').map(Number), arrivo = h * 60 + min + Math.round(l.hours * 60) - 1440, alle = `${due(arrivo / 60 | 0)}:${due(arrivo % 60)}`;
+      return [['di sera', i, '22:30', false], ['a bordo', i + 1, '05:00', true], ['a mattina fatta', i + 1, '12:00', false]].map(([nome, g, ora, bordo]) => pagina('Il treno di notte, ' + nome, '?v=' + [d.id, x.id, start, Object.values(r).join('-')].join('.'), '.adesso', {
+        ora: new Date(Date.parse(`${O.piu(start, g)}T${ora}Z`) - O.scartoUTC(posto, O.piu(start, g)) * 36e5).toISOString(), async poi(p, visto) {
+          const t = await p.locator('main').innerText(), n = await p.locator('#bordo').count(), b = n ? await p.locator('#bordo').innerText() : '';
+          if (n !== +bordo || bordo && (!b.includes(s.at) || !b.includes(alle) || !b.includes(l.text)) || g === i && !/stanotte\s+in viaggio/i.test(t)) visto.notte = [n, b.slice(0, 300)];
+        }
+      }));
+    }),
+    // La giornata non finisce a mezzanotte: di notte "Oggi" e la scheda delle emergenze parlano ancora dell'albergo di quella sera. Un volo alle 2:30 è la fine della giornata, non il suo mattino, e resta in vista finché non è passato
+    ...[['di giorno, si atterra dopo mezzanotte', '07-03T15:00', 1, /prossima tappa, dopo mezzanotte\s+02:30\s+arrivo/i], ['prima di atterrare', '07-04T01:00', 1, /prossima tappa\s+02:30\s+arrivo/i], ['appena atterrati', '07-04T03:00', 1, /adesso\s+02:30\s+arrivo/i], ['la mattina dopo', '07-04T07:00', 2, /prossima tappa/i],
+      ['una notte qualunque', '07-07T01:00', 4, /stanotte/i], ['e la sua mattina', '07-07T06:30', 5, /prossima tappa/i], ['il pomeriggio prima di un volo di notte', '07-13T16:00', 11, /rientro da/i], ['prima del volo', '07-14T00:30', 11, /prossima tappa\s+02:00\s+rientro/i], ['dopo il volo', '07-14T07:00', 0, /./]
+    ].map(([nome, ora, giorno, c]) => pagina('La notte in viaggio, ' + nome, '?v=' + CODICE, '#v-programma .acc', {
+      database: { ...DOC, fields: { ...DOC.fields, ...campi({ voli: { arrivo: anno + '-07-04T02:30', rientro: anno + '-07-14T02:00' } }) } }, ora: `${anno}-${ora}:00Z`, async poi(p, visto) {
+        const t = await p.locator('main').innerText(), g = +(t.match(/oggi, giorno (\d+) di 11/i) || [])[1] || 0; if (g !== giorno || !c.test(t)) visto.notte = [g, t.slice(0, 500)];
+        if (giorno !== 4) return; const casa = (t.match(/stanotte\s+an? ([^\n]+)/i) || [])[1]; await p.locator('[data-act="sos"]').first().click(); const e = await p.locator('.sos-sheet').innerText(); if (!casa || !e.includes(casa)) visto.sos = [casa, e.slice(0, 300)];
+      }
+    })),
     // Un giorno di autobus: la corsa di adesso dice già in Oggi quale, da dove e che cosa fare se si perde, e "Naviga" chiede i mezzi pubblici. Il primo viaggio del catalogo che ha un giorno così
     ...[POSTI.flatMap(d => { const D = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'percorsi.json'), 'utf8')), L = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'collegamenti.json'), 'utf8')).links;
       return D.routes.filter(x => x.vehicle === 'public' && d.routes.some(y => y.id === x.id)).flatMap(x => x.days.flatMap((g, i) => { const s = i && i < x.days.length - 1 && !g.vehicle && g.stops[0], l = s?.link && L.find(y => y.id === s.link); return l?.warning && l.text && s.at && !x.climate ? [{ d, x, i, s, l }] : []; })); })[0]].filter(Boolean).map(({ d, x, i, s, l }) => {

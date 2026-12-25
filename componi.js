@@ -164,7 +164,7 @@
   function passaggio(x, D, fermo, quel) {
     const S = salita(x), { l, chiuso } = x, ferma = !chiuso && O.chiusure(l, quel), [a, z] = x.back ? [l.to, l.from] : [l.from, l.to];
     return {
-      id: l.id + (x.back ? '-ritorno' : ''), n: A.nomePassaggio(D, x), c: 'passaggio', h: x.at, dur: l.hours, ll: D.ll[z], da: D.ll[a], ...(S ? { sale: S.ll } : {}),
+      id: l.id + (x.back ? '-ritorno' : ''), n: A.nomePassaggio(D, x), c: 'passaggio', h: x.at, dur: l.hours, ll: D.ll[z], da: D.ll[a], ...(S ? { sale: S.ll } : {}), ...(l.overnight && !chiuso && !fermo ? { notte: l.text } : {}),
       p: [S && `Si sale qui: ${S.name}.`, l.text, l.operator && `Con ${l.operator}.`, x.new_car && 'All\'arrivo si prende un\'altra auto a noleggio.', l.overnight && 'Si viaggia di notte.'].filter(Boolean).join(' '),
       info: [`Circa ${ore(l.hours)} in tutto.`, prezzo(l), l.book_ahead && 'Da prenotare prima.', ferma && ferma + '.'].filter(Boolean).join(' '),
       avv: [fermo && 'In questo mese non c\'è.', chiuso && `${Maiu(chiuso)} non c'è: in questa data serve un altro modo per fare questo tratto.`, l.warning].filter(Boolean).join(' ') || undefined, ...(l.cost_eur == null || x.verifica ? { s: 'check', why: [x.verifica && 'l\'orario di partenza', l.cost_eur == null && 'il prezzo del biglietto'].filter(Boolean).join(' e ') } : {})
