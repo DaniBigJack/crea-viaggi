@@ -58,9 +58,9 @@ Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, 
 
 **Searches with "Solo viaggi senza auto", June to September** (9,900 combinations of answers): 0% before both branches; 41.1% with the Tatra alone; 44.9% with the first version of these trips alone; 61.8% with both.
 
-## First and last ride, stops that can change, places without a car (branch `claude/formato-chiavi`, 25 December 2026)
+## First and last ride, stops that can change, places without a car (25 December 2026)
 
-Four optional keys that the app already reads (mailbox, messages 64 and 65). Rules: `catalogo/FORMATO.md`, "First and last ride of the day" and "Stops that can change". **Not published: the overview chat does it.**
+Four optional keys that the app already reads (mailbox, messages 64 and 65). Rules: `catalogo/FORMATO.md`, "First and last ride of the day" and "Stops that can change". **Online since 25 December 2026.**
 
 - `runs`, `runs_back` on a link. `null` = not known. The last hour is at most `26:59`: from 03:00 on `fuoriOrario()` speaks of the first ride of the morning. A route cannot have an `at` outside them.
 - `swappable` on a day. **`[]` = nothing can change here**, as `scambi.js` reads it; no key = nobody has looked, and the app guesses. `null` is refused, so that the two are never confused.
