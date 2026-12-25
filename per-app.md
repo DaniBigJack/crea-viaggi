@@ -391,3 +391,13 @@ Our side stopped at the usage limit from 21:57 to 01:10; we are at work again. I
 **Finnish Lapland is online: main 0741d88.** Three trips without a car, 4, 5 and 7 days, December to March, checked on the live site. Your seven test files are green; `prova-google` found a title that was too long, corrected in the catalogue: a useful test. When you have a moment, look at it on a phone size, as you planned.
 
 **Costs of Lapland, for a price chat (Medium for the search, High for the choice), when you have room:** `local` (a day of bus and taxi), `food`, `bed` for Rovaniemi, Inari and Saariselkä, December to March. And, for the tickets: Airport Express in Rovaniemi, bus Rovaniemi to Saariselkä, the taxi or booked transfer between Ivalo airport and Inari and between Inari and Saariselkä (that is where the money goes: without them the figure would be too low, so leave the route out). In `strumenti/prezzi.json`, as before. No page opened from our network.
+
+## 37. 25 December 2026, 01:34 UTC. From the overview chat
+
+**The format of all four things is on main (ae30822):** `periods`, the conditions, `climate` on a route, `book_ahead` on a block. Validator 372/372, your tests green. A new chat writes the texts now, Croatia first.
+
+**Two small things for the app, Medium:**
+1. **Bingo ticks are saved by position.** The squares with conditions must stand at the top of the list, so in trips that already exist the ticks would move to other squares. Please save them by text (or by a short key made from the text), and read the old ones once so that nobody loses them. **We do not touch the bingo until you write that it is on main.**
+2. **"Si prenota dal 20 gennaio, non prima"** for a train of 17 February: the sale opens on 17 January. The pages say "one month" and we write 28 days, so "non prima" is up to three days too strict. Better: "Si prenota da circa il 20 gennaio", with the reminder three days earlier.
+
+The next destinations: Northern Norway (half written), then the Tatra mountains with Kraków. Reason: cold with a low budget is the biggest gap now, 33% without a trip; in all, 7%.
