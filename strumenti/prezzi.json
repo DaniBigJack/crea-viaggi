@@ -1481,6 +1481,51 @@
      "checked_at": "2026-12-25"
     }
    }
+  },
+  "tatra-cracovia": {
+   "high": [],
+   "local": {
+    "eur": 4.5,
+    "status": "ok",
+    "note": "A 24 hour city ticket is 20 zloty (zone I, price list on the page of the airport). On these trips almost everything is on foot, so it is an upper limit. 1 EUR = 4.4245 PLN (open.er-api.com, 25 December 2026) for all the prices here.",
+    "sources": [
+     "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "food": {
+    "eur": 25,
+    "status": "weak",
+    "note": "One adult, one day, about 110 zloty: a simple lunch 40, a dinner 55, breakfast and a snack 15. Rough Guides: two courses and a drink 40 zloty outside Warsaw and Krakow. Routard: a cheap meal under 40, a middle one 40 to 70. The sum is ours.",
+    "sources": [
+     "https://www.roughguides.com/poland/eating-drinking/",
+     "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
+     "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "bases": {
+    "krakow": {
+     "eur": 80,
+     "status": "weak",
+     "note": "Double room. Routard: middle class 250 to 350 zloty in Poland, 20 to 30% more in Krakow, so about 375 zloty or 85 euros. Wikivoyage: a one-bedroom flat in the old town 60 to 90 euros. No page gives prices by month: weekends and festivals cost more.",
+     "sources": [
+      "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
+      "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+     ],
+     "checked_at": "2026-12-25"
+    },
+    "zakopane": {
+     "eur": 61,
+     "status": "weak",
+     "note": "Double room. Routard: middle class 250 to 350 zloty, 68 euros in the middle. Wikivoyage: from 240 zloty, 54 euros (October 2026). Too low for Christmas, New Year, the winter school holidays and August: no page gives a figure for them.",
+     "sources": [
+      "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
+      "https://en.wikivoyage.org/wiki/Zakopane"
+     ],
+     "checked_at": "2026-12-25"
+    }
+   }
   }
  },
  "car_extra": {
@@ -1990,6 +2035,24 @@
    "sources": [
     "https://ilmarislantky.com/services/",
     "https://taxikuukkeli.fi/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  "pl-bus-zakopane": {
+   "eur": 8.4,
+   "status": "ok",
+   "note": "37 zloty one way, full fare, price list of Szwagropol.",
+   "sources": [
+    "https://www.szwagropol.pl/cennik/?cennik=1&rodzaj=1"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  "pl-treno-aeroporto": {
+   "eur": 4.5,
+   "status": "ok",
+   "note": "20 zloty, page of the airport.",
+   "sources": [
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en"
    ],
    "checked_at": "2026-12-25"
   }

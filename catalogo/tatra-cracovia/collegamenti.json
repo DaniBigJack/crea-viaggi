@@ -1,0 +1,214 @@
+{
+ "format": 2,
+ "links": [
+  {
+   "id": "pl-treno-aeroporto",
+   "by": "train",
+   "from": "KRK",
+   "to": "krakow",
+   "both_ways": true,
+   "hours": 1,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 4.5,
+   "cost_note": "20 złoty.",
+   "book_ahead": false,
+   "operator": "Koleje Małopolskie",
+   "text": "La stazione è accanto al terminal, con un passaggio coperto. I treni della linea SKA1 arrivano alla stazione centrale, vicino al centro storico. Il biglietto si compra alla macchinetta sul treno, dal controllore o sul sito della compagnia.",
+   "warning": "Non abbiamo letto l'orario: l'ora del programma è solo indicativa. Si guarda sul sito di Koleje Małopolskie quando si conosce il volo, e di nuovo il giorno prima. Se non c'è un treno adatto ci sono i bus 209 e 300, di notte il 902, oppure un taxi. La durata comprende l'attesa ed è una nostra stima.",
+   "sources": [
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en",
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-bus-zakopane",
+   "by": "bus",
+   "from": "krakow",
+   "to": "zakopane",
+   "both_ways": true,
+   "hours": 2.5,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": true,
+   "cost_eur": 8.4,
+   "cost_note": "37 złoty a tratta, prezzo intero.",
+   "book_ahead": true,
+   "operator": "Szwagropol",
+   "text": "Il bus Szwagropol va da Cracovia a Zakopane in circa due ore e un quarto. Nell'orario che abbiamo letto, valido fino al 10 gennaio 2027, una corsa parte alle 10:50 verso Zakopane e una alle 11:25 verso Cracovia; ce ne sono molte altre durante il giorno. Dopo quella data le ore possono essere diverse. Il posto si prenota sul sito della compagnia.",
+   "warning": "L'orario si ricontrolla sul sito prima di prenotare. Il 25 dicembre e la domenica di Pasqua questi bus non viaggiano, e nei giorni intorno alle feste le corse sono meno. In quei giorni si sposta il viaggio o si cerca un treno su intercity.pl. Con il traffico o il maltempo il bus può tardare.",
+   "sources": [
+    "https://www.szwagropol.pl/pl/linie-autobusowe/rozklad-jazdy/?rozklad=1&kierunek=2",
+    "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
+    "https://www.szwagropol.pl/cennik/?cennik=1&rodzaj=1"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-treno-wieliczka",
+   "by": "train",
+   "from": "krakow",
+   "to": "pl-wieliczka",
+   "both_ways": true,
+   "hours": 0.75,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": null,
+   "cost_note": "Biglietto alla macchinetta del treno o dal controllore.",
+   "book_ahead": false,
+   "operator": "Koleje Małopolskie",
+   "text": "Dalla stazione centrale si prende il treno della linea SKA1 fino a Wieliczka Rynek Kopalnia. Da lì la miniera è a pochi minuti a piedi. In alternativa c'è il bus 304, dalla fermata Dworzec Główny Zachód alla fermata Wieliczka Kopalnia Soli, con un biglietto per le zone I e II.",
+   "warning": "Non abbiamo letto l'orario: l'ora del programma è solo indicativa. Prima si sceglie l'ora della visita, poi il treno, sul sito di Koleje Małopolskie, e lo si ricontrolla il giorno prima, soprattutto nelle feste. Se il treno manca si prende il bus 304 e si parte prima. I tre quarti d'ora sono una nostra stima.",
+   "sources": [
+    "https://www.wieliczka-saltmine.com/individual-tourist/useful-information/map-and-access",
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-taxi-koscieliska",
+   "by": "transfer",
+   "from": "zakopane",
+   "to": "pl-koscieliska",
+   "both_ways": false,
+   "hours": 0.5,
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": true,
+   "cost_eur": null,
+   "cost_note": "Il prezzo si chiede prima di salire, in albergo o al tassista.",
+   "book_ahead": true,
+   "text": "Un taxi da Zakopane a Kiry, dove comincia la valle Kościeliska, circa 8 chilometri. Si prenota il giorno prima con l'aiuto dell'albergo, andata e ritorno insieme, con un'ora fissa e il numero del tassista. C'è anche una fermata dei bus, ma non abbiamo letto gli orari.",
+   "warning": "È una corsa da organizzare, non un servizio con un orario: le ore del programma sono indicative e la mezz'ora è una nostra stima. Senza un ritorno sicuro non si parte e si usa il piano B.",
+   "sources": [
+    "https://tpn.gov.pl/cep-koscieliska",
+    "https://tpn.gov.pl/turystyka-piesza",
+    "https://tpn.gov.pl/szlaki-turystyczne/kiry-polana-pisana-wawoz-krakow-schronisko-ornak-smreczynski-staw-kiry"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-taxi-koscieliska-ritorno",
+   "by": "transfer",
+   "from": "pl-koscieliska",
+   "to": "zakopane",
+   "both_ways": false,
+   "hours": 0.5,
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": true,
+   "cost_eur": null,
+   "cost_note": "Il prezzo si chiede prima di salire, in albergo o al tassista.",
+   "book_ahead": true,
+   "text": "Il taxi fissato il giorno prima aspetta a Kiry, all'uscita della valle. Se si è in ritardo si chiama il tassista appena c'è campo. Chi arriva prima aspetta lì: a piedi, lungo la strada, non si torna.",
+   "warning": "È la corsa più importante della giornata: si fissa prima di partire. L'ora del programma è indicativa. Se il taxi non arriva si chiama l'albergo.",
+   "sources": [
+    "https://tpn.gov.pl/cep-koscieliska",
+    "https://tpn.gov.pl/turystyka-piesza",
+    "https://tpn.gov.pl/szlaki-turystyczne/kiry-polana-pisana-wawoz-krakow-schronisko-ornak-smreczynski-staw-kiry"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-taxi-chocholowska",
+   "by": "transfer",
+   "from": "zakopane",
+   "to": "pl-chocholowska",
+   "both_ways": false,
+   "hours": 0.5,
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": true,
+   "cost_eur": null,
+   "cost_note": "Il prezzo si chiede prima di salire, in albergo o al tassista.",
+   "book_ahead": true,
+   "text": "Un taxi da Zakopane a Siwa Polana, dove comincia la valle Chochołowska, circa 11 chilometri. Si prenota il giorno prima con l'aiuto dell'albergo, andata e ritorno insieme, con un'ora fissa e il numero del tassista. C'è anche una fermata dei minibus, ma non abbiamo letto gli orari.",
+   "warning": "È una corsa da organizzare, non un servizio con un orario: le ore del programma sono indicative e la mezz'ora è una nostra stima. Senza un ritorno sicuro non si parte e si usa il piano B.",
+   "sources": [
+    "https://tpn.gov.pl/turystyka-piesza",
+    "https://tpn.gov.pl/szlaki-turystyczne/siwa-polana-polana-huciska-polana-chocholowska"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-taxi-chocholowska-ritorno",
+   "by": "transfer",
+   "from": "pl-chocholowska",
+   "to": "zakopane",
+   "both_ways": false,
+   "hours": 0.5,
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": true,
+   "cost_eur": null,
+   "cost_note": "Il prezzo si chiede prima di salire, in albergo o al tassista.",
+   "book_ahead": true,
+   "text": "Il taxi fissato il giorno prima aspetta a Siwa Polana, all'uscita della valle. Se si è in ritardo si chiama il tassista appena c'è campo. Chi arriva prima aspetta lì: a piedi, lungo la strada, non si torna.",
+   "warning": "È la corsa più importante della giornata: si fissa prima di partire. L'ora del programma è indicativa. Se il taxi non arriva si chiama l'albergo.",
+   "sources": [
+    "https://tpn.gov.pl/turystyka-piesza",
+    "https://tpn.gov.pl/szlaki-turystyczne/siwa-polana-polana-huciska-polana-chocholowska"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ]
+}
