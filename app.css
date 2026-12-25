@@ -154,7 +154,7 @@ textarea.i{min-height:90px;resize:vertical}
 .cat{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:5px 0}
 .cat .bar{height:10px;border-radius:5px;background:var(--fjord2)}
 .dh{font:800 14px Montserrat,sans-serif;color:var(--mute);margin:18px 0 0}
-.prog{height:14px;border-radius:7px;background:var(--card);overflow:hidden;margin:10px 0}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}
 .prog i{display:block;height:100%;background:var(--or);border-radius:7px}
 
 /* ——— foto ——— */
@@ -197,7 +197,7 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .hero.art{position:relative;padding:0;overflow:hidden;min-height:300px;display:flex;align-items:flex-end}
 .hero.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,30,43,0) 20%,rgba(12,30,43,.82) 78%)}
 .hero.art p{color:#e6eef3}
-.trek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 4px}.trek.n3{grid-template-columns:repeat(3,minmax(min-content,1fr))}.trek.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trek{display:grid;grid-template-columns:repeat(4,minmax(min-content,1fr));gap:6px;margin:10px 0 4px}.trek.n3{grid-template-columns:repeat(3,minmax(min-content,1fr))}.trek.n2{grid-template-columns:repeat(2,minmax(min-content,1fr))}
 .trek div{background:var(--bg);border-radius:12px;padding:8px 6px;text-align:center}
 .trek b{display:block;font:800 15px Montserrat,sans-serif}
 .trek small{font-size:12px;color:var(--mute)}
@@ -227,7 +227,8 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .cele b{font:800 22px Montserrat,sans-serif}
 .cele .btn{margin-top:10px}
 @media(max-width:380px){.badge{flex-basis:calc(33.3% - 4px)}}
-@media(max-width:480px){.trek.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.trek.n4{grid-template-columns:repeat(2,minmax(min-content,1fr))}}
+@media(max-width:360px){.adesso .che>span{flex-wrap:wrap;gap:0 10px}}   /* un nome lungo (Briksdalsbreen) va sotto l'ora, non sotto "Naviga" */
 @media(max-width:360px){header{gap:8px;padding-left:12px;padding-right:12px}header h1{font-size:17px}header .logo{width:30px;height:30px}}
 
 /* ——— v0.3.1: Scopri, foto vere dei luoghi ——— */

@@ -284,7 +284,7 @@ function apri(codice) {
 const linkProposta = () => location.href.split('#')[0] + '#apri-' + [prova.id, V.numeri(prova.r), varianti[prova.id]].filter(Boolean).join('.');
 async function mandaProposta(b) {
   const url = linkProposta(), testo = b.textContent;
-  if (navigator.share) return navigator.share({ title: prova.route.name, url }).catch(() => {});
+  if (navigator.share) try { return await navigator.share({ title: prova.route.name, url }); } catch (e) { if (e.name === 'AbortError') return; }   // se il foglio del telefono non si apre, si copia
   try { await navigator.clipboard.writeText(url); } catch (e) { return prompt('Il link', url); }
   b.textContent = 'Link copiato'; setTimeout(() => { b.textContent = testo; }, 2500);
 }
