@@ -24,6 +24,9 @@ window.SU_MISURA = '';
 // nota: due parole su quello che si trova di là. commissione: false solo se Daniele non riceve niente; altrimenti accanto al link si dice.
 // auto, biglietti ed esim non hanno ancora un posto nell'app. Prima di accendere un partner serve la parola di Daniele (APP-COME-FUNZIONA.md, "Links to search and book").
 // Google Voli e Google Hotel: nessun partner e nessuna commissione. Questi indirizzi Google non li spiega da nessuna parte: provati da Daniele il 24 dicembre 2026, possono smettere di funzionare.
+// Pronto e spento: Stay22, alberghi e case con una commissione. Dal suo manuale (www.stay22.com/allezdocumentation, letto il 25 dicembre 2026), al posto dell'url di "hotel" e senza "commissione: false":
+//   'https://www.stay22.com/allez/roam?aid=CODICE&address={cerca}&checkin={arrivo}&checkout={partenza}'   CODICE = quello dell'account, è pubblico
+// Prima servono: un indirizzo dell'app che non sia GitHub Pages, l'account di Daniele, la riga di "hotel" nella pagina della privacy, la parola dell'avvocato sulle commissioni.
 window.PARTNER = {
   hotel: {
     attivo: true, testo: 'Cerca dove dormire', commissione: false,

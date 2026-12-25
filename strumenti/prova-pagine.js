@@ -1,6 +1,6 @@
 // Apre le pagine dell'app in un browser vero, come su un telefono: le altre prove non lo fanno, e un errore in una pagina non lo vedono.
 // Dice NO se una pagina non si apre, se il browser segnala un errore, se qualcosa esce dai bordi, o se senza rete il viaggio non si riapre.
-// Uso: node strumenti/prova-pagine.js, dopo build.ps1. Serve Playwright con Chromium (npm install playwright, npx playwright install chromium, in una cartella fuori da qui)
+// Uso: node strumenti/prova-pagine.js, dopo build.ps1. Con una parola dopo il nome, solo le pagine che ce l'hanno nel titolo ('alloggio'): per lavorare, non per pubblicare. Serve Playwright con Chromium (npm install playwright, npx playwright install chromium, in una cartella fuori da qui)
 const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright'), A = require('../abbina.js');
 const radice = path.join(__dirname, '..'), TIPI = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', avif: 'image/avif', woff2: 'font/woff2' };
 let ok = 0, ko = 0, senzaFoto = false; const mancanti = new Set();   // i file che l'app ha chiesto e che non ci sono
@@ -60,6 +60,7 @@ const server = http.createServer((q, r) => {
   const largo = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   // Una pagina va bene se compare quello che deve esserci (aspetta), senza errori e senza uscire dai bordi
   const pagina = (nome, indirizzo, aspetta, { memoria, poi, ...altro } = {}) => async () => {
+    if (process.argv[2] && !nome.includes(process.argv[2])) return;
     const visto = {}, { p, errori, chiudi } = await apri(indirizzo, { memoria, ...altro });
     try {
       await p.locator(aspetta).first().waitFor();
@@ -269,6 +270,30 @@ const server = http.createServer((q, r) => {
         const scritta = p.waitForRequest(r => r.url().includes(':commit') && r.postData().includes('/prove/')), riaperta = p.waitForEvent('load'); await p.locator('.sheet [type=submit]').click();
         const [prova, v] = (await scritta).postDataJSON().writes; await riaperta; await p.locator('#v-programma .acc').first().waitFor();
         if (!prova.update.name.endsWith('/prove/' + CODICE) || prova.update.fields.chiave.stringValue !== CHIAVE || v.updateMask.fieldPaths.join() !== 'start,voli,persone,citta,variante' || v.update.fields.persone.integerValue !== '4' || 'r' in v.update.fields) visto.scritta = [prova, v];
+      }
+    }),
+    // Un alloggio già prenotato: si salva da Info o dal giorno, spunta la cosa da fare, e in viaggio "Stanotte" e SOS portano lì. Resta sul telefono, si cambia e si toglie. Verso il database non parte niente
+    pagina('Un alloggio salvato', '?v=' + CODICE + '#info', '#v-info .todo', {
+      database: DOC, async poi(p, visto) {
+        const mandato = [], K2 = `trip:${CODICE}:alloggi`, tieni = () => p.evaluate(k => Object.values(JSON.parse(localStorage.getItem(k) || '{}')), K2), V1 = p.locator('#v-info li:has(#todo-notte-0)'), segnata = () => p.locator('#todo-notte-0').isChecked(); p.on('request', r => { if (/Casa|ZX81/.test(decodeURIComponent(r.url()) + (r.postData() || ''))) mandato.push(r.url()); });
+        await V1.locator('[data-act="alloggio"]').click(); await p.locator('.sheet [type=submit]').click(); if ((await tieni()).length) visto.vuoto = 'salvato senza nome';
+        await p.locator('#al-nome').fill('   '); await p.locator('.sheet [type=submit]').click(); if ((await tieni()).length) visto.vuoto = 'salvati gli spazi';
+        await p.locator('#al-nome').fill('Casa "Blu" <b>'); await p.locator('#al-indirizzo').fill('Hverfisgata 5, 101 Reykjavík'); await p.locator('#al-codice').fill('ZX81'); if (await largo(p)) visto.largo = 'foglio'; await p.locator('.sheet [type=submit]').click(); await p.locator('.sheet').waitFor({ state: 'detached' });
+        await V1.locator('.gia', { hasText: "Casa 'Blu' b" }).waitFor(); if (!await segnata() || !/ZX81/.test(await V1.innerText())) visto.info = await V1.innerText();
+        const giorno = async (ora, dove) => { await p.clock.setFixedTime(new Date(ora)); await p.goto(U + '?privacy'); await p.goto(U + '?v=' + CODICE + dove); await p.locator('#v-programma .acc').first().waitFor(); };
+        const PORTA = 'https://www.google.com/maps/dir/?api=1&destination=Hverfisgata%205%2C%20101%20Reykjav%C3%ADk';
+        await giorno(`${anno}-07-03T20:00:00Z`, ''); const st = p.locator('.stanotte'); if (!/Casa 'Blu' b/.test(await st.innerText()) || !/ZX81/.test(await st.innerText()) || await st.locator('a').getAttribute('href') !== PORTA) visto.stanotte = [await st.innerText(), await st.locator('a').getAttribute('href')];
+        const casa = p.locator('.day .casa').first(); if (await casa.locator('a').getAttribute('href') !== PORTA || await p.locator('.day').first().locator('.cerca').count()) visto.giorno = await casa.innerText();
+        await p.locator('.sosbtn').click(); if (!/Hverfisgata 5/.test(await p.locator('.sheet').innerText()) || !/query=Hverfisgata/.test(await p.locator('.sheet a', { hasText: 'Portami' }).getAttribute('href'))) visto.sos = await p.locator('.sheet').innerText(); await p.keyboard.press('Escape'); await p.locator('.sheet').waitFor({ state: 'detached' });
+        await casa.locator('[data-act="alloggio"]').click(); await p.locator('#al-indirizzo').fill(''); await p.locator('.sheet [type=submit]').click(); const base = await p.evaluate(() => TRIP.days[0].base); await st.locator(`a[href$="destination=${encodeURIComponent(`Casa 'Blu' b, ${base}, Islanda`)}"]`).waitFor();
+        // La data cambia: l'alloggio non sparisce, si dice in cima con il suo codice, e con un tocco passa alle notti nuove. Se il posto non c'è più si può solo togliere, e si conferma
+        await p.evaluate(k => { const x = Object.values(JSON.parse(localStorage.getItem(k)))[0]; localStorage.setItem(k, JSON.stringify({ prima: { ...x, id: 'prima', da: x.da.replace('-07-', '-06-'), a: x.a.replace('-07-', '-06-') } })); }, K2); await giorno(`${anno}-07-03T20:00:00Z`, '');
+        const vecchio = p.locator('#alloggi [data-act="alloggio"]'); if (!(await p.locator('#alloggi').innerText()).includes(`Casa 'Blu' b a ${base}: salvato dal 3 al 4 giugno, ora si dorme lì dal 3 al 4 luglio. Codice: ZX81`) || !/^A /.test(await p.locator('.stanotte b').innerText())) visto.passa = await p.locator('#alloggi').innerText();
+        await vecchio.click(); if (await p.locator('#al-codice').inputValue() !== 'ZX81') visto.passa = 'foglio vuoto'; await p.locator('.sheet [type=submit]').click(); await p.locator('#alloggi').waitFor({ state: 'detached' }); if (!/Casa 'Blu'/.test(await st.innerText()) || (await tieni()).length !== 1) visto.passa = await tieni();
+        await p.evaluate(k => { const x = Object.values(JSON.parse(localStorage.getItem(k)))[0], y = { ...x, id: 'altro', dove: 'Altrove', da: x.da.replace('-07-', '-08-'), a: x.a.replace('-07-', '-08-') }; localStorage.setItem(k, JSON.stringify({ altro: y })); }, K2); await giorno(`${anno}-07-03T20:00:00Z`, '');
+        const box = p.locator('#alloggi'); if (!(await box.innerText()).includes(`Casa 'Blu' b ad Altrove, dal 3 al 4 agosto: nel programma quelle notti non ci sono più. Codice: ZX81`) || await p.locator('.stanotte [data-act="alloggio"]').count() !== 1) visto.rivedi = await box.innerText(); if (await largo(p)) visto.largo = 'da rivedere';
+        await box.locator('button').click(); await p.locator('.sheet [data-no]').click(); if ((await tieni()).length !== 1) visto.tolto = 'senza conferma'; await box.locator('button').click(); await p.locator('.sheet [data-ok]').click(); await box.waitFor({ state: 'detached' }); if ((await tieni()).length) visto.tolto = await tieni();
+        if (mandato.length) visto.mandato = mandato;
       }
     }),
     // In viaggio, in un giorno che ha un piano B: con il sole sta chiuso, con il temporale si apre da solo sotto la previsione. Prima di partire le previsioni stanno sopra la valigia
