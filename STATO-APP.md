@@ -51,12 +51,14 @@ Static site, no framework. `build.ps1` only writes the generated files.
 - `viaggi.js`: the old address (`destination.route.date.answers`), the list on this phone, the offline copy.
 - `daniele.js`: the created trips, for Daniele only, after Google sign-in. The only page that loads the Firebase library (`vendor/firebase-*`).
 - `chiedi.js`: the "Chiedi a Daniele" box, in a trip (Programma, Info) and under the proposals, where it asks for a missing destination. It opens WhatsApp with the message written; the link never has the creator's key. The number is read from `pubblico/contatto` and kept on the phone. Never write it in this public repository.
-- `pdf.js`: the trip as an A4 PDF, made on the phone from "Il viaggio in PDF" in Programma: cover, map, days, things to book, entry rules, emergencies, driving, suitcase, phrases, photo credits. No stories or games. `pdfSheet()` in `app.js` loads it with the library (`vendor/jspdf-4.2.1/`, MIT) and the fonts (OFL; cut to Latin, Greek, Cyrillic and currency signs) only when asked, so after the first time it also works offline. On iPhone the share menu opens only right after a tap: for this there is a button once the file is ready. The link inside never has the creator's key. Phrases in other alphabets are printed with their pronunciation. To check a change, make the PDF of every destination and look at the pages.
+- `pdf.js`: the trip as an A4 PDF, made on the phone from "Il viaggio in PDF" in Programma: cover, map, "Il viaggio in una pagina" (a table with one row per day: stops with times, night, driving; the page to print), days, things to book, entry rules, emergencies, driving, suitcase, phrases, photo credits. No stories or games. `pdfSheet()` in `app.js` loads it with the library (`vendor/jspdf-4.2.1/`, MIT) and the fonts (OFL; cut to Latin, Greek, Cyrillic and currency signs) only when asked, so after the first time it also works offline. On iPhone the share menu opens only right after a tap: for this there is a button once the file is ready. The link inside never has the creator's key. Phrases in other alphabets are printed with their pronunciation. To check a change, make the PDF of every destination and look at the pages.
 - `componi.js`: builds the whole trip from the catalogue, on the phone, without AI. Only that destination is read.
 - `partner.js`: the links to search and book. See "Links to search and book".
 - `voli.js`: from the flight times to the adapted days. Calculations only, no texts from outside the catalogue. See "Flights and nights".
 - `app.js`: the five screens. `archivio.js`: what the person does, only on their phone. `art.js`: drawings. `esperimenti.js` and `.css`: story book.
 - `pwa.js`, `strumenti/sw-modello.js`: install, offline, updates. Cache names start with `creaviaggi-`, because another app on the same site deletes those that start with `viaggi-`.
+- `strumenti/pagine.js`, `pagine.css`, `sito.json`: the pages that Google can find, switched off. See "Pages for Google".
+- `trasloco.js`, `strumenti/pubblica.js`, `strumenti/vecchio-indirizzo/`: the move to another address, ready and switched off. See "If the app moves to another address".
 - `foto/`: light copies of the photos, made by `strumenti/foto-leggere.py`. See "Speed and access".
 - `strumenti/prova-abbina.js`: the cases with one exact answer run only on four fixed routes of Albania, Croatia and Iceland (`percorsi`), so a new destination or route cannot break them. The general rules run on the whole catalogue. `prova-componi.js` also has a speed check (400 ms): it fails if other heavy programs run at the same time, so run it alone. Their cost is fixed in the test too. **A rule for both chats: a test on the real catalogue checks that nothing is wrong; it never asks that something is missing, nor which trip comes first.**
 
@@ -134,6 +136,13 @@ Asked by Daniele on 24 December 2026 ("more visually satisfying, catchier"). **O
 - Preview: photo to the top, one photo for each day (the first place of the day with a photo not used yet), all the authors under the list. "Il più adatto a te" is only on a first proposal with more points than the second.
 - Computers (from 900 px): photo on the left, choices on the right; proposals side by side.
 - Checked on 24 December 2026: 390, 320, 820 and 1440 px, phone turned sideways, light and dark, without photos, reduced motion, variants, back to the proposals at the same point, a trip created. Not tried: a real iPhone.
+
+### On a computer (from 900 px)
+
+One block at the end of `app.css`; below 900 px nothing changes (compared element by element with the version before, at 390 and 820 px: the same positions).
+
+- `.colonne` holds two columns, which on a phone are simply one after the other. In a trip (`renderProg()`): the trip and the map on the left, the days on the right. Before creating it (`viaggio()` in `crea.js`): the days on the left, the form with the date on the right. The form moves together with the page and stops when its button is in view (`position: sticky; bottom: 0; align-self: end`), so it can be higher than the screen; "Scegli la data" is hidden there, because the form is already next to it.
+- The cover photo goes from edge to edge. In "Mappa" the stops of the day are next to the map (`.lato` in `index.html`); in "Scopri" the places are two in a row. "Giochi", "Info" and the page of today during the trip keep the narrow column.
 
 ## Flights and nights
 
@@ -248,21 +257,57 @@ The photos in the picture ask for no credit: Berat by Konpasu.de and Kirkjufell 
 
 ### If the app moves to another address
 
-Nothing is decided: Daniele decides, and it is better before many links are shared. Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com, read on 24 December 2026). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there.
+**Ready since the night of 24 December 2026, switched off.** Nothing is decided: it waits for Daniele to choose the address. Better before many links are shared.
 
-The easy place is **Firebase Hosting**, in the project that already has the database. Official prices, read on 24 December 2026: 10 GB of files and 360 MB of transfer a day free, then $0.026 per GB and $0.15 per GB. The site is 48 MB; a first visit is about 2 MB, a whole trip with its photos up to about 9 MB, so the free part is roughly 40 to 100 new trips opened a day. As for the database, there is no spending cap.
+Why: the rules of GitHub Pages say that it may not be used to run an online business or a site mainly for sales ("GitHub Pages limits", docs.github.com). A free app without commissions is another thing; one that sells trips or earns commissions should not stay there. A second good reason: the app shares its address with the other app of Daniele (`danibigjack.github.io/Viaggi/`), and pages of the same address can read what the other keeps on the phone. That repository is never touched.
 
-A second good reason: the app shares its address with the other app of Daniele (`danibigjack.github.io/Viaggi/`), and pages of the same address can read what the other keeps on the phone. The two use different names (`crea-viaggi:`, `trip:<code>:`, caches `creaviaggi-`), so they do not disturb each other, but an address of its own separates them for good. That repository is never touched.
+Advised: **a name of Daniele's own** (a `.it` costs about 11 euros a year), with the files on **Firebase Hosting**, in the project that already has the database. With a name of their own the host can change again and nobody notices. Free part: 10 GB of files and 360 MB of transfer a day, then $0.026 and $0.15 per GB, with no spending cap (firebase.google.com/pricing, 24 December 2026). Measured that day: about 1 MB for the first page with the app saved, 1 to 2.5 MB more for a trip with all its photos, almost nothing afterwards; so some 100 new people a day are free. Not good: Netlify's free plan (every publication costs credits, about 20 a month), Vercel's (not for business). Cloudflare is free without a limit, but its static files do not answer to requests for a piece of a file, which Safari needs for the music of the book.
 
-What the move needs:
+**How trips survive** (all tried by `prova-trasloco.js`)
 
-1. **Old links go on working.** The old address keeps only a small page that opens the new one with the same `?v=` and the same `#creatore=`. It must stay for as long as links are around: a trip lives 12 months after it was last opened.
-2. **What is on the phones belongs to the old address:** list of trips, creators' keys, ticks, stamps, copies for offline use. The browser does not carry them over. The small page can read them there and hand the list and the keys to the new address after `#`, which is never sent to a server. Without this, whoever has not saved "Il mio link" can no longer delete their trip.
-3. **The old service worker** answers every visit with the old app: a last `sw.js` at the old address must remove itself and its caches, or nobody ever sees the small page.
-4. **Icons on the Home screen** open the old address: they go on through the small page, but people should add the new one.
-5. **Database:** the rules do not look at the address, so no change. If the web key has been limited to the site address ("Set up in Firebase"), the new one must be added. The Google sign-in of `?daniele` needs the new address among the authorised ones.
-6. **Publishing:** today a push to main is enough. Firebase needs a GitHub Action with a key kept in the secrets of the repository, or the command line of whoever publishes.
-7. Then: the address of the picture in `index.html` (`og:image`), the address in the texts, in the partner accounts and in `LAVORO.md`.
+- The browser ties what it saves to an address: list of trips, creators' keys, ticks, stamps, copies for offline use. So the old address keeps a **small page** (`strumenti/vecchio-indirizzo/`) that opens the new one with the same `?v=` and `#creatore=`, and hands over what the phone had.
+- It travels in the link after `#trasloco=`, compressed: what is after `#` is never sent to a server. `trasloco.js` packs and unpacks, `loader.js` loads it only for these links and cleans the address first, because the keys are in there. Like the personal link, it stays in the history of that person's own browser.
+- **On `github.io` these links do nothing** (`TRASLOCO` in `loader.js`), so today nothing of this can be used on the live site. If the new address were ever another `github.io` one, change that line.
+- Such a link can be written by anybody: only known keys with simple values are accepted, and nothing that is already there changes. Tried with some 800 links with wrong values in every place: no page breaks. The same pack is opened once, so what somebody deletes does not come back.
+- **The last `sw.js` of the old address** replaces the app's one like any update. It shows the small page if the new address answers within four seconds; if not, it opens the old saved copy, so who is travelling without network still has the programme.
+- Icon on the Home screen: it goes on working through the small page, which explains how to change it. On iPhone the new icon starts without ticks and stamps, and the page says so.
+- "Salva il tuo link" appears again on purpose: the personal link has the new address.
+- The privacy page names GitHub or Firebase by itself, from the address where it is opened. **Daniele has not yet said yes to the words for Firebase** (`GITHUB` in `privacy.js`); when they do, change its date too.
+
+**Traps**
+
+- **Never set a custom domain in the GitHub Pages settings, never delete, rename or hide this repository, never remove `sw.js` from the old address.** Tried: with a redirect or without `sw.js`, a phone that has the app stays on its old copy for ever, and its trips and keys never arrive.
+- The small page stays for as long as links are around: a trip lives 12 months after it was last opened.
+
+**The order of the move.** D = Daniele, the others the app chat.
+
+1. D: the address, the yes to the words of the privacy page.
+2. D: in Google Cloud Shell (shell.cloud.google.com, account of the project), paste the block below. It lets this repository, only from `main`, publish the site: no key to keep. It prints a line that starts with `projects/`.
+3. D: in GitHub, Settings, Secrets and variables, Actions, Variables: `ACCESSO_GOOGLE` = that line, `SITO_NUOVO` = `si`. From now on every push to `main` goes to both places. In Firebase, Hosting, "Release storage settings": keep 10 versions, because every publication counts 86 MB.
+4. Run the action "Nuovo indirizzo" and try the app on the free address of the project (`trip-planner-dani.web.app`, or the site named in `firebase` of `sito.json`): `?daniele`, a trip created and deleted, the music of the book on a real iPhone.
+5. D: Firebase, Hosting, "Add custom domain", and the lines it asks for in the settings of the name. Authentication, Settings, Authorized domains: add it, for `?daniele`. If the web key was limited to the address of the site, add it there too.
+6. `strumenti/sito.json`: `indirizzo` = the new one, `vecchio` = `https://danibigjack.github.io/crea-viaggi/`. Build, all the tests, publish.
+7. `node strumenti/pubblica.js`, then put the content of `strumenti/uscita/vecchio/` alone in a new branch `vecchio-indirizzo`.
+8. D: GitHub, Settings, Pages, Branch: `vecchio-indirizzo`, Save. **This is the move.** To go back, choose `main` again: tried, the app is there again at the second opening.
+9. Open an old link on a phone that had the app. Then the address in `LAVORO.md`, in the texts and in the partner accounts, and the pages for Google.
+
+```bash
+P=trip-planner-dani; R=DaniBigJack/crea-viaggi; S=pubblica-sito@$P.iam.gserviceaccount.com; gcloud config set project $P
+gcloud services enable iamcredentials.googleapis.com sts.googleapis.com firebasehosting.googleapis.com
+gcloud iam service-accounts create pubblica-sito --display-name="Pubblica il sito"
+gcloud projects add-iam-policy-binding $P --member="serviceAccount:$S" --role=roles/firebasehosting.admin --condition=None
+gcloud iam workload-identity-pools create github --location=global
+gcloud iam workload-identity-pools providers create-oidc crea-viaggi --location=global --workload-identity-pool=github --issuer-uri=https://token.actions.githubusercontent.com --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository" --attribute-condition="assertion.repository=='$R' && assertion.ref=='refs/heads/main'"
+N=$(gcloud projects describe $P --format='value(projectNumber)')/locations/global/workloadIdentityPools/github
+gcloud iam service-accounts add-iam-policy-binding $S --role=roles/iam.workloadIdentityUser --member="principalSet://iam.googleapis.com/projects/$N/attribute.repository/$R"
+echo "projects/$N/providers/crea-viaggi"
+```
+
+**The files.** `strumenti/pubblica.js` writes two folders in `strumenti/uscita/` (not in GitHub): `sito/` for Firebase, with only the files of the app (no `.md`, no `strumenti/`) and the headers, and `vecchio/` for the old address. `.github/workflows/pubblica.yml` publishes the first one; it does nothing without `SITO_NUOVO`.
+
+**Tests.** `node strumenti/prova-trasloco.js` (15 seconds, Playwright): 27 of 27, from an address of this computer to another. Run it when `trasloco.js`, `loader.js`, `viaggi.js`, `pwa.js` or `sw-modello.js` change. Tried also in WebKitGTK, the engine of Safari, with a link of 50,000 letters; and the folder for Firebase in its simulator (addresses, headers, missing pages) and with `prova-pagine.js`.
+
+**Not tried:** a real iPhone, also from the icon; the real Firebase Hosting, so the block above, the action and the music; `?daniele` at the new address.
 
 ### Small ones of New Zealand and Japan
 
@@ -283,6 +328,24 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - The cards say things once: no "da calcolare" box when the cost is missing (the warning says it), no "Dura 7 giorni, come vuoi tu", and who knows the places is written once below when it is the same for all. In the days, "Visitato da Daniele" and "Da fonti controllate" are on every stop only when a trip has both.
 - "Scegli la data" near the top of a trip goes to the form. In the form the flight search comes right after the city, and "Avete già i voli?" is closed: it opens by itself after a tap on the search, and is open when a created trip is changed.
 
+### All the places: for who already knows where to go
+
+Until the night of 24 December 2026 the six questions were the only way in: who wanted Norway had to guess the answers that lead there. Now "Sai già dove andare? Tutte le mete" is on the first question and under the proposals.
+
+- `#mete`: every destination with its cover, how many trips, how long, in which months; a tap on a month leaves only what can be done then. `#mete-<destination>`: its trips, the month chosen first, then the shortest. `#scheda-<route>`: the trip, on the same page as from the proposals (`viaggio()` in `crea.js`), with the way back to its place.
+- **The answers of the person are not touched.** While a trip is open from there, `guarda()` uses the answers that fit it (`A.risposte`, as for the pages for Google), so nothing is removed and every month can be chosen; when the page is left, the real ones come back (`vere`). Nothing is written on the phone until a trip is created.
+- A trip created from there is saved with those answers, and "mese flessibile": in `?daniele` they are not what the person said. The database rules have no field to tell the two apart.
+- All the numbers come from the summary of the catalogue: a new destination appears by itself. A missing cost is said.
+- `neiMesi()` says two seasons as they are: "da dicembre ad aprile, a settembre e ottobre".
+
+### Three proposals that are not the same
+
+`proponi()` in `abbina.js`: the first is always the trip with the most points. For the second and the third, a trip in the same destination as one already chosen counts 5 points less (out of 100), and up to 10 more if it passes by the same places (`UGUALI`). So a good trip somewhere else comes before the twin of the first, but not one that fits much worse. On 4,000 random visits with the catalogue of 24 December 2026, two proposals in the same destination went from 896 to 630; the rest are answers that only one destination fits. Average cost: a third of a point.
+
+### The climate of a route
+
+`climate` can also be on a route, in the same form as on the destination (`tmax_c`, `tmin_c`, 12 numbers each): then `abbina.js` uses that one for the climate question and for the words on the card, and `build.ps1` copies it to `sommario.json`. Without it nothing changes. Asked on 24 December 2026, because "Plitvice d'inverno" says 12 °C in December: it is the climate of Skradin, on the coast, where that route never goes. The key is not in the format yet, that is up to the catalogue chat.
+
 ### When no trip fits
 
 **Online since the evening of 24 December 2026**, asked by the overview chat. Before, the screen said that the catalogue is small, then showed the answers, then the nearest trips.
@@ -294,6 +357,15 @@ The privacy page and the final security check of phase 5 are done. What comes ne
 - `quasi()` and `cambi()` in `abbina.js`. `quasi()` now says the real length and climate of the trip: before, a trip of 35 °C could come out with "clima mite", because the neighbouring climate is accepted, and one of 11 days with "12 giorni". Never empty: checked on one combination in 31 at every run of `prova-abbina.js`, with all the changes tried for real.
 - A trap for whoever changes the style: a `transform` on the pressed button makes the touch area of the card small again, and the tap on the photo is lost (`.vicino .btn:active`).
 - **Big changes are not alone** (`grosso` in `abbina.js`): when the only single changes are big (more than 4 days, 3 months, 3 steps of effort or wild, or from one end of climate or budget to the other), the best trip with two small changes comes first, if there is one.
+
+### The trip follows its date
+
+Reading four trips from start to end (24 December 2026) showed things that were right for the country and wrong for the trip: mosquito spray and "d'estate in Dalmazia fa caldo" for Plitvice in January, a trip to Japan created on the worst days of the Golden Week with the warning hidden in Info. The app now reads four optional things; without them nothing changes. **The format and the texts are up to the catalogue chat; asked in the mailbox, message 31.**
+
+- **`periods`** in `destinazione.json`: holidays and special periods, `{ "name", "from", "to", "text", "avoid" }`. With the year ("2027-02-08") they count once, without ("12-24") every year, also across New Year. `C.periodi()` in `componi.js` finds those that touch the trip. They show when choosing the day of arrival (`periodo()` in `dettagli.js`), at the top of Programma, in the day itself, during the trip and in the PDF. With `avoid: true` the app proposes the nearest day of arrival that leaves them out, and the first proposed date avoids them if the month allows it.
+- **Conditions** `months`, `blocks`, `car`: "only in these months", "only if the trip has one of these stops", "only for who drives". For the suitcase they are a fourth element (`["zanzare", "Antizanzare", "…", { "months": [5,6,7,8,9] }]`), for missions and "Buono a sapersi" keys of the object, for the bingo the line becomes `{ "text": "Aurora boreale", "months": [9,10,11,12,1,2,3] }`. One function for all, `vale()`. The bingo shows only with at least 16 lines left.
+- **Usual temperatures** above the suitcase and in the PDF, from `climate`: only if the trip sleeps where they were measured, otherwise nothing.
+- Prices changed from another currency are written without decimals from 10 euros up ("Circa 27 €", not "27,1").
 
 ### Closing days
 
@@ -326,6 +398,14 @@ While the trip is on (`phase() === 'during'` in `app.js`, on the clock of the pl
 - To try another date: `ls('sim')` as before, or a fake clock in Playwright (`page.clock.setFixedTime`).
 - Without network the weather line is empty and the rest is the same.
 
+**A late landing when day 1 has a ride and a stop** (train from the airport, then a walk in the evening): the ride stays, whatever the hour, with the line that tells to check if there is still one, and the stop goes to another day. Before 24 December 2026 the whole trip was refused from about 19:00 (`solo` in `arrivo()`, `voli.js`). No route online has such a day yet; the test uses a copy of Japan.
+
+**Bad weather** (24 December 2026). The day's plan B was only inside the open day, now it is on today's page too, closed: "Qualcosa non va? C'è un piano B". From 10 mm of rain, thunderstorm, snow or wind from 50 km/h (`brutto()` in `app.js`) it opens by itself and goes up under the forecast; in the evening the same for tomorrow. Wind from 10 m/s is written in every forecast. In the last nine days before leaving, one line above the suitcase sums up the real forecast of the places of the trip (`meteoValigia()`). The forecast is that of the place where one sleeps, not of each stop.
+
+### Light, midnight sun and polar night
+
+`sun()` in `app.js` gives sunrise, sunset and hours of light; `luce(d)` turns them into words for the three places that show them (day cards, the line of the night, the day view during the trip). The PDF shows no light. Where the sun does not set: "Non cala" and "resta chiaro anche di notte". Where it does not rise (north of about 67.4° in December): "Non sorge", plus the hours of blue light, from the civil twilight (sun less than 6° below the horizon), or "buio anche a mezzogiorno". With less than 5 hours of sun one line says from when to when it is light, because the hours of sun alone look too few. All computed, nothing from a source. Tested every day of a year from 65.6° to 78.2° north. In `voli.js` `sole()` already had both cases: with no sunrise every hour counts as dark for who drives.
+
 ### What to book and when
 
 Info opens with "Che cosa prenotare e quando" instead of one long list, and the PDF too. `todo` in `componi.js` gives each thing a group (`q` in the fourth element), `gruppiTodo()` in `app.js` writes them:
@@ -340,6 +420,13 @@ Info opens with "Che cosa prenotare e quando" instead of one long list, and the 
 The keys of the ticks did not change, so nobody loses them. The example trip has no groups and keeps one list.
 
 **Reminders** (`promemoria()`): "Aggiungi al calendario" also writes, only for what has no tick, a day one week before each date (for `book_opens_days` the very day it opens, nothing if it is past), one a month before the trip and one a week before. They are days like the others in the file: the private link is never in it. They do not follow later ticks: whoever imports the file again gets the same events updated (same UID), if the calendar does so.
+- A block may have `book_ahead: true`, like a link: it goes in the list also without a number of days ("Quando avete i voli", no date). **The catalogue does not use it yet** and the validator does not know it: asked in message 34 of the mailbox. Until then a place that says only "Si prenota" in its price note is not in the list.
+
+### The friend who gets the link
+
+Who opens a secret link without having created the trip sees one box at the top, once (`amicoHTML()` in `app.js`, `ui:amico`): what the page is, that the app books nothing, that choices and ticks stay on their phone, and a link to make a trip of their own.
+
+Because nothing is shared between phones, two buttons send a text with the share sheet of the phone (or copy it): "Manda le mie scelte" under the optional activities, when there is at least one choice, and "Manda l'elenco agli altri" in Info, with what is still to do, the dates and what has a tick. The text ends with the link of the trip, like "Manda il viaggio". Nothing goes to the database.
 
 ### Without a network
 
@@ -387,6 +474,48 @@ The second visit was already fast (0.2 and 1 s) and still is.
 
 `strumenti/prova-pagine.js` (Playwright, 20 seconds) opens every page like a phone: the six questions, the first page with a trip in the list, one trip for each destination with its five sections, SOS, book, no network after the first visit, light photos missing. It fails on any error of the browser and on anything wider than the screen. **Run it before every publication:** on the version of that afternoon it finds the fault of the first page, which the other tests did not see.
 
+## Pages for Google
+
+Asked by the overview chat (point 5 of its list), done on 24 December 2026. **Ready and switched off: nothing of this is online.** It waits for Daniele to choose the final address.
+
+Why: the app is one page that asks questions, so Google has nothing to read, and `index.html` has `noindex` on purpose: the private trips (`?v=`) use the same file. The pages for Google are separate, in `viaggi/`: one list, one page for each destination, one for each route. Today 56.
+
+**How it works**
+
+- `strumenti/pagine.js` writes them from the catalogue, with the same calculations as the app (`abbina.js`, `componi.js`, `costi.js`, `voli.js`): days, map, months with temperature and cost, where to sleep, what to book, photos with author and licence, sources. A price that is missing is said to be missing. Nothing is written by hand and there are no invented words. `build.ps1` runs it, so a new destination gets its pages by itself.
+- `strumenti/pagine.css`: their style, the colours of `app.css`. The pages have no JavaScript and call nobody outside. Letter sizes are in `rem`, so they follow the size chosen in the browser.
+- To see them while they are off: `node strumenti/pagine.js --guarda`, then `http://localhost:8124/viaggi/`. It writes nothing.
+- The orange button opens `#apri-<route>` in the app: `apri()` in `crea.js` shows that trip also to somebody who has not answered the questions (`risposte()` in `abbina.js` gives answers that fit the route, any month). Answers already given stay if they fit; if not, "Rimetti com'era" brings them back.
+- `sw.js` answers every page of the site with the app. One line in `strumenti/sw-modello.js` leaves `viaggi/` to the network. **That line must be online some days before the pages**, or a phone that has the old `sw.js` shows a broken page. It can go online now: it changes nothing else.
+- `strumenti/prova-google.js` (half a minute, Playwright) tries everything in memory, also while the pages are off: links, titles, photo credits, the address, 390, 320 and 1280 px, text at 200%, every button, a phone that already has the app. **Run it before every publication once the pages are on.** axe finds nothing on the 56 pages, light and dark.
+
+**The address is in one place,** `strumenti/sito.json`:
+
+| Key | What |
+|---|---|
+| `indirizzo` | The full address of the site, with `/` at the end. `sitemap.xml`, the pages and the picture of the messages in `index.html` follow it |
+| `pagine` | `true` writes `viaggi/`, `sitemap.xml` and, only if the site is at the root of its address, `robots.txt`. `false` deletes them |
+| `google` | The name of the file that Search Console gives ("HTML file" method), or empty |
+
+After a change: `node strumenti/pagine.js`, then `build.ps1`. Never edit `viaggi/` by hand.
+
+**To switch them on**
+
+1. Daniele chooses the address ("If the app moves to another address"). Better before than after: Google needs weeks to follow a change.
+2. The line of the service worker has been online for some days.
+3. `indirizzo` and `pagine` in `sito.json`, build, all the tests, publish.
+4. Daniele signs in to Google Search Console and adds the site; the file name goes in `google`, publish again, then give Search Console `sitemap.xml`. In a folder such as `/crea-viaggi/` Google does not read `robots.txt`: not a problem, without one everything may be read.
+
+**Only Daniele can decide**
+
+- The address, and the day the pages go online.
+- One more sentence in the privacy page: the pages have links to the sources, which are other sites. Today it names only the authors of the photos, Viaggiare Sicuri and MET Norway.
+- Whether the pages say how the texts were made. Google suggests thinking about it when texts are written with automatic help ("Creating helpful content", developers.google.com, read on 24 December 2026). Daniele has not visited many of these places, and the pages already say so.
+
+**What to expect.** Google does not promise to show a page. It can treat many pages made from a template as spam if they do not help the reader ("Spam policies", same site): so each page is a whole trip, not a door to the app. If a new destination has little text, it is better to wait before giving it pages. Prices are missing for four routes of Norway and one of New Zealand: they arrive from the catalogue.
+
+**Not tried:** a real iPhone, Google's own test of the data in the pages (it needs a public address), and how Google shows them.
+
 ## Changing a created trip
 
 **Ready since 24 December 2026, switched off** (`CAMBIA = false` in `config.js`). With it, who created a trip can change the day of arrival, the flight times, how many people and the city, from Programma or Info ("Cambia i dettagli"), until the trip ends. The route and the six answers stay: for another month a new trip is needed. The link stays the same.
@@ -409,7 +538,7 @@ Checked on 24 December 2026: rules on the emulator 100 of 100; `prova-componi.js
 
 ## Cost per day
 
-**Calculation online since 24 December 2026, with the first prices in the catalogue since that evening** (since the night all ten destinations have prices; which routes still miss a part is in `COSTI.md`). A route that misses a part says "da calcolare", or keeps its old `budget_day_eur` if it has one. Daniele agreed to the method on 24 December 2026, on a card. The method, the keys proposed for the catalogue and what is missing are in `COSTI.md`; the prices collected, with pages and dates, in `strumenti/prezzi.json`. **Since the late evening of 24 December that file has all ten destinations**, copied into the catalogue the same evening, and the parking of the three Croatian routes, still to be copied. The routes that end in another town miss the fee for leaving the car there: only a real quote helps.
+**Calculation online since 24 December 2026, with the first prices in the catalogue since that evening** (since the night all ten destinations have prices; which routes still miss a part is in `COSTI.md`). A route that misses a part says "da calcolare", or keeps its old `budget_day_eur` if it has one. Daniele agreed to the method on 24 December 2026, on a card. The method, the keys proposed for the catalogue and what is missing are in `COSTI.md`; the prices collected, with pages and dates, in `strumenti/prezzi.json`. **Since the late evening of 24 December that file has all ten destinations**, with the parking of the three Croatian routes, and the catalogue has copied them all. The routes that end in another town miss the fee for leaving the car there: only a real quote helps.
 
 A trip whose cost is still to be calculated comes after one with a true price just over the budget, when the rest is equal (`valuta` in `abbina.js`). It is never left out for this.
 

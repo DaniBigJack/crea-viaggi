@@ -34,7 +34,7 @@ body:not(.viaggio) .salta button+button{display:none}
 header{background:var(--fjord);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
 header h1{font-size:20px;font-weight:800;white-space:nowrap}
 @media(max-width:440px){header .motto{display:none}}
-header .motto{font:600 18px Caveat,cursive;color:#ffd2b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .motto{font:600 18px Caveat,cursive;color:#ffd2b8;white-space:nowrap;overflow:hidden;padding-right:5px;text-overflow:ellipsis}
 header .sp{flex:1}
 .sync{flex:none;font:700 11px Montserrat,sans-serif;padding:4px 8px;border-radius:10px;background:rgba(255,255,255,.14);color:#dbe8ef;white-space:nowrap;border:0;cursor:pointer}
 .sync.on{background:#2f6a8d;color:#fff}
@@ -92,7 +92,7 @@ textarea.i{min-height:90px;resize:vertical}
 .todo li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
 .todo input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--or);flex:none}
 .todo b{display:block}.todo small{color:var(--mute);font-size:14px}
-.gruppo{margin:26px 0 4px}h2+.gruppo{margin-top:12px}.gruppo+p{margin:0 0 4px}.btn.promemoria{margin-top:16px}
+.gruppo{margin:26px 0 4px}h2+.gruppo{margin-top:12px}.gruppo+p{margin:0 0 4px}.btn.promemoria{margin-top:16px}.btn.manda{margin-top:14px}
 .todo li.done b{text-decoration:line-through;color:var(--mute)}
 .when{margin-left:auto;flex:none;font:700 13px Montserrat,sans-serif;color:var(--or2);text-align:right;padding-top:3px}
 .news{list-style:none;margin:0;padding:0}
@@ -715,7 +715,7 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .adesso{list-style:none;margin:16px 0 0;padding:0}
 .adesso li,.stanotte{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .adesso .che{flex:1;min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:4px;color:inherit;text-decoration:none}
-.adesso .che>span{display:flex;align-items:baseline;gap:10px}.adesso time{flex:none;min-width:44px;color:var(--mute);font-weight:700;font-size:15px}.tardi{margin:12px 0 4px}.adesso .orari,.domani a .orari{margin-top:4px;font-size:14px;line-height:1.45;color:var(--mute)}
+.adesso .che>span{display:flex;align-items:baseline;gap:10px}.adesso time{flex:none;min-width:44px;color:var(--mute);font-weight:700;font-size:15px}.tardi,.pianob{margin:12px 0 4px}.domani .pianob{background:var(--bg)}#meteo-valigia:empty{display:none}.adesso .orari,.domani a .orari{margin-top:4px;font-size:14px;line-height:1.45;color:var(--mute)}
 .adesso .via .che{color:var(--mute)}.adesso .via b{font-weight:600}
 .adesso .ora{margin:6px 0;padding:12px 12px 12px 14px;border:0;border-left:4px solid var(--or);border-radius:16px;background:var(--card)}.adesso .ora b{font:800 18px/1.25 Montserrat,sans-serif}
 .adesso .tag{align-self:flex-start;margin:0;color:var(--or2);background:none;padding:0;font:800 13px Montserrat,sans-serif}
@@ -912,9 +912,12 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
 .vicino{position:relative}.vicino .btn::after{content:"";position:absolute;inset:0;border-radius:26px}.vicino .credit a{position:relative;z-index:1}
 /* Un transform sul pulsante premuto stringerebbe l'area toccabile al pulsante solo, e il tocco sulla foto andrebbe perso */
 .vicino .btn:active{transform:none}
+/* Le mete: i posti con la foto più bassa, così se ne vedono di più */
+.mete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:18px 0 0}.mete b{font:700 15px Montserrat,sans-serif}.mete .btn{min-height:44px}
+.posti{gap:16px}.posti .pfoto{height:190px}.posti .sotto{padding:4px 16px 10px}.posti .sotto p{margin:0}.posti .btn{padding:0;min-height:44px}.posti .sotto>p:first-child{display:flex;align-items:center;gap:12px}.posti .sotto .btn{flex:none}.su{margin:0 0 -8px}.su .btn{padding:0}.su+h2{font-size:30px;letter-spacing:-.02em}.quando{margin:14px 0 6px}
 .altre button{display:flex;align-items:center;justify-content:space-between;gap:12px}.altre small{margin:0!important;white-space:nowrap}
 .indietro{position:absolute;z-index:1;left:max(16px,calc(50vw - 304px));top:calc(env(safe-area-inset-top) + 64px);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:rgba(8,22,32,.5);color:#fff;font:700 14px Montserrat,sans-serif;text-decoration:none}
-.indietro::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin-left:3px}
+.indietro::before,.su .btn::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin-left:3px}
 .pday{background:var(--card);border-radius:20px;margin:10px 0}
 .pday summary{display:flex;gap:12px;align-items:center;padding:8px 16px 8px 8px;min-height:56px;cursor:pointer;list-style:none}
 .pday summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.pday[open] summary::after{transform:rotate(225deg)}
@@ -952,7 +955,7 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
 .parti .avv:empty,#conto:empty,#consiglio:empty,#prima:empty{display:none}.parti .btn{margin-top:14px}
 .road.voli{margin:14px 0;background:none}.voli summary{min-height:50px;font:700 16px Montserrat,sans-serif}.voli .in{padding:0 14px 14px}
 .voli input{min-width:0}.voli .due{display:grid;grid-template-columns:3fr 2fr;gap:8px}
-#esito .nota,#chiusi .nota{background:var(--bg);margin-bottom:0}#esito .guaio,#chiusi .guaio,.box.guaio{border-left:4px solid var(--risk)}
+#esito .nota,#chiusi .nota,#periodo .nota{background:var(--bg);margin-bottom:0}#esito .guaio,#chiusi .guaio,#periodo .guaio,.box.guaio{border-left:4px solid var(--risk)}
 .cosa,#voli ul,#chiusure ul{margin:8px 0;padding-left:18px;font-size:15px}.cosa li,#voli li,#chiusure li{margin:4px 0}#voli,#chiusure{margin:14px 0}#voli p{margin:6px 0}
 
 /* Computer: la foto a sinistra a tutta altezza, le scelte a destra; le proposte una accanto all'altra */
@@ -967,4 +970,17 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
   .domanda .temabtn{background:var(--card);color:var(--ink)}
   body:not(.viaggio,.domanda,.anteprima) main:has(.proposte){max-width:1080px}
   .proposte{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.proposte>:only-child{max-width:480px}
+}
+
+/* Computer, dentro un viaggio: la foto da un bordo all'altro, il viaggio a sinistra e i giorni a destra; accanto alla mappa le tappe; i luoghi due per riga */
+@media(min-width:900px){
+  .viaggio main:has(#v-programma.on .colonne,#v-mappa.on,#v-scopri.on){max-width:1080px}
+  .viaggio .vcover{margin:0 calc(50% - 50vw)}.viaggio .vcover .vtx{left:max(16px,50% - 304px)}.viaggio .vcover:has(~.colonne) .vtx{left:max(16px,50% - 524px)}
+  .anteprima main:has(.colonne){max-width:1080px}.anteprima:has(.colonne) :is(.ptx,.indietro){left:max(20px,calc(50vw - 524px))}
+  .colonne{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-items:start}.colonne>div>:first-child{margin-top:16px}
+  /* Prima di creare il viaggio il modulo con la data scende insieme ai giorni e si ferma quando se ne vede il fondo, con il bottone */
+  .colonne:has(>.fianco){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.fianco{position:sticky;bottom:0;align-self:end}.colonne:has([data-parti]) [data-date]{display:none}
+  #v-mappa.on{display:grid;grid-template:repeat(6,auto) 1fr/minmax(0,3fr) minmax(0,2fr);gap:0 32px}
+  #v-mappa>*{grid-column:1}#v-mappa>.lato{grid-column:2;grid-row:3/8}#v-mappa .mapbox{margin:0;border-radius:20px;overflow:hidden}#v-mappa .gmap{height:min(74vh,720px)}
+  #v-scopri.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#v-scopri>:not(.sc){grid-column:1/-1}
 }

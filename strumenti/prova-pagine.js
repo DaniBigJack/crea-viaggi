@@ -18,16 +18,27 @@ const server = http.createServer((q, r) => {
   const K = 'crea-viaggi:risposte', RISPOSTE = { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
   // Un viaggio vero per ogni destinazione, con il link che ha tutto dentro: primo percorso, primo mese buono, l'anno prossimo
   const anno = new Date().getFullYear() + 1, due = n => String(n).padStart(2, '0');
-  const VIAGGI = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'sommario.json'), 'utf8')).destinazioni.map(d => {
+  const POSTI = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'sommario.json'), 'utf8')).destinazioni;
+  const VIAGGI = POSTI.map(d => {
     const r = d.routes[0], m = r.months[0];
     return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name };
   });
 
+  const CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
+  const DOC = { name: 'projects/x/databases/(default)/documents/viaggi/' + CODICE, fields: campi({ dest: 'islanda', route: 'is-ring-road', start: anno + '-07-03', persone: 3, citta: 'roma', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 } }) };
+
+  const conB = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'islanda', 'percorsi.json'), 'utf8')).routes.find(r => r.id === 'is-ring-road').days.findIndex((g, i) => i && g.plan_b);
+
   // Apre una pagina con il telefono vuoto, o con quello che c'è in "memoria", e raccoglie gli errori. Fuori dal nostro sito non si va
-  async function apri(indirizzo, { memoria = {}, altro = {} } = {}) {
+  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo } = {}) {
     const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: 'block', ...altro }), p = await cx.newPage(), errori = [];
     p.setDefaultTimeout(10000);
     await cx.route(u => !u.href.startsWith(U), r => r.abort());
+    // database: il viaggio che risponde al posto di quello vero, a chiunque lo chieda
+    if (database) await cx.route('https://firestore.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: r.request().method() === 'GET' ? JSON.stringify(database) : '{}' }));
+    // ora: il telefono crede che sia quel momento. tempo: le previsioni di quei giorni, uguali a tutte le ore
+    if (ora) await p.clock.setFixedTime(new Date(ora));
+    if (tempo) await cx.route('https://api.met.no/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ properties: { timeseries: Array.from({ length: 200 }, (_, i) => ({ time: new Date(Date.parse(ora) + i * 36e5).toISOString(), data: { instant: { details: { air_temperature: 9, wind_speed: tempo.vento } }, next_1_hours: { summary: { symbol_code: tempo.segno }, details: { precipitation_amount: tempo.mm } } } })) } }) }));
     p.on('pageerror', e => errori.push(e.message));
     p.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_FAILED|ERR_INTERNET/.test(m.text()) && errori.push(m.text().slice(0, 200)));
     await p.addInitScript(o => { for (const k in o) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(o[k])); }, memoria);
@@ -36,8 +47,8 @@ const server = http.createServer((q, r) => {
   }
   const largo = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   // Una pagina va bene se compare quello che deve esserci (aspetta), senza errori e senza uscire dai bordi
-  const pagina = (nome, indirizzo, aspetta, { memoria, poi } = {}) => async () => {
-    const visto = {}, { p, errori, chiudi } = await apri(indirizzo, { memoria });
+  const pagina = (nome, indirizzo, aspetta, { memoria, poi, ...altro } = {}) => async () => {
+    const visto = {}, { p, errori, chiudi } = await apri(indirizzo, { memoria, ...altro });
     try {
       await p.locator(aspetta).first().waitFor();
       if (poi) await poi(p, visto);
@@ -58,6 +69,7 @@ const server = http.createServer((q, r) => {
     if (await largo(p)) (visto.largo ||= []).push('giorno aperto');
   };
 
+  const COMPUTER = { viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false };
   const lavori = [
     pagina('Prima domanda, telefono nuovo', '', '.scelte button', {
       async poi(p, visto) {   // si risponde a tutte e sei con il dito, fino alle proposte
@@ -72,12 +84,59 @@ const server = http.createServer((q, r) => {
     pagina('Prima pagina con un viaggio nell\'elenco', '', '.miei a', { memoria: { 'crea-viaggi:viaggi': VIAGGI.slice(0, 2) } }),
     pagina('Proposte', '#proposte', '.prop', { memoria: { [K]: RISPOSTE } }),
     pagina('Proposte quando niente va bene', '#proposte', '#crea h2', { memoria: { [K]: { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 } } }),
+    // Chi sa già dove andare: un posto, un mese, un viaggio, la data. Le risposte date prima restano com'erano, e il tasto in alto torna ai viaggi di quel posto
+    pagina('Dalle mete a un viaggio', '#mete', '.posti .prop', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const quanti = await p.locator('.posti .prop').count(); if (quanti !== POSTI.length) visto.posti = quanti;
+      const D = POSTI[0], x = D.routes[0], m = x.months.at(-1);
+      await p.locator(`[data-quando="${m}"]`).click(); await p.locator(`.posti a[href="#mete-${D.id}"]`).click();
+      await p.locator(`a.pfoto[href="#scheda-${x.id}"]`).waitFor(); if (await p.locator('.prop').count() !== D.routes.length) visto.viaggi = 'non tutti'; if (await largo(p)) visto.largo = 'meta';
+      await p.locator(`a.btn[href="#scheda-${x.id}"]`).click(); await p.locator('[data-parti]').waitFor();
+      if (await p.locator('.ptx h2').innerText() !== x.name) visto.titolo = await p.locator('.ptx h2').innerText();
+      if (Number((await p.locator('#parti').inputValue()).slice(5, 7)) !== m) visto.mese = await p.locator('#parti').inputValue();
+      await p.locator('.indietro').click(); await p.locator('.su').waitFor();
+      const dopo = await p.evaluate(k => localStorage.getItem(k), K); if (dopo !== JSON.stringify(RISPOSTE)) visto.risposte = dopo;
+    } }),
+    pagina('Dalle mete, su un telefono nuovo', '#scheda-is-ring-road', '[data-parti]', { async poi(p, visto) { await p.goto(U + '#mete-non-esiste'); await p.locator('.posti').waitFor(); if (await p.evaluate(k => localStorage.getItem(k), K)) visto.risposte = 'scritte'; } }),
     pagina('Un viaggio prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, poi: apriTutto }),
     pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
+    // Sul computer: il modulo accanto ai giorni, con il bottone in vista mentre si leggono; nel viaggio i giorni accanto alla mappa, e la foto larga come lo schermo
+    pagina('Sul computer: prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, altro: COMPUTER, async poi(p, visto) {
+      await p.locator('.pday').nth(5).evaluate(x => x.scrollIntoView({ block: 'center' })); await p.waitForTimeout(150);
+      const [g, f, b] = await Promise.all(['.pday >> nth=5', '[data-parti]', '[data-parti] [type=submit]'].map(x => p.locator(x).boundingBox()));
+      if (f.x < g.x + g.width || b.y < 0 || b.y + b.height > 900) visto.accanto = { g, f, b };
+    } }),
+    pagina('Sul computer: il viaggio', '?t=albania-sud', '#v-programma .acc', { altro: COMPUTER, async poi(p, visto) {
+      const [m, g, foto] = await Promise.all(['.hero.vmap', '#acc', '.vcover'].map(x => p.locator(x).first().boundingBox()));
+      if (g.x < m.x + m.width || foto.x > 0 || foto.width < 1425) visto.accanto = { m, g, foto };
+      await sezioni(p, visto);
+    } }),
     pagina('Privacy', '?privacy', 'main h2'),
     pagina('Pagina di Daniele', '?daniele', 'main h2'),
     pagina('Link sbagliato', '?v=non-esiste', '.empty .btn'),
     ...VIAGGI.map(v => pagina('Viaggio ' + v.id, '?v=' + v.id, '#v-programma .acc', { poi: sezioni })),
+    // Chi riceve il link: un codice segreto, un telefono dove non c'è ancora niente. Sceglie, e manda scelte ed elenco agli altri
+    pagina('Il viaggio di un amico, dal link', '?v=' + CODICE, '#amico', {
+      database: DOC, async poi(p, visto) {
+        await p.evaluate(() => { window.mandati = []; navigator.share = async x => { mandati.push(x.text); }; });
+        await p.locator('#amico button').click(); await p.locator('#amico').waitFor({ state: 'detached' });
+        await p.locator('.optsum').first().click(); await p.locator('.rsvp .si').first().click(); await p.locator('[data-act="scelte"]').click();
+        await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#todo-volo').check(); await p.locator('[data-act="todo-manda"]').click();
+        const [a, b] = await p.evaluate(() => mandati);
+        if (!/^Le mie scelte.*\nSì: .+\nhttp.*\?v=\w{22}$/.test(a || '') || !/Da fare:\n- [^]*Già fatto:\n- Prenotare i voli\nhttp/.test(b || '') || /undefined|null/.test(a + b)) visto.mandati = [a, b];
+      }
+    }),
+    // In viaggio, in un giorno che ha un piano B: con il sole sta chiuso, con il temporale si apre da solo sotto la previsione. Prima di partire le previsioni stanno sopra la valigia
+    ...(conB < 0 ? [] : [['sole', { segno: 'clearsky_day', mm: 0, vento: 3 }], ['temporale', { segno: 'heavyrainandthunder', mm: 2, vento: 15 }]].map(([nome, tempo]) => pagina('In viaggio, con il ' + nome, '?v=' + CODICE, '.pianob', {
+      database: DOC, ora: `${anno}-07-${due(3 + conB)}T08:00:00Z`, tempo, async poi(p, visto) {
+        await p.locator('.meteo b').first().waitFor(); const x = await p.locator('.pianob').first().evaluate(b => [b.open, b.previousElementSibling?.className]), t = await p.locator('.meteo').first().innerText();
+        if (nome === 'sole' ? x[0] || /vento/.test(t) : !x[0] || x[1] !== 'meteo' || !/vento 55/.test(t)) visto.pianob = [x, t];
+      }
+    }))),
+    pagina('Valigia con le previsioni, tre giorni prima', '?v=' + CODICE + '#info', '#meteo-valigia', {
+      database: DOC, ora: `${anno}-06-30T08:00:00Z`, tempo: { segno: 'rain', mm: .2, vento: 3 }, async poi(p, visto) {
+        await p.locator('#meteo-valigia:not(:empty)').waitFor(); const t = await p.locator('#meteo-valigia').innerText(); if (!/^Previsioni per i primi \d giorni: da 9° a 9°, pioggia in \d giorni su \d\.$/.test(t)) visto.valigia = t;
+      }
+    }),
     pagina('Foglio SOS e libro', '?v=' + VIAGGI[0].id, '#v-programma .acc', {
       async poi(p) {
         await p.locator('.sosbtn').click(); await p.locator('.sheet .sosn').first().waitFor();

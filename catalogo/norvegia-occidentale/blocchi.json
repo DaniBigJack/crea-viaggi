@@ -389,7 +389,9 @@
       "art": "dovre",
       "chapter": "flamsbana",
       "level": "researched",
+      "book_opens_days": 120,
       "sources": [
+        "https://www.vy.no/en/customer-service/frequently-asked-questions/how-long-ahead-of-departure-can-i-purchase-a-train-ticket",
         "https://www.norwaysbest.com/en/flam/things-to-do/the-flam-railway-round-trip",
         "https://en.wikipedia.org/wiki/Fl%C3%A5m_Line"
       ],

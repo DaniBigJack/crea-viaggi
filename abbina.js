@@ -21,7 +21,9 @@
 
   // "Treno da Tokyo a Kyoto"
   const MEZZI = { train: 'Treno', bus: 'Autobus', ferry: 'Traghetto', boat: 'Battello', flight: 'Volo', transfer: 'Trasferimento', cable_car: 'Funivia' };
-  const nomePassaggio = (D, { l, back }) => { const [a, z] = back ? [l.to, l.from] : [l.from, l.to]; return `${MEZZI[l.by]} da ${D.places[a]} ${prepA(D.places[z])} ${D.places[z]}`; };
+  const nomePassaggio = (D, { l, back }) => { const [a, z] = back ? [l.to, l.from] : [l.from, l.to], uguali = D.places[a] === D.places[z], volo = x => /^[A-Z]{3}$/.test(x);
+    // L'aeroporto spesso si chiama come la città: "da Rovaniemi a Rovaniemi" non dice niente
+    return `${MEZZI[l.by]} ${uguali && volo(a) ? 'dall\'aeroporto' : 'da ' + D.places[a]} ${uguali && volo(z) ? 'all\'aeroporto' : prepA(D.places[z]) + ' ' + D.places[z]}`; };
 
   // Come si conosce un luogo: lo ha visitato Daniele, o viene solo dalle fonti. Nel sommario c'è "visited", nel catalogo intero "level"
   const LIVELLI = { visited: 'Visitato da Daniele', researched: 'Da fonti controllate' };
@@ -73,13 +75,16 @@
     return fatica > r.fatica ? null : { days, tolte, fatica };
   }
 
+  // Il clima della destinazione, o quello suo quando un percorso sta altrove: a Plitvice d'inverno non fa il caldo della costa
+  const clima = (route, D) => route.climate || D.dest.climate;
+
   // r = { mese 1-12 (0 = flessibile, solo per flessibile() e proponi()), giorni, budget 0-2, clima 0-2, selvaggio 1-5, fatica 1-5 }
   // scelta: la variante l'ha voluta chi viaggia, quindi durata e punti non la escludono (la durata diversa si dice)
   function valuta(route, D, r, R, scelta) {
     if (!route.months.includes(r.mese)) return null;
     const scarto = route.days.length - r.giorni;
     if (!scelta && Math.abs(scarto) > R.days_shift) return null;
-    const tmax = D.dest.climate.tmax_c[r.mese - 1], tmin = D.dest.climate.tmin_c[r.mese - 1];
+    const { tmax_c, tmin_c } = clima(route, D), tmax = tmax_c[r.mese - 1], tmin = tmin_c[r.mese - 1];
     const dClima = Math.abs(fasciaClima(tmax, R) - r.clima);
     if (dClima === 2) return null;
     const a = adatta(route, D, r, R);
@@ -117,10 +122,24 @@
     return { ...o, mesi: tutti.map(x => x.mese).sort((a, b) => a - b) };
   }
 
+  // Quanti punti (su 100) perde un viaggio nello stesso posto di uno già proposto, e quanti in più se i luoghi sono tutti gli stessi
+  const UGUALI = { paese: 5, luoghi: 10 };
   function proponi(cat, r, dal) {
     const R = cat.regole.matching;
-    return cat.destinazioni.flatMap(D => D.routes.map(x => r.mese ? valuta(x, D, r, R) : flessibile(x, D, r, R, dal))).filter(Boolean)
-      .sort((a, b) => b.punti - a.punti).slice(0, R.options_max);
+    const L = cat.destinazioni.flatMap(D => D.routes.map(x => r.mese ? valuta(x, D, r, R) : flessibile(x, D, r, R, dal))).filter(Boolean).sort((a, b) => b.punti - a.punti);
+    // Il primo è sempre quello con più punti. Gli altri si scelgono anche perché siano diversi: chi sta nello stesso posto di uno già scelto parte più indietro, di più se passa dagli stessi luoghi
+    const luoghi = new Map(L.map(o => [o, new Set(o.days.flatMap(d => d.tappe.map(t => t.b.id)))])), scelti = [];
+    const comuni = (a, b) => { const [x, y] = [luoghi.get(a), luoghi.get(b)], n = Math.min(x.size, y.size); return n ? [...x].filter(k => y.has(k)).length / n : 0; };
+    const vale = o => o.punti - Math.max(0, ...scelti.map(s => s.D === o.D ? UGUALI.paese + UGUALI.luoghi * comuni(s, o) : 0));
+    while (L.length && scelti.length < R.options_max) scelti.push(...L.splice(L.reduce((m, o, i) => vale(o) > vale(L[m]) ? i : m, 0), 1));
+    return scelti;
+  }
+
+  // Chi arriva da una pagina su un viaggio (strumenti/pagine.js) non ha risposto alle domande: si prendono le risposte che quel viaggio soddisfa in più mesi, con il mese ancora da scegliere
+  function risposte(route, D, R) {
+    const r = { mese: 0, giorni: Math.min(R.days[1], Math.max(R.days[0], route.days.length)), selvaggio: route.wild, fatica: route.difficulty };
+    const quanto = x => route.months.reduce((s, mese) => s + (valuta(route, D, { ...x, mese }, R)?.punti || 0), 0);
+    return [0, 1, 2].flatMap(clima => [0, 1, 2].map(budget => ({ ...r, clima, budget }))).reduce((a, b) => quanto(b) > quanto(a) ? b : a);
   }
 
   // Mentre si risponde: con le risposte già date, e quelle che mancano libere, può ancora uscire un viaggio?
@@ -128,7 +147,7 @@
   function esce(cat, r) {
     const R = cat.regole.matching, data = k => r[k] != null, provo = (k, L) => data(k) ? [r[k]] : L;
     return cat.destinazioni.some(D => D.routes.some(x => (r.mese ? [r.mese] : x.months).some(mese => {
-      const q = { ...r, mese, giorni: r.giorni ?? Math.min(R.days[1], Math.max(R.days[0], x.days.length)), clima: r.clima ?? fasciaClima(D.dest.climate.tmax_c[mese - 1], R), selvaggio: r.selvaggio ?? x.wild };
+      const q = { ...r, mese, giorni: r.giorni ?? Math.min(R.days[1], Math.max(R.days[0], x.days.length)), clima: r.clima ?? fasciaClima(clima(x, D).tmax_c[mese - 1], R), selvaggio: r.selvaggio ?? x.wild };
       return provo('fatica', [1, 2, 3, 4, 5]).some(fatica => provo('budget', [0, 1, 2]).some(budget => valuta(x, D, { ...q, fatica, budget }, R)));
     })));
   }
@@ -209,6 +228,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, esce, quasi, cambi, carica, completa, nomePassaggio };
+  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

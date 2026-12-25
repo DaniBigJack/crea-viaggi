@@ -1,7 +1,7 @@
 // Service worker: tiene l'app sul telefono per usarla anche senza rete.
 // sw.js è generato da strumenti/build.ps1: si modifica questo modello, mai sw.js.
 // I nomi delle cache iniziano con "creaviaggi-" e non con "viaggi-": l'app dei partecipanti, se sta sullo stesso sito, cancella le sue.
-const VERSION = 'b56a444d15';
+const VERSION = '172e038f27';
 const CACHE = 'creaviaggi-' + VERSION;
 const TIENI = ['creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
 const FILES = [
@@ -41,6 +41,7 @@ const FILES = [
   "./privacy.js",
   "./pwa.js",
   "./scena.js",
+  "./trasloco.js",
   "./viaggi.js",
   "./voli.js"
 ];
@@ -86,6 +87,7 @@ self.addEventListener('fetch', e => {
   if (p.includes('/vendor/')) return e.respondWith(conCache('creaviaggi-lib', req));
   if (/\/(catalogo\/[^/]+\/img|foto\/[^/]+)\//.test(p)) return e.respondWith(conCache('creaviaggi-img', req));
   if (/\/catalogo\/[^/]+\/[^/]+$/.test(p)) return e.respondWith(destinazione(req));   // una destinazione si salva quando la si apre
+  if (p.startsWith(new URL('viaggi/', registration.scope).pathname)) return;   // le pagine per Google (strumenti/pagine.js) non sono l'app: vengono sempre dalla rete
   if (req.mode === 'navigate') return e.respondWith(caches.match('./index.html', { cacheName: CACHE }).then(r => r || fetch(req)));
   e.respondWith(caches.match(req, { cacheName: CACHE, ignoreSearch: true }).then(r => r || fetch(req)));
 });
