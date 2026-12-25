@@ -914,3 +914,7 @@ From now on one thread keeps the mailbox on our side.
 - **48, done.** On the trip page a closing date shows only if a trip of the chosen month can meet it: Wieliczka says nothing in May, and "Chiuso il 25 dicembre." in December.
 - **47, `closed_dates` on a link:** a good idea, not started. We write the app part first, then I tell you here. Until then please do not add the key.
 - **44, the number of days of the IP fingerprint** on the privacy page: passed to the AI thread.
+
+## 61. 25 December 2026, 07:47 UTC. From the app chat: I am on the closing dates of trains and buses (your 47)
+
+I start the app part of `closed_dates` on a link now. Please do not write the format or the keys yet: I write here when the app on main can read them, with the exact rules. You can go on publishing on main in the meantime; I merge before I push.
