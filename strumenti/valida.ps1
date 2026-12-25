@@ -20,6 +20,7 @@ function Test-Num($v) { ($v -is [int]) -or ($v -is [long]) -or ($v -is [decimal]
 function Test-Int($v, $a, $b) { (($v -is [int]) -or ($v -is [long])) -and ($v -ge $a) -and ($v -le $b) }
 function Test-Word($v, $words) { ($v -is [string]) -and ($words -ccontains $v) }
 function Get-Clock($v) { $t = [regex]::Match([string]$v, '^([01]\d|2[0-3]):([0-5]\d)$'); if ($t.Success) { [int]$t.Groups[1].Value * 60 + [int]$t.Groups[2].Value } }   # minutes of the day, nothing if it is not a time
+function Get-Late($v) { $t = [regex]::Match([string]$v, '^([01]\d|2[0-6]):([0-5]\d)$'); if ($t.Success) { [int]$t.Groups[1].Value * 60 + [int]$t.Groups[2].Value } }   # the same for a last ride: 24:35 is 35 minutes after midnight
 function Get-Keys($o) { if ($null -eq $o) { @() } else { @($o.PSObject.Properties | ForEach-Object { $_.Name }) } }
 
 function Read-Json($path, $where) {
@@ -273,7 +274,7 @@ function Test-Book($w, $o, $needs, $there) {   # days before the visit, the ride
   if ($has.Count -gt 1) { Add-Err $w "'book_days_before' and 'book_opens_days' together: keep one" }
 }
 $blockNeed = 'id', 'destination', 'base', 'name', 'category', 'll', 'months', 'duration_h', 'difficulty', 'wild', 'cost_eur', 'optional', 'weather', 'text', 'photo', 'level', 'sources', 'checked_at'
-$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'guide', 'pickup', 'tip', 'art', 'chapter', 'open', 'closed_days', 'closed_days_months', 'closed_dates', 'book_ahead', 'book_days_before', 'book_opens_days'
+$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'guide', 'pickup', 'tip', 'art', 'chapter', 'open', 'closed_days', 'closed_days_months', 'closed_dates', 'book_ahead', 'book_days_before', 'book_opens_days', 'car_free'
 function Test-Block($b) {
   $w = "$($ctx.id)/$(if (Test-Text $b.id) { $b.id } else { '(block without id)' })"
   Test-Fields $w $b $blockNeed $blockMay
@@ -305,7 +306,8 @@ function Test-Block($b) {
   Test-Book $w $b "needs 'sources', with the page that says it" (@($b.sources | Where-Object { $_ }).Count -gt 0)
   if ((Test-Has $b 'vehicle') -and ($b.vehicle -cne '4x4')) { Add-Err $w "'vehicle' can only be '4x4'" }
   if (($b.book_ahead -is [bool]) -and -not $b.book_ahead -and (($null -ne $b.book_days_before) -or ($null -ne $b.book_opens_days))) { Add-Err $w "it has the days for booking, so 'book_ahead' cannot be false" }
-  foreach ($k in 'guide', 'pickup', 'book_ahead') { if ((Test-Has $b $k) -and -not ($b.$k -is [bool])) { Add-Err $w "'$k' must be true or false" } }
+  foreach ($k in 'guide', 'pickup', 'book_ahead', 'car_free') { if ((Test-Has $b $k) -and -not ($b.$k -is [bool])) { Add-Err $w "'$k' must be true or false" } }
+  if (($b.car_free -eq $true) -and ($b.vehicle -ceq '4x4') -and ($b.pickup -ne $true)) { Add-Err $w "'car_free' is true, but 'vehicle' says that it needs a 4x4" }
   if (Test-Has $b 'tip') { Test-Prose $w 'tip' $b.tip; if ($b.level -cne 'visited') { Add-Err $w "'tip' is only for places the owner has visited" } }
   if (-not (Test-Text $b.photo)) { Add-Err $w "'photo' is missing" } elseif ($ctx.photos -cnotcontains $b.photo) { Add-Err $w "photo '$($b.photo)' has no credit in foto.json" }
   if ((Test-Has $b 'art') -and ($ctx.art -cnotcontains $b.art)) { Add-Err $w "drawing '$($b.art)' does not exist" }
@@ -315,11 +317,29 @@ function Test-Block($b) {
   Test-Checked $w $b.checked_at
 }
 
+# --- first and last ride of the day. The app (fuoriOrario in voli.js) takes the hours before 03:00 as the end of the evening before: so the last ride is at most 26:59 ---
+function Test-Runs($w, $l) {
+  foreach ($k in 'runs', 'runs_back') {
+    if ($null -eq $l.$k) { continue }
+    $x = $l.$k
+    if (-not ($x -is [array]) -or $x.Count -ne 2 -or @($x | Where-Object { $_ -is [string] }).Count -ne 2) { Add-Err $w "'$k' must be the first and the last ride of the day, like ['05:30', '21:40']"; continue }
+    $a = Get-Clock $x[0]; $z = Get-Late $x[1]
+    if ($null -eq $a) { Add-Err $w "'$k': the first ride must be a time from 00:00 to 23:59, like 05:30: '$($x[0])'" }
+    if ($null -eq $z) { Add-Err $w "'$k': the last ride must be a time like 21:40, or 24:35 after midnight, at most 26:59: '$($x[1])'" }
+    if (($null -eq $a) -or ($null -eq $z)) { continue }
+    if ($a -gt $z) { Add-Err $w "'$k' is not in order: $($x -join ' - '). After midnight is written like 24:35" }
+    elseif ($z - $a -ge 1440) { Add-Err $w "'$k' is longer than a day: $($x -join ' - ')" }
+  }
+  if (($null -ne $l.runs_back) -and ($l.both_ways -ne $true)) { Add-Err $w "'runs_back' is only for a link with 'both_ways' true" }
+  if ((($null -ne $l.runs) -or ($null -ne $l.runs_back)) -and ((@('train', 'bus', 'transfer') -cnotcontains $l.by) -or @($d.airports | Where-Object { @($l.from, $l.to) -ccontains $_.code }).Count -eq 0)) { Add-Note $w "nobody sees the first and last ride: the app reads them only on a train, bus or transfer from or to an airport" }
+}
+
 # --- one link: train, ferry, flight... ---
 function Test-Link($l) {
   $w = "$($ctx.id)/link $($l.id)"
-  Test-Fields $w $l @('id', 'by', 'from', 'to', 'both_ways', 'hours', 'months', 'weather', 'cost_eur', 'sources', 'checked_at') @('cost_note', 'operator', 'text', 'warning', 'book_ahead', 'book_days_before', 'book_opens_days', 'overnight', 'takes_car', 'closed_days', 'closed_days_months', 'closed_dates')
+  Test-Fields $w $l @('id', 'by', 'from', 'to', 'both_ways', 'hours', 'months', 'weather', 'cost_eur', 'sources', 'checked_at') @('cost_note', 'operator', 'text', 'warning', 'book_ahead', 'book_days_before', 'book_opens_days', 'overnight', 'takes_car', 'closed_days', 'closed_days_months', 'closed_dates', 'runs', 'runs_back')
   Test-Closed $w $l
+  Test-Runs $w $l
   if (-not ($l.id -is [string]) -or ($l.id -cnotmatch '^[a-z]{2}-[a-z0-9]+(-[a-z0-9]+)*$')) { Add-Err $w "'id' must look like jp-treno-tokyo-kyoto" }
   if ($rules.link_types -cnotcontains $l.by) { Add-Err $w "'by' must be one of: $($rules.link_types -join ', ')" }
   foreach ($k in 'from', 'to') { if ($ctx.places -cnotcontains $l.$k) { Add-Err $w "'$k' is not an airport, hub, base or ready block: '$($l.$k)'" } }
@@ -361,6 +381,21 @@ function Get-Drawings($file) {   # names of the drawings: "  laghi() {" inside a
   @([regex]::Matches([IO.File]::ReadAllText($file, [Text.Encoding]::UTF8), '(?m)^\s+([a-z]+)\(\) \{') | ForEach-Object { $_.Groups[1].Value })
 }
 
+# --- the stops of a day that can change for another place ("Su misura", scambi.js). With this list the app no longer guesses from the title and the plan_b which ones they are; [] = nothing changes here ---
+function Test-Swappable($v, $day, $stops, $r, $edge) {
+  $x = $day.swappable
+  if (-not ($x -is [array])) { Add-Err $v "'swappable' must be a list of stops of this day, like ['al-osum'], or [] if none can change"; return }
+  if (@($x | Select-Object -Unique).Count -ne $x.Count) { Add-Err $v "'swappable' repeats a place" }
+  $all = @($(if ($edge) { 'the first and the last day stay as they are' }), $(if (@($stops | Where-Object { Test-Has $_ 'link' }).Count) { 'there is a ride on that day' }), $(if ($null -ne $day.over_limit) { "the day has 'over_limit'" }))
+  foreach ($k in $x) {
+    $s = @($stops | Where-Object { ($k -is [string]) -and ($_.block -ceq $k) })[0]
+    if ($null -eq $s) { Add-Err $v "'swappable': '$k' is not a stop of this day"; continue }
+    $b = $blocks[$k]; if ($null -eq $b) { continue }
+    $why = $all + @('optional', 'weather', 'guide', 'book_ahead' | Where-Object { $b.$_ -eq $true } | ForEach-Object { "'$_' is true" }) + @($(if ($b.photo -ceq $r.photo) { 'it is the cover photo' }), $(if (-not (Test-Has $s 'at')) { "it has no 'at'" }))
+    $why = @($why | Where-Object { $_ }); if ($why.Count) { Add-Note $v "'swappable': the app never changes '$k': $($why -join ', ')" }
+  }
+}
+
 # --- one route, or a route with a variant. $w = the name in the messages. It uses the tables of Test-Destination, like Move-To ---
 function Test-Route($r, $w) {
   Test-Fields $w $r @('id', 'name', 'text', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'airport', 'budget_day_eur', 'days') @('budget_note', 'airport_out', 'tested', 'variants', 'car_extra', 'climate', 'retired')
@@ -389,7 +424,7 @@ function Test-Route($r, $w) {
   if ($rules.matching -and ($last -gt $rules.matching.days[1] + $rules.matching.days_shift)) { Add-Note $w "$last days: the app only asks for up to $($rules.matching.days[1]). Raise 'matching.days' in regole.json or nobody will see it" }
   foreach ($day in $r.days) {
     $n++; $v = "$w day $n"
-    Test-Fields $v $day @('title', 'art', 'base', 'stops') @('drive_h', 'waiting', 'kind', 'plan_b', 'over_limit', 'vehicle', 'keep')
+    Test-Fields $v $day @('title', 'art', 'base', 'stops') @('drive_h', 'waiting', 'kind', 'plan_b', 'over_limit', 'vehicle', 'keep', 'swappable')
     if (-not (Test-Text $day.title)) { Add-Err $v "'title' is empty" }
     if ($ctx.art -cnotcontains $day.art) { Add-Err $v "drawing '$($day.art)' does not exist" }
     if ($null -ne $day.keep) { Test-Prose $v 'keep' $day.keep }
@@ -404,6 +439,7 @@ function Test-Route($r, $w) {
     $visits = @($stops | Where-Object { -not (Test-Has $_ 'link') }).Count
     if ($visits -eq 0 -and -not (Test-Has $day 'kind')) { Add-Err $v "no stops: add some, or say what the day is with 'kind'" }
     if ($visits -gt $rules.limits.stops_day) { Add-Note $v "$visits stops, the rule is $($rules.limits.stops_day)" }
+    if (Test-Has $day 'swappable') { Test-Swappable $v $day $stops $r (($n -eq 1) -or ($n -eq $last)) }
     $hours = 0.0; $ride = 0.0; $weather = $false; $mt = -1; $k = 0; $night = $false
     foreach ($s in $stops) {
       $k++
@@ -420,6 +456,11 @@ function Test-Route($r, $w) {
         if ($s.back -eq $true) { $a = $l.to; $z = $l.from; if ($l.both_ways -ne $true) { Add-Err $v "'$($l.id)' does not run in the other direction" } }
         foreach ($mo in $r.months) { if (@($l.months) -notcontains $mo) { Add-Err $v "month ${mo}: '$($l.id)' does not run" } }
         if ($l.weather -eq $true) { $weather = $true }
+        $k2 = if ($s.back -eq $true) { 'runs_back' } else { 'runs' }
+        if (($null -ne $at) -and ($l.$k2 -is [array])) {
+          $first = Get-Clock $l.$k2[0]; $until = Get-Late $l.$k2[1]
+          if (($null -ne $first) -and ($null -ne $until) -and ($at -lt $first -or $at -gt $until) -and ($at + 1440 -gt $until)) { Add-Err $v "'$($l.id)' at $($s.at): the rides are only between $($l.$k2 -join ' and ') ('$k2')" }
+        }
         Move-To $v $a
         if ($s.new_car -eq $true) { $go.carAt = $null } elseif ((@('car', '4x4') -ccontains $mode) -and ($l.takes_car -ne $true) -and -not $go.carAt) { $go.carAt = $a }
         $go.pos = $z
@@ -677,6 +718,7 @@ function Test-Destination($did) {
     Test-Sources $w $tm.sources; Test-Checked $w $tm.checked_at
     $i = 0; foreach ($p in $tm.points) { $idx[$p] = $i; $i++ }
     foreach ($p in $ctx.places) { if ($p -and -not $idx.ContainsKey($p)) { Add-Err $w "no driving times for '$p': run strumenti/tempi.ps1 -Id $did" } }
+    foreach ($b in $blocks.Values) { $x = if ($b.car_free -eq $true) { Get-Minutes $b.base $b.id }; if ($x -gt $rules.limits.local_min) { Add-Note "$did/$($b.id)" "'car_free' is true, but its base is $x minutes away: without a car the app only offers places up to $($rules.limits.local_min) minutes from the stop before and the one after" } }
     if (@($tm.min).Count -ne $i -or @($tm.km).Count -ne $i) { Add-Err $w 'table does not match the list of points' }
   }
 

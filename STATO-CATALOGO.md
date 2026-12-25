@@ -58,6 +58,29 @@ Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, 
 
 **Searches with "Solo viaggi senza auto", June to September** (9,900 combinations of answers): 0% before both branches; 41.1% with the Tatra alone; 44.9% with the first version of these trips alone; 61.8% with both.
 
+## First and last ride, stops that can change, places without a car (25 December 2026)
+
+Four optional keys that the app already reads (mailbox, messages 64 and 65). Rules: `catalogo/FORMATO.md`, "First and last ride of the day" and "Stops that can change". **Online since 25 December 2026.**
+
+- `runs`, `runs_back` on a link. `null` = not known. The last hour is at most `26:59`: from 03:00 on `fuoriOrario()` speaks of the first ride of the morning. A route cannot have an `at` outside them.
+- `swappable` on a day. **`[]` = nothing can change here**, as `scambi.js` reads it; no key = nobody has looked, and the app guesses. `null` is refused, so that the two are never confused.
+- `car_free` on a block: `true` or `false`. With `false` the app never offers it without a car, even if a route without a car goes there.
+- `swappable` and `car_free` are not written anywhere yet: another branch does it. A note says when a stop is in the list but the app never changes it.
+
+**Hours written, from titsa.com, read on 25 December 2026** (lines 040, 010 and 711 have one timetable for every day, line 015 has three):
+
+| Link | `runs` | `runs_back` | Why |
+|---|---|---|---|
+| `es-bus-aeroporto-cristianos` | 06:30, 21:40 | 05:30, 21:40 | Line 040. Towards the airport the hours are those of the terminus in Costa Adeje: Los Cristianos is a few minutes later. Between 5:30 and 7:00 there is only the 711 (6:05, 6:35), written in the warning |
+| `es-bus-aeroporto-laguna` | 06:35, 22:05 | 05:50, 21:00 | Line 010: the 6:10 from the airport runs on weekdays only. The 22:05 is in Santa Cruz at 23:00, and a 015 leaves after that every day (23:30 on weekdays). Back: first 015 at 5:20 on weekdays, 5:50 on the other days; the last 010 leaves Santa Cruz at 21:30, so the 015 of 21:00, with a quarter of an hour for the change |
+
+The night line 711 stays in the two warnings, now in both directions.
+**Kraków airport train: no hours.** The airport's page sends to the site of Koleje Małopolskie, which this network does not open.
+
+**For the app chat:** 1. a first ride 25 minutes away (landing at 5:20, bus at 6:30) also gets "cercate un albergo": there it is enough to wait. 2. Message 65 says that with `swappable` the app no longer guesses from the words, but a stop that a text of the route calls by name still never changes, and the title still asks for the same category. It is the careful side, and `FORMATO.md` says it.
+
+**Checks**, with main `ee2c556` merged: `build.ps1` refuses nothing; `prova-valida` in three parts, 210 of 210 each (460 different cases, 52 new); `prova-componi` 188 of 188, `prova-voli` 154 of 154, `prova-pagine` 58 of 58, `prova-google` 34 of 34, `prova-abbina` 32 of 32, `prova-trasloco` 27 of 27, `prova-scambi` 27 of 27, `prova-costi` 18 of 18, `prova-vecchi` 4 of 4. The arrival day of `es-bus-sud` and `es-bus-nord` at 390x844: warning whole, no errors. Not checked: Windows PowerShell 5.1.
+
 ## Closing dates, the day before a holiday, prices of the north (25 December 2026)
 
 - **New keys** in the format and in the validator: `closed_dates` and `closed_days_months` on a place, `before` and `bases` on a period. The app wrote them first (mailbox 38 to 41). 403 test cases, 408 with the links.
