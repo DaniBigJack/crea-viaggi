@@ -338,7 +338,7 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
     ${o.biglietti ? `<p class="small mute">Treni, traghetti e altri passaggi con prezzo noto: circa ${euro(o.biglietti)} a persona in tutto.</p>` : ''}
     ${lista(avvisi(o), 'attenti')}${conosciuti(o)}</div></div>
     ${s.mesi?.length > 1 ? `<h2>In che mese?</h2><p class="small mute">Questo viaggio va bene ${esc(neiMesi(s.mesi))}. Cambiando mese possono cambiare il clima e qualche tappa.</p>
-    <div class="chips wrap" role="group" aria-label="Mese del viaggio">${s.mesi.map(m => `<button type="button" data-mese="${m}" aria-pressed="${m === rr.mese}">${esc(maiu(A.MESI[m - 1]))}</button>`).join('')}</div>` : ''}${altroAeroporto(vie, scritto, porto, rr.mese, varianti[id] || '')}<h2>Giorno per giorno</h2>${o.days.map(giorno).join('')}
+    <div class="chips wrap" role="group" aria-label="Mese del viaggio">${s.mesi.map(m => `<button type="button" data-mese="${m}" aria-pressed="${m === rr.mese}">${esc(maiu(A.MESI[m - 1]))}</button>`).join('')}</div>` : ''}${altroAeroporto(vie, scritto, porto, rr.mese, varianti[id] || '')}<h2>Giorno per giorno</h2><div class="giorni">${o.days.map(giorno).join('')}</div>
     <p class="credit">Foto dei giorni: ${[...new Set(figure.filter(Boolean))].map(k => credito(o, k).replace('Foto: ', '')).join(', ')}.</p></div>
     <div class="fianco">${date.length ? `<form class="box parti" data-parti><h2>Gli ultimi dettagli</h2>
       ${Dettagli.campi(prova)}

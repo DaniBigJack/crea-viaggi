@@ -107,6 +107,9 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   let x = caso('is-ring-road', 7), r = fai(x, '16:00');
   prova('A. Islanda alle 16:00: in auto alle 17:30, la grotta non ci sta, si dorme lo stesso a Eldborg', r.ok && r.volo.arrivo.strada === '17:30' && !dove(r, 'is-vidgelmir') && r.days[0].base === 'eldborg' && r.perse.length === 1, r.frasi);
   prova('  con una notte in più la si vede', r.offerta?.torna[0].id === 'is-vidgelmir', r.offerta);
+  // Il consiglio prima dei voli: le facoltative non contano, e si sa quali restano fuori
+  const fuori = new Set(), dure = O.tutte(x, 'arrivo', true), molli = O.tutte(x, 'arrivo', true, fuori), dentro = ([a, z]) => molli.some(([da, fino]) => da <= a && z <= fino);
+  prova('  le ore per le tappe principali comprendono quelle per tutte, e restano fuori solo facoltative', molli.length && dure.every(dentro) && [...fuori].every(b => b.optional), [dure, molli, [...fuori].map(b => b.id)]);
   r = fai(x, '16:00', '15:00', 1); prova('  e infatti: prima notte a Reykjavík, niente perso', r.ok && r.days.length === 12 && !r.perse.length && r.days[0].base === 'reykjavik' && dove(r, 'is-vidgelmir') === 2, r.frasi);
   r = fai(caso('is-ring-road', 9, 15), '16:00'); prova('  a metà settembre sarebbe buio: prima notte a Reykjavík', r.ok && r.days[0].base === 'reykjavik' && r.days[1].base === 'budardalur', r.frasi);
   x = caso('cr-vulcano-nuvole-pacifico', 2); r = fai(x, null, '09:30');
