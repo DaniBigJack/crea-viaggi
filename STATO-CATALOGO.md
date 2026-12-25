@@ -17,16 +17,29 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
 
+## Format for texts that fit the trip (25 December 2026)
+
+**Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
+
+- `periods` in `destinazione.json`: "Holidays and special days". The dates of 2027 are ready in the mailbox (`claude/posta`, `per-panoramica.md`, message 32), to be checked before they are written.
+- Conditions `months`, `blocks`, `car` on suitcase, `good_to_know`, missions and bingo: "Only in some trips". What to correct first: message 31, point 2, with the corrections of message 32.
+- `climate` on a route: "Route". The routes that need it: message 30.
+- `book_ahead: true` on a block: "Block". The places: message 34.
+- **Bingo, before writing squares with conditions:** the app takes the first 16 that hold, so they go at the top, and 16 without conditions must stay. The ticks are saved by position: a new square at the top moves the ticks in trips that already exist.
+- Stricter than before, and today's catalogue passes: unknown keys in quiz, facts, missions, suitcase and `good_to_know`; `months` that is not a list; an `id` of the suitcase used twice; a night warmer than the day.
+- New note "nobody sees it now": five lines of `good_to_know` speak of months without routes (Albania 2, Iceland 2, Norway 4, Morocco 2, Japan 10).
+
+**Checks**: `prova-valida` 372 of 372 (81 new cases), `build.ps1` refuses nothing in the ten destinations, `prova-abbina` 27 of 27, `prova-componi` 150 of 150, `prova-costi` 18 of 18, `prova-voli` 110 of 110, `prova-pagine` 30 of 30, `prova-google` 34 of 34, `prova-trasloco` 27 of 27. A copy of Croatia with all the new keys passed the validator and came out right in two trips, one in January and one in July. Not checked: Windows PowerShell 5.1.
+
 ## Days before to book: `book_days_before` and `book_opens_days` (24 December 2026)
 
-`book_days_before` (format and validator) is on `main`. The second key, `book_opens_days`, waits on `claude/formato-costi` with its cases. Both keys and the places are online since 24 December 2026, evening.
+Both keys and the places are online since 24 December 2026, evening.
 
 - `book_days_before`: book by this day. `book_opens_days`: on sale from this day, not before. One whole number, 1 to 365, on a block, a link or a base (there it is the bed), never both on the same thing. A block needs `sources`, a base `sleep` (its `sources` hold the page), a link `book_ahead` `true`. Which numbers count: "When to book" in `catalogo/FORMATO.md`.
 
-**Added at publication**, read by the app account (this network does not open the pages): `no-flamsbana` on sale 120 days before (vy.no), base `hongu` 180 (tb-kumano.jp: about six months in spring and autumn; bookings close 20 days before), hours and price of the Oamaru penguins (newzealand.com, page of October 2025). They came in two commits:
-- **`4239ae0`, "book by"**: when the app no longer writes a date that is already past, and its two tests of `prova-componi` ("ogni cosa ha il suo gruppo", "i letti che si riempiono presto") use a copy without the key.
-- **`d9c1461`, "on sale from"**: when the app reads `book_opens_days`.
-- The numbers are for the busy months. In May the beds on the south coast of Iceland also get 180 days, while the same site says two to four months for spring. Too early, not harmful. On a base the app could use the number only in the months of `busy`.
+**Added at publication**, read by the app account (this network does not open the pages): `no-flamsbana` on sale 120 days before (vy.no), base `hongu` 180 (tb-kumano.jp: about six months in spring and autumn; bookings close 20 days before), hours and price of the Oamaru penguins (newzealand.com, page of October 2025). They came in two commits.
+- The numbers are for the busy months. On a base the app uses `book_days_before` only in the months of `busy`.
+- "One month before" is written as 28 days, so for a train of 17 February the app says "Si prenota dal 20 gennaio, non prima", while the sale opens on the 17th: up to three days too strict. The text of the link, "da un mese prima", is right.
 
 | Filled | Key | Days | What the page says |
 |---|---|---|---|

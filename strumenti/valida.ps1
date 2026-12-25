@@ -67,6 +67,7 @@ function Test-Sources($w, $v, [switch]$Official) {
 function Test-Months($w, $v, $k = 'months') {
   $m = @($v | Where-Object { $null -ne $_ })
   if ($m.Count -eq 0) { Add-Err $w "'$k' is missing or empty"; return }
+  if (-not ($v -is [array])) { Add-Err $w "'$k' must be a list, like [6]"; return }
   foreach ($x in $m) { if (-not (Test-Int $x 1 12)) { Add-Err $w "'$k' has a wrong value: $x" } }
   if (@($m | Select-Object -Unique).Count -ne $m.Count) { Add-Err $w "'$k' repeats a month" }
 }
@@ -166,6 +167,64 @@ function Test-Zone($w, $v) {
   if (-not $ok) { Add-Err $w "'timezone' must be a name like America/Cancun: '$v'" }
 }
 
+function Test-Climate($w, $c) {   # of a destination or of a route
+  Test-Fields $w $c @('base', 'tmax_c', 'tmin_c', 'years', 'sources', 'checked_at') @()
+  if ((Test-Has $c 'base') -and ($ctx.bases -cnotcontains $c.base)) { Add-Err $w "base '$($c.base)' does not exist" }
+  $full = $true
+  foreach ($k in 'tmax_c', 'tmin_c') { if (-not ($c.$k -is [array]) -or $c.$k.Count -ne 12 -or @($c.$k | Where-Object { Test-Num $_ }).Count -ne 12) { $full = $false; if (Test-Has $c $k) { Add-Err $w "'$k' must have 12 numbers" } } }
+  if ($full) { foreach ($i in 0..11) { if ($c.tmin_c[$i] -gt $c.tmax_c[$i]) { Add-Err $w "month $($i + 1): the night is warmer than the day ($($c.tmin_c[$i]) and $($c.tmax_c[$i]))" } } }
+  if ((Test-Has $c 'years') -and -not (Test-Text $c.years)) { Add-Err $w "'years' is empty" }
+  Test-Sources $w $c.sources; Test-Checked $w $c.checked_at
+}
+
+# --- holidays and special days ---
+function Get-Day($v) {   # 2027-04-29 or, for every year, 12-29. Nothing if there is no such day. 29 February is not in every year
+  $x = [datetime]::MinValue
+  foreach ($y in '', '2027-') { if (($v -is [string]) -and [datetime]::TryParseExact("$y$v", 'yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture, 'None', [ref]$x)) { return $x } }
+}
+function Test-Period($w, $p) {
+  Test-Fields $w $p @('name', 'from', 'to', 'text', 'sources', 'checked_at') @('avoid')
+  if ((Test-Has $p 'name') -and -not (Test-Text $p.name)) { Add-Err $w "'name' is empty" }
+  if (Test-Has $p 'text') { Test-Prose $w 'text' $p.text }
+  if ((Test-Has $p 'avoid') -and -not ($p.avoid -is [bool])) { Add-Err $w "'avoid' must be true or false" }
+  Test-Sources $w $p.sources; Test-Checked $w $p.checked_at
+  $a = Get-Day $p.from; $z = Get-Day $p.to
+  foreach ($k in 'from', 'to') { if ((Test-Has $p $k) -and ($null -eq (Get-Day $p.$k))) { Add-Err $w "'$k' must be a day that exists, like 2027-04-29, or 12-29 for every year: '$($p.$k)'" } }
+  if (($null -eq $a) -or ($null -eq $z)) { return }
+  if ($p.from.Length -ne $p.to.Length) { Add-Err $w "'from' and 'to': the year in both, or in none"; return }
+  $once = $p.from.Length -eq 10; $n = ($z - $a).Days + 1
+  if ($once -and ($n -lt 1)) { Add-Err $w "'from' is after 'to'"; return }
+  if ($n -lt 1) { $n += 365 }   # across New Year
+  if ($n -gt 92) { Add-Err $w "it lasts $n days: more than three months is a season (use 'months' in good_to_know), or 'from' and 'to' are swapped" }
+  if ($once -and ($z -lt $now)) { Add-Note $w "it is over ($($p.to)): write the next one" }
+}
+
+# --- a line that holds only in some trips: in these months, with one of these places, for who drives. $trips, $blocks, $drafts come from Test-Destination ---
+$whenKeys = 'months', 'blocks', 'car'
+function Test-When($w, $o) {
+  $has = @($whenKeys | Where-Object { Test-Has $o $_ })
+  if ($has.Count -eq 0) { return }
+  $e0 = $script:errors.Count
+  if ($has -ccontains 'months') { Test-Months $w $o.months }
+  if ($has -ccontains 'blocks') {
+    $x = $o.blocks
+    if (-not ($x -is [array]) -or $x.Count -eq 0) { Add-Err $w "'blocks' must be a list of places, like ['al-osum']" }
+    else {
+      foreach ($k in $x) { if ((@($blocks.Keys) -cnotcontains $k) -and ($drafts -cnotcontains $k)) { Add-Err $w "'$k' does not exist" } }
+      if (@($x | Select-Object -Unique).Count -ne $x.Count) { Add-Err $w "'blocks' repeats a place" }
+    }
+  }
+  if (($has -ccontains 'car') -and (-not ($o.car -is [bool]) -or -not $o.car)) { Add-Err $w "'car' can only be true (only for who drives): leave it out for everybody" }
+  if ($script:errors.Count -gt $e0) { return }
+  foreach ($t in $trips) {
+    if (($null -ne $o.months) -and @($o.months | Where-Object { $t.months -contains $_ }).Count -eq 0) { continue }
+    if (($null -ne $o.blocks) -and @($o.blocks | Where-Object { $t.blocks -ccontains $_ }).Count -eq 0) { continue }
+    if ($o.car -and -not $t.car) { continue }
+    return
+  }
+  Add-Note $w "nobody sees it now: no route has $(@($has | ForEach-Object { if ($_ -ceq 'car') { 'a hire car' } else { "one of its $_" } }) -join ' and ')"
+}
+
 # --- one block ---
 $bookKeys = 'book_days_before', 'book_opens_days'
 function Test-Book($w, $o, $needs, $there) {   # days before the visit, the ride or the night: book by then, or on sale from then
@@ -177,7 +236,7 @@ function Test-Book($w, $o, $needs, $there) {   # days before the visit, the ride
   if ($has.Count -gt 1) { Add-Err $w "'book_days_before' and 'book_opens_days' together: keep one" }
 }
 $blockNeed = 'id', 'destination', 'base', 'name', 'category', 'll', 'months', 'duration_h', 'difficulty', 'wild', 'cost_eur', 'optional', 'weather', 'text', 'photo', 'level', 'sources', 'checked_at'
-$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'guide', 'pickup', 'tip', 'art', 'chapter', 'open', 'closed_days', 'book_days_before', 'book_opens_days'
+$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'guide', 'pickup', 'tip', 'art', 'chapter', 'open', 'closed_days', 'book_ahead', 'book_days_before', 'book_opens_days'
 function Test-Block($b) {
   $w = "$($ctx.id)/$(if (Test-Text $b.id) { $b.id } else { '(block without id)' })"
   Test-Fields $w $b $blockNeed $blockMay
@@ -213,7 +272,8 @@ function Test-Block($b) {
   }
   Test-Book $w $b "needs 'sources', with the page that says it" (@($b.sources | Where-Object { $_ }).Count -gt 0)
   if ((Test-Has $b 'vehicle') -and ($b.vehicle -cne '4x4')) { Add-Err $w "'vehicle' can only be '4x4'" }
-  foreach ($k in 'guide', 'pickup') { if ((Test-Has $b $k) -and -not ($b.$k -is [bool])) { Add-Err $w "'$k' must be true or false" } }
+  if (($b.book_ahead -is [bool]) -and -not $b.book_ahead -and (($null -ne $b.book_days_before) -or ($null -ne $b.book_opens_days))) { Add-Err $w "it has the days for booking, so 'book_ahead' cannot be false" }
+  foreach ($k in 'guide', 'pickup', 'book_ahead') { if ((Test-Has $b $k) -and -not ($b.$k -is [bool])) { Add-Err $w "'$k' must be true or false" } }
   if (Test-Has $b 'tip') { Test-Prose $w 'tip' $b.tip; if ($b.level -cne 'visited') { Add-Err $w "'tip' is only for places the owner has visited" } }
   if (-not (Test-Text $b.photo)) { Add-Err $w "'photo' is missing" } elseif ($ctx.photos -cnotcontains $b.photo) { Add-Err $w "photo '$($b.photo)' has no credit in foto.json" }
   if ((Test-Has $b 'art') -and ($ctx.art -cnotcontains $b.art)) { Add-Err $w "drawing '$($b.art)' does not exist" }
@@ -270,7 +330,7 @@ function Get-Drawings($file) {   # names of the drawings: "  laghi() {" inside a
 
 # --- one route, or a route with a variant. $w = the name in the messages. It uses the tables of Test-Destination, like Move-To ---
 function Test-Route($r, $w) {
-  Test-Fields $w $r @('id', 'name', 'text', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'airport', 'budget_day_eur', 'days') @('budget_note', 'airport_out', 'tested', 'variants', 'car_extra')
+  Test-Fields $w $r @('id', 'name', 'text', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'airport', 'budget_day_eur', 'days') @('budget_note', 'airport_out', 'tested', 'variants', 'car_extra', 'climate')
   if (-not (Test-Text $r.name)) { Add-Err $w "'name' is empty" }
   Test-Prose $w 'text' $r.text
   Test-Months $w $r.months
@@ -460,7 +520,7 @@ function Test-Destination($did) {
   # destination
   if ($d) {
     $w = "$did/destinazione.json"
-    Test-Fields $w $d @('format', 'id', 'name', 'country', 'continent', 'language', 'thanks', 'timezone', 'currency', 'text', 'cover', 'categories', 'labels', 'airports', 'bases', 'climate', 'good_to_know', 'packing', 'phrases', 'entry', 'driving', 'emergency', 'embassy') @('counters', 'hubs', 'leave_before', 'utc_h', 'prices')
+    Test-Fields $w $d @('format', 'id', 'name', 'country', 'continent', 'language', 'thanks', 'timezone', 'currency', 'text', 'cover', 'categories', 'labels', 'airports', 'bases', 'climate', 'good_to_know', 'packing', 'phrases', 'entry', 'driving', 'emergency', 'embassy') @('counters', 'hubs', 'leave_before', 'utc_h', 'prices', 'periods')
     if ($d.id -cne $did) { Add-Err $w "'id' is not the folder name" }
     foreach ($k in 'name', 'country', 'language', 'thanks') { if (-not (Test-Text $d.$k)) { Add-Err $w "'$k' is empty" } }
     if (Test-Has $d 'timezone') { Test-Zone $w $d.timezone }
@@ -502,12 +562,17 @@ function Test-Destination($did) {
     if (@($ctx.places | Select-Object -Unique).Count -ne $ctx.places.Count) { Add-Err $w 'an airport, hub or base id is used twice' }
     Test-Fields "$w currency" $d.currency @('code', 'symbol', 'name', 'per_eur', 'checked_at') @('sources')
     if ($d.currency.code -cne 'EUR') { Test-Checked "$w currency" $d.currency.checked_at; Test-Sources "$w currency" $d.currency.sources }
-    Test-Fields "$w climate" $d.climate @('base', 'tmax_c', 'tmin_c', 'years', 'sources', 'checked_at') @()
-    if ($ctx.bases -cnotcontains $d.climate.base) { Add-Err "$w climate" "base '$($d.climate.base)' does not exist" }
-    foreach ($k in 'tmax_c', 'tmin_c') { if (@($d.climate.$k | Where-Object { Test-Num $_ }).Count -ne 12) { Add-Err "$w climate" "'$k' must have 12 numbers" } }
-    Test-Sources "$w climate" $d.climate.sources; Test-Checked "$w climate" $d.climate.checked_at
-    foreach ($g in $d.good_to_know) { Test-Months "$w good_to_know" $g.months; Test-Prose "$w good_to_know" 'text' $g.text }
-    foreach ($k in 'packing', 'phrases') { if (@($d.$k).Count -lt 3) { Add-Err $w "'$k' needs at least 3 entries" } }
+    if (Test-Has $d 'climate') { Test-Climate "$w climate" $d.climate }
+    if ($null -ne $d.periods) {
+      if (-not ($d.periods -is [array])) { Add-Err $w "'periods' must be a list" }
+      $twice = @{}; $i = 0
+      foreach ($p in $d.periods) {
+        $i++; $v = "$w period $(if (Test-Text $p.name) { $p.name } else { $i })"
+        Test-Period $v $p
+        if ($twice["$($p.name) $($p.from)"]) { Add-Err $v "it is there twice, from $($p.from)" }; $twice["$($p.name) $($p.from)"] = 1
+      }
+    }
+    if (@($d.phrases).Count -lt 3) { Add-Err $w "'phrases' needs at least 3 entries" }
     foreach ($p in $d.phrases) { if (@($p).Count -lt 2 -or @($p).Count -gt 3) { Add-Err $w "a phrase is [phrase, Italian] or [phrase, Italian, how to say it]: $($p -join ' / ')" } }
     foreach ($k in 'entry', 'driving', 'emergency', 'embassy') {
       $o = $d.$k
@@ -588,6 +653,11 @@ function Test-Destination($did) {
     $w = "$did/route $($r.id)"
     if (-not (Test-Text $r.id) -or $seen[$r.id]) { Add-Err $w "'id' is missing or repeated" } else { $seen[$r.id] = 1 }
     Test-Route $r $w
+    if ($null -ne $r.climate) {   # here and not in Test-Route: a variant may sleep elsewhere
+      Test-Climate "$w climate" $r.climate
+      if ($d.climate.base -ceq $r.climate.base) { Add-Err "$w climate" 'the base is the one of the destination: leave it out' }
+      elseif (@($r.days | ForEach-Object { $_.base }) -cnotcontains $r.climate.base) { Add-Err "$w climate" "no night of this route is at '$($r.climate.base)': the app would not show it" }
+    }
     $ids = @{}
     foreach ($x in @($r.variants | Where-Object { $null -ne $_ })) {
       if (Test-Text $x.id) { if ($ids[$x.id]) { Add-Err $w "two variants with the id '$($x.id)'" }; $ids[$x.id] = 1 }
@@ -595,6 +665,27 @@ function Test-Destination($did) {
     }
   }
   if ($d -and $ctx.drives -and ($null -eq $d.driving)) { Add-Err "$did/destinazione.json" "'driving' is null, but a route is by car" }
+
+  # suitcase and good to know, with their conditions
+  $trips = @($ro.routes | Where-Object { $null -ne $_ } | ForEach-Object {
+    $t = $_; $days = @($t.days) + @($t.variants | Where-Object { $null -ne $_ } | ForEach-Object { $_.days })
+    @{ months = @($t.months); blocks = @($days | ForEach-Object { $_.stops } | ForEach-Object { $_.block } | Where-Object { $_ }); car = @($days | Where-Object { @('car', '4x4') -ccontains $(if (Test-Has $_ 'vehicle') { $_.vehicle } else { $t.vehicle }) }).Count -gt 0 }
+  })
+  if ($d) {
+    $w = "$did/destinazione.json"; $plain = 0; $i = 0; $seen = @{}
+    foreach ($p in $d.packing) {
+      $i++; $v = "$w packing $(if (Test-Text @($p)[0]) { @($p)[0] } else { $i })"
+      if (-not ($p -is [array]) -or $p.Count -lt 3 -or $p.Count -gt 4 -or @($p[0..2] | Where-Object { Test-Text $_ }).Count -ne 3) { Add-Err $v "a line is [id, thing, why] or [id, thing, why, { conditions }]"; continue }
+      if ($p[0] -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { Add-Err $v "the id must look like antizanzare" }
+      if ($seen[$p[0]]) { Add-Err $v 'id used twice: the ticks of the user are saved under it' }; $seen[$p[0]] = 1
+      if ($p.Count -eq 3) { $plain++; continue }
+      if (-not ($p[3] -is [Management.Automation.PSCustomObject]) -or @(Get-Keys $p[3]).Count -eq 0) { Add-Err $v "the fourth element must be conditions, like { 'months': [6, 7, 8] }"; continue }
+      Test-Fields $v $p[3] @() $whenKeys; Test-When $v $p[3]
+    }
+    if ($plain -lt 3) { Add-Err $w "'packing' needs at least 3 entries without conditions" }
+    $i = 0
+    foreach ($g in $d.good_to_know) { $i++; $v = "$w good_to_know $i"; Test-Fields $v $g @('months', 'text') @('blocks', 'car'); Test-Prose $v 'text' $g.text; Test-When $v $g }
+  }
 
   # what is not known yet about flights and nights: one line for the whole destination
   if ($d) {
@@ -615,9 +706,27 @@ function Test-Destination($did) {
     $w = "$did/extra.json"
     Test-Fields $w $ex @('format', 'quiz', 'facts', 'missions', 'bingo') @()
     if (@($ex.quiz).Count -lt 10) { Add-Err $w 'the quiz needs at least 10 questions' }
-    if (@($ex.bingo).Count -ne 16) { Add-Err $w 'the bingo needs 16 squares' }
+    $plain = 0; $i = 0
+    foreach ($x in $ex.bingo) {   # the app takes the first 16 squares that hold for the trip
+      $i++; $v = "$w bingo $i"
+      if (Test-Text $x) { $plain++; continue }
+      if (-not ($x -is [Management.Automation.PSCustomObject])) { Add-Err $v "a square is a text, or { 'text', and its conditions }"; continue }
+      Test-Fields $v $x @('text') $whenKeys; Test-When $v $x
+      if ((Test-Has $x 'text') -and -not (Test-Text $x.text)) { Add-Err $v "'text' is empty" }
+      if (@(Get-Keys $x | Where-Object { $whenKeys -ccontains $_ }).Count -eq 0) { Add-Err $v 'no conditions: write only the text' }
+      if ($plain -ge 16) { Add-Err $v 'nobody ever sees it: the app takes the first 16 squares, and 16 without conditions come before. Move it up' }
+    }
+    if ($plain -ne 16) { Add-Err $w "the bingo needs 16 squares without conditions, not $plain" }
     $i = 0
     foreach ($q in $ex.quiz) { $i++; if (-not (Test-Text $q.q) -or -not (Test-Text $q.x) -or @($q.o).Count -lt 2 -or -not (Test-Int $q.a 0 (@($q.o).Count - 1))) { Add-Err $w "question $i is not complete" } }
+    foreach ($q in $ex.quiz) { Test-Fields "$w quiz" $q @() @('block', 'q', 'o', 'a', 'x') }
+    foreach ($q in $ex.facts) { Test-Fields "$w facts" $q @('text') @('block') }
+    $i = 0
+    foreach ($q in $ex.missions) {
+      $i++; $v = "$w mission $i"
+      Test-Fields $v $q @() (@('block', 'team', 'solo') + $whenKeys); Test-When $v $q
+      if (-not (Test-Text $q.team) -and -not (Test-Text $q.solo)) { Add-Err $v "'team' or 'solo' is missing" }
+    }
     foreach ($q in @($ex.quiz) + @($ex.facts) + @($ex.missions)) {
       if (-not (Test-Has $q 'block')) { Add-Err $w "an entry has no 'block' (use null for the whole country)" }
       elseif ($q.block -and -not $blocks.ContainsKey($q.block) -and ($drafts -cnotcontains $q.block)) { Add-Err $w "'$($q.block)' does not exist" }
