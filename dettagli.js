@@ -85,7 +85,7 @@ function attiva(form, p) {
   // Con questa data qualche tappa è chiusa: che cosa si sposta e che cosa resta fuori. Se i voli non ci sono ancora si propone il giorno di arrivo più vicino con tutto aperto
   function chiusi(x, g, libero) {
     const L = x && x.date.length ? x.date : [], altro = L.length && x.chiuse.length && libero && p.date.map(d => [Math.abs(Date.parse(d) - Date.parse(g)), d]).filter(([n]) => n && n <= 7 * 864e5).sort((a, b) => a[0] - b[0]).map(([, d]) => d).find(d => !O.adatta(perVoli(d), null)?.chiuse.length);
-    q('chiusi').innerHTML = !L.length ? '' : `<div class="nota${x.chiuse.length ? ' guaio' : ''}"><b>Giorni di chiusura</b>${lista(L, 'cosa')}${altro ? `<p>Arrivando ${esc(C.con('il', altro))} si vede tutto.</p><button class="btn sec" type="button" data-arrivo="${altro}">Scegli ${esc(C.con('il', altro))}</button>` : ''}</div>`;
+    q('chiusi').innerHTML = !L.length ? '' : `<div class="nota${x.chiuse.length ? ' guaio' : ''}"><b>Giorni di chiusura</b>${lista(L, 'cosa')}${altro ? `<p>Arrivando ${esc(C.con('il', altro))} ${x.chiuse.some(y => y.by) ? 'i mezzi ci sono e ' : ''}si vede tutto.</p><button class="btn sec" type="button" data-arrivo="${altro}">Scegli ${esc(C.con('il', altro))}</button>` : ''}</div>`;
   }
   // Prima di comprare i voli: a che ora conviene atterrare e decollare per non perdere niente
   let attesa;
