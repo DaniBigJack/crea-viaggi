@@ -19,6 +19,55 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
+## Crete (`creta`): second check done, branch `claude/creta`, in `indice.json` of the branch only
+
+25 December 2026, second check with fresh eyes. **21 ready places with photo, 12 drafts, 9 rides, 6 routes, all without a car.** Months: April, May, June, September, October. July and August stay out: dearer, very hot, no collected prices.
+
+Euros per person per day, without the flight, exact numbers before the rounding of the app:
+
+| Route | Days | Nights | Alone | 2 or 4 people | The app shows for two |
+|---|---|---|---|---|---|
+| `gr-heraklion-piano` | 5 | Heraklion 4 | 118.3 | 85.5 | 90 |
+| `gr-rethymno-piano` | 5 | Rethymno 4 | 113.8 | 80.6 | 80 |
+| `gr-palazzi-e-mare` | 9 (was 8) | Heraklion 2, Agia Galini 4, Heraklion 2 | 111.2 | 79.9 plus taxi | 80 |
+| `gr-tre-porti` (HER to CHQ) | 8 | Heraklion 2, Rethymno 3, Chania 2 | 124.9 | 85.9 | 90 |
+| `gr-sud-e-nord` | 11 | Heraklion 3, Agia Galini 4, Heraklion 1, Rethymno 2 | 117.2 | 84.0 plus taxi | 80 |
+| `gr-creta-piano` | 13 | Heraklion 2, Agia Galini 5, Heraklion 1, Rethymno 4 | 115.9 | 82.3 plus taxi | 80 |
+
+**"Plus taxi":** the taxi of the day of Phaistos and Matala has no price list we could read. It counts zero and the app says "da verificare". As an example only: a day for 100 euros shared by two adds 5.6 a day on 9 days, 4.5 on 11, 3.8 on 13. So no route is really below 80 for two. Also not counted: transport to Arkadi and Kritsa, the bus to Archanes, the caves of Matala.
+
+**Corrected**
+
+- `gr-palazzi-e-mare`: Knossos and the museum are now on day 2, and there is a calm day before the flight (San Marco, Archanes). It works for every landing and take-off hour of `prova-voli.js`, and one missing bus from the south no longer puts the flight at risk.
+- The airport text spoke of a city bus "line 1" that does not exist. The lines are 5, 6, 10, 11 and 12 (company page).
+- Sunday buses to Agia Galini: in the tables from April to about 10 June 2026 there is no Sunday ride from Heraklion, and only 11:30 back. Text, warning and plan B say it and give another way (Moires, then a taxi). There is a ride back, so no `closed_days`.
+- Phaistos by bus: the change in Moires works only if there is the 09:00 ride: yes in the table of April 2027, no in spring 2026.
+- Archanes is now in the afternoon: at weekends the ride of 15:15 is the one that fits, from Heraklion, all days.
+- Museum of Heraklion: 20 euros, opens at 13:00 on Wednesday (official page). Closed days as `closed_dates` for the museum and the state sites; Kritsa closed on Tuesday, and the app changes the order of the days.
+- 28 October: state museums are open and free. Easter Monday and Whit Monday: open. The old texts said the opposite or were vague.
+- Out: quiz and mission on Arkadi, the joke answers on Spinalonga, the mission on "funny" saints, four facts without a source (solar panels, water pipes of Knossos, objects of the museum of Agios Nikolaos, its night life).
+- Sea of the south coast: currents, flags, do not climb the rock wall of Matala. `entry.safety` compared again with viaggiaresicuri.it.
+
+**Where the numbers come from**
+
+- Official pages that were opened: archaeologicalmuseums.culture.gov.gr (Heraklion museum, updated October 2026; the list of holidays and free days), amch.gr, astiko-irakleiou.gr (tickets; WINTER timetable), ktelherlas.gr (tables read by date), incrediblecrete.gr, chq-airport.gr, viaggiaresicuri.it.
+- **Only from summaries of web searches, pages not opened:** tickets of Knossos 20, Phaistos 15, Gortyn 10, Koules 10, Kritsa 5, Fortezza 5, Arkadi 4, Cretaquarium 15; bus Heraklion to Agia Galini 8.80 and to Agios Nikolaos 8, Elounda 1.80; Tuesday closing of Koules and Kritsa; hours of Phaistos, Fortezza, Arkadi and Kritsa. The texts say "secondo guide del 2026" and ask to check. When guides disagreed the higher price was taken. The summaries quote the state ticket shop for Phaistos and hh.gr for Koules.
+- The holidays on which Knossos, Phaistos, Gortyn and Kritsa close are the ones of the official list for state museums.
+
+**Still uncertain**
+
+- Timetables after 25 April 2027 and on holidays: not published. Hours of the summer city buses: not read, so `gr-bus-aeroporto-heraklion` has no `runs`.
+- Buses of the west (e-ktel.com does not answer): Arkadi and the airport of Chania. No day depends on one precise ride of theirs.
+- Bed prices still rest on guides (`COSTI.md`). `climate` is measured in Heraklion only.
+- Closed or refused: hhticket.gr (403), heraklionmuseum.gr, e-ktel.com, odysseus.culture.gr. Not open in the network of this session: tickets.hh.gr, www.hh.gr, cretaquarium.gr. With these, almost all the guide prices could become official.
+- `official_domains`, request for the app chat: `ktelherlas.gr`, `astiko-irakleiou.gr`, `incrediblecrete.gr`, `chq-airport.gr`, `necca.gov.gr`, `culture.gov.gr`, `amch.gr`.
+
+**Answers that find no trip**, before and after Crete, on all combinations of April, May, June, September and October: 661 to 175 of 12,375. Low budget with a mild or warm place: 265 to 33 of 2,750. The same in May and June: 212 to 17 of 1,100 (May 119 to 17, June 93 to 0).
+
+**Tests, 25 December 2026, with main 5e00e2d merged and `creta` in `indice.json`:** `build.ps1` refuses nothing; `prova-componi.js` alone 201 of 201; `prova-abbina` 32, `prova-voli` 176, `prova-costi` 18, `prova-pagine` 61, `prova-google` 34, `prova-trasloco` 27, `prova-vecchi` 4, `prova-scambi` 27, all green. `prova-valida.ps1` 460 of 460, run before that merge. `prova-regole` not run. In the browser at 390x844, before the merge: the six routes in each of the five months, five pages each: no page error, nothing wider than the screen. After the merge: seven trips with all the days open, no page error. Looked at: the days of four of them, two in part; the PDF; the book up to chapter II; dark mode. Not looked at: every screenshot, a real phone, the live map.
+
+**Drafts:** Spinalonga, Gournia, Plakias, Preveli (they have a photo; boats, buses or hours are missing), Elafonisi, Samaria (hard walk), Paleochora, Kommos, Agia Triada, the walls of Heraklion, the museum of Chania (official: 15 euros, closed on Tuesday), Lato.
+
 ## Tenerife without a car (online since 25 December 2026)
 
 Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, all months, Tenerife only. Old places, rides and routes are the same, except the texts on Anaga (below).
