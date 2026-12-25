@@ -79,6 +79,8 @@ The night line 711 stays in the two warnings, now in both directions.
 
 **For the app chat:** 1. a first ride 25 minutes away (landing at 5:20, bus at 6:30) also gets "cercate un albergo": there it is enough to wait. 2. Message 65 says that with `swappable` the app no longer guesses from the words, but a stop that a text of the route calls by name still never changes, and the title still asks for the same category. It is the careful side, and `FORMATO.md` says it.
 
+**Checks**, with main `ee2c556` merged: `build.ps1` refuses nothing; `prova-valida` in three parts, 210 of 210 each (460 different cases, 52 new); `prova-componi` 188 of 188, `prova-voli` 154 of 154, `prova-pagine` 58 of 58, `prova-google` 34 of 34, `prova-abbina` 32 of 32, `prova-trasloco` 27 of 27, `prova-scambi` 27 of 27, `prova-costi` 18 of 18, `prova-vecchi` 4 of 4. The arrival day of `es-bus-sud` and `es-bus-nord` at 390x844: warning whole, no errors. Not checked: Windows PowerShell 5.1.
+
 ## Closing dates, the day before a holiday, prices of the north (25 December 2026)
 
 - **New keys** in the format and in the validator: `closed_dates` and `closed_days_months` on a place, `before` and `bases` on a period. The app wrote them first (mailbox 38 to 41). 403 test cases, 408 with the links.
