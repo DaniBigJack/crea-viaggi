@@ -244,11 +244,11 @@
     },
     {
       "block": null,
-      "text": "Le pecore amano le gallerie: ci si riparano dal vento. Per questo si entra piano."
+      "text": "Nelle giornate calde pecore e renne entrano nelle gallerie in cerca di riparo. Per questo si entra piano."
     },
     {
       "block": null,
-      "text": "In Norvegia non si dorme nelle aree di sosta e sui moli, nemmeno in camper."
+      "text": "I bagni delle soste panoramiche non sono fatti per svuotare il WC dei camper: per quello ci sono posti apposta, anche a Svolvær, Leknes e Reine."
     },
     {
       "block": null,
@@ -256,15 +256,11 @@
     },
     {
       "block": null,
-      "text": "I sami sono il popolo indigeno del Nord. Molti posti hanno anche un nome sami: Tromsø è Romsa, Senja è Sážžá."
+      "text": "In Norvegia le Strade panoramiche nazionali sono 18: tre sono da queste parti, alle Lofoten, a Senja e ad Andøya."
     },
     {
       "block": "no-trollfjord",
       "text": "Alle Lofoten si va in barca anche a cercare le aquile di mare: guarda in alto."
-    },
-    {
-      "block": "no-kabelvag",
-      "text": "In lingua sami Kabelvåg si chiama Gávvalváhki."
     },
     {
       "block": "no-chiesa-vagan",
@@ -292,11 +288,11 @@
     },
     {
       "block": "no-husoy",
-      "text": "Sull'isola di Senja, nel 2025, gli archeologi hanno trovato una tomba vichinga: una donna in una piccola barca, con il suo cane ai piedi."
+      "text": "Senja è un'isola, ma ci si arriva anche in auto: un ponte la unisce alla terraferma."
     },
     {
       "block": "no-ersfjord",
-      "text": "I pini del parco Ånderdalen, nel sud di Senja, possono avere più di 600 anni."
+      "text": "L'interno di Senja è un altro mondo: boschi, laghi, montagne rotonde e un piccolo parco nazionale, l'Ånderdalen."
     },
     {
       "block": "no-sommaroy",
@@ -316,7 +312,7 @@
     },
     {
       "block": "no-aurora",
-      "text": "Marzo è il mese più asciutto dell'inverno: le nuvole sono meno e le giornate già lunghe."
+      "text": "A Tromsø marzo è il mese più asciutto dell'inverno, e le giornate sono già lunghe. Ma il cielo sereno non lo promette nessuno."
     }
   ],
   "missions": [
@@ -350,7 +346,7 @@
     },
     {
       "block": "no-hamnoy",
-      "solo": "Conta le rorbu rosse che vedi dal ponte."
+      "solo": "Conta le rorbu rosse che vedi, senza stare sulla strada."
     },
     {
       "block": "no-reine",
@@ -370,7 +366,7 @@
     },
     {
       "block": "no-husoy",
-      "solo": "Fotografa tutto il villaggio di Husøy in una sola immagine, dall'alto."
+      "solo": "Da un posto sicuro, lontano dalle auto, fotografa tutto il villaggio di Husøy in una sola immagine."
     },
     {
       "block": "no-sommaroy",
@@ -378,7 +374,7 @@
     },
     {
       "block": "no-funivia-tromso",
-      "team": "Dalla terrazza, trovate la Cattedrale artica e indicatela tutti insieme."
+      "team": "Dall'alto, trovate la Cattedrale artica e indicatela tutti insieme."
     },
     {
       "block": "no-cattedrale-artica",
@@ -429,8 +425,7 @@
       "months": [
         5,
         6,
-        7,
-        8
+        7
       ]
     },
     {

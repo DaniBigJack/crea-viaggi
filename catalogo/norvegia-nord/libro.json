@@ -119,7 +119,7 @@
     },
     "trollfjord": {
       "t": "La nave che gira su se stessa",
-      "s": "Il Trollfjord è così stretto che, quando ci entra una nave della linea costiera non può fare una curva normale. Quasi tutte devono girare in tre manovre, come un'auto in un vicolo. Solo le navi più nuove se la cavano meglio.",
+      "s": "Il Trollfjord è così stretto che, quando ci entra una nave della linea costiera, non può fare una curva normale. Quasi tutte devono girare in tre manovre, come un'auto in un vicolo. Solo le navi più nuove se la cavano meglio.",
       "f": "In primavera la navigazione è vietata, perché dalle pareti possono cadere sassi.",
       "checked": true
     },
@@ -198,7 +198,7 @@
     "husoy": {
       "t": "L'isola delle case",
       "s": "Il nome Husøy vuol dire «isola delle case», ed è proprio così: un'isoletta piatta coperta di tetti, in mezzo a un fiordo di montagne. Al caffè del villaggio si mangia la torta di Kvæfjord, con meringa e crema.",
-      "f": "L'isola di Senja è la seconda più grande della Norvegia, senza contare le Svalbard. In lingua sami si chiama Sážžá.",
+      "f": "L'isola di Senja è la seconda più grande della Norvegia, senza contare le Svalbard.",
       "checked": true
     },
     "sommaroy": {
@@ -209,7 +209,7 @@
     },
     "funivia-tromso": {
       "t": "Quattro minuti di cielo",
-      "s": "Il 22 febbraio 1961 un armatore di Tromsø aprì una linea che non toccava il mare: la funivia. Da allora due cabine salgono fino a Storsteinen, «la grande pietra», a 420 metri. In quattro minuti la città diventa un'isola piena di luci, con i ponti sottili come fili.",
+      "s": "Il 22 febbraio 1961 un armatore di Tromsø aprì una linea che non toccava il mare: la funivia. Da allora due cabine salgono fino a Storsteinen, «la grande pietra», a 420 metri. In quattro minuti la città diventa un'isola piccola, con i ponti sottili come fili.",
       "f": "Chi vuole può salire anche a piedi: dalla stazione in basso ci vuole meno di un'ora, ma d'inverno è meglio la cabina.",
       "checked": true
     },
@@ -222,7 +222,7 @@
     "museo-polare": {
       "t": "Da qui si partiva per il Polo",
       "s": "All'inizio del Novecento chi voleva andare verso il Polo passava da Tromsø. Amundsen e Nansen qui cercavano marinai abituati al ghiaccio. Nel 1928, quando il dirigibile Italia cadde vicino al Polo Nord, proprio da Tromsø partirono le spedizioni di soccorso.",
-      "f": "Il magazzino rosso del museo è del 1830.",
+      "f": "Il museo sta in un vecchio magazzino del 1830.",
       "checked": true
     },
     "polaria": {

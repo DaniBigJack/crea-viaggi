@@ -17,7 +17,7 @@
       "https://open.er-api.com/v6/latest/EUR"
     ]
   },
-  "text": "Oltre il Circolo polare: le case rosse delle Lofoten sull'acqua, le spiagge bianche di Senja, le strade tra mare e montagne. D'estate il sole di mezzanotte, in auto e con i traghetti; d'inverno Tromsø, senza auto, tra musei, neve e lunghe notti.",
+  "text": "Oltre il Circolo polare: le case rosse delle Lofoten sull'acqua, le spiagge bianche di Senja, le strade tra mare e montagne. D'estate il sole di mezzanotte, in auto e con i traghetti; d'inverno Tromsø, senza auto, tra musei, funivia e vecchie case di legno.",
   "cover": "reine",
   "categories": {
     "villaggio": "Villaggio di pescatori",
@@ -145,9 +145,9 @@
           1,
           2,
           3,
+          4,
           6,
-          7,
-          8
+          9
         ],
         "search": "Tromsø, Norvegia",
         "sources": [
@@ -459,7 +459,7 @@
     "sources": [
       "https://en.wikivoyage.org/wiki/Troms%C3%B8"
     ],
-    "checked_at": "2026-12-24"
+    "checked_at": "2026-12-25"
   },
   "good_to_know": [
     {
@@ -501,7 +501,7 @@
         3,
         4
       ],
-      "text": "In centro a Tromsø i marciapiedi sono spesso ghiacciati: servono suole che tengono bene o i ramponcini da scarpe. Fuori dai percorsi battuti c'è pericolo di valanghe."
+      "text": "In centro a Tromsø i marciapiedi sono spesso ghiacciati: servono suole che tengono bene o i ramponcini da scarpe. Fuori dai percorsi battuti c'è pericolo di valanghe: il bollettino, in inglese, è su varsom.no."
     },
     {
       "months": [
@@ -511,7 +511,35 @@
         8,
         9
       ],
-      "text": "Il mare è freddo e le correnti sono forti anche d'estate: sulle spiagge si cammina e si guarda, il bagno è solo per pochi minuti e con prudenza."
+      "text": "Il mare è freddo e le correnti sono forti anche d'estate: sulle spiagge si cammina e si guarda, il bagno è solo per pochi minuti e con prudenza. Gli scogli bagnati sono scivolosi."
+    },
+    {
+      "months": [
+        12,
+        1
+      ],
+      "text": "Il 24, 25, 26 e 31 dicembre e il 1° gennaio negozi, musei, funivia e autobus possono chiudere o cambiare orario: si controlla prima di scegliere le date."
+    },
+    {
+      "months": [
+        3
+      ],
+      "text": "Nel 2027 Pasqua è il 28 marzo: dal giovedì al lunedì, cioè dal 25 al 29, negozi e musei possono chiudere o cambiare orario. Si controlla prima."
+    },
+    {
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "blocks": [
+        "no-hamnoy",
+        "no-reine",
+        "no-aa"
+      ],
+      "car": true,
+      "text": "Tra Leknes e Reine la galleria Nappstraumtunnelen è in lavori fino a dicembre 2027. Di giorno si passa in fila dietro un'auto guida, una o due volte all'ora; dalle 23 alle 6 è chiusa, con un solo passaggio verso mezzanotte e mezza. In piena estate può essere libera: si controlla su vegvesen.no."
     }
   ],
   "packing": [
@@ -639,7 +667,7 @@
     "sources": [
       "https://www.viaggiaresicuri.it/find-country/country/NOR"
     ],
-    "checked_at": "2026-12-23",
+    "checked_at": "2026-12-25",
     "border": false
   },
   "driving": {
@@ -647,20 +675,24 @@
       "La patente italiana è valida.",
       "Limiti: 30-50 km/h nei paesi, 60-80 fuori. Vale sempre il cartello. Sulla E10 delle Lofoten si va in media a 50 km/h.",
       "Strade strette: ci si ferma nelle piazzole per far passare chi arriva, ma lì non si parcheggia mai.",
-      "Pecore e renne stanno sulla strada, le pecore anche nelle gallerie: si rallenta. Dopo un urto con un animale si chiama il 175.",
+      "Pecore e renne possono stare sulla strada e, con il caldo, anche nelle gallerie: si rallenta, perché spesso ce n'è più di una. Dopo un urto con un animale si avvisa la polizia, 02800, oppure il 175.",
       "Anabbaglianti sempre accesi, anche di giorno. Tasso alcolico massimo 0,2 g/l, con pene molto severe.",
       "Con vento forte i ponti possono chiudere o essere pericolosi. Informazioni: 175, dall'estero +47 22 175 175.",
       "I distributori sono solo nei centri più grandi: si fa il pieno quando si può.",
-      "Di notte non si dorme nelle aree di sosta e sui moli dei traghetti. La tenda va ad almeno 150 metri dalle case.",
+      "Ci sono lavori sulla E10 tra Leknes e Reine (galleria, fino a dicembre 2027) e verso Harstad, e sulla E8 vicino a Tromsø (fino al 2028): si parte con un'ora in più, soprattutto per un volo.",
       "Pedaggi e traghetti si pagano spesso con la lettura della targa: chiedere all'autonoleggio come arriva il conto."
     ],
     "sources": [
       "https://www.viaggiaresicuri.it/find-country/country/NOR",
       "https://www.vegvesen.no/en/traffic-information/",
-      "https://www.nasjonaleturistveger.no/en/press/frequently-asked-questions/",
-      "https://en.wikivoyage.org/wiki/Lofoten"
+      "https://en.wikivoyage.org/wiki/Lofoten",
+      "https://www.vegvesen.no/en/traffic-information/traffic-safety/ulykke-langs-veien/duties-in-the-event-of-hitting-an-animal/",
+      "https://www.vegvesen.no/om-oss/presse/aktuelt/2023/06/var-obs-pa-reinsdyr-og-sau-i-tunnel/",
+      "https://www.vegvesen.no/vegprosjekter/prosjekt/e10-nappstraumtunnelen/trafikkinformasjon-e10-nappstraumtunnelen/",
+      "https://www.vegvesen.no/vegprosjekter/prosjekt/halogalandsvegen/",
+      "https://www.vegvesen.no/vegprosjekter/europaveg/e8ramfjord/"
     ],
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-25",
     "dark": null
   },
   "emergency": {
@@ -689,7 +721,7 @@
     "sources": [
       "https://www.viaggiaresicuri.it/find-country/country/NOR"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-25"
   },
   "embassy": {
     "name": "Ambasciata d'Italia a Oslo",
@@ -699,6 +731,6 @@
       "https://amboslo.esteri.it/it/contatti/",
       "https://www.viaggiaresicuri.it/find-country/country/NOR"
     ],
-    "checked_at": "2026-12-23"
+    "checked_at": "2026-12-25"
   }
 }

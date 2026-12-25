@@ -28,8 +28,8 @@
       "takes_car": true,
       "book_ahead": false,
       "operator": "Torghatten Nord",
-      "text": "Circa 45 minuti tra Kvaløya e Senja, tutto l'anno. Qui contiamo anche mezz'ora di coda. Per Senja nel giugno 2027: nei giorni feriali 08:45, 17:00 e 19:00. Da Senja: 08:00, 16:00 e 18:00. Le corse delle 17:00 e delle 16:00 ci sono anche sabato e domenica.",
-      "warning": "Sono solo due o tre corse al giorno e l'orario cambia nel fine settimana e con la stagione: si guarda il giorno prima. Con vento forte può fermarsi.",
+      "text": "Circa 45 minuti tra Kvaløya e Senja, tutto l'anno. Qui contiamo anche mezz'ora di coda. A giugno 2027, da Brensholmen: 08:45, 17:00 e 19:00 nei giorni feriali. Da Botnhamn: 08:00, 16:00 e 18:00. Le corse delle 17:00 e delle 16:00 ci sono ogni giorno, ma il sabato sono le ultime.",
+      "warning": "Sono solo due o tre corse al giorno. Gli orari da luglio 2027 in poi non erano ancora usciti: si guarda di nuovo prima di prenotare e il giorno prima. Con vento forte può fermarsi.",
       "sources": [
         "https://www.fergeruter.info/priser/brensholmen-botnhamn",
         "https://www.fergeruter.info/rutetider/brensholmen-botnhamn"
@@ -54,13 +54,13 @@
       "takes_car": true,
       "book_ahead": false,
       "operator": "Torghatten Nord",
-      "text": "Unisce Senja e Andøya solo d'estate, due o tre volte al giorno. La nave è piccola e non si prenota: ci si mette in fila presto. Le tre ore contano anche l'attesa e sono una nostra stima.",
-      "warning": "In alta stagione si può restare a terra, e con mare grosso non parte. L'orario del 2027 non era ancora uscito: si controlla prima di decidere, e si tiene pronta la strada da Finnsnes.",
+      "text": "Unisce Senja e Andøya solo d'estate, con poche corse al giorno. La nave è piccola e di solito non si prenota: ci si mette in fila presto. Le tre ore contano anche l'attesa e sono una nostra stima.",
+      "warning": "In alta stagione si può restare a terra, e con mare grosso non parte. L'orario del 2027 non era ancora uscito, e anche la compagnia può cambiare: si controlla prima di decidere, e si tiene pronta la strada da Finnsnes.",
       "sources": [
         "https://www.fergeruter.info/priser/andenes-gryllefjord",
         "https://www.fergeruter.info/rutetider/andenes-gryllefjord"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "no-traghetto-melbu-fiskebol",
@@ -89,12 +89,13 @@
       "takes_car": true,
       "book_ahead": false,
       "operator": "Torghatten Nord",
-      "text": "Circa 25 minuti tra le Vesterålen e le Lofoten, tutto l'anno: più o meno 11 corse al giorno, dalle 07:10 alle 22:10. Qui contiamo anche mezz'ora di coda.",
+      "text": "Circa 25 minuti tra le Vesterålen e le Lofoten, tutto l'anno. A giugno e luglio 2027 ci sono 10 o 11 corse al giorno: da Melbu la prima è alle 06:20 (la domenica alle 07:50) e l'ultima alle 21:30. Qui contiamo anche mezz'ora di coda.",
       "sources": [
         "https://www.fergeruter.info/priser/fiskebol-melbu",
-        "https://www.fergeruter.info/rutetider/fiskebol-melbu"
+        "https://www.fergeruter.info/rutetider/fiskebol-melbu",
+        "https://www.fergeruter.info/rutetider/melbu-fiskebol"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "no-aeroporto-tromso",
@@ -127,7 +128,7 @@
       "sources": [
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     }
   ]
 }

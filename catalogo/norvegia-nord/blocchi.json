@@ -40,7 +40,7 @@
       "sources": [
         "https://en.wikivoyage.org/wiki/Lofoten"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "any"
     },
     {
@@ -66,7 +66,7 @@
       "cost_note": "Il prezzo cambia con la compagnia e il tipo di barca: non trovato su una pagina aperta da noi.",
       "optional": false,
       "weather": true,
-      "warning": "In barca fa freddo anche a luglio. In primavera l'ingresso nel fiordo è vietato per la caduta di sassi. La durata è una stima: dipende dalla compagnia, come gli orari. Si prenota prima di partire.",
+      "warning": "In barca fa freddo anche a luglio. In primavera l'ingresso nel fiordo è vietato per la caduta di sassi. La durata è una stima. Orari e partenze dipendono dalla compagnia: si controllano, soprattutto a settembre, e si prenota prima di partire. La foto mostra una grande nave della costa: la gita si fa su un battello più piccolo.",
       "text": "Un fiordo così stretto che quasi tutte le navi della linea costiera, per uscire, devono girare su se stesse in tre manovre. Ci si arriva solo dal mare, con i battelli che partono da Svolvær. Lungo il percorso spesso si cercano le aquile di mare: si possono vedere, ma nessuno le garantisce.",
       "photo": "trollfjord",
       "art": "stretto",
@@ -76,7 +76,7 @@
         "https://en.wikivoyage.org/wiki/Lofoten",
         "https://www.nasjonaleturistveger.no/en/routes/lofoten/"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": [
         "09:00",
         "15:00"
@@ -122,7 +122,7 @@
         "https://en.wikivoyage.org/wiki/Lofoten",
         "https://en.wikipedia.org/wiki/Kabelv%C3%A5g"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "any"
     },
     {
@@ -208,7 +208,7 @@
         "https://en.wikipedia.org/wiki/Henningsv%C3%A6r",
         "https://en.wikivoyage.org/wiki/Lofoten"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "any"
     },
     {
@@ -250,7 +250,7 @@
       "sources": [
         "https://www.nasjonaleturistveger.no/en/routes/lofoten/gimsoystraumen/"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "light"
     },
     {
@@ -291,7 +291,7 @@
       "sources": [
         "https://www.nasjonaleturistveger.no/en/routes/lofoten/austnesfjorden/"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "light"
     },
     {
@@ -335,7 +335,7 @@
         "https://www.nasjonaleturistveger.no/en/routes/lofoten/hauklandstranda/",
         "https://en.wikivoyage.org/wiki/Lofoten"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "light"
     },
     {
@@ -369,7 +369,7 @@
       "optional": false,
       "weather": false,
       "warning": "La strada è stretta e i ponti anche: si parcheggia solo dove è permesso e si cammina sul bordo con attenzione. Le rorbu sono case private o alloggi.",
-      "text": "Due isolette unite dalla strada E10, subito prima di Reine. Le rorbu, le casette dei pescatori, stanno su pali sopra l'acqua: rosse a Hamnøy, gialle a Sakrisøy. Dietro, le montagne salgono dritte dal mare. È una delle viste più fotografate delle Lofoten.",
+      "text": "Due isolette unite dalla strada E10, subito prima di Reine. Le rorbu, le casette dei pescatori, stanno su pali sopra l'acqua, e molte sono dipinte di rosso. Dietro, le montagne salgono dritte dal mare. È una delle viste più fotografate delle Lofoten.",
       "photo": "hamnoy",
       "art": "rorbu",
       "chapter": "hamnoy",
@@ -378,7 +378,7 @@
         "https://en.wikipedia.org/wiki/Reine,_Norway",
         "https://en.wikivoyage.org/wiki/Lofoten"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "light"
     },
     {
@@ -421,7 +421,7 @@
         "https://en.wikipedia.org/wiki/Reine,_Norway",
         "https://www.nasjonaleturistveger.no/en/routes/lofoten/reinehalsen/"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "light"
     },
     {
@@ -455,7 +455,7 @@
       "cost_note": "Il villaggio è gratuito. I prezzi dei due musei non sono stati trovati.",
       "optional": false,
       "weather": false,
-      "warning": "Il sentiero intorno al lago è sassoso e bagnato: basta affacciarsi alla riva. Gli orari dei musei cambiano con la stagione.",
+      "warning": "Il sentiero intorno al lago è sassoso e bagnato: basta affacciarsi alla riva. I musei cambiano orario con la stagione, e uno può essere chiuso: si controlla prima. La foto è presa da un sentiero di montagna che non fa parte della visita.",
       "text": "Un villaggio con il nome di una sola lettera, che vuol dire «ruscello»: qui finisce la strada delle Lofoten. Case di legno su palafitte, un museo del villaggio dei pescatori e uno dello stoccafisso. A due passi c'è il lago Ågvatnet, chiuso tra le montagne.",
       "photo": "aa",
       "art": "lago",
@@ -464,7 +464,7 @@
       "sources": [
         "https://en.wikivoyage.org/wiki/Lofoten"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "light"
     },
     {
@@ -507,7 +507,7 @@
       "sources": [
         "https://en.wikivoyage.org/wiki/Harstad"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "light"
     },
     {
@@ -548,7 +548,7 @@
       "sources": [
         "https://en.wikivoyage.org/wiki/Harstad"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "any"
     },
     {
@@ -584,7 +584,7 @@
       "sources": [
         "https://www.nasjonaleturistveger.no/en/routes/senja/ersfjordstranda/"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "light"
     },
     {
@@ -612,7 +612,7 @@
       "optional": false,
       "weather": false,
       "warning": "La strada è stretta e con molte curve: si scende piano e si lascia passare chi sale. È un villaggio di pescatori al lavoro: non si entra nelle banchine.",
-      "text": "Un'isoletta piatta tutta occupata dalle case, in mezzo a un fiordo di montagne. La strada scende a tornanti e dall'alto si vede il villaggio intero, legato alla terra da una diga. Al caffè Skarvesteinen si prova la torta di Kvæfjord, con meringa e crema.",
+      "text": "Un'isoletta piatta tutta occupata dalle case, in mezzo a un fiordo di montagne. La strada scende verso il fiordo e dall'alto si vede il villaggio intero, legato alla terra da una diga. Al caffè Skarvesteinen si prova la torta di Kvæfjord, con meringa e crema.",
       "photo": "husoy",
       "art": "isola",
       "chapter": "husoy",
@@ -621,7 +621,7 @@
         "https://en.wikivoyage.org/wiki/Senja",
         "https://www.nasjonaleturistveger.no/en/routes/senja/"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "light"
     },
     {
@@ -663,7 +663,7 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Sommar%C3%B8y"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "light"
     },
     {
@@ -694,11 +694,11 @@
       "difficulty": 1,
       "wild": 2,
       "cost_eur": 51,
-      "cost_note": "545 NOK andata e ritorno (marzo 2025).",
+      "cost_note": "545 NOK andata e ritorno (marzo 2025): il prezzo può essere cambiato.",
       "optional": false,
       "weather": true,
-      "warning": "Con vento forte non parte. In cima, d'inverno, neve e ghiaccio: si resta sulla terrazza e vicino all'edificio. D'inverno di solito gira dalle 10 alle 22.",
-      "text": "In quattro minuti la funivia sale a 420 metri: sotto ci sono Tromsø sulla sua isola, il ponte e i fiordi. D'estate c'è chi sale a mezzanotte per il sole; d'inverno le luci della città brillano nella neve. In cima ci sono una terrazza e un ristorante.",
+      "warning": "Con vento forte non parte. In cima, d'inverno, possono esserci neve e ghiaccio: si resta vicino all'edificio. D'inverno di solito gira dalle 10 alle 22. Orari e lavori alle stazioni si controllano il giorno prima.",
+      "text": "In quattro minuti la funivia sale a 420 metri: sotto ci sono Tromsø sulla sua isola, il ponte e i fiordi. D'estate c'è chi sale a mezzanotte per il sole; d'inverno, con il buio, si vedono le luci della città. In cima ci sono una terrazza e un ristorante.",
       "photo": "funivia-tromso",
       "art": "cabina",
       "chapter": "funivia-tromso",
@@ -707,7 +707,7 @@
         "https://en.wikipedia.org/wiki/Fjellheisen",
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": [
         "10:00",
         "20:00"
@@ -744,7 +744,7 @@
       "cost_note": "90 NOK per entrare (marzo 2026).",
       "optional": false,
       "weather": false,
-      "warning": "Fuori dall'estate gli orari per entrare sono ridotti: si controllano il giorno prima.",
+      "warning": "Fuori dall'estate gli orari per entrare sono ridotti e possono cambiare: si controllano il giorno prima.",
       "text": "Grandi triangoli bianchi di cemento e alluminio, come una tenda o un'isola di ghiaccio: è la chiesa di Tromsdalen, del 1965, di fronte alla città. Dentro, una parete intera è una vetrata colorata di Victor Sparre del 1972. Da fuori si vede a ogni ora.",
       "photo": "cattedrale-artica",
       "art": "cattedrale",
@@ -754,7 +754,7 @@
         "https://en.wikipedia.org/wiki/Arctic_Cathedral",
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "any"
     },
     {
@@ -785,11 +785,11 @@
       "difficulty": 1,
       "wild": 1,
       "cost_eur": 11,
-      "cost_note": "120 NOK.",
+      "cost_note": "120 NOK sulla guida letta: il prezzo può essere salito.",
       "optional": false,
       "weather": false,
-      "warning": "Le sale sulla caccia possono fare impressione ai bambini piccoli.",
-      "text": "In un magazzino rosso del 1830, sul molo vecchio, le storie dei cacciatori dell'Artico e delle grandi spedizioni partite da Tromsø. Alcune sale mostrano la caccia agli animali con molta franchezza. I testi sono spesso solo in norvegese: serve la guida stampata.",
+      "warning": "Le sale sulla caccia possono fare impressione ai bambini piccoli. Nei giorni di festa gli orari possono cambiare: si controllano prima.",
+      "text": "In un vecchio magazzino del 1830, vicino al porto, le storie dei cacciatori dell'Artico e delle grandi spedizioni partite da Tromsø. Alcune sale mostrano la caccia agli animali con molta franchezza. I testi sono spesso solo in norvegese: serve la guida stampata.",
       "photo": "museo-polare",
       "art": "molo",
       "chapter": "museo-polare",
@@ -797,7 +797,7 @@
       "sources": [
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": [
         "11:00",
         "15:30"
@@ -844,7 +844,7 @@
         "https://en.wikipedia.org/wiki/Polaria",
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-25"
     },
     {
       "id": "no-storgata",
@@ -876,16 +876,17 @@
       "cost_eur": 0,
       "optional": false,
       "weather": false,
-      "warning": "La domenica i negozi sono chiusi. La cattedrale apre martedì e venerdì, dalle 12 alle 16. D'inverno i marciapiedi sono ghiacciati.",
+      "warning": "La domenica i negozi sono chiusi. La cattedrale apre martedì e venerdì, dalle 12 alle 16. D'inverno i marciapiedi sono spesso ghiacciati.",
       "text": "La via principale di Tromsø: un chilometro di vecchie case di legno colorate, negozi e caffè. A metà c'è la Domkirke del 1861, l'unica cattedrale norvegese tutta di legno. I primi viaggiatori, stupiti dalla moda e dal francese, chiamarono la città «la Parigi del Nord».",
       "photo": "storgata",
       "art": "citta",
       "chapter": "storgata",
       "level": "researched",
       "sources": [
-        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8",
+        "https://en.wikipedia.org/wiki/Arctic_Cathedral"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "any"
     },
     {
@@ -921,7 +922,7 @@
       "sources": [
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": [
         "18:00",
         "19:00"
@@ -951,7 +952,7 @@
       "cost_eur": 0,
       "optional": false,
       "weather": false,
-      "text": "Il giardino botanico più a nord del mondo, gratuito e sempre aperto: papaveri azzurri dell'Himalaya e piante delle montagne artiche. D'estate c'è un piccolo caffè.",
+      "text": "Il giardino botanico più a nord del mondo, gratuito e sempre aperto: piante delle montagne artiche e papaveri azzurri dell'Himalaya. La fioritura dipende dalla stagione: a settembre molti fiori possono essere già passati. D'estate c'è un piccolo caffè, di solito dalle 11:30 alle 15:30.",
       "photo": "orto-botanico",
       "art": "citta",
       "chapter": "orto-botanico",
@@ -959,7 +960,7 @@
       "sources": [
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-25",
       "open": "light"
     }
   ]

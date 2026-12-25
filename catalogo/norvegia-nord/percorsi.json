@@ -24,7 +24,8 @@
           "art": "arrivo",
           "base": "svolvaer",
           "kind": "arrival",
-          "stops": []
+          "stops": [],
+          "plan_b": "Dall'aeroporto a Svolvær sono quasi 3 ore, e sulla E10 ci sono lavori. Se il volo arriva la sera si dorme a Harstad e si parte la mattina dopo."
         },
         {
           "title": "Il porto e il fiordo stretto",
@@ -70,7 +71,7 @@
             "no-nusfjord",
             "no-ramberg"
           ],
-          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando smette.",
+          "plan_b": "Con pioggia e vento la passeggiata si accorcia e ci si ferma al caffè della spiaggia. Per Reine si parte presto nel pomeriggio: una galleria è in lavori fino a dicembre 2027, e si può aspettare anche un'ora.",
           "stops": [
             {
               "block": "no-haukland",
@@ -89,7 +90,7 @@
           "waiting": [
             "no-reinebringen"
           ],
-          "plan_b": "Con il brutto tempo si comincia da Å, che ha due musei al coperto, e si guarda Reine più tardi.",
+          "plan_b": "Con il brutto tempo si comincia da Å, che ha due musei al coperto, e si guarda Reine più tardi. Il giorno prima si controlla che i musei siano aperti.",
           "stops": [
             {
               "block": "no-reine",
@@ -118,7 +119,8 @@
               "block": "no-kabelvag",
               "at": "15:00"
             }
-          ]
+          ],
+          "plan_b": "Da Reine si parte entro le 10:00: sono circa 2 ore di strada, più l'attesa alla galleria in lavori. Con la pioggia si passa più tempo all'acquario di Kabelvåg."
         },
         {
           "title": "Il fiordo della piccola chiesa",
@@ -129,14 +131,15 @@
             {
               "block": "no-austnesfjorden"
             }
-          ]
+          ],
+          "plan_b": "Da Svolvær all'aeroporto sono quasi 3 ore, e sulla E10 ci sono lavori: si parte con un'ora in più. Con un volo di mattina la sosta si salta."
         }
       ]
     },
     {
       "id": "no-lofoten-dieci",
       "name": "Lofoten larghe e Harstad",
-      "text": "Dieci giorni per vivere le isole con calma: una notte a Harstad appena arrivati, poi due o tre notti in ogni posto. Una giornata intera per la spiaggia, una per Reine e una per Å. Si guida poco e non serve essere allenati.",
+      "text": "Dieci giorni per vivere le isole con calma: una notte a Harstad appena arrivati, poi due o tre notti in ogni posto. Una giornata intera per la spiaggia, una per Reine e una per Å. Il secondo e l'ultimo giorno si guida per quasi 3 ore, gli altri poco, e non serve essere allenati.",
       "photo": "haukland",
       "months": [
         6,
@@ -170,7 +173,8 @@
             {
               "block": "no-austnesfjorden"
             }
-          ]
+          ],
+          "plan_b": "Da Harstad a Svolvær sono quasi 3 ore, con lavori sulla strada: si pranza lungo la via. Se è tardi, la sosta sul fiordo si fa l'ultimo giorno."
         },
         {
           "title": "Il porto e il fiordo stretto",
@@ -205,14 +209,14 @@
           ]
         },
         {
-          "title": "Un giorno di spiaggia",
+          "title": "Spiaggia e tempo libero",
           "art": "spiaggia",
           "base": "leknes",
           "waiting": [
             "no-borg",
             "no-eggum"
           ],
-          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando smette.",
+          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando smette. Il resto della giornata è libero.",
           "stops": [
             {
               "block": "no-haukland",
@@ -234,10 +238,11 @@
               "block": "no-hamnoy",
               "at": "14:30"
             }
-          ]
+          ],
+          "plan_b": "Tra Leknes e Reine una galleria è in lavori fino a dicembre 2027: si può aspettare anche un'ora, quindi si parte la mattina. Con la pioggia si guardano i villaggi dall'auto e si torna domani."
         },
         {
-          "title": "Reine, tutto il giorno",
+          "title": "Reine e tempo libero",
           "art": "mezzanotte",
           "base": "reine",
           "waiting": [
@@ -248,13 +253,14 @@
               "block": "no-reine",
               "at": "10:30"
             }
-          ]
+          ],
+          "plan_b": "La visita dura circa due ore, poi la giornata è libera. Con il brutto tempo si scambia con quella di Å, che ha due musei al coperto."
         },
         {
           "title": "Dove finisce la strada",
           "art": "lago",
           "base": "reine",
-          "plan_b": "Con la pioggia i due musei di Å riempiono bene la giornata.",
+          "plan_b": "Con la pioggia si va nei due musei di Å: il giorno prima si controlla che siano aperti. Dopo la visita il pomeriggio è libero.",
           "stops": [
             {
               "block": "no-aa",
@@ -275,21 +281,23 @@
               "block": "no-kabelvag",
               "at": "15:00"
             }
-          ]
+          ],
+          "plan_b": "Da Reine si parte entro le 10:00: sono circa 2 ore di strada, più l'attesa alla galleria in lavori. Con la pioggia si passa più tempo all'acquario di Kabelvåg."
         },
         {
           "title": "Rientro",
           "art": "rientro",
           "base": null,
           "kind": "departure",
-          "stops": []
+          "stops": [],
+          "plan_b": "Da Svolvær all'aeroporto sono quasi 3 ore, e sulla E10 ci sono lavori: si parte con un'ora in più. Con un volo di mattina l'ultima notte si dorme a Harstad."
         }
       ]
     },
     {
       "id": "no-grande-nord",
       "name": "Da Tromsø alle Lofoten, il grande giro",
-      "text": "Due settimane e quattro mondi: Tromsø, le montagne a picco di Senja, la costa aperta di Andøya e le Lofoten. Tre traghetti, camminate brevi e qualche giornata lunga in auto. Si parte e si torna a Tromsø, così l'auto si riconsegna dove si è presa.",
+      "text": "Due settimane e quattro mondi: Tromsø, le montagne a picco di Senja, la costa aperta di Andøya e le Lofoten. Tre traghetti, camminate brevi e tre giornate quasi solo di viaggio. Si parte e si torna a Tromsø, così l'auto si riconsegna dove si è presa.",
       "photo": "henningsvaer",
       "months": [
         6,
@@ -368,7 +376,7 @@
           ]
         },
         {
-          "title": "Il traghetto dell'estate",
+          "title": "In viaggio: il traghetto dell'estate",
           "art": "traghetto",
           "base": "andenes",
           "kind": "transfer",
@@ -376,7 +384,7 @@
             "no-bergsbotn",
             "no-faro-andenes"
           ],
-          "plan_b": "Se la nave è piena o ferma si passa da Finnsnes e si dorme a Harstad: quasi 5 ore di strada. Per la notte di Andenes si sceglie una camera che si può annullare.",
+          "plan_b": "È un giorno di viaggio, senza visite fissate. Se la nave è piena o ferma si passa da Finnsnes e si dorme a Harstad: quasi 5 ore di strada. Per la notte di Andenes si sceglie una camera che si può annullare.",
           "stops": [
             {
               "link": "no-traghetto-gryllefjord-andenes"
@@ -384,7 +392,7 @@
           ]
         },
         {
-          "title": "La costa di Andøya, verso le Lofoten",
+          "title": "In viaggio: da Andøya alle Lofoten",
           "art": "faro",
           "base": "svolvaer",
           "kind": "transfer",
@@ -394,7 +402,7 @@
             "no-nyksund",
             "no-museo-espresso-costiero"
           ],
-          "plan_b": "La strada vicino allo spazioporto di Andøya può chiudere fino a 8 ore: si controlla la sera prima e, se serve, si prende la strada interna.",
+          "plan_b": "È un giorno di viaggio: 2 ore e mezza fino a Melbu, e l'ultimo traghetto è verso le 21:30. La strada vicino allo spazioporto di Andøya può chiudere fino a 8 ore: si controlla la sera prima e, se serve, si prende quella interna.",
           "stops": [
             {
               "link": "no-traghetto-melbu-fiskebol"
@@ -444,7 +452,7 @@
             "no-nusfjord",
             "no-ramberg"
           ],
-          "plan_b": "Con pioggia e vento la passeggiata si accorcia: ci si ferma al caffè della spiaggia e si riprova quando smette.",
+          "plan_b": "Con pioggia e vento la passeggiata si accorcia e ci si ferma al caffè della spiaggia. Per Reine si parte presto nel pomeriggio: una galleria è in lavori fino a dicembre 2027, e si può aspettare anche un'ora.",
           "stops": [
             {
               "block": "no-haukland",
@@ -463,7 +471,7 @@
           "waiting": [
             "no-reinebringen"
           ],
-          "plan_b": "Con il brutto tempo si comincia da Å, che ha due musei al coperto, e si guarda Reine più tardi.",
+          "plan_b": "Con il brutto tempo si comincia da Å, che ha due musei al coperto, e si guarda Reine più tardi. Il giorno prima si controlla che i musei siano aperti.",
           "stops": [
             {
               "block": "no-reine",
@@ -489,7 +497,8 @@
               "block": "no-chiesa-vagan",
               "at": "15:00"
             }
-          ]
+          ],
+          "plan_b": "Da Reine si parte entro le 11:00: sono circa 2 ore di strada, più l'attesa alla galleria in lavori. Con la pioggia si guarda la chiesa e si va all'acquario di Kabelvåg."
         },
         {
           "title": "Il fiordo della piccola chiesa e i vichinghi",
@@ -504,14 +513,15 @@
               "block": "no-trondenes",
               "at": "15:00"
             }
-          ]
+          ],
+          "plan_b": "Fino a Harstad sono quasi 3 ore, con lavori sulla strada: si pranza lungo la via. Se è tardi, Trondenes si visita la mattina dopo, da fuori."
         },
         {
           "title": "La strada lunga per Tromsø",
           "art": "strada",
           "base": "tromso",
           "kind": "transfer",
-          "plan_b": "Sono circa 5 ore di guida: ci si ferma ogni ora e mezza e ci si dà il cambio. Chi è stanco dorme a metà strada, verso Nordkjosbotn, e arriva a Tromsø il giorno dopo.",
+          "plan_b": "Sono circa 5 ore di guida, con lavori sulla strada vicino a Harstad e prima di Tromsø. Ci si ferma ogni ora e mezza e ci si dà il cambio. Chi è stanco dorme a metà strada, verso Nordkjosbotn, e arriva a Tromsø il giorno dopo.",
           "stops": [
             {
               "block": "no-harstad-porto",
@@ -629,7 +639,7 @@
           ]
         },
         {
-          "title": "Papaveri azzurri e rientro",
+          "title": "Il giardino artico e rientro",
           "art": "rientro",
           "base": null,
           "kind": "departure",
@@ -648,8 +658,8 @@
     },
     {
       "id": "no-tromso-inverno",
-      "name": "Quattro giorni a Tromsø, nella luce blu",
-      "text": "Quattro giorni oltre il Circolo polare, senza auto e senza fatica. La Cattedrale artica, la funivia sopra la città illuminata, le storie degli esploratori e le case di legno nella neve. Tutto è a pochi minuti, e c'è sempre un posto caldo vicino.",
+      "name": "Tromsø d'inverno, senza auto",
+      "text": "Quattro giorni oltre il Circolo polare, senza auto e senza fatica. La Cattedrale artica, la funivia sopra la città, le storie degli esploratori e le vecchie case di legno. Tutto è a pochi minuti, e c'è sempre un posto caldo vicino.",
       "photo": "cattedrale-artica",
       "months": [
         12,
@@ -663,10 +673,10 @@
       "vehicle": "public",
       "airport": "TOS",
       "budget_day_eur": null,
-      "budget_note": "A marzo e aprile gli alberghi di Tromsø sono spesso pieni; tra dicembre e febbraio, festival a parte, c'è più scelta.",
+      "budget_note": "A marzo e aprile gli alberghi di Tromsø sono spesso pieni, e a gennaio c'è il festival del cinema: si prenota il prima possibile.",
       "days": [
         {
-          "title": "Arrivo nella neve",
+          "title": "Arrivo a Tromsø",
           "art": "luceblu",
           "base": "tromso",
           "kind": "arrival",
@@ -678,17 +688,17 @@
           ]
         },
         {
-          "title": "La cattedrale e la città dall'alto",
+          "title": "La città dall'alto e la cattedrale",
           "art": "cattedrale",
           "base": "tromso",
-          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo. A dicembre e gennaio il sole non sorge: la luce più bella è verso mezzogiorno.",
+          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo. Dal 26 novembre al 15 gennaio il sole non sorge: la luce più bella è verso mezzogiorno.",
           "stops": [
             {
-              "block": "no-cattedrale-artica",
-              "at": "12:00"
+              "block": "no-funivia-tromso",
+              "at": "11:30"
             },
             {
-              "block": "no-funivia-tromso",
+              "block": "no-cattedrale-artica",
               "at": "14:00"
             }
           ]
@@ -736,8 +746,8 @@
     },
     {
       "id": "no-tromso-aurora",
-      "name": "Cinque giorni a Tromsø, con una notte per l'aurora",
-      "text": "Musei, funivia e passeggiate nella neve, senza auto. Una sera si esce con una guida a cercare l'aurora; le altre notti fanno da riserva se il cielo è coperto. Vederla non è mai sicuro.",
+      "name": "Tromsø d'inverno, con una sera a cercare l'aurora",
+      "text": "Musei, funivia e passeggiate in città, senza auto. Una sera si esce con una guida a cercare l'aurora; le altre notti fanno da riserva se il cielo è coperto. Vederla non è mai sicuro.",
       "photo": "museo-polare",
       "months": [
         12,
@@ -750,10 +760,10 @@
       "vehicle": "public",
       "airport": "TOS",
       "budget_day_eur": null,
-      "budget_note": "L'uscita per l'aurora da sola costa circa 230 euro a persona. A marzo e aprile gli alberghi sono spesso pieni.",
+      "budget_note": "L'uscita per l'aurora da sola costa circa 230 euro a persona. A marzo gli alberghi sono spesso pieni.",
       "days": [
         {
-          "title": "Arrivo nella neve",
+          "title": "Arrivo a Tromsø",
           "art": "luceblu",
           "base": "tromso",
           "kind": "arrival",
@@ -781,17 +791,17 @@
           ]
         },
         {
-          "title": "La cattedrale e la città dall'alto",
+          "title": "La città dall'alto e la cattedrale",
           "art": "cattedrale",
           "base": "tromso",
-          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo. A dicembre e gennaio il sole non sorge: la luce più bella è verso mezzogiorno.",
+          "plan_b": "Con vento forte la funivia non parte: si visita Polaria, che è al coperto, e si riprova il giorno dopo. Dal 26 novembre al 15 gennaio il sole non sorge: la luce più bella è verso mezzogiorno.",
           "stops": [
             {
-              "block": "no-cattedrale-artica",
-              "at": "12:00"
+              "block": "no-funivia-tromso",
+              "at": "11:30"
             },
             {
-              "block": "no-funivia-tromso",
+              "block": "no-cattedrale-artica",
               "at": "14:00"
             }
           ]
