@@ -494,6 +494,12 @@ const server = http.createServer((q, r) => {
         if (giorno !== 4) return; const casa = (t.match(/stanotte\s+an? ([^\n]+)/i) || [])[1]; await p.locator('[data-act="sos"]').first().click(); const e = await p.locator('.sos-sheet').innerText(); if (!casa || !e.includes(casa)) visto.sos = [casa, e.slice(0, 300)];
       }
     })),
+    // In viaggio si tocca camminando e di fretta: SOS, "Naviga" e "Segna come visto" prendono il dito su almeno 44 punti
+    pagina('I pulsanti si toccano bene', '?v=' + VIAGGI[0].id + '#programma', '.sosbtn', { async poi(p, visto) {
+      await p.locator('#acc .acc > button').nth(1).click(); await p.locator('.stops .nav').first().scrollIntoViewIfNeeded();
+      const stretti = await p.evaluate(() => ['header .casa', '.temabtn', '.sosbtn', '.stops .nav', '.stampbtn', 'nav.tabs a'].filter(q => { const e = document.querySelector(q), r = e.getBoundingClientRect(), y = r.top + r.height / 2; return [y - 21, y + 21].some(v => !e.contains(document.elementFromPoint(r.left + r.width / 2, v))); }));
+      if (stretti.length) visto.stretti = stretti;
+    } }),
     // Un giorno di autobus: la corsa di adesso dice già in Oggi quale, da dove e che cosa fare se si perde, e "Naviga" chiede i mezzi pubblici. Il primo viaggio del catalogo che ha un giorno così
     ...[POSTI.flatMap(d => { const D = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'percorsi.json'), 'utf8')), L = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'collegamenti.json'), 'utf8')).links;
       return D.routes.filter(x => x.vehicle === 'public' && d.routes.some(y => y.id === x.id)).flatMap(x => x.days.flatMap((g, i) => { const s = i && i < x.days.length - 1 && !g.vehicle && g.stops[0], l = s?.link && L.find(y => y.id === s.link); return l?.warning && l.text && s.at && !x.climate ? [{ d, x, i, s, l }] : []; })); })[0]].filter(Boolean).map(({ d, x, i, s, l }) => {

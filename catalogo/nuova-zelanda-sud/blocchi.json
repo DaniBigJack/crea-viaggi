@@ -960,7 +960,7 @@
         -44.0033,
         170.478
       ],
-      "months": [
+      "open": ["22:00", "22:00"], "months": [
         1,
         2,
         3,
@@ -983,7 +983,7 @@
       "alternative": "Con le nuvole: la Dark Sky Experience al chiuso, in paese, sull'astronomia māori. Oppure si guarda il cielo da soli, dalla riva.",
       "weather": true,
       "guide": true,
-      "warning": "L'ora dipende dal buio: d'estate anche dopo le 22:30. Di notte fa freddo tutto l'anno: pile e berretto.",
+      "warning": "L'ora dipende dal buio: d'estate anche dopo le 22:30, d'inverno molto prima delle 22:00. Quella giusta è sulla prenotazione. Di notte fa freddo tutto l'anno: pile e berretto.",
       "text": "Uno dei posti migliori al mondo per guardare le stelle, dentro una riserva internazionale del cielo buio. Una guida indica la Croce del Sud e le nuvole di Magellano, che dall'Italia non si vedono, e poi si guarda nei telescopi. Si raccontano anche le stelle dei Māori.",
       "photo": "stelle",
       "art": "stellesud",
@@ -1130,6 +1130,56 @@
         "https://en.wikipedia.org/wiki/Abel_Tasman_National_Park"
       ],
       "checked_at": "2026-12-23"
+    },
+    {
+      "id": "nz-otukaikino",
+      "destination": "nuova-zelanda-sud",
+      "base": "christchurch",
+      "name": "Ōtūkaikino, la palude alle porte della città",
+      "category": "natura",
+      "ll": [
+        -43.4309,
+        172.6425
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.75,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:30",
+        "16:15"
+      ],
+      "walk": {
+        "km": 1.2,
+        "up_m": null,
+        "hours": 0.5
+      },
+      "warning": "Il cancello del parcheggio chiude alle 18. È un luogo sacro per i Māori: dentro non si mangia e i cani non entrano. Vicino all'acqua i bambini vanno tenuti d'occhio; dopo la pioggia c'è fango.",
+      "text": "Un giro piano intorno a una palude, a nord di Christchurch. Dal parcheggio si passa un ponte sul ruscello, dove si cercano le anguille, poi il sentiero gira tra erbe alte e pannelli che spiegano piante e animali. C'è anche un punto rialzato per guardare tutto dall'alto. Dal 1992 la palude viene curata come memoriale vivente.",
+      "photo": "otukaikino",
+      "art": "felci",
+      "level": "researched",
+      "sources": [
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/otukaikino-wildlife-management-reserve/things-to-do/otukaikino-walk",
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/otukaikino-wildlife-management-reserve/"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }

@@ -440,7 +440,7 @@
         28.2542,
         -16.6262
       ],
-      "months": [
+      "open": ["21:30", "21:30"], "months": [
         1,
         2,
         3,
@@ -462,7 +462,7 @@
       "optional": true,
       "alternative": "Le stelle dalla spiaggia, senza telescopio.",
       "weather": true,
-      "warning": "Non c'è tutte le sere: il giorno dipende dalla lingua della guida e la domenica di solito è ferma. La notte in quota è fredda anche d'estate. Poi si torna al buio su una strada di montagna. Se le nuvole fermano l'osservazione, il biglietto viene rimborsato.",
+      "warning": "L'orario segue il tramonto: d'inverno si comincia molto prima delle 21:30, e l'ora giusta è sul biglietto. Non c'è tutte le sere: il giorno dipende dalla lingua della guida e la domenica di solito è ferma. La notte in quota è fredda anche d'estate. Poi si torna al buio su una strada di montagna. Se le nuvole fermano l'osservazione, il biglietto viene rimborsato.",
       "text": "Quando il sole è sceso, alla stazione di base della teleferica una guida mostra pianeti, stelle e costellazioni con il telescopio, a più di 2.300 metri di altezza. Dura circa un'ora. L'orario segue il tramonto, quindi cambia durante l'anno.",
       "photo": "stelle",
       "art": "stelle",
@@ -1758,6 +1758,47 @@
         "https://diariodeavisos.elespanol.com/2026/03/acceso-presa-la-encantadora-vallehermoso-la-gomera/",
         "https://rtvc.es/vallehermoso-fija-un-sistema-de-acceso-a-la-presa-de-la-encantadora-ante-la-afluencia-de-visitantes-29-de-marzo-de-2026/",
         "https://diariodeavisos.elespanol.com/2021/03/la-ingenieria-de-caminos-canales-y-puertos-en-el-desarrollo-de-canarias-presas-de-la-gomera-el-esfuerzo-continuado-vi/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "id": "es-las-vistas",
+      "destination": "canarie-tenerife-gomera",
+      "base": "los-cristianos",
+      "name": "Playa de Las Vistas",
+      "category": "mare",
+      "ll": [
+        28.0526,
+        -16.7248
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "car_free": true,
+      "text": "Una spiaggia di sabbia dorata, lunga 850 metri e larga 80, accanto a Los Cristianos. Le scogliere artificiali tengono l'acqua calma, e in mezzo c'è un isolotto con una fontana. Dietro corre un viale largo sul mare, che la unisce alle spiagge vicine: si può fare il bagno o solo camminare.",
+      "photo": "los-cristianos",
+      "art": "porto",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-see/beaches/las-vistas/"
       ],
       "checked_at": "2026-12-25"
     }

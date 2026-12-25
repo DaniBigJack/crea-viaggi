@@ -377,6 +377,7 @@
       "airport": "KIX",
       "budget_day_eur": null,
       "budget_note": "Costo al giorno da calcolare con preventivi veri per treni e alberghi.",
+      "early_visits": ["jp-parco-castello"],
       "days": [
         {
           "title": "Arrivo a Osaka",

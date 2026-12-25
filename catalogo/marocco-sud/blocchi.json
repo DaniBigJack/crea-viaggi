@@ -44,7 +44,7 @@
         "https://whc.unesco.org/en/list/331/"
       ],
       "checked_at": "2026-12-23",
-      "open": "any"
+      "open": ["16:30", "20:30"]
     },
     {
       "id": "ma-bahia",

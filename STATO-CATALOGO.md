@@ -70,28 +70,41 @@ Seen in the app with landings at 6:00 and 10:00 in every month; from 16:00 on no
 - `es-vilaflor`: line 482, three rides a day at weekends.
 - `es-montana-amarilla`: see "Spare places for «Su misura»".
 
-**What is missing for the other routes with an empty first day.** Always free, easy, at most two hours, hours known, and not in the route:
+**Second round, online since 25 December 2026.** Five new places, all free, easy, at most 1.5 hours. Routes with `early_visits`: 23 of 77, before 11. Routes with at least one swap in `prova-scambi`: 8, before 6 (new: `jp-monti-sacri`, Sumiyoshi for the castle park; `cr-da-un-parco-all-altro`, Cartago for Bellavista).
 
-| Routes | First bed | Place to look for |
+| Routes | Place | Photo | Notes |
+|---|---|---|---|
+| the five of `nuova-zelanda-sud` | `nz-otukaikino`, wetland walk of 1.2 km | new, from the DOC page, CC BY 4.0 | `open` 08:30 to 16:15 is ours: the car park gate closes at 18:00 and in June it is dark at 17:00. Position: centre of the map on the DOC page |
+| `es-bus-sud`, `es-bus-isola` | `es-las-vistas`, beach | `los-cristianos`, which shows the islet of this beach | on foot from the bed |
+| the three of `costa-rica` | `cr-bellavista-fuori`, square, old fort from outside, Parque Nacional | `museo-nazionale`, taken from outside | not after dark (Rough Guides). Price of parking not checked |
+| `no-fiordi-grande-traversata` | `no-gamle-stavanger-passeggiata` | `gamle-stavanger` | on the way from the airport to Jørpeland. Price of parking not checked. The place with the museum ticket stays as it was |
+| `jp-monti-sacri` | `jp-parco-castello`, without the tower | `castello-osaka` | not for `jp-tre-citta-piano`: the castle is already on day 3 |
+
+Landing at any hour from 5:00 to 12:00 adds the visit in every month of these routes; from 16:00 nothing is added. The reversed variants (`contrario`) start from another town and add nothing.
+
+**Still without, 28 routes, and why.** The usual reason is the photo: on 25 December Wikimedia answered 429 and we stopped, the robots.txt of Openverse closes `/v1/images/` to programs, Flickr is closed, the photo files of Unsplash are outside our network.
+
+| Routes | First bed | What there is |
 |---|---|---|
-| `hr-laghi-canyon`, `hr-laghi-e-mulini` | Smoljanac | a village, a viewpoint or a river bank, May to October |
-| `hr-plitvice-inverno` | Zagreb | a walk or a market in the town, good in winter |
-| `is-costa-sud`, `is-quattro-giorni`, `is-ghiaccio-piano` | Hella | a stop without a climb: the nearest waterfall is `difficulty` 2 |
-| `no-fiordi-grande-traversata`, `no-fiordi-due-settimane` | Jørpeland, Bergen | a walk by the sea; a quarter of Bergen that is not Bryggen (the other chat has these files) |
-| `no-treno-bergen-flam`, `no-stavanger-bergen-flam`, `no-fiordi-senza-fretta` | Bergen, Stavanger, on foot | a walk that is not in the trip. Gamle Stavanger is longer than two hours and has a ticket |
-| `no-lofoten-piano` | Svolvær | a walk or a beach: the six we have are all in the trip |
-| `no-tromso-inverno`, `no-tromso-aurora` | Tromsø, on foot | something with fixed hours or always open: `"light"` never opens in the polar night |
-| the five of `marocco-sud` | Marrakech | a garden, a square or the souks: the free one we have is in every route, the others have a ticket |
-| the three of `costa-rica` | San José | a park or a market in the town. Cartago is too far on the day of such a long flight |
-| the five of `nuova-zelanda-sud` | Christchurch | a garden or a walk by the river, all year |
-| `jp-kyoto-nara-osaka` | Kyoto, by metro | a temple or a quarter that is not Gion |
-| `jp-monti-sacri`, `jp-tre-citta-piano` | Osaka, by metro | a park or a quarter: Sumiyoshi is already in both |
-| `es-bus-sud`, `es-bus-isola` | Los Cristianos, on foot | a second walk by the sea |
-| `es-bus-nord` | La Laguna, on foot or by a frequent bus | a park or a viewpoint |
-| `mx-yucatan-piano`, `mx-laguna-e-foresta` | Puerto Morelos | a second place on that coast: the village is already in both |
-| `fi-rovaniemi-piano`, `fi-grande-nord` | Rovaniemi, on foot | a church, the river, a free room: with hours, it is dark early |
-| `fi-inari-sami` | Inari, on foot | the same, in the village |
-| `tr-costa-licia`, `tr-cirali-e-antalya` | Çıralı, on foot | the beach or the village, with its hours |
+| `hr-plitvice-inverno` | Zagreb | draft `hr-tkalciceva` (square and Dolac market): photo, and the hours of the market, on which the sources disagree |
+| `jp-kyoto-nara-osaka` | Kyoto | draft `jp-honganji`: only the photo |
+| `jp-tre-citta-piano` | Osaka | draft `jp-nakanoshima`: only the photo |
+| `no-fiordi-due-settimane`, `no-treno-bergen-flam` | Bergen | draft `no-bergenhus`: only the photo |
+| `is-costa-sud`, `is-quattro-giorni`, `is-ghiaccio-piano` | Hella | draft `is-aegissidufoss`: photo, and the state of the track outside summer |
+| the five of `marocco-sud` | Marrakech | draft `ma-menara`: photo; hours and free entry come from a page of 2018 |
+| `fi-rovaniemi-piano`, `fi-grande-nord` | Rovaniemi | draft `fi-giardino-artico`: only the photo. Winter hours of the church not found |
+| `no-stavanger-bergen-flam`, `no-fiordi-senza-fretta` | Stavanger | the old town is already in the trip. Øvre Holmegate: no position, no photo |
+| `hr-laghi-canyon`, `hr-laghi-e-mulini` | Smoljanac | the old fort of Drežnik Grad (slunj-rastoke.hr): position not found, free entry only on a hiking page, no photo |
+| `es-bus-nord` | La Laguna | the García Sanabria park in Santa Cruz is free and always open (webtenerife.co.uk), but needs the tram and a walk; position and photo missing |
+| `mx-yucatan-piano`, `mx-laguna-e-foresta` | Puerto Morelos | Playa Delfines in Cancún: position, hours and photo missing |
+| `no-lofoten-piano` | Svolvær | nothing with an open source, a position and a photo |
+| `no-tromso-inverno`, `no-tromso-aurora` | Tromsø, on foot | the Perspektivet museum now has a ticket; hours of the library and of the lit path at Prestvannet not found |
+| `fi-inari-sami` | Inari, on foot | hours of Sajos and of the church not found |
+| `tr-costa-licia`, `tr-cirali-e-antalya` | Çıralı, on foot | the beach is already in both; nothing found in the village |
+
+**A source of photos that works: doc.govt.nz.** Only images labelled "DOC" are CC BY 4.0 (its copyright page), with the name of the photographer. Those labelled "Creative Commons" there are non-commercial, "©" is closed: both not for us. No "DOC" photo on the pages of the short walks at Haast Pass and Arthur's Pass, so no spare place for Blue Pools or Castle Hill.
+
+**Checks, with main `3d49c60` merged:** `build.ps1` refuses nothing. `prova-voli` in eight parts, `^th` too: 185, 186, 200, 191, 191, 187, 186, 206; `prova-componi` 228, `prova-abbina` 34, `prova-costi` 23, `prova-pagine` 93, `prova-google` 34, `prova-scambi` 27, `prova-vecchi` 4, `prova-trasloco` alone 28: all passed. After that only the `open` hours of `nz-otukaikino` changed: build, `prova-voli` `^nz-`, `prova-scambi`, `prova-trasloco` repeated, passed. The 12 changed trips at 390x844 with a landing at 9:00: the visit is on day 1, no page errors, nothing wider than the screen. Not run: `prova-regole`, `prova-valida.ps1` (the validator did not change).
 
 **Crete, not touched here.** `every_min` 60 is true for `gr-bus-rethymno-chania` and `gr-bus-heraklion-rethymno` in the tables of ktelherlas.gr of 14 April 2027, 13 May, 17 June, 14 September and 5 October 2026. Not for `gr-bus-heraklion-agios`: in May 2026 there were four or five rides a day at weekends. `early_visits`: none, every route has a visit on day 1.
 
@@ -701,6 +714,8 @@ Published with Daniele's ok; they also allowed the airport sites on screen. Only
 **Why there are no photos from Wikimedia.** `upload.wikimedia.org` answers 429 with "Your request does not comply with our robot policy, https://w.wiki/4wJS". It is a refusal, not a limit that passes: 20 tries, one a minute, all refused. The scripts sent a program name without a contact. Do not try other names to get through. `thumb.wikimedia.org` is not allowed in the environment.
 
 **Tried again on 24 December 2026, refused again.** Daniele allowed the address of the app as contact. One program name, `crea-viaggi-catalogue/1.0` with that address: one request to the Commons API got 429 "Too many requests", then one image got the same robot policy answer. Two requests, then stopped. **The contact was not the problem: do not try again from the cloud.** The photos must be added by hand, or come from another free source.
+
+**Openverse and Flickr pages: closed to our programs (25 December 2026).** `api.openverse.org/robots.txt` forbids `/v1/images/` to every program, and flickr.com does not allow generic programs either. No more searches there. The Iceland search of 25 December at 22:05 UTC was paused before it started. What is left for photos: the owner's own, Wikipedia and Wikivoyage pages while they answer, or a registered access, which only the owner can decide. The paragraph below is history.
 
 **Openverse (also Flickr photos): not usable yet.** One search on 24 December 2026 at 14:20 UTC got 429, "Expected available in 50861 seconds", so about 04:30 UTC on 25 December. Without registration the answer states 10 searches a day (`x-ratelimit-limit-anon_search`), 100 requests a minute and 1000 a day; the 10 were already used, not by this one search. So 17 places need at least two days, unless one search covers several places. Registering is for Daniele to decide.
 
