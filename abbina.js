@@ -30,9 +30,17 @@
 
   // "Treno da Tokyo a Kyoto"
   const MEZZI = { train: 'Treno', bus: 'Autobus', ferry: 'Traghetto', boat: 'Battello', flight: 'Volo', transfer: 'Trasferimento', cable_car: 'Funivia' };
+  // Un posto dopo "da" e "a": "dal Tempio Bianco", "alla gola di Saklıkent", "dal molo di Sierpe", senza la spiegazione dopo la virgola. Il nome di un paese resta com'è (a La Orotava)
+  const ARTICOLI = [['il ', 'l '], ['lo ', 'llo '], ['la ', 'lla '], ['i ', 'i '], ['gli ', 'gli '], ['le ', 'lle '], ['l\'', 'll\'']];
+  const SENZA = [[/^(molo|belvedere|porto) /i, 'l '], [/^(stazione|fermata|teleferica) /i, 'lla '], [/^inizio /i, 'll\''], [/^Parador /, 'l '], [/^Valle /, 'lla ']];
+  function conPrep(D, id, prep) {
+    const tutto = D.places[id], piano = n => `${prep === 'a' ? prepA(n) : prep} ${n}`; if (D.bases?.[id] || /^[A-Z]{3}$/.test(id)) return piano(tutto);
+    const n = tutto.split(', ')[0], a = ARTICOLI.find(([x]) => n.toLowerCase().startsWith(x) && (x === 'il ' || /^[a-zà-ù]/.test(n.slice(x.length)))), s = !a && SENZA.find(([r]) => r.test(n));
+    return a ? prep + a[1] + n.slice(a[0].length) : s ? prep + s[1] + (s[0].flags ? n[0].toLowerCase() + n.slice(1) : n) : piano(n);
+  }
   const nomePassaggio = (D, { l, back }) => { const [a, z] = back ? [l.to, l.from] : [l.from, l.to], uguali = D.places[a] === D.places[z], volo = x => /^[A-Z]{3}$/.test(x);
     // L'aeroporto spesso si chiama come la città: "da Rovaniemi a Rovaniemi" non dice niente
-    return `${MEZZI[l.by]} ${uguali && volo(a) ? 'dall\'aeroporto' : 'da ' + D.places[a]} ${uguali && volo(z) ? 'all\'aeroporto' : prepA(D.places[z]) + ' ' + D.places[z]}`; };
+    return `${MEZZI[l.by]} ${uguali && volo(a) ? 'dall\'aeroporto' : conPrep(D, a, 'da')} ${uguali && volo(z) ? 'all\'aeroporto' : conPrep(D, z, 'a')}`; };
 
   // Andata e ritorno si dicono una volta sola: "Treno da Bergen a Stazione di Myrdal e ritorno". nomi: quelli da scrivere, passaggi: le corse da cui vengono
   const conRitorno = (D, passaggi, nomi) => {
