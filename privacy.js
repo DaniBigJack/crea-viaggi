@@ -26,7 +26,7 @@ box.innerHTML = `<div class="privacy">
 
 <h3>Che cosa resta sul tuo telefono</h3>
 ${lista([
-  'Le tue risposte alle sei domande, in quanti siete e da quale città partite.',
+  'Le tue risposte alle sei domande, se cerchi solo viaggi senza auto, in quanti siete e da quale città partite.',
   'L\'elenco dei viaggi che hai aperto. Per quelli creati da te c\'è anche la chiave che serve a ' + (window.CAMBIA ? 'cambiarli e ' : '') + 'cancellarli.',
   'Spunte, timbri, giochi, tema chiaro o scuro e le ultime previsioni del tempo.',
   'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'

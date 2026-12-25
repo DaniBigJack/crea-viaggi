@@ -549,10 +549,17 @@
   const pulisci = (d, programma) => { const p = programma.map(({ nom, g, mossa, daGiorno, finoA, perChiuso, ...x }) => x); return { ...d, programma: p, tappe: p.filter(x => x.b) }; };
   const conti = (O, T) => T.arrivo == null && T.rientro == null ? '' : `Abbiamo contato ${[T.arrivo != null && `${durata(O.uscita)} per uscire dall'aeroporto`, O.auto(O.scritti[0]) && `${durata(O.F.car_out_min)} per ${T.arrivo == null ? 'riconsegnare' : 'ritirare'} l'auto`, T.rientro != null && `${durata(O.prima(O.OUT))} in aeroporto prima del decollo`].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Sono stime prudenti: controllate cosa chiede la compagnia.`;
 
-  // Le ore che vanno bene per uno dei due voli, ogni mezz'ora. intere = solo quelle che non fanno perdere niente
-  function buoni(O, diff, dove, T, intere) {
+  // Le ore che vanno bene per uno dei due voli, ogni mezz'ora. intere = solo quelle che non fanno perdere niente.
+  // fuori = un insieme: con intere, le tappe facoltative non contano, e ci finiscono quelle che a quelle ore restano fuori
+  function buoni(O, diff, dove, T, intere, fuori) {
     const L = [];
-    for (let m = min(O.F.night_until); m < min(O.F.night_until) + 1440; m += 30) { const S = O.risolvi(diff, { ...T, [dove]: m }); if (!S.no && !S.buio && !(intere && (S.perse.length || S.saltate.length))) { const u = L[L.length - 1]; if (u && u[1] === m - 30) u[1] = m; else L.push([m, m]); } }
+    for (let m = min(O.F.night_until); m < min(O.F.night_until) + 1440; m += 30) {
+      const S = O.risolvi(diff, { ...T, [dove]: m }); if (S.no || S.buio) continue;
+      const perse = [...S.perse, ...S.saltate].map(y => y.b);
+      if (intere && perse.some(b => !fuori || !b.optional)) continue;
+      if (intere) perse.forEach(b => fuori?.add(b));
+      const u = L[L.length - 1]; if (u && u[1] === m - 30) u[1] = m; else L.push([m, m]);
+    }
     return L;
   }
   // "entro le 14:30", "dalle 09:00 in poi", "a qualsiasi ora"
@@ -560,7 +567,7 @@
     const da = min(F.night_until), a = da + 1410;
     return elenco(L.map(([x, y]) => x === da && y === a ? 'a qualsiasi ora' : x === da ? `entro ${le(y)}${notturna(y)}` : y === a ? `da${le(x).replace(/^le /, 'lle ').replace(/^l'/, 'll\'')} in poi` : `tra ${le(x)} e ${le(y)}${notturna(y)}`)).replace(' e tra', ' o tra').replace(' e da', ' o da');
   }
-  const tutte = (x, dove, intere) => { const O = officina(x); return buoni(O, 0, dove, {}, intere); };
+  const tutte = (x, dove, intere, fuori) => buoni(officina(x), 0, dove, {}, intere, fuori);
 
   const api = { adatta, tutte, fasce, elenco, chiuso, chiusure, fuso, salto, officina, sole, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, strade, MOTIVI };
   if (typeof module === 'object') module.exports = api; else root.Voli = api;

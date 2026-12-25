@@ -79,10 +79,14 @@
   // Il clima della destinazione, o quello suo quando un percorso sta altrove: a Plitvice d'inverno non fa il caldo della costa
   const clima = (route, D) => route.climate || D.dest.climate;
 
+  // Per quanti giorni qualcuno deve guidare un'auto a noleggio: 0 = mai. Li conta già il costo, giorno per giorno: un viaggio in treno con un giorno in auto dice 1
+  const giorniAuto = x => x.cost ? x.cost.car_days : ['car', '4x4'].includes(x.vehicle) ? x.days.length : 0;
+
   // r = { mese 1-12 (0 = flessibile, solo per flessibile() e proponi()), giorni, budget 0-2, clima 0-2, selvaggio 1-5, fatica 1-5 }
+  // e senza: true, se si vogliono solo viaggi in cui non serve guidare. Non è una delle sei risposte: serve a scegliere, e nel viaggio creato non c'è
   // scelta: la variante l'ha voluta chi viaggia, quindi durata e punti non la escludono (la durata diversa si dice)
   function valuta(route, D, r, R, scelta) {
-    if (!route.months.includes(r.mese)) return null;
+    if (!route.months.includes(r.mese) || r.senza && giorniAuto(route)) return null;
     const scarto = route.days.length - r.giorni;
     if (!scelta && Math.abs(scarto) > R.days_shift) return null;
     const { tmax_c, tmin_c } = clima(route, D), tmax = tmax_c[r.mese - 1], tmin = tmin_c[r.mese - 1];
@@ -229,6 +233,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio };
+  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

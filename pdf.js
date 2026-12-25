@@ -32,7 +32,9 @@ function mappa(svg, w) {
     else if (e.tagName === 'circle') { x.beginPath(); x.arc(n(e, 'cx'), n(e, 'cy'), n(e, 'r'), 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = e.getAttribute('stroke') === '#e4682b' ? '#e4682b' : BLU; x.lineWidth = px(3.5); x.stroke(); }
     else if (e.tagName === 'text') {
       x.font = `800 ${n(e, 'font-size')}px Montserrat, sans-serif`; x.textAlign = { start: 'left', end: 'right', middle: 'center' }[e.getAttribute('text-anchor')];
-      x.strokeStyle = '#fff'; x.lineWidth = n(e, 'font-size') * .3; x.strokeText(e.textContent, n(e, 'x'), n(e, 'y')); x.fillStyle = INK; x.fillText(e.textContent, n(e, 'x'), n(e, 'y'));
+      // un nome lungo può stare su due righe (tspan)
+      let y = n(e, 'y'); x.strokeStyle = '#fff'; x.lineWidth = n(e, 'font-size') * .3;
+      for (const r of e.children.length ? [...e.children] : [e]) { y += n(r, 'dy'); x.strokeText(r.textContent.trim(), n(e, 'x'), y); x.fillStyle = INK; x.fillText(r.textContent.trim(), n(e, 'x'), y); }
     }
   }
   return { url: c.toDataURL('image/jpeg', .88), ratio: vh / vw };
