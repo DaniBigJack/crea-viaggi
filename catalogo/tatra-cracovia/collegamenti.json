@@ -35,12 +35,14 @@
     "23:36"
    ],
    "operator": "Koleje Małopolskie",
-   "text": "La stazione è accanto al terminal, con un passaggio coperto. I treni della linea SKA1 arrivano in 17 minuti alla stazione centrale, vicino al centro storico. Dalle 6:17 alle 22:17 ne parte uno ogni mezz'ora; il primo è alle 4:17, gli ultimi alle 23:17 e alle 0:57. Il biglietto si compra alla macchinetta sul treno, dal controllore o sul sito della compagnia.",
+   "text": "La stazione dell'aeroporto, Kraków Airport, è accanto al terminal, dietro il parcheggio a più piani, con un passaggio coperto. I treni della linea SKA1 arrivano in 17 minuti alla stazione centrale, vicino al centro. Dalle 6:17 alle 22:17 ne parte uno ogni mezz'ora; il primo è alle 4:17, gli ultimi alle 23:17 e alle 0:57. Il biglietto si compra alla macchinetta sul treno, dal controllore o sul sito della compagnia.",
    "warning": "Questi orari sono letti fino al 13 marzo 2027: per dopo, e comunque il giorno prima, si guarda il sito di Koleje Małopolskie. Verso l'aeroporto i primi treni partono alle 3:06, alle 4:36 e alle 5:36, l'ultimo alle 23:36. All'alba e di notte passa un treno all'ora, o meno. Il 24 e il 25 dicembre ne passa circa la metà. Ci sono anche i bus 209 e 300, di notte il 902, oppure un taxi. La durata comprende l'attesa ed è una nostra stima.",
+   "board_back": { "name": "Stazione centrale (Kraków Główny)", "ll": [50.065556, 19.947222] },
    "sources": [
     "https://kolejemalopolskie.com.pl/pl/rozklad-jazdy/rozklady-kolejowe/wieliczka-rynek-kopalnia-krakow-glowny-krakow-lotniskoairport",
     "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en",
-    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport"
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport",
+    "https://en.wikipedia.org/wiki/Krak%C3%B3w_G%C5%82%C3%B3wny_railway_station"
    ],
    "checked_at": "2026-12-25"
   },
@@ -71,12 +73,16 @@
    "book_ahead": true,
    "operator": "Szwagropol",
    "closed_dates": ["12-25", "2027-03-28"],
-   "text": "Il bus Szwagropol va da Cracovia a Zakopane in circa due ore e un quarto. Nell'orario che abbiamo letto, valido fino al 10 gennaio 2027, una corsa parte alle 10:50 verso Zakopane e una alle 11:25 verso Cracovia; ce ne sono molte altre durante il giorno. Dopo quella data le ore possono essere diverse. Il posto si prenota sul sito della compagnia.",
+   "text": "Il bus Szwagropol va da Cracovia a Zakopane in circa due ore e un quarto. Nell'orario che abbiamo letto, valido fino al 10 gennaio 2027, una corsa parte alle 10:50 verso Zakopane e una alle 11:25 verso Cracovia; ce ne sono molte altre. Dopo quella data le ore possono cambiare. A Zakopane si sale alla stazione degli autobus, in via Chramcówki 35. Il posto si prenota sul sito della compagnia.",
    "warning": "L'orario si ricontrolla sul sito prima di prenotare. Nei giorni intorno alle feste le corse sono meno. Quando non viaggia si cerca un treno su intercity.pl. Con il traffico o il maltempo il bus può tardare.",
+   "board": { "name": "Stazione dei bus MDA, via Bosacka 18", "ll": [50.068056, 19.948889] },
    "sources": [
     "https://www.szwagropol.pl/pl/linie-autobusowe/rozklad-jazdy/?rozklad=1&kierunek=2",
     "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
-    "https://www.szwagropol.pl/cennik/?cennik=1&rodzaj=1"
+    "https://www.szwagropol.pl/cennik/?cennik=1&rodzaj=1",
+    "https://commons.wikimedia.org/wiki/Category:Main_Bus_Station_in_Krak%C3%B3w",
+    "https://www.szwagropol.pl/pl/linie-autobusowe/punkty-sprzedazy/krakow/",
+    "https://www.szwagropol.pl/pl/linie-autobusowe/punkty-sprzedazy/zakopane/"
    ],
    "checked_at": "2026-12-25"
   },
@@ -106,13 +112,15 @@
    "cost_note": "Da 7,50 a 9,50 złoty: il prezzo va a chilometri, e qui contiamo il più alto. Si compra alla macchinetta del treno o dal controllore.",
    "book_ahead": false,
    "operator": "Koleje Małopolskie",
-   "text": "Dalla stazione centrale si prende il treno della linea SKA1 fino a Wieliczka Rynek Kopalnia: 23 minuti, con una partenza ogni mezz'ora per quasi tutto il giorno. Da lì la miniera è a pochi minuti a piedi. In alternativa c'è il bus 304, dalla fermata Dworzec Główny Zachód alla fermata Wieliczka Kopalnia Soli, con un biglietto per le zone I e II.",
+   "text": "Si prende il treno della linea SKA1 fino a Wieliczka Rynek Kopalnia: 23 minuti, con una partenza ogni mezz'ora per quasi tutto il giorno. Da lì la miniera è a pochi minuti a piedi, e per tornare si sale nella stessa stazione. In alternativa c'è il bus 304, dalla fermata Dworzec Główny Zachód alla fermata Wieliczka Kopalnia Soli, con un biglietto per le zone I e II.",
    "warning": "Fino al 13 marzo 2027 si parte da Cracovia alle 8:08, 8:38, 9:08, 9:38 e così via; si torna alle 12:41, 13:11, 13:41 e così via. Il 24 dicembre c'è circa un treno all'ora. Per dopo, e comunque il giorno prima, si guarda il sito di Koleje Małopolskie. Prima si sceglie l'ora della visita, poi il treno. I tre quarti d'ora, con l'attesa e la strada a piedi, sono una nostra stima.",
+   "board": { "name": "Stazione centrale (Kraków Główny)", "ll": [50.065556, 19.947222] },
    "sources": [
     "https://kolejemalopolskie.com.pl/pl/rozklad-jazdy/rozklady-kolejowe/wieliczka-rynek-kopalnia-krakow-glowny-krakow-lotniskoairport",
     "https://kolejemalopolskie.com.pl/pl/dla-pasazera/oferty-taryfy-przepisy/oferty-taryfowe-kolejowe",
     "https://www.wieliczka-saltmine.com/individual-tourist/useful-information/map-and-access",
-    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en"
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en",
+    "https://en.wikipedia.org/wiki/Krak%C3%B3w_G%C5%82%C3%B3wny_railway_station"
    ],
    "checked_at": "2026-12-25"
   },

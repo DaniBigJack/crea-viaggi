@@ -61,9 +61,11 @@
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 40, tutti i giorni. Dall'aeroporto la prima parte alle 6:30, poi ce n'è una ogni mezz'ora circa fino alle 21:40. Verso l'aeroporto parte dalla stazione di Costa Adeje alle 5:30, poi dalle 7:00 alle 21:40, e passa a Los Cristianos qualche minuto dopo. Il giro intero dura 40 minuti: nel tempo c'è anche l'attesa.",
-      "warning": "Dopo le 21:40 c'è la 711 di notte: dall'aeroporto alle 23:00, 23:30, 0:05, 1:00, 1:35 e ancora fino alle 4:50. Verso l'aeroporto passa a Los Cristianos alle 22:20, 22:50, 23:25, 0:20, 0:55 e ancora fino alle 4:10, poi alle 6:05 e alle 6:35. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "warning": "Dopo le 21:40 c'è la 711 di notte: dall'aeroporto alle 23:00, 23:30, 0:05, 1:00, 1:35 e ancora fino alle 4:50. Verso l'aeroporto la 711 passa da un'altra fermata di Los Cristianos, la 7140, a circa 150 metri da quella della linea 40: alle 22:20, 22:50, 23:25, 0:20, 0:55 e ancora fino alle 4:10, poi alle 6:05 e alle 6:35. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
       "runs": ["06:30", "21:40"],
       "runs_back": ["05:30", "21:40"],
+      "board": { "name": "Aeropuerto Tenerife Sur", "ll": [28.0486, -16.5767] },
+      "board_back": { "name": "Los Cristianos, fermata 8184", "ll": [28.0553, -16.7109] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-040",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-711"
@@ -95,10 +97,12 @@
       "cost_eur": 0,
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
       "operator": "TITSA",
-      "text": "Con la tessera giornaliera. Due autobus. La linea 10 va dall'aeroporto alla stazione di Santa Cruz in 55 minuti: ce n'è una ogni 40 minuti circa, dalle 6:35 alle 22:05. Lì si sale sulla 15, che in un quarto d'ora è a La Laguna e passa ogni 10-15 minuti. Al ritorno si fa lo stesso giro al contrario.",
+      "text": "Con la tessera giornaliera. Due autobus. La linea 10 va dall'aeroporto alla stazione di Santa Cruz in 55 minuti: ce n'è una ogni 40 minuti circa, dalle 6:35 alle 22:05. La 10 si ferma a Meridiano, a circa 400 metri dalla stazione: dalla stazione parte la 15, che in un quarto d'ora è a La Laguna e passa ogni 10-15 minuti. Al ritorno si fa il giro al contrario. A La Laguna la stazione è a circa 1 km dal centro antico.",
       "warning": "L'ultima 10 parte dall'aeroporto alle 22:05. Dopo c'è la 711 di notte fino a Santa Cruz (22:40, 23:10, 23:45, 0:40), poi la 15: chi atterra tardi fa prima a dormire vicino all'aeroporto, o a prendere un taxi. Verso l'aeroporto l'ultima 10 lascia Santa Cruz alle 21:30, poi c'è la 711, dalle 22:10 alle 4:00. La prima 15 da La Laguna è alle 5:20 nei giorni feriali, alle 5:50 negli altri. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
       "runs": ["06:35", "22:05"],
       "runs_back": ["05:50", "21:00"],
+      "board": { "name": "Aeropuerto Tenerife Sur", "ll": [28.0486, -16.5767] },
+      "board_back": { "name": "Intercambiador di La Laguna", "ll": [28.4804, -16.3169] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-010",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-015",
@@ -129,10 +133,11 @@
       ],
       "weather": false,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
-      "text": "Con la tessera giornaliera. Due autobus. Con la 473 si va alla stazione di Costa Adeje, in un quarto d'ora. Da lì la 343 arriva a Puerto de la Cruz in 1 ora e 40: parte alle 12:45 nei giorni feriali e alle 12:05 il sabato, la domenica e nelle feste.",
+      "text": "Con la tessera giornaliera. Due autobus. Con la 473 si va alla stazione di Costa Adeje, in un quarto d'ora. Da lì la 343 arriva a Puerto de la Cruz in 1 ora e 40: parte alle 12:45 nei giorni feriali e alle 12:05 il sabato, la domenica e nelle feste. A Puerto la stazione degli autobus è a circa 700 metri dal centro vecchio.",
       "warning": "La 343 ha solo quattro corse al giorno. Se si perde, da Costa Adeje si prende la 110 per Santa Cruz, poi la 15 per La Laguna e la 103 per Puerto: è più lungo, ma le corse sono molte. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Los Cristianos, fermata principale 7140", "ll": [28.0543, -16.7121] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-473",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-343",
@@ -165,10 +170,12 @@
       ],
       "weather": true,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato. La pagina della tessera parla di tutte le linee, senza nominare il Teide: si chiede conferma quando si compra.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. La pagina della tessera parla di tutte le linee, senza nominare il Teide: si chiede conferma quando si compra.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 342, una corsa al giorno, tutti i giorni: parte da Costa Adeje alle 9:25 e da Los Cristianos alle 9:40. Al Parador arriva verso le 11:20: l'ora esatta non è nell'orario. Per il ritorno riparte dal Parador alle 16:00.",
       "warning": "È l'unico autobus del giorno: chi lo perde resta su, senza altri mezzi pubblici. Con neve, vento o rischio di incendio la strada può chiudere. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Los Cristianos, fermata principale 7140", "ll": [28.0543, -16.7121] },
+      "board_back": { "name": "Fermata Parador del Teide", "ll": [28.2238, -16.6275] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-342"
       ],
@@ -197,10 +204,12 @@
       ],
       "weather": true,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato. La pagina della tessera parla di tutte le linee, senza nominare il Teide: si chiede conferma quando si compra.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. La pagina della tessera parla di tutte le linee, senza nominare il Teide: si chiede conferma quando si compra.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 342, una corsa al giorno: da Los Cristianos parte alle 9:40. Per il ritorno passa alla teleferica alle 15:40 e al Parador alle 16:00, poi scende verso la costa sud.",
       "warning": "È l'unico autobus del giorno: chi lo perde resta su, senza altri mezzi pubblici. Con neve, vento o rischio di incendio la strada può chiudere. Alla fermata si arriva con un quarto d'ora di anticipo. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Los Cristianos, fermata principale 7140", "ll": [28.0543, -16.7121] },
+      "board_back": { "name": "Fermata Teleférico del Teide", "ll": [28.255, -16.6256] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-342"
       ],
@@ -229,10 +238,12 @@
       ],
       "weather": true,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato. La pagina della tessera parla di tutte le linee, senza nominare il Teide: si chiede conferma quando si compra.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. La pagina della tessera parla di tutte le linee, senza nominare il Teide: si chiede conferma quando si compra.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 341, la piccola navetta del parco: parte dal Parador alle 12:15 e alle 13:15, tutti i giorni, e passa dalla teleferica. Nell'altro verso parte da El Portillo alle stesse ore.",
       "warning": "Sono due corse in tutto, e l'ora alla fermata della teleferica non è scritta: si aspetta alla fermata dieci minuti prima. Se si perde, si resta ai Roques fino all'autobus del ritorno, che ferma anche lì. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Fermata Parador del Teide", "ll": [28.2238, -16.6275] },
+      "board_back": { "name": "Fermata Teleférico del Teide", "ll": [28.255, -16.6256] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-341"
       ],
@@ -261,10 +272,12 @@
       ],
       "weather": true,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato. La pagina della tessera parla di tutte le linee, senza nominare il Teide: si chiede conferma quando si compra.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. La pagina della tessera parla di tutte le linee, senza nominare il Teide: si chiede conferma quando si compra.",
       "operator": "TITSA",
-      "text": "Con la tessera giornaliera. Linea 348, una corsa al giorno, tutti i giorni: parte da Puerto de la Cruz alle 9:30 e da La Orotava alle 9:45, attraversa la pineta e arriva al Parador in 1 ora e 40. Per il ritorno riparte dal Parador alle 16:00: il tempo che avanza è per il centro visitatori e per il panorama.",
+      "text": "Con la tessera giornaliera. Linea 348, una corsa al giorno, tutti i giorni: parte da Puerto de la Cruz alle 9:30 e da La Orotava alle 9:45, attraversa la pineta e arriva al Parador in 1 ora e 40. La stazione di Puerto è a circa 700 metri dal centro vecchio. Per il ritorno riparte dal Parador alle 16:00: il tempo che avanza è per il centro visitatori e per il panorama.",
       "warning": "È l'unico autobus del giorno: chi lo perde resta su, senza altri mezzi pubblici. Con neve, vento o rischio di incendio la strada può chiudere. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
+      "board_back": { "name": "Fermata Parador del Teide", "ll": [28.2238, -16.6275] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-348"
       ],
@@ -293,10 +306,12 @@
       ],
       "weather": true,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato. La pagina della tessera parla di tutte le linee, senza nominare il Teide: si chiede conferma quando si compra.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. La pagina della tessera parla di tutte le linee, senza nominare il Teide: si chiede conferma quando si compra.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 348, una corsa al giorno: da Puerto de la Cruz parte alle 9:30. Per il ritorno parte dal Parador alle 16:00, passa alla teleferica alle 16:05 e scende a Puerto attraverso la pineta.",
       "warning": "È l'unico autobus del giorno: chi lo perde resta su, senza altri mezzi pubblici. Con neve, vento o rischio di incendio la strada può chiudere. Alla fermata si arriva con un quarto d'ora di anticipo. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
+      "board_back": { "name": "Fermata Teleférico del Teide", "ll": [28.255, -16.6256] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-348"
       ],
@@ -325,10 +340,12 @@
       ],
       "weather": false,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 363, ogni mezz'ora circa: per esempio alle 9:20 nei giorni feriali e alle 9:10 il sabato e la domenica. In 55 minuti si è alla stazione di Icod, poi si va a piedi fino al Drago.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
+      "board_back": { "name": "Stazione di Icod de los Vinos", "ll": [28.3694, -16.7198] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
       ],
@@ -357,10 +374,12 @@
       ],
       "weather": false,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Ancora la linea 363, che continua lungo la costa. Alla stazione di Icod passa alle 12:15 e alle 12:45 nei giorni feriali, alle 12:05 e alle 13:15 il sabato e la domenica.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Stazione di Icod de los Vinos", "ll": [28.3694, -16.7198] },
+      "board_back": { "name": "Garachico, fermata 4482", "ll": [28.374, -16.7609] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
       ],
@@ -389,10 +408,12 @@
       ],
       "weather": false,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 363, da Puerto de la Cruz a Garachico passando per Icod, senza cambi. Al ritorno le corse partono da Buenavista ogni mezz'ora circa, fino alle 20:00, e passano da Garachico pochi minuti dopo.",
       "warning": "Dopo le 20:00 resta una sola corsa, alle 22:00 nei giorni feriali e alle 22:15 nel fine settimana. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
+      "board_back": { "name": "Garachico, fermata 4482", "ll": [28.374, -16.7609] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
       ],
@@ -421,10 +442,11 @@
       ],
       "weather": true,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
-      "text": "Con la tessera giornaliera. Due autobus. Con la 363 si va fino a Buenavista, il capolinea, in un'ora e mezza: parte da Puerto alle 8:20 nei giorni feriali e alle 8:10 il sabato e la domenica. Alle 10:30 parte la 355, che alle 11:00 è a Masca.",
+      "text": "Con la tessera giornaliera. Due autobus. Con la 363 si va fino a Buenavista, il capolinea, in un'ora e mezza: parte da Puerto alle 8:20 nei giorni feriali e alle 8:10 il sabato e la domenica. Alle 10:30 parte la 355, che alle 11:00 è a Masca. La stazione di Puerto è a circa 700 metri dal centro vecchio.",
       "warning": "Meglio non perdere la corsa delle 10:30 da Buenavista: la prossima parte alle 12:25. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-355"
@@ -454,10 +476,11 @@
       ],
       "weather": true,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Da Masca la 355 torna verso Buenavista alle 12:00, alle 13:40 e alle 14:50, e ci mette mezz'ora. A Buenavista si sale sulla 363, che parte ogni mezz'ora circa e in poco tempo è a Garachico.",
       "warning": "Alla fermata si arriva un po' prima. Se non si riesce a salire alle 13:40, c'è la corsa delle 14:50. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Masca, fermata 4558", "ll": [28.3066, -16.8402] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-355",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
@@ -487,10 +510,12 @@
       ],
       "weather": false,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 345, una all'ora: da Puerto parte alle 8:45 e alle 9:45, e in 20 minuti è a La Orotava. Al ritorno passa dalla stazione di La Orotava poco dopo le 12 e poco dopo le 13. In mezzo c'è anche la 352.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
+      "board_back": { "name": "Stazione di La Orotava", "ll": [28.3937, -16.5196] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-345",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-352"
@@ -520,10 +545,12 @@
       ],
       "weather": false,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
-      "text": "Con la tessera giornaliera. Linea 103, diretta: mezz'ora di viaggio, una corsa ogni 40-50 minuti. Da La Laguna parte per esempio alle 9:15 e alle 13:50, da Puerto de la Cruz alle 14:40 e alle 15:30, tutti i giorni. Ferma anche al Giardino botanico.",
+      "text": "Con la tessera giornaliera. Linea 103, diretta: mezz'ora di viaggio, una corsa ogni 40-50 minuti. Da La Laguna parte per esempio alle 9:15 e alle 13:50, da Puerto de la Cruz alle 14:40 e alle 15:30, tutti i giorni. Ferma anche al Giardino botanico. Le due stazioni non sono in centro: quella di La Laguna è a circa 1 km dal centro antico, quella di Puerto a circa 700 metri dal centro vecchio.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Intercambiador di La Laguna", "ll": [28.4804, -16.3169] },
+      "board_back": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-103",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-101"
@@ -553,10 +580,12 @@
       ],
       "weather": false,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
-      "text": "Con la tessera giornaliera. Linea 15, diretta: un quarto d'ora di viaggio e una corsa ogni 10-15 minuti, dalla mattina presto fino a notte.",
+      "text": "Con la tessera giornaliera. Linea 15, diretta: un quarto d'ora di viaggio e una corsa ogni 10-15 minuti, dalla mattina presto fino a notte. La stazione di La Laguna è a circa 1 km dal centro antico: si parte da casa con un po' di anticipo.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Intercambiador di La Laguna", "ll": [28.4804, -16.3169] },
+      "board_back": { "name": "Intercambiador di Santa Cruz", "ll": [28.459, -16.2527] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-015"
       ],
@@ -589,8 +618,9 @@
       "book_ahead": true,
       "book_opens_days": 7,
       "operator": "TITSA",
-      "text": "La navetta 673 sale nel bosco in 25 minuti, tutti i giorni: parte da Las Quinteras, vicino al municipio di La Laguna, per esempio alle 8:25, 8:55, 9:25 e 9:55. Il posto è gratis ma va prenotato su tenerifeon.es, separato da quello del ritorno.",
-      "warning": "Ogni lunedì alle 7:00, ora delle Canarie, si aprono i posti per i 14 giorni dopo. La navetta non aspetta; chi ha prenotato, non viene e non annulla può non riuscire più a prenotare per tre mesi. Salgono anche la 275 nei giorni feriali e la 273 nel fine settimana, senza posto prenotato: per i sentieri però può servire lo stesso la prenotazione. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "text": "La navetta 673 sale nel bosco in 25 minuti, tutti i giorni: parte vicino al municipio di La Laguna, per esempio alle 8:25, 8:55, 9:25 e 9:55. Il posto è gratis ma va prenotato su tenerifeon.es, separato da quello del ritorno.",
+      "warning": "Ogni lunedì alle 7:00, ora delle Canarie, si aprono i posti per i 14 giorni dopo. La navetta non aspetta; chi ha prenotato, non viene e non annulla può non riuscire più a prenotare per tre mesi. Salgono anche la 275 nei giorni feriali e la 273 nel fine settimana, senza posto prenotato, ma dall'Intercambiador: per i sentieri però può servire lo stesso la prenotazione. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Las Quinteras", "ll": [28.4867, -16.3129] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-673",
         "https://www.tenerifeon.es/noticias/tenerife-on-incorpora-las-reservas-para-la-nueva-lanzadera-entre-la-laguna-y-anaga",
@@ -629,6 +659,7 @@
       "operator": "TITSA",
       "text": "La stessa navetta 673 scende da Cruz del Carmen alle 11:55, 13:50, 14:35, 15:35, 16:35 e 17:35. Anche questo posto si prenota su tenerifeon.es: gratis, ma a parte.",
       "warning": "La navetta parte all'ora scritta e non aspetta. L'ultima è alle 17:35: chi resta su senza bus deve chiamare un taxi. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Cruz del Carmen, fermata 2234", "ll": [28.5315, -16.28] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-673",
         "https://www.tenerifeon.es/noticias/tenerife-on-incorpora-las-reservas-para-la-nueva-lanzadera-entre-la-laguna-y-anaga",
@@ -659,10 +690,12 @@
       ],
       "weather": false,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 50, una corsa ogni mezz'ora, tutti i giorni: scende fino al mare, ferma a Bajamar e finisce a Punta del Hidalgo. Ci mette 40 minuti. L'ultima torna su verso le 23:40.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Intercambiador di La Laguna", "ll": [28.4804, -16.3169] },
+      "board_back": { "name": "Punta del Hidalgo, capolinea", "ll": [28.5708, -16.3184] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-050"
       ],
@@ -691,10 +724,12 @@
       ],
       "weather": false,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 473, lungo la costa: un'ora e 20 di viaggio, una corsa ogni mezz'ora circa. Si parte alle 9:25 o alle 9:55; sabato, domenica e nei giorni di festa alle 9:00 o alle 9:40. Da Los Gigantes si torna alle 14:35, 15:05 o 15:35; sabato, domenica e nelle feste alle 14:40, 15:20 o 16:00. Poi ci sono corse fino a sera.",
       "warning": "Il giro è lungo e pieno di fermate. Chi vuole fare prima cambia a Costa Adeje e prende la 477. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Los Cristianos, fermata principale 7140", "ll": [28.0543, -16.7121] },
+      "board_back": { "name": "Los Gigantes, capolinea", "ll": [28.242, -16.8389] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-473",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-477"
@@ -724,10 +759,12 @@
       ],
       "weather": false,
       "cost_eur": 0,
-      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore. Il prezzo del biglietto singolo non è stato trovato.",
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Linea 470, un'ora di viaggio, più o meno una corsa all'ora. Da Los Cristianos parte alle 13:55 nei giorni feriali e il sabato, alle 14:15 la domenica. Al ritorno ce n'è una verso le 17:20-17:30 e una verso le 18:20-18:35.",
       "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Los Cristianos, fermata principale 7140", "ll": [28.0543, -16.7121] },
+      "board_back": { "name": "El Médano, capolinea", "ll": [28.0441, -16.536] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-470"
       ],

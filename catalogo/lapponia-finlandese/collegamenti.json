@@ -19,14 +19,15 @@
       "cost_note": "Circa 8 € a persona, a bordo e con carta.",
       "book_ahead": false,
       "operator": "Airport Express",
-      "text": "In inverno l'Airport Express collega l'aeroporto, il villaggio di Babbo Natale e la città. Il biglietto si compra a bordo, senza prenotare. In alternativa c'è il taxi.",
+      "text": "In inverno l'Airport Express collega l'aeroporto, il villaggio di Babbo Natale e la città, dove ferma alla stazione dei treni. Le altre fermate sono sulla mappa di airportbus.fi. Il biglietto si compra a bordo, senza prenotare. In alternativa c'è il taxi.",
       "warning": "Gli orari cambiano con la stagione e nelle feste: si guardano su airportbus.fi prima del volo, e se non c'è una corsa si prende il taxi. La mezz'ora è una nostra stima.",
       "sources": [
         "https://www.finavia.fi/en/airports/rovaniemi/parking-access/public-transport",
         "https://www.visitrovaniemi.fi/public-transportation/",
         "https://www.meganstarr.com/rovaniemi-airport-to-the-city/",
         "https://rovaniemi.tours/travel-costs-explained",
-        "https://visitfinland.com/fr/product/34243b3c-10a1-4857-a004-e48d6bf30977/airport-express"
+        "https://visitfinland.com/fr/product/34243b3c-10a1-4857-a004-e48d6bf30977/airport-express",
+        "https://www.airportbus.fi/pages/timetables"
       ],
       "checked_at": "2026-12-25"
     },

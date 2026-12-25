@@ -127,12 +127,13 @@
       "cost_note": "125 NOK solo andata, 200 andata e ritorno (gennaio 2025). L'autobus di linea costa 50 NOK (2026).",
       "book_ahead": false,
       "operator": "Flybussen",
-      "text": "L'autobus dell'aeroporto porta in centro. In alternativa ci sono le linee 24, 40 e 42, circa 15 minuti, dalla fermata oltre il parcheggio, oppure il taxi.",
+      "text": "L'autobus dell'aeroporto, il Flybussen, porta in centro e ferma a diversi alberghi: quale è più vicino si chiede in albergo. In alternativa ci sono le linee 24, 40 e 42, circa 15 minuti, dalla fermata oltre il parcheggio, oppure il taxi.",
       "warning": "Gli autobus di linea non prendono contanti: si paga a bordo con Visa o Mastercard senza contatto, con l'app Svipper o alla macchinetta fuori dall'aeroporto. La mezz'ora è una nostra stima, con l'attesa.",
       "sources": [
         "https://svipper.no/meny/billetter-og-priser/busspriser/",
         "https://svipper.no/meny/billetter-og-priser/slik-kjoper-du-billett/billett-pa-buss/om-bord/",
-        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8",
+        "https://avinor.no/en/airport/tromso/info/public-transportation/"
       ],
       "checked_at": "2026-12-25"
     }

@@ -25,7 +25,7 @@
       "weather": false,
       "cost_eur": 16,
       "cost_note": "2700 yen con il biglietto Haruka per turisti, comprato dal 1° novembre 2026 in poi. Il biglietto normale costa 3060 yen senza posto riservato.",
-      "text": "Haruka, il treno diretto tra l'aeroporto e Kyoto: 70 minuti, uno ogni 30.",
+      "text": "Haruka, il treno diretto della JR tra l'aeroporto e la stazione di Kyoto: 70 minuti, uno ogni 30.",
       "operator": "JR West",
       "sources": [
         "https://www.japan-guide.com/e/e2363.html",
@@ -58,7 +58,7 @@
       "weather": false,
       "cost_eur": 10,
       "cost_note": "1670 yen il biglietto di carta, 1520 quello elettronico (2026). L'Airport Express costa 970 yen e impiega 10 minuti in più.",
-      "text": "Il Rapi:t collega l'aeroporto e Namba in circa 40 minuti, con posto riservato.",
+      "text": "Il Rapi:t della Nankai collega l'aeroporto e la stazione di Namba in circa 40 minuti, con posto riservato.",
       "operator": "Nankai",
       "sources": [
         "https://www.japan-guide.com/e/e2033.html"
@@ -120,7 +120,7 @@
       "weather": false,
       "cost_eur": 4,
       "cost_note": "720 yen (2026).",
-      "text": "Il rapido Miyakoji impiega 45 minuti e passa ogni 30. I treni Kintetsu, circa allo stesso prezzo, arrivano più vicino al parco.",
+      "text": "Il rapido Miyakoji va dalla stazione di Kyoto alla stazione JR di Nara in 45 minuti e passa ogni 30. I treni Kintetsu, circa allo stesso prezzo, partono anche loro dalla stazione di Kyoto e arrivano a Kintetsu Nara, più vicino al parco.",
       "operator": "JR West o Kintetsu",
       "sources": [
         "https://www.japan-guide.com/e/e4107.html"
@@ -151,7 +151,7 @@
       "weather": false,
       "cost_eur": null,
       "cost_note": "Non abbiamo trovato il prezzo da Uji. Tutta la tratta da Kyoto a Nara costa 720 yen.",
-      "text": "Uji è sulla linea JR tra Kyoto e Nara: si continua senza tornare indietro. Durante la visita le valigie piccole stanno negli armadietti della stazione; quelle grandi si spediscono da Kyoto a Nara il giorno prima.",
+      "text": "Uji è sulla linea JR tra Kyoto e Nara: si continua senza tornare indietro. Si sale alla stazione JR di Uji, non a quella Keihan, che è di là dal ponte. Durante la visita le valigie piccole stanno negli armadietti della stazione; quelle grandi si spediscono da Kyoto a Nara il giorno prima.",
       "operator": "JR West",
       "sources": [
         "https://www.japan-guide.com/e/e3976.html",
@@ -378,7 +378,7 @@
       "weather": false,
       "cost_eur": 11,
       "cost_note": "1890 yen: 930 il treno, 500 la funicolare, 460 il bus (2026).",
-      "text": "Treno da Namba, funicolare e bus fino al paese dei templi, a circa mille metri di quota. Quasi sempre si cambia a Hashimoto.",
+      "text": "Treno Nankai dalla stazione di Namba, funicolare e bus fino al paese dei templi, a circa mille metri di quota. La fermata al centro del paese è Senjuinbashi. Quasi sempre si cambia a Hashimoto.",
       "operator": "Nankai",
       "sources": [
         "https://www.japan-guide.com/e/e4904.html",
@@ -411,7 +411,7 @@
       "weather": false,
       "cost_eur": 37,
       "cost_note": "Circa 6000 yen i treni e 460 il bus fino alla funicolare (2026): il prezzo è quello fino a Shirahama, poco più lontana.",
-      "text": "Bus, funicolare e treno fino a Hashimoto, poi Wakayama e il Limited Express Kuroshio lungo la costa: tre ore e mezza più il bus e le attese. I posti si possono prenotare solo da un mese prima.",
+      "text": "Bus (al centro del paese passa da Senjuinbashi), funicolare e treno fino a Hashimoto, poi Wakayama e il Limited Express Kuroshio lungo la costa: tre ore e mezza più il bus e le attese. I posti si possono prenotare solo da un mese prima.",
       "operator": "Nankai e JR West",
       "book_ahead": true,
       "book_opens_days": 28,
@@ -448,7 +448,7 @@
       "weather": false,
       "cost_eur": 12,
       "cost_note": "2100 yen (2026).",
-      "text": "Il bus attraversa le montagne del Kumano. Ne passa uno ogni due ore circa: da 90 a 135 minuti, secondo le fermate.",
+      "text": "Il bus parte dalla stazione di Kii-Tanabe, attraversa le montagne del Kumano e ferma al santuario Hongu Taisha. Ne passa uno ogni due ore circa: da 90 a 135 minuti, secondo le fermate.",
       "warning": "In primavera e in autunno può essere pieno: si arriva alla fermata in anticipo.",
       "sources": [
         "https://www.japan-guide.com/e/e4953.html",
@@ -480,7 +480,7 @@
       "weather": false,
       "cost_eur": 10,
       "cost_note": "1800 yen: 1560 il bus fino a Shingu e 240 il treno (2026).",
-      "text": "Bus fino a Shingu, poi il treno locale sulla costa.",
+      "text": "Bus dal santuario Hongu Taisha alla stazione di Shingu, poi il treno locale sulla costa fino alla stazione di Kii-Katsuura. Non tutti i bus fermano nei villaggi termali di Kawayu, Wataze e Yunomine: chi dorme lì guarda prima l'orario.",
       "sources": [
         "https://www.japan-guide.com/e/e4953.html",
         "https://www.tb-kumano.jp/en/transport/routes/hongu-nachisan-access/"
@@ -511,7 +511,7 @@
       "weather": false,
       "cost_eur": 46,
       "cost_note": "Circa 8000 yen, posto riservato (2026).",
-      "text": "Limited Express Kuroshio, tre ore e mezza intorno alla penisola di Kii. Alcuni treni partono solo da Shirahama: l'orario si sceglie prima. Chi va a Nara può scendere a Tennoji. I posti si possono prenotare solo da un mese prima.",
+      "text": "Limited Express Kuroshio dalla stazione di Kii-Katsuura a Shin-Osaka, tre ore e mezza intorno alla penisola di Kii. Alcuni treni partono solo da Shirahama: l'orario si sceglie prima. Chi va a Nara può scendere a Tennoji. I posti si possono prenotare solo da un mese prima.",
       "operator": "JR West",
       "book_ahead": true,
       "book_opens_days": 28,
