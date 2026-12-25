@@ -1350,6 +1350,48 @@
       ],
       "checked_at": "2026-12-24",
       "warning": "La salita è tutta a gradini, anche dopo Daimon-zaka: altri 20 minuti fino al santuario. La pagoda apre dalle 9 alle 16, ultimo ingresso alle 15:40."
+    },
+    {
+      "id": "jp-parco-castello",
+      "destination": "giappone-kansai",
+      "base": "osaka",
+      "name": "Il parco del castello di Osaka, da fuori",
+      "category": "castello",
+      "ll": [
+        34.6874,
+        135.5258
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Il parco è gratis. La torre con il museo e il giardino Nishinomaru hanno un biglietto, che qui non è contato.",
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "car_free": true,
+      "text": "Due chilometri quadrati di verde intorno al castello. Si entra dalla porta Otemon, vicina alla metropolitana Tanimachi 4-chome, e si gira tra fossati, mura enormi, torrette e portoni, fino a vedere la torre da sotto. Nel parco c'è anche un santuario dedicato a Toyotomi Hideyoshi, che volle il castello.",
+      "photo": "castello-osaka",
+      "art": "castello",
+      "level": "researched",
+      "sources": [
+        "https://www.japan-guide.com/e/e4000.html"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }
