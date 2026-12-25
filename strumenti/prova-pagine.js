@@ -24,7 +24,7 @@ const server = http.createServer((q, r) => {
     return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name, mese: due(m) };
   });
 
-  const CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
+  const CHIAVE = 'Chiave0Chiave0Chiave01', CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
   const DOC = { name: 'projects/x/databases/(default)/documents/viaggi/' + CODICE, fields: campi({ dest: 'islanda', route: 'is-ring-road', start: anno + '-07-03', persone: 3, citta: 'roma', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 } }) };
 
   const conB = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'islanda', 'percorsi.json'), 'utf8')).routes.find(r => r.id === 'is-ring-road').days.findIndex((g, i) => i && g.plan_b);
@@ -116,6 +116,28 @@ const server = http.createServer((q, r) => {
     } }),
     pagina('Dalle mete, su un telefono nuovo', '#scheda-is-ring-road', '[data-parti]', { async poi(p, visto) { await p.goto(U + '#mete-non-esiste'); await p.locator('.posti').waitFor(); if (await p.evaluate(k => localStorage.getItem(k), K)) visto.risposte = 'scritte'; } }),
     pagina('Un viaggio prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, poi: apriTutto }),
+    // La mappa del percorso si vede già prima: ogni posto dove si dorme ha il suo nome, e niente esce dal disegno. Si apre il primo giorno con qualcosa da vedere
+    pagina('La mappa prima di creare il viaggio, per ogni viaggio', '#mete', '.posti .prop', { async poi(p, visto) {
+      for (const x of POSTI.flatMap(D => D.routes)) {
+        await p.evaluate(h => { location.hash = h; }, 'scheda-' + x.id); await p.locator('.ptx h2', { hasText: x.name }).waitFor(); await p.locator('.vmap svg').waitFor();
+        const senza = await p.evaluate(() => { const T = [...document.querySelectorAll('.vmap text')].map(t => t.textContent), dorme = [...document.querySelectorAll('.pday small')].map(s => s.textContent.match(/notte (?:ad?|in) (.+)$/)?.[1]).filter(Boolean); return dorme.filter(n => !T.includes(n.split(' /')[0])); });
+        const f = await fuori(p, '.vmap svg'), i = x.days.findIndex(g => g.stops.length), aperti = await p.locator('.pday').evaluateAll(L => L.flatMap((g, i) => g.open ? [i] : []));
+        if (senza.length || f.length || aperti.join() !== String(Math.max(0, i)) || await largo(p)) visto[x.id] = { senza, f, aperti };
+      }
+    } }),
+    // "Manda a chi viene con te": chi riceve il link vede lo stesso viaggio con le stesse risposte, anche se aveva già le sue, e le può rimettere
+    ...[['un telefono nuovo', {}], ['chi aveva già risposto', { [K]: { ...RISPOSTE, mese: 9, giorni: 5, fatica: 1 } }]].map(([chi, memoria]) => pagina('Una proposta mandata a un amico: ' + chi, '#viaggio-no-bergen-alesund', '[data-variante=contrario]', {
+      memoria: { [K]: { ...RISPOSTE, mese: 7, giorni: 10, clima: 1 } }, async poi(p, visto) {
+        await p.evaluate(() => { navigator.share = async x => { window.mandato = x; }; });
+        await p.locator('[data-variante=contrario]').click(); await p.locator('[data-variante=contrario][aria-pressed=true]').waitFor(); await p.locator('[data-manda]').click();
+        const vede = q => q.locator('.pday summary').allInnerTexts().then(L => L.join()), { url, title } = await p.evaluate(() => window.mandato), amico = await apri(url.replace(U, ''), { memoria }), q = amico.p;
+        await q.locator('[data-variante=contrario][aria-pressed=true]').waitFor(); if (await vede(p) !== await vede(q) || !title) visto.diverso = url;
+        await q.locator('.indietro').click(); await q.locator('.risposte').waitFor(); if (!/^Luglio 10 giorni/.test((await q.locator('.risposte').innerText()).replace(/\s+/g, ' '))) visto.risposte = await q.locator('.risposte').innerText();
+        const rimetti = q.locator('[data-prima]'); if (await rimetti.count() !== (memoria[K] ? 1 : 0)) visto.rimetti = await rimetti.count();
+        if (memoria[K]) { await rimetti.click(); if (await q.evaluate(k => localStorage.getItem(k), K) !== JSON.stringify(memoria[K])) visto.mie = 'non sono tornate'; }
+        if (amico.errori.length) visto.amico = amico.errori; await amico.chiudi();
+      }
+    })),
     pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
     // Sul computer: il modulo accanto ai giorni, con il bottone in vista mentre si leggono; nel viaggio i giorni accanto alla mappa, e la foto larga come lo schermo
     pagina('Sul computer: prima di crearlo', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, altro: COMPUTER, async poi(p, visto) {
@@ -141,6 +163,15 @@ const server = http.createServer((q, r) => {
         await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#todo-volo').check(); await p.locator('[data-act="todo-manda"]').click();
         const [a, b] = await p.evaluate(() => mandati);
         if (!/^Le mie scelte.*\nSì: .+\nhttp.*\?v=\w{22}$/.test(a || '') || !/Da fare:\n- [^]*Già fatto:\n- Prenotare i voli\nhttp/.test(b || '') || /undefined|null/.test(a + b)) visto.mandati = [a, b];
+      }
+    }),
+    // Chi ha creato il viaggio ne cambia i dettagli: parte la prova con la chiave, insieme ai soli campi che si possono cambiare
+    pagina('Chi ha creato il viaggio ne cambia i dettagli', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', {
+      database: { ...DOC, fields: { ...DOC.fields, ...campi({ impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) } }, async poi(p, visto) {
+        await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#v-info .box.creatore [data-act="dettagli"]').click(); await p.locator('.sheet [data-conta="1"]').click();
+        const scritta = p.waitForRequest(r => r.url().includes(':commit') && r.postData().includes('/prove/')), riaperta = p.waitForEvent('load'); await p.locator('.sheet [type=submit]').click();
+        const [prova, v] = (await scritta).postDataJSON().writes; await riaperta; await p.locator('#v-programma .acc').first().waitFor();
+        if (!prova.update.name.endsWith('/prove/' + CODICE) || prova.update.fields.chiave.stringValue !== CHIAVE || v.updateMask.fieldPaths.join() !== 'start,voli,persone,citta,variante' || v.update.fields.persone.integerValue !== '4' || 'r' in v.update.fields) visto.scritta = [prova, v];
       }
     }),
     // In viaggio, in un giorno che ha un piano B: con il sole sta chiuso, con il temporale si apre da solo sotto la previsione. Prima di partire le previsioni stanno sopra la valigia

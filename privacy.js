@@ -73,7 +73,7 @@ ${lista([
 <p>L'app la chiede solo se tocchi il pulsante della posizione sulla mappa, o «Condividi la mia posizione» in SOS, e solo se il telefono ha il tuo permesso. Non la salviamo e non la riceviamo. Sulla mappa ti fa vedere dove sei, quindi OpenFreeMap riceve la zona intorno a te. In SOS prepara un messaggio con un link di Google Maps, e scegli tu a chi mandarlo.</p>
 
 <h3>Link, PDF e immagini</h3>
-<p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link. Il calendario e le immagini no.</p>
+<p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link. Il calendario e le immagini no. Il link di una proposta contiene le tue sei risposte: chi lo riceve vede lo stesso viaggio.</p>
 
 <h3>Perché usiamo questi dati</h3>
 <p>Per creare il viaggio, riaprirlo, mandarlo a chi parte con te, rispondere se scrivi a Daniele e migliorare i viaggi. Non li vendiamo e non li usiamo per la pubblicità. Creare un viaggio è una tua scelta: domande e proposte funzionano anche senza. Le proposte le calcola il telefono con regole uguali per tutti.</p>
@@ -83,7 +83,7 @@ ${lista([
 <h3>I tuoi diritti</h3>
 <p>Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l'uso o di opporti. Scrivi a ${scrivi}: la risposta arriva entro un mese. Nel database non c'è il tuo nome: per trovare il tuo viaggio serve il suo link.</p>
 <p>Se pensi che qualcosa non vada, puoi fare reclamo al ${fuori('https://www.garanteprivacy.it/i-miei-diritti', 'Garante per la protezione dei dati personali')}.</p>
-<p class="ver">Aggiornata il 24 dicembre 2026. Se l'app cambia, cambia anche questa pagina.</p>
+<p class="ver">Aggiornata il 25 dicembre 2026. Se l'app cambia, cambia anche questa pagina.</p>
 </div>`;
 
 document.title = 'Privacy · I Viaggi di Daniele';

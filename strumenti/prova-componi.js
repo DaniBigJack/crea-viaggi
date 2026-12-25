@@ -10,6 +10,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   const rotti = ['', 'croazia', id + '.x', id.replace('croazia', '../x'), id.replace('croazia', 'a/b'), id.replace('06-12', '06-31'), id.replace('06-12', '13-01'), id.replace('6-8-1', '7-8-1'), id.replace('-3-3', '-3-9'), id.replace('-3-3', '-3'), id.replace('hr-', '<b>')];
   prova('indirizzo: quelli sbagliati si rifiutano', rotti.every(x => V.leggi(x) === null), rotti.filter(x => V.leggi(x)));
 
+  prova('risposte: i sei numeri si leggono e si riscrivono uguali, e quelli sbagliati si rifiutano', V.numeri(V.risposte('6-8-1-2-3-3')) === '6-8-1-2-3-3' && ['', undefined, '6-8-1-2-3', '0-8-1-2-3-3', '6-8-1-2-3-9', '6-8-1-2-3-3-1', '6-8-1-2-3-x'].every(x => V.risposte(x) === null));
+
   const v0 = { ...V.leggi(id), persone: 4, citta: 'palermo', flessibile: true }, meno = d => Object.keys(V.pulito({ ...v0, ...d })).length;
   prova('dal database: persone, città e flessibile restano', JSON.stringify(V.pulito({ ...v0, creato: 'x' })) === JSON.stringify(v0), V.pulito(v0));
   prova('  quelli sbagliati si lasciano fuori, il viaggio si apre', meno({ persone: 0 }) === 6 && meno({ persone: '4' }) === 6 && meno({ citta: '<b>' }) === 6 && meno({ citta: 'constructor' }) === 6 && meno({ flessibile: 'si' }) === 6);
@@ -31,6 +33,9 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
           const t = C.componi('prova', { dest: d, route: x.id, start, r, variante }, F), sbaglia = (c, m) => c || guai.add(m);
           const testo = JSON.stringify(t);
           sbaglia(!/undefined|NaN|\[object|null null/.test(testo), 'testo rotto ' + testo.match(/.{40}(undefined|NaN|\[object).{20}/)?.[0]);
+          // La mappa che si vede prima di creare il viaggio passa dagli stessi punti, se la data non sposta niente
+          const a = A.adatta(x, F.D, r, R), prima = C.sullaMappa(a.days, x, F.D, C.guida(a.days, x, F.D, F.tempi, cat.regole.limits.local_min)), nomi = L => L.join(), punti = L => JSON.stringify(L.map(g => [g.base, g.ll, g.stops.map(s => [s.da, s.ll])]));
+          sbaglia(nomi(t.days.flatMap(g => g.stops.filter(s => s.id).map(s => s.id))) !== nomi(a.days.flatMap(g => g.programma.map(q => q.b ? q.b.id : q.l.id + (q.back ? '-ritorno' : '')))) || punti(t.days) === punti(prima), 'mappa prima di creare');
           sbaglia(t.days.length === x.days.length && t.end === t.days.at(-1).d, 'giorni');
           sbaglia(!t.rivedere, 'da rivedere, appena creato: ' + t.rivedere?.[0]);
           t.days.forEach((g, i) => {

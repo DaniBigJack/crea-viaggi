@@ -8,8 +8,8 @@ window.FIREBASE = {
 };
 
 // Chi ha creato un viaggio può cambiarne la data, i voli, le persone e la città (dettagli.js, Database.aggiorna).
-// Si accende solo dopo che Daniele ha incollato nella console le regole nuove (strumenti/regole-database.rules, "prove"): con quelle di prima il database rifiuta il cambio.
-window.CAMBIA = false;
+// Acceso il 25 dicembre 2026: Daniele ha incollato nella console le regole nuove (strumenti/regole-database.rules, "prove") e detto sì alle frasi della privacy. false = nessuno cambia più un viaggio.
+window.CAMBIA = true;
 
 // I link ai siti dove si cerca e si prenota (partner.js). Un link per ogni bisogno, mai un elenco di marche. Riga spenta o senza indirizzo = nell'app non si vede niente.
 // url: l'indirizzo della ricerca, con {pezzi} da riempire. Può essere un elenco: vale il primo che va bene. via: l'indirizzo del partner che porta lì, con {link} al posto della ricerca. Numeri pubblici sì, token e chiavi mai.

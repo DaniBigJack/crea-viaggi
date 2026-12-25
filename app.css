@@ -99,6 +99,7 @@ textarea.i{min-height:90px;resize:vertical}
 .facts div{background:var(--bg);border-radius:14px;padding:10px}
 .facts small{display:block;color:var(--mute);font-size:13px}
 .facts b{font:800 17px Montserrat,sans-serif}
+@media(max-width:359px){.facts:not(.f4) b{font-size:15px;white-space:nowrap}.facts:not(.f4) div{padding:10px 8px}}   /* "15 giorni" e "2.348 km" su una riga anche sui telefoni più stretti */
 .stops{list-style:none;margin:0;padding:0}
 .stops li{position:relative;padding:0 0 16px 30px}
 .stops li::before{content:"";position:absolute;left:8px;top:8px;bottom:-8px;width:2px;background:var(--line)}
@@ -183,19 +184,6 @@ textarea.i{min-height:90px;resize:vertical}
 .phr b{font-family:Montserrat,sans-serif}.phr span{color:var(--mute)}
 .tips{margin:0;padding-left:20px}.tips li{margin:6px 0}
 .ver{font-size:13px;color:var(--mute);margin:28px 0 0}
-
-/* ——— rewind ——— */
-.rw{position:fixed;inset:0;z-index:80;background:#0b1e2b;color:#fff;display:flex;flex-direction:column;user-select:none}
-@keyframes fill{to{width:100%}}
-.rw .close{position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 20px);z-index:3;border:0;background:rgba(255,255,255,.14);color:#fff;width:44px;height:44px;border-radius:22px;font-size:22px;cursor:pointer}
-.rw h2{font-size:42px;line-height:1.05;margin:0}
-.rw .hand{color:#ffd2b8;font-size:30px}
-.rw .route-anim{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 3.2s ease-in-out .3s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.rw q{display:block;font:600 26px/1.2 Caveat,cursive;color:#fff;margin:4px 0}
-.rw .next{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px}
-.rw .next b{font-family:Montserrat,sans-serif;font-size:18px}
-.rw .btn{position:relative;z-index:4;align-self:flex-start}
 
 /* ——— v0.3: logo, cartoline, passaporto, alloggio, diario, benvenuto ——— */
 header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
@@ -339,13 +327,8 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 }
 /* Missione del giorno */
 .gicon.m{background:#2f7a4e}
-/* Modalità ospite */
-/* Pannello d'ingresso */
-/* Trailer del viaggio */
 /* Nomi sulla mappa grande */
 .mp text.ml{font-family:Montserrat,sans-serif;paint-order:stroke;stroke:#163c54;stroke-linejoin:round}
-.mp text.ml-l{font-weight:800;fill:#ffd7b8}
-.mp text.ml-c{font-weight:600;fill:#e8f1f6}
 .mp text.ml-b{font-weight:700;fill:#fff}
 /* Verso del viaggio sulla mappa grande */
 .mp .rarr{fill:#ffb98a;stroke:#163c54;stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
@@ -414,6 +397,7 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .facts+.credit{margin:10px 0 14px!important}
 .hero.vmap{margin:14px 0;padding:0;border-radius:18px}
 .hero.vmap svg{margin-top:0}
+.anteprima .hero.vmap{max-width:420px;margin-inline:auto}.btn.wide+.manda{margin-top:12px}
 .nota{background:var(--card);border-left:4px solid var(--or);border-radius:10px;padding:10px 12px;font-size:15px;margin:14px 0}
 .stops .verif{font-size:14px;color:light-dark(#9e3b0b,#f08a55)}
 .day .prep{margin:-4px 0 12px}
@@ -579,7 +563,9 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
   .anteprima main:has(.colonne){max-width:1080px}.anteprima:has(.colonne) :is(.ptx,.indietro){left:max(20px,calc(50vw - 524px))}
   .colonne{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-items:start}.colonne>div>:first-child{margin-top:16px}
   /* Prima di creare il viaggio il modulo con la data scende insieme ai giorni e si ferma quando se ne vede il fondo, con il bottone */
-  .colonne:has(>.fianco){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.fianco{position:sticky;bottom:0;align-self:end}.colonne:has([data-parti]) [data-date]{display:none}
+  .colonne:has(>.fianco){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.fianco{position:sticky;bottom:0;align-self:end}.colonne:has([data-parti]) [data-date]{display:none}.btn.wide+.manda{margin-top:0}
+  /* Accanto alla mappa del percorso stanno i costi e gli avvisi */
+  .conmappa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}.conmappa>div>:first-child{margin-top:14px}
   #v-mappa.on{display:grid;grid-template:repeat(6,auto) 1fr/minmax(0,3fr) minmax(0,2fr);gap:0 32px}
   #v-mappa>*{grid-column:1}#v-mappa>.lato{grid-column:2;grid-row:3/8}#v-mappa .mapbox{margin:0;border-radius:20px;overflow:hidden}#v-mappa .gmap{height:min(74vh,720px)}
   #v-scopri.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#v-scopri>:not(.sc){grid-column:1/-1}
