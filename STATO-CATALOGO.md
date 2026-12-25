@@ -55,6 +55,8 @@ Done in steps, one commit each. **Step 1, Croatia:**
 
 **Step 6, lines that nobody saw:** taken out, because no route has those months: Albania and Norway and Iceland in winter, Morocco and Japan in summer. The same for the Costa Rican line on rain in the Caribbean from November to January and from May to July. If a route in those months is written, look for them in the history of `destinazione.json` before this commit. The validator has no "nobody sees it now" note left.
 
+**Step 5, `book_ahead`:** on `cr-mistico`, `cr-rio-celeste` (tickets only online, 1,200 people a day), `is-landmannalaugar` (parking, from 9 to 16 in summer) and `es-barranco-masca` (gorge and boat). Left out, because no page of the place that we could open says that one must book: `no-naeroyfjord` and `no-geirangerfjord` (only a "book now" button), `nz-oamaru` (penguins.co.nz and newzealand.com are closed for this network; a web search says that the evenings sell out: check it first), `es-anaga-enigmi` (the shuttle 673 is only for who leaves the car). `cr-corcovado` already has the guide to book.
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
