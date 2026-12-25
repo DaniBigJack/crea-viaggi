@@ -29,7 +29,7 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
-   "cost_note": "La piazza è sempre aperta e gratis. La torre del municipio e il museo sotterraneo si pagano a parte.",
+   "cost_note": "La piazza è sempre aperta e gratis. Il museo sotto la piazza si paga a parte. La torre del municipio a dicembre 2026 era chiusa.",
    "optional": false,
    "weather": false,
    "open": "any",
@@ -39,6 +39,7 @@
    "chapter": "rynek",
    "level": "researched",
    "sources": [
+    "https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow",
     "https://en.wikipedia.org/wiki/Main_Square,_Krak%C3%B3w",
     "https://en.wikivoyage.org/wiki/Krak%C3%B3w",
     "https://www.routard.com/fr/guide/europe/pologne/cracovie/rynek-glowny-place-du-marche"
@@ -294,7 +295,7 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
-   "cost_note": "Da fuori è gratis. L'interno costa 18 złoty: si visita dai primi di aprile alla fine di ottobre, dal martedì alla domenica dalle 10 alle 18.",
+   "cost_note": "Da fuori è gratis. L'interno costa 22 złoty e d'inverno è chiuso: si visita dai primi di aprile alla fine di ottobre, dal martedì alla domenica dalle 10 alle 18.",
    "optional": false,
    "weather": false,
    "open": "light",
@@ -304,6 +305,7 @@
    "chapter": "barbacane",
    "level": "researched",
    "sources": [
+    "https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow",
     "https://krakow.travel/18007-krakow-barbakan-i-mury-obronne",
     "https://krakow.travel/22-krakow-barbakan",
     "https://www.routard.com/fr/guide/europe/pologne/cracovie/remparts-de-cracovie"
@@ -651,21 +653,22 @@
    "duration_h": 0.75,
    "difficulty": 1,
    "wild": 1,
-   "cost_eur": 4.1,
-   "cost_note": "18 złoty; il lunedì è gratis. Da fuori non si paga.",
+   "cost_eur": 5,
+   "cost_note": "22 złoty; il lunedì è gratis, finché ci sono posti. Da fuori non si paga.",
    "optional": false,
    "weather": false,
    "open": [
     "10:00",
     "14:00"
    ],
-   "warning": "Il lunedì è aperta dalle 10 alle 15, gli altri giorni dalle 9 alle 17. Il secondo giovedì del mese, il 31 dicembre e il 1° gennaio è chiusa.",
+   "warning": "Il lunedì è aperta dalle 10 alle 15, gli altri giorni dalle 9 alle 17; si entra fino a mezz'ora prima. È chiusa il secondo giovedì del mese, il 24, 25 e 31 dicembre, il 1° e il 6 gennaio e la domenica di Pasqua.",
    "text": "È una delle sinagoghe più antiche ancora in piedi in Polonia. Nel 1570 l'architetto italiano Matteo Gucci la ricostruì come una piccola fortezza, con muri spessi e finestre molto alte. Durante l'occupazione tedesca fu devastata, e contro il suo muro nel 1943 furono fucilati trenta ostaggi polacchi. Dalla fine degli anni Cinquanta è un museo sulla vita degli ebrei di Cracovia.",
    "photo": "vecchia-sinagoga",
    "art": "kazimierz",
    "chapter": "vecchia-sinagoga",
    "level": "researched",
    "sources": [
+    "https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow",
     "https://krakow.travel/21-krakow-stara-synagoga",
     "https://en.wikipedia.org/wiki/Old_Synagogue_(Krak%C3%B3w)",
     "https://en.wikipedia.org/wiki/Kazimierz"
@@ -978,17 +981,18 @@
    "difficulty": 1,
    "wild": 2,
    "cost_eur": 0,
-   "cost_note": "Guardarla dalla strada è gratis.",
+   "cost_note": "Guardarla dalla strada è gratis. Il museo costa 28 złoty; il giovedì la mostra permanente è gratis.",
    "optional": false,
    "weather": false,
    "open": "light",
-   "warning": "La villa può essere chiusa per lavori, e la facciata può essere in parte coperta. Chi vuole entrare nel museo chiede prima al museo se è aperto.",
-   "text": "Tra il 1892 e il 1893 Stanisław Witkiewicz prese le case dei montanari e ne fece un'architettura nuova: tetti ripidi, legno intagliato, base di pietra. Villa Koliba fu la prima, e da lei nacque lo «stile di Zakopane». Di solito ospita un museo, ma può essere chiusa per lavori: qui si guarda dalla strada, senza contare di entrare.",
+   "warning": "Il museo è chiuso il martedì, il 24, 25 e 26 dicembre, il 1° e il 6 gennaio. Venerdì e sabato apre dalle 11 alle 19, gli altri giorni dalle 9 alle 17; si entra fino a mezz'ora prima. Per la visita si aggiunge circa un'ora: è una nostra stima.",
+   "text": "Tra il 1892 e il 1893 Stanisław Witkiewicz prese le case dei montanari e ne fece un'architettura nuova: tetti ripidi, legno intagliato, base di pietra. Villa Koliba fu la prima, e da lei nacque lo «stile di Zakopane». Qui si guarda dalla strada; dentro c'è il museo di quello stile, per chi vuole fermarsi di più.",
    "photo": "koliba",
    "art": "legno",
    "chapter": "koliba",
    "level": "researched",
    "sources": [
+    "https://muzeumtatrzanskie.pl/filie/willa-koliba-muzeum-stylu-zakopianskiego/",
     "https://en.wikipedia.org/wiki/Zakopane",
     "https://en.wikivoyage.org/wiki/Zakopane"
    ],

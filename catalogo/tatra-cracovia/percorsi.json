@@ -87,7 +87,7 @@
       },
       {
        "link": "pl-treno-wieliczka",
-       "at": "13:15",
+       "at": "13:30",
        "back": true
       },
       {
@@ -126,7 +126,7 @@
   {
    "id": "pl-cracovia-zakopane-inverno",
    "name": "Cracovia e Zakopane, tra legno e monti",
-   "text": "Tre notti a Cracovia e due a Zakopane, il paese ai piedi dei Tatra, d'inverno. Si gira in bus e a piedi, tra case di legno, un mercato di formaggi e la via del passeggio. Non ci sono sentieri di montagna: in questa stagione servono esperienza e bollettini. La neve in paese è possibile, ma nessuno può prometterla. Villa Koliba, la casa della copertina, si guarda dalla strada e può essere in parte coperta per lavori.",
+   "text": "Tre notti a Cracovia e due a Zakopane, il paese ai piedi dei Tatra, d'inverno. Si gira in bus e a piedi, tra case di legno, un mercato di formaggi e la via del passeggio. Non ci sono sentieri di montagna: in questa stagione servono esperienza e bollettini. La neve in paese è possibile, ma nessuno può prometterla. Villa Koliba, la casa della copertina, si guarda dalla strada; dentro c'è un museo, chiuso il martedì.",
    "photo": "koliba",
    "months": [
     12,
@@ -203,7 +203,7 @@
      "title": "Le case di legno di Zakopane",
      "art": "legno",
      "base": "zakopane",
-     "plan_b": "Il giorno è leggero apposta: con vento, freddo o pioggia ci si ferma al caldo in un caffè e si riparte. Villa Koliba si guarda solo da fuori: se è coperta per i lavori, si resta in via Krupówki.",
+     "plan_b": "Il giorno è leggero apposta: con vento, freddo o pioggia ci si ferma al caldo in un caffè e si riparte. Oppure si entra nel museo di Villa Koliba, che è chiuso il martedì.",
      "waiting": [
       "pl-gubalowka",
       "pl-museo-tatra",
@@ -388,7 +388,7 @@
       },
       {
        "link": "pl-treno-wieliczka",
-       "at": "13:15",
+       "at": "13:30",
        "back": true
       },
       {
@@ -418,7 +418,7 @@
      "title": "Le case di legno di Zakopane",
      "art": "cimitero",
      "base": "zakopane",
-     "plan_b": "Il giorno è leggero apposta: con vento, freddo o pioggia ci si ferma al caldo in un caffè e si riparte. Villa Koliba si guarda solo da fuori: se è coperta per i lavori, si resta in via Krupówki.",
+     "plan_b": "Il giorno è leggero apposta: con vento, freddo o pioggia ci si ferma al caldo in un caffè e si riparte. Oppure si entra nel museo di Villa Koliba, che è chiuso il martedì.",
      "waiting": [
       "pl-gubalowka",
       "pl-museo-tatra",
