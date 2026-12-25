@@ -72,7 +72,7 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 `app.js`: Programma, Mappa, Scopri, Giochi, Info. `archivio.js`: what the person does, only on their phone. `art.js`: drawings.
 
 - `loader.js` decides from the address: nothing = questions; `?v=<code>` = a created trip; `?t=albania-sud` = the example; `?privacy`; `?daniele`. `body.viaggio` = inside a trip.
-- Buttons: `data-act` and one listener. Drawing again: `resta()` keeps the focus. Sheets: `sheet()`.
+- Buttons: `data-act` and one listener. Drawing again: `resta()` keeps the focus and the open `<details>`, so nothing closes and the page does not jump: call it instead of the bare `render…()`. It gives the focus back one microtask later, after `esperimenti.js` has put the book back. A change of height only (the browser bar) does not draw the map again. Sheets: `sheet()`.
 - What people mark follows the thing, not its place in the list (`riporta()` in `viaggi.js`): stamps, missions, quiz, bingo. A thing to do comes undone when its dates or number of people change.
 - **The friend who gets the link** sees one box, once (`amicoHTML()`). Nothing is shared between phones: "Manda le mie scelte" and "Manda l'elenco agli altri" send a text.
 - **The creator** has a key in the link (`#creatore=`). "Salva il tuo link" stays at the top until they save it (`salvaLinkHTML()`), because Safari deletes what a site keeps after seven days of use without a tap on that site. Trips stay in the database.
@@ -179,7 +179,8 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 ## 17. PDF, calendar, messages
 
 - `pdf.js`, with `vendor/jspdf-4.2.1/` and its fonts, loaded only when asked (`pdfSheet()` in `app.js`). "Il viaggio in una pagina" is the page to print. On iPhone the share menu opens only right after a tap: that is why there is a button once the file is ready. To check a change, make the PDF of every destination and look at the pages.
-- `calendarExport()`: one event for each day, never the private link.
+- `calendarExport()`: one event for each day, never the private link. Lines of 75 bytes at most, folded between two letters.
+- `foglio()` in `app.js` opens the share menu of the phone; if it does not open (after a wait the phone may refuse, as in SOS after the GPS) it copies the text instead. No button stays silent.
 - The preview of a link in WhatsApp is the same for every trip (`og:` in `index.html`). **Never add `og:url` or `rel="canonical"`:** some apps would open that address and lose the code of the trip.
 
 ## 18. The look
