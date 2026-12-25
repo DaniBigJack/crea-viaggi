@@ -1,0 +1,261 @@
+{
+ "format": 2,
+ "photos": {
+  "grande-palazzo": {
+   "author": "Arian Zwegers",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/azwegers/6172950512/",
+   "w": 683,
+   "h": 1024
+  },
+  "wat-pho": {
+   "author": "Arian Zwegers",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/azwegers/6172948816/",
+   "w": 1024,
+   "h": 675
+  },
+  "wat-arun": {
+   "author": "Mark Fischer",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://www.flickr.com/photos/fischerfotos/7432784080/",
+   "w": 1024,
+   "h": 680
+  },
+  "wat-suthat": {
+   "author": "Arian Zwegers",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/azwegers/6225887767/",
+   "w": 1024,
+   "h": 768
+  },
+  "chinatown": {
+   "author": "Nicolas Lannuzel",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://www.flickr.com/photos/nlann/8216316059/",
+   "w": 1024,
+   "h": 684
+  },
+  "hua-lamphong": {
+   "author": "shankar s.",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/shankaronline/7121126563/",
+   "w": 1024,
+   "h": 768
+  },
+  "jim-thompson": {
+   "author": "shankar s.",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/shankaronline/7121106955/",
+   "w": 1024,
+   "h": 768
+  },
+  "mahathat-ayutthaya": {
+   "author": "Justin Vidamo",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/21160499@N04/7622957878/",
+   "w": 1024,
+   "h": 756
+  },
+  "si-sanphet": {
+   "author": "Arian Zwegers",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/azwegers/44381711845/",
+   "w": 1024,
+   "h": 879
+  },
+  "phra-ram": {
+   "author": "Arian Zwegers",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/azwegers/6198209671/",
+   "w": 673,
+   "h": 1024
+  },
+  "ponte-kwai": {
+   "author": "spotter_nl",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/30733371@N00/3183505622/",
+   "w": 1024,
+   "h": 768
+  },
+  "ferrovia-nam-tok": {
+   "author": "Mark Fischer",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://www.flickr.com/photos/fischerfotos/7454751004/",
+   "w": 680,
+   "h": 1024
+  },
+  "mahathat-sukhothai": {
+   "author": "Arian Zwegers",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/azwegers/45294214671/",
+   "w": 1024,
+   "h": 683
+  },
+  "wat-sa-si": {
+   "author": "Arian Zwegers",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/azwegers/31419828198/",
+   "w": 683,
+   "h": 1024
+  },
+  "si-chum": {
+   "author": "Paul Arps",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/slapers/15631576584/",
+   "w": 1024,
+   "h": 683
+  },
+  "si-satchanalai": {
+   "author": "Arian Zwegers",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/azwegers/44571718964/",
+   "w": 1024,
+   "h": 683
+  },
+  "phra-singh": {
+   "author": "Dennis Jarvis",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://www.flickr.com/photos/archer10/3714312970/",
+   "w": 1024,
+   "h": 680
+  },
+  "chedi-luang": {
+   "author": "Arian Zwegers",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/azwegers/45294216831/",
+   "w": 1024,
+   "h": 768
+  },
+  "chiang-man": {
+   "author": "Paul Arps",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/slapers/16068133747/",
+   "w": 1024,
+   "h": 683
+  },
+  "mercato-chiang-mai": {
+   "author": "Paul Arps",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/slapers/16067838199/",
+   "w": 1024,
+   "h": 683
+  },
+  "doi-suthep": {
+   "author": "Jorge Láscar",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/jlascar/49291600511/",
+   "w": 1023,
+   "h": 683
+  },
+  "tempio-bianco": {
+   "author": "Arian Zwegers",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/azwegers/30355108807/",
+   "w": 1024,
+   "h": 780
+  },
+  "tempio-blu": {
+   "author": "Edgardo W. Olivera",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/ewolivera/35954272111/",
+   "w": 1024,
+   "h": 855
+  },
+  "hua-hin": {
+   "author": "Thanate Tan",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/thanate_tan/29746515871/",
+   "w": 1023,
+   "h": 685
+  },
+  "ao-nang": {
+   "author": "Fabio Achilli",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/travelourplanet/6218111943/",
+   "w": 1024,
+   "h": 768
+  },
+  "railay": {
+   "author": "Fabio Achilli",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/travelourplanet/6218177231/",
+   "w": 1024,
+   "h": 768
+  },
+  "phra-nang": {
+   "author": "Mark Fischer",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://www.flickr.com/photos/fischerfotos/7448089582/",
+   "w": 1024,
+   "h": 680
+  },
+  "grotta-tigre": {
+   "author": "Curtis Foreman",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/flashpackinglife/2413484792/",
+   "w": 1024,
+   "h": 768
+  },
+  "krabi-fiume": {
+   "author": "Paul Arps",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/slapers/16252131911/",
+   "w": 1024,
+   "h": 683
+  },
+  "phra-ae": {
+   "author": "Fabio Achilli",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/travelourplanet/53287318591/",
+   "w": 1024,
+   "h": 768
+  },
+  "klong-dao": {
+   "author": "Fabio Achilli",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/travelourplanet/53287703919/",
+   "w": 1024,
+   "h": 768
+  },
+  "lanta-old-town": {
+   "author": "ironypoisoning",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://www.flickr.com/photos/ironypoisoning/33229374254/",
+   "w": 1024,
+   "h": 683
+  }
+ }
+}

@@ -1,0 +1,374 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "th-jim-thompson",
+   "destination": "thailandia",
+   "base": "bangkok",
+   "name": "La casa di Jim Thompson",
+   "category": "citta",
+   "ll": [
+    13.7492,
+    100.5283
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Prezzo e orari non letti: il sito ufficiale non era raggiungibile.",
+   "optional": false,
+   "weather": false,
+   "text": "Case di legno antiche rimontate in un giardino da un americano che fece conoscere la seta thailandese.",
+   "photo": "jim-thompson",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Bangkok"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-si-satchanalai",
+   "destination": "thailandia",
+   "base": "sukhothai",
+   "name": "Si Satchanalai, le rovine silenziose",
+   "category": "rovine",
+   "ll": [
+    17.4301,
+    99.7862
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Prezzo non letto, e nemmeno il prezzo e gli orari dell'autobus per andarci.",
+   "optional": false,
+   "weather": false,
+   "text": "Una seconda città antica a circa 57 km da Sukhothai, sul fiume, con elefanti di pietra e quasi nessuno.",
+   "photo": "si-satchanalai",
+   "level": "researched",
+   "sources": [
+    "https://www.roughguides.com/thailand/central-plains/sukhothai/",
+    "https://whc.unesco.org/en/list/574"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-cimitero-don-rak",
+   "destination": "thailandia",
+   "base": "kanchanaburi",
+   "name": "Il cimitero di guerra Don Rak",
+   "category": "storia",
+   "ll": [
+    14.0317,
+    99.5257
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 0.7,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": false,
+   "text": "Quasi 7.000 tombe di prigionieri di guerra, vicino alla stazione.",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/asie/thailande/plaine-centrale/kanchanaburi"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-centro-ferrovia",
+   "destination": "thailandia",
+   "base": "kanchanaburi",
+   "name": "Il museo della ferrovia tra Thailandia e Birmania",
+   "category": "storia",
+   "ll": [
+    14.0322,
+    99.525
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Manca una foto con licenza libera. Prezzo e orari non letti.",
+   "optional": false,
+   "weather": false,
+   "text": "Il Thailand-Burma Railway Centre racconta la ferrovia e la vita dei prigionieri.",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/asie/thailande/plaine-centrale/kanchanaburi"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-erawan",
+   "destination": "thailandia",
+   "base": "kanchanaburi",
+   "name": "Le cascate di Erawan",
+   "category": "mare",
+   "ll": [
+    14.3687,
+    99.144
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 4,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Manca una foto con licenza libera. Biglietto e autobus non letti su una pagina ufficiale.",
+   "optional": false,
+   "weather": false,
+   "text": "Sette salti d'acqua verde in un bosco, a 65 km dalla città.",
+   "level": "researched",
+   "sources": [
+    "https://www.thainationalparks.com/erawan-national-park",
+    "https://www.routard.com/fr/guide/asie/thailande/plaine-centrale/kanchanaburi"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-chaiwatthanaram",
+   "destination": "thailandia",
+   "base": "ayutthaya",
+   "name": "Il Wat Chaiwatthanaram sul fiume",
+   "category": "rovine",
+   "ll": [
+    14.343,
+    100.5419
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": false,
+   "text": "Un tempio con una torre alta e otto più piccole, sulla riva, bello al tramonto.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Ayutthaya"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-yai-chai-mongkhon",
+   "destination": "thailandia",
+   "base": "ayutthaya",
+   "name": "Il Wat Yai Chai Mongkhon",
+   "category": "templi",
+   "ll": [
+    14.3455,
+    100.5924
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": false,
+   "text": "Una grande torre circondata da file di Buddha vestiti di arancione.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Ayutthaya"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-bang-pa-in",
+   "destination": "thailandia",
+   "base": "ayutthaya",
+   "name": "Il palazzo estivo di Bang Pa-In",
+   "category": "citta",
+   "ll": [
+    14.2324,
+    100.5793
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Manca una foto con licenza libera. Prezzo non letto.",
+   "optional": false,
+   "weather": false,
+   "text": "Padiglioni reali sull'acqua, tra Bangkok e Ayutthaya.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Ayutthaya"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-museo-sukhothai",
+   "destination": "thailandia",
+   "base": "sukhothai",
+   "name": "Il museo Ramkhamhaeng",
+   "category": "storia",
+   "ll": [
+    17.0178,
+    99.7077
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": false,
+   "text": "Statue e ceramiche trovate nel parco, all'ingresso della zona centrale.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Sukhothai"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-casa-nera",
+   "destination": "thailandia",
+   "base": "chiang-rai",
+   "name": "Baan Dam, la Casa Nera",
+   "category": "citta",
+   "ll": [
+    19.9921,
+    99.8607
+   ],
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Manca una foto con licenza libera. Il prezzo letto, 80 baht, è vecchio.",
+   "optional": false,
+   "weather": false,
+   "text": "Molte case scure di un artista, piene di legno, corna e pelli.",
+   "level": "researched",
+   "sources": [
+    "https://www.cktravels.com/top-things-to-do-chiang-rai-northern-thailand/",
+    "https://www.routard.com/fr/guide/asie/thailande/nord-montagneux/chiang-rai"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-khao-takiab",
+   "destination": "thailandia",
+   "base": "hua-hin",
+   "name": "La collina di Khao Takiab",
+   "category": "mare",
+   "ll": [
+    12.515,
+    99.98
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": false,
+   "text": "Un tempio e un grande Buddha in piedi alla fine della spiaggia.",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/asie/thailande/golfe-de-thailande/hua-hin"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-parco-lanta",
+   "destination": "thailandia",
+   "base": "lanta",
+   "name": "Il parco nazionale di Mu Ko Lanta",
+   "category": "mare",
+   "ll": [
+    7.468,
+    99.098
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Manca una foto con licenza libera. 200 baht secondo una guida (giugno 2026).",
+   "optional": false,
+   "weather": false,
+   "text": "Un faro tra due spiagge, macachi e un sentiero nel bosco di 1,7 km.",
+   "level": "researched",
+   "sources": [
+    "https://www.thainationalparks.com/mu-ko-lanta-national-park"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ]
+}

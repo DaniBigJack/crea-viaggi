@@ -1,0 +1,423 @@
+{
+ "format": 2,
+ "links": [
+  {
+   "id": "th-treno-aeroporto",
+   "by": "train",
+   "from": "BKK",
+   "to": "bangkok",
+   "both_ways": true,
+   "hours": 1.2,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 2.2,
+   "text": "Tra l'aeroporto e la città c'è l'Airport Rail Link, un treno circa ogni 15 minuti. Si cambia a Makkasan, a 22 minuti dall'aeroporto: lì accanto c'è la metropolitana blu, che ferma a Hua Lamphong e a Chinatown.",
+   "cost_note": "35 baht il treno dell'aeroporto. Per la metropolitana contiamo circa 45 baht, il prezzo di un tragitto lungo.",
+   "warning": "Dopo mezzanotte e prima delle 6 il treno non passa: si prende un taxi ufficiale alla fila, con il tassametro.",
+   "runs": [
+    "06:00",
+    "23:30"
+   ],
+   "sources": [
+    "https://www.seat61.com/Thailand.htm"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-treno-ayutthaya",
+   "by": "train",
+   "from": "bangkok",
+   "to": "ayutthaya",
+   "both_ways": true,
+   "hours": 2.3,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 0.6,
+   "text": "Il treno lento parte e arriva a Hua Lamphong, la vecchia stazione in centro. Finestrini aperti, ventilatori e risaie: è metà del divertimento. Il posto non si prenota, il biglietto si compra in stazione. Ad Ayutthaya si passa il fiume in tuk-tuk o con un piccolo traghetto da pochi baht.",
+   "cost_note": "20 baht in terza classe.",
+   "warning": "Da Bangkok ci sono treni alle 10:15, 11:15, 12:00 e 12:55; da Ayutthaya alle 9:00, 9:41, 10:11, 11:55 e 12:52, poi quasi niente fino a sera. Il 15 marzo 2027 cambia l'orario delle ferrovie, e quello nuovo di questi treni non l'abbiamo letto: si controlla prima di partire. I treni lenti possono fare tardi.",
+   "sources": [
+    "https://www.seat61.com/Thailand.htm",
+    "https://en.wikivoyage.org/wiki/Ayutthaya"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-treno-kanchanaburi",
+   "by": "train",
+   "from": "bangkok",
+   "to": "kanchanaburi",
+   "both_ways": true,
+   "hours": 3.7,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 2.8,
+   "text": "È un treno semplice, solo terza classe, con i finestrini aperti. Il posto non si prenota. Fino al 14 marzo 2027 a Bangkok parte e arriva a Thonburi, sull'altra riva del fiume: è a nove minuti a piedi dalla metropolitana blu Bang Khun Non. Dal 15 marzo 2027 Thonburi chiude per lavori, e il treno usa la stazione di Bang Sue, anche lei sulla metropolitana blu: da Hua Lamphong ci vogliono circa 50 minuti.",
+   "cost_note": "100 baht per gli stranieri. La metropolitana o il taxi fino alla stazione sono a parte.",
+   "warning": "Fino al 14 marzo 2027: da Thonburi alle 7:45 e alle 13:55, da Kanchanaburi alle 7:05 e alle 14:43. Dal 15 marzo 2027: da Bang Sue alle 7:55 e alle 13:30, da Kanchanaburi alle 7:05 e alle 15:13. Sono solo due treni al giorno: orario e stazione si controllano prima di partire.",
+   "sources": [
+    "https://www.seat61.com/bridge-on-the-river-kwai.htm"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-treno-nam-tok",
+   "by": "train",
+   "from": "kanchanaburi",
+   "to": "th-ferrovia-nam-tok",
+   "both_ways": true,
+   "hours": 1.7,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 2.8,
+   "text": "Il tratto più bello della linea: il ponte, i campi, il fiume e il viadotto di Wampo.",
+   "cost_note": "100 baht a tratta per gli stranieri.",
+   "warning": "Fino al 14 marzo 2027: da Kanchanaburi alle 10:32, arrivo alle 12:05; ritorno alle 13:00 o alle 15:30. Dal 15 marzo 2027: alle 10:46, arrivo alle 12:25; ritorno alle 13:30 o alle 15:30. Si controlla prima di partire.",
+   "sources": [
+    "https://www.seat61.com/bridge-on-the-river-kwai.htm"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-treno-hua-hin",
+   "by": "train",
+   "from": "bangkok",
+   "to": "hua-hin",
+   "both_ways": true,
+   "hours": 4.2,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 11.3,
+   "text": "Il treno veloce ha l'aria condizionata e il posto prenotato. Parte dalla stazione nuova di Bangkok, Krung Thep Aphiwat: da Hua Lamphong ci vogliono circa 50 minuti in metropolitana, con un cambio a Tha Phra. La mattina presto è più comodo un taxi, circa 25 minuti e 130 baht. A Hua Hin la stazione nuova è accanto a quella vecchia. C'è anche un treno lento da Hua Lamphong, che costa 94 baht.",
+   "cost_note": "410 baht con il posto prenotato.",
+   "warning": "Fino al 14 marzo 2027: andata alle 7:30, arrivo alle 10:31; ritorno alle 14:36, arrivo alle 18:05. Dal 15 marzo 2027: andata alle 7:30, arrivo alle 10:56; ritorno alle 14:15, arrivo alle 17:30. Si controlla prima di partire. I biglietti sono in vendita da 30 giorni prima: nei giorni di festa finiscono presto.",
+   "book_ahead": true,
+   "sources": [
+    "https://www.seat61.com/Thailand.htm"
+   ],
+   "checked_at": "2026-12-25",
+   "book_opens_days": 30
+  },
+  {
+   "id": "th-treno-bus-sukhothai",
+   "by": "train",
+   "from": "ayutthaya",
+   "to": "sukhothai",
+   "both_ways": false,
+   "hours": 7,
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "weather": false,
+   "cost_eur": 19.0,
+   "text": "Il treno della mattina, con l'aria condizionata, va da Ayutthaya a Phitsanulok in quattro ore o poco più. Un tuk-tuk porta alla stazione degli autobus, e da lì l'autobus per Sukhothai impiega circa un'ora. Dalla città nuova un songthaew blu, un pulmino aperto, arriva davanti al parco. Ci sono anche minivan diretti per Old Sukhothai: si chiede in stazione.",
+   "cost_note": "Il prezzo del treno per questo pezzo non l'abbiamo letto: contiamo quello del viaggio intero da Bangkok a Chiang Mai, 558 baht, quindi si spende di meno. Autobus, tuk-tuk e pulmino circa 130 baht.",
+   "warning": "Fino al 14 marzo 2027: il treno 7 passa da Ayutthaya alle 8:23 e arriva a Phitsanulok alle 11:58. Dal 15 marzo 2027: passa alle 7:56 e arriva alle 12:36. Si controlla prima di partire. L'ultimo autobus per Sukhothai parte tra le 18:00 e le 19:00: con questo treno c'è tempo.",
+   "book_ahead": true,
+   "sources": [
+    "https://www.seat61.com/Thailand.htm",
+    "https://en.wikivoyage.org/wiki/Sukhothai"
+   ],
+   "checked_at": "2026-12-25",
+   "book_opens_days": 30
+  },
+  {
+   "id": "th-bus-sukhothai-chiang-mai",
+   "by": "bus",
+   "from": "sukhothai",
+   "to": "chiang-mai",
+   "both_ways": true,
+   "hours": 6.5,
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "weather": false,
+   "cost_eur": 9.6,
+   "text": "L'autobus parte dalla stazione di New Sukhothai, a cui si arriva dal parco con il songthaew blu. Il viaggio dura da quattro a cinque ore e mezza, secondo quante fermate fa. Il biglietto si compra in stazione, meglio il giorno prima.",
+   "cost_note": "Contiamo 350 baht: i prezzi letti vanno da 195 a 350, e non sono ufficiali.",
+   "warning": "Gli orari di quest'anno non li abbiamo letti su una pagina ufficiale. Si chiedono in stazione, o all'albergo, appena si arriva a Sukhothai.",
+   "book_ahead": true,
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Sukhothai"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-songthaew-doi-suthep",
+   "by": "bus",
+   "from": "chiang-mai",
+   "to": "th-doi-suthep",
+   "both_ways": true,
+   "hours": 1,
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "weather": false,
+   "cost_eur": 1.7,
+   "text": "Il songthaew è un furgoncino rosso con due panche. Parte dal mercato Chang Phueak, davanti alla porta nord, quando ci sono circa dieci persone. La strada sale tra le curve per meno di quaranta minuti.",
+   "cost_note": "60 baht a persona a tratta. Se non si vuole aspettare si paga per i posti vuoti.",
+   "warning": "Chi soffre il mal di macchina si siede vicino alla porta. Non ha un orario: per il ritorno si aspettano gli altri passeggeri.",
+   "sources": [
+    "https://www.thainationalparks.com/doi-suthep-pui-national-park/get-there"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-bus-chiang-rai",
+   "by": "bus",
+   "from": "chiang-mai",
+   "to": "chiang-rai",
+   "both_ways": true,
+   "hours": 4.3,
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "weather": false,
+   "cost_eur": 6.9,
+   "text": "Gli autobus Greenbus collegano il Terminal 3 di Chiang Mai, detto Arcade, e il Terminal 1 di Chiang Rai, in centro. Sono circa 180 km. Il posto si prenota online, anche settimane prima.",
+   "cost_note": "Contiamo 250 baht, il prezzo di una guida di qualche anno fa: può essere un po' di più.",
+   "warning": "Il viaggio dura tra tre e quattro ore. Gli orari si guardano sul sito di Greenbus.",
+   "book_ahead": true,
+   "operator": "Greenbus",
+   "sources": [
+    "https://web.greenbusthailand.com/en/news/43",
+    "https://www.cktravels.com/chiang-rai-itinerary/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-bus-tempio-bianco",
+   "by": "bus",
+   "from": "chiang-rai",
+   "to": "th-tempio-bianco",
+   "both_ways": true,
+   "hours": 0.6,
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "weather": false,
+   "cost_eur": 0.6,
+   "text": "Un autobus di linea collega in circa mezz'ora il Terminal 1, in centro, e la strada vicino al tempio. All'andata si dice «White Temple» all'autista.",
+   "cost_note": "20 baht, in contanti.",
+   "warning": "Passa circa ogni venti minuti secondo una guida. Per l'ultimo del pomeriggio si chiede all'autista.",
+   "sources": [
+    "https://www.cktravels.com/white-temple-chiang-rai-thailand/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-notte-chiang-mai-bangkok",
+   "by": "train",
+   "from": "chiang-mai",
+   "to": "bangkok",
+   "both_ways": false,
+   "hours": 13.5,
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "weather": false,
+   "cost_eur": 28.6,
+   "text": "Il treno con le cuccette. Verso sera i sedili diventano letti, con lenzuola pulite e una tenda. La mattina si arriva alla stazione nuova di Bangkok, Krung Thep Aphiwat: con la metropolitana blu si è a Hua Lamphong in circa 50 minuti, con un cambio a Tha Phra.",
+   "cost_note": "1.038 baht la cuccetta bassa di seconda classe, più larga. Quella alta costa 938.",
+   "warning": "Parte alle 18:20 e arriva alle 6:30, anche con l'orario nuovo del 15 marzo 2027. Si controlla prima di partire. Può arrivare con una o due ore di ritardo: per questo il volo non è mai lo stesso giorno. A Capodanno le cuccette finiscono settimane prima.",
+   "overnight": true,
+   "book_ahead": true,
+   "sources": [
+    "https://www.seat61.com/Thailand.htm"
+   ],
+   "checked_at": "2026-12-25",
+   "book_opens_days": 180
+  },
+  {
+   "id": "th-notte-bangkok-surat",
+   "by": "train",
+   "from": "bangkok",
+   "to": "surat-thani",
+   "both_ways": false,
+   "hours": 11.5,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 27.7,
+   "text": "Il treno di notte per il sud, con le cuccette. Da Hua Lamphong alla stazione nuova di Bangkok, Krung Thep Aphiwat, ci vogliono circa 50 minuti in tutto: metropolitana blu fino a Bang Sue, con un cambio a Tha Phra. Ci si sveglia nel sud, tra le palme.",
+   "cost_note": "1.004 baht la cuccetta bassa di seconda classe. Quella alta costa 904.",
+   "warning": "Fino al 14 marzo 2027: parte alle 19:50 e arriva alle 6:23. Dal 15 marzo 2027: parte alle 19:30 e arriva alle 6:00. Si controlla prima di partire. Spesso arriva un po' dopo. A Capodanno le cuccette finiscono settimane prima.",
+   "overnight": true,
+   "book_ahead": true,
+   "sources": [
+    "https://www.seat61.com/Thailand.htm"
+   ],
+   "checked_at": "2026-12-25",
+   "book_opens_days": 180
+  },
+  {
+   "id": "th-van-surat-ao-nang",
+   "by": "bus",
+   "from": "surat-thani",
+   "to": "ao-nang",
+   "both_ways": false,
+   "hours": 4.5,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 9.6,
+   "text": "Il minivan di Phantip va da Surat Thani a Krabi in tre ore. Il primo parte alle 9:00: prima si fa colazione. Da Krabi ad Ao Nang si continua con un songthaew o un taxi.",
+   "cost_note": "290 baht il minivan. Per il pezzo fino ad Ao Nang contiamo 60 baht con il songthaew: un prezzo non confermato. Il passaggio in stazione e i bagagli grandi possono costare qualcosa in più.",
+   "warning": "Partenze alle 9:00, 10:30, 12:00, 13:30, 15:00 e 16:30, dall'ufficio di Phantip in città, a 14 km dalla stazione. Sul sito di Phantip c'è anche la partenza dalla stazione: quando si prenota si sceglie quella, o si chiede se passano a prendere lì.",
+   "book_ahead": true,
+   "operator": "Phantip",
+   "sources": [
+    "https://www.seat61.com/Thailand.htm"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-barca-railay",
+   "by": "boat",
+   "from": "ao-nang",
+   "to": "th-railay",
+   "both_ways": true,
+   "hours": 0.6,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": true,
+   "cost_eur": 2.8,
+   "text": "Le barche di legno dalla coda lunga vanno avanti e indietro tra la spiaggia di Ao Nang e Railay, e partono appena ci sono abbastanza persone. Il biglietto si compra al botteghino. In un quarto d'ora si gira dietro le rocce, e si sale e si scende con i piedi nell'acqua.",
+   "cost_note": "100 baht a tratta secondo una guida del 2024.",
+   "warning": "Vanno dalle 8:00 alle 18:00: per tornare con calma si parte prima delle 17. Con mare mosso si resta a terra. Con la bassa marea, o con il mare incerto, possono partire da un'altra baia: si chiede al botteghino. Si chiede il giubbotto di salvataggio e non si sale su una barca troppo piena.",
+   "sources": [
+    "https://www.cktravels.com/krabi-ao-nang-to-railay-beach-longtail-boat/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-van-lanta",
+   "by": "bus",
+   "from": "ao-nang",
+   "to": "lanta",
+   "both_ways": false,
+   "hours": 4.5,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 18.8,
+   "text": "Da Ao Nang si va a Krabi, e da lì il minivan arriva sull'isola. Al traghetto i passeggeri scendono, comprano il biglietto a un botteghino e salgono a piedi. Poi si torna sul proprio minivan, che lascia i viaggiatori vicino alle spiagge.",
+   "cost_note": "Contiamo 600 baht: i prezzi letti per il minivan vanno da 380 a 800. Più 23 baht per il traghetto e 60 baht fino a Krabi, prezzo non confermato.",
+   "warning": "I minivan partono da Krabi ogni mezz'ora circa, dalle 7:00 alle 16:30. Il viaggio dura da due a tre ore, di più quando c'è coda al traghetto. Prima di scendere si guarda la targa del minivan, perché ce ne sono tanti uguali. Se è bagnato, la rampa del traghetto scivola.",
+   "book_ahead": true,
+   "sources": [
+    "https://amazinglanta.com/krabi-klong-jilad-pier-to-koh-lanta-speedboat-ferry-transfer/",
+    "https://amazinglanta.com/koh-lanta-ferry-new-procedures/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-van-lanta-surat",
+   "by": "bus",
+   "from": "lanta",
+   "to": "surat-thani",
+   "both_ways": false,
+   "hours": 7.5,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 25.2,
+   "text": "Due minivan nello stesso giorno: la mattina da Lanta a Krabi, con il traghetto da fare a piedi, e poi quello di Phantip fino a Surat Thani. La stazione è a 14 km dalla città: si chiede di scendere lì. Prima del treno resta il tempo per cenare.",
+   "cost_note": "Contiamo 600 baht fino a Krabi (da 380 a 800), 23 per il traghetto e 290 fino a Surat Thani.",
+   "warning": "Da Lanta si parte alle 8:30 al più tardi; da Krabi si prende il minivan delle 12:00 o quello delle 13:30. Quello delle 15:00 è troppo tardi per questo treno.",
+   "book_ahead": true,
+   "sources": [
+    "https://amazinglanta.com/krabi-klong-jilad-pier-to-koh-lanta-speedboat-ferry-transfer/",
+    "https://www.seat61.com/Thailand.htm"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "th-notte-surat-bangkok",
+   "by": "train",
+   "from": "surat-thani",
+   "to": "bangkok",
+   "both_ways": false,
+   "hours": 11.5,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 27.7,
+   "text": "Il treno di notte verso nord, con le cuccette. La mattina si arriva alla stazione nuova di Bangkok, Krung Thep Aphiwat: con la metropolitana blu si è a Hua Lamphong in circa 50 minuti, con un cambio a Tha Phra.",
+   "cost_note": "1.004 baht la cuccetta bassa di seconda classe. Quella alta costa 904.",
+   "warning": "Fino al 14 marzo 2027: parte alle 19:31 e arriva alle 6:10; gli altri sono alle 20:23 e alle 20:55. Dal 15 marzo 2027: parte alle 19:29 e arriva alle 6:05; gli altri sono alle 20:04 e alle 21:10. Si controlla prima di partire. Può arrivare tardi: per questo il volo è il giorno dopo.",
+   "overnight": true,
+   "book_ahead": true,
+   "sources": [
+    "https://www.seat61.com/Thailand.htm"
+   ],
+   "checked_at": "2026-12-25",
+   "book_opens_days": 180
+  }
+ ]
+}
