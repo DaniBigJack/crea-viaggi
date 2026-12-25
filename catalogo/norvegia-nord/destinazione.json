@@ -417,17 +417,6 @@
       ],
       "checked_at": "2026-12-24"
     },
-    "bed": {
-      "eur": [
-        149,
-        171
-      ],
-      "sources": [
-        "https://www.nhoreiseliv.no/contentassets/cf0f3167a250470480a581f4eea6936e/hotelloversikten-1.-halvarsrapport-2026.pdf",
-        "https://staynorge.com/blogg/grand-hotel-andalsnes-guide/"
-      ],
-      "checked_at": "2026-12-24"
-    },
     "local": {
       "eur": 13,
       "sources": [
@@ -487,7 +476,7 @@
         7,
         8
       ],
-      "text": "Le Lofoten hanno pochi letti e molti visitatori: alloggi e auto si prenotano con mesi di anticipo. A metà giugno la maratona riempie Tromsø."
+      "text": "Le Lofoten hanno pochi letti e molti visitatori: alloggi e auto si prenotano il prima possibile. A metà giugno la maratona riempie Tromsø."
     },
     {
       "months": [
@@ -512,7 +501,7 @@
         3,
         4
       ],
-      "text": "In centro a Tromsø i marciapiedi sono spesso ghiacciati: i ramponcini da scarpe si comprano in città. Fuori dai percorsi battuti c'è pericolo di valanghe."
+      "text": "In centro a Tromsø i marciapiedi sono spesso ghiacciati: servono suole che tengono bene o i ramponcini da scarpe. Fuori dai percorsi battuti c'è pericolo di valanghe."
     },
     {
       "months": [

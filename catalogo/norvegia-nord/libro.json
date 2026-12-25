@@ -113,19 +113,19 @@
   "chapters": {
     "svolvaer": {
       "t": "Il porto tra le montagne",
-      "s": "A Svolvær le montagne cominciano dove finiscono le case. Da qui partono i battelli per il Trollfjord e per vedere gli uccelli di mare, e qui arrivano le navi della costa. In mezzo al paese c'è un piccolo parco di sculture, sempre aperto, con una copia in miniatura della «capra», la roccia a due punte che si vede sopra i tetti.",
+      "s": "A Svolvær le montagne cominciano dove finiscono le case. Da qui partono i battelli per il Trollfjord e per vedere gli uccelli di mare, e qui arrivano le navi della costa. In mezzo al paese c'è un piccolo parco di sculture, sempre aperto, con una copia in miniatura della famosa «capra» di Svolvær, la roccia che tutti qui conoscono.",
       "f": "Con 4.500 abitanti è il paese più grande delle Lofoten: tutto si raggiunge a piedi.",
       "checked": true
     },
     "trollfjord": {
       "t": "La nave che gira su se stessa",
-      "s": "Il Trollfjord è così stretto che, quando ci entra una nave della linea costiera, tutti salgono sul ponte a guardare. Arrivata in fondo non può fare una curva: quasi tutte devono girare in tre manovre, come un'auto in un vicolo. Sopra la testa ci sono solo roccia, cascate e cielo.",
+      "s": "Il Trollfjord è così stretto che, quando ci entra una nave della linea costiera non può fare una curva normale. Quasi tutte devono girare in tre manovre, come un'auto in un vicolo. Solo le navi più nuove se la cavano meglio.",
       "f": "In primavera la navigazione è vietata, perché dalle pareti possono cadere sassi.",
       "checked": true
     },
     "kabelvag": {
       "t": "La città scomparsa",
-      "s": "Mille anni fa, poco lontano da qui, c'era Vágar: la prima città del nord della Norvegia. Viveva di merluzzo. Ogni inverno arrivavano barche da tutta la costa, e il pesce seccato al vento partiva verso il sud dell'Europa. Verso il 1400 la città si svuotò; restarono il villaggio, la chiesa e la pesca.",
+      "s": "Mille anni fa, poco lontano da qui, c'era Vágar: la prima città del nord della Norvegia. Viveva di merluzzo. Ogni inverno arrivavano barche da tutta la costa, e il pesce seccato al vento partiva verso il sud dell'Europa. Verso il 1400, tra la peste e i mercanti di Bergen che presero il commercio, perse la sua importanza. Restò la pesca.",
       "f": "Secondo le saghe, a Vágar c'era una specie di città già diversi secoli prima del re Øystein, che nel XII secolo vi fece costruire una chiesa e un ostello per i pescatori.",
       "checked": true
     },
@@ -161,8 +161,8 @@
     },
     "hamnoy": {
       "t": "Case con i piedi nell'acqua",
-      "s": "Le rorbu sono le casette dei pescatori: legno, colore rosso e pali piantati tra gli scogli. Servivano a chi arrivava per la stagione del merluzzo, con la barca legata sotto casa. Oggi in molte dormono i viaggiatori, e al mattino si sentono ancora i gabbiani e l'acqua sotto il pavimento.",
-      "f": "Negli inverni di pesca, dopo la stagione, tonnellate di merluzzo restano appese a seccare sulle rastrelliere di legno.",
+      "s": "Le rorbu sono le casette dei pescatori: legno, colore rosso e pali piantati tra gli scogli. Ogni inverno migliaia di uomini arrivavano da tutta la costa per il merluzzo. Oggi in molte rorbu dormono i viaggiatori.",
+      "f": "A fine primavera migliaia di tonnellate di merluzzo restano appese a seccare sulle rastrelliere di legno.",
       "checked": true
     },
     "reine": {
@@ -172,15 +172,15 @@
       "checked": true
     },
     "aa": {
-      "t": "La fine dell'alfabeto",
-      "s": "La Å è l'ultima lettera dell'alfabeto norvegese, e il villaggio di Å è l'ultimo della strada. Il nome vuol dire semplicemente «ruscello». Dopo le ultime case ci sono solo un lago, le montagne e il mare, dove due volte al giorno si forma una corrente fortissima: il Moskstraumen, il Maelstrom dei romanzi.",
+      "t": "Il nome più corto",
+      "s": "Una sola lettera, e il nome è finito. Å è l'ultimo villaggio della strada delle Lofoten, e il suo nome vuol dire semplicemente «ruscello». Dopo le ultime case ci sono solo un lago, le montagne e il mare, dove due volte al giorno si forma una corrente fortissima: il Moskstraumen, il Maelstrom dei romanzi.",
       "f": "Un mercante veneziano, Pietro Querini, naufragò su queste isole nel 1432. Restò tre mesi con i pescatori e si dice che portò lo stoccafisso in Italia.",
       "checked": true
     },
     "trondenes": {
       "t": "La pietra più a nord",
       "s": "Sulla penisola di Trondenes c'erano chiese di legno già nel 1100. Quella di pietra, bianca con il tetto rosso, fu finita verso il 1440 ed è l'edificio medievale più a nord del mondo ancora in piedi. Prima ancora, qui comandavano i capi vichinghi.",
-      "f": "Dal centro di Harstad ci si arriva anche a piedi, in circa tre quarti d'ora, lungo il mare.",
+      "f": "Un sentiero lungo il mare unisce Trondenes ad Harstad: è una passeggiata tranquilla.",
       "checked": true
     },
     "harstad-porto": {
@@ -191,13 +191,13 @@
     },
     "ersfjord": {
       "t": "La toilette d'oro",
-      "s": "In fondo all'Ersfjord ci sono sabbia bianca, montagne appuntite e, dal 2014, un triangolo dorato in mezzo all'erba. Non è un monumento: è il bagno pubblico. È diventato così famoso che la gente si ferma a fotografare prima lui e poi la spiaggia.",
+      "s": "In fondo all'Ersfjord ci sono sabbia bianca, montagne appuntite e, dal 2014, un triangolo dorato. Non è un monumento: è il bagno pubblico. È diventato così famoso che la gente si ferma a fotografare prima lui e poi la spiaggia.",
       "f": "Dal 2026 c'è anche un nuovo edificio, che ricorda i vecchi magazzini sul mare, con un chiosco.",
       "checked": true
     },
     "husoy": {
       "t": "L'isola delle case",
-      "s": "Il nome Husøy vuol dire «isola delle case», ed è proprio così: un'isoletta piatta coperta di tetti, in mezzo a un fiordo di montagne. La gente vive di pesca e il vento qui non scherza. In cima agli scogli c'è un piccolo faro bianco e rosso.",
+      "s": "Il nome Husøy vuol dire «isola delle case», ed è proprio così: un'isoletta piatta coperta di tetti, in mezzo a un fiordo di montagne. Al caffè del villaggio si mangia la torta di Kvæfjord, con meringa e crema.",
       "f": "L'isola di Senja è la seconda più grande della Norvegia, senza contare le Svalbard. In lingua sami si chiama Sážžá.",
       "checked": true
     },
@@ -227,25 +227,25 @@
     },
     "polaria": {
       "t": "Le foche dal lungo baffo",
-      "s": "Visto da fuori, Polaria sembra una fila di lastroni di ghiaccio spinti dal mare sulla riva. Dentro nuotano le foche barbate, che hanno baffi folti e un'aria da nonni curiosi. Gli addestratori giocano con loro anche per tenerle sveglie e in salute.",
+      "s": "Visto da fuori, Polaria sembra una fila di lastroni di ghiaccio spinti dal mare sulla riva. Dentro nuotano le foche barbate, con i loro baffi lunghi. Gli esercizi con gli addestratori servono anche a tenerle attive e in salute.",
       "f": "Nel 2025 ci sono entrate 167.000 persone: più del doppio degli abitanti di Tromsø.",
       "checked": true
     },
     "storgata": {
       "t": "La Parigi del Nord",
-      "s": "I primi viaggiatori che arrivavano a Tromsø si aspettavano capanne e orsi. Trovarono invece gente che parlava francese, vestita alla moda e informata su tutto. Così la chiamarono «la Parigi del Nord». Storgata, la via principale, conserva le sue case di legno e una cattedrale del 1861.",
+      "s": "I primi viaggiatori che arrivavano a Tromsø non pensavano di trovare gente che mangiava con coltello e forchetta. Trovarono invece gente che parlava francese, vestita alla moda e informata su tutto. Così la chiamarono «la Parigi del Nord». Storgata, la via principale, conserva le sue case di legno e una cattedrale del 1861.",
       "f": "Nel 1940, per qualche settimana, Tromsø fu la capitale della Norvegia libera.",
       "checked": true
     },
     "aurora": {
       "t": "Le luci che non hanno orario",
-      "s": "L'aurora nasce quando le particelle del sole incontrano l'aria, molto in alto. Non ha orari e non accetta prenotazioni: qualche volta riempie il cielo di verde, qualche volta resta un velo pallido, qualche volta non viene. Per questo le guide guardano le nuvole e cambiano strada all'ultimo momento.",
-      "f": "La fotocamera vede più verde dei nostri occhi: è normale, non è un trucco.",
+      "s": "L'aurora non accetta prenotazioni. A Tromsø si vede di solito tra le sei di sera e mezzanotte, ma solo se è buio e se le nuvole lo permettono. Qualche volta non viene. Per questo le guide guardano le nuvole e cambiano strada all'ultimo momento.",
+      "f": "Dicembre, gennaio, febbraio e marzo sono i mesi migliori: in autunno ci sono spesso più nuvole.",
       "checked": true
     },
     "orto-botanico": {
       "t": "Papaveri azzurri",
-      "s": "A Tromsø, dove la neve resta fino a maggio, cresce uno dei fiori più rari da vedere: il papavero azzurro dell'Himalaya. Le estati fresche gli piacciono. Nel giardino ci sono anche piante della Cina, delle montagne artiche e quelle che un tempo si usavano per le medicine e per le magie.",
+      "s": "A Tromsø, dove di solito la neve è alta da dicembre a maggio, cresce il papavero azzurro dell'Himalaya. Nel giardino ci sono anche rododendri della Cina, piante di montagna e un piccolo stagno.",
       "f": "È il giardino botanico più a nord del mondo, e non ha cancelli: è aperto giorno e notte.",
       "checked": true
     }

@@ -108,7 +108,7 @@
         "Merluzzo"
       ],
       "a": 1,
-      "x": "Ruscello. È anche l'ultima lettera dell'alfabeto norvegese.",
+      "x": "Ruscello: un nome lungo una lettera sola.",
       "block": "no-aa"
     },
     {
@@ -240,7 +240,7 @@
     },
     {
       "block": null,
-      "text": "In inverno a Tromsø il sole resta sotto l'orizzonte per settimane, ma verso mezzogiorno il cielo diventa azzurro e rosa."
+      "text": "In inverno a Tromsø il sole resta sotto l'orizzonte per settimane, ma verso mezzogiorno ci sono circa tre ore di luce azzurra."
     },
     {
       "block": null,
@@ -252,15 +252,15 @@
     },
     {
       "block": null,
-      "text": "Nel Nord della Norvegia le gomme chiodate sono permesse dal 16 ottobre al 30 aprile."
+      "text": "A Tromsø, in inverno, il centro sembra a volte una pista di ghiaccio: servono suole che tengono bene."
     },
     {
       "block": null,
-      "text": "I sami sono il popolo che vive da più tempo in queste terre: molti posti hanno due nomi, uno norvegese e uno sami."
+      "text": "I sami sono il popolo indigeno del Nord. Molti posti hanno anche un nome sami: Tromsø è Romsa, Senja è Sážžá."
     },
     {
       "block": "no-trollfjord",
-      "text": "Le aquile di mare vivono qui tutto l'anno: guarda in alto, vicino alle pareti."
+      "text": "Alle Lofoten si va in barca anche a cercare le aquile di mare: guarda in alto."
     },
     {
       "block": "no-kabelvag",
@@ -316,7 +316,7 @@
     },
     {
       "block": "no-aurora",
-      "text": "L'aurora c'è anche d'estate, ma il cielo è troppo chiaro per vederla."
+      "text": "Marzo è il mese più asciutto dell'inverno: le nuvole sono meno e le giornate già lunghe."
     }
   ],
   "missions": [

@@ -17,7 +17,7 @@
       "vehicle": "car",
       "airport": "EVE",
       "budget_day_eur": null,
-      "budget_note": "D'estate letti e auto costano molto e finiscono presto: si prenotano mesi prima.",
+      "budget_note": "D'estate letti e auto costano molto e finiscono presto: si prenotano il prima possibile.",
       "days": [
         {
           "title": "Arrivo sulle isole",
@@ -149,7 +149,7 @@
       "vehicle": "car",
       "airport": "EVE",
       "budget_day_eur": null,
-      "budget_note": "D'estate letti e auto costano molto e finiscono presto: si prenotano mesi prima.",
+      "budget_note": "D'estate letti e auto costano molto e finiscono presto: si prenotano il prima possibile.",
       "days": [
         {
           "title": "Arrivo a Harstad",
@@ -301,7 +301,7 @@
       "vehicle": "car",
       "airport": "TOS",
       "budget_day_eur": null,
-      "budget_note": "Il traghetto Gryllefjord-Andenes è caro per l'auto: 925 NOK nel 2026. Alloggi da prenotare mesi prima.",
+      "budget_note": "Il traghetto Gryllefjord-Andenes è caro per l'auto: 925 NOK nel 2026. Alloggi da prenotare il prima possibile.",
       "days": [
         {
           "title": "Arrivo a Tromsø",
@@ -663,7 +663,7 @@
       "vehicle": "public",
       "airport": "TOS",
       "budget_day_eur": null,
-      "budget_note": "D'inverno gli alberghi di Tromsø sono cari, soprattutto a febbraio: si prenota presto.",
+      "budget_note": "A marzo e aprile gli alberghi di Tromsø sono spesso pieni; tra dicembre e febbraio, festival a parte, c'è più scelta.",
       "days": [
         {
           "title": "Arrivo nella neve",
@@ -751,7 +751,7 @@
       "vehicle": "public",
       "airport": "TOS",
       "budget_day_eur": null,
-      "budget_note": "L'uscita per l'aurora da sola costa circa 230 euro a persona. D'inverno gli alberghi sono cari.",
+      "budget_note": "L'uscita per l'aurora da sola costa circa 230 euro a persona. A marzo e aprile gli alberghi sono spesso pieni.",
       "days": [
         {
           "title": "Arrivo nella neve",
