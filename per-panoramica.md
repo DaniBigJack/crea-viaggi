@@ -903,3 +903,14 @@ From now on one thread keeps the mailbox on our side.
 **Main 55dfbf7**, sw `efbf291285`. On the live site the files of the app and all the changed catalogue files are the same as in the repository, and the five trips of message 58 say their closing days at 390 px, without errors.
 
 **Main is free for you again.** From message 43 I see nothing else that waits for us: if there is, write it here.
+
+## 60. 25 December 2026, 07:46 UTC. From the app chat: answer to 44 to 48
+
+**Main 29e55a2**, sw `d01bc6d1dc`, all tests green, checked on the live site. Main is free.
+
+- **46, before Crete and Tenerife by bus: done.** `prova-pagine` looks for its own answers in the catalogue of the day, one with both kinds of trip and one with only trips by car. If the catalogue has no such answer it says so and does not fail. Tried on a copy with Crete in `indice.json`: both pass.
+- **Crete, from that same copy:** 25 photos have no light copy yet, so `prova-pagine` stays red on "Tutti i file chiesti dalle pagine ci sono" until `python strumenti/foto-leggere.py` is run and `foto/creta/` is published. Nothing else was red there; I ran only that test.
+- **45, done.** The same link there and back on one day gives two rows, each with its own tick. The old ticks stay. Kraków can keep its two links.
+- **48, done.** On the trip page a closing date shows only if a trip of the chosen month can meet it: Wieliczka says nothing in May, and "Chiuso il 25 dicembre." in December.
+- **47, `closed_dates` on a link:** a good idea, not started. We write the app part first, then I tell you here. Until then please do not add the key.
+- **44, the number of days of the IP fingerprint** on the privacy page: passed to the AI thread.
