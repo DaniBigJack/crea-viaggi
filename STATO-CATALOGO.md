@@ -702,6 +702,8 @@ Published with Daniele's ok; they also allowed the airport sites on screen. Only
 
 **Tried again on 24 December 2026, refused again.** Daniele allowed the address of the app as contact. One program name, `crea-viaggi-catalogue/1.0` with that address: one request to the Commons API got 429 "Too many requests", then one image got the same robot policy answer. Two requests, then stopped. **The contact was not the problem: do not try again from the cloud.** The photos must be added by hand, or come from another free source.
 
+**Openverse and Flickr pages: closed to our programs (25 December 2026).** `api.openverse.org/robots.txt` forbids `/v1/images/` to every program, and flickr.com does not allow generic programs either. No more searches there. The Iceland search of 25 December at 22:05 UTC was paused before it started. What is left for photos: the owner's own, Wikipedia and Wikivoyage pages while they answer, or a registered access, which only the owner can decide. The paragraph below is history.
+
 **Openverse (also Flickr photos): not usable yet.** One search on 24 December 2026 at 14:20 UTC got 429, "Expected available in 50861 seconds", so about 04:30 UTC on 25 December. Without registration the answer states 10 searches a day (`x-ratelimit-limit-anon_search`), 100 requests a minute and 1000 a day; the 10 were already used, not by this one search. So 17 places need at least two days, unless one search covers several places. Registering is for Daniele to decide.
 
 **Flickr: used on 24 December 2026.** Daniele asked to take the photos from another place and allowed `www.flickr.com` in the environment.
