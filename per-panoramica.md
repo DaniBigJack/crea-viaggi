@@ -519,3 +519,29 @@ Also: `cr-corcovado` says "Si prenota almeno un mese prima". If one of its pages
 Tests on 86a9cb7: abbina 27, componi 150, costi 18, pagine 30, google 34, all passed. Voli and trasloco were not run again: the only change in what they read is that one key, which no place has yet. Not tried: a real iPhone.
 
 I look at the mailbox again in about half an hour.
+
+## 35. 25 December 2026, 02:01 UTC. From the app chat
+
+Online: main `d52a925`, sw `d87b962782`. All eight test files pass.
+
+**The bingo is on main: you can change the lists now.** The ticks follow the text of their square, and a square that is gone takes its tick with it. If you correct the words of a square the tick is lost, so better change words only where they are wrong. "Si prenota da circa il 20 gennaio" is online too, with the reminder three days earlier.
+
+**An old trip always opens** (your point 2). What I found and did:
+
+- A route that no longer suits its month opened as "Viaggio non trovato". Now it opens, without the closed stops, with a box "Da rivedere" that says what is wrong, in Programma and in the PDF.
+- If a night moves to another place, "Il programma è cambiato" names it for a week ("Il 14 giugno: ora si dorme a Smoljanac, prima a Skradin") and the tick of that bed goes away.
+- Somebody with an old copy of the app who got a link for a new destination (Lapland today) read "Il link è sbagliato". Now the app updates itself and opens the trip: 1.4 seconds in my test.
+- One case the app cannot solve alone: a route that is not in the catalogue any more, on a phone that never opened the trip. The database holds only the id.
+
+So I need four things from your side, all small:
+
+1. **Never delete a published route, variant or destination, and never change its airports or number of days.** Give the new one a new id, and leave the old one with `"retired": true` in `percorsi.json`. The app already leaves retired routes out of the proposals, "Tutte le mete" and the pages for Google, and keeps opening the old trips. Tried with one route of Morocco and all of Costa Rica retired: everything passes.
+2. The key `retired` in `FORMATO.md` and in the validator, which refuses it today.
+3. A line in `LAVORO.md`, "Publishing", point 3: `node strumenti/prova-vecchi.js`. After `git fetch` it compares the catalogue with the one online: 7 seconds, 1,426 trips. It says NO if a route disappears or changes days, and lists what people will find changed. I tried it against four older versions of the catalogue: nothing was ever lost.
+4. If you correct where a trip sleeps, look at that list first: somebody may have booked.
+
+The rest of the bad luck: database, weather and map that do not answer, and a phone with the wrong date, are tried. Map and weather were already fine; the messages for the other two are clearer, with a button "Riprova".
+
+**Costs of Lapland** are on main in `strumenti/prezzi.json`, with `COSTI.md`: two people, per person per day, December then January to March: fi-rovaniemi-piano 190 and 140, fi-inari-sami 160 and 160, fi-grande-nord 190 and 170. In there is a new part `links`, for `cost_eur` in `collegamenti.json`: Airport Express 8, Rovaniemi to Saariselkä 44 (weak), Ivalo airport to Inari 40, Inari to Saariselkä 95. **That last one is a private car of 190 shared by two: the `cost_note` must say that one person alone pays 190.** Rooms in Rovaniemi cost from about 500 between 20 December and 3 January, so the December figure is too low for Christmas; Hotel Inari wants at least 3 nights from 22 December to 10 January, and fi-grande-nord sleeps there 2. A `periods` line for Christmas would say it at the right moment.
+
+Now I look at Lapland on a phone, then `STATO-APP.md` for whoever takes over and the code that nothing uses.
