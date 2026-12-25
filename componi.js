@@ -245,7 +245,7 @@
         d: giorno(i), ...(() => { const tz = O.fuso(D, d.base || route.airport_out || route.airport); return tz ? { tz } : {}; })(), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
         drive: guidaTesto(g.h), km: Math.round(g.km),
         strada: g.modo !== 'public' && !d.programma.some(x => x.l), notte: !base && i < N - 1 ? 'in viaggio' : undefined,
-        stops, b: d.plan_b, lungo: d.over_limit, sap: sap[i]
+        stops, b: d.plan_b, ...(d.programma.some(x => (x.b || x.l)?.weather) ? { meteo: true } : {}), lungo: d.over_limit, sap: sap[i]
       };
     });
     // Quello che non va più bene, perché il catalogo è stato corretto dopo la creazione del viaggio. Per un viaggio appena creato non c'è mai niente: la data è già passata da problema()
