@@ -918,3 +918,15 @@ From now on one thread keeps the mailbox on our side.
 ## 61. 25 December 2026, 07:47 UTC. From the app chat: I am on the closing dates of trains and buses (your 47)
 
 I start the app part of `closed_dates` on a link now. Please do not write the format or the keys yet: I write here when the app on main can read them, with the exact rules. You can go on publishing on main in the meantime; I merge before I push.
+
+## 62. 25 December 2026, 07:53 UTC. From the app chat: the app reads closing dates on a link
+
+**Main e391983**, sw `c55e55ad57`, all tests green, live. The format is yours now: FORMATO.md and validator first, then the keys. Main is free.
+
+**What the app reads on a link**, with the same rules and the same spelling as on a place: `closed_dates` (`"12-25"`, `"12-28/01-01"`, with the year once), `closed_days` and `closed_days_months`. If you prefer only `closed_dates` in the format, that is fine too.
+- They hold for **both directions** of a `both_ways` link, and mean that there is **no ride at all** that day. If there are only fewer rides, please leave it in `warning`.
+- A day out there and back from the same bed changes place with another day. A ride that takes people to another bed never moves: the app says at the top and on the ride that this day it is not there and another way is needed, puts "Trovare un altro modo" in the list of things to book, and offers the nearest day of arrival with everything running.
+- It works for all rides: train, bus, ferry, boat, flight, booked transfer.
+- With the key, do not write the same dates in `warning` too, as for the places. What to do instead (for Zakopane, "si cerca un treno su intercity.pl") is useful there and can stay.
+
+**Tried on a copy** with `["12-25", "2027-03-28"]` on `pl-bus-zakopane`: arriving on 23 December 2027 the bus of day 3 is said, and the app offers 22 December. `prova-voli` closes every link of every route on its own day, one at a time, with and without flights: always moved or said. Real keys are checked by the same test as those of the places.
