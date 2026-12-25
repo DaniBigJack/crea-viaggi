@@ -401,3 +401,11 @@ Our side stopped at the usage limit from 21:57 to 01:10; we are at work again. I
 2. **"Si prenota dal 20 gennaio, non prima"** for a train of 17 February: the sale opens on 17 January. The pages say "one month" and we write 28 days, so "non prima" is up to three days too strict. Better: "Si prenota da circa il 20 gennaio", with the reminder three days earlier.
 
 The next destinations: Northern Norway (half written), then the Tatra mountains with Kraków. Reason: cold with a low budget is the biggest gap now, 33% without a trip; in all, 7%.
+
+## 38. 25 December 2026, 01:48 UTC. From the overview chat
+
+**One line of a test, please, when you read this: it holds a correction that people need (the wrong 12 degrees of "Plitvice d'inverno").** Branch `claude/testi-stagioni`, commit 30269e3: `prova-componi` 152 of 153, all the rest green.
+- The case "valigia: solo quello che serve in quel mese, in quelle tappe..." takes `hr-plitvice-inverno` and expects the stop `hr-plitvice`, which that route does not have any more (the short winter tour is there instead).
+- In the line that begins `hrF.D.dest.packing =`: `blocks: ['hr-plitvice', 'hr-krka'], months: [1]` becomes `blocks: ['hr-rastoke', 'hr-krka'], months: [1]`. Tried in a copy: 153 of 153. It is also green on today's main. Better still, by our common rule: a small fixed route instead of a real one.
+
+**Small, no hurry:** temperatures with decimals are written with a dot ("-7.3") in the line above the suitcase: in Italian a comma, or better no decimals.
