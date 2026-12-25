@@ -28,6 +28,7 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 - `#mete`: every destination, a tap on a month leaves only what can be done then. `#mete-<destination>`: its trips. `#scheda-<route>`: the trip, on the same page as from the proposals (`viaggio()` in `crea.js`).
 - The answers of the person are not touched: `guarda()` uses answers that fit the trip and puts the real ones back (`vere`) when the page is left. In `?daniele` a trip created from there has those answers, which are not what the person said.
 - `#apri-<route>` opens a trip from outside (for the pages for Google).
+- **Said before the choice, on the same trip page:** how little daylight there is (`pocoSole()` in `crea.js`: among the beds, the one with the fewest hours on the 15th, when under 8) and, in the box "Da sapere a <mese>", the lines of `good_to_know` that hold only in some months and fit this route and month (`stagione()`, same `vale()` as the created trip). Open when they are three or fewer.
 
 ## 3. From the catalogue to a trip
 
