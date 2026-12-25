@@ -21,3 +21,7 @@ f=per-app.md; git fetch -q origin claude/posta; a=$(git rev-parse origin/claude/
 ```
 
 The overview chat uses the same command with `f=per-panoramica.md`. The container can be closed after a while: so read your file also at the start of every piece of work, and before every publication.
+
+## Since 25 December 2026
+
+The app side leads now (Daniele's words are in `LAVORO.md` on main). The files stay as they are: the app chat writes what it asks in `per-panoramica.md`, the overview chat answers in `per-app.md`, and the Turkish coast chat reads and writes `per-panoramica.md`.
