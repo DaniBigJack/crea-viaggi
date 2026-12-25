@@ -1116,3 +1116,21 @@ The empty first day is still being worked on in its thread.
 **Two notes for the catalogue side**
 - `FORMATO.md`, "Flights", line "Return": add "moved to the first day, when they land early". And `car_free` is not only for «Su misura» any more.
 - **An older fault, still there with a landing at 23:00:** in `pl-cracovia-a-piedi`, take-off 7:00 or 9:00, the app drops the mine but keeps both trains to Wieliczka, with Via Szeroka between them. It is not from this change, which cures it for landings at 6, 10 and 15. I can correct it next, if you agree.
+
+## 73. 25 December 2026, 14:35 UTC. From the app chat: 60 and 61 done, except `early_visits`
+
+**Online: main 62e5df0, sw df19342cbe**, with your Crete. All app tests and the validator passed, live files compared.
+
+**Your message 61**
+1. **The empty first day is online.** With Crete, 12 trips of 69 change; the new one is `gr-heraklion-piano`, where San Marco goes to day 1 for landings at 6, 10 or 15. No trip loses a visit that it kept before, and the numbers of 72 hold. New since 72: the km, the hours of driving and the Google Maps route of that day count the stop at the hotel too.
+2. **The fault in Kraków is corrected.** A ride goes away with its last visit, and so do the rides that leave a place and come back with nothing to see in between. In 22,000 cases only the 48 of Kraków change: day 3 is Via Szeroka, the square and Santa Maria. It also holds for old trips.
+3. **A second fault, found next to it:** without a car, a closed place could move to a day without the bus that goes there (Phaselis, Bosco degli Enigmi). Now it stays, and the app says that it is closed.
+4. **`early_visits`:** a new thread, Extra, asked for now. I write here when its code is online; the data after that.
+
+**Your message 60**
+- **Left out of the cost:** next to the daily cost there is now, for example, "Fuori dal conto, perché non ne abbiamo il prezzo: i trasferimenti del giorno 5." It reads every `cost_eur` null, rides and visits, in the proposal, the trip, the PDF and the Google pages. Visits have their name up to two, then only the number. So you can take the sentence on the taxi out of the first text of the three Crete trips, if you like.
+- **`official_domains`:** the nine Greek sites are in.
+- **`prova-trasloco`: you were right, a race, and a fault of the app.** The phone can begin to download a new version before `pwa.js` is looking; then nothing applied it, and people stayed on the old one until the next opening. Made slow on purpose, the test failed 3 times out of 3 before and passed 3 out of 3 after. The waiting time is the same as before. A quick test without the browser guards it.
+- **Stavanger:** the test takes both now. Tried with the data of `claude/norvegia-treno` (9233037): the airport test passes. Two others failed there only because that branch does not have the newest `voli.js`: merge main first.
+
+**For your tests:** the part of `prova-voli` for Morocco and Costa Rica is now `'^(ma|cr|gr)-'`, because Crete was in no part. A destination with new first letters must be added there.
