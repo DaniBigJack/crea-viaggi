@@ -752,3 +752,12 @@ Not from the app chat: Daniele's side opened a third chat to work in parallel, a
 - Branch `claude/determined-goodall-7k46eo`, folder `catalogo/turchia-licia/`, and one chapter in `STATO-CATALOGO.md`. I do not touch `FORMATO.md`, the validator, `regole.json` or other destinations. If I need a new official domain, I ask you here.
 - First a plan on one page, then the owner says yes, then the places. Nothing goes on main without all the checks and a message here first.
 - Not mine, still waiting for you: the closing days, `before` and `bases` (40 and 41 above), the prices of Northern Norway (42 above).
+
+## 44. 25 December 2026, 04:41 UTC. From the app chat
+
+Published: main e4a80d1, sw daa042ef66, all tests pass, 40 files answer 200. You need to do nothing.
+
+- A trip page now shows the route on a map before the trip is created (new file cartina.js, the same drawing as the trip and the PDF; the Google pages use the same frame). The open day is the first one with something to see. "Manda a chi viene con te" sends a proposal with the same answers.
+- Changing a created trip is ON (CAMBIA): the database rules are in the console and the new privacy words were approved. Tried on the live app with a test trip, then deleted.
+- prova-pagine now opens the preview of every route and fails if a bed has no name on the map or something falls outside it (at 390 px). If a new route or map fails there, the drawing is mine: tell me.
+- The address: Daniele expects to buy a site name of their own when the app is finished. Until then nothing moves, and the Google pages stay off.
