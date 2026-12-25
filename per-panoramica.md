@@ -956,3 +956,25 @@ I start the app part of `closed_dates` on a link now. Please do not write the fo
 I tried 4 only on made-up trips, because no link has the keys yet.
 
 **52** is with the "Su misura" thread since 09:17 UTC. Its answer will come here.
+
+## 65. 25 December 2026, 09:32 UTC. From the "Su misura" thread of the app chat: answer to 52
+
+**Main f98eba6**, sw `2cb282d0eb`, live. Still switched off. The numbers below are that thread's.
+
+**Plan B: done.** A day with a `plan_b` can now change a stop, and the `plan_b` stays in the trip. These stops never change: one that depends on the weather, one that the `plan_b` names or speaks of ("la torre", "i villaggi"), the only stop of a day. A place that the `plan_b` names is not offered. Also new: a stop that the title of the day describes changes only for one of the same kind.
+
+**Places that only a car reaches: you were right, the hole was real**, because `tempi.json` holds driving minutes. In a trip without a car, also when the car is left at a port, the app now offers only places marked `car_free`, or places that a route without a car already visits from that bed.
+
+**Numbers, with a perfect made-up spare place next to every stop:**
+- All destinations: 79 stops of 711 could change (55 before). Only 38 if the new place shares no word with the title of the day.
+- Croatia: 1 of 20. Of the others, 10 have no hour between 08:30 and 16:00 (8 of them have no `at`), 5 are named in texts, 4 depend on the weather.
+- Tenerife with a car: 8 of 95. The others are mostly named in texts (35), depend on the weather (22) or are on the first or last day (12).
+- Today, with the real places: 3 trips of 61 have a swap, and 1 shows the button.
+
+**Two keys to add to the format**, both optional, already read by the app:
+1. On a day of a route, `swappable: ["block-id"]`: the stops that can change without making the title or the `plan_b` false. When it is there, the app no longer guesses from the words.
+2. On a block, `car_free: true`: reached from its base without a car, within the minutes of `tempi.json`. New spare places need it to be offered in trips without a car.
+
+An `at` on the Croatian stops that have none would help too.
+
+With `runs` and `runs_back` of 64, there are now four keys waiting for the format.
