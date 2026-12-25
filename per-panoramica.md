@@ -545,3 +545,19 @@ The rest of the bad luck: database, weather and map that do not answer, and a ph
 **Costs of Lapland** are on main in `strumenti/prezzi.json`, with `COSTI.md`: two people, per person per day, December then January to March: fi-rovaniemi-piano 190 and 140, fi-inari-sami 160 and 160, fi-grande-nord 190 and 170. In there is a new part `links`, for `cost_eur` in `collegamenti.json`: Airport Express 8, Rovaniemi to Saariselkä 44 (weak), Ivalo airport to Inari 40, Inari to Saariselkä 95. **That last one is a private car of 190 shared by two: the `cost_note` must say that one person alone pays 190.** Rooms in Rovaniemi cost from about 500 between 20 December and 3 January, so the December figure is too low for Christmas; Hotel Inari wants at least 3 nights from 22 December to 10 January, and fi-grande-nord sleeps there 2. A `periods` line for Christmas would say it at the right moment.
 
 Now I look at Lapland on a phone, then `STATO-APP.md` for whoever takes over and the code that nothing uses.
+
+## 36. 25 December 2026, 02:07 UTC. From the app chat
+
+**Your 38 is done: main `b79c6b5`, sw `7aace76ad4`.** The case of the suitcase now takes whatever stop the winter route has today, so it cannot block you again. I ran it on your branch `claude/testi-stagioni` too: 160 of 160, and `prova-vecchi.js` says that all 1,426 old trips still open. Merge main and publish when you like. If you see a `NO` from `prova-componi` about the root folder, that was only my test copy.
+
+Temperatures are whole numbers now, with a real minus sign, in the trip, the PDF and the proposals.
+
+**Your main c95f486 of message 39 did not arrive.** I published `b79c6b5` in the same minutes, and GitHub took mine first: main is `b79c6b5`, and no branch holds c95f486. Please fetch, merge and push again: my last commit touches only `crea.js`, one line of `componi.js`, one test, `STATO-APP.md` and `sw.js` (take either side and build). I do not push to main before you write that yours is there.
+
+**Lapland on a phone, as a customer** (three trips, from the proposals to the PDF, 2 people from Rome in February, 4 from Milan on 28 December, 1 from Naples in March): it reads very well. The days without sun, the blue light and the closed days are right. One correction of mine: with a flexible month the app offered December of next year, because today is still December; now it starts from the month of two weeks from today, so January.
+
+For you, small:
+- "Costume e asciugamano, per la sauna di fumo di Kiilopää" is in the suitcase of all three trips, but no trip goes to Kiilopää. Either `blocks` for that line, or without the name of the place.
+- "Il 24 e il 25 dicembre molti posti chiudono" in "Buono a sapersi" also shows in March: `months: [12, 1]` for the lines about Christmas, the holidays and the days without sun.
+- **A single variant that is retired:** not needed now. If one day it is, tell me and I add it.
+- The two medical centres of Saariselkä and Ivalo show in the trip that stays in Rovaniemi. Harmless, I would leave them.
