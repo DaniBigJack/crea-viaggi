@@ -17,6 +17,8 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 
 Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 7.
 
+**Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
@@ -677,6 +679,8 @@ Branch `claude/inverno-nord`, checked again on 24 and 25 December 2026. 8 ready 
 | `fi-rovaniemi-piano` | 4 | 12, 1, 2, 3 | 1 | RVN |
 | `fi-inari-sami` | 5 | 12, 1, 2, 3 | 1 | IVL |
 | `fi-grande-nord` | 7 | 12, 1, 2, 3 | 2 | RVN, then IVL |
+
+**Costs, 25 December 2026:** from `strumenti/prezzi.json` (searched by the app account; those pages are closed to the catalogue environment, so nobody read them twice). Rovaniemi beds and the bus Rovaniemi-Saariselkä are weak. December is too low for 20 December to 3 January, and the text of December says so. Inari-Saariselkä is 95 EUR each for two people: one person alone pays 190.
 
 **What the second check changed**
 - **Juutua:** the loop crosses the Jäniskoski suspension bridge, closed with barriers since 14 December 2026, maybe until summer 2027 or later. The text now says: one bank, back the same way. It is steep in places and the lamps are far apart, so it is only for the light hours (start 10 to 13). In `fi-grande-nord` it was at 15:30, in the dark: now it is at 10.

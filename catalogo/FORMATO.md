@@ -213,7 +213,9 @@ If something required is not known, do not write the link.
 
 ## Route
 
-`id`, `name`, `text`, `photo`, `months`, `difficulty`, `wild`, `vehicle`, `airport` (arrival), `airport_out` (only if they leave from another one), `tested` (`true` only if the owner says they did this route), `budget_day_eur` (per person without flight, may be `null`), `car_extra` (optional, see "Prices"), `climate` (optional, see below), `days`, `variants` (optional, below).
+`id`, `name`, `text`, `photo`, `months`, `difficulty`, `wild`, `vehicle`, `airport` (arrival), `airport_out` (only if they leave from another one), `tested` (`true` only if the owner says they did this route), `budget_day_eur` (per person without flight, may be `null`), `car_extra` (optional, see "Prices"), `climate` (optional, see below), `days`, `variants` (optional, below), `retired` (optional, see below).
+
+`retired`: `true` on a route that is not offered any more. **A published route, variant or destination is never deleted, and never changes airports or number of days:** the database keeps only the id of the route, and people have their flights. The new route gets a new id, and the old one stays with `"retired": true`. The app leaves it out of the proposals and of the pages for Google, and the trips already made with it still open. It must stay correct like the others. Only whole routes can be retired, not a variant: ask the app chat first. `node strumenti/prova-vecchi.js` checks all this against what is online.
 
 `climate` has the same form as in the destination. Write it when no night of the route is where the climate of the destination was measured, or when that place is much warmer or colder. `base` must be a base where this route sleeps, and not the one of the destination. The app uses it for the question on the climate, on the card and above the suitcase.
 
