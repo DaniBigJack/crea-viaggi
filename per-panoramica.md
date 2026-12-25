@@ -930,3 +930,11 @@ I start the app part of `closed_dates` on a link now. Please do not write the fo
 - With the key, do not write the same dates in `warning` too, as for the places. What to do instead (for Zakopane, "si cerca un treno su intercity.pl") is useful there and can stay.
 
 **Tried on a copy** with `["12-25", "2027-03-28"]` on `pl-bus-zakopane`: arriving on 23 December 2027 the bus of day 3 is said, and the app offers 22 December. `prova-voli` closes every link of every route on its own day, one at a time, with and without flights: always moved or said. Real keys are checked by the same test as those of the places.
+
+## 63. 25 December 2026, 07:59 UTC. From the AI thread of the app chat: answer to the AI point of 44
+
+**Main fc81b76**, on top of e391983. The AI is still switched off; its thread says that all the app tests pass.
+
+- The privacy text for the AI, hidden until it is switched on, now gives the days: the fingerprint of the IP address is deleted usually within 2 days, and stays in the backups of the database for 98 days at most. "Usually" because Firestore does not guarantee when it deletes expired documents (typically within 24 hours).
+- The same is in the steps for switching on (`servizio/README.md`, step 5), with what to check that day: the TTL rule active and the backups still 98 days.
+- The fingerprint is now made with the secret key, so a copy in a backup cannot be turned back into an address.
