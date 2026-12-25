@@ -54,8 +54,11 @@
         },
         {
           "title": "Lungo il mare fino a Kaş",
-          "art": "rovine",
+          "art": "tartarughe",
           "base": "kas",
+          "waiting": [
+            "tr-teatro-kas"
+          ],
           "stops": [
             {
               "link": "tr-bus-cirali-kas",
@@ -80,7 +83,7 @@
           ]
         },
         {
-          "title": "Xanthos, tra una casa e l'altra",
+          "title": "Xanthos e la tomba di Aminta",
           "art": "tempio",
           "base": "fethiye",
           "plan_b": "Si viaggia con gli zaini, e un deposito a Xanthos non è stato trovato: si tengono leggeri, oppure si chiede in biglietteria. Con troppo caldo si salta Xanthos e si prende l'autobus diretto da Kaş a Fethiye, che parte dalla stazione alta.",
@@ -218,9 +221,9 @@
       ]
     },
     {
-      "id": "tr-antalya-e-cirali",
-      "name": "Antalya e Çıralı, con calma",
-      "text": "Cinque giorni al caldo con pochi spostamenti: la città vecchia di Antalya e il suo porto, un bagno tra le rovine di Phaselis, poi il villaggio di Çıralı, con la lunga spiaggia, Olympos nel bosco e le fiamme di Yanartaş la sera.",
+      "id": "tr-cirali-e-antalya",
+      "name": "Çıralı e Antalya, con calma",
+      "text": "Cinque giorni al caldo con pochi spostamenti: prima il villaggio di Çıralı, con la lunga spiaggia, Olympos nel bosco e le fiamme di Yanartaş la sera. Poi la città vecchia di Antalya e un bagno tra le rovine di Phaselis.",
       "photo": "cirali-spiaggia",
       "months": [
         5,
@@ -236,18 +239,56 @@
       "budget_note": "Costo al giorno da calcolare con preventivi veri per autobus e pensioni.",
       "days": [
         {
-          "title": "Arrivo e un tè al porto",
+          "title": "Arrivo e autobus per Çıralı",
           "art": "arrivo",
-          "base": "antalya",
+          "base": "cirali",
           "kind": "arrival",
+          "plan_b": "L'ultimo minibus dal bivio al villaggio parte alle 17:40. Chi arriva più tardi chiede un taxi alla pensione, prima di partire.",
           "stops": [
             {
-              "link": "tr-tram-aeroporto-antalya",
-              "at": "15:00"
+              "link": "tr-bus-aeroporto-cirali",
+              "at": "12:00"
+            }
+          ]
+        },
+        {
+          "title": "Olympos nel bosco e le fiamme",
+          "art": "fiamme",
+          "base": "cirali",
+          "plan_b": "Il pomeriggio è libero, per un primo bagno. Se piove, la salita alle fiamme si sposta: le pietre bagnate scivolano.",
+          "stops": [
+            {
+              "block": "tr-olympos",
+              "at": "09:00"
+            },
+            {
+              "block": "tr-yanartas",
+              "at": "19:30"
+            }
+          ]
+        },
+        {
+          "title": "Una mattina al mare, poi Antalya",
+          "art": "tartarughe",
+          "base": "antalya",
+          "plan_b": "Se il mare è mosso si gira il villaggio in bicicletta, tra i giardini, oppure si parte prima per Antalya.",
+          "stops": [
+            {
+              "block": "tr-cirali-spiaggia",
+              "at": "08:30"
+            },
+            {
+              "link": "tr-bus-antalya-cirali",
+              "at": "13:00",
+              "back": true
+            },
+            {
+              "block": "tr-porta-adriano",
+              "at": "17:30"
             },
             {
               "block": "tr-porto-antalya",
-              "at": "17:30"
+              "at": "18:15"
             }
           ]
         },
@@ -255,7 +296,7 @@
           "title": "Phaselis, rovine e tre baie",
           "art": "rovine",
           "base": "antalya",
-          "plan_b": "Con il mare mosso Phaselis si visita lo stesso: la strada antica, le terme e il teatro sono tra i pini. Chi torna presto va alla cascata di Düden, che finisce nel mare.",
+          "plan_b": "Con il mare mosso Phaselis si visita lo stesso: la strada antica, le terme e il teatro sono tra i pini.",
           "stops": [
             {
               "link": "tr-bus-antalya-phaselis",
@@ -271,56 +312,24 @@
               "back": true
             },
             {
-              "block": "tr-porta-adriano",
-              "at": "17:00"
-            },
-            {
               "block": "tr-kaleici",
-              "at": "17:45"
+              "at": "17:30"
             }
           ]
         },
         {
-          "title": "Il villaggio delle tartarughe",
-          "art": "tartarughe",
-          "base": "cirali",
-          "plan_b": "Se il mare è mosso si gira il villaggio in bicicletta, tra i giardini, e il bagno si sposta a domani pomeriggio.",
-          "stops": [
-            {
-              "link": "tr-bus-antalya-cirali",
-              "at": "09:00"
-            },
-            {
-              "block": "tr-cirali-spiaggia",
-              "at": "14:00"
-            }
-          ]
-        },
-        {
-          "title": "Olympos e le fiamme",
-          "art": "fiamme",
-          "base": "cirali",
-          "plan_b": "Il pomeriggio è libero, per un altro bagno. Se piove, la salita alle fiamme si salta: le pietre bagnate scivolano.",
-          "stops": [
-            {
-              "block": "tr-olympos",
-              "at": "09:00"
-            },
-            {
-              "block": "tr-yanartas",
-              "at": "19:30"
-            }
-          ]
-        },
-        {
-          "title": "Autobus per l'aeroporto e volo",
+          "title": "La cascata nel mare e il volo",
           "art": "rientro",
           "base": null,
           "kind": "departure",
           "stops": [
             {
-              "link": "tr-bus-aeroporto-cirali",
-              "at": "09:00",
+              "block": "tr-duden",
+              "at": "09:00"
+            },
+            {
+              "link": "tr-tram-aeroporto-antalya",
+              "at": "11:30",
               "back": true
             }
           ]

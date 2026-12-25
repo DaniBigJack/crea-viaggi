@@ -151,6 +151,9 @@
       "sleep": {
         "area": "Kaleiçi, la città vecchia",
         "why": "Dentro le vecchie mura ci sono molte pensioni e piccoli alberghi. Il porto antico, la porta di Adriano e i ristoranti si raggiungono a piedi, e dalla fermata di İsmetpaşa parte il tram per l'aeroporto e per la stazione degli autobus.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
         "search": "Kaleiçi, Antalya, Turchia",
         "sources": [
           "https://turkeytravelplanner.com/go/med/Antalya/index.html",
@@ -182,6 +185,8 @@
         "area": "Il villaggio di Çıralı, dietro la spiaggia",
         "why": "Pensioni e bungalow tra i giardini. Il villaggio è lungo circa tre chilometri: si gira bene in bicicletta, e alla spiaggia si va a piedi.",
         "avoid": "Le pensioni di Olimpos sono su un'altra strada: i due posti si confondono facilmente, anche quando si prenota.",
+        "parking": null,
+        "busy": null,
         "search": "Çıralı, Kemer, Turchia",
         "sources": [
           "https://turkeytravelplanner.com/go/med/olimpos/cirali.html",
@@ -213,6 +218,8 @@
         "area": "In centro, vicino al porto e alla stazione degli autobus di paese",
         "why": "Dalla stazione in centro partono gli autobus per Demre e Antalya e i minibus per Patara e Kınık. Molti alberghi sono sulle colline dietro il paese: hanno una bella vista sulla baia, ma si sale.",
         "avoid": "La piazza principale di giorno è tranquilla, ma dopo il tramonto si riempie di gente: chi ha il sonno leggero sceglie una via più lontana.",
+        "parking": null,
+        "busy": null,
         "search": "Kaş, Antalya, Turchia",
         "sources": [
           "https://turkeytravelplanner.com/go/med/kas/index.html",
@@ -242,6 +249,9 @@
       "sleep": {
         "area": "Vicino alla città vecchia, Paspatur, e al porto",
         "why": "Il bazar, il lungomare e la tomba di Aminta si raggiungono a piedi. Ci sono pensioni semplici e appartamenti con la cucina. I minibus per Ölüdeniz e Kayaköy partono dalla fermata vicino alla stazione degli autobus.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
         "search": "Fethiye, Muğla, Turchia",
         "sources": [
           "https://turkeytravelplanner.com/go/med/fethiye/index.html",
