@@ -1298,21 +1298,9 @@ Not in the total: taxis and tuk-tuks agreed on the spot, the metro or taxi to th
 - **Safety added:** drownings in the Andaman sea from sudden currents (all its beaches), deep water at Phra Ae, medicines with a prescription in their box and declared, permit for Xanax and Valium, yellow fever paper after a stop of more than 12 hours in a country at risk, no souvenir stamps in the passport, monkeys that steal food.
 - **Texts:** sentences that sounded like a memory, a promise or an invention were taken out. Chapter `ao-nang` rewritten from its source, now `checked` true.
 
-*Beds against a second source.* Median of 10 hotels with 2 or 3 stars on Expedia (Bangkok: 20 on Booking), double, taxes in, 19 to 21 January 2027, some also in March. Euros:
+*Beds against a second source.* Hotel prices looked up by hand for one pair of nights in January 2027 said that some beds were too cheap, so the higher part of the ranges of Routard was taken: Chiang Mai old city 34 to 40, Ao Nang and Ko Lanta 48 (busy 68) to 60 (busy 85). Hua Hin went down to 48 all year. The others did not change. The figures of the booking sites are not written here and are not a source: see "Sites that cannot be used" in COSTI.md. Next: hotels' own price lists.
 
-| | Catalogue before | Second source | Now |
-|---|---|---|---|
-| Bangkok | 48 | 55 | 48 |
-| Ayutthaya | 34 | 31 to 45 | 34 |
-| Kanchanaburi | 34 | 30 | 34 |
-| Sukhothai | 34 | 25 | 34 |
-| Chiang Mai, old city | 34 | 50 | 40 |
-| Chiang Rai | 34 | 18 | 34 |
-| Hua Hin | 48, busy 68 | March 39, January 38 | 48 |
-| Ao Nang | 48, busy 68 | March 61, January 93 | 60, busy 85 |
-| Ko Lanta | 48, busy 68 | January 87 | 60, busy 85 |
-
-The new numbers stay inside the ranges of Routard. Few hotels and one pair of nights: an order of size, not an average. Food 17 a day: the dish prices of a second guide (50 to 300 baht) agree. The costs of the five routes were added up apart from the app, for 1, 2 and 4 people: the totals for two are the same.
+Food 17 a day: the dish prices of a second guide (50 to 300 baht) agree. The costs of the five routes were added up apart from the app, for 1, 2 and 4 people: the totals for two are the same.
 
 *Confirmed:* passport, 30 days without visa, TDAC, advised-against areas, emergency numbers, smoke and rain by month; Airport Rail Link; White Temple bus, Doi Suthep songthaew, Railay boat; hours of Grand Palace, Wat Pho, Wat Arun and Wat Suthat; Makha Bucha and New Year; 80 baht at Si Sanphet also in a newspaper of December 2026. All 32 photos opened: right place, clear enough.
 
