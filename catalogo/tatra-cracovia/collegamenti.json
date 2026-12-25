@@ -61,8 +61,9 @@
    "cost_note": "37 złoty a tratta, prezzo intero.",
    "book_ahead": true,
    "operator": "Szwagropol",
+   "closed_dates": ["12-25", "2027-03-28"],
    "text": "Il bus Szwagropol va da Cracovia a Zakopane in circa due ore e un quarto. Nell'orario che abbiamo letto, valido fino al 10 gennaio 2027, una corsa parte alle 10:50 verso Zakopane e una alle 11:25 verso Cracovia; ce ne sono molte altre durante il giorno. Dopo quella data le ore possono essere diverse. Il posto si prenota sul sito della compagnia.",
-   "warning": "L'orario si ricontrolla sul sito prima di prenotare. Il 25 dicembre e la domenica di Pasqua questi bus non viaggiano, e nei giorni intorno alle feste le corse sono meno. In quei giorni si sposta il viaggio o si cerca un treno su intercity.pl. Con il traffico o il maltempo il bus può tardare.",
+   "warning": "L'orario si ricontrolla sul sito prima di prenotare. Nei giorni intorno alle feste le corse sono meno. Quando non viaggia si cerca un treno su intercity.pl. Con il traffico o il maltempo il bus può tardare.",
    "sources": [
     "https://www.szwagropol.pl/pl/linie-autobusowe/rozklad-jazdy/?rozklad=1&kierunek=2",
     "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",

@@ -236,6 +236,32 @@ function Test-When($w, $o) {
   Add-Note $w "nobody sees it now: no route has $(@($has | ForEach-Object { if ($_ -ceq 'car') { 'a hire car' } else { "one of its $_" } }) -join ' and ')"
 }
 
+# --- days when a place is closed, or when a ride does not run at all ---
+function Test-Closed($w, $b) {
+  if ($null -ne $b.closed_days) {   # 1 = Monday, 7 = Sunday
+    $x = $b.closed_days
+    if (-not ($x -is [array]) -or $x.Count -eq 0 -or @($x | Where-Object { Test-Int $_ 1 7 }).Count -ne $x.Count) { Add-Err $w "'closed_days' must be a list of weekdays from 1 (Monday) to 7 (Sunday), like [1]" }
+    elseif (@($x | Select-Object -Unique).Count -ne $x.Count) { Add-Err $w "'closed_days' repeats a day: $($x -join ', ')" }
+    elseif ($x.Count -eq 7) { Add-Err $w "'closed_days' has all seven days: it is never open" }
+  }
+  if (Test-Has $b 'closed_days_months') {
+    if ($null -eq $b.closed_days) { Add-Err $w "'closed_days_months' needs 'closed_days'" }
+    if (-not ($b.closed_days_months -is [array])) { Add-Err $w "'closed_days_months' must be a list of months, like [1, 7]" }
+    else { Test-Months "$w closed_days_months" $b.closed_days_months; if ($b.closed_days_months.Count -eq 12) { Add-Err $w "'closed_days_months' has all twelve months: leave it out" } }
+  }
+  if ($null -ne $b.closed_dates) {
+    if (-not ($b.closed_dates -is [array]) -or $b.closed_dates.Count -eq 0) { Add-Err $w "'closed_dates' must be a list, like ['12-25', '12-28/01-01']" }
+    else {
+      if (@($b.closed_dates | Select-Object -Unique).Count -ne $b.closed_dates.Count) { Add-Err $w "'closed_dates' repeats a date" }
+      foreach ($x in $b.closed_dates) {
+        $p = @("$x".Split('/')); $a = Get-Day $p[0]; $z = Get-Day $p[-1]; $v = "$w closed_dates '$x'"
+        if (-not ($x -is [string]) -or $p.Count -gt 2 -or ($null -eq $a) -or ($null -eq $z)) { Add-Err $v 'must be a day that exists, 12-25 or 2027-03-26, or two with a slash, 12-28/01-01'; continue }
+        Test-Span $v $a $z ($p[0].Length -eq 10) ($p[-1].Length -eq 10) 'a season: use months'
+      }
+    }
+  }
+}
+
 # --- one block ---
 $bookKeys = 'book_days_before', 'book_opens_days'
 function Test-Book($w, $o, $needs, $there) {   # days before the visit, the ride or the night: book by then, or on sale from then
@@ -275,28 +301,7 @@ function Test-Block($b) {
     $x = @($b.open | ForEach-Object { Get-Clock $_ })   # a wrong time gives nothing, so the count is not 2
     if (-not ($b.open -is [array]) -or $b.open.Count -ne 2 -or $x.Count -ne 2) { Add-Err $w "'open' must be two times like ['08:00', '14:00'], or 'light', or 'any'" } elseif ($x[0] -gt $x[1]) { Add-Err $w "'open' is not in order: $($b.open -join ' - ')" }
   }
-  if ($null -ne $b.closed_days) {   # 1 = Monday, 7 = Sunday
-    $x = $b.closed_days
-    if (-not ($x -is [array]) -or $x.Count -eq 0 -or @($x | Where-Object { Test-Int $_ 1 7 }).Count -ne $x.Count) { Add-Err $w "'closed_days' must be a list of weekdays from 1 (Monday) to 7 (Sunday), like [1]" }
-    elseif (@($x | Select-Object -Unique).Count -ne $x.Count) { Add-Err $w "'closed_days' repeats a day: $($x -join ', ')" }
-    elseif ($x.Count -eq 7) { Add-Err $w "'closed_days' has all seven days: the place is never open" }
-  }
-  if (Test-Has $b 'closed_days_months') {
-    if ($null -eq $b.closed_days) { Add-Err $w "'closed_days_months' needs 'closed_days'" }
-    if (-not ($b.closed_days_months -is [array])) { Add-Err $w "'closed_days_months' must be a list of months, like [1, 7]" }
-    else { Test-Months "$w closed_days_months" $b.closed_days_months; if ($b.closed_days_months.Count -eq 12) { Add-Err $w "'closed_days_months' has all twelve months: leave it out" } }
-  }
-  if ($null -ne $b.closed_dates) {
-    if (-not ($b.closed_dates -is [array]) -or $b.closed_dates.Count -eq 0) { Add-Err $w "'closed_dates' must be a list, like ['12-25', '12-28/01-01']" }
-    else {
-      if (@($b.closed_dates | Select-Object -Unique).Count -ne $b.closed_dates.Count) { Add-Err $w "'closed_dates' repeats a date" }
-      foreach ($x in $b.closed_dates) {
-        $p = @("$x".Split('/')); $a = Get-Day $p[0]; $z = Get-Day $p[-1]; $v = "$w closed_dates '$x'"
-        if (-not ($x -is [string]) -or $p.Count -gt 2 -or ($null -eq $a) -or ($null -eq $z)) { Add-Err $v 'must be a day that exists, 12-25 or 2027-03-26, or two with a slash, 12-28/01-01'; continue }
-        Test-Span $v $a $z ($p[0].Length -eq 10) ($p[-1].Length -eq 10) 'a season: use months'
-      }
-    }
-  }
+  Test-Closed $w $b
   Test-Book $w $b "needs 'sources', with the page that says it" (@($b.sources | Where-Object { $_ }).Count -gt 0)
   if ((Test-Has $b 'vehicle') -and ($b.vehicle -cne '4x4')) { Add-Err $w "'vehicle' can only be '4x4'" }
   if (($b.book_ahead -is [bool]) -and -not $b.book_ahead -and (($null -ne $b.book_days_before) -or ($null -ne $b.book_opens_days))) { Add-Err $w "it has the days for booking, so 'book_ahead' cannot be false" }
@@ -313,7 +318,8 @@ function Test-Block($b) {
 # --- one link: train, ferry, flight... ---
 function Test-Link($l) {
   $w = "$($ctx.id)/link $($l.id)"
-  Test-Fields $w $l @('id', 'by', 'from', 'to', 'both_ways', 'hours', 'months', 'weather', 'cost_eur', 'sources', 'checked_at') @('cost_note', 'operator', 'text', 'warning', 'book_ahead', 'book_days_before', 'book_opens_days', 'overnight', 'takes_car')
+  Test-Fields $w $l @('id', 'by', 'from', 'to', 'both_ways', 'hours', 'months', 'weather', 'cost_eur', 'sources', 'checked_at') @('cost_note', 'operator', 'text', 'warning', 'book_ahead', 'book_days_before', 'book_opens_days', 'overnight', 'takes_car', 'closed_days', 'closed_days_months', 'closed_dates')
+  Test-Closed $w $l
   if (-not ($l.id -is [string]) -or ($l.id -cnotmatch '^[a-z]{2}-[a-z0-9]+(-[a-z0-9]+)*$')) { Add-Err $w "'id' must look like jp-treno-tokyo-kyoto" }
   if ($rules.link_types -cnotcontains $l.by) { Add-Err $w "'by' must be one of: $($rules.link_types -join ', ')" }
   foreach ($k in 'from', 'to') { if ($ctx.places -cnotcontains $l.$k) { Add-Err $w "'$k' is not an airport, hub, base or ready block: '$($l.$k)'" } }
