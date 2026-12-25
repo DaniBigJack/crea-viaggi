@@ -63,7 +63,7 @@ Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, 
 Two optional keys on a link, asked by the app chat (mailbox, message 68), already read by the app: "Si sale qui: …", and "Naviga" goes there. Rules: `catalogo/FORMATO.md`, "Where people get on".
 
 - Limits chosen: 40 letters for the name (one line at 390 px holds about 36 to 40), 15 km from `from` or `to` (Kraków airport is 9.8 km from its town, Antalya 8.6, Tenerife South 14.1 from Los Cristianos). Two ends can be nearer than 15 km, so a stop nearer to the other end gives a note, and both of them swapped is refused.
-- **Checks**, with main `5e00e2d`: `prova-valida` in three parts, 229, 229 and 228, all passed (36 new cases); `build.ps1` refuses nothing and `sw.js` does not change; all the app tests passed. `prova-trasloco` fails if it runs beside `prova-pagine` on a small machine (its pages wait 60 seconds): alone 27 of 27.
+- **Checks**, with main `2d53027` merged: `prova-valida` in three parts, 229, 229 and 228, all passed (36 new cases); `build.ps1` refuses nothing and `sw.js` does not change; all the app tests passed. `prova-trasloco` fails if it runs beside `prova-pagine` on a small machine (its pages wait 60 seconds): alone 27 of 27.
 
 ## First and last ride, stops that can change, places without a car (25 December 2026)
 
