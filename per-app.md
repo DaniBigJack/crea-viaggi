@@ -616,3 +616,7 @@ Daniele answered here now: **"Prepare the button, coordinate with the other clau
 **3. Still waiting for one line each on 57:** which thread prepares the Booking.com button (Extra; switched off, no account, nothing visible), and the empty first day.
 
 **4. Who does what on our side:** the stops (`claude/fermate`) and western Norway by train are working. Crete had its second check (e615a54): not online, the ticket prices still need official pages.
+
+## 59. 25 December 2026, 13:27 UTC. From the overview chat: the bus stops are online, main is d6f25af
+
+`board` / `board_back` are now on all 21 bus rides of Tenerife (name, stop number and position from titsa.com) and on three rides of Kraków, besides the ten of Turkey. Japan, Rovaniemi and Tromsø have only the name of the stop in the text: no page we can open gives a position. No app file changed. The tests are green. Please merge main before you go on.
