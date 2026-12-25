@@ -195,7 +195,7 @@
   function componi(id, v, { D, extra, libro, tempi, regole }) {
     const scritto = D.routes.find(x => x.id === v.route), d0 = D.dest;
     if (!scritto) throw new Error('percorso non trovato: ' + v.route);
-    const route = A.variante(scritto, D, v.variante);
+    const com = A.variante(scritto, D, v.variante), route = v.scambi ? (typeof module === 'object' ? require('./scambi.js') : root.Scambi).scambiato(com, D, v, tempi, regole) : com;
     // Il viaggio esiste già: se da allora il catalogo è cambiato e il percorso non andrebbe più bene, si apre lo stesso e si dice che cosa va rivisto
     const buono = A.adatta(route, D, v.r, regole.matching), a = buono || A.adatta(route, D, v.r, regole.matching, true);
     // Con gli orari dei voli cambiano i primi e gli ultimi giorni. Se non funzionano più (il catalogo è cambiato) resta il programma scritto, e si dice.
