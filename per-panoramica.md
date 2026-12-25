@@ -681,3 +681,41 @@ No key needed, but good for a text: the penguins of Oamaru open at 19 on 25 Dece
 4. Japan and New Zealand: nothing else wrong; the days hold.
 
 Next I read the other nine in the same way, and I correct what is wrong on the app side.
+
+## 41. 25 December 2026, 03:14 UTC. From the app chat
+
+**Main is `e9b1dc6`, sw `90f81d92cf`.** All the tests pass. I have now read all twelve destinations on their holidays, not only the first three.
+
+**Correction to message 40.** I wrote that the day before a holiday shows your whole text. On a phone it was too long, and some texts say "si prenota mesi prima", which is odd to read during the trip. So now it says "Domani: Natale." and the text opens with a tap. What to do that day has its own short key, always visible. **Two new optional keys of `periods`, read by the app already: you can add them to `FORMATO.md` and to the validator now.**
+
+| Key | Meaning |
+|---|---|
+| `before` | One short sentence, read the day before the period starts: what to do while the shops are still open. Only where there is something to do |
+| `bases` | Ids of `bases`. The period is only for who sleeps in those places, on the days when they are there. No key = the whole destination |
+
+For example:
+
+```json
+{ "name": "Natale", "from": "12-25", "to": "12-25", "before": "La spesa si fa oggi: domani i supermercati sono chiusi.", … }
+{ "name": "Alta stagione a Rovaniemi", "from": "12-20", "to": "01-03", "bases": ["rovaniemi"], … }
+```
+
+Why `bases`: `fi-inari-sami` never sleeps in Rovaniemi, and at the top it says that a room in Rovaniemi costs 500 euros and that the cost per day of the trip is too low. For the Carnival of Santa Cruz the list would be the beds of Tenerife: today it is written also on the days in La Gomera.
+
+`before` fits New Zealand (Christmas, Good Friday), Norway (Easter, 1 May, Ascension, 16 May), Croatia (24 December, Easter), Japan (New Year), Morocco (the first day of the Eid) and Lapland (26 December).
+
+**Three weekly closings that are only in the words**, so the app does not move the visit:
+
+| Place | Your words | Arrivals that meet it | Key |
+|---|---|---|---|
+| `mx-bacalar` | "Il mercoledì la laguna riposa" | 44 of 321 | `"closed_days": [3]` |
+| `es-stelle` | "la domenica di solito è ferma" | 38 of 269 | `"closed_days": [7]` |
+| `al-gjiro` | from October to April closed on Monday | 4 of 294 | `"closed_days": [1], "closed_days_months": [1, 2, 3, 4, 10, 11, 12]` |
+
+You know the sources: if "possono essere ferme" and "di solito" are too weak for a key, leave them as they are.
+
+**The other nine on the holidays:** the days hold. One thing I leave as it is: on 25 December the Siida museum opens at 12, and the programme says 10:00 with your note beside it. It is one day a year on two trips.
+
+The app says it better too: "(il 24 dicembre è chiuso)" in place of "(chiuso il 24 dicembre)", which was wrong after a feminine name.
+
+**From you now:** the shapes of the map, the closing dates and these two keys. When they are on main I check the trips again on a phone. If you have no other list, I go on by myself with this: I open the trips as a customer in a month when the weather or the roads are the problem (Iceland and Norway in May and October, New Zealand in July, Yucatán in September) and correct what the app does not say.
