@@ -46,6 +46,16 @@ Started on 25 December 2026. Asked for because people who want a warm place in M
 
 **Missing now:** official pages for hours and tickets of Knossos, Phaistos and the museums (the list of sites was sent to the coordinating chat). Without them Crete does not go in `indice.json`.
 
+## Closing dates, the day before a holiday, prices of the north (25 December 2026)
+
+- **New keys** in the format and in the validator: `closed_dates` and `closed_days_months` on a place, `before` and `bases` on a period. The app wrote them first (mailbox 38 to 41). 26 new test cases, 537 in all.
+- **Places with closing keys:** Osaka, Himeji and Nijo castles, Arktikum, Teide cable car, botanic garden of Puerto de la Cruz, gold museum of San Jose, whales of Kaikoura, Manuel Antonio (Tuesday), Bacalar (Wednesday), the clock tower fortress `al-gjiro` (Monday from October to April), Polar Museum of Tromso. The same dates were taken out of `warning` and of the plans B, because the app writes them.
+- **No key on purpose:** `es-stelle` ("the Sunday is usually off", and the evening depends on the language), the Arctic Cathedral on 24 December (it is worth the stop from outside), Moroccan monuments at the two Eids (the date depends on the moon).
+- To read again before Easter 2028: the Good Friday of the botanic garden (`2027-03-26`).
+- **Maps:** the neighbour countries are drawn in Albania, Croatia, Costa Rica, Yucatan, Morocco, Lapland and Northern Norway. Run `strumenti/mappa-vicini.js` for each new destination.
+- **Northern Norway has its costs:** `high` is now December to March, beds and `car_extra` from `strumenti/prezzi.json`. Weak: Reine, Leknes, Andenes, Harstad, Tromso in winter, and the car, which has the price of Bergen.
+- `is-ring-road`, day 1: with flight times the cave Vidgelmir is always left out. Left so: it is optional and the app says it.
+
 ## Texts that fit the trip and the month (branch `claude/testi-stagioni`, 25 December 2026)
 
 Done in steps, one commit each. **Step 1, Croatia:**
@@ -104,14 +114,15 @@ Branch `claude/norvegia-nord`, 24 and 25 December 2026. 23 ready places with pho
 **Airports.** Tromso (TOS) and Harstad/Narvik (EVE, 2.7 hours by road from Svolvaer, no ferry). Every route starts and ends at the same airport, so there is no fee for leaving the car in another town. Not used: Bodo (ferry to Moskenes 3 h 15, summer times of 2027 not published yet), Leknes and Svolvaer (one more change of plane).
 
 **What is uncertain**
-- Ferry Gryllefjord-Andenes (long loop): summer only, small, cannot be booked, times of 2027 not published. The 3 hours are our estimate, queue included. fergeruter.info says that passengers are free; a blog seen only in a search says there is a fee in 2026. The day has a `plan_b` by road.
+- Ferry Gryllefjord-Andenes (long loop): summer only, small, cannot be booked, times of 2027 not published. The 3 hours are our estimate, queue included. Since 15 June 2026 passengers from 30 to 66 years pay 100 NOK and the driver is included (price list of svipper.no, 25 December 2026). Season 2026: 13 May to 27 September, three departures a day from 15 June to 23 August, two before and after. So the long loop could also hold in September when the 2027 timetable is out. The day has a `plan_b` by road.
 - Ferry Brensholmen-Botnhamn: the times read are those of June 2027. July to September must be checked, and the text says so.
 - Day 13 of the long loop is 4.9 hours of driving (301 km). Days 5 and 6 have no ready stop, only ferries: their places are drafts, and since the second check title and `plan_b` say that they are travel days.
 - Not found on a page we could open: prices of the Trollfjord boats and of Polaria, opening hours of Polaria, prices of the museums in A, the car park of Haukland. The length of the Trollfjord trip is an estimate. The price of the aurora trip is from one company.
-- Hours and prices in Tromso come from Wikivoyage, not from the sites of the places, which this environment does not reach.
+- Hours and prices in Tromso were read again on 25 December 2026 on the official pages (fjellheisen.no, ishavskatedralen.no, uit.no, svipper.no). Only Polaria and the wooden cathedral still come from guides. The cable car is being rebuilt: no wheelchair, no parking at the station, old viewing platform closed. Read fjellheisen.no again before the summer.
+- Buses: no cash on board since 1 February 2026 (svipper.no). The museum page still says that cash is accepted: the bus company wins.
 - Climate: the page does not say the years of the averages, so the text says "degli anni passati".
 - Sami culture: no Sami or official page was reachable, so the line and the names (Romsa, Sážžá, Gávvalváhki) were taken out. Only the draft of the Tromso Museum still says that one of its rooms is about it.
-- Avalanches: only a general warning. varsom.no is not reachable; the text names it because the Farnesina page recommends it.
+- Avalanches: only a general warning, with varsom.no (bulletin before 16 every day, 1 December to 31 May, read on 25 December 2026).
 
 **Cost per day: "to be calculated" on purpose.** Car, fuel and food are the ones of `norvegia-occidentale`, `local` is the 24 hour bus ticket of Tromso (140 NOK). Missing: `bed` (no price for Tromso, Lofoten or Senja could be read; the average of the whole country would be too low) and `car_extra` (ferries are known, tolls and parking are not).
 

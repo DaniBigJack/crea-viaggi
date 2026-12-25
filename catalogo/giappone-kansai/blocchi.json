@@ -135,6 +135,9 @@
     },
     {
       "id": "jp-nijo",
+      "closed_dates": ["12-26/01-03"],
+      "closed_days": [2],
+      "closed_days_months": [1, 7, 8, 12],
       "destination": "giappone-kansai",
       "base": "kyoto",
       "name": "Il castello di Nijo e i pavimenti che cantano",
@@ -178,7 +181,7 @@
         "https://nijo-jocastle.city.kyoto.lg.jp/?lang=en"
       ],
       "checked_at": "2026-12-24",
-      "warning": "Chiuso dal 29 al 31 dicembre. Il palazzo Ninomaru è chiuso anche dal 26 al 28 dicembre, dall'1 al 3 gennaio e i martedì di gennaio, luglio, agosto e dicembre (se il martedì è festa, il giorno dopo)."
+      "warning": "I giorni di chiusura sono quelli del palazzo Ninomaru: se il martedì è festa, chiude il giorno dopo."
     },
     {
       "id": "jp-arashiyama",
@@ -507,6 +510,7 @@
     },
     {
       "id": "jp-castello-osaka",
+      "closed_dates": ["12-28/01-01"],
       "destination": "giappone-kansai",
       "base": "osaka",
       "name": "Il castello di Osaka",
@@ -549,7 +553,7 @@
         "https://www.japan-guide.com/e/e4000.html"
       ],
       "checked_at": "2026-12-24",
-      "warning": "La torre è chiusa dal 28 dicembre all'1 gennaio. Nei giorni pieni c'è coda: si può comprare il biglietto online."
+      "warning": "Nei giorni pieni c'è coda: si può comprare il biglietto online."
     },
     {
       "id": "jp-dotonbori",
@@ -867,6 +871,7 @@
     },
     {
       "id": "jp-himeji",
+      "closed_dates": ["12-29/12-30"],
       "destination": "giappone-kansai",
       "base": "himeji",
       "name": "Himeji, l'airone bianco",
@@ -910,7 +915,7 @@
         "https://www.himejicastle.jp/en/"
       ],
       "checked_at": "2026-12-24",
-      "warning": "Chiuso il 29 e il 30 dicembre. Le scale interne sono molto ripide e si fanno senza scarpe: servono calze spesse. All'ingresso danno una borsa per portare le scarpe con sé. Nei giorni affollati si aspetta."
+      "warning": "Le scale interne sono molto ripide e si fanno senza scarpe: servono calze spesse. All'ingresso danno una borsa per portare le scarpe con sé. Nei giorni affollati si aspetta."
     },
     {
       "id": "jp-kinosaki",

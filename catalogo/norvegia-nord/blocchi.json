@@ -693,23 +693,25 @@
       "duration_h": 1.75,
       "difficulty": 1,
       "wild": 2,
-      "cost_eur": 51,
-      "cost_note": "545 NOK andata e ritorno (marzo 2025): il prezzo può essere cambiato.",
+      "cost_eur": 60,
+      "cost_note": "645 NOK andata e ritorno (dicembre 2026).",
       "optional": false,
       "weather": true,
-      "warning": "Con vento forte non parte. In cima, d'inverno, possono esserci neve e ghiaccio: si resta vicino all'edificio. D'inverno di solito gira dalle 10 alle 22. Orari e lavori alle stazioni si controllano il giorno prima.",
-      "text": "In quattro minuti la funivia sale a 420 metri: sotto ci sono Tromsø sulla sua isola, il ponte e i fiordi. D'estate c'è chi sale a mezzanotte per il sole; d'inverno, con il buio, si vedono le luci della città. In cima ci sono una terrazza e un ristorante.",
+      "warning": "Con vento forte non parte. Le stazioni sono in lavori: per ora la vecchia piattaforma panoramica è chiusa, non si può salire con sedia a rotelle o deambulatore e non si parcheggia davanti. Il biglietto comprato online vale solo per l'orario scelto. In inverno in cima possono esserci neve e ghiaccio. Orari e lavori si controllano il giorno prima su fjellheisen.no.",
+      "text": "In quattro minuti la funivia sale a 421 metri: sotto ci sono Tromsø sulla sua isola, il ponte e i fiordi. D'estate c'è chi sale a mezzanotte per il sole; d'inverno, con il buio, si vedono le luci della città. In cima c'è un caffè con la vista sulla città. Una navetta compresa nel biglietto parte dal centro, davanti all'albergo Scandic Ishavshotel.",
       "photo": "funivia-tromso",
       "art": "cabina",
       "chapter": "funivia-tromso",
       "level": "researched",
       "sources": [
+        "https://www.fjellheisen.no/",
+        "https://www.fjellheisen.no/viktig-informasjon",
         "https://en.wikipedia.org/wiki/Fjellheisen",
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
       "checked_at": "2026-12-25",
       "open": [
-        "10:00",
+        "09:00",
         "20:00"
       ]
     },
@@ -741,16 +743,18 @@
       "difficulty": 1,
       "wild": 1,
       "cost_eur": 8,
-      "cost_note": "90 NOK per entrare (marzo 2026).",
+      "cost_note": "90 NOK per entrare, gratis sotto i 12 anni (dicembre 2026).",
       "optional": false,
       "weather": false,
-      "warning": "Fuori dall'estate gli orari per entrare sono ridotti e possono cambiare: si controllano il giorno prima.",
+      "warning": "Nel 2026 si entrava dalle 10 alle 17, da giugno a metà agosto dalle 9 alle 18, e la domenica solo dalle 13. Nei giorni di festa e durante matrimoni e funerali cambia o chiude: gli orari del giorno sono su ishavskatedralen.no.",
       "text": "Grandi triangoli bianchi di cemento e alluminio, come una tenda o un'isola di ghiaccio: è la chiesa di Tromsdalen, del 1965, di fronte alla città. Dentro, una parete intera è una vetrata colorata di Victor Sparre del 1972. Da fuori si vede a ogni ora.",
       "photo": "cattedrale-artica",
       "art": "cattedrale",
       "chapter": "cattedrale-artica",
       "level": "researched",
       "sources": [
+        "https://ishavskatedralen.no/en/besok/",
+        "https://ishavskatedralen.no/en/besok/apningstider/",
         "https://en.wikipedia.org/wiki/Arctic_Cathedral",
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
@@ -759,6 +763,7 @@
     },
     {
       "id": "no-museo-polare",
+      "closed_dates": ["05-01", "05-17"],
       "destination": "norvegia-nord",
       "base": "tromso",
       "name": "Museo polare",
@@ -784,23 +789,25 @@
       "duration_h": 1.25,
       "difficulty": 1,
       "wild": 1,
-      "cost_eur": 11,
-      "cost_note": "120 NOK sulla guida letta: il prezzo può essere salito.",
+      "cost_eur": 12,
+      "cost_note": "130 NOK (2026).",
       "optional": false,
       "weather": false,
-      "warning": "Le sale sulla caccia possono fare impressione ai bambini piccoli. Nei giorni di festa gli orari possono cambiare: si controllano prima.",
-      "text": "In un vecchio magazzino del 1830, vicino al porto, le storie dei cacciatori dell'Artico e delle grandi spedizioni partite da Tromsø. Alcune sale mostrano la caccia agli animali con molta franchezza. I testi sono spesso solo in norvegese: serve la guida stampata.",
+      "warning": "Le sale sulla caccia possono fare impressione ai bambini piccoli. Di solito è aperto ogni giorno dalle 10 alle 18; nei giorni di festa gli orari possono cambiare: si controllano prima.",
+      "text": "Nei vecchi edifici della dogana, vicino al porto, le storie dei cacciatori dell'Artico e delle grandi spedizioni partite da Tromsø. Alcune sale mostrano la caccia agli animali con molta franchezza. I testi sono spesso solo in norvegese: serve la guida stampata.",
       "photo": "museo-polare",
       "art": "molo",
       "chapter": "museo-polare",
       "level": "researched",
       "sources": [
+        "https://en.uit.no/tmu/polarmuseet/planlegg",
+        "https://uit.no/tmu/polarmuseet/planlegg",
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
       "checked_at": "2026-12-25",
       "open": [
-        "11:00",
-        "15:30"
+        "10:00",
+        "16:30"
       ]
     },
     {
@@ -876,7 +883,7 @@
       "cost_eur": 0,
       "optional": false,
       "weather": false,
-      "warning": "La domenica i negozi sono chiusi. La cattedrale apre martedì e venerdì, dalle 12 alle 16. D'inverno i marciapiedi sono spesso ghiacciati.",
+      "warning": "La cattedrale qui si guarda da fuori: dentro si entra di solito solo martedì e venerdì, dalle 12 alle 16. La domenica i negozi sono chiusi. D'inverno i marciapiedi sono spesso ghiacciati.",
       "text": "La via principale di Tromsø: un chilometro di vecchie case di legno colorate, negozi e caffè. A metà c'è la Domkirke del 1861, l'unica cattedrale norvegese tutta di legno. I primi viaggiatori, stupiti dalla moda e dal francese, chiamarono la città «la Parigi del Nord».",
       "photo": "storgata",
       "art": "citta",

@@ -24,13 +24,15 @@
       ],
       "weather": true,
       "cost_eur": 0,
-      "cost_note": "Passeggeri gratis. Auto sotto i 6 metri 228 NOK, elettrica 160 (2026).",
+      "cost_note": "Passeggeri gratis. Auto sotto i 6 metri 228 NOK, elettrica 160; dal 20 giugno al 31 agosto 247 e 173 (2026).",
       "takes_car": true,
       "book_ahead": false,
       "operator": "Torghatten Nord",
       "text": "Circa 45 minuti tra Kvaløya e Senja, tutto l'anno. Qui contiamo anche mezz'ora di coda. A giugno 2027, da Brensholmen: 08:45, 17:00 e 19:00 nei giorni feriali. Da Botnhamn: 08:00, 16:00 e 18:00. Le corse delle 17:00 e delle 16:00 ci sono ogni giorno, ma il sabato sono le ultime.",
-      "warning": "Sono solo due o tre corse al giorno. Gli orari da luglio 2027 in poi non erano ancora usciti: si guarda di nuovo prima di prenotare e il giorno prima. Con vento forte può fermarsi.",
+      "warning": "Sono solo due o tre corse al giorno. Gli orari da luglio 2027 in poi non erano ancora usciti: si guarda di nuovo prima di prenotare e il giorno prima. Con vento forte può fermarsi. Il 24, 25 e 31 dicembre 2026 non viaggia.",
       "sources": [
+        "https://svipper.no/meny/billetter-og-priser/fergepriser/",
+        "https://svipper.no/meny/reise/rutetabeller-og-kart/rutetabeller-ferge/",
         "https://www.fergeruter.info/priser/brensholmen-botnhamn",
         "https://www.fergeruter.info/rutetider/brensholmen-botnhamn"
       ],
@@ -49,14 +51,16 @@
         8
       ],
       "weather": true,
-      "cost_eur": 0,
-      "cost_note": "Passeggeri gratis secondo la pagina letta. Auto sotto i 6 metri 925 NOK, elettrica 648 (2026).",
+      "cost_eur": 9,
+      "cost_note": "100 NOK per i passeggeri da 30 a 66 anni; chi guida è compreso nel biglietto dell'auto. Auto sotto i 6 metri 925 NOK, elettrica 648 (2026).",
       "takes_car": true,
       "book_ahead": false,
       "operator": "Torghatten Nord",
-      "text": "Unisce Senja e Andøya solo d'estate, con poche corse al giorno. La nave è piccola e di solito non si prenota: ci si mette in fila presto. Le tre ore contano anche l'attesa e sono una nostra stima.",
+      "text": "Unisce Senja e Andøya solo d'estate. Nel 2026, da metà giugno al 23 agosto, partiva da Gryllefjord alle 11, alle 15 e alle 19; dopo il 23 agosto alle 11 e alle 19. La nave è piccola e di solito non si prenota: ci si mette in fila presto. Le tre ore contano anche l'attesa e sono una nostra stima.",
       "warning": "In alta stagione si può restare a terra, e con mare grosso non parte. L'orario del 2027 non era ancora uscito, e anche la compagnia può cambiare: si controlla prima di decidere, e si tiene pronta la strada da Finnsnes.",
       "sources": [
+        "https://svipper.no/meny/billetter-og-priser/fergepriser/",
+        "https://svipper.no/meny/reise/rutetabeller-og-kart/rutetabeller-ferge/",
         "https://www.fergeruter.info/priser/andenes-gryllefjord",
         "https://www.fergeruter.info/rutetider/andenes-gryllefjord"
       ],
@@ -120,12 +124,14 @@
       ],
       "weather": false,
       "cost_eur": 12,
-      "cost_note": "125 NOK solo andata, 200 andata e ritorno (gennaio 2025). L'autobus di linea costa circa 50 NOK.",
+      "cost_note": "125 NOK solo andata, 200 andata e ritorno (gennaio 2025). L'autobus di linea costa 50 NOK (2026).",
       "book_ahead": false,
       "operator": "Flybussen",
       "text": "L'autobus dell'aeroporto porta in centro. In alternativa ci sono le linee 24, 40 e 42, circa 15 minuti, dalla fermata oltre il parcheggio, oppure il taxi.",
-      "warning": "Gli autobus di linea non prendono contanti: si paga con l'app, alla macchinetta o in negozio. La mezz'ora è una nostra stima, con l'attesa.",
+      "warning": "Gli autobus di linea non prendono contanti: si paga a bordo con Visa o Mastercard senza contatto, con l'app Svipper o alla macchinetta fuori dall'aeroporto. La mezz'ora è una nostra stima, con l'attesa.",
       "sources": [
+        "https://svipper.no/meny/billetter-og-priser/busspriser/",
+        "https://svipper.no/meny/billetter-og-priser/slik-kjoper-du-billett/billett-pa-buss/om-bord/",
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
       "checked_at": "2026-12-25"

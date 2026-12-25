@@ -270,7 +270,23 @@ const server = http.createServer((q, r) => {
         if (nome === 'sole' ? x[0] || /vento/.test(t) : !x[0] || x[1] !== 'meteo' || !/vento 55/.test(t)) visto.pianob = [x, t];
       }
     }))),
-    pagina('Valigia con le previsioni, tre giorni prima', '?v=' + CODICE + '#info', '#meteo-valigia', {
+    // Un piano B che non parla del tempo (qui la stanchezza del volo) anche con il temporale resta chiuso, e il tempo non viene dato per colpevole
+    pagina('In viaggio, con il temporale e un piano B che parla d\'altro', '?v=' + CODICE, '.pianob', {
+      database: { ...DOC, fields: campi({ dest: 'costa-rica', route: 'cr-vulcano-nuvole-pacifico', start: anno + '-12-12', persone: 3, citta: 'roma', r: { mese: 12, giorni: 8, budget: 2, clima: 1, selvaggio: 3, fatica: 3 } }) },
+      ora: `${anno}-12-13T18:00:00Z`, tempo: { segno: 'heavyrainandthunder', mm: 2, vento: 15 }, async poi(p, visto) {
+        await p.locator('.meteo b').first().waitFor(); const x = await p.locator('.pianob').first().evaluate(b => [b.open, b.firstChild.textContent]);
+        if (x[0] || /tempo non aiuta/.test(x[1])) visto.pianob = x;
+      }
+    }),
+    // In viaggio Info comincia dai numeri di emergenza; le liste di prima della partenza stanno in fondo, chiuse, e restano aperte quando la pagina si ridisegna
+    pagina('In viaggio, Info comincia dalle emergenze', '?v=' + CODICE + '#info', '#liste', {
+      database: DOC, ora: `${anno}-07-05T08:00:00Z`, async poi(p, visto) {
+        const primo = await p.locator('#v-info h2').first().innerText(), chiuse = !await p.locator('#liste[open]').count();
+        await p.locator('#liste summary').click(); await p.locator('header [data-act="tema-flip"]').click();
+        if (!/^emergenze/i.test(primo) || !chiuse || !await p.locator('#liste[open] #todo-volo').count()) visto.info = [primo, chiuse];
+      }
+    }),
+    pagina('Valigia con le previsioni, tre giorni prima','?v=' + CODICE + '#info', '#meteo-valigia', {
       database: DOC, ora: `${anno}-06-30T08:00:00Z`, tempo: { segno: 'rain', mm: .2, vento: 3 }, async poi(p, visto) {
         await p.locator('#meteo-valigia:not(:empty)').waitFor(); const t = await p.locator('#meteo-valigia').innerText(); if (!/^Previsioni per i primi \d giorni: da 9° a 9°, pioggia in \d giorni su \d\.$/.test(t)) visto.valigia = t;
       }

@@ -428,7 +428,8 @@
           let gg = copie[k] ||= copia(), a = null, z = null;
           if (T.arrivo != null) { a = andate[[k, pieni, T.arrivo]] ||= arrivo(gg, T.arrivo, { buio: b, pieni }); if (a.no) { no = { no: a.no, dove: 'arrivo' }; continue; } gg = a.gg; }
           if (T.rientro != null) { z = ritorno(gg, T.rientro, { buio: b, pieni, gia: a ? nonFac(a.perse) : 0 }); if (z.no) { no = { no: z.no, dove: 'rientro' }; continue; } gg = z.gg; }
-          if (!aperto(gg)) { no = { no: 'mese' }; continue; }
+          // Senza voli e con gli stessi giorni il viaggio c'è già in quelle date, anche se finisce in un mese che il percorso non ha: non si rifiuta, così le chiusure si dicono
+          if ((diff || a || z) && !aperto(gg)) { no = { no: 'mese' }; continue; }
           const saltate = l.meno ? luoghi(l.meno) : [], saltato = [nonFac(saltate), saltate.length, minuti(saltate)], costo = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => (a?.costo[k] || 0) + (z?.costo[k] || 0) + (saltato[k] || 0) + (l.restano[k] || 0));
           if (!bene || meglio(costo, bene.costo)) bene = { ...l, gg, a, z, costo, buio: b, saltate, primaBase: l.gg[0].base, ultimaBase: l.gg[l.gg.length - 2].base, perse: [...(a?.perse || []), ...(z?.perse || [])] };
         }

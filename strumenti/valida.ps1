@@ -182,8 +182,24 @@ function Get-Day($v) {   # 2027-04-29 or, for every year, 12-29. Nothing if ther
   $x = [datetime]::MinValue
   foreach ($y in '', '2027-') { if (($v -is [string]) -and [datetime]::TryParseExact("$y$v", 'yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture, 'None', [ref]$x)) { return $x } }
 }
+function Test-Span($w, $a, $z, $yearA, $yearZ, $long) {   # from $a to $z, both days that exist, with the year or without
+  if ($yearA -ne $yearZ) { Add-Err $w "'from' and 'to': the year in both, or in none"; return }
+  $n = ($z - $a).Days + 1
+  if ($yearA -and ($n -lt 1)) { Add-Err $w "'from' is after 'to'"; return }
+  if ($n -lt 1) { $n += 365 }   # across New Year
+  if ($n -gt 92) { Add-Err $w "it lasts $n days: more than three months is $long, or 'from' and 'to' are swapped" }
+  if ($yearA -and ($z -lt $now)) { Add-Note $w "it is over ($($z.ToString('yyyy-MM-dd'))): write the next one" }
+}
 function Test-Period($w, $p) {
-  Test-Fields $w $p @('name', 'from', 'to', 'text', 'sources', 'checked_at') @('avoid')
+  Test-Fields $w $p @('name', 'from', 'to', 'text', 'sources', 'checked_at') @('avoid', 'before', 'bases')
+  if (Test-Has $p 'before') { Test-Prose $w 'before' $p.before; if ("$($p.before)".Length -gt 140) { Add-Err $w "'before' must be one short sentence: $("$($p.before)".Length) characters, limit 140" } }
+  if (Test-Has $p 'bases') {
+    if (-not ($p.bases -is [array]) -or $p.bases.Count -eq 0) { Add-Err $w "'bases' must be a list of bases, like ['rovaniemi']" }
+    else {
+      foreach ($x in $p.bases) { if ($ctx.bases -cnotcontains $x) { Add-Err $w "base '$x' does not exist" } }
+      if (@($p.bases | Select-Object -Unique).Count -ne $p.bases.Count) { Add-Err $w "'bases' repeats a base" }
+    }
+  }
   if ((Test-Has $p 'name') -and -not (Test-Text $p.name)) { Add-Err $w "'name' is empty" }
   if (Test-Has $p 'text') { Test-Prose $w 'text' $p.text }
   if ((Test-Has $p 'avoid') -and -not ($p.avoid -is [bool])) { Add-Err $w "'avoid' must be true or false" }
@@ -191,12 +207,7 @@ function Test-Period($w, $p) {
   $a = Get-Day $p.from; $z = Get-Day $p.to
   foreach ($k in 'from', 'to') { if ((Test-Has $p $k) -and ($null -eq (Get-Day $p.$k))) { Add-Err $w "'$k' must be a day that exists, like 2027-04-29, or 12-29 for every year: '$($p.$k)'" } }
   if (($null -eq $a) -or ($null -eq $z)) { return }
-  if ($p.from.Length -ne $p.to.Length) { Add-Err $w "'from' and 'to': the year in both, or in none"; return }
-  $once = $p.from.Length -eq 10; $n = ($z - $a).Days + 1
-  if ($once -and ($n -lt 1)) { Add-Err $w "'from' is after 'to'"; return }
-  if ($n -lt 1) { $n += 365 }   # across New Year
-  if ($n -gt 92) { Add-Err $w "it lasts $n days: more than three months is a season (use 'months' in good_to_know), or 'from' and 'to' are swapped" }
-  if ($once -and ($z -lt $now)) { Add-Note $w "it is over ($($p.to)): write the next one" }
+  Test-Span $w $a $z ($p.from.Length -eq 10) ($p.to.Length -eq 10) "a season (use 'months' in good_to_know)"
 }
 
 # --- a line that holds only in some trips: in these months, with one of these places, for who drives. $trips, $blocks, $drafts come from Test-Destination ---
@@ -236,7 +247,7 @@ function Test-Book($w, $o, $needs, $there) {   # days before the visit, the ride
   if ($has.Count -gt 1) { Add-Err $w "'book_days_before' and 'book_opens_days' together: keep one" }
 }
 $blockNeed = 'id', 'destination', 'base', 'name', 'category', 'll', 'months', 'duration_h', 'difficulty', 'wild', 'cost_eur', 'optional', 'weather', 'text', 'photo', 'level', 'sources', 'checked_at'
-$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'guide', 'pickup', 'tip', 'art', 'chapter', 'open', 'closed_days', 'book_ahead', 'book_days_before', 'book_opens_days'
+$blockMay = 'cost_note', 'alternative', 'warning', 'walk', 'vehicle', 'guide', 'pickup', 'tip', 'art', 'chapter', 'open', 'closed_days', 'closed_days_months', 'closed_dates', 'book_ahead', 'book_days_before', 'book_opens_days'
 function Test-Block($b) {
   $w = "$($ctx.id)/$(if (Test-Text $b.id) { $b.id } else { '(block without id)' })"
   Test-Fields $w $b $blockNeed $blockMay
@@ -269,6 +280,22 @@ function Test-Block($b) {
     if (-not ($x -is [array]) -or $x.Count -eq 0 -or @($x | Where-Object { Test-Int $_ 1 7 }).Count -ne $x.Count) { Add-Err $w "'closed_days' must be a list of weekdays from 1 (Monday) to 7 (Sunday), like [1]" }
     elseif (@($x | Select-Object -Unique).Count -ne $x.Count) { Add-Err $w "'closed_days' repeats a day: $($x -join ', ')" }
     elseif ($x.Count -eq 7) { Add-Err $w "'closed_days' has all seven days: the place is never open" }
+  }
+  if (Test-Has $b 'closed_days_months') {
+    if ($null -eq $b.closed_days) { Add-Err $w "'closed_days_months' needs 'closed_days'" }
+    if (-not ($b.closed_days_months -is [array])) { Add-Err $w "'closed_days_months' must be a list of months, like [1, 7]" }
+    else { Test-Months "$w closed_days_months" $b.closed_days_months; if ($b.closed_days_months.Count -eq 12) { Add-Err $w "'closed_days_months' has all twelve months: leave it out" } }
+  }
+  if ($null -ne $b.closed_dates) {
+    if (-not ($b.closed_dates -is [array]) -or $b.closed_dates.Count -eq 0) { Add-Err $w "'closed_dates' must be a list, like ['12-25', '12-28/01-01']" }
+    else {
+      if (@($b.closed_dates | Select-Object -Unique).Count -ne $b.closed_dates.Count) { Add-Err $w "'closed_dates' repeats a date" }
+      foreach ($x in $b.closed_dates) {
+        $p = @("$x".Split('/')); $a = Get-Day $p[0]; $z = Get-Day $p[-1]; $v = "$w closed_dates '$x'"
+        if (-not ($x -is [string]) -or $p.Count -gt 2 -or ($null -eq $a) -or ($null -eq $z)) { Add-Err $v 'must be a day that exists, 12-25 or 2027-03-26, or two with a slash, 12-28/01-01'; continue }
+        Test-Span $v $a $z ($p[0].Length -eq 10) ($p[-1].Length -eq 10) 'a season: use months'
+      }
+    }
   }
   Test-Book $w $b "needs 'sources', with the page that says it" (@($b.sources | Where-Object { $_ }).Count -gt 0)
   if ((Test-Has $b 'vehicle') -and ($b.vehicle -cne '4x4')) { Add-Err $w "'vehicle' can only be '4x4'" }

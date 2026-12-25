@@ -73,7 +73,10 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  gli stessi posti al contrario, quelli persi non ci sono più', scr.scopri.map(s => s.k).sort().join() === ctr.scopri.map(s => s.k).sort().join() && scr.scopri.some(s => s.k === noF.D.blocks['no-aksla'].photo) && !ane.scopri.some(s => s.k === noF.D.blocks['no-aksla'].photo), ctr.scopri.map(s => s.k));
   const nzS = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06'), nzV = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06', 'christchurch'), nzC = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06', 'contrario');
   prova('  la variante può durare di più', nzS.days.length === 9 && nzV.days.length === 10 && nzV.end === '2027-02-15', nzV.end);
-  prova('  arrivando a Queenstown nessuna missione parla del cielo di Christchurch', JSON.stringify(nzS.missioni).includes('cielo di Christchurch') && !JSON.stringify(nzC.missioni).includes('cielo di Christchurch'), nzC.missioni);
+  // Una missione d'arrivo scritta qui, che nomina la città: quelle del catalogo cambiano
+  const nzM = JSON.parse(JSON.stringify(nzF)), cielo = v => JSON.stringify(vai(nzM, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06', v).missioni).includes('cielo di Christchurch');
+  nzM.extra.missions.unshift({ block: null, team: 'La prima foto di gruppo sotto il cielo di Christchurch.' });
+  prova('  arrivando a Queenstown nessuna missione parla del cielo di Christchurch', cielo() && !cielo('contrario'), nzC.missioni);
   const vS = vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-10', 'contrario', { voli: { arrivo: '2027-07-10T12:00', rientro: '2027-07-19T15:00' } });
   prova('  con gli orari dei voli', !vS.voli.guaio && vS.days[0].stops[0].h === '12:00' && /entro le 13:00/.test(vS.days.at(-1).stops.at(-1).info), [vS.voli, vS.days.at(-1).stops.at(-1)]);
   let mai; try { vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-10', 'altra'); } catch (e) { mai = e.message; } prova('  una variante che non c\'è non diventa in silenzio il percorso scritto', /non trovata/.test(mai), mai);
