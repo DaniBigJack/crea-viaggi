@@ -83,6 +83,13 @@ function Test-Place($w, $ll) {
   if ($ctx.box -and ($p[0] -lt $ctx.box[1] -or $p[0] -gt $ctx.box[3] -or $p[1] -lt $ctx.box[0] -or $p[1] -gt $ctx.box[2])) { Add-Err $w "'ll' is outside the map outline: $($p -join ', ')" }
 }
 
+function Get-Km($a, $z) {   # as the crow flies, between two [lat, lng]. Nothing if one of them is not a place: that is said elsewhere
+  $p = @($a) + @($z)
+  if ($p.Count -ne 4 -or @($p | Where-Object { Test-Num $_ }).Count -ne 4) { return }
+  $p = @($p | ForEach-Object { [double]$_ }); $x = ($p[3] - $p[1]) * [math]::Cos($p[0] * [math]::PI / 180); $y = $p[2] - $p[0]
+  111 * [math]::Sqrt($x * $x + $y * $y)
+}
+
 # --- 'flights' in regole.json: our margins, like the limits. The part may be missing, but not one of its numbers ---
 function Test-Flights($f) {
   $w = 'regole.json flights'; $e0 = $script:errors.Count
@@ -108,11 +115,7 @@ function Test-Sleep($w, $s, $at) {
   if ($null -ne $s.busy) { Test-Months $w $s.busy 'busy' }
   if ($null -ne $s.ll) {
     Test-Place $w $s.ll
-    $p = @($s.ll) + @($at)
-    if (@($p | Where-Object { Test-Num $_ }).Count -eq 4) {
-      $p = @($p | ForEach-Object { [double]$_ }); $x = ($p[3] - $p[1]) * [math]::Cos($p[0] * [math]::PI / 180); $y = $p[2] - $p[0]
-      $km = [math]::Round(111 * [math]::Sqrt($x * $x + $y * $y)); if ($km -gt 30) { Add-Err $w "'ll' is $km km away (limit 30): that is another base" }
-    }
+    $km = Get-Km $s.ll $at; if (($null -ne $km) -and ([math]::Round($km) -gt 30)) { Add-Err $w "'ll' is $([math]::Round($km)) km away (limit 30): that is another base" }
   }
   Test-Sources $w $s.sources
   Test-Checked $w $s.checked_at
@@ -334,12 +337,48 @@ function Test-Runs($w, $l) {
   if ((($null -ne $l.runs) -or ($null -ne $l.runs_back)) -and ((@('train', 'bus', 'transfer') -cnotcontains $l.by) -or @($d.airports | Where-Object { @($l.from, $l.to) -ccontains $_.code }).Count -eq 0)) { Add-Note $w "nobody sees the first and last ride: the app reads them only on a train, bus or transfer from or to an airport" }
 }
 
+# --- the stop or the station where people get on. The app writes "Si sale qui: <name>." and "Naviga" goes there ---
+$boardKm = 15; $boardName = 40   # an airport or a big bus station is up to about 10 km from the middle of its town. 40 letters: one line of a phone
+function Get-Where($id) {   # where a link starts or ends
+  $x = @(@($d.airports | Where-Object { $_.code -ceq $id }) + @($d.hubs | Where-Object { $_ -and ($_.id -ceq $id) }) + @($d.bases | Where-Object { $_.id -ceq $id }))[0]
+  if ($null -eq $x) { $x = $blocks[[string]$id] }
+  if ($null -ne $x) { , @($x.ll) }
+}
+function Test-Board($w, $l) {
+  $far = @{}
+  foreach ($p in @('board', 'from', 'to'), @('board_back', 'to', 'from')) {
+    $k = $p[0]; $x = $l.$k
+    if ($null -eq $x) { continue }
+    if (-not ($x -is [Management.Automation.PSCustomObject])) { Add-Err $w "'$k' must be { name, ll }"; continue }
+    $v = "$w $k"
+    Test-Fields $v $x @('name', 'll') @()
+    if (Test-Has $x 'name') {
+      if (-not (Test-Text $x.name)) { Add-Err $v "'name' is empty" }
+      else {
+        Test-Prose $v 'name' $x.name
+        if ($x.name.Length -gt $boardName) { Add-Err $v "'name' is too long for one line of a phone ($($x.name.Length) characters, limit $boardName): the rest goes in 'text'" }
+        if ($x.name -cne $x.name.Trim() -or $x.name -match '[.\r\n]$|\s\s|[\r\n]') { Add-Err $v "'name' must be one line, without spaces around it and without a full stop: the app adds it" }
+      }
+    }
+    if (-not (Test-Has $x 'll')) { continue }
+    if (-not ($x.ll -is [array]) -or $x.ll.Count -ne 2 -or @($x.ll | Where-Object { Test-Num $_ }).Count -ne 2) { Add-Err $v "'ll' must be [lat, lng]"; continue }
+    $km = Get-Km $x.ll (Get-Where $l.($p[1])); $other = Get-Km $x.ll (Get-Where $l.($p[2]))
+    if ($null -eq $km) { continue }
+    if ($km -gt $boardKm) { Add-Err $v "'ll' is $([math]::Round($km, 1)) km from '$($l.($p[1]))' (limit $boardKm): $(if (($null -ne $other) -and ($other -le $boardKm)) { "it is the stop of '$($l.($p[2]))'" } else { 'another place, or [lat, lng] in the wrong order' })" }
+    elseif (($null -ne $other) -and ($other -lt $km)) { $far[$k] = "$v | 'll' is nearer to '$($l.($p[2]))' than to '$($l.($p[1]))'" }
+  }
+  if ($far.Count -eq 2) { Add-Err $w "'board' and 'board_back' are swapped: 'board' is where people get on at '$($l.from)', 'board_back' at '$($l.to)'" }
+  else { foreach ($m in $far.Values) { Add-Note ($m -split ' \| ', 2)[0] "$(($m -split ' \| ', 2)[1]): is it the stop of the other end?" } }
+  if (($null -ne $l.board_back) -and ($l.both_ways -ne $true)) { Add-Err $w "'board_back' is only for a link with 'both_ways' true" }
+}
+
 # --- one link: train, ferry, flight... ---
 function Test-Link($l) {
   $w = "$($ctx.id)/link $($l.id)"
-  Test-Fields $w $l @('id', 'by', 'from', 'to', 'both_ways', 'hours', 'months', 'weather', 'cost_eur', 'sources', 'checked_at') @('cost_note', 'operator', 'text', 'warning', 'book_ahead', 'book_days_before', 'book_opens_days', 'overnight', 'takes_car', 'closed_days', 'closed_days_months', 'closed_dates', 'runs', 'runs_back')
+  Test-Fields $w $l @('id', 'by', 'from', 'to', 'both_ways', 'hours', 'months', 'weather', 'cost_eur', 'sources', 'checked_at') @('cost_note', 'operator', 'text', 'warning', 'book_ahead', 'book_days_before', 'book_opens_days', 'overnight', 'takes_car', 'closed_days', 'closed_days_months', 'closed_dates', 'runs', 'runs_back', 'board', 'board_back')
   Test-Closed $w $l
   Test-Runs $w $l
+  Test-Board $w $l
   if (-not ($l.id -is [string]) -or ($l.id -cnotmatch '^[a-z]{2}-[a-z0-9]+(-[a-z0-9]+)*$')) { Add-Err $w "'id' must look like jp-treno-tokyo-kyoto" }
   if ($rules.link_types -cnotcontains $l.by) { Add-Err $w "'by' must be one of: $($rules.link_types -join ', ')" }
   foreach ($k in 'from', 'to') { if ($ctx.places -cnotcontains $l.$k) { Add-Err $w "'$k' is not an airport, hub, base or ready block: '$($l.$k)'" } }
