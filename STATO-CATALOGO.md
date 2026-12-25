@@ -801,6 +801,8 @@ Wikivoyage (3 pages) and Wikipedia (about 20) were read, then answered 429: stop
 - Do not share: sinava, kalakeli, yvonneoelsner, alessandrorossini, kh-67, anselmoportes, lopamudrabarman, dayseraph, peterolthof, adamnowak, polandmfa, ntrinkhaus, bazylek, mikebertino90, photoshopnogo.
 - Winter photos: only Villa Koliba (January 2009), the cover of the winter route. The others are of summer.
 
+**Tests on 25 December 2026, with `main` merged:** `build.ps1` with nothing refused; `prova-componi.js` alone 163 of 163; `prova-abbina.js` 27 of 27, `prova-voli.js` 122 of 122, `prova-costi.js` 18 of 18, `prova-pagine.js` 38 of 38, `prova-google.js` 34 of 34, `prova-trasloco.js` 27 of 27, `prova-vecchi.js` 4 of 4. The three routes at 390x844 in each of their months (24 trips, five pages each): no error, nothing wider than the screen. Screenshots looked at: the first screen of all 24 (programme, places, info, map), and in full the programme of December, August and October, the info page of December and the places of August. Not looked at: the book, the PDF, dark mode, a real phone.
+
 **Request to the app chat (small):** the map draws neighbour countries in the colour of the sea. Near Zakopane Slovakia looks like water. The same happens in Lapland.
 
 ## Next
