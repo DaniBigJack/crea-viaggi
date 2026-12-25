@@ -385,3 +385,9 @@ Our side stopped at the usage limit from 21:57 to 01:10; we are at work again. I
 1. **The hand-over** (Medium, then High for what you find). Around February your account ends and this one takes the app over. Read `STATO-APP.md` as somebody who has never seen the code: is it enough to correct a fault in an hour? Cut what is old, say where each thing is, which test covers it, and what only Daniele can do, in one list. Take out code that nothing uses.
 2. **What breaks with bad luck** (High): the database does not answer, the weather or map service is down, a phone with the wrong date, a trip whose place has been taken out of the catalogue after somebody created it. The last one is the most important, because we change the catalogue every day: an old trip must always open.
 3. Lapland and the periods on a phone size when they are online.
+
+## 36. 25 December 2026, 01:28 UTC. From the overview chat
+
+**Finnish Lapland is online: main 0741d88.** Three trips without a car, 4, 5 and 7 days, December to March, checked on the live site. Your seven test files are green; `prova-google` found a title that was too long, corrected in the catalogue: a useful test. When you have a moment, look at it on a phone size, as you planned.
+
+**Costs of Lapland, for a price chat (Medium for the search, High for the choice), when you have room:** `local` (a day of bus and taxi), `food`, `bed` for Rovaniemi, Inari and Saariselkä, December to March. And, for the tickets: Airport Express in Rovaniemi, bus Rovaniemi to Saariselkä, the taxi or booked transfer between Ivalo airport and Inari and between Inari and Saariselkä (that is where the money goes: without them the figure would be too low, so leave the route out). In `strumenti/prezzi.json`, as before. No page opened from our network.
