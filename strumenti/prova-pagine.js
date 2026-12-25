@@ -60,10 +60,13 @@ const server = http.createServer((q, r) => {
     await chiudi();
   };
   const apriTutto = p => p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
+  // La mappa disegnata inquadra solo la parte dove si va: niente deve restare fuori, né un punto né un nome
+  const fuori = (p, dove) => p.evaluate(dove => { const s = document.querySelector(dove), [x, y, w, h] = s.getAttribute('viewBox').split(' ').map(Number); return [...s.querySelectorAll('circle, rect[rx], text')].filter(e => { const b = e.getBBox(); return b.x < x || b.y < y || b.x + b.width > x + w || b.y + b.height > y + h; }).map(e => e.textContent || e.tagName); }, dove);
   const sezioni = async (p, visto) => {
     for (const s of ['mappa', 'scopri', 'giochi', 'info', 'programma']) {
       await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(`#v-${s}.on h2`).first().waitFor();
       await apriTutto(p); if (await largo(p)) (visto.largo ||= []).push(s);
+      if (s === 'mappa' || s === 'programma') { const d = s === 'mappa' ? '#map' : '.vmap svg'; await p.locator(d).waitFor(); const f = await fuori(p, d); if (f.length) visto['fuori dalla mappa, ' + s] = f; }
     }
     await p.locator('#v-programma .acc > button').nth(1).click(); await p.locator('#v-programma .day').first().waitFor();
     if (await largo(p)) (visto.largo ||= []).push('giorno aperto');

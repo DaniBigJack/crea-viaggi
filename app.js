@@ -111,7 +111,13 @@ function routePts() { return DAYS.flatMap(d => [...d.stops.map(s => s.ll), d.ll]
 function mapSVG(sel, mode, width) {
   const all = DAYS.flatMap((d, i) => d.stops.map((s, j) => ({ ...s, i, j }))), bases = DAYS.filter(d => d.base);
   let vb = [0, 0, M.w, M.h];
-  if (sel != null) {
+  if (sel == null) {   // tutto il viaggio: solo la parte della mappa dove si va (Tromsø senza le Lofoten), con un margine per i nomi e senza uscire dal disegno
+    const pts = routePts(), [xs, ys] = [0, 1].map(k => pts.map(p => p[k]).sort((a, b) => a - b)), lungo = v => v.at(-1) - v[0];
+    const orlo = [[xs, M.w], [ys, M.h]].some(([v, max]) => v[0] < M.w * .025 || v.at(-1) > max - M.w * .025) ? .025 : 0;   // una tappa sul bordo del disegno (Látrabjarg): un filo di margine in più
+    const W = M.w * (1 + orlo * 2), H = M.h * (1 + orlo * 2), z = Math.min(1, Math.max(.6, (lungo(xs) + M.w * .06) * 1.4 / W, (lungo(ys) + M.h * .06) * 1.25 / H)), w = W * z, h = H * z;
+    const da = (v, l, max) => Math.min(max * (1 + orlo) - l, Math.max(-max * orlo, (v[0] + v.at(-1) - l) / 2));
+    vb = [da(xs, w, M.w), da(ys, h, M.h), w, h];
+  } else {
     const pts = [...DAYS[sel].stops.map(s => s.ll), DAYS[sel].ll, sel ? DAYS[sel - 1].ll : DAYS[0].ll].map(xy);
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
     let w = Math.max(Math.max(...xs) - Math.min(...xs), 160) * 1.35, h = Math.max(Math.max(...ys) - Math.min(...ys), 160) * 1.35;
@@ -129,22 +135,23 @@ function mapSVG(sel, mode, width) {
   notti.forEach(d => L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs * .92, o: r * 2, k: 'b' }));
   if (mode === 'rw') (T.etichette || []).forEach(([t, la, lo, k]) => L.push({ p: xy([la, lo]), t, f: fs * (k === 'c' ? .86 : .95), o: r * (k === 'c' ? 2 : 1.6), k }));
   if (!hero) {
-    bases.forEach(d => { const i = DAYS.indexOf(d); if (sel == null ? bases.findIndex(e => e.base === d.base) === bases.indexOf(d) : i === sel) L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs, o: r * 2.2 }); });
+    bases.forEach(d => { const i = DAYS.indexOf(d); if (sel == null ? bases.findIndex(e => e.base === d.base) === bases.indexOf(d) : i === sel) L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs, o: r * 2.2, base: true }); });
     // Un luogo con lo stesso nome del posto dove si dorme (Te Anau, Dunedin) si scrive una volta sola
     if (sel != null) DAYS[sel].stops.forEach(s => { const t = s.n.split(',')[0].replace(/^(Traghetto|Strada) /, '').split(' – ')[0]; if (!L.some(l => l.t === t)) L.push({ p: xy(s.ll), t, f: fs * .85, o: r * 1.6 }); });
   }
   const box = [], dots = mode === 'hero' ? notti.map(d => xy(d.ll)) : [...all.filter(on).map(s => xy(s.ll)), ...bases.map(d => xy(d.ll))];
-  const hit = b => b[0] < vx || b[2] > vx + vw || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) || dots.some(([x, y]) => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
-  const hitL = b => b[0] < vx || b[2] > vx + vw || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);   // nomi della mappa grande: possono passare sopra i puntini
+  const hit = b => b[0] < vx + fs * .4 || b[2] > vx + vw - fs * .4 || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) || dots.some(([x, y]) => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
+  const hitL = b => b[0] < vx + fs * .4 || b[2] > vx + vw - fs * .4 || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);   // nomi della mappa grande: possono passare sopra i puntini
   const cerchio = b => P0[0] + r * 2.4 > b[0] && P0[0] - r * 2.4 < b[2] && P0[1] + r * 2.4 > b[1] && P0[1] - r * 2.4 < b[3];   // il cerchio della partenza: un nome ci passa sopra solo se non c'è altro posto (San José)
   const labels = L.map(l => {
     const w = l.t.length * l.f * .6, [x, y] = l.p;
     const tries = [[x + l.o, y, 'start'], [x - l.o, y, 'end']];
-    if (l.k) tries.push([x, y - l.o - l.f * .35, 'middle'], [x, y + l.o + l.f * .75, 'middle']);
-    if (l.k === 'b') for (const dy of [l.o + l.f * .75, -l.o - l.f * .35]) tries.push([x + l.o, y + dy, 'end'], [x - l.o, y + dy, 'start']);   // vicino al bordo: sopra o sotto, spostato di lato
-    for (const [bx, by, a, prima] of l.k === 'b' ? [...tries.map(t => [...t, true]), ...tries] : tries) {
+    if (l.k || l.base) tries.push([x, y - l.o - l.f * .35, 'middle'], [x, y + l.o + l.f * .75, 'middle']);
+    if (l.k === 'b' || l.base) for (const dy of [l.o + l.f * .75, -l.o - l.f * .35]) tries.push([x + l.o, y + dy, 'end'], [x - l.o, y + dy, 'start']);   // vicino al bordo: sopra o sotto, spostato di lato
+    // prima un posto libero da tutto; se non c'è, il nome di dove si dorme può passare sopra un puntino: meglio che non averlo
+    for (const [bx, by, a, prima] of l.k === 'b' || l.base ? [...tries.map(t => [...t, true]), ...tries] : tries) {
       const x0 = a === 'start' ? bx : a === 'end' ? bx - w : bx - w / 2, b = [x0, by - l.f * .7, x0 + w, by + l.f * .5];
-      if (!(l.k && l.k !== 'p' ? hitL(b) || prima && cerchio(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
+      if (!(l.base ? (prima ? hit : hitL)(b) : l.k && l.k !== 'p' ? hitL(b) || prima && cerchio(b) : hit(b)) && b[1] > vb[1] && b[3] < vb[1] + vb[3]) {
         box.push(b);
         const dot = l.k === 'p' ? '' : l.k === 'c' ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * .8).toFixed(1)}" fill="#fff" stroke="#163c54" stroke-width="1" vector-effect="non-scaling-stroke"/>` : '';
         return dot + `<text x="${bx.toFixed(1)}" y="${(by + l.f * .35).toFixed(1)}" font-size="${l.f.toFixed(1)}" text-anchor="${a}"${l.k ? ` class="ml ml-${l.k}" style="stroke-width:${(l.f * .32).toFixed(1)}px"` : ''}>${esc(l.t)}</text>`;

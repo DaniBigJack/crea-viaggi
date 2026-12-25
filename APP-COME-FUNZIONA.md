@@ -181,4 +181,4 @@ Chosen by Daniele on 24 December 2026.
 - Each question has a photo at the top and the choices near the thumb. `possibili()` in `crea.js` picks the photos among the covers of the routes that still fit; `scena.js` changes one every five seconds, never with "reduce motion". `APRE` is a short list of covers to start with.
 - Photos are 1024 pixels wide: do not make them fill a whole phone screen.
 - From 900 px (the end of `app.css`): `.colonne` holds two columns. Below 900 px nothing changes.
-- The simple map (`mapSVG()`) writes a name only where there is room.
+- The drawn map (`mapSVG()` in `app.js`, also in the PDF) shows only the part where the trip goes, never less than 60% of the map of the destination, so that a coast stays in view. It writes the name of every place where one sleeps, if there is room even on top of a dot; when two are too near, one stays without (La Gomera). `prova-pagine.js` fails if a stop or a name is outside.

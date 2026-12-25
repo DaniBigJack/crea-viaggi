@@ -92,6 +92,7 @@ textarea.i{min-height:90px;resize:vertical}
 .day h3{font-size:24px;font-weight:800}
 .day .sub{color:var(--mute);margin:4px 0 12px;font-size:15px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(min-content,1fr));gap:8px;margin:0 0 14px}
+.facts:has(>:nth-child(2):last-child){grid-template-columns:1fr 1fr}   /* due sole: "Non sorge" sta su una riga */
 .facts.f4{display:flex;flex-wrap:wrap}
 .facts.f4 div{flex:1 0 calc(25% - 8px);min-width:min-content;padding:10px 8px}.facts.f4 b{font-size:14px;white-space:nowrap}
 @media(max-width:369px){.facts.f4 div{flex-basis:calc(50% - 8px)}}
