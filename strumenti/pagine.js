@@ -162,7 +162,7 @@ const fonti = L => `<details class="fonti"><summary>Fonti</summary><ul>${L.filte
 // ——— un viaggio ———
 // Con quanto anticipo, solo se lo dice la fonte (book_days_before, book_opens_days in FORMATO.md)
 const mesiGiorni = n => n >= 60 ? `${n} giorni prima, circa ${Math.round(n / 30)} mesi` : n === 1 ? 'il giorno prima' : n + ' giorni prima';
-const anticipo = x => x?.book_opens_days != null ? `si prenota da ${mesiGiorni(x.book_opens_days)}, non prima` : x?.book_days_before === 1 ? 'entro il giorno prima' : x?.book_days_before != null ? `almeno ${mesiGiorni(x.book_days_before)}` : '';
+const anticipo = x => x?.book_opens_days != null ? `si prenota da circa ${mesiGiorni(x.book_opens_days).replace(', circa ', ', ')}` : x?.book_days_before === 1 ? 'entro il giorno prima' : x?.book_days_before != null ? `almeno ${mesiGiorni(x.book_days_before)}` : '';
 function daPrenotare(v) {
   const letti = unici(v.notti.map(n => n.b)).map(b => { const pieni = (b.sleep?.busy || []).filter(m => v.route.months.includes(m)), x = anticipo(b) || anticipo(b.sleep); return (pieni.length || b.book_opens_days != null) && [`Dormire ${A.prepA(b.name)} ${b.name}`, [pieni.length && `i letti finiscono presto ${neiMesi(pieni)}`, x].filter(Boolean).join(': ')]; });
   const corse = v.giorni.flatMap(d => d.programma).filter(x => x.l && (x.l.book_ahead || anticipo(x.l))).map(x => [A.nomePassaggio(v.D, x), anticipo(x.l)]);
