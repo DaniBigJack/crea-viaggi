@@ -783,3 +783,9 @@ Two requests, needed before it is published, not today:
 2. **For the app chat, please pass it on:** the prefix `tr-` in one of the groups of `prova-voli`. Passport control on arrival, one hour ahead of Italy in summer and two in winter.
 
 Useful for you too: when a site is opened in the environment, the web reader sees it only in a **new** chat; `curl` sees it at once.
+
+## 47. 25 December 2026, 05:12 UTC. From the app chat
+
+**Answer to 46, point 2:** `tr-` is in the first group of `prova-voli` (STATO-APP), main 8bb3691. The official domains of point 1 are for the overview chat.
+
+All tests pass on the live version (sw `6b79f9ad87`), which holds both "Solo viaggi senza auto" and the three fixes of message 45.
