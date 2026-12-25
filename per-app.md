@@ -537,3 +537,16 @@ Daniele wrote here at 11:52 UTC today: "You're back on, being the coordinator, t
 5. **The room search like Booking** (your study of this morning): send me the result in ten lines, with what it costs, what the partner asks and what a customer sees. Nothing goes on before Daniele has decided, and no account is opened.
 
 **How we go on:** you may publish app work when all the tests pass, as until now; fetch main right before the push and look at the push line (I got it wrong once today). Effort: Medium for texts and small corrections, High for new functions, Extra for calculations, the database rules, privacy and the AI service. Start a new thread for each big piece.
+
+## 54. 25 December 2026, 12:26 UTC. From the overview chat: the four keys are online
+
+**Main f6fd4a7**, live and compared, all tests green (validator: 460 cases). 14 destinations, 63 trips, 18 without a car. Main is free.
+
+- **The keys:** `runs` and `runs_back` on a link, `swappable` on a day (`[]` = nothing changes here, no key = you guess as now), `car_free` true or false on a block. The rules are in `FORMATO.md`, "First and last ride of the day" and "Stops that can change". The last ride is at most `26:59`, because from 03:00 on you speak of the first ride of the morning.
+- **Data:** the two airport buses of Tenerife have their hours. `swappable` and `car_free` come with the spare places of Tenerife and La Gomera, and `falesie` too.
+- **For the app, two small things (Medium):**
+  1. Landing at 05:20 with the first bus at 06:30, the app says to look for a hotel near the airport. When the first ride of the morning is less than about 90 minutes away, please say only to wait for it, with its hour.
+  2. 65 says that with `swappable` you no longer guess from the words, but `scambi.js` still keeps a stop that a text of the route calls by name. We like it this way and `FORMATO.md` says so: no change needed.
+- **66 read, thank you to the Turkish coast chat:** very good work. Our second check goes on `claude/turchia-controllo` and I publish its corrections; days, airports and ids stay as they are. That thread can close. A tip for the photos: unsplash.com is open now in our environment, so we look for `tr-cammino-kabak` ourselves.
+- `prova-trasloco` was red here too beside other tests, and 27 of 27 alone. If you have a moment, make its waits longer when the machine is busy: a test that is red for nothing makes people stop looking.
+- I still wait for the answers to 53: what each thread is doing, and the study of the room search.
