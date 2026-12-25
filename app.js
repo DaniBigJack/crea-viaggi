@@ -22,7 +22,8 @@ const r2 = n => Math.round(n * 100) / 100;
 const ls = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('trip:' + T.id + ':ui:' + k)); localStorage.setItem('trip:' + T.id + ':ui:' + k, JSON.stringify(v)); } catch (e) { return null; } };
 // "Portami lì": apre il punto su Google Maps (da lì, se serve, si chiedono le indicazioni)
 const gmaps = ll => `https://www.google.com/maps/search/?api=1&query=${ll[0]},${ll[1]}`;
-const gnav = ll => `https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}`;   // "Naviga": indicazioni stradali
+// "Naviga": indicazioni stradali. Nei giorni senza auto si chiedono i mezzi pubblici, che per un posto vicino dicono di andare a piedi. Per una corsa si va dove si sale
+const gnav = (ll, d) => `https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}${d?.piedi ? '&travelmode=transit' : ''}`, dove = s => s.sale || s.da || s.ll;
 
 // ——— date e fasi del viaggio ———
 // Il giorno del posto dove si va: un telefono rimasto sull'ora italiana, in Nuova Zelanda, sarebbe ancora a ieri. utc: ore fisse (Marocco)
@@ -78,12 +79,12 @@ let toccato;   // su iPhone un pulsante toccato non prende il fuoco: si tiene a 
 document.addEventListener('click', e => { toccato = e.target.closest('button,a'); }, true);
 // Sotto un foglio aperto non si arriva: né con Tab né ascoltando
 const sotto = () => { const F = [...layer.children]; document.querySelectorAll('.salta,header,main,nav.tabs').forEach(e => { e.inert = F.length > 0; }); F.forEach((f, i) => { f.inert = i < F.length - 1; }); };
-function sheet(title, html, { mount, lock } = {}) {
+function sheet(title, html, { mount, lock, fine } = {}) {
   const w = document.createElement('div'), da = document.activeElement === document.body ? toccato : document.activeElement;
   w.className = 'sheet';
   w.innerHTML = `<div class="bd"></div><div class="pn" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="hd"><h3>${esc(title)}</h3>${lock ? '' : '<button type="button" data-x aria-label="Chiudi">×</button>'}</div><div class="bdy">${html}</div></div>`;
   layer.appendChild(w); sotto();
-  const close = () => { w.remove(); sotto(); stesso(da)?.focus({ preventScroll: true }); };
+  const close = () => { w.remove(); sotto(); stesso(da)?.focus({ preventScroll: true }); fine?.(); };
   if (!lock) { w.querySelector('.bd').onclick = close; w.querySelector('[data-x]').onclick = close; w._close = close; }
   mount && mount(w.querySelector('.bdy'), close);
   setTimeout(() => { const f = w.querySelector('.bdy input:not([type=checkbox]),.bdy textarea'); if (w.isConnected && !w.contains(document.activeElement)) vaiA(f || w.querySelector('.hd h3')); }, 60);
@@ -258,10 +259,12 @@ const lettoHTML = (l, i) => { const s = sosta(i); return s?.x ? casaHTML(s, righ
 // ——— gli alloggi già prenotati (alloggi.js): nome, indirizzo e codice, solo su questo telefono. Nel viaggio d'esempio non ci sono ———
 const SOSTE = T.creato ? Alloggi.soste(DAYS) : [], alloggi = () => Alloggi.abbina(SOSTE, Store.all('alloggi')), sosta = i => alloggi().soste.find(s => s.i <= i && i < s.fine);
 const notti = (da, a) => `${Componi.con('dal', da, da.slice(0, 7) === a.slice(0, 7) ? { day: 'numeric' } : undefined)} ${Componi.con('al', a)}`;
-const casaMaps = (s, modo = 'dir/?api=1&destination=') => `https://www.google.com/maps/${modo}${encodeURIComponent(Alloggi.cerca(s.x, s.base, T.paese))}`;
+const casaMaps = (s, modo = 'dir/?api=1&destination=') => `https://www.google.com/maps/${modo}${encodeURIComponent(Alloggi.cerca(s.x, s.base, T.paese))}${modo.startsWith('dir') && DAYS[s.i]?.piedi ? '&travelmode=transit' : ''}`;
 const salvaCasa = (s, testo = 'Salva l\'alloggio') => `<button class="lnk" type="button" data-act="alloggio" data-i="${s.i}"${s.vecchio ? ` data-k="${esc(s.x.id)}"` : ''}${s.x ? ` aria-label="Modifica ${esc(s.x.nome)}"` : ` aria-label="Salva l'alloggio ${prepA(s.base)} ${esc(s.base)}"`}>${s.x ? 'Modifica' : testo}</button>`;
+// Agli altri si manda quello che è a posto e che serve ancora
+const siManda = s => s.x && !s.diverso && s.a >= today();
 const codiceHTML = x => x.codice ? `Codice: <span class="cod">${esc(x.codice)}</span>` : '';
-const casaHTML = (s, altro = '') => `<div class="dormi casa"><p><b>${esc(s.x.nome)}</b></p>${s.x.indirizzo ? `<p>${esc(s.x.indirizzo)}</p>` : ''}${s.x.codice ? `<p>${codiceHTML(s.x)}</p>` : ''}${s.diverso ? `<p class="avv">Salvato ${notti(s.x.da, s.x.a)}: ora si dorme qui ${notti(s.da, s.a)}.</p>` : ''}${altro}<div class="row"><a class="btn sec" href="${esc(casaMaps(s))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.x.nome)}">Naviga</a>${salvaCasa(s)}</div></div>`;
+const casaHTML = (s, altro = '') => `<div class="dormi casa"><p><b>${esc(s.x.nome)}</b></p>${s.x.indirizzo ? `<p>${esc(s.x.indirizzo)}</p>` : ''}${s.x.codice ? `<p>${codiceHTML(s.x)}</p>` : ''}${s.diverso ? `<p class="avv">Salvato ${notti(s.x.da, s.x.a)}: ora si dorme qui ${notti(s.da, s.a)}.</p>` : ''}${altro}<div class="row"><a class="btn sec" href="${esc(casaMaps(s))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.x.nome)}">Naviga</a>${salvaCasa(s)}${siManda(s) ? `<button class="lnk" type="button" data-act="alloggio-manda" data-i="${s.i}" aria-label="Manda ${esc(s.x.nome)} agli altri">Manda</button>` : ''}</div></div>`;
 // Il programma è cambiato e la prenotazione forse non va più bene. Si dice in cima a Programma, con il codice: serve per sistemarla
 const casaRivedi = () => {
   const { soste, restano } = alloggi(), qui = x => `<b>${esc(x.nome)}</b> ${prepA(x.dove)} ${esc(x.dove)}`, cod = x => x.codice ? ` ${codiceHTML(x)}.` : '';
@@ -278,7 +281,8 @@ function alloggioSheet(i, vecchio) {
   sheet(`Alloggio ${prepA(s.base)} ${s.base}`, `<form class="parti alloggio"><p class="small mute">${notti(s.da, s.a).replace('d', 'D')}, ${s.fine - s.i} ${s.fine - s.i === 1 ? 'notte' : 'notti'}.</p>
   ${x && (x.da !== s.da || x.a !== s.a) ? `<p class="small avv">L'hai salvato ${notti(x.da, x.a)}. Se la prenotazione è a posto per le notti nuove, tocca Salva.</p>` : ''}
   ${campo('nome', 'Nome', 'required')}${campo('indirizzo', 'Indirizzo', 'aria-describedby="al-citta"')}<p class="small mute" id="al-citta">Con la città: lo usa il tasto Naviga.</p>${campo('codice', 'Codice della prenotazione', 'autocapitalize="off" spellcheck="false"')}
-  <p class="small mute">Resta solo su questo telefono, e si legge anche senza rete. Tieni comunque la conferma della prenotazione: il browser può cancellare quello che salva.</p>
+  ${x ? '' : '<p class="small mute">Te l\'ha mandato chi parte con te? Incolla qui sopra tutto il messaggio.</p>'}
+  <p class="small mute">Resta solo su questo telefono, finché non lo mandi tu, e si legge anche senza rete. Tieni comunque la conferma della prenotazione: il browser può cancellare quello che salva.</p>
   <button class="btn wide" type="submit">Salva</button>${x ? '<button class="btn ghost" type="button" data-togli>Togli da questo telefono</button>' : ''}</form>`, {
     mount: (b, chiudi) => {
       const f = b.querySelector('form');
@@ -290,8 +294,55 @@ function alloggioSheet(i, vecchio) {
         Store.put('alloggi', s.da, { ...n, dove: s.base, da: s.da, a: s.a });
       });
       if (x) f.querySelector('[data-togli]').onclick = async () => { if (await togliCasa(x)) chiudi(); };
+      f.addEventListener('paste', e => { const L = Alloggi.dalLink(e.clipboardData?.getData('text') || ''); if (L) { e.preventDefault(); chiudi(); riceviAlloggi(L); } });
     }
   });
+}
+// ——— mandarli a chi parte con noi: un messaggio che si legge da solo, con un link che li fa salvare anche sull'altro telefono ———
+const doveQuando = x => `${prepA(x.dove)} ${x.dove}, ${notti(x.da, x.a)}`;
+const rigaCasa = x => `<b>${esc(x.nome)}</b><small>${esc([doveQuando(x)[0].toUpperCase() + doveQuando(x).slice(1), x.indirizzo].filter(Boolean).join('. '))}</small>`;
+function alloggiTesto(L) {
+  const uno = L.length === 1;
+  return [`Dove dormiamo: ${T.titolo}`, ...L.map(x => [x.nome, doveQuando(x)[0].toUpperCase() + doveQuando(x).slice(1), x.indirizzo, x.codice && `Codice: ${x.codice}`].filter(Boolean).join('\n')), `Per ${uno ? 'salvarlo' : 'salvarli'} nell'app, apri il link:\n${linkViaggio()}#alloggi=${Alloggi.nelLink(L)}`].join('\n\n');
+}
+// i: la sosta da cui si parte. Senza, si parte da tutti
+function mandaAlloggi(i) {
+  const L = alloggi().soste.filter(siManda), uno = L.length === 1;
+  sheet('Manda agli altri', `<form class="parti alloggio"><ul class="todo">${L.map(s => `<li>${uno ? '' : `<input type="checkbox" name="s" value="${s.i}" id="am-${s.i}" ${i == null || +i === s.i ? 'checked' : ''}>`}<label ${uno ? '' : `for="am-${s.i}"`}>${rigaCasa(s.x)}</label></li>`).join('')}</ul>
+  ${L.some(s => s.x.codice) ? '<ul class="todo"><li><input type="checkbox" name="codici" id="am-codici" checked><label for="am-codici"><b>Anche il codice della prenotazione</b><small>Con il codice a volte si può cambiare o disdire tutto: mandalo solo a chi parte con te.</small></label></li></ul>' : ''}
+  <p class="small mute">Il messaggio contiene anche il link del viaggio. Chi lo apre può salvare ${uno ? 'l\'alloggio' : 'gli alloggi'} con un tocco.</p><button class="btn wide" type="submit">Manda</button></form>`, {
+    mount: (b, chiudi) => b.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(e.target), si = f.getAll('s'), M = L.filter(s => uno || si.includes(String(s.i))).map(({ x }) => f.has('codici') ? x : { ...x, codice: '' });
+      if (!M.length) return toast('Scegli almeno un alloggio');
+      chiudi(); mandaTesto(alloggiTesto(M), 'Il messaggio è copiato: incollalo nel gruppo');
+    })
+  });
+}
+// Quelli che arrivano da un altro telefono: si fanno vedere e si chiede. Chi ha già salvato qualcosa per le stesse notti lo perde solo se lo sceglie
+function riceviAlloggi(L, fine) {
+  const R = L.map(x => { const s = Alloggi.abbina(SOSTE, [x]).soste.find(s => s.x), c = s && sosta(s.i).x; return { x, s, c, gia: c && c.nome === x.nome && c.indirizzo === x.indirizzo && c.da === x.da && c.a === x.a && (!x.codice || c.codice === x.codice) }; });
+  const N = R.filter(r => r.s && !r.gia), uno = R.length === 1, solo = N.length === 1 && uno;
+  if (!L.length || !N.length && R.every(r => r.gia)) { toast(L.length ? `${uno ? 'Questo alloggio è' : 'Questi alloggi sono'} già su questo telefono` : 'Il link dell\'alloggio non è intero: fattelo rimandare'); return fine?.(); }
+  const nota = r => r.gia ? 'Già salvato su questo telefono.' : !r.s ? 'Nel tuo programma quelle notti non ci sono.' : r.c ? `Prende il posto di «${r.c.nome}», che è già su questo telefono.` : '';
+  sheet(uno ? 'Alloggio ricevuto' : 'Alloggi ricevuti', `<form class="parti alloggio"><ul class="todo">${R.map((r, j) => `<li>${solo || !N.includes(r) ? '' : `<input type="checkbox" name="r" value="${j}" id="ar-${j}" ${r.c ? '' : 'checked'}>`}<label ${solo || !N.includes(r) ? '' : `for="ar-${j}"`}>${rigaCasa(r.x)}${r.x.codice ? `<small>${codiceHTML(r.x)}</small>` : ''}${nota(r) ? `<small class="avv">${esc(nota(r))}</small>` : ''}</label></li>`).join('')}</ul>
+  ${N.length ? `${isIOS() && !standalone() ? '<p class="small mute">Usi l\'icona sulla schermata Home? Lì gli alloggi vanno salvati a parte: copia il messaggio, apri l\'icona, tocca «Salva l\'alloggio» e incollalo.</p>' : ''}<button class="btn wide" type="submit">${solo && N[0].c ? 'Salva al suo posto' : 'Salva su questo telefono'}</button>` : ''}<button class="btn ghost" type="button" data-no>${N.length ? 'Non ora' : 'Chiudi'}</button></form>`, {
+    fine, mount: (b, chiudi) => {
+      const f = b.querySelector('form'); f.querySelector('[data-no]').onclick = chiudi;
+      f.addEventListener('submit', e => {
+        e.preventDefault();
+        const si = new FormData(f).getAll('r'), M = N.filter(r => solo || si.includes(String(R.indexOf(r)))); if (!M.length) return toast('Scegli almeno un alloggio');
+        chiudi(); toast(M.length === 1 ? 'Alloggio salvato su questo telefono' : 'Alloggi salvati su questo telefono');
+        for (const { x, s, c } of M) { spunta(s.i, true); if (c && c.id !== x.da) Store.del('alloggi', c.id); Store.put('alloggi', x.da, { ...x, codice: x.codice || (c?.nome === x.nome ? c.codice : '') }); }
+      });
+    }
+  });
+}
+// Il link può arrivare con il viaggio chiuso o già aperto. Gli alloggi escono dall'indirizzo quando si è deciso, non prima: se intanto la pagina riparte, il foglio torna
+function arrivaAlloggi() {
+  const L = Alloggi.dalLink(location.hash); if (!L) return;
+  const fine = () => history.replaceState(null, '', location.pathname + location.search);
+  if (T.creato) riceviAlloggi(L, fine); else fine();
 }
 function dayHTML(d, i) {
   const l = luce(d), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
@@ -302,7 +353,7 @@ function dayHTML(d, i) {
     ${x.trek ? trekHTML(x.trek) : ''}
     ${x.mezzi ? `<p class="small"><b>${esc(x.mezzi[0])}</b> ${esc(x.mezzi[1])}</p>` : ''}
     ${x.s && x.why ? `<p class="verif"><b>Da verificare:</b> ${esc(x.why)}</p>` : ''}
-    ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(x.da || x.ll)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}</div></li>`;
+    ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(dove(x), d)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}</div></li>`;
   };
   return `<div class="day" id="day-${i}">${cover(d)}<div class="dayin"><h3>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${fmtD(d.d)}${d.base ? ` · si dorme ${prepA(d.base)} <b>` + esc(d.base) + '</b>' : ''}</p>
   <div class="facts${d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(l.box)}</div>
@@ -331,9 +382,10 @@ function aChePunto(i, ora) {
 function oggiHTML(i) {
   const d = DAYS[i], ora = oraLi(d.tz), a = aChePunto(i, ora), finite = a >= d.stops.length, dopo = DAYS[i + 1], pic = SC.find(x => d.stops.some(s => s.foto === x.k)) || SC.find(x => x.k === T.copertina) || SC[0], primo = dopo?.stops[0], casa = sosta(i);
   // Per un volo contano anche l'ora in cui muoversi e quella in cui si è fuori dall'aeroporto; per la tappa di adesso orari e biglietti
-  const nota = s => s?.info ? `<small class="orari">${esc(s.info)}</small>` : '', volo = s => s?.c === 'volo';
+  // Per la corsa di adesso serve tutto: quale, da dove parte, e che cosa fare se si perde
+  const dice = t => t ? `<small class="orari">${t}</small>` : '', nota = s => !s ? '' : (s.c === 'passaggio' ? dice(esc(s.p)) + dice(s.avv && `<strong>Attenzione:</strong> ${esc(s.avv)}`) : '') + dice(esc(s.info)), volo = s => s?.c === 'volo';
   const riga = (s, j) => { const st = !!stamp(i, j), adesso = j === a && inMin(s.h) != null && ora >= inMin(s.h);
-    return `<li class="${j < a ? 'via' : j === a ? 'ora' : ''}"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}">${j === a ? `<small class="tag">${adesso ? 'Adesso' : 'Prossima tappa'}</small>` : ''}<span>${s.h ? `<time>${esc(s.h)}</time>` : ''}<b>${esc(s.n)}${st ? ' <span class="ink" aria-label="vista">✓</span>' : ''}</b></span>${j === a || j > a && volo(s) ? nota(s) : ''}</a><a class="btn sec" href="${gnav(s.da || s.ll)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.n)}">Naviga</a></li>`; };
+    return `<li class="${j < a ? 'via' : j === a ? 'ora' : ''}"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}">${j === a ? `<small class="tag">${adesso ? 'Adesso' : 'Prossima tappa'}</small>` : ''}<span>${s.h ? `<time>${esc(s.h)}</time>` : ''}<b>${esc(s.n)}${st ? ' <span class="ink" aria-label="vista">✓</span>' : ''}</b></span>${j === a || j > a && volo(s) ? nota(s) : ''}</a><a class="btn sec" href="${gnav(dove(s), d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.n)}">Naviga</a></li>`; };
   return `<div class="vcover oggi">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Oggi, giorno ${i + 1} di ${DAYS.length}</span><h2>${esc(d.t)}</h2><p>${fmtD(d.d)}</p></div></div>
   <div class="facts">${d.drive ? `<div><small>Guida</small><b>${esc(d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(luce(d).box.slice(0, 1))}</div>
   ${luceFrase(luce(d))}
@@ -343,7 +395,7 @@ function oggiHTML(i) {
   ${!i && volo(d.stops[0]) && a < 2 ? `<details class="road tardi"><summary>Il volo è in ritardo?</summary><div class="rbody"><p>Avvisate ${d.stops[0].ritiro ? 'chi noleggia l\'auto e ' : ''}l'alloggio di stanotte${d.base ? `, ${prepA(d.base)} ${esc(d.base)}` : ''}: la sera possono chiudere.${d.stops.length > 1 ? ' Se si fa tardi andate dritti a dormire e saltate le altre tappe di oggi.' : ''}</p></div></details>` : ''}
   ${finite ? '' : pianoB(i, 'Qualcosa non va? C\'è un piano B')}
   ${!d.base ? '' : casa?.x ? `<div class="stanotte"><span><small>Stanotte ${prepA(d.base)} ${esc(d.base)}</small><b>${esc(casa.x.nome)}</b>${[esc(casa.x.indirizzo), codiceHTML(casa.x)].filter(Boolean).map(t => `<small>${t}</small>`).join('')}</span><a class="btn sec" href="${esc(casaMaps(casa))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(casa.x.nome)}">Naviga</a></div>`
-    : `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b>${casa ? salvaCasa(casa) : ''}</span><a class="btn sec" href="${gnav(d.ll)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>`}
+    : `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b>${casa ? salvaCasa(casa) : ''}</span><a class="btn sec" href="${gnav(d.ll, d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>`}
   ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${!dopo && finite ? contoHTML('post') : ''}`;
 }
 // Prima di partire: quanto manca e quanto resta da prenotare. Dopo: i luoghi visti
@@ -847,6 +899,7 @@ function renderInfo() {
   let liste = gruppi.length > 1 ? `<h2>Che cosa prenotare e quando</h2>${gruppi.map(g => `<h3 class="gruppo">${g.t}</h3>${g.nota ? `<p class="small mute">${g.nota}</p>` : ''}${listaTodo('todo', g.L)}`).join('')}` : `<h2>Prima di partire</h2>${listaTodo('todo', gruppi[0]?.L || [])}`;
   if (promemoria().length) liste += `<button class="btn sec promemoria" type="button" data-act="ics">Promemoria nel calendario</button>`;
   if (gruppi.length > 1) liste += ` <button class="btn sec promemoria" type="button" data-act="todo-manda">Manda l'elenco agli altri</button>`;
+  if (alloggi().soste.some(siManda)) liste += ` <button class="btn sec promemoria" type="button" data-act="alloggio-manda">Manda gli alloggi agli altri</button>`;
   if (T.ingresso) liste += `<h2>Entrare${inP}</h2><ul class="tips">${T.ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>`;
   else if (T.ingresso === null) liste += `<h2>Entrare${inP}</h2><p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>`;
   const sapere = (T.sapere || []).length ? `<h2>Buono a sapersi</h2><ul class="tips">${T.sapere.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
@@ -861,7 +914,7 @@ function renderInfo() {
   h += `<h2>Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
   h += `<h2>Senza rete</h2><div class="box" id="rete">${reteHTML()}</div>`;
   h += installHTML();
-  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi, timbri e alloggi salvati restano solo su questo telefono. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
+  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi, timbri e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
   if (T.creato) h += linkHTML();
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   el.innerHTML = h; if (phase() === 'pre') meteoValigia();
@@ -998,6 +1051,7 @@ document.addEventListener('click', async e => {
     case 'pdf': pdfSheet(); break;
     case 'dettagli': dettagliSheet(); break;
     case 'alloggio': alloggioSheet(i, a.dataset.k); break;
+    case 'alloggio-manda': mandaAlloggi(a.dataset.i); break;
     case 'alloggio-via': togliCasa(Store.get('alloggi', a.dataset.k)); break;
     case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
@@ -1036,7 +1090,7 @@ let pend = false;
 function schedule() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; resta(RENDER[curView]); }); }
 Store.on('*', schedule);
 Store.on('timbri', () => setTimeout(checkBadges, 0));
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => { route(); arrivaAlloggi(); });
 // Conta solo la larghezza: l'altezza cambia ogni volta che la barra del browser va e viene, e ridisegnando si chiuderebbe il posto appena toccato
 let largo = innerWidth;
 addEventListener('resize', () => { if (innerWidth === largo) return; largo = innerWidth; if (curView === 'mappa') resta(renderMap); });
@@ -1051,7 +1105,7 @@ document.addEventListener('visibilitychange', () => {
   if (nuovo) { giornoVisto = today(); openDays.clear(); if (ph === 'during') openDays.add(dayIdx(giornoVisto)); scrollTo(0, 0); }
   resta(renderProg);
 });
-route();
+route(); arrivaAlloggi();
 checkBadges();
 // Poco dopo l'apertura, una alla volta: chi apre il viaggio per mezzo minuto a casa lo ritrova intero dove non c'è segnale
 if (!navigator.connection?.saveData) setTimeout(salvaTutto, 4000);

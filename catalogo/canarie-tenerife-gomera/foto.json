@@ -256,6 +256,46 @@
       "url": "https://www.flickr.com/photos/vwilliams/16556809037",
       "w": 664,
       "h": 1024
+    },
+    "rambla-castro": {
+      "author": "Javier Sanchez Portero",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/javiersanp/2668585103",
+      "w": 1024,
+      "h": 682
+    },
+    "san-juan-rambla": {
+      "author": "Javier Sanchez Portero",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/javiersanp/2669359462",
+      "w": 1024,
+      "h": 682
+    },
+    "la-caldera": {
+      "author": "Around Tenerife",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/alrededor-de-las-islas/26390765052",
+      "w": 1024,
+      "h": 576
+    },
+    "montana-amarilla": {
+      "author": "Jose Mesa",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/liferfe/402433162",
+      "w": 1024,
+      "h": 768
+    },
+    "la-encantadora": {
+      "author": "Guillaume Baviere",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/84554176@N00/40597884292",
+      "w": 1024,
+      "h": 604
     }
   }
 }

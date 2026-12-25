@@ -120,11 +120,13 @@ textarea.i{min-height:90px;resize:vertical}
 .cerca{margin-top:10px}.cerca .btn+.btn{margin-top:8px}.cerca .btn{margin-right:8px}.cerca .btn+p{margin:6px 0 0}.todo .cerca{flex-basis:100%;margin:0 0 0 36px}.todo li:has(.cerca){flex-wrap:wrap}.todo li:has(.cerca) label{flex:1;min-width:0}
 /* L'alloggio già prenotato: sotto la notte, tra le cose da prenotare, in Oggi */
 .gia .lnk,.casa .lnk,.stanotte .lnk{min-height:44px;font-weight:700;font-size:15px;color:var(--fjord2);text-align:left}
-.dormi .gia{margin-top:6px}.casa .row{margin-top:8px;gap:18px}.cod{font-weight:700;color:var(--ink);overflow-wrap:anywhere;user-select:all}
+.dormi .gia{margin-top:6px}.casa .row{margin-top:8px;gap:0 18px}.cod{font-weight:700;color:var(--ink);overflow-wrap:anywhere;user-select:all}
 .casa p,.todo .gia>span,.stanotte span,.box#alloggi li{overflow-wrap:anywhere}
 .todo .gia{flex-basis:100%;margin:-8px 0 0 36px;font-size:15px}.todo .gia>span{display:block;font-weight:700}.todo .gia small{display:block}.todo li:has(.gia){flex-wrap:wrap}.todo li:has(.gia) label{flex:1;min-width:0}
 .todo li.done .gia{margin-top:-4px}#alloggi{margin:14px 0}#alloggi ul{margin:8px 0 0;padding-left:18px}#alloggi li+li{margin-top:4px}#alloggi .lnk{display:block;min-height:44px;font-weight:700}
 .parti.alloggio{margin:0}.alloggio .ghost{display:block;margin:6px auto 0}
+.alloggio .todo input{width:24px;height:24px;min-height:0;padding:0}.alloggio .todo label{flex:1;min-width:0;margin:0;font-weight:400;overflow-wrap:anywhere}.alloggio .todo small{display:block}.alloggio .todo .avv{color:var(--risk)}
+.alloggio .todo li:last-child{border:0}.alloggio .todo+.todo{margin:6px 0 14px;padding:0 14px;border-radius:14px;background:var(--card)}
 .optbox .alt{font-size:14px;margin:8px 0 0}
 .rsvp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .rsvp button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:700 14px Montserrat,sans-serif;cursor:pointer}
@@ -367,7 +369,7 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .adesso .ora{margin:6px 0;padding:12px 12px 12px 14px;border:0;border-left:4px solid var(--or);border-radius:16px;background:var(--card)}.adesso .ora b{font:800 18px/1.25 Montserrat,sans-serif}
 .adesso .tag{align-self:flex-start;margin:0;color:var(--or2);background:none;padding:0;font:800 13px Montserrat,sans-serif}
 .adesso .btn,.stanotte .btn{flex:none;font-size:14px;padding:0 14px}
-.stanotte span{flex:1}.stanotte small,.domani a small{display:block;color:var(--mute);font-size:14px}.stanotte b{font:800 18px Montserrat,sans-serif}
+.stanotte span{flex:1}.stanotte small,.domani a small{display:block;color:var(--mute);font-size:14px}.stanotte b{display:block;font:800 18px Montserrat,sans-serif}
 .domani{margin:18px 0 0;padding:14px 16px;border-radius:20px;background:var(--card)}.domani a{display:block;color:inherit;text-decoration:none}.domani a b{display:block;font:800 18px/1.25 Montserrat,sans-serif}.domani a span{display:block;margin-top:4px;font-size:15px}.domani .meteo{margin:10px 0 0}
 .conto{display:flex;align-items:center;gap:10px;margin:14px 0;padding:12px 14px;border-radius:16px;background:var(--card);color:inherit;text-decoration:none}.conto::after{content:'›';margin-left:auto;font-size:22px;color:var(--mute)}.conto b{display:block;font:800 17px Montserrat,sans-serif}.conto small{color:var(--mute);font-size:14px}
 

@@ -86,9 +86,10 @@
     19.8011
    ],
    "before_min": null,
-   "to_town": "Il treno SKA1 parte accanto al terminal e arriva alla stazione centrale, per 20 złoty. Non abbiamo letto l'orario: si guarda sul sito di Koleje Małopolskie quando si conosce il volo. Ci sono anche i bus 209 e 300 e, di notte, il 902. Con un taxi si guarda il prezzo prima di salire.",
+   "to_town": "Il treno SKA1 parte accanto al terminal e in 17 minuti arriva alla stazione centrale, per 20 złoty. Fino al 13 marzo 2027 ne parte uno ogni mezz'ora dalle 6:17 alle 22:17; gli ultimi sono alle 23:17 e alle 0:57. Per dopo si guarda il sito di Koleje Małopolskie. Ci sono anche i bus 209 e 300 e, di notte, il 902. Con un taxi si guarda il prezzo prima di salire.",
    "sleep": null,
    "sources": [
+    "https://kolejemalopolskie.com.pl/pl/rozklad-jazdy/rozklady-kolejowe/wieliczka-rynek-kopalnia-krakow-glowny-krakow-lotniskoairport",
     "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en",
     "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport"
    ],
@@ -752,6 +753,8 @@
   "address": "Plac Dąbrowskiego 6, Varsavia. A Cracovia c'è un consolato onorario: Rynek Główny 12, +48 12 617 02 08. Per emergenze a Varsavia: +48 605 322 772",
   "phone": "+48 22 8263471",
   "sources": [
+   "https://ambvarsavia.esteri.it/it/chi-siamo/numeri-di-emergenza/",
+   "https://ambvarsavia.esteri.it/it/chi-siamo/la-rete-consolare/",
    "https://www.viaggiaresicuri.it/schede_paese/pdf/POL.pdf"
   ],
   "checked_at": "2026-12-25"

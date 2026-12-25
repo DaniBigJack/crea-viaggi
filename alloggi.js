@@ -1,4 +1,4 @@
-// Gli alloggi che chi parte ha già prenotato: nome, indirizzo e codice. Stanno solo su questo telefono (archivio.js, raccolta "alloggi"): niente nel database, niente nel PDF o nel calendario, che vanno ad altri.
+// Gli alloggi che chi parte ha già prenotato: nome, indirizzo e codice. Stanno solo su questo telefono (archivio.js, raccolta "alloggi"): niente nel database, niente nel PDF o nel calendario, che vanno ad altri. Escono solo con «Manda» (nelLink).
 // Un alloggio vale per un posto e per le sue notti, non per il numero del giorno: se il programma o la data cambiano si ritrova da solo, e se le notti non sono più quelle si dice. Non si butta mai via da solo: dentro c'è un codice che serve.
 (function (root) {
   const MAX = { nome: 100, indirizzo: 160, codice: 40 };
@@ -29,6 +29,20 @@
     return [t, ...[posto, paese].filter(p => p && !t.toLowerCase().includes(p.toLowerCase()))].join(', ');
   }
 
-  const api = { MAX, pulito, soste, abbina, cerca };
+  // Per chi parte con noi: gli alloggi scelti vanno nel link del viaggio, dopo #alloggi=. Quello che sta dopo # il browser non lo manda a nessun sito: lo legge solo il telefono di chi apre il link.
+  // In fondo c'è sempre una f: un trattino alla fine le chat lo lasciano fuori dal link, e un link tagliato si riconosce
+  const CAMPI = ['dove', 'da', 'a', 'nome', 'indirizzo', 'codice'];
+  const nelLink = L => btoa(Array.from(new TextEncoder().encode(JSON.stringify(L.map(x => CAMPI.map(k => x[k] || '')))), n => String.fromCharCode(n)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') + 'f';
+  // Da un link, o da tutto il messaggio. null = non ci sono alloggi. [] = c'erano, ma il link non è intero. Un link può averlo scritto chiunque: si prende solo quello che ha la forma giusta, e non si salva niente senza chiederlo
+  function dalLink(testo) {
+    const [, s] = String(testo).match(/#alloggi=([\w-]*)/) || []; if (s == null) return null; if (!/f$/.test(s) || s.length > 20000) return [];
+    try {
+      const L = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(s.slice(0, -1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+      return L.slice(0, 40).map(r => ({ dove: riga(r[0], 80), da: r[1], a: r[2], ...pulito({ nome: r[3], indirizzo: r[4], codice: r[5] }) }))
+        .filter(x => x.nome && x.dove && [x.da, x.a].every(d => /^20\d\d-\d\d-\d\d$/.test(d) && !isNaN(Date.parse(d))) && x.da < x.a);
+    } catch (e) { return []; }
+  }
+
+  const api = { MAX, pulito, soste, abbina, cerca, nelLink, dalLink };
   if (typeof module === 'object') module.exports = api; else root.Alloggi = api;
 })(typeof window === 'object' ? window : globalThis);

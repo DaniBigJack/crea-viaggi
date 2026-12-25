@@ -45,6 +45,7 @@
           "art": "teide",
           "base": "los-cristianos",
           "plan_b": "Con neve, vento forte, strade chiuse o alto rischio di incendio si sale solo fino a Vilaflor, oppure si resta al mare: il Teide si vede anche da lì. La teleferica si annulla gratis fino alle 18 del giorno prima.",
+          "swappable": [],
           "stops": [
             {
               "block": "es-vilaflor",
@@ -65,6 +66,7 @@
           "art": "balena",
           "base": "los-cristianos",
           "plan_b": "Se le barche non escono, si scambia con un altro giorno o si resta in spiaggia. Los Gigantes si vede comunque da terra.",
+          "swappable": [],
           "stops": [
             {
               "block": "es-balene",
@@ -80,6 +82,7 @@
           "title": "Verso il nord, tra lava e draghi",
           "art": "garachico",
           "base": "puerto-de-la-cruz",
+          "swappable": ["es-puerto-de-la-cruz"],
           "stops": [
             {
               "block": "es-garachico",
@@ -506,6 +509,7 @@
           "art": "pini",
           "base": "los-cristianos",
           "plan_b": "Se il sentiero è chiuso, per la neve, per i mufloni o per il rischio di incendio, o se il tempo è brutto, si passeggia a Vilaflor e si scende al mare, a El Médano o a Los Cristianos.",
+          "swappable": [],
           "stops": [
             {
               "block": "es-paisaje-lunar",
@@ -518,6 +522,7 @@
           "art": "masca",
           "base": "los-cristianos",
           "plan_b": "La gola apre solo da mercoledì a sabato: se il giorno non va bene si scambia con un altro. Se chiude per il tempo c'è una nuova data o il rimborso. Allora si visita il villaggio di Masca, se la strada è aperta alle auto, e si va a Los Gigantes.",
+          "swappable": [],
           "stops": [
             {
               "block": "es-barranco-masca",
@@ -551,6 +556,7 @@
           "art": "laurisilva",
           "base": "hermigua",
           "plan_b": "Con pioggia forte il bosco è pericoloso: si resta sulla costa, a Hermigua e alla spiaggia di La Caleta, senza fare il bagno se ci sono onde.",
+          "swappable": ["es-los-roques"],
           "stops": [
             {
               "block": "es-los-roques",
@@ -570,6 +576,7 @@
           "title": "Il vetro sul vuoto e i belvedere",
           "art": "vetro",
           "base": "valle-gran-rey",
+          "swappable": ["es-vallehermoso"],
           "stops": [
             {
               "block": "es-agulo-abrante",
@@ -593,6 +600,7 @@
             "es-la-merica"
           ],
           "keep": "Dopo due giorni di sentieri serve una giornata di mare.",
+          "swappable": [],
           "stops": [
             {
               "block": "es-valle-gran-rey",
@@ -627,6 +635,7 @@
           "art": "teide",
           "base": "los-cristianos",
           "plan_b": "Con neve, vento forte, strade chiuse o alto rischio di incendio si sale solo fino a Vilaflor, oppure si resta al mare: il Teide si vede anche da lì. La teleferica si annulla gratis fino alle 18 del giorno prima. Le stelle si scelgono solo se c'è la visita quella sera: tra il sentiero e il buio passano ore, da riposare a Vilaflor o in albergo.",
+          "swappable": [],
           "stops": [
             {
               "block": "es-teleferico",
@@ -682,6 +691,7 @@
           "title": "Vento, sabbia e una montagna rossa",
           "art": "monterosso",
           "base": "los-cristianos",
+          "swappable": [],
           "stops": [
             { "block": "es-el-medano", "at": "10:30" }
           ]
@@ -691,6 +701,7 @@
           "art": "teide",
           "base": "los-cristianos",
           "plan_b": "Con neve, vento forte, strade chiuse o alto rischio di incendio si sale solo fino a Vilaflor, oppure si scambia con il giorno delle balene. La teleferica si annulla gratis fino alle 18 del giorno prima.",
+          "swappable": [],
           "stops": [
             { "block": "es-vilaflor", "at": "09:30" },
             { "block": "es-roques-belvedere", "at": "11:15" },
@@ -702,6 +713,7 @@
           "art": "balena",
           "base": "los-cristianos",
           "plan_b": "Se le barche non escono si resta in spiaggia. Los Gigantes si vede comunque da terra.",
+          "swappable": [],
           "stops": [
             { "block": "es-balene", "at": "10:00" },
             { "block": "es-los-gigantes", "at": "15:30" }
@@ -711,6 +723,7 @@
           "title": "La città che fece da modello",
           "art": "balconi",
           "base": "la-laguna",
+          "swappable": [],
           "stops": [
             { "block": "es-la-laguna", "at": "11:30" }
           ]
@@ -720,6 +733,7 @@
           "art": "laurisilva",
           "base": "la-laguna",
           "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna. Si fa così anche se non c'è posto sulla navetta.",
+          "swappable": [],
           "stops": [
             { "block": "es-santa-cruz", "at": "09:00" },
             { "block": "es-anaga-sentidos", "at": "14:00" }
@@ -729,6 +743,7 @@
           "title": "Balconi e giardini",
           "art": "balconi",
           "base": "puerto-de-la-cruz",
+          "swappable": [],
           "stops": [
             { "block": "es-la-orotava", "at": "10:00" },
             { "block": "es-giardino-botanico", "at": "14:00" }
@@ -738,6 +753,7 @@
           "title": "Il Drago e la lava",
           "art": "garachico",
           "base": "puerto-de-la-cruz",
+          "swappable": [],
           "stops": [
             { "block": "es-icod-drago", "at": "09:30" },
             { "block": "es-garachico", "at": "11:15" }
@@ -748,6 +764,7 @@
           "art": "nera",
           "base": "puerto-de-la-cruz",
           "keep": "È il giorno di riposo prima del rientro: si gira tutto a piedi.",
+          "swappable": [],
           "stops": [
             { "block": "es-puerto-de-la-cruz", "at": "10:00" }
           ]
@@ -789,6 +806,7 @@
           "art": "balena",
           "base": "los-cristianos",
           "plan_b": "Se le barche non escono si scambia con il giorno del Teide, o si resta in spiaggia. Los Gigantes si vede comunque da terra.",
+          "swappable": [],
           "stops": [
             { "block": "es-balene", "at": "10:00" },
             { "block": "es-los-gigantes", "at": "15:30" }
@@ -799,6 +817,7 @@
           "art": "teide",
           "base": "los-cristianos",
           "plan_b": "Con neve, vento forte, strade chiuse o alto rischio di incendio si sale solo fino a Vilaflor, oppure si resta al mare: il Teide si vede anche da lì. La teleferica si annulla gratis fino alle 18 del giorno prima.",
+          "swappable": [],
           "stops": [
             { "block": "es-vilaflor", "at": "09:30" },
             { "block": "es-roques-belvedere", "at": "11:15" },
@@ -821,6 +840,7 @@
           "art": "nera",
           "base": "valle-gran-rey",
           "keep": "Dopo la nave serve una giornata di mare, senza auto.",
+          "swappable": [],
           "stops": [
             { "block": "es-valle-gran-rey", "at": "10:00" }
           ]
@@ -829,6 +849,7 @@
           "title": "La radura nella nebbia e i belvedere",
           "art": "laurisilva",
           "base": "valle-gran-rey",
+          "swappable": [],
           "stops": [
             { "block": "es-laguna-grande", "at": "10:30" },
             { "block": "es-arure", "at": "12:30" }
@@ -838,6 +859,7 @@
           "title": "Il nord delle banane",
           "art": "banani",
           "base": "san-sebastian",
+          "swappable": ["es-vallehermoso", "es-agulo-abrante"],
           "stops": [
             { "block": "es-vallehermoso", "at": "09:45" },
             { "block": "es-agulo-abrante", "at": "12:00" },
@@ -860,6 +882,7 @@
           "art": "laurisilva",
           "base": "la-laguna",
           "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere: si resta tra i palazzi di La Laguna. Si fa così anche se non c'è posto sulla navetta.",
+          "swappable": [],
           "stops": [
             { "block": "es-santa-cruz", "at": "09:00" },
             { "block": "es-anaga-sentidos", "at": "14:00" }
@@ -869,6 +892,7 @@
           "title": "Balconi e giardini",
           "art": "balconi",
           "base": "puerto-de-la-cruz",
+          "swappable": [],
           "stops": [
             { "block": "es-la-orotava", "at": "10:00" },
             { "block": "es-giardino-botanico", "at": "14:00" }
@@ -878,6 +902,7 @@
           "title": "Il Drago e la lava",
           "art": "garachico",
           "base": "puerto-de-la-cruz",
+          "swappable": [],
           "stops": [
             { "block": "es-icod-drago", "at": "09:30" },
             { "block": "es-garachico", "at": "11:15" }
@@ -888,6 +913,7 @@
           "art": "nera",
           "base": "puerto-de-la-cruz",
           "keep": "È il giorno di riposo prima del rientro: si gira tutto a piedi.",
+          "swappable": [],
           "stops": [
             { "block": "es-puerto-de-la-cruz", "at": "10:00" }
           ]
