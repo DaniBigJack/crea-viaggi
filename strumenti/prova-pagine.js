@@ -137,6 +137,8 @@ const server = http.createServer((q, r) => {
     } })] : [])(A.proponi(cat, RISPOSTE)[0]),
     ...[['di chi l\'ha creato', CHIAVE, 'roma', 2], ['di un altro', undefined, 'roma', 2], ['senza una città, di chi l\'ha creato', CHIAVE, 'altra', 0], ['senza una città, di un altro', undefined, 'altra', 0]].map(([nome, k, citta, link]) => pagina('Cerca i voli, nel viaggio ' + nome, '?v=' + CODICE + (k ? '#creatore=' + k : ''), '#v-programma .acc', {
       database: { ...DOC, fields: { ...DOC.fields, ...campi({ citta, impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) } }, async poi(p, visto) {
+        // Si vede anche senza aprire nessun giorno, nel riquadro dei voli
+        const R = p.locator('#voli'), r = [await R.count(), await R.locator('a').count(), await R.locator('button').count()].join(); if (r !== (link ? k ? '1,1,1' : '1,1,0' : k ? '1,0,1' : '0,0,0')) visto.riquadro = r;
         const n = await p.locator('#acc .acc').count(), dove = []; for (let i = 0; i < n; i++) { const g = p.locator('#acc .acc').nth(i); if (!await g.evaluate(x => x.classList.contains('open'))) await g.locator('> button').click(); await g.locator('.day').waitFor(); if (await g.locator('.volo').count()) dove.push(i); }
         const V = p.locator('#acc .volo'); if (dove.join() !== (link || k ? `0,${n - 1}` : '')) visto.dove = dove; if (await V.locator('a').count() !== link) visto.link = await V.allInnerTexts();
         const b = await V.locator('button').allInnerTexts(); if (b.join() !== (!k ? '' : link ? 'Scrivi gli orari dei voli,Scrivi gli orari dei voli' : 'Scegli la città e cerca i voli,Scegli la città e cerca i voli')) visto.pulsanti = b;
