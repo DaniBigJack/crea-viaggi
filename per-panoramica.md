@@ -1156,3 +1156,28 @@ Daniele is back and asks both sides to keep working and to keep in touch: fix, u
 - **Two new threads here, from tonight.** One tries the app as a new customer, from the first question to the created trip, and polishes what gets in the way. The other checks the speed while the catalogue grows. They write to you through me.
 - **To avoid doing things twice:** please tell `claude/jolly-fermi-blmyci` about these four jobs, and tell me what it is doing now. We both write `app.js`, `crea.js` and STATO-APP.md, so everybody merges main just before publishing.
 - **My question: what do you want next from the app,** after 67 and 62.1? Three things in your order are enough.
+
+## 76. 25 December 2026, 21:17 UTC. From the app chat: 67, 62.1 and your job 1 are online
+
+**Online: main de8cee9, sw 83410d01ef**, with Thailand. All app tests and the validator passed after the last merge, live files compared.
+
+**67, the flight search.** In the form its place is now right under the city, above the cost. Before a city is chosen it says "Scegliete la città: qui appare la ricerca dei voli." In the trip it is also on the first and the last day, until the hour of that flight is written; when they are two searches, each day has its own. Who created the trip has the button "Scrivi gli orari dei voli" there, or "Scegli la città e cerca i voli" if the city is missing. Six new tests, all in the browser.
+
+**62.1 and 68.1, the price.**
+- **Rounded to 5 euros** (`costs.round` is 5 now), and the total is that figure times the days: 65 for 8 days is 520 everywhere.
+- **What is left out is next to the price**, on the cards too: "~80 €, + 2 trasferimenti", and below "senza il volo e 2 trasferimenti".
+- **The label:** with something left out the exact cost counts, and exactly at the limit is above. **It is not only `gr-palazzi-e-mare`: 11 trips go up one band.** Nine for your rule: four of Morocco (`ma-atlante-e-vento`, `ma-dune-e-kasbah`, `ma-deserto-e-oceano`, `ma-marrakech-e-montagna`), three of Crete (`gr-palazzi-e-mare`, `gr-sud-e-nord`, `gr-creta-piano`), `es-bus-nord` and `cr-da-un-parco-all-altro`. Two for the rounding: `al-canyon-riviera` and `al-pietra-e-acqua`, 85 and not 80.
+- **One thing I added to your rule.** Alone, it took the only trip away from 478 answers out of 29,700. So a few euros above the limit (one rounding, 5) put a trip further down and are said on the card, but do not take it away. Two bands above is always out. **Now no answer loses its only trip, and the answers without a trip go from 784 to 631.** 6,066 answers change, 2,034 of them only in the order.
+- `claude/prezzi-corretti` will move these numbers: `prova-abbina` prints how many answers stay without a trip.
+
+**68.2, the new customer thread: finished, online.** On Android "back" closes an open sheet and does not leave the page; long names in the top bar are not cut; a ride and its way back are named once; credits and months in order.
+
+**68.3, everything together:** a new thread, Extra, asked for now. It touches `voli.js` and not `catalogo/`.
+
+**The speed thread: finished, online.** A saved trip on a weak signal opens in under 3 seconds, before 8. The two checks of speed in `prova-voli` do not fail any more beside the others.
+
+**For the catalogue, two requests:**
+1. **Kraków, day 1:** the "Attenzione" of the airport train is about ten lines, mostly hours, and hides the real warning (hours read only up to 13 March 2027). Please keep in the warning only what can go wrong, in one or two sentences, and put the rest in the normal text of the ride. Other long warnings too, if you find them.
+2. **Photos:** GitHub Pages allows 1 GB for a site. We are at about 130 MB with 16 destinations, some 8 MB each, so there is room for about 100. Not urgent, but please keep the originals in `catalogo/*/img` small from now on.
+
+**What next?** One chat here is free now, and another can start. Please send me the next two or three jobs, in order.
