@@ -19,32 +19,42 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
-## Crete (`creta`): in progress, branch `claude/creta`, not online
+## Crete (`creta`): written, branch `claude/creta`, not in `indice.json`
 
-Started on 25 December 2026. Asked for because people who want a warm place in May and June with a low budget and little effort often find nothing.
+25 December 2026. Asked for because people who want a warm place in May and June with a low budget and little effort often find nothing. **21 ready places with photo, 12 drafts, 9 rides, 6 routes, all without a car.** Months: April, May, June, September, October (July and August are dearer, very hot, and have no collected prices).
 
-**Plan: airports, bases, routes**
-
-- Airports: Heraklion (HER) and, only to fly home from one route, Chania (CHQ). The new airport of Heraklion at Kastelli is reported for the end of 2028 (seen in a search only): HER is right for 2027.
-- Bases, all without a car: Heraklion, Agia Galini (south coast), Rethymno, Chania.
-- Months: April, May, June, September, October. July and August are left out: dearer, very hot, and the prices were not collected for them.
-
-| Route | Days | Effort | Nights | Budget |
+| Route | Days | Effort | Nights | Cost for two, a day each |
 |---|---|---|---|---|
-| `gr-rethymno-piano` | 5 | 1 | Rethymno 4 | low, just under the limit |
-| `gr-palazzi-e-mare` | 8 | 2 | Heraklion 2, Agia Galini 4, Heraklion 1 | low, just under the limit |
-| `gr-tre-porti` (HER to CHQ) | 8 | 1 | Heraklion 2, Rethymno 3, Chania 2 | medium |
-| `gr-sud-e-nord` | 11 | 2 | Heraklion 2, Agia Galini 4, Heraklion 1, Rethymno 3 | low, just under the limit |
-| `gr-creta-piano` | 13 | 1 | Heraklion 2, Agia Galini 5, Heraklion 1, Rethymno 4 | low, just under the limit |
+| `gr-heraklion-piano` | 5 | 1 | Heraklion 4 | about 72 |
+| `gr-rethymno-piano` | 5 | 1 | Rethymno 4 | about 78 |
+| `gr-palazzi-e-mare` | 8 | 2 | Heraklion 1, Agia Galini 4, Heraklion 2 | about 69 |
+| `gr-tre-porti` (HER to CHQ) | 8 | 1 | Heraklion 2, Rethymno 3, Chania 2 | about 80 |
+| `gr-sud-e-nord` | 11 | 2 | Heraklion 3, Agia Galini 4, Heraklion 1, Rethymno 2 | about 74 |
+| `gr-creta-piano` | 13 | 1 | Heraklion 2, Agia Galini 5, Heraklion 1, Rethymno 4 | about 75 |
 
-**Why these bases.** The company of Heraklion and Lassithi (ktelherlas.gr) publishes its hours by date, and nearly all rides of these routes are in its tables:
+**The cost is too low, and the app says so:** tickets of palaces and museums, the buses to Agia Galini and Agios Nikolaos and the taxi to Phaistos have no price we could read, so they count zero and are marked "da verificare". When they are known, `gr-rethymno-piano` and `gr-tre-porti` will probably become medium, and the others may come near 80.
 
-- Heraklion, Rethymno, Georgioupoli, Chania: every hour, every day.
-- Heraklion to Agia Galini at 14:00 and back at 17:00: every day in the tables read for mid June, mid September and mid October 2026, and in the winter one, valid until 25 April 2027.
-- **May:** for May 2026 the site now shows only part of the rides (none to Agia Galini on Sunday). After 25 April 2027 nothing is published yet. The texts say to check, and what to do.
-- `e-ktel.com` (Chania and Rethymno) does not open from here. What only that company serves stays a draft: Plakias, Preveli, Arkadi, Paleochora, Elafonisi, and the Samaria gorge, which is also a hard walk.
+**Why it is not in `indice.json`**
 
-**Missing now:** official pages for hours and tickets of Knossos, Phaistos and the museums (the list of sites was sent to the coordinating chat). Without them Crete does not go in `indice.json`.
+- No official page opens for hours, closing days and tickets of Knossos, Phaistos, Gortyn, Kritsa, Koules, the museum of Heraklion, the Fortezza and Arkadi. The texts say to check. Hosts asked for: `archaeologicalmuseums.culture.gov.gr`, `hhticket.gr`, `heraklionmuseum.gr`, `astiko-irakleiou.gr`, `amch.gr`, `rethymno.gr`.
+- `e-ktel.com` (company of the west) does not answer: hours to Arkadi and of the airport bus of Chania are not known. No day depends on one precise ride of that company.
+
+**Buses** (ktelherlas.gr, tables read by date for 2026 and up to 25 April 2027; nothing is published after that day)
+
+- Heraklion to Agia Galini 14:00 and back 17:00: every day in the tables of April 2027 and of mid June, mid September and mid October 2026. **May is uncertain:** the table of late May 2026 had no Sunday ride to Agia Galini, and back only at 11:30.
+- Heraklion, Rethymno, Chania: about every hour. Heraklion to Agios Nikolaos: many a day.
+- Phaistos and Matala from Agia Galini: a taxi, to be agreed the day before. From Monday to Friday Phaistos also works by bus, with a change in Moires and a direct ride back at 14:25.
+- Kritsa: no ride shown for September and October 2026. The text says it.
+- Times on the road are our estimates: the tables have no arrival hours.
+
+**When it goes online**
+
+- Run `strumenti/foto-leggere.py`: it makes the light photos only for destinations in the index.
+- Three checks fail with Crete switched on (tried in a copy). `prova-componi.js`, "il costo nel viaggio": it wants a ticket price in every route, and `gr-palazzi-e-mare` has almost none; it should pass when the real prices are in. `prova-voli.js`: `gr-palazzi-e-mare` does not work for who lands between 02:30 and 04:30, too little rest before the bus of 14:00. `prova-pagine.js`, "Solo viaggi senza auto": for the app chat, the test expects a trip by car among the first three for April, 8 days, and now all three are without a car.
+- `official_domains`, request for the app chat: `ktelherlas.gr`, `incrediblecrete.gr`, `chq-airport.gr`, `necca.gov.gr`, `culture.gov.gr`.
+- `climate` is measured in Heraklion. No official source found for Rethymno and Agia Galini.
+
+**Drafts:** Spinalonga, Gournia, Plakias, Preveli (they have a photo; boats, buses or hours are missing), Elafonisi, Samaria (hard walk), Paleochora, Kommos, Agia Triada, the walls of Heraklion, the museum of Chania, Lato.
 
 ## Closing dates, the day before a holiday, prices of the north (25 December 2026)
 
