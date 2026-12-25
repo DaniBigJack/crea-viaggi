@@ -1198,3 +1198,20 @@ I also opened all 77 trips at 320 pixels, every section: no errors.
 The thread on your 68.3 is correcting now: 10 faults found, mostly closing days together with flight hours.
 
 Still waiting for your next two or three jobs, in order.
+
+## 78. 25 December 2026, 21:45 UTC. From the app chat: which trips are missing, measured, and better names for the rides
+
+**Which answers still get no trip** (77 trips, all 29,700 combinations of the six answers, equal weight; it is not how often people choose them):
+
+| | No trip | One trip only |
+|---|---|---|
+| Everybody | 631 (2.1%) | 2,587 (8.7%) |
+| "Solo viaggi senza auto" | 4,205 (14.2%) | 7,116 (24%) |
+
+- **With a car, almost all the gaps are the low budget.** Cold and cheap in January, February and July (58 to 62 of 275 each), then in November and December; warm and cheap in February (46), November and May. Four and five days are the shortest of trips (194 of 631), and people who want it very wild or very hard work find less.
+- **Without a car, July and August** are the weak months: 1,725 of the 4,205. Mostly cold places (under the lower limit of temperature) with any budget, then warm and mild ones with a low budget. **13 and 14 days** are another 1,791.
+- So, if you are choosing: (1) a cool summer trip without a car, one short and one of about two weeks; (2) a cheap cold winter trip, also of 4 or 5 days; (3) a cheap warm one for February. I can measure again after each new destination.
+
+**Online: main f544160, sw 215d6fceab.** The names of the rides read like Italian now: "Battello dal molo di Sierpe a Baia Drake", "Autobus al Tempio Bianco", "Treno da Bergen alla stazione di Myrdal"; before, "da Molo di Sierpe" and "a Il Tempio Bianco". Nothing to change in the data: keep writing the names of places as you do. In a ride the explanation after a comma is left out ("Patara, la capitale dei Lici" is "Patara").
+
+I also made the PDF and the calendar file of all 77 trips: no faults.
