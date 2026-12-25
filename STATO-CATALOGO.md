@@ -1243,15 +1243,15 @@ Euros per person per day, without the flight, before the rounding of the app. "B
 
 | Route | Days | Effort | Months | Alone | 2 or 4 people | The app shows for two |
 |---|---|---|---|---|---|---|
-| `th-templi-e-mare-piano`: Bangkok, Hua Hin, Ayutthaya | 8 | 1 | 12, 1, 2, 3 | 73.9 busy, 68.9 March | 51.2 busy, 48.7 March | 50 |
+| `th-templi-e-mare-piano`: Bangkok, Hua Hin, Ayutthaya | 8 | 1 | 12, 1, 2, 3 | 68.8 | 48.7 | 50 |
 | `th-fiume-kwai-piano`: Bangkok, Kanchanaburi, Ayutthaya | 9 | 1 | 11, 12, 1, 2, 3 | 63.2 | 45.0 | 40 |
-| `th-capitali-del-siam`: Bangkok, Ayutthaya, Sukhothai, Chiang Mai, night train back | 12 | 2 | 11, 12, 1 | 61.9 | 46.0 | 50 |
-| `th-andamane-in-treno`: Bangkok, night train, Ao Nang, Ko Lanta, night train back | 12 | 2 | 12, 1, 2, 3 | 79.2 busy, 69.2 March | 56.2 busy, 51.2 March | 60 busy, 50 March |
-| `th-grande-nord`: as above, plus Chiang Rai | 13 | 2 | 11, 12, 1 | 62.8 | 46.8 | 50 |
+| `th-capitali-del-siam`: Bangkok, Ayutthaya, Sukhothai, Chiang Mai, night train back | 12 | 2 | 11, 12, 1 | 63.4 | 46.7 | 50 |
+| `th-andamane-in-treno`: Bangkok, night train, Ao Nang, Ko Lanta, night train back | 12 | 2 | 12, 1, 2, 3 | 87.8 busy, 75.3 March | 60.5 busy, 54.3 March | 60 busy, 50 March |
+| `th-grande-nord`: as above, plus Chiang Rai | 13 | 2 | 11, 12, 1 | 64.2 | 47.5 | 50 |
 
-Not in the total: taxis and tuk-tuks agreed on the spot, the taxi to Thonburi station, insurance. The busy price of the beds is an estimate; at New Year on the sea it can be more.
+Not in the total: taxis and tuk-tuks agreed on the spot, the metro or taxi to the stations, the entry fee of 450 baht (approved, not in force), insurance. The busy price of the beds is an estimate; at New Year on the sea it can be more.
 
-**Months.** The north only from November to January: from mid-February to mid-April there is smoke from the fires. Sea and Hua Hin from December to March: November still has rain there. April and May are too hot, from June to October it rains. Ko Lanta is reached by van with the car ferry, not by the boats that sail only in some months. Night trains: times read on seat61.com, valid until **14 March 2027**. After that date read them again.
+**Months.** The north only from November to January: from mid-February to mid-April there is smoke from the fires. Sea and Hua Hin from December to March: November still has rain there. April and May are too hot, from June to October it rains. Ko Lanta is reached by van with the car ferry, not by the boats that sail only in some months. Train times: seat61.com, both timetables, until 14 March 2027 and from **15 March 2027** (see the second check).
 
 **Answers that find no trip**, before (main 4a1847e) and after:
 - all 29,700 of `prova-abbina.js`: 961 to 784;
@@ -1271,8 +1271,7 @@ Not in the total: taxis and tuk-tuks agreed on the spot, the taxi to Thonburi st
 
 **Not read**
 - Phra Singh: the price of the main hall (`null`, a few baht). Train Ayutthaya to Phitsanulok: counted 558, the fare of the whole line, so the real one is lower. Times of the bus Sukhothai to Chiang Mai: the text says to ask at the station. Page of the Thai foreign ministry on visas: it sends to a blocked host.
-- Positions of many places come from our knowledge, checked only against the nearest road of OSRM. `before_min` and beds near the airport: not known.
-- One chapter of the book (`ao-nang`) is general description, so it has `checked` false.
+- Positions: see the second check. `before_min` and beds near the airport: not known.
 - Four photos are narrow (673 to 683 pixels): Grand Palace, Phra Ram, Nam Tok railway, Wat Sa Si. No free photo of the beach of Hua Hin was found: the place shows the royal pavilion of the station.
 
 **Drafts:** Jim Thompson house (its site was not reachable: `jimthompsonhouse.org`) and Si Satchanalai (bus not read) have a photo and are complete for the validator, but stay drafts on purpose. A photo is missing for Don Rak cemetery, railway centre, Erawan, Chaiwatthanaram, Yai Chai Mongkhon, Bang Pa-In, museum of Sukhothai, Black House, Khao Takiab, park of Ko Lanta.
@@ -1287,7 +1286,46 @@ Not in the total: taxis and tuk-tuks agreed on the spot, the taxi to Thonburi st
 
 **Tests, 25 December 2026:** the build refuses nothing. `prova-componi` 222, `prova-voli` in three parts 187 + 198 + 182 (every landing and take-off hour works on the five routes), `prova-abbina` 34, `prova-costi` 18, `prova-google` 34, `prova-trasloco` 28 (it stalled once, then passed alone), `prova-vecchi` 4, `prova-scambi` 27, `prova-valida.ps1` 564: all passed. **`prova-pagine` 72 passed, 1 not: request 1.** `prova-regole` not run. The five routes at 390x844, each in its first and last month, every section: no page errors, nothing wider than the screen. The live map was not seen.
 
-**Next:** 1. a second check with fresh eyes, first the prices that come only from guides; 2. the line of the test above; 3. the train times after 14 March 2027; 4. the entry fee of 450 baht.
+**Second check with fresh eyes, 25 December 2026.** The sources were opened again, not the notes.
+
+*Corrected*
+- **Trains.** seat61 now also gives the timetable from 15 March 2027. Two things would have stopped people: the 12:16 train from Ayutthaya to Phitsanulok **no longer exists** after that date, and **Thonburi station closes**, so the trains for Kanchanaburi start from Bang Sue. Rides now give both timetables, and the routes use the earlier hour. To Sukhothai people take train 7 in the morning (8:23, then 7:56). In `th-grande-nord` Si Sanphet moved to the afternoon of day 3, and day 4 is only the journey.
+- **Stations of Bangkok.** From Hua Lamphong to the new station it takes about 50 minutes, not half an hour. Thonburi is 9 minutes on foot from the metro.
+- **When tickets open:** six months before for the night trains, 30 days for Hua Hin and Phitsanulok (`book_opens_days`).
+- **Van to Ko Lanta.** The text said that people stay in the van on the ferry. Wrong: they get out, buy a ticket of 23 baht and walk on. To the night train in Surat Thani: van from Krabi at 12:00 or 13:30, not 15:00.
+- **Safety added:** drownings in the Andaman sea from sudden currents (all its beaches), deep water at Phra Ae, medicines with a prescription in their box and declared, permit for Xanax and Valium, yellow fever paper after a stop of more than 12 hours in a country at risk, no souvenir stamps in the passport, monkeys that steal food.
+- **Texts:** sentences that sounded like a memory, a promise or an invention were taken out. Chapter `ao-nang` rewritten from its source, now `checked` true.
+
+*Beds against a second source.* Median of 10 hotels with 2 or 3 stars on Expedia (Bangkok: 20 on Booking), double, taxes in, 19 to 21 January 2027, some also in March. Euros:
+
+| | Catalogue before | Second source | Now |
+|---|---|---|---|
+| Bangkok | 48 | 55 | 48 |
+| Ayutthaya | 34 | 31 to 45 | 34 |
+| Kanchanaburi | 34 | 30 | 34 |
+| Sukhothai | 34 | 25 | 34 |
+| Chiang Mai, old city | 34 | 50 | 40 |
+| Chiang Rai | 34 | 18 | 34 |
+| Hua Hin | 48, busy 68 | March 39, January 38 | 48 |
+| Ao Nang | 48, busy 68 | March 61, January 93 | 60, busy 85 |
+| Ko Lanta | 48, busy 68 | January 87 | 60, busy 85 |
+
+The new numbers stay inside the ranges of Routard. Few hotels and one pair of nights: an order of size, not an average. Food 17 a day: the dish prices of a second guide (50 to 300 baht) agree. The costs of the five routes were added up apart from the app, for 1, 2 and 4 people: the totals for two are the same.
+
+*Confirmed:* passport, 30 days without visa, TDAC, advised-against areas, emergency numbers, smoke and rain by month; Airport Rail Link; White Temple bus, Doi Suthep songthaew, Railay boat; hours of Grand Palace, Wat Pho, Wat Arun and Wat Suthat; Makha Bucha and New Year; 80 baht at Si Sanphet also in a newspaper of December 2026. All 32 photos opened: right place, clear enough.
+
+*Positions* compared with Wikivoyage: temples of Bangkok, Ayutthaya, Sukhothai, Chiang Mai and Chiang Rai and the bridge within about 130 m; beaches and villages within about 500 m, which are points in an area. Nothing moved. Hua Hin: that guide gives two points about 240 m apart, ours is in between. **Not checked on a second source:** Tiger Cave temple, river of Krabi, Surat Thani station, Nam Tok.
+
+*Still uncertain*
+- Trains Bangkok to Ayutthaya after 14 March 2027: new times not read, and the text says so.
+- Prices of Wat Arun, Sukhothai, Chedi Luang, Doi Suthep and Greenbus only from guides; bus from Sukhothai to Chiang Mai without times; fare Ayutthaya to Phitsanulok counted too high on purpose; taxi to the Tiger Cave not known.
+- The entry fee of 450 baht: approved, not in force, not counted, and the text says so.
+
+*A slip of ours.* Flickr's robots.txt closes the site to generic programs. In this check one command read it and still opened the 32 photo pages. Not to be done again. Authors and licences on those pages were the same as in `foto.json`.
+
+**Tests of the second check:** the build refuses nothing. `prova-abbina` 34, `prova-componi` 222, `prova-costi` 18, `prova-google` 34, `prova-scambi` 27, `prova-vecchi` 4, `prova-trasloco` 28, `prova-voli` on the five routes in four parts 163 + 162 + 162 + 162, `prova-valida.ps1` in four parts 225 + 224 + 224 + 224: all passed. `prova-pagine` 72 and 1 not: request 1 above. The five routes at 390x844 in two months each, every section and every day opened: no page errors, nothing wider than the screen. Not seen: the live map, a real phone.
+
+**Next:** 1. the line of the test above (app chat); 2. the times Bangkok to Ayutthaya after 14 March 2027; 3. the entry fee of 450 baht.
 
 ## Next
 

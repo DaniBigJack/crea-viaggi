@@ -17,7 +17,7 @@
    ],
    "weather": false,
    "cost_eur": 2.2,
-   "text": "L'Airport Rail Link passa circa ogni 15 minuti. Si scende a Makkasan, dopo 22 minuti, e lì accanto si prende la metropolitana blu, che ferma a Hua Lamphong e a Chinatown.",
+   "text": "Tra l'aeroporto e la città c'è l'Airport Rail Link, un treno circa ogni 15 minuti. Si cambia a Makkasan, a 22 minuti dall'aeroporto: lì accanto c'è la metropolitana blu, che ferma a Hua Lamphong e a Chinatown.",
    "cost_note": "35 baht il treno dell'aeroporto. Per la metropolitana contiamo circa 45 baht, il prezzo di un tragitto lungo.",
    "warning": "Dopo mezzanotte e prima delle 6 il treno non passa: si prende un taxi ufficiale alla fila, con il tassametro.",
    "runs": [
@@ -211,7 +211,7 @@
    ],
    "weather": false,
    "cost_eur": 6.9,
-   "text": "Gli autobus Greenbus partono dal Terminal 3 di Chiang Mai, detto Arcade, e arrivano al Terminal 1 di Chiang Rai, in centro. Sono circa 180 km. Il posto si prenota online, anche settimane prima.",
+   "text": "Gli autobus Greenbus collegano il Terminal 3 di Chiang Mai, detto Arcade, e il Terminal 1 di Chiang Rai, in centro. Sono circa 180 km. Il posto si prenota online, anche settimane prima.",
    "cost_note": "Contiamo 250 baht, il prezzo di una guida di qualche anno fa: può essere un po' di più.",
    "warning": "Il viaggio dura tra tre e quattro ore. Gli orari si guardano sul sito di Greenbus.",
    "book_ahead": true,
@@ -335,7 +335,7 @@
    ],
    "weather": true,
    "cost_eur": 2.8,
-   "text": "Le barche di legno dalla coda lunga partono dalla spiaggia di Ao Nang, appena ci sono abbastanza persone. Il biglietto si compra al botteghino. In un quarto d'ora si gira dietro le rocce e si scende sulla sabbia.",
+   "text": "Le barche di legno dalla coda lunga vanno avanti e indietro tra la spiaggia di Ao Nang e Railay, e partono appena ci sono abbastanza persone. Il biglietto si compra al botteghino. In un quarto d'ora si gira dietro le rocce, e si sale e si scende con i piedi nell'acqua.",
    "cost_note": "100 baht a tratta secondo una guida del 2024.",
    "warning": "Vanno dalle 8:00 alle 18:00: per tornare con calma si parte prima delle 17. Con mare mosso si resta a terra. Con la bassa marea, o con il mare incerto, possono partire da un'altra baia: si chiede al botteghino. Si chiede il giubbotto di salvataggio e non si sale su una barca troppo piena.",
    "sources": [
