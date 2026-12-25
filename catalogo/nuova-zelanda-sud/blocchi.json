@@ -960,7 +960,7 @@
         -44.0033,
         170.478
       ],
-      "months": [
+      "open": ["22:00", "22:00"], "months": [
         1,
         2,
         3,
@@ -983,7 +983,7 @@
       "alternative": "Con le nuvole: la Dark Sky Experience al chiuso, in paese, sull'astronomia māori. Oppure si guarda il cielo da soli, dalla riva.",
       "weather": true,
       "guide": true,
-      "warning": "L'ora dipende dal buio: d'estate anche dopo le 22:30. Di notte fa freddo tutto l'anno: pile e berretto.",
+      "warning": "L'ora dipende dal buio: d'estate anche dopo le 22:30, d'inverno molto prima delle 22:00. Quella giusta è sulla prenotazione. Di notte fa freddo tutto l'anno: pile e berretto.",
       "text": "Uno dei posti migliori al mondo per guardare le stelle, dentro una riserva internazionale del cielo buio. Una guida indica la Croce del Sud e le nuvole di Magellano, che dall'Italia non si vedono, e poi si guarda nei telescopi. Si raccontano anche le stelle dei Māori.",
       "photo": "stelle",
       "art": "stellesud",

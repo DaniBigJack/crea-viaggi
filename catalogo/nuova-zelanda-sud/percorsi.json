@@ -736,7 +736,7 @@
           "plan_b": "Con le nuvole l'uscita sotto le stelle si può cambiare con quella al chiuso, in paese. L'ora dipende dal buio: d'inverno è presto, d'estate anche dopo le 22:30.",
           "stops": [
             { "block": "nz-tekapo", "at": "10:30" },
-            { "block": "nz-stelle" }
+            { "block": "nz-stelle", "at": "22:00" }
           ]
         },
         {
@@ -862,7 +862,7 @@
           "plan_b": "Con le nuvole l'uscita sotto le stelle si può cambiare con quella al chiuso, in paese. L'ora dipende dal buio: d'inverno è presto, d'estate anche dopo le 22:30.",
           "stops": [
             { "block": "nz-tekapo", "at": "10:30" },
-            { "block": "nz-stelle" }
+            { "block": "nz-stelle", "at": "22:00" }
           ]
         },
         {

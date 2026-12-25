@@ -440,7 +440,7 @@
         28.2542,
         -16.6262
       ],
-      "months": [
+      "open": ["21:30", "21:30"], "months": [
         1,
         2,
         3,
@@ -462,7 +462,7 @@
       "optional": true,
       "alternative": "Le stelle dalla spiaggia, senza telescopio.",
       "weather": true,
-      "warning": "Non c'è tutte le sere: il giorno dipende dalla lingua della guida e la domenica di solito è ferma. La notte in quota è fredda anche d'estate. Poi si torna al buio su una strada di montagna. Se le nuvole fermano l'osservazione, il biglietto viene rimborsato.",
+      "warning": "L'orario segue il tramonto: d'inverno si comincia molto prima delle 21:30, e l'ora giusta è sul biglietto. Non c'è tutte le sere: il giorno dipende dalla lingua della guida e la domenica di solito è ferma. La notte in quota è fredda anche d'estate. Poi si torna al buio su una strada di montagna. Se le nuvole fermano l'osservazione, il biglietto viene rimborsato.",
       "text": "Quando il sole è sceso, alla stazione di base della teleferica una guida mostra pianeti, stelle e costellazioni con il telescopio, a più di 2.300 metri di altezza. Dura circa un'ora. L'orario segue il tramonto, quindi cambia durante l'anno.",
       "photo": "stelle",
       "art": "stelle",

@@ -35,8 +35,8 @@
     "23:36"
    ],
    "operator": "Koleje Małopolskie",
-   "text": "La stazione dell'aeroporto, Kraków Airport, è accanto al terminal, dietro il parcheggio a più piani, con un passaggio coperto. I treni della linea SKA1 arrivano in 17 minuti alla stazione centrale, vicino al centro. Dalle 6:17 alle 22:17 ne parte uno ogni mezz'ora; il primo è alle 4:17, gli ultimi alle 23:17 e alle 0:57. Il biglietto si compra alla macchinetta sul treno, dal controllore o sul sito della compagnia.",
-   "warning": "Questi orari sono letti fino al 13 marzo 2027: per dopo, e comunque il giorno prima, si guarda il sito di Koleje Małopolskie. Verso l'aeroporto i primi treni partono alle 3:06, alle 4:36 e alle 5:36, l'ultimo alle 23:36. All'alba e di notte passa un treno all'ora, o meno. Il 24 e il 25 dicembre ne passa circa la metà. Ci sono anche i bus 209 e 300, di notte il 902, oppure un taxi. La durata comprende l'attesa ed è una nostra stima.",
+   "text": "La stazione Kraków Airport è accanto al terminal, dietro il parcheggio, con un passaggio coperto. I treni della linea SKA1 arrivano in 17 minuti alla stazione centrale. Dalle 6:17 alle 22:17 uno ogni mezz'ora; il primo alle 4:17, gli ultimi alle 23:17 e alle 0:57. Verso l'aeroporto dalle 3:06 alle 23:36. Il biglietto si compra sul treno, alla macchinetta o dal controllore. La durata è una nostra stima, attesa compresa.",
+   "warning": "Gli orari sono letti fino al 13 marzo 2027: il giorno prima si guarda il sito di Koleje Małopolskie. All'alba e di notte passa un treno all'ora, o meno: ci sono anche i bus 209 e 300, di notte il 902. Il 24 e il 25 dicembre passa circa la metà dei treni.",
    "board_back": { "name": "Stazione centrale (Kraków Główny)", "ll": [50.065556, 19.947222] },
    "sources": [
     "https://kolejemalopolskie.com.pl/pl/rozklad-jazdy/rozklady-kolejowe/wieliczka-rynek-kopalnia-krakow-glowny-krakow-lotniskoairport",
