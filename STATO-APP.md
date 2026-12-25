@@ -78,7 +78,7 @@ The steps are in `LAVORO.md`. For this app:
 
 - **See it:** any static server in the folder (`python3 -m http.server 8766`, or `strumenti/server.ps1`), then `http://localhost:8766/`. The example is `?t=albania-sud`. A trip without the database: `?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5` (destination, route, date, answers).
 - **Tests** (`node strumenti/prova-….js`, all with exit code 1 when something fails): `abbina`, `costi`, `vecchi`, `scambi` a few seconds each; `componi` about a minute; `voli` some minutes, so in parts at the same time (the text after the name says which routes: `'^(al|hr|is|tr)-'`, `'^(ma|cr|gr|th)-'`, `'^(nz|jp|es)-'`, `'^(fi-|no-(lofoten|grande-nord|tromso))'`, `'^(mx-|pl-|no-(?!lofoten|grande-nord|tromso))'`; a new destination must be in one of them). `pagine`, `google` and `trasloco` need Playwright, half a minute each (`prova-pagine.js alloggio` opens only the pages with that word in the title: for working, not for publishing). `trasloco` sees only files that git knows: `git add` a new one first. `regole` only when the database rules change (chapter 9).
-- `prova-componi` and `prova-voli` have a speed check: if only that one fails, run it again alone.
+- `prova-componi` and `prova-voli` have a speed check. It counts the processor's time, so it holds with all tests at once: a failure is real.
 - Look at what you changed at 390 x 844, 320 and 1440 px, light and dark.
 
 ## Traps
@@ -109,8 +109,16 @@ A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the r
 - An optional `name` in a variant, for routes whose name says the direction. The app already reads it.
 - `lapponia-finlandese`, suitcase: "Costume" speaks of the smoke sauna of Kiilopää, where no trip online goes yet: `blocks` would show it only when one does.
 
+## Speed, measured on 25 December 2026
+
+Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinations: first question after 2.0 s, a tap on an answer 0.1-0.2 s, the page of a trip 0.9 s, a trip opened for the first time 2.9 s. A saved trip with a weak signal: 2.8 s (was 7.9).
+
+- **What grows with each destination:** only `catalogo/sommario.json`, about 1.6 KB to download each (16 destinations: 150 KB, 26 compressed). With the catalogue copied 12 times (180 destinations, no network limit) a tap still takes 0.1 s and the slowest calculation 0.4 s. At about 100 destinations the file costs 1 s on a slow network: then split it (first what the questions need).
+- **The limit that comes first is not speed:** the site holds about 8 MB of photos for each destination (`catalogo/*/img` and `foto/`), and GitHub Pages allows 1 GB: about 100 destinations. Told to the catalogue chat.
+
 ## Last changes
 
+- 25 December 2026, night: **a saved trip on a weak signal opens in under 3 seconds, not 8** (chapter 15). The two speed tests passed only when run alone because they counted the clock: they count the processor now.
 - 25 December 2026, night: **night trains** (`overnight`, chapter 4), asked by the Thailand chat (mailbox message 65). The hours on board were counted as part of the day, so with a night train on day 2 no landing hour was accepted: 0 of 192 before, 192 of 192 now, tried on `claude/thailandia` with its first form (06a1488). A day that ends on a night train has no bed: the app no longer looks for one there, nor gives the day a title with it. No trip online today has a night train: 10,368 answers of the 72 routes and variants compared, none different. "Notti" at the top of the trip counts the nights on board too (12 days said 9 or 10 nights). `prova-pagine` no longer takes "notte in viaggio" for a town. It also opens a trip with a night on board where there is one. `th` is already in the groups of `prova-voli`.
 - 25 December 2026, night: **why a new version sometimes did not start** (and `prova-trasloco` stalled). Not the test browser: it happens in Chrome with nothing attached. If `aggiorna` is sent at the very moment the new worker is ready, `skipWaiting()` sometimes never ends, and asking again does not help: 28 times of 52. Sent 0.3 seconds later or more: 0 of 48. Now `pwa.js` waits one second (`cambia()`): 0 of 50, in four ways. Phones get this with the next version, so that one can still wait until they open the app again.
 - 25 December 2026, night: **personal notes in each day** (`note.js`, chapter 6), only on the phone, sent with "Manda" like the hotels. The privacy page says it, in three places. `trasloco.js` now carries texts up to 500 letters, not 200: a note must arrive whole.
