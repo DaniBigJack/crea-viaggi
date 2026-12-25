@@ -1,7 +1,7 @@
 // Apre le pagine dell'app in un browser vero, come su un telefono: le altre prove non lo fanno, e un errore in una pagina non lo vedono.
 // Dice NO se una pagina non si apre, se il browser segnala un errore, se qualcosa esce dai bordi, o se senza rete il viaggio non si riapre.
 // Uso: node strumenti/prova-pagine.js, dopo build.ps1. Serve Playwright con Chromium (npm install playwright, npx playwright install chromium, in una cartella fuori da qui)
-const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright'), A = require('../abbina.js');
 const radice = path.join(__dirname, '..'), TIPI = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', avif: 'image/avif', woff2: 'font/woff2' };
 let ok = 0, ko = 0, senzaFoto = false; const mancanti = new Set();   // i file che l'app ha chiesto e che non ci sono
 const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto))); };
@@ -23,6 +23,14 @@ const server = http.createServer((q, r) => {
     const r = d.routes[0], m = r.months[0];
     return { id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.'), nome: r.name, mese: due(m) };
   });
+  // Le risposte per provare "Solo viaggi senza auto" si cercano nel catalogo di oggi: così un viaggio nuovo non fa fallire la prova
+  const cat = await A.carica(async f => JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', f), 'utf8'))), ogni = (...L) => L.reduce((T, V) => T.flatMap(t => V.map(v => [...t, v])), [[]]);
+  const COMBINAZIONI = ogni([6, 4, 9, 1, 7, 12], [8, 5, 11], [1, 2, 0], [2, 1, 0], [3, 1, 5], [3, 2, 5]).map(([mese, giorni, budget, clima, selvaggio, fatica]) => ({ mese, giorni, budget, clima, selvaggio, fatica }));
+  const guida = o => A.giorniAuto(o.route) > 0, conSenza = r => A.proponi(cat, { ...r, senza: true });
+  const SENZA = [
+    ['tra le proposte ci sono viaggi in auto e viaggi senza', r => { const P = A.proponi(cat, r); return P.some(guida) && !P.every(guida); }],
+    ['ce ne sono solo in auto', r => A.proponi(cat, r).some(guida) && !conSenza(r).length]
+  ].map(([nome, va]) => [nome, COMBINAZIONI.find(va)]).filter(([nome, r]) => r || console.log(`-     Solo viaggi senza auto, ${nome}: con il catalogo di oggi nessuna risposta è così`));
 
   const CHIAVE = 'Chiave0Chiave0Chiave01', CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
   const DOC = { name: 'projects/x/databases/(default)/documents/viaggi/' + CODICE, fields: campi({ dest: 'islanda', route: 'is-ring-road', start: anno + '-07-03', persone: 3, citta: 'roma', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 } }) };
@@ -106,7 +114,7 @@ const server = http.createServer((q, r) => {
     pagina('Prima pagina con un viaggio nell\'elenco', '', '.miei a', { memoria: { 'crea-viaggi:viaggi': VIAGGI.slice(0, 2) } }),
     pagina('Proposte', '#proposte', '.prop', { memoria: { [K]: RISPOSTE } }),
     // Ogni viaggio dice se serve qualcuno che guidi. Con "Solo viaggi senza auto" quelli in auto spariscono, anche dopo aver riaperto l'app; spento torna tutto com'era
-    ...[['ce ne sono', { ...RISPOSTE, mese: 4, giorni: 8, budget: 2, clima: 1, selvaggio: 1, fatica: 2 }], ['non ce ne sono ancora', RISPOSTE]].map(([nome, r]) => pagina('Solo viaggi senza auto: ' + nome, '#proposte', '.prop', { memoria: { [K]: r }, async poi(p, visto) {
+    ...SENZA.map(([nome, r]) => pagina('Solo viaggi senza auto: ' + nome, '#proposte', '.prop', { memoria: { [K]: r }, async poi(p, visto) {
       const leggi = () => p.locator('.prop').evaluateAll(L => L.map(x => [x.querySelector('h3').textContent, x.querySelector('.mezzo')?.textContent || 'manca'].join(': '))), solo = p.locator('[data-senza]'), auto = t => !/non serve guidare$/.test(t);
       const prima = await leggi(); if (prima.some(t => /manca$/.test(t)) || !prima.some(auto)) visto.prima = prima;
       await solo.click(); await p.locator('[data-senza][aria-checked=true]:focus').waitFor(); const senza = await leggi(); if (!senza.length || senza.some(auto)) visto.senza = senza;

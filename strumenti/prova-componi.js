@@ -225,6 +225,10 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  treno: nome, partenza e arrivo', tr.n === 'Treno da Zagabria a Smoljanac' && tr.da[0] === 45.74 && tr.ll[0] === 44.941 && t.todo.some(q => /^Prenotare: Treno/.test(q[1])), tr);
   prova('  notte in traghetto', no.notte === 'in viaggio' && !no.base && no.stops.at(-1).why === 'il prezzo del biglietto' && Array.isArray(no.ll), no);
   prova('  "l\'8 giugno", non "il 8"', t.todo[0][2].includes('l\'8 giugno'), t.todo[0]);
+  const gita = y.days[1].stops; y.days[1].stops = [{ link: 'hr-treno', at: '08:00', back: true }, ...gita, { link: 'hr-treno', at: '18:00' }];
+  const ar = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-08', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H).todo.filter(q => /^Prenotare: Treno/.test(q[1]));
+  prova('  lo stesso treno, andata e ritorno in un giorno: due righe, ognuna con la sua spunta', ar.length === 3 && new Set(ar.map(q => q[0])).size === 3 && ar[1][1] !== ar[2][1], ar);
+  y.days[1].stops = gita;
   y.vehicle = 'car';
   const q = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-12', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H);
   prova('auto lasciata prima del treno: quel giorno non si guida', q.days[0].km === 0 && !q.days[0].strada && q.days[2].km >= 0, q.days.map(g => g.km));
