@@ -345,6 +345,6 @@
     return null;
   }
 
-  const api = { componi, periodi, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
+  const api = { componi, periodi, vale, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, guidaTesto, anticipo, partenza, cercaVoli };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);

@@ -152,6 +152,24 @@ function perche(o) {
   return L;
 }
 const conosciuti = o => `<p class="small mute">${esc(A.conosciuti(o.days.flatMap(d => d.tappe.map(t => t.b))))}</p>`;
+// D'inverno al nord il sole resta su poco o non sorge: si dice prima di scegliere. Vale il posto, tra quelli dove si dorme, che a metà mese ne ha meno; sotto le 8 ore
+function pocoSole(o, D, mese) {
+  const anno = new Date().getFullYear() + 1, fine = new Date(Date.UTC(anno, mese, 0)).getUTCDate();
+  const ore = (b, g) => { const s = Voli.sole(D.dest, `${anno}-${String(mese).padStart(2, '0')}-${String(g).padStart(2, '0')}`, b.ll); return s.tramonto === Infinity ? 24 : (s.tramonto - s.alba) / 60; };
+  const b = o.days.map(d => D.bases[d.base]).filter(Boolean).sort((x, y) => ore(x, 15) - ore(y, 15))[0];
+  if (!b || ore(b, 15) >= 8) return null;
+  const L = [1, 15, fine].map(g => ore(b, g)), min = Math.min(...L), max = Math.max(...L), n = Math.round, quante = h => n(h) === 1 ? 'un\'ora' : `${n(h)} ore`;
+  const dove = `${maiu(A.aMese(mese))} ${A.prepA(b.name)} ${b.name}`;
+  if (max < .5) return `${dove} il sole ${max ? 'sorge appena' : 'non sorge'}: c'è soprattutto una luce azzurra per qualche ora intorno a mezzogiorno.`;
+  if (min < .5) return `${dove} c'è poco sole: certi giorni non sorge, negli altri resta su al massimo circa ${quante(max)}.`;
+  return `${dove} c'è poco sole: ${n(min) === n(max) ? `circa ${quante(max)}` : `tra ${n(min) === 1 ? 'un\'ora' : n(min)} e ${quante(max)}`} al giorno.`;
+}
+// Quello che il catalogo scrive solo per certi mesi (neve sui passi, uragani, sentieri chiusi): si legge già qui, non solo a viaggio creato
+function stagione(o, D, route, mese) {
+  const come = { mesi: new Set([mese]), dentro: new Set(o.days.flatMap(d => d.tappe.map(t => t.b.id))), auto: A.giorniAuto(route) > 0 };
+  const L = D.dest.good_to_know.filter(g => g.months.length < 12 && C.vale(g, come));
+  return !L.length ? '' : `<details class="road stagione"${L.length <= 3 ? ' open' : ''}><summary><span><b>Da sapere ${esc(A.aMese(mese))}</b><small>${L.length === 1 ? 'Una cosa' : `${L.length} cose`} su questa stagione</small></span></summary><div class="rbody">${L.map(g => `<p class="small">${esc(g.text)}</p>`).join('')}</div></details>`;
+}
 // Senza il costo restano due caselle: che manca lo dice l'avviso
 const fatti = o => `<div class="facts${o.alGiorno == null ? ' f2' : ''}"><div><small>Durata</small><b>${o.route.days.length} giorni</b></div>${o.alGiorno == null ? '' : `<div><small>Al giorno</small><b>~${euro(o.alGiorno)}</b></div>`}<div><small>Fatica</small><b>${o.fatica} su 5</b></div></div>`;
 // Serve qualcuno che guidi? Si dice su ogni viaggio, prima di aprirlo
@@ -350,7 +368,7 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
     <div>${!o.costo && o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
     ${o.ingressi ? `<p class="small mute">Ingressi e attività con prezzo noto, senza le facoltative: circa ${euro(o.ingressi)} a persona in tutto.</p>` : ''}
     ${o.biglietti ? `<p class="small mute">Treni, traghetti e altri passaggi con prezzo noto: circa ${euro(o.biglietti)} a persona in tutto.</p>` : ''}
-    ${lista(avvisi(o), 'attenti')}${conosciuti(o)}</div></div>
+    ${lista([pocoSole(o, D, rr.mese), ...avvisi(o)].filter(Boolean), 'attenti')}${stagione(o, D, route, rr.mese)}${conosciuti(o)}</div></div>
     ${s.mesi?.length > 1 ? `<h2>In che mese?</h2><p class="small mute">Questo viaggio va bene ${esc(neiMesi(s.mesi))}. Cambiando mese possono cambiare il clima e qualche tappa.</p>
     <div class="chips wrap" role="group" aria-label="Mese del viaggio">${s.mesi.map(m => `<button type="button" data-mese="${m}" aria-pressed="${m === rr.mese}">${esc(maiu(A.MESI[m - 1]))}</button>`).join('')}</div>` : ''}${altroAeroporto(vie, scritto, porto, rr.mese, varianti[id] || '')}${m ? suMisura(D, m, cambi, fatte) : ''}<h2>Giorno per giorno</h2><div class="giorni">${o.days.map(giorno).join('')}</div>
     <p class="credit">Foto dei giorni: ${[...new Set(figure.filter(Boolean))].map(k => credito(o, k).replace('Foto: ', '')).join(', ')}.</p></div>
