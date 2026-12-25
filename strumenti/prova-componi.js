@@ -72,6 +72,22 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  con gli orari dei voli', !vS.voli.guaio && vS.days[0].stops[0].h === '12:00' && /entro le 13:00/.test(vS.days.at(-1).stops.at(-1).info), [vS.voli, vS.days.at(-1).stops.at(-1)]);
   let mai; try { vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-10', 'altra'); } catch (e) { mai = e.message; } prova('  una variante che non c\'è non diventa in silenzio il percorso scritto', /non trovata/.test(mai), mai);
 
+  // Il viaggio segue la sua data: feste, valigia, tombola e temperature. Sempre su una copia: queste cose il catalogo può averle o no
+  const clona = F0 => JSON.parse(JSON.stringify(F0)), jpF = clona(await file('giappone-kansai')), hrF = clona(G), treni = F0 => vai(F0, 'giappone-kansai', 'jp-kyoto-nara-osaka', '2027-05-01'), inverno = (g = '2027-01-05') => vai(hrF, 'croazia', 'hr-plitvice-inverno', g);
+  jpF.D.dest.periods = [{ name: 'Capodanno', from: '12-29', to: '01-04', text: 'Molto chiude.' }, { name: 'Golden Week', from: '2027-04-29', to: '2027-05-05', text: 'Tutto pieno.', avoid: true }];
+  const nomi = (da, a) => C.periodi(jpF.D.dest, da, a).map(x => x.nome + ' ' + x.da).join();
+  prova('periodi: con l\'anno valgono una volta, senza anno sempre, anche a cavallo di Capodanno', nomi('2027-05-05', '2027-05-12') === 'Golden Week 2027-04-29' && nomi('2028-05-01', '2028-05-08') === '' && nomi('2028-01-03', '2028-01-10') === 'Capodanno 2027-12-29' && nomi('2027-12-20', '2027-12-29') === 'Capodanno 2027-12-29' && nomi('2027-05-06', '2027-05-12') === '', [nomi('2028-01-03', '2028-01-10'), nomi('2027-12-20', '2027-12-29')]);
+  const oro = treni(jpF); prova('  nel viaggio si dicono in cima e nei loro giorni, non negli altri', oro.feste.length === 1 && oro.feste[0].quando === 'dal 29 aprile al 5 maggio' && oro.days.every(g => (g.festa === 'Golden Week') === (g.d <= '2027-05-05')), oro.days.map(g => g.festa));
+  delete jpF.D.dest.periods; prova('  senza periodi nel catalogo non cambia niente', !('feste' in treni(jpF)) && treni(jpF).days.every(g => !('festa' in g)));
+  hrF.D.dest.packing = [['sempre', 'Zaino', 'x'], ['zanzare', 'Antizanzare', 'x', { months: [6, 7, 8] }], ['neve', 'Guanti', 'x', { months: [12, 1, 2] }], ['krka', 'Costume', 'x', { blocks: ['hr-krka'] }], ['laghi', 'Scarpe', 'x', { blocks: ['hr-plitvice', 'hr-krka'], months: [1] }], ['patente', 'Patente', 'x', { car: true }]];
+  prova('valigia: solo quello che serve in quel mese, in quelle tappe e a chi guida', inverno().valigia.map(x => x.join()).join('|') === 'sempre,Zaino,x|neve,Guanti,x|laghi,Scarpe,x|patente,Patente,x', inverno().valigia);
+  jpF.D.dest.packing = [['patente', 'Patente', 'x', { car: true }], ['sempre', 'Zaino', 'x']]; prova('  in treno la patente non serve', treni(jpF).valigia.map(x => x[0]).join() === 'sempre', treni(jpF).valigia);
+  hrF.extra.bingo = ['Gatto', { text: 'Lucertola al sole', months: [6, 7] }, { text: 'Neve', months: [1] }]; hrF.extra.missions = [{ block: null, team: 'Bagno di sera', months: [7] }, { block: null, team: 'Pupazzo di neve', months: [1] }];
+  prova('  così anche la tombola, le missioni e "Buono a sapersi"', inverno().bingo.join() === 'Gatto,Neve' && /Pupazzo/.test(JSON.stringify(inverno().missioni)) && !/Bagno/.test(JSON.stringify(inverno().missioni)), inverno().bingo);
+  const rf = hrF.D.routes.find(x => x.id === 'hr-plitvice-inverno'); delete rf.climate; const altrove0 = inverno().tempo;
+  rf.climate = { base: 'zagabria', tmax_c: [4, 6, 11, 16, 21, 25, 27, 27, 21, 16, 9, 4], tmin_c: [-3, -2, 1, 5, 10, 14, 15, 15, 11, 6, 2, -2], years: '1991–2020' };
+  prova('  le temperature solo se si dorme dove sono state misurate', altrove0 === undefined && inverno().tempo.startsWith('A Zagabria di solito ci sono 4 °C di giorno e −3 °C di notte a gennaio. Sono le medie degli anni 1991–2020'), [altrove0, inverno().tempo]);
+
   // Dove dormire
   const dorme = (F0, d, route, start, r) => C.componi('prova', { dest: d, route, start, r: { mese: Number(start.slice(5, 7)), giorni: 11, budget: 1, clima: 0, selvaggio: 3, fatica: 5, ...r } }, F0).days.filter(g => g.base).map(g => ({ base: g.base, ...g.letto }));
   const iF = await file('islanda'), lug = dorme(iF, 'islanda', 'is-ring-road', '2027-07-10'), giu = dorme(iF, 'islanda', 'is-ring-road', '2027-06-10');
@@ -302,21 +318,36 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('ogni funzione chiamata esiste nel suo file, o è del browser', !orfane.length, [...new Set(orfane)]);
 
   // Un aggiornamento si installa solo se arrivano tutti i file che le pagine caricano in fila: senza uno solo, il viaggio non si apre più
-  const core = testo('strumenti/sw-modello.js').match(/const CORE = \[(.*?)\];/)[1], soloDaniele = ['daniele.js', 'privacy.js'];
+  const core = testo('strumenti/sw-modello.js').match(/const CORE = \[(.*?)\];/)[1], soloDaniele = ['daniele.js', 'privacy.js', 'trasloco.js'];   // trasloco.js serve una volta sola, a chi arriva dal vecchio indirizzo: se manca, l'app si apre lo stesso
   const caricati = [...new Set([...testo('loader.js').matchAll(/'([a-z-]+\.js)'/g)].map(m => m[1]))].filter(f => !soloDaniele.includes(f) && fs.existsSync(path.join(radice, f)));
   prova('i file che le pagine caricano sono tutti indispensabili nel service worker', caricati.length > 10 && caricati.every(f => core.includes(`'./${f}'`)), caricati.filter(f => !core.includes(`'./${f}'`)));
 
   // Il link in un messaggio: l'immagine c'è, pesa poco (WhatsApp ne vuole una leggera) e niente toglie il codice dal link
-  const og = Object.fromEntries([...pagina.matchAll(/<meta property="(og:[a-z:_]+)" content="([^"]*)"/g)].map(x => x.slice(1))), sito = 'https://danibigjack.github.io/crea-viaggi/', figura = path.join(dir, '..', (og['og:image'] || '').replace(sito, ''));
+  const og = Object.fromEntries([...pagina.matchAll(/<meta property="(og:[a-z:_]+)" content="([^"]*)"/g)].map(x => x.slice(1))), sito = JSON.parse(testo('strumenti/sito.json')).indirizzo, figura = path.join(dir, '..', (og['og:image'] || '').replace(sito, ''));
   prova('il link in un messaggio ha la sua immagine e il suo testo, uguali per tutti i viaggi', og['og:image']?.startsWith(sito) && fs.statSync(figura).size < 300e3 && og['og:title'] && og['og:description'] && !('og:url' in og) && !/rel="canonical"/.test(pagina), og);
 
   // Alba, tramonto e ore di luce (app.js): per un anno intero, in ogni base, i minuti stanno sotto 60 e tornano con alba e tramonto
   const sole = new Function('T', testo('app.js').match(/function sun\([\s\S]*?\n}\n/)[0] + 'return sun;'), buio = [], inMinuti = h => h.split(/[h:]/).reduce((s, x) => s * 60 + Number(x), 0);
   for (const D of cat.destinazioni) for (const b of (await leggi(D.id + '/destinazione.json')).bases) for (let g = '2027-01-01'; g < '2028'; g = C.piu(g, 1)) {
-    const x = sole({ tz: 'UTC' })(g, b.ll[0], b.ll[1]); if (x.h === 24) continue;
+    const x = sole({ tz: 'UTC' })(g, b.ll[0], b.ll[1]); if (x.h === 24 || x.h === 0) continue;
     const luce = (inMinuti(x.set) - inMinuti(x.rise) + 1440) % 1440; if (!/^\d+h[0-5]\d$/.test(x.len) || Math.abs(luce - inMinuti(x.len)) > 1) buio.push([b.id, g, x]);
   }
   prova('ore di luce: mai "11h60", e tornano con alba e tramonto', !buio.length, [buio.length, buio[0]]);
+  // Dove il sole non sorge o non tramonta (Saariselkä, 68,4° nord) si dice a parole, mai "Invalid Date"
+  const luce = new Function('T', testo('app.js').match(/function sun\([\s\S]*?\n}\n/)[0] + testo('app.js').match(/function luce\([\s\S]*?\n}\n/)[0] + 'return luce;')({ tz: 'Europe/Helsinki' }), nord = (d, ll = [68.4205, 27.413]) => JSON.stringify(luce({ d, ll }));
+  const casi = [nord('2027-12-21'), nord('2027-06-21'), nord('2027-02-10'), nord('2027-12-21', [78.22, 15.65])], anno = []; for (let g = '2027-01-01'; g < '2028'; g = C.piu(g, 1)) for (const lat of [65.6, 66.5, 67.6, 68.9, 71.2, 78.2]) if (/Invalid|NaN|undefined|null/.test(nord(g, [lat, 27]))) anno.push([g, lat]);
+  prova('notte polare e sole di mezzanotte: parole giuste, in tutto l\'anno e fino a 78° nord', !anno.length && /Non sorge.*luce azzurra dalle 09:3\d alle 14:4\d/.test(casi[0]) && /non tramonta/.test(casi[1]) && /Tramonto","15:5\d/.test(casi[2]) && !/frase/.test(casi[2]) && /buio anche a mezzogiorno/.test(casi[3]), [anno.slice(0, 3), casi]);
+
+  // Si atterra tardi e il giorno 1 ha una corsa e una tappa: si va in albergo con la corsa, la tappa passa a un altro giorno
+  {
+    const F = JSON.parse(JSON.stringify(await file('giappone-kansai')));
+    const x = F.D.routes.find(r => r.id === 'jp-kyoto-nara-osaka'), g = x.days[1].stops.pop(); x.days[0].stops.push({ ...g, at: '18:30' });
+    const nel = h => C.componi('prova', V.pulito({ dest: 'giappone-kansai', route: x.id, start: '2027-04-03', persone: 2, r: { mese: 4, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 3 }, voli: { arrivo: '2027-04-03T' + h } }), F);
+    const dove = t => t.days.findIndex(d => d.stops.some(s => s.id === g.block)), tutti = ['15:00', '19:00', '20:00', '21:00', '23:00'].map(nel);
+    prova('atterraggio tardi con corsa e tappa il giorno 1: la tappa si sposta, il viaggio non si rifiuta', tutti.every(t => !t.voli.guaio && dove(t) >= 0) && dove(tutti[0]) === 0 && tutti.slice(2).every(t => dove(t) > 0 && t.days[0].stops.length === 2), tutti.map(t => [t.voli.guaio, dove(t), t.days[0].stops.length]));
+    const D = { places: { RVN: 'Rovaniemi', rovaniemi: 'Rovaniemi', inari: 'Inari' } }, l = { by: 'bus', from: 'RVN', to: 'rovaniemi' };
+    prova('  quando aeroporto e città hanno lo stesso nome si dice "dall\'aeroporto"', [A.nomePassaggio(D, { l }), A.nomePassaggio(D, { l, back: true }), A.nomePassaggio(D, { l: { ...l, to: 'inari' } })].join() === "Autobus dall'aeroporto a Rovaniemi,Autobus da Rovaniemi all'aeroporto,Autobus da Rovaniemi a Inari");
+  }
 
   // Che cosa prenotare e quando: ogni cosa ha il suo gruppo, e una data solo dove la fonte dice quanto prima
   {
@@ -332,6 +363,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     prova('  per un letto solo nei mesi pieni: negli altri nessuna data', di(w, 'notte-0').q === 'dopo' && !di(w, 'notte-0').entro, di(w, 'notte-0'));
     delete b.book_days_before; delete casa0.book_days_before; b.book_opens_days = 28; casa0.book_opens_days = 90; const y = nel(copia);
     prova('  e se prima non si può, la data è quella in cui si comincia a prenotare, in ogni mese', di(y, 'g-' + b.id)?.apre === C.piu(y.days[i].d, -28) && di(y, 'notte-0')?.apre === C.piu('2027-07-03', -90) && !di(y, 'notte-0').entro, [di(y, 'g-' + b.id), di(y, 'notte-0')]);
+    delete b.book_opens_days; const senza = di(nel(copia), 'g-' + b.id); b.book_ahead = true; const con = di(nel(copia), 'g-' + b.id);
+    prova('  una tappa da prenotare (book_ahead) è nell\'elenco anche quando la fonte non dice quanto prima, e senza data', !senza && con?.q === 'dopo' && !con.entro && !con.apre, [senza, con]);
     const S = (c, g) => { const x = C.scadenza(c, g); return [x.d || (x.subito ? 'subito' : '?'), x.testo].join(' | '); }, viste = [S({ entro: '2027-01-08' }, '2027-01-08'), S({ entro: '2027-01-08' }, '2027-01-09'), S({ apre: '2027-01-08' }, '2027-01-07'), S({ apre: '2027-01-08' }, '2027-01-08')];
     prova('  una data passata diventa "subito", una vendita aperta "si può già prenotare"', JSON.stringify(viste) === JSON.stringify(["2027-01-08 | Entro l'8 gennaio.", "subito | Subito: il consiglio è di farlo entro l'8 gennaio.", "2027-01-08 | Si prenota dall'8 gennaio, non prima.", 'subito | Si può già prenotare.']) && C.scadenza({ q: 'primi' }, '2027-01-08') === null, viste);
   }

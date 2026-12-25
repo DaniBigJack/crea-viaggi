@@ -1,9 +1,9 @@
 # Writes catalogo/sommario.json (what the questions need) and sw.js (file list + version). Run it after every change, before publishing.
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $utf8 = New-Object Text.UTF8Encoding($false)
-$skipDir = '^(strumenti|documenti|\.[^/]+)/'
-$skip = @('sw.js', 'CLAUDE.md', 'README.md')
-$onUse = '^(catalogo/[^/]+/|catalogo/(indice|regole)\.json$|vendor/|audio/|icons/anteprima)'   # not saved at install: destinations are saved when they are opened, the rest is heavy or already in sommario.json
+$skipDir = '^(strumenti|documenti|viaggi|\.[^/]+)/'   # viaggi/ holds the pages for Google: not part of the app
+$skip = @('sw.js', 'CLAUDE.md', 'README.md', 'sitemap.xml', 'robots.txt')
+$onUse = '^(catalogo/[^/]+/|catalogo/(indice|regole)\.json$|foto/|vendor/|audio/|icons/(anteprima|icon-512|maskable)|logo\.png$|.*\.txt$)'   # not saved at install: destinations and photos are saved when they are opened, the rest is heavy, or not needed without network, or already in sommario.json
 
 # the catalogue is checked first: nothing is written if an entry is refused
 & (Get-Process -Id $PID).Path -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot/valida.ps1" -Brief
@@ -64,6 +64,7 @@ $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
     routes = @($routes | ForEach-Object {
       $x = Get-Part $_ @('id', 'name', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'budget_day_eur')
       $x.cost = Get-Cost $_ $d
+      if ($_.climate) { $x.climate = Get-Part $_.climate @('tmax_c', 'tmin_c') }
       $x.days = @($_.days | ForEach-Object { $y = [ordered]@{ stops = @($_.stops | Where-Object { $_ } | ForEach-Object { Get-Part $_ @('block', 'link', 'back') }) }; if ($_.over_limit) { $y.over_limit = 1 }; $y })
       $x })
     blocks = @($all | Where-Object { $usedB -ccontains $_.id } | ForEach-Object { $x = Get-Part $_ @('id', 'name', 'months', 'difficulty', 'cost_eur', 'optional', 'photo'); if ($_.alternative) { $x.alternative = 1 }; if ($_.level -ceq 'visited') { $x.visited = 1 }; $x })
@@ -81,10 +82,25 @@ $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
 $sum = "{`n`"format`":$($rules.format),`n`"regole`":" + (ConvertTo-Json (Get-Part $rules @('limits', 'matching', 'flights')) -Depth 6 -Compress) + ",`n`"destinazioni`":[`n" + (@($rows) -join ",`n") + "`n]}`n"
 [IO.File]::WriteAllText("$root/catalogo/sommario.json", $sum, $utf8)
 
+# --- foto/: the light copies of the photos, made by foto-leggere.py. A copy of a photo that has changed or is gone is deleted: the app then shows the photo of the catalogue ---
+$made = ConvertFrom-Json ([IO.File]::ReadAllText("$root/foto/fonti.json", $utf8)); $todo = 0
+Get-ChildItem "$root/foto" -Recurse -Filter '*.avif' | ForEach-Object {
+  $n = $_.Directory.Name + '/' + ($_.BaseName -replace '-p$', ''); $src = "$root/catalogo/$($n.Replace('/', '/img/')).jpg"
+  if (-not $made.$n -or -not (Test-Path -LiteralPath $src) -or (Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash -ne $made.$n) { Remove-Item -LiteralPath $_.FullName }
+}
+foreach ($id in (Read-Cat 'indice.json').destinations) { Get-ChildItem "$root/catalogo/$id/img" -Filter '*.jpg' | ForEach-Object { if (-not (Test-Path -LiteralPath "$root/foto/$id/$($_.BaseName).avif")) { $todo++ } } }
+if ($todo) { "foto: $todo photos have no light copy. The app works, but these are slow on a phone. Make them with: python strumenti/foto-leggere.py, then run this again" }
+
+# --- viaggi/ and sitemap.xml: the pages for Google, made by pagine.js when strumenti/sito.json says so. Before sw.js, because it also writes the address of the site in index.html ---
+if (Get-Command node -ErrorAction SilentlyContinue) {
+  node "$PSScriptRoot/pagine.js"
+  if ($LASTEXITCODE -ne 0) { "sw.js NOT written: the pages for Google failed (strumenti/pagine.js)"; exit 1 }
+} else { "pages for Google: NOT made, node is missing. Run this again where node is installed" }
+
 $files = @(); $sb = New-Object Text.StringBuilder
 $tpl = [IO.File]::ReadAllText("$PSScriptRoot/sw-modello.js", $utf8)
 Get-ChildItem $root -Recurse -File | ForEach-Object { $_.FullName.Substring($root.Length + 1).Replace('\', '/') } | Sort-Object | ForEach-Object {
-  if ($_ -match $skipDir -or $_ -match '\.md$' -or $_.StartsWith('.') -or $skip -contains $_) { return }
+  if ($_ -match $skipDir -or $_ -match '\.md$' -or $_ -match '^google[0-9a-f]+\.html$' -or $_.StartsWith('.') -or $skip -contains $_) { return }
   [void]$sb.Append($_).Append((Get-FileHash -LiteralPath (Join-Path $root $_) -Algorithm SHA256).Hash)
   if ($_ -notmatch $onUse) { $files += "./$_" }
 }

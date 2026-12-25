@@ -1,0 +1,30 @@
+# Mette l'app sul nuovo indirizzo, in Firebase Hosting, a ogni push su main. SPENTO: parte solo quando nelle impostazioni del repository
+# (Settings, Secrets and variables, Actions, Variables) ci sono SITO_NUOVO = si e ACCESSO_GOOGLE. I passi sono in STATO-APP.md, "If the app moves to another address".
+# Nessuna chiave da tenere segreta: GitHub e Google si riconoscono tra loro, e solo per il ramo main di questo repository.
+name: Nuovo indirizzo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: nuovo-indirizzo
+jobs:
+  pubblica:
+    if: vars.SITO_NUOVO == 'si' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node strumenti/pubblica.js
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.ACCESSO_GOOGLE }}
+          service_account: pubblica-sito@trip-planner-dani.iam.gserviceaccount.com
+      - run: npx --yes firebase-tools@16.0.1 deploy --only hosting --project trip-planner-dani --non-interactive
+        working-directory: strumenti/uscita/sito

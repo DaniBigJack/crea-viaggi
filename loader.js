@@ -17,14 +17,63 @@
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', temaIcon); } catch (e) {}
 })();
 
+// Su iPhone e iPad le pagine web non seguono da sole "Testo più grande" delle impostazioni. Il carattere "body" di Apple invece sì:
+// di norma misura 17 px, e se è più grande ingrandiamo tutti i nostri nella stessa misura, fino a una volta e mezza. Android lo fa già da solo
+if (CSS.supports('font', '-apple-system-body') && CSS.supports('-webkit-text-size-adjust', '120%')) {
+  const segui = () => {
+    const r = document.documentElement, p = document.createElement('p');
+    p.style.cssText = 'font:-apple-system-body;-webkit-text-size-adjust:none;position:absolute'; r.append(p);
+    const x = Math.min(1.5, parseFloat(getComputedStyle(p).fontSize) / 17); p.remove();
+    r.style.webkitTextSizeAdjust = x > 1.02 ? Math.round(x * 100) + '%' : '';
+  };
+  segui(); addEventListener('pageshow', segui); document.addEventListener('visibilitychange', segui);   // può cambiare mentre l'app è aperta
+}
+
+// Le foto: in foto/ ci sono le copie leggere di quelle del catalogo (strumenti/foto-leggere.py), "-p" è la miniatura.
+// Se una copia manca si passa da sola alla successiva: miniatura, copia leggera, foto del catalogo. niente = questo browser non apre gli AVIF (iPhone fermi a iOS 15): solo le foto del catalogo.
+window.Foto = {
+  niente: false,
+  url: (dir, k, piccola) => Foto.niente ? `catalogo/${dir.split('/').pop()}/img/${k}.jpg` : `foto/${dir.split('/').pop()}/${k}${piccola ? '-p' : ''}.avif`,
+  dopo(src) { const [, dest, k, p] = String(src).match(/foto\/([^/]+)\/([^/]+?)(-p)?\.avif$/) || []; return !k ? '' : p ? `foto/${dest}/${k}.avif` : `catalogo/${dest}/img/${k}.jpg`; }
+};
+Object.assign(new Image(), { onerror() { Foto.niente = true; }, src: 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJAAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAEAAAABAAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALG1kYXQSAAoJGAz/2iAhoNCAMhUf94eFFd///+LAAAB1fVm9zd5egOA=' });
+document.addEventListener('error', e => { const d = e.target.tagName === 'IMG' && Foto.dopo(e.target.src); if (d) e.target.src = d; }, true);
+
+// "Vai al contenuto" e "Vai alle sezioni", per chi usa la tastiera: si vedono solo quando ci si arriva con Tab
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-salta]'), d = s && [...document.querySelectorAll(s.dataset.salta)].find(x => x.getClientRects().length); if (!d) return;
+  if (d.tabIndex < 0) d.tabIndex = -1;
+  d.focus();
+});
+// Il contorno arancio dice dov'è la tastiera: chi tocca con il dito non ne ha bisogno
+addEventListener('pointerdown', e => document.documentElement.classList.toggle('tocco', e.pointerType === 'touch'), true);
+addEventListener('keydown', () => document.documentElement.classList.remove('tocco'), true);
+// Un link con i viaggi (vedi sotto) incollato dove l'app è già aperta cambia solo la fine dell'indirizzo: si riparte da capo, così li si trova
+// Sull'indirizzo di oggi (GitHub) questi link non valgono: servono solo dopo un cambio di indirizzo, e fino ad allora nessuno deve poter mettere viaggi sul telefono di un altro con un link
+const TRASLOCO = !/(^|\.)github\.io$/.test(location.hostname);
+addEventListener('hashchange', e => { if (TRASLOCO && location.hash.startsWith('#trasloco=')) { e.stopImmediatePropagation(); location.reload(); } });
+
 // Senza indirizzo si aprono le sei domande (crea.js). Con ?v=<viaggio> si apre un viaggio creato (viaggi.js), con ?t=<id> un viaggio finito d'esempio, con ?daniele la pagina di Daniele (daniele.js), con ?privacy quella sulla privacy (privacy.js).
-(function () {
+// window.pronta: finisce quando la pagina è pronta (o ha detto che cosa non va). pwa.js aspetta questo momento per salvare l'app sul telefono
+window.pronta = (function apri() {
   const ESEMPI = { 'albania-sud': 'catalogo/albania-sud' };
   const avviso = (t, p) => { document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
-  const carica = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
-  const inFila = async L => { for (const f of L) await carica(f); };   // l'ordine conta
+  // async = false: i file si scaricano tutti insieme ma si eseguono nell'ordine in cui sono scritti, e l'ordine conta
+  const carica = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.async = false; s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
+  const inFila = L => Promise.all(L.map(carica));
+  // Chi arriva dal vecchio indirizzo dell'app porta con sé i suoi viaggi, dopo #trasloco= (trasloco.js). Prima si toglie tutto dall'indirizzo, perché ci sono anche le chiavi, poi si mette al suo posto e si parte
+  const [trasloco, pacco, resto] = TRASLOCO && location.hash.match(/^#trasloco=([\w-]*)~?(.*)$/) || [];
+  if (trasloco) {
+    history.replaceState(null, '', location.pathname + location.search + (resto && '#' + resto));
+    return carica('trasloco.js').then(() => Trasloco.metti(pacco, localStorage)).then(n => { temaSet(temaGet()); if (n) Trasloco.avviso(n); }).catch(e => console.error(e)).then(apri);
+  }
+  // Si comincia a scaricare quello che servirà fra poco, senza aspettare che tocchi a lui. "poi" = dopo il resto
+  const presto = (L, poi) => L.forEach(href => document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: /\.css$/.test(href) ? 'style' : 'script', href, fetchPriority: poi ? 'low' : 'auto' })));
+  // I quattro caratteri e lo stile del libro servono solo dentro un viaggio
+  const stileLibro = () => new Promise(ok => document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'esperimenti.css', onload: ok, onerror: ok })));
   const json = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
   const q = new URLSearchParams(location.search), t = q.get('t'), v = q.get('v');
+  if (t || v) document.body.classList.add('viaggio');   // solo dentro un viaggio ci sono le sezioni in basso e il pulsante SOS
   // Il codice di Google serve solo alla pagina di Daniele: nelle altre la regola in cima a index.html si stringe ai soli file del nostro sito
   if (!q.has('daniele')) document.head.append(Object.assign(document.createElement('meta'), { httpEquiv: 'Content-Security-Policy', content: "script-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'" }));
   const cancellato = () => avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Se hai appena ricevuto il link, controlla che sia intero.');
@@ -39,25 +88,25 @@
     if (!Object.hasOwn(ESEMPI, t)) return nonTrovato();
     const dir = ESEMPI[t];
     window.VIAGGIO = { id: t, dir };
+    stileLibro();
     const file = [dir + '/disegni.js', dir + '/viaggio.js', dir + '/mappa.js'];
     return inFila([...file, ...SCHERMATE]).then(() => tieni(file)).catch(errore);
   }
   if (q.has('daniele')) {
-    document.body.classList.add('home');
     const F = 'vendor/firebase-13.5.1/firebase-';
     return inFila(['config.js', 'database.js', 'costi.js', 'abbina.js', 'viaggi.js', F + 'app-compat.js', F + 'auth-compat.js', 'daniele.js']).catch(errore);
   }
   if (q.has('privacy')) {
-    document.body.classList.add('home');
     return inFila(['config.js', 'privacy.js']).catch(errore);
   }
   if (!v) {
-    document.body.classList.add('home');
     return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js', 'dettagli.js', 'chiedi.js', 'scena.js', 'crea.js']).catch(e => { console.error(e); avviso('Non riesco ad aprire la pagina', 'Controlla la connessione e riprova.'); });
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
-  (async () => {
+  stileLibro(); presto(['chiedi.js', ...SCHERMATE.slice(0, -1)]); presto(SCHERMATE.slice(-1), true);
+  if (/^\w{22}$/.test(v)) document.head.append(Object.assign(document.createElement('link'), { rel: 'preconnect', href: 'https://firestore.googleapis.com', crossOrigin: '' }));
+  return (async () => {
     await inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'viaggi.js']);
     const segreto = Database.eCodice(v), noto = segreto && Viaggi.mio(v);
     // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cambiarlo e cancellarlo

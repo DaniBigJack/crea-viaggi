@@ -16,13 +16,16 @@ function date(route, D, r, regole) {
   return C.partenze(route, D, r, prima ? C.piu(oggi(), Math.max(...prima)) : oggi(), regole.matching);
 }
 
+// Le feste e i periodi particolari del Paese in un viaggio che comincia quel giorno. Il giorno proposto lascia fuori quelli da evitare, se il mese lo permette
+const feste = (p, da, a = C.piu(da, p.route.days.length - 1)) => C.periodi(p.D.dest, da, a), brutto = L => L.some(x => x.evita);
+const proposto = p => { const L = p.date.filter(g => !brutto(feste(p, g))); return sabato(L.length ? L : p.date); };
 // p: route, D, tempi, days e tolte (da Abbina), regole, r (le risposte, con il mese), date (i giorni che vanno bene), chi (persone e citta: si aggiorna mentre si sceglie),
 //    ora (se il viaggio c'è già: start e voli), conto(n) = il costo per n persone, salva() = chi è cambiato, altroMese = che cosa fare per un altro mese
 function campi(p) {
   const porto = c => p.D.dest.airports.find(x => x.code === c).name, arrivo = porto(p.route.airport), rientro = porto(p.route.airport_out || p.route.airport), prima = C.anticipo(p.D.dest, oggi());
   return `<p class="small mute">Per questo viaggio si può arrivare ${esc(periodi(p.date))}. Il giorno 1 è quello di arrivo${prima ? `: dall'Italia si parte ${prima.length > 1 ? 'uno o due giorni' : prima[0] === 1 ? 'un giorno' : prima[0] + ' giorni'} prima` : ''}.</p>
-    <label for="parti">Giorno di arrivo ${A.prepA(arrivo)} ${esc(arrivo)}</label><input id="parti" type="date" required value="${p.ora ? p.ora.voli?.arrivo?.slice(0, 10) || p.ora.start : sabato(p.date)}" min="${p.date[0]}" max="${C.piu(p.date.at(-1), 1)}">${prima ? '<p class="small" id="prima" aria-live="polite"></p>' : ''}
-    <div id="chiusi" aria-live="polite"></div>
+    <label for="parti">Giorno di arrivo ${A.prepA(arrivo)} ${esc(arrivo)}</label><input id="parti" type="date" required value="${p.ora ? p.ora.voli?.arrivo?.slice(0, 10) || p.ora.start : proposto(p)}" min="${p.date[0]}" max="${C.piu(p.date.at(-1), 1)}">${prima ? '<p class="small" id="prima" aria-live="polite"></p>' : ''}
+    <div id="periodo" aria-live="polite"></div><div id="chiusi" aria-live="polite"></div>
     <label id="lquanti">In quanti siete?</label><div class="conta" role="group" aria-labelledby="lquanti"><button type="button" data-conta="-1" aria-label="Una persona in meno">−</button><output id="quanti" aria-live="polite"></output><button type="button" data-conta="1" aria-label="Una persona in più">+</button></div>
     <label for="citta">Da quale città?</label><select id="citta" required><option value="">Scegli</option>${[...Object.entries(A.CITTA), ['altra', 'Un\'altra, o non lo so ancora']].map(([k, n]) => `<option value="${k}"${k === p.chi.citta ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
     <div id="conto" aria-live="polite"></div>
@@ -62,6 +65,7 @@ function attiva(form, p) {
     cerca();
     const e = q('esito'), g = primoGiorno(), bene = p.date.includes(g);
     if (q('prima')) q('prima').textContent = bene ? `Dall'Italia parti ${C.partenza(p.D.dest, campo('parti'))}.` : '';
+    periodo(bene && g);
     const v = e && bene && orari(); esito = v ? O.adatta(perVoli(g), v) : null;
     chiusi(bene && !(esito && !esito.ok) && (esito || O.adatta(perVoli(g), null)), g, !v);
     if (!e) return;
@@ -71,6 +75,12 @@ function attiva(form, p) {
     const buone = !esito.ok && esito.orari ? [['Atterraggio', esito.orari.arrivo], ['Decollo', esito.orari.rientro]].filter(([, L]) => L?.length).map(([n, L]) => `${n}: va bene ${O.fasce(L, F)}.`) : [];
     e.innerHTML = `<div class="nota${esito.ok ? '' : ' guaio'}"><b>${esito.ok ? 'Con questi voli' : 'Così non funziona'}</b>${esito.ok ? lista(esito.frasi, 'cosa') + (esito.conti ? `<p class="small mute">${esc(esito.conti)}</p>` : '') : `<p>${esc(esito.perche)}</p>${lista(buone, 'cosa')}`}
       ${f ? `<p>${f.torna.length ? `Con una notte in più ci ${f.torna.length > 1 ? 'stanno' : 'sta'} anche: ${esc(nomi)}.` : esito.ok ? 'Con una notte in più non si guida con il buio.' : 'Con una notte in più funziona.'} Il rientro sarebbe ${esc(C.con('il', dopo))}.</p><button class="btn sec" type="button" data-notte="${dopo}">Aggiungi una notte</button>` : ''}</div>`;
+  }
+  // In quei giorni c'è una festa o un periodo particolare: si sa prima di creare il viaggio. Se è da evitare si propone il giorno di arrivo più vicino che lo lascia fuori
+  function periodo(g) {
+    const L = g ? feste(p, g, campo('riparti') || undefined) : [], lontano = d => Math.abs(Date.parse(d) - Date.parse(g));
+    const altro = brutto(L) && !orari() && p.date.filter(d => !brutto(feste(p, d))).sort((a, b) => lontano(a) - lontano(b))[0];
+    q('periodo').innerHTML = !L.length ? '' : `<div class="nota${brutto(L) ? ' guaio' : ''}"><b>In quei giorni</b>${L.map(x => `<p class="small"><b>${esc(x.nome)}</b>, ${esc(x.quando)}. ${esc(x.testo)}</p>`).join('')}${altro ? `<p>Arrivando ${esc(C.con('il', altro))} il viaggio resta fuori da questi giorni.</p><button class="btn sec" type="button" data-arrivo="${altro}">Scegli ${esc(C.con('il', altro))}</button>` : ''}</div>`;
   }
   // Con questa data qualche tappa è chiusa: che cosa si sposta e che cosa resta fuori. Se i voli non ci sono ancora si propone il giorno di arrivo più vicino con tutto aperto
   function chiusi(x, g, libero) {
