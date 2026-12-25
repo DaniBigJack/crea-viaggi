@@ -122,10 +122,10 @@
     "checked_at": "2026-12-23"
   },
   "periods": [
-    { "name": "Feste di Natale", "from": "12-24", "to": "01-06",
+    { "name": "Feste di Natale", "before": "Domani molti negozi chiudono prima, anche alle 14: la spesa si fa oggi o domattina.", "from": "12-24", "to": "01-06",
       "text": "Il 25 e il 26 dicembre, il 1° e il 6 gennaio sono festivi. Il 24 e il 31 dicembre molti negozi chiudono prima, anche alle 14: si compra da mangiare la mattina.",
       "sources": ["https://en.wikipedia.org/wiki/Public_holidays_in_Croatia"], "checked_at": "2026-12-25" },
-    { "name": "Pasqua", "from": "2027-03-28", "to": "2027-03-29",
+    { "name": "Pasqua", "before": "La spesa si fa oggi: domani e lunedì sono festivi.", "from": "2027-03-28", "to": "2027-03-29",
       "text": "Domenica e lunedì sono festivi: si compra da mangiare il sabato.",
       "sources": ["https://en.wikipedia.org/wiki/Public_holidays_in_Croatia", "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"], "checked_at": "2026-12-25" }
   ],

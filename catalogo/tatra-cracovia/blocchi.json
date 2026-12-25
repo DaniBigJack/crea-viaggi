@@ -1,0 +1,1185 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "pl-rynek",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La grande piazza del mercato",
+   "category": "citta",
+   "ll": [
+    50.06166,
+    19.93736
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La piazza è sempre aperta e gratis. La torre del municipio e il museo sotterraneo si pagano a parte.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "text": "Una piazza di circa quattro ettari, disegnata nel 1257, con il Mercato dei tessuti nel mezzo. Intorno ci sono palazzi, la torre del vecchio municipio e la chiesa di Santa Maria. A ogni ora, dalla torre più alta, un trombettiere suona una melodia che si interrompe di colpo: è l'hejnał. La sera, con le luci accese, è il posto giusto per cominciare.",
+   "photo": "rynek",
+   "art": "piazza",
+   "chapter": "rynek",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Main_Square,_Krak%C3%B3w",
+    "https://en.wikivoyage.org/wiki/Krak%C3%B3w",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/rynek-glowny-place-du-marche"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-sukiennice",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Il Mercato dei tessuti",
+   "category": "mercato",
+   "ll": [
+    50.0617,
+    19.9373
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Passare tra le bancarelle è gratis. La galleria al piano di sopra ha il suo biglietto.",
+   "optional": false,
+   "weather": false,
+   "warning": "Non abbiamo letto gli orari delle bancarelle: nei giorni di festa e la sera tardi possono essere chiuse.",
+   "text": "Nel Quattrocento qui passavano spezie, seta, cuoio e cera, e partivano stoffe, piombo e il sale di Wieliczka. Dopo un incendio l'edificio fu rifatto nel 1555 in stile rinascimentale. Oggi sotto la lunga volta ci sono le bancarelle di artigianato e ricordi, e al piano di sopra una galleria di pittura polacca dell'Ottocento.",
+   "photo": "sukiennice",
+   "art": "piazza",
+   "chapter": "sukiennice",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Krak%C3%B3w_Cloth_Hall",
+    "https://en.wikipedia.org/wiki/Main_Square,_Krak%C3%B3w",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/rynek-glowny-place-du-marche"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-santa-maria",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Santa Maria e il suo altare",
+   "category": "chiesa",
+   "ll": [
+    50.0616,
+    19.9393
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 2.3,
+   "cost_note": "10 złoty per la visita. Chi viene a pregare entra gratis dall'altra porta.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "14:00",
+    "17:00"
+   ],
+   "warning": "Visite dalle 11:30 alle 18, la domenica e nei giorni di festa dalle 14: nelle feste si controlla prima. Durante le funzioni non si gira per la chiesa. La torre si sale solo nella bella stagione, con un altro biglietto: mesi e orari si controllano prima.",
+   "text": "Due torri diverse, una di 81 metri e una di 69, e dentro un grande altare di legno scolpito da Veit Stoss tra il 1477 e il 1489. Dal lunedì al sabato le ante dell'altare si aprono alle 11:50; la domenica restano aperte. C'è un ingresso per chi visita e un altro per chi viene a pregare: si entra in silenzio.",
+   "photo": "santa-maria",
+   "art": "piazza",
+   "chapter": "santa-maria",
+   "level": "researched",
+   "sources": [
+    "https://krakow.travel/46-krakow-kosciol-mariacki",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/kosciol-mariacki-eglise-notre-dame-sainte-marie"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-sant-adalberto",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La chiesetta di Sant'Adalberto",
+   "category": "chiesa",
+   "ll": [
+    50.0608,
+    19.9377
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Entrare in chiesa è gratis. Il piccolo museo sotto il pavimento è aperto da giugno a settembre, dal lunedì al sabato dalle 10 alle 16, con un biglietto di 4 złoty.",
+   "optional": false,
+   "weather": false,
+   "warning": "Non abbiamo letto gli orari della chiesa: se la porta è chiusa si guarda da fuori.",
+   "text": "È piccola, bassa e più vecchia della piazza che la circonda. Una chiesa di legno stava qui già intorno all'anno mille, quella di pietra è di circa un secolo dopo. In mille anni la piazza si è alzata, e la chiesetta è rimasta un po' più sotto. Bastano pochi minuti e un po' di silenzio.",
+   "photo": "sant-adalberto",
+   "art": "piazza",
+   "chapter": "sant-adalberto",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/kosciol-sw-wojciecha-eglise-saint-adalbert",
+    "https://krakow.travel/355-krakow-kosciol-sw-wojciecha"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-porta-florian",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La porta di San Floriano",
+   "category": "mura",
+   "ll": [
+    50.06489,
+    19.94136
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Passare sotto la porta è gratis. L'interno e le mura si visitano con un biglietto, nella bella stagione.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "text": "Delle porte medievali della città è l'unica rimasta: una torre di 34 metri e mezzo, nominata per la prima volta nel 1307. Da qui comincia la Strada Reale, che i re percorrevano fino al Wawel. Si passa sotto l'arco, si guarda il santo scolpito dalla parte della città e si prosegue per via Floriańska.",
+   "photo": "porta-florian",
+   "art": "porta",
+   "chapter": "porta-florian",
+   "level": "researched",
+   "sources": [
+    "https://krakow.travel/17748-krakow-brama-florianska",
+    "https://en.wikipedia.org/wiki/St._Florian%27s_Gate"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-mura",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "I quadri appesi alle mura",
+   "category": "mura",
+   "ll": [
+    50.065,
+    19.9405
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Da fuori è gratis. Il camminamento si visita con il biglietto del Barbacane, 18 złoty, da aprile a ottobre.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "warning": "Con la pioggia, il gelo o nei giorni di festa i quadri possono non esserci.",
+   "text": "Una volta le mura correvano per circa tre chilometri con 47 torri. Ne resta un pezzo di circa duecento metri accanto alla porta di San Floriano, con il camminamento di legno in alto. Sotto, i pittori appendono i loro quadri: è una piccola mostra all'aperto, che cambia ogni giorno e si guarda senza pagare.",
+   "photo": "mura",
+   "art": "porta",
+   "chapter": "mura",
+   "level": "researched",
+   "sources": [
+    "https://krakow.travel/18007-krakow-barbakan-i-mury-obronne",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/remparts-de-cracovie"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-barbacane",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Il Barbacane",
+   "category": "mura",
+   "ll": [
+    50.06547,
+    19.94161
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Da fuori è gratis. L'interno costa 18 złoty: si visita dai primi di aprile alla fine di ottobre, dal martedì alla domenica dalle 10 alle 18.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "text": "Un fortino rotondo di mattoni, con sette torrette e muri spessi tre metri, costruito intorno al 1498 davanti alla porta della città. Aveva 130 feritoie e un fossato tutto intorno. Nell'Ottocento volevano abbatterlo: lo salvarono nel 1817 due senatori. Da fuori si vede bene in ogni stagione, girandogli intorno a piedi.",
+   "photo": "barbacane",
+   "art": "porta",
+   "chapter": "barbacane",
+   "level": "researched",
+   "sources": [
+    "https://krakow.travel/18007-krakow-barbakan-i-mury-obronne",
+    "https://krakow.travel/22-krakow-barbakan",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/remparts-de-cracovie"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-via-florianska",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Via Floriańska, la Strada Reale",
+   "category": "citta",
+   "ll": [
+    50.0633,
+    19.9405
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "text": "È la strada dritta che unisce la porta di San Floriano alla piazza. Di qui passavano re, ambasciatori e cortei di incoronazione. Dalla torre di Santa Maria, aperta solo nella bella stagione, si vede tutta intera, con la porta in fondo. Dal basso si alzano gli occhi: sopra le vetrine ci sono ancora le case antiche.",
+   "photo": "via-florianska",
+   "art": "porta",
+   "chapter": "via-florianska",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/St._Florian%27s_Gate",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/kosciol-mariacki-eglise-notre-dame-sainte-marie"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-collegium-maius",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Il cortile dell'università",
+   "category": "citta",
+   "ll": [
+    50.0616,
+    19.934
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Il cortile è gratis. Le sale si visitano con un biglietto: prezzo e orari si controllano prima.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "warning": "Il cortile è aperto ogni giorno dalle 9 alle 17. Nei giorni di festa si controlla prima.",
+   "text": "L'università di Cracovia nacque nel 1364, e tra i suoi studenti ci fu Niccolò Copernico. Il Collegium Maius è uno dei suoi edifici storici: un cortile di mattoni rossi con un portico ad archi, un pozzo al centro e un orologio sul muro. Il cortile è un angolo tranquillo a due passi dalla piazza.",
+   "photo": "collegium-maius",
+   "art": "porta",
+   "chapter": "collegium-maius",
+   "level": "researched",
+   "sources": [
+    "https://krakow.travel/17706-krakow-collegium-maius-i-uniwersytet-jagiellonski",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/universite-jagiellonski"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-teatro-slowacki",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Il teatro Słowacki",
+   "category": "citta",
+   "ll": [
+    50.0639,
+    19.9428
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Da fuori è gratis. Per gli spettacoli serve il biglietto.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "text": "Una facciata chiara piena di statue e una cupola verde, in una piazza tranquilla vicino alle mura. Il teatro fu costruito tra il 1891 e il 1893. Nel 1896 qui si fece una proiezione di cinema, e nel 1901 andò in scena la prima delle «Nozze». Si guarda da fuori, o si cerca uno spettacolo.",
+   "photo": "teatro-slowacki",
+   "art": "piazza",
+   "chapter": "teatro-slowacki",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/theatre-slowacki"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-wawel-collina",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Il colle del Wawel",
+   "category": "castello",
+   "ll": [
+    50.0537,
+    19.936
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Colle e cortile sono gratis. Ogni mostra del castello ha il suo biglietto; il lunedì alcune sono gratis, con biglietti contati da ritirare alla cassa.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "warning": "Il colle apre ogni giorno alle 6 e chiude al tramonto. Il 24 e il 25 dicembre le mostre del castello sono chiuse; il 26 dicembre e a Capodanno si controlla prima. D'inverno il selciato può essere ghiacciato.",
+   "text": "Un colle di calcare sopra la Vistola, dove i re di Polonia hanno abitato per secoli. Si sale a piedi lungo le mura di mattoni e in cima si trovano la cattedrale, il cortile rinascimentale del castello e la vista sul fiume. Il colle e il cortile sono aperti a tutti; le sale del castello hanno biglietti a parte, in numero limitato.",
+   "photo": "wawel-collina",
+   "art": "castello",
+   "chapter": "wawel-collina",
+   "level": "researched",
+   "sources": [
+    "https://wawel.krakow.pl/en/wawel-hill-visitor-policies",
+    "https://wawel.krakow.pl/en/zwiedzanie",
+    "https://wawel.krakow.pl/en/strona/11834-free-mondays",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/zamek-chateau-de-wawel",
+    "https://en.wikipedia.org/wiki/Wawel_Castle"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-wawel-cattedrale",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La cattedrale dei re",
+   "category": "castello",
+   "ll": [
+    50.0546,
+    19.9354
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La chiesa è gratis. Tombe reali, campanile e museo si visitano con un solo biglietto di 14 złoty, circa 3 €.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "12:30",
+    "14:30"
+   ],
+   "warning": "Apre alle 9, la domenica alle 12:30. Chiude alle 17 da aprile a ottobre e alle 16 negli altri mesi. Nei giorni di festa e durante le messe le visite possono fermarsi: si controlla prima. È una chiesa: spalle coperte e voce bassa.",
+   "text": "Qui i re di Polonia venivano incoronati e qui riposano. La chiesa di oggi è la terza sullo stesso posto e fu consacrata nel 1364. Fuori è un insieme di torri e cappelle di epoche diverse, una con la cupola dorata. In alto c'è la campana di Sigismondo, del 1520, che pesa più di dieci tonnellate.",
+   "photo": "wawel-cattedrale",
+   "art": "castello",
+   "chapter": "wawel-cattedrale",
+   "level": "researched",
+   "sources": [
+    "https://krakow.travel/4-krakow-katedra-na-wawelu",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/katedra-na-wawelu-cathedrale",
+    "https://en.wikipedia.org/wiki/Wawel_Cathedral"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-vistola",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La Vistola e il drago del Wawel",
+   "category": "fiume",
+   "ll": [
+    50.05278,
+    19.93528
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La riva e la statua sono gratis. La grotta costa 9 złoty ed è aperta dal 23 aprile al 31 ottobre, dalle 10 alle 17:30.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "warning": "D'inverno la riva può essere scivolosa. Il drago può restare spento: non c'è un orario sicuro.",
+   "text": "Sotto il colle il fiume fa una curva larga, con i prati e un sentiero lungo la riva. Davanti alla grotta c'è il drago di Cracovia: una statua di bronzo alta sei metri, di Bronisław Chromy, qui dal 1972. Ogni tanto sputa fuoco vero. La leggenda dice che lo sconfisse un calzolaio, con un agnello pieno di zolfo.",
+   "photo": "vistola",
+   "art": "drago",
+   "chapter": "vistola",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wawel_Dragon_(statue)",
+    "https://krakow.travel/3-krakow-smocza-jama",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/smocza-jama-grotte-du-dragon"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-szeroka",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Via Szeroka, il cuore di Kazimierz",
+   "category": "kazimierz",
+   "ll": [
+    50.0524,
+    19.9488
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "text": "Kazimierz nacque come città a sé nel 1335, per volere del re Casimiro. Dopo un incendio del 1494 gli ebrei di Cracovia furono costretti a trasferirsi qui. Via Szeroka, larga come una piazza, era il centro della vita ebraica. Le sinagoghe ci sono ancora; quasi tutta la comunità fu uccisa nella Shoah. Si cammina piano, leggendo le targhe.",
+   "photo": "szeroka",
+   "art": "kazimierz",
+   "chapter": "szeroka",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kazimierz",
+    "https://en.wikipedia.org/wiki/Remah_Synagogue",
+    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-vecchia-sinagoga",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La Vecchia Sinagoga",
+   "category": "kazimierz",
+   "ll": [
+    50.05141,
+    19.94857
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 4.1,
+   "cost_note": "18 złoty; il lunedì è gratis. Da fuori non si paga.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "14:00"
+   ],
+   "warning": "Il lunedì è aperta dalle 10 alle 15, gli altri giorni dalle 9 alle 17. Il secondo giovedì del mese, il 31 dicembre e il 1° gennaio è chiusa.",
+   "text": "È una delle sinagoghe più antiche ancora in piedi in Polonia. Nel 1570 l'architetto italiano Matteo Gucci la ricostruì come una piccola fortezza, con muri spessi e finestre molto alte. Durante l'occupazione tedesca fu devastata, e contro il suo muro nel 1943 furono fucilati trenta ostaggi polacchi. Dalla fine degli anni Cinquanta è un museo sulla vita degli ebrei di Cracovia.",
+   "photo": "vecchia-sinagoga",
+   "art": "kazimierz",
+   "chapter": "vecchia-sinagoga",
+   "level": "researched",
+   "sources": [
+    "https://krakow.travel/21-krakow-stara-synagoga",
+    "https://en.wikipedia.org/wiki/Old_Synagogue_(Krak%C3%B3w)",
+    "https://en.wikipedia.org/wiki/Kazimierz"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-remuh",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La sinagoga Remuh e il suo cimitero",
+   "category": "kazimierz",
+   "ll": [
+    50.05264,
+    19.94731
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 2.3,
+   "cost_note": "10 złoty.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "13:00"
+   ],
+   "closed_days": [
+    6
+   ],
+   "warning": "Apre alle 10. Il venerdì chiude prima, alle 14 nei mesi freddi. Il sabato e nelle feste ebraiche si prega e non si visita. Si entra con le spalle coperte; può essere chiesto di coprire il capo.",
+   "text": "Dietro un piccolo arco c'è una sinagoga del Cinquecento dove si prega ancora. Porta il nome del rabbino Moses Isserles, grande studioso della legge ebraica. Accanto c'è l'antico cimitero. Sui muri del cortile le lapidi ricordano gli ebrei di Cracovia uccisi nella Shoah: è un luogo di preghiera e di memoria, e si visita così.",
+   "photo": "remuh",
+   "art": "kazimierz",
+   "chapter": "remuh",
+   "level": "researched",
+   "sources": [
+    "https://krakow.travel/17798-krakow-synagoga-i-cmentarz-remuh",
+    "https://en.wikipedia.org/wiki/Remah_Synagogue"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-plac-nowy",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Plac Nowy e le zapiekanki",
+   "category": "mercato",
+   "ll": [
+    50.0518,
+    19.9449
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La piazza è gratis: si paga solo quello che si mangia.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "text": "La piazza del mercato di Kazimierz ha al centro un edificio rotondo con tanti sportelli. Qui si mangia la zapiekanka: mezza baguette calda con funghi e formaggio, da tenere con due mani. La domenica c'è il mercatino delle pulci. La sera, soprattutto nel fine settimana, si riempie di gente.",
+   "photo": "plac-nowy",
+   "art": "kazimierz",
+   "chapter": "plac-nowy",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-wieliczka",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Wieliczka, la miniera di sale",
+   "category": "miniera",
+   "ll": [
+    49.98337,
+    20.05612
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": null,
+   "cost_note": "Il prezzo dipende dal giorno e si vede sul sito della miniera quando si sceglie l'ora. La guida è compresa e obbligatoria; i bambini sotto i 4 anni non pagano.",
+   "optional": true,
+   "weather": false,
+   "book_ahead": true,
+   "guide": true,
+   "alternative": "Chi non può fare le scale scrive prima alla miniera per la visita adattata, oppure resta in città tra il Collegium Maius e il teatro Słowacki.",
+   "walk": {
+    "km": 3.5,
+    "up_m": null,
+    "hours": 3
+   },
+   "warning": "Ci sono circa 800 scalini, 380 all'inizio; si risale in ascensore. Lo zaino può misurare al massimo 20 × 20 × 35 cm. Non è adatta a chi soffre gli spazi chiusi. I biglietti si comprano prima sul sito: per le visite in italiano è obbligatorio. Il giorno e l'ora si controllano lì.",
+   "text": "Dal Duecento gli uomini hanno scavato sale qui sotto, su nove livelli. La visita con la guida segue tre chilometri e mezzo di gallerie, tra travi di legno, statue di sale e la cappella di Santa Kinga. Sottoterra ci sono 17-18 gradi tutto l'anno: è una buona giornata anche con la pioggia o con il gelo.",
+   "photo": "wieliczka",
+   "art": "miniera",
+   "chapter": "wieliczka",
+   "level": "researched",
+   "sources": [
+    "https://www.wieliczka-saltmine.com/individual-tourist/useful-information/important-information/tourist-route",
+    "https://www.wieliczka-saltmine.com/individual-tourist/tourist-route",
+    "https://whc.unesco.org/en/list/32/",
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/mines-de-wieliczka"
+   ],
+   "checked_at": "2026-12-25",
+   "closed_dates": [
+    "12-25"
+   ]
+  },
+  {
+   "id": "pl-krupowki",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Krupówki, la via del passeggio",
+   "category": "paese",
+   "ll": [
+    49.2935,
+    19.9543
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "warning": "Chi si fa la foto con l'orso bianco in costume deve pagarla. Si guarda il conto e il menù prima di ordinare.",
+   "text": "Nell'Ottocento era un sentiero stretto, oggi è la via dove passa tutta Zakopane: case di legno, negozi, caffè e tanta gente. È allegra e spesso molto affollata. Si cammina senza fretta e poi si gira in una strada laterale, dove il paese torna tranquillo.",
+   "photo": "krupowki",
+   "art": "paese",
+   "chapter": "krupowki",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Zakopane",
+    "https://en.wikivoyage.org/wiki/Zakopane"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-chiesa-legno",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "La vecchia chiesa di legno",
+   "category": "legno",
+   "ll": [
+    49.2966,
+    19.9478
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "warning": "Non abbiamo letto gli orari: durante la messa, o se la porta è chiusa, si guarda da fuori.",
+   "text": "È la prima chiesa di Zakopane, del 1847, quando questo era ancora un villaggio di montagna. È tutta di legno, piccola e calda come una casa. Dentro ci sono altari intagliati e panche strette. Si trova all'inizio di via Kościeliska, accanto al vecchio cimitero, lontano dal rumore della via del passeggio.",
+   "photo": "chiesa-legno",
+   "art": "legno",
+   "chapter": "chiesa-legno",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Zakopane",
+    "https://en.wikivoyage.org/wiki/Zakopane"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-cimitero",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Il cimitero di Pęksowy Brzyzek",
+   "category": "legno",
+   "ll": [
+    49.2968,
+    19.9472
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Può essere chiesto un piccolo biglietto: si tiene qualche moneta.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "warning": "Con neve e ghiaccio i vialetti sono scivolosi. Il 1° novembre le famiglie vengono a trovare i loro morti: si lascia loro spazio.",
+   "text": "Un piccolo cimitero sotto gli alberi, nato a metà dell'Ottocento. Qui riposano artisti, scrittori, alpinisti e gente di montagna, come Stanisław Witkiewicz e Sabała. Molte tombe sono vere opere di legno, pietra e ferro. È un luogo di silenzio: si cammina sui vialetti e non si tocca nulla.",
+   "photo": "cimitero",
+   "art": "cimitero",
+   "chapter": "cimitero",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Zakopane",
+    "https://en.wikivoyage.org/wiki/Zakopane"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-koliba",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Villa Koliba, dove nacque uno stile",
+   "category": "legno",
+   "ll": [
+    49.29198,
+    19.936948
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "cost_note": "Guardarla dalla strada è gratis.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "warning": "La villa può essere chiusa per lavori, e la facciata può essere in parte coperta. Chi vuole entrare nel museo chiede prima al museo se è aperto.",
+   "text": "Tra il 1892 e il 1893 Stanisław Witkiewicz prese le case dei montanari e ne fece un'architettura nuova: tetti ripidi, legno intagliato, base di pietra. Villa Koliba fu la prima, e da lei nacque lo «stile di Zakopane». Di solito ospita un museo, ma può essere chiusa per lavori: qui si guarda dalla strada, senza contare di entrare.",
+   "photo": "koliba",
+   "art": "legno",
+   "chapter": "koliba",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Zakopane",
+    "https://en.wikivoyage.org/wiki/Zakopane"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-mercato",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Il mercato dei formaggi",
+   "category": "mercato",
+   "ll": [
+    49.2972,
+    19.9478
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "cost_note": "Girare è gratis. Il formaggio si compra a pezzo: si chiede il prezzo prima.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "text": "Bancarelle di legno con cose di lana, ricordi e formaggi affumicati. Il più famoso è l'oscypek, di latte di pecora, a forma di doppia piramide. Quello vero si fa in estate e si vende fino a ottobre: nei mesi freddi si trovano formaggi simili, spesso di mucca. Si assaggia, si chiede e poi si sceglie.",
+   "photo": "mercato",
+   "art": "paese",
+   "chapter": "mercato",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Zakopane"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-strazyska",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Valle Strążyska",
+   "category": "montagna",
+   "ll": [
+    49.2787,
+    19.93862
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 2.5,
+   "cost_note": "11 złoty, il biglietto del parco. Si compra all'ingresso o prima, su internet.",
+   "optional": false,
+   "weather": true,
+   "open": [
+    "09:00",
+    "13:00"
+   ],
+   "walk": {
+    "km": 4.6,
+    "up_m": 160,
+    "hours": null
+   },
+   "warning": "L'ingresso della valle è a circa 4 chilometri di strada dal centro: più o meno un'ora a piedi, e un'altra al ritorno. Le due ore e mezza nella valle, con le soste, sono una nostra stima. Con pioggia, ghiaccio o temporale non si va; se il cielo si fa scuro si torna subito indietro. Acqua e qualcosa da mangiare si portano: non abbiamo letto gli orari della casa del tè. I cani non entrano.",
+   "text": "Due chilometri nel bosco di faggi e abeti, lungo un ruscello, fino a una radura con due vecchie capanne e una casa del tè. Davanti c'è la parete del Giewont. Da lì un sentiero di 300 metri porta alla cascata Siklawica, alta circa 20 metri: dopo giorni senza pioggia è quasi asciutta. Si torna per la stessa strada.",
+   "photo": "strazyska",
+   "art": "valle",
+   "chapter": "strazyska",
+   "level": "researched",
+   "sources": [
+    "https://tpn.gov.pl/szlaki-turystyczne/dolina-strazyska-polana-strazyska-siklawica-strazyska-sarnia-skala-dolina-bialego-wielka-krokiew",
+    "https://tpn.gov.pl/wstep-do-parku",
+    "https://tpn.gov.pl/komunikat-turystyczny",
+    "https://tpn.gov.pl/zasady-bezpieczenstwa-w-gorach"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-koscieliska",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Valle Kościeliska",
+   "category": "montagna",
+   "ll": [
+    49.27545,
+    19.86878
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 6,
+   "difficulty": 3,
+   "wild": 3,
+   "cost_eur": 2.5,
+   "cost_note": "11 złoty, il biglietto del parco. Il taxi è a parte.",
+   "optional": false,
+   "weather": true,
+   "walk": {
+    "km": 14,
+    "up_m": 300,
+    "hours": 5
+   },
+   "warning": "Si parte da Kiry, a circa 8 chilometri da Zakopane: senza un ritorno sicuro, in taxi o in bus, non si va. Se il cielo si fa scuro si torna subito indietro. La gola Kraków si può saltare; chi entra si ferma prima della scala: da lì il sentiero è a senso unico e passa in una grotta buia.",
+   "open": [
+    "08:00",
+    "10:00"
+   ],
+   "text": "Una strada larga entra tra porte di roccia e segue un torrente fino al rifugio Ornak, dove ci sono cucina e bagni. Chi ha ancora forza sale al laghetto Smreczyński, a 1.226 metri. Da maggio a ottobre si possono incontrare le pecore al pascolo. È la valle giusta per chi comincia: si torna indietro quando si vuole.",
+   "photo": "koscieliska",
+   "art": "valle",
+   "chapter": "koscieliska",
+   "level": "researched",
+   "sources": [
+    "https://tpn.gov.pl/szlaki-turystyczne/kiry-polana-pisana-wawoz-krakow-schronisko-ornak-smreczynski-staw-kiry",
+    "https://tpn.gov.pl/wstep-do-parku",
+    "https://tpn.gov.pl/komunikat-turystyczny",
+    "https://tpn.gov.pl/cep-koscieliska",
+    "https://tpn.gov.pl/turystyka-piesza",
+    "https://tpn.gov.pl/zasady-bezpieczenstwa-w-gorach"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-chocholowska",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Valle Chochołowska",
+   "category": "montagna",
+   "ll": [
+    49.28239,
+    19.84146
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 5.5,
+   "difficulty": 3,
+   "wild": 3,
+   "cost_eur": 2.5,
+   "cost_note": "Di solito quanto il parco, 11 złoty, spesso solo in contanti. Il taxi è a parte.",
+   "optional": false,
+   "weather": true,
+   "walk": {
+    "km": 15,
+    "up_m": 240,
+    "hours": 4.5
+   },
+   "warning": "Si parte da Siwa Polana, a circa 11 chilometri da Zakopane: senza un ritorno sicuro, in taxi o in minibus, non si va. Se il cielo si fa scuro si torna subito indietro. Acqua e qualcosa da mangiare si portano: non abbiamo letto gli orari del rifugio.",
+   "open": [
+    "08:00",
+    "10:00"
+   ],
+   "text": "È la valle più grande dei Tatra polacchi. Si cammina piano, prima su asfalto e poi su una strada sassosa, fino a una radura larga con le vecchie capanne dei pastori. Il rifugio, a 1.146 metri, ha una sala per mangiare e i bagni. La salita è dolce: 5 metri ogni 100, dice il parco.",
+   "photo": "chocholowska",
+   "art": "valle",
+   "chapter": "chocholowska",
+   "level": "researched",
+   "sources": [
+    "https://tpn.gov.pl/szlaki-turystyczne/siwa-polana-polana-huciska-polana-chocholowska",
+    "https://tpn.gov.pl/wstep-do-parku",
+    "https://tpn.gov.pl/komunikat-turystyczny",
+    "https://tpn.gov.pl/turystyka-piesza",
+    "https://tpn.gov.pl/zasady-bezpieczenstwa-w-gorach"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ]
+}

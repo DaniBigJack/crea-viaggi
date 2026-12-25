@@ -3,6 +3,9 @@
   "blocks": [
     {
       "id": "fi-arktikum",
+      "closed_dates": ["12-24"],
+      "closed_days": [1],
+      "closed_days_months": [3, 4, 5],
       "destination": "lapponia-finlandese",
       "base": "rovaniemi",
       "name": "Arktikum, il museo dell'Artico",
@@ -28,7 +31,7 @@
         "10:00",
         "15:30"
       ],
-      "warning": "Dal 1° marzo è chiuso il lunedì. Chiuso anche il 24 dicembre. I biglietti si vendono fino a un'ora prima della chiusura, che è alle 18.",
+      "warning": "I biglietti si vendono fino a un'ora prima della chiusura, che è alle 18.",
       "text": "Due musei in uno, sulla riva dell'Ounasjoki: il centro scientifico racconta come si vive nell'Artico e come sta cambiando, il museo della regione racconta la storia della Lapponia. C'è un film di dieci minuti sulle stagioni. I materiali vengono da qui: pavimenti di pino e granito, sedie di betulla e pelle di renna.",
       "photo": "arktikum",
       "art": "arktikum",

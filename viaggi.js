@@ -41,7 +41,8 @@
     ...(typeof d.citta === 'string' && Object.hasOwn(A.CITTA, d.citta) ? { citta: d.citta } : {}),
     ...(d.flessibile === true ? { flessibile: true } : {}),
     ...(voli(d.voli, d.start) ? { voli: voli(d.voli, d.start) } : {}),
-    ...(typeof d.variante === 'string' && d.variante.length <= 60 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.variante) ? { variante: d.variante } : {})
+    ...(typeof d.variante === 'string' && d.variante.length <= 60 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.variante) ? { variante: d.variante } : {}),
+    ...(typeof d.scambi === 'string' && d.scambi.length <= 200 && /^g\d{1,2}(-[a-z0-9]+)+(~g\d{1,2}(-[a-z0-9]+)+)?$/.test(d.scambi) ? { scambi: d.scambi } : {})   // le tappe cambiate (scambi.js)
   });
   const pulito = d => { try { const v = leggi(scrivi(d)); return v && { ...v, ...dettagli(d) }; } catch (e) { return null; } };
   // Un viaggio dell'elenco: { id, nome } e, se è nel database, v (percorso, data, risposte) e k, la chiave di chi l'ha creato

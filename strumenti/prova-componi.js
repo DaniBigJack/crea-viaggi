@@ -74,7 +74,10 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  gli stessi posti al contrario, quelli persi non ci sono più', scr.scopri.map(s => s.k).sort().join() === ctr.scopri.map(s => s.k).sort().join() && scr.scopri.some(s => s.k === noF.D.blocks['no-aksla'].photo) && !ane.scopri.some(s => s.k === noF.D.blocks['no-aksla'].photo), ctr.scopri.map(s => s.k));
   const nzS = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06'), nzV = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06', 'christchurch'), nzC = vai(nzF, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06', 'contrario');
   prova('  la variante può durare di più', nzS.days.length === 9 && nzV.days.length === 10 && nzV.end === '2027-02-15', nzV.end);
-  prova('  arrivando a Queenstown nessuna missione parla del cielo di Christchurch', JSON.stringify(nzS.missioni).includes('cielo di Christchurch') && !JSON.stringify(nzC.missioni).includes('cielo di Christchurch'), nzC.missioni);
+  // Una missione d'arrivo scritta qui, che nomina la città: quelle del catalogo cambiano
+  const nzM = JSON.parse(JSON.stringify(nzF)), cielo = v => JSON.stringify(vai(nzM, 'nuova-zelanda-sud', 'nz-alpi-e-fiordi', '2027-02-06', v).missioni).includes('cielo di Christchurch');
+  nzM.extra.missions.unshift({ block: null, team: 'La prima foto di gruppo sotto il cielo di Christchurch.' });
+  prova('  arrivando a Queenstown nessuna missione parla del cielo di Christchurch', cielo() && !cielo('contrario'), nzC.missioni);
   const vS = vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-10', 'contrario', { voli: { arrivo: '2027-07-10T12:00', rientro: '2027-07-19T15:00' } });
   prova('  con gli orari dei voli', !vS.voli.guaio && vS.days[0].stops[0].h === '12:00' && /entro le 13:00/.test(vS.days.at(-1).stops.at(-1).info), [vS.voli, vS.days.at(-1).stops.at(-1)]);
   let mai; try { vai(noF, 'norvegia-occidentale', 'no-bergen-alesund', '2027-07-10', 'altra'); } catch (e) { mai = e.message; } prova('  una variante che non c\'è non diventa in silenzio il percorso scritto', /non trovata/.test(mai), mai);
@@ -225,6 +228,14 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('  treno: nome, partenza e arrivo', tr.n === 'Treno da Zagabria a Smoljanac' && tr.da[0] === 45.74 && tr.ll[0] === 44.941 && t.todo.some(q => /^Prenotare: Treno/.test(q[1])), tr);
   prova('  notte in traghetto', no.notte === 'in viaggio' && !no.base && no.stops.at(-1).why === 'il prezzo del biglietto' && Array.isArray(no.ll), no);
   prova('  "l\'8 giugno", non "il 8"', t.todo[0][2].includes('l\'8 giugno'), t.todo[0]);
+  const gita = y.days[1].stops; y.days[1].stops = [{ link: 'hr-treno', at: '08:00', back: true }, ...gita, { link: 'hr-treno', at: '18:00' }];
+  const ar = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-08', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H).todo.filter(q => /^Prenotare: Treno/.test(q[1]));
+  prova('  lo stesso treno, andata e ritorno in un giorno: due righe, ognuna con la sua spunta', ar.length === 3 && new Set(ar.map(q => q[0])).size === 3 && ar[1][1] !== ar[2][1], ar);
+  y.days[1].stops = gita;
+  prova('  un biglietto da 0 euro: compreso nella tessera sull\'autobus, gratis solo sul traghetto con l\'auto', C.biglietto({ by: 'bus', cost_eur: 0, cost_note: 'Compreso nella tessera da 10,50 € per 24 ore. Il resto non si sa.' }) === 'compreso nella tessera da 10,50 € per 24 ore' && /^gratis per i passeggeri/.test(C.biglietto({ by: 'ferry', takes_car: true, cost_eur: 0, cost_note: 'Passeggeri gratis.' })) && C.biglietto({ cost_eur: 0 }) === 'gratis' && C.biglietto({ cost_eur: null }) === 'prezzo da verificare' && C.biglietto({ cost_eur: 12.5 }) === '~12,5 €');
+  H.D.links['hr-treno'].closed_dates = ['06-08'];
+  const fermo = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-08', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H), tf = fermo.days[0].stops.find(s => s.id === 'hr-treno'); delete H.D.links['hr-treno'].closed_dates;
+  prova('  un treno che quel giorno non c\'è: si dice sulla tratta, in cima e nell\'elenco, e non si manda a prenotarlo', /^L'8 giugno non c'è: in questa data serve un altro modo/.test(tf.avv) && fermo.chiusure.restano === 1 && fermo.todo.some(q => q[1] === 'Trovare un altro modo: Treno da Zagabria a Smoljanac' && q[2] === 'L\'8 giugno non c\'è') && !fermo.todo.some(q => /^Prenotare: Treno/.test(q[1])), [tf.avv, fermo.chiusure, fermo.todo.map(q => q.slice(0, 3))]);
   y.vehicle = 'car';
   const q = C.componi('finto', { dest: 'croazia', route: y.id, start: '2027-06-12', r: { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 } }, H);
   prova('auto lasciata prima del treno: quel giorno non si guida', q.days[0].km === 0 && !q.days[0].strada && q.days[2].km >= 0, q.days.map(g => g.km));

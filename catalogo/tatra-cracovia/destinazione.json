@@ -1,0 +1,759 @@
+{
+ "format": 2,
+ "id": "tatra-cracovia",
+ "name": "Cracovia e i Tatra",
+ "country": "Polonia",
+ "continent": "europa",
+ "language": "polacco",
+ "thanks": "Dziękuję!",
+ "timezone": "Europe/Warsaw",
+ "currency": {
+  "code": "PLN",
+  "symbol": "zł",
+  "name": "złoty",
+  "per_eur": 4.4245,
+  "sources": [
+   "https://open.er-api.com/v6/latest/EUR"
+  ],
+  "checked_at": "2026-12-25"
+ },
+ "text": "Una città di re e di piazze larghe, una miniera di sale con le cappelle scavate sottoterra e, più a sud, un paese di legno ai piedi dei monti Tatra. Si gira a piedi, in treno e in bus, senza auto e senza spendere molto. D'inverno fa freddo e fa buio presto; in aprile e in ottobre l'aria è fresca e si cammina bene.",
+ "cover": "rynek",
+ "categories": {
+  "citta": "Città",
+  "chiesa": "Chiese",
+  "mura": "Mura e porte",
+  "castello": "Wawel",
+  "fiume": "Fiume",
+  "kazimierz": "Kazimierz",
+  "mercato": "Mercati",
+  "miniera": "Miniera di sale",
+  "paese": "Paese",
+  "legno": "Case di legno",
+  "montagna": "Montagna",
+  "museo": "Musei"
+ },
+ "counters": [
+  [
+   "luoghi della città vecchia",
+   [
+    "citta",
+    "mura",
+    "castello",
+    "fiume",
+    "chiesa"
+   ]
+  ],
+  [
+   "mercati",
+   [
+    "mercato"
+   ]
+  ],
+  [
+   "luoghi di legno",
+   [
+    "legno"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Cracovia",
+   50.0617,
+   19.9373,
+   "c"
+  ],
+  [
+   "Zakopane",
+   49.296,
+   19.951,
+   "c"
+  ],
+  [
+   "Wieliczka",
+   49.98337,
+   20.05612,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "KRK",
+   "name": "Cracovia Balice",
+   "ll": [
+    50.0722,
+    19.8011
+   ],
+   "before_min": null,
+   "to_town": "Il treno SKA1 parte accanto al terminal e arriva alla stazione centrale, per 20 złoty. Non abbiamo letto l'orario: si guarda sul sito di Koleje Małopolskie quando si conosce il volo. Ci sono anche i bus 209 e 300 e, di notte, il 902. Con un taxi si guarda il prezzo prima di salire.",
+   "sleep": null,
+   "sources": [
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en",
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ],
+ "bases": [
+  {
+   "id": "krakow",
+   "name": "Cracovia",
+   "ll": [
+    50.0617,
+    19.9373
+   ],
+   "sleep": {
+    "area": "Nella città vecchia o a Kazimierz, il quartiere subito a sud",
+    "why": "Da qui si va a piedi alla piazza, al Wawel e alla stazione, da dove partono i treni per l'aeroporto e per Wieliczka e i bus per Zakopane. Nei fine settimana e durante i festival gli alberghi sono spesso pieni e più cari.",
+    "avoid": "Le stanze sopra i locali vicino alla piazza, se si ha il sonno leggero: nel fine settimana c'è rumore fino a tardi.",
+    "parking": null,
+    "busy": null,
+    "search": "Cracovia, Polonia",
+    "sources": [
+     "https://www.routard.com/fr/guide/a/ou-dormir/europe/pologne/cracovie",
+     "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "bed": {
+    "eur": 80,
+    "sources": [
+     "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
+     "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  },
+  {
+   "id": "zakopane",
+   "name": "Zakopane",
+   "ll": [
+    49.2946,
+    19.9535
+   ],
+   "sleep": {
+    "area": "In centro, tra via Krupówki e la stazione",
+    "why": "La stazione è a circa cinquecento metri dal centro. Restando qui si gira tutto a piedi, anche con la neve.",
+    "avoid": "Le stanze offerte da sconosciuti per strada e gli annunci troppo economici: ci sono alloggi falsi. Si paga solo su siti conosciuti.",
+    "parking": null,
+    "busy": [
+     12
+    ],
+    "search": "Zakopane",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Zakopane"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "bed": {
+    "eur": 61,
+    "sources": [
+     "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
+     "https://en.wikivoyage.org/wiki/Zakopane"
+    ],
+    "checked_at": "2026-12-25"
+   }
+  }
+ ],
+ "climate": {
+  "base": "krakow",
+  "tmax_c": [
+   2.3,
+   4.4,
+   9.1,
+   15.8,
+   20.6,
+   24.0,
+   26.0,
+   25.8,
+   20.2,
+   14.6,
+   8.2,
+   3.3
+  ],
+  "tmin_c": [
+   -3.5,
+   -2.6,
+   0.3,
+   4.8,
+   9.5,
+   13.2,
+   14.9,
+   14.4,
+   10.1,
+   5.7,
+   1.7,
+   -2.2
+  ],
+  "years": "non indicati dalla fonte",
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+  ],
+  "checked_at": "2026-12-25"
+ },
+ "prices": {
+  "high": [],
+  "food": {
+   "eur": 25,
+   "sources": [
+    "https://www.roughguides.com/poland/eating-drinking/",
+    "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
+    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  "local": {
+   "eur": 4.5,
+   "sources": [
+    "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  "bed": {
+   "eur": 80,
+   "sources": [
+    "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
+    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ },
+ "periods": [
+  {
+   "name": "Natale",
+   "from": "12-24",
+   "to": "12-26",
+   "avoid": true,
+   "text": "Tra il 24 e il 26 dicembre molto è chiuso, e la vigilia molti posti possono chiudere prima. Il 25 la miniera di Wieliczka è chiusa e i bus Szwagropol tra Cracovia e Zakopane non viaggiano; il 24 e il 25 sono chiuse anche le mostre del castello. Zakopane si riempie: il letto si prenota molto prima.",
+   "sources": [
+    "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
+    "https://wawel.krakow.pl/en/zwiedzanie",
+    "https://www.wieliczka-saltmine.com/individual-tourist/tourist-route",
+    "https://www.roughguides.com/poland/travel-advice/",
+    "https://en.wikivoyage.org/wiki/Zakopane"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Capodanno",
+   "from": "12-31",
+   "to": "01-01",
+   "avoid": true,
+   "text": "Zakopane è una delle mete preferite dei polacchi per la fine dell'anno: è piena e più cara. Il 1° gennaio è festivo: molti musei sono chiusi, la Vecchia Sinagoga anche il 31, e i bus per Zakopane sono meno. Nel 2027 il primo parte alle 7:40.",
+   "sources": [
+    "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
+    "https://wawel.krakow.pl/en/zwiedzanie",
+    "https://www.roughguides.com/poland/travel-advice/",
+    "https://en.wikivoyage.org/wiki/Zakopane"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Epifania",
+   "from": "01-06",
+   "to": "01-06",
+   "text": "È giorno di festa, con molti negozi chiusi. I bus Szwagropol per Zakopane viaggiano. Gli altri orari si controllano il giorno prima.",
+   "sources": [
+    "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
+    "https://wawel.krakow.pl/en/zwiedzanie",
+    "https://www.routard.com/fr/guide/a/transports/europe/pologne"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Pasqua",
+   "before": "La spesa si fa oggi. Domani i bus Szwagropol tra Cracovia e Zakopane non viaggiano: ci si sposta oggi o si cerca un treno.",
+   "from": "2027-03-28",
+   "to": "2027-03-29",
+   "avoid": true,
+   "text": "Domenica e lunedì di Pasqua quasi tutto si ferma: chiese piene, negozi chiusi, musei e miniera da controllare. La domenica i bus Szwagropol tra Cracovia e Zakopane non viaggiano, in nessuna direzione: ci si sposta il sabato o si cerca un treno su intercity.pl.",
+   "sources": [
+    "https://www.szwagropol.pl/pl/linie-autobusowe/rozklad-jazdy/?rozklad=1&kierunek=2",
+    "https://www.roughguides.com/poland/travel-advice/",
+    "https://www.gov.uk/bank-holidays",
+    "https://www.routard.com/fr/guide/a/transports/europe/pologne"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Ponte di maggio",
+   "from": "05-01",
+   "to": "05-03",
+   "avoid": true,
+   "text": "Il 1° e il 3 maggio sono festivi e molti fanno il ponte: Cracovia e Zakopane sono affollate, alcuni bus non viaggiano e i negozi chiudono.",
+   "sources": [
+    "https://www.roughguides.com/poland/travel-advice/",
+    "https://www.routard.com/fr/guide/a/transports/europe/pologne"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Ferragosto",
+   "from": "08-15",
+   "to": "08-15",
+   "text": "È festa nazionale e religiosa: negozi chiusi, chiese piene, strada per Zakopane trafficata.",
+   "sources": [
+    "https://www.roughguides.com/poland/travel-advice/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Ognissanti",
+   "from": "11-01",
+   "to": "11-01",
+   "text": "Le famiglie vanno nei cimiteri ad accendere le candele. È un giorno di raccoglimento: negozi chiusi e orari ridotti.",
+   "sources": [
+    "https://www.roughguides.com/poland/travel-advice/"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Festa dell'Indipendenza",
+   "from": "11-11",
+   "to": "11-11",
+   "text": "Cracovia festeggia con grandi cortei. Gli orari del castello e della cattedrale possono cambiare: si guardano prima sui loro siti.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Krak%C3%B3w",
+    "https://www.roughguides.com/poland/travel-advice/"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ],
+ "packing": [
+  [
+   "scarpe",
+   "Scarpe comode con la suola buona",
+   "Il selciato è irregolare e, quando gela, scivola"
+  ],
+  [
+   "giacca",
+   "Giacca contro vento e pioggia",
+   "Si gira quasi sempre a piedi e il tempo può cambiare in fretta"
+  ],
+  [
+   "strati",
+   "Una maglia in più",
+   "Nella miniera ci sono 17-18 gradi anche in agosto",
+   {
+    "blocks": [
+     "pl-wieliczka"
+    ]
+   }
+  ],
+  [
+   "zainetto",
+   "Zaino piccolo",
+   "In miniera si entra al massimo con 20 × 20 × 35 cm",
+   {
+    "blocks": [
+     "pl-wieliczka"
+    ]
+   }
+  ],
+  [
+   "sciarpa",
+   "Sciarpa o foulard",
+   "Per coprire le spalle in chiese e sinagoghe"
+  ],
+  [
+   "tessera",
+   "Tessera sanitaria europea",
+   "Vale negli ospedali pubblici"
+  ],
+  [
+   "caldo",
+   "Berretto, guanti e calze pesanti",
+   "Tra novembre e marzo di notte la temperatura può andare sotto zero",
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   "riflettente",
+   "Fascia o spilla riflettente",
+   "Sulle strade buie fuori città aiuta chi guida a vederti",
+   {
+    "months": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   "ramponcini",
+   "Ramponcini da scarpe",
+   "Per i marciapiedi ghiacciati di Zakopane",
+   {
+    "months": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "blocks": [
+     "pl-krupowki"
+    ]
+   }
+  ],
+  [
+   "ottobre",
+   "Ramponcini, berretto e guanti",
+   "In ottobre nelle valli può esserci già ghiaccio",
+   {
+    "months": [
+     10
+    ],
+    "blocks": [
+     "pl-strazyska",
+     "pl-koscieliska",
+     "pl-chocholowska"
+    ]
+   }
+  ],
+  [
+   "scarponi",
+   "Scarpe da cammino già usate",
+   "Nelle valli si cammina per ore su strade di sassi",
+   {
+    "blocks": [
+     "pl-koscieliska",
+     "pl-chocholowska"
+    ]
+   }
+  ],
+  [
+   "acqua",
+   "Acqua, qualcosa da mangiare e contanti",
+   "Alla valle Chochołowska spesso si paga solo in contanti",
+   {
+    "blocks": [
+     "pl-koscieliska",
+     "pl-chocholowska"
+    ]
+   }
+  ],
+  [
+   "zecche",
+   "Repellente per le zecche",
+   "Per i prati e i boschi, in primavera e in estate",
+   {
+    "months": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "text": "D'inverno fa buio nel pomeriggio: le visite all'aperto si fanno la mattina, la piazza illuminata si tiene per la sera. La nebbia può far ritardare o cancellare i voli."
+  },
+  {
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "Zakopane è più in alto di Cracovia, tra 800 e 1.100 metri, e fa più freddo: in gennaio la massima media è di circa un grado e la minima di sette sotto zero, in aprile e in ottobre circa 11-12 gradi di giorno e 1-2 di notte. La neve non è garantita."
+  },
+  {
+   "months": [
+    1,
+    2
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "Nelle vacanze scolastiche polacche d'inverno Zakopane può essere piena. Non abbiamo trovato le date su una pagina ufficiale: si chiedono all'albergo prima di prenotare."
+  },
+  {
+   "months": [
+    5,
+    6
+   ],
+   "text": "Il Corpus Domini, di giovedì tra maggio e giugno, è festa nazionale: processioni nelle strade, negozi chiusi e molti che fanno il ponte."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "Nel parco dei Tatra si entra con un biglietto di 11 złoty. I cani non entrano, tranne sul fondo della valle Chochołowska e sulla Droga pod Reglami, al guinzaglio. Il giorno in cui si va si legge prima l'avviso del parco, su tpn.gov.pl."
+  },
+  {
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "blocks": [
+    "pl-strazyska",
+    "pl-koscieliska",
+    "pl-chocholowska"
+   ],
+   "text": "Nelle valli si parte presto e si torna presto: secondo il parco i temporali arrivano soprattutto a giugno e a luglio, verso mezzogiorno, e in ottobre fa buio prima. Il telefono può non avere campo: l'ora del ritorno si decide prima di entrare, e si dice in albergo dove si va. Il biglietto si compra prima."
+  },
+  {
+   "months": [
+    10
+   ],
+   "blocks": [
+    "pl-strazyska",
+    "pl-koscieliska",
+    "pl-chocholowska"
+   ],
+   "text": "In ottobre nei Tatra possono esserci già neve e ghiaccio, anche sui sentieri bassi. La mattina si legge l'avviso su tpn.gov.pl: se parla di ghiaccio e non si hanno ramponcini e bastoncini, si resta in paese."
+  },
+  {
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "blocks": [
+    "pl-strazyska",
+    "pl-koscieliska",
+    "pl-chocholowska"
+   ],
+   "text": "Nei Tatra vivono gli orsi. Si resta sul sentiero e non si lascia cibo in giro. Se se ne vede uno si tiene la distanza e ci si allontana piano, senza correre. L'acqua dei ruscelli non si beve."
+  },
+  {
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "Nel parco è vietato camminare di notte: da marzo a novembre dal tramonto all'alba."
+  },
+  {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "Nel parco è vietato camminare di notte: da dicembre a febbraio dalle 22 alle 5. Fa buio presto, e si rientra molto prima."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "Di solito il parco non chiude i sentieri per le valanghe: un sentiero aperto non è un sentiero sicuro. Tre tratti in alto sono chiusi dal 1° dicembre al 15 maggio. Questo viaggio non prevede sentieri di montagna in questa stagione. Chi pensa di andarci legge il bollettino su lawiny.topr.pl e va con una guida."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "Il soccorso alpino dei Tatra risponde al 985 e al +48 601 100 300. Vale anche il 112."
+  },
+  {
+   "months": [
+    8
+   ],
+   "blocks": [
+    "pl-krupowki"
+   ],
+   "text": "In agosto la strada per Zakopane e il paese sono molto affollati: il bus si prende presto e il letto si prenota prima."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "La domenica quasi tutti i negozi sono chiusi: acqua e spesa si comprano il sabato. I musei hanno di solito un giorno di chiusura alla settimana."
+  }
+ ],
+ "phrases": [
+  [
+   "Dzień dobry",
+   "Buongiorno",
+   "gen dobri"
+  ],
+  [
+   "Dziękuję",
+   "Grazie",
+   "gencùie"
+  ],
+  [
+   "Proszę",
+   "Per favore, prego",
+   "pròsce"
+  ],
+  [
+   "Przepraszam",
+   "Scusi",
+   "psceprasciam"
+  ],
+  [
+   "Tak / Nie",
+   "Sì / No",
+   "tak / gne"
+  ],
+  [
+   "Do widzenia",
+   "Arrivederci",
+   "do vizègna"
+  ],
+  [
+   "Gdzie jest…?",
+   "Dov'è…?",
+   "g-gè iest"
+  ],
+  [
+   "Ile to kosztuje?",
+   "Quanto costa?",
+   "ile to cosctùie"
+  ],
+  [
+   "Rachunek, proszę",
+   "Il conto, per favore",
+   "rahùnek pròsce"
+  ],
+  [
+   "Smacznego",
+   "Buon appetito",
+   "smacinègo"
+  ]
+ ],
+ "entry": {
+  "documents": "Passaporto o carta d'identità valida per l'espatrio.",
+  "visa": "Non serve: la Polonia è nell'Unione europea e in Schengen.",
+  "health": "Nessuna vaccinazione obbligatoria. Si porta la tessera sanitaria europea; è utile anche un'assicurazione con spese mediche e rimpatrio. In estate, nei prati e nei boschi, ci sono le zecche.",
+  "safety": "Cracovia è in genere tranquilla. Attenzione ai borseggi nelle stazioni, sui mezzi e nella folla, e ai locali notturni che gonfiano il conto. Nel novembre 2026 c'è stata una sparatoria in città con diverse vittime: prima di partire si legge la pagina di Viaggiare Sicuri. Bere alcolici per strada e attraversare con il rosso costa una multa. D'inverno i marciapiedi gelano.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/POL.pdf",
+   "https://www.gov.uk/foreign-travel-advice/poland/safety-and-security"
+  ],
+  "checked_at": "2026-12-25",
+  "border": false
+ },
+ "driving": null,
+ "emergency": {
+  "numbers": [
+   [
+    "112",
+    "Tutte le emergenze"
+   ],
+   [
+    "997",
+    "Polizia"
+   ],
+   [
+    "999",
+    "Ambulanza"
+   ],
+   [
+    "985",
+    "Soccorso alpino nei Tatra"
+   ],
+   [
+    "+48 601 100 300",
+    "Soccorso alpino, dal cellulare"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/POL.pdf",
+   "https://topr.pl/",
+   "https://tpn.gov.pl/numer-alarmowy-topr"
+  ],
+  "checked_at": "2026-12-25"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia a Varsavia",
+  "address": "Plac Dąbrowskiego 6, Varsavia. A Cracovia c'è un consolato onorario: Rynek Główny 12, +48 12 617 02 08. Per emergenze a Varsavia: +48 605 322 772",
+  "phone": "+48 22 8263471",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/POL.pdf"
+  ],
+  "checked_at": "2026-12-25"
+ }
+}
