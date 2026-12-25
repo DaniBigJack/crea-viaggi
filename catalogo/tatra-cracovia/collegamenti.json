@@ -1,0 +1,108 @@
+{
+ "format": 2,
+ "links": [
+  {
+   "id": "pl-treno-aeroporto",
+   "by": "train",
+   "from": "KRK",
+   "to": "krakow",
+   "both_ways": true,
+   "hours": 1,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 4.5,
+   "cost_note": "20 złoty (gennaio 2025).",
+   "book_ahead": false,
+   "operator": "Koleje Małopolskie",
+   "text": "Il treno parte dall'aeroporto circa ogni mezz'ora, dalle 4 di mattina a mezzanotte e mezza, e in una ventina di minuti arriva alla stazione centrale, accanto al centro storico. Il biglietto si compra alla macchinetta o a bordo.",
+   "warning": "Qualche volta, per lavori, al posto del treno ci sono i bus. Nei giorni di festa gli orari cambiano: si guardano su portalpasazera.pl. Se non c'è una corsa si prende un taxi ufficiale o un'auto con l'app. L'ora indicata comprende l'attesa ed è una nostra stima.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Krak%C3%B3w",
+    "https://www.routard.com/fr/guide/a/transports/europe/pologne"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-bus-zakopane",
+   "by": "bus",
+   "from": "krakow",
+   "to": "zakopane",
+   "both_ways": true,
+   "hours": 3,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": true,
+   "cost_eur": null,
+   "cost_note": "Prezzo da vedere quando si sceglie la corsa.",
+   "book_ahead": true,
+   "operator": "Majer Bus, Szwagropol",
+   "text": "Più compagnie collegano la stazione dei bus di Cracovia, accanto a quella dei treni, con Zakopane: in genere c'è almeno una corsa ogni ora, e il viaggio dura da due ore a due ore e venti. Il posto si prenota sul sito della compagnia. Se non c'è una corsa adatta ci sono i treni, più rari e spesso più lenti.",
+   "warning": "Nei fine settimana, in agosto e con la neve la strada si riempie e il bus può tardare. Non abbiamo trovato gli orari dei giorni di festa: il 24, 25, 26 e 31 dicembre, il 1° e il 6 gennaio, a Pasqua, il 1° e il 3 maggio, il 1° e l'11 novembre si prenota solo una corsa vista sul sito. Le tre ore comprendono l'attesa e sono una nostra stima.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Krak%C3%B3w",
+    "https://en.wikivoyage.org/wiki/Zakopane",
+    "https://www.routard.com/fr/guide/a/transports/europe/pologne"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-treno-wieliczka",
+   "by": "train",
+   "from": "krakow",
+   "to": "pl-wieliczka",
+   "both_ways": true,
+   "hours": 0.75,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": null,
+   "cost_note": "Biglietto alla macchinetta del treno o dal controllore. Il bus 304 costa 6 złoty.",
+   "book_ahead": false,
+   "operator": "Koleje Małopolskie",
+   "text": "Dalla stazione centrale il treno impiega 24 minuti fino al capolinea di Wieliczka. Da lì la miniera è a pochi passi, con i cartelli. In alternativa il bus 304 parte vicino alla stazione e impiega circa quaranta minuti.",
+   "warning": "L'orario si guarda il giorno prima su portalpasazera.pl, soprattutto nei giorni di festa. Se il treno manca si prende il bus 304, e si parte prima.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Wieliczka",
+    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ]
+}

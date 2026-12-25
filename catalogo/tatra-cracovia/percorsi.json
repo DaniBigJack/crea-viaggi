@@ -1,0 +1,456 @@
+{
+ "format": 2,
+ "routes": [
+  {
+   "id": "pl-cracovia-a-piedi",
+   "name": "Cracovia a piedi e la miniera di sale",
+   "text": "Un fine settimana lungo, senza auto e senza fatica: la grande piazza, la cattedrale dei re sul Wawel, una mattina nella miniera di sale di Wieliczka e il quartiere di Kazimierz. Va bene tutto l'anno. In aprile e in ottobre fa fresco e si cammina bene; d'inverno fa buio presto e ci si scalda spesso.",
+   "photo": "rynek",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "vehicle": "public",
+   "airport": "KRK",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima: letti e pasti vengono da guide di viaggio, non da preventivi.",
+   "days": [
+    {
+     "title": "Arrivo e prima sera in piazza",
+     "art": "arrivo",
+     "base": "krakow",
+     "kind": "arrival",
+     "plan_b": "Con la nebbia, frequente d'inverno, il volo può tardare: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "stops": [
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "15:00"
+      },
+      {
+       "block": "pl-rynek",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Dalla porta della città al Wawel",
+     "art": "castello",
+     "base": "krakow",
+     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. L'11 novembre il Wawel è chiuso alle visite: si scambia questo giorno con il successivo.",
+     "waiting": [
+      "pl-grotta-drago",
+      "pl-santi-pietro-paolo"
+     ],
+     "stops": [
+      {
+       "block": "pl-porta-florian",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-wawel-cattedrale",
+       "at": "12:30"
+      },
+      {
+       "block": "pl-vistola",
+       "at": "14:15"
+      }
+     ]
+    },
+    {
+     "title": "Sottoterra, nella miniera di sale",
+     "art": "miniera",
+     "base": "krakow",
+     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. Nei giorni di festa si controllano prima miniera e treno.",
+     "waiting": [
+      "pl-castello-saline"
+     ],
+     "stops": [
+      {
+       "link": "pl-treno-wieliczka",
+       "at": "09:00"
+      },
+      {
+       "block": "pl-wieliczka",
+       "at": "10:00"
+      },
+      {
+       "link": "pl-treno-wieliczka",
+       "at": "13:15",
+       "back": true
+      },
+      {
+       "block": "pl-santa-maria",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "Kazimierz, poi il volo",
+     "art": "kazimierz",
+     "base": null,
+     "kind": "departure",
+     "waiting": [
+      "pl-corpus-domini",
+      "pl-sinagoga-tempel"
+     ],
+     "stops": [
+      {
+       "block": "pl-szeroka",
+       "at": "09:30"
+      },
+      {
+       "block": "pl-plac-nowy",
+       "at": "10:45"
+      },
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "13:00",
+       "back": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl-cracovia-zakopane-inverno",
+   "name": "Cracovia e Zakopane, tra legno e monti",
+   "text": "Tre notti a Cracovia e due a Zakopane, il paese ai piedi dei Tatra, nei mesi freddi. Si gira in bus e a piedi, tra case di legno, un mercato di formaggi e la via del passeggio. Non ci sono sentieri di montagna: in questa stagione servono esperienza e bollettini. La neve in paese è possibile, ma nessuno può prometterla.",
+   "photo": "koliba",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "KRK",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima. A Natale, a Capodanno e nelle settimane di vacanza Zakopane costa di più.",
+   "days": [
+    {
+     "title": "Arrivo e prima sera in piazza",
+     "art": "arrivo",
+     "base": "krakow",
+     "kind": "arrival",
+     "plan_b": "Con la nebbia, frequente d'inverno, il volo può tardare: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "stops": [
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "15:00"
+      },
+      {
+       "block": "pl-rynek",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Dalla porta della città al Wawel",
+     "art": "castello",
+     "base": "krakow",
+     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. L'11 novembre il Wawel è chiuso alle visite: si scambia questo giorno con il successivo.",
+     "waiting": [
+      "pl-grotta-drago",
+      "pl-santi-pietro-paolo"
+     ],
+     "stops": [
+      {
+       "block": "pl-porta-florian",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-wawel-cattedrale",
+       "at": "12:30"
+      },
+      {
+       "block": "pl-santa-maria",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "In bus verso i monti",
+     "art": "autobus",
+     "base": "zakopane",
+     "kind": "transfer",
+     "plan_b": "Con neve forte o strada bloccata si prende una corsa dopo, oppure il treno. Se non parte nulla si resta a Cracovia un'altra notte e si visita il centro con più calma.",
+     "stops": [
+      {
+       "link": "pl-bus-zakopane",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-krupowki",
+       "at": "14:00"
+      }
+     ]
+    },
+    {
+     "title": "Le case di legno di Zakopane",
+     "art": "legno",
+     "base": "zakopane",
+     "plan_b": "Il giorno è leggero apposta: con vento, neve o pioggia ci si ferma al caldo in un caffè e si riparte. Se il museo è chiuso, Villa Koliba si guarda da fuori.",
+     "waiting": [
+      "pl-gubalowka",
+      "pl-museo-tatra",
+      "pl-villa-oksza"
+     ],
+     "stops": [
+      {
+       "block": "pl-chiesa-legno",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-cimitero",
+       "at": "10:45"
+      },
+      {
+       "block": "pl-koliba",
+       "at": "12:00"
+      }
+     ]
+    },
+    {
+     "title": "Formaggi al mercato e ritorno a Cracovia",
+     "art": "paese",
+     "base": "krakow",
+     "kind": "transfer",
+     "plan_b": "Se il bus è in ritardo o la strada è bloccata si prende la corsa dopo o il treno. Dopo c'è ancora una notte a Cracovia, così il volo non è a rischio.",
+     "keep": "È la notte di sicurezza prima del volo: con neve o traffico il bus può tardare.",
+     "stops": [
+      {
+       "block": "pl-mercato",
+       "at": "09:30"
+      },
+      {
+       "link": "pl-bus-zakopane",
+       "at": "12:00",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Kazimierz, poi il volo",
+     "art": "kazimierz",
+     "base": null,
+     "kind": "departure",
+     "waiting": [
+      "pl-corpus-domini",
+      "pl-sinagoga-tempel"
+     ],
+     "stops": [
+      {
+       "block": "pl-szeroka",
+       "at": "09:30"
+      },
+      {
+       "block": "pl-plac-nowy",
+       "at": "10:45"
+      },
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "13:00",
+       "back": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl-cracovia-zakopane-calma",
+   "name": "Cracovia, il sale e Zakopane con calma",
+   "text": "Una settimana senza auto tra la città dei re, la miniera di sale e il paese di legno sotto i Tatra. Ogni giorno ha due o tre visite e il resto è libero. I sentieri di montagna non sono compresi: chi vuole camminare in quota chiede prima le regole e il tempo all'ufficio del parco.",
+   "photo": "chiesa-legno",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "KRK",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima. In agosto e nei ponti Zakopane costa di più.",
+   "days": [
+    {
+     "title": "Arrivo e prima sera in piazza",
+     "art": "arrivo",
+     "base": "krakow",
+     "kind": "arrival",
+     "plan_b": "Con la nebbia, frequente d'inverno, il volo può tardare: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "stops": [
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "15:00"
+      },
+      {
+       "block": "pl-rynek",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Dalla porta della città al Wawel",
+     "art": "castello",
+     "base": "krakow",
+     "plan_b": "Con pioggia o gelo si accorcia la passeggiata e si resta più a lungo in cattedrale. L'11 novembre il Wawel è chiuso alle visite: si scambia questo giorno con il successivo.",
+     "waiting": [
+      "pl-grotta-drago",
+      "pl-santi-pietro-paolo"
+     ],
+     "stops": [
+      {
+       "block": "pl-porta-florian",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-wawel-cattedrale",
+       "at": "12:30"
+      },
+      {
+       "block": "pl-vistola",
+       "at": "14:15"
+      }
+     ]
+    },
+    {
+     "title": "Sottoterra, nella miniera di sale",
+     "art": "miniera",
+     "base": "krakow",
+     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. Nei giorni di festa si controllano prima miniera e treno.",
+     "waiting": [
+      "pl-castello-saline"
+     ],
+     "stops": [
+      {
+       "link": "pl-treno-wieliczka",
+       "at": "09:00"
+      },
+      {
+       "block": "pl-wieliczka",
+       "at": "10:00"
+      },
+      {
+       "link": "pl-treno-wieliczka",
+       "at": "13:15",
+       "back": true
+      },
+      {
+       "block": "pl-santa-maria",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "In bus verso i monti",
+     "art": "autobus",
+     "base": "zakopane",
+     "kind": "transfer",
+     "plan_b": "Con neve forte o strada bloccata si prende una corsa dopo, oppure il treno. Se non parte nulla si resta a Cracovia un'altra notte e si visita il centro con più calma.",
+     "stops": [
+      {
+       "link": "pl-bus-zakopane",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-krupowki",
+       "at": "14:00"
+      }
+     ]
+    },
+    {
+     "title": "Le case di legno di Zakopane",
+     "art": "legno",
+     "base": "zakopane",
+     "plan_b": "Il giorno è leggero apposta: con vento, neve o pioggia ci si ferma al caldo in un caffè e si riparte. Se il museo è chiuso, Villa Koliba si guarda da fuori.",
+     "waiting": [
+      "pl-gubalowka",
+      "pl-museo-tatra",
+      "pl-villa-oksza"
+     ],
+     "stops": [
+      {
+       "block": "pl-chiesa-legno",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-cimitero",
+       "at": "10:45"
+      },
+      {
+       "block": "pl-koliba",
+       "at": "12:00"
+      }
+     ]
+    },
+    {
+     "title": "Formaggi al mercato e ritorno a Cracovia",
+     "art": "paese",
+     "base": "krakow",
+     "kind": "transfer",
+     "plan_b": "Se il bus è in ritardo o la strada è bloccata si prende la corsa dopo o il treno. Dopo c'è ancora una notte a Cracovia, così il volo non è a rischio.",
+     "keep": "È la notte di sicurezza prima del volo: con neve o traffico il bus può tardare.",
+     "stops": [
+      {
+       "block": "pl-mercato",
+       "at": "09:30"
+      },
+      {
+       "link": "pl-bus-zakopane",
+       "at": "12:00",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Kazimierz, poi il volo",
+     "art": "kazimierz",
+     "base": null,
+     "kind": "departure",
+     "waiting": [
+      "pl-corpus-domini",
+      "pl-sinagoga-tempel"
+     ],
+     "stops": [
+      {
+       "block": "pl-szeroka",
+       "at": "09:30"
+      },
+      {
+       "block": "pl-plac-nowy",
+       "at": "10:45"
+      },
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "13:00",
+       "back": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

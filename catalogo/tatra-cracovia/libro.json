@@ -1,0 +1,246 @@
+{
+ "format": 2,
+ "style": "no",
+ "cover": [
+  "Il libro delle storie",
+  "Draghi, trombe e case di legno: un capitolo per ogni luogo tra Cracovia e i Tatra."
+ ],
+ "animal": {
+  "k": "aquila",
+  "testo": "Sul retro del libro, l'aquila: ce n'è una di pietra sulla porta di San Floriano, verso il Barbacane."
+ },
+ "plates": {
+  "rynek": [
+   "piazza",
+   0
+  ],
+  "sukiennice": [
+   "piazza",
+   1
+  ],
+  "santa-maria": [
+   "piazza",
+   0
+  ],
+  "sant-adalberto": [
+   "piazza",
+   1
+  ],
+  "porta-florian": [
+   "porta",
+   0
+  ],
+  "mura": [
+   "porta",
+   1
+  ],
+  "barbacane": [
+   "porta",
+   0
+  ],
+  "via-florianska": [
+   "porta",
+   1
+  ],
+  "collegium-maius": [
+   "porta",
+   0
+  ],
+  "teatro-slowacki": [
+   "piazza",
+   0
+  ],
+  "wawel-collina": [
+   "castello",
+   0
+  ],
+  "wawel-cattedrale": [
+   "castello",
+   1
+  ],
+  "vistola": [
+   "drago",
+   0
+  ],
+  "szeroka": [
+   "kazimierz",
+   0
+  ],
+  "vecchia-sinagoga": [
+   "kazimierz",
+   1
+  ],
+  "remuh": [
+   "kazimierz",
+   0
+  ],
+  "plac-nowy": [
+   "kazimierz",
+   1
+  ],
+  "wieliczka": [
+   "miniera",
+   0
+  ],
+  "krupowki": [
+   "paese",
+   0
+  ],
+  "chiesa-legno": [
+   "legno",
+   0
+  ],
+  "cimitero": [
+   "cimitero",
+   0
+  ],
+  "koliba": [
+   "legno",
+   1
+  ],
+  "mercato": [
+   "paese",
+   1
+  ]
+ },
+ "chapters": {
+  "rynek": {
+   "t": "La melodia spezzata",
+   "s": "Ogni ora una tromba suona dalla torre più alta, e a metà si ferma. Si racconta che nel 1241 una sentinella vide arrivare i Tartari, suonò l'allarme e una freccia la colpì alla gola. È una bella storia, ma è nata solo nel Novecento. La tromba invece è vera, e suona per tutti.",
+   "f": "La piazza fu disegnata nel 1257, dopo la distruzione della città.",
+   "checked": true
+  },
+  "sukiennice": {
+   "t": "Seta, cera e sale",
+   "s": "Nel Quattrocento sotto queste volte si parlavano molte lingue. Da oriente arrivavano spezie, seta, cuoio e cera. Da Cracovia partivano stoffe, piombo e il sale di Wieliczka. Poi venne il fuoco, nel 1555, e il mercato rinacque più bello. Gli archi intorno arrivarono solo nell'Ottocento.",
+   "f": "Al piano di sopra c'è una galleria di pittura polacca dell'Ottocento.",
+   "checked": true
+  },
+  "santa-maria": {
+   "t": "Dodici anni per un altare",
+   "s": "Veit Stoss cominciò l'altare nel 1477 e lo finì nel 1489: dodici anni di legno, scalpello e colore. Le figure hanno rughe e mani vere, come persone incontrate al mercato. Ogni mattina, dieci minuti prima di mezzogiorno, le grandi ante si aprono.",
+   "f": "Le due torri sono alte 82 e 69 metri.",
+   "checked": true
+  },
+  "sant-adalberto": {
+   "t": "La più piccola è la più vecchia",
+   "s": "Prima della grande piazza c'era lei. Intorno all'anno mille era di legno, poi diventò di pietra. La città le è cresciuta intorno, strato su strato, e la piazza si è alzata. Per questo la chiesetta sembra sprofondata: è il resto del mondo che è salito.",
+   "f": "Sotto il pavimento c'è un piccolo museo di archeologia.",
+   "checked": true
+  },
+  "porta-florian": {
+   "t": "La porta dei pellicciai",
+   "s": "Ogni torre aveva i suoi difensori. A quella di San Floriano pensavano i pellicciai. Sotto il suo arco passavano re, ambasciatori e cortei, diretti alla piazza e poi al castello. Delle otto porte della città è rimasta solo questa.",
+   "f": "Il santo è scolpito dalla parte della città; dall'altra parte c'è un'aquila.",
+   "checked": true
+  },
+  "mura": {
+   "t": "Un museo senza biglietto",
+   "s": "Quarantasette torri e tre chilometri di mura: poi, nell'Ottocento, la città le abbatté quasi tutte. Un professore, Feliks Radwański, convinse il senato a salvarne un pezzo. Su quel pezzo oggi i pittori appendono i loro quadri.",
+   "f": "Al posto delle mura e del fossato c'è un anello di giardini, i Planty.",
+   "checked": true
+  },
+  "barbacane": {
+   "t": "Il bottone del borghese",
+   "s": "Il Barbacane fu costruito in fretta, intorno al 1498, per paura di un attacco dei Turchi. Una targa ricorda Marcin Oracewicz, un abitante della città. La leggenda dice che difese le mura sparando a un colonnello russo un bottone del suo cappotto al posto della pallottola.",
+   "f": "Ha sette torrette, 130 feritoie e muri spessi tre metri.",
+   "checked": true
+  },
+  "via-florianska": {
+   "t": "La strada dei re",
+   "s": "Un re nuovo entrava dalla porta di San Floriano, percorreva questa via fino alla piazza e poi saliva al Wawel. Dietro venivano principi, ambasciatori e curiosi. Nel 1596 la capitale passò a Varsavia, ma per le incoronazioni si continuò a venire qui ancora per più di un secolo.",
+   "f": "Dalla torre di Santa Maria si vede tutta, dritta fino alla porta.",
+   "checked": true
+  },
+  "collegium-maius": {
+   "t": "Il cortile di Copernico",
+   "s": "L'università nacque nel 1364. Più di un secolo dopo tra i suoi studenti ci fu Niccolò Copernico, che avrebbe tolto la Terra dal centro dell'universo. Il cortile di mattoni, con gli archi e il pozzo, è rimasto un posto dove si abbassa la voce.",
+   "f": "Il Collegium Maius è in via Jagiellońska 15.",
+   "checked": true
+  },
+  "teatro-slowacki": {
+   "t": "Le nozze in scena",
+   "s": "Nel 1896 in questo teatro si accese un proiettore e le immagini si mossero sullo schermo. Cinque anni dopo, nel 1901, andò in scena per la prima volta «Le nozze».",
+   "f": "Fu costruito in due anni, dal 1891 al 1893.",
+   "checked": true
+  },
+  "wawel-collina": {
+   "t": "Il colle dei re",
+   "s": "Per secoli chi comandava in Polonia abitava quassù. C'erano chiese di pietra già prima dell'anno mille. Poi la capitale andò a Varsavia, e nell'Ottocento, quando la Polonia non esisteva più sulle carte, il Wawel restò il posto dove ricordarsela.",
+   "f": "Il colle è alto 228 metri sul livello del mare.",
+   "checked": true
+  },
+  "wawel-cattedrale": {
+   "t": "La terza chiesa",
+   "s": "La prima chiesa sul colle fu distrutta, la seconda bruciò nel 1305. La terza è quella di oggi, consacrata nel 1364. Qui venivano incoronati i re, e qui sono sepolti. La grande campana si chiama Sigismondo, come il re che la volle.",
+   "f": "La campana è del 1520 e pesa circa tredici tonnellate.",
+   "checked": true
+  },
+  "vistola": {
+   "t": "Il calzolaio e il drago",
+   "s": "Un drago viveva sotto il colle e mangiava pecore e ragazze. I cavalieri non riuscivano a batterlo. Ci riuscì Skuba, un calzolaio: riempì un agnello di zolfo e glielo lasciò davanti alla grotta. Al drago venne una sete terribile. Bevve la Vistola, bevve ancora, e scoppiò.",
+   "f": "Nella versione più antica, del XII secolo, lo sconfissero i due figli del re.",
+   "checked": true
+  },
+  "szeroka": {
+   "t": "Una città accanto alla città",
+   "s": "Il 27 marzo 1335 il re Casimiro fondò una nuova città e le diede il suo nome. Tra Kazimierz e Cracovia c'era un braccio di fiume. Per secoli qui si pregò in chiese e sinagoghe vicine. La guerra spezzò tutto questo. Oggi si cammina e si ricorda.",
+   "f": "Il braccio della Vistola è diventato una strada alberata, via Dietla.",
+   "checked": true
+  },
+  "vecchia-sinagoga": {
+   "t": "Muri spessi",
+   "s": "Nel 1570 Matteo Gucci, un architetto italiano, ricostruì la sinagoga con muri forti e finestre alte, perché potesse resistere a un assedio. Resistette ai secoli. Nel 1939 fu profanata e svuotata. Fu restaurata dopo la guerra, e oggi racconta la vita di chi la riempiva.",
+   "f": "È un museo dal 1958.",
+   "checked": true
+  },
+  "remuh": {
+   "t": "In memoria di una famiglia",
+   "s": "Nel 1552 un'epidemia portò via a Israel ben Josef la madre, la moglie e la nuora. Poco dopo nacque questa sinagoga: l'iscrizione della fondazione ricorda la moglie, Malka. Porta il nome di suo figlio, il rabbino Moses Isserles, che tutti chiamavano Remuh.",
+   "f": "È ancora un luogo di preghiera.",
+   "checked": true
+  },
+  "plac-nowy": {
+   "t": "Gli sportelli rotondi",
+   "s": "Al centro della piazza c'è un edificio rotondo, e in ogni suo lato uno sportello. Si fa la fila, si ordina, e arriva una mezza baguette calda con funghi e formaggio. Non è un piatto da re. È quello che si mangia in piedi, la sera, parlando con gli amici.",
+   "f": "La domenica in piazza c'è il mercatino delle pulci.",
+   "checked": true
+  },
+  "wieliczka": {
+   "t": "Una città sotto il sale",
+   "s": "Per secoli i minatori sono scesi qui ogni giorno. Nel sale hanno scolpito statue e una cappella intera, dedicata a Santa Kinga. L'aria è ferma e fresca. Chi visita vede solo una piccola parte: il resto resta al buio.",
+   "f": "L'UNESCO l'ha messa nella lista del patrimonio mondiale nel 1978.",
+   "checked": true
+  },
+  "krupowki": {
+   "t": "Da sentiero a salotto",
+   "s": "Nel 1676 a Zakopane vivevano 43 persone. Nell'Ottocento via Krupówki era ancora un sentiero stretto. Poi arrivarono gli artisti, il treno e gli sciatori, e il sentiero diventò la via dove si incontrano tutti.",
+   "f": "Il treno arrivò il 1° ottobre 1899.",
+   "checked": true
+  },
+  "chiesa-legno": {
+   "t": "La prima chiesa",
+   "s": "Nel 1847 Zakopane ebbe la sua prima chiesa. La fece costruire Józef Stolarczyk, quando il treno era ancora lontano e il paese era fatto di poche centinaia di case. È di legno, dal pavimento al tetto. Poi la città è cresciuta intorno, e lei è rimasta piccola.",
+   "f": "È dedicata alla Madonna di Częstochowa.",
+   "checked": true
+  },
+  "cimitero": {
+   "t": "Nomi sotto gli alberi",
+   "s": "Croci intagliate, pietre, piccoli tetti di legno: qui ogni tomba è diversa dall'altra. Ci riposano pittori, poeti, architetti e alpinisti, accanto alla gente del paese. Si legge un nome, si sta un momento in silenzio, si prosegue.",
+   "f": "È il cimitero più antico della città, della metà dell'Ottocento.",
+   "checked": true
+  },
+  "koliba": {
+   "t": "La casa da cui nacque uno stile",
+   "s": "Stanisław Witkiewicz guardò le case dei montanari e ne disegnò una più grande, con lo stesso legno e gli stessi intagli. Era Villa Koliba. Dopo di lei quel modo di costruire diventò uno stile.",
+   "f": "I lavori durarono dal 1892 al 1893.",
+   "checked": true
+  },
+  "mercato": {
+   "t": "La doppia piramide",
+   "s": "L'oscypek nasce d'estate, quando le pecore sono ai pascoli. Il latte diventa pasta, la pasta prende la forma di una doppia piramide, poi arriva il fumo. Chi arriva d'inverno trova parenti più semplici. Sono buoni anche loro, basta saperlo.",
+   "f": "Quello vero si vende fino a ottobre.",
+   "checked": true
+  }
+ }
+}

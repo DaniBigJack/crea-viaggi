@@ -1,0 +1,395 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Quanto è grande la piazza del mercato di Cracovia?",
+   "o": [
+    "Circa un ettaro",
+    "Circa quattro ettari",
+    "Circa dieci ettari"
+   ],
+   "a": 1,
+   "x": "Sono circa 40.000 metri quadrati, disegnati nel 1257.",
+   "block": "pl-rynek"
+  },
+  {
+   "q": "Che cosa ha di strano la melodia suonata a ogni ora dalla torre?",
+   "o": [
+    "Dura un'ora",
+    "Si interrompe di colpo",
+    "È suonata al contrario"
+   ],
+   "a": 1,
+   "x": "L'hejnał si ferma a metà. La storia della freccia dei Tartari è una leggenda nata nel Novecento.",
+   "block": "pl-rynek"
+  },
+  {
+   "q": "Quale merce partiva da Cracovia insieme alle stoffe e al piombo?",
+   "o": [
+    "Il sale",
+    "Il caffè",
+    "Le arance"
+   ],
+   "a": 0,
+   "x": "Era il sale di Wieliczka.",
+   "block": "pl-sukiennice"
+  },
+  {
+   "q": "Chi scolpì il grande altare di Santa Maria?",
+   "o": [
+    "Veit Stoss",
+    "Donatello",
+    "Bronisław Chromy"
+   ],
+   "a": 0,
+   "x": "Ci lavorò dal 1477 al 1489.",
+   "block": "pl-santa-maria"
+  },
+  {
+   "q": "A che ora si aprono le ante dell'altare?",
+   "o": [
+    "All'alba",
+    "Alle 11:50",
+    "A mezzanotte"
+   ],
+   "a": 1,
+   "x": "Ogni giorno alle 11:50.",
+   "block": "pl-santa-maria"
+  },
+  {
+   "q": "Quante porte aveva la città medievale?",
+   "o": [
+    "Tre",
+    "Otto",
+    "Venti"
+   ],
+   "a": 1,
+   "x": "Oggi resta solo quella di San Floriano.",
+   "block": "pl-porta-florian"
+  },
+  {
+   "q": "Quante torri avevano le mura?",
+   "o": [
+    "47",
+    "12",
+    "100"
+   ],
+   "a": 0,
+   "x": "Ne resta un pezzo di circa duecento metri.",
+   "block": "pl-mura"
+  },
+  {
+   "q": "Che forma ha il Barbacane?",
+   "o": [
+    "Quadrata",
+    "A stella",
+    "Rotonda"
+   ],
+   "a": 2,
+   "x": "È un cerchio di mattoni con sette torrette.",
+   "block": "pl-barbacane"
+  },
+  {
+   "q": "Quale scienziato studiò all'università di Cracovia?",
+   "o": [
+    "Copernico",
+    "Newton",
+    "Galileo"
+   ],
+   "a": 0,
+   "x": "Niccolò Copernico, che mise il Sole al centro.",
+   "block": "pl-collegium-maius"
+  },
+  {
+   "q": "Quanto pesa circa la campana di Sigismondo?",
+   "o": [
+    "Una tonnellata",
+    "Tredici tonnellate",
+    "Cinquanta tonnellate"
+   ],
+   "a": 1,
+   "x": "È del 1520 e sta nella cattedrale del Wawel.",
+   "block": "pl-wawel-cattedrale"
+  },
+  {
+   "q": "Con che cosa il calzolaio Skuba ingannò il drago?",
+   "o": [
+    "Una torta",
+    "Un agnello pieno di zolfo",
+    "Uno specchio"
+   ],
+   "a": 1,
+   "x": "Il drago ebbe così sete che bevve la Vistola fino a scoppiare.",
+   "block": "pl-vistola"
+  },
+  {
+   "q": "Quanto è alta la statua del drago?",
+   "o": [
+    "Due metri",
+    "Sei metri",
+    "Venti metri"
+   ],
+   "a": 1,
+   "x": "È di bronzo e sta lì dal 1972.",
+   "block": "pl-vistola"
+  },
+  {
+   "q": "Che cosa era Kazimierz prima di diventare un quartiere?",
+   "o": [
+    "Un'isola del mare",
+    "Una città a sé",
+    "Un bosco reale"
+   ],
+   "a": 1,
+   "x": "Fu fondata nel 1335 e restò una città fino all'Ottocento.",
+   "block": "pl-szeroka"
+  },
+  {
+   "q": "Che cos'è una zapiekanka?",
+   "o": [
+    "Una danza",
+    "Mezza baguette calda con funghi e formaggio",
+    "Un cappello"
+   ],
+   "a": 1,
+   "x": "Si mangia agli sportelli dell'edificio rotondo di Plac Nowy.",
+   "block": "pl-plac-nowy"
+  },
+  {
+   "q": "Quanti gradi ci sono nella miniera di Wieliczka?",
+   "o": [
+    "Zero",
+    "Circa 17-18",
+    "Trenta"
+   ],
+   "a": 1,
+   "x": "La temperatura resta quasi uguale tutto l'anno.",
+   "block": "pl-wieliczka"
+  },
+  {
+   "q": "Quanti livelli ha la miniera?",
+   "o": [
+    "Due",
+    "Nove",
+    "Quaranta"
+   ],
+   "a": 1,
+   "x": "La visita ne mostra solo una piccola parte, circa il 2%.",
+   "block": "pl-wieliczka"
+  },
+  {
+   "q": "Di che latte è il vero oscypek?",
+   "o": [
+    "Di pecora",
+    "Di mucca",
+    "Di soia"
+   ],
+   "a": 0,
+   "x": "Ed è a forma di doppia piramide.",
+   "block": "pl-mercato"
+  },
+  {
+   "q": "Quanti abitanti aveva Zakopane nel 1676?",
+   "o": [
+    "43",
+    "4.300",
+    "43.000"
+   ],
+   "a": 0,
+   "x": "Era un piccolo villaggio. Nel 2017 erano circa 27.000.",
+   "block": "pl-krupowki"
+  },
+  {
+   "q": "Chi inventò lo «stile di Zakopane»?",
+   "o": [
+    "Stanisław Witkiewicz",
+    "Matteo Gucci",
+    "Veit Stoss"
+   ],
+   "a": 0,
+   "x": "Cominciò con Villa Koliba, tra il 1892 e il 1893.",
+   "block": "pl-koliba"
+  },
+  {
+   "q": "Che cos'è l'halny?",
+   "o": [
+    "Un formaggio",
+    "Un vento caldo di montagna",
+    "Un treno"
+   ],
+   "a": 1,
+   "x": "D'inverno può far salire la temperatura anche oltre i dieci gradi.",
+   "block": null
+  }
+ ],
+ "facts": [
+  {
+   "block": "pl-rynek",
+   "text": "Dal Duecento a oggi il livello della piazza si è alzato, in alcuni punti anche di cinque metri. Sotto ci sono grandi cantine."
+  },
+  {
+   "block": "pl-sukiennice",
+   "text": "Dopo l'incendio del 1555 il Mercato dei tessuti fu rifatto in stile rinascimentale, con maschere scolpite in cima al muro."
+  },
+  {
+   "block": "pl-santa-maria",
+   "text": "Le due torri di Santa Maria non sono uguali: una è 13 metri più alta dell'altra."
+  },
+  {
+   "block": "pl-sant-adalberto",
+   "text": "Sotto la chiesetta di Sant'Adalberto c'è un piccolo museo di archeologia."
+  },
+  {
+   "block": "pl-porta-florian",
+   "text": "La torre era affidata alla corporazione dei pellicciai: toccava a loro difenderla."
+  },
+  {
+   "block": "pl-mura",
+   "text": "Delle torri delle mura ne restano tre: quella dei falegnami, quella dei merciai e quella dei carpentieri."
+  },
+  {
+   "block": "pl-barbacane",
+   "text": "Di fortini come il Barbacane ne restano solo tre in tutta Europa."
+  },
+  {
+   "block": "pl-teatro-slowacki",
+   "text": "Il teatro fu disegnato dall'architetto Jan Zawiejski e aperto nel 1893."
+  },
+  {
+   "block": "pl-wawel-collina",
+   "text": "Il colle è di calcare e pieno di grotte. Una è quella del drago."
+  },
+  {
+   "block": "pl-wawel-cattedrale",
+   "text": "Karol Wojtyła, poi papa Giovanni Paolo II, disse la sua prima messa nella cripta del Wawel, il 2 novembre 1946."
+  },
+  {
+   "block": "pl-vistola",
+   "text": "Il drago è stato rifatto in modo che anche un messaggio dal telefono possa farlo sputare fuoco: ne arrivavano almeno 2.500 al giorno."
+  },
+  {
+   "block": "pl-szeroka",
+   "text": "Tra Cracovia e Kazimierz scorreva un braccio della Vistola. Fu coperto alla fine dell'Ottocento e oggi è un viale alberato."
+  },
+  {
+   "block": "pl-vecchia-sinagoga",
+   "text": "Nel 1794 Tadeusz Kościuszko parlò da qui per chiedere agli ebrei di Cracovia di unirsi alla rivolta."
+  },
+  {
+   "block": "pl-remuh",
+   "text": "L'arca della sinagoga Remuh, scolpita nel 1558, è l'elemento originale rimasto."
+  },
+  {
+   "block": "pl-wieliczka",
+   "text": "Dalla miniera si risale con l'ascensore, dopo una discesa di diverse centinaia di scalini."
+  },
+  {
+   "block": "pl-krupowki",
+   "text": "Il treno arrivò a Zakopane il 1° ottobre 1899, e da allora il paese non smise di crescere."
+  },
+  {
+   "block": "pl-chiesa-legno",
+   "text": "La prima chiesa di Zakopane la fece costruire Józef Stolarczyk, nel 1847."
+  },
+  {
+   "block": "pl-koliba",
+   "text": "Dopo Villa Koliba, Witkiewicz disegnò anche Villa Oksza, Villa Pod Jedlami e la cappella di Jaszczurówka."
+  },
+  {
+   "block": "pl-mercato",
+   "text": "Se il nome sul cartello è «scypek» o «łoscypek», non è il formaggio originale."
+  }
+ ],
+ "missions": [
+  {
+   "block": null,
+   "team": "La prima foto di gruppo a Cracovia, con tutti i berretti o tutti senza."
+  },
+  {
+   "block": null,
+   "solo": "Impara a dire «dziękuję» e usalo almeno cinque volte prima di sera."
+  },
+  {
+   "block": "pl-rynek",
+   "team": "Allo scoccare dell'ora, trovate la finestra del trombettiere. Chi lo vede per primo sceglie il dolce."
+  },
+  {
+   "block": "pl-sukiennice",
+   "solo": "Trova l'oggetto più strano sotto la volta del mercato, senza comprarlo."
+  },
+  {
+   "block": "pl-santa-maria",
+   "solo": "Guarda le due torri dal basso e scopri tre differenze."
+  },
+  {
+   "block": "pl-porta-florian",
+   "solo": "Trova l'aquila di pietra e il santo: sono sulle due facce opposte della porta."
+  },
+  {
+   "block": "pl-mura",
+   "team": "Ognuno sceglie il quadro che appenderebbe a casa e spiega perché."
+  },
+  {
+   "block": "pl-barbacane",
+   "solo": "Conta le torrette girando intorno. Devono essere sette."
+  },
+  {
+   "block": "pl-collegium-maius",
+   "solo": "Trova l'orologio sul muro del cortile e il pozzo."
+  },
+  {
+   "block": "pl-vistola",
+   "team": "Aspettate insieme che il drago sputi fuoco. Chi indovina il minuto vince un caffè."
+  },
+  {
+   "block": "pl-wawel-cattedrale",
+   "solo": "Da fuori, trova la cupola dorata tra quelle scure."
+  },
+  {
+   "block": "pl-plac-nowy",
+   "team": "Una zapiekanka in due: a chi cade il primo fungo paga la prossima."
+  },
+  {
+   "block": "pl-wieliczka",
+   "solo": "Trova una statua di sale e indovina chi rappresenta, prima che lo dica la guida."
+  },
+  {
+   "block": "pl-krupowki",
+   "team": "Contate i tetti a punta lungo la via per cinque minuti. Vince chi si avvicina di più al numero dell'altro."
+  },
+  {
+   "block": "pl-koliba",
+   "solo": "Cerca un disegno intagliato nel legno e copialo su un foglio."
+  },
+  {
+   "block": "pl-mercato",
+   "team": "Assaggiate due formaggi e votate a occhi chiusi."
+  },
+  {
+   "block": null,
+   "solo": "Scrivi tre parole polacche lette sui cartelli e prova a indovinare che cosa vogliono dire."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto prima del volo, nella stessa posa della prima."
+  }
+ ],
+ "bingo": [
+  "Un tetto a punta",
+  "Un trombettiere sulla torre",
+  "Un drago",
+  "Una ciambella di pane, l'obwarzanek",
+  "Un tram",
+  "Un piccione curioso",
+  "Una porta di legno intagliato",
+  "Un piatto di pierogi",
+  "Un quadro appeso a un muro",
+  "Una cupola dorata",
+  "Una parola con cinque consonanti di fila",
+  "Un campanile di mattoni",
+  "Un paio di pantofole di lana",
+  "Un formaggio affumicato",
+  "Un ponte sulla Vistola",
+  "Un gatto alla finestra"
+ ]
+}

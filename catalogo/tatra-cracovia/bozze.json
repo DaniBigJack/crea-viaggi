@@ -1,0 +1,408 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "pl-gubalowka",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "La funicolare di Gubałówka",
+   "category": "montagna",
+   "ll": [
+    49.3075,
+    19.9358
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Prezzo e orari non letti: il sito della funicolare non si apre da qui.",
+   "optional": false,
+   "weather": true,
+   "art": "funicolare",
+   "text": "Dal 1938 una funicolare sale dal mercato alla collina di Gubałówka, a 1.129 metri. Da lassù, con il cielo sereno, si vedono Zakopane e i Tatra.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Guba%C5%82%C3%B3wka",
+    "https://en.wikivoyage.org/wiki/Zakopane"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-kasprowy",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "La funivia del Kasprowy Wierch",
+   "category": "montagna",
+   "ll": [
+    49.23194,
+    19.98194
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": null,
+   "cost_note": "Prezzo non letto.",
+   "optional": false,
+   "weather": true,
+   "text": "Una funivia del 1936 porta a 1.987 metri, sul confine tra Polonia e Slovacchia. Servono le regole del parco e il bollettino delle valanghe, che da qui non si sono potuti leggere.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kasprowy_Wierch"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-morskie-oko",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Il lago Morskie Oko",
+   "category": "montagna",
+   "ll": [
+    49.1972,
+    20.0708
+   ],
+   "difficulty": 3,
+   "wild": 3,
+   "cost_eur": null,
+   "cost_note": "Biglietto del parco da leggere su una pagina ufficiale.",
+   "optional": false,
+   "weather": true,
+   "text": "Il lago più famoso dei Tatra polacchi. Si raggiunge a piedi su una strada asfaltata di circa 9 chilometri. Mancano le regole ufficiali del parco: chiusure, valanghe, biglietto, orari permessi.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Morskie_Oko",
+    "https://www.routard.com/fr/guide/europe/pologne/carpates/massif-des-tatras"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-museo-tatra",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Il Museo dei Tatra",
+   "category": "legno",
+   "ll": [
+    49.2948,
+    19.9499
+   ],
+   "closed_days": [
+    1
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "duration_h": 1.5,
+   "cost_eur": null,
+   "cost_note": "Prezzo di oggi non trovato.",
+   "optional": false,
+   "weather": false,
+   "text": "Il museo della montagna e della sua gente, in un edificio di Stanisław Witkiewicz in via Krupówki 10.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Zakopane",
+    "https://en.wikipedia.org/wiki/Zakopane"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-villa-oksza",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Villa Oksza",
+   "category": "legno",
+   "ll": [
+    49.288705,
+    19.966292
+   ],
+   "closed_days": [
+    1,
+    2
+   ],
+   "open": [
+    "11:00",
+    "15:00"
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "duration_h": 1,
+   "cost_eur": null,
+   "cost_note": "Prezzo di oggi non trovato.",
+   "optional": false,
+   "weather": false,
+   "text": "Una villa di Stanisław Witkiewicz del 1894-95, oggi galleria d'arte del Novecento.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Zakopane",
+    "https://en.wikipedia.org/wiki/Zakopane"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-grotta-drago",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La grotta del drago",
+   "category": "castello",
+   "ll": [
+    50.053,
+    19.9339
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "difficulty": 2,
+   "wild": 1,
+   "duration_h": 0.5,
+   "cost_eur": null,
+   "cost_note": "Prezzo non trovato.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "09:00",
+    "16:30"
+   ],
+   "art": "drago",
+   "text": "Una grotta sotto il Wawel: è lunga 270 metri e se ne visitano 81, scendendo una scala a chiocciola fino alla statua del drago.",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/smocza-jama-grotte-du-dragon"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-fabbrica-schindler",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La fabbrica di Oskar Schindler",
+   "category": "museo",
+   "book_ahead": true,
+   "difficulty": 1,
+   "wild": 1,
+   "duration_h": 2,
+   "cost_eur": null,
+   "cost_note": "Prezzo non trovato.",
+   "optional": false,
+   "weather": false,
+   "text": "Nella fabbrica di via Lipowa 4, dove circa 1.200 lavoratori ebrei furono salvati, dal 2010 un museo racconta Cracovia sotto l'occupazione. Si prenota online.",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/fabryka-emalia-oskara-schindler-usine-de-ceramique-d-oskar-schindler"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-museo-czartoryski",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La Dama con l'ermellino",
+   "category": "museo",
+   "difficulty": 1,
+   "wild": 1,
+   "duration_h": 1.5,
+   "cost_eur": null,
+   "cost_note": "Prezzo e orari non letti.",
+   "optional": false,
+   "weather": false,
+   "text": "Il museo Czartoryski conserva la Dama con l'ermellino di Leonardo da Vinci.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-corpus-domini",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La chiesa del Corpus Domini",
+   "category": "kazimierz",
+   "open": [
+    "09:00",
+    "18:00"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "duration_h": 0.5,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "La grande chiesa di Kazimierz, aperta ogni giorno dalle 7 alle 19.",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/kosciol-bozego-ciala-eglise-du-tres-saint-corps-du-christ"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-sinagoga-tempel",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "La sinagoga Tempel",
+   "category": "kazimierz",
+   "closed_days": [
+    6
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "duration_h": 0.5,
+   "cost_eur": null,
+   "cost_note": "Offerta di 10-15 złoty.",
+   "optional": false,
+   "weather": false,
+   "text": "Una sinagoga dell'Ottocento, in via Miodowa 24, chiusa il sabato.",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/tempel-synagogue"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-santi-pietro-paolo",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Santi Pietro e Paolo",
+   "category": "chiesa",
+   "closed_days": [
+    1
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "duration_h": 0.5,
+   "cost_eur": null,
+   "cost_note": "Prezzo non trovato.",
+   "optional": false,
+   "weather": false,
+   "text": "La chiesa di via Grodzka 52, con un pendolo di Foucault lungo 46,5 metri. Il lunedì non si visita.",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/kosciol-sw-piotra-i-pawla-eglise-saint-pierre-et-saint-paul"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-castello-saline",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "Il castello delle saline",
+   "category": "miniera",
+   "ll": [
+    49.983956,
+    20.059923
+   ],
+   "closed_days": [
+    1
+   ],
+   "open": [
+    "10:00",
+    "18:00"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "duration_h": 1.5,
+   "cost_eur": 4.5,
+   "cost_note": "20 złoty; gratis il sabato.",
+   "optional": false,
+   "weather": false,
+   "art": "miniera",
+   "text": "Il museo delle saline di Wieliczka, in un castello a pochi passi dalla miniera.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Wieliczka"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-chocholow",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Chochołów, il villaggio di tronchi",
+   "category": "legno",
+   "difficulty": 1,
+   "wild": 2,
+   "duration_h": 1.5,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "art": "legno",
+   "text": "Un villaggio di case di tronchi, che gli abitanti lavano due volte l'anno, a circa mezz'ora da Zakopane. Manca un bus con un orario letto.",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/europe/pologne/carpates/chocholow"
+   ],
+   "checked_at": "2026-12-25"
+  }
+ ]
+}
