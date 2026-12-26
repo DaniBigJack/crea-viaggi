@@ -718,7 +718,7 @@
   // Il piano B è scritto per i giorni in fila com'erano. Se quello prima o quello dopo ora è un altro, "si scambia con il giorno dopo" diventa "con un altro giorno", e le frasi che parlano di ieri o di domani se ne vanno. "La sera prima" e "il giorno prima", per controllare o prenotare, valgono sempre
   function altriGiorni(testo, prima, dopo) {
     if (prima && dopo) return testo;
-    const frasi = testo.split(/(?<=[.!?])\s+/).map(f => f.replace(/(scambi\p{L}*(?: questo giorno)? con) il (giorno dopo|giorno prima|prossimo)/u, (tutto, x, quale) => (quale === 'giorno prima' ? prima : dopo) ? tutto : x + (/questo giorno/.test(x) ? ' un altro' : ' un altro giorno')));
+    const frasi = testo.replace(/([.!?])\s+/g, '$1\u0000').split('\u0000').map(f => f.replace(/(scambi\p{L}*(?: questo giorno)? con) il (giorno dopo|giorno prima|prossimo)/u, (tutto, x, quale) => (quale === 'giorno prima' ? prima : dopo) ? tutto : x + (/questo giorno/.test(x) ? ' un altro' : ' un altro giorno')));
     return frasi.filter(f => (prima || !/(^|[^\p{L}])(ieri|se il giorno prima)($|[^\p{L}])/iu.test(f)) && (dopo || !/(^|[^\p{L}])domani($|[^\p{L}])/iu.test(f))).join(' ') || undefined;
   }
   const pulisci = (d, programma) => { const p = programma.map(({ nom, g, mossa, daGiorno, finoA, perChiuso, era, ferma, voluta, ...x }) => x); return { ...d, programma: p, tappe: p.filter(x => x.b) }; };

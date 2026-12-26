@@ -161,7 +161,7 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 - No code inside the HTML (`onclick`, `<script>` with text): it would not run.
 - The rule also blocks the database emulator: use a proxy that answers for `firestore.googleapis.com`, or `bypassCSP` in Playwright.
 - Only `?daniele` loads the Firebase library (`vendor/`). If its sign-in stops with "Accesso non riuscito", look at this rule first.
-- Safari's engine without an iPhone: `apt-get install webkit2gtk-driver xvfb`, then `WebKitWebDriver`. Close, not the same.
+- Safari's engine without an iPhone: see chapter 14.
 
 ## 11. Privacy page
 
@@ -205,6 +205,8 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 - Keyboard and screen reader: a sheet takes the focus and gives it back, what is under it cannot be reached. Phrases have their language (`LINGUE`).
 - Large text: every page was tried up to 200%. An iPhone does not enlarge web pages by itself, so `loader.js` follows its setting up to 150%.
 - Fonts are in `fonts/`, never from Google's server.
+- **Old iPhones** (iOS 15 and 16) must work too, and a test browser of today does not show it. No `(?<=` or `(?<!` in the JavaScript: Safari before 16.4 does not open the whole file (`prova-componi.js`). `light-dark()` is unknown before iOS 17.5: `vecchiColori()` in `loader.js` rewrites `app.css` and `esperimenti.css` there, so write colours as usual, and pass it any new stylesheet (`prova-pagine.js` checks the colours).
+- **Safari's engine without an iPhone:** `MOTORE=webkit node strumenti/prova-pagine.js`. It needs Playwright's WebKit (`npx playwright install webkit`; in a cloud chat that download may be blocked, and the official image `mcr.microsoft.com/playwright:v<version>-noble` has it in `ms-playwright/webkit-*`, then `npx playwright install-deps webkit` and `PLAYWRIGHT_BROWSERS_PATH`). For an old iPhone, the image `v1.22.0-focal` holds Safari 15.4: unpack it and run it with `chroot`. Close to an iPhone, not the same: the share sheet, the calendar file, the icon on the Home screen and the sizes of real text need a real one.
 
 ## 15. Without a network, updates
 

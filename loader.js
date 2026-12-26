@@ -17,6 +17,22 @@
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', temaIcon); } catch (e) {}
 })();
 
+// iPhone fermi a iOS 16 o prima (Safari fino alla 17.4) non conoscono light-dark() e buttano via ogni colore scritto così: schede, pulsanti e barra in basso restano trasparenti.
+// Solo lì i nostri fogli di stile si leggono un'altra volta e si riscrivono: light-dark(a, b) diventa due variabili, e secondo il tema una delle due è vuota.
+// Anche color-mix() manca ai più vecchi: lì il colore è pieno
+window.vecchiColori = link => {
+  if (CSS.supports('color', 'light-dark(#000, #fff)')) return;
+  const riscrivi = css => {
+    const k = css.indexOf('light-dark('); if (k < 0) return css;
+    let j = k + 11, aperte = 1, virgola = 0;
+    for (; aperte && j < css.length; j++) { const c = css[j]; if (c === '(') aperte++; else if (c === ')') aperte--; else if (c === ',' && aperte === 1) virgola = j; }
+    return `${css.slice(0, k)}var(--chiaro,${riscrivi(css.slice(k + 11, virgola))}) var(--scuro,${riscrivi(css.slice(virgola + 1, j - 1))})${riscrivi(css.slice(j))}`;
+  };
+  const TEMI = ':root{--chiaro:initial;--scuro: }@media (prefers-color-scheme:dark){:root{--chiaro: ;--scuro:initial}}:root[data-theme=light]{--chiaro:initial;--scuro: }:root[data-theme=dark],:root.bg-aurora,:root.bg-aurora[data-theme]{--chiaro: ;--scuro:initial}';
+  fetch(link.href).then(r => r.ok ? r.text() : '').then(css => link.after(Object.assign(document.createElement('style'), { textContent: TEMI + riscrivi(css).replace(/color-mix\(in srgb,(var\(--[\w-]+\)) \d+%,transparent\)/g, '$1') }))).catch(() => {});
+};
+document.querySelectorAll('link[rel=stylesheet]').forEach(vecchiColori);
+
 // Su iPhone e iPad le pagine web non seguono da sole "Testo più grande" delle impostazioni. Il carattere "body" di Apple invece sì:
 // di norma misura 17 px, e se è più grande ingrandiamo tutti i nostri nella stessa misura, fino a una volta e mezza. Android lo fa già da solo
 if (CSS.supports('font', '-apple-system-body') && CSS.supports('-webkit-text-size-adjust', '120%')) {
@@ -71,7 +87,7 @@ window.pronta = (function apri() {
   // Si comincia a scaricare quello che servirà fra poco, senza aspettare che tocchi a lui. "poi" = dopo il resto
   const presto = (L, poi) => L.forEach(href => document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: /\.css$/.test(href) ? 'style' : 'script', href, fetchPriority: poi ? 'low' : 'auto' })));
   // I quattro caratteri e lo stile del libro servono solo dentro un viaggio
-  const stileLibro = () => new Promise(ok => document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'esperimenti.css', onload: ok, onerror: ok })));
+  const stileLibro = () => new Promise(ok => { const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'esperimenti.css', onload: ok, onerror: ok }); document.head.append(l); vecchiColori(l); });
   const json = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
   const q = new URLSearchParams(location.search), t = q.get('t'), v = q.get('v');
   // Le chat e i social attaccano pezzi loro all'indirizzo (fbclid…): via, se no finiscono nei messaggi, nel PDF e nell'icona di chi apre il link
