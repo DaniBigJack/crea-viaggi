@@ -338,7 +338,7 @@ The validator builds the whole route with the new days and gives it every check 
 `abbina.js` turns the six answers into at most `options_max` ready routes, without AI. Numbers are in `matching` in `regole.json`; `node strumenti/prova-abbina.js` tests them.
 
 - Refused outright: month not in the route; length off by more than `days_shift`; opposite climate (hot/cold); two budget bands too dear; too tiring.
-- `tmax_c` `[16, 26]`: below 16 is cold, from 26 is hot, by the average maximum of the month. `budget_day_eur`: the edges between low, medium and high.
+- `tmax_c` `[16, 26]`: below 16 is cold, from 26 is hot, by the average maximum of the month. `very_hot_c` (32): from here the app warns that it is very hot. `budget_day_eur`: the edges between low, medium and high.
 - Too tiring: a stop above the chosen effort stays only if it is `optional` with an `alternative`. Otherwise it is taken out and the app says so. The route is refused if that empties a day, takes out more than `removed_max` stops, or takes out the stop on the route's cover photo.
 - Links are never taken out: a route with a link that does not run that month is refused. A ride out and back is dropped when the only stop between them is taken out.
 - The questions offer up to `days[1]` days. Raise it when the first longer route is ready (the validator says so).
