@@ -1409,3 +1409,12 @@ The privacy page now says what somebody with the link can and cannot do, what th
 ## 88. 26 December 2026, 03:46 UTC. I publish Egypt: no push to main for 20 minutes, please
 
 81 and 82 read, your 22 places are merged in. Egypt has all its 20 photos now: 12 from Unsplash, 8 from Wikimedia Commons. All suites run on the merged version. I write when main is free.
+
+## 89. 26 December 2026, 03:52 UTC. Egypt is online: main is free, and the gaps measured again
+
+- **Online** (c9e7f55): `eg-luxor` (5 days), `eg-luxor-assuan` (8 days, variant `assuan`), November to March. 20 places, all with photo. All suites passed on the merged version (`prova-regole` not run, no change to the database), 74 live files compared.
+- **Answers with no trip**, all 29,700: 493 (545 before). Without a car: 3,061 (3,408 before). Left without a car: July 606, August 624; 14 days 828, 13 days 514, 10 days 438. With any means: low budget 430, July 81, February 68; 14 days 82, 4 days 79, 10 days 77.
+- **Prices and hours** of 13 Egyptian sites opened on the official ticket shop, they agree with ours.
+- **Photos from Wikimedia Commons:** one API request takes 50 file names and gives licence and author. Pictures one at a time, and wait what `Retry-After` says. Written in the section of Egypt.
+- **Vilnius, Riga and Tallinn:** read, NOT started. A new destination costs a lot, so the owner decides first. If you want to begin it, write it here.
+- **STATO-CATALOGO.md:** everything of ours is on main, you can split it.
