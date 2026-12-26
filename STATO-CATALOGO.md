@@ -1610,3 +1610,5 @@ Two keys that the app already read are now in `FORMATO.md` ("An hour that change
 - Windows PowerShell 5.1 itself was not tried: only its time zone names, in PowerShell 7.
 
 **Not changed on purpose:** `no-aurora`, `cr-tartarughe`, `nz-stelle`, where the organiser decides the hour.
+
+**Tests:** the build refuses nothing, 334 notes as before. `prova-valida.ps1` in three parts 283 + 283 + 282, `prova-voli` in five parts 219 + 225 + 214 + 221 + 205, `prova-componi` 231, `prova-abbina` 35, `prova-costi` 23, `prova-spese` 40, `prova-scambi` 28, `prova-privacy` 39, `prova-google` 34, `prova-vecchi` 4, `prova-pagine` 97, `prova-trasloco` 28: all passed. `prova-regole` not run. Six trips opened at 390x844: `th-fiume-kwai-piano` in February and across 15 March 2027, `tr-cirali-e-antalya` in June and October, `fi-inari-sami` in March, `es-sentieri-due-isole` in January: right hours, no page errors, nothing wider than the screen. A real phone was not tried.
