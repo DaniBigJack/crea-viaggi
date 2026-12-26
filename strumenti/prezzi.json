@@ -1587,6 +1587,53 @@
     }
    },
    "high_note": "The months that are dearer in both towns: the summer and Christmas. In Zakopane the winter school holidays (the middle of January to the end of February) are dearer too, but Krakow is not, and one list has to serve both towns: in those weeks Zakopane costs about 4 euros a person a night more than the figure."
+  },
+  "egitto-nilo": {
+   "high": [],
+   "local": {
+    "eur": 6,
+    "status": "weak",
+    "note": "One adult, one day. Taxis agreed on the spot for the west bank of Luxor (guides: 400 to 1,500 EGP for half a day or a day; about 1,000 counted, for two people), short taxis, small ferries and about 100 EGP of tips a day. The sum is ours. 1 EUR = 57 EGP, 1 EUR = 1.07 USD (23 December 2026) for all the prices here.",
+    "sources": [
+     "https://intothewildunknown.com/visit-luxor-independently-budget/",
+     "https://gotripzi.com/destinations/luxor-eg/cost",
+     "https://ohyestours.com/en/egypt/tipping/"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "food": {
+    "eur": 17,
+    "status": "weak",
+    "note": "One adult, one day: the middle of the band 750 to 1,200 EGP that a guide gives for simple restaurants and one dinner with more choice. On a budget 250 to 400.",
+    "sources": [
+     "https://www.machupicchu.org/luxor-budget-guide-2026-complete-cost-breakdown.htm",
+     "https://intothewildunknown.com/visit-luxor-independently-budget/",
+     "https://www.hostelworld.com/blog/africa/egypt/luxor/"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bases": {
+    "luxor": {
+     "eur": 44,
+     "status": "weak",
+     "note": "Double room, winter. A guide: guesthouses 22 to 35 dollars, three stars 45 to 80; another: mid-range 1,800 to 4,000 EGP. No hotel's own price list was found. All the trips are in winter, so there is one price; Christmas and New Year cost about 40% more.",
+     "sources": [
+      "https://www.machupicchu.org/where-to-stay-near-luxor-2026-complete-accommodation-guide.htm",
+      "https://journeys.breadfast.com/destinations/eg/luxor-"
+     ],
+     "checked_at": "2026-12-26"
+    },
+    "assuan": {
+     "eur": 40,
+     "status": "weak",
+     "note": "Double room. A guide: Nubian guesthouses 8 to 30 pounds sterling, small three stars 30 to 65. No hotel's own price list was found.",
+     "sources": [
+      "https://jetmeaway.co.uk/blog/best-hotels-aswan-2026",
+      "https://thisis-egypt.com/guides/best-hotels-in-aswan"
+     ],
+     "checked_at": "2026-12-26"
+    }
+   }
   }
  },
  "car_extra": {
@@ -2228,6 +2275,70 @@
     "https://www.tortugueroexplorer.com/"
    ],
    "checked_at": "2026-12-26"
+  },
+  "eg-taxi-aeroporto-luxor": {
+   "eur": 2.0,
+   "status": "weak",
+   "note": "150 to 300 EGP for the car, 225 divided by two.",
+   "sources": [
+    "https://www.welcomepickups.com/luxor/airport-taxi/",
+    "https://airport-luxor.com/airport-to-downtown/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "eg-traghetto-luxor": {
+   "eur": 0.4,
+   "status": "weak",
+   "note": "25 EGP for foreigners, travellers in March 2026; no posted price.",
+   "sources": [
+    "https://wanderlog.com/place/details/7713533/luxor-nile-ferry-west-bank",
+    "https://airport-luxor.com/luxor-airport-to-west-bank/",
+    "https://luxorunlocked.com/getting-around/transport/luxor-nile-ferry-west-bank/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "eg-auto-luxor-edfu": {
+   "eur": 63,
+   "status": "weak",
+   "note": "Whole day Luxor to Aswan with stops at Edfu and Kom Ombo: from 135 dollars for the car, divided by two. Another guide 150 to 190, a third 70 to 100.",
+   "sources": [
+    "https://thisis-egypt.com/guides/luxor-to-aswan-transfer",
+    "https://remozatours.com/transfer/luxor-to-aswan-with-temples"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "eg-treno-assuan-luxor": {
+   "eur": 32.7,
+   "status": "ok",
+   "note": "35 dollars in second class with air conditioning, 40 in first, price for foreigners (seat61.com, 2026).",
+   "sources": [
+    "https://www.seat61.com/Egypt.htm",
+    "https://egypttrains.com/trains/983?lang=en",
+    "https://egytrains.com/train/983",
+    "https://egypttravel.com/trains/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "eg-taxi-barca-file": {
+   "eur": 3.9,
+   "status": "weak",
+   "note": "Half of the way there and back: 600 EGP of taxi with waiting, 300 of boat, divided by two.",
+   "sources": [
+    "https://philaetemple.org/travel-tips/tickets-and-prices/",
+    "https://semelegantvoyage.com/en-gb/visit-the-temple-of-philae-in-aswan-2026-complete-guide/",
+    "https://egypttripguide.com/blog/philae-temple-aswan/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "eg-taxi-aeroporto-assuan": {
+   "eur": 2.6,
+   "status": "weak",
+   "note": "200 to 400 EGP for the car, 300 divided by two.",
+   "sources": [
+    "https://aifly.one/2026/05/aswan-international-airport-guide/",
+    "https://egypttoursinfo.com/aswan-airport-transfers/"
+   ],
+   "checked_at": "2026-12-26"
   }
  },
  "tickets": {
@@ -2336,6 +2447,64 @@
    "note": "3,000 pesos per boat, up to six people, from the page that the catalogue already had: half each for two people. With others in the queue it costs down to 500 pesos each.",
    "sources": [
     "https://yucatantoday.com/en/blog/how-to-visit-the-flamingos-in-celestun-with-the-kids"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "eg-valle-re": {
+   "eur": 13.2,
+   "status": "ok",
+   "note": "750 EGP, three tombs, on both pages of the ministry. Tutankhamun 700 and Ramesses VI 220 apart.",
+   "sources": [
+    "https://egymonuments.com/details/ValleyOfKings",
+    "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+    "https://egymonuments.gov.eg/en/monuments/tomb-of-tutankhamun/",
+    "https://egypttravel.com/luxor/tickets-and-tips/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "eg-karnak": {
+   "eur": 10.5,
+   "status": "ok",
+   "note": "600 EGP, ministry.",
+   "sources": [
+    "https://egymonuments.com/details/KarnakTemple",
+    "https://egymonuments.gov.eg/en/archaeological-sites/karnak",
+    "https://en.wikipedia.org/wiki/Great_Hypostyle_Hall",
+    "https://en.wikipedia.org/wiki/Karnak"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "eg-file": {
+   "eur": 9.6,
+   "status": "ok",
+   "note": "550 EGP, the ministry's ticket shop. Boat and taxi are in the ride.",
+   "sources": [
+    "https://egymonuments.com/details/PhilaeTemple",
+    "https://egymonuments.gov.eg/archaeological-sites/philae/",
+    "https://en.wikipedia.org/wiki/Philae_temple_complex",
+    "https://philaetemple.org/travel-tips/tickets-and-prices/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "eg-edfu": {
+   "eur": 9.6,
+   "status": "ok",
+   "note": "550 EGP, ministry.",
+   "sources": [
+    "https://egymonuments.com/details/TheTempleOfHorusAtEdfu",
+    "https://egymonuments.gov.eg/monuments/temple-of-edfu/",
+    "https://en.wikipedia.org/wiki/Temple_of_Edfu"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "eg-feluca": {
+   "eur": 7.9,
+   "status": "weak",
+   "note": "300 to 600 EGP an hour for the boat: two hours at 450, divided by two.",
+   "sources": [
+    "https://tourguidesegypt.com/blog/felucca-ride-aswan-price/",
+    "https://cairo-calling.com/en/blog/aswan-travel-guide",
+    "https://the-nile.org/aswan/"
    ],
    "checked_at": "2026-12-26"
   }

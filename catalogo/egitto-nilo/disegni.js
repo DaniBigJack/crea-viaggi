@@ -21,7 +21,7 @@ window.DISEGNI = ({ sky, water, range, sun, wrap, birds, stars, C }) => {
     },
     egtempio() {
       const s = sky([[0, '#122a4a'], [.6, '#4a4f7e'], [1, '#e79a62']]);
-      return wrap([s.def], s.svg + stars(46, 12, 110) + `<ellipse cx="200" cy="150" rx="190" ry="70" fill="#ffc870" opacity=".28"/>` + pilone(200, 186, 1.18, '#e3ab5e') + obelisco(102, 190, 112, '#e39a68') + sabbia(184, '#a87b4e', '#8a6240') + [40, 92, 144].map(d => `<g fill="${ORO2}"><path d="M${184 - d},${200 + d * .16} h-24 v-10 h12 v-8 h10Z"/><path d="M${216 + d},${200 + d * .16} h24 v-10 h-12 v-8 h-10Z"/></g>`).join(''), 'Il tempio illuminato di sera, con il viale delle sfingi');
+      return wrap([s.def], s.svg + stars(46, 12, 110) + `<ellipse cx="200" cy="150" rx="190" ry="70" fill="#ffc870" opacity=".28"/>` + pilone(200, 186, 1.18, '#e3ab5e') + obelisco(64, 192, 112, '#e39a68') + sabbia(184, '#a87b4e', '#8a6240') + [40, 92, 144].map(d => `<g fill="${ORO2}"><path d="M${184 - d},${200 + d * .16} h-24 v-10 h12 v-8 h10Z"/><path d="M${216 + d},${200 + d * .16} h24 v-10 h-12 v-8 h-10Z"/></g>`).join(''), 'Il tempio illuminato di sera, con il viale delle sfingi');
     },
     egvalle() {
       const s = giorno(), porta = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-20,0 V-36 H20 V0Z" fill="${ORO2}"/><path d="M-13,0 V-30 H13 V0Z" fill="#3a2a24"/><path d="M-13,0 h26 l5,9 h-36Z" fill="#c79b62"/></g>`;

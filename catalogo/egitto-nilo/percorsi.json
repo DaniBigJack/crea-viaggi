@@ -5,7 +5,7 @@
    "id": "eg-luxor",
    "name": "Luxor, le due rive del Nilo",
    "text": "Quattro notti nello stesso letto, tra la riva dei templi e quella delle tombe. Karnak di mattina presto, il tempio di Luxor illuminato la sera, la Valle dei Re, il villaggio degli artigiani. Si gira a piedi, in traghetto e in taxi, con i pomeriggi liberi.",
-   "photo": "karnak",
+   "photo": "tempio-luxor",
    "months": [
     11,
     12,
@@ -298,15 +298,15 @@
       },
       {
        "link": "eg-traghetto-luxor",
-       "at": "13:30"
+       "at": "12:30"
       },
       {
        "block": "eg-medinet-habu",
-       "at": "14:15"
+       "at": "13:15"
       },
       {
        "link": "eg-traghetto-luxor",
-       "at": "16:15",
+       "at": "15:00",
        "back": true
       }
      ],

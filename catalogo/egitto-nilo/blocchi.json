@@ -75,7 +75,7 @@
    "art": "egtempio",
    "car_free": true,
    "cost_note": "500 lire egiziane (ministero del turismo, dicembre 2026).",
-   "warning": "Ultimo ingresso alle 19 secondo la biglietteria ufficiale. Durante il Ramadan l'orario può cambiare: si chiede in albergo.",
+   "warning": "Ultimo ingresso alle 19 secondo la biglietteria ufficiale. Per il Ramadan indica lo stesso orario, ma quello del 2027 non è ancora uscito: si chiede in albergo.",
    "photo": "tempio-luxor",
    "chapter": "tempio-luxor",
    "level": "researched",
@@ -118,7 +118,7 @@
    "art": "egmuseo",
    "car_free": true,
    "cost_note": "400 lire egiziane (biglietteria ufficiale, dicembre 2026). Una guida dice che si compra solo online.",
-   "warning": "Chiude nel mezzo della giornata: ultimo ingresso alle 13, poi riapre dalle 17 alle 20.",
+   "warning": "Chiude nel mezzo della giornata: ultimo ingresso alle 13, poi riapre alle 17, con l'ultimo ingresso alle 19.",
    "photo": "museo-luxor",
    "chapter": "museo-luxor",
    "level": "researched",
@@ -523,7 +523,7 @@
    "cost_eur": 9.6,
    "optional": false,
    "weather": false,
-   "text": "Il tempio di Iside sta su un'isola e ci si arriva in barca, con le colonne che spuntano dall'acqua. Non è l'isola di una volta: quella finiva sotto il lago, e il tempio è stato smontato in circa quarantamila blocchi e rimontato qui accanto.",
+   "text": "Il tempio di Iside sta su un'isola e ci si arriva in barca, con le colonne che si vedono già da lontano. Non è l'isola di una volta: quella finiva sotto il lago, e il tempio è stato smontato in circa quarantamila blocchi e rimontato qui accanto.",
    "open": [
     "07:00",
     "15:00"

@@ -1612,3 +1612,34 @@ Two keys that the app already read are now in `FORMATO.md` ("An hour that change
 **Not changed on purpose:** `no-aurora`, `cr-tartarughe`, `nz-stelle`, where the organiser decides the hour.
 
 **Tests:** the build refuses nothing, 334 notes as before. `prova-valida.ps1` in three parts 283 + 283 + 282, `prova-voli` in five parts 219 + 225 + 214 + 221 + 205, `prova-componi` 231, `prova-abbina` 35, `prova-costi` 23, `prova-spese` 40, `prova-scambi` 28, `prova-privacy` 39, `prova-google` 34, `prova-vecchi` 4, `prova-pagine` 97, `prova-trasloco` 28: all passed. `prova-regole` not run. Six trips opened at 390x844: `th-fiume-kwai-piano` in February and across 15 March 2027, `tr-cirali-e-antalya` in June and October, `fi-inari-sami` in March, `es-sentieri-due-isole` in January: right hours, no page errors, nothing wider than the screen. A real phone was not tried.
+
+## The Nile valley without a car (`egitto-nilo`): branch `claude/egitto-nilo`, NOT ready, only the photos are missing
+
+26 December 2026. **20 places, 2 drafts, 8 rides, 2 routes, one variant, map with the river, driving times, 14 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (20 chapters), games.** It is not in `indice.json`, so nobody sees it: `foto.json` is empty and `img/` has no pictures.
+
+**What is missing: 20 photos,** one for each place in `blocchi.json`, named like the `photo` key. Unsplash pages refuse `curl`, and Flickr's robots.txt shuts out generic programs but allows Claude's web reader. In this chat that reader is a helper agent, and the permission check refused it: the owner has to allow it. After the photos: `foto-leggere.py`, id in `indice.json`, `build.ps1`, tests. Nothing else is needed.
+
+| Route | Days | Months | Two people, a day each | One alone |
+|---|---|---|---|---|
+| `eg-luxor`: Luxor, both banks | 5 | November to March | 53.5, shown 55 | 71 |
+| `eg-luxor-assuan`: Luxor 3 nights, by car with a driver to Aswan (Edfu, Kom Ombo), Aswan 3, train back, Luxor 1. Variant `assuan`: home from ASW | 8 | November to March | 68, shown 70 | 86 |
+
+Without the flight and without the visa (about 30 to 36 euros). April and October are out: 35 degrees. The 13 day route was not started.
+
+**Answers that find no trip**, all 29,700, with the main of 26 December: 628 before, 525 after; in February 120, then 74. Without a car (the count also has "any month"): 4,235, then 3,813.
+
+**Foreign ministry** (viaggiaresicuri.it, live files read on 26 December 2026; sheet of 20-21 July 2026): it does not advise against the tourist areas of Upper Egypt, it asks for high attention. Its words are in `entry` and `good_to_know`. **Abu Simbel is out on purpose:** the ministry says to avoid the area near the border with Sudan, and road travel at night. No horses, camels or houses with captive crocodiles.
+
+**How it was read.** Nearly every site is closed from here, so the pages were read only through web search, twice for prices, hours, Ramadan and entry. Only viaggiaresicuri.it was opened.
+- *Good:* tickets and hours on the ministry's two sites (egymonuments.gov.eg and egymonuments.com). They differ by little: Medinet Habu 230 or 220, closing hour or last entry. `open` takes the shorter.
+- *Good:* climate 1991-2020; train fare for foreigners 35 or 40 dollars (seat61.com); Ramadan from 8 February 2027, feast on 9 or 10 March (Egypt's astronomers, the moon decides).
+- *Weak:* beds (44 and 40 euros, bands of guides, no hotel's own list), food 17, taxis, felucca, car with driver (135 dollars; other guides from 70 to 190), taxi and boat to Philae.
+- *Weak:* the 7:30 train from Aswan (983) comes from two timetable sites, not from the railway.
+- *Weak:* Deir el-Medina's 220 EGP and the botanical garden are only from guides. That the Colossi are free is said by every guide and by no official page.
+- *Not agreed:* the visa. The ministry still writes 25 dollars; VisasNews says 30 since March 2026 and 33 from 1 January 2027, 39 with the digital visa. The texts say all of it.
+- *Not known:* hours for Ramadan 2027; the ferry fare to Elephantine; which airports get the digital visa in March 2027; `before_min` of Aswan.
+- *Positions:* Luxor's places, Kom Ombo and the airport of Aswan agree with Wikipedia or latitude.to within a few hundred metres. For Hatshepsut's temple, the Luxor museum, the Aswan museum, obelisk, garden, Elephantine, the nobles' tombs, both bases, the ferry landing and Edfu's exact point no second source was read.
+
+**Map.** The land is drawn as two banks, so the Nile and Lake Nasser show as water. The river is wider than in reality.
+
+**Tests**, in a copy with placeholder pictures and the id in the index: see the last lines of this section.
