@@ -15,7 +15,7 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
-Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 10. `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026. `creta` (21 places, 12 drafts, 6 routes) online since 25 December 2026. `norvegia-occidentale` 9 routes, three of them without a car.
+Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 10. `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026. `creta` (21 places, 12 drafts, 6 routes) online since 25 December 2026. `norvegia-occidentale` 9 routes, three of them without a car. Since 26 December 2026, on branch `claude/foto-bozze`: `islanda` 46 ready, 28 drafts.
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
@@ -1612,3 +1612,15 @@ Two keys that the app already read are now in `FORMATO.md` ("An hour that change
 **Not changed on purpose:** `no-aurora`, `cr-tartarughe`, `nz-stelle`, where the organiser decides the hour.
 
 **Tests:** the build refuses nothing, 334 notes as before. `prova-valida.ps1` in three parts 283 + 283 + 282, `prova-voli` in five parts 219 + 225 + 214 + 221 + 205, `prova-componi` 231, `prova-abbina` 35, `prova-costi` 23, `prova-spese` 40, `prova-scambi` 28, `prova-privacy` 39, `prova-google` 34, `prova-vecchi` 4, `prova-pagine` 97, `prova-trasloco` 28: all passed. `prova-regole` not run. Six trips opened at 390x844: `th-fiume-kwai-piano` in February and across 15 March 2027, `tr-cirali-e-antalya` in June and October, `fi-inari-sami` in March, `es-sentieri-due-isole` in January: right hours, no page errors, nothing wider than the screen. A real phone was not tried.
+
+## Photos from Unsplash for the drafts (branch `claude/foto-bozze`, 26 December 2026)
+
+Free photos of Unsplash only, never "Unsplash+". For each one the photo page was read (title, place, description) and the picture was looked at. Searches: pages `/s/photos/<words>`, first page of results. Unsplash answers 429 when several searches run together: one at a time. Icelandic, Finnish and Polish names give different results with and without accents.
+
+### Iceland: 9 more ready (46 ready, 28 drafts)
+
+- **Ready:** `is-glymur`, `is-gerduberg` (black and white photo), `is-ytri-tunga`, `is-londrangar`, `is-studlagil`, `is-kvernufoss`, `is-kalfshamarsvik`, `is-hjalparfoss`, `is-asbyrgi`. Driving times written again with 63 points.
+- **New swaps:** `is-ring-road` day 2 (Lóndrangar for Arnarstapi or Djúpalónssandur, Ytri Tunga for Djúpalónssandur), `is-selvaggia` day 9 (Hjálparfoss for Gjáin or Háifoss).
+- **A photo was found, but its page does not name the place, so still drafts:** `is-raudfeldsgja` (zS_wx6uymtI looks like the gorge, the page says Arnarstapi), `is-skutustadir` (1wbbEnfXRqA, only Mývatn), `is-hljodaklettar` (MENKYREW_1E, no place), `is-falljokull` (0WI7ppqeceE is a path; another one is Fláajökull, a different glacier), `is-hveravellir` (rizYFhenGqY and Cafq7-kjGIg are dark outlines), `is-helgafell` (rPmPsd1N4Vs, a sunset, page not read).
+- **Searched, nothing usable, do not search again:** `is-berserkjahraun`, `is-hellulaug`, `is-husavikurfjall`, `is-leirhnjukur`, `is-earth-lagoon`, `is-rjukandi`, `is-hoffell`, `is-deildartunguhver`, `is-drangsnes`, `is-borgarvirki`, `is-ketubjorg`, `is-grettislaug`, `is-hrafnabjargafoss`, `is-drekagil`, `is-holuhraun`, `is-raudholar`, `is-ljotipollur`, `is-aegissidufoss`. `is-highland-baths`: only Kerlingarfjöll was searched, results not looked at.
+- **Not searched, other facts are missing:** `is-thingmannaa`, `is-hafnarnes`, `is-baldur`.
