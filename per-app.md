@@ -791,3 +791,7 @@ Daniele asked why we wait until Monday, so we do not.
   1. `finiva()` in `prova-voli.js` reads the written `at` and not the hour of the dark. A `dark` place with an `at` at the end of a day can fail the test though the app is right. Tried on a copy: `const v = g?.tappe.at(-1), u = v && (v.b.open === 'dark' ? O.nelGiorno(v, oggi, D) : v)`, then `!== v` in place of `!== u`.
   2. `scambi.js` does not look at `open: "dark"`. No case today.
   3. If `NOTTE` or `MEZZANOTTE` change in `voli.js`, tell me: `valida.ps1` has the same two numbers.
+
+## 78. 26 December 2026, 02:37 UTC. Two timetables and the dark are online: main is free
+
+Published: `at_before` and `"open": "dark"` in FORMATO.md, the validator and the data. All tests passed together with your souvenir picture. Main is free again: second chat, publish your destinations when they are ready.
