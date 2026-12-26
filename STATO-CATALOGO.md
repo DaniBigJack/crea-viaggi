@@ -19,6 +19,115 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
+## Prices put right (branch `claude/prezzi-corretti`, 26 December 2026)
+
+Asked by Daniele on 25 December 2026 ("Fix the prices"), after a review of all the trips. Method, sources and how much to trust each price: `COSTI.md` and the notes in `strumenti/prezzi.json`. The code was right; some prices were too low and some things had no price and counted as zero.
+
+**Changed**
+- Kraków: beds 82 and 98 (July, August, December), food 30; the salt mine 36; the taxis to the two valleys, per car, divided by two. Zakopane: beds 51 and 65. The review thought 61 was too low: the houses' own price lists say it is not.
+- Turkey: Cirali 111 (was 51, the price of another village), Kas 52 (was 49).
+- Norway: Trollfjord cruise 131, train Bergen-Myrdal 33 each way, airport bus of Stavanger 16.8, Tromso in winter 253 (was 241).
+- Costa Rica: Corcovado 103, whales 76, quetzal guide 42, canoe at Tortuguero 46, turtles 35, public boat 7.5 each way. Morocco: camel ride 21. Mexico: Río Lagartos 55 and Celestún 70.5, one boat divided by two.
+- New Zealand: the car parks moved from the tickets (counted per person) to `car_extra` (per car); Wanaka has its own bed price, 122 and 162.
+- **New rule** (`COSTI.md`, "The method"): a price for a whole boat, taxi or private guide is divided by two.
+
+**Checked and left as it was:** Vik. **Not looked at again:** Reine, Los Cristianos, Rovaniemi at Christmas.
+
+**Still without any figure**, because the fee for leaving the car in another town is unknown: `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. The rest of their costs is ready in `strumenti/prezzi.json`. Still counted as zero, and the app says so: `no-otternes`, `no-polaria`, `cr-terme`, `pl-cimitero`, `mx-bacalar`, `mx-traghetto-isla-mujeres`, four small fees in Morocco.
+
+**To read again:** the page of the mine in February 2027 (it does not show the prices from March yet). Most pages were read only through a web search, because this network does not open them.
+
+**Old and new figures.** Euros per person per day, without the flight, as the app shows them: one person alone / two / four. In brackets the months, when the figure changes with them. "Before" is `main` of 26 December 2026, 8505a46.
+
+| Trip | Days | Before | Now |
+|---|---|---|---|
+| `no-treno-bergen-flam` | 5 | 215/155/155 (5, 9) or 250/170/170 (6, 7, 8) | 230/170/170 (5, 9) or 260/185/185 (6, 7, 8) |
+| `no-stavanger-bergen-flam` | 8 | 225/155/155 (5, 9) or 250/170/170 (6, 7, 8) | 235/170/170 (5, 9) or 260/180/180 (6, 7, 8) |
+| `no-fiordi-senza-fretta` | 10 | 225/155/155 (5, 9) or 250/170/170 (6, 7, 8) | 235/165/165 (5, 9) or 260/175/175 (6, 7, 8) |
+| `no-lofoten-piano` | 7 | 345/195/175 | 365/210/195 |
+| `no-lofoten-dieci` | 10 | 350/195/175 | 360/205/190 |
+| `no-grande-nord` | 14 | 360/205/180 | 370/215/190 |
+| `no-tromso-inverno` | 4 | 260/170/170 (1, 2, 3, 12) or 190/135/135 (4) | 270/175/175 (1, 2, 3, 12) or 190/135/135 (4) |
+| `no-tromso-aurora` | 5 | 315/215/215 | 325/220/220 |
+| `ma-dune-e-kasbah` | 10 | 135/85/75 | 140/85/75 |
+| `ma-deserto-e-oceano` | 15 | 140/80/75 | 140/85/75 |
+| `cr-caraibi-e-valli-antiche` | 10 | 230/135/115 (2, 3, 4) or 185/110/95 (9, 10) | 240/145/125 (2, 3, 4) or 195/120/105 (9, 10) |
+| `cr-da-un-parco-all-altro` | 15 | 255/155/135 | 270/165/150 |
+| `nz-grande-giro` | 15 | 295/185/165 (1, 2, 12) or 220/145/135 (3, 11) | 300/185/165 (1, 2, 12) or 225/145/135 (3, 11) |
+| `mx-giro-dei-maya` | 14 | 185/115/105 (1, 2, 3, 12) or 165/110/100 (11) | 190/120/110 (1, 2, 3, 12) or 170/115/105 (11) |
+| `mx-yucatan-piano` | 12 | 185/115/105 (1, 2, 3, 4, 12) or 165/105/95 (11) | 195/120/110 (1, 2, 3, 4, 12) or 170/110/100 (11) |
+| `mx-valladolid-e-cenote` | 6 | 180/115/105 (1, 2, 3, 4, 12) or 160/105/95 (11) | 190/125/110 (1, 2, 3, 4, 12) or 170/115/100 (11) |
+| `pl-cracovia-a-piedi` | 4 | 95/65/65 | 110/80/80 (1, 2, 3, 4, 5, 6, 9, 10, 11) or 120/85/85 (7, 8, 12) |
+| `pl-cracovia-zakopane-inverno` | 6 | 95/65/65 | 95/70/70 (1, 2, 3) or 110/75/75 (12) |
+| `pl-cracovia-zakopane-calma` | 7 | 95/65/65 | 105/75/75 (4, 5, 6, 9, 10, 11) or 120/80/80 (7, 8) |
+| `pl-cracovia-valli-tatra` | 8 | 95/65/65 | 100/70/70 (6, 9, 10) or 110/75/75 (7, 8) |
+| `tr-costa-licia` | 8 | 95/75/75 | 110/80/80 |
+| `tr-cirali-e-antalya` | 5 | 90/65/65 | 115/80/80 |
+
+The other trips keep their figure:
+
+| Trip | Days | Before and now |
+|---|---|---|
+| `al-canyon-riviera` | 8 | 135/85/75 (6, 9) or 140/90/80 (7, 8) |
+| `al-berat-e-tirana` | 4 | 115/70/65 (5, 6, 9, 10) or 120/75/65 (7, 8) |
+| `al-pietra-e-acqua` | 6 | 130/80/75 (5, 6, 9, 10) or 135/85/75 (7, 8) |
+| `hr-laghi-canyon` | 8 | 185/120/110 (5, 6, 9) or 225/140/125 (7, 8) |
+| `hr-laghi-e-mulini` | 5 | 165/110/100 (5, 6, 9, 10) or 195/120/110 (7, 8) |
+| `hr-plitvice-inverno` | 5 | 170/105/100 |
+| `is-ring-road` | 11 | 410/240/205 (6, 7, 8) or 310/190/170 (9) |
+| `is-selvaggia` | 11 | 665/365/260 (7, 8) or 460/260/195 (9) |
+| `is-costa-sud` | 6 | 300/175/155 (5, 9) or 400/225/195 (6, 7, 8) |
+| `is-quattro-giorni` | 4 | 270/160/145 (5, 9) or 355/205/175 (6, 7, 8) |
+| `is-ghiaccio-piano` | 7 | 300/175/160 (5, 9) or 400/225/195 (6, 7, 8) |
+| `no-fiordi-grande-traversata` | 12 | no figure |
+| `no-bergen-alesund` | 10 | no figure |
+| `no-settimana-dei-fiordi` | 7 | 335/200/180 (6, 7, 8) or 305/185/165 (9) |
+| `no-bergen-e-flam` | 5 | 300/185/165 (5, 9, 10) or 330/200/185 (6, 7, 8) |
+| `no-fiordi-piano` | 8 | no figure |
+| `no-fiordi-due-settimane` | 13 | no figure |
+| `no-tromso-senja` | 6 | 330/190/170 |
+| `ma-atlante-e-vento` | 8 | 140/85/75 |
+| `ma-marrakech-e-oceano` | 5 | 140/85/75 |
+| `ma-marrakech-e-montagna` | 5 | 130/80/75 |
+| `cr-vulcano-nuvole-pacifico` | 8 | 260/155/135 |
+| `nz-alpi-e-fiordi` | 9 | no figure |
+| `nz-balene-e-baie` | 11 | 275/165/145 (1, 2, 12) or 200/130/120 (3, 4, 11) |
+| `nz-stelle-e-pinguini` | 10 | 275/165/145 (1, 2, 12) or 200/125/120 (3, 4, 5, 6, 7, 8, 9, 10, 11) |
+| `nz-balene-tutto-anno` | 13 | 280/170/150 (1, 2, 12) or 205/130/125 (3, 4, 5, 6, 7, 8, 9, 10, 11) |
+| `jp-kyoto-nara-osaka` | 8 | 140/95/95 (3, 4, 5, 10, 11) or 100/75/75 (12) |
+| `jp-neve-terme-castelli` | 12 | 125/90/90 (1, 2, 12) or 150/100/100 (3) |
+| `jp-monti-sacri` | 14 | 140/100/100 |
+| `jp-tre-citta-piano` | 13 | 105/80/80 (1, 2, 12) or 140/95/95 (3, 4, 5, 10, 11) |
+| `es-sole-inverno` | 5 | 165/105/95 (1, 2, 7, 8, 12) or 155/100/90 (3, 4, 5, 6, 9, 10, 11) |
+| `es-quattro-giorni` | 4 | 160/105/95 (1, 2, 7, 8, 12) or 150/100/90 (3, 4, 5, 6, 9, 10, 11) |
+| `es-due-isole` | 7 | 160/105/95 (1, 2, 7, 8, 12) or 155/100/95 (3, 4, 5, 6, 9, 10, 11) |
+| `es-nord-verde` | 6 | 180/115/100 (1, 2, 7, 8, 12) or 170/105/95 (3, 4, 5, 6, 9, 10, 11) |
+| `es-sentieri-due-isole` | 10 | 175/115/110 (1, 2, 12) or 165/110/105 (3, 4, 5, 6, 10, 11) |
+| `es-tenerife-tre-case` | 10 | 175/110/100 (1, 2, 7, 8, 12) or 165/100/95 (3, 4, 5, 6, 9, 10, 11) |
+| `es-due-isole-piano` | 13 | 175/110/100 (1, 2, 7, 8, 12) or 165/105/100 (3, 4, 5, 6, 9, 10, 11) |
+| `es-bus-sud` | 5 | 125/90/90 (1, 2, 7, 8, 12) or 115/85/85 (3, 4, 5, 6, 9, 10, 11) |
+| `es-bus-nord` | 8 | 130/90/90 (1, 2, 7, 8, 12) or 120/85/85 (3, 4, 5, 6, 9, 10, 11) |
+| `es-bus-isola` | 11 | 135/95/95 (1, 2, 7, 8, 12) or 125/85/85 (3, 4, 5, 6, 9, 10, 11) |
+| `mx-laguna-e-foresta` | 9 | 185/115/105 (1, 2, 3, 4, 12) or 160/100/90 (11) |
+| `fi-rovaniemi-piano` | 4 | 220/145/145 (1, 2, 3) or 320/190/190 (12) |
+| `fi-inari-sami` | 5 | 225/160/160 |
+| `fi-grande-nord` | 7 | 250/170/170 (1, 2, 3) or 290/190/190 (12) |
+| `gr-heraklion-piano` | 5 | 120/85/85 |
+| `gr-rethymno-piano` | 5 | 115/80/80 |
+| `gr-palazzi-e-mare` | 9 | 110/80/80 |
+| `gr-tre-porti` | 8 | 125/85/85 |
+| `gr-sud-e-nord` | 11 | 120/85/85 |
+| `gr-creta-piano` | 13 | 115/85/85 |
+| `th-templi-e-mare-piano` | 8 | 70/50/50 |
+| `th-fiume-kwai-piano` | 9 | 65/45/45 |
+| `th-capitali-del-siam` | 12 | 65/45/45 |
+| `th-andamane-in-treno` | 12 | 90/60/60 (1, 2, 12) or 75/55/55 (3) |
+| `th-grande-nord` | 13 | 65/45/45 |
+
+**Trip choice, all 29,700 possible answers:** no answer loses its last trip, and those without a trip go from 631 to 628. Only the first proposal of 285 answers changes. With two people `pl-cracovia-a-piedi` goes from low to middle budget in July, August and December; `ma-deserto-e-oceano` goes from 80 to 85, but it was already compared by its exact cost. No other trip changes band.
+
+**Tests:** `build.ps1` refuses nothing (336 notes); `prova-abbina` 35, `prova-componi` 230, `prova-costi` 23, `prova-voli` 284, `prova-pagine` 94, `prova-google` 34, `prova-trasloco` 28, `prova-privacy` 31, `prova-vecchi` 4, `prova-scambi` 28: all green. `prova-regole` needs the database emulator: not run (not in the list of `LAVORO.md`). `prova-valida.ps1` not run: the validator did not change. Ten of these trips opened at 390x844 without errors and with nothing wider than the screen.
+
 ## Rides that come by often, a visit for who lands early: online since 25 December 2026
 
 Two keys that the app already reads. Format, validator, 68 new cases in `prova-valida.ps1` (52 refused, 16 accepted), data.
@@ -1201,8 +1310,8 @@ Corrected, the most serious first:
 | Still open | Why, and what the text says |
 |---|---|
 | Hours of the SKA1 train | **Read on 25 December 2026** (PDF of Koleje Małopolskie, valid 13 December 2026 to 13 March 2027): every half hour from 6:17 to 22:17 from the airport, first 4:17, last 23:17 and 0:57; to the airport first 3:06 and 4:36, last 23:36; about half of the trains on 24 and 25 December. Airport to the centre 17 minutes, centre to the mine 23. `runs` and `runs_back` are written (25 December, decision of the overview chat): the hours hold on every day of that timetable, also 24 and 25 December. **To read again on 13 March 2027**, and the Szwagropol bus to Zakopane (`pl-bus-zakopane`) on 10 January 2027: their timetables end there |
-| Price and hours of the Wieliczka mine | They depend on the day, `api.kopalnia.pl` not opened. The last price seen was 143 zloty (Wikivoyage, November 2025): about 8 euros a day more on the 4 day route |
-| Buses to the valleys, price of the taxi | The park names the stops (`/cep-koscieliska`, `/turystyka-piesza`, trail page of the Chochołowska). No timetable read |
+| Price and hours of the Wieliczka mine | They depend on the day. **Price read on 25 December 2026** on the mine's own page: 159 zloty in February 2027, counted since 26 December. The prices from March 2027 are not shown yet |
+| Buses to the valleys | The taxis have a price since 26 December 2026 (price lists of three companies). The park names the stops (`/cep-koscieliska`, `/turystyka-piesza`, trail page of the Chochołowska). No timetable read |
 | Is Villa Koliba closed for works? | **No, it is open** (muzeumtatrzanskie.pl, 25 December 2026): closed on Tuesdays, 24 to 26 December, 1 and 6 January; 28 zloty. The texts say it now. The stop stays from the street, so there is no closing key |
 | Szwagropol after 10 January 2027 | The two buses we use run every day on the timetable read, which ends there. The text says it |
 | Castle on 26 December, 1 and 6 January | Not on the pages that opened today: "to be checked". 24 and 25 December closed: read |
@@ -1239,7 +1348,7 @@ Corrected, the most serious first:
 3. Climate of Kraków: from Wikivoyage, years not given. In April the average maximum is 15.8, just under the limit of 16 for "cold": a newer table could change the answer. The three routes that sleep in Zakopane have their own `climate` (1991-2020, table on Wikipedia).
 4. History and descriptions still rest on guides and Wikipedia. Position of the wooden church, the cemetery and the market in Zakopane, of the theatre, St Adalbert, Plac Nowy and via Floriańska: placed by us on the right street with OSRM. The starts of the three valleys come from the GPS tracks of the park.
 
-**Cost per day:** beds and food are weak (guides, no month): see `COSTI.md`. The mine and the taxis count as zero, so the real figure is higher.
+**Cost per day:** beds and food are weak: see `COSTI.md`. The mine and the taxis are counted since 26 December 2026.
 
 **Safety:** one sober line on the shooting of November 2026 in Kraków, from gov.uk.
 
@@ -1379,6 +1488,11 @@ Keys and rules: `FORMATO.md` (keys marked **F**, "Variant", "Flights"). Reasons 
 13. When a flight does not fit, do not drop the main visit of a day only because a small stop of the same day still fits: with `is-sugandisey` (30 minutes) on `is-selvaggia` 2, a late landing loses `is-latrabjarg` instead of offering one more night. When this is done, `is-sugandisey` at 08:00 can go in. **Done on 24 December 2026.**
 
 Five smaller requests are in the section about New Zealand.
+
+**From the check of the prices, 26 December 2026:**
+
+1. Show the figure as "da circa X" when something expensive has no price. The app already says next to the figure what is left out (25 December, "an honest price at first sight"), so this is only about the wording of the figure itself: decide if it is still needed. After this work the things without a price are small ones.
+2. The day figure times the days did not give the total (60 x 8 = 480, the app said 510). **Already done** by the app chat on 25 December 2026: the total is the rounded figure times the days.
 
 ## Turkish coast (`turchia-licia`): 25 places, two routes, book and games, ONLINE since 25 December 2026
 

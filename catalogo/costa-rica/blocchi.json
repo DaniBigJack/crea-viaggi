@@ -294,8 +294,8 @@
       "duration_h": 3,
       "difficulty": 2,
       "wild": 4,
-      "cost_eur": null,
-      "cost_note": "L'uscita con una guida del posto si paga: prezzo non trovato. Si chiede in albergo la sera prima.",
+      "cost_eur": 42,
+      "cost_note": "Circa 42 € a persona in due: due ore con una guida costano 35 $ a persona, oppure 100 $ per tutto il gruppo. Si prenota in albergo la sera prima.",
       "optional": false,
       "weather": false,
       "warning": "La strada che scende al paese è ripida e stretta: si fa solo di giorno e piano. Alle guide si chiede se serve il 4x4. La mattina fa freddo.",
@@ -307,7 +307,10 @@
       "sources": [
         "https://www.visitcostarica.com/where-to-go/central-valley/top-10-in-central-valley",
         "https://en.wikivoyage.org/wiki/San_Gerardo_de_Dota",
-        "https://en.wikipedia.org/wiki/Resplendent_quetzal"
+        "https://en.wikipedia.org/wiki/Resplendent_quetzal",
+        "https://www.elmiradordequetzales.com/en/tours/quetzals-tour/",
+        "https://www.quetzalexpertscr.com/tours",
+        "https://batsucr.com/tour-item/quetzal/"
       ],
       "checked_at": "2026-12-23"
     },
@@ -848,8 +851,8 @@
       "duration_h": 3.5,
       "difficulty": 2,
       "wild": 4,
-      "cost_eur": null,
-      "cost_note": "Prezzo da chiedere alle agenzie di Uvita.",
+      "cost_eur": 76,
+      "cost_note": "Circa 76 € a persona: le agenzie di Uvita scrivono tra 75 e 90 $ per l'uscita in barca.",
       "optional": true,
       "alternative": "Una seconda mattina sulle spiagge del parco, a cercare granchi e pellicani.",
       "weather": true,
@@ -863,7 +866,14 @@
       "sources": [
         "https://www.visitcostarica.com/where-to-go/protected-areas/ballena-national-marine-park",
         "https://es.wikipedia.org/wiki/Parque_nacional_Marino_Ballena",
-        "https://en.wikivoyage.org/wiki/Dominical"
+        "https://en.wikivoyage.org/wiki/Dominical",
+        "https://mytanfeet.com/booking/uvita-whale-watching-tour/",
+        "https://localbird.io/product/whale-watching-tour-swim-in-uvita/",
+        "https://costa-rica.com/en/tour/whale-and-dolphin-watching-tour-uvita/",
+        "https://exploreuvita.com/tour-item/whale-watching/",
+        "https://coralexpeditionscostarica.com/whale-watching-tour/",
+        "https://manuelantoniopark.net/tour/whale-watching-marino-ballena/",
+        "https://marinoballenanationalpark.org/"
       ],
       "checked_at": "2026-12-23"
     },
@@ -929,8 +939,8 @@
       "duration_h": 8,
       "difficulty": 3,
       "wild": 5,
-      "cost_eur": null,
-      "cost_note": "L'ingresso al parco costa 15 $; barca e guida si pagano all'agenzia, e il prezzo va chiesto prima.",
+      "cost_eur": 103,
+      "cost_note": "Circa 103 € a persona: 110 $ nei listini di due agenzie di Drake, con barca, guida, pranzo e ingresso al parco. Altre chiedono fino a 165 $.",
       "optional": false,
       "weather": true,
       "warning": "Vietato entrare senza una guida autorizzata. Si prenota almeno un mese prima. Il settore Sirena chiude tutto ottobre. Alla foce non si fa il bagno: coccodrilli e squali. Dalla spiaggia alla stazione ci sono 2 km a piedi.",
@@ -946,7 +956,9 @@
         "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
         "https://www.visitcostarica.com/blog/what-you-need-know-discover-corcovado",
         "https://en.wikivoyage.org/wiki/Corcovado_National_Park",
-        "https://en.wikipedia.org/wiki/Corcovado_National_Park"
+        "https://en.wikipedia.org/wiki/Corcovado_National_Park",
+        "https://www.gocorcovado.com/tours/",
+        "https://pachecotours.com/pricing.html"
       ],
       "checked_at": "2026-12-23"
     },
@@ -1009,8 +1021,8 @@
       "duration_h": 3,
       "difficulty": 1,
       "wild": 5,
-      "cost_eur": null,
-      "cost_note": "L'ingresso al parco costa 15 $; la canoa con la guida si paga a parte, prezzo da chiedere.",
+      "cost_eur": 46,
+      "cost_note": "Circa 46 € a persona: la canoa con la guida costa circa 32 $ e l'ingresso al parco 17 $ con le tasse.",
       "optional": false,
       "weather": false,
       "warning": "Il parco apre dalle 6 alle 16. Meglio la canoa della barca a motore: entra nei canali stretti e non spaventa gli animali. Serve un poncho.",
@@ -1024,7 +1036,9 @@
         "https://www.visitcostarica.com/where-to-go/protected-areas/tortuguero-national-park",
         "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
         "https://en.wikivoyage.org/wiki/Tortuguero",
-        "https://en.wikipedia.org/wiki/Tortuguero_National_Park"
+        "https://en.wikipedia.org/wiki/Tortuguero_National_Park",
+        "https://www.tortugueroexplorer.com/",
+        "https://www.costaricavibes.com/tortuguero-national-park/"
       ],
       "checked_at": "2026-12-23"
     },
@@ -1047,8 +1061,8 @@
       "duration_h": 2.5,
       "difficulty": 2,
       "wild": 5,
-      "cost_eur": null,
-      "cost_note": "Prezzo da chiedere: il giro si fa solo con una guida autorizzata.",
+      "cost_eur": 35,
+      "cost_note": "Circa 35 € a persona: tra 30 e 40 $ per la passeggiata di notte con la guida.",
       "optional": true,
       "alternative": "Una passeggiata nel villaggio, prima di cena, e a letto presto: la canoa parte alle sei.",
       "weather": false,
@@ -1062,7 +1076,9 @@
       "sources": [
         "https://en.wikivoyage.org/wiki/Tortuguero",
         "https://www.visitcostarica.com/where-to-go/caribbean/top-10-in-caribbean",
-        "https://en.wikipedia.org/wiki/Tortuguero_National_Park"
+        "https://en.wikipedia.org/wiki/Tortuguero_National_Park",
+        "https://www.tortugueroexplorer.com/",
+        "https://www.costaricavibes.com/tortuguero-national-park/"
       ],
       "checked_at": "2026-12-23"
     },

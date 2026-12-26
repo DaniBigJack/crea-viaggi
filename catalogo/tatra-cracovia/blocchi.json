@@ -794,8 +794,8 @@
    "duration_h": 3,
    "difficulty": 2,
    "wild": 1,
-   "cost_eur": null,
-   "cost_note": "Il prezzo dipende dal giorno e si vede sul sito della miniera quando si sceglie l'ora. La guida è compresa e obbligatoria; i bambini sotto i 4 anni non pagano.",
+   "cost_eur": 36,
+   "cost_note": "Circa 36 € a persona: 159 złoty, con la guida in inglese, per febbraio 2027. Il prezzo cambia con il giorno: da aprile a ottobre e nelle feste una guida di viaggio scrive 179 złoty, circa 40 €. I bambini sotto i 4 anni non pagano.",
    "optional": true,
    "weather": false,
    "book_ahead": true,
@@ -816,7 +816,9 @@
     "https://www.wieliczka-saltmine.com/individual-tourist/useful-information/important-information/tourist-route",
     "https://www.wieliczka-saltmine.com/individual-tourist/tourist-route",
     "https://whc.unesco.org/en/list/32/",
-    "https://www.routard.com/fr/guide/europe/pologne/cracovie/mines-de-wieliczka"
+    "https://www.routard.com/fr/guide/europe/pologne/cracovie/mines-de-wieliczka",
+    "https://www.wieliczka-saltmine.com/individual-tourist/useful-information/ticket-prices-and-visiting-hours",
+    "https://goplanready.com/wieliczka-salt-mine-ticket-price/"
    ],
    "checked_at": "2026-12-25",
    "closed_dates": [
