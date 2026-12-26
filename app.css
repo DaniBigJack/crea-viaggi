@@ -149,7 +149,7 @@ textarea.i{min-height:90px;resize:vertical}
 .parti fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}.parti legend{padding:0 0 6px;font-weight:700}#sp-d{min-width:0;appearance:none;text-align:left}.rbody>.spesa{margin:0}
 .pillole{display:flex;flex-wrap:wrap;gap:8px}.parti .pillole label{position:relative;margin:0;max-width:100%}.parti .pillole input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
 .pillole span{display:block;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow-wrap:anywhere}.pillole input:checked+span{background:var(--orb);border-color:var(--orb);color:#fff}.pillole input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
-.quanto{display:flex;gap:8px;align-items:center}.parti .quanto>input{flex:1;min-width:0;font-size:22px;font-weight:700}.quanto .pillole{flex:none;flex-wrap:nowrap}#sp-euro:empty{display:none}#sp-euro{margin:6px 0 0}
+.quanto{display:flex;gap:8px;align-items:center}.parti .quanto>input{flex:1;min-width:0;font-size:22px;font-weight:700}.quanto .pillole{flex:none;flex-wrap:nowrap}#sp-euro:empty{display:none}#sp-euro .avv{color:var(--risk)}#sp-euro{margin:6px 0 0}
 .parti.alloggio{margin:0}.alloggio .ghost{display:block;margin:6px auto 0}
 .alloggio .todo input{width:24px;height:24px;min-height:0;padding:0}.alloggio .todo label{flex:1;min-width:0;margin:0;font-weight:400;overflow-wrap:anywhere}.alloggio .todo small{display:block}.alloggio .todo .avv{color:var(--risk)}
 .alloggio .todo li:last-child{border:0}.alloggio .todo+.todo{margin:6px 0 14px;padding:0 14px;border-radius:14px;background:var(--card)}

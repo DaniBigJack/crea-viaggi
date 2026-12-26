@@ -535,7 +535,8 @@ const pillole = (tipo, nome, L, si) => `<div class="pillole">${L.map(([v, t]) =>
 let bozzaSpesa = null;
 function spesaSheet(k) {
   const x = k && Store.get('spese', k), P = persone(); if (P.length < 2) return gruppoSheet(() => spesaSheet());
-  const b0 = !x && bozzaSpesa, chi = P.map(p => [p.id, p.id === io() ? 'Tu' : p.n]), v = b0 || { valuta: x ? (x.o && x.v === VAL ? 'x' : 'e') : ls('spesa-valuta') || (phase() === 'during' ? 'x' : 'e'), quanto: x ? Spese.altri(x.o && x.v === VAL ? x.o : x.c / 100, '').trim() : '', cosa: x?.t || '', da: x ? x.da : P[0].id, per: x ? x.per : P.map(p => p.id), d: x?.d || today() };
+  const b0 = !x && bozzaSpesa, chi = P.map(p => [p.id, p.id === io() ? 'Tu' : p.n]), v = b0 || { valuta: x ? (x.o && x.v === VAL ? 'x' : 'e') : phase() === 'during' ? 'x' : 'e', quanto: x ? Spese.altri(x.o && x.v === VAL ? x.o : x.c / 100, '').trim() : '', cosa: x?.t || '', da: x ? x.da : P[0].id, per: x ? x.per : P.map(p => p.id), d: x?.d || today() };
+  // In viaggio si parte sempre dalla moneta del posto: con quella dell'ultima volta, 12.500 corone diventano 12.500 euro senza accorgersene
   const cambio = `1 € = ${String(T.valuta.cambio).replace('.', ',')} ${T.valuta.simbolo}`;
   sheet(x ? 'Modifica la spesa' : 'Nuova spesa', `<form class="parti alloggio" novalidate>${b0 ? '<p class="small mute">Avevi scritto questo senza salvarlo.</p>' : ''}
   <label for="sp-quanto">Quanto</label><div class="quanto"><input id="sp-quanto" name="quanto" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="${EURO ? '42,50' : ''}" value="${esc(v.quanto)}" aria-describedby="sp-euro">${EURO ? '' : pillole('radio', 'valuta', [['x', T.valuta.simbolo], ['e', '€']], y => y === v.valuta)}</div>
@@ -551,7 +552,9 @@ function spesaSheet(k) {
       const cent = F => { const n = Spese.numero(F.quanto); return n == null ? null : F.valuta === 'e' ? Math.round(n * 100) : x?.o === n && x.v === VAL ? x.c : Spese.centesimi(n, T.valuta.cambio); };
       const dice = () => {
         const F = leggi(), c = cent(F), n = F.per.length, estera = F.valuta === 'x';
-        $('#sp-euro').innerHTML = [c && estera && `Circa ${Spese.soldi(c)} (${esc(cambio)}).`, c && n > 1 && `A testa ${c % n && !estera ? 'circa ' : ''}${Spese.soldi(Math.floor(c / n))}.`, estera && (c ? 'Se la banca ti ha già detto quanti euro sono, scegli € e scrivi quelli.' : `Cambio indicativo: ${esc(cambio)}.`)].filter(Boolean).join(' ');
+        // Troppo per essere euro, o troppo poco per essere la moneta del posto: si chiede, e basta
+        const strano = c && !EURO && (estera ? c < 100 : T.valuta.cambio >= 5 && n && c / n >= 30000) && `<b class="avv">Sono ${estera ? `${esc(T.valuta.simbolo)} o euro` : `euro o ${esc(T.valuta.simbolo)}`}?</b>`;
+        $('#sp-euro').innerHTML = [strano, c && estera && `Circa ${Spese.soldi(c)} (${esc(cambio)}).`, c && n > 1 && `A testa ${c % n && !estera ? 'circa ' : ''}${Spese.soldi(Math.floor(c / n))}.`, estera && (c ? 'Se la banca ti ha già detto quanti euro sono, scegli € e scrivi quelli.' : `Cambio indicativo: ${esc(cambio)}.`)].filter(Boolean).join(' ');
       };
       f.addEventListener('input', () => { for (const c of f.elements) c.setCustomValidity?.(''); dice(); if (!x) { const F = leggi(); bozzaSpesa = F.quanto.trim() || F.cosa.trim() ? F : null; } }); dice();
       f.addEventListener('paste', e => incollato(e, chiudi));
@@ -560,7 +563,7 @@ function spesaSheet(k) {
         const F = leggi(), c = cent(F), no = (campo, t) => { campo.setCustomValidity(t); campo.reportValidity(); }, n = Spese.numero(F.quanto);
         if (!c || c > Spese.MAX.cent) return no(q, c === null || !c ? 'Scrivi un importo, per esempio 42,50' : 'È troppo: controlla l\'importo');
         if (!F.per.length) return no(f.querySelector('[name=per]'), 'Scegli almeno una persona');
-        bozzaSpesa = null; chiudi(); toast('Spesa salvata su questo telefono'); if (!EURO) ls('spesa-valuta', F.valuta);
+        bozzaSpesa = null; chiudi(); toast('Spesa salvata su questo telefono');
         scriviSpesa({ id: x ? k : Spese.nuova(), r: x ? x.r + 1 : 0, c, ...(F.valuta === 'x' ? { o: n, v: VAL } : {}), da: F.da, per: F.per, d: F.d || today(), t: Spese.cosa(F.cosa) });
       });
       if (x) f.querySelector('[data-togli]').onclick = async () => { if (await togliSpesa(k)) chiudi(); };
