@@ -1773,7 +1773,7 @@ Without the flight and without the visa (about 30 to 36 euros). April and Octobe
 
 | Route | Days | Months | Beds | About, for two |
 |---|---|---|---|---|
-| `is-reykjavik-senza-auto` | 6 | May to September | Reykjavík 5 | COSTO € a day each |
+| `is-reykjavik-senza-auto` | 6 | May to September | Reykjavík 5 | 155 € a day each |
 | `is-vestmann-senza-auto` | 8 | June, July, August | Reykjavík 3, Heimaey 3, Reykjavík 1 | 190 € a day each |
 
 Both KEF - KEF, `vehicle` "public". 12 new places, 3 links (`is-bus-aeroporto`, `is-bus-landeyjahofn`, `is-traghetto-vestmannaeyjar`), base `vestmannaeyjar`, hub `landeyjahofn`, `prices.local`, one period, 11 photos, 10 chapters, 1 draft (`is-videy`). The two day tours are blocks with `pickup` and `guide`: `duration_h` includes the ride.
@@ -1784,7 +1784,7 @@ Both KEF - KEF, `vehicle` "public". 12 new places, 3 links (`is-bus-aeroporto`, 
 
 **The way back from a tour with `pickup`, a fault of the test.** `voli.js` and `componi.js` count no road between the block and its base, both ways. `prova-voli.js` line 65 does so only on the way out, and wants at most 60 minutes on the way back: so it says NO on `is-reykjavik-senza-auto`. The app chat was asked to correct it; not touched here. In a copy with the pair looked up both ways, `'^is'` gives 220 of 220.
 
-TESTI
+**Tests, 26 December 2026, with main (Egypt) inside:** `build.ps1` refuses nothing; `prova-abbina` 35, `-componi` 244, `-costi` 23, `-spese` 40, `-google` 34, `-privacy` 42, `-vecchi` 4, `-scambi` 28, `-pagine` 100, `-trasloco` 28, all green; `prova-voli` in five parts, one NO in each, always the same line ("una tappa chiusa nel suo giorno"), only with the words "a reykjavik senza auto e senza treno". Both trips opened at 390 x 844, every day open (May and September; June and August): no page errors, nothing wider than the screen. Not looked at: the live map, a real phone.
 
 **Uncertain.**
 - Summer 2027 buses are not out. Hours read: winter 2026-27, and summer 2026. The boat at 12:00 out and at 09:00 back fits both. No `at` and no `runs` on that bus.
