@@ -700,7 +700,7 @@ function ritardoSheet(i) {
         if (piu != null) return metti(adesso() + +piu);
         // Chi ha cambiato idea: l'ultima scelta vince. Il tasto che si è toccato non c'è più: ci si ferma sull'esito
         if (via != null || t != null) { const j = +(via ?? t), [L, Z] = via != null ? [salta, tieni] : [tieni, salta]; if (Z.includes(j)) Z.splice(Z.indexOf(j), 1); L.push(j); fai(); vaiA(esito.querySelector('.box')); return; }
-        if ('usa' in x.dataset) { ls('ritardo', { f: firma(i), alle: Ritardo.ora(oraDi(i)), da, o: Object.fromEntries(r.righe.filter(q => q.si && S[q.j].c !== 'volo').map(q => [q.j, q.h])), no: r.righe.filter(q => !q.si).map(q => q.j) }); chiudi(); resta(renderProg); toast(rifatta(i) ? 'Fatto: Oggi segue le ore nuove' : 'Il telefono non riesce a salvarle'); $('.adesso')?.scrollIntoView({ behavior: morbido(), block: 'center' }); }
+        if ('usa' in x.dataset) { ls('ritardo', { f: firma(i), alle: Ritardo.ora(quando() ?? oraDi(i)), da, o: Object.fromEntries(r.righe.filter(q => q.si && S[q.j].c !== 'volo').map(q => [q.j, q.h])), no: r.righe.filter(q => !q.si).map(q => q.j) }); chiudi(); resta(renderProg); toast(rifatta(i) ? 'Fatto: Oggi segue le ore nuove' : 'Il telefono non riesce a salvarle'); $('.adesso')?.scrollIntoView({ behavior: morbido(), block: 'center' }); }
       });
       metti(adesso()); vaiA(b.parentNode.querySelector('.hd h3'));   // non sull'ora: sul telefono si aprirebbe l'orologio
     }
