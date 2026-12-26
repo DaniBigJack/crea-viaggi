@@ -7,7 +7,7 @@
   // Un viaggio creato, o uno dei primi, che hanno tutto scritto nel link
   const ID = /^([A-Za-z0-9]{22}|[a-z0-9-]{1,40}\.[a-z0-9-]{1,60}\.20\d\d-\d\d-\d\d\.\d{1,2}(-\d{1,2}){5})$/, CHIAVE = /^[A-Za-z0-9]{22}$/;
   // Restano di là: il numero WhatsApp e le previsioni, che si riscaricano, e "link salvato", perché il link personale con il nuovo indirizzo è un altro e va salvato di nuovo
-  const NOSTRE = /^crea-viaggi:(viaggi|risposte|chi|tema|libro:[\w.:-]{1,200})$/, DEL_VIAGGIO = /^trip:([\w.-]{1,130}):((?!ui:(link-mio|sim)$)[\w:-]{1,40})$/;
+  const NOSTRE = /^crea-viaggi:(viaggi|risposte|chi|tema|da-parte|voti|nome|libro:[\w.:-]{1,200})$/, DEL_VIAGGIO = /^trip:([\w.-]{1,130}):((?!ui:(link-mio|sim)$)[\w:-]{1,40})$/;
   const MAX_LINK = 60000, MAX_TESTO = 2e6;   // lettere: con link quasi così lunghi si è provato in Chromium e nel motore di Safari
 
   const leggi = s => { try { return JSON.parse(s); } catch (e) {} };

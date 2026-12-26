@@ -189,6 +189,34 @@ const server = http.createServer((q, r) => {
       await solo.click(); await p.locator('[data-senza][aria-checked=false]').waitFor(); if ((await leggi()).join() !== prima.join() || await p.evaluate(k => localStorage.getItem(k), K) !== JSON.stringify(r)) visto.dopo = await leggi();
     } })),
     pagina('Proposte quando niente va bene', '#proposte', '#crea h2', { memoria: { [K]: { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 } } }),
+    // Il cuore: dalle proposte e dalle mete all'elenco, il viaggio con il suo mese, le risposte di chi guarda che non cambiano
+    pagina('Messi da parte: dal cuore all\'elenco', '#proposte', '.prop .cuore', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const salvati = () => p.evaluate(() => (JSON.parse(localStorage.getItem('crea-viaggi:da-parte')) || []).map(x => x.c)), nomi = () => p.locator('.voce h3').allInnerTexts();
+      await p.locator('.prop .cuore').first().click(); const primo = await p.locator('.prop h3').first().innerText(); if (!await p.locator('.toast a').count()) visto.avviso = 'manca';
+      const D = POSTI.find(d => d.routes.some(x => x.months.length > 2 && x.name !== primo)), x = D.routes.find(x => x.months.length > 2 && x.name !== primo);
+      await p.goto(U + '#scheda-' + x.id); await p.locator('.grande .cuore').click(); await p.locator('[data-mese]').last().click(); await p.locator('[data-mese][aria-pressed=true]:focus').waitFor();
+      let L = await salvati(); if (L.length !== 2 || !L[0].startsWith(`${x.id}.${x.months.at(-1)}-`) || !L[1].includes('.6-')) visto.salvati = L;
+      await p.locator('.indietro').click(); await p.locator('.su').waitFor(); if (await p.locator('.prop .cuore[aria-pressed=true]').count() !== D.routes.filter(y => [x.name, primo].includes(y.name)).length) visto.cuori = 'sulla meta'; await p.goto(U + '#1'); await p.locator('.parte a').click(); await p.locator('.voce').first().waitFor();
+      if ((await nomi()).join() !== [x.name, primo].join()) visto.elenco = await nomi(); if (await largo(p)) visto.largo = 'elenco';
+      await p.locator('.voce h3 a').first().click(); await p.locator('[data-parti]').waitFor(); if (Number((await p.locator('#parti').inputValue()).slice(5, 7)) !== x.months.at(-1)) visto.mese = await p.locator('#parti').inputValue();
+      if (await p.evaluate(k => localStorage.getItem(k), K) !== JSON.stringify(RISPOSTE)) visto.risposte = 'cambiate';
+      await p.goBack(); await p.locator('.voce').first().waitFor(); const c = p.locator('.voce .cuore'); await c.nth(1).click(); if (await c.count() !== 2 || (await salvati()).length !== 1) visto.tolto = await salvati(); await c.nth(1).click(); if ((await salvati()).length !== 2) visto.rimesso = await salvati();
+      await c.nth(0).click(); await c.nth(1).click(); await p.reload(); await p.locator('.piede').waitFor(); if (await p.locator('.voce, [data-elenco]').count()) visto.vuoto = 'c\'è ancora qualcosa'; await p.goto(U + '#proposte'); await p.locator('.prop').first().waitFor(); if (await p.locator('.parte').count()) visto.riga = 'resta';
+    } }),
+    // L'amico: l'elenco si apre senza aver risposto a niente, sceglie, manda. Poi la sua risposta torna indietro
+    pagina('Messi da parte: scegliere con gli amici', '#scegli-is-ring-road.8-11-2-0-3-5_hr-laghi-canyon.6-8-1-2-3-3_f', '[data-scelta]', { async poi(p, visto) {
+      await muto(p); const invia = p.locator('[data-scelta] [type=submit]'), detto = () => p.evaluate(() => copiati.at(-1)); if (!/nessuno di questi/.test(await invia.innerText()) || await p.locator('.nota').count()) visto.inizio = await invia.innerText();
+      await p.locator('.voce h3 a').first().click(); await p.locator('[data-parti]').waitFor(); if (Number((await p.locator('#parti').inputValue()).slice(5, 7)) !== 8) visto.mese = await p.locator('#parti').inputValue(); await p.locator('.grande .cuore').click(); await p.locator('.indietro').click(); await p.locator('.voce').first().waitFor();
+      if (await p.locator('.voce .cuore[aria-pressed=true]').count() !== 1) visto.cuore = 'non segue'; await invia.click(); if (!await p.locator('[data-no]').isVisible() || await detto()) visto.nome = 'parte senza nome';
+      await p.locator('[name=nome]').fill('Zoë <b>_1'); await invia.click(); await p.waitForFunction(() => copiati.length); const t = await detto(); if (!/^Zoë <b>_1 sceglie:\n• [^\n]+ \(Islanda\), ad agosto\n\n/.test(t)) visto.testo = t; if (await largo(p)) visto.largo = 'scelta';
+      await p.goto(t.split('\n').at(-1)); await p.locator('[data-aggiungi]').waitFor(); if (!/^Zoë <b>_1: un viaggio scelto/.test(await p.locator('#crea h2').innerText()) || await p.locator('#crea h2 b').count()) visto.titolo = await p.locator('#crea h2').innerText(); await p.locator('[data-aggiungi]').click(); await p.locator('.voti').waitFor();
+      await p.goto(U + '#voto-Marco_is-ring-road.7-11-2-0-3-5_hr-laghi-canyon.6-8-1-2-3-3_f'); await p.locator('[data-aggiungi]').click(); await p.locator('.scelto').waitFor(); await p.goto(U + '#voto-Luca_f'); await p.locator('[data-aggiungi]').click(); await p.locator('.insieme').waitFor(); await p.waitForFunction(() => /Luca: nessuno di questi/.test(document.querySelector('.insieme')?.textContent));
+      const righe = await p.locator('.voti').allInnerTexts(), titoli = await p.locator('#crea h2').allInnerTexts(); if (righe.map(x => x.trim()).join('|') !== 'Piace a Zoë <b>_1 e Marco (a luglio)|Piace a Marco' || !titoli.includes('Piacciono agli amici') || await p.locator('.scelto').count() !== 1) visto.voti = [righe, titoli]; if (await largo(p)) visto.largo = 'risposte';
+      // Arrivati a metà: si dice, e una risposta incompleta non si aggiunge
+      await p.goto(U + '#voto-Marco_is-ring-road.7-11-2-0-3-5_hr-lag'); await p.locator('.nota').waitFor(); if (await p.locator('[data-aggiungi]').count() || await p.locator('.voce').count() !== 1) visto.meta = 'si aggiunge';
+      for (const h of ['#voto-Marco_is-ri', '#scegli-boh', '#scegli-xx.7-11-2-0-3-5_f', '#voto-%_f']) { await p.goto(U + h); await p.waitForFunction(() => /non si apre/.test(document.querySelector('#crea h2').textContent)).catch(() => { visto[h] = 'si apre'; }); }
+      p.once('dialog', d => d.accept()); await p.goto(U + '#da-parte'); await p.locator('[data-togli-voti]').click(); await p.waitForFunction(() => !document.querySelector('.voti')); if (await p.locator('.voce').count() !== 1) visto.dopo = 'il viaggio messo da parte non c\'è più';
+    } }),
     // Chi sa già dove andare: un posto, un mese, un viaggio, la data. Le risposte date prima restano com'erano, e il tasto in alto torna ai viaggi di quel posto
     pagina('Dalle mete a un viaggio', '#mete', '.posti .prop', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
       const quanti = await p.locator('.posti .prop').count(); if (quanti !== POSTI.length) visto.posti = quanti;
@@ -468,6 +496,8 @@ const server = http.createServer((q, r) => {
         const apri = async () => { await p.evaluate(() => { parole.length = 0; }); const prima = await img.count() && await img.getAttribute('src'); return async () => { await p.waitForFunction(q => { const i = document.querySelector('.ricordo > img'); return i?.complete && i.src !== q; }, prima || null); return { t: (await p.evaluate(() => parole)).join(' '), l: await img.evaluate(i => [i.naturalWidth, i.naturalHeight].join('x')) }; }; };
         const dopo = async fai => { const w = await apri(); await fai(); return w(); }, scelte = () => p.locator('.francobolli [aria-pressed="true"]').allInnerTexts(), chiudi = async () => { await p.keyboard.press('Escape'); await p.locator('.sheet').waitFor({ state: 'detached' }); };
         await giorno(12); if (await carta.count()) visto.presto = 'si vede prima dell\'ultimo giorno'; await giorno(13); await carta.waitFor(); await giorno(20);
+        // A viaggio finito non si dice più che cosa controllare prima di partire, né di scegliere le facoltative
+        if (/prima di partire|Attività facoltative/.test(await p.locator('#v-programma').innerText())) visto.finito = 'parla ancora della partenza';
         // Senza timbri: i luoghi del programma, e l'immagine non dice che sono stati visti
         let r = await dopo(() => carta.click()); if (r.l !== '1080x1920' || !/Il nostro viaggio/.test(r.t) || !r.t.includes(`Islanda · 3–13 luglio ${anno}`) || !/11 .*giorni|giorni 11/.test(r.t) || !/notti/.test(r.t) || /vist/.test(r.t) || !/Vík/.test(r.t) || !/Foto: .+\(/.test(r.t) || /FUORI|undefined|NaN|Partenza/.test(r.t)) visto.senza = r;
         if ((await scelte()).length !== 3 || await largo(p)) visto.tre = await scelte(); await chiudi();

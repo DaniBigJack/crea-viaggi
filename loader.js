@@ -150,7 +150,7 @@ window.pronta = (function apri() {
     return inFila(['config.js', 'privacy.js']).catch(errore);
   }
   if (!v) {
-    return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'scambi.js', 'viaggi.js', 'dettagli.js', 'chiedi.js', 'scena.js', 'cartina.js', 'crea.js']).catch(riprova('Non riesco ad aprire la pagina'));
+    return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'scambi.js', 'viaggi.js', 'dettagli.js', 'chiedi.js', 'scena.js', 'cartina.js', 'salvati.js', 'crea.js']).catch(riprova('Non riesco ad aprire la pagina'));
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();

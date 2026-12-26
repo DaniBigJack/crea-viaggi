@@ -531,6 +531,14 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 .sotto{padding:0 16px 18px}
 .primo{position:absolute;z-index:1;top:14px;left:14px;padding:6px 12px;border-radius:15px;background:#fff;color:#a8430f;font:800 13px Montserrat,sans-serif}
 .pfoto{position:relative;display:block;height:310px;overflow:hidden;background:var(--fjord);color:#fff}
+.prop{position:relative}
+.cuore{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:24px;background:none;color:var(--orb);cursor:pointer}:is(.prop,.grande)>.cuore{position:absolute;z-index:1;top:8px;right:8px;background:rgba(8,22,32,.5);color:#fff}.grande>.cuore{top:calc(env(safe-area-inset-top) + 62px);right:max(16px,calc(50vw - 304px))}
+.cuore svg,.voti svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}[data-cuore][aria-pressed=true] svg,.voti svg{fill:currentColor}:is(.prop,.grande)>.cuore[aria-pressed=true] svg{fill:var(--or);stroke:#fff}
+.toast a{color:inherit;display:inline-block;padding:4px 6px}body:not(.viaggio) .toast{bottom:calc(20px + env(safe-area-inset-bottom))}
+.voci{display:grid;gap:12px;margin:18px 0}.voce{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start;padding:12px;border-radius:20px;background:var(--card)}
+.voce .vf img{display:block;width:84px;height:112px;object-fit:cover;border-radius:12px}.voce h3{margin:0;padding-right:40px;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.voce h3 a{color:inherit;text-decoration:none;display:block;padding:2px 0 4px}.voce p{margin:4px 0 0}.voce .mezzo{font-size:14px;font-weight:400;margin:6px 0 0}.voce .cuore{position:absolute;top:4px;right:4px}@media(max-width:350px){.voce{grid-template-columns:64px minmax(0,1fr);gap:12px}.voce .vf img{width:64px;height:88px}}
+.voti{display:flex;gap:6px;font-weight:700;overflow-wrap:anywhere}.voti svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--orb)}.voti span{min-width:0}.scelto{display:inline-block;padding:3px 10px;border-radius:12px;background:light-dark(#fde7da,#3a2416);color:light-dark(#9e3b0b,#f08a55);font:800 13px Montserrat,sans-serif}.voce p.scelto{margin:0 0 4px}
+.insieme{margin-top:24px}.insieme h2{margin-top:0}.insieme label{display:block;font-weight:700;margin:12px 0}.insieme input{display:block;width:100%;min-height:52px;margin-top:6px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;font:inherit;font-size:17px}.insieme .avv{color:var(--risk)}
 .pfoto.grande{height:min(68vh,540px);margin:0 calc(50% - 50vw)}
 .anteprima .ptx{left:max(20px,calc(50vw - 304px));right:20px;bottom:48px}
 .anteprima .ptx h2{font-size:36px;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
@@ -618,7 +626,7 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
 @media(min-width:900px){
   .viaggio main:has(#v-programma.on .colonne,#v-mappa.on,#v-scopri.on){max-width:1080px}
   .viaggio .vcover{margin:0 calc(50% - 50vw)}.viaggio .vcover .vtx{left:max(16px,50% - 304px)}.viaggio .vcover:has(~.colonne) .vtx{left:max(16px,50% - 524px)}
-  .anteprima main:has(.colonne){max-width:1080px}.anteprima:has(.colonne) :is(.ptx,.indietro){left:max(20px,calc(50vw - 524px))}
+  .anteprima main:has(.colonne){max-width:1080px}.anteprima:has(.colonne) :is(.ptx,.indietro){left:max(20px,calc(50vw - 524px))}.anteprima:has(.colonne) .grande>.cuore{right:max(20px,calc(50vw - 524px))}
   .colonne{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-items:start}.colonne>div>:first-child{margin-top:16px}
   /* Prima di creare il viaggio il modulo con la data scende insieme ai giorni e si ferma quando se ne vede il fondo, con il bottone */
   .colonne:has(>.fianco){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.fianco{position:sticky;bottom:0;align-self:end}.colonne:has([data-parti]) [data-date]{display:none}.btn.wide+.manda{margin-top:0}

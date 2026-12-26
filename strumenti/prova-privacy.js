@@ -170,16 +170,28 @@ const server = http.createServer((q, r) => {
     await chiudi();
   }
 
+  // Scegliere insieme: due telefoni si mandano viaggi e nomi solo nei messaggi, dopo il # del link. Un link aperto non salva niente da solo
+  async function insieme() {
+    const pronto = t => t.p.addInitScript(() => { window.mandati = []; navigator.share = async x => { mandati.push(x.text); }; }), ultimo = t => t.p.evaluate(() => mandati.at(-1)), a = await telefono(), b = await telefono(); await pronto(a); await pronto(b);
+    await a.p.goto(U + '#mete-islanda'); await a.p.locator('.prop .cuore').first().click(); await a.p.locator('.toast a').click(); await a.p.locator('[data-elenco]').click(); const elenco = (await ultimo(a)).split('\n').at(-1);
+    await b.p.goto(elenco); await b.p.locator('.voce').waitFor(); const vuoto = !/da-parte|voti|nome/.test(Object.keys(await b.p.evaluate(() => ({ ...localStorage }))).join()); await b.p.locator('.voce .cuore').click(); await b.p.locator('[name=nome]').fill('Segreta Rossi'); await b.p.locator('[data-scelta] [type=submit]').click(); const scelta = (await ultimo(b)).split('\n').at(-1);
+    await a.p.goto(scelta); await a.p.locator('[data-aggiungi]').waitFor(); const prima = !(await a.resta())['crea-viaggi:voti']; await a.p.locator('[data-aggiungi]').click(); await a.p.locator('.voti').waitFor(); const dopo = SEGRETI.test((await a.resta())['crea-viaggi:voti']);
+    prova('Scegliere insieme: un link aperto non salva niente finché non lo si dice', vuoto && prima && dopo, [vuoto, prima, dopo]);
+    const nudo = s => s.split('#')[0], usciti = [...a.usciti, ...b.usciti].filter(x => !SERVIZI[x.host] || SEGRETI.test(x.url + x.corpo) || /is-/.test(x.url)); prova('  i viaggi e il nome stanno dopo il #, e non escono da soli', nudo(elenco) === U && nudo(scelta) === U && SEGRETI.test(scelta) && !usciti.length && !chiesti.some(x => SEGRETI.test(x) || /scegli-|voto-/.test(x)) && !a.errori.length && !b.errori.length, [elenco, scelta, usciti, a.errori, b.errori]);
+    await a.chiudi(); await b.chiudi();
+  }
+
   // La pagina: racconta tutti i servizi e i link di qui sopra
   async function pagina() {
     const { p, usciti, errori, chiudi } = await telefono(); await p.goto(U + '?privacy'); await p.locator('.privacy').waitFor(); const t = await p.locator('.privacy').innerText();
     const mancano = [...Object.values(SERVIZI), ...Object.values(LINK)].filter(n => !t.includes(n)); prova('La pagina della privacy nomina ogni servizio e ogni sito', !mancano.length && !/undefined|null|\$\{/.test(t), mancano);
     prova('  e dice che cosa c\'è nel PDF e nel calendario', /PDF contiene[^.]*in quanti siete, da dove partite e gli orari dei voli/.test(t) && /calendario contiene[^.]*orari dei voli, ma non il link/.test(t));
+    prova('  e dice dove stanno i viaggi messi da parte e le risposte degli amici', /metti da parte con il cuore[^.]*\. Con «Manda l'elenco»[^.]*noi non li riceviamo\. Restano sul telefono anche il nome che hai scritto e le risposte degli amici/.test(t));
     prova('  e aprirla non chiama nessuno', !usciti.length && !errori.length, [usciti, errori]);
     await chiudi();
   }
 
-  const lavori = [giro, cancellato(false), cancellato(true), niente, chiaveTardi, ricordo, pagina];
+  const lavori = [giro, cancellato(false), cancellato(true), niente, chiaveTardi, ricordo, insieme, pagina];
   await Promise.all(lavori.map(f => f().catch(e => prova((f.name || 'cancellato') + ': si è fermata', false, e.message.slice(0, 600)))));
   await browser.close(); server.close();
   console.log(`\n${ok} prove su ${ok + ko} superate`);

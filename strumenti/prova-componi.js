@@ -440,7 +440,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
 
   // Ogni funzione chiamata esiste. Una spostata in un altro file (con(), il 24 dicembre 2026) rompeva la prima pagina solo a chi aveva già un viaggio
   const note = new Set(`if for while switch catch return typeof await function async super import of in new void delete throw else do yield case
-    addEventListener removeEventListener matchMedia prompt scrollTo scrollBy requestAnimationFrame cancelAnimationFrame requestIdleCallback getComputedStyle require temaGet temaSet temaDark temaIcon creaPDF creaRicordo
+    addEventListener removeEventListener matchMedia prompt confirm scrollTo scrollBy requestAnimationFrame cancelAnimationFrame requestIdleCallback getComputedStyle require temaGet temaSet temaDark temaIcon creaPDF creaRicordo
     not var min calc rgba rotate scale saturate contrast translate translateX translateY translateZ perspective rotateX rotateY rotateZ`.split(/\s+/)), orfane = [];
   for (const f of nostri) {
     const x = testo(f).replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
