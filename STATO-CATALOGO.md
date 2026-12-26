@@ -1781,8 +1781,10 @@ Both KEF - KEF, `vehicle` "public". 10 new places, 3 links (`is-bus-aeroporto`, 
 **Why these.** The boat runs 8 times a day in summer and the bus meets it. Left out after reading the timetables: bus 52 to Vík, Skaftafell and Höfn (4 days a week, one ride), bus 57 to Akureyri (6 h 35), Reykjadalur (the stop is an hour on foot from the start of the path), the highland bus (31,800 ISK).
 
 **Tests that say NO, to decide in the lead chat.** `prova-voli` has 4 NO with `^is`, 3 in the other parts, all on `is-reykjavik-senza-auto`:
-- *The way back from a tour with `pickup`.* `voli.js` and `componi.js` count no road between the block and its base, both ways. `prova-voli.js` line 65 does so only on the way out, and wants at most 60 minutes on the way back. It was never seen because the only other far tour is at 47 minutes. With the pair looked up both ways in a copy of the test, 216 of 217 pass. The test file was not touched.
+- *The way back from a tour with `pickup`.* `voli.js` and `componi.js` count no road between the block and its base, both ways. `prova-voli.js` line 65 does so only on the way out, and wants at most 60 minutes on the way back. It was never seen because the only other far tour is at 47 minutes. With the pair looked up both ways in a copy of the test, these three go away. The test file was not touched.
 - *Take-off at 05:00.* The tour of day 4 ends at 16:30, and there are not 9 hours of rest before the bus. The app says that the trip does not work at that hour. It is true. With the city on day 4 and the Golden Circle on day 2 the take-off is fine, but a landing at 01:30 is not: worse, 30 cases and not 20.
+
+**Tests, 26 December 2026, with main (Egypt) inside:** `build.ps1` refuses nothing; `prova-abbina` 35, `-componi` 244, `-costi` 23, `-spese` 40, `-google` 34, `-privacy` 42, `-vecchi` 4, `-scambi` 28, `-pagine` 100, `-trasloco` 28, all green; `prova-voli` in five parts, only the NO above. In the copy with the pair looked up both ways, `'^is'` gives 219 of 220. Both trips opened at 390 x 844, every day open (May and September; June and August): no page errors, nothing wider than the screen. Not looked at: the live map, a real phone.
 
 **Uncertain.**
 - Summer 2027 buses are not out. Hours read: winter 2026-27, and summer 2026. The boat at 12:00 out and at 09:00 back fits both. No `at` and no `runs` on that bus.
