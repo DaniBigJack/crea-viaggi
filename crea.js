@@ -140,6 +140,7 @@ function avvisi(o) {
   const L = [], n = o.route.days.length;
   if (o.scarto) L.push(`Dura ${n} giorni, ${['', 'uno', 'due', 'tre'][Math.abs(o.scarto)] || Math.abs(o.scarto)} ${o.scarto > 0 ? 'in più' : 'in meno'} di quelli che hai chiesto.`);
   if (o.dClima) L.push(`Il clima è ${CLIMA[o.clima].toLowerCase()}, non ${CLIMA[r.clima].toLowerCase()}: ${A.aMese(o.mese)} la massima media è ${gradi(o.tmax)}.`);
+  else if (o.moltoCaldo) L.push(`${maiu(A.aMese(o.mese))} fa molto caldo.`);
   // "Circa 80 €" con un budget fino a 80 €: è il resto, senza prezzo, che lo porta oltre
   if (o.dBudget > 0) L.push(o.costo && o.alGiorno <= R().budget_day_eur[r.budget] ? 'È al limite del budget che hai scelto, e qualcosa non ha ancora un prezzo: può superarlo.' : 'Costa più del budget che hai scelto.');
   if (o.dBudget == null) L.push('Costo al giorno ancora da calcolare: può superare il tuo budget.');

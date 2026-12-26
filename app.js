@@ -1102,7 +1102,7 @@ function reteHTML() {
   const n = SC.length, m = rete.manca?.length, foto = x => x === 1 ? 'una foto' : x + ' foto';
   if (rete.ferma) return '<b>Qui il viaggio non si salva</b><p class="small">Questo browser, o la navigazione privata, non tiene le pagine. Per avere il programma senza rete salva il PDF.</p>';
   if (m == null) return '<p class="small mute">Guardo che cosa c\'è già su questo telefono…</p>';
-  if (!m) return `<b>Pronto senza rete</b><p class="small">Programma, storie, mappa semplice${n ? ` e ${foto(n)}` : ''} sono su questo telefono.</p><p class="small mute">Senza rete mancano solo la mappa interattiva, la musica e il meteo nuovo.</p>`;
+  if (!m) return `<b>Pronto senza rete</b><p class="small">Programma, storie, mappa semplice${n ? ` e ${foto(n)}` : ''} sono su questo telefono.</p><p class="small mute">Senza rete mancano solo la mappa interattiva, la musica, il meteo nuovo e il PDF, se non l\'hai già preparato una volta.</p>`;
   if (rete.lavora) return `<b>Salvo le foto: ${n - m} di ${n}</b><p class="small">Tieni aperto il viaggio ancora un momento.</p>`;
   return `<b>${m === 1 ? 'Manca' : 'Mancano'} ${foto(m)}</b><p class="small">Il programma e le storie ci sono già. Le foto si salvano quando apri il viaggio con la rete.</p>${navigator.onLine ? `<button class="btn sec" type="button" data-act="foto-salva">Salva ${m === 1 ? 'la foto' : `${m} foto (circa ${Math.ceil(m * (Foto.niente ? .23 : .08))} MB)`}</button>` : ''}`;
 }
