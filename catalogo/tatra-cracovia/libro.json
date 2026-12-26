@@ -113,6 +113,18 @@
   "chocholowska": [
    "valle",
    0
+  ],
+  "zattere": [
+   "zattera",
+   0
+  ],
+  "riva-dunajec": [
+   "zattera",
+   1
+  ],
+  "szczawnica": [
+   "paese",
+   0
   ]
  },
  "chapters": {
@@ -270,6 +282,24 @@
    "t": "Il villaggio dei pastori",
    "s": "In fondo alla valle più grande c'è un prato con tante piccole case di legno scuro. Non è un paese: sono le capanne dove i pastori passavano l'estate con le pecore. Il prato prende il nome dal villaggio di Chochołów, che portava qui gli animali già nel Cinquecento.",
    "f": "È il gruppo di vecchie capanne di pastori più grande dei Tatra.",
+   "checked": true
+  },
+  "zattere": {
+   "t": "Al ritorno pensa il fiume",
+   "s": "Ci si siede sulla zattera di legno, e i barcaioli la guidano nella corrente. Poi la roccia si avvicina. A ogni curva sembra che il fiume finisca contro il muro, e ogni volta si apre un passaggio. In un punto stretto, dice la leggenda, il bandito Janosik saltò da una riva all'altra per scappare ai gendarmi.",
+   "f": "La gola fa sette curve, tra pareti alte fino a trecento metri.",
+   "checked": true
+  },
+  "riva-dunajec": {
+   "t": "La stessa acqua, dall'altra parte",
+   "s": "Il giorno prima si guardava la strada dal fiume. Oggi si guarda il fiume dalla strada. Quando passa una zattera si alza la mano, e di solito qualcuno risponde. Poi il bosco torna quieto, e a un certo punto, senza accorgersene, si è in un altro paese.",
+   "f": "Dal paese al confine con la Slovacchia ci sono circa quattro chilometri.",
+   "checked": true
+  },
+  "szczawnica": {
+   "t": "Un bicchiere alla volta",
+   "s": "Il paese è nato due volte: la prima tra i campi, la seconda intorno all'acqua. Nell'Ottocento Józef Szalay credette nelle sorgenti e fece crescere le terme. Oggi si fa ancora la stessa cosa: si prende un bicchiere, si assaggia piano, e si decide se chiederne un altro.",
+   "f": "Le terme diventarono dello Stato nel 1948.",
    "checked": true
   }
  }
