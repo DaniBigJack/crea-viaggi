@@ -190,7 +190,7 @@
    "optional": false,
    "weather": false,
    "text": "La comunità cinese si spostò qui nel 1782, quando il re volle il suo palazzo dove lei abitava. Oggi è un groviglio di vicoli, templi e botteghe. Di sera la via Yaowarat si accende di insegne e i marciapiedi si riempiono di cucine: si cena così, un piatto alla volta.",
-   "open": "any",
+   "open": ["17:00", "20:30"],
    "art": "thmercato",
    "car_free": true,
    "cost_note": "Si paga solo quello che si mangia.",
