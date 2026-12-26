@@ -1,0 +1,296 @@
+{
+  "format": 2,
+  "quiz": [
+    {
+      "q": "Quanti archi hanno le Portas da Cidade?",
+      "o": ["Tre", "Cinque", "Uno"],
+      "a": 0,
+      "x": "Tre, in bianco e nero. Un tempo stavano sul vecchio molo.",
+      "block": "az-ponta-delgada"
+    },
+    {
+      "q": "Che cosa si vede dal belvedere Vista do Rei?",
+      "o": ["Un lago azzurro e uno verde", "Un castello", "Un ghiacciaio"],
+      "a": 0,
+      "x": "I due laghi di Sete Cidades, uno accanto all'altro.",
+      "block": "az-sete-cidades"
+    },
+    {
+      "q": "Chi si fermò a Vista do Rei nel 1901?",
+      "o": ["Un pirata", "Il re Carlo del Portogallo", "Napoleone"],
+      "a": 1,
+      "x": "Il re Carlo, con la regina Amelia: da qui il nome.",
+      "block": "az-sete-cidades"
+    },
+    {
+      "q": "Che cosa vuol dire Lagoa do Fogo?",
+      "o": ["Lago del fuoco", "Lago della nebbia", "Lago del bosco"],
+      "a": 0,
+      "x": "Lago del fuoco: sta dentro un vulcano.",
+      "block": "az-lagoa-fogo"
+    },
+    {
+      "q": "Perché la cascata di Caldeira Velha è color ruggine?",
+      "o": ["Per il ferro dell'acqua", "Per le foglie", "Per la vernice"],
+      "a": 0,
+      "x": "Il ferro colora la roccia, e anche i costumi chiari.",
+      "block": "az-caldeira-velha"
+    },
+    {
+      "q": "Che cosa si coltiva a Gorreana?",
+      "o": ["Il caffè", "Il tè", "Il riso"],
+      "a": 1,
+      "x": "Il tè, dal 1883.",
+      "block": "az-gorreana"
+    },
+    {
+      "q": "Che cosa bolle in mezzo al paese di Furnas?",
+      "o": ["L'acqua del vulcano", "Una pentola gigante", "Il mare"],
+      "a": 0,
+      "x": "L'acqua che il vulcano scalda sotto terra.",
+      "block": "az-furnas-caldeiras"
+    },
+    {
+      "q": "Quanto tempo cuoce il cozido sotto terra?",
+      "o": ["Mezz'ora", "Cinque-sette ore", "Tre giorni"],
+      "a": 1,
+      "x": "Da cinque a sette ore, con il calore del vulcano.",
+      "block": "az-furnas-lago"
+    },
+    {
+      "q": "Di quale fiore ci sono più di 800 tipi a Terra Nostra?",
+      "o": ["Rose", "Camelie", "Tulipani"],
+      "a": 1,
+      "x": "Camelie.",
+      "block": "az-terra-nostra"
+    },
+    {
+      "q": "Quanto è calda la vasca di Terra Nostra?",
+      "o": ["Circa 20 gradi", "Circa 40 gradi", "Circa 60 gradi"],
+      "a": 1,
+      "x": "Circa 40 gradi.",
+      "block": "az-terra-nostra"
+    },
+    {
+      "q": "Che cosa muoveva l'acqua della Ribeira dos Caldeirões?",
+      "o": ["I mulini", "Le navi", "I tram"],
+      "a": 0,
+      "x": "I vecchi mulini, che si vedono ancora.",
+      "block": "az-caldeiroes"
+    },
+    {
+      "q": "Che cosa c'è dentro l'isolotto di Vila Franca?",
+      "o": ["Un cratere pieno di mare", "Una miniera", "Una città romana"],
+      "a": 0,
+      "x": "Un cerchio di acqua di mare: è un piccolo vulcano.",
+      "block": "az-vila-franca"
+    },
+    {
+      "q": "A che cosa servono i muretti di Criação Velha?",
+      "o": ["A proteggere le viti dal vento", "A tenere le pecore", "A segnare i sentieri"],
+      "a": 0,
+      "x": "Proteggono le viti dal vento e dal sale.",
+      "block": "az-criacao-velha"
+    },
+    {
+      "q": "Come si chiamano i due isolotti davanti a Madalena?",
+      "o": ["In piedi e Sdraiato", "Il Re e la Regina", "Grande e Piccolo"],
+      "a": 0,
+      "x": "Em Pé e Deitado: in piedi e sdraiato.",
+      "block": "az-madalena"
+    },
+    {
+      "q": "Quanto è alto il monte Pico?",
+      "o": ["1.351 metri", "2.351 metri", "3.351 metri"],
+      "a": 1,
+      "x": "2.351 metri: è la montagna più alta del Portogallo.",
+      "block": "az-montagna"
+    },
+    {
+      "q": "Come si chiama l'ultimo cono, dentro il cratere del Pico?",
+      "o": ["Piquinho", "Picasso", "Picchio"],
+      "a": 0,
+      "x": "Piquinho, cioè piccolo Pico.",
+      "block": "az-montagna"
+    },
+    {
+      "q": "Che cosa lasciano i marinai sul molo di Horta?",
+      "o": ["Una moneta", "Un dipinto", "Una scarpa"],
+      "a": 1,
+      "x": "Un dipinto, perché porta fortuna.",
+      "block": "az-horta"
+    },
+    {
+      "q": "Che lavoro in più fa il Peter Café Sport?",
+      "o": ["Tiene la posta dei marinai", "Ripara le vele", "Vende francobolli rari"],
+      "a": 0,
+      "x": "Tiene le lettere finché il marinaio arriva.",
+      "block": "az-horta"
+    },
+    {
+      "q": "In che anno il mare davanti a Capelinhos cominciò a bollire?",
+      "o": ["1757", "1857", "1957"],
+      "a": 2,
+      "x": "Il 27 settembre 1957.",
+      "block": "az-capelinhos"
+    },
+    {
+      "q": "Quanto durò l'eruzione di Capelinhos?",
+      "o": ["Tre giorni", "Tredici mesi", "Dieci anni"],
+      "a": 1,
+      "x": "Tredici mesi.",
+      "block": "az-capelinhos"
+    },
+    {
+      "q": "Quale uccello è nella bandiera delle Azzorre?",
+      "o": ["Un astore", "Un gabbiano", "Un pappagallo"],
+      "a": 0,
+      "x": "Un astore, in portoghese açor.",
+      "block": null
+    },
+    {
+      "q": "Di quale Paese fanno parte le Azzorre?",
+      "o": ["Spagna", "Portogallo", "Francia"],
+      "a": 1,
+      "x": "Del Portogallo.",
+      "block": null
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "Quando in Italia è mezzogiorno, alle Azzorre sono le dieci."
+    },
+    {
+      "block": null,
+      "text": "Un uomo dice «obrigado», una donna «obrigada»: vuol dire grazie."
+    },
+    {
+      "block": null,
+      "text": "In inverno il mare ha quasi la stessa temperatura dell'aria: 16-18 gradi."
+    },
+    {
+      "block": "az-ponta-delgada",
+      "text": "Le Portas da Cidade furono spostate nel 1952, quando si costruì il lungomare."
+    },
+    {
+      "block": "az-sete-cidades",
+      "text": "Sete Cidades vuol dire «sette città», ma qui c'è un solo piccolo paese."
+    },
+    {
+      "block": "az-lagoa-fogo",
+      "text": "La Lagoa do Fogo è profonda fino a 30 metri."
+    },
+    {
+      "block": "az-gorreana",
+      "text": "Nel 1878 arrivarono da Macao due esperti cinesi per insegnare a lavorare il tè."
+    },
+    {
+      "block": "az-gorreana",
+      "text": "La fabbrica produce circa 33 tonnellate di tè all'anno."
+    },
+    {
+      "block": "az-terra-nostra",
+      "text": "Il giardino è nato nel 1775, un anno prima degli Stati Uniti."
+    },
+    {
+      "block": "az-nordeste",
+      "text": "Il faro di Arnel, sotto Nordeste, si accese il 26 novembre 1876. La strada che scende ha una pendenza del 35%."
+    },
+    {
+      "block": "az-balene",
+      "text": "Nel mare di Pico i capodogli si vedono in circa sette uscite su dieci."
+    },
+    {
+      "block": "az-criacao-velha",
+      "text": "I recinti di pietra delle vigne si chiamano currais."
+    },
+    {
+      "block": "az-montagna",
+      "text": "Sul Pico possono stare al massimo 160 persone nello stesso momento."
+    },
+    {
+      "block": "az-horta",
+      "text": "Il nome Peter lo inventò un ufficiale inglese: il figlio del padrone gli ricordava il suo."
+    },
+    {
+      "block": "az-capelinhos",
+      "text": "Il museo di Capelinhos è tutto sotto terra: da fuori quasi non si vede."
+    }
+  ],
+  "missions": [
+    {
+      "team": "Contate le mucche fino a cento, poi ricominciate",
+      "block": null,
+      "solo": "Conta le mucche fino a cento, poi ricomincia"
+    },
+    {
+      "team": "Trovate un disegno di barca o di pesce sul selciato bianco e nero",
+      "solo": "Trova un disegno di barca o di pesce sul selciato bianco e nero",
+      "block": "az-ponta-delgada"
+    },
+    {
+      "team": "Fate una foto con tutti e due i laghi",
+      "solo": "Fai una foto con tutti e due i laghi",
+      "block": "az-sete-cidades"
+    },
+    {
+      "team": "Assaggiate il tè verde e quello nero: votate il migliore",
+      "solo": "Assaggia il tè verde e quello nero e scegli",
+      "block": "az-gorreana"
+    },
+    {
+      "team": "Annusate: chi trova per primo l'odore di zolfo?",
+      "solo": "Trova il punto dove l'odore di zolfo è più forte",
+      "block": "az-furnas-caldeiras"
+    },
+    {
+      "team": "Foto di gruppo con l'acqua arancione fino al collo",
+      "solo": "Una foto con l'acqua arancione fino al collo",
+      "block": "az-terra-nostra"
+    },
+    {
+      "team": "Trovate il mulino rosso e fate la foto con il Pico dietro",
+      "solo": "Trova il mulino rosso e fai una foto",
+      "block": "az-criacao-velha"
+    },
+    {
+      "team": "Sul molo trovate un dipinto dell'Italia",
+      "solo": "Sul molo trova un dipinto dell'Italia",
+      "block": "az-horta"
+    },
+    {
+      "team": "Portate a casa una storia raccontata da un marinaio",
+      "solo": "Chiedi a un marinaio da dove arriva",
+      "block": "az-horta"
+    },
+    {
+      "team": "Camminate cinque minuti in silenzio sulla cenere",
+      "solo": "Cammina cinque minuti in silenzio sulla cenere",
+      "block": "az-capelinhos"
+    },
+    {
+      "team": "L'ultima foto prima del volo: il cielo delle Azzorre",
+      "solo": "L'ultima foto prima del volo: il cielo delle Azzorre",
+      "block": null
+    }
+  ],
+  "bingo": [
+    "Una mucca in riva al mare",
+    "Un arcobaleno",
+    "Quattro stagioni in un giorno",
+    "Ortensie sul bordo della strada",
+    "Un muretto di lava nera",
+    "Un lago dentro un vulcano",
+    "Una chiesa bianca e nera",
+    "Un pescatore",
+    "Un ananas delle Azzorre",
+    "Formaggio dell'isola",
+    "Un gatto al porto",
+    "Nebbia che si apre",
+    "Una fontana",
+    "Un faro",
+    "Una barca a vela",
+    "Qualcuno che saluta con «bom dia»"
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "format": 2,
+  "routes": [
+    {
+      "id": "az-sao-miguel-cinque",
+      "name": "I laghi e le acque calde",
+      "text": "Una casa sola a Ponta Delgada e quattro giorni di vulcani tranquilli: il lago azzurro e quello verde, il bagno tra le felci, il paese che fuma e le piantagioni di tè. Si cammina poco e si guida meno di due ore al giorno.",
+      "photo": "sete-cidades",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "car",
+      "airport": "PDL",
+      "budget_day_eur": null,
+      "car_extra": {
+        "eur": 0,
+        "sources": ["https://azoresgetaways.com/en-eu/destination/azores/sao-miguel/driving-sao-miguel", "https://www.visitpontadelgada.pt/getting-here/land/percurso/parking"],
+        "checked_at": "2026-12-26"
+      },
+      "budget_note": "Prezzi letti a dicembre 2026. Auto e alloggi d'estate possono costare di più: si prenotano presto.",
+      "days": [
+        {
+          "title": "Arrivo a Ponta Delgada",
+          "art": "portecitta",
+          "base": "ponta-delgada",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "az-ponta-delgada",
+              "at": "17:30"
+            }
+          ],
+          "plan_b": "Chi arriva tardi va subito a dormire: il centro è piccolo e si vede un'altra sera."
+        },
+        {
+          "title": "Sete Cidades, due laghi nel vulcano",
+          "art": "duelaghi",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-sete-cidades",
+              "at": "10:00"
+            }
+          ],
+          "waiting": ["az-mosteiros", "az-ferraria"],
+          "plan_b": "Con le nuvole basse si aspetta in paese, sulla riva: spesso il cielo si apre. Se resta tutto coperto si scambia questo giorno con il prossimo più sereno."
+        },
+        {
+          "title": "Furnas, il paese che fuma",
+          "art": "fumarole",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-furnas-caldeiras",
+              "at": "11:15"
+            },
+            {
+              "block": "az-terra-nostra",
+              "at": "13:30"
+            }
+          ],
+          "plan_b": "Con la pioggia Furnas è bella lo stesso: nella vasca calda si sta bene anche sotto l'acqua. Se il belvedere è nella nebbia si riprova al ritorno."
+        },
+        {
+          "title": "Il lago del fuoco, il bagno e il tè",
+          "art": "lagofuoco",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-caldeira-velha",
+              "at": "11:30"
+            },
+            {
+              "block": "az-gorreana",
+              "at": "14:30"
+            }
+          ],
+          "plan_b": "Se in alto c'è nebbia si comincia dal bagno di Caldeira Velha e si riprova dopo. Quando la strada è chiusa alle auto si sale con la navetta, che ferma ai belvedere."
+        },
+        {
+          "title": "Ultima passeggiata e volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "az-sao-miguel-calma",
+      "name": "São Miguel con calma",
+      "text": "Un'isola sola, due case: prima la città e i laghi, poi tre notti a Furnas, tra vasche calde e boschi. C'è il tempo di camminare intorno al lago, di arrivare fino a Nordeste, in fondo all'isola, e di aspettare che il cielo si apra.",
+      "photo": "furnas-lago",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "car",
+      "airport": "PDL",
+      "budget_day_eur": null,
+      "car_extra": {
+        "eur": 0,
+        "sources": ["https://azoresgetaways.com/en-eu/destination/azores/sao-miguel/driving-sao-miguel", "https://www.visitpontadelgada.pt/getting-here/land/percurso/parking"],
+        "checked_at": "2026-12-26"
+      },
+      "budget_note": "Prezzi letti a dicembre 2026. Auto e alloggi d'estate possono costare di più: si prenotano presto.",
+      "days": [
+        {
+          "title": "Arrivo a Ponta Delgada",
+          "art": "portecitta",
+          "base": "ponta-delgada",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "az-ponta-delgada",
+              "at": "17:30"
+            }
+          ],
+          "plan_b": "Chi arriva tardi va subito a dormire: il centro è piccolo e si vede un'altra sera."
+        },
+        {
+          "title": "Sete Cidades, due laghi nel vulcano",
+          "art": "duelaghi",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-sete-cidades",
+              "at": "10:00"
+            }
+          ],
+          "waiting": ["az-mosteiros", "az-ferraria"],
+          "plan_b": "Con le nuvole basse si aspetta in paese, sulla riva: spesso il cielo si apre. Se resta tutto coperto si scambia questo giorno con il prossimo più sereno."
+        },
+        {
+          "title": "Il lago del fuoco e il bagno nel bosco",
+          "art": "lagofuoco",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-caldeira-velha",
+              "at": "11:30"
+            }
+          ],
+          "plan_b": "Se in alto c'è nebbia si comincia dal bagno di Caldeira Velha e si riprova dopo. Quando la strada è chiusa alle auto si sale con la navetta, che ferma ai belvedere."
+        },
+        {
+          "title": "La costa del tè, fino a Furnas",
+          "art": "te",
+          "base": "furnas",
+          "stops": [
+            {
+              "block": "az-gorreana",
+              "at": "10:30"
+            },
+            {
+              "block": "az-furnas-caldeiras",
+              "at": "16:00"
+            }
+          ],
+          "plan_b": "Con la pioggia si resta di più in fabbrica, dove il tè si assaggia, e si arriva a Furnas in tempo per una vasca calda."
+        },
+        {
+          "title": "Il lago, il cozido e la grande vasca",
+          "art": "fumarole",
+          "base": "furnas",
+          "stops": [
+            {
+              "block": "az-furnas-lago",
+              "at": "09:30"
+            },
+            {
+              "block": "az-terra-nostra",
+              "at": "14:00"
+            }
+          ],
+          "plan_b": "Se piove forte si accorcia il giro del lago e si va prima a Terra Nostra: nella vasca calda la pioggia non dà fastidio."
+        },
+        {
+          "title": "Nordeste, l'angolo più lontano",
+          "art": "ortensie",
+          "base": "furnas",
+          "stops": [
+            {
+              "block": "az-caldeiroes",
+              "at": "10:00"
+            },
+            {
+              "block": "az-nordeste",
+              "at": "12:00"
+            }
+          ],
+          "waiting": ["az-arnel"],
+          "plan_b": "Con la nebbia sulla costa si torna prima e si resta a Furnas: le vasche di Dona Beija sono aperte fino a tardi."
+        },
+        {
+          "title": "Dall'alto della valle al mare",
+          "art": "ortensie",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-vila-franca",
+              "at": "11:45"
+            }
+          ],
+          "plan_b": "Con il mare mosso l'isolotto si guarda dalla scalinata sopra il paese. Con la pioggia si torna prima a Ponta Delgada."
+        },
+        {
+          "title": "In mare a cercare le balene",
+          "art": "balena",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-balene",
+              "at": "09:00"
+            }
+          ],
+          "plan_b": "Con il mare mosso l'uscita si annulla: si resta tra il porto e i vicoli di Ponta Delgada, o si torna al lago che era nella nebbia. D'inverno le barche escono poco: è un giorno libero."
+        },
+        {
+          "title": "Ultima passeggiata e volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "az-tre-isole",
+      "name": "Laghi, vigne e marinai",
+      "text": "Tre isole diverse: São Miguel con i laghi e le acque calde, Pico con le vigne nella lava sotto la montagna, Faial con il porto dei marinai e l'ultimo vulcano. Un volo breve e una nave le uniscono, e si riparte da Horta senza tornare indietro.",
+      "photo": "horta",
+      "months": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "car",
+      "airport": "PDL",
+      "airport_out": "HOR",
+      "budget_day_eur": null,
+      "car_extra": {
+        "eur": 0,
+        "sources": ["https://azoresgetaways.com/en-eu/destination/azores/sao-miguel/driving-sao-miguel", "https://www.visitpontadelgada.pt/getting-here/land/percurso/parking"],
+        "checked_at": "2026-12-26"
+      },
+      "budget_note": "Prezzi letti a dicembre 2026. Auto e alloggi d'estate possono costare di più: si prenotano presto.",
+      "days": [
+        {
+          "title": "Arrivo a Ponta Delgada",
+          "art": "portecitta",
+          "base": "ponta-delgada",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "az-ponta-delgada",
+              "at": "17:30"
+            }
+          ],
+          "plan_b": "Chi arriva tardi va subito a dormire: il centro è piccolo e si vede un'altra sera."
+        },
+        {
+          "title": "Sete Cidades, due laghi nel vulcano",
+          "art": "duelaghi",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-sete-cidades",
+              "at": "10:00"
+            }
+          ],
+          "waiting": ["az-mosteiros", "az-ferraria"],
+          "plan_b": "Con le nuvole basse si aspetta in paese, sulla riva: spesso il cielo si apre. Se resta tutto coperto si scambia questo giorno con il prossimo più sereno."
+        },
+        {
+          "title": "Furnas, il paese che fuma",
+          "art": "fumarole",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-furnas-caldeiras",
+              "at": "11:15"
+            },
+            {
+              "block": "az-terra-nostra",
+              "at": "13:30"
+            }
+          ],
+          "plan_b": "Con la pioggia Furnas è bella lo stesso: nella vasca calda si sta bene anche sotto l'acqua. Se il belvedere è nella nebbia si riprova al ritorno."
+        },
+        {
+          "title": "Il lago del fuoco, il bagno e il tè",
+          "art": "lagofuoco",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-caldeira-velha",
+              "at": "11:30"
+            },
+            {
+              "block": "az-gorreana",
+              "at": "14:30"
+            }
+          ],
+          "plan_b": "Se in alto c'è nebbia si comincia dal bagno di Caldeira Velha e si riprova dopo. Quando la strada è chiusa alle auto si sale con la navetta, che ferma ai belvedere."
+        },
+        {
+          "title": "In volo verso Pico",
+          "art": "vigne",
+          "base": "madalena",
+          "kind": "transfer",
+          "stops": [
+            {
+              "link": "az-volo-sao-miguel-pico",
+              "at": "10:00",
+              "new_car": true
+            },
+            {
+              "block": "az-madalena",
+              "at": "16:00"
+            }
+          ],
+          "plan_b": "Se il volo è spostato si resta a Ponta Delgada, tra il porto e i vicoli: per questo oggi non c'è altro. Si avvisa l'albergo di Pico."
+        },
+        {
+          "title": "Le vigne nate nella lava",
+          "art": "vigne",
+          "base": "madalena",
+          "stops": [
+            {
+              "block": "az-criacao-velha",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Con la pioggia si va prima nelle cantine e nel museo del vino di Madalena, e si cammina quando smette."
+        },
+        {
+          "title": "I laghi alti sotto la montagna",
+          "art": "montepico",
+          "base": "madalena",
+          "stops": [
+            {
+              "block": "az-altopiano",
+              "at": "10:00"
+            }
+          ],
+          "waiting": ["az-lajes-balene"],
+          "plan_b": "Con le nuvole basse si resta sulla costa: le piscine naturali e le cantine di Madalena, oppure il giro dell'isola sulla strada bassa."
+        },
+        {
+          "title": "In nave a Horta",
+          "art": "marinahorta",
+          "base": "horta",
+          "stops": [
+            {
+              "link": "az-nave-pico-faial",
+              "at": "11:30",
+              "new_car": true
+            },
+            {
+              "block": "az-horta",
+              "at": "14:30"
+            }
+          ],
+          "plan_b": "Se la nave si ferma per il vento si resta a Madalena e si parte con la corsa dopo, o la mattina seguente. Si chiama Atlânticoline prima di uscire: +351 292 242 000."
+        },
+        {
+          "title": "Capelinhos, l'ultima terra nata",
+          "art": "capelinhos",
+          "base": "horta",
+          "stops": [
+            {
+              "block": "az-capelinhos",
+              "at": "10:00"
+            }
+          ],
+          "waiting": ["az-caldeira-faial", "az-varadouro"],
+          "plan_b": "Con vento molto forte si visita solo il museo, che è sotto terra. Da novembre a marzo la domenica e il lunedì il museo è chiuso, ma fuori si cammina lo stesso."
+        },
+        {
+          "title": "Un ultimo sguardo al Pico e volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "az-pico-faial",
+      "name": "Pico e Faial, le isole del vulcano",
+      "text": "Una settimana lontano dalle strade più battute: il porto dei marinai, la terra grigia nata dal mare, le vigne tra i muretti neri e i laghi alti sotto la montagna. Si arriva a Horta e si riparte da Pico: per i voli si passa da Lisbona o da Ponta Delgada.",
+      "photo": "criacao-velha",
+      "months": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "difficulty": 2,
+      "wild": 5,
+      "vehicle": "car",
+      "airport": "HOR",
+      "airport_out": "PIX",
+      "budget_day_eur": null,
+      "car_extra": {
+        "eur": 0,
+        "sources": ["https://azoresgetaways.com/en-eu/destination/azores/sao-miguel/driving-sao-miguel", "https://www.visitpontadelgada.pt/getting-here/land/percurso/parking"],
+        "checked_at": "2026-12-26"
+      },
+      "budget_note": "Prezzi letti a dicembre 2026. Auto e alloggi d'estate possono costare di più: si prenotano presto.",
+      "climate": {
+        "base": "horta",
+        "tmax_c": [16.9, 16.7, 16.9, 17.8, 19.2, 21.6, 24.4, 25.8, 24.6, 21.9, 19.3, 17.8],
+        "tmin_c": [12.9, 12.2, 12.5, 13.1, 14.4, 16.6, 19.0, 20.2, 19.4, 17.2, 15.1, 13.6],
+        "years": "1991–2020",
+        "sources": ["https://www.ipma.pt/bin/file.data/climate-normal/cn_91-20_HORTA_OBSERVATORIO.pdf"],
+        "checked_at": "2026-12-26"
+      },
+      "days": [
+        {
+          "title": "Arrivo a Horta",
+          "art": "marinahorta",
+          "base": "horta",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "az-horta",
+              "at": "17:00"
+            }
+          ],
+          "plan_b": "Chi arriva tardi va subito a dormire: il molo si vede anche domani."
+        },
+        {
+          "title": "Capelinhos, l'ultima terra nata",
+          "art": "capelinhos",
+          "base": "horta",
+          "stops": [
+            {
+              "block": "az-capelinhos",
+              "at": "10:30"
+            }
+          ],
+          "waiting": ["az-caldeira-faial", "az-varadouro"],
+          "plan_b": "Con vento molto forte si visita solo il museo, che è sotto terra. Da novembre a marzo la domenica e il lunedì il museo è chiuso, ma fuori si cammina lo stesso."
+        },
+        {
+          "title": "La baia di Porto Pim",
+          "art": "marinahorta",
+          "base": "horta",
+          "stops": [
+            {
+              "block": "az-porto-pim",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Con la pioggia si resta in città, tra i caffè del porto e il museo dei balenieri."
+        },
+        {
+          "title": "In nave a Pico",
+          "art": "vigne",
+          "base": "madalena",
+          "stops": [
+            {
+              "link": "az-nave-pico-faial",
+              "at": "10:45",
+              "back": true,
+              "new_car": true
+            },
+            {
+              "block": "az-madalena",
+              "at": "14:30"
+            }
+          ],
+          "plan_b": "Se la nave si ferma per il vento si resta a Horta e si parte con la corsa dopo, o la mattina seguente. Si chiama Atlânticoline prima di uscire: +351 292 242 000."
+        },
+        {
+          "title": "Le vigne nate nella lava",
+          "art": "vigne",
+          "base": "madalena",
+          "stops": [
+            {
+              "block": "az-criacao-velha",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Con la pioggia si va prima nelle cantine e nel museo del vino di Madalena, e si cammina quando smette."
+        },
+        {
+          "title": "I laghi alti sotto la montagna",
+          "art": "montepico",
+          "base": "madalena",
+          "stops": [
+            {
+              "block": "az-altopiano",
+              "at": "10:00"
+            }
+          ],
+          "waiting": ["az-lajes-balene"],
+          "plan_b": "Con le nuvole basse si resta sulla costa: le piscine naturali e le cantine di Madalena, oppure il giro dell'isola sulla strada bassa."
+        },
+        {
+          "title": "Un ultimo sguardo al Pico e volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    },
+    {
+      "id": "az-grande-traversata",
+      "name": "Dai laghi alla cima del Pico",
+      "text": "Quasi due settimane, da est a ovest: i crateri di São Miguel, tre notti tra le acque calde di Furnas, poi Pico, con un giorno per la montagna più alta del Portogallo, e Faial. Chi non sale in cima ha comunque una giornata bella, più in basso.",
+      "photo": "montagna",
+      "months": [4, 5, 6, 7, 8, 9, 10],
+      "difficulty": 3,
+      "wild": 4,
+      "vehicle": "car",
+      "airport": "PDL",
+      "airport_out": "HOR",
+      "budget_day_eur": null,
+      "car_extra": {
+        "eur": 0,
+        "sources": ["https://azoresgetaways.com/en-eu/destination/azores/sao-miguel/driving-sao-miguel", "https://www.visitpontadelgada.pt/getting-here/land/percurso/parking"],
+        "checked_at": "2026-12-26"
+      },
+      "budget_note": "Prezzi letti a dicembre 2026. Auto e alloggi d'estate possono costare di più: si prenotano presto.",
+      "days": [
+        {
+          "title": "Arrivo a Ponta Delgada",
+          "art": "portecitta",
+          "base": "ponta-delgada",
+          "kind": "arrival",
+          "stops": [
+            {
+              "block": "az-ponta-delgada",
+              "at": "17:30"
+            }
+          ],
+          "plan_b": "Chi arriva tardi va subito a dormire: il centro è piccolo e si vede un'altra sera."
+        },
+        {
+          "title": "Sete Cidades, due laghi nel vulcano",
+          "art": "duelaghi",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-sete-cidades",
+              "at": "10:00"
+            }
+          ],
+          "waiting": ["az-mosteiros", "az-ferraria"],
+          "plan_b": "Con le nuvole basse si aspetta in paese, sulla riva: spesso il cielo si apre. Se resta tutto coperto si scambia questo giorno con il prossimo più sereno."
+        },
+        {
+          "title": "Il lago del fuoco, il bagno, e Furnas",
+          "art": "lagofuoco",
+          "base": "furnas",
+          "stops": [
+            {
+              "block": "az-caldeira-velha",
+              "at": "11:30"
+            },
+            {
+              "block": "az-furnas-caldeiras",
+              "at": "16:30"
+            }
+          ],
+          "plan_b": "Se in alto c'è nebbia si comincia dal bagno di Caldeira Velha e si riprova dopo. Quando la strada è chiusa alle auto si sale con la navetta, che ferma ai belvedere."
+        },
+        {
+          "title": "Il lago, il cozido e la grande vasca",
+          "art": "fumarole",
+          "base": "furnas",
+          "stops": [
+            {
+              "block": "az-furnas-lago",
+              "at": "09:30"
+            },
+            {
+              "block": "az-terra-nostra",
+              "at": "14:00"
+            }
+          ],
+          "plan_b": "Se piove forte si accorcia il giro del lago e si va prima a Terra Nostra: nella vasca calda la pioggia non dà fastidio."
+        },
+        {
+          "title": "Nordeste, l'angolo più lontano",
+          "art": "ortensie",
+          "base": "furnas",
+          "stops": [
+            {
+              "block": "az-caldeiroes",
+              "at": "10:00"
+            },
+            {
+              "block": "az-nordeste",
+              "at": "12:00"
+            }
+          ],
+          "waiting": ["az-arnel"],
+          "plan_b": "Con la nebbia sulla costa si torna prima e si resta a Furnas: le vasche di Dona Beija sono aperte fino a tardi."
+        },
+        {
+          "title": "La costa del tè e ritorno in città",
+          "art": "te",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "block": "az-gorreana",
+              "at": "10:30"
+            },
+            {
+              "block": "az-vila-franca",
+              "at": "13:30"
+            }
+          ],
+          "plan_b": "Con la pioggia si resta di più in fabbrica, dove il tè si assaggia, e si torna presto a Ponta Delgada."
+        },
+        {
+          "title": "In volo verso Pico",
+          "art": "vigne",
+          "base": "madalena",
+          "kind": "transfer",
+          "stops": [
+            {
+              "link": "az-volo-sao-miguel-pico",
+              "at": "10:00",
+              "new_car": true
+            },
+            {
+              "block": "az-madalena",
+              "at": "16:00"
+            }
+          ],
+          "plan_b": "Se il volo è spostato si resta a Ponta Delgada, tra il porto e i vicoli: per questo oggi non c'è altro. Si avvisa l'albergo di Pico."
+        },
+        {
+          "title": "Le vigne nate nella lava",
+          "art": "vigne",
+          "base": "madalena",
+          "stops": [
+            {
+              "block": "az-criacao-velha",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Se il tempo è perfetto e domani peggiora, si scambia con il giorno della montagna."
+        },
+        {
+          "title": "La cima del monte Pico",
+          "art": "montepico",
+          "base": "madalena",
+          "stops": [
+            {
+              "block": "az-montagna",
+              "at": "07:30"
+            }
+          ],
+          "plan_b": "Con vento, pioggia o nebbia non si sale: si scambia con il giorno prima o quello dopo, se la prenotazione si può spostare. Altrimenti si va in auto fino alla Casa da Montanha, oppure lungo la costa."
+        },
+        {
+          "title": "I laghi alti sotto la montagna",
+          "art": "montepico",
+          "base": "madalena",
+          "stops": [
+            {
+              "block": "az-altopiano",
+              "at": "10:30"
+            }
+          ],
+          "waiting": ["az-lajes-balene"],
+          "plan_b": "Con le nuvole basse si resta sulla costa: le piscine naturali e le cantine di Madalena, oppure il giro dell'isola sulla strada bassa."
+        },
+        {
+          "title": "In nave a Horta",
+          "art": "marinahorta",
+          "base": "horta",
+          "stops": [
+            {
+              "link": "az-nave-pico-faial",
+              "at": "11:30",
+              "new_car": true
+            },
+            {
+              "block": "az-horta",
+              "at": "14:30"
+            }
+          ],
+          "plan_b": "Se la nave si ferma per il vento si resta a Madalena e si parte con la corsa dopo, o la mattina seguente. Si chiama Atlânticoline prima di uscire: +351 292 242 000."
+        },
+        {
+          "title": "Capelinhos, l'ultima terra nata",
+          "art": "capelinhos",
+          "base": "horta",
+          "stops": [
+            {
+              "block": "az-capelinhos",
+              "at": "10:00"
+            }
+          ],
+          "waiting": ["az-caldeira-faial", "az-varadouro"],
+          "plan_b": "Con vento molto forte si visita solo il museo, che è sotto terra. Da novembre a marzo la domenica e il lunedì il museo è chiuso, ma fuori si cammina lo stesso."
+        },
+        {
+          "title": "Un ultimo sguardo al Pico e volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": []
+        }
+      ]
+    }
+  ]
+}

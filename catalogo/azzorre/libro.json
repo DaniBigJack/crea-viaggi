@@ -1,0 +1,139 @@
+{
+  "format": 2,
+  "style": "hr",
+  "cover": ["Il libro delle isole", "Leggende e curiosità delle Azzorre, un capitolo per luogo."],
+  "animal": {
+    "k": "aquila",
+    "testo": "Sul retro del libro, un rapace: le Azzorre portano il nome dell'astore, açor in portoghese. Ma qui gli astori non ci sono mai stati: i primi marinai avevano visto delle poiane."
+  },
+  "plates": {
+    "ponta-delgada": ["portecitta", 0],
+    "sete-cidades": ["duelaghi", 0],
+    "caldeira-velha": ["poltecalda", 0],
+    "gorreana": ["te", 0],
+    "furnas-caldeiras": ["fumarole", 0],
+    "furnas-lago": ["fumarole", 1],
+    "terra-nostra": ["poltecalda", 1],
+    "caldeiroes": ["poltecalda", 2],
+    "nordeste": ["ortensie", 0],
+    "vila-franca": ["ortensie", 1],
+    "balene": ["balena", 0],
+    "madalena": ["vigne", 0],
+    "criacao-velha": ["vigne", 1],
+    "altopiano": ["montepico", 0],
+    "montagna": ["montepico", 1],
+    "horta": ["marinahorta", 0],
+    "porto-pim": ["marinahorta", 1],
+    "capelinhos": ["capelinhos", 0]
+  },
+  "chapters": {
+    "ponta-delgada": {
+      "t": "La porta che ha camminato",
+      "s": "Nel 1783 chi arrivava dal mare entrava in città da qui: tre archi sul vecchio molo, con lo stemma del re su quello in mezzo. Poi si costruì il lungomare e la porta non aveva più il mare davanti. Nel 1952 la spostarono pietra per pietra nella piazza dove sta oggi.",
+      "f": "Dal 1953 è un monumento protetto.",
+      "checked": true
+    },
+    "sete-cidades": {
+      "t": "Due laghi",
+      "s": "segnaposto",
+      "f": "segnaposto",
+      "checked": true
+    },
+    "caldeira-velha": {
+      "t": "Il bosco che scalda",
+      "s": "Le felci di Caldeira Velha sono alte come alberi e fanno pensare ai dinosauri. L'acqua arriva già calda: la scalda il vulcano, che qui sotto dorme soltanto. Lungo la strada raccoglie il ferro, e dipinge di rosso la parete della cascata.",
+      "f": "Le persone possono entrare solo a turni, così il bosco resta tranquillo.",
+      "checked": true
+    },
+    "gorreana": {
+      "t": "Due maestri venuti da Macao",
+      "s": "Nell'Ottocento a São Miguel si coltivavano le arance, poi una malattia rovinò gli alberi. Si provò con il tè, ma nessuno sapeva lavorarlo. Nel 1878 arrivarono due esperti da Macao, e insegnarono come si fa. Cinque anni dopo aprì Gorreana: da allora non ha mai smesso.",
+      "f": "Le macchine antiche girano ancora, e si guardano da vicino.",
+      "checked": true
+    },
+    "furnas-caldeiras": {
+      "t": "Il paese che cucina con il vulcano",
+      "s": "A Furnas la terra è calda, e la gente ha imparato a usarla. Nelle pozze bollenti si cuociono le pannocchie, nel terreno vicino al lago si seppelliscono le pentole. Fuori dal percorso, invece, non si va: sotto la crosta l'acqua bolle davvero.",
+      "f": "Il fumo bianco è vapore: si vede meglio quando fa fresco.",
+      "checked": true
+    },
+    "furnas-lago": {
+      "t": "Il pranzo sotto terra",
+      "s": "Carne, salsicce, cavolo, patate: tutto in una pentola, chiusa bene e calata in una buca sulla riva del lago. Sopra si mette la terra, e il vulcano fa il resto, per cinque-sette ore. Ogni ristorante ha la sua buca, segnata con un nome.",
+      "f": "Accanto al lago c'è una cappella a punta, che sembra arrivata dal nord Europa.",
+      "checked": true
+    },
+    "terra-nostra": {
+      "t": "La casa del mercante",
+      "s": "Thomas Hickling era un mercante di Boston. Nel 1775 si fece costruire a Furnas una casa di legno per l'estate, e intorno piantò alberi portati da lontano. La casa è cambiata, il giardino è cresciuto per due secoli e mezzo, e la vasca calda è ancora lì in mezzo.",
+      "f": "Le camelie fioriscono d'inverno: il giardino è bello anche a gennaio.",
+      "checked": true
+    },
+    "caldeiroes": {
+      "t": "I mulini del torrente",
+      "s": "Prima dell'elettricità l'acqua di questo torrente macinava il grano di tutta la zona. I mulini erano uno sotto l'altro, e ognuno usava la stessa acqua che aveva già mosso il primo. Oggi le ruote sono ferme e restano la cascata, i fiori e il rumore dell'acqua.",
+      "f": "Caldeirões vuol dire pentoloni.",
+      "checked": true
+    },
+    "nordeste": {
+      "t": "La decima isola",
+      "s": "Per secoli Nordeste è stata così lontana dal resto di São Miguel che la chiamavano la decima isola: le Azzorre sono nove. Si arrivava solo per strade di montagna o dal mare. Oggi bastano un'ora di auto e un po' di curve, ma il silenzio è rimasto.",
+      "f": "Sotto il paese c'è il faro di Arnel, acceso nel 1876: il primo delle Azzorre.",
+      "checked": true
+    },
+    "vila-franca": {
+      "t": "Il vulcano con la piscina",
+      "s": "Davanti a Vila Franca c'è un isolotto rotondo. È la cima di un vulcano: il mare ha rotto il bordo da una parte ed è entrato. Dentro è rimasto un cerchio di acqua calma, collegato all'oceano da un passaggio stretto.",
+      "f": "Nel 2025 il bagno era vietato, perché l'acqua non era pulita. Nel 2026 l'isolotto ha riaperto.",
+      "checked": true
+    },
+    "balene": {
+      "t": "Dalle lance alle fotografie",
+      "s": "Fino agli anni Ottanta alle Azzorre si cacciavano i capodogli, a remi, con l'arpione. Le vedette stavano nelle torri sulla costa e davano l'allarme. Oggi le torri ci sono ancora, e le vedette pure: guardano il mare con il binocolo e dicono alle barche dei turisti dove andare.",
+      "f": "Il capodoglio può stare sott'acqua per quasi un'ora.",
+      "checked": true
+    },
+    "madalena": {
+      "t": "In piedi e sdraiato",
+      "s": "Davanti al porto di Madalena ci sono due scogli grandi. Uno è alto e dritto, l'altro è lungo e basso: la gente li chiama Em Pé e Deitado, in piedi e sdraiato. Sono quello che resta di un vulcano mangiato dal mare.",
+      "f": "Gli uccelli marini ci fanno il nido.",
+      "checked": true
+    },
+    "criacao-velha": {
+      "t": "Il vino cresciuto sulle pietre",
+      "s": "Chi arrivò a Pico trovò lava e quasi niente terra. Invece di arrendersi mise le viti nelle crepe, e con le pietre tolte costruì muretti contro il vento e il sale. Un muretto dopo l'altro, ne è nato un labirinto nero. Si racconta che il vino di Pico arrivasse fino alla tavola degli zar.",
+      "f": "I muretti trattengono il calore del sole e lo danno all'uva la notte.",
+      "checked": true
+    },
+    "altopiano": {
+      "t": "Lo specchio della montagna",
+      "s": "In cima all'isola piove spesso, e l'acqua resta nelle conche: così sono nati i piccoli laghi dell'altopiano. Le mucche ci passano mesi interi, libere. La Lagoa do Capitão è la più famosa, perché nelle mattine senza vento il Pico ci si guarda dentro.",
+      "f": "Un sentiero di 22 chilometri passa da un lago all'altro.",
+      "checked": true
+    },
+    "montagna": {
+      "t": "La montagna che si mette il cappello",
+      "s": "A Pico il tempo si legge sulla montagna. Se la cima ha una nuvola tonda, come un cappello, il vento sta cambiando. Chi sale parte prima dell'alba o di mattina presto, e in cima trova un cratere e un altro piccolo cono, da cui esce ancora un filo di vapore caldo.",
+      "f": "L'ombra del Pico, al tramonto, arriva fino alle altre isole.",
+      "checked": true
+    },
+    "horta": {
+      "t": "Il molo dipinto",
+      "s": "Nel 1901 Ernesto Azevedo aprì un negozio di artigianato, e i marinai cominciarono a chiedergli di tenere la loro posta. Suo figlio lo chiamò Café Sport. Il nome Peter arrivò nella Seconda guerra mondiale: un ufficiale inglese chiamò così il ragazzo di casa, e nessuno lo cambiò più. Ancora oggi le lettere aspettano lì, gratis.",
+      "f": "Chi parte senza lasciare un dipinto sul molo, dicono i marinai, va incontro alla sfortuna.",
+      "checked": true
+    },
+    "porto-pim": {
+      "t": "La baia dei balenieri",
+      "s": "Da questa spiaggia tranquilla partivano le barche per la caccia alle balene, e qui tornavano. La fabbrica, in fondo alla baia, oggi è un museo. Il Monte da Guia, che la chiude, è un vulcano nato nel mare e poi unito all'isola da una striscia di sabbia.",
+      "f": "Porto Pim era il primo porto di Horta.",
+      "checked": true
+    },
+    "capelinhos": {
+      "t": "L'isola che è cresciuta",
+      "s": "Il 27 settembre 1957 il guardiano del faro vide l'acqua bollire al largo. Poi arrivarono la cenere, le esplosioni e la lava, per tredici mesi. Le case furono sepolte e molte famiglie partirono per l'America. Il faro, che stava sulla punta dell'isola, oggi guarda una terra che prima non c'era.",
+      "f": "Il mare se la riprende poco alla volta: oggi la terra nuova è più piccola di allora.",
+      "checked": true
+    }
+  }
+}

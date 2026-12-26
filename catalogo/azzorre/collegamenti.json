@@ -1,0 +1,50 @@
+{
+  "format": 2,
+  "links": [
+    {
+      "id": "az-volo-sao-miguel-pico",
+      "by": "flight",
+      "from": "PDL",
+      "to": "PIX",
+      "both_ways": true,
+      "hours": 3,
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "weather": true,
+      "cost_eur": 70,
+      "cost_note": "Prezzo medio, solo andata: cambia molto con la data, da circa 45 a 120 €. Dentro un biglietto unico con il volo dall'Italia spesso costa meno.",
+      "book_ahead": true,
+      "operator": "SATA Air Açores",
+      "text": "Un volo di 50 minuti tra le due isole, con aerei piccoli. A dicembre 2026 il primo parte alle 7:00 e l'ultimo alle 18:20: l'orario si sceglie al momento dell'acquisto. L'auto si lascia all'aeroporto di Ponta Delgada e se ne prende un'altra a Pico.",
+      "warning": "Con vento o nebbia il volo può essere spostato o annullato. Si compra insieme al volo dall'Italia, così la compagnia trova un altro posto, e non si mette mai nello stesso giorno del ritorno.",
+      "sources": [
+        "https://www.futurismo.pt/blog/interisland-flights-in-the-azores/",
+        "https://www.flightconnections.com/flights-from-pdl-to-pix",
+        "https://guidekin.com/journal/pico-island-azores-guide/"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "az-nave-pico-faial",
+      "by": "ferry",
+      "from": "madalena",
+      "to": "horta",
+      "both_ways": true,
+      "hours": 1.25,
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "weather": true,
+      "cost_eur": 8.2,
+      "cost_note": "8,20 € un adulto, solo andata (2026).",
+      "book_ahead": false,
+      "operator": "Atlânticoline",
+      "text": "Mezz'ora di mare tra le due isole, con il monte Pico che si allontana o si avvicina. D'inverno le corse di ogni giorno partono da Madalena alle 8:15, 11:30, 15:00 e 18:00, e da Horta alle 7:30, 10:45, 14:15 e 17:15. D'estate sono di più. L'auto si lascia al porto e se ne prende un'altra.",
+      "warning": "Con vento forte la nave si ferma: succede soprattutto d'inverno. Gli orari cambiano con la stagione: si controllano su atlanticoline.pt qualche giorno prima.",
+      "sources": [
+        "https://byacores.com/en/atlanticoline-schedules-prices/",
+        "https://byacores.com/en/pico-ferries-schedule-all-connections/",
+        "https://faial.org/blog/faial-pico-ferry-2026-27/",
+        "https://byacores.com/atlanticoline-horarios-precos/horta-madalena/"
+      ],
+      "checked_at": "2026-12-26"
+    }
+  ]
+}

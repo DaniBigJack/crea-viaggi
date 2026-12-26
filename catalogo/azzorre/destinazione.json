@@ -1,0 +1,336 @@
+{
+  "format": 2,
+  "id": "azzorre",
+  "name": "Azzorre: São Miguel, Pico e Faial",
+  "country": "Portogallo",
+  "continent": "europa",
+  "language": "portoghese",
+  "thanks": "Obrigado!",
+  "timezone": "Atlantic/Azores",
+  "currency": {
+    "code": "EUR",
+    "symbol": "€",
+    "name": "euro",
+    "per_eur": 1,
+    "checked_at": "2026-12-26"
+  },
+  "text": "Isole verdi in mezzo all'Atlantico: laghi dentro i vulcani, piscine calde tra le felci, vigne cresciute nella lava e balene al largo. Si gira in auto, con poche ore di strada al giorno. Il tempo cambia in fretta, in ogni stagione: qui si viene per la natura, non per la spiaggia.",
+  "cover": "sete-cidades",
+  "categories": {
+    "natura": "Natura",
+    "vulcano": "Vulcano",
+    "terme": "Acque calde",
+    "mare": "Mare",
+    "cammino": "Cammino",
+    "villaggio": "Villaggi",
+    "citta": "Città",
+    "belvedere": "Belvedere",
+    "tradizione": "Tradizione",
+    "giardino": "Giardino",
+    "animali": "Animali",
+    "storia": "Storia"
+  },
+  "counters": [
+    [
+      "laghi e natura",
+      ["natura"]
+    ],
+    [
+      "acque calde",
+      ["terme"]
+    ],
+    [
+      "belvedere",
+      ["belvedere"]
+    ]
+  ],
+  "labels": [
+    ["Ponta Delgada", 37.7394, -25.6687, "c"],
+    ["Furnas", 37.7727, -25.31, "c"],
+    ["Nordeste", 37.8333, -25.148, "c"],
+    ["Madalena", 38.536, -28.529, "c"],
+    ["Monte Pico", 38.4682, -28.3994, "c"],
+    ["Horta", 38.535, -28.626, "c"]
+  ],
+  "airports": [
+    {
+      "code": "PDL",
+      "name": "Ponta Delgada",
+      "ll": [37.7412, -25.6979],
+      "before_min": null,
+      "to_town": "L'aeroporto è a due chilometri dalla città: in taxi ci vogliono circa 10 minuti e si spendono 10-15 €. L'autobus 31 passa solo di giorno, nei giorni feriali.",
+      "sources": ["https://pocketguideazores.com/guides/azores-airport-guide/"],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "code": "HOR",
+      "name": "Horta (Faial)",
+      "ll": [38.5199, -28.7159],
+      "before_min": null,
+      "to_town": "L'aeroporto è a circa 10 chilometri da Horta. Gli autobus sono pochi e solo nei giorni feriali: si va in taxi, con tariffe massime fissate, o con l'auto a noleggio.",
+      "sources": ["https://www.azores1.com/en/faial/tips/flights-to-faial-2026-direct-from-lisbon-via-ponta-delgada-or-by-ferry-from-pico/"],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "code": "PIX",
+      "name": "Pico",
+      "ll": [38.5543, -28.4413],
+      "before_min": null,
+      "to_town": "Madalena è a circa 25 minuti di strada. Al terminal ci sono due banchi di autonoleggio.",
+      "sources": ["https://guidekin.com/journal/pico-island-azores-guide/"],
+      "checked_at": "2026-12-26"
+    }
+  ],
+  "prices": {
+    "high": [6, 7, 8],
+    "car": {
+      "eur": [40, 62],
+      "sources": [
+        "https://pocketguideazores.com/guides/5-day-sao-miguel-itinerary/",
+        "https://guidekin.com/journal/sao-miguel-azores-guide/",
+        "https://guidekin.com/journal/pico-island-azores-guide/",
+        "https://guidekin.com/journal/faial-island-azores-guide/",
+        "https://www.saltinourhair.com/azores/rent-car-azores/"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    "fuel": {
+      "eur": 1.83,
+      "sources": ["https://www.acorianooriental.pt/noticia/gas-aumenta-18-8-centimos-e-gasolina-e-gasoleo-baixam-em-dezembro-nos-acores-382531"],
+      "checked_at": "2026-12-26"
+    },
+    "food": {
+      "eur": 36,
+      "sources": [
+        "https://www.saomiguelguide.com/en/post/sao-miguel-azores-travel-budget",
+        "https://pocketguideazores.com/guides/5-day-sao-miguel-itinerary/",
+        "https://azoresgetaways.com/en-eu/destination/azores/plan-your-trip/ag-article-azores-cost-na"
+      ],
+      "checked_at": "2026-12-26"
+    }
+  },
+  "bases": [
+    {
+      "id": "ponta-delgada",
+      "name": "Ponta Delgada",
+      "ll": [37.7394, -25.6687],
+      "bed": {
+        "eur": [78, 108],
+        "sources": [
+          "https://www.saomiguelguide.com/en/post/sao-miguel-azores-travel-budget",
+          "https://pocketguideazores.com/guides/5-day-sao-miguel-itinerary/",
+          "https://guidekin.com/journal/sao-miguel-azores-guide/"
+        ],
+        "checked_at": "2026-12-26"
+      },
+      "sleep": {
+        "area": "In centro, tra le Portas da Cidade e il porto",
+        "why": "Si esce a piedi la sera, tra ristoranti e lungomare. L'aeroporto è a due chilometri e le strade per i laghi partono da qui.",
+        "avoid": null,
+        "parking": "In centro si trova poco posto lungo la strada: si usano i parcheggi vicino al lungomare o si chiede all'albergo.",
+        "busy": [7, 8],
+        "search": "Ponta Delgada, São Miguel",
+        "sources": ["https://pocketguideazores.com/guides/5-day-sao-miguel-itinerary/", "https://azoresgetaways.com/en-eu/destination/azores/sao-miguel/driving-sao-miguel"],
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "furnas",
+      "name": "Furnas",
+      "ll": [37.7727, -25.3105],
+      "bed": {
+        "eur": [100, 125],
+        "sources": ["https://www.saomiguelguide.com/en/post/sao-miguel-azores-travel-budget", "https://guidekin.com/journal/sao-miguel-azores-guide/"],
+        "checked_at": "2026-12-26"
+      },
+      "sleep": {
+        "area": "In paese, a piedi dalle caldeiras",
+        "why": "Quando i gruppi vanno via restano le vasche calde la sera e il paese silenzioso. È comodo per il lago e per la costa di Nordeste.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8],
+        "search": "Furnas, São Miguel",
+        "sources": [
+          "https://www.saomiguelguide.com/en/post/sao-miguel-azores-travel-budget",
+          "https://guidekin.com/journal/sao-miguel-azores-guide/",
+          "https://fullsuitcase.com/furnas-azores/"
+        ],
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "madalena",
+      "name": "Madalena (Pico)",
+      "ll": [38.5364, -28.5268],
+      "bed": {
+        "eur": [82, 125],
+        "sources": ["https://guidekin.com/journal/pico-island-azores-guide/", "https://theworldtravelindex.com/en/europe/portugal/pico-island-azores/is-pico-island-expensive"],
+        "checked_at": "2026-12-26"
+      },
+      "sleep": {
+        "area": "In paese, vicino al porto",
+        "why": "Da qui partono le navi per Faial e le vigne sono a pochi minuti. Ci sono negozi e ristoranti.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8],
+        "search": "Madalena, Pico",
+        "sources": ["https://guidekin.com/journal/pico-island-azores-guide/"],
+        "checked_at": "2026-12-26"
+      }
+    },
+    {
+      "id": "horta",
+      "name": "Horta (Faial)",
+      "ll": [38.535, -28.626],
+      "bed": {
+        "eur": [72, 105],
+        "sources": ["https://guidekin.com/journal/faial-island-azores-guide/", "https://theworldtravelindex.com/en/europe/portugal/faial-island-azores/is-faial-island-expensive"],
+        "checked_at": "2026-12-26"
+      },
+      "sleep": {
+        "area": "In città, vicino al porto turistico",
+        "why": "Tutto si gira a piedi: il molo dipinto, i caffè dei marinai e la nave per Pico. Di fronte c'è il monte Pico.",
+        "avoid": null,
+        "parking": null,
+        "busy": [7, 8],
+        "search": "Horta, Faial",
+        "sources": ["https://guidekin.com/journal/faial-island-azores-guide/"],
+        "checked_at": "2026-12-26"
+      }
+    }
+  ],
+  "climate": {
+    "base": "ponta-delgada",
+    "tmax_c": [17.1, 16.8, 17, 17.9, 19.4, 21.7, 24.3, 25.5, 24.4, 22, 19.3, 17.9],
+    "tmin_c": [13.1, 12.2, 12.3, 12.8, 14.2, 16.3, 18.3, 19.5, 18.8, 17, 14.6, 13.7],
+    "years": "1991–2020",
+    "sources": ["https://climatestotravel.com/climate/azores/ponta-delgada"],
+    "checked_at": "2026-12-26"
+  },
+  "periods": [
+    {
+      "name": "Festa del Santo Cristo",
+      "bases": ["ponta-delgada"],
+      "from": "2027-05-01",
+      "to": "2027-05-03",
+      "text": "È la festa più grande delle Azzorre: Ponta Delgada si riempie di gente, luci e processioni, e lunedì 3 maggio è festa in città. È bella da vedere, ma si dorme e si parcheggia con più fatica: si prenota presto.",
+      "sources": ["https://zavo.pt/feriados-municipais/ponta-delgada", "https://zavo.pt/feriados-municipais/distrito/acores"],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "name": "Giorno delle Azzorre",
+      "from": "2027-05-17",
+      "to": "2027-05-17",
+      "text": "Il lunedì dello Spirito Santo è la festa di tutte le isole: uffici e molti negozi sono chiusi, e nei paesi si offre a tutti la zuppa dello Spirito Santo.",
+      "sources": ["https://zavo.pt/feriados-municipais/ponta-delgada", "https://zavo.pt/feriados-municipais/distrito/acores"],
+      "checked_at": "2026-12-26"
+    }
+  ],
+  "good_to_know": [
+    {
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "text": "Alle Azzorre è due ore prima che in Italia, tutto l'anno: quando a Roma è mezzogiorno, qui sono le dieci."
+    },
+    {
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "text": "Il tempo cambia più volte nello stesso giorno, e sui laghi alti c'è spesso nebbia. Si guarda il cielo la mattina, e si scambiano i giorni se serve: i belvedere si fanno presto, il mare e i paesi quando è coperto."
+    },
+    {
+      "months": [11, 12, 1, 2, 3],
+      "text": "D'inverno di giorno ci sono 17-19 gradi, ma piove circa un giorno su tre o più. Le acque calde di Furnas sono più belle proprio adesso."
+    },
+    {
+      "months": [6, 7, 8, 9],
+      "text": "D'estate di giorno ci sono 22-26 gradi e il mare arriva a 22-23. Auto e alloggi sono pochi per tutti: si prenotano presto."
+    },
+    {
+      "months": [8, 9],
+      "blocks": ["az-lagoa-fogo"],
+      "text": "Nel 2026, dal 1° agosto al 30 settembre, tra le 9 e le 20 la strada della Lagoa do Fogo era chiusa alle auto private e a noleggio, tra Caldeira Velha e Casa da Água: si saliva con la navetta, 8 € a testa. Per il 2027 si guardano le date prima di partire: è già annunciata anche per le vacanze scolastiche di Pasqua."
+    },
+    {
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "blocks": ["az-caldeira-velha", "az-terra-nostra", "az-dona-beija"],
+      "text": "L'acqua delle vasche calde è ricca di ferro: macchia di ruggine i costumi chiari e gli asciugamani. Se ne porta uno vecchio e scuro."
+    },
+    {
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "blocks": ["az-horta"],
+      "text": "Le navi tra Pico e Faial vanno tutto l'anno, ma con vento forte si fermano, soprattutto d'inverno. Gli orari cambiano con la stagione: si ricontrollano su atlanticoline.pt qualche giorno prima. L'auto a noleggio di solito non può salire: se ne prende un'altra all'arrivo."
+    },
+    {
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "blocks": ["az-madalena"],
+      "text": "I voli tra le isole possono saltare per il vento o la nebbia. Conviene comprarli insieme al volo dall'Italia, in un solo biglietto, così la compagnia trova un altro posto."
+    }
+  ],
+  "packing": [
+    ["giacca", "Giacca impermeabile leggera", "Può piovere in ogni mese, anche per dieci minuti"],
+    ["strati", "Un pile", "Sui belvedere tira vento e fa più fresco che sul mare"],
+    ["scarpe", "Scarpe con la suola buona", "I sentieri sono spesso bagnati e fangosi"],
+    ["costume", "Costume scuro e asciugamano vecchio", "Il ferro delle acque calde macchia i tessuti chiari"],
+    ["ciabatte", "Ciabatte di gomma", "Per le vasche calde"],
+    ["sole", "Crema solare", "Il sole brucia anche con le nuvole"],
+    ["borraccia", "Borraccia", "Sui sentieri non ci sono bar"],
+    [
+      "nausea",
+      "Qualcosa per il mal di mare",
+      "Per le uscite in barca",
+      {
+        "blocks": ["az-balene"]
+      }
+    ],
+    ["documento", "Carta d'identità o passaporto validi", "Servono per i voli, anche tra un'isola e l'altra"]
+  ],
+  "phrases": [
+    ["Bom dia", "Buongiorno", "bon dìa"],
+    ["Obrigado / Obrigada", "Grazie (lo dice un uomo / una donna)", "obrigàdu"],
+    ["Se faz favor", "Per favore", "se fash favòr"],
+    ["A conta, por favor", "Il conto, per favore"],
+    ["Onde fica o miradouro?", "Dov'è il belvedere?"],
+    ["O trilho está aberto?", "Il sentiero è aperto?"],
+    ["Lapas grelhadas", "Patelle alla griglia, col burro e l'aglio"],
+    ["Até logo", "A dopo", "atè lògu"]
+  ],
+  "entry": {
+    "documents": "Bastano il passaporto o la carta d'identità valida per l'espatrio.",
+    "visa": "Non serve: il Portogallo è nell'Unione europea e in Schengen.",
+    "health": "Nessuna vaccinazione. La situazione sanitaria è buona e con la tessera sanitaria europea si è curati negli ospedali pubblici. La Farnesina consiglia un'assicurazione con spese mediche e rimpatrio.",
+    "safety": "I furti riguardano soprattutto Lisbona, Porto e l'Algarve: attenzione se ci si ferma lì tra due voli. Nell'oceano le onde sono pericolose e ci sono stati incidenti durante i bagni: si entra in acqua solo con mare calmo e dove è permesso. Meglio registrare il viaggio sull'app Viaggiare Sicuri.",
+    "sources": ["https://www.viaggiaresicuri.it/schede_paese/pdf/PRT.pdf"],
+    "checked_at": "2026-12-26",
+    "border": false
+  },
+  "driving": {
+    "rules": [
+      "Basta la patente italiana. Si guida a destra, e nelle rotonde ha la precedenza chi è già dentro.",
+      "Limiti: 50 km/h nei paesi, 90 sulle altre strade, 100 sulle superstrade. Ci sono gli autovelox.",
+      "Le superstrade di São Miguel sono gratis: non ci sono pedaggi.",
+      "Alcol: massimo 0,5 grammi per litro, 0,2 per chi ha la patente da meno di tre anni.",
+      "Cinture per tutti. I bambini sotto i 12 anni e i 135 cm viaggiano dietro, nel seggiolino.",
+      "Chi non abita in Portogallo paga subito la multa, altrimenti l'auto viene fermata.",
+      "Alcune strade per i laghi, i belvedere e Nordeste sono strette e ripide: si va piano e ci si ferma per far passare chi arriva.",
+      "I distributori sono nei paesi più grandi, non sulle strade dei crateri: si fa il pieno prima.",
+      "Se l'auto si ferma sulla strada si mette il triangolo ad almeno 30 metri."
+    ],
+    "sources": ["https://www.viaggiaresicuri.it/schede_paese/pdf/PRT.pdf", "https://azoresgetaways.com/en-eu/destination/azores/sao-miguel/driving-sao-miguel"],
+    "checked_at": "2026-12-26",
+    "dark": "avoid"
+  },
+  "emergency": {
+    "numbers": [
+      ["112", "Tutte le emergenze"],
+      ["808 24 24 24", "Linea sanitaria (SNS 24)"],
+      ["+351 919 523 500", "Ambasciata d'Italia, solo emergenze"]
+    ],
+    "sources": ["https://www.viaggiaresicuri.it/schede_paese/pdf/PRT.pdf"],
+    "checked_at": "2026-12-26"
+  },
+  "embassy": {
+    "name": "Ambasciata d'Italia a Lisbona",
+    "address": "Largo Conde Pombeiro 6, 1150-100 Lisbona. A São Miguel c'è un consolato onorario: Rua do Poço 5, 9555-103 Ginetes, +351 918 806 065",
+    "phone": "+351 213 515 320",
+    "sources": ["https://www.viaggiaresicuri.it/schede_paese/pdf/PRT.pdf"],
+    "checked_at": "2026-12-26"
+  }
+}

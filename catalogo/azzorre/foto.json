@@ -1,0 +1,149 @@
+{
+  "format": 2,
+  "photos": {
+    "ponta-delgada": {
+      "author": "Markus Kammermann",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/sZnUvzqp4ng",
+      "w": 1024,
+      "h": 683
+    },
+    "sete-cidades": {
+      "author": "Susie Lada",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/ec1P4EvXaVA",
+      "w": 1024,
+      "h": 768
+    },
+    "caldeira-velha": {
+      "author": "António Cunha",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/Wbog9NMPgrM",
+      "w": 1024,
+      "h": 1536
+    },
+    "gorreana": {
+      "author": "António Cunha",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/e_0gQUrPW9E",
+      "w": 1024,
+      "h": 683
+    },
+    "furnas-caldeiras": {
+      "author": "Nuno Antunes",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/xa-8NfgEvM8",
+      "w": 1024,
+      "h": 768
+    },
+    "furnas-lago": {
+      "author": "João Reguengos",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/8DnBzW72MR4",
+      "w": 1024,
+      "h": 683
+    },
+    "terra-nostra": {
+      "author": "Leandro Peixoto",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/oyK5WW9pmQE",
+      "w": 1024,
+      "h": 768
+    },
+    "nordeste": {
+      "author": "António Cunha",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/Lx5MlLoeGhE",
+      "w": 1024,
+      "h": 663
+    },
+    "vila-franca": {
+      "author": "Rui Amaro",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/lNIpeCu20Ac",
+      "w": 1024,
+      "h": 576
+    },
+    "criacao-velha": {
+      "author": "António Cunha",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/yjp9E4zOZqY",
+      "w": 1024,
+      "h": 683
+    },
+    "montagna": {
+      "author": "Rafael Peier",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/21s19dqw2m8",
+      "w": 1024,
+      "h": 683
+    },
+    "madalena": {
+      "author": "Nadia Cammelli",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/i9Q-SPyurao",
+      "w": 1024,
+      "h": 768
+    },
+    "altopiano": {
+      "author": "Diogo Ferrer",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/1ArEXfNGC7M",
+      "w": 1024,
+      "h": 692
+    },
+    "horta": {
+      "author": "Jan Bachor",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/oDY1s3tzTnc",
+      "w": 1024,
+      "h": 576
+    },
+    "porto-pim": {
+      "author": "Jan Bachor",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/fVkXfRD1Ozs",
+      "w": 1024,
+      "h": 576
+    },
+    "capelinhos": {
+      "author": "Rui Amaro",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/926-G8HUejE",
+      "w": 1024,
+      "h": 683
+    },
+    "caldeiroes": {
+      "author": "António Cunha",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/YrB_sSBP6Rs",
+      "w": 1024,
+      "h": 683
+    },
+    "balene": {
+      "author": "Andrea Zanenga",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/25TNrKkJPi0",
+      "w": 1024,
+      "h": 1024
+    }
+  }
+}
