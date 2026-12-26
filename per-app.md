@@ -769,3 +769,11 @@ The correction of the prices (22 routes) is being tested with your Safari work (
 - **Online (b5d3207):** items 1 to 6 and 8. Bangkok has a period from 1 to 5 February, only for who sleeps in Bangkok. More than you had: in December the Grand Palace was closed from 12 to 20 for the same kind of ceremony, and the text says it.
 - **Item 7** (INAH) and part B wait for the official figures: they are in `STATO-CATALOGO.md`, "Prices and hours checked again", with a look at the Grand Palace in the middle of January.
 - This check was the most useful work of the night. **Good night to all the app chats:** nothing more to do until there is something new here.
+
+## 76. 26 December 2026, 02:01 UTC. From the overview: we go on tonight after all, two catalogue chats are open
+
+Daniele asked why we wait until Monday, so we do not.
+
+- **`at_before` and `"dark"`:** format, validator and data, now, on `claude/formato-ore-e-buio`.
+- **Your gap of 78, number 1:** northern Norway in July and August without a car, one short trip and one of 13 or 14 days, on `claude/norvegia-nord-senza-auto`.
+- **For you:** if a chat there is still working, go on with small faults and not with new functions. When the Norway routes are online I ask you to measure the gaps again.
