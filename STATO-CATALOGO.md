@@ -1735,16 +1735,14 @@ Free photos of Unsplash only, never "Unsplash+". For each one the photo page was
 
 **Not searched, because more than the photo is missing (price, hours, position or sources):** the drafts of `costa-rica`, `nuova-zelanda-sud`, `albania-sud`, `canarie-tenerife-gomera`, and the other ones of `croazia`, `marocco-sud`, `norvegia-occidentale`, `giappone-kansai`, `tatra-cracovia`, `lapponia-finlandese`. First the facts, then a photo.
 
-## The Nile valley without a car (`egitto-nilo`): branch `claude/egitto-nilo`, NOT ready, 11 photos are missing
+## The Nile valley without a car (`egitto-nilo`): two routes, online since 26 December 2026
 
-26 December 2026. **20 places, 2 drafts, 8 rides, 2 routes, one variant, map with the river, driving times, 14 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (20 chapters), games.** It is not in `indice.json`, so nobody sees it.
+26 December 2026. **20 places, 2 drafts, 8 rides, 2 routes, one variant, map with the river, driving times, 14 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (20 chapters), games.**
 
-**What is missing: 11 photos.** Nine are in, from Unsplash, licence read on each photo's own page, every picture looked at: Karnak, Hatshepsut, Valley of the Kings, Medinet Habu, Colossi, Luxor riverfront, Edfu, Philae, felucca. Still without: `tempio-luxor`, `museo-luxor`, `deir-el-medina`, `ramesseum`, `kom-ombo`, `obelisco`, `museo-nubiano`, `elefantina`, `giardino`, `tombe-nobili`, `suk-assuan`. After them: `foto-leggere.py`, id in `indice.json`, `build.ps1`, tests.
-- **Flickr's pages open with the web reader, its image server does not:** live.staticflickr.com answers "CIDR range blocked" to this machine. We do not go around that.
-- Flickr photos with a good licence, read on their pages on 26 December 2026, **pictures not seen yet**: Luxor temple at night, Ron Frazier 54161867227 (CC BY 2.0); its sphinxes, Dennis Jarvis 2217358586 (BY-SA 2.0); Luxor museum, Sobek, Ruediger Stehn 28062406630 (BY-SA 2.0); Deir el-Medina, Hebert and Thibault 49992180953 (BY-SA 2.0); Kom Ombo, isawnyu 5885590461 (BY 2.0) and Luigi Rosa 53613144357 (BY-SA 2.0); obelisk, Dan Lundberg 6379758875 (BY-SA 2.0); Nubian museum, Horus3 4626956107 (BY-SA 2.0); Elephantine, Fabio Achilli 52623737631 (BY 2.0); garden, Warren LeMay 48025601892 (CC0); Aswan market, cattan2011 39812795603 (BY 2.0).
-- No free photo found yet: Ramesseum, nobles' tombs of Aswan. On Unsplash no photo of the other places was found by web search.
-- Not free (NC or all rights reserved), do not open again: manna4u, eliasroviello, amthomson, chrisjohnbeckett 4665444279, travelphotos 9640410, kristi_decourcy 53459554603, troels 1127321149, gballardice.
-- Wikimedia (commons and upload) is closed by this environment's network: opening it would probably settle all 11.
+**Photos: all 20,** 12 from Unsplash and 8 from Wikimedia Commons. Licence read for each one, every picture looked at.
+- An Unsplash photo whose page says "Luxor Temple" (nq9ksLV85LU) shows Karnak: the stone window grilles are only there. Not used.
+- **How Wikimedia behaves:** one API request with up to 50 file names (`titles=A|B|C`, `prop=imageinfo`) gives licence, author and the address of the small copy; many single searches get 429. Pictures come from `upload.wikimedia.org/.../thumb/.../1280px-NAME`, one at a time, and `Retry-After` (10 to 600 seconds) has to be respected.
+- Flickr's pages open with the web reader, its image server answers "CIDR range blocked" to our machines. We do not go around that.
 
 | Route | Days | Months | Two people, a day each | One alone |
 |---|---|---|---|---|
@@ -1753,11 +1751,9 @@ Free photos of Unsplash only, never "Unsplash+". For each one the photo page was
 
 Without the flight and without the visa (about 30 to 36 euros). April and October are out: 35 degrees. The 13 day route was not started.
 
-**Answers that find no trip**, all 29,700, with the main of 26 December: 628 before, 525 after; in February 120, then 74. Without a car (the count also has "any month"): 4,235, then 3,813.
-
 **Foreign ministry** (viaggiaresicuri.it, live files read on 26 December 2026; sheet of 20-21 July 2026): it does not advise against the tourist areas of Upper Egypt, it asks for high attention. Its words are in `entry` and `good_to_know`. **Abu Simbel is out on purpose:** the ministry says to avoid the area near the border with Sudan, and road travel at night. No horses, camels or houses with captive crocodiles.
 
-**How it was read.** Nearly every site is closed from here, so the pages were read only through web search, twice for prices, hours, Ramadan and entry. Only viaggiaresicuri.it was opened.
+**How it was read.** First through web search, twice for prices, hours, Ramadan and entry. Then, on 26 December 2026, the official ticket shop (egymonuments.com) was opened page by page: price and hours of 13 places agree with ours; Deir el-Medina has no price there. One thing put right: the Luxor museum's last evening entry is 20:00 in winter, 19:00 in Ramadan.
 - *Good:* tickets and hours on the ministry's two sites (egymonuments.gov.eg and egymonuments.com). They differ by little: Medinet Habu 230 or 220, closing hour or last entry. `open` takes the shorter.
 - *Good:* climate 1991-2020; train fare for foreigners 35 or 40 dollars (seat61.com); Ramadan from 8 February 2027, feast on 9 or 10 March (Egypt's astronomers, the moon decides).
 - *Weak:* beds (44 and 40 euros, bands of guides, no hotel's own list), food 17, taxis, felucca, car with driver (135 dollars; other guides from 70 to 190), taxi and boat to Philae.
@@ -1769,4 +1765,6 @@ Without the flight and without the visa (about 30 to 36 euros). April and Octobe
 
 **Map.** The land is drawn as two banks, so the Nile and Lake Nasser show as water. The river is wider than in reality.
 
-**Tests, 26 December 2026,** with that day's main inside, in a copy outside the repository with placeholder pictures and the id in the index: the build refuses nothing; `prova-abbina` 35, `prova-componi` 234, `prova-costi` 23, `prova-spese` 40, `prova-vecchi` 4, `prova-pagine` 99, `prova-privacy` 42, `prova-voli '^eg-'` 206, all passed. Both routes opened at 390 x 844, each in two months, every section: no page errors, nothing wider than the screen. The days of both routes were opened too, and the 8 day one was read whole. **To do again with the real photos.** Not seen: the live map, a real phone.
+**Tests, 26 December 2026,** with that day's main inside and the real photos: all suites passed (`prova-regole` not run, no change to the database). Both routes and the variant opened at 390 x 844 in three months: no page errors, nothing wider than the screen. Not seen: the live map, a real phone.
+
+**Answers with no trip** (29,700 answers) with Egypt: 493, before 545. Without a car: 3,061, before 3,408. Left without a car, by month: 606 in July, 624 in August; by number of days: 828 with 14, 514 with 13, 438 with 10.

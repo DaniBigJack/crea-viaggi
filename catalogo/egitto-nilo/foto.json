@@ -96,6 +96,70 @@
    "url": "https://unsplash.com/photos/BdHs8hL_NqQ",
    "w": 1024,
    "h": 576
+  },
+  "tempio-luxor": {
+   "author": "Jorge Láscar",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:The_remaining_obelisk_and_the_two_25m._statues_of_Ramses_II_-_The_entrance_pylon_-_Luxor_Temple_(14281945293).jpg",
+   "w": 1024,
+   "h": 680
+  },
+  "museo-luxor": {
+   "author": "Marsupium",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Double_statue_of_Sobek_and_Amenhotep_III_-_Luxor_Museum_02.jpg",
+   "w": 1024,
+   "h": 768
+  },
+  "deir-el-medina": {
+   "author": "Andrew®",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Deir_el-Medina_ruins_(2009a).jpg",
+   "w": 1024,
+   "h": 682
+  },
+  "obelisco": {
+   "author": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Obelisco_inacabado,_Asu%C3%A1n,_Egipto,_2022-04-01,_DD_167.jpg",
+   "w": 1024,
+   "h": 633
+  },
+  "museo-nubiano": {
+   "author": "Vyacheslav Argenberg",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Nubian_Museum,_Aswan,_Egypt,_Egyptian_antiquities.jpg",
+   "w": 1024,
+   "h": 682
+  },
+  "elefantina": {
+   "author": "Olaf Tausch",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Assuan_Elephantine_Chnumtempel_16.JPG",
+   "w": 1024,
+   "h": 768
+  },
+  "giardino": {
+   "author": "Ad Meskens",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Aswan_Botanical_Garden_001.jpg",
+   "w": 1024,
+   "h": 768
+  },
+  "tombe-nobili": {
+   "author": "Zezinho68",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Tombs_of_the_Nobles.jpg",
+   "w": 1024,
+   "h": 653
   }
  }
 }
