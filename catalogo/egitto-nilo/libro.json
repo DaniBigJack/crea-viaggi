@@ -1,0 +1,216 @@
+{
+ "format": 2,
+ "style": "hr",
+ "cover": [
+  "Il libro delle storie",
+  "Faraoni, artigiani in sciopero e statue che cantano: un capitolo per ogni luogo del Nilo."
+ ],
+ "animal": {
+  "k": "aquila",
+  "testo": "Sul retro del libro, un rapace: ricorda Horus, il dio falco, che fa la guardia al tempio di Edfu."
+ },
+ "plates": {
+  "karnak": [
+   "egkarnak",
+   0
+  ],
+  "tempio-luxor": [
+   "egtempio",
+   0
+  ],
+  "museo-luxor": [
+   "egmuseo",
+   0
+  ],
+  "corniche-luxor": [
+   "egfeluca",
+   0
+  ],
+  "valle-re": [
+   "egvalle",
+   0
+  ],
+  "hatshepsut": [
+   "eghatshepsut",
+   0
+  ],
+  "colossi": [
+   "egcolossi",
+   0
+  ],
+  "medinet-habu": [
+   "egtempio",
+   1
+  ],
+  "deir-el-medina": [
+   "egvalle",
+   1
+  ],
+  "ramesseum": [
+   "egkarnak",
+   1
+  ],
+  "edfu": [
+   "egedfu",
+   0
+  ],
+  "kom-ombo": [
+   "egkomombo",
+   0
+  ],
+  "file": [
+   "egfile",
+   0
+  ],
+  "obelisco": [
+   "egobelisco",
+   0
+  ],
+  "museo-nubiano": [
+   "egmuseo",
+   1
+  ],
+  "elefantina": [
+   "egnubia",
+   0
+  ],
+  "giardino": [
+   "egnubia",
+   1
+  ],
+  "feluca": [
+   "egfeluca",
+   1
+  ],
+  "tombe-nobili": [
+   "egvalle",
+   0
+  ],
+  "suk-assuan": [
+   "egmercato",
+   0
+  ]
+ },
+ "chapters": {
+  "karnak": {
+   "t": "Il cantiere che non finiva mai",
+   "s": "A Karnak si costruì per più di mille anni. Quasi trenta faraoni vollero lasciare qui qualcosa: una porta, una sala, un obelisco. La grande sala delle colonne la cominciò Seti I e la finì suo figlio Ramses II. Nel 1899 undici colonne caddero una dopo l'altra, come birilli: l'acqua sotto terra aveva indebolito la base. Tre anni dopo erano di nuovo in piedi.",
+   "f": "La grande sala misura circa 5.000 metri quadrati.",
+   "checked": true
+  },
+  "tempio-luxor": {
+   "t": "Una strada di sfingi",
+   "s": "Il tempio lo cominciò il re Amenhotep III, più di tremilatrecento anni fa. Da qui parte un viale lungo 2,7 chilometri che arriva fino a Karnak, con le sfingi ai due lati. Lo finì Nectanebo I, molti secoli dopo che era stato cominciato.",
+   "f": "È uno dei pochi grandi templi che si visitano anche con il buio.",
+   "checked": true
+  },
+  "museo-luxor": {
+   "t": "Le statue sotto il cortile",
+   "s": "Nel 1989, in un cortile del tempio di Luxor, vennero fuori delle statue sepolte: alla fine erano ventisei, del Nuovo Regno. Oggi molte stanno in questo museo, aperto nel 1975. Vicino c'è una coppia curiosa: un re e un dio con la testa di coccodrillo, seduti insieme come vecchi amici.",
+   "f": "La statua di Sobek con il re Amenhotep III è di calcite, una pietra chiara.",
+   "checked": true
+  },
+  "corniche-luxor": {
+   "t": "Due rive, due mondi",
+   "s": "Da questa parte del fiume ci sono i templi di Karnak e di Luxor e la città. Dall'altra ci sono le tombe e i templi costruiti per i re morti. Chi passeggia sul lungofiume al tramonto le vede tutte e due: le luci di qua, la montagna di là.",
+   "f": "Il mercato di Luxor sta un isolato dietro il lungofiume.",
+   "checked": true
+  },
+  "valle-re": {
+   "t": "Un gradino nella sabbia",
+   "s": "Nel 1922 Howard Carter scavava nella valle da anni senza trovare quasi niente, e chi pagava voleva smettere. Il 4 novembre un operaio scoprì un gradino nella roccia. Sotto c'era la scala della tomba di Tutankhamon. I detriti di un'altra tomba, e le capanne di operai antichi, l'avevano nascosta per tremila anni.",
+   "f": "È l'unica tomba reale della valle trovata quasi intatta.",
+   "checked": true
+  },
+  "hatshepsut": {
+   "t": "Cinque navi verso Punt",
+   "s": "Hatshepsut era una donna e regnò da faraone. Nel nono anno mandò cinque navi verso una terra lontana, Punt. Il viaggio è raccontato sul muro del suo tempio: le barche, il re Parahu, la regina Ati, i doni. Dopo la sua morte qualcuno scalpellò via il suo nome dai muri, ma la storia è rimasta.",
+   "f": "Il tempio si chiamava Djeser-Djeseru.",
+   "checked": true
+  },
+  "colossi": {
+   "t": "La statua che cantava",
+   "s": "Un terremoto, nel 27 avanti Cristo, spezzò una delle due statue. Da allora, all'alba, si sentiva un suono: forse era l'umidità che usciva dalla pietra con il primo sole. Arrivavano viaggiatori da lontano per ascoltarla. Poi, in epoca romana, la statua fu riparata, e non cantò più.",
+   "f": "Il suono si sentiva di solito entro un'ora o due dall'alba.",
+   "checked": true
+  },
+  "medinet-habu": {
+   "t": "La battaglia sulle navi",
+   "s": "Ramses III fece scolpire le sue vittorie sui muri del tempio. In una scena si combatte sull'acqua: sono i Popoli del Mare, che arrivavano dal Mediterraneo. Secoli dopo la fine dei faraoni, dentro queste mura c'era un villaggio copto, che si chiamava Jeme. Restò abitato fino al nono secolo.",
+   "f": "È il tempio funerario di Ramses III.",
+   "checked": true
+  },
+  "deir-el-medina": {
+   "t": "Il primo sciopero della storia",
+   "s": "Gli artigiani di questo villaggio scavavano e dipingevano le tombe dei re. Venivano pagati in grano. Nell'anno 29 di Ramses III il grano non arrivava, e loro smisero di lavorare: è il più antico sciopero di cui abbiamo notizia. Lo sappiamo perché uno scriba prese appunti.",
+   "f": "Quegli appunti, il papiro dello sciopero, sono al Museo Egizio di Torino.",
+   "checked": true
+  },
+  "ramesseum": {
+   "t": "Il re caduto",
+   "s": "Ramses II voleva essere ricordato per sempre, e fece alzare qui una statua enorme di sé. Oggi è a terra, in pezzi. Il poeta inglese Shelley scrisse una poesia su un re come lui, «Ozymandias»: di tutta la sua potenza resta la sabbia intorno.",
+   "f": "Nella grande sala sono ancora in piedi 29 colonne su 48.",
+   "checked": true
+  },
+  "edfu": {
+   "t": "Salvato dalla sabbia",
+   "s": "La costruzione cominciò nel 237 avanti Cristo e finì nel 57: centottanta anni. Poi il tempio fu dimenticato. Il deserto e il fango del Nilo lo coprirono, fino a dodici metri. Proprio per questo oggi è il più completo di tutti: la sabbia lo ha tenuto al sicuro.",
+   "f": "È dedicato a Horus, il dio falco.",
+   "checked": true
+  },
+  "kom-ombo": {
+   "t": "Metà per uno",
+   "s": "Due dèi, un tempio solo. Per non far torto a nessuno, qui tutto è doppio: due ingressi, due corridoi, due santuari. A Sobek erano cari i coccodrilli: nei dintorni ne hanno trovati circa trecento, mummificati. Alcuni sono nel museo accanto, aperto nel 2012.",
+   "f": "L'altro dio del tempio è Horus il Vecchio, con la testa di falco.",
+   "checked": true
+  },
+  "file": {
+   "t": "Il tempio che ha traslocato",
+   "s": "Quando la grande diga alzò l'acqua, l'isola di File rischiò di sparire. Allora il tempio fu tagliato in circa quarantamila blocchi, numerati uno per uno, e rimontato su un'isola vicina, a circa cinquecento metri. Era il tempio di Iside, e restò aperto fino al sesto secolo.",
+   "f": "Qui c'è l'ultima scritta in geroglifico con una data: 24 agosto 394.",
+   "checked": true
+  },
+  "obelisco": {
+   "t": "La crepa",
+   "s": "Doveva essere il più grande di tutti. Il lavoro era già avanti, quando nel granito si aprì una crepa. Finì tutto lì. Molti pensano che l'avesse ordinato la regina Hatshepsut. Per noi è una fortuna: un obelisco finito non racconta come si fa.",
+   "f": "Il sito del ministero egiziano gli dà 1.168 tonnellate.",
+   "checked": true
+  },
+  "museo-nubiano": {
+   "t": "Una terra sotto l'acqua",
+   "s": "Nel 1960 l'Egitto chiese aiuto al mondo: il lago della nuova diga avrebbe coperto la Nubia, con i suoi templi e i suoi villaggi. L'UNESCO rispose con una grande campagna. Questo museo è nato da lì, e conserva quello che si è riusciti a portare via in tempo.",
+   "f": "Il museo ha vinto il premio Aga Khan per l'architettura.",
+   "checked": true
+  },
+  "elefantina": {
+   "t": "La porta dell'Egitto",
+   "s": "Per chi arrivava dalla Nubia, l'Egitto cominciava qui. Sull'isola c'era la città di Abu, con il tempio di Khnum e quello di Satet, due divinità della piena del Nilo. Con il nilometro si misurava l'acqua: da quanto saliva il fiume dipendevano il raccolto e le tasse.",
+   "f": "Elefantina è patrimonio dell'umanità dal 1979.",
+   "checked": true
+  },
+  "giardino": {
+   "t": "L'isola di un generale",
+   "s": "L'isola fu data a Lord Kitchener per la sua campagna in Sudan. Lui, invece di costruirci una fortezza, ci fece un giardino. Oggi è dello Stato, e tutti possono camminare sotto i suoi alberi.",
+   "f": "Ci si arriva soltanto in barca.",
+   "checked": true
+  },
+  "feluca": {
+   "t": "Una vela e basta",
+   "s": "Le barche a motore hanno preso quasi tutto il lavoro delle feluche. Ma tra Luxor e Assuan le vele ci sono ancora, per portare in giro chi viaggia. Hanno un solo grande triangolo di stoffa, e il silenzio che resta quando non c'è un motore.",
+   "f": "Il prezzo di una feluca è per tutta la barca, non a persona.",
+   "checked": true
+  },
+  "tombe-nobili": {
+   "t": "La lettera di un re bambino",
+   "s": "Harkhuf era un esploratore. Da un viaggio nel sud tornava con un piccolo danzatore. Il faraone Pepi II, che era ancora un bambino, gli scrisse subito: fai attenzione, non farlo cadere in acqua, lo voglio vedere più dei tesori. Harkhuf ne fu così fiero che fece scolpire la lettera sulla sua tomba.",
+   "f": "È la tomba numero 34.",
+   "checked": true
+  },
+  "suk-assuan": {
+   "t": "La strada delle spezie",
+   "s": "Assuan è sempre stata la porta del sud, dove si scambiavano le cose dell'Egitto e quelle della Nubia. Il mercato di oggi è una lunga strada, circa settecento metri: spezie, profumi, lampade, stoffe, frutta. Si comincia guardando, poi annusando, e alla fine si contratta.",
+   "f": "Una guida consiglia di cominciare offrendo metà del prezzo.",
+   "checked": true
+  }
+ }
+}

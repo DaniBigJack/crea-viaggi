@@ -43,7 +43,17 @@
     "holuhraun": ["vulcano", 0],
     "grjotagja": ["grotta", 1],
     "asbyrgi": ["basalto", 0],
-    "hveravellir": ["geotermia", 0]
+    "hveravellir": ["geotermia", 0],
+    "hallgrimskirkja": ["basalto", 1],
+    "harpa": ["basalto", 0],
+    "thingvellir": ["canyon", 1],
+    "eldheimar": ["vulcano", 0],
+    "eldfell": ["vulcano", 1],
+    "skansinn": ["scogliere", 0, "ship"],
+    "storhofdi": ["scogliere", 1],
+    "herjolfsdalur": ["scogliere", 1],
+    "tjornin": ["scogliere", 0],
+    "orto-botanico": ["geotermia", 1]
   },
   "chapters": {
     "vidgelmir": {
@@ -298,6 +308,66 @@
       "s": "Nel Settecento, in questa zona di sorgenti bollenti in mezzo agli altipiani deserti, si nascose Fjalla-Eyvindur, «Eyvindur delle montagne», insieme a sua moglie Halla. Vissero da fuorilegge per vent'anni. Una delle sorgenti porta ancora il suo nome: Eyvindarhver.",
       "f": "La loro storia è diventata un dramma teatrale nel 1911 e, nel 1918, un film muto svedese.",
       "w": "Le sorgenti sono bollenti: restate sulle passerelle.",
+      "checked": true
+    },
+    "hallgrimskirkja": {
+      "t": "Una chiesa fatta come la lava",
+      "s": "L'architetto Guðjón Samúelsson la disegnò nel 1937 pensando alle colonne di basalto che si vedono in tutta l'isola. Per finirla ci vollero più di quarant'anni: fu consacrata nel 1986. Porta il nome di Hallgrímur Pétursson, poeta e pastore del Seicento.",
+      "f": "L'organo ha 5.275 canne ed è alto 15 metri. La statua davanti alla chiesa arrivò nel 1930, dono degli Stati Uniti per i mille anni del parlamento islandese.",
+      "checked": true
+    },
+    "harpa": {
+      "t": "Il porto diventato di vetro",
+      "s": "Reykjavík è nata intorno al suo porto naturale: si racconta che per questo si fermò qui Ingólfur Arnarson, il primo colono. All'inizio del Novecento il porto viveva di pesca. Oggi accanto ai pescherecci c'è la Harpa, aperta nel maggio del 2011.",
+      "f": "La facciata di vetro della Harpa è opera dell'artista Ólafur Elíasson e ricorda i paesaggi di basalto.",
+      "checked": true
+    },
+    "thingvellir": {
+      "t": "Il parlamento nella spaccatura",
+      "s": "Nel 930 i capi dell'isola si riunirono all'aperto, in una valle che si apre tra due placche della Terra: nacque così l'Alþingi, il parlamento d'Islanda. Oggi si cammina nella stessa gola, Almannagjá, con le pareti di lava ai due lati.",
+      "f": "Almannagjá segna il bordo orientale della placca del Nord America. Þingvellir è patrimonio dell'Unesco.",
+      "checked": true
+    },
+    "eldheimar": {
+      "t": "La casa sotto la cenere",
+      "s": "La notte del 23 gennaio 1973 la terra si aprì ai bordi del paese. In meno di sei ore quasi tutti i 5.300 abitanti lasciarono l'isola. Quando tornarono, circa quattrocento edifici erano sotto la lava e la cenere. Una di quelle case è stata scavata, e intorno le hanno costruito il museo.",
+      "f": "Il giorno prima c'era burrasca, e tutte le barche da pesca erano rimaste in porto: per questo ci fu posto per portare via quasi tutti.",
+      "checked": true
+    },
+    "eldfell": {
+      "t": "Come si ferma un fiume di fuoco",
+      "s": "L'eruzione durò dal 23 gennaio al 3 luglio 1973. La lava avanzava verso l'ingresso del porto, e senza porto l'isola sarebbe morta. Allora gli abitanti cominciarono a raffreddarla con l'acqua del mare, spinta dalle pompe. La lava si fermò, e il porto oggi è più riparato di prima.",
+      "f": "L'isola è cresciuta di più di due chilometri quadrati. Per anni il calore della lava ha scaldato le case del paese.",
+      "checked": true
+    },
+    "skansinn": {
+      "t": "I pirati arrivarono dall'altra parte",
+      "s": "Il forte fu costruito nel 1586 per volere del re di Danimarca, contro i marinai inglesi che pescavano senza permesso. Nel 1627 arrivarono pirati partiti da Algeri. Sbarcarono dal lato opposto dell'isola, e il forte non servì a niente: 242 abitanti furono portati via come schiavi.",
+      "f": "Nella baia davanti al forte visse l'orca Keiko, la protagonista del film «Free Willy».",
+      "checked": true
+    },
+    "storhofdi": {
+      "t": "I bambini che salvano le pulcinelle",
+      "s": "A fine estate le giovani pulcinelle lasciano il nido di notte e cercano il mare. Le luci del paese le confondono, e molte atterrano per strada. Allora i bambini le raccolgono, le tengono al sicuro fino al mattino e le liberano sulla costa.",
+      "f": "Il guardiano del faro, Óskar J. Sigurðsson, ha messo l'anello a più di 80.000 uccelli: è un primato mondiale. La stazione del tempo qui ha misurato 61 metri al secondo, il vento più forte d'Islanda.",
+      "checked": true
+    },
+    "herjolfsdalur": {
+      "t": "Il primo colono e la festa",
+      "s": "Le antiche cronache dicono che Herjólfur Bárðarson si fermò qui intorno al 900, perché in questa valle c'era acqua dolce, rara sull'isola. Si racconta che una frana coprì la sua fattoria.",
+      "f": "Nel 1874 il maltempo impedì agli isolani di andare alla grande festa nazionale, e così ne fecero una loro in questa valle. Si ripete ancora ogni agosto, con migliaia di tende.",
+      "checked": true
+    },
+    "tjornin": {
+      "t": "Il laghetto che era mare",
+      "s": "Tjörnin nacque più di mille anni fa, quando un cordone di ghiaia separò questo pezzo d'acqua dal mare. Per secoli le maree più forti ci entrarono ancora. Solo nel 1913 si misero delle chiuse, e nel 1989 l'acqua diventò del tutto dolce.",
+      "f": "D'inverno un angolo del lago è scaldato con l'acqua calda della terra e non gela mai: le anatre restano lì tutto l'anno.",
+      "checked": true
+    },
+    "orto-botanico": {
+      "t": "La valle dei panni",
+      "s": "In questa valle c'erano le sorgenti calde che, si racconta, diedero il nome a Reykjavík: «baia dei fumi». La gente ci andava a fare il bagno, e le donne della città ci portavano i panni da lavare.",
+      "f": "La via principale del centro, Laugavegur, è la strada che si faceva per andare a lavare i panni in questa valle.",
       "checked": true
     }
   }

@@ -375,6 +375,205 @@
           "stops": []
         }
       ]
+    },
+    {
+      "id": "is-reykjavik-senza-auto",
+      "name": "Reykjavík e le cascate, senza auto",
+      "text": "Sei giorni con un solo letto e nessuna auto. Due giorni facili in città, uno sulla costa sud tra cascate e spiagge nere, uno al Cerchio d'Oro. Le due gite sono in pullman con la guida; per il resto bastano i piedi, gli autobus di linea e una piscina calda, come fanno gli islandesi. L'ultimo giorno in città fa anche da riserva, se il vento ferma una gita.",
+      "photo": "hallgrimskirkja",
+      "months": [5, 6, 7, 8, 9],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "KEF",
+      "budget_day_eur": null,
+      "early_visits": ["is-viaggiatore-sole"],
+      "climate": {
+        "base": "reykjavik",
+        "tmax_c": [3, 3, 4, 7, 10, 13, 15, 14, 11, 8, 5, 3],
+        "tmin_c": [-2, -2, -1, 1, 4, 7, 9, 9, 6, 3, 0, -2],
+        "years": "1991–2020",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Reykjav%C3%ADk"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "days": [
+        {
+          "title": "Arrivo a Reykjavík",
+          "art": "arrivo",
+          "base": "reykjavik",
+          "kind": "arrival",
+          "plan_b": "Se l'autobus 55 è già passato, o si arriva di notte, si prende il Flybus: parte circa 40 minuti dopo ogni atterraggio e porta alla stazione BSÍ.",
+          "stops": [
+            { "link": "is-bus-aeroporto" }
+          ]
+        },
+        {
+          "title": "La città a piedi",
+          "art": "basalto",
+          "base": "reykjavik",
+          "swappable": [],
+          "plan_b": "Con la pioggia va bene lo stesso: la chiesa e la Harpa sono al coperto. Poi si fa come gli islandesi, in piscina: la Sundhöll, vicino alla chiesa, ha vasche calde all'aperto, è aperta ogni giorno fino a sera e costa circa 1.500 corone.",
+          "stops": [
+            { "block": "is-hallgrimskirkja", "at": "10:00" },
+            { "block": "is-harpa", "at": "13:30" }
+          ]
+        },
+        {
+          "title": "La costa sud, tra cascate e sabbia nera",
+          "art": "cascatais",
+          "base": "reykjavik",
+          "swappable": [],
+          "plan_b": "Se il vento ferma i pullman, si chiede all'organizzatore un altro giorno o il rimborso, e oggi si fa il giorno del laghetto e dell'orto botanico, che è lì di riserva. Se ci sono posti, si scambiano anche le due gite. Chi perde la partenza chiama subito: disdire è gratis solo fino a 24 ore prima.",
+          "stops": [
+            { "block": "is-costa-sud-bus" }
+          ]
+        },
+        {
+          "title": "Il geyser, la cascata d'oro e la spaccatura",
+          "art": "geotermia",
+          "base": "reykjavik",
+          "swappable": [],
+          "plan_b": "Con pioggia o vento leggero si parte lo stesso. Chi perde il pullman delle 10:00 chiede un posto su quello delle 12:30. Se non si parte, si chiede un posto per un altro giorno e ci si scambia il giorno del laghetto e dell'orto botanico, che è lì di riserva.",
+          "stops": [
+            { "block": "is-cerchio-oro-bus", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "Il laghetto, l'orto botanico e la piscina",
+          "art": "scogliere",
+          "base": "reykjavik",
+          "swappable": [],
+          "plan_b": "È il giorno di riserva: se il vento ha fermato una gita, si parte oggi e questi posti si vedono nel giorno rimasto libero. Con la pioggia il municipio è al coperto, e la piscina Laugardalslaug, vicino all'orto, ha anche vasche al chiuso. Chi perde l'autobus torna in centro a piedi.",
+          "stops": [
+            { "block": "is-tjornin", "at": "10:00" },
+            { "block": "is-orto-botanico", "at": "13:30" }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Per un volo del mattino l'autobus 55 spesso non basta, e la domenica comincia tardi: la sera prima si prenota il Flybus, che parte dalla stazione BSÍ.",
+          "stops": [
+            { "link": "is-bus-aeroporto", "back": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is-vestmann-senza-auto",
+      "name": "Vulcani e pulcinelle, senza auto",
+      "text": "Otto giorni tra la capitale e un'isola, con autobus e traghetto. Prima la città e il Cerchio d'Oro, poi tre notti alle Vestmann: il vecchio forte sul porto, il vulcano nato nel 1973 e le pulcinelle di mare. L'ultima notte è di nuovo a Reykjavík, così il mare mosso non fa perdere il volo.",
+      "photo": "storhofdi",
+      "months": [6, 7, 8],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "KEF",
+      "budget_day_eur": null,
+      "early_visits": ["is-viaggiatore-sole"],
+      "climate": {
+        "base": "reykjavik",
+        "tmax_c": [3, 3, 4, 7, 10, 13, 15, 14, 11, 8, 5, 3],
+        "tmin_c": [-2, -2, -1, 1, 4, 7, 9, 9, 6, 3, 0, -2],
+        "years": "1991–2020",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Reykjav%C3%ADk"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "days": [
+        {
+          "title": "Arrivo a Reykjavík",
+          "art": "arrivo",
+          "base": "reykjavik",
+          "kind": "arrival",
+          "plan_b": "Se l'autobus 55 è già passato, o si arriva di notte, si prende il Flybus: parte circa 40 minuti dopo ogni atterraggio e porta alla stazione BSÍ.",
+          "stops": [
+            { "link": "is-bus-aeroporto" }
+          ]
+        },
+        {
+          "title": "La città a piedi",
+          "art": "basalto",
+          "base": "reykjavik",
+          "swappable": [],
+          "plan_b": "Con la pioggia va bene lo stesso: la chiesa e la Harpa sono al coperto. Poi si fa come gli islandesi, in piscina: la Sundhöll, vicino alla chiesa, ha vasche calde all'aperto, è aperta ogni giorno fino a sera e costa circa 1.500 corone.",
+          "stops": [
+            { "block": "is-hallgrimskirkja", "at": "10:00" },
+            { "block": "is-harpa", "at": "13:30" }
+          ]
+        },
+        {
+          "title": "Il geyser, la cascata d'oro e la spaccatura",
+          "art": "geotermia",
+          "base": "reykjavik",
+          "swappable": [],
+          "plan_b": "Con pioggia o vento leggero si parte lo stesso. Chi perde il pullman delle 10:00 chiede un posto su quello delle 12:30. Se la gita è annullata, si chiede il rimborso e si va alla piscina Laugardalslaug, che ha vasche al coperto e all'aperto.",
+          "stops": [
+            { "block": "is-cerchio-oro-bus", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "Autobus e nave verso l'isola",
+          "art": "scogliere",
+          "base": "vestmannaeyjar",
+          "swappable": [],
+          "plan_b": "Chi perde l'autobus del mattino prende quello della sera, alle 17:40 da Mjódd (orario 2026), e la nave delle 21:00: il forte si vede domani pomeriggio. Se il mare è grosso la nave parte da Þorlákshöfn: la sera prima si guarda herjolfur.is, e l'autobus speciale parte da Mjódd alle 09:00 o alle 18:00.",
+          "stops": [
+            { "link": "is-bus-landeyjahofn" },
+            { "link": "is-traghetto-vestmannaeyjar", "at": "12:00" },
+            { "block": "is-skansinn", "at": "14:30" }
+          ]
+        },
+        {
+          "title": "Il vulcano nato in una notte",
+          "art": "vulcano",
+          "base": "vestmannaeyjar",
+          "swappable": [],
+          "plan_b": "Con vento forte o pioggia non si sale: si va a Eldheimar, il museo costruito intorno a una casa sepolta dalla cenere, a circa 1,7 km dal porto. È aperto ogni giorno dalle 10 alle 18 e costa 3.200 corone (2026). La salita si sposta a domani. Con il sole il pomeriggio è libero: il museo va bene lo stesso, o la piscina del paese con tre vasche calde.",
+          "waiting": ["is-eldheimar"],
+          "stops": [
+            { "block": "is-eldfell", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "Pulcinelle di mare",
+          "art": "scogliere",
+          "base": "vestmannaeyjar",
+          "swappable": [],
+          "plan_b": "Se il vento ferma l'uscita, si prova la sera a piedi. Con pioggia e vento si va al museo Eldheimar, aperto ogni giorno dalle 10 alle 18: 3.200 corone (2026). Le pulcinelle si vedono al coperto anche nel centro sul porto che cura quelle ferite: 3.560 corone (2026).",
+          "stops": [
+            { "block": "is-storhofdi", "at": "10:00" },
+            { "block": "is-herjolfsdalur", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Di nuovo in città, con calma",
+          "art": "cascatais",
+          "base": "reykjavik",
+          "kind": "transfer",
+          "swappable": [],
+          "plan_b": "È anche il giorno di riserva. Se la nave del mattino non parte, o si perde l'autobus, ce n'è un altro la sera: con la nave delle 18:00 si prende quello delle 20:40 e si è a Mjódd alle 22:54. Se tutto va bene, il pomeriggio è per la piscina.",
+          "stops": [
+            { "link": "is-traghetto-vestmannaeyjar", "at": "09:00", "back": true },
+            { "link": "is-bus-landeyjahofn", "back": true }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Per un volo del mattino l'autobus 55 spesso non basta, e la domenica comincia tardi: la sera prima si prenota il Flybus, che parte dalla stazione BSÍ.",
+          "stops": [
+            { "link": "is-bus-aeroporto", "back": true }
+          ]
+        }
+      ]
     }
   ]
 }

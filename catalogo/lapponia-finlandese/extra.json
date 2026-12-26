@@ -264,6 +264,39 @@
       "a": 0,
       "x": "Nel 1938, tra i primi della Finlandia.",
       "block": "fi-yllas-cima"
+    },
+    {
+      "q": "Da dove vengono i mattoni della cattedrale Uspenski?",
+      "o": [
+        "Da un castello svedese",
+        "Da una fortezza demolita nelle isole Åland",
+        "Dal municipio vecchio"
+      ],
+      "a": 1,
+      "x": "Settecentomila, portati sulle chiatte.",
+      "block": "fi-uspenski"
+    },
+    {
+      "q": "Chi cominciò a costruire Suomenlinna, nel 1748?",
+      "o": [
+        "Gli svedesi",
+        "I russi",
+        "I danesi"
+      ],
+      "a": 0,
+      "x": "Allora la Finlandia faceva parte della Svezia.",
+      "block": "fi-suomenlinna"
+    },
+    {
+      "q": "Che cosa vuol dire Oodi?",
+      "o": [
+        "Libro",
+        "Neve",
+        "Ode"
+      ],
+      "a": 2,
+      "x": "Una poesia per festeggiare. Il nome fu scelto tra circa 1.600 proposte.",
+      "block": "fi-oodi"
     }
   ],
   "facts": [
@@ -330,6 +363,14 @@
     {
       "block": "fi-yllas-cima",
       "text": "La cabinovia di Ylläs sale in meno di dieci minuti."
+    },
+    {
+      "block": "fi-suomenlinna",
+      "text": "Suomenlinna è patrimonio dell'Unesco dal 1991."
+    },
+    {
+      "block": "fi-oodi",
+      "text": "Oodi ha aperto il 5 dicembre 2018, il giorno prima della festa dell'indipendenza finlandese."
     }
   ],
   "missions": [
@@ -424,11 +465,42 @@
     {
       "block": null,
       "team": "L'ultima foto prima del volo, con il berretto in testa."
+    },
+    {
+      "block": "fi-uspenski",
+      "team": "Contate le cupole dorate dal basso. Poi confrontate i numeri."
+    },
+    {
+      "block": "fi-suomenlinna",
+      "solo": "Trova un punto dove si vede solo mare e nessuna casa."
+    },
+    {
+      "block": "fi-oodi",
+      "team": "Ognuno sceglie un libro in finlandese e ne inventa la trama guardando la copertina."
+    },
+    {
+      "block": "fi-kiilopaa-parco",
+      "solo": "Fermati dopo il cancello del parco e conta i suoni che senti in un minuto."
     }
   ],
   "bingo": [
-    { "text": "Un cartello in lingua sami", "blocks": ["fi-siida", "fi-siida-aperto", "fi-lago-inari", "fi-juutua", "fi-saariselka-bosco"] },
-    { "text": "La luce blu di mezzogiorno", "months": [12, 1] },
+    {
+      "text": "Un cartello in lingua sami",
+      "blocks": [
+        "fi-siida",
+        "fi-siida-aperto",
+        "fi-lago-inari",
+        "fi-juutua",
+        "fi-saariselka-bosco"
+      ]
+    },
+    {
+      "text": "La luce blu di mezzogiorno",
+      "months": [
+        12,
+        1
+      ]
+    },
     "Una renna",
     "L'aurora, o anche solo le stelle",
     "Un abete piegato dalla neve",

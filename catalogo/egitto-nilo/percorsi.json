@@ -1,0 +1,378 @@
+{
+ "format": 2,
+ "routes": [
+  {
+   "id": "eg-luxor",
+   "name": "Luxor, le due rive del Nilo",
+   "text": "Quattro notti nello stesso letto, tra la riva dei templi e quella delle tombe. Karnak di mattina presto, il tempio di Luxor illuminato la sera, la Valle dei Re, il villaggio degli artigiani. Si gira a piedi, in traghetto e in taxi, con i pomeriggi liberi.",
+   "photo": "tempio-luxor",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "LXR",
+   "budget_day_eur": null,
+   "budget_note": "Biglietti dal sito del ministero del turismo e dalla biglietteria ufficiale, letti a dicembre 2026. Letti, cibo, taxi e auto con autista vengono da guide che non sempre sono d'accordo: a Natale e Capodanno si spende di più. Non è contato il visto, circa 30-36 euro a testa.",
+   "early_visits": [
+    "eg-corniche-luxor"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Luxor",
+     "art": "arrivo",
+     "base": "luxor",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "eg-taxi-aeroporto-luxor",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi arriva tardi va dritto in albergo: il tempio di Luxor c'è anche domani sera. Prima di uscire dall'aeroporto si compra il visto e si prelevano un po' di lire."
+    },
+    {
+     "title": "Karnak la mattina, Luxor la sera",
+     "art": "egkarnak",
+     "base": "luxor",
+     "stops": [
+      {
+       "block": "eg-karnak",
+       "at": "08:00"
+      },
+      {
+       "block": "eg-tempio-luxor",
+       "at": "17:00"
+      }
+     ],
+     "plan_b": "Con troppo caldo o stanchezza si accorcia Karnak e si torna in albergo: la sala delle colonne e gli obelischi bastano. Nel Ramadan si chiede a che ora chiude il tempio di Luxor."
+    },
+    {
+     "title": "La Valle dei Re e Hatshepsut",
+     "art": "egvalle",
+     "base": "luxor",
+     "stops": [
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "07:00"
+      },
+      {
+       "block": "eg-valle-re",
+       "at": "08:00"
+      },
+      {
+       "block": "eg-hatshepsut",
+       "at": "11:00"
+      },
+      {
+       "block": "eg-colossi",
+       "at": "12:45"
+      },
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "13:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Al molo della riva ovest si concorda un taxi per tutto il giro, circa 800-1.200 lire con le attese. Se fa troppo caldo si salta Hatshepsut da vicino e la si guarda dal piazzale."
+    },
+    {
+     "title": "Il villaggio di chi scavava le tombe",
+     "art": "eghatshepsut",
+     "base": "luxor",
+     "stops": [
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "07:30"
+      },
+      {
+       "block": "eg-deir-el-medina",
+       "at": "08:30"
+      },
+      {
+       "block": "eg-medinet-habu",
+       "at": "10:15"
+      },
+      {
+       "block": "eg-ramesseum",
+       "at": "12:15"
+      },
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "13:45",
+       "back": true
+      }
+     ],
+     "plan_b": "Con troppo caldo si lascia il Ramesseum e si torna prima. Il pomeriggio è libero, per il lungofiume o il mercato."
+    },
+    {
+     "title": "Il museo e il volo",
+     "art": "egmuseo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "eg-museo-luxor",
+       "at": "09:00"
+      },
+      {
+       "link": "eg-taxi-aeroporto-luxor",
+       "at": "11:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la mattina si va dritti in aeroporto. Con un volo la sera si lasciano le valigie in albergo e si passeggia sul lungofiume."
+    }
+   ]
+  },
+  {
+   "id": "eg-luxor-assuan",
+   "name": "Da Luxor ad Assuan lungo il Nilo",
+   "text": "Otto giorni seguendo il fiume verso sud. Prima Luxor e le sue tombe, poi un giorno in auto con autista, con due templi per strada, e Assuan, con le isole, la feluca e il tempio di Iside sull'acqua. Si torna in treno, guardando il Nilo dal finestrino.",
+   "photo": "file",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "LXR",
+   "budget_day_eur": null,
+   "budget_note": "Biglietti dal sito del ministero del turismo e dalla biglietteria ufficiale, letti a dicembre 2026. Letti, cibo, taxi e auto con autista vengono da guide che non sempre sono d'accordo: a Natale e Capodanno si spende di più. Non è contato il visto, circa 30-36 euro a testa.",
+   "early_visits": [
+    "eg-corniche-luxor"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Luxor",
+     "art": "arrivo",
+     "base": "luxor",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "eg-taxi-aeroporto-luxor",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi arriva tardi va dritto in albergo: il tempio di Luxor c'è anche domani sera. Prima di uscire dall'aeroporto si compra il visto e si prelevano un po' di lire."
+    },
+    {
+     "title": "Karnak la mattina, Luxor la sera",
+     "art": "egkarnak",
+     "base": "luxor",
+     "stops": [
+      {
+       "block": "eg-karnak",
+       "at": "08:00"
+      },
+      {
+       "block": "eg-tempio-luxor",
+       "at": "17:00"
+      }
+     ],
+     "plan_b": "Con troppo caldo o stanchezza si accorcia Karnak e si torna in albergo: la sala delle colonne e gli obelischi bastano. Nel Ramadan si chiede a che ora chiude il tempio di Luxor."
+    },
+    {
+     "title": "La Valle dei Re e Hatshepsut",
+     "art": "egvalle",
+     "base": "luxor",
+     "stops": [
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "07:00"
+      },
+      {
+       "block": "eg-valle-re",
+       "at": "08:00"
+      },
+      {
+       "block": "eg-hatshepsut",
+       "at": "11:00"
+      },
+      {
+       "block": "eg-colossi",
+       "at": "12:45"
+      },
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "13:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Al molo della riva ovest si concorda un taxi per tutto il giro, circa 800-1.200 lire con le attese. Se fa troppo caldo si salta Hatshepsut da vicino e la si guarda dal piazzale."
+    },
+    {
+     "title": "Due templi sulla strada per Assuan",
+     "art": "egedfu",
+     "base": "assuan",
+     "stops": [
+      {
+       "link": "eg-auto-luxor-edfu",
+       "at": "07:30"
+      },
+      {
+       "block": "eg-edfu",
+       "at": "09:30"
+      },
+      {
+       "link": "eg-auto-edfu-kom-ombo",
+       "at": "11:15"
+      },
+      {
+       "block": "eg-kom-ombo",
+       "at": "12:30"
+      },
+      {
+       "link": "eg-auto-kom-ombo-assuan",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Se l'auto non arriva si va in stazione: ci sono treni per Assuan, ma senza i due templi. Si parte presto per arrivare con la luce: di notte non si viaggia in strada."
+    },
+    {
+     "title": "Il tempio sull'isola",
+     "art": "egfile",
+     "base": "assuan",
+     "stops": [
+      {
+       "link": "eg-taxi-barca-file",
+       "at": "07:30"
+      },
+      {
+       "block": "eg-file",
+       "at": "08:30"
+      },
+      {
+       "link": "eg-taxi-barca-file",
+       "at": "10:20",
+       "back": true
+      },
+      {
+       "block": "eg-obelisco",
+       "at": "11:20"
+      },
+      {
+       "block": "eg-museo-nubiano",
+       "at": "13:00"
+      }
+     ],
+     "plan_b": "Con vento forte le barche possono aspettare: si comincia dal museo e dall'obelisco e si va all'isola appena si può, prima delle 15. Giovedì e venerdì il museo di solito riapre la sera."
+    },
+    {
+     "title": "Isole, orti e una vela",
+     "art": "egfeluca",
+     "base": "assuan",
+     "stops": [
+      {
+       "block": "eg-elefantina",
+       "at": "08:30"
+      },
+      {
+       "block": "eg-giardino",
+       "at": "11:15"
+      },
+      {
+       "block": "eg-feluca",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Senza vento la feluca non va: si passa il pomeriggio sul lungofiume e la sera al mercato, a due passi dalla stazione."
+    },
+    {
+     "title": "In treno lungo il Nilo",
+     "art": "egtreno",
+     "base": "luxor",
+     "stops": [
+      {
+       "link": "eg-treno-assuan-luxor",
+       "at": "07:30"
+      },
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "12:30"
+      },
+      {
+       "block": "eg-medinet-habu",
+       "at": "13:15"
+      },
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "15:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Se il treno delle 7:30 è pieno, un orario ne mette un altro alle 10:00, che arriva verso le 13:05. Con un ritardo si salta Medinet Habu e si passa la sera sul lungofiume."
+    },
+    {
+     "title": "Il museo e il volo",
+     "art": "egmuseo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "eg-museo-luxor",
+       "at": "09:00"
+      },
+      {
+       "link": "eg-taxi-aeroporto-luxor",
+       "at": "11:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la mattina si va dritti in aeroporto. Con un volo la sera si lasciano le valigie in albergo e si passeggia sul lungofiume."
+    }
+   ],
+   "variants": [
+    {
+     "id": "assuan",
+     "text": "Si riparte dall'aeroporto di Assuan, di solito con uno scalo al Cairo: niente treno, e una mattina in più per le tombe dei nobili.",
+     "replace": [
+      7,
+      8
+     ],
+     "airport_out": "ASW",
+     "days": [
+      {
+       "title": "La collina dei governatori",
+       "art": "egvalle",
+       "base": "assuan",
+       "stops": [
+        {
+         "block": "eg-tombe-nobili",
+         "at": "08:00"
+        },
+        {
+         "block": "eg-suk-assuan",
+         "at": "17:30"
+        }
+       ],
+       "plan_b": "Chi non vuole salire resta sulla riva est, tra il lungofiume e i caffè. Il pomeriggio è libero."
+      },
+      {
+       "title": "Il volo da Assuan",
+       "art": "rientro",
+       "base": null,
+       "kind": "departure",
+       "stops": [
+        {
+         "link": "eg-taxi-aeroporto-assuan",
+         "at": "09:00"
+        }
+       ],
+       "plan_b": "Con un volo la sera si lasciano le valigie in albergo e si torna sul lungofiume."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -69,9 +69,11 @@ function sun(ds, lat, lng, tz) {
   if (!h) return { rise: '—', set: '—', len: '0h', h, ...altro };
   return { rise: t(Jt - h / 48), set: t(Jt + h / 48), len: dura(h), h, ...altro };
 }
+// Dove si passa la giornata, per la luce e le previsioni: vicino al letto. Chi la sera sale su un treno di notte è ancora dove il treno parte, non dove arriva
+const diGiorno = d => !d.base && d.stops.find(s => s.notte)?.da || d.ll;
 // La luce di un giorno: le caselle [etichetta, valore], la riga dell'alba, e una frase quando il sole non tramonta o non sorge
 function luce(d) {
-  const s = sun(d.d, d.ll[0], d.ll[1], d.tz);
+  const s = sun(d.d, ...diGiorno(d), d.tz);
   if (s.h === 24) return { box: [['Sole', 'Non cala'], ['Luce', '24h']], alba: 'Il sole non tramonta', frase: 'Il sole non tramonta: resta chiaro anche di notte.' };
   if (!s.h) return { box: [['Sole', 'Non sorge'], ['Chiarore', s.dura || 'No']], alba: 'Il sole non sorge', frase: s.chiaro ? `Il sole non sorge: c'è una luce azzurra dalle ${s.chiaro[0]} alle ${s.chiaro[1]}, più o meno.` : 'Il sole non sorge, ed è buio anche a mezzogiorno.' };
   return { box: [['Tramonto', s.set], ['Luce', s.len]], alba: 'Alba ' + s.rise, frase: s.chiaro && `Il sole resta su per poco, ma c'è chiaro dalle ${s.chiaro[0]} alle ${s.chiaro[1]}, più o meno.` };
@@ -238,12 +240,12 @@ const pianoB = (i, titolo) => DAYS[i].b ? `<details class="road pianob" data-pb=
 // Sopra la valigia, negli ultimi giorni prima di partire: che cosa dicono le previsioni, posto per posto, in una riga
 async function meteoValigia() {
   const L = DAYS.map((d, i) => [d, i]).filter(([, i]) => meteoSlot(i)); if (!L.length) return;
-  const X = (await Promise.all(L.map(([d, i]) => meteoFor(d.ll, d.tz).then(c => c?.days[d.d] && { i, ...c.days[d.d] })))).filter(Boolean), el = $('#meteo-valigia'); if (!X.length || !el) return;
+  const X = (await Promise.all(L.map(([d, i]) => meteoFor(diGiorno(d), d.tz).then(c => c?.days[d.d] && { i, ...c.days[d.d] })))).filter(Boolean), el = $('#meteo-valigia'); if (!X.length || !el) return;
   const acqua = X.filter(x => x.mm >= 1).length, n = X.length, vento = ventoTxt(Math.max(...X.map(x => x.vento || 0))), giorni = n === DAYS.length ? 'Previsioni per tutto il viaggio' : n === 1 ? `Previsioni per il giorno ${X[0].i + 1}` : `Previsioni per i primi ${n} giorni`;
   el.textContent = `${giorni}: da ${Math.round(Math.min(...X.map(x => x.min)))}° a ${Math.round(Math.max(...X.map(x => x.max)))}°, ${acqua ? n === 1 ? 'con pioggia' : `pioggia in ${acqua} ${acqua === 1 ? 'giorno' : 'giorni'} su ${n}` : 'senza pioggia'}${vento ? `, ${vento} nel giorno più ventoso` : ''}.`;
 }
 async function loadMeteo(el) {
-    const i = +el.dataset.meteo, d = DAYS[i], c = await meteoFor(d.ll, d.tz), x = c && c.days[d.d];
+    const i = +el.dataset.meteo, d = DAYS[i], c = await meteoFor(diGiorno(d), d.tz), x = c && c.days[d.d];
     if (!x) { el.remove(); return; }
     const [ic, lab] = metSym(x.sym), old = Date.now() - c.t > 3 * 36e5;
     el.innerHTML = `<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(x.max)}° / ${Math.round(x.min)}°</b> · ${esc(lab || 'Previsione')}${x.mm >= 0.5 ? ` · ${String(x.mm).replace('.', ',')} mm` : ''}${ventoTxt(x.vento) ? ' · ' + ventoTxt(x.vento) : ''}<small>${d.base ? prepA(d.base) + ' ' + esc(d.base) : ''}${old ? ` · previsione ${new Date(c.t).toDateString() === new Date().toDateString() ? '' : `del ${fmtS(iso(new Date(c.t)))}, `}delle ${new Date(c.t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : ''}</small></span>`;
@@ -1345,7 +1347,7 @@ async function salvaTutto() {
     for (const u of [...rete.manca]) { if (await salvaFoto(u)) rete.manca = rete.manca.filter(x => x !== u); else if (!navigator.onLine) break; reteScrivi(); }
     rete.lavora = false; reteScrivi();
     // E le previsioni dei giorni vicini, un posto alla volta
-    for (const [i, d] of DAYS.entries()) if (meteoSlot(i)) await meteoFor(d.ll, d.tz);
+    for (const [i, d] of DAYS.entries()) if (meteoSlot(i)) await meteoFor(diGiorno(d), d.tz);
   }
   rete.inizio = false;
 }

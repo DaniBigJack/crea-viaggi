@@ -333,6 +333,52 @@
       "sources": ["https://en.wikipedia.org/wiki/St._Mark%27s_Church,_Zagreb", "https://www.infozagreb.hr/en/", "https://en.wikivoyage.org/wiki/Zagreb"],
       "checked_at": "2026-12-23",
       "open": ["11:00", "17:00"]
+    },
+    {
+      "id": "hr-tkalciceva",
+      "destination": "croazia",
+      "base": "zagabria",
+      "name": "Piazza Ban Jelačić e il mercato Dolac",
+      "category": "citta",
+      "ll": [
+        45.8127,
+        15.9785
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:00",
+        "12:00"
+      ],
+      "car_free": true,
+      "warning": "Il mercato si vede di mattina: chiude nel primo pomeriggio, e la domenica prima. Le fonti non danno tutte la stessa ora.",
+      "text": "La piazza principale di Zagabria e, lì accanto, il Dolac, uno dei mercati più grandi della città. Poi si continua per la Tkalčićeva, la via dei locali.",
+      "photo": "ban-jelacic",
+      "art": "zagabria",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Zagreb",
+        "https://www.croatiaweek.com/zagreb-farmers-markets-new-working-hours-announced/"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }

@@ -850,6 +850,135 @@
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-470"
       ],
       "checked_at": "2026-12-25"
+    },
+    {
+      "id": "es-bus-laguna-cumbre",
+      "by": "bus",
+      "from": "la-laguna",
+      "to": "casa-forestal",
+      "both_ways": false,
+      "hours": 1.5,
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "weather": true,
+      "cost_eur": 0,
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "operator": "TITSA",
+      "text": "Con la tessera giornaliera. Linea 77, dal capolinea di La Laguna alle 10:00, tutti i giorni. Corre sulla cresta di Anaga e fa una deviazione fino a Roque Negro e Afur; poi si scende a Casas de la Cumbre e si cercano la casa forestale e il cartello di Las Vueltas. L'ora di passaggio non è nell'orario: contiamo circa un'ora e un quarto. Si chiede all'autista di avvisare.",
+      "warning": "È l'unica corsa della mattina buona per questa passeggiata: chi la perde sceglie un altro giorno. Strada stretta e piena di curve. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Intercambiador di La Laguna", "ll": [28.4804, -16.3169] },
+      "sources": [
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-077",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-076"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "es-bus-taganana-laguna",
+      "by": "bus",
+      "from": "taganana",
+      "to": "la-laguna",
+      "both_ways": false,
+      "hours": 1.75,
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "weather": true,
+      "cost_eur": 0,
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "operator": "TITSA",
+      "text": "Con la tessera giornaliera. Due autobus. La 946 passa da Taganana alle 14:25 e alle 15:45 nei giorni feriali, alle 15:35 il sabato, la domenica e nelle feste, e arriva a Santa Cruz in circa un'ora. Lì, nella stessa stazione, si prende la 15: passa spesso e in un quarto d'ora è a La Laguna.",
+      "warning": "Dopo restano due corse: alle 18:25 e 20:40 nei feriali, alle 18:15 e 21:05 negli altri giorni. Chi perde l'ultima deve chiamare un taxi dal paese: a piedi al buio non si torna. Si aspetta alla fermata qualche minuto prima. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "sources": [
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-946",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-015"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "es-bus-puerto-portelas",
+      "by": "bus",
+      "from": "puerto-de-la-cruz",
+      "to": "bus-portelas",
+      "both_ways": false,
+      "hours": 2.75,
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "weather": true,
+      "cost_eur": 0,
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "operator": "TITSA",
+      "text": "Con la tessera giornaliera. Due autobus. La 363 va a Buenavista, il capolinea, in un'ora e mezza: parte da Puerto alle 8:20 nei giorni feriali e alle 8:10 il sabato e la domenica. Alle 10:30 parte la 355 per Masca: si scende prima, a Las Portelas. L'ora di passaggio non è scritta: contiamo circa venti minuti.",
+      "warning": "Meglio non perdere la corsa delle 10:30 da Buenavista: la prossima è alle 12:25, tardi per camminare con calma nei mesi freddi. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
+      "sources": [
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-355",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-366"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "es-bus-masca-puerto",
+      "by": "bus",
+      "from": "bus-masca",
+      "to": "puerto-de-la-cruz",
+      "both_ways": false,
+      "hours": 2.5,
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "weather": true,
+      "cost_eur": 0,
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "operator": "TITSA",
+      "text": "Con la tessera giornaliera. La 355 torna a Buenavista alle 13:40, alle 14:50 e alle 16:35, in mezz'ora. Al capolinea si cambia con la 363, che parte ogni mezz'ora circa e in un'ora e mezza è a Puerto de la Cruz.",
+      "warning": "Dal mercoledì al sabato c'è più gente, e chi ha camminato nella gola sale per primo: si va alla fermata presto. Se è pieno si aspetta la corsa dopo; le ultime sono alle 18:35 e alle 19:45. Persa anche quella serve un taxi. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Masca, fermata 4558", "ll": [28.3066, -16.8402] },
+      "sources": [
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-355",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "es-bus-puerto-cristianos",
+      "by": "bus",
+      "from": "puerto-de-la-cruz",
+      "to": "los-cristianos",
+      "both_ways": false,
+      "hours": 2.5,
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "weather": false,
+      "cost_eur": 0,
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "operator": "TITSA",
+      "text": "Con la tessera giornaliera. Due autobus. La 343 parte da Puerto alle 10:15 nei giorni feriali e alle 9:20 il sabato, la domenica e nelle feste, e in 1 ora e 40 è alla stazione di Costa Adeje. Da lì la 473 o la 467 arrivano a Los Cristianos in circa un quarto d'ora.",
+      "warning": "La 343 ha solo quattro corse al giorno; la prossima è alle 14:45, o alle 13:40 il sabato e la domenica. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
+      "sources": [
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-343",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-473",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-467"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "es-bus-cristianos-amarilla",
+      "by": "bus",
+      "from": "los-cristianos",
+      "to": "es-montana-amarilla",
+      "both_ways": true,
+      "hours": 1,
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "weather": false,
+      "cost_eur": 0,
+      "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
+      "runs": ["07:15", "21:20"],
+      "runs_back": ["05:55", "20:00"],
+      "every_min": 20,
+      "operator": "TITSA",
+      "text": "Con la tessera giornaliera. Linea 467, ogni 20 minuti circa, tutti i giorni: in poco più di mezz'ora è a Costa del Silencio. Da lì si va a piedi verso il mare e la montagna gialla; quanto è lungo questo pezzo non è scritto nelle pagine lette.",
+      "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "board": { "name": "Los Cristianos, fermata principale 7140", "ll": [28.0543, -16.7121] },
+      "sources": [
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-467"
+      ],
+      "checked_at": "2026-12-26"
     }
   ]
 }

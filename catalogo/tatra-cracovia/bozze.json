@@ -2,46 +2,6 @@
  "format": 2,
  "drafts": [
   {
-   "id": "pl-gubalowka",
-   "destination": "tatra-cracovia",
-   "base": "zakopane",
-   "name": "La funicolare di Gubałówka",
-   "category": "montagna",
-   "ll": [
-    49.3075,
-    19.9358
-   ],
-   "months": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "duration_h": 2,
-   "difficulty": 1,
-   "wild": 2,
-   "cost_eur": null,
-   "cost_note": "Prezzo e orari non letti: il sito della funicolare non si apre da qui.",
-   "optional": false,
-   "weather": true,
-   "art": "funicolare",
-   "text": "Dal 1938 una funicolare sale dal mercato alla collina di Gubałówka, a 1.129 metri. Da lassù, con il cielo sereno, si vedono Zakopane e i Tatra.",
-   "level": "researched",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Guba%C5%82%C3%B3wka",
-    "https://en.wikivoyage.org/wiki/Zakopane"
-   ],
-   "checked_at": "2026-12-25"
-  },
-  {
    "id": "pl-kasprowy",
    "destination": "tatra-cracovia",
    "base": "zakopane",
@@ -93,6 +53,35 @@
    "checked_at": "2026-12-25"
   },
   {
+   "id": "pl-droga-reglami",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "La Droga pod Reglami, sotto il Giewont",
+   "category": "montagna",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "duration_h": 2.5,
+   "cost_eur": null,
+   "cost_note": "Non sappiamo se per questa strada serve il biglietto del parco, che costa 11 złoty.",
+   "optional": true,
+   "alternative": "Si resta in paese, tra le case di legno e un caffè.",
+   "weather": true,
+   "text": "Una strada quasi piana ai piedi del bosco, sul bordo del parco, da Wielka Krokiew verso la valle Strążyska. Le guide la consigliano per le passeggiate d'inverno. È però un sentiero segnato, e nessuna pagina ufficiale letta parla di valanghe su questo tratto: finché manca, d'inverno non la proponiamo. Manca anche una foto che la nomina.",
+   "level": "researched",
+   "sources": [
+    "https://tpn.gov.pl/aktualnosci/prace-na-drodze-pod-reglami-zakonczone",
+    "https://tpn.gov.pl/komunikat-turystyczny",
+    "https://zimowe-szlaki.gorskasciezka.pl/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
    "id": "pl-museo-tatra",
    "destination": "tatra-cracovia",
    "base": "zakopane",
@@ -139,44 +128,6 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Zakopane",
     "https://en.wikivoyage.org/wiki/Zakopane"
-   ],
-   "checked_at": "2026-12-25"
-  },
-  {
-   "id": "pl-grotta-drago",
-   "destination": "tatra-cracovia",
-   "base": "krakow",
-   "name": "La grotta del drago",
-   "category": "castello",
-   "ll": [
-    50.053,
-    19.9339
-   ],
-   "months": [
-    5,
-    6,
-    7,
-    8,
-    9,
-    10
-   ],
-   "difficulty": 2,
-   "wild": 1,
-   "duration_h": 0.5,
-   "cost_eur": 2,
-   "cost_note": "9 złoty, alla macchinetta vicino all'ingresso.",
-   "optional": false,
-   "weather": false,
-   "open": [
-    "10:00",
-    "17:00"
-   ],
-   "art": "drago",
-   "text": "Una grotta sotto il Wawel: è lunga 270 metri e se ne visitano 81, scendendo una scala a chiocciola fino alla statua del drago.",
-   "level": "researched",
-   "sources": [
-    "https://krakow.travel/3-krakow-smocza-jama",
-    "https://www.routard.com/fr/guide/europe/pologne/cracovie/smocza-jama-grotte-du-dragon"
    ],
    "checked_at": "2026-12-25"
   },

@@ -233,7 +233,13 @@
       "x": "Circa 60 metri.",
       "block": "is-skogafoss"
     },
-    { "q": "Fino a quando la birra è stata vietata in Islanda?", "o": ["1919", "1959", "1989"], "a": 2, "x": "Fino al 1° marzo 1989.", "block": null }
+    { "q": "Fino a quando la birra è stata vietata in Islanda?", "o": ["1919", "1959", "1989"], "a": 2, "x": "Fino al 1° marzo 1989.", "block": null },
+    {"q": "A che cosa somiglia la facciata di Hallgrímskirkja?", "o": ["Alle vele di una nave", "Alle colonne di basalto", "A un ghiacciaio"], "a": 1, "x": "Alle colonne di basalto: l'architetto si ispirò alla lava dell'isola.", "block": "is-hallgrimskirkja"},
+    {"q": "In che anno è nato il vulcano Eldfell?", "o": ["1773", "1873", "1973"], "a": 2, "x": "Nel 1973: in una notte di gennaio la terra si aprì a un chilometro dal centro del paese.", "block": "is-eldfell"},
+    {"q": "Come fu salvato il porto di Heimaey dalla lava?", "o": ["Con un muro di pietra", "Con l'acqua del mare", "Con la neve"], "a": 1, "x": "Pompando acqua di mare sulla lava, per raffreddarla e fermarla.", "block": "is-eldfell"},
+    {"q": "Da dove venivano i pirati che assalirono l'isola nel 1627?", "o": ["Da Algeri", "Da Londra", "Da Bergen"], "a": 0, "x": "Da Algeri: portarono via 242 abitanti.", "block": "is-skansinn"},
+    {"q": "Che cosa fanno i bambini dell'isola a fine estate?", "o": ["Salvano le giovani pulcinelle", "Raccolgono le patate", "Dipingono le barche"], "a": 0, "x": "Raccolgono le pulcinelle che si perdono in paese e le liberano in mare.", "block": "is-storhofdi"},
+    {"q": "Perché un angolo del laghetto Tjörnin non gela mai?", "o": ["Perché è salato", "Perché è scaldato con l'acqua calda della terra", "Perché è molto profondo"], "a": 1, "x": "È scaldato con l'acqua calda della terra, così le anatre ci restano tutto l'inverno.", "block": "is-tjornin"}
   ],
   "facts": [
     { "block": "is-vidgelmir", "text": "Víðgelmir è lunga 1.585 metri: è il tubo di lava più grande d'Islanda, con gallerie alte fino a 15 metri." },
@@ -399,7 +405,15 @@
       "block": "is-reynisfjara",
       "text": "A Reynisfjara le onde anomale arrivano senza preavviso molto più in alto delle altre: ci sono stati incidenti anche mortali."
     },
-    { "block": null, "text": "In Islanda la birra è stata vietata fino al 1° marzo 1989: oggi quel giorno si festeggia come \"giorno della birra\"." }
+    { "block": null, "text": "In Islanda la birra è stata vietata fino al 1° marzo 1989: oggi quel giorno si festeggia come \"giorno della birra\"." },
+    {"block": "is-hallgrimskirkja", "text": "L'organo di Hallgrímskirkja ha 5.275 canne."},
+    {"block": "is-harpa", "text": "La Harpa è aperta dal 2011: la facciata è di Ólafur Elíasson."},
+    {"block": null, "text": "Prima di entrare in una piscina islandese ci si lava senza costume: è la regola per tutti, e tiene pulita l'acqua."},
+    {"block": "is-eldfell", "text": "Durante l'eruzione del 1973 quasi tutti gli abitanti di Heimaey lasciarono l'isola in meno di sei ore."},
+    {"block": "is-eldfell", "text": "Con la lava del 1973 l'isola di Heimaey è cresciuta di più di due chilometri quadrati."},
+    {"block": "is-storhofdi", "text": "A Stórhöfði il vento ha toccato i 61 metri al secondo: è il primato d'Islanda."},
+    {"block": "is-storhofdi", "text": "La pulcinella più vecchia trovata alle isole Vestmann aveva 38 anni."},
+    {"block": "is-orto-botanico", "text": "Laugavegur, la via principale del centro di Reykjavík, era la strada delle donne che andavano a lavare i panni nelle sorgenti calde."}
   ],
   "missions": [
     { "block": null, "team": "La prima foto di gruppo in Islanda, con il vento nei capelli." },
@@ -440,6 +454,11 @@
     { "block": "is-svartifoss", "solo": "Fotografa le colonne di basalto di Svartifoss dal basso." },
     { "block": "is-seljalandsfoss", "team": "Foto di gruppo dietro la cascata di Seljalandsfoss." },
     { "block": "is-strokkur", "solo": "Fotografa lo Strokkur nel momento esatto dell'eruzione." },
+    {"block": "is-harpa", "solo": "Fotografa il porto attraverso i vetri della Harpa."},
+    {"block": "is-hallgrimskirkja", "team": "Foto di gruppo davanti a Hallgrímskirkja, con le braccia aperte come la facciata."},
+    {"block": "is-eldfell", "team": "Foto di gruppo in cima all'Eldfell, con il paese alle spalle."},
+    {"block": "is-storhofdi", "solo": "Fotografa una pulcinella di mare senza avvicinarti (bonus se ha un pesce nel becco)."},
+    {"block": "is-herjolfsdalur", "solo": "Trova l'elefante di roccia e fotografalo mentre beve."},
     { "block": null, "solo": "Fotografa lo scarpone più sporco del gruppo." },
     { "block": null, "team": "Ultima foto di gruppo prima del volo: ognuno mima il suo momento preferito." }
   ],

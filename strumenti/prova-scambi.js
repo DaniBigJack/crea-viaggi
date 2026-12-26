@@ -78,6 +78,8 @@ const tappe = r => r.days.map(d => (d.stops || []).map(s => s.block || s.link).j
     prova('  che ne fa il nome, o ne dice una cosa («la torre»): resta', !si({ giorno: { plan_b: `Con la pioggia si salta ${via.name}.` } }) && !si({ giorno: { plan_b: chiusa }, luogo: torre, nuovo: torre }));
     prova('  con una tappa sola in quel giorno: resta', !si({ giorno: { plan_b: 'Con la pioggia si parte un po\' più tardi.', stops: route.days[i].stops.filter(x => x.block === via.id) } }));
     prova('  dipende dal tempo: resta, anche se il catalogo la dà per cambiabile', !si({ luogo: { weather: true }, giorno: { swappable: [via.id] } }));
+    prova('  un luogo che si vede solo con il buio non va di giorno, e non lascia il posto a uno di giorno', !si({ nuovo: { open: 'dark' } }) && !si({ luogo: { open: 'dark' }, nuovo: { open: 'any' } }));
+    prova('  quello nuovo a quell\'ora deve essere aperto', !si({ nuovo: { open: ['17:00', '20:30'] } }) && si({ nuovo: { open: ['08:00', '16:30'] } }));
     prova('  swappable nel catalogo vale più delle parole', si({ giorno: { plan_b: chiusa, swappable: [via.id] }, luogo: torre, nuovo: torre }) && !si({ giorno: { swappable: [] } }));
     const vicino = { percorso: { airport: route.days[i - 1].base }, nuovo: { base: route.days[i].base } };   // l'aeroporto accanto al letto, come a Bangkok: partire da lì sembrerebbe giusto
     prova('il giorno dopo un treno di notte non si cambia: si parte da dove il treno arriva, non da un letto', si(vicino) && !si({ ...vicino, prima: { base: null } }));

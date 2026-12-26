@@ -1213,6 +1213,85 @@
     "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=179"
    ],
    "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-las-coloradas",
+   "destination": "messico-yucatan",
+   "base": "valladolid",
+   "name": "Le acque rosa di Las Coloradas",
+   "category": "natura",
+   "ll": [
+    21.6083,
+    -87.9897
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 7,
+   "cost_note": "150 pesos la visita guidata, secondo il sito turistico dello Stato, senza anno.",
+   "optional": true,
+   "alternative": "Restare a Río Lagartos, sul lungomare dei pescatori.",
+   "weather": false,
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "text": "Vasche di una salina dove l'acqua diventa rosa mentre il sale cristallizza. Il colore è più forte con il sole, pallido con le nuvole. Si visita con il parco turistico, passeggiando tra i bacini.",
+   "warning": "Nelle acque rosa non si entra: è una salina.",
+   "chapter": "las-coloradas",
+   "art": "fenicottero",
+   "photo": "las-coloradas",
+   "level": "researched",
+   "sources": [
+    "https://yucatan.travel/experiencia/035-mar-en-rosa-en-las-coloradas",
+    "https://yucatantoday.com/en/blog/las-coloradas-tourist-park",
+    "https://yucatantoday.com/en/blog/las-coloradas"
+   ],
+   "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-celestun-spiaggia",
+   "destination": "messico-yucatan",
+   "base": "merida",
+   "name": "La spiaggia di Celestún",
+   "category": "mare",
+   "ll": [
+    20.8612,
+    -90.4015
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": true,
+   "alternative": "Fermarsi solo a pranzo, sul lungomare.",
+   "weather": false,
+   "open": "light",
+   "text": "Un paese di pescatori sul Golfo del Messico, con sabbia bianca e ristoranti di pesce con i piedi nella sabbia. È raro trovarla affollata. Più a nord la spiaggia diventa vuota.",
+   "art": "barca",
+   "photo": "celestun-spiaggia",
+   "level": "researched",
+   "sources": [
+    "https://yucatantoday.com/en/blog/celestun",
+    "https://en.wikivoyage.org/wiki/Celest%C3%BAn"
+   ],
+   "checked_at": "2026-12-24"
   }
  ]
 }

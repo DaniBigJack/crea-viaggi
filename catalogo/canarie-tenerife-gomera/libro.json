@@ -157,6 +157,18 @@
     "la-encantadora": [
       "roques",
       0
+    ],
+    "discesa-hidalgo": [
+      "nera",
+      0
+    ],
+    "vueltas-taganana": [
+      "laurisilva",
+      0
+    ],
+    "portelas-masca": [
+      "masca",
+      1
     ]
   },
   "chapters": {
@@ -380,6 +392,24 @@
       "t": "L'incantatrice",
       "s": "Encantadora in spagnolo vuol dire incantatrice, e per una diga è un nome gentile. L'acqua raccolta qui serve ai campi di Vallehermoso. Quando piove tanto il lago si riempie, la voce gira, e la gente arriva solo per guardarlo.",
       "f": "La diga è di calcestruzzo, e l'acqua in più esce proprio dal centro.",
+      "checked": true
+    },
+    "discesa-hidalgo": {
+      "t": "Dalle nuvole alle onde",
+      "s": "In poche ore si attraversano due mondi. In alto c'è il Monteverde, il bosco sempre umido dove si cammina all'ombra. In basso il sole, le rocce e l'oceano. In mezzo, il sentiero passa sotto il Roque de los Dos Hermanos, la roccia dei due fratelli, e scende a zig zag fino al barranco.",
+      "f": "Si parte a 949 metri e si arriva a 10.",
+      "checked": true
+    },
+    "vueltas-taganana": {
+      "t": "Una curva per ogni giorno",
+      "s": "Quando non c'era la strada, chi viveva a Taganana andava in città da qui, a piedi. Le pietre del fondo sono ancora quelle, e ai lati ci sono i muretti dei campi di patate e di vite. In spagnolo vueltas vuol dire giri: la tradizione dice che ce n'è uno per ogni giorno dell'anno.",
+      "f": "In cima il bosco è fitto; più in basso si cammina tra le vigne.",
+      "checked": true
+    },
+    "portelas-masca": {
+      "t": "Il passo tra due valli",
+      "s": "Da Las Portelas a Masca si va su un sentiero di terra che sale lungo un barranco, passa il valico e guarda dall'alto un altro barranco, quello di Juan López. Al belvedere di Cruz de Hilda si vedono le creste una dietro l'altra. Poi si scende a El Turrón, uno dei gruppi di case di Masca.",
+      "f": "Il punto più alto è a 912 metri, il più basso a 657.",
       "checked": true
     }
   }

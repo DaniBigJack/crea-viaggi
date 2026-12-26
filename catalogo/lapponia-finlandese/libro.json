@@ -10,6 +10,18 @@
     "testo": "Sul retro del libro, la volpe: in finlandese l'aurora si chiama revontulet, i fuochi della volpe."
   },
   "plates": {
+    "uspenski": [
+      "porto",
+      0
+    ],
+    "suomenlinna": [
+      "fortezza",
+      0
+    ],
+    "oodi": [
+      "oodi",
+      0
+    ],
     "arktikum": [
       "arktikum",
       0
@@ -41,6 +53,10 @@
     "saariselka-bosco": [
       "bosco",
       1
+    ],
+    "kiilopaa-parco": [
+      "collina",
+      2
     ],
     "kaunispaa": [
       "collina",
@@ -100,6 +116,24 @@
     ]
   },
   "chapters": {
+    "uspenski": {
+      "t": "Settecentomila mattoni",
+      "s": "Alle isole Åland c'era una fortezza russa, Bomarsund. In guerra la distrussero, e restarono i mattoni. Allora li caricarono sulle chiatte, settecentomila, e li portarono a Helsinki: con quelli costruirono una chiesa. L'architetto non la vide mai: morì nel 1862, l'anno in cui cominciarono i lavori.",
+      "f": "Fu inaugurata il 25 ottobre 1868.",
+      "checked": true
+    },
+    "suomenlinna": {
+      "t": "La fortezza che cambiò tre bandiere",
+      "s": "La cominciarono gli svedesi nel 1748, su un gruppo di isole, per difendersi dalla Russia. Nel 1808, dopo due mesi di assedio, si arrese proprio ai russi. Nel 1918 diventò finlandese e prese il nome di oggi: Suomenlinna, il castello della Finlandia. Adesso è un posto dove la gente viene a camminare.",
+      "f": "Il primo architetto si chiamava Augustin Ehrensvärd.",
+      "checked": true
+    },
+    "oodi": {
+      "t": "Un regalo di compleanno",
+      "s": "Oodi vuol dire ode, una poesia per festeggiare qualcosa. Aprì il 5 dicembre 2018, il giorno prima della festa dell'indipendenza. Quasi nessuno ci va solo per i libri: c'è chi cuce, chi registra una canzone, chi gioca e chi guarda la neve dall'ultimo piano.",
+      "f": "Nel 2025 ci sono state più di 2,7 milioni di visite.",
+      "checked": true
+    },
     "arktikum": {
       "t": "Il corridoio di vetro",
       "s": "L'Arktikum aprì il 6 dicembre 1992, il giorno in cui la Finlandia compiva 75 anni di indipendenza. Lo disegnarono architetti danesi, con i materiali del nord: granito, pino, betulla, pelle di renna. Dentro si parla di come cambia l'Artico e di come vive chi ci è nato.",
@@ -146,6 +180,12 @@
       "t": "La porta del parco",
       "s": "Dietro le ultime case comincia uno dei due parchi nazionali più grandi della Finlandia, che arriva fino al confine con la Russia. Ai bordi ci sono sentieri battuti e capanne; più dentro non c'è più niente di segnato, e si entra solo con mappa e bussola. Noi restiamo dalla parte facile, dove si sente solo la neve sotto i piedi.",
       "f": "Il parco ha la rete di capanne nel bosco più fitta della Finlandia.",
+      "checked": true
+    },
+    "kiilopaa-parco": {
+      "t": "Un cancello nel cortile",
+      "s": "A Kiilopää il parco nazionale comincia dal cortile: c'è un cancello, e dopo il cancello solo neve, pini e colline. Porta il nome di Urho Kekkonen, che fu presidente della Finlandia. Si cammina un po', si ascolta, si torna indietro. Al caldo c'è una zuppa, e vicino al ruscello la sauna di fumo aspetta chi ha freddo.",
+      "f": "Kiilopää è una delle cime più alte tra le colline di Saariselkä.",
       "checked": true
     },
     "kaunispaa": {

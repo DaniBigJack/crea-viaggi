@@ -1,0 +1,832 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "eg-karnak",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "Karnak, la foresta di pietra",
+   "category": "templi",
+   "ll": [
+    25.7183,
+    32.6583
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 10.5,
+   "optional": false,
+   "weather": false,
+   "text": "Una sala con 134 colonne, alte come palazzi e coperte di figure. Per secoli ogni re ha voluto aggiungere qui un pezzo: circa trenta faraoni, uno dopo l'altro. Si va la mattina presto, quando la luce entra di lato e fa ancora fresco. In fondo ci sono gli obelischi e il lago sacro.",
+   "open": [
+    "06:00",
+    "15:00"
+   ],
+   "art": "egkarnak",
+   "car_free": true,
+   "cost_note": "600 lire egiziane (ministero del turismo, dicembre 2026), museo all'aperto compreso. Il tempio di Mut ha un biglietto a parte, 200 lire.",
+   "warning": "Ultimo ingresso alle 16. Chi indica un angolo «segreto» poi chiede una mancia: basta dire no, grazie. C'è poca ombra.",
+   "photo": "karnak",
+   "chapter": "karnak",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/details/KarnakTemple",
+    "https://egymonuments.gov.eg/en/archaeological-sites/karnak",
+    "https://en.wikipedia.org/wiki/Great_Hypostyle_Hall",
+    "https://en.wikipedia.org/wiki/Karnak"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-tempio-luxor",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "Il tempio di Luxor, quando si accende",
+   "category": "templi",
+   "ll": [
+    25.7,
+    32.6392
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.3,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 8.8,
+   "optional": false,
+   "weather": false,
+   "text": "È in mezzo alla città, accanto al lungofiume, e si visita anche dopo il tramonto, con le colonne illuminate. Davanti all'ingresso comincia il viale delle sfingi, lungo 2,7 km, che arriva fino a Karnak. La sera fa fresco e la pietra diventa color miele.",
+   "open": [
+    "07:00",
+    "19:00"
+   ],
+   "art": "egtempio",
+   "car_free": true,
+   "cost_note": "500 lire egiziane (ministero del turismo, dicembre 2026).",
+   "warning": "Ultimo ingresso alle 19 secondo la biglietteria ufficiale. Per il Ramadan indica lo stesso orario, ma quello del 2027 non è ancora uscito: si chiede in albergo.",
+   "photo": "tempio-luxor",
+   "chapter": "tempio-luxor",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/details/LuxorTemple",
+    "https://egymonuments.gov.eg/en/monuments/luxor-temple",
+    "https://en.wikipedia.org/wiki/Avenue_of_Sphinxes",
+    "https://en.wikipedia.org/wiki/Luxor_Temple"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-museo-luxor",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "Il museo di Luxor, poche cose e bellissime",
+   "category": "musei",
+   "ll": [
+    25.7075,
+    32.6447
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 7.0,
+   "optional": false,
+   "weather": false,
+   "text": "Un museo piccolo e tranquillo sul lungofiume. Il pezzo da cercare è la statua doppia del dio coccodrillo Sobek con il re Amenhotep III. Ci sono anche statue trovate nel 1989 sotto un cortile del tempio di Luxor, dove erano rimaste sepolte per secoli.",
+   "open": [
+    "09:00",
+    "13:00"
+   ],
+   "art": "egmuseo",
+   "car_free": true,
+   "cost_note": "400 lire egiziane (biglietteria ufficiale, dicembre 2026). Una guida dice che si compra solo online.",
+   "warning": "Chiude nel mezzo della giornata: ultimo ingresso alle 13, poi riapre alle 17, con l'ultimo ingresso alle 20 (alle 19 nel Ramadan).",
+   "photo": "museo-luxor",
+   "chapter": "museo-luxor",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/details/LuxorMuseum",
+    "https://en.wikipedia.org/wiki/Luxor_Museum"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-corniche-luxor",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "Il lungofiume di Luxor e il mercato",
+   "category": "passeggiate",
+   "ll": [
+    25.6985,
+    32.6375
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.0,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Una passeggiata lungo il Nilo, con le montagne della riva ovest che diventano rosa davanti e le vele delle feluche in mezzo. Una guida consiglia di partire dal Winter Palace mezz'ora prima del tramonto. Il mercato, Sharia el-Souk, è pochi minuti più all'interno.",
+   "open": "any",
+   "art": "egfeluca",
+   "car_free": true,
+   "warning": "Barcaioli, cocchieri e venditori insistono molto. Un «la, shukran» (no, grazie) senza fermarsi basta quasi sempre.",
+   "photo": "corniche-luxor",
+   "chapter": "corniche-luxor",
+   "level": "researched",
+   "sources": [
+    "https://exploreluxor.org/free-things-to-do/",
+    "https://exploreluxor.org/luxor-at-night/",
+    "https://www.fodors.com/world/africa-and-middle-east/egypt/the-nile-valley-and-luxor/things-to-do/shopping"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-valle-re",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "La Valle dei Re",
+   "category": "tombe",
+   "ll": [
+    25.7408,
+    32.6022
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 13.2,
+   "optional": false,
+   "weather": false,
+   "text": "Una valle secca e nascosta, dove i re del Nuovo Regno facevano scavare le tombe nella roccia. Si scende per lunghi corridoi con soffitti blu pieni di stelle e pareti ancora colorate. Con il biglietto normale se ne vedono tre: quali sono aperte cambia, si guarda il cartello all'ingresso.",
+   "open": [
+    "06:00",
+    "15:00"
+   ],
+   "art": "egvalle",
+   "car_free": true,
+   "cost_note": "750 lire egiziane per tre tombe a scelta tra quelle aperte (ministero del turismo, dicembre 2026). A parte: Tutankhamon 700, Ramses VI 220.",
+   "warning": "Scale ripide e aria calda nelle tombe: chi soffre il chiuso sceglie quelle meno profonde. D'inverno l'ultimo ingresso è alle 16. Pagare un custode non rende permessa una foto vietata.",
+   "photo": "valle-re",
+   "chapter": "valle-re",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/details/ValleyOfKings",
+    "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+    "https://egymonuments.gov.eg/en/monuments/tomb-of-tutankhamun/",
+    "https://egypttravel.com/luxor/tickets-and-tips/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-hatshepsut",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "Il tempio di Hatshepsut, sotto la parete",
+   "category": "templi",
+   "ll": [
+    25.7382,
+    32.6065
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.2,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 7.7,
+   "optional": false,
+   "weather": false,
+   "text": "Tre terrazze larghe, una sopra l'altra, ai piedi di una parete di roccia che le chiude da tre lati. Lo volle Hatshepsut, una donna che regnò da faraone. Sulla terrazza di mezzo, a sinistra, è disegnato il viaggio delle sue navi verso la terra di Punt.",
+   "open": [
+    "06:00",
+    "16:00"
+   ],
+   "art": "eghatshepsut",
+   "car_free": true,
+   "cost_note": "440 lire egiziane (ministero del turismo, dicembre 2026).",
+   "warning": "Rampe e terrazze sono tutte al sole: cappello e acqua. D'inverno e nel Ramadan l'ultimo ingresso è alle 16.",
+   "photo": "hatshepsut",
+   "chapter": "hatshepsut",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/details/HatshepsutTemple",
+    "https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/",
+    "https://en.wikipedia.org/wiki/Deir_el-Bahari",
+    "https://en.wikipedia.org/wiki/Land_of_Punt"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-colossi",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "I colossi di Memnone",
+   "category": "templi",
+   "ll": [
+    25.7206,
+    32.6106
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 0.3,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Due re di pietra seduti in mezzo ai campi, alti circa 18 metri con la base. Guardavano la porta di un tempio enorme, che quasi non c'è più. Sono sulla strada della riva ovest: ci si ferma dieci minuti e si guardano da vicino.",
+   "open": "light",
+   "art": "egcolossi",
+   "car_free": true,
+   "warning": "Tutte le guide dicono che è gratis; una pagina ufficiale che lo conferma non l'abbiamo trovata.",
+   "photo": "colossi",
+   "chapter": "colossi",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
+    "https://www.valleyofthekingsluxor.com/colossi-of-memnon/",
+    "https://exploreluxor.org/colossi-of-memnon/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-medinet-habu",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "Medinet Habu, i colori di Ramses III",
+   "category": "templi",
+   "ll": [
+    25.7197,
+    32.6008
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 4.0,
+   "optional": false,
+   "weather": false,
+   "text": "Il tempio di Ramses III, chiuso da mura alte come quelle di una fortezza. Sui muri esterni ci sono battaglie intere, anche quella sulle navi contro i Popoli del Mare. Qui dentro, molti secoli dopo i faraoni, viveva un villaggio copto.",
+   "open": [
+    "06:00",
+    "16:00"
+   ],
+   "art": "egtempio",
+   "car_free": true,
+   "cost_note": "230 lire egiziane sul sito del ministero, 220 sulla biglietteria online (dicembre 2026).",
+   "warning": "D'inverno l'ultimo ingresso è alle 16.",
+   "photo": "medinet-habu",
+   "chapter": "medinet-habu",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/details/MedinetHabu",
+    "https://egymonuments.gov.eg/en/monuments/the-temple-of-medinet-habu",
+    "https://en.wikipedia.org/wiki/Medinet_Habu"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-deir-el-medina",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "Deir el-Medina, il villaggio degli artigiani",
+   "category": "tombe",
+   "ll": [
+    25.7283,
+    32.6014
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.2,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 3.9,
+   "optional": false,
+   "weather": false,
+   "text": "Le case basse di chi scavava e dipingeva le tombe dei re. Si vedono ancora le stanze, una attaccata all'altra. Le loro tombe sono piccole e piene di colori: qui gli artigiani dipingevano per sé e per le famiglie.",
+   "open": [
+    "06:00",
+    "16:00"
+   ],
+   "art": "egvalle",
+   "car_free": true,
+   "cost_note": "220 lire egiziane (guide di dicembre 2026). Una tomba in più, chiusa nel biglietto normale, costa altre 120 lire.",
+   "warning": "Per entrare nelle tombe si scende per scale strette e basse.",
+   "photo": "deir-el-medina",
+   "chapter": "deir-el-medina",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/details/DeirElMadinaTemple",
+    "https://www.theluxorguide.com/city/luxor/articles/inside-deir-el-medina-luxor-s-valley-of-the-artisans",
+    "https://collezioni.museoegizio.it/en-GB/material/Cat_1880",
+    "https://en.wikipedia.org/wiki/Deir_el-Medina"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-ramesseum",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "Il Ramesseum di Ramses II",
+   "category": "templi",
+   "ll": [
+    25.7278,
+    32.6106
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.0,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 3.9,
+   "optional": false,
+   "weather": false,
+   "text": "Il tempio che Ramses II fece costruire per essere ricordato per sempre. Restano una sala con 29 delle 48 colonne e, per terra, i pezzi di una sua statua gigante. Un poeta inglese, Shelley, ci scrisse sopra dei versi famosi.",
+   "open": [
+    "06:00",
+    "16:00"
+   ],
+   "art": "egkarnak",
+   "car_free": true,
+   "cost_note": "220 lire egiziane (ministero del turismo, dicembre 2026).",
+   "photo": "ramesseum",
+   "chapter": "ramesseum",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/details/Ramesseum",
+    "https://egymonuments.gov.eg/en/monuments/the-ramesseum-the-temple-of-ramses-ii",
+    "https://en.wikipedia.org/wiki/Ramesseum"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-edfu",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "Edfu, il tempio del falco",
+   "category": "templi",
+   "ll": [
+    24.9779,
+    32.8734
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 9.6,
+   "optional": false,
+   "weather": false,
+   "text": "Il tempio meglio conservato di tutto l'Egitto: ha ancora il tetto, le scale e le stanze buie. La sabbia e il fango del Nilo lo avevano sepolto fino a dodici metri, e così lo hanno protetto. All'ingresso fa la guardia Horus, un falco di pietra con la corona.",
+   "open": [
+    "07:00",
+    "16:00"
+   ],
+   "art": "egedfu",
+   "car_free": false,
+   "cost_note": "550 lire egiziane (ministero del turismo, dicembre 2026).",
+   "warning": "In città i cocchieri aspettano chi arriva in treno o in barca. Con l'auto si scende davanti al tempio e i cavalli non servono.",
+   "photo": "edfu",
+   "chapter": "edfu",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/details/TheTempleOfHorusAtEdfu",
+    "https://egymonuments.gov.eg/monuments/temple-of-edfu/",
+    "https://en.wikipedia.org/wiki/Temple_of_Edfu"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-kom-ombo",
+   "destination": "egitto-nilo",
+   "base": "assuan",
+   "name": "Kom Ombo, il tempio per due dèi",
+   "category": "templi",
+   "ll": [
+    24.452,
+    32.9281
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.3,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 7.9,
+   "optional": false,
+   "weather": false,
+   "text": "Un tempio doppio, proprio sopra il Nilo: due porte, due corridoi e due santuari. Metà è per Sobek, il dio coccodrillo, metà per Horus il Vecchio, il falco. Accanto c'è un piccolo museo con alcune delle trecento mummie di coccodrillo trovate qui intorno.",
+   "open": [
+    "07:00",
+    "20:00"
+   ],
+   "art": "egkomombo",
+   "car_free": false,
+   "cost_note": "450 lire egiziane, museo dei coccodrilli compreso (ministero e guide, dicembre 2026).",
+   "photo": "kom-ombo",
+   "chapter": "kom-ombo",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/locations/details/KomOmboTemple",
+    "https://egymonuments.gov.eg/monuments/kom-ombo-temple/",
+    "https://egymonuments.gov.eg/en/museums/crocodile-museum/",
+    "https://en.wikipedia.org/wiki/Temple_of_Kom_Ombo"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-file",
+   "destination": "egitto-nilo",
+   "base": "assuan",
+   "name": "File, il tempio sull'isola",
+   "category": "templi",
+   "ll": [
+    24.0256,
+    32.8843
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.8,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 9.6,
+   "optional": false,
+   "weather": false,
+   "text": "Il tempio di Iside sta su un'isola e ci si arriva in barca, con le colonne che si vedono già da lontano. Non è l'isola di una volta: quella finiva sotto il lago, e il tempio è stato smontato in circa quarantamila blocchi e rimontato qui accanto.",
+   "open": [
+    "07:00",
+    "15:00"
+   ],
+   "art": "egfile",
+   "car_free": false,
+   "cost_note": "550 lire egiziane (biglietteria ufficiale, dicembre 2026). Taxi e barca sono contati nel tragitto.",
+   "warning": "Ultimo ingresso alle 15. La barca si contratta prima di salire: prezzo per tutta la barca, andata, attesa e ritorno.",
+   "photo": "file",
+   "chapter": "file",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/details/PhilaeTemple",
+    "https://egymonuments.gov.eg/archaeological-sites/philae/",
+    "https://en.wikipedia.org/wiki/Philae_temple_complex",
+    "https://philaetemple.org/travel-tips/tickets-and-prices/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-obelisco",
+   "destination": "egitto-nilo",
+   "base": "assuan",
+   "name": "L'obelisco che non si è mai alzato",
+   "category": "storia",
+   "ll": [
+    24.0768,
+    32.8955
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 0.7,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 3.9,
+   "optional": false,
+   "weather": false,
+   "text": "È ancora sdraiato nella cava di granito, attaccato alla roccia. Sarebbe stato alto circa 42 metri e pesante più di mille tonnellate. Poi la pietra si crepò e tutti se ne andarono. Si cammina intorno e si vedono i segni del lavoro.",
+   "open": [
+    "07:00",
+    "15:00"
+   ],
+   "art": "egobelisco",
+   "car_free": true,
+   "cost_note": "220 lire egiziane (ministero del turismo, dicembre 2026).",
+   "warning": "Ultimo ingresso alle 15. È una cava: pietre, gradini e quasi niente ombra.",
+   "photo": "obelisco",
+   "chapter": "obelisco",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.gov.eg/en/monuments/the-unfinished-obelisk/",
+    "https://egymonuments.com/details/UnfinishedObelisk",
+    "https://en.wikipedia.org/wiki/Unfinished_obelisk"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-museo-nubiano",
+   "destination": "egitto-nilo",
+   "base": "assuan",
+   "name": "Il museo della Nubia",
+   "category": "musei",
+   "ll": [
+    24.0794,
+    32.8889
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 7.0,
+   "optional": false,
+   "weather": false,
+   "text": "Racconta la Nubia, la terra a sud di Assuan che oggi è in gran parte sotto il lago. Ci sono statue, gioielli e oggetti salvati prima che l'acqua salisse, e scene della vita di una volta. È nato dalla grande campagna dell'UNESCO e ha aperto nel 1997.",
+   "open": [
+    "09:00",
+    "14:00"
+   ],
+   "art": "egmuseo",
+   "car_free": true,
+   "cost_note": "400 lire egiziane (ministero del turismo, dicembre 2026).",
+   "warning": "Di solito la biglietteria chiude alle 16; nel Ramadan alle 14. Giovedì e venerdì, fuori dal Ramadan, riapre anche la sera, dalle 18.",
+   "photo": "museo-nubiano",
+   "chapter": "museo-nubiano",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.gov.eg/en/museums/nubia-museum",
+    "https://egymonuments.com/details/NubiaMuseum"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-elefantina",
+   "destination": "egitto-nilo",
+   "base": "assuan",
+   "name": "L'isola Elefantina",
+   "category": "storia",
+   "ll": [
+    24.0845,
+    32.8863
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2.0,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 3.5,
+   "optional": false,
+   "weather": false,
+   "text": "Un'isola in mezzo al Nilo, davanti alla città, con villaggi nubiani, orti e palme. All'estremità sud ci sono le rovine dell'antica Abu e il nilometro, che misurava quanto saliva il fiume. Ci si arriva con il traghetto della gente del posto.",
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "art": "egnubia",
+   "car_free": true,
+   "cost_note": "200 lire egiziane per le rovine (ministero del turismo, dicembre 2026). Il traghetto pubblico costa poche lire: 5 nelle guide più vecchie, oggi forse di più.",
+   "warning": "Il fiume si guarda e basta: il ministero degli esteri sconsiglia di bagnarsi in acque dolci, per la bilarziosi.",
+   "photo": "elefantina",
+   "chapter": "elefantina",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.gov.eg/en/archaeological-sites/elephantine-1/",
+    "https://egymonuments.com/details/ElephantineIsland",
+    "https://en.wikivoyage.org/wiki/Aswan"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-giardino",
+   "destination": "egitto-nilo",
+   "base": "assuan",
+   "name": "Il giardino botanico sull'isola",
+   "category": "natura",
+   "ll": [
+    24.0937,
+    32.887
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 1.2,
+   "optional": false,
+   "weather": false,
+   "text": "Un'isola che è tutta un giardino, con viali di palme e alberi arrivati da paesi lontani. Fu data a Lord Kitchener, un militare inglese con la passione per le piante. È il posto giusto per l'ombra, nelle ore più calde.",
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "art": "egnubia",
+   "car_free": true,
+   "cost_note": "Circa 70 lire egiziane secondo una guida del 2026, 50 secondo un'altra. La barca è a parte.",
+   "warning": "Ci si arriva solo in barca. Conviene chiedere allo stesso barcaiolo di aspettare e fissare prima il prezzo di tutto il giro.",
+   "photo": "giardino",
+   "chapter": "giardino",
+   "level": "researched",
+   "sources": [
+    "https://www.thediscoveriesof.com/aswan-botanical-garden/",
+    "https://egiptu.com/en/places/aswan-botanical-garden/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-feluca",
+   "destination": "egitto-nilo",
+   "base": "assuan",
+   "name": "In feluca al tramonto",
+   "category": "passeggiate",
+   "ll": [
+    24.092,
+    32.8955
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2.0,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 7.9,
+   "optional": false,
+   "weather": true,
+   "text": "Una barca di legno con una vela sola, senza motore. Si passa tra le isole, le dune e le rocce di granito lisce come dorsi di animali. Si sente solo l'acqua. Se il vento manca, il barcaiolo prende i remi.",
+   "open": "light",
+   "art": "egfeluca",
+   "car_free": true,
+   "cost_note": "Tutta la barca costa circa 300-600 lire egiziane l'ora (guide del 2026): qui due ore a 450 lire, divise per due persone.",
+   "warning": "Prezzo per tutta la barca, durata e moneta si decidono prima di salire. Si chiedono i giubbotti e si torna prima del buio.",
+   "photo": "feluca",
+   "chapter": "feluca",
+   "level": "researched",
+   "sources": [
+    "https://tourguidesegypt.com/blog/felucca-ride-aswan-price/",
+    "https://cairo-calling.com/en/blog/aswan-travel-guide",
+    "https://the-nile.org/aswan/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-tombe-nobili",
+   "destination": "egitto-nilo",
+   "base": "assuan",
+   "name": "Le tombe dei nobili di Assuan",
+   "category": "tombe",
+   "ll": [
+    24.1019,
+    32.8894
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 3.5,
+   "optional": false,
+   "weather": false,
+   "text": "Dalla riva ovest si sale una scalinata ripida nella sabbia, fino alle porte scavate nella collina. Qui erano sepolti i governatori e gli esploratori del sud. Dall'alto si vedono tutto il fiume, le isole e la città.",
+   "open": [
+    "07:00",
+    "15:00"
+   ],
+   "art": "egvalle",
+   "car_free": true,
+   "cost_note": "200 lire egiziane (ministero del turismo, dicembre 2026). Il traghetto pubblico costa poche lire.",
+   "warning": "La salita è tutta al sole: si fa la mattina presto. Al molo offrono cammelli: noi saliamo a piedi.",
+   "photo": "tombe-nobili",
+   "chapter": "tombe-nobili",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.gov.eg/en/archaeological-sites/qubbat-al-hawa-cemetery-1",
+    "https://deltatoursegypt.com/tombs-of-the-nobles-aswan/",
+    "https://en.wikipedia.org/wiki/Qubbet_el-Hawa",
+    "https://en.wikipedia.org/wiki/Autobiography_of_Harkhuf"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-suk-assuan",
+   "destination": "egitto-nilo",
+   "base": "assuan",
+   "name": "Il mercato di Assuan",
+   "category": "passeggiate",
+   "ll": [
+    24.0945,
+    32.9
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.0,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Una lunga strada di botteghe che comincia vicino alla stazione, un isolato dietro il fiume. Spezie, profumi, stoffe e artigianato nubiano. La sera fa fresco ed è il momento in cui la gente di Assuan esce a fare la spesa.",
+   "open": "any",
+   "art": "egmercato",
+   "car_free": true,
+   "warning": "I prezzi si trattano. Se non si vuole comprare, si saluta e si va avanti: toccare la merce vuol dire cominciare a contrattare.",
+   "photo": "suk-assuan",
+   "chapter": "suk-assuan",
+   "level": "researched",
+   "sources": [
+    "https://worldtravelguide.net/guides/africa/egypt/shopping-nightlife",
+    "https://www.cruisecritic.com/articles/how-to-navigate-a-nile-cruise"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ]
+}

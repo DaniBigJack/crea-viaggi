@@ -232,6 +232,22 @@
       "url": "https://www.flickr.com/photos/zzkt/49853751958",
       "w": 1024,
       "h": 624
+    },
+    "honganji": {
+      "author": "Kazuhiro Yoshimura",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/o43UWA2SWOQ",
+      "w": 1024,
+      "h": 683
+    },
+    "nakanoshima": {
+      "author": "explorecortex",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/7x7SFzP8SPo",
+      "w": 1024,
+      "h": 768
     }
   }
 }

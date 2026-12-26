@@ -25,6 +25,10 @@
     "chania-porto": {"author": "Jean-Pierre Dalbéra", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0/", "url": "https://www.flickr.com/photos/dalbera/51129048222", "w": 1012, "h": 564},
     "chania-vicoli": {"author": "Miguel Virkkunen Carvalho", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0/", "url": "https://www.flickr.com/photos/miguelvirkkunen/10413219423", "w": 1024, "h": 703},
     "plakias": {"author": "Jean-Pierre Dalbéra", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0/", "url": "https://www.flickr.com/photos/dalbera/51129816169", "w": 1012, "h": 564},
-    "preveli": {"author": "Alexey Ivanov", "licence": "CC BY-SA 2.0", "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/", "url": "https://www.flickr.com/photos/alexyv/9682998871", "w": 1024, "h": 768}
+    "preveli": {"author": "Alexey Ivanov", "licence": "CC BY-SA 2.0", "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/", "url": "https://www.flickr.com/photos/alexyv/9682998871", "w": 1024, "h": 768},
+    "elafonisi": {"author": "Dimitris Kiriakakis", "licence": "Licenza Unsplash", "licence_url": "https://unsplash.com/license", "url": "https://unsplash.com/photos/yGA8EEV2xtU", "w": 1024, "h": 768},
+    "samaria": {"author": "Gunel", "licence": "Licenza Unsplash", "licence_url": "https://unsplash.com/license", "url": "https://unsplash.com/photos/o7REjmP52rA", "w": 1024, "h": 1000},
+    "paleochora": {"author": "Christian Lendl", "licence": "Licenza Unsplash", "licence_url": "https://unsplash.com/license", "url": "https://unsplash.com/photos/69YtWumYDL0", "w": 1024, "h": 683},
+    "mura": {"author": "Andrew V", "licence": "Licenza Unsplash", "licence_url": "https://unsplash.com/license", "url": "https://unsplash.com/photos/uxbDJfJJoCQ", "w": 1024, "h": 516}
   }
 }

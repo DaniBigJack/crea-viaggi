@@ -605,11 +605,14 @@ const server = http.createServer((q, r) => {
     // Il treno di notte: di sera si dice che la notte è in viaggio, all'alba che si è ancora a bordo e quando si arriva, e a mattina fatta non se ne parla più. Il primo viaggio del catalogo che ne ha uno con l'ora
     ...[POSTI.flatMap(d => { const D = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'percorsi.json'), 'utf8')), L = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'collegamenti.json'), 'utf8')).links;
       return D.routes.filter(x => d.routes.some(y => y.id === x.id)).flatMap(x => x.days.flatMap((g, i) => { const s = g.stops.find(s => s.at && L.some(y => y.id === s.link && y.overnight)); return s && x.days[i + 1]?.base ? [{ d, x, i, s, l: L.find(y => y.id === s.link) }] : []; })); })[0]].filter(Boolean).flatMap(({ d, x, i, s, l }) => {
-      const m = x.months[0], start = `${anno}-${due(m)}-12`, posto = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'destinazione.json'), 'utf8')), r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, at = oraDel(s, O.piu(start, i)), [h, min] = at.split(':').map(Number), arrivo = h * 60 + min + Math.round(l.hours * 60) - 1440, alle = `${due(arrivo / 60 | 0)}:${due(arrivo % 60)}`;
-      return [['di sera', i, '22:30', false], ['a bordo', i + 1, '05:00', true], ['a mattina fatta', i + 1, '12:00', false]].map(([nome, g, ora, bordo]) => pagina('Il treno di notte, ' + nome, '?v=' + [d.id, x.id, start, Object.values(r).join('-')].join('.'), '.adesso', {
+      const m = x.months[0], start = `${anno}-${due(m)}-12`, posto = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d.id, 'destinazione.json'), 'utf8')), r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, at = oraDel(s, O.piu(start, i)), [h, min] = at.split(':').map(Number), arrivo = h * 60 + min + Math.round(l.hours * 60) - 1440, alle = `${due(arrivo / 60 | 0)}:${due(arrivo % 60)}`, dopo = Math.max(720, arrivo + 150), fatta = `${due(dopo / 60 | 0)}:${due(dopo % 60)}`;
+      // Quel giorno si è ancora dove il treno parte: il tramonto è quello di là, non quello di dove si arriva
+      const qui = posto.bases.find(b => b.id === l.from)?.ll, cala = qui && O.sole(posto, O.piu(start, i), qui).tramonto;
+      return [['di sera', i, '22:30', false], ['a bordo', i + 1, '05:00', true], ['a mattina fatta', i + 1, fatta, false]].map(([nome, g, ora, bordo]) => pagina('Il treno di notte, ' + nome, '?v=' + [d.id, x.id, start, Object.values(r).join('-')].join('.'), '.adesso', {
         ora: new Date(Date.parse(`${O.piu(start, g)}T${ora}Z`) - O.scartoUTC(posto, O.piu(start, g)) * 36e5).toISOString(), async poi(p, visto) {
           const t = await p.locator('main').innerText(), n = await p.locator('#bordo').count(), b = n ? await p.locator('#bordo').innerText() : '';
           if (n !== +bordo || bordo && (!b.includes(at) || !b.includes(alle) || !b.includes(l.text)) || g === i && !/stanotte\s+in viaggio/i.test(t)) visto.notte = [n, b.slice(0, 300)];
+          const letto = t.match(/tramonto\s+(\d\d):(\d\d)/i); if (g === i && qui && letto && Math.abs(letto[1] * 60 + +letto[2] - cala) > 3) visto.tramonto = [letto[0], O.ora(cala)];
         }
       }));
     }),

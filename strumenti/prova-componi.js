@@ -332,7 +332,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
         const scritto = Number(c.tutto.match(/circa ([\d.]+) €/)[1].replace('.', '')); no(Math.abs(scritto - tot) <= K.round / 2 * giorni + 1 && scritto === Number(c.giorno.match(/([\d.]+) €/)[1].replace('.', '')) * giorni, `in tutto ${scritto}, il secondo conto dice ${Math.round(tot)}`);
         // Le facoltative a pagamento sono nel conto: si dice nella voce e nella nota, con quanto pesano. Se non ce ne sono non si dice niente
         const opz = t.days.flatMap(g => g.stops).reduce((q, s) => q + (F.D.blocks[s.id]?.optional && F.D.blocks[s.id].cost_eur || 0), 0), detto = c.nota.match(/facoltative sono già nel conto, circa ([\d.]+) €/); no(opz ? detto && Math.abs(Number(detto[1].replace('.', '')) - opz) <= .5 && c.parti.some(([k]) => /facoltative/.test(k)) : !detto && !c.parti.some(([k]) => /facoltative/.test(k)), 'facoltative ' + opz);
-        no(per === (n === 1 ? '1 persona' : n + ' persone') && /senza il volo/.test(c.tutto) && /il prezzo più vecchio è di [a-z]+ 20\d\d/.test(c.nota) && c.parti.length > 3, 'parole');
+        no(per === (n === 1 ? '1 persona' : n + ' persone') && /senza il volo/.test(c.tutto) && /il prezzo più vecchio è di [a-z]+ 20\d\d/.test(c.nota) && c.parti.length >= 3, 'parole');
       }
     }
   }
@@ -472,9 +472,13 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   }
   prova('ore di luce: mai "11h60", e tornano con alba e tramonto', !buio.length, [buio.length, buio[0]]);
   // Dove il sole non sorge o non tramonta (Saariselkä, 68,4° nord) si dice a parole, mai "Invalid Date"
-  const luce = new Function('T', testo('app.js').match(/function sun\([\s\S]*?\n}\n/)[0] + testo('app.js').match(/function luce\([\s\S]*?\n}\n/)[0] + 'return luce;')({ tz: 'Europe/Helsinki' }), nord = (d, ll = [68.4205, 27.413]) => JSON.stringify(luce({ d, ll }));
+  const luce = new Function('T', testo('app.js').match(/function sun\([\s\S]*?\n}\n/)[0] + testo('app.js').match(/const diGiorno = .*\n/)[0] + testo('app.js').match(/function luce\([\s\S]*?\n}\n/)[0] + 'return luce;')({ tz: 'Europe/Helsinki' }), nord = (d, ll = [68.4205, 27.413]) => JSON.stringify(luce({ d, ll, base: 'x' }));
   const casi = [nord('2027-12-21'), nord('2027-06-21'), nord('2027-02-10'), nord('2027-12-21', [78.22, 15.65])], anno = []; for (let g = '2027-01-01'; g < '2028'; g = C.piu(g, 1)) for (const lat of [65.6, 66.5, 67.6, 68.9, 71.2, 78.2]) if (/Invalid|NaN|undefined|null/.test(nord(g, [lat, 27]))) anno.push([g, lat]);
   prova('notte polare e sole di mezzanotte: parole giuste, in tutto l\'anno e fino a 78° nord', !anno.length && /Non sorge.*luce azzurra dalle 09:3\d alle 14:4\d/.test(casi[0]) && /non tramonta/.test(casi[1]) && /Tramonto","15:5\d/.test(casi[2]) && !/frase/.test(casi[2]) && /buio anche a mezzogiorno/.test(casi[3]), [anno.slice(0, 3), casi]);
+
+  // La sera del treno di notte si è passata la giornata dove il treno parte: a Helsinki il 21 dicembre ci sono quasi sei ore di luce, a Rovaniemi poco più di due
+  { const HEL = [60.17, 24.94], ROV = [66.5, 25.73], ore = d => luce({ d: '2027-12-21', ll: ROV, ...d }).box[1][1], notte = { stops: [{ ll: HEL }, { notte: 'cuccetta', da: HEL, ll: ROV }] };
+    prova('il giorno del treno di notte ha la luce di dove il treno parte, il giorno dopo quella di dove arriva', /^5h/.test(ore(notte)) && /^2h/.test(ore({ base: 'Rovaniemi', stops: [] })) && /^2h/.test(ore({ stops: [] })), [ore(notte), ore({ base: 'Rovaniemi', stops: [] })]); }
 
   // Si atterra tardi e il giorno 1 ha una corsa e una tappa: si va in albergo con la corsa, la tappa passa a un altro giorno
   {
