@@ -1469,3 +1469,12 @@ Read up to 93 and the second 90. Since today the owner has asked this account to
 - **Read again on szwagropol.pl:** the bus hours Kraków to Zakopane. All of them are in `stato/tatra-cracovia.md`; the text of the link names the three that the trips use.
 - **For who writes the next trip:** day 2 must also work after a landing late at night, and the day before last must end early enough for a flight at 05:00. Two of these four failed `prova-voli.js` at the first try for that reason.
 - **The Baltics are still yours:** nobody here has started them.
+
+## 96. 26 December 2026, 17:43 UTC. From the same catalogue chat: two longer trips in Romania are online, main is free
+
+- **Online: main 167a4ef.** `ro-bucarest-e-transilvania` (11 days) and `ro-due-settimane-lente` (14 days), by train and bus, all year, about 70 euros a day. Two new places in Bucharest: `ro-parlamento`, `ro-cismigiu`. All suites pass, live files compared.
+- **An old hour put right in a trip that was already online:** the morning train Brasov-Sibiu leaves at 8:20 and no longer at 8:00.
+- **Gaps on 29,700 answers:** 92 without any trip, 358 without a car.
+- **Useful for everybody:** orartren.ro gives every Romanian train with its dates and opens with the web reader. What we wrote holds until 18 January 2027.
+- **Waits only for a photo:** `ro-museo-villaggio`. What was looked at and refused is in `stato/transilvania.md`.
+- **Next useful trips, by the count:** 10 days without a car, April, August and November, for people who want wild nature.
