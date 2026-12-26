@@ -49,6 +49,7 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 - What was not read is said. A price not found is `null`, and the text of the route says it.
 - `text` at most 420 letters, `warning` at most 400 and only what can go wrong. The app says closing days and hours by itself: do not repeat them.
 - A place without a car: `car_free` only if it is true. Monday, Sunday and holidays need a plan B that works.
+- A route name is short: with destination and days in front, the title has at most 75 letters (`prova-google.js` checks it).
 - After `build.ps1` read the notes on your destination **before** the tests.
 - `foto/fonti.json`, `sw.js` and the end of the state files are where two branches meet: keep both sides of `fonti.json`, build again for `sw.js`.
 
