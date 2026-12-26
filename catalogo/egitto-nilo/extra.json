@@ -1,0 +1,525 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Quante colonne ha la grande sala di Karnak?",
+   "o": [
+    "34",
+    "134",
+    "1.340"
+   ],
+   "a": 1,
+   "x": "Sono 134, alte come palazzi.",
+   "block": "eg-karnak"
+  },
+  {
+   "q": "Che cosa successe a Karnak nel 1899?",
+   "o": [
+    "Caddero undici colonne",
+    "Arrivò il primo treno",
+    "Nevicò"
+   ],
+   "a": 0,
+   "x": "L'acqua sotto terra aveva indebolito la base.",
+   "block": "eg-karnak"
+  },
+  {
+   "q": "Dove porta il viale delle sfingi che parte dal tempio di Luxor?",
+   "o": [
+    "Alla Valle dei Re",
+    "All'aeroporto",
+    "A Karnak"
+   ],
+   "a": 2,
+   "x": "È lungo 2,7 km.",
+   "block": "eg-tempio-luxor"
+  },
+  {
+   "q": "Con chi è seduto il re Amenhotep III, nel museo di Luxor?",
+   "o": [
+    "Con il dio coccodrillo Sobek",
+    "Con un gatto",
+    "Con Cleopatra"
+   ],
+   "a": 0,
+   "x": "È una statua doppia, di calcite.",
+   "block": "eg-museo-luxor"
+  },
+  {
+   "q": "Che cosa trovò un operaio il 4 novembre 1922?",
+   "o": [
+    "Una corona",
+    "Un gradino nella roccia",
+    "Una mappa"
+   ],
+   "a": 1,
+   "x": "Era l'inizio della scala per la tomba di Tutankhamon.",
+   "block": "eg-valle-re"
+  },
+  {
+   "q": "Quante tombe si visitano con il biglietto normale della Valle dei Re?",
+   "o": [
+    "Una",
+    "Tre",
+    "Tutte"
+   ],
+   "a": 1,
+   "x": "Tre, tra quelle aperte quel giorno.",
+   "block": "eg-valle-re"
+  },
+  {
+   "q": "Dove andarono le navi di Hatshepsut?",
+   "o": [
+    "Nella terra di Punt",
+    "In Sicilia",
+    "In India"
+   ],
+   "a": 0,
+   "x": "Il viaggio è disegnato sul muro del tempio.",
+   "block": "eg-hatshepsut"
+  },
+  {
+   "q": "Chi era Hatshepsut?",
+   "o": [
+    "Una dea gatto",
+    "Una donna che regnò da faraone",
+    "La madre di Cleopatra"
+   ],
+   "a": 1,
+   "x": "Fu faraone, e volle questo tempio a terrazze.",
+   "block": "eg-hatshepsut"
+  },
+  {
+   "q": "Per che cosa era famosa una delle due statue di Memnone?",
+   "o": [
+    "Piangeva",
+    "Girava la testa",
+    "All'alba faceva un suono"
+   ],
+   "a": 2,
+   "x": "Smise quando la ripararono.",
+   "block": "eg-colossi"
+  },
+  {
+   "q": "Contro chi si combatte sulle navi, sui muri di Medinet Habu?",
+   "o": [
+    "Contro i Popoli del Mare",
+    "Contro i pirati dei Caraibi",
+    "Contro i Romani"
+   ],
+   "a": 0,
+   "x": "È una vittoria di Ramses III.",
+   "block": "eg-medinet-habu"
+  },
+  {
+   "q": "Perché gli artigiani di Deir el-Medina smisero di lavorare?",
+   "o": [
+    "Faceva troppo caldo",
+    "Non arrivava il grano della paga",
+    "Volevano vedere il re"
+   ],
+   "a": 1,
+   "x": "È il più antico sciopero di cui abbiamo notizia.",
+   "block": "eg-deir-el-medina"
+  },
+  {
+   "q": "In quale città italiana è il papiro dello sciopero?",
+   "o": [
+    "Torino",
+    "Napoli",
+    "Bologna"
+   ],
+   "a": 0,
+   "x": "È al Museo Egizio.",
+   "block": "eg-deir-el-medina"
+  },
+  {
+   "q": "Quale poeta scrisse «Ozymandias»?",
+   "o": [
+    "Leopardi",
+    "Shelley",
+    "Omero"
+   ],
+   "a": 1,
+   "x": "Parla di un re potente e di quello che ne resta.",
+   "block": "eg-ramesseum"
+  },
+  {
+   "q": "Che cosa ha protetto il tempio di Edfu per secoli?",
+   "o": [
+    "Una maledizione",
+    "Un muro di ferro",
+    "La sabbia e il fango che lo coprivano"
+   ],
+   "a": 2,
+   "x": "Era sepolto fino a dodici metri.",
+   "block": "eg-edfu"
+  },
+  {
+   "q": "Quale animale fa la guardia a Edfu?",
+   "o": [
+    "Un falco",
+    "Un leone",
+    "Un ippopotamo"
+   ],
+   "a": 0,
+   "x": "È Horus, il dio falco.",
+   "block": "eg-edfu"
+  },
+  {
+   "q": "Perché a Kom Ombo tutto è doppio?",
+   "o": [
+    "Per errore",
+    "Perché è il tempio di due dèi",
+    "Per i gemelli del re"
+   ],
+   "a": 1,
+   "x": "Sobek e Horus il Vecchio.",
+   "block": "eg-kom-ombo"
+  },
+  {
+   "q": "Quali mummie si vedono nel museo di Kom Ombo?",
+   "o": [
+    "Di coccodrillo",
+    "Di elefante",
+    "Di faraone"
+   ],
+   "a": 0,
+   "x": "Ne hanno trovate circa trecento.",
+   "block": "eg-kom-ombo"
+  },
+  {
+   "q": "In quanti blocchi fu smontato il tempio di File?",
+   "o": [
+    "Quattrocento",
+    "Circa quarantamila",
+    "Quattro milioni"
+   ],
+   "a": 1,
+   "x": "Numerati e rimontati su un'altra isola.",
+   "block": "eg-file"
+  },
+  {
+   "q": "Di quale dea è il tempio di File?",
+   "o": [
+    "Di Iside",
+    "Di Atena",
+    "Di Venere"
+   ],
+   "a": 0,
+   "x": "Ci si arriva solo in barca.",
+   "block": "eg-file"
+  },
+  {
+   "q": "Perché l'obelisco di Assuan è rimasto nella cava?",
+   "o": [
+    "Era troppo piccolo",
+    "Lo hanno dimenticato",
+    "Si aprì una crepa"
+   ],
+   "a": 2,
+   "x": "Sarebbe stato alto circa 42 metri.",
+   "block": "eg-obelisco"
+  },
+  {
+   "q": "Perché tanti villaggi della Nubia non ci sono più?",
+   "o": [
+    "Sono sotto il lago della diga",
+    "Li ha coperti la neve",
+    "Si sono spostati al mare"
+   ],
+   "a": 0,
+   "x": "L'UNESCO aiutò a salvare i monumenti.",
+   "block": "eg-museo-nubiano"
+  },
+  {
+   "q": "A che cosa serviva il nilometro?",
+   "o": [
+    "A contare i pesci",
+    "A misurare quanto saliva il fiume",
+    "A misurare le barche"
+   ],
+   "a": 1,
+   "x": "Dalla piena dipendevano raccolto e tasse.",
+   "block": "eg-elefantina"
+  },
+  {
+   "q": "Chi scrisse la lettera scolpita sulla tomba di Harkhuf?",
+   "o": [
+    "Un faraone bambino",
+    "Sua madre",
+    "Un pirata"
+   ],
+   "a": 0,
+   "x": "Era Pepi II.",
+   "block": "eg-tombe-nobili"
+  },
+  {
+   "q": "Che cosa vuol dire «shukran»?",
+   "o": [
+    "Andiamo",
+    "Grazie",
+    "Acqua"
+   ],
+   "a": 1,
+   "x": "E «la, shukran» vuol dire no, grazie.",
+   "block": null
+  },
+  {
+   "q": "In che direzione scorre il Nilo?",
+   "o": [
+    "Verso nord",
+    "Verso sud",
+    "Verso ovest"
+   ],
+   "a": 0,
+   "x": "Per questo l'Alto Egitto è a sud.",
+   "block": null
+  },
+  {
+   "q": "Come si chiama la moneta egiziana?",
+   "o": [
+    "Dinaro",
+    "Lira",
+    "Dirham"
+   ],
+   "a": 1,
+   "x": "Lira egiziana, o pound.",
+   "block": null
+  }
+ ],
+ "facts": [
+  {
+   "block": null,
+   "text": "Per dire grazie: shukran. Per dire no, grazie: la, shukran."
+  },
+  {
+   "block": null,
+   "text": "D'inverno in Egitto è un'ora più tardi che in Italia."
+  },
+  {
+   "block": null,
+   "text": "In Egitto il giorno di festa della settimana è il venerdì."
+  },
+  {
+   "block": null,
+   "text": "Alto Egitto vuol dire il sud: il Nilo scende verso nord, e «alto» è dove comincia."
+  },
+  {
+   "block": "eg-karnak",
+   "text": "A Karnak hanno costruito qualcosa circa trenta faraoni."
+  },
+  {
+   "block": "eg-tempio-luxor",
+   "text": "Il viale delle sfingi tra Luxor e Karnak è lungo 2,7 km."
+  },
+  {
+   "block": "eg-museo-luxor",
+   "text": "Nel 1989 sotto un cortile del tempio di Luxor c'erano 26 statue."
+  },
+  {
+   "block": "eg-valle-re",
+   "text": "La mummia di Tutankhamon fu trovata il 28 ottobre 1925, quasi tre anni dopo la scala."
+  },
+  {
+   "block": "eg-hatshepsut",
+   "text": "Le navi per Punt erano cinque, con 210 uomini."
+  },
+  {
+   "block": "eg-colossi",
+   "text": "Con la base, i colossi di Memnone sono alti circa 18 metri."
+  },
+  {
+   "block": "eg-medinet-habu",
+   "text": "Il villaggio copto dentro Medinet Habu si chiamava Jeme."
+  },
+  {
+   "block": "eg-deir-el-medina",
+   "text": "Il nome antico del villaggio degli artigiani voleva dire «il posto della verità»."
+  },
+  {
+   "block": "eg-ramesseum",
+   "text": "Nel Ramesseum sono in piedi 29 colonne delle 48 della grande sala."
+  },
+  {
+   "block": "eg-edfu",
+   "text": "Per finire il tempio di Edfu ci vollero 180 anni."
+  },
+  {
+   "block": "eg-kom-ombo",
+   "text": "Il museo dei coccodrilli di Kom Ombo ha aperto nel 2012."
+  },
+  {
+   "block": "eg-file",
+   "text": "L'ultima scritta in geroglifico con una data è a File: 24 agosto 394."
+  },
+  {
+   "block": "eg-obelisco",
+   "text": "L'obelisco incompiuto sarebbe stato alto circa 42 metri."
+  },
+  {
+   "block": "eg-museo-nubiano",
+   "text": "Il museo della Nubia ha aperto nel novembre 1997."
+  },
+  {
+   "block": "eg-elefantina",
+   "text": "La città antica sull'isola Elefantina si chiamava Abu."
+  },
+  {
+   "block": "eg-feluca",
+   "text": "La feluca ha una vela sola, a triangolo."
+  },
+  {
+   "block": "eg-suk-assuan",
+   "text": "Il mercato di Assuan è lungo circa 700 metri."
+  }
+ ],
+ "missions": [
+  {
+   "block": null,
+   "team": "La prima foto di gruppo con il Nilo dietro."
+  },
+  {
+   "block": null,
+   "solo": "Di' «la, shukran» tre volte in un giorno, sempre con un sorriso."
+  },
+  {
+   "block": null,
+   "solo": "Impara a leggere un numero arabo su una targa."
+  },
+  {
+   "block": null,
+   "team": "Provate il koshari, il piatto con riso, pasta, lenticchie e cipolle."
+  },
+  {
+   "block": "eg-karnak",
+   "team": "Abbracciate una colonna di Karnak tutti insieme, senza toccarla: quante persone servono?"
+  },
+  {
+   "block": "eg-karnak",
+   "solo": "Trova una colonna dove il colore si vede ancora."
+  },
+  {
+   "block": "eg-tempio-luxor",
+   "team": "La stessa foto due volte: prima e dopo l'accensione delle luci."
+  },
+  {
+   "block": "eg-museo-luxor",
+   "solo": "Scegli una statua e falle dire una frase."
+  },
+  {
+   "block": "eg-valle-re",
+   "team": "Ognuno vota la tomba più bella, poi si discute."
+  },
+  {
+   "block": "eg-valle-re",
+   "solo": "Trova un soffitto con le stelle."
+  },
+  {
+   "block": "eg-hatshepsut",
+   "solo": "Trova le navi di Punt sul muro."
+  },
+  {
+   "block": "eg-colossi",
+   "team": "Seduti come i colossi, seri, mani sulle ginocchia: foto."
+  },
+  {
+   "block": "eg-medinet-habu",
+   "solo": "Trova la battaglia sulle navi."
+  },
+  {
+   "block": "eg-deir-el-medina",
+   "team": "Scegliete la casa del villaggio dove abitereste."
+  },
+  {
+   "block": "eg-ramesseum",
+   "solo": "Trova un pezzo della statua gigante caduta."
+  },
+  {
+   "block": "eg-edfu",
+   "team": "Una foto con il falco, tutti di profilo."
+  },
+  {
+   "block": "eg-kom-ombo",
+   "solo": "Trova qualcosa che nel tempio c'è due volte."
+  },
+  {
+   "block": "eg-file",
+   "team": "Il primo che vede il tempio dalla barca lo dice a voce alta."
+  },
+  {
+   "block": "eg-obelisco",
+   "solo": "Trova la crepa."
+  },
+  {
+   "block": "eg-museo-nubiano",
+   "solo": "Scegli l'oggetto che avresti salvato per primo."
+  },
+  {
+   "block": "eg-elefantina",
+   "team": "Salutate qualcuno sull'isola con «salamu alekum»."
+  },
+  {
+   "block": "eg-giardino",
+   "solo": "Trova l'albero con la forma più strana."
+  },
+  {
+   "block": "eg-feluca",
+   "team": "Cinque minuti di silenzio in feluca, tutti."
+  },
+  {
+   "block": "eg-tombe-nobili",
+   "team": "Contate i gradini fino in cima."
+  },
+  {
+   "block": "eg-suk-assuan",
+   "team": "Annusate cinque spezie e indovinatene tre."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto insieme prima del volo."
+  }
+ ],
+ "bingo": [
+  {
+   "text": "Un falco di pietra",
+   "blocks": [
+    "eg-edfu"
+   ]
+  },
+  {
+   "text": "Un coccodrillo, vero o di pietra",
+   "blocks": [
+    "eg-kom-ombo"
+   ]
+  },
+  {
+   "text": "Un tempio che si specchia nell'acqua",
+   "blocks": [
+    "eg-file"
+   ]
+  },
+  {
+   "text": "Un treno lungo il fiume",
+   "blocks": [
+    "eg-edfu"
+   ]
+  },
+  "Una feluca con la vela aperta",
+  "Un geroglifico a forma di uccello",
+  "Un gatto tra le rovine",
+  "Un soffitto dipinto",
+  "Un asino con un carretto",
+  "Un bicchiere di tè alla menta",
+  "Un obelisco",
+  "Una palma da datteri",
+  "Un cartello solo in arabo",
+  "Un venditore che dice «amico»",
+  "Un pane rotondo appena fatto",
+  "Un re con la barba finta",
+  "Una sfinge",
+  "Un airone sul fiume",
+  "Un tramonto sul Nilo",
+  "Una persona che saluta dalla riva"
+ ]
+}

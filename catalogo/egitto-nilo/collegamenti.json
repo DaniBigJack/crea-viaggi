@@ -1,0 +1,210 @@
+{
+ "format": 2,
+ "links": [
+  {
+   "id": "eg-taxi-aeroporto-luxor",
+   "by": "transfer",
+   "from": "LXR",
+   "to": "luxor",
+   "both_ways": true,
+   "hours": 0.6,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 2.0,
+   "cost_note": "Circa 150-300 lire egiziane per tutta l'auto (guide del 2026): qui 225, divise per due persone.",
+   "text": "L'aeroporto è a una decina di chilometri dal centro: circa un quarto d'ora di strada. Una guida dice che dentro il terminal c'è un cartello con i prezzi fissi: si guarda quello, poi si parla con l'autista.",
+   "warning": "Il prezzo si fissa prima di salire, in lire e per tutta l'auto, non a persona. Il ministero degli esteri sconsiglia i taxi abusivi: si può chiedere all'albergo di mandare qualcuno.",
+   "sources": [
+    "https://www.welcomepickups.com/luxor/airport-taxi/",
+    "https://airport-luxor.com/airport-to-downtown/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-traghetto-luxor",
+   "by": "ferry",
+   "from": "luxor",
+   "to": "riva-ovest",
+   "both_ways": true,
+   "hours": 0.4,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 0.4,
+   "cost_note": "25 lire egiziane a persona per gli stranieri (viaggiatori, marzo 2026); non c'è un prezzo esposto.",
+   "text": "Il traghetto della gente del posto, vicino al tempio di Luxor. Passa circa ogni mezz'ora e in pochi minuti è sull'altra riva, dove aspettano i taxi.",
+   "warning": "Al molo offrono barche private a molto di più: basta dire «ferry» e seguire gli altri. Servono monete e banconote piccole.",
+   "sources": [
+    "https://wanderlog.com/place/details/7713533/luxor-nile-ferry-west-bank",
+    "https://airport-luxor.com/luxor-airport-to-west-bank/",
+    "https://luxorunlocked.com/getting-around/transport/luxor-nile-ferry-west-bank/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-auto-luxor-edfu",
+   "by": "transfer",
+   "from": "luxor",
+   "to": "eg-edfu",
+   "both_ways": false,
+   "hours": 1.8,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 63,
+   "cost_note": "È il prezzo di tutta la giornata fino ad Assuan, con le due soste: da 135 dollari per l'auto intera, circa 126 euro, divisi per due. Un'altra guida dice 150-190 dollari. In quattro si spende la metà.",
+   "text": "Un'auto con autista porta da Luxor ad Assuan e aspetta davanti ai due templi. In tutto sono sei o sette ore. Si prenota un'agenzia autorizzata, anche tramite l'albergo.",
+   "warning": "Si viaggia solo di giorno: il ministero degli esteri raccomanda di evitare assolutamente auto e pullman di notte. Prima di partire si guarda che l'auto sia in ordine e abbia le cinture.",
+   "book_ahead": true,
+   "sources": [
+    "https://thisis-egypt.com/guides/luxor-to-aswan-transfer",
+    "https://remozatours.com/transfer/luxor-to-aswan-with-temples"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-auto-edfu-kom-ombo",
+   "by": "transfer",
+   "from": "eg-edfu",
+   "to": "eg-kom-ombo",
+   "both_ways": false,
+   "hours": 1.1,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 0,
+   "cost_note": "Compreso nel prezzo dell'auto da Luxor.",
+   "text": "La strada segue il Nilo verso sud, tra campi di canna da zucchero e villaggi: circa un'ora.",
+   "sources": [
+    "https://thisis-egypt.com/guides/luxor-to-aswan-transfer",
+    "https://remozatours.com/transfer/luxor-to-aswan-with-temples"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-auto-kom-ombo-assuan",
+   "by": "transfer",
+   "from": "eg-kom-ombo",
+   "to": "assuan",
+   "both_ways": false,
+   "hours": 0.8,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 0,
+   "cost_note": "Compreso nel prezzo dell'auto da Luxor.",
+   "text": "L'ultimo pezzo, meno di un'ora. L'autista lascia all'albergo.",
+   "sources": [
+    "https://thisis-egypt.com/guides/luxor-to-aswan-transfer",
+    "https://remozatours.com/transfer/luxor-to-aswan-with-temples"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-treno-assuan-luxor",
+   "by": "train",
+   "from": "assuan",
+   "to": "luxor",
+   "both_ways": false,
+   "hours": 4.2,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 32.7,
+   "cost_note": "35 dollari in seconda classe con aria condizionata, 40 in prima: gli stranieri pagano un prezzo più alto, fissato in dollari (seat61.com, prezzi 2026).",
+   "text": "Il treno 983 parte alle 7:30 e arriva a Luxor verso le 10:45-10:55. La ferrovia segue il fiume: si guarda dal finestrino. Le due stazioni sono in centro, a pochi minuti a piedi o in taxi.",
+   "warning": "Il sito delle ferrovie vende solo agli egiziani: si va allo sportello, con il passaporto, o si usa un'agenzia online. I treni con aria condizionata sono in vendita da 15 giorni prima. L'orario si ricontrolla in stazione. Nelle stazioni il ministero degli esteri chiede la massima prudenza.",
+   "book_ahead": true,
+   "book_opens_days": 15,
+   "sources": [
+    "https://www.seat61.com/Egypt.htm",
+    "https://egypttrains.com/trains/983?lang=en",
+    "https://egytrains.com/train/983",
+    "https://egypttravel.com/trains/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-taxi-barca-file",
+   "by": "transfer",
+   "from": "assuan",
+   "to": "eg-file",
+   "both_ways": true,
+   "hours": 0.8,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 3.9,
+   "cost_note": "Per due persone, solo un tratto. In tutto contiamo circa 600 lire egiziane di taxi con l'attesa e 300 di barca, andata e ritorno: le guide del 2026 dicono 150-300 a tratto per il taxi e 200-300 per la barca.",
+   "text": "Un taxi porta al molo di Shellal, a circa 20 minuti dal centro. Lì si sale su una barca a motore e si attraversa fino all'isola. L'autista aspetta.",
+   "warning": "La barca si paga in contanti, per barca e non a persona. Si paga tutto alla fine, al ritorno.",
+   "sources": [
+    "https://philaetemple.org/travel-tips/tickets-and-prices/",
+    "https://semelegantvoyage.com/en-gb/visit-the-temple-of-philae-in-aswan-2026-complete-guide/",
+    "https://egypttripguide.com/blog/philae-temple-aswan/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-taxi-aeroporto-assuan",
+   "by": "transfer",
+   "from": "assuan",
+   "to": "ASW",
+   "both_ways": true,
+   "hours": 0.8,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "weather": false,
+   "cost_eur": 2.6,
+   "cost_note": "Circa 200-400 lire egiziane per tutta l'auto (guide del 2026): qui 300, divise per due persone.",
+   "text": "L'aeroporto è fuori città, sulla strada verso sud: circa mezz'ora di taxi.",
+   "warning": "Il prezzo si fissa prima di salire. Per un volo la mattina presto si prenota il taxi la sera prima, in albergo.",
+   "sources": [
+    "https://aifly.one/2026/05/aswan-international-airport-guide/",
+    "https://egypttoursinfo.com/aswan-airport-transfers/"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ]
+}

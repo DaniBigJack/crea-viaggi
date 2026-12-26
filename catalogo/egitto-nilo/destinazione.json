@@ -1,0 +1,644 @@
+{
+ "format": 2,
+ "id": "egitto-nilo",
+ "name": "Egitto, la valle del Nilo",
+ "country": "Egitto",
+ "continent": "africa",
+ "language": "arabo",
+ "thanks": "شكرا (shukran)",
+ "timezone": "Africa/Cairo",
+ "currency": {
+  "code": "EGP",
+  "symbol": "E£",
+  "name": "lire egiziane",
+  "per_eur": 57,
+  "checked_at": "2026-12-26",
+  "sources": [
+   "https://www.ofx.com/en-us/exchange-rates/eur-to-egp/",
+   "https://www.investing.com/currencies/eur-egp-historical-data"
+  ]
+ },
+ "text": "Templi con le colonne ancora dipinte, tombe scavate nella montagna e barche a vela sul Nilo, nei mesi in cui il sole scalda e non brucia. Si gira senza auto a noleggio: traghetti, taxi, un'auto con autista per un giorno e un treno lungo il fiume.",
+ "cover": "file",
+ "categories": {
+  "templi": "Templi",
+  "tombe": "Tombe",
+  "storia": "Storia",
+  "musei": "Musei",
+  "passeggiate": "Passeggiate",
+  "natura": "Natura"
+ },
+ "counters": [
+  [
+   "templi",
+   [
+    "templi"
+   ]
+  ],
+  [
+   "tombe e luoghi di storia",
+   [
+    "tombe",
+    "storia"
+   ]
+  ],
+  [
+   "musei",
+   [
+    "musei"
+   ]
+  ],
+  [
+   "passeggiate sul Nilo",
+   [
+    "passeggiate",
+    "natura"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Luxor",
+   25.6985,
+   32.6421,
+   "c"
+  ],
+  [
+   "Edfu",
+   24.9779,
+   32.8734,
+   "c"
+  ],
+  [
+   "Kom Ombo",
+   24.452,
+   32.9281,
+   "c"
+  ],
+  [
+   "Assuan",
+   24.0934,
+   32.8997,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "LXR",
+   "name": "Luxor",
+   "ll": [
+    25.671,
+    32.7066
+   ],
+   "before_min": 180,
+   "to_town": "Non c'è un treno: si prende un taxi, circa un quarto d'ora fino al centro. Il prezzo si fissa prima, circa 150-300 lire egiziane per tutta l'auto, oppure si chiede all'albergo di mandare un autista.",
+   "sleep": null,
+   "sources": [
+    "https://airport-luxor.com/terminal/",
+    "https://airport-luxor.com/airport-to-downtown/",
+    "https://www.welcomepickups.com/luxor/airport-taxi/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "code": "ASW",
+   "name": "Assuan",
+   "ll": [
+    23.9644,
+    32.82
+   ],
+   "before_min": null,
+   "to_town": "Si prende un taxi, circa mezz'ora fino al centro. Il prezzo si fissa prima, circa 200-400 lire egiziane per tutta l'auto.",
+   "sleep": null,
+   "sources": [
+    "https://aifly.one/2026/05/aswan-international-airport-guide/",
+    "https://egypttoursinfo.com/aswan-airport-transfers/"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ],
+ "hubs": [
+  {
+   "id": "riva-ovest",
+   "name": "Molo della riva ovest, Luxor",
+   "kind": "port",
+   "ll": [
+    25.7016,
+    32.633
+   ]
+  }
+ ],
+ "prices": {
+  "high": [],
+  "local": {
+   "eur": 6,
+   "sources": [
+    "https://intothewildunknown.com/visit-luxor-independently-budget/",
+    "https://gotripzi.com/destinations/luxor-eg/cost",
+    "https://ohyestours.com/en/egypt/tipping/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "food": {
+   "eur": 14,
+   "sources": [
+    "https://www.machupicchu.org/luxor-budget-guide-2026-complete-cost-breakdown.htm",
+    "https://intothewildunknown.com/visit-luxor-independently-budget/",
+    "https://www.hostelworld.com/blog/africa/egypt/luxor/"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ },
+ "bases": [
+  {
+   "id": "luxor",
+   "name": "Luxor",
+   "ll": [
+    25.6985,
+    32.6421
+   ],
+   "bed": {
+    "eur": 44,
+    "sources": [
+     "https://www.machupicchu.org/where-to-stay-near-luxor-2026-complete-accommodation-guide.htm",
+     "https://journeys.breadfast.com/destinations/eg/luxor-"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "sleep": {
+    "area": "Sulla riva est, tra il tempio di Luxor e la stazione",
+    "why": "Il tempio, il lungofiume, il mercato, il traghetto e il treno sono tutti a piedi. Per la riva ovest si attraversa il fiume in pochi minuti.",
+    "avoid": "La riva ovest è più silenziosa, ma la sera ci sono meno ristoranti e quasi nessun bancomat.",
+    "parking": null,
+    "busy": [
+     12,
+     1
+    ],
+    "search": "Luxor, Egitto",
+    "sources": [
+     "https://egypttravel.com/luxor/",
+     "https://travelcurrencyguide.com/guides/city/luxor.html",
+     "https://en.m.wikivoyage.org/wiki/Luxor/East_Bank"
+    ],
+    "checked_at": "2026-12-26"
+   }
+  },
+  {
+   "id": "assuan",
+   "name": "Assuan",
+   "ll": [
+    24.0934,
+    32.8997
+   ],
+   "bed": {
+    "eur": 40,
+    "sources": [
+     "https://jetmeaway.co.uk/blog/best-hotels-aswan-2026",
+     "https://thisis-egypt.com/guides/best-hotels-in-aswan"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "sleep": {
+    "area": "Sul lungofiume o una strada più dentro, tra la stazione e i moli",
+    "why": "La stazione, il mercato, i traghetti e le feluche si raggiungono a piedi. Dalle camere alte si vedono le isole.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1
+    ],
+    "search": "Aswan, Egitto",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Aswan",
+     "https://www.betelkerem.com/location"
+    ],
+    "checked_at": "2026-12-26"
+   }
+  }
+ ],
+ "climate": {
+  "base": "luxor",
+  "tmax_c": [
+   22.8,
+   25.4,
+   29.7,
+   35.0,
+   39.1,
+   41.3,
+   41.5,
+   41.2,
+   39.4,
+   35.5,
+   29.2,
+   24.2
+  ],
+  "tmin_c": [
+   7.0,
+   8.7,
+   12.6,
+   17.3,
+   22.0,
+   24.5,
+   25.7,
+   25.5,
+   23.2,
+   19.5,
+   13.3,
+   8.5
+  ],
+  "years": "1991–2020",
+  "sources": [
+   "https://www.climatestotravel.com/climate/egypt/luxor",
+   "https://en.wikipedia.org/wiki/Luxor"
+  ],
+  "checked_at": "2026-12-26"
+ },
+ "periods": [
+  {
+   "name": "Natale e Capodanno",
+   "from": "12-22",
+   "to": "01-04",
+   "text": "Sono i giorni più pieni e più cari dell'anno: un'agenzia scrive che la stessa camera costa il 40% in più. Alberghi, auto con autista e treno si prenotano molto prima.",
+   "sources": [
+    "https://www.emotoursegypt.com/en/activity/315879/philae-hotel-aswan",
+    "https://thisis-egypt.com/guides/cairo-to-luxor-train-flight-bus"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Natale copto",
+   "from": "01-07",
+   "to": "01-07",
+   "text": "I cristiani d'Egitto festeggiano il Natale, ed è festa in tutto il paese. Il ministero degli esteri italiano chiede di stare più attenti nelle feste religiose, anche cristiane, e di evitare la folla.",
+   "sources": [
+    "https://www.qppstudio.net/public-holidays/egypt.htm",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/EGY.pdf"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Anniversario della rivoluzione",
+   "from": "01-25",
+   "to": "01-25",
+   "before": "Domani è il 25 gennaio: ci si muove poco e si sta lontani da piazze e manifestazioni.",
+   "text": "Il ministero degli esteri italiano avverte che in questo giorno sono possibili tensioni e manifestazioni, e raccomanda di limitare gli spostamenti e di evitare gli assembramenti.",
+   "sources": [
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/EGY.pdf",
+    "https://www.qppstudio.net/public-holidays/egypt.htm"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Ramadan",
+   "from": "2027-02-08",
+   "to": "2027-03-08",
+   "text": "Le date dipendono dalla luna. Alcuni siti e i musei chiudono prima, e l'orario ufficiale esce solo poco prima dell'inizio: ci si va la mattina. Di giorno molti locali semplici sono chiusi, quelli per i turisti di solito no. Al tramonto tutto si ferma per la cena, poi le strade si riempiono. Per rispetto non si mangia, beve o fuma per strada di giorno. Il ministero degli esteri chiede più attenzione.",
+   "sources": [
+    "https://egypttravel.com/ramadan/",
+    "https://egymonuments.gov.eg/en/museums/nubia-museum",
+    "https://www.egyptindependent.com/here-are-the-working-hours-for-egypts-museums-archaeological-sites-in-ramadan/",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/EGY.pdf"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Festa di fine Ramadan",
+   "from": "2027-03-09",
+   "to": "2027-03-12",
+   "avoid": true,
+   "before": "Domani comincia la festa: oggi si comprano acqua e cibo e si confermano auto, treno e orari dei siti.",
+   "text": "È l'Eid al-Fitr, il 9 o il 10 marzo: lo decide la luna. Tutti viaggiano, i treni sono pieni e molti negozi chiudono. Meglio non cambiare città in questi giorni.",
+   "sources": [
+    "https://egypttravel.com/ramadan/",
+    "https://worldpublicholiday.com/egypt/2027",
+    "https://egypttravel.com/trains/"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Viaggiare Sicuri, la pagina del ministero degli esteri, non sconsiglia le zone turistiche dell'Alto Egitto, cioè Luxor e Assuan, ma dice di «mantenere comunque elevata la soglia di attenzione», perché non sono «immuni da possibili minacce». Consiglia operatori professionali e di non uscire dagli itinerari turistici. La pagina si rilegge prima di partire."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Abu Simbel non c'è, e l'abbiamo deciso noi: è vicina al confine con il Sudan, e il ministero degli esteri scrive che è «da evitare» l'area in prossimità di quel confine. Per arrivarci si parte spesso prima dell'alba, e il ministero dice anche di «evitare assolutamente di viaggiare in auto o in pullman di notte»."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Il visto si paga in contanti in aeroporto, in dollari o euro. Il ministero italiano scrive ancora 25 dollari, ma dal 1° marzo 2026 erano 30, e dal 1° gennaio 2027 le notizie dicono 33, o 39 con il visto digitale. Si portano 40 dollari a testa in banconote. Il visto non è contato nel costo del viaggio."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "I biglietti di templi e musei si pagano quasi ovunque con la carta, ma i lettori a volte non funzionano: si portano una carta e abbastanza lire. I prezzi cambiano spesso, di solito prima dell'inverno: si guardano su egymonuments.com. Gli studenti con la tessera pagano la metà in quasi tutti i siti."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Gli stranieri pagano di più: nei templi, sul traghetto e in treno, dove il prezzo è in dollari. È la regola, non una truffa. Truffa è cambiare il prezzo dopo: per taxi e barche si dice prima quanto, per quante persone e se c'è il ritorno, e si paga alla fine."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Le mance si chiamano baksheesh e fanno parte della giornata: circa 5-10 lire per il bagno, 20-50 a chi apre una porta o mostra qualcosa, 100-300 all'autista di un giorno intero. Servono tante banconote piccole. Se un aiuto non si vuole, si dice subito «la, shukran»."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Venditori, cocchieri e barcaioli insistono, soprattutto davanti ai templi e sul lungofiume di Luxor. Non è pericoloso, ma stanca. Si risponde con calma una volta e si continua a camminare. Chi dice «il tempio è chiuso, vieni con me» quasi sempre vuole vendere qualcosa."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Scegliamo di non proporre cavalli, calessi, cammelli e case con i coccodrilli. Nei villaggi nubiani i piccoli coccodrilli vengono presi dal lago per le foto dei turisti, e molti vivono in gabbie strette. Se qualcuno li offre, basta dire di no."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Acqua solo in bottiglia, senza ghiaccio. Nel Nilo non si entra, nemmeno con i piedi: il ministero degli esteri sconsiglia di bagnarsi in fiumi e canali, per la bilarziosi. In Alto Egitto ci sono stati casi di dengue: si usa un repellente."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Non si fotografano soldati, polizia e altre installazioni di sicurezza. I droni sono vietati senza permesso: si rischia l'arresto. Anche sui social si evitano commenti di politica. Il ministero segnala casi di italiani fermati o arrestati e poi espulsi per «comportamenti immorali» legati all'omosessualità."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Nei templi non si toccano i colori, non si sale sui muri e non si portano via pietre o cocci. Nelle tombe si parla piano e si spegne il flash."
+  },
+  {
+   "months": [
+    11,
+    3
+   ],
+   "text": "A novembre e a marzo a mezzogiorno si va verso i 30 gradi e nelle valli della riva ovest non c'è ombra. Si comincia presto, si beve prima di avere sete e nelle ore centrali ci si riposa."
+  },
+  {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "text": "D'inverno di giorno si sta bene in maglietta, ma la notte a Luxor scende verso i 7-9 gradi, e molte camere semplici non hanno il riscaldamento."
+  }
+ ],
+ "packing": [
+  [
+   "cappello",
+   "Cappello, occhiali da sole e crema",
+   "Nei templi e nelle valli quasi non c'è ombra"
+  ],
+  [
+   "foto",
+   "Due foto tessera a testa, se si parte con la carta d'identità",
+   "Senza, in aeroporto non danno il visto"
+  ],
+  [
+   "dollari",
+   "40 dollari a testa in banconote, per il visto",
+   "Si paga in contanti all'arrivo"
+  ],
+  [
+   "carta",
+   "Una carta di pagamento, e una di riserva",
+   "Le biglietterie dei templi vogliono quasi sempre quella"
+  ],
+  [
+   "piccole",
+   "Una busta per le banconote piccole",
+   "Mance, traghetti e bagni"
+  ],
+  [
+   "scarpe",
+   "Scarpe chiuse e comode",
+   "Sabbia, pietre e scale nelle tombe"
+  ],
+  [
+   "coperti",
+   "Pantaloni lunghi leggeri e una maglia con le maniche",
+   "Coprono dal sole e sono rispettosi"
+  ],
+  [
+   "felpa",
+   "Una giacca o una felpa calda",
+   "La mattina presto e la sera fa freddo",
+   {
+    "months": [
+     12,
+     1,
+     2
+    ]
+   }
+  ],
+  [
+   "torcia",
+   "Una piccola torcia",
+   "Per i corridoi e gli angoli bui dei templi"
+  ],
+  [
+   "zanzare",
+   "Repellente per zanzare",
+   "In Alto Egitto ci sono stati casi di dengue"
+  ],
+  [
+   "borraccia",
+   "Una borraccia da riempire con acqua in bottiglia",
+   "Si beve tanto, e le bottiglie grandi costano meno"
+  ],
+  [
+   "stomaco",
+   "Fermenti, sali e le medicine per lo stomaco",
+   "I disturbi intestinali sono frequenti"
+  ],
+  [
+   "sciarpa",
+   "Una sciarpa leggera",
+   "Per la polvere e per il vento sulla feluca"
+  ],
+  [
+   "passaporto",
+   "Una fotocopia del documento",
+   "Il ministero consiglia di girare con la copia e lasciare l'originale al sicuro"
+  ]
+ ],
+ "phrases": [
+  [
+   "السلام عليكم",
+   "Buongiorno, la pace su di voi",
+   "as-salàmu alèikum"
+  ],
+  [
+   "شكرا",
+   "Grazie",
+   "shùkran"
+  ],
+  [
+   "لا شكرا",
+   "No, grazie",
+   "la, shùkran"
+  ],
+  [
+   "من فضلك",
+   "Per favore (a un uomo; a una donna «fàdlik»)",
+   "min fàdlak"
+  ],
+  [
+   "أيوه / لا",
+   "Sì / No",
+   "àiwa / la"
+  ],
+  [
+   "بكام؟",
+   "Quanto costa?",
+   "bi kàm?"
+  ],
+  [
+   "غالي قوي",
+   "È troppo caro",
+   "ghàli àui"
+  ],
+  [
+   "مية",
+   "Acqua",
+   "màya"
+  ],
+  [
+   "الحمام فين؟",
+   "Dov'è il bagno?",
+   "el hammàm fèn?"
+  ],
+  [
+   "الحساب من فضلك",
+   "Il conto, per favore",
+   "el hisàb, min fàdlak"
+  ],
+  [
+   "يلا",
+   "Andiamo!",
+   "yàlla"
+  ],
+  [
+   "ساعدوني",
+   "Aiutatemi!",
+   "sa'idùni"
+  ]
+ ],
+ "entry": {
+  "documents": "Passaporto valido almeno 6 mesi dalla data di arrivo. Solo per turismo si entra anche con la carta d'identità elettronica valida per l'espatrio, con più di 6 mesi di validità e due foto tessera portate dall'Italia: senza foto non danno il visto. Non vanno bene la carta con il foglio di proroga e il modello ATe.",
+  "visa": "Obbligatorio. Per turismo si compra all'arrivo in aeroporto e vale al massimo 28 giorni. Viaggiare Sicuri scrive 25 dollari in contanti, o lo stesso in euro; dal 1° marzo 2026 però ne chiedono 30, e dal 1° gennaio 2027 si parla di 33 (39 con il visto digitale). Si può chiedere anche online, almeno sette giorni prima, solo su visa2egypt.gov.eg.",
+  "health": "Nessun vaccino obbligatorio arrivando dall'Italia. Sono consigliati, dopo aver sentito il medico, epatite A e B, tetano e febbre tifoide. Acqua solo in bottiglia, senza ghiaccio; frutta e verdura ben lavate. Niente bagni nel Nilo, per la bilarziosi. In Alto Egitto casi di dengue: repellente. Serve un'assicurazione con spese mediche e rimpatrio: le cliniche private sono molto care.",
+  "safety": "Le aree turistiche dell'Alto Egitto non sono sconsigliate, ma il ministero chiede di «mantenere comunque elevata la soglia di attenzione»: non sono «immuni da possibili minacce». Non risultano attentati dal 2017. Da evitare i confini con Libia e Sudan, il deserto fuori dalle zone turistiche, le manifestazioni, auto e pullman di notte. Prudenza in stazioni e mercati. Ci si registra su dovesiamonelmondo.it.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/EGY.pdf",
+   "https://www.viaggiaresicuri.it/find-country/country/EGY",
+   "https://visasnews.com/en/egypt-visa-on-arrival-fee-has-officially-increased/",
+   "https://visasnews.com/en/egypt-visa-fee-to-rise-to-33-on-january-1-2027/"
+  ],
+  "checked_at": "2026-12-26",
+  "border": true
+ },
+ "driving": null,
+ "leave_before": [
+  1
+ ],
+ "emergency": {
+  "numbers": [
+   [
+    "122",
+    "Polizia"
+   ],
+   [
+    "123",
+    "Ambulanza"
+   ],
+   [
+    "180",
+    "Vigili del fuoco"
+   ],
+   [
+    "126",
+    "Polizia turistica"
+   ],
+   [
+    "+20 100 669 0079",
+    "Ambasciata d'Italia, emergenze"
+   ]
+  ],
+  "sources": [
+   "https://www.gov.uk/foreign-travel-advice/egypt/getting-help",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/EGY.pdf"
+  ],
+  "checked_at": "2026-12-26"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia al Cairo, cancelleria consolare",
+  "address": "Nile City Towers, Torre Sud, 7° piano, 2005 Corniche El Nil, Boulaq, Il Cairo. A Luxor c'è un corrispondente consolare: il numero è sulla pagina di Viaggiare Sicuri",
+  "phone": "+20 2 24619680",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/EGY.pdf",
+   "https://ambilcairo.esteri.it/it/chi-siamo/la-rete-consolare/"
+  ],
+  "checked_at": "2026-12-26"
+ }
+}
