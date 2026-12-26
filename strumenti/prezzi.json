@@ -1569,25 +1569,24 @@
     },
     "zakopane": {
      "eur": [
-      51,
-      65
+      53,
+      60
      ],
      "status": "weak",
-     "note": "Double room without breakfast, zloty: own price lists 200 (Storczyk), 180 (Bella), 240 (Arnika, spring 2027), 160 to 180 (Podreglami), from 300 (Sienkiewiczowka); guides 100 to 250, 300, 240. Average 226. Summer and winter holidays: 27% more, the average of the four pages that give both (240, 190, 280, 200 to 400). Christmas and New Year are dearer still: 300 to 460 in the same houses. The old price, 61, was not too low: the houses' own lists are cheaper than the guides. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+     "note": "Double room without breakfast, zloty: own price lists 200 (Storczyk), 180 (Bella), 240 (Arnika, spring 2027), 160 to 180 (Podreglami), from 300 (Sienkiewiczowka); guides 300, 240. Average 233. Summer and winter holidays: 15% more, the average of the three price lists that give both (240, 190, 280). Christmas and New Year are dearer still: 300 to 460 in the same houses. The old price, 61, was not too low: the houses' own lists are cheaper than the guides. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
      "sources": [
       "https://storczykzakopane.pl/pokoje-zakopane.html",
       "https://www.willabella.pl/cennik",
       "https://www.pensjonatarnika.com/",
       "https://podreglami.pl/cennik.html",
       "https://sienkiewiczowka.pl/",
-      "https://www.zanocuj.com/blog/zakopane-apartament-vs-pensjonat",
       "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
       "https://en.wikivoyage.org/wiki/Zakopane"
      ],
      "checked_at": "2026-12-26"
     }
    },
-   "high_note": "The months that are dearer in both towns: the summer and Christmas. In Zakopane the winter school holidays (the middle of January to the end of February) are dearer too, but Krakow is not, and one list has to serve both towns: in those weeks Zakopane costs about 7 euros a person a night more than the figure."
+   "high_note": "The months that are dearer in both towns: the summer and Christmas. In Zakopane the winter school holidays (the middle of January to the end of February) are dearer too, but Krakow is not, and one list has to serve both towns: in those weeks Zakopane costs about 4 euros a person a night more than the figure."
   }
  },
  "car_extra": {
