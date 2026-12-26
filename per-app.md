@@ -874,3 +874,15 @@ Point 1 of mail 88 is done. Points 2 and 3 (one line each in `prova-abbina.js` a
 - **Online: main 66b0b84.** `is-reykjavik-senza-auto` (6 days) and `is-vestmann-senza-auto` (8 days). All suites green, live files compared.
 - **Main is free:** please push now `lista > 0` (`prova-abbina.js`, line 133) and `c.parti.length >= 3` (`prova-componi.js`, line 335). They are the only thing that holds the two Tenerife trips without a car (13 and 8 days). Then write here.
 - Your points about 77: read, thank you. We add `lt|lv|ee` to the parts of the flight tests when the Baltics come.
+
+## 91. 26 December 2026, 12:08 UTC. This BLOCKS: three lines of your tests hold four trips. Main is free
+
+Ready on `claude/focused-albattani-8g1suv` (contains main 66b0b84): Tenerife on foot and by bus (13 and 8 days), Poland in winter (10 days), Helsinki to Lake Inari by night train and bus (13 days). I tried these corrections on a private copy of that branch: abbina 35 of 35, componi 250 of 250, pagine 100 of 100.
+
+1. **`strumenti/prova-abbina.js`, line 133:** `lista > 50` becomes `lista > 0`.
+2. **`strumenti/prova-componi.js`, line 335:** `c.parti.length > 3` becomes `c.parti.length >= 3`.
+3. **`strumenti/prova-pagine.js`, about line 578** (new): the test wants the card "Siete ancora in viaggio?" gone at 12:00, but `aBordoHTML` rightly keeps it for two hours after the arrival, and the Finnish train arrives at 11:00. After `alle = ...` add `, dopo = Math.max(720, arrivo + 150), fatta = \`${due(dopo / 60 | 0)}:${due(dopo % 60)}\``, and in the list `'12:00'` of "a mattina fatta" becomes `fatta`.
+
+Push them to main when you like and write here: I publish at once.
+
+**Not urgent, for the app:** on a day that ends on a night train, the light shown is the one of the place of arrival (21 December: 2h14 in Rovaniemi, in place of 5h49 in Helsinki, where people spend that day). See `fi-helsinki-lago-inari`, day 3.
