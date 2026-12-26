@@ -102,6 +102,10 @@
    "paese",
    1
   ],
+  "gubalowka": [
+   "paese",
+   0
+  ],
   "strazyska": [
    "valle",
    0
@@ -274,6 +278,12 @@
    "f": "Quello vero si vende fino a ottobre.",
    "checked": true
   },
+  "gubalowka": {
+   "t": "La collina che guarda",
+   "s": "Quasi tutti, a Zakopane, vogliono salire sui monti. Gubałówka invece sta dall'altra parte del paese, e i monti li guarda. Si sale in pochi minuti, ci si gira, e la catena è tutta lì: rocce, neve, ombre blu. Sotto fumano i camini. Non bisogna arrivare in cima a niente.",
+   "f": "La collina è alta 1.129 metri e la funicolare è del 1938.",
+   "checked": true
+  },
   "strazyska": {
    "t": "La casa del tè sotto la montagna",
    "s": "Il sentiero sale piano tra i faggi, e il ruscello parla per tutta la strada. Poi il bosco si apre: una radura, due vecchie capanne, i tavoli della casa del tè. Dietro sta la parete del Giewont, grande e grigia. Per la cascata bastano altri trecento metri.",
@@ -300,7 +310,7 @@
   },
   "riva-dunajec": {
    "t": "La stessa acqua, dall'altra parte",
-   "s": "Il giorno prima si guardava la strada dal fiume. Oggi si guarda il fiume dalla strada. Quando passa una zattera si alza la mano, e di solito qualcuno risponde. Poi il bosco torna quieto, e a un certo punto, senza accorgersene, si è in un altro paese.",
+   "s": "Dalla zattera si guarda la strada, dalla strada si guarda il fiume. Nella bella stagione passa ogni tanto una zattera: si alza la mano, e di solito qualcuno risponde. D'inverno resta la voce dell'acqua. Il bosco è quieto, e a un certo punto, senza accorgersene, si è in un altro paese.",
    "f": "Dal paese al confine con la Slovacchia ci sono circa quattro chilometri.",
    "checked": true
   },

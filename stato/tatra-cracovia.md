@@ -2,6 +2,32 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 26 December 2026: ten winter days without a car, branch `claude/inverno-dieci-giorni`, to be checked by the lead chat
+
+34 ready places, 12 drafts, 12 links, 7 routes.
+
+| Route | Days | Months | Effort, wildness | Cost per day for 2: December, other months |
+|---|---|---|---|---|
+| `pl-cracovia-dunajec-inverno`, Kraków, Zakopane and the river in winter | 10 | December to March | 2, 2 | 80 (77.9), 75 (72.9) |
+
+1 arrival, square. 2 St Florian's Gate, Wawel, river. 3 salt mine (optional). 4 bus 10:50 to Zakopane, Krupówki. 5 wooden houses. 6 market, Gubałówka by funicular. 7 buses to Szczawnica (9:45, 11:39), the village. 8 flat road along the Dunajec (optional). 9 bus 11:05 to Kraków, university courtyard, safety night. 10 Kazimierz, flight.
+
+**Why wildness 2:** five nights of nine are in the city and no day goes far from houses. With 3 it would answer 3 people more; it would not be true.
+
+**Avalanches.** No mountain trail. The mountains are seen from Gubałówka, a hill on the other side of the town. **For the lead chat:** the Droga pod Reglami (flat road at the edge of the park, under the Giewont) is praised everywhere as a winter walk, but it is a marked trail and no official page that we read speaks of avalanches there. It stays a draft, `pl-droga-reglami`, in `waiting` on day 6.
+
+**Changed in places already online:** `pl-szczawnica` and `pl-riva-dunajec` are open from December to March too; the texts of the river walk (block, chapter, mission) are now true in every season; the two buses of Szczawnica run in winter too, with their closed dates: Zakopane to Szczawnica not on 25 December, 1 January and Easter Sunday; Szczawnica to Kraków not on 24 and 25 December and Easter Sunday. `pl-gubalowka` is ready, for December to March only, and is no longer in `waiting` in the other routes.
+
+**Known only from web search, the page does not open from here** (the text says so): price and hours of the funicular (pkl.pl): 55 zloty return at the desk from 19 December to the end of February, 49 online, 44 online in March; about 9:00 to 20:00. The road along the Dunajec: open all year, but nobody says if it is cleared of snow.
+
+**To read again:** Szwagropol after 10 January 2027; funicular hours after 25 March 2027.
+
+**Photo:** `gubalowka` is now a winter one by konrad dobosz (Unsplash; the page names Gubałówka, 17 March 2025), cut to show the peaks above the title. It is the cover. Szczawnica and the river have no snow in their photos: no free winter photo was found (Unsplash; Wikimedia answered 429 and was left alone).
+
+**Answers with no trip, without a car** (every month, 4 to 14 days, three budgets, three climates, wildness 1, 3, 5, effort 1 to 4: 14,256): from 664 to 535. Cold winter ones from 134 to 14, all with a low budget and 8 or 14 days. At 10 days no cold winter answer is empty any more.
+
+**Tests:** `build.ps1` nothing refused; `prova-costi` 23 of 23; `prova-vecchi` 4 of 4; `prova-voli` 228 of 228; `prova-google` and `prova-pagine` without a NO; `prova-abbina` 34 of 35 and `prova-componi` 248 of 249, with the two failures known before (`lista > 50`, `es-bus-creste`). Seen at 390x844.
+
 ## 26 December 2026: two longer trips without a car, branch `claude/polonia-lunga`, to be checked by the lead chat
 
 33 ready places, 12 drafts, 12 links, 6 routes, 3 bases (new: Szczawnica). All `researched`.

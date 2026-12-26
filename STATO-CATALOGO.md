@@ -22,7 +22,7 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 | Norvegia del nord | `norvegia-nord` | 24 | 17 | 9 (5) |
 | Norvegia dei fiordi | `norvegia-occidentale` | 35 | 6 | 9 (3) |
 | Nuova Zelanda, Isola del Sud | `nuova-zelanda-sud` | 27 | 12 | 5 (0) |
-| Cracovia e i Tatra | `tatra-cracovia` | 33 | 12 | 6 (6) |
+| Cracovia e i Tatra | `tatra-cracovia` | 34 | 12 | 7 (7) |
 | Thailandia | `thailandia` | 34 | 8 | 5 (5) |
 | Transilvania | `transilvania` | 23 | 9 | 2 (2) |
 | Costa turca, la Licia | `turchia-licia` | 26 | 2 | 2 (2) |

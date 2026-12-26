@@ -1043,6 +1043,47 @@
    "checked_at": "2026-12-25"
   },
   {
+   "id": "pl-gubalowka",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "La funicolare di Gubałówka",
+   "category": "montagna",
+   "ll": [
+    49.3075,
+    19.9358
+   ],
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 12.4,
+   "cost_note": "55 złoty andata e ritorno alla cassa, dal 19 dicembre alla fine di febbraio; online 49. A marzo costa meno: 44 online. Prezzi letti su guide di viaggio, non sul sito della funicolare.",
+   "optional": false,
+   "weather": true,
+   "open": [
+    "09:00",
+    "14:00"
+   ],
+   "warning": "Il sito della funicolare, pkl.pl, non si apre da qui: ore e prezzi si ricontrollano lì la mattina stessa. Di solito viaggia almeno dalle 9 alle 20; con il brutto tempo le ore possono cambiare. In cima fa più freddo e a terra può esserci ghiaccio.",
+   "text": "Dal 1938 una funicolare parte vicino al mercato e in pochi minuti sale sulla collina di Gubałówka, a 1.129 metri. Da lassù, con il cielo sereno, si vedono tutta Zakopane e la catena dei Tatra, spesso bianca di neve. Si guardano le montagne d'inverno senza entrarci: è il modo più tranquillo. Poi si scende con la stessa funicolare.",
+   "photo": "gubalowka",
+   "art": "funicolare",
+   "chapter": "gubalowka",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Guba%C5%82%C3%B3wka",
+    "https://en.wikivoyage.org/wiki/Zakopane",
+    "https://ezakopane.pl/atrakcje/caloroczne/kolej-gubalowka/",
+    "https://stoki.pl/gubalowka-kolejka-cennik"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
    "id": "pl-strazyska",
    "destination": "tatra-cracovia",
    "base": "zakopane",
@@ -1286,13 +1327,17 @@
     20.474538
    ],
    "months": [
+    1,
+    2,
+    3,
     4,
     5,
     6,
     7,
     8,
     9,
-    10
+    10,
+    12
    ],
    "duration_h": 2.5,
    "difficulty": 2,
@@ -1300,19 +1345,16 @@
    "cost_eur": 0,
    "cost_note": "Gratis.",
    "optional": true,
-   "alternative": "Chi vuole riposare resta in paese: il parco, una panchina e un bicchiere d'acqua alla pijalnia. Oppure fa solo il primo pezzo della strada e torna indietro.",
+   "alternative": "Chi vuole riposare resta in paese: il parco e un bicchiere d'acqua alla pijalnia. Oppure fa solo il primo pezzo della strada, o la passeggiata piana lungo il ruscello Grajcarek, che è lastricata.",
    "weather": true,
-   "open": [
-    "08:00",
-    "16:00"
-   ],
+   "open": "light",
    "walk": {
     "km": 8,
     "up_m": null,
     "hours": 2
    },
-   "warning": "La strada è anche una pista per le bici: si cammina sul lato. Dopo il confine si è in Slovacchia: si porta un documento. Con pioggia forte o temporale si torna in paese. Le due ore e mezza, con le soste, sono una nostra stima.",
-   "text": "La Droga Pienińska è una strada piana che entra nella gola accanto al fiume, senza salite. Si cammina tra il bosco e l'acqua, mentre passano le zattere, fino al confine con la Slovacchia: circa quattro chilometri. Poco dopo, un ruscello scende dalla valle di Leśnica. Si torna per la stessa strada, quando si vuole.",
+   "warning": "La strada è anche una pista per le bici: si cammina sul lato. Dopo il confine si è in Slovacchia: si porta un documento. Con pioggia forte o temporale si torna in paese. D'inverno può esserci neve o ghiaccio, e non abbiamo letto se la puliscono: servono i ramponcini, e se si scivola si torna indietro. Le due ore e mezza, con le soste, sono una nostra stima.",
+   "text": "La Droga Pienińska è una strada piana che entra nella gola accanto al fiume, senza salite, aperta tutto l'anno. Si cammina tra il bosco e l'acqua fino al confine con la Slovacchia: circa quattro chilometri. Nella bella stagione passano le zattere, d'inverno c'è quasi solo il fiume. Poco dopo il confine un ruscello scende dalla valle di Leśnica. Si torna per la stessa strada, quando si vuole.",
    "photo": "riva-dunajec",
    "art": "zattera",
    "chapter": "riva-dunajec",
@@ -1320,7 +1362,9 @@
    "sources": [
     "https://visitmalopolska.pl/en_GB/trasa/-/poi/droga-pieninska",
     "https://hasajacezajace.com/czerwony-klasztor-oraz-przelom-dunajca/",
-    "https://mapa-turystyczna.pl/route/3ogz"
+    "https://mapa-turystyczna.pl/route/3ogz",
+    "https://trzykorony.pl/blog/zimowe-pieniny-najpiekniejsze-szlaki",
+    "https://www.noclegi-turystyczne.pl/atrakcje/promenada-w-szczawnicy,537/"
    ],
    "checked_at": "2026-12-26"
   },
@@ -1335,13 +1379,17 @@
     20.4825
    ],
    "months": [
+    1,
+    2,
+    3,
     4,
     5,
     6,
     7,
     8,
     9,
-    10
+    10,
+    12
    ],
    "duration_h": 1.5,
    "difficulty": 1,
