@@ -91,7 +91,7 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 - **`periods`**: holidays and special periods, with the year ("2027-02-08", once) or without ("12-24", every year, also across New Year). `periodi()` in `componi.js`. With `bases` it is only for who sleeps in those places, on the days when they are there (the prices of Rovaniemi are nothing to a trip that stays in Inari). With `avoid: true` the app proposes the nearest day of arrival that leaves them out. Explained once at the top of the trip and named on their days; one that lasts the whole trip is only at the top. The day before it starts says "Domani: …" (`g.vigilia`) and, if there is the key `before`, what to do that day ("La spesa si fa oggi"). In Oggi the whole text opens with a tap.
 - **Conditions** `months`, `blocks`, `car` on suitcase, missions, "Buono a sapersi" and bingo lines. One function for all, `vale()`.
 - Usual temperatures above the suitcase, from `climate`: only if the trip sleeps where they were measured.
-- **Light:** `sun()` and `luce()` in `app.js`, all computed. Midnight sun: "Non cala". Polar night: "Non sorge", plus the hours of blue light.
+- **Light:** `sun()` and `luce()` in `app.js`, all computed. On a day that ends on a night train, light and forecast are those of the place the train leaves from (`diGiorno()`). Midnight sun: "Non cala". Polar night: "Non sorge", plus the hours of blue light.
 
 ## 6. The created trip
 
