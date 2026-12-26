@@ -1,5 +1,5 @@
 // Prove dei viaggi creati: indirizzo, date, composizione di ogni percorso del catalogo. Uso: node strumenti/prova-componi.js (dopo build.ps1)
-const fs = require('fs'), path = require('path'), A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js'), Z = require('../alloggi.js'), N = require('../note.js');
+const fs = require('fs'), path = require('path'), A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js'), Z = require('../alloggi.js'), N = require('../note.js'), { Cartina } = require('../cartina.js');
 const dir = path.join(__dirname, '..', 'catalogo'), leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 let ok = 0, ko = 0;
 const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto)?.slice(0, 600))); };
@@ -20,8 +20,14 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
 
   const cat = await A.carica(leggi), R = cat.regole.matching;
   const file = async d => { const [D, extra, libro, tempi] = await Promise.all([A.completa(leggi, d), ...['extra', 'libro', 'tempi'].map(f => leggi(`${d}/${f}.json`))]); return { D, extra, libro, tempi, regole: cat.regole }; };
+  // La mappa dell'immagine ricordo ha una forma decisa prima: nessun posto dove si dorme resta senza nome, e i nomi non si coprono tra loro
+  const mappaRicordo = (t, M) => {
+    const s = Cartina(t.days, M).svg(null, 'ricordo', 470, 1.3), [x, y, w, h] = s.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number), T = [...s.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)" font-size="([\d.]+)" text-anchor="(\w+)"[^>]*>(.*?)<\/text>/g)].map(m => { const f = +m[3], R = m[5].split('</tspan>').map(r => r.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").trim()).filter(Boolean), q = Math.max(...R.map(r => r.length)) * f * .6, a = +m[1] - { start: 0, middle: q / 2, end: q }[m[4]]; return { t: R.join(' '), b: [a, +m[2] - f * .9, a + q, +m[2] + f * .1 + (R.length - 1) * f * 1.1] }; });
+    const manca = [...new Set(t.days.filter(g => g.base).map(g => g.base.split(' /')[0]))].filter(n => !T.some(l => l.t === n)), sopra = T.flatMap((a, i) => T.slice(i + 1).filter(b => a.b[0] < b.b[2] - 1 && b.b[0] < a.b[2] - 1 && a.b[1] < b.b[3] - 1 && b.b[1] < a.b[3] - 1).map(b => a.t + ' / ' + b.t)), fuori = T.filter(l => l.b[0] < x || l.b[2] > x + w || l.b[1] < y || l.b[3] > y + h).map(l => l.t);
+    return Math.abs(w / h - 1.3) > .01 ? 'mappa del ricordo: forma ' + w / h : manca.length + sopra.length + fuori.length + (/Partenza|Rientro/.test(s) ? 1 : 0) ? 'mappa del ricordo: ' + JSON.stringify({ manca, sopra, fuori }) : '';
+  };
   for (const { id: d } of cat.destinazioni) {
-    const F = await file(d), arte = fs.readFileSync(path.join(dir, '..', 'art.js'), 'utf8') + (fs.existsSync(path.join(dir, d, 'disegni.js')) ? fs.readFileSync(path.join(dir, d, 'disegni.js'), 'utf8') : '');
+    const F = await file(d), terra = {}; new Function('window', fs.readFileSync(path.join(dir, d, 'mappa.js'), 'utf8'))(terra); const arte = fs.readFileSync(path.join(dir, '..', 'art.js'), 'utf8') + (fs.existsSync(path.join(dir, d, 'disegni.js')) ? fs.readFileSync(path.join(dir, d, 'disegni.js'), 'utf8') : '');
     for (const [x, variante] of F.D.routes.flatMap(y => [[y], ...(y.variants || []).map(w => [A.variante(y, F.D, w.id), w.id])])) {
       const guai = new Set(); let n = 0;
       for (const mese of x.months) for (const fatica of [1, 2, 3, 4, 5]) {
@@ -38,6 +44,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
           sbaglia(nomi(t.days.flatMap(g => g.stops.filter(s => s.id).map(s => s.id))) !== nomi(a.days.flatMap(g => g.programma.map(q => q.b ? q.b.id : q.l.id + (q.back ? '-ritorno' : '')))) || punti(t.days) === punti(prima), 'mappa prima di creare');
           sbaglia(t.days.length === x.days.length && t.end === t.days.at(-1).d, 'giorni');
           sbaglia(new Set(t.days.map(g => g.t)).size === t.days.length, 'due giorni con lo stesso titolo: una nota (note.js) finirebbe nel giorno sbagliato');
+          const mr = n === 1 && mappaRicordo(t, terra.MAPDATA); sbaglia(!mr, mr);   // la mappa non cambia con la data: una volta basta
           sbaglia(!t.rivedere, 'da rivedere, appena creato: ' + t.rivedere?.[0]);
           t.days.forEach((g, i) => {
             sbaglia(g.stops.length || g.base, 'giorno vuoto ' + (i + 1));
@@ -433,7 +440,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
 
   // Ogni funzione chiamata esiste. Una spostata in un altro file (con(), il 24 dicembre 2026) rompeva la prima pagina solo a chi aveva già un viaggio
   const note = new Set(`if for while switch catch return typeof await function async super import of in new void delete throw else do yield case
-    addEventListener removeEventListener matchMedia prompt scrollTo scrollBy requestAnimationFrame cancelAnimationFrame requestIdleCallback getComputedStyle require temaGet temaSet temaDark temaIcon creaPDF
+    addEventListener removeEventListener matchMedia prompt scrollTo scrollBy requestAnimationFrame cancelAnimationFrame requestIdleCallback getComputedStyle require temaGet temaSet temaDark temaIcon creaPDF creaRicordo
     not var min calc rgba rotate scale saturate contrast translate translateX translateY translateZ perspective rotateX rotateY rotateZ`.split(/\s+/)), orfane = [];
   for (const f of nostri) {
     const x = testo(f).replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');

@@ -680,15 +680,16 @@ function oggiHTML(i) {
   ${!d.base ? (d.notte ? `<div class="stanotte"><span><small>Stanotte</small><b>In viaggio</b></span></div>` : '') : casa?.x ? `<div class="stanotte"><span><small>Stanotte ${prepA(d.base)} ${esc(d.base)}</small><b>${esc(casa.x.nome)}</b>${[esc(casa.x.indirizzo), codiceHTML(casa.x)].filter(Boolean).map(t => `<small>${t}</small>`).join('')}</span><a class="btn sec" href="${esc(casaMaps(casa))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(casa.x.nome)}">Naviga</a></div>`
     : `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b>${casa ? salvaCasa(casa) : ''}</span><a class="btn sec" href="${gnav(d.ll, d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>`}
   ${conNote ? '' : scriviNota(i)}${nuovaSpesaHTML()}
-  ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${noteDi(i + 1).map(x => `<div class="appunto"><p>${esc(x.testo)}</p></div>`).join('')}${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${!dopo && finite ? contoHTML('post') : ''}`;
+  ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${noteDi(i + 1).map(x => `<div class="appunto"><p>${esc(x.testo)}</p></div>`).join('')}${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${dopo ? '' : finite ? contoHTML('post') : ricordoHTML()}`;
 }
 // Prima di partire: quanto manca e quanto resta da prenotare. Dopo: i luoghi visti
+const conto = (href, a, b, act) => `<a class="conto" href="${href}"${act ? ` data-act="${act}"` : ''}><span><b>${a}</b><small>${b}</small></span></a>`;
+const ricordoHTML = () => conto('#programma', 'Il ricordo del viaggio', 'Un\'immagine da tenere o da mandare, con il percorso e i luoghi che avete visto', 'ricordo');
 function contoHTML(ph) {
-  const card = (href, a, b, act) => `<a class="conto" href="${href}"${act ? ` data-act="${act}"` : ''}><span><b>${a}</b><small>${b}</small></span></a>`;
-  if (ph === 'pre') { const n = Math.round((pd(T.start) - pd(today())) / 864e5), L = mancaTodo(), m = L.length, x = scade(L)[0]; return T.todo.length ? card('#info', n === 1 ? 'Si arriva domani' : `Mancano ${n} giorni all'arrivo`, m ? `Da prenotare o controllare: ${m === 1 ? 'una cosa' : m + ' cose'}${m < T.todo.length ? ` su ${T.todo.length}` : ''}${x ? `. ${x.subito ? 'Subito' : x.apre ? 'Si prenota da circa ' + il(x.d) : 'Entro ' + il(x.d)}: ${esc(cosa(x.x))}` : ''}` : 'Avete segnato tutto come fatto') : ''; }
+  if (ph === 'pre') { const n = Math.round((pd(T.start) - pd(today())) / 864e5), L = mancaTodo(), m = L.length, x = scade(L)[0]; return T.todo.length ? conto('#info', n === 1 ? 'Si arriva domani' : `Mancano ${n} giorni all'arrivo`, m ? `Da prenotare o controllare: ${m === 1 ? 'una cosa' : m + ' cose'}${m < T.todo.length ? ` su ${T.todo.length}` : ''}${x ? `. ${x.subito ? 'Subito' : x.apre ? 'Si prenota da circa ' + il(x.d) : 'Entro ' + il(x.d)}: ${esc(cosa(x.x))}` : ''}` : 'Avete segnato tutto come fatto') : ''; }
   // Dopo il viaggio i conti vengono prima dei ricordi
-  const R = Spese.pareggia(Spese.conti(spese()).di), conti = R.length ? card('#info', 'I conti del viaggio', R.length > 1 ? `Per essere pari mancano ${R.length} pagamenti` : frase(Spese.daDare(R[0], nomeDi, io())), 'spese-vai') : '';
-  const { all, seen } = passport(); return conti + (all.length ? card('#giochi', 'Com\'è andata?', seen.length ? `Avete segnato ${seen.length} luoghi su ${all.length}` : `Segnate i luoghi che avete visto: sono ${all.length}`) : '');
+  const R = Spese.pareggia(Spese.conti(spese()).di), conti = R.length ? conto('#info', 'I conti del viaggio', R.length > 1 ? `Per essere pari mancano ${R.length} pagamenti` : frase(Spese.daDare(R[0], nomeDi, io())), 'spese-vai') : '';
+  const { all, seen } = passport(); return conti + (all.length ? conto('#giochi', 'Com\'è andata?', seen.length ? `Avete segnato ${seen.length === 1 ? 'un luogo' : seen.length + ' luoghi'} su ${all.length}` : `Segnate i luoghi che avete visto: sono ${all.length}`) : '') + ricordoHTML();
 }
 
 // Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno e nel giorno prima.
@@ -936,6 +937,39 @@ function pdfSheet() {
         box.innerHTML = `<p><b>Il PDF è pronto</b> <span class="mute">(${(blob.size / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB)</span></p><div class="row">${manda ? '<button class="btn" type="button" data-manda>Salva o manda</button>' : ''}<a class="btn${manda ? ' sec' : ''}" href="${url}" download="${esc(nome)}">Scarica</a></div>`;
         if (manda) box.querySelector('[data-manda]').onclick = () => navigator.share({ files: [f], title: T.titolo }).catch(e => { if (e.name !== 'AbortError') toast('Non si apre: prova con "Scarica"'); });
       } catch (e) { console.warn(e); box.innerHTML = '<p class="avv">Non riesco a preparare il PDF. La prima volta serve la connessione: controllala e riprova.</p>'; }
+    }
+  });
+}
+// ——— L'immagine ricordo (ricordo.js): dall'ultimo giorno in poi, anche mentre si aspetta il volo. Il percorso, i giorni e tre dei luoghi segnati come visti, che si possono cambiare ———
+// "3-13 luglio 2027", "28 giugno - 8 luglio 2027": senza i giorni della settimana, che in un ricordo non servono
+function dateCorte() {
+  const [a, b] = [pd(T.start), pd(T.end)], anno = a.getFullYear() !== b.getFullYear(), mese = anno || a.getMonth() !== b.getMonth(), f = (d, o) => d.toLocaleDateString('it-IT', o);
+  return `${f(a, { day: 'numeric', ...(mese && { month: 'long' }), ...(anno && { year: 'numeric' }) })}${mese ? ' – ' : '–'}${f(b, { day: 'numeric', month: 'long', year: 'numeric' })}`;
+}
+function ricordoSheet() {
+  const visti = passport().seen, ordine = [...SC].sort((a, b) => a.day - b.day), L = ordine.filter(s => visti.some(v => v.foto === s.k)), scelta = L.length ? L : ordine, uno = T.creato && Viaggi.mio(T.id)?.v?.persone === 1, notti = DAYS.filter(d => d.base || d.notte).length;
+  // Tre sparsi nel viaggio: uno all'inizio, uno a metà, uno alla fine
+  let prese = [...new Set([0, .5, 1].map(q => Math.round(q * (scelta.length - 1))))].map(i => scelta[i]?.k).filter(Boolean);
+  const numeri = [[DAYS.length, 'giorni'], (!kmTot() || !visti.length) && [notti, notti === 1 ? 'notte' : 'notti'], kmTot() && [kmFmt(kmTot()), 'km in auto'], visti.length && [visti.length, visti.length === 1 ? 'luogo visto' : 'luoghi visti']].filter(Boolean).map(([n, t]) => [String(n), t]);
+  sheet('Il ricordo del viaggio', `<div class="ricordo" role="status"><p class="mute">Preparo l'immagine…</p></div>
+  ${scelta.length > 1 ? `<h4>${L.length ? 'I luoghi che avete visto' : 'I luoghi del viaggio'}</h4><p class="small mute">Nell'immagine ne stanno tre: tocca quelli che vuoi.${L.length ? '' : ' Se segnate i luoghi che avete visto, qui restano solo quelli e l\'immagine dice quanti sono.'}</p><div class="francobolli">${scelta.map(s => `<button type="button" data-k="${s.k}"><img src="${imgURL(s.k, true)}" alt="" loading="lazy"><span>${esc(s.n)}</span></button>`).join('')}</div>` : ''}`, {
+    mount: b => {
+      const box = b.querySelector('.ricordo'); let giro = 0, url;
+      const segna = () => b.querySelectorAll('.francobolli button').forEach(q => q.setAttribute('aria-pressed', prese.includes(q.dataset.k)));
+      const fai = async () => {
+        const io = ++giro; segna();
+        try {
+          if (!window.creaRicordo) await script('ricordo.js');
+          const { blob, foto } = await creaRicordo({ sopra: uno ? 'Il mio viaggio' : 'Il nostro viaggio', titolo: T.titolo, sotto: [T.motto, dateCorte()].filter(Boolean), mappa: (w, forma) => mapSVG(null, 'ricordo', w, forma), numeri, luoghi: scelta.filter(s => prese.includes(s.k)).map(s => ({ src: imgURL(s.k), n: s.n, cr: s.cr })) });
+          if (io !== giro || !box.isConnected) return;   // intanto si è scelta un'altra foto, o si è chiuso
+          const nome = nomeFile('jpg'), f = new File([blob], nome, { type: 'image/jpeg' }), manda = navigator.canShare?.({ files: [f] }); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
+          box.innerHTML = `<img src="${url}" width="1080" height="1920" alt="${esc(`${T.titolo}, ${dateCorte()}: la mappa del percorso, ${numeri.map(n => n.join(' ')).join(', ')}`)}"><div class="row">${manda ? '<button class="btn" type="button" data-manda>Salva o manda</button>' : ''}<a class="btn${manda ? ' sec' : ''}" href="${url}" download="${esc(nome)}">Scarica</a></div>${foto < prese.length ? `<p class="small mute">${foto ? 'Qualche foto non si è caricata' : 'Le foto non si sono caricate'}: con la connessione riapri, e ci sono.</p>` : ''}`;
+          if (manda) box.querySelector('[data-manda]').onclick = () => navigator.share({ files: [f], title: T.titolo }).catch(e => { if (e.name !== 'AbortError') toast('Non si apre: prova con "Scarica"'); });
+        } catch (e) { console.warn(e); if (io === giro) box.innerHTML = '<p class="avv">Non riesco a preparare l\'immagine. Controlla la connessione e riprova.</p>'; }
+      };
+      // La quarta scelta prende il posto della prima; una resta sempre
+      b.querySelectorAll('.francobolli button').forEach(q => { q.onclick = () => { const k = q.dataset.k; if (prese.includes(k)) { if (prese.length < 2) return; prese = prese.filter(z => z !== k); } else prese = [...prese, k].slice(-3); fai(); }; });
+      fai();
     }
   });
 }
@@ -1339,6 +1373,7 @@ document.addEventListener('click', async e => {
     case 'info-vai': { const h = $(`#v-info [data-s="${a.dataset.k}"]`), d = h.closest('details'); if (d) d.open = true; h.scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(h); break; }
     case 'ics': calendarExport(); break;
     case 'pdf': pdfSheet(); break;
+    case 'ricordo': e.preventDefault(); ricordoSheet(); break;
     case 'dettagli': dettagliSheet(); break;
     case 'alloggio': alloggioSheet(i, a.dataset.k); break;
     case 'alloggio-manda': mandaAlloggi(a.dataset.i); break;
