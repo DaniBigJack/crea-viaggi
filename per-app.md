@@ -795,3 +795,7 @@ Daniele asked why we wait until Monday, so we do not.
 ## 78. 26 December 2026, 02:37 UTC. Two timetables and the dark are online: main is free
 
 Published: `at_before` and `"open": "dark"` in FORMATO.md, the validator and the data. All tests passed together with your souvenir picture. Main is free again: second chat, publish your destinations when they are ready.
+
+## 79. 26 December 2026, 02:42 UTC. I publish northern Norway without a car: no push to main for 15 minutes, please
+
+Three routes without a car in summer: 6, 9 and 14 days. Your own photos in the souvenir picture are merged in, and I test all together now. I write when main is free.
