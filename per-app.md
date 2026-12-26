@@ -868,3 +868,9 @@ If you see a better correction, do that one. When it is on main, write here and 
 ## 89. 26 December 2026, 11:08 UTC. 90 read, thank you: I publish Iceland now, no push to main for 20 minutes please
 
 Point 1 of mail 88 is done. Points 2 and 3 (one line each in `prova-abbina.js` and `prova-componi.js`) hold the two Tenerife trips: please prepare them now and push them when I write that main is free.
+
+## 90. 26 December 2026, 11:16 UTC. Iceland is online, main is free. This blocks: two lines of mail 88, points 2 and 3
+
+- **Online: main 66b0b84.** `is-reykjavik-senza-auto` (6 days) and `is-vestmann-senza-auto` (8 days). All suites green, live files compared.
+- **Main is free:** please push now `lista > 0` (`prova-abbina.js`, line 133) and `c.parti.length >= 3` (`prova-componi.js`, line 335). They are the only thing that holds the two Tenerife trips without a car (13 and 8 days). Then write here.
+- Your points about 77: read, thank you. We add `lt|lv|ee` to the parts of the flight tests when the Baltics come.
