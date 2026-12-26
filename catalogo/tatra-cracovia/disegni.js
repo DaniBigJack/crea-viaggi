@@ -85,6 +85,30 @@ window.DISEGNI = ({ sky, water, range, sun, wrap, rng, birds, stars, C }) => {
       const s = sky([[0, '#8aa9bd'], [1, '#efe3cf']]);
       return wrap([s.def], s.svg + `<path d="M0,240 V150 H400 V240Z" fill="#5d7d56"/>` + [[30, 176, 1.3], [92, 160, .9], [330, 164, 1], [376, 178, 1.4]].map(a => abete(...a)).join('') + `<rect x="128" y="124" width="150" height="58" fill="#8a5a34"/><path d="M128,138 H278 M128,152 H278 M128,166 H278" stroke="#5f3b20" stroke-width="2"/><path d="M118,126 L140,88 H268 L290,126Z" fill="#4a3426"/><path d="M146,88 v-20 h16 v20Z" fill="#8a5a34"/><path d="M142,68 Q144,54 154,52 Q164,54 166,68Z M152,52 L154,34 L156,52Z" fill="#4a3426"/><rect x="152" y="142" width="18" height="40" rx="8" fill="#3a2518"/><rect x="196" y="140" width="13" height="18" rx="6" fill="#ffd98a"/><rect x="236" y="140" width="13" height="18" rx="6" fill="#ffd98a"/><path d="M0,240 V206 Q200,190 400,206 V240Z" fill="#6f9162"/>` +
         [[56, 222], [112, 230], [300, 228], [350, 220]].map(([x, y]) => `<path d="M${x},${y} v-34 M${x - 9},${y - 24} h18" stroke="#6b4a32" stroke-width="4"/><path d="M${x - 13},${y - 26} L${x},${y - 42} L${x + 13},${y - 26}" stroke="#4a3022" stroke-width="3" fill="none"/>`).join(''), 'La vecchia chiesa di legno di Zakopane tra gli alberi');
+    },
+    zattera() {
+      const s = sky([[0, '#7fb0cf'], [1, '#f4e6cd']]), w = water(170, '#4f9a8c', '#1f5a58', 21);
+      const omino = (x, c) => `<circle cx="${x}" cy="196" r="4.6" fill="#e9c39c"/><path d="M${x - 6},212 q0,-11 6,-11 q6,0 6,11Z" fill="${c}"/>`;
+      return wrap([s.def, w.def], s.svg + birds(196, 44) + `<path d="M0,172 V44 Q34,30 62,58 Q92,70 104,104 Q124,128 150,172Z" fill="#b9b3a2"/><path d="M0,172 V96 Q40,84 70,120 Q100,140 118,172Z" fill="#5f7f52"/>` +
+        `<path d="M400,172 V22 Q356,18 340,60 Q306,82 296,120 Q272,140 250,172Z" fill="#cbc4b1"/><path d="M340,60 Q352,100 344,150 M372,40 Q366,90 376,140" stroke="#9f9887" stroke-width="3" fill="none"/><path d="M400,172 V110 Q350,112 326,140 Q300,152 284,172Z" fill="#4f7347"/>` +
+        w.svg + [22, 52, 350, 380].map((x, i) => abete(x, 178 + i % 2 * 4, .9)).join('') +
+        `<path d="M118,212 H284 L276,222 H128Z" fill="#8a5a34"/><path d="M118,212 H284" stroke="#c79257" stroke-width="4"/>` + [152, 176, 200, 224, 248].map((x, i) => omino(x, ['#b0553c', '#3f6b5c', '#e0a13e', '#5c7fa3', '#8a4a6a'][i])).join('') +
+        persona(132, 212, .95, '#f4f1e6') + `<path d="M138,168 L112,236" stroke="#6b4a32" stroke-width="3"/>`, 'Una zattera di legno tra le rocce del Dunajec');
+    },
+    abbazia() {
+      const s = sky([[0, '#8fb6cf'], [1, '#f8e2c2']]), w = water(196, '#4b8397', '#234f66', 23);
+      return wrap([s.def, w.def], s.svg + sun(330, 62, 14, '#fff3d2', '#ffd694') + birds(290, 96) + range(172, [[60, 26, 170], [220, 18, 190], [350, 30, 160]], '#8fa88a') +
+        `<path d="M40,204 L58,170 L82,166 L96,146 H286 L304,164 L330,170 L352,204Z" fill="#cfc6b4"/><path d="M40,204 Q90,176 120,204 M250,204 Q300,172 352,204" fill="#6f8f58"/>` +
+        `<rect x="104" y="112" width="176" height="36" fill="#f0e2c6"/><path d="M98,112 L112,94 H272 L286,112Z" fill="#b0553c"/>` + Array.from({ length: 9 }, (_, i) => `<rect x="${114 + i * 18}" y="122" width="8" height="13" fill="#7d6a58"/>`).join('') +
+        `<path d="M168,112 V78 L192,60 L216,78 V112Z" fill="#f7ecd6"/><rect x="156" y="58" width="18" height="54" fill="#efdfc0"/><rect x="210" y="58" width="18" height="54" fill="#efdfc0"/><path d="M154,58 Q156,44 165,38 Q174,44 176,58Z M208,58 Q210,44 219,38 Q228,44 230,58Z" fill="#3f6b5c"/><path d="M165,38 V26 M161,30 h8 M219,38 V26 M215,30 h8" stroke="#7a5236" stroke-width="2"/><path d="M185,112 v-14 a7,8 0 0 1 14,0 v14Z" fill="#5a3f33"/>` +
+        albero(76, 178, .8, '#6c8a4e') + albero(312, 176, .8, '#5f7f45') + w.svg, "L'abbazia di Tyniec sulla roccia sopra la Vistola");
+    },
+    cascata() {
+      const s = sky([[0, '#6fa8d0'], [1, '#e8f0e4']]);
+      return wrap([s.def], s.svg + birds(84, 52) + tatra(150, false) + `<path d="M0,240 V150 Q70,120 150,142 L170,240Z" fill="#5f7f52"/><path d="M400,240 V140 Q330,112 250,140 L232,240Z" fill="#4f7347"/>` +
+        `<path d="M150,142 Q168,128 184,130 H220 Q238,130 250,140 L240,184 L262,240 H140 L160,184Z" fill="#8f938f"/><path d="M184,130 H218 L214,166 H188Z M176,176 H224 L228,206 H172Z" fill="#eaf6f8"/><path d="M160,216 H244 L262,240 H140Z" fill="#5fa3b5"/>` +
+        `<path d="M194,134 V162 M206,134 V160 M186,180 V202 M200,178 V204 M214,180 V202" stroke="#a9d3dd" stroke-width="2.4"/><path d="M166,206 Q200,198 236,206 L240,216 H162Z" fill="#fff" opacity=".85"/>` +
+        [[22, 206, 1.2], [58, 222, 1.3], [104, 204, 1], [288, 200, 1], [330, 216, 1.3], [376, 204, 1.2]].map(([x, y, k]) => abete(x, y, k)).join('') + persona(270, 232, .8, C.or) + persona(290, 234, .75, '#3f6b5c'), 'Una cascata tra gli abeti negli Alti Tatra');
     }
   };
 };

@@ -113,6 +113,26 @@
   "chocholowska": [
    "valle",
    0
+  ],
+  "zattere": [
+   "zattera",
+   0
+  ],
+  "riva-dunajec": [
+   "zattera",
+   1
+  ],
+  "szczawnica": [
+   "paese",
+   0
+  ],
+  "stary-smokovec": [
+   "cascata",
+   0
+  ],
+  "tyniec": [
+   "abbazia",
+   0
   ]
  },
  "chapters": {
@@ -270,6 +290,36 @@
    "t": "Il villaggio dei pastori",
    "s": "In fondo alla valle più grande c'è un prato con tante piccole case di legno scuro. Non è un paese: sono le capanne dove i pastori passavano l'estate con le pecore. Il prato prende il nome dal villaggio di Chochołów, che portava qui gli animali già nel Cinquecento.",
    "f": "È il gruppo di vecchie capanne di pastori più grande dei Tatra.",
+   "checked": true
+  },
+  "zattere": {
+   "t": "Al ritorno pensa il fiume",
+   "s": "Ci si siede sulla zattera di legno, e i barcaioli la guidano nella corrente. Poi la roccia si avvicina. A ogni curva sembra che il fiume finisca contro il muro, e ogni volta si apre un passaggio. In un punto stretto, dice la leggenda, il bandito Janosik saltò da una riva all'altra per scappare ai gendarmi.",
+   "f": "La gola fa sette curve, tra pareti alte fino a trecento metri.",
+   "checked": true
+  },
+  "riva-dunajec": {
+   "t": "La stessa acqua, dall'altra parte",
+   "s": "Il giorno prima si guardava la strada dal fiume. Oggi si guarda il fiume dalla strada. Quando passa una zattera si alza la mano, e di solito qualcuno risponde. Poi il bosco torna quieto, e a un certo punto, senza accorgersene, si è in un altro paese.",
+   "f": "Dal paese al confine con la Slovacchia ci sono circa quattro chilometri.",
+   "checked": true
+  },
+  "szczawnica": {
+   "t": "Un bicchiere alla volta",
+   "s": "Il paese è nato due volte: la prima tra i campi, la seconda intorno all'acqua. Nell'Ottocento Józef Szalay credette nelle sorgenti e fece crescere le terme. Oggi si fa ancora la stessa cosa: si prende un bicchiere, si assaggia piano, e si decide se chiederne un altro.",
+   "f": "Le terme diventarono dello Stato nel 1948.",
+   "checked": true
+  },
+  "stary-smokovec": {
+   "t": "I Tatra visti da dietro",
+   "s": "Per giorni si guardano le montagne da nord. Poi un bus gira intorno, passa un confine senza sbarra, e le stesse cime sono dall'altra parte, sopra un paese di alberghi e di boschi. Qui, nel 1793, c'era solo una casetta di caccia. Più in alto l'acqua dello Studený potok salta di roccia in roccia, e da più di centocinquant'anni un piccolo rifugio la ascolta.",
+   "f": "La Rainerova chata è del 1863.",
+   "checked": true
+  },
+  "tyniec": {
+   "t": "La fortezza che prega",
+   "s": "I Tartari la bruciarono, i re la fecero ricca, gli austriaci la chiusero. Per più di un secolo sulla roccia restarono muri vuoti. Poi, nel 1939, i monaci tornarono dal Belgio. Il loro motto è breve: prega e lavora. La Vistola gira sotto le mura, e non ha mai smesso.",
+   "f": "I primi benedettini arrivarono a metà dell'XI secolo.",
    "checked": true
   }
  }

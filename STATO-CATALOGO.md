@@ -22,7 +22,7 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 | Norvegia del nord | `norvegia-nord` | 24 | 17 | 9 (5) |
 | Norvegia dei fiordi | `norvegia-occidentale` | 35 | 6 | 9 (3) |
 | Nuova Zelanda, Isola del Sud | `nuova-zelanda-sud` | 27 | 12 | 5 (0) |
-| Cracovia e i Tatra | `tatra-cracovia` | 27 | 12 | 4 (4) |
+| Cracovia e i Tatra | `tatra-cracovia` | 33 | 12 | 6 (6) |
 | Thailandia | `thailandia` | 34 | 8 | 5 (5) |
 | Transilvania | `transilvania` | 23 | 9 | 2 (2) |
 | Costa turca, la Licia | `turchia-licia` | 26 | 2 | 2 (2) |
@@ -49,6 +49,7 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 - What was not read is said. A price not found is `null`, and the text of the route says it.
 - `text` at most 420 letters, `warning` at most 400 and only what can go wrong. The app says closing days and hours by itself: do not repeat them.
 - A place without a car: `car_free` only if it is true. Monday, Sunday and holidays need a plan B that works.
+- A route name is short: with destination and days in front, the title has at most 75 letters (`prova-google.js` checks it).
 - After `build.ps1` read the notes on your destination **before** the tests.
 - `foto/fonti.json`, `sw.js` and the end of the state files are where two branches meet: keep both sides of `fonti.json`, build again for `sw.js`.
 
@@ -65,6 +66,8 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 
 | What | When |
 |---|---|
+| Iceland without a car, 2 routes, branch `claude/islanda-senza-auto` | ready; waits for a correction in `prova-voli.js` (app chat) |
+| Low budget, no car, 11 days in July and August; 13 days is the longest Polish trip | later |
 | Vilnius, Riga and Tallinn, branch `claude/baltici` | in work since 26 December 2026 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
 | `pl-bus-zakopane` hours | after 10 January 2027 |
@@ -78,7 +81,7 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 
 Without a date: car hire that ends in another town, the one-way fee is missing for `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. Prices of the Lofoten buses. Beds of Thailand rest on one guide. Simena castle 5 or 15 euros. `nz-stelle` 129 or 139 NZ$. Greek bus stops (`board`). Scotland: all its sites are closed to this network.
 
-**Gaps of the app, measured on 26 December 2026** (29,700 possible answers): 493 without a trip, 3,061 without one when people do not want a car. Most of all: 13 and 14 days without a car, July and August, low budget; then 10 days; 4 days in any way.
+**Gaps of the app, measured on 26 December 2026** with the two long Polish trips (14,256 answers, 4 to 14 days): 214 without a trip, 865 when people do not want a car (1,491 before Poland). Without a car the big hole is now **wild trips: 628 of the 865 ask for wildness 5**. Then 14 and 10 days, February and April warm, July cold.
 
 ## Kept decisions, do not ask again
 

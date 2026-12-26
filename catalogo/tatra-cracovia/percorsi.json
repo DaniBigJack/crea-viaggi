@@ -744,6 +744,573 @@
     ],
     "checked_at": "2026-12-25"
    }
+  },
+  {
+   "id": "pl-cracovia-zattere-dunajec",
+   "name": "Cracovia, Zakopane e le zattere",
+   "text": "Dieci giorni lenti, senza auto e quasi senza salite: la città dei re, la miniera di sale, il paese di legno sotto i Tatra e poi Szczawnica, dove si scende in zattera nella gola del Dunajec. Tre cambi di letto in tutto, sempre in bus e mai di corsa. Chi non ama camminare può saltare la miniera e la strada lungo il fiume: ogni volta c'è un'alternativa.",
+   "photo": "zattere",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "KRK",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima. La miniera, le zattere e i bus sono compresi. In luglio e agosto i letti a Cracovia costano di più.",
+   "climate": {
+    "base": "zakopane",
+    "tmax_c": [
+     1.1,
+     2.0,
+     5.4,
+     11.3,
+     16.0,
+     19.5,
+     21.2,
+     21.3,
+     16.3,
+     11.8,
+     6.6,
+     1.8
+    ],
+    "tmin_c": [
+     -7.0,
+     -6.3,
+     -3.5,
+     1.2,
+     5.7,
+     9.3,
+     10.8,
+     10.5,
+     6.5,
+     2.3,
+     -1.5,
+     -5.8
+    ],
+    "years": "1991–2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Zakopane"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "days": [
+    {
+     "title": "Arrivo e prima sera in piazza",
+     "art": "arrivo",
+     "base": "krakow",
+     "kind": "arrival",
+     "plan_b": "Se il volo tarda, niente paura: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "stops": [
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "15:00"
+      },
+      {
+       "block": "pl-rynek",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Dalla porta della città al Wawel",
+     "art": "castello",
+     "base": "krakow",
+     "plan_b": "Con la pioggia si accorcia la passeggiata e si resta più a lungo in cattedrale. Se è un giorno di festa e la cattedrale è chiusa, si resta tra il colle, il cortile del castello e il fiume.",
+     "waiting": [
+      "pl-santi-pietro-paolo"
+     ],
+     "stops": [
+      {
+       "block": "pl-porta-florian",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-wawel-cattedrale",
+       "at": "12:30"
+      },
+      {
+       "block": "pl-vistola",
+       "at": "14:15"
+      }
+     ]
+    },
+    {
+     "title": "Sottoterra, nella miniera di sale",
+     "art": "miniera",
+     "base": "krakow",
+     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. Nei giorni di festa si controllano prima miniera e treno.",
+     "waiting": [
+      "pl-castello-saline"
+     ],
+     "stops": [
+      {
+       "link": "pl-treno-wieliczka",
+       "at": "09:00"
+      },
+      {
+       "block": "pl-wieliczka",
+       "at": "10:00"
+      },
+      {
+       "link": "pl-treno-wieliczka",
+       "at": "13:30",
+       "back": true
+      },
+      {
+       "block": "pl-santa-maria",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "In bus verso i monti",
+     "art": "autobus",
+     "base": "zakopane",
+     "kind": "transfer",
+     "plan_b": "Se il bus è pieno o la strada è bloccata si prende una corsa dopo, oppure il treno. Se non parte nulla si resta a Cracovia un'altra notte e si visita il centro con più calma.",
+     "stops": [
+      {
+       "link": "pl-bus-zakopane",
+       "at": "10:50"
+      },
+      {
+       "block": "pl-krupowki",
+       "at": "14:00"
+      }
+     ]
+    },
+    {
+     "title": "Le case di legno di Zakopane",
+     "art": "cimitero",
+     "base": "zakopane",
+     "plan_b": "Il giorno è leggero apposta: con vento, freddo o pioggia ci si ferma al caldo in un caffè e si riparte. Oppure si entra nel museo di Villa Koliba, che è chiuso il martedì.",
+     "waiting": [
+      "pl-gubalowka",
+      "pl-museo-tatra",
+      "pl-villa-oksza"
+     ],
+     "stops": [
+      {
+       "block": "pl-chiesa-legno",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-cimitero",
+       "at": "10:45"
+      },
+      {
+       "block": "pl-koliba",
+       "at": "12:00"
+      }
+     ]
+    },
+    {
+     "title": "Di valle in valle, fino a Szczawnica",
+     "art": "autobus",
+     "base": "szczawnica",
+     "kind": "transfer",
+     "plan_b": "Se il secondo bus non passa, si aspetta in stazione a Nowy Targ e si chiede la corsa dopo per Szczawnica. Se quel giorno non parte più nulla si torna a Zakopane, dove i bus sono molti.",
+     "stops": [
+      {
+       "link": "pl-bus-zakopane-szczawnica",
+       "at": "09:45"
+      },
+      {
+       "block": "pl-szczawnica",
+       "at": "15:00"
+      }
+     ]
+    },
+    {
+     "title": "Sette curve in zattera",
+     "art": "zattera",
+     "base": "szczawnica",
+     "plan_b": "Se l'acqua è alta o il tempo è brutto le zattere non partono. Si scambia con il giorno dopo, e intanto si cammina lungo il fiume o si resta in paese, tra il parco e la pijalnia.",
+     "stops": [
+      {
+       "block": "pl-zattere-dunajec",
+       "at": "10:00"
+      }
+     ]
+    },
+    {
+     "title": "A piedi lungo il fiume",
+     "art": "zattera",
+     "base": "szczawnica",
+     "plan_b": "Con la pioggia si resta in paese: una colazione lunga, le acque della pijalnia, un libro. Se il giorno prima le zattere erano ferme, oggi si prova di nuovo.",
+     "stops": [
+      {
+       "block": "pl-riva-dunajec",
+       "at": "09:30"
+      }
+     ]
+    },
+    {
+     "title": "Ritorno a Cracovia",
+     "art": "autobus",
+     "base": "krakow",
+     "kind": "transfer",
+     "keep": "È la notte di sicurezza prima del volo: con il traffico il bus può tardare, e da Szczawnica la corsa diretta è una sola.",
+     "plan_b": "Se il bus tarda, il Collegium Maius si salta: il cortile chiude alle 17. Dopo c'è ancora una notte a Cracovia, così il volo non è a rischio.",
+     "stops": [
+      {
+       "link": "pl-bus-szczawnica-cracovia",
+       "at": "11:05"
+      },
+      {
+       "block": "pl-collegium-maius",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "Kazimierz, poi il volo",
+     "art": "kazimierz",
+     "base": null,
+     "kind": "departure",
+     "waiting": [
+      "pl-corpus-domini",
+      "pl-sinagoga-tempel"
+     ],
+     "stops": [
+      {
+       "block": "pl-szeroka",
+       "at": "09:30"
+      },
+      {
+       "block": "pl-plac-nowy",
+       "at": "10:45"
+      },
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "13:00",
+       "back": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl-cracovia-tatra-pieniny",
+   "name": "Cracovia, i Tatra e il Dunajec con calma",
+   "text": "Tredici giorni senza auto e con pochi soldi, dalla città ai monti e ritorno. Quattro notti a Zakopane, per due valli facili e una giornata in Slovacchia; tre a Szczawnica, tra le zattere e una strada piana lungo il fiume; poi di nuovo Cracovia, con un'abbazia sulla Vistola. Si cammina, ma mai più di mezza giornata, e ogni due o tre giorni ce n'è uno leggero.",
+   "photo": "tyniec",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "vehicle": "public",
+   "airport": "KRK",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima. La miniera, le zattere, la funicolare e i bus sono compresi. In luglio e agosto i letti a Cracovia costano di più.",
+   "climate": {
+    "base": "zakopane",
+    "tmax_c": [
+     1.1,
+     2.0,
+     5.4,
+     11.3,
+     16.0,
+     19.5,
+     21.2,
+     21.3,
+     16.3,
+     11.8,
+     6.6,
+     1.8
+    ],
+    "tmin_c": [
+     -7.0,
+     -6.3,
+     -3.5,
+     1.2,
+     5.7,
+     9.3,
+     10.8,
+     10.5,
+     6.5,
+     2.3,
+     -1.5,
+     -5.8
+    ],
+    "years": "1991–2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Zakopane"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "days": [
+    {
+     "title": "Arrivo e prima sera in piazza",
+     "art": "arrivo",
+     "base": "krakow",
+     "kind": "arrival",
+     "plan_b": "Se il volo tarda, niente paura: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "stops": [
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "15:00"
+      },
+      {
+       "block": "pl-rynek",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Dalla porta della città al Wawel",
+     "art": "castello",
+     "base": "krakow",
+     "plan_b": "Con la pioggia si accorcia la passeggiata e si resta più a lungo in cattedrale. Se è un giorno di festa e la cattedrale è chiusa, si resta tra il colle, il cortile del castello e il fiume.",
+     "waiting": [
+      "pl-santi-pietro-paolo"
+     ],
+     "stops": [
+      {
+       "block": "pl-porta-florian",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-wawel-cattedrale",
+       "at": "12:30"
+      },
+      {
+       "block": "pl-vistola",
+       "at": "14:15"
+      }
+     ]
+    },
+    {
+     "title": "Sottoterra, nella miniera di sale",
+     "art": "miniera",
+     "base": "krakow",
+     "plan_b": "Se la miniera è piena o chiusa, la mattina si resta in centro, tra il Collegium Maius, il Barbacane e il teatro Słowacki. Nei giorni di festa si controllano prima miniera e treno.",
+     "waiting": [
+      "pl-castello-saline"
+     ],
+     "stops": [
+      {
+       "link": "pl-treno-wieliczka",
+       "at": "09:00"
+      },
+      {
+       "block": "pl-wieliczka",
+       "at": "10:00"
+      },
+      {
+       "link": "pl-treno-wieliczka",
+       "at": "13:30",
+       "back": true
+      },
+      {
+       "block": "pl-santa-maria",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "In bus verso i monti",
+     "art": "autobus",
+     "base": "zakopane",
+     "kind": "transfer",
+     "plan_b": "Se il bus è pieno o la strada è bloccata si prende una corsa dopo, oppure il treno. Se non parte nulla si resta a Cracovia un'altra notte e si visita il centro con più calma.",
+     "stops": [
+      {
+       "link": "pl-bus-zakopane",
+       "at": "10:50"
+      },
+      {
+       "block": "pl-krupowki",
+       "at": "14:00"
+      }
+     ]
+    },
+    {
+     "title": "La valle Strążyska e le case di legno",
+     "art": "valle",
+     "base": "zakopane",
+     "plan_b": "Con pioggia o temporale non si entra nel bosco: il Centro del parco, in via Chałubińskiego 42a, ha una mostra gratis al coperto (dal lunedì al sabato, da prenotare su internet). Quando smette si va alla chiesa di legno e a Villa Koliba. La valle si prova il giorno dopo.",
+     "waiting": [
+      "pl-gubalowka"
+     ],
+     "stops": [
+      {
+       "block": "pl-strazyska",
+       "at": "09:00"
+      },
+      {
+       "block": "pl-chiesa-legno",
+       "at": "14:30"
+      },
+      {
+       "block": "pl-koliba",
+       "at": "15:15"
+      }
+     ]
+    },
+    {
+     "title": "Due porte di roccia e un formaggio",
+     "art": "valle",
+     "base": "zakopane",
+     "plan_b": "Con pioggia o temporale non si entra nella valle: si resta in paese, tra il mercato, il cimitero di legno e pietra e un caffè. Il Centro del parco, in via Chałubińskiego 42a, ha una mostra gratis al coperto, dal lunedì al sabato, da prenotare su internet.",
+     "stops": [
+      {
+       "link": "pl-bus-koscieliska",
+       "at": "09:38"
+      },
+      {
+       "block": "pl-koscieliska-breve",
+       "at": "10:00"
+      },
+      {
+       "link": "pl-bus-koscieliska",
+       "at": "13:05",
+       "back": true
+      },
+      {
+       "block": "pl-mercato",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "Dall'altra parte dei Tatra",
+     "art": "cascata",
+     "base": "zakopane",
+     "plan_b": "Se piove o c'è temporale non si va: si resta a Zakopane, si entra a Villa Koliba (chiusa il martedì) e si fa una giornata lenta. Se in Slovacchia il tempo cambia, si resta in basso, tra i caffè di Starý Smokovec, fino al bus delle 16:35.",
+     "stops": [
+      {
+       "link": "pl-bus-stary-smokovec",
+       "at": "07:30"
+      },
+      {
+       "block": "pl-stary-smokovec",
+       "at": "09:00"
+      },
+      {
+       "link": "pl-bus-stary-smokovec",
+       "at": "16:35",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Di valle in valle, fino a Szczawnica",
+     "art": "autobus",
+     "base": "szczawnica",
+     "kind": "transfer",
+     "plan_b": "Se il secondo bus non passa, si aspetta in stazione a Nowy Targ e si chiede la corsa dopo per Szczawnica. Se quel giorno non parte più nulla si torna a Zakopane, dove i bus sono molti.",
+     "stops": [
+      {
+       "link": "pl-bus-zakopane-szczawnica",
+       "at": "09:45"
+      },
+      {
+       "block": "pl-szczawnica",
+       "at": "15:00"
+      }
+     ]
+    },
+    {
+     "title": "Sette curve in zattera",
+     "art": "zattera",
+     "base": "szczawnica",
+     "plan_b": "Se l'acqua è alta o il tempo è brutto le zattere non partono. Si scambia con il giorno dopo, e intanto si cammina lungo il fiume o si resta in paese, tra il parco e la pijalnia.",
+     "stops": [
+      {
+       "block": "pl-zattere-dunajec",
+       "at": "10:00"
+      }
+     ]
+    },
+    {
+     "title": "A piedi lungo il fiume",
+     "art": "zattera",
+     "base": "szczawnica",
+     "plan_b": "Con la pioggia si resta in paese: una colazione lunga, le acque della pijalnia, un libro. Se il giorno prima le zattere erano ferme, oggi si prova di nuovo.",
+     "stops": [
+      {
+       "block": "pl-riva-dunajec",
+       "at": "09:30"
+      }
+     ]
+    },
+    {
+     "title": "Ritorno a Cracovia",
+     "art": "autobus",
+     "base": "krakow",
+     "kind": "transfer",
+     "keep": "È la notte di sicurezza prima del volo: con il traffico il bus può tardare, e da Szczawnica la corsa diretta è una sola.",
+     "plan_b": "Se il bus tarda, il Collegium Maius si salta: il cortile chiude alle 17. Dopo c'è ancora una notte a Cracovia, così il volo non è a rischio.",
+     "stops": [
+      {
+       "link": "pl-bus-szczawnica-cracovia",
+       "at": "11:05"
+      },
+      {
+       "block": "pl-collegium-maius",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "I monaci sopra il fiume",
+     "art": "abbazia",
+     "base": "krakow",
+     "plan_b": "Se il bus non passa o piove forte si resta in città: la chiesa di Santa Maria, il mercato dei tessuti e un caffè. È un giorno leggero apposta, dopo tanti spostamenti.",
+     "stops": [
+      {
+       "link": "pl-bus-tyniec",
+       "at": "09:30"
+      },
+      {
+       "block": "pl-tyniec",
+       "at": "10:45"
+      },
+      {
+       "link": "pl-bus-tyniec",
+       "at": "12:30",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Kazimierz, poi il volo",
+     "art": "kazimierz",
+     "base": null,
+     "kind": "departure",
+     "waiting": [
+      "pl-corpus-domini",
+      "pl-sinagoga-tempel"
+     ],
+     "stops": [
+      {
+       "block": "pl-szeroka",
+       "at": "09:30"
+      },
+      {
+       "block": "pl-plac-nowy",
+       "at": "10:45"
+      },
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "13:00",
+       "back": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }

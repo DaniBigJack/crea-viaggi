@@ -1225,6 +1225,290 @@
     "https://www.routard.com/fr/guide/europe/pologne/cracovie/smocza-jama-grotte-du-dragon"
    ],
    "checked_at": "2026-12-25"
+  },
+  {
+   "id": "pl-zattere-dunajec",
+   "destination": "tatra-cracovia",
+   "base": "szczawnica",
+   "name": "In zattera nella gola del Dunajec",
+   "category": "dunajec",
+   "ll": [
+    49.424326,
+    20.480213
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 4,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 31.2,
+   "cost_note": "138 złoty: 117 la zattera in luglio e agosto (111 negli altri mesi), con il biglietto del parco, e 21 il bus fino alla partenza. Prezzi letti con una ricerca sul web: si ricontrollano sul sito dei barcaioli.",
+   "optional": false,
+   "weather": true,
+   "open": [
+    "09:00",
+    "12:00"
+   ],
+   "warning": "Con l'acqua alta o il tempo molto brutto non si parte: la mattina si chiama il +48 18 262 97 21. Da maggio ad agosto le zattere partono dalle 8:30 alle 17, in ottobre dalle 9 alle 15 circa. L'orario del bus è affisso al parcheggio: passa ogni 40 minuti circa. Le quattro ore, con bus e attesa, sono una nostra stima. Si seguono le regole dei barcaioli.",
+   "text": "Il Dunajec fa sette curve strette tra pareti di roccia alte fino a trecento metri. Si scende seduti su una zattera di legno, guidata dai flisacy, i barcaioli del fiume: diciotto chilometri, da Kąty a Szczawnica, in poco più di due ore. Un bus parte dal parcheggio sotto la seggiovia Palenica e porta all'imbarco. Al ritorno pensa il fiume.",
+   "photo": "zattere",
+   "art": "zattera",
+   "chapter": "zattere",
+   "level": "researched",
+   "sources": [
+    "https://flisacy.pl/bilety",
+    "https://flisacy.pl/o-splywie",
+    "https://www.pkl.pl/palenica/pakiet-przystan-palenica.html",
+    "https://turystycznyonline.pl/splyw-dunajcem/",
+    "https://en.wikipedia.org/wiki/Dunajec_River_Gorge",
+    "https://siostrynatropie.pl/splyw-dunajcem-trasa-ceny-poczatek-flisacy/"
+   ],
+   "checked_at": "2026-12-26",
+   "closed_dates": [
+    "2027-05-27"
+   ]
+  },
+  {
+   "id": "pl-riva-dunajec",
+   "destination": "tatra-cracovia",
+   "base": "szczawnica",
+   "name": "A piedi lungo il Dunajec",
+   "category": "dunajec",
+   "ll": [
+    49.425772,
+    20.474538
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 0,
+   "cost_note": "Gratis.",
+   "optional": true,
+   "alternative": "Chi vuole riposare resta in paese: il parco, una panchina e un bicchiere d'acqua alla pijalnia. Oppure fa solo il primo pezzo della strada e torna indietro.",
+   "weather": true,
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "walk": {
+    "km": 8,
+    "up_m": null,
+    "hours": 2
+   },
+   "warning": "La strada è anche una pista per le bici: si cammina sul lato. Dopo il confine si è in Slovacchia: si porta un documento. Con pioggia forte o temporale si torna in paese. Le due ore e mezza, con le soste, sono una nostra stima.",
+   "text": "La Droga Pienińska è una strada piana che entra nella gola accanto al fiume, senza salite. Si cammina tra il bosco e l'acqua, mentre passano le zattere, fino al confine con la Slovacchia: circa quattro chilometri. Poco dopo, un ruscello scende dalla valle di Leśnica. Si torna per la stessa strada, quando si vuole.",
+   "photo": "riva-dunajec",
+   "art": "zattera",
+   "chapter": "riva-dunajec",
+   "level": "researched",
+   "sources": [
+    "https://visitmalopolska.pl/en_GB/trasa/-/poi/droga-pieninska",
+    "https://hasajacezajace.com/czerwony-klasztor-oraz-przelom-dunajca/",
+    "https://mapa-turystyczna.pl/route/3ogz"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "pl-szczawnica",
+   "destination": "tatra-cracovia",
+   "base": "szczawnica",
+   "name": "Szczawnica, il paese delle acque",
+   "category": "paese",
+   "ll": [
+    49.42528,
+    20.4825
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "cost_note": "Il paese è gratis. Un bicchiere d'acqua minerale costa circa 3 o 4 złoty.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "warning": "La pijalnia, in piazza Dietl 1, è aperta dal lunedì al giovedì dalle 9 alle 18 e dal venerdì alla domenica dalle 9 alle 20: orari scritti nel 2021, da ricontrollare. Sono acque di cura: chi ha una malattia o prende medicine chiede prima al medico.",
+   "text": "Un paese di cura tra i monti Pieniny, cresciuto intorno alle sorgenti di acqua minerale. Nell'Ottocento la famiglia Szalay ne fece una località di cura. Il cuore è piazza Dietl: qui c'è la pijalnia, la sala dove le acque si assaggiano a bicchieri, una per una. Il resto è un giro lento, con il parco lì accanto.",
+   "photo": "szczawnica",
+   "art": "paese",
+   "chapter": "szczawnica",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Szczawnica",
+    "https://www.uzdrowiskoszczawnica.pl/pl/leczenie-sanatoryjne/nasze-obiekty/pijalnia-wod",
+    "https://www.sosenkapieninska.pl/pijalnia-wod-leczniczych-w-szczawnicy-poznaj-slynne-szczawy/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "pl-koscieliska-breve",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Valle Kościeliska, la passeggiata breve",
+   "category": "montagna",
+   "ll": [
+    49.27545,
+    19.86878
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 2.5,
+   "cost_note": "11 złoty, il biglietto del parco. Il bus è a parte.",
+   "optional": false,
+   "weather": true,
+   "open": [
+    "08:00",
+    "10:00"
+   ],
+   "walk": {
+    "km": 8.2,
+    "up_m": null,
+    "hours": 2.2
+   },
+   "warning": "Si parte da Kiry, dove ferma il bus. Se il cielo si fa scuro si torna subito indietro: d'estate i temporali arrivano spesso verso mezzogiorno. Chi è stanco gira prima, è la stessa strada. Si guarda l'ora: il bus delle 13:05 non aspetta. Le tre ore, con le soste, sono una nostra stima. I cani non entrano.",
+   "text": "La strada è larga e quasi piana. Passa tra due rocce che si avvicinano come una porta, poi si apre nei prati di una vecchia radura, con una cappella e una sorgente gelida. Si arriva a Polana Pisana, circa quattro chilometri, dove ci sono i bagni, e lì si torna indietro. Chi vuole tutta la valle, fino al rifugio, ha bisogno di una giornata intera.",
+   "photo": "koscieliska",
+   "art": "valle",
+   "chapter": "koscieliska",
+   "level": "researched",
+   "sources": [
+    "https://tpn.gov.pl/szlaki-turystyczne/kiry-polana-pisana-wawoz-krakow-schronisko-ornak-smreczynski-staw-kiry",
+    "https://tpn.gov.pl/wstep-do-parku",
+    "https://tpn.gov.pl/komunikat-turystyczny",
+    "https://mapa-turystyczna.pl/route/1cdn6"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "pl-stary-smokovec",
+   "destination": "tatra-cracovia",
+   "base": "zakopane",
+   "name": "Starý Smokovec, le cascate oltre il confine",
+   "category": "montagna",
+   "ll": [
+    49.141974,
+    20.221605
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 17,
+   "cost_note": "La funicolare, andata e ritorno: «da 17 €» sul sito di vendita, a dicembre 2026. Il prezzo dell'estate non l'abbiamo trovato: può essere più alto. A piedi si sale gratis, in circa un'ora.",
+   "optional": true,
+   "alternative": "Chi preferisce una giornata ferma resta a Zakopane: il vecchio cimitero sotto gli alberi, il museo dentro Villa Koliba, che è chiuso il martedì, e un pomeriggio lento in via Krupówki.",
+   "weather": true,
+   "open": [
+    "08:30",
+    "10:30"
+   ],
+   "walk": {
+    "km": 4,
+    "up_m": null,
+    "hours": 1.25
+   },
+   "warning": "Si passa il confine: serve un documento valido, e si paga in euro. Il soccorso in montagna può essere a pagamento: si fa prima un'assicurazione. Con temporale o vento forte non si sale. La funicolare va dalle 7 alle 19, da settembre dalle 7:30 alle 18: orari del 2026. Sulle rocce bagnate accanto alle cascate non ci si avvicina.",
+   "text": "L'altro lato dei Tatra: un paese di villeggiatura, con una chiesetta di legno e muratura. Da qui una funicolare sale a Hrebienok. Lì comincia un anello facile di quattro chilometri, un'ora e un quarto di cammino: porta alle cascate del torrente Studený e alla Rainerova chata, il rifugio più antico degli Alti Tatra, del 1863. Poi si scende in paese per il pranzo.",
+   "photo": "stary-smokovec",
+   "art": "cascata",
+   "chapter": "stary-smokovec",
+   "level": "researched",
+   "sources": [
+    "https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/21/z4jqs2/a15-od-1i2027.pdf",
+    "https://www.vt.sk/en/info/info/cableways-opening-hours",
+    "https://gopass.travel/EN/resort/stary-smokovec",
+    "https://regiontatry.sk/en/objekty/to-k-rainers-cabin-and-the-cold-creek-waterfall",
+    "https://karpaty.rocks/en/studeny-potok-waterfalls-and-hrebienok",
+    "https://tatry.sk/en/naucny-chodnik-hrebienok-2",
+    "https://tatry.sk/en/mountain-rescue-insurance"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "pl-tyniec",
+   "destination": "tatra-cracovia",
+   "base": "krakow",
+   "name": "L'abbazia di Tyniec",
+   "category": "abbazia",
+   "ll": [
+    50.019149,
+    19.803384
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "cost_note": "La chiesa è gratis. Il museo si paga: il prezzo non è sicuro, si chiede all'ingresso.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "warning": "È un monastero dove si vive e si prega: si parla piano e durante la messa non si gira. La chiesa è aperta ogni giorno dalle 6:30 alle 21:30. Gli orari del museo non li abbiamo letti.",
+   "text": "Un monastero sulla roccia, sopra una curva della Vistola: da lontano sembra una fortezza, e più volte lo è stato. I benedettini arrivarono a metà dell'XI secolo. Nel 1816 l'ordine fu sciolto e le mura andarono in rovina; i monaci tornarono nel 1939. Nella chiesa il pulpito ha la forma di una barca. Alla porta si cerca il chiavistello a forma di pesce.",
+   "photo": "tyniec",
+   "art": "abbazia",
+   "chapter": "tyniec",
+   "level": "researched",
+   "sources": [
+    "https://krakow.travel/en/380-krakow-benedictine-abbey-in-tyniec"
+   ],
+   "checked_at": "2026-12-26"
   }
  ]
 }
