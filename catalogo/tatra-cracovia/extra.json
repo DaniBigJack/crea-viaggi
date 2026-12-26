@@ -253,6 +253,28 @@
    "a": 1,
    "x": "Le sorgenti ne fecero una località di cura.",
    "block": "pl-szczawnica"
+  },
+  {
+   "q": "Che forma ha il pulpito della chiesa di Tyniec?",
+   "o": [
+    "Una barca",
+    "Un pesce",
+    "Una torre"
+   ],
+   "a": 0,
+   "x": "È un pulpito barocco a forma di barca. Il pesce è sul chiavistello della porta.",
+   "block": "pl-tyniec"
+  },
+  {
+   "q": "Qual è il rifugio più antico degli Alti Tatra?",
+   "o": [
+    "Il rifugio Ornak",
+    "La Rainerova chata",
+    "Villa Koliba"
+   ],
+   "a": 1,
+   "x": "La costruì Ján Juraj Rainer nel 1863, vicino alle cascate dello Studený potok.",
+   "block": "pl-stary-smokovec"
   }
  ],
  "facts": [
@@ -355,6 +377,18 @@
   {
    "block": "pl-szczawnica",
    "text": "Nel 1909 le terme passarono al conte Adam Stadnicki; nel 1948 le prese lo Stato."
+  },
+  {
+   "block": "pl-tyniec",
+   "text": "L'abate di Tyniec era chiamato «l'abate dei cento villaggi», tanto era ricco."
+  },
+  {
+   "block": "pl-stary-smokovec",
+   "text": "Starý Smokovec è il più antico paese degli Alti Tatra: cominciò con una casetta di caccia, nel 1793."
+  },
+  {
+   "block": "pl-koscieliska-breve",
+   "text": "Dalla sorgente Lodowe Źródło, cioè «sorgente di ghiaccio», esce acqua a quattro gradi e mezzo."
   }
  ],
  "missions": [
@@ -453,6 +487,18 @@
   {
    "block": "pl-szczawnica",
    "solo": "Assaggia un'acqua minerale e descrivi il sapore con tre parole."
+  },
+  {
+   "block": "pl-tyniec",
+   "solo": "Trova il pesce di ferro sulla porta della chiesa."
+  },
+  {
+   "block": "pl-stary-smokovec",
+   "solo": "Impara a dire «grazie» in polacco e in slovacco, e confronta le due parole."
+  },
+  {
+   "block": "pl-koscieliska-breve",
+   "solo": "Alla sorgente gelida senti l'aria fredda sopra l'acqua, senza bere."
   }
  ],
  "bingo": [

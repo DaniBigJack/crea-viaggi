@@ -125,6 +125,14 @@
   "szczawnica": [
    "paese",
    0
+  ],
+  "stary-smokovec": [
+   "cascata",
+   0
+  ],
+  "tyniec": [
+   "abbazia",
+   0
   ]
  },
  "chapters": {
@@ -300,6 +308,18 @@
    "t": "Un bicchiere alla volta",
    "s": "Il paese è nato due volte: la prima tra i campi, la seconda intorno all'acqua. Nell'Ottocento Józef Szalay credette nelle sorgenti e fece crescere le terme. Oggi si fa ancora la stessa cosa: si prende un bicchiere, si assaggia piano, e si decide se chiederne un altro.",
    "f": "Le terme diventarono dello Stato nel 1948.",
+   "checked": true
+  },
+  "stary-smokovec": {
+   "t": "I Tatra visti da dietro",
+   "s": "Per giorni si guardano le montagne da nord. Poi un bus gira intorno, passa un confine senza sbarra, e le stesse cime sono dall'altra parte, sopra un paese di alberghi e di boschi. Qui, nel 1793, c'era solo una casetta di caccia. Più in alto l'acqua dello Studený potok salta di roccia in roccia, e da più di centocinquant'anni un piccolo rifugio la ascolta.",
+   "f": "La Rainerova chata è del 1863.",
+   "checked": true
+  },
+  "tyniec": {
+   "t": "La fortezza che prega",
+   "s": "I Tartari la bruciarono, i re la fecero ricca, gli austriaci la chiusero. Per più di un secolo sulla roccia restarono muri vuoti. Poi, nel 1939, i monaci tornarono dal Belgio. Il loro motto è breve: prega e lavora. La Vistola gira sotto le mura, e non ha mai smesso.",
+   "f": "I primi benedettini arrivarono a metà dell'XI secolo.",
    "checked": true
   }
  }

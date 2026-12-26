@@ -32,7 +32,8 @@
   "legno": "Case di legno",
   "montagna": "Montagna",
   "museo": "Musei",
-  "dunajec": "Gola del Dunajec"
+  "dunajec": "Gola del Dunajec",
+  "abbazia": "Abbazie"
  },
  "counters": [
   [
@@ -81,6 +82,12 @@
    "Szczawnica",
    49.42528,
    20.4825,
+   "c"
+  ],
+  [
+   "Starý Smokovec",
+   49.141974,
+   20.221605,
    "c"
   ]
  ],
@@ -193,10 +200,7 @@
     "why": "Il paese è piccolo: da qui si va a piedi alle fermate dei bus, alla seggiovia Palenica, da dove parte il bus per le zattere, e alla strada lungo il fiume.",
     "avoid": null,
     "parking": null,
-    "busy": [
-     7,
-     8
-    ],
+    "busy": null,
     "search": "Szczawnica, Polonia",
     "sources": [
      "https://en.wikipedia.org/wiki/Szczawnica",
@@ -493,6 +497,7 @@
     ],
     "blocks": [
      "pl-strazyska",
+     "pl-koscieliska-breve",
      "pl-koscieliska",
      "pl-chocholowska"
     ]
@@ -505,6 +510,7 @@
    {
     "blocks": [
      "pl-koscieliska",
+     "pl-koscieliska-breve",
      "pl-chocholowska"
     ]
    }
@@ -619,6 +625,7 @@
    "blocks": [
     "pl-strazyska",
     "pl-koscieliska",
+    "pl-koscieliska-breve",
     "pl-chocholowska"
    ],
    "text": "Nelle valli si parte presto e si torna presto: secondo il parco i temporali arrivano soprattutto a giugno e a luglio, verso mezzogiorno, e in ottobre fa buio prima. Il telefono può non avere campo: l'ora del ritorno si decide prima di entrare, e si dice in albergo dove si va. Il biglietto si compra prima."
@@ -630,6 +637,7 @@
    "blocks": [
     "pl-strazyska",
     "pl-koscieliska",
+    "pl-koscieliska-breve",
     "pl-chocholowska"
    ],
    "text": "In ottobre nei Tatra possono esserci già neve e ghiaccio, anche sui sentieri bassi. La mattina si legge l'avviso su tpn.gov.pl: se parla di ghiaccio e non si hanno ramponcini e bastoncini, si resta in paese."
@@ -645,6 +653,7 @@
    "blocks": [
     "pl-strazyska",
     "pl-koscieliska",
+    "pl-koscieliska-breve",
     "pl-chocholowska"
    ],
    "text": "Nei Tatra vivono gli orsi. Si resta sul sentiero e non si lascia cibo in giro. Se se ne vede uno si tiene la distanza e ci si allontana piano, senza correre. L'acqua dei ruscelli non si beve."
@@ -765,6 +774,18 @@
     "pl-riva-dunajec"
    ],
    "text": "La strada lungo il Dunajec passa in Slovacchia senza controlli fissi, ma un documento valido si porta sempre. Nel tratto polacco i cani non entrano."
+  },
+  {
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "blocks": [
+    "pl-stary-smokovec"
+   ],
+   "text": "Un giorno di questo viaggio è in Slovacchia: serve un documento valido e si paga in euro. Lì il soccorso in montagna può essere a pagamento, e la tessera sanitaria di solito non lo copre: si fa prima un'assicurazione che lo comprende. Il numero per le emergenze è il 112."
   }
  ],
  "phrases": [
