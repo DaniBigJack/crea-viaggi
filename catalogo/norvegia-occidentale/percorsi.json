@@ -1804,6 +1804,73 @@
           ]
         }
       ]
+    },
+    {
+      "id": "no-pulpito-e-bergen",
+      "name": "Il Pulpito e Bergen, senza auto",
+      "text": "Cinque giorni in Norvegia senza guidare: le case bianche di Stavanger, la salita a piedi al Preikestolen, la terrazza di roccia a 604 metri sul Lysefjord, e poi il pullman della costa, che prende due traghetti fino a Bergen. Un giorno solo di cammino, mezza giornata su gradini di pietra. Si arriva a Stavanger e si riparte da Bergen.",
+      "photo": "preikestolen",
+      "months": [5, 6, 7, 8, 9],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "SVG",
+      "airport_out": "BGO",
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Arrivo a Stavanger",
+          "art": "arrivo",
+          "base": "stavanger",
+          "kind": "arrival",
+          "plan_b": "Se l'autobus dell'aeroporto non passa, davanti al terminal ci sono i taxi.",
+          "stops": [
+            { "link": "no-bus-svg-stavanger", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Le case bianche sul porto",
+          "art": "arrivo",
+          "base": "stavanger",
+          "plan_b": "Se domani il tempo è brutto e oggi è bello, i due giorni si scambiano: oggi il Preikestolen, domani la città.",
+          "stops": [
+            { "block": "no-gamle-stavanger", "at": "11:00" }
+          ]
+        },
+        {
+          "title": "Sul Pulpito, sopra il Lysefjord",
+          "art": "preikestolen",
+          "base": "stavanger",
+          "plan_b": "Con vento forte, nebbia o temporali non si sale. Se è cattivo solo la mattina, si prende un autobus più tardi; altrimenti si resta a Stavanger, tra i caffè della via colorata e il museo delle scatolette.",
+          "stops": [
+            { "link": "no-bus-stavanger-preikestolen", "at": "09:00" },
+            { "block": "no-preikestolen-bus", "at": "10:00" },
+            { "link": "no-bus-stavanger-preikestolen", "at": "16:00", "back": true }
+          ]
+        },
+        {
+          "title": "Due traghetti fino a Bergen",
+          "art": "naeroy",
+          "base": "bergen",
+          "kind": "transfer",
+          "plan_b": "Se il mare ferma i traghetti il pullman può tardare o saltare: ce n'è più di uno al giorno, e si chiede di salire su quello dopo. Bryggen si può guardare anche domani mattina, prima del volo.",
+          "stops": [
+            { "link": "no-kystbussen", "at": "10:00" },
+            { "block": "no-bryggen", "at": "17:00" }
+          ]
+        },
+        {
+          "title": "Bergen dall'alto, poi il volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Se il tram è fermo per lavori ci sono gli autobus sostitutivi, oppure Flybussen dalla stazione degli autobus: circa 20 minuti.",
+          "stops": [
+            { "block": "no-floyen", "at": "09:00" },
+            { "link": "no-tram-bgo-bergen", "at": "12:00", "back": true }
+          ]
+        }
+      ]
     }
   ]
 }
