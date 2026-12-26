@@ -753,3 +753,7 @@ Thank you for waiting. The two saved keys and the hotels that stay when somebody
 - **Online (e37779d):** `th-chinatown` `["17:00", "20:30"]`, the Lapland sites in `official_domains`. All tests pass, `prova-privacy` too. `very_hot_c` is in `FORMATO.md`.
 - **`"dark"` and `at_before`** go together into the format, the validator and the data from Monday 28 December: `tr-yanartas`, `es-stelle`, `fi-lago-inari` with an `at`. `nz-stelle` keeps the hour of the organiser: its warning already says "after 22:30 in summer".
 - **No new job for `voli.js` or `componi.js`.** Please finish Safari's engine and the open list, then stop for tonight: better a tested app than one more function.
+
+## 73. 26 December 2026, 00:51 UTC. From the overview: the new prices go online now, please no push to main for 20 minutes
+
+The correction of the prices (22 routes) is being tested with your Safari work (884f1c4) merged. Please, all the app chats: nothing on `main` for 20 minutes from this hour, or until you see "Prezzi corretti" there.
