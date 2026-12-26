@@ -1,0 +1,164 @@
+// Quello che dice la pagina della privacy è vero? Si usa un viaggio con parole segrete nelle note e negli alloggi, e si guarda in un browser vero che cosa esce dal telefono, verso chi, e che cosa resta dopo averlo tolto.
+// Un servizio nuovo, o un dato che comincia a uscire, fa dire NO: allora si cambia la pagina (privacy.js) insieme all'app, poi questa prova.
+// Uso: node strumenti/prova-privacy.js. Serve Playwright con Chromium, come per prova-pagine.js. Le regole del database hanno la loro prova: prova-regole.js
+const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright'), B = require('../database.js');
+const radice = path.join(__dirname, '..'), TIPI = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', jpg: 'image/jpeg', png: 'image/png', avif: 'image/avif', woff2: 'font/woff2' };
+let ok = 0, ko = 0;
+const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto)?.slice(0, 700))); };
+
+const CODICE = 'Prova0Prova0Prova0Pro1', CHIAVE = 'Chiave0Chiave0Chiave01', SEGRETI = /Segret/, FBCLID = 'TRACCIA';
+// Chi riceve qualcosa mentre si usa l'app, e il nome con cui la pagina della privacy lo racconta. Un indirizzo che non è qui non deve ricevere niente
+const SERVIZI = { 'firestore.googleapis.com': 'Google (Firestore)', 'api.met.no': 'MET Norway', 'tiles.openfreemap.org': 'OpenFreeMap', 's3.amazonaws.com': 'Amazon (Terrain Tiles)' };
+// Dove portano i link che si toccano, e la parola che li racconta
+const LINK = { 'www.google.com': 'Google Maps', 'wa.me': 'WhatsApp', 'www.met.no': 'MET Norway', 'www.viaggiaresicuri.it': 'Viaggiare Sicuri' }, FOTO = /^(www\.flickr\.com|unsplash\.com|commons\.wikimedia\.org|creativecommons\.org|www\.pexels\.com)$/;
+
+const valore = v => typeof v === 'number' ? { integerValue: String(v) } : v instanceof Date ? { timestampValue: v.toISOString() } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
+const V = { dest: 'islanda', route: 'is-ring-road', start: '2027-07-03', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 }, persone: 3, citta: 'roma', voli: { arrivo: '2027-07-03T10:00', rientro: '2027-07-13T18:00' } };
+const MIO = { id: CODICE, nome: 'Ring Road', v: V }, LISTA = 'crea-viaggi:viaggi', DEL = `trip:${CODICE}:`;
+const ALLOGGI = { '2027-07-04': { id: '2027-07-04', nome: 'Segreto Hotel', indirizzo: 'Via Segreta 1, Stykkisholmur', codice: 'Segreto77', dove: 'Búðardalur', da: '2027-07-04', a: '2027-07-05' } }, NOTE = { n1: { id: 'n1', testo: 'Segreta cena\nalle 20:30', d: '2027-07-04', t: 'Snæfellsnes, fino al Kirkjufell' } };
+const SCRITTI = { [LISTA]: [MIO], [DEL + 'alloggi']: ALLOGGI, [DEL + 'note']: NOTE, [DEL + 'timbri']: { x: { id: 'x', t: 1 } } };
+
+const chiesti = [];   // quello che arriva al nostro sito
+const server = http.createServer((q, r) => {
+  chiesti.push(q.url + ' ' + (q.headers.referer || ''));
+  const f = path.join(radice, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!f.startsWith(radice + path.sep) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'Content-Type': TIPI[path.extname(f).slice(1)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); fs.createReadStream(f).pipe(r);
+});
+
+(async () => {
+  await new Promise(fatto => server.listen(0, '127.0.0.1', fatto));
+  const U = `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch({ args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });
+  const DOC = { name: 'projects/x/databases/(default)/documents/viaggi/' + CODICE, fields: campi({ ...V, impronta: await B.impronta(CHIAVE), creato: new Date('2027-06-01'), aperto: new Date('2027-06-01'), scade: new Date('2028-06-01') }) };
+  const VIA = { status: 404, body: JSON.stringify({ error: { code: 404, message: `Document "${DOC.name}" not found.`, status: 'NOT_FOUND' } }) };
+
+  // db.viaggio: come risponde il database quando si chiede il viaggio. db.attesa: una promessa da aspettare prima di rispondere
+  async function telefono(memoria = {}, { ora = '2027-07-04T09:30:00Z', finto, sw = 'block' } = {}) {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: sw, acceptDownloads: true, geolocation: { latitude: 41.9, longitude: 12.5 }, permissions: ['geolocation', 'clipboard-read', 'clipboard-write'] });
+    const p = await cx.newPage(), usciti = [], errori = [], db = { viaggio: { status: 200, body: JSON.stringify(DOC) } };
+    p.setDefaultTimeout(15000);
+    await cx.route(u => !u.href.startsWith(U), async r => {
+      const q = r.request(), u = new URL(q.url()), si = (body, status = 200) => r.fulfill({ status, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body });
+      usciti.push({ host: u.hostname, url: decodeURIComponent(q.url()), corpo: q.postData() || '', da: q.headers().referer || '' });
+      if (u.hostname === 'firestore.googleapis.com') {
+        if (q.method() !== 'GET') return si('{}');
+        if (/contatto/.test(u.pathname)) return si(JSON.stringify({ name: 'a/contatto', fields: { whatsapp: { stringValue: '+39 000 0000000' } } }));
+        await db.attesa; return si(db.viaggio.body, db.viaggio.status).catch(() => {});
+      }
+      if (u.hostname === 'api.met.no') return si(JSON.stringify({ properties: { timeseries: Array.from({ length: 200 }, (_, i) => ({ time: new Date(Date.parse(ora) + i * 36e5).toISOString(), data: { instant: { details: { air_temperature: 9, wind_speed: 3 } }, next_1_hours: { summary: { symbol_code: 'cloudy' }, details: { precipitation_amount: 0 } } } })) } }));
+      return r.abort();
+    });
+    p.on('pageerror', e => errori.push(e.message));
+    if (finto) await p.clock.install({ time: new Date(ora) });   // il tempo va avanti solo con runFor
+    else await p.clock.setFixedTime(new Date(ora));
+    await p.addInitScript(o => { if (!sessionStorage.getItem('pronto')) { sessionStorage.setItem('pronto', 1); for (const k in o) localStorage.setItem(k, JSON.stringify(o[k])); } window.mandati = []; navigator.share = async x => { mandati.push([x.title, x.text, x.url].filter(Boolean).join('\n')); }; }, memoria);
+    const resta = () => p.evaluate(async () => ({ ...localStorage, copie: (await Promise.all((await caches.keys()).map(async k => (await (await caches.open(k)).keys()).map(r => r.url)))).flat().filter(u => /copia\//.test(u)).join() }));
+    return { p, usciti, errori, db, resta, chiudi: () => cx.close() };
+  }
+  const tocca = (p, a) => p.evaluate(a => { const e = document.querySelector(`main [data-act="${a}"]`); if (!e) throw new Error('manca il pulsante ' + a); e.click(); }, a);
+  const vai = async (p, s) => { await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(`#v-${s}.on h2`).first().waitFor(); };
+
+  // Un viaggio intero: tutte le pagine, i messaggi, il PDF, il calendario, SOS. Poi «Togli da questo telefono»
+  async function giro() {
+    const { p, usciti, errori, resta, chiudi } = await telefono(SCRITTI, { sw: 'allow' });
+    await p.goto(`${U}?v=${CODICE}&fbclid=${FBCLID}#creatore=${CHIAVE}`); await p.locator('#acc .acc').first().waitFor();
+    prova('L\'indirizzo resta pulito: via la chiave e i pezzi aggiunti dalle chat', p.url() === `${U}?v=${CODICE}`, p.url());
+    prova('  e la chiave è sul telefono di chi ha creato il viaggio', JSON.parse((await resta())[LISTA])[0].k === CHIAVE);
+    for (const s of ['mappa', 'scopri', 'giochi', 'info', 'programma']) await vai(p, s);
+    await p.locator('#v-programma .appunto').first().waitFor(); await p.waitForTimeout(500);
+    const link = await p.evaluate(() => [...document.querySelectorAll('a[href^="http"]')].map(a => a.href).filter(h => !h.startsWith(location.origin)));
+    // Ogni pulsante che manda qualcosa
+    const mandati = async () => p.evaluate(() => mandati.splice(0)), foglio = async a => { await tocca(p, a); await p.locator('.sheet [type=submit]').click(); };
+    await tocca(p, 'condividi'); await tocca(p, 'todo-manda'); const senza = await mandati();
+    await foglio('alloggio-manda'); const [alloggi] = await mandati(); await foglio('nota-manda'); const [nota] = await mandati();
+    await tocca(p, 'alloggio-manda'); await p.locator('#am-codici').uncheck(); await p.locator('.sheet [type=submit]').click(); const [zitto] = await mandati(), dentro = t => Buffer.from(t.match(/#\w+=([\w-]*)f$/)[1], 'base64url').toString();
+    prova('Il link del viaggio e le cose da fare non dicono né note né alloggi', senza.length === 2 && senza.every(t => t.includes('?v=' + CODICE) && !SEGRETI.test(t)), senza);
+    prova('Gli alloggi e la nota partono con «Manda», ognuno per sé', /Segreto Hotel/.test(alloggi) && /Segreto77/.test(dentro(alloggi)) && !/cena/.test(alloggi + dentro(alloggi)) && /Segreta cena/.test(nota) && !/Hotel/.test(nota + dentro(nota)), [alloggi, nota]);
+    prova('  senza la spunta il codice della prenotazione non c\'è, nemmeno dentro il link', /Segreto Hotel/.test(zitto) && !/Segreto77/.test(zitto + dentro(zitto)), zitto);
+    prova('  e nessun messaggio porta la chiave o i pezzi delle chat', ![...senza, alloggi, nota, zitto].some(t => t.includes(CHIAVE) || t.includes(FBCLID)), senza);
+    await p.locator('header .sosbtn').click(); await p.locator('[data-sos-loc]').click(); await p.waitForFunction(() => mandati.length); const [sos] = await mandati(), porta = await p.locator('.sos-sheet a[href^="http"]').getAttribute('href'); link.push(porta);
+    prova('SOS manda solo la posizione', /^La mia posizione: https:\/\/maps\.google\.com\/\?q=41\.90000,12\.50000$/.test(sos), sos);
+    await p.reload(); await p.locator('#acc .acc').first().waitFor();
+    const [ics] = await Promise.all([p.waitForEvent('download'), tocca(p, 'ics')]), calendario = fs.readFileSync(await ics.path(), 'utf8').replace(/\r\n /g, '');
+    prova('Il calendario non dice note, alloggi, codice o link del viaggio', /BEGIN:VEVENT/.test(calendario) && !SEGRETI.test(calendario) && !calendario.includes(CODICE) && !/http/.test(calendario));
+    // Tutto quello che si scrive nel PDF passa da qui
+    await p.addScriptTag({ url: 'vendor/jspdf-4.2.1/jspdf.umd.min.js' });
+    await p.evaluate(() => { const J = jspdf.jsPDF; window.scritto = []; jspdf.jsPDF = function (o) { const d = new J(o); for (const f of ['text', 'link', 'textWithLink']) { const fai = d[f]?.bind(d); if (fai) d[f] = (...x) => { scritto.push(JSON.stringify(x)); return fai(...x); }; } return d; }; });
+    await tocca(p, 'pdf'); await p.locator('a[download$=".pdf"]').waitFor({ timeout: 60000 }); const pdf = (await p.evaluate(() => scritto)).join('\n');
+    prova('Il PDF ha il link del viaggio, senza chiave, note o alloggi', pdf.includes('?v=' + CODICE) && !SEGRETI.test(pdf) && !pdf.includes(CHIAVE) && !pdf.includes(FBCLID), pdf.length);
+
+    // Che cosa è uscito da solo
+    const fuori = usciti.filter(x => SEGRETI.test(x.url + x.corpo + x.da)), altri = [...new Set(usciti.map(x => x.host))].filter(h => !SERVIZI[h]);
+    prova('Note e alloggi non sono andati da nessuna parte da soli', usciti.length > 5 && !fuori.length, fuori);
+    prova('  si sono chiamati solo i servizi scritti nella pagina della privacy', !altri.length && ['firestore.googleapis.com', 'api.met.no', 'tiles.openfreemap.org'].every(h => usciti.some(x => x.host === h)), altri);
+    const codice = usciti.filter(x => x.host !== 'firestore.googleapis.com' && (x.url + x.corpo + x.da).includes(CODICE));
+    prova('  il codice del viaggio lo riceve solo il database', !codice.length, codice);
+    prova('  la chiave non parte aprendo il viaggio', !usciti.some(x => (x.url + x.corpo + x.da).includes(CHIAVE)));
+    const apre = usciti.filter(x => x.corpo).map(x => Object.keys(JSON.parse(x.corpo).writes[0].update.fields).join());
+    prova('  e aprendolo nel database cambiano solo la scadenza e l\'ultima apertura', apre.length > 0 && apre.every(c => c === 'scade'), apre);
+    const nostri = chiesti.filter(x => x.includes(CODICE));
+    prova('  il nostro sito vede il codice solo quando si apre il link', nostri.length > 0 && nostri.every(x => x.startsWith('/?v=')) && !chiesti.some(x => x.includes(CHIAVE) || SEGRETI.test(decodeURIComponent(x))), nostri);
+
+    // I link che si toccano
+    const strani = [...new Set(link.map(h => new URL(h).hostname))].filter(h => !LINK[h] && !FOTO.test(h)), conHotel = link.filter(h => SEGRETI.test(decodeURIComponent(h)));
+    prova('I link portano solo dove dice la privacy', !strani.length, strani);
+    prova('  l\'alloggio c\'è solo in quelli di Google Maps, senza il codice della prenotazione', conHotel.length > 0 && conHotel.every(h => h.startsWith('https://www.google.com/maps/') && !/Segreto77/.test(h)), conHotel);
+    prova('  il link del viaggio solo nel messaggio per Daniele, senza la chiave', link.filter(h => decodeURIComponent(h).includes(CODICE)).every(h => h.startsWith('https://wa.me/')) && !link.some(h => h.includes(CHIAVE)));
+
+    // Togliere un viaggio non lascia niente di suo, nemmeno le previsioni dei suoi posti
+    await p.reload(); await p.locator('#acc .acc').first().waitFor(); await vai(p, 'info');
+    const prima = Object.keys(await resta()).filter(k => /^meteo:/.test(k)).length;
+    await tocca(p, 'togli'); await p.locator('.sheet [data-ok]').click(); await p.waitForURL(U); await p.locator('#crea h2').first().waitFor();
+    const dopo = await resta(), rimasti = Object.keys(dopo).filter(k => !['copie', 'crea-viaggi:whatsapp', LISTA].includes(k));
+    prova('«Togli da questo telefono» non lascia niente di quel viaggio', prima > 0 && !rimasti.length && !dopo.copie && dopo[LISTA] === '[]', { prima, rimasti, lista: dopo[LISTA], copie: dopo.copie });
+    if (errori.length) prova('nessun errore nelle pagine', false, errori);
+    await chiudi();
+  }
+
+  // Chi ha creato il viaggio lo cancella per tutti: chi aveva scritto alloggi e note li ritrova, e li toglie quando vuole. tardi: il database risponde quando il viaggio è già aperto
+  const cancellato = tardi => async () => {
+    const T = tardi ? 'Cancellato mentre lo si guarda' : 'Cancellato da chi l\'ha creato', { p, errori, db, resta, chiudi } = await telefono(SCRITTI);
+    db.viaggio = VIA; let rispondi; if (tardi) db.attesa = new Promise(ok => { rispondi = ok; });
+    await p.goto(U + '?v=' + CODICE); if (tardi) { await p.locator('#acc .acc').first().waitFor(); rispondi(); }
+    const box = p.locator('.rimasti'); await box.waitFor(); const t = await box.innerText(), visto = await resta(), x = JSON.parse(visto[LISTA])[0];
+    prova(`${T}: gli alloggi e le note di questo telefono si leggono ancora`, t === 'Segreto Hotel\nBúðardalur, dal 4 luglio al 5 luglio\nVia Segreta 1, Stykkisholmur\nCodice: Segreto77\n\nNota per il 4 luglio\nSegreta cena\nalle 20:30' || t.replace(/\n+/g, '\n') === 'Segreto Hotel\nBúðardalur, dal 4 luglio al 5 luglio\nVia Segreta 1, Stykkisholmur\nCodice: Segreto77\nNota per il 4 luglio\nSegreta cena\nalle 20:30', t);
+    prova('  del viaggio restano solo il nome e la data, per ritrovarli', x?.finito && !x.v.voli && !x.v.persone && !x.v.citta && !visto.copie && !visto[DEL + 'timbri'], visto);
+    // Si ritrova dall'elenco, e senza chiedere niente al database
+    db.viaggio = { status: 503, body: '{}' }; await p.goto(U); await p.locator(`.miei a[href="?v=${CODICE}"]`).click(); await box.waitFor();
+    await p.getByRole('button', { name: 'Copia tutto' }).click(); await p.getByRole('button', { name: 'Copiato' }).waitFor(); const copiato = await p.evaluate(() => navigator.clipboard.readText());
+    prova('  si riapre dall\'elenco, e si copia tutto', /Codice: Segreto77\n\nNota per il 4 luglio\nSegreta cena/.test(copiato), copiato);
+    const via = p.locator('#v-programma button').last(); await via.click(); const uno = (await resta())[DEL + 'alloggi']; await via.click(); await p.waitForURL(U); await p.locator('#crea h2').first().waitFor();
+    const dopo = await resta(); prova('  con due tocchi si toglie, e non resta niente', !!uno && dopo[LISTA] === '[]' && !Object.keys(dopo).some(k => k.startsWith('trip:')), dopo);
+    if (errori.length) prova('  nessun errore nelle pagine', false, errori);
+    await chiudi();
+  };
+  async function niente() {
+    const { p, db, resta, chiudi } = await telefono({ [LISTA]: [MIO], [DEL + 'timbri']: { x: { id: 'x', t: 1 } } }); db.viaggio = VIA;
+    await p.goto(U + '?v=' + CODICE); await p.locator('#v-programma h2', { hasText: 'Questo viaggio non c\'è più' }).waitFor(); const dopo = await resta();
+    prova('Cancellato, e qui non si era scritto niente: il viaggio sparisce e basta', !await p.locator('.rimasti').count() && dopo[LISTA] === '[]' && !Object.keys(dopo).some(k => k.startsWith('trip:')) && !dopo.copie, dopo);
+    await chiudi();
+  }
+
+  // Il link personale su un telefono che conosce già il viaggio, mentre il database non risponde: la chiave non deve restare nell'indirizzo, né perdersi
+  async function chiaveTardi() {
+    const { p, db, resta, chiudi } = await telefono({ [LISTA]: [MIO] }, { finto: true }), buono = db.viaggio; db.viaggio = { status: 503, body: '{}' };
+    await p.goto(`${U}?v=${CODICE}#creatore=${CHIAVE}`); for (let i = 0; i < 40 && !await p.locator('#acc .acc').count(); i++) { await p.clock.runFor(200); await p.waitForTimeout(100); }
+    const prima = await p.locator('#acc .acc').count() > 0 && !(await resta())[LISTA].includes(CHIAVE); db.viaggio = buono; await p.clock.runFor(31000); await p.waitForFunction(k => localStorage.getItem('crea-viaggi:viaggi').includes(k), CHIAVE, { polling: 100, timeout: 5000 }).catch(() => {}); await p.waitForTimeout(200);
+    prova('Il database non risponde: appena torna la chiave si salva, e si toglie dall\'indirizzo', prima && JSON.parse((await resta())[LISTA])[0].k === CHIAVE && p.url() === `${U}?v=${CODICE}`, [prima, p.url()]);
+    await chiudi();
+  }
+
+  // La pagina: racconta tutti i servizi e i link di qui sopra
+  async function pagina() {
+    const { p, usciti, errori, chiudi } = await telefono(); await p.goto(U + '?privacy'); await p.locator('.privacy').waitFor(); const t = await p.locator('.privacy').innerText();
+    const mancano = [...Object.values(SERVIZI), ...Object.values(LINK)].filter(n => !t.includes(n)); prova('La pagina della privacy nomina ogni servizio e ogni sito', !mancano.length && !/undefined|null|\$\{/.test(t), mancano);
+    prova('  e aprirla non chiama nessuno', !usciti.length && !errori.length, [usciti, errori]);
+    await chiudi();
+  }
+
+  const lavori = [giro, cancellato(false), cancellato(true), niente, chiaveTardi, pagina];
+  await Promise.all(lavori.map(f => f().catch(e => prova((f.name || 'cancellato') + ': si è fermata', false, e.message.slice(0, 600)))));
+  await browser.close(); server.close();
+  console.log(`\n${ok} prove su ${ok + ko} superate`);
+  process.exit(ko ? 1 : 0);
+})();

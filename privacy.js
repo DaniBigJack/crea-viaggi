@@ -28,32 +28,33 @@ box.innerHTML = `<div class="privacy">
 <h3>Che cosa resta sul tuo telefono</h3>
 ${lista([
   'Le tue risposte alle sei domande, se cerchi solo viaggi senza auto, in quanti siete e da quale città partite.',
-  'L\'elenco dei viaggi che hai aperto. Per quelli creati da te c\'è anche la chiave che serve a ' + (window.CAMBIA ? 'cambiarli e ' : '') + 'cancellarli.',
+  'L\'elenco dei viaggi che hai aperto, con le date, le risposte e i dettagli di ognuno, anche gli orari dei voli, e una copia del programma per leggerlo senza rete. Per quelli creati da te c\'è anche la chiave che serve a ' + (window.CAMBIA ? 'cambiarli e ' : '') + 'cancellarli.',
   'Gli alloggi che salvi in un viaggio: nome, indirizzo e codice della prenotazione. Non vanno nel database, nel PDF o nel calendario. Google Maps riceve l\'indirizzo, o il nome, solo se tocchi «Naviga» o «Portami lì». Con «Manda» prepari un messaggio con gli alloggi che scegli, il codice se lo lasci, e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',
   'Le note che scrivi nei giorni del viaggio. Non vanno nel database, nel PDF o nel calendario. Con «Manda» prepari un messaggio con le note che scegli e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',
   'Spunte, timbri, giochi, tema chiaro o scuro e le ultime previsioni del tempo.',
   'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'
 ])}
-<p>Queste cose non le riceve nessuno, se non le mandi tu. «Togli da questo telefono», in fondo a Info, cancella un viaggio e quello che ci hai fatto. Per cancellare tutto, cancella i dati di questo sito nelle impostazioni del browser. Safari può farlo da solo se non apri l'app per sette giorni, salvo che sia nella schermata Home.</p>
+<p>Da qui non esce niente da solo: le risposte e i dettagli vanno nel database solo se crei un viaggio, come è scritto più sotto, e il resto parte solo se lo mandi tu. «Togli da questo telefono», in fondo a Info, cancella un viaggio e quello che ci hai fatto. Se invece un viaggio lo cancella per tutti chi l'ha creato, gli alloggi e le note che avevi scritto tu restano sul tuo telefono finché non li togli.${GITHUB ? '' : ' Se usavi l\'app al vecchio indirizzo, danibigjack.github.io, quello che avevi salvato è rimasto anche lì: per toglierlo cancella i dati di quel sito.'}</p>
+<p>Su iPhone l'icona sulla schermata Home ha una memoria sua: quello che hai salvato lì si toglie da lì. Per cancellare tutto, cancella i dati di questo sito nelle impostazioni del browser. Safari può farlo da solo se non apri l'app per sette giorni, salvo che sia nella schermata Home.</p>
 <p>Sono dati tecnici: servono solo a fare quello che chiedi all'app, e nessuno li usa per seguirti. Per questo non trovi un avviso con il consenso.</p>
 
 <h3>Che cosa va nel database</h3>
-<p>Solo quando tocchi «Crea il mio viaggio»${window.CAMBIA ? ', o «Salva» quando ne cambi uno' : ''}. Si salvano:</p>
+<p>Solo quando tocchi «Crea il mio viaggio»${window.CAMBIA ? ', o «Salva» quando ne cambi uno' : ''}. Poi, quando qualcuno apre il viaggio, si aggiornano solo la data dell'ultima apertura e la scadenza. Si salvano:</p>
 ${lista([
   'la destinazione, il percorso, il giorno di arrivo e le tue sei risposte;',
   'se li hai detti: in quanti siete, da quale città partite, le date e gli orari dei voli, l\'altro aeroporto e se eri flessibile sul mese;' + (window.SU_MISURA ? ' quali tappe hai cambiato con «Su misura»;' : ''),
   'quando il viaggio è stato creato, quando è stato aperto l\'ultima volta e quando scade;',
-  'una sigla che serve a riconoscere la tua chiave. Dalla sigla non si può risalire alla chiave.' + (window.CAMBIA ? ' Quando cambi il viaggio, la chiave passa dal database il tempo di controllarla, e chi ha il link non la vede.' : '')
+  'una sigla che serve a riconoscere la tua chiave. Dalla sigla non si può risalire alla chiave.' + ` Quando ${window.CAMBIA ? 'cambi o ' : ''}cancelli il viaggio, la chiave passa dal database per essere controllata, poi si toglie: chi ha il link non può usarla.`
 ])}
 <p>Non ci sono nomi, email, numeri di telefono, numeri di volo o di prenotazione.</p>
-<p><b>Chi lo vede.</b> Chi ha il link del viaggio, e Daniele, che vede l'elenco dei viaggi creati. Il database è di Google (Firestore), che lo gestisce per Daniele a Milano.</p>
-<p><b>Per quanto tempo.</b> Fino a 12 mesi dopo l'ultima volta che qualcuno lo apre. Poi il link non funziona più e Google cancella il viaggio, di solito entro un giorno. Chi l'ha creato può ${window.CAMBIA ? 'cambiarne i dettagli, o ' : ''}cancellarlo prima, con «Cancella per tutti» in Info. Un viaggio cancellato resta ancora nelle copie di sicurezza del database, che si cancellano da sole dopo 98 giorni.</p>
+<p><b>Chi lo vede.</b> Chi ha il link del viaggio, e Daniele, che vede l'elenco dei viaggi creati. Chi ha il link può aprire il viaggio e mandarlo ad altri, ma non può ${window.CAMBIA ? 'cambiarlo né ' : ''}cancellarlo: serve la chiave, che sta sul telefono di chi l'ha creato e nel suo link personale. Il database è di Google (Firestore), che lo gestisce per Daniele a Milano.</p>
+<p><b>Per quanto tempo.</b> Fino a 12 mesi dopo l'ultima volta che qualcuno lo apre. Poi il link non funziona più e Google cancella il viaggio, di solito entro un giorno. Chi l'ha creato può ${window.CAMBIA ? 'cambiarne i dettagli, o ' : ''}cancellarlo prima, con «Cancella per tutti» in Info. Chi lo aveva già aperto ne ha una copia sul suo telefono, che sparisce la prima volta che lo riapre con internet; PDF, calendari e messaggi già mandati restano a chi li ha. Un viaggio cancellato${window.CAMBIA ? ', o i dettagli com\'erano prima di un cambio, restano' : ' resta'} ancora nelle copie di sicurezza del database, che si cancellano da sole dopo 98 giorni.</p>
 
 <h3>I servizi che l'app usa da sola</h3>
 <p>Ogni volta che il telefono chiede qualcosa a un sito, quel sito vede il tuo indirizzo IP (il numero con cui sei collegato a internet), l'ora e il tipo di browser. L'app ne usa ${CON_AI ? 'sei' : 'cinque'}:</p>
 <ul class="servizi">${servizi([
-  GITHUB ? ['GitHub', 'Quando apri o aggiorni l\'app. È il posto dove stanno le pagine e le foto.', 'La prima volta che apri il link di un viaggio riceve anche il codice del viaggio. Registra gli indirizzi IP per motivi di sicurezza.', 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'Privacy di GitHub']
-    : ['Google (Firebase Hosting)', 'Quando apri o aggiorni l\'app. È il posto dove stanno le pagine e le foto.', 'La prima volta che apri il link di un viaggio riceve anche il codice del viaggio. Tiene gli indirizzi IP per qualche mese, per scoprire gli abusi e misurare il traffico del sito.', 'https://firebase.google.com/support/privacy', 'Privacy di Firebase'],
+  GITHUB ? ['GitHub', 'Quando apri o aggiorni l\'app. È il posto dove stanno le pagine e le foto.', 'La prima volta che apri il link di un viaggio, e finché l\'app non è salvata sul telefono, riceve anche il codice del viaggio. Registra gli indirizzi IP per motivi di sicurezza.', 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'Privacy di GitHub']
+    : ['Google (Firebase Hosting)', 'Quando apri o aggiorni l\'app. È il posto dove stanno le pagine e le foto.', 'La prima volta che apri il link di un viaggio, e finché l\'app non è salvata sul telefono, riceve anche il codice del viaggio. Tiene gli indirizzi IP per qualche mese, per scoprire gli abusi e misurare il traffico del sito.', 'https://firebase.google.com/support/privacy', 'Privacy di Firebase'],
   ['Google (Firestore)', 'Quando apri l\'app e quando crei, apri' + (window.CAMBIA ? ', cambi' : '') + ' o cancelli un viaggio.', 'Riceve il codice del viaggio e i dati scritti qui sopra.', 'https://firebase.google.com/support/privacy', 'Privacy di Firebase'],
   ['OpenFreeMap', 'Quando apri la mappa.', 'Riceve quale zona della mappa stai guardando, non dove sei. È un servizio ungherese che passa da Cloudflare, un\'azienda degli Stati Uniti.', 'https://openfreemap.org/privacy/', 'Privacy di OpenFreeMap'],
   ['Amazon (Terrain Tiles)', 'Solo se sulla mappa tocchi «3D».', 'Riceve quale zona della mappa stai guardando.', 'https://aws.amazon.com/privacy/', 'Privacy di Amazon Web Services'],
@@ -68,7 +69,7 @@ ${lista([
   P.hotel.attivo && '<b>Cerca dove dormire</b> apre Google Hotel con la zona e le date.',
   '<b>Naviga</b> e gli altri pulsanti con la mappa aprono Google Maps con i posti del programma o, se hai salvato un alloggio, con il suo indirizzo o il suo nome.',
   '<b>Chiedi a Daniele</b> apre WhatsApp con un messaggio già scritto. Nel messaggio ci sono le tue risposte o, se scrivi da un viaggio, le date, in quanti siete, da dove partite e il link: puoi cambiarlo prima di mandarlo. Se lo mandi, Daniele vede il tuo numero, e il nome e la foto del tuo profilo se li mostri, e cancella la chat 12 mesi dopo l\'ultimo messaggio.',
-  'Gli altri link aprono le pagine degli autori e delle licenze delle foto, di Viaggiare Sicuri (Ministero degli Esteri) e di MET Norway.'
+  'Gli altri link aprono le pagine degli autori e delle licenze delle foto e della mappa, di Viaggiare Sicuri (Ministero degli Esteri) e di MET Norway.'
 ])}
 <p>${Object.values(P).some(p => p.attivo && p.numero !== '' && p.commissione !== false) ? 'Accanto ai link da cui Daniele può ricevere una commissione c\'è scritto. Dagli altri non riceve niente.' : 'Da questi link Daniele non riceve commissioni.'}</p>
 <p class="small mute">Le regole di Google: ${fuori('https://policies.google.com/privacy?hl=it', 'Norme sulla privacy')}. Quelle di WhatsApp: ${fuori('https://www.whatsapp.com/legal/privacy-policy-eea', 'Informativa sulla privacy')}.</p>
@@ -77,7 +78,7 @@ ${lista([
 <p>L'app la chiede solo se tocchi il pulsante della posizione sulla mappa, o «Condividi la mia posizione» in SOS, e solo se il telefono ha il tuo permesso. Non la salviamo e non la riceviamo. Sulla mappa ti fa vedere dove sei, quindi OpenFreeMap riceve la zona intorno a te. In SOS prepara un messaggio con un link di Google Maps, e scegli tu a chi mandarlo.</p>
 
 <h3>Link, PDF e immagini</h3>
-<p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link. Il calendario e le immagini no. Il link di una proposta contiene le tue sei risposte: chi lo riceve vede lo stesso viaggio. Il link degli alloggi contiene nome, indirizzo, notti e, se lo lasci, codice: chi lo riceve li vede, il sito no. Lo stesso vale per il link delle note, che contiene il loro giorno e il loro testo.</p>
+<p>Il PDF, il calendario e le immagini si preparano sul tuo telefono. Il PDF contiene il link del viaggio: chi lo riceve può aprirlo, come chi riceve il link. Il calendario e le immagini no. Il tuo link personale, quello di «Salva il mio link», contiene anche la chiave: chi lo riceve può ${window.CAMBIA ? 'cambiare il viaggio e ' : ''}cancellarlo per tutti, quindi tienilo per te. Il link di una proposta contiene le tue sei risposte: chi lo riceve vede lo stesso viaggio. Il link degli alloggi contiene nome, indirizzo, notti e, se lo lasci, codice: chi lo riceve li vede, il sito no. Lo stesso vale per il link delle note, che contiene il loro giorno e il loro testo.</p>
 
 <h3>Perché usiamo questi dati</h3>
 <p>Per creare il viaggio, riaprirlo, mandarlo a chi parte con te, rispondere se scrivi a Daniele e migliorare i viaggi. Non li vendiamo e non li usiamo per la pubblicità. Creare un viaggio è una tua scelta: domande e proposte funzionano anche senza. Le proposte le calcola il telefono con regole uguali per tutti.</p>
@@ -87,7 +88,7 @@ ${lista([
 <h3>I tuoi diritti</h3>
 <p>Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l'uso o di opporti. Scrivi a ${scrivi}: la risposta arriva entro un mese. Nel database non c'è il tuo nome: per trovare il tuo viaggio serve il suo link.</p>
 <p>Se pensi che qualcosa non vada, puoi fare reclamo al ${fuori('https://www.garanteprivacy.it/i-miei-diritti', 'Garante per la protezione dei dati personali')}.</p>
-<p class="ver">Aggiornata il 25 dicembre 2026. Se l'app cambia, cambia anche questa pagina.</p>
+<p class="ver">Aggiornata il 26 dicembre 2026. Se l'app cambia, cambia anche questa pagina.</p>
 </div>`;
 
 document.title = 'Privacy · I Viaggi di Daniele';
