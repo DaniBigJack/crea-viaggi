@@ -15,7 +15,7 @@
     "sources": ["https://open.er-api.com/v6/latest/EUR"],
     "checked_at": "2026-12-23"
   },
-  "text": "Cascate, vulcani, ghiacciai e sorgenti calde: il giro completo della Ring Road in auto, oppure i Fiordi Occidentali e gli Highlands in 4x4.",
+  "text": "Cascate, vulcani, ghiacciai e sorgenti calde: il giro completo della Ring Road in auto, i Fiordi Occidentali e gli Highlands in 4x4, oppure Reykjavík e le isole Vestmann senza auto.",
   "cover": "jokulsarlon",
   "categories": {
     "cascata": "Cascata",
@@ -245,7 +245,32 @@
         "only": "Highland Base Kerlingarfjöll",
         "sources": ["https://guidetoiceland.is/travel-iceland/drive/kerlingarfjoll", "https://en.wikipedia.org/wiki/Kerlingarfj%C3%B6ll", "https://en.wikivoyage.org/wiki/Iceland"],
         "checked_at": "2026-12-24"
+      } },
+    { "id": "vestmannaeyjar", "name": "Heimaey, isole Vestmann", "ll": [63.4427, -20.2732],
+      "bed": { "eur": [163, 231], "sources": ["https://guidetoiceland.is/accommodation/iceland-hotels-westman-islands"], "checked_at": "2026-12-26" },
+      "sleep": {
+        "area": "In paese, vicino al porto",
+        "why": "Il traghetto arriva in paese: porto, negozi e quasi tutti i posti da vedere si raggiungono in 5-25 minuti a piedi.",
+        "avoid": null,
+        "parking": null,
+        "busy": [6, 7, 8],
+        "search": "Vestmannaeyjar, Islanda",
+        "sources": ["https://visitwestmanislands.com/general-information/", "https://guidetoiceland.is/travel-iceland/drive/heimaey"],
+        "checked_at": "2026-12-26"
       } }
+  ],
+  "hubs": [{ "id": "landeyjahofn", "name": "Molo di Landeyjahöfn", "kind": "port", "ll": [63.5308, -20.117] }],
+  "periods": [
+    {
+      "name": "Þjóðhátíð, il festival dell'isola",
+      "from": "2027-07-29",
+      "to": "2027-08-02",
+      "avoid": true,
+      "bases": ["vestmannaeyjar"],
+      "text": "Il primo fine settimana di agosto migliaia di persone vengono al grande festival dell'isola. Letti e traghetti sono pieni molto tempo prima e i prezzi salgono. Le date del 2027 sono calcolate dalla regola, non lette: si controllano prima di prenotare.",
+      "sources": ["https://en.wikipedia.org/wiki/%C3%9Ej%C3%B3%C3%B0h%C3%A1t%C3%AD%C3%B0", "https://www.straeto.is/en/news/schedule-for-routes-51-and-53-during-thjodhatid-festival-2026"],
+      "checked_at": "2026-12-26"
+    }
   ],
   "prices": {
     "high": [6, 7, 8],
@@ -254,7 +279,8 @@
     "car_4x4": { "eur": [207, 367], "sources": ["https://www.gocarrental.is/car-rental-iceland-prices/", "https://www.bluecarrental.is/blog/iceland-fuel-prices-2026-did-car-rental-get-cheaper/"], "checked_at": "2026-12-24" },
     "fuel": { "eur": 1.9, "sources": ["https://www.bluecarrental.is/blog/iceland-fuel-prices-2026-did-car-rental-get-cheaper/"], "checked_at": "2026-12-24" },
     "food": { "eur": 54, "sources": ["https://guidetoiceland.is/travel-info/food-prices-in-iceland"], "checked_at": "2026-12-24" },
-    "bed": { "eur": [110, 167], "sources": ["https://isnet.is/iceland/hotels/", "https://www.theicelandicguide.com/practical/where-to-stay-in-iceland/", "https://www.iceland-spirit.com/guides/ring-road-guide/"], "checked_at": "2026-12-24" }
+    "bed": { "eur": [110, 167], "sources": ["https://isnet.is/iceland/hotels/", "https://www.theicelandicguide.com/practical/where-to-stay-in-iceland/", "https://www.iceland-spirit.com/guides/ring-road-guide/"], "checked_at": "2026-12-24" },
+    "local": { "eur": 5.1, "sources": ["https://www.straeto.is/en/fares/pricing"], "checked_at": "2026-12-26" }
   },
   "climate": {
     "base": "myvatn",
@@ -280,8 +306,9 @@
     ["frontale", "Frontale o torcia", "Da fine agosto le notti tornano buie", {"months": [8, 9]}],
     ["guanti", "Guanti e berretto", "Per il vento, le barche e i ghiacciai"],
     ["mascherina", "Mascherina per dormire", "D'estate c'è luce quasi tutta la notte", {"months": [5, 6, 7, 8]}],
-    ["patente", "Patente e carta di credito", "Per chi guida e per i distributori automatici"],
-    ["power", "Powerbank e cavo per l'auto", "Le mappe si scaricano prima di partire"]
+    ["patente", "Patente", "Per chi guida", {"car": true}],
+    ["carta", "Carta di credito", "Si paga quasi tutto così, anche sugli autobus e ai distributori"],
+    ["power", "Powerbank e cavo", "Le mappe si scaricano prima di partire"]
   ],
   "phrases": [
     ["Halló / Hæ", "Ciao"],

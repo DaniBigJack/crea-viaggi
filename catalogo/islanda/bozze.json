@@ -628,6 +628,32 @@
         "https://guidetoiceland.is/travel-iceland/drive/aegissidufoss-waterfall"
       ],
       "checked_at": "2026-12-25"
+    },
+    {
+      "id": "is-videy",
+      "destination": "islanda",
+      "base": "reykjavik",
+      "name": "Viðey, l'isola davanti alla città",
+      "category": "natura",
+      "ll": [64.1642, -21.853],
+      "months": [6, 7, 8],
+      "duration_h": 3,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 18.4,
+      "cost_note": "2.500 corone per il traghetto, andata e ritorno (2026); compreso nella City Card.",
+      "optional": false,
+      "weather": true,
+      "text": "Cinque minuti di barca e la città è lontana: sentieri, uccelli, una delle case di pietra più antiche d'Islanda e opere d'arte all'aperto, tra cui la torre di luce di Yoko Ono.",
+      "art": "scogliere",
+      "level": "researched",
+      "sources": [
+        "https://visitreykjavik.is/service/videy-island",
+        "https://visitreykjavik.is/service/videy-church-and-videy-house",
+        "https://guidetoiceland.is/travel-iceland/drive/videy"
+      ],
+      "checked_at": "2026-12-26",
+      "open": ["10:15", "15:15"]
     }
   ]
 }

@@ -1,4 +1,78 @@
 {
   "format": 2,
-  "links": []
+  "links": [
+    {
+      "id": "is-bus-aeroporto",
+      "by": "bus",
+      "from": "KEF",
+      "to": "reykjavik",
+      "both_ways": true,
+      "hours": 1.5,
+      "months": [5, 6, 7, 8, 9],
+      "weather": false,
+      "cost_eur": 18.4,
+      "cost_note": "Circa 2.500 corone: 1.800 fino a Hafnarfjörður più 700 per l'autobus di città. Le corse dirette costano 2.400 (2026).",
+      "book_ahead": false,
+      "runs": ["10:54", "22:54"],
+      "runs_back": ["11:00", "21:00"],
+      "operator": "Strætó",
+      "text": "È l'autobus di linea 55, il modo più economico. Fuori dall'aeroporto si sale alla fermata KEF Komur, vicino al parcheggio dei pullman; al ritorno scende davanti all'ingresso. Si paga a bordo con carta o contanti, senza prenotare. Molte corse finiscono a Fjörður, in centro a Hafnarfjörður: lì si cambia con la linea 1 per il centro. L'ora e mezza conta anche il cambio.",
+      "warning": "Il sabato e la domenica passa ogni due ore, e la domenica comincia tardi. Per un volo presto o un arrivo di notte c'è il Flybus: parte circa 40 minuti dopo ogni atterraggio e costa di più. Gli orari letti valgono da dicembre 2026: quelli dell'estate 2027 non erano ancora usciti.",
+      "sources": [
+        "https://www.straeto.is/en/route-planner/to-and-from-kef-airport",
+        "https://www.straeto.is/en/fares/pricing",
+        "https://www.kefairport.com/bus",
+        "https://visitreykjavik.is/service/flybus-airport-transfer"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "is-bus-landeyjahofn",
+      "by": "bus",
+      "from": "reykjavik",
+      "to": "landeyjahofn",
+      "both_ways": true,
+      "hours": 2.75,
+      "months": [6, 7, 8],
+      "weather": false,
+      "cost_eur": 44.1,
+      "cost_note": "6.000 corone a tratta, riportate da due siti di viaggio e non dal sito della compagnia (novembre 2026): si controlla prima di partire.",
+      "book_ahead": false,
+      "operator": "Strætó",
+      "text": "Dalla stazione Mjódd, a circa 8 km dal centro con un autobus di città, si prende il 51 fino a Selfoss e lì il 53 per il molo. D'inverno parte alle 07:55, il sabato e la domenica alle 07:45, e arriva alle 10:06. Nell'estate 2026 partiva verso le 09:20 e arrivava alle 11:28. Al ritorno lascia il molo alle 10:25 ed è a Mjódd alle 12:39. Si paga a bordo, senza prenotare.",
+      "warning": "L'autobus per il molo passa solo due volte al giorno, mattina e sera. L'orario dell'estate 2027 non era ancora uscito, e l'ora del mattino può cambiare durante la stagione: si guarda sul sito prima di prenotare il traghetto e di nuovo il giorno prima.",
+      "sources": [
+        "https://www.straeto.is/en/news/schedule-for-routes-51-and-53-during-thjodhatid-festival-2026",
+        "https://www.straeto.is/en/news/summer-schedule-2026",
+        "https://herjolfur.is/en/bus-schedule",
+        "https://sliceoficeland.is/articles/public-transport-iceland-guide"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "is-traghetto-vestmannaeyjar",
+      "by": "ferry",
+      "from": "landeyjahofn",
+      "to": "vestmannaeyjar",
+      "both_ways": true,
+      "hours": 0.75,
+      "months": [6, 7, 8],
+      "weather": true,
+      "cost_eur": 20.4,
+      "cost_note": "2.770 corone a tratta senza auto (2027); 1.380 da 12 a 15 anni, gratis sotto i 12.",
+      "book_ahead": true,
+      "runs": ["08:00", "23:00"],
+      "runs_back": ["07:00", "22:00"],
+      "operator": "Herjólfur",
+      "text": "Circa 40 minuti di mare. Dal 1° giugno al 31 agosto 2027, ogni giorno, parte da Landeyjahöfn alle 08:00, 10:00, 12:00, 14:00, 17:00, 19:00, 21:00 e 23:00. Dall'isola parte alle 07:00, 09:00, 11:00, 13:00, 16:00, 18:00, 20:00 e 22:00. Il molo di arrivo è in paese: gli alberghi del centro sono vicini.",
+      "warning": "Bisogna essere al molo 30 minuti prima. Con mare grosso la nave parte da Þorlákshöfn e ci mette 2 ore e 45: quel giorno un autobus speciale la raggiunge da Mjódd. Chi annulla nelle ultime 24 ore perde i soldi. Mai prenotare un volo per lo stesso giorno in cui si lascia l'isola.",
+      "sources": [
+        "https://herjolfur.is/en/schedule",
+        "https://herjolfur.is/en/prices",
+        "https://herjolfur.is/en/bus-schedule",
+        "https://visitwestmanislands.com/landeyjahofn-ferry-faq/"
+      ],
+      "checked_at": "2026-12-26"
+    }
+  ]
 }
