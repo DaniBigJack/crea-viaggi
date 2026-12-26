@@ -240,6 +240,30 @@
       "url": "https://www.flickr.com/photos/azwegers/14179650470/",
       "w": 1024,
       "h": 683
+    },
+    "las-coloradas": {
+      "author": "Zyanya BMO",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/S3ozUwZlZ5k",
+      "w": 1024,
+      "h": 683
+    },
+    "celestun-spiaggia": {
+      "author": "Brunah",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/SxliHphNbu4",
+      "w": 1024,
+      "h": 768
+    },
+    "isla-mujeres-punta-sur": {
+      "author": "Frugal Flyer",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/DA0xcgWJ37I",
+      "w": 1024,
+      "h": 768
     }
   }
 }

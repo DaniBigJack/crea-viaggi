@@ -1151,6 +1151,52 @@
       ],
       "checked_at": "2026-12-23",
       "open": "light"
+    },
+    {
+      "id": "ma-menara",
+      "destination": "marocco-sud",
+      "base": "marrakech",
+      "name": "I giardini della Menara",
+      "category": "giardino",
+      "ll": [
+        31.613,
+        -8.0215
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 6.5,
+      "cost_note": "70 dirham per gli adulti secondo visitmarrakech.com. Una guida del 2018 lo dà gratis: si chiede all'ingresso.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "09:00",
+        "15:30"
+      ],
+      "warning": "Le fonti non danno tutte gli stessi orari: alle 17 si chiude.",
+      "text": "Un grande bacino d'acqua tra frutteti e ulivi, con un padiglione del Cinquecento rifatto nel 1869. Non è un giardino di fiori, e non è tenuto benissimo: ci si va per il bacino e il padiglione. È tra l'aeroporto e la città.",
+      "photo": "menara",
+      "art": "zellige",
+      "level": "researched",
+      "sources": [
+        "https://visitmarrakech.com/en/listing/les-jardins-de-la-menara/",
+        "https://en.wikivoyage.org/wiki/Marrakech"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }

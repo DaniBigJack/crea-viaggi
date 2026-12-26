@@ -1189,6 +1189,7 @@
       "airport": "BGO",
       "airport_out": "AES",
       "budget_day_eur": null,
+      "early_visits": ["no-bergenhus"],
       "days": [
         {
           "title": "Arrivo a Bergen",
@@ -1329,6 +1330,7 @@
       "vehicle": "public",
       "airport": "BGO",
       "budget_day_eur": null,
+      "early_visits": ["no-bergenhus"],
       "days": [
         {
           "title": "Arrivo a Bergen",
