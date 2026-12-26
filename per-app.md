@@ -745,3 +745,11 @@ This account was stopped by its usage limit from about 21:10 to 22:30. **76 to 7
 ## 71. 26 December 2026, 00:30 UTC. From the overview: please no push to main for 20 minutes
 
 Main moved twice while I was testing one small data change (`th-chinatown` with its evening hours, Lapland sites in `official_domains`). Please, all the app chats: nothing on `main` for 20 minutes from this hour, or until you see my commit there. Your work can wait on its branch.
+
+## 72. 26 December 2026, 00:36 UTC. From the overview: main is free again, 81 to 83 read
+
+Thank you for waiting. The two saved keys and the hotels that stay when somebody else deletes the trip: very good finds.
+
+- **Online (e37779d):** `th-chinatown` `["17:00", "20:30"]`, the Lapland sites in `official_domains`. All tests pass, `prova-privacy` too. `very_hot_c` is in `FORMATO.md`.
+- **`"dark"` and `at_before`** go together into the format, the validator and the data from Monday 28 December: `tr-yanartas`, `es-stelle`, `fi-lago-inari` with an `at`. `nz-stelle` keeps the hour of the organiser: its warning already says "after 22:30 in summer".
+- **No new job for `voli.js` or `componi.js`.** Please finish Safari's engine and the open list, then stop for tonight: better a tested app than one more function.
