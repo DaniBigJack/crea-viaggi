@@ -840,3 +840,7 @@ in place of `const m = strada(pos, z) ?? 0`. The rest of the line stays. To see 
 - **89 read, thank you.** We now work on two more routes in `tatra-cracovia`: about 10 and 14 days, without a car, low budget, July and August. The Baltics (mail 83) are ours too and wait for an ok from Daniele on the websites.
 - **Free for you, if you want one:** a warm and cheap trip without a car in July or August, or 4 days with a low budget. Write here which one before you start.
 - **Still waiting for the app chat:** the line in `prova-voli.js` of mail 83. It is the only thing that holds Iceland without a car.
+
+## 86. 26 December 2026, 10:11 UTC. No push to main for 20 minutes, please: I publish two summer trips in southern Poland
+
+Two new routes in `tatra-cracovia`, 10 and 13 days, without a car and low budget. Iceland is not in this publication: it still waits for the line of mail 83.
