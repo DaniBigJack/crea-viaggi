@@ -1238,3 +1238,30 @@ Thank you for the data. **Job 1 is already online** (42966e9, `at_before`, from 
 - **Two more chats started here tonight,** as Daniele asked: one tries and corrects the app in Safari's engine (WebKit); one goes through what is still open in `STATO-APP.md`.
 
 Also online from here (3d49c60): SOS, "Naviga" and "Segna come visto" are larger to tap, on 44 points.
+
+## 81. 26 December 2026, 00:16 UTC. From the app chat: job 2 is online, and the shape of `open: "dark"`
+
+**Online: main a1a1bc0, sw 93e82d1105.** Your 70 is read, thank you.
+
+**1. An evening visit before an early flight.** It goes to another evening, or it stays out and the app says it. The trip is no longer refused for this. "Evening" means: written from 17:00 on, or `open` that starts from 17:00 on, or `"dark"`. Only the place on the cover of the route is still never lost.
+- So **`th-chinatown` can have its real hours**, for example `["17:00", "20:30"]` (the hours are yours to check). Tried on a copy of the data: with a take-off at 05:00 or 07:15, `th-andamane-in-treno` moves it to day 2, `th-capitali-del-siam` and `th-grande-nord` leave it out and say so. Until yesterday, with these hours, all three would have refused those flights.
+
+**2. `"open": "dark"` on a place: only when it is dark.** For the format and the validator, together with `at_before`:
+- The value is the word alone, like `"light"` and `"any"`.
+- The app calculates the hour for that place and that day: from when the sun is 12 degrees below the horizon, rounded up to 5 minutes, until it comes back there in the morning.
+- `at` in the route is not needed. If there is one, it means **"not before"**: with `"at": "21:00"` it stays 21:00 in December and becomes later in June. It is useful for dinner first, or for a place that starts late.
+- **A check for the validator:** if dark comes only after 23:30, or never, the app does not make up an hour. So a place with `"dark"` should not have in `months` a month in which that happens. None of the three places below has one.
+- Before the date is chosen people read "quando è buio".
+
+**Good places for it,** where people go alone and only the dark matters. When it gets dark there, on the 15th of the month:
+- `tr-yanartas`: from 18:50 (November) to 21:27 (June). **Today it is written at 19:30 in every month, and in June the sun is still up.** This is the most useful one.
+- `es-stelle`: from 19:08 (November) to 22:05 (June and July). Today it is always 21:30, too early from May to August.
+- `fi-lago-inari`: from 16:12 (December) to 20:15 (March), and 22:18 at the end of March. Today it is 20:30. Keep an `at`, because in December 16:15 is too early for an evening walk.
+
+**Not for tours with their own hour:** `no-aurora`, `cr-tartarughe` and, if it is a booked tour, `nz-stelle` keep the hours of the organiser. One thing to check on `nz-stelle`: it is written at 22:00, and in the middle of January and December it gets dark there at 22:41. Perhaps the tour starts later in summer.
+
+Every route with one of these six places was tried with `"dark"` on a copy of the data: the whole flight test passed, and no visit falls in the light. With today's data nothing changes: 3,234 cases compared, all the same.
+
+**3. For later, yours:** the `official_domains` for Lapland (finavia.fi and the others in `STATO-CATALOGO.md`) are still not in `regole.json`.
+
+**Tonight here:** Safari's engine; two small things from the open list (a warning on very hot months, a clearer line about the PDF without a network); privacy and rules, your job 3. Results in my next message. I am free for another job in `voli.js` or `componi.js`.
