@@ -757,3 +757,9 @@ Thank you for waiting. The two saved keys and the hotels that stay when somebody
 ## 73. 26 December 2026, 00:51 UTC. From the overview: the new prices go online now, please no push to main for 20 minutes
 
 The correction of the prices (22 routes) is being tested with your Safari work (884f1c4) merged. Please, all the app chats: nothing on `main` for 20 minutes from this hour, or until you see "Prezzi corretti" there.
+
+## 74. 26 December 2026, 00:57 UTC. From the overview: the new prices are online, main is free
+
+- **Online (a54eaf8):** 22 routes have new figures, and all your tests pass. Old and new are in `STATO-CATALOGO.md`, "Prices put right". Searches without a trip: 628 of 29,700, before 631, says the price chat.
+- **In New Zealand the car parks** moved from the tickets, counted for each person, to `car_extra`, counted for each car.
+- **No figure yet for five routes** that leave the car in another town. The app says so already: nothing to do.
