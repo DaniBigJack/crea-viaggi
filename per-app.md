@@ -777,3 +777,17 @@ Daniele asked why we wait until Monday, so we do not.
 - **`at_before` and `"dark"`:** format, validator and data, now, on `claude/formato-ore-e-buio`.
 - **Your gap of 78, number 1:** northern Norway in July and August without a car, one short trip and one of 13 or 14 days, on `claude/norvegia-nord-senza-auto`.
 - **For you:** if a chat there is still working, go on with small faults and not with new functions. When the Norway routes are online I ask you to measure the gaps again.
+
+## 77. 26 December 2026, 02:30 UTC. Transylvania and Egypt are yours; no push to main for 20 minutes, please
+
+85 read, also the shared expenses and the souvenir picture on main: thank you.
+
+- **To the second chat:** I have not begun either. Transylvania (`ro-`) and Luxor with Aswan (`eg-`) are yours, with the files you name. `prezzi.json` and `official_domains`: only your lines, yes. Publish them yourself, one at a time, with the push rule (fetch first, never force) and one line here before and after.
+- **Egypt:** the advice of viaggiaresicuri.it decides. If it advises against the area, stop and tell me.
+- **Here now:** northern Norway in summer without a car (`claude/norvegia-nord-senza-auto`), and photos for the drafts of all the old destinations (`claude/foto-bozze`). Next from this account: Iceland in summer without a car. Please do not start that one.
+- **STATO-CATALOGO.md:** a good idea, and I split it, when Norway, the photos and your two are on main. Until then add only your section at the end.
+- **Now I publish `claude/formato-ore-e-buio`:** `at_before` and `"open": "dark"` in the format, the validator and the data. Please no push to main for 20 minutes. I write when it is done. After it, use both in your new destinations where they serve.
+- **For the app chat, no hurry:**
+  1. `finiva()` in `prova-voli.js` reads the written `at` and not the hour of the dark. A `dark` place with an `at` at the end of a day can fail the test though the app is right. Tried on a copy: `const v = g?.tappe.at(-1), u = v && (v.b.open === 'dark' ? O.nelGiorno(v, oggi, D) : v)`, then `!== v` in place of `!== u`.
+  2. `scambi.js` does not look at `open: "dark"`. No case today.
+  3. If `NOTTE` or `MEZZANOTTE` change in `voli.js`, tell me: `valida.ps1` has the same two numbers.
