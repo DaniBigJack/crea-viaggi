@@ -57,7 +57,8 @@ addEventListener('hashchange', e => { if (TRASLOCO && location.hash.startsWith('
 // window.pronta: finisce quando la pagina è pronta (o ha detto che cosa non va). pwa.js aspetta questo momento per salvare l'app sul telefono
 window.pronta = (function apri() {
   const ESEMPI = { 'albania-sud': 'catalogo/albania-sud' };
-  const avviso = (t, p) => { document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
+  // Qui app.js non c'è: SOS e le sezioni in basso non risponderebbero, quindi non si vedono
+  const avviso = (t, p) => { document.body.classList.remove('viaggio'); document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
   // async = false: i file si scaricano tutti insieme ma si eseguono nell'ordine in cui sono scritti, e l'ordine conta
   const carica = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.async = false; s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
   const inFila = L => Promise.all(L.map(carica));
@@ -73,10 +74,25 @@ window.pronta = (function apri() {
   const stileLibro = () => new Promise(ok => document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'esperimenti.css', onload: ok, onerror: ok })));
   const json = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
   const q = new URLSearchParams(location.search), t = q.get('t'), v = q.get('v');
+  // Le chat e i social attaccano pezzi loro all'indirizzo (fbclid…): via, se no finiscono nei messaggi, nel PDF e nell'icona di chi apre il link
+  const pulito = v ? '?v=' + encodeURIComponent(v) : t ? '?t=' + encodeURIComponent(t) : q.has('daniele') ? '?daniele' : q.has('privacy') ? '?privacy' : '';
+  if (location.search !== pulito) history.replaceState(null, '', location.pathname + pulito + location.hash);
   if (t || v) document.body.classList.add('viaggio');   // solo dentro un viaggio ci sono le sezioni in basso e il pulsante SOS
   // Il codice di Google serve solo alla pagina di Daniele: nelle altre la regola in cima a index.html si stringe ai soli file del nostro sito
   if (!q.has('daniele')) document.head.append(Object.assign(document.createElement('meta'), { httpEquiv: 'Content-Security-Policy', content: "script-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'" }));
-  const cancellato = () => avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Se hai appena ricevuto il link, controlla che sia intero.');
+  // Gli alloggi e le note scritti su questo telefono non spariscono perché un altro ha cancellato il viaggio: dentro ci sono i codici delle prenotazioni. Si leggono qui, e li toglie solo chi li ha scritti
+  const cancellato = () => {
+    const { alloggi, note } = Viaggi.scritti(v), il = (p, d) => Componi.con(p, d), nuovo = (tag, textContent, altro) => Object.assign(document.createElement(tag), { textContent, ...altro });
+    if (!alloggi.length && !note.length) return avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Se hai appena ricevuto il link, controlla che sia intero.');
+    avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Quello che avevi scritto tu è ancora su questo telefono.');
+    const righe = [...alloggi.sort((a, b) => a.da < b.da ? -1 : 1).map(x => [x.nome, `${x.dove}, ${il('dal', x.da)} ${il('al', x.a)}`, x.indirizzo, x.codice && 'Codice: ' + x.codice]), ...note.sort((a, b) => a.d < b.d ? -1 : 1).map(x => ['Nota per ' + il('il', x.d), x.testo])].map(r => r.filter(Boolean));
+    const box = nuovo('div', '', { className: 'box rimasti' }), copia = nuovo('button', 'Copia tutto', { className: 'btn', type: 'button' }), via = nuovo('button', 'Togli da questo telefono', { className: 'btn sec', type: 'button' }), testo = righe.map(r => r.join('\n')).join('\n\n');
+    box.append(...righe.map(([a, ...b]) => { const p = nuovo('p', ''); p.append(nuovo('b', a), '\n' + b.join('\n')); return p; }));
+    copia.onclick = async () => { try { await navigator.clipboard.writeText(testo); copia.textContent = 'Copiato'; } catch (e) { prompt('Quello che avevi scritto', testo); } };
+    // Due tocchi: il primo chiede conferma
+    via.onclick = async () => { if (!via.dataset.certo) { via.dataset.certo = 1; via.textContent = 'Sicuro? Tocca ancora'; return; } await Viaggi.dimentica(v); location.href = './'; };
+    const a = document.querySelector('#v-programma a'), tasti = nuovo('div', '', { className: 'row' }); a.className = 'btn ghost'; a.before(box, tasti); tasti.append(copia, via, a);
+  };
   const nonTrovato = () => avviso('Viaggio non trovato', 'Il link è incompleto o sbagliato.');
   const sparito = () => avviso('Questo viaggio non si apre più', 'Il percorso che usava non è più nel nostro catalogo. Se qualcuno del gruppo lo ha già aperto sul suo telefono, lì si apre ancora: da Info si può salvare il PDF e mandarlo a tutti.');
   // La meta può essere più nuova dell'app salvata su questo telefono: allora l'app si aggiorna e la pagina si riapre da sola (pwa.js). Una volta sola, per non girare a vuoto
@@ -123,6 +139,7 @@ window.pronta = (function apri() {
   return (async () => {
     await inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'scambi.js', 'viaggi.js']);
     const segreto = Database.eCodice(v), noto = segreto && Viaggi.mio(v);
+    if (noto?.finito) return cancellato();
     // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cambiarlo e cancellarlo
     const k = segreto && (location.hash.match(/^#creatore=(\w{22})$/) || [])[1];
     let rec = segreto ? noto && Viaggi.dati(noto) : Viaggi.leggi(v), db = null;
@@ -137,12 +154,16 @@ window.pronta = (function apri() {
     inAnticipo?.p.catch(() => {});   // l'errore si vede più sotto, quando i file servono
     if (segreto) {
       const attesa = !rec && setTimeout(() => { const p = document.querySelector('#v-programma .empty'); if (p) p.textContent = 'Ci vuole più del solito: la rete è lenta…'; }, 4000);
-      const chiesto = Database.prendi(v).finally(() => clearTimeout(attesa)), via = async () => { await Viaggi.dimentica(v); cancellato(); };
+      const chiesto = Database.prendi(v).finally(() => clearTimeout(attesa)), via = async () => { await Viaggi.finito(v); cancellato(); };
       // Un viaggio già aperto qui si apre subito anche se la rete è lenta o manca. Appena arriva la risposta si guarda se è stato cancellato, o cambiato da chi l'ha creato
       const x = await (rec ? Promise.race([chiesto.catch(() => 'aspetta'), new Promise(ok => setTimeout(ok, k ? 12000 : 2500, 'aspetta'))]) : chiesto.catch(e => { if (e.stato === 'PERMISSION_DENIED') return null; throw e; }));
       if (x === null) return via();
-      if (x === 'aspetta') chiesto.then(async d => {
-        if (d === null) { await Viaggi.dimentica(v); return location.reload(); }
+      // Con il link personale, se il database non ha risposto si riprova una volta: se no la chiave resterebbe nell'indirizzo, dove si può mandare ad altri per sbaglio, e andrebbe persa
+      const ancora = e => { if (!k || noto.k) throw e; return new Promise(ok => { addEventListener('online', ok, { once: true }); setTimeout(ok, 30000); }).then(() => Database.prendi(v)); };
+      if (x === 'aspetta') chiesto.catch(ancora).then(async d => {
+        if (d === null) { await Viaggi.finito(v); return location.reload(); }
+        // La chiave del link personale si controlla e si salva adesso, e si toglie dall'indirizzo
+        if (k && !noto.k && await Database.impronta(k) === d.impronta) { Viaggi.ricorda(v, noto.nome, { k }); if (location.hash === '#creatore=' + k) history.replaceState(null, '', location.pathname + location.search); }
         const n = Viaggi.pulito(d), uguale = (a, b) => JSON.stringify(a) === JSON.stringify(b);
         if (n && !uguale(n, rec)) { rec = n; Viaggi.ricorda(v, noto.nome, { v: n }); if (uguale(Viaggi.dati(Viaggi.mio(v)), n)) return location.reload(); }   // se non si riesce a salvarlo non si ricarica: ripartirebbe da capo
         await Database.segna(d);

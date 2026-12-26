@@ -19,6 +19,7 @@ The plan: **a name of Daniele's own** (a `.it` costs about 11 euros a year), wit
 - **The last `sw.js` of the old address** replaces the app's one like any update. It shows the small page if the new address answers within four seconds; if not, it opens the old saved copy, so who is travelling without network still has the programme.
 - Icon on the Home screen: it goes on working through the small page, which explains how to change it. On iPhone the new icon starts without ticks and stamps, and the page says so.
 - "Salva il tuo link" appears again on purpose: the personal link has the new address.
+- What the phone had at the old address stays there too, also after "Togli da questo telefono" in the new one: nobody can clear it from outside. At the new address the privacy page says it (`GITHUB` in `privacy.js`).
 - The privacy page names GitHub or Firebase by itself, from the address where it is opened. **Daniele has not yet said yes to the words for Firebase** (`GITHUB` in `privacy.js`); when they do, change its date too.
 
 **Traps**

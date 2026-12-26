@@ -90,12 +90,22 @@
     }
   }
 
-  async function dimentica(id) {
+  // Quello che ha scritto chi usa questo telefono: gli alloggi con i loro codici, e le note
+  const scritti = id => { const [alloggi, note] = ['alloggi', 'note'].map(c => { try { return Object.values(JSON.parse(localStorage.getItem(`trip:${id}:${c}`)) || {}); } catch (e) { return []; } }); return { alloggi, note }; };
+  // Toglie tutto quello che questo telefono sa di un viaggio, anche le previsioni dei suoi posti. tranne: le raccolte che restano
+  async function dimentica(id, tranne = []) {
+    const c = await leggiCopia(id), posti = new Set((c?.trip?.days || []).filter(d => d.ll).map(d => 'meteo:' + d.ll.map(x => x.toFixed(3)).join(','))), restano = tranne.map(x => `trip:${id}:${x}`);
     tieni(miei().filter(x => x.id !== id));
-    try { for (const k of Object.keys(localStorage)) if (k.startsWith('trip:' + id + ':') || (k.startsWith('crea-viaggi:libro:') && k.endsWith(':' + id))) localStorage.removeItem(k); } catch (e) {}
+    try { for (const k of Object.keys(localStorage)) if (posti.has(k) || (k.startsWith('trip:' + id + ':') && !restano.includes(k)) || (k.startsWith('crea-viaggi:libro:') && k.endsWith(':' + id))) localStorage.removeItem(k); } catch (e) {}
     try { await (await caches.open(DATI)).delete(copia(id)); } catch (e) {}
   }
+  // Nel database il viaggio non c'è più: l'ha cancellato chi l'ha creato, o sono passati 12 mesi. Gli alloggi e le note però sono di chi li ha scritti: restano, e il viaggio resta nell'elenco (finito), finché non li toglie lui (loader.js)
+  async function finito(id) {
+    const x = mio(id), s = scritti(id), tiene = s.alloggi.length + s.note.length > 0;
+    await dimentica(id, tiene ? ['alloggi', 'note'] : []);
+    if (tiene && x) { const { dest, route, start, r } = dati(x); tieni([{ id, nome: x.nome, v: { dest, route, start, r }, finito: true }, ...miei()]); }   // i voli, le persone e la città no: erano del viaggio cancellato
+  }
 
-  const api = { PERSONE, scrivi, leggi, numeri, risposte, pulito, dati, miei, mio, ricorda, riporta, dimentica, salvaCopia, leggiCopia };
+  const api = { PERSONE, scrivi, leggi, numeri, risposte, pulito, dati, miei, mio, ricorda, riporta, scritti, dimentica, finito, salvaCopia, leggiCopia };
   if (typeof module === 'object') module.exports = api; else root.Viaggi = api;
 })(this);
