@@ -155,6 +155,16 @@ const server = http.createServer((q, r) => {
     await chiudi();
   }
 
+  // L'immagine ricordo si manda in giro: tutto quello che ci si scrive passa da fillText
+  async function ricordo() {
+    const { p, usciti, errori, chiudi } = await telefono(SCRITTI, { ora: '2027-07-20T09:30:00Z' });
+    await p.addInitScript(() => { window.scritto = []; const fai = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...x) { scritto.push(t); return fai.call(this, t, ...x); }; });
+    await p.goto(U + '?v=' + CODICE); await p.locator('.conto[data-act=ricordo]').click(); await p.locator('.ricordo > img').waitFor(); const t = (await p.evaluate(() => scritto)).join(' ');
+    prova('L\'immagine ricordo dice il viaggio e le date, non chi viaggia, gli alloggi, le note, le spese, i voli o il link', /3–13 luglio 2027/.test(t) && !SEGRETI.test(t) && !t.includes(CODICE) && !/http|\?v=|18:03|10:07/.test(t), t);
+    const fuori = usciti.filter(x => !SERVIZI[x.host]); prova('  e si prepara sul telefono: non parte niente', !fuori.length && !errori.length, [fuori, errori]);
+    await chiudi();
+  }
+
   // La pagina: racconta tutti i servizi e i link di qui sopra
   async function pagina() {
     const { p, usciti, errori, chiudi } = await telefono(); await p.goto(U + '?privacy'); await p.locator('.privacy').waitFor(); const t = await p.locator('.privacy').innerText();
@@ -164,7 +174,7 @@ const server = http.createServer((q, r) => {
     await chiudi();
   }
 
-  const lavori = [giro, cancellato(false), cancellato(true), niente, chiaveTardi, pagina];
+  const lavori = [giro, cancellato(false), cancellato(true), niente, chiaveTardi, ricordo, pagina];
   await Promise.all(lavori.map(f => f().catch(e => prova((f.name || 'cancellato') + ': si è fermata', false, e.message.slice(0, 600)))));
   await browser.close(); server.close();
   console.log(`\n${ok} prove su ${ok + ko} superate`);
