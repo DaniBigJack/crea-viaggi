@@ -24,7 +24,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Nuova Zelanda, Isola del Sud | `nuova-zelanda-sud` | 27 | 12 | 5 (0) |
 | Cracovia e i Tatra | `tatra-cracovia` | 34 | 12 | 8 (8) |
 | Thailandia | `thailandia` | 34 | 8 | 7 (7) |
-| Transilvania | `transilvania` | 23 | 9 | 2 (2) |
+| Transilvania | `transilvania` | 25 | 10 | 4 (4) |
 | Costa turca, la Licia | `turchia-licia` | 26 | 2 | 2 (2) |
 
 (To count again: `blocchi.json`, `bozze.json`, `percorsi.json` of each folder.)
@@ -71,6 +71,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Slovenia by train and bus, branch `claude/slovenia` | in work since 26 December 2026 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
 | `pl-bus-zakopane` hours (read again on 26 December 2026, now in the text) | before June 2027 |
+| Trains of Romania (orartren.ro opens with the web reader; what we wrote holds until 18 January 2027) | after 18 January 2027 |
 | Trains of Krakow; Bangkok-Ayutthaya trains | after 14 March 2027 |
 | Salt mine prices (Wieliczka) | March 2027 |
 | Teide rules; summer buses in Turkey; summer timetables of Norway and Iceland (buses 51, 53, 55) | April 2027 |
@@ -81,7 +82,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 Without a date: car hire that ends in another town, the one-way fee is missing for `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. Prices of the Lofoten buses. Beds of Thailand rest on one guide. Simena castle 5 or 15 euros. Greek bus stops (`board`). Scotland: all its sites are closed to this network.
 
-**Gaps of the app, measured on 26 December 2026, evening** on all 29,700 answers (4 to 14 days, "any month" left out), after the four trips of `es-bus-anaga`, `pl-zakopane-valle`, `th-bangkok-ayutthaya` and `th-kwai-e-andamane`: 119 without any trip (275 before) and 476 without a trip when people do not want a car (985 before). What is left without a car: 10 days (112), 14 days (79) and 11 days (77); November (115), April (76), August (64), July (60); wildness 5 in 292 of 476. Slovenia, when it is online, takes some of these.
+**Gaps of the app, measured on 26 December 2026, evening** on all 29,700 answers (4 to 14 days, "any month" left out), after the six routes added that day by the app's account (`es-bus-anaga`, `pl-zakopane-valle`, `th-bangkok-ayutthaya`, `th-kwai-e-andamane`, `ro-bucarest-e-transilvania`, `ro-due-settimane-lente`): 92 without any trip (275 before) and 358 without a trip when people do not want a car (985 before). What is left without a car: 10 days (82), 11 days (54), 4 days (39) and 12 days (38); April (68), November (62), August (60), July (40); wildness 5 in 225 of 358. Slovenia, when it is online, takes some of these.
 
 ## Kept decisions, do not ask again
 

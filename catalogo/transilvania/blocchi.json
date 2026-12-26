@@ -1122,7 +1122,7 @@
    "weather": false,
    "open": "any",
    "car_free": true,
-   "text": "Una sala da concerti rotonda, con una cupola e le colonne di un tempio, inaugurata nel 1888 e finita nel 1897. I soldi non bastavano, e allora si chiese a tutti: \"Date un leu per l'Ateneo\". La raccolta durò 28 anni, e la frase si ricorda ancora. È su Calea Victoriei, la strada dei palazzi: la passeggiata giusta per l'ultima mattina.",
+   "text": "Una sala da concerti rotonda, con una cupola e le colonne di un tempio, inaugurata nel 1888 e finita nel 1897. I soldi non bastavano, e allora si chiese a tutti: \"Date un leu per l'Ateneo\". La raccolta durò 28 anni, e la frase si ricorda ancora. È su Calea Victoriei, la strada dei palazzi: bella da percorrere a piedi, di giorno e di sera.",
    "photo": "ateneo",
    "art": "piazza",
    "chapter": "ateneo",
@@ -1131,6 +1131,102 @@
     "https://en.wikipedia.org/wiki/Romanian_Athenaeum",
     "https://salutbucuresti.ro/en/attractions/romanian-athenaeum/",
     "https://romaniatourism.com/bucharest.html"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-parlamento",
+   "destination": "transilvania",
+   "base": "bucuresti",
+   "name": "Il palazzo del Parlamento",
+   "category": "citta",
+   "ll": [
+    44.4275,
+    26.0875
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 15.9,
+   "cost_note": "85 lei il giro normale, sul sito ufficiale. Studenti dai 19 ai 26 anni 55 lei, ragazzi dai 7 ai 18 anni 40. Si paga lì, il giorno della visita.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "15:30"
+   ],
+   "book_ahead": true,
+   "book_days_before": 1,
+   "car_free": true,
+   "warning": "Si entra solo con una guida, in romeno o in inglese. Si prenota per telefono almeno 24 ore prima: il numero è su cic.cdep.ro. Serve il passaporto o la carta d'identità originale: la patente non vale. Si arriva 15 minuti prima, dall'ingresso di strada Izvor. Ci sono centinaia di gradini. Quando c'è una seduta o un evento alcune sale chiudono.",
+   "text": "Ceaușescu, il dittatore, lo volle enorme. I lavori cominciarono nel 1984, sotto la guida di Anca Petrescu, che non aveva ancora trent'anni e dirigeva circa 700 architetti. Per fargli posto fu buttato giù un quartiere intero, e 40.000 persone dovettero andarsene. Ha 1.100 stanze: nel 2013 se ne usavano circa 400. Oggi dentro c'è il parlamento, e si visitano alcune sale di marmo e cristallo.",
+   "photo": "parlamento",
+   "art": "palazzo",
+   "chapter": "parlamento",
+   "level": "researched",
+   "sources": [
+    "https://cic.cdep.ro/en/vizitare",
+    "https://peplaiuri.ro/en/palace-of-the-parliament",
+    "https://mybucuresti.online/ghiduri/preturi-bilete-muzee-bucuresti",
+    "https://en.wikipedia.org/wiki/Palace_of_the_Parliament"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-cismigiu",
+   "destination": "transilvania",
+   "base": "bucuresti",
+   "name": "Il giardino di Cișmigiu",
+   "category": "giardino",
+   "ll": [
+    44.4369,
+    26.0905
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Il giardino è gratis. Non abbiamo letto il prezzo delle barche e della pista di ghiaccio.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "car_free": true,
+   "text": "Il giardino più vecchio del centro, aperto nel 1847: platani, ginkgo, panchine e un lago fatto dall'uomo. D'estate ci si va in barca, d'inverno di solito sul lago c'è la pista per pattinare. In un cerchio di alberi stanno i busti di dodici scrittori romeni. Ci si viene a passeggiare, come fanno i bucarestini, e a non fare niente per un'ora.",
+   "photo": "cismigiu",
+   "art": "giardino",
+   "chapter": "cismigiu",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cișmigiu_Gardens",
+    "https://www.romania-insider.com/discover/bucharest-old-town-highlights-cismigiu-gardens-idyllic-must-visit-park-central-capital"
    ],
    "checked_at": "2026-12-26"
   }

@@ -266,6 +266,28 @@
    "block": "ro-stavropoleos"
   },
   {
+   "q": "Quante stanze ha il palazzo del Parlamento di Bucarest?",
+   "o": [
+    "Circa 110",
+    "Circa 400",
+    "Circa 1.100"
+   ],
+   "a": 2,
+   "x": "Nel 2013 se ne usavano circa 400.",
+   "block": "ro-parlamento"
+  },
+  {
+   "q": "Che cosa faceva un \"cișmigiu\"?",
+   "o": [
+    "Curava le fontane della città",
+    "Vendeva fiori",
+    "Accendeva i lampioni"
+   ],
+   "a": 0,
+   "x": "Quello di Bucarest abitava nel giardino, che prese il suo nome.",
+   "block": "ro-cismigiu"
+  },
+  {
    "q": "Come si chiama la moneta romena?",
    "o": [
     "Lev",
@@ -396,6 +418,14 @@
   {
    "block": "ro-stavropoleos",
    "text": "La chiesa Stavropoleos prende il nome da Stavropoli, la sede di cui il suo fondatore diventò vescovo."
+  },
+  {
+   "block": "ro-parlamento",
+   "text": "Il palazzo del Parlamento è alto 84 metri, e sotto terra scende ancora di più: 92."
+  },
+  {
+   "block": "ro-cismigiu",
+   "text": "Nel giardino di Cișmigiu la luce elettrica arrivò nel 1882."
   }
  ],
  "missions": [
@@ -498,6 +528,14 @@
   {
    "block": "ro-ateneo",
    "team": "Inventate la frase per raccogliere i soldi di una cosa che manca nella vostra città."
+  },
+  {
+   "block": "ro-parlamento",
+   "team": "Prima di entrare ognuno dice quante finestre ha la facciata. Poi si contano quelle di un lato e si fa il conto."
+  },
+  {
+   "block": "ro-cismigiu",
+   "solo": "Trova il cerchio degli scrittori e scegli quello con la faccia più simpatica."
   },
   {
    "block": null,

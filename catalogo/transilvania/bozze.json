@@ -302,6 +302,56 @@
     "https://umblu-teleleu.ro/sighisoara/"
    ],
    "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-museo-villaggio",
+   "destination": "transilvania",
+   "base": "bucuresti",
+   "name": "Il museo del villaggio",
+   "category": "museo",
+   "ll": [
+    44.47336,
+    26.07656
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 7.5,
+   "cost_note": "40 lei secondo una guida di Bucarest del 31 ottobre 2026; il lunedì e il martedì la metà. Pensionati 20, studenti 10. Altre pagine danno ancora il prezzo vecchio, 30.",
+   "optional": false,
+   "weather": true,
+   "open": [
+    "09:00",
+    "15:00"
+   ],
+   "car_free": true,
+   "warning": "D'inverno, dal 26 ottobre 2026, apre ogni giorno dalle 9 alle 17, e l'ultimo biglietto si vende un'ora prima. Nel gennaio 2026 le case erano chiuse per lavori, e il biglietto costava la metà: si guardavano da fuori. Prima di andarci a gennaio o a febbraio si chiede.",
+   "text": "Case, chiese di legno e mulini arrivati dai villaggi di tutta la Romania, rimontati uno accanto all'altro sulla riva di un lago. Il sociologo Dimitrie Gusti lo aprì nel maggio del 1936, dopo dieci anni di viaggi in circa 600 villaggi. Le prime 29 case furono rimontate in sei mesi. La fermata della metropolitana è Aviatorilor.",
+   "art": "astra",
+   "level": "researched",
+   "sources": [
+    "https://www.stiripesurse.ro/muzeul-satului-intra-in-programul-de-iarna-de-saptamana-viitoare_3930588",
+    "https://mybucuresti.online/ghiduri/preturi-bilete-muzee-bucuresti",
+    "https://agerpres.ro/cultura-media/2026/01/14/casele-din-muzeul-satului---inchise-in-ianuarie--1518478",
+    "https://rri.ro/en/features-and-reports/rri-encyclopaedia/the-village-museum-id165008.html",
+    "https://en.wikipedia.org/wiki/Dimitrie_Gusti_National_Village_Museum",
+    "https://stirileprotv.ro/stiri/travel/muzeul-satului-din-bucuresti-cum-ajungi-program-tarife-si-ce-poti-vedea.html"
+   ],
+   "checked_at": "2026-12-26"
   }
  ]
 }

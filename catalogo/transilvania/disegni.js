@@ -91,6 +91,19 @@ window.DISEGNI = ({ sky, water, range, sun, wrap, rng, birds, stars, C }) => {
       let p = ''; for (let i = 0; i < 18; i++) p += `<path d="M${84 + i * 12.5},${222 - i * 6.5} h13 v-7" stroke="#8a6a4a" stroke-width="3" fill="none"/>`;
       return wrap([s.def], s.svg + `<path d="M0,240 V210 Q160,190 270,116 Q330,84 400,82 V240Z" fill="#e6eef3"/>` + [[30, 214, 1.2], [62, 206, .9], [236, 126, .7], [380, 98, .9]].map(a => abete(...a, true)).join('') + `<rect x="306" y="50" width="62" height="44" fill="#d8cbb0"/><path d="M300,52 L316,26 H358 L374,52Z" fill="${TETTO2}"/>` + torre(304, 94, 18, 50, 24, '#d8cbb0') + [324, 340, 356].map(x => `<path d="M${x - 3},84 v-16 a3,5 0 0 1 6,0 v16Z" fill="#4a4a4a"/>`).join('') +
         p + `<path d="M84,226 L306,110 V84 L84,200Z" fill="#7b5232" opacity=".35"/>` + g + `<path d="M66,176 L300,54 L318,66 L88,186Z" fill="#6b4530"/><path d="M66,176 L300,54 L304,48 L74,168Z" fill="${C.snow}"/>` + persona(120, 212, .72, C.or, '#2f6a8d') + persona(160, 192, .66, '#3f6b5c', C.or) + persona(212, 166, .6, '#7a4b6a', '#f2d36b') + nevica(63), 'La scala coperta degli scolari, con la neve');
+    },
+    palazzo() {
+      const s = sky([[0, '#6f9cc4'], [1, '#f3e3cb']]);
+      const ala = (x, y, l, h, q) => { let g = `<rect x="${x}" y="${y}" width="${l}" height="${h}" fill="#ede4cf"/><path d="M${x - 2},${y} h${l + 4} v-4 h${-l - 4}Z" fill="#cdbf9f"/>`; for (let r = 0; r < Math.floor(h / 16); r++) for (let j = 0; j < q; j++) g += `<path d="M${n(x + (j + .5) * l / q - 2.5)},${y + 13 + r * 16} v-6 a2.5,3 0 0 1 5,0 v6Z" fill="#6d7f8c"/>`; return g; };
+      const colonne = [...Array(9)].map((_, i) => `<rect x="${163 + i * 9}" y="142" width="3" height="28" fill="#cdbf9f"/>`).join('');
+      const siepe = [...Array(11)].map((_, i) => `<ellipse cx="${20 + i * 36}" cy="186" rx="19" ry="9" fill="${i % 2 ? '#4f7a5a' : '#5f8a62'}"/>`).join('');
+      return wrap([s.def], s.svg + birds(320, 40) + ala(20, 122, 360, 48, 34) + ala(84, 96, 232, 40, 22) + ala(142, 62, 116, 60, 11) + `<rect x="158" y="136" width="84" height="34" fill="#b9ab8c"/>` + colonne + `<path d="M200,58 v-22" stroke="#5a3a26" stroke-width="2"/><path d="M200,36 h6 v11 h-6Z" fill="#2f5a9a"/><path d="M206,36 h6 v11 h-6Z" fill="#f2d36b"/><path d="M212,36 h6 v11 h-6Z" fill="#c8452e"/><rect x="0" y="170" width="400" height="70" fill="#86a66a"/><path d="M150,240 L186,170 H214 L250,240Z" fill="#d8cdb6"/>` + siepe + `<path d="M150,240 L176,190 H224 L250,240Z" fill="#d8cdb6"/>` + persona(188, 228, .78, C.or, '#2f6a8d') + persona(212, 230, .74, '#3f6b5c'), 'Il palazzo del Parlamento di Bucarest, in fondo al viale');
+    },
+    giardino() {
+      const s = sky([[0, '#8fc0d8'], [1, '#f6ead0']]), w = water(150, '#7fb0b8', '#4f8a98', 66);
+      const albero = (x, y, k, c) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3,0 V-34 h6 V0Z" fill="#6b4a36"/><circle cx="-12" cy="-42" r="17" fill="${c}"/><circle cx="13" cy="-44" r="18" fill="${c}"/><circle cy="-60" r="19" fill="${c}"/></g>`;
+      return wrap([s.def, w.def], s.svg + birds(290, 42) + `<path d="M0,160 V116 Q100,96 210,112 T400,104 V160Z" fill="#6f9a66"/>` + [[26, 148, 1.15, '#4f7a5a'], [82, 142, .9, '#d8a044'], [136, 140, .75, '#5f8a62'], [272, 140, .8, '#c8783a'], [328, 144, 1, '#4f7a5a'], [384, 150, 1.2, '#d8a044']].map(a => albero(...a)).join('') + w.svg +
+        `<path d="M0,214 Q200,198 400,214 V240 H0Z" fill="#d8c9ab"/><g transform="translate(214 186)"><path d="M-34,-6 H34 Q28,10 0,10 T-34,-6Z" fill="#b0503a"/><path d="M-22,2 L-46,12 M22,2 L46,12" stroke="#6b4a36" stroke-width="2.4" stroke-linecap="round"/></g>` + persona(204, 184, .62, C.or) + persona(226, 184, .62, '#2f6a8d') + `<path d="M56,222 h50 M56,214 h50 M60,222 v10 M102,222 v10 M60,214 v8 M102,214 v8" stroke="#33473f" stroke-width="3" stroke-linecap="round"/>` + persona(80, 224, .74, '#7a4b6a', '#f2d36b'), 'Una barca sul lago del giardino di Cișmigiu, in autunno');
     }
   };
 };
