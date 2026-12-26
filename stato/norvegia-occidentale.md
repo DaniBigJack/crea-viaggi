@@ -2,6 +2,13 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 26 December 2026, night: five days, the Pulpit and Bergen
+
+`no-pulpito-e-bergen`, "Il Pulpito e Bergen, senza auto": 5 days without a car, May to September, effort 3, wildness 3, from Stavanger (SVG) to Bergen (BGO). The first four days of `no-stavanger-bergen-flam`, then Fløyen in the morning and the flight. Only places and rides that were already here, no new page opened. The walk to the Preikestolen is optional, with its alternative. Cost per day for 2: 140 euros in May and September, 150 in between.
+
+- **Why:** a short trip with a true mountain walk and no car did not exist for July and August.
+- **To read again:** buses to the Preikestolen and Kystbussen for 2027, as for the other two trips. The text of the bus says that the hours are an idea.
+
 ## Western Norway without a car: online since 25 December 2026
 
 Three routes with `vehicle` `public` in `norvegia-occidentale`, May to September. Places already online keep their id, text and driving times; only the hours of `no-floyen` changed.

@@ -9,7 +9,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Destination | Folder | Ready places | Drafts | Routes (without a car) |
 |---|---|---|---|---|
 | Albania del Sud | `albania-sud` | 15 | 6 | 3 (0) |
-| Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 13 (6) |
+| Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 16 (9) |
 | Costa Rica | `costa-rica` | 29 | 12 | 3 (0) |
 | Creta | `creta` | 21 | 12 | 6 (6) |
 | Croazia dei laghi | `croazia` | 14 | 5 | 3 (0) |
@@ -20,9 +20,9 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Marocco del sud | `marocco-sud` | 29 | 9 | 5 (0) |
 | Messico: Yucatán | `messico-yucatan` | 32 | 14 | 4 (0) |
 | Norvegia del nord | `norvegia-nord` | 24 | 17 | 9 (5) |
-| Norvegia dei fiordi | `norvegia-occidentale` | 35 | 6 | 9 (3) |
+| Norvegia dei fiordi | `norvegia-occidentale` | 35 | 6 | 10 (4) |
 | Nuova Zelanda, Isola del Sud | `nuova-zelanda-sud` | 27 | 12 | 5 (0) |
-| Cracovia e i Tatra | `tatra-cracovia` | 34 | 12 | 8 (8) |
+| Cracovia e i Tatra | `tatra-cracovia` | 34 | 12 | 10 (10) |
 | Thailandia | `thailandia` | 34 | 8 | 7 (7) |
 | Transilvania | `transilvania` | 25 | 10 | 4 (4) |
 | Costa turca, la Licia | `turchia-licia` | 26 | 2 | 2 (2) |
@@ -66,7 +66,6 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 | What | When |
 |---|---|
-| Low budget, no car, 11 days in July and August; 13 days is the longest Polish trip | later |
 | Vilnius, Riga and Tallinn: kept by the overview account, waiting for the owner's ok on some websites; no branch on GitHub on 26 December 2026 | when that account is back, or the owner says otherwise |
 | Slovenia by train and bus, branch `claude/slovenia` | in work since 26 December 2026 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
@@ -82,7 +81,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 Without a date: car hire that ends in another town, the one-way fee is missing for `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. Prices of the Lofoten buses. Beds of Thailand rest on one guide. Simena castle 5 or 15 euros. Greek bus stops (`board`). Scotland: all its sites are closed to this network.
 
-**Gaps of the app, measured on 26 December 2026, evening** on all 29,700 answers (4 to 14 days, "any month" left out), after the six routes added that day by the app's account (`es-bus-anaga`, `pl-zakopane-valle`, `th-bangkok-ayutthaya`, `th-kwai-e-andamane`, `ro-bucarest-e-transilvania`, `ro-due-settimane-lente`): 92 without any trip (275 before) and 358 without a trip when people do not want a car (985 before). What is left without a car: 10 days (82), 11 days (54), 4 days (39) and 12 days (38); April (68), November (62), August (60), July (40); wildness 5 in 225 of 358. Slovenia, when it is online, takes some of these.
+**Gaps of the app, measured on 26 December 2026, night** on all 29,700 answers (4 to 14 days, "any month" left out), after six more routes without a car, all with places already online (`es-bus-tre-montagne`, `es-bus-mare-e-vulcano`, `es-bus-due-settimane`, `pl-valli-e-dunajec`, `pl-re-sale-legno`, `no-pulpito-e-bergen`): **29 without any trip (92 before) and 101 without a trip when people do not want a car (358 before)**. Of these 101: wildness 5 in 77, high budget in 69; August 27, April 20, July 16; 12 days 26, 4 days 24. They are rare mixes of answers (very wild with no effort at all, or a city with hard walks). **More routes in old places do not help much any more:** the next useful work is a new destination, or better places in the ones we have.
 
 ## Kept decisions, do not ask again
 
