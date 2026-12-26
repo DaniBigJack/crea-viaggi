@@ -24,7 +24,7 @@ Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-ze
 Asked by Daniele on 25 December 2026 ("Fix the prices"), after a review of all the trips. Method, sources and how much to trust each price: `COSTI.md` and the notes in `strumenti/prezzi.json`. The code was right; some prices were too low and some things had no price and counted as zero.
 
 **Changed**
-- Kraków: beds 82 and 98 (July, August, December), food 30; the salt mine 36; the taxis to the two valleys, per car, divided by two. Zakopane: beds 51 and 65. The review thought 61 was too low: the houses' own price lists say it is not.
+- Kraków: beds 82 and 98 (July, August, December), food 30; the salt mine 36; the taxis to the two valleys, per car, divided by two. Zakopane: beds 53 and 60. The review thought 61 was too low: the houses' own price lists say it is not.
 - Turkey: Cirali 111 (was 51, the price of another village), Kas 52 (was 49).
 - Norway: Trollfjord cruise 131, train Bergen-Myrdal 33 each way, airport bus of Stavanger 16.8, Tromso in winter 253 (was 241).
 - Costa Rica: Corcovado 103, whales 76, quetzal guide 42, canoe at Tortuguero 46, turtles 35, public boat 7.5 each way. Morocco: camel ride 21. Mexico: Río Lagartos 55 and Celestún 70.5, one boat divided by two.
@@ -58,8 +58,8 @@ Asked by Daniele on 25 December 2026 ("Fix the prices"), after a review of all t
 | `mx-yucatan-piano` | 12 | 185/115/105 (1, 2, 3, 4, 12) or 165/105/95 (11) | 195/120/110 (1, 2, 3, 4, 12) or 170/110/100 (11) |
 | `mx-valladolid-e-cenote` | 6 | 180/115/105 (1, 2, 3, 4, 12) or 160/105/95 (11) | 190/125/110 (1, 2, 3, 4, 12) or 170/115/100 (11) |
 | `pl-cracovia-a-piedi` | 4 | 95/65/65 | 110/80/80 (1, 2, 3, 4, 5, 6, 9, 10, 11) or 120/85/85 (7, 8, 12) |
-| `pl-cracovia-zakopane-inverno` | 6 | 95/65/65 | 95/70/70 (1, 2, 3) or 110/75/75 (12) |
-| `pl-cracovia-zakopane-calma` | 7 | 95/65/65 | 105/75/75 (4, 5, 6, 9, 10, 11) or 120/80/80 (7, 8) |
+| `pl-cracovia-zakopane-inverno` | 6 | 95/65/65 | 100/70/70 (1, 2, 3) or 110/75/75 (12) |
+| `pl-cracovia-zakopane-calma` | 7 | 95/65/65 | 105/75/75 (4, 5, 6, 9, 10, 11) or 115/80/80 (7, 8) |
 | `pl-cracovia-valli-tatra` | 8 | 95/65/65 | 100/70/70 (6, 9, 10) or 110/75/75 (7, 8) |
 | `tr-costa-licia` | 8 | 95/75/75 | 110/80/80 |
 | `tr-cirali-e-antalya` | 5 | 90/65/65 | 115/80/80 |
@@ -126,7 +126,7 @@ The other trips keep their figure:
 
 **Trip choice, all 29,700 possible answers:** no answer loses its last trip, and those without a trip go from 631 to 628. Only the first proposal of 285 answers changes. With two people `pl-cracovia-a-piedi` goes from low to middle budget in July, August and December; `ma-deserto-e-oceano` goes from 80 to 85, but it was already compared by its exact cost. No other trip changes band.
 
-**Tests:** `build.ps1` refuses nothing (336 notes); `prova-abbina` 35, `prova-componi` 230, `prova-costi` 23, `prova-voli` 284, `prova-pagine` 94, `prova-google` 34, `prova-trasloco` 28, `prova-privacy` 31, `prova-vecchi` 4, `prova-scambi` 28: all green. `prova-regole` needs the database emulator: not run (not in the list of `LAVORO.md`). `prova-valida.ps1` not run: the validator did not change. Ten of these trips opened at 390x844 without errors and with nothing wider than the screen.
+**Tests:** `build.ps1` refuses nothing (336 notes); `prova-abbina` 35, `prova-componi` 231, `prova-costi` 23, `prova-voli` 284 (in three parts at the end), `prova-pagine` 96, `prova-google` 34, `prova-trasloco` 28, `prova-privacy` 31, `prova-vecchi` 4, `prova-scambi` 28: all green. `prova-regole` needs the database emulator: not run (not in the list of `LAVORO.md`). `prova-valida.ps1` not run: the validator did not change. Ten of these trips opened at 390x844 without errors and with nothing wider than the screen. Last run with `main` 884f1c4 merged.
 
 ## Rides that come by often, a visit for who lands early: online since 25 December 2026
 
