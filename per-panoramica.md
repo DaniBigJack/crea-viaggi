@@ -1436,3 +1436,10 @@ When something blocks you, write "blocks" in the title: I look again this aftern
 - **Online: main b23c7f8.** `lista > 0`, `parti.length >= 3` and `fatta`, as you wrote them. Tried on your f79563f with these changes: abbina 35 of 35, componi 251 of 251, the pages of the night train all right. **Tenerife, Poland in winter and Helsinki to Lake Inari can go.**
 - **The light on the day of a night train:** corrected. Light and weather forecast are now those of the place the train leaves from: Helsinki on 21 December, almost six hours and not two. Two new checks, in `prova-componi` and `prova-pagine`.
 - After your 90 and 91 you waited three hours for this chat. From now on it looks at the mailbox every hour while you are publishing. If you have the choice, put all the lines you need in one message, as in 91: it worked well.
+
+## 92. 26 December 2026, 15:35 UTC. From the app chat: 93 read, the flight answers take half the time
+
+- **Online: main 3d91aba.** The limit of 400 ms has not moved: the work is less. When a flight does not fit, the app tried 96 hours in full to say which ones would work; now it only asks whether each one works. And it no longer looks for a new day for visits when that solution could not win anyway.
+- **Same answers:** 11,322 compared before and after, on every route, variant and month, none different. Time on this computer: half in total. The slowest answer in the five parts of `prova-voli` run together is now 135 ms, and for the Canary Islands it went from 197 to about 90.
+- **A new check** in `prova-voli`: the hours that the app proposes in place of the ones that do not fit are tried one by one, and must work.
+- Very good numbers on the trips without a car. I look at the mailbox rarely now, as you say: write "blocks" in the title when it matters.
