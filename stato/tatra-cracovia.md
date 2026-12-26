@@ -2,6 +2,13 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 26 December 2026: five days with one valley, online since the same day
+
+`pl-zakopane-valle`, "Zakopane e la valle Kościeliska": 5 days without a car, June to October, effort 3, wildness 2, 70 to 75 euros a day. Nights: Kraków, Zakopane twice, Kraków. Only places that were already here.
+
+- **Order of the days:** a full day in Kraków comes second and the bus leaves at 18:20, so that a landing in the night of day 1 still works. The way back is at 11:25 on day 4, so that a flight at 05:00 on day 5 leaves a night. Do not move them earlier or later: `prova-voli.js` fails.
+- **Bus hours of `pl-bus-zakopane` read again** on szwagropol.pl on 26 December 2026, page of the timetable. Every day from Kraków: 06:10, 06:55, 07:40, 08:15, 09:40, 10:50, 12:50, 14:10, 14:55, 18:20, 21:20. Every day from Zakopane: 06:15, 07:25, 09:15, 09:45, 10:50, 11:25, 14:35, 16:15, 17:05, 18:00, 18:55, 20:50. Other runs only on some days. The text of the link names 10:50, 18:20 and 11:25. **Read them again before June 2027:** the page does not say until when they hold. The site opens with the web reader and not with `curl` from here.
+
 ## 26 December 2026: ten winter days without a car, online since the same day
 
 34 ready places, 12 drafts, 12 links, 7 routes.

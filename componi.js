@@ -9,7 +9,8 @@
   const con = (prep, s, o) => { const t = data(s, o).replace(/^1 /, '1° '); return /^(8|11)\b/.test(t) ? { il: 'l\'', al: 'all\'', dal: 'dall\'' }[prep] + t : prep + ' ' + t; };
   const Maiu = s => s[0].toUpperCase() + s.slice(1);
   const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m % 60; return [o && o + ' h', r && r + ' min'].filter(Boolean).join(' '); };
-  const euro = n => n.toLocaleString('it-IT', { maximumFractionDigits: 2 }) + ' €';
+  // I centesimi sono due o nessuno: "4,80 €", non "4,8 €"
+  const euro = n => n.toLocaleString('it-IT', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + ' €';
   const num = n => n.toLocaleString('it-IT');
   const punto = s => /[.!?]$/.test(s) ? s : s + '.';
   const FATICA = ['Facilissima', 'Facile', 'Media', 'Impegnativa', 'Molto impegnativa'];
@@ -144,7 +145,7 @@
   // Se la nota dice già il prezzo (o "compreso nel biglietto") non si ripete
   const prezzo = x => x.cost_note && (!x.cost_eur || x.cost_note.includes(euro(x.cost_eur))) ? x.cost_note : [x.cost_eur ? `Circa ${euro(x.cost_eur < 10 ? x.cost_eur : Math.round(x.cost_eur))} a persona.` : x.cost_eur === 0 && 'Gratis.', x.cost_note].filter(Boolean).join(' ');
   // Il biglietto di una corsa in due parole. Zero euro vuol dire gratis su un traghetto che porta l'auto; su un autobus è compreso in qualcos'altro (la tessera di un giorno), e lo dice la prima frase della nota
-  const biglietto = l => l.cost_eur == null ? 'prezzo da verificare' : l.cost_eur ? '~' + l.cost_eur.toLocaleString('it-IT') + ' €' : l.takes_car ? 'gratis per i passeggeri, l\'auto si paga a parte' : l.cost_note ? l.cost_note.replace(/[.!?](\s.*)?$/s, '').replace(/^./, c => c.toLowerCase()) : 'gratis';
+  const biglietto = l => l.cost_eur == null ? 'prezzo da verificare' : l.cost_eur ? '~' + euro(l.cost_eur) : l.takes_car ? 'gratis per i passeggeri, l\'auto si paga a parte' : l.cost_note ? l.cost_note.replace(/[.!?](\s.*)?$/s, '').replace(/^./, c => c.toLowerCase()) : 'gratis';
   // chiuso: "il lunedì" o "il 25 dicembre", se in questa data il posto è chiuso (voli.js). Negli altri giorni si dice solo quando chiude
   function tappa({ b, at, chiuso, inPiu }, D, fermo, quel) {
     const w = b.walk, chiude = !chiuso && O.chiusure(b, quel), info = ['Circa ' + ore(b.duration_h) + '.', prezzo(b), chiude && chiude + '.'].filter(Boolean).join(' ');
@@ -153,8 +154,8 @@
       avv: [fermo && 'In questo mese non è disponibile.', chiuso && `${chiuso[0].toUpperCase() + chiuso.slice(1)} è chiuso: in questa data non si può visitare.`, b.warning, b.vehicle === '4x4' && !b.pickup && 'Ci si arriva solo con un 4x4.'].filter(Boolean).join(' ') || undefined,
       tip: b.level === 'visited' ? b.tip : undefined,
       ...(b.cost_eur == null ? { s: 'check', why: 'il prezzo' } : {}),
-      ...(b.optional ? { opt: { id: b.id, prezzo: b.guide ? 'Si fa solo con una guida.' : '', entro: b.pickup ? `Vi vengono a prendere a ${D.bases[b.base].name}.` : '', alt: b.alternative } } : {}),
-      ...(!b.optional && (b.guide || b.pickup) ? { info: [info, b.guide && 'Si fa solo con una guida.', b.pickup && `Vi vengono a prendere a ${D.bases[b.base].name}.`].filter(Boolean).join(' ') } : {}),
+      ...(b.optional ? { opt: { id: b.id, prezzo: b.guide ? 'Si fa solo con una guida.' : '', entro: b.pickup ? `Si parte da ${D.bases[b.base].name} e si torna lì.` : '', alt: b.alternative } } : {}),
+      ...(!b.optional && (b.guide || b.pickup) ? { info: [info, b.guide && 'Si fa solo con una guida.', b.pickup && `Si parte da ${D.bases[b.base].name} e si torna lì.`].filter(Boolean).join(' ') } : {}),
       ...(inPiu ? { info: info + ' È una visita in più, perché atterrate presto: se siete stanchi saltatela.' } : {}),
       ...(w ? { trek: { km: w.km == null ? '—' : num(w.km) + ' km', su: w.up_m == null ? '—' : num(w.up_m) + ' m', ore: w.hours == null ? '—' : ore(w.hours), diff: FATICA[b.difficulty - 1] } } : {})
     };
@@ -377,6 +378,6 @@
     return null;
   }
 
-  const api = { componi, periodi, vale, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, biglietto, salita, guidaTesto, anticipo, partenza, cercaVoli };
+  const api = { componi, euro, periodi, vale, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, biglietto, salita, guidaTesto, anticipo, partenza, cercaVoli };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);

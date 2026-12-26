@@ -1558,6 +1558,174 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pl-zakopane-valle",
+   "name": "Zakopane e la valle Kościeliska",
+   "text": "Cinque giorni senza auto per vedere le montagne: la piazza e la cattedrale di Cracovia, due notti a Zakopane tra case di legno e formaggi, e una giornata intera in una valle del parco dei Tatra. Sono 14 chilometri, circa cinque ore più le soste, ma su una strada larga e poco ripida: si torna indietro quando si vuole. In estate può arrivare un temporale, in ottobre fa freddo.",
+   "photo": "koscieliska",
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "difficulty": 3,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "KRK",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima. I taxi per la valle Kościeliska sono compresi, divisi per due: il prezzo si conferma in albergo.",
+   "climate": {
+    "base": "zakopane",
+    "tmax_c": [
+     1.1,
+     2.0,
+     5.4,
+     11.3,
+     16.0,
+     19.5,
+     21.2,
+     21.3,
+     16.3,
+     11.8,
+     6.6,
+     1.8
+    ],
+    "tmin_c": [
+     -7.0,
+     -6.3,
+     -3.5,
+     1.2,
+     5.7,
+     9.3,
+     10.8,
+     10.5,
+     6.5,
+     2.3,
+     -1.5,
+     -5.8
+    ],
+    "years": "1991–2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Zakopane"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "days": [
+    {
+     "title": "Arrivo e prima sera in piazza",
+     "art": "arrivo",
+     "base": "krakow",
+     "kind": "arrival",
+     "plan_b": "Se il volo tarda, niente paura: la piazza è aperta sempre e si può vedere anche la mattina dopo.",
+     "stops": [
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "15:00"
+      },
+      {
+       "block": "pl-rynek",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Un giorno a Cracovia, la sera in montagna",
+     "art": "castello",
+     "base": "zakopane",
+     "kind": "transfer",
+     "plan_b": "Se è un giorno di festa e la cattedrale è chiusa, si resta tra il colle e il cortile del castello. Chi vuole arrivare con la luce salta Santa Maria e prende il bus delle 14:55. Quello delle 18:20 è quasi l'ultimo: si prenota il posto. Se non parte nulla si dorme ancora a Cracovia e si va a Zakopane la mattina dopo.",
+     "stops": [
+      {
+       "block": "pl-porta-florian",
+       "at": "10:00"
+      },
+      {
+       "block": "pl-wawel-cattedrale",
+       "at": "12:30"
+      },
+      {
+       "block": "pl-santa-maria",
+       "at": "15:30"
+      },
+      {
+       "link": "pl-bus-zakopane",
+       "at": "18:20"
+      }
+     ]
+    },
+    {
+     "title": "Tra le porte di roccia della Kościeliska",
+     "art": "valle",
+     "base": "zakopane",
+     "over_limit": "È una giornata intera, anche se la strada è facile: 14 chilometri in tutto, tre ore a salire e due a scendere secondo il parco, più le soste. Chi è stanco si ferma prima e torna indietro: è la stessa strada.",
+     "plan_b": "Se piove, se c'è ghiaccio o se il parco avvisa di un pericolo, si resta in paese: il Centro del parco, in via Chałubińskiego 42a, ha una mostra gratis al coperto (dal lunedì al sabato, da prenotare su internet), poi il mercato e un caffè caldo. Se manca solo un ritorno sicuro, si va a piedi alla valle Strążyska, che si può rivedere con più calma.",
+     "stops": [
+      {
+       "link": "pl-taxi-koscieliska",
+       "at": "07:30"
+      },
+      {
+       "block": "pl-koscieliska",
+       "at": "08:00"
+      },
+      {
+       "link": "pl-taxi-koscieliska-ritorno",
+       "at": "14:15"
+      }
+     ]
+    },
+    {
+     "title": "La vecchia chiesa, i formaggi e il ritorno",
+     "art": "paese",
+     "base": "krakow",
+     "kind": "transfer",
+     "plan_b": "Se il bus è in ritardo o la strada è bloccata si prende la corsa dopo o il treno. Dopo c'è ancora una notte a Cracovia, così il volo non è a rischio.",
+     "keep": "È la notte di sicurezza prima del volo: con il maltempo o il traffico il bus può tardare.",
+     "stops": [
+      {
+       "block": "pl-chiesa-legno",
+       "at": "08:45"
+      },
+      {
+       "block": "pl-mercato",
+       "at": "09:30"
+      },
+      {
+       "link": "pl-bus-zakopane",
+       "at": "11:25",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Kazimierz, poi il volo",
+     "art": "kazimierz",
+     "base": null,
+     "kind": "departure",
+     "waiting": [
+      "pl-corpus-domini",
+      "pl-sinagoga-tempel"
+     ],
+     "stops": [
+      {
+       "block": "pl-szeroka",
+       "at": "09:30"
+      },
+      {
+       "block": "pl-plac-nowy",
+       "at": "10:45"
+      },
+      {
+       "link": "pl-treno-aeroporto",
+       "at": "13:00",
+       "back": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -209,6 +209,39 @@
       "a": 1,
       "x": "Sette metri, con 400 metri di vuoto sotto.",
       "block": "es-agulo-abrante"
+    },
+    {
+      "q": "Quante curve avrebbe la mulattiera di Taganana, secondo la tradizione?",
+      "o": [
+        "Una per ogni giorno dell'anno",
+        "Una per ogni abitante",
+        "Cento esatte"
+      ],
+      "a": 0,
+      "x": "Una per ogni giorno dell'anno. Per questo si chiama Las Vueltas, i giri.",
+      "block": "es-vueltas-taganana"
+    },
+    {
+      "q": "Da dove bevono gli alberi del bosco di Anaga, oltre che dalla pioggia?",
+      "o": [
+        "Dal mare",
+        "Dalla nebbia",
+        "Dai pozzi"
+      ],
+      "a": 1,
+      "x": "Dalla nebbia: passa tra le foglie e scende goccia dopo goccia.",
+      "block": "es-anaga-enigmi"
+    },
+    {
+      "q": "A che cosa somigliano le colonne bianche del faro di Punta del Hidalgo?",
+      "o": [
+        "Alle candele di una torta",
+        "Alle canne di un organo",
+        "Agli alberi di una nave"
+      ],
+      "a": 1,
+      "x": "Alle canne di un organo: è un faro bianco sulla costa di La Laguna.",
+      "block": "es-punta-hidalgo"
     }
   ],
   "facts": [

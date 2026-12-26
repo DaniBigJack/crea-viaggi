@@ -2,9 +2,25 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 26 December 2026, evening: two longer trips from Bucharest
+
+Asked by the count of the empty answers: low budget, no car, 10 to 14 days, all year. 119 answers without a trip before, 92 after; without a car 476 before, 358 after.
+
+| Route | Days | Nights | Cost per day (2 people) |
+|---|---|---|---|
+| `ro-bucarest-e-transilvania` | 11 | Bucharest, 4 Brasov, Sighisoara, 2 Sibiu, 2 Bucharest | 70 |
+| `ro-due-settimane-lente` | 14 | 2 Bucharest, 5 Brasov, Sighisoara, 3 Sibiu, 2 Bucharest | 70 |
+
+- **Two new places, both in Bucharest:** `ro-parlamento` (85 lei, at least 24 hours before by phone, passport or identity card: read on the official page cic.cdep.ro) and `ro-cismigiu`. Photos from Unsplash: both pages name the place, both pictures looked at. Not found: the days on which the palace closes for holidays, and the winter price of the skating.
+- **New draft, only the photo is missing: `ro-museo-villaggio`,** the open air museum. Price: 40 lei in a guide of 31 October 2026 and half of it, 20, in the news of January 2026; other pages still say 30. In January 2026 the houses were closed for works and only the outside could be seen. It is in `waiting` on three days. **Photos looked at and refused:** Unsplash 2Erq-z7PNTM, 5xDnO0z0zpU and xQsXvoC_sPE show such houses, but their pages name another museum (the one of the Romanian Peasant); vAXowLUVhMk says Bucharest and is the fortified church of Prejmer, near Brasov. Wikimedia answered 429 twice: look there another day, category "Village Museum, Bucharest".
+- **`ro-brukenthal` and `ro-cattedrale-ortodossa`:** the only photo of the cathedral on Unsplash is "Unsplash+". Still drafts.
+- **Trains read ride by ride** on orartren.ro (timetable of the operators from data.gov.ro, 22 December 2026 to 18 January 2027). It opens with the web reader. **One of our hours was old: the morning train to Sibiu leaves at 8:20 and arrives at 11:11, no longer 8:00 and 10:50.** Put right in `ro-treno-sibiu` and in `ro-tre-citta-sassoni`. The 13:40 and 15:49 from Brasov to Bucharest are right.
+- **New ride:** `ro-treno-bucarest-brasov`. Its price is the one of the other direction.
+- **Order of the days:** in the 11 days the train of day 2 leaves at 15:30. With 11:50 or 12:30 whoever lands at 1:30 or 2:00 in the night has no trip (`prova-voli.js`). The last full day is in Bucharest, as a reserve if snow stops the bus from Sibiu.
+
 ## Transylvania without a car (`transilvania`): two routes, online since 26 December 2026
 
-23 ready places with photo, 9 drafts, 13 rides, 2 routes with 3 variants, 23 book chapters, 26 quiz questions, 27 facts, 27 missions, 13 drawings of its own. Everything is `researched`. Reviewed again before publishing by the coordinating chat: every photo, the closing days, all the texts of routes, rides and warnings, the three variants on the screen; ASTRA, the Tampa cable car, Peles and the flights to Brasov searched once more, nothing against what we wrote. **The 8:00 train to Sibiu was not confirmed for the new timetable: the ride says so.**
+23 ready places with photo, 9 drafts, 13 rides, 2 routes with 3 variants, 23 book chapters, 26 quiz questions, 27 facts, 27 missions, 13 drawings of its own. Everything is `researched`. Reviewed again before publishing by the coordinating chat: every photo, the closing days, all the texts of routes, rides and warnings, the three variants on the screen; ASTRA, the Tampa cable car, Peles and the flights to Brasov searched once more, nothing against what we wrote. **The 8:00 train to Sibiu was not confirmed for the new timetable; it was read later the same day, see above.**
 
 | Route | Days | Months | Effort | Cost per day (1, 2, 4 people) |
 |---|---|---|---|---|
@@ -30,7 +46,7 @@ Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`
 
 | Weak or not verified | What we wrote |
 |---|---|
-| Train hours after 13 December 2026 (Brasov-Sibiu 8:00, Brasov-Bucharest 15:49, Brasov-Sinaia) | Hours of autumn 2026, or without a date. The text says to check |
+| Train hours after 18 January 2027 | The ones we read hold until that day. The text says to check |
 | Train prices | Prices of October 2026 plus 6.61%, the average rise of 13 December: our sum, said in the note |
 | Bus A1 of the airport | Timetable of September 2025, the last found |
 | Minibuses of Sibiu and Sighisoara | autogari.ro, May to November 2026. The price of the 13:45 from Sighisoara is unknown: we count 80 lei, the others cost 43 to 120 |
