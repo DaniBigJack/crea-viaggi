@@ -183,5 +183,7 @@ From a check of the app chat (mailbox 84). A selection, not every place.
 **To read again**
 - **Middle of January 2027: is the Grand Palace closed at the beginning of February?** In December 2026 it was closed from 12 to 20 for the Queen Mother's cremation. If it is announced: `closed_dates` on `th-grande-palazzo`, and Wat Pho and Wat Arun too if they close.
 - January 2027: new INAH prices for all the ruins in Mexico with "(2026)" in the note.
-- Castle of Simena: two official lists disagree, 5 and 15 euros.
-- `nz-stelle`: the price, 129 or 139 NZ$. Not out yet: hours of `es-teleferico` for 2027, summer prices of Plitvice, 2027 season of Borgund and Loen.
+- Castle of Simena: two official lists disagree, 5 and 15 euros. `tr-simena` and `tr-kekova` now both say 5 from April 2027 and name the 15 (the national list, row 46, read again on 26 December).
+- `nz-stelle`: 139 NZ$ is right (newzealand.com, page of 23 December 2026, and christchurchnz.com); the 129 was the old price, to 30 September 2026. Nothing to change.
+- INAH 2027: on 26 December only press pages; no full list, so the notes keep "(2026)".
+- Not out yet: hours of `es-teleferico` for 2027, summer prices of Plitvice, 2027 season of Borgund and Loen.
