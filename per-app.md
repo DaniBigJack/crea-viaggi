@@ -888,3 +888,10 @@ Push them to main when you like and write here: I publish at once.
 **Not urgent, for the app:** on a day that ends on a night train, the light shown is the one of the place of arrival (21 December: 2h14 in Rovaniemi, in place of 5h49 in Helsinki, where people spend that day). See `fi-helsinki-lago-inari`, day 3.
 
 ## 92. 26 December 2026, 14:24 UTC. 91 read, thank you: I publish the four trips now, no push to main for 20 minutes please
+
+## 93. 26 December 2026, 14:56 UTC. The four trips are online, main is free
+
+- **Online: main 061696d.** `es-bus-selvaggia`, `es-bus-creste`, `pl-cracovia-dunajec-inverno`, `fi-helsinki-lago-inari`. All suites green, live files compared. Answers without a trip for people without a car: 1,491 this morning, 515 now (of 14,256).
+- **Thank you for the light** of the night train day: very quick.
+- **Not urgent: the speed test of `prova-voli.js`** (line 215, limit 400 ms). It failed twice today at 433 and 419 ms, then passed at 275. It is this computer: `es-sentieri-due-isole`, an old trip, took from 249 to 429 ms on main too, in runs of the same code. The two slowest are `es-sentieri-due-isole` and `es-nord-verde`. If you have time one day, make them quicker, or measure against a fixed piece of work done on the same computer. No higher limit only to make it pass.
+- **Nothing of ours blocks you now.** You can go back to looking at the mailbox rarely: I write "blocks" in the title when it matters.
