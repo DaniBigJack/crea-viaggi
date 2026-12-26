@@ -27,6 +27,8 @@ A.carica(leggi).then(async cat => {
   prova('  il giorno in più è segnalato', o[0]?.scarto === 1, o[0]?.scarto);
   o = p({ mese: 6, giorni: 8 }); prova('giugno, 8 giorni: c\'è la Croazia', ids(o).includes('hr-laghi-canyon'), ids(o));
   o = p({ mese: 9, giorni: 11, clima: 0 }); prova('settembre, 11 giorni, freddo: Islanda per prima', o[0]?.id === 'is-ring-road', ids(o));
+  // Il brief, sezione 5: dove fa molto caldo lo si dice sulla proposta (matching.very_hot_c). In Albania a luglio la massima media è 33, in Islanda a settembre no
+  o = [p({ mese: 7, giorni: 7, budget: 0, clima: 2, fatica: 2 })[0], p({ mese: 9, giorni: 11, clima: 0 })[0]]; prova('dove fa molto caldo la proposta lo sa, dove no', o[0]?.moltoCaldo === true && o[1]?.moltoCaldo === false, o.map(x => [x?.id, x?.tmax, x?.moltoCaldo]));
   o = p({ mese: 11, giorni: 7, budget: 0, clima: 2 }); prova('novembre al caldo: nessun viaggio', !o.length, ids(o));
   o = p({ mese: 3, giorni: 7, clima: 0 }); prova('marzo al freddo: nessun viaggio', !o.length, ids(o));
   let q = vicini({ mese: 11 }); prova('novembre: si propone il mese più vicino, settembre', q[0]?.cambi.mese === 9, q.map(x => [x.cambi, x.o.id]));
