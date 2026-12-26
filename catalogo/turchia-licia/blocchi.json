@@ -225,7 +225,7 @@
       "cost_note": "475 lire a dicembre 2026 per gli stranieri, circa 8,50 €. Il prezzo sale ogni anno.",
       "optional": false,
       "weather": false,
-      "open": "any",
+      "open": "dark",
       "warning": "Il sentiero è di pietre, ripido e senza luci: la sera serve una torcia a testa e scarpe chiuse. Alle fiamme non c'è acqua: si riempie la borraccia alla biglietteria. Ci si va in gruppo, mai da soli al buio.",
       "walk": {
         "km": 6,
