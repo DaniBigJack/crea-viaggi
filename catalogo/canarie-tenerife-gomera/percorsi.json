@@ -1526,6 +1526,121 @@
           ]
         }
       ]
+    },
+    {
+      "id": "es-bus-anaga",
+      "name": "La Laguna e i monti di Anaga, senza auto",
+      "text": "Cinque giorni con una casa sola, La Laguna, e le montagne più antiche di Tenerife davanti alla porta. Un giorno si cammina sulla mulattiera di Taganana, tra il bosco e le vigne; una mattina si gira nella foresta di alloro, dentro la nebbia. In mezzo, la città antica e l'oceano di Punta del Hidalgo. Gli autobus in montagna sono pochi: ogni giorno dice quale prendere.",
+      "photo": "anaga-enigmi",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "climate": {
+        "base": "la-laguna",
+        "tmax_c": [
+          16,
+          17,
+          18,
+          18,
+          20,
+          22,
+          25,
+          26,
+          25,
+          22,
+          20,
+          17
+        ],
+        "tmin_c": [
+          10,
+          10,
+          11,
+          11,
+          12,
+          14,
+          16,
+          17,
+          16,
+          15,
+          13,
+          12
+        ],
+        "years": "1981–2010",
+        "sources": [
+          "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C447A&k=coo"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "days": [
+        {
+          "title": "Arrivo a La Laguna",
+          "art": "arrivo",
+          "base": "la-laguna",
+          "kind": "arrival",
+          "stops": [
+            { "link": "es-bus-aeroporto-laguna", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "La città antica, poi le piscine di mare",
+          "art": "balconi",
+          "base": "la-laguna",
+          "swappable": [],
+          "stops": [
+            { "block": "es-la-laguna", "at": "10:00" },
+            { "link": "es-bus-laguna-hidalgo", "at": "14:30" },
+            { "block": "es-punta-hidalgo", "at": "15:15" },
+            { "link": "es-bus-laguna-hidalgo", "at": "18:20", "back": true }
+          ]
+        },
+        {
+          "title": "La mulattiera delle mille curve",
+          "art": "laurisilva",
+          "base": "la-laguna",
+          "plan_b": "Con pioggia, vento, caldo forte, sassi caduti o alto rischio di incendio non si cammina: si va a Taganana con la 946 da Santa Cruz, se la strada è aperta, oppure si resta a La Laguna. Se domani è più bello, si scambiano i giorni.",
+          "stops": [
+            { "link": "es-bus-laguna-cumbre", "at": "10:00" },
+            { "block": "es-vueltas-taganana", "at": "11:30" },
+            { "link": "es-bus-taganana-laguna", "at": "15:35" }
+          ]
+        },
+        {
+          "title": "Una mattina nel bosco degli enigmi",
+          "art": "laurisilva",
+          "base": "la-laguna",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere, e la navetta può fermarsi: si resta tra i palazzi di La Laguna, e il pomeriggio si può scendere a Santa Cruz con la linea 15.",
+          "stops": [
+            { "link": "es-bus-laguna-anaga", "at": "08:25" },
+            { "block": "es-anaga-enigmi", "at": "09:10" },
+            { "link": "es-bus-anaga-laguna", "at": "11:55" }
+          ]
+        },
+        {
+          "title": "Ultimo mattino, poi il volo",
+          "art": "arrivo",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            { "link": "es-bus-aeroporto-laguna", "at": "10:30", "back": true }
+          ]
+        }
+      ]
     }
   ]
 }

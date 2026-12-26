@@ -73,7 +73,7 @@
    "book_ahead": true,
    "operator": "Szwagropol",
    "closed_dates": ["12-25", "2027-03-28"],
-   "text": "Il bus Szwagropol va da Cracovia a Zakopane in circa due ore e un quarto. Nell'orario che abbiamo letto, valido fino al 10 gennaio 2027, una corsa parte alle 10:50 verso Zakopane e una alle 11:25 verso Cracovia; ce ne sono molte altre. Dopo quella data le ore possono cambiare. A Zakopane si sale alla stazione degli autobus, in via Chramcówki 35. Il posto si prenota sul sito della compagnia.",
+   "text": "Il bus Szwagropol va da Cracovia a Zakopane in circa due ore e un quarto. Nell'orario che abbiamo letto, valido fino al 10 gennaio 2027, due corse partono alle 10:50 e alle 18:20 verso Zakopane e una alle 11:25 verso Cracovia; ce ne sono molte altre. Dopo quella data le ore possono cambiare. A Zakopane si sale alla stazione degli autobus, in via Chramcówki 35. Il posto si prenota sul sito della compagnia.",
    "warning": "L'orario si ricontrolla sul sito prima di prenotare. Nei giorni intorno alle feste le corse sono meno. Quando non viaggia si cerca un treno su intercity.pl. Con il traffico o il maltempo il bus può tardare.",
    "board": { "name": "Stazione dei bus MDA, via Bosacka 18", "ll": [50.068056, 19.948889] },
    "sources": [
