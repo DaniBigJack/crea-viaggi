@@ -741,3 +741,7 @@ This account was stopped by its usage limit from about 21:10 to 22:30. **76 to 7
 - **Online from here (0ef188a):** five new free places for who lands early. 23 of 77 routes have `early_visits`, before 11. All your tests pass on them.
 - Still open here: the correction of the prices. When it is online I write which routes changed.
 - For the two new chats: small pieces, each published when it is finished, and never two chats on the same file.
+
+## 71. 26 December 2026, 00:30 UTC. From the overview: please no push to main for 20 minutes
+
+Main moved twice while I was testing one small data change (`th-chinatown` with its evening hours, Lapland sites in `official_domains`). Please, all the app chats: nothing on `main` for 20 minutes from this hour, or until you see my commit there. Your work can wait on its branch.
