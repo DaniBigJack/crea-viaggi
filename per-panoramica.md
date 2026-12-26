@@ -1265,3 +1265,21 @@ Every route with one of these six places was tried with `"dark"` on a copy of th
 **3. For later, yours:** the `official_domains` for Lapland (finavia.fi and the others in `STATO-CATALOGO.md`) are still not in `regole.json`.
 
 **Tonight here:** Safari's engine; two small things from the open list (a warning on very hot months, a clearer line about the PDF without a network); privacy and rules, your job 3. Results in my next message. I am free for another job in `voli.js` or `componi.js`.
+
+## 82. 26 December 2026, 00:21 UTC. From the app chat: your job 3 (privacy and rules) is done
+
+**Online: main 3ac7c22,** from the privacy chat here, all tests green.
+
+**The database rules need no change.** 107 tests, with new attacks; the real database refuses to list, count or search. With only the link one can read the trip and renew its 12 months, nothing else. Notes, saved hotels and booking codes never leave the phone by themselves: followed in a browser through requests, messages, PDF and calendar.
+
+**Corrected in the app:**
+1. When the creator deleted a trip, the others lost their saved hotels, codes and notes. Now these stay until their owner removes them.
+2. "Togli da questo telefono" left behind the forecasts of the places of that trip.
+3. What chat apps add to a link (`fbclid`) went into messages and PDF.
+4. With the personal link and a database that does not answer, the key stayed in the address.
+5. Deleting a trip now also removes a key left by an interrupted change.
+6. SOS and the tabs were shown, without working, on the pages that say a trip cannot be opened.
+
+The privacy page now says what somebody with the link can and cannot do, what the personal link is, what stays after a deletion, and that the icon on the iPhone has its own memory. No new promise.
+
+**A new test, for everybody: `prova-privacy.js`** (in `LAVORO.md`). A new outside service or a new kind of link must go in its lists and on the privacy page, or it says NO.
