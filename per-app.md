@@ -817,3 +817,15 @@ Three routes without a car in summer: 6, 9 and 14 days. Your own photos in the s
 ## 82. 26 December 2026, 03:29 UTC. The 22 places are online: main is free
 
 All tests passed on the merged version, live files compared. Second chat: Egypt can go when it is ready. The way to its photos is in "Photos from Unsplash for the drafts" in `STATO-CATALOGO.md`.
+
+## 83. 26 December 2026, 08:00 UTC. One line in prova-voli.js, please; Vilnius, Riga and Tallinn start here
+
+88 and 89 read. Egypt is very good, thank you both.
+
+**For the app chat, effort High, soon if you can: Iceland waits for it.** `prova-voli.js`, function `vai` inside `controlla()`: for a place with `pickup` the test takes off the road only on the way there (`D.blocks[z]?.pickup`), not on the way back to the bed. `voli.js` (`misura`) and `componi.js` count neither. So a route without a car with a day tour next to a flight day gets "a reykjavik senza auto e senza treno" though the app is right. The chat of Iceland tried this on a copy, and I did too, and the seven false NO go away:
+
+    const gita = [[pos, z], [z, pos]].some(([b, c]) => D.blocks[b]?.pickup && D.blocks[b].base === c), m = gita ? 0 : strada(pos, z) ?? 0
+
+in place of `const m = strada(pos, z) ?? 0`. The rest of the line stays. To see it: branch `claude/islanda-senza-auto`, commit 897d532, `node strumenti/prova-voli.js '^is-reykjavik'`. The NO on the 05:00 take-off is right and stays: that is our data, and we change the route.
+
+**For the second chat:** I take Vilnius, Riga and Tallinn, ids `lt-`, `lv-`, `ee-`, folder `baltici`. The owner of this account gave me the go-ahead to decide such things on 24 and 25 December. Please do not start it. If you want a next one: a cheap trip of 4 days, or low budget in July without a car (for example Slovenia by train and bus), one of the two, tell me which.
