@@ -220,6 +220,39 @@
    "a": 1,
    "x": "D'inverno può far salire la temperatura anche oltre i dieci gradi.",
    "block": null
+  },
+  {
+   "q": "Quante curve strette fa il Dunajec nella gola?",
+   "o": [
+    "Tre",
+    "Sette",
+    "Venti"
+   ],
+   "a": 1,
+   "x": "Sette, tra pareti alte fino a trecento metri.",
+   "block": "pl-zattere-dunajec"
+  },
+  {
+   "q": "Chi sono i flisacy?",
+   "o": [
+    "I barcaioli delle zattere",
+    "I pastori dei Tatra",
+    "I guardiani della miniera"
+   ],
+   "a": 0,
+   "x": "Guidano le zattere di legno lungo il Dunajec.",
+   "block": "pl-zattere-dunajec"
+  },
+  {
+   "q": "Perché la gente andava a Szczawnica nell'Ottocento?",
+   "o": [
+    "Per il sale",
+    "Per le acque minerali",
+    "Per il mercato dei cavalli"
+   ],
+   "a": 1,
+   "x": "Le sorgenti ne fecero una località di cura.",
+   "block": "pl-szczawnica"
   }
  ],
  "facts": [
@@ -310,6 +343,18 @@
   {
    "block": "pl-mercato",
    "text": "Se il nome sul cartello è «scypek» o «łoscypek», non è il formaggio originale."
+  },
+  {
+   "block": "pl-zattere-dunajec",
+   "text": "Tra Kąty e Szczawnica la zattera percorre diciotto chilometri di fiume."
+  },
+  {
+   "block": "pl-riva-dunajec",
+   "text": "La Droga Pienińska fu pensata per i veicoli: oggi è di chi va a piedi e in bicicletta."
+  },
+  {
+   "block": "pl-szczawnica",
+   "text": "Nel 1909 le terme passarono al conte Adam Stadnicki; nel 1948 le prese lo Stato."
   }
  ],
  "missions": [
@@ -396,6 +441,18 @@
   {
    "block": null,
    "team": "L'ultima foto prima del volo, nella stessa posa della prima."
+  },
+  {
+   "block": "pl-zattere-dunajec",
+   "solo": "Conta le curve ad alta voce: alla settima, fai una foto a chi hai accanto."
+  },
+  {
+   "block": "pl-riva-dunajec",
+   "solo": "Saluta con la mano una zattera che passa e guarda chi risponde."
+  },
+  {
+   "block": "pl-szczawnica",
+   "solo": "Assaggia un'acqua minerale e descrivi il sapore con tre parole."
   }
  ],
  "bingo": [
@@ -418,6 +475,17 @@
    ]
   },
   "Un tetto a punta",
+  {
+   "text": "Una barca o una zattera sul fiume",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
   "Un trombettiere sulla torre",
   "Un drago",
   "Una ciambella di pane, l'obwarzanek",

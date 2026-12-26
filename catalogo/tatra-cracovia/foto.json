@@ -224,6 +224,30 @@
    "url": "https://unsplash.com/photos/OaIrMqGKOkY",
    "w": 1024,
    "h": 679
+  },
+  "zattere": {
+   "author": "Katarzyna Pe",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/sSXIUZp5Mwo",
+   "w": 1024,
+   "h": 1391
+  },
+  "szczawnica": {
+   "author": "Daniel",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/Yl8eqrlNfAk",
+   "w": 1024,
+   "h": 683
+  },
+  "riva-dunajec": {
+   "author": "Daniel",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/tZxKESGgiJI",
+   "w": 1024,
+   "h": 1536
   }
  }
 }

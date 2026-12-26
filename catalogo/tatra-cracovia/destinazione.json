@@ -31,7 +31,8 @@
   "paese": "Paese",
   "legno": "Case di legno",
   "montagna": "Montagna",
-  "museo": "Musei"
+  "museo": "Musei",
+  "dunajec": "Gola del Dunajec"
  },
  "counters": [
   [
@@ -74,6 +75,12 @@
    "Wieliczka",
    49.98337,
    20.05612,
+   "c"
+  ],
+  [
+   "Szczawnica",
+   49.42528,
+   20.4825,
    "c"
   ]
  ],
@@ -170,6 +177,42 @@
      "https://sienkiewiczowka.pl/",
      "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
      "https://en.wikivoyage.org/wiki/Zakopane"
+    ],
+    "checked_at": "2026-12-26"
+   }
+  },
+  {
+   "id": "szczawnica",
+   "name": "Szczawnica",
+   "ll": [
+    49.42528,
+    20.4825
+   ],
+   "sleep": {
+    "area": "In centro, lungo via Główna o vicino a piazza Dietl",
+    "why": "Il paese è piccolo: da qui si va a piedi alle fermate dei bus, alla seggiovia Palenica, da dove parte il bus per le zattere, e alla strada lungo il fiume.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Szczawnica, Polonia",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Szczawnica",
+     "https://www.willa-komancza.pl/",
+     "https://aleksandrowka.eu/noclegi-szczawnica"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bed": {
+    "eur": [
+     54,
+     61
+    ],
+    "sources": [
+     "https://www.willa-komancza.pl/",
+     "https://aleksandrowka.eu/noclegi-szczawnica"
     ],
     "checked_at": "2026-12-26"
    }
@@ -491,6 +534,16 @@
      9
     ]
    }
+  ],
+  [
+   "zattera",
+   "Giacca a vento, cappello e crema da sole",
+   "Sulla zattera si sta seduti all'aperto per più di due ore",
+   {
+    "blocks": [
+     "pl-zattere-dunajec"
+    ]
+   }
   ]
  ],
  "good_to_know": [
@@ -684,6 +737,34 @@
     12
    ],
    "text": "La domenica quasi tutti i negozi sono chiusi: acqua e spesa si comprano il sabato. I musei hanno di solito un giorno di chiusura alla settimana."
+  },
+  {
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "blocks": [
+    "pl-zattere-dunajec"
+   ],
+   "text": "Le zattere del Dunajec non partono con l'acqua alta o con un tempo molto brutto. Non viaggiano nel giorno del Corpus Domini, che nel 2027 è il 27 maggio. La mattina si chiama il numero dei barcaioli, +48 18 262 97 21, prima di prendere il bus."
+  },
+  {
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "blocks": [
+    "pl-riva-dunajec"
+   ],
+   "text": "La strada lungo il Dunajec passa in Slovacchia senza controlli fissi, ma un documento valido si porta sempre. Nel tratto polacco i cani non entrano."
   }
  ],
  "phrases": [
