@@ -88,6 +88,10 @@
       {
        "link": "th-treno-hua-hin",
        "at": "14:15",
+       "at_before": [
+        "2027-03-15",
+        "14:36"
+       ],
        "back": true
       },
       {
@@ -212,7 +216,11 @@
      "stops": [
       {
        "link": "th-treno-kanchanaburi",
-       "at": "07:45"
+       "at": "07:55",
+       "at_before": [
+        "2027-03-15",
+        "07:45"
+       ]
       },
       {
        "block": "th-ponte-kwai",
@@ -231,15 +239,27 @@
      "stops": [
       {
        "link": "th-treno-nam-tok",
-       "at": "10:32"
+       "at": "10:46",
+       "at_before": [
+        "2027-03-15",
+        "10:32"
+       ]
       },
       {
        "block": "th-ferrovia-nam-tok",
-       "at": "12:10"
+       "at": "12:30",
+       "at_before": [
+        "2027-03-15",
+        "12:10"
+       ]
       },
       {
        "link": "th-treno-nam-tok",
-       "at": "13:00",
+       "at": "13:30",
+       "at_before": [
+        "2027-03-15",
+        "13:00"
+       ],
        "back": true
       }
      ],
@@ -256,7 +276,11 @@
      "stops": [
       {
        "link": "th-treno-kanchanaburi",
-       "at": "14:43",
+       "at": "15:13",
+       "at_before": [
+        "2027-03-15",
+        "14:43"
+       ],
        "back": true
       },
       {
@@ -436,7 +460,11 @@
      "stops": [
       {
        "link": "th-treno-bus-sukhothai",
-       "at": "07:56"
+       "at": "07:56",
+       "at_before": [
+        "2027-03-15",
+        "08:23"
+       ]
       }
      ],
      "plan_b": "Se si perde questo treno ne passa uno più lento poco dopo, alle 8:38 (alle 8:59 dal 15 marzo 2027): arriva verso le 14. Se l'autobus è pieno si prende il minivan o un taxi."
@@ -628,7 +656,11 @@
       },
       {
        "link": "th-notte-bangkok-surat",
-       "at": "19:30"
+       "at": "19:30",
+       "at_before": [
+        "2027-03-15",
+        "19:50"
+       ]
       }
      ],
      "plan_b": "Le valigie restano in albergo fino al pomeriggio: verso le 17:30 si va alla stazione nuova, che è a circa 50 minuti. Se le cuccette sono finite ci sono altri treni alle 18:50 e dopo le 20.",
@@ -745,7 +777,11 @@
       },
       {
        "link": "th-notte-surat-bangkok",
-       "at": "19:29"
+       "at": "19:29",
+       "at_before": [
+        "2027-03-15",
+        "19:31"
+       ]
       }
      ],
      "plan_b": "Se il traghetto o la strada fanno perdere il treno, ce n'è un altro dopo le 20: si chiede in stazione di cambiare il biglietto.",
@@ -863,7 +899,11 @@
      "stops": [
       {
        "link": "th-treno-bus-sukhothai",
-       "at": "07:56"
+       "at": "07:56",
+       "at_before": [
+        "2027-03-15",
+        "08:23"
+       ]
       }
      ],
      "plan_b": "Se si perde questo treno ne passa uno più lento poco dopo, alle 8:38 (alle 8:59 dal 15 marzo 2027): arriva verso le 14. Se l'autobus è pieno si prende il minivan o un taxi.",

@@ -272,10 +272,7 @@
       "cost_eur": 0,
       "optional": false,
       "weather": true,
-      "open": [
-        "20:00",
-        "23:00"
-      ],
+      "open": "dark",
       "warning": "Si resta a riva: sul ghiaccio non si va da soli, anche se ci sono impronte. Con freddo forte si esce per pochi minuti, vicino all'alloggio.",
       "text": "Lo chiamano il mare dei sami: è il terzo lago della Finlandia e ha 3.318 isole. Una di queste, Ukonsaari, è un luogo sacro. Di sera, dalla riva del villaggio, quasi non ci sono luci, e il cielo si apre su tutto il lago. Se la notte è serena può comparire l'aurora, ma nessuno la può promettere.",
       "photo": "lago-inari",
