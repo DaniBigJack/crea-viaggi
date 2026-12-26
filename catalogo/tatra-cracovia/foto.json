@@ -208,6 +208,22 @@
    "url": "https://www.flickr.com/photos/krokzahoryzontblog/52158598110",
    "w": 1024,
    "h": 683
+  },
+  "grotta-drago": {
+   "author": "Wojciech Wyszkowski",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/Fv8cCi9Vbe4",
+   "w": 1024,
+   "h": 1000
+  },
+  "gubalowka": {
+   "author": "Margarita Marushevska",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/OaIrMqGKOkY",
+   "w": 1024,
+   "h": 679
   }
  }
 }

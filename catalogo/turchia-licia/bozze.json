@@ -90,50 +90,6 @@
         "https://www.fethiyetours.com/best-of-fethiye/tuesday-market/"
       ],
       "checked_at": "2026-12-25"
-    },
-    {
-      "id": "tr-cammino-kabak",
-      "destination": "turchia-licia",
-      "base": "fethiye",
-      "name": "La Via Licia da Faralya a Kabak",
-      "category": "cammino",
-      "ll": [
-        36.4615,
-        29.1274
-      ],
-      "months": [
-        4,
-        5,
-        6,
-        9,
-        10,
-        11
-      ],
-      "duration_h": 4.5,
-      "difficulty": 3,
-      "wild": 4,
-      "cost_eur": 0,
-      "optional": false,
-      "weather": true,
-      "open": [
-        "08:00",
-        "10:00"
-      ],
-      "warning": "Almeno tre litri d'acqua a testa, mai nelle ore calde. Con pioggia forte, nebbia o temporali non si parte. Nella stagione degli incendi un tratto può chiudere: si chiede prima. In alcuni punti il telefono non prende. Emergenze: 112.",
-      "walk": {
-        "km": 6,
-        "up_m": 340,
-        "hours": 4
-      },
-      "text": "Mezza giornata sulla Via Licia, il lungo sentiero segnato di questa costa. Si sale piano nel bosco sul fianco del Babadağ, con il mare a destra, fino a 650 metri, e poi si scende verso la valle di Kabak e la sua spiaggia. I segni sul sentiero erano in ottimo stato nella primavera del 2026. Si parte presto, con molta acqua.",
-      "level": "researched",
-      "sources": [
-        "https://lycian-way.com/sections/",
-        "https://lycian-way.com/safety/",
-        "https://lycian-way.com/plan/",
-        "https://lycian-way.com/transport/place/fethiye/"
-      ],
-      "checked_at": "2026-12-25"
     }
   ]
 }

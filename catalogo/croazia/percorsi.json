@@ -115,6 +115,7 @@
         "sources": ["https://en.wikipedia.org/wiki/Zagreb"],
         "checked_at": "2026-12-25"
       },
+      "early_visits": ["hr-tkalciceva"],
       "days": [
         {
           "title": "Arrivo a Zagabria",

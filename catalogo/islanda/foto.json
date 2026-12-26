@@ -296,6 +296,78 @@
       "url": "https://www.flickr.com/photos/navin75/23384960555",
       "w": 1024,
       "h": 683
+    },
+    "glymur": {
+      "author": "Save For Later Photo",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/u4YrBhZhjno",
+      "w": 1024,
+      "h": 683
+    },
+    "gerduberg": {
+      "author": "Tamara Bitter",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/kcxXhOdLfZ8",
+      "w": 1024,
+      "h": 767
+    },
+    "ytri-tunga": {
+      "author": "Joseph Corl",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/AXH9yevtLFY",
+      "w": 1024,
+      "h": 683
+    },
+    "londrangar": {
+      "author": "Tanner Crockett",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/n47Ql1HuunE",
+      "w": 1024,
+      "h": 768
+    },
+    "studlagil": {
+      "author": "Freysteinn G. Jonsson",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/_IwFC4ambUU",
+      "w": 1024,
+      "h": 683
+    },
+    "kvernufoss": {
+      "author": "Adrien Milcent",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/n3bHMAPh6c4",
+      "w": 1024,
+      "h": 683
+    },
+    "kalfshamarsvik": {
+      "author": "Sigurdur Fjalar Jonsson",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/M1KX1120bl0",
+      "w": 1024,
+      "h": 683
+    },
+    "hjalparfoss": {
+      "author": "Freysteinn G. Jonsson",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/VuCvPTuyMjg",
+      "w": 1024,
+      "h": 768
+    },
+    "asbyrgi": {
+      "author": "Miha Rekar",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/Y-4P5rAcURk",
+      "w": 1024,
+      "h": 1000
     }
   }
 }

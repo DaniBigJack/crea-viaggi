@@ -200,6 +200,14 @@
       "url": "https://unsplash.com/photos/Btmbr2ibiQs",
       "w": 1024,
       "h": 768
+    },
+    "cammino-kabak": {
+      "author": "Alev Takil",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/JDfo4MFHvqY",
+      "w": 1024,
+      "h": 1000
     }
   }
 }

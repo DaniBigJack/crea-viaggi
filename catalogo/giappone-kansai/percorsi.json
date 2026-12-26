@@ -20,6 +20,7 @@
       "airport": "KIX",
       "budget_day_eur": null,
       "budget_note": "Costo al giorno da calcolare con preventivi veri per treni e alberghi.",
+      "early_visits": ["jp-honganji"],
       "days": [
         {
           "title": "Arrivo e treno per Kyoto",
@@ -622,6 +623,7 @@
       "airport": "KIX",
       "budget_day_eur": null,
       "budget_note": "Costo al giorno da calcolare con preventivi veri per treni e alberghi.",
+      "early_visits": ["jp-nakanoshima"],
       "days": [
         {
           "title": "Arrivo a Osaka",

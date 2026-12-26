@@ -1315,6 +1315,51 @@
         "https://www.fjordnorway.com/en/see-and-do/old-stavanger"
       ],
       "checked_at": "2026-12-25"
+    },
+    {
+      "id": "no-bergenhus",
+      "destination": "norvegia-occidentale",
+      "base": "bergen",
+      "name": "La fortezza di Bergenhus",
+      "category": "storia",
+      "ll": [
+        60.4001,
+        5.3181
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "open": [
+        "06:30",
+        "22:00"
+      ],
+      "car_free": true,
+      "warning": "Le mura non hanno protezioni: i bambini vanno tenuti vicini. Il recinto chiude alle 23.",
+      "text": "Subito dopo Bryggen, una delle fortezze più antiche e meglio conservate della Norvegia. Fu casa di re e di vescovi, poi una fortezza militare. Nel recinto si passeggia gratis; le sale dentro gli edifici hanno orari e biglietti loro.",
+      "photo": "bergenhus",
+      "art": "arrivo",
+      "level": "researched",
+      "sources": [
+        "https://www.fjordnorway.com/en/see-and-do/bergenhus-fortress"
+      ],
+      "checked_at": "2026-12-25"
     }
   ]
 }
