@@ -21,6 +21,7 @@ function Test-Int($v, $a, $b) { (($v -is [int]) -or ($v -is [long])) -and ($v -g
 function Test-Word($v, $words) { ($v -is [string]) -and ($words -ccontains $v) }
 function Get-Clock($v) { $t = [regex]::Match([string]$v, '^([01]\d|2[0-3]):([0-5]\d)$'); if ($t.Success) { [int]$t.Groups[1].Value * 60 + [int]$t.Groups[2].Value } }   # minutes of the day, nothing if it is not a time
 function Get-Late($v) { $t = [regex]::Match([string]$v, '^([01]\d|2[0-6]):([0-5]\d)$'); if ($t.Success) { [int]$t.Groups[1].Value * 60 + [int]$t.Groups[2].Value } }   # the same for a last ride: 24:35 is 35 minutes after midnight
+function Get-Hour($m) { '{0:d2}:{1:d2}' -f [int][math]::Floor($m / 60.0), [int]($m % 60) }   # 485 = 08:05
 function Get-Keys($o) { if ($null -eq $o) { @() } else { @($o.PSObject.Properties | ForEach-Object { $_.Name }) } }
 
 function Read-Json($path, $where) {
@@ -266,6 +267,45 @@ function Test-Closed($w, $b) {
   }
 }
 
+# --- when it is dark: the same calculation as sole() in voli.js, with the sun 12 degrees below the horizon (NOTTE) and nothing after 23:30 (MEZZANOTTE). If one changes, the other must change too ---
+$darkSun = -12; $darkLast = 23 * 60 + 30
+# Windows PowerShell 5.1 knows only the names of Windows. A zone that is not here: a note says that the dark was not checked
+$winZones = @{ 'Europe/Tirane' = 'Central Europe'; 'Atlantic/Canary' = 'GMT'; 'America/Costa_Rica' = 'Central America'; 'Europe/Athens' = 'GTB'; 'Europe/Zagreb' = 'Central European'; 'Asia/Tokyo' = 'Tokyo'; 'Atlantic/Reykjavik' = 'Greenwich'; 'Europe/Helsinki' = 'FLE'; 'Africa/Casablanca' = 'Morocco'; 'America/Cancun' = 'Eastern Standard Time (Mexico)'
+  'America/Merida' = 'Central Standard Time (Mexico)'; 'Europe/Oslo' = 'W. Europe'; 'Europe/Rome' = 'W. Europe'; 'Pacific/Auckland' = 'New Zealand'; 'Europe/Warsaw' = 'Central European'; 'Asia/Bangkok' = 'SE Asia'; 'Europe/Istanbul' = 'Turkey' }
+function Find-Zone($name) {
+  $win = $winZones[[string]$name]; if ($win -and ($win -notmatch 'Standard Time')) { $win += ' Standard Time' }
+  foreach ($x in $name, $win) { if ($x) { try { return [TimeZoneInfo]::FindSystemTimeZoneById($x) } catch { } } }
+}
+function Get-Dark($ll, $day, $zone, $utc) {   # minutes of the day when it gets dark, or infinity
+  $r = [math]::PI / 180; $n = ($day - [datetime]'1970-01-01').Days + 0.5 + 2440587.5 - 2451545 + 0.0008; $j = $n - $ll[1] / 360
+  $m = (357.5291 + 0.98560028 * $j) % 360; $c = 1.9148 * [math]::Sin($m * $r) + 0.02 * [math]::Sin(2 * $m * $r) + 0.0003 * [math]::Sin(3 * $m * $r); $l = ($m + $c + 282.9372) % 360
+  $noon = 2451545 + $j + 0.0053 * [math]::Sin($m * $r) - 0.0069 * [math]::Sin(2 * $l * $r); $sd = [math]::Sin($l * $r) * [math]::Sin(23.4397 * $r)
+  $cos = ([math]::Sin($darkSun * $r) - [math]::Sin($ll[0] * $r) * $sd) / ([math]::Cos($ll[0] * $r) * [math]::Cos([math]::Asin($sd)))
+  if ($cos -lt -1) { return [double]::PositiveInfinity }
+  $h = if ($null -ne $utc) { $utc } else { $zone.GetUtcOffset([datetime]::SpecifyKind($day.AddHours(12), 'Utc')).TotalHours }
+  $x = ($noon + $(if ($cos -gt 1) { 0 } else { [math]::Acos($cos) / $r / 360 }) - 2440587.5 - ($day - [datetime]'1970-01-01').Days) * 1440 + $h * 60
+  if ($x -gt $darkLast) { [double]::PositiveInfinity } else { [math]::Ceiling($x / 5 - 1e-6) * 5 }
+}
+function Get-DarkMonth($b, $mo) {   # the earliest and the latest hour of that month (next year), at that place. Infinity = on some days it comes too late, or never. Nothing = it cannot be calculated
+  $k = "$($b.id) $mo"
+  if (-not $ctx.dark.ContainsKey($k)) {
+    $ctx.dark[$k] = $null; $ll = @($b.ll | Where-Object { Test-Num $_ }); $base = @($d.bases | Where-Object { $_.id -ceq $b.base })[0]
+    $utc = if ($null -eq $base.timezone) { $d.utc_h }; $zone = Find-Zone $(if ($null -ne $base.timezone) { $base.timezone } else { $d.timezone })
+    if ($ll.Count -eq 2 -and (($null -ne $utc) -or $zone)) {
+      $day = New-Object datetime ($now.Year + 1), $mo, 1
+      $x = @(while ($day.Month -eq $mo) { Get-Dark $ll $day $zone $utc; $day = $day.AddDays(1) }) | Measure-Object -Minimum -Maximum
+      $ctx.dark[$k] = @($x.Minimum, $x.Maximum)
+    }
+  }
+  if ($null -ne $ctx.dark[$k]) { , $ctx.dark[$k] }
+}
+function Test-Dark($w, $b) {
+  $m = @($b.months | Where-Object { Test-Int $_ 1 12 }); $late = @(); $gap = $false
+  foreach ($mo in $m) { $x = Get-DarkMonth $b $mo; if ($null -eq $x) { $gap = $true } elseif ([double]::IsInfinity($x[1])) { $late += $mo } }
+  if ($late.Count) { Add-Err $w "'open' is 'dark', but in month $($late -join ', ') it gets dark after $(Get-Hour $darkLast), or never: the app has no hour to write. Take these months out, or write the two hours of 'open'" }
+  if ($gap) { Add-Note $w "the hour of the dark is not checked: this PowerShell does not know the time zone '$($d.timezone)'. Run it with PowerShell 7" }
+}
+
 # --- one block ---
 $bookKeys = 'book_days_before', 'book_opens_days'
 function Test-Book($w, $o, $needs, $there) {   # days before the visit, the ride or the night: book by then, or on sale from then
@@ -301,9 +341,10 @@ function Test-Block($b) {
     Test-Fields "$w walk" $b.walk @('km', 'up_m', 'hours') @()
     if ((Test-Num $b.walk.km) -and ($b.walk.km -gt $rules.limits.walk_km)) { Add-Note $w "long walk: $($b.walk.km) km, it must be the main event of the day" }
   }
-  if (($null -ne $b.open) -and -not (Test-Word $b.open @('light', 'any'))) {
+  if (Test-Word $b.open @('dark')) { Test-Dark $w $b }
+  elseif (($null -ne $b.open) -and -not (Test-Word $b.open @('light', 'any'))) {
     $x = @($b.open | ForEach-Object { Get-Clock $_ })   # a wrong time gives nothing, so the count is not 2
-    if (-not ($b.open -is [array]) -or $b.open.Count -ne 2 -or $x.Count -ne 2) { Add-Err $w "'open' must be two times like ['08:00', '14:00'], or 'light', or 'any'" } elseif ($x[0] -gt $x[1]) { Add-Err $w "'open' is not in order: $($b.open -join ' - ')" }
+    if (-not ($b.open -is [array]) -or $b.open.Count -ne 2 -or $x.Count -ne 2) { Add-Err $w "'open' must be two times like ['08:00', '14:00'], or 'light', or 'dark', or 'any'" } elseif ($x[0] -gt $x[1]) { Add-Err $w "'open' is not in order: $($b.open -join ' - ')" }
   }
   Test-Closed $w $b
   Test-Book $w $b "needs 'sources', with the page that says it" (@($b.sources | Where-Object { $_ }).Count -gt 0)
@@ -448,9 +489,55 @@ function Test-Swappable($v, $day, $stops, $r, $edge) {
     $s = @($stops | Where-Object { ($k -is [string]) -and ($_.block -ceq $k) })[0]
     if ($null -eq $s) { Add-Err $v "'swappable': '$k' is not a stop of this day"; continue }
     $b = $blocks[$k]; if ($null -eq $b) { continue }
-    $why = $all + @('optional', 'weather', 'guide', 'book_ahead' | Where-Object { $b.$_ -eq $true } | ForEach-Object { "'$_' is true" }) + @($(if ($b.photo -ceq $r.photo) { 'it is the cover photo' }), $(if (-not (Test-Has $s 'at')) { "it has no 'at'" }))
+    $why = $all + @('optional', 'weather', 'guide', 'book_ahead' | Where-Object { $b.$_ -eq $true } | ForEach-Object { "'$_' is true" }) + @($(if ($b.photo -ceq $r.photo) { 'it is the cover photo' }), $(if (Test-Word $b.open @('dark')) { 'it is seen in the dark' } elseif (-not (Test-Has $s 'at')) { "it has no 'at'" }))
     $why = @($why | Where-Object { $_ }); if ($why.Count) { Add-Note $v "'swappable': the app never changes '$k': $($why -join ', ')" }
   }
+}
+
+# --- an hour that changes on a date: "at_before": ["2027-03-15", "08:23"] = before that day the hour is 08:23 (nelGiorno in voli.js) ---
+function Get-Before($s) {   # its date and its minutes. Nothing if there is no 'at_before', or if it is wrong
+  $x = $s.at_before
+  if (-not ($x -is [array]) -or $x.Count -ne 2 -or @($x | Where-Object { $_ -is [string] }).Count -ne 2 -or $x[0].Length -ne 10) { return }
+  $q = Get-Day $x[0]; $m = Get-Clock $x[1]
+  if (($null -ne $q) -and ($null -ne $m)) { @{ day = $q; min = $m; text = $x[0] } }
+}
+function Test-Before($v, $s) {
+  $x = Get-Before $s
+  if ($null -eq $x) { Add-Err $v "'at_before' must be the day of the change and the hour before that day, like ['2027-03-15', '08:23']: '$(@($s.at_before) -join ', ')'"; return }
+  if (-not (Test-Has $s 'at')) { Add-Err $v "'at_before' needs 'at', the hour from $($x.text) on" }
+  elseif ((Get-Clock $s.at) -eq $x.min) { Add-Err $v "'at_before' has the same hour as 'at' ($($s.at)): leave it out" }
+  if ($x.day -lt $now) { Add-Note $v "the hours changed on $($x.text), and it is past: 'at_before' can go" }
+}
+# The stops of a day must be in order with every timetable, also when two of them change on different dates, and in every month if one of them is seen in the dark
+function Test-Order($v, $stops, $months) {
+  $dates = @($stops | ForEach-Object { Get-Before $_ } | ForEach-Object { $_.text } | Sort-Object -Unique)
+  $isDark = @($stops | Where-Object { $_.block -and (Test-Word $blocks[[string]$_.block].open @('dark')) }).Count -gt 0
+  $said = @{}; $slow = New-Object Collections.Specialized.OrderedDictionary
+  foreach ($i in $dates.Count..0) {   # the timetable in force from $dates[$i - 1] on. Last the one before all the dates
+    $when = if ($i -eq $dates.Count) { '' } elseif ($i -eq 0) { ", before $($dates[0])" } else { ", from $($dates[$i - 1]) until $($dates[$i])" }
+    foreach ($mo in $(if ($isDark) { $months } else { 0 })) {
+      $last = $null; $k = 0
+      foreach ($s in $stops) {
+        $k++; $x = Get-Before $s; $at = if (Test-Has $s 'at') { Get-Clock $s.at }
+        if (($null -ne $x) -and ($null -ne $at) -and ([array]::IndexOf($dates, $x.text) -ge $i)) { $at = $x.min }
+        $lo = $at; $hi = $at; $b = $blocks[[string]$s.block]; $night = $false
+        if ($isDark -and $b -and (Test-Word $b.open @('dark'))) {
+          $q = if (@($b.months) -contains $mo) { Get-DarkMonth $b $mo }
+          if (($null -ne $q) -and -not [double]::IsInfinity($q[1])) { $night = $true; $lo = [math]::Max($q[0], [int]$at); $hi = [math]::Max($q[1], [int]$at) }
+        }
+        if ($null -eq $lo) { continue }
+        if (($null -ne $last) -and ($lo -le $last.hi)) {
+          if ($night -or $last.night) {
+            $t = "'$($s.block)$($s.link)' at $(Get-Hour $lo) is not after '$($last.id)' at $(Get-Hour $last.hi)$when"
+            if (-not $said["$k dark"]) { $said["$k dark"] = $t; $slow[$t] = @() }
+            if (@($slow[$said["$k dark"]]) -notcontains $mo) { $slow[$said["$k dark"]] += $mo }
+          } elseif (-not $said["$k $($last.hi) $lo"]) { $said["$k $($last.hi) $lo"] = 1; Add-Err $v "stops are not in time order at '$(Get-Hour $lo)'$when" }
+        }
+        $last = @{ hi = $hi; night = $night; id = "$($s.block)$($s.link)" }
+      }
+    }
+  }
+  foreach ($t in $slow.Keys) { Add-Err $v "stops are not in time order in month $($slow[$t] -join ', '), when it gets dark: $t" }
 }
 
 # --- one route, or a route with a variant. $w = the name in the messages. It uses the tables of Test-Destination, like Move-To ---
@@ -497,16 +584,18 @@ function Test-Route($r, $w) {
     if ($visits -eq 0 -and -not (Test-Has $day 'kind')) { Add-Err $v "no stops: add some, or say what the day is with 'kind'" }
     if ($visits -gt $rules.limits.stops_day) { Add-Note $v "$visits stops, the rule is $($rules.limits.stops_day)" }
     if (Test-Has $day 'swappable') { Test-Swappable $v $day $stops $r (($n -eq 1) -or ($n -eq $last)) }
-    $hours = 0.0; $ride = 0.0; $weather = $false; $mt = -1; $k = 0; $night = $false
+    $hours = 0.0; $ride = 0.0; $weather = $false; $k = 0; $night = $false
+    Test-Order $v $stops $r.months
     foreach ($s in $stops) {
       $k++
-      $at = $null
+      $at = $null; $clocks = @()   # the hour, and the one before a change of timetable: each must be good
       if (Test-Has $s 'at') {
         $at = Get-Clock $s.at
-        if ($null -eq $at) { Add-Err $v "time '$($s.at)' must look like 09:30" } else { if ($at -le $mt) { Add-Err $v "stops are not in time order at '$($s.at)'" }; $mt = $at }
+        if ($null -eq $at) { Add-Err $v "time '$($s.at)' must look like 09:30" } else { $clocks += @{ min = $at; text = [string]$s.at } }
       }
+      if (Test-Has $s 'at_before') { Test-Before $v $s; $x = Get-Before $s; if ($null -ne $x) { $clocks += @{ min = $x.min; text = "$(Get-Hour $x.min) (before $($x.text))" } } }
       if (Test-Has $s 'link') {
-        Test-Fields "$v link $($s.link)" $s @('link') @('at', 'back', 'new_car')
+        Test-Fields "$v link $($s.link)" $s @('link') @('at', 'at_before', 'back', 'new_car')
         if (-not $links.ContainsKey([string]$s.link)) { Add-Err $v "link '$($s.link)' is not in collegamenti.json"; continue }
         $l = $links[$s.link]; $a = $l.from; $z = $l.to
         foreach ($f in 'back', 'new_car') { if ((Test-Has $s $f) -and -not ($s.$f -is [bool])) { Add-Err $v "'$f' must be true or false" } }
@@ -515,9 +604,9 @@ function Test-Route($r, $w) {
         if ($l.weather -eq $true) { $weather = $true }
         if ($null -ne $at) { $ctx.timed[$l.id] = 1 }
         $k2 = if ($s.back -eq $true) { 'runs_back' } else { 'runs' }
-        if (($null -ne $at) -and ($l.$k2 -is [array])) {
+        if ($l.$k2 -is [array]) {
           $first = Get-Clock $l.$k2[0]; $until = Get-Late $l.$k2[1]
-          if (($null -ne $first) -and ($null -ne $until) -and ($at -lt $first -or $at -gt $until) -and ($at + 1440 -gt $until)) { Add-Err $v "'$($l.id)' at $($s.at): the rides are only between $($l.$k2 -join ' and ') ('$k2')" }
+          foreach ($q in $clocks) { if (($null -ne $first) -and ($null -ne $until) -and ($q.min -lt $first -or $q.min -gt $until) -and ($q.min + 1440 -gt $until)) { Add-Err $v "'$($l.id)' at $($q.text): the rides are only between $($l.$k2 -join ' and ') ('$k2')" } }
         }
         Move-To $v $a
         if ($s.new_car -eq $true) { $go.carAt = $null } elseif ((@('car', '4x4') -ccontains $mode) -and ($l.takes_car -ne $true) -and -not $go.carAt) { $go.carAt = $a }
@@ -525,11 +614,15 @@ function Test-Route($r, $w) {
         if ($l.overnight -eq $true) { $night = $true; if ($k -ne $stops.Count) { Add-Err $v "'$($l.id)' is overnight: it must be the last thing of the day" } } elseif (Test-Num $l.hours) { $ride += $l.hours }
         continue
       }
-      Test-Fields "$v stop $($s.block)" $s @('block') @('at')
+      Test-Fields "$v stop $($s.block)" $s @('block') @('at', 'at_before')
       if (-not $blocks.ContainsKey([string]$s.block)) { Add-Err $v "block '$($s.block)' does not exist or is still a draft"; continue }
       $b = $blocks[$s.block]
-      if (($null -ne $at) -and ($b.open -is [array])) {
-        $x = @($b.open | ForEach-Object { Get-Clock $_ }); if ($x.Count -eq 2 -and ($at -lt $x[0] -or $at -gt $x[1])) { Add-Err $v "'$($b.id)' at $($s.at): a visit can start only between $($b.open -join ' and ') ('open')" }
+      if ($b.open -is [array]) {
+        $x = @($b.open | ForEach-Object { Get-Clock $_ }); foreach ($q in $clocks) { if ($x.Count -eq 2 -and ($q.min -lt $x[0] -or $q.min -gt $x[1])) { Add-Err $v "'$($b.id)' at $($q.text): a visit can start only between $($b.open -join ' and ') ('open')" } }
+      }
+      if (($null -ne $at) -and (Test-Word $b.open @('dark'))) {
+        $x = @($r.months | Where-Object { @($b.months) -contains $_ } | ForEach-Object { , (Get-DarkMonth $b $_) } | Where-Object { $null -ne $_ } | ForEach-Object { $_[0] })
+        if ($x.Count -and @($clocks | Where-Object { $_.min -gt ($x | Measure-Object -Minimum).Minimum }).Count -eq 0) { Add-Note $v "'$($b.id)' is seen in the dark, and it is never dark before $($s.at): 'at' changes nothing, leave it out" }
       }
       if ($n -le 2 -or $n -ge $last - 1) { $ctx.edge[$b.id] = $b }   # near a flight: these are the first that may have to move
       if ($used[$b.id]) { Add-Err $v "'$($b.id)' is already on day $($used[$b.id])" } else { $used[$b.id] = $n }
@@ -580,7 +673,7 @@ function Test-Early($r, $w) {
       $(if ($there -ccontains $k) { 'the route or a variant already goes there' })
       $(if ($b.difficulty -ne 1) { "'difficulty' is $($b.difficulty), not 1" })
       $(if ($b.duration_h -gt $earlyH) { "it lasts $($b.duration_h) h, more than $earlyH" })
-      $(if ($null -eq $b.open) { "'open' is not known" })
+      $(if ($null -eq $b.open) { "'open' is not known" } elseif (Test-Word $b.open @('dark')) { "'open' is 'dark', and this visit is never in the dark" })
       $(if (-not (Test-Num $b.cost_eur) -or $b.cost_eur -ne 0) { "'cost_eur' is not 0" })
       @('weather', 'guide', 'pickup', 'book_ahead' | Where-Object { $b.$_ -eq $true } | ForEach-Object { "'$_' is true" })
       @($bookKeys | Where-Object { $null -ne $b.$_ } | ForEach-Object { "it has '$_'" })
@@ -631,7 +724,7 @@ function Test-Variant($r, $x, $w) {
 # --- one destination ---
 function Test-Destination($did) {
   $dir = Join-Path $Catalogue $did
-  $script:ctx = @{ id = $did; box = $null; bases = @(); categories = @(); places = @(); photos = @(); art = @(); chapters = @(); drives = $false; ports = @{}; edge = @{}; timed = @{} }
+  $script:ctx = @{ id = $did; box = $null; bases = @(); categories = @(); places = @(); photos = @(); art = @(); chapters = @(); drives = $false; ports = @{}; edge = @{}; timed = @{}; dark = @{} }
   if (-not (Test-Path -LiteralPath $dir)) { Add-Err $did 'folder is missing'; return }
   $d = Read-Json "$dir/destinazione.json" "$did/destinazione.json"
   $bl = Read-Json "$dir/blocchi.json" "$did/blocchi.json"

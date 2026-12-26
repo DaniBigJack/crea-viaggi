@@ -102,6 +102,8 @@ const server = http.createServer((q, r) => {
   const ULTIMO = POSTI.flatMap(d => d.routes.filter(r => r.days.at(-1).stops.length).map(r => { const m = r.months[0]; return { giorni: r.days.length, id: [d.id, r.id, `${anno}-${due(m)}-12`, [m, r.days.length, 1, 1, 3, 5].join('-')].join('.') }; }))[0];
   const muto = p => p.evaluate(() => { window.copiati = []; navigator.share = async () => { throw new DOMException('no', 'NotAllowedError'); }; Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { copiati.push(t); } } }); });
 
+  // 30x20, rossa sopra e bianca sotto, salvata girata come fanno i telefoni
+  const FOTO = '/9j/4AAQSkZJRgABAQAAAQABAAD/4QA+RXhpZgAATU0AKgAAAAgAAgEOAAIAAAAPAAAAJgESAAMAAAABAAYAAAAAAABTZWdyZXRvIHNjYXR0bwAA/9sAQwAUDg8SDw0UEhASFxUUGB4yIR4cHB49LC4kMklATEtHQEZFUFpzYlBVbVZFRmSIZW13e4GCgU5gjZeMfZZzfoF8/9sAQwEVFxceGh47ISE7fFNGU3x8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8/8AAEQgAHgAUAwEiAAIRAQMRAf/EABcAAQEBAQAAAAAAAAAAAAAAAAAGBQf/xAAaEAEAAQUAAAAAAAAAAAAAAAAAAQQFNYKy/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwX/xAAaEQEAAQUAAAAAAAAAAAAAAAAAAQMEMTNx/9oADAMBAAIRAxEAPwDOWdgw9Pt1KMWdgw9Pt1IKeVW91x1ogHSnO1nYMPT7dSjFnYMPT7dSCnlVvdcdaIB0p//Z';
   const VICINI = 'M0,0L90,0L90,90Z';
   const COMPUTER = { viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false };
   // Tutto quello che un viaggio fa leggere: ogni giorno aperto, la mappa, le liste. E quello che la pagina chiede a Stay22 o a Booking.com
@@ -456,6 +458,35 @@ const server = http.createServer((q, r) => {
           await P2.evaluate(k => localStorage.removeItem(k), K2); await P2.reload(); await P2.locator('nav.tabs a[href="#info"]').click(); await P2.locator('#v-info [data-act="alloggio"]').first().click(); await P2.locator('#al-nome').evaluate((e, t) => { const d = new DataTransfer(); d.setData('text', t); e.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); }, T1); await F2.locator('text=Nota ricevuta').waitFor(); await F2.locator('[type=submit]').click(); if ((await tiene(P2)).length !== 1) visto.incollata = await tiene(P2); if (q.errori.length) visto.errori = q.errori;
         } finally { await q.chiudi(); }
         if (mandato.length) visto.mandato = mandato;
+      }
+    }),
+    // L'immagine ricordo: dall'ultimo giorno, con le parole che si disegnano davvero. Le foto si scelgono, ne resta sempre almeno una, e senza foto si fa lo stesso
+    pagina('Il ricordo del viaggio', '?v=' + CODICE, '#acc .acc', {
+      database: DOC, async poi(p, visto) {
+        const carta = p.locator('.conto[data-act="ricordo"]'), img = p.locator('.ricordo > img'), giorno = async d => { await p.clock.setFixedTime(new Date(`${anno}-07-${d}T09:00:00Z`)); await p.reload(); await p.locator('#acc .acc').first().waitFor(); };
+        await p.context().addInitScript(() => { window.parole = []; for (const f of ['fillText']) { const fai = CanvasRenderingContext2D.prototype[f]; CanvasRenderingContext2D.prototype[f] = function (t, ...x) { parole.push(t); const w = this.measureText(t).width, a = { center: w / 2, right: w }[this.textAlign] || 0, m = this.getTransform(), k = m.a; if (this.canvas.width === 1080 && !m.b && (m.e + (x[0] - a) * k < 0 || m.e + (x[0] - a + w) * k > 1080)) parole.push('FUORI ' + t); return fai.call(this, t, ...x); }; } });
+        const apri = async () => { await p.evaluate(() => { parole.length = 0; }); const prima = await img.count() && await img.getAttribute('src'); return async () => { await p.waitForFunction(q => { const i = document.querySelector('.ricordo > img'); return i?.complete && i.src !== q; }, prima || null); return { t: (await p.evaluate(() => parole)).join(' '), l: await img.evaluate(i => [i.naturalWidth, i.naturalHeight].join('x')) }; }; };
+        const dopo = async fai => { const w = await apri(); await fai(); return w(); }, scelte = () => p.locator('.francobolli [aria-pressed="true"]').allInnerTexts(), chiudi = async () => { await p.keyboard.press('Escape'); await p.locator('.sheet').waitFor({ state: 'detached' }); };
+        await giorno(12); if (await carta.count()) visto.presto = 'si vede prima dell\'ultimo giorno'; await giorno(13); await carta.waitFor(); await giorno(20);
+        // Senza timbri: i luoghi del programma, e l'immagine non dice che sono stati visti
+        let r = await dopo(() => carta.click()); if (r.l !== '1080x1920' || !/Il nostro viaggio/.test(r.t) || !r.t.includes(`Islanda · 3–13 luglio ${anno}`) || !/11 .*giorni|giorni 11/.test(r.t) || !/notti/.test(r.t) || /vist/.test(r.t) || !/Vík/.test(r.t) || !/Foto: .+\(/.test(r.t) || /FUORI|undefined|NaN|Partenza/.test(r.t)) visto.senza = r;
+        if ((await scelte()).length !== 3 || await largo(p)) visto.tre = await scelte(); await chiudi();
+        // Con i timbri: solo quelli, e quanti sono
+        await p.evaluate(k => { const S = TRIP.scopri.slice(0, 5).map(s => TRIP.days.flatMap(d => d.stops).find(x => x.foto === s.k).id); localStorage.setItem(k, JSON.stringify(Object.fromEntries(S.map(id => [id, { id, t: 1 }])))); }, `trip:${CODICE}:timbri`); await giorno(20);
+        r = await dopo(() => carta.click()); if (!/luoghi visti 5/.test(r.t) || await p.locator('.francobolli button').count() !== 5) visto.timbri = r.t;
+        const libero = p.locator('.francobolli [aria-pressed="false"]').first(), nome = await libero.innerText(); r = await dopo(() => libero.click()); if ((await scelte()).length !== 3 || !(await scelte()).includes(nome) || !r.t.replace(/ /g, '').includes(nome.replace(/\s/g, ''))) visto.cambio = [nome, await scelte(), r.t];
+        for (let i = 0; i < 2; i++) await dopo(() => p.locator('.francobolli [aria-pressed="true"]').first().click()); await p.locator('.francobolli [aria-pressed="true"]').click(); if ((await scelte()).length !== 1) visto.ultima = await scelte();
+        const [f] = await Promise.all([p.waitForEvent('download'), p.locator('.ricordo a[download]').click()]); if (f.suggestedFilename() !== 'ring-road-e-fiordi-occidentali.jpg' || fs.readFileSync(await f.path()).readUInt16BE(0) !== 0xffd8) visto.file = f.suggestedFilename(); await chiudi();
+        // Le foto di chi viaggia: prendono il posto di quelle dell'app, girate per il verso giusto e senza autore. Una che non si apre si dice. Chiudendo restano, ricaricando no: non si salvano
+        r = await dopo(() => carta.click()); const file = p.locator('.sheet [type="file"]'), jpg = n => ({ name: n + '.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(FOTO, 'base64') });
+        const una = p.locator('.francobolli:not(.mie) [aria-pressed="false"]'); for (let i = 0; i < 2; i++) await dopo(() => una.first().click()); r = await dopo(() => file.setInputFiles([jpg('a')])); let S = await scelte(); if (S.length !== 3 || S[0] !== 'La tua foto 1' || !/Foto: /.test(r.t) || /La tua/.test(r.t)) visto.mia = [S, r.t];
+        const verso = await p.locator('.mie img').evaluate(i => i.naturalWidth + 'x' + i.naturalHeight); if (verso !== '30x20') visto.verso = verso;
+        r = await dopo(() => file.setInputFiles([jpg('b'), { name: 'c.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('non è una foto') }, jpg('d'), jpg('e')])); S = await scelte(); if (S.length !== 3 || S.some(x => !/^La tua foto/.test(x)) || await p.locator('.mie button').count() !== 4 || /Foto:|undefined/.test(r.t) || !/Una foto non si apre/.test(await p.locator('.toast').innerText()) || await largo(p)) visto.mie = [S, r.t];
+        await chiudi(); r = await dopo(() => carta.click()); if (JSON.stringify(await scelte()) !== JSON.stringify(S)) visto.riaperto = await scelte(); await chiudi(); await giorno(20); r = await dopo(() => carta.click()); if (await p.locator('.mie button').count() || await p.evaluate(() => /mia-|data:image/.test(JSON.stringify({ ...localStorage })))) visto.salvate = 'le foto sono rimaste'; await chiudi();
+        // Dove il telefono sa mandare i file parte solo l'immagine. E senza rete e senza foto si fa con la mappa e basta
+        await p.context().route(/\/(foto|img)\//, x => x.abort()); await giorno(20);   // riaperto: se no le foto sono ancora nella memoria della pagina
+        await p.evaluate(() => { navigator.canShare = () => true; navigator.share = async x => { window.partita = [x.files.length, x.files[0].type, x.text, x.url].join(); }; });
+        r = await dopo(() => carta.click()); await p.locator('.ricordo [data-manda]').click(); const m = await p.evaluate(() => partita); if (m !== '1,image/jpeg,,') visto.mandata = m; if (/Foto:/.test(r.t) || !/Le foto non si sono caricate/.test(await p.locator('.ricordo').innerText())) visto.foto = r.t;
       }
     }),
     // Le spese in comune, su due telefoni: il primo comincia e manda, il secondo unisce, aggiunge le sue e rimanda. Alla fine i conti sono gli stessi. Verso i siti non parte niente
