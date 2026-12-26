@@ -1,0 +1,167 @@
+# Routes added to places already ready
+
+Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
+
+## Rides that come by often, a visit for who lands early: online since 25 December 2026
+
+Two keys that the app already reads. Format, validator, 68 new cases in `prova-valida.ps1` (52 refused, 16 accepted), data.
+
+**`every_min` on a ride.** Whole minutes, 1 to 240, on a `train`, `bus` or `cable_car`. Refused: zero, decimals, text, a list, more than 240, `ferry`, `boat`, `flight`, `transfer`, `overnight`, `book_ahead` `true`, longer than from the first to the last ride of `runs` or `runs_back`. A note if no route reads it: no `at`, or a ride from or to an airport. `null` = not known.
+
+We wrote the usual gap in the middle of the day, the longer of the two ways and of weekdays and weekends. `runs` ends where the gaps become more than double: a last bus alone in the night is not in it.
+
+| Ride | Minutes | Source |
+|---|---|---|
+| `es-bus-cristianos-gigantes` | 40 | titsa.com, line 473: 30 to 35 on weekdays, 40 at weekends |
+| `es-bus-puerto-icod`, `es-bus-icod-garachico`, `es-bus-puerto-garachico` | 45 | line 363: 30 on weekdays, 30 to 60 at weekends. After 20:00 a hole of two hours from Garachico, so `runs_back` ends there |
+| `es-bus-puerto-orotava` | 60 | line 345 |
+| `es-bus-laguna-puerto` | 50 | line 103. From Puerto nothing between 19:05 or 19:15 and 21:10 |
+| `es-bus-laguna-santacruz` | 15 | line 15: 10 to 15 |
+| `es-bus-laguna-hidalgo` | 30 | line 50 |
+| `es-bus-cristianos-medano` | 60 | line 470 |
+| `pl-treno-wieliczka` | 30 | kolejemalopolskie.com.pl, table valid until 13 March 2027 |
+| `tr-bus-antalya-cirali`, `tr-bus-cirali-kas` | 60 | lycian-way.com: the minibus of the village leaves every hour from 9 to 17, less often from mid-November to March or April. The other bus comes by more often |
+| `jp-treno-kyoto-nara`, `jp-treno-uji-nara` | 30 | japan-guide.com, e4107 and e3976 |
+| `jp-treno-osaka-himeji` | 15 | e3504 |
+| `jp-treno-kinosaki-amanohashidate`, `jp-bus-ine` | 60 | e3991, e3996 |
+| `jp-treno-osaka-koyasan` | 30 | e4904: 20 to 30 |
+| `jp-treno-kurama` | 20 | e3933, e3967: 15 to 20 |
+| `jp-bus-ohara` | 30 | e3955 |
+
+- **The titsa.com tables have no season or end date**; the ones of Kraków end in March; japan-guide.com speaks of the whole year and gives no last ride, so there the app stops at 21:00. To be read again with the hours of the rides.
+- **Not written, because the app does not read it** on the ride from the landing or to the flight: line 40 (30 minutes), line 10 (40), the train of Kraków airport (30), Haruka and Rapi:t from Kansai (30).
+- **Not written, because no source says it for our months:** in Turkey the bus Antalya to Phaselis (every 30 minutes in November), Kaş to Kınık, Fethiye to Letoon. `jp-treno-nara-osaka`: only "several an hour". `jp-bus-tanabe-hongu`: about every two hours, last bus not known.
+- **Few rides, so never:** lines 342, 343, 348, 355, 482, and everything with a booked seat.
+
+**Los Gigantes:** `at` 09:25 and 15:05 are back in `es-bus-sud` and `es-bus-isola`. With a landing at 23:00 the app takes the bus of 10:05, at 1:30 the one of 12:45. No landing is refused any more because of the bus. In the winter months a landing between 4:15 and 4:45 in the night is refused because it would be dark at the cliffs: with the wait for the bus this is 66 cases of 13,824, before it was 26 (4:30 and 4:45 only).
+
+**`early_visits` on a route.** One or two places for a first day without visits. The validator refuses a place that is a draft, in a day of the route or of a variant, not `difficulty` 1, longer than 2 hours, without `open`, not free, with `weather`, `guide`, `pickup` or a booking, closed in a month of the route, more than 40 minutes from the first bed; without a car also without `car_free` `true` or with another `base`. A note if day 1 has a visit already.
+
+| Route | Place |
+|---|---|
+| `no-lofoten-dieci` | `no-harstad-porto` |
+| `no-grande-nord` | `no-orto-botanico` |
+| `no-tromso-senja` | `no-storgata` |
+| `mx-giro-dei-maya`, `mx-valladolid-e-cenote` | `mx-puerto-morelos` |
+| `jp-neve-terme-castelli` | `jp-sumiyoshi`, now `car_free` `true`: 10 minutes by local train from Namba, where the bed is, and the station is a few steps away (japan-guide.com, e4007) |
+
+Seen in the app with landings at 6:00 and 10:00 in every month; from 16:00 on nothing is added. The price does not change, and without flight hours the trips are the same.
+
+**`car_free` not written, because it would not be true** in about the minutes of `tempi.json`:
+- `fi-circolo-polare`: bus 8 takes 30 minutes, the car 11. At weekends the first one is at 11:20 and then there is one every 75 minutes (timetable 2026-2027 of visitrovaniemi.fi).
+- `es-el-medano`: line 470 takes an hour, the car 20 minutes; and `es-bus-isola` already goes there.
+- `es-vilaflor`: line 482, three rides a day at weekends.
+- `es-montana-amarilla`: see "Spare places for «Su misura»".
+
+**Second round, online since 25 December 2026.** Five new places, all free, easy, at most 1.5 hours. Routes with `early_visits`: 23 of 77, before 11. Routes with at least one swap in `prova-scambi`: 8, before 6 (new: `jp-monti-sacri`, Sumiyoshi for the castle park; `cr-da-un-parco-all-altro`, Cartago for Bellavista).
+
+| Routes | Place | Photo | Notes |
+|---|---|---|---|
+| the five of `nuova-zelanda-sud` | `nz-otukaikino`, wetland walk of 1.2 km | new, from the DOC page, CC BY 4.0 | `open` 08:30 to 16:15 is ours: the car park gate closes at 18:00 and in June it is dark at 17:00. Position: centre of the map on the DOC page |
+| `es-bus-sud`, `es-bus-isola` | `es-las-vistas`, beach | `los-cristianos`, which shows the islet of this beach | on foot from the bed |
+| the three of `costa-rica` | `cr-bellavista-fuori`, square, old fort from outside, Parque Nacional | `museo-nazionale`, taken from outside | not after dark (Rough Guides). Price of parking not checked |
+| `no-fiordi-grande-traversata` | `no-gamle-stavanger-passeggiata` | `gamle-stavanger` | on the way from the airport to Jørpeland. Price of parking not checked. The place with the museum ticket stays as it was |
+| `jp-monti-sacri` | `jp-parco-castello`, without the tower | `castello-osaka` | not for `jp-tre-citta-piano`: the castle is already on day 3 |
+
+Landing at any hour from 5:00 to 12:00 adds the visit in every month of these routes; from 16:00 nothing is added. The reversed variants (`contrario`) start from another town and add nothing.
+
+**Still without, 28 routes, and why.** The usual reason is the photo: on 25 December Wikimedia answered 429 and we stopped, the robots.txt of Openverse closes `/v1/images/` to programs, Flickr is closed, the photo files of Unsplash are outside our network. **On 26 December 2026 Unsplash opened: the first five routes of this table now have their visit, see "Photos from Unsplash for the drafts".**
+
+| Routes | First bed | What there is |
+|---|---|---|
+| `hr-plitvice-inverno` | Zagreb | done on 26 December 2026: `hr-tkalciceva` |
+| `jp-kyoto-nara-osaka` | Kyoto | done on 26 December 2026: `jp-honganji` |
+| `jp-tre-citta-piano` | Osaka | done on 26 December 2026: `jp-nakanoshima` |
+| `no-fiordi-due-settimane`, `no-treno-bergen-flam` | Bergen | done on 26 December 2026: `no-bergenhus` |
+| `is-costa-sud`, `is-quattro-giorni`, `is-ghiaccio-piano` | Hella | draft `is-aegissidufoss`: photo (searched on Unsplash too, nothing), and the state of the track outside summer |
+| the five of `marocco-sud` | Marrakech | `ma-menara` is ready since 26 December 2026, but not surely free (70 dirhams on visitmarrakech.com), so it cannot be an early visit |
+| `fi-rovaniemi-piano`, `fi-grande-nord` | Rovaniemi | draft `fi-giardino-artico`: only the photo (searched on Unsplash too, nothing). Winter hours of the church not found |
+| `no-stavanger-bergen-flam`, `no-fiordi-senza-fretta` | Stavanger | the old town is already in the trip. Øvre Holmegate: no position, no photo |
+| `hr-laghi-canyon`, `hr-laghi-e-mulini` | Smoljanac | the old fort of Drežnik Grad (slunj-rastoke.hr): position not found, free entry only on a hiking page, no photo |
+| `es-bus-nord` | La Laguna | the García Sanabria park in Santa Cruz is free and always open (webtenerife.co.uk), but needs the tram and a walk; position and photo missing |
+| `mx-yucatan-piano`, `mx-laguna-e-foresta` | Puerto Morelos | Playa Delfines in Cancún: position, hours and photo missing |
+| `no-lofoten-piano` | Svolvær | nothing with an open source, a position and a photo |
+| `no-tromso-inverno`, `no-tromso-aurora` | Tromsø, on foot | the Perspektivet museum now has a ticket; hours of the library and of the lit path at Prestvannet not found |
+| `fi-inari-sami` | Inari, on foot | hours of Sajos and of the church not found |
+| `tr-costa-licia`, `tr-cirali-e-antalya` | Çıralı, on foot | the beach is already in both; nothing found in the village |
+
+**A source of photos that works: doc.govt.nz.** Only images labelled "DOC" are CC BY 4.0 (its copyright page), with the name of the photographer. Those labelled "Creative Commons" there are non-commercial, "©" is closed: both not for us. No "DOC" photo on the pages of the short walks at Haast Pass and Arthur's Pass, so no spare place for Blue Pools or Castle Hill.
+
+**Checks, with main `3d49c60` merged:** `build.ps1` refuses nothing. `prova-voli` in eight parts, `^th` too: 185, 186, 200, 191, 191, 187, 186, 206; `prova-componi` 228, `prova-abbina` 34, `prova-costi` 23, `prova-pagine` 93, `prova-google` 34, `prova-scambi` 27, `prova-vecchi` 4, `prova-trasloco` alone 28: all passed. After that only the `open` hours of `nz-otukaikino` changed: build, `prova-voli` `^nz-`, `prova-scambi`, `prova-trasloco` repeated, passed. The 12 changed trips at 390x844 with a landing at 9:00: the visit is on day 1, no page errors, nothing wider than the screen. Not run: `prova-regole`, `prova-valida.ps1` (the validator did not change).
+
+**Crete, not touched here.** `every_min` 60 is true for `gr-bus-rethymno-chania` and `gr-bus-heraklion-rethymno` in the tables of ktelherlas.gr of 14 April 2027, 13 May, 17 June, 14 September and 5 October 2026. Not for `gr-bus-heraklion-agios`: in May 2026 there were four or five rides a day at weekends. `early_visits`: none, every route has a visit on day 1.
+
+**Checks, with main `f6e0538` merged:** `build.ps1` refuses nothing. `prova-valida` 262 of 262 in each of the three parts, `prova-voli` in seven parts 175, 164, 170, 159, 163, 167, 173, `prova-componi` 217, `prova-abbina` 34, `prova-costi` 18, `prova-pagine` 69, `prova-google` 34, `prova-scambi` 27, `prova-vecchi` 4: all passed. `prova-trasloco` failed once (22 of 28) right after the other tests, then passed 28 of 28 four times out of four alone, and three out of three on `main`. In the failed run the old address kept opening the saved app instead of sending on to the new one. Why is not known: the app chat should look before the address really changes. The nine trips that changed looked at in 390x844: no errors, nothing wider than the screen.
+
+## Ten more routes from the places already ready: online since 24 December 2026
+
+**Why.** Fewer people who answer the six questions and get no trip. No new places, no new photos, no limit in `regole.json` changed. Counted with `abbina.js` on all 29,700 answers (4 to 14 days, 12 months, 3 budgets, 3 climates, 5 levels of wild, 5 of effort).
+
+**Answers without a trip: from 34.3% to 11.9%** (10,183 to 3,533). After the Canary Islands 24.8%, New Zealand and Iceland 16.9%, Croatia and Norway 13.3%, Japan 11.9%. Still weak: warm with effort 1 (29%), cold (22%), 4 days (19%), April (20%).
+
+| Route | Days | Months | `difficulty` | Beds (nights) |
+|---|---|---|---|---|
+| `es-tenerife-tre-case` | 10 | all | 1 | Los Cristianos 4, La Laguna 2, Puerto de la Cruz 3 |
+| `es-due-isole-piano` | 13 | all | 1 | Los Cristianos 3, Valle Gran Rey 3, San Sebastián 1, La Laguna 2, Puerto de la Cruz 3 |
+| `nz-stelle-e-pinguini` | 10 | all | 1 | Christchurch 2, Oamaru 1, Dunedin 2, Tekapo 2, Christchurch 2 |
+| `nz-balene-tutto-anno` | 13 | all | 2 * | Christchurch 2, Kaikōura 2, Christchurch 1, Oamaru 1, Dunedin 2, Tekapo 2, Christchurch 2 |
+| `is-quattro-giorni` | 4 | May to Sep | 2 * | Hella 1, Vík 1, Reykjavík 1 |
+| `is-ghiaccio-piano` | 7 | May to Sep | 2 * | Hella 2, Vík 1, Suðursveit 2, Hella 1 |
+| `hr-plitvice-inverno` | 5 | Nov to Mar | 1 | Zagreb 1, Slunj 2, Zagreb 1 |
+| `no-fiordi-piano` | 8 | May to Oct | 2 * | Bergen 1, Flåm 3, Loen 2, Ålesund 1 |
+| `no-fiordi-due-settimane` | 13 | Jun to Sep | 2 * | Bergen 2, Flåm 3, Sogndal 1, Loen 2, Geiranger 2, Åndalsnes 1, Ålesund 1 |
+| `jp-tre-citta-piano` | 13 | Oct to May | 2 * | Osaka 4, Nara 2, Kyoto 6 |
+
+\* Also proposed for effort 1: the app takes out at most two stops of difficulty 2, no day stays empty, and the title of the day does not name them.
+
+**Decisions**
+- 13 days and not 14: with one day of margin the same route answers 12, 13 and 14 days, and no day is a filler.
+- `car_extra` only for the two Iceland routes, where every parking fee is known (31 and 46 euros per car). Everywhere else something is missing (Croatia: see below), so the cost is "da calcolare".
+- Winter is written honestly: snow and ice on the road to Tekapo (`plan_b`, and a free day before the flight), short days and closed paths at Plitvice, the New Year closures in Japan.
+- `hr-plitvice`, `cost_note`: added the winter price, 10 euros from 1 November 2026 to 31 March 2027 (official price list). `cost_eur` stays the summer one, so nobody pays more than the app says.
+- New Zealand, `good_to_know`: the sentence on winter now says which trips run all year (whales, albatrosses, stars) and which do not (Milford).
+- `official_domains`: added `gob.mx` and `caribemexicano.travel`, as asked by the Mexico chat.
+- **Croatia, `car_extra` still left out, on purpose.** The parking at Plitvice is now in the official price list (1.50 euros an hour in Mar–May and Oct–Nov, 2 in Jun–Sep, no price for Dec–Feb: about 12 euros for a visit of 6 hours in summer), and `strumenti/prezzi.json` has the tolls. But the parking at Plitvice was **not** the only piece missing, as its notes say. Checked on 24 December 2026:
+  - `hr-laghi-canyon`: three nights in Skradin, where parking is private and paid ([FAQ of the Krka park](https://npkrka.hr/en_us/informacije/f-a-q/)), no price given; the parking at Zeleni vir; a night in Zagreb.
+  - `hr-laghi-e-mulini`: the parking at Zeleni vir; a night in Zagreb.
+  - `hr-plitvice-inverno`: two nights in Zagreb; the parking at Plitvice from December to February.
+  - Known: Rastoke 2 euros an hour in the zone next to the mills, 0.40 in the other two ([official page of 2023](https://slunj-rastoke.hr/en/rastoke-ticket-and-parking-information/)). In the centre of Zagreb the street has a limit of 2 or 3 hours, so the night needs a garage. The web search gives 13 to 26 euros a day from one travel site, which does not open from here: too weak, and it would be the largest part of the figure.
+  - With a price for a garage in Zagreb, one for Skradin and one for Zeleni vir the three figures can be made.
+
+**Not certain**
+- New Zealand: the official road site and the page of the Oamaru penguins could not be read from here. The hour of the penguins changes with the season: the route says to ask and book.
+- Norway in May and October: the mountain road to Geiranger can be closed (`plan_b`: straight to Ålesund). The fee for leaving the car in another town is unknown.
+- Croatia: from November to April snow tyres, or chains in the car, are compulsory (Foreign Ministry, [country sheet](https://www.viaggiaresicuri.it/schede_paese/pdf/HRV.pdf), updated 10 September 2026): now in `good_to_know` and in the `plan_b` of `hr-plitvice-inverno`. The photos of Plitvice are of the good season, and the text says so.
+- The two New Zealand routes share many places with each other, and so do the two Canary ones.
+- Legs longer than 3 hours without a stop on the way: `is-ghiaccio-piano` day 6 (3.1 h), New Zealand up to 3.9 h.
+
+**Tests** (after merging main fb88fec): `build.ps1` refuses nothing; `prova-componi` 130 of 130, `prova-voli` 110 of 110, `prova-costi` 18 of 18. **`prova-abbina` 21 of 22, one is red**: "quando non c'è niente, un viaggio vicino si trova sempre". It finds no mistake (0 and 0), but it also wants to meet at least once two small changes next to big single ones (`coppie > 0`). With ten more routes that never happens: tried on all the 3,533 answers without a trip, 0 without a near trip, 0 wrong changes, 0 pairs. The test belongs to the app chat and was not touched: it needs a small made-up catalogue for that case. In the browser at 390 x 844: every route in two months, one with effort 1 and one with 2 or 3, preview with all the days, trip created with a false database, all the days and the five tabs: no error, no missing photo, nothing wider than the screen. Not tried: a real iPhone, map tiles and weather (no network here).
+
+**Seen in the app, not touched:** the length of daylight can read "16h60" instead of "17h00" (`no-fiordi-piano`, 7 May 2027).
+
+## Short trips: online since 24 December 2026
+
+Published with Daniele's ok. Made by the overview chat on `claude/focused-albattani-8g1suv`.
+
+**Why.** Before, no answer with 4 or 5 days found a trip, and only 8% of those with effort 1.
+
+| Route | Days | Months | Effort |
+|---|---|---|---|
+| `ma-marrakech-e-oceano` | 5 | January, March to May, October to December | 1 |
+| `ma-marrakech-e-montagna` | 5 | March to May, October, November | 2 |
+| `hr-laghi-e-mulini` | 5 | May to October | 2 |
+| `no-bergen-e-flam` | 5 | May to October | 2 |
+| `al-berat-e-tirana` | 4 | May to October | 2 |
+| `al-pietra-e-acqua` | 6 | May to October | 2 |
+| `is-costa-sud` | 6 | May to September | 3 |
+
+- Only ready places, photos and driving times already in the catalogue. Existing routes are unchanged. Cost per day is empty, as for the others.
+- Answers that find a trip: 32% before, 48% after. With "Sono flessibile": 51% before, 77% after. 4 days 52%, 5 days 71%, effort 1 22%.
+- February is left out of `ma-marrakech-e-oceano` because of Ramadan (8 February to 8 March 2027, about).
+- `no-bergen-e-flam`: no time for the train, because the 09:35 of the other routes was only used for June to September.
+- `is-costa-sud`: the only short trip in a cold place. October is left out: ice and early dark on the roads were not checked. Three of its days got more stops on 24 December 2026: see the Iceland section.
+- `hr-laghi-e-mulini`: Plitvice at 08:30, not 07:30, because in October the park may already have the later opening.
+- New `open`, from sources read again on 24 December 2026: `no-stegastein` `"light"` (open all hours, all year), `al-kala` 9:00 to 15:30 (gate staffed 9 to 18), `hr-rastoke` `"light"` (tickets at any hour), `ma-essaouira-spiaggia` `"light"` (public beach).
+- **Checks at publication**, together with the flight times of the app chat: `build.ps1` nothing refused; `prova-abbina.js` 22 of 22; `prova-componi.js` 49 of 49; `prova-voli.js` 46 of 46; the seven trips at 390x844 (Programma, Mappa, Info), and the proposals for 5 days in April, June and October. Not tested: the online map, the PDF, a real phone.
+
+**What would help most next** (a rough count with made-up routes and approximate climates, not facts): after Japan, a winter-sun place with short trips such as the Canary Islands (+8 points), then Sri Lanka, Scotland, northern Vietnam, Finnish Lapland. Still weak: cold climate (28%), effort 1 (22%), 13 and 14 days. Daniele decides.

@@ -1,6 +1,7 @@
 # How we work on crea-viaggi
 
 Read this first, in every chat. Then read your state file (`STATO-APP.md` or `STATO-CATALOGO.md`) and `catalogo/FORMATO.md`.
+The catalogue keeps its long story in `stato/`, one file for each destination and theme: read only the one you need.
 This repository is **public**: no private details, client names, keys, passwords or personal notes in any file or commit.
 
 ## The product
