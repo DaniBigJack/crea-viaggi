@@ -39,6 +39,8 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   await grezzo('PATCH', '/organizzatori/daniele', { fields: {} }, 'owner');
   prova('nessuno può elencare i viaggi', await grezzo('GET', '/viaggi') === 'PERMISSION_DENIED');
   prova('  nemmeno con una ricerca', await grezzo('POST', ':runQuery', { structuredQuery: { from: [{ collectionId: 'viaggi' }], limit: 1 } }) === 'PERMISSION_DENIED');
+  const query = { from: [{ collectionId: 'viaggi', allDescendants: true }], limit: 1 };
+  prova('  né contarli, cercarli in tutto il database o vedere che raccolte ci sono', await grezzo('POST', ':runAggregationQuery', { structuredAggregationQuery: { structuredQuery: query, aggregations: [{ alias: 'n', count: {} }] } }) === 'PERMISSION_DENIED' && await grezzo('POST', ':runQuery', { structuredQuery: query }) === 'PERMISSION_DENIED' && await grezzo('POST', ':listCollectionIds', {}) === 'PERMISSION_DENIED' && await grezzo('POST', `/viaggi/${id}:listCollectionIds`, {}) === 'PERMISSION_DENIED');
   prova('  nemmeno con un account Google qualunque', await esito(D.elenco(estraneo)) === 'PERMISSION_DENIED');
   prova('nessuno può nominarsi organizzatore, o vedere chi lo è', await grezzo('PATCH', '/organizzatori/estraneo', { fields: {} }, estraneo) === 'PERMISSION_DENIED' && await grezzo('GET', '/organizzatori/daniele', null, estraneo) === 'PERMISSION_DENIED');
   prova('contatto non ancora scritto: non c\'è', await D.contatto() === null);
@@ -134,6 +136,14 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   prova('dopo 12 mesi senza aperture non si legge più', await esito(D.prendi(z)) === 'PERMISSION_DENIED');
   prova('  né si cambia, anche con la chiave', await esito(D.aggiorna(z, k, nuovi)) === 'PERMISSION_DENIED');
   prova('  e non si può riaprire', await esito(D.segna({ id: z, aperto: '2020-01-01T00:00:00Z' })) === 'PERMISSION_DENIED');
+
+  // Chi ha solo il link, il giorno dopo l'ultima apertura: può rifare l'apertura, e nella stessa scrittura non passa nient'altro
+  const ap = await vecchio(-2 * g, 300 * g), apre = (scade, ...altro) => scrivi({ update: { name: DOC + 'viaggi/' + ap, fields: { scade: t(scade) } }, updateMask: { fieldPaths: ['scade'] }, updateTransforms: [...ora('aperto'), ...altro], currentDocument: { exists: true } });
+  prova('aprendo un viaggio non si cambia nient\'altro', await apre(365 * g, { fieldPath: 'persone', increment: n(1) }) === 'PERMISSION_DENIED' && await apre(365 * g, { fieldPath: 'start', setToServerValue: 'REQUEST_TIME' }) === 'PERMISSION_DENIED');
+  prova('  né si fa scadere prima, o durare più di un anno', await apre(g) === 'PERMISSION_DENIED' && await apre(375 * g) === 'PERMISSION_DENIED' && await apre(365 * g) === 'ok');
+  // Un cambio interrotto a metà lascia la chiave in "prove": cancellando il viaggio va via anche lei
+  const cp = B.codice(); await D.crea(cp, k, v); await scrivi(chiaveIn(cp, k));
+  prova('cancellando un viaggio va via anche la chiave rimasta da un cambio interrotto', await grezzo('GET', '/prove/' + cp, null, 'owner') === 'ok' && await esito(D.cancella(cp, k)) === 'ok' && await grezzo('GET', '/prove/' + cp, null, 'owner') === 'NOT_FOUND');
 
   // Chi l'ha creato, e Daniele
   prova('con la chiave si cancella per tutti', await esito(D.cancella(id, k)) === 'ok' && await D.prendi(id) === null && await grezzo('GET', '/viaggi/' + id, null, 'owner') === 'NOT_FOUND');

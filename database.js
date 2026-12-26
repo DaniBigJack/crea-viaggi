@@ -66,7 +66,8 @@
       async cancella(id, chiave) {
         if (!await prendi(id)) return;
         await cambia({ update: { name: `${nome}/viaggi/${id}`, fields: campi({ impronta: await impronta(chiave), cancella: chiave }) }, updateTransforms: adesso('scade'), currentDocument: { exists: true } });
-        await chiedi('/viaggi/' + id, { metodo: 'DELETE' }).catch(e => console.warn(e));
+        // Con il viaggio va via anche la chiave rimasta in "prove", se un cambio si era interrotto a metà
+        await Promise.all(['/viaggi/', '/prove/'].map(d => chiedi(d + id, { metodo: 'DELETE' }).catch(e => console.warn(e))));
       },
       // Il numero WhatsApp di Daniele, che lo scrive nella console. null = non c'è ancora
       contatto: () => chiedi('/pubblico/contatto').then(d => valori(d.fields).whatsapp ?? null, e => { if (e.stato === 'NOT_FOUND') return null; throw e; }),

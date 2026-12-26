@@ -131,6 +131,7 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 - The calendar file has reminders (`promemoria()`) for what has no tick.
 - **Saved hotels** (`alloggi.js`, drawn by `app.js`): name, address and booking code of what people have already booked, only on their phone (`Store`, collection `alloggi`), never in the database, the PDF or the calendar file. They leave the phone only with "Manda". Saved from the night, from "Dormire a …" in Info or from "Stanotte"; saving ticks the thing to do, removing it unticks it. Then the hotel takes the place of the search link, and "Naviga" and SOS go there (`Alloggi.cerca()`: the address as it is if it has a comma, if not with the place and the country).
 - A hotel belongs to a place and its dates, not to the number of the day: `Alloggi.abbina()` finds it again when the programme changes. If the nights are no longer the same, or are gone, "Alloggi da rivedere" at the top of Programma says so, with the code, and "Modifica" moves it to the new nights without typing again. The app never throws one away by itself; only "Togli" and deleting the trip do. Not in the example trip.
+- **When the creator deletes the trip for everybody,** or it expires, hotels and notes of the others stay on their phones: they are theirs, with booking codes inside. `Viaggi.finito()` throws away the rest, also flights, people and city, and keeps the trip in the list (`finito: true`). `cancellato()` in `loader.js` shows them, without asking the database, with "Copia tutto" and "Togli da questo telefono".
 - **Sent to the others** ("Manda" on the night, "Manda gli alloggi agli altri" in Info: `mandaAlloggi()`): people choose which hotels, and whether the booking code goes too. The message can be read as it is, and ends with the link of the trip plus `#alloggi=` and the hotels (`Alloggi.nelLink()`). What is after `#` never reaches a site. On the other phone `riceviAlloggi()` shows them and asks: **a link never saves anything by itself**, because anyone can write one. A hotel already saved for the same nights is replaced only if chosen. A link cut short by a chat is recognised by its last letter, `f`.
 - On an iPhone the icon on the Home screen has its own memory and links open in Safari: there people paste the whole message in the form of "Salva l'alloggio".
 
@@ -141,7 +142,9 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 - A trip is one document, `viaggi/<code>`: destination, route, date, answers, how many, city, flights, variant, created, last opened, expiry, and the hash of the creator's key. Nothing about the person.
 - The code is 22 random characters and is the link. **It opens the trip, so it must not go around by itself:** `referrer` in `index.html`, a fingerprint in the calendar file. The PDF and the message contain the link on purpose.
 - Opening moves the expiry to 12 months later, at most once a day. Then the rules refuse to read it and Google removes it (TTL policy on `scade`). Daily backups are kept 98 days.
-- Deleting: the trip is emptied with the key, then removed. Only a clear "document not found" deletes the copy on a phone, never an error.
+- Deleting: the trip is emptied with the key, then removed, and `prove/<code>` with it. Only a clear "document not found" deletes the copy on a phone, never an error; hotels and notes stay (chapter 8).
+- **What somebody with only the link can do** (tried on the rules, 26 December 2026): read the whole document, also flights, people, city and when it was last opened; move the expiry to 12 months from now by opening it; nothing else. Not list, count or search trips, not change, delete or shorten one. During a deletion they could read the key for a moment, when it no longer opens anything. After a deletion they could make another trip under the same code: only who had the link, and phones with hotels or notes do not ask again. Not worth a rule.
+- A change interrupted halfway leaves the key in `prove/<code>`, which nobody can read. The next change or the deletion removes it; a TTL policy on `prove`, field `quando`, would remove it within a day in every case (`STATO-APP.md`, what only Daniele can do).
 - Old links (with dots) hold everything in the address: they keep working and are not in the database.
 - Daniele is whoever has a document in `organizzatori` named with their user code, made by hand in the console.
 - **Rules:** `strumenti/regole-database.rules`. Change them there, test, then Daniele pastes them. Test, from `strumenti` (Java 21): `npx firebase-tools@15 emulators:exec --only firestore --project demo-crea "node prova-regole.js"`.
@@ -153,6 +156,7 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 Checked on 24 December 2026: rules, texts and links that come from an address or from the database, the outside libraries, the whole history of the repository.
 
 - **The rule that limits the page** (Content-Security-Policy) is in `index.html`; `loader.js` makes it stricter on every page except `?daniele`. A new outside service must be added there **and to the privacy page**, or the browser blocks it and only the console says so. `prova-componi.js` fails if the code uses an address that is not in the rule.
+- **The address of a page is cleaned when it opens** (`pulito` in `loader.js`): chats add their own pieces (`fbclid`), which went into the messages and the PDF. The creator's key leaves the address as soon as the database confirms it; if the database does not answer, `loader.js` tries again once.
 - No code inside the HTML (`onclick`, `<script>` with text): it would not run.
 - The rule also blocks the database emulator: use a proxy that answers for `firestore.googleapis.com`, or `bypassCSP` in Playwright.
 - Only `?daniele` loads the Firebase library (`vendor/`). If its sign-in stops with "Accesso non riuscito", look at this rule first.
@@ -160,7 +164,7 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 
 ## 11. Privacy page
 
-`privacy.js`, address `?privacy`. It speaks in Daniele's name: **a change of what it promises needs their yes.** Whoever changes what the app saves, calls or opens changes this page in the same commit.
+`privacy.js`, address `?privacy`. It speaks in Daniele's name: **a change of what it promises needs their yes.** Whoever changes what the app saves, calls or opens changes this page in the same commit. `prova-privacy.js` uses a whole trip with secret words in notes and hotels and says NO if something leaves the phone by itself, if a site not named on the page is called or linked, or if "Togli da questo telefono" leaves something behind.
 
 - Name and email are on the page, **never the home address**. WhatsApp chats are deleted by hand 12 months after the last message. Backups 98 days: if that setting changes, change the page.
 - The search links come from `PARTNER`: a row that is on needs its line there.
