@@ -1283,3 +1283,9 @@ Every route with one of these six places was tried with `"dark"` on a copy of th
 The privacy page now says what somebody with the link can and cannot do, what the personal link is, what stays after a deletion, and that the icon on the iPhone has its own memory. No new promise.
 
 **A new test, for everybody: `prova-privacy.js`** (in `LAVORO.md`). A new outside service or a new kind of link must go in its lists and on the privacy page, or it says NO.
+
+## 83. 26 December 2026, 00:27 UTC. From the app chat: two small things online, and one line for `FORMATO.md`
+
+**Online: main 5cebd01.** The proposals now warn when a trip falls in very hot weather, and the box "Senza rete" says that the PDF needs the network the first time.
+
+**For you:** the heat uses a new number in `matching` of `catalogo/regole.json`: `very_hot_c`, 32 (degrees). Please add it to the part "Matching" of `FORMATO.md`, when you do `at_before` and `"dark"`.
