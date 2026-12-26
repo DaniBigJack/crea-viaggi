@@ -34,6 +34,7 @@
    "weather": true,
    "art": "funicolare",
    "text": "Dal 1938 una funicolare sale dal mercato alla collina di Gubałówka, a 1.129 metri. Da lassù, con il cielo sereno, si vedono Zakopane e i Tatra.",
+   "photo": "gubalowka",
    "level": "researched",
    "sources": [
     "https://en.wikipedia.org/wiki/Guba%C5%82%C3%B3wka",
@@ -139,44 +140,6 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Zakopane",
     "https://en.wikivoyage.org/wiki/Zakopane"
-   ],
-   "checked_at": "2026-12-25"
-  },
-  {
-   "id": "pl-grotta-drago",
-   "destination": "tatra-cracovia",
-   "base": "krakow",
-   "name": "La grotta del drago",
-   "category": "castello",
-   "ll": [
-    50.053,
-    19.9339
-   ],
-   "months": [
-    5,
-    6,
-    7,
-    8,
-    9,
-    10
-   ],
-   "difficulty": 2,
-   "wild": 1,
-   "duration_h": 0.5,
-   "cost_eur": 2,
-   "cost_note": "9 złoty, alla macchinetta vicino all'ingresso.",
-   "optional": false,
-   "weather": false,
-   "open": [
-    "10:00",
-    "17:00"
-   ],
-   "art": "drago",
-   "text": "Una grotta sotto il Wawel: è lunga 270 metri e se ne visitano 81, scendendo una scala a chiocciola fino alla statua del drago.",
-   "level": "researched",
-   "sources": [
-    "https://krakow.travel/3-krakow-smocza-jama",
-    "https://www.routard.com/fr/guide/europe/pologne/cracovie/smocza-jama-grotte-du-dragon"
    ],
    "checked_at": "2026-12-25"
   },

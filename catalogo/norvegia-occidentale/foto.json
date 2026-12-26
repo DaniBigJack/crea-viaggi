@@ -248,6 +248,14 @@
       "url": "https://www.flickr.com/photos/rstehn/37073547812",
       "w": 1024,
       "h": 676
+    },
+    "bergenhus": {
+      "author": "Upendra Wanmali",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/4SlLXec9cE4",
+      "w": 1024,
+      "h": 768
     }
   }
 }

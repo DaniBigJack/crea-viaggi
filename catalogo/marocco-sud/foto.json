@@ -224,6 +224,14 @@
       "url": "https://commons.wikimedia.org/wiki/File:Camel_on_the_beach,_Essaouira,_Morocco.jpg",
       "w": 1024,
       "h": 768
+    },
+    "menara": {
+      "author": "Salah Regouane",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/t5RBCFS0cO0",
+      "w": 1024,
+      "h": 1000
     }
   }
 }
