@@ -2593,6 +2593,8 @@
    "sources": [
     "https://www.ap-ljubljana.si/en/tourism/bohinj",
     "https://www.ap-ljubljana.si/en/bus/Ljubljana-to-Rib%C4%8Dev%20Laz",
+    "https://arriva.si/en/changes-to-departures-on-the-ljubljana-bohinj-and-ljubljana-ratece-routes/",
+    "https://arriva.si/en/timetables/",
     "https://www.rome2rio.com/Bus/Lake-Bohinj/Ljubljana",
     "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf",
     "https://www.ap-ljubljana.si/en/unified-tickets"
@@ -2601,25 +2603,13 @@
   },
   "si-bus-pirano": {
    "eur": 14,
-   "status": "weak",
-   "note": "Official scale, 125 to 130 km. The distance is ours: 122 km on the shortest road, and the bus passes through Koper and Portoroz.",
+   "status": "ok",
+   "note": "Arriva timetable, read in full on 26 December 2026: 14.00 for 126 km, 10.50 on Saturdays, Sundays and holidays.",
    "sources": [
     "https://www.ap-ljubljana.si/en/bus/Ljubljana%20bus%20station-to-Piran",
-    "https://arriva.si/en/changes-to-the-piran-ljubljana-and-ljubljana-piran-service/",
+    "https://arriva.si/en/timetables/",
     "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf",
     "https://www.ap-ljubljana.si/en/unified-tickets"
-   ],
-   "checked_at": "2026-12-26"
-  },
-  "si-pirano-aeroporto": {
-   "eur": 14,
-   "status": "weak",
-   "note": "Bus Piran-Koper 3 (scale), Koper-Trieste 4.40 plus 1.30 for a suitcase (price list of Arriva, read in full), train to the airport about 5 (comparison sites).",
-   "sources": [
-    "https://arriva.si/en/passenger-transport/international-transfers/international-transfers-koper-trieste/",
-    "https://arriva.si/wp-content/uploads/2026/07/Cenik_Koper-Trst_1.7.2024.pdf",
-    "https://www.e656.net/orario/treni-aeroporto-trieste-ronchi-dei-legionari.html",
-    "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf"
    ],
    "checked_at": "2026-12-26"
   }
@@ -2824,6 +2814,7 @@
     "https://www.vintgar.si/en/my-visit/pricelist/",
     "https://www.vintgar.si/en/my-visit/opening-hours/",
     "https://www.bled.si/en/what-to-see-do/attractions/6/1/",
+    "https://www.bled.si/en/what-to-see-do/attractions/6/vintgar-gorge/",
     "https://www.bled.si/en/information/getting-around-bled/2024081213233767/vintgar-shuttle/"
    ],
    "checked_at": "2026-12-26"

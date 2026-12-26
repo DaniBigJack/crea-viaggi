@@ -45,6 +45,35 @@
      ]
     },
     {
+     "title": "Škofja Loka e il castello di Lubiana",
+     "art": "loka",
+     "base": "ljubljana",
+     "plan_b": "Da ottobre a maggio il museo di Škofja Loka il lunedì è chiuso: si scambia questo giorno con quello di Bled. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
+     "stops": [
+      {
+       "link": "si-bus-loka",
+       "at": "10:20"
+      },
+      {
+       "block": "si-skofja-loka",
+       "at": "11:00"
+      },
+      {
+       "block": "si-castello-loka",
+       "at": "12:15"
+      },
+      {
+       "link": "si-bus-loka",
+       "at": "14:10",
+       "back": true
+      },
+      {
+       "block": "si-castello-lubiana",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
      "title": "Bled, il lago e il castello sulla roccia",
      "art": "lago",
      "base": "ljubljana",
@@ -53,49 +82,20 @@
      "stops": [
       {
        "link": "si-bus-bled",
-       "at": "08:55"
+       "at": "09:30"
       },
       {
        "block": "si-castello-bled",
-       "at": "10:45"
+       "at": "11:00"
       },
       {
        "block": "si-lago-bled",
-       "at": "12:45"
+       "at": "13:00"
       },
       {
        "link": "si-bus-bled",
        "at": "16:00",
        "back": true
-      }
-     ]
-    },
-    {
-     "title": "Škofja Loka e il castello di Lubiana",
-     "art": "loka",
-     "base": "ljubljana",
-     "plan_b": "Da ottobre a maggio il museo di Škofja Loka il lunedì è chiuso: si scambia questo giorno con quello di Bled. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
-     "stops": [
-      {
-       "link": "si-bus-loka",
-       "at": "09:20"
-      },
-      {
-       "block": "si-skofja-loka",
-       "at": "10:00"
-      },
-      {
-       "block": "si-castello-loka",
-       "at": "11:15"
-      },
-      {
-       "link": "si-bus-loka",
-       "at": "13:30",
-       "back": true
-      },
-      {
-       "block": "si-castello-lubiana",
-       "at": "15:30"
       }
      ]
     },
@@ -151,6 +151,35 @@
        ]
       },
       {
+       "title": "Škofja Loka e il castello di Lubiana",
+       "art": "loka",
+       "base": "ljubljana",
+       "plan_b": "Da ottobre a maggio il museo di Škofja Loka il lunedì è chiuso: si scambia questo giorno con quello di Bled. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
+       "stops": [
+        {
+         "link": "si-bus-loka",
+         "at": "10:20"
+        },
+        {
+         "block": "si-skofja-loka",
+         "at": "11:00"
+        },
+        {
+         "block": "si-castello-loka",
+         "at": "12:15"
+        },
+        {
+         "link": "si-bus-loka",
+         "at": "14:10",
+         "back": true
+        },
+        {
+         "block": "si-castello-lubiana",
+         "at": "15:30"
+        }
+       ]
+      },
+      {
        "title": "Bled, il lago e il castello sulla roccia",
        "art": "lago",
        "base": "ljubljana",
@@ -159,49 +188,20 @@
        "stops": [
         {
          "link": "si-bus-bled",
-         "at": "08:55"
+         "at": "09:30"
         },
         {
          "block": "si-castello-bled",
-         "at": "10:45"
+         "at": "11:00"
         },
         {
          "block": "si-lago-bled",
-         "at": "12:45"
+         "at": "13:00"
         },
         {
          "link": "si-bus-bled",
          "at": "16:00",
          "back": true
-        }
-       ]
-      },
-      {
-       "title": "Škofja Loka e il castello di Lubiana",
-       "art": "loka",
-       "base": "ljubljana",
-       "plan_b": "Da ottobre a maggio il museo di Škofja Loka il lunedì è chiuso: si scambia questo giorno con quello di Bled. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
-       "stops": [
-        {
-         "link": "si-bus-loka",
-         "at": "09:20"
-        },
-        {
-         "block": "si-skofja-loka",
-         "at": "10:00"
-        },
-        {
-         "block": "si-castello-loka",
-         "at": "11:15"
-        },
-        {
-         "link": "si-bus-loka",
-         "at": "13:30",
-         "back": true
-        },
-        {
-         "block": "si-castello-lubiana",
-         "at": "15:30"
         }
        ]
       },
@@ -310,7 +310,7 @@
      "art": "castello",
      "base": "bohinj",
      "kind": "transfer",
-     "plan_b": "La domenica il mercato è chiuso: si resta di più al castello o si cammina lungo il fiume. Se si perde il bus, ce n'è un altro circa un'ora dopo.",
+     "plan_b": "La domenica il mercato è chiuso: si resta di più al castello o si cammina lungo il fiume. Se si perde il bus, nei giorni feriali ce n'è un altro un'ora dopo; la domenica si aspetta molto di più.",
      "stops": [
       {
        "block": "si-castello-lubiana",
@@ -322,7 +322,7 @@
       },
       {
        "link": "si-bus-bohinj",
-       "at": "13:55"
+       "at": "14:55"
       }
      ]
     },
@@ -375,19 +375,19 @@
      "stops": [
       {
        "link": "si-bus-bohinj-bled",
-       "at": "08:48"
+       "at": "07:48"
       },
       {
        "block": "si-vintgar",
-       "at": "10:15"
+       "at": "09:15"
       },
       {
        "block": "si-lago-bled",
-       "at": "14:00"
+       "at": "13:00"
       },
       {
        "link": "si-bus-bohinj-bled",
-       "at": "17:18",
+       "at": "16:14",
        "back": true
       }
      ]
@@ -398,15 +398,15 @@
      "base": "ljubljana",
      "kind": "transfer",
      "keep": "È la notte di sicurezza prima del volo: da Bohinj all'aeroporto, nello stesso giorno, è troppo lungo.",
-     "plan_b": "Se le rocce sono bagnate si sale ai prati di Voje dalla strada, senza entrare nella gola. Le valigie restano dove si è dormito e si riprendono prima del bus. Se il bus è pieno o in ritardo, il prossimo passa circa un'ora dopo.",
+     "plan_b": "Se le rocce sono bagnate si sale ai prati di Voje dalla strada, senza entrare nella gola. Le valigie restano dove si è dormito e si riprendono prima del bus. Chi vuole restare di più prende il bus dopo, alle 13:48 o alle 14:48.",
      "stops": [
       {
        "block": "si-mostnica",
-       "at": "09:00"
+       "at": "08:30"
       },
       {
        "link": "si-bus-bohinj",
-       "at": "14:48",
+       "at": "12:48",
        "back": true
       }
      ]
@@ -467,7 +467,7 @@
        "art": "castello",
        "base": "bohinj",
        "kind": "transfer",
-       "plan_b": "La domenica il mercato è chiuso: si resta di più al castello o si cammina lungo il fiume. Se si perde il bus, ce n'è un altro circa un'ora dopo.",
+       "plan_b": "La domenica il mercato è chiuso: si resta di più al castello o si cammina lungo il fiume. Se si perde il bus, nei giorni feriali ce n'è un altro un'ora dopo; la domenica si aspetta molto di più.",
        "stops": [
         {
          "block": "si-castello-lubiana",
@@ -479,7 +479,7 @@
         },
         {
          "link": "si-bus-bohinj",
-         "at": "13:55"
+         "at": "14:55"
         }
        ]
       },
@@ -532,19 +532,19 @@
        "stops": [
         {
          "link": "si-bus-bohinj-bled",
-         "at": "08:48"
+         "at": "07:48"
         },
         {
          "block": "si-vintgar",
-         "at": "10:15"
+         "at": "09:15"
         },
         {
          "block": "si-lago-bled",
-         "at": "14:00"
+         "at": "13:00"
         },
         {
          "link": "si-bus-bohinj-bled",
-         "at": "17:18",
+         "at": "16:14",
          "back": true
         }
        ]
@@ -555,15 +555,15 @@
        "base": "ljubljana",
        "kind": "transfer",
        "keep": "È la notte di sicurezza prima del volo: da Bohinj all'aeroporto, nello stesso giorno, è troppo lungo.",
-       "plan_b": "Se le rocce sono bagnate si sale ai prati di Voje dalla strada, senza entrare nella gola. Le valigie restano dove si è dormito e si riprendono prima del bus. Se il bus è pieno o in ritardo, il prossimo passa circa un'ora dopo.",
+       "plan_b": "Se le rocce sono bagnate si sale ai prati di Voje dalla strada, senza entrare nella gola. Le valigie restano dove si è dormito e si riprendono prima del bus. Chi vuole restare di più prende il bus dopo, alle 13:48 o alle 14:48.",
        "stops": [
         {
          "block": "si-mostnica",
-         "at": "09:00"
+         "at": "08:30"
         },
         {
          "link": "si-bus-bohinj",
-         "at": "14:48",
+         "at": "12:48",
          "back": true
         }
        ]
@@ -597,7 +597,7 @@
   {
    "id": "si-monti-grotte-e-mare",
    "name": "Lubiana, Bohinj e Pirano, dai monti al mare",
-   "text": "Tutta la Slovenia dell'ovest in dieci giorni, solo con i bus: tre notti a Lubiana, con la montagna di casa e le grotte di Postumia, quattro sul lago di Bohinj, due a Pirano, città veneziana sul mare. Si cammina molto, con due salite vere, Šmarna gora e la Šija sopra la funivia del Vogel, che però è aperta solo in certi mesi. Si riparte da Pirano, passando per Trieste: la domenica il bus non c'è.",
+   "text": "Tutta la Slovenia dell'ovest in dieci giorni, solo con i bus: le grotte di Postumia e il castello di Lubiana, quattro notti sul lago di Bohinj, due a Pirano, città veneziana sul mare, e l'ultima a Lubiana. Si cammina molto, con una salita vera: la Šija, sopra la funivia del Vogel, che però è aperta solo in certi mesi; quando è ferma si sale a Vogar, a piedi dal paese. Da aprile a ottobre.",
    "photo": "piran",
    "months": [
     4,
@@ -613,7 +613,7 @@
    "vehicle": "public",
    "airport": "TRS",
    "budget_day_eur": null,
-   "budget_note": "Il costo al giorno è una stima. Pesano le grotte di Postumia e la funivia del Vogel, circa 35 € ciascuna. A luglio e agosto i letti di Pirano e di Lubiana costano di più.",
+   "budget_note": "Il costo al giorno è una stima. Pesano le grotte di Postumia e la funivia del Vogel, circa 35 € ciascuna: in aprile e in ottobre la funivia non c'è, e si spende un po' meno. A luglio e agosto i letti costano di più dappertutto.",
    "days": [
     {
      "title": "Arrivo e prima sera ai tre ponti",
@@ -633,40 +633,15 @@
      ]
     },
     {
-     "title": "Šmarna gora e il castello",
-     "art": "colle",
-     "base": "ljubljana",
-     "plan_b": "Con la pioggia non si sale: si va al mercato e nella città vecchia, e il castello è al coperto. Con il cielo che si apre, Šmarna gora si può fare anche la mattina del giorno dopo, prima delle grotte.",
-     "stops": [
-      {
-       "link": "si-bus-smarna",
-       "at": "08:45"
-      },
-      {
-       "block": "si-smarna-gora",
-       "at": "09:30"
-      },
-      {
-       "link": "si-bus-smarna",
-       "at": "12:15",
-       "back": true
-      },
-      {
-       "block": "si-castello-lubiana",
-       "at": "15:30"
-      }
-     ]
-    },
-    {
      "title": "Le grotte di Postumia, in treno sottoterra",
      "art": "grotta",
      "base": "ljubljana",
      "swappable": [],
-     "plan_b": "È il giorno giusto per la pioggia: sotto terra il tempo non cambia mai. Se i biglietti delle 12 sono finiti si sceglie un'altra ora. Il sabato i bus sono pochi: si guarda anche il treno.",
+     "plan_b": "È il giorno giusto per la pioggia: sotto terra il tempo non cambia mai, e il castello è al coperto. Se i biglietti delle 12 sono finiti si sceglie un'altra ora. Nel fine settimana i bus sono pochi: si guarda anche il treno, o si scambia il giorno.",
      "stops": [
       {
        "link": "si-bus-postojna",
-       "at": "10:00"
+       "at": "09:30"
       },
       {
        "block": "si-postojna",
@@ -674,12 +649,12 @@
       },
       {
        "link": "si-bus-postojna",
-       "at": "14:30",
+       "at": "14:45",
        "back": true
       },
       {
-       "block": "si-ponte-draghi",
-       "at": "17:30"
+       "block": "si-castello-lubiana",
+       "at": "16:15"
       }
      ]
     },
@@ -692,11 +667,11 @@
      "stops": [
       {
        "link": "si-bus-bohinj",
-       "at": "08:55"
+       "at": "09:55"
       },
       {
        "block": "si-mostnica",
-       "at": "13:00"
+       "at": "13:30"
       }
      ]
     },
@@ -724,11 +699,11 @@
      ]
     },
     {
-     "title": "Il Vogel, sopra il lago",
+     "title": "Una montagna sopra il lago",
      "art": "funivia",
      "base": "bohinj",
      "swappable": [],
-     "plan_b": "Se la funivia è ferma, o in alto ci sono nuvole, si sale a piedi a Vogar da Stara Fužina; con la pioggia si resta sulla riva. Il giorno si sceglie guardando il cielo: si può scambiare con quello di Bled.",
+     "plan_b": "In aprile, in ottobre e quando la funivia del Vogel è ferma, la montagna di oggi è Vogar: da Stara Fužina un sentiero segnato sale in un'ora e un quarto a un balcone sul lago, gratis. Con pioggia o temporali si resta sulla riva. Il giorno si sceglie guardando il cielo: si può scambiare con quello di Bled.",
      "stops": [
       {
        "link": "si-bus-vogel",
@@ -758,19 +733,19 @@
      "stops": [
       {
        "link": "si-bus-bohinj-bled",
-       "at": "08:48"
+       "at": "07:48"
       },
       {
        "block": "si-vintgar",
-       "at": "10:15"
+       "at": "09:15"
       },
       {
        "block": "si-lago-bled",
-       "at": "14:00"
+       "at": "13:00"
       },
       {
        "link": "si-bus-bohinj-bled",
-       "at": "17:18",
+       "at": "16:14",
        "back": true
       }
      ]
@@ -780,11 +755,11 @@
      "art": "pirano",
      "base": "piran",
      "kind": "transfer",
-     "plan_b": "Tra i due bus si pranza a Lubiana, vicino alla stazione. Se la corsa diretta per Pirano non c'è, si va a Koper e lì si cambia. La sera la piazza è aperta sempre.",
+     "plan_b": "L'ora del bus per Pirano cambia con il giorno: nei feriali parte alle 16:30, e d'estate anche a mezzogiorno; nel fine settimana alle 14:10. Intanto si pranza a Lubiana, vicino alla stazione. La piazza è aperta sempre, anche la sera tardi.",
      "stops": [
       {
        "link": "si-bus-bohinj",
-       "at": "08:48",
+       "at": "09:48",
        "back": true
       },
       {
@@ -823,15 +798,43 @@
      ]
     },
     {
-     "title": "Da Pirano a Trieste, poi il volo",
-     "art": "pirano",
-     "base": null,
-     "kind": "departure",
-     "plan_b": "La domenica e nelle feste italiane il bus da Koper a Trieste non va: si prenota una navetta diretta per l'aeroporto, per esempio con GoOpti. Con un volo presto si va a Trieste la sera prima.",
+     "title": "Di nuovo a Lubiana, nel parco",
+     "art": "colle",
+     "base": "ljubljana",
+     "kind": "transfer",
+     "keep": "È la notte di sicurezza prima del volo: da Pirano all'aeroporto, nello stesso giorno, i bus sono pochi.",
+     "plan_b": "Nei giorni feriali il bus parte da Pirano alle 8:25 o alle 10:25. Con il sole e buone gambe, nel pomeriggio si può salire a Šmarna gora con il bus 8. Con la pioggia si gira nella città vecchia.",
      "stops": [
       {
-       "link": "si-pirano-aeroporto",
-       "at": "09:30"
+       "link": "si-bus-pirano",
+       "at": "09:40",
+       "back": true
+      },
+      {
+       "block": "si-tivoli",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "Mercato, draghi e il volo",
+     "art": "drago",
+     "base": null,
+     "kind": "departure",
+     "plan_b": "La domenica e nei giorni di festa il mercato è chiuso: si cammina sotto i portici di Plečnik lungo il fiume e nel parco Tivoli. Se il volo è presto, il mercato si vede un altro giorno.",
+     "stops": [
+      {
+       "block": "si-mercato",
+       "at": "09:00"
+      },
+      {
+       "block": "si-ponte-draghi",
+       "at": "10:15"
+      },
+      {
+       "link": "si-bus-trieste-lubiana",
+       "at": "12:30",
+       "back": true
       }
      ]
     }

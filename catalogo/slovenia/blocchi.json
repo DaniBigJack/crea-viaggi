@@ -170,7 +170,7 @@
    "weather": false,
    "open": [
     "09:00",
-    "16:30"
+    "17:00"
    ],
    "closed_dates": [
     "2027-01-11/2027-01-13"
@@ -264,20 +264,21 @@
    "duration_h": 2.5,
    "difficulty": 3,
    "wild": 2,
-   "cost_eur": 0,
+   "cost_eur": 3,
    "optional": false,
    "weather": true,
    "open": [
     "08:00",
     "14:00"
    ],
+   "car_free": true,
    "walk": {
     "km": null,
     "up_m": 366,
     "hours": 2
    },
    "art": "colle",
-   "cost_note": "Il sentiero è gratis. Il bus si paga a parte.",
+   "cost_note": "Il sentiero è gratis: 3 € sono i due bus di città. Il numero 8 parte da Bavarski dvor circa ogni 20 minuti.",
    "warning": "Il sentiero è ripido, con radici e sassi: servono scarpe con la suola buona. Dopo la neve può esserci ghiaccio, e allora servono ramponcini e bastoncini. La strada per la cima della Grmada è più esposta: chi non è abituato resta su quella delle radici.",
    "text": "È la montagna di casa di chi vive a Lubiana: 669 metri, si raggiunge con il bus di città. Da Tacen si sale per il sentiero più amato, detto delle radici: 366 metri di salita, quasi un'ora, tra bosco, radici e qualche roccia. In cima ci sono una chiesetta, una trattoria e la vista sulla Sava e sulle Alpi. Prima di scendere si suona la campana dei desideri. Nel fine settimana c'è molta gente.",
    "photo": "smarna-gora",
@@ -286,7 +287,9 @@
    "sources": [
     "https://www.visitljubljana.com/en/visitors/sights-and-activities/active-holidays/hiking-trails/smarna-gora-route-via-spodnja-kuhinja-669-m",
     "https://www.visitljubljana.com/en/visitors/sights-and-activities/active-holidays/hiking-trails/smarna-gora-route-via-grmada-669-m",
-    "https://www.visitljubljana.com/assets/Dokumenti-PDF/Tiskovine-EN/Pohodne-poti-ANG.pdf"
+    "https://www.visitljubljana.com/assets/Dokumenti-PDF/Tiskovine-EN/Pohodne-poti-ANG.pdf",
+    "https://www.visitljubljana.com/en/visitors/in-focus/stories/spectacular-sunrise-hike-above-ljubljana-smarna-gora",
+    "https://www.visitljubljana.com/en/visitors/travel-information/getting-around/city-buses"
    ],
    "checked_at": "2026-12-26"
   },
@@ -294,7 +297,7 @@
    "id": "si-lago-bled",
    "destination": "slovenia",
    "base": "ljubljana",
-   "name": "Il giro del lago di Bled",
+   "name": "Bled e il suo lago",
    "category": "lago",
    "ll": [
     46.366,
@@ -471,7 +474,7 @@
    "art": "gola",
    "cost_note": "15 € con la navetta e l'audioguida. Ragazzi fino a 15 anni 5 €.",
    "warning": "D'inverno è chiusa: nel 2026 la navetta è partita il 3 aprile e la gola ha chiuso il 1° novembre. All'inizio di aprile si controlla se ha già riaperto. Si entra solo all'ora prenotata: i biglietti si comprano sul sito. Le tavole sono bagnate e possono essere scivolose.",
-   "text": "Una passerella di legno di 1.600 metri tra pareti di roccia, con il torrente Radovna verde sotto i piedi. Si cammina in un solo verso e poi si torna per un'altra strada: con il ritorno servono circa tre ore. Lungo il percorso crescono più di 600 specie di piante. Dalla stazione dei bus di Bled una navetta elettrica gratuita porta all'ingresso in venti minuti.",
+   "text": "Un sentiero di 1.600 metri tra pareti di roccia, in parte su ponti e passerelle di legno, con il torrente Radovna sotto i piedi: è aperto dal 1893. In fondo passa altissimo il ponte di pietra della ferrovia. Si cammina in un solo verso e poi si torna per un'altra strada: con il ritorno servono circa tre ore. Dalla stazione dei bus di Bled una navetta elettrica gratuita porta all'ingresso in venti minuti.",
    "photo": "vintgar",
    "chapter": "vintgar",
    "level": "researched",
@@ -480,6 +483,7 @@
     "https://www.vintgar.si/en/my-visit/pricelist/",
     "https://www.vintgar.si/en/my-visit/opening-hours/",
     "https://www.bled.si/en/what-to-see-do/attractions/6/1/",
+    "https://www.bled.si/en/what-to-see-do/attractions/6/vintgar-gorge/",
     "https://www.bled.si/en/information/getting-around-bled/2024081213233767/vintgar-shuttle/"
    ],
    "checked_at": "2026-12-26"
@@ -725,7 +729,7 @@
     "hours": 2.5
    },
    "art": "gola",
-   "cost_note": "4 € dal 1° aprile al 30 novembre, con un'assicurazione contro gli infortuni. Ragazzi 2 €.",
+   "cost_note": "4 € dal 1° aprile al 30 novembre, con un'assicurazione contro gli infortuni. Ragazzi 2 €. Si paga in contanti.",
    "warning": "Il sentiero è facile, con due salite brevi. Con il bagnato le rocce scivolano, e con la neve la gola non si fa: si sale a Voje dalla strada, che è gratis.",
    "text": "Da Stara Fužina si cammina accanto a un torrente che ha scavato la roccia in vasche, archi e corridoi stretti. Si comincia dal ponte del Diavolo, alto sopra l'acqua, e si esce nei prati di Voje, a circa 700 metri, dove c'è un rifugio. Chi ha ancora gambe va avanti in piano fino alla cascata in fondo alla valle: due ore e mezza da Stara Fužina, solo andata. Noi contiamo la gola, il rifugio e il ritorno.",
    "photo": "mostnica",
@@ -819,7 +823,7 @@
     "hours": 2.75
    },
    "art": "funivia",
-   "cost_note": "Andata e ritorno: 35 € in luglio e agosto; nel listino del 2026 ci sono anche 32 e 33 €, che leggiamo come prezzi di primavera e di settembre.",
+   "cost_note": "Andata e ritorno: 35 € in luglio e agosto; 32 € fino al 30 giugno, 33 € in settembre (listino 2026).",
    "warning": "Per la manutenzione la funivia resta ferma a lungo: nel 2026 dal 7 al 28 aprile e dal 21 settembre a dicembre. Prima di andare si guarda vogel.si. In alto fa fresco anche d'estate, e i temporali arrivano nel pomeriggio: si sale la mattina.",
    "text": "La funivia sale dal lago ai 1.535 metri della stazione alta, e la vista sul Triglav e sull'acqua è già tutta lì. Da qui un sentiero segnato porta alla Šija, 1.880 metri: un'ora e mezza e 340 metri di salita tra prati e roccia chiara. Chi vuole meno fatica si ferma a Orlove glave, mezz'ora. È la passeggiata più alta del viaggio, e si torna giù con la funivia.",
    "photo": "vogel",
@@ -923,7 +927,7 @@
    "car_free": true,
    "art": "pirano",
    "cost_note": "Le strade e la piazza sono gratis.",
-   "text": "Una città veneziana su una punta di terra: calli strette, panni stesi e il mare da tre lati. La piazza ovale era il porticciolo delle barche da pesca e del sale, riempito nel 1894. In mezzo c'è la statua di Giuseppe Tartini, il violinista nato qui nel 1692. La casa rossa d'angolo, la Veneziana, è del Quattrocento ed è la più vecchia della piazza. Qui l'italiano è lingua di casa: è sui cartelli.",
+   "text": "Una città veneziana su una punta di terra: calli strette, panni stesi e il mare da tre lati. La piazza ovale era il porticciolo delle barche da pesca e del sale, riempito nel 1894. In mezzo c'è la statua di Giuseppe Tartini, il violinista nato qui nel 1692. La casa Veneziana, gotica, è del Quattrocento ed è la più vecchia della piazza. Qui si parla anche italiano: ci sono scuole nella nostra lingua.",
    "photo": "piran",
    "chapter": "piran",
    "level": "researched",
@@ -931,7 +935,7 @@
     "https://www.portoroz.si/en/objects/tartini-square/",
     "https://www.portoroz.si/en/objects/venetian-house/",
     "https://www.portoroz.si/en/piran-the-city-of-art/",
-    "https://arriva.si/en/passenger-transport/city-bus-transport/city-transport-piran/"
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/SVN.pdf"
    ],
    "checked_at": "2026-12-26"
   },
@@ -979,7 +983,8 @@
    "level": "researched",
    "sources": [
     "https://www.portoroz.si/en/services/climb-the-piran-town-walls/",
-    "https://www.portoroz.si/en/2978/7606-visit-of-the-walls-of-piran"
+    "https://www.portoroz.si/en/what-to-do/experiences-and-excursions/item/18358-climb-the-piran-town-walls/",
+    "https://commons.wikimedia.org/wiki/File:Piran_city_walls_battlement-0820.jpg"
    ],
    "checked_at": "2026-12-26"
   },

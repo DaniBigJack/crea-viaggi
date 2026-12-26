@@ -98,8 +98,20 @@
     13.4722
    ],
    "before_min": null,
-   "to_town": "Per Lubiana ci sono bus e pulmini diretti, da prenotare: circa un'ora e mezza, da 20 €. L'aeroporto ha anche la sua stazione dei treni, a mezz'ora da Trieste Centrale. A Trieste volano compagnie italiane da Roma, tutto l'anno, e da Napoli; altre rotte cambiano con la stagione.",
-   "sleep": null,
+   "to_town": "Per Lubiana ci sono bus e pulmini diretti, da prenotare: circa un'ora e mezza, da 20 €. L'aeroporto ha anche la sua stazione dei treni, a mezz'ora da Trieste Centrale. I voli nazionali arrivano da Roma e da Napoli; le altre rotte cambiano con la stagione.",
+   "sleep": {
+    "area": "Ronchi dei Legionari, nel paese a pochi minuti dal terminal",
+    "why": "Dentro l'aeroporto non ci sono letti, e di notte da Trieste e dalla Slovenia non ci si arriva con i mezzi. In paese ci sono alberghi semplici e camere, a due o tre chilometri: si chiede se accompagnano al terminal.",
+    "avoid": "Gli alberghi nel centro di Trieste, prima di un volo all'alba: sono a più di trenta chilometri.",
+    "parking": null,
+    "busy": null,
+    "search": "Ronchi dei Legionari",
+    "sources": [
+     "https://www.aeroporto.net/aeroporto-trieste/",
+     "https://worldtravelguide.net/guides/europe/italy/trieste-friuli-venezia-giulia-airport/airport-hotels"
+    ],
+    "checked_at": "2026-12-26"
+   },
    "sources": [
     "https://www.nomago.si/en/shuttle/transfer-to-trieste-airport",
     "https://www.e656.net/orario/treni-aeroporto-trieste-ronchi-dei-legionari.html",
@@ -117,7 +129,18 @@
    ],
    "before_min": null,
    "to_town": "È a 26 chilometri dalla città. Il bus pubblico va alla stazione dei bus di Lubiana in 30-60 minuti, 4 €; la sera servono una navetta o un taxi. Non abbiamo trovato voli diretti sicuri dall'Italia: di solito si fa scalo.",
-   "sleep": null,
+   "sleep": {
+    "area": "I villaggi intorno all'aeroporto: Zgornji Brnik, Cerklje, Šenčur",
+    "why": "Sono a pochi minuti dal terminal, e più di una casa accompagna gli ospiti in aeroporto: si chiede quando si prenota, con l'ora del volo.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Zgornji Brnik, Slovenia",
+    "sources": [
+     "https://hotel.routard.com/airport/si/lju.en-gb.html?aid=304142"
+    ],
+    "checked_at": "2026-12-26"
+   },
    "sources": [
     "https://www.visitljubljana.com/en/visitors/travel-information/how-to-reach-ljubljana",
     "https://www.cestee.com/airport/ljubljana-lju/transport"
@@ -185,7 +208,7 @@
     13.888
    ],
    "sleep": {
-    "area": "Ribčev Laz, sul lago, o Stara Fužina, un paese di case di pietra a due passi",
+    "area": "Ribčev Laz, sul lago, o Stara Fužina, il paese accanto",
     "why": "A Ribčev Laz si fermano il bus da Lubiana e il battello. Da Stara Fužina partono a piedi la gola della Mostnica e la salita a Vogar. Bled, d'estate, costa di più: qui si dorme in camere private e pensioni.",
     "avoid": "Bohinjska Bistrica, sei chilometri prima del lago, costa meno e ha la stazione dei treni, ma ogni mattina serve un bus.",
     "parking": null,

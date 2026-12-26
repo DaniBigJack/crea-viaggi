@@ -60,14 +60,23 @@
    ],
    "weather": false,
    "cost_eur": 4,
-   "cost_note": "4 € nei giorni feriali, 3 € la domenica (novembre 2026).",
+   "cost_note": "4 € nei giorni feriali, 3 € il sabato, la domenica e nelle feste (orario di gennaio 2027).",
    "book_ahead": false,
+   "runs": [
+    "06:06",
+    "21:00"
+   ],
+   "runs_back": [
+    "05:10",
+    "20:10"
+   ],
    "operator": "Arriva",
    "text": "Il bus pubblico va dall'aeroporto alla stazione dei bus di Lubiana in mezz'ora con le corse dirette, in circa un'ora con quelle che fanno tutte le fermate. Il biglietto si fa a bordo o alla macchinetta della fermata.",
-   "warning": "Una guida dà una corsa all'ora, dalle 5 alle 21 circa; la sera e nel fine settimana ce ne sono meno, e le pagine non sono d'accordo. Si guarda arriva.si. Dopo le 21 servono una navetta prenotata, da circa 12 € a persona, o un taxi.",
+   "warning": "La domenica le corse sono circa una all'ora, con qualche buco: per esempio tra le 7:46 e le 10. Dall'aeroporto l'ultima sicura è alle 21, verso l'aeroporto alle 20:10. Fuori da queste ore servono una navetta prenotata, da circa 12 € a persona, o un taxi.",
    "sources": [
     "https://www.visitljubljana.com/en/visitors/travel-information/how-to-reach-ljubljana",
     "https://www.cestee.com/airport/ljubljana-lju/transport",
+    "https://arriva.si/en/timetables/",
     "https://ljubljana-slovenia.com/airport-to-city-center"
    ],
    "checked_at": "2026-12-26"
@@ -78,7 +87,7 @@
    "from": "ljubljana",
    "to": "si-lago-bled",
    "both_ways": true,
-   "hours": 1.5,
+   "hours": 1.25,
    "months": [
     1,
     2,
@@ -94,16 +103,25 @@
     12
    ],
    "weather": false,
-   "cost_eur": 7,
-   "cost_note": "Circa 7 €: è il prezzo del tariffario unico per 55-60 chilometri, la distanza l'abbiamo contata noi. Il sabato, la domenica e nei giorni di festa costa il 25% in meno.",
+   "cost_eur": 6.5,
+   "cost_note": "6,50 € con le corse dirette, 7 € con le altre. Il sabato, la domenica e nei giorni di festa costa il 25% in meno.",
    "book_ahead": false,
    "every_min": 60,
+   "runs": [
+    "06:55",
+    "20:55"
+   ],
+   "runs_back": [
+    "07:30",
+    "20:30"
+   ],
    "operator": "Arriva",
-   "text": "Dalla stazione dei bus di Lubiana partono più di 20 corse al giorno, tra le 6 e le 21. Le dirette ci mettono un'ora, le altre un'ora e venti. A Bled si scende in centro, a cinque minuti dal lago.",
-   "warning": "Nel fine settimana d'estate i bus si riempiono: si arriva alla fermata un quarto d'ora prima. Dal 4 gennaio 2027 alcune corse della regione cambiano: si guarda ap-ljubljana.si il giorno prima.",
+   "text": "Dalla stazione dei bus di Lubiana partono circa 35 corse nei giorni feriali e 17 la domenica. Le dirette ci mettono un'ora, le altre un'ora e venti. A Bled si scende in centro, a cinque minuti dal lago.",
+   "warning": "Nel fine settimana d'estate i bus si riempiono: si arriva alla fermata un quarto d'ora prima. La domenica passa circa un bus all'ora. Dal 4 gennaio 2027 alcune corse della regione cambiano: si guarda arriva.si il giorno prima.",
    "sources": [
     "https://www.ap-ljubljana.si/en/tourism/bled",
     "https://www.ap-ljubljana.si/en/bus/Ljubljana%20bus%20station-to-Bled",
+    "https://arriva.si/en/timetables/",
     "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf",
     "https://www.ap-ljubljana.si/en/unified-tickets"
    ],
@@ -132,13 +150,22 @@
    ],
    "weather": false,
    "cost_eur": 3.5,
-   "cost_note": "Circa 3,50 €: il tariffario unico per 20-25 chilometri. Il sabato, la domenica e nei giorni di festa costa il 25% in meno.",
+   "cost_note": "3,50 €. Il sabato, la domenica e nei giorni di festa costa il 25% in meno.",
    "book_ahead": false,
    "every_min": 60,
-   "text": "Nei giorni feriali parte un bus ogni mezz'ora, la domenica 15 in tutto il giorno. Il viaggio dura 37 minuti e finisce vicino al centro vecchio.",
+   "runs": [
+    "06:20",
+    "22:20"
+   ],
+   "runs_back": [
+    "05:10",
+    "21:10"
+   ],
+   "text": "Nei giorni feriali parte un bus ogni mezz'ora, la domenica circa uno all'ora: da Lubiana al minuto 20, da Škofja Loka al minuto 10. Il viaggio dura 37 minuti e finisce vicino al centro vecchio.",
    "sources": [
     "https://www.ap-ljubljana.si/en/tourism/skofja-loka",
     "https://www.ap-ljubljana.si/en/bus/Ljubljana%20bus%20station-to-%C5%A0kofja%20Loka",
+    "https://arriva.si/en/timetables/",
     "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf",
     "https://www.ap-ljubljana.si/en/unified-tickets"
    ],
@@ -166,15 +193,16 @@
     12
    ],
    "weather": false,
-   "cost_eur": 6.5,
-   "cost_note": "Circa 6,50 €: il tariffario unico per 50-55 chilometri. Il sabato, la domenica e nei giorni di festa costa il 25% in meno.",
+   "cost_eur": 7,
+   "cost_note": "Da 6,50 a 7 €, secondo la strada. Il sabato, la domenica e nei giorni di festa costa il 25% in meno.",
    "book_ahead": false,
-   "text": "Il viaggio dura circa 50 minuti fino alla stazione dei bus di Postojna; da lì alle grotte si cammina una ventina di minuti. Alcune corse dei giorni feriali si fermano proprio davanti alle grotte: cercando si scrive \"Postojnska jama\".",
-   "warning": "Nei giorni feriali ci sono 21 corse, la domenica 14, il sabato solo 7: il sabato si guarda l'orario prima di comprare il biglietto delle grotte. Le ore del programma sono indicative.",
+   "text": "Il viaggio dura da 50 minuti a un'ora fino alla stazione dei bus di Postojna; da lì alle grotte si cammina una ventina di minuti. Alcune corse dei giorni feriali si fermano proprio davanti alle grotte: cercando si scrive \"Postojnska jama\".",
+   "warning": "Le ore del programma sono indicative. Con Arriva, nei giorni feriali: da Lubiana alle 8:30 e alle 10:30, da Postojna alle 14:45 e alle 17:30; nel fine settimana solo alle 9:30, e il ritorno alle 19:15. Le altre compagnie, e il treno, ne aggiungono: il sabato in tutto sono 7. Si guarda ap-ljubljana.si prima di comprare il biglietto delle grotte.",
    "sources": [
     "https://www.ap-ljubljana.si/en/tourism/postojna",
     "https://www.ap-ljubljana.si/en/bus/Ljubljana%20bus%20station-to-Postojna",
     "https://www.postojnska-jama.eu/assets/Uploads/Avtobusni-vozni-red-pok-2026-03.pdf",
+    "https://arriva.si/en/timetables/",
     "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf",
     "https://www.ap-ljubljana.si/en/unified-tickets"
    ],
@@ -186,7 +214,7 @@
    "from": "ljubljana",
    "to": "bohinj",
    "both_ways": true,
-   "hours": 2.25,
+   "hours": 2,
    "months": [
     1,
     2,
@@ -207,11 +235,13 @@
    "book_ahead": false,
    "every_min": 60,
    "operator": "Arriva",
-   "text": "Un bus diretto passa per Kranj, Bled e Bohinjska Bistrica e arriva a Ribčev Laz, sul lago, in due ore. Parte circa ogni ora, dalle 6 del mattino: da Lubiana al minuto 55, da Ribčev Laz al minuto 48 nelle corse che abbiamo letto. Le valigie vanno sotto.",
-   "warning": "Nel fine settimana qualche ora manca. L'ultimo ritorno per Lubiana è alle 20:40 nei giorni feriali e alle 19:40 nel fine settimana. L'orario si guarda il giorno prima su ap-ljubljana.si.",
+   "text": "Un bus diretto passa per Kranj, Bled e Bohinjska Bistrica e arriva a Ribčev Laz, sul lago, in due ore. Nei giorni feriali parte ogni ora: da Lubiana al minuto 55, da Ribčev Laz al minuto 48.",
+   "warning": "Nel fine settimana e nelle feste mancano diverse corse: da Lubiana ci sono sempre alle 6:55, 9:55, 10:55, 11:55, 12:55 e 14:55. Le ore del programma valgono tutti i giorni. L'ultimo ritorno per Lubiana passa verso le 20:40 nei feriali e le 19:40 nel fine settimana. Si controlla il giorno prima su arriva.si.",
    "sources": [
     "https://www.ap-ljubljana.si/en/tourism/bohinj",
     "https://www.ap-ljubljana.si/en/bus/Ljubljana-to-Rib%C4%8Dev%20Laz",
+    "https://arriva.si/en/changes-to-departures-on-the-ljubljana-bohinj-and-ljubljana-ratece-routes/",
+    "https://arriva.si/en/timetables/",
     "https://www.rome2rio.com/Bus/Lake-Bohinj/Ljubljana",
     "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf",
     "https://www.ap-ljubljana.si/en/unified-tickets"
@@ -246,9 +276,10 @@
    "every_min": 60,
    "operator": "Arriva",
    "text": "È lo stesso bus che va a Lubiana: da Ribčev Laz a Bled ci vogliono 36 minuti. A Bled si ferma alla stazione dei bus, da dove parte anche la navetta gratuita per la gola di Vintgar.",
-   "warning": "Passa circa ogni ora, e nel fine settimana qualche corsa manca. L'ultimo bus per il lago di Bohinj parte da Bled dopo le 22, ma si controlla il giorno prima.",
+   "warning": "Nei giorni feriali passa ogni ora. La domenica e nelle feste mancano diverse corse: per tornare a Bohinj, dopo quella delle 16:14 la prossima parte da Bled alle 20:18. Si controlla il giorno prima.",
    "sources": [
     "https://www.ap-ljubljana.si/en/bus/Bled-to-Rib%C4%8Dev%20Laz",
+    "https://arriva.si/en/timetables/",
     "https://www.ap-ljubljana.si/en/tourism/bohinj",
     "https://tanya.guide/bled-to-bohinj/",
     "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf",
@@ -322,42 +353,6 @@
    "checked_at": "2026-12-26"
   },
   {
-   "id": "si-bus-smarna",
-   "by": "bus",
-   "from": "ljubljana",
-   "to": "si-smarna-gora",
-   "both_ways": true,
-   "hours": 0.75,
-   "months": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "weather": false,
-   "cost_eur": 1.5,
-   "cost_note": "1,50 € a corsa, e in 90 minuti si può cambiare. La tessera Urbana costa 2 €; si paga anche con la carta di credito.",
-   "book_ahead": false,
-   "every_min": 20,
-   "operator": "LPP",
-   "text": "Il bus di città numero 8 parte dal centro, dalla fermata Bavarski dvor, circa ogni 20 minuti, e in mezz'ora porta a Tacen, dove comincia il sentiero.",
-   "warning": "La domenica e nei giorni di festa a volte passano altre linee, la 1B e la 1D: si guarda il tabellone alla fermata.",
-   "sources": [
-    "https://www.visitljubljana.com/en/visitors/in-focus/stories/spectacular-sunrise-hike-above-ljubljana-smarna-gora",
-    "https://www.visitljubljana.com/assets/Dokumenti-PDF/Tiskovine-EN/Pohodne-poti-ANG.pdf",
-    "https://www.visitljubljana.com/en/visitors/travel-information/getting-around/city-buses"
-   ],
-   "checked_at": "2026-12-26"
-  },
-  {
    "id": "si-bus-pirano",
    "by": "bus",
    "from": "ljubljana",
@@ -380,55 +375,16 @@
    ],
    "weather": false,
    "cost_eur": 14,
-   "cost_note": "Circa 14 €: il tariffario unico per 125-130 chilometri; il massimo per tutto il Paese è 16,50 €. Il sabato, la domenica e nei giorni di festa costa il 25% in meno.",
+   "cost_note": "14 € per 126 chilometri; 10,50 € il sabato, la domenica e nelle feste.",
    "book_ahead": false,
    "operator": "Arriva",
-   "text": "Il bus diretto di Arriva parte dal binario 12 della stazione dei bus e arriva a Pirano in due ore e cinque minuti, passando per Koper e Portorose.",
-   "warning": "Le corse sono poche: una domenica di novembre 2026 partivano alle 14:10, alle 15:30 e alle 18:30. Si guarda ap-ljubljana.si prima di comprare altri biglietti. Se la diretta non c'è, si va a Koper e si cambia.",
+   "text": "Il bus diretto di Arriva parte dal binario 12 della stazione dei bus e arriva a Pirano in due ore e cinque minuti, passando per Koper e Portorose. Sono poche corse al giorno, e cambiano tra feriali e fine settimana: le ore sono nell'avviso.",
+   "warning": "Da Lubiana: nei feriali alle 10:10, 16:30 e 18:10, dall'estate anche alle 12; nel fine settimana alle 7 e alle 14:10, e in certi giorni alle 15:30 e alle 18:30. Da Pirano: nei feriali alle 8:25, 10:25 e 12:45; nel fine settimana alle 9:40 e alle 18:30. Sono gli orari di gennaio e luglio 2027 su arriva.si: si controllano il giorno prima.",
    "sources": [
     "https://www.ap-ljubljana.si/en/bus/Ljubljana%20bus%20station-to-Piran",
-    "https://arriva.si/en/changes-to-the-piran-ljubljana-and-ljubljana-piran-service/",
+    "https://arriva.si/en/timetables/",
     "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf",
     "https://www.ap-ljubljana.si/en/unified-tickets"
-   ],
-   "checked_at": "2026-12-26"
-  },
-  {
-   "id": "si-pirano-aeroporto",
-   "by": "bus",
-   "from": "piran",
-   "to": "TRS",
-   "both_ways": false,
-   "hours": 3.75,
-   "months": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "weather": false,
-   "cost_eur": 14,
-   "cost_note": "In tutto circa 14 €: 3 € fino a Koper, 4,40 € fino a Trieste più 1,30 € per la valigia, circa 5 € il treno per l'aeroporto.",
-   "book_ahead": false,
-   "closed_days": [
-    7
-   ],
-   "operator": "Arriva, Trenitalia",
-   "text": "Tre pezzi: il bus da Pirano a Koper, il bus internazionale da Koper a Trieste in 40 minuti, e il treno da Trieste Centrale alla stazione Trieste Airport in mezz'ora. L'autostazione di Trieste è accanto alla stazione dei treni. Nel conto ci sono circa due ore di attese.",
-   "warning": "Da Koper a Trieste: dal lunedì al venerdì alle 8:30, 11:00, 12:30, 14:00, 15:45 e 18:00; il sabato alle 7:30, 10:30 e 17:30. Nei giorni di festa italiani non va. Al confine può esserci coda. Con un volo presto si dorme a Trieste.",
-   "sources": [
-    "https://arriva.si/en/passenger-transport/international-transfers/international-transfers-koper-trieste/",
-    "https://arriva.si/wp-content/uploads/2026/07/Cenik_Koper-Trst_1.7.2024.pdf",
-    "https://www.e656.net/orario/treni-aeroporto-trieste-ronchi-dei-legionari.html",
-    "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf"
    ],
    "checked_at": "2026-12-26"
   },
