@@ -564,6 +564,64 @@
         "https://en.wikipedia.org/wiki/Stokmarknes"
       ],
       "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-balene-andenes",
+      "destination": "norvegia-nord",
+      "base": "andenes",
+      "name": "Le balene davanti ad Andenes",
+      "category": "battello",
+      "ll": [69.3268, 16.1334],
+      "months": [5, 6, 7, 8, 9],
+      "duration_h": 4.5,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 159.13,
+      "cost_note": "Da 1.690 NOK, sulla barca grande; compresa la mostra sulle balene.",
+      "optional": false,
+      "weather": true,
+      "book_ahead": true,
+      "warning": "Vedere le balene non è mai sicuro: per la compagnia luglio è il mese con meno capodogli, giugno e agosto sono migliori. Con mare mosso non si parte. Si arriva 45 minuti prima. Le ore di partenza si vedono solo quando si prenota.",
+      "text": "Davanti ad Andenes il fondo scende oltre i 1.000 metri poco lontano dalla costa: per questo i capodogli ci sono tutto l'anno. La barca grande sta fuori tre o quattro ore ed è per tutte le età. Se non si vede nessun cetaceo, la compagnia offre un'altra uscita.",
+      "photo": null,
+      "art": "faro",
+      "level": "researched",
+      "sources": [
+        "https://www.whalesafari.no/trips-andenes",
+        "https://www.whalesafari.no/whale-watching-from-andenes-with-traditional-boat",
+        "https://www.whalesafari.no/when-to-see-whales",
+        "https://www.whalesafari.no/whale-center"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "no-bunes",
+      "destination": "norvegia-nord",
+      "base": "reine",
+      "name": "Spiaggia di Bunes, dal fiordo di Reine",
+      "category": "escursione",
+      "ll": [67.97768, 12.96672],
+      "months": [6, 7, 8, 9],
+      "duration_h": 4,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 0,
+      "cost_note": "Il sentiero è gratuito. Il prezzo del battello non è stato trovato.",
+      "optional": true,
+      "alternative": "Si resta sul battello e si guarda il fiordo dall'acqua.",
+      "weather": true,
+      "warning": "A Vindstad non ci sono negozi: si porta da mangiare. Sotto l'Helvetestinden cadono sassi. L'ora del battello di ritorno si controlla prima di salire.",
+      "text": "Ci si arriva solo in battello, da Reine a Vindstad. Poi si cammina un'ora: attraverso il villaggio, su per un colle di 80 metri e giù fino alla grande spiaggia aperta sull'oceano, chiusa tra due montagne.",
+      "photo": null,
+      "art": "spiaggia",
+      "walk": {
+        "km": 5.6,
+        "up_m": 80,
+        "hours": 2
+      },
+      "level": "researched",
+      "sources": ["https://visitlofoten.com/en/guide/bunes-beach-hiking-trail-in-lofoten/"],
+      "checked_at": "2026-12-26"
     }
   ]
 }

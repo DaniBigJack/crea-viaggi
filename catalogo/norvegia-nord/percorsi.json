@@ -846,6 +846,360 @@
           ]
         }
       ]
+    },
+    {
+      "id": "no-lofoten-senza-auto",
+      "name": "Lofoten senza auto, con calma",
+      "text": "Sei giorni con una sola base a Svolvær e l'autobus: il Trollfjord in battello, Henningsvær, Kabelvåg e la grande chiesa di legno. L'ultima notte è a Harstad, vicino all'aeroporto. Al costo vanno aggiunti gli autobus: il prezzo di ogni corsa non l'abbiamo trovato.",
+      "photo": "henningsvaer",
+      "months": [6, 7, 8, 9],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "EVE",
+      "tested": false,
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Dall'aeroporto alle isole",
+          "art": "porto",
+          "base": "svolvaer",
+          "kind": "arrival",
+          "plan_b": "Se il volo arriva tardi per l'autobus delle 17:05, si dorme a Harstad e si parte il giorno dopo con quello delle 11:00.",
+          "stops": [
+            { "link": "no-bus-evenes-svolvaer" }
+          ]
+        },
+        {
+          "title": "Il porto e il fiordo stretto",
+          "art": "stretto",
+          "base": "svolvaer",
+          "plan_b": "Se il mare è mosso i battelli non escono: la gita si sposta a uno dei giorni dopo, e oggi si va a Kabelvåg, dieci minuti di autobus.",
+          "stops": [
+            { "block": "no-svolvaer", "at": "10:00" },
+            { "block": "no-trollfjord", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Henningsvær, il villaggio sulle isolette",
+          "art": "ponte",
+          "base": "svolvaer",
+          "plan_b": "Con vento e pioggia forte ci si ferma nei caffè del villaggio e si torna con la prima corsa. Se è una domenica fuori dalla piena estate, si scambia con il giorno del Trollfjord.",
+          "stops": [
+            { "link": "no-bus-svolvaer-henningsvaer" },
+            { "block": "no-henningsvaer", "at": "11:30" },
+            { "link": "no-bus-svolvaer-henningsvaer", "back": true }
+          ]
+        },
+        {
+          "title": "Il villaggio più antico e la sua cattedrale",
+          "art": "porto",
+          "base": "svolvaer",
+          "plan_b": "È anche il giorno di riserva: se il battello per il Trollfjord non è uscito, si prova oggi. Con la pioggia, a Kabelvåg ci sono il museo delle Lofoten e l'acquario.",
+          "stops": [
+            { "block": "no-kabelvag", "at": "10:30" },
+            { "block": "no-chiesa-vagan", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Verso Harstad, in autobus",
+          "art": "strada",
+          "base": "harstad",
+          "plan_b": "Si cambia in aeroporto e l'attesa può essere lunga: c'è il tempo per mangiare. Se si perde la corsa delle 09:40 si prende quella delle 15:05, e la passeggiata si fa domani.",
+          "stops": [
+            { "link": "no-bus-evenes-svolvaer", "at": "09:40", "back": true },
+            { "link": "no-bus-evenes-harstad" },
+            { "block": "no-harstad-porto", "at": "17:00" }
+          ]
+        },
+        {
+          "title": "La chiesa di pietra, poi il volo",
+          "art": "chiesa",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Fino a Trondenes ci vogliono 45 minuti a piedi lungo il mare, o 15 in autobus. Se il volo è al mattino la chiesa si salta. Se l'autobus dell'aeroporto non passa in tempo si prenota un taxi la sera prima.",
+          "stops": [
+            { "block": "no-trondenes", "at": "10:00" },
+            { "link": "no-bus-evenes-harstad", "back": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-lofoten-autobus",
+      "name": "Lofoten in autobus, fino a Reine",
+      "text": "Nove giorni senza guidare, da Svolvær fino a dove finisce la strada: il Trollfjord, Henningsvær, tre notti a Reine tra le case rosse, e Harstad prima del volo. Al costo vanno aggiunti gli autobus: una tessera di sette giorni, 187 € a persona, basta per quasi tutti.",
+      "photo": "reine",
+      "months": [6, 7, 8, 9],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "EVE",
+      "tested": false,
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Dall'aeroporto alle isole",
+          "art": "porto",
+          "base": "svolvaer",
+          "kind": "arrival",
+          "plan_b": "Se il volo arriva tardi per l'autobus delle 17:05, si dorme a Harstad e si parte il giorno dopo con quello delle 11:00.",
+          "stops": [
+            { "link": "no-bus-evenes-svolvaer" }
+          ]
+        },
+        {
+          "title": "Il porto e il fiordo stretto",
+          "art": "stretto",
+          "base": "svolvaer",
+          "plan_b": "Se il mare è mosso i battelli non escono: la gita si sposta a uno dei giorni dopo, e oggi si va a Kabelvåg, dieci minuti di autobus.",
+          "stops": [
+            { "block": "no-svolvaer", "at": "10:00" },
+            { "block": "no-trollfjord", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Henningsvær, il villaggio sulle isolette",
+          "art": "ponte",
+          "base": "svolvaer",
+          "plan_b": "Con vento e pioggia forte ci si ferma nei caffè del villaggio e si torna con la prima corsa. Se è una domenica fuori dalla piena estate, si scambia con il giorno del Trollfjord.",
+          "stops": [
+            { "link": "no-bus-svolvaer-henningsvaer" },
+            { "block": "no-henningsvaer", "at": "11:30" },
+            { "link": "no-bus-svolvaer-henningsvaer", "back": true }
+          ]
+        },
+        {
+          "title": "Kabelvåg, poi in autobus fino a Reine",
+          "art": "ponte",
+          "base": "reine",
+          "plan_b": "Le valigie restano in albergo fino all'ora dell'autobus. Se si perde quello delle 14:00, l'ultimo è alle 20:10 e arriva quasi alle 23: si avvisa chi ci ospita.",
+          "stops": [
+            { "block": "no-kabelvag", "at": "10:00" },
+            { "link": "no-bus-svolvaer-reine", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Tre villaggi sull'acqua",
+          "art": "rorbu",
+          "base": "reine",
+          "plan_b": "Fino a Hamnøy sono poco più di due chilometri sulla strada e sui ponti. Con vento forte si va e si torna in autobus, oppure si resta a Reine e si guarda dalla riva.",
+          "stops": [
+            { "block": "no-reine", "at": "10:00" },
+            { "block": "no-hamnoy", "at": "14:30" }
+          ]
+        },
+        {
+          "title": "Å, dove finisce la strada",
+          "art": "lago",
+          "base": "reine",
+          "waiting": ["no-bunes"],
+          "plan_b": "Con la pioggia ci sono i due musei al coperto: il giorno prima si controlla che siano aperti. Se l'autobus non c'è all'ora giusta, il taxi si prenota la sera prima.",
+          "stops": [
+            { "link": "no-bus-reine-aa" },
+            { "block": "no-aa", "at": "11:00" },
+            { "link": "no-bus-reine-aa", "back": true }
+          ]
+        },
+        {
+          "title": "Ritorno per la capitale antica",
+          "art": "chiesa",
+          "base": "svolvaer",
+          "plan_b": "Se si perde l'autobus delle 11:25 ce n'è un altro la sera: allora la chiesa si lascia. Con la pioggia, a Kabelvåg c'è l'acquario: gli orari si controllano prima.",
+          "stops": [
+            { "link": "no-bus-svolvaer-reine", "at": "11:25", "back": true },
+            { "block": "no-chiesa-vagan", "at": "16:30" }
+          ]
+        },
+        {
+          "title": "Verso Harstad, in autobus",
+          "art": "strada",
+          "base": "harstad",
+          "plan_b": "Si cambia in aeroporto e l'attesa può essere lunga: c'è il tempo per mangiare. Se si perde la corsa delle 09:40 si prende quella delle 15:05, e la passeggiata si fa domani.",
+          "stops": [
+            { "link": "no-bus-evenes-svolvaer", "at": "09:40", "back": true },
+            { "link": "no-bus-evenes-harstad" },
+            { "block": "no-harstad-porto", "at": "17:00" }
+          ]
+        },
+        {
+          "title": "La chiesa di pietra, poi il volo",
+          "art": "chiesa",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Fino a Trondenes ci vogliono 45 minuti a piedi lungo il mare, o 15 in autobus. Se il volo è al mattino la chiesa si salta. Se l'autobus dell'aeroporto non passa in tempo si prenota un taxi la sera prima.",
+          "stops": [
+            { "block": "no-trondenes", "at": "10:00" },
+            { "link": "no-bus-evenes-harstad", "back": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-nord-senza-auto",
+      "name": "Da Tromsø alle Lofoten, senza auto",
+      "text": "Due settimane con battelli, traghetti e autobus: Tromsø, l'isola di Senja dal finestrino, una notte ad Andenes, il paese delle balene, poi Svolvær, Reine e Å. Due giorni sono quasi solo di viaggio. Al costo vanno aggiunti gli autobus: il prezzo di ogni corsa non l'abbiamo trovato.",
+      "photo": "hamnoy",
+      "months": [6, 7, 8],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "TOS",
+      "airport_out": "EVE",
+      "tested": false,
+      "budget_day_eur": null,
+      "early_visits": ["no-storgata"],
+      "days": [
+        {
+          "title": "Arrivo a Tromsø",
+          "art": "porto",
+          "base": "tromso",
+          "kind": "arrival",
+          "stops": [
+            { "link": "no-aeroporto-tromso" }
+          ]
+        },
+        {
+          "title": "La città dell'Artico",
+          "art": "cabina",
+          "base": "tromso",
+          "plan_b": "Con vento forte la funivia non parte: si riprova domani, che è anche il giorno di riserva.",
+          "stops": [
+            { "block": "no-museo-polare", "at": "11:00" },
+            { "block": "no-cattedrale-artica", "at": "14:00" },
+            { "block": "no-funivia-tromso", "at": "15:30" }
+          ]
+        },
+        {
+          "title": "Fiori e foche",
+          "art": "citta",
+          "base": "tromso",
+          "plan_b": "Il giardino è a circa tre chilometri dal centro: con la pioggia si va in taxi, o si va solo a Polaria. Se domani è sabato l'autobus di Senja non c'è: si resta a Tromsø un giorno in più e si parte domenica, con una notte in meno a Svolvær.",
+          "stops": [
+            { "block": "no-orto-botanico", "at": "11:30" },
+            { "block": "no-polaria", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Battello, autobus e traghetto",
+          "art": "traghetto",
+          "base": "andenes",
+          "kind": "transfer",
+          "waiting": ["no-faro-andenes"],
+          "plan_b": "Dal lunedì al venerdì si parte alle 07:00, con una lunga pausa a Finnsnes: nave alle 15:00, o alle 19:00 a inizio giugno e dopo il 23 agosto. La domenica si parte alle 15:45, nave alle 19:00. Prima dell'autobus si chiede se la nave parte: se è ferma si dorme a Finnsnes e il mattino dopo si va in battello a Harstad.",
+          "stops": [
+            { "link": "no-battello-tromso-finnsnes" },
+            { "link": "no-bus-finnsnes-gryllefjord" },
+            { "link": "no-traghetto-gryllefjord-andenes" }
+          ]
+        },
+        {
+          "title": "Lungo le Vesterålen fino a Svolvær",
+          "art": "faro",
+          "base": "svolvaer",
+          "kind": "transfer",
+          "waiting": ["no-balene-andenes", "no-faro-andenes", "no-bleik"],
+          "plan_b": "Dal lunedì al venerdì l'autobus è alle 15:30 e la mattina è libera: chi vuole cercare le balene prenota prima e chiede a che ora si torna. Il sabato si parte alle 08:20, la domenica alle 13:15. Se si perde l'autobus si dorme ancora ad Andenes.",
+          "stops": [
+            { "link": "no-bus-andenes-svolvaer" }
+          ]
+        },
+        {
+          "title": "Il porto e il fiordo stretto",
+          "art": "stretto",
+          "base": "svolvaer",
+          "plan_b": "Se il mare è mosso i battelli non escono: la gita si sposta a uno dei giorni dopo, e oggi si va a Kabelvåg, dieci minuti di autobus.",
+          "stops": [
+            { "block": "no-svolvaer", "at": "10:00" },
+            { "block": "no-trollfjord", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Il villaggio più antico e la sua cattedrale",
+          "art": "porto",
+          "base": "svolvaer",
+          "plan_b": "È anche il giorno di riserva: se il battello per il Trollfjord non è uscito, si prova oggi. Con la pioggia, a Kabelvåg ci sono il museo delle Lofoten e l'acquario.",
+          "stops": [
+            { "block": "no-kabelvag", "at": "10:30" },
+            { "block": "no-chiesa-vagan", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Henningsvær, il villaggio sulle isolette",
+          "art": "ponte",
+          "base": "svolvaer",
+          "plan_b": "Con vento e pioggia forte ci si ferma nei caffè del villaggio e si torna con la prima corsa. Se è una domenica fuori dalla piena estate, si scambia con il giorno del Trollfjord.",
+          "stops": [
+            { "link": "no-bus-svolvaer-henningsvaer" },
+            { "block": "no-henningsvaer", "at": "11:30" },
+            { "link": "no-bus-svolvaer-henningsvaer", "back": true }
+          ]
+        },
+        {
+          "title": "In autobus fino a Reine",
+          "art": "ponte",
+          "base": "reine",
+          "kind": "transfer",
+          "plan_b": "La mattina è libera per il porto di Svolvær. Se si perde l'autobus delle 14:00, l'ultimo è alle 20:10 e arriva quasi alle 23: si avvisa chi ci ospita.",
+          "stops": [
+            { "link": "no-bus-svolvaer-reine", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Tre villaggi sull'acqua",
+          "art": "rorbu",
+          "base": "reine",
+          "plan_b": "Fino a Hamnøy sono poco più di due chilometri sulla strada e sui ponti. Con vento forte si va e si torna in autobus, oppure si resta a Reine e si guarda dalla riva.",
+          "stops": [
+            { "block": "no-reine", "at": "10:00" },
+            { "block": "no-hamnoy", "at": "14:30" }
+          ]
+        },
+        {
+          "title": "Å, dove finisce la strada",
+          "art": "lago",
+          "base": "reine",
+          "waiting": ["no-bunes"],
+          "plan_b": "Con la pioggia ci sono i due musei al coperto: il giorno prima si controlla che siano aperti. Se l'autobus non c'è all'ora giusta, il taxi si prenota la sera prima.",
+          "stops": [
+            { "link": "no-bus-reine-aa" },
+            { "block": "no-aa", "at": "11:00" },
+            { "link": "no-bus-reine-aa", "back": true }
+          ]
+        },
+        {
+          "title": "Di nuovo a Svolvær",
+          "art": "porto",
+          "base": "svolvaer",
+          "kind": "transfer",
+          "plan_b": "Se si perde l'autobus delle 11:25 ce n'è un altro la sera. Il pomeriggio a Svolvær è libero, senza visite fissate.",
+          "stops": [
+            { "link": "no-bus-svolvaer-reine", "at": "11:25", "back": true }
+          ]
+        },
+        {
+          "title": "Verso Harstad, in autobus",
+          "art": "strada",
+          "base": "harstad",
+          "plan_b": "Si cambia in aeroporto e l'attesa può essere lunga: c'è il tempo per mangiare. Se si perde la corsa delle 09:40 si prende quella delle 15:05, e la passeggiata si fa domani.",
+          "stops": [
+            { "link": "no-bus-evenes-svolvaer", "at": "09:40", "back": true },
+            { "link": "no-bus-evenes-harstad" },
+            { "block": "no-harstad-porto", "at": "17:00" }
+          ]
+        },
+        {
+          "title": "La chiesa di pietra, poi il volo",
+          "art": "chiesa",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Fino a Trondenes ci vogliono 45 minuti a piedi lungo il mare, o 15 in autobus. Se il volo è al mattino la chiesa si salta. Se l'autobus dell'aeroporto non passa in tempo si prenota un taxi la sera prima.",
+          "stops": [
+            { "block": "no-trondenes", "at": "10:00" },
+            { "link": "no-bus-evenes-harstad", "back": true }
+          ]
+        }
+      ]
     }
   ]
 }
