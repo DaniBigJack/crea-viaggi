@@ -101,28 +101,6 @@
       "checked_at": "2026-12-26"
     },
     {
-      "id": "az-lagoa-fogo",
-      "destination": "azzorre",
-      "base": "ponta-delgada",
-      "name": "Lagoa do Fogo, il lago del fuoco",
-      "category": "natura",
-      "ll": [37.7693, -25.4885],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "duration_h": 1.5,
-      "difficulty": 1,
-      "wild": 5,
-      "cost_eur": 0,
-      "optional": false,
-      "weather": true,
-      "warning": "Quassù c'è spesso nebbia, anche quando sulla costa c'è il sole. In alcuni periodi la strada è chiusa alle auto e si sale solo con la navetta: si controlla prima di partire. I posti per l'auto sono pochi.",
-      "open": "light",
-      "text": "Un lago chiaro con le spiaggette bianche, a 575 metri, dentro un vulcano e senza una casa intorno: è una riserva naturale. Si guarda dai belvedere lungo la strada, che sale fino al Pico da Barrosa, a quasi 900 metri. Nelle giornate limpide si vedono le due coste dell'isola.",
-      "art": "lagofuoco",
-      "level": "researched",
-      "sources": ["https://byacores.com/en/lake-of-fire/", "https://azoresgetaways.com/en-eu/destinations/azores/sao-miguel/lagoa-do-fogo"],
-      "checked_at": "2026-12-26"
-    },
-    {
       "id": "az-dona-beija",
       "destination": "azzorre",
       "base": "furnas",

@@ -9,6 +9,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Destination | Folder | Ready places | Drafts | Routes (without a car) |
 |---|---|---|---|---|
 | Albania del Sud | `albania-sud` | 15 | 6 | 3 (0) |
+| Azzorre | `azzorre` | 19 | 11 | 5 (0) |
 | Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 16 (9) |
 | Costa Rica | `costa-rica` | 29 | 12 | 3 (0) |
 | Creta | `creta` | 21 | 12 | 6 (6) |
@@ -67,6 +68,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | What | When |
 |---|---|
 | Vilnius, Riga and Tallinn: kept by the overview account, waiting for the owner's ok on some websites; no branch on GitHub on 26 December 2026 | when that account is back, or the owner says otherwise |
+| Azores: summer ferry times, dates of the shuttle at Lagoa do Fogo, two places that wait for a photo: `stato/azzorre.md` | March to June 2027 |
 | Slovenia by train and bus, branch `claude/slovenia` | in work since 26 December 2026 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
 | `pl-bus-zakopane` hours (read again on 26 December 2026, now in the text) | before June 2027 |

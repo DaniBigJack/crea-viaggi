@@ -1715,6 +1715,117 @@
      "checked_at": "2026-12-26"
     }
    }
+  },
+  "azzorre": {
+   "high": [
+    6,
+    7,
+    8
+   ],
+   "car": {
+    "eur": [
+     42,
+     70
+    ],
+    "status": "weak",
+    "note": "Small car a day, low and high season, with full insurance. From the prices of one local magazine; the other guides are cheaper, so it is a careful figure. Read on the guides' pages on 26 December 2026; averages are ours, so look at real offers again.",
+    "sources": [
+     "https://travel-azores.com/en/magazine/azores-car-rental-guide-best-companies-prices-driving-tips",
+     "https://pocketguideazores.com/guides/5-day-sao-miguel-itinerary/",
+     "https://guidekin.com/journal/sao-miguel-azores-guide/",
+     "https://guidekin.com/journal/pico-island-azores-guide/",
+     "https://guidekin.com/journal/faial-island-azores-guide/",
+     "https://www.saltinourhair.com/azores/rent-car-azores/"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "car_big": {
+    "eur": [
+     66,
+     108
+    ],
+    "status": "weak",
+    "note": "Bigger car a day for four or five people, with full insurance: one local magazine only. Read on the guides' pages on 26 December 2026; averages are ours, so look at real offers again.",
+    "sources": [
+     "https://travel-azores.com/en/magazine/azores-car-rental-guide-best-companies-prices-driving-tips"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "fuel": {
+    "eur": 1.83,
+    "status": "ok",
+    "note": "A litre of petrol in the Azores from 1 December 2026: 1.834, a price fixed by the region every month.",
+    "sources": [
+     "https://www.acorianooriental.pt/noticia/gas-aumenta-18-8-centimos-e-gasolina-e-gasoleo-baixam-em-dezembro-nos-acores-382531"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "food": {
+    "eur": 36,
+    "status": "weak",
+    "note": "One adult, one day, simple restaurants. Read on the guides' pages on 26 December 2026; averages are ours, so look at real offers again.",
+    "sources": [
+     "https://www.saomiguelguide.com/en/post/sao-miguel-azores-travel-budget",
+     "https://pocketguideazores.com/guides/5-day-sao-miguel-itinerary/",
+     "https://azoresgetaways.com/en-eu/destination/azores/plan-your-trip/ag-article-azores-cost-na"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bases": {
+    "ponta-delgada": {
+     "eur": [
+      78,
+      108
+     ],
+     "status": "weak",
+     "note": "Double room, low and high season: average of guides, some with prices in dollars. Read on the guides' pages on 26 December 2026; averages are ours, so look at real offers again.",
+     "sources": [
+      "https://www.saomiguelguide.com/en/post/sao-miguel-azores-travel-budget",
+      "https://pocketguideazores.com/guides/5-day-sao-miguel-itinerary/",
+      "https://guidekin.com/journal/sao-miguel-azores-guide/"
+     ],
+     "checked_at": "2026-12-26"
+    },
+    "furnas": {
+     "eur": [
+      100,
+      125
+     ],
+     "status": "weak",
+     "note": "Double room, low and high season: average of guides, some with prices in dollars. Read on the guides' pages on 26 December 2026; averages are ours, so look at real offers again.",
+     "sources": [
+      "https://www.saomiguelguide.com/en/post/sao-miguel-azores-travel-budget",
+      "https://guidekin.com/journal/sao-miguel-azores-guide/"
+     ],
+     "checked_at": "2026-12-26"
+    },
+    "madalena": {
+     "eur": [
+      82,
+      125
+     ],
+     "status": "weak",
+     "note": "Double room, low and high season: average of guides, some with prices in dollars. Read on the guides' pages on 26 December 2026; averages are ours, so look at real offers again.",
+     "sources": [
+      "https://guidekin.com/journal/pico-island-azores-guide/",
+      "https://theworldtravelindex.com/en/europe/portugal/pico-island-azores/is-pico-island-expensive"
+     ],
+     "checked_at": "2026-12-26"
+    },
+    "horta": {
+     "eur": [
+      72,
+      105
+     ],
+     "status": "weak",
+     "note": "Double room, low and high season: average of guides, some with prices in dollars. Read on the guides' pages on 26 December 2026; averages are ours, so look at real offers again.",
+     "sources": [
+      "https://guidekin.com/journal/faial-island-azores-guide/",
+      "https://theworldtravelindex.com/en/europe/portugal/faial-island-azores/is-faial-island-expensive"
+     ],
+     "checked_at": "2026-12-26"
+    }
+   }
   }
  },
  "car_extra": {

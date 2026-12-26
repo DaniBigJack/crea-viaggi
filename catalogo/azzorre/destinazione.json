@@ -84,14 +84,20 @@
   "prices": {
     "high": [6, 7, 8],
     "car": {
-      "eur": [40, 62],
+      "eur": [42, 70],
       "sources": [
+        "https://travel-azores.com/en/magazine/azores-car-rental-guide-best-companies-prices-driving-tips",
         "https://pocketguideazores.com/guides/5-day-sao-miguel-itinerary/",
         "https://guidekin.com/journal/sao-miguel-azores-guide/",
         "https://guidekin.com/journal/pico-island-azores-guide/",
         "https://guidekin.com/journal/faial-island-azores-guide/",
         "https://www.saltinourhair.com/azores/rent-car-azores/"
       ],
+      "checked_at": "2026-12-26"
+    },
+    "car_big": {
+      "eur": [66, 108],
+      "sources": ["https://travel-azores.com/en/magazine/azores-car-rental-guide-best-companies-prices-driving-tips"],
       "checked_at": "2026-12-26"
     },
     "fuel": {

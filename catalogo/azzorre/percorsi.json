@@ -67,6 +67,10 @@
           "base": "ponta-delgada",
           "stops": [
             {
+              "block": "az-lagoa-fogo",
+              "at": "09:15"
+            },
+            {
               "block": "az-caldeira-velha",
               "at": "11:30"
             },
@@ -136,6 +140,10 @@
           "base": "ponta-delgada",
           "stops": [
             {
+              "block": "az-lagoa-fogo",
+              "at": "09:15"
+            },
+            {
               "block": "az-caldeira-velha",
               "at": "11:30"
             }
@@ -202,18 +210,6 @@
             }
           ],
           "plan_b": "Con il mare mosso l'isolotto si guarda dalla scalinata sopra il paese. Con la pioggia si torna prima a Ponta Delgada."
-        },
-        {
-          "title": "In mare a cercare le balene",
-          "art": "balena",
-          "base": "ponta-delgada",
-          "stops": [
-            {
-              "block": "az-balene",
-              "at": "09:00"
-            }
-          ],
-          "plan_b": "Con il mare mosso l'uscita si annulla: si resta tra il porto e i vicoli di Ponta Delgada, o si torna al lago che era nella nebbia. D'inverno le barche escono poco: è un giorno libero."
         },
         {
           "title": "Ultima passeggiata e volo",
@@ -290,6 +286,10 @@
           "art": "lagofuoco",
           "base": "ponta-delgada",
           "stops": [
+            {
+              "block": "az-lagoa-fogo",
+              "at": "09:15"
+            },
             {
               "block": "az-caldeira-velha",
               "at": "11:30"
@@ -375,6 +375,18 @@
           "plan_b": "Con vento molto forte si visita solo il museo, che è sotto terra. Da novembre a marzo la domenica e il lunedì il museo è chiuso, ma fuori si cammina lo stesso."
         },
         {
+          "title": "In mare a cercare le balene",
+          "art": "balena",
+          "base": "horta",
+          "stops": [
+            {
+              "block": "az-balene",
+              "at": "09:00"
+            }
+          ],
+          "plan_b": "Con il mare mosso l'uscita si annulla: si va a piedi a Porto Pim e al museo nella vecchia fabbrica delle balene. Se domani è più calmo si scambiano i due giorni."
+        },
+        {
           "title": "Un ultimo sguardo al Pico e volo",
           "art": "rientro",
           "base": null,
@@ -437,16 +449,20 @@
           "plan_b": "Con vento molto forte si visita solo il museo, che è sotto terra. Da novembre a marzo la domenica e il lunedì il museo è chiuso, ma fuori si cammina lo stesso."
         },
         {
-          "title": "La baia di Porto Pim",
-          "art": "marinahorta",
+          "title": "In mare a cercare le balene",
+          "art": "balena",
           "base": "horta",
           "stops": [
             {
+              "block": "az-balene",
+              "at": "09:00"
+            },
+            {
               "block": "az-porto-pim",
-              "at": "10:00"
+              "at": "15:00"
             }
           ],
-          "plan_b": "Con la pioggia si resta in città, tra i caffè del porto e il museo dei balenieri."
+          "plan_b": "Con il mare mosso l'uscita si annulla: si va con calma a Porto Pim e al museo nella vecchia fabbrica delle balene. Se domani è più calmo si scambiano i due giorni."
         },
         {
           "title": "In nave a Pico",
@@ -503,7 +519,7 @@
     {
       "id": "az-grande-traversata",
       "name": "Dai laghi alla cima del Pico",
-      "text": "Quasi due settimane, da est a ovest: i crateri di São Miguel, tre notti tra le acque calde di Furnas, poi Pico, con un giorno per la montagna più alta del Portogallo, e Faial. Chi non sale in cima ha comunque una giornata bella, più in basso.",
+      "text": "Due settimane, da est a ovest: i crateri di São Miguel, tre notti tra le acque calde di Furnas, poi Pico, con un giorno per la montagna più alta del Portogallo, e Faial, con le balene al largo. Chi non sale in cima ha comunque una giornata bella, più in basso.",
       "photo": "montagna",
       "months": [4, 5, 6, 7, 8, 9, 10],
       "difficulty": 3,
@@ -550,6 +566,10 @@
           "art": "lagofuoco",
           "base": "furnas",
           "stops": [
+            {
+              "block": "az-lagoa-fogo",
+              "at": "09:15"
+            },
             {
               "block": "az-caldeira-velha",
               "at": "11:30"
@@ -694,6 +714,22 @@
           ],
           "waiting": ["az-caldeira-faial", "az-varadouro"],
           "plan_b": "Con vento molto forte si visita solo il museo, che è sotto terra. Da novembre a marzo la domenica e il lunedì il museo è chiuso, ma fuori si cammina lo stesso."
+        },
+        {
+          "title": "In mare a cercare le balene",
+          "art": "balena",
+          "base": "horta",
+          "stops": [
+            {
+              "block": "az-balene",
+              "at": "09:00"
+            },
+            {
+              "block": "az-porto-pim",
+              "at": "15:00"
+            }
+          ],
+          "plan_b": "Con il mare mosso l'uscita si annulla: si va a piedi a Porto Pim e al museo nella vecchia fabbrica delle balene. Se domani è più calmo si scambiano i due giorni."
         },
         {
           "title": "Un ultimo sguardo al Pico e volo",

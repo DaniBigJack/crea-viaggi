@@ -54,6 +54,30 @@
       "checked_at": "2026-12-26"
     },
     {
+      "id": "az-lagoa-fogo",
+      "destination": "azzorre",
+      "base": "ponta-delgada",
+      "name": "Lagoa do Fogo, il lago del fuoco",
+      "category": "natura",
+      "ll": [37.7693, -25.4885],
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 5,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": true,
+      "warning": "Quassù c'è spesso nebbia, anche quando sulla costa c'è il sole. In alcuni periodi la strada è chiusa alle auto e si sale solo con la navetta: si controlla prima di partire. I posti per l'auto sono pochi.",
+      "open": "light",
+      "text": "Un lago chiaro con le spiaggette bianche, a 575 metri, dentro un vulcano e senza una casa intorno: è una riserva naturale. Si guarda dai belvedere lungo la strada, che sale fino al Pico da Barrosa, a quasi 900 metri. Nelle giornate limpide si vedono le due coste dell'isola.",
+      "photo": "lagoa-fogo",
+      "art": "lagofuoco",
+      "chapter": "lagoa-fogo",
+      "level": "researched",
+      "sources": ["https://byacores.com/en/lake-of-fire/", "https://azoresgetaways.com/en-eu/destinations/azores/sao-miguel/lagoa-do-fogo"],
+      "checked_at": "2026-12-26"
+    },
+    {
       "id": "az-caldeira-velha",
       "destination": "azzorre",
       "base": "ponta-delgada",
@@ -265,33 +289,6 @@
       "checked_at": "2026-12-26"
     },
     {
-      "id": "az-balene",
-      "destination": "azzorre",
-      "base": "ponta-delgada",
-      "name": "In mare a cercare le balene",
-      "category": "animali",
-      "ll": [37.738, -25.663],
-      "months": [4, 5, 6, 7, 8, 9, 10],
-      "duration_h": 3.5,
-      "difficulty": 2,
-      "wild": 4,
-      "cost_eur": 70,
-      "cost_note": "Tra 65 e 75 € per una mezza giornata; cambia con la barca.",
-      "optional": true,
-      "alternative": "Una mattina lenta tra il porto e i giardini di Ponta Delgada.",
-      "weather": true,
-      "warning": "Con il mare mosso l'uscita si annulla. Chi soffre il mal di mare prende qualcosa prima. Vedere le balene è probabile, mai sicuro.",
-      "open": ["08:30", "14:00"],
-      "book_ahead": true,
-      "text": "Nel mare delle Azzorre passano capodogli, delfini e, in primavera, le grandi balene che vanno a nord. Prima di uscire una guida spiega gli animali e le regole; dalle torri sulla costa, dove un tempo si avvistavano le balene da cacciare, oggi si indica alle barche dove andare.",
-      "photo": "balene",
-      "art": "balena",
-      "chapter": "balene",
-      "level": "researched",
-      "sources": ["https://azoresgetaways.com/en-eu/destination/azores/plan-your-trip/ag-article-azores-cost-na", "https://espacotalassa.com/en/whale-watching/"],
-      "checked_at": "2026-12-26"
-    },
-    {
       "id": "az-madalena",
       "destination": "azzorre",
       "base": "madalena",
@@ -312,7 +309,11 @@
       "art": "vigne",
       "chapter": "madalena",
       "level": "researched",
-      "sources": ["https://guidekin.com/journal/pico-island-azores-guide/", "https://byacores.com/en/pico-ferries-schedule-all-connections/"],
+      "sources": [
+        "https://guidekin.com/journal/pico-island-azores-guide/",
+        "https://byacores.com/en/pico-ferries-schedule-all-connections/",
+        "https://parquesnaturais.azores.gov.pt/en/parques/5/areasprotegidas/47"
+      ],
       "checked_at": "2026-12-26"
     },
     {
@@ -448,7 +449,7 @@
         "up_m": null,
         "hours": 1.5
       },
-      "text": "Una baia di sabbia tranquilla, chiusa tra la città e un piccolo vulcano nato nel mare. Un anello facile di 3,4 chilometri parte dalla spiaggia e gira tra i due monti, con la vista su Horta e sul Pico. È anche il posto più comodo per un bagno.",
+      "text": "Una baia di sabbia tranquilla, chiusa tra la città e un piccolo vulcano nato nel mare. Un anello facile di 3,4 chilometri parte dalla spiaggia e gira tra i due monti, con la vista su Horta e sul Pico. In fondo alla baia la vecchia fabbrica delle balene è diventata un museo.",
       "photo": "porto-pim",
       "art": "marinahorta",
       "chapter": "porto-pim",
@@ -486,6 +487,33 @@
         "https://parquesnaturais.azores.gov.pt/en/parques/3/centro/12/horarios",
         "https://guidekin.com/journal/faial-island-azores-guide/"
       ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "az-balene",
+      "destination": "azzorre",
+      "base": "horta",
+      "name": "In mare a cercare le balene",
+      "category": "animali",
+      "ll": [38.5325, -28.6245],
+      "months": [4, 5, 6, 7, 8, 9, 10],
+      "duration_h": 3.5,
+      "difficulty": 2,
+      "wild": 5,
+      "cost_eur": 65,
+      "cost_note": "Tra 55 e 75 € per una mezza giornata, secondo la barca.",
+      "optional": true,
+      "alternative": "Una mattina lenta alla spiaggia di Porto Pim e al museo nella vecchia fabbrica delle balene.",
+      "weather": true,
+      "warning": "Con il mare mosso l'uscita si annulla. In gommone si salta: chi ha male alla schiena o aspetta un bambino chiede prima. Contro il mal di mare si prende qualcosa in tempo. Vedere le balene è probabile, mai sicuro.",
+      "open": ["08:30", "14:00"],
+      "book_ahead": true,
+      "text": "Intorno a Faial e Pico i capodogli vivono tutto l'anno, insieme a tre specie di delfini; in primavera passano anche le balene più grandi del mondo. Si esce in gommone dal porto di Horta con una guida, dopo una breve spiegazione. In quindici o venti minuti si è già dove nuotano.",
+      "photo": "balene",
+      "art": "balena",
+      "chapter": "balene",
+      "level": "researched",
+      "sources": ["https://guidekin.com/journal/faial-island-azores-guide/", "https://espacotalassa.com/en/whale-watching/"],
       "checked_at": "2026-12-26"
     }
   ]
