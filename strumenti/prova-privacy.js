@@ -187,6 +187,7 @@ const server = http.createServer((q, r) => {
     const mancano = [...Object.values(SERVIZI), ...Object.values(LINK)].filter(n => !t.includes(n)); prova('La pagina della privacy nomina ogni servizio e ogni sito', !mancano.length && !/undefined|null|\$\{/.test(t), mancano);
     prova('  e dice che cosa c\'è nel PDF e nel calendario', /PDF contiene[^.]*in quanti siete, da dove partite e gli orari dei voli/.test(t) && /calendario contiene[^.]*orari dei voli, ma non il link/.test(t));
     prova('  e dice dove stanno i viaggi messi da parte e le risposte degli amici', /metti da parte con il cuore[^.]*\. Con «Manda l'elenco»[^.]*noi non li riceviamo\. Restano sul telefono anche il nome che hai scritto e le risposte degli amici/.test(t));
+    prova('  e le ore nuove di una giornata in ritardo', /Spunte[^.]*le ore nuove di una giornata in ritardo/.test(t));
     prova('  e aprirla non chiama nessuno', !usciti.length && !errori.length, [usciti, errori]);
     await chiudi();
   }

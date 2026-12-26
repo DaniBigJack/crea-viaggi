@@ -643,6 +643,38 @@ const server = http.createServer((q, r) => {
       });
     }),
     // In viaggio Info comincia dai numeri di emergenza; le liste di prima della partenza stanno in fondo, chiuse, e restano aperte quando la pagina si ridisegna
+    // Alle 15:40 ancora alla prima di tre tappe: il foglio, la scelta di chi viaggia, Oggi con le ore nuove, e il giorno dopo più niente
+    pagina('Siamo in ritardo: dal foglio a Oggi', '?v=' + CODICE, '.rifai', {
+      database: DOC, ora: `${anno}-07-05T15:40:00Z`, altro: { viewport: { width: 320, height: 640 } }, async poi(p, visto) {
+        const box = p.locator('.esito .box'), righe = () => p.locator('.esito .adesso li').evaluateAll(L => L.map(l => (l.className ? 'x ' : '') + l.querySelector('.che > span').innerText.replace(/\s+/g, ' '))), apri = async () => { await p.locator('.rifai').click(); await box.waitFor(); };
+        const riapri = async ora => { await p.clock.setFixedTime(new Date(ora)); await p.goto(U + '?privacy'); await p.goto(U + '?v=' + CODICE); await p.locator('.adesso').waitFor(); };
+        await apri(); if (await p.locator('[name=ora]').inputValue() !== '15:40' || await p.evaluate(() => document.activeElement.tagName) !== 'H3') visto.apre = await p.locator('[name=ora]').inputValue();
+        await p.locator('[name=da]').selectOption('0'); let L = await righe(); if (!/^Saltate [^.]+ Il resto ci sta\. Ripartite entro le 1\d:\d5\.$/.test((await box.innerText()).replace(/\s+/g, ' ')) || L.length !== 3 || !/^x /.test(L[1]) || !/^18:\d\d A .+ per la notte$/.test(L[2])) visto.foglio = [await box.innerText(), L];
+        if (await p.evaluate(() => { const b = document.querySelector('.sheet .pn'); return b.scrollWidth > b.clientWidth; })) visto.largo = 'il foglio';
+        await p.locator('[data-tieni]').click(); L = await righe(); if (L.some(x => /^x/.test(x)) || !/Finite verso le 22:\d\d\./.test(await box.innerText())) visto.tieni = [L, await box.innerText()];
+        await p.locator('[data-via="2"]').click(); await p.locator('[data-piu="60"]').click(); L = await righe(); if (await p.locator('[name=ora]').inputValue() !== '16:40' || !/^18:/.test(L[0]) || !/^x /.test(L[1])) visto.dopo = L;
+        await p.locator('[data-usa]').click(); await p.locator('#rifatte').waitFor(); const oggi = () => p.locator('#v-programma > .adesso').innerText(), t = await oggi(); if (!/Prossima tappa\s+18:\d\d/.test(t) || !/Oggi la saltate/.test(t) || !/dalle 15:40/.test(await p.locator('#rifatte').innerText()) || await largo(p)) visto.oggi = t;
+        if (!(await p.locator('#day-2 .stops .t').allInnerTexts()).every(h => !/^18/.test(h))) visto.giorno = 'il programma scritto è cambiato';
+        await riapri(`${anno}-07-05T18:20:00Z`); if (!/Adesso\s+18:/.test(await oggi())) visto.resta = await oggi();
+        await p.locator('[data-act="ritardo-via"]').click(); await p.locator('#rifatte').waitFor({ state: 'detached' }); if (/saltate/.test(await oggi()) || await oggi() === t) visto.torna = await oggi();
+        await apri(); await p.locator('[name=da]').selectOption('0'); await p.locator('[data-usa]').click(); await p.locator('#rifatte').waitFor(); await riapri(`${anno}-07-06T09:00:00Z`); if (await p.locator('#rifatte').count()) visto.domani = 'valgono anche domani';
+      }
+    }),
+    // Dove non c'è rete il viaggio si apre dalla copia salvata: i passi sono lì dentro. Una copia di prima non li ha, e il pulsante non c'è
+    pagina('Siamo in ritardo: senza rete', '?v=' + CODICE, '.rifai', {
+      database: DOC, ora: `${anno}-07-05T15:40:00Z`, async poi(p, visto) {
+        const copia = () => p.evaluate(async c => { const r = await (await caches.open('creaviaggi-dati')).match(new URL('catalogo/copia/' + c, location.href)); return r ? (await r.json()).trip.days.filter(d => d.passi).length : -1; }, CODICE); for (let i = 0; i < 50 && await copia() < 1; i++) await p.waitForTimeout(100);
+        await p.context().route(/firestore|\/percorsi\.json/, r => r.abort()); await p.reload(); await p.locator('.rifai').click(); await p.locator('[name=da]').selectOption('0'); if (!/^Saltate /.test(await p.locator('.esito .box').innerText())) visto.rete = await p.locator('.esito').innerText();
+        await p.evaluate(async c => { const C = await caches.open('creaviaggi-dati'), u = new URL('catalogo/copia/' + c, location.href).href, x = await (await C.match(u)).json(); x.trip.days.forEach(d => { delete d.passi; }); await C.put(u, new Response(JSON.stringify(x), { headers: { 'Content-Type': 'application/json' } })); }, CODICE);
+        await p.reload(); await p.locator('.adesso').waitFor(); if (await p.locator('.rifai').count()) visto.vecchia = 'il pulsante senza i passi';
+      }
+    }),
+    // La corsa persa e il volo che non aspetta: niente elenco, ma che cosa fare
+    pagina('Siamo in ritardo: la corsa persa', '?v=norvegia-nord.no-lofoten-senza-auto.2027-06-10.6-8-2-1-3-5', '.rifai', {
+      ora: '2027-06-12T12:35:00Z', async poi(p, visto) {
+        await p.locator('.rifai').click(); const a = p.locator('.esito a.btn'); await a.waitFor(); const u = new URL(await a.getAttribute('href')); if (!/non la prendete più/.test(await p.locator('.esito .guaio').innerText()) || u.host !== 'www.google.com' || u.searchParams.get('travelmode') !== 'transit' || !/^[\d.]+,[\d.]+$/.test(u.searchParams.get('origin')) || await p.locator('[data-usa], .esito .adesso').count()) visto.corsa = [u.href, await p.locator('.esito').innerText()];
+      }
+    }),
     pagina('In viaggio, Info comincia dalle emergenze', '?v=' + CODICE + '#info', '#liste', {
       database: DOC, ora: `${anno}-07-05T08:00:00Z`, async poi(p, visto) {
         const primo = await p.locator('#v-info h2').first().innerText(), chiuse = !await p.locator('#liste[open]').count();
