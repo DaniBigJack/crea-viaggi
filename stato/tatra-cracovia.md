@@ -2,6 +2,63 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 26 December 2026: two longer trips without a car, branch `claude/polonia-lunga`, to be checked by the lead chat
+
+33 ready places, 12 drafts, 12 links, 6 routes, 3 bases (new: Szczawnica). All `researched`.
+
+| Route | Days | Months | Effort, wildness | Cost per day for 2: July and August, other months |
+|---|---|---|---|---|
+| `pl-cracovia-zattere-dunajec`, Kraków, Zakopane and the rafts | 10 | May to October | 2, 2 | 80 (79.81), 75 (74.86) |
+| `pl-cracovia-tatra-pieniny`, Kraków, the Tatra and the Dunajec | 13 | June to September | 2, 3 | 80 (80.52), 75 (75.56) |
+
+Both also serve effort 1: the places of effort 2 are optional, or at most two and the app takes them out.
+
+**10 days.** 1 arrival, square. 2 St Florian's Gate, Wawel, river. 3 salt mine. 4 bus to Zakopane. 5 wooden houses. 6 bus to Szczawnica. 7 rafts. 8 flat walk along the river (optional). 9 bus to Kraków. 10 Kazimierz, flight.
+**13 days.** 1 to 4 the same. 5 Strążyska valley, wooden church, Villa Koliba. 6 short Kościeliska by bus, market. 7 Slovak side: Starý Smokovec, funicular, waterfalls (optional). 8 bus to Szczawnica. 9 rafts. 10 walk along the river (optional). 11 bus to Kraków. 12 Tyniec abbey. 13 Kazimierz, flight.
+
+**Why 13 and not 14.** 14 days is possible (one more quiet day in Zakopane, the wooden houses) and was measured. A route also answers one day more and one day less: 13 fills 12, 13 and 14; 14 leaves 12 empty as it was.
+
+**Why the order Zakopane, Szczawnica, Kraków.** In this direction every ride leaves at the same hour every day of the week. The other way line A33 changes at the weekend.
+
+**No cemetery on day 5 of the long route:** its price is not known, and with an unknown price the app uses the exact cost, 80.52, over the 80 of "low". Villa Koliba from the street is free and on the same street. With 80.52 the route is "low" only because the app rounds to 5.
+
+**Answers with no trip, without a car, before and after** (of 36 for each cell: 3 climates, 3 levels of wildness, 4 of effort; low / middle / high budget):
+
+| Month | 9 days | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|
+| June | 3/0/0, now 0/0/0 | 3/1/0, now 0/1/0 | 1/1/0, now 1/1/0 | 3/3/6, now 0/2/3 | 13/3/1, now 0/0/0 | 15/3/0, now 0/0/0 |
+| July | 12/4/0, now 0/2/0 | 27/6/0, now 0/4/0 | 25/2/0, now 4/2/0 | 27/6/12, now 0/4/6 | 36/26/4, now 0/0/0 | 36/20/0, now 0/8/0 |
+| August | 12/3/0, now 0/1/0 | 27/2/0, now 0/1/0 | 25/12/0, now 3/4/0 | 27/15/18, now 0/4/4 | 36/26/14, now 0/0/0 | 36/22/12, now 0/4/4 |
+| September | 3/0/0, now 0/0/0 | 3/1/0, now 0/1/0 | 1/1/0, now 1/1/0 | 3/3/6, now 0/2/3 | 13/13/15, now 0/0/0 | 15/15/18, now 0/4/4 |
+
+The whole year, 4 to 14 days: without a car from 1,491 to 858 of 14,256; all answers from 239 to 214. What is left at 11 days: people who want effort 3 or 4.
+
+**Read on the pages of the operators, 26 December 2026** (addresses in `sources`): Szwagropol Kraków–Szczawnica (Szczawnica 11:05, Kraków 13:25, 39 zloty) and Zakopane–Nowy Targ (9:45 to 10:20, 11 zloty); Koleje Małopolskie A33 (Nowy Targ 11:39, Szczawnica 12:53, 14 zloty) and A15 (Zakopane 9:38 to Kościeliska 9:56, back 13:05, 7 zloty; Zakopane 7:30 to Starý Smokovec 8:49, back 16:35, 18 zloty). The fares are in the 2027 price tables, PDF. krakow.travel: Tyniec, church 6:30 to 21:30, free.
+
+**To read again before summer 2027:** A15 and A33 (valid from 1 January 2027), Szwagropol (until 10 January), raft prices and hours for 2027.
+
+**Known only from web search, the page does not open from this network:**
+
+| What | What the text says |
+|---|---|
+| Rafts (flisacy.pl, pkl.pl): 117 and 111 zloty, bus 21, hours, every 40 minutes, about 2h15 | Prices to check on the site; phone in the morning |
+| Pump room in Szczawnica: hours written in 2021 | Said in the warning |
+| Pieniny road: about 4 km to the border. One page says 40 minutes, others more | 8 km and 2 hours there and back |
+| Funicular to Hrebienok: "from 17 €" on the selling page; the summer price was not found | Said in the price note. Hours of 2026 |
+| Waterfall loop: 4 km, 1h15 (tatry.sk). Mountain rescue in Slovakia can cost money (tatry.sk) | Said. hzs.sk still closed: no Slovak rescue number, only 112 |
+| Bus 112 to Tyniec: 6 zloty, every 30 or 40 minutes | "Not read on the official site". So no `every_min` |
+| Beds in Szczawnica: two guesthouses, their own sites, 230 to 270 zloty for two | `bed` 54 and 61 €: weak, two pages only |
+
+**Our estimates, said as such:** 4 hours for the rafts with the bus; 3 hours for the short Kościeliska (4.1 km to Polana Pisana, mapa-turystyczna.pl); 1 hour for bus 112. **Our positions, with OSRM:** the raft bus stop (street Zawodzie, by the Palenica chairlift), the start of the river walk, Starý Smokovec, Tyniec. Corpus Christi 2027 is 27 May: counted from Easter, no page read; the rafts are closed that day.
+
+**Left out:** Niedzica castle (almost no bus on Sundays), Gubałówka (summer price and hours not clear, still a draft though the validator calls it complete), Chochołów (bus A15 stops there, but no photo), Tarnów, Lanckorona, Bochnia and Ojców (they would be day trips from Kraków, filler here).
+
+**Photos:** five from Unsplash, licence read on each page through the web reader, all looked at: Katarzyna Pe (rafts, cover of the 10 days), Daniel (Szczawnica in the fog; the river in the gorge, against the light, shadows made lighter by us: the page says "Szczawnica", not the name of the road), Gabriela Slovak (church of Starý Smokovec: no picture of the waterfalls), Kamil Molendys (Tyniec, cover of the 13 days). The short Kościeliska uses the photo of the long one. Wikimedia answered 429 twice: stopped. Spare, seen only small: `cpiQJqImqV8` (Ornak hut), `N7vwr_E6WM0` (Szczawnica at dusk), `w2RAt48Hw0E` (crag), `hhUgRWeQs5c` and `fik-pHeyw2E` (Niedzica), `73MPp7Tu9Cc` (Ždiar).
+
+**Tests, 26 December 2026:** `build.ps1` with nothing refused; `prova-componi` 246 of 246; `prova-abbina` 35 of 35; `prova-costi` 23 of 23; `prova-vecchi` 4 of 4; `prova-pagine` 100 of 100; `prova-voli '^pl'` 220 of 221. The one that fails is about Iceland ("una tappa chiusa nel suo giorno", `strumenti/prova-voli.js:472`, 16 cases of `is-reykjavik-senza-auto`) and fails in the same way on 712eb2f, before this work. The two routes opened at 390x844, every day, the map, "Scopri" and "Info", also with effort 1: no error, nothing wider than the screen. Not looked at: a real phone, the PDF, dark mode, the live map.
+
+---
+
 ## Kraków and the Tatra mountains (`tatra-cracovia`): second check done, id in `indice.json` on its branch, not published
 
 Branch `claude/tatra-cracovia`, 25 December 2026. 26 ready places with photo, 13 drafts, 7 links, 4 routes, 20 quiz questions, 22 facts, 21 missions, 26 book chapters, 12 drawings of its own. Everything is `researched`. No car, airport KRK, bases Kraków and Zakopane.
