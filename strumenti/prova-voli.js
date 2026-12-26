@@ -69,6 +69,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
         if (at != null && !pick) no(da + m <= at + F.late_min + 6, `${i + 1} ${z}: ci si arriva alle ${O.ora(da + m)}, non alle ${y.at}`);
         if (y.b && Array.isArray(y.b.open) && at != null) no(at >= min(y.b.open[0]) && at <= min(y.b.open[1]), `${z} chiuso alle ${y.at}`);
         if (y.b?.open === 'light' && at != null) no(at >= luceA(z).alba - 1 && at <= luceA(z).tramonto - y.b.duration_h * 60 + F.late_min, `${z} al buio alle ${y.at}`);
+        if (y.b?.open === 'dark' && at != null) { const s = O.sole(D.dest, oggi, D.ll[z]), g = orologio(d.base || OUT, z); no(s.buio !== Infinity && at >= s.buio + g - 1 && at + y.b.duration_h * 60 <= s.chiaro + g + 1441, `${z} con la luce alle ${y.at}`); }
         if (y.b) no(y.b.months.includes(Number(O.piu(r.start, i).slice(5, 7))), z + ' chiuso quel mese');
         const via = Math.max(da + m, at ?? 0);
         if (y.l && ['train', 'bus', 'transfer'].includes(y.l.by) && (primo && !k || ultimo && (y.back ? y.l.from : y.l.to) === OUT)) {
@@ -115,7 +116,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
     // Le ore nuove si dicono, anche senza voli
     const prime = x.days.flatMap(d => d.programma), chi = t => t.b || t.l, capi = t => t.back ? [t.l.to, t.l.from] : [t.l.from, t.l.to];
     // Un orario che cambia in una data (cambio): vale quello del giorno in cui la corsa cade davvero. Contato da capo, senza nelGiorno()
-    const delGiorno = (y, i) => y.cambio ? O.piu(r.start, i) < y.cambio[0] ? y.cambio[1] : y.cambio[2] : y.at, giornoDi = new Map(r.days.flatMap((d, i) => d.programma.map(t => [t, i])));
+    const delGiorno = (y, i) => y.b?.open === 'dark' ? O.nelGiorno(y, O.piu(r.start, i), x.D).at : y.cambio ? O.piu(r.start, i) < y.cambio[0] ? y.cambio[1] : y.cambio[2] : y.at, giornoDi = new Map(r.days.flatMap((d, i) => d.programma.map(t => [t, i])));
     r.days.forEach((d, i) => d.programma.forEach(t => { if (t.l && t.cambio && !t.l.every_min && !t.l.takes_car && capi(t)[0] !== IN && capi(t)[1] !== OUT) no(t.at === delGiorno(t, i), `${t.l.id} il ${O.piu(r.start, i)} alle ${t.at}, non alle ${delGiorno(t, i)}`); }));
     for (const t of r.days.flatMap(d => d.programma)) { const S = chi(t) ? prime.filter(y => chi(y) === chi(t) && !!y.back === !!t.back) : [], s = S[0]; if (S.length !== 1 || !s.at || !t.at || t.chiuso || t.l && (capi(t)[0] === IN || capi(t)[1] === OUT)) continue; if (Math.abs(min(t.at) - min(delGiorno(s, giornoDi.get(t)))) > F.late_min + 5) no(detto.some(f => f.startsWith(t.b ? t.b.name : A.nomePassaggio(x.D, t))), `${chi(t).id} dalle ${s.at} alle ${t.at} senza dirlo`); }
     // Senza auto, in una gita con lo stesso treno all'andata e al ritorno non si infila una visita di un altro giorno
@@ -285,6 +286,31 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   r = fai(x, '04:30'); prova('  atterraggio alle 04:30 della notte dopo: treno alle 05:45, forse troppo presto', corsa(r, 0).at === '05:45' && /ce n'è già uno/.test(r.frasi.join()), r.frasi);
   r = fai(x, null, '23:00'); prova('  decollo alle 23:00: non si va in aeroporto la mattina', corsa(r, -1).at === '19:00' && r.volo?.rientro.entro === '20:00', r.frasi);
   r = fai(x, '10:00', '13:00', 1); prova('  una notte in più: un giorno libero nella stessa città, i treni restano', r.ok && r.days.length === 6 && corsa(r, 0).l && corsa(r, -1).l && !controlla(x, voli(x, '10:00', '13:00', 1), r).length, r.frasi);
+  // Le visite della sera, la notte prima di un volo che parte presto: in un'altra sera, o fuori e detto. Mai "questo viaggio non funziona", e mai di mattina
+  const serata = (orario, at, cambia = () => {}) => finto((y, K) => {
+    const B = y.D.blocks, g = (title, base, ...programma) => ({ title, art: 'x', base, programma, tappe: programma.filter(t => t.b) });
+    B.quattro.open = orario; y.days[3] = g('Una sera a Vicina', 'vicina', { b: B.quattro, at }); cambia(y, B, g);
+  }), giornoDi = (r, b) => r.days?.findIndex(d => d.tappe.some(t => t.b.id === b)), oraDiB = (r, b) => r.days?.flatMap(d => d.tappe).find(t => t.b.id === b)?.at;
+  x = serata(['17:00', '20:30'], '19:00'); r = fai(x, null, '05:00');
+  prova('una visita solo di sera prima di un decollo alle 05:00 va in un\'altra sera, e si dice', r.ok && giornoDi(r, 'quattro') === 2 && min(oraDiB(r, 'quattro')) >= 1020 && /^Posto quattro: ora è il giorno 3/m.test(r.frasi.join('\n')) && !/sera/.test(r.days[3].title) && !controlla(x, voli(x, null, '05:00'), r).length, r.frasi || r.perche);
+  x = serata(['17:00', '20:30'], '19:00', (y, B) => { B.quattro.weather = 'sereno'; for (const b of ['uno', 'due', 'tre']) B[b].duration_h = 5; y.days[2].tappe[0].at = '16:00'; }); r = fai(x, null, '05:00');
+  prova('  e se le altre sere sono piene resta fuori, si dice, e il viaggio si fa', r.ok && r.perse.some(b => b.id === 'quattro') && /Non ci sta: Posto quattro/.test(r.frasi.join()), r.frasi || r.perche);
+  x = serata(['17:00', '20:30'], '19:00', y => { y.route.photo = 'quattro'; y.days[2].tappe[0].b.duration_h = 5; y.days[2].tappe[0].at = '16:00'; }); r = fai(x, null, '05:00');
+  prova('  la visita della copertina invece non si perde mai', !r.ok || giornoDi(r, 'quattro') >= 0, r.frasi || r.perche);
+  // Quello che si vede solo con il buio (open: "dark"): l'ora la dà il sole di quel giorno in quel posto
+  const buio = (giorno, at) => { const y = serata('dark', at); y.start = giorno; return oraDiB({ days: O.conDate(y.days, giorno, y.D) }, 'quattro'); }, notteDi = giorno => O.sole(finto().D.dest, O.piu(giorno, 3), [34.6, 135.4]).buio;
+  prova('con il buio: ogni data ha la sua ora, d\'estate più tardi', ['2027-01-10', '2027-04-10', '2027-06-18', '2027-12-10'].every(g => { const h = min(buio(g)); return h >= notteDi(g) && h < notteDi(g) + 5; }) && min(buio('2027-06-18')) > min(buio('2027-12-10')) + 90, ['2027-01-10', '2027-04-10', '2027-06-18', '2027-12-10'].map(g => buio(g)));
+  prova('  un\'ora scritta vuol dire "non prima", e non resta niente di interno nel programma', buio('2027-12-10', '21:00') === '21:00' && buio('2027-06-18', '18:00') === buio('2027-06-18') && !JSON.stringify(O.conDate(serata('dark', '18:00').days, '2027-06-18', finto().D)).includes('voluta'), [buio('2027-12-10', '21:00'), buio('2027-06-18', '18:00')]);
+  prova('  prima della data si legge "quando è buio"', O.oraDetta({ b: { open: 'dark' }, at: '21:00' }) === 'quando è buio', O.oraDetta({ b: { open: 'dark' }, at: '21:00' }));
+  { const y = serata('dark'); y.D.ll.quattro = [69.6, 18.9]; y.D.dest.timezone = 'Europe/Oslo'; const h = O.conDate(y.days, '2027-06-10', y.D)[3].tappe[0]; prova('  dove d\'estate non fa mai buio non si inventa un\'ora', !h.at && O.sole(y.D.dest, '2027-06-13', y.D.ll.quattro).buio === Infinity, h.at); }
+  for (const g of ['2027-01-10', '2027-06-18']) { x = serata('dark'); x.start = g; const guai = []; let ok = 0;
+    for (const a of [null, '09:00', '16:00']) for (const d of [null, '05:00', '08:00', '13:00', '20:00']) { if (!a && !d) continue; const V = voli(x, a, d); r = O.adatta(x, V); if (r.ok) { ok++; guai.push(...controlla(x, V, r)); } else guai.push(`${a} ${d}: ${r.perche}`); }
+    prova(`  con i voli, dal ${g}: mai con la luce, mai un viaggio rifiutato`, ok === 14 && !guai.length, guai.slice(0, 4)); }
+  // Chi va a letto tardi: la tappa che arriva la mattina dopo aspetta le ore di riposo
+  x = finto((y, K) => { const B = y.D.blocks, g = (title, base, ...programma) => ({ title, art: 'x', base, programma, tappe: programma.filter(t => t.b) }); for (const b of ['uno', 'due']) B[b].car_free = true;
+    B.uno.open = ['08:00', '11:30']; B.due.open = 'dark'; y.route.photo = 'quattro';
+    y.days[1] = g('A Lontana', 'lontana', { b: B.uno, at: '09:00' }, { b: B.due, at: '22:45' }); y.days[2] = g('Verso Vicina', 'vicina', { l: K.mezzo, at: '14:00' }, { b: B.tre, at: '16:00' }); });
+  { const V = voli(x, '01:00', null); r = O.adatta(x, V); prova('  dopo una sera che finisce tardi la visita spostata aspetta le ore di riposo', r.ok && giornoDi(r, 'uno') === 2 && min(oraDiB(r, 'uno')) >= 590 && !controlla(x, V, r).length, r.ok ? [r.frasi, controlla(x, V, r)] : r.perche); }
   // Una notte in treno: quel giorno non ha un letto. Le ore a bordo non allungano la giornata, e la mattina dopo si comincia quando si arriva, senza 9 ore di riposo. quale: il giorno che finisce sul treno
   const notturno = (quale, at = '19:30', cambia = () => {}) => finto((y, K) => {
     const B = y.D.blocks, g = (title, base, ...programma) => ({ title, art: 'x', base, programma }), n = { ...K.mezzo, id: 'notturno', hours: 11, overnight: true }; y.D.links.notturno = n; for (const b of Object.values(B)) b.difficulty = 1;
