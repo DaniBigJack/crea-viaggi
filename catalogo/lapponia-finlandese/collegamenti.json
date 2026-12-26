@@ -2,6 +2,61 @@
   "format": 2,
   "links": [
     {
+      "id": "fi-aeroporto-helsinki",
+      "by": "train",
+      "from": "HEL",
+      "to": "helsinki",
+      "both_ways": true,
+      "hours": 0.75,
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "weather": false,
+      "cost_eur": 4.8,
+      "cost_note": "Biglietto ABC: 4,80 € alla macchinetta, 4,50 € sull'app HSL.",
+      "book_ahead": false,
+      "operator": "HSL",
+      "text": "La stazione è sotto il terminal. I treni P e I vanno tutti e due alla stazione centrale di Helsinki, in circa mezz'ora. Il biglietto si compra prima di salire, alla macchinetta o sull'app HSL. In alternativa c'è il bus 600, circa 40 minuti.",
+      "warning": "Di notte i treni si fermano per qualche ora: chi arriva molto tardi guarda l'app HSL e, se non c'è niente, prende il taxi. I tre quarti d'ora, con il cammino fino al binario, sono una nostra stima.",
+      "sources": [
+        "https://www.finavia.fi/en/airports/helsinki-airport/access",
+        "https://www.helsinki-escape.com/guides/helsinki-airport-to-city-center/"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "fi-notte-helsinki-rovaniemi",
+      "by": "train",
+      "from": "helsinki",
+      "to": "rovaniemi",
+      "both_ways": false,
+      "hours": 12,
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "weather": false,
+      "cost_eur": 50,
+      "cost_note": "Stima, metà di una cabina per due da circa 100 €. La cabina si paga intera: da 59 €, con la doccia da 74 a 130 € e oltre. Nelle notti di festa costa molto di più. Chi viaggia da solo paga tutta la cabina.",
+      "book_ahead": true,
+      "operator": "VR",
+      "overnight": true,
+      "text": "Il treno delle cuccette per la Lapponia. Si sale alla stazione centrale verso le 23, si dorme in una cabina per due, con lenzuola e piumino, e ci si sveglia nel nord, tra boschi e neve. Si arriva a Rovaniemi verso le 11. C'è una carrozza ristorante. Alcune cabine al piano di sopra hanno la doccia.",
+      "warning": "Le ore vengono da guide, non dal sito di VR: su vr.fi si legge quella vera del proprio giorno (le guide dicono 23:04 o 23:13). Non sappiamo quali treni viaggiano il 24 e il 25 dicembre. Con la neve può tardare. L'acqua del rubinetto a bordo non si beve. A Rovaniemi con le valigie è comodo un taxi.",
+      "sources": [
+        "https://www.vr.fi/en/night-trains",
+        "https://www.vr.fi/en/railway-stations-and-routes/helsinki-rovaniemi",
+        "https://bestinlapland.com/helsinki-to-rovaniemi-night-train/",
+        "https://laponie365.com/en/practical/helsinki-rovaniemi-night-train/"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
       "id": "fi-aeroporto-rovaniemi",
       "by": "bus",
       "from": "RVN",

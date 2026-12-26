@@ -324,6 +324,221 @@
           ]
         }
       ]
+    },
+    {
+      "id": "fi-helsinki-lago-inari",
+      "name": "Da Helsinki al lago Inari in treno e bus",
+      "text": "Tredici giorni d'inverno senza auto e senza fretta, dal mare di Helsinki al lago dei sami. Si sale verso nord un passo alla volta: il treno di notte, il Circolo polare, il bus tra i boschi, il bordo di un grande parco e poi Inari. La prima metà è di città e musei, la seconda di neve e silenzio. Si cammina poco, nelle ore di luce, e ci sono molte ore libere.",
+      "photo": "kiilopaa-parco",
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "HEL",
+      "airport_out": "IVL",
+      "budget_day_eur": null,
+      "budget_note": "Il costo al giorno è una stima: dentro ci sono il treno di notte, i bus e i trasferimenti, divisi per due persone. Nelle feste di Natale alberghi e cabine costano molto di più.",
+      "days": [
+        {
+          "title": "Arrivo a Helsinki",
+          "art": "porto",
+          "base": "helsinki",
+          "kind": "arrival",
+          "plan_b": "Se il volo arriva tardi si va a dormire: la chiesa si vede anche domani, è accanto al traghetto.",
+          "stops": [
+            {
+              "link": "fi-aeroporto-helsinki",
+              "at": "15:00"
+            },
+            {
+              "block": "fi-uspenski",
+              "at": "17:30"
+            }
+          ]
+        },
+        {
+          "title": "Un giorno piano, tra libri e caffè",
+          "art": "oodi",
+          "base": "helsinki",
+          "plan_b": "La mattina è libera: si dorme, o si va al vecchio mercato coperto del 1889, accanto al porto, per una zuppa calda. Se la biblioteca è chiusa, si resta tra le vie del centro e un caffè.",
+          "stops": [
+            {
+              "block": "fi-oodi",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "L'isola fortezza e la notte in treno",
+          "art": "trenonotte",
+          "base": null,
+          "plan_b": "Con vento forte o pioggia gelata si resta al caldo in città. Le valigie restano in albergo fino a sera, e si aspetta il treno a Oodi, accanto alla stazione. Al binario si arriva mezz'ora prima. Se le cabine sono finite si guarda un altro treno su vr.fi, anche di giorno.",
+          "keep": "Il treno di notte è prenotato per questa sera.",
+          "stops": [
+            {
+              "block": "fi-suomenlinna",
+              "at": "10:30"
+            },
+            {
+              "link": "fi-notte-helsinki-rovaniemi",
+              "at": "23:00"
+            }
+          ]
+        },
+        {
+          "title": "Svegliarsi nel nord",
+          "art": "citta",
+          "base": "rovaniemi",
+          "plan_b": "Il treno arriva verso le 11, ma con la neve può tardare: la giornata è quasi vuota apposta. Si lasciano le valigie in albergo e si mangia qualcosa di caldo.",
+          "waiting": [
+            "fi-giardino-artico"
+          ],
+          "stops": [
+            {
+              "block": "fi-aalto",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Un museo sotto il vetro",
+          "art": "arktikum",
+          "base": "rovaniemi",
+          "waiting": [
+            "fi-ounasvaara"
+          ],
+          "plan_b": "Il pomeriggio è libero: si riposa, o si torna con calma lungo le vie del centro. Se il museo è chiuso si anticipa il Circolo polare di domani.",
+          "stops": [
+            {
+              "block": "fi-arktikum",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Un passo oltre il Circolo polare",
+          "art": "linea",
+          "base": "rovaniemi",
+          "plan_b": "La mattina è libera. Con freddo forte si resta poco fuori: i negozi e i caffè del villaggio sono al caldo. Prima di partire si guarda il bus del ritorno.",
+          "stops": [
+            {
+              "block": "fi-circolo-polare",
+              "at": "12:00"
+            }
+          ]
+        },
+        {
+          "title": "In bus verso nord",
+          "art": "bus",
+          "base": "saariselka",
+          "kind": "transfer",
+          "plan_b": "Chi perde il bus delle 11:20 ne trova di solito un altro alle 11:45 e uno alle 17:15: si controlla il giorno prima. Il pranzo si compra prima di salire.",
+          "stops": [
+            {
+              "link": "fi-bus-rovaniemi-saariselka",
+              "at": "11:20"
+            }
+          ]
+        },
+        {
+          "title": "Un giorno nel bosco",
+          "art": "bosco",
+          "base": "saariselka",
+          "waiting": [
+            "fi-kaunispaa"
+          ],
+          "plan_b": "Il pomeriggio è libero. Con vento, nebbia o freddo forte si resta sui sentieri vicino alle case.",
+          "stops": [
+            {
+              "block": "fi-saariselka-bosco",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Al cancello del parco",
+          "art": "collina",
+          "base": "saariselka",
+          "waiting": [
+            "fi-savusauna",
+            "fi-kiilopaa"
+          ],
+          "plan_b": "Lo Ski Bus parte da Saariselkä verso le 9:45. Con vento, nebbia o freddo forte si resta al caldo in albergo, o si scambia con ieri. Dopo pranzo c'è tempo fino al bus delle 16:55: chi vuole prenota la sauna di fumo, che d'inverno è scaldata dal lunedì al sabato.",
+          "stops": [
+            {
+              "block": "fi-kiilopaa-parco",
+              "at": "10:45"
+            }
+          ]
+        },
+        {
+          "title": "Verso il lago Inari",
+          "art": "auroralago",
+          "base": "inari",
+          "plan_b": "L'ora del passaggio si decide quando si prenota. Se non c'è niente di diretto, il bus dell'aeroporto porta a Ivalo e da lì si prenota il trasferimento per Inari. Con nuvole o freddo forte la sera si resta al caldo: si riprova la sera dopo.",
+          "stops": [
+            {
+              "link": "fi-inari-saariselka",
+              "at": "12:00",
+              "back": true
+            },
+            {
+              "block": "fi-lago-inari",
+              "at": "20:30"
+            }
+          ]
+        },
+        {
+          "title": "Nella casa dei sami",
+          "art": "siida",
+          "base": "inari",
+          "plan_b": "Con neve o freddo forte si salta il museo all'aperto e si resta dentro, al caldo. La domenica Siida è chiuso: si scambia con il giorno dopo. Il 24 dicembre chiude alle 14: si comincia alle 10. Il pranzo si fa al ristorante del museo.",
+          "stops": [
+            {
+              "block": "fi-siida-aperto",
+              "at": "11:00"
+            },
+            {
+              "block": "fi-siida",
+              "at": "13:00"
+            }
+          ]
+        },
+        {
+          "title": "Il fiume che non gela",
+          "art": "rapide",
+          "base": "inari",
+          "waiting": [
+            "fi-renne"
+          ],
+          "keep": "È il giorno tranquillo prima del volo.",
+          "plan_b": "Con neve forte o ghiaccio si fa solo il primo tratto, o si resta al caldo a guardare il lago. Il pomeriggio è libero: si preparano le valigie e si conferma il trasferimento di domani.",
+          "stops": [
+            {
+              "block": "fi-juutua",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Il volo da Ivalo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "link": "fi-ivalo-inari",
+              "at": "10:00",
+              "back": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

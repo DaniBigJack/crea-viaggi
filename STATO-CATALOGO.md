@@ -16,7 +16,7 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 | Egitto, la valle del Nilo | `egitto-nilo` | 20 | 2 | 2 (2) |
 | Giappone, Kyoto e Kansai | `giappone-kansai` | 32 | 11 | 4 (4) |
 | Islanda | `islanda` | 57 | 30 | 7 (2) |
-| Lapponia finlandese | `lapponia-finlandese` | 8 | 19 | 3 (3) |
+| Lapponia finlandese | `lapponia-finlandese` | 12 | 19 | 4 (4) |
 | Marocco del sud | `marocco-sud` | 29 | 9 | 5 (0) |
 | Messico: Yucatán | `messico-yucatan` | 32 | 14 | 4 (0) |
 | Norvegia del nord | `norvegia-nord` | 24 | 17 | 9 (5) |

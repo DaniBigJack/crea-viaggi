@@ -78,6 +78,12 @@
       68.6573,
       27.5397,
       "c"
+    ],
+    [
+      "Helsinki",
+      60.17194,
+      24.94139,
+      "c"
     ]
   ],
   "airports": [
@@ -145,12 +151,44 @@
         "https://www.finavia.fi/en/airports/kittila/parking-access/public-transport"
       ],
       "checked_at": "2026-12-24"
+    },
+    {
+      "code": "HEL",
+      "name": "Helsinki",
+      "ll": [
+        60.31722,
+        24.96333
+      ],
+      "before_min": null,
+      "to_town": "La stazione è sotto il terminal: i treni P e I arrivano alla stazione centrale in circa mezz'ora, con un biglietto ABC (4,80 €). C'è anche il bus 600, circa 40 minuti.",
+      "sleep": null,
+      "sources": [
+        "https://www.finavia.fi/en/airports/helsinki-airport/access"
+      ],
+      "checked_at": "2026-12-26"
     }
   ],
   "prices": {
-    "high": [12],
-    "local": {"eur": 7, "sources": ["https://rovaniemi.tours/travel-costs-explained", "https://suomiguide.fi/en/tutustu-suomeen/keskeiset-kaupungit-ja-alueet/winter-finland-10-days-itinerary/"], "checked_at": "2026-12-25"},
-    "food": {"eur": 48, "sources": ["https://laplandtripplanner.com/lapland-costs-budget-guide/", "https://hungrytravelfamily.com/blog/finland/how-expensive-is-a-trip-to-rovaniemi-real-costs-from-locals/", "https://www.laplandescape.com/how-much-does-a-trip-to-rovaniemi-cost-in-2026/"], "checked_at": "2026-12-25"}
+    "high": [
+      12
+    ],
+    "local": {
+      "eur": 7,
+      "sources": [
+        "https://rovaniemi.tours/travel-costs-explained",
+        "https://suomiguide.fi/en/tutustu-suomeen/keskeiset-kaupungit-ja-alueet/winter-finland-10-days-itinerary/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    "food": {
+      "eur": 48,
+      "sources": [
+        "https://laplandtripplanner.com/lapland-costs-budget-guide/",
+        "https://hungrytravelfamily.com/blog/finland/how-expensive-is-a-trip-to-rovaniemi-real-costs-from-locals/",
+        "https://www.laplandescape.com/how-much-does-a-trip-to-rovaniemi-cost-in-2026/"
+      ],
+      "checked_at": "2026-12-25"
+    }
   },
   "bases": [
     {
@@ -160,7 +198,21 @@
         66.5026,
         25.7332
       ],
-      "bed": {"eur": [210, 338], "sources": ["https://rovaniemi.tours/travel-costs-explained", "https://laponie365.com/en/sleep/where-to-stay-rovaniemi/", "https://www.laplandescape.com/how-much-does-a-trip-to-rovaniemi-cost-in-2026/", "https://finnishlapland.com/blog/lapland-trip-cost", "https://laplandtripplanner.com/lapland-tourism-statistics/", "https://www.verkkouutiset.fi/a/rovaniemen-matkailijamaara-kasvoi-63-prosenttia-nain-kavi-hotellien-hinnoille/"], "checked_at": "2026-12-25"},
+      "bed": {
+        "eur": [
+          210,
+          338
+        ],
+        "sources": [
+          "https://rovaniemi.tours/travel-costs-explained",
+          "https://laponie365.com/en/sleep/where-to-stay-rovaniemi/",
+          "https://www.laplandescape.com/how-much-does-a-trip-to-rovaniemi-cost-in-2026/",
+          "https://finnishlapland.com/blog/lapland-trip-cost",
+          "https://laplandtripplanner.com/lapland-tourism-statistics/",
+          "https://www.verkkouutiset.fi/a/rovaniemen-matkailijamaara-kasvoi-63-prosenttia-nain-kavi-hotellien-hinnoille/"
+        ],
+        "checked_at": "2026-12-25"
+      },
       "sleep": {
         "area": "In centro, tra la via Koskikatu e il fiume Ounasjoki",
         "why": "Musei, ristoranti e fiume si raggiungono a piedi, anche con il freddo. Dal centro partono i bus per l'aeroporto, per il Circolo polare e per il nord.",
@@ -182,7 +234,15 @@
         68.4205,
         27.413
       ],
-      "bed": {"eur": 204, "sources": ["https://majoituskuukkeli.fi/en/accommodation-guide-saariselka-2026-everything-you-need-to-know/", "https://laplandai.com/blog/inari-vs-saariselka-which-to-choose", "https://laplandtripplanner.com/lapland-tourism-statistics/"], "checked_at": "2026-12-25"},
+      "bed": {
+        "eur": 204,
+        "sources": [
+          "https://majoituskuukkeli.fi/en/accommodation-guide-saariselka-2026-everything-you-need-to-know/",
+          "https://laplandai.com/blog/inari-vs-saariselka-which-to-choose",
+          "https://laplandtripplanner.com/lapland-tourism-statistics/"
+        ],
+        "checked_at": "2026-12-25"
+      },
       "sleep": {
         "area": "Nel villaggio, vicino alla fermata del bus",
         "why": "I sentieri invernali cominciano ai bordi del villaggio e qui fermano i bus per l'aeroporto, Kiilopää, Rovaniemi e il nord. Ci sono ristoranti e un centro medico privato.",
@@ -204,7 +264,14 @@
         68.9061,
         27.029
       ],
-      "bed": {"eur": 162, "sources": ["https://visitinari.fi/standard-rooms/", "https://visitinari.fi/?p=268852"], "checked_at": "2026-12-25"},
+      "bed": {
+        "eur": 162,
+        "sources": [
+          "https://visitinari.fi/standard-rooms/",
+          "https://visitinari.fi/?p=268852"
+        ],
+        "checked_at": "2026-12-25"
+      },
       "sleep": {
         "area": "Nel villaggio, sulla riva del lago",
         "why": "Il museo Siida, il centro sami Sajos e il lago sono a pochi minuti a piedi. È un villaggio piccolo e di notte è buio: è il posto giusto per guardare il cielo.",
@@ -239,6 +306,37 @@
           "https://yllas.fi/en/info/getting-around-in-yllas/"
         ],
         "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "helsinki",
+      "name": "Helsinki",
+      "ll": [
+        60.17194,
+        24.94139
+      ],
+      "bed": {
+        "eur": 125,
+        "sources": [
+          "https://city-buddy.com/en/attractions/Finland/Helsinki/cost",
+          "https://gotripzi.com/destinations/helsinki-fi/cost",
+          "https://www.budgetyourtrip.com/finland/helsinki",
+          "https://www.hotelarthur.fi/en/"
+        ],
+        "checked_at": "2026-12-26"
+      },
+      "sleep": {
+        "area": "In centro, vicino alla stazione centrale",
+        "why": "Qui arriva il treno dell'aeroporto e da qui parte quello di notte per la Lapponia. Il porto, la biblioteca Oodi e il traghetto per Suomenlinna si raggiungono a piedi.",
+        "avoid": null,
+        "parking": null,
+        "busy": null,
+        "search": "Helsinki, stazione centrale",
+        "sources": [
+          "https://www.finavia.fi/en/airports/helsinki-airport/access",
+          "https://en.wikipedia.org/wiki/Helsinki_Central_Station"
+        ],
+        "checked_at": "2026-12-26"
       }
     }
   ],
@@ -279,13 +377,46 @@
     "checked_at": "2026-12-24"
   },
   "periods": [
-    {"name": "Alta stagione a Rovaniemi", "bases": ["rovaniemi"], "from": "12-20", "to": "01-03", "text": "Una camera a Rovaniemi può costare 500 € a notte o più: il costo al giorno indicato per il viaggio è troppo basso per questi giorni. Si prenota mesi prima, oppure si parte da metà gennaio.", "sources": ["https://rovaniemi.tours/travel-costs-explained"], "checked_at": "2026-12-25"},
-    { "name": "Vigilia e Natale", "before": "La spesa si fa oggi: domani e il 25 molti posti chiudono o fanno orario corto.", "from": "12-24", "to": "12-25",
-      "text": "Molti posti chiudono o fanno orario corto e ci sono meno bus. L'Arktikum è chiuso il 24 e aperto il 25; il museo Siida il 24 apre dalle 10 alle 14 e il 25 dalle 12 alle 17. A Rovaniemi molti ristoranti d'albergo in questi giorni sono solo per i loro ospiti: il tavolo si prenota molto prima.",
-      "sources": ["https://siida.fi/en/visit/", "https://www.visitrovaniemi.fi/restaurants-at-christmas-time/", "https://arktikum.fi/en/visit/opening-hours/"], "checked_at": "2026-12-25" },
-    { "name": "Da Santo Stefano all'Epifania", "before": "Domani negozi e bus possono avere un orario diverso: si controlla oggi.", "from": "12-26", "to": "01-06",
+    {
+      "name": "Alta stagione a Rovaniemi",
+      "bases": [
+        "rovaniemi"
+      ],
+      "from": "12-20",
+      "to": "01-03",
+      "text": "Una camera a Rovaniemi può costare 500 € a notte o più: il costo al giorno indicato per il viaggio è troppo basso per questi giorni. Si prenota mesi prima, oppure si parte da metà gennaio.",
+      "sources": [
+        "https://rovaniemi.tours/travel-costs-explained"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "name": "Vigilia e Natale",
+      "before": "La spesa si fa oggi: domani e il 25 molti posti chiudono o fanno orario corto.",
+      "from": "12-24",
+      "to": "12-25",
+      "text": "Molti posti chiudono o fanno orario corto e ci sono meno bus. L'Arktikum è chiuso il 24 e aperto il 25; il museo Siida il 24 apre dalle 10 alle 14 e il 25 dalle 12 alle 17. A Rovaniemi molti ristoranti d'albergo in questi giorni sono solo per i loro ospiti: il tavolo si prenota molto prima. A Helsinki la biblioteca Oodi è chiusa il 24, 25 e 26.",
+      "sources": [
+        "https://siida.fi/en/visit/",
+        "https://www.visitrovaniemi.fi/restaurants-at-christmas-time/",
+        "https://arktikum.fi/en/visit/opening-hours/",
+        "https://oodihelsinki.fi/en/oodin-loppuvuoden-aukioloajat/"
+      ],
+      "checked_at": "2026-12-25"
+    },
+    {
+      "name": "Da Santo Stefano all'Epifania",
+      "before": "Domani negozi e bus possono avere un orario diverso: si controlla oggi.",
+      "from": "12-26",
+      "to": "01-06",
       "text": "Il 26 dicembre, il 1° e il 6 gennaio sono festivi: molti negozi hanno orario ridotto e i bus possono avere un orario diverso. Si controlla prima, e si compra da mangiare il giorno prima. L'Arktikum è aperto come sempre, e anche Siida se non è domenica. A Rovaniemi il ristorante si prenota molto prima.",
-      "sources": ["https://siida.fi/en/visit/", "https://www.visitrovaniemi.fi/see-do/shopping/", "https://www.visitrovaniemi.fi/restaurants-at-christmas-time/"], "checked_at": "2026-12-25" }
+      "sources": [
+        "https://siida.fi/en/visit/",
+        "https://www.visitrovaniemi.fi/see-do/shopping/",
+        "https://www.visitrovaniemi.fi/restaurants-at-christmas-time/"
+      ],
+      "checked_at": "2026-12-25"
+    }
   ],
   "good_to_know": [
     {
@@ -373,6 +504,19 @@
         3
       ],
       "text": "Di solito in questi mesi il terreno è coperto di neve. È più alta a metà marzo: in media tra 60 e 90 centimetri nell'est e nel nord della Finlandia. Ogni inverno però è diverso, e nessuno può promettere la neve."
+    },
+    {
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "blocks": [
+        "fi-suomenlinna",
+        "fi-uspenski"
+      ],
+      "text": "Helsinki è molto più a sud: anche a Natale il sole sorge ogni giorno, ma resta su meno di sei ore. Qui l'inverno è spesso grigio e umido, con neve o pioggia: il ghiaccio sui marciapiedi è il pericolo più comune."
     }
   ],
   "packing": [
@@ -411,7 +555,11 @@
       "Torcia frontale e catarifrangenti",
       "È buio per molte ore: chi guida deve vedere chi cammina"
     ],
-    ["costume", "Costume e asciugamano", "Per la sauna"],
+    [
+      "costume",
+      "Costume e asciugamano",
+      "Per la sauna"
+    ],
     [
       "batteria",
       "Batteria di riserva, tenuta al caldo",

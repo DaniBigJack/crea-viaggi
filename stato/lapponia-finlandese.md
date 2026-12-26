@@ -2,6 +2,46 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 26 December 2026: from Helsinki to Lake Inari by train and bus, branch `claude/inverno-dieci-giorni`, to be checked by the lead chat
+
+12 ready places, 19 drafts, 8 links, 4 routes, 5 bases (new: Helsinki), 4 airports (new: HEL).
+
+| Route | Days | Months | Effort, wildness | Airports | Cost per day for 2: December, other months |
+|---|---|---|---|---|---|
+| `fi-helsinki-lago-inari` | 13 | December to March | 2, 3 | HEL, then IVL | 165 (167.4), 155 (152.6) |
+
+1 arrival, Uspenski and the harbour from outside. 2 quiet day, Oodi library. 3 Suomenlinna by ferry, night train at about 23. 4 Rovaniemi at about 11, the city of Aalto. 5 Arktikum. 6 Arctic Circle. 7 bus 11:20 to Saariselkä. 8 forest. 9 Kiilopää by Ski Bus, the edge of the national park. 10 transfer to Inari, lake in the evening. 11 Siida. 12 Juutua river. 13 transfer to Ivalo, flight.
+
+**Why 13 days and not 10.** The Polish route of the same day had already closed every cold winter gap at 10 days, so 10 days in Lapland would have filled 0 answers. Simulated: 10 days 0, 11 days 0 to 3, 12 days 7, 9 days 9 to 12, 13 days 25, 14 days 25 to 31. 13 also answers 12 and 14.
+
+**Why wildness 3.** Half of the days are in Helsinki and Rovaniemi. Four or five would not be true. Effort 2: flat walks of about two hours, in the light.
+
+**Day 2 is the library and not the island** because a landing in the middle of the night leaves no time for the island in the light the day after.
+
+**Known only from web search or guides, not read on an official page** (the texts say so, or say where to check)
+- **Hours of the night train:** the guides say 23:04 or 23:13, arrival at about 11. VR's pages open, but not its timetable. Nothing found on which night trains run on 24 and 25 December.
+- **Price of the cabin:** VR says from 59 EUR for the whole cabin. The route counts 100 for two (guides: 74 to 130 with a shower). On holidays much more: one traveller paid 239 on 1 January.
+- Suomenlinna ferry: hsl.fi is closed for us; the price of the AB ticket is left to the HSL app. Price of the ABC ticket from a guide.
+- Hours of Oodi: from a search result of its own site. 2027 to read again.
+- Beds in Helsinki, 125 EUR: budget guides, and the winter price of one hotel (99 EUR) as a check.
+- kiilopaa.fi is closed for us. laplandnorth.fi (read) confirms winter walking routes, café, gate of the park in the yard. Lengths seen in a search result (Poropolku 5.3 km, Kiirunapolku 6 km, both kept in winter) are not in the text.
+- Our estimates: length of the visits, three quarters of an hour for the airport train.
+
+**Ski Bus:** official timetable 21 November 2026 to 18 April 2027, read. Saariselkä 9:45, Kiilopää 10:25; only one way back, 16:55. Day ticket 6 EUR. Other times on 24 and 25 December, so `fi-kiilopaa-parco` is closed on those two days.
+
+**Drafts named on their day** (only the photo is missing): `fi-savusauna` and `fi-kiilopaa` (day 9), `fi-kaunispaa` (8), `fi-giardino-artico` (4), `fi-ounasvaara` (5); `fi-renne` (12) also has no price. The old page with the price of the smoke sauna (kiilopaa.johku.com/en_US/sauna-world) is a 404 now; the search still shows 29 EUR.
+
+**Photos** (4, Unsplash, free licence, all in winter, the page names the place): `uspenski` Jamo Images, `suomenlinna` Abdur Ahmanus, `oodi` Sayo Oladeji, `kiilopaa-parco` Harri P. The last one is the cover: its page says "Urho Kekkonen National Park", not Kiilopää. Not used, but good: ZSV3yvpwIjY's sisters `_tvlWhDI-eQ` (Tuiskukuru hut, Kiilopää) and `i4sLkFU0MFQ` (Suomunruoktu hut), `OpzGtC3xhF4` (Jäniskoski bridge from above), `KBKHXjhVQVM` (reindeer, Ivalo), `HAPERGZ51s8` (Suomenlinna ferry in the ice).
+
+**The map (`mappa.js`) is now all of Finland**, from Natural Earth 1:10m, fitted to the borders of the country. The three older routes use it too and were looked at again: they show more around them, and the coast.
+
+**For the app chat:** on a day that ends on a night train the app shows the daylight of the place of arrival. On 21 December day 3 says sunset 13:23 and 2h14 of light, but in Helsinki it is 15:13 and 5h49. It errs on the safe side.
+
+**Answers with no trip, without a car** (14,256 asked): from 535 (after the Polish route) to 515; before both routes 664. Cold winter: 14, the same as after the Polish route, all with a low budget and 8 or 14 days. The simulation said 25, the real route fills 20.
+
+**Tests:** `build.ps1` all 18 destinations OK, no note on the new places; `prova-costi` 23 of 23; `prova-vecchi` 4 of 4; `prova-voli` for `pl` and `fi` 230 of 230; `prova-google` 34 of 34; `prova-abbina` 34 of 35 and `prova-componi` 249 of 250, with the two failures known before (`lista > 50`, `es-bus-creste`). The new trip at 390x844 in February and at Christmas: no error, nothing out of the edges.
+- **`prova-pagine` 99 of 100: one new failure, in the test and not in the trip.** `strumenti/prova-pagine.js` line 579, "Il treno di notte, a mattina fatta", takes the first trip of the catalogue with a night train (now this one) and wants the card "Siete ancora in viaggio?" gone at 12:00. The app keeps it for two hours after the arrival (`aBordoHTML` in `app.js`): this train arrives at 11:00, so until 13:00. The hour of the test should follow the arrival.
+
 ## Finnish Lapland (`lapponia-finlandese`): online since 25 December 2026
 
 Branch `claude/inverno-nord`, checked again on 24 and 25 December 2026. 8 ready places, 19 drafts, 6 links, 3 routes, all without a car. Months: December to March.

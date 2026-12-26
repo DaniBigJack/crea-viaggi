@@ -2,10 +2,139 @@
   "format": 2,
   "blocks": [
     {
+      "id": "fi-uspenski",
+      "destination": "lapponia-finlandese",
+      "base": "helsinki",
+      "name": "Il porto e la cattedrale Uspenski",
+      "category": "citta",
+      "ll": [
+        60.16833,
+        24.96
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Guardarla da fuori è gratis. Per entrare gli adulti pagano 5 €, fuori dalle messe.",
+      "optional": false,
+      "weather": false,
+      "open": "any",
+      "warning": "Il lunedì l'interno è chiuso, e le ore degli altri giorni cambiano: si guarda uspenski.fi. Le banchine possono essere ghiacciate. Non si scende mai sul ghiaccio del porto.",
+      "text": "Una chiesa ortodossa di mattoni rossi, con le cupole dorate, su una collina accanto al porto. Fu finita nel 1868, quando la Finlandia era parte dell'impero russo. Per costruirla arrivarono 700.000 mattoni sulle chiatte, da una fortezza demolita nelle isole Åland. La si guarda dal basso, dalle banchine: per questa passeggiata non serve che sia aperta.",
+      "photo": "uspenski",
+      "art": "porto",
+      "chapter": "uspenski",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Uspenski_Cathedral",
+        "https://www.inyourpocket.com/finland/helsinki/venues/uspensky-cathedral"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "fi-suomenlinna",
+      "destination": "lapponia-finlandese",
+      "base": "helsinki",
+      "name": "Suomenlinna, la fortezza sulle isole",
+      "category": "citta",
+      "ll": [
+        60.14361,
+        24.98444
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "Camminare sulle isole è gratis. Il traghetto pubblico usa il biglietto AB dei mezzi di Helsinki: il prezzo si guarda sull'app HSL. I musei si pagano a parte.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "10:00",
+        "12:30"
+      ],
+      "warning": "D'inverno c'è almeno un traghetto all'ora: prima di partire si guarda quello del ritorno sull'app HSL. A Natale e nelle feste le corse sono meno. A dicembre il sole tramonta poco dopo le 15: si va la mattina. Vicino al mare e sulle mura si scivola: ramponcini, e niente ghiaccio marino. Le due ore e mezza sono una nostra stima.",
+      "text": "Una fortezza costruita dal 1748 su un gruppo di isole davanti a Helsinki, oggi patrimonio dell'Unesco. Ci si arriva con il traghetto pubblico dalla piazza del mercato, in circa un quarto d'ora, a volte in mezzo al ghiaccio. Si cammina tra mura, cortili e case dove abita ancora qualcuno. D'inverno molte cose sono chiuse: si viene per il mare, la neve e la quiete.",
+      "photo": "suomenlinna",
+      "art": "fortezza",
+      "chapter": "suomenlinna",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Suomenlinna",
+        "https://www.hsl.fi/en/travelling/visitors/suomenlinna"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "fi-oodi",
+      "destination": "lapponia-finlandese",
+      "base": "helsinki",
+      "name": "Oodi, la biblioteca di tutti",
+      "category": "citta",
+      "ll": [
+        60.1738,
+        24.9381
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "L'ingresso è gratis.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "08:00",
+        "19:00"
+      ],
+      "warning": "Di solito apre dalle 8 alle 21, sabato e domenica dalle 10 alle 20. È chiusa il 24, 25 e 26 dicembre e il 1° gennaio; il 31 dicembre chiude alle 16. Le ore del 2027 si guardano su oodihelsinki.fi. Le valigie non si portano qui: si lasciano in albergo.",
+      "text": "Una biblioteca pubblica di legno e vetro, aperta nel 2018 vicino alla stazione centrale. Il nome fu scelto tra circa 1.600 proposte. Dentro si legge, si gioca, si usano le macchine da cucire e quelle per stampare. All'ultimo piano, tra gli scaffali, c'è un caffè e si guarda la città al caldo. È il posto giusto per aspettare un treno di notte.",
+      "photo": "oodi",
+      "art": "oodi",
+      "chapter": "oodi",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Helsinki_Central_Library_Oodi",
+        "https://oodihelsinki.fi/en/",
+        "https://oodihelsinki.fi/en/oodin-loppuvuoden-aukioloajat/"
+      ],
+      "checked_at": "2026-12-26",
+      "closed_dates": [
+        "12-24",
+        "12-25",
+        "12-26",
+        "01-01"
+      ]
+    },
+    {
       "id": "fi-arktikum",
-      "closed_dates": ["12-24"],
-      "closed_days": [1],
-      "closed_days_months": [3, 4, 5],
+      "closed_dates": [
+        "12-24"
+      ],
+      "closed_days": [
+        1
+      ],
+      "closed_days_months": [
+        3,
+        4,
+        5
+      ],
       "destination": "lapponia-finlandese",
       "base": "rovaniemi",
       "name": "Arktikum, il museo dell'Artico",
@@ -158,6 +287,51 @@
         "https://laplandnorth.fi/en/destinations/saariselka/"
       ],
       "checked_at": "2026-12-24"
+    },
+    {
+      "id": "fi-kiilopaa-parco",
+      "destination": "lapponia-finlandese",
+      "base": "saariselka",
+      "name": "Kiilopää, dove comincia il parco",
+      "category": "neve",
+      "ll": [
+        68.3463,
+        27.4615
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 6,
+      "cost_note": "6 € il biglietto giornaliero dello Ski Bus tra Saariselkä e Kiilopää. Pranzo e sauna si pagano a parte.",
+      "optional": false,
+      "weather": true,
+      "open": [
+        "10:30",
+        "12:00"
+      ],
+      "warning": "Al centro si chiede quale sentiero è battuto e si dice a che ora si torna. Si resta sui segni, fuori dalle piste da fondo: più dentro il parco non è segnato. Con vento, nebbia o freddo forte si resta vicino alle case. Il bus del ritorno è uno solo, alle 16:55: per tornare prima serve il taxi. Il 24 e 25 dicembre lo Ski Bus ha un altro orario. Due ore: nostra stima.",
+      "text": "Kiilopää è un centro escursioni ai piedi delle colline, 40 minuti di bus oltre Saariselkä. Il cancello del parco nazionale Urho Kekkonen è nel cortile. Si prende uno dei sentieri invernali segnati, si va avanti quanto si vuole tra pini e neve, e si torna per la stessa strada. Poi si pranza al caldo. Non serve salire in cima.",
+      "photo": "kiilopaa-parco",
+      "art": "collina",
+      "chapter": "kiilopaa-parco",
+      "level": "researched",
+      "sources": [
+        "https://laplandnorth.fi/en/destinations/kiilopaa/",
+        "https://laplandnorth.fi/en/company/fell-centre-kiilopaa/",
+        "https://www.inari.fi/media/skibus-aikataulu-a3_2026_2027.pdf",
+        "https://laplandnorth.fi/en/skiing-tracks-and-winter-trails/"
+      ],
+      "checked_at": "2026-12-26",
+      "closed_dates": [
+        "12-24",
+        "12-25"
+      ]
     },
     {
       "id": "fi-siida",
