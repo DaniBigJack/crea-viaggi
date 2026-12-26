@@ -108,6 +108,10 @@
     "orto-botanico": [
       "citta",
       1
+    ],
+    "balene-andenes": [
+      "faro",
+      0
     ]
   },
   "chapters": {
@@ -247,6 +251,12 @@
       "t": "Papaveri azzurri",
       "s": "A Tromsø, dove di solito la neve è alta da dicembre a maggio, cresce il papavero azzurro dell'Himalaya. Nel giardino ci sono anche rododendri della Cina, piante di montagna e un piccolo stagno.",
       "f": "È il giardino botanico più a nord del mondo, e non ha cancelli: è aperto giorno e notte.",
+      "checked": true
+    },
+    "balene-andenes": {
+      "t": "Un canyon sotto il mare",
+      "s": "Davanti ad Andenes un canyon sottomarino arriva vicinissimo alla terra, e il fondo scende oltre i mille metri. È uno dei pochi posti al mondo dove i capodogli si incontrano tutto l'anno. Quando sono sott'acqua non si vedono, ma si sentono: dalla barca si cala un microfono e si ascoltano i loro clic.",
+      "f": "In un anno, al largo di Andenes, si possono incontrare fino a dieci specie di balene e delfini.",
       "checked": true
     }
   }

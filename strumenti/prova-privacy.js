@@ -19,6 +19,7 @@ const ALLOGGI = { '2027-07-04': { id: '2027-07-04', nome: 'Segreto Hotel', indir
 const NOMI = { 'p-segreta': { id: 'p-segreta', n: 'Segreta', r: 0 }, 'p-segretino': { id: 'p-segretino', n: 'Segretino', r: 0 } }, SPESE = { '1mjabcdef00': { id: '1mjabcdef00', r: 0, c: 4242, da: 'p-segreta', per: ['p-segreta', 'p-segretino'], d: '2027-07-04', t: 'Segreta benzina' } };
 const SCRITTI = { [LISTA]: [MIO], [DEL + 'alloggi']: ALLOGGI, [DEL + 'note']: NOTE, [DEL + 'spese']: SPESE, [DEL + 'gruppo']: NOMI, [DEL + 'ui:io']: 'p-segreta', [DEL + 'timbri']: { x: { id: 'x', t: 1 } } };
 
+const FOTOMIA = '/9j/4AAQSkZJRgABAQAAAQABAAD/4QA+RXhpZgAATU0AKgAAAAgAAgEOAAIAAAAPAAAAJgESAAMAAAABAAYAAAAAAABTZWdyZXRvIHNjYXR0bwAA/9sAQwAUDg8SDw0UEhASFxUUGB4yIR4cHB49LC4kMklATEtHQEZFUFpzYlBVbVZFRmSIZW13e4GCgU5gjZeMfZZzfoF8/9sAQwEVFxceGh47ISE7fFNGU3x8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8/8AAEQgAHgAUAwEiAAIRAQMRAf/EABcAAQEBAQAAAAAAAAAAAAAAAAAGBQf/xAAaEAEAAQUAAAAAAAAAAAAAAAAAAQQFNYKy/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwX/xAAaEQEAAQUAAAAAAAAAAAAAAAAAAQMEMTNx/9oADAMBAAIRAxEAPwDOWdgw9Pt1KMWdgw9Pt1IKeVW91x1ogHSnO1nYMPT7dSjFnYMPT7dSCnlVvdcdaIB0p//Z';
 const chiesti = [];   // quello che arriva al nostro sito
 const server = http.createServer((q, r) => {
   chiesti.push(q.url + ' ' + (q.headers.referer || ''));
@@ -161,7 +162,11 @@ const server = http.createServer((q, r) => {
     await p.addInitScript(() => { window.scritto = []; const fai = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...x) { scritto.push(t); return fai.call(this, t, ...x); }; });
     await p.goto(U + '?v=' + CODICE); await p.locator('.conto[data-act=ricordo]').click(); await p.locator('.ricordo > img').waitFor(); const t = (await p.evaluate(() => scritto)).join(' ');
     prova('L\'immagine ricordo dice il viaggio e le date, non chi viaggia, gli alloggi, le note, le spese, i voli o il link', /3–13 luglio 2027/.test(t) && !SEGRETI.test(t) && !t.includes(CODICE) && !/http|\?v=|18:03|10:07/.test(t), t);
-    const fuori = usciti.filter(x => !SERVIZI[x.host]); prova('  e si prepara sul telefono: non parte niente', !fuori.length && !errori.length, [fuori, errori]);
+    // Una foto di chi viaggia, con qualcosa scritto dentro (EXIF, come il posto dello scatto) e nel nome
+    const partite = []; p.on('request', q => { if (/^http/.test(q.url())) partite.push(q.method() + ' ' + q.url() + (q.postData() || '')); }); const prima = await p.locator('.ricordo > img').getAttribute('src'); await p.locator('.sheet [type=file]').setInputFiles([{ name: 'Segreta.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(FOTOMIA, 'base64') }]); await p.waitForFunction(a => { const i = document.querySelector('.ricordo > img'); return i && i.src !== a; }, prima);
+    const [f] = await Promise.all([p.waitForEvent('download'), p.locator('.ricordo a[download]').click()]), dentro = fs.readFileSync(await f.path()), salvato = JSON.stringify(await p.evaluate(() => ({ ...localStorage })));
+    prova('  con una foto tua: nell\'immagine non resta quello che la foto portava scritto, e sul telefono non si salva', SEGRETI.test(Buffer.from(FOTOMIA, 'base64').toString('latin1')) && !SEGRETI.test(dentro.toString('latin1')) && !dentro.includes('Exif') && !/data:image|mia-/.test(salvato) && !SEGRETI.test((await p.evaluate(() => scritto)).join()), dentro.length);
+    const fuori = usciti.filter(x => !SERVIZI[x.host] || SEGRETI.test(x.url + x.corpo)).concat(partite.filter(x => !/^GET .+\/(foto|catalogo)\/[^?]+$/.test(x))); prova('  e si prepara sul telefono: non parte niente', !fuori.length && !errori.length, [fuori, errori]);
     await chiudi();
   }
 

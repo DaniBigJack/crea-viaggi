@@ -530,6 +530,38 @@ All texts read again (561 lines with 203 numbers, drafts included) and compared 
 
 **Checks, repeated with main `8923db9` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` alone 166 of 166, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18, `prova-pagine` 34 of 34, `prova-vecchi` 4 of 4, `prova-google` 34 of 34 (one failed at first: a title was too long, corrected), `prova-trasloco` 27 of 27. Light copies are there for the 23 photos. The 24 trips (each route in each of its months) opened at 390x844 with all days open: no error, nothing wider than the screen, no broken photo; screenshots looked at in a sample of nine. Not seen: online map and weather, closed here. Not run: `prova-valida` (this branch does not change the validator), Windows PowerShell 5.1.
 
+### Without a car, June to September (26 December 2026)
+
+Branch `claude/norvegia-nord-senza-auto`. Three routes `vehicle` "public", 8 new links, hub `finnsnes`, 1 new place (`no-balene-andenes`), 1 new draft, `car_free` on 14 places, 1 new photo.
+
+| Route | Days | Months | From - to |
+|---|---|---|---|
+| `no-lofoten-senza-auto` | 6 | June to September | EVE - EVE |
+| `no-lofoten-autobus` (as far as Reine) | 9 | June to September | EVE - EVE |
+| `no-nord-senza-auto` (Tromso, Andenes, Svolvaer, Reine, Harstad) | 14 | June to August | TOS - EVE |
+
+**Read ride by ride for 2027** in the open journey planner of Entur (`api.entur.io`, generic client name), on weekdays, Saturdays and Sundays of June, July, August and September: lines 300, 741, 742, 743 (Lofoten) and 871, 762B, 754 (Vesteralen), line 200 Harstad - Evenes. Line 300 has the same two rides every day, so the routes stand on it. The summer timetable of lines 742 and 743 runs from 21 June to about the middle of August; before and after there are fewer rides, and on Sundays Henningsvaer has only the 16:20 bus. The warnings say it.
+
+**Read for 2026 only** (summer 2027 not out): boat 2 Tromso - Finnsnes, bus 360 Finnsnes - Gryllefjord ("until further notice", since 2024), ferry 180 Gryllefjord - Andenes. All PDFs of svipper.no. The Senja bus does not run on Saturday (`closed_days` [6]): the app says so, and the `plan_b` goes by boat to Harstad instead.
+
+**Why these times have no `at`:** they change with the weekday. The hours by weekday are in the `text` of the link. Only rides that are the same every day have one (14:00, 11:25 and 09:40 of line 300).
+
+**Uncertain**
+- Price of the single bus tickets (only "from 45 NOK, by zones"), of bus 360 and of the airport bus Harstad - Evenes: left out and said in the route `text`. The seven-day pass is 1,990 NOK (reisnordland.no). With the line-300 days of the 9-day route it covers all but one or two rides.
+- Hours of the airport bus Harstad - Evenes: Avinor gives only 50 minutes, and that it waits for the last late flight. flybussen.no does not open from here. Entur shows only line 200, weekdays. So on Saturday and Sunday the wait at the airport is not known.
+- In Svolvaer the stop has moved to Lofotgata because of road works: it may move back.
+- Climate: as for the other Lofoten routes, the app shows Tromso. **A slip of ours:** the assignment said that archive-api.open-meteo.com is open, and two requests were made before reading line "robots.txt refuses programs" of this file. The numbers were deleted and not used. A 1991-2020 table for Svolvaer exists on climatestotravel.com, not reachable from here.
+
+**The whales of Andenes** (`no-balene-andenes`, whalesafari.no): from 1,690 NOK, 3-4 hours, May to September, fewest sperm whales in July. The hours are only on the booking calendar, so the day has no `at`. Photo by Alain Rieder, https://unsplash.com/photos/vGX9aDYPqXM : the page says "Whale Safari Andenes, Andenes, Norway"; page read with the web reader, picture looked at. The morning after is free on weekdays and is the reserve for bad sea; on Saturday the bus leaves at 08:20 and there is no reserve.
+
+**Drafts, only a photo is missing** (Unsplash searched on 26 December 2026 for Bunes, Bleik and the lighthouse of Andenes: nothing that names them)
+- `no-bunes`: boat Reine - Vindstad (fergeruter.info, June to August 2027: weekdays 10:00, 15:00, 17:30; Saturday only 11:00; Sunday 11:00, 17:30; price not found), then one hour on foot. The link is not written, because it needs the place ready.
+
+**Read and not used, for a route from Bodo:** ferry Bodo - Moskenes (free for people on foot, 3 h 15; hours published only to the middle of May 2027), express boat Svolvaer - Bodo (Mon-Fri 06:00-09:30, Sat 07:55, Sun 12:30; back 18:00, Sun 19:00), Bodo airport 10-15 minutes on foot from the centre. Missing: a photo, a bed price, summer hours of the ferry, and a map outline that goes further south (now it stops at 67.7).
+Coastal ship: southbound from Tromso 23:45 and in Svolvaer 18:30-20:30 the day after (havilavoyages.com); prices not shown. The Arctic Route bus Tromso - Lofoten seems stopped (search result only): not used.
+
+Closed or refused: visitnorway.com (403), torghatten-nord.no and museumnord.no (connection cut), Wikivoyage, Wikipedia and Commons (429, stopped).
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
