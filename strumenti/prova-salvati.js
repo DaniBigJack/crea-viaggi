@@ -7,11 +7,13 @@ let ok = 0, n = 0; const prova = (nome, bene, visto) => { n++; bene ? ok++ : con
 const r = { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 }, ISLANDA = 'is-ring-road.7-11-2-0-3-5', CROAZIA = 'hr-laghi-canyon.6-8-1-2-3-3', ALBANIA = 'al-canyon-riviera.9-8-1-2-3-3';
 
 // ——— i codici ———
-for (const x of [{ id: 'is-ring-road', r, via: '', s: '' }, { id: 'is-ring-road', r, via: 'da-akureyri', s: '' }, { id: 'is-ring-road', r, via: '', s: 'g3-is-gullfoss' }, { id: 'is-ring-road', r, via: 'x', s: 'g3-is-gullfoss~g10-is-vik' }]) uguale('Un codice si rilegge uguale', S.leggi(S.codice(x)), x);
+for (const x of [{ id: 'is-ring-road', r, via: '', s: '' }, { id: 'is-ring-road', r, via: 'da-akureyri', s: '' }, { id: 'is-ring-road', r, via: '', s: 'g3-is-gullfoss' }, { id: 'is-ring-road', r, via: 'x', s: 'g3-is-gullfoss~g10-is-vik' }, { id: 'is-ring-road', r, via: '', s: '', m: 'g1-2~is-costa-sud--g3~g4-11' }, { id: 'is-ring-road', r, via: 'da-akureyri', s: '', m: 'g1~is-costa-sud--da-x--g3-4~g5--no--is-vik--si--is-altro--0930~g6-11' }]) uguale('Un codice si rilegge uguale', S.leggi(S.codice(x)), x);
+// I codici di prima, senza i giorni cambiati, restano scritti uguali: i link già mandati valgono
+uguale('Un codice senza giorni cambiati è quello di sempre', [S.codice({ id: 'is-ring-road', r }), S.codice({ id: 'is-ring-road', r, via: 'da-akureyri' }), S.codice({ id: 'is-ring-road', r, s: 'g3-a' })], [ISLANDA, ISLANDA + '.da-akureyri', ISLANDA + '..g3-a']);
 // Tutti i percorsi e le varianti del catalogo stanno in un link
 const catalogo = path.join(__dirname, '..', 'catalogo'), tutti = JSON.parse(fs.readFileSync(path.join(catalogo, 'indice.json'), 'utf8')).destinations.flatMap(d => JSON.parse(fs.readFileSync(path.join(catalogo, d, 'percorsi.json'), 'utf8')).routes.flatMap(x => ['', ...(x.variants || []).map(v => v.id)].map(via => S.codice({ id: x.id, r, via }))));
 prova('Ogni percorso del catalogo, con ogni aeroporto, ha un codice buono', tutti.length > 70 && tutti.every(S.leggi) && tutti.every(c => !/[^\w.~-]/.test(c) && !c.includes('_')), tutti.filter(c => !S.leggi(c)));
-const cattivi = [null, '', 'x', 'is-ring-road', '.7-11-2-0-3-5', 'is-ring-road.13-11-2-0-3-5', 'is-ring-road.0-11-2-0-3-5', 'is-ring-road.7-11-2-0-3', '<img>.7-11-2-0-3-5', 'IS.7-11-2-0-3-5', ISLANDA + '.<b>', ISLANDA + '.a.b', ISLANDA + '.a.g1-x.c', 'a'.repeat(61) + '.7-11-2-0-3-5', '__proto__.7-11-2-0-3-5'];
+const cattivi = [null, '', 'x', 'is-ring-road', '.7-11-2-0-3-5', 'is-ring-road.13-11-2-0-3-5', 'is-ring-road.0-11-2-0-3-5', 'is-ring-road.7-11-2-0-3', '<img>.7-11-2-0-3-5', 'IS.7-11-2-0-3-5', ISLANDA + '.<b>', ISLANDA + '.a.b', ISLANDA + '.a.g1-x.c', ISLANDA + '...g1-2~', ISLANDA + '...g1-2.g3', ISLANDA + '...<b>', ISLANDA + '...g1' + '~g2'.repeat(120), 'a'.repeat(61) + '.7-11-2-0-3-5', '__proto__.7-11-2-0-3-5'];
 prova('Un codice scritto male non passa', cattivi.every(c => S.leggi(c) === null), cattivi.filter(c => S.leggi(c)));
 
 // ——— su questo telefono ———

@@ -44,7 +44,7 @@ ${lista([
 <p>Solo quando tocchi «Crea il mio viaggio»${window.CAMBIA ? ', o «Salva» quando ne cambi uno' : ''}. Poi, quando qualcuno apre il viaggio, si aggiornano solo la data dell'ultima apertura e la scadenza. Si salvano:</p>
 ${lista([
   'la destinazione, il percorso, il giorno di arrivo e le tue sei risposte;',
-  'se li hai detti: in quanti siete, da quale città partite, le date e gli orari dei voli, l\'altro aeroporto e se eri flessibile sul mese;' + (window.SU_MISURA ? ' quali tappe hai cambiato con «Su misura»;' : ''),
+  'se li hai detti: in quanti siete, da quale città partite, le date e gli orari dei voli, l\'altro aeroporto e se eri flessibile sul mese;' + (window.SU_MISURA ? ' quali tappe hai cambiato con «Su misura»;' : '') + (window.MODIFICHE ? ' quali giorni hai cambiato con «Cambia qualcosa»;' : ''),
   'quando il viaggio è stato creato, quando è stato aperto l\'ultima volta e quando scade;',
   'una sigla che serve a riconoscere la tua chiave. Dalla sigla non si può risalire alla chiave.' + ` Quando ${window.CAMBIA ? 'cambi o ' : ''}cancelli il viaggio, la chiave passa dal database per essere controllata, poi si toglie: chi ha il link non può usarla.`
 ])}

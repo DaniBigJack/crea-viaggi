@@ -5,7 +5,7 @@ const VERSION = '__VERSION__';
 const CACHE = 'creaviaggi-' + VERSION;
 const TIENI = ['creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
 const FILES = __FILES__;
-const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './cartina.js', './archivio.js', './alloggi.js', './note.js', './spese.js', './ricordo.js', './salvati.js', './ritardo.js', './esperimenti.js', './esperimenti.css', './art.js', './abbina.js', './componi.js', './scambi.js', './costi.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './dettagli.js', './crea.js', './scena.js', './chiedi.js', './catalogo/sommario.json'];
+const CORE = ['./', './index.html', './app.js', './app.css', './loader.js', './cartina.js', './archivio.js', './alloggi.js', './note.js', './spese.js', './ricordo.js', './salvati.js', './ritardo.js', './esperimenti.js', './esperimenti.css', './art.js', './abbina.js', './componi.js', './scambi.js', './controlla.js', './modifiche.js', './costi.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './dettagli.js', './cambia.js', './crea.js', './scena.js', './chiedi.js', './catalogo/sommario.json'];
 
 self.addEventListener('install', e => {
   // cache: 'no-cache' = si chiede sempre al server, ma un file appena scaricato dalla pagina e non cambiato non si scarica due volte. Si fallisce solo se manca un file indispensabile

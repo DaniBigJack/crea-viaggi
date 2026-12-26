@@ -210,6 +210,13 @@ textarea.i{min-height:90px;resize:vertical}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow-wrap:break-word}
 .box{background:var(--card);border-radius:18px;padding:14px}
 .box b{font-family:Montserrat,sans-serif}
+.cambia{margin-top:24px}.cambia h2{margin-top:0;scroll-margin-top:84px}.cambia h3{margin:18px 0 8px;scroll-margin-top:84px}.cambia .nota{margin:0 0 10px}.cambia .quanti{margin:12px 0 8px;font-weight:700}
+.cambi-l,.cambia .altri{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cambio{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}.cambio h4{margin:0 0 8px;font:700 16px Montserrat,sans-serif}.cambio h4 small{display:block;margin-top:3px;font-weight:400;font-size:14px;line-height:1.4;color:var(--mute)}
+.cambia .arriva+.row,.cambia .va+.row{margin-top:14px}.cambia h5{margin:10px 0 2px;font:700 13px Montserrat,sans-serif;color:var(--fjord2)}.cambia .va h5{color:var(--risk)}.arriva ul,.va ul{list-style:none;margin:0;padding:0}.arriva li,.va li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 0}.va li+li,.arriva li+li{border-top:1px solid var(--line)}.va .btn{flex:none;min-height:44px;padding:0 4px;font-size:14px}
+.fermo{min-height:44px;padding:0 14px;border:1px solid var(--orb);border-radius:22px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}.altri small{display:block;margin-top:4px;color:var(--mute)}
+.cfr{width:100%;border-collapse:collapse;font-size:15px}.cfr th,.cfr td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cfr tbody th{font-weight:400;color:var(--mute)}.cfr td.altro{font-weight:700}
+.uguali{margin:12px 0;padding:10px 0;border-block:1px dashed var(--line);color:var(--mute);font-size:14px}.coppia{display:grid;gap:12px;margin:12px 0}.coppia>div{padding:12px 14px;border-left:4px solid var(--line);border-radius:4px 14px 14px 4px;background:var(--bg)}.coppia .sara{border-color:var(--fjord2)}.coppia h4{margin:0 0 6px;font:700 13px Montserrat,sans-serif;color:var(--mute)}
+.coppia .g+.g{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.coppia ul{margin:4px 0;padding-left:18px}.coppia small{color:var(--mute)}.scelta{display:grid;gap:8px;margin-top:14px}@media(min-width:700px){.coppia:has(.era+.sara){grid-template-columns:1fr 1fr}}
 .sumisura{margin-top:24px}.sumisura h2{margin-top:0}.sumisura ul{padding-left:18px}.sumisura .btn:disabled{opacity:.5}
 .sos{font:800 30px/44px Montserrat,sans-serif;color:var(--risk);display:block;text-decoration:none}.sos.lungo{font-size:19px;line-height:1.35;padding:8px 0}
 .conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}

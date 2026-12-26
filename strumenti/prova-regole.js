@@ -33,6 +33,14 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   const storte = ['', 'x', 'g2-a-b~g3-c-d~g4-e-f', 'g2-<b>', 'g2-' + 'a'.repeat(300), 5], esiti = [];
   for (const x of storte) esiti.push(await esito(D.crea(B.codice(), k, { ...v, scambi: x })));
   prova('  scritte male, il database le rifiuta', esiti.every(x => x !== 'ok'), esiti);
+  // I giorni cambiati prima di creare il viaggio («Cambia qualcosa», modifiche.js)
+  const idm = B.codice(), modifiche = 'g1-2~hr-altro-viaggio--da-spalato--g3-4~g5--no--hr-un-luogo--si--hr-altro--0930~g6-8';
+  prova('con i giorni cambiati («Cambia qualcosa») si crea e si rilegge', await esito(D.crea(idm, k, { ...v, modifiche })) === 'ok' && (await D.prendi(idm)).modifiche === modifiche);
+  prova('  e chi l\'ha creato cambia ancora i dettagli, ma i giorni restano quelli', await esito(D.aggiorna(idm, k, { ...v, persone: 2 })) === 'ok' && (await D.prendi(idm)).modifiche === modifiche);
+  const lunga = 'g1' + '~g2'.repeat(99), brutte = ['', 'x', 'g1~', 'a--b--c--g1', 'g1-2-3', 'g1--<b>', 'g123', 'G1', 'g1 ciao', lunga + '~g3', 5], esitiM = [];
+  for (const x of brutte) esitiM.push(await esito(D.crea(B.codice(), k, { ...v, modifiche: x })));
+  prova('  scritti male il database li rifiuta, e al massimo sono 300 lettere', esitiM.every(x => x !== 'ok') && await esito(D.crea(B.codice(), k, { ...v, modifiche: lunga })) === 'ok', esitiM);
+  prova('  insieme alle tappe cambiate no: parlerebbero di altri giorni', await esito(D.crea(B.codice(), k, { ...v, modifiche, scambi })) !== 'ok');
 
   // Nessuno elenca
   const estraneo = gettone('estraneo');

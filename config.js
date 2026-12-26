@@ -15,6 +15,10 @@ window.CAMBIA = true;
 // 'regole' = acceso senza AI, non costa niente. L'indirizzo del servizio (cartella servizio/) = sceglie l'AI. Prima di accendere: servizio/README.md
 window.SU_MISURA = '';
 
+// «Cambia qualcosa» (modifiche.js, cambia.js): prima di creare un viaggio se ne cambiano i giorni con altri dello stesso posto, già controllati. Non usa l'AI e non costa niente.
+// Spento finché Daniele non incolla nella console le regole nuove (strumenti/regole-database.rules, "modifiche"): prima, un viaggio cambiato il database lo rifiuta. Spento non si vede il bottone; i viaggi già cambiati si aprono sempre.
+window.MODIFICHE = false;
+
 // I link ai siti dove si cerca e si prenota (partner.js). Un link per ogni bisogno, mai un elenco di marche. Riga spenta o senza indirizzo = nell'app non si vede niente.
 // url: l'indirizzo della ricerca, con {pezzi} da riempire. Può essere un elenco: vale il primo che va bene. via: l'indirizzo del partner che porta lì, con {link} al posto della ricerca. Numeri pubblici sì, token e chiavi mai.
 //   hotel e booking: {cerca} le parole del catalogo, {lat} {lng} il posto dove si dorme, {arrivo} {partenza} le notti, {persone}

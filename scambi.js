@@ -177,6 +177,7 @@
   // Il percorso di un viaggio creato, con i cambi salvati ("id~id"). Se il catalogo è cambiato e un cambio non regge più, quella tappa torna com'era
   const scambiato = (route, D, v, tempi, regole) => v.scambi ? applica(route, D, v.r, tempi, regole, v.scambi.split('~')).route : route;
 
-  const api = { GUSTI, MASSIMI, nomina, opzioni, gusti, scegli, applica, scambiato };
+  // Dopo scambiato: le prove sui testi e sui luoghi, che usa anche modifiche.js
+  const api = { GUSTI, MASSIMI, nomina, opzioni, gusti, scegli, applica, scambiato, piano, radici, scheda, parlaDi, servePianoB, senzaAuto, diSera };
   if (typeof module === 'object') module.exports = api; else root.Scambi = api;
 })(this);

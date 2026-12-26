@@ -24,6 +24,7 @@ function neiMesi(L) {
 let cat, r = {}, chi = {};
 const mesi = {};   // per chi è flessibile: il mese scelto per ogni viaggio
 const misura = {};     // «Su misura»: per ogni viaggio cosa piace e le tappe cambiate (scambi.js). Spento in config.js
+const cambi = {};      // «Cambia qualcosa»: per ogni viaggio i cambi accettati e quello che si sta guardando (cambia.js). Acceso in config.js
 const varianti = {};   // "Altro aeroporto?": la variante scelta per ogni viaggio. Manca = com'è scritto
 try { r = JSON.parse(localStorage.getItem(K)) || {}; chi = JSON.parse(localStorage.getItem(K_CHI)) || {}; } catch (e) {}
 const salva = () => { try { localStorage.setItem(K, JSON.stringify(r)); } catch (e) {} };
@@ -329,13 +330,17 @@ function toccaCuore(b) {
 const segui = () => { if (prova && S.mio(prova.id)) S.metti(codiceOra(), prova.route.name); };
 const daParteHTML = () => { const n = S.lista().length, v = S.voti().length; return n || v ? `<p class="mete parte"><b>Messi da parte</b> <a class="btn sec" href="#da-parte">${[n && viaggi(n), v && (v === 1 ? '1 risposta' : v + ' risposte')].filter(Boolean).join(', ')}</a></p>` : ''; };
 
-// Un codice con quello che serve per mostrarlo. Il sommario non ha gli altri aeroporti: per quelli si legge la destinazione intera, e se non arriva vale il viaggio com'è scritto. null = nel catalogo non c'è più
+// Un codice con quello che serve per mostrarlo. Il sommario non ha gli altri aeroporti: per quelli si legge la destinazione intera, e se non arriva vale il viaggio com'è scritto. null = nel catalogo non c'è più. perso: aveva dei giorni cambiati, che non reggono più
 async function voce(c) {
   const x = S.leggi(c); let D = x && cat.destinazioni.find(D => D.routes.some(y => y.id === x.id)), route = D?.routes.find(y => y.id === x.id); if (!route) return null;
-  if (x.via) try { const [I, tempi] = await Promise.race([intera(D.id), new Promise((_, no) => setTimeout(no, 6000))]); route = prezza(A.variante(I.routes.find(y => y.id === x.id), I, x.via), I, tempi); D = I; } catch (e) {}
+  const giorni = window.MODIFICHE && x.m; let perso = false;
+  if (x.via || giorni) try {
+    const [I, tempi] = await Promise.race([intera(D.id), new Promise((_, no) => setTimeout(no, 6000))]); route = prezza(A.variante(I.routes.find(y => y.id === x.id), I, x.via), I, tempi); D = I;
+    const y = giorni && window.Modifiche.valida(route, I, x.r, tempi, cat.regole, giorni); if (y) ({ route } = y); else perso = !!giorni;
+  } catch (e) { perso = !!giorni; }
   // Nel catalogo qualcosa può essere cambiato: se il mese o le risposte non vanno più bene valgono quelli del viaggio
   const mese = route.months.includes(x.r.mese) ? x.r.mese : route.months[0], o = A.valuta(route, D, { ...x.r, mese }, R(), true) || A.valuta(route, D, { ...A.risposte(route, D, R()), mese }, R(), true);
-  return o && { c, o, id: x.id };
+  return o && { c, o, id: x.id, perso };
 }
 const voci = async L => (await Promise.all(L.map(voce))).filter(Boolean);
 const alGiorno = o => o.alGiorno == null ? 'costo da calcolare' : `~${euro(o.alGiorno)} al giorno${(L => L.length ? ` + ${L.length > 1 ? 'altro' : L[0]}` : '')(fuoriConto(o))}`;
@@ -343,7 +348,7 @@ const aMano = ({ o }) => ({ nome: o.route.name, dove: o.D.dest.name, fatti: `${o
 function rigaViaggio(v, dove, voti = [], primo) {
   const { o, id, c } = v, href = dove + (dove === '#salvato-' ? id : c), chi = S.chi(id, voti), m = o.route.months;
   return `<article class="voce"><a class="vf" href="${esc(href)}" tabindex="-1" aria-hidden="true"><img src="${foto(o, o.route.photo, true)}" alt="" loading="lazy"></a><div>${primo ? '<p class="scelto">Il più scelto</p>' : ''}<h3><a href="${esc(href)}">${esc(o.route.name)}</a></h3>
-    <p class="small mute">${esc(o.D.dest.name)}, ${esc(A.aMese(o.mese))}${m.length > 1 ? `. Va bene ${esc(neiMesi(m))}` : ''}.</p><p class="small"><b>${o.route.days.length} giorni</b> · ${esc(alGiorno(o))} · fatica ${o.fatica} su 5</p>${mezzo(o)}
+    <p class="small mute">${esc(o.D.dest.name)}, ${esc(A.aMese(o.mese))}${m.length > 1 ? `. Va bene ${esc(neiMesi(m))}` : ''}.</p><p class="small"><b>${o.route.days.length} giorni</b> · ${esc(alGiorno(o))} · fatica ${o.fatica} su 5</p>${v.perso ? '<p class="small avv">L\'avevate cambiato in qualche giorno: ora non si può rifare, e questo è il viaggio com\'era.</p>' : ''}${mezzo(o)}
     ${chi.length ? `<p class="small voti">${CUORE}<span>Piace a ${esc(window.Voli.elenco(chi.map(x => x.nome + (x.mese === o.mese ? '' : ` (${A.aMese(x.mese)})`))))}</span></p>` : ''}</div>${cuore(c, o.route.name)}</article>`;
 }
 const elencoHTML = (L, dove, voti, primo) => `<div class="voci">${L.map(v => rigaViaggio(v, dove, voti, v.id === primo)).join('')}</div>`;
@@ -408,7 +413,7 @@ async function voto(s) {
 function vedi(c, su) {
   const x = S.leggi(c), D = x && cat.destinazioni.find(D => D.routes.some(y => y.id === x.id)), route = D?.routes.find(y => y.id === x.id); if (!route) return location.replace('#mete');
   vere = r; r = { ...x.r, mese: 0 }; if (!uno(x.id)) r = A.risposte(route, D, R());
-  mesi[x.id] = x.r.mese; varianti[x.id] = x.via; delete misura[x.id]; if (x.s && window.SU_MISURA) misura[x.id] = { gusti: new Set(), ids: x.s.split('~'), detto: '' };
+  mesi[x.id] = x.r.mese; varianti[x.id] = x.via; delete misura[x.id]; delete cambi[x.id]; if (x.m && window.MODIFICHE) cambi[x.id] = window.Cambia.nuovo(x.m); if (x.s && window.SU_MISURA) misura[x.id] = { gusti: new Set(), ids: x.s.split('~'), detto: '' };
   return viaggio(x.id, su);
 }
 
@@ -425,19 +430,19 @@ function uno(id) {
   return x ? r.mese ? A.valuta(x, D, r, R()) : A.flessibile(x, D, r, R(), mese0()) : null;
 }
 // #apri-<id>: chi arriva da una pagina del sito (strumenti/pagine.js) vede subito quel viaggio. Se le sue risposte non vanno bene, o non ci sono, valgono quelle del viaggio.
-// #apri-<id>.<risposte>[.<variante>] viene da "Manda a chi viene con te": valgono le risposte di chi manda, così tutti vedono lo stesso viaggio. Quelle di prima si possono rimettere
+// #apri-<id>.<risposte>[.<variante>[.<tappe>[.<giorni cambiati>]]] viene da "Manda a chi viene con te": valgono le risposte di chi manda, così tutti vedono lo stesso viaggio. Quelle di prima si possono rimettere
 function apri(codice) {
-  const [id, n, via, cambiate] = codice.split('.'), D = cat.destinazioni.find(D => D.routes.some(x => x.id === id));
+  const [id, n, via, cambiate, giorni] = codice.split('.'), D = cat.destinazioni.find(D => D.routes.some(x => x.id === id));
   if (!D) return location.replace('#');
   const mie = mancante() < 0 ? { ...r } : null, sue = V.risposte(n);
   if (sue) r = sue;
-  if (sue && uno(id)) { if (via) varianti[id] = via; if (cambiate && window.SU_MISURA) misura[id] = { gusti: new Set(), ids: cambiate.split('~'), detto: '' }; }   // una variante, o un cambio, che non va più li toglie viaggio()
+  if (sue && uno(id)) { if (via) varianti[id] = via; if (cambiate && window.SU_MISURA) misura[id] = { gusti: new Set(), ids: cambiate.split('~'), detto: '' }; if (giorni && window.MODIFICHE) cambi[id] = window.Cambia.nuovo(giorni); }   // una variante, o un cambio, che non va più li toglie viaggio()
   else if (r = mie || {}, !mie || !uno(id)) r = A.risposte(D.routes.find(x => x.id === id), D, R());
   prima = mie && (V.numeri(mie) !== V.numeri(r) || !mie.senza !== !r.senza) ? mie : null; salva();
   location.replace('#viaggio-' + id);
 }
 // Il link di una proposta, prima che il viaggio esista: porta con sé le risposte, la variante e le tappe cambiate
-const codiceOra = () => S.codice({ id: prova.id, r: prova.r, via: varianti[prova.id], s: prova.scambiati }), linkProposta = () => location.href.split('#')[0] + '#apri-' + codiceOra();
+const codiceOra = () => S.codice({ id: prova.id, r: prova.r, via: varianti[prova.id], s: prova.scambiati, m: prova.modifiche }), linkProposta = () => location.href.split('#')[0] + '#apri-' + codiceOra();
 const mandaProposta = b => { const url = linkProposta(); return manda({ title: prova.route.name, url }, url, b, 'Il link', 'Link copiato'); };
 async function manda(cosa, testo, b, titolo, detto) {
   const prima = b.textContent;
@@ -468,14 +473,17 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   if (!vie.find(x => x.id === varianti[id])?.o) delete varianti[id];
   let { o } = vie.find(x => x.id === (varianti[id] || ''));
   // «Su misura»: le tappe cambiate. Si ricontrollano ogni volta: con un altro mese o aeroporto un cambio può non reggere più
-  const m = window.SU_MISURA ? misura[id] ||= { gusti: new Set(), ids: [], detto: '' } : null;
-  const cambi = m ? window.Scambi.opzioni(o.route, D, rr, tempi, cat.regole) : [];
+  const m = window.SU_MISURA && !window.MODIFICHE ? misura[id] ||= { gusti: new Set(), ids: [], detto: '' } : null;
+  const tappe = m ? window.Scambi.opzioni(o.route, D, rr, tempi, cat.regole) : [];
   let fatte = [];
   if (m?.ids.length) {
     const x = window.Scambi.applica(o.route, D, rr, tempi, cat.regole, m.ids);
     fatte = x.fatte;
     if (fatte.length) o = A.valuta(x.route, D, rr, R(), true);
   }
+  // «Cambia qualcosa»: i cambi accettati si ricontrollano ogni volta, come sopra. null = qui non si può cambiare niente
+  const suo = window.MODIFICHE ? cambi[id] ||= window.Cambia.nuovo() : null, cambia = suo && window.Cambia.prepara({ com: o.route, D, tempi, regole: cat.regole, r: rr, terra: M, codice: x => '#vedi-' + S.codice({ id: x.route.id, r: rr }) }, suo);
+  if (suo?.L.length && cambia) o = cambia.ora.o;
   const route = o.route;
   const base = b => o.D.bases[b]?.name || b;
   // Visitati da Daniele o solo dalle fonti: se sono tutti uguali basta la frase in alto
@@ -497,17 +505,17 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   const date = Dettagli.date(route, D, rr, cat.regole), letti = [...new Set(o.days.map(d => d.base && base(d.base)).filter(Boolean))];
   // I giorni di chiusura che possono toccare questo viaggio nel mese scelto: il 25 dicembre non interessa a chi parte a maggio
   const giorniBuoni = date.length ? [...new Set(date.flatMap(g => o.days.map((_, i) => C.piu(g, i))))] : undefined, chiude = b => Voli.chiusure(b, null, giorniBuoni);
-  prova = { id, su, route, D, tempi, date, r: rr, o, days: o.days, tolte: o.tolte, regole: cat.regole, chi, conto, salva: salvaChi, cambi, scambiati: fatte.map(f => f.id).join('~'),
+  prova = { id, su, route, D, tempi, date, r: rr, o, days: o.days, tolte: o.tolte, regole: cat.regole, chi, conto, salva: salvaChi, cambi: tappe, modifiche: cambia && suo.L.at(-1) || '', scambiati: fatte.map(f => f.id).join('~'),
     altroMese: r.mese ? `Hai chiesto ${A.MESI[r.mese - 1]}: per un altro mese cambia la prima risposta.` : `Hai scelto ${A.MESI[rr.mese - 1]}: per un altro mese toccalo qui sopra, in "In che mese?".` };
   mostra(`${cima(o, cuore(codiceOra(), route.name))}${fatti(o)}<p class="credit">${credito(o, o.route.photo)}</p>
-    <div class="colonne"><div>${mezzo(o)}<p class="racconto">${esc(o.route.text)}</p>${date.length ? '<button class="btn wide" type="button" data-date>Scegli la data</button>' : ''}<button class="btn sec wide manda" type="button" data-manda aria-live="polite">Manda a chi viene con te</button>
+    <div class="colonne"><div>${mezzo(o)}<p class="racconto">${esc(o.route.text)}</p>${date.length ? '<button class="btn wide" type="button" data-date>Scegli la data</button>' : ''}${cambia ? `<button class="btn sec wide manda" type="button" data-cambia>${suo.L.length ? 'Cambiato da voi: vedi che cosa' : 'Cambia qualcosa'}</button>` : ''}<button class="btn sec wide manda" type="button" data-manda aria-live="polite">Manda a chi viene con te</button>
     <div${M ? ' class="conmappa"' : ''}>${M ? `<div class="hero vmap" role="img" aria-label="${esc(`Mappa del percorso. Si arriva ${A.prepA(arrivo)} ${arrivo}, si dorme ${letti.map(n => `${A.prepA(n)} ${n}`).join(', ')}, si riparte da ${rientro}.`)}">${Cartina(C.sullaMappa(o.days, route, D, G), M).svg(null, 'hero', matchMedia('(min-width:900px)').matches ? 300 : Math.min(Math.max(innerWidth - 32, 340), 420))}</div>` : ''}
     <div>${!o.costo && o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}
     ${ingressi(o)}
     ${o.biglietti ? `<p class="small mute">Treni, traghetti e altri passaggi con prezzo noto: circa ${euro(o.biglietti)} a persona in tutto.</p>` : ''}
     ${lista([pocoSole(o, D, rr.mese), ...avvisi(o)].filter(Boolean), 'attenti')}${stagione(o, D, route, rr.mese)}${conosciuti(o)}</div></div>
     ${s.mesi?.length > 1 ? `<h2>In che mese?</h2><p class="small mute">Questo viaggio va bene ${esc(neiMesi(s.mesi))}. Cambiando mese possono cambiare il clima e qualche tappa.</p>
-    <div class="chips wrap" role="group" aria-label="Mese del viaggio">${s.mesi.map(m => `<button type="button" data-mese="${m}" aria-pressed="${m === rr.mese}">${esc(maiu(A.MESI[m - 1]))}</button>`).join('')}</div>` : ''}${altroAeroporto(vie, scritto, porto, rr.mese, varianti[id] || '')}${m ? suMisura(D, m, cambi, fatte) : ''}<h2>Giorno per giorno</h2><div class="giorni">${o.days.map(giorno).join('')}</div>
+    <div class="chips wrap" role="group" aria-label="Mese del viaggio">${s.mesi.map(m => `<button type="button" data-mese="${m}" aria-pressed="${m === rr.mese}">${esc(maiu(A.MESI[m - 1]))}</button>`).join('')}</div>` : ''}${altroAeroporto(vie, scritto, porto, rr.mese, varianti[id] || '')}${m ? suMisura(D, m, tappe, fatte) : ''}${cambia ? '<div data-riquadro></div>' : ''}<h2>Giorno per giorno</h2><div class="giorni">${o.days.map(giorno).join('')}</div>
     <p class="credit">Foto dei giorni: ${creditiGiorni(o, figure)}.</p></div>
     <div class="fianco">${date.length ? `<form class="box parti" data-parti><h2>Gli ultimi dettagli</h2>
       ${Dettagli.campi(prova)}
@@ -516,6 +524,22 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
       <p class="small mute">Si apre come un'app, con mappa, foto, storie e giochi.</p></form>`
     : `<div class="nota">Con queste risposte non c'è un giorno di partenza adatto ${esc(A.aMese(rr.mese))}: il viaggio finirebbe in un mese in cui non si può fare.</div>`}</div></div>`, 'anteprima');
   modulo = date.length ? Dettagli.attiva(box.querySelector('[data-parti]'), prova) : null;
+  if (cambia) window.Cambia.attiva(box.querySelector('[data-riquadro]'), cambia, suo, cambiaGiorni);
+}
+// Accettato o tolto un cambio: la pagina si rifà e si torna al riquadro, che dice che cosa è cambiato
+async function cambiaGiorni() {
+  await rifai(); segui();
+  const t = box.querySelector('#cambia'); t?.focus({ preventScroll: true }); t?.scrollIntoView({ block: 'start' });
+}
+// La pagina si ridisegna, ma restano il giorno scelto e gli orari degli aeroporti che non cambiano
+async function rifai() {
+  const { id, route: prima } = prova, [g, a, h] = ['parti', 'atterra', 'decolla'].map(c => modulo?.campo(c)), fine = x => x.airport_out || x.airport;
+  await viaggio(id);
+  if (!modulo || !prova.date.includes(g)) return;
+  modulo.metti('parti', g);
+  if (prova.route.airport === prima.airport) modulo.metti('atterra', a);
+  if (fine(prova.route) === fine(prima)) modulo.metti('decolla', h);
+  modulo.rientra(); modulo.voli();
 }
 
 // «Su misura»: si tocca cosa piace, e cambiano al massimo due tappe con altre della stessa zona. Se non c'è niente da cambiare non si vede
@@ -558,15 +582,9 @@ function altroAeroporto(vie, scritto, porto, mese, ora) {
 }
 // Cambiata la variante restano il giorno scelto e gli orari degli aeroporti che non cambiano, e la pagina non salta
 async function cambiaVia(b) {
-  const { id, route: prima } = prova, y = b.getBoundingClientRect().top, [g, a, h] = ['parti', 'atterra', 'decolla'].map(c => modulo?.campo(c)), fine = x => x.airport_out || x.airport;
-  varianti[id] = b.dataset.variante;
-  await viaggio(id); segui();
-  if (modulo && prova.date.includes(g)) {
-    modulo.metti('parti', g);
-    if (prova.route.airport === prima.airport) modulo.metti('atterra', a);
-    if (fine(prova.route) === fine(prima)) modulo.metti('decolla', h);
-    modulo.rientra(); modulo.voli();
-  }
+  const y = b.getBoundingClientRect().top;
+  varianti[prova.id] = b.dataset.variante;
+  await rifai(); segui();
   const ora = box.querySelector('[data-variante][aria-pressed=true]');
   ora?.focus({ preventScroll: true }); if (ora) scrollBy(0, ora.getBoundingClientRect().top - y);
 }
@@ -589,7 +607,7 @@ box.addEventListener('submit', async e => {
   const { route, D, r: rr } = prova, no = modulo.problema();
   if (no) return modulo.avvisa(no);
   // Il codice resta lo stesso se si riprova: così una risposta persa per strada non crea due viaggi
-  const v = V.pulito({ dest: D.id, route: route.id, r: rr, ...chi, flessibile: !r.mese, ...modulo.leggi(), variante: varianti[route.id], scambi: prova.scambiati }), che = JSON.stringify(v);
+  const v = V.pulito({ dest: D.id, route: route.id, r: rr, ...chi, flessibile: !r.mese, ...modulo.leggi(), variante: varianti[route.id], ...(prova.modifiche ? { modifiche: prova.modifiche } : { scambi: prova.scambiati }) }), che = JSON.stringify(v);
   if (nuovo?.che !== che) nuovo = { che, id: B.codice(), k: B.codice() };
   const btn = e.target.querySelector('[type=submit]'), testo = btn.textContent, { id, k } = nuovo;
   btn.disabled = true; btn.textContent = 'Creo il viaggio…'; modulo.avvisa('');
@@ -650,6 +668,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.vai) location.hash = b.dataset.vai;
   else if (b.dataset.cambi) { prima = { ...r }; Object.assign(r, JSON.parse(b.dataset.cambi)); salva(); posti.proposte = 0; if (b.dataset.apri) location.hash = 'viaggio-' + b.dataset.apri; else proposte(); }
   else if ('date' in b.dataset) { const f = box.querySelector('[data-parti]'), t = f.querySelector('h2'); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.tabIndex = -1; t.focus({ preventScroll: true }); }
+  else if ('cambia' in b.dataset) { const t = box.querySelector('#cambia'); t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.focus({ preventScroll: true }); }
   else if ('senza' in b.dataset) { const y = scrollY; if (r.senza) delete r.senza; else r.senza = true; prima = null; salva(); proposte(); scrollTo(0, y); box.querySelector('[data-senza]').focus({ preventScroll: true }); }
   else if ('prima' in b.dataset) { r = prima; prima = null; salva(); proposte(); }
   else if ('ricomincia' in b.dataset) { r = {}; prima = null; salva(); location.hash = 1; }

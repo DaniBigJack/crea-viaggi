@@ -150,14 +150,14 @@ window.pronta = (function apri() {
     return inFila(['config.js', 'privacy.js']).catch(errore);
   }
   if (!v) {
-    return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'scambi.js', 'viaggi.js', 'dettagli.js', 'chiedi.js', 'scena.js', 'cartina.js', 'salvati.js', 'crea.js']).catch(riprova('Non riesco ad aprire la pagina'));
+    return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'scambi.js', 'controlla.js', 'modifiche.js', 'viaggi.js', 'dettagli.js', 'cambia.js', 'chiedi.js', 'scena.js', 'cartina.js', 'salvati.js', 'crea.js']).catch(riprova('Non riesco ad aprire la pagina'));
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
   stileLibro(); presto(['chiedi.js', ...SCHERMATE.slice(0, -1)]); presto(SCHERMATE.slice(-1), true);
   if (/^\w{22}$/.test(v)) document.head.append(Object.assign(document.createElement('link'), { rel: 'preconnect', href: 'https://firestore.googleapis.com', crossOrigin: '' }));
   return (async () => {
-    await inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'ritardo.js', 'componi.js', 'scambi.js', 'viaggi.js']);
+    await inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'ritardo.js', 'componi.js', 'scambi.js', 'controlla.js', 'modifiche.js', 'viaggi.js']);
     const segreto = Database.eCodice(v), noto = segreto && Viaggi.mio(v);
     if (noto?.finito) return cancellato();
     // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cambiarlo e cancellarlo

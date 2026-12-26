@@ -1,4 +1,4 @@
-// I viaggi creati da chi usa l'app. Un viaggio è solo: destinazione, percorso, data del giorno 1, le sei risposte e, se detti, quante persone sono, da quale città partono, gli orari dei voli e la variante del percorso (altro aeroporto).
+// I viaggi creati da chi usa l'app. Un viaggio è solo: destinazione, percorso, data del giorno 1, le sei risposte e, se detti, quante persone sono, da quale città partono, gli orari dei voli, la variante del percorso (altro aeroporto) e i giorni cambiati.
 // Sta nel database (database.js) sotto un codice segreto, che è il suo link: ?v=<codice>.
 // I primi viaggi non erano nel database: hanno tutto scritto nel link (croazia.hr-laghi-canyon.2027-06-12.6-8-1-2-3-3) e devono continuare ad aprirsi.
 // Giorni, testi e foto si rimettono insieme dal catalogo (componi.js). Qui si tiene l'elenco dei viaggi aperti su questo telefono.
@@ -36,13 +36,16 @@
     return Object.keys(V).length ? V : null;
   }
   // persone, citta e flessibile (il mese lo ha scelto l'app) mancano nei primi viaggi: se non ci sono, o non vanno bene, si lasciano fuori
+  // I giorni cambiati prima di creare il viaggio (modifiche.js): la forma si guarda qui, se quei giorni esistono lo guarda lui. Con questi non ci sono mai anche le tappe di scambi.js: parlerebbero di altri giorni
+  const MODIFICHE = /^([a-z0-9]+(-[a-z0-9]+)*--){0,2}g[0-9]{1,2}(-[0-9]{1,2})?(--[a-z0-9]+(-[a-z0-9]+)*)*(~([a-z0-9]+(-[a-z0-9]+)*--){0,2}g[0-9]{1,2}(-[0-9]{1,2})?(--[a-z0-9]+(-[a-z0-9]+)*)*)*$/, eRicetta = x => typeof x === 'string' && x.length <= 300 && MODIFICHE.test(x), cambiato = d => eRicetta(d.modifiche);
   const dettagli = d => ({
     ...(Number.isInteger(d.persone) && d.persone >= PERSONE[0] && d.persone <= PERSONE[1] ? { persone: d.persone } : {}),
     ...(typeof d.citta === 'string' && Object.hasOwn(A.CITTA, d.citta) ? { citta: d.citta } : {}),
     ...(d.flessibile === true ? { flessibile: true } : {}),
     ...(voli(d.voli, d.start) ? { voli: voli(d.voli, d.start) } : {}),
     ...(typeof d.variante === 'string' && d.variante.length <= 60 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.variante) ? { variante: d.variante } : {}),
-    ...(typeof d.scambi === 'string' && d.scambi.length <= 200 && /^g\d{1,2}(-[a-z0-9]+)+(~g\d{1,2}(-[a-z0-9]+)+)?$/.test(d.scambi) ? { scambi: d.scambi } : {})   // le tappe cambiate (scambi.js)
+    ...(cambiato(d) ? { modifiche: d.modifiche } : {}),
+    ...(!cambiato(d) && typeof d.scambi === 'string' && d.scambi.length <= 200 && /^g\d{1,2}(-[a-z0-9]+)+(~g\d{1,2}(-[a-z0-9]+)+)?$/.test(d.scambi) ? { scambi: d.scambi } : {})   // le tappe cambiate (scambi.js)
   });
   const pulito = d => { try { const v = leggi(scrivi(d)); return v && { ...v, ...dettagli(d) }; } catch (e) { return null; } };
   // Un viaggio dell'elenco: { id, nome } e, se è nel database, v (percorso, data, risposte) e k, la chiave di chi l'ha creato
@@ -107,6 +110,6 @@
     if (tiene && x) { const { dest, route, start, r } = dati(x); tieni([{ id, nome: x.nome, v: { dest, route, start, r }, finito: true }, ...miei()]); }   // i voli, le persone e la città no: erano del viaggio cancellato
   }
 
-  const api = { PERSONE, scrivi, leggi, numeri, risposte, pulito, dati, miei, mio, ricorda, riporta, scritti, dimentica, finito, salvaCopia, leggiCopia };
+  const api = { eRicetta, PERSONE, scrivi, leggi, numeri, risposte, pulito, dati, miei, mio, ricorda, riporta, scritti, dimentica, finito, salvaCopia, leggiCopia };
   if (typeof module === 'object') module.exports = api; else root.Viaggi = api;
 })(this);

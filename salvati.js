@@ -1,16 +1,16 @@
 // I viaggi messi da parte con il cuore, e la scelta fatta con gli amici. Qui dati, link e messaggi: la pagina la disegna crea.js.
 // Tutto sta su questo telefono (localStorage), niente nel database. Esce solo con "Manda", in un messaggio che si legge anche senza aprire il link: i viaggi stanno dopo il # e quello che sta lì non arriva a nessun sito.
-// Un viaggio è un codice come quello di #apri- : <percorso>.<sei risposte>[.<variante>[.<tappe cambiate>]]. Uno per percorso: messo di nuovo prende il posto del vecchio.
+// Un viaggio è un codice come quello di #apri- : <percorso>.<sei risposte>[.<variante>[.<tappe cambiate>[.<giorni cambiati>]]]. Uno per percorso: messo di nuovo prende il posto del vecchio.
 (function (root) {
   const V = typeof module === 'object' ? require('./viaggi.js') : root.Viaggi;
   const K = 'crea-viaggi:da-parte', K_VOTI = 'crea-viaggi:voti', K_NOME = 'crea-viaggi:nome', MAX = 20, LUNGO = 30;
   const NOME = /^[a-z0-9]+(-[a-z0-9]+)*$/, CAMBI = /^g\d{1,2}(-[a-z0-9]+)+(~g\d{1,2}(-[a-z0-9]+)+)?$/;
 
-  const codice = ({ id, r, via, s }) => [id, V.numeri(r), ...(via || s ? [via || ''] : []), ...(s ? [s] : [])].join('.');
+  const codice = ({ id, r, via, s, m }) => [id, V.numeri(r), ...(via || s || m ? [via || ''] : []), ...(s || m ? [s || ''] : []), ...(m ? [m] : [])].join('.');
   // Un codice può arrivare da chiunque, in un link: ogni pezzo deve avere la forma giusta. Se il percorso esiste lo guarda chi ha il catalogo
   function leggi(c) {
-    const [id, n, via = '', s = '', ...altro] = String(c || '').split('.'), r = V.risposte(n);
-    return !r || altro.length || id.length > 60 || !NOME.test(id) || (via && (via.length > 60 || !NOME.test(via))) || (s && (s.length > 200 || !CAMBI.test(s))) ? null : { id, r, via, s };
+    const [id, n, via = '', s = '', m = '', ...altro] = String(c || '').split('.'), r = V.risposte(n);
+    return !r || altro.length || id.length > 60 || !NOME.test(id) || (via && (via.length > 60 || !NOME.test(via))) || (s && (s.length > 200 || !CAMBI.test(s))) || (m && !V.eRicetta(m)) ? null : { id, r, via, s, ...(m ? { m } : {}) };
   }
   const idDi = c => String(c).split('.')[0];
 
