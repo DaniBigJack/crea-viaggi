@@ -1,0 +1,307 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "ro-rasnov",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "La fortezza di Râșnov",
+   "category": "castello",
+   "ll": [
+    45.5903,
+    25.4693
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 1.9,
+   "cost_note": "Solo il giardino e la torre Báthory: 10 lei, con la carta (agosto 2025).",
+   "optional": false,
+   "weather": false,
+   "text": "La fortezza dei contadini sulla strada per Bran. È chiusa per restauro: si visitano solo un giardino e una torre. Diventa pronta quando riapre.",
+   "level": "researched",
+   "sources": [
+    "https://wowbrasov.com/en/rasnov-citadel-guide"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-torre-consiglio-sibiu",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "La torre del Consiglio di Sibiu",
+   "category": "mura",
+   "ll": [
+    45.7972,
+    24.1521
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Chiusa: non c'è un prezzo.",
+   "optional": false,
+   "weather": false,
+   "text": "Tra la Piazza Grande e la Piazza Piccola. Chiusa per restauro dal 19 gennaio 2026, fine dei lavori prevista per gennaio 2028.",
+   "level": "researched",
+   "sources": [
+    "https://sibiu.ro/primaria/comunicat/14262",
+    "https://www.turnulsfatului.ro/2026/11/24/turnul-sfatului-va-avea-acoperis-din-cupru-natur-lucrarile-au-ajuns-la-jumatate/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-museo-storia-brasov",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Il museo di storia nella Casa del Consiglio",
+   "category": "museo",
+   "ll": [
+    45.6421,
+    25.5889
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 2.2,
+   "cost_note": "12 lei.",
+   "optional": false,
+   "weather": false,
+   "text": "Dentro la Casa del Consiglio di Brașov: martedì-domenica 10-18, chiuso il lunedì. Manca la foto.",
+   "level": "researched",
+   "sources": [
+    "https://wowbrasov.com/en/what-to-do-in-brasov-on-a-rainy-day"
+   ],
+   "checked_at": "2026-12-26",
+   "closed_days": [
+    1
+   ],
+   "open": [
+    "10:00",
+    "17:00"
+   ]
+  },
+  {
+   "id": "ro-bastione-tessitori",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Il bastione dei Tessitori",
+   "category": "mura",
+   "ll": [
+    45.6373,
+    25.5888
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 1.9,
+   "cost_note": "10 lei. Pensionati 5, studenti 2.",
+   "optional": false,
+   "weather": false,
+   "text": "Un bastione con le gallerie di legno: martedì-domenica 10-18, ultimo biglietto alle 17:30. Mancano la foto e la storia.",
+   "level": "researched",
+   "sources": [
+    "https://wowbrasov.com/en/what-to-do-in-brasov-on-a-rainy-day"
+   ],
+   "checked_at": "2026-12-26",
+   "closed_days": [
+    1
+   ],
+   "open": [
+    "10:00",
+    "17:00"
+   ]
+  },
+  {
+   "id": "ro-viscri",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Viscri e la sua chiesa fortificata",
+   "category": "citta",
+   "ll": [
+    46.0553,
+    25.0886
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Prezzo della chiesa non letto.",
+   "optional": false,
+   "weather": false,
+   "text": "Un villaggio sassone con la chiesa dentro le mura. Senza auto si arriva solo con il minibus UNESCO-Bus, da maggio a ottobre, il martedì, il giovedì e il sabato: 65 euro al giorno.",
+   "level": "researched",
+   "sources": [
+    "https://wowbrasov.com/en/sighisoara-and-viscri-day-trip-from-brasov"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-libearty",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Il santuario degli orsi di Zărnești",
+   "category": "montagna",
+   "ll": [
+    45.5842,
+    25.3405
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Prezzo e strada senza auto non letti.",
+   "optional": false,
+   "weather": false,
+   "text": "Ospita orsi salvati dalle gabbie. Chiuso il lunedì, il 25 dicembre, il 1° gennaio e la domenica di Pasqua ortodossa.",
+   "level": "researched",
+   "sources": [
+    "https://wowbrasov.com/en/brasov-in-may",
+    "https://wowbrasov.com/en/bears-in-brasov"
+   ],
+   "checked_at": "2026-12-26",
+   "closed_days": [
+    1
+   ]
+  },
+  {
+   "id": "ro-brukenthal",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "Il palazzo Brukenthal",
+   "category": "museo",
+   "ll": [
+    45.7965,
+    24.1509
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 9.3,
+   "cost_note": "50 lei. Pensionati 25, studenti 12,50.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "09:00",
+    "15:30"
+   ],
+   "closed_days": [
+    1,
+    2
+   ],
+   "closed_days_months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "car_free": true,
+   "warning": "Orario d'inverno, dal 28 ottobre 2026: dal mercoledì alla domenica dalle 9 alle 17, la cassa chiude alle 16:15. Per la bella stagione si guarda prima il sito del museo.",
+   "text": "Il barone Samuel von Brukenthal governò la Transilvania dal 1777 al 1787 e si costruì questo palazzo per viverci e per i suoi quadri. Aprì al pubblico nel 1817: è il museo più antico della Romania. Ci sono circa 1.200 dipinti europei dal Quattrocento al Settecento, in saloni con stufe e tappezzerie. È il posto caldo di una giornata fredda.",
+   "art": "sibiu",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Brukenthal_National_Museum",
+    "https://www.brukenthalmuseum.ro/mnb/istoric_detaliu_en/1088",
+    "https://mesageruldesibiu.ro/palatul-brukenthal-trece-la-programul-de-iarna-cand-pot-vizitatorii-sa-admire-colectiile-muzeului/",
+    "https://umblu-teleleu.ro/sibiu/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-cattedrale-ortodossa",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "La cattedrale ortodossa di Sibiu",
+   "category": "chiesa",
+   "ll": [
+    45.7962,
+    24.1493
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Non abbiamo trovato un biglietto.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "warning": "Non abbiamo trovato gli orari: se è chiusa si guarda da fuori. Spalle e gambe coperte.",
+   "text": "Una grande cupola di mattoni a righe chiare e scure, ispirata a Santa Sofia di Istanbul. Fu costruita all'inizio del Novecento, consacrata nel 1906 e dedicata alla Santa Trinità. Ha due campanili di circa 45 metri. È una chiesa viva: si entra piano, e se c'è una funzione si resta in fondo.",
+   "art": "chiesa",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Sibiu",
+    "https://romaniatourism.com/sibiu.html",
+    "http://www.sibiu-turism.ro/Culture-and-Heritage-Religious-Heritage-Orthodox-Churches-The-Holy-Trinity-Orthodox-Cathedral-Sibiu.aspx"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-casa-dracul",
+   "destination": "transilvania",
+   "base": "sighisoara",
+   "name": "La casa di Vlad Dracul",
+   "category": "citta",
+   "ll": [
+    46.2194,
+    24.7927
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.25,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Da fuori è gratis. Dentro c'è un ristorante.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "text": "Una casa color ocra vicino alla torre. Qui, tra il 1431 e il 1435, visse Vlad Dracul, principe esule della Valacchia: suo figlio, nato forse in questi anni, è Vlad l'Impalatore, che ha prestato il nome al vampiro. \"Dracul\" era il drago, dall'ordine di cavalieri a cui il padre apparteneva. Sembra la casa di pietra più antica della cittadella.",
+   "art": "cittadella",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vlad_Dracul_House",
+    "https://romaniatourism.com/dracula-legend.html",
+    "https://umblu-teleleu.ro/sighisoara/"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ]
+}

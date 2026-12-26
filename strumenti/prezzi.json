@@ -1588,6 +1588,87 @@
    },
    "high_note": "The months that are dearer in both towns: the summer and Christmas. In Zakopane the winter school holidays (the middle of January to the end of February) are dearer too, but Krakow is not, and one list has to serve both towns: in those weeks Zakopane costs about 4 euros a person a night more than the figure."
   },
+  "transilvania": {
+   "high": [],
+   "local": {
+    "eur": 2,
+    "status": "ok",
+    "note": "Two city bus rides a day: 5 lei each in Brasov (90 minutes), 3.50 in Sibiu (60 minutes). On these trips almost everything is on foot, so it is an upper limit. 1 EUR = 5.349 RON (National Bank of Romania, 24 December 2026) for all the prices here. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+    "sources": [
+     "https://wowbrasov.com/en/transportation-in-brasov-how-to-get-around-the-city-and-its-surroundings",
+     "https://www.sibiuairport.ro/en/info/transport-public/"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "food": {
+    "eur": 29,
+    "status": "weak",
+    "note": "One adult, one day, about 157 lei: two meals in a simple restaurant 105 (52.50 each), breakfast 35, a coffee 17. The sum is ours, from the prices of the pages. A local guide says at least 20 to 30 euros a day. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+    "sources": [
+     "https://wowbrasov.com/en/brasov-trip-cost",
+     "https://wowbrasov.com/en/what-to-eat-in-brasov",
+     "https://www.romaniaexperience.com/how-much-money-should-you-budget-for-your-vacation-in-romania/"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bases": {
+    "brasov": {
+     "eur": 60,
+     "status": "weak",
+     "note": "Double room, lei: Paloma 275 and Flamingo 240 (own pages), carta.ro 200 to 250, a guide 180 to 300 for a guesthouse and 250 to 400 for three stars (290 in the middle), two three star hotels with breakfast 421 and 513 at a weekend of November 2026 (467). Average 299, plus the tourist tax of 24 for two: 323. New Year and the weekends of December cost much more. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+     "sources": [
+      "https://pensiuneapaloma.ro/#camere",
+      "https://pensiuneaflamingo.ro/",
+      "https://carta.ro/pensiuni-brasov/",
+      "https://romanianturism.com/romania/brasov-county/brasov/hoteluri/",
+      "https://wowbrasov.com/en/brasov-trip-cost"
+     ],
+     "checked_at": "2026-12-26"
+    },
+    "sibiu": {
+     "eur": 45,
+     "status": "weak",
+     "note": "Double room, lei: Daniel 250, Central 274 (without breakfast), Casa Frieda from 221, three houses of the centre 150 to 240 (197), a hotel on the main square 230 in the week and 400 at the weekend of the Christmas market (315), carta.ro 160 to 180, Denim 180. Average 238. Some are \"from\" prices. No page gave a season for the whole year. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+     "sources": [
+      "https://pensiuneadanielsibiu.in-romania.ro/",
+      "https://pensiunea-central-sibiu-guest-house.hotelmix.ro/",
+      "https://pension-casa-frieda-sibiu.ohotel.ro/",
+      "https://www.cazaresibiu.com/ro/centrul-istoric-vechi.html",
+      "https://carta.ro/pensiuni-sibiu/",
+      "https://pensiuneadenim.ro/",
+      "https://www.oradesibiu.ro/2026/11/25/se-mai-gasesc-cazari-in-sibiu-in-perioada-targului-de-craciun-unele-pensiuni-sunt-pline-in-timp-ce-un-hotel-din-piata-mare-a-redus-preturile/"
+     ],
+     "checked_at": "2026-12-26"
+    },
+    "sighisoara": {
+     "eur": 39,
+     "status": "weak",
+     "note": "Double room, lei: Fronius 350 from November and 450 from May to October 2026 (with breakfast), Sonnenhof 249 (old page), Aquaris 180, Bella Vista 110 to 130, Transilvania 180 (2025), Nobil Medieval 149 to 199. Average of the normal months 209. Only one house gives two seasons, so there is one price for the whole year: in summer it can be about 10% more. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+     "sources": [
+      "https://carta.ro/pensiuni-sighisoara/",
+      "https://carta.ro/cazare-sighisoara/",
+      "https://pensiuneasonnenhof.ro/cazare-sighisoara/",
+      "https://www.roturistic.ro/Cazare-Sighisoara/Pensiunea-Aquaris",
+      "https://www.roturistic.ro/Cazare-Sighisoara/Pensiunea-Bella-Vista",
+      "https://www.cazaretransilvania.ro/sighisoara-cazare-hotel_transilvania-sighisoara-hoteluri-vile-pensiuni.html"
+     ],
+     "checked_at": "2026-12-26"
+    },
+    "bucuresti": {
+     "eur": 57,
+     "status": "weak",
+     "note": "Only the last night of the trips from Bucharest. Double room, lei: one guide 350 to 600 in the old town (475) and 180 to 250 (215), another 30 to 60 euros for the cheap ones (240) and 250 to 400 (325), carta.ro 250 to 290 (270). Average 305. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+     "sources": [
+      "https://salutbucuresti.ro/en/guides/where-to-stay-bucharest/",
+      "https://salutbucuresti.ro/en/guides/bucharest-daily-budget/",
+      "https://www.bucharest-escape.com/guides/bucharest-on-a-budget/",
+      "https://www.bucharest-escape.com/guides/where-to-stay-in-bucharest/",
+      "https://en.carta.ro/accommodation-bucuresti/"
+     ],
+     "checked_at": "2026-12-26"
+    }
+   }
+  },
   "egitto-nilo": {
    "high": [],
    "local": {
@@ -2273,6 +2354,86 @@
    "sources": [
     "https://www.costaricatraveler.org/tortuguero-tours-from-san-jose-2-day-vs-3-day-packages/",
     "https://www.tortugueroexplorer.com/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "ro-treno-otp-brasov": {
+   "eur": 17.4,
+   "status": "weak",
+   "note": "One ticket 87.26 lei in October 2026 plus 6.61%, the average rise of 13 December 2026: the sum is ours. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://wowbrasov.com/en/direct-flights-from-germany-to-brasov",
+    "https://www.cfrcalatori.ro/en/bucuresti-nord-railway-station-henri-coanda-airport/",
+    "https://salutbucuresti.ro/en/plan/airport-to-city-center/",
+    "https://financiarul.ro/economie/biletele-si-abonamentele-de-tren-s-au-scumpit-cu-6-61-la-cfr-calatori-si-la-privati-din-13-decembrie/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "ro-treno-brasov-bucarest": {
+   "eur": 15.0,
+   "status": "ok",
+   "note": "75 lei in October 2026, InterRegio, plus 5 lei from 13 December 2026 (news page). Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://orartren.ro/tren/bucuresti-brasov",
+    "https://brasovromania.net/2026/05/tren-brasov-bucuresti-durata/",
+    "https://wowbrasov.com/en/direct-flights-from-germany-to-brasov",
+    "https://www.sfin.ro/scumpirea-biletelor-cfr-13-decembrie/",
+    "https://romaniaatlas.com/travel-info/bucharest-metro/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "ro-treno-sinaia": {
+   "eur": 5.5,
+   "status": "weak",
+   "note": "27.50 lei in October 2026 plus 6.61%: the sum is ours. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://wowbrasov.com/en/discovering-peles-castle-a-magnificent-romanian-landmark",
+    "https://wowbrasov.com/en/bran-and-peles-in-one-day",
+    "https://wowbrasov.com/en/bran-castle-vs-peles-castle",
+    "https://wowbrasov.com/en/where-to-stay-in-brasov",
+    "https://financiarul.ro/economie/biletele-si-abonamentele-de-tren-s-au-scumpit-cu-6-61-la-cfr-calatori-si-la-privati-din-13-decembrie/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "ro-treno-sibiu": {
+   "eur": 13.5,
+   "status": "weak",
+   "note": "67.50 lei in October 2026 plus 6.61%: the sum is ours. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://wowbrasov.com/en/how-to-travel-from-brasov-to-sibiu",
+    "https://wowbrasov.com/en/brasov-vs-sibiu",
+    "https://financiarul.ro/economie/biletele-si-abonamentele-de-tren-s-au-scumpit-cu-6-61-la-cfr-calatori-si-la-privati-din-13-decembrie/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "ro-bus-sighisoara-brasov": {
+   "eur": 15.0,
+   "status": "weak",
+   "note": "The price of the ride used (13:45, VeraTrans) is not on the pages: 80 lei is the middle of the others, 43 to 120. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.autogari.ro/Transport/Sighisoara-Brasov?lang=ro&zi=+0",
+    "https://www.mersulautobuzelor.ro/curse/sighisoara-brasov",
+    "https://wowbrasov.com/en/sighisoara-and-viscri-day-trip-from-brasov"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "ro-bus-sibiu-sighisoara": {
+   "eur": 15.0,
+   "status": "ok",
+   "note": "80 lei, Olteanu Travel. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.autogari.ro/Transport/Sibiu-Sighisoara",
+    "https://olteanutravel.autogari.ro/curse",
+    "https://mersultrenurilor.ro/tren/2563/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "ro-bus-sibiu-bucarest": {
+   "eur": 21.7,
+   "status": "ok",
+   "note": "116 lei, Obada Trans. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.autogari.ro/Transport/Sibiu-Bucuresti"
    ],
    "checked_at": "2026-12-26"
   },

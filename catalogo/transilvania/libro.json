@@ -1,0 +1,246 @@
+{
+ "format": 2,
+ "style": "no",
+ "cover": [
+  "Il libro delle storie",
+  "Trombe, ponti che ascoltano e tetti che guardano: un capitolo per ogni luogo della Transilvania."
+ ],
+ "animal": {
+  "k": "orso",
+  "testo": "Sul retro del libro, l'orso: intorno a Brașov ce ne sono più di cento. Meglio incontrarlo qui."
+ },
+ "plates": {
+  "piata-sfatului": [
+   "piazza",
+   0
+  ],
+  "biserica-neagra": [
+   "chiesa",
+   0
+  ],
+  "strada-sforii": [
+   "porta",
+   0
+  ],
+  "porta-caterina": [
+   "porta",
+   1
+  ],
+  "schei": [
+   "schei",
+   0
+  ],
+  "tampa": [
+   "tampa",
+   0
+  ],
+  "torre-bianca": [
+   "tampa",
+   1
+  ],
+  "sinagoga": [
+   "schei",
+   1
+  ],
+  "bran": [
+   "bran",
+   0
+  ],
+  "peles": [
+   "peles",
+   0
+  ],
+  "pelisor": [
+   "peles",
+   1
+  ],
+  "monastero-sinaia": [
+   "chiesa",
+   1
+  ],
+  "piata-mare": [
+   "sibiu",
+   0
+  ],
+  "ponte-bugie": [
+   "ponte",
+   0
+  ],
+  "cattedrale-sibiu": [
+   "sibiu",
+   1
+  ],
+  "mura-sibiu": [
+   "porta",
+   0
+  ],
+  "citta-bassa": [
+   "ponte",
+   1
+  ],
+  "astra": [
+   "astra",
+   0
+  ],
+  "cittadella": [
+   "cittadella",
+   0
+  ],
+  "torre-orologio": [
+   "cittadella",
+   1
+  ],
+  "chiesa-collina": [
+   "scala",
+   0
+  ],
+  "stavropoleos": [
+   "chiesa",
+   0
+  ],
+  "ateneo": [
+   "piazza",
+   1
+  ]
+ },
+ "chapters": {
+  "piata-sfatului": {
+   "t": "La tromba sulla torre",
+   "s": "Sopra la Casa del Consiglio c'era chi non dormiva mai. Una sentinella girava intorno alla torre e guardava lontano: fumo, polvere, cavalli. E a ogni ora suonava la tromba, così anche chi era a letto sapeva che qualcuno era sveglio. Oggi la tromba tace, ma la torre si chiama ancora dei Trombettieri.",
+   "f": "Qui si tiene mercato dal 1364.",
+   "checked": true
+  },
+  "biserica-neagra": {
+   "t": "Nera, ma da quando?",
+   "s": "Si racconta che nel 1689 un incendio enorme annerì i muri, e che da allora la chiesa si chiama Nera. È una storia che sta in piedi da sola, solo che nessuno la scrive prima della fine dell'Ottocento. C'è chi dice che il colore sia arrivato dopo, con il fumo delle fabbriche. I muri lo sanno, e non lo dicono.",
+   "f": "L'organo ha quasi quattromila canne ed è il più grande costruito da Buchholz.",
+   "checked": true
+  },
+  "strada-sforii": {
+   "t": "Un metro e undici",
+   "s": "Quando in città scoppiava un incendio, chi portava l'acqua doveva arrivare in fretta da una strada all'altra. Così tra le case rimase un corridoio, stretto come un respiro trattenuto. Gli incendi sono passati, il corridoio è rimasto. Adesso ci corrono i bambini, e chi si incontra a metà deve decidere chi torna indietro.",
+   "f": "Nel punto più stretto misura 111 centimetri, in quello più largo 135.",
+   "checked": true
+  },
+  "porta-caterina": {
+   "t": "Quattro torrette",
+   "s": "Da lontano la porta sembra quella di una fiaba: un tetto a punta e quattro torrette piccole. Ma le torrette avevano un significato serio: dicevano a chi arrivava che in quella città si poteva essere condannati a morte. Chi veniva da Șchei passava di qui con la merce, pagava il pedaggio e guardava dritto davanti a sé.",
+   "f": "La costruì la gilda dei sarti nel 1559, dopo che un'alluvione aveva rovinato la porta vecchia.",
+   "checked": true
+  },
+  "schei": {
+   "t": "Fuori dalle mura",
+   "s": "Dentro le mura abitavano i sassoni, fuori i romeni. Fuori però c'era una croce di legno, poi una chiesetta di legno, poi una chiesa di pietra con le guglie. E nel cortile della chiesa una scuola, dove i bambini imparavano a leggere in romeno. Le mura dividevano la città, ma i libri passavano lo stesso.",
+   "f": "La chiesa di pietra fu cominciata nel 1495 e ingrandita grazie al principe Neagoe Basarab.",
+   "checked": true
+  },
+  "tampa": {
+   "t": "La montagna in città",
+   "s": "Il Tâmpa non è vicino a Brașov: è dentro Brașov. Le case arrivano fino al bosco e il bosco arriva fino alle case. La cabina sale in poco più di due minuti, e in quei due minuti la città diventa un plastico, con i tetti rossi e una chiesa scura nel mezzo. Lassù qualcuno vive da sempre: ha il pelo scuro e un ottimo naso.",
+   "f": "La stazione in alto è a 960 metri; quella in basso è circa 320 metri più giù.",
+   "checked": true
+  },
+  "torre-bianca": {
+   "t": "La torre dalla parte del bosco",
+   "s": "Le mura non bastavano: chi saliva sulla collina poteva guardare dentro la città. Così i maestri dello stagno e del rame costruirono una torre fuori, più in alto, bianca e tonda da una parte sola. La univa alla città un ponte mobile. Bruciò nell'incendio del 1689, e ci vollero quarant'anni per rifarla.",
+   "f": "Sta a 59 metri dalle mura e ha cinque piani.",
+   "checked": true
+  },
+  "sinagoga": {
+   "t": "In fondo al cortile",
+   "s": "Dalla strada non si vede quasi. Bisogna passare tra le case, e in fondo c'è lei. La disegnò Lipót Baumhorn, che di sinagoghe ne progettò molte in questa parte d'Europa. Fu inaugurata nell'agosto del 1901. La comunità che la riempiva è diventata piccola, ma la porta si apre ancora.",
+   "f": "La sinagoga fu costruita tra il 1898 e il 1901.",
+   "checked": true
+  },
+  "bran": {
+   "t": "Il castello che non era di Dracula",
+   "s": "Un romanzo inglese ha messo un vampiro in Transilvania, e da allora tutti lo cercano qui. Il conte non c'è mai stato, e nemmeno chi lo ha inventato. C'è stata invece una regina, Maria, che ebbe il castello in dono dalla città di Brașov e se ne innamorò. Quando le gambe le facevano male, fece mettere un ascensore nel pozzo.",
+   "f": "Il permesso di costruire il castello è del 19 novembre 1377.",
+   "checked": true
+  },
+  "peles": {
+   "t": "La luce nel bosco",
+   "s": "Un re venuto dalla Germania scelse una valle piena di abeti e ci costruì la casa dei suoi sogni, con le torri a punta e le scale di legno. Una sera del 1884 si accesero le lampadine: la corrente la faceva il castello, da solo, in mezzo al bosco. Gli abeti, che non avevano mai visto la notte così chiara, rimasero zitti.",
+   "f": "Il castello fu inaugurato nel 1883, ma i lavori finirono solo nel 1914.",
+   "checked": true
+  },
+  "pelisor": {
+   "t": "La casa della nipote inglese",
+   "s": "Maria era nata in Inghilterra ed era nipote della regina Vittoria. Quando le dissero che avrebbe abitato accanto a Peleș, ebbe un castello tutto suo, più piccolo. Lo riempì come voleva lei, senza corazze e senza spade. I castelli grandi servono a farsi guardare; quelli piccoli, a viverci.",
+   "f": "Pelișor fu costruito tra il 1899 e il 1902.",
+   "checked": true
+  },
+  "monastero-sinaia": {
+   "t": "Un nome venuto da lontano",
+   "s": "Alla fine del Seicento un nobile tornò da un viaggio al monte Sinai, e volle ricordarlo in mezzo ai Carpazi. Fece costruire un monastero, e lo chiamò Sinaia. Intorno non c'era quasi niente. Poi arrivò un re, poi una ferrovia, poi un paese intero: e il paese prese il nome dai monaci.",
+   "f": "Il monastero è del 1695.",
+   "checked": true
+  },
+  "piata-mare": {
+   "t": "I tetti che guardano",
+   "s": "A Sibiu si ha sempre la sensazione di essere osservati. Si alza la testa ed è vero: dai tetti, tante palpebre socchiuse seguono chi passa. Sono solo finestre, fatte per dare aria alle soffitte. Però di sera, quando la piazza si svuota e una luce si accende lassù, sembra proprio che uno di quegli occhi si sia svegliato.",
+   "f": "Nel 1411 la piazza era già ricordata come mercato del grano.",
+   "checked": true
+  },
+  "ponte-bugie": {
+   "t": "Il ponte che ascolta",
+   "s": "Il ponte ha un udito finissimo, dicono. Se qualcuno mente mentre lo attraversa, comincia a scricchiolare. Ci sono passati mercanti che giuravano sul peso, e innamorati che giuravano per sempre. Il ponte non è mai caduto. O a Sibiu dicono tutti la verità, o la ghisa ha molta pazienza.",
+   "f": "È del 1859, fatto dalla fonderia di Friedrich Hütte.",
+   "checked": true
+  },
+  "cattedrale-sibiu": {
+   "t": "Cinque punte",
+   "s": "La costruirono per quasi centocinquant'anni: chi posò la prima pietra non vide l'ultima. In cima misero una guglia grande e quattro piccole, come una mano aperta verso il cielo. Chi arrivava da lontano, a piedi o a cavallo, la vedeva molto prima delle mura, e sapeva che quella sera avrebbe dormito in città.",
+   "f": "La torre è alta 73 metri e 34 centimetri.",
+   "checked": true
+  },
+  "mura-sibiu": {
+   "t": "La torre dei vasai",
+   "s": "Ogni mestiere aveva la sua torre. Se arrivava il nemico, i vasai correvano alla torre dei vasai, i carpentieri alla loro. Chi il giorno prima faceva scodelle, quel giorno difendeva il muro. Le torri erano 39: per una città di artigiani, un numero di tutto rispetto.",
+   "f": "Nella Torre Grossa, nel 1778, ci fu il primo spettacolo di teatro della città.",
+   "checked": true
+  },
+  "citta-bassa": {
+   "t": "Su e giù",
+   "s": "Sopra i mercanti, sotto gli artigiani: in mezzo, le scale. Chi viveva sotto saliva con le scarpe da vendere, chi viveva sopra scendeva a farsele aggiustare. Così, a forza di salire e scendere, le due città sono diventate una sola. Le scale sono ancora lì, un po' consumate nel mezzo.",
+   "f": "Una delle strade che scendono passa proprio sotto il Ponte delle Bugie.",
+   "checked": true
+  },
+  "astra": {
+   "t": "Il villaggio di tutti i villaggi",
+   "s": "C'era un mulino che non macinava più, una chiesa di legno senza più paese, una fattoria vuota. Uno alla volta li hanno smontati, numerati pezzo per pezzo, e portati qui nel bosco. Così è nato un paese dove nessuno abita e tutti sono passati. Quando tira vento, i mulini della Dobrugia sembrano ricordarsi del mare.",
+   "f": "La chiesa di legno arriva da Bezded, e fu portata qui tra il 1990 e il 1992.",
+   "checked": true
+  },
+  "cittadella": {
+   "t": "La città dei mestieri",
+   "s": "I sarti avevano la polvere da sparo. Non era una buona idea: nel 1676, quando scoppiò l'incendio, la loro torre saltò in aria con tutto quello che c'era dentro. Bruciarono tre quarti delle case. L'anno dopo la gente era già sui tetti, con i chiodi in bocca. La città che si vede oggi è quella rifatta allora.",
+   "f": "La cittadella è patrimonio dell'umanità, e ci abita ancora gente.",
+   "checked": true
+  },
+  "torre-orologio": {
+   "t": "Sette figure",
+   "s": "Nell'orologio vivono in sette, uno per ogni giorno. Stanno in fila e aspettano il loro turno. A mezzanotte, quando nessuno guarda, chi ha finito rientra e chi comincia esce. Quello del giovedì in tedesco si chiama Donnar, il tuono, e per questo il giovedì si dice Donnerstag.",
+   "f": "La torre è alta 64 metri, e fu rifatta nel 1677.",
+   "checked": true
+  },
+  "chiesa-collina": {
+   "t": "La scala degli scolari",
+   "s": "La scuola era in cima alla collina, e l'inverno era lungo. Così nel 1642 misero un tetto sopra la scala: centosettantacinque gradini al coperto, per non arrivare in classe pieni di neve. Nessuno, da allora, ha più potuto dire \"sono in ritardo per colpa del tempo\".",
+   "f": "La chiesa in cima è gotica: fu costruita tra il 1429 e il 1488.",
+   "checked": true
+  },
+  "stavropoleos": {
+   "t": "Una locanda e una chiesa",
+   "s": "Un monaco arrivato dalla Grecia aveva una locanda. Dentro il cortile della locanda costruì una chiesa piccola, e la locanda la manteneva: chi pagava il letto pagava anche le candele. La locanda non c'è più, la città intorno è cambiata tre volte, e i terremoti hanno provato a buttarla giù. Lei è ancora lì, tra un caffè e l'altro.",
+   "f": "Fu costruita nel 1724.",
+   "checked": true
+  },
+  "ateneo": {
+   "t": "Un leu per l'Ateneo",
+   "s": "Volevano una casa per la musica, ma a metà lavori finirono i soldi. Allora si misero a chiederli a tutti, uno alla volta: un leu, solo un leu. Li diede chi suonava e chi non aveva mai sentito un violino. Ci vollero ventotto anni. Per questo, quando l'orchestra attacca, in quella cupola suona un po' tutta la città.",
+   "f": "Fu inaugurato nel 1888, e finito nel 1897.",
+   "checked": true
+  }
+ }
+}

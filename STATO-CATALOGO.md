@@ -530,6 +530,38 @@ All texts read again (561 lines with 203 numbers, drafts included) and compared 
 
 **Checks, repeated with main `8923db9` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` alone 166 of 166, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18, `prova-pagine` 34 of 34, `prova-vecchi` 4 of 4, `prova-google` 34 of 34 (one failed at first: a title was too long, corrected), `prova-trasloco` 27 of 27. Light copies are there for the 23 photos. The 24 trips (each route in each of its months) opened at 390x844 with all days open: no error, nothing wider than the screen, no broken photo; screenshots looked at in a sample of nine. Not seen: online map and weather, closed here. Not run: `prova-valida` (this branch does not change the validator), Windows PowerShell 5.1.
 
+### Without a car, June to September (26 December 2026)
+
+Branch `claude/norvegia-nord-senza-auto`. Three routes `vehicle` "public", 8 new links, hub `finnsnes`, 1 new place (`no-balene-andenes`), 1 new draft, `car_free` on 14 places, 1 new photo.
+
+| Route | Days | Months | From - to |
+|---|---|---|---|
+| `no-lofoten-senza-auto` | 6 | June to September | EVE - EVE |
+| `no-lofoten-autobus` (as far as Reine) | 9 | June to September | EVE - EVE |
+| `no-nord-senza-auto` (Tromso, Andenes, Svolvaer, Reine, Harstad) | 14 | June to August | TOS - EVE |
+
+**Read ride by ride for 2027** in the open journey planner of Entur (`api.entur.io`, generic client name), on weekdays, Saturdays and Sundays of June, July, August and September: lines 300, 741, 742, 743 (Lofoten) and 871, 762B, 754 (Vesteralen), line 200 Harstad - Evenes. Line 300 has the same two rides every day, so the routes stand on it. The summer timetable of lines 742 and 743 runs from 21 June to about the middle of August; before and after there are fewer rides, and on Sundays Henningsvaer has only the 16:20 bus. The warnings say it.
+
+**Read for 2026 only** (summer 2027 not out): boat 2 Tromso - Finnsnes, bus 360 Finnsnes - Gryllefjord ("until further notice", since 2024), ferry 180 Gryllefjord - Andenes. All PDFs of svipper.no. The Senja bus does not run on Saturday (`closed_days` [6]): the app says so, and the `plan_b` goes by boat to Harstad instead.
+
+**Why these times have no `at`:** they change with the weekday. The hours by weekday are in the `text` of the link. Only rides that are the same every day have one (14:00, 11:25 and 09:40 of line 300).
+
+**Uncertain**
+- Price of the single bus tickets (only "from 45 NOK, by zones"), of bus 360 and of the airport bus Harstad - Evenes: left out and said in the route `text`. The seven-day pass is 1,990 NOK (reisnordland.no). With the line-300 days of the 9-day route it covers all but one or two rides.
+- Hours of the airport bus Harstad - Evenes: Avinor gives only 50 minutes, and that it waits for the last late flight. flybussen.no does not open from here. Entur shows only line 200, weekdays. So on Saturday and Sunday the wait at the airport is not known.
+- In Svolvaer the stop has moved to Lofotgata because of road works: it may move back.
+- Climate: as for the other Lofoten routes, the app shows Tromso. **A slip of ours:** the assignment said that archive-api.open-meteo.com is open, and two requests were made before reading line "robots.txt refuses programs" of this file. The numbers were deleted and not used. A 1991-2020 table for Svolvaer exists on climatestotravel.com, not reachable from here.
+
+**The whales of Andenes** (`no-balene-andenes`, whalesafari.no): from 1,690 NOK, 3-4 hours, May to September, fewest sperm whales in July. The hours are only on the booking calendar, so the day has no `at`. Photo by Alain Rieder, https://unsplash.com/photos/vGX9aDYPqXM : the page says "Whale Safari Andenes, Andenes, Norway"; page read with the web reader, picture looked at. The morning after is free on weekdays and is the reserve for bad sea; on Saturday the bus leaves at 08:20 and there is no reserve.
+
+**Drafts, only a photo is missing** (Unsplash searched on 26 December 2026 for Bunes, Bleik and the lighthouse of Andenes: nothing that names them)
+- `no-bunes`: boat Reine - Vindstad (fergeruter.info, June to August 2027: weekdays 10:00, 15:00, 17:30; Saturday only 11:00; Sunday 11:00, 17:30; price not found), then one hour on foot. The link is not written, because it needs the place ready.
+
+**Read and not used, for a route from Bodo:** ferry Bodo - Moskenes (free for people on foot, 3 h 15; hours published only to the middle of May 2027), express boat Svolvaer - Bodo (Mon-Fri 06:00-09:30, Sat 07:55, Sun 12:30; back 18:00, Sun 19:00), Bodo airport 10-15 minutes on foot from the centre. Missing: a photo, a bed price, summer hours of the ferry, and a map outline that goes further south (now it stops at 67.7).
+Coastal ship: southbound from Tromso 23:45 and in Svolvaer 18:30-20:30 the day after (havilavoyages.com); prices not shown. The Arctic Route bus Tromso - Lofoten seems stopped (search result only): not used.
+
+Closed or refused: visitnorway.com (403), torghatten-nord.no and museumnord.no (connection cut), Wikivoyage, Wikipedia and Commons (429, stopped).
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
@@ -1612,6 +1644,56 @@ Two keys that the app already read are now in `FORMATO.md` ("An hour that change
 **Not changed on purpose:** `no-aurora`, `cr-tartarughe`, `nz-stelle`, where the organiser decides the hour.
 
 **Tests:** the build refuses nothing, 334 notes as before. `prova-valida.ps1` in three parts 283 + 283 + 282, `prova-voli` in five parts 219 + 225 + 214 + 221 + 205, `prova-componi` 231, `prova-abbina` 35, `prova-costi` 23, `prova-spese` 40, `prova-scambi` 28, `prova-privacy` 39, `prova-google` 34, `prova-vecchi` 4, `prova-pagine` 97, `prova-trasloco` 28: all passed. `prova-regole` not run. Six trips opened at 390x844: `th-fiume-kwai-piano` in February and across 15 March 2027, `tr-cirali-e-antalya` in June and October, `fi-inari-sami` in March, `es-sentieri-due-isole` in January: right hours, no page errors, nothing wider than the screen. A real phone was not tried.
+
+## Transylvania without a car (`transilvania`): two routes, online since 26 December 2026
+
+23 ready places with photo, 9 drafts, 13 rides, 2 routes with 3 variants, 23 book chapters, 26 quiz questions, 27 facts, 27 missions, 13 drawings of its own. Everything is `researched`. Reviewed again before publishing by the coordinating chat: every photo, the closing days, all the texts of routes, rides and warnings, the three variants on the screen; ASTRA, the Tampa cable car, Peles and the flights to Brasov searched once more, nothing against what we wrote. **The 8:00 train to Sibiu was not confirmed for the new timetable: the ride says so.**
+
+| Route | Days | Months | Effort | Cost per day (1, 2, 4 people) |
+|---|---|---|---|---|
+| `ro-brasov-e-castelli`: 4 nights in Brasov, Bran by bus, Sinaia (Peles, Pelisor) by train | 5 | all | 2 | 95, 70, 70 |
+| variant `bucarest`: in and out from Bucharest, last night there | 5 | all | 2 | 100, 75, 75 |
+| `ro-tre-citta-sassoni`: Brasov, Sibiu, Sighisoara, Brasov | 8 | all | 2 | 90, 70, 70 |
+| variant `bucarest` | 8 | all | 2 | 95, 70, 70 |
+| variant `sibiu`: home from Sibiu | 8 | all | 2 | 85, 65, 65 |
+
+**Answers with no trip** (`prova-abbina`, 29,700 answers): 545, before 628. Without a car: 3,408, before 4,230. Left, by number of days: 116 with 4, 58 with 5, 27 with 6, 77 with 10, 53 with 11, 53 with 12, 33 with 13, 82 with 14.
+
+**Why these airports.** Wizz Air flies to Brasov from Rome and Milan on Tuesdays and Saturdays in winter 2026-2027: Tuesday to Saturday is 5 days, Saturday to Saturday 8. No page gives the summer of 2027 yet, so both routes also start from Bucharest, which has flights every day. The last night of those variants is in Bucharest: with a four hour train on the last day a morning flight does not work (`prova-voli` found it).
+
+**Decided**
+- November stays in: Peles closes for cleaning (2 November to 1 December in 2026), so it is `optional` and Pelisor is a stop of its own all year.
+- Bran at noon: on Mondays it opens at 12, and guides disagree on the winter closing (18:00 on the castle's page, 16:00 on others).
+- No forest trail anywhere: bears live around Brasov and on Tampa. Up and down by cable car only.
+- Sibiu before Sighisoara: in the morning no fast train goes from Sibiu to Brasov.
+- Brasov-Sighisoara by bus: the railway is being rebuilt, the train takes 3 and a half to 4 and a half hours.
+- April and October are not "cold" for the app (average maximum 16 at the station of Brasov, 2015-2025). Another table (1991-2020, from a station 29 km away) says 15.6: not used.
+
+**How the facts were read: almost all through a web search.** This network opens only viaggiaresicuri.it (entry rules, embassy, read in full). For the others the search showed what the pages say, and nobody opened them. Prices, hours, winter closures were searched a second time on 26 December 2026, on the official sites where the search has them. **Whoever can open the pages should look again, first of all at this list:**
+
+| Weak or not verified | What we wrote |
+|---|---|
+| Train hours after 13 December 2026 (Brasov-Sibiu 8:00, Brasov-Bucharest 15:49, Brasov-Sinaia) | Hours of autumn 2026, or without a date. The text says to check |
+| Train prices | Prices of October 2026 plus 6.61%, the average rise of 13 December: our sum, said in the note |
+| Bus A1 of the airport | Timetable of September 2025, the last found |
+| Minibuses of Sibiu and Sighisoara | autogari.ro, May to November 2026. The price of the 13:45 from Sighisoara is unknown: we count 80 lei, the others cost 43 to 120 |
+| Beds and food | Weak, see `strumenti/prezzi.json`. One price for the whole year: only one house in Sighisoara gave two seasons |
+| Bran in 2027 | 100 lei is the price of November-December 2026; the page says it can change |
+| Tower of the cathedral of Sibiu, church on the hill in Sighisoara | No official winter hours or prices |
+| Hours and price of the synagogue of Brasov | Guides disagree (5, 10, 20 lei). It is in no route |
+| Climate of Brasov | One local site, from the airport station |
+| Positions | Placed by us and checked with the street names of OSRM; no `board` on the rides, because no source gives a position |
+| Length of visits and waiting added to the rides | Our estimates |
+
+**Drafts.** Only a photo is missing: `ro-brukenthal` (already the plan B of the ASTRA day), `ro-cattedrale-ortodossa`, `ro-casa-dracul`. Photo and something else: `ro-museo-storia-brasov`, `ro-bastione-tessitori`. Closed: `ro-rasnov` (restoration), `ro-torre-consiglio-sibiu` (until January 2028). Hard without a car: `ro-viscri`, `ro-libearty`.
+
+**Photos.** All 23 from Unsplash, licence and author read on the page of each one, every picture looked at. Left out after looking: another church shown as the one on the hill, another yellow house, a tower that is not the White Tower. Four are cut to 4:3. Flickr's picture server answered 429 after about 400 small pictures asked at once: ask for one at a time. Free photos already found there, to look at when it answers: `stefanjurca` (CC BY 2.0, Brasov, Sinaia), `jocelyn777`, `juanjeorio` (Orthodox cathedral of Sibiu 45938004641, birth house of Dracula 30487110357), `205188793@N08` (CC BY-SA). Flickr's rules for automatic readers forbid `/search`: tag pages and photo pages are allowed.
+
+**Tests, 26 December 2026, with main c3f807d inside:** `build.ps1` refuses nothing; `prova-abbina` 35, `-componi` 239, `-costi` 23, `-spese` 40, `-vecchi` 4, `-pagine` 99, `-privacy` 42, `prova-voli '^ro-'` 213, all green. Both trips opened at 390 x 844, every day open (5 days in January and in November, 8 days in February): no page errors, nothing wider than the screen. Not looked at: the live map, a real phone.
+
+**Next:** 1. the list above, with the sites open; 2. in March the summer flights to Brasov and the summer hours; 3. a route of 10 or 13 days with two nights in Bucharest: the places are there, and 298 answers of 10 to 14 days still find nothing; 4. the three photos.
+
+**Closed to this network, not got around:** wikipedia.org, wowbrasov.com, bran-castle.com, peles.ro, bilete.peles.ro, bisericaneagra.ro, telecabina-tampa.ro, cfrcalatori.ro, mersultrenurilor.infofer.ro, autogari.ro, transbus.autogari.ro, ratbv.ro, tursib.ro, brasovairport.ro, sibiuairport.ro, muzeulastra.ro, brukenthalmuseum.ro, turism.sibiu.ro, sibiu-turism.ro, sibiu.ro, primariasighisoara.ro, exploresighisoara.ro, romaniatourism.com, stavropoleos.ro, salutbucuresti.ro, carta.ro, cursbnr.ro, sibiuindependent.ro (new train hours of Sibiu), orartren.ro, travelreview.ro. The `web-fetch` agent has the same limits: 17 of these pages tried on 26 December 2026, none opened.
 
 ## The Nile valley without a car (`egitto-nilo`): branch `claude/egitto-nilo`, NOT ready, only the photos are missing
 
