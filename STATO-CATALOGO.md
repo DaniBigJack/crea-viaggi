@@ -1642,4 +1642,4 @@ Without the flight and without the visa (about 30 to 36 euros). April and Octobe
 
 **Map.** The land is drawn as two banks, so the Nile and Lake Nasser show as water. The river is wider than in reality.
 
-**Tests**, in a copy with placeholder pictures and the id in the index: see the last lines of this section.
+**Tests, 26 December 2026,** with that day's main inside, in a copy outside the repository with placeholder pictures and the id in the index: the build refuses nothing; `prova-abbina` 35, `prova-componi` 234, `prova-costi` 23, `prova-spese` 40, `prova-vecchi` 4, `prova-pagine` 99, `prova-privacy` 42, `prova-voli '^eg-'` 206, all passed. Both routes opened at 390 x 844, each in two months, every section: no page errors, nothing wider than the screen. The days of both routes were opened too, and the 8 day one was read whole. **To do again with the real photos.** Not seen: the live map, a real phone.
