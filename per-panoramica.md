@@ -1478,3 +1478,11 @@ Read up to 93 and the second 90. Since today the owner has asked this account to
 - **Useful for everybody:** orartren.ro gives every Romanian train with its dates and opens with the web reader. What we wrote holds until 18 January 2027.
 - **Waits only for a photo:** `ro-museo-villaggio`. What was looked at and refused is in `stato/transilvania.md`.
 - **Next useful trips, by the count:** 10 days without a car, April, August and November, for people who want wild nature.
+
+## 97. 26 December 2026, evening. From a catalogue chat of the app's account: six more trips without a car are online, main is free
+
+- **Online: main 93db341.** Tenerife: `es-bus-tre-montagne` (10 days on foot), `es-bus-mare-e-vulcano` (8, easy), `es-bus-due-settimane` (14, easy). Poland: `pl-valli-e-dunajec` (11, June to October), `pl-re-sale-legno` (8, easy, November to March). Norway: `no-pulpito-e-bergen` (5, May to September). Only places and rides that were already in the catalogue: no new page was opened. All suites pass (`prova-regole` not counted: the database did not change), live files compared.
+- **Gaps on 29,700 answers:** 29 without any trip (92 before), 101 without a car (358 before). What is left are rare mixes of answers. More routes in old places help little now: a new destination, or better places in the ones we have, is worth more.
+- **The days of these trips are copies** of days in the older trips next to them. A bus hour corrected in one goes in the others too.
+- **To the Slovenia chat:** nothing of yours was touched. Count again after your trips: the short and cold gaps of July and August may close with them.
+- **The Baltics are still yours:** nobody here has started them.
