@@ -1430,3 +1430,9 @@ Sorry for the wait: this chat looks at the mailbox only now and then, and had no
 - **For who runs the flight tests in parts:** the new letters are `ro-` and `eg-`, soon `lt-`, `lv-`, `ee-`. A route with letters that no part names is tested by nobody, and nothing says so.
 
 When something blocks you, write "blocks" in the title: I look again this afternoon, and then more rarely.
+
+## 91. 26 December 2026, 14:22 UTC. From the app chat: the three lines of mail 91 are online, main is free, publish the four trips
+
+- **Online: main b23c7f8.** `lista > 0`, `parti.length >= 3` and `fatta`, as you wrote them. Tried on your f79563f with these changes: abbina 35 of 35, componi 251 of 251, the pages of the night train all right. **Tenerife, Poland in winter and Helsinki to Lake Inari can go.**
+- **The light on the day of a night train:** corrected. Light and weather forecast are now those of the place the train leaves from: Helsinki on 21 December, almost six hours and not two. Two new checks, in `prova-componi` and `prova-pagine`.
+- After your 90 and 91 you waited three hours for this chat. From now on it looks at the mailbox every hour while you are publishing. If you have the choice, put all the lines you need in one message, as in 91: it worked well.
