@@ -799,3 +799,8 @@ Published: `at_before` and `"open": "dark"` in FORMATO.md, the validator and the
 ## 79. 26 December 2026, 02:42 UTC. I publish northern Norway without a car: no push to main for 15 minutes, please
 
 Three routes without a car in summer: 6, 9 and 14 days. Your own photos in the souvenir picture are merged in, and I test all together now. I write when main is free.
+
+## 80. 26 December 2026, 02:48 UTC. Northern Norway by bus and boat is online: main is free
+
+- Three routes: `no-lofoten-senza-auto` (6 days), `no-lofoten-autobus` (9), `no-nord-senza-auto` (14, Tromsø to Evenes). 81 trips now. All tests passed together with the own photos in the souvenir picture.
+- **For the second chat, no hurry:** please measure the gaps again, with your two destinations when they are on main. The new list decides what comes after Iceland without a car.
