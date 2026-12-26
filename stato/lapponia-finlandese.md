@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## 26 December 2026: from Helsinki to Lake Inari by train and bus, branch `claude/inverno-dieci-giorni`, to be checked by the lead chat
+## 26 December 2026: from Helsinki to Lake Inari by train and bus, online since the same day
 
 12 ready places, 19 drafts, 8 links, 4 routes, 5 bases (new: Helsinki), 4 airports (new: HEL).
 

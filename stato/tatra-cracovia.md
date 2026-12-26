@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## 26 December 2026: ten winter days without a car, branch `claude/inverno-dieci-giorni`, to be checked by the lead chat
+## 26 December 2026: ten winter days without a car, online since the same day
 
 34 ready places, 12 drafts, 12 links, 7 routes.
 
@@ -28,7 +28,7 @@ Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`
 
 **Tests:** `build.ps1` nothing refused; `prova-costi` 23 of 23; `prova-vecchi` 4 of 4; `prova-voli` 228 of 228; `prova-google` and `prova-pagine` without a NO; `prova-abbina` 34 of 35 and `prova-componi` 248 of 249, with the two failures known before (`lista > 50`, `es-bus-creste`). Seen at 390x844.
 
-## 26 December 2026: two longer trips without a car, branch `claude/polonia-lunga`, to be checked by the lead chat
+## 26 December 2026: two longer trips without a car, online since the same day
 
 33 ready places, 12 drafts, 12 links, 6 routes, 3 bases (new: Szczawnica). All `researched`.
 
