@@ -21,23 +21,24 @@ function righe(x, t, max) {
 function adatta(x, t, max, n, dim, minimo, stile) {
   for (let d = dim; ; d -= 2) { x.font = stile(d); const R = righe(x, t, max); if (d <= minimo || R.length <= n && R.every(r => x.measureText(r).width <= max)) return [d, R.length > n ? [...R.slice(0, n - 1), R[n - 1] + '…'] : R]; }
 }
-// Un francobollo: la foto con il bordo bianco dentellato e il nome sotto. w e h: tutto il francobollo
+// Un francobollo: la foto con il bordo bianco dentellato e il nome sotto. Senza nome (le foto di chi viaggia) la foto lo riempie. w e h: tutto il francobollo
 function francobollo(foto, nome, w, h) {
-  const [c, x] = tela(w, h), d = 9, passo = q => q / Math.round(q / 27), m = 24, sotto = 92;
+  const [c, x] = tela(w, h), d = 9, passo = q => q / Math.round(q / 27), m = 24, sotto = nome ? 92 : m;
   x.fillStyle = '#fff'; x.fillRect(d, d, w - d * 2, h - d * 2);
   x.globalCompositeOperation = 'destination-out'; x.beginPath();
   for (let i = 0, p = passo(w - d * 2); i <= Math.round((w - d * 2) / p); i++) for (const y of [d, h - d]) { x.moveTo(d + i * p + d, y); x.arc(d + i * p, y, d, 0, 7); }
   for (let i = 0, p = passo(h - d * 2); i <= Math.round((h - d * 2) / p); i++) for (const z of [d, w - d]) { x.moveTo(z + d, d + i * p); x.arc(z, d + i * p, d, 0, 7); }
   x.fill(); x.globalCompositeOperation = 'source-over';
   const fw = w - m * 2, fh = h - m - sotto, k = Math.max(fw / foto.width, fh / foto.height);
-  x.save(); x.beginPath(); x.rect(m, m, fw, fh); x.clip(); x.drawImage(foto, m + (fw - foto.width * k) / 2, m + (fh - foto.height * k) / 2, foto.width * k, foto.height * k); x.restore();
+  x.save(); x.beginPath(); x.rect(m, m, fw, fh); x.clip(); x.drawImage(foto, m + (fw - foto.width * k) / 2, m + (fh - foto.height * k) * .4, foto.width * k, foto.height * k); x.restore();   // .4: in una foto alta le facce stanno sopra la metà
+  if (!nome) return c;
   const [dim, R] = adatta(x, nome, fw, 2, 27, 21, q => `700 ${q}px ${TITOLI}`), riga = dim * 1.16;
   x.fillStyle = '#1d2428'; x.textAlign = 'center'; x.textBaseline = 'middle'; const y = h - sotto + (sotto - d) / 2 - (R.length - 1) * riga / 2; R.forEach((r, i) => x.fillText(r, w / 2, y + i * riga));
   return c;
 }
-// sopra, titolo, sotto ([dove, quando]): le scritte in alto. mappa(larga, forma): l'svg della mappa di copertina. numeri: [[quanto, che cosa]…]. luoghi: [{ src, n, cr }…], al massimo tre. Torna l'immagine e quante foto ci sono: senza rete possono mancare
+// sopra, titolo, sotto ([dove, quando]): le scritte in alto. mappa(larga, forma): l'svg della mappa di copertina. numeri: [[quanto, che cosa]…]. luoghi: [{ src, n, cr }…], o { foto } già pronta senza nome né autore, al massimo tre. Torna l'immagine e quante foto ci sono: senza rete possono mancare
 window.creaRicordo = async function ({ sopra, titolo, sotto, mappa, numeri, luoghi }) {
-  const [logo, ...foto] = await Promise.all([carica('icons/logo.png'), ...luoghi.map(l => carica(l.src)), ...['800 90px Montserrat', '700 40px Montserrat', '600 70px Caveat', '400 22px "Open Sans"'].map(f => document.fonts.load(f).catch(() => {}))]);
+  const [logo, ...foto] = await Promise.all([carica('icons/logo.png'), ...luoghi.map(l => l.foto || carica(l.src)), ...['800 90px Montserrat', '700 40px Montserrat', '600 70px Caveat', '400 22px "Open Sans"'].map(f => document.fonts.load(f).catch(() => {}))]);
   const L = luoghi.map((l, i) => ({ ...l, foto: foto[i] })).filter(l => l.foto), [c, x] = tela(W, H);
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0f2c40'); g.addColorStop(.42, '#163f59'); g.addColorStop(1, '#0c2233'); x.fillStyle = g; x.fillRect(0, 0, W, H);
 
@@ -47,7 +48,7 @@ window.creaRicordo = async function ({ sopra, titolo, sotto, mappa, numeri, luog
   if (logo) { x.save(); x.beginPath(); x.arc(MX + 29, giu, 29, 0, 7); x.clip(); x.drawImage(logo, MX, giu - 29, 58, 58); x.restore(); }
   giu -= 62; x.textBaseline = 'alphabetic';
   if (L.length) {
-    x.font = `400 21px ${TESTO}`; x.fillStyle = 'rgba(255,255,255,.72)'; const A = righe(x, 'Foto: ' + [...new Set(L.map(l => `${l.cr.a} (${l.cr.l.replace(/ /g, '\u00a0')})`))].join(', '), LARGO);
+    x.font = `400 21px ${TESTO}`; x.fillStyle = 'rgba(255,255,255,.72)'; const autori = L.filter(l => l.cr), A = !autori.length ? [''] : righe(x, 'Foto: ' + [...new Set(autori.map(l => `${l.cr.a} (${l.cr.l.replace(/ /g, '\u00a0')})`))].join(', '), LARGO);
     giu -= (A.length - 1) * 28; A.forEach((r, i) => x.fillText(r, MX, giu + i * 28)); giu -= 46;
     const w = 304, h = 372, spazio = (LARGO - w * 3) / 2, x0 = (W - w * L.length - spazio * (L.length - 1)) / 2; giu -= h;
     L.forEach((l, i) => { x.save(); x.translate(x0 + i * (w + spazio) + w / 2, giu + h / 2 + [6, -8, 4][i]); x.rotate([-.035, .018, .04][i]); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 26; x.shadowOffsetY = 10; x.drawImage(francobollo(l.foto, l.n, w, h), -w / 2, -h / 2); x.restore(); });

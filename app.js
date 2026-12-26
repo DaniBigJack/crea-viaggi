@@ -946,29 +946,51 @@ function dateCorte() {
   const [a, b] = [pd(T.start), pd(T.end)], anno = a.getFullYear() !== b.getFullYear(), mese = anno || a.getMonth() !== b.getMonth(), f = (d, o) => d.toLocaleDateString('it-IT', o);
   return `${f(a, { day: 'numeric', ...(mese && { month: 'long' }), ...(anno && { year: 'numeric' }) })}${mese ? ' – ' : '–'}${f(b, { day: 'numeric', month: 'long', year: 'numeric' })}`;
 }
+// Le foto di chi viaggia: piccole copie, finché la pagina resta aperta. Non si salvano. Ridisegnarle toglie anche quello che una foto porta scritto dentro, come il posto dove è stata scattata
+const mieFoto = []; let ricordate = [];   // ricordate: le tre scelte l'ultima volta
+const riduci = file => new Promise((ok, ko) => {
+  const u = URL.createObjectURL(file), i = new Image(), fine = () => URL.revokeObjectURL(u);
+  i.onload = () => { const q = Math.min(1, 900 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * q); c.height = Math.round(i.naturalHeight * q); if (!c.width || !c.height) return ko(fine()); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); fine(); ok(c); };
+  i.onerror = () => ko(fine()); i.src = u;
+});
 function ricordoSheet() {
   const visti = passport().seen, ordine = [...SC].sort((a, b) => a.day - b.day), L = ordine.filter(s => visti.some(v => v.foto === s.k)), scelta = L.length ? L : ordine, uno = T.creato && Viaggi.mio(T.id)?.v?.persone === 1, notti = DAYS.filter(d => d.base || d.notte).length;
-  // Tre sparsi nel viaggio: uno all'inizio, uno a metà, uno alla fine
-  let prese = [...new Set([0, .5, 1].map(q => Math.round(q * (scelta.length - 1))))].map(i => scelta[i]?.k).filter(Boolean);
+  // Tre sparsi nel viaggio: uno all'inizio, uno a metà, uno alla fine. Chi riapre ritrova la sua scelta
+  let prese = ricordate.filter(k => mieFoto.some(m => m.k === k) || scelta.some(s => s.k === k)); if (!prese.length) prese = [...new Set([0, .5, 1].map(q => Math.round(q * (scelta.length - 1))))].map(i => scelta[i]?.k).filter(Boolean);
   const numeri = [[DAYS.length, 'giorni'], (!kmTot() || !visti.length) && [notti, notti === 1 ? 'notte' : 'notti'], kmTot() && [kmFmt(kmTot()), 'km in auto'], visti.length && [visti.length, visti.length === 1 ? 'luogo visto' : 'luoghi visti']].filter(Boolean).map(([n, t]) => [String(n), t]);
   sheet('Il ricordo del viaggio', `<div class="ricordo" role="status"><p class="mute">Preparo l'immagine…</p></div>
+  <p class="tue"><button class="btn sec" type="button" data-mie>Metti le tue foto</button><input type="file" accept="image/*" multiple hidden></p><p class="small mute">Le tue foto restano su questo telefono: servono solo per quest'immagine, e l'app non le salva.</p>
+  <div class="francobolli mie" hidden></div>
   ${scelta.length > 1 ? `<h4>${L.length ? 'I luoghi che avete visto' : 'I luoghi del viaggio'}</h4><p class="small mute">Nell'immagine ne stanno tre: tocca quelli che vuoi.${L.length ? '' : ' Se segnate i luoghi che avete visto, qui restano solo quelli e l\'immagine dice quanti sono.'}</p><div class="francobolli">${scelta.map(s => `<button type="button" data-k="${s.k}"><img src="${imgURL(s.k, true)}" alt="" loading="lazy"><span>${esc(s.n)}</span></button>`).join('')}</div>` : ''}`, {
     mount: b => {
-      const box = b.querySelector('.ricordo'); let giro = 0, url;
+      const box = b.querySelector('.ricordo'), mie = b.querySelector('.mie'), pulsante = b.querySelector('[data-mie]'), file = b.querySelector('[type=file]'); let giro = 0, url;
+      const mostra = () => { mie.hidden = !mieFoto.length; mie.innerHTML = mieFoto.map((m, i) => `<button type="button" data-k="${m.k}"><img src="${m.url}" alt=""><span>La tua foto ${i + 1}</span></button>`).join(''); };
+      // Più di tre: lascia il posto la prima tra quelle dell'app, poi la prima
+      const metti = k => { prese = [...prese, k]; if (prese.length > 3) { const via = prese.findIndex(z => z !== k && !mieFoto.some(m => m.k === z)); prese.splice(Math.max(via, 0), 1); } };
       const segna = () => b.querySelectorAll('.francobolli button').forEach(q => q.setAttribute('aria-pressed', prese.includes(q.dataset.k)));
       const fai = async () => {
-        const io = ++giro; segna();
+        const io = ++giro; segna(); ricordate = prese;
         try {
           if (!window.creaRicordo) await script('ricordo.js');
-          const { blob, foto } = await creaRicordo({ sopra: uno ? 'Il mio viaggio' : 'Il nostro viaggio', titolo: T.titolo, sotto: [T.motto, dateCorte()].filter(Boolean), mappa: (w, forma) => mapSVG(null, 'ricordo', w, forma), numeri, luoghi: scelta.filter(s => prese.includes(s.k)).map(s => ({ src: imgURL(s.k), n: s.n, cr: s.cr })) });
+          const { blob, foto } = await creaRicordo({ sopra: uno ? 'Il mio viaggio' : 'Il nostro viaggio', titolo: T.titolo, sotto: [T.motto, dateCorte()].filter(Boolean), mappa: (w, forma) => mapSVG(null, 'ricordo', w, forma), numeri, luoghi: [...mieFoto.filter(m => prese.includes(m.k)).map(m => ({ foto: m.tela })), ...scelta.filter(s => prese.includes(s.k)).map(s => ({ src: imgURL(s.k), n: s.n, cr: s.cr }))] });
           if (io !== giro || !box.isConnected) return;   // intanto si è scelta un'altra foto, o si è chiuso
           const nome = nomeFile('jpg'), f = new File([blob], nome, { type: 'image/jpeg' }), manda = navigator.canShare?.({ files: [f] }); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
           box.innerHTML = `<img src="${url}" width="1080" height="1920" alt="${esc(`${T.titolo}, ${dateCorte()}: la mappa del percorso, ${numeri.map(n => n.join(' ')).join(', ')}`)}"><div class="row">${manda ? '<button class="btn" type="button" data-manda>Salva o manda</button>' : ''}<a class="btn${manda ? ' sec' : ''}" href="${url}" download="${esc(nome)}">Scarica</a></div>${foto < prese.length ? `<p class="small mute">${foto ? 'Qualche foto non si è caricata' : 'Le foto non si sono caricate'}: con la connessione riapri, e ci sono.</p>` : ''}`;
           if (manda) box.querySelector('[data-manda]').onclick = () => navigator.share({ files: [f], title: T.titolo }).catch(e => { if (e.name !== 'AbortError') toast('Non si apre: prova con "Scarica"'); });
         } catch (e) { console.warn(e); if (io === giro) box.innerHTML = '<p class="avv">Non riesco a preparare l\'immagine. Controlla la connessione e riprova.</p>'; }
       };
-      // La quarta scelta prende il posto della prima; una resta sempre
-      b.querySelectorAll('.francobolli button').forEach(q => { q.onclick = () => { const k = q.dataset.k; if (prese.includes(k)) { if (prese.length < 2) return; prese = prese.filter(z => z !== k); } else prese = [...prese, k].slice(-3); fai(); }; });
+      // Una resta sempre
+      b.addEventListener('click', e => { const k = e.target.closest('.francobolli button')?.dataset.k; if (!k) return; if (!prese.includes(k)) metti(k); else if (prese.length > 1) prese = prese.filter(z => z !== k); else return; fai(); });
+      pulsante.onclick = () => file.click();
+      file.onchange = async () => {
+        const L = [...file.files].slice(0, 12); file.value = ''; if (!L.length) return;
+        pulsante.disabled = true; let no = 0; const nuove = [];
+        // Una alla volta: quelle dei telefoni nuovi sono grandi
+        for (const f of L) try { if (f.type === 'image/svg+xml') throw 0; const tela = await riduci(f), k = 'mia-' + (mieFoto.length + 1); mieFoto.push({ k, tela, url: tela.toDataURL('image/jpeg', .7) }); nuove.push(k); } catch (e) { no++; }
+        pulsante.disabled = false; pulsante.textContent = mieFoto.length ? 'Aggiungi altre foto' : 'Metti le tue foto'; if (no) toast(no === 1 ? 'Una foto non si apre: prova con un\'altra' : `${no} foto non si aprono: prova con altre`);
+        if (!nuove.length) return; nuove.slice(0, 3).forEach(metti); mostra(); await fai(); box.scrollIntoView({ behavior: morbido(), block: 'start' });
+      };
+      mostra(); if (mieFoto.length) pulsante.textContent = 'Aggiungi altre foto';
       fai();
     }
   });
