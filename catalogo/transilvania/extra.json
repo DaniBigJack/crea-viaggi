@@ -178,7 +178,7 @@
    "block": "ro-cattedrale-sibiu"
   },
   {
-   "q": "In che anno il palazzo Brukenthal aprì a tutti?",
+   "q": "In che anno il palazzo Brukenthal, sulla Piazza Grande, aprì a tutti?",
    "o": [
     "1817",
     "1917",
@@ -186,7 +186,7 @@
    ],
    "a": 0,
    "x": "È il museo più antico della Romania.",
-   "block": "ro-brukenthal"
+   "block": "ro-piata-mare"
   },
   {
    "q": "Quante torri avevano le mura di Sibiu?",
@@ -241,7 +241,29 @@
    ],
    "a": 1,
    "x": "Il padre era nell'ordine del Drago.",
-   "block": "ro-casa-dracul"
+   "block": "ro-cittadella"
+  },
+  {
+   "q": "Con quale frase si raccolsero i soldi per l'Ateneo?",
+   "o": [
+    "\"Date un leu per l'Ateneo\"",
+    "\"Una nota per tutti\"",
+    "\"Chi paga, canta\""
+   ],
+   "a": 0,
+   "x": "La raccolta durò 28 anni.",
+   "block": "ro-ateneo"
+  },
+  {
+   "q": "Chi costruì la chiesa Stavropoleos?",
+   "o": [
+    "Un re",
+    "Un monaco greco",
+    "Un architetto francese"
+   ],
+   "a": 1,
+   "x": "Si chiamava Ioanikie Stratonikeas, ed era il 1724.",
+   "block": "ro-stavropoleos"
   },
   {
    "q": "Come si chiama la moneta romena?",
@@ -325,7 +347,7 @@
   },
   {
    "block": "ro-monastero-sinaia",
-   "text": "Nel 1895 la residenza del re accanto al monastero di Sinaia diventò un museo religioso."
+   "text": "Nel museo del monastero di Sinaia ci sono circa 350 libri antichi."
   },
   {
    "block": "ro-ponte-bugie",
@@ -340,8 +362,8 @@
    "text": "Per salire sulla torre si contano circa 200 gradini."
   },
   {
-   "block": "ro-brukenthal",
-   "text": "Tra i quadri del barone ci sono opere di Rubens, Van Dyck e Teniers."
+   "block": "ro-piata-mare",
+   "text": "Nel palazzo Brukenthal, sulla Piazza Grande, ci sono opere di Rubens, Van Dyck e Teniers."
   },
   {
    "block": "ro-mura-sibiu",
@@ -366,6 +388,14 @@
   {
    "block": "ro-chiesa-collina",
    "text": "Gli affreschi della chiesa sulla collina furono coperti di calce nel 1776 e ritrovati nel 1934."
+  },
+  {
+   "block": "ro-ateneo",
+   "text": "L'Ateneo Romeno fu inaugurato nel 1888, ma i lavori finirono solo nel 1897."
+  },
+  {
+   "block": "ro-stavropoleos",
+   "text": "La chiesa Stavropoleos prende il nome da Stavropoli, la sede di cui il suo fondatore diventò vescovo."
   }
  ],
  "missions": [
@@ -458,8 +488,16 @@
    "solo": "Sali la scala coperta contando i gradini: le guide dicono circa 175. Tornano?"
   },
   {
-   "block": "ro-casa-dracul",
+   "block": "ro-cittadella",
    "team": "Raccontate la storia vera di Vlad Dracul senza mai dire la parola vampiro."
+  },
+  {
+   "block": "ro-stavropoleos",
+   "solo": "Nel cortile delle pietre, trova la scritta più strana e copiala."
+  },
+  {
+   "block": "ro-ateneo",
+   "team": "Inventate la frase per raccogliere i soldi di una cosa che manca nella vostra città."
   },
   {
    "block": null,

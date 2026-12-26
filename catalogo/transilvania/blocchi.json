@@ -361,16 +361,16 @@
    "duration_h": 0.5,
    "difficulty": 1,
    "wild": 1,
-   "cost_eur": 1.9,
-   "cost_note": "10 lei secondo le guide più recenti; altre dicono 5.",
+   "cost_eur": 3.7,
+   "cost_note": "20 lei con una guida, secondo una pagina del 2026; altre dicono 5 o 10.",
    "optional": false,
    "weather": false,
    "closed_days": [
     6
    ],
    "car_free": true,
-   "warning": "Le guide non danno gli stessi orari: concordano solo sulla chiusura del sabato. Prima di andare si chiede all'albergo di telefonare. Se il portone è chiuso, da fuori si vede poco.",
-   "text": "È in fondo a un cortile, in strada Poarta Schei 29: una facciata chiara a righe rosse, con grandi vetrate. È ancora la sinagoga della comunità ebraica di Brașov, quindi si entra con rispetto e solo quando non ci sono preghiere. Nel cortile c'è un ricordo delle vittime della Shoah.",
+   "warning": "Le guide non danno gli stessi orari: concordano solo sulla chiusura del sabato, e per alcune è chiusa anche la domenica. Prima di andare si chiede all'albergo di telefonare. Se il portone è chiuso, da fuori si vede poco.",
+   "text": "È in fondo a un cortile, in strada Poarta Schei 29: una facciata a righe bianche e arancio, con una grande vetrata. È ancora la sinagoga della comunità ebraica di Brașov, quindi si entra con rispetto e solo quando non ci sono preghiere. Nel cortile c'è un ricordo delle vittime della Shoah.",
    "photo": "sinagoga",
    "art": "schei",
    "chapter": "sinagoga",
@@ -378,7 +378,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Bra%C8%99ov_Synagogue",
     "https://www.tripadvisor.co.uk/Attraction_Review-g295394-d5565566-Reviews-Zion_Neolog_Synagogue_Beit_Israel-Brasov_Brasov_County_Central_Romania_Transylvan.html",
-    "https://www.mstravelsolo.com/things-to-do-in-brasov-romania/"
+    "https://www.mstravelsolo.com/things-to-do-in-brasov-romania/",
+    "https://romanianturism.com/romania/brasov-county/brasov/obiective-turistice/"
    ],
    "checked_at": "2026-12-26"
   },
@@ -410,7 +411,7 @@
    "difficulty": 2,
    "wild": 2,
    "cost_eur": 18.7,
-   "cost_note": "100 lei, biglietto normale di novembre-dicembre 2026. Ragazzi da 5 a 17 anni 40 lei, studenti 60, da 65 anni 70.",
+   "cost_note": "100 lei, biglietto normale di novembre-dicembre 2026: nel 2027 può cambiare. Ragazzi da 5 a 17 anni 40 lei, studenti 60, da 65 anni 70.",
    "optional": false,
    "weather": false,
    "open": [
@@ -582,8 +583,8 @@
    "optional": false,
    "weather": false,
    "open": "light",
-   "warning": "Si gira in silenzio, con spalle e gambe coperte, fuori dalle funzioni. D'inverno la chiesa vecchia e il museo aprono di solito solo su richiesta, per gruppi.",
-   "text": "Il paese prende il nome da qui: il monastero è del 1695 e si chiama come il monte Sinai. Ci sono due chiese, una piccola e antica e una grande dell'Ottocento, e i monaci ci vivono ancora. Prima che Peleș fosse pronto, il re Carlo e la regina Elisabetta abitarono qui accanto. È sulla strada tra la stazione e il castello: ci si ferma salendo o scendendo.",
+   "warning": "Si gira in silenzio, con spalle e gambe coperte, fuori dalle funzioni. D'inverno la chiesa vecchia e il museo aprono di solito solo su richiesta, per gruppi. C'erano restauri fino al settembre 2026: può esserci ancora qualche ponteggio.",
+   "text": "Il paese prende il nome da qui: il monastero è del 1695 e si chiama come il monte Sinai. Ci sono due chiese, una piccola del 1695 e una grande molto più recente, e i monaci ci vivono ancora. Prima che Peleș fosse pronto, il re Carlo e la regina Elisabetta abitarono qui accanto. È sulla strada tra la stazione e il castello: ci si ferma salendo o scendendo.",
    "photo": "monastero-sinaia",
    "art": "peles",
    "chapter": "monastero-sinaia",
@@ -591,6 +592,7 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Sinaia",
     "https://romaniatourism.com/castles-fortresses-romania-peles-castle-sinaia.html",
+    "https://en.wikipedia.org/wiki/Sinaia_Monastery",
     "https://valea-prahovei.ro/obiective/manastirea-sinaia.html",
     "https://peplaiuri.ro/manastirea-sinaia",
     "https://wowbrasov.com/en/discovering-peles-castle-a-magnificent-romanian-landmark"
@@ -738,67 +740,6 @@
    "checked_at": "2026-12-26"
   },
   {
-   "id": "ro-brukenthal",
-   "destination": "transilvania",
-   "base": "sibiu",
-   "name": "Il palazzo Brukenthal",
-   "category": "museo",
-   "ll": [
-    45.7965,
-    24.1509
-   ],
-   "months": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "duration_h": 1.5,
-   "difficulty": 1,
-   "wild": 1,
-   "cost_eur": 9.3,
-   "cost_note": "50 lei. Pensionati 25, studenti 12,50.",
-   "optional": false,
-   "weather": false,
-   "open": [
-    "09:00",
-    "15:30"
-   ],
-   "closed_days": [
-    1,
-    2
-   ],
-   "closed_days_months": [
-    11,
-    12,
-    1,
-    2,
-    3
-   ],
-   "car_free": true,
-   "warning": "Orario d'inverno, dal 28 ottobre 2026: dal mercoledì alla domenica dalle 9 alle 17, la cassa chiude alle 16:15. Per la bella stagione si guarda prima il sito del museo.",
-   "text": "Il barone Samuel von Brukenthal governò la Transilvania dal 1777 al 1787 e si costruì questo palazzo per viverci e per i suoi quadri. Aprì al pubblico nel 1817: è il museo più antico della Romania. Ci sono circa 1.200 dipinti europei dal Quattrocento al Settecento, in saloni con stufe e tappezzerie. È il posto caldo di una giornata fredda.",
-   "photo": "brukenthal",
-   "art": "sibiu",
-   "chapter": "brukenthal",
-   "level": "researched",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Brukenthal_National_Museum",
-    "https://www.brukenthalmuseum.ro/mnb/istoric_detaliu_en/1088",
-    "https://mesageruldesibiu.ro/palatul-brukenthal-trece-la-programul-de-iarna-cand-pot-vizitatorii-sa-admire-colectiile-muzeului/",
-    "https://umblu-teleleu.ro/sibiu/"
-   ],
-   "checked_at": "2026-12-26"
-  },
-  {
    "id": "ro-mura-sibiu",
    "destination": "transilvania",
    "base": "sibiu",
@@ -886,51 +827,6 @@
     "https://romaniatourism.com/sibiu.html",
     "https://turism.sibiu.ro/en/traseu/82",
     "https://umblu-teleleu.ro/sibiu/"
-   ],
-   "checked_at": "2026-12-26"
-  },
-  {
-   "id": "ro-cattedrale-ortodossa",
-   "destination": "transilvania",
-   "base": "sibiu",
-   "name": "La cattedrale ortodossa di Sibiu",
-   "category": "chiesa",
-   "ll": [
-    45.7962,
-    24.1493
-   ],
-   "months": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "duration_h": 0.5,
-   "difficulty": 1,
-   "wild": 1,
-   "cost_eur": 0,
-   "cost_note": "Non abbiamo trovato un biglietto.",
-   "optional": false,
-   "weather": false,
-   "car_free": true,
-   "warning": "Non abbiamo trovato gli orari: se è chiusa si guarda da fuori. Spalle e gambe coperte.",
-   "text": "Una grande cupola di mattoni a righe chiare e scure, ispirata a Santa Sofia di Istanbul. Fu costruita all'inizio del Novecento, consacrata nel 1906 e dedicata alla Santa Trinità. Ha due campanili di circa 45 metri. È una chiesa viva: si entra piano, e se c'è una funzione si resta in fondo.",
-   "photo": "cattedrale-ortodossa",
-   "art": "chiesa",
-   "chapter": "cattedrale-ortodossa",
-   "level": "researched",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Sibiu",
-    "https://romaniatourism.com/sibiu.html",
-    "http://www.sibiu-turism.ro/Culture-and-Heritage-Religious-Heritage-Orthodox-Churches-The-Holy-Trinity-Orthodox-Cathedral-Sibiu.aspx"
    ],
    "checked_at": "2026-12-26"
   },
@@ -1023,7 +919,7 @@
    "open": "any",
    "car_free": true,
    "warning": "Le strade sono di pietre tonde e in salita: con la valigia, o con il ghiaccio, si va piano.",
-   "text": "Una città medievale su una collina, con le mura, nove torri rimaste e case di ogni colore: è patrimonio dell'UNESCO, e ci vive ancora gente. Nel 1676 un incendio bruciò tre quarti dell'abitato. Ogni torre porta il nome del mestiere che la difendeva: conciatori, stagnai, sarti, calzolai, macellai. Quando i pullman se ne vanno resta un paese silenzioso: per questo si dorme qui.",
+   "text": "Una città medievale su una collina, con le mura, nove torri rimaste e case di ogni colore: è patrimonio dell'UNESCO, e ci vive ancora gente. Nel 1676 un incendio bruciò tre quarti dell'abitato. Ogni torre porta il nome del mestiere che la difendeva: stagnai, sarti, calzolai. La casa color ocra vicino alla torre è quella di Vlad Dracul, il padre del vero Dracula: visse qui tra il 1431 e il 1435. Oggi è un ristorante.",
    "photo": "cittadella",
    "art": "cittadella",
    "chapter": "cittadella",
@@ -1142,14 +1038,14 @@
    "checked_at": "2026-12-26"
   },
   {
-   "id": "ro-casa-dracul",
+   "id": "ro-stavropoleos",
    "destination": "transilvania",
-   "base": "sighisoara",
-   "name": "La casa di Vlad Dracul",
-   "category": "citta",
+   "base": "bucuresti",
+   "name": "Il centro vecchio e la chiesa Stavropoleos",
+   "category": "chiesa",
    "ll": [
-    46.2194,
-    24.7927
+    44.4318,
+    26.099
    ],
    "months": [
     1,
@@ -1165,24 +1061,75 @@
     11,
     12
    ],
-   "duration_h": 0.25,
+   "duration_h": 1,
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
-   "cost_note": "Da fuori è gratis. Dentro c'è un ristorante.",
+   "cost_note": "Si entra gratis.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "09:00",
+    "17:30"
+   ],
+   "car_free": true,
+   "warning": "Una guida la dà aperta ogni giorno, più o meno dalle 8 alle 19: l'orario segue le preghiere. Spalle e gambe coperte, voce bassa. Nel centro vecchio, la sera, si sta attenti a borse e telefoni e ai locali che invitano a entrare.",
+   "text": "Tra le vie di Lipscani, piene di caffè, c'è una chiesa piccola come una casa. La costruì nel 1724 un monaco greco, Ioanikie Stratonikeas, con un portico di colonne scolpite e dipinte. I terremoti le portarono via la cupola, che fu rifatta. Accanto c'è un cortile silenzioso, con un portico pieno di vecchie lapidi e capitelli. Dal 2007 è di nuovo un monastero, di monache.",
+   "photo": "stavropoleos",
+   "art": "chiesa",
+   "chapter": "stavropoleos",
+   "level": "researched",
+   "sources": [
+    "https://stavropoleos.ro/istoria/",
+    "https://en.wikipedia.org/wiki/Stavropoleos_Monastery",
+    "https://ro.wikipedia.org/wiki/Biserica_Stavropoleos",
+    "https://salutbucuresti.ro/en/attractions/stavropoleos-monastery/",
+    "https://umblu-teleleu.ro/biserica-stavropoleos/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-ateneo",
+   "destination": "transilvania",
+   "base": "bucuresti",
+   "name": "L'Ateneo Romeno",
+   "category": "citta",
+   "ll": [
+    44.4413,
+    26.0973
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Da fuori è gratis. Per entrare, quando non ci sono prove o concerti, una guida dà 15 lei in contanti.",
    "optional": false,
    "weather": false,
    "open": "any",
    "car_free": true,
-   "text": "Una casa color ocra vicino alla torre. Qui, tra il 1431 e il 1435, visse Vlad Dracul, principe esule della Valacchia: suo figlio, nato forse in questi anni, è Vlad l'Impalatore, che ha prestato il nome al vampiro. \"Dracul\" era il drago, dall'ordine di cavalieri a cui il padre apparteneva. Sembra la casa di pietra più antica della cittadella.",
-   "photo": "casa-dracul",
-   "art": "cittadella",
-   "chapter": "casa-dracul",
+   "text": "Una sala da concerti rotonda, con una cupola e le colonne di un tempio, inaugurata nel 1888 e finita nel 1897. I soldi non bastavano, e allora si chiese a tutti: \"Date un leu per l'Ateneo\". La raccolta durò 28 anni, e la frase si ricorda ancora. È su Calea Victoriei, la strada dei palazzi: la passeggiata giusta per l'ultima mattina.",
+   "photo": "ateneo",
+   "art": "piazza",
+   "chapter": "ateneo",
    "level": "researched",
    "sources": [
-    "https://en.wikipedia.org/wiki/Vlad_Dracul_House",
-    "https://romaniatourism.com/dracula-legend.html",
-    "https://umblu-teleleu.ro/sighisoara/"
+    "https://en.wikipedia.org/wiki/Romanian_Athenaeum",
+    "https://salutbucuresti.ro/en/attractions/romanian-athenaeum/",
+    "https://romaniatourism.com/bucharest.html"
    ],
    "checked_at": "2026-12-26"
   }

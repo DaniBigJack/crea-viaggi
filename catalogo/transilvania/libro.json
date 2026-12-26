@@ -70,10 +70,6 @@
    "sibiu",
    1
   ],
-  "brukenthal": [
-   "sibiu",
-   0
-  ],
   "mura-sibiu": [
    "porta",
    0
@@ -81,10 +77,6 @@
   "citta-bassa": [
    "ponte",
    1
-  ],
-  "cattedrale-ortodossa": [
-   "chiesa",
-   0
   ],
   "astra": [
    "astra",
@@ -102,9 +94,13 @@
    "scala",
    0
   ],
-  "casa-dracul": [
-   "cittadella",
+  "stavropoleos": [
+   "chiesa",
    0
+  ],
+  "ateneo": [
+   "piazza",
+   1
   ]
  },
  "chapters": {
@@ -198,12 +194,6 @@
    "f": "La torre è alta 73 metri e 34 centimetri.",
    "checked": true
   },
-  "brukenthal": {
-   "t": "Il barone che non voleva tenerli per sé",
-   "s": "Samuel von Brukenthal comprava quadri come altri comprano cavalli. Ne riempì il palazzo, stanza dopo stanza. E poi scrisse nel testamento una cosa rara: quando la sua famiglia fosse finita, la casa doveva aprirsi a tutti. Successe nel 1817. Da allora in quelle stanze entra chi vuole.",
-   "f": "È il museo più antico della Romania.",
-   "checked": true
-  },
   "mura-sibiu": {
    "t": "La torre dei vasai",
    "s": "Ogni mestiere aveva la sua torre. Se arrivava il nemico, i vasai correvano alla torre dei vasai, i carpentieri alla loro. Chi il giorno prima faceva scodelle, quel giorno difendeva il muro. Le torri erano 39: per una città di artigiani, un numero di tutto rispetto.",
@@ -214,12 +204,6 @@
    "t": "Su e giù",
    "s": "Sopra i mercanti, sotto gli artigiani: in mezzo, le scale. Chi viveva sotto saliva con le scarpe da vendere, chi viveva sopra scendeva a farsele aggiustare. Così, a forza di salire e scendere, le due città sono diventate una sola. Le scale sono ancora lì, un po' consumate nel mezzo.",
    "f": "Una delle strade che scendono passa proprio sotto il Ponte delle Bugie.",
-   "checked": true
-  },
-  "cattedrale-ortodossa": {
-   "t": "Una cupola venuta da Istanbul",
-   "s": "All'inizio del Novecento i romeni di Sibiu vollero una cattedrale grande come le altre. Guardarono lontano, verso Istanbul, e presero in prestito l'idea di Santa Sofia: una cupola larga, che sta su come una mongolfiera. Poi aggiunsero due campanili di qui. Così due mondi si danno appuntamento in una strada stretta.",
-   "f": "Fu consacrata il 30 aprile 1906.",
    "checked": true
   },
   "astra": {
@@ -246,10 +230,16 @@
    "f": "La chiesa in cima è gotica: fu costruita tra il 1429 e il 1488.",
    "checked": true
   },
-  "casa-dracul": {
-   "t": "Il figlio del drago",
-   "s": "Il padre era entrato in un ordine di cavalieri che portava un drago sullo stemma, e la gente cominciò a chiamarlo Dracul. Il figlio diventò Dracula, il figlio del drago. Fu un principe duro, e molto crudele. Ma il mantello, i denti e la paura della luce glieli ha regalati uno scrittore, quattro secoli dopo.",
-   "f": "Vlad Dracul abitò qui tra il 1431 e il 1435.",
+  "stavropoleos": {
+   "t": "Una locanda e una chiesa",
+   "s": "Un monaco arrivato dalla Grecia aveva una locanda. Dentro il cortile della locanda costruì una chiesa piccola, e la locanda la manteneva: chi pagava il letto pagava anche le candele. La locanda non c'è più, la città intorno è cambiata tre volte, e i terremoti hanno provato a buttarla giù. Lei è ancora lì, tra un caffè e l'altro.",
+   "f": "Fu costruita nel 1724.",
+   "checked": true
+  },
+  "ateneo": {
+   "t": "Un leu per l'Ateneo",
+   "s": "Volevano una casa per la musica, ma a metà lavori finirono i soldi. Allora si misero a chiederli a tutti, uno alla volta: un leu, solo un leu. Li diede chi suonava e chi non aveva mai sentito un violino. Ci vollero ventotto anni. Per questo, quando l'orchestra attacca, in quella cupola suona un po' tutta la città.",
+   "f": "Fu inaugurato nel 1888, e finito nel 1897.",
    "checked": true
   }
  }

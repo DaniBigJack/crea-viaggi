@@ -46,11 +46,11 @@
    "checked_at": "2026-12-26"
   },
   {
-   "id": "ro-treno-bucarest",
+   "id": "ro-treno-otp-brasov",
    "by": "train",
    "from": "OTP",
    "to": "brasov",
-   "both_ways": true,
+   "both_ways": false,
    "hours": 4,
    "months": [
     1,
@@ -67,16 +67,17 @@
     12
    ],
    "weather": true,
-   "cost_eur": 16.3,
-   "cost_note": "87,26 lei con un biglietto unico, letto a ottobre 2026: 75 lei il treno da Bucarest, il resto quello dell'aeroporto. Il prezzo cambia con il treno scelto.",
+   "cost_eur": 17.4,
+   "cost_note": "Circa 93 lei con un biglietto unico: erano 87,26 a ottobre 2026, e dal 13 dicembre i treni costano in media il 6,61% in più. Il prezzo cambia con il treno scelto.",
    "book_ahead": false,
    "operator": "CFR Călători",
    "text": "Due treni: dall'aeroporto di Bucarest alla stazione București Nord in 20-25 minuti, poi un treno diretto per Brașov, il più veloce in due ore e un quarto. I diretti sono circa venti al giorno. Il biglietto unico si compra sul sito o nell'app di CFR Călători. In tutto si contano da tre a quattro ore: l'ora del programma è indicativa.",
-   "warning": "I treni romeni arrivano spesso in ritardo, e d'inverno di più. Per il ritorno si prende un treno che arriva a Bucarest almeno due ore prima di quando serve. Dall'aeroporto, fino a sera tardi, partono anche minibus per Brașov: da 100 a 135 lei, da prenotare.",
+   "warning": "I treni romeni arrivano spesso in ritardo, e d'inverno di più. Tra un treno e l'altro, a Bucarest, si lascia almeno mezz'ora. Dall'aeroporto, fino a sera tardi, partono anche minibus per Brașov: da 100 a 135 lei, da prenotare.",
    "sources": [
     "https://wowbrasov.com/en/direct-flights-from-germany-to-brasov",
     "https://www.cfrcalatori.ro/en/bucuresti-nord-railway-station-henri-coanda-airport/",
-    "https://salutbucuresti.ro/en/plan/airport-to-city-center/"
+    "https://salutbucuresti.ro/en/plan/airport-to-city-center/",
+    "https://financiarul.ro/economie/biletele-si-abonamentele-de-tren-s-au-scumpit-cu-6-61-la-cfr-calatori-si-la-privati-din-13-decembrie/"
    ],
    "checked_at": "2026-12-26"
   },
@@ -138,8 +139,8 @@
     12
    ],
    "weather": true,
-   "cost_eur": 5.1,
-   "cost_note": "27,50 lei con un treno InterRegio, posto compreso. Con il Regio 14,50.",
+   "cost_eur": 5.5,
+   "cost_note": "Circa 29 lei con un treno InterRegio, posto compreso, e circa 15,50 con il Regio: erano 27,50 e 14,50 fino al 12 dicembre 2026, poi i treni sono aumentati in media del 6,61%.",
    "book_ahead": false,
    "operator": "CFR Călători",
    "text": "Il treno per Bucarest si ferma a Sinaia dopo circa un'ora, dentro la valle della Prahova. In un sabato di ottobre 2026 tra le 7:30 e mezzogiorno ne partiva uno ogni 15-40 minuti: si sceglie quello più vicino all'ora del programma. Dalla stazione al castello di Peleș si sale a piedi per circa 25-30 minuti, passando dal monastero, oppure si prende un taxi.",
@@ -148,7 +149,8 @@
     "https://wowbrasov.com/en/discovering-peles-castle-a-magnificent-romanian-landmark",
     "https://wowbrasov.com/en/bran-and-peles-in-one-day",
     "https://wowbrasov.com/en/bran-castle-vs-peles-castle",
-    "https://wowbrasov.com/en/where-to-stay-in-brasov"
+    "https://wowbrasov.com/en/where-to-stay-in-brasov",
+    "https://financiarul.ro/economie/biletele-si-abonamentele-de-tren-s-au-scumpit-cu-6-61-la-cfr-calatori-si-la-privati-din-13-decembrie/"
    ],
    "checked_at": "2026-12-26"
   },
@@ -174,15 +176,16 @@
     12
    ],
    "weather": true,
-   "cost_eur": 12.6,
-   "cost_note": "67,50 lei in seconda classe con l'InterRegio. Con il Regio 36 lei, ma quasi quattro ore.",
+   "cost_eur": 13.5,
+   "cost_note": "Circa 72 lei in seconda classe con l'InterRegio: erano 67,50 fino al 12 dicembre 2026, poi i treni sono aumentati in media del 6,61%. Con il Regio circa la metà, ma quasi quattro ore.",
    "book_ahead": false,
    "operator": "CFR Călători",
    "text": "Nell'orario dell'autunno 2026 il treno IR 77 parte alle 8:00 e arriva a Sibiu alle 10:50, senza cambi, ai piedi dei monti Făgăraș. Quello dopo è alle 12:32 e arriva alle 15:25. La stazione di Sibiu è a piedi dalla città vecchia.",
    "warning": "L'orario nuovo vale dal 13 dicembre 2026 e non l'abbiamo letto: l'ora si controlla sul sito di CFR Călători prima di comprare. Se il treno non c'è, ci sono circa 25 minibus al giorno, da 40 a 110 lei, in due o tre ore.",
    "sources": [
     "https://wowbrasov.com/en/how-to-travel-from-brasov-to-sibiu",
-    "https://wowbrasov.com/en/brasov-vs-sibiu"
+    "https://wowbrasov.com/en/brasov-vs-sibiu",
+    "https://financiarul.ro/economie/biletele-si-abonamentele-de-tren-s-au-scumpit-cu-6-61-la-cfr-calatori-si-la-privati-din-13-decembrie/"
    ],
    "checked_at": "2026-12-26"
   },
@@ -261,7 +264,7 @@
    "from": "sighisoara",
    "to": "brasov",
    "both_ways": false,
-   "hours": 2.25,
+   "hours": 2,
    "months": [
     1,
     2,
@@ -277,14 +280,15 @@
     12
    ],
    "weather": true,
-   "cost_eur": 8.0,
-   "cost_note": "43 lei con CDI Transport. Altre compagnie chiedono fino a 100 lei.",
+   "cost_eur": 15.0,
+   "cost_note": "Non abbiamo trovato il prezzo di questa corsa: contiamo 80 lei. Le altre vanno da 43 (CDI Transport) a 120 lei.",
    "book_ahead": true,
-   "operator": "CDI Transport",
-   "text": "Il bus CDI Transport parte alle 16:35 e ci mette circa due ore. Ce ne sono altri alle 12:40, 13:45, 15:20 e 16:30; il primo della giornata è alle 4 e l'ultimo alle 22. Il treno qui non conviene: la linea è in rifacimento e ci mette da tre ore e mezza a quattro e mezza.",
-   "warning": "Gli orari sono di novembre 2026: si controllano su autogari.ro, che dice anche dove si sale. Si prenota il giorno prima. Con la neve si parte prima, con la corsa delle 13:45.",
+   "operator": "VeraTrans",
+   "text": "La corsa di VeraTrans parte alle 13:45 e arriva alle 15:00, con la luce. Ce ne sono altre alle 12:40, 15:10, 15:20, 16:30 e 16:35; la prima della giornata è alle 4 e l'ultima alle 22. Il treno qui non conviene: la linea è in rifacimento e ci mette da tre ore e mezza a quattro e mezza.",
+   "warning": "Gli orari sono di novembre 2026: si controllano su autogari.ro, che dice anche dove si sale. Si prenota il giorno prima. Con la neve il viaggio si allunga.",
    "sources": [
     "https://www.autogari.ro/Transport/Sighisoara-Brasov?lang=ro&zi=+0",
+    "https://www.mersulautobuzelor.ro/curse/sighisoara-brasov",
     "https://wowbrasov.com/en/sighisoara-and-viscri-day-trip-from-brasov"
    ],
    "checked_at": "2026-12-26"
@@ -355,6 +359,109 @@
     "https://www.sibiuairport.ro/en/info/transport-public/",
     "https://tursib.ro/traseu/11/program?dir=intors&from=now&language=en&statie=11",
     "https://romanianturism.com/romania/sibiu-county/sibiu/transport/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-treno-brasov-bucarest",
+   "by": "train",
+   "from": "brasov",
+   "to": "bucuresti",
+   "both_ways": false,
+   "hours": 3,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": true,
+   "cost_eur": 15.0,
+   "cost_note": "Circa 80 lei con l'InterRegio: erano 75 a ottobre 2026, e dal 13 dicembre costa 5 lei in più.",
+   "book_ahead": false,
+   "text": "I treni diretti per la stazione București Nord sono circa venti al giorno. Uno parte alle 15:49 e arriva alle 18:27, uno prima alle 13:40 e arriva alle 16:20. Dalla stazione al centro si va in metropolitana, 5 lei a corsa, o con un'auto chiamata con l'app. Le tre ore contate qui comprendono l'attesa.",
+   "warning": "Le ore vengono da una pagina che non dice la data: si controllano sul sito di CFR Călători. Il treno può tardare: per questo si dorme a Bucarest la notte prima del volo. Il 25 dicembre e il 1° gennaio una delle compagnie private non viaggia.",
+   "sources": [
+    "https://orartren.ro/tren/bucuresti-brasov",
+    "https://brasovromania.net/2026/05/tren-brasov-bucuresti-durata/",
+    "https://wowbrasov.com/en/direct-flights-from-germany-to-brasov",
+    "https://www.sfin.ro/scumpirea-biletelor-cfr-13-decembrie/",
+    "https://romaniaatlas.com/travel-info/bucharest-metro/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-bus-sibiu-bucarest",
+   "by": "bus",
+   "from": "sibiu",
+   "to": "bucuresti",
+   "both_ways": false,
+   "hours": 5.5,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": true,
+   "cost_eur": 21.7,
+   "cost_note": "116 lei con Obada Trans. Altre compagnie partono da 80 lei.",
+   "book_ahead": true,
+   "operator": "Obada Trans",
+   "text": "L'autobus di Obada Trans parte da Sibiu alle 10:56 e arriva a Bucarest alle 16:00; ce n'è un altro alle 13:45, che arriva alle 19:03. In tutto ci sono circa venti corse al giorno. La strada segue in parte la valle dell'Olt, tra le montagne.",
+   "warning": "Gli orari sono dell'autunno 2026: si controllano su autogari.ro, che dice anche da dove si parte e dove si arriva. Si prenota qualche giorno prima. Con la neve o con i lavori sulla strada il viaggio si allunga.",
+   "sources": [
+    "https://www.autogari.ro/Transport/Sibiu-Bucuresti"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-treno-aeroporto-bucarest",
+   "by": "train",
+   "from": "OTP",
+   "to": "bucuresti",
+   "both_ways": true,
+   "hours": 1,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 1.3,
+   "cost_note": "7 lei comprato prima, 14 dal controllore, dal 13 dicembre 2026.",
+   "book_ahead": false,
+   "operator": "CFR Călători",
+   "text": "Il treno tra la stazione București Nord e l'aeroporto ci mette 20-25 minuti, e ne parte uno più o meno ogni 40-60 minuti. Dal centro vecchio alla stazione si va prima in metropolitana o con un'auto. L'ora contata qui comprende l'attesa.",
+   "warning": "Le guide non danno gli stessi orari per il primo e l'ultimo treno: per un volo la mattina presto, o la sera tardi, si prenota un'auto. All'aeroporto, durante i lavori, al treno si arriva dal piano terra degli arrivi.",
+   "sources": [
+    "https://www.cfrcalatori.ro/en/bucuresti-nord-railway-station-henri-coanda-airport/",
+    "https://salutbucuresti.ro/en/plan/airport-to-city-center/"
    ],
    "checked_at": "2026-12-26"
   }

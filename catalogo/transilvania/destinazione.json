@@ -74,6 +74,12 @@
    45.3545,
    25.5538,
    "c"
+  ],
+  [
+   "Bucarest",
+   44.4355,
+   26.0985,
+   "c"
   ]
  ],
  "airports": [
@@ -239,6 +245,38 @@
      "https://www.roturistic.ro/Cazare-Sighisoara/Pensiunea-Aquaris",
      "https://www.roturistic.ro/Cazare-Sighisoara/Pensiunea-Bella-Vista",
      "https://www.cazaretransilvania.ro/sighisoara-cazare-hotel_transilvania-sighisoara-hoteluri-vile-pensiuni.html"
+    ],
+    "checked_at": "2026-12-26"
+   }
+  },
+  {
+   "id": "bucuresti",
+   "name": "Bucarest",
+   "ll": [
+    44.4355,
+    26.0985
+   ],
+   "sleep": {
+    "area": "Lungo Calea Victoriei o verso Piața Romană, tra il centro vecchio e la stazione",
+    "why": "Il centro vecchio e l'Ateneo sono a piedi, e la notte si dorme. Alla stazione del Nord si va in metropolitana.",
+    "avoid": "Le stanze sopra i locali di Lipscani: nel fine settimana c'è rumore fino alle quattro. Le vie intorno alla stazione del Nord sono poco piacevoli la sera.",
+    "parking": null,
+    "busy": null,
+    "search": "București, Calea Victoriei",
+    "sources": [
+     "https://salutbucuresti.ro/en/guides/where-to-stay-bucharest/",
+     "https://www.bucharest-escape.com/guides/where-to-stay-in-bucharest/"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bed": {
+    "eur": 57,
+    "sources": [
+     "https://salutbucuresti.ro/en/guides/where-to-stay-bucharest/",
+     "https://salutbucuresti.ro/en/guides/bucharest-daily-budget/",
+     "https://www.bucharest-escape.com/guides/bucharest-on-a-budget/",
+     "https://www.bucharest-escape.com/guides/where-to-stay-in-bucharest/",
+     "https://en.carta.ro/accommodation-bucuresti/"
     ],
     "checked_at": "2026-12-26"
    }
@@ -619,7 +657,30 @@
     11,
     12
    ],
-   "text": "Fino a gennaio 2028 circa la torre del Consiglio di Sibiu è in restauro e non si sale. Anche la fortezza di Râșnov, sulla strada per Bran, è chiusa per lavori: si visitano solo un giardino e una torre."
+   "blocks": [
+    "ro-piata-mare"
+   ],
+   "text": "Fino a gennaio 2028 circa la torre del Consiglio di Sibiu è in restauro e non si sale."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "ro-bran"
+   ],
+   "text": "La fortezza di Râșnov, sulla strada per Bran, è chiusa per lavori: si visitano solo un giardino e una torre."
   },
   {
    "months": [
