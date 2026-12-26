@@ -1,9 +1,11 @@
 // Apre le pagine dell'app in un browser vero, come su un telefono: le altre prove non lo fanno, e un errore in una pagina non lo vedono.
 // Dice NO se una pagina non si apre, se il browser segnala un errore, se qualcosa esce dai bordi, o se senza rete il viaggio non si riapre.
 // Uso: node strumenti/prova-pagine.js, dopo build.ps1. Con una parola dopo il nome, solo le pagine che ce l'hanno nel titolo ('alloggio'): per lavorare, non per pubblicare. Serve Playwright con Chromium (npm install playwright, npx playwright install chromium, in una cartella fuori da qui)
-const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright'), A = require('../abbina.js'), O = require('../voli.js');
+const fs = require('fs'), path = require('path'), http = require('http'), { chromium, webkit, devices } = require('playwright'), A = require('../abbina.js'), O = require('../voli.js');
 const radice = path.join(__dirname, '..'), TIPI = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', avif: 'image/avif', woff2: 'font/woff2' };
 let ok = 0, ko = 0, senzaFoto = false; const mancanti = new Set();   // i file che l'app ha chiesto e che non ci sono
+// MOTORE=webkit: le stesse pagine nel motore di Safari, che si presenta come un iPhone. Non è un iPhone vero: la tastiera, "Condividi", il file del calendario e l'installazione si provano solo lì
+const SAFARI = process.env.MOTORE === 'webkit', TELEFONO = SAFARI ? { userAgent: devices['iPhone 13'].userAgent, deviceScaleFactor: 3 } : {};
 const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto))); };
 
 const server = http.createServer((q, r) => {
@@ -14,7 +16,7 @@ const server = http.createServer((q, r) => {
 
 (async () => {
   await new Promise(fatto => server.listen(0, '127.0.0.1', fatto));
-  const U = `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch({ args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });   // nemmeno un collegamento preparato in anticipo esce da qui
+  const U = `http://127.0.0.1:${server.address().port}/`, browser = await (SAFARI ? webkit.launch() : chromium.launch({ args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] }));   // nemmeno un collegamento preparato in anticipo esce da qui
   const K = 'crea-viaggi:risposte', RISPOSTE = { mese: 6, giorni: 8, budget: 1, clima: 2, selvaggio: 3, fatica: 3 };
   // Un viaggio vero per ogni destinazione, con il link che ha tutto dentro: il primo percorso con una notte in treno, o se non ce n'è il primo, primo mese buono, l'anno prossimo
   const anno = new Date().getFullYear() + 1, due = n => String(n).padStart(2, '0');
@@ -42,10 +44,10 @@ const server = http.createServer((q, r) => {
   const conB = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'islanda', 'percorsi.json'), 'utf8')).routes.find(r => r.id === 'is-ring-road').days.findIndex((g, i) => i && g.plan_b);
 
   // Apre una pagina con il telefono vuoto, o con quello che c'è in "memoria", e raccoglie gli errori. Fuori dal nostro sito non si va
-  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo, vicini, feste, booking } = {}) {
-    const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: 'block', ...altro }), p = await cx.newPage(), errori = [];
+  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo, vicini, feste, booking, base = U, finto } = {}) {
+    const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: 'block', ...TELEFONO, ...altro }), p = await cx.newPage(), errori = [];
     p.setDefaultTimeout(10000);
-    await cx.route(u => !u.href.startsWith(U), r => r.abort());
+    await cx.route(u => !u.href.startsWith(base), r => r.abort());
     // database: il viaggio che risponde al posto di quello vero, a chiunque lo chieda
     if (database) await cx.route('https://firestore.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: r.request().method() === 'GET' ? JSON.stringify(database) : '{}' }));
     // ora: il telefono crede che sia quel momento. tempo: le previsioni di quei giorni, uguali a tutte le ore
@@ -57,13 +59,16 @@ const server = http.createServer((q, r) => {
     if (feste) await cx.route('**/destinazione.json', async r => r.fulfill({ json: { ...JSON.parse(fs.readFileSync(path.join(radice, new URL(r.request().url()).pathname), 'utf8')), periods: feste } }));
     // booking: la riga di Booking.com in config.js come se fosse accesa, o con un numero (finto)
     if (booking) await cx.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(radice, 'config.js'), 'utf8') + `;Object.assign(PARTNER.booking, ${JSON.stringify(booking)});` }));
-    p.on('pageerror', e => errori.push(e.message));
+    p.on('pageerror', e => SAFARI && e.message === 'Context is stopped' || errori.push(e.message));   // il motore di Safari lo dice quando si lascia una pagina che sta ancora salvando le foto
     p.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_FAILED|ERR_INTERNET/.test(m.text()) && errori.push(m.text().slice(0, 200)));
     await p.addInitScript(o => { for (const k in o) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(o[k])); }, memoria);
-    await p.goto(U + indirizzo);
+    if (finto) await p.addInitScript(finto);   // un telefono che non sa fare qualcosa
+    await p.goto(base + indirizzo);
     return { p, errori, chiudi: () => cx.close() };
   }
   const largo = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+  // Prima di lasciare una pagina si aspetta che abbia finito di scaricare: il motore di Safari segna un errore per ogni file interrotto
+  const quieta = async p => { if (SAFARI) await p.waitForLoadState('networkidle'); };
   // Una pagina va bene se compare quello che deve esserci (aspetta), senza errori e senza uscire dai bordi
   const pagina = (nome, indirizzo, aspetta, { memoria, poi, ...altro } = {}) => async () => {
     if (process.argv[2] && !nome.includes(process.argv[2])) return;
@@ -199,7 +204,7 @@ const server = http.createServer((q, r) => {
     // e niente esce dal foglio, si tocca o ha parole rotte. Nel calendario: un evento per giorno con la sua data, righe di 75 byte al massimo
     pagina('PDF e calendario di un viaggio per destinazione', '?v=' + VIAGGI[0].id + '#programma', '[data-act="pdf"]', { async poi(p, visto) {
       for (const id of [...VIAGGI.map(v => v.id), `islanda.is-ring-road.${anno}-09-12.9-11-1-1-3-5`]) {
-        await p.goto(U + '?v=' + id + '#programma'); await p.locator('[data-act="pdf"]').waitFor();
+        await quieta(p); await p.goto(U + '?v=' + id + '#programma'); await p.locator('[data-act="pdf"]').waitFor();
         const [f] = await Promise.all([p.waitForEvent('download'), p.locator('[data-act="ics"]').first().click()]);
         const ics = fs.readFileSync(await f.path(), 'utf8'), righe = ics.split('\r\n'), intero = ics.replace(/\r\n /g, ''), date = await p.evaluate(() => window.TRIP.days.map(d => d.d.replace(/-/g, '')));
         const senza = date.filter((d, i) => !new RegExp(`-g${i}@viaggi\r\nDTSTAMP:.{16}\r\nDTSTART;VALUE=DATE:${d}\r\n`).test(intero)), lunghe = righe.filter(l => Buffer.byteLength(l) > 75);
@@ -334,6 +339,15 @@ const server = http.createServer((q, r) => {
       await sezioni(p, visto);
     } }),
     pagina('Privacy', '?privacy', 'main h2'),
+    // iPhone fermi a iOS 16 o prima: non conoscono light-dark() e loader.js riscrive i fogli di stile. Qui si finge uno di quelli: i colori devono essere gli stessi, chiari e scuri
+    ...['light', 'dark'].map(tema => pagina('I colori sugli iPhone vecchi, tema ' + (tema === 'dark' ? 'scuro' : 'chiaro'), '?v=' + VIAGGI[0].id + '#info', '#v-info .todo', { altro: { colorScheme: tema }, async poi(p, visto) {
+      const colori = q => q.evaluate(() => [...document.querySelectorAll('body, header, nav.tabs, nav.tabs a, #v-info .box, #v-info .btn, #v-info h2, .indice button, .sosbtn')].map(e => { const s = getComputedStyle(e); return [e.tagName, s.color, s.backgroundColor, s.borderTopColor].join(' '); }));
+      const vecchio = await apri('?v=' + VIAGGI[0].id + '#info', { altro: { colorScheme: tema }, finto: () => { const vero = CSS.supports.bind(CSS); CSS.supports = (...x) => !String(x.join()).includes('light-dark') && vero(...x); } });
+      try {
+        await vecchio.p.locator('#v-info .todo').first().waitFor(); await vecchio.p.waitForFunction(() => document.querySelectorAll('link[rel=stylesheet] + style').length === 2); await vecchio.p.waitForTimeout(400); await p.waitForTimeout(400);
+        const giusti = await colori(p), visti = await colori(vecchio.p), diversi = giusti.flatMap((g, i) => g === visti[i] ? [] : [[g, visti[i]]]); if (giusti.length < 20 || diversi.length) visto.diversi = [giusti.length, ...diversi.slice(0, 3)];
+      } finally { await vecchio.chiudi(); }
+    } })),
     pagina('Pagina di Daniele', '?daniele', 'main h2'),
     pagina('Link sbagliato', '?v=non-esiste', '.empty .btn'),
     ...VIAGGI.map(v => pagina('Viaggio ' + v.id, '?v=' + v.id, '#v-programma .acc', { poi: sezioni })),
@@ -376,7 +390,7 @@ const server = http.createServer((q, r) => {
       await muto(p); await p.locator('[data-act="condividi"]').first().click(); await p.waitForFunction(() => copiati.length === 1);
       await p.locator('.sosbtn').click(); await p.locator('[data-sos-loc]').click(); await p.waitForFunction(() => copiati.length === 2);
       const [a, b] = await p.evaluate(() => copiati); if (!a.endsWith('?v=' + CODICE) || !b.endsWith('?q=64.10000,-21.90000')) visto.copiati = [a, b];
-      await p.goto(U + '#scheda-is-ring-road'); await p.reload(); await p.locator('[data-manda]').waitFor(); await muto(p); await p.locator('[data-manda]').click(); await p.waitForFunction(() => copiati.length === 1);
+      await quieta(p); await p.goto(U + '#scheda-is-ring-road'); await quieta(p); await p.reload(); await p.locator('[data-manda]').waitFor(); await muto(p); await p.locator('[data-manda]').click(); await p.waitForFunction(() => copiati.length === 1);
       if (!/#apri-is-ring-road/.test((await p.evaluate(() => copiati))[0]) || await p.locator('[data-manda]').innerText() !== 'Link copiato') visto.proposta = await p.evaluate(() => copiati);
     } }),
     // Chi ha creato il viaggio ne cambia i dettagli: parte la prova con la chiave, insieme ai soli campi che si possono cambiare
@@ -557,18 +571,20 @@ const server = http.createServer((q, r) => {
       }
     }),
     async () => {   // la prima visita salva l'app: dopo, il viaggio si riapre senza rete
-      const { p, errori, chiudi } = await apri('?v=' + VIAGGI[0].id, { altro: { serviceWorkers: 'allow' } }), visto = {};
+      // Nel motore di Safari l'interruttore "senza rete" di Playwright non lascia ricaricare la pagina: lì si spegne il server (chiudendo solo le richieste la prova falliva una volta su cinque)
+      let giu = false; const solo = http.createServer((q, r) => server.emit('request', q, r)); await new Promise(fatto => solo.listen(0, '127.0.0.1', fatto));
+      const base = `http://127.0.0.1:${solo.address().port}/`, { p, errori, chiudi } = await apri('?v=' + VIAGGI[0].id, { altro: { serviceWorkers: 'allow' }, base }), visto = {};
       try {
         await p.locator('#v-programma .acc').first().waitFor();
         await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#rete', { hasText: 'Pronto senza rete' }).waitFor({ timeout: 25000 });
-        await p.context().setOffline(true); await p.reload(); await p.locator('nav.tabs a[href="#scopri"]').click();
+        if (SAFARI) { giu = true; errori.length = 0; solo.closeAllConnections(); await new Promise(fatto => solo.close(fatto)); } else await p.context().setOffline(true); await p.reload(); await p.locator('nav.tabs a[href="#scopri"]').click();
         const foto = p.locator('.scimg img'); await foto.first().waitFor(); const n = await foto.count();
         for (let i = 0; i < n; i++) { await foto.nth(i).scrollIntoViewIfNeeded(); await p.waitForFunction(i => document.querySelectorAll('.scimg img')[i].naturalWidth, i); }
-        await p.goto(U); await p.locator('.scelte button').first().waitFor();
+        await p.goto(base); await p.locator('.scelte button').first().waitFor();
       } catch (e) { visto.manca = e.message.split('\n')[0]; }
-      if (errori.length) visto.errori = errori;
+      const guai = errori.filter(x => !(giu && /Load failed|due to access control|Connection terminated|^\/127\.0\.0\.1:\d+\/\S+\.$/.test(x))); if (guai.length) visto.errori = guai;
       prova('Senza rete dopo la prima visita', !Object.keys(visto).length, visto);
-      await chiudi();
+      await chiudi(); if (!giu) solo.close();
     }
   ];
   await Promise.all([0, 1, 2].map(async () => { while (lavori.length) await lavori.shift()(); }));

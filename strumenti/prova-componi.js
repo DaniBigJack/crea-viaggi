@@ -444,6 +444,10 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   }
   prova('ogni funzione chiamata esiste nel suo file, o è del browser', !orfane.length, [...new Set(orfane)]);
 
+  // Safari prima di 16.4 (iPhone fermi a iOS 15 e primi 16) non apre nemmeno il file se un'espressione regolare "guarda indietro": l'app restava vuota (26 dicembre 2026)
+  const indietro = nostri.filter(f => /\(\?<[=!]/.test(testo(f).replace(/^\s*\/\/.*$/gm, '')));
+  prova('nessun file usa "(?<=" o "(?<!": sugli iPhone fermi a iOS 15 l\'app non si aprirebbe', !indietro.length, indietro);
+
   // Un aggiornamento si installa solo se arrivano tutti i file che le pagine caricano in fila: senza uno solo, il viaggio non si apre più
   const core = testo('strumenti/sw-modello.js').match(/const CORE = \[(.*?)\];/)[1], soloDaniele = ['daniele.js', 'privacy.js', 'trasloco.js'];   // trasloco.js serve una volta sola, a chi arriva dal vecchio indirizzo: se manca, l'app si apre lo stesso
   const caricati = [...new Set([...testo('loader.js').matchAll(/'([a-z-]+\.js)'/g)].map(m => m[1]))].filter(f => !soloDaniele.includes(f) && fs.existsSync(path.join(radice, f)));
