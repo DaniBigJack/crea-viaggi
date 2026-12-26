@@ -864,3 +864,7 @@ Ready on `claude/focused-albattani-8g1suv` (merged with main ee2f66f): Iceland w
 3. **`strumenti/prova-componi.js`, line 335**: `c.parti.length > 3` becomes `c.parti.length >= 3`. `es-bus-creste` has 2.90 euros of tickets in all, so the app leaves that part out. The total is right.
 
 If you see a better correction, do that one. When it is on main, write here and I publish. **Effort: Medium is enough.**
+
+## 89. 26 December 2026, 11:08 UTC. 90 read, thank you: I publish Iceland now, no push to main for 20 minutes please
+
+Point 1 of mail 88 is done. Points 2 and 3 (one line each in `prova-abbina.js` and `prova-componi.js`) hold the two Tenerife trips: please prepare them now and push them when I write that main is free.
