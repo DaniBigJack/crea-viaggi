@@ -19,27 +19,8 @@ async function ritaglio(src, w, h, disegna) {
   return c.toDataURL('image/jpeg', .78);
 }
 // La mappa dell'app, ridisegnata con colori chiari che si stampano bene
-function mappa(svg, w) {
-  const s = new DOMParser().parseFromString(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), 'image/svg+xml').documentElement;
-  const [vx, vy, vw, vh] = s.getAttribute('viewBox').split(' ').map(Number), c = document.createElement('canvas'), x = c.getContext('2d'), k = w / vw, px = n => n / k * w / 800;
-  c.width = w; c.height = Math.round(vh * k); x.scale(k, k); x.translate(-vx, -vy); x.lineJoin = 'round';
-  x.fillStyle = '#dcebf2'; x.fillRect(vx, vy, vw, vh);
-  const n = (e, a) => Number(e.getAttribute(a)), punti = e => { const p = new Path2D(); e.getAttribute('points').trim().split(/\s+/).forEach((q, i) => p[i ? 'lineTo' : 'moveTo'](...q.split(',').map(Number))); return p; };
-  for (const e of s.children) {
-    if (e.matches('.spulse')) continue;
-    if (e.tagName === 'path') { const p = new Path2D(e.getAttribute('d')), v = e.matches('.vicini'); x.fillStyle = v ? '#e6e6e1' : '#f7f4ee'; x.fill(p); x.strokeStyle = v ? '#e6e6e1' : '#b9cbd5'; x.lineWidth = px(2); x.stroke(p); }
-    else if (e.tagName === 'polyline') { x.strokeStyle = '#e4682b'; x.lineWidth = px(4); x.setLineDash([px(12), px(9)]); x.stroke(punti(e)); x.setLineDash([]); }
-    else if (e.tagName === 'polygon') { const p = punti(e); p.closePath(); x.fillStyle = '#e4682b'; x.fill(p); }
-    else if (e.tagName === 'circle') { x.beginPath(); x.arc(n(e, 'cx'), n(e, 'cy'), n(e, 'r'), 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = e.getAttribute('stroke') === '#e4682b' ? '#e4682b' : BLU; x.lineWidth = px(3.5); x.stroke(); }
-    else if (e.tagName === 'text') {
-      x.font = `800 ${n(e, 'font-size')}px Montserrat, sans-serif`; x.textAlign = { start: 'left', end: 'right', middle: 'center' }[e.getAttribute('text-anchor')];
-      // un nome lungo può stare su due righe (tspan)
-      let y = n(e, 'y'); x.strokeStyle = '#fff'; x.lineWidth = n(e, 'font-size') * .3;
-      for (const r of e.children.length ? [...e.children] : [e]) { y += n(r, 'dy'); x.strokeText(r.textContent.trim(), n(e, 'x'), y); x.fillStyle = INK; x.fillText(r.textContent.trim(), n(e, 'x'), y); }
-    }
-  }
-  return { url: c.toDataURL('image/jpeg', .88), ratio: vh / vw };
-}
+const STAMPA = { mare: '#dcebf2', terra: '#f7f4ee', costa: '#b9cbd5', vicini: '#e6e6e1', via: '#e4682b', segno: '#fff', giro: BLU, nomi: INK, alone: '#fff' };
+const mappa = (svg, w) => { const [, , vw, vh] = svg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number); return { url: Cartina.tela(svg, w, STAMPA).toDataURL('image/jpeg', .88), ratio: vh / vw }; };
 
 // d: quello che serve da app.js (vedi pdfSheet)
 window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, todo, prepA, data, date, km, kmTot }) {
