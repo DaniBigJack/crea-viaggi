@@ -1573,3 +1573,17 @@ Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2
 **Asks other files:** nothing any more: `ktb.gov.tr` and `muze.gov.tr` are in `official_domains`, and the prefix `tr-` is in `prova-voli`.
 
 **Next:** 1. read again the 13 sites, open now; 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. nothing for the neighbour countries on the map: the tool finds only sea in the frame.
+
+## Prices and hours checked again, 26 December 2026
+
+From a check of the app chat (mailbox 84). A selection, not every place.
+
+**Changed.** Bangkok: new period 1 to 5 February 2027 (royal cremation of Princess Bajrakitiyabha), only for who sleeps in Bangkok, and a warning on `th-grande-palazzo`. Turkey: tickets from 1 April 2027 (`tr-phaselis` and `tr-olympos` 11, `tr-xanthos`, `tr-letoon` and `tr-kayakoy` 5); in `tr-kekova` the castle is paid apart. Mexico: `mx-tulum` 13, 265 pesos in all; `mx-tulum-spiaggia` free. Japan: `jp-nijo` 12, 2,000 yen from 1 June 2027; `jp-himeji` has scaffolding until about the end of July 2027.
+
+**How sure.** Read by us: The Nation (Bangkok), the page of the boat to Kekova. Read through a web search: Nijo, Himeji (page of the city), Tulum, Phaselis, Olympos and Simena. Read only by the app chat, in a copy of the Ministry's list: Xanthos, Letoon, Kayaköy.
+
+**To read again**
+- **Middle of January 2027: is the Grand Palace closed at the beginning of February?** In December 2026 it was closed from 12 to 20 for the Queen Mother's cremation. If it is announced: `closed_dates` on `th-grande-palazzo`, and Wat Pho and Wat Arun too if they close.
+- January 2027: new INAH prices for all the ruins in Mexico with "(2026)" in the note.
+- Castle of Simena: two official lists disagree, 5 and 15 euros.
+- `nz-stelle`: the price, 129 or 139 NZ$. Not out yet: hours of `es-teleferico` for 2027, summer prices of Plitvice, 2027 season of Borgund and Loen.

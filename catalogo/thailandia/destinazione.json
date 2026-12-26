@@ -491,6 +491,21 @@
    "checked_at": "2026-12-25"
   },
   {
+   "name": "Cerimonie reali a Bangkok",
+   "from": "2027-02-01",
+   "to": "2027-02-05",
+   "bases": [
+    "bangkok"
+   ],
+   "before": "Da domani ci sono cerimonie reali: stasera si guarda su royalgrandpalace.th se il Grande Palazzo è aperto.",
+   "text": "È la cremazione della principessa Bajrakitiyabha, al Grande Palazzo e nella piazza Sanam Luang: il giorno più importante è il 2 febbraio. Una chiusura del palazzo non è ancora annunciata, ma a dicembre, per una cerimonia uguale, è rimasto chiuso dal 12 al 20. Strade e barche lì vicino possono cambiare. Chi può, sceglie altri giorni per visitarlo.",
+   "sources": [
+    "https://www.nationthailand.com/news/general/40074867",
+    "https://asianews.network/bangkoks-grand-palace-and-wat-phra-kaew-to-close-from-december-12-20-for-royal-cremation/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
    "name": "Makha Bucha",
    "from": "2027-02-20",
    "to": "2027-02-22",

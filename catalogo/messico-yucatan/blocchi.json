@@ -1033,8 +1033,8 @@
    "duration_h": 2,
    "difficulty": 1,
    "wild": 1,
-   "cost_eur": null,
-   "cost_note": "Le fonti non sono d'accordo: servono il biglietto dell'INAH e quello dell'area protetta. Il prezzo va controllato prima di andare.",
+   "cost_eur": 13,
+   "cost_note": "265 pesos in tutto per gli stranieri da luglio 2026, circa 13 €: 100 per il Parque del Jaguar, 65 per il parco nazionale e 100 per le rovine. Nel 2027 la parte delle rovine può salire un po'.",
    "optional": false,
    "weather": false,
    "open": [
@@ -1047,13 +1047,8 @@
    "art": "tulum",
    "photo": "tulum",
    "level": "researched",
-   "sources": [
-    "https://www.inah.gob.mx/zonas/99-zona-arqueologica-de-tulum",
-    "https://www.yucatan.com.mx/mexico/2026/08/04/zona-arqueologica-de-tulum-tendra-nuevo-precio-de-entrada-estas-son-las-tarifas-2026.html",
-    "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=169",
-    "https://en.wikivoyage.org/wiki/Tulum"
-   ],
-   "checked_at": "2026-12-24"
+   "sources": ["https://www.inah.gob.mx/zonas/99-zona-arqueologica-de-tulum", "https://www.yucatan.com.mx/mexico/2026/08/04/zona-arqueologica-de-tulum-tendra-nuevo-precio-de-entrada-estas-son-las-tarifas-2026.html", "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=169", "https://en.wikivoyage.org/wiki/Tulum", "https://sidof.segob.gob.mx/notas/docFuente/5793917", "https://www.ejecentral.com.mx/nuestro-eje/plan-tulum-renace-entrada-gratis-al-parque-del-jaguar-y-nuevas-tarifas-para-la-zona-arqueologica?p=62"],
+   "checked_at": "2026-12-26"
   },
   {
    "id": "mx-tulum-spiaggia",
@@ -1076,8 +1071,8 @@
    "duration_h": 2,
    "difficulty": 1,
    "wild": 1,
-   "cost_eur": null,
-   "cost_note": "La spiaggia è dentro il Parque del Jaguar: l'ingresso può essere a pagamento, il prezzo va controllato.",
+   "cost_eur": 0,
+   "cost_note": "Da luglio 2026 il Parque del Jaguar e le sue spiagge pubbliche sono gratis per chi non entra nelle rovine o nell'area protetta.",
    "optional": true,
    "alternative": "Un cenote vicino al paese, dove le alghe non arrivano.",
    "weather": true,
@@ -1090,12 +1085,8 @@
    "art": "tulum",
    "photo": "tulum-spiaggia",
    "level": "researched",
-   "sources": [
-    "https://en.wikivoyage.org/wiki/Tulum",
-    "https://caribemexicano.travel/destinos/tulum",
-    "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=169"
-   ],
-   "checked_at": "2026-12-24"
+   "sources": ["https://en.wikivoyage.org/wiki/Tulum", "https://caribemexicano.travel/destinos/tulum", "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=169", "https://www.ejecentral.com.mx/nuestro-eje/plan-tulum-renace-entrada-gratis-al-parque-del-jaguar-y-nuevas-tarifas-para-la-zona-arqueologica?p=62"],
+   "checked_at": "2026-12-26"
   },
   {
    "id": "mx-coba",
