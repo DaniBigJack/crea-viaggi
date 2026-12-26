@@ -208,6 +208,12 @@ const min = O.min, due = n => String(n).padStart(2, '0');
     for (const [m, n] of coppie) { const r = O.adatta(x, { arrivo: quando(x.start, m), rientro: quando(O.piu(x.start, x.days.length - 1), n) }); if (!r.ok || r.perse.some(b => !q.fuori.has(b) || !b.optional)) no.push(`${x.start} ${O.ora(m)} e ${O.ora(n)}: ${r.ok ? r.perse.map(b => b.id) : r.perche}`); }
     return { no, coppie: coppie.length };
   };
+  // Quando un viaggio non funziona l'app dice con quali ore funzionerebbe. Quelle ore si cercano per la via breve (chiede, in risolvi): provate una per una devono andare bene davvero
+  { const M = [], q = m => O.ora(m); let quante = 0, rifiuti = 0;
+    for (const id in tutti) { if (process.argv[2] && !new RegExp(process.argv[2]).test(id)) continue; const x = caso(id, tutti[id].route.months.at(-1), 9); if (!x) continue;
+      const r = O.adatta(x, voli(x, '02:30', '05:00')); if (r.ok || !r.orari) continue; rifiuti++;
+      for (const [dove, L] of Object.entries(r.orari)) for (const [a, z] of L || []) for (const m of new Set([a, a + Math.floor((z - a) / 60) * 30, z])) { quante++; const y = O.adatta(x, dove === 'arrivo' ? voli(x, q(m), '05:00') : voli(x, '02:30', q(m))); if (!y.ok) M.push(`${id} ${dove} ${q(m)}: ${y.perche}`); } }
+    prova(`le ore proposte al posto di quelle che non vanno funzionano (${quante} ore, ${rifiuti} viaggi)`, !M.length, M.slice(0, 5)); }
   let consigli = 0; const falsi = [];
   for (const id in tutti) { if (process.argv[2] && !new RegExp(process.argv[2]).test(id)) continue; const M = tutti[id].route.months; for (const mese of new Set([M[0], M[M.length >> 1]])) { const x = caso(id, mese, 3 + mese % 7), c = x && intere(x); if (c?.coppie) { consigli++; falsi.push(...c.no.map(g => id + ' ' + g)); } } }
   prova(`il consiglio sulle ore vale per i due voli insieme: ${consigli} consigli`, (consigli || process.argv[2]) && !falsi.length, [falsi.length, ...falsi.slice(0, 5)]);
