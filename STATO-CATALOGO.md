@@ -1599,13 +1599,13 @@ Two keys that the app already read are now in `FORMATO.md` ("An hour that change
 
 | Place | Before | Now |
 |---|---|---|
-| `tr-yanartas` | 19:30 always | when it is dark, not before 19:30: 21:30 in the middle of June, 19:30 at the end of October |
+| `tr-yanartas` | 19:30 always | when it is dark: 21:30 in the middle of June, 19:05 at the end of October |
 | `es-stelle` | 21:30 always | when it is dark: 19:10 in December, 22:10 in June |
 | `fi-lago-inari` | 20:30 always | when it is dark, not before 20:30: the same until the middle of March, 22:35 on 31 March |
 
 **How sure**
 - `es-stelle`: the page of the organiser, read again on 26 December 2026, says that the start changes during the year with the sunset. It gives no list of hours. So ours is an estimate, and the warning sends to the ticket.
-- `tr-yanartas`: the 19:30 is ours, from before: it leaves the October trips as they were. No source gives an hour.
+- `tr-yanartas`: the old 19:30 had no source, so the hour is only the one of the dark. **For the app chat:** with `"at": "19:30"` the app is right but `prova-voli.js` says "in albergo alle 23:08" on `tr-cirali-e-antalya`: `finiva()` in `controlla()` reads the written hour, not the one of the dark. With `O.nelGiorno(v, oggi, D)` there, for `open` `"dark"`, it passes (tried on a copy). It will be needed for the next place with `dark` and an `at`.
 - Trains Bangkok to Ayutthaya after 14 March 2027: still not read, and their warning says so.
 - Windows PowerShell 5.1 itself was not tried: only its time zone names, in PowerShell 7.
 
