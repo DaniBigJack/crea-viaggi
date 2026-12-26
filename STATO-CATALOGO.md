@@ -1695,11 +1695,16 @@ Two keys that the app already read are now in `FORMATO.md` ("An hour that change
 
 **Closed to this network, not got around:** wikipedia.org, wowbrasov.com, bran-castle.com, peles.ro, bilete.peles.ro, bisericaneagra.ro, telecabina-tampa.ro, cfrcalatori.ro, mersultrenurilor.infofer.ro, autogari.ro, transbus.autogari.ro, ratbv.ro, tursib.ro, brasovairport.ro, sibiuairport.ro, muzeulastra.ro, brukenthalmuseum.ro, turism.sibiu.ro, sibiu-turism.ro, sibiu.ro, primariasighisoara.ro, exploresighisoara.ro, romaniatourism.com, stavropoleos.ro, salutbucuresti.ro, carta.ro, cursbnr.ro, sibiuindependent.ro (new train hours of Sibiu), orartren.ro, travelreview.ro. The `web-fetch` agent has the same limits: 17 of these pages tried on 26 December 2026, none opened.
 
-## The Nile valley without a car (`egitto-nilo`): branch `claude/egitto-nilo`, NOT ready, only the photos are missing
+## The Nile valley without a car (`egitto-nilo`): branch `claude/egitto-nilo`, NOT ready, 11 photos are missing
 
-26 December 2026. **20 places, 2 drafts, 8 rides, 2 routes, one variant, map with the river, driving times, 14 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (20 chapters), games.** It is not in `indice.json`, so nobody sees it: `foto.json` is empty and `img/` has no pictures.
+26 December 2026. **20 places, 2 drafts, 8 rides, 2 routes, one variant, map with the river, driving times, 14 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (20 chapters), games.** It is not in `indice.json`, so nobody sees it.
 
-**What is missing: 20 photos,** one for each place in `blocchi.json`, named like the `photo` key. Unsplash pages refuse `curl`, and Flickr's robots.txt shuts out generic programs but allows Claude's web reader. In this chat that reader is a helper agent, and the permission check refused it: the owner has to allow it. After the photos: `foto-leggere.py`, id in `indice.json`, `build.ps1`, tests. Nothing else is needed.
+**What is missing: 11 photos.** Nine are in, from Unsplash, licence read on each photo's own page, every picture looked at: Karnak, Hatshepsut, Valley of the Kings, Medinet Habu, Colossi, Luxor riverfront, Edfu, Philae, felucca. Still without: `tempio-luxor`, `museo-luxor`, `deir-el-medina`, `ramesseum`, `kom-ombo`, `obelisco`, `museo-nubiano`, `elefantina`, `giardino`, `tombe-nobili`, `suk-assuan`. After them: `foto-leggere.py`, id in `indice.json`, `build.ps1`, tests.
+- **Flickr's pages open with the web reader, its image server does not:** live.staticflickr.com answers "CIDR range blocked" to this machine. We do not go around that.
+- Flickr photos with a good licence, read on their pages on 26 December 2026, **pictures not seen yet**: Luxor temple at night, Ron Frazier 54161867227 (CC BY 2.0); its sphinxes, Dennis Jarvis 2217358586 (BY-SA 2.0); Luxor museum, Sobek, Ruediger Stehn 28062406630 (BY-SA 2.0); Deir el-Medina, Hebert and Thibault 49992180953 (BY-SA 2.0); Kom Ombo, isawnyu 5885590461 (BY 2.0) and Luigi Rosa 53613144357 (BY-SA 2.0); obelisk, Dan Lundberg 6379758875 (BY-SA 2.0); Nubian museum, Horus3 4626956107 (BY-SA 2.0); Elephantine, Fabio Achilli 52623737631 (BY 2.0); garden, Warren LeMay 48025601892 (CC0); Aswan market, cattan2011 39812795603 (BY 2.0).
+- No free photo found yet: Ramesseum, nobles' tombs of Aswan. On Unsplash no photo of the other places was found by web search.
+- Not free (NC or all rights reserved), do not open again: manna4u, eliasroviello, amthomson, chrisjohnbeckett 4665444279, travelphotos 9640410, kristi_decourcy 53459554603, troels 1127321149, gballardice.
+- Wikimedia (commons and upload) is closed by this environment's network: opening it would probably settle all 11.
 
 | Route | Days | Months | Two people, a day each | One alone |
 |---|---|---|---|---|
