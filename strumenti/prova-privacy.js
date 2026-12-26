@@ -16,7 +16,8 @@ const valore = v => typeof v === 'number' ? { integerValue: String(v) } : v inst
 const V = { dest: 'islanda', route: 'is-ring-road', start: '2027-07-03', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 }, persone: 3, citta: 'roma', voli: { arrivo: '2027-07-03T10:07', rientro: '2027-07-13T18:03' } };
 const MIO = { id: CODICE, nome: 'Ring Road', v: V }, LISTA = 'crea-viaggi:viaggi', DEL = `trip:${CODICE}:`;
 const ALLOGGI = { '2027-07-04': { id: '2027-07-04', nome: 'Segreto Hotel', indirizzo: 'Via Segreta 1, Stykkisholmur', codice: 'Segreto77', dove: 'Búðardalur', da: '2027-07-04', a: '2027-07-05' } }, NOTE = { n1: { id: 'n1', testo: 'Segreta cena\nalle 20:30', d: '2027-07-04', t: 'Snæfellsnes, fino al Kirkjufell' } };
-const SCRITTI = { [LISTA]: [MIO], [DEL + 'alloggi']: ALLOGGI, [DEL + 'note']: NOTE, [DEL + 'timbri']: { x: { id: 'x', t: 1 } } };
+const NOMI = { 'p-segreta': { id: 'p-segreta', n: 'Segreta', r: 0 }, 'p-segretino': { id: 'p-segretino', n: 'Segretino', r: 0 } }, SPESE = { '1mjabcdef00': { id: '1mjabcdef00', r: 0, c: 4242, da: 'p-segreta', per: ['p-segreta', 'p-segretino'], d: '2027-07-04', t: 'Segreta benzina' } };
+const SCRITTI = { [LISTA]: [MIO], [DEL + 'alloggi']: ALLOGGI, [DEL + 'note']: NOTE, [DEL + 'spese']: SPESE, [DEL + 'gruppo']: NOMI, [DEL + 'ui:io']: 'p-segreta', [DEL + 'timbri']: { x: { id: 'x', t: 1 } } };
 
 const chiesti = [];   // quello che arriva al nostro sito
 const server = http.createServer((q, r) => {
@@ -72,28 +73,29 @@ const server = http.createServer((q, r) => {
     // Ogni pulsante che manda qualcosa
     const mandati = async () => p.evaluate(() => mandati.splice(0)), foglio = async a => { await tocca(p, a); await p.locator('.sheet [type=submit]').click(); };
     await tocca(p, 'condividi'); await tocca(p, 'todo-manda'); const senza = await mandati();
-    await foglio('alloggio-manda'); const [alloggi] = await mandati(); await foglio('nota-manda'); const [nota] = await mandati();
+    await foglio('alloggio-manda'); const [alloggi] = await mandati(); await foglio('nota-manda'); const [nota] = await mandati(); await tocca(p, 'spese-manda'); const [conti] = await mandati();
     await tocca(p, 'alloggio-manda'); await p.locator('#am-codici').uncheck(); await p.locator('.sheet [type=submit]').click(); const [zitto] = await mandati(), dentro = t => Buffer.from(t.match(/#\w+=([\w-]*)f$/)[1], 'base64url').toString();
     prova('Il link del viaggio e le cose da fare non dicono né note né alloggi', senza.length === 2 && senza.every(t => t.includes('?v=' + CODICE) && !SEGRETI.test(t)), senza);
     prova('Gli alloggi e la nota partono con «Manda», ognuno per sé', /Segreto Hotel/.test(alloggi) && /Segreto77/.test(dentro(alloggi)) && !/cena/.test(alloggi + dentro(alloggi)) && /Segreta cena/.test(nota) && !/Hotel/.test(nota + dentro(nota)), [alloggi, nota]);
+    prova('  e le spese pure, con i nomi e il link: niente note o alloggi', /Segretino dà 21,21 € a Segreta/.test(conti) && /Segreta benzina/.test(dentro(conti)) && !/Hotel|cena/.test(conti + dentro(conti)) && ![...senza, alloggi, nota].some(t => /benzina|Segretino/.test(t + (t.includes('#') ? dentro(t) : ''))), conti);
     prova('  senza la spunta il codice della prenotazione non c\'è, nemmeno dentro il link', /Segreto Hotel/.test(zitto) && !/Segreto77/.test(zitto + dentro(zitto)), zitto);
-    prova('  e nessun messaggio porta la chiave o i pezzi delle chat', ![...senza, alloggi, nota, zitto].some(t => t.includes(CHIAVE) || t.includes(FBCLID)), senza);
+    prova('  e nessun messaggio porta la chiave o i pezzi delle chat', ![...senza, alloggi, nota, conti, zitto].some(t => t.includes(CHIAVE) || t.includes(FBCLID)), senza);
     await p.locator('header .sosbtn').click(); await p.locator('[data-sos-loc]').click(); await p.waitForFunction(() => mandati.length); const [sos] = await mandati(), porta = await p.locator('.sos-sheet a[href^="http"]').getAttribute('href'); link.push(porta);
     prova('SOS manda solo la posizione', /^La mia posizione: https:\/\/maps\.google\.com\/\?q=41\.90000,12\.50000$/.test(sos), sos);
     await p.reload(); await p.locator('#acc .acc').first().waitFor();
     const [ics] = await Promise.all([p.waitForEvent('download'), tocca(p, 'ics')]), calendario = fs.readFileSync(await ics.path(), 'utf8').replace(/\r\n /g, '');
-    prova('Il calendario non dice note, alloggi, codice o link del viaggio', /BEGIN:VEVENT/.test(calendario) && !SEGRETI.test(calendario) && !calendario.includes(CODICE) && !/http/.test(calendario));
+    prova('Il calendario non dice note, alloggi, spese, codice o link del viaggio', /BEGIN:VEVENT/.test(calendario) && !SEGRETI.test(calendario) && !calendario.includes(CODICE) && !/http/.test(calendario));
     prova('  ma gli orari dei voli sì, e la pagina della privacy lo dice', voliIn(calendario), calendario.slice(0, 300));
     // Tutto quello che si scrive nel PDF passa da qui
     await p.addScriptTag({ url: 'vendor/jspdf-4.2.1/jspdf.umd.min.js' });
     await p.evaluate(() => { const J = jspdf.jsPDF; window.scritto = []; jspdf.jsPDF = function (o) { const d = new J(o); for (const f of ['text', 'link', 'textWithLink']) { const fai = d[f]?.bind(d); if (fai) d[f] = (...x) => { scritto.push(JSON.stringify(x)); return fai(...x); }; } return d; }; });
     await tocca(p, 'pdf'); await p.locator('a[download$=".pdf"]').waitFor({ timeout: 60000 }); const pdf = (await p.evaluate(() => scritto)).join('\n');
-    prova('Il PDF ha il link del viaggio, senza chiave, note o alloggi', pdf.includes('?v=' + CODICE) && !SEGRETI.test(pdf) && !pdf.includes(CHIAVE) && !pdf.includes(FBCLID), pdf.length);
+    prova('Il PDF ha il link del viaggio, senza chiave, note, alloggi o spese', pdf.includes('?v=' + CODICE) && !SEGRETI.test(pdf) && !pdf.includes(CHIAVE) && !pdf.includes(FBCLID), pdf.length);
     prova('  e gli orari dei voli, in quanti sono e da dove partono: anche questo la pagina lo dice', voliIn(pdf) && /persone, partenza da/.test(pdf), pdf.slice(0, 300));
 
     // Che cosa è uscito da solo
     const fuori = usciti.filter(x => SEGRETI.test(x.url + x.corpo + x.da)), altri = [...new Set(usciti.map(x => x.host))].filter(h => !SERVIZI[h]);
-    prova('Note e alloggi non sono andati da nessuna parte da soli', usciti.length > 5 && !fuori.length, fuori);
+    prova('Note, alloggi e spese non sono andati da nessuna parte da soli', usciti.length > 5 && !fuori.length, fuori);
     prova('  si sono chiamati solo i servizi scritti nella pagina della privacy', !altri.length && ['firestore.googleapis.com', 'api.met.no', 'tiles.openfreemap.org'].every(h => usciti.some(x => x.host === h)), altri);
     const codice = usciti.filter(x => x.host !== 'firestore.googleapis.com' && (x.url + x.corpo + x.da).includes(CODICE));
     prova('  il codice del viaggio lo riceve solo il database', !codice.length, codice);
@@ -124,8 +126,8 @@ const server = http.createServer((q, r) => {
     const T = tardi ? 'Cancellato mentre lo si guarda' : 'Cancellato da chi l\'ha creato', { p, errori, db, resta, chiudi } = await telefono(SCRITTI);
     db.viaggio = VIA; let rispondi; if (tardi) db.attesa = new Promise(ok => { rispondi = ok; });
     await p.goto(U + '?v=' + CODICE); if (tardi) { await p.locator('#acc .acc').first().waitFor(); rispondi(); }
-    const box = p.locator('.rimasti'); await box.waitFor(); const t = await box.innerText(), visto = await resta(), x = JSON.parse(visto[LISTA])[0];
-    prova(`${T}: gli alloggi e le note di questo telefono si leggono ancora`, t === 'Segreto Hotel\nBúðardalur, dal 4 luglio al 5 luglio\nVia Segreta 1, Stykkisholmur\nCodice: Segreto77\n\nNota per il 4 luglio\nSegreta cena\nalle 20:30' || t.replace(/\n+/g, '\n') === 'Segreto Hotel\nBúðardalur, dal 4 luglio al 5 luglio\nVia Segreta 1, Stykkisholmur\nCodice: Segreto77\nNota per il 4 luglio\nSegreta cena\nalle 20:30', t);
+    const box = p.locator('.rimasti'); await box.waitFor(); const CONTI = '\n\nLe spese in comune\n42,42 € in tutto\nSegretino dà 21,21 € a Segreta\n\nSegreta benzina\n42,42 €, il 4 luglio\nHa pagato Segreta, per Segreta e Segretino', t = (await box.innerText()).replace(/\u00a0/g, ' '), visto = await resta(), x = JSON.parse(visto[LISTA])[0];
+    prova(`${T}: gli alloggi, le note e i conti di questo telefono si leggono ancora`, t === 'Segreto Hotel\nBúðardalur, dal 4 luglio al 5 luglio\nVia Segreta 1, Stykkisholmur\nCodice: Segreto77\n\nNota per il 4 luglio\nSegreta cena\nalle 20:30' + CONTI || t.replace(/\n+/g, '\n') === 'Segreto Hotel\nBúðardalur, dal 4 luglio al 5 luglio\nVia Segreta 1, Stykkisholmur\nCodice: Segreto77\nNota per il 4 luglio\nSegreta cena\nalle 20:30' + CONTI.replace(/\n+/g, '\n'), t.replace(/\u00a0/g, ' '));
     prova('  del viaggio restano solo il nome e la data, per ritrovarli', x?.finito && !x.v.voli && !x.v.persone && !x.v.citta && !visto.copie && !visto[DEL + 'timbri'], visto);
     prova('  e non si vedono pulsanti che non rispondono', !await p.locator('nav.tabs, .sosbtn, .temabtn').filter({ visible: true }).count());
     // Si ritrova dall'elenco, e senza chiedere niente al database

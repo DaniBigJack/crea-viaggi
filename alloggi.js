@@ -29,13 +29,13 @@
     return [t, ...[posto, paese].filter(p => p && !t.toLowerCase().includes(p.toLowerCase()))].join(', ');
   }
 
-  // Per chi parte con noi: gli alloggi scelti (e le note, note.js) vanno nel link del viaggio, dopo #alloggi= o #note=. Quello che sta dopo # il browser non lo manda a nessun sito: lo legge solo il telefono di chi apre il link.
+  // Per chi parte con noi: gli alloggi scelti (e le note, note.js) vanno nel link del viaggio, dopo #alloggi= o #note=, e le spese (spese.js) dopo #spese=. Quello che sta dopo # il browser non lo manda a nessun sito: lo legge solo il telefono di chi apre il link.
   // In fondo c'è sempre una f: un trattino alla fine le chat lo lasciano fuori dal link, e un link tagliato si riconosce
   const impacca = L => btoa(Array.from(new TextEncoder().encode(JSON.stringify(L)), n => String.fromCharCode(n)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') + 'f';
   // Da un link, o da tutto il messaggio: le righe, come sono scritte. null = dopo # non c'è questo nome. [] = c'era, ma il link non è intero. Un link può averlo scritto chiunque: chi chiama prende solo quello che ha la forma giusta, e non salva niente senza chiederlo
-  function spacchetta(testo, nome) {
+  function spacchetta(testo, nome, quante = 40) {
     const [, s] = String(testo).match(new RegExp(`#${nome}=([\\w-]*)`)) || []; if (s == null) return null; if (!/f$/.test(s) || s.length > 20000) return [];
-    try { return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(s.slice(0, -1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))).slice(0, 40).filter(Array.isArray); } catch (e) { return []; }
+    try { return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(s.slice(0, -1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))).slice(0, quante).filter(Array.isArray); } catch (e) { return []; }
   }
   const eData = d => /^20\d\d-\d\d-\d\d$/.test(d) && !isNaN(Date.parse(d));
   const CAMPI = ['dove', 'da', 'a', 'nome', 'indirizzo', 'codice'], nelLink = L => impacca(L.map(x => CAMPI.map(k => x[k] || '')));

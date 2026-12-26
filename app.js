@@ -84,7 +84,7 @@ const layer = $('#layer');
 // Per la tastiera e per chi ascolta: ridisegnando la pagina il pulsante appena usato rinasce, e si resta su quello
 const stesso = e => !e || e === document.body ? null : e.isConnected ? e : [...(layer.lastElementChild || document).querySelectorAll(e.tagName + [...e.attributes].filter(a => /^(data-|id$)/.test(a.name)).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join(''))].find(x => x.getClientRects().length);
 // Anche i riquadri che si aprono (il costo, il piano B…) restano aperti: se si richiudono, la pagina salta
-const riquadro = d => (d.id || d.dataset.pb || '') + d.querySelector('summary')?.textContent;
+const riquadro = d => d.id || (d.dataset.pb || '') + d.querySelector('summary')?.textContent;   // il titolo può cambiare: chi ha un nome si riconosce da quello
 const resta = fai => {
   const a = document.activeElement, sez = '#v-' + curView + ' details', aperti = new Set([...document.querySelectorAll(sez + '[open]')].map(riquadro)); fai();
   if (aperti.size) document.querySelectorAll(sez).forEach(d => { if (aperti.has(riquadro(d))) d.open = true; });
@@ -381,11 +381,11 @@ function riceviAlloggi(L, fine) {
     }
   });
 }
-// Il link può arrivare con il viaggio chiuso o già aperto. Alloggi e note escono dall'indirizzo quando si è deciso, non prima: se intanto la pagina riparte, il foglio torna
+// Il link può arrivare con il viaggio chiuso o già aperto. Alloggi, note e spese escono dall'indirizzo quando si è deciso, non prima: se intanto la pagina riparte, il foglio torna
 function arrivati() {
-  const A = Alloggi.dalLink(location.hash), N = Note.dalLink(location.hash); if (!A && !N) return;
+  const A = Alloggi.dalLink(location.hash), N = Note.dalLink(location.hash), S = Spese.dalLink(location.hash); if (!A && !N && !S) return;
   const fine = () => history.replaceState(null, '', location.pathname + location.search);
-  if (!T.creato) fine(); else if (A) riceviAlloggi(A, fine); else riceviNote(N, fine);
+  if (!T.creato) fine(); else if (A) riceviAlloggi(A, fine); else if (N) riceviNote(N, fine); else riceviSpese(S, fine);
 }
 // ——— le note di chi parte (note.js): solo su questo telefono, come gli alloggi. Nel viaggio d'esempio non ci sono ———
 const note = () => T.creato ? Note.abbina(DAYS, Store.all('note')) : { giorni: DAYS.map(() => []), restano: [] }, noteDi = i => note().giorni[i];
@@ -456,10 +456,165 @@ function riceviNote(L, fine) {
     }
   });
 }
-// Il messaggio intero incollato in un modulo, degli alloggi o delle note: si riconosce dal link
+// ——— le spese in comune (spese.js): solo su questo telefono, come le note. Ognuno scrive le sue, e con «Manda» i conti si uniscono ———
+// io: chi usa questo telefono, tra le persone del gruppo. In testa all'elenco
+const io = () => ls('io'), spese = () => T.creato ? Store.all('spese') : [], nomeDi = k => Store.get('gruppo', k)?.n || '?';
+const persone = () => { const usate = new Set(Spese.vive(spese()).flatMap(x => [x.da, ...x.per])); return Store.all('gruppo').filter(p => !p.via || usate.has(p.id)).sort((a, b) => (b.id === io()) - (a.id === io())); };
+const speseSue = k => Spese.vive(spese()).filter(x => x.da === k || x.per.includes(k));
+const frase = t => esc(t).replace(/[\d.]+,\d\d\u00a0€/g, '<b>$&</b>');
+// Da soli non c'è niente da dividere
+const siDivide = () => T.creato && (Viaggi.mio(T.id)?.v?.persone !== 1 || persone().length > 0);
+// Quelle scritte o cambiate qui, che gli altri non hanno ancora: si dice, se no i conti sui telefoni restano diversi
+const daMandare = () => (ls('spese-nuove') || []).filter(k => Store.get('spese', k));
+const scriviSpesa = x => { ls('spese-nuove', [...new Set([...daMandare(), x.id])]); Store.put('spese', x.id, x); };
+const spesaIcona = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>';
+const nuovaSpesaHTML = () => siDivide() && today() >= T.start ? `<button class="lnk scrivi" type="button" data-act="spesa">${spesaIcona}Aggiungi una spesa in comune</button>` : '';
+const spesaHTML = x => {
+  const P = persone().map(p => p.id), estera = x.o ? ` (${Spese.altri(x.o, x.v === VAL ? T.valuta.simbolo : x.v)})` : '';
+  return `<li><div><b>${esc(x.pari ? Spese.ridati(x, nomeDi, io()) : x.t || 'Spesa')}</b><small>${esc(x.pari ? fmtS(x.d) : `${fmtS(x.d)}. ${Spese.chiPaga(x, nomeDi, io(), P)}${estera}`)}</small></div><span><b>${Spese.soldi(x.c)}</b>${x.pari ? `<button class="lnk" type="button" data-act="spesa-via" data-k="${x.id}" aria-label="Togli: ${esc(Spese.ridati(x, nomeDi, io()))}">Togli</button>` : `<button class="lnk" type="button" data-act="spesa" data-k="${x.id}" aria-label="Modifica la spesa: ${esc(x.t || 'Spesa')}">Modifica</button>`}</span></li>`;
+};
+function speseHTML() {
+  if (!siDivide()) return '';
+  const P = persone(), L = Spese.vive(spese()).sort((a, b) => b.d < a.d ? -1 : b.d > a.d ? 1 : b.id < a.id ? -1 : 1), testa = '<h2 data-s="Spese">Spese in comune</h2>';
+  if (P.length < 2) return `${testa}<div class="box spese"><p>Chi paga la cena, chi la benzina: scrivetelo qui, e l'app dice chi deve dare quanto a chi.</p><button class="btn sec" type="button" data-act="spese-chi">Comincia</button></div>`;
+  const { tot, di } = Spese.conti(L), R = Spese.pareggia(di), n = daMandare().length, mia = di[io()]?.parte;
+  return `${testa}<div class="box spese">${R.length ? `<ul class="dare">${R.map(r => `<li><span>${frase(Spese.daDare(r, nomeDi, io()))}</span><button class="lnk" type="button" data-act="spesa-pari" data-k="${r.join(' ')}" aria-label="Segna come pagato: ${esc(Spese.daDare(r, nomeDi, io()))}">Segna come pagato</button></li>`).join('')}</ul>` : `<p><b>${L.length ? 'Siete pari' : 'Ancora nessuna spesa'}</b></p>`}
+  ${tot ? `<p class="small mute">${frase(`Avete speso ${Spese.soldi(tot)} in tutto.${mia ? ` La tua parte è ${Spese.soldi(mia)}.` : ''}`)}</p>` : ''}
+  <div class="row"><button class="btn" type="button" data-act="spesa">Aggiungi una spesa</button><button class="btn sec" type="button" data-act="spese-manda">Manda agli altri</button></div>
+  <p class="small mute">${n ? `<b>${n === 1 ? 'Una novità' : n + ' novità'} da mandare.</b> ` : ''}Ognuno scrive le sue sul suo telefono. Chi apre il messaggio le aggiunge alle proprie, e i conti diventano uguali.</p></div>
+  ${L.length ? `<details class="road" id="spese-tutte"><summary><span><b>Tutte le spese</b><small>${L.length === 1 ? 'Per ora una sola' : `Sono ${L.length}`}. Qui si cambiano e si tolgono</small></span></summary><div class="rbody"><ul class="spesa">${L.map(spesaHTML).join('')}</ul></div></details>` : ''}
+  ${tot ? `<details class="road" id="spese-chi"><summary><span><b>Quanto ha pagato ognuno</b><small>E quanto era la sua parte</small></span></summary><div class="rbody"><ul class="spesa">${P.map(p => `<li><div><b>${esc(p.id === io() ? 'Tu' : p.n)}</b><small>La ${p.id === io() ? 'tua' : 'sua'} parte: ${Spese.soldi(di[p.id]?.parte || 0)}</small></div><span><b>${Spese.soldi(di[p.id]?.pagato || 0)}</b></span></li>`).join('')}</ul></div></details>` : ''}
+  <button class="lnk scrivi" type="button" data-act="spese-chi">Cambia le persone: ${esc(Spese.insieme(P.map(p => p.id === io() ? 'tu' : p.n)))}</button>`;
+}
+const speseVai = () => setTimeout(() => { const h = $('#v-info [data-s="Spese"]'); if (!h) return; h.scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(h); }, 60);
+const chiSei = (P, id) => `<label for="${id}">Tu chi sei?</label><select id="${id}" name="io"><option value="">Scegli il tuo nome</option>${P.map(p => `<option value="${esc(p.id)}">${esc(p.n)}</option>`).join('')}</select>`;
+// Un altro nome è un'altra persona (Spese.chiave): le sue spese la seguono, e gli altri telefoni la cambiano quando i conti arrivano. nomi: [[persona, nome nuovo]…], tutti insieme: due nomi si possono anche scambiare
+function rinomina(nomi) {
+  const M = new Map(nomi.map(([p, n]) => [p.id, Spese.chiave(n)])), dove = k => M.get(k) || k, prima = new Map(Store.all('gruppo').map(p => [p.id, p])), arrivi = new Set(M.values());
+  for (const x of Spese.vive(spese())) { if (dove(x.da) === x.da && x.per.every(k => dove(k) === k)) continue; const y = { ...x, r: x.r + 1, da: dove(x.da), per: [...new Set(x.per.map(dove))] }; scriviSpesa(y.pari && y.per[0] === y.da ? { id: x.id, r: y.r, via: true } : y); }
+  for (const [p, n] of nomi) { const k = M.get(p.id), c = prima.get(k); Store.put('gruppo', k, { n, r: c ? c.r + 1 : 0 }); }
+  for (const [p] of nomi) if (!arrivi.has(p.id)) Store.put('gruppo', p.id, { n: p.n, r: p.r + 1, via: true });
+  if (M.has(io())) ls('io', dove(io()));
+}
+// Chi divide le spese. poi: che cosa si stava facendo
+function gruppoSheet(poi) {
+  const P = persone(), nuovo = P.length < 2, quanti = Math.min(Math.max(Viaggi.mio(T.id)?.v?.persone || 2, 2), 8), righe = nuovo ? Array.from({ length: quanti }, (_, i) => P[i]) : P, sono = nuovo || P.some(p => p.id === io());
+  const campo = (p, i) => `<input name="p" maxlength="${Spese.MAX.nome}" autocomplete="off" autocapitalize="words" ${p ? `data-k="${esc(p.id)}" value="${esc(p.n)}"` : ''} aria-label="${sono && !i ? 'Il tuo nome' : `Nome ${i + 1}`}" placeholder="${sono && !i ? 'Il tuo nome' : 'Un altro nome'}">`;
+  sheet('Chi divide le spese', `<form class="parti alloggio nomi">${sono ? '' : chiSei(P, 'gr-io')}<p class="small mute">${sono ? 'Prima il tuo nome, poi quelli di chi parte con te. ' : ''}Scriveteli uguali su tutti i telefoni: meglio se uno solo comincia e manda i conti agli altri.</p>
+  <div data-nomi>${righe.map(campo).join('')}</div><button class="lnk" type="button" data-piu>Aggiungi una persona</button>
+  ${nuovo ? '<p class="small mute">Ti hanno già mandato i conti? Incolla qui sopra tutto il messaggio.</p>' : ''}<p class="small mute">I nomi e le spese restano solo su questo telefono, finché non li mandi tu.</p>
+  <button class="btn wide" type="submit">Salva</button></form>`, {
+    mount: (b, chiudi) => {
+      const f = b.querySelector('form'), box = f.querySelector('[data-nomi]'), campi = () => [...box.children];
+      f.querySelector('[data-piu]').onclick = () => { if (campi().length >= Spese.MAX.persone) return toast(`Al massimo ${Spese.MAX.persone} persone`); box.insertAdjacentHTML('beforeend', campo(null, campi().length)); box.lastElementChild.focus(); };
+      f.addEventListener('input', () => campi().forEach(c => c.setCustomValidity('')));
+      f.addEventListener('paste', e => incollato(e, chiudi));
+      f.addEventListener('submit', async e => {
+        e.preventDefault();
+        const no = (c, t) => { c.setCustomValidity(t); c.reportValidity(); }, N = campi().map(c => ({ c, n: Spese.nome(c.value), p: c.dataset.k && Store.get('gruppo', c.dataset.k) })), si = N.filter(x => x.n), chiavi = si.map(x => Spese.chiave(x.n));
+        for (const { c, n, p } of N) if (p && !n && speseSue(p.id).length) return no(c, `${p.n} è in ${speseSue(p.id).length === 1 ? 'una spesa' : speseSue(p.id).length + ' spese'}: prima cambiale.`);
+        if (sono && !N[0].n) return no(N[0].c, 'Scrivi il tuo nome');
+        if (new Set(chiavi).size < 2) return no((N.find(x => !x.n) || N[1]).c, 'Servono almeno due persone');
+        const doppio = si.find((x, i) => chiavi.indexOf(chiavi[i]) < i);
+        if (doppio) {
+          const altro = si[chiavi.indexOf(Spese.chiave(doppio.n))]; if (!doppio.p || !altro.p) return no(doppio.c, 'Questo nome c\'è già: aggiungi un\'iniziale');
+          if (!await ask(`${altro.p.n} e ${doppio.p.n} diventano una persona sola, con le spese di tutti e due.`, 'Unisci')) return;
+        }
+        const tuo = f.elements.io?.value; chiudi();
+        for (const { n, p } of N) if (p && !n) Store.put('gruppo', p.id, { n: p.n, r: p.r + 1, via: true });
+        rinomina(N.filter(({ n, p }) => p && n && n !== p.n).map(({ n, p }) => [p, n]));
+        for (const { n, p } of si) if (!p) { const k = Spese.chiave(n), c = Store.get('gruppo', k); if (!c || c.via) Store.put('gruppo', k, { n, r: c ? c.r + 1 : 0 }); }
+        if (sono) ls('io', Spese.chiave(N[0].n)); else if (tuo) ls('io', Store.get('gruppo', tuo)?.via ? null : tuo);
+        schedule(); poi ? poi() : toast('Nomi salvati su questo telefono');
+      });
+    }
+  });
+}
+const pillole = (tipo, nome, L, si) => `<div class="pillole">${L.map(([v, t]) => `<label><input type="${tipo}" name="${nome}" value="${esc(v)}" ${si(v) ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>`;
+// Quello che si è scritto senza salvare, come per le note
+let bozzaSpesa = null;
+function spesaSheet(k) {
+  const x = k && Store.get('spese', k), P = persone(); if (P.length < 2) return gruppoSheet(() => spesaSheet());
+  const b0 = !x && bozzaSpesa, chi = P.map(p => [p.id, p.id === io() ? 'Tu' : p.n]), v = b0 || { valuta: x ? (x.o && x.v === VAL ? 'x' : 'e') : ls('spesa-valuta') || (phase() === 'during' ? 'x' : 'e'), quanto: x ? Spese.altri(x.o && x.v === VAL ? x.o : x.c / 100, '').trim() : '', cosa: x?.t || '', da: x ? x.da : P[0].id, per: x ? x.per : P.map(p => p.id), d: x?.d || today() };
+  const cambio = `1 € = ${String(T.valuta.cambio).replace('.', ',')} ${T.valuta.simbolo}`;
+  sheet(x ? 'Modifica la spesa' : 'Nuova spesa', `<form class="parti alloggio" novalidate>${b0 ? '<p class="small mute">Avevi scritto questo senza salvarlo.</p>' : ''}
+  <label for="sp-quanto">Quanto</label><div class="quanto"><input id="sp-quanto" name="quanto" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="${EURO ? '42,50' : ''}" value="${esc(v.quanto)}" aria-describedby="sp-euro">${EURO ? '' : pillole('radio', 'valuta', [['x', T.valuta.simbolo], ['e', '€']], y => y === v.valuta)}</div>
+  <p class="small mute" id="sp-euro" aria-live="polite"></p>
+  <label for="sp-cosa">Che cosa</label><input id="sp-cosa" name="cosa" maxlength="${Spese.MAX.cosa}" autocomplete="off" placeholder="Cena" value="${esc(v.cosa)}">
+  <fieldset><legend>Chi ha pagato</legend>${pillole('radio', 'da', chi, y => y === v.da)}</fieldset>
+  <fieldset><legend>Per chi</legend>${pillole('checkbox', 'per', chi, y => v.per.includes(y))}</fieldset>
+  <label for="sp-d">Quando</label><input id="sp-d" name="d" type="date" value="${esc(v.d)}">
+  <button class="btn wide" type="submit">Salva</button>${x ? '<button class="btn ghost" type="button" data-togli>Togli la spesa</button>' : '<p class="small mute">Te le hanno mandate? Incolla in «Che cosa» tutto il messaggio.</p>'}</form>`, {
+    mount: (b, chiudi) => {
+      const f = b.querySelector('form'), q = f.elements.quanto, leggi = () => { const F = new FormData(f); return { valuta: EURO ? 'e' : F.get('valuta'), quanto: F.get('quanto'), cosa: F.get('cosa'), da: F.get('da'), per: F.getAll('per'), d: F.get('d') }; };
+      // I centesimi di euro. Se l'importo in valuta non è cambiato resta il cambio di quando è stato scritto
+      const cent = F => { const n = Spese.numero(F.quanto); return n == null ? null : F.valuta === 'e' ? Math.round(n * 100) : x?.o === n && x.v === VAL ? x.c : Spese.centesimi(n, T.valuta.cambio); };
+      const dice = () => {
+        const F = leggi(), c = cent(F), n = F.per.length, estera = F.valuta === 'x';
+        $('#sp-euro').innerHTML = [c && estera && `Circa ${Spese.soldi(c)} (${esc(cambio)}).`, c && n > 1 && `A testa ${c % n && !estera ? 'circa ' : ''}${Spese.soldi(Math.floor(c / n))}.`, estera && (c ? 'Se la banca ti ha già detto quanti euro sono, scegli € e scrivi quelli.' : `Cambio indicativo: ${esc(cambio)}.`)].filter(Boolean).join(' ');
+      };
+      f.addEventListener('input', () => { for (const c of f.elements) c.setCustomValidity?.(''); dice(); if (!x) { const F = leggi(); bozzaSpesa = F.quanto.trim() || F.cosa.trim() ? F : null; } }); dice();
+      f.addEventListener('paste', e => incollato(e, chiudi));
+      f.addEventListener('submit', e => {
+        e.preventDefault();
+        const F = leggi(), c = cent(F), no = (campo, t) => { campo.setCustomValidity(t); campo.reportValidity(); }, n = Spese.numero(F.quanto);
+        if (!c || c > Spese.MAX.cent) return no(q, c === null || !c ? 'Scrivi un importo, per esempio 42,50' : 'È troppo: controlla l\'importo');
+        if (!F.per.length) return no(f.querySelector('[name=per]'), 'Scegli almeno una persona');
+        bozzaSpesa = null; chiudi(); toast('Spesa salvata su questo telefono'); if (!EURO) ls('spesa-valuta', F.valuta);
+        scriviSpesa({ id: x ? k : Spese.nuova(), r: x ? x.r + 1 : 0, c, ...(F.valuta === 'x' ? { o: n, v: VAL } : {}), da: F.da, per: F.per, d: F.d || today(), t: Spese.cosa(F.cosa) });
+      });
+      if (x) f.querySelector('[data-togli]').onclick = async () => { if (await togliSpesa(k)) chiudi(); };
+    }
+  });
+}
+const togliSpesa = async k => { const x = Store.get('spese', k); if (!await ask('Sparisce dai conti di questo telefono, e da quelli degli altri quando glieli mandi.', 'Togli')) return false; if (!x.r && daMandare().includes(k)) Store.del('spese', k); else scriviSpesa({ id: k, r: x.r + 1, via: true }); return true; };   // mai mandata: non serve ricordarsi che c'era
+// Qualcuno ha dato i soldi: tutti, o una parte
+function pariSheet(da, a, c) {
+  sheet('Segna come pagato', `<form class="parti alloggio" novalidate><p>${esc(da === io() ? `Hai dato i soldi ${Spese.ad(nomeDi(a))}?` : a === io() ? `${nomeDi(da)} ti ha dato i soldi?` : `${nomeDi(da)} ha dato i soldi ${Spese.ad(nomeDi(a))}?`)}</p><label for="pa-quanto">Quanto, in euro</label><input id="pa-quanto" name="quanto" inputmode="decimal" autocomplete="off" maxlength="16" value="${Spese.altri(c / 100, '').trim()}"><p class="small mute">L'app non muove soldi: lo scrive soltanto nei conti.</p><button class="btn wide" type="submit">Segna come pagato</button></form>`, {
+    mount: (b, chiudi) => b.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault(); const q = e.target.elements.quanto, n = Spese.numero(q.value), n2 = n && Math.round(n * 100); q.oninput = () => q.setCustomValidity('');
+      if (!n2 || n2 > Spese.MAX.cent) { q.setCustomValidity('Scrivi un importo, per esempio 42,50'); return q.reportValidity(); }
+      chiudi(); toast('Segnato nei conti'); scriviSpesa({ ...Spese.nuovaPari(da, a, n2, k => Store.get('spese', k)), c: n2, da, per: [a], d: today(), t: '', pari: true });
+    })
+  });
+}
+// ——— mandarle: un messaggio che si legge da solo, con i conti, e un link che unisce le spese a quelle dell'altro telefono ———
+function speseTesto(pezzo, i, quanti) {
+  const { tot, di } = Spese.conti(spese()), R = Spese.pareggia(di);
+  return [`Le spese del viaggio: ${T.titolo}`, [tot && `Abbiamo speso ${Spese.soldi(tot)} in tutto.`, ...(R.length ? R.map(r => Spese.daDare(r, nomeDi) + '.') : [tot ? 'Siamo pari.' : `Dividiamo le spese in ${persone().length}: ${Spese.insieme(persone().map(p => p.n))}.`])].filter(Boolean).join('\n'),
+    `Per averle nell'app, e aggiungere le tue, apri ${quanti > 1 ? `tutti e ${quanti} i link. Questo è il numero ${i + 1}` : 'il link'}:\n${linkViaggio()}#spese=${pezzo}`].join('\n\n').replace(/\u00a0/g, ' ');
+}
+function mandaSpese() {
+  const P = Spese.pezzi(Store.all('gruppo'), spese(), VAL);
+  const va = async i => { if (!await mandaTesto(speseTesto(P[i], i, P.length), 'Il messaggio è copiato: incollalo nel gruppo')) return; const via = new Set(Spese.dalLink('#spese=' + P[i]).spese.map(x => x.id)); ls('spese-nuove', daMandare().filter(k => !via.has(k))); schedule(); };
+  if (P.length === 1) return va(0);
+  sheet('Manda agli altri', `<p>Le spese sono tante per un messaggio solo: mandatene ${P.length}, uno dopo l'altro.</p>${P.map((_, i) => `<p><button class="btn sec wide" type="button" data-p="${i}">Manda il messaggio ${i + 1} di ${P.length}</button></p>`).join('')}`, { mount: b => b.querySelectorAll('[data-p]').forEach(x => { x.onclick = () => va(+x.dataset.p); }) });
+}
+// Quelle che arrivano: si fa vedere che cosa cambia e si chiede. Si uniscono tutte insieme, se no i conti dei due telefoni sarebbero diversi
+function riceviSpese(R, fine) {
+  if (R.rotto) { toast('Il link delle spese non è intero: fattelo rimandare'); return fine?.(); }
+  const S = Spese.novita(spese(), R.spese), G = Spese.novita(Store.all('gruppo'), R.gruppo), L = S.arrivano.filter(y => y.che), N = G.arrivano.filter(y => y.che === 'nuova'), n = k => R.gruppo.find(p => p.id === k)?.n || nomeDi(k);
+  const mancano = () => { if (R.parti === 1) ls('spese-nuove', [...new Set([...daMandare().filter(k => { const a = R.spese.find(x => x.id === k), m = Store.get('spese', k); return !a || a.r < m.r; }), ...S.mancano.map(x => x.id)])]); };
+  const unisci = () => { mancano(); for (const { x } of G.arrivano) Store.put('gruppo', x.id, x); for (const { x } of S.arrivano) Store.put('spese', x.id, x); };
+  if (!L.length && !N.length) { unisci(); toast('Queste spese ci sono già'); return fine?.(); }
+  const nota = ({ x, prima, che }) => che === 'tolta' ? 'Tolta.' : che === 'cambiata' ? (prima.c !== x.c ? `Cambiata: prima era ${Spese.soldi(prima.c)}.` : 'Cambiata.') : (y => y ? `Somiglia a «${y.t || 'Spesa'}», che hai già: se è la stessa, poi toglila.` : '')(Spese.somiglia(x, spese()));
+  const riga = y => { const x = y.che === 'tolta' ? y.prima : y.x; return `<li><div><b>${esc(x.pari ? Spese.ridati(x, n, io()) : x.t || 'Spesa')}</b><small>${esc(x.pari ? fmtS(x.d) : `${fmtS(x.d)}. ${Spese.chiPaga(x, n, io(), R.gruppo.filter(p => !p.via).map(p => p.id))}`)}</small>${nota(y) ? `<small class="avv">${esc(nota(y))}</small>` : ''}</div><span><b>${Spese.soldi(x.c)}</b></span></li>`; };
+  const P = [...new Map([...Store.all('gruppo'), ...G.arrivano.map(y => y.x)].map(p => [p.id, p])).values()].filter(p => !p.via), conosco = P.some(p => p.id === io());
+  sheet('Spese ricevute', `<form class="parti alloggio">${R.parti > 1 ? `<p class="small mute">È il messaggio ${R.parte} di ${R.parti}: servono tutti.</p>` : ''}${L.length ? `<ul class="spesa">${L.map(riga).join('')}</ul>` : ''}${N.length ? `<p class="small mute">${L.length ? 'Nomi nuovi' : 'Chi divide le spese'}: ${esc(Spese.insieme(N.map(y => y.x.n)))}.</p>` : ''}${conosco ? '' : chiSei(P, 'sr-io')}
+  ${isIOS() && !standalone() ? '<p class="small mute">Usi l\'icona sulla schermata Home? Lì le spese vanno aggiunte a parte: copia il messaggio, apri l\'icona, tocca «Aggiungi una spesa» e incollalo.</p>' : ''}<button class="btn wide" type="submit">Aggiungi ai miei conti</button><button class="btn ghost" type="button" data-no>Non ora</button></form>`, {
+    fine, mount: (b, chiudi) => {
+      const f = b.querySelector('form'); f.querySelector('[data-no]').onclick = chiudi;
+      f.addEventListener('submit', e => {
+        e.preventDefault(); const tuo = f.elements.io?.value; unisci(); if (tuo) ls('io', tuo);
+        chiudi(); toast(R.parti > 1 ? `Fatto. Apri anche ${R.parti === 2 ? 'l\'altro messaggio' : 'gli altri messaggi'}` : 'Fatto: i conti sono aggiornati'); location.hash = '#info'; speseVai();
+      });
+    }
+  });
+}
+// Il messaggio intero incollato in un modulo, degli alloggi, delle note o delle spese: si riconosce dal link
 function incollato(e, chiudi) {
-  const s = e.clipboardData?.getData('text') || '', A = Alloggi.dalLink(s), N = A ? null : Note.dalLink(s); if (!A && !N) return;
-  e.preventDefault(); chiudi(); A ? riceviAlloggi(A) : riceviNote(N);
+  const s = e.clipboardData?.getData('text') || '', A = Alloggi.dalLink(s), N = Note.dalLink(s), S = Spese.dalLink(s); if (!A && !N && !S) return;
+  e.preventDefault(); chiudi(); A ? riceviAlloggi(A) : N ? riceviNote(N) : riceviSpese(S);
 }
 function dayHTML(d, i) {
   const l = luce(d), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
@@ -521,14 +676,16 @@ function oggiHTML(i) {
   ${finite ? '' : pianoB(i, 'Qualcosa non va? C\'è un piano B')}
   ${!d.base ? (d.notte ? `<div class="stanotte"><span><small>Stanotte</small><b>In viaggio</b></span></div>` : '') : casa?.x ? `<div class="stanotte"><span><small>Stanotte ${prepA(d.base)} ${esc(d.base)}</small><b>${esc(casa.x.nome)}</b>${[esc(casa.x.indirizzo), codiceHTML(casa.x)].filter(Boolean).map(t => `<small>${t}</small>`).join('')}</span><a class="btn sec" href="${esc(casaMaps(casa))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(casa.x.nome)}">Naviga</a></div>`
     : `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b>${casa ? salvaCasa(casa) : ''}</span><a class="btn sec" href="${gnav(d.ll, d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>`}
-  ${conNote ? '' : scriviNota(i)}
+  ${conNote ? '' : scriviNota(i)}${nuovaSpesaHTML()}
   ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${noteDi(i + 1).map(x => `<div class="appunto"><p>${esc(x.testo)}</p></div>`).join('')}${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${!dopo && finite ? contoHTML('post') : ''}`;
 }
 // Prima di partire: quanto manca e quanto resta da prenotare. Dopo: i luoghi visti
 function contoHTML(ph) {
-  const card = (href, a, b) => `<a class="conto" href="${href}"><span><b>${a}</b><small>${b}</small></span></a>`;
+  const card = (href, a, b, act) => `<a class="conto" href="${href}"${act ? ` data-act="${act}"` : ''}><span><b>${a}</b><small>${b}</small></span></a>`;
   if (ph === 'pre') { const n = Math.round((pd(T.start) - pd(today())) / 864e5), L = mancaTodo(), m = L.length, x = scade(L)[0]; return T.todo.length ? card('#info', n === 1 ? 'Si arriva domani' : `Mancano ${n} giorni all'arrivo`, m ? `Da prenotare o controllare: ${m === 1 ? 'una cosa' : m + ' cose'}${m < T.todo.length ? ` su ${T.todo.length}` : ''}${x ? `. ${x.subito ? 'Subito' : x.apre ? 'Si prenota da circa ' + il(x.d) : 'Entro ' + il(x.d)}: ${esc(cosa(x.x))}` : ''}` : 'Avete segnato tutto come fatto') : ''; }
-  const { all, seen } = passport(); return all.length ? card('#giochi', 'Com\'è andata?', seen.length ? `Avete segnato ${seen.length} luoghi su ${all.length}` : `Segnate i luoghi che avete visto: sono ${all.length}`) : '';
+  // Dopo il viaggio i conti vengono prima dei ricordi
+  const R = Spese.pareggia(Spese.conti(spese()).di), conti = R.length ? card('#info', 'I conti del viaggio', R.length > 1 ? `Per essere pari mancano ${R.length} pagamenti` : frase(Spese.daDare(R[0], nomeDi, io())), 'spese-vai') : '';
+  const { all, seen } = passport(); return conti + (all.length ? card('#giochi', 'Com\'è andata?', seen.length ? `Avete segnato ${seen.length} luoghi su ${all.length}` : `Segnate i luoghi che avete visto: sono ${all.length}`) : '');
 }
 
 // Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno e nel giorno prima.
@@ -971,7 +1128,7 @@ async function dettagliSheet() {
     date: via ? [v.start] : [...new Set([v.start, ...Dettagli.date(route, D, v.r, regole)])].sort(),
     altroMese: `Questo viaggio è preparato per ${Abbina.MESI[v.r.mese - 1]}: per un altro mese creane uno nuovo.`
   };
-  sheet('Cambia i dettagli', `<form class="parti">${Dettagli.campi(p)}<p class="small mute">Timbri, giochi, scelte, note e alloggi salvati restano. Chi ha il link vede il programma nuovo.</p><button class="btn wide" type="submit">Salva</button></form>`, {
+  sheet('Cambia i dettagli', `<form class="parti">${Dettagli.campi(p)}<p class="small mute">Timbri, giochi, scelte, note, spese e alloggi salvati restano. Chi ha il link vede il programma nuovo.</p><button class="btn wide" type="submit">Salva</button></form>`, {
     mount: (b, chiudi) => {
       const f = b.querySelector('form'), m = Dettagli.attiva(f, p), btn = f.querySelector('[type=submit]');
       if (via) for (const c of ['#parti', '#atterra']) if (f.querySelector(c)) f.querySelector(c).disabled = true;
@@ -1036,12 +1193,12 @@ function renderInfo() {
   if (!EURO) numeri += `${H('Cambio')}Cambio</h2><div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`;
   if (T.frasi.length) numeri += `${H('Frasi')}Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}</h2><ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>`;
   // Prima di partire si comincia da quello che c'è da fare. In viaggio e dopo, chi apre Info cerca numeri, strada e parole: le liste vanno in fondo, chiuse
-  let h = phase() === 'pre' ? liste + sapere + valigia + numeri : `${numeri}${sapere}<details class="road" id="liste"><summary><span><b>Prenotazioni, documenti e valigia</b><small>Le liste di prima della partenza, con le vostre spunte</small></span></summary><div class="rbody">${liste}${valigia}</div></details>`;
+  let h = phase() === 'pre' ? liste + speseHTML() + sapere + valigia + numeri : `${phase() === 'post' ? speseHTML() + numeri : numeri + speseHTML()}${sapere}<details class="road" id="liste"><summary><span><b>Prenotazioni, documenti e valigia</b><small>Le liste di prima della partenza, con le vostre spunte</small></span></summary><div class="rbody">${liste}${valigia}</div></details>`;
   h += chiediHTML();
   h += `${H('App e dati')}Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
   h += `<h2>Senza rete</h2><div class="box" id="rete">${reteHTML()}</div>`;
   h += installHTML();
-  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi, timbri, note e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
+  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi, timbri, note, spese e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
   if (T.creato) h += linkHTML();
   h += `<p class="ver">Prezzi e orari vanno ricontrollati prima di partire. Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   // Le sezioni sono tante: in cima un pulsante per ognuna, nell'ordine della pagina
@@ -1080,7 +1237,7 @@ const standalone = () => matchMedia('(display-mode: standalone)').matches || nav
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function installHTML() {
   if (standalone()) return '';
-  return `<h2>Mettilo sul telefono</h2><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Fallo presto: nell'icona spunte, timbri, giochi e alloggi salvati ripartono da zero, ma restano. In Safari si possono cancellare dopo sette giorni senza aprire il viaggio.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
+  return `<h2>Mettilo sul telefono</h2><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Fallo presto: nell'icona spunte, timbri, giochi, spese e alloggi salvati ripartono da zero, ma restano. In Safari si possono cancellare dopo sette giorni senza aprire il viaggio.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
 }
 
 // ——— Senza rete: foto e previsioni si salvano sul telefono, e in Info si legge a che punto siamo ———
@@ -1186,6 +1343,12 @@ document.addEventListener('click', async e => {
     case 'nota': notaSheet(a.dataset.i, a.dataset.k); break;
     case 'nota-manda': mandaNote(a.dataset.k); break;
     case 'nota-via': togliNota(a.dataset.k); break;
+    case 'spesa': spesaSheet(a.dataset.k); break;
+    case 'spesa-via': togliSpesa(a.dataset.k); break;
+    case 'spesa-pari': { const [da, a2, c] = a.dataset.k.split(' '); pariSheet(da, a2, +c); break; }
+    case 'spese-chi': gruppoSheet(); break;
+    case 'spese-manda': mandaSpese(); break;
+    case 'spese-vai': speseVai(); break;
     case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
     case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in fondo a Info'); break;
@@ -1193,12 +1356,12 @@ document.addEventListener('click', async e => {
     case 'scelte': mandaTesto(scelteTesto(), 'Le tue scelte sono copiate: incollale nel gruppo'); break;
     case 'todo-manda': mandaTesto(todoTesto(), 'L\'elenco è copiato: incollalo nel gruppo'); break;
     case 'cancella': {
-      if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto.' + (L => L.length ? ` Spariscono anche ${L.join(' e ')} che hai salvato.` : '')([Store.all('alloggi').length && 'gli alloggi', Store.all('note').length && 'le note'].filter(Boolean)) + ' Non si può tornare indietro.', 'Cancella per tutti')) break;
+      if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto.' + (L => L.length ? ` Spariscono anche ${L.join(' e ')} che hai salvato.` : '')([Store.all('alloggi').length && 'gli alloggi', Store.all('note').length && 'le note', Spese.vive(spese()).length && 'le spese'].filter(Boolean)) + ' Non si può tornare indietro.', 'Cancella per tutti')) break;
       a.disabled = true;
       try { await Database.cancella(T.id, chiave()); } catch (e) { console.error(e); a.disabled = false; toast('Non riesco a cancellarlo: controlla la connessione e riprova'); break; }
       await Viaggi.dimentica(T.id); location.href = './'; break;
     }
-    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi, spunte, note e alloggi salvati su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
+    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi, spunte, note, spese e alloggi salvati su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
     case 'sos': sosSheet(); break;
     case 'foto-salva': salvaTutto(); break;
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } break;

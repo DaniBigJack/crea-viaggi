@@ -96,18 +96,22 @@ window.pronta = (function apri() {
   if (t || v) document.body.classList.add('viaggio');   // solo dentro un viaggio ci sono le sezioni in basso e il pulsante SOS
   // Il codice di Google serve solo alla pagina di Daniele: nelle altre la regola in cima a index.html si stringe ai soli file del nostro sito
   if (!q.has('daniele')) document.head.append(Object.assign(document.createElement('meta'), { httpEquiv: 'Content-Security-Policy', content: "script-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'" }));
-  // Gli alloggi e le note scritti su questo telefono non spariscono perché un altro ha cancellato il viaggio: dentro ci sono i codici delle prenotazioni. Si leggono qui, e li toglie solo chi li ha scritti
-  const cancellato = () => {
-    const { alloggi, note } = Viaggi.scritti(v), il = (p, d) => Componi.con(p, d), nuovo = (tag, textContent, altro) => Object.assign(document.createElement(tag), { textContent, ...altro });
-    if (!alloggi.length && !note.length) return avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Se hai appena ricevuto il link, controlla che sia intero.');
+  // Gli alloggi, le note e le spese scritti su questo telefono non spariscono perché un altro ha cancellato il viaggio: dentro ci sono i codici delle prenotazioni, e chi deve ancora dei soldi a chi. Si leggono qui, e li toglie solo chi li ha scritti
+  const cancellato = async () => {
+    const { alloggi, note, spese, gruppo } = Viaggi.scritti(v), conti = spese.length > 0 && await inFila(['alloggi.js', 'spese.js']).then(() => true, () => false), il = (p, d) => Componi.con(p, d), nuovo = (tag, textContent, altro) => Object.assign(document.createElement(tag), { textContent, ...altro });
+    if (!alloggi.length && !note.length && !spese.length) return avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Se hai appena ricevuto il link, controlla che sia intero.');
     avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Quello che avevi scritto tu è ancora su questo telefono.');
-    const righe = [...alloggi.sort((a, b) => a.da < b.da ? -1 : 1).map(x => [x.nome, `${x.dove}, ${il('dal', x.da)} ${il('al', x.a)}`, x.indirizzo, x.codice && 'Codice: ' + x.codice]), ...note.sort((a, b) => a.d < b.d ? -1 : 1).map(x => ['Nota per ' + il('il', x.d), x.testo])].map(r => r.filter(Boolean));
+    const righe = [...alloggi.sort((a, b) => a.da < b.da ? -1 : 1).map(x => [x.nome, `${x.dove}, ${il('dal', x.da)} ${il('al', x.a)}`, x.indirizzo, x.codice && 'Codice: ' + x.codice]), ...note.sort((a, b) => a.d < b.d ? -1 : 1).map(x => ['Nota per ' + il('il', x.d), x.testo]), ...(conti ? contiRighe(spese, gruppo) : [])].map(r => r.filter(Boolean));
     const box = nuovo('div', '', { className: 'box rimasti' }), copia = nuovo('button', 'Copia tutto', { className: 'btn', type: 'button' }), via = nuovo('button', 'Togli da questo telefono', { className: 'btn sec', type: 'button' }), testo = righe.map(r => r.join('\n')).join('\n\n');
     box.append(...righe.map(([a, ...b]) => { const p = nuovo('p', ''); p.append(nuovo('b', a), '\n' + b.join('\n')); return p; }));
     copia.onclick = async () => { try { await navigator.clipboard.writeText(testo); copia.textContent = 'Copiato'; } catch (e) { prompt('Quello che avevi scritto', testo); } };
     // Due tocchi: il primo chiede conferma
     via.onclick = async () => { if (!via.dataset.certo) { via.dataset.certo = 1; via.textContent = 'Sicuro? Tocca ancora'; return; } await Viaggi.dimentica(v); location.href = './'; };
     const a = document.querySelector('#v-programma a'), tasti = nuovo('div', '', { className: 'row' }); a.className = 'btn ghost'; a.before(box, tasti); tasti.append(copia, via, a);
+  };
+  const contiRighe = (spese, gruppo) => {
+    const n = k => gruppo.find(p => p.id === k)?.n || '?', { tot, di } = Spese.conti(spese);
+    return [['Le spese in comune', `${Spese.soldi(tot)} in tutto`, ...Spese.pareggia(di).map(r => Spese.daDare(r, n))], ...spese.sort((a, b) => a.d < b.d ? -1 : 1).map(x => [x.pari ? Spese.ridati(x, n) : x.t || 'Spesa', `${Spese.soldi(x.c)}, ${Componi.con('il', x.d)}`, !x.pari && Spese.chiPaga(x, n)])];
   };
   const nonTrovato = () => avviso('Viaggio non trovato', 'Il link è incompleto o sbagliato.');
   const sparito = () => avviso('Questo viaggio non si apre più', 'Il percorso che usava non è più nel nostro catalogo. Se qualcuno del gruppo lo ha già aperto sul suo telefono, lì si apre ancora: da Info si può salvare il PDF e mandarlo a tutti.');
@@ -128,7 +132,7 @@ window.pronta = (function apri() {
   // Alla prima visita il service worker non c'è ancora: questi file si salvano da qui, così il viaggio si riapre senza rete
   const tieni = L => { if (window.caches) caches.open('creaviaggi-dati').then(c => Promise.all(L.map(async u => await c.match(u) || c.add(u)))).catch(() => {}); };
   const oggi = () => new Date().toLocaleDateString('sv-SE');
-  const SCHERMATE = ['art.js', 'archivio.js', 'alloggi.js', 'note.js', 'cartina.js', 'app.js', 'esperimenti.js'];
+  const SCHERMATE = ['art.js', 'archivio.js', 'alloggi.js', 'note.js', 'spese.js', 'cartina.js', 'app.js', 'esperimenti.js'];
 
   if (t) {
     if (!Object.hasOwn(ESEMPI, t)) return nonTrovato();

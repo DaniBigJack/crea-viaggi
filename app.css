@@ -140,6 +140,16 @@ textarea.i{min-height:90px;resize:vertical}
 .appunto .row{margin:0;gap:0 18px}.appunto .lnk,#note .lnk{min-height:44px;font-weight:700;font-size:15px;color:var(--fjord2)}.domani .appunto{margin:8px 0;padding-bottom:12px}
 .lnk.scrivi{display:flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 8px;font-weight:700;font-size:15px;color:var(--fjord2)}.scrivi svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #note{margin:14px 0}#note ul{margin:8px 0 0;padding-left:18px}#note li{overflow-wrap:anywhere}#note q{white-space:pre-line;quotes:'«' '»'}#note .row{gap:0 18px}.acapo{white-space:pre-line}.acc .ro b{color:var(--ink)}
+/* Le spese in comune: chi deve dare, poi l'elenco */
+.spese{margin:0 0 12px}.spese>p{margin:0 0 10px}.spese>p:last-child{margin:10px 0 0}.spese .row{margin:12px 0 0}.spese .small b{color:var(--ink);font-family:inherit}
+.dare,.spesa{list-style:none;margin:0 0 10px;padding:0}.dare li{overflow-wrap:anywhere;font-size:17px}.dare li+li{border-top:1px solid var(--line);padding-top:8px}.dare span{display:block}
+.dare .lnk,.spesa .lnk{min-height:44px;font-weight:700;font-size:15px;color:var(--fjord2)}
+.spesa li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.spesa li:last-child{border:0}.spesa div{flex:1;min-width:0;overflow-wrap:anywhere}.spesa div b,.spesa small{display:block}.spesa small{font-size:14px;color:var(--mute)}.spesa small.avv{color:var(--risk)}.spesa li>span{flex:none;text-align:right;white-space:nowrap}.spesa li>span .lnk{display:block;margin-left:auto}
+.nomi input{margin-bottom:8px}.nomi [data-piu]{min-height:44px;font-weight:700;color:var(--fjord2)}
+.parti fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}.parti legend{padding:0 0 6px;font-weight:700}#sp-d{min-width:0;appearance:none;text-align:left}.rbody>.spesa{margin:0}
+.pillole{display:flex;flex-wrap:wrap;gap:8px}.parti .pillole label{position:relative;margin:0;max-width:100%}.parti .pillole input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.pillole span{display:block;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow-wrap:anywhere}.pillole input:checked+span{background:var(--orb);border-color:var(--orb);color:#fff}.pillole input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.quanto{display:flex;gap:8px;align-items:center}.parti .quanto>input{flex:1;min-width:0;font-size:22px;font-weight:700}.quanto .pillole{flex:none;flex-wrap:nowrap}#sp-euro:empty{display:none}#sp-euro{margin:6px 0 0}
 .parti.alloggio{margin:0}.alloggio .ghost{display:block;margin:6px auto 0}
 .alloggio .todo input{width:24px;height:24px;min-height:0;padding:0}.alloggio .todo label{flex:1;min-width:0;margin:0;font-weight:400;overflow-wrap:anywhere}.alloggio .todo small{display:block}.alloggio .todo .avv{color:var(--risk)}
 .alloggio .todo li:last-child{border:0}.alloggio .todo+.todo{margin:6px 0 14px;padding:0 14px;border-radius:14px;background:var(--card)}
