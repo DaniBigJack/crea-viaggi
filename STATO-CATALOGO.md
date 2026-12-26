@@ -1645,9 +1645,9 @@ Two keys that the app already read are now in `FORMATO.md` ("An hour that change
 
 **Tests:** the build refuses nothing, 334 notes as before. `prova-valida.ps1` in three parts 283 + 283 + 282, `prova-voli` in five parts 219 + 225 + 214 + 221 + 205, `prova-componi` 231, `prova-abbina` 35, `prova-costi` 23, `prova-spese` 40, `prova-scambi` 28, `prova-privacy` 39, `prova-google` 34, `prova-vecchi` 4, `prova-pagine` 97, `prova-trasloco` 28: all passed. `prova-regole` not run. Six trips opened at 390x844: `th-fiume-kwai-piano` in February and across 15 March 2027, `tr-cirali-e-antalya` in June and October, `fi-inari-sami` in March, `es-sentieri-due-isole` in January: right hours, no page errors, nothing wider than the screen. A real phone was not tried.
 
-## Transylvania without a car (`transilvania`): two routes, ready on branch `claude/transilvania`, 26 December 2026
+## Transylvania without a car (`transilvania`): two routes, online since 26 December 2026
 
-23 ready places with photo, 9 drafts, 13 rides, 2 routes with 3 variants, 23 book chapters, 26 quiz questions, 27 facts, 27 missions, 13 drawings of its own. Everything is `researched`. The id is in `indice.json` on the branch.
+23 ready places with photo, 9 drafts, 13 rides, 2 routes with 3 variants, 23 book chapters, 26 quiz questions, 27 facts, 27 missions, 13 drawings of its own. Everything is `researched`. Reviewed again before publishing by the coordinating chat: every photo, the closing days, all the texts of routes, rides and warnings, the three variants on the screen; ASTRA, the Tampa cable car, Peles and the flights to Brasov searched once more, nothing against what we wrote. **The 8:00 train to Sibiu was not confirmed for the new timetable: the ride says so.**
 
 | Route | Days | Months | Effort | Cost per day (1, 2, 4 people) |
 |---|---|---|---|---|
@@ -1689,7 +1689,7 @@ Two keys that the app already read are now in `FORMATO.md` ("An hour that change
 
 **Photos.** All 23 from Unsplash, licence and author read on the page of each one, every picture looked at. Left out after looking: another church shown as the one on the hill, another yellow house, a tower that is not the White Tower. Four are cut to 4:3. Flickr's picture server answered 429 after about 400 small pictures asked at once: ask for one at a time. Free photos already found there, to look at when it answers: `stefanjurca` (CC BY 2.0, Brasov, Sinaia), `jocelyn777`, `juanjeorio` (Orthodox cathedral of Sibiu 45938004641, birth house of Dracula 30487110357), `205188793@N08` (CC BY-SA). Flickr's rules for automatic readers forbid `/search`: tag pages and photo pages are allowed.
 
-**Tests, 26 December 2026, with main c3f807d inside:** `build.ps1` refuses nothing; `prova-abbina` 35, `-componi` 239, `-costi` 23, `-spese` 40, `-vecchi` 4, `-pagine` 99, `-privacy` 42, `prova-voli '^ro-'` 213, all green. Both trips opened at 390 x 844, every day open (5 days in January and in November, 8 days in February): no page errors, nothing wider than the screen. Not looked at: the three variants on the screen (only the tests), the live map, a real phone.
+**Tests, 26 December 2026, with main c3f807d inside:** `build.ps1` refuses nothing; `prova-abbina` 35, `-componi` 239, `-costi` 23, `-spese` 40, `-vecchi` 4, `-pagine` 99, `-privacy` 42, `prova-voli '^ro-'` 213, all green. Both trips opened at 390 x 844, every day open (5 days in January and in November, 8 days in February): no page errors, nothing wider than the screen. Not looked at: the live map, a real phone.
 
 **Next:** 1. the list above, with the sites open; 2. in March the summer flights to Brasov and the summer hours; 3. a route of 10 or 13 days with two nights in Bucharest: the places are there, and 298 answers of 10 to 14 days still find nothing; 4. the three photos.
 
