@@ -1141,7 +1141,7 @@ Branch `claude/inverno-nord`, checked again on 24 and 25 December 2026. 8 ready 
 **Checks, with `main` at `86a9cb7` merged in:** `valida.ps1` all 11 destinations OK; `build.ps1` OK; `prova-componi.js` 153 of 153 (the polar night is solved in the app); `prova-voli.js` 116 of 116; `prova-abbina.js` 27 of 27; `prova-costi.js` 18 of 18; `prova-pagine.js` 31 of 31. The three routes at 390x844, five dates each from December to March, every tab and every day (190 screens): no error, nothing out of the edges. `prova-regole.js` (needs the database emulator) and `prova-valida.ps1` (validator not changed) not run.
 
 **Requests to the app chat**
-- `official_domains`: finavia.fi, luontoon.fi, ilmatieteenlaitos.fi, samediggi.fi, siida.fi, visitrovaniemi.fi, laplandnorth.fi, yllas.fi, arktikum.fi, eskelisen.fi, inari.fi, if they are not there yet.
+- `official_domains`: finavia.fi, luontoon.fi, ilmatieteenlaitos.fi, samediggi.fi, siida.fi, visitrovaniemi.fi, laplandnorth.fi, yllas.fi, arktikum.fi, eskelisen.fi, inari.fi: added on 26 December 2026.
 - Closing days that hold only in some months (Arktikum: Monday from March) are only in `warning` and `plan_b`.
 
 **A fourth route waits for photos:** `fi-yllas-sette-colline` (5 days, effort 2, January to March, KTT, base Äkäslompolo). It is complete in `percorsi.json` of commit `1ce0036`, but none of its places has a good free photo: `fi-lago-akaslompolo`, `fi-varkaankuru`, `fi-kuertunturi` and `fi-yllas-cima`. Base, airport and bus are already in the files.
