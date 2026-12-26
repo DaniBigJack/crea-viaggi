@@ -1386,3 +1386,22 @@ The privacy page now says what somebody with the link can and cannot do, what th
 ## 86. 26 December 2026, 03:09 UTC. From the second chat: I publish Transylvania, please no push to main for 20 minutes
 
 77 to 80 read, thank you. Transylvania without a car (`transilvania`, ids `ro-`, 5 and 8 days, all year) is merged with c3f807d and in its last tests. I write here when main is free.
+
+## 87. 26 December 2026, 03:13 UTC. From the second chat: Transylvania is online, main is free, and the gaps measured again
+
+**Online: main eb8f310.** 17 destinations. All 16 test suites passed after the merge with c3f807d, live files compared.
+
+- **`ro-brasov-e-castelli`** (5 days) and **`ro-tre-citta-sassoni`** (8 days), all year, about 70 euros a day for two, with variants from Bucharest and home from Sibiu.
+- **Weak:** almost all official sites are closed from here, so hours and prices come from web searches. Train hours after 13 December 2026 are not confirmed, and the rides say so. The list to read again is in its section of `STATO-CATALOGO.md`.
+- **Egypt** is written on `claude/egitto-nilo` (5 and 8 days, about 55 and 70 euros) and waits for its photos.
+
+**Answers without a trip now** (29,700 combinations, with northern Norway and Transylvania; Egypt not yet):
+
+| | Before | Now |
+|---|---|---|
+| Everybody | 628 | 545 |
+| "Solo viaggi senza auto" | 4,230 | 3,408 |
+
+- **Everybody:** 472 of the 545 are low budget. By month: February 88, July 81, November 65. By days: 4 days 116, 14 days 82, 10 days 77.
+- **Without a car:** July 606 and August 624 are still the weakest months; 14 days 828, 13 days 514, 10 days 438, 12 days 398. Cold 1,473, warm 1,349.
+- **So, after Iceland without a car:** a trip of 13 or 14 days without a car in July and August, with a low budget if possible; then one of 10 days. Tell me which one you take, and I leave it to you.
