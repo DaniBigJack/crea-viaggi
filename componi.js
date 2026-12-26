@@ -220,7 +220,7 @@
     // Con gli orari dei voli cambiano i primi e gli ultimi giorni. Se non funzionano più (il catalogo è cambiato) resta il programma scritto, e si dice.
     // Con la data cambiano i giorni in cui una tappa è chiusa: questo si guarda anche senza voli
     const adatto = voli => O.adatta({ days: a.days, tolte: a.tolte, route, D, tempi, regole, start: v.start }, voli), volato = v.voli && adatto(v.voli), W = volato?.ok ? volato : adatto(null), inizio = W?.ok ? W.start : v.start;
-    a.days = W?.ok ? W.days : O.conDate(a.days, inizio);
+    a.days = W?.ok ? W.days : O.conDate(a.days, inizio, D);
     const N = a.days.length, giorno = i => piu(inizio, i), G = guida(a.days, route, D, tempi, regole.limits.local_min);
     const citta = A.CITTA[v.citta], quanti = v.persone && (v.persone === 1 ? '1 persona' : v.persone + ' persone');
     const porto = c => d0.airports.find(x => x.code === c), arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);

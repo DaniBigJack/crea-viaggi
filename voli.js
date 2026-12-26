@@ -32,11 +32,18 @@
     return D.length ? (b.by ? 'Non c\'è ' : 'Chiuso ') + (S && m ? D.join('; ') : elenco(D)) : '';
   }
   // Un orario che cambia in una data (il 15 marzo 2027 le ferrovie thailandesi): x.cambio, da abbina.js. Vale l'ora del giorno in cui la tappa cade davvero, anche se un volo o una chiusura la spostano
-  const nelGiorno = (x, giorno) => x.cambio ? { ...x, at: x.cambio[giorno < x.cambio[0] ? 1 : 2] } : x;
+  // Quello che si vede solo al buio (open: "dark", le stelle): l'ora è quella in cui quel giorno, lì, è buio; quella scritta (at) dice solo "non prima di". Serve D, per sapere dov'è
+  function nelGiorno(x, giorno, D) {
+    if (x.cambio) x = { ...x, at: x.cambio[giorno < x.cambio[0] ? 1 : 2] };
+    if (!D || x.b?.open !== 'dark') return x;
+    const voluta = x.voluta === undefined || x.cambio ? x.at ?? null : x.voluta, { buio } = cielo(D, x.b.id, giorno);
+    return { ...x, voluta, at: buio === Infinity ? voluta ?? undefined : ora(su5(Math.max(buio, voluta ? min(voluta) : 0))) };
+  }
   // I giorni come sono scritti, con le ore di quelle date: quando voli e chiusure non cambiano niente
-  const conDate = (days, start) => days.map((d, i) => { if (!d.programma.some(x => x.cambio)) return d; const programma = d.programma.map(x => nelGiorno(x, piu(start, i))); return { ...d, programma, tappe: programma.filter(x => x.b) }; });
+  const conDate = (days, start, D) => days.map((d, i) => { if (!d.programma.some(x => x.cambio || x.b?.open === 'dark')) return d; const programma = d.programma.map(x => { const { voluta, ...y } = nelGiorno(x, piu(start, i), D); return y; }); return { ...d, programma, tappe: programma.filter(x => x.b) }; });
   // L'ora prima di scegliere la data. giorni: quelli in cui può cadere; se sono di qua e di là dal cambio, o non si sanno, si dicono tutte e due
   function oraDetta(x, giorni) {
+    if (x.b?.open === 'dark') return 'quando è buio';
     if (!x.cambio || !x.at) return x.at ? 'ore ' + x.at : '';
     const [quando, prima, poi] = x.cambio, L = giorni?.length ? giorni : ['', quando];
     return L.every(g => g < quando) ? 'ore ' + prima : L.every(g => g >= quando) ? 'ore ' + poi : `ore ${prima}, ${con('dal', quando)} ${quando.slice(0, 4)} ore ${poi}`;
@@ -93,10 +100,16 @@
     const M = (357.5291 + .98560028 * J) % 360, C = 1.9148 * Math.sin(M * r) + .02 * Math.sin(2 * M * r) + .0003 * Math.sin(3 * M * r);
     const L = (M + C + 282.9372) % 360, mezzo = 2451545 + J + .0053 * Math.sin(M * r) - .0069 * Math.sin(2 * L * r);
     const sd = Math.sin(L * r) * Math.sin(23.4397 * r), cw = (Math.sin(-.833 * r) - Math.sin(lat * r) * sd) / (Math.cos(lat * r) * Math.cos(Math.asin(sd)));
-    if (cw < -1) return { alba: -Infinity, tramonto: Infinity };
-    const w = cw > 1 ? 0 : Math.acos(cw) / r / 360, locale = j => ((j - 2440587.5) * 864e5 - mezzanotte) / 6e4 + scartoUTC(dest, giorno) * 60;
-    return { alba: locale(mezzo - w), tramonto: locale(mezzo + w) };
+    // buio e chiaro: quando finisce e quando ricomincia il crepuscolo, con il sole 12 gradi sotto l'orizzonte (NOTTE). chiaro è quello del giorno, non della mattina dopo. Se il buio non arriva prima di MEZZANOTTE, quella sera non c'è
+    const locale = j => ((j - 2440587.5) * 864e5 - mezzanotte) / 6e4 + scartoUTC(dest, giorno) * 60, cn = (Math.sin(NOTTE * r) - Math.sin(lat * r) * sd) / (Math.cos(lat * r) * Math.cos(Math.asin(sd))), wn = cn < -1 ? null : cn > 1 ? 0 : Math.acos(cn) / r / 360, tardi = wn == null || locale(mezzo + wn) > MEZZANOTTE;
+    const notte = { buio: tardi ? Infinity : locale(mezzo + wn), chiaro: tardi ? -Infinity : locale(mezzo - wn) };
+    if (cw < -1) return { alba: -Infinity, tramonto: Infinity, ...notte };
+    const w = cw > 1 ? 0 : Math.acos(cw) / r / 360;
+    return { alba: locale(mezzo - w), tramonto: locale(mezzo + w), ...notte };
   }
+  const NOTTE = -12, MEZZANOTTE = 23 * 60 + 30;
+  // Il sole di un posto in un giorno, una volta sola
+  const cieli = {}, cielo = (D, id, giorno) => { const o = orologio(D, id), ll = D.ll[id]; return cieli[[o.timezone, o.utc_h, ll, giorno].join()] ||= sole(o, giorno, ll); };
 
   // Un volo di notte, prima di night_until, appartiene alla sera prima: { giorno, min } con min oltre 1440
   function volo(s, F) {
@@ -142,9 +155,11 @@
     // Un treno o un autobus tra l'aeroporto e la città: l'ora scritta è solo un esempio, e segue il volo. Traghetti, barche e voli interni invece hanno la loro ora
     const capi = x => x.back ? [x.l.to, x.l.from] : [x.l.from, x.l.to], CORSE = ['train', 'bus', 'transfer'];
     const daQui = x => !!x?.l && !x.l.overnight && CORSE.includes(x.l.by) && capi(x)[0] === IN, perVolo = x => !!x?.l && !x.l.overnight && CORSE.includes(x.l.by) && capi(x)[1] === OUT;
-    const luci = {}, luce = (g, dove) => luci[g + dove] ||= sole(orologio(D, dove), g, D.ll[dove]);
+    const luci = {}, luce = (g, dove) => luci[g + dove] ||= cielo(D, dove, g);
     // Da quando a quando può cominciare la visita. null = non si sa, quindi non si sposta
-    const finestra = (b, s, piu = 0) => Array.isArray(b.open) ? b.open.map(min) : b.open === 'any' ? [0, Infinity] : b.open === 'light' ? [s.alba + piu, s.tramonto + piu - b.duration_h * 60] : null;
+    const finestra = (b, s, piu = 0) => Array.isArray(b.open) ? b.open.map(min) : b.open === 'any' ? [0, Infinity] : b.open === 'light' ? [s.alba + piu, s.tramonto + piu - b.duration_h * 60] : b.open === 'dark' && s.buio !== Infinity ? [s.buio + piu, s.chiaro + piu + 1440 - b.duration_h * 60] : null;
+    // Una visita della sera: scritta dalle 17 in poi, o che prima non si può fare. Se un volo la fa perdere, il giorno resta com'era di giorno: non è un giorno vuoto
+    const dellaSera = x => !!x.b && (x.at && min(x.at) >= PIU_TARDI || x.b.open === 'dark' || Array.isArray(x.b.open) && min(x.b.open[0]) >= PIU_TARDI), soloSera = T => T.every(dellaSera);
 
     // Una giornata minuto per minuto. s = { pos, auto }: auto true = con noi, false = non c'è, una sigla = parcheggiata lì
     // o: data, parte (da quando si può uscire), presto (non aspetta gli orari dove è aperto), anticipo (prima di start), buio (si accetta), scritto (com'è nel catalogo, senza controlli),
@@ -256,14 +271,14 @@
     // Prima la giornata com'è nel catalogo: dà l'ora alle tappe che non ce l'hanno, e dice cosa supera già di suo
     // i: il giorno del percorso, data: quando cade. sveglia: l'ora in cui si arriva, dopo una notte a bordo
     const scrivi = (d, i, data, s, sveglia) => {
-      const g = { ...d, i, programma: d.programma.map(x => ({ ...nelGiorno(x, data) })), ...(sveglia && { parte: sveglia }) }, x = prova(g, s, { data, parte: sveglia || min(F.wake), scritto: true, ultimo: i === days.length - 1 });
+      const g = { ...d, i, programma: d.programma.map(x => ({ ...nelGiorno(x, data, D) })), ...(sveglia && { parte: sveglia }) }, x = prova(g, s, { data, parte: sveglia || min(F.wake), scritto: true, ultimo: i === days.length - 1 });
       g.programma.forEach((p, k) => { if (i || p.at) p.nom = x.orari[k]; });
       return Object.assign(g, { scritta: { ...x, da: s } });
     };
     const giornate = quando => { let s = { pos: IN, auto: true }, sveglia; return days.map((d, i) => { const g = scrivi(d, i, piu(start, quando(i)), s, sveglia); s = g.scritta.stato; sveglia = aBordo(g) && Math.max(min(F.wake), dormito(g, g.scritta.fine)); return g; }); };
     const scritti = giornate(i => i);
     // Un giorno spostato può passare la data in cui un orario cambia: allora si riscrive con le ore di quel giorno. Se no resta quello che c'è
-    const altraOra = (g, da, a) => g.programma.some(x => nelGiorno(x, piu(start, da)).at !== nelGiorno(x, piu(start, a)).at);
+    const altraOra = (g, da, a) => g.programma.some(x => nelGiorno(x, piu(start, da), D).at !== nelGiorno(x, piu(start, a), D).at);
     const riscritti = quando => days.some((d, i) => altraOra(d, i, quando(i))) ? giornate(quando) : scritti;
     const passato = (g, da, a) => altraOra(g, da, a) ? scrivi(g, g.i, piu(start, a), g.scritta.da, g.parte) : g;
     const luoghi = g => g.programma.filter(x => x.b), copertina = b => b.photo === route.photo;
@@ -284,9 +299,11 @@
         if (!finestra(x.b, luce(data, x.b.id)) || !x.b.months.includes(Number(data.slice(5, 7))) || chiuso(x.b, data) || luoghi(g).length >= L.stops_day || !g.base) continue;
         if (x.b.vehicle === '4x4' && !x.b.pickup && modo(g) === 'car') continue;
         if (modo(g) === 'public' && ![g.base, gg[j - 1]?.base].some(l => l && aPiedi(x.b, l))) continue;   // senza auto, dove ci porta una corsa non si va in un giorno che non ha quella corsa
-        const s = inizio(gg, j), gia = s === g.da || s === g.scritta?.da ? (provate.get(g) || provate.set(g, new Map()).get(g)) : new Map();
+        // Il sonno: la sera prima può finire tardi, e il giorno dopo può cominciare presto
+        const ieri = gg[j - 1], y = gg[j + 1], sonno = { dopo: ieri?.base ? dormito(ieri, ieri.fine ?? ieri.scritta?.fine ?? 0) : 0, entro: y ? (y.partenza ?? y.scritta?.parte ?? 1440) + 1440 - F.rest_h * 60 : Infinity };
+        const s = inizio(gg, j), gia = (s === g.da || s === g.scritta?.da) && !ieri?.tocca && !y?.tocca ? (provate.get(g) || provate.set(g, new Map()).get(g)) : new Map();
         let bene = gia.get(x);
-        if (bene === undefined) gia.set(x, bene = inserisci(g, j, x, s, data, o));
+        if (bene === undefined) gia.set(x, bene = inserisci(g, j, x, s, data, o, sonno));
         if (bene && (!scelta || bene.voto[0] < scelta.spinte)) scelta = { gg: gg.map((y, i) => i === j ? bene.g : y), spinte: bene.voto[0], ore: bene.r.tutto };
         if (scelta && !scelta.spinte) break;
       }
@@ -331,20 +348,21 @@
     // Senza auto i minuti di tempi.json non bastano: ci vuole car_free, o che il percorso ci vada già da quel letto senza prendere niente
     const aPiedi = (b, letto) => b.car_free === false ? false : b.car_free && b.base === letto || scritti.some((g, i) => modo(g) === 'public' && g.programma.some((y, k, P) => y.b === b
       && (g.base === letto && !P.slice(k).some(z => z.l) || i && scritti[i - 1].base === letto && !P.slice(0, k).some(z => z.l))));
-    function inserisci(g, j, x, s, data, o) {
-      x = nelGiorno(x, data);
+    function inserisci(g, j, x, s, data, o, sonno = { dopo: 0, entro: Infinity }) {
+      x = nelGiorno(x, data, D);
       const nodi = [s.pos, ...luoghi(g).map(y => y.b.id), g.base], A = g.atterrato, P = g.programma;
       if (!nodi.some(p => (strada(p, x.b.id) ?? Infinity) <= vicino)) return null;
-      const via = { data, parte: g.parte ?? min(F.wake), ...(A && { atterrato: true, guida: A.guida }) };
+      // Non si esce prima di avere dormito, a meno che il programma scritto quel giorno non esca già prima
+      const via = { data, parte: g.parte ?? Math.max(min(F.wake), Math.min(sonno.dopo, g.scritta?.parte ?? 0)), ...(A && { atterrato: true, guida: A.guida }) };
       const senza = prova(g, s, { ...via, buio: true, scritto: true }).guida, tardi = min(F.base_until), serale = x.at && min(x.at) >= PIU_TARDI;   // una visita della sera (finoA) resta della sera, ma non fa finire tardi le altre
       const nuova = { ...x, nom: null, mossa: true, daGiorno: x.daGiorno ?? x.g, g: j };
       let bene = null;
       const guarda = (programma, y) => {
-        const p = { ...g, programma }, r = prova(p, s, { ...via, sera: !A && programma.at(-1) === y ? Math.max(tardi, x.finoA || 0) : tardi, buio: o.buio });
+        const p = { ...g, programma }, r = prova(p, s, { ...via, sera: !A && programma.at(-1) === y ? Math.max(tardi, (x.finoA || 0) + (x.b.open === 'dark' ? F.late_min : 0)) : tardi, buio: o.buio });
         // Lì vicino vuol dire anche una deviazione corta
         if (r.no || r.guida - senza > 2 * vicino / 60) return false;
         if (g.domani && r.fine + F.rest_h * 60 > g.domani) return false;
-        const spinte = programma.filter((z, i) => z !== y && z.b && z.nom != null && !(A && z.mossa) && r.orari[i] > su5(z.nom + F.late_min)).length, via_ = r.orari[programma.indexOf(y)];
+        const spinte = programma.filter((z, i) => z !== y && z.b && z.nom != null && !(A && z.mossa) && r.orari[i] > su5(z.nom + F.late_min)).length + (r.fine > Math.max(sonno.entro, g.fine ?? g.scritta?.fine ?? 0) ? 1 : 0), via_ = r.orari[programma.indexOf(y)];
         const voto = [spinte, serale && via_ < min(x.at) - F.late_min * 2 ? 1 : 0, Math.round(r.guida * 20)];   // una visita della sera si mette di giorno solo se la sera non si può
         if (!bene || meglio(voto, bene.voto)) bene = { r, voto, via: via_, g: { ...p, orari: r.orari, fine: r.fine, tocca: true } };
         return true;
@@ -368,10 +386,10 @@
       }
       return { gg, perse, mosse, spinte };
     }
-    // Il secondo e il penultimo giorno non si possono svuotare. Un giorno è vuoto anche se si perde la visita principale (la più lunga, non facoltativa) e quello che resta dura meno di un quarto: una sosta di mezz'ora non salva la giornata
+    // Il secondo e il penultimo giorno non si possono svuotare, salvo di una visita della sera: quel giorno era già libero fino a sera. Un giorno è vuoto anche se si perde la visita principale (la più lunga, non facoltativa) e quello che resta dura meno di un quarto: una sosta di mezz'ora non salva la giornata
     // Una tappa chiusa proprio quel giorno (ferma) non si vede comunque: se occupa il posto di un'altra se ne va lei, e non conta fra quelle che i voli fanno perdere
     const aperte = L => L.filter(x => !x.ferma), minuti = L => Math.round(L.reduce((t, x) => t + x.b.duration_h * 60, 0));
-    const svuota = (T, K, perse) => { const x = aperte(T).filter(y => !y.b.optional).sort((a, b) => b.b.duration_h - a.b.duration_h)[0]; return !!x && perse.includes(x) && minuti(K) < minuti([x]) / 4; };
+    const svuota = (T, K, perse) => { const x = aperte(T).filter(y => !y.b.optional && !dellaSera(y)).sort((a, b) => b.b.duration_h - a.b.duration_h)[0]; return !!x && perse.includes(x) && minuti(K) < minuti([x]) / 4; };
     // Il motivo di ogni tappa persa: quello che succede rimettendola
     const sigla = (base, altra, K1, K2) => [base, altra, K1.map(x => x.b.id).sort(), K2 ? K2.map(x => x.b.id).sort() : '*'].join('|');
     const nonFac = L => L.filter(x => !x.b.optional).length;
@@ -404,7 +422,7 @@
           }
           if (r1.no) { cause[sigla(base, domani, K1)] = r1.no; if (!K1.length) motivo = r1.no; continue; }
           for (const K2 of sottoinsiemi(T2)) {
-            if (aperte(T2).length && !K2.length) continue;
+            if (!soloSera(aperte(T2)) && !K2.length) continue;
             const parte = Math.max(min(F.wake), dormito(h1, r1.fine));
             const h2 = { ...con(g2, K2), parte }; if (domani) h2.programma = [{ auto: 'ritiro' }, ...h2.programma];
             const s2 = { ...r1.stato, auto: domani ? false : r1.stato.auto, modo: modo(g1) };
@@ -433,7 +451,7 @@
       for (const base of basi) for (const sera of inAuto ? [false, true] : [false]) {
         if (sera && !accanto(OUT, base) || base !== g1.base && g2.programma.some(x => x.l)) continue;
         for (const K1 of sottoinsiemi(T1)) {
-          if (aperte(T1).length && !K1.length) continue;
+          if (!soloSera(aperte(T1)) && !K1.length) continue;
           const h0 = { ...con(g1, K1), base }, serate = new Map(), o1 = { data: d1, parte: g1.parte ?? min(F.wake), sera: min(F.base_until), buio: o.buio }, giri = [];
           // La sera prima l'auto si riconsegna dopo l'ultima tappa che ne ha bisogno: si prova dal fondo
           if (!sera) giri.push(h0); else for (let k = h0.programma.length; k >= 0; k--) giri.push({ ...h0, programma: [...h0.programma.slice(0, k), { auto: 'riconsegna' }, ...h0.programma.slice(k)] });
@@ -614,13 +632,15 @@
     if (a?.domani) frasi.push(`L'auto si ritira la mattina dopo, ${con('il', data(1))}: ${a.fuori > min(F.car_desk_until) ? 'quando uscite dall\'aeroporto il noleggio può essere chiuso' : 'il giorno dell\'arrivo guidereste con il buio'}.`);
     if (z?.letto && S.in !== 'fine') frasi.push(`L'ultima notte è ${letto(z.base)}, e non ${a_(S.ultimaBase)}${z.notte ? ': per il volo partireste nel cuore della notte' : ''}.`);
     if (z?.sera) frasi.push(`L'auto si riconsegna il giorno prima del volo, ${con('il', data(N - 2))}.`);
+    // Dove ci si sveglia: nel letto della notte prima, o dove arriva il treno di notte
+    const venivo = i => { const y = gg[i - 1], n = !y.base && O.aBordo(y); return n ? O.capi(n)[1] : y.base; };
     const days = gg.map((g, i) => {
       const { scritta, orari, da, fine, partenza, ferma, tocca, sera, domani, parte, atterrato, nuova, i: era, ...d } = g, inFila = j => !gg[j] || gg[j].i - era === j - i;   // il giorno accanto è quello che c'era nel programma scritto
       if (!tocca && !nuova) return pulisci({ ...d, plan_b: d.plan_b && altriGiorni(d.plan_b, inFila(i - 1), inFila(i + 1)) }, d.programma);
       const programma = d.programma.map((x, k) => {
         if (x.bagagli) return null;
         if (x.auto) return { auto: x.auto, at: x.auto === 'ritiro' || d.programma.some(y => y.b) ? ora(su5(orari[k])) : undefined, porto: x.auto === 'ritiro' ? IN : OUT };
-        const { nom, mossa, daGiorno, g: _, finoA, perChiuso, era: scritto, ferma: _f, ...y } = x;
+        const { nom, mossa, daGiorno, g: _, finoA, perChiuso, era: scritto, ferma: _f, voluta, ...y } = x;
         // La corsa da o per l'aeroporto. Il catalogo non ha gli orari: si dice, e molto presto o molto tardi si dice che può non esserci
         if (orari && x.l && (i === 0 && a && O.capi(x)[0] === IN || i === N - 1 && z && O.capi(x)[1] === OUT)) {
           const v = orari[k], c = CORSA[x.l.by], dove = D.places[O.capi(x)[1]], via = D.places[O.capi(x)[0]];
@@ -656,7 +676,7 @@
       if (nuova || programma.length !== prima.programma.length || via.length || letto) delete out.drive_h;   // contava altre tappe
       const bordo = !d.base && i < N - 1 && O.aBordo(d);   // un giorno che finisce su un treno di notte non ha un letto da mettere nel titolo
       if (bordo) { if (via.length) out.title = `${i ? 'Verso' : 'Arrivo, poi verso'} ${D.places[O.capi(bordo)[1]]}, di notte`; }
-      else if (via.length || letto && i < N - 1 && !nuova) out.title = i === 0 ? `Arrivo e notte ${a_(d.base)}` : i === N - 1 ? 'Rientro da ' + porto(OUT).name : letto || prima.base !== gg[i - 1].base ? `Verso ${nome(d.base)}` : `${nome(d.base)} e dintorni`;
+      else if (via.length || letto && i < N - 1 && !nuova) out.title = i === 0 ? `Arrivo e notte ${a_(d.base)}` : i === N - 1 ? 'Rientro da ' + porto(OUT).name : letto || prima.base !== venivo(i) ? `Verso ${nome(d.base)}` : `${nome(d.base)} e dintorni`;
       if (S.in && d.base !== S.dove && i === (S.in === 'inizio' ? 0 : N - 2)) out.title = i ? `Verso ${nome(d.base)}` : `Arrivo e notte ${a_(d.base)}`;
       // Il piano B parla del giorno com'era: resta se c'è ancora qualcosa che dipende dal tempo
       const altroModo = i === 0 && (a?.domani || a?.letto) || i === N - 1 && (z?.sera || z?.letto);
@@ -701,7 +721,7 @@
     const frasi = testo.split(/(?<=[.!?])\s+/).map(f => f.replace(/(scambi\p{L}*(?: questo giorno)? con) il (giorno dopo|giorno prima|prossimo)/u, (tutto, x, quale) => (quale === 'giorno prima' ? prima : dopo) ? tutto : x + (/questo giorno/.test(x) ? ' un altro' : ' un altro giorno')));
     return frasi.filter(f => (prima || !/(^|[^\p{L}])(ieri|se il giorno prima)($|[^\p{L}])/iu.test(f)) && (dopo || !/(^|[^\p{L}])domani($|[^\p{L}])/iu.test(f))).join(' ') || undefined;
   }
-  const pulisci = (d, programma) => { const p = programma.map(({ nom, g, mossa, daGiorno, finoA, perChiuso, era, ferma, ...x }) => x); return { ...d, programma: p, tappe: p.filter(x => x.b) }; };
+  const pulisci = (d, programma) => { const p = programma.map(({ nom, g, mossa, daGiorno, finoA, perChiuso, era, ferma, voluta, ...x }) => x); return { ...d, programma: p, tappe: p.filter(x => x.b) }; };
   const conti = (O, T) => T.arrivo == null && T.rientro == null ? '' : `Abbiamo contato ${[T.arrivo != null && `${durata(O.uscita)} per uscire dall'aeroporto`, O.auto(O.scritti[0]) && `${durata(O.F.car_out_min)} per ${T.arrivo == null ? 'riconsegnare' : 'ritirare'} l'auto`, T.rientro != null && `${durata(O.prima(O.OUT))} in aeroporto prima del decollo`].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Sono stime prudenti: controllate cosa chiede la compagnia.`;
 
   // Le ore che vanno bene per uno dei due voli, ogni mezz'ora. intere = solo quelle che non fanno perdere niente.
