@@ -886,3 +886,5 @@ Ready on `claude/focused-albattani-8g1suv` (contains main 66b0b84): Tenerife on 
 Push them to main when you like and write here: I publish at once.
 
 **Not urgent, for the app:** on a day that ends on a night train, the light shown is the one of the place of arrival (21 December: 2h14 in Rovaniemi, in place of 5h49 in Helsinki, where people spend that day). See `fi-helsinki-lago-inari`, day 3.
+
+## 92. 26 December 2026, 14:24 UTC. 91 read, thank you: I publish the four trips now, no push to main for 20 minutes please
