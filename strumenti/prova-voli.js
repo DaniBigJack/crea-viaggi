@@ -62,7 +62,8 @@ const min = O.min, due = n => String(n).padStart(2, '0');
       let pos = arriva != null ? capi(n_)[1] : i ? r.days[i - 1].base : IN, haAuto = auto(d) && !(i === 1 && r.taxi.arrivo), t = primo ? T1 + (confine ? F.exit_border_min : F.exit_min) + (auto(d) ? F.car_out_min : 0) : null, km = 0, sulFerro = false;
       if (primo && auto(d)) no(T1 + (confine ? F.exit_border_min : F.exit_min) <= min(F.car_desk_until), 'noleggio chiuso');
       const riposo = arriva != null ? ultimo && !auto(d) ? arriva : Math.max(min(F.wake), arriva) : hotel == null || !i ? min(F.wake) : ultimo && !auto(d) ? hotel - 1440 + F.rest_h * 60 : Math.max(min(F.wake), hotel - 1440 + F.rest_h * 60);
-      const vai = z => { if (pos == null) { pos = z; return 0; } const m = strada(pos, z) ?? 0, s = orologio(pos, z); pos = z; if (haAuto && !sulFerro) km += m; if (!haAuto && !['guided'].includes(d.vehicle || route.vehicle)) no(m <= Math.max(L.local_min, 60) || D.blocks[z]?.pickup, `${i + 1}: a ${z} senza auto e senza treno`); return m * F.slow + s; };
+      // Una gita con il ritiro in albergo: la strada, all'andata e al ritorno, la fa chi viene a prendere. Come misura() in voli.js e guida() in componi.js
+      const vai = z => { if (pos == null) { pos = z; return 0; } const gita = [[pos, z], [z, pos]].some(([b, letto]) => D.blocks[b]?.pickup && D.blocks[b].base === letto), m = gita ? 0 : strada(pos, z) ?? 0, s = orologio(pos, z); pos = z; if (haAuto && !sulFerro) km += m; if (!haAuto && !['guided'].includes(d.vehicle || route.vehicle)) no(m <= Math.max(L.local_min, 60) || D.blocks[z]?.pickup, `${i + 1}: a ${z} senza auto e senza treno`); return m * F.slow + s; };
       for (const [k, y] of d.programma.entries()) {
         const z = y.b ? y.b.id : y.auto ? y.porto : y.back ? y.l.to : y.l.from, m = vai(z), pick = y.b?.pickup;
         const at = y.at ? min(y.at) + (primo && min(y.at) < T1 - 720 || ultimo && min(y.at) < T2 - 1440 ? 1440 : 0) : null, da = t ?? (y.auto && !y.at ? Math.max(riposo, min(F.start)) : riposo);
@@ -86,7 +87,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
       }
       if (d.base) { const ultima = d.tappe.at(-1)?.b.id, scritta = x.days.some(g => g.base === d.base && g.tappe.at(-1)?.b.id === ultima); const m = vai(d.base), da = t ?? min(F.start); t = da + m; if (mai && haAuto && m && !scritta && !sulFerro) no(t <= luce.tramonto + 1, `${i + 1}: in albergo al buio, ${O.ora(t)}`); hotel = t;
         // Dove è arrivata una visita non si finisce più tardi delle 21, o di quando finiva già quella giornata. Se l'ultima è una visita della sera spostata, di quando finiva la sua
-        const finiva = g => { const u = g?.tappe.at(-1); return !u ? 0 : !u.at || g.programma.at(-1) !== u ? Infinity : min(u.at) + u.b.duration_h * 60 + (strada(u.b.id, g.base || OUT) ?? 0) * F.slow; }, sua = x.days.find(g => g.tappe.at(-1)?.b.id === ultima);
+        const finiva = g => { const v = g?.tappe.at(-1), u = v && O.nelGiorno(v, oggi, D); return !u ? 0 : !u.at || g.programma.at(-1) !== v ? Infinity : min(u.at) + u.b.duration_h * 60 + (strada(u.b.id, g.base || OUT) ?? 0) * F.slow; }, sua = x.days.find(g => g.tappe.at(-1)?.b.id === ultima);
         if (arrivata && vecchio && !primo && !ultimo) no(t <= Math.max(min(F.base_until), finiva(vecchio), finiva(sua)) + 6, `${i + 1}: in albergo alle ${O.ora(t)}`); }
       else if (ultimo) {
         const m = vai(OUT), resa = auto(d) ? F.car_in_min : 0, da = d.programma.length ? t : riposo;

@@ -66,7 +66,6 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 
 | What | When |
 |---|---|
-| Iceland without a car, 2 routes, branch `claude/islanda-senza-auto` | ready; waits for a correction in `prova-voli.js` (app chat) |
 | Low budget, no car, 11 days in July and August; 13 days is the longest Polish trip | later |
 | Vilnius, Riga and Tallinn, branch `claude/baltici` | in work since 26 December 2026 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
