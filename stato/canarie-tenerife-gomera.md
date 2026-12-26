@@ -2,6 +2,41 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## Walking trips by bus (December 2026, branch `claude/canarie-selvagge`, not yet online)
+
+Two routes with `vehicle` `public`, airport TFS, all months, effort 3, `wild` 4. Tenerife only. No published route, place or ride was changed.
+
+| Route | Days | Nights | Cost per day, 1 / 2 / 4 people (April; July and December) |
+|---|---|---|---|
+| `es-bus-selvaggia` | 13 | La Laguna 5, Puerto de la Cruz 4, Los Cristianos 3 | 120 / 85 / 85; 135 / 90 / 90 |
+| `es-bus-creste` | 8 | La Laguna 3, Puerto 3, La Laguna 1 | 120 / 85 / 85; 130 / 90 / 90 |
+
+- **Why:** few answers for who asks "no car" and wildness 5. Every month, 4 to 14 days, budget and climate 0-2, wildness 1/3/5, effort 1-4, no car (14,256 answers): without a trip from 858 to 664, with wildness 5 from 622 to 463. What is left with 7-9 days is almost all effort 1: a trip with these walks must not come out there. 4, 5, 6, 10 and 11 days are the same as before.
+- **`wild` 4 and not 5:** the average of the places is about 3, and nights are in towns. Tried with 5: it fills no more gaps.
+- **New:** 3 places (`es-discesa-hidalgo`, `es-vueltas-taganana`, `es-portelas-masca`), 2 drafts, 6 rides, 3 `hubs`, 3 photos from Unsplash whose page names the place, 3 chapters, 2 missions, one line of `good_to_know` on walking alone and the last bus.
+- **Drafts:** `es-arenas-negras` and `es-monte-agua` have no photo that names the place (Unsplash searched, not Unsplash+). They wait in the Teide day and in the Drago day.
+- **The two walks in Anaga are `optional`**, with a true alternative by bus. Punta del Hidalgo: "Medium" on webtenerife.co.uk, but 1,300 m down and a path carved in the rock, so nobody is obliged. If the coordinating chat prefers effort 4, the route still comes out for effort 3, without that walk.
+- **Last night of `es-bus-creste` in La Laguna:** from Puerto the slow way to the airport takes more than three hours, and a take-off at 5:00 did not work.
+- **Timetables** read on titsa.com on 26 December 2026: 010, 015, 076, 077, 103, 105, 120, 273, 274, 275, 325, 343, 345, 348, 355, 363, 366, 460, 467, 473, 946, 947. **Read them again before summer 2027.** The only good morning ride for Las Vueltas is the 077 at 10:00; its time at Casas de la Cumbre, and the time of the 355 at Las Portelas, are not on the page: worked out, and the text says it.
+
+**Uncertain, to check** (from web search only, not read on an official page: tenerifeon.es refuses our reader):
+- From 15 December 2026 four trails from Cruz del Carmen need public transport and a booking. No source names the four: treated as if the walk to Punta del Hidalgo is one of them.
+- Punta del Hidalgo: climb and descent differ, 420 / 1,300 m (webtenerife, used here) and 624 / 1,503 m (Tenerife ON, in a search result).
+- Las Vueltas: falling stones are frequent and the path may be interrupted (AllTrails, February 2026). The walk is guided by others in July 2026, so it was open.
+- Las Portelas - Masca (PR TF 59): no notice of closure found on 8 November 2026. The area of Cruz de Hilda was closed in January 2026.
+- The position of the stop at Las Portelas is that of the village.
+
+**Left out:**
+- **La Gomera.** A new bus timetable was announced for the end of 2026 and could not be read; the one found is of October 2022. The sites of the island's buses are closed to our network. The Fred. Olsen boat San Sebastián - Playa Santiago - Valle Gran Rey exists (70 minutes, from 15 euros), but robots.txt forbids its timetable. An idea for later: walks from the door in Valle Gran Rey.
+- **Siete Cañadas** (16.6 km): one bus down a day, too little margin.
+- **Mistake to avoid:** on Wikimedia six requests were sent in a row and all got 429; the rule is to stop at the second. No more requests were made after that.
+
+**Two tests to look at (no test was changed):**
+- `strumenti/prova-abbina.js` line 133 asks `lista > 50`. The cases counted there are answers without a trip: filling gaps made them 44 (64 before). No wrong case (`mute` 0, `storte` 0).
+- `strumenti/prova-voli.js` line 472 fails on `is-reykjavik-senza-auto` (16 cases). It fails in the same way on the starting commit 8679aeb, without these routes: it is the correction already waited for in `STATO-CATALOGO.md`.
+
+**Checks:** `build.ps1` refuses nothing for this destination. The other results are in the report to the coordinating chat.
+
 ## Tenerife without a car (online since 25 December 2026)
 
 Three routes with `vehicle` `public` in `canarie-tenerife-gomera`, airport TFS, all months, Tenerife only. Old places, rides and routes are the same, except the texts on Anaga (below).

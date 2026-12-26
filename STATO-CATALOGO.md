@@ -9,7 +9,7 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 | Destination | Folder | Ready places | Drafts | Routes (without a car) |
 |---|---|---|---|---|
 | Albania del Sud | `albania-sud` | 15 | 6 | 3 (0) |
-| Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 40 | 9 | 10 (3) |
+| Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 12 (5) |
 | Costa Rica | `costa-rica` | 29 | 12 | 3 (0) |
 | Creta | `creta` | 21 | 12 | 6 (6) |
 | Croazia dei laghi | `croazia` | 14 | 5 | 3 (0) |

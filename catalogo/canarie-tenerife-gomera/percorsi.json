@@ -1295,7 +1295,7 @@
           "title": "Dal bosco di nebbia giù al mare",
           "art": "laurisilva",
           "base": "la-laguna",
-          "plan_b": "Con pioggia, vento forte, sentiero chiuso o alto rischio di incendio non si scende: con la 50 si va a Punta del Hidalgo e si guarda l'oceano dalle piscine di roccia. Se la navetta è piena si sale con la 275, o con la 273 nel fine settimana.",
+          "plan_b": "Con pioggia, vento, caldo forte, sentiero chiuso o alto rischio di incendio non si scende: con la 50 si va a Punta del Hidalgo e si guarda l'oceano dalle piscine di roccia. Se la navetta è piena si sale con la 275, o con la 273 nel fine settimana.",
           "stops": [
             { "link": "es-bus-laguna-anaga", "at": "08:25" },
             { "block": "es-discesa-hidalgo", "at": "09:15" },
