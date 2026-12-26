@@ -62,8 +62,8 @@
       "duration_h": 3.5,
       "difficulty": 1,
       "wild": 3,
-      "cost_eur": null,
-      "cost_note": "Il prezzo cambia con la compagnia e il tipo di barca: non trovato su una pagina aperta da noi.",
+      "cost_eur": 131,
+      "cost_note": "Circa 131 € a persona: 1.295 e 1.490 NOK nei listini di due compagnie, per la barca con cabina. I gommoni veloci partono da circa 1.100 NOK. Il prezzo del 2027 si controlla prima di prenotare.",
       "optional": false,
       "weather": true,
       "warning": "In barca fa freddo anche a luglio. In primavera l'ingresso nel fiordo è vietato per la caduta di sassi. La durata è una stima. Orari e partenze dipendono dalla compagnia: si controllano, soprattutto a settembre, e si prenota prima di partire. La foto mostra una grande nave della costa: la gita si fa su un battello più piccolo.",
@@ -74,7 +74,10 @@
       "level": "researched",
       "sources": [
         "https://en.wikivoyage.org/wiki/Lofoten",
-        "https://www.nasjonaleturistveger.no/en/routes/lofoten/"
+        "https://www.nasjonaleturistveger.no/en/routes/lofoten/",
+        "https://brimexplorer.com/tours/silent-trollfjord-cruise",
+        "https://www.go2lofoten.no/en/raftsundet-trollfjord-cruise-2/",
+        "https://www.lofoten-explorer.no/sea-eagle-safari-and-trollfjord"
       ],
       "checked_at": "2026-12-25",
       "open": [

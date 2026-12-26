@@ -32,15 +32,12 @@
    "art": "thpalazzo",
    "car_free": true,
    "cost_note": "500 baht (sito ufficiale, dicembre 2026), con il Wat Phra Kaew e il museo dei tessuti.",
-   "warning": "I biglietti si vendono dalle 8:30 alle 15:30. Spalle e ginocchia coperte. Se per strada qualcuno dice che è chiuso, si va lo stesso a guardare alla porta. Nelle cerimonie reali una parte può chiudere.",
+   "warning": "Per le cerimonie reali chiude, e l'avviso può uscire solo pochi giorni prima: dal 12 al 20 dicembre 2026 è rimasto chiuso. Ce ne sono altre dal 1° al 5 febbraio 2027: la sera prima si guarda royalgrandpalace.th. I biglietti si vendono dalle 8:30 alle 15:30. Spalle e ginocchia coperte. Se per strada qualcuno dice che è chiuso e il sito non lo dice, si va lo stesso a guardare alla porta.",
    "photo": "grande-palazzo",
    "chapter": "grande-palazzo",
    "level": "researched",
-   "sources": [
-    "https://www.royalgrandpalace.th/en/visit/practical-information",
-    "https://www.roughguides.com/thailand/bangkok/"
-   ],
-   "checked_at": "2026-12-25"
+   "sources": ["https://www.royalgrandpalace.th/en/visit/practical-information", "https://www.roughguides.com/thailand/bangkok/", "https://www.nationthailand.com/news/general/40074867", "https://asianews.network/bangkoks-grand-palace-and-wat-phra-kaew-to-close-from-december-12-20-for-royal-cremation/"],
+   "checked_at": "2026-12-26"
   },
   {
    "id": "th-wat-pho",

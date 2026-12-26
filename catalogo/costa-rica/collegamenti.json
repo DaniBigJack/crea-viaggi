@@ -23,13 +23,15 @@
         12
       ],
       "weather": false,
-      "cost_eur": null,
-      "cost_note": "Pochi euro a persona, si paga in contanti in colón al molo; le fonti danno prezzi diversi. Il parcheggio custodito si paga a parte.",
+      "cost_eur": 7.5,
+      "cost_note": "Circa 7,5 € a persona, in contanti in colón al molo: le fonti vanno da 7 a 10 $. Il parcheggio custodito si paga a parte.",
       "text": "Barca pubblica lungo il fiume La Suerte e i canali: a Tortuguero non arrivano strade. Dal molo parte alle 7:30, 12:30 e 16:30; dal villaggio alle 5:30, 9, 11 e 14:45. L'auto resta al molo.",
       "warning": "Gli orari cambiano: si controllano il giorno prima. Si arriva al molo un'ora prima. Bagagli piccoli e un sacco impermeabile.",
       "sources": [
         "https://www.visitcostarica.com/where-to-go/protected-areas/tortuguero-national-park",
-        "https://en.wikivoyage.org/wiki/Tortuguero"
+        "https://en.wikivoyage.org/wiki/Tortuguero",
+        "https://www.costaricatraveler.org/tortuguero-tours-from-san-jose-2-day-vs-3-day-packages/",
+        "https://www.tortugueroexplorer.com/"
       ],
       "checked_at": "2026-12-23"
     },

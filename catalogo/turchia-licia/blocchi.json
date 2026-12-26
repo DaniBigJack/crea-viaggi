@@ -147,8 +147,8 @@
       "duration_h": 3,
       "difficulty": 2,
       "wild": 3,
-      "cost_eur": 10,
-      "cost_note": "10 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "cost_eur": 11,
+      "cost_note": "11 € dal 1° aprile 2027, prima 10 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
       "optional": false,
       "weather": false,
       "open": [
@@ -158,13 +158,8 @@
       "warning": "Dal 1° novembre al 1° maggio chiude alle 17, con ultimo biglietto alle 16:30. Sulle spiagge non ci sono docce né cabine.",
       "text": "Una città fondata, si racconta, da gente di Rodi intorno al 690 avanti Cristo, su una penisola con tre porti naturali. La strada antica unisce il porto centrale a quello a sud, tra le terme, le piazze e un teatro per 1500 persone che guarda i monti. Poi si fa il bagno, tra i pini e le rovine.",
       "level": "researched",
-      "sources": [
-        "https://turkishmuseums.com/museum/detail/1970-antalya-myra-archaeological-site/1970/4",
-        "https://muze.gov.tr/muze-detay?SectionId=PHS01&DistId=PHS",
-        "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
-        "https://turkeytravelplanner.com/go/med/phaselis/index.html"
-      ],
-      "checked_at": "2026-12-25",
+      "sources": ["https://turkishmuseums.com/museum/detail/1970-antalya-myra-archaeological-site/1970/4", "https://muze.gov.tr/muze-detay?SectionId=PHS01&DistId=PHS", "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html", "https://turkeytravelplanner.com/go/med/phaselis/index.html", "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf", "https://www.turizmekonomi.com/muze-ve-oren-yerlerinin-giris-ucretlerine-zam-geliyor"],
+      "checked_at": "2026-12-26",
       "photo": "phaselis",
       "chapter": "phaselis"
     },
@@ -189,8 +184,8 @@
       "duration_h": 2.5,
       "difficulty": 2,
       "wild": 3,
-      "cost_eur": 10,
-      "cost_note": "10 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "cost_eur": 11,
+      "cost_note": "11 € dal 1° aprile 2027, prima 10 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
       "optional": false,
       "weather": false,
       "open": [
@@ -200,15 +195,8 @@
       "warning": "Dal 1° novembre al 1° maggio chiude alle 17, con ultimo biglietto alle 16:30. Ad Olympos non c'è un bancomat: si portano contanti.",
       "text": "Una città antica nascosta tra gli alberi, lungo un piccolo fiume che arriva in spiaggia. Era una delle sei grandi della Lega licia e per un periodo fu un covo di pirati. Si cammina tra tombe, terme, chiese e la grande porta di un piccolo tempio, senza fretta. Da Çıralı ci si arriva a piedi lungo il mare, in un quarto d'ora.",
       "level": "researched",
-      "sources": [
-        "https://muze.gov.tr/muze-detay?SectionId=OLY01&DistId=OLY",
-        "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
-        "https://www.turkishmuseums.com/museum/detail/1967-antalya-olympos-oren-yeri/1967/1",
-        "https://turkeytravelplanner.com/go/med/olimpos/cirali.html",
-        "https://turkeytravelplanner.com/go/med/olimpos/index.html",
-        "https://www.fethiyetours.com/best-of-fethiye/tlos-ancient-city/"
-      ],
-      "checked_at": "2026-12-25",
+      "sources": ["https://muze.gov.tr/muze-detay?SectionId=OLY01&DistId=OLY", "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html", "https://www.turkishmuseums.com/museum/detail/1967-antalya-olympos-oren-yeri/1967/1", "https://turkeytravelplanner.com/go/med/olimpos/cirali.html", "https://turkeytravelplanner.com/go/med/olimpos/index.html", "https://www.fethiyetours.com/best-of-fethiye/tlos-ancient-city/", "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf", "https://www.turizmekonomi.com/muze-ve-oren-yerlerinin-giris-ucretlerine-zam-geliyor"],
+      "checked_at": "2026-12-26",
       "photo": "olympos",
       "chapter": "olympos"
     },
@@ -571,8 +559,8 @@
       "duration_h": 2,
       "difficulty": 2,
       "wild": 2,
-      "cost_eur": 3,
-      "cost_note": "3 €, solo in contanti e in lire, al cambio del giorno.",
+      "cost_eur": 5,
+      "cost_note": "5 € dal 1° aprile 2027, prima 3 €: solo in contanti e in lire, al cambio del giorno.",
       "optional": false,
       "weather": false,
       "open": [
@@ -582,12 +570,8 @@
       "warning": "Le due chiese sono chiuse per sicurezza: si guardano da fuori. Attenzione ai muri instabili e alle cisterne aperte al livello del terreno. È vietato fumare. Dopo la biglietteria non si trova da bere.",
       "text": "Centinaia di case di pietra senza tetto salgono sulla collina. Si chiamava Levissi e ci vivevano greci ortodossi, fino allo scambio di popolazioni del 1923: dovettero partire tutti. Le case furono costruite in modo che nessuna togliesse luce o vista a un'altra. Sugli intonaci resta un po' di azzurro.",
       "level": "researched",
-      "sources": [
-        "https://www.turkishmuseums.com/museum/detail/2187-mugla-kayakoy-archaeological-site/2187/4",
-        "https://www.fethiyetours.com/best-of-fethiye/kayakoy-ghost-town/",
-        "https://lycian-way.com/transport/route/fethiye/kayakoy/"
-      ],
-      "checked_at": "2026-12-25",
+      "sources": ["https://www.turkishmuseums.com/museum/detail/2187-mugla-kayakoy-archaeological-site/2187/4", "https://www.fethiyetours.com/best-of-fethiye/kayakoy-ghost-town/", "https://lycian-way.com/transport/route/fethiye/kayakoy/", "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf"],
+      "checked_at": "2026-12-26",
       "photo": "kayakoy",
       "chapter": "kayakoy"
     },
@@ -652,8 +636,8 @@
       "duration_h": 1.5,
       "difficulty": 2,
       "wild": 2,
-      "cost_eur": 3,
-      "cost_note": "3 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "cost_eur": 5,
+      "cost_note": "5 € dal 1° aprile 2027, prima 3 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
       "optional": false,
       "weather": false,
       "open": [
@@ -663,12 +647,8 @@
       "warning": "Dal 1° novembre al 1° maggio chiude alle 17. C'è poca ombra.",
       "text": "Era il centro della Lega licia, su due colline sopra la pianura. Accanto al teatro stanno le tombe a pilastro: la più famosa, delle Arpie, e una scritta in licio e in greco. Quando arrivarono i Persiani, nel sesto secolo avanti Cristo, i suoi abitanti resistettero a lungo prima di cedere. È patrimonio dell'Unesco con Letoon.",
       "level": "researched",
-      "sources": [
-        "https://www.turkishmuseums.com/museum/detail/1975-antalya-xanthos-archeological-site/1975/4",
-        "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
-        "https://lycian-way.com/sections/"
-      ],
-      "checked_at": "2026-12-25",
+      "sources": ["https://www.turkishmuseums.com/museum/detail/1975-antalya-xanthos-archeological-site/1975/4", "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html", "https://lycian-way.com/sections/", "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf"],
+      "checked_at": "2026-12-26",
       "photo": "xanthos",
       "chapter": "xanthos"
     },
@@ -693,8 +673,8 @@
       "duration_h": 1,
       "difficulty": 1,
       "wild": 3,
-      "cost_eur": 3,
-      "cost_note": "3 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "cost_eur": 5,
+      "cost_note": "5 € dal 1° aprile 2027, prima 3 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
       "optional": false,
       "weather": false,
       "open": [
@@ -704,11 +684,8 @@
       "warning": "Il minibus ferma a Kumluova, a circa un chilometro.",
       "text": "Il santuario di tutti i Lici, con tre templi uno accanto all'altro: per Leto e per i suoi figli, Artemide e Apollo. La grande fontana della sorgente sacra è ancora in parte sott'acqua. Qui è stata trovata una pietra scritta in tre lingue, licio, greco e aramaico. Poco lontano c'è un teatro ben conservato.",
       "level": "researched",
-      "sources": [
-        "https://www.turkishmuseums.com/museum/detail/2190-mugla-letoon-archaeological-site/2190/4",
-        "https://lycian-way.com/sections/"
-      ],
-      "checked_at": "2026-12-25",
+      "sources": ["https://www.turkishmuseums.com/museum/detail/2190-mugla-letoon-archaeological-site/2190/4", "https://lycian-way.com/sections/", "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf"],
+      "checked_at": "2026-12-26",
       "photo": "letoon",
       "chapter": "letoon"
     },
@@ -815,8 +792,8 @@
       "duration_h": 8.75,
       "difficulty": 2,
       "wild": 3,
-      "cost_eur": 45,
-      "cost_note": "2.500 lire nel 2026, circa 45 €, con il pulmino da Kaş, il pranzo e l'ingresso al castello. Altre barche costano da 2.000 a 2.500 lire. I prezzi del 2027 non sono ancora usciti.",
+      "cost_eur": 50,
+      "cost_note": "Circa 50 € in tutto. La barca costa 2.500 lire nel 2026, circa 45 €, con il pulmino da Kaş e il pranzo; altre da 2.000 a 2.500 lire. Il castello di Simena si paga a parte: 5 € dal 1° aprile 2027, ma un'altra lista ufficiale dice 15 €. Chi non sale non paga. I prezzi delle barche del 2027 non sono ancora usciti.",
       "optional": false,
       "weather": true,
       "open": [
@@ -828,13 +805,8 @@
       "book_ahead": true,
       "text": "La mattina un pulmino porta da Kaş a Üçağız, dove aspetta la barca. Lungo l'isola di Kekova si passa piano sopra muri, scale e moli di una città licia scesa in mare con i terremoti. Poi baie per nuotare, il pranzo a bordo e una sosta a Kaleköy, l'antica Simena: case, sarcofagi e un castello in cima.",
       "level": "researched",
-      "sources": [
-        "https://www.kasturlari.com/kas-kekova-tekne-turu/",
-        "https://kekovaboattour.com/kekova-boat-tour-prices/",
-        "https://kekovaboattour.com/weather/",
-        "https://www.turkishmuseums.com/museum/detail/1972-antalya-simena-archeological-site/1972/4"
-      ],
-      "checked_at": "2026-12-25",
+      "sources": ["https://www.kasturlari.com/kas-kekova-tekne-turu/", "https://kekovaboattour.com/kekova-boat-tour-prices/", "https://kekovaboattour.com/weather/", "https://www.turkishmuseums.com/museum/detail/1972-antalya-simena-archeological-site/1972/4", "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf", "https://www.turizmekonomi.com/muze-ve-oren-yerlerinin-giris-ucretlerine-zam-geliyor"],
+      "checked_at": "2026-12-26",
       "photo": "kekova",
       "chapter": "kekova"
     },

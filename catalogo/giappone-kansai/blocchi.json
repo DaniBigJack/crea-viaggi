@@ -163,8 +163,8 @@
       "duration_h": 1.5,
       "difficulty": 1,
       "wild": 1,
-      "cost_eur": 8,
-      "cost_note": "800 yen per il castello più 500 per il palazzo Ninomaru (2026). Il palazzo Honmaru costa altri 1000 yen, su prenotazione.",
+      "cost_eur": 12,
+      "cost_note": "Castello e palazzo Ninomaru insieme: 2000 yen dal 1° giugno 2027 per chi non abita a Kyoto, circa 12 €. Fino al 31 maggio 1300 yen, circa 8 €. Il palazzo Honmaru costa altri 1000 yen, su prenotazione.",
       "optional": false,
       "weather": false,
       "open": [
@@ -176,11 +176,8 @@
       "art": "gion",
       "chapter": "nijo",
       "level": "researched",
-      "sources": [
-        "https://www.japan-guide.com/e/e3918.html",
-        "https://nijo-jocastle.city.kyoto.lg.jp/?lang=en"
-      ],
-      "checked_at": "2026-12-24",
+      "sources": ["https://www.japan-guide.com/e/e3918.html", "https://nijo-jocastle.city.kyoto.lg.jp/?lang=en", "https://japancheapo.com/travel/kyoto-two-tier-pricing-plan/", "https://www.japantimes.co.jp/news/2026/10/01/japan/kyoto-pricing-world-heritage-castle/"],
+      "checked_at": "2026-12-26",
       "warning": "I giorni di chiusura sono quelli del palazzo Ninomaru: se il martedì è festa, chiude il giorno dopo."
     },
     {
@@ -911,12 +908,9 @@
       "art": "castello",
       "chapter": "himeji",
       "level": "researched",
-      "sources": [
-        "https://www.japan-guide.com/e/e3501.html",
-        "https://www.himejicastle.jp/en/"
-      ],
-      "checked_at": "2026-12-24",
-      "warning": "Le scale interne sono molto ripide e si fanno senza scarpe: servono calze spesse. All'ingresso danno una borsa per portare le scarpe con sé. Nei giorni affollati si aspetta."
+      "sources": ["https://www.japan-guide.com/e/e3501.html", "https://www.himejicastle.jp/en/", "https://www.city.himeji.lg.jp/castle/0000033820.html"],
+      "checked_at": "2026-12-26",
+      "warning": "Fino a circa fine luglio 2027 si restaurano una torretta e due porte vicino alla torre: si entra lo stesso, ma ci sono ponteggi e passaggi più stretti. Le scale interne sono molto ripide e si fanno senza scarpe: servono calze spesse. All'ingresso danno una borsa per portare le scarpe con sé. Nei giorni affollati si aspetta."
     },
     {
       "id": "jp-kinosaki",

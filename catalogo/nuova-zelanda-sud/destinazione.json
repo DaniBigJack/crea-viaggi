@@ -289,6 +289,7 @@
         -44.6966,
         169.1318
       ],
+      "bed": {"eur": [122, 162], "sources": ["https://westmeadowsmotel.co.nz/", "https://myqueenstowndiary.com/where-to-stay-in-wanaka/"], "checked_at": "2026-12-26"},
       "sleep": {
         "area": "In centro, vicino al lago",
         "why": "Il paese è raccolto sulla riva: negozi e ristoranti si raggiungono a piedi. D'estate è pieno di neozelandesi in vacanza.",

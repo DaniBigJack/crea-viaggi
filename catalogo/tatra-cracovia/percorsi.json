@@ -25,7 +25,7 @@
    "vehicle": "public",
    "airport": "KRK",
    "budget_day_eur": null,
-   "budget_note": "Il costo al giorno è una stima: letti e pasti vengono da guide di viaggio, non da preventivi. Il biglietto della miniera non è compreso: il prezzo cambia con il giorno.",
+   "budget_note": "Il costo al giorno è una stima: letti e pasti vengono da guide e listini, non da preventivi. Il biglietto della miniera è compreso; il suo prezzo cambia con il giorno.",
    "days": [
     {
      "title": "Arrivo e prima sera in piazza",
@@ -139,7 +139,7 @@
    "vehicle": "public",
    "airport": "KRK",
    "budget_day_eur": null,
-   "budget_note": "Il costo al giorno è una stima. A Natale, a Capodanno e nelle settimane di vacanza Zakopane costa di più.",
+   "budget_note": "Il costo al giorno è una stima. A Capodanno e nelle vacanze scolastiche di gennaio e febbraio Zakopane costa di più.",
    "days": [
     {
      "title": "Arrivo e prima sera in piazza",
@@ -326,7 +326,7 @@
    "vehicle": "public",
    "airport": "KRK",
    "budget_day_eur": null,
-   "budget_note": "Il costo al giorno è una stima. In agosto e nei ponti Zakopane costa di più. Il biglietto della miniera non è compreso: il prezzo cambia con il giorno.",
+   "budget_note": "Il costo al giorno è una stima. Nei ponti Zakopane costa di più. Il biglietto della miniera è compreso; il suo prezzo cambia con il giorno.",
    "days": [
     {
      "title": "Arrivo e prima sera in piazza",
@@ -538,7 +538,7 @@
    "vehicle": "public",
    "airport": "KRK",
    "budget_day_eur": null,
-   "budget_note": "Il costo al giorno è una stima. I taxi per le valli Kościeliska e Chochołowska non sono compresi: il prezzo si chiede in albergo. In agosto Zakopane costa di più.",
+   "budget_note": "Il costo al giorno è una stima. I taxi per le valli Kościeliska e Chochołowska sono compresi, divisi per due: il prezzo si conferma in albergo.",
    "days": [
     {
      "title": "Arrivo e prima sera in piazza",

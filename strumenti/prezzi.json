@@ -1,5 +1,5 @@
 {
- "_about": "Proposed prices for the catalogue, not used by the app. \"bed\" is the default of a destination, \"bases\" the price of single places (it becomes \"bed\" of the base). \"links\": one ride, one adult, one way, for \"cost_eur\" in collegamenti.json. \"candidates\": places that were not in the catalogue on 25 December 2026, with the same keys; the ids are only names for this file. See COSTI.md.",
+ "_about": "Proposed prices for the catalogue, not used by the app. \"bed\" is the default of a destination, \"bases\" the price of single places (it becomes \"bed\" of the base). \"links\": one ride, one adult, one way, for \"cost_eur\" in collegamenti.json. \"tickets\": one adult at one stop, for \"cost_eur\" in blocchi.json; the price of a whole boat, taxi or private guide is divided by two. \"candidates\": places that were not in the catalogue on 25 December 2026, with the same keys; the ids are only names for this file. See COSTI.md.",
  "destinations": {
   "islanda": {
    "high": [
@@ -1223,6 +1223,19 @@
       "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html"
      ],
      "checked_at": "2026-12-24"
+    },
+    "wanaka": {
+     "eur": [
+      122,
+      162
+     ],
+     "status": "weak",
+     "note": "Double room in a motel, NZD: studios from 295 on the page of one motel; about 350 in the high season at another, says a local guide. Average 322. Other months: 25% less, as for the rest of the island. Before 26 December 2026 it had the price of the whole island, 114. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+     "sources": [
+      "https://westmeadowsmotel.co.nz/",
+      "https://myqueenstowndiary.com/where-to-stay-in-wanaka/"
+     ],
+     "checked_at": "2026-12-26"
     }
    }
   },
@@ -1426,16 +1439,18 @@
     "tromso": {
      "eur": [
       145,
-      241
+      253
      ],
      "status": "weak",
-     "note": "Double room, NOK, one euro is 10.62. April and June to September: 1,200 to 1,900 in the centre; 1,000 to 2,000; 140 to 200 euros; official average of July 1,176 without 12% VAT and breakfast, so 1,317. April alone is a little lower, 900 to 1,500. December to March: 2,400 to 4,000 in the centre and 1,600 to 2,600 outside; 1,200 to 2,800; 140 to 200 euros; official averages 2,938 in December 2025, 2,831 in January and 2,964 in February 2026, with VAT about 3,260. The summer is sure, the winter is not: the pages go from 170 to 307 euros.",
+     "note": "Double room, NOK, one euro is 10.62. April and June to September: 1,200 to 1,900 in the centre; 1,000 to 2,000; 140 to 200 euros; official average of July 1,176 without 12% VAT and breakfast, so 1,317. April alone is a little lower, 900 to 1,500. December to March: 2,400 to 4,000 in the centre and 1,600 to 2,600 outside; 1,200 to 2,800; 140 to 200 euros; official averages 2,938 in December 2025, 2,831 in January and 2,964 in February 2026, with VAT about 3,260. The summer is sure, the winter is not: the pages go from 170 to 307 euros. On 26 December 2026 the winter went from 241 to 253: two hotels write on their own pages from 3,470 and from 3,990 NOK, about 350 euros, and count as one more page. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
      "sources": [
       "https://www.norwaytourism.org/where-to-stay-in-tromso/",
       "https://tromsonorwaytours.com/is-tromso-expensive",
-      "https://tromso-trip.com/blog/cheapest-time-tromso/"
+      "https://tromso-trip.com/blog/cheapest-time-tromso/",
+      "https://www.thonhotels.com/hotels/norway/tromso/thon-hotel-tromso/",
+      "https://www.thonhotels.com/hotels/norway/tromso/thon-hotel-polar/"
      ],
-     "checked_at": "2026-12-25"
+     "checked_at": "2026-12-26"
     },
     "mefjordvaer": {
      "eur": 251,
@@ -1505,7 +1520,11 @@
    }
   },
   "tatra-cracovia": {
-   "high": [],
+   "high": [
+    7,
+    8,
+    12
+   ],
    "local": {
     "eur": 4.5,
     "status": "ok",
@@ -1516,38 +1535,58 @@
     "checked_at": "2026-12-25"
    },
    "food": {
-    "eur": 25,
+    "eur": 30,
     "status": "weak",
-    "note": "One adult, one day, about 110 zloty: a simple lunch 40, a dinner 55, breakfast and a snack 15. Rough Guides: two courses and a drink 40 zloty outside Warsaw and Krakow. Routard: a cheap meal under 40, a middle one 40 to 70. The sum is ours.",
+    "note": "One adult, one day, about 133 zloty: breakfast 22, a set lunch 38, a dinner with a drink 73. Main course at dinner 40 to 75, set lunch 38 to 47, three courses in a restaurant 101. The sum is ours, from the prices of the pages. Before 26 December 2026: 25, a sum with a dinner of 55. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
     "sources": [
-     "https://www.roughguides.com/poland/eating-drinking/",
-     "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
-     "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+     "https://krakvel.com/en/travel-guide/krakow-travel-budget-how-much-does-a-trip-really-cost",
+     "https://www.thepolandguide.com/practical/poland-budget-guide/",
+     "https://turystycznyninja.pl/ceny/polska/krakow/",
+     "https://www.roughguides.com/poland/eating-drinking/"
     ],
-    "checked_at": "2026-12-25"
+    "checked_at": "2026-12-26"
    },
    "bases": {
     "krakow": {
-     "eur": 80,
-     "status": "weak",
-     "note": "Double room. Routard: middle class 250 to 350 zloty in Poland, 20 to 30% more in Krakow, so about 375 zloty or 85 euros. Wikivoyage: a one-bedroom flat in the old town 60 to 90 euros. No page gives prices by month: weekends and festivals cost more.",
-     "sources": [
-      "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
-      "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+     "eur": [
+      82,
+      98
      ],
-     "checked_at": "2026-12-25"
+     "status": "weak",
+     "note": "Double room, zloty: 300 to 500; 375 (middle class 250 to 350 in Poland, 20 to 30% more in Krakow); flat 60 to 90 euros; three stars 70 to 120 euros; own pages of five small hotels, cheapest rooms, 189 to 490, 296 in the middle. Average 365. July, August and December: 20% more, as one page says for the summer (15 to 25%); another gives up to 430 from June to September, at Easter and at Christmas. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+     "sources": [
+      "https://krakvel.com/en/travel-guide/krakow-travel-budget-how-much-does-a-trip-really-cost",
+      "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
+      "https://en.wikivoyage.org/wiki/Krak%C3%B3w",
+      "https://www.machupicchu.org/krakow-budget-guide-2026-complete-cost-breakdown.htm",
+      "https://visitkrakow.com/midrange-hotels-in-krakow/",
+      "https://www.bridgesuites.pl/pokoje-i-apartamenty/pokoj-standard",
+      "https://www.hotelgalicya.pl/pokoje",
+      "https://www.hotelatrium.pl/en/rooms",
+      "https://www.krakow-optima.pl/cennik/"
+     ],
+     "checked_at": "2026-12-26"
     },
     "zakopane": {
-     "eur": 61,
+     "eur": [
+      53,
+      60
+     ],
      "status": "weak",
-     "note": "Double room. Routard: middle class 250 to 350 zloty, 68 euros in the middle. Wikivoyage: from 240 zloty, 54 euros (October 2026). Too low for Christmas, New Year, the winter school holidays and August: no page gives a figure for them.",
+     "note": "Double room without breakfast, zloty: own price lists 200 (Storczyk), 180 (Bella), 240 (Arnika, spring 2027), 160 to 180 (Podreglami), from 300 (Sienkiewiczowka); guides 300, 240. Average 233. Summer and winter holidays: 15% more, the average of the three price lists that give both (240, 190, 280). Christmas and New Year are dearer still: 300 to 460 in the same houses. The old price, 61, was not too low: the houses' own lists are cheaper than the guides. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
      "sources": [
+      "https://storczykzakopane.pl/pokoje-zakopane.html",
+      "https://www.willabella.pl/cennik",
+      "https://www.pensjonatarnika.com/",
+      "https://podreglami.pl/cennik.html",
+      "https://sienkiewiczowka.pl/",
       "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
       "https://en.wikivoyage.org/wiki/Zakopane"
      ],
-     "checked_at": "2026-12-25"
+     "checked_at": "2026-12-26"
     }
-   }
+   },
+   "high_note": "The months that are dearer in both towns: the summer and Christmas. In Zakopane the winter school holidays (the middle of January to the end of February) are dearer too, but Krakow is not, and one list has to serve both towns: in those weeks Zakopane costs about 4 euros a person a night more than the figure."
   }
  },
  "car_extra": {
@@ -1914,34 +1953,37 @@
    "complete": true
   },
   "nz-balene-e-baie": {
-   "eur": 0,
+   "eur": 10,
    "status": "ok",
-   "note": "The other paid car parks are already in the tickets of the stops. The South Island has no toll roads.",
+   "note": "Paid car parks of the stops: Kura Tawhiti 4, Devils Punchbowl 3, Punakaiki 3. The fees are per car: until 26 December 2026 they stood in the tickets of the stops and were counted for each person. The South Island has no toll roads.",
    "sources": [
-    "https://nzpocketguide.com/toll-roads-new-zealand/"
+    "https://nzpocketguide.com/toll-roads-new-zealand/",
+    "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
    ],
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-26",
    "complete": true
   },
   "nz-grande-giro": {
-   "eur": 18,
+   "eur": 48,
    "status": "ok",
-   "note": "Milford Sound 35 NZD, the most for one day, from our catalogue. The other paid car parks are already in the tickets of the stops. The South Island has no toll roads.",
+   "note": "Milford Sound 35 NZD, the most for one day, from our catalogue. Paid car parks of the stops: Kura Tawhiti 4, Devils Punchbowl 3, Franz Josef 3, Blue Pools 4, Hooker 13, Tasman 3. The fees are per car: until 26 December 2026 they stood in the tickets of the stops and were counted for each person. The South Island has no toll roads.",
    "sources": [
-    "https://nzpocketguide.com/toll-roads-new-zealand/"
+    "https://nzpocketguide.com/toll-roads-new-zealand/",
+    "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
    ],
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-26",
    "complete": true
   },
   "nz-alpi-e-fiordi": {
-   "eur": 18,
+   "eur": 34,
    "status": "ok",
-   "note": "Milford Sound 35 NZD, the most for one day, from our catalogue. The other paid car parks are already in the tickets of the stops. The South Island has no toll roads. Missing: the fee for leaving the car in Queenstown. The only company page read says from 100 to 2,000 NZD: a quote is needed.",
+   "note": "Milford Sound 35 NZD, the most for one day, from our catalogue. Paid car parks of the stops: Hooker 13, Tasman 3. The fees are per car: until 26 December 2026 they stood in the tickets of the stops and were counted for each person. The South Island has no toll roads. Missing: the fee for leaving the car in Queenstown. The only company page read says from 100 to 2,000 NZD: a quote is needed.",
    "sources": [
     "https://nzpocketguide.com/toll-roads-new-zealand/",
+    "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
     "https://www.gorentals.co.nz/services/one-way-car-rental/christchurch-to-queenstown/"
    ],
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-26",
    "complete": false
   },
   "no-lofoten-piano": {
@@ -2015,6 +2057,38 @@
    ],
    "checked_at": "2026-12-25",
    "complete": true
+  },
+  "no-fiordi-piano": {
+   "eur": 88,
+   "status": "ok",
+   "note": "In NOK, 941: Bergen toll 64 twice, one night in a garage in Bergen 280, Stegastein 21, ferries 69 and 81, Briksdal 50 (price of 2024), Alesund toll 31 twice, one night in a garage in Alesund 250. Same prices as no-bergen-alesund. Missing: the fee for leaving the car in another town, see no-bergen-alesund. A quote is needed.",
+   "sources": [
+    "https://www.fuel-prices.eu/tolls/norway/",
+    "https://en.visitbergen.com/things-to-do/norway-fjords/stegastein-viewpoint-near-flam-with-spectacular-fjord-views",
+    "https://travelingcanucks.com/?p=48838",
+    "https://en.visitbergen.com/visitor-information/travel-information/getting-here/driving-to-bergen/car-parking-and-car-parks",
+    "https://www.scandichotels.com/hotels/norway/alesund/scandic-parken/parking",
+    "https://en.wikipedia.org/wiki/Vigra_Fixed_Link",
+    "https://community.ricksteves.com/travel-forum/norway/ballpark-one-way-charges-for-rental-car"
+   ],
+   "checked_at": "2026-12-26",
+   "complete": false
+  },
+  "no-fiordi-due-settimane": {
+   "eur": 110,
+   "status": "ok",
+   "note": "In NOK, 1,171: Bergen toll 64 twice, two nights in a garage in Bergen 560, Stegastein 21, ferries 69 and 81, Alesund toll 31 twice, one night in a garage in Alesund 250. Same prices as no-bergen-alesund. Missing: the fee for leaving the car in another town, see no-bergen-alesund. A quote is needed.",
+   "sources": [
+    "https://www.fuel-prices.eu/tolls/norway/",
+    "https://en.visitbergen.com/things-to-do/norway-fjords/stegastein-viewpoint-near-flam-with-spectacular-fjord-views",
+    "https://travelingcanucks.com/?p=48838",
+    "https://en.visitbergen.com/visitor-information/travel-information/getting-here/driving-to-bergen/car-parking-and-car-parks",
+    "https://www.scandichotels.com/hotels/norway/alesund/scandic-parken/parking",
+    "https://en.wikipedia.org/wiki/Vigra_Fixed_Link",
+    "https://community.ricksteves.com/travel-forum/norway/ballpark-one-way-charges-for-rental-car"
+   ],
+   "checked_at": "2026-12-26",
+   "complete": false
   }
  },
  "links": {
@@ -2077,6 +2151,193 @@
     "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en"
    ],
    "checked_at": "2026-12-25"
+  },
+  "pl-taxi-koscieliska": {
+   "eur": 6.8,
+   "status": "ok",
+   "note": "One ride for the whole car, about 60 zloty, half each for two people. Price lists of three taxi companies: 50 to 70 and 50 to 80 on two pages of the same company, from 60, 50 to 60. The minibuses cost 5 to 7 zloty a person, say old guides. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.tatrataxi.pl/taxi-na-szlaki-turystyczne",
+    "https://www.tatrataxi.pl/cenniktaxizakopane",
+    "https://taxiemzetzakopane.pl/cennik/",
+    "https://funmati.pl/pl/cennik"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "pl-taxi-koscieliska-ritorno": {
+   "eur": 6.8,
+   "status": "ok",
+   "note": "One ride for the whole car, about 60 zloty, half each for two people. Price lists of three taxi companies: 50 to 70 and 50 to 80 on two pages of the same company, from 60, 50 to 60. The minibuses cost 5 to 7 zloty a person, say old guides. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.tatrataxi.pl/taxi-na-szlaki-turystyczne",
+    "https://www.tatrataxi.pl/cenniktaxizakopane",
+    "https://taxiemzetzakopane.pl/cennik/",
+    "https://funmati.pl/pl/cennik"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "pl-taxi-chocholowska": {
+   "eur": 8.8,
+   "status": "ok",
+   "note": "One ride for the whole car, about 78 zloty, half each for two people. Price lists of three taxi companies: 70 to 80 and 60 to 90 on two pages of the same company, from 90, 60 to 80. The minibuses cost 5 to 7 zloty a person, say old guides. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.tatrataxi.pl/taxi-na-szlaki-turystyczne",
+    "https://www.tatrataxi.pl/cenniktaxizakopane",
+    "https://taxiemzetzakopane.pl/cennik/",
+    "https://funmati.pl/pl/cennik"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "pl-taxi-chocholowska-ritorno": {
+   "eur": 8.8,
+   "status": "ok",
+   "note": "One ride for the whole car, about 78 zloty, half each for two people. Price lists of three taxi companies: 70 to 80 and 60 to 90 on two pages of the same company, from 90, 60 to 80. The minibuses cost 5 to 7 zloty a person, say old guides. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.tatrataxi.pl/taxi-na-szlaki-turystyczne",
+    "https://www.tatrataxi.pl/cenniktaxizakopane",
+    "https://taxiemzetzakopane.pl/cennik/",
+    "https://funmati.pl/pl/cennik"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "no-treno-bergen-myrdal": {
+   "eur": 33,
+   "status": "weak",
+   "note": "One way, adult, about 350 NOK: from 279 on the cheapest days (page of 8 December 2026); normal fare 350 to 380 (guide, prices of 2024 and 2025). Vy shows the fare only while booking. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://fjordjourneys.com/",
+    "https://www.bergen-trip.com/guides/norway-in-a-nutshell-guide/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "no-bus-svg-stavanger": {
+   "eur": 16.8,
+   "status": "weak",
+   "note": "179 NOK in the app, 220 on board by card, says a timetable site. The company's own page did not show the price of an adult. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://alleferger.com/ruter/buss-fb40-flybussen-stavanger/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "cr-barca-tortuguero": {
+   "eur": 7.5,
+   "status": "weak",
+   "note": "Public boat, one way: 7 to 10 USD in colones says a guide; 15.95 return on the page of a company. About 8. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.costaricatraveler.org/tortuguero-tours-from-san-jose-2-day-vs-3-day-packages/",
+    "https://www.tortugueroexplorer.com/"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ },
+ "tickets": {
+  "pl-wieliczka": {
+   "eur": 36,
+   "status": "ok",
+   "note": "159 zloty, standard ticket with a guide in English, on the mine's own page for a day of February 2027, read on 25 December 2026. Until 31 December 2026 it is 143. A guide says 179 (40 euros) from April to October 2027, at the end of March and in the Christmas weeks: the mine's page does not show those months yet.",
+   "sources": [
+    "https://www.wieliczka-saltmine.com/individual-tourist/useful-information/ticket-prices-and-visiting-hours",
+    "https://goplanready.com/wieliczka-salt-mine-ticket-price/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "no-trollfjord": {
+   "eur": 131,
+   "status": "ok",
+   "note": "Boat with a cabin from Svolvaer, adult: 1,490 and 1,295 NOK on the pages of two companies, 1,392 in the middle. Fast open boats cost 1,095 and 1,195. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://brimexplorer.com/tours/silent-trollfjord-cruise",
+    "https://www.go2lofoten.no/en/raftsundet-trollfjord-cruise-2/",
+    "https://www.lofoten-explorer.no/sea-eagle-safari-and-trollfjord"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "cr-corcovado": {
+   "eur": 103,
+   "status": "ok",
+   "note": "110 USD, one day at Sirena from Drake Bay with boat, guide, lunch and park ticket, on the pages of two companies. Others ask up to 165. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.gocorcovado.com/tours/",
+    "https://pachecotours.com/pricing.html"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "cr-balene": {
+   "eur": 76,
+   "status": "ok",
+   "note": "Boat trip from Uvita, one adult, USD: 75, 75, 79, 80, 78 to 90, 85, 90 on seven pages of companies; 81 in the middle. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://mytanfeet.com/booking/uvita-whale-watching-tour/",
+    "https://localbird.io/product/whale-watching-tour-swim-in-uvita/",
+    "https://costa-rica.com/en/tour/whale-and-dolphin-watching-tour-uvita/",
+    "https://exploreuvita.com/tour-item/whale-watching/",
+    "https://coralexpeditionscostarica.com/whale-watching-tour/",
+    "https://manuelantoniopark.net/tour/whale-watching-marino-ballena/",
+    "https://marinoballenanationalpark.org/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "cr-san-gerardo": {
+   "eur": 42,
+   "status": "ok",
+   "note": "Two hours with a guide in the valley, for two people, USD each: 35 a person; 100 for one to four people; 100 for one or two. 45 in the middle. Full days that start from other towns cost much more (265) and are not what the trip needs. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.elmiradordequetzales.com/en/tours/quetzals-tour/",
+    "https://www.quetzalexpertscr.com/tours",
+    "https://batsucr.com/tour-item/quetzal/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "cr-canali": {
+   "eur": 46,
+   "status": "ok",
+   "note": "Canoe with a guide about 32 USD (24.95 on the page of a company, 35 to 45 in a guide) plus the park ticket, 17 with tax. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.tortugueroexplorer.com/",
+    "https://www.costaricavibes.com/tortuguero-national-park/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "cr-tartarughe": {
+   "eur": 35,
+   "status": "ok",
+   "note": "Night walk with a guide, USD: 39.95 on the page of a company, 30 to 40 in a guide. 37 in the middle. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.tortugueroexplorer.com/",
+    "https://www.costaricavibes.com/tortuguero-national-park/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "ma-erg-chebbi": {
+   "eur": 21,
+   "status": "ok",
+   "note": "Camel ride at sunset, one person: from 15, 25, 20 to 30, 15 to 25 euros on the pages of four companies. A night in a camp with dinner and breakfast costs 60 to 90: it takes the place of the hotel and of two meals, so it is not added, or the night would count twice. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://www.excursionmerzouga.com/en/blog/camel-ride-merzouga",
+    "https://visitagafaydesert.com/2026/07/06/camel-trekking-merzouga/",
+    "https://overmoroccotours.com/camel-trekking-in-merzouga/",
+    "https://saharadesertsafari.com/merzouga-camel-ride-experience/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "mx-rio-lagartos": {
+   "eur": 55,
+   "status": "ok",
+   "note": "Per boat, pesos: 1,800; 1,800 to 2,600; 3,000. Average 2,333, half each for two people. The reserve asks about 125 pesos more a person. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+   "sources": [
+    "https://tourriolagartos.com/en/private-rio-lagartos-boat-tour/",
+    "https://el-cuyo.org/rio-lagartos/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "mx-celestun": {
+   "eur": 70.5,
+   "status": "ok",
+   "note": "3,000 pesos per boat, up to six people, from the page that the catalogue already had: half each for two people. With others in the queue it costs down to 500 pesos each.",
+   "sources": [
+    "https://yucatantoday.com/en/blog/how-to-visit-the-flamingos-in-celestun-with-the-kids"
+   ],
+   "checked_at": "2026-12-26"
   }
  },
  "candidates": {
@@ -2155,25 +2416,33 @@
      "checked_at": "2026-12-25"
     },
     "kas": {
-     "eur": 49,
-     "status": "ok",
-     "note": "30 to 75; pension with breakfast 30 to 60. Mid-range hotels 90 to 240 in the high season.",
+     "eur": [
+      52,
+      78
+     ],
+     "status": "weak",
+     "note": "Double: 30 to 75; pension with breakfast 30 to 60; pension 20 to 35 and boutique hotel 50 to 90; guesthouse and boutique hotel 1,200 to 5,000 lira in spring and autumn. Average of the four. July and August 50% more (30 to 50, or 40 to 60). Checked again on 26 December 2026: the pages agree, so it moves little. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
      "sources": [
       "https://theturkiyeguide.com/hotels/kas/",
-      "https://traveldojo.com/turkey/costs/"
+      "https://theturkiyeguide.com/city/kas/where-to-stay/",
+      "https://traveldojo.com/turkey/costs/",
+      "https://lycianway.co.uk/kas"
      ],
-     "checked_at": "2026-12-25"
+     "checked_at": "2026-12-26"
     },
     "cirali": {
-     "eur": 51,
-     "status": "weak",
-     "note": "Simple places in and around Olympos: 30 to 60; bungalow for two with half board 50 to 70 dollars in spring and autumn. The village of Cirali can cost much more: Hotel Cirali asks 170 for a double on its own page, which has no year.",
-     "sources": [
-      "https://traveldojo.com/turkey/costs/",
-      "https://myturkeyadventure.com/blog/olympos-treehouse-stay-2026-turkey-backpacker-guide",
-      "https://ciralihotel.com/eng/bungalow.html"
+     "eur": [
+      111,
+      166
      ],
-     "checked_at": "2026-12-25"
+     "status": "weak",
+     "note": "Double with breakfast in the village itself: 110 (Ikiz Pansiyon, own page, no year); 110 in March and April and 170 in September and October (Cirali Hotel, own page, no year); bungalow 45 to 120 (blog of a lodge of the village). Average of the three. July and August 50% more, as for the rest of the coast. The old price, 51, was of simple places at Olympos, another village. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+     "sources": [
+      "https://www.ikizpansiyon.com/fiyatlar.html",
+      "https://ciralihotel.com/eng/bungalow.html",
+      "https://www.lemongardenlodge.com/en/blog-detail/cirali-holiday-budget-cost-analysis-guide"
+     ],
+     "checked_at": "2026-12-26"
     }
    },
    "links": {
