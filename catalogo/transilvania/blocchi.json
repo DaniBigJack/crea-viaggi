@@ -1,0 +1,1190 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "ro-piata-sfatului",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "La piazza del Consiglio",
+   "category": "citta",
+   "ll": [
+    45.6421,
+    25.5889
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La piazza è sempre aperta e gratis. Il museo di storia dentro la Casa del Consiglio si paga a parte: 12 lei, chiuso il lunedì.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "text": "Case color pastello intorno e, nel mezzo, la Casa del Consiglio con la sua torre. Qui si tiene mercato dal 1364. La torre fu alzata tra il 1521 e il 1528: più tardi, a ogni ora, una sentinella suonava la tromba, e per questo la chiamano torre dei Trombettieri. Alle spalle dei tetti c'è il monte Tâmpa. La sera, con le luci accese, è il posto giusto per cominciare.",
+   "photo": "piata-sfatului",
+   "art": "piazza",
+   "chapter": "piata-sfatului",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pia%C8%9Ba_Sfatului",
+    "https://ro.wikipedia.org/wiki/Casa_Sfatului_din_Bra%C8%99ov",
+    "https://wowbrasov.com/en/the-city-of-brasov",
+    "https://wowbrasov.com/en/what-to-do-in-brasov-on-a-rainy-day"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-biserica-neagra",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "La Chiesa Nera",
+   "category": "chiesa",
+   "ll": [
+    45.641,
+    25.588
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 5.6,
+   "cost_note": "30 lei. Studenti e pensionati 25, ragazzi 20, gratis fino a 7 anni.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "12:00",
+    "17:00"
+   ],
+   "closed_dates": [
+    "12-25",
+    "01-01"
+   ],
+   "car_free": true,
+   "warning": "Da metà ottobre ad aprile apre alle 10 dal martedì al sabato e alle 12 la domenica e il lunedì, fino alle 18. L'ultimo ingresso è 20 minuti prima. In novembre alcuni lunedì è chiusa per le pulizie. Durante le funzioni e i concerti non si gira: si guarda il sito il giorno prima.",
+   "text": "È la grande chiesa gotica dei sassoni di Transilvania: circa 89 metri di lunghezza e una torre di 65. Il nome si lega di solito al fumo dell'incendio del 1689, ma compare negli scritti solo alla fine dell'Ottocento, e c'è chi dà la colpa allo smog. Dentro c'è l'organo di Buchholz, finito nel 1839, con quasi quattromila canne. La campana più grande pesa oltre sei tonnellate.",
+   "photo": "biserica-neagra",
+   "art": "chiesa",
+   "chapter": "biserica-neagra",
+   "level": "researched",
+   "sources": [
+    "https://bisericaneagra.ro/en/program/",
+    "https://bisericaneagra.ro/en/the-history-of-the-black-church/",
+    "https://en.wikipedia.org/wiki/Biserica_Neagr%C4%83",
+    "https://wowbrasov.com/en/discover-the-black-church-in-brasov"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-strada-sforii",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "La via della Corda",
+   "category": "citta",
+   "ll": [
+    45.6394,
+    25.5884
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.25,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "È una strada: è gratis.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "text": "Strada Sforii è larga tra 111 e 135 centimetri e lunga circa 80 metri. È una delle strade più strette d'Europa: aprendo le braccia si toccano i due muri. Nacque come corridoio per chi spegneva gli incendi ed è nominata in documenti del Seicento. Collega due vie vicino alla porta di Șchei. Si passa in fila, e chi arriva dall'altra parte aspetta.",
+   "photo": "strada-sforii",
+   "art": "porta",
+   "chapter": "strada-sforii",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Strada_Sforii",
+    "https://wowbrasov.com/en/the-city-of-brasov"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-porta-caterina",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "La porta di Caterina e la porta di Șchei",
+   "category": "mura",
+   "ll": [
+    45.6383,
+    25.5867
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Si guardano da fuori, gratis.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "text": "La porta di Caterina, del 1559, sembra uscita da una fiaba, con quattro torrette agli angoli: di solito si spiegano come il segno che la città poteva condannare a morte. Per secoli fu l'unico ingresso dei romeni del quartiere di Șchei, che pagavano un pedaggio per vendere in città. Accanto, dal 1828, c'è la porta di Șchei, con tre archi, costruita per il traffico più pesante.",
+   "photo": "porta-caterina",
+   "art": "porta",
+   "chapter": "porta-caterina",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Catherine's_Gate",
+    "https://en.wikipedia.org/wiki/%C8%98chei_Gate",
+    "https://romaniatourism.com/brasov.html"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-schei",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Il quartiere di Șchei e la chiesa di San Nicola",
+   "category": "chiesa",
+   "ll": [
+    45.6359,
+    25.5813
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La passeggiata è gratis; per la chiesa non abbiamo trovato un biglietto. Il museo della Prima scuola romena, nel cortile, costa 20 lei secondo una guida del 2026.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "car_free": true,
+   "warning": "In chiesa si entra in silenzio e con le spalle coperte, fuori dalle funzioni. Per il museo una guida del 2026 dà mercoledì-venerdì 10-17, sabato 11-17, domenica 12-17; altre pagine danno orari diversi. D'inverno il selciato in salita può essere ghiacciato.",
+   "text": "Fuori dalle mura sassoni vivevano i romeni. Le case salgono basse lungo strade di pietra fino a piazza Unirii, dove c'è la chiesa ortodossa di San Nicola: prima di legno, poi di pietra dal 1495, con l'aiuto dei principi della Valacchia. Nel cortile c'è la Prima scuola romena, oggi museo di libri antichi. Nel cimitero riposa Nicolae Titulescu, che guidò l'assemblea della Società delle Nazioni.",
+   "photo": "schei",
+   "art": "schei",
+   "chapter": "schei",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/St._Nicholas_Church,_Bra%C8%99ov",
+    "https://en.wikipedia.org/wiki/%C8%98cheii_Bra%C8%99ovului",
+    "https://umblu-teleleu.ro/prima-scoala-romaneasca/",
+    "https://wowbrasov.com/en/the-city-of-brasov"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-tampa",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "In funivia sul Tâmpa",
+   "category": "montagna",
+   "ll": [
+    45.6389,
+    25.5933
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 8.4,
+   "cost_note": "45 lei andata e ritorno. Ragazzi da 6 a 12 anni 30 lei.",
+   "optional": false,
+   "weather": true,
+   "open": [
+    "12:30",
+    "15:30"
+   ],
+   "car_free": true,
+   "warning": "Il lunedì apre alle 12:30, gli altri giorni alle 10:30. Con vento forte la funivia può fermarsi. Non si scende a piedi all'alba, al tramonto o di notte e non si lascia cibo in giro. Se si vede un orso ci si allontana piano, senza correre, e si chiama il 112.",
+   "text": "La funivia sale in poco più di due minuti da 640 a 960 metri, sopra i tetti rossi. Dalla cima si vede tutta la città vecchia, con la Chiesa Nera nel mezzo; dopo una nevicata i tetti sono bianchi. È stata rinnovata e ha riaperto nell'ottobre 2025. Si sale e si scende in cabina: nel bosco del Tâmpa vivono gli orsi, e d'inverno i sentieri gelano.",
+   "photo": "tampa",
+   "art": "tampa",
+   "chapter": "tampa",
+   "level": "researched",
+   "sources": [
+    "https://wowbrasov.com/en/tampa-cable-car-brasov",
+    "https://www.mountlift.com/de-vizitat/telecabine-telegondole-telescaune-romania/telecabina-tampa",
+    "https://wowbrasov.com/en/bears-in-brasov"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-torre-bianca",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Dietro le mura e la Torre Bianca",
+   "category": "mura",
+   "ll": [
+    45.6434,
+    25.5862
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La passeggiata e le torri da fuori sono gratis. Non abbiamo trovato orari e prezzi per entrare.",
+   "optional": false,
+   "weather": true,
+   "open": "light",
+   "car_free": true,
+   "warning": "Con neve o ghiaccio i gradini scivolano: si resta sul viale in piano. Il bosco comincia subito dopo: si va con la luce, senza lasciare cibo in giro.",
+   "text": "Dietro le mura corre un viale lungo un ruscello, Strada După Ziduri: città da una parte, bosco dall'altra. Una scalinata di circa 200 gradini sale alla Torre Bianca, a forma di mezzo cerchio, difesa un tempo da stagnai e ramai. Per alcune cronache è del 1460, per altre del 1494. Da lassù si vedono i tetti e la Chiesa Nera, con il Tâmpa di fronte. Poco lontano c'è la Torre Nera.",
+   "photo": "torre-bianca",
+   "art": "tampa",
+   "chapter": "torre-bianca",
+   "level": "researched",
+   "sources": [
+    "https://ro.wikipedia.org/wiki/Turnul_Alb_din_Bra%C8%99ov",
+    "https://ro.wikipedia.org/wiki/Aleea_Dup%C4%83_ziduri",
+    "https://ro.wikipedia.org/wiki/Bastionul_Graft_din_Bra%C8%99ov",
+    "https://romaniatourism.com/brasov.html",
+    "https://wowbrasov.com/en/what-to-do-in-brasov-on-a-rainy-day"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-sinagoga",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "La sinagoga Beth Israel",
+   "category": "sinagoga",
+   "ll": [
+    45.6393,
+    25.5874
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 1.9,
+   "cost_note": "10 lei secondo le guide più recenti; altre dicono 5.",
+   "optional": false,
+   "weather": false,
+   "closed_days": [
+    6
+   ],
+   "car_free": true,
+   "warning": "Le guide non danno gli stessi orari: concordano solo sulla chiusura del sabato. Prima di andare si chiede all'albergo di telefonare. Se il portone è chiuso, da fuori si vede poco.",
+   "text": "È in fondo a un cortile, in strada Poarta Schei 29: una facciata chiara a righe rosse, con grandi vetrate. È ancora la sinagoga della comunità ebraica di Brașov, quindi si entra con rispetto e solo quando non ci sono preghiere. Nel cortile c'è un ricordo delle vittime della Shoah.",
+   "photo": "sinagoga",
+   "art": "schei",
+   "chapter": "sinagoga",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bra%C8%99ov_Synagogue",
+    "https://www.tripadvisor.co.uk/Attraction_Review-g295394-d5565566-Reviews-Zion_Neolog_Synagogue_Beit_Israel-Brasov_Brasov_County_Central_Romania_Transylvan.html",
+    "https://www.mstravelsolo.com/things-to-do-in-brasov-romania/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-bran",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Il castello di Bran",
+   "category": "castello",
+   "ll": [
+    45.515,
+    25.3672
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 18.7,
+   "cost_note": "100 lei, biglietto normale di novembre-dicembre 2026. Ragazzi da 5 a 17 anni 40 lei, studenti 60, da 65 anni 70.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "12:00",
+    "16:00"
+   ],
+   "warning": "Dal 1° novembre al 31 marzo il sito del castello dà 9-18, il lunedì 12-18; altre guide scrivono che chiude alle 16: per questo si va a mezzogiorno. Intorno a Natale e Capodanno l'orario può essere ridotto. Scale strette e soffitti bassi: chi cammina male chiede prima.",
+   "text": "Sta su uno sperone di roccia, a guardia del passo tra Transilvania e Valacchia. Nel 1377 il re Luigi d'Ungheria permise ai sassoni di Brașov di costruirlo, a loro spese. Dracula non c'entra: per gran parte degli storici Vlad l'Impalatore non ci abitò mai, e Bram Stoker non venne in Transilvania. La padrona vera fu la regina Maria di Romania, che lo ebbe in dono nel 1920 e lo riempì di stanze chiare.",
+   "photo": "bran",
+   "art": "bran",
+   "chapter": "bran",
+   "level": "researched",
+   "sources": [
+    "https://bran-castle.com/pages/plan-your-visit",
+    "https://bran-castle.com/pages/historical-chronology",
+    "https://en.wikipedia.org/wiki/Bran_Castle",
+    "https://wowbrasov.com/en/bran-castle-unraveling-the-history-and-legends-of-draculas-fortress-in-transylvania",
+    "https://wowbrasov.com/en/bran-castle-vs-peles-castle"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-peles",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Il castello di Peleș",
+   "category": "castello",
+   "ll": [
+    45.36,
+    25.5426
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 18.7,
+   "cost_note": "100 lei, piano terra e primo piano. Studenti 25 lei. È lo stesso prezzo sul sito del museo e nelle guide.",
+   "optional": true,
+   "weather": false,
+   "alternative": "In novembre di solito Peleș chiude per un mese di pulizie: nel 2026 dal 2 novembre al 1° dicembre. Allora si guarda da fuori e si entra a Pelișor, il castello piccolo a pochi minuti a piedi: 30 lei. Nel 2026 anche Pelișor è stato chiuso, ma fino al 3 novembre: prima di partire si guarda peles.ro.",
+   "open": [
+    "10:00",
+    "15:30"
+   ],
+   "closed_days": [
+    1,
+    2
+   ],
+   "closed_dates": [
+    "2026-12-25/2026-12-26",
+    "2027-01-01/2027-01-02"
+   ],
+   "book_ahead": true,
+   "warning": "Aperto dal mercoledì alla domenica: il mercoledì dalle 10, gli altri giorni dalle 9:15; ultimo ingresso alle 16, il 24 e il 31 dicembre alle 13. Il biglietto ha giorno e ora e non si cambia: si compra su bilete.peles.ro o alle macchinette vicino al castello.",
+   "text": "Il castello d'estate di Carlo I, il primo re di Romania, nel bosco sopra Sinaia. Fu inaugurato nel 1883 e i lavori andarono avanti fino al 1914. Fuori è tutto torri e travi, dentro ci sono circa 160 stanze di legno scolpito, vetrate, armi e specchi. La corrente elettrica arrivò nel 1884, da un generatore del castello. Con la neve sembra disegnato.",
+   "photo": "peles",
+   "art": "peles",
+   "chapter": "peles",
+   "level": "researched",
+   "sources": [
+    "https://peles.ro/en/program-si-taxe/",
+    "https://peles.ro/ro/anunturi/in-perioada-2-noiembrie-1-decembrie-2026-castelul-peles-va-fi-inchis-pentru-curatenie-generala-si-conservare-preventiva/",
+    "https://en.wikipedia.org/wiki/Pele%C8%99_Castle",
+    "https://romaniatourism.com/castles-fortresses-romania-peles-castle-sinaia.html",
+    "https://wowbrasov.com/en/discovering-peles-castle-a-magnificent-romanian-landmark",
+    "https://chefdevacanta.ro/castelul-peles-tarife-program-vizitare/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-pelisor",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Pelișor, il castello piccolo",
+   "category": "castello",
+   "ll": [
+    45.3605,
+    25.5405
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 5.6,
+   "cost_note": "30 lei. Studenti e pensionati la metà, secondo il sito del museo.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "15:30"
+   ],
+   "closed_days": [
+    1,
+    2
+   ],
+   "closed_dates": [
+    "2026-12-25/2026-12-26",
+    "2027-01-01/2027-01-02"
+   ],
+   "warning": "Ultimo ingresso alle 16:15. Nel 2026 è stato chiuso per pulizie dal 28 settembre al 3 novembre: in autunno si guarda prima peles.ro.",
+   "text": "È a pochi minuti da Peleș, ma è un altro mondo: stanze più piccole e chiare, senza corazze. Fu costruito tra il 1899 e il 1902 per i principi ereditari, Ferdinando e Maria, su disegno di Karel Liman. Maria, che poi diventò regina ed ebbe anche Bran, lo arredò con il suo gusto. È la visita giusta per chi trova Peleș troppo grande, o lo trova chiuso.",
+   "photo": "pelisor",
+   "art": "peles",
+   "chapter": "pelisor",
+   "level": "researched",
+   "sources": [
+    "https://peles.ro/en/program-si-taxe/",
+    "https://peles.ro/en/despre/istoricul-castelului-pelisor/",
+    "https://romaniatourism.com/castles-fortresses-romania-peles-castle-sinaia.html",
+    "https://valea-prahovei.ro/obiective/castelul-peles.html",
+    "https://chefdevacanta.ro/castelul-peles-tarife-program-vizitare/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-monastero-sinaia",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Il monastero di Sinaia",
+   "category": "chiesa",
+   "ll": [
+    45.3556,
+    25.5494
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "cost_note": "Il cortile è gratis. Il museo si paga a parte: non abbiamo trovato un prezzo sicuro.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "warning": "Si gira in silenzio, con spalle e gambe coperte, fuori dalle funzioni. D'inverno la chiesa vecchia e il museo aprono di solito solo su richiesta, per gruppi.",
+   "text": "Il paese prende il nome da qui: il monastero è del 1695 e si chiama come il monte Sinai. Ci sono due chiese, una piccola e antica e una grande dell'Ottocento, e i monaci ci vivono ancora. Prima che Peleș fosse pronto, il re Carlo e la regina Elisabetta abitarono qui accanto. È sulla strada tra la stazione e il castello: ci si ferma salendo o scendendo.",
+   "photo": "monastero-sinaia",
+   "art": "peles",
+   "chapter": "monastero-sinaia",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sinaia",
+    "https://romaniatourism.com/castles-fortresses-romania-peles-castle-sinaia.html",
+    "https://valea-prahovei.ro/obiective/manastirea-sinaia.html",
+    "https://peplaiuri.ro/manastirea-sinaia",
+    "https://wowbrasov.com/en/discovering-peles-castle-a-magnificent-romanian-landmark"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-piata-mare",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "La Piazza Grande di Sibiu",
+   "category": "citta",
+   "ll": [
+    45.7966,
+    24.152
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La piazza è sempre aperta e gratis.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "text": "È la più grande della città, e nel 1411 era già scritta nei documenti come mercato del grano. Sui tetti ci sono finestrelle basse e lunghe, come palpebre: sono gli \"occhi di Sibiu\", e sembra che le case guardino chi passa. Intorno ci sono il palazzo Brukenthal, la chiesa cattolica e la torre del Consiglio, in restauro e chiusa alle visite dal gennaio 2026 per circa due anni.",
+   "photo": "piata-mare",
+   "art": "sibiu",
+   "chapter": "piata-mare",
+   "level": "researched",
+   "sources": [
+    "https://romaniatourism.com/sibiu.html",
+    "https://turism.sibiu.ro/en/traseu/82",
+    "https://sibiu.ro/primaria/comunicat/14262"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-ponte-bugie",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "Il Ponte delle Bugie",
+   "category": "citta",
+   "ll": [
+    45.7979,
+    24.1514
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis, sempre aperto.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "text": "Sta nella Piazza Piccola, sopra la strada che scende alla città bassa. È del 1859 ed è il primo ponte di ghisa della Romania. Si racconta che crolli se qualcuno ci dice una bugia. Il nome viene forse da un gioco di parole: in tedesco era il Liegebrücke, il ponte \"sdraiato\", che suona quasi come Lügenbrücke, il ponte delle bugie. È ancora in piedi, quindi si può provare.",
+   "photo": "ponte-bugie",
+   "art": "ponte",
+   "chapter": "ponte-bugie",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bridge_of_Lies",
+    "https://www.atlasobscura.com/places/the-bridge-of-lies",
+    "https://turism.sibiu.ro/index.php/en/detalii/180"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-cattedrale-sibiu",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "La cattedrale evangelica di Sibiu",
+   "category": "chiesa",
+   "ll": [
+    45.7977,
+    24.1503
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 1.9,
+   "cost_note": "10 lei. Le guide non dicono tutte la stessa cosa: tra chiesa e torre si può arrivare a 15.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "12:00",
+    "16:00"
+   ],
+   "car_free": true,
+   "warning": "Non abbiamo trovato l'orario dell'inverno 2026-2027: il sito della provincia dà la torre aperta ogni giorno, il lunedì dalle 12 e gli altri giorni dalle 10 o dalle 11, fino alle 17. Si guarda il cartello all'ingresso. I gradini sono ripidi: non è una salita per chi soffre di vertigini.",
+   "text": "La chiesa dei sassoni di Sibiu, cominciata nel 1371 e finita nel 1520, ha una torre di 73 metri con quattro guglie più piccole intorno. Chi vuole sale per circa 200 gradini, stretti e ripidi: da lassù si vedono i tetti di tutta la città. Chi non sale trova una piazza tranquilla, Piața Huet.",
+   "photo": "cattedrale-sibiu",
+   "art": "sibiu",
+   "chapter": "cattedrale-sibiu",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sibiu_Lutheran_Cathedral",
+    "https://www.sibiu-turism.ro/Ce-vizitam-Destinatii-Orase-istorice-Sibiu-Puncte-de-atractie-Turnul-Bisericii-Evanghelice.aspx",
+    "https://our-story.ro/obiective-turistice-sibiu/",
+    "https://sibiunews.net/senzational-in-noaptea-muzeelor-locul-secret-din-sibiu-care-isi-deschide-portile-la-miezul-noptii-turnul-catedralei-evanghelice-se-vede-in-premiera-sub-clar-de-luna/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-brukenthal",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "Il palazzo Brukenthal",
+   "category": "museo",
+   "ll": [
+    45.7965,
+    24.1509
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 9.3,
+   "cost_note": "50 lei. Pensionati 25, studenti 12,50.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "09:00",
+    "15:30"
+   ],
+   "closed_days": [
+    1,
+    2
+   ],
+   "closed_days_months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "car_free": true,
+   "warning": "Orario d'inverno, dal 28 ottobre 2026: dal mercoledì alla domenica dalle 9 alle 17, la cassa chiude alle 16:15. Per la bella stagione si guarda prima il sito del museo.",
+   "text": "Il barone Samuel von Brukenthal governò la Transilvania dal 1777 al 1787 e si costruì questo palazzo per viverci e per i suoi quadri. Aprì al pubblico nel 1817: è il museo più antico della Romania. Ci sono circa 1.200 dipinti europei dal Quattrocento al Settecento, in saloni con stufe e tappezzerie. È il posto caldo di una giornata fredda.",
+   "photo": "brukenthal",
+   "art": "sibiu",
+   "chapter": "brukenthal",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Brukenthal_National_Museum",
+    "https://www.brukenthalmuseum.ro/mnb/istoric_detaliu_en/1088",
+    "https://mesageruldesibiu.ro/palatul-brukenthal-trece-la-programul-de-iarna-cand-pot-vizitatorii-sa-admire-colectiile-muzeului/",
+    "https://umblu-teleleu.ro/sibiu/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-mura-sibiu",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "Le torri di strada Cetății",
+   "category": "mura",
+   "ll": [
+    45.7937,
+    24.1519
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La strada è sempre aperta e gratis.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "car_free": true,
+   "text": "Le mura di Sibiu avevano 39 torri, e ogni pezzo era affidato a un mestiere. In questa strada ne restano tre del Quattrocento: quella degli archibugieri, quella dei carpentieri e quella dei vasai, unite da un camminamento coperto. Più avanti c'è la Torre Grossa, del Cinquecento, che è diventata una sala da concerti: qui nel 1778 ci fu il primo spettacolo teatrale della città.",
+   "photo": "mura-sibiu",
+   "art": "porta",
+   "chapter": "mura-sibiu",
+   "level": "researched",
+   "sources": [
+    "https://romaniatourism.com/sibiu.html",
+    "https://www.sibiu-turism.ro/Ce-vizitam-Destinatii-Orase-istorice-Sibiu-Centrul-istoric-Ziduri-de-fortificatii-turnuri-bastioane.aspx",
+    "https://turism.sibiu.ro/ro/fortificatie/sistemul-de-fortificaie"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-citta-bassa",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "Le scale e la Città Bassa",
+   "category": "citta",
+   "ll": [
+    45.7985,
+    24.15
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "È una passeggiata: è gratis.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "car_free": true,
+   "warning": "Con il ghiaccio le scale scivolano: si scende dalla strada.",
+   "text": "Sibiu è fatta di due città: quella alta, con le piazze dei mercanti, e quella bassa, con le case piccole e colorate degli artigiani. Le uniscono scale e strade ripide, e una passa proprio sotto il Ponte delle Bugie. Si scende senza fretta, si gira tra i tetti storti e si risale da un'altra parte.",
+   "photo": "citta-bassa",
+   "art": "ponte",
+   "chapter": "citta-bassa",
+   "level": "researched",
+   "sources": [
+    "https://romaniatourism.com/sibiu.html",
+    "https://turism.sibiu.ro/en/traseu/82",
+    "https://umblu-teleleu.ro/sibiu/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-cattedrale-ortodossa",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "La cattedrale ortodossa di Sibiu",
+   "category": "chiesa",
+   "ll": [
+    45.7962,
+    24.1493
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Non abbiamo trovato un biglietto.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "warning": "Non abbiamo trovato gli orari: se è chiusa si guarda da fuori. Spalle e gambe coperte.",
+   "text": "Una grande cupola di mattoni a righe chiare e scure, ispirata a Santa Sofia di Istanbul. Fu costruita all'inizio del Novecento, consacrata nel 1906 e dedicata alla Santa Trinità. Ha due campanili di circa 45 metri. È una chiesa viva: si entra piano, e se c'è una funzione si resta in fondo.",
+   "photo": "cattedrale-ortodossa",
+   "art": "chiesa",
+   "chapter": "cattedrale-ortodossa",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Sibiu",
+    "https://romaniatourism.com/sibiu.html",
+    "http://www.sibiu-turism.ro/Culture-and-Heritage-Religious-Heritage-Orthodox-Churches-The-Holy-Trinity-Orthodox-Cathedral-Sibiu.aspx"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-astra",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "Il museo all'aperto ASTRA",
+   "category": "museo",
+   "ll": [
+    45.7517,
+    24.129
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 9.3,
+   "cost_note": "50 lei. Pensionati 20, studenti 10, gratis sotto i 7 anni.",
+   "optional": false,
+   "weather": true,
+   "open": [
+    "09:00",
+    "14:00"
+   ],
+   "closed_dates": [
+    "2026-12-31/2027-01-01"
+   ],
+   "car_free": true,
+   "warning": "Dal 26 ottobre apre alle 8 (ingresso 1) o alle 9 (ingresso 2) e chiude alle 17; ultimo biglietto alle 16:45. Ci si arriva con il bus 13 dalla stazione, circa 18 minuti, uno ogni 20-30 minuti: l'ora del ritorno si guarda prima su tursib.ro. Con molta neve i viali laterali possono essere difficili.",
+   "text": "Nel bosco di Dumbrava, a sud della città, sono stati rimontati mulini a vento e ad acqua, botteghe, fattorie e una chiesa di legno, arrivati da tutta la Romania. Il museo parla di oltre 400 edifici su 96 ettari, intorno a un lago, con dieci chilometri di viali: se ne sceglie un pezzo. Si sceglie prima che cosa vedere, i mulini o la chiesa, e il resto si lascia.",
+   "photo": "astra",
+   "art": "astra",
+   "chapter": "astra",
+   "level": "researched",
+   "sources": [
+    "https://muzeulastra.ro/en/colectii/muzeul-in-aer-liber/",
+    "https://en.wikipedia.org/wiki/ASTRA_Museum",
+    "https://www.oradesibiu.ro/2026/10/25/muzeul-in-aer-liber-din-dumbrava-sibiului-schimba-programul-de-vizitare/",
+    "https://mesageruldesibiu.ro/biletele-de-intrare-la-muzeul-astra-se-scumpesc-cu-15-lei-din-2026/",
+    "https://www.turnulsfatului.ro/2026/12/22/program-muzeul-astra-sarbatori-2026/",
+    "https://tursib.ro/traseu/13/program?dir=dus&from=now&statie=2"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-cittadella",
+   "destination": "transilvania",
+   "base": "sighisoara",
+   "name": "La cittadella di Sighișoara",
+   "category": "citta",
+   "ll": [
+    46.2193,
+    24.7921
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Entrare nella cittadella è gratis.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "warning": "Le strade sono di pietre tonde e in salita: con la valigia, o con il ghiaccio, si va piano.",
+   "text": "Una città medievale su una collina, con le mura, nove torri rimaste e case di ogni colore: è patrimonio dell'UNESCO, e ci vive ancora gente. Nel 1676 un incendio bruciò tre quarti dell'abitato. Ogni torre porta il nome del mestiere che la difendeva: conciatori, stagnai, sarti, calzolai, macellai. Quando i pullman se ne vanno resta un paese silenzioso: per questo si dorme qui.",
+   "photo": "cittadella",
+   "art": "cittadella",
+   "chapter": "cittadella",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Historic_Centre_of_Sighi%C8%99oara",
+    "https://whc.unesco.org/document/154556",
+    "https://romaniatourism.com/sighisoara.html",
+    "https://prinromania.ro/cetatea-sighisoara-din-orasul-sighisoara-judetul-mures/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-torre-orologio",
+   "destination": "transilvania",
+   "base": "sighisoara",
+   "name": "La Torre dell'Orologio",
+   "category": "museo",
+   "ll": [
+    46.2196,
+    24.793
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 9.3,
+   "cost_note": "50 lei. Studenti 15. Un biglietto per tre musei della cittadella costa 70 lei. Una guida dice che si paga solo in contanti.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "14:30"
+   ],
+   "closed_days": [
+    1
+   ],
+   "car_free": true,
+   "warning": "Dal 16 settembre al 14 maggio: martedì-venerdì 9-15:30, sabato e domenica 10-15:30. D'estate fino alle 17:30. Scale di legno strette.",
+   "text": "È la porta della cittadella e si vede da ovunque: 64 metri. Fu rifatta nel 1677, dopo l'incendio. Nell'orologio ci sono sette figure di legno, una per ogni giorno della settimana, e a mezzanotte cambia quella di turno. Dentro c'è il museo di storia, un piano sopra l'altro; in cima una balconata gira tutto intorno ai tetti.",
+   "photo": "torre-orologio",
+   "art": "cittadella",
+   "chapter": "torre-orologio",
+   "level": "researched",
+   "sources": [
+    "https://primariasighisoara.ro/portal/mures/sighisoara/portal.nsf/pagini/serviciul+muzeul+de+istorie-00001E6A",
+    "https://en.wikipedia.org/wiki/Sighi%C8%99oara_Clock_Tower",
+    "https://romaniatourism.com/sighisoara.html",
+    "https://umblu-teleleu.ro/sighisoara/",
+    "https://exploresighisoara.ro/articol/obiective-turistice-sighisoara-program-preturi"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-chiesa-collina",
+   "destination": "transilvania",
+   "base": "sighisoara",
+   "name": "La scala coperta e la chiesa sulla collina",
+   "category": "chiesa",
+   "ll": [
+    46.2172,
+    24.7903
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 3.7,
+   "cost_note": "La scala è gratis. La chiesa circa 20 lei: è il prezzo di due guide, non di una lista ufficiale.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "14:00"
+   ],
+   "car_free": true,
+   "warning": "Da novembre a marzo una guida del posto dà la chiesa aperta dalle 10 alle 15; durante le funzioni non si visita. Se è chiusa restano la scala e il cimitero.",
+   "text": "Una galleria di legno con circa 175 gradini, del 1642: serviva agli scolari per salire a scuola anche con la neve. In cima c'è la chiesa gotica dei sassoni, costruita nel Quattrocento, con pezzi di affreschi salvati dalla calce, e una cripta. Accanto, tra gli alberi, il cimitero tedesco: lapidi vecchie, edera e silenzio.",
+   "photo": "chiesa-collina",
+   "art": "scala",
+   "chapter": "chiesa-collina",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Church_on_the_Hill_(Sighi%C8%99oara)",
+    "https://romaniatourism.com/sighisoara.html",
+    "https://cetateasighisoara.com/info.html",
+    "https://exploresighisoara.ro/articol/obiective-turistice-sighisoara-program-preturi",
+    "https://umblu-teleleu.ro/sighisoara/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-casa-dracul",
+   "destination": "transilvania",
+   "base": "sighisoara",
+   "name": "La casa di Vlad Dracul",
+   "category": "citta",
+   "ll": [
+    46.2194,
+    24.7927
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.25,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Da fuori è gratis. Dentro c'è un ristorante.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "text": "Una casa color ocra vicino alla torre. Qui, tra il 1431 e il 1435, visse Vlad Dracul, principe esule della Valacchia: suo figlio, nato forse in questi anni, è Vlad l'Impalatore, che ha prestato il nome al vampiro. \"Dracul\" era il drago, dall'ordine di cavalieri a cui il padre apparteneva. Sembra la casa di pietra più antica della cittadella.",
+   "photo": "casa-dracul",
+   "art": "cittadella",
+   "chapter": "casa-dracul",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vlad_Dracul_House",
+    "https://romaniatourism.com/dracula-legend.html",
+    "https://umblu-teleleu.ro/sighisoara/"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ]
+}

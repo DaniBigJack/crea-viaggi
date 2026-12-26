@@ -1,0 +1,162 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "ro-rasnov",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "La fortezza di Râșnov",
+   "category": "castello",
+   "ll": [
+    45.5903,
+    25.4693
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 1.9,
+   "cost_note": "Solo il giardino e la torre Báthory: 10 lei, con la carta (agosto 2025).",
+   "optional": false,
+   "weather": false,
+   "text": "La fortezza dei contadini sulla strada per Bran. È chiusa per restauro: si visitano solo un giardino e una torre. Diventa pronta quando riapre.",
+   "level": "researched",
+   "sources": [
+    "https://wowbrasov.com/en/rasnov-citadel-guide"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-torre-consiglio-sibiu",
+   "destination": "transilvania",
+   "base": "sibiu",
+   "name": "La torre del Consiglio di Sibiu",
+   "category": "mura",
+   "ll": [
+    45.7972,
+    24.1521
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Chiusa: non c'è un prezzo.",
+   "optional": false,
+   "weather": false,
+   "text": "Tra la Piazza Grande e la Piazza Piccola. Chiusa per restauro dal 19 gennaio 2026, fine dei lavori prevista per gennaio 2028.",
+   "level": "researched",
+   "sources": [
+    "https://sibiu.ro/primaria/comunicat/14262",
+    "https://www.turnulsfatului.ro/2026/11/24/turnul-sfatului-va-avea-acoperis-din-cupru-natur-lucrarile-au-ajuns-la-jumatate/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-museo-storia-brasov",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Il museo di storia nella Casa del Consiglio",
+   "category": "museo",
+   "ll": [
+    45.6421,
+    25.5889
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 2.2,
+   "cost_note": "12 lei.",
+   "optional": false,
+   "weather": false,
+   "text": "Dentro la Casa del Consiglio di Brașov: martedì-domenica 10-18, chiuso il lunedì. Manca la foto.",
+   "level": "researched",
+   "sources": [
+    "https://wowbrasov.com/en/what-to-do-in-brasov-on-a-rainy-day"
+   ],
+   "checked_at": "2026-12-26",
+   "closed_days": [
+    1
+   ],
+   "open": [
+    "10:00",
+    "17:00"
+   ]
+  },
+  {
+   "id": "ro-bastione-tessitori",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Il bastione dei Tessitori",
+   "category": "mura",
+   "ll": [
+    45.6373,
+    25.5888
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 1.9,
+   "cost_note": "10 lei. Pensionati 5, studenti 2.",
+   "optional": false,
+   "weather": false,
+   "text": "Un bastione con le gallerie di legno: martedì-domenica 10-18, ultimo biglietto alle 17:30. Mancano la foto e la storia.",
+   "level": "researched",
+   "sources": [
+    "https://wowbrasov.com/en/what-to-do-in-brasov-on-a-rainy-day"
+   ],
+   "checked_at": "2026-12-26",
+   "closed_days": [
+    1
+   ],
+   "open": [
+    "10:00",
+    "17:00"
+   ]
+  },
+  {
+   "id": "ro-viscri",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Viscri e la sua chiesa fortificata",
+   "category": "citta",
+   "ll": [
+    46.0553,
+    25.0886
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Prezzo della chiesa non letto.",
+   "optional": false,
+   "weather": false,
+   "text": "Un villaggio sassone con la chiesa dentro le mura. Senza auto si arriva solo con il minibus UNESCO-Bus, da maggio a ottobre, il martedì, il giovedì e il sabato: 65 euro al giorno.",
+   "level": "researched",
+   "sources": [
+    "https://wowbrasov.com/en/sighisoara-and-viscri-day-trip-from-brasov"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "ro-libearty",
+   "destination": "transilvania",
+   "base": "brasov",
+   "name": "Il santuario degli orsi di Zărnești",
+   "category": "montagna",
+   "ll": [
+    45.5842,
+    25.3405
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Prezzo e strada senza auto non letti.",
+   "optional": false,
+   "weather": false,
+   "text": "Ospita orsi salvati dalle gabbie. Chiuso il lunedì, il 25 dicembre, il 1° gennaio e la domenica di Pasqua ortodossa.",
+   "level": "researched",
+   "sources": [
+    "https://wowbrasov.com/en/brasov-in-may",
+    "https://wowbrasov.com/en/bears-in-brasov"
+   ],
+   "checked_at": "2026-12-26",
+   "closed_days": [
+    1
+   ]
+  }
+ ]
+}

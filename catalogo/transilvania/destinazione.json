@@ -1,0 +1,774 @@
+{
+ "format": 2,
+ "id": "transilvania",
+ "name": "Transilvania",
+ "country": "Romania",
+ "continent": "europa",
+ "language": "romeno",
+ "thanks": "Mulțumesc!",
+ "timezone": "Europe/Bucharest",
+ "currency": {
+  "code": "RON",
+  "symbol": "lei",
+  "name": "leu romeno",
+  "per_eur": 5.349,
+  "sources": [
+   "https://www.cursbnr.ro/curs-euro",
+   "https://www.curs-bnr.ro/curs-valutar-detaliat-24-12-2026.html"
+  ],
+  "checked_at": "2026-12-26"
+ },
+ "text": "Tre città costruite dai sassoni dentro l'arco dei Carpazi, con le mura, le torri dei mestieri e i tetti rossi, e due castelli tra i boschi. Si gira in treno e in bus, senza auto e senza spendere molto. D'inverno fa freddo, nevica spesso e fa buio presto, ma quasi tutto è aperto; in primavera e in autunno si cammina bene. Dracula c'è, ma soprattutto nei negozi di ricordi.",
+ "cover": "piata-sfatului",
+ "categories": {
+  "citta": "Città",
+  "chiesa": "Chiese",
+  "mura": "Mura e torri",
+  "castello": "Castelli",
+  "montagna": "Montagna",
+  "museo": "Musei",
+  "sinagoga": "Sinagoga"
+ },
+ "counters": [
+  [
+   "luoghi delle città sassoni",
+   [
+    "citta",
+    "mura"
+   ]
+  ],
+  [
+   "chiese",
+   [
+    "chiesa"
+   ]
+  ],
+  [
+   "castelli",
+   [
+    "castello"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Brașov",
+   45.6421,
+   25.5889,
+   "c"
+  ],
+  [
+   "Sibiu",
+   45.7966,
+   24.152,
+   "c"
+  ],
+  [
+   "Sighișoara",
+   46.2193,
+   24.7921,
+   "c"
+  ],
+  [
+   "Sinaia",
+   45.3545,
+   25.5538,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "GHV",
+   "name": "Brașov Ghimbav",
+   "ll": [
+    45.7058,
+    25.5233
+   ],
+   "before_min": null,
+   "to_town": "Il bus A1 parte a ogni ora in punto dalle 7 alle 19, poi alle 21, alle 22 e alle 23: 5 lei fino alla fermata Livada Poștei, ai bordi della città vecchia. Un'auto con l'app Bolt costa circa 40 lei. Nell'inverno 2026-2027 Wizz Air vola da Roma Fiumicino e da Milano Malpensa il martedì e il sabato.",
+   "sleep": null,
+   "sources": [
+    "https://wowbrasov.com/en/direct-flights-from-italy-to-brasov",
+    "https://wowbrasov.com/en/transportation-in-brasov-how-to-get-around-the-city-and-its-surroundings",
+    "https://www.ratbv.ro/afisaje/A1-pdf/linia_A1_Terminal_Gara__Aeroportul_Brasov_Livada_Postei.pdf"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "code": "OTP",
+   "name": "Bucarest Otopeni",
+   "ll": [
+    44.5711,
+    26.085
+   ],
+   "before_min": null,
+   "to_town": "Il treno porta alla stazione București Nord in 20-25 minuti, circa 7 lei, e da lì partono i diretti per Brașov. Le guide non danno tutte gli stessi orari del primo e dell'ultimo treno: di notte si prende un taxi o un'auto con l'app.",
+   "sleep": null,
+   "sources": [
+    "https://www.cfrcalatori.ro/en/bucuresti-nord-railway-station-henri-coanda-airport/",
+    "https://salutbucuresti.ro/en/plan/airport-to-city-center/",
+    "https://wowbrasov.com/en/direct-flights-from-germany-to-brasov"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "code": "SBZ",
+   "name": "Sibiu",
+   "ll": [
+    45.7856,
+    24.0913
+   ],
+   "before_min": null,
+   "to_town": "Il bus 11 di Tursib si ferma davanti al terminal e arriva in 15-30 minuti ai bordi della città vecchia, per 3,50 lei. Un taxi costa circa 25-40 lei.",
+   "sleep": null,
+   "sources": [
+    "https://www.sibiuairport.ro/en/info/transport-public/",
+    "https://romanianturism.com/romania/sibiu-county/sibiu/transport/"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ],
+ "hubs": [
+  {
+   "id": "sinaia",
+   "name": "Stazione di Sinaia",
+   "kind": "station",
+   "ll": [
+    45.3545,
+    25.5538
+   ]
+  }
+ ],
+ "bases": [
+  {
+   "id": "brasov",
+   "name": "Brașov",
+   "ll": [
+    45.6421,
+    25.5889
+   ],
+   "sleep": {
+    "area": "Nella città vecchia o ai suoi bordi, verso Livada Poștei",
+    "why": "A piedi si arriva alla piazza, alla Chiesa Nera, alle mura e alla funivia. A Livada Poștei si ferma il bus per l'aeroporto. La stazione è a circa tre chilometri: ci va il bus 4.",
+    "avoid": "Le stanze sulla piazza, se si ha il sonno leggero: nel fine settimana e durante le feste c'è rumore. A Șchei è più tranquillo, ma si torna in salita sulle pietre.",
+    "parking": null,
+    "busy": [
+     12
+    ],
+    "search": "Brașov, Romania",
+    "sources": [
+     "https://wowbrasov.com/en/where-to-stay-in-brasov",
+     "https://wowbrasov.com/en/poiana-brasov-vs-brasov-old-town"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bed": {
+    "eur": 60,
+    "sources": [
+     "https://pensiuneapaloma.ro/#camere",
+     "https://pensiuneaflamingo.ro/",
+     "https://carta.ro/pensiuni-brasov/",
+     "https://romanianturism.com/romania/brasov-county/brasov/hoteluri/",
+     "https://wowbrasov.com/en/brasov-trip-cost"
+    ],
+    "checked_at": "2026-12-26"
+   }
+  },
+  {
+   "id": "sibiu",
+   "name": "Sibiu",
+   "ll": [
+    45.7966,
+    24.152
+   ],
+   "sleep": {
+    "area": "Nella Città Alta, vicino alle tre piazze, o tra le piazze e la stazione",
+    "why": "Piazze, musei e mura sono tutti a piedi, e la stazione è vicina. Vicino alla stazione si spende meno.",
+    "avoid": "Con una valigia pesante, le case antiche senza ascensore: si chiede prima.",
+    "parking": null,
+    "busy": [
+     12
+    ],
+    "search": "Sibiu, Romania",
+    "sources": [
+     "https://gotripzi.com/destinations/sibiu-ro/where-to-stay",
+     "https://www.oradesibiu.ro/2026/11/25/se-mai-gasesc-cazari-in-sibiu-in-perioada-targului-de-craciun-unele-pensiuni-sunt-pline-in-timp-ce-un-hotel-din-piata-mare-a-redus-preturile/"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bed": {
+    "eur": 45,
+    "sources": [
+     "https://pensiuneadanielsibiu.in-romania.ro/",
+     "https://pensiunea-central-sibiu-guest-house.hotelmix.ro/",
+     "https://pension-casa-frieda-sibiu.ohotel.ro/",
+     "https://www.cazaresibiu.com/ro/centrul-istoric-vechi.html",
+     "https://carta.ro/pensiuni-sibiu/",
+     "https://pensiuneadenim.ro/",
+     "https://www.oradesibiu.ro/2026/11/25/se-mai-gasesc-cazari-in-sibiu-in-perioada-targului-de-craciun-unele-pensiuni-sunt-pline-in-timp-ce-un-hotel-din-piata-mare-a-redus-preturile/"
+    ],
+    "checked_at": "2026-12-26"
+   }
+  },
+  {
+   "id": "sighisoara",
+   "name": "Sighișoara",
+   "ll": [
+    46.2193,
+    24.7921
+   ],
+   "sleep": {
+    "area": "Dentro la cittadella, o subito sotto, nella città bassa",
+    "why": "Dentro le mura la sera non passano auto e si esce già in mezzo alle torri. La stazione e la fermata dei bus sono a circa dieci minuti a piedi.",
+    "avoid": "La cittadella con una valigia pesante: si sale a piedi sulle pietre. In quel caso si sceglie la città bassa.",
+    "parking": null,
+    "busy": null,
+    "search": "Sighișoara, Romania",
+    "sources": [
+     "https://likealocalguide.com/blog/where-to-stay-in-sighisoara/",
+     "https://herpassportlife.com/where-to-stay-in-sighisoara/"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bed": {
+    "eur": 39,
+    "sources": [
+     "https://carta.ro/pensiuni-sighisoara/",
+     "https://carta.ro/cazare-sighisoara/",
+     "https://pensiuneasonnenhof.ro/cazare-sighisoara/",
+     "https://www.roturistic.ro/Cazare-Sighisoara/Pensiunea-Aquaris",
+     "https://www.roturistic.ro/Cazare-Sighisoara/Pensiunea-Bella-Vista",
+     "https://www.cazaretransilvania.ro/sighisoara-cazare-hotel_transilvania-sighisoara-hoteluri-vile-pensiuni.html"
+    ],
+    "checked_at": "2026-12-26"
+   }
+  }
+ ],
+ "climate": {
+  "base": "brasov",
+  "tmax_c": [
+   2,
+   7,
+   11,
+   16,
+   20,
+   25,
+   27,
+   28,
+   23,
+   16,
+   10,
+   4
+  ],
+  "tmin_c": [
+   -6,
+   -3,
+   -1,
+   3,
+   8,
+   12,
+   13,
+   13,
+   9,
+   4,
+   0,
+   -3
+  ],
+  "years": "2015–2025, stazione di Brașov-Ghimbav",
+  "sources": [
+   "https://wowbrasov.com/en/brasov-weather-forecast",
+   "https://wowbrasov.com/en/brasov-in-january",
+   "https://wowbrasov.com/en/brasov-in-december",
+   "https://wowbrasov.com/en/brasov-in-november",
+   "https://wowbrasov.com/en/brasov-in-may",
+   "https://wowbrasov.com/en/brasov-in-october"
+  ],
+  "checked_at": "2026-12-26"
+ },
+ "prices": {
+  "high": [],
+  "food": {
+   "eur": 29,
+   "sources": [
+    "https://wowbrasov.com/en/brasov-trip-cost",
+    "https://wowbrasov.com/en/what-to-eat-in-brasov",
+    "https://www.romaniaexperience.com/how-much-money-should-you-budget-for-your-vacation-in-romania/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "local": {
+   "eur": 2,
+   "sources": [
+    "https://wowbrasov.com/en/transportation-in-brasov-how-to-get-around-the-city-and-its-surroundings",
+    "https://www.sibiuairport.ro/en/info/transport-public/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "bed": {
+   "eur": 60,
+   "sources": [
+    "https://pensiuneapaloma.ro/#camere",
+    "https://pensiuneaflamingo.ro/",
+    "https://carta.ro/pensiuni-brasov/",
+    "https://romanianturism.com/romania/brasov-county/brasov/hoteluri/",
+    "https://wowbrasov.com/en/brasov-trip-cost"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ },
+ "periods": [
+  {
+   "name": "Natale",
+   "before": "La spesa si fa oggi: nei prossimi tre giorni molti negozi chiudono e gli orari cambiano.",
+   "from": "12-24",
+   "to": "12-26",
+   "avoid": true,
+   "text": "Il 25 è chiusa la Chiesa Nera, e Peleș e Pelișor nel 2026 chiudono il 25 e il 26; il 24 l'ultimo ingresso è alle 13. A Sibiu il museo ASTRA nel 2026 riapre il 26. Molti negozi chiudono il 25. A Brașov, in piazza, ci sono i mercatini: bella atmosfera, ma letti cari e pieni. Gli orari di treni e bus si controllano uno per uno.",
+   "sources": [
+    "https://wowbrasov.com/en/brasov-in-december",
+    "https://chefdevacanta.ro/castelul-peles-tarife-program-vizitare/",
+    "https://www.turnulsfatului.ro/2026/12/22/program-muzeul-astra-sarbatori-2026/",
+    "https://observatornews.ro/social/zile-libere-legale-2027-calendarul-complet-al-sarbatorilor-si-minivacantelor-pentru-romani-676522.html"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Capodanno",
+   "before": "La spesa si fa oggi: domani si chiude prima, e poi per due giorni quasi tutto è chiuso.",
+   "from": "12-31",
+   "to": "01-02",
+   "avoid": true,
+   "text": "Il 1° gennaio è chiusa la Chiesa Nera; Peleș e Pelișor nel 2027 chiudono l'1 e il 2, il museo ASTRA dal 31 all'1. Il 1° e il 2 gennaio sono festivi: musei e negozi chiusi, autobus da controllare. I letti costano molto di più, e spesso si vendono solo tre notti insieme.",
+   "sources": [
+    "https://wowbrasov.com/en/new-years-eve-in-brasov",
+    "https://wowbrasov.com/en/brasov-in-january",
+    "https://chefdevacanta.ro/castelul-peles-tarife-program-vizitare/",
+    "https://www.turnulsfatului.ro/2026/12/22/program-muzeul-astra-sarbatori-2026/",
+    "https://observatornews.ro/social/zile-libere-legale-2027-calendarul-complet-al-sarbatorilor-si-minivacantelor-pentru-romani-676522.html"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Epifania e San Giovanni",
+   "from": "01-06",
+   "to": "01-07",
+   "text": "Due giorni di festa di seguito. A Brașov i musei comunali sono chiusi; i negozi e gli orari dei bus si controllano il giorno prima.",
+   "sources": [
+    "https://wowbrasov.com/en/brasov-in-january",
+    "https://observatornews.ro/social/zile-libere-legale-2027-calendarul-complet-al-sarbatorilor-si-minivacantelor-pentru-romani-676522.html"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Unione dei principati",
+   "from": "01-24",
+   "to": "01-24",
+   "text": "È festa nazionale: diversi musei di Brașov sono chiusi.",
+   "sources": [
+    "https://wowbrasov.com/en/brasov-in-january",
+    "https://observatornews.ro/social/zile-libere-legale-2027-calendarul-complet-al-sarbatorilor-si-minivacantelor-pentru-romani-676522.html"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Pasqua ortodossa",
+   "before": "La spesa si fa oggi: domani comincia un ponte di quattro giorni e molto è chiuso.",
+   "from": "2027-04-30",
+   "to": "2027-05-03",
+   "avoid": true,
+   "text": "Il venerdì santo, la domenica e il lunedì di Pasqua sono festivi, e in mezzo c'è il 1° maggio: musei e negozi chiusi, famiglie in viaggio, treni pieni. La notte tra sabato e domenica le chiese ortodosse si riempiono di candele. È bella da vedere, ma si gira poco.",
+   "sources": [
+    "https://wowbrasov.com/en/brasov-in-may",
+    "https://observatornews.ro/social/zile-libere-legale-2027-calendarul-complet-al-sarbatorilor-si-minivacantelor-pentru-romani-676522.html",
+    "https://www.digi24.ro/magazin/timp-liber/zile-libere-legale-in-2027-perioadele-in-care-angajatii-pot-avea-cele-mai-lungi-minivacante-3883455"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Pentecoste ortodossa",
+   "from": "2027-06-20",
+   "to": "2027-06-21",
+   "text": "Domenica e lunedì di festa: i musei comunali possono essere chiusi, treni e castelli sono più pieni.",
+   "sources": [
+    "https://observatornews.ro/social/zile-libere-legale-2027-calendarul-complet-al-sarbatorilor-si-minivacantelor-pentru-romani-676522.html",
+    "https://www.digi24.ro/magazin/timp-liber/zile-libere-legale-in-2027-perioadele-in-care-angajatii-pot-avea-cele-mai-lungi-minivacante-3883455"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Giorno dei bambini",
+   "from": "06-01",
+   "to": "06-01",
+   "text": "È festa nazionale: castelli e parchi si riempiono di famiglie.",
+   "sources": [
+    "https://observatornews.ro/social/zile-libere-legale-2027-calendarul-complet-al-sarbatorilor-si-minivacantelor-pentru-romani-676522.html",
+    "https://www.digi24.ro/magazin/timp-liber/zile-libere-legale-in-2027-perioadele-in-care-angajatii-pot-avea-cele-mai-lungi-minivacante-3883455"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Ferragosto",
+   "from": "08-15",
+   "to": "08-15",
+   "text": "È festa nazionale e religiosa: chiese piene, molti negozi chiusi, castelli affollati.",
+   "sources": [
+    "https://observatornews.ro/social/zile-libere-legale-2027-calendarul-complet-al-sarbatorilor-si-minivacantelor-pentru-romani-676522.html",
+    "https://www.digi24.ro/magazin/timp-liber/zile-libere-legale-in-2027-perioadele-in-care-angajatii-pot-avea-cele-mai-lungi-minivacante-3883455"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Sant'Andrea e festa nazionale",
+   "from": "11-30",
+   "to": "12-01",
+   "text": "Due giorni di festa di seguito. Il 1° dicembre è la festa nazionale: alcuni musei sono chiusi e la gente fa il ponte.",
+   "sources": [
+    "https://observatornews.ro/social/zile-libere-legale-2027-calendarul-complet-al-sarbatorilor-si-minivacantelor-pentru-romani-676522.html",
+    "https://www.digi24.ro/magazin/timp-liber/zile-libere-legale-in-2027-perioadele-in-care-angajatii-pot-avea-cele-mai-lungi-minivacante-3883455"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ],
+ "packing": [
+  [
+   "scarpe",
+   "Scarpe comode con la suola buona",
+   "Le strade vecchie sono di pietre tonde, e in salita"
+  ],
+  [
+   "giacca",
+   "Giacca contro vento e pioggia",
+   "In montagna il tempo cambia in fretta, anche d'estate"
+  ],
+  [
+   "contanti",
+   "Qualche leu in contanti",
+   "Alcuni musei piccoli e i bagni pubblici non prendono la carta"
+  ],
+  [
+   "sciarpa",
+   "Sciarpa o foulard",
+   "Per coprire le spalle in chiese e monasteri"
+  ],
+  [
+   "tessera",
+   "Tessera sanitaria europea",
+   "Vale negli ospedali pubblici"
+  ],
+  [
+   "medicine",
+   "Le medicine che si usano, e qualcosa per lo stomaco",
+   "Lo consiglia il Ministero degli Esteri"
+  ],
+  [
+   "caldo",
+   "Berretto, guanti, maglia termica e calze pesanti",
+   "A gennaio di notte la media è di sei gradi sotto zero",
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   "stivali",
+   "Scarpe impermeabili",
+   "La neve in città si scioglie e bagna",
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   "ramponcini",
+   "Ramponcini da scarpe",
+   "Per scale e strade di pietra ghiacciate",
+   {
+    "months": [
+     12,
+     1,
+     2
+    ]
+   }
+  ],
+  [
+   "torcia",
+   "Una piccola luce",
+   "Tra novembre e gennaio fa buio nel pomeriggio",
+   {
+    "months": [
+     11,
+     12,
+     1
+    ]
+   }
+  ],
+  [
+   "sole",
+   "Cappello e crema solare",
+   "A luglio e agosto si passano i 27 gradi",
+   {
+    "months": [
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  [
+   "valigia",
+   "Uno zaino invece del trolley",
+   "A Sighișoara si sale a piedi, sulle pietre",
+   {
+    "blocks": [
+     "ro-cittadella"
+    ]
+   }
+  ]
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "text": "Le giornate sono corte: le visite all'aperto si fanno la mattina, i musei chiudono tra le 15:30 e le 18, e la sera restano le piazze illuminate. Il programma è pensato per questo."
+  },
+  {
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "In gennaio, a Brașov, nevica in media in nove giorni e di notte si gela quasi sempre. In città la neve spesso si scioglie in un giorno o due: nessuno può prometterla. Prima di spostarsi si guardano gli avvisi su meteoromania.ro: giallo, arancione, rosso."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Intorno a Brașov vivono molti orsi, e ogni tanto entrano in città. In questo viaggio non ci sono sentieri nel bosco. Non si lascia cibo in giro, non ci si avvicina e non si danno da mangiare agli animali, nemmeno per una foto. Se se ne vede uno ci si allontana piano, senza correre, e si chiama il 112."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Sul telefono può arrivare un messaggio con un suono forte: è RO-Alert, l'avviso ufficiale per orsi, maltempo o altri pericoli. Si fa tradurre il testo e si fa quello che dice."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "I treni arrivano spesso in ritardo. Gli orari si guardano sul sito o nell'app di CFR Călători, quelli dei bus su autogari.ro: sono cambiati il 13 dicembre 2026, quindi tutte le ore dei mezzi si controllano il giorno prima."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Fino a gennaio 2028 circa la torre del Consiglio di Sibiu è in restauro e non si sale. Anche la fortezza di Râșnov, sulla strada per Bran, è chiusa per lavori: si visitano solo un giardino e una torre."
+  },
+  {
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "ro-peles"
+   ],
+   "text": "Di solito Peleș chiude in novembre per le pulizie: nel 2026 dal 2 novembre al 1° dicembre. Chi parte in novembre lo vede da fuori e visita Pelișor."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "A Brașov si paga una tassa di soggiorno di 12 lei a persona per notte: nel nostro conto c'è già. Al ristorante si lascia circa il 10%."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Per l'acqua il Ministero degli Esteri consiglia quella in bottiglia. Nelle strade di periferia ci possono essere cani randagi: non si toccano e si cambia strada."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "text": "In dicembre le piazze di Brașov e di Sibiu si riempiono di mercatini. Nel 2026 quello di Brașov resta fino al 3 gennaio 2027. Nei fine settimana le stanze finiscono presto e costano molto di più."
+  }
+ ],
+ "phrases": [
+  [
+   "Bună ziua",
+   "Buongiorno",
+   "bùna zìua"
+  ],
+  [
+   "Mulțumesc",
+   "Grazie",
+   "multsumésc"
+  ],
+  [
+   "Vă rog",
+   "Per favore",
+   "va rog"
+  ],
+  [
+   "Scuzați",
+   "Scusi",
+   "scuzàtsi"
+  ],
+  [
+   "Da / Nu",
+   "Sì / No",
+   "da / nu"
+  ],
+  [
+   "La revedere",
+   "Arrivederci",
+   "la revedére"
+  ],
+  [
+   "Unde este…?",
+   "Dov'è…?",
+   "ùnde iéste"
+  ],
+  [
+   "Cât costă?",
+   "Quanto costa?",
+   "cat còsta"
+  ],
+  [
+   "Nota, vă rog",
+   "Il conto, per favore",
+   "nòta, va rog"
+  ],
+  [
+   "Poftă bună",
+   "Buon appetito",
+   "pòfta bùna"
+  ],
+  [
+   "Un bilet pentru…",
+   "Un biglietto per…",
+   "un bilét péntru"
+  ]
+ ],
+ "entry": {
+  "documents": "Passaporto o carta d'identità elettronica in corso di validità.",
+  "visa": "Non serve: la Romania è nell'Unione europea e, dal 1° gennaio 2025, in tutto lo spazio Schengen.",
+  "health": "Nessuna vaccinazione obbligatoria; il Ministero consiglia, sentito il medico, quella contro l'epatite A e B. Si porta la tessera sanitaria europea, e un'assicurazione con spese mediche e rimpatrio: gli ospedali pubblici sono in media di bassa qualità. Si beve acqua in bottiglia.",
+  "safety": "Valgono le normali precauzioni. Attenzione a borseggi, a chi propone affari per strada e a falsi agenti in borghese che chiedono i documenti. In taxi si pretende il tassametro. La Romania è a rischio di terremoti, soprattutto nella zona di Vrancea, a est. D'inverno neve e ghiaccio possono fermare strade e treni. Per le droghe, in qualsiasi quantità, c'è il carcere.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/ROU.pdf"
+  ],
+  "checked_at": "2026-12-26",
+  "border": false
+ },
+ "driving": null,
+ "emergency": {
+  "numbers": [
+   [
+    "112",
+    "Tutte le emergenze: polizia, ambulanza, orsi"
+   ],
+   [
+    "+40 725 826 668",
+    "Soccorso alpino, Salvamont"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/ROU.pdf",
+   "https://wowbrasov.com/en/bears-in-brasov",
+   "https://www.salvamontbihor.ro/eng/page/recomandari"
+  ],
+  "checked_at": "2026-12-26"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia a Bucarest",
+  "address": "Strada Nicolae Iorga 28-30, Bucarest. Cellulare per le emergenze: +40 722 314 803. Consolati onorari: a Brașov, Str. Paraului 40, +40 268 310 460; a Sibiu, Strada Nicolae Iorga 35, +40 744 557 172",
+  "phone": "+40 21 305 2100",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/ROU.pdf"
+  ],
+  "checked_at": "2026-12-26"
+ }
+}

@@ -1,0 +1,517 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Chi suonava la tromba dalla torre della Casa del Consiglio?",
+   "o": [
+    "Il sindaco",
+    "Una sentinella, a ogni ora",
+    "Un gruppo di musicisti la domenica"
+   ],
+   "a": 1,
+   "x": "Per questo si chiama torre dei Trombettieri.",
+   "block": "ro-piata-sfatului"
+  },
+  {
+   "q": "Quale leggenda tedesca finisce, si racconta, vicino a questa piazza?",
+   "o": [
+    "Il pifferaio di Hamelin",
+    "Cappuccetto Rosso",
+    "I musicanti di Brema"
+   ],
+   "a": 0,
+   "x": "I bambini portati sottoterra dal pifferaio sarebbero sbucati qui.",
+   "block": "ro-piata-sfatului"
+  },
+  {
+   "q": "Quando compare per la prima volta negli scritti il nome \"Chiesa Nera\"?",
+   "o": [
+    "Subito dopo l'incendio del 1689",
+    "Alla fine dell'Ottocento",
+    "Nel Medioevo"
+   ],
+   "a": 1,
+   "x": "Per questo c'è chi pensa che il nero venga dallo smog.",
+   "block": "ro-biserica-neagra"
+  },
+  {
+   "q": "Quante canne ha l'organo?",
+   "o": [
+    "Circa 400",
+    "Circa 1.400",
+    "Circa 4.000"
+   ],
+   "a": 2,
+   "x": "Per la precisione, una fonte ne conta 3.993.",
+   "block": "ro-biserica-neagra"
+  },
+  {
+   "q": "Quanto è larga la via della Corda nel punto più stretto?",
+   "o": [
+    "51 centimetri",
+    "111 centimetri",
+    "211 centimetri"
+   ],
+   "a": 1,
+   "x": "Nel punto più largo arriva a 135.",
+   "block": "ro-strada-sforii"
+  },
+  {
+   "q": "A che cosa serviva quel corridoio?",
+   "o": [
+    "A chi spegneva gli incendi",
+    "A far passare le pecore",
+    "A nascondere i ladri"
+   ],
+   "a": 0,
+   "x": "Era il passaggio dei pompieri.",
+   "block": "ro-strada-sforii"
+  },
+  {
+   "q": "Che cosa volevano dire le quattro torrette?",
+   "o": [
+    "Che in città c'erano quattro chiese",
+    "Che la città poteva condannare a morte",
+    "Che si pagava in quattro monete"
+   ],
+   "a": 1,
+   "x": "Era il diritto di spada, in latino ius gladii.",
+   "block": "ro-porta-caterina"
+  },
+  {
+   "q": "Quanto dura la salita in funivia?",
+   "o": [
+    "Poco più di due minuti",
+    "Dieci minuti",
+    "Mezz'ora"
+   ],
+   "a": 0,
+   "x": "La funivia sale di circa 320 metri.",
+   "block": "ro-tampa"
+  },
+  {
+   "q": "Chi difendeva la Torre Bianca?",
+   "o": [
+    "Panettieri e macellai",
+    "Stagnai e ramai",
+    "Monaci"
+   ],
+   "a": 1,
+   "x": "Ogni torre era affidata a un mestiere.",
+   "block": "ro-torre-bianca"
+  },
+  {
+   "q": "Chi ricevette in dono il castello di Bran nel 1920?",
+   "o": [
+    "Bram Stoker",
+    "La regina Maria",
+    "Vlad l'Impalatore"
+   ],
+   "a": 1,
+   "x": "Glielo regalò la città di Brașov.",
+   "block": "ro-bran"
+  },
+  {
+   "q": "Che cosa fece mettere la regina nel pozzo?",
+   "o": [
+    "Un ascensore",
+    "Un tesoro",
+    "Un telefono"
+   ],
+   "a": 0,
+   "x": "Aveva l'artrite: così scendeva fino al parco.",
+   "block": "ro-bran"
+  },
+  {
+   "q": "Da dove arrivava la prima corrente elettrica di Peleș?",
+   "o": [
+    "Da Bucarest",
+    "Da un generatore del castello",
+    "Dalla ferrovia"
+   ],
+   "a": 1,
+   "x": "Era il 1884.",
+   "block": "ro-peles"
+  },
+  {
+   "q": "Da quale monte prende il nome Sinaia?",
+   "o": [
+    "Dal monte Sinai",
+    "Dal monte Bianco",
+    "Dal monte Olimpo"
+   ],
+   "a": 0,
+   "x": "Il monastero è del 1695, e il paese è venuto dopo.",
+   "block": "ro-monastero-sinaia"
+  },
+  {
+   "q": "Che cosa sono gli \"occhi\" di Sibiu?",
+   "o": [
+    "Gatti di pietra",
+    "Finestre dei tetti",
+    "Lampioni"
+   ],
+   "a": 1,
+   "x": "Sono basse e lunghe, come palpebre.",
+   "block": "ro-piata-mare"
+  },
+  {
+   "q": "Di che cosa è fatto il Ponte delle Bugie?",
+   "o": [
+    "Di ghisa",
+    "Di legno",
+    "Di marmo"
+   ],
+   "a": 0,
+   "x": "È il primo ponte di ghisa della Romania, del 1859.",
+   "block": "ro-ponte-bugie"
+  },
+  {
+   "q": "Quanto è alta la torre della cattedrale evangelica?",
+   "o": [
+    "33 metri",
+    "73 metri",
+    "133 metri"
+   ],
+   "a": 1,
+   "x": "73 metri e 34 centimetri.",
+   "block": "ro-cattedrale-sibiu"
+  },
+  {
+   "q": "In che anno il palazzo Brukenthal aprì a tutti?",
+   "o": [
+    "1817",
+    "1917",
+    "1717"
+   ],
+   "a": 0,
+   "x": "È il museo più antico della Romania.",
+   "block": "ro-brukenthal"
+  },
+  {
+   "q": "Quante torri avevano le mura di Sibiu?",
+   "o": [
+    "9",
+    "19",
+    "39"
+   ],
+   "a": 2,
+   "x": "In strada Cetății ne restano tre una accanto all'altra.",
+   "block": "ro-mura-sibiu"
+  },
+  {
+   "q": "Da dove vengono gli edifici del museo ASTRA?",
+   "o": [
+    "Da tutta la Romania",
+    "Sono copie nuove",
+    "Dalla Germania"
+   ],
+   "a": 0,
+   "x": "Smontati, trasportati e rimontati nel bosco.",
+   "block": "ro-astra"
+  },
+  {
+   "q": "Quante figure di legno segnano i giorni nell'orologio di Sighișoara?",
+   "o": [
+    "Dodici",
+    "Sette",
+    "Tre"
+   ],
+   "a": 1,
+   "x": "Una per ogni giorno della settimana: cambiano a mezzanotte.",
+   "block": "ro-torre-orologio"
+  },
+  {
+   "q": "Perché la scala della collina ha il tetto?",
+   "o": [
+    "Per gli scolari, d'inverno",
+    "Per nascondere i soldati",
+    "Per le processioni"
+   ],
+   "a": 0,
+   "x": "È del 1642 e ha circa 175 gradini.",
+   "block": "ro-chiesa-collina"
+  },
+  {
+   "q": "Che cosa significa Dracula?",
+   "o": [
+    "Il conte",
+    "Figlio di Dracul, il drago",
+    "Il pipistrello"
+   ],
+   "a": 1,
+   "x": "Il padre era nell'ordine del Drago.",
+   "block": "ro-casa-dracul"
+  },
+  {
+   "q": "Come si chiama la moneta romena?",
+   "o": [
+    "Lev",
+    "Leu",
+    "Lira"
+   ],
+   "a": 1,
+   "x": "Al plurale si dice lei.",
+   "block": null
+  },
+  {
+   "q": "Come si dice \"grazie\" in romeno?",
+   "o": [
+    "Mulțumesc",
+    "Poftim",
+    "Noroc"
+   ],
+   "a": 0,
+   "x": "La lettera ț si legge come la zeta di pizza.",
+   "block": null
+  }
+ ],
+ "facts": [
+  {
+   "block": null,
+   "text": "In Romania c'è un'ora in più rispetto all'Italia: qui è mezzogiorno, in Italia sono le undici."
+  },
+  {
+   "block": null,
+   "text": "Il romeno viene dal latino, come l'italiano: noapte è la notte, lapte è il latte, frate è il fratello."
+  },
+  {
+   "block": "ro-biserica-neagra",
+   "text": "La campana più grande della Chiesa Nera pesa 6,3 tonnellate."
+  },
+  {
+   "block": "ro-biserica-neagra",
+   "text": "La Chiesa Nera possiede una raccolta di circa 200 tappeti anatolici."
+  },
+  {
+   "block": "ro-piata-sfatului",
+   "text": "Quando Brașov era sotto il comunismo, la piazza si chiamava 23 Agosto."
+  },
+  {
+   "block": "ro-strada-sforii",
+   "text": "La via della Corda è lunga circa 80 metri."
+  },
+  {
+   "block": "ro-porta-caterina",
+   "text": "La porta di Caterina è l'unica porta medievale di Brașov ancora in piedi."
+  },
+  {
+   "block": "ro-schei",
+   "text": "Nel museo della Prima scuola romena ci sono libri stampati da Coresi nel Cinquecento."
+  },
+  {
+   "block": "ro-tampa",
+   "text": "Intorno a Brașov, secondo le autorità, vivono circa 110 orsi."
+  },
+  {
+   "block": "ro-torre-bianca",
+   "text": "Dopo l'incendio del 1689 ci vollero quarant'anni per rifare la Torre Bianca."
+  },
+  {
+   "block": "ro-sinagoga",
+   "text": "La sinagoga di Brașov fu inaugurata il 20 agosto 1901."
+  },
+  {
+   "block": "ro-bran",
+   "text": "Vlad l'Impalatore passò da queste parti con i suoi soldati, ma nel castello di Bran non abitò mai, per gran parte degli storici."
+  },
+  {
+   "block": "ro-peles",
+   "text": "A Peleș entrano al massimo 2.000 persone al giorno."
+  },
+  {
+   "block": "ro-pelisor",
+   "text": "Pelișor ha circa 70 stanze: meno della metà di Peleș."
+  },
+  {
+   "block": "ro-monastero-sinaia",
+   "text": "Nel 1895 la residenza del re accanto al monastero di Sinaia diventò un museo religioso."
+  },
+  {
+   "block": "ro-ponte-bugie",
+   "text": "Prima del ponte di ghisa, qui ce n'era uno di legno."
+  },
+  {
+   "block": "ro-piata-mare",
+   "text": "La torre del Consiglio di Sibiu ha un orologio meccanico del 1881."
+  },
+  {
+   "block": "ro-cattedrale-sibiu",
+   "text": "Per salire sulla torre si contano circa 200 gradini."
+  },
+  {
+   "block": "ro-brukenthal",
+   "text": "Tra i quadri del barone ci sono opere di Rubens, Van Dyck e Teniers."
+  },
+  {
+   "block": "ro-mura-sibiu",
+   "text": "Il bastione Haller, del 1551, porta il nome di un sindaco di Sibiu."
+  },
+  {
+   "block": "ro-cattedrale-ortodossa",
+   "text": "I due campanili della cattedrale ortodossa di Sibiu sono alti circa 45 metri."
+  },
+  {
+   "block": "ro-astra",
+   "text": "I viali del museo ASTRA sono lunghi dieci chilometri."
+  },
+  {
+   "block": "ro-cittadella",
+   "text": "Nella cittadella di Sighișoara, nell'incendio del 1676, esplose la torre dei Sarti: c'era dentro la polvere da sparo."
+  },
+  {
+   "block": "ro-torre-orologio",
+   "text": "La Torre dell'Orologio fu rifatta tra marzo e settembre del 1677, l'anno dopo l'incendio."
+  },
+  {
+   "block": "ro-chiesa-collina",
+   "text": "Gli affreschi della chiesa sulla collina furono coperti di calce nel 1776 e ritrovati nel 1934."
+  }
+ ],
+ "missions": [
+  {
+   "block": "ro-piata-sfatului",
+   "team": "Mettetevi sotto la torre. A turno, uno imita la tromba della sentinella: vince chi fa girare più persone."
+  },
+  {
+   "block": "ro-biserica-neagra",
+   "solo": "Trova una pietra davvero nera e una chiara, e decidi tu da dove viene il nome."
+  },
+  {
+   "block": "ro-strada-sforii",
+   "team": "Attraversate la via della Corda in fila. Chi incontra qualcuno a metà inventa la regola di chi passa per primo."
+  },
+  {
+   "block": "ro-porta-caterina",
+   "solo": "Conta le torrette, poi disegna la porta in un minuto."
+  },
+  {
+   "block": "ro-schei",
+   "solo": "Trova la casa più colorata della salita e dai un nome a chi potrebbe abitarci."
+  },
+  {
+   "block": "ro-tampa",
+   "team": "Dall'alto cercate la Chiesa Nera, la piazza e il vostro tetto. Vince chi finisce prima."
+  },
+  {
+   "block": "ro-torre-bianca",
+   "team": "Contate i gradini ad alta voce, uno a testa. Chi sbaglia paga il caffè."
+  },
+  {
+   "block": "ro-bran",
+   "solo": "Cerca nel castello un oggetto della regina Maria che non c'entra niente con i vampiri."
+  },
+  {
+   "block": "ro-bran",
+   "team": "Fuori, contate quante volte si legge Dracula sulle bancarelle. Vince chi si avvicina di più."
+  },
+  {
+   "block": "ro-peles",
+   "solo": "Trova un animale scolpito nel legno e fagli un ritratto, a matita o a parole."
+  },
+  {
+   "block": "ro-pelisor",
+   "team": "Scegliete la stanza in cui abitereste. Se scegliete la stessa, si tira a sorte."
+  },
+  {
+   "block": "ro-monastero-sinaia",
+   "solo": "Resta un minuto in silenzio nel cortile e conta i suoni."
+  },
+  {
+   "block": "ro-piata-mare",
+   "team": "Trovate la casa con l'aria più assonnata e fatele una foto mentre le fate l'occhiolino."
+  },
+  {
+   "block": "ro-ponte-bugie",
+   "team": "Sul ponte ognuno dice tre cose di sé, una falsa. Gli altri indovinano, e intanto si ascolta se scricchiola."
+  },
+  {
+   "block": "ro-cattedrale-sibiu",
+   "solo": "Conta le guglie della torre: quella grande e quelle piccole."
+  },
+  {
+   "block": "ro-brukenthal",
+   "solo": "Scegli il ritratto più severo e inventa che cosa sta pensando."
+  },
+  {
+   "block": "ro-mura-sibiu",
+   "team": "Ogni persona sceglie il suo mestiere e la torre da difendere. Spiegate con che cosa."
+  },
+  {
+   "block": "ro-citta-bassa",
+   "solo": "Trova la porta più vecchia della Città Bassa e guardane bene la maniglia."
+  },
+  {
+   "block": "ro-astra",
+   "team": "Scegliete il mulino più bello e spiegate a chi viene dopo di voi come funziona."
+  },
+  {
+   "block": "ro-cittadella",
+   "team": "Cercate le torri dei mestieri. Vince chi ne trova di più prima del tramonto."
+  },
+  {
+   "block": "ro-torre-orologio",
+   "solo": "Scopri quale figura di legno è di turno oggi."
+  },
+  {
+   "block": "ro-chiesa-collina",
+   "solo": "Sali la scala coperta contando i gradini: le guide dicono circa 175. Tornano?"
+  },
+  {
+   "block": "ro-casa-dracul",
+   "team": "Raccontate la storia vera di Vlad Dracul senza mai dire la parola vampiro."
+  },
+  {
+   "block": null,
+   "solo": "Trova cinque parole romene che capisci senza traduzione."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto prima del volo, nella stessa posa della prima."
+  }
+ ],
+ "bingo": [
+  {
+   "text": "Un ghiacciolo appeso a una grondaia",
+   "months": [
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "text": "Un pupazzo di neve",
+   "months": [
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "text": "Un tavolino all'aperto pieno di gente",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "Un tetto con gli occhi",
+  "Una torre con il nome di un mestiere",
+  "Un drago",
+  "Una tazza con Dracula",
+  "Una cupola di chiesa",
+  "Un treno in ritardo",
+  "Un cane che dorme in mezzo alla strada",
+  "Una stufa di ceramica",
+  "Una parola uguale in italiano",
+  "Un piatto di sarmale",
+  "Una porta con la data sopra",
+  "Una candela accesa in chiesa",
+  "Un gatto alla finestra",
+  "Una casa color pastello",
+  "Un ponte piccolo",
+  "Un orologio su una torre"
+ ]
+}
