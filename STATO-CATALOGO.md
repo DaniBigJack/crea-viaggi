@@ -1415,7 +1415,7 @@ Not in the total: taxis and tuk-tuks agreed on the spot, the metro or taxi to th
 **Second check with fresh eyes, 25 December 2026.** The sources were opened again, not the notes.
 
 *Corrected*
-- **Trains.** seat61 now also gives the timetable from 15 March 2027. Two things would have stopped people: the 12:16 train from Ayutthaya to Phitsanulok **no longer exists** after that date, and **Thonburi station closes**, so the trains for Kanchanaburi start from Bang Sue. Rides now give both timetables, and the routes use the earlier hour. To Sukhothai people take train 7 in the morning (8:23, then 7:56). In `th-grande-nord` Si Sanphet moved to the afternoon of day 3, and day 4 is only the journey.
+- **Trains.** seat61 now also gives the timetable from 15 March 2027. Two things would have stopped people: the 12:16 train from Ayutthaya to Phitsanulok **no longer exists** after that date, and **Thonburi station closes**, so the trains for Kanchanaburi start from Bang Sue. Rides now give both timetables, and the routes use the earlier hour. (Since 26 December 2026 the routes have both hours: see the last section.) To Sukhothai people take train 7 in the morning (8:23, then 7:56). In `th-grande-nord` Si Sanphet moved to the afternoon of day 3, and day 4 is only the journey.
 - **Stations of Bangkok.** From Hua Lamphong to the new station it takes about 50 minutes, not half an hour. Thonburi is 9 minutes on foot from the metro.
 - **When tickets open:** six months before for the night trains, 30 days for Hua Hin and Phitsanulok (`book_opens_days`).
 - **Van to Ko Lanta.** The text said that people stay in the van on the ferry. Wrong: they get out, buy a ticket of 23 baht and walk on. To the night train in Surat Thani: van from Krabi at 12:00 or 13:30, not 15:00.
@@ -1587,3 +1587,26 @@ From a check of the app chat (mailbox 84). A selection, not every place.
 - January 2027: new INAH prices for all the ruins in Mexico with "(2026)" in the note.
 - Castle of Simena: two official lists disagree, 5 and 15 euros.
 - `nz-stelle`: the price, 129 or 139 NZ$. Not out yet: hours of `es-teleferico` for 2027, summer prices of Plitvice, 2027 season of Borgund and Loen.
+
+## Two timetables, and places seen in the dark (branch `claude/formato-ore-e-buio`, 26 December 2026)
+
+Two keys that the app already read are now in `FORMATO.md` ("An hour that changes on a date", "Only when it is dark"), in the validator and in the data.
+
+**`at_before`.** The order of the stops, `open` and `runs` are checked with the old hours and with the new ones, also when two stops change on different dates. Used on the ten stops of the Thai routes that change on 15 March 2027: Hua Hin back, Kanchanaburi there and back, Nam Tok there and back with the visit between them (12:10, then 12:30: the new train arrives at 12:25), Sukhothai (two routes), the two night trains of the south. Six warnings lost the two timetables. The `plan_b` stay as they were: none became wrong.
+- **From 16 March 2027** the validator says in a note, for each stop, that `at_before` can go. Then the `text` of `th-treno-kanchanaburi` (two stations) and the `plan_b` with "dal 15 marzo 2027" can be made shorter too.
+
+**`open: "dark"`.** The validator calculates the dark like `sole()` in `voli.js`: the same hour on 13,889 days in 19 places. **If `NOTTE` or `MEZZANOTTE` change there, change `$darkSun` and `$darkLast` in `valida.ps1` too.** Windows PowerShell 5.1 does not know the names of the time zones: a table in `valida.ps1` has the ones of today, and a note says when a new one is missing.
+
+| Place | Before | Now |
+|---|---|---|
+| `tr-yanartas` | 19:30 always | when it is dark, not before 19:30: 21:30 in the middle of June, 19:30 at the end of October |
+| `es-stelle` | 21:30 always | when it is dark: 19:10 in December, 22:10 in June |
+| `fi-lago-inari` | 20:30 always | when it is dark, not before 20:30: the same until the middle of March, 22:35 on 31 March |
+
+**How sure**
+- `es-stelle`: the page of the organiser, read again on 26 December 2026, says that the start changes during the year with the sunset. It gives no list of hours. So ours is an estimate, and the warning sends to the ticket.
+- `tr-yanartas`: the 19:30 is ours, from before: it leaves the October trips as they were. No source gives an hour.
+- Trains Bangkok to Ayutthaya after 14 March 2027: still not read, and their warning says so.
+- Windows PowerShell 5.1 itself was not tried: only its time zone names, in PowerShell 7.
+
+**Not changed on purpose:** `no-aurora`, `cr-tartarughe`, `nz-stelle`, where the organiser decides the hour.
