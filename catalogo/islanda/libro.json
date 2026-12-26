@@ -51,7 +51,9 @@
     "eldfell": ["vulcano", 1],
     "skansinn": ["scogliere", 0, "ship"],
     "storhofdi": ["scogliere", 1],
-    "herjolfsdalur": ["scogliere", 1]
+    "herjolfsdalur": ["scogliere", 1],
+    "tjornin": ["scogliere", 0],
+    "orto-botanico": ["geotermia", 1]
   },
   "chapters": {
     "vidgelmir": {
@@ -354,6 +356,18 @@
       "t": "Il primo colono e la festa",
       "s": "Le antiche cronache dicono che Herjólfur Bárðarson si fermò qui intorno al 900, perché in questa valle c'era acqua dolce, rara sull'isola. Si racconta che una frana coprì la sua fattoria.",
       "f": "Nel 1874 il maltempo impedì agli isolani di andare alla grande festa nazionale, e così ne fecero una loro in questa valle. Si ripete ancora ogni agosto, con migliaia di tende.",
+      "checked": true
+    },
+    "tjornin": {
+      "t": "Il laghetto che era mare",
+      "s": "Tjörnin nacque più di mille anni fa, quando un cordone di ghiaia separò questo pezzo d'acqua dal mare. Per secoli le maree più forti ci entrarono ancora. Solo nel 1913 si misero delle chiuse, e nel 1989 l'acqua diventò del tutto dolce.",
+      "f": "D'inverno un angolo del lago è scaldato con l'acqua calda della terra e non gela mai: le anatre restano lì tutto l'anno.",
+      "checked": true
+    },
+    "orto-botanico": {
+      "t": "La valle dei panni",
+      "s": "In questa valle c'erano le sorgenti calde che, si racconta, diedero il nome a Reykjavík: «baia dei fumi». La gente ci andava a fare il bagno, e le donne della città ci portavano i panni da lavare.",
+      "f": "La via principale del centro, Laugavegur, è la strada che si faceva per andare a lavare i panni in questa valle.",
       "checked": true
     }
   }

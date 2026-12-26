@@ -379,7 +379,7 @@
     {
       "id": "is-reykjavik-senza-auto",
       "name": "Reykjavík e le cascate, senza auto",
-      "text": "Cinque giorni con un solo letto e nessuna auto. Un giorno in città a piedi, uno sulla costa sud tra cascate e spiagge nere, uno al Cerchio d'Oro. Le due gite sono in pullman con la guida; per il resto bastano gli autobus di linea e una piscina calda come fanno gli islandesi.",
+      "text": "Sei giorni con un solo letto e nessuna auto. Due giorni facili in città, uno sulla costa sud tra cascate e spiagge nere, uno al Cerchio d'Oro. Le due gite sono in pullman con la guida; per il resto bastano i piedi, gli autobus di linea e una piscina calda, come fanno gli islandesi. L'ultimo giorno in città fa anche da riserva, se il vento ferma una gita.",
       "photo": "hallgrimskirkja",
       "months": [5, 6, 7, 8, 9],
       "difficulty": 1,
@@ -425,7 +425,7 @@
           "art": "cascatais",
           "base": "reykjavik",
           "swappable": [],
-          "plan_b": "Se il vento ferma i pullman, si chiede all'organizzatore un altro giorno o il rimborso, e oggi si va in piscina e ai musei. Se ci sono posti, le due gite si scambiano. Chi perde la partenza chiama subito: disdire è gratis solo fino a 24 ore prima.",
+          "plan_b": "Se il vento ferma i pullman, si chiede all'organizzatore un altro giorno o il rimborso, e oggi si fa il giorno del laghetto e dell'orto botanico, che è lì di riserva. Se ci sono posti, si scambiano anche le due gite. Chi perde la partenza chiama subito: disdire è gratis solo fino a 24 ore prima.",
           "stops": [
             { "block": "is-costa-sud-bus" }
           ]
@@ -435,9 +435,20 @@
           "art": "geotermia",
           "base": "reykjavik",
           "swappable": [],
-          "plan_b": "Con pioggia o vento leggero si parte lo stesso. Chi perde il pullman delle 10:00 chiede un posto su quello delle 12:30. Se non si parte, si va in piscina alla Laugardalslaug, che ha vasche al coperto e all'aperto.",
+          "plan_b": "Con pioggia o vento leggero si parte lo stesso. Chi perde il pullman delle 10:00 chiede un posto su quello delle 12:30. Se non si parte, si chiede un posto per un altro giorno e ci si scambia il giorno del laghetto e dell'orto botanico, che è lì di riserva.",
           "stops": [
             { "block": "is-cerchio-oro-bus", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "Il laghetto, l'orto botanico e la piscina",
+          "art": "scogliere",
+          "base": "reykjavik",
+          "swappable": [],
+          "plan_b": "È il giorno di riserva: se il vento ha fermato una gita, si parte oggi e questi posti si vedono nel giorno rimasto libero. Con la pioggia il municipio è al coperto, e la piscina Laugardalslaug, vicino all'orto, ha anche vasche al chiuso. Chi perde l'autobus torna in centro a piedi.",
+          "stops": [
+            { "block": "is-tjornin", "at": "10:00" },
+            { "block": "is-orto-botanico", "at": "13:30" }
           ]
         },
         {

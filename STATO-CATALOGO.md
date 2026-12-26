@@ -1773,18 +1773,18 @@ Without the flight and without the visa (about 30 to 36 euros). April and Octobe
 
 | Route | Days | Months | Beds | About, for two |
 |---|---|---|---|---|
-| `is-reykjavik-senza-auto` | 5 | May to September | Reykjavík 4 | 160 € a day each |
+| `is-reykjavik-senza-auto` | 6 | May to September | Reykjavík 5 | COSTO € a day each |
 | `is-vestmann-senza-auto` | 8 | June, July, August | Reykjavík 3, Heimaey 3, Reykjavík 1 | 190 € a day each |
 
-Both KEF - KEF, `vehicle` "public". 10 new places, 3 links (`is-bus-aeroporto`, `is-bus-landeyjahofn`, `is-traghetto-vestmannaeyjar`), base `vestmannaeyjar`, hub `landeyjahofn`, `prices.local`, one period, 9 photos, 8 chapters, 1 draft (`is-videy`). The two day tours are blocks with `pickup` and `guide`: `duration_h` includes the ride.
+Both KEF - KEF, `vehicle` "public". 12 new places, 3 links (`is-bus-aeroporto`, `is-bus-landeyjahofn`, `is-traghetto-vestmannaeyjar`), base `vestmannaeyjar`, hub `landeyjahofn`, `prices.local`, one period, 11 photos, 10 chapters, 1 draft (`is-videy`). The two day tours are blocks with `pickup` and `guide`: `duration_h` includes the ride.
 
 **Why these.** The boat runs 8 times a day in summer and the bus meets it. Left out after reading the timetables: bus 52 to Vík, Skaftafell and Höfn (4 days a week, one ride), bus 57 to Akureyri (6 h 35), Reykjadalur (the stop is an hour on foot from the start of the path), the highland bus (31,800 ISK).
 
-**Tests that say NO, to decide in the lead chat.** `prova-voli` has 4 NO with `^is`, 3 in the other parts, all on `is-reykjavik-senza-auto`:
-- *The way back from a tour with `pickup`.* `voli.js` and `componi.js` count no road between the block and its base, both ways. `prova-voli.js` line 65 does so only on the way out, and wants at most 60 minutes on the way back. It was never seen because the only other far tour is at 47 minutes. With the pair looked up both ways in a copy of the test, these three go away. The test file was not touched.
-- *Take-off at 05:00.* The tour of day 4 ends at 16:30, and there are not 9 hours of rest before the bus. The app says that the trip does not work at that hour. It is true. With the city on day 4 and the Golden Circle on day 2 the take-off is fine, but a landing at 01:30 is not: worse, 30 cases and not 20.
+**Six days and not five (decided by the lead chat).** With 5 days a tour ended at 16:30 the evening before the flight, and a take-off at 05:00 had not 9 hours of rest. Day 5 is now easy, free and in town (`is-tjornin`, `is-orto-botanico`), and it is the reserve when wind stops a tour. Tried: take-off at 05:00 and 05:30, landing at 01:30 and 02:00, all work; with the south coast tour stopped on its day the app swaps days 3 and 4, with the Golden Circle stopped it swaps days 4 and 5.
 
-**Tests, 26 December 2026, with main (Egypt) inside:** `build.ps1` refuses nothing; `prova-abbina` 35, `-componi` 244, `-costi` 23, `-spese` 40, `-google` 34, `-privacy` 42, `-vecchi` 4, `-scambi` 28, `-pagine` 100, `-trasloco` 28, all green; `prova-voli` in five parts, only the NO above. In the copy with the pair looked up both ways, `'^is'` gives 219 of 220. Both trips opened at 390 x 844, every day open (May and September; June and August): no page errors, nothing wider than the screen. Not looked at: the live map, a real phone.
+**The way back from a tour with `pickup`, a fault of the test.** `voli.js` and `componi.js` count no road between the block and its base, both ways. `prova-voli.js` line 65 does so only on the way out, and wants at most 60 minutes on the way back: so it says NO on `is-reykjavik-senza-auto`. The app chat was asked to correct it; not touched here. In a copy with the pair looked up both ways, `'^is'` gives 220 of 220.
+
+TESTI
 
 **Uncertain.**
 - Summer 2027 buses are not out. Hours read: winter 2026-27, and summer 2026. The boat at 12:00 out and at 09:00 back fits both. No `at` and no `runs` on that bus.
@@ -1793,11 +1793,12 @@ Both KEF - KEF, `vehicle` "public". 10 new places, 3 links (`is-bus-aeroporto`, 
 - Bus 55: 1 h 30 with the change is our estimate; Fjörður to the airport is 43 minutes in the timetable. Price of the Flybus not found.
 - Festival 2027 (30 July to 1 August): from the rule, not announced.
 - Sundhöll pool, 1,500 ISK: from a web search. Church tower: 1,400 on one page, 1,500 on others.
-- Photos: `eldfell` is the lava field, not the top; `eldheimar` is a house of the town by the lava, not the museum; the page of `thingvellir` names the park only in the tags.
+- Photos: `eldfell` is the lava field, not the top; `eldheimar` is a house of the town by the lava, not the museum; the page of `thingvellir` names the park only in the tags; `orto-botanico` shows lilies of the garden, not the place.
+- Botanical garden: 10 to 19 on the city's tourist site, 10 to 22 on another page: `open` keeps the shorter one. Laugardalslaug pool: price only in an old page, so it is not written.
 
 **Third day trip.** Viðey by boat (2,500 ISK) is a draft: no photo on Unsplash, and in September the boat runs only at weekends.
 
-**Searched on Unsplash, nothing usable:** the Eldheimar museum, the top of Eldfell, Viðey, the pools of Reykjavík.
+**Searched on Unsplash, nothing usable:** the Eldheimar museum, the top of Eldfell, Viðey, the pools of Reykjavík, the Árbær museum, the old harbour.
 
 **Closed to this network:** icelandia.com, flybus.is, vegagerdin.is, sliceoficeland.is, elding.is, hallgrimskirkja.is, reykjavik.is, harpa.is. `airportdirect.is` says no to programs in robots.txt: not opened. `straeto.is` forbids `/api/` and the pages of single stops.
 
