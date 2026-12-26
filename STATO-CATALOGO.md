@@ -1,6 +1,6 @@
 # State of the catalogue
 
-Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.md`. Format: `catalogo/FORMATO.md`.
+Owner: the catalogue chats of the overview account. Since 26 December 2026 the app's account goes on with the catalogue too, for a couple of days, while the other one has no credits: who does what is in the mailbox. Rules of the work: `LAVORO.md`. Format: `catalogo/FORMATO.md`.
 
 **This file is the short version: keep it under 12 KB.** The long story is in `stato/`, one file for each destination and one for each big theme. **Read this file, then only the file in `stato/` that you need.** A new destination writes its own `stato/<folder>.md` and changes here only its row in the table and its line in "Open".
 
@@ -9,7 +9,7 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 | Destination | Folder | Ready places | Drafts | Routes (without a car) |
 |---|---|---|---|---|
 | Albania del Sud | `albania-sud` | 15 | 6 | 3 (0) |
-| Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 12 (5) |
+| Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 13 (6) |
 | Costa Rica | `costa-rica` | 29 | 12 | 3 (0) |
 | Creta | `creta` | 21 | 12 | 6 (6) |
 | Croazia dei laghi | `croazia` | 14 | 5 | 3 (0) |
@@ -22,9 +22,9 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 | Norvegia del nord | `norvegia-nord` | 24 | 17 | 9 (5) |
 | Norvegia dei fiordi | `norvegia-occidentale` | 35 | 6 | 9 (3) |
 | Nuova Zelanda, Isola del Sud | `nuova-zelanda-sud` | 27 | 12 | 5 (0) |
-| Cracovia e i Tatra | `tatra-cracovia` | 34 | 12 | 7 (7) |
+| Cracovia e i Tatra | `tatra-cracovia` | 34 | 12 | 8 (8) |
 | Slovenia | `slovenia` | 21 | 5 | 3 (3) |
-| Thailandia | `thailandia` | 34 | 8 | 5 (5) |
+| Thailandia | `thailandia` | 34 | 8 | 7 (7) |
 | Transilvania | `transilvania` | 23 | 9 | 2 (2) |
 | Costa turca, la Licia | `turchia-licia` | 26 | 2 | 2 (2) |
 
@@ -68,9 +68,10 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 | What | When |
 |---|---|
 | Low budget, no car, 11 days in July and August; 13 days is the longest Polish trip | later |
-| Vilnius, Riga and Tallinn, branch `claude/baltici` | in work since 26 December 2026 |
+| Vilnius, Riga and Tallinn: kept by the overview account, waiting for the owner's ok on some websites; no branch on GitHub on 26 December 2026 | when that account is back, or the owner says otherwise |
+| Slovenia by train and bus, branch `claude/slovenia` | in work since 26 December 2026 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
-| `pl-bus-zakopane` hours | after 10 January 2027 |
+| `pl-bus-zakopane` hours (read again on 26 December 2026, now in the text) | before June 2027 |
 | Trains of Krakow; Bangkok-Ayutthaya trains | after 14 March 2027 |
 | Salt mine prices (Wieliczka) | March 2027 |
 | Teide rules; summer buses in Turkey; summer timetables of Norway and Iceland (buses 51, 53, 55) | April 2027 |
@@ -79,9 +80,9 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 | Holidays that move, and Easter | before 2028 |
 | Transylvania: the list to read again is in its file | when its sites can be read |
 
-Without a date: car hire that ends in another town, the one-way fee is missing for `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. Prices of the Lofoten buses. Beds of Thailand rest on one guide. Simena castle 5 or 15 euros. `nz-stelle` 129 or 139 NZ$. Greek bus stops (`board`). Scotland: all its sites are closed to this network.
+Without a date: car hire that ends in another town, the one-way fee is missing for `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. Prices of the Lofoten buses. Beds of Thailand rest on one guide. Simena castle 5 or 15 euros. Greek bus stops (`board`). Scotland: all its sites are closed to this network.
 
-**Gaps of the app, measured on 26 December 2026** (14,256 answers, 4 to 14 days) after Poland, Iceland, Tenerife on foot and the two winter trips: 515 without a trip when people do not want a car (1,491 in the morning). What is left is small and scattered: 14 days, February and April warm, wildness 5, low budget in cold July.
+**Gaps of the app, measured on 26 December 2026, evening** on all 29,700 answers (4 to 14 days, "any month" left out), after the four trips of `es-bus-anaga`, `pl-zakopane-valle`, `th-bangkok-ayutthaya` and `th-kwai-e-andamane`: 119 without any trip (275 before) and 476 without a trip when people do not want a car (985 before). What is left without a car: 10 days (112), 14 days (79) and 11 days (77); November (115), April (76), August (64), July (60); wildness 5 in 292 of 476. Slovenia, when it is online, takes some of these.
 
 ## Kept decisions, do not ask again
 

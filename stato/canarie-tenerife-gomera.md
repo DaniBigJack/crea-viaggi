@@ -2,6 +2,15 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 26 December 2026: five days on foot in Anaga, online since the same day
+
+`es-bus-anaga`, "La Laguna e i monti di Anaga, senza auto": 5 days, all months, effort 3, wildness 3, 80 to 85 euros a day. One house in La Laguna for four nights. It uses only places and buses that were already here: no new page was opened for it.
+
+- **Why:** the short trip without a car for people who want mountains and not the beach did not exist.
+- **Order of the days:** the easy city day with Punta del Hidalgo comes second, because a landing at 22:30 leaves a short night. Taganana (bus 77, one run up and one back) is on day 3, the Bosco degli Enigmi with its morning shuttle on day 4, so that a flight at 05:00 on day 5 still leaves a night. Do not swap them: `prova-voli.js` fails.
+- **To look at again:** the same things as the other bus trips (hours of 50, 77 and the shuttle, places in the wood to book).
+- Three new quiz questions, from facts already written on the places: with fewer than five questions a trip is refused by `prova-componi.js`.
+
 ## Walking trips by bus, online since 26 December 2026
 
 Two routes with `vehicle` `public`, airport TFS, all months, effort 3, `wild` 4. Tenerife only. No published route, place or ride was changed.

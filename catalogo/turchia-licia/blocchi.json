@@ -385,8 +385,8 @@
       "duration_h": 1.5,
       "difficulty": 2,
       "wild": 3,
-      "cost_eur": 4,
-      "cost_note": "4 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
+      "cost_eur": 5,
+      "cost_note": "5 € dal 1° aprile 2027, ma un'altra lista ufficiale dice 15 €. Il prezzo per gli stranieri è in euro e si paga in lire, al cambio del giorno.",
       "optional": false,
       "weather": false,
       "open": [
@@ -399,9 +399,10 @@
       "sources": [
         "https://www.turkishmuseums.com/museum/detail/1972-antalya-simena-archeological-site/1972/4",
         "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
-        "https://kekovaboattour.com/questions/can-you-reach-kalekoy-by-land/"
+        "https://kekovaboattour.com/questions/can-you-reach-kalekoy-by-land/",
+        "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf"
       ],
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-26",
       "photo": "simena",
       "chapter": "simena"
     },
