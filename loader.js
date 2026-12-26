@@ -157,7 +157,7 @@ window.pronta = (function apri() {
   stileLibro(); presto(['chiedi.js', ...SCHERMATE.slice(0, -1)]); presto(SCHERMATE.slice(-1), true);
   if (/^\w{22}$/.test(v)) document.head.append(Object.assign(document.createElement('link'), { rel: 'preconnect', href: 'https://firestore.googleapis.com', crossOrigin: '' }));
   return (async () => {
-    await inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'scambi.js', 'viaggi.js']);
+    await inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'ritardo.js', 'componi.js', 'scambi.js', 'viaggi.js']);
     const segreto = Database.eCodice(v), noto = segreto && Viaggi.mio(v);
     if (noto?.finito) return cancellato();
     // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cambiarlo e cancellarlo

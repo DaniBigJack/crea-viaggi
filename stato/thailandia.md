@@ -2,6 +2,16 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 26 December 2026: a short trip and a long one in the south, online since the same day
+
+Both only with places and links that were already here; no new page was opened.
+
+- `th-bangkok-ayutthaya`, "Bangkok e Ayutthaya, un assaggio": 5 days, November to March, effort 1, wildness 1, about 45 euros a day. The text says that the flight is long for so few days.
+- `th-kwai-e-andamane`, "Dal fiume Kwai alle Andamane, in treno": 14 days, December to March, effort 1, wildness 2, 50 to 55 euros a day. Bangkok, Kanchanaburi, night train to Surat Thani, Ao Nang, Ko Lanta. No night in the north, so it stays warm and dry.
+- `early_visits` of both is `th-hua-lamphong`.
+- **Left out:** `th-parco-lanta`. It is 46 minutes from the base in Ko Lanta, more than the 40 a place may be without a link, and no price for the ride was read.
+- **To look at again:** what the other routes already ask for: trains after 14 March 2027 and the days when the Grand Palace is closed.
+
 ## Thailand without a car (`thailandia`): online since 25 December 2026
 
 25 December 2026. **30 ready places with photo, 12 drafts, 17 rides, 5 routes, all by train, bus, van and boat, from and to Bangkok (BKK).** Made for the searches with a low budget and warm weather from November to March. No elephants, no animal shows, no captive tigers, no domestic flights.

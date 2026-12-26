@@ -274,6 +274,8 @@
         stops, b: d.plan_b, ...(d.programma.some(x => (x.b || x.l)?.weather) ? { meteo: true } : {}), lungo: d.over_limit, ...(d.bagagli != null ? { bagagli: d.bagagli } : {}), sap: sap[i]
       };
     });
+    // Quanto ci vuole da un posto all'altro e fino a quando si entra: con questi l'app dice, anche senza rete, che cosa ci sta ancora se si è in ritardo
+    (typeof module === 'object' ? require('./ritardo.js') : root.Ritardo).prepara({ days: a.days, G, route, D, tempi, regole, start: inizio, VA, VR }).forEach((p, i) => { days[i].passi = p; });
     // Quello che non va più bene, perché il catalogo è stato corretto dopo la creazione del viaggio. Per un viaggio appena creato non c'è mai niente: la data è già passata da problema()
     const rivedere = [
       ...(route.months.includes(v.r.mese) ? [] : [`${Maiu(A.aMese(v.r.mese))} questo viaggio non lo proponiamo più.`]),

@@ -779,6 +779,6 @@
   // Chi legge oggi un orario trova ancora quello di prima: finché il nuovo non è in vigore, su una corsa di un giorno dopo si dice. '' = niente da dire
   const orarioNuovo = (x, giorno) => { const [quando, prima] = x.cambio || []; return quando && giorno >= quando && new Date().toISOString().slice(0, 10) < quando ? `È l'orario nuovo, che vale ${con('dal', quando)} ${quando.slice(0, 4)}: fino ${con('al', piu(quando, -1))} si parte ${alle(min(prima))}.` : ''; };
 
-  const api = { adatta, nelGiorno, conDate, oraDetta, orarioNuovo, tutte, insieme, fasce, elenco, chiuso, chiusure, fuso, salto, officina, sole, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, strade, MOTIVI };
+  const api = { adatta, nelGiorno, conDate, oraDetta, orarioNuovo, tutte, insieme, fasce, elenco, chiuso, chiusure, fuso, salto, officina, sole, cielo, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, strade, MOTIVI };
   if (typeof module === 'object') module.exports = api; else root.Voli = api;
 })(this);
