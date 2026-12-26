@@ -15,7 +15,7 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
-Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 10. `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026. `creta` (21 places, 12 drafts, 6 routes) online since 25 December 2026. `norvegia-occidentale` 9 routes, three of them without a car. Since 26 December 2026, on branch `claude/foto-bozze`: `islanda` 46 ready, 28 drafts.
+Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 10. `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026. `creta` (21 places, 12 drafts, 6 routes) online since 25 December 2026. `norvegia-occidentale` 9 routes, three of them without a car. Since 26 December 2026, on branch `claude/foto-bozze`: `islanda` 46 ready and 28 drafts, `giappone-kansai` 32 and 11, `norvegia-occidentale` 35 and 6, `croazia` 14 and 5, `marocco-sud` 29 and 9, `tatra-cracovia` 27 and 12, `messico-yucatan` 32 and 14, `turchia-licia` 26 and 2, `thailandia` 34 and 8.
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
@@ -191,17 +191,17 @@ Seen in the app with landings at 6:00 and 10:00 in every month; from 16:00 on no
 
 Landing at any hour from 5:00 to 12:00 adds the visit in every month of these routes; from 16:00 nothing is added. The reversed variants (`contrario`) start from another town and add nothing.
 
-**Still without, 28 routes, and why.** The usual reason is the photo: on 25 December Wikimedia answered 429 and we stopped, the robots.txt of Openverse closes `/v1/images/` to programs, Flickr is closed, the photo files of Unsplash are outside our network.
+**Still without, 28 routes, and why.** The usual reason is the photo: on 25 December Wikimedia answered 429 and we stopped, the robots.txt of Openverse closes `/v1/images/` to programs, Flickr is closed, the photo files of Unsplash are outside our network. **On 26 December 2026 Unsplash opened: the first five routes of this table now have their visit, see "Photos from Unsplash for the drafts".**
 
 | Routes | First bed | What there is |
 |---|---|---|
-| `hr-plitvice-inverno` | Zagreb | draft `hr-tkalciceva` (square and Dolac market): photo, and the hours of the market, on which the sources disagree |
-| `jp-kyoto-nara-osaka` | Kyoto | draft `jp-honganji`: only the photo |
-| `jp-tre-citta-piano` | Osaka | draft `jp-nakanoshima`: only the photo |
-| `no-fiordi-due-settimane`, `no-treno-bergen-flam` | Bergen | draft `no-bergenhus`: only the photo |
-| `is-costa-sud`, `is-quattro-giorni`, `is-ghiaccio-piano` | Hella | draft `is-aegissidufoss`: photo, and the state of the track outside summer |
-| the five of `marocco-sud` | Marrakech | draft `ma-menara`: photo; hours and free entry come from a page of 2018 |
-| `fi-rovaniemi-piano`, `fi-grande-nord` | Rovaniemi | draft `fi-giardino-artico`: only the photo. Winter hours of the church not found |
+| `hr-plitvice-inverno` | Zagreb | done on 26 December 2026: `hr-tkalciceva` |
+| `jp-kyoto-nara-osaka` | Kyoto | done on 26 December 2026: `jp-honganji` |
+| `jp-tre-citta-piano` | Osaka | done on 26 December 2026: `jp-nakanoshima` |
+| `no-fiordi-due-settimane`, `no-treno-bergen-flam` | Bergen | done on 26 December 2026: `no-bergenhus` |
+| `is-costa-sud`, `is-quattro-giorni`, `is-ghiaccio-piano` | Hella | draft `is-aegissidufoss`: photo (searched on Unsplash too, nothing), and the state of the track outside summer |
+| the five of `marocco-sud` | Marrakech | `ma-menara` is ready since 26 December 2026, but not surely free (70 dirhams on visitmarrakech.com), so it cannot be an early visit |
+| `fi-rovaniemi-piano`, `fi-grande-nord` | Rovaniemi | draft `fi-giardino-artico`: only the photo (searched on Unsplash too, nothing). Winter hours of the church not found |
 | `no-stavanger-bergen-flam`, `no-fiordi-senza-fretta` | Stavanger | the old town is already in the trip. Øvre Holmegate: no position, no photo |
 | `hr-laghi-canyon`, `hr-laghi-e-mulini` | Smoljanac | the old fort of Drežnik Grad (slunj-rastoke.hr): position not found, free entry only on a hiking page, no photo |
 | `es-bus-nord` | La Laguna | the García Sanabria park in Santa Cruz is free and always open (webtenerife.co.uk), but needs the tram and a walk; position and photo missing |
@@ -1221,7 +1221,7 @@ Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `research
 **Photos** (Flickr, CC BY 2.0 or CC BY-SA 2.0)
 - The licence was read on the page of each photo with the web reader, never the search pages; images at 1024 px, one at a time; each one looked at.
 - Weak ones, better free ones are welcome: `kohunlich` and `becan` are upright, 683 px wide; `coba` is black and white; `merida` is the cathedral at night; `puerto-morelos` shows the coast near the village, not the leaning lighthouse; `holbox` has people walking, seen from behind; `valladolid` is the square of La Candelaria.
-- 16 places have no free photo yet, after about 130 Flickr pages: Xkekén and Samulá, Las Coloradas, Gran Cenote, Sian Ka'an, Cenote Azul, Fuerte San Miguel, the cocoa museum, Bacalar fort, the beach of Celestún, the reef of Puerto Morelos, the three islands of Holbox, and five that no route uses (Punta Sur, Kinich Kakmó, Labná, Los Rápidos, Punta Mosquito). The first eleven are already in `waiting` on their day.
+- Since 26 December 2026 Las Coloradas and the beach of Celestún are ready, Punta Sur has a photo and waits for its price (Unsplash). Before that: 16 places have no free photo yet, after about 130 Flickr pages: Xkekén and Samulá, Las Coloradas, Gran Cenote, Sian Ka'an, Cenote Azul, Fuerte San Miguel, the cocoa museum, Bacalar fort, the beach of Celestún, the reef of Puerto Morelos, the three islands of Holbox, and five that no route uses (Punta Sur, Kinich Kakmó, Labná, Los Rápidos, Punta Mosquito). The first eleven are already in `waiting` on their day.
 - When the three islands of Holbox get a photo, `mx-yucatan-piano` can have back its third night on the island (13 days). Without it that day would be empty.
 - Unsplash and Pexels are not open from here. Openverse asked to wait: not tried again.
 
@@ -1656,3 +1656,31 @@ Free photos of Unsplash only, never "Unsplash+". For each one the photo page was
 - **A photo was found, but its page does not name the place, so still drafts:** `is-raudfeldsgja` (zS_wx6uymtI looks like the gorge, the page says Arnarstapi), `is-skutustadir` (1wbbEnfXRqA, only Mývatn), `is-hljodaklettar` (MENKYREW_1E, no place), `is-falljokull` (0WI7ppqeceE is a path; another one is Fláajökull, a different glacier), `is-hveravellir` (rizYFhenGqY and Cafq7-kjGIg are dark outlines), `is-helgafell` (rPmPsd1N4Vs, a sunset, page not read).
 - **Searched, nothing usable, do not search again:** `is-berserkjahraun`, `is-hellulaug`, `is-husavikurfjall`, `is-leirhnjukur`, `is-earth-lagoon`, `is-rjukandi`, `is-hoffell`, `is-deildartunguhver`, `is-drangsnes`, `is-borgarvirki`, `is-ketubjorg`, `is-grettislaug`, `is-hrafnabjargafoss`, `is-drekagil`, `is-holuhraun`, `is-raudholar`, `is-ljotipollur`, `is-aegissidufoss`. `is-highland-baths`: only Kerlingarfjöll was searched, results not looked at.
 - **Not searched, other facts are missing:** `is-thingmannaa`, `is-hafnarnes`, `is-baldur`.
+
+### Other destinations: 13 more ready
+
+| Place | Photo page says | What was put right |
+|---|---|---|
+| `jp-honganji` | Higashi Hongan-ji | |
+| `jp-nakanoshima` | "公會堂, 大阪市", the public hall of Osaka | **weak:** the page does not say Nakanoshima; the hall stands on the island, at the end of the park |
+| `no-bergenhus` | Bergenhus, Bergen | |
+| `hr-tkalciceva` | the Ban Jelačić square | `open` until 12:00 and no longer 13:00: good for all the sources on the market |
+| `ma-menara` | "Menara pavilion in Marrakech" | **weak price:** 70 dirhams for adults, 10 "public rate", on visitmarrakech.com; free in Wikivoyage of 2018. We count 6.5 € |
+| `pl-grotta-drago` | Wawel Dragon, Kraków | the photo is the statue at the exit, not the inside of the cave |
+| `mx-las-coloradas`, `mx-celestun-spiaggia` | the place | |
+| `tr-cammino-kabak` | the beach of Kabak | the photo is where the walk ends |
+| `th-chaiwatthanaram` | the temple | 80 baht (ayutthaya-history.com), 8:30 to 18:30 |
+| `th-yai-chai-mongkhon` | the temple | 20 baht, 8:00 to 18:00 (Wikivoyage) |
+| `th-parco-lanta` | the park | 200 baht (June 2026), 8:30 to 16:30 |
+| `th-casa-nera` | Baan Dam Museum | **old facts:** 80 baht in guides of 2018 and 2022, hours of 2018. Said in the place |
+
+**New early visits:** `jp-honganji` in `jp-kyoto-nara-osaka`, `jp-nakanoshima` in `jp-tre-citta-piano`, `no-bergenhus` in `no-fiordi-due-settimane` and `no-treno-bergen-flam`, `hr-tkalciceva` in `hr-plitvice-inverno`.
+**New swaps:** Honganji in `jp-kyoto-nara-osaka` and `jp-tre-citta-piano`; Menara in `ma-atlante-e-vento`, `ma-dune-e-kasbah`, `ma-marrakech-e-montagna`.
+
+**Drafts that now have their photo, and wait only for other facts:** `gr-elafonisi`, `gr-samaria`, `gr-paleochora`, `gr-mura` (price, hours and checks), `pl-gubalowka` (price and hours: pkl.pl does not open from here), `mx-isla-mujeres-punta-sur` (day price; Wikivoyage says only free after 17:00), `fi-yllas-cima` (price of the cabin lift: ski.yllas.fi does not open from here).
+
+**Photo found, but its page does not name the place, still drafts:** `th-erawan` (Vl-oHOggwpM and z7QXdw32-IY say only Kanchanaburi, which has other falls too; price and bus are now in the draft), `th-bang-pa-in` (zTFIpeK5pjI, only Ayutthaya), `mx-cenote-azul` (xcLcgl9Aldw, H8KLS6K0eDA, only Bacalar), `mx-sian-kaan` (the beach or the boardwalk, not the canals), `tr-mercato-fethiye` (9WJwL2AgXiA, not surely the Tuesday market), `fi-ounasvaara` (vzWYfNGpUfc, summer; the place is a winter trail).
+
+**Searched on Unsplash, nothing usable, do not search again:** `jp-cicogne`; `gr-kommos`, `gr-agia-triada`, `gr-lato`, `gr-museo-chania`; `pl-castello-saline` (only the mine); `no-bordalsgjelet`; `mx-xkeken`, `mx-kinich-kakmo`, `mx-labna`, `mx-choco-story`, `mx-fuerte-san-miguel`, `mx-bacalar-forte`, `mx-los-rapidos`, `mx-gran-cenote` (only Unsplash+), `mx-puerto-morelos-barriera`, `mx-holbox-tre-isole`, `mx-holbox-punta-mosquito`; `tr-teatro-kas`; `fi-korundi`, `fi-giardino-artico`, `fi-vikakongas`, `fi-kaunispaa`, `fi-kiilopaa`, `fi-sajos`, `fi-lago-akaslompolo`, `fi-kuertunturi`; `th-cimitero-don-rak`, `th-khao-takiab`.
+
+**Not searched, because more than the photo is missing (price, hours, position or sources):** the drafts of `costa-rica`, `nuova-zelanda-sud`, `albania-sud`, `canarie-tenerife-gomera`, and the other ones of `croazia`, `marocco-sud`, `norvegia-occidentale`, `giappone-kansai`, `tatra-cracovia`, `lapponia-finlandese`. First the facts, then a photo.
