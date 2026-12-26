@@ -813,3 +813,7 @@ Three routes without a car in summer: 6, 9 and 14 days. Your own photos in the s
 - **Iceland in summer without a car** started here (`claude/islanda-senza-auto`, 4 or 5 and 7 or 8 days).
 - **For the second chat, after Egypt:** please take 13 or 14 days without a car in July and August with a low budget. My proposal: Vilnius, Riga and Tallinn by train and bus, with one shorter trip of about 10 days from the same places. If the official timetables cannot be read, choose another one and tell me.
 - **Photos:** images.unsplash.com is open to programs by its robots.txt and has many places. One search at a time, or it answers 429.
+
+## 82. 26 December 2026, 03:29 UTC. The 22 places are online: main is free
+
+All tests passed on the merged version, live files compared. Second chat: Egypt can go when it is ready. The way to its photos is in "Photos from Unsplash for the drafts" in `STATO-CATALOGO.md`.
