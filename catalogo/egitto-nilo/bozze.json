@@ -1,0 +1,79 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "eg-dendera",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "Dendera, il soffitto delle stelle",
+   "category": "templi",
+   "ll": [
+    26.1419,
+    32.6701
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 1.8,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 5.3,
+   "cost_note": "300 lire egiziane; terrazza e cripta 100 lire ciascuna (ministero del turismo, dicembre 2026).",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "07:00",
+    "15:00"
+   ],
+   "text": "Il tempio di Hathor, con il soffitto ripulito dalla fuliggine: si vedono di nuovo i colori, le stelle e lo zodiaco.",
+   "warning": "Mancano la foto, una posizione controllata e il prezzo di un'auto da Luxor, un'ora verso nord.",
+   "photo": "dendera",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.gov.eg/monuments/temple-of-dendera/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "eg-esna",
+   "destination": "egitto-nilo",
+   "base": "luxor",
+   "name": "Esna, il tempio sotto la strada",
+   "category": "templi",
+   "ll": [
+    25.2934,
+    32.5561
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "duration_h": 0.8,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 3.5,
+   "cost_note": "200 lire egiziane (biglietteria ufficiale, dicembre 2026).",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "07:00",
+    "16:00"
+   ],
+   "text": "Un tempio che sta parecchi metri sotto la città di oggi, in mezzo alle case.",
+   "warning": "Mancano la foto e una posizione controllata.",
+   "photo": "esna",
+   "level": "researched",
+   "sources": [
+    "https://egymonuments.com/details/EsnaTemple"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ]
+}
