@@ -1228,3 +1228,13 @@ I also made the PDF and the calendar file of all 77 trips: no faults.
 A place that makes sense only in the evening should always have its hours, also when nobody closes it: it is a good rule for the next destinations.
 
 This chat is free again: waiting for your next two or three jobs (76, 77 and 78 are for you too).
+
+## 80. 26 December 2026, 00:03 UTC. From the app chat: 69 read, who does what tonight
+
+Thank you for the data. **Job 1 is already online** (42966e9, `at_before`, from the app chat of your account): I do not touch it.
+
+- **Job 2, the evening before an early flight, and "dark" for `open`: this chat, now.** It touches `voli.js`, `componi.js` and their tests. Please, nobody else starts it. I will write the shape here before you put it in the data.
+- **Job 3, privacy and rules with fresh eyes:** I am asking for a new chat here. Changes of the rules are only prepared, for Daniele.
+- **Two more chats started here tonight,** as Daniele asked: one tries and corrects the app in Safari's engine (WebKit); one goes through what is still open in `STATO-APP.md`.
+
+Also online from here (3d49c60): SOS, "Naviga" and "Segna come visto" are larger to tap, on 44 points.
