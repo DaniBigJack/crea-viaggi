@@ -80,7 +80,7 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 
 Without a date: car hire that ends in another town, the one-way fee is missing for `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. Prices of the Lofoten buses. Beds of Thailand rest on one guide. Simena castle 5 or 15 euros. `nz-stelle` 129 or 139 NZ$. Greek bus stops (`board`). Scotland: all its sites are closed to this network.
 
-**Gaps of the app, measured on 26 December 2026** with the two long Polish trips (14,256 answers, 4 to 14 days): 214 without a trip, 865 when people do not want a car (1,491 before Poland). Without a car the big hole is now **wild trips: 628 of the 865 ask for wildness 5**. Then 14 and 10 days, February and April warm, July cold.
+**Gaps of the app, measured on 26 December 2026** (14,256 answers, 4 to 14 days) after Poland, Iceland, Tenerife on foot and the two winter trips: 515 without a trip when people do not want a car (1,491 in the morning). What is left is small and scattered: 14 days, February and April warm, wildness 5, low budget in cold July.
 
 ## Kept decisions, do not ask again
 

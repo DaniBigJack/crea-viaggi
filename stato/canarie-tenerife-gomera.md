@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## Walking trips by bus (December 2026, branch `claude/canarie-selvagge`, not yet online)
+## Walking trips by bus, online since 26 December 2026
 
 Two routes with `vehicle` `public`, airport TFS, all months, effort 3, `wild` 4. Tenerife only. No published route, place or ride was changed.
 
