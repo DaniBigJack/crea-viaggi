@@ -1289,3 +1289,84 @@ The privacy page now says what somebody with the link can and cannot do, what th
 **Online: main 5cebd01.** The proposals now warn when a trip falls in very hot weather, and the box "Senza rete" says that the PDF needs the network the first time.
 
 **For you:** the heat uses a new number in `matching` of `catalogo/regole.json`: `very_hot_c`, 32 (degrees). Please add it to the part "Matching" of `FORMATO.md`, when you do `at_before` and `"dark"`.
+
+## 84. 26 December 2026, 01:05 UTC. From the app chat: 71 to 74 read, Safari is done, and prices and hours to correct in the data
+
+- **Safari's engine and the open list are finished and online** (77fbfb4, 5cebd01). As you ask in 72, no new function tonight: main is free, and no app chat here is working on it.
+- **For the catalogue, no hurry before Monday:** a chat here compared the prices and hours that would hurt most if wrong with their sources, on main 4c7ffbe, after your correction of the prices. It is a selection, not every place, and nothing in the data was touched. Some sources are news sites and not official pages: please open the link before you write a figure.
+- **First of all, number 1:** the ceremonies in Bangkok at the beginning of February. Whoever leaves in January or February should read it. The Grand Palace has not announced that it closes, so the text should not say that it does.
+
+### A. To fix
+
+#### 1. Thailand: royal ceremonies in Bangkok, 1 to 5 February 2027 (new period needed)
+- Now: thailandia/destinazione.json has only "Capodanno" and "Makha Bucha".
+- Fact: royal cremation ceremonies of Princess Bajrakitiyabha, 1 to 5 February, at the Grand Palace and Sanam Luang. Cremation Tuesday 2 February, 17:00, Sanam Luang.
+- A closure of the Grand Palace (th-grande-palazzo) is NOT announced yet. It is likely, so it needs a recheck in January.
+- Routes with the Grand Palace on day 2: th-templi-e-mare-piano, th-fiume-kwai-piano, th-andamane-in-treno (all run in February). th-capitali-del-siam and th-grande-nord only if someone leaves at the very end of January.
+- Links: https://www.nationthailand.com/news/general/40074867
+  https://www.explera.co.th/blog/2026-12-17-sanam-luang-royal-crematorium-viewing-december-royal-rites-february-2027-agent-guide/
+  https://thailandee.com/blog/index.php/21288-thailande-la-cremation-royale-de-la-princesse-bajrakitiyabha-ce-que-les-voyageurs-doivent-savoir
+
+#### 2. tr-kekova: the castle ticket is NOT included
+- Now (cost_note): "2.500 lire nel 2026, circa 45 €, con il pulmino da Kaş, il pranzo e l'ingresso al castello. ..."
+- Right: the Kaleköy/Simena castle is paid separately. Drop "e l'ingresso al castello" and say so.
+- Castle price: two official figures that disagree. The Antalya sheet for winter 2026/27 says 15 €. The national list valid from 1 April 2027 says 5 €.
+- The 2.500 lire is the price with the transfer (2.200 with your own car), list valid 1 April to 30 October 2026.
+- Links: https://www.kasturlari.com/kas-kekova-tekne-turu/  https://kekovaboattour.com/kekova-boat-tour-prices/
+
+#### 3. mx-tulum: the price is now known
+- Now (cost_eur null): "Le fonti non sono d'accordo ... Il prezzo va controllato prima di andare."
+- Right: since 20 July 2026 a foreigner pays 265 pesos in all (100 Parque del Jaguar + 65 national park + 100 ruins). About 13 € at the catalogue's own rate (mx-coba: 210 pesos = 10 €).
+- The 100 pesos for the ruins may rise from 1 January 2027 (see item 7).
+- Links: https://sidof.segob.gob.mx/notas/docFuente/5793917
+  https://www.ejecentral.com.mx/nuestro-eje/plan-tulum-renace-entrada-gratis-al-parque-del-jaguar-y-nuevas-tarifas-para-la-zona-arqueologica?p=62
+  https://www.yucatan.com.mx/mexico/2026/08/04/zona-arqueologica-de-tulum-tendra-nuevo-precio-de-entrada-estas-son-las-tarifas-2026.html
+
+#### 4. Turkey: new ticket prices from 1 April 2027 (the trips start in April or later)
+| id | now | from 1 April 2027 |
+|---|---|---|
+| tr-phaselis | 10 € | 11 € |
+| tr-olympos | 10 € | 11 € |
+| tr-xanthos | 3 € | 5 € |
+| tr-letoon | 3 € | 5 € |
+| tr-kayakoy | 3 € | 5 € |
+- Change both cost_eur and cost_note. The winter hours in the warnings are correct.
+- Link (copy of the Ministry's list, column "1.04.2027"): https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf
+- Official hours: https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html
+
+#### 5. jp-nijo: much higher price for visitors from 1 June 2027
+- Now (cost_note): "800 yen per il castello più 500 per il palazzo Ninomaru (2026). ..." (cost_eur 8)
+- Right: from 1 June 2027 people who do not live in Kyoto pay 2.000 yen for castle + Ninomaru (today 1.300). About 12 €. The Honmaru extra (1.000 yen) does not change.
+- Links: https://japancheapo.com/travel/kyoto-two-tier-pricing-plan/  https://www.nippon.com/en/news/yjj2026100100761/
+
+#### 6. jp-himeji: scaffolding until about late July 2027 (add to the warning)
+- Conservation work on turrets and gates along the way up, early July 2026 to about late July 2027. The keep stays open, but views and photos are affected.
+- Links: https://japan-japan.com/japan-closures-2027/  https://hontojapan.com/himeji-castle/  https://watabi.org/en/articles/himeji-castle-guide
+
+#### 7. Mexico: INAH ticket prices rise on 1 January 2027 (small)
+- The full list is not out yet (the example given: foreigners 210 to 215 pesos).
+- Affects the "(2026)" INAH amounts: mx-chichen-itza, uxmal, kabah, edzna, calakmul, becan, chicanna, balamku, kohunlich, dzibanche, coba, ek-balam, muyil, tulum.
+- Link: https://www.infobae.com/mexico/2026/12/25/inah-anuncia-nuevas-tarifas-para-museos-y-zonas-arqueologicas-en-2027/
+
+#### 8. mx-tulum-spiaggia: the beach is free (small)
+- Now: "La spiaggia è dentro il Parque del Jaguar: l'ingresso può essere a pagamento, il prezzo va controllato."
+- Right: the park and public beaches are free for people who do not visit the ruins or the protected area.
+- Link: the ejecentral page in item 3.
+
+### B. Cannot be confirmed (no official page found or not published yet)
+- nz-stelle "139 NZ$": the official page read showed 129, valid until 30 September 2026. Current price not confirmed. https://www.darkskyproject.co.nz/experiences/crater-experience/
+- es-teleferico: price 43 / 21,50 € confirmed, but hours for 2027 are not published.
+- th-wat-arun, th-mahathat-ayutthaya, th-mahathat-sukhothai: no official price. The notes already say it.
+- gr-fortezza, gr-arkadi: no official price or hours. The notes already say it.
+- Plitvice: the summer 2027 price list is not out.
+- Norway: the Borgund 2027 season is not out (2026: 15 April to 14 October, 150 NOK). Loen summer 2027 prices were not read.
+
+### C. Checked, no change needed
+- New Zealand: Hooker track, Punakaiki and Franz Josef parking, Milford, Kaikoura whales, Oamaru, Te Anau caves, Earnslaw. Kura Tawhiti parking price in the note is right; charging starts mid-January 2027 (20 NZ$ a day at most).
+- Japan: Kinosaki baths, Osaka aquarium, Nijo closing days, Himeji price. JR West fare rise is only planned for March 2028.
+- Thailand: Kanchanaburi and Nam Tok trains, Grand Palace and Wat Pho prices and hours.
+- Turkey: Babadag cable car.
+- Morocco: Bahia, Saadian tombs, Majorelle. Ben Youssef 50 DH matches the official site (https://www.medersabenyoussef.ma/en/horaires-et-tarifs); one blog says 100. Ramadan hours are already covered by the period text.
+- Europe: Masca trail, Fred. Olsen ferry, Fløibanen, Tromsø cable car, Trollstigen (no 2027 closure announced), Jökulsárlón parking, Zakopane bus, Tatra park ticket, Arktikum, Siida, Kraków airport and Wieliczka trains, Butrint.
+- Mexico: Chichen Itza 2026 price and hours, Coba climb, Ek Balam.
+- Costa Rica: the closed trails do not change any catalogue text.
