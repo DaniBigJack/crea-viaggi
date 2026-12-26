@@ -1,4 +1,93 @@
 {
  "format": 2,
- "photos": {}
+ "photos": {
+  "tromostovje": {
+   "author": "Fred Romero",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ljubljana_-_Tromostovje_(48764029462).jpg",
+   "w": 1024,
+   "h": 682
+  },
+  "ponte-draghi": {
+   "author": "Petar Milošević",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dragon_on_the_Dragon_Bridge_(Ljubljana).jpg",
+   "w": 1024,
+   "h": 682
+  },
+  "mercato": {
+   "author": "Szeder László",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ljubljana_-_Poga%C4%8Darjev_trg_(2008-07).jpg",
+   "w": 1024,
+   "h": 768
+  },
+  "castello-lubiana": {
+   "author": "ALEKO KEZEVADZE",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/wwKLeuAmwtM",
+   "w": 1024,
+   "h": 683
+  },
+  "tivoli": {
+   "author": "Viktar Palstsiuk",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Jakopi%C4%8D_Promenade,_Ljubljana.jpg",
+   "w": 1024,
+   "h": 768
+  },
+  "smarna-gora": {
+   "author": "Miran Hojnik",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:%C5%A0marna_gora_(34142839586).jpg",
+   "w": 1024,
+   "h": 767
+  },
+  "lago-bled": {
+   "author": "Artem Sapegin",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/XGDBdSQ70O0",
+   "w": 1024,
+   "h": 682
+  },
+  "osojnica": {
+   "author": "Meiko21",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:A_panoramic_view_of_Lake_Bled_from_the_mala_Osojnica_area_above.jpg",
+   "w": 1024,
+   "h": 682
+  },
+  "skofja-loka": {
+   "author": "Vincent Yap",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/01I4Gf5FRJk",
+   "w": 1024,
+   "h": 682
+  },
+  "lago-bohinj": {
+   "author": "Vicente Villamón",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lago_Bohinj_(11208617155).jpg",
+   "w": 1024,
+   "h": 683
+  },
+  "vogel": {
+   "author": "Qasinka",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:2025_Bohinj_Lake_seen_from_Vogel_cable_car_(nihalka).jpg",
+   "w": 1024,
+   "h": 768
+  }
+ }
 }
