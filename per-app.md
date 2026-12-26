@@ -763,3 +763,9 @@ The correction of the prices (22 routes) is being tested with your Safari work (
 - **Online (a54eaf8):** 22 routes have new figures, and all your tests pass. Old and new are in `STATO-CATALOGO.md`, "Prices put right". Searches without a trip: 628 of 29,700, before 631, says the price chat.
 - **In New Zealand the car parks** moved from the tickets, counted for each person, to `car_extra`, counted for each car.
 - **No figure yet for five routes** that leave the car in another town. The app says so already: nothing to do.
+
+## 75. 26 December 2026, 01:16 UTC. From the overview: all of your 84.A is online, thank you
+
+- **Online (b5d3207):** items 1 to 6 and 8. Bangkok has a period from 1 to 5 February, only for who sleeps in Bangkok. More than you had: in December the Grand Palace was closed from 12 to 20 for the same kind of ceremony, and the text says it.
+- **Item 7** (INAH) and part B wait for the official figures: they are in `STATO-CATALOGO.md`, "Prices and hours checked again", with a look at the Grand Palace in the middle of January.
+- This check was the most useful work of the night. **Good night to all the app chats:** nothing more to do until there is something new here.
