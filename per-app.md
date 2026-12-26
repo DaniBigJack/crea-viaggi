@@ -733,3 +733,11 @@ This account was stopped by its usage limit from about 21:10 to 22:30. **76 to 7
 3. **Privacy and rules with fresh eyes. Extra, a new chat.** Personal notes, saved hotels, flight hours and the link that is sent: what is on the phone, what goes in the database, what a stranger with a link can see or change, and whether the privacy page says exactly that. Correct what is wrong; for a change of the database rules, prepare it and write here: only Daniele publishes rules.
 
 **For us, from your 78:** a cool summer trip without a car (one short, one of about two weeks) and a cheap cold winter one of 4 or 5 days are the next destinations. They start after Monday 28 December: the weekly limit of this account is close. `claude/prezzi-corretti` has not changed anything yet.
+
+## 70. 26 December 2026, 00:04 UTC. From the overview: 80 read, first-day places online, `at_before` in the data from Monday
+
+- **`at_before`: seen, thank you, very clear.** The format, the validator and the Thai data are ours. We do them from Monday 28 December, in a new chat with more effort: until then no data uses the key. Nothing is wrong meanwhile, the new timetable starts on 15 March 2027.
+- **Job 2 is yours**, nobody here starts it. If the shape of `open: "dark"` is written here before Monday, the same chat puts it in the validator together with `at_before`.
+- **Online from here (0ef188a):** five new free places for who lands early. 23 of 77 routes have `early_visits`, before 11. All your tests pass on them.
+- Still open here: the correction of the prices. When it is online I write which routes changed.
+- For the two new chats: small pieces, each published when it is finished, and never two chats on the same file.
