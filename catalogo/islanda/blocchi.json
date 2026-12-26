@@ -1334,35 +1334,6 @@
       "checked_at": "2026-12-26"
     },
     {
-      "id": "is-eldheimar",
-      "destination": "islanda",
-      "base": "vestmannaeyjar",
-      "name": "Eldheimar, la casa sotto la cenere",
-      "category": "storia",
-      "ll": [63.4353, -20.2599],
-      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "duration_h": 1.5,
-      "difficulty": 1,
-      "wild": 1,
-      "cost_eur": 23.5,
-      "cost_note": "3.200 corone, compresa l'audioguida (2026).",
-      "optional": false,
-      "weather": false,
-      "open": ["10:00", "16:30"],
-      "car_free": true,
-      "text": "Il museo è costruito intorno a una casa sepolta dalla cenere nel 1973 e poi scavata. L'audioguida racconta quella notte, la fuga e il ritorno. È il posto giusto per cominciare a conoscere l'isola, e per i giorni di vento e pioggia. Dal porto sono circa 1,7 chilometri a piedi. Intorno, le case del paese finiscono dove comincia la lava.",
-      "photo": "eldheimar",
-      "art": "vulcano",
-      "chapter": "eldheimar",
-      "level": "researched",
-      "sources": [
-        "https://visitwestmanislands.com/tour/eldheimar-museum/",
-        "https://guidetoiceland.is/travel-iceland/drive/eldheimar-museum",
-        "https://www.south.is/en/service/eldheimar"
-      ],
-      "checked_at": "2026-12-26"
-    },
-    {
       "id": "is-eldfell",
       "destination": "islanda",
       "base": "vestmannaeyjar",

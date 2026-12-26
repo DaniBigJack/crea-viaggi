@@ -1776,7 +1776,7 @@ Without the flight and without the visa (about 30 to 36 euros). April and Octobe
 | `is-reykjavik-senza-auto` | 6 | May to September | Reykjavík 5 | 155 € a day each |
 | `is-vestmann-senza-auto` | 8 | June, July, August | Reykjavík 3, Heimaey 3, Reykjavík 1 | 190 € a day each |
 
-Both KEF - KEF, `vehicle` "public". 12 new places, 3 links (`is-bus-aeroporto`, `is-bus-landeyjahofn`, `is-traghetto-vestmannaeyjar`), base `vestmannaeyjar`, hub `landeyjahofn`, `prices.local`, one period, 11 photos, 10 chapters, 1 draft (`is-videy`). The two day tours are blocks with `pickup` and `guide`: `duration_h` includes the ride.
+Both KEF - KEF, `vehicle` "public". 11 new places, 3 links (`is-bus-aeroporto`, `is-bus-landeyjahofn`, `is-traghetto-vestmannaeyjar`), base `vestmannaeyjar`, hub `landeyjahofn`, `prices.local`, one period, 10 photos, 10 chapters (one waits for its place), 2 drafts (`is-videy`, `is-eldheimar`). The two day tours are blocks with `pickup` and `guide`: `duration_h` includes the ride.
 
 **Why these.** The boat runs 8 times a day in summer and the bus meets it. Left out after reading the timetables: bus 52 to Vík, Skaftafell and Höfn (4 days a week, one ride), bus 57 to Akureyri (6 h 35), Reykjadalur (the stop is an hour on foot from the start of the path), the highland bus (31,800 ISK).
 
@@ -1793,8 +1793,10 @@ Both KEF - KEF, `vehicle` "public". 12 new places, 3 links (`is-bus-aeroporto`, 
 - Bus 55: 1 h 30 with the change is our estimate; Fjörður to the airport is 43 minutes in the timetable. Price of the Flybus not found.
 - Festival 2027 (30 July to 1 August): from the rule, not announced.
 - Sundhöll pool, 1,500 ISK: from a web search. Church tower: 1,400 on one page, 1,500 on others.
-- Photos: `eldfell` is the lava field, not the top; `eldheimar` is a house of the town by the lava, not the museum; the page of `thingvellir` names the park only in the tags; `orto-botanico` shows lilies of the garden, not the place.
+- Photos: `eldfell` is the lava field, not the top; the page of `thingvellir` names the park only in the tags; `orto-botanico` shows lilies of the garden, not the place.
 - Botanical garden: 10 to 19 on the city's tourist site, 10 to 22 on another page: `open` keeps the shorter one. Laugardalslaug pool: price only in an old page, so it is not written.
+
+**`is-eldheimar` is a draft only for the photo.** The first one was a yellow house of the town, and people would take it for the museum: removed. Unsplash has no photo of the museum (`eldheimar` and `eldheimar-museum`: 0). Hours, price and position are checked. Day 5 of `is-vestmann-senza-auto` has it in `waiting`, with a free afternoon; the plan B of days 5 and 6 names it for wind and rain. When there is a photo: back in `blocchi.json` with `photo`, and at 14:30 on day 5.
 
 **Third day trip.** Viðey by boat (2,500 ISK) is a draft: no photo on Unsplash, and in September the boat runs only at weekends.
 

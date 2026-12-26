@@ -236,7 +236,7 @@
     { "q": "Fino a quando la birra è stata vietata in Islanda?", "o": ["1919", "1959", "1989"], "a": 2, "x": "Fino al 1° marzo 1989.", "block": null },
     {"q": "A che cosa somiglia la facciata di Hallgrímskirkja?", "o": ["Alle vele di una nave", "Alle colonne di basalto", "A un ghiacciaio"], "a": 1, "x": "Alle colonne di basalto: l'architetto si ispirò alla lava dell'isola.", "block": "is-hallgrimskirkja"},
     {"q": "In che anno è nato il vulcano Eldfell?", "o": ["1773", "1873", "1973"], "a": 2, "x": "Nel 1973: in una notte di gennaio la terra si aprì a un chilometro dal centro del paese.", "block": "is-eldfell"},
-    {"q": "Come fu salvato il porto di Heimaey dalla lava?", "o": ["Con un muro di pietra", "Con l'acqua del mare", "Con la neve"], "a": 1, "x": "Pompando acqua di mare sulla lava, per raffreddarla e fermarla.", "block": "is-eldheimar"},
+    {"q": "Come fu salvato il porto di Heimaey dalla lava?", "o": ["Con un muro di pietra", "Con l'acqua del mare", "Con la neve"], "a": 1, "x": "Pompando acqua di mare sulla lava, per raffreddarla e fermarla.", "block": "is-eldfell"},
     {"q": "Da dove venivano i pirati che assalirono l'isola nel 1627?", "o": ["Da Algeri", "Da Londra", "Da Bergen"], "a": 0, "x": "Da Algeri: portarono via 242 abitanti.", "block": "is-skansinn"},
     {"q": "Che cosa fanno i bambini dell'isola a fine estate?", "o": ["Salvano le giovani pulcinelle", "Raccolgono le patate", "Dipingono le barche"], "a": 0, "x": "Raccolgono le pulcinelle che si perdono in paese e le liberano in mare.", "block": "is-storhofdi"},
     {"q": "Perché un angolo del laghetto Tjörnin non gela mai?", "o": ["Perché è salato", "Perché è scaldato con l'acqua calda della terra", "Perché è molto profondo"], "a": 1, "x": "È scaldato con l'acqua calda della terra, così le anatre ci restano tutto l'inverno.", "block": "is-tjornin"}
@@ -409,7 +409,7 @@
     {"block": "is-hallgrimskirkja", "text": "L'organo di Hallgrímskirkja ha 5.275 canne."},
     {"block": "is-harpa", "text": "La Harpa è aperta dal 2011: la facciata è di Ólafur Elíasson."},
     {"block": null, "text": "Prima di entrare in una piscina islandese ci si lava senza costume: è la regola per tutti, e tiene pulita l'acqua."},
-    {"block": "is-eldheimar", "text": "Durante l'eruzione del 1973 quasi tutti gli abitanti di Heimaey lasciarono l'isola in meno di sei ore."},
+    {"block": "is-eldfell", "text": "Durante l'eruzione del 1973 quasi tutti gli abitanti di Heimaey lasciarono l'isola in meno di sei ore."},
     {"block": "is-eldfell", "text": "Con la lava del 1973 l'isola di Heimaey è cresciuta di più di due chilometri quadrati."},
     {"block": "is-storhofdi", "text": "A Stórhöfði il vento ha toccato i 61 metri al secondo: è il primato d'Islanda."},
     {"block": "is-storhofdi", "text": "La pulcinella più vecchia trovata alle isole Vestmann aveva 38 anni."},

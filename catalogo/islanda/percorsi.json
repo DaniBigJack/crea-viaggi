@@ -466,7 +466,7 @@
     {
       "id": "is-vestmann-senza-auto",
       "name": "Vulcani e pulcinelle, senza auto",
-      "text": "Otto giorni tra la capitale e un'isola, con autobus e traghetto. Prima la città e il Cerchio d'Oro, poi tre notti alle Vestmann: la casa sepolta dalla cenere, il vulcano nato nel 1973 e le pulcinelle di mare. L'ultima notte è di nuovo a Reykjavík, così il mare mosso non fa perdere il volo.",
+      "text": "Otto giorni tra la capitale e un'isola, con autobus e traghetto. Prima la città e il Cerchio d'Oro, poi tre notti alle Vestmann: il vecchio forte sul porto, il vulcano nato nel 1973 e le pulcinelle di mare. L'ultima notte è di nuovo a Reykjavík, così il mare mosso non fa perdere il volo.",
       "photo": "storhofdi",
       "months": [6, 7, 8],
       "difficulty": 2,
@@ -522,11 +522,11 @@
           "art": "scogliere",
           "base": "vestmannaeyjar",
           "swappable": [],
-          "plan_b": "Chi perde l'autobus del mattino prende quello della sera, alle 17:40 da Mjódd (orario 2026), e la nave delle 21:00: il museo si vede domani. Se il mare è grosso la nave parte da Þorlákshöfn: la sera prima si guarda herjolfur.is, e l'autobus speciale parte da Mjódd alle 09:00 o alle 18:00.",
+          "plan_b": "Chi perde l'autobus del mattino prende quello della sera, alle 17:40 da Mjódd (orario 2026), e la nave delle 21:00: il forte si vede domani pomeriggio. Se il mare è grosso la nave parte da Þorlákshöfn: la sera prima si guarda herjolfur.is, e l'autobus speciale parte da Mjódd alle 09:00 o alle 18:00.",
           "stops": [
             { "link": "is-bus-landeyjahofn" },
             { "link": "is-traghetto-vestmannaeyjar", "at": "12:00" },
-            { "block": "is-eldheimar", "at": "14:30" }
+            { "block": "is-skansinn", "at": "14:30" }
           ]
         },
         {
@@ -534,10 +534,10 @@
           "art": "vulcano",
           "base": "vestmannaeyjar",
           "swappable": [],
-          "plan_b": "Con vento forte o pioggia non si sale: si va al museo Sagnheimar, aperto dalle 11 alle 17, e nella piscina del paese, con tre vasche calde e gli scivoli. La salita si sposta a domani pomeriggio.",
+          "plan_b": "Con vento forte o pioggia non si sale: si va a Eldheimar, il museo costruito intorno a una casa sepolta dalla cenere, a circa 1,7 km dal porto. È aperto ogni giorno dalle 10 alle 18 e costa 3.200 corone (2026). La salita si sposta a domani. Con il sole il pomeriggio è libero: il museo va bene lo stesso, o la piscina del paese con tre vasche calde.",
+          "waiting": ["is-eldheimar"],
           "stops": [
-            { "block": "is-eldfell", "at": "10:00" },
-            { "block": "is-skansinn", "at": "14:30" }
+            { "block": "is-eldfell", "at": "10:00" }
           ]
         },
         {
@@ -545,7 +545,7 @@
           "art": "scogliere",
           "base": "vestmannaeyjar",
           "swappable": [],
-          "plan_b": "Se il vento ferma l'uscita, si prova nel pomeriggio o la sera a piedi. Con la pioggia le pulcinelle si vedono lo stesso al coperto, nel centro sul porto che cura quelle ferite: 3.560 corone (2026).",
+          "plan_b": "Se il vento ferma l'uscita, si prova la sera a piedi. Con pioggia e vento si va al museo Eldheimar, aperto ogni giorno dalle 10 alle 18: 3.200 corone (2026). Le pulcinelle si vedono al coperto anche nel centro sul porto che cura quelle ferite: 3.560 corone (2026).",
           "stops": [
             { "block": "is-storhofdi", "at": "10:00" },
             { "block": "is-herjolfsdalur", "at": "14:00" }
