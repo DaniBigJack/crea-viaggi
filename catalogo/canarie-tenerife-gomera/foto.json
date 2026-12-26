@@ -296,6 +296,30 @@
       "url": "https://www.flickr.com/photos/84554176@N00/40597884292",
       "w": 1024,
       "h": 604
+    },
+    "discesa-hidalgo": {
+      "author": "Marc Wieland",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/zh_L3qRtq78",
+      "w": 1024,
+      "h": 683
+    },
+    "vueltas-taganana": {
+      "author": "Svetlana Gumerova",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/b10CZze4JYw",
+      "w": 1024,
+      "h": 560
+    },
+    "portelas-masca": {
+      "author": "Kamil Klyta",
+      "licence": "Licenza Unsplash",
+      "licence_url": "https://unsplash.com/license",
+      "url": "https://unsplash.com/photos/0dQxM9Exkrw",
+      "w": 1024,
+      "h": 1360
     }
   }
 }

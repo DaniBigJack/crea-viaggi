@@ -319,6 +319,14 @@
       "solo": "Conta le colonne bianche del faro: quante sono?"
     },
     {
+      "block": "es-vueltas-taganana",
+      "team": "Contate le curve della mulattiera: chi perde il conto offre da bere a Taganana."
+    },
+    {
+      "block": "es-discesa-hidalgo",
+      "solo": "Fai una foto nel bosco e una davanti al mare: lo stesso giorno, due isole diverse."
+    },
+    {
       "block": null,
       "team": "L'ultima foto prima del volo, con la sabbia nera ancora nelle scarpe."
     }

@@ -1250,6 +1250,282 @@
           ]
         }
       ]
+    },
+    {
+      "id": "es-bus-selvaggia",
+      "name": "Tenerife a piedi e in autobus",
+      "text": "Tredici giorni nella Tenerife selvaggia, senza auto. Si cammina mezza giornata ad Anaga, sul Teide e nel Teno, quasi sempre da una fermata a un'altra: un giorno di sentieri, poi uno lento. Gli autobus in montagna sono pochi, e ogni giorno dice quale prendere per tornare. Servono gambe allenate, non tecnica.",
+      "photo": "portelas-masca",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 3,
+      "wild": 4,
+      "vehicle": "public",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "climate": {
+        "base": "la-laguna",
+        "tmax_c": [16, 17, 18, 18, 20, 22, 25, 26, 25, 22, 20, 17],
+        "tmin_c": [10, 10, 11, 11, 12, 14, 16, 17, 16, 15, 13, 12],
+        "years": "1981–2010",
+        "sources": [
+          "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C447A&k=coo"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "days": [
+        {
+          "title": "Arrivo a La Laguna",
+          "art": "arrivo",
+          "base": "la-laguna",
+          "kind": "arrival",
+          "stops": [
+            { "link": "es-bus-aeroporto-laguna", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "La città antica, con calma",
+          "art": "balconi",
+          "base": "la-laguna",
+          "swappable": [],
+          "stops": [
+            { "block": "es-la-laguna", "at": "10:00" }
+          ]
+        },
+        {
+          "title": "Dal bosco di nebbia giù al mare",
+          "art": "laurisilva",
+          "base": "la-laguna",
+          "plan_b": "Con pioggia, vento forte, sentiero chiuso o alto rischio di incendio non si scende: con la 50 si va a Punta del Hidalgo e si guarda l'oceano dalle piscine di roccia. Se la navetta è piena si sale con la 275, o con la 273 nel fine settimana.",
+          "stops": [
+            { "link": "es-bus-laguna-anaga", "at": "08:25" },
+            { "block": "es-discesa-hidalgo", "at": "09:15" },
+            { "link": "es-bus-laguna-hidalgo", "at": "15:20", "back": true }
+          ]
+        },
+        {
+          "title": "Il bosco dei sensi, senza fretta",
+          "art": "laurisilva",
+          "base": "la-laguna",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere, e la navetta può fermarsi: si resta tra i palazzi di La Laguna.",
+          "stops": [
+            { "link": "es-bus-laguna-anaga", "at": "09:25" },
+            { "block": "es-anaga-sentidos", "at": "10:15" },
+            { "link": "es-bus-anaga-laguna", "at": "11:55" }
+          ]
+        },
+        {
+          "title": "La mulattiera delle mille curve",
+          "art": "laurisilva",
+          "base": "la-laguna",
+          "plan_b": "Con pioggia, vento, caldo forte, sassi caduti o alto rischio di incendio non si cammina: si va a Taganana con la 946 da Santa Cruz, se la strada è aperta, oppure si resta a La Laguna. Se domani è più bello, si scambiano i giorni.",
+          "stops": [
+            { "link": "es-bus-laguna-cumbre", "at": "10:00" },
+            { "block": "es-vueltas-taganana", "at": "11:30" },
+            { "link": "es-bus-taganana-laguna", "at": "15:35" }
+          ]
+        },
+        {
+          "title": "Verso Puerto e le palme di Castro",
+          "art": "banani",
+          "base": "puerto-de-la-cruz",
+          "swappable": [],
+          "stops": [
+            { "link": "es-bus-laguna-puerto", "at": "11:10" },
+            { "block": "es-rambla-castro", "at": "15:30" }
+          ]
+        },
+        {
+          "title": "Tra i giganti di roccia del Teide",
+          "art": "teide",
+          "base": "puerto-de-la-cruz",
+          "waiting": [
+            "es-arenas-negras"
+          ],
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz, al sole, e si scambia con un altro giorno.",
+          "stops": [
+            { "link": "es-bus-puerto-parador", "at": "09:30" },
+            { "block": "es-roques-giro", "at": "11:30" },
+            { "link": "es-bus-puerto-parador", "at": "16:00", "back": true }
+          ]
+        },
+        {
+          "title": "Il Drago e le piscine di lava",
+          "art": "drago",
+          "base": "puerto-de-la-cruz",
+          "swappable": [],
+          "waiting": [
+            "es-monte-agua"
+          ],
+          "stops": [
+            { "link": "es-bus-puerto-icod", "at": "09:15" },
+            { "block": "es-icod-drago", "at": "10:30" },
+            { "link": "es-bus-icod-garachico", "at": "12:15" },
+            { "block": "es-garachico", "at": "13:15" },
+            { "link": "es-bus-puerto-garachico", "at": "16:00", "back": true }
+          ]
+        },
+        {
+          "title": "A piedi fino a Masca",
+          "art": "masca",
+          "base": "puerto-de-la-cruz",
+          "plan_b": "Con pioggia, vento, caldo forte, sentiero chiuso o alto rischio di incendio non si cammina: con la 363 si va a Garachico e si resta vicino al mare.",
+          "stops": [
+            { "link": "es-bus-puerto-portelas", "at": "08:10" },
+            { "block": "es-portelas-masca", "at": "11:00" },
+            { "link": "es-bus-masca-puerto", "at": "14:50" }
+          ]
+        },
+        {
+          "title": "Si passa al sud, al sole",
+          "art": "porto",
+          "base": "los-cristianos",
+          "stops": [
+            { "link": "es-bus-puerto-cristianos", "at": "10:15" },
+            { "block": "es-los-cristianos", "at": "16:00" }
+          ]
+        },
+        {
+          "title": "Le scogliere del Muro dell'Inferno",
+          "art": "nera",
+          "base": "los-cristianos",
+          "stops": [
+            { "link": "es-bus-cristianos-gigantes", "at": "09:25" },
+            { "block": "es-los-gigantes", "at": "11:15" },
+            { "link": "es-bus-cristianos-gigantes", "at": "15:05", "back": true }
+          ]
+        },
+        {
+          "title": "Il vulcano giallo in riva al mare",
+          "art": "monterosso",
+          "base": "los-cristianos",
+          "stops": [
+            { "link": "es-bus-cristianos-amarilla", "at": "10:00" },
+            { "block": "es-montana-amarilla", "at": "11:00" },
+            { "link": "es-bus-cristianos-amarilla", "at": "13:00", "back": true }
+          ]
+        },
+        {
+          "title": "Ultimo mattino, poi il volo",
+          "art": "arrivo",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            { "link": "es-bus-aeroporto-cristianos", "at": "11:00", "back": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-bus-creste",
+      "name": "Boschi e creste, senza auto",
+      "text": "Otto giorni e due case, La Laguna e Puerto de la Cruz, per camminare nelle montagne più antiche di Tenerife: la mulattiera di Taganana, i giganti di roccia del Teide, il passo verso Masca. Il primo e l'ultimo giorno pieno sono leggeri. In montagna gli autobus sono pochi: qui è scritto quale prendere, e che cosa fare se si perde.",
+      "photo": "vueltas-taganana",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 3,
+      "wild": 4,
+      "vehicle": "public",
+      "airport": "TFS",
+      "budget_day_eur": null,
+      "climate": {
+        "base": "la-laguna",
+        "tmax_c": [16, 17, 18, 18, 20, 22, 25, 26, 25, 22, 20, 17],
+        "tmin_c": [10, 10, 11, 11, 12, 14, 16, 17, 16, 15, 13, 12],
+        "years": "1981–2010",
+        "sources": [
+          "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C447A&k=coo"
+        ],
+        "checked_at": "2026-12-25"
+      },
+      "days": [
+        {
+          "title": "Arrivo a La Laguna",
+          "art": "arrivo",
+          "base": "la-laguna",
+          "kind": "arrival",
+          "stops": [
+            { "link": "es-bus-aeroporto-laguna", "at": "15:00" }
+          ]
+        },
+        {
+          "title": "Il bosco dei sensi, poi la città",
+          "art": "laurisilva",
+          "base": "la-laguna",
+          "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere, e la navetta può fermarsi: si resta tra i palazzi di La Laguna.",
+          "stops": [
+            { "link": "es-bus-laguna-anaga", "at": "09:25" },
+            { "block": "es-anaga-sentidos", "at": "10:15" },
+            { "link": "es-bus-anaga-laguna", "at": "11:55" },
+            { "block": "es-la-laguna", "at": "15:30" }
+          ]
+        },
+        {
+          "title": "La mulattiera delle mille curve",
+          "art": "laurisilva",
+          "base": "la-laguna",
+          "plan_b": "Con pioggia, vento, caldo forte, sassi caduti o alto rischio di incendio non si cammina: si va a Taganana con la 946 da Santa Cruz, se la strada è aperta, oppure si resta a La Laguna. Se domani è più bello, si scambiano i giorni.",
+          "stops": [
+            { "link": "es-bus-laguna-cumbre", "at": "10:00" },
+            { "block": "es-vueltas-taganana", "at": "11:30" },
+            { "link": "es-bus-taganana-laguna", "at": "15:35" }
+          ]
+        },
+        {
+          "title": "Verso Puerto e le palme di Castro",
+          "art": "banani",
+          "base": "puerto-de-la-cruz",
+          "swappable": [],
+          "stops": [
+            { "link": "es-bus-laguna-puerto", "at": "11:10" },
+            { "block": "es-rambla-castro", "at": "15:30" }
+          ]
+        },
+        {
+          "title": "A piedi fino a Masca",
+          "art": "masca",
+          "base": "puerto-de-la-cruz",
+          "plan_b": "Con pioggia, vento, caldo forte, sentiero chiuso o alto rischio di incendio non si cammina: con la 363 si va a Garachico e si resta vicino al mare.",
+          "stops": [
+            { "link": "es-bus-puerto-portelas", "at": "08:10" },
+            { "block": "es-portelas-masca", "at": "11:00" },
+            { "link": "es-bus-masca-puerto", "at": "14:50" }
+          ]
+        },
+        {
+          "title": "Tra i giganti di roccia del Teide",
+          "art": "teide",
+          "base": "puerto-de-la-cruz",
+          "waiting": [
+            "es-arenas-negras"
+          ],
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz, al sole, e si scambia con un altro giorno.",
+          "stops": [
+            { "link": "es-bus-puerto-parador", "at": "09:30" },
+            { "block": "es-roques-giro", "at": "11:30" },
+            { "link": "es-bus-puerto-parador", "at": "16:00", "back": true }
+          ]
+        },
+        {
+          "title": "I balconi di La Orotava, poi La Laguna",
+          "art": "balconi",
+          "base": "la-laguna",
+          "swappable": [],
+          "stops": [
+            { "link": "es-bus-puerto-orotava", "at": "09:45" },
+            { "block": "es-la-orotava", "at": "10:15" },
+            { "link": "es-bus-puerto-orotava", "at": "13:10", "back": true },
+            { "link": "es-bus-laguna-puerto", "at": "14:40", "back": true }
+          ]
+        },
+        {
+          "title": "Ultimo mattino, poi il volo",
+          "art": "arrivo",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            { "link": "es-bus-aeroporto-laguna", "at": "10:30", "back": true }
+          ]
+        }
+      ]
     }
   ]
 }

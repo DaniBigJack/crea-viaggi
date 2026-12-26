@@ -184,6 +184,24 @@
       "name": "El Médano",
       "kind": "station",
       "ll": [28.0442, -16.5389]
+    },
+    {
+      "id": "casa-forestal",
+      "name": "Casas de la Cumbre (Anaga)",
+      "kind": "station",
+      "ll": [28.5419, -16.229]
+    },
+    {
+      "id": "taganana",
+      "name": "Taganana",
+      "kind": "station",
+      "ll": [28.559, -16.2166]
+    },
+    {
+      "id": "bus-portelas",
+      "name": "Las Portelas",
+      "kind": "station",
+      "ll": [28.3269, -16.8444]
     }
   ],
   "prices": {
@@ -463,8 +481,9 @@
       ],
       "text": "Nel parco del Teide i parcheggi sono pochi. Nella prima metà del 2027 dovrebbero partire i bus navetta, e sono in programma parcheggi su prenotazione e a pagamento per le auto a noleggio: al 24 dicembre 2026 non abbiamo trovato una data né un prezzo. Prima di salire si guarda tenerifeon.es."
     },
-    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["es-roques-ruleta", "es-punta-hidalgo"], "text": "Senza auto si gira con gli autobus verdi TITSA. La tessera per turisti costa 10 € per 24 ore, o 50 € per 7 giorni, e vale su tutte le linee e sul tram. La tessera di carta costa 2 €; con l'app ten+ móvil non serve. Si compra alle macchinette dell'aeroporto, nelle stazioni e alle fermate del tram." },
-    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["es-roques-ruleta", "es-punta-hidalgo"], "text": "Gli orari degli autobus in questo viaggio sono quelli di dicembre 2026. Prima di partire, soprattutto per l'estate 2027, si ricontrollano uno per uno su titsa.com: sul Teide sale un solo autobus al giorno. Il numero scritto accanto a una fermata è il suo codice: su titsa.com, con quel codice, si vede quando passa il prossimo autobus." }
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["es-roques-ruleta", "es-punta-hidalgo", "es-vueltas-taganana"], "text": "Senza auto si gira con gli autobus verdi TITSA. La tessera per turisti costa 10 € per 24 ore, o 50 € per 7 giorni, e vale su tutte le linee e sul tram. La tessera di carta costa 2 €; con l'app ten+ móvil non serve. Si compra alle macchinette dell'aeroporto, nelle stazioni e alle fermate del tram." },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["es-roques-ruleta", "es-punta-hidalgo", "es-vueltas-taganana"], "text": "Gli orari degli autobus in questo viaggio sono quelli di dicembre 2026. Prima di partire, soprattutto per l'estate 2027, si ricontrollano uno per uno su titsa.com: sul Teide sale un solo autobus al giorno. Il numero scritto accanto a una fermata è il suo codice: su titsa.com, con quel codice, si vede quando passa il prossimo autobus." },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["es-vueltas-taganana"], "text": "In montagna si parte da soli solo se in albergo sanno dove si va. Appena arrivati alla fermata si fotografa l'orario del ritorno. Se l'ultimo autobus è passato si resta nel paese, dove ci sono case e luce, e si chiede un taxi: non si cammina al buio sulla strada. TITSA risponde al 922 531 300, dalle 8 alle 20; se qualcuno sta male si chiama il 112." }
   ],
   "packing": [
     ["strati", "Pile e giacca a vento", "In cima al Teide può gelare anche quando al mare fa caldo: lo stesso giorno si usa tutto"],

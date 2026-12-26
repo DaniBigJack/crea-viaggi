@@ -122,6 +122,37 @@
         "https://en.wikipedia.org/wiki/Silbo_Gomero"
       ],
       "checked_at": "2026-12-24"
+    },
+    {
+      "id": "es-arenas-negras",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "Arenas Negras, il deserto nero del Teide",
+      "category": "vulcano",
+      "text": "Un anello di 7,6 km e 3 ore dal centro visitatori di El Portillo, tra 2.038 e 2.304 metri, in mezzo a coni di lapilli neri; in discesa la pendenza arriva al 60%. Si arriva con la 348 da Puerto (9:30) e si torna con la stessa linea, da El Portillo alle 16:30. Non è tra i sentieri con prenotazione. Da fare: una foto libera che nomini El Portillo, Arenas Negras o Las Cañadas.",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-to-do/nature/hiking/trails/arenas-negras/",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-348"
+      ],
+      "checked_at": "2026-12-26"
+    },
+    {
+      "id": "es-monte-agua",
+      "destination": "canarie-tenerife-gomera",
+      "base": "puerto-de-la-cruz",
+      "name": "Il Monte del Agua, da Erjos a Las Portelas",
+      "category": "cammino",
+      "text": "La foresta di alloro del Teno: 10,7 km da Erjos a Las Portelas, tra 1.035 e 689 metri, 2 ore e mezza senza soste. Andata: 363 fino a Icod, poi 460 alle 10:10. Ritorno: da Las Portelas la 355 verso Buenavista, poi la 363; nei feriali anche la 366 alle 15:35, ogni giorno alle 20:35. Da fare: una foto libera che nomini il posto.",
+      "level": "researched",
+      "sources": [
+        "https://www.webtenerife.co.uk/what-to-do/nature/hiking/trails/erjos-portelas-(monte-agua)/",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-460",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-355",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-366",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
+      ],
+      "checked_at": "2026-12-26"
     }
   ]
 }
