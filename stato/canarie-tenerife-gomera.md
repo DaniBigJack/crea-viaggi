@@ -31,11 +31,12 @@ Two routes with `vehicle` `public`, airport TFS, all months, effort 3, `wild` 4.
 - **Siete Cañadas** (16.6 km): one bus down a day, too little margin.
 - **Mistake to avoid:** on Wikimedia six requests were sent in a row and all got 429; the rule is to stop at the second. No more requests were made after that.
 
-**Two tests to look at (no test was changed):**
+**Three tests to look at (no test was changed):**
 - `strumenti/prova-abbina.js` line 133 asks `lista > 50`. The cases counted there are answers without a trip: filling gaps made them 44 (64 before). No wrong case (`mute` 0, `storte` 0).
+- `strumenti/prova-componi.js` line 335 asks `c.parti.length > 3`. In `es-bus-creste` the only tickets are the shuttle, 2.90 euros in all: less than half a euro a day, so the app leaves the line out and three parts remain. The total is right; `>= 3` for trips without a car would be enough.
 - `strumenti/prova-voli.js` line 472 fails on `is-reykjavik-senza-auto` (16 cases). It fails in the same way on the starting commit 8679aeb, without these routes: it is the correction already waited for in `STATO-CATALOGO.md`.
 
-**Checks:** `build.ps1` refuses nothing for this destination. The other results are in the report to the coordinating chat.
+**Checks**, 26 December 2026: `build.ps1` refuses nothing; `prova-abbina` 34 of 35, `prova-componi` 247 of 248, `prova-voli ^es` 228 of 229 (the three lines above), `prova-costi` 23 of 23, `prova-vecchi` 4 of 4, `prova-google` 34 of 34, `prova-pagine` 100 of 100. Every pair of flight hours works for both trips. Both opened at 390x844 in two months, without errors. In `prova-abbina` the answers without a trip go from 454 to 355 of 29,700.
 
 ## Tenerife without a car (online since 25 December 2026)
 
