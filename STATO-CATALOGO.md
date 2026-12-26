@@ -15,7 +15,7 @@ Owner: the catalogue chat. Update it before every publication. Rules: `LAVORO.md
 | `nuova-zelanda-sud` | 26 | 12 | 3 |
 | `giappone-kansai` | 29 | 11 | 3 |
 
-Routes since then: `croazia` 3, `islanda` 5, `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 10. `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026. `creta` (21 places, 12 drafts, 6 routes) online since 25 December 2026. `norvegia-occidentale` 9 routes, three of them without a car. Since 26 December 2026, on branch `claude/foto-bozze`: `islanda` 46 ready and 28 drafts, `giappone-kansai` 32 and 11, `norvegia-occidentale` 35 and 6, `croazia` 14 and 5, `marocco-sud` 29 and 9, `tatra-cracovia` 27 and 12, `messico-yucatan` 32 and 14, `turchia-licia` 26 and 2, `thailandia` 34 and 8.
+Routes since then: `croazia` 3, `islanda` 5 (7 with the two without a car, on their branch), `norvegia-occidentale` 6, `nuova-zelanda-sud` 5, `giappone-kansai` 4, `canarie-tenerife-gomera` 10. `tatra-cracovia` (26 places, 13 drafts, 4 routes) online since 25 December 2026. `creta` (21 places, 12 drafts, 6 routes) online since 25 December 2026. `norvegia-occidentale` 9 routes, three of them without a car. Since 26 December 2026, on branch `claude/foto-bozze`: `islanda` 46 ready and 28 drafts, `giappone-kansai` 32 and 11, `norvegia-occidentale` 35 and 6, `croazia` 14 and 5, `marocco-sud` 29 and 9, `tatra-cracovia` 27 and 12, `messico-yucatan` 32 and 14, `turchia-licia` 26 and 2, `thailandia` 34 and 8.
 
 **Old trips always open (25 December 2026):** key `retired` on a route, in the format and in the validator. A published route, variant or destination is never deleted and never changes airports or number of days. `node strumenti/prova-vecchi.js` checks it before each publication.
 
@@ -1734,3 +1734,35 @@ Free photos of Unsplash only, never "Unsplash+". For each one the photo page was
 **Searched on Unsplash, nothing usable, do not search again:** `jp-cicogne`; `gr-kommos`, `gr-agia-triada`, `gr-lato`, `gr-museo-chania`; `pl-castello-saline` (only the mine); `no-bordalsgjelet`; `mx-xkeken`, `mx-kinich-kakmo`, `mx-labna`, `mx-choco-story`, `mx-fuerte-san-miguel`, `mx-bacalar-forte`, `mx-los-rapidos`, `mx-gran-cenote` (only Unsplash+), `mx-puerto-morelos-barriera`, `mx-holbox-tre-isole`, `mx-holbox-punta-mosquito`; `tr-teatro-kas`; `fi-korundi`, `fi-giardino-artico`, `fi-vikakongas`, `fi-kaunispaa`, `fi-kiilopaa`, `fi-sajos`, `fi-lago-akaslompolo`, `fi-kuertunturi`; `th-cimitero-don-rak`, `th-khao-takiab`.
 
 **Not searched, because more than the photo is missing (price, hours, position or sources):** the drafts of `costa-rica`, `nuova-zelanda-sud`, `albania-sud`, `canarie-tenerife-gomera`, and the other ones of `croazia`, `marocco-sud`, `norvegia-occidentale`, `giappone-kansai`, `tatra-cracovia`, `lapponia-finlandese`. First the facts, then a photo.
+
+## Iceland without a car (branch `claude/islanda-senza-auto`, 26 December 2026): two routes, not published
+
+| Route | Days | Months | Beds | About, for two |
+|---|---|---|---|---|
+| `is-reykjavik-senza-auto` | 5 | May to September | Reykjavík 4 | 160 € a day each |
+| `is-vestmann-senza-auto` | 8 | June, July, August | Reykjavík 3, Heimaey 3, Reykjavík 1 | 190 € a day each |
+
+Both KEF - KEF, `vehicle` "public". 10 new places, 3 links (`is-bus-aeroporto`, `is-bus-landeyjahofn`, `is-traghetto-vestmannaeyjar`), base `vestmannaeyjar`, hub `landeyjahofn`, `prices.local`, one period, 9 photos, 8 chapters, 1 draft (`is-videy`). The two day tours are blocks with `pickup` and `guide`: `duration_h` includes the ride.
+
+**Why these.** The boat runs 8 times a day in summer and the bus meets it. Left out after reading the timetables: bus 52 to Vík, Skaftafell and Höfn (4 days a week, one ride), bus 57 to Akureyri (6 h 35), Reykjadalur (the stop is an hour on foot from the start of the path), the highland bus (31,800 ISK).
+
+**Tests that say NO, to decide in the lead chat.** `prova-voli` has 4 NO with `^is`, 3 in the other parts, all on `is-reykjavik-senza-auto`:
+- *The way back from a tour with `pickup`.* `voli.js` and `componi.js` count no road between the block and its base, both ways. `prova-voli.js` line 65 does so only on the way out, and wants at most 60 minutes on the way back. It was never seen because the only other far tour is at 47 minutes. With the pair looked up both ways in a copy of the test, 216 of 217 pass. The test file was not touched.
+- *Take-off at 05:00.* The tour of day 4 ends at 16:30, and there are not 9 hours of rest before the bus. The app says that the trip does not work at that hour. It is true. With the city on day 4 and the Golden Circle on day 2 the take-off is fine, but a landing at 01:30 is not: worse, 30 cases and not 20.
+
+**Uncertain.**
+- Summer 2027 buses are not out. Hours read: winter 2026-27, and summer 2026. The boat at 12:00 out and at 09:00 back fits both. No `at` and no `runs` on that bus.
+- Bus fare to the port, 6,000 ISK: only from a web search (two travel sites). The place says so.
+- South coast tour: the hour of departure was not read, so no `at` and no `open`.
+- Bus 55: 1 h 30 with the change is our estimate; Fjörður to the airport is 43 minutes in the timetable. Price of the Flybus not found.
+- Festival 2027 (30 July to 1 August): from the rule, not announced.
+- Sundhöll pool, 1,500 ISK: from a web search. Church tower: 1,400 on one page, 1,500 on others.
+- Photos: `eldfell` is the lava field, not the top; `eldheimar` is a house of the town by the lava, not the museum; the page of `thingvellir` names the park only in the tags.
+
+**Third day trip.** Viðey by boat (2,500 ISK) is a draft: no photo on Unsplash, and in September the boat runs only at weekends.
+
+**Searched on Unsplash, nothing usable:** the Eldheimar museum, the top of Eldfell, Viðey, the pools of Reykjavík.
+
+**Closed to this network:** icelandia.com, flybus.is, vegagerdin.is, sliceoficeland.is, elding.is, hallgrimskirkja.is, reykjavik.is, harpa.is. `airportdirect.is` says no to programs in robots.txt: not opened. `straeto.is` forbids `/api/` and the pages of single stops.
+
+**Next:** 1. in spring the summer timetable of buses 51, 53 and 55, and the fare; 2. a photo for Viðey; 3. the hour of the south coast tour.

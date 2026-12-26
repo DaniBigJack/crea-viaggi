@@ -17,7 +17,7 @@
       "runs_back": ["11:00", "21:00"],
       "operator": "Strætó",
       "text": "È l'autobus di linea 55, il modo più economico. Fuori dall'aeroporto si sale alla fermata KEF Komur, vicino al parcheggio dei pullman; al ritorno scende davanti all'ingresso. Si paga a bordo con carta o contanti, senza prenotare. Molte corse finiscono a Fjörður, in centro a Hafnarfjörður: lì si cambia con la linea 1 per il centro. L'ora e mezza conta anche il cambio.",
-      "warning": "Il sabato e la domenica passa ogni due ore, e la domenica comincia tardi. Per un volo presto o un arrivo di notte c'è il Flybus: parte circa 40 minuti dopo ogni atterraggio e costa di più. Gli orari letti valgono da dicembre 2026: quelli dell'estate 2027 non erano ancora usciti.",
+      "warning": "Il sabato e la domenica passa ogni due ore, e la domenica comincia tardi. Per un volo presto o un arrivo di notte c'è il Flybus: parte circa 40 minuti dopo ogni atterraggio (il prezzo non l'abbiamo trovato). Gli orari letti valgono da dicembre 2026: quelli dell'estate 2027 non erano ancora usciti.",
       "sources": [
         "https://www.straeto.is/en/route-planner/to-and-from-kef-airport",
         "https://www.straeto.is/en/fares/pricing",

@@ -1439,7 +1439,6 @@
       "optional": false,
       "weather": true,
       "warning": "È uno dei posti più ventosi d'Europa e la scogliera non ha ringhiere: si resta lontani dal bordo. Non si cammina sul prato, dove ci sono le tane. Le pulcinelle passano molte ore in mare: di giorno possono essere poche, e a fine agosto stanno partendo. Lassù non ci sono bagni.",
-      "guide": true,
       "pickup": true,
       "book_ahead": true,
       "open": ["09:00", "15:00"],
