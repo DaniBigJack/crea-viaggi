@@ -72,7 +72,7 @@
    "cost_eur": 2.8,
    "text": "È un treno semplice, solo terza classe, con i finestrini aperti. Il posto non si prenota. Fino al 14 marzo 2027 a Bangkok parte e arriva a Thonburi, sull'altra riva del fiume: è a nove minuti a piedi dalla metropolitana blu Bang Khun Non. Dal 15 marzo 2027 Thonburi chiude per lavori, e il treno usa la stazione di Bang Sue, anche lei sulla metropolitana blu: da Hua Lamphong ci vogliono circa 50 minuti.",
    "cost_note": "100 baht per gli stranieri. La metropolitana o il taxi fino alla stazione sono a parte.",
-   "warning": "Nella giornata è scritta l'ora più presto dei due orari. Fino al 14 marzo 2027: da Thonburi alle 7:45 e alle 13:55, da Kanchanaburi alle 7:05 e alle 14:43. Dal 15 marzo 2027: da Bang Sue alle 7:55 e alle 13:30, da Kanchanaburi alle 7:05 e alle 15:13. Sono solo due treni al giorno: orario e stazione si controllano prima di partire.",
+   "warning": "Ci sono solo due treni al giorno: chi perde quello della mattina a Bangkok parte nel primo pomeriggio, e da Kanchanaburi quello del pomeriggio è l'ultimo. Orario e stazione si controllano prima di partire.",
    "sources": [
     "https://www.seat61.com/bridge-on-the-river-kwai.htm"
    ],
@@ -96,7 +96,7 @@
    "cost_eur": 2.8,
    "text": "Il tratto più bello della linea: il ponte, i campi, il fiume e il viadotto di Wampo.",
    "cost_note": "100 baht a tratta per gli stranieri.",
-   "warning": "Nella giornata è scritta l'ora più presto dei due orari. Fino al 14 marzo 2027: da Kanchanaburi alle 10:32, arrivo alle 12:05; ritorno alle 13:00 o alle 15:30. Dal 15 marzo 2027: alle 10:46, arrivo alle 12:25; ritorno alle 13:30 o alle 15:30. Si controlla prima di partire.",
+   "warning": "Chi perde il treno del ritorno prende l'altro, alle 15:30. L'ora si controlla prima di partire.",
    "sources": [
     "https://www.seat61.com/bridge-on-the-river-kwai.htm"
    ],
@@ -119,7 +119,7 @@
    "cost_eur": 11.3,
    "text": "Il treno veloce ha l'aria condizionata e il posto prenotato. Parte dalla stazione nuova di Bangkok, Krung Thep Aphiwat: da Hua Lamphong ci vogliono circa 50 minuti in metropolitana, con un cambio a Tha Phra. La mattina presto è più comodo un taxi, circa 25 minuti e 130 baht. A Hua Hin la stazione nuova è accanto a quella vecchia. C'è anche un treno lento da Hua Lamphong, che costa 94 baht.",
    "cost_note": "410 baht con il posto prenotato.",
-   "warning": "Nella giornata è scritta l'ora più presto dei due orari. Fino al 14 marzo 2027: andata alle 7:30, arrivo alle 10:31; ritorno alle 14:36, arrivo alle 18:05. Dal 15 marzo 2027: andata alle 7:30, arrivo alle 10:56; ritorno alle 14:15, arrivo alle 17:30. Si controlla prima di partire. I biglietti sono in vendita da 30 giorni prima: nei giorni di festa finiscono presto.",
+   "warning": "I biglietti sono in vendita da 30 giorni prima: nei giorni di festa finiscono presto. L'ora si controlla prima di partire.",
    "book_ahead": true,
    "sources": [
     "https://www.seat61.com/Thailand.htm"
@@ -143,7 +143,7 @@
    "cost_eur": 19.0,
    "text": "Il treno della mattina, con l'aria condizionata, va da Ayutthaya a Phitsanulok in quattro ore o poco più. Un tuk-tuk porta alla stazione degli autobus, e da lì l'autobus per Sukhothai impiega circa un'ora. Dalla città nuova un songthaew blu, un pulmino aperto, arriva davanti al parco. Ci sono anche minivan diretti per Old Sukhothai: si chiede in stazione.",
    "cost_note": "Il prezzo del treno per questo pezzo non l'abbiamo letto: contiamo quello del viaggio intero da Bangkok a Chiang Mai, 558 baht, quindi si spende di meno. Autobus, tuk-tuk e pulmino circa 130 baht.",
-   "warning": "Fino al 14 marzo 2027 il treno passa da Ayutthaya alle 8:23, non alle 7:56, e arriva a Phitsanulok alle 11:58. Dal 15 marzo 2027 passa alle 7:56 e arriva alle 12:36. È il treno numero 7: il numero e l'ora sono sul biglietto. L'ultimo autobus per Sukhothai parte tra le 18:00 e le 19:00: con questo treno c'è tempo.",
+   "warning": "Poco dopo passa un treno più lento: quello giusto è il numero 7, ed è scritto sul biglietto. L'ora si controlla prima di partire. L'ultimo autobus per Sukhothai parte tra le 18:00 e le 19:00: con questo treno c'è tempo.",
    "book_ahead": true,
    "sources": [
     "https://www.seat61.com/Thailand.htm",
@@ -286,7 +286,7 @@
    "cost_eur": 27.7,
    "text": "Il treno di notte per il sud, con le cuccette. Da Hua Lamphong alla stazione nuova di Bangkok, Krung Thep Aphiwat, ci vogliono circa 50 minuti in tutto: metropolitana blu fino a Bang Sue, con un cambio a Tha Phra. Ci si sveglia nel sud, tra le palme.",
    "cost_note": "1.004 baht la cuccetta bassa di seconda classe. Quella alta costa 904.",
-   "warning": "Nella giornata è scritta l'ora più presto dei due orari. Fino al 14 marzo 2027: parte alle 19:50 e arriva alle 6:23. Dal 15 marzo 2027: parte alle 19:30 e arriva alle 6:00. Si controlla prima di partire. Spesso arriva un po' dopo. A Capodanno le cuccette finiscono settimane prima.",
+   "warning": "Spesso arriva un po' dopo. A Capodanno le cuccette finiscono settimane prima. L'ora si controlla prima di partire.",
    "overnight": true,
    "book_ahead": true,
    "sources": [
@@ -410,7 +410,7 @@
    "cost_eur": 27.7,
    "text": "Il treno di notte verso nord, con le cuccette. La mattina si arriva alla stazione nuova di Bangkok, Krung Thep Aphiwat: con la metropolitana blu si è a Hua Lamphong in circa 50 minuti, con un cambio a Tha Phra.",
    "cost_note": "1.004 baht la cuccetta bassa di seconda classe. Quella alta costa 904.",
-   "warning": "Nella giornata è scritta l'ora più presto dei due orari. Fino al 14 marzo 2027: parte alle 19:31 e arriva alle 6:10; gli altri sono alle 20:23 e alle 20:55. Dal 15 marzo 2027: parte alle 19:29 e arriva alle 6:05; gli altri sono alle 20:04 e alle 21:10. Si controlla prima di partire. Può arrivare tardi: per questo il volo è il giorno dopo.",
+   "warning": "Può arrivare tardi: per questo il volo è il giorno dopo. L'ora si controlla prima di partire.",
    "overnight": true,
    "book_ahead": true,
    "sources": [
