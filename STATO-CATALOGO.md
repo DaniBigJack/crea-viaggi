@@ -532,7 +532,7 @@ All texts read again (561 lines with 203 numbers, drafts included) and compared 
 
 ### Without a car, June to September (26 December 2026)
 
-Branch `claude/norvegia-nord-senza-auto`. Three routes `vehicle` "public", 8 new links, hub `finnsnes`, 2 new drafts, `car_free` on 13 places. No new photo.
+Branch `claude/norvegia-nord-senza-auto`. Three routes `vehicle` "public", 8 new links, hub `finnsnes`, 1 new place (`no-balene-andenes`), 1 new draft, `car_free` on 14 places, 1 new photo.
 
 | Route | Days | Months | From - to |
 |---|---|---|---|
@@ -552,8 +552,9 @@ Branch `claude/norvegia-nord-senza-auto`. Three routes `vehicle` "public", 8 new
 - In Svolvaer the stop has moved to Lofotgata because of road works: it may move back.
 - Climate: as for the other Lofoten routes, the app shows Tromso. **A slip of ours:** the assignment said that archive-api.open-meteo.com is open, and two requests were made before reading line "robots.txt refuses programs" of this file. The numbers were deleted and not used. A 1991-2020 table for Svolvaer exists on climatestotravel.com, not reachable from here.
 
-**Drafts, only a photo is missing**
-- `no-balene-andenes` (whalesafari.no: from 1,690 NOK, 3-4 hours, May to September, fewest sperm whales in July; hours only on the booking calendar). Unsplash licence, taken at Andenes, seen with the web reader: https://unsplash.com/photos/vGX9aDYPqXM (Alain Rieder, `photo-1525771495425-cebc4a01302d`) and https://unsplash.com/photos/mdFD3VI19I8 (Jan Behnisch, an orca). The file server images.unsplash.com does not open from here. With one of them, day 3 in Tromso of `no-nord-senza-auto` can become a second night in Andenes.
+**The whales of Andenes** (`no-balene-andenes`, whalesafari.no): from 1,690 NOK, 3-4 hours, May to September, fewest sperm whales in July. The hours are only on the booking calendar, so the day has no `at`. Photo by Alain Rieder, https://unsplash.com/photos/vGX9aDYPqXM : the page says "Whale Safari Andenes, Andenes, Norway"; page read with the web reader, picture looked at. The morning after is free on weekdays and is the reserve for bad sea; on Saturday the bus leaves at 08:20 and there is no reserve.
+
+**Drafts, only a photo is missing** (Unsplash searched on 26 December 2026 for Bunes, Bleik and the lighthouse of Andenes: nothing that names them)
 - `no-bunes`: boat Reine - Vindstad (fergeruter.info, June to August 2027: weekdays 10:00, 15:00, 17:30; Saturday only 11:00; Sunday 11:00, 17:30; price not found), then one hour on foot. The link is not written, because it needs the place ready.
 
 **Read and not used, for a route from Bodo:** ferry Bodo - Moskenes (free for people on foot, 3 h 15; hours published only to the middle of May 2027), express boat Svolvaer - Bodo (Mon-Fri 06:00-09:30, Sat 07:55, Sun 12:30; back 18:00, Sun 19:00), Bodo airport 10-15 minutes on foot from the centre. Missing: a photo, a bed price, summer hours of the ferry, and a map outline that goes further south (now it stops at 67.7).

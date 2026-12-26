@@ -1038,7 +1038,7 @@
     {
       "id": "no-nord-senza-auto",
       "name": "Da Tromsø alle Lofoten, senza auto",
-      "text": "Due settimane con battelli, traghetti e autobus: Tromsø, l'isola di Senja dal finestrino, una notte ad Andenes, il paese delle balene, poi Svolvær, Reine e Å. Due giorni sono quasi solo di viaggio. Al costo vanno aggiunti gli autobus: il prezzo di ogni corsa non l'abbiamo trovato.",
+      "text": "Due settimane con battelli, traghetti e autobus: Tromsø, l'isola di Senja dal finestrino, due notti ad Andenes per cercare le balene, poi Svolvær, Reine e Å. Tre giorni sono quasi solo di viaggio. Al costo vanno aggiunti gli autobus: il prezzo di ogni corsa non l'abbiamo trovato.",
       "photo": "hamnoy",
       "months": [6, 7, 8],
       "difficulty": 1,
@@ -1063,21 +1063,11 @@
           "title": "La città dell'Artico",
           "art": "cabina",
           "base": "tromso",
-          "plan_b": "Con vento forte la funivia non parte: si riprova domani, che è anche il giorno di riserva.",
+          "plan_b": "Con vento forte la funivia non parte: si va a Polaria, che è al coperto e a pochi passi dal centro. Se il volo arriva presto, la funivia si può provare già il primo giorno.",
           "stops": [
             { "block": "no-museo-polare", "at": "11:00" },
             { "block": "no-cattedrale-artica", "at": "14:00" },
             { "block": "no-funivia-tromso", "at": "15:30" }
-          ]
-        },
-        {
-          "title": "Fiori e foche",
-          "art": "citta",
-          "base": "tromso",
-          "plan_b": "Il giardino è a circa tre chilometri dal centro: con la pioggia si va in taxi, o si va solo a Polaria. È anche il giorno di riserva per la funivia.",
-          "stops": [
-            { "block": "no-orto-botanico", "at": "11:30" },
-            { "block": "no-polaria", "at": "15:00" }
           ]
         },
         {
@@ -1086,7 +1076,7 @@
           "base": "andenes",
           "kind": "transfer",
           "waiting": ["no-faro-andenes"],
-          "plan_b": "Di sabato l'autobus di Senja non c'è: si va in battello, alle 08:00, direttamente a Harstad e si dorme lì. La domenica, dall'aeroporto di Evenes, si prende l'autobus delle 17:05 per Svolvær. Gli altri giorni, prima di lasciare Finnsnes si chiede se la nave parte: se è ferma si dorme lì, e il mattino dopo si va a Harstad in battello.",
+          "plan_b": "Di sabato l'autobus di Senja non c'è: si va in battello, alle 08:00, direttamente a Harstad e si dorme lì due notti, senza le balene. Poi, dall'aeroporto di Evenes, si prende l'autobus delle 17:05 per Svolvær. Gli altri giorni, prima di lasciare Finnsnes si chiede se la nave parte: se è ferma si dorme lì, e il mattino dopo si va a Harstad in battello.",
           "stops": [
             { "link": "no-battello-tromso-finnsnes" },
             { "link": "no-bus-finnsnes-gryllefjord" },
@@ -1094,12 +1084,22 @@
           ]
         },
         {
+          "title": "Al largo, in cerca delle balene",
+          "art": "faro",
+          "base": "andenes",
+          "waiting": ["no-faro-andenes", "no-bleik"],
+          "plan_b": "Con il mare mosso non si esce: si chiede un posto per domani mattina, che resta libera se l'autobus è alle 15:30. Intanto si visita la mostra sulle balene, compresa nel biglietto, vicino al porto.",
+          "stops": [
+            { "block": "no-balene-andenes" }
+          ]
+        },
+        {
           "title": "Lungo le Vesterålen fino a Svolvær",
           "art": "faro",
           "base": "svolvaer",
           "kind": "transfer",
-          "waiting": ["no-balene-andenes", "no-faro-andenes", "no-bleik"],
-          "plan_b": "Dal lunedì al venerdì l'autobus è alle 15:30 e la mattina è libera: chi vuole cercare le balene prenota prima e chiede a che ora si torna. Il sabato si parte alle 08:20, la domenica alle 13:15. Se si perde l'autobus si dorme ancora ad Andenes.",
+          "waiting": ["no-faro-andenes", "no-bleik"],
+          "plan_b": "Dal lunedì al venerdì l'autobus è alle 15:30 e la mattina è libera: se ieri il mare era mosso, si riprova con le balene e si chiede a che ora si torna. Il sabato si parte alle 08:20, la domenica alle 13:15. Se si perde l'autobus si dorme ancora ad Andenes.",
           "stops": [
             { "link": "no-bus-andenes-svolvaer" }
           ]

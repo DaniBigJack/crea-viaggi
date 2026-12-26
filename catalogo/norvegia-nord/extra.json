@@ -2,6 +2,13 @@
   "format": 2,
   "quiz": [
     {
+      "q": "Come si trovano i capodogli di Andenes quando sono sott'acqua?",
+      "o": ["Con un microfono calato in mare", "Con una rete", "Con una campana"],
+      "a": 0,
+      "x": "Si ascoltano i loro clic.",
+      "block": "no-balene-andenes"
+    },
+    {
       "q": "Perché quasi tutte le navi fanno tre manovre nel Trollfjord?",
       "o": [
         "Per salutare",
