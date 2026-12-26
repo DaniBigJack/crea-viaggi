@@ -1715,6 +1715,79 @@
      "checked_at": "2026-12-26"
     }
    }
+  },
+  "slovenia": {
+   "high": [
+    7,
+    8
+   ],
+   "local": {
+    "eur": 2,
+    "status": "ok",
+    "note": "About one city bus ride a day in Ljubljana, 1.50 euros (page of the city, read in full); almost everything is on foot, so it is an upper limit.",
+    "sources": [
+     "https://www.visitljubljana.com/en/visitors/travel-information/getting-around/city-buses"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "food": {
+    "eur": 34,
+    "status": "weak",
+    "note": "One adult, one day: set lunch 12.30, simple restaurant 14, a coffee 2.60, breakfast from a bakery about 5 (our estimate). A guide says 25 to 45 a day. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+    "sources": [
+     "https://www.travelwithhello.com/blog/slovenia-food-dining-guide",
+     "https://www.combien-coute.net/restaurant/slovenie/",
+     "https://trek.zone/en/slovenia/prices"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bases": {
+    "ljubljana": {
+     "eur": [
+      78,
+      124
+     ],
+     "status": "weak",
+     "note": "Double room. Other months: a guide 50 to 80 for a guesthouse (65), a blog 70 to 110 for a room in the centre in spring and autumn (90), one guesthouse on its own page 60: average 72, plus the tax of 3.13 for each of two people. July and August: 80 (the top of the guesthouses), 120 (middle of the mid-range of the same guide), 155 (the blog, 130 to 180): average 118, plus the tax. The pages differ a lot. November and February cost less, December more. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+     "sources": [
+      "https://www.thebalkanguide.com/country/slovenia/ljubljana/best-hotels/",
+      "https://blog.best.so/72-hours-ljubljana-summer-2026-2/",
+      "https://pricebelici.si/prenocisca/",
+      "https://receptiongo.com/blog/sl/turisticna-taksa-ljubljana/"
+     ],
+     "checked_at": "2026-12-26"
+    },
+    "bohinj": {
+     "eur": [
+      69,
+      94
+     ],
+     "status": "weak",
+     "note": "Double room. Private rooms of the tourist society, \"from\" prices of older pages: 55, 48, 54 (average 52); Pension Rozic 41 a person, 43 in summer, 38 in winter (we read them as prices for one person: the page does not say it); a guide 70 to 120 in summer (95). Other months: average of 52 and 78, plus the tax of 2 for each of two people. July and August: average of 86 and 95, plus the tax. The official price list of 2027 (tdbohinj.si, CENIK_27) could not be read: look at it first. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+     "sources": [
+      "https://www.pensionrozic-bohinj.com/en/room/double-room-2nd-category/",
+      "https://tdbohinj.si/en/td-accomodation/rooms-resman/",
+      "https://tdbohinj.si/en/td-accomodation/rooms-pekovec/",
+      "https://tdbohinj.si/en/td-accomodation/tourist-farm-pri-miklavu/",
+      "https://1001traveltips.com/bohinj/"
+     ],
+     "checked_at": "2026-12-26"
+    },
+    "piran": {
+     "eur": [
+      70,
+      90
+     ],
+     "status": "weak",
+     "note": "Double room. Other months: Old Town Rooms from 62, another house from 63, Bevk 60 to 80 (70): average 65, plus the tax of 2.50 for each of two people. July and August: only Bevk has a price for the high season, 80 to 90 (85), plus the tax. A church house asks 65 to 95 for one person: left out, because it is about double. Read through a web search on 26 December 2026: this network does not open the pages, so look at them again.",
+     "sources": [
+      "https://www.oldtownroomspiran.com/sl/sobe/",
+      "https://www.viaslovenia.com/sl/sobe/piran/sobe-apartmaji-piran-19375.html",
+      "https://www.apartments-piran.com/slo_cenik.php"
+     ],
+     "checked_at": "2026-12-26"
+    }
+   }
   }
  },
  "car_extra": {
@@ -2500,6 +2573,55 @@
     "https://egypttoursinfo.com/aswan-airport-transfers/"
    ],
    "checked_at": "2026-12-26"
+  },
+  "si-bus-trieste-lubiana": {
+   "eur": 22,
+   "status": "weak",
+   "note": "One adult, one way. Nomago from 20 euros on its own page (seen through a search, about a year old), Infobus 22, a comparison site 23 on average.",
+   "sources": [
+    "https://www.nomago.si/en/shuttle/transfer-to-trieste-airport",
+    "https://infobus.eu/en/bus/route/from-ljubljana-to-trieste-airport",
+    "https://www.omio.co.uk/coaches/ljubljana/trieste-friuli-venezia-giulia-airport-hqyvn",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/SVN.pdf"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "si-bus-bohinj": {
+   "eur": 9.5,
+   "status": "ok",
+   "note": "Official scale of the single ticket, by distance, from 1 August 2025: 9.50 for 80 to 85 km. The distance, 82 km, is the road through Bled counted with OSRM. 25% less on Saturdays, Sundays and holidays, not counted.",
+   "sources": [
+    "https://www.ap-ljubljana.si/en/tourism/bohinj",
+    "https://www.ap-ljubljana.si/en/bus/Ljubljana-to-Rib%C4%8Dev%20Laz",
+    "https://www.rome2rio.com/Bus/Lake-Bohinj/Ljubljana",
+    "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf",
+    "https://www.ap-ljubljana.si/en/unified-tickets"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "si-bus-pirano": {
+   "eur": 14,
+   "status": "weak",
+   "note": "Official scale, 125 to 130 km. The distance is ours: 122 km on the shortest road, and the bus passes through Koper and Portoroz.",
+   "sources": [
+    "https://www.ap-ljubljana.si/en/bus/Ljubljana%20bus%20station-to-Piran",
+    "https://arriva.si/en/changes-to-the-piran-ljubljana-and-ljubljana-piran-service/",
+    "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf",
+    "https://www.ap-ljubljana.si/en/unified-tickets"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "si-pirano-aeroporto": {
+   "eur": 14,
+   "status": "weak",
+   "note": "Bus Piran-Koper 3 (scale), Koper-Trieste 4.40 plus 1.30 for a suitcase (price list of Arriva, read in full), train to the airport about 5 (comparison sites).",
+   "sources": [
+    "https://arriva.si/en/passenger-transport/international-transfers/international-transfers-koper-trieste/",
+    "https://arriva.si/wp-content/uploads/2026/07/Cenik_Koper-Trst_1.7.2024.pdf",
+    "https://www.e656.net/orario/treni-aeroporto-trieste-ronchi-dei-legionari.html",
+    "https://www.dujpp.si/assets/files/CENIK-ENKRATNEVOZOVNICEIJPP.pdf"
+   ],
+   "checked_at": "2026-12-26"
   }
  },
  "tickets": {
@@ -2666,6 +2788,79 @@
     "https://tourguidesegypt.com/blog/felucca-ride-aswan-price/",
     "https://cairo-calling.com/en/blog/aswan-travel-guide",
     "https://the-nile.org/aswan/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "si-castello-lubiana": {
+   "eur": 15,
+   "status": "ok",
+   "note": "Castle ticket without the funicular, 19 with it. Page read in full.",
+   "sources": [
+    "https://www.ljubljanskigrad.si/en/tickets/",
+    "https://www.ljubljanskigrad.si/en/plan-your-visit/opening-hours/",
+    "https://www.ljubljanskigrad.si/en/home/due-to-essential-maintenance-work-the-ljubljana-castle-will-be-closed-for-a-few-days-in-january-2027",
+    "https://www.ljubljanskigrad.si/en/plan-your-visit/how-to-get-to-the-castle-en-us/",
+    "https://www.ljubljanskigrad.si/en/castle-events/the-dragon-of-all-dragons/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "si-castello-bled": {
+   "eur": 19,
+   "status": "ok",
+   "note": "Price list 2026 of the castle.",
+   "sources": [
+    "https://www.bled.si/en/what-to-see-do/attractions/15/bled-castle",
+    "https://www.blejski-grad.si/media/bimdmsbe/1pricelist-castle-2026-en_noparking.pdf",
+    "https://www.blejski-grad.si/en/plan-your-visit/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "si-vintgar": {
+   "eur": 15,
+   "status": "ok",
+   "note": "All-in-One Pass, price list of the gorge.",
+   "sources": [
+    "https://www.vintgar.si/en/",
+    "https://www.vintgar.si/en/my-visit/pricelist/",
+    "https://www.vintgar.si/en/my-visit/opening-hours/",
+    "https://www.bled.si/en/what-to-see-do/attractions/6/1/",
+    "https://www.bled.si/en/information/getting-around-bled/2024081213233767/vintgar-shuttle/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "si-castello-loka": {
+   "eur": 9,
+   "status": "ok",
+   "note": "Price list of the museum, without a date. An older page says 5.",
+   "sources": [
+    "https://www.loski-muzej.si/cenik-loski-muzej/",
+    "https://www.loski-muzej.si/en/opening-hours_2_1/",
+    "https://www.ap-ljubljana.si/en/tourism/skofja-loka"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "si-vogel": {
+   "eur": 35,
+   "status": "weak",
+   "note": "Return ticket, July and August 2026. The price list also has 32 and 33: we read them as spring and September.",
+   "sources": [
+    "https://vogel.si/wp-content/uploads/2026/04/Cenik_poletje-Price_list_summer_2026.pdf",
+    "https://vogel.si/en/winter/",
+    "https://vogel.si/en/hiking/",
+    "https://www.hiking-trail.net/hiking_tour/ski_hotel_vogel_sija/1/463/750",
+    "https://www.ap-ljubljana.si/en/tourism/bohinj"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "si-postojna": {
+   "eur": 34.9,
+   "status": "ok",
+   "note": "Ticket site of the cave, December 2026.",
+   "sources": [
+    "https://www.postojnska-jama.eu/en/postojna-cave/",
+    "https://www.postojnska-jama.eu/en/tickets/meet-the-queen-of-caves/",
+    "https://www.postojnska-jama.eu/en/information/tour-timetables/",
+    "https://tickets.postojnska-jama.eu/en/grotte-di-postumia/events-2.html"
    ],
    "checked_at": "2026-12-26"
   }

@@ -1,0 +1,1038 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "si-tromostovje",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Tromostovje, i tre ponti e la città vecchia",
+   "category": "citta",
+   "ll": [
+    46.0511,
+    14.5063
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "art": "ponti",
+   "cost_note": "I ponti e le strade sono sempre aperti e gratis.",
+   "text": "Tre ponti uno accanto all'altro sullo stesso fiume. Quello in mezzo è del 1842 e prese il posto di un vecchio ponte di legno; i due ai lati, per chi va a piedi, li aggiunse Jože Plečnik tra il 1929 e il 1932, con le balaustre, le lampade e le scale che scendono sull'acqua. Da qui si entra nella città vecchia, tutta senza auto, sotto il castello. La sera è il posto giusto per cominciare.",
+   "photo": "tromostovje",
+   "chapter": "tromostovje",
+   "level": "researched",
+   "sources": [
+    "https://www.visitljubljana.com/en/poi/triple-bridge",
+    "https://www.visitljubljana.com/en/visitors/travel-information/getting-around"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-ponte-draghi",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Il ponte dei Draghi",
+   "category": "citta",
+   "ll": [
+    46.052,
+    14.5104
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "art": "drago",
+   "cost_note": "È una strada: è gratis.",
+   "text": "Quattro draghi verdi fanno la guardia agli angoli del ponte. Fu costruito tra il 1900 e il 1901: era la prima opera in cemento armato della città e il primo ponte asfaltato del Paese. Sopra si legge 1848-1888, perché all'inizio era dedicato ai quarant'anni di regno dell'imperatore Francesco Giuseppe. I draghi li disegnò l'architetto dalmata Jurij Zaninović. Dal ponte si vedono il mercato e il castello.",
+   "photo": "ponte-draghi",
+   "chapter": "ponte-draghi",
+   "level": "researched",
+   "sources": [
+    "https://www.visitljubljana.com/en/poi/dragon-bridge"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-mercato",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Il mercato centrale e i portici di Plečnik",
+   "category": "mercato",
+   "ll": [
+    46.0509,
+    14.509
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": [
+    "07:00",
+    "13:00"
+   ],
+   "closed_days": [
+    7
+   ],
+   "car_free": true,
+   "art": "mercato",
+   "cost_note": "Si entra gratis. Si paga solo quello che si mangia.",
+   "warning": "Nei giorni di festa è chiuso. Il mercato coperto il sabato chiude alle 14, nei giorni feriali alle 16.",
+   "text": "Bancarelle di frutta, verdura e fiori in due piazze, un mercato coperto con pane, salumi e formaggi, e lungo il fiume i portici che Plečnik disegnò tra il 1940 e il 1944, curvi come la riva. Al piano di sotto c'è il pesce. Da metà marzo a fine ottobre, il venerdì, i cuochi dei ristoranti cucinano in piazza: si chiama Cucina aperta, e con la pioggia salta. Il sabato c'è anche il mercato biologico.",
+   "photo": "mercato",
+   "chapter": "mercato",
+   "level": "researched",
+   "sources": [
+    "https://www.visitljubljana.com/en/poi/central-market"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-castello-lubiana",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Il castello di Lubiana",
+   "category": "castello",
+   "ll": [
+    46.0489,
+    14.5085
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 15,
+   "optional": false,
+   "weather": false,
+   "open": [
+    "09:00",
+    "16:30"
+   ],
+   "closed_dates": [
+    "2027-01-11/2027-01-13"
+   ],
+   "car_free": true,
+   "art": "castello",
+   "cost_note": "15 € salendo a piedi, 19 € con la funicolare andata e ritorno; solo la funicolare costa 4,50 € andata e ritorno. Studenti e anziani pagano meno.",
+   "warning": "Da ottobre ad aprile chiude alle 18, da maggio a settembre alle 20; l'ultimo biglietto si fa un'ora prima. Il 31 dicembre chiude alle 17 e il 1° gennaio apre alle 10.",
+   "text": "Sta sulla collina in mezzo alla città: si sale a piedi da più strade della città vecchia, oppure con la funicolare che parte vicino al mercato. Dentro ci sono la torre da cui si guarda lontano, la cappella di San Giorgio e il museo. Sullo stemma di Lubiana c'è proprio una torre con sopra un drago. Con il cielo pulito dalla torre si vedono i tetti, il fiume e le Alpi.",
+   "photo": "castello-lubiana",
+   "chapter": "castello-lubiana",
+   "level": "researched",
+   "sources": [
+    "https://www.ljubljanskigrad.si/en/tickets/",
+    "https://www.ljubljanskigrad.si/en/plan-your-visit/opening-hours/",
+    "https://www.ljubljanskigrad.si/en/home/due-to-essential-maintenance-work-the-ljubljana-castle-will-be-closed-for-a-few-days-in-january-2027",
+    "https://www.ljubljanskigrad.si/en/plan-your-visit/how-to-get-to-the-castle-en-us/",
+    "https://www.ljubljanskigrad.si/en/castle-events/the-dragon-of-all-dragons/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-tivoli",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Il parco Tivoli",
+   "category": "natura",
+   "ll": [
+    46.0546,
+    14.4955
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "car_free": true,
+   "art": "colle",
+   "cost_note": "Il parco e le mostre lungo il viale sono gratis.",
+   "text": "È il grande parco della città, a pochi minuti dal centro, nato nel 1813 su disegno di un ingegnere francese, Jean Blanchard. Più tardi Plečnik ci mise il viale Jakopič, largo e dritto, dove quasi sempre c'è una mostra di grandi fotografie all'aperto. In fondo c'è il palazzetto Tivoli, e dietro comincia il bosco. È un posto per rallentare, su una panchina o sull'erba.",
+   "photo": "tivoli",
+   "chapter": "tivoli",
+   "level": "researched",
+   "sources": [
+    "https://www.visitljubljana.com/en/visitors/in-focus/stories/fun-facts-about-ljubljana-you-probably-didnt-know",
+    "https://www.visitljubljana.com/en/poi/tivoli-mansion-international-centre-of-graphic-arts",
+    "https://www.inyourpocket.com/ljubljana/tivoli-park_37974v"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-smarna-gora",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Šmarna gora, la montagna della città",
+   "category": "montagna",
+   "ll": [
+    46.1298,
+    14.4614
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 3,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "open": [
+    "08:00",
+    "14:00"
+   ],
+   "walk": {
+    "km": null,
+    "up_m": 366,
+    "hours": 2
+   },
+   "art": "colle",
+   "cost_note": "Il sentiero è gratis. Il bus si paga a parte.",
+   "warning": "Il sentiero è ripido, con radici e sassi: servono scarpe con la suola buona. Dopo la neve può esserci ghiaccio, e allora servono ramponcini e bastoncini. La strada per la cima della Grmada è più esposta: chi non è abituato resta su quella delle radici.",
+   "text": "È la montagna di casa di chi vive a Lubiana: 669 metri, si raggiunge con il bus di città. Da Tacen si sale per il sentiero più amato, detto delle radici: 366 metri di salita, quasi un'ora, tra bosco, radici e qualche roccia. In cima ci sono una chiesetta, una trattoria e la vista sulla Sava e sulle Alpi. Prima di scendere si suona la campana dei desideri. Nel fine settimana c'è molta gente.",
+   "photo": "smarna-gora",
+   "chapter": "smarna-gora",
+   "level": "researched",
+   "sources": [
+    "https://www.visitljubljana.com/en/visitors/sights-and-activities/active-holidays/hiking-trails/smarna-gora-route-via-spodnja-kuhinja-669-m",
+    "https://www.visitljubljana.com/en/visitors/sights-and-activities/active-holidays/hiking-trails/smarna-gora-route-via-grmada-669-m",
+    "https://www.visitljubljana.com/assets/Dokumenti-PDF/Tiskovine-EN/Pohodne-poti-ANG.pdf"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-lago-bled",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Il giro del lago di Bled",
+   "category": "lago",
+   "ll": [
+    46.366,
+    14.1085
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "walk": {
+    "km": 6,
+    "up_m": null,
+    "hours": 2
+   },
+   "art": "lago",
+   "cost_note": "Il giro è gratis. La barca elettrica di linea per l'isola costa 16 € andata e ritorno; la chiesa si paga a parte.",
+   "text": "Sei chilometri a piedi intorno all'acqua, quasi tutti in piano, con l'isola e la sua chiesa sempre negli occhi. Il lago nacque dal ghiaccio, è profondo fino a 30 metri e d'estate arriva a 25 gradi: si può fare il bagno. Le barche con la tenda colorata si chiamano pletne: il barcaiolo rema in piedi, e il mestiere passa di padre in figlio. Negli inverni molto freddi il lago gela.",
+   "photo": "lago-bled",
+   "chapter": "lago-bled",
+   "level": "researched",
+   "sources": [
+    "https://www.bled.si/en/what-to-see-do/attractions/1/lake-bled",
+    "https://www.bled.si/en/what-to-see-do/attractions/38/pletna-boat",
+    "https://www.bled.si/en/information/getting-around-bled/20190920131940/bled-boat-line"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-castello-bled",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Il castello di Bled",
+   "category": "castello",
+   "ll": [
+    46.3699,
+    14.1006
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 19,
+   "optional": false,
+   "weather": false,
+   "open": [
+    "08:00",
+    "16:30"
+   ],
+   "art": "lago",
+   "cost_note": "19 € nel 2026. Studenti 11,50 €, dai 65 anni 16 €, ragazzi da 6 a 14 anni 7 €.",
+   "warning": "È aperto tutti i giorni: da novembre a marzo dalle 8 alle 18, negli altri mesi fino alle 20. Durante le feste e gli spettacoli gli orari cambiano: si guarda il sito il giorno prima.",
+   "text": "È sulla roccia a picco sul lago: dalla terrazza si vedono l'isola, i tetti e le montagne. Il castello è legato a una data, il 1004, quando il re Enrico II donò Bled al vescovo di Bressanone. Ha due cortili: in quello alto ci sono il museo e la cappella gotica dipinta, in quello basso la vecchia stamperia, dove si stampa a mano, e un pozzo profondo dodici metri. Ci si arriva a piedi in salita.",
+   "photo": "castello-bled",
+   "chapter": "castello-bled",
+   "level": "researched",
+   "sources": [
+    "https://www.bled.si/en/what-to-see-do/attractions/15/bled-castle",
+    "https://www.blejski-grad.si/media/bimdmsbe/1pricelist-castle-2026-en_noparking.pdf",
+    "https://www.blejski-grad.si/en/plan-your-visit/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-osojnica",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Mala Osojnica, il lago dall'alto",
+   "category": "montagna",
+   "ll": [
+    46.3597,
+    14.0797
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2,
+   "difficulty": 3,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 1.5
+   },
+   "art": "lago",
+   "cost_note": "È gratis.",
+   "warning": "Il sentiero è ripido: con il bagnato si scivola. Servono scarpe con la suola buona.",
+   "text": "È il punto da cui vengono quasi tutte le fotografie di Bled. Dal lato ovest del lago un sentiero ripido nel bosco sale in circa 45 minuti ai 685 metri di Mala Osojnica; con altri venti minuti si arriva a Velika Osojnica, 756 metri, dove ci sono delle panchine. Sotto si vedono l'isola, il castello e, dietro, le Karavanke. Si scende per la stessa strada.",
+   "photo": "osojnica",
+   "chapter": "osojnica",
+   "level": "researched",
+   "sources": [
+    "https://www.bled.si/en/what-to-see-do/attractions/5/mala-and-velika-osojnica"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-vintgar",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "La gola di Vintgar",
+   "category": "natura",
+   "ll": [
+    46.3935,
+    14.0856
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 15,
+   "optional": false,
+   "weather": true,
+   "open": [
+    "09:00",
+    "15:00"
+   ],
+   "book_ahead": true,
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 3
+   },
+   "art": "gola",
+   "cost_note": "15 € con la navetta e l'audioguida. Ragazzi fino a 15 anni 5 €.",
+   "warning": "D'inverno è chiusa: nel 2026 la navetta è partita il 3 aprile e la gola ha chiuso il 1° novembre. All'inizio di aprile si controlla se ha già riaperto. Si entra solo all'ora prenotata: i biglietti si comprano sul sito. Le tavole sono bagnate e possono essere scivolose.",
+   "text": "Una passerella di legno di 1.600 metri tra pareti di roccia, con il torrente Radovna verde sotto i piedi. Si cammina in un solo verso e poi si torna per un'altra strada: con il ritorno servono circa tre ore. Lungo il percorso crescono più di 600 specie di piante. Dalla stazione dei bus di Bled una navetta elettrica gratuita porta all'ingresso in venti minuti.",
+   "photo": "vintgar",
+   "chapter": "vintgar",
+   "level": "researched",
+   "sources": [
+    "https://www.vintgar.si/en/",
+    "https://www.vintgar.si/en/my-visit/pricelist/",
+    "https://www.vintgar.si/en/my-visit/opening-hours/",
+    "https://www.bled.si/en/what-to-see-do/attractions/6/1/",
+    "https://www.bled.si/en/information/getting-around-bled/2024081213233767/vintgar-shuttle/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-skofja-loka",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Škofja Loka e il ponte dei Cappuccini",
+   "category": "citta",
+   "ll": [
+    46.166,
+    14.3063
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "art": "loka",
+   "cost_note": "Le strade e il ponte sono gratis.",
+   "text": "Una delle città medievali meglio conservate della Slovenia: è nominata per la prima volta nel 973. Ha due piazze lunghe, una alta e una bassa, con le case colorate e i portoni di pietra. Sulla Selška Sora c'è il ponte dei Cappuccini, un arco solo, di pietra, costruito a metà del Trecento. Un vescovo ci cadde di sotto con il suo cavallo. Tutto è vicino, e si gira a piedi in un'ora.",
+   "photo": "skofja-loka",
+   "chapter": "skofja-loka",
+   "level": "researched",
+   "sources": [
+    "https://www.ap-ljubljana.si/en/tourism/skofja-loka",
+    "https://pomorskimuzej.si/en/online-exhibitions/heritage-and-the-power-of-the-myths-material-culture-and-its-interpretation-through-myths-and-tales/the-bishops-of-freising-between-myth-and-history",
+    "https://sloveniatimes.com/3150/to-skofja-loka-between-the-medieval-sights"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-castello-loka",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Il castello di Škofja Loka e il suo museo",
+   "category": "castello",
+   "ll": [
+    46.1655,
+    14.304
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 9,
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "16:00"
+   ],
+   "closed_days": [
+    1
+   ],
+   "closed_days_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "closed_dates": [
+    "01-01",
+    "01-02",
+    "2027-03-28",
+    "11-01",
+    "12-25"
+   ],
+   "art": "loka",
+   "cost_note": "9 €. Studenti e anziani 5 €, famiglia 22 €.",
+   "warning": "Da novembre ad aprile chiude alle 17, da maggio a ottobre alle 18; si entra fino a mezz'ora prima. Il 24 e il 31 dicembre chiude alle 14.",
+   "text": "Per secoli la città fu dei vescovi di Frisinga, in Baviera, e questo era il loro castello. Oggi dentro c'è il museo di Loka: scavi, arte, mestieri, vita di tutti i giorni nelle valli delle due Sore. Fuori ci sono delle vecchie case di campagna da visitare. Si sale dalla piazza in pochi minuti, e dal prato si vedono i tetti e i monti.",
+   "photo": "castello-loka",
+   "chapter": "castello-loka",
+   "level": "researched",
+   "sources": [
+    "https://www.loski-muzej.si/cenik-loski-muzej/",
+    "https://www.loski-muzej.si/en/opening-hours_2_1/",
+    "https://www.ap-ljubljana.si/en/tourism/skofja-loka"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-lago-bohinj",
+   "destination": "slovenia",
+   "base": "bohinj",
+   "name": "Il lago di Bohinj e San Giovanni",
+   "category": "lago",
+   "ll": [
+    46.2779,
+    13.8871
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "art": "conca",
+   "cost_note": "La riva è gratis. Il prezzo per entrare in chiesa non lo abbiamo trovato.",
+   "warning": "La chiesa si vede dentro solo in certi periodi: nel 2026 ogni giorno dalle 11 alle 19 dal 20 giugno al 27 settembre, e in ottobre solo nel fine settimana, dalle 11 alle 17.",
+   "text": "È il lago naturale permanente più grande della Slovenia, dentro il Parco nazionale del Triglav, e le montagne ci cadono dentro. A Ribčev Laz, accanto al ponte, c'è la chiesa di San Giovanni Battista, piena di pitture medievali: tra i santi ci sono angeli con i denti e diavoli bianchi. D'estate l'acqua arriva a 22 gradi e si fa il bagno.",
+   "photo": "lago-bohinj",
+   "chapter": "lago-bohinj",
+   "level": "researched",
+   "sources": [
+    "https://www.ap-ljubljana.si/en/tourism/bohinj",
+    "https://www.bohinj.si/en/church-of-st-john-the-baptist/",
+    "https://www.slovenia.info/en/things-to-do/culture/-sacred-heritage-of-slovenia",
+    "https://www.bohinj.si/en/panoramic-boat/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-savica",
+   "destination": "slovenia",
+   "base": "bohinj",
+   "name": "La cascata Savica",
+   "category": "cascata",
+   "ll": [
+    46.2926,
+    13.7968
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 3.5,
+   "difficulty": 3,
+   "wild": 4,
+   "cost_eur": 4,
+   "optional": false,
+   "weather": true,
+   "open": [
+    "09:00",
+    "14:00"
+   ],
+   "walk": {
+    "km": 9,
+    "up_m": null,
+    "hours": 2.75
+   },
+   "art": "cascata",
+   "cost_note": "4 €. Gratis fino a 15 anni, e per tutti la prima domenica del mese.",
+   "warning": "Con pioggia forte, temporali o acqua alta l'ingresso chiude, anche all'improvviso. In ottobre chiude alle 17. I chilometri sono una nostra stima: un'ora ad andare e una a tornare dal molo, più i gradini.",
+   "text": "L'acqua esce da una grotta a metà della parete e cade per 78 metri, divisa in due come una A rovesciata. Dal molo di Ukanc un sentiero segnato porta in circa un'ora all'ingresso; poi si sale su molti gradini. Il poeta Prešeren fece cominciare qui la storia d'amore di Črtomir e Bogomila. Sotto la cascata non si fa il bagno: la pozza è chiusa. Al rifugio vicino all'ingresso si mangia.",
+   "photo": "savica",
+   "chapter": "savica",
+   "level": "researched",
+   "sources": [
+    "https://www.bohinj.si/en/savica-waterfall/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-mostnica",
+   "destination": "slovenia",
+   "base": "bohinj",
+   "name": "La gola della Mostnica e la valle di Voje",
+   "category": "natura",
+   "ll": [
+    46.2919,
+    13.8929
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": 4,
+   "optional": false,
+   "weather": true,
+   "open": [
+    "08:00",
+    "14:30"
+   ],
+   "car_free": true,
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 2.5
+   },
+   "art": "gola",
+   "cost_note": "4 € dal 1° aprile al 30 novembre, con un'assicurazione contro gli infortuni. Ragazzi 2 €.",
+   "warning": "Il sentiero è facile, con due salite brevi. Con il bagnato le rocce scivolano, e con la neve la gola non si fa: si sale a Voje dalla strada, che è gratis.",
+   "text": "Da Stara Fužina si cammina accanto a un torrente che ha scavato la roccia in vasche, archi e corridoi stretti. Si comincia dal ponte del Diavolo, alto sopra l'acqua, e si esce nei prati di Voje, a circa 700 metri, dove c'è un rifugio. Chi ha ancora gambe va avanti in piano fino alla cascata in fondo alla valle: due ore e mezza da Stara Fužina, solo andata. Noi contiamo la gola, il rifugio e il ritorno.",
+   "photo": "mostnica",
+   "chapter": "mostnica",
+   "level": "researched",
+   "sources": [
+    "https://www.bohinj.si/en/mostnica-gorge-and-voje-valley/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-vogar",
+   "destination": "slovenia",
+   "base": "bohinj",
+   "name": "Vogar, il balcone sul lago",
+   "category": "montagna",
+   "ll": [
+    46.2971,
+    13.8613
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 4,
+   "difficulty": 3,
+   "wild": 4,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "open": [
+    "08:00",
+    "13:00"
+   ],
+   "car_free": true,
+   "walk": {
+    "km": null,
+    "up_m": 481,
+    "hours": 2.5
+   },
+   "art": "conca",
+   "cost_note": "È gratis. Al rifugio, quando è aperto, si paga quello che si mangia.",
+   "warning": "È ripido, e in basso il sentiero è rovinato in alcuni punti: scarpe da montagna, acqua e una giacca. Non si sale con temporali in arrivo. Quando è aperto il rifugio non l'abbiamo verificato: si porta il pranzo.",
+   "text": "Una vera salita, senza bisogno di auto né di funivia: da Stara Fužina un sentiero segnato e ripido guadagna quasi 500 metri nel bosco, fino ai prati di Vogar e al rifugio Kosijev dom, a 1.054 metri. Ci vuole circa un'ora e un quarto. Il punto più bello è un balcone naturale poco prima, da cui si vede tutta la conca di Bohinj. Con le soste è mezza giornata.",
+   "photo": "vogar",
+   "chapter": "vogar",
+   "level": "researched",
+   "sources": [
+    "https://www.bohinj.si/en/top-viewpoints/vogar/",
+    "https://www.hike.uno/hiking_tour/stara_fuzina_kosijev_dom_na_vogarju/1/184/299",
+    "https://www.hiking-trail.net/hiking_trip/stara_fuzina_kosijev_dom_na_vogarju/1/184/299"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-vogel",
+   "destination": "slovenia",
+   "base": "bohinj",
+   "name": "Il Vogel in funivia e la cima della Šija",
+   "category": "montagna",
+   "ll": [
+    46.2746,
+    13.8366
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 4,
+   "difficulty": 3,
+   "wild": 4,
+   "cost_eur": 35,
+   "optional": true,
+   "weather": true,
+   "open": [
+    "08:00",
+    "13:00"
+   ],
+   "alternative": "Se la funivia è ferma si sale a piedi a Vogar da Stara Fužina: un'ora e un quarto, quasi 500 metri di salita, gratis. Chi non vuole salire cammina lungo la riva.",
+   "walk": {
+    "km": null,
+    "up_m": 340,
+    "hours": 2.75
+   },
+   "art": "funivia",
+   "cost_note": "Andata e ritorno: 35 € in luglio e agosto; nel listino del 2026 ci sono anche 32 e 33 €, che leggiamo come prezzi di primavera e di settembre.",
+   "warning": "Per la manutenzione la funivia resta ferma a lungo: nel 2026 dal 7 al 28 aprile e dal 21 settembre a dicembre. Prima di andare si guarda vogel.si. In alto fa fresco anche d'estate, e i temporali arrivano nel pomeriggio: si sale la mattina.",
+   "text": "La funivia sale dal lago ai 1.535 metri della stazione alta, e la vista sul Triglav e sull'acqua è già tutta lì. Da qui un sentiero segnato porta alla Šija, 1.880 metri: un'ora e mezza e 340 metri di salita tra prati e roccia chiara. Chi vuole meno fatica si ferma a Orlove glave, mezz'ora. È la passeggiata più alta del viaggio, e si torna giù con la funivia.",
+   "photo": "vogel",
+   "chapter": "vogel",
+   "level": "researched",
+   "sources": [
+    "https://vogel.si/wp-content/uploads/2026/04/Cenik_poletje-Price_list_summer_2026.pdf",
+    "https://vogel.si/en/winter/",
+    "https://vogel.si/en/hiking/",
+    "https://www.hiking-trail.net/hiking_tour/ski_hotel_vogel_sija/1/463/750",
+    "https://www.ap-ljubljana.si/en/tourism/bohinj"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-postojna",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Le grotte di Postumia",
+   "category": "grotta",
+   "ll": [
+    45.7826,
+    14.2037
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 34.9,
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "15:00"
+   ],
+   "book_ahead": true,
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 1
+   },
+   "art": "grotta",
+   "cost_note": "34,90 €. Da 16 a 25 anni 27,80 €, da 6 a 15 anni 20,70 €.",
+   "warning": "Dentro ci sono 10 gradi tutto l'anno: serve una giacca anche ad agosto. Si sceglie giorno e ora quando si compra il biglietto, e si arriva mezz'ora prima. La visita delle 12 c'è in tutti i mesi; le altre ore cambiano con la stagione.",
+   "text": "Si entra in treno: 3,7 chilometri di viaggio su una ferrovia sotterranea nata nel 1872, poi si cammina con la guida, anche in italiano, tra sale grandi come chiese. Il Brillante è una colonna bianchissima di cinque metri. Nell'acqua vive il proteo, un animale cieco e pallido che può stare anche dieci anni senza mangiare: qui lo chiamano cucciolo di drago. La visita dura un'ora e mezza.",
+   "photo": "postojna",
+   "chapter": "postojna",
+   "level": "researched",
+   "sources": [
+    "https://www.postojnska-jama.eu/en/postojna-cave/",
+    "https://www.postojnska-jama.eu/en/tickets/meet-the-queen-of-caves/",
+    "https://www.postojnska-jama.eu/en/information/tour-timetables/",
+    "https://tickets.postojnska-jama.eu/en/grotte-di-postumia/events-2.html"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-piran",
+   "destination": "slovenia",
+   "base": "piran",
+   "name": "Pirano e la piazza Tartini",
+   "category": "citta",
+   "ll": [
+    45.5281,
+    13.5684
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "car_free": true,
+   "art": "pirano",
+   "cost_note": "Le strade e la piazza sono gratis.",
+   "text": "Una città veneziana su una punta di terra: calli strette, panni stesi e il mare da tre lati. La piazza ovale era il porticciolo delle barche da pesca e del sale, riempito nel 1894. In mezzo c'è la statua di Giuseppe Tartini, il violinista nato qui nel 1692. La casa rossa d'angolo, la Veneziana, è del Quattrocento ed è la più vecchia della piazza. Qui l'italiano è lingua di casa: è sui cartelli.",
+   "photo": "piran",
+   "chapter": "piran",
+   "level": "researched",
+   "sources": [
+    "https://www.portoroz.si/en/objects/tartini-square/",
+    "https://www.portoroz.si/en/objects/venetian-house/",
+    "https://www.portoroz.si/en/piran-the-city-of-art/",
+    "https://arriva.si/en/passenger-transport/city-bus-transport/city-transport-piran/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-mura-piran",
+   "destination": "slovenia",
+   "base": "piran",
+   "name": "Le mura di Pirano",
+   "category": "mura",
+   "ll": [
+    45.5263,
+    13.5713
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 4,
+   "optional": false,
+   "weather": true,
+   "open": [
+    "08:00",
+    "16:30"
+   ],
+   "car_free": true,
+   "art": "pirano",
+   "cost_note": "4 € a persona.",
+   "warning": "Con il maltempo è chiuso. D'estate è aperto dalle 8 alle 21; d'inverno le pagine dell'ente del turismo non danno la stessa ora, 17:30 o 18:30. Le scale delle torri sono ripide.",
+   "text": "Una fila di torri merlate sulla collina sopra la città. Si sale a piedi dalle calli e poi sulle torri: ce ne sono tre aperte. Da lassù si capisce tutto: la punta con i tetti rossi, il campanile di San Giorgio, il golfo e, quando l'aria è pulita, le Alpi dietro il mare. Verso sera la luce è la migliore.",
+   "photo": "mura-piran",
+   "chapter": "mura-piran",
+   "level": "researched",
+   "sources": [
+    "https://www.portoroz.si/en/services/climb-the-piran-town-walls/",
+    "https://www.portoroz.si/en/2978/7606-visit-of-the-walls-of-piran"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-strunjan",
+   "destination": "slovenia",
+   "base": "piran",
+   "name": "Le falesie di Strugnano e la baia della Luna",
+   "category": "mare",
+   "ll": [
+    45.5352,
+    13.605
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "open": "light",
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 2
+   },
+   "art": "falesia",
+   "cost_note": "È gratis.",
+   "warning": "Dal bordo della falesia si sta lontani, e sotto le pareti non ci si ferma: possono cadere sassi. D'estate c'è poca ombra: acqua, cappello e crema.",
+   "text": "Un parco naturale sul mare, con una parete chiara di roccia a strati che scende dritta nell'acqua. Dalla fermata di Strunjan si cammina circa un chilometro e mezzo fino alla chiesa di Santa Maria, e poi sul bordo alto, tra pini e ulivi, fino a vedere la baia della Luna, una mezzaluna di sassi. Si va e si torna con calma.",
+   "photo": "strunjan",
+   "chapter": "strunjan",
+   "level": "researched",
+   "sources": [
+    "https://www.portoroz.si/en/objects/strunjan-nature-park/",
+    "https://druzinski-izleti.si/en/regions/coastal-karst-statistical-region/moon-bay-in-strunjan.html",
+    "https://jetsettingfools.com/walk-from-piran-to-strunjan-on-slovenias-coast/",
+    "https://arriva.si/en/passenger-transport/city-bus-transport/city-transport-piran/timetables-price-list-piran/"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ]
+}

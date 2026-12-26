@@ -1,0 +1,812 @@
+{
+ "format": 2,
+ "id": "slovenia",
+ "name": "Slovenia",
+ "country": "Slovenia",
+ "continent": "europa",
+ "language": "sloveno",
+ "thanks": "Hvala!",
+ "timezone": "Europe/Ljubljana",
+ "currency": {
+  "code": "EUR",
+  "symbol": "€",
+  "name": "euro",
+  "per_eur": 1,
+  "checked_at": "2026-12-26"
+ },
+ "text": "Un Paese piccolo, a un'ora e mezza di bus da Trieste: in pochi giorni si passa da una capitale quasi senza auto a un lago tra le montagne, a una grotta con il treno, a una città veneziana sul mare. I bus arrivano quasi dappertutto con un biglietto solo. Per camminare è buono da aprile a ottobre: d'inverno gole, battelli e bus di montagna si fermano, ma Lubiana, Bled e i castelli restano aperti.",
+ "cover": "lago-bled",
+ "categories": {
+  "citta": "Città",
+  "castello": "Castelli",
+  "lago": "Laghi",
+  "montagna": "Montagna",
+  "natura": "Gole e parchi",
+  "cascata": "Cascate",
+  "grotta": "Grotte",
+  "mercato": "Mercati",
+  "mare": "Mare",
+  "mura": "Mura"
+ },
+ "counters": [
+  [
+   "laghi, gole e cascate",
+   [
+    "lago",
+    "natura",
+    "cascata"
+   ]
+  ],
+  [
+   "salite a piedi",
+   [
+    "montagna"
+   ]
+  ],
+  [
+   "castelli e mura",
+   [
+    "castello",
+    "mura"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Lubiana",
+   46.0511,
+   14.5063,
+   "c"
+  ],
+  [
+   "Bled",
+   46.366,
+   14.1085,
+   "c"
+  ],
+  [
+   "Bohinj",
+   46.2785,
+   13.888,
+   "c"
+  ],
+  [
+   "Postumia",
+   45.7747,
+   14.213,
+   "c"
+  ],
+  [
+   "Pirano",
+   45.5281,
+   13.5684,
+   "c"
+  ],
+  [
+   "Trieste",
+   45.6495,
+   13.7768,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "TRS",
+   "name": "Trieste, Ronchi dei Legionari",
+   "ll": [
+    45.8275,
+    13.4722
+   ],
+   "before_min": null,
+   "to_town": "Per Lubiana ci sono bus e pulmini diretti, da prenotare: circa un'ora e mezza, da 20 €. L'aeroporto ha anche la sua stazione dei treni, a mezz'ora da Trieste Centrale. A Trieste volano compagnie italiane da Roma, tutto l'anno, e da Napoli; altre rotte cambiano con la stagione.",
+   "sleep": null,
+   "sources": [
+    "https://www.nomago.si/en/shuttle/transfer-to-trieste-airport",
+    "https://www.e656.net/orario/treni-aeroporto-trieste-ronchi-dei-legionari.html",
+    "https://www.qualitytravel.it/wizz-air-debutta-sui-voli-nazionali-da-trieste-con-quattro-collegamenti-settimanali-per-napoli/196359",
+    "https://en.wikipedia.org/wiki/Trieste_Airport"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "code": "LJU",
+   "name": "Lubiana Brnik",
+   "ll": [
+    46.2237,
+    14.4576
+   ],
+   "before_min": null,
+   "to_town": "È a 26 chilometri dalla città. Il bus pubblico va alla stazione dei bus di Lubiana in 30-60 minuti, 4 €; la sera servono una navetta o un taxi. Non abbiamo trovato voli diretti sicuri dall'Italia: di solito si fa scalo.",
+   "sleep": null,
+   "sources": [
+    "https://www.visitljubljana.com/en/visitors/travel-information/how-to-reach-ljubljana",
+    "https://www.cestee.com/airport/ljubljana-lju/transport"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ],
+ "hubs": [
+  {
+   "id": "ukanc",
+   "name": "Molo di Ukanc",
+   "kind": "port",
+   "ll": [
+    46.2793,
+    13.8364
+   ]
+  }
+ ],
+ "bases": [
+  {
+   "id": "ljubljana",
+   "name": "Lubiana",
+   "ll": [
+    46.0511,
+    14.5063
+   ],
+   "sleep": {
+    "area": "Tra la stazione dei bus e i tre ponti, o nella città vecchia",
+    "why": "Dalla stazione partono i bus per Bled, Bohinj, Postumia, Pirano e per l'aeroporto. Il centro è piccolo e senza auto: si fa tutto a piedi. Vicino alla stazione si spende un po' meno che nella città vecchia.",
+    "avoid": "Le stanze sopra i locali del lungofiume, se si ha il sonno leggero: d'estate i tavoli all'aperto restano pieni fino a tardi.",
+    "parking": null,
+    "busy": [
+     7,
+     8,
+     12
+    ],
+    "search": "Ljubljana, Slovenia",
+    "sources": [
+     "https://www.thebalkanguide.com/country/slovenia/ljubljana/best-hotels/",
+     "https://blog.best.so/72-hours-ljubljana-summer-2026-2/",
+     "https://pricebelici.si/prenocisca/",
+     "https://www.visitljubljana.com/en/visitors/travel-information/getting-around"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bed": {
+    "eur": [
+     78,
+     124
+    ],
+    "sources": [
+     "https://www.thebalkanguide.com/country/slovenia/ljubljana/best-hotels/",
+     "https://blog.best.so/72-hours-ljubljana-summer-2026-2/",
+     "https://pricebelici.si/prenocisca/",
+     "https://receptiongo.com/blog/sl/turisticna-taksa-ljubljana/"
+    ],
+    "checked_at": "2026-12-26"
+   }
+  },
+  {
+   "id": "bohinj",
+   "name": "Bohinj",
+   "ll": [
+    46.2785,
+    13.888
+   ],
+   "sleep": {
+    "area": "Ribčev Laz, sul lago, o Stara Fužina, un paese di case di pietra a due passi",
+    "why": "A Ribčev Laz si fermano il bus da Lubiana e il battello. Da Stara Fužina partono a piedi la gola della Mostnica e la salita a Vogar. Bled, d'estate, costa di più: qui si dorme in camere private e pensioni.",
+    "avoid": "Bohinjska Bistrica, sei chilometri prima del lago, costa meno e ha la stazione dei treni, ma ogni mattina serve un bus.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Ribčev Laz, Slovenia",
+    "sources": [
+     "https://www.pensionrozic-bohinj.com/en/room/double-room-2nd-category/",
+     "https://tdbohinj.si/en/td-accomodation/rooms-resman/",
+     "https://tdbohinj.si/en/td-accomodation/rooms-pekovec/",
+     "https://tdbohinj.si/en/td-accomodation/tourist-farm-pri-miklavu/",
+     "https://1001traveltips.com/bohinj/",
+     "https://www.bohinj.si/en/panoramic-boat/"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bed": {
+    "eur": [
+     69,
+     94
+    ],
+    "sources": [
+     "https://www.pensionrozic-bohinj.com/en/room/double-room-2nd-category/",
+     "https://tdbohinj.si/en/td-accomodation/rooms-resman/",
+     "https://tdbohinj.si/en/td-accomodation/rooms-pekovec/",
+     "https://tdbohinj.si/en/td-accomodation/tourist-farm-pri-miklavu/",
+     "https://1001traveltips.com/bohinj/"
+    ],
+    "checked_at": "2026-12-26"
+   }
+  },
+  {
+   "id": "piran",
+   "name": "Pirano",
+   "ll": [
+    45.5281,
+    13.5684
+   ],
+   "sleep": {
+    "area": "Dentro la città vecchia, tra la piazza Tartini e il porto",
+    "why": "Tutto è a piedi: la piazza, le mura, il mare e la fermata dei bus. La sera, quando i gruppi se ne vanno, le calli sono quasi vuote.",
+    "avoid": "Portorose, se si cerca la città vecchia: è la zona dei grandi alberghi, e per Pirano serve il bus.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Piran, Slovenia",
+    "sources": [
+     "https://www.oldtownroomspiran.com/sl/sobe/",
+     "https://www.viaslovenia.com/sl/sobe/piran/sobe-apartmaji-piran-19375.html",
+     "https://www.apartments-piran.com/slo_cenik.php",
+     "https://www.portoroz.si/en/piran-the-city-of-art/"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "bed": {
+    "eur": [
+     70,
+     90
+    ],
+    "sources": [
+     "https://www.oldtownroomspiran.com/sl/sobe/",
+     "https://www.viaslovenia.com/sl/sobe/piran/sobe-apartmaji-piran-19375.html",
+     "https://www.apartments-piran.com/slo_cenik.php"
+    ],
+    "checked_at": "2026-12-26"
+   }
+  }
+ ],
+ "climate": {
+  "base": "ljubljana",
+  "tmax_c": [
+   4,
+   7,
+   12,
+   17,
+   22,
+   26,
+   28,
+   28,
+   22,
+   16,
+   10,
+   4
+  ],
+  "tmin_c": [
+   -2,
+   -1,
+   2,
+   6,
+   11,
+   14,
+   16,
+   16,
+   12,
+   8,
+   4,
+   -1
+  ],
+  "years": "1991–2020, stazione di Lubiana Bežigrad",
+  "sources": [
+   "https://meteo.arso.gov.si/uploads/probase/www/climate/table/sl/by_location/statistike_1950_2020/normale-192-Ljubljana_Bezigrad.html",
+   "https://www.climatestotravel.com/climate/slovenia/ljubljana"
+  ],
+  "checked_at": "2026-12-26"
+ },
+ "prices": {
+  "high": [
+   7,
+   8
+  ],
+  "food": {
+   "eur": 34,
+   "sources": [
+    "https://www.travelwithhello.com/blog/slovenia-food-dining-guide",
+    "https://www.combien-coute.net/restaurant/slovenie/",
+    "https://trek.zone/en/slovenia/prices"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "local": {
+   "eur": 2,
+   "sources": [
+    "https://www.visitljubljana.com/en/visitors/travel-information/getting-around/city-buses"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  "bed": {
+   "eur": [
+    78,
+    124
+   ],
+   "sources": [
+    "https://www.thebalkanguide.com/country/slovenia/ljubljana/best-hotels/",
+    "https://blog.best.so/72-hours-ljubljana-summer-2026-2/",
+    "https://pricebelici.si/prenocisca/",
+    "https://receptiongo.com/blog/sl/turisticna-taksa-ljubljana/"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ },
+ "periods": [
+  {
+   "name": "Natale",
+   "before": "La spesa si fa oggi: per due giorni i negozi restano chiusi.",
+   "from": "12-24",
+   "to": "12-26",
+   "avoid": true,
+   "text": "Il 25 e il 26 sono festivi: negozi e supermercati sono chiusi, e i bus passano come la domenica o meno. Il castello di Lubiana resta aperto; il museo di Škofja Loka il 25 è chiuso. A Bled si rappresenta la leggenda della campana affondata. In città ci sono luci e bancarelle, e i letti costano di più.",
+   "sources": [
+    "https://www.officeholidays.com/countries/slovenia/2027",
+    "https://www.tax-fin-lex.si/Home/Novica/18142",
+    "https://www.bled.si/en/events/main-events/legend-of-the-sunken-bell/",
+    "https://www.ljubljanskigrad.si/en/castle-christmas/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Capodanno",
+   "before": "La spesa si fa oggi: per due giorni i negozi restano chiusi.",
+   "from": "12-31",
+   "to": "01-02",
+   "avoid": true,
+   "text": "L'1 e il 2 gennaio sono festivi: negozi e supermercati sono chiusi. Il 31 il castello di Lubiana chiude alle 17 e l'1 apre alle 10; il museo di Škofja Loka è chiuso l'1 e il 2. I letti di Lubiana sono cari e pieni, e i bus sono pochi: si controllano uno per uno.",
+   "sources": [
+    "https://www.officeholidays.com/countries/slovenia/2027",
+    "https://www.tax-fin-lex.si/Home/Novica/18142",
+    "https://www.ljubljanskigrad.si/en/plan-your-visit/opening-hours/",
+    "https://www.loski-muzej.si/en/opening-hours_2_1/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Festa della cultura",
+   "from": "02-08",
+   "to": "02-08",
+   "text": "È la festa del poeta Prešeren, giorno festivo: negozi e supermercati sono chiusi, ma molti musei aprono con un programma speciale. I bus hanno l'orario dei festivi.",
+   "sources": [
+    "https://www.officeholidays.com/countries/slovenia/2027",
+    "https://www.loski-muzej.si/en/calendar/preseren-day-at-the-skofja-loka-museum-1/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Pasqua",
+   "before": "La spesa si fa oggi: domenica e lunedì i negozi sono chiusi.",
+   "from": "2027-03-28",
+   "to": "2027-03-29",
+   "text": "Domenica e lunedì negozi e supermercati sono chiusi. Il museo di Škofja Loka la domenica di Pasqua è chiuso. I bus hanno l'orario dei festivi e il bus da Koper a Trieste non va.",
+   "sources": [
+    "https://www.officeholidays.com/countries/slovenia/2027",
+    "https://www.timeanddate.com/holidays/slovenia/2027",
+    "https://www.tax-fin-lex.si/Home/Novica/18142",
+    "https://www.loski-muzej.si/en/opening-hours_2_1/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Festa della Resistenza",
+   "from": "04-27",
+   "to": "04-27",
+   "text": "È un giorno festivo: negozi e supermercati sono chiusi e i bus hanno l'orario ridotto. Molte famiglie fanno il ponte fino al 2 maggio, e i laghi si riempiono.",
+   "sources": [
+    "https://www.officeholidays.com/countries/slovenia/2027",
+    "https://www.timeanddate.com/holidays/slovenia/2027"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Festa del lavoro",
+   "before": "La spesa si fa oggi: per due giorni i negozi restano chiusi.",
+   "from": "05-01",
+   "to": "05-02",
+   "text": "Sono due giorni festivi: negozi e supermercati sono chiusi, i bus sono meno. A Bled e a Bohinj arriva molta gente: i biglietti della gola di Vintgar si prenotano prima.",
+   "sources": [
+    "https://www.officeholidays.com/countries/slovenia/2027",
+    "https://www.timeanddate.com/holidays/slovenia/2027",
+    "https://www.tax-fin-lex.si/Home/Novica/18142"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Festa nazionale",
+   "from": "06-25",
+   "to": "06-25",
+   "text": "È la festa nazionale: negozi e supermercati sono chiusi e i bus hanno l'orario dei festivi. Comincia anche l'estate vera, con più gente sui laghi.",
+   "sources": [
+    "https://www.officeholidays.com/countries/slovenia/2027",
+    "https://www.timeanddate.com/holidays/slovenia/2027"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Ferragosto",
+   "from": "08-15",
+   "to": "08-15",
+   "text": "È festa anche qui: negozi e supermercati sono chiusi. Laghi, grotte e mare sono nel momento più pieno dell'anno.",
+   "sources": [
+    "https://www.officeholidays.com/countries/slovenia/2027",
+    "https://www.timeanddate.com/holidays/slovenia/2027"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "name": "Riforma e Ognissanti",
+   "before": "La spesa si fa oggi: per due giorni i negozi restano chiusi.",
+   "from": "10-31",
+   "to": "11-01",
+   "text": "Due giorni festivi di seguito: negozi e supermercati sono chiusi e il museo di Škofja Loka l'1 è chiuso. Nel 2026 il 1° novembre è stato anche l'ultimo giorno della gola di Vintgar e del battello di Bohinj.",
+   "sources": [
+    "https://www.officeholidays.com/countries/slovenia/2027",
+    "https://www.timeanddate.com/holidays/slovenia/2027",
+    "https://www.bled.si/en/what-to-see-do/attractions/6/1/",
+    "https://www.loski-muzej.si/en/opening-hours_2_1/"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ],
+ "packing": [
+  [
+   "scarpe",
+   "Scarpe con la suola buona",
+   "In quasi tutti i viaggi si cammina su sassi, radici o tavole bagnate"
+  ],
+  [
+   "giacca",
+   "Giacca contro pioggia e vento",
+   "Sulle Alpi il tempo cambia in fretta, anche ad agosto"
+  ],
+  [
+   "borraccia",
+   "Borraccia",
+   "Sui sentieri non ci sono negozi"
+  ],
+  [
+   "tessera",
+   "Tessera sanitaria europea",
+   "Vale negli ospedali pubblici"
+  ],
+  [
+   "zaino",
+   "Uno zaino piccolo per la giornata",
+   "Si esce la mattina in bus e si torna nel pomeriggio"
+  ],
+  [
+   "contanti",
+   "Qualche moneta e qualche banconota",
+   "Alcune casse di montagna e alcuni autisti non prendono la carta"
+  ],
+  [
+   "caldo",
+   "Berretto, guanti e calze pesanti",
+   "A gennaio di notte si va sotto zero",
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   "torcia",
+   "Una piccola luce",
+   "Tra novembre e gennaio fa buio nel pomeriggio",
+   {
+    "months": [
+     11,
+     12,
+     1
+    ]
+   }
+  ],
+  [
+   "sole",
+   "Cappello e crema solare",
+   "A luglio e agosto si arriva a 28 gradi, e in alto il sole è più forte",
+   {
+    "months": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ],
+  [
+   "zecche",
+   "Antizecche e pantaloni lunghi leggeri",
+   "Nel bosco ci sono zecche, dalla primavera all'autunno",
+   {
+    "months": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  [
+   "costume",
+   "Costume e asciugamano",
+   "A giugno, luglio e agosto si fa il bagno nei laghi e in mare",
+   {
+    "months": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ],
+  [
+   "maglia",
+   "Una maglia calda",
+   "Dentro la grotta ci sono 10 gradi tutto l'anno",
+   {
+    "blocks": [
+     "si-postojna"
+    ]
+   }
+  ],
+  [
+   "bastoncini",
+   "Bastoncini da cammino, se si usano",
+   "Le salite sono ripide e la discesa pesa sulle ginocchia",
+   {
+    "blocks": [
+     "si-vogar",
+     "si-vogel"
+    ]
+   }
+  ]
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Il biglietto dei bus di linea e dei treni regionali è uno solo e costa in base ai chilometri: da 1,50 € fino a 5 chilometri a 16,50 € per tutto il Paese. Il sabato, la domenica e nei giorni di festa c'è il 25% di sconto. Il biglietto di un giorno costa due corse, al massimo 18 €; quello di tre giorni per tutta la Slovenia 22 €."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "La domenica e nei giorni di festa i negozi e i supermercati sono chiusi per legge. Restano aperti ristoranti, bar e distributori: la spesa per il pranzo al sacco si fa il sabato."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Gli orari dei bus cambiano a gennaio, con la scuola e con l'estate, e nel fine settimana le corse sono meno. Il giorno prima si guarda ap-ljubljana.si o arriva.si: gli orari scritti qui sono di fine dicembre 2026."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Dall'ottobre 2023 l'Italia controlla i documenti alla frontiera con la Slovenia: la carta d'identità si tiene in tasca anche in bus, e il viaggio può durare di più."
+  },
+  {
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "text": "Nei boschi ci sono le zecche, e in Slovenia possono portare una malattia seria, l'encefalite. Il Ministero degli Esteri consiglia di chiedere al medico il vaccino, di coprire le gambe e di controllarsi la pelle dopo ogni passeggiata."
+  },
+  {
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "text": "In montagna si parte la mattina, con acqua e giacca, e si guarda prima il tempo su meteo.si. Se si sente il tuono si scende subito. Il soccorso alpino risponde al 112."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "D'inverno restano chiusi la gola di Vintgar, il battello di Bohinj e i bus estivi. A Lubiana in autunno e in inverno c'è spesso nebbia: il sole, a volte, sta poco più in alto, sulle colline."
+  },
+  {
+   "months": [
+    1
+   ],
+   "blocks": [
+    "si-castello-lubiana"
+   ],
+   "text": "Dall'11 al 13 gennaio 2027 il castello di Lubiana e la funicolare sono chiusi per lavori."
+  },
+  {
+   "months": [
+    4,
+    9,
+    10
+   ],
+   "blocks": [
+    "si-vogel"
+   ],
+   "text": "La funivia del Vogel si ferma a lungo per la manutenzione: nel 2026 dal 7 al 28 aprile e dal 21 settembre a dicembre. In aprile e in ottobre il viaggio prevede già la salita a piedi a Vogar."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "La tassa di soggiorno si paga sul posto: a Lubiana 3,13 € a persona per notte, a Bohinj circa 2 €, a Pirano circa 2,50 €. Nel nostro conto c'è già."
+  }
+ ],
+ "phrases": [
+  [
+   "Dober dan",
+   "Buongiorno",
+   "dòber dan"
+  ],
+  [
+   "Hvala",
+   "Grazie",
+   "hvàla"
+  ],
+  [
+   "Prosim",
+   "Per favore, prego",
+   "pròsim"
+  ],
+  [
+   "Oprostite",
+   "Scusi",
+   "oprostìte"
+  ],
+  [
+   "Da / Ne",
+   "Sì / No",
+   "da / ne"
+  ],
+  [
+   "Nasvidenje",
+   "Arrivederci",
+   "nasvìdenie"
+  ],
+  [
+   "Kje je…?",
+   "Dov'è…?",
+   "chié ie"
+  ],
+  [
+   "Koliko stane?",
+   "Quanto costa?",
+   "còlico stàne"
+  ],
+  [
+   "Račun, prosim",
+   "Il conto, per favore",
+   "raciùn, pròsim"
+  ],
+  [
+   "Dober tek",
+   "Buon appetito",
+   "dòber tec"
+  ],
+  [
+   "Avtobusna postaja",
+   "Stazione dei bus",
+   "autobùsna postàia"
+  ],
+  [
+   "Na zdravje!",
+   "Salute!",
+   "na sdràuie"
+  ]
+ ],
+ "entry": {
+  "documents": "Carta d'identità valida per l'espatrio, meglio se elettronica, o passaporto, in corso di validità. Anche i minori devono avere il loro documento.",
+  "visa": "Non serve: la Slovenia è nell'Unione europea e nello spazio Schengen. L'Italia però controlla i documenti alla frontiera, e può esserci coda.",
+  "health": "Nessuna vaccinazione obbligatoria. Nel Paese c'è l'encefalite da zecca: per chi cammina nei boschi il Ministero consiglia il vaccino, sentito il medico. Gli ospedali sono buoni. Si porta la tessera sanitaria europea, e un'assicurazione che copra anche il rientro in Italia.",
+  "safety": "Non ci sono problemi particolari. Attenzione ai borseggiatori nel centro di Lubiana e nei luoghi più visitati. Molti incidenti succedono in montagna: ci si informa prima, con scarpe e abiti adatti. In Slovenia vivono orsi, vipere e zecche. Il Paese è a rischio di terremoti, soprattutto sul Carso.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/SVN.pdf"
+  ],
+  "checked_at": "2026-12-26",
+  "border": false
+ },
+ "driving": null,
+ "emergency": {
+  "numbers": [
+   [
+    "112",
+    "Tutte le emergenze: ambulanza, vigili del fuoco, soccorso alpino"
+   ],
+   [
+    "113",
+    "Polizia"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/SVN.pdf"
+  ],
+  "checked_at": "2026-12-26"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia a Lubiana",
+  "address": "Snežniška ulica 8, Lubiana. Cellulare per le emergenze: +386 41 736 773, la sera nei giorni feriali e dalle 8 alle 22 nel fine settimana e nei festivi. Consolato generale a Capodistria (Koper), Belvedere 2: +386 5 627 3747",
+  "phone": "+386 1 426 2194",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/SVN.pdf"
+  ],
+  "checked_at": "2026-12-26"
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "si-biblioteca",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "La Biblioteca nazionale di Plečnik",
+   "category": "citta",
+   "ll": [
+    46.0475,
+    14.5038
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": null,
+   "cost_note": "Le pagine non danno la stessa cosa: gratis nei giorni feriali secondo la biblioteca, 5 € per la sala di lettura del sabato secondo una guida.",
+   "optional": false,
+   "weather": false,
+   "text": "La scala con 32 colonne di marmo nero e la grande sala di lettura, costruite tra il 1936 e il 1941. Mancano orari certi per i visitatori, il prezzo e una foto.",
+   "level": "researched",
+   "sources": [
+    "https://www.visitljubljana.com/en/poi/national-and-university-library",
+    "https://www.nuk.uni-lj.si/eng/node/454"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-isola-bled",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "L'isola di Bled",
+   "category": "lago",
+   "ll": [
+    46.3625,
+    14.09
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "La barca elettrica di linea costa 16 € andata e ritorno. Il prezzo della chiesa non lo abbiamo trovato.",
+   "optional": false,
+   "weather": false,
+   "text": "I 99 gradini, la chiesa e la campana dei desideri. Mancano il prezzo e gli orari della chiesa.",
+   "level": "researched",
+   "sources": [
+    "https://www.bled.si/en/what-to-see-do/attractions/2/bled-island",
+    "https://www.bled.si/en/information/getting-around-bled/20190920131940/bled-boat-line"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-skocjan",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Le grotte di San Canziano",
+   "category": "grotta",
+   "ll": [
+    45.6633,
+    13.993
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 24,
+   "cost_note": "24 € in luglio e agosto, 22 € in maggio, giugno e settembre, 16 € d'inverno. La pagina non ha una data.",
+   "optional": false,
+   "weather": false,
+   "text": "Il canyon sotterraneo, patrimonio UNESCO. Dalla stazione di Divača sono circa tre chilometri: la navetta gratuita ha orari pubblicati solo fino al 2020 e una guida scrive che non c'è più. Si aspetta di sapere come ci si arriva.",
+   "level": "researched",
+   "sources": [
+    "https://www.park-skocjanske-jame.si/en/read/tourist-information/skocjan-caves-guided-tours",
+    "https://www.slovenia-spirit.com/guides/skocjan-caves-day-trip/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-saline",
+   "destination": "slovenia",
+   "base": "piran",
+   "name": "Le saline di Sicciole",
+   "category": "mare",
+   "ll": [
+    45.49,
+    13.606
+   ],
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 7,
+   "cost_note": "7 € da aprile a ottobre, 6 € da novembre a marzo.",
+   "optional": false,
+   "weather": false,
+   "text": "Le vasche dove si raccoglie ancora il sale a mano. Il bus arriva a Lucija, a venti minuti a piedi dall'ingresso: mancano la foto e gli orari sicuri.",
+   "level": "researched",
+   "sources": [
+    "https://www.kpss.si/en/visiting/opening-hours-and-price-list"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-pokljuka",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Pokljuka e le malghe",
+   "category": "montagna",
+   "ll": [
+    46.346,
+    13.924
+   ],
+   "difficulty": 3,
+   "wild": 4,
+   "cost_eur": 5,
+   "cost_note": "5 € il biglietto di un giorno del Bled Bus.",
+   "optional": false,
+   "weather": false,
+   "text": "L'altopiano di abeti e malghe sopra Bled. Il Bled Bus ci sale solo dal 1° giugno al 30 settembre: nel 2026 alle 7:38 dalla stazione dei bus di Bled, ritorno alle 16. Mancano un sentiero descritto da due fonti e una foto.",
+   "level": "researched",
+   "sources": [
+    "https://www.bled.si/en/information/getting-around-bled/2023053015294502/bled-bus/",
+    "https://www.bled.si/en/what-to-see-do/attractions/8/pokljuka"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ]
+}

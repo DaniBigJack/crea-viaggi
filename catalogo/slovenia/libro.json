@@ -1,0 +1,226 @@
+{
+ "format": 2,
+ "style": "no",
+ "cover": [
+  "Il libro delle storie",
+  "Draghi, campane e un ponte fatto dal diavolo: un capitolo per ogni luogo della Slovenia."
+ ],
+ "animal": {
+  "k": "orso",
+  "testo": "Sul retro del libro, l'orso: nei boschi sloveni vive ancora. Meglio incontrarlo qui."
+ },
+ "plates": {
+  "tromostovje": [
+   "ponti",
+   0
+  ],
+  "ponte-draghi": [
+   "drago",
+   0
+  ],
+  "mercato": [
+   "mercato",
+   0
+  ],
+  "castello-lubiana": [
+   "castello",
+   0
+  ],
+  "tivoli": [
+   "colle",
+   1
+  ],
+  "smarna-gora": [
+   "colle",
+   0
+  ],
+  "lago-bled": [
+   "lago",
+   0
+  ],
+  "castello-bled": [
+   "castello",
+   1
+  ],
+  "osojnica": [
+   "lago",
+   1
+  ],
+  "vintgar": [
+   "gola",
+   0
+  ],
+  "skofja-loka": [
+   "loka",
+   0
+  ],
+  "castello-loka": [
+   "loka",
+   1
+  ],
+  "lago-bohinj": [
+   "conca",
+   0
+  ],
+  "savica": [
+   "cascata",
+   0
+  ],
+  "mostnica": [
+   "gola",
+   1
+  ],
+  "vogar": [
+   "conca",
+   1
+  ],
+  "vogel": [
+   "funivia",
+   0
+  ],
+  "postojna": [
+   "grotta",
+   0
+  ],
+  "piran": [
+   "pirano",
+   0
+  ],
+  "mura-piran": [
+   "pirano",
+   1
+  ],
+  "strunjan": [
+   "falesia",
+   0
+  ]
+ },
+ "chapters": {
+  "tromostovje": {
+   "t": "Un ponte e i suoi fratelli",
+   "s": "C'era un ponte solo, e nel 1842 sembrava grande. Poi vennero i carri, le macchine, la gente, e il ponte non bastava più. Un altro l'avrebbe buttato giù. Plečnik invece gli mise accanto due fratelli più stretti, solo per chi va a piedi, e delle scale per scendere a guardare l'acqua. Da allora i tre ponti si tengono compagnia.",
+   "f": "I due ponti laterali furono aggiunti tra il 1929 e il 1932.",
+   "checked": true
+  },
+  "ponte-draghi": {
+   "t": "Il drago che aspettava Giasone",
+   "s": "Si racconta che Giasone, scappando con il vello d'oro, risalì i fiumi con la nave Argo fino alle paludi vicino a Lubiana. Lì viveva un drago, e fu una lotta lunga. Poi gli Argonauti smontarono la nave e la portarono a pezzi fino all'Adriatico. Il drago, invece, è rimasto: sullo stemma della città, sulla torre, e quattro volte su questo ponte.",
+   "f": "I draghi sono di Jurij Zaninović, un architetto dalmata.",
+   "checked": true
+  },
+  "mercato": {
+   "t": "Portici che seguono il fiume",
+   "s": "Il fiume qui fa una curva, e i portici la fanno con lui. Plečnik li disegnò negli anni della guerra: sopra le botteghe, sotto il pesce, vicino all'acqua. La mattina presto arrivano le cassette dalla campagna, e chi compra tocca, annusa, discute. A mezzogiorno restano le foglie d'insalata per terra e i piccioni che sanno già tutto.",
+   "f": "I portici sono stati costruiti tra il 1940 e il 1944.",
+   "checked": true
+  },
+  "castello-lubiana": {
+   "t": "Una torre per il drago",
+   "s": "Dalla torre del castello si vede arrivare tutto: la pioggia, la nebbia, la gente. Sullo stemma della città, proprio in cima a una torre, qualcuno ha messo un drago, e sotto, nella cappella, c'è San Giorgio, che i draghi li combatte. Vivono nella stessa casa da secoli. Forse hanno fatto pace, o forse fanno finta.",
+   "f": "Il castello è aperto tutti i giorni dell'anno.",
+   "checked": true
+  },
+  "tivoli": {
+   "t": "Il viale delle fotografie",
+   "s": "Nel 1813 un ingegnere francese disegnò un parco per far respirare la città. Cent'anni dopo arrivò Plečnik e ci tirò in mezzo una riga dritta e larga, come un tappeto. Oggi lungo quel tappeto ci sono fotografie grandi come finestre: si cammina tra gli alberi e intanto si guarda il mondo.",
+   "f": "Il viale si chiama Jakopič, dal nome di un pittore.",
+   "checked": true
+  },
+  "smarna-gora": {
+   "t": "La campana dei desideri",
+   "s": "Chi abita a Lubiana ci sale prima del lavoro, dopo il lavoro, con il cane, con la nonna. Sul sentiero le radici fanno da scalini, e tutti si salutano. Poco sotto la cima c'è una campana piccola: si tira la corda, si pensa una cosa e non la si dice. Dicono che funzioni meglio se si è arrivati su a piedi.",
+   "f": "La cima è a 669 metri, con una chiesa e una trattoria.",
+   "checked": true
+  },
+  "lago-bled": {
+   "t": "Le fate e la campana",
+   "s": "Dove adesso c'è l'acqua c'era un prato, e in mezzo una roccia dove le fate ballavano di notte. Chiesero ai pastori di mettere un recinto, perché le pecore mangiavano l'erba. I pastori non ascoltarono, e una fata si ruppe una gamba. Allora le fate chiamarono tutti i ruscelli, e la valle si riempì. Restò fuori solo la roccia: è l'isola.",
+   "f": "Il lago è profondo fino a 30 metri.",
+   "checked": true
+  },
+  "castello-bled": {
+   "t": "La vedova e la campana affondata",
+   "s": "Nel castello viveva una giovane vedova. I briganti le avevano ucciso il marito, e lei raccolse tutto il suo oro per fare una campana per l'isola. Ma sul lago venne una tempesta, e la campana andò a fondo con la barca. La vedova partì per Roma. Dopo la sua morte ne arrivò un'altra, dal papa: chi la suona può chiedere una cosa.",
+   "f": "La campana dei desideri fu fusa a Padova nel 1534.",
+   "checked": true
+  },
+  "osojnica": {
+   "t": "Il posto della fotografia",
+   "s": "Il lago visto da sotto è grande. Visto da quassù diventa una goccia, con dentro un'isola come una briciola. Ci vogliono quarantacinque minuti di bosco ripido, e per tutta la salita non si vede niente. Poi gli alberi si aprono, e nessuno parla per un po'. È sempre così, dicono: prima si fatica, poi si sta zitti.",
+   "f": "Mala Osojnica è alta 685 metri.",
+   "checked": true
+  },
+  "vintgar": {
+   "t": "Dopo il ghiaccio",
+   "s": "Per più di diecimila anni la gola è stata sola. L'acqua scavava e nessuno la guardava. Il ghiaccio se n'era andato, lasciando una fessura verde tra due montagne, e lì dentro crescevano muschi e felci senza chiedere niente. Poi qualcuno ha messo delle tavole di legno, e adesso ci passiamo anche noi, in fila, dalla parte giusta.",
+   "f": "Lungo il sentiero crescono più di 600 specie di piante.",
+   "checked": true
+  },
+  "skofja-loka": {
+   "t": "Il vescovo che cadde dal ponte",
+   "s": "Il ponte di pietra era stretto e senza parapetto. Il vescovo Leopoldo, che comandava la città, lo attraversava a cavallo. Un giorno il cavallo mise male uno zoccolo, e finirono tutti e due nella Selška Sora. Da allora chi passa guarda in basso, solo un momento. Oggi il parapetto c'è, e in mezzo c'è un santo a fare la guardia.",
+   "f": "La statua in mezzo al ponte è San Giovanni Nepomuceno.",
+   "checked": true
+  },
+  "castello-loka": {
+   "t": "Mille anni di carte",
+   "s": "Nel 973 un imperatore firmò una pergamena e regalò una valle a un vescovo. Il vescovo stava lontano, in Baviera, ma la valle era sua, con i mulini, i boschi e la gente. Andò avanti così per più di ottocento anni. Nel castello sono rimasti gli oggetti di chi ci lavorava: cucchiai, ruote, culle. Raccontano più della pergamena.",
+   "f": "I vescovi di Frisinga tennero Škofja Loka fino al 1803.",
+   "checked": true
+  },
+  "lago-bohinj": {
+   "t": "Angeli con i denti",
+   "s": "Nella chiesa di San Giovanni i pittori del Medioevo hanno riempito ogni pezzo di muro. Forse avevano finito i modelli, forse avevano voglia di ridere: ci sono angeli che mostrano i denti, e diavoli bianchi invece che neri. Fuori, il lago fa la stessa cosa: prende le montagne vere e le ridisegna a modo suo, capovolte.",
+   "f": "Nella chiesa ci sono circa 72 pitture di santi e altre figure.",
+   "checked": true
+  },
+  "savica": {
+   "t": "Črtomir e Bogomila",
+   "s": "Črtomir aveva perso la battaglia e tutto il resto. Tornò a cercare Bogomila, che lo aveva aspettato, ma lei nel frattempo aveva fatto una promessa a un altro Dio. Si parlarono qui, davanti all'acqua che cade divisa in due. Lo racconta il poeta Prešeren, e in Slovenia lo sanno a memoria. L'acqua, sotto, torna una sola.",
+   "f": "La cascata è alta 78 metri.",
+   "checked": true
+  },
+  "mostnica": {
+   "t": "La prima anima",
+   "s": "Di giorno costruivano il ponte, di notte crollava. Allora qualcuno disse: che lo faccia il diavolo. E il diavolo lo fece, in un momento. In cambio voleva la prima anima che ci fosse passata sopra. Quella sera, in paese, tutti si chiedevano a chi sarebbe toccato, e nessuno aveva voglia di uscire di casa. Il ponte è ancora lì. Si passa in fretta.",
+   "f": "Il ponte del Diavolo ha un arco solo, di pietra.",
+   "checked": true
+  },
+  "vogar": {
+   "t": "Il balcone",
+   "s": "Dal paese la montagna sembra un muro. Il sentiero ci gira attorno, sale, suda, si ferma a respirare. Poi c'è un prato, e in fondo al prato un bordo. Da lì il lago sta tutto in una mano, con i campi, i fienili e i due paesi. Chi ci è salito la mattina, il pomeriggio guarda su dalla riva e dice: ero là.",
+   "f": "Il rifugio di Vogar è a 1.054 metri.",
+   "checked": true
+  },
+  "vogel": {
+   "t": "Sopra le nuvole",
+   "s": "Certe mattine il lago non c'è. C'è una coperta bianca, e la funivia ci entra dentro come un cucchiaio nella panna. Per un minuto non si vede niente. Poi si esce al sole, e le montagne galleggiano: il Triglav con le sue tre teste, e tutte le altre. Sotto, la gente cammina nella nebbia e non lo sa.",
+   "f": "La stazione alta della funivia è a 1.535 metri.",
+   "checked": true
+  },
+  "postojna": {
+   "t": "I cuccioli di drago",
+   "s": "Quando pioveva forte, l'acqua portava fuori dalla grotta certi animali lunghi e pallidi, senza occhi, con le zampe piccole. La gente li guardava e capiva: se questi sono i piccoli, dentro ci deve essere la madre. Nessuno entrava a controllare. Oggi si entra con il treno, e i piccoli sono ancora lì: si chiamano protei.",
+   "f": "Il proteo può vivere fino a dieci anni senza mangiare.",
+   "checked": true
+  },
+  "piran": {
+   "t": "Una piazza presa al mare",
+   "s": "Dove adesso i bambini vanno in bicicletta c'erano le barche. Tornavano con il pesce e con il sale e si legavano sotto le finestre. Poi l'acqua ferma cominciò a puzzare, e nel 1894 la coprirono. Il mare si è spostato di cento passi e la piazza è rimasta della sua forma, ovale, come una conchiglia vuota. In mezzo Tartini tiene ancora il violino.",
+   "f": "Giuseppe Tartini è nato a Pirano nel 1692.",
+   "checked": true
+  },
+  "mura-piran": {
+   "t": "Guardare chi arriva",
+   "s": "Quando dal mare potevano arrivare i Turchi, a Pirano si costruì un muro in cima alla collina, con i merli e le torri. Di guardie, oggi, ce n'è ancora: gatti, gabbiani e persone con il telefono in mano. Il mare è lo stesso, e da quassù si vede chi arriva molto prima che lui veda te.",
+   "f": "Le mura sono del Quattrocento e del Cinquecento.",
+   "checked": true
+  },
+  "strunjan": {
+   "t": "La luna caduta",
+   "s": "La parete è fatta a fogli, come un libro lasciato fuori sotto la pioggia. Ogni inverno il mare ne strappa una pagina. Sotto, i sassi si mettono in fila a mezzaluna, e la gente ha chiamato la baia con quel nome. Non ci arriva la strada: bisogna volerci andare. Forse è per questo che di sera è ancora silenziosa.",
+   "f": "La baia della Luna è dentro il parco naturale di Strugnano.",
+   "checked": true
+  }
+ }
+}

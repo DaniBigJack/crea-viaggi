@@ -1,0 +1,545 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Quanti ponti ci sono, uno accanto all'altro, davanti alla città vecchia di Lubiana?",
+   "o": [
+    "Due",
+    "Tre",
+    "Sette"
+   ],
+   "a": 1,
+   "x": "Quello in mezzo è del 1842; i due ai lati sono arrivati novant'anni dopo.",
+   "block": "si-tromostovje"
+  },
+  {
+   "q": "Chi aggiunse i due ponti per i pedoni?",
+   "o": [
+    "Jože Plečnik",
+    "Giuseppe Tartini",
+    "Un vescovo"
+   ],
+   "a": 0,
+   "x": "L'architetto che ha cambiato la faccia di Lubiana.",
+   "block": "si-tromostovje"
+  },
+  {
+   "q": "A chi era dedicato, all'inizio, il ponte dei Draghi?",
+   "o": [
+    "A San Giorgio",
+    "All'imperatore Francesco Giuseppe",
+    "Ai pompieri"
+   ],
+   "a": 1,
+   "x": "Per i quarant'anni di regno: 1848-1888.",
+   "block": "si-ponte-draghi"
+  },
+  {
+   "q": "Che primato ha il ponte dei Draghi in città?",
+   "o": [
+    "È il più lungo",
+    "È la prima opera in cemento armato",
+    "È il più vecchio"
+   ],
+   "a": 1,
+   "x": "Fu costruito tra il 1900 e il 1901.",
+   "block": "si-ponte-draghi"
+  },
+  {
+   "q": "Che cosa si vende al piano di sotto dei portici di Plečnik?",
+   "o": [
+    "Fiori",
+    "Pesce",
+    "Libri"
+   ],
+   "a": 1,
+   "x": "Sotto, quasi al livello del fiume, c'è il mercato del pesce.",
+   "block": "si-mercato"
+  },
+  {
+   "q": "Che cosa c'è sopra la torre nello stemma di Lubiana?",
+   "o": [
+    "Un'aquila",
+    "Un drago",
+    "Una campana"
+   ],
+   "a": 1,
+   "x": "Lo stesso animale che fa la guardia al ponte.",
+   "block": "si-castello-lubiana"
+  },
+  {
+   "q": "Come chiamano il sentiero più amato di Šmarna gora?",
+   "o": [
+    "Il sentiero delle radici",
+    "Il sentiero dei draghi",
+    "La scala del diavolo"
+   ],
+   "a": 0,
+   "x": "Si capisce perché dopo dieci minuti.",
+   "block": "si-smarna-gora"
+  },
+  {
+   "q": "Quanti scalini portano alla chiesa sull'isola di Bled?",
+   "o": [
+    "33",
+    "99",
+    "365"
+   ],
+   "a": 1,
+   "x": "La tradizione vuole che lo sposo li salga con la sposa in braccio.",
+   "block": "si-lago-bled"
+  },
+  {
+   "q": "Che cosa sono le pletne?",
+   "o": [
+    "Dolci alla crema",
+    "Barche di legno",
+    "Campane"
+   ],
+   "a": 1,
+   "x": "Il barcaiolo rema in piedi, con due remi.",
+   "block": "si-lago-bled"
+  },
+  {
+   "q": "A chi donò Bled il re Enrico II nel 1004?",
+   "o": [
+    "Al vescovo di Bressanone",
+    "Al doge di Venezia",
+    "A una vedova"
+   ],
+   "a": 0,
+   "x": "I vescovi, però, qui non abitarono mai.",
+   "block": "si-castello-bled"
+  },
+  {
+   "q": "Quanto è lungo il sentiero nella gola di Vintgar?",
+   "o": [
+    "160 metri",
+    "1.600 metri",
+    "16 chilometri"
+   ],
+   "a": 1,
+   "x": "E ai lati crescono più di 600 specie di piante.",
+   "block": "si-vintgar"
+  },
+  {
+   "q": "In che secolo fu costruito il ponte di pietra dei Cappuccini?",
+   "o": [
+    "Nel Trecento",
+    "Nel Settecento",
+    "Nel Novecento"
+   ],
+   "a": 0,
+   "x": "A metà del Trecento: ha più di 600 anni.",
+   "block": "si-skofja-loka"
+  },
+  {
+   "q": "Da dove venivano i vescovi padroni di Škofja Loka?",
+   "o": [
+    "Da Venezia",
+    "Da Frisinga, in Baviera",
+    "Da Roma"
+   ],
+   "a": 1,
+   "x": "Rimasero padroni per più di ottocento anni, dal 973 al 1803.",
+   "block": "si-castello-loka"
+  },
+  {
+   "q": "Che cosa hanno di strano gli angeli dipinti a San Giovanni?",
+   "o": [
+    "I denti",
+    "Le scarpe",
+    "Tre ali"
+   ],
+   "a": 0,
+   "x": "E i diavoli, lì accanto, sono bianchi.",
+   "block": "si-lago-bohinj"
+  },
+  {
+   "q": "Che forma ha la cascata Savica?",
+   "o": [
+    "Una A",
+    "Una spirale",
+    "Un ventaglio"
+   ],
+   "a": 0,
+   "x": "L'acqua si divide in due dentro la montagna e cade per 78 metri.",
+   "block": "si-savica"
+  },
+  {
+   "q": "Che cosa chiese il diavolo per costruire il ponte?",
+   "o": [
+    "Un sacco d'oro",
+    "La prima anima che ci passava sopra",
+    "Una mucca"
+   ],
+   "a": 1,
+   "x": "Di giorno gli uomini costruivano, di notte tutto crollava: così chiamarono lui.",
+   "block": "si-mostnica"
+  },
+  {
+   "q": "Quanti metri si sale, più o meno, da Stara Fužina a Vogar?",
+   "o": [
+    "50",
+    "500",
+    "1.500"
+   ],
+   "a": 1,
+   "x": "In un'ora e un quarto, a piedi.",
+   "block": "si-vogar"
+  },
+  {
+   "q": "A che altezza arriva la funivia del Vogel?",
+   "o": [
+    "535 metri",
+    "1.535 metri",
+    "2.864 metri"
+   ],
+   "a": 1,
+   "x": "Da lì alla cima della Šija mancano altri 340 metri.",
+   "block": "si-vogel"
+  },
+  {
+   "q": "Quanto può stare senza mangiare il proteo?",
+   "o": [
+    "Dieci giorni",
+    "Dieci settimane",
+    "Fino a dieci anni"
+   ],
+   "a": 2,
+   "x": "È il cucciolo di drago delle grotte di Postumia.",
+   "block": "si-postojna"
+  },
+  {
+   "q": "Da quando c'è una ferrovia dentro le grotte?",
+   "o": [
+    "Dal 1872",
+    "Dal 1945",
+    "Dal 2001"
+   ],
+   "a": 0,
+   "x": "Fu la prima al mondo sottoterra in una grotta.",
+   "block": "si-postojna"
+  },
+  {
+   "q": "Che cosa c'era al posto della piazza Tartini?",
+   "o": [
+    "Un porticciolo",
+    "Un bosco",
+    "Un cimitero"
+   ],
+   "a": 0,
+   "x": "Lo riempirono di terra nel 1894.",
+   "block": "si-piran"
+  },
+  {
+   "q": "Che cosa suonava Giuseppe Tartini?",
+   "o": [
+    "Il violino",
+    "La tromba",
+    "L'organo"
+   ],
+   "a": 0,
+   "x": "È nato a Pirano nel 1692.",
+   "block": "si-piran"
+  },
+  {
+   "q": "Contro chi furono costruite le mura di Pirano?",
+   "o": [
+    "I Turchi",
+    "I Vichinghi",
+    "I Romani"
+   ],
+   "a": 0,
+   "x": "Tra il Quattrocento e il Cinquecento.",
+   "block": "si-mura-piran"
+  },
+  {
+   "q": "Che forma ha la baia della Luna?",
+   "o": [
+    "Una mezzaluna",
+    "Un cerchio",
+    "Una stella"
+   ],
+   "a": 0,
+   "x": "Ci si arriva solo a piedi.",
+   "block": "si-strunjan"
+  },
+  {
+   "q": "Come si dice \"grazie\" in sloveno?",
+   "o": [
+    "Prosim",
+    "Hvala",
+    "Dober dan"
+   ],
+   "a": 1,
+   "x": "Prosim invece vuol dire \"per favore\" e anche \"prego\".",
+   "block": null
+  }
+ ],
+ "facts": [
+  {
+   "block": null,
+   "text": "Il biglietto più caro dei bus di linea sloveni costa 16,50 euro, anche per attraversare tutto il Paese."
+  },
+  {
+   "block": null,
+   "text": "Per legge, dal 2020, la domenica quasi tutti i negozi sloveni restano chiusi."
+  },
+  {
+   "block": "si-tromostovje",
+   "text": "Tra il 1929 e il 1932 Plečnik tolse le ringhiere di metallo dal vecchio ponte e mise balaustre di pietra su tutti e tre."
+  },
+  {
+   "block": "si-ponte-draghi",
+   "text": "Il ponte dei Draghi fu il primo ponte asfaltato della Slovenia."
+  },
+  {
+   "block": "si-ponte-draghi",
+   "text": "Prima dei draghi, qui c'era un ponte di legno del 1819: il ponte dei Macellai."
+  },
+  {
+   "block": "si-mercato",
+   "text": "Il venerdì, da metà marzo a fine ottobre, i cuochi dei ristoranti cucinano in piazza."
+  },
+  {
+   "block": "si-castello-lubiana",
+   "text": "Nella torre del castello c'è anche una cappella dedicata a San Giorgio, quello che combatte il drago."
+  },
+  {
+   "block": "si-smarna-gora",
+   "text": "Šmarna gora è alta 669 metri; la sua gemella, la Grmada, 676."
+  },
+  {
+   "block": "si-tivoli",
+   "text": "Il parco Tivoli fu disegnato nel 1813 da un ingegnere francese."
+  },
+  {
+   "block": "si-lago-bled",
+   "text": "D'estate l'acqua del lago di Bled arriva a 25 gradi; negli inverni più freddi gela."
+  },
+  {
+   "block": "si-lago-bled",
+   "text": "Sul lago di Bled ci sono 23 pletne, e ognuna porta 18 persone."
+  },
+  {
+   "block": "si-castello-bled",
+   "text": "Nel cortile basso del castello di Bled c'è un pozzo profondo dodici metri, scavato nella roccia."
+  },
+  {
+   "block": "si-osojnica",
+   "text": "Dalla cima di Velika Osojnica, 756 metri, si vedono il lago di Bled e due catene di montagne."
+  },
+  {
+   "block": "si-vintgar",
+   "text": "La gola di Vintgar si formò alla fine dell'ultima era glaciale, più di diecimila anni fa."
+  },
+  {
+   "block": "si-skofja-loka",
+   "text": "Škofja Loka compare per la prima volta in un documento dell'anno 973."
+  },
+  {
+   "block": "si-castello-loka",
+   "text": "Il museo di Škofja Loka racconta anche la vita dei contadini, con un museo all'aperto."
+  },
+  {
+   "block": "si-lago-bohinj",
+   "text": "Il lago di Bohinj è il lago naturale permanente più grande della Slovenia."
+  },
+  {
+   "block": "si-lago-bohinj",
+   "text": "Sulle pareti di San Giovanni, a Ribčev Laz, sono dipinti circa 72 santi e altre figure."
+  },
+  {
+   "block": "si-savica",
+   "text": "Il poeta France Prešeren ambientò alla Savica il suo poema più famoso."
+  },
+  {
+   "block": "si-mostnica",
+   "text": "Il ponte del Diavolo serviva a portare ferro e carbone di legna alle fonderie della valle."
+  },
+  {
+   "block": "si-vogar",
+   "text": "Dal rifugio di Vogar si continua a piedi verso i laghi del Triglav, ma è un giorno intero di cammino."
+  },
+  {
+   "block": "si-vogel",
+   "text": "La cima della Šija è a 1.880 metri: più di 1.300 sopra il lago."
+  },
+  {
+   "block": "si-postojna",
+   "text": "In più di duecento anni sono entrate nelle grotte di Postumia oltre 39 milioni di persone."
+  },
+  {
+   "block": "si-postojna",
+   "text": "Il treno delle grotte viaggia per 3,7 chilometri, su due binari."
+  },
+  {
+   "block": "si-piran",
+   "text": "Nel 1909 partì da piazza Tartini la prima linea di filobus della Slovenia, fino a Portorose."
+  },
+  {
+   "block": "si-piran",
+   "text": "La statua di Tartini è di Antonio Dal Zotto e sta sul suo piedistallo dal 1896."
+  },
+  {
+   "block": "si-mura-piran",
+   "text": "Sulle mura di Pirano si può salire su tre torri."
+  },
+  {
+   "block": "si-strunjan",
+   "text": "La falesia di Strugnano è dentro un parco naturale."
+  }
+ ],
+ "missions": [
+  {
+   "block": "si-tromostovje",
+   "team": "Attraversate i tre ponti nello stesso momento, uno per ponte, e trovatevi dall'altra parte senza correre."
+  },
+  {
+   "block": "si-ponte-draghi",
+   "solo": "Scegli il drago più feroce dei quattro e fai la sua faccia in una foto."
+  },
+  {
+   "block": "si-mercato",
+   "team": "Con cinque euro a testa, ognuno compra una cosa che non conosce. Poi si assaggia tutto insieme."
+  },
+  {
+   "block": "si-mercato",
+   "solo": "Trova un frutto o una verdura di cui non sai il nome, e chiedilo."
+  },
+  {
+   "block": "si-castello-lubiana",
+   "solo": "Dalla torre cerca i tre ponti e il ponte dei Draghi."
+  },
+  {
+   "block": "si-tivoli",
+   "solo": "Davanti alla mostra lungo il viale scegli la foto che appenderesti in casa."
+  },
+  {
+   "block": "si-smarna-gora",
+   "team": "In cima, ognuno suona la campana una volta sola e non dice il desiderio a nessuno."
+  },
+  {
+   "block": "si-smarna-gora",
+   "solo": "Conta quante persone ti salutano sul sentiero. Rispondi: dober dan!"
+  },
+  {
+   "block": "si-lago-bled",
+   "team": "Fate il giro del lago e fermatevi ogni volta che l'isola cambia forma. Quante isole avete visto?"
+  },
+  {
+   "block": "si-lago-bled",
+   "solo": "Trova un cigno e resta fermo finché si avvicina. Senza dargli da mangiare."
+  },
+  {
+   "block": "si-castello-bled",
+   "solo": "Trova lo stemma più strano dipinto sui muri del castello."
+  },
+  {
+   "block": "si-vintgar",
+   "team": "Un minuto in silenzio sulla passerella. Poi ognuno dice tre suoni che ha sentito."
+  },
+  {
+   "block": "si-skofja-loka",
+   "team": "Sul ponte dei Cappuccini passate a coppie, piano, senza cavallo: a un vescovo andò male."
+  },
+  {
+   "block": "si-castello-loka",
+   "solo": "Nel museo trova un attrezzo e indovina a che cosa serviva prima di leggere."
+  },
+  {
+   "block": "si-lago-bohinj",
+   "solo": "Tocca l'acqua del lago con la mano e indovina i gradi."
+  },
+  {
+   "block": "si-lago-bohinj",
+   "team": "Cercate la montagna che si specchia meglio, e fotografatela al contrario."
+  },
+  {
+   "block": "si-savica",
+   "team": "Contate insieme gli scalini fino alla cascata. Chi perde il conto offre la merenda."
+  },
+  {
+   "block": "si-mostnica",
+   "solo": "Trova nella roccia scavata dall'acqua la forma di un animale."
+  },
+  {
+   "block": "si-vogar",
+   "team": "Al balcone di Vogar ognuno indica dove si è dormito. Vince chi ci va più vicino."
+  },
+  {
+   "block": "si-vogel",
+   "solo": "In cima gira su te stesso piano e conta le montagne ancora con la neve."
+  },
+  {
+   "block": "si-postojna",
+   "solo": "Cerca il proteo nella sua vasca. Se non si muove, è normale."
+  },
+  {
+   "block": "si-piran",
+   "team": "Perdetevi apposta nelle calli per dieci minuti, poi ritrovate la piazza senza telefono."
+  },
+  {
+   "block": "si-mura-piran",
+   "solo": "Dalle mura cerca l'Italia: da che parte è?"
+  },
+  {
+   "block": "si-strunjan",
+   "team": "Sulla spiaggia costruite una torre di sassi. Prima di andare via, smontatela."
+  },
+  {
+   "block": null,
+   "solo": "Impara a dire buongiorno, grazie e arrivederci, e usali tutti nello stesso giorno."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto prima del volo, nella stessa posa della prima."
+  }
+ ],
+ "bingo": [
+  {
+   "text": "Un tetto con la neve",
+   "months": [
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "text": "Qualcuno che fa il bagno nel lago",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "text": "Una mucca con la campana",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "Un drago",
+  "Un campanile a punta",
+  "Un ponte di pietra",
+  "Una bicicletta con il cestino",
+  "Un'arnia dipinta",
+  "Un essiccatoio di legno per il fieno",
+  "Un cane sull'autobus",
+  "Una parola con la lettera č",
+  "Un cartello giallo di un sentiero",
+  "Un balcone pieno di fiori",
+  "Una fontana dove si beve",
+  "Una fetta di potica",
+  "Un autista che saluta",
+  "Una barca di legno",
+  "Un gatto alla finestra",
+  "Un nome di paese che non sai leggere"
+ ]
+}

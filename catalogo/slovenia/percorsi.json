@@ -1,0 +1,841 @@
+{
+ "format": 2,
+ "routes": [
+  {
+   "id": "si-lubiana-e-bled",
+   "name": "Lubiana, Bled e Škofja Loka, senza auto",
+   "text": "Tre notti a Lubiana, sempre nello stesso letto, vicino al fiume. In bus si va a Bled, per il giro del lago e il castello sulla roccia, e a Škofja Loka, una città medievale a mezz'ora. Va bene tutto l'anno: le visite che contano sono aperte anche d'inverno, quando fa freddo, c'è spesso nebbia e alle quattro e mezza è già buio. La gola di Vintgar, invece, d'inverno è chiusa e non è in programma.",
+   "photo": "lago-bled",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "TRS",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima: i letti vengono da listini e guide, e cambiano molto con le date. A luglio, ad agosto e a dicembre Lubiana costa di più. Nel conto ci sono i due castelli e il museo di Škofja Loka.",
+   "days": [
+    {
+     "title": "Arrivo e prima sera ai tre ponti",
+     "art": "ponti",
+     "base": "ljubljana",
+     "kind": "arrival",
+     "plan_b": "Se il volo tarda si prende la corsa dopo: si scrive subito alla compagnia. I tre ponti sono aperti sempre, anche domattina.",
+     "stops": [
+      {
+       "link": "si-bus-trieste-lubiana",
+       "at": "14:30"
+      },
+      {
+       "block": "si-tromostovje",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Bled, il lago e il castello sulla roccia",
+     "art": "lago",
+     "base": "ljubljana",
+     "swappable": [],
+     "plan_b": "Con la pioggia si resta più a lungo nel castello, che ha il museo e la stamperia al coperto, e si fa solo un pezzo di riva. Con neve e ghiaccio si cammina dal lato del paese. Da aprile a ottobre, chi ama le gole può scambiare il castello con Vintgar: serve il biglietto con l'ora.",
+     "stops": [
+      {
+       "link": "si-bus-bled",
+       "at": "08:55"
+      },
+      {
+       "block": "si-castello-bled",
+       "at": "10:45"
+      },
+      {
+       "block": "si-lago-bled",
+       "at": "12:45"
+      },
+      {
+       "link": "si-bus-bled",
+       "at": "16:00",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Škofja Loka e il castello di Lubiana",
+     "art": "loka",
+     "base": "ljubljana",
+     "plan_b": "Da ottobre a maggio il museo di Škofja Loka il lunedì è chiuso: si scambia questo giorno con quello di Bled. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
+     "stops": [
+      {
+       "link": "si-bus-loka",
+       "at": "09:20"
+      },
+      {
+       "block": "si-skofja-loka",
+       "at": "10:00"
+      },
+      {
+       "block": "si-castello-loka",
+       "at": "11:15"
+      },
+      {
+       "link": "si-bus-loka",
+       "at": "13:30",
+       "back": true
+      },
+      {
+       "block": "si-castello-lubiana",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "Mercato, draghi e il volo",
+     "art": "drago",
+     "base": null,
+     "kind": "departure",
+     "plan_b": "La domenica e nei giorni di festa il mercato è chiuso: si cammina sotto i portici di Plečnik lungo il fiume e nel parco Tivoli. Se il volo è presto, il mercato si vede un altro giorno.",
+     "stops": [
+      {
+       "block": "si-mercato",
+       "at": "09:00"
+      },
+      {
+       "block": "si-ponte-draghi",
+       "at": "10:15"
+      },
+      {
+       "link": "si-bus-trieste-lubiana",
+       "at": "12:30",
+       "back": true
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "aeroporto-lubiana",
+     "text": "Si arriva e si riparte dall'aeroporto di Lubiana, con un volo che fa scalo: il centro è a mezz'ora o un'ora di bus.",
+     "replace": [
+      1,
+      4
+     ],
+     "airport": "LJU",
+     "airport_out": "LJU",
+     "days": [
+      {
+       "title": "Arrivo e prima sera ai tre ponti",
+       "art": "ponti",
+       "base": "ljubljana",
+       "kind": "arrival",
+       "plan_b": "Se il volo tarda c'è un'altra corsa, e la sera una navetta prenotata o un taxi. I tre ponti sono aperti sempre, anche domattina.",
+       "stops": [
+        {
+         "link": "si-bus-aeroporto-lubiana",
+         "at": "15:00"
+        },
+        {
+         "block": "si-tromostovje",
+         "at": "17:30"
+        }
+       ]
+      },
+      {
+       "title": "Bled, il lago e il castello sulla roccia",
+       "art": "lago",
+       "base": "ljubljana",
+       "swappable": [],
+       "plan_b": "Con la pioggia si resta più a lungo nel castello, che ha il museo e la stamperia al coperto, e si fa solo un pezzo di riva. Con neve e ghiaccio si cammina dal lato del paese. Da aprile a ottobre, chi ama le gole può scambiare il castello con Vintgar: serve il biglietto con l'ora.",
+       "stops": [
+        {
+         "link": "si-bus-bled",
+         "at": "08:55"
+        },
+        {
+         "block": "si-castello-bled",
+         "at": "10:45"
+        },
+        {
+         "block": "si-lago-bled",
+         "at": "12:45"
+        },
+        {
+         "link": "si-bus-bled",
+         "at": "16:00",
+         "back": true
+        }
+       ]
+      },
+      {
+       "title": "Škofja Loka e il castello di Lubiana",
+       "art": "loka",
+       "base": "ljubljana",
+       "plan_b": "Da ottobre a maggio il museo di Škofja Loka il lunedì è chiuso: si scambia questo giorno con quello di Bled. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
+       "stops": [
+        {
+         "link": "si-bus-loka",
+         "at": "09:20"
+        },
+        {
+         "block": "si-skofja-loka",
+         "at": "10:00"
+        },
+        {
+         "block": "si-castello-loka",
+         "at": "11:15"
+        },
+        {
+         "link": "si-bus-loka",
+         "at": "13:30",
+         "back": true
+        },
+        {
+         "block": "si-castello-lubiana",
+         "at": "15:30"
+        }
+       ]
+      },
+      {
+       "title": "Mercato, draghi e il volo",
+       "art": "drago",
+       "base": null,
+       "kind": "departure",
+       "plan_b": "La domenica e nei giorni di festa il mercato è chiuso: si cammina sotto i portici di Plečnik lungo il fiume e nel parco Tivoli. Se il volo è presto, il mercato si vede un altro giorno.",
+       "stops": [
+        {
+         "block": "si-mercato",
+         "at": "09:00"
+        },
+        {
+         "block": "si-ponte-draghi",
+         "at": "10:15"
+        },
+        {
+         "link": "si-bus-aeroporto-lubiana",
+         "at": "12:30",
+         "back": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "si-bohinj-a-piedi",
+   "name": "Lubiana e il lago di Bohinj, a piedi e in bus",
+   "text": "Quattro notti sul lago di Bohinj, dentro il parco del Triglav, tra due a Lubiana. Si cammina ogni giorno, sempre partendo a piedi o in bus: la cascata Savica dopo il battello, la gola della Mostnica, la gola di Vintgar con Bled, e una vera salita a Vogar, il balcone sul lago. Da aprile a ottobre: d'inverno la gola e il battello sono chiusi. La funivia del Vogel non serve, perché resta ferma per mesi.",
+   "photo": "lago-bohinj",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "difficulty": 3,
+   "wild": 4,
+   "vehicle": "public",
+   "airport": "TRS",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima. Si dorme a Bohinj e non a Bled, dove d'estate le stanze costano di più. A luglio e agosto tutto il lago è pieno: si prenota presto.",
+   "climate": {
+    "base": "bohinj",
+    "tmax_c": [
+     3,
+     6,
+     10,
+     14,
+     20,
+     23,
+     26,
+     25,
+     20,
+     15,
+     8,
+     3
+    ],
+    "tmin_c": [
+     -6,
+     -5,
+     -2,
+     2,
+     7,
+     10,
+     12,
+     12,
+     9,
+     5,
+     0,
+     -4
+    ],
+    "years": "1981–2010, stazione di Bohinjska Češnjica",
+    "sources": [
+     "https://meteo.arso.gov.si/uploads/probase/www/climate/table/sl/by_location/statistike_1950_2020/normale-482-Bohinjska_Cesnjica.html"
+    ],
+    "checked_at": "2026-12-26"
+   },
+   "days": [
+    {
+     "title": "Arrivo e prima sera ai tre ponti",
+     "art": "ponti",
+     "base": "ljubljana",
+     "kind": "arrival",
+     "plan_b": "Se il volo tarda si prende la corsa dopo: si scrive subito alla compagnia. I tre ponti sono aperti sempre, anche domattina.",
+     "stops": [
+      {
+       "link": "si-bus-trieste-lubiana",
+       "at": "14:30"
+      },
+      {
+       "block": "si-tromostovje",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Il castello, il mercato e il bus per il lago",
+     "art": "castello",
+     "base": "bohinj",
+     "kind": "transfer",
+     "plan_b": "La domenica il mercato è chiuso: si resta di più al castello o si cammina lungo il fiume. Se si perde il bus, ce n'è un altro circa un'ora dopo.",
+     "stops": [
+      {
+       "block": "si-castello-lubiana",
+       "at": "09:30"
+      },
+      {
+       "block": "si-mercato",
+       "at": "11:30"
+      },
+      {
+       "link": "si-bus-bohinj",
+       "at": "13:55"
+      }
+     ]
+    },
+    {
+     "title": "In battello alla cascata Savica",
+     "art": "cascata",
+     "base": "bohinj",
+     "over_limit": "È una giornata di cammino, anche se facile: circa nove chilometri in tutto, con molti gradini alla fine, e una lunga sosta in mezzo. Chi è stanco si ferma sulla riva di Ukanc e torna con il battello prima.",
+     "swappable": [],
+     "plan_b": "Con la pioggia forte la cascata chiude e il battello può fermarsi: si scambia questo giorno con un altro. Con la pioggia leggera si va lo stesso, in bus fino a Ukanc. D'estate un bus arriva fino all'ingresso della cascata: chi vuole camminare meno lo cerca su arriva.si.",
+     "stops": [
+      {
+       "link": "si-battello-bohinj",
+       "at": "10:50"
+      },
+      {
+       "block": "si-savica",
+       "at": "11:30"
+      },
+      {
+       "link": "si-battello-bohinj",
+       "at": "15:30",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "A piedi a Vogar, poi la riva",
+     "art": "conca",
+     "base": "bohinj",
+     "swappable": [],
+     "plan_b": "Con pioggia o temporali non si sale: si resta sulla riva, o si va nella gola della Mostnica se piove poco. Da maggio a metà settembre, chi preferisce la funivia può salire al Vogel: prima si controlla che sia aperta.",
+     "stops": [
+      {
+       "block": "si-vogar",
+       "at": "09:00"
+      },
+      {
+       "block": "si-lago-bohinj",
+       "at": "16:00"
+      }
+     ]
+    },
+    {
+     "title": "La gola di Vintgar e il lago di Bled",
+     "art": "gola",
+     "base": "bohinj",
+     "swappable": [],
+     "plan_b": "Con molta pioggia la gola può chiudere: si resta a Bled e si visita il castello, al coperto. All'inizio di aprile la gola può essere ancora chiusa: si fa il giro del lago e si sale al castello o, con il sole, a Mala Osojnica. Tra la gola e il lago si pranza a Bled.",
+     "stops": [
+      {
+       "link": "si-bus-bohinj-bled",
+       "at": "08:48"
+      },
+      {
+       "block": "si-vintgar",
+       "at": "10:15"
+      },
+      {
+       "block": "si-lago-bled",
+       "at": "14:00"
+      },
+      {
+       "link": "si-bus-bohinj-bled",
+       "at": "17:18",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "La gola della Mostnica, poi Lubiana",
+     "art": "gola",
+     "base": "ljubljana",
+     "kind": "transfer",
+     "keep": "È la notte di sicurezza prima del volo: da Bohinj all'aeroporto, nello stesso giorno, è troppo lungo.",
+     "plan_b": "Se le rocce sono bagnate si sale ai prati di Voje dalla strada, senza entrare nella gola. Le valigie restano dove si è dormito e si riprendono prima del bus. Se il bus è pieno o in ritardo, il prossimo passa circa un'ora dopo.",
+     "stops": [
+      {
+       "block": "si-mostnica",
+       "at": "09:00"
+      },
+      {
+       "link": "si-bus-bohinj",
+       "at": "14:48",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "I draghi, il parco Tivoli e il volo",
+     "art": "drago",
+     "base": null,
+     "kind": "departure",
+     "plan_b": "Con la pioggia si resta nella città vecchia, sotto i portici del mercato. Se il volo è presto, il ponte si vede la sera prima.",
+     "stops": [
+      {
+       "block": "si-ponte-draghi",
+       "at": "09:00"
+      },
+      {
+       "block": "si-tivoli",
+       "at": "10:00"
+      },
+      {
+       "link": "si-bus-trieste-lubiana",
+       "at": "12:30",
+       "back": true
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "aeroporto-lubiana",
+     "text": "Si arriva e si riparte dall'aeroporto di Lubiana, con un volo che fa scalo: il centro è a mezz'ora o un'ora di bus.",
+     "replace": [
+      1,
+      7
+     ],
+     "airport": "LJU",
+     "airport_out": "LJU",
+     "days": [
+      {
+       "title": "Arrivo e prima sera ai tre ponti",
+       "art": "ponti",
+       "base": "ljubljana",
+       "kind": "arrival",
+       "plan_b": "Se il volo tarda c'è un'altra corsa, e la sera una navetta prenotata o un taxi. I tre ponti sono aperti sempre, anche domattina.",
+       "stops": [
+        {
+         "link": "si-bus-aeroporto-lubiana",
+         "at": "15:00"
+        },
+        {
+         "block": "si-tromostovje",
+         "at": "17:30"
+        }
+       ]
+      },
+      {
+       "title": "Il castello, il mercato e il bus per il lago",
+       "art": "castello",
+       "base": "bohinj",
+       "kind": "transfer",
+       "plan_b": "La domenica il mercato è chiuso: si resta di più al castello o si cammina lungo il fiume. Se si perde il bus, ce n'è un altro circa un'ora dopo.",
+       "stops": [
+        {
+         "block": "si-castello-lubiana",
+         "at": "09:30"
+        },
+        {
+         "block": "si-mercato",
+         "at": "11:30"
+        },
+        {
+         "link": "si-bus-bohinj",
+         "at": "13:55"
+        }
+       ]
+      },
+      {
+       "title": "In battello alla cascata Savica",
+       "art": "cascata",
+       "base": "bohinj",
+       "over_limit": "È una giornata di cammino, anche se facile: circa nove chilometri in tutto, con molti gradini alla fine, e una lunga sosta in mezzo. Chi è stanco si ferma sulla riva di Ukanc e torna con il battello prima.",
+       "swappable": [],
+       "plan_b": "Con la pioggia forte la cascata chiude e il battello può fermarsi: si scambia questo giorno con un altro. Con la pioggia leggera si va lo stesso, in bus fino a Ukanc. D'estate un bus arriva fino all'ingresso della cascata: chi vuole camminare meno lo cerca su arriva.si.",
+       "stops": [
+        {
+         "link": "si-battello-bohinj",
+         "at": "10:50"
+        },
+        {
+         "block": "si-savica",
+         "at": "11:30"
+        },
+        {
+         "link": "si-battello-bohinj",
+         "at": "15:30",
+         "back": true
+        }
+       ]
+      },
+      {
+       "title": "A piedi a Vogar, poi la riva",
+       "art": "conca",
+       "base": "bohinj",
+       "swappable": [],
+       "plan_b": "Con pioggia o temporali non si sale: si resta sulla riva, o si va nella gola della Mostnica se piove poco. Da maggio a metà settembre, chi preferisce la funivia può salire al Vogel: prima si controlla che sia aperta.",
+       "stops": [
+        {
+         "block": "si-vogar",
+         "at": "09:00"
+        },
+        {
+         "block": "si-lago-bohinj",
+         "at": "16:00"
+        }
+       ]
+      },
+      {
+       "title": "La gola di Vintgar e il lago di Bled",
+       "art": "gola",
+       "base": "bohinj",
+       "swappable": [],
+       "plan_b": "Con molta pioggia la gola può chiudere: si resta a Bled e si visita il castello, al coperto. All'inizio di aprile la gola può essere ancora chiusa: si fa il giro del lago e si sale al castello o, con il sole, a Mala Osojnica. Tra la gola e il lago si pranza a Bled.",
+       "stops": [
+        {
+         "link": "si-bus-bohinj-bled",
+         "at": "08:48"
+        },
+        {
+         "block": "si-vintgar",
+         "at": "10:15"
+        },
+        {
+         "block": "si-lago-bled",
+         "at": "14:00"
+        },
+        {
+         "link": "si-bus-bohinj-bled",
+         "at": "17:18",
+         "back": true
+        }
+       ]
+      },
+      {
+       "title": "La gola della Mostnica, poi Lubiana",
+       "art": "gola",
+       "base": "ljubljana",
+       "kind": "transfer",
+       "keep": "È la notte di sicurezza prima del volo: da Bohinj all'aeroporto, nello stesso giorno, è troppo lungo.",
+       "plan_b": "Se le rocce sono bagnate si sale ai prati di Voje dalla strada, senza entrare nella gola. Le valigie restano dove si è dormito e si riprendono prima del bus. Se il bus è pieno o in ritardo, il prossimo passa circa un'ora dopo.",
+       "stops": [
+        {
+         "block": "si-mostnica",
+         "at": "09:00"
+        },
+        {
+         "link": "si-bus-bohinj",
+         "at": "14:48",
+         "back": true
+        }
+       ]
+      },
+      {
+       "title": "I draghi, il parco Tivoli e il volo",
+       "art": "drago",
+       "base": null,
+       "kind": "departure",
+       "plan_b": "Con la pioggia si resta nella città vecchia, sotto i portici del mercato. Se il volo è presto, il ponte si vede la sera prima.",
+       "stops": [
+        {
+         "block": "si-ponte-draghi",
+         "at": "09:00"
+        },
+        {
+         "block": "si-tivoli",
+         "at": "10:00"
+        },
+        {
+         "link": "si-bus-aeroporto-lubiana",
+         "at": "12:30",
+         "back": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "si-monti-grotte-e-mare",
+   "name": "Lubiana, Bohinj e Pirano, dai monti al mare",
+   "text": "Tutta la Slovenia dell'ovest in dieci giorni, solo con i bus: tre notti a Lubiana, con la montagna di casa e le grotte di Postumia, quattro sul lago di Bohinj, due a Pirano, città veneziana sul mare. Si cammina molto, con due salite vere, Šmarna gora e la Šija sopra la funivia del Vogel, che però è aperta solo in certi mesi. Si riparte da Pirano, passando per Trieste: la domenica il bus non c'è.",
+   "photo": "piran",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "difficulty": 3,
+   "wild": 3,
+   "vehicle": "public",
+   "airport": "TRS",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima. Pesano le grotte di Postumia e la funivia del Vogel, circa 35 € ciascuna. A luglio e agosto i letti di Pirano e di Lubiana costano di più.",
+   "days": [
+    {
+     "title": "Arrivo e prima sera ai tre ponti",
+     "art": "ponti",
+     "base": "ljubljana",
+     "kind": "arrival",
+     "plan_b": "Se il volo tarda si prende la corsa dopo: si scrive subito alla compagnia. I tre ponti sono aperti sempre, anche domattina.",
+     "stops": [
+      {
+       "link": "si-bus-trieste-lubiana",
+       "at": "14:30"
+      },
+      {
+       "block": "si-tromostovje",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Šmarna gora e il castello",
+     "art": "colle",
+     "base": "ljubljana",
+     "plan_b": "Con la pioggia non si sale: si va al mercato e nella città vecchia, e il castello è al coperto. Con il cielo che si apre, Šmarna gora si può fare anche la mattina del giorno dopo, prima delle grotte.",
+     "stops": [
+      {
+       "link": "si-bus-smarna",
+       "at": "08:45"
+      },
+      {
+       "block": "si-smarna-gora",
+       "at": "09:30"
+      },
+      {
+       "link": "si-bus-smarna",
+       "at": "12:15",
+       "back": true
+      },
+      {
+       "block": "si-castello-lubiana",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "Le grotte di Postumia, in treno sottoterra",
+     "art": "grotta",
+     "base": "ljubljana",
+     "swappable": [],
+     "plan_b": "È il giorno giusto per la pioggia: sotto terra il tempo non cambia mai. Se i biglietti delle 12 sono finiti si sceglie un'altra ora. Il sabato i bus sono pochi: si guarda anche il treno.",
+     "stops": [
+      {
+       "link": "si-bus-postojna",
+       "at": "10:00"
+      },
+      {
+       "block": "si-postojna",
+       "at": "12:00"
+      },
+      {
+       "link": "si-bus-postojna",
+       "at": "14:30",
+       "back": true
+      },
+      {
+       "block": "si-ponte-draghi",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Il bus per il lago e la gola della Mostnica",
+     "art": "gola",
+     "base": "bohinj",
+     "kind": "transfer",
+     "plan_b": "Se piove si resta sulla riva, vicino alla chiesa di San Giovanni, e la gola si fa un'altra mattina. Se si perde il bus, ce n'è un altro circa un'ora dopo.",
+     "stops": [
+      {
+       "link": "si-bus-bohinj",
+       "at": "08:55"
+      },
+      {
+       "block": "si-mostnica",
+       "at": "13:00"
+      }
+     ]
+    },
+    {
+     "title": "In battello alla cascata Savica",
+     "art": "cascata",
+     "base": "bohinj",
+     "over_limit": "È una giornata di cammino, anche se facile: circa nove chilometri in tutto, con molti gradini alla fine, e una lunga sosta in mezzo. Chi è stanco si ferma sulla riva di Ukanc e torna con il battello prima.",
+     "swappable": [],
+     "plan_b": "Con la pioggia forte la cascata chiude e il battello può fermarsi: si scambia questo giorno con un altro. Con la pioggia leggera si va lo stesso, in bus fino a Ukanc. D'estate un bus arriva fino all'ingresso della cascata: chi vuole camminare meno lo cerca su arriva.si.",
+     "stops": [
+      {
+       "link": "si-battello-bohinj",
+       "at": "10:50"
+      },
+      {
+       "block": "si-savica",
+       "at": "11:30"
+      },
+      {
+       "link": "si-battello-bohinj",
+       "at": "15:30",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Il Vogel, sopra il lago",
+     "art": "funivia",
+     "base": "bohinj",
+     "swappable": [],
+     "plan_b": "Se la funivia è ferma, o in alto ci sono nuvole, si sale a piedi a Vogar da Stara Fužina; con la pioggia si resta sulla riva. Il giorno si sceglie guardando il cielo: si può scambiare con quello di Bled.",
+     "stops": [
+      {
+       "link": "si-bus-vogel",
+       "at": "08:54"
+      },
+      {
+       "block": "si-vogel",
+       "at": "09:15"
+      },
+      {
+       "link": "si-bus-vogel",
+       "at": "13:40",
+       "back": true
+      },
+      {
+       "block": "si-lago-bohinj",
+       "at": "16:00"
+      }
+     ]
+    },
+    {
+     "title": "La gola di Vintgar e il lago di Bled",
+     "art": "gola",
+     "base": "bohinj",
+     "swappable": [],
+     "plan_b": "Con molta pioggia la gola può chiudere: si resta a Bled e si visita il castello, al coperto. All'inizio di aprile la gola può essere ancora chiusa: si fa il giro del lago e si sale al castello o, con il sole, a Mala Osojnica. Tra la gola e il lago si pranza a Bled.",
+     "stops": [
+      {
+       "link": "si-bus-bohinj-bled",
+       "at": "08:48"
+      },
+      {
+       "block": "si-vintgar",
+       "at": "10:15"
+      },
+      {
+       "block": "si-lago-bled",
+       "at": "14:00"
+      },
+      {
+       "link": "si-bus-bohinj-bled",
+       "at": "17:18",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Dai monti al mare",
+     "art": "pirano",
+     "base": "piran",
+     "kind": "transfer",
+     "plan_b": "Tra i due bus si pranza a Lubiana, vicino alla stazione. Se la corsa diretta per Pirano non c'è, si va a Koper e lì si cambia. La sera la piazza è aperta sempre.",
+     "stops": [
+      {
+       "link": "si-bus-bohinj",
+       "at": "08:48",
+       "back": true
+      },
+      {
+       "link": "si-bus-pirano",
+       "at": "14:10"
+      },
+      {
+       "block": "si-piran",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Le falesie di Strugnano e le mura",
+     "art": "falesia",
+     "base": "piran",
+     "plan_b": "Con vento forte o pioggia non si va sulla falesia: si resta a Pirano, tra le calli, e le mura si vedono quando smette. Nel fine settimana il bus di ritorno passa alle 13:03 e alle 14:08.",
+     "stops": [
+      {
+       "link": "si-bus-strugnano",
+       "at": "09:00"
+      },
+      {
+       "block": "si-strunjan",
+       "at": "09:30"
+      },
+      {
+       "link": "si-bus-strugnano",
+       "at": "13:34",
+       "back": true
+      },
+      {
+       "block": "si-mura-piran",
+       "at": "16:30"
+      }
+     ]
+    },
+    {
+     "title": "Da Pirano a Trieste, poi il volo",
+     "art": "pirano",
+     "base": null,
+     "kind": "departure",
+     "plan_b": "La domenica e nelle feste italiane il bus da Koper a Trieste non va: si prenota una navetta diretta per l'aeroporto, per esempio con GoOpti. Con un volo presto si va a Trieste la sera prima.",
+     "stops": [
+      {
+       "link": "si-pirano-aeroporto",
+       "at": "09:30"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
