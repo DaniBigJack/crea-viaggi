@@ -4,7 +4,7 @@
   {
    "id": "ro-brasov-e-castelli",
    "name": "Brașov e i due castelli, senza auto",
-   "text": "Quattro notti a Brașov, sempre nello stesso letto, tra la piazza, la Chiesa Nera e le mura. In bus si va a Bran, il castello che tutti chiamano di Dracula, e in treno a Peleș, quello del re. Va bene tutto l'anno, anche con la neve: le visite sono quasi tutte al coperto o in città. In novembre Peleș di solito è chiuso, e si visita il suo fratello piccolo. Il lunedì e il martedì è sempre chiuso.",
+   "text": "Quattro notti a Brașov, sempre nello stesso letto, tra la piazza, la Chiesa Nera e le mura. In bus si va a Bran, il castello che tutti chiamano di Dracula, e in treno a Sinaia, dal re. Va bene tutto l'anno, anche con la neve: le visite sono quasi tutte al coperto o in città. In novembre il grande Peleș di solito è chiuso, e si visita Pelișor, il piccolo. Il lunedì e il martedì sono chiusi tutti e due.",
    "photo": "piata-sfatului",
    "months": [
     1,
@@ -74,10 +74,10 @@
      ]
     },
     {
-     "title": "In treno a Peleș, il castello del re",
+     "title": "In treno a Sinaia, i castelli del re",
      "art": "peles",
      "base": "brasov",
-     "plan_b": "Il lunedì e il martedì Peleș e Pelișor sono chiusi: si scambia questo giorno con un altro. In novembre si visita Pelișor. Se i treni sono fermi per la neve si resta a Brașov: la funivia, il museo di storia o la sinagoga.",
+     "plan_b": "Il lunedì e il martedì Peleș e Pelișor sono chiusi: si scambia questo giorno con un altro. In novembre di solito Peleș è chiuso e si visita Pelișor. Se i treni sono fermi per la neve si resta a Brașov: la funivia, il museo di storia o la sinagoga.",
      "stops": [
       {
        "link": "ro-treno-sinaia",
@@ -85,15 +85,19 @@
       },
       {
        "block": "ro-peles",
-       "at": "11:00"
+       "at": "10:45"
+      },
+      {
+       "block": "ro-pelisor",
+       "at": "12:30"
       },
       {
        "block": "ro-monastero-sinaia",
-       "at": "13:30"
+       "at": "14:00"
       },
       {
        "link": "ro-treno-sinaia",
-       "at": "15:00",
+       "at": "15:15",
        "back": true
       }
      ]
@@ -195,10 +199,10 @@
        ]
       },
       {
-       "title": "In treno a Peleș, il castello del re",
+       "title": "In treno a Sinaia, i castelli del re",
        "art": "peles",
        "base": "brasov",
-       "plan_b": "Il lunedì e il martedì Peleș e Pelișor sono chiusi: si scambia questo giorno con un altro. In novembre si visita Pelișor. Se i treni sono fermi per la neve si resta a Brașov: la funivia, il museo di storia o la sinagoga.",
+       "plan_b": "Il lunedì e il martedì Peleș e Pelișor sono chiusi: si scambia questo giorno con un altro. In novembre di solito Peleș è chiuso e si visita Pelișor. Se i treni sono fermi per la neve si resta a Brașov: la funivia, il museo di storia o la sinagoga.",
        "stops": [
         {
          "link": "ro-treno-sinaia",
@@ -206,15 +210,19 @@
         },
         {
          "block": "ro-peles",
-         "at": "11:00"
+         "at": "10:45"
+        },
+        {
+         "block": "ro-pelisor",
+         "at": "12:30"
         },
         {
          "block": "ro-monastero-sinaia",
-         "at": "13:30"
+         "at": "14:00"
         },
         {
          "link": "ro-treno-sinaia",
-         "at": "15:00",
+         "at": "15:15",
          "back": true
         }
        ]

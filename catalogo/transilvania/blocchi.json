@@ -463,7 +463,7 @@
    "cost_note": "100 lei, piano terra e primo piano. Studenti 25 lei. È lo stesso prezzo sul sito del museo e nelle guide.",
    "optional": true,
    "weather": false,
-   "alternative": "In novembre di solito Peleș chiude per un mese di pulizie: nel 2026 dal 2 novembre al 1° dicembre. Allora si guarda da fuori e si entra a Pelișor, il castello piccolo a pochi minuti a piedi: 30 lei. Nel 2026 anche Pelișor è stato chiuso, ma fino al 3 novembre: prima di partire si guarda peles.ro.",
+   "alternative": "In novembre di solito Peleș chiude per un mese di pulizie: nel 2026 dal 2 novembre al 1° dicembre. Allora si guarda da fuori e si entra solo a Pelișor, il castello piccolo a pochi minuti a piedi. Nel 2026 anche Pelișor è stato chiuso, ma fino al 3 novembre: prima di partire si guarda peles.ro.",
    "open": [
     "10:00",
     "15:30"
@@ -716,8 +716,8 @@
    "duration_h": 1,
    "difficulty": 2,
    "wild": 1,
-   "cost_eur": 1.9,
-   "cost_note": "10 lei. Le guide non dicono tutte la stessa cosa: tra chiesa e torre si può arrivare a 15.",
+   "cost_eur": 2.8,
+   "cost_note": "15 lei per la chiesa e la torre insieme, 10 per una sola delle due, secondo una guida. Studenti e pensionati 5.",
    "optional": false,
    "weather": false,
    "open": [
@@ -735,6 +735,7 @@
     "https://en.wikipedia.org/wiki/Sibiu_Lutheran_Cathedral",
     "https://www.sibiu-turism.ro/Ce-vizitam-Destinatii-Orase-istorice-Sibiu-Puncte-de-atractie-Turnul-Bisericii-Evanghelice.aspx",
     "https://our-story.ro/obiective-turistice-sibiu/",
+    "https://travelreview.ro/atractii-turistice-sibiu/",
     "https://sibiunews.net/senzational-in-noaptea-muzeelor-locul-secret-din-sibiu-care-isi-deschide-portile-la-miezul-noptii-turnul-catedralei-evanghelice-se-vede-in-premiera-sub-clar-de-luna/"
    ],
    "checked_at": "2026-12-26"
@@ -869,7 +870,7 @@
     "2026-12-31/2027-01-01"
    ],
    "car_free": true,
-   "warning": "Dal 26 ottobre apre alle 8 (ingresso 1) o alle 9 (ingresso 2) e chiude alle 17; ultimo biglietto alle 16:45. Ci si arriva con il bus 13 dalla stazione, circa 18 minuti, uno ogni 20-30 minuti: l'ora del ritorno si guarda prima su tursib.ro. Con molta neve i viali laterali possono essere difficili.",
+   "warning": "Dal 26 ottobre apre alle 8 (ingresso 1) o alle 9 (ingresso 2) e chiude alle 17; ultimo biglietto alle 16 o alle 16:45, secondo le pagine. Ci si arriva con il bus 13 dalla stazione, circa 18 minuti, uno ogni 20-30 minuti: l'ora del ritorno si guarda prima su tursib.ro. Con molta neve i viali laterali possono essere difficili.",
    "text": "Nel bosco di Dumbrava, a sud della città, sono stati rimontati mulini a vento e ad acqua, botteghe, fattorie e una chiesa di legno, arrivati da tutta la Romania. Il museo parla di oltre 400 edifici su 96 ettari, intorno a un lago, con dieci chilometri di viali: se ne sceglie un pezzo. Si sceglie prima che cosa vedere, i mulini o la chiesa, e il resto si lascia.",
    "photo": "astra",
    "art": "astra",
