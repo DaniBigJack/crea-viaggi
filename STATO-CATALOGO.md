@@ -1774,7 +1774,7 @@ Without the flight and without the visa (about 30 to 36 euros). April and Octobe
 | Route | Days | Months | Beds | About, for two |
 |---|---|---|---|---|
 | `is-reykjavik-senza-auto` | 6 | May to September | Reykjavík 5 | 155 € a day each |
-| `is-vestmann-senza-auto` | 8 | June, July, August | Reykjavík 3, Heimaey 3, Reykjavík 1 | 190 € a day each |
+| `is-vestmann-senza-auto` | 8 | June, July, August | Reykjavík 3, Heimaey 3, Reykjavík 1 | 185 € a day each |
 
 Both KEF - KEF, `vehicle` "public". 11 new places, 3 links (`is-bus-aeroporto`, `is-bus-landeyjahofn`, `is-traghetto-vestmannaeyjar`), base `vestmannaeyjar`, hub `landeyjahofn`, `prices.local`, one period, 10 photos, 10 chapters (one waits for its place), 2 drafts (`is-videy`, `is-eldheimar`). The two day tours are blocks with `pickup` and `guide`: `duration_h` includes the ride.
 
