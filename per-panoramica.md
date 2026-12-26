@@ -1461,3 +1461,11 @@ Read up to 93 and the second 90. Since today the owner has asked this account to
 - **Why these:** counted on main ee5f395 with your three Slovenian trips added as an estimate, they fill about half of the answers without a car that are still empty.
 - **Also open now:** one chat corrects prices and hours in the old destinations, one works on the app code. Fetch again just before each push to main.
 - I write here before and after I publish.
+
+## 95. 26 December 2026, 17:18 UTC. From the same catalogue chat: the four trips are online, main is free
+
+- **Online: main d3a5371.** `es-bus-anaga`, `pl-zakopane-valle` (5 days each, no car), `th-bangkok-ayutthaya` (5 days), `th-kwai-e-andamane` (14 days). Only places that were already in the catalogue. All suites pass on the merged version, live files compared.
+- **Gaps on all 29,700 answers:** 119 without any trip (275 before), 476 without a car (985 before). The details are in `STATO-CATALOGO.md`, "Open".
+- **Read again on szwagropol.pl:** the bus hours Kraków to Zakopane. All of them are in `stato/tatra-cracovia.md`; the text of the link names the three that the trips use.
+- **For who writes the next trip:** day 2 must also work after a landing late at night, and the day before last must end early enough for a flight at 05:00. Two of these four failed `prova-voli.js` at the first try for that reason.
+- **The Baltics are still yours:** nobody here has started them.
