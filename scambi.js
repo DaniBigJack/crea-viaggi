@@ -69,6 +69,9 @@
   // La guida ricalcolata dai tempi, senza le ore scritte nel catalogo: serve a confrontare prima e dopo
   const guida = (route, D, tempi, limiti) => C().guida(conProgramma(route.days.map(d => ({ ...d, drive_h: undefined })), D), route, D, tempi, limiti.local_min);
 
+  // Un luogo della sera: lo dice il nome, o si vede solo con il buio. Il luogo nuovo prende l'ora di quello che esce: a quell'ora deve essere aperto
+  const diSera = b => b.open === 'dark' || SERA.test(piano(b.name)), aperto = (b, at) => !Array.isArray(b.open) || at >= b.open[0] && at <= b.open[1];
+
   // I tratti di un giorno: dal letto di ieri, di tappa in tappa, al letto di stasera
   function tratti(route, i, tempi) {
     const n = z => tempi.points.indexOf(z);
@@ -123,7 +126,7 @@
       const letti = [d.base, route.days[i - 1].base].filter(Boolean), titolo = piano(d.title), senza = senzaMacchina(G[i]), scritte = d.swappable;
       for (const s of d.stops) {
         const via = D.blocks[s.block];
-        if (!s.at || s.at < DALLE || s.at > ALLE || SERA.test(piano(via.name))) continue;
+        if (!s.at || s.at < DALLE || s.at > ALLE || diSera(via)) continue;
         // Restano: le facoltative, la foto di copertina, le cose da prenotare, quelle che i testi nominano, quelle col tempo e quelle del piano B
         if (via.optional || via.photo === route.photo || via.book_ahead || via.guide || via.weather || nominato(route, via)) continue;
         if (scritte ? !scritte.includes(via.id) : servePianoB(d, via)) continue;
@@ -131,7 +134,7 @@
         const diVia = new Set(radici(scheda(via)));
         const delTitolo = scritte ? [] : parlaDi(d.title, via), paroleTitolo = scritte ? [] : radici(d.title).filter(w => diVia.has(w));
         for (const b of Object.values(D.blocks)) {
-          if (dentro.has(b.id) || !letti.includes(b.base) || !adatto(route, r, via, b) || SERA.test(piano(b.name))) continue;
+          if (dentro.has(b.id) || !letti.includes(b.base) || !adatto(route, r, via, b) || diSera(b) || !aperto(b, s.at)) continue;
           if (TEMI[via.category]?.test(titolo) && b.category !== via.category) continue;
           if (delTitolo.some(c => !c.test(scheda(b))) || (senza && !aPiedi(b)) || (d.plan_b && nomina(d.plan_b, b))) continue;
           if (paroleTitolo.length && paroleTitolo.some(w => !radici(scheda(b)).includes(w))) continue;

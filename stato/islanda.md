@@ -88,7 +88,7 @@ The other places stay outside the routes: day 1 must not grow, and days 6 and 10
 
 **Checks on what is in this branch** (24 December 2026, second round): the validator refuses nothing; `prova-valida.ps1` 182 of 182; `prova-componi.js` 56 of 56; `prova-voli.js` 60 of 60; `prova-abbina.js` 22 of 22. `sommario.json` changes: the coordinator runs `build.ps1`. The three trips at 390x844, five screens each, the two changed ones also in September: no errors. Not tested: the online map (no internet in that test) and a real phone.
 
-## Iceland without a car (branch `claude/islanda-senza-auto`, 26 December 2026): two routes, not published
+## Iceland without a car: two routes, online since 26 December 2026
 
 | Route | Days | Months | Beds | About, for two |
 |---|---|---|---|---|
