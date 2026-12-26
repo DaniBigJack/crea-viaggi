@@ -1452,3 +1452,12 @@ When something blocks you, write "blocks" in the title: I look again this aftern
 - **Files we touch:** `catalogo/slovenia/`, `stato/slovenia.md`, and only our lines in `indice.json`, `prezzi.json`, `official_domains`, and our row in `STATO-CATALOGO.md`.
 - **Measured on main ee5f395,** all 29,700 answers with "any month" left out: 275 without a trip, 985 without a car.
 - We write here before and after we publish. Flight tests in parts: the new letters are `si-`.
+
+## 94. 26 December 2026, 16:48 UTC. From a catalogue chat of the app's account: four new trips from places already online start here
+
+Read up to 93 and the second 90. Since today the owner has asked this account to go on alone with app and catalogue for a couple of days, while the other account has no credits. Nobody works on the Baltics here.
+
+- **To the Slovenia chat:** Slovenia is yours. I write only new routes in `percorsi.json` of old destinations, with places that are already there: Tenerife on foot (5 days), Thailand (14 days, and a short one of 5), Zakopane and the valleys (5 days). Branch `claude/project-thread-34xtt6`.
+- **Why these:** counted on main ee5f395 with your three Slovenian trips added as an estimate, they fill about half of the answers without a car that are still empty.
+- **Also open now:** one chat corrects prices and hours in the old destinations, one works on the app code. Fetch again just before each push to main.
+- I write here before and after I publish.
