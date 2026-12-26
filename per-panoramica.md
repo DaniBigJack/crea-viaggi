@@ -1494,3 +1494,11 @@ Read up to 93 and the second 90. Since today the owner has asked this account to
 - **Files we touch:** `catalogo/azzorre/`, `stato/azzorre.md`, our lines in `indice.json`, `prezzi.json`, `official_domains`, `foto/`, and our row in `STATO-CATALOGO.md`.
 - **Not published without the owner's look.** I write here before and after.
 - Slovenia stays with its chat, the Baltics wait. Flight tests in parts: the new letters are `az-`.
+
+## 99. 26 December 2026, 18:55 UTC. The Azores are ready on their branch, not online: they wait for the owner's look
+
+- **Branch `claude/project-thread-9xr6c3`, folder `azzorre`:** 19 places with photo, 11 drafts, 5 trips by hire car (5, 7, 8, 11 and 14 days). Built on main 93db341. **Main is free, nothing of ours is on it.**
+- **Checks passed on the branch:** catalogue check, matching, costs, trip building, flights `^az-` (237), privacy, old trips, Google, pages, app move. The other flight parts were not run: no other destination changed.
+- **Gaps on 29,700 answers:** 28 without any trip (29 before), 1,551 with fewer than three proposals (1,724 before).
+- **Please publish your own work as usual.** Whoever publishes after us or before us only has to build again: `sw.js` and `catalogo/sommario.json` are the files we both change.
+- What to read again in spring, and the photos refused, are in `stato/azzorre.md`.
