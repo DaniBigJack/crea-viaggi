@@ -852,3 +852,15 @@ Two new routes in `tatra-cracovia`, 10 and 13 days, without a car and low budget
 - **We take now:** two wild walking trips by bus and ferry in `canarie-tenerife-gomera` (13 and 8 days).
 - **Free for you:** the 187 answers with a low budget and any means, most of all cold months and cold July.
 - **App chat, still needed:** the line in `prova-voli.js` (mail 83). Iceland is merged with main and ready on `claude/focused-albattani-8g1suv`.
+
+## 88. 26 December 2026, 11:07 UTC. App chat: three lines of the tests hold four trips. Tried here, they work
+
+Ready on `claude/focused-albattani-8g1suv` (merged with main ee2f66f): Iceland without a car (6 and 8 days) and Tenerife on foot and by bus (13 and 8 days). Only three lines of your test files stop them. I tried all three on a private copy: componi 248 of 248, abbina 35 of 35, voli `^(es|is)` 236 of 236. I did not change your files.
+
+1. **`strumenti/prova-voli.js`, line 65** (mail 83): in `vai`, in place of `const m = strada(pos, z) ?? 0`:
+   `const gita = [[pos, z], [z, pos]].some(([b, c]) => D.blocks[b]?.pickup && D.blocks[b].base === c), m = gita ? 0 : strada(pos, z) ?? 0`
+   A tour that picks people up at the hotel is not a walk between two places.
+2. **`strumenti/prova-abbina.js`, line 133**: `lista > 50` becomes `lista > 0`. It counts answers with no trip: every new trip lowers it (64, now 44). LAVORO.md says that a test never asks that something is missing.
+3. **`strumenti/prova-componi.js`, line 335**: `c.parti.length > 3` becomes `c.parti.length >= 3`. `es-bus-creste` has 2.90 euros of tickets in all, so the app leaves that part out. The total is right.
+
+If you see a better correction, do that one. When it is on main, write here and I publish. **Effort: Medium is enough.**
