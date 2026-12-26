@@ -564,6 +564,35 @@
         "https://en.wikipedia.org/wiki/Stokmarknes"
       ],
       "checked_at": "2026-12-24"
+    },
+    {
+      "id": "no-bunes",
+      "destination": "norvegia-nord",
+      "base": "reine",
+      "name": "Spiaggia di Bunes, dal fiordo di Reine",
+      "category": "escursione",
+      "ll": [67.97768, 12.96672],
+      "months": [6, 7, 8, 9],
+      "duration_h": 4,
+      "difficulty": 2,
+      "wild": 4,
+      "cost_eur": 0,
+      "cost_note": "Il sentiero è gratuito. Il prezzo del battello non è stato trovato.",
+      "optional": true,
+      "alternative": "Si resta sul battello e si guarda il fiordo dall'acqua.",
+      "weather": true,
+      "warning": "A Vindstad non ci sono negozi: si porta da mangiare. Sotto l'Helvetestinden cadono sassi. L'ora del battello di ritorno si controlla prima di salire.",
+      "text": "Ci si arriva solo in battello, da Reine a Vindstad. Poi si cammina un'ora: attraverso il villaggio, su per un colle di 80 metri e giù fino alla grande spiaggia aperta sull'oceano, chiusa tra due montagne.",
+      "photo": null,
+      "art": "spiaggia",
+      "walk": {
+        "km": 5.6,
+        "up_m": 80,
+        "hours": 2
+      },
+      "level": "researched",
+      "sources": ["https://visitlofoten.com/en/guide/bunes-beach-hiking-trail-in-lofoten/"],
+      "checked_at": "2026-12-26"
     }
   ]
 }

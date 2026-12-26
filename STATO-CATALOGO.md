@@ -530,6 +530,38 @@ All texts read again (561 lines with 203 numbers, drafts included) and compared 
 
 **Checks, repeated with main `8923db9` merged:** `build.ps1` refuses nothing in the twelve destinations; `prova-componi` alone 166 of 166, `prova-abbina` 27 of 27, `prova-voli` 124 of 124, `prova-costi` 18 of 18, `prova-pagine` 34 of 34, `prova-vecchi` 4 of 4, `prova-google` 34 of 34 (one failed at first: a title was too long, corrected), `prova-trasloco` 27 of 27. Light copies are there for the 23 photos. The 24 trips (each route in each of its months) opened at 390x844 with all days open: no error, nothing wider than the screen, no broken photo; screenshots looked at in a sample of nine. Not seen: online map and weather, closed here. Not run: `prova-valida` (this branch does not change the validator), Windows PowerShell 5.1.
 
+### Without a car, June to September (26 December 2026)
+
+Branch `claude/norvegia-nord-senza-auto`. Three routes `vehicle` "public", 8 new links, hub `finnsnes`, 1 new place (`no-balene-andenes`), 1 new draft, `car_free` on 14 places, 1 new photo.
+
+| Route | Days | Months | From - to |
+|---|---|---|---|
+| `no-lofoten-senza-auto` | 6 | June to September | EVE - EVE |
+| `no-lofoten-autobus` (as far as Reine) | 9 | June to September | EVE - EVE |
+| `no-nord-senza-auto` (Tromso, Andenes, Svolvaer, Reine, Harstad) | 14 | June to August | TOS - EVE |
+
+**Read ride by ride for 2027** in the open journey planner of Entur (`api.entur.io`, generic client name), on weekdays, Saturdays and Sundays of June, July, August and September: lines 300, 741, 742, 743 (Lofoten) and 871, 762B, 754 (Vesteralen), line 200 Harstad - Evenes. Line 300 has the same two rides every day, so the routes stand on it. The summer timetable of lines 742 and 743 runs from 21 June to about the middle of August; before and after there are fewer rides, and on Sundays Henningsvaer has only the 16:20 bus. The warnings say it.
+
+**Read for 2026 only** (summer 2027 not out): boat 2 Tromso - Finnsnes, bus 360 Finnsnes - Gryllefjord ("until further notice", since 2024), ferry 180 Gryllefjord - Andenes. All PDFs of svipper.no. The Senja bus does not run on Saturday (`closed_days` [6]): the app says so, and the `plan_b` goes by boat to Harstad instead.
+
+**Why these times have no `at`:** they change with the weekday. The hours by weekday are in the `text` of the link. Only rides that are the same every day have one (14:00, 11:25 and 09:40 of line 300).
+
+**Uncertain**
+- Price of the single bus tickets (only "from 45 NOK, by zones"), of bus 360 and of the airport bus Harstad - Evenes: left out and said in the route `text`. The seven-day pass is 1,990 NOK (reisnordland.no). With the line-300 days of the 9-day route it covers all but one or two rides.
+- Hours of the airport bus Harstad - Evenes: Avinor gives only 50 minutes, and that it waits for the last late flight. flybussen.no does not open from here. Entur shows only line 200, weekdays. So on Saturday and Sunday the wait at the airport is not known.
+- In Svolvaer the stop has moved to Lofotgata because of road works: it may move back.
+- Climate: as for the other Lofoten routes, the app shows Tromso. **A slip of ours:** the assignment said that archive-api.open-meteo.com is open, and two requests were made before reading line "robots.txt refuses programs" of this file. The numbers were deleted and not used. A 1991-2020 table for Svolvaer exists on climatestotravel.com, not reachable from here.
+
+**The whales of Andenes** (`no-balene-andenes`, whalesafari.no): from 1,690 NOK, 3-4 hours, May to September, fewest sperm whales in July. The hours are only on the booking calendar, so the day has no `at`. Photo by Alain Rieder, https://unsplash.com/photos/vGX9aDYPqXM : the page says "Whale Safari Andenes, Andenes, Norway"; page read with the web reader, picture looked at. The morning after is free on weekdays and is the reserve for bad sea; on Saturday the bus leaves at 08:20 and there is no reserve.
+
+**Drafts, only a photo is missing** (Unsplash searched on 26 December 2026 for Bunes, Bleik and the lighthouse of Andenes: nothing that names them)
+- `no-bunes`: boat Reine - Vindstad (fergeruter.info, June to August 2027: weekdays 10:00, 15:00, 17:30; Saturday only 11:00; Sunday 11:00, 17:30; price not found), then one hour on foot. The link is not written, because it needs the place ready.
+
+**Read and not used, for a route from Bodo:** ferry Bodo - Moskenes (free for people on foot, 3 h 15; hours published only to the middle of May 2027), express boat Svolvaer - Bodo (Mon-Fri 06:00-09:30, Sat 07:55, Sun 12:30; back 18:00, Sun 19:00), Bodo airport 10-15 minutes on foot from the centre. Missing: a photo, a bed price, summer hours of the ferry, and a map outline that goes further south (now it stops at 67.7).
+Coastal ship: southbound from Tromso 23:45 and in Svolvaer 18:30-20:30 the day after (havilavoyages.com); prices not shown. The Arctic Route bus Tromso - Lofoten seems stopped (search result only): not used.
+
+Closed or refused: visitnorway.com (403), torghatten-nord.no and museumnord.no (connection cut), Wikivoyage, Wikipedia and Commons (429, stopped).
+
 ## Format for texts that fit the trip (25 December 2026)
 
 **Format, validator and cases only; no text of a place is written yet.** The app reads all of it since main `86a9cb7`. Rules in `catalogo/FORMATO.md`.
@@ -1415,7 +1447,7 @@ Not in the total: taxis and tuk-tuks agreed on the spot, the metro or taxi to th
 **Second check with fresh eyes, 25 December 2026.** The sources were opened again, not the notes.
 
 *Corrected*
-- **Trains.** seat61 now also gives the timetable from 15 March 2027. Two things would have stopped people: the 12:16 train from Ayutthaya to Phitsanulok **no longer exists** after that date, and **Thonburi station closes**, so the trains for Kanchanaburi start from Bang Sue. Rides now give both timetables, and the routes use the earlier hour. To Sukhothai people take train 7 in the morning (8:23, then 7:56). In `th-grande-nord` Si Sanphet moved to the afternoon of day 3, and day 4 is only the journey.
+- **Trains.** seat61 now also gives the timetable from 15 March 2027. Two things would have stopped people: the 12:16 train from Ayutthaya to Phitsanulok **no longer exists** after that date, and **Thonburi station closes**, so the trains for Kanchanaburi start from Bang Sue. Rides now give both timetables, and the routes use the earlier hour. (Since 26 December 2026 the routes have both hours: see the last section.) To Sukhothai people take train 7 in the morning (8:23, then 7:56). In `th-grande-nord` Si Sanphet moved to the afternoon of day 3, and day 4 is only the journey.
 - **Stations of Bangkok.** From Hua Lamphong to the new station it takes about 50 minutes, not half an hour. Thonburi is 9 minutes on foot from the metro.
 - **When tickets open:** six months before for the night trains, 30 days for Hua Hin and Phitsanulok (`book_opens_days`).
 - **Van to Ko Lanta.** The text said that people stay in the van on the ferry. Wrong: they get out, buy a ticket of 23 baht and walk on. To the night train in Surat Thani: van from Krabi at 12:00 or 13:30, not 15:00.
@@ -1587,3 +1619,28 @@ From a check of the app chat (mailbox 84). A selection, not every place.
 - January 2027: new INAH prices for all the ruins in Mexico with "(2026)" in the note.
 - Castle of Simena: two official lists disagree, 5 and 15 euros.
 - `nz-stelle`: the price, 129 or 139 NZ$. Not out yet: hours of `es-teleferico` for 2027, summer prices of Plitvice, 2027 season of Borgund and Loen.
+
+## Two timetables, and places seen in the dark (branch `claude/formato-ore-e-buio`, 26 December 2026)
+
+Two keys that the app already read are now in `FORMATO.md` ("An hour that changes on a date", "Only when it is dark"), in the validator and in the data.
+
+**`at_before`.** The order of the stops, `open` and `runs` are checked with the old hours and with the new ones, also when two stops change on different dates. Used on the ten stops of the Thai routes that change on 15 March 2027: Hua Hin back, Kanchanaburi there and back, Nam Tok there and back with the visit between them (12:10, then 12:30: the new train arrives at 12:25), Sukhothai (two routes), the two night trains of the south. Six warnings lost the two timetables. The `plan_b` stay as they were: none became wrong.
+- **From 16 March 2027** the validator says in a note, for each stop, that `at_before` can go. Then the `text` of `th-treno-kanchanaburi` (two stations) and the `plan_b` with "dal 15 marzo 2027" can be made shorter too.
+
+**`open: "dark"`.** The validator calculates the dark like `sole()` in `voli.js`: the same hour on 13,889 days in 19 places. **If `NOTTE` or `MEZZANOTTE` change there, change `$darkSun` and `$darkLast` in `valida.ps1` too.** Windows PowerShell 5.1 does not know the names of the time zones: a table in `valida.ps1` has the ones of today, and a note says when a new one is missing.
+
+| Place | Before | Now |
+|---|---|---|
+| `tr-yanartas` | 19:30 always | when it is dark: 21:30 in the middle of June, 19:05 at the end of October |
+| `es-stelle` | 21:30 always | when it is dark: 19:10 in December, 22:10 in June |
+| `fi-lago-inari` | 20:30 always | when it is dark, not before 20:30: the same until the middle of March, 22:35 on 31 March |
+
+**How sure**
+- `es-stelle`: the page of the organiser, read again on 26 December 2026, says that the start changes during the year with the sunset. It gives no list of hours. So ours is an estimate, and the warning sends to the ticket.
+- `tr-yanartas`: the old 19:30 had no source, so the hour is only the one of the dark. **For the app chat:** with `"at": "19:30"` the app is right but `prova-voli.js` says "in albergo alle 23:08" on `tr-cirali-e-antalya`: `finiva()` in `controlla()` reads the written hour, not the one of the dark. With `O.nelGiorno(v, oggi, D)` there, for `open` `"dark"`, it passes (tried on a copy). It will be needed for the next place with `dark` and an `at`.
+- Trains Bangkok to Ayutthaya after 14 March 2027: still not read, and their warning says so.
+- Windows PowerShell 5.1 itself was not tried: only its time zone names, in PowerShell 7.
+
+**Not changed on purpose:** `no-aurora`, `cr-tartarughe`, `nz-stelle`, where the organiser decides the hour.
+
+**Tests:** the build refuses nothing, 334 notes as before. `prova-valida.ps1` in three parts 283 + 283 + 282, `prova-voli` in five parts 219 + 225 + 214 + 221 + 205, `prova-componi` 231, `prova-abbina` 35, `prova-costi` 23, `prova-spese` 40, `prova-scambi` 28, `prova-privacy` 39, `prova-google` 34, `prova-vecchi` 4, `prova-pagine` 97, `prova-trasloco` 28: all passed. `prova-regole` not run. Six trips opened at 390x844: `th-fiume-kwai-piano` in February and across 15 March 2027, `tr-cirali-e-antalya` in June and October, `fi-inari-sami` in March, `es-sentieri-due-isole` in January: right hours, no page errors, nothing wider than the screen. A real phone was not tried.

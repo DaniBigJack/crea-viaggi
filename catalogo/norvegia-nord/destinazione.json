@@ -17,7 +17,7 @@
       "https://open.er-api.com/v6/latest/EUR"
     ]
   },
-  "text": "Oltre il Circolo polare: le case rosse delle Lofoten sull'acqua, le spiagge bianche di Senja, le strade tra mare e montagne. D'estate il sole di mezzanotte, in auto e con i traghetti; d'inverno Tromsø, senza auto, tra musei, funivia e vecchie case di legno.",
+  "text": "Oltre il Circolo polare: le case rosse delle Lofoten sull'acqua, le spiagge bianche di Senja, le strade tra mare e montagne. D'estate il sole di mezzanotte, in auto oppure con autobus e battelli; d'inverno Tromsø, senza auto, tra musei, funivia e vecchie case di legno.",
   "cover": "reine",
   "categories": {
     "villaggio": "Villaggio di pescatori",
@@ -117,7 +117,7 @@
         16.6781
       ],
       "before_min": 120,
-      "to_town": "Harstad è a 45 km: più autobus al giorno, circa un'ora. L'autobus per Svolvær impiega circa 3 ore. Per questi viaggi si ritira l'auto in aeroporto.",
+      "to_town": "Harstad è a 45 km: più autobus al giorno, circa un'ora. L'autobus per Svolvær impiega circa 3 ore. Chi guida ritira l'auto in aeroporto.",
       "sleep": null,
       "sources": [
         "https://www.avinor.no/en/practical-info/check-in/",
@@ -349,6 +349,15 @@
       ]
     },
     {
+      "id": "finnsnes",
+      "name": "Finnsnes, il molo",
+      "kind": "port",
+      "ll": [
+        69.2289,
+        17.9746
+      ]
+    },
+    {
       "id": "gryllefjord",
       "name": "Molo di Gryllefjord",
       "kind": "port",
@@ -552,7 +561,7 @@
         7,
         8
       ],
-      "text": "Le Lofoten hanno pochi letti e molti visitatori: alloggi e auto si prenotano il prima possibile. A metà giugno la maratona riempie Tromsø."
+      "text": "Le Lofoten hanno pochi letti e molti visitatori: gli alloggi, e l'auto per chi guida, si prenotano il prima possibile. A metà giugno la maratona riempie Tromsø."
     },
     {
       "months": [

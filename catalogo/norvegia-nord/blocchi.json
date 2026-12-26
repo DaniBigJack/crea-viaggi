@@ -41,7 +41,8 @@
         "https://en.wikivoyage.org/wiki/Lofoten"
       ],
       "checked_at": "2026-12-25",
-      "open": "any"
+      "open": "any",
+      "car_free": true
     },
     {
       "id": "no-trollfjord",
@@ -84,7 +85,8 @@
         "09:00",
         "15:00"
       ],
-      "book_ahead": true
+      "book_ahead": true,
+      "car_free": true
     },
     {
       "id": "no-kabelvag",
@@ -126,7 +128,8 @@
         "https://en.wikipedia.org/wiki/Kabelv%C3%A5g"
       ],
       "checked_at": "2026-12-25",
-      "open": "any"
+      "open": "any",
+      "car_free": true
     },
     {
       "id": "no-chiesa-vagan",
@@ -169,7 +172,8 @@
         "https://en.wikivoyage.org/wiki/Lofoten"
       ],
       "checked_at": "2026-12-24",
-      "open": "any"
+      "open": "any",
+      "car_free": true
     },
     {
       "id": "no-henningsvaer",
@@ -201,7 +205,7 @@
       "cost_eur": 0,
       "optional": false,
       "weather": false,
-      "warning": "La strada e i ponti sono stretti: si lascia l'auto nei parcheggi segnati e si gira a piedi.",
+      "warning": "La strada e i ponti sono stretti: con l'auto ci si ferma solo nei parcheggi segnati, e si gira a piedi.",
       "text": "Un villaggio di circa 500 abitanti sparso su alcune isolette, unito alla costa da ponti. Case di legno e barche si guardano dai due lati del porto. In fondo al paese c'è il campo da calcio in mezzo agli scogli, famoso in tutto il mondo per le foto dall'alto.",
       "photo": "henningsvaer",
       "art": "rorbu",
@@ -382,7 +386,8 @@
         "https://en.wikivoyage.org/wiki/Lofoten"
       ],
       "checked_at": "2026-12-25",
-      "open": "light"
+      "open": "light",
+      "car_free": true
     },
     {
       "id": "no-reine",
@@ -425,7 +430,8 @@
         "https://www.nasjonaleturistveger.no/en/routes/lofoten/reinehalsen/"
       ],
       "checked_at": "2026-12-25",
-      "open": "light"
+      "open": "light",
+      "car_free": true
     },
     {
       "id": "no-aa",
@@ -511,7 +517,8 @@
         "https://en.wikivoyage.org/wiki/Harstad"
       ],
       "checked_at": "2026-12-25",
-      "open": "light"
+      "open": "light",
+      "car_free": true
     },
     {
       "id": "no-harstad-porto",
@@ -552,7 +559,8 @@
         "https://en.wikivoyage.org/wiki/Harstad"
       ],
       "checked_at": "2026-12-25",
-      "open": "any"
+      "open": "any",
+      "car_free": true
     },
     {
       "id": "no-ersfjord",
@@ -716,7 +724,8 @@
       "open": [
         "09:00",
         "20:00"
-      ]
+      ],
+      "car_free": true
     },
     {
       "id": "no-cattedrale-artica",
@@ -762,7 +771,8 @@
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
       "checked_at": "2026-12-25",
-      "open": "any"
+      "open": "any",
+      "car_free": true
     },
     {
       "id": "no-museo-polare",
@@ -811,7 +821,8 @@
       "open": [
         "10:00",
         "16:30"
-      ]
+      ],
+      "car_free": true
     },
     {
       "id": "no-polaria",
@@ -854,7 +865,8 @@
         "https://en.wikipedia.org/wiki/Polaria",
         "https://en.wikivoyage.org/wiki/Troms%C3%B8"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-25",
+      "car_free": true
     },
     {
       "id": "no-storgata",
@@ -897,7 +909,8 @@
         "https://en.wikipedia.org/wiki/Arctic_Cathedral"
       ],
       "checked_at": "2026-12-25",
-      "open": "any"
+      "open": "any",
+      "car_free": true
     },
     {
       "id": "no-aurora",
@@ -972,6 +985,37 @@
       ],
       "checked_at": "2026-12-25",
       "open": "light"
+    },
+    {
+      "id": "no-balene-andenes",
+      "destination": "norvegia-nord",
+      "base": "andenes",
+      "name": "Le balene davanti ad Andenes",
+      "category": "battello",
+      "ll": [69.3268, 16.1334],
+      "months": [5, 6, 7, 8, 9],
+      "duration_h": 4.5,
+      "difficulty": 1,
+      "wild": 4,
+      "cost_eur": 159.13,
+      "cost_note": "Da 1.690 NOK, sulla barca grande; compresa la mostra sulle balene.",
+      "optional": false,
+      "weather": true,
+      "book_ahead": true,
+      "warning": "Vedere le balene non è mai sicuro: per la compagnia luglio è il mese con meno capodogli, giugno e agosto sono migliori. Con mare mosso non si parte, e in mare fa freddo. Bisogna essere lì 45 minuti prima. Le ore di partenza si vedono solo quando si prenota.",
+      "text": "Davanti ad Andenes il fondo scende oltre i 1.000 metri poco lontano dalla costa: per questo i capodogli ci sono tutto l'anno. La barca grande sta fuori tre o quattro ore ed è per tutte le età. Se non si vede nessun cetaceo, la compagnia offre un'altra uscita.",
+      "photo": "balene-andenes",
+      "art": "faro",
+      "level": "researched",
+      "sources": [
+        "https://www.whalesafari.no/trips-andenes",
+        "https://www.whalesafari.no/whale-watching-from-andenes-with-traditional-boat",
+        "https://www.whalesafari.no/when-to-see-whales",
+        "https://www.whalesafari.no/whale-center"
+      ],
+      "checked_at": "2026-12-26",
+      "chapter": "balene-andenes",
+      "car_free": true
     }
   ]
 }
