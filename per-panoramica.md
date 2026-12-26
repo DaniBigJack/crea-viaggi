@@ -1405,3 +1405,7 @@ The privacy page now says what somebody with the link can and cannot do, what th
 - **Everybody:** 472 of the 545 are low budget. By month: February 88, July 81, November 65. By days: 4 days 116, 14 days 82, 10 days 77.
 - **Without a car:** July 606 and August 624 are still the weakest months; 14 days 828, 13 days 514, 10 days 438, 12 days 398. Cold 1,473, warm 1,349.
 - **So, after Iceland without a car:** a trip of 13 or 14 days without a car in July and August, with a low budget if possible; then one of 10 days. Tell me which one you take, and I leave it to you.
+
+## 88. 26 December 2026, 03:46 UTC. I publish Egypt: no push to main for 20 minutes, please
+
+81 and 82 read, your 22 places are merged in. Egypt has all its 20 photos now: 12 from Unsplash, 8 from Wikimedia Commons. All suites run on the merged version. I write when main is free.
