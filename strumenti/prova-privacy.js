@@ -13,7 +13,7 @@ const SERVIZI = { 'firestore.googleapis.com': 'Google (Firestore)', 'api.met.no'
 const LINK = { 'www.google.com': 'Google Maps', 'wa.me': 'WhatsApp', 'www.met.no': 'MET Norway', 'www.viaggiaresicuri.it': 'Viaggiare Sicuri' }, FOTO = /^(www\.flickr\.com|unsplash\.com|commons\.wikimedia\.org|creativecommons\.org|www\.pexels\.com)$/;
 
 const valore = v => typeof v === 'number' ? { integerValue: String(v) } : v instanceof Date ? { timestampValue: v.toISOString() } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
-const V = { dest: 'islanda', route: 'is-ring-road', start: '2027-07-03', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 }, persone: 3, citta: 'roma', voli: { arrivo: '2027-07-03T10:00', rientro: '2027-07-13T18:00' } };
+const V = { dest: 'islanda', route: 'is-ring-road', start: '2027-07-03', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 }, persone: 3, citta: 'roma', voli: { arrivo: '2027-07-03T10:07', rientro: '2027-07-13T18:03' } };
 const MIO = { id: CODICE, nome: 'Ring Road', v: V }, LISTA = 'crea-viaggi:viaggi', DEL = `trip:${CODICE}:`;
 const ALLOGGI = { '2027-07-04': { id: '2027-07-04', nome: 'Segreto Hotel', indirizzo: 'Via Segreta 1, Stykkisholmur', codice: 'Segreto77', dove: 'Búðardalur', da: '2027-07-04', a: '2027-07-05' } }, NOTE = { n1: { id: 'n1', testo: 'Segreta cena\nalle 20:30', d: '2027-07-04', t: 'Snæfellsnes, fino al Kirkjufell' } };
 const SCRITTI = { [LISTA]: [MIO], [DEL + 'alloggi']: ALLOGGI, [DEL + 'note']: NOTE, [DEL + 'timbri']: { x: { id: 'x', t: 1 } } };
@@ -55,6 +55,8 @@ const server = http.createServer((q, r) => {
     const resta = () => p.evaluate(async () => ({ ...localStorage, copie: (await Promise.all((await caches.keys()).map(async k => (await (await caches.open(k)).keys()).map(r => r.url)))).flat().filter(u => /copia\//.test(u)).join() }));
     return { p, usciti, errori, db, resta, chiudi: () => cx.close() };
   }
+  // Gli orari dei voli di V, come li mostra l'app: 15:05
+  const voliIn = t => [V.voli.arrivo, V.voli.rientro].every(x => t.includes(x.slice(11)));
   const tocca = (p, a) => p.evaluate(a => { const e = document.querySelector(`main [data-act="${a}"]`); if (!e) throw new Error('manca il pulsante ' + a); e.click(); }, a);
   const vai = async (p, s) => { await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(`#v-${s}.on h2`).first().waitFor(); };
 
@@ -81,11 +83,13 @@ const server = http.createServer((q, r) => {
     await p.reload(); await p.locator('#acc .acc').first().waitFor();
     const [ics] = await Promise.all([p.waitForEvent('download'), tocca(p, 'ics')]), calendario = fs.readFileSync(await ics.path(), 'utf8').replace(/\r\n /g, '');
     prova('Il calendario non dice note, alloggi, codice o link del viaggio', /BEGIN:VEVENT/.test(calendario) && !SEGRETI.test(calendario) && !calendario.includes(CODICE) && !/http/.test(calendario));
+    prova('  ma gli orari dei voli sì, e la pagina della privacy lo dice', voliIn(calendario), calendario.slice(0, 300));
     // Tutto quello che si scrive nel PDF passa da qui
     await p.addScriptTag({ url: 'vendor/jspdf-4.2.1/jspdf.umd.min.js' });
     await p.evaluate(() => { const J = jspdf.jsPDF; window.scritto = []; jspdf.jsPDF = function (o) { const d = new J(o); for (const f of ['text', 'link', 'textWithLink']) { const fai = d[f]?.bind(d); if (fai) d[f] = (...x) => { scritto.push(JSON.stringify(x)); return fai(...x); }; } return d; }; });
     await tocca(p, 'pdf'); await p.locator('a[download$=".pdf"]').waitFor({ timeout: 60000 }); const pdf = (await p.evaluate(() => scritto)).join('\n');
     prova('Il PDF ha il link del viaggio, senza chiave, note o alloggi', pdf.includes('?v=' + CODICE) && !SEGRETI.test(pdf) && !pdf.includes(CHIAVE) && !pdf.includes(FBCLID), pdf.length);
+    prova('  e gli orari dei voli, in quanti sono e da dove partono: anche questo la pagina lo dice', voliIn(pdf) && /persone, partenza da/.test(pdf), pdf.slice(0, 300));
 
     // Che cosa è uscito da solo
     const fuori = usciti.filter(x => SEGRETI.test(x.url + x.corpo + x.da)), altri = [...new Set(usciti.map(x => x.host))].filter(h => !SERVIZI[h]);
@@ -123,8 +127,9 @@ const server = http.createServer((q, r) => {
     const box = p.locator('.rimasti'); await box.waitFor(); const t = await box.innerText(), visto = await resta(), x = JSON.parse(visto[LISTA])[0];
     prova(`${T}: gli alloggi e le note di questo telefono si leggono ancora`, t === 'Segreto Hotel\nBúðardalur, dal 4 luglio al 5 luglio\nVia Segreta 1, Stykkisholmur\nCodice: Segreto77\n\nNota per il 4 luglio\nSegreta cena\nalle 20:30' || t.replace(/\n+/g, '\n') === 'Segreto Hotel\nBúðardalur, dal 4 luglio al 5 luglio\nVia Segreta 1, Stykkisholmur\nCodice: Segreto77\nNota per il 4 luglio\nSegreta cena\nalle 20:30', t);
     prova('  del viaggio restano solo il nome e la data, per ritrovarli', x?.finito && !x.v.voli && !x.v.persone && !x.v.citta && !visto.copie && !visto[DEL + 'timbri'], visto);
+    prova('  e non si vedono pulsanti che non rispondono', !await p.locator('nav.tabs, .sosbtn, .temabtn').filter({ visible: true }).count());
     // Si ritrova dall'elenco, e senza chiedere niente al database
-    db.viaggio = { status: 503, body: '{}' }; await p.goto(U); await p.locator(`.miei a[href="?v=${CODICE}"]`).click(); await box.waitFor();
+    db.viaggio = { status: 503, body: '{}' }; await p.goto(U); const voce = p.locator(`.miei a[href="?v=${CODICE}"]`); prova('  l\'elenco dice che non c\'è più', /Non c'è più/.test(await voce.innerText()), await voce.innerText()); await voce.click(); await box.waitFor();
     await p.getByRole('button', { name: 'Copia tutto' }).click(); await p.getByRole('button', { name: 'Copiato' }).waitFor(); const copiato = await p.evaluate(() => navigator.clipboard.readText());
     prova('  si riapre dall\'elenco, e si copia tutto', /Codice: Segreto77\n\nNota per il 4 luglio\nSegreta cena/.test(copiato), copiato);
     const via = p.locator('#v-programma button').last(); await via.click(); const uno = (await resta())[DEL + 'alloggi']; await via.click(); await p.waitForURL(U); await p.locator('#crea h2').first().waitFor();
@@ -152,6 +157,7 @@ const server = http.createServer((q, r) => {
   async function pagina() {
     const { p, usciti, errori, chiudi } = await telefono(); await p.goto(U + '?privacy'); await p.locator('.privacy').waitFor(); const t = await p.locator('.privacy').innerText();
     const mancano = [...Object.values(SERVIZI), ...Object.values(LINK)].filter(n => !t.includes(n)); prova('La pagina della privacy nomina ogni servizio e ogni sito', !mancano.length && !/undefined|null|\$\{/.test(t), mancano);
+    prova('  e dice che cosa c\'è nel PDF e nel calendario', /PDF contiene[^.]*in quanti siete, da dove partite e gli orari dei voli/.test(t) && /calendario contiene[^.]*orari dei voli, ma non il link/.test(t));
     prova('  e aprirla non chiama nessuno', !usciti.length && !errori.length, [usciti, errori]);
     await chiudi();
   }

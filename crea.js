@@ -58,7 +58,7 @@ function mostra(html, pagina = '') {
 }
 
 // I viaggi già creati o aperti su questo telefono
-const miei = () => { const L = V.miei(); return L.length ? `<h2 class="vicini">I tuoi viaggi</h2><ul class="miei">${L.map(x => `<li><a href="?v=${esc(x.id)}"><b>${esc(x.nome)}</b><small>${esc(C.con('dal', V.dati(x).start, { day: 'numeric', month: 'long', year: 'numeric' }))}</small></a></li>`).join('')}</ul>` : ''; };
+const miei = () => { const L = V.miei(); return L.length ? `<h2 class="vicini">I tuoi viaggi</h2><ul class="miei">${L.map(x => `<li><a href="?v=${esc(x.id)}"><b>${esc(x.nome)}</b><small>${esc(x.finito ? 'Non c\'è più' : C.con('dal', V.dati(x).start, { day: 'numeric', month: 'long', year: 'numeric' }))}</small></a></li>`).join('')}</ul>` : ''; };
 
 // ——— domande ———
 // Un segno per ogni scelta: gli euro, il tempo che fa, il profilo di una giornata sempre più ripida

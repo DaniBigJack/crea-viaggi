@@ -57,8 +57,8 @@ addEventListener('hashchange', e => { if (TRASLOCO && location.hash.startsWith('
 // window.pronta: finisce quando la pagina è pronta (o ha detto che cosa non va). pwa.js aspetta questo momento per salvare l'app sul telefono
 window.pronta = (function apri() {
   const ESEMPI = { 'albania-sud': 'catalogo/albania-sud' };
-  // Qui app.js non c'è: SOS e le sezioni in basso non risponderebbero, quindi non si vedono
-  const avviso = (t, p) => { document.body.classList.remove('viaggio'); document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
+  // Qui app.js non c'è: SOS, le sezioni in basso e il tema non risponderebbero, quindi non si vedono
+  const avviso = (t, p) => { document.body.classList.remove('viaggio'); document.getElementById('temabtn').hidden = true; document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
   // async = false: i file si scaricano tutti insieme ma si eseguono nell'ordine in cui sono scritti, e l'ordine conta
   const carica = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.async = false; s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
   const inFila = L => Promise.all(L.map(carica));

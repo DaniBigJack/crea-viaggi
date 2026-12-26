@@ -436,7 +436,7 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 
 /* ——— crea-viaggi: le sei domande e le proposte ——— */
 header .casa{flex:none;display:block;border-radius:50%}header .casa .logo{display:block}
-body:not(.viaggio) nav.tabs,body:not(.viaggio) .sosbtn,#crea:not([hidden])~section{display:none}
+body:not(.viaggio) nav.tabs,body:not(.viaggio) .sosbtn,.temabtn[hidden],#crea:not([hidden])~section{display:none}
 #crea h2:focus{outline:none}
 /* Una domanda: la foto riempie tutto lo spazio che le scelte lasciano libero, e le scelte restano in basso, vicino al pollice */
 body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:none}
