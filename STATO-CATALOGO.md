@@ -15,7 +15,7 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 | Croazia dei laghi | `croazia` | 14 | 5 | 3 (0) |
 | Egitto, la valle del Nilo | `egitto-nilo` | 20 | 2 | 2 (2) |
 | Giappone, Kyoto e Kansai | `giappone-kansai` | 32 | 11 | 4 (4) |
-| Islanda | `islanda` | 57 | 30 | 7 (2) |
+| Islanda | `islanda` | 46 | 28 | 5 (0) |
 | Lapponia finlandese | `lapponia-finlandese` | 8 | 19 | 3 (3) |
 | Marocco del sud | `marocco-sud` | 29 | 9 | 5 (0) |
 | Messico: Yucatán | `messico-yucatan` | 32 | 14 | 4 (0) |
@@ -65,6 +65,8 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 
 | What | When |
 |---|---|
+| Iceland without a car, 2 routes, branch `claude/islanda-senza-auto` | ready; waits for a correction in `prova-voli.js` (app chat) |
+| Low budget, no car, 11 days in July and August; 13 days is the longest Polish trip | later |
 | Vilnius, Riga and Tallinn, branch `claude/baltici` | in work since 26 December 2026 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
 | `pl-bus-zakopane` hours | after 10 January 2027 |
@@ -78,7 +80,7 @@ Owner: the catalogue chats of the overview account. Rules of the work: `LAVORO.m
 
 Without a date: car hire that ends in another town, the one-way fee is missing for `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. Prices of the Lofoten buses. Beds of Thailand rest on one guide. Simena castle 5 or 15 euros. `nz-stelle` 129 or 139 NZ$. Greek bus stops (`board`). Scotland: all its sites are closed to this network.
 
-**Gaps of the app, measured on 26 December 2026** (29,700 possible answers): 493 without a trip, 3,061 without one when people do not want a car. Most of all: 13 and 14 days without a car, July and August, low budget; then 10 days; 4 days in any way.
+**Gaps of the app, measured on 26 December 2026, before the two long Polish trips** (29,700 possible answers): 493 without a trip, 3,061 without one when people do not want a car. Most of all: 13 and 14 days without a car, July and August, low budget; then 10 days; 4 days in any way.
 
 ## Kept decisions, do not ask again
 
