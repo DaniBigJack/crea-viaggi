@@ -158,8 +158,8 @@
         9
       ],
       "weather": false,
-      "cost_eur": null,
-      "cost_note": "Vy mostra il prezzo solo quando si prenota: qui non è contato, quindi il totale del viaggio è più alto.",
+      "cost_eur": 33,
+      "cost_note": "Circa 33 € a persona, 350 NOK: è una stima da due guide, perché Vy mostra il prezzo solo quando si prenota. Nei giorni meno cari si parte da 279 NOK.",
       "book_ahead": true,
       "book_opens_days": 115,
       "operator": "Vy, linea R40",
@@ -170,7 +170,9 @@
         "https://www.vy.no/en/traffic/times",
         "https://www.vy.no/en/buy-tickets/train-tickets/lowfare",
         "https://www.skyss.no/en/tickets-and-prices/prices/train-travel/",
-        "https://www.vy.no/en/customer-service/frequently-asked-questions/how-long-ahead-of-departure-can-i-purchase-a-train-ticket"
+        "https://www.vy.no/en/customer-service/frequently-asked-questions/how-long-ahead-of-departure-can-i-purchase-a-train-ticket",
+        "https://fjordjourneys.com/",
+        "https://www.bergen-trip.com/guides/norway-in-a-nutshell-guide/"
       ],
       "checked_at": "2026-12-25"
     },
@@ -253,14 +255,15 @@
         12
       ],
       "weather": false,
-      "cost_eur": null,
-      "cost_note": "Il prezzo non è stato trovato su una pagina ufficiale aperta: qui non è contato. In rete costa meno che a bordo.",
+      "cost_eur": 16.8,
+      "cost_note": "Circa 16,8 € a persona: 179 NOK nell'app, 220 NOK a bordo. Il prezzo viene da un sito di orari, non dalla compagnia: si controlla prima di partire.",
       "operator": "Flybussen (Boreal)",
       "text": "L'autobus dell'aeroporto va diretto alla stazione degli autobus e dei treni di Stavanger, in centro, in 25-30 minuti. Di giorno ce n'è uno ogni 20 minuti circa. Il biglietto si compra in rete o a bordo, con la carta.",
       "warning": "La mattina presto, la sera tardi e nel fine settimana passa meno spesso, e la prima e l'ultima corsa qui non sono scritte: si guardano su flybussen.no. In alternativa ci sono i taxi, davanti al terminal.",
       "sources": [
         "https://www.fjordnorway.com/en/transport/airport-shuttle-flybussen-stavanger",
-        "https://www.avinor.no/en/airport/stavanger/info/to-and-from-the-airport/"
+        "https://www.avinor.no/en/airport/stavanger/info/to-and-from-the-airport/",
+        "https://alleferger.com/ruter/buss-fb40-flybussen-stavanger/"
       ],
       "checked_at": "2026-12-25"
     },

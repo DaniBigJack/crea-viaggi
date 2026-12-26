@@ -136,7 +136,7 @@
         69.6494,
         18.9562
       ],
-      "bed": {"eur": [145, 241], "sources": ["https://www.norwaytourism.org/where-to-stay-in-tromso/", "https://tromsonorwaytours.com/is-tromso-expensive", "https://tromso-trip.com/blog/cheapest-time-tromso/"], "checked_at": "2026-12-25"},
+      "bed": {"eur": [145, 253], "sources": ["https://www.norwaytourism.org/where-to-stay-in-tromso/", "https://tromsonorwaytours.com/is-tromso-expensive", "https://tromso-trip.com/blog/cheapest-time-tromso/", "https://www.thonhotels.com/hotels/norway/tromso/thon-hotel-tromso/", "https://www.thonhotels.com/hotels/norway/tromso/thon-hotel-polar/"], "checked_at": "2026-12-26"},
       "sleep": {
         "area": "In centro, sull'isola",
         "why": "Storgata, il porto, i musei e la cattedrale di legno sono a piedi. Autobus frequenti per la funivia e la Cattedrale artica, di là dal ponte.",

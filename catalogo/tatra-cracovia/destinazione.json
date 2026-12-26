@@ -118,12 +118,22 @@
     "checked_at": "2026-12-25"
    },
    "bed": {
-    "eur": 80,
-    "sources": [
-     "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
-     "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    "eur": [
+     82,
+     98
     ],
-    "checked_at": "2026-12-25"
+    "sources": [
+     "https://krakvel.com/en/travel-guide/krakow-travel-budget-how-much-does-a-trip-really-cost",
+     "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
+     "https://en.wikivoyage.org/wiki/Krak%C3%B3w",
+     "https://www.machupicchu.org/krakow-budget-guide-2026-complete-cost-breakdown.htm",
+     "https://visitkrakow.com/midrange-hotels-in-krakow/",
+     "https://www.bridgesuites.pl/pokoje-i-apartamenty/pokoj-standard",
+     "https://www.hotelgalicya.pl/pokoje",
+     "https://www.hotelatrium.pl/en/rooms",
+     "https://www.krakow-optima.pl/cennik/"
+    ],
+    "checked_at": "2026-12-26"
    }
   },
   {
@@ -148,12 +158,21 @@
     "checked_at": "2026-12-25"
    },
    "bed": {
-    "eur": 61,
+    "eur": [
+     51,
+     65
+    ],
     "sources": [
+     "https://storczykzakopane.pl/pokoje-zakopane.html",
+     "https://www.willabella.pl/cennik",
+     "https://www.pensjonatarnika.com/",
+     "https://podreglami.pl/cennik.html",
+     "https://sienkiewiczowka.pl/",
+     "https://www.zanocuj.com/blog/zakopane-apartament-vs-pensjonat",
      "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
      "https://en.wikivoyage.org/wiki/Zakopane"
     ],
-    "checked_at": "2026-12-25"
+    "checked_at": "2026-12-26"
    }
   }
  ],
@@ -194,15 +213,20 @@
   "checked_at": "2026-12-25"
  },
  "prices": {
-  "high": [],
+  "high": [
+   7,
+   8,
+   12
+  ],
   "food": {
-   "eur": 25,
+   "eur": 30,
    "sources": [
-    "https://www.roughguides.com/poland/eating-drinking/",
-    "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
-    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+    "https://krakvel.com/en/travel-guide/krakow-travel-budget-how-much-does-a-trip-really-cost",
+    "https://www.thepolandguide.com/practical/poland-budget-guide/",
+    "https://turystycznyninja.pl/ceny/polska/krakow/",
+    "https://www.roughguides.com/poland/eating-drinking/"
    ],
-   "checked_at": "2026-12-25"
+   "checked_at": "2026-12-26"
   },
   "local": {
    "eur": 4.5,
@@ -212,12 +236,22 @@
    "checked_at": "2026-12-25"
   },
   "bed": {
-   "eur": 80,
-   "sources": [
-    "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
-    "https://en.wikivoyage.org/wiki/Krak%C3%B3w"
+   "eur": [
+    82,
+    98
    ],
-   "checked_at": "2026-12-25"
+   "sources": [
+    "https://krakvel.com/en/travel-guide/krakow-travel-budget-how-much-does-a-trip-really-cost",
+    "https://www.routard.com/fr/guide/a/argent-et-budget/europe/pologne",
+    "https://en.wikivoyage.org/wiki/Krak%C3%B3w",
+    "https://www.machupicchu.org/krakow-budget-guide-2026-complete-cost-breakdown.htm",
+    "https://visitkrakow.com/midrange-hotels-in-krakow/",
+    "https://www.bridgesuites.pl/pokoje-i-apartamenty/pokoj-standard",
+    "https://www.hotelgalicya.pl/pokoje",
+    "https://www.hotelatrium.pl/en/rooms",
+    "https://www.krakow-optima.pl/cennik/"
+   ],
+   "checked_at": "2026-12-26"
   }
  },
  "periods": [

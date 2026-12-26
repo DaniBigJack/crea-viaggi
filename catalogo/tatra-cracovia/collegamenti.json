@@ -148,15 +148,19 @@
     10
    ],
    "weather": true,
-   "cost_eur": null,
-   "cost_note": "Il prezzo si chiede prima di salire, in albergo o al tassista.",
+   "cost_eur": 6.8,
+   "cost_note": "Circa 60 złoty a corsa per tutta l'auto, contati metà a testa: 6,8 € a persona in due. I tassisti scrivono tra 50 e 80 złoty: il prezzo si conferma prima di salire. Un minibus costa molto meno.",
    "book_ahead": true,
    "text": "Un taxi da Zakopane a Kiry, dove comincia la valle Kościeliska, circa 8 chilometri. Si prenota il giorno prima con l'aiuto dell'albergo, andata e ritorno insieme, con un'ora fissa e il numero del tassista. C'è anche una fermata dei bus, ma non abbiamo letto gli orari.",
    "warning": "È una corsa da organizzare, non un servizio con un orario: le ore del programma sono indicative e la mezz'ora è una nostra stima. Senza un ritorno sicuro non si parte e si usa il piano B.",
    "sources": [
     "https://tpn.gov.pl/cep-koscieliska",
     "https://tpn.gov.pl/turystyka-piesza",
-    "https://tpn.gov.pl/szlaki-turystyczne/kiry-polana-pisana-wawoz-krakow-schronisko-ornak-smreczynski-staw-kiry"
+    "https://tpn.gov.pl/szlaki-turystyczne/kiry-polana-pisana-wawoz-krakow-schronisko-ornak-smreczynski-staw-kiry",
+    "https://www.tatrataxi.pl/taxi-na-szlaki-turystyczne",
+    "https://www.tatrataxi.pl/cenniktaxizakopane",
+    "https://taxiemzetzakopane.pl/cennik/",
+    "https://funmati.pl/pl/cennik"
    ],
    "checked_at": "2026-12-25"
   },
@@ -175,15 +179,19 @@
     10
    ],
    "weather": true,
-   "cost_eur": null,
-   "cost_note": "Il prezzo si chiede prima di salire, in albergo o al tassista.",
+   "cost_eur": 6.8,
+   "cost_note": "Circa 60 złoty a corsa per tutta l'auto, contati metà a testa: 6,8 € a persona in due. I tassisti scrivono tra 50 e 80 złoty: il prezzo si conferma prima di salire. Un minibus costa molto meno.",
    "book_ahead": true,
    "text": "Il taxi fissato il giorno prima aspetta a Kiry, all'uscita della valle. Se si è in ritardo si chiama il tassista appena c'è campo. Chi arriva prima aspetta lì: a piedi, lungo la strada, non si torna.",
    "warning": "È la corsa più importante della giornata: si fissa prima di partire. L'ora del programma è indicativa. Se il taxi non arriva si chiama l'albergo.",
    "sources": [
     "https://tpn.gov.pl/cep-koscieliska",
     "https://tpn.gov.pl/turystyka-piesza",
-    "https://tpn.gov.pl/szlaki-turystyczne/kiry-polana-pisana-wawoz-krakow-schronisko-ornak-smreczynski-staw-kiry"
+    "https://tpn.gov.pl/szlaki-turystyczne/kiry-polana-pisana-wawoz-krakow-schronisko-ornak-smreczynski-staw-kiry",
+    "https://www.tatrataxi.pl/taxi-na-szlaki-turystyczne",
+    "https://www.tatrataxi.pl/cenniktaxizakopane",
+    "https://taxiemzetzakopane.pl/cennik/",
+    "https://funmati.pl/pl/cennik"
    ],
    "checked_at": "2026-12-25"
   },
@@ -202,14 +210,18 @@
     10
    ],
    "weather": true,
-   "cost_eur": null,
-   "cost_note": "Il prezzo si chiede prima di salire, in albergo o al tassista.",
+   "cost_eur": 8.8,
+   "cost_note": "Circa 78 złoty a corsa per tutta l'auto, contati metà a testa: 8,8 € a persona in due. I tassisti scrivono tra 60 e 90 złoty: il prezzo si conferma prima di salire. Un minibus costa molto meno.",
    "book_ahead": true,
    "text": "Un taxi da Zakopane a Siwa Polana, dove comincia la valle Chochołowska, circa 11 chilometri. Si prenota il giorno prima con l'aiuto dell'albergo, andata e ritorno insieme, con un'ora fissa e il numero del tassista. C'è anche una fermata dei minibus, ma non abbiamo letto gli orari.",
    "warning": "È una corsa da organizzare, non un servizio con un orario: le ore del programma sono indicative e la mezz'ora è una nostra stima. Senza un ritorno sicuro non si parte e si usa il piano B.",
    "sources": [
     "https://tpn.gov.pl/turystyka-piesza",
-    "https://tpn.gov.pl/szlaki-turystyczne/siwa-polana-polana-huciska-polana-chocholowska"
+    "https://tpn.gov.pl/szlaki-turystyczne/siwa-polana-polana-huciska-polana-chocholowska",
+    "https://www.tatrataxi.pl/taxi-na-szlaki-turystyczne",
+    "https://www.tatrataxi.pl/cenniktaxizakopane",
+    "https://taxiemzetzakopane.pl/cennik/",
+    "https://funmati.pl/pl/cennik"
    ],
    "checked_at": "2026-12-25"
   },
@@ -228,14 +240,18 @@
     10
    ],
    "weather": true,
-   "cost_eur": null,
-   "cost_note": "Il prezzo si chiede prima di salire, in albergo o al tassista.",
+   "cost_eur": 8.8,
+   "cost_note": "Circa 78 złoty a corsa per tutta l'auto, contati metà a testa: 8,8 € a persona in due. I tassisti scrivono tra 60 e 90 złoty: il prezzo si conferma prima di salire. Un minibus costa molto meno.",
    "book_ahead": true,
    "text": "Il taxi fissato il giorno prima aspetta a Siwa Polana, all'uscita della valle. Se si è in ritardo si chiama il tassista appena c'è campo. Chi arriva prima aspetta lì: a piedi, lungo la strada, non si torna.",
    "warning": "È la corsa più importante della giornata: si fissa prima di partire. L'ora del programma è indicativa. Se il taxi non arriva si chiama l'albergo.",
    "sources": [
     "https://tpn.gov.pl/turystyka-piesza",
-    "https://tpn.gov.pl/szlaki-turystyczne/siwa-polana-polana-huciska-polana-chocholowska"
+    "https://tpn.gov.pl/szlaki-turystyczne/siwa-polana-polana-huciska-polana-chocholowska",
+    "https://www.tatrataxi.pl/taxi-na-szlaki-turystyczne",
+    "https://www.tatrataxi.pl/cenniktaxizakopane",
+    "https://taxiemzetzakopane.pl/cennik/",
+    "https://funmati.pl/pl/cennik"
    ],
    "checked_at": "2026-12-25"
   }

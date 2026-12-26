@@ -605,8 +605,8 @@
       "duration_h": 4,
       "difficulty": 2,
       "wild": 5,
-      "cost_eur": null,
-      "cost_note": "Dromedari e campo tendato: il prezzo si chiede in albergo, prima di partire.",
+      "cost_eur": 21,
+      "cost_note": "Circa 21 € a persona per il giro in dromedario al tramonto: le agenzie scrivono tra 15 e 30 €. La notte in un campo tendato costa 60-90 € a persona con cena e colazione, al posto dell'albergo: qui non è contata.",
       "optional": false,
       "weather": true,
       "warning": "Con vento di sabbia non si esce. Nelle dune si va con qualcuno del posto, con acqua e una luce.",
@@ -619,7 +619,11 @@
         "https://en.wikipedia.org/wiki/Erg_Chebbi",
         "https://en.wikivoyage.org/wiki/Merzouga",
         "https://www.visitmorocco.com/en/travel/errachidia-midelt-merzouga",
-        "https://www.roughguides.com/destinations/africa/morocco/southern-oases-routes/ziz-tafilalt/"
+        "https://www.roughguides.com/destinations/africa/morocco/southern-oases-routes/ziz-tafilalt/",
+        "https://www.excursionmerzouga.com/en/blog/camel-ride-merzouga",
+        "https://visitagafaydesert.com/2026/07/06/camel-trekking-merzouga/",
+        "https://overmoroccotours.com/camel-trekking-in-merzouga/",
+        "https://saharadesertsafari.com/merzouga-camel-ride-experience/"
       ],
       "checked_at": "2026-12-23"
     },
