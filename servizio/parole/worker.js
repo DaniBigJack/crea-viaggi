@@ -43,7 +43,9 @@ function separa(frase) {
 // Per nome e non per numero: provato con il modello vero, sceglieva il posto giusto e scriveva il numero di un altro
 const piatto = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 function risposta(t, q, servizi = []) {
-  let x; try { x = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (e) { return null; }
+  // A volte manca l'ultima graffa, e la risposta era giusta: si aggiunge
+  let x; const da = t.indexOf('{'); if (da < 0) return null;
+  for (const v of [t.slice(da, t.lastIndexOf('}') + 1), t.slice(da).trimEnd() + '}']) try { x = JSON.parse(v); break; } catch (e) { /* si prova l'altra */ }
   if (!x || !Array.isArray(x.posti)) return null;
   const F = ` ${piatto(q.frase)} `, detto = s => { const v = pulito(s, 80); return v && piatto(v) && F.includes(` ${piatto(v)} `) ? v : ''; }, visti = new Set(), lista = v => Array.isArray(v) ? v : [];
   // Il nome scritto uguale; o, se ne manca un pezzo, tutte le sue parole in un nome solo dell'elenco

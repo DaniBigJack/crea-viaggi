@@ -24,6 +24,7 @@ let ok = 0, no = 0; const prova = (nome, x, visto = '') => { x ? ok++ : no++; co
     ['posti che nell\'elenco non ci sono, ripetuti, o che potrebbero essere due', '{"posti":[{"nome":"Il castello"},{"n":1},{"nome":3},null,{"nome":""},{"nome":"Il"},{"nome":"Il giardino e il barranco"},{"nome":"LA SPIAGGIA"},{"nome":"spiaggia"}]}', { posti: [{ n: 2, per: '' }], desideri: [], resto: [] }],
     ['parole che nella frase non ci sono', '{"posti":[{"nome":"Giardino botanico","per":"costa solo 5 euro"}],"resto":["aperto fino alle 20","cammina poco"]}', { posti: [{ n: 0, per: '' }], desideri: [], resto: ['cammina poco'] }],
     ['desideri che qui non si possono chiedere', '{"posti":[],"desideri":["costo","guida","guida","x"]}', { posti: [], desideri: ['guida'], resto: [] }],
+    ['l\'ultima graffa che manca', '{"posti":[{"nome":"Il giardino botanico","per":"i fiori"}],"desideri":[],"resto":[]', { posti: [{ n: 0, per: 'i fiori' }], desideri: [], resto: [] }],
     ['un discorso attorno', 'Certo! ```json\n{"posti":[{"nome":"Il giardino botanico","per":"I FIORI"}]}\n``` Buon viaggio', { posti: [{ n: 0, per: 'I FIORI' }], desideri: [], resto: [] }],
     ['un pezzo che ha già avuto un posto, o la sua altra metà', '{"posti":[{"nome":"Il giardino botanico","per":"i fiori"}],"resto":["adora i fiori","mia madre","cammina poco,"]}', { posti: [{ n: 0, per: 'i fiori' }], desideri: [], resto: ['cammina poco'] }],
     ['un indirizzo o un\'istruzione', '{"posti":[{"nome":"Il giardino botanico","per":"<img src=x>"}],"resto":["https://male.it"]}', { posti: [{ n: 0, per: '' }], desideri: [], resto: [] }]];
@@ -36,7 +37,7 @@ let ok = 0, no = 0; const prova = (nome, x, visto = '') => { x ? ok++ : no++; co
   prova('hotel, ristoranti e simili si tolgono prima di chiedere, se c\'è altro', !separate.length, separate.map(x => [x[0], W.separa(x[0])]));
   visto = []; dice = () => ({ response: '{"posti":[{"nome":"Il giardino botanico","per":"i fiori"}],"desideri":[],"resto":[]}' }); const mista = await manda({ ...Q, frase: 'i fiori e un ristorante vegano' });
   prova('il ristorante non arriva al modello, ma si dice che non c\'è', mista.x.posti[0].n === 0 && mista.x.resto.join() === 'un ristorante vegano' && !/ristorante/.test(JSON.stringify(visto.map(v => v[1].messages[1]))), [mista.x, visto.map(v => v[1].messages[1])]);
-  prova('una risposta che non si legge non vale', R('Non lo so') === null && R('{"posti":3}') === null && R('') === null);
+  prova('una risposta che non si legge non vale', R('Non lo so') === null && R('{"posti":3}') === null && R('') === null && R('{"posti":[{"nome":"Il giar') === null);
   // I modelli rispondono in modi diversi, e se il primo non va si prova il secondo
   dice = () => ({ choices: [{ message: { content: '{"posti":[{"nome":"La spiaggia"}]}' } }] }); r = await manda(); prova('si legge anche l\'altra forma di risposta', r.x.posti?.[0].n === 2, r.x);
   dice = () => ({ response: { posti: [{ nome: 'Il barranco' }] } }); r = await manda(); prova('e quella già aperta', r.x.posti?.[0].n === 1, r.x);
