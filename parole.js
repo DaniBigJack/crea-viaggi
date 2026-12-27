@@ -8,23 +8,24 @@
   const senzaVerbo = (vero, t) => vero.toLowerCase().length === t.length ? t.replace(/\be\b/g, (e, i) => /[èéÈÉ]/.test(vero[i]) || t[i - 1] === '\'' ? '_' : e) : t;
   const NUMERI = { un: 1, uno: 1, una: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12, tredici: 13, quattordici: 14, quindici: 15 };
   // Di che cosa si parla. "costa" da sola è quasi sempre il verbo costare, "guida" con "turistica" è una persona, "bagno" in camera non è il mare
+  // (?:guid)(are|o) e non guid(are|o): prova-componi legge "nome(" come una funzione chiamata
   const TEMI = {
-    guida: /\b(guid(are|o|a|iamo|iate|ando|ato|arla)|auto|automobile|macchina|volante|chilometri|km|tragitt[oi]|spostament[oi]|trasferiment[oi]|distanz[ae]|strada)\b/,
+    guida: /\b((?:guid)(are|o|a|iamo|iate|ando|ato|arla)|auto|automobile|macchina|volante|chilometri|km|tragitt[oi]|spostament[oi]|trasferiment[oi]|distanz[ae]|strada)\b/,
     costo: /\b(spend\w*|spes[ae]|cost(a|ano|are|i|o|os[oaie])|soldi|budget|economic\w*|car[oaie]|risparmi\w*|prezz[oi]|euro|low cost)\b|€/,
     mare: /\b(mare|mari|spiagg\w*|spiaggett\w*|(la|le|sulla|lungo la) cost[ae]|nuot\w*|bagn[oi]|snorkeling|scoglier[ae]|calett[ae]|isol[ae])\b/,
     cammini: /\b(cammin\w*|passeggi\w*|trek\w*|escursion\w*|sentier\w*|a piedi|scarpinat\w*)\b/,
-    natura: /\b(natur\w*|paesagg\w*|panoram\w*|montagn\w*|cascat\w*|lag(o|hi)|vulcan\w*|ghiacciai\w*|canyon|parc(o|hi)|bosc\w*|forest\w*|fiord\w*|aria aperta|all'aperto|verde)\b/,
-    citta: /\b(citta|cittadin\w*|storia|storic\w*|muse[oi]|cultur\w*|castell[oi]|chies[ae]|tempio|templ[oi]|palazz[oi]|monument\w*|borg(o|hi)|paesin[oi]|villagg\w*|arte|architettur\w*|archeologi\w*|mercat\w*)\b/
+    natura: /\b(natur\w*|paesagg\w*|panoram\w*|montagn\w*|cascat\w*|(?:lag)(o|hi)|vulcan\w*|ghiacciai\w*|canyon|(?:parc)(o|hi)|bosc\w*|forest\w*|fiord\w*|aria aperta|all'aperto|verde)\b/,
+    citta: /\b(citta|cittadin\w*|storia|storic\w*|muse[oi]|cultur\w*|castell[oi]|chies[ae]|tempio|templ[oi]|palazz[oi]|monument\w*|(?:borg)(o|hi)|paesin[oi]|villagg\w*|arte|architettur\w*|archeologi\w*|mercat\w*)\b/
   };
   const PERSONA = /\b(guid[ae] (turistic\w*|local\w*|espert\w*|alpin\w*|italian\w*)|(una|con|con la|la nostra) guida\b(?! ?(piu|meno))|visit[ae] guidat[ae]|bagn[oi] (privat\w*|in camera|in comune))/;
   const GIORNO = '(giorn[oi]|giornat[ae]|nott[ei]|settiman[ae])';
   const PIU_G = new RegExp(`\\b${GIORNO}( \\w+){0,3} (in piu|di piu|extra|in aggiunta)\\b|\\bpiu (giorni|notti|giornate)\\b|\\b(altr[oi]|un'altra|un altro|altre)( \\w+)? ${GIORNO}\\b|\\b(allung|prolung)\\w*|\\b(restare|rimanere|stare|fermarci|fermarmi)( \\w+){0,2} (di piu|piu a lungo)\\b|\\baggiung\\w*( \\w+){0,3} ${GIORNO}\\b|\\b(viaggio|vacanza|giro)( \\w+){0,2} (piu lung[oa]|troppo (cort|brev)\\w+)\\b|^\\W*(piu lung[oa]|troppo (cort|brev)\\w+)\\W*$|\\bdura (troppo )?poco\\b`);
   const MENO_G = new RegExp(`\\b${GIORNO}( \\w+){0,3} (in|di) meno\\b|\\bmeno (giorni|notti|giornate)\\b|\\baccorci\\w*|\\b(togli\\w*|tolg\\w*|taglia\\w*|levare|leviamo)( \\w+){0,2} ${GIORNO}\\b|\\b(viaggio|vacanza|giro)( \\w+){0,2} (piu (cort|brev)\\w+|troppo lung[oa])\\b|^\\W*((un po' )?piu (cort|brev)\\w+|troppo lung[oa])\\W*$|\\bdura troppo\\b|\\btroppi giorni\\b`);
   // Poco mare = se ne vuole di più; poca guida = se ne vuole poca
-  const MENO = /\b(meno|minore|ridu\w+|diminui\w*|tagliare|limit\w+|evit\w+|senza|tropp[oaie]|basta|niente|nessun\w*|odi(o|amo)|detest\w*|togli\w*|tolg\w*|saltare|stanc\w*|annoia\w*)\b/, NON = /\bnon\b/, PIU = /\b(piu|maggior\w*|aument\w*|aggiung\w*|ancora|altr[oaie])\b/;
-  const POCO = /\b(poc(o|a|hi|he)|manca(no)?|abbastanza)\b/, TANTO = /\b(tant[oaie]|molt[oaie]|cosi|massimo|max|ore)\b/, PIACE = /\b(piac\w*|am(o|iamo)|ador\w*)\b/;
+  const MENO = /\b(meno|minore|ridu\w+|diminui\w*|tagliare|limit\w+|evit\w+|senza|tropp[oaie]|basta|niente|nessun\w*|(?:odi)(o|amo)|detest\w*|togli\w*|tolg\w*|saltare|stanc\w*|annoia\w*)\b/, NON = /\bnon\b/, PIU = /\b(piu|maggior\w*|aument\w*|aggiung\w*|ancora|altr[oaie])\b/;
+  const POCO = /\b((?:poc)(o|a|hi|he)|(?:manca)(no)?|abbastanza)\b/, TANTO = /\b(tant[oaie]|molt[oaie]|cosi|massimo|max|ore)\b/, PIACE = /\b(piac\w*|(?:am)(o|iamo)|ador\w*)\b/;
   const VUOLE = /\b(vorre\w*|vogli\w*|vedere|fare|visitare|stare|andare|passare|preferi\w*|desider\w*|piacerebbe|sogn\w*)\b/;
-  const TIENI = /\b(ten(ere|iamo|ete|endo|go|iamoci)|mantene\w*|lasci(are|amo|ando|ate)|(non|senza)( \w+)? (togli\w*|tolg\w*|perd\w*|tocc\w*|salt\w*|rinunci\w*)|resti(no)?|rimang\w*)\b/;
+  const TIENI = /\b((?:ten)(ere|iamo|ete|endo|go|iamoci)|mantene\w*|(?:lasci)(are|amo|ando|ate)|(non|senza)( \w+)? (togli\w*|tolg\w*|perd\w*|tocc\w*|salt\w*|rinunci\w*)|(?:resti)(no)?|rimang\w*)\b/;
   const VUOTE = new Set('ciao salve buongiorno buonasera grazie mille per favore piacere cortesia vorrei vorremmo voglio vogliamo mi ci piacerebbe un una uno il lo la i gli le l di a da in su del della e ed o ma se possibile si no ok magari forse solo anche pero po cosa qualcosa viaggio vacanza itinerario questo questa cosi cioe quindi poi insomma ecco bello bella che'.split(' '));
 
   const segno = (k, c, prima) => {
@@ -42,7 +43,7 @@
     if (/\bnon solo\b/.test(c)) return 0;
     if (/\btropp[oaie] poc\w*/.test(c) || poco || (non && /\b(c'e|ci sono|basta)\b/.test(c))) return 1;
     if (non) return /\bmeno\b/.test(c) ? 0 : -1;
-    if (/\b(va(nno)? bene|gia|perfett\w*)\b/.test(c) && !meno && !piu) return 0;
+    if (/\b((?:va)(nno)? bene|gia|perfett\w*)\b/.test(c) && !meno && !piu) return 0;
     return meno ? -1 : proprio || TANTO.test(c) || PIACE.test(c) ? 1 : prima || 1;
   };
   const temi = c => PERSONA.test(c) ? [] : Object.keys(TEMI).filter(k => TEMI[k].test(k === 'costo' ? c.replace(/\b(la|le|sulla|lungo la) cost[ae]\b/g, '') : k === 'cammini' ? c : c.replace(/\ba piedi\b/g, '')));
