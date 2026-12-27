@@ -70,19 +70,25 @@ function posti(p, s) {
   const L = M.chiedibili(p.ora, p.D, p.r).filter(b => !s.vedere.has(b.id)).map(b => [b, quanto(b)]).sort((a, b) => a[1] - b[1]).map(x => x[0]); if (!L.length || s.vedere.size > 2) return '';
   return `<details class="posti"${s.aperti ? ' open' : ''}><summary>Aggiungi un posto<small>${L.length === 1 ? 'Uno che nel viaggio non c\'è' : L.length + ' che nel viaggio non ci sono'}</small></summary><p class="small mute">Per primi quelli più vicini a dove dormite.</p><div class="chips wrap">${L.map(b => tocco('vedere', b.id, esc(b.name), '')).join('')}</div></details>`;
 }
+// Dove si dorme di più e dove di meno: "Una notte in più a Flåm, una in meno a Bergen"
+function notti(p, q) {
+  const N = x => { const m = new Map(); for (const d of x.route.days) if (d.base) m.set(d.base, (m.get(d.base) || 0) + 1); return m; }, a = N(p.ora), z = N(q), D = [...new Set([...z.keys(), ...a.keys()])].map(b => [b, (z.get(b) || 0) - (a.get(b) || 0)]).filter(x => x[1]);
+  const quante = n => n === 1 ? 'una notte' : n + ' notti', dove = b => `${A.prepA(p.D.bases[b].name)} ${p.D.bases[b].name}`;
+  return maiu(elenco(D.sort((x, y) => y[1] - x[1]).map(([b, n]) => `${quante(Math.abs(n))} ${n > 0 ? 'in più' : 'in meno'} ${dove(b)}`)));
+}
 function proposta(p, s, q, i) {
-  const { via, nuovi } = M.differenze(p.ora, q), [titolo, resto] = delta(p.ora, q, [...s.voglie]);
+  const letti = x => x.route.days.map(d => d.base).filter((b, i, L) => b !== L[i - 1]).join(), { via, nuovi } = M.differenze(p.ora, q), [titolo, resto] = delta(p.ora, q, [...s.voglie]);
   const con = [...s.vedere].map(b => p.D.blocks[b]).filter(b => q.route.days.some(d => d.stops.some(t => t.block === b.id)));
   return `<li class="cambio"><h4>${esc(maiu(elenco([...(con.length ? ['con ' + nomi(con)] : []), ...titolo])))}<small>${esc(maiu(resto.join(' · ')))}</small></h4>
     ${righe('Arriva', nuovi, 'arriva')}${righe('Se ne va', via, 'va', b => s.tieni.size < 4 ? tocco('tieni', b.id, 'Tienilo', 'btn ghost', ` aria-label="${esc(`Tieni «${b.name}»`)}"`) : '')}
-    <p class="small mute">${esc(toccati(p, q))}. Il resto non si tocca.</p>
+    ${letti(q) !== letti(p.ora) ? `<p class="small"><b>Si dorme altrove:</b> ${esc(notti(p, q).replace(/^./, c => c.toLowerCase()) || 'le stesse notti, in un altro ordine')}.</p>` : ''}<p class="small mute">${esc(toccati(p, q))}. Il resto non si tocca.</p>
     ${tocco('guarda', i, 'Confronta i giorni', 'btn sec wide')}</li>`;
 }
 // I posti che non ci stanno, ognuno con il suo perché
 function senza(p, s) {
   const gia = con => `nel viaggio c'è già «${p.D.blocks[con].name}», che è lo stesso posto`, letto = ore => Number.isFinite(ore) ? `a circa ${guida(ore).replace(/^circa /, '')} di strada` : 'lontano', PERCHE = {
-    mese: () => 'nel mese che avete scelto non si visita', mezzo: () => 'serve un fuoristrada, e questo viaggio non ce l\'ha', senzaauto: ore => `è ${letto(ore)} da dove dormite, e questo viaggio è senza auto`,
-    lontano: ore => `è ${letto(ore)} dal posto più vicino dove dormite: in giornata è troppo`, fatica: () => 'è più faticoso di quello che avete chiesto', tempo: () => 'non c\'è un giorno in cui ci stia senza orari impossibili'
+    mese: () => 'nel mese che avete scelto non si visita', mezzo: () => 'serve un fuoristrada, e questo viaggio non ce l\'ha', senzaauto: () => 'non sappiamo come ci si arriva senza auto', corse: () => 'non abbiamo trovato corse, con un orario che conosciamo, che ci arrivino in tempo', isola: () => 'in auto non ci si arriva: c\'è di mezzo il mare, o una strada che non conosciamo', strada: () => 'si passerebbe più tempo in viaggio che a vedere qualcosa',
+    lontano: ore => `è ${letto(ore)} dal posto più vicino dove dormite: è troppo, anche dormendo più vicino`, fatica: () => 'è più faticoso di quello che avete chiesto', tempo: () => 'non c\'è un giorno in cui ci stia senza orari impossibili'
   };
   return s.esito.senza.map(({ b, che, ore, con }) => esc(`«${p.D.blocks[b].name}» non ci sta: ${con ? gia(con) : PERCHE[che](ore)}.`)).join(' ');
 }
@@ -106,8 +112,8 @@ function trovati(p, s) {
 const G = (p, x) => C.guida(x.o.days, x.route, p.D, p.tempi, p.regole.limits.local_min);
 function giorno(p, x, i, tutto) {
   const d = x.o.days[i], h = G(p, x)[i].h, base = d.base && p.D.bases[d.base].name;
-  const voce = t => t.l ? `<li>${esc(A.nomePassaggio(p.D, t))}</li>` : `<li>${tutto && t.at ? `<span class="ora">${esc(t.at)}</span> ` : ''}${esc(t.b.name)}${tutto ? ` <small>${esc([t.b.optional && 'facoltativa', t.b.cost_eur == null ? 'prezzo da verificare' : t.b.cost_eur ? '~' + C.euro(t.b.cost_eur) : 'gratis'].filter(Boolean).join(' · '))}</small>` : ''}</li>`;
-  return `<div class="g"><b>Giorno ${i + 1}: ${esc(d.title)}</b>${d.programma.length ? `<ul>${d.programma.map(voce).join('')}</ul>` : ''}<small>${esc([h && maiu(guida(h)) + ' di guida', base && `notte ${A.prepA(base)} ${base}`].filter(Boolean).join(' · '))}</small>${tutto && d.nuova ? '<p class="small avv"><b>Giornata nuova:</b> gli orari li ha calcolati l\'app, con la strada e gli orari di apertura del catalogo. Nessuno l\'ha ancora provata così.</p>' : ''}${tutto && d.over_limit ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.over_limit)}</p>` : ''}${tutto && d.plan_b ? `<p class="small"><b>Piano B:</b> ${esc(d.plan_b)}</p>` : ''}</div>`;
+  const voce = t => t.l ? `<li>${tutto && t.at ? `<span class="ora">${esc(t.at)}</span> ` : ''}${esc(A.nomePassaggio(p.D, t))}${tutto ? ` <small>${esc(t.l.cost_eur == null ? 'prezzo da verificare' : t.l.cost_eur ? '~' + C.euro(t.l.cost_eur) : 'gratis')}</small>` : ''}</li>` : `<li>${tutto && t.at ? `<span class="ora">${esc(t.at)}</span> ` : ''}${esc(t.b.name)}${tutto ? ` <small>${esc([t.b.optional && 'facoltativa', t.b.cost_eur == null ? 'prezzo da verificare' : t.b.cost_eur ? '~' + C.euro(t.b.cost_eur) : 'gratis'].filter(Boolean).join(' · '))}</small>` : ''}</li>`;
+  return `<div class="g"><b>Giorno ${i + 1}: ${esc(d.title)}</b>${d.programma.length ? `<ul>${d.programma.map(voce).join('')}</ul>` : ''}<small>${esc([h && maiu(guida(h)) + ' di guida', base && `notte ${A.prepA(base)} ${base}`].filter(Boolean).join(' · '))}</small>${tutto && d.nuova ? '<p class="small avv"><b>Giornata nuova:</b> gli orari li ha calcolati l\'app, con la strada e gli orari di apertura del catalogo.' + (d.programma.some(t => t.l) ? ' L\'ora delle corse va ricontrollata prima di partire.' : '') + ' Nessuno l\'ha ancora provata così.</p>' : ''}${tutto && d.over_limit ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.over_limit)}</p>` : ''}${tutto && d.plan_b ? `<p class="small"><b>Piano B:</b> ${esc(d.plan_b)}</p>` : ''}</div>`;
 }
 function confronto(p, s) {
   const q = s.esito.proposte[s.guarda], a = p.ora, x = s.lato === 'prima' ? a : q, euro = m => m.costo == null ? 'da calcolare' : '~' + C.euro(cinque(m.costo)), n = m => m.giorni + ' giorni';

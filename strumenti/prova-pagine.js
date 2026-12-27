@@ -38,10 +38,11 @@ const server = http.createServer((q, r) => {
   // «Cambia qualcosa»: un viaggio che si può allungare con un giorno di un altro, e uno dove un desiderio non riesce ma c'è un altro viaggio da guardare. Si cercano nel catalogo di oggi
   const DA_CAMBIARE = {}, interi = async id => { const l = async f => JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', f), 'utf8')), D = await A.completa(l, id), tempi = await l(id + '/tempi.json'); return { D: { ...D, routes: D.routes.map(x => C.prezza(x, D, tempi, cat.regole.limits.local_min)) }, tempi }; };
   for (const { id } of POSTI) {
-    if (DA_CAMBIARE.si && DA_CAMBIARE.no) break;
+    if (['si', 'no', 'posto', 'corsa'].every(k => DA_CAMBIARE[k])) break;
     const { D, tempi } = await interi(id);
     for (const x of D.routes) { if (x.retired) continue; const r = { ...A.risposte(x, D, cat.regole.matching), mese: x.months[0] }, trova = k => M.cerca(x, D, r, tempi, cat.regole, '', { voglie: [k] }), y = trova('piu'), q = y.proposte[0], codice = S.codice({ id: x.id, r });
       if (!DA_CAMBIARE.posto && y.ora && x.vehicle === 'car') for (const b of M.chiedibili(y.ora, D, r)) { const e = M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [b.id] }); if (e.proposte.length && !/[,:(]/.test(b.name)) { const no = M.chiedibili(y.ora, D, r).map(z => M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [z.id] }).senza[0]).find(z => z?.che === 'lontano'); if (no) { DA_CAMBIARE.posto = { b, no: D.blocks[no.b], codice }; break; } } }
+      if (!DA_CAMBIARE.corsa && y.ora && x.vehicle === 'public') for (const b of M.chiedibili(y.ora, D, r)) { const q = M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [b.id] }).proposte[0]; if (q?.route.days.some(d => d.nuova && d.stops.some(s => s.link))) { DA_CAMBIARE.corsa = { b, codice, letti: q.route.days.length }; break; } }
       if (q && M.leggi(q.ricetta).some(g => g.r)) DA_CAMBIARE.si ||= { x, r, D, codice, q, n: y.proposte.length };
       const k = y.ora && M.voglie(y.ora, D).find(k => !['piu', 'meno'].includes(k) && !trova(k).proposte.length && M.altri(x, D, r, tempi, cat.regole, y.ora, { voglie: [k] }).length); if (k) DA_CAMBIARE.no ||= { x, k, codice }; }
   }
@@ -380,6 +381,11 @@ const server = http.createServer((q, r) => {
         // Dalla lista, senza scrivere: uno troppo lontano
         await p.locator('.posti summary').click(); const c = p.locator(`[data-cb=vedere][data-val="${no.id}"]`); if (!await c.isVisible()) visto.lista = true; await c.click(); await box.locator('text=non ci sta').first().waitFor(); if (!/di strada/.test(await box.innerText())) visto.perche = await box.innerText();
         await t('nonvedere').click(); if (await t('nonvedere').count() || await t('guarda').count()) visto.tolto = true;
+      } }),
+      pagina('Cambia qualcosa: senza auto, la giornata nuova dice a che ora si prende la corsa e che va ricontrollata', '#apri-' + DA_CAMBIARE.corsa.codice, '.cambia', { config: ACCESO, async poi(p, visto) {
+        const { b } = DA_CAMBIARE.corsa, t = s => p.locator(`.cambia [data-cb="${s}"]`); await p.locator('.posti summary').click(); await p.locator(`[data-cb=vedere][data-val="${b.id}"]`).click(); await t('guarda').first().click();
+        const g = await p.locator('.sara').allInnerTexts().then(L => L.join('\n')); if (!/\d\d:\d\d [^\n]*→|\d\d:\d\d [^\n]* (a|–|-|>) /.test(g) || !/L'ora delle corse va ricontrollata/.test(g)) visto.corsa = g; if (await largo(p)) visto.largo = true;
+        await t('accetta').click(); await t('era').waitFor(); if (/undefined|NaN/.test(await p.locator('#crea').innerText())) visto.rotto = true;
       } }),
       pagina('Cambia qualcosa: dove non si può lo dice, e fa vedere un altro viaggio', '#apri-' + no.codice, '.cambia', { config: ACCESO, async poi(p, visto) {
         const nome = await p.locator('h2').first().innerText(); await p.locator(`[data-cb=voglia][data-val=${no.k}]`).click(); await p.locator('.altri a').first().waitFor(); if (!/Nessun cambio possibile/.test(await p.locator('.cambia').innerText())) visto.testo = await p.locator('.cambia').innerText();

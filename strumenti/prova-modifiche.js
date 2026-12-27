@@ -28,11 +28,21 @@ function guai(q, P, { route, via, r, k, cat, ora, chiesti = [] }) {
   const aperta = L => L.filter(b => !D.blocks[b].optional && ['natura', 'mare', 'cammini', 'animali'].some(g => Sc.GUSTI[g][1].includes(D.blocks[b].category))).length;
   const tutto = x => x.o.costo.esatto * x.route.days.length, buono = { guida: () => G(route) - G(q.route) >= .4, costo: () => tutto(ora) - tutto(q) >= 20 && q.o.senzaPrezzo.every(b => prima.has(b.id)), piu: () => days.length === route.days.length + 1, meno: () => days.length === route.days.length - 1, vedere: () => chiesti.every(b => dopo.includes(b)) }[k] || (() => di(dopo) > di([...prima]) && (k !== 'natura' || aperta(dopo) >= aperta([...prima])));
   if (!buono()) no.push('non dà quello che si voleva');
-  // Le giornate nuove: si rifanno gli orari, uno per uno. Prima la strada, poi la visita, e chi ha un orario si trova aperto
-  const T = (a, z) => a === z ? 0 : tempi.min[tempi.points.indexOf(a)][tempi.points.indexOf(z)], min = s => +s.slice(0, 2) * 60 + +s.slice(3);
-  days.forEach((d, i) => { if (!d.nuova) return; let ora = 510, dove = days[i - 1].base;   // non si parte prima delle 8 e mezza
-    for (const s of d.stops) { const b = D.blocks[s.block], strada = b.pickup && b.base === dove ? 0 : T(dove, b.id), at = min(s.at); if (at < ora + strada) no.push(`giorno ${i + 1}: ${b.id} alle ${s.at}, ma non prima delle ${ora + strada} minuti`); if (Array.isArray(b.open) && (at < min(b.open[0]) || at > min(b.open[1]))) no.push(`giorno ${i + 1}: ${b.id} chiuso alle ${s.at}`); if (b.open === 'dark' && at < 1020) no.push(`${b.id} di giorno`); ora = at + (b.duration_h || 0) * 60; dove = b.id; }
-    if (d.stops.length > regole.limits.stops_day || !d.title || d.over_limit || d.stops.some(s => s.link)) no.push('giornata nuova: ' + d.title); });
+  // Le giornate nuove: si rifanno gli orari, uno per uno. Prima la strada o la corsa, poi la visita, e chi ha un orario si trova aperto
+  const T = (a, z) => a === z ? 0 : tempi.min[tempi.points.indexOf(a)][tempi.points.indexOf(z)], min = s => +s.slice(0, 2) * 60 + +s.slice(3), piedi = Sc.senzaAuto(D), gia = new Set(luoghi({ days: route.days.filter(d => K.modo(d, route) === 'public') }));
+  days.forEach((d, i) => { if (!d.nuova) return; const prima = days[i - 1].base, senza = K.modo(d, q.route) === 'public', dorme = b => D.blocks[b]?.base || b; let ora = d.stops[0].link ? 450 : 510, dove = prima;   // non si parte prima delle 8 e mezza, o delle 7 e mezza per una corsa
+    const va = (z, at, che) => { const b = D.blocks[z], strada = b?.pickup && b.base === dove || D.blocks[dove]?.pickup && D.blocks[dove].base === z ? 0 : T(dove, z); if (at != null && at < ora + strada) no.push(`giorno ${i + 1}: ${che} alle ${at} minuti, ma non prima di ${ora + strada}`);
+      if (senza && strada > 15 && !(strada <= regole.limits.local_min && (dorme(dove) === dorme(z) || D.links[che]))) no.push(`giorno ${i + 1}: senza auto da ${dove} a ${z}, ${strada} minuti`);
+      if (senza && D.links[che] && strada > 15 && dorme(dove) !== dorme(z) && !(T(z, dorme(dove)) <= 15)) no.push(`giorno ${i + 1}: la fermata ${z} è lontana da ${dove}`);
+      // Le isole, scritte a mano: in auto non ci si va, e non se ne esce
+      const isola = x => ['san-sebastian hermigua valle-gran-rey', 'drake', 'tortuguero', 'vestmannaeyjar', 'holbox'].findIndex(L => L.split(' ').includes(dorme(x))); if (!senza && isola(dove) !== isola(z)) no.push(`giorno ${i + 1}: in auto da ${dove} a ${z}, e c'è il mare`); dove = z; };
+    for (const s of d.stops) { const at = min(s.at);
+      if (s.link) { const l = D.links[s.link], [a, z] = s.back ? [l.to, l.from] : [l.from, l.to], fra = s.back ? l.runs_back : l.runs; va(a, at, s.link); ora = at + l.hours * 60; dove = z;
+        if (!(fra && l.every_min <= 60 && at >= min(fra[0]) && at <= min(fra[1])) && !D.routes.some(x => x.days.some(g => g.stops.some(y => y.link === s.link && !!y.back === !!s.back && y.at === s.at)))) no.push(`giorno ${i + 1}: l'ora ${s.at} di ${s.link} non è scritta da nessuna parte`);
+        if (s.back && !l.both_ways || !l.months.includes(r.mese) || l.overnight || l.weather && d.base !== prima) no.push(`giorno ${i + 1}: ${s.link} non si può prendere così`); if (!senza) no.push('una corsa in un giorno in auto: ' + s.link); continue; }
+      const b = D.blocks[s.block]; va(b.id, at, b.id); if (Array.isArray(b.open) && (at < min(b.open[0]) || at > min(b.open[1]))) no.push(`giorno ${i + 1}: ${b.id} chiuso alle ${s.at}`); if (b.open === 'dark' && at < 1020) no.push(`${b.id} di giorno`); ora = at + (b.duration_h || 0) * 60;
+      if (senza && !b.pickup && (b.car_free === false || !b.car_free && !piedi(b) && !gia.has(b.id))) no.push(`giorno ${i + 1}: ${b.id} senza auto non si sa come si raggiunge`); }
+    va(d.base, null, 'il letto'); if (luoghi({ days: [d] }).length > regole.limits.stops_day || !d.title || d.over_limit) no.push('giornata nuova: ' + d.title); });
   // La ricetta: si riscrive uguale, passa dal database, dal link e dal cuore
   const v = { dest: D.id, route: route.id, start: `2027-${due(r.mese)}-10`, r, ...(via ? { variante: via } : {}), modifiche: q.ricetta }, pulito = V.pulito(v), codice = S.codice({ id: route.id, r, via, m: q.ricetta });
   if (M.scrivi(M.leggi(q.ricetta)) !== q.ricetta || pulito?.modifiche !== q.ricetta || S.leggi(codice)?.m !== q.ricetta) no.push('ricetta');
@@ -62,7 +72,7 @@ function guai(q, P, { route, via, r, k, cat, ora, chiesti = [] }) {
 async function figlio() {
   const cat = await A.carica(leggi), regole = cat.regole;
   process.on('message', async ({ id, tutto }) => {
-    const P = await apri(id, cat), { D, tempi } = P, E = { id, n: {}, guai: [], cercati: 0, vuoti: [], altri: 0, lento: 0, posti: [0, 0], senza: {} };
+    const P = await apri(id, cat), { D, tempi } = P, E = { id, n: {}, guai: [], cercati: 0, vuoti: [], altri: 0, lento: 0, posti: [0, 0], senza: {}, corse: 0, notti: 0 };
     for (const [i, { route, via }] of P.vie.entries()) {
       const com = JSON.stringify(route), base = A.risposte(route, D, regole.matching), mesi = tutto ? route.months : [route.months[i % route.months.length]];
       for (const mese of mesi) {
@@ -82,7 +92,7 @@ async function figlio() {
       // Un posto che si vuole vedere: quattro per percorso, e poi due insieme
       { const r = { ...base, mese: mesi[0] }, { ora } = M.cerca(route, D, r, tempi, regole, '', { voglie: [] }), L = ora ? M.chiedibili(ora, D, r) : [], scelti = L.filter((_, j) => j % Math.ceil(L.length / 4) === i % Math.ceil(L.length / 4)), nome = `${route.id}${via && ':' + via} ${r.mese}`, riusciti = [];
         const va = (chiesti, tieni = []) => { const t0 = performance.now(), x = M.aggiungi(route, D, r, tempi, regole, '', { vedere: chiesti, tieni }); E.lento = Math.max(E.lento, performance.now() - t0); for (const q of x.proposte) { for (const g of guai(q, P, { route, via, r, k: 'vedere', cat, ora, chiesti: chiesti.filter(b => !x.senza.some(y => y.b === b)) })) E.guai.push([nome, 'vedere ' + chiesti, q.ricetta, g]); if (tieni.some(b => !luoghi(q.route).includes(b))) E.guai.push([nome, 'tolto quello da tenere', q.ricetta]); } return x; };
-        for (const b of scelti) { const x = va([b.id]), q = x.proposte[0]; E.posti[0]++; if (q) { E.posti[1]++; riusciti.push(b.id); const perso = M.differenze(ora, q).via[0]; if (perso) va([b.id], [perso.id]); } else { const che = x.senza[0]?.che; E.senza[che] = (E.senza[che] || 0) + 1; } }
+        for (const b of scelti) { const x = va([b.id]), q = x.proposte[0]; E.posti[0]++; if (q) { E.posti[1]++; const letti = y => y.route.days.map(d => d.base).filter((b, i, L) => b !== L[i - 1]).join(); if (q.route.days.some(d => d.nuova && d.stops.some(s => s.link))) E.corse++; if (letti(q) !== letti(ora)) E.notti++; riusciti.push(b.id); const perso = M.differenze(ora, q).via[0]; if (perso) va([b.id], [perso.id]); } else { const che = x.senza[0]?.che; E.senza[che] = (E.senza[che] || 0) + 1; } }
         if (riusciti.length > 1) va(riusciti.slice(0, 2)); }
       if (JSON.stringify(route) !== com) E.guai.push([route.id, 'il percorso scritto è cambiato']);
     }
@@ -101,9 +111,9 @@ async function padre() {
   { const y = M.cambiato(route, D, { modifiche: 'g1-99', r }, tempi, regole), z = M.cambiato(route, D, { r }, tempi, regole); prova('una ricetta che non si legge: il viaggio com\'era, e si dice', y.route === route && y.rivedere.length === 1 && z.route === route && !z.rivedere.length, y.rivedere); }
 
   // La ricetta
-  const buone = ['g1-8', 'g1-2~hr-laghi--g4~g5-8', 'g1~hr-laghi--da-spalato--g2-3~g4--no--hr-luogo~g5--si--hr-altro--0930~g6', 'g1--no--a--no--b--si--c-d--1615'];
+  const buone = ['g1-8', 'g1-2~hr-laghi--g4~g5-8', 'g1~hr-laghi--da-spalato--g2-3~g4--no--hr-luogo~g5--si--hr-altro--0930~g6', 'g1--no--a--no--b--si--c-d--1615', 'g1~g2--no--a--si--bus--0930--si--b--1100--ri--bus--1730~g3'];
   prova('una ricetta si legge e si riscrive uguale', buone.every(x => M.scrivi(M.leggi(x)) === x), buone.map(x => M.leggi(x) && M.scrivi(M.leggi(x))));
-  const storte = ['', 'x', 'g0', 'g3-1', 'g1--no', 'g1--si--a', 'g1--si--a--9999', 'g1-2--no--a', 'g1~', '~g1', 'g1~~g2', 'a--b--c--g1', 'g1<b>', 'G1', 'g1 ', 'g1-99', 'g1--forse--a', 'g1.g2', null, 5, {}, 'g1~'.repeat(200) + 'g2'];
+  const storte = ['', 'x', 'g0', 'g3-1', 'g1--no', 'g1--si--a', 'g1--si--a--9999', 'g1--ri--a', 'g1--ro--a--0930', 'g1-2--no--a', 'g1~', '~g1', 'g1~~g2', 'a--b--c--g1', 'g1<b>', 'G1', 'g1 ', 'g1-99', 'g1--forse--a', 'g1.g2', null, 5, {}, 'g1~'.repeat(200) + 'g2'];
   prova('una ricetta scritta male non si legge', storte.every(x => M.leggi(x) === null), storte.filter(x => M.leggi(x)));
   const v = { dest: 'croazia', route: route.id, start: `2027-${due(r.mese)}-10`, r };
   prova('  e nel viaggio non entra', storte.filter(x => x !== 'x' && !/^g|^a/.test(String(x))).every(x => !('modifiche' in V.pulito({ ...v, modifiche: x }))) && !('scambi' in V.pulito({ ...v, modifiche: 'g1-8', scambi: 'g2-a-b' })));
@@ -132,7 +142,7 @@ async function padre() {
   prova(`${somma(x => x.cercati)} ricerche: ogni cambio è un viaggio vero, dà quello che si voleva e non dice cose false`, somma(x => x.cercati) > 500 && !male.length, [male.length, ...male.slice(0, 8)]);
   prova('ogni desiderio riesce in qualche percorso', Object.keys(M.VOGLIE).every(k => n[k]?.[1]), n);
   prova(`dove non riesce, ${somma(x => x.altri)} volte c'è un altro viaggio da guardare`, somma(x => x.altri) > 0);
-  { const [n, si] = [0, 1].map(j => somma(x => x.posti[j])), W = {}; for (const x of E) for (const k in x.senza) W[k] = (W[k] || 0) + x.senza[k]; prova(`${n} posti chiesti, ${si} con una giornata nuova (${Math.round(si / n * 100)}%); degli altri si sa il perché`, si / n > .25 && Object.keys(W).every(k => ['gia', 'mese', 'mezzo', 'senzaauto', 'lontano', 'fatica', 'tempo'].includes(k)), W); }
+  { const [n, si] = [0, 1].map(j => somma(x => x.posti[j])), W = {}; for (const x of E) for (const k in x.senza) W[k] = (W[k] || 0) + x.senza[k]; prova(`${n} posti chiesti, ${si} con una giornata nuova (${Math.round(si / n * 100)}%), ${somma(x => x.corse)} volte con una corsa e ${somma(x => x.notti)} dormendo altrove; degli altri si sa il perché`, si / n > .25 && somma(x => x.corse) && somma(x => x.notti) && Object.keys(W).every(k => ['gia', 'mese', 'mezzo', 'senzaauto', 'corse', 'isola', 'strada', 'lontano', 'fatica', 'tempo'].includes(k)), W); }
   prova('la ricerca più lenta resta sotto i 2 secondi', Math.max(...E.map(x => x.lento)) < 2000, E.map(x => [x.id, Math.round(x.lento)]));
   console.log('      ' + Object.entries(n).map(([k, [a, b]]) => `${M.VOGLIE[k][0]} ${Math.round(b / a * 100)}%`).join(', ') + `. La più lenta: ${Math.round(Math.max(...E.map(x => x.lento)))} ms`);
   console.log(`\n${ok} ok, ${ko} no`); process.exit(ko ? 1 : 0);
