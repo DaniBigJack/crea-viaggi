@@ -5,6 +5,13 @@ const ord = L => [...L].sort().join(' '), parti = s => s.split(' ').filter(Boole
 const dati = { giorni: 8, luoghi: [['peles', 'Il castello di Peleș'], ['pelisor', 'Pelișor, il castello piccolo'], ['bran', 'Il castello di Bran'], ['sighi', 'La cittadella di Sighișoara'], ['sinaia', 'Il monastero di Sinaia']].map(([id, name]) => ({ id, name })) };
 // [frase, desideri, posti da tenere, deve restare un pezzo non capito]. Inventate da noi: quelle vere delle persone vanno aggiunte qui, quando ci sono. Le ultime 40 sono state scritte prima di provarle: al primo colpo ne andavano bene 35
 const FRASI = [
+  // Chi cammina poco non chiede più camminate; se è nel viaggio che si cammina poco, sì
+  ['mia madre cammina poco ma adora i fiori','','',1],
+  ['i nonni camminano poco','','',1],
+  ['mio padre fa fatica a camminare','','',1],
+  ['ho problemi a camminare, vorrei più mare','mare','',1],
+  ['mia figlia non cammina ancora','','',1],
+  ['si cammina poco','cammini'],
   ['vorrei guidare meno e vedere più mare','guida mare'],
   ['Meno guida','guida'],
   ['meno guida più mare','guida mare'],

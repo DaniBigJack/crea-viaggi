@@ -47,7 +47,9 @@
     if (/\b((?:va)(nno)? bene|gia|perfett\w*)\b/.test(c) && !meno && !piu) return 0;
     return meno ? -1 : proprio || TANTO.test(c) || PIACE.test(c) ? 1 : prima || 1;
   };
-  const temi = c => PERSONA.test(c) ? [] : Object.keys(TEMI).filter(k => TEMI[k].test(k === 'costo' ? c.replace(/\b(la|le|sulla|lungo la) cost[ae]\b/g, '') : k === 'cammini' ? c : c.replace(/\ba piedi\b/g, '')));
+  // "Mia madre cammina poco", "fa fatica a camminare": è un limite di chi parte, non un desiderio. "Si cammina poco" invece parla del viaggio
+  const LIMITE = c => /\b(?:cammin)(a|o|ano) (molto |troppo |piuttosto )?(poco|male|piano|lent\w+|a fatica|con fatica)\b/.test(c) && !/\bsi cammina\b/.test(c) || /\b(fatica|difficolta|problemi|dolor[ei]|mal\w*) (a|di|nel|per|quando) cammin\w*/.test(c);
+  const temi = c => PERSONA.test(c) || LIMITE(c) ? [] : Object.keys(TEMI).filter(k => TEMI[k].test(k === 'costo' ? c.replace(/\b(la|le|sulla|lungo la) cost[ae]\b/g, '') : k === 'cammini' ? c : c.replace(/\ba piedi\b/g, '')));
 
   // I pezzi della frase: [inizio, fine, come]. come: 'invece' = quello che segue si vuole di meno, 'motivo' = spiega soltanto
   // s: lo stesso testo dove "è" non si confonde con "e"
