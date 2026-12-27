@@ -41,6 +41,7 @@ const server = http.createServer((q, r) => {
     if (DA_CAMBIARE.si && DA_CAMBIARE.no) break;
     const { D, tempi } = await interi(id);
     for (const x of D.routes) { if (x.retired) continue; const r = { ...A.risposte(x, D, cat.regole.matching), mese: x.months[0] }, trova = k => M.cerca(x, D, r, tempi, cat.regole, '', { voglie: [k] }), y = trova('piu'), q = y.proposte[0], codice = S.codice({ id: x.id, r });
+      if (!DA_CAMBIARE.posto && y.ora && x.vehicle === 'car') for (const b of M.chiedibili(y.ora, D, r)) { const e = M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [b.id] }); if (e.proposte.length && !/[,:(]/.test(b.name)) { const no = M.chiedibili(y.ora, D, r).map(z => M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [z.id] }).senza[0]).find(z => z?.che === 'lontano'); if (no) { DA_CAMBIARE.posto = { b, no: D.blocks[no.b], codice }; break; } } }
       if (q && M.leggi(q.ricetta).some(g => g.r)) DA_CAMBIARE.si ||= { x, r, D, codice, q, n: y.proposte.length };
       const k = y.ora && M.voglie(y.ora, D).find(k => !['piu', 'meno'].includes(k) && !trova(k).proposte.length && M.altri(x, D, r, tempi, cat.regole, y.ora, { voglie: [k] }).length); if (k) DA_CAMBIARE.no ||= { x, k, codice }; }
   }
@@ -370,6 +371,15 @@ const server = http.createServer((q, r) => {
         if (fuoriDi.length || /ristoranti/i.test(JSON.stringify(await p.evaluate(() => ({ ...localStorage, ...sessionStorage, dove: location.href }))))) visto.esce = fuoriDi;
         await campo.fill('boh'); await p.locator('[data-cb=voglia][data-val=piu]').click(); if (await p.locator('.capito').count() || await campo.inputValue() !== 'boh') visto.tocco = await campo.inputValue();
         await campo.press('Enter'); await p.locator('.capito', { hasText: '«boh»' }).waitFor(); if (await p.locator('[data-cb=voglia][aria-pressed=true]').count()) visto.boh = 'accende qualcosa che non ha capito';
+      } }),
+      pagina('Cambia qualcosa: un posto scritto per nome entra in una giornata nuova, e di uno troppo lontano si dice il perché', '#apri-' + DA_CAMBIARE.posto.codice, '.cambia', { config: ACCESO, async poi(p, visto) {
+        const { b, no } = DA_CAMBIARE.posto, prima = await giorni(p), box = p.locator('.cambia'), t = s => p.locator(`.cambia [data-cb="${s}"]`), campo = p.locator('#cambia-t');
+        await campo.fill('Vorrei vedere ' + b.name); await campo.press('Enter'); await t('guarda').first().waitFor(); if (!(await p.locator('.capito').innerText()).includes(`vedere «${b.name}»`) || !(await p.locator('.cambio .arriva').first().innerText()).includes(b.name)) visto.capito = await box.innerText(); if (await giorni(p) !== prima) visto.dasolo = true;
+        await t('guarda').first().click(); await p.locator('.sara', { hasText: 'Giornata nuova' }).first().waitFor(); if (await largo(p)) visto.largo = true;
+        await t('accetta').click(); await t('era').waitFor(); if (await giorni(p) === prima || !(await giorni(p)).includes(b.name)) visto.accettato = await giorni(p); await t('era').click(); await box.locator('text=com\'era').first().waitFor(); if (await giorni(p) !== prima) visto.era = await giorni(p);
+        // Dalla lista, senza scrivere: uno troppo lontano
+        await p.locator('.posti summary').click(); const c = p.locator(`[data-cb=vedere][data-val="${no.id}"]`); if (!await c.isVisible()) visto.lista = true; await c.click(); await box.locator('text=non ci sta').first().waitFor(); if (!/di strada/.test(await box.innerText())) visto.perche = await box.innerText();
+        await t('nonvedere').click(); if (await t('nonvedere').count() || await t('guarda').count()) visto.tolto = true;
       } }),
       pagina('Cambia qualcosa: dove non si può lo dice, e fa vedere un altro viaggio', '#apri-' + no.codice, '.cambia', { config: ACCESO, async poi(p, visto) {
         const nome = await p.locator('h2').first().innerText(); await p.locator(`[data-cb=voglia][data-val=${no.k}]`).click(); await p.locator('.altri a').first().waitFor(); if (!/Nessun cambio possibile/.test(await p.locator('.cambia').innerText())) visto.testo = await p.locator('.cambia').innerText();

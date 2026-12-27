@@ -5,9 +5,9 @@ const A = window.Abbina, C = window.Componi, M = window.Modifiche, P = window.Pa
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const maiu = s => s[0].toUpperCase() + s.slice(1), elenco = L => window.Voli.elenco(L);
 
-// Lo stato di un viaggio. L: le ricette accettate, una dopo l'altra; l'ultima è il viaggio di adesso. esito: quello che si è trovato; guarda: la proposta aperta nel confronto; lato: quale programma sta sulla cartina; testo: quello che si sta scrivendo; capito: che cosa se n'è capito, a parole
-const nuovo = m => ({ L: m ? [m] : [], voglie: new Set(), tieni: new Set(), esito: null, guarda: null, lato: 'dopo', detto: '', testo: '', capito: '' });
-const pulisci = s => Object.assign(s, { voglie: new Set(), tieni: new Set(), esito: null, guarda: null, lato: 'dopo', detto: '', testo: '', capito: '' });
+// Lo stato di un viaggio. L: le ricette accettate, una dopo l'altra; l'ultima è il viaggio di adesso. esito: quello che si è trovato; guarda: la proposta aperta nel confronto; lato: quale programma sta sulla cartina; vedere: i posti da aggiungere; testo: quello che si sta scrivendo; capito: che cosa se n'è capito, a parole
+const nuovo = m => ({ L: m ? [m] : [], voglie: new Set(), tieni: new Set(), vedere: new Set(), esito: null, guarda: null, lato: 'dopo', detto: '', testo: '', capito: '' });
+const pulisci = s => Object.assign(s, { voglie: new Set(), tieni: new Set(), vedere: new Set(), esito: null, guarda: null, lato: 'dopo', detto: '', testo: '', capito: '' });
 
 // ——— le differenze, a parole ———
 const giorni = n => n === 1 ? 'un giorno' : n + ' giorni', cinque = n => Math.round(n / 5) * 5;
@@ -39,9 +39,9 @@ function prepara(p, s) {
   if (n > s.L.length) { pulisci(s); s.detto = s.L.length ? 'L\'ultimo cambio qui non regge più, e l\'abbiamo tolto. Gli altri restano.' : 'Il cambio che avevate scelto qui non regge più: questo è di nuovo il viaggio com\'era.'; }
   return { ...p, prima, ora: s.L.length ? ora : prima };
 }
-const chiave = s => JSON.stringify([s.L.at(-1) || '', [...s.voglie], [...s.tieni]]);
+const chiave = s => JSON.stringify([s.L.at(-1) || '', [...s.voglie], [...s.tieni], [...s.vedere]]);
 function cerca(p, s) {
-  const vuoi = { voglie: [...s.voglie], tieni: [...s.tieni] }, x = M.cerca(p.com, p.D, p.r, p.tempi, p.regole, p.ora.ricetta, vuoi);
+  const vuoi = { voglie: [...s.voglie], tieni: [...s.tieni], vedere: [...s.vedere] }, x = M[s.vedere.size ? 'aggiungi' : 'cerca'](p.com, p.D, p.r, p.tempi, p.regole, p.ora.ricetta, vuoi);
   s.esito = { di: chiave(s), ...x, altri: x.proposte.length ? [] : M.altri(p.com, p.D, p.r, p.tempi, p.regole, p.ora, vuoi) };
 }
 
@@ -49,42 +49,57 @@ function cerca(p, s) {
 const tocco = (che, valore, testo, classe = 'btn ghost', altro = '') => `<button class="${classe}" type="button" data-cb="${che}" data-val="${esc(valore)}"${altro}>${testo}</button>`;
 // Quello che si è scritto diventa desideri accesi, che si vedono e si possono spegnere, e una frase che dice che cosa si è capito e che cosa no. Nessun cambio parte da qui
 function ascolta(p, s) {
-  const qui = new Set(M.voglie(p.ora, p.D)), nomeV = k => `«${M.VOGLIE[k][0]}»`, posti = [...new Set(p.ora.o.days.flatMap(d => d.tappe.map(t => t.b.id)))].map(id => p.D.blocks[id]);
-  const x = P.capisci(s.testo, { giorni: p.ora.m.giorni, luoghi: posti }), si = x.voglie.filter(k => qui.has(k)), no = x.voglie.filter(k => !qui.has(k));
-  s.voglie = new Set(si); s.tieni = new Set(x.tieni);
+  const qui = new Set(M.voglie(p.ora, p.D)), nomeV = k => `«${M.VOGLIE[k][0]}»`, ci = new Set(p.ora.o.days.flatMap(d => d.tappe.map(t => t.b.id))), posti = [...ci].map(id => p.D.blocks[id]), altri = Object.values(p.D.blocks).filter(b => !ci.has(b.id));
+  const x = P.capisci(s.testo, { giorni: p.ora.m.giorni, luoghi: posti, altri }), si = x.voglie.filter(k => qui.has(k)), no = x.voglie.filter(k => !qui.has(k));
+  s.voglie = new Set(si); s.tieni = new Set(x.tieni); s.vedere = new Set(x.vedere);
   s.capito = [
-    si.length || x.tieni.length ? `Abbiamo capito: ${elenco([...si.map(nomeV), ...x.tieni.map(b => `tenere «${p.D.blocks[b].name}»`)])}. Se non è così, ${si.length ? 'toccate qui sotto per cambiare' : 'riscrivetelo'}.` : '',
-    !si.length && x.tieni.length ? 'E che cosa vorreste diverso?' : '', x.molti && (si.includes('piu') || si.includes('meno')) ? 'Si cambia un giorno alla volta: accettato il primo, si può continuare.' : '',
+    si.length || x.tieni.length || x.vedere.length ? `Abbiamo capito: ${elenco([...x.vedere.map(b => `vedere «${p.D.blocks[b].name}»`), ...si.map(nomeV), ...x.tieni.map(b => `tenere «${p.D.blocks[b].name}»`)])}. Se non è così, ${si.length || x.vedere.length ? 'toccate qui sotto per cambiare' : 'riscrivetelo'}.` : '',
+    !si.length && !x.vedere.length && x.tieni.length ? 'E che cosa vorreste diverso?' : '', x.molti && (si.includes('piu') || si.includes('meno')) ? 'Si cambia un giorno alla volta: accettato il primo, si può continuare.' : '',
     no.length ? `Per questo viaggio non si può chiedere: ${elenco(no.map(nomeV))}.` : '', x.dubbi.length ? `Questo non l'abbiamo capito, o qui non si può ancora chiedere: ${elenco(x.dubbi.map(d => `«${d}»`))}.` : '',
-    !si.length && !x.tieni.length ? 'Provate con parole semplici, come «guidare meno» o «più mare», oppure toccate qui sotto.' : ''
+    !si.length && !x.tieni.length && !x.vedere.length ? 'Provate con parole semplici, come «guidare meno» o «più mare», o con il nome di un posto, oppure toccate qui sotto.' : ''
   ].filter(Boolean).join(' ');
 }
 const scrivi = s => `<form class="aparole"><label for="cambia-t">Scrivetelo con parole vostre</label><div><input id="cambia-t" type="text" maxlength="${P.LUNGO}" autocomplete="off" enterkeyhint="search" placeholder="Guidare meno e vedere più mare" value="${esc(s.testo)}"><button class="btn sec" type="submit">Cerca</button></div></form>${s.capito ? `<p class="nota capito" role="status" tabindex="-1">${esc(s.capito)}</p>` : ''}`;
 function chips(p, s) {
   const L = M.voglie(p.ora, p.D);
-  return `<div class="chips wrap" role="group" aria-label="Che cosa vorreste">${L.map(k => tocco('voglia', k, esc(M.VOGLIE[k][0]), '', ` aria-pressed="${s.voglie.has(k)}"`)).join('')}</div>`;
+  return `<div class="chips wrap" role="group" aria-label="Che cosa vorreste">${L.map(k => tocco('voglia', k, esc(M.VOGLIE[k][0]), '', ` aria-pressed="${s.voglie.has(k)}"`)).join('')}</div>${posti(p, s)}`;
+}
+// I posti che nel viaggio non ci sono, i più vicini a dove si dorme per primi: chi non ne conosce i nomi li sceglie da qui
+function posti(p, s) {
+  const n = new Map(p.tempi.points.map((x, i) => [x, i])), letti = [...new Set(p.ora.route.days.map(d => d.base).filter(Boolean))], quanto = b => Math.min(...letti.map(l => p.tempi.min[n.get(l)]?.[n.get(b.id)] ?? 9999));
+  const L = M.chiedibili(p.ora, p.D, p.r).filter(b => !s.vedere.has(b.id)).map(b => [b, quanto(b)]).sort((a, b) => a[1] - b[1]).map(x => x[0]); if (!L.length || s.vedere.size > 2) return '';
+  return `<details class="posti"${s.aperti ? ' open' : ''}><summary>Aggiungi un posto<small>${L.length === 1 ? 'Uno che nel viaggio non c\'è' : L.length + ' che nel viaggio non ci sono'}</small></summary><p class="small mute">Per primi quelli più vicini a dove dormite.</p><div class="chips wrap">${L.map(b => tocco('vedere', b.id, esc(b.name), '')).join('')}</div></details>`;
 }
 function proposta(p, s, q, i) {
   const { via, nuovi } = M.differenze(p.ora, q), [titolo, resto] = delta(p.ora, q, [...s.voglie]);
-  return `<li class="cambio"><h4>${esc(maiu(elenco(titolo)))}<small>${esc(maiu(resto.join(' · ')))}</small></h4>
+  const con = [...s.vedere].map(b => p.D.blocks[b]).filter(b => q.route.days.some(d => d.stops.some(t => t.block === b.id)));
+  return `<li class="cambio"><h4>${esc(maiu(elenco([...(con.length ? ['con ' + nomi(con)] : []), ...titolo])))}<small>${esc(maiu(resto.join(' · ')))}</small></h4>
     ${righe('Arriva', nuovi, 'arriva')}${righe('Se ne va', via, 'va', b => s.tieni.size < 4 ? tocco('tieni', b.id, 'Tienilo', 'btn ghost', ` aria-label="${esc(`Tieni «${b.name}»`)}"`) : '')}
     <p class="small mute">${esc(toccati(p, q))}. Il resto non si tocca.</p>
     ${tocco('guarda', i, 'Confronta i giorni', 'btn sec wide')}</li>`;
 }
+// I posti che non ci stanno, ognuno con il suo perché
+function senza(p, s) {
+  const gia = con => `nel viaggio c'è già «${p.D.blocks[con].name}», che è lo stesso posto`, letto = ore => Number.isFinite(ore) ? `a circa ${guida(ore).replace(/^circa /, '')} di strada` : 'lontano', PERCHE = {
+    mese: () => 'nel mese che avete scelto non si visita', mezzo: () => 'serve un fuoristrada, e questo viaggio non ce l\'ha', senzaauto: ore => `è ${letto(ore)} da dove dormite, e questo viaggio è senza auto`,
+    lontano: ore => `è ${letto(ore)} dal posto più vicino dove dormite: in giornata è troppo`, fatica: () => 'è più faticoso di quello che avete chiesto', tempo: () => 'non c\'è un giorno in cui ci stia senza orari impossibili'
+  };
+  return s.esito.senza.map(({ b, che, ore, con }) => esc(`«${p.D.blocks[b].name}» non ci sta: ${con ? gia(con) : PERCHE[che](ore)}.`)).join(' ');
+}
 // Perché non c'è niente, e che cosa si può fare
 function niente(p, s) {
   const nome = k => `«${M.VOGLIE[k][0]}»`, W = [...s.voglie], { sole, altri } = s.esito;
-  const perche = s.tieni.size ? `Tenendo ${esc(nomi([...s.tieni].map(b => p.D.blocks[b])))} non c'è un cambio che regga.`
+  const perche = s.vedere.size ? s.esito.senza.length ? senza(p, s) : `Insieme non si può: ${esc(nomi([...s.vedere].map(b => p.D.blocks[b])))} da ${s.vedere.size > 1 ? 'soli ci stanno' : 'solo ci sta'}, ma non con ${esc(elenco(W.map(nome)))}.` : s.tieni.size ? `Tenendo ${esc(nomi([...s.tieni].map(b => p.D.blocks[b])))} non c'è un cambio che regga.`
     : W.length > 1 ? `Insieme non si può: nessun cambio dà ${esc(elenco(W.map(nome)))} senza rovinare il resto.${sole.length ? ` Da ${sole.length === 1 ? 'sola' : 'sole'} si può: ${esc(elenco(sole.map(nome)))}.` : ''}`
     : `Usiamo solo giornate già controllate, e nessuna di quelle che abbiamo qui dà ${esc(nome(W[0]))} senza un tragitto troppo lungo, un posto chiuso o un giorno che non torna.`;
   return `<p>${perche}</p>${altri.length ? `<p class="small">Ma un altro viaggio, già pronto, è più vicino a quello che volete:</p><ul class="altri">${altri.map(x => `<li><a class="btn sec wide" href="${esc(p.codice(x))}">${esc(x.route.name)}</a><small>${esc(maiu(delta(p.ora, x)[1].join(' · ')))}</small></li>`).join('')}</ul>` : ''}`;
 }
 function trovati(p, s) {
-  if (!s.voglie.size) return '';
-  const fermi = s.tieni.size ? `<p class="small">Restano: ${[...s.tieni].map(b => tocco('lascia', b, `${esc(p.D.blocks[b].name)} <span aria-hidden="true">✕</span>`, 'fermo', ` aria-label="${esc('Non serve tenere ' + p.D.blocks[b].name)}"`)).join(' ')}</p>` : '';
+  if (!s.voglie.size && !s.vedere.size) return '';
+  const fermi = (s.vedere.size ? `<p class="small">Da vedere: ${[...s.vedere].map(b => tocco('nonvedere', b, `${esc(p.D.blocks[b].name)} <span aria-hidden="true">✕</span>`, 'fermo', ` aria-label="${esc('Non serve ' + p.D.blocks[b].name)}"`)).join(' ')}</p>` : '') + ( s.tieni.size ? `<p class="small">Restano: ${[...s.tieni].map(b => tocco('lascia', b, `${esc(p.D.blocks[b].name)} <span aria-hidden="true">✕</span>`, 'fermo', ` aria-label="${esc('Non serve tenere ' + p.D.blocks[b].name)}"`)).join(' ')}</p>` : '');
   if (s.esito?.di !== chiave(s)) return `${fermi}<p class="mute" role="status">Cerco i cambi che reggono…</p>`;
   const n = s.esito.proposte.length;
-  return `${fermi}<p class="quanti" role="status">${n ? n === 1 ? 'Un cambio possibile. Niente cambia finché non accettate.' : `${n} cambi possibili. Niente cambia finché non accettate.` : 'Nessun cambio possibile.'}</p>${n ? `<ul class="cambi-l">${s.esito.proposte.map((q, i) => proposta(p, s, q, i)).join('')}</ul>` : niente(p, s)}`;
+  return `${fermi}<p class="quanti" role="status">${n ? n === 1 ? 'Un cambio possibile. Niente cambia finché non accettate.' : `${n} cambi possibili. Niente cambia finché non accettate.` : 'Nessun cambio possibile.'}</p>${n ? `${s.esito.senza?.length ? `<p class="small">${senza(p, s)}</p>` : ''}<ul class="cambi-l">${s.esito.proposte.map((q, i) => proposta(p, s, q, i)).join('')}</ul>` : niente(p, s)}`;
 }
 
 // ——— il confronto: adesso e con il cambio ———
@@ -92,7 +107,7 @@ const G = (p, x) => C.guida(x.o.days, x.route, p.D, p.tempi, p.regole.limits.loc
 function giorno(p, x, i, tutto) {
   const d = x.o.days[i], h = G(p, x)[i].h, base = d.base && p.D.bases[d.base].name;
   const voce = t => t.l ? `<li>${esc(A.nomePassaggio(p.D, t))}</li>` : `<li>${tutto && t.at ? `<span class="ora">${esc(t.at)}</span> ` : ''}${esc(t.b.name)}${tutto ? ` <small>${esc([t.b.optional && 'facoltativa', t.b.cost_eur == null ? 'prezzo da verificare' : t.b.cost_eur ? '~' + C.euro(t.b.cost_eur) : 'gratis'].filter(Boolean).join(' · '))}</small>` : ''}</li>`;
-  return `<div class="g"><b>Giorno ${i + 1}: ${esc(d.title)}</b>${d.programma.length ? `<ul>${d.programma.map(voce).join('')}</ul>` : ''}<small>${esc([h && maiu(guida(h)) + ' di guida', base && `notte ${A.prepA(base)} ${base}`].filter(Boolean).join(' · '))}</small>${tutto && d.over_limit ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.over_limit)}</p>` : ''}${tutto && d.plan_b ? `<p class="small"><b>Piano B:</b> ${esc(d.plan_b)}</p>` : ''}</div>`;
+  return `<div class="g"><b>Giorno ${i + 1}: ${esc(d.title)}</b>${d.programma.length ? `<ul>${d.programma.map(voce).join('')}</ul>` : ''}<small>${esc([h && maiu(guida(h)) + ' di guida', base && `notte ${A.prepA(base)} ${base}`].filter(Boolean).join(' · '))}</small>${tutto && d.nuova ? '<p class="small avv"><b>Giornata nuova:</b> gli orari li ha calcolati l\'app, con la strada e gli orari di apertura del catalogo. Nessuno l\'ha ancora provata così.</p>' : ''}${tutto && d.over_limit ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.over_limit)}</p>` : ''}${tutto && d.plan_b ? `<p class="small"><b>Piano B:</b> ${esc(d.plan_b)}</p>` : ''}</div>`;
 }
 function confronto(p, s) {
   const q = s.esito.proposte[s.guarda], a = p.ora, x = s.lato === 'prima' ? a : q, euro = m => m.costo == null ? 'da calcolare' : '~' + C.euro(cinque(m.costo)), n = m => m.giorni + ' giorni';
@@ -126,7 +141,7 @@ function attiva(el, p, s, cambiato) {
     x.focus({ preventScroll: true }); if (su) x.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   };
   // Prima si vede il tocco, poi si cerca: su un telefono lento può volerci un attimo
-  const trova = fuoco => { s.guarda = null; s.detto = ''; disegna(fuoco); if (!s.voglie.size) return; const di = chiave(s); setTimeout(() => { if (di !== chiave(s) || !el.isConnected) return; cerca(p, s); disegna(fuoco); }, 30); };
+  const trova = fuoco => { s.guarda = null; s.detto = ''; disegna(fuoco); if (!s.voglie.size && !s.vedere.size) return; const di = chiave(s); setTimeout(() => { if (di !== chiave(s) || !el.isConnected) return; cerca(p, s); disegna(fuoco); }, 30); };
   const sel = (che, v) => `[data-cb="${che}"][data-val="${v}"]`, contrari = { piu: 'meno', meno: 'piu' };
   el.oninput = e => { if (e.target.id === 'cambia-t') s.testo = e.target.value; };
   el.onsubmit = e => {
@@ -136,7 +151,9 @@ function attiva(el, p, s, cambiato) {
   el.onclick = e => {
     const b = e.target.closest('[data-cb]'); if (!b) return;
     const che = b.dataset.cb, v = b.dataset.val;
-    if (che === 'voglia') { s.capito = ''; if (!s.voglie.delete(v)) { s.voglie.add(v); s.voglie.delete(contrari[v]); } if (!s.voglie.size) s.tieni.clear(); trova(sel(che, v)); }
+    if (che === 'voglia') { s.capito = ''; if (!s.voglie.delete(v)) { s.voglie.add(v); s.voglie.delete(contrari[v]); } if (!s.voglie.size && !s.vedere.size) s.tieni.clear(); trova(sel(che, v)); }
+    else if (che === 'vedere') { s.capito = ''; s.vedere.add(v); s.aperti = false; trova(sel('nonvedere', v)); }
+    else if (che === 'nonvedere') { s.capito = ''; s.vedere.delete(v); trova('#cambia'); }
     else if (che === 'tieni') { s.capito = ''; s.tieni.add(v); trova(sel('lascia', v)); }
     else if (che === 'lascia') { s.capito = ''; s.tieni.delete(v); trova('#cambia'); }
     else if (che === 'guarda') { s.guarda = Number(v); s.lato = 'dopo'; disegna('#cambia-c', true); }

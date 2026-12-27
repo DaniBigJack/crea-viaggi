@@ -108,4 +108,11 @@ prova(`${tutti} posti da tenere: ${trovati} trovati, nessuno scambiato con un al
 const strani = ['più '.repeat(200), 'meno più '.repeat(99), 'e '.repeat(300), 'è'.repeat(400), '😀 più mare 😀', '<b>più mare</b>', 'un giorno '.repeat(60), 'giorni a b c '.repeat(40) + 'in più', 'non '.repeat(100) + 'mare', 'İİ più mare', '\u0000', null, undefined, 42, '\'è\'è\'è', 'aggiungere a b '.repeat(40)], t0 = process.cpuUsage().user; let rotti = [];
 for (const s of strani) try { P.capisci(s, dati); } catch (e) { rotti.push([s, e.message]); }
 prova('le frasi strane non rompono niente, e in un attimo', !rotti.length && process.cpuUsage().user - t0 < 300000 && P.capisci('😀 più mare 😀', dati).voglie.join() === 'mare' && P.capisci('<b>più mare</b>', dati).voglie.includes('mare'), [rotti, process.cpuUsage().user - t0]);
+// I posti che nel viaggio non ci sono: chi ne scrive il nome trova quello e non un altro, e chi non ne nomina nessuno non se ne vede aggiungere
+{ const cat = path.join(__dirname, '..', 'catalogo'), leggi = f => JSON.parse(fs.readFileSync(path.join(cat, f), 'utf8')), falsi = [], altro = []; let n = 0, si = 0;
+  for (const d of fs.readdirSync(cat).filter(x => fs.existsSync(path.join(cat, x, 'percorsi.json')))) { const B = leggi(d + '/blocchi.json').blocks; for (const x of leggi(d + '/percorsi.json').routes.filter(x => x.days && !x.retired)) {
+    const c = new Set(x.days.flatMap(g => g.stops.map(s => s.block))), D = { giorni: x.days.length, luoghi: B.filter(b => c.has(b.id)), altri: B.filter(b => !c.has(b.id)) };
+    for (const [f] of FRASI) for (const b of P.capisci(f, D).vedere) falsi.push([f, b]);
+    for (const b of D.altri) { const y = P.capisci('Vorrei vedere ' + b.name.split(/[,:(]/)[0].trim(), D).vedere; n++; if (y.join() === b.id) si++; else if (y.length) altro.push([b.name, y]); } } }
+  prova(`${n} nomi di posti da aggiungere: ${si} capiti, nessuno scambiato per un altro`, si / n > .9 && !altro.length, altro.slice(0, 5)); prova('chi non nomina un posto non se ne vede aggiungere', !falsi.length, falsi.slice(0, 5)); }
 console.log(`\n${ok} ok, ${ko} no`); process.exitCode = ko ? 1 : 0;
