@@ -201,7 +201,15 @@ window.pronta = (function apri() {
       // Il programma si ricompone ogni volta: può essere cambiato perché chi ha creato il viaggio ha cambiato i dettagli, o per una correzione nel catalogo. Nei due casi si dice, per tutto il giorno
       const prima = await Viaggi.leggiCopia(v), vecchio = prima?.v || (noto && Viaggi.dati(noto)), T1 = prima?.trip, T2 = dati.trip, giorni = t => JSON.stringify(t.days.map(d => [d.d, d.base, d.stops.map(s => [s.id, s.h])]));
       const cambiato = segreto && vecchio && JSON.stringify(vecchio) !== JSON.stringify(rec);
-      if (cambiato || T1?.rifatto === oggi()) T2.rifatto = oggi();
+      if (cambiato || T1?.rifatto === oggi()) {
+        T2.rifatto = oggi();
+        // Se sono cambiati i giorni («Cambia qualcosa»), le notti toccate si dicono una per una: chi viaggia insieme può aver già prenotato
+        if (cambiato && T1 && (vecchio.modifiche || '') !== (rec.modifiche || '')) {
+          const letto = (t, g) => t.days.find(d => d.d === g)?.base || '', a = b => `${Abbina.prepA(b)} ${b}`;
+          const notti = [...new Set([...T1.days, ...T2.days].map(d => d.d))].sort().flatMap(g => { const era = letto(T1, g), ora = letto(T2, g); return era === ora ? [] : [`${Componi.con('il', g)}: ${ora ? `ora si dorme ${a(ora)}${era ? `, prima ${a(era)}` : ''}` : `non si dorme più ${a(era)}`}.`]; });
+          Object.assign(T2, { giorniNuovi: true }, notti.length ? { notti: notti.map(x => x[0].toUpperCase() + x.slice(1)) } : {});
+        } else if (!cambiato && T1.giorniNuovi) Object.assign(T2, { giorniNuovi: true }, T1.notti ? { notti: T1.notti } : {});
+      }
       else if (T1) {
         // Le notti che ora sono in un altro posto si dicono una per una, e per una settimana: qualcuno può aver già prenotato
         const notti = T2.days.flatMap(d => { const era = T1.days.find(x => x.d === d.d)?.base; return era && d.base && era !== d.base ? [`${Componi.con('il', d.d)}: ora si dorme ${Abbina.prepA(d.base)} ${d.base}, prima ${Abbina.prepA(era)} ${era}.`] : []; }).map(x => x[0].toUpperCase() + x.slice(1));
@@ -209,7 +217,7 @@ window.pronta = (function apri() {
         else if (T1.cambiato) Object.assign(T2, { cambiato: T1.cambiato }, T1.notti ? { notti: T1.notti } : {});
       }
       if (T1) Viaggi.riporta(v, T1, T2, cambiato);
-      pezzi = { v: rec, D, tempi, regole: cat.regole };
+      pezzi = { v: rec, D, extra, libro, tempi, regole: cat.regole };
       Viaggi.salvaCopia(v, dati);
     } catch (e) {
       dati = await Viaggi.leggiCopia(v);

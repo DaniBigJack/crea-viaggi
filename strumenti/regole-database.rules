@@ -84,8 +84,8 @@ service cloud.firestore {
           && resource.data.scade > request.time
           && resource.data.aperto < request.time - duration.value(20, 'h')
           && request.resource.data.aperto == request.time && scadenza(request.resource.data.scade))
-        // Cambiato da chi l'ha creato: la data, i voli, in quanti, da dove e l'aeroporto. Il percorso e le risposte restano
-        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['start', 'voli', 'persone', 'citta', 'variante'])
+        // Cambiato da chi l'ha creato: la data, i voli, in quanti, da dove, l'aeroporto e i giorni («Cambia qualcosa»). Il percorso e le risposte restano
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['start', 'voli', 'persone', 'citta', 'variante', 'modifiche'])
           && resource.data.scade > request.time
           && giorno(request.resource.data.start) && dettagli(request.resource.data)
           && conLaChiave(id, resource.data.impronta))

@@ -36,7 +36,7 @@ const server = http.createServer((q, r) => {
   ].map(([nome, va]) => [nome, COMBINAZIONI.find(va)]).filter(([nome, r]) => r || console.log(`-     Solo viaggi senza auto, ${nome}: con il catalogo di oggi nessuna risposta è così`));
 
   // «Cambia qualcosa»: un viaggio che si può allungare con un giorno di un altro, e uno dove un desiderio non riesce ma c'è un altro viaggio da guardare. Si cercano nel catalogo di oggi
-  const DA_CAMBIARE = {}, interi = async id => { const l = async f => JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', f), 'utf8')), D = await A.completa(l, id), tempi = await l(id + '/tempi.json'); return { D: { ...D, routes: D.routes.map(x => C.prezza(x, D, tempi, cat.regole.limits.local_min)) }, tempi }; };
+  const D2 = {}, DA_CAMBIARE = {}, interi = async id => { const l = async f => JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', f), 'utf8')), D = await A.completa(l, id), tempi = await l(id + '/tempi.json'); return { D: { ...D, routes: D.routes.map(x => C.prezza(x, D, tempi, cat.regole.limits.local_min)) }, tempi }; };
   for (const { id } of POSTI) {
     if (['si', 'no', 'posto', 'corsa'].every(k => DA_CAMBIARE[k])) break;
     const { D, tempi } = await interi(id);
@@ -331,11 +331,13 @@ const server = http.createServer((q, r) => {
     ...(({ si: { x, r, D, codice, q, n }, no }) => { const ACCESO = ';window.MODIFICHE=true;window.PAROLE_AI="";', giorni = p => p.locator('.pday summary b').allInnerTexts().then(L => L.join('|')), v = { dest: D.id, route: x.id, start: `${anno}-${due(r.mese)}-12`, r, modifiche: q.ricetta }; return [
       pagina('Cambia qualcosa, spento: non si vede', '#apri-' + codice, '[data-parti]', { config: ';window.MODIFICHE=false;', async poi(p, visto) { if (await p.locator('[data-cambia], .cambia').count()) visto.bottone = true; } }),
       // L'indirizzo di prova: accende solo in quella pagina, e chi apre l'app senza non vede niente
-      pagina('Cambia qualcosa, in prova: con ?prova si vede solo in quella pagina', '?prova#apri-' + codice, '.cambia', { config: t => t.replace(/^window\.MODIFICHE = true;$/m, 'window.MODIFICHE = false;'), async poi(p, visto) {
-        if (await p.evaluate(() => location.search) || !/In prova/.test(await p.locator('.cambia').innerText()) || await p.locator('#ttl').textContent() !== 'Prova accesa') visto.prova = await p.evaluate(() => location.href);
-        if (Object.values(await p.evaluate(() => ({ ...localStorage }))).join().includes('prova') || Object.keys(await p.evaluate(() => ({ ...localStorage }))).some(k => /prova/.test(k))) visto.resta = true;
-        await p.goto(U + '?privacy'); await p.locator('text=Cambia qualcosa').first().waitFor(); await p.goto(U + '#apri-' + codice); await p.locator('.cambia').waitFor();
-        const altra = await p.context().newPage(); await altra.goto(U + '#apri-' + codice); await altra.locator('[data-parti]').first().waitFor(); if (await altra.locator('[data-cambia], .cambia').count() || /Prova/.test(await altra.locator('#ttl').textContent())) visto.altra = 'si vede anche in un\'altra pagina'; await altra.close();
+      // ?prova accende solo quello che è ancora spento: adesso «Cambia i giorni» nei viaggi già creati
+      pagina('Un viaggio già creato, in prova: con ?prova «Cambia i giorni» si vede solo in quella pagina, e dice che salva davvero', '?prova', '#ttl', { config: t => t.replace(/^window\.CAMBIA_CREATI = true;$/m, 'window.CAMBIA_CREATI = false;'),
+        database: { ...DOC, fields: campi({ ...v, impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) }, async poi(p, visto) {
+          await p.locator('#ttl', { hasText: 'Prova accesa' }).waitFor(); if (await p.evaluate(() => location.search)) visto.indirizzo = p.url(); const suo = '?v=' + CODICE + '#creatore=' + CHIAVE, bottone = x => x.locator('#v-programma [data-act="giorni"]');
+          await p.goto(U + suo); await bottone(p).click(); await p.locator('.sheet .cambia', { hasText: 'però salva davvero' }).waitFor(); if (/Prova accesa/.test(await p.locator('#ttl').textContent())) visto.titolo = true;
+          if (Object.entries(await p.evaluate(() => ({ ...localStorage }))).some(([k, t]) => /crea-viaggi:prova/.test(k + t))) visto.resta = true;
+          const altra = await p.context().newPage(); await altra.goto(U + suo); await altra.locator('#v-programma .acc').first().waitFor(); if (await bottone(altra).count()) visto.altra = 'si vede anche in un\'altra pagina'; await altra.goto(U + '#apri-' + codice); await altra.locator('.cambia').waitFor(); if (/In prova/.test(await altra.locator('.cambia').innerText())) visto.pubblico = true; await altra.close();
       } }),
       pagina('Cambia qualcosa: si guarda, si rifiuta, si accetta, si rimette com\'era', '#apri-' + codice, '.cambia', { config: ACCESO, async poi(p, visto) {
         const nome = await p.locator('h2').first().innerText(), prima = await giorni(p), t = s => p.locator(`.cambia [data-cb="${s}"]`), N = x.days.length, bordi = async dove => { if (await largo(p)) (visto.largo ||= []).push(dove); };
@@ -416,7 +418,41 @@ const server = http.createServer((q, r) => {
           const w = (await scritta).postDataJSON().writes[1]; await riaperta; await p.locator('#v-programma .acc').first().waitFor();
           if (w.updateMask.fieldPaths.join() !== 'start,voli,persone,citta,variante' || w.update.fields.start.stringValue !== v.start || await p.evaluate(() => window.TRIP.days.length) !== x.days.length + 1) visto.scritta = w;
         }
-      })
+      }),
+      // «Cambia i giorni» in un viaggio già creato (giorni.js). Il database qui è finto, ma tiene quello che si scrive
+      ...(() => {
+        const CREATI = ACCESO + ';window.CAMBIA_CREATI=true;', impronta = require('crypto').createHash('sha256').update(CHIAVE).digest('hex'), { modifiche, ...prima } = v, doc = o => ({ ...DOC, fields: campi({ ...prima, impronta, ...o }) }), bottone = p => p.locator('#v-programma [data-act="giorni"]');
+        const segna = async (p, D) => { const w = p.waitForRequest(r => r.url().includes(':commit') && r.postData().includes('/prove/')), l = p.waitForEvent('load'); await p.locator('.sheet [data-cb=salva]').click(); const x = (await w).postDataJSON().writes[1]; if (x.update.fields.modifiche) D.fields.modifiche = x.update.fields.modifiche; else delete D.fields.modifiche; await l; await p.locator('#rifatto').waitFor(); return x; };
+        const D1 = doc({}), notte = d => d.locator('#rifatto li').allInnerTexts();
+        return [
+          pagina('Un viaggio già creato: chi l\'ha creato ne cambia i giorni, lo salva per tutti e lo rimette com\'era', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', { database: D1, config: CREATI, async poi(p, visto) {
+            const n = await p.evaluate(() => { const T = window.TRIP, i = T.days.length - 2; localStorage.setItem(`trip:${T.id}:alloggi`, JSON.stringify({ a: { id: 'a', nome: 'Casa <b>Prova', dove: T.days[i].base, da: T.days[i].d, a: T.days[i + 1].d } })); return T.days.length; }); await p.reload(); await bottone(p).click();
+            const F = p.locator('.sheet'), t = s => F.locator(`[data-cb="${s}"]`); await F.locator('[data-cb=voglia][data-val=piu]').click(); await t('guarda').first().click();
+            const detto = await F.locator('.prenotati').innerText(); if (!/volo di ritorno/.test(detto) || !/solo gli alloggi salvati su questo telefono/.test(detto) || !/riadatta alla data\./.test(await F.innerText())) visto.avvisi = detto; if (!/Giorno 2, \d{1,2}°? [a-z]+:|Giorno \d+, \d{1,2}°? [a-z]+:/.test(await F.locator('.giornate').innerText())) visto.date = await F.locator('.giornate').innerText(); if (!await F.locator('.vmap svg').count()) visto.cartina = true;
+            await t('accetta').click(); await F.locator('.dasalvare').waitFor(); if (/undefined|NaN/.test(await F.innerText()) || await largo(p) || await F.locator('.bdy').evaluate(e => e.scrollWidth > e.clientWidth)) visto.foglio = await F.innerText(); if (await p.evaluate(() => window.TRIP.days.length) !== n || D1.fields.modifiche) visto.dasolo = true;
+            await F.locator('[data-x]').click(); await p.locator('text=non sono ancora salvati').waitFor(); await bottone(p).click(); await F.locator('.dasalvare').waitFor();
+            const w = await segna(p, D1); if (w.updateMask.fieldPaths.join() !== 'modifiche' || Object.keys(w.update.fields).join() !== 'modifiche') visto.scritto = w;
+            if (await p.evaluate(() => window.TRIP.days.length) !== n + 1 || !/aggiornato/.test(await p.locator('#rifatto').innerText()) || !(await notte(p)).length || !await p.evaluate(() => localStorage.getItem(`trip:${window.TRIP.id}:alloggi`)?.includes('Casa <b>Prova'))) visto.salvato = await p.locator('#rifatto').innerText(); await sezioni(p, visto);
+            await p.locator('nav.tabs a[href="#programma"]').click(); await bottone(p).click(); await t('era').click(); const u = await segna(p, D1); if (Object.keys(u.update.fields || {}).length || await p.evaluate(() => window.TRIP.days.length) !== n) visto.era = u;
+          } }),
+          pagina('Un viaggio già creato: se il database rifiuta i giorni nuovi, lo dice e il viaggio resta', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', { database: doc({}), config: CREATI, async poi(p, visto) {
+            const n = await p.evaluate(() => window.TRIP.days.length), F = p.locator('.sheet'); await p.context().route(u => u.href.includes(':commit'), r => r.request().postData()?.includes('/prove/') ? r.fulfill({ status: 403, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"error":{"code":403,"message":"Missing or insufficient permissions.","status":"PERMISSION_DENIED"}}' }) : r.fallback());
+            await bottone(p).click(); await F.locator('[data-cb=voglia][data-val=piu]').click(); await F.locator('[data-cb=guarda]').first().click(); await F.locator('[data-cb=accetta]').click(); await F.locator('[data-cb=salva]').click(); await F.locator('[data-no]', { hasText: 'non ha accettato' }).waitFor();
+            if (!await F.locator('[data-cb=salva]').isEnabled() || await p.evaluate(() => window.TRIP.days.length) !== n) visto.rifiuto = await F.innerText();
+          } }),
+          pagina('Un viaggio già creato: con il volo di ritorno scritto i giorni restano quanti sono', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', { database: doc({ voli: { rientro: C.piu(v.start, x.days.length - 1) + 'T18:00' } }), config: CREATI, async poi(p, visto) {
+            await bottone(p).click(); const F = p.locator('.sheet'); await F.locator('text=Il volo di ritorno è scritto').waitFor(); if (await F.locator('[data-val=piu],[data-val=meno]').count()) visto.giorni = true;
+            await F.locator('#cambia-t').fill('un giorno in più'); await F.locator('#cambia-t').press('Enter'); await F.locator('.capito', { hasText: 'Avete scritto il volo di ritorno' }).waitFor();
+          } }),
+          pagina('Un viaggio già creato: chi lo riceve non ne cambia i giorni, e vede quali notti sono cambiate', '?v=' + CODICE, '#v-programma .acc', { database: Object.assign(D2, doc({})), config: CREATI, async poi(p, visto) {
+            if (await p.locator('[data-act="giorni"]').count()) visto.bottone = true; D2.fields = campi({ ...prima, impronta, modifiche }); await p.reload(); await p.locator('#rifatto').waitFor();
+            const t = await p.locator('#rifatto').innerText(); if (!/ha cambiato alcuni giorni/.test(t) || !(await notte(p)).some(x => /^Il |^L'/.test(x))) visto.detto = t; await p.reload(); await p.locator('#rifatto').waitFor(); if (await p.locator('#rifatto').innerText() !== t) visto.dopo = await p.locator('#rifatto').innerText();
+          } }),
+          pagina('Un viaggio già creato: in viaggio, o con il bottone spento, i giorni non si cambiano', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', { database: doc({}), config: ACCESO + ';window.CAMBIA_CREATI=false;', async poi(p, visto) {
+            if (await p.locator('[data-act="giorni"]').count()) visto.spento = true; await p.addInitScript(() => Object.defineProperty(window, 'CAMBIA_CREATI', { get: () => true, set() {} })); await p.clock.setFixedTime(new Date(C.piu(v.start, 1) + 'T10:00:00Z')); await p.reload(); await p.locator('#v-programma .acc').first().waitFor(); if (await p.locator('[data-act="giorni"]').count()) visto.inviaggio = true;
+          } })
+        ];
+      })()
     ]; })(DA_CAMBIARE),
     pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
     // Info è lunga: in cima un pulsante per ogni parte, che ci porta (e apre le liste, chiuse durante il viaggio); "Info" toccato di nuovo torna in cima

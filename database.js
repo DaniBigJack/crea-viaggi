@@ -50,14 +50,14 @@
         if (Date.now() - Date.parse(d.aperto) < 864e5) return;
         await cambia({ update: { name: `${nome}/viaggi/${d.id}`, fields: campi({ scade: new Date(Date.now() + ANNO) }) }, updateMask: { fieldPaths: ['scade'] }, updateTransforms: adesso('aperto'), currentDocument: { exists: true } });
       },
-      // Con la chiave si cambiano i dettagli: quello che in v non c'è si toglie. La chiave passa in un documento che nessuno può leggere,
+      // Con la chiave si cambiano i dettagli, o solo i giorni (quali: ['modifiche']): quello che in v non c'è si toglie. La chiave passa in un documento che nessuno può leggere,
       // nella stessa scrittura, e subito dopo si toglie. Se quest'ultima parte non riesce non fa danni: da sola quella prova non vale più.
       // Però ferma la scrittura dopo: per questo, a un rifiuto, la si toglie e si riprova una volta
-      async aggiorna(id, chiave, v) {
-        const fields = campi(Object.fromEntries(DETTAGLI.filter(k => k in v).map(k => [k, v[k]])));
+      async aggiorna(id, chiave, v, quali = DETTAGLI) {
+        const fields = campi(Object.fromEntries(quali.filter(k => k in v).map(k => [k, v[k]])));
         const via = () => chiedi('/prove/' + id, { metodo: 'DELETE' }), manda = () => scritture([
           { update: { name: `${nome}/prove/${id}`, fields: campi({ chiave }) }, updateTransforms: adesso('quando') },
-          { update: { name: `${nome}/viaggi/${id}`, fields }, updateMask: { fieldPaths: DETTAGLI }, currentDocument: { exists: true } }
+          { update: { name: `${nome}/viaggi/${id}`, fields }, updateMask: { fieldPaths: quali }, currentDocument: { exists: true } }
         ]);
         await manda().catch(async e => { if (e.stato !== 'PERMISSION_DENIED') throw e; await via(); await manda(); });
         await via().catch(e => console.warn(e));
