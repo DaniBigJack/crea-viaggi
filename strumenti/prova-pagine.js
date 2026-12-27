@@ -372,7 +372,7 @@ const server = http.createServer((q, r) => {
       } }),
       pagina('Un viaggio con i giorni cambiati: chi l\'ha creato ne cambia i dettagli, e i giorni restano', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', {
         database: { ...DOC, fields: campi({ ...v, impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) }, async poi(p, visto) {
-          await p.locator('nav.tabs a[href="#info"]').click(); if (!/con i giorni che avete cambiato/.test(await p.locator('#v-info').textContent())) visto.info = (await p.locator('#v-info').textContent()).match(/Daniele vede[^.]*/)?.[0] || 'la frase non c\'è';
+          await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#v-info p', { hasText: 'con i giorni che avete cambiato' }).waitFor({ state: 'attached' });   // Info si disegna un attimo dopo il tocco
           await p.locator('#v-info .box.creatore [data-act="dettagli"]').click(); await p.locator('.sheet [data-conta="1"]').click(); const scritta = p.waitForRequest(r => r.url().includes(':commit') && r.postData().includes('/prove/')), riaperta = p.waitForEvent('load'); await p.locator('.sheet [type=submit]').click();
           const w = (await scritta).postDataJSON().writes[1]; await riaperta; await p.locator('#v-programma .acc').first().waitFor();
           if (w.updateMask.fieldPaths.join() !== 'start,voli,persone,citta,variante' || w.update.fields.start.stringValue !== v.start || await p.evaluate(() => window.TRIP.days.length) !== x.days.length + 1) visto.scritta = w;
