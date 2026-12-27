@@ -362,6 +362,15 @@ const server = http.createServer((q, r) => {
         await p.goto(U + '#apri-' + S.codice({ id: x.id, r, m: q.ricetta })); await t('era').waitFor(); await p.locator('#citta').selectOption('altra'); await p.locator('[data-parti] [type=submit]').click(); await p.locator('#v-programma .acc').first().waitFor();
         if (!mandati.some(b => b.includes(q.ricetta)) || await p.evaluate(() => window.TRIP.days.length) !== N + 1) visto.creato = mandati.join().slice(0, 300);
       } }),
+      pagina('Cambia qualcosa, scritto a parole: accende i desideri, dice che cosa non ha capito, e non esce niente', '#apri-' + codice, '.cambia', { config: ACCESO, async poi(p, visto) {
+        const prima = await giorni(p), fuoriDi = [], campo = p.locator('#cambia-t'), acceso = k => p.locator(`[data-cb=voglia][data-val=${k}][aria-pressed=true]`); p.on('request', q => { if (/ristoranti/i.test(decodeURIComponent(q.url()) + (q.postData() || ''))) fuoriDi.push(q.url()); });
+        await campo.fill('Un giorno in più e ristoranti <b>migliori</b>'); await campo.press('Enter'); await p.locator('.cambia [data-cb=guarda]').first().waitFor();
+        const detto = await p.locator('.capito').innerText(); if (!detto.includes('«Un giorno in più»') || !detto.includes('ristoranti <b>migliori') || !await acceso('piu').count() || await p.locator('[data-cb=guarda]').count() !== n) visto.capito = detto;
+        if (await giorni(p) !== prima) visto.dasolo = 'il viaggio è cambiato prima di accettare'; if (await largo(p)) visto.largo = true;
+        if (fuoriDi.length || /ristoranti/i.test(JSON.stringify(await p.evaluate(() => ({ ...localStorage, ...sessionStorage, dove: location.href }))))) visto.esce = fuoriDi;
+        await campo.fill('boh'); await p.locator('[data-cb=voglia][data-val=piu]').click(); if (await p.locator('.capito').count() || await campo.inputValue() !== 'boh') visto.tocco = await campo.inputValue();
+        await campo.press('Enter'); await p.locator('.capito', { hasText: '«boh»' }).waitFor(); if (await p.locator('[data-cb=voglia][aria-pressed=true]').count()) visto.boh = 'accende qualcosa che non ha capito';
+      } }),
       pagina('Cambia qualcosa: dove non si può lo dice, e fa vedere un altro viaggio', '#apri-' + no.codice, '.cambia', { config: ACCESO, async poi(p, visto) {
         const nome = await p.locator('h2').first().innerText(); await p.locator(`[data-cb=voglia][data-val=${no.k}]`).click(); await p.locator('.altri a').first().waitFor(); if (!/Nessun cambio possibile/.test(await p.locator('.cambia').innerText())) visto.testo = await p.locator('.cambia').innerText();
         await p.locator('.altri a').first().click(); await p.waitForFunction(n => document.querySelector('.racconto') && document.querySelector('h2').innerText !== n, nome);

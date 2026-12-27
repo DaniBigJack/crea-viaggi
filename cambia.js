@@ -1,13 +1,13 @@
 // «Cambia qualcosa»: il riquadro nell'anteprima di un viaggio. Si tocca che cosa si vorrebbe diverso, si vedono al massimo tre cambi, si confrontano con il viaggio di adesso e si accettano o no. Niente cambia da solo, e "Rimetti com'era" c'è sempre.
 // I cambi li trova modifiche.js, senza AI. Qui ci sono solo il riquadro e i suoi tocchi: la pagina attorno (crea.js) dà il viaggio e si ridisegna quando se ne accetta uno. Acceso in config.js (MODIFICHE).
 (function () {
-const A = window.Abbina, C = window.Componi, M = window.Modifiche;
+const A = window.Abbina, C = window.Componi, M = window.Modifiche, P = window.Parole;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const maiu = s => s[0].toUpperCase() + s.slice(1), elenco = L => window.Voli.elenco(L);
 
-// Lo stato di un viaggio. L: le ricette accettate, una dopo l'altra; l'ultima è il viaggio di adesso. esito: quello che si è trovato; guarda: la proposta aperta nel confronto; lato: quale programma sta sulla cartina
-const nuovo = m => ({ L: m ? [m] : [], voglie: new Set(), tieni: new Set(), esito: null, guarda: null, lato: 'dopo', detto: '' });
-const pulisci = s => Object.assign(s, { voglie: new Set(), tieni: new Set(), esito: null, guarda: null, lato: 'dopo', detto: '' });
+// Lo stato di un viaggio. L: le ricette accettate, una dopo l'altra; l'ultima è il viaggio di adesso. esito: quello che si è trovato; guarda: la proposta aperta nel confronto; lato: quale programma sta sulla cartina; testo: quello che si sta scrivendo; capito: che cosa se n'è capito, a parole
+const nuovo = m => ({ L: m ? [m] : [], voglie: new Set(), tieni: new Set(), esito: null, guarda: null, lato: 'dopo', detto: '', testo: '', capito: '' });
+const pulisci = s => Object.assign(s, { voglie: new Set(), tieni: new Set(), esito: null, guarda: null, lato: 'dopo', detto: '', testo: '', capito: '' });
 
 // ——— le differenze, a parole ———
 const giorni = n => n === 1 ? 'un giorno' : n + ' giorni', cinque = n => Math.round(n / 5) * 5;
@@ -47,6 +47,19 @@ function cerca(p, s) {
 
 // ——— il riquadro ———
 const tocco = (che, valore, testo, classe = 'btn ghost', altro = '') => `<button class="${classe}" type="button" data-cb="${che}" data-val="${esc(valore)}"${altro}>${testo}</button>`;
+// Quello che si è scritto diventa desideri accesi, che si vedono e si possono spegnere, e una frase che dice che cosa si è capito e che cosa no. Nessun cambio parte da qui
+function ascolta(p, s) {
+  const qui = new Set(M.voglie(p.ora, p.D)), nomeV = k => `«${M.VOGLIE[k][0]}»`, posti = [...new Set(p.ora.o.days.flatMap(d => d.tappe.map(t => t.b.id)))].map(id => p.D.blocks[id]);
+  const x = P.capisci(s.testo, { giorni: p.ora.m.giorni, luoghi: posti }), si = x.voglie.filter(k => qui.has(k)), no = x.voglie.filter(k => !qui.has(k));
+  s.voglie = new Set(si); s.tieni = new Set(x.tieni);
+  s.capito = [
+    si.length || x.tieni.length ? `Abbiamo capito: ${elenco([...si.map(nomeV), ...x.tieni.map(b => `tenere «${p.D.blocks[b].name}»`)])}. Se non è così, ${si.length ? 'toccate qui sotto per cambiare' : 'riscrivetelo'}.` : '',
+    !si.length && x.tieni.length ? 'E che cosa vorreste diverso?' : '', x.molti && (si.includes('piu') || si.includes('meno')) ? 'Si cambia un giorno alla volta: accettato il primo, si può continuare.' : '',
+    no.length ? `Per questo viaggio non si può chiedere: ${elenco(no.map(nomeV))}.` : '', x.dubbi.length ? `Questo non l'abbiamo capito, o qui non si può ancora chiedere: ${elenco(x.dubbi.map(d => `«${d}»`))}.` : '',
+    !si.length && !x.tieni.length ? 'Provate con parole semplici, come «guidare meno» o «più mare», oppure toccate qui sotto.' : ''
+  ].filter(Boolean).join(' ');
+}
+const scrivi = s => `<form class="aparole"><label for="cambia-t">Scrivetelo con parole vostre</label><div><input id="cambia-t" type="text" maxlength="${P.LUNGO}" autocomplete="off" enterkeyhint="search" placeholder="Guidare meno e vedere più mare" value="${esc(s.testo)}"><button class="btn sec" type="submit">Cerca</button></div></form>${s.capito ? `<p class="nota capito" role="status" tabindex="-1">${esc(s.capito)}</p>` : ''}`;
 function chips(p, s) {
   const L = M.voglie(p.ora, p.D);
   return `<div class="chips wrap" role="group" aria-label="Che cosa vorreste">${L.map(k => tocco('voglia', k, esc(M.VOGLIE[k][0]), '', ` aria-pressed="${s.voglie.has(k)}"`)).join('')}</div>`;
@@ -101,7 +114,7 @@ function html(p, s) {
   return `<section class="box cambia" aria-labelledby="cambia"><h2 id="cambia" tabindex="-1">${fatto ? 'L\'avete cambiato voi' : 'Cambia qualcosa'}</h2>${window.IN_PROVA ? '<p class="small mute">In prova: per ora si vede solo qui, finché non chiudete questa pagina.</p>' : ''}${s.detto ? `<p class="nota" role="status">${esc(s.detto)}</p>` : ''}${s.guarda != null && s.esito?.proposte[s.guarda] ? confronto(p, s) : `${fatto
     ? `<p>Rispetto a «${esc(p.com.name)}»: ${esc(delta(p.prima, p.ora)[1].join(', '))}.</p>${righe('In più', nuovi, 'arriva')}${righe('Non c\'è più', via, 'va')}
       <div class="row">${tocco('era', '', 'Rimetti com\'era', 'btn sec')}${fatto > 1 ? tocco('ultimo', '', 'Togli l\'ultimo cambio') : ''}</div><h3>Volete cambiare altro?</h3>`
-    : '<p class="small">Che cosa vorreste diverso? Toccatelo, anche più di uno: vi facciamo vedere come cambierebbe il viaggio.</p>'}${chips(p, s)}${trovati(p, s)}`}</section>`;
+    : '<p class="small">Che cosa vorreste diverso? Vi facciamo vedere come cambierebbe il viaggio.</p>'}${scrivi(s)}<p class="small oppure">Oppure toccate, anche più di uno:</p>${chips(p, s)}${trovati(p, s)}`}</section>`;
 }
 
 // ——— i tocchi ———
@@ -115,12 +128,17 @@ function attiva(el, p, s, cambiato) {
   // Prima si vede il tocco, poi si cerca: su un telefono lento può volerci un attimo
   const trova = fuoco => { s.guarda = null; s.detto = ''; disegna(fuoco); if (!s.voglie.size) return; const di = chiave(s); setTimeout(() => { if (di !== chiave(s) || !el.isConnected) return; cerca(p, s); disegna(fuoco); }, 30); };
   const sel = (che, v) => `[data-cb="${che}"][data-val="${v}"]`, contrari = { piu: 'meno', meno: 'piu' };
+  el.oninput = e => { if (e.target.id === 'cambia-t') s.testo = e.target.value; };
+  el.onsubmit = e => {
+    e.preventDefault(); if (!s.testo.trim()) return el.querySelector('#cambia-t').focus();
+    document.activeElement?.blur(); ascolta(p, s); trova('.capito');   // la tastiera del telefono si chiude, se no copre le proposte
+  };
   el.onclick = e => {
     const b = e.target.closest('[data-cb]'); if (!b) return;
     const che = b.dataset.cb, v = b.dataset.val;
-    if (che === 'voglia') { if (!s.voglie.delete(v)) { s.voglie.add(v); s.voglie.delete(contrari[v]); } if (!s.voglie.size) s.tieni.clear(); trova(sel(che, v)); }
-    else if (che === 'tieni') { s.tieni.add(v); trova(sel('lascia', v)); }
-    else if (che === 'lascia') { s.tieni.delete(v); trova('#cambia'); }
+    if (che === 'voglia') { s.capito = ''; if (!s.voglie.delete(v)) { s.voglie.add(v); s.voglie.delete(contrari[v]); } if (!s.voglie.size) s.tieni.clear(); trova(sel(che, v)); }
+    else if (che === 'tieni') { s.capito = ''; s.tieni.add(v); trova(sel('lascia', v)); }
+    else if (che === 'lascia') { s.capito = ''; s.tieni.delete(v); trova('#cambia'); }
     else if (che === 'guarda') { s.guarda = Number(v); s.lato = 'dopo'; disegna('#cambia-c', true); }
     else if (che === 'lato') { s.lato = v; disegna(sel(che, v)); }
     else if (che === 'chiudi') { const i = s.guarda; s.guarda = null; disegna(sel('guarda', i)); el.querySelector(sel('guarda', i))?.scrollIntoView({ block: 'center' }); }
