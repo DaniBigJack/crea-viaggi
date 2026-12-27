@@ -62,7 +62,9 @@ function troppe(ip, ora = Date.now()) {
   const n = k?.g === g ? k.n + 1 : 1; conto.set(ip, { g, n }); return n > LIMITI.persona;
 }
 
+// Un solo export: Cloudflare non fa partire un servizio che ne ha altri che non siano funzioni. Quello che serve alle prove sta qui dentro
 export default {
+  prove: { richiesta, risposta, LIMITI, ORIGINE, MODELLI },
   async fetch(req, env) {
     if (req.headers.get('Origin') !== ORIGINE) return new Response('', { status: 403 });
     const testa = { 'Access-Control-Allow-Origin': ORIGINE, Vary: 'Origin', 'Cache-Control': 'no-store' }, dai = (x, status = 200) => Response.json(x, { status, headers: testa });
@@ -74,4 +76,3 @@ export default {
     try { return dai(await chiedi(env.AI, q)); } catch (e) { console.error('AI:', e.message); return dai({ errore: 'servizio' }, 502); }
   }
 };
-export { richiesta, testo, risposta, LIMITI, DESIDERI, ORIGINE, MODELLI };

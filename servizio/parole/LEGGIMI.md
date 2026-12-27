@@ -1,4 +1,4 @@
-# L'AI di «Cambia qualcosa» - spenta
+# L'AI di «Cambia qualcosa» - si vede solo con `?prova`
 
 Serve a capire le frasi che l'app da sola non capisce: «mia madre cammina poco ma adora i fiori». L'AI sceglie fra i posti del catalogo che nel viaggio non ci sono; l'app prova ogni posto, calcola orari e strade, e propone solo quello che regge.
 
@@ -21,20 +21,28 @@ Scartati: Gemini di Google (per chi è in Europa le condizioni chiedono il servi
 
 Il 27 dicembre 2026 `gpt-oss-20b`, scaricato e fatto girare su un computer senza Cloudflare, ha risposto alle 26 frasi di `frasi.json` ([percorso, mese, [[frase, posti buoni, posti sbagliati, desiderio]]]) passando da `worker.js`: 23 giuste, 25 con quello che `parole.js` capisce da solo. Quella che resta è «una serata romantica». Rispondendo con i numeri dell'elenco invece dei nomi erano 11 su 19: sceglieva bene e scriveva il numero di un altro posto. Chi cambia le istruzioni o il modello rifà questa prova.
 
-Non provato: il servizio vero su Cloudflare, quanto ci mette, e se quel giorno `gpt-oss-20b` è ancora nel piano gratis (alcuni modelli ne sono usciti a luglio 2026).
+Il servizio parte e risponde anche sul motore di Cloudflare (`miniflare`), senza l'AI. La prima versione non partiva: da un Worker si esporta solo `default`. Non provato: il servizio vero, quanto ci mette, e se quel giorno `gpt-oss-20b` è ancora nel piano gratis (alcuni modelli ne sono usciti a luglio 2026).
 
 ## Limiti
 
 20 frasi al giorno per persona, contate in memoria e mai salvate. Non ferma chi vuole far danni: può finire le frasi gratis di quel giorno, e l'app torna alle parole semplici. Non può far spendere niente.
 
-## Accendere (Daniele, circa dieci tocchi)
+## Come si pubblica
 
-1. Creare un account gratis su dash.cloudflare.com. Se chiede una carta o il piano Paid, fermarsi: non serve.
-2. Workers & Pages, creare un Worker, nome `parole`. Nell'editor cancellare tutto, incollare `worker.js`, pubblicare.
-3. Nel Worker: Settings, Bindings, aggiungere **Workers AI** con il nome `AI`. In Settings, Observability: lasciare spenti i log.
-4. Mandare a Claude l'indirizzo del Worker (finisce con `.workers.dev`). Non è un segreto.
-5. Claude, in un solo commit: l'indirizzo in `config.js` (`window.PAROLE_AI`) e in `connect-src` di `index.html`. Finché `MODIFICHE` è spento lo vede solo chi apre l'app con `?prova`.
-6. Provare dal telefono con `?prova`, e guardare in Cloudflare quanti neuroni consuma una frase.
-7. Prima di `MODIFICHE = true`: Daniele approva la riga nuova della privacy (`privacy.js`, compare da sola).
+Daniele ha collegato il repository a Cloudflare (Worker `crea-viaggi`, 27 dicembre 2026). Da solo non basta: senza `wrangler.jsonc` Cloudflare pubblicherebbe una seconda copia di tutta l'app, a ogni aggiornamento di ogni ramo. Quindi nella console, Settings, Build:
 
-I passi nella console di Cloudflare vanno ricontrollati quel giorno: cambiano spesso.
+- **Root directory**: `servizio/parole` (lì c'è `wrangler.jsonc`, che collega anche l'AI e tiene spento il registro).
+- **Build watch paths**: `servizio/parole/*`, se no riparte a ogni cambio del catalogo.
+- **Builds for non-production branches**: spento. Il ramo di produzione è `main`.
+
+Da lì in poi `worker.js` va su Cloudflare da solo quando arriva su `main`, quindi con il sì di Daniele. Mai il piano Paid, mai una carta.
+
+L'indirizzo è in `config.js` (`window.PAROLE_AI`) e in `connect-src` di `index.html`. Finché `MODIFICHE` è spento lo usa solo chi apre l'app con `?prova`. Per spegnere l'AI: `window.PAROLE_AI = ''`.
+
+## Prima di accendere per tutti
+
+1. Le frasi di `frasi.json` mandate al servizio vero, e quanto ci mette.
+2. In Cloudflare, quanti neuroni consuma una frase.
+3. Daniele approva la riga nuova della privacy (`privacy.js`, compare da sola con `MODIFICHE`).
+
+I nomi dei bottoni di Cloudflare cambiano spesso: vanno ricontrollati.

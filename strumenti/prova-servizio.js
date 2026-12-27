@@ -3,7 +3,9 @@
 const fs = require('fs'), path = require('path'), radice = path.join(__dirname, '..');
 let ok = 0, no = 0; const prova = (nome, x, visto = '') => { x ? ok++ : no++; console.log(`${x ? 'ok   ' : 'NO   '} ${nome}${x ? '' : '  -> ' + JSON.stringify(visto)}`); };
 (async () => {
-  const codice = fs.readFileSync(path.join(radice, 'servizio/parole/worker.js'), 'utf8'), W = await import('data:text/javascript;base64,' + Buffer.from(codice).toString('base64')); console.error = () => {};
+  const codice = fs.readFileSync(path.join(radice, 'servizio/parole/worker.js'), 'utf8'), modulo = await import('data:text/javascript;base64,' + Buffer.from(codice).toString('base64')), W = { default: modulo.default, ...modulo.default.prove };
+  prova('un solo export, se no su Cloudflare non parte', Object.keys(modulo).join() === 'default', Object.keys(modulo));
+  console.error = () => {};
   const Q = { frase: 'Mia madre cammina poco, ma adora i fiori', meta: 'Tenerife', desideri: ['guida', 'mare'], dentro: ['Il Teide'], posti: [['Il giardino botanico', 'natura', 1, 1.5, 'Palme e fiori.'], ['Il barranco', 'natura', 5, 4, 'Un sentiero duro.'], ['La spiaggia', 'mare', 1, 2, 'Sabbia.']] };
   let visto = [], dice = () => ({ response: '{"posti":[{"nome":"Il giardino botanico","per":"adora i fiori"}],"desideri":[],"resto":[]}' }), ip = 0;
   const env = { AI: { async run(m, x) { visto.push([m, x]); return dice(m); } } };
@@ -35,8 +37,11 @@ let ok = 0, no = 0; const prova = (nome, x, visto = '') => { x ? ok++ : no++; co
   dice = () => ({ response: '{"posti":[]}' }); let n = 0; for (let i = 0; i < W.LIMITI.persona + 3; i++) n += (await manda(Q, { da: '1.2.3.4' })).stato === 200; prova('una persona sola non finisce le domande di tutti', n === W.LIMITI.persona && (await manda()).stato === 200, n);
   prova('nel servizio non ci sono chiavi né posti dove si conserva qualcosa', !/api[_-]?key|secret|bearer|env\.(?!AI\b)|\bKV\b|caches\./i.test(codice.replace(/\/\/.*$/gm, '')));
 
+  // Come lo pubblica Cloudflare: solo l'AI, e nessun registro delle frasi
+  const W2 = JSON.parse(fs.readFileSync(path.join(radice, 'servizio/parole/wrangler.jsonc'), 'utf8').replace(/^\s*\/\/.*$/gm, '')); prova('su Cloudflare ha solo l\'AI, e non tiene un registro', W2.main === 'worker.js' && W2.ai.binding === 'AI' && W2.observability.enabled === false && Object.keys(W2).sort().join() === 'ai,compatibility_date,main,name,observability,preview_urls,workers_dev', W2);
+
   // L'app: spento, o acceso insieme alla sicurezza della pagina
   const indirizzo = fs.readFileSync(path.join(radice, 'config.js'), 'utf8').match(/window\.PAROLE_AI = '([^']*)'/)?.[1], pagina = fs.readFileSync(path.join(radice, 'index.html'), 'utf8');
-  prova('l\'indirizzo del servizio, se c\'è, è anche in connect-src di index.html', indirizzo === '' || indirizzo && pagina.match(/connect-src ([^;]*)/)[1].split(' ').includes(indirizzo), indirizzo);
+  prova('l\'indirizzo del servizio, se c\'è, è anche in connect-src di index.html', indirizzo === '' || indirizzo?.startsWith(`https://${W2.name}.`) && pagina.match(/connect-src ([^;]*)/)[1].split(' ').includes(indirizzo), indirizzo);
   console.log(`\n${ok} ok, ${no} no`); process.exit(no ? 1 : 0);
 })();

@@ -328,7 +328,7 @@ const server = http.createServer((q, r) => {
       }
     })),
     // «Cambia qualcosa», dal primo tocco al viaggio creato. Spento in config.js: qui si accende
-    ...(({ si: { x, r, D, codice, q, n }, no }) => { const ACCESO = ';window.MODIFICHE=true;', giorni = p => p.locator('.pday summary b').allInnerTexts().then(L => L.join('|')), v = { dest: D.id, route: x.id, start: `${anno}-${due(r.mese)}-12`, r, modifiche: q.ricetta }; return [
+    ...(({ si: { x, r, D, codice, q, n }, no }) => { const ACCESO = ';window.MODIFICHE=true;window.PAROLE_AI="";', giorni = p => p.locator('.pday summary b').allInnerTexts().then(L => L.join('|')), v = { dest: D.id, route: x.id, start: `${anno}-${due(r.mese)}-12`, r, modifiche: q.ricetta }; return [
       pagina('Cambia qualcosa, spento: non si vede', '#apri-' + codice, '[data-parti]', { config: ';window.MODIFICHE=false;', async poi(p, visto) { if (await p.locator('[data-cambia], .cambia').count()) visto.bottone = true; } }),
       // L'indirizzo di prova: accende solo in quella pagina, e chi apre l'app senza non vede niente
       pagina('Cambia qualcosa, in prova: con ?prova si vede solo in quella pagina', '?prova#apri-' + codice, '.cambia', { config: ';if(!window.IN_PROVA)window.MODIFICHE=false;', async poi(p, visto) {
