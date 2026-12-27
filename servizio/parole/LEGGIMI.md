@@ -1,4 +1,4 @@
-# L'AI di «Cambia qualcosa» - si vede solo con `?prova`
+# L'AI di «Cambia qualcosa» - accesa per tutti dal 27 dicembre 2026
 
 Serve a capire le frasi che l'app da sola non capisce: «mia madre cammina poco ma adora i fiori». L'AI sceglie fra i posti del catalogo che nel viaggio non ci sono; l'app prova ogni posto, calcola orari e strade, e propone solo quello che regge.
 
@@ -39,12 +39,10 @@ Daniele ha collegato il repository a Cloudflare (Worker `crea-viaggi`, 27 dicemb
 
 Da lì in poi `worker.js` va su Cloudflare da solo quando arriva su `main`, quindi con il sì di Daniele. Mai il piano Paid, mai una carta.
 
-L'indirizzo è in `config.js` (`window.PAROLE_AI`) e in `connect-src` di `index.html`. Finché `MODIFICHE` è spento lo usa solo chi apre l'app con `?prova`. Per spegnere l'AI: `window.PAROLE_AI = ''`.
+L'indirizzo è in `config.js` (`window.PAROLE_AI`) e in `connect-src` di `index.html`. Per spegnere l'AI: `window.PAROLE_AI = ''`.
 
-## Prima di accendere per tutti
+## Da guardare ogni tanto
 
-1. Le frasi di `frasi.json` mandate al servizio vero, e quanto ci mette.
-2. In Cloudflare, quanti neuroni consuma una frase.
-3. Daniele approva la riga nuova della privacy (`privacy.js`, compare da sola con `MODIFICHE`).
+Nella console di Cloudflare, Workers AI: quanti neuroni al giorno (10.000 gratis, poi si ferma e non si paga). Se finiscono spesso: meno posti nell'elenco, o testi più corti.
 
 I nomi dei bottoni di Cloudflare cambiano spesso: vanno ricontrollati.

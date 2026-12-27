@@ -16,11 +16,11 @@ window.CAMBIA = true;
 window.SU_MISURA = '';
 
 // «Cambia qualcosa» (modifiche.js, cambia.js): prima di creare un viaggio se ne cambiano i giorni con altri dello stesso posto, già controllati. Non usa l'AI e non costa niente.
-// Spento finché Daniele non incolla nella console le regole nuove (strumenti/regole-database.rules, "modifiche"): prima, un viaggio cambiato il database lo rifiuta. Spento non si vede il bottone; i viaggi già cambiati si aprono sempre.
-window.MODIFICHE = false;
-// Le parole che l'app non capisce da sola le legge un'AI: qui sta l'indirizzo del servizio (servizio/parole/, gratis su Cloudflare). '' = spento, e la frase non esce dal telefono. Prima di accendere: servizio/parole/LEGGIMI.md
+// Acceso per tutti dal 27 dicembre 2026, con il sì di Daniele. Per spegnerlo: false. Il bottone non si vede più, e i viaggi già cambiati si aprono sempre.
+window.MODIFICHE = true;
+// Le parole che l'app non capisce da sola le legge un'AI: qui sta l'indirizzo del servizio (servizio/parole/, gratis su Cloudflare). '' = spento, e la frase non esce dal telefono. servizio/parole/LEGGIMI.md
 window.PAROLE_AI = 'https://crea-viaggi.danielegiaccone02.workers.dev';
-// Per provarlo sul proprio telefono prima degli altri: l'app aperta una volta con ?prova in fondo all'indirizzo (loader.js) lo accende solo in quella pagina, finché non si chiude. Non è un segreto, solo un indirizzo che non è scritto da nessuna parte nell'app
+// Per provare una cosa sul proprio telefono prima degli altri (adesso non ce n'è nessuna: conta solo se MODIFICHE è spento): l'app aperta una volta con ?prova in fondo all'indirizzo (loader.js) lo accende solo in quella pagina, finché non si chiude. Non è un segreto, solo un indirizzo che non è scritto da nessuna parte nell'app
 window.IN_PROVA = false;
 try { if (!window.MODIFICHE && sessionStorage.getItem('crea-viaggi:prova')) window.MODIFICHE = window.IN_PROVA = true; } catch (e) {}
 

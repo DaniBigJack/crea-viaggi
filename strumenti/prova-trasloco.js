@@ -162,12 +162,13 @@ async function browserVero() {
   });
 
   // La stessa pagina, aperta da due indirizzi veri: dice chi tiene in linea l'app in ognuno dei due
-  await passo('la privacy nomina GitHub al vecchio indirizzo e Firebase al nuovo, sempre cinque servizi', async visto => {
+  await passo('la privacy nomina GitHub al vecchio indirizzo e Firebase al nuovo, e il numero dei servizi è quello vero', async visto => {
+    const cfg = fs.readFileSync(path.join(radice, 'config.js'), 'utf8'), giusti = 5 + (/^window\.MODIFICHE = true;$/m.test(cfg) && /^window\.PAROLE_AI = 'https:/m.test(cfg));   // con l'AI di «Cambia qualcosa» c'è anche Cloudflare
     for (const [casa, github] of [['https://danibigjack.github.io/crea-viaggi/', true], ['https://nuovo.example/', false]]) {
       const { cx, p } = await telefono({ serviceWorkers: 'block' });
       await cx.route(casa + '**', r => { const f = r.request().url().slice(casa.length).replace(/\?.*/, '') || 'index.html'; app.has(f) ? r.fulfill({ contentType: TIPI[path.extname(f).slice(1)], body: fs.readFileSync(path.join(radice, f)) }) : r.abort(); });
       await p.goto(casa + '?privacy'); await p.locator('.servizi').waitFor(); const t = await p.locator('.privacy').innerText(), n = await p.locator('.servizi > li').count();
-      if (t.includes('GitHub') !== github || t.includes('Firebase Hosting') === github || !t.includes(github ? 'Tutte e quattro' : 'Tutte e tre') || n !== 5) visto[casa] = [n, t.match(/.{40}Tutte e .{12}/)?.[0]];
+      if (t.includes('GitHub') !== github || t.includes('Firebase Hosting') === github || !t.includes(github ? 'Tutte e quattro' : 'Tutte e tre') || n !== giusti || n !== { cinque: 5, sei: 6, sette: 7 }[t.match(/L'app ne usa (\p{L}+)/u)?.[1]]) visto[casa] = [n, giusti, t.match(/L'app ne usa \S+/)?.[0], t.match(/.{40}Tutte e .{12}/)?.[0]];
       await cx.close();
     }
   });

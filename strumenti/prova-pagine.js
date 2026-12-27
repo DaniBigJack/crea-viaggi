@@ -71,8 +71,8 @@ const server = http.createServer((q, r) => {
     if (feste) await cx.route('**/destinazione.json', async r => r.fulfill({ json: { ...JSON.parse(fs.readFileSync(path.join(radice, new URL(r.request().url()).pathname), 'utf8')), periods: feste } }));
     // booking: la riga di Booking.com in config.js come se fosse accesa, o con un numero (finto)
     if (booking) await cx.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(radice, 'config.js'), 'utf8') + `;Object.assign(PARTNER.booking, ${JSON.stringify(booking)});` }));
-    // config: quello che si aggiunge in fondo a config.js, per provare una cosa ancora spenta
-    if (config) await cx.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(radice, 'config.js'), 'utf8') + config }));
+    // config: quello che si aggiunge in fondo a config.js, per provare una cosa ancora spenta; o come cambia tutto il file
+    if (config) await cx.route('**/config.js', r => { const t = fs.readFileSync(path.join(radice, 'config.js'), 'utf8'); return r.fulfill({ contentType: 'text/javascript', body: typeof config === 'function' ? config(t) : t + config }); });
     p.on('pageerror', e => SAFARI && e.message === 'Context is stopped' || errori.push(e.message));   // il motore di Safari lo dice quando si lascia una pagina che sta ancora salvando le foto
     p.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_FAILED|ERR_INTERNET/.test(m.text()) && errori.push(m.text().slice(0, 200)));
     await p.addInitScript(o => { for (const k in o) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(o[k])); }, memoria);
@@ -327,11 +327,11 @@ const server = http.createServer((q, r) => {
         if (amico.errori.length) visto.amico = amico.errori; await amico.chiudi();
       }
     })),
-    // «Cambia qualcosa», dal primo tocco al viaggio creato. Spento in config.js: qui si accende
+    // «Cambia qualcosa», dal primo tocco al viaggio creato. ACCESO: vale anche se un giorno si spegne in config.js, e non chiama l'AI vera
     ...(({ si: { x, r, D, codice, q, n }, no }) => { const ACCESO = ';window.MODIFICHE=true;window.PAROLE_AI="";', giorni = p => p.locator('.pday summary b').allInnerTexts().then(L => L.join('|')), v = { dest: D.id, route: x.id, start: `${anno}-${due(r.mese)}-12`, r, modifiche: q.ricetta }; return [
       pagina('Cambia qualcosa, spento: non si vede', '#apri-' + codice, '[data-parti]', { config: ';window.MODIFICHE=false;', async poi(p, visto) { if (await p.locator('[data-cambia], .cambia').count()) visto.bottone = true; } }),
       // L'indirizzo di prova: accende solo in quella pagina, e chi apre l'app senza non vede niente
-      pagina('Cambia qualcosa, in prova: con ?prova si vede solo in quella pagina', '?prova#apri-' + codice, '.cambia', { config: ';if(!window.IN_PROVA)window.MODIFICHE=false;', async poi(p, visto) {
+      pagina('Cambia qualcosa, in prova: con ?prova si vede solo in quella pagina', '?prova#apri-' + codice, '.cambia', { config: t => t.replace(/^window\.MODIFICHE = true;$/m, 'window.MODIFICHE = false;'), async poi(p, visto) {
         if (await p.evaluate(() => location.search) || !/In prova/.test(await p.locator('.cambia').innerText()) || await p.locator('#ttl').textContent() !== 'Prova accesa') visto.prova = await p.evaluate(() => location.href);
         if (Object.values(await p.evaluate(() => ({ ...localStorage }))).join().includes('prova') || Object.keys(await p.evaluate(() => ({ ...localStorage }))).some(k => /prova/.test(k))) visto.resta = true;
         await p.goto(U + '?privacy'); await p.locator('text=Cambia qualcosa').first().waitFor(); await p.goto(U + '#apri-' + codice); await p.locator('.cambia').waitFor();
