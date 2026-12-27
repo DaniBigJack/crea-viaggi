@@ -122,4 +122,8 @@ prova('le frasi strane non rompono niente, e in un attimo', !rotti.length && pro
     for (const [f] of FRASI) for (const b of P.capisci(f, D).vedere) falsi.push([f, b]);
     for (const b of D.altri) { const y = P.capisci('Vorrei vedere ' + b.name.split(/[,:(]/)[0].trim(), D).vedere; n++; if (y.join() === b.id) si++; else if (y.length) altro.push([b.name, y]); } } }
   prova(`${n} nomi di posti da aggiungere: ${si} capiti, nessuno scambiato per un altro`, si / n > .9 && !altro.length, altro.slice(0, 5)); prova('chi non nomina un posto non se ne vede aggiungere', !falsi.length, falsi.slice(0, 5)); }
+// Con un'AI accesa, l'app risponde da sola solo a chi chiede una cosa semplice: se la frase dice altro la legge anche l'AI (resta), e i desideri indovinati da una parola non sono certi
+{ const semplici = ['guidare meno', 'più mare', 'vorrei guidare meno e vedere più mare', 'un giorno in più', 'costa troppo', 'siamo stanchi di guidare', 'ci piacerebbe camminare di più'], altre = require('../servizio/parole/frasi.json').flatMap(x => x[2].map(y => y[0])), va = f => { const x = P.capisci(f, { giorni: 6 }); return x.resta || x.dubbi.length > 0 || !x.voglie.length; };
+  const si = semplici.filter(va), no = altre.filter(f => !va(f)); prova('le richieste semplici restano sul telefono, le altre le legge anche l\'AI', !si.length && no.length <= 1, [si, no]);
+  const b = P.capisci('un bagno caldo dopo tanta strada', { giorni: 6 }), g = P.capisci('siamo stanchi di guidare e un bagno caldo', { giorni: 6 }); prova('un desiderio indovinato non è certo, uno chiesto sì', !b.certe.length && g.certe.join() === 'guida', [b, g]); }
 console.log(`\n${ok} ok, ${ko} no`); process.exitCode = ko ? 1 : 0;

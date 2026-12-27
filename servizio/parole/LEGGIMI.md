@@ -3,7 +3,7 @@
 Serve a capire le frasi che l'app da sola non capisce: «mia madre cammina poco ma adora i fiori». L'AI sceglie fra i posti del catalogo che nel viaggio non ci sono; l'app prova ogni posto, calcola orari e strade, e propone solo quello che regge.
 
 - `worker.js`: tutto il servizio, un file solo. Si prova con `node strumenti/prova-servizio.js` (AI finta).
-- L'app lo chiama da `cambia.js` (`chiediAI`), **solo** se `parole.js` non capisce tutto. Se non risponde, resta quello che si era capito da soli.
+- L'app lo chiama da `cambia.js` (`chiediAI`), **solo** se la frase dice più di una richiesta semplice («guidare meno» resta sul telefono, «un bagno caldo dopo tanta strada» no). Se non risponde, resta quello che si era capito da soli.
 - L'AI risponde con nomi dell'elenco e parole copiate dalla frase. Il resto si butta: non può scrivere prezzi, orari o posti suoi.
 
 ## Perché Cloudflare, e perché è gratis
@@ -21,11 +21,11 @@ Scartati: Gemini di Google (per chi è in Europa le condizioni chiedono il servi
 
 Il 27 dicembre 2026 `gpt-oss-20b`, scaricato e fatto girare su un computer senza Cloudflare, ha risposto alle 26 frasi di `frasi.json` ([percorso, mese, [[frase, posti buoni, posti sbagliati, desiderio]]]) passando da `worker.js`: 23 giuste, 25 con quello che `parole.js` capisce da solo. Quella che resta è «una serata romantica». Rispondendo con i numeri dell'elenco invece dei nomi erano 11 su 19: sceglieva bene e scriveva il numero di un altro posto. Chi cambia le istruzioni o il modello rifà questa prova.
 
-Il servizio parte e risponde anche sul motore di Cloudflare (`miniflare`), senza l'AI. La prima versione non partiva: da un Worker si esporta solo `default`. Non provato: il servizio vero, quanto ci mette, e se quel giorno `gpt-oss-20b` è ancora nel piano gratis (alcuni modelli ne sono usciti a luglio 2026).
+**Lo stesso giorno, il servizio vero su Cloudflare: 23 giuste su 26, 1,1 secondi di solito, 3 al massimo.** Le tre: una non è arrivata (riprovata, giusta), in due mancava un desiderio che `parole.js` capisce da solo. La prima versione non partiva: da un Worker si esporta solo `default`. Provarla prima con `miniflare`. Il limite per persona non ferma sempre: 28 frasi di fila sono passate. Da guardare: quanti neuroni consuma una frase nella console, e se `gpt-oss-20b` resta nel piano gratis (alcuni modelli ne sono usciti a luglio 2026).
 
 ## Limiti
 
-20 frasi al giorno per persona, contate in memoria e mai salvate. Non ferma chi vuole far danni: può finire le frasi gratis di quel giorno, e l'app torna alle parole semplici. Non può far spendere niente.
+20 frasi al giorno per persona, contate in memoria e mai salvate: è un freno, non un muro. Chi vuole far danni può finire le frasi gratis di quel giorno, e l'app torna alle parole semplici. Non può far spendere niente.
 
 ## Come si pubblica
 

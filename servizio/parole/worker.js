@@ -38,9 +38,14 @@ function risposta(t, q) {
   const F = ` ${piatto(q.frase)} `, detto = s => { const v = pulito(s, 80); return v && piatto(v) && F.includes(` ${piatto(v)} `) ? v : ''; }, visti = new Set(), lista = v => Array.isArray(v) ? v : [];
   // Il nome scritto uguale; o, se ne manca un pezzo, tutte le sue parole in un nome solo dell'elenco
   const N = q.posti.map(p => piatto(p[0])), quale = s => { const v = piatto(pulito(s, LIMITI.nome)); if (!v) return -1; const i = N.indexOf(v); if (i >= 0) return i; const W = v.split(' ').filter(w => w.length > 3), L = W.length ? N.flatMap((x, j) => W.every(w => x.split(' ').includes(w)) ? [j] : []) : []; return L.length === 1 ? L[0] : -1; };
+  // Un pezzo senza risposta conta se è una richiesta a sé: "i fiori e un ristorante". Il modello a volte ci mette l'altra metà di quello che ha già trovato: "case antiche con i"
+  const G = q.frase.toLowerCase(), LEGA = /(^|[.;!?]|\b(e|ed|ma|per\u00f2|pero|poi|oppure|anche|inoltre))\s*$/, PARTE = /^\s*([.;!?]|,?\s*(e|ed|ma|per\u00f2|pero|poi|oppure|anche|inoltre)\s)/;
+  const suo = r => { const i = G.indexOf(r.toLowerCase()); if (i < 0) return false; const a = G.slice(0, i), z = G.slice(i + r.length); return PARTE.test(r.toLowerCase()) || a.trim() !== '' && LEGA.test(a) || z.trim() !== '' && PARTE.test(z); };
+  // "Spendere di meno" non è "un giorno in meno", e il modello a volte li confonde: i giorni cambiano solo se la frase parla di tempo
+  const TEMPO = /\b(giorn|nott|settiman|weekend|lung|cort|brev|allung|accorc|prolung|temp[oi]\b|dur[ai]|rest(are|iamo)|riman|ferm)/i;
   const posti = x.posti.map(p => ({ n: quale(p?.nome), per: detto(p?.per) })).filter(p => p.n >= 0 && !visti.has(p.n) && visti.add(p.n)).slice(0, 6);
   return {
-    posti, desideri: [...new Set(lista(x.desideri))].filter(k => q.desideri.includes(k)), resto: lista(x.resto).map(detto).filter(r => r && !posti.some(p => p.per && (piatto(r).includes(piatto(p.per)) || piatto(p.per).includes(piatto(r))))).slice(0, 4)   // un pezzo che ha avuto un posto non è senza risposta
+    posti, desideri: [...new Set(lista(x.desideri))].filter(k => q.desideri.includes(k) && (k !== 'piu' && k !== 'meno' || TEMPO.test(q.frase))), resto: lista(x.resto).map(detto).map(r => r.replace(/^[\s,;:]+|[\s,;:]+$/g, '')).filter(r => r && (!posti.length || suo(r)) && !posti.some(p => p.per && (piatto(r).includes(piatto(p.per)) || piatto(p.per).includes(piatto(r))))).map(r => r.replace(/^(e|ed|ma|per\u00f2|pero|poi|oppure|anche|inoltre)\s+/i, '')).slice(0, 4)   // un pezzo che ha avuto un posto non è senza risposta
   };
 }
 

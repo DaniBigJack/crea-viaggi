@@ -69,7 +69,7 @@ function ascolta(p, s) {
     no.length ? `Per questo viaggio non si può chiedere: ${elenco(no.map(nomeV))}.` : '', x.dubbi.length ? `Questo non l'abbiamo capito, o qui non si può ancora chiedere: ${elenco(x.dubbi.map(d => `«${d}»`))}.` : '',
     !si.length && !x.tieni.length && !x.vedere.length ? 'Provate con parole semplici, come «guidare meno» o «più mare», o con il nome di un posto, oppure toccate qui sotto.' : ''
   ].filter(Boolean).join(' ');
-  return x.dubbi.length || !si.length && !x.vedere.length && !x.tieni.length && !no.length ? { capito: s.capito, dubbi: x.dubbi } : null;   // quello che resta da capire
+  return x.dubbi.length || x.resta || !si.length && !x.vedere.length && !x.tieni.length && !no.length ? { capito: s.capito, certe: x.certe } : null;   // resta qualcosa da capire
 }
 // Le parole che non si capiscono da soli le legge un'AI (servizio/parole/). Partono la frase e i posti fra cui scegliere, che sono quelli pubblicati nel catalogo: niente nomi, date o codici
 async function chiediAI(p, frase) {
@@ -80,8 +80,9 @@ async function chiediAI(p, frase) {
   const r = await x.json(); return { ...r, posti: r.posti.filter(i => posti[i.n]).map(i => ({ b: posti[i.n].id, per: i.per })) };
 }
 // La risposta si aggiunge a quello che si era già capito da soli. x: null = l'AI non risponde, e resta la lettura semplice
-function ascoltaAI(p, s, x, { capito }) {
-  if (!x) return void (s.capito = `${capito} Adesso l'intelligenza artificiale non risponde: valgono solo le parole semplici.`);
+function ascoltaAI(p, s, x, { capito, certe }) {
+  if (!x) return void (s.capito = `${capito} Adesso l'intelligenza artificiale non risponde: vale quello che l'app capisce da sola.`);
+  if (x.posti.length) s.voglie = new Set([...s.voglie].filter(k => certe.includes(k)));   // trovato il posto, i desideri solo indovinati da una parola lasciano il passo
   const qui = M.voglie(p.ora, p.D); for (const k of x.desideri) if (qui.includes(k) && !(k === 'piu' && s.voglie.has('meno')) && !(k === 'meno' && s.voglie.has('piu'))) s.voglie.add(k);
   s.idee = x.posti.filter(i => !s.vedere.has(i.b));
   const L = [...[...s.vedere].map(b => `vedere «${p.D.blocks[b].name}»`), ...[...s.voglie].map(k => `«${M.VOGLIE[k][0]}»`), ...[...s.tieni].map(b => `tenere «${p.D.blocks[b].name}»`)];

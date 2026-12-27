@@ -51,6 +51,9 @@
   const LIMITE = c => /\b(?:cammin)(a|o|ano) (molto |troppo |piuttosto )?(poco|male|piano|lent\w+|a fatica|con fatica)\b/.test(c) && !/\bsi cammina\b/.test(c) || /\b(fatica|difficolta|problemi|dolor[ei]|mal\w*) (a|di|nel|per|quando) cammin\w*/.test(c);
   const temi = c => PERSONA.test(c) || LIMITE(c) ? [] : Object.keys(TEMI).filter(k => TEMI[k].test(k === 'costo' ? c.replace(/\b(la|le|sulla|lungo la) cost[ae]\b/g, '') : k === 'cammini' ? c : c.replace(/\ba piedi\b/g, '')));
 
+  // Oltre al tema e a quanto se ne vuole, il pezzo dice altro? "Guidare meno" no; "un bagno caldo", "una vecchia chiesa di legno" sì: lì il tema da solo non basta a capire
+  const NOTE = [...Object.values(TEMI), MENO, NON, PIU, POCO, TANTO, PIACE, VUOLE, new RegExp(`\\b${GIORNO}\\b`)].map(r => new RegExp(r.source, 'g'));
+  const altro = c => NOTE.reduce((s, r) => s.replace(r, ' '), c).split(/[^a-z]+/).some(w => w.length > 2 && !VUOTE.has(w) && !NUMERI[w] && !/^(siamo|sono|abbiamo|essere|avere|tutto|sempre|davvero|proprio|nel|nell|nella|nelle|dei|degli|delle|dell|del|dal|dalla|con|troppo)$/.test(w));
   // I pezzi della frase: [inizio, fine, come]. come: 'invece' = quello che segue si vuole di meno, 'motivo' = spiega soltanto
   // s: lo stesso testo dove "è" non si confonde con "e"
   function pezzi(t, s) {
@@ -72,9 +75,9 @@
 
   // Il posto che si vorrebbe vedere: deve avere una parola tutta sua. "Un castello" non è il castello di Bran, "Bran" sì
   const suo = (c, L) => { const b = posto(c, L); if (!b) return null; const W = new Set(S.radici(c)); return b.name.split(/[^\p{L}\p{N}]+/u).some(w => w.length > 3 && !temi(liscio(w)).length && !VAGHE.test(liscio(w)) && S.radici(w).some(r => W.has(r))) ? b : null; };
-  // giorni: quanti sono adesso; luoghi: i posti del viaggio [{ id, name }]; altri: quelli della stessa destinazione che non ci sono. Restituisce { voglie, tieni, vedere: quelli da aggiungere, molti: più di un giorno alla volta, dubbi: i pezzi non capiti, com'erano scritti }
+  // giorni: quanti sono adesso; luoghi: i posti del viaggio [{ id, name }]; altri: quelli della stessa destinazione che non ci sono. Restituisce { voglie, tieni, vedere: quelli da aggiungere, molti: più di un giorno alla volta, dubbi: i pezzi non capiti, com'erano scritti, certe: i desideri chiesti chiaramente ("meno guida") e non solo indovinati da una parola, resta: la frase dice anche altro, e un'AI la capirebbe meglio }
   function capisci(testo, { giorni = 0, luoghi = [], altri = [] } = {}) {
-    const vero = String(testo || '').slice(0, LUNGO).normalize('NFC'), t = liscio(vero), voglie = new Set(), tieni = new Set(), vedere = new Set(), dubbi = [], tutti = [...luoghi, ...altri]; let prima = 0, tengo = false, molti = false;
+    const vero = String(testo || '').slice(0, LUNGO).normalize('NFC'), t = liscio(vero), voglie = new Set(), tieni = new Set(), vedere = new Set(), certe = new Set(), dubbi = [], tutti = [...luoghi, ...altri]; let prima = 0, tengo = false, molti = false, resta = false;
     for (const [a, z, come] of pezzi(t, senzaVerbo(vero, t))) {
       const c = t.slice(a, z).trim(), scritto = vero.slice(a, z).trim(), dubbio = () => { if (come !== 'motivo') dubbi.push(scritto); };
       let T = temi(c);
@@ -87,14 +90,14 @@
       else if (quanti && !T.length && giorni) { if (quanti === giorni) { capito = true; } else { voglie.add(quanti > giorni ? 'piu' : 'meno'); molti ||= Math.abs(quanti - giorni) > 1; capito = true; } }
       for (const k of T) {
         const v = come === 'invece' ? -1 : segno(k, c, prima); if (v) prima = v;
-        if (v && (k === 'guida' || k === 'costo' ? v < 0 : v > 0)) { voglie.add(k); capito = true; }
+        if (v && (k === 'guida' || k === 'costo' ? v < 0 : v > 0)) { voglie.add(k); capito = true; if (k === 'costo' || MENO.test(c) || PIU.test(c) || POCO.test(c) || NON.test(c)) certe.add(k); if (!b && altro(c)) resta = true; }
         else if (come === 'invece' || /\bnon solo\b/.test(c)) capito = true;
       }
       if (come === 'invece' && /^\d+( giorni)?$/.test(c)) capito = true;
       if (!capito && c.split(/[^a-z0-9]+/).some(w => w && !VUOTE.has(w))) dubbio();
     }
     if (voglie.has('piu') && voglie.has('meno')) { voglie.delete('piu'); voglie.delete('meno'); dubbi.push('un giorno in più o uno in meno'); }
-    return { voglie: [...voglie], tieni: [...tieni].slice(0, 4), vedere: [...vedere].slice(0, 3), molti, dubbi };
+    return { voglie: [...voglie], tieni: [...tieni].slice(0, 4), vedere: [...vedere].slice(0, 3), molti, dubbi, certe: [...voglie].filter(k => certe.has(k) || k === 'piu' || k === 'meno'), resta };
   }
 
   const api = { capisci, LUNGO };
