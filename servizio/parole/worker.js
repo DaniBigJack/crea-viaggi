@@ -9,7 +9,7 @@ const DESIDERI = { guida: 'drive less', costo: 'spend less', piu: 'a longer trip
 const ISTRUZIONI = `You help people change a trip that is already planned. They write one sentence in Italian. You get a list of places that can be added, and you say which ones fit what they wrote.
 Answer with one JSON object and nothing else:
 {"posti":[{"nome":"...","per":"..."}],"desideri":[],"resto":[]}
-- "posti": every place that fits, best first, at most 6. Another program checks roads and times later and drops the places that do not work, so when several places fit, list them all. "nome" is the name copied from the list. "per" is one continuous piece of their sentence (not of the list) that the place answers, 1 to 5 words, copied letter by letter. Use only what the list says about a place. Leave out places that do not fit: when none fits, the list is empty.
+- "posti": every place that fits, best first, at most 6. Another program checks roads and times later and drops the places that do not work, so when several places fit, list them all. "nome" is the name copied from the list. "per" is one continuous piece of their sentence (not of the list) that the place answers, 1 to 5 words, copied letter by letter. Judge a place by its name, its kind and its text: a garden has flowers even if the text does not say so. Never guess services, prices or opening hours. Leave out places that do not fit: when none fits, the list is empty.
 - Respect limits they give: little walking means only easy places, small children means easy and short, fear of heights means no cliffs, rain means indoors.
 - "desideri": only what they clearly ask for the whole trip, chosen from the codes you are given. Usually empty.
 - "resto": the pieces of their sentence that you cannot answer with a place or a code, copied exactly. Questions, bookings, hotels, restaurants, flights and anything that is not about places go here.
@@ -29,10 +29,20 @@ const testo = q => [`Trip: ${q.meta}`, `Already in the trip: ${q.dentro.join('; 
   ...q.posti.map(([nome, tipo, fatica, ore, t]) => `- ${nome} (${[tipo, FATICA[fatica], ore ? ore + ' h' : ''].filter(Boolean).join(', ')}): ${t}`),
   `Codes for "desideri": ${q.desideri.map(k => `${k} = ${DESIDERI[k]}`).join(', ') || 'none'}`, `Their sentence: «${q.frase}»`].join('\n');
 
+// Quello che il catalogo non ha si toglie prima di chiedere: per colpa di "un ristorante vegano" il modello lasciava senza risposta anche "i fiori". Solo se nella frase c'è anche altro
+const SERVIZI = /\b(ristorant|trattori|pizzeri|hotel|alberg|ostell|appartament|aere[oi]\b|aeroport|vol[oi] (dirett|aere|di (andata|ritorno))|prenot|bigliett|taxi|discotec|concert|parrucchier|lavatric|lavanderi|wi-?fi|parchegg|farmaci|supermercat)/i;
+function separa(frase) {
+  const P = frase.split(/(\s*[,.;:!?]+\s*(?:(?:e|ed|ma|per\u00f2|pero|poi|oppure|o|anche)\s+)?|\s+(?:e|ed|ma|per\u00f2|pero|poi|oppure|o)\s+)/i), pezzi = P.filter((x, i) => i % 2 === 0 && x.trim());
+  const servizi = pezzi.filter(x => SERVIZI.test(x)), altro = pezzi.filter(x => !SERVIZI.test(x));
+  if (!servizi.length || !altro.some(x => /\p{L}{4}/u.test(x))) return { chiedere: frase, servizi: [] };
+  let chiedere = ''; P.forEach((x, i) => { if (i % 2 === 0 && x.trim() && !SERVIZI.test(x)) chiedere += (chiedere && P[i - 1]) + x; });
+  return { chiedere, servizi };
+}
+
 // La risposta del modello, ripulita: restano i posti che nell'elenco esistono e le parole che nella frase ci sono davvero.
 // Per nome e non per numero: provato con il modello vero, sceglieva il posto giusto e scriveva il numero di un altro
 const piatto = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-function risposta(t, q) {
+function risposta(t, q, servizi = []) {
   let x; try { x = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (e) { return null; }
   if (!x || !Array.isArray(x.posti)) return null;
   const F = ` ${piatto(q.frase)} `, detto = s => { const v = pulito(s, 80); return v && piatto(v) && F.includes(` ${piatto(v)} `) ? v : ''; }, visti = new Set(), lista = v => Array.isArray(v) ? v : [];
@@ -44,17 +54,18 @@ function risposta(t, q) {
   // "Spendere di meno" non è "un giorno in meno", e il modello a volte li confonde: i giorni cambiano solo se la frase parla di tempo
   const TEMPO = /\b(giorn|nott|settiman|weekend|lung|cort|brev|allung|accorc|prolung|temp[oi]\b|dur[ai]|rest(are|iamo)|riman|ferm)/i;
   const posti = x.posti.map(p => ({ n: quale(p?.nome), per: detto(p?.per) })).filter(p => p.n >= 0 && !visti.has(p.n) && visti.add(p.n)).slice(0, 6);
+  const resto = lista(x.resto).map(detto).map(r => r.replace(/^[\s,;:]+|[\s,;:]+$/g, '')).filter(r => r && (!posti.length || suo(r)) && !posti.some(p => p.per && (piatto(r).includes(piatto(p.per)) || piatto(p.per).includes(piatto(r))))).map(r => r.replace(/^(e|ed|ma|per\u00f2|pero|poi|oppure|anche|inoltre)\s+/i, ''));   // un pezzo che ha avuto un posto non è senza risposta
   return {
-    posti, desideri: [...new Set(lista(x.desideri))].filter(k => q.desideri.includes(k) && (k !== 'piu' && k !== 'meno' || TEMPO.test(q.frase))), resto: lista(x.resto).map(detto).map(r => r.replace(/^[\s,;:]+|[\s,;:]+$/g, '')).filter(r => r && (!posti.length || suo(r)) && !posti.some(p => p.per && (piatto(r).includes(piatto(p.per)) || piatto(p.per).includes(piatto(r))))).map(r => r.replace(/^(e|ed|ma|per\u00f2|pero|poi|oppure|anche|inoltre)\s+/i, '')).slice(0, 4)   // un pezzo che ha avuto un posto non è senza risposta
+    posti, desideri: [...new Set(lista(x.desideri))].filter(k => q.desideri.includes(k) && (k !== 'piu' && k !== 'meno' || TEMPO.test(q.frase))), resto: [...new Set([...servizi, ...resto])].slice(0, 4)
   };
 }
 
 // Ogni modello risponde a modo suo: il testo sta in uno di questi due posti
 const parole = r => typeof r === 'string' ? r : r?.choices?.[0]?.message?.content ?? (typeof r?.response === 'object' ? JSON.stringify(r.response) : r?.response) ?? '';
 async function chiedi(ai, q) {
-  let guaio;
+  const { chiedere, servizi } = separa(q.frase); let guaio;
   for (const m of MODELLI) try {
-    const r = await ai.run(m, { messages: [{ role: 'system', content: ISTRUZIONI }, { role: 'user', content: testo(q) }], ...(m.includes('gpt-oss') ? { reasoning_effort: 'low', max_completion_tokens: 1600 } : { max_tokens: 400, temperature: .1 }) }), x = risposta(parole(r), q);
+    const r = await ai.run(m, { messages: [{ role: 'system', content: ISTRUZIONI }, { role: 'user', content: testo({ ...q, frase: chiedere }) }], ...(m.includes('gpt-oss') ? { reasoning_effort: 'low', max_completion_tokens: 1600 } : { max_tokens: 400, temperature: .1 }) }), x = risposta(parole(r), q, servizi);
     if (x) return x; guaio = new Error('risposta non leggibile');
   } catch (e) { guaio = e; }
   throw guaio;
@@ -69,7 +80,7 @@ function troppe(ip, ora = Date.now()) {
 
 // Un solo export: Cloudflare non fa partire un servizio che ne ha altri che non siano funzioni. Quello che serve alle prove sta qui dentro
 export default {
-  prove: { richiesta, risposta, LIMITI, ORIGINE, MODELLI },
+  prove: { richiesta, separa, risposta, LIMITI, ORIGINE, MODELLI },
   async fetch(req, env) {
     if (req.headers.get('Origin') !== ORIGINE) return new Response('', { status: 403 });
     const testa = { 'Access-Control-Allow-Origin': ORIGINE, Vary: 'Origin', 'Cache-Control': 'no-store' }, dai = (x, status = 200) => Response.json(x, { status, headers: testa });
