@@ -18,6 +18,9 @@ window.SU_MISURA = '';
 // «Cambia qualcosa» (modifiche.js, cambia.js): prima di creare un viaggio se ne cambiano i giorni con altri dello stesso posto, già controllati. Non usa l'AI e non costa niente.
 // Spento finché Daniele non incolla nella console le regole nuove (strumenti/regole-database.rules, "modifiche"): prima, un viaggio cambiato il database lo rifiuta. Spento non si vede il bottone; i viaggi già cambiati si aprono sempre.
 window.MODIFICHE = false;
+// Per provarlo sul proprio telefono prima degli altri: l'app aperta una volta con ?prova in fondo all'indirizzo (loader.js) lo accende solo in quella pagina, finché non si chiude. Non è un segreto, solo un indirizzo che non è scritto da nessuna parte nell'app
+window.IN_PROVA = false;
+try { if (!window.MODIFICHE && sessionStorage.getItem('crea-viaggi:prova')) window.MODIFICHE = window.IN_PROVA = true; } catch (e) {}
 
 // I link ai siti dove si cerca e si prenota (partner.js). Un link per ogni bisogno, mai un elenco di marche. Riga spenta o senza indirizzo = nell'app non si vede niente.
 // url: l'indirizzo della ricerca, con {pezzi} da riempire. Può essere un elenco: vale il primo che va bene. via: l'indirizzo del partner che porta lì, con {link} al posto della ricerca. Numeri pubblici sì, token e chiavi mai.

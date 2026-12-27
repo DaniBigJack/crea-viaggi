@@ -98,7 +98,7 @@ function confronto(p, s) {
 
 function html(p, s) {
   const fatto = s.L.length, { via, nuovi } = fatto ? M.differenze(p.prima, p.ora) : {};
-  return `<section class="box cambia" aria-labelledby="cambia"><h2 id="cambia" tabindex="-1">${fatto ? 'L\'avete cambiato voi' : 'Cambia qualcosa'}</h2>${s.detto ? `<p class="nota" role="status">${esc(s.detto)}</p>` : ''}${s.guarda != null && s.esito?.proposte[s.guarda] ? confronto(p, s) : `${fatto
+  return `<section class="box cambia" aria-labelledby="cambia"><h2 id="cambia" tabindex="-1">${fatto ? 'L\'avete cambiato voi' : 'Cambia qualcosa'}</h2>${window.IN_PROVA ? '<p class="small mute">In prova: per ora si vede solo qui, finché non chiudete questa pagina.</p>' : ''}${s.detto ? `<p class="nota" role="status">${esc(s.detto)}</p>` : ''}${s.guarda != null && s.esito?.proposte[s.guarda] ? confronto(p, s) : `${fatto
     ? `<p>Rispetto a «${esc(p.com.name)}»: ${esc(delta(p.prima, p.ora)[1].join(', '))}.</p>${righe('In più', nuovi, 'arriva')}${righe('Non c\'è più', via, 'va')}
       <div class="row">${tocco('era', '', 'Rimetti com\'era', 'btn sec')}${fatto > 1 ? tocco('ultimo', '', 'Togli l\'ultimo cambio') : ''}</div><h3>Volete cambiare altro?</h3>`
     : '<p class="small">Che cosa vorreste diverso? Toccatelo, anche più di uno: vi facciamo vedere come cambierebbe il viaggio.</p>'}${chips(p, s)}${trovati(p, s)}`}</section>`;

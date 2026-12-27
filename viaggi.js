@@ -37,7 +37,8 @@
   }
   // persone, citta e flessibile (il mese lo ha scelto l'app) mancano nei primi viaggi: se non ci sono, o non vanno bene, si lasciano fuori
   // I giorni cambiati prima di creare il viaggio (modifiche.js): la forma si guarda qui, se quei giorni esistono lo guarda lui. Con questi non ci sono mai anche le tappe di scambi.js: parlerebbero di altri giorni
-  const MODIFICHE = /^([a-z0-9]+(-[a-z0-9]+)*--){0,2}g[0-9]{1,2}(-[0-9]{1,2})?(--[a-z0-9]+(-[a-z0-9]+)*)*(~([a-z0-9]+(-[a-z0-9]+)*--){0,2}g[0-9]{1,2}(-[0-9]{1,2})?(--[a-z0-9]+(-[a-z0-9]+)*)*)*$/, eRicetta = x => typeof x === 'string' && x.length <= 300 && MODIFICHE.test(x), cambiato = d => eRicetta(d.modifiche);
+  // Un pezzo alla volta: con una regola sola per tutta la riga, un link scritto apposta (g1--g1--g1~ tante volte) bloccava il telefono
+  const PEZZO = /^([a-z0-9]+(-[a-z0-9]+)*--){0,2}g[0-9]{1,2}(-[0-9]{1,2})?(--[a-z0-9]+(-[a-z0-9]+)*)*$/, eRicetta = x => typeof x === 'string' && x.length <= 300 && x.split('~').every(p => PEZZO.test(p)), cambiato = d => eRicetta(d.modifiche);
   const dettagli = d => ({
     ...(Number.isInteger(d.persone) && d.persone >= PERSONE[0] && d.persone <= PERSONE[1] ? { persone: d.persone } : {}),
     ...(typeof d.citta === 'string' && Object.hasOwn(A.CITTA, d.citta) ? { citta: d.citta } : {}),

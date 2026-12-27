@@ -92,6 +92,8 @@ window.pronta = (function apri() {
   const q = new URLSearchParams(location.search), t = q.get('t'), v = q.get('v');
   // Le chat e i social attaccano pezzi loro all'indirizzo (fbclid…): via, se no finiscono nei messaggi, nel PDF e nell'icona di chi apre il link
   const pulito = v ? '?v=' + encodeURIComponent(v) : t ? '?t=' + encodeURIComponent(t) : q.has('daniele') ? '?daniele' : q.has('privacy') ? '?privacy' : '';
+  // ?prova accende in questa pagina quello che è pronto ma ancora spento per tutti (config.js). La memoria è quella della pagina: chiusa, non resta niente
+  if (q.has('prova')) try { sessionStorage.setItem('crea-viaggi:prova', '1'); } catch (e) {}
   if (location.search !== pulito) history.replaceState(null, '', location.pathname + pulito + location.hash);
   if (t || v) document.body.classList.add('viaggio');   // solo dentro un viaggio ci sono le sezioni in basso e il pulsante SOS
   // Il codice di Google serve solo alla pagina di Daniele: nelle altre la regola in cima a index.html si stringe ai soli file del nostro sito

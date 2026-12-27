@@ -137,7 +137,7 @@
 
   // Il percorso cambiato di un viaggio già creato: si apre sempre. Se il catalogo è cambiato e un giorno non torna più, rivedere dice quale
   function cambiato(com, D, v, tempi, regole) {
-    const L = leggi(v.modifiche); if (!L) return { route: com, rivedere: [] };
+    const L = leggi(v.modifiche); if (!L) return { route: com, rivedere: v.modifiche ? ['I giorni che avevate cambiato non si leggono più: questo è il viaggio com\'era prima del cambio.'] : [] };
     const { route, male } = rifai(com, D, L), x = K.controlla(route, D, tempi, regole.limits, [v.r.mese]).errori.filter(e => e.che !== 'mese');   // il mese lo dice già componi.js
     return { route, rivedere: [...new Set([...male.filter(e => e.che === 'manca'), ...x].map(e => e.g))].sort((a, b) => a - b).map(g => `Il giorno ${g + 1} va riguardato: da quando avete cambiato il viaggio, nel catalogo è stato corretto qualcosa.`) };
   }

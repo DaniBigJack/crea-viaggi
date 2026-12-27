@@ -87,6 +87,9 @@ async function padre() {
   const cat = await A.carica(leggi), regole = cat.regole, P = await apri('croazia', cat), { D, tempi } = P, { route } = P.vie[0], r = { ...A.risposte(route, D, regole.matching), mese: route.months[0] }, N = route.days.length;
   prova('acceso o spento in config.js', /^window\.MODIFICHE = (true|false);$/m.test(fs.readFileSync(path.join(__dirname, '..', 'config.js'), 'utf8')));
 
+  // Un viaggio già creato si apre sempre, e se i suoi giorni non si leggono più lo dice
+  { const y = M.cambiato(route, D, { modifiche: 'g1-99', r }, tempi, regole), z = M.cambiato(route, D, { r }, tempi, regole); prova('una ricetta che non si legge: il viaggio com\'era, e si dice', y.route === route && y.rivedere.length === 1 && z.route === route && !z.rivedere.length, y.rivedere); }
+
   // La ricetta
   const buone = ['g1-8', 'g1-2~hr-laghi--g4~g5-8', 'g1~hr-laghi--da-spalato--g2-3~g4--no--hr-luogo~g5--si--hr-altro--0930~g6', 'g1--no--a--no--b--si--c-d--1615'];
   prova('una ricetta si legge e si riscrive uguale', buone.every(x => M.scrivi(M.leggi(x)) === x), buone.map(x => M.leggi(x) && M.scrivi(M.leggi(x))));
