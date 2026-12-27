@@ -330,10 +330,10 @@ const server = http.createServer((q, r) => {
       pagina('Cambia qualcosa, spento: non si vede', '#apri-' + codice, '[data-parti]', { config: ';window.MODIFICHE=false;', async poi(p, visto) { if (await p.locator('[data-cambia], .cambia').count()) visto.bottone = true; } }),
       // L'indirizzo di prova: accende solo in quella pagina, e chi apre l'app senza non vede niente
       pagina('Cambia qualcosa, in prova: con ?prova si vede solo in quella pagina', '?prova#apri-' + codice, '.cambia', { config: ';if(!window.IN_PROVA)window.MODIFICHE=false;', async poi(p, visto) {
-        if (await p.evaluate(() => location.search) || !/In prova/.test(await p.locator('.cambia').innerText())) visto.prova = await p.evaluate(() => location.href);
+        if (await p.evaluate(() => location.search) || !/In prova/.test(await p.locator('.cambia').innerText()) || await p.locator('#ttl').textContent() !== 'Prova accesa') visto.prova = await p.evaluate(() => location.href);
         if (Object.values(await p.evaluate(() => ({ ...localStorage }))).join().includes('prova') || Object.keys(await p.evaluate(() => ({ ...localStorage }))).some(k => /prova/.test(k))) visto.resta = true;
         await p.goto(U + '?privacy'); await p.locator('text=Cambia qualcosa').first().waitFor(); await p.goto(U + '#apri-' + codice); await p.locator('.cambia').waitFor();
-        const altra = await p.context().newPage(); await altra.goto(U + '#apri-' + codice); await altra.locator('[data-parti]').first().waitFor(); if (await altra.locator('[data-cambia], .cambia').count()) visto.altra = 'si vede anche in un\'altra pagina'; await altra.close();
+        const altra = await p.context().newPage(); await altra.goto(U + '#apri-' + codice); await altra.locator('[data-parti]').first().waitFor(); if (await altra.locator('[data-cambia], .cambia').count() || /Prova/.test(await altra.locator('#ttl').textContent())) visto.altra = 'si vede anche in un\'altra pagina'; await altra.close();
       } }),
       pagina('Cambia qualcosa: si guarda, si rifiuta, si accetta, si rimette com\'era', '#apri-' + codice, '.cambia', { config: ACCESO, async poi(p, visto) {
         const nome = await p.locator('h2').first().innerText(), prima = await giorni(p), t = s => p.locator(`.cambia [data-cb="${s}"]`), N = x.days.length, bordi = async dove => { if (await largo(p)) (visto.largo ||= []).push(dove); };

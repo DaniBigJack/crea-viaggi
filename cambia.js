@@ -150,4 +150,6 @@ function attiva(el, p, s, cambiato) {
 }
 
 window.Cambia = { nuovo, prepara, attiva };
+// Con ?prova lo dice il titolo in cima, dalla prima pagina: chi ha ancora sul telefono la versione di prima, alla prima apertura si aggiorna soltanto, e senza un segno non capisce che il link va aperto di nuovo
+if (window.IN_PROVA) document.getElementById('ttl').textContent = 'Prova accesa';
 })();
