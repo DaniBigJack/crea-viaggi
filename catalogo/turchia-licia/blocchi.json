@@ -33,6 +33,7 @@
       "weather": false,
       "open": "any",
       "text": "Dentro le mura a ferro di cavallo stanno le case con i tetti di tegole, le bouganville e gli aranci amari. I vicoli salgono dal porto antico, che oggi è pieno di barche. Si passa dal minareto scanalato, Yivli Minare, e si arriva alla torre Hıdırlık, alta 14 metri, sul bordo della scogliera. Al tramonto si vede tutto il golfo.",
+      "car_free": true,
       "level": "researched",
       "sources": [
         "https://antalya.ktb.gov.tr/TR-67575/kaleici.html",
@@ -75,6 +76,7 @@
       "weather": false,
       "open": "any",
       "text": "Tre archi romani nelle mura della città vecchia, con il nome dell'imperatore Adriano, che visitò Antalya nel 130. In turco si chiama Üç Kapılar, le tre porte. Da una parte c'è il viale moderno con i negozi, dall'altra cominciano i vicoli di Kaleiçi: è il modo più bello di entrarci.",
+      "car_free": true,
       "level": "researched",
       "sources": [
         "https://antalya.ktb.gov.tr/TR-67575/kaleici.html",
@@ -194,6 +196,7 @@
       ],
       "warning": "Dal 1° novembre al 1° maggio chiude alle 17, con ultimo biglietto alle 16:30. Ad Olympos non c'è un bancomat: si portano contanti.",
       "text": "Una città antica nascosta tra gli alberi, lungo un piccolo fiume che arriva in spiaggia. Era una delle sei grandi della Lega licia e per un periodo fu un covo di pirati. Si cammina tra tombe, terme, chiese e la grande porta di un piccolo tempio, senza fretta. Da Çıralı ci si arriva a piedi lungo il mare, in un quarto d'ora.",
+      "car_free": true,
       "level": "researched",
       "sources": ["https://muze.gov.tr/muze-detay?SectionId=OLY01&DistId=OLY", "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html", "https://www.turkishmuseums.com/museum/detail/1967-antalya-olympos-oren-yeri/1967/1", "https://turkeytravelplanner.com/go/med/olimpos/cirali.html", "https://turkeytravelplanner.com/go/med/olimpos/index.html", "https://www.fethiyetours.com/best-of-fethiye/tlos-ancient-city/", "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf", "https://www.turizmekonomi.com/muze-ve-oren-yerlerinin-giris-ucretlerine-zam-geliyor"],
       "checked_at": "2026-12-26",
@@ -276,8 +279,10 @@
       "weather": false,
       "open": "any",
       "text": "Un porto di pescatori diventato paese di vacanza, con una parete di montagna dietro e il mare davanti. In Uzun Çarşı, tra le botteghe, c'è un sarcofago licio del quarto secolo avanti Cristo: la gente lo chiama la Tomba del Re. Ha teste di leone sul coperchio e otto righe scritte che nessuno ha ancora capito.",
+      "car_free": true,
       "level": "researched",
       "sources": [
+        "https://turkeytravelplanner.com/go/med/kas/trans/index.html",
         "https://antalya.ktb.gov.tr/TR-312262/antiphellos-kas.html",
         "https://turkeytravelplanner.com/go/med/kas/index.html"
       ],
@@ -312,8 +317,10 @@
       "weather": true,
       "warning": "Con le onde alte non si entra in acqua. C'è poca ombra: meglio il mattino.",
       "text": "Una piccola spiaggia di sabbia dove una gola stretta arriva al mare, tra due pareti di roccia. L'acqua è di un turchese acceso. Si scende dalla strada costiera con una scala lunga e ripida, che al ritorno si sente nelle gambe. Il minibus tra Kaş e Kalkan ferma proprio sopra.",
+      "car_free": true,
       "level": "researched",
       "sources": [
+        "https://lycian-way.com/transport/place/kaputas/",
         "https://www.fethiyetours.com/tour/kas-kalkan-patara-tour-from-fethiye/",
         "https://lycian-way.com/transport/place/kas/",
         "https://www.ktb.gov.tr/EN-36176/where-to-visit.html"
@@ -442,8 +449,11 @@
         "15:30"
       ],
       "text": "L'uomo da cui è nato Babbo Natale era Nicola, vescovo di Myra, qui accanto. La chiesa a lui dedicata è bizantina, con affreschi e pavimenti di marmo intarsiato. Nel 1087 dei mercanti di Bari aprirono la tomba e portarono via le ossa: per questo oggi il santo è a Bari.",
+      "car_free": true,
       "level": "researched",
       "sources": [
+        "https://lycian-way.com/transport/route/kas/demre/",
+        "https://en.wikivoyage.org/wiki/Demre",
         "https://www.turkishmuseums.com/museum/detail/1956-antalya-st-nicholas-memorial-museum/1956/4",
         "https://muze.gov.tr/muze-detay?SectionId=STN01&DistId=STN",
         "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
@@ -490,8 +500,10 @@
       ],
       "warning": "I gradini sono ripidi, scivolosi quando sono umidi, e in alto non c'è ombra. D'estate apre di solito dalle 8:30 alle 20, con ultimo ingresso verso le 19:30; d'inverno chiude prima, a un'ora che va controllata.",
       "text": "Sopra i tetti di Fethiye una facciata di tempio esce dalla montagna, con le sue colonne: non è costruita, è scolpita nella roccia. Una scritta in greco dice «di Aminta, figlio di Ermapia». Si sale con più di cento gradini e si può entrare. Nel tardo pomeriggio il sole la illumina, e sotto c'è tutta la baia.",
+      "car_free": true,
       "level": "researched",
       "sources": [
+        "https://turkeytravelplanner.com/go/med/fethiye/index.html",
         "https://www.fethiyetours.com/best-of-fethiye/amyntas-rock-tombs/"
       ],
       "checked_at": "2026-12-25",
@@ -530,8 +542,10 @@
       "weather": false,
       "open": "any",
       "text": "Pochi vicoli di pietra in ombra: uno dei rari pezzi della Fethiye di prima del terremoto del 1957. Ci sono la via degli ombrelli, un hamam del Cinquecento ancora in funzione e una fontana: chi beve, dice la leggenda, troverà sempre un motivo per tornare. Poi si scende al porto, tra barche e ristoranti di pesce.",
+      "car_free": true,
       "level": "researched",
       "sources": [
+        "https://turkeytravelplanner.com/go/med/fethiye/index.html",
         "https://www.fethiyetours.com/best-of-fethiye/old-town/"
       ],
       "checked_at": "2026-12-25",
@@ -570,6 +584,7 @@
       ],
       "warning": "Le due chiese sono chiuse per sicurezza: si guardano da fuori. Attenzione ai muri instabili e alle cisterne aperte al livello del terreno. È vietato fumare. Dopo la biglietteria non si trova da bere.",
       "text": "Centinaia di case di pietra senza tetto salgono sulla collina. Si chiamava Levissi e ci vivevano greci ortodossi, fino allo scambio di popolazioni del 1923: dovettero partire tutti. Le case furono costruite in modo che nessuna togliesse luce o vista a un'altra. Sugli intonaci resta un po' di azzurro.",
+      "car_free": true,
       "level": "researched",
       "sources": ["https://www.turkishmuseums.com/museum/detail/2187-mugla-kayakoy-archaeological-site/2187/4", "https://www.fethiyetours.com/best-of-fethiye/kayakoy-ghost-town/", "https://lycian-way.com/transport/route/fethiye/kayakoy/", "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf"],
       "checked_at": "2026-12-26",
@@ -607,6 +622,7 @@
       ],
       "warning": "A Belcekız il fondo scende in fretta e ci possono essere onde: chi nuota poco sta nella laguna. C'è poca ombra naturale.",
       "text": "Una lingua di sabbia chiude una laguna calma e bassa, dentro un parco naturale, con i monti coperti di pini tutto intorno. Accanto c'è Belcekız, la spiaggia aperta e gratuita, dove per tutto il giorno atterrano i parapendii partiti dal monte Babadağ. A maggio l'acqua è ancora fresca, a settembre è calda.",
+      "car_free": true,
       "level": "researched",
       "sources": [
         "https://www.fethiyetours.com/best-of-fethiye/oludeniz-blue-lagoon/",
@@ -647,8 +663,11 @@
       ],
       "warning": "Dal 1° novembre al 1° maggio chiude alle 17. C'è poca ombra.",
       "text": "Era il centro della Lega licia, su due colline sopra la pianura. Accanto al teatro stanno le tombe a pilastro: la più famosa, delle Arpie, e una scritta in licio e in greco. Quando arrivarono i Persiani, nel sesto secolo avanti Cristo, i suoi abitanti resistettero a lungo prima di cedere. È patrimonio dell'Unesco con Letoon.",
+      "car_free": true,
       "level": "researched",
-      "sources": ["https://www.turkishmuseums.com/museum/detail/1975-antalya-xanthos-archeological-site/1975/4", "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html", "https://lycian-way.com/sections/", "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf"],
+      "sources": [
+        "https://lycian-way.com/transport/place/kinik/",
+        "https://lycian-way.com/transport/place/fethiye/","https://www.turkishmuseums.com/museum/detail/1975-antalya-xanthos-archeological-site/1975/4", "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html", "https://lycian-way.com/sections/", "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf"],
       "checked_at": "2026-12-26",
       "photo": "xanthos",
       "chapter": "xanthos"
@@ -722,6 +741,7 @@
       "weather": false,
       "open": "any",
       "text": "Antalya è nata per questo porto, chiuso tra le mura e la scogliera. I Romani lo ingrandirono, e per secoli da qui è passato tutto. Oggi ci sono yacht e barche di legno, i caicchi, con i caffè tutto intorno. È il posto giusto per un tè la sera, senza programma.",
+      "car_free": true,
       "level": "researched",
       "sources": [
         "https://antalya.ktb.gov.tr/TR-67575/kaleici.html",
@@ -761,6 +781,7 @@
       ],
       "warning": "Dal 1° maggio a fine settembre la spiaggia è chiusa di notte, di solito dalle 20 alle 8: l'orario giusto è sul cartello. Niente torce sulla sabbia e niente fuochi, non si toccano i nidi. Le multe sono altissime.",
       "text": "Circa tre chilometri di spiaggia tra i monti e il mare, dietro un villaggio di giardini e pensioni dove ci si muove in bicicletta. Qui le tartarughe Caretta caretta depongono le uova: dal 1994 i volontari proteggono i nidi. Le mattine d'estate aprono quelli già lasciati dai piccoli, e a volte si può guardare.",
+      "car_free": true,
       "level": "researched",
       "sources": [
         "https://lycian-way.com/plan/",
@@ -842,8 +863,11 @@
       ],
       "warning": "Dal 1° novembre al 1° maggio chiude alle 17. Ci sono restauri in corso: qualche parte può essere chiusa. Non c'è ombra.",
       "text": "Una parete di roccia piena di tombe licie, scavate una sopra l'altra come facciate di case di legno. Alcune hanno ancora le figure scolpite del morto e della sua famiglia. Accanto c'è un grande teatro romano. Gran parte della città è ancora sotto la terra portata dal fiume.",
+      "car_free": true,
       "level": "researched",
       "sources": [
+        "https://lycian-way.com/transport/route/kas/demre/",
+        "https://en.wikivoyage.org/wiki/Demre",
         "https://www.turkishmuseums.com/museum/detail/1966-antalya-myra-archaeological-site/1966/4",
         "https://muze.gov.tr/muze-detay?SectionId=MYR01&DistId=MYR",
         "https://antalya.ktb.gov.tr/TR-474756/antalyadaki-muze-ve-oren-yerlerinde-ziyaret-saatleri-yeniden-duzenlendi.html",
@@ -887,8 +911,10 @@
       ],
       "warning": "Si ferma con vento forte, fulmini o nebbia. Prima di comprare il biglietto si chiede quali stazioni sono aperte. Serve una giacca.",
       "text": "Un quarto d'ora di funivia sopra la pineta. Da giugno a ottobre si arriva a 1700 metri, dove i parapendii corrono e si buttano nel vuoto, con la laguna di Ölüdeniz piccola in basso. Negli altri mesi ci si ferma alla stazione di 1200 metri, che ha già una bella vista. In cima fa anche 10 o 15 gradi in meno.",
+      "car_free": true,
       "level": "researched",
       "sources": [
+        "https://turkeytravelplanner.com/go/med/fethiye/index.html",
         "https://www.fethiyetours.com/best-of-fethiye/babadag-cable-car/"
       ],
       "checked_at": "2026-12-25",
