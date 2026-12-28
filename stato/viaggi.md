@@ -170,9 +170,15 @@ Published with Daniele's ok. Made by the overview chat on `claude/focused-albatt
 
 A small script looked for places without `open` whose text speaks of hours. Filled: see `costa-rica.md`, `islanda.md`, `creta.md`, `norvegia-occidentale.md`, `thailandia.md`, and `al-ppalermo` 09:00-18:00, from its own text (about 9-19 in summer, months June to September; himara.net does not open from this network).
 
-**Left empty, to decide:**
+**To check first: two published days that can find the place closed.** Not changed.
 
-- `al-gjiro` (castle of Argirocastro): 9-19 from May to September, "shorter" from October to April. A web search gives for himara.net 9-16 from October, on Sunday 9-14: not opened. **If it is true, `al-pietra-e-acqua` day 3 at 15:00 is too late in October, above all on a Sunday.** `open` has one pair of hours for the whole year: the shortest would refuse the published days of summer too.
+- `is-selvaggia` day 4, `is-glaumbaer` at 14:00: closed on Saturdays and Sundays from 21 September, so on 25 and 26 September 2027. Read on northiceland.is on 28 December 2026 (weekdays only, 10-16, from 21 September to 20 October).
+- `al-pietra-e-acqua` day 3, `al-gjiro` at 15:00, in October: a web search gives for himara.net 9-16 from October to April and 9-14 on Sunday; another guide (visitsaranda.net) 9-17. **Neither page was opened:** himara.net is not among the sites allowed here.
+
+**Left empty (lead chat, 28 December 2026: `al-gjiro`, `hr-krka` and `gr-fortezza` stay so):**
+
+- `gr-fortezza`: the guides disagree, see `creta.md`.
+- `al-gjiro` (castle of Argirocastro): 9-19 from May to September, "shorter" from October to April. `open` has one pair of hours for the whole year: the shortest would refuse the published days of summer too.
 - `hr-krka`: npkrka.hr, opened on 28 December 2026: from 8 from April to 15 October (closes at 18 in April, 19 in May, 20 from June to August, 19 in September, 18 in October), 9-17 from 16 October. The shortest, 09:00-14:00, would refuse `hr-laghi-canyon` day 3 at 08:30, which is right from May to September. Without the second half of October it would be 08:00-15:00.
 - `nz-oamaru`: the hour of the penguins changes with the season, and the visit also has the old town by day.
 - `pl-sant-adalberto`: the hours are only those of the little museum below, June to September. `ro-sinagoga`: the guides disagree.
