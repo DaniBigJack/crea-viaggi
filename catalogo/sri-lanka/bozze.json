@@ -7,10 +7,6 @@
    "base": "trincomalee",
    "name": "Il tempio di Koneswaram sulla scogliera",
    "category": "templi",
-   "ll": [
-    8.5825,
-    81.24556
-   ],
    "months": [
     1,
     2,
@@ -33,6 +29,10 @@
    "optional": false,
    "weather": false,
    "text": "Un tempio indù pieno di colori in cima a una scogliera, dentro il vecchio Fort Frederick.",
+   "ll": [
+    8.5825,
+    81.24556
+   ],
    "warning": "Il forte è dell'esercito: non si fotografano le zone militari. Si entra scalzi.",
    "level": "researched",
    "sources": [
@@ -46,10 +46,6 @@
    "base": "trincomalee",
    "name": "Pigeon Island, con maschera e boccaglio",
    "category": "mare",
-   "ll": [
-    8.72183,
-    81.20433
-   ],
    "months": [
     4,
     5,
@@ -66,6 +62,10 @@
    "optional": false,
    "weather": true,
    "text": "Un'isoletta davanti a Nilaveli, con squali pinna nera innocui e tartarughe. Gran parte del corallo è morta.",
+   "ll": [
+    8.72183,
+    81.20433
+   ],
    "level": "researched",
    "sources": [
     "https://en.wikivoyage.org/wiki/Nilaveli",
@@ -80,10 +80,6 @@
    "base": "sigiriya",
    "name": "Il parco di Kaudulla",
    "category": "animali",
-   "ll": [
-    8.05,
-    80.9
-   ],
    "months": [
     8,
     9,
@@ -113,10 +109,6 @@
    "base": "sigiriya",
    "name": "Ritigala, il monastero nella foresta",
    "category": "rovine",
-   "ll": [
-    8.1,
-    80.66
-   ],
    "months": [
     1,
     2,
@@ -151,10 +143,6 @@
    "base": "kandy",
    "name": "Il giardino botanico di Peradeniya",
    "category": "natura",
-   "ll": [
-    7.27243,
-    80.59296
-   ],
    "months": [
     1,
     2,
@@ -177,6 +165,10 @@
    "optional": false,
    "weather": false,
    "text": "Viali di palme altissime e un fico che copre un prato intero.",
+   "ll": [
+    7.27243,
+    80.59296
+   ],
    "open": [
     "07:30",
     "16:00"
@@ -193,10 +185,6 @@
    "base": "kandy",
    "name": "La foresta di Udawattakele",
    "category": "natura",
-   "ll": [
-    7.29888,
-    80.64022
-   ],
    "months": [
     1,
     2,
@@ -219,6 +207,10 @@
    "optional": false,
    "weather": false,
    "text": "Una foresta dietro il Tempio del Dente, un tempo dei re.",
+   "ll": [
+    7.29888,
+    80.64022
+   ],
    "level": "researched",
    "sources": [
     "https://en.wikivoyage.org/wiki/Kandy"
@@ -231,10 +223,6 @@
    "base": "nuwara-eliya",
    "name": "La cascata di Gerandi Ella",
    "category": "natura",
-   "ll": [
-    7.05,
-    80.69
-   ],
    "months": [
     1,
     2,
@@ -270,10 +258,6 @@
    "base": "nuwara-eliya",
    "name": "Horton Plains e la Fine del Mondo",
    "category": "natura",
-   "ll": [
-    6.8,
-    80.8
-   ],
    "months": [
     1,
     2,
@@ -299,10 +283,6 @@
    "base": "ella",
    "name": "Il Piccolo Picco di Adamo",
    "category": "natura",
-   "ll": [
-    6.86353,
-    81.06378
-   ],
    "months": [
     1,
     2,
@@ -325,6 +305,10 @@
    "optional": false,
    "weather": false,
    "text": "Una passeggiata facile tra le piante di tè, con una vista larga sulla gola di Ella.",
+   "ll": [
+    6.86353,
+    81.06378
+   ],
    "open": "light",
    "car_free": true,
    "level": "researched",
@@ -339,10 +323,6 @@
    "base": "ella",
    "name": "Ella Rock",
    "category": "natura",
-   "ll": [
-    6.85472,
-    81.05194
-   ],
    "months": [
     1,
     2,
@@ -365,6 +345,10 @@
    "optional": false,
    "weather": true,
    "text": "Circa quattro ore a piedi tra ferrovia, piantagioni e bosco.",
+   "ll": [
+    6.85472,
+    81.05194
+   ],
    "warning": "Il sentiero si confonde facilmente e una parte corre lungo i binari.",
    "level": "researched",
    "sources": [
@@ -378,10 +362,6 @@
    "base": "tissamaharama",
    "name": "Le lagune di Bundala",
    "category": "animali",
-   "ll": [
-    6.2,
-    81.2
-   ],
    "months": [
     1,
     2,
@@ -418,10 +398,6 @@
    "base": "colombo",
    "name": "Il museo nazionale di Colombo",
    "category": "citta",
-   "ll": [
-    6.9101,
-    79.861
-   ],
    "months": [
     1,
     2,
@@ -444,6 +420,10 @@
    "optional": false,
    "weather": false,
    "text": "Il trono dei re di Kandy e le statue delle città antiche.",
+   "ll": [
+    6.9101,
+    79.861
+   ],
    "closed_days": [
     1
    ],

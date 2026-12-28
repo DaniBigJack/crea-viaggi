@@ -1,0 +1,400 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Da che cosa si entrava nel palazzo di Sigiriya?",
+   "o": [
+    "Dalla bocca di un leone",
+    "Da un tunnel sott'acqua",
+    "Da una torre dell'orologio"
+   ],
+   "a": 0,
+   "x": "La porta era un leone enorme. Oggi restano le zampe.",
+   "block": "lk-sigiriya"
+  },
+  {
+   "q": "Perché il re Kashyapa andò a vivere su una roccia?",
+   "o": [
+    "Per vedere il mare",
+    "Aveva paura del fratello",
+    "Aveva perso le chiavi di casa"
+   ],
+   "a": 1,
+   "x": "Aveva tolto il trono al padre, e il fratello era scappato in India giurando di tornare.",
+   "block": "lk-sigiriya"
+  },
+  {
+   "q": "Che cosa fecero i monaci quando il re prese Sigiriya?",
+   "o": [
+    "Si spostarono a Pidurangala",
+    "Partirono per Roma",
+    "Impararono a nuotare"
+   ],
+   "a": 0,
+   "x": "La tradizione dice che il re diede loro la roccia di fronte.",
+   "block": "lk-pidurangala"
+  },
+  {
+   "q": "Quante statue del Buddha ci sono nelle grotte di Dambulla?",
+   "o": [
+    "Sette",
+    "Circa 150",
+    "Più di duemila"
+   ],
+   "a": 1,
+   "x": "Sono 153, in cinque grotte.",
+   "block": "lk-dambulla"
+  },
+  {
+   "q": "Quanto era alta la cupola di Jetavanarama?",
+   "o": [
+    "Come una casa di tre piani",
+    "Circa 40 metri",
+    "Circa 120 metri"
+   ],
+   "a": 2,
+   "x": "Nel mondo antico erano più alte solo due piramidi di Giza.",
+   "block": "lk-jetavana"
+  },
+  {
+   "q": "A che cosa servivano le Kuttam Pokuna?",
+   "o": [
+    "A lavarsi: erano le vasche dei monaci",
+    "Ad allevare coccodrilli",
+    "A fare il tè"
+   ],
+   "a": 0,
+   "x": "L'acqua passava da un filtro prima di entrare.",
+   "block": "lk-abhayagiri"
+  },
+  {
+   "q": "Come si incontrarono il re e il monaco a Mihintale, secondo la tradizione?",
+   "o": [
+    "A una festa di nozze",
+    "Il re era a caccia",
+    "Giocando a carte"
+   ],
+   "a": 1,
+   "x": "Da quell'incontro, si racconta, il buddhismo arrivò sull'isola.",
+   "block": "lk-mihintale"
+  },
+  {
+   "q": "Che cosa custodisce il tempio più sacro di Kandy?",
+   "o": [
+    "Un dente del Buddha",
+    "Una scarpa del re",
+    "Il primo sacchetto di tè"
+   ],
+   "a": 0,
+   "x": "È chiuso in uno scrigno: si vede solo quello.",
+   "block": "lk-dente"
+  },
+  {
+   "q": "Chi fece scavare il lago di Kandy?",
+   "o": [
+    "Gli elefanti da soli",
+    "L'ultimo re di Kandy",
+    "I pescatori di Negombo"
+   ],
+   "a": 1,
+   "x": "Era il 1807. Pochi anni dopo il regno finì.",
+   "block": "lk-kandy-lago"
+  },
+  {
+   "q": "Quanti archi ha il ponte vicino a Ella?",
+   "o": [
+    "Tre",
+    "Nove",
+    "Ventuno"
+   ],
+   "a": 1,
+   "x": "Basta il nome: è il ponte dei nove archi.",
+   "block": "lk-nove-archi"
+  },
+  {
+   "q": "In quali mesi si radunano gli elefanti a Minneriya?",
+   "o": [
+    "Da luglio a settembre",
+    "A Natale",
+    "Solo di notte"
+   ],
+   "a": 0,
+   "x": "Il lago si ritira e resta l'erba fresca.",
+   "block": "lk-minneriya"
+  },
+  {
+   "q": "Che cosa vuol dire Nilaveli, in tamil?",
+   "o": [
+    "Pesce d'argento",
+    "Luce della luna sulla terra",
+    "Vietato nuotare"
+   ],
+   "a": 1,
+   "x": "Un nome così bello va controllato di persona, la sera.",
+   "block": "lk-nilaveli"
+  },
+  {
+   "q": "Chi fece per primo il forte di Galle?",
+   "o": [
+    "I portoghesi",
+    "I vichinghi",
+    "I romani"
+   ],
+   "a": 0,
+   "x": "Era il 1588. Poi arrivarono gli olandesi e gli inglesi.",
+   "block": "lk-galle-mura"
+  },
+  {
+   "q": "Che fine fece il vecchio faro di Galle?",
+   "o": [
+    "Fu venduto",
+    "Bruciò nel 1936",
+    "È ancora in fondo al mare"
+   ],
+   "a": 1,
+   "x": "Quello di oggi è del 1939.",
+   "block": "lk-galle-faro"
+  },
+  {
+   "q": "Che cos'è il Poya?",
+   "o": [
+    "Un dolce al cocco",
+    "La festa di ogni luna piena",
+    "Un tipo di tuk-tuk"
+   ],
+   "a": 1,
+   "x": "Quel giorno non si vendono alcolici, e molti negozi chiudono.",
+   "block": null
+  }
+ ],
+ "facts": [
+  {
+   "block": null,
+   "text": "Per salutare si dice «ayubowan»: è l'augurio di una vita lunga."
+  },
+  {
+   "block": null,
+   "text": "L'orologio dello Sri Lanka è avanti di quattro ore e mezza sull'Italia in inverno, di tre e mezza in estate. Sì, proprio mezza."
+  },
+  {
+   "block": null,
+   "text": "Molti grandi laghi dell'isola furono voluti dai re. Oggi ci bevono anche gli elefanti."
+  },
+  {
+   "block": "lk-sigiriya",
+   "text": "Le fontane dei giardini di Sigiriya funzionano solo con la pendenza dell'acqua, senza pompe."
+  },
+  {
+   "block": "lk-sigiriya",
+   "text": "Dopo il re, Sigiriya tornò ai monaci, che ci vissero fino al quattordicesimo secolo."
+  },
+  {
+   "block": "lk-polonnaruwa",
+   "text": "I quattro Buddha del Gal Vihara sono scolpiti in un solo pezzo di roccia."
+  },
+  {
+   "block": "lk-ruwanwelisaya",
+   "text": "L'albero sacro di Anuradhapura è sorvegliato da guardiani da più di duemila anni."
+  },
+  {
+   "block": "lk-abhayagiri",
+   "text": "Le due vasche si chiamano gemelle, ma una è più lunga dell'altra."
+  },
+  {
+   "block": "lk-wilpattu",
+   "text": "Wilpattu rimase chiuso dal 1988 al 2003. Gli animali, intanto, si godevano la pace."
+  },
+  {
+   "block": "lk-yala",
+   "text": "A Yala sono stati contati 215 tipi di uccelli e 44 di mammiferi."
+  },
+  {
+   "block": "lk-galle-mura",
+   "text": "Nel 2004 le mura olandesi protessero la città vecchia dal maremoto."
+  },
+  {
+   "block": "lk-galle-face",
+   "text": "Sul prato di Galle Face, nell'Ottocento, si correva a cavallo e si giocava a golf."
+  },
+  {
+   "block": "lk-nilaveli",
+   "text": "Il porto di Trincomalee, qui vicino, è uno dei più grandi porti naturali del mondo."
+  },
+  {
+   "block": "lk-ravana",
+   "text": "In una grotta qui vicino, dice il poema indiano Ramayana, fu nascosta la principessa Sita."
+  }
+ ],
+ "missions": [
+  {
+   "block": null,
+   "team": "La prima foto di gruppo davanti a un tuk-tuk."
+  },
+  {
+   "block": null,
+   "solo": "Saluta qualcuno con «ayubowan», le mani giunte."
+  },
+  {
+   "block": null,
+   "solo": "Mangia riso e curry con la mano destra, come si fa qui."
+  },
+  {
+   "block": null,
+   "team": "Bevete insieme un cocco appena aperto, sul bordo della strada."
+  },
+  {
+   "block": "lk-sigiriya",
+   "solo": "Conta gli artigli di una zampa del leone."
+  },
+  {
+   "block": "lk-pidurangala",
+   "team": "Una foto con Sigiriya sullo sfondo, tutti in silenzio per un minuto."
+  },
+  {
+   "block": "lk-dambulla",
+   "solo": "Trova un Buddha dipinto sul soffitto che ti guarda."
+  },
+  {
+   "block": "lk-polonnaruwa",
+   "team": "Una foto di tutte le biciclette in fila."
+  },
+  {
+   "block": "lk-ruwanwelisaya",
+   "solo": "Fai un giro intorno alla cupola senza dire una parola."
+  },
+  {
+   "block": "lk-abhayagiri",
+   "solo": "Trova una pietra a mezzaluna e scopri quali animali ci sono."
+  },
+  {
+   "block": "lk-mihintale",
+   "solo": "Conta i gradini. Quando perdi il conto, fermati e guarda indietro."
+  },
+  {
+   "block": "lk-wilpattu",
+   "team": "Dieci minuti di silenzio davanti a un laghetto. Chi parla offre la cena."
+  },
+  {
+   "block": "lk-minneriya",
+   "team": "Ognuno dice un numero: quanti elefanti vedremo? Vince chi va più vicino."
+  },
+  {
+   "block": "lk-udawalawe",
+   "team": "Trovate l'elefante più piccolo e dategli un nome. Da lontano."
+  },
+  {
+   "block": "lk-yala",
+   "solo": "Trova un pavone prima degli altri."
+  },
+  {
+   "block": "lk-dente",
+   "solo": "Ascolta la cerimonia a occhi chiusi, almeno per un minuto."
+  },
+  {
+   "block": "lk-kandy-lago",
+   "solo": "Trova l'animale più pigro intorno al lago."
+  },
+  {
+   "block": "lk-te",
+   "solo": "Annusa tre tipi di tè e scegli il tuo."
+  },
+  {
+   "block": "lk-nove-archi",
+   "team": "Indovinate a che ora passa il treno. Poi controllate."
+  },
+  {
+   "block": "lk-ravana",
+   "solo": "Descrivi il rumore della cascata con una parola inventata."
+  },
+  {
+   "block": "lk-galle-mura",
+   "team": "Una foto del salto più buffo al tramonto. In mezzo al bastione, lontano dal bordo."
+  },
+  {
+   "block": "lk-galle-faro",
+   "solo": "Trova una porta colorata nelle strade del forte."
+  },
+  {
+   "block": "lk-jungle-beach",
+   "solo": "Resta a galla e conta i pesci che vedi."
+  },
+  {
+   "block": "lk-nilaveli",
+   "solo": "Scrivi sulla sabbia il nome del posto, in tamil o come viene."
+  },
+  {
+   "block": "lk-moschea-rossa",
+   "solo": "Trova dove le righe diventano scacchi."
+  },
+  {
+   "block": "lk-gangaramaya",
+   "solo": "Trova l'oggetto più strano del museo."
+  },
+  {
+   "block": "lk-galle-face",
+   "team": "Assaggiate insieme qualcosa preso da una bancarella."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto prima del volo, nella stessa posizione della prima."
+  }
+ ],
+ "bingo": [
+  {
+   "text": "La zampa del leone",
+   "blocks": [
+    "lk-sigiriya"
+   ]
+  },
+  {
+   "text": "Un cucciolo di elefante",
+   "blocks": [
+    "lk-udawalawe",
+    "lk-minneriya"
+   ]
+  },
+  {
+   "text": "Un coccodrillo",
+   "blocks": [
+    "lk-yala",
+    "lk-udawalawe",
+    "lk-wilpattu"
+   ]
+  },
+  {
+   "text": "Il treno sul ponte",
+   "blocks": [
+    "lk-nove-archi"
+   ]
+  },
+  {
+   "text": "Una barca da pesca colorata",
+   "blocks": [
+    "lk-negombo-spiaggia",
+    "lk-nilaveli"
+   ]
+  },
+  {
+   "text": "Una tazza di tè tra le piante di tè",
+   "blocks": [
+    "lk-te"
+   ]
+  },
+  "Un tuk-tuk verde",
+  "Un pavone",
+  "Una scimmia che ruba qualcosa",
+  "Un cane che dorme in mezzo alla strada",
+  "Un Buddha più alto di una casa",
+  "Un fiore offerto in un tempio",
+  "Scarpe lasciate fuori da una porta",
+  "Un cocco arancione",
+  "Un curry che fa piangere",
+  "Un aquilone",
+  "Una bandiera su un tempio",
+  "Una scolaresca vestita di bianco",
+  "Un cartello in tre alfabeti",
+  "Una mucca che va dove vuole",
+  "Un ombrello usato contro il sole",
+  "Un tramonto sull'acqua"
+ ]
+}

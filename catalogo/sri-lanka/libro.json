@@ -1,0 +1,266 @@
+{
+ "format": 2,
+ "style": "hr",
+ "cover": [
+  "Il libro delle storie",
+  "Re sulle rocce, elefanti e treni sul mare: un capitolo per ogni luogo dello Sri Lanka."
+ ],
+ "animal": {
+  "k": "aquila",
+  "testo": "Sul retro del libro, l'aquila: a Yala vivono l'aquila serpentaria e l'aquila di mare dal ventre bianco."
+ },
+ "plates": {
+  "negombo": [
+   "lkspiaggia",
+   0
+  ],
+  "gangaramaya": [
+   "lktempio",
+   0
+  ],
+  "galle-face": [
+   "lkspiaggia",
+   1
+  ],
+  "moschea-rossa": [
+   "lkmoschea",
+   0
+  ],
+  "galle-mura": [
+   "lkforte",
+   0
+  ],
+  "galle-faro": [
+   "lkfaro",
+   0
+  ],
+  "jungle-beach": [
+   "lkspiaggia",
+   2
+  ],
+  "udawalawe": [
+   "lkelefanti",
+   0
+  ],
+  "yala": [
+   "lkleopardo",
+   0
+  ],
+  "dente": [
+   "lktempio",
+   1
+  ],
+  "kandy-lago": [
+   "lklago",
+   0
+  ],
+  "te": [
+   "lkte",
+   0
+  ],
+  "nove-archi": [
+   "lktreno",
+   0
+  ],
+  "ravana": [
+   "lkcascata",
+   0
+  ],
+  "ruwanwelisaya": [
+   "lkstupa",
+   0
+  ],
+  "jetavana": [
+   "lkstupa",
+   1
+  ],
+  "kuttam-pokuna": [
+   "lkvasca",
+   0
+  ],
+  "mihintale": [
+   "lkstupa",
+   2
+  ],
+  "wilpattu": [
+   "lkleopardo",
+   1
+  ],
+  "dambulla": [
+   "lkgrotta",
+   0
+  ],
+  "sigiriya": [
+   "lkroccia",
+   0
+  ],
+  "pidurangala": [
+   "lkroccia",
+   1
+  ],
+  "polonnaruwa": [
+   "lkcolonne",
+   0
+  ],
+  "minneriya": [
+   "lkelefanti",
+   1
+  ],
+  "nilaveli": [
+   "lkspiaggia",
+   0
+  ]
+ },
+ "chapters": {
+  "negombo": {
+   "t": "Prima il mare, poi tutto il resto",
+   "s": "Appena fuori dall'aeroporto c'è già una spiaggia con le barche dei pescatori tirate in secca. Al mercato del pesce si lavora dall'alba, e la sera la sabbia si riempie di famiglie. È il modo più semplice di capire che si è arrivati lontano.",
+   "f": "La sera, qui, il cielo è degli aquiloni.",
+   "checked": true
+  },
+  "gangaramaya": {
+   "t": "Il tempio che non butta niente",
+   "s": "È un tempio della fine dell'Ottocento, ma anche un luogo di studio e un museo. I fedeli portano fiori e i monaci conservano di tutto. A pochi passi, sul lago Beira, c'è la Seema Malaka: una sala per pregare circondata dall'acqua.",
+   "f": "Stesso biglietto, due templi: uno pieno di cose, uno pieno d'acqua.",
+   "checked": true
+  },
+  "galle-face": {
+   "t": "Un prato davanti all'oceano",
+   "s": "Il governatore inglese Ward fece finire la passeggiata nel 1859. Allora era un posto per le corse dei cavalli e per il golf. Oggi è il salotto di Colombo: ci si viene per il vento, per mangiare qualcosa in piedi e per guardare il sole che va giù.",
+   "f": "Il nome vuol dire, più o meno, davanti alla porta: quella del vecchio forte.",
+   "checked": true
+  },
+  "moschea-rossa": {
+   "t": "La moschea a righe",
+   "s": "Tra i negozi di Pettah spunta una moschea tutta rossa e bianca, a righe, a scacchi e a spirale. Si chiama Jami Ul-Alfar. Intorno c'è il mercato più rumoroso della città, e basta alzare gli occhi per ritrovare la strada.",
+   "f": "È il punto d'incontro perfetto: nessuno può dire di non averla vista.",
+   "checked": true
+  },
+  "galle-mura": {
+   "t": "Le mura che hanno fermato il mare",
+   "s": "I portoghesi fecero qui un forte nel 1588, gli olandesi lo presero nel 1640 e lo resero molto più grande, gli inglesi arrivarono nel 1796. Nel 2004 il maremoto colpì tutta la costa, e la città dentro le mura si salvò.",
+   "f": "Nel 1342 ci passò il viaggiatore Ibn Battuta. Le mura non c'erano, il tramonto sì.",
+   "checked": true
+  },
+  "galle-faro": {
+   "t": "Un faro nato due volte",
+   "s": "Il primo faro di Galle fu acceso nel 1848 e bruciò nel 1936. Quello bianco tra le palme è del 1939, ed è alto 26 metri e mezzo. Dietro comincia la città vecchia, dove si abita, si prega e si va a scuola come sempre.",
+   "f": "Qui la luce per le navi si accende da più tempo che in ogni altro posto dell'isola.",
+   "checked": true
+  },
+  "jungle-beach": {
+   "t": "La baia sotto il bosco",
+   "s": "Sotto la collina di Rumassala c'è una baia piccola e riparata, dove si arriva a piedi tra gli alberi. In cima alla collina i giapponesi hanno costruito una grande pagoda bianca, dedicata alla pace. Da lassù si vede il forte di Galle, dall'altra parte dell'acqua.",
+   "f": "Si scende per nuotare. Si risale ricordando ogni gradino.",
+   "checked": true
+  },
+  "udawalawe": {
+   "t": "Il regno degli elefanti",
+   "s": "Udawalawe è un parco di erba e acqua intorno a un grande lago artificiale. Gli elefanti si vedono in ogni mese dell'anno. Dalla jeep si guardano mangiare, spruzzarsi e attraversare la pista con calma.",
+   "f": "Un elefante non ha fretta. Dopo dieci minuti, nemmeno chi lo guarda.",
+   "checked": true
+  },
+  "yala": {
+   "t": "Alla ricerca del leopardo",
+   "s": "Yala è protetto dal 1900. Ci vivono leopardi, elefanti, coccodrilli e orsi, tra rocce, lagune e dune. Il leopardo si fa vedere quando vuole lui: qualche volta per un'ora, qualche volta per un secondo.",
+   "f": "Qui è pieno di leopardi. Anche quando non si vedono, loro vedono noi.",
+   "checked": true
+  },
+  "dente": {
+   "t": "Il dente che faceva i re",
+   "s": "Per secoli si è creduto che chi custodiva il dente del Buddha avesse il diritto di regnare. Per questo il tempio sta accanto al palazzo reale. Kandy fu l'ultimo regno dell'isola, fino al 1815. Il dente arrivò a Kandy alla fine del Cinquecento, ed è ancora qui.",
+   "f": "Il dente non si vede: si vede lo scrigno. Ma nessuno sembra deluso.",
+   "checked": true
+  },
+  "kandy-lago": {
+   "t": "Il lago dell'ultimo re",
+   "s": "Nel 1807 il re Sri Wickrama Rajasinghe fece allagare le risaie accanto al palazzo, e nacque il lago. Pochi anni dopo perse il regno. L'acqua è rimasta, con il suo muretto bianco a onde e gli alberi grandi che fanno ombra a tutti.",
+   "f": "Il re se n'è andato, il lago ha vinto.",
+   "checked": true
+  },
+  "te": {
+   "t": "Da foglia a tazza",
+   "s": "Le colline qui sono coperte di piante di tè, tenute basse come siepi. In una ventina di minuti si vede come lavora la fabbrica, poi arriva una tazza calda: è l'unico momento della visita in cui nessuno fa domande.",
+   "f": "La visita è gratis, la tazza anche. Il difficile è uscire senza una scatola.",
+   "checked": true
+  },
+  "nove-archi": {
+   "t": "Nove archi nella foresta",
+   "s": "La ferrovia delle colline gira, sale e passa in galleria fino a questo ponte di pietra, tra Ella e Demodara. Dopo il ciclone di fine 2025 i treni si fermarono per mesi. Nel giugno del 2026 hanno ricominciato a passare, piano come prima.",
+   "f": "Il treno passa in un minuto. L'attesa è la parte migliore.",
+   "checked": true
+  },
+  "ravana": {
+   "t": "La cascata del re demone",
+   "s": "Il Ramayana, il grande poema indiano, racconta che il re Ravana rapì la principessa Sita e la portò su quest'isola. Una grotta vicino a questa cascata sarebbe stata il suo nascondiglio. L'acqua scende a gradini, e la strada le passa proprio davanti.",
+   "f": "Il nome fa paura. Il posto, molto meno.",
+   "checked": true
+  },
+  "ruwanwelisaya": {
+   "t": "La cupola dei pellegrini",
+   "s": "Anuradhapura fu capitale per più di mille anni. Tra le rovine, la Ruwanwelisaya è ancora viva: bianca, enorme, circondata da gente che prega. Vicino cresce l'albero sacro, sorvegliato da guardiani da più di duemila anni.",
+   "f": "Si gira intorno a piedi nudi. Si va in senso orario, come le lancette.",
+   "checked": true
+  },
+  "jetavana": {
+   "t": "Il terzo gigante del mondo antico",
+   "s": "Quando fu costruita, questa cupola di mattoni arrivava a circa 120 metri. Nel mondo antico erano più alte solo due piramidi, a Giza. Poi la capitale si spostò, e la cupola restò sola tra gli alberi. Un po' si è abbassata, ma da vicino sembra ancora una montagna.",
+   "f": "Terza classificata, dopo due piramidi. Non è una brutta medaglia.",
+   "checked": true
+  },
+  "kuttam-pokuna": {
+   "t": "Il bagno dei monaci",
+   "s": "Abhayagiri era un grande monastero. I monaci avevano anche due vasche di granito, forse volute dal re Aggabodhi, tra il sesto e il settimo secolo. L'acqua si fermava prima in piccole vasche, dove la terra cadeva sul fondo, e poi entrava pulita.",
+   "f": "Si chiamano vasche gemelle. Una è più lunga, ma nessuno glielo dice.",
+   "checked": true
+  },
+  "mihintale": {
+   "t": "La montagna dell'incontro",
+   "s": "La tradizione dice che qui il re Devanampiya Tissa, a caccia, incontrò il monaco Mahinda, figlio dell'imperatore Ashoka. Parlarono, e il re diventò buddhista. Ogni anno, con la luna piena di giugno, i pellegrini salgono questa scala per ricordarlo.",
+   "f": "Il re inseguiva un cervo. Tornò a casa con una religione.",
+   "checked": true
+  },
+  "wilpattu": {
+   "t": "Il parco dei laghetti",
+   "s": "Wilpattu è pieno di laghetti naturali che si riempiono con la pioggia. Diventò un parco nel 1938, restò chiuso dal 1988 al 2003 e oggi è ancora il più silenzioso dei grandi parchi. Solo una parte si può visitare: il resto è degli animali.",
+   "f": "Quindici anni senza turisti: per un leopardo, una vacanza.",
+   "checked": true
+  },
+  "dambulla": {
+   "t": "Cinque grotte piene di Buddha",
+   "s": "Sotto una grande roccia ci sono cinque grotte dipinte, con 153 statue del Buddha, tre di re e quattro di divinità. Anche il soffitto è dipinto, e segue le gobbe della roccia. Fuori c'è il sole forte della pianura, dentro il tempo va più piano.",
+   "f": "Centocinquantatré Buddha, e nessuno che dica di sbrigarsi.",
+   "checked": true
+  },
+  "sigiriya": {
+   "t": "Il re che viveva sulla roccia",
+   "s": "Kashyapa prese il trono uccidendo il padre. Il fratello Moggallana scappò in India, e lui costruì il palazzo più difficile da raggiungere: in cima a una roccia, con un leone di mattoni come porta. Dopo diciotto anni il fratello tornò, e il regno di Sigiriya finì.",
+   "f": "Tutta quella roccia per stare tranquillo. Non bastò.",
+   "checked": true
+  },
+  "pidurangala": {
+   "t": "La roccia dei monaci",
+   "s": "Prima del palazzo, sulla roccia di Sigiriya vivevano dei monaci. Il re li spostò qui di fronte e costruì per loro un nuovo monastero. A metà salita c'è un lungo Buddha sdraiato, fatto di mattoni. Più su, i massi, e poi la vista più bella della pianura.",
+   "f": "Ai monaci toccò la roccia senza palazzo. E con la vista migliore.",
+   "checked": true
+  },
+  "polonnaruwa": {
+   "t": "La città del re dell'acqua",
+   "s": "Dopo Anuradhapura la capitale fu questa, dall'undicesimo al tredicesimo secolo. Il re Parakramabahu fece palazzi, templi e un lago così grande che si chiama il suo mare. Le guardie di pietra davanti al tempio rotondo sono ancora al loro posto.",
+   "f": "Le guardie non hanno mai lasciato la porta. Il re sì, da ottocento anni.",
+   "checked": true
+  },
+  "minneriya": {
+   "t": "L'appuntamento degli elefanti",
+   "s": "Il lago di Minneriya fu voluto dal re Mahasena nel terzo secolo. Quando nei mesi secchi l'acqua si abbassa, sulle rive cresce erba nuova, e gli elefanti arrivano da tutta la zona. Da qualche anno l'acqua resta spesso più alta, e l'appuntamento non riesce sempre: chi lo vede è fortunato.",
+   "f": "Un picnic di famiglia, senza invito e senza orario.",
+   "checked": true
+  },
+  "nilaveli": {
+   "t": "La luna sulla sabbia",
+   "s": "Nilaveli è una lunga spiaggia chiara a nord di Trincomalee, dove si parla tamil. La guerra civile e il maremoto del 2004 hanno segnato questa costa. Oggi ci sono barche, reti, qualche albergo e molta sabbia vuota.",
+   "f": "Luce della luna sulla terra: è il nome del paese, non una poesia.",
+   "checked": true
+  }
+ }
+}

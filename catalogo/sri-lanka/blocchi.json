@@ -342,7 +342,7 @@
    "cost_eur": 61.4,
    "optional": false,
    "weather": false,
-   "text": "Erba, alberi secchi e un grande lago: qui gli elefanti si vedono in ogni mese, spesso in famiglia, con i piccoli in mezzo alle zampe delle madri. Ci sono anche bufali, coccodrilli, aquile e pavoni. Si gira in jeep con un autista che conosce le piste, all'alba o nel pomeriggio.",
+   "text": "Erba, alberi secchi e un grande lago: qui gli elefanti si vedono in ogni mese, spesso in gruppo. Con loro ci sono bufali, coccodrilli e molti uccelli. Si gira in jeep con un autista che conosce le piste, all'alba o nel pomeriggio.",
    "open": [
     "05:30",
     "14:30"
@@ -392,7 +392,7 @@
    "cost_eur": 71.6,
    "optional": false,
    "weather": false,
-   "text": "Rocce tonde, laghetti e bosco basso che arriva fino al mare. Yala è uno dei posti al mondo con più leopardi, che amano sdraiarsi sulle rocce al sole. Vederne uno non è mai sicuro; elefanti, bufali, coccodrilli e pavoni, quasi sempre. È il parco più visitato dell'isola: ci sono molte jeep.",
+   "text": "Rocce tonde, lagune e bosco basso che arriva fino al mare. Yala è uno dei posti al mondo con più leopardi per chilometro quadrato. Vederne uno non è mai sicuro; elefanti, bufali, coccodrilli e pavoni, quasi sempre. È il parco più visitato dell'isola: ci sono molte jeep.",
    "open": [
     "05:00",
     "14:00"
@@ -493,7 +493,7 @@
    "cost_eur": 0,
    "optional": false,
    "weather": false,
-   "text": "Un muretto bianco fatto a onde gira intorno all'acqua, sotto alberi enormi. Il lago non c'era: lo fece scavare nel 1807 l'ultimo re di Kandy, accanto al suo palazzo. Il giro completo è di poco più di 3 chilometri, tutto in piano. Verso sera l'aria è fresca e gli uccelli tornano sui rami.",
+   "text": "Un muretto bianco fatto a onde gira intorno all'acqua, sotto alberi enormi. Il lago non c'era: lo fece scavare nel 1807 l'ultimo re di Kandy, accanto al suo palazzo. Il giro completo è di poco più di 3 chilometri, tutto in piano.",
    "open": "light",
    "car_free": true,
    "art": "lklago",
@@ -507,7 +507,7 @@
    "level": "researched",
    "sources": [
     "https://en.wikipedia.org/wiki/Kandy_Lake",
-    "https://en.wikivoyage.org/wiki/Kandy"
+    "https://amazinglanka.com/wp/kandy-lake/"
    ],
    "checked_at": "2026-12-28"
   },
@@ -541,7 +541,7 @@
    "cost_eur": 0,
    "optional": false,
    "weather": false,
-   "text": "Colline pettinate di verde, e in mezzo una fabbrica che profuma di foglie calde. Una guida spiega in mezz'ora come la foglia raccolta la mattina diventa tè nero, tra macchine che girano ancora. Poi se ne beve una tazza guardando le piantagioni. È sulla strada da Kandy a Nuwara Eliya.",
+   "text": "Colline pettinate di verde, e in mezzo una fabbrica che profuma di foglie calde. Una visita di circa venti minuti spiega come la foglia diventa tè. Poi se ne beve una tazza guardando le piantagioni. È sulla strada da Kandy a Nuwara Eliya.",
    "open": [
     "08:00",
     "16:00"
@@ -681,7 +681,7 @@
    "cost_eur": 0,
    "optional": false,
    "weather": false,
-   "text": "Una cupola bianca grande come una collina, in mezzo alla prima capitale dell'isola. Non è un museo: arrivano pellegrini vestiti di bianco, con fiori e lampade a olio, e le girano intorno a piedi nudi. A due passi c'è l'albero sacro, nato da un ramo di quello del Buddha più di duemila anni fa.",
+   "text": "Una cupola bianca grande come una collina, in mezzo alla prima capitale dell'isola. Non è un museo: arrivano pellegrini a pregare, e ci si cammina intorno a piedi nudi. A due passi c'è l'albero sacro, nato da un ramo di quello del Buddha più di duemila anni fa.",
    "car_free": true,
    "art": "lkstupa",
    "cost_note": "La cupola è gratis. All'albero sacro si lascia un'offerta o si pagano circa 200 rupie.",
@@ -725,7 +725,7 @@
    "cost_eur": 0,
    "optional": false,
    "weather": false,
-   "text": "Milioni di mattoni rossi uno sull'altro: quando fu finita, questa cupola era alta circa 120 metri, la terza costruzione più alta del mondo antico dopo due piramidi di Giza. Oggi è un po' più bassa, e resta la più grande dell'isola. Intorno, silenzio, prato e scimmie.",
+   "text": "Una montagna di mattoni rossi uno sull'altro: quando fu finita, questa cupola era alta circa 120 metri, la terza costruzione più alta del mondo antico dopo due piramidi di Giza. Oggi è un po' più bassa, e fa ancora girare la testa. Intorno ci sono prato, alberi e rovine.",
    "car_free": true,
    "art": "lkstupa",
    "cost_note": "Compreso nel biglietto della città antica, che contiamo ad Abhayagiri.",
@@ -829,7 +829,7 @@
    "sources": [
     "https://amazinglanka.com/wp/mihintale/",
     "https://therestlessbeans.com/mihintale-sri-lanka/",
-    "https://en.wikivoyage.org/wiki/Anuradhapura"
+    "https://en.wikipedia.org/wiki/Mihintale"
    ],
    "checked_at": "2026-12-28"
   },
@@ -858,7 +858,7 @@
    "cost_eur": 72.9,
    "optional": false,
    "weather": true,
-   "text": "Una foresta vera, con decine di laghetti rotondi dove gli animali vengono a bere. È uno dei parchi più grandi dell'isola, ha moltissimi leopardi e poche jeep: si può stare mezz'ora da soli davanti all'acqua. Con fortuna passa un leopardo, un orso labiato o un elefante.",
+   "text": "Una foresta con laghetti naturali dove gli animali vengono a bere. Qui vivono moltissimi leopardi, e solo un quarto del parco è aperto alle jeep: il resto è tutto loro. Con fortuna passa un leopardo, un orso labiato o un elefante.",
    "open": [
     "05:00",
     "05:30"
@@ -1103,7 +1103,7 @@
    "cost_eur": 62.4,
    "optional": false,
    "weather": false,
-   "text": "Nei mesi secchi un grande lago antico si ritira e resta l'erba fresca: allora arrivano gli elefanti, a volte più di cento insieme. Succede da luglio a settembre; negli altri mesi sono meno, o si spostano nel parco vicino, Kaudulla. L'autista sa dove sono quel giorno.",
+   "text": "Nei mesi secchi il lago, voluto da un re nel terzo secolo, si ritira e lascia erba fresca: allora arrivano gli elefanti, a volte a decine. Succede soprattutto da luglio a settembre; negli altri mesi si spostano spesso nel parco vicino, Kaudulla. Si chiede all'autista dove sono quel giorno.",
    "open": [
     "06:00",
     "14:30"
@@ -1114,14 +1114,15 @@
    "book_ahead": true,
    "art": "lkelefanti",
    "cost_note": "Ingresso circa 35-43 dollari a testa, più metà di una jeep per mezza giornata, 12.000-25.000 rupie in tutto (guide del 2026).",
-   "warning": "Si resta nella jeep e si chiede all'autista di tenere la distanza. Vanno rifiutate le passeggiate in groppa agli elefanti, che qui vengono offerte per strada.",
+   "warning": "Dal 2018 il lago resta spesso più pieno, e in certi anni gli elefanti sono stati molti meno: non è mai sicuro. Si resta nella jeep, a distanza. Vanno rifiutate le passeggiate in groppa agli elefanti, che qui vengono offerte per strada.",
    "photo": "minneriya",
    "chapter": "minneriya",
    "level": "researched",
    "sources": [
     "https://kotiyatrails.com/parks/minneriya/",
     "https://galleface.org/blog/minneriya-national-park-safari/",
-    "https://en.wikivoyage.org/wiki/Sigiriya"
+    "https://www.timeout.com/sri-lanka/attractions/minneriya-great-gathering",
+    "https://www.sundaytimes.lk/210704/news/the-gathering-is-in-peril-warns-wildlife-expert-448250.html"
    ],
    "checked_at": "2026-12-28"
   },
