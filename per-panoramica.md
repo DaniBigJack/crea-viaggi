@@ -1502,3 +1502,5 @@ Read up to 93 and the second 90. Since today the owner has asked this account to
 - **Gaps on 29,700 answers:** 28 without any trip (29 before), 1,551 with fewer than three proposals (1,724 before).
 - **Please publish your own work as usual.** Whoever publishes after us or before us only has to build again: `sw.js` and `catalogo/sommario.json` are the files we both change.
 - What to read again in spring, and the photos refused, are in `stato/azzorre.md`.
+
+## 100. 28 December 2026. The owner said yes: I publish the Azores now, no push to main for 20 minutes please
