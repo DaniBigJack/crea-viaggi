@@ -72,6 +72,7 @@ ${lista([
   P.hotel.attivo && '<b>Cerca dove dormire</b> apre Google Hotel con la zona e le date.',
   '<b>Naviga</b> e gli altri pulsanti con la mappa aprono Google Maps con i posti del programma o, se hai salvato un alloggio, con il suo indirizzo o il suo nome.',
   '<b>Chiedi a Daniele</b> apre WhatsApp con un messaggio già scritto. Nel messaggio ci sono le tue risposte o, se scrivi da un viaggio, le date, in quanti siete, da dove partite e il link: puoi cambiarlo prima di mandarlo. Se lo mandi, Daniele vede il tuo numero, e il nome e la foto del tuo profilo se li mostri, e cancella la chat 12 mesi dopo l\'ultimo messaggio.',
+  'In un viaggio ci sono anche i link alle pagine dove abbiamo letto prezzi e orari: siti di musei, parchi, autobus, enti del turismo e simili. Si aprono solo se li tocchi, e a quelle pagine non diciamo da dove arrivi.',
   'Gli altri link aprono le pagine degli autori e delle licenze delle foto e della mappa, di Viaggiare Sicuri (Ministero degli Esteri) e di MET Norway.'
 ])}
 <p>${Object.values(P).some(p => p.attivo && p.numero !== '' && p.commissione !== false) ? 'Accanto ai link da cui Daniele può ricevere una commissione c\'è scritto. Dagli altri non riceve niente.' : 'Da questi link Daniele non riceve commissioni.'}</p>

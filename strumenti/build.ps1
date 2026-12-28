@@ -80,7 +80,7 @@ $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
   if (Test-Path -LiteralPath "$root/catalogo/$id/disegni.js") { $row.drawings = $true }
   ConvertTo-Json $row -Depth 12 -Compress
 }
-$sum = "{`n`"format`":$($rules.format),`n`"regole`":" + (ConvertTo-Json (Get-Part $rules @('limits', 'matching', 'flights')) -Depth 6 -Compress) + ",`n`"destinazioni`":[`n" + (@($rows) -join ",`n") + "`n]}`n"
+$sum = "{`n`"format`":$($rules.format),`n`"regole`":" + (ConvertTo-Json (Get-Part $rules @('limits', 'matching', 'flights', 'official_domains')) -Depth 6 -Compress) + ",`n`"destinazioni`":[`n" + (@($rows) -join ",`n") + "`n]}`n"
 [IO.File]::WriteAllText("$root/catalogo/sommario.json", $sum, $utf8)
 
 # --- foto/: the light copies of the photos, made by foto-leggere.py. A copy of a photo that has changed or is gone is deleted: the app then shows the photo of the catalogue ---

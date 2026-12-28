@@ -26,6 +26,28 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     const manca = [...new Set(t.days.filter(g => g.base).map(g => g.base.split(' /')[0]))].filter(n => !T.some(l => l.t === n)), sopra = T.flatMap((a, i) => T.slice(i + 1).filter(b => a.b[0] < b.b[2] - 1 && b.b[0] < a.b[2] - 1 && a.b[1] < b.b[3] - 1 && b.b[1] < a.b[3] - 1).map(b => a.t + ' / ' + b.t)), fuori = T.filter(l => l.b[0] < x || l.b[2] > x + w || l.b[1] < y || l.b[3] > y + h).map(l => l.t);
     return Math.abs(w / h - 1.3) > .01 ? 'mappa del ricordo: forma ' + w / h : manca.length + sopra.length + fuori.length + (/Partenza|Rientro/.test(s) ? 1 : 0) ? 'mappa del ricordo: ' + JSON.stringify({ manca, sopra, fuori }) : '';
   };
+  // Quando e dove è stato letto, e che cosa ricontrollare (fonti.js): si rifà da capo dal catalogo, tappa per tappa
+  const UFF = cat.regole.official_domains, ufficiale = u => { const h = new URL(u).hostname.toLowerCase(); return UFF.some(z => h === z || h.endsWith('.' + z)); }; let conFonte = 0, daRiguardare = 0, daPrenotare = 0;
+  const guaiFonti = (t, a, F) => {
+    const T = new Map(t.todo.map(q => [q[0], q])), ric = t.todo.filter(q => /^[rv]-/.test(q[0])), giusta = (f, x) => !!f && f.su.length === new Set(x.sources).size && f.su.every(p => x.sources.includes(p[1]) && new URL(p[1]).hostname.toLowerCase().replace(/^www\./, '') === p[0]) && f.quando === `${A.aMese(+x.checked_at.slice(5, 7))} ${x.checked_at.slice(0, 4)}` && (!x.sources.some(ufficiale) || ufficiale(f.su[0][1])), attese = new Set();
+    for (const [i, g] of t.days.entries()) for (const s of g.stops) {
+      const b = F.D.blocks[s.id], l = !b && F.D.links[(s.id || '').replace(/-ritorno$/, '')], x = b || l; if (!x) continue;
+      conFonte++; if (!giusta(s.fonte, x)) return 'fonte della tappa ' + s.id;
+      const prenota = x.book_ahead || x.book_days_before != null || x.book_opens_days != null || x.guide, k = (b ? 'v-' : 'r-') + x.id, q = T.get(k);
+      if (prenota) { daPrenotare++; if (q) return 'da prenotare e da ricontrollare insieme: ' + k; const p = T.get(b ? 'g-' + x.id : [...T.keys()].find(z => z.startsWith(`p-${i}-${x.id}`))); if (p && !/^Trovare/.test(p[1]) && !giusta(p[3].fonte, x)) return 'da prenotare senza la fonte ' + k; continue; }
+      const orario = /orario di partenza/.test(s.why || ''), chiuso = /: in questa data (non si può visitare|serve un altro modo)/.test(s.avv || ''), serve = chiuso ? false : b ? !!(b.cost_eur || b.closed_days || b.closed_dates) : l.by !== 'transfer' && !(l.every_min <= 30) && !orario;
+      if (serve) { attese.add(k); if (!q) return 'manca tra le cose da ricontrollare: ' + k; }
+      if (q) { attese.add(k); daRiguardare++; if (!giusta(q[3].ric.fonte, x) || q[3].ric.dal !== C.piu(t.start, -14) || q[3].ric.al < g.d || !q[2].includes(String(+g.d.slice(8)))) return 'voce sbagliata ' + JSON.stringify(q);
+        if (b && !b.cost_eur && !b.closed_days && !b.closed_dates && !/apr|chiu|orari|apert/i.test([b.warning, b.cost_note].join(' '))) return 'una cosa che non cambia: ' + k; if (b && !b.cost_eur && /biglietto/.test(q[2])) return 'un biglietto che non c\'è: ' + k; }
+    }
+    if (ric.some(q => !attese.has(q[0]))) return 'voci di un altro viaggio';
+    if (new Set(ric.map(q => q[1] + q[2])).size !== ric.length) return 'due voci uguali';
+    // Quello che manca: una riga per ogni "Da verificare" dei giorni, tranne i voli
+    const dubbi = new Set(t.days.flatMap(g => g.stops.filter(s => s.s === 'check' && s.why !== 'giorno e orario del volo').map(s => s.n + s.why))), voci = T.get('verifica')?.[3].ric.voci || []; if (dubbi.size !== voci.length || voci.some(v => !dubbi.has(v.n + v.che) || !v.quando)) return 'dettagli che mancano';
+    if (F.D.dest.entry && !(T.get('ingresso')?.[3].ric && !T.get('ingresso')[3].ric.dal && giusta(T.get('ingresso')[3].ric.fonte, F.D.dest.entry))) return 'regole d\'ingresso';
+    if (/sicur[oa]\b|verificat|garanti/i.test(ric.map(q => q[1].length + q[2]).join() + t.nota + (t.costo?.nota || '')) || !/li abbiamo letti/.test(t.nota)) return 'parole: ' + t.nota;
+    return t.costo && (!t.costo.fonti.length || t.costo.fonti.some(([n, f]) => !n || !f.su.length)) ? 'fonti del costo' : '';
+  };
   for (const { id: d } of cat.destinazioni) {
     const F = await file(d), terra = {}; new Function('window', fs.readFileSync(path.join(dir, d, 'mappa.js'), 'utf8'))(terra); const arte = fs.readFileSync(path.join(dir, '..', 'art.js'), 'utf8') + (fs.existsSync(path.join(dir, d, 'disegni.js')) ? fs.readFileSync(path.join(dir, d, 'disegni.js'), 'utf8') : '');
     for (const [x, variante] of F.D.routes.flatMap(y => [[y], ...(y.variants || []).map(w => [A.variante(y, F.D, w.id), w.id])])) {
@@ -63,6 +85,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
           sbaglia(t.scopri.every(s => t.days[s.day].stops.some(q => q.foto === s.k)), 'il giorno scritto in Scopri non ha quel posto');
           sbaglia(t.scopri.some(s => s.k === t.copertina), 'copertina'); sbaglia(t.quiz.length >= 5, 'quiz corto ' + t.quiz.length);
           sbaglia(new Set(t.todo.map(q => q[0])).size === t.todo.length, 'todo doppi');
+          { const g = guaiFonti(t, a, F); sbaglia(!g, g); }
           const soste = Z.soste(t.days); sbaglia(soste.map(q => `notte-${q.i} Dormire ${A.prepA(q.base)} ${q.base}`).join() === t.todo.filter(q => /^notte-/.test(q[0])).map(q => q[0] + ' ' + q[1]).join() && soste.every(q => q.a === C.piu(q.da, q.fine - q.i)), 'alloggi: le soste non sono quelle da prenotare');
           sbaglia(t.scopri.every(s => !t.libro.capitoli[s.k] || t.libro.tavole[s.k]), 'tavole');
         }
@@ -126,7 +149,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('dove dormire: a luglio in Islanda si prenota presto, a giugno solo dove lo dice la fonte', lug.every(l => l.presto) && giu.filter(l => l.presto).every(l => l.base === 'Vík'), giu.filter(l => l.presto));
   const muto = JSON.parse(JSON.stringify(G)); muto.D.bases.smoljanac.sleep = null;
   const zitto = C.componi('prova', V.leggi(id), muto); prova('  zona non ancora controllata: si dice, e non si inventa', zitto.days.filter(g => g.base === 'Smoljanac').every(g => g.letto.manca && !g.letto.zona) && !/undefined|null/.test(JSON.stringify(zitto.todo)), zitto.todo);
-  prova('  nel viaggio non c\'è nessun indirizzo web: quelli dei partner li fa partner.js, se sono accesi', !/https?:|www\./.test(JSON.stringify([lug, giu, con.todo])));
+  prova('  nel viaggio non c\'è nessun indirizzo web: quelli dei partner li fa partner.js, se sono accesi', !/https?:|www\./.test(JSON.stringify([lug, giu, con.todo], (k, x) => ['fonte', 'voci'].includes(k) ? undefined : x)));   // tranne le pagine dove si è letto (fonti.js)
 
   // I link ai siti dei partner. Gli indirizzi qui sotto sono finti: quelli veri stanno solo in config.js
   const P = require('../partner.js'), casa = {}; require('vm').runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'config.js'), 'utf8'), { window: casa });
@@ -325,7 +348,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
       const r = { mese: m, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica: 5 }, start = C.partenze(x, F.D, r, '2026-12-23', R)[0], a = A.adatta(x, F.D, r, R), anteprima = C.prezza(x, F.D, F.tempi, F.regole.limits.local_min); if (!start) continue;
       for (const persone of [undefined, 1, 2, 3, 4, 7, 12]) {
         const t = C.componi('prova', V.pulito({ dest: d, route: x.id, start, r, ...(persone ? { persone } : {}) }), F), n = persone || K.people, no = (c, q) => c || storti.push([x.id, m, persone, q]), c = t.costo; conti++;
-        const { per, ...resto } = c || {}, atteso = C.costo(anteprima, a.days, F.D, m, n, K); no(JSON.stringify(c ? resto : null) === JSON.stringify(atteso), 'diverso dall\'anteprima'); if (!c) continue; prezzati++;
+        const { per, fonti, ...resto } = c || {}, atteso = C.costo(anteprima, a.days, F.D, m, n, K); no(JSON.stringify(c ? resto : null) === JSON.stringify(atteso), 'diverso dall\'anteprima'); if (!c) continue; prezzati++;
         const alto = P.high.includes(m), e = q => [q.eur].flat().at(alto ? -1 : 0), giorni = x.days.length, auto = Math.ceil(n / K.car_max), tipo = x.vehicle === '4x4' ? '4x4' : Math.ceil(n / auto) >= K.big_from ? 'big' : 'car', notti = x.days.filter(g => g.base).reduce((q, g) => q + e(F.D.bases[g.base].bed || P.bed), 0);
         const strada = x.vehicle === 'public' ? e(P.local) * giorni : (e(P[{ car: 'car', big: 'car_big', '4x4': 'car_4x4' }[tipo]]) * anteprima.cost.car_days + anteprima.cost.km / 100 * K.l_100km[tipo] * e(P.fuel) + x.car_extra.eur) * auto / n;
         const tot = strada + notti * Math.ceil(n / 2) / n + e(P.food) * giorni + t.days.flatMap(g => g.stops).reduce((q, s) => q + ((F.D.blocks[s.id] || F.D.links[(s.id || '').replace(/-ritorno$/, '')])?.cost_eur || 0), 0);
@@ -418,6 +441,19 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
   prova('una correzione nel catalogo non toglie le spunte', Object.keys(scritto('ui:todo')).length === corto.todo.length);
   const letto1 = corto.todo.find(x => /^notte-/.test(x[0])); segna(); V.riporta('X', corto, { ...corto, todo: corto.todo.map(x => x === letto1 ? [x[0], 'Dormire altrove', x[2]] : x) }, false);
   prova('  tranne quella di un letto che ora è in un altro posto', !(letto1[0] in scritto('ui:todo')) && Object.keys(scritto('ui:todo')).length === corto.todo.length - 1, scritto('ui:todo'));
+  // Da ricontrollare (fonti.js). Una copia salvata prima non ha le voci nuove: le spunte di allora restano dove sono, e le voci nuove cominciano senza
+  const nuova = x => /^[rv]-/.test(x[0]) || x[0] === 'ingresso', vecchia = { ...corto, todo: corto.todo.filter(x => !nuova(x)).map(([k, a, b, { ric, fonte, ...c }]) => [k, a, b, c]) }, spunta = L => { memoria['trip:X:ui:todo'] = JSON.stringify(Object.fromEntries(L.map(x => [x[0], true]))); };
+  spunta(vecchia.todo); V.riporta('X', vecchia, corto, false);
+  prova('da ricontrollare: le spunte messe prima restano tutte, e nessuna passa a una voce nuova', corto.todo.some(nuova) && vecchia.todo.some(x => x[0] === 'verifica') && Object.keys(scritto('ui:todo')).sort().join() === vecchia.todo.map(x => x[0]).sort().join(), scritto('ui:todo'));
+  spunta([...vecchia.todo, ['ingresso']]); V.riporta('X', { ...vecchia, todo: [...vecchia.todo, ['ingresso', 'Controllare le regole d\'ingresso', 'Islanda: documenti, visto, salute e sicurezza su viaggiaresicuri.it', { q: 'primi' }]] }, corto, false);
+  prova('  chi aveva già guardato le regole d\'ingresso ritrova la spunta', scritto('ui:todo').ingresso === true, scritto('ui:todo'));
+  segna(); V.riporta('X', corto, corto, false); const primaV = corto.todo.filter(x => /^[rv]-/.test(x[0])), spostato = C.componi('X', V.pulito({ ...vIs, persone: 2, start: C.piu(vIs.start, 1) }), isl);
+  V.riporta('X', corto, spostato, true); prova('  con un\'altra data si riguarda: orari e chiusure sono di un altro giorno', primaV.length > 0 && primaV.every(x => !scritto('ui:todo')[x[0]]) && scritto('ui:todo').ingresso, scritto('ui:todo'));
+  { const Fo = require('../fonti.js'), x = (sources, checked_at = '2026-12-24', altro) => Fo.di({ sources, checked_at, ...altro }, ['gov.xx']), W = 'https://it.wikipedia.org/wiki/A', B = 'https://blog.example/a', G = 'https://www.parchi.gov.xx/b', S = 'https://straeto.example/x';
+    prova('la fonte: prima l\'ufficiale, poi chi fa la corsa, le enciclopedie in fondo', x([W, B, G]).su.map(p => p[0]).join() === 'parchi.gov.xx,blog.example,it.wikipedia.org' && x([B, S], '2026-08-01', { operator: 'Strætó o Straeto' }).su[0][1] === S && x([B], '2026-08-01').quando === 'ad agosto 2026', x([W, B, G]));
+    prova('  senza data, senza pagine o con un indirizzo strano non si scrive niente', [x([]), x([B], ''), x([B], '2026-13-01'), x(['javascript:alert(1)']), Fo.di(null), Fo.di({})].every(f => f === null) && x([B, 'javascript:alert(1)']).su.length === 1);
+    // Le parole di "Controllare i dettagli che mancano" non cambiano: da quelle si ritrova la spunta
+    prova('  andata e ritorno nello stesso giorno: la data una volta sola', C.componi('X', { dest: 'canarie-tenerife-gomera', route: 'es-bus-creste', start: '2027-01-04', r: { mese: 1, giorni: 8, budget: 1, clima: 1, selvaggio: 3, fatica: 5 } }, await file('canarie-tenerife-gomera')).todo.filter(q => /^r-/.test(q[0])).every(q => { const G = q[2].match(/\b(lun|mar|mer|gio|ven|sab|dom) \d+/gi) || []; return G.length > 0 && new Set(G.map(g => g.toLowerCase())).size === G.length; })); }
   segna(); V.riporta('X', corto, { ...corto, bingo: ['Una casella solo d\'inverno', 'Un\'altra', ...corto.bingo.filter((_, i) => i !== 5)] }, false);
   prova('caselle nuove in cima al bingo: il segno resta sulla sua casella', scritto('giochi').bingo_5?.id === 'bingo_5' && !scritto('giochi').bingo_3 && scritto('giochi').quiz_2, scritto('giochi'));
   segna(); V.riporta('X', corto, { ...corto, bingo: corto.bingo.filter((_, i) => i !== 3) }, false);

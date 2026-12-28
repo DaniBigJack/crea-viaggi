@@ -189,7 +189,7 @@ function stagione(o, D, route, mese) {
   return !L.length ? '' : `<details class="road stagione"${L.length <= 3 ? ' open' : ''}><summary><span><b>Da sapere ${esc(A.aMese(mese))}</b><small>${L.length === 1 ? 'Una cosa' : `${L.length} cose`} su questa stagione</small></span></summary><div class="rbody">${L.map(g => `<p class="small">${esc(g.text)}</p>`).join('')}</div></details>`;
 }
 // Senza il costo restano due caselle: che manca lo dice l'avviso
-const fatti = o => `<div class="facts${o.alGiorno == null ? ' f2' : ''}"><div><small>Durata</small><b>${o.route.days.length} giorni</b></div>${o.alGiorno == null ? '' : `<div><small>Al giorno</small><b>~${euro(o.alGiorno)}</b>${(L => L.length ? `<span>+ ${esc(L.length > 1 ? 'altro' : L[0])}</span>` : '')(fuoriConto(o))}</div>`}<div><small>Fatica</small><b>${o.fatica} su 5</b></div></div>`;
+const fatti = o => `<div class="facts${o.alGiorno == null ? ' f2' : ''}"><div><small>Durata</small><b>${o.route.days.length} giorni</b></div>${o.alGiorno == null ? '' : `<div><small>Stima al giorno</small><b>~${euro(o.alGiorno)}</b>${(L => L.length ? `<span>+ ${esc(L.length > 1 ? 'altro' : L[0])}</span>` : '')(fuoriConto(o))}</div>`}<div><small>Fatica</small><b>${o.fatica} su 5</b></div></div>`;
 // Serve qualcuno che guidi? Si dice su ogni viaggio, prima di aprirlo
 const AUTOBUS = '<path d="M5 17V6.5C5 4.6 8 4 12 4s7 .6 7 2.5V17zM5 12h14M8 17v2.5M16 17v2.5M8.3 14.6h.1M15.6 14.6h.1"/>', AUTO = '<path d="M4 17v-4.2l2-5.3C6.3 6.6 7 6 8 6h8c1 0 1.7.6 2 1.5l2 5.3V17zM4.2 12.5h15.6M6.5 17v2M17.5 17v2M7.5 14.8h.1M16.4 14.8h.1"/>';
 function mezzo({ route }) {
@@ -207,7 +207,7 @@ function fuoriConto(o) {
   const L = Object.entries(n).map(([by, q]) => q === 1 ? CORSE[by][0] : q + ' ' + CORSE[by][1]), v = o.senzaPrezzo.length;
   return v ? [...L, v === 1 ? 'una visita' : v + ' visite'] : L;
 }
-const totale = o => !o.costo ? '' : `<p class="totale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h14.5c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5h-13C4.7 19.5 4 18.8 4 18zM4 7.5c0-1.4.9-2.1 2-2.3L16.5 4v3.5M16 13.5h.1"/></svg><span>In tutto ~${euro(o.costo.persona)} a testa <small>${IN(o.costo.persone)}, senza ${window.Voli.elenco(['il volo', ...fuoriConto(o)])}</small></span></p>`;
+const totale = o => !o.costo ? '' : `<p class="totale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h14.5c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5h-13C4.7 19.5 4 18.8 4 18zM4 7.5c0-1.4.9-2.1 2-2.3L16.5 4v3.5M16 13.5h.1"/></svg><span>In tutto ~${euro(o.costo.persona)} a testa <small>Una stima ${IN(o.costo.persone)}, senza ${window.Voli.elenco(['il volo', ...fuoriConto(o)])}</small></span></p>`;
 // Ingressi e attività: con e senza le facoltative, che nel costo al giorno sono contate
 function ingressi(o) {
   const extra = o.facoltative.reduce((s, b) => s + (b.cost_eur || 0), 0); if (!o.ingressi && !extra) return '';
@@ -594,7 +594,7 @@ function conto(n) {
   const { o, route, D, r: rr } = prova, x = C.costo(route, o.days, D, rr.mese, n, R().costs), voi = n === 1 ? 'una persona' : n + ' persone';
   if (!x) return o.costo ? `<p class="small mute">Il costo per ${voi} è ancora da calcolare.</p>` : !route.budget_day_eur ? '' : `<p class="small mute">${n === 1 ? `Da soli si spende più di ${euro(route.budget_day_eur)} al giorno: ${route.vehicle === 'public' ? 'la camera non si divide' : 'l\'auto e la camera non si dividono'}.`
     : `In tutto circa ${euro(Math.round(route.budget_day_eur * route.days.length * n / 10) * 10)} per ${voi}, senza il volo.`}</p>`;
-  return `<p><b>${esc(x.giorno)}.</b> ${esc(x.tutto)}</p>${x.fuori ? `<p>${esc(x.fuori)}</p>` : ''}<dl class="costo">${x.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(x.nota)}</p>`;
+  return `<p><b>Una stima: ${esc(x.giorno.replace('Circa', 'circa'))}.</b> ${esc(x.tutto)}</p>${x.fuori ? `<p>${esc(x.fuori)}</p>` : ''}<dl class="costo">${x.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(x.nota)}</p>`;
 }
 // In quanti e da dove si ricorda per la prossima volta
 const salvaChi = () => { try { localStorage.setItem(K_CHI, JSON.stringify(chi)); } catch (e) {} };
