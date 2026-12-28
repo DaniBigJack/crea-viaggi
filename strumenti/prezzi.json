@@ -1986,6 +1986,50 @@
      "checked_at": "2026-12-28"
     }
    }
+  },
+  "sri-lanka": {
+   "high": [
+    12,
+    1,
+    2,
+    3,
+    7,
+    8
+   ],
+   "bed": {
+    "eur": [
+     40,
+     64
+    ],
+    "status": "weak",
+    "note": "One double room, all the places together. Normal months: Rough Guides guesthouses 11-28 euros and small hotels 37-75, another guide 30-60 dollars, an average of 36 dollars a night. Busy months: an average of 68 dollars; guides say up to double at Christmas and on the south coast. No page gives a price for each town, and no figure comes from a booking site. The weakest number of the trip.",
+    "sources": [
+     "https://www.roughguides.com/destinations/asia/sri-lanka/accommodation/",
+     "https://www.travelwithhello.com/blog/sri-lanka-travel-budget-guide",
+     "https://www.budgetyourtrip.com/sri-lanka"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "food": {
+    "eur": 23,
+    "status": "weak",
+    "note": "One adult, one day: guides say 20 to 30 dollars for simple restaurants. Local rice and curry costs much less.",
+    "sources": [
+     "https://blog.reservations.lk/sri-lanka-travel-costs-budget-guide/",
+     "https://thesrilankaguides.com/practical/budget-and-costs/"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "local": {
+    "eur": 3,
+    "status": "weak",
+    "note": "Tuk-tuk: one ride of 8 km at 1,500 rupees and one of 5 km at 1,200, whole, divided by two people. The sum for one day is ours.",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Nuwara_Eliya",
+     "https://en.wikivoyage.org/wiki/Trincomalee"
+    ],
+    "checked_at": "2026-12-28"
+   }
   }
  },
  "car_extra": {
