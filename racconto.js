@@ -244,7 +244,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     const UNO = `(?:(?:il |la |un |una |un')?(?:mi[ao] |nostr[aoei] |su[ao] )?${CARO}|(?:i |le )?(?:mie[i]? |nostr[ie] )?${N} ${GENTE}|un[ao]? ${GENTE}|i miei genitori)`, loro = s => (s.match(re(`\\b${CARO}`)) || []).length + (/i miei genitori/.test(s) ? 2 : 0) + [...s.replace(re(`\\b${CARO}`), ' ').matchAll(re(`\\b${N} ${GENTE}`))].reduce((n, y) => n + numero(y[1]), 0);
     trova(`\\b${N} (?:adult[oi]|amici|amiche)(?:(?:,| e| con| piu| \\+) ?${N} ${GENTE})?`, (m, a, z) => (m[2] || /adult/.test(m[0])) && quanti(numero(m[1]) + (m[2] ? numero(m[2]) : 0), a, z));
     trova(`\\b(?:famiglia|gruppo) (?:di|da) ${N}\\b(?: persone)?`, (m, a, z) => quanti(numero(m[1]), a, z));
-    trova(`\\b(?:siamo |in )?${N} coppie(?:(?:,| e| con| piu)(?: con)? (?:${N} ${GENTE}|((?:i |le |dei |delle )?(?:rispettiv\\w+ |nostr[ie] )?${GENTE})))?\\b`, (m, a, z) => !m[3] && quanti(numero(m[1]) * 2 + (m[2] ? numero(m[2]) : 0), a, z));   // "due coppie con i bambini" non dice quanti sono
+    trova(`\\b(?:siamo |in )?${N} (?:coppie)(?:(?:,| e| con| piu)(?: con)? (?:${N} ${GENTE}|((?:i |le |dei |delle )?(?:rispettiv\\w+ |nostr[ie] )?${GENTE})))?\\b`, (m, a, z) => !m[3] && quanti(numero(m[1]) * 2 + (m[2] ? numero(m[2]) : 0), a, z));   // "due coppie con i bambini" non dice quanti sono
     // "Io e altre tre amiche", "con i miei due amici": chi scrive non è fra loro
     trova(`\\b(?:con|insieme a|io(?:,| e| con| piu)) (?:i |le )?(?:mie[i]? )?(?:altr[ie] )?${N} (?:altr[ie] )?(?:amic\\w+|person\\w+|collegh\\w+|cugin[ie]|sorelle|fratelli)`, (m, a, z) => quanti(numero(m[1]) + 1, a, z));
     // Una coppia o due genitori con i figli, se si dice quanti sono. "Mia madre con due figli" non parla di chi scrive
