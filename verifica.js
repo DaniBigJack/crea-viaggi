@@ -106,7 +106,9 @@
   }
 
   document.addEventListener('focusin', e => e.target.id === 'rc-t' && e.target.form.classList.add('aperto'));
-  document.addEventListener('keydown', e => { if (e.target.id === 'rc-t' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.requestSubmit(); } });
+  document.addEventListener('keydown', e => { if (e.target.id === 'rc-t' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.querySelector('button').click(); } });
+  // Dove il campo non cresce da solo con il testo (Safari), si allunga qui
+  if (!CSS.supports('field-sizing', 'content')) document.addEventListener('input', e => { if (e.target.id === 'rc-t') { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 2 + 'px'; } });
   document.addEventListener('submit', e => { if (!e.target.classList.contains('racconta')) return; e.preventDefault(); const t = e.target.querySelector('textarea'), v = t.value.replace(/\s+/g, ' ').trim(); if (!v) return t.focus(); if (s?.frase !== v) leggi(v); location.hash = 'racconto'; });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-rc]'); if (!b || !s) return; const k = b.dataset.rc, v = b.dataset.val;
