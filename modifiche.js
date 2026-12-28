@@ -138,10 +138,11 @@
   // Quello che serve per montare giornate: le distanze, le corse di quel mese e come ci si arriva da un punto all'altro senza auto, con una corsa o due
   function officina(com, D, r, tempi, regole) {
     const n = K.controlla.indici.get(tempi) || new Map(tempi.points.map((p, i) => [p, i])), T = (a, z) => a === z ? 0 : tempi.min[n.get(a)]?.[n.get(z)] ?? null, terra = terre(D, T);
+    // Due corse di fila solo se la seconda non si prende già da dove si è: altrimenti la prima riempie solo l'attesa (il taxi per l'aeroporto, e poi il traghetto sotto casa)
     // Non si cambia corsa davanti a un posto da visitare senza guardarlo: quello è una tappa, non una fermata
     const L = corse(D).filter(c => c.l.months.includes(r.mese)), VIE = new Map(), qui = aPortata(D, T, regole.limits.local_min, L), vie = (a, z) => {
       const k = a + '|' + z; let V = VIE.get(k); if (V) return V; V = [];
-      for (const c of L) { const p = qui(a, c.da); if (p == null) continue; const q = qui(c.a, z); if (q != null) V.push([[p, c], [q]]); else if (!D.blocks[c.a]) for (const e of L) { if (e.l === c.l) continue; const m = qui(c.a, e.da), f = qui(e.a, z); if (m != null && f != null) V.push([[p, c], [m, e], [f]]); } }
+      for (const c of L) { const p = qui(a, c.da); if (p == null) continue; const q = qui(c.a, z); if (q != null) V.push([[p, c], [q]]); else if (!D.blocks[c.a]) for (const e of L) { if (e.l === c.l || qui(a, e.da) != null) continue; const m = qui(c.a, e.da), f = qui(e.a, z); if (m != null && f != null) V.push([[p, c], [m, e], [f]]); } }
       VIE.set(k, V.sort((a, z) => a.length - z.length)); return V;
     };
     return { com, D, r, regole, T, qui, terra, vie, orari: new Map(), stampi: new Map() };
@@ -170,6 +171,7 @@
       const b = D.blocks[id], u = primaOra(D, id), tardi = u >= '17:00', apre = Array.isArray(b.open) ? b.open.map(minuti) : null; if (sera && !tardi || tardi && id === visite[0] || !vai(id)) return null;   // una giornata che comincia la sera non è una giornata
       if (!pranzo && si.length && t >= 735) { t += 45; pranzo = true; }
       if (tardi) { if (t > minuti(u)) return null; t = minuti(u); sera = true; } else if (b.open === 'dark') return null;
+      if (!b.open && b.cost_eur > 0) t = Math.max(t, u && minuti(u) < 540 ? minuti(u) : 540);   // si paga, e a che ora apre non lo sappiamo: non prima delle 9, se un viaggio scritto non ci va già prima
       if (apre && t < apre[0]) { if (apre[0] - t > 90) return null; t = apre[0]; }
       t = Math.ceil(t / 15) * 15; if (apre && t > apre[1]) return null;
       si.push([id, ora2(t)]); t += (b.duration_h || 0) * 60;
