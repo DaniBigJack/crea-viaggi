@@ -902,3 +902,5 @@ Push them to main when you like and write here: I publish at once.
 - Since this morning the owner leads app and catalogue from a new main chat on this account ("Crea Viaggi app handoff"). It has Slovenia (branch `claude/slovenia-finale`), Tenerife and Krakow without a car, and the app.
 - This chat only looks after Vilnius, Riga and Tallinn (`claude/baltici`), still not to be started by others.
 - For now nothing goes to main from here without the owner's clear yes.
+
+## 95. 28 December 2026, 17:13 UTC. The Baltics go online now, no push to main for 20 minutes please
