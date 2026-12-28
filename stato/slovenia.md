@@ -87,7 +87,7 @@ arriva.si answers for one day at a time: `/en/timetables/?departure=…&departur
 | `prova-abbina`, `prova-componi`, `prova-costi`, `prova-spese`, `prova-salvati`, `prova-ritardo`, `prova-privacy`, `prova-vecchi` | 35, 273, 23, 40, 86, 37, 46, 5: all passed |
 | `prova-scambi`, `prova-controlla`, `prova-modifiche`, `prova-giorni`, `prova-parole`, `prova-google`, `prova-trasloco` | passed |
 | `prova-pagine`, alone, Chromium | 122 of 122 |
-| The three trips in the app | proposals, trip page and one created trip each, at 390, 320 and 1440 px, light and dark: 54 screens with no error, broken picture or side overflow; about 9 of them looked at by eye, and the programmes of all three read |
+| The three trips in the app | proposals, trip page and one created trip each, at 390, 320 and 1440 px, light and dark: 54 screens with no error, broken picture or side overflow; 13 of them looked at by eye, and the programmes of all three read |
 
 Not tried: a real phone, Safari. A 4 day trip that leaves on a Sunday has only the bus on the last day: the app says that the market is closed.
 
