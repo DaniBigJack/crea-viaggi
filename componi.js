@@ -109,7 +109,8 @@
 
   // Il costo a parole, uguale nell'anteprima, nel viaggio e nel PDF. route e days: il percorso già prezzato e i giorni veri, che con i voli possono essere uno in più o in meno.
   // null se manca un prezzo: non si indovina
-  // Chi non guida: i mezzi di ogni giorno. In una città sono autobus e metro; dove anche le corse lunghe sono nella tessera (cost_eur 0) sono tutti
+  // Chi non guida: i mezzi di ogni giorno. Autobus e metro in una città, l'autobus di tutta un'isola, un tuk-tuk: le parole devono essere vere dappertutto. Dove anche le corse lunghe sono nella tessera (cost_eur 0) sono tutti
+  const OGNI_GIORNO = 'Spostamenti di ogni giorno';
   const PARTI = { noleggio: 'Auto a noleggio', strada: 'Carburante, pedaggi e parcheggi', letti: 'Letti', cibo: 'Cibo', biglietti: 'Ingressi e biglietti' };
   // Quello che il conto non può contare, perché manca il prezzo: le corse con il loro giorno, le visite per nome se sono una o due
   const elenco = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' e ' + L.at(-1) : L.join('');
@@ -128,7 +129,7 @@
     const [anno, quando] = x.data.split('-'), fuori = fuoriConto(days), voi = n === 1 ? 'una persona' : n + ' persone';
     return {
       giorno: `Circa ${eur(x.giorno)} al giorno a persona`, tutto: `In tutto circa ${eur(x.persona)}${n > 1 ? ` a testa, ${eur(x.tutti)} per ${voi}` : ''}, senza il volo.`,
-      parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? cose.some(y => y.by && y.cost_eur === 0 && !y.takes_car) ? 'Mezzi pubblici, con la tessera' : 'Autobus e metro in città' : k === 'biglietti' && facolt ? 'Ingressi, biglietti e attività facoltative' : PARTI[k], eur(v)]),
+      parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? cose.some(y => y.by && y.by !== 'transfer' && y.cost_eur === 0 && !y.takes_car) ? 'Mezzi pubblici, con la tessera' : OGNI_GIORNO : k === 'biglietti' && facolt ? 'Ingressi, biglietti e attività facoltative' : PARTI[k], eur(v)]),
       nota: `I prezzi li abbiamo letti in rete: non è un preventivo. Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno.${facolt ? ` Le attività facoltative sono già nel conto, circa ${eur(facolt)} a testa in tutto: chi non le fa spende meno.` : ''} Non ci sono l'assicurazione di viaggio e gli acquisti${fuori ? ', e quello che è scritto fuori dal conto' : ''}.`, ...(fuori && { fuori })
     };
   }
@@ -144,7 +145,7 @@
   function fontiCosto(route, days, D, n, R, ufficiali) {
     const P = D.dest.prices, K = R.matching.costs, inAuto = days.some(d => AUTO.includes(d.vehicle || route.vehicle)), tipo = inAuto && { car: 'car', big: 'car_big', '4x4': 'car_4x4' }[Costi.auto(route, n, K).tipo];
     const L = [...new Set(days.filter(d => d.base).map(d => D.dest.bases.find(b => b.id === d.base)?.bed || P.bed).filter(Boolean))], letti = { sources: L.flatMap(x => x.sources || []), checked_at: L.map(x => x.checked_at).sort()[0] };
-    return [...(inAuto ? [['Auto a noleggio', P[tipo]], ['Carburante', P.fuel], ['Pedaggi e parcheggi', route.car_extra]] : [['Autobus e metro in città', P.local]]), ['Letti', letti], ['Cibo', P.food]].map(([t, x]) => [t, Fonti.di(x, ufficiali)]).filter(x => x[1]);
+    return [...(inAuto ? [['Auto a noleggio', P[tipo]], ['Carburante', P.fuel], ['Pedaggi e parcheggi', route.car_extra]] : [[OGNI_GIORNO, P.local]]), ['Letti', letti], ['Cibo', P.food]].map(([t, x]) => [t, Fonti.di(x, ufficiali)]).filter(x => x[1]);
   }
 
   // "~3h30", arrotondato al quarto d'ora

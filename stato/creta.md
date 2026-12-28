@@ -63,3 +63,9 @@ Euros per person per day, without the flight, exact numbers before the rounding 
 **Tests, 25 December 2026, with main 5e00e2d merged and `creta` in `indice.json`:** `build.ps1` refuses nothing; `prova-componi.js` alone 201 of 201; `prova-abbina` 32, `prova-voli` 176, `prova-costi` 18, `prova-pagine` 61, `prova-google` 34, `prova-trasloco` 27, `prova-vecchi` 4, `prova-scambi` 27, all green. `prova-valida.ps1` 460 of 460, run before that merge. `prova-regole` not run. In the browser at 390x844, before the merge: the six routes in each of the five months, five pages each: no page error, nothing wider than the screen. After the merge: seven trips with all the days open, no page error. Looked at: the days of four of them, two in part; the PDF; the book up to chapter II; dark mode. Not looked at: every screenshot, a real phone, the live map.
 
 **Drafts:** Spinalonga, Gournia, Plakias, Preveli (they have a photo; boats, buses or hours are missing), Elafonisi, Samaria (hard walk), Paleochora, Kommos, Agia Triada, the walls of Heraklion, the museum of Chania (official: 15 euros, closed on Tuesday), Lato.
+
+## Opening hours of Fortezza and Arkadi, 28 December 2026
+
+- `gr-arkadi`: `open` 09:00-16:30, from the hours already in the text (from 9:00, in October until 18:00). A web search shows the same hours for the monastery's own site (arkadimonastery.gr), but this network does not open it. The search also says that on Sundays the museum opens after the service: not checked.
+- `gr-fortezza`: **no `open`, decided by the lead chat on 28 December 2026: hours that nobody could read stay unknown.** The text says about 8:30-20:00 and that the guides disagree; the shortest version, seen only in a web search, was 10-18. The pages of the city of Rethymno and of incrediblecrete.gr, opened on 28 December 2026, have no hours.
+- The published days (Arkadi at 10:30) are inside.

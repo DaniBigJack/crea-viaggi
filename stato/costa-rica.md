@@ -23,3 +23,24 @@ Good to know:
 - Driving only in daylight: no day needs the car after 17:00. The longest drives are about 4 hours without a stop (La Pavona to Puerto Viejo, Puerto Viejo to Guayabo), with a plan B.
 - Prices to find: whale tour, Corcovado tour, guides at San Gerardo and Tortuguero, turtle night walk, hot springs, boat to Tortuguero, National Theatre. Cost per day stays empty for the three routes, as for the other destinations.
 - Official sites that could not be read: `sinac.go.cr` (certificate error), `migracion.go.cr` and `travel.state.gov` (refused). The park pages of `visitcostarica.com` were used instead.
+
+## Opening hours in `open`, 28 December 2026
+
+The hours were only in the texts, and «Aggiungi un posto» proposed closed places. The pages were opened again on 28 December 2026: they still say the same hours. `checked_at` stays the old day, because the other sources of each place were not read again. Last start = closing minus the length of the visit, or the last entry if it comes first.
+
+| Place | `open` | The page says | Page |
+|---|---|---|---|
+| `cr-museo-nazionale` | 09:00-15:00 | 8:30-16:30, Sunday from 9; closed on Monday | museocostarica.go.cr |
+| `cr-sfere` | 08:00-14:45 | 8-16, closed on Monday | museocostarica.go.cr |
+| `cr-guayabo` | 08:00-13:45 | 8-15:30, every day | visitcostarica.com, page of the park |
+| `cr-arenal` | 08:00-13:30 | 8-16 | same |
+| `cr-rio-celeste` | 08:00-13:00 | entry 8-14, out by 16 | same |
+| `cr-carara` | 08:00-13:45 | 7-16 from December to April, 8-16 from May | same |
+| `cr-canali` | 06:00-13:00 | park 6-16 | same |
+| `cr-cahuita` | 06:00-13:30 | Playa Blanca 6-17 (Puerto Vargas 8-16) | same |
+| `cr-manzanillo` | 08:00-14:00 | 8-16 | same |
+| `cr-monteverde` | 07:30-13:00 | from 7 or 7:30 to 16 | visitcostarica.com, questions on Monteverde |
+
+- **Monteverde:** the site of the reserve (cloudforestmonteverde.com) says no to Claude in its robots.txt: not opened. The hours are the ones of the national tourist board, whose own pages say 7 in one place and 7:30 in another.
+- **National museum:** its page lists the closed days year by year. 1 January is there for 2026 and for 2027, so it is in `closed_dates`. The others of 2026 (Holy Thursday, Good Friday, 1 May, 2 August, 1 December, Christmas) are in the warning: read the page again when the list of 2027 is complete.
+- **Left empty, to decide:** `cr-marino-ballena` (the page of the park says 7-18, the list of all the parks 7-16: the shorter gives 07:00-13:30, but the low tide decides) and `cr-baia-drake` (free beach; the warning says to be back before sunset: `"light"` would fit). `cr-santa-elena`: its page has no hours.

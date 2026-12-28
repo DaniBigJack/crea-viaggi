@@ -147,7 +147,7 @@
    "difficulty": 2,
    "wild": 2,
    "cost_eur": null,
-   "cost_note": "Manca una foto che dica Erawan. 300 baht, 150 da 3 a 14 anni (giugno 2026). Autobus da Kanchanaburi 80 baht (novembre 2026), un'ora e mezza. Si entra dalle 8 alle 15:30.",
+   "cost_note": "Manca una foto che dica Erawan. 300 baht, 150 da 3 a 14 anni (giugno 2026). Autobus da Kanchanaburi 80 baht (novembre 2026), un'ora e mezza. Si entra dalle 8 alle 15:30; chiude verso le 16:30.",
    "optional": false,
    "weather": false,
    "text": "Sette salti d'acqua verde in un bosco, a 65 km dalla città.",
@@ -156,7 +156,8 @@
     "https://www.thainationalparks.com/erawan-national-park",
     "https://www.routard.com/fr/guide/asie/thailande/plaine-centrale/kanchanaburi"
    ],
-   "checked_at": "2026-12-25"
+   "checked_at": "2026-12-25",
+   "open": ["08:00", "12:30"]
   },
   {
    "id": "th-bang-pa-in",

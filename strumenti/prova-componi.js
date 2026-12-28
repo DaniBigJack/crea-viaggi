@@ -356,6 +356,10 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
         // Le facoltative a pagamento sono nel conto: si dice nella voce e nella nota, con quanto pesano. Se non ce ne sono non si dice niente
         const opz = t.days.flatMap(g => g.stops).reduce((q, s) => q + (F.D.blocks[s.id]?.optional && F.D.blocks[s.id].cost_eur || 0), 0), detto = c.nota.match(/facoltative sono già nel conto, circa ([\d.]+) €/); no(opz ? detto && Math.abs(Number(detto[1].replace('.', '')) - opz) <= .5 && c.parti.some(([k]) => /facoltative/.test(k)) : !detto && !c.parti.some(([k]) => /facoltative/.test(k)), 'facoltative ' + opz);
         no(per === (n === 1 ? '1 persona' : n + ' persone') && /senza il volo/.test(c.tutto) && /il prezzo più vecchio è di [a-z]+ 20\d\d/.test(c.nota) && c.parti.length >= 3, 'parole');
+        // Senza auto le parole valgono per una metro, per l'autobus di un'isola e per un tuk-tuk
+        // La tessera vale sui mezzi pubblici: un'auto con autista già pagata (l'Egitto) non è una tessera
+        no(d !== 'egitto-nilo' || !c.parti.some(([k]) => /tessera/.test(k)), 'tessera in Egitto');
+        no(x.vehicle !== 'public' || c.parti.some(([k]) => ['Spostamenti di ogni giorno', 'Mezzi pubblici, con la tessera'].includes(k)) && !c.parti.some(([k]) => /metro|in città/i.test(k)), 'spostamenti: ' + c.parti.map(([k]) => k).join());
       }
     }
   }

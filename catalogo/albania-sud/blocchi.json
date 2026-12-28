@@ -262,7 +262,8 @@
       "chapter": "ppalermo",
       "level": "researched",
       "sources": ["https://himara.net/blog/porto-palermo-castle-guide"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:00", "18:00"]
     },
     {
       "id": "al-gjipe",
