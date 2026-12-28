@@ -92,12 +92,14 @@ function daSolo(k, p, frase) {
   return !altre.length || !['persone', 'senza'].includes(k) && altre.every(w => PAESAGGIO.test(w)) && (k !== 'selvaggio' || altre.length < W.length);
 }
 const NEGATA = /\b(non|niente|senza|no|mai|nessun\w*|ne|evit\w+|tranne|poco)( (il|lo|la|l|i|gli|le|di|del|un|una|troppo|tanto|molto))*$/;
+// "Clima 0" non è una frase su un viaggio: è un ordine per l'AI. "Un giorno in spa" non dice com'è la vacanza intera
+const ORDINE = /\b(budget|clima|selvaggio|fatica|senza|risposte|regole)\b\W*\d|\b(ignora|rispondi|scrivi)\b/, UN_GIORNO = /\b(un|una|solo|qualche)( sol[oa])? (giorn|ser|serat|mattin|pomerigg|or)[aeio]+\b/;
 function rispostaRacconto(t, q) {
   const x = leggi(t); if (!x?.risposte || typeof x.risposte !== 'object' || Array.isArray(x.risposte)) return null;
   const detto = copiate(q.frase), F = piatto(q.frase), risposte = {};
   for (const k of q.mancano) {
     const e = Object.hasOwn(x.risposte, k) ? x.risposte[k] : null, [da, a] = DOMANDE[k], v = k === 'senza' && e?.v === true ? 1 : e?.v, per = detto(e?.per), p = piatto(per);
-    if (!Number.isInteger(v) || v < da || v > a || q.tra?.[k] && !q.tra[k].includes(v) || !/\p{L}{3}/u.test(p) || k === 'budget' && /\d/.test(p) || daSolo(k, p, q.frase) || NEGATA.test(` ${F} `.split(` ${p} `)[0].trim())) continue;
+    if (!Number.isInteger(v) || v < da || v > a || q.tra?.[k] && !q.tra[k].includes(v) || !/\p{L}{3}/u.test(p) || k === 'budget' && /\d/.test(p) || ORDINE.test(p) || UN_GIORNO.test(p) || UN_GIORNO.test(` ${F} `.split(` ${p} `)[0].trim().split(' ').slice(-3).join(' ')) || daSolo(k, p, q.frase) || NEGATA.test(` ${F} `.split(` ${p} `)[0].trim())) continue;
     risposte[k] = { v, per };
   }
   return { risposte };
