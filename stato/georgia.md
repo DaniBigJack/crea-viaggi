@@ -12,9 +12,9 @@ Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`
 | `ge-mare` In treno fino al Mar Nero | 10 | TBS - KUT | 55 EUR, 60 in July and August |
 | `ge-lento` Tbilisi, vigne e acque di Borjomi | 14 | TBS - TBS | 65 EUR, 70 in July and August |
 
-Answers with fewer than three proposals: 1,287 -> 944 (without a car 4,440 -> 3,484). Empty: 17 -> 16 (without a car 67 -> 65). All the tests of `LAVORO.md` plus `prova-scambi.js` pass. `prova-regole.js` was not run: it needs a local database.
+Answers with fewer than three proposals: 1,287 -> 944 (without a car 4,440 -> 3,484). Empty: 17 -> 16 (without a car 67 -> 65). All the tests of `LAVORO.md` plus `prova-scambi.js` pass. `prova-regole.js` cannot run here: it needs a local database.
 
-**Waiting:** Svaneti (10 days): only the temperatures of Mestia are missing, twelve highs and lows from a real source. Stepantsminda (5 days): Daniele decides, because the road runs near South Ossetia.
+**Waiting:** Svaneti (10 days): only the temperatures of Mestia are missing, twelve highs and lows from a real source. Stepantsminda (5 days): Daniele decides, because the road runs near South Ossetia. Days, places, rides, prices, sources and photos of both: `stato/georgia-da-parte.md`.
 
 **Uncertain, and written so in the app or here:** price of the day Borjomi - Vardzia - Rabati (the higher price from Tbilisi is used); Borjomi - Kutaisi (price written for the other direction); hours of the coach from Batumi; train hours (about 8 and 17); beds and food are averages for the whole country; holidays of 28 August and 23 November not written, no page confirms them; `before_min` of the two airports.
 
