@@ -200,7 +200,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
   // ——— la frase ———
   const N = `(\\d{1,3}|un|uno|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|tredici|quattordici|quindici|venti|trenta)`, M = `(${MESI.join('|')})`, CORTI = `(${MESI.join('|')}|gen|feb|mar|apr|mag|giu|lug|ago|sett?|ott|nov|dic)`, mese = w => MESI.findIndex(m => m.startsWith(w.slice(0, 3))) + 1;
   const FRA = `(?:(?:a|ad|al|allo|alla|ai|in|nel|nella|il|lo|la|i|gli|le|di|del|dei|della|da|dal|un|una|uno|e|o|ne|mi|ci|si|vogliamo|voglio|vorremmo|vorrei|cerchiamo|cerco|piace|piacciono|piacerebbe|amo|amiamo|sopport\\w+|regg\\w+|andare|partire|viaggiare|fare|stare|posso|possiamo|troppo|tanto|molto|per|con|sia|essere|siamo|sono|ancora|certo|proprio|affatto|post[oi]|viaggi\\w*|vacanz\\w+|clima|paes[ei]|mare|local\\w+|cos[ae]|roba|percors\\w+|sentier\\w+|escursion\\w+)\\s+|l'|d'|dell'|all'|nell'|dall')*`;
-  const NEGA = re(`\\b(?:non|tranne|evit\\w*|eccetto|esclus\\w+|mai|niente|nessun\\w*|no|odi\\w+|detest\\w*|senza|basta)\\s+${FRA}(?:[\\w]+\\s+(?:e|o|ne)\\s+${FRA})?$`, '');
+  const NEGA = re(`\\b(?:non|tranne|evit\\w*|eccetto|esclus\\w+|mai|niente|nessun\\w*|no|odi\\w+|detest\\w*|senza|basta(?! un))\\s+${FRA}(?:[\\w]+\\s+(?:e|o|ne)\\s+${FRA})?$`, '');
   const PASSATO = /\b(?:siamo|sono|eravamo|ero) (?:gia |appena )?(?:stat|andat|tornat)[aieo]\b|\b(?:abbiamo|ho) (?:gia |appena )?(?:visto|fatto|visitato)\b|\bgia (?:stat|vist|visitat)[aieo]\b|\bl'anno scorso\b/;
   const GENTE = '(?:bambin|bimb|ragazz|figli|minor|neonat|nipot|gemell)\\w*', CARO = "(?:moglie|marito|fidanzat[oa]|ragazz[oa]|compagn[oa]|partner|amic[oa]|tipa|moros[oa]|sorella|fratello|madre|mamma|padre|papa|babbo|figli[oa]|nonn[oa]|cugin[oa]|zi[oa]|suocer[oa]|cognat[oa]|nipote|nipotin[oa]|bambin[oa]|bimb[oa]|neonat[oa]|collega)\\b";
   // Quello che il catalogo non sa, detto in una parola: non serve chiederlo nemmeno all'AI
@@ -336,7 +336,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     const ALTRO_MEZZO = /\b(?:(?:la |l')?(?:nostra|mia|propria) (?:auto|macchina)|(?:auto|macchina) (?:nostra|propria))\b/g; trova(ALTRO_MEZZO, (m, a, z) => { x.altro.push({ per: scritto(a, z), che: 'mezzo' }); });
     let conAuto = false; trova(/\b(?:con |in )?(?:l'|la |una |un')?(?:auto|macchina) a noleggio\b|\bnoleggi\w+ (?:l'|la |una |un'|un )?(?:auto|macchina|suv)\b|\bon the road\b/g, (m, a) => { if (nega(a)) return false; conAuto = true; });
     const TROPPO = '(?! ?(?:tant|tropp|molt|per |a lungo|ogni|cosi|piu di|piu che|il giusto))', guida = (a, z) => { x.senza ||= { v: true, per: scritto(a, z) }; };
-    trova(`\\b(?:senza|niente|no|nessuna|evitando) (?:l'|la |un'|una |usare (?:l'|la )?|prendere (?:l'|la )?|noleggiare (?:l'|la |un'|una )?|(?:auto|macchina) o )?(?:auto(?:mobile)?|macchina|guidare)(?: a noleggio)?\\b${TROPPO}|\\bnon (?:serv\\w+|occorr\\w+|(?:ci )?(?:sia|e) bisogno (?:di|del)\\w*|si debba|si deve)(?: usare| avere| prendere)? ?(?:l'|la |un'|una )?(?:auto|macchina|guidare)\\b${TROPPO}|\\b(?:non|nessuno)(?: di noi)?(?: si)? (?:vogliamo |voglio |vorremmo |vorrei |posso |possiamo |sappiamo |sa |so |vuole |puo )?(?:guido|guidiamo|guidare|guida|guidiate)\\b${TROPPO}|\\b(?:non (?:ho|abbiamo)(?: piu)?|ne \\w+ ne \\w+(?: \\w+)? (?:ho|ha|abbiamo|hanno)|nessuno (?:di noi )?ha|senza) (?:la )?patente\\b`, (m, a, z) => guida(a, z));
+    trova(`\\b(?:senza|niente|no|nessuna|evitando) (?:l'|la |un'|una |usare (?:l'|la )?|prendere (?:l'|la )?|noleggiare (?:l'|la |un'|una )?|(?:auto|macchina) o )?(?:auto(?:mobile)?|macchina|guidare)(?: a noleggio)?\\b${TROPPO}|\\bnon (?:serv\\w+|occorr\\w+|(?:ci )?(?:sia|e) bisogno (?:di|del)\\w*|si debba|si deve)(?: usare| avere| prendere)? ?(?:l'|la |un'|una )?(?:auto|macchina|guidare)\\b${TROPPO}|\\b(?:non|nessuno)(?: di noi)?(?: si)? (?:vogliamo |voglio |vorremmo |vorrei |posso |possiamo |sappiamo |sa |so |vuole |puo )?(?:guido|guidiamo|guidare|guida|guidiate)\\b${TROPPO}|\\b(?:non (?:ho|abbiamo)(?: piu)?|ne \\w+ ne \\w+(?: \\w+)? (?:ho|ha|abbiamo|hanno)|nessuno (?:di noi )?ha|senza) (?:la )?patente\\b|\\b(?:ritirat\\w+|sospes\\w+|tolt\\w+) la patente\\b|\\bpatente (?:ritirata|sospesa|scaduta)\\b`, (m, a, z) => guida(a, z));
     if (!conAuto) trova(/\b(?:(?:girare |muoverci |muovermi |spostarci |spostarmi |viaggiare )?(?:in treno|in (?:auto)?bus|in pullman|in corriera|con i mezzi pubblici|coi mezzi pubblici|con i mezzi|coi mezzi|con (?:i )?trasporti pubblici))\b/g, (m, a, z) => nega(a) ? false : guida(a, z));
 
     // ——— clima ———
@@ -360,7 +360,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     trova(/\b(?:al |il |con il |col )?(?:sole|soleggiat\w+)\b/g, (m, a, z) => prima(a, 'da') ? undefined : dice('clima', [1, 2], a, z, { forse: true }));
 
     // ——— selvaggio o comodo ———
-    trova(/\b(?:una )?via di mezzo\b|\bun po'? (?:selvagg|comod)\w+ (?:e|ma) un po'? (?:selvagg|comod)\w+/g, (m, a, z) => dice('selvaggio', 3, a, z));
+    trova(/\b(?:una )?via di mezzo\b|\bun po'? di (?:citta|paes\w+|borgh\w+|comodita) e un po'? di (?:natura|bosc\w+|montagn\w+|avventura)\b|\bun po'? di (?:natura|bosc\w+|montagn\w+|avventura) e un po'? di (?:citta|paes\w+|borgh\w+|comodita)\b|\bun po'? (?:selvagg|comod)\w+ (?:e|ma) un po'? (?:selvagg|comod)\w+/g, (m, a, z) => dice('selvaggio', 3, a, z));
     trova(re(`\\b(?:non|niente|senza) ${FRA}(?:di )?(?:troppo )?selvagg\\w+`), (m, a, z) => dice('selvaggio', /troppo/.test(m[0]) ? [2, 3] : [1, 2], a, z, { forse: true }));
     trova(re(`\\b(?:non|niente|senza) ${FRA}(?:troppe |tante )?comod\\w+`), (m, a, z) => dice('selvaggio', [3, 4, 5], a, z, { forse: true }));
     trova(/\blontan\w+ da tutt\w+|\blontan\w+ da (?:ogni|qualsiasi|qualunque) (?:luc|rumor|strad|cas|citt|paes)\w+|\bin mezzo al nulla|\bfuori dal mondo|\b(?:sperdut|remot|isolat)[oaie]\b|\b(?:dove )?non (?:c'e|ci sia|va|vada|si vede|passa) (?:mai )?nessuno\b|\bsenza (?:vedere|incontrare) (?:mai )?nessuno\b/g, (m, a, z) => dice('selvaggio', 5, a, z));
@@ -455,7 +455,8 @@ Capo Verde`.split('\n').map(r => r.split('|'));
   const VALORI = { budget: [0, 2], clima: [0, 2], selvaggio: [1, 5], fatica: [1, 5], persone: [1, 12], senza: [1, 1] };
   const parole = s => piano(s).replace(/[^a-z0-9]+/g, ' ').trim();
   function aggiungi(x, risposte) {
-    const y = { ...x, r: { ...x.r }, aperte: { ...x.aperte }, dubbi: [...x.dubbi] }, F = ` ${parole(x.chiedere?.frase || '')} `, letti = [];
+    const y = { ...x, r: { ...x.r }, aperte: { ...x.aperte }, dubbi: [...x.dubbi] }, F = ` ${parole(x.chiedere?.frase || '')} `.replace(/ basta (?=un[ao]? )/g, ' ecco  '), letti = [];   // "basta una felpa" non è un no
+
     for (const [k, e] of Object.entries(risposte && typeof risposte === 'object' ? risposte : {})) {
       const per = typeof e?.per === 'string' ? e.per.trim().slice(0, 80) : '', p = parole(per); if (!Object.hasOwn(VALORI, k) || !x.chiedere?.mancano.includes(k) || !p || !F.includes(` ${p} `) || daSolo(k, p, x.luoghi || []) || NEGA.test(F.slice(1, F.indexOf(` ${p} `) + 1))) continue;
       const [a, z] = VALORI[k]; if (!Number.isInteger(e.v) || e.v < a || e.v > z || y.aperte[k] && !(y.aperte[k].ai || y.aperte[k].tra).includes(e.v)) continue;

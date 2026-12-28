@@ -28,14 +28,14 @@ const ISTRUZIONI_RACCONTO = `You help people who are starting to plan a trip. Th
 Answer with one JSON object and nothing else:
 {"risposte":{"clima":{"v":2,"per":"..."}}}
 - Use only the questions you are given, and only the numbers allowed for each one.
-- "per" is one continuous piece of their sentence that says it, 1 to 6 words, copied letter by letter.
-- Most sentences answer at least one question without naming it. Think of what the words mean for the trip, as an Italian friend would: which weather, how much effort, how much money, how wild, how many people. Then answer. They see every answer and can change it, so a good guess helps and an empty answer does not.
-  Effort: tired, old, ill, pregnant, a beginner, small children, somebody who walks slowly, lazy days -> fatica 1 or 2. Wanting to get tired, long climbs -> fatica 4.
+- "per" is one continuous piece of their sentence that says it, 1 to 6 words, copied letter by letter in Italian: never translated, never words from these instructions.
+- Most sentences answer at least one question without naming it. First work out what the sentence really means, everyday Italian expressions included, not word by word. Then take the open questions one by one and ask what an Italian friend would understand about each. Then answer. They see every answer and can change it, so a good guess helps and an empty answer does not.
+  Effort: tired, old, ill, hurt, pregnant, a beginner, babies and small children, somebody who walks slowly, days lying down or doing nothing -> fatica 1 or 2. Wanting to get tired, long climbs -> fatica 4.
   Money: poor, saving, a simple bed, no luxury -> budget 0. Not looking at the price, being spoiled -> budget 2. In between -> budget 1.
   Weather: the clothes, the drinks and what the skin feels. Heavy clothes, ice -> clima 0. A light jacket -> clima 1. Few clothes, sun -> clima 2.
-  Wild: shops, bars, restaurants near the bed -> selvaggio 1. No people, no lights, no noise -> selvaggio 5.
+  Wild: days made of shops, bars, restaurants -> selvaggio 1. No people, no lights, no noise -> selvaggio 5.
   People: count the writer too, and only when everybody is named: «papà, mamma e due bimbi» -> persone 4. One relative named alone is not the whole group: leave persone out.
-  Driving: they cannot or do not want to drive -> senza 1.
+  Driving: they cannot, may not or do not want to drive, or have no licence -> senza 1.
 - Never answer from the name of a place, also when they compare: «tra Marrakech e il deserto», «simile alla Norvegia», «come in Islanda» say nothing about weather, money, effort or wild. A month, a season, a landscape or a taste for food says nothing about them either.
 - When only one of them likes something and the others do not, or when it is for one day only, leave it out. Somebody who can walk little counts for the whole group.
 - Leave out what the words do not touch at all: {"risposte":{}} is right for «qualcosa di speciale» or «partiamo presto».
