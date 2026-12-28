@@ -77,7 +77,19 @@ arriva.si answers for one day at a time: `/en/timetables/?departure=…&departur
 - Castle of Loka: Commons `Loka_Castle_2024.jpg`, `View_of_Loka_Castle_from_Hribec.jpg`; Flickr 53340893779, 54046904959.
 - Vogar: Commons `Vogar.jpg`, `Vogar_Bohinjsko_Jezero_Raskovec.jpg`, `DJP_Bohinj_VOGAR.jpg`; Flickr 29086097320, 29086098540, 29339867946.
 
-@@TEST@@
+## Tests, 28 December 2026
+
+| Test | Result |
+|---|---|
+| `build.ps1`, `valida.ps1` | Slovenia OK. Notes left: Savica is a long walk; Vogel closed in April and October (alternative used); 8 drafts; `before_min` of the two airports not known |
+| `prova-voli` `^si-` | 242 of 242. The first run gave 238: that is why the 4 day route changed |
+| `prova-voli`, the other destinations in five groups | 260, 266, 264, 249, 266: all passed. Run just before the last change to the 4 day route, which touches only Slovenia |
+| `prova-abbina`, `prova-componi`, `prova-costi`, `prova-spese`, `prova-salvati`, `prova-ritardo`, `prova-privacy`, `prova-vecchi` | 35, 273, 23, 40, 86, 37, 46, 5: all passed |
+| `prova-scambi`, `prova-controlla`, `prova-modifiche`, `prova-giorni`, `prova-parole`, `prova-google`, `prova-trasloco` | passed |
+| `prova-pagine`, alone, Chromium | 122 of 122 |
+| The three trips in the app | proposals, trip page and one created trip each, at 390, 320 and 1440 px, light and dark: 54 screens with no error, broken picture or side overflow; about 9 of them looked at by eye, and the programmes of all three read |
+
+Not tried: a real phone, Safari. A 4 day trip that leaves on a Sunday has only the bus on the last day: the app says that the market is closed.
 
 ## What to read again, and when
 
