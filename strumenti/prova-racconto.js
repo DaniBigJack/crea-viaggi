@@ -12,7 +12,7 @@ function sbagli(f, atteso) {
   if (atteso.resta && !x.dubbi.length && !x.altro.some(y => !y.voglie)) E.push('non dice che qualcosa non si può');
   return E;
 }
-for (const [file, nome] of [['frasi-racconto.json', 'scritte prima del codice'], ['frasi-racconto-nuove.json', 'scritte a codice finito'], ['frasi-racconto-modi.json', 'modi di dire, scritte prima di insegnarli all\'app'], ['frasi-racconto-altre.json', 'ancora a codice finito'], ['frasi-racconto-vere.json', 'come quelle lette male nella prova del 28 dicembre']]) {
+for (const [file, nome] of [['frasi-racconto.json', 'scritte prima del codice'], ['frasi-racconto-nuove.json', 'scritte a codice finito'], ['frasi-racconto-modi.json', 'modi di dire, scritte prima di insegnarli all\'app'], ['frasi-racconto-altre.json', 'ancora a codice finito'], ['frasi-racconto-vere.json', 'come quelle lette male nella prova del 28 dicembre'], ['frasi-racconto-fretta.json', 'scritte di fretta, prima di insegnarle']]) {
   const p = path.join(__dirname, file); if (!fs.existsSync(p)) continue; const L = JSON.parse(fs.readFileSync(p, 'utf8')); let bene = 0;
   for (const [f, atteso] of L) { const E = sbagli(f, atteso); if (!E.length) bene++; prova('«' + f + '»', !E.length, E); }
   console.log(`      ${bene} frasi giuste su ${L.length}, ${nome}`);
@@ -39,7 +39,7 @@ const tutto = leggi('Siamo io e Giulia Bianchi, dal 12 al 19 maggio, da Milano, 
 prova('parte solo il pezzo non capito, con le domande aperte: niente nomi, date, città, soldi o codici', tutto && !/giulia|bianchi|12|19|milano|1200|AB12/i.test(tutto.frase) && tutto.frase.includes('siamo a pezzi') && Object.keys(tutto).join() === 'frase,mancano', tutto);
 for (const f of ['una settimana a maggio in due, mare e paesini, senza guidare tanto, circa 900 euro', 'Sardegna', 'qualcosa tra Marrakech e il deserto', 'un posto simile alla Norvegia', 'un hotel con piscina a luglio', '10 giorni ad agosto, budget basso']) prova(`se il telefono capisce da solo, all'AI non va niente: «${f}»`, leggi(f).chiedere === null, leggi(f).chiedere);
 prova('mese e giorni all\'AI non si chiedono mai', FRASI().every(f => !(leggi(f).chiedere?.mancano || []).some(k => k === 'mese' || k === 'giorni')));
-function FRASI() { return ['frasi-racconto.json', 'frasi-racconto-nuove.json', 'frasi-racconto-modi.json', 'frasi-racconto-altre.json', 'frasi-racconto-vere.json'].flatMap(x => JSON.parse(fs.readFileSync(path.join(__dirname, x), 'utf8')).map(y => y[0])); }
+function FRASI() { return ['frasi-racconto.json', 'frasi-racconto-nuove.json', 'frasi-racconto-modi.json', 'frasi-racconto-altre.json', 'frasi-racconto-vere.json', 'frasi-racconto-fretta.json'].flatMap(x => JSON.parse(fs.readFileSync(path.join(__dirname, x), 'utf8')).map(y => y[0])); }
 prova('una frase lunghissima, vuota o strana non rompe niente', ['', ' ', null, undefined, 42, 'a'.repeat(9000), '😀😀 una settimana 😀', '((((', '\u0000', '«»', '1'.repeat(300), 'non '.repeat(75), 'e o e o '.repeat(40)].every(f => { try { return !!leggi(f).r; } catch (e) { return false; } }));
 prova('le emoji e gli accenti non spostano le parole citate', leggi('😀 à è, una settimana a maggio').r.mese?.per === 'a maggio' && leggi('E\u0300 bello, dieci giorni').r.giorni?.per === 'dieci giorni', [leggi('😀 à è, una settimana a maggio').r, leggi('E\u0300 bello, dieci giorni').r]);
 { const t = Date.now(); FRASI().forEach(leggi); prova('si legge in un attimo', (Date.now() - t) / FRASI().length < 20, (Date.now() - t) / FRASI().length); }

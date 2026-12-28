@@ -167,10 +167,19 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     const s = stretta(w), va = b => b[0] === w[0] && (s === stretta(b) || stretta(b).length > 5 && vicine(s, stretta(b)));
     return BERSAGLI.find(va) || [...posti].find(b => b.length > 5 && b[0] === w[0] && (s === stretta(b) || b.length > 6 && w.length > 5 && vicine(s, stretta(b)))) || w;
   }
+  // Come si scrive di fretta: "nn", "x 5 giorni", "a sett" è settembre, "2 sett" sono settimane, "il 3 sett" di nuovo settembre. "mar" no: è anche il Mar Rosso
+  const FRETTA = { nn: 'non', cmq: 'comunque', gg: 'giorni' }, MESE_CORTO = { gen: 0, feb: 1, apr: 3, mag: 4, giu: 5, lug: 6, ago: 7, set: 8, sett: 8, ott: 9, nov: 10, dic: 11 };
+  function intera(w, prima, dopo) {
+    if (Object.hasOwn(FRETTA, w)) return FRETTA[w]; if (w === 'x') return /(?:^|[^\d\s])\s*$/.test(prima) && /^\s+[a-z\d]/.test(dopo) ? 'per' : w;
+    if (w === 'mar' && /\b(?:gen|feb|gennaio|febbraio)\s*(?:a|e|o|-|\/)\s*$/.test(prima)) return 'marzo';
+    if (!Object.hasOwn(MESE_CORTO, w)) return w;
+    if (w === 'sett' && /(?:^|[^\da-z])(?:[1-4]|una?|due|tre|quattro)\s*$/.test(prima) && !/\b(?:il|dal|al|del|entro il|partenza|ritorno)\s+\d\s*$|[-\u2013/]\s*\d\s*$/.test(prima)) return /(?:^|[^\da-z])(?:1|una?)\s*$/.test(prima) ? 'settimana' : 'settimane';
+    return /(?:^|[,.;:(]\s*|\b(?:a|ad|in|di|per|fine|inizio|meta|tra|fra|da|e|o)\s+|\d\s*)$/.test(prima) ? MESI[MESE_CORTO[w]] : w;
+  }
   // Il testo liscio e corretto, con la strada per tornare alle parole com'erano scritte
   function pulisci(vero, posti) {
     let t = ''; const da = [];
-    for (const m of piano(vero).matchAll(/[a-z]+|[^a-z]+/g)) { const w = /^[a-z]/.test(m[0]) ? giusta(m[0], posti) : m[0]; for (let i = 0; i < w.length; i++) { t += w[i]; da.push(m.index + (i === w.length - 1 ? m[0].length - 1 : Math.min(i, m[0].length - 1))); } }
+    const tutto = piano(vero); for (const m of tutto.matchAll(/[a-z]+|[^a-z]+/g)) { const corta = /^[a-z]/.test(m[0]) ? intera(m[0], tutto.slice(0, m.index), tutto.slice(m.index + m[0].length)) : m[0], w = corta !== m[0] || !/^[a-z]/.test(m[0]) ? corta : giusta(m[0], posti); for (let i = 0; i < w.length; i++) { t += w[i]; da.push(m.index + (i === w.length - 1 ? m[0].length - 1 : Math.min(i, m[0].length - 1))); } }
     return { t, da };
   }
 
@@ -327,7 +336,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     const ALTRO_MEZZO = /\b(?:(?:la |l')?(?:nostra|mia|propria) (?:auto|macchina)|(?:auto|macchina) (?:nostra|propria))\b/g; trova(ALTRO_MEZZO, (m, a, z) => { x.altro.push({ per: scritto(a, z), che: 'mezzo' }); });
     let conAuto = false; trova(/\b(?:con |in )?(?:l'|la |una |un')?(?:auto|macchina) a noleggio\b|\bnoleggi\w+ (?:l'|la |una |un'|un )?(?:auto|macchina|suv)\b|\bon the road\b/g, (m, a) => { if (nega(a)) return false; conAuto = true; });
     const TROPPO = '(?! ?(?:tant|tropp|molt|per |a lungo|ogni|cosi|piu di|piu che|il giusto))', guida = (a, z) => { x.senza ||= { v: true, per: scritto(a, z) }; };
-    trova(`\\b(?:senza|niente|no|nessuna|evitando) (?:l'|la |un'|una |usare (?:l'|la )?|prendere (?:l'|la )?|noleggiare (?:l'|la |un'|una )?|(?:auto|macchina) o )?(?:auto(?:mobile)?|macchina|guidare)(?: a noleggio)?\\b${TROPPO}|\\bnon (?:serv\\w+|occorr\\w+|(?:ci )?(?:sia|e) bisogno (?:di|del)\\w*|si debba|si deve)(?: usare| avere| prendere)? ?(?:l'|la |un'|una )?(?:auto|macchina|guidare)\\b${TROPPO}|\\b(?:non|nessuno)(?: di noi)? (?:vogliamo |voglio |vorremmo |vorrei |posso |possiamo |sappiamo |sa |so |vuole |puo )?(?:guido|guidiamo|guidare|guida|guidiate)\\b${TROPPO}|\\b(?:non (?:ho|abbiamo)|nessuno (?:di noi )?ha|senza) (?:la )?patente\\b`, (m, a, z) => guida(a, z));
+    trova(`\\b(?:senza|niente|no|nessuna|evitando) (?:l'|la |un'|una |usare (?:l'|la )?|prendere (?:l'|la )?|noleggiare (?:l'|la |un'|una )?|(?:auto|macchina) o )?(?:auto(?:mobile)?|macchina|guidare)(?: a noleggio)?\\b${TROPPO}|\\bnon (?:serv\\w+|occorr\\w+|(?:ci )?(?:sia|e) bisogno (?:di|del)\\w*|si debba|si deve)(?: usare| avere| prendere)? ?(?:l'|la |un'|una )?(?:auto|macchina|guidare)\\b${TROPPO}|\\b(?:non|nessuno)(?: di noi)?(?: si)? (?:vogliamo |voglio |vorremmo |vorrei |posso |possiamo |sappiamo |sa |so |vuole |puo )?(?:guido|guidiamo|guidare|guida|guidiate)\\b${TROPPO}|\\b(?:non (?:ho|abbiamo)|nessuno (?:di noi )?ha|senza) (?:la )?patente\\b`, (m, a, z) => guida(a, z));
     if (!conAuto) trova(/\b(?:(?:girare |muoverci |muovermi |spostarci |spostarmi |viaggiare )?(?:in treno|in (?:auto)?bus|in pullman|in corriera|con i mezzi pubblici|coi mezzi pubblici|con i mezzi|coi mezzi|con (?:i )?trasporti pubblici))\b/g, (m, a, z) => nega(a) ? false : guida(a, z));
 
     // ——— clima ———
@@ -385,6 +394,10 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     trova(/\bscarpon\w+(?: ai piedi)?\b/g, (m, a, z) => { dice('fatica', [3, 4, 5], a, z, FORSE); if (!nega(a)) x.altro.push({ per: scritto(a, z), che: 'voglia', voglie: ['cammini'] }); });
     trova(/\b(?:in (?:gran )?forma|in gamba|arzill\w+|(?:vacanz\w+|viaggi\w*|persone|siamo|sono) (?:molto )?attiv[oaie])\b/g, (m, a, z) => dice('fatica', [3, 4], a, z, FORSE));
     trova(/\bcammin\w+ (?:tantissimo|moltissimo|tutti i giorni|ogni giorno|tutto il giorno|per ore)\b/g, (m, a, z) => (dice('fatica', [3, 4, 5], a, z, FORSE), 'resta'));
+    // Facili o dure: "trekking leggero", "escursioni impegnative". La parola resta anche un desiderio
+    const GITE = '(?:trek\\w*|escursion\\w*|sentier\\w*|scarpinat\\w+|cammin[oi]|gite)', DURI = '(?:dur[oaie]|tost[oaie]|impegnativ\\w+|faticos\\w+|difficil\\w+|pesant\\w+|hard|sever[oaie])', gita = (a, z) => { if (!nega(a)) x.altro.push({ per: scritto(a, z), che: 'voglia', voglie: ['cammini'] }); };
+    trova(`\\b${GITE}(?: (?:molto|piuttosto|abbastanza|davvero|un po'?|solo|e|belli|belle|bei))* ${DURI}\\b`, (m, a, z) => { dice('fatica', [4, 5], a, z, { meglio: 4 }); gita(a, z); });
+    trova(`\\b${GITE}(?: (?:molto|piuttosto|abbastanza|davvero|solo|belli|belle|bei))* ${FACILE}|\\b${FACILE} (?:trek\\w*|escursion\\w*|sentier\\w*)`, (m, a, z) => { dice('fatica', [2, 3], a, z, { meglio: 2 }); gita(a, z); });
     // "Trekking" da solo non dice quanto: resta da scegliere. La parola serve ancora, è anche un desiderio
     trova(/\b(?:trek\w*|escursion\w*|sentier\w*|camminat\w+|scarpinat\w+|cammin\w+ (?:tanto|molto|di piu|parecchio))\b/g, (m, a, z) => (dice('fatica', [3, 4, 5], a, z, { forse: true }), 'resta'));
     trova(/\bpasseggiat\w+/g, (m, a, z) => (dice('fatica', [2, 3], a, z, { forse: true }), 'resta'));
@@ -413,7 +426,8 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     // Una frase da cui non esce niente si dice tutta: "qualcosa di bello"
     if (vero.trim() && !x.dubbi.length && !x.altro.length && !x.mete.length && !x.fuori.length && !x.persone && !x.citta && !x.senza && !x.soldi && CHIAVI.every(k => !voci[k].length)) x.dubbi.push(vero.replace(/\s+/g, ' ').trim());
     // All'AI resta solo questo: i pezzi con dentro qualcosa di non capito, e le domande di cui non si è detto niente. Mese e giorni no: date e numeri si leggono qui, e un'AI li indovinerebbe
-    const mancano = [...['budget', 'clima', 'selvaggio', 'fatica'].filter(k => !voci[k].length && !(k === 'budget' && x.soldi)), ...(x.persone ? [] : ['persone']), ...(x.senza || conAuto ? [] : ['senza'])];
+    // Una risposta capita a metà ("trekking": 3, 4 o 5?) si chiede anche all'AI, che può scegliere solo fra quelle rimaste. Se la frase si contraddice sceglie la persona
+    const ameta = k => x.aperte[k] && !x.aperte[k].contro && x.aperte[k].tra.length > 1, mancano = [...['budget', 'clima', 'selvaggio', 'fatica'].filter(k => (!voci[k].length || ameta(k)) && !(k === 'budget' && x.soldi)), ...(x.persone ? [] : ['persone']), ...(x.senza || conAuto ? [] : ['senza'])];
     if (daChiedere.length && mancano.length) { const frase = nascondi(daChiedere.join(', '), NOMI); if (tiene(frase).length && !daSolo('clima', parole(frase), x.luoghi)) x.chiedere = { frase, mancano }; }   // solo nomi di posti e paesaggi: un'AI potrebbe solo indovinare
     return x;
   }
@@ -440,11 +454,11 @@ Capo Verde`.split('\n').map(r => r.split('|'));
   const VALORI = { budget: [0, 2], clima: [0, 2], selvaggio: [1, 5], fatica: [1, 5], persone: [1, 12], senza: [1, 1] };
   const parole = s => piano(s).replace(/[^a-z0-9]+/g, ' ').trim();
   function aggiungi(x, risposte) {
-    const y = { ...x, r: { ...x.r }, dubbi: [...x.dubbi] }, F = ` ${parole(x.chiedere?.frase || '')} `, letti = [];
+    const y = { ...x, r: { ...x.r }, aperte: { ...x.aperte }, dubbi: [...x.dubbi] }, F = ` ${parole(x.chiedere?.frase || '')} `, letti = [];
     for (const [k, e] of Object.entries(risposte && typeof risposte === 'object' ? risposte : {})) {
       const per = typeof e?.per === 'string' ? e.per.trim().slice(0, 80) : '', p = parole(per); if (!Object.hasOwn(VALORI, k) || !x.chiedere?.mancano.includes(k) || !p || !F.includes(` ${p} `) || daSolo(k, p, x.luoghi || []) || NEGA.test(F.slice(1, F.indexOf(` ${p} `) + 1))) continue;
-      const [a, z] = VALORI[k]; if (!Number.isInteger(e.v) || e.v < a || e.v > z) continue;
-      if (k === 'senza') y.senza = { v: true, per, ai: true }; else if (k === 'persone') y.persone = { v: e.v, per, ai: true }; else y.r[k] = { v: e.v, per, ai: true };
+      const [a, z] = VALORI[k]; if (!Number.isInteger(e.v) || e.v < a || e.v > z || y.aperte[k] && !y.aperte[k].tra.includes(e.v)) continue;
+      if (k === 'senza') y.senza = { v: true, per, ai: true }; else if (k === 'persone') y.persone = { v: e.v, per, ai: true }; else { y.r[k] = { v: e.v, per, ai: true }; delete y.aperte[k]; }
       letti.push(p);
     }
     y.dubbi = y.dubbi.filter(d => { const q = ` ${parole(d)} `; return !letti.some(p => q.includes(` ${p} `) || ` ${p} `.includes(q)); }); y.ai = letti.length;
