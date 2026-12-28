@@ -103,7 +103,8 @@
   // Il percorso con quello che serve per calcolarne il costo (route.cost). I km sono quelli del percorso com'è scritto, anche se poi si toglie una tappa
   function prezza(route, D, tempi, vicino) {
     const giorni = route.days.map(d => ({ ...d, programma: d.stops.map(s => s.link ? { l: D.links[s.link], back: !!s.back, new_car: !!s.new_car } : { b: D.blocks[s.block] }) }));
-    return { ...route, cost: Costi.scheda(route, D, guida(giorni, route, D, tempi, vicino).filter(g => AUTO.includes(g.modo)).reduce((s, g) => s + g.km, 0)) };
+    const G = guida(giorni, route, D, tempi, vicino).filter(g => AUTO.includes(g.modo)), somma = f => G.reduce((s, g) => s + f(g), 0);
+    return { ...route, cost: Costi.scheda(route, D, somma(g => g.km), somma(g => g.h * 60)) };
   }
 
   // Il costo a parole, uguale nell'anteprima, nel viaggio e nel PDF. route e days: il percorso già prezzato e i giorni veri, che con i voli possono essere uno in più o in meno.

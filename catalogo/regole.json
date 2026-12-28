@@ -20,7 +20,7 @@
     "budget_day_eur": [80, 150],
     "tmax_c": [16, 26],
     "very_hot_c": 32,
-    "points": { "climate": 30, "budget": 25, "wild": 20, "effort": 15, "days": 10 },
+    "points": { "climate": 30, "budget": 25, "wild": 20, "effort": 15, "days": 10, "wish": 20 },
     "points_min": 60,
     "options_max": 3,
     "removed_max": 2,

@@ -8,10 +8,11 @@
 
   // Quello che del percorso serve al conto. Nel sommario lo scrive build.ps1, nel catalogo intero Componi.prezza(): deve venire uguale.
   // bed: una camera per tutte le notti, [mesi normali, mesi cari], e bed_at il controllo più vecchio. Mancano se manca il prezzo di una notte
-  function scheda(route, D, km) {
+  // min: i minuti al volante, che al conto non servono ma dicono quanto si guida (abbina.js)
+  function scheda(route, D, km, min) {
     const auto = route.days.map(d => AUTO.includes(d.vehicle || route.vehicle)), notti = route.days.filter(d => d.base).map(d => D.dest.bases.find(b => b.id === d.base)?.bed || D.dest.prices?.bed);
     return {
-      km: Math.round(km), car_days: auto.includes(true) ? auto.lastIndexOf(true) - auto.indexOf(true) + 1 : 0,
+      km: Math.round(km), ...(min == null ? {} : { min: Math.round(min) }), car_days: auto.includes(true) ? auto.lastIndexOf(true) - auto.indexOf(true) + 1 : 0,
       ...(notti.every(Boolean) && notti.length ? { bed: [0, 1].map(i => somma(notti.map(n => due(n.eur)[i]))), bed_at: notti.map(n => n.checked_at).sort()[0] } : {}),
       ...(route.car_extra ? { extra: route.car_extra.eur } : {})
     };

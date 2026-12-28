@@ -25,6 +25,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Nuova Zelanda, Isola del Sud | `nuova-zelanda-sud` | 27 | 12 | 5 (0) |
 | Slovenia | `slovenia` | 18 | 8 | 3 (3) |
 | Cracovia e i Tatra | `tatra-cracovia` | 34 | 12 | 10 (10) |
+| Sri Lanka | `sri-lanka` | 25 | 12 | 3 (3) |
 | Thailandia | `thailandia` | 34 | 8 | 7 (7) |
 | Transilvania | `transilvania` | 25 | 10 | 4 (4) |
 | Costa turca, la Licia | `turchia-licia` | 26 | 2 | 2 (2) |
@@ -70,8 +71,10 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | What | When |
 |---|---|
 | Vilnius, Riga and Tallinn: summer times of all the trains (works between Tapa and Tartu), Riga-Sigulda trains and Turaida bus, beds in July and August: `stato/baltici.md` | March and May 2027 |
+| Sri Lanka: ready, waits for Daniele's yes. Tickets, trains and parks on the official pages (the sites do not open from here), beds, train Nanu Oya to Ella: `stato/sri-lanka.md` | January 2027 |
 | Azores: summer ferry times, dates of the shuttle at Lagoa do Fogo, two places that wait for a photo: `stato/azzorre.md` | March to June 2027 |
 | Slovenia without a car: online since 28 December 2026, with Daniele's yes. Open: hours of the bus from Trieste airport, three places without a photo: `stato/slovenia.md` | prices and dates of 2027 in March and April 2027 |
+| Turkish coast without a car, online since 28 December 2026: read all its bus hours again, first the official page of Muttas line 3-44. `tr-letoon` and `tr-saklikent` wait for an app correction: `stato/turchia-licia.md` | April 2027 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
 | `pl-bus-zakopane` hours (read again on 26 December 2026, now in the text) | before June 2027 |
 | Trains of Romania (orartren.ro opens with the web reader; what we wrote holds until 18 January 2027) | after 18 January 2027 |
@@ -89,7 +92,6 @@ Without a date: car hire that ends in another town, the one-way fee is missing f
 
 ## Kept decisions, do not ask again
 
-- Turkish coast without a car (online since 28 December 2026): read all its bus hours again in April 2027, first the official page of Muttas line 3-44. `tr-letoon` and `tr-saklikent` wait for an app correction (`stato/turchia-licia.md`).
 - **Daniele, 24 and 25 December 2026:** publish when all the tests pass, without waiting for an ok. Places without a good photo stay out.
 - The 11 places in Croatia and 18 in Iceland marked `visited` are confirmed by Daniele. None has a `tip`: only Daniele can write them.
 - Plitvice: the 8 km visit stays difficulty 3 and `optional`, with programme B of the park as `alternative` (23 December 2026).
