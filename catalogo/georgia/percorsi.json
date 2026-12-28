@@ -4,7 +4,7 @@
   {
    "id": "ge-ovest",
    "name": "Kutaisi, Borjomi e le grotte di Vardzia",
-   "text": "Una settimana nell'ovest verde: la città del vello d'oro, un parco nel bosco dove si beve l'acqua calda dalla fonte, un castello con la cupola d'oro e una parete di roccia piena di stanze. Due soli letti, giornate corte, e nessuno guida.",
+   "text": "Una settimana nell'ovest verde: la città del vello d'oro, un parco nel bosco dove si beve l'acqua calda dalla fonte, un castello con la cupola d'oro e una parete di roccia piena di stanze e di scale. Due soli letti, giornate corte, e nessuno guida.",
    "photo": "vardzia",
    "months": [
     1,
@@ -20,7 +20,7 @@
     11,
     12
    ],
-   "difficulty": 1,
+   "difficulty": 2,
    "wild": 2,
    "vehicle": "public",
    "airport": "KUT",
@@ -128,12 +128,16 @@
      "base": "borjomi",
      "stops": [
       {
-       "link": "ge-auto-borjomi-vardzia",
-       "at": "08:45"
+       "link": "ge-auto-borjomi-rabati",
+       "at": "08:30"
+      },
+      {
+       "link": "ge-auto-rabati-vardzia",
+       "at": "09:30"
       },
       {
        "block": "ge-vardzia",
-       "at": "10:45"
+       "at": "11:00"
       },
       {
        "link": "ge-auto-rabati-vardzia",
@@ -141,16 +145,14 @@
        "back": true
       },
       {
-       "block": "ge-rabati",
-       "at": "14:45"
+       "block": "ge-rabati"
       },
       {
        "link": "ge-auto-borjomi-rabati",
-       "at": "16:30",
        "back": true
       }
      ],
-     "plan_b": "Se la strada per Vardzia è chiusa o brutta ci si ferma al castello di Rabati, a un'ora da Borjomi, e si torna presto."
+     "plan_b": "Se la strada per Vardzia è chiusa o brutta ci si ferma al castello di Rabati, a un'ora da Borjomi, e si torna presto. Chi non vuole fare le scale resta in basso: la vista dall'altra riva, poi un caffè vicino al parcheggio."
     },
     {
      "title": "Ritorno a Kutaisi",
@@ -405,7 +407,7 @@
   {
    "id": "ge-lento",
    "name": "Tbilisi, vigne e acque di Borjomi",
-   "text": "Due settimane senza fretta: la città vecchia e i bagni caldi di Tbilisi, un paese sul balcone tra le vigne, i boschi di Borjomi, castelli e grotte, poi Kutaisi e il suo mito. Si dorme più notti nello stesso letto, nessuno guida e si torna con il treno.",
+   "text": "Due settimane senza fretta: la città vecchia e i bagni caldi di Tbilisi, un paese sul balcone tra le vigne, i boschi di Borjomi, un castello con la cupola d'oro, poi Kutaisi e il suo mito. Si dorme più notti nello stesso letto, nessuno guida e si torna con il treno.",
    "photo": "mura",
    "months": [
     1,
@@ -421,7 +423,7 @@
     11,
     12
    ],
-   "difficulty": 1,
+   "difficulty": 2,
    "wild": 2,
    "vehicle": "public",
    "airport": "TBS",
@@ -570,17 +572,21 @@
      "swappable": []
     },
     {
-     "title": "Rabati e le grotte di Vardzia",
+     "title": "Rabati e la valle del Mtkvari",
      "art": "gegrotte",
      "base": "borjomi",
      "stops": [
       {
-       "link": "ge-auto-borjomi-vardzia",
-       "at": "08:45"
+       "link": "ge-auto-borjomi-rabati",
+       "at": "08:30"
+      },
+      {
+       "link": "ge-auto-rabati-vardzia",
+       "at": "09:30"
       },
       {
        "block": "ge-vardzia",
-       "at": "10:45"
+       "at": "11:00"
       },
       {
        "link": "ge-auto-rabati-vardzia",
@@ -588,16 +594,14 @@
        "back": true
       },
       {
-       "block": "ge-rabati",
-       "at": "14:45"
+       "block": "ge-rabati"
       },
       {
        "link": "ge-auto-borjomi-rabati",
-       "at": "16:30",
        "back": true
       }
      ],
-     "plan_b": "Se la strada per Vardzia è chiusa o brutta ci si ferma al castello di Rabati, a un'ora da Borjomi, e si torna presto."
+     "plan_b": "Se la strada per Vardzia è chiusa o brutta ci si ferma al castello di Rabati, a un'ora da Borjomi, e si torna presto. Chi non vuole fare le scale resta in basso: la vista dall'altra riva, poi un caffè vicino al parcheggio."
     },
     {
      "title": "A ovest, verso Kutaisi",

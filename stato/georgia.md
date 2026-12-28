@@ -2,19 +2,23 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (28 December 2026, 23:10 UTC): ready on `claude/georgia`, not online, waits for Daniele's yes
+## State now (28 December 2026, 23:26 UTC): ready on `claude/georgia`, not online, waits for Daniele's yes
 
-20 places with a photo, 7 drafts (only the photo is missing), 12 rides, 3 trips, all without a car to drive, all year, effort 1. Price in the app for two people, without the flight:
+20 places with a photo, 7 drafts (only the photo is missing), 11 rides, 3 trips, all without a car to drive, all year. Price in the app for two people, without the flight:
 
-| Trip | Days | From - to | Per person, per day |
-|---|---|---|---|
-| `ge-ovest` Kutaisi, Borjomi e le grotte di Vardzia | 7 | KUT - KUT | 70 EUR, 75 in July and August |
-| `ge-mare` In treno fino al Mar Nero | 10 | TBS - KUT | 55 EUR, 60 in July and August |
-| `ge-lento` Tbilisi, vigne e acque di Borjomi | 14 | TBS - TBS | 65 EUR, 70 in July and August |
+| Trip | Days | Effort | From - to | Per person, per day |
+|---|---|---|---|---|
+| `ge-ovest` Kutaisi, Borjomi e le grotte di Vardzia | 7 | 2 | KUT - KUT | 70 EUR, 75 in July and August |
+| `ge-mare` In treno fino al Mar Nero | 10 | 1 | TBS - KUT | 55 EUR, 60 in July and August |
+| `ge-lento` Tbilisi, vigne e acque di Borjomi | 14 | 2 (1 without Vardzia) | TBS - TBS | 65 EUR, 70 in July and August |
 
-Answers with fewer than three proposals: 1,287 -> 944 (without a car 4,440 -> 3,484). Empty: 17 -> 16 (without a car 67 -> 65). All the tests of `LAVORO.md` plus `prova-scambi.js` pass. `prova-regole.js` cannot run here: it needs a local database.
+Answers with fewer than three proposals: 1,287 -> 1,012 (without a car 4,440 -> 3,627). Empty: 17 -> 17 (without a car 67 -> 66).
 
-**Waiting:** Svaneti (10 days): only the temperatures of Mestia are missing, twelve highs and lows from a real source. Stepantsminda (5 days): Daniele decides, because the road runs near South Ossetia. Days, places, rides, prices, sources and photos of both: `stato/georgia-da-parte.md`.
+**Vardzia (correction asked by the lead chat):** it has steep stairs and high edges, effort 2. It was optional, so `ge-ovest` said effort 1 and was offered to people who cannot see the place it is named after. Now it is a normal stop. Who asks for effort 1 does not get `ge-ovest`, and gets `ge-lento` with Rabati only: the day is written Borjomi - Rabati - Vardzia - Rabati - Borjomi so that the app takes out the extra ride too. `optional` belongs to the place, not to the trip, so it cannot be normal in one and optional in the other. The price: 68 more answers with fewer than three proposals (143 without a car), all with effort 1, and one empty answer that was filled is empty again. Effort 2 with Vardzia still optional loses nothing, but the app goes on offering the trip as effort 1.
+
+All the tests of `LAVORO.md` plus `prova-scambi.js` pass. `prova-regole.js` cannot run here: it needs a local database.
+
+**Waiting:** Svaneti (10 days): only the temperatures of Mestia are missing, twelve highs and lows from a real source. Stepantsminda (5 days): left out, the road runs near South Ossetia (the lead chat told Daniele, who did not ask for it). Days, places, rides, prices, sources and photos of both: `stato/georgia-da-parte.md`.
 
 **Uncertain, and written so in the app or here:** price of the day Borjomi - Vardzia - Rabati (the higher price from Tbilisi is used); Borjomi - Kutaisi (price written for the other direction); hours of the coach from Batumi; train hours (about 8 and 17); beds and food are averages for the whole country; holidays of 28 August and 23 November not written, no page confirms them; `before_min` of the two airports.
 

@@ -40,7 +40,7 @@ Dieci giorni nella valle più alta del Caucaso georgiano: Mestia con le sue torr
 - lamaria: Aydin Hassan, https://unsplash.com/photos/7l_1I_aqaxc
 - valle-shkhara: Tomáš Malík, https://unsplash.com/photos/DOhXyRS3_n0
 
-## Stepantsminda (5 days): Daniele decides
+## Stepantsminda (5 days): left out
 
 The road Mleta - Gudauri runs 0.5-1 km from the strip next to South Ossetia (gov.uk), about 28 km of it inside the 5 km that Canada advises to avoid.
 

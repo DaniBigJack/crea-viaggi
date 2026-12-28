@@ -544,11 +544,10 @@
    "difficulty": 2,
    "wild": 3,
    "cost_eur": 6.1,
-   "optional": true,
+   "optional": false,
    "weather": false,
-   "text": "Un monastero scavato nella parete di una montagna, nel dodicesimo secolo: centinaia di stanze, scale, cantine e una chiesa dipinta, uno sopra l'altro. Si cammina su terrazze affacciate sulla valle del Mtkvari. I monaci ci vivono ancora, in una parte chiusa alle visite.",
+   "text": "Un monastero scavato nella parete di una montagna, nel dodicesimo secolo: centinaia di stanze, scale, cantine e una chiesa dipinta, uno sopra l'altro. Si cammina su terrazze affacciate sulla valle del Mtkvari. I monaci ci vivono ancora, in una parte chiusa alle visite. Chi non sale guarda tutta la parete dallo spiazzo sull'altra riva, dove l'auto può fermarsi, e aspetta in un caffè sul fiume.",
    "car_free": false,
-   "alternative": "Chi non vuole le scale resta in basso, davanti alla parete: da lì la città di roccia si vede tutta.",
    "cost_note": "15 lari, più 2 per la navetta che evita la prima salita (2026).",
    "warning": "Dopo una frana del 2026 metà del percorso è chiusa, dopo la chiesa: si torna indietro dalla stessa parte (guida di settembre 2026). Scale ripide, bordi alti e tratti bassi: scarpe chiuse e mani libere.",
    "open": [

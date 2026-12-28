@@ -150,9 +150,11 @@
     12
    ],
    "weather": false,
-   "cost_eur": 15.9,
-   "cost_note": "Un terzo della giornata in auto Borjomi - Vardzia - Rabati. Il prezzo da Borjomi non è scritto: vale quello da Tbilisi e ritorno, più lungo, circa 100 dollari per tutta l'auto, divisi per due (2026). Dovrebbe costare meno: si chiede prima.",
-   "text": "La strada segue il fiume Mtkvari tra le montagne. L'auto con autista è la stessa per tutta la giornata: se resta tempo si chiede una sosta per una foto.",
+   "cost_eur": 11.9,
+   "cost_note": "Un quarto della giornata in auto Borjomi - Rabati - Vardzia e ritorno. Da Borjomi il prezzo non è scritto: vale quello da Tbilisi e ritorno, più lungo, circa 100 dollari per tutta l'auto, divisi per due (2026). Dovrebbe costare meno: si chiede prima, e anche quanto costa fermarsi a Rabati senza andare a Vardzia.",
+   "text": "Un'auto con autista per tutta la giornata: aspetta durante le visite e riporta a Borjomi. La strada segue il fiume Mtkvari tra le montagne. Si prenota online; d'estate aiuta anche l'ufficio del turismo di Borjomi.",
+   "book_ahead": true,
+   "warning": "D'inverno si chiede all'autista se la strada è pulita: in montagna può esserci neve o ghiaccio.",
    "sources": [
     "https://wander-lush.org/how-to-get-to-vardzia-georgia/",
     "https://wander-lush.org/day-trips-from-borjomi-georgia/"
@@ -181,44 +183,12 @@
     12
    ],
    "weather": false,
-   "cost_eur": 15.5,
-   "cost_note": "Un terzo della giornata in auto: vale il prezzo da Tbilisi e ritorno, circa 100 dollari per tutta l'auto, divisi per due (2026).",
-   "text": "La strada corre in fondo alla valle del Mtkvari. In alto, a un certo punto, si vede la fortezza di Khertvisi: si chiede all'autista una sosta per la foto.",
-   "sources": [
-    "https://wander-lush.org/how-to-get-to-vardzia-georgia/"
-   ],
-   "checked_at": "2026-12-28"
-  },
-  {
-   "id": "ge-auto-borjomi-vardzia",
-   "by": "transfer",
-   "from": "borjomi",
-   "to": "ge-vardzia",
-   "both_ways": true,
-   "hours": 1.9,
-   "months": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "weather": false,
-   "cost_eur": 15.5,
-   "cost_note": "Un terzo della giornata in auto: vale il prezzo da Tbilisi e ritorno, circa 100 dollari per tutta l'auto, divisi per due (2026). Da Borjomi il prezzo non è scritto e dovrebbe essere più basso.",
-   "text": "Un'auto con autista per tutta la giornata: aspetta durante le visite, poi continua fino a Rabati e riporta a Borjomi. Si prenota online; d'estate aiuta anche l'ufficio del turismo di Borjomi. Si parte presto: d'estate a mezzogiorno sulla parete il sole è forte.",
-   "book_ahead": true,
-   "warning": "D'inverno si chiede all'autista se la strada è pulita: in montagna può esserci neve o ghiaccio.",
+   "cost_eur": 11.6,
+   "cost_note": "Un quarto della giornata in auto: vale il prezzo da Tbilisi e ritorno, circa 100 dollari per tutta l'auto, divisi per due (2026).",
+   "text": "La strada corre in fondo alla valle del Mtkvari. In alto si vede la fortezza di Khertvisi. Poco prima delle grotte, sull'altra riva, c'è uno spiazzo con la vista più bella su tutta la parete: si chiede all'autista di fermarsi.",
    "sources": [
     "https://wander-lush.org/how-to-get-to-vardzia-georgia/",
-    "https://wander-lush.org/day-trips-from-borjomi-georgia/"
+    "https://wander-lush.org/vardzia-cave-monastery-guide/"
    ],
    "checked_at": "2026-12-28"
   },
