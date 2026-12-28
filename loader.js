@@ -92,6 +92,8 @@ window.pronta = (function apri() {
   const q = new URLSearchParams(location.search), t = q.get('t'), v = q.get('v');
   // Le chat e i social attaccano pezzi loro all'indirizzo (fbclid…): via, se no finiscono nei messaggi, nel PDF e nell'icona di chi apre il link
   const pulito = v ? '?v=' + encodeURIComponent(v) : t ? '?t=' + encodeURIComponent(t) : q.has('daniele') ? '?daniele' : q.has('privacy') ? '?privacy' : '';
+  // ?prova accende in questa pagina quello che è pronto ma ancora spento per tutti (config.js). La memoria è quella della pagina: chiusa, non resta niente
+  if (q.has('prova')) try { sessionStorage.setItem('crea-viaggi:prova', '1'); } catch (e) {}
   if (location.search !== pulito) history.replaceState(null, '', location.pathname + pulito + location.hash);
   if (t || v) document.body.classList.add('viaggio');   // solo dentro un viaggio ci sono le sezioni in basso e il pulsante SOS
   // Il codice di Google serve solo alla pagina di Daniele: nelle altre la regola in cima a index.html si stringe ai soli file del nostro sito
@@ -150,14 +152,14 @@ window.pronta = (function apri() {
     return inFila(['config.js', 'privacy.js']).catch(errore);
   }
   if (!v) {
-    return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'scambi.js', 'viaggi.js', 'dettagli.js', 'chiedi.js', 'scena.js', 'cartina.js', 'salvati.js', 'crea.js']).catch(riprova('Non riesco ad aprire la pagina'));
+    return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'componi.js', 'scambi.js', 'controlla.js', 'modifiche.js', 'viaggi.js', 'dettagli.js', 'parole.js', 'cambia.js', 'chiedi.js', 'scena.js', 'cartina.js', 'salvati.js', 'crea.js']).catch(riprova('Non riesco ad aprire la pagina'));
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
   stileLibro(); presto(['chiedi.js', ...SCHERMATE.slice(0, -1)]); presto(SCHERMATE.slice(-1), true);
   if (/^\w{22}$/.test(v)) document.head.append(Object.assign(document.createElement('link'), { rel: 'preconnect', href: 'https://firestore.googleapis.com', crossOrigin: '' }));
   return (async () => {
-    await inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'ritardo.js', 'componi.js', 'scambi.js', 'viaggi.js']);
+    await inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'voli.js', 'ritardo.js', 'componi.js', 'scambi.js', 'controlla.js', 'modifiche.js', 'viaggi.js']);
     const segreto = Database.eCodice(v), noto = segreto && Viaggi.mio(v);
     if (noto?.finito) return cancellato();
     // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cambiarlo e cancellarlo
@@ -199,7 +201,15 @@ window.pronta = (function apri() {
       // Il programma si ricompone ogni volta: può essere cambiato perché chi ha creato il viaggio ha cambiato i dettagli, o per una correzione nel catalogo. Nei due casi si dice, per tutto il giorno
       const prima = await Viaggi.leggiCopia(v), vecchio = prima?.v || (noto && Viaggi.dati(noto)), T1 = prima?.trip, T2 = dati.trip, giorni = t => JSON.stringify(t.days.map(d => [d.d, d.base, d.stops.map(s => [s.id, s.h])]));
       const cambiato = segreto && vecchio && JSON.stringify(vecchio) !== JSON.stringify(rec);
-      if (cambiato || T1?.rifatto === oggi()) T2.rifatto = oggi();
+      if (cambiato || T1?.rifatto === oggi()) {
+        T2.rifatto = oggi();
+        // Se sono cambiati i giorni («Cambia qualcosa»), le notti toccate si dicono una per una: chi viaggia insieme può aver già prenotato
+        if (cambiato && T1 && (vecchio.modifiche || '') !== (rec.modifiche || '')) {
+          const letto = (t, g) => t.days.find(d => d.d === g)?.base || '', a = b => `${Abbina.prepA(b)} ${b}`;
+          const notti = [...new Set([...T1.days, ...T2.days].map(d => d.d))].sort().flatMap(g => { const era = letto(T1, g), ora = letto(T2, g); return era === ora ? [] : [`${Componi.con('il', g)}: ${ora ? `ora si dorme ${a(ora)}${era ? `, prima ${a(era)}` : ''}` : `non si dorme più ${a(era)}`}.`]; });
+          Object.assign(T2, { giorniNuovi: true }, notti.length ? { notti: notti.map(x => x[0].toUpperCase() + x.slice(1)) } : {});
+        } else if (!cambiato && T1.giorniNuovi) Object.assign(T2, { giorniNuovi: true }, T1.notti ? { notti: T1.notti } : {});
+      }
       else if (T1) {
         // Le notti che ora sono in un altro posto si dicono una per una, e per una settimana: qualcuno può aver già prenotato
         const notti = T2.days.flatMap(d => { const era = T1.days.find(x => x.d === d.d)?.base; return era && d.base && era !== d.base ? [`${Componi.con('il', d.d)}: ora si dorme ${Abbina.prepA(d.base)} ${d.base}, prima ${Abbina.prepA(era)} ${era}.`] : []; }).map(x => x[0].toUpperCase() + x.slice(1));
@@ -207,7 +217,7 @@ window.pronta = (function apri() {
         else if (T1.cambiato) Object.assign(T2, { cambiato: T1.cambiato }, T1.notti ? { notti: T1.notti } : {});
       }
       if (T1) Viaggi.riporta(v, T1, T2, cambiato);
-      pezzi = { v: rec, D, tempi, regole: cat.regole };
+      pezzi = { v: rec, D, extra, libro, tempi, regole: cat.regole };
       Viaggi.salvaCopia(v, dati);
     } catch (e) {
       dati = await Viaggi.leggiCopia(v);

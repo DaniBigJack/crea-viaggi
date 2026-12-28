@@ -1,7 +1,7 @@
 # Writes catalogo/sommario.json (what the questions need) and sw.js (file list + version). Run it after every change, before publishing.
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $utf8 = New-Object Text.UTF8Encoding($false)
-$skipDir = '^(strumenti|documenti|viaggi|\.[^/]+)/'   # viaggi/ holds the pages for Google: not part of the app
+$skipDir = '^(strumenti|servizio|documenti|viaggi|\.[^/]+)/'   # viaggi/ holds the pages for Google: not part of the app. servizio/ runs elsewhere
 $skip = @('sw.js', 'CLAUDE.md', 'README.md', 'sitemap.xml', 'robots.txt')
 $onUse = '^(catalogo/[^/]+/|catalogo/(indice|regole)\.json$|foto/|vendor/|audio/|icons/(anteprima|icon-512|maskable)|logo\.png$|.*\.txt$)'   # not saved at install: destinations and photos are saved when they are opened, the rest is heavy, or not needed without network, or already in sommario.json
 

@@ -15,7 +15,7 @@ const mostra = html => { box.innerHTML = html; };
 const riga = d => {
   const v = V.pulito(d), n = v && nomi[v.dest + '/' + v.route], r = v?.r;
   if (!v) return `<li><b>Viaggio non leggibile</b><small>creato il ${esc(data(d.creato))}</small><div class="row"><button class="btn ghost" type="button" data-via="${esc(d.id)}">Cancella</button></div></li>`;
-  return `<li><b>${esc(n ? n.route : v.route)}</b><small>${esc(n ? n.dest : v.dest)} · giorno 1: ${esc(data(v.start + 'T12:00'))}${v.variante ? ` · altro aeroporto: ${esc(v.variante)}` : ''}</small>
+  return `<li><b>${esc(n ? n.route : v.route)}</b><small>${esc(n ? n.dest : v.dest)} · giorno 1: ${esc(data(v.start + 'T12:00'))}${v.variante ? ` · altro aeroporto: ${esc(v.variante)}` : ''}${v.modifiche ? ' · giorni cambiati' : ''}</small>
     <p class="small">${v.persone ? (v.persone === 1 ? '1 persona' : v.persone + ' persone') : 'Persone non dette'}, ${v.citta ? 'da ' + esc(A.CITTA[v.citta]) : 'città non detta'}</p>
     ${v.voli ? `<p class="small">Voli: ${[v.voli.arrivo && 'atterra ' + quando(v.voli.arrivo), v.voli.rientro && 'riparte ' + quando(v.voli.rientro)].filter(Boolean).map(esc).join(', ')}</p>` : ''}
     <p class="small">${v.flessibile ? 'Mese flessibile, ' : ''}${r.giorni} giorni, budget ${BUDGET[r.budget]}, clima ${CLIMA[r.clima]}, selvaggio ${r.selvaggio} su 5, fatica ${r.fatica} su 5</p>

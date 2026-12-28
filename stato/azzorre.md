@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## 26 December 2026: first version, ready on a branch, waiting for the owner's look
+## Online since 28 December 2026, after the owner's look (written on 26 December 2026)
 
 **19 places with photo, 11 drafts, 2 rides, 5 routes by hire car, map, driving times, 12 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (19 chapters), games.** Ids start with `az-`; the flight test is `node strumenti/prova-voli.js '^az-'`.
 

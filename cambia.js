@@ -1,0 +1,227 @@
+// «Cambia qualcosa»: il riquadro nell'anteprima di un viaggio. Si tocca che cosa si vorrebbe diverso, si vedono al massimo tre cambi, si confrontano con il viaggio di adesso e si accettano o no. Niente cambia da solo, e "Rimetti com'era" c'è sempre.
+// I cambi li trova modifiche.js, senza AI. Qui ci sono solo il riquadro e i suoi tocchi: la pagina attorno (crea.js, o giorni.js in un viaggio già creato) dà il viaggio e si ridisegna quando se ne accetta uno. Acceso in config.js (MODIFICHE).
+(function () {
+const A = window.Abbina, C = window.Componi, M = window.Modifiche, P = window.Parole;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const maiu = s => s[0].toUpperCase() + s.slice(1), elenco = L => window.Voli.elenco(L);
+
+// Lo stato di un viaggio. L: le ricette accettate, una dopo l'altra; l'ultima è il viaggio di adesso. esito: quello che si è trovato; guarda: la proposta aperta nel confronto; lato: quale programma sta sulla cartina; vedere: i posti da aggiungere; idee: quelli che l'AI ha trovato vicini alla frase, [{ b, per: le parole della frase }], basta che uno ci stia; testo: quello che si sta scrivendo; capito: che cosa se n'è capito, a parole
+const nuovo = m => ({ L: m ? [m] : [], voglie: new Set(), tieni: new Set(), vedere: new Set(), idee: [], esito: null, guarda: null, lato: 'dopo', detto: '', testo: '', capito: '' });
+const pulisci = s => Object.assign(s, { voglie: new Set(), tieni: new Set(), vedere: new Set(), idee: [], esito: null, guarda: null, lato: 'dopo', detto: '', testo: '', capito: '' });
+
+// ——— le differenze, a parole ———
+const giorni = n => n === 1 ? 'un giorno' : n + ' giorni', cinque = n => Math.round(n / 5) * 5;
+const guida = h => C.guidaTesto(h).replace('~', 'circa ').replace(/(\d+)h(\d\d)/, '$1 h $2 min').replace(/(\d+)h/, '$1 h');
+// voglie: quello che si è chiesto sta davanti, nel titolo; il resto dopo. Restituisce [titolo, resto]
+function delta(p, q, voglie = []) {
+  const g = q.m.giorni - p.m.giorni, h = q.m.guida - p.m.guida, e = p.m.costo == null || q.m.costo == null ? null : cinque(q.m.costo - p.m.costo), come = n => n > 0 ? 'in più' : 'in meno', altri = q.m.ignoti.filter(i => !p.m.ignoti.includes(i)).length;
+  const L = [[['piu', 'meno'], g ? `${giorni(Math.abs(g))} ${come(g)}` : 'gli stessi giorni'], [['guida'], Math.abs(h) >= .25 ? `${guida(Math.abs(h))} di guida ${come(h)}` : p.m.guida || q.m.guida ? 'la stessa guida' : ''],
+    [['costo'], e == null ? 'costo da calcolare' : e ? `circa ${Math.abs(e)} € ${come(e)} a testa` : 'costo quasi uguale'], [[], altri ? (altri === 1 ? 'un prezzo ancora da verificare' : altri + ' prezzi ancora da verificare') : '']].filter(x => x[1]);
+  const mia = x => x[0].some(k => voglie.includes(k)), temi = voglie.filter(k => !['piu', 'meno', 'guida', 'costo'].includes(k)).map(k => M.VOGLIE[k][0].toLowerCase());
+  return [[...L.filter(mia).map(x => x[1]), ...temi], L.filter(x => !mia(x)).map(x => x[1])];
+}
+// "il giorno 4", "i giorni 4, 5 e 6"
+const quali = L => L.length === 1 ? `il giorno ${L[0] + 1}` : `i giorni ${elenco(L.map(i => String(i + 1)))}`;
+const nomi = L => elenco(L.map(b => `«${b.name}»`));
+// I luoghi uno per riga: molti nomi hanno già una virgola o una "e" dentro. fine(b): quello che sta in fondo alla riga
+const righe = (titolo, L, classe, fine = () => '') => L.length ? `<div class="${classe}"><h5>${titolo}</h5><ul>${L.map(b => `<li><span>${esc(b.name)}</span>${fine(b)}</li>`).join('')}</ul></div>` : '';
+// Che cosa succede ai giorni: "Cambia il giorno 5", "Si toglie il giorno 3", "Al posto dei giorni 2 e 3 ce n'è uno nuovo". I numeri di quelli che c'erano sono quelli di adesso
+function toccati(p, q) {
+  return maiu(M.confronta(p.ora, q).filter(g => !g.uguale).map(({ prima: a, dopo: z }) => !a.length ? `${z.length > 1 ? 'si aggiungono' : 'si aggiunge'} ${quali(z)}` : !z.length ? `${a.length > 1 ? 'si tolgono' : 'si toglie'} ${quali(a)}`
+    : a.length === z.length ? `${a.length > 1 ? 'cambiano' : 'cambia'} ${quali(a)}` : `al posto ${quali(a).replace(/^il /, 'del ').replace(/^i /, 'dei ')} ${z.length > 1 ? `ce ne sono ${z.length} nuovi` : 'ce n\'è uno nuovo'}`).join(', '));
+}
+
+// p: { com: il percorso scritto con la sua variante, D, tempi, regole, r: le risposte con il mese, terra: la mappa, prima: il viaggio com'è scritto, ora: quello di adesso, codice(o): il link di un altro viaggio }, da prepara().
+// In un viaggio già creato (giorni.js) anche: vale(o): regge con la data e i voli scelti; fissi: il volo di ritorno è scritto, i giorni restano quanti sono; avvisi(o): che cosa tocca di prenotato; data(i): il giorno del mese; prova e orari: due frasi in più; daSalvare(s) e salva(s, bottone, no): i cambi accettati si salvano tutti insieme
+function prepara(p, s) {
+  const prova = m => { const x = m ? M.valida(p.com, p.D, p.r, p.tempi, p.regole, m) : null; return x && { ...x, m: M.misure(x) }; }, prima = prova(M.scrivi(M.diPartenza(p.com))); if (!prima) return null;
+  // Con un altro mese o un altro aeroporto un cambio può non reggere più: si torna all'ultimo che va bene, e si dice
+  const n = s.L.length; let ora = prima; while (s.L.length && !(ora = prova(s.L.at(-1)))) s.L.pop();
+  if (n > s.L.length) { pulisci(s); s.detto = s.L.length ? 'L\'ultimo cambio qui non regge più, e l\'abbiamo tolto. Gli altri restano.' : 'Il cambio che avevate scelto qui non regge più: questo è di nuovo il viaggio com\'era.'; }
+  return { ...p, prima, ora: s.L.length ? ora : prima };
+}
+const chiave = s => JSON.stringify([s.L.at(-1) || '', [...s.voglie], [...s.tieni], [...s.vedere], s.idee.map(x => x.b)]), chiesto = s => s.voglie.size || s.vedere.size || s.idee.length;
+function cerca(p, s) {
+  if (s.idee.length) return idee(p, s);
+  const vuoi = { voglie: [...s.voglie], tieni: [...s.tieni], vedere: [...s.vedere] }, x = M[s.vedere.size ? 'aggiungi' : 'cerca'](p.com, p.D, p.r, p.tempi, p.regole, p.ora.ricetta, vuoi, p.vale ? 9 : 3), proposte = buone(p, x.proposte);
+  s.esito = { di: chiave(s), ...x, proposte, data: x.proposte.length > 0 && !proposte.length, altri: proposte.length || !p.codice ? [] : M.altri(p.com, p.D, p.r, p.tempi, p.regole, p.ora, vuoi) };
+}
+
+// In un viaggio già creato valgono solo i cambi che reggono con la sua data e i suoi voli: se ne cercano di più, e restano i primi tre che vanno
+const buone = (p, L) => { if (!p.vale) return L; const si = []; for (const q of L) if (si.length < 3 && p.vale(q)) si.push(q); return si; };
+// Che cosa si può chiedere. Con il volo di ritorno già scritto, non i giorni in più o in meno
+const voglieDi = p => M.voglie(p.ora, p.D).filter(k => !(p.fissi && (k === 'piu' || k === 'meno')));
+// Con le idee dell'AI: si prova un posto alla volta, dal più vicino alla frase, e di ognuno si tiene il cambio migliore. Chi non ci sta non si nasconde: si dice il perché
+function idee(p, s) {
+  const proposte = [], no = [], visti = new Set(); let soli = false;   // soli: con i desideri insieme non si può, restano i posti
+  for (const V of s.voglie.size ? [[...s.voglie], []] : [[]]) { if (proposte.length) break; no.length = 0; soli = V.length < s.voglie.size; for (const { b, per } of s.idee) {
+    if (proposte.length > 2) break;
+    const x = M.aggiungi(p.com, p.D, p.r, p.tempi, p.regole, p.ora.ricetta, { voglie: V, tieni: [...s.tieni], vedere: [...s.vedere, b] }, p.vale ? 4 : 1), q = buone(p, x.proposte)[0];
+    if (q && !visti.has(q.ricetta)) { visti.add(q.ricetta); proposte.push({ ...q, per, idea: b }); } else if (!q) no.push(...x.proposte.length ? [{ b, che: 'data' }] : x.senza.filter(y => y.b === b)); } }
+  s.esito = { di: chiave(s), proposte, senza: no, sole: [], soli: soli && proposte.length > 0, altri: proposte.length || !p.codice ? [] : M.altri(p.com, p.D, p.r, p.tempi, p.regole, p.ora, { voglie: [...s.voglie], tieni: [...s.tieni], vedere: s.idee.slice(0, 1).map(x => x.b) }) };
+}
+
+// ——— il riquadro ———
+const tocco = (che, valore, testo, classe = 'btn ghost', altro = '') => `<button class="${classe}" type="button" data-cb="${che}" data-val="${esc(valore)}"${altro}>${testo}</button>`;
+// Quello che si è scritto diventa desideri accesi, che si vedono e si possono spegnere, e una frase che dice che cosa si è capito e che cosa no. Nessun cambio parte da qui
+function ascolta(p, s) {
+  const qui = new Set(voglieDi(p)), nomeV = k => `«${M.VOGLIE[k][0]}»`, ci = new Set(p.ora.o.days.flatMap(d => d.tappe.map(t => t.b.id))), posti = [...ci].map(id => p.D.blocks[id]), altri = Object.values(p.D.blocks).filter(b => !ci.has(b.id));
+  const x = P.capisci(s.testo, { giorni: p.ora.m.giorni, luoghi: posti, altri }), si = x.voglie.filter(k => qui.has(k)), no = x.voglie.filter(k => !qui.has(k));
+  s.voglie = new Set(si); s.tieni = new Set(x.tieni); s.vedere = new Set(x.vedere); s.idee = [];
+  s.capito = [
+    si.length || x.tieni.length || x.vedere.length ? `Abbiamo capito: ${elenco([...x.vedere.map(b => `vedere «${p.D.blocks[b].name}»`), ...si.map(nomeV), ...x.tieni.map(b => `tenere «${p.D.blocks[b].name}»`)])}. Se non è così, ${si.length || x.vedere.length ? 'toccate qui sotto per cambiare' : 'riscrivetelo'}.` : '',
+    !si.length && !x.vedere.length && x.tieni.length ? 'E che cosa vorreste diverso?' : '', x.molti && (si.includes('piu') || si.includes('meno')) ? 'Si cambia un giorno alla volta: accettato il primo, si può continuare.' : '',
+    no.length ? `Per questo viaggio non si può chiedere: ${elenco(no.map(nomeV))}.${p.fissi && no.some(k => k === 'piu' || k === 'meno') ? ' Avete scritto il volo di ritorno.' : ''}` : '', x.dubbi.length ? `Questo non l'abbiamo capito, o qui non si può ancora chiedere: ${elenco(x.dubbi.map(d => `«${d}»`))}.` : '',
+    !si.length && !x.tieni.length && !x.vedere.length ? 'Provate con parole semplici, come «guidare meno» o «più mare», o con il nome di un posto, oppure toccate qui sotto.' : ''
+  ].filter(Boolean).join(' ');
+  return x.dubbi.length || x.resta || !si.length && !x.vedere.length && !x.tieni.length && !no.length ? { capito: s.capito, certe: x.certe } : null;   // resta qualcosa da capire
+}
+// Le parole che non si capiscono da soli le legge un'AI (servizio/parole/). Partono la frase e i posti fra cui scegliere, che sono quelli pubblicati nel catalogo: niente nomi, date o codici
+async function chiediAI(p, frase) {
+  const posti = daAggiungere(p).slice(0, 60), nome = b => p.D.blocks[b].name;
+  const x = await fetch(window.PAROLE_AI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000), body: JSON.stringify({ frase, meta: p.D.name || p.D.id, desideri: voglieDi(p),
+    dentro: [...new Set(p.ora.o.days.flatMap(d => d.tappe.map(t => t.b.id)))].slice(0, 40).map(nome), posti: posti.map(b => [b.name, b.category, b.difficulty || 0, b.duration_h || 0, String(b.text || '').slice(0, 260)]) }) });
+  if (!x.ok) throw new Error('AI ' + x.status);
+  const r = await x.json(); return { ...r, posti: r.posti.filter(i => posti[i.n]).map(i => ({ b: posti[i.n].id, per: i.per })) };
+}
+// La risposta si aggiunge a quello che si era già capito da soli. x: null = l'AI non risponde, e resta la lettura semplice
+function ascoltaAI(p, s, x, { capito, certe }) {
+  if (!x) return void (s.capito = `${capito} Adesso l'intelligenza artificiale non risponde: vale quello che l'app capisce da sola.`);
+  if (x.posti.length) s.voglie = new Set([...s.voglie].filter(k => certe.includes(k)));   // trovato il posto, i desideri solo indovinati da una parola lasciano il passo
+  const qui = voglieDi(p); for (const k of x.desideri) if (qui.includes(k) && !(k === 'piu' && s.voglie.has('meno')) && !(k === 'meno' && s.voglie.has('piu'))) s.voglie.add(k);
+  s.idee = x.posti.filter(i => !s.vedere.has(i.b));
+  const L = [...[...s.vedere].map(b => `vedere «${p.D.blocks[b].name}»`), ...[...s.voglie].map(k => `«${M.VOGLIE[k][0]}»`), ...[...s.tieni].map(b => `tenere «${p.D.blocks[b].name}»`)];
+  s.capito = [L.length ? `Abbiamo capito: ${elenco(L)}.` : '', s.idee.length ? 'I posti qui sotto li ha scelti un\'intelligenza artificiale, fra quelli del nostro catalogo: può sbagliare. Gli orari e le strade li controlla l\'app.' : '',
+    x.resto.length ? `A questo qui non possiamo rispondere: ${elenco(x.resto.map(d => `«${d}»`))}.` : '', !L.length && !s.idee.length ? `${x.resto.length ? '' : 'Fra i posti che possiamo aggiungere non ce n\'è uno che somigli a quello che avete scritto. '}Provate con altre parole, o toccate qui sotto.` : ''].filter(Boolean).join(' ');
+}
+const scrivi = s => `<form class="aparole"><label for="cambia-t">Scrivetelo con parole vostre</label><div><input id="cambia-t" type="text" maxlength="${P.LUNGO}" autocomplete="off" enterkeyhint="search" placeholder="Guidare meno e vedere più mare" value="${esc(s.testo)}"><button class="btn sec" type="submit">Cerca</button></div></form>${window.PAROLE_AI ? '<p class="small mute">Quello che l\'app non capisce da sola lo legge un\'intelligenza artificiale: non scriveteci nomi o dati personali.</p>' : ''}${s.capito ? `<p class="nota capito" role="status" tabindex="-1">${esc(s.capito)}</p>` : ''}`;
+function chips(p, s) {
+  const L = voglieDi(p);
+  return `${p.fissi ? '<p class="small mute">Il volo di ritorno è scritto, quindi i giorni restano quanti sono.</p>' : ''}<div class="chips wrap" role="group" aria-label="Che cosa vorreste">${L.map(k => tocco('voglia', k, esc(M.VOGLIE[k][0]), '', ` aria-pressed="${s.voglie.has(k)}"`)).join('')}</div>${posti(p, s)}`;
+}
+// I posti che nel viaggio non ci sono, i più vicini a dove si dorme per primi
+function daAggiungere(p) {
+  const n = new Map(p.tempi.points.map((x, i) => [x, i])), letti = [...new Set(p.ora.route.days.map(d => d.base).filter(Boolean))], quanto = b => Math.min(...letti.map(l => p.tempi.min[n.get(l)]?.[n.get(b.id)] ?? 9999));
+  return M.chiedibili(p.ora, p.D, p.r).map(b => [b, quanto(b)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+}
+// Chi non ne conosce i nomi li sceglie da qui
+function posti(p, s) {
+  const L = daAggiungere(p).filter(b => !s.vedere.has(b.id)); if (!L.length || s.vedere.size > 2) return '';
+  return `<details class="posti"${s.aperti ? ' open' : ''}><summary>Aggiungi un posto<small>${L.length === 1 ? 'Uno che nel viaggio non c\'è' : L.length + ' che nel viaggio non ci sono'}</small></summary><p class="small mute">Per primi quelli più vicini a dove dormite.</p><div class="chips wrap">${L.map(b => tocco('vedere', b.id, esc(b.name), '')).join('')}</div></details>`;
+}
+// Dove si dorme di più e dove di meno: "Una notte in più a Flåm, una in meno a Bergen"
+function notti(p, q) {
+  const N = x => { const m = new Map(); for (const d of x.route.days) if (d.base) m.set(d.base, (m.get(d.base) || 0) + 1); return m; }, a = N(p.ora), z = N(q), D = [...new Set([...z.keys(), ...a.keys()])].map(b => [b, (z.get(b) || 0) - (a.get(b) || 0)]).filter(x => x[1]);
+  const quante = n => n === 1 ? 'una notte' : n + ' notti', dove = b => `${A.prepA(p.D.bases[b].name)} ${p.D.bases[b].name}`;
+  return maiu(elenco(D.sort((x, y) => y[1] - x[1]).map(([b, n]) => `${quante(Math.abs(n))} ${n > 0 ? 'in più' : 'in meno'} ${dove(b)}`)));
+}
+function proposta(p, s, q, i) {
+  const letti = x => x.route.days.map(d => d.base).filter((b, i, L) => b !== L[i - 1]).join(), { via, nuovi } = M.differenze(p.ora, q), [titolo, resto] = delta(p.ora, q, [...s.voglie]);
+  const con = [...s.vedere, ...(q.idea ? [q.idea] : [])].map(b => p.D.blocks[b]).filter(b => q.route.days.some(d => d.stops.some(t => t.block === b.id)));
+  return `<li class="cambio"><h4>${esc(maiu(elenco([...(con.length ? ['con ' + nomi(con)] : []), ...titolo])))}<small>${esc(maiu(resto.join(' · ')))}</small></h4>${q.per ? `<p class="small">Avete scritto: «${esc(q.per)}».</p>` : ''}
+    ${righe('Arriva', nuovi, 'arriva')}${righe('Se ne va', via, 'va', b => s.tieni.size < 4 ? tocco('tieni', b.id, 'Tienilo', 'btn ghost', ` aria-label="${esc(`Tieni «${b.name}»`)}"`) : '')}
+    ${letti(q) !== letti(p.ora) ? `<p class="small"><b>Si dorme altrove:</b> ${esc(notti(p, q).replace(/^./, c => c.toLowerCase()) || 'le stesse notti, in un altro ordine')}.</p>` : ''}<p class="small mute">${esc(toccati(p, q))}. Il resto non si tocca.</p>
+    ${tocco('guarda', i, 'Confronta i giorni', 'btn sec wide')}</li>`;
+}
+// I posti che non ci stanno, ognuno con il suo perché
+function senza(p, s) {
+  const gia = con => `nel viaggio c'è già «${p.D.blocks[con].name}», che è lo stesso posto`, letto = ore => Number.isFinite(ore) ? `a circa ${guida(ore).replace(/^circa /, '')} di strada` : 'lontano', PERCHE = {
+    mese: () => 'nel mese che avete scelto non si visita', mezzo: () => 'serve un fuoristrada, e questo viaggio non ce l\'ha', senzaauto: () => 'non sappiamo come ci si arriva senza auto', corse: () => 'non abbiamo trovato corse, con un orario che conosciamo, che ci arrivino in tempo', isola: () => 'in auto non ci si arriva: c\'è di mezzo il mare, o una strada che non conosciamo', strada: () => 'si passerebbe più tempo in viaggio che a vedere qualcosa',
+    data: () => 'con la data o i voli di questo viaggio non va bene', lontano: ore => `è ${letto(ore)} dal posto più vicino dove dormite: è troppo, anche dormendo più vicino`, fatica: () => 'è più faticoso di quello che avete chiesto', tempo: () => 'non c\'è un giorno in cui ci stia senza orari impossibili'
+  };
+  return s.esito.senza.map(({ b, che, ore, con }) => esc(`«${p.D.blocks[b].name}» non ci sta: ${con ? gia(con) : PERCHE[che](ore)}.`)).join(' ');
+}
+// Perché non c'è niente, e che cosa si può fare
+function niente(p, s) {
+  const nome = k => `«${M.VOGLIE[k][0]}»`, W = [...s.voglie], { sole, altri } = s.esito;
+  const perche = s.esito.data ? 'Un cambio ci sarebbe, ma non va bene con la data o i voli di questo viaggio.' : s.idee.length ? s.esito.senza.length ? senza(p, s) : 'Questi posti, insieme al resto che avete chiesto, non ci stanno.' : s.vedere.size ? s.esito.senza.length ? senza(p, s) : `Insieme non si può: ${esc(nomi([...s.vedere].map(b => p.D.blocks[b])))} da ${s.vedere.size > 1 ? 'soli ci stanno' : 'solo ci sta'}, ma non con ${esc(elenco(W.map(nome)))}.` : s.tieni.size ? `Tenendo ${esc(nomi([...s.tieni].map(b => p.D.blocks[b])))} non c'è un cambio che regga.`
+    : W.length > 1 ? `Insieme non si può: nessun cambio dà ${esc(elenco(W.map(nome)))} senza rovinare il resto.${sole.length ? ` Da ${sole.length === 1 ? 'sola' : 'sole'} si può: ${esc(elenco(sole.map(nome)))}.` : ''}`
+    : `Usiamo solo giornate già controllate, e nessuna di quelle che abbiamo qui dà ${esc(nome(W[0]))} senza un tragitto troppo lungo, un posto chiuso o un giorno che non torna.`;
+  return `<p>${perche}</p>${altri.length ? `<p class="small">Ma un altro viaggio, già pronto, è più vicino a quello che volete:</p><ul class="altri">${altri.map(x => `<li><a class="btn sec wide" href="${esc(p.codice(x))}">${esc(x.route.name)}</a><small>${esc(maiu(delta(p.ora, x)[1].join(' · ')))}</small></li>`).join('')}</ul>` : ''}`;
+}
+function trovati(p, s) {
+  if (!chiesto(s)) return '';
+  const fermi = (s.vedere.size ? `<p class="small">Da vedere: ${[...s.vedere].map(b => tocco('nonvedere', b, `${esc(p.D.blocks[b].name)} <span aria-hidden="true">✕</span>`, 'fermo', ` aria-label="${esc('Non serve ' + p.D.blocks[b].name)}"`)).join(' ')}</p>` : '') + (s.idee.length ? `<p class="small">Vicini a quello che avete scritto: ${s.idee.map(({ b }) => tocco('nonidea', b, `${esc(p.D.blocks[b].name)} <span aria-hidden="true">✕</span>`, 'fermo', ` aria-label="${esc('Non serve ' + p.D.blocks[b].name)}"`)).join(' ')}</p>` : '') + (s.tieni.size ? `<p class="small">Restano: ${[...s.tieni].map(b => tocco('lascia', b, `${esc(p.D.blocks[b].name)} <span aria-hidden="true">✕</span>`, 'fermo', ` aria-label="${esc('Non serve tenere ' + p.D.blocks[b].name)}"`)).join(' ')}</p>` : '');
+  if (s.esito?.di !== chiave(s)) return `${fermi}<p class="mute" role="status">Cerco i cambi che reggono…</p>`;
+  const n = s.esito.proposte.length;
+  return `${fermi}<p class="quanti" role="status">${n ? n === 1 ? 'Un cambio possibile. Niente cambia finché non accettate.' : `${n} cambi possibili. Niente cambia finché non accettate.` : 'Nessun cambio possibile.'}</p>${s.esito.soli ? `<p class="small">Insieme a ${esc(elenco([...s.voglie].map(k => `«${M.VOGLIE[k][0]}»`)))} non si può: qui c'è solo il posto in più.</p>` : ''}${n ? `${s.esito.senza?.length ? `<p class="small">${senza(p, s)}</p>` : ''}<ul class="cambi-l">${s.esito.proposte.map((q, i) => proposta(p, s, q, i)).join('')}</ul>` : niente(p, s)}`;
+}
+
+// ——— il confronto: adesso e con il cambio ———
+const G = (p, x) => C.guida(x.o.days, x.route, p.D, p.tempi, p.regole.limits.local_min);
+function giorno(p, x, i, tutto) {
+  const d = x.o.days[i], h = G(p, x)[i].h, base = d.base && p.D.bases[d.base].name;
+  const voce = t => t.l ? `<li>${tutto && t.at ? `<span class="ora">${esc(t.at)}</span> ` : ''}${esc(A.nomePassaggio(p.D, t))}${tutto ? ` <small>${esc(t.l.cost_eur == null ? 'prezzo da verificare' : t.l.cost_eur ? '~' + C.euro(t.l.cost_eur) : 'gratis')}</small>` : ''}</li>` : `<li>${tutto && t.at ? `<span class="ora">${esc(t.at)}</span> ` : ''}${esc(t.b.name)}${tutto ? ` <small>${esc([t.b.optional && 'facoltativa', t.b.cost_eur == null ? 'prezzo da verificare' : t.b.cost_eur ? '~' + C.euro(t.b.cost_eur) : 'gratis'].filter(Boolean).join(' · '))}</small>` : ''}</li>`;
+  return `<div class="g"><b>Giorno ${i + 1}${p.data ? `, ${p.data(i)}` : ''}: ${esc(d.title)}</b>${d.programma.length ? `<ul>${d.programma.map(voce).join('')}</ul>` : ''}<small>${esc([h && maiu(guida(h)) + ' di guida', base && `notte ${A.prepA(base)} ${base}`].filter(Boolean).join(' · '))}</small>${tutto && d.nuova ? '<p class="small avv"><b>Giornata nuova:</b> gli orari li ha calcolati l\'app, con la strada e gli orari di apertura del catalogo.' + (d.programma.some(t => t.l) ? ' L\'ora delle corse va ricontrollata prima di partire.' : '') + ' Nessuno l\'ha ancora provata così.</p>' : ''}${tutto && d.over_limit ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.over_limit)}</p>` : ''}${tutto && d.plan_b ? `<p class="small"><b>Piano B:</b> ${esc(d.plan_b)}</p>` : ''}</div>`;
+}
+function confronto(p, s) {
+  const q = s.esito.proposte[s.guarda], a = p.ora, x = s.lato === 'prima' ? a : q, euro = m => m.costo == null ? 'da calcolare' : '~' + C.euro(cinque(m.costo)), n = m => m.giorni + ' giorni';
+  const fatti = [['Durata', n(a.m), n(q.m)], ...(a.m.guida || q.m.guida ? [['Guida in tutto', guida(a.m.guida) || 'nessuna', guida(q.m.guida) || 'nessuna']] : []), ['Costo a testa', euro(a.m), euro(q.m)], ['Luoghi', a.m.luoghi, q.m.luoghi]];
+  const fila = L => L.length > 1 ? `${L[0] + 1}–${L.at(-1) + 1}` : String(L[0] + 1);
+  const giornate = M.confronta(a, q).map(g => g.uguale
+    ? `<p class="uguali">${g.prima.length > 1 ? 'Giorni' : 'Giorno'} ${fila(g.prima)}: ${g.prima.length > 1 ? 'restano uguali' : 'resta uguale'}${g.prima[0] === g.dopo[0] ? '' : g.dopo.length > 1 ? `, diventano i giorni ${fila(g.dopo)}` : `, diventa il giorno ${fila(g.dopo)}`}.</p>`
+    : `<div class="coppia">${g.prima.length ? `<div class="era"><h4>${g.dopo.length ? 'Adesso' : 'Si toglie'}</h4>${g.prima.map(i => giorno(p, a, i)).join('')}</div>` : ''}${g.dopo.length ? `<div class="sara"><h4>${g.prima.length ? 'Con il cambio' : 'Si aggiunge'}</h4>${g.dopo.map(i => giorno(p, q, i, true)).join('')}</div>` : ''}</div>`).join('');
+  const auto = A.giorniAuto(q.route) && q.m.costo != null && JSON.stringify(a.route.car_extra) !== JSON.stringify(q.route.car_extra);
+  return `<h3 id="cambia-c" tabindex="-1">Prima e dopo</h3><table class="cfr"><thead><tr><td></td><th scope="col">Adesso</th><th scope="col">Con il cambio</th></tr></thead><tbody>${fatti.map(([k, u, d]) => `<tr><th scope="row">${k}</th><td>${esc(u)}</td><td${u === d ? '' : ' class="altro"'}>${esc(d)}</td></tr>`).join('')}</tbody></table>
+    <p class="small mute">${a.m.costo == null && q.m.costo == null ? 'Il costo di questo viaggio non è ancora calcolato.' : `Il costo è senza il volo, viaggiando in ${p.regole.matching.costs.people === 2 ? 'due' : p.regole.matching.costs.people}${q.m.ignoti.length ? ', e senza quello che non ha ancora un prezzo' : ''}.${auto ? ' Pedaggi e parcheggi sono una stima, presa dal viaggio più caro fra quelli da cui vengono i giorni.' : ''}`}</p>
+    ${p.terra ? `<div class="chips lati" role="group" aria-label="Quale programma sulla cartina">${[['prima', 'Adesso'], ['dopo', 'Con il cambio']].map(([k, t]) => tocco('lato', k, t, '', ` aria-pressed="${s.lato === k}"`)).join('')}</div><div class="hero vmap" role="img" aria-label="${esc(`Cartina: si dorme ${[...new Set(x.o.days.map(d => d.base && p.D.bases[d.base].name).filter(Boolean))].map(b => `${A.prepA(b)} ${b}`).join(', ')}`)}">${Cartina(C.sullaMappa(x.o.days, x.route, p.D, G(p, x)), p.terra).svg(null, 'hero', 300)}</div>` : ''}
+    <div class="giornate">${giornate}</div>
+    ${p.orari ? `<p class="small mute">${esc(p.orari)}</p>` : ''}${avvisa(p, q)}<div class="scelta">${tocco('accetta', s.guarda, 'Accetta il cambio', 'btn wide')}${tocco('chiudi', '', 'No, grazie', 'btn ghost wide')}</div>`;
+}
+
+// Quello che il cambio tocca di già prenotato, prima di accettarlo e prima di salvarlo
+const avvisa = (p, x) => { const L = p.avvisi?.(x) || []; return L.length ? `<div class="box guaio prenotati"><b>Prima controllate</b><ul class="small">${L.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''; };
+const daSalvare = (p, s) => p.daSalvare?.(s) ? `<div class="box creatore dasalvare"><b>Non ancora salvato</b><p class="small">Per ora il viaggio nuovo lo vedete solo qui. Salvandolo, chi ha il link vede i giorni nuovi. Note, spese e alloggi salvati restano.</p>${avvisa(p, p.ora)}${tocco('salva', '', 'Salva per tutti', 'btn wide')}<p class="small" role="status" data-no></p></div>` : '';
+
+function html(p, s) {
+  const fatto = s.L.length, { via, nuovi } = fatto ? M.differenze(p.prima, p.ora) : {};
+  return `<section class="box cambia" aria-labelledby="cambia"><h2 id="cambia" tabindex="-1">${fatto ? 'L\'avete cambiato voi' : 'Cambia qualcosa'}</h2>${p.prova ? `<p class="small mute">${esc(p.prova)}</p>` : ''}${s.detto ? `<p class="nota" role="status">${esc(s.detto)}</p>` : ''}${s.guarda != null && s.esito?.proposte[s.guarda] ? confronto(p, s) : `${daSalvare(p, s)}${fatto
+    ? `<p>Rispetto a «${esc(p.com.name)}»: ${esc(delta(p.prima, p.ora)[1].join(', '))}.</p>${righe('In più', nuovi, 'arriva')}${righe('Non c\'è più', via, 'va')}
+      <div class="row">${tocco('era', '', 'Rimetti com\'era', 'btn sec')}${fatto > 1 ? tocco('ultimo', '', 'Togli l\'ultimo cambio') : ''}</div><h3>Volete cambiare altro?</h3>`
+    : '<p class="small">Che cosa vorreste diverso? Vi facciamo vedere come cambierebbe il viaggio.</p>'}${scrivi(s)}${s.capito ? trovati(p, s) : ''}<p class="small oppure">Oppure toccate, anche più di uno:</p>${chips(p, s)}${s.capito ? '' : trovati(p, s)}`}</section>`;   // a chi scrive la risposta va subito sotto; a chi tocca, sotto quello che ha toccato
+}
+
+// ——— i tocchi ———
+// el: dove sta il riquadro. cambiato(): si è accettato o tolto un cambio, e la pagina attorno va rifatta
+function attiva(el, p, s, cambiato) {
+  const disegna = (fuoco, su) => {
+    el.innerHTML = html(p, s);
+    const x = fuoco && el.querySelector(fuoco); if (!x) return;
+    x.focus({ preventScroll: true }); const { top, bottom } = x.getBoundingClientRect(); if (!su && (top < 0 || bottom > innerHeight)) x.scrollIntoView({ block: 'center' });
+    if (su) x.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  };
+  // Prima si vede il tocco, poi si cerca: su un telefono lento può volerci un attimo
+  const trova = fuoco => { s.guarda = null; s.detto = ''; disegna(fuoco); if (!chiesto(s)) return; const di = chiave(s); setTimeout(() => { if (di !== chiave(s) || !el.isConnected) return; cerca(p, s); disegna(fuoco); }, 30); };
+  const sel = (che, v) => `[data-cb="${che}"][data-val="${v}"]`, contrari = { piu: 'meno', meno: 'piu' };
+  el.oninput = e => { if (e.target.id === 'cambia-t') s.testo = e.target.value; };
+  el.onsubmit = e => {
+    e.preventDefault(); if (!s.testo.trim()) return el.querySelector('#cambia-t').focus();
+    document.activeElement?.blur(); const resta = ascolta(p, s);   // la tastiera del telefono si chiude, se no copre le proposte
+    if (!window.PAROLE_AI || !resta) return trova('.capito');
+    const di = s.domanda = {}; s.capito = 'Un momento: lo facciamo leggere all\'intelligenza artificiale…'; const prima = { voglie: s.voglie, vedere: s.vedere, tieni: s.tieni }; Object.assign(s, { voglie: new Set(), vedere: new Set(), tieni: new Set(), esito: null, guarda: null, detto: '' }); disegna('.capito');
+    chiediAI(p, s.testo).catch(e => (console.warn(e), null)).then(x => { if (s.domanda !== di) return; Object.assign(s, prima, { domanda: null }); ascoltaAI(p, s, x, resta); if (el.isConnected) trova('.capito'); });
+  };
+  el.onclick = e => {
+    const b = e.target.closest('[data-cb]'); if (!b) return;
+    const che = b.dataset.cb, v = b.dataset.val; if (s.domanda) { s.domanda = null; s.capito = ''; }   // chi tocca altro non aspetta più la risposta
+    if (che === 'voglia') { s.capito = ''; if (!s.voglie.delete(v)) { s.voglie.add(v); s.voglie.delete(contrari[v]); } if (!chiesto(s)) s.tieni.clear(); trova(sel(che, v)); }
+    else if (che === 'vedere') { s.capito = ''; s.vedere.add(v); s.aperti = false; trova(sel('nonvedere', v)); }
+    else if (che === 'nonidea') { s.capito = ''; s.idee = s.idee.filter(x => x.b !== v); trova('#cambia'); }
+    else if (che === 'nonvedere') { s.capito = ''; s.vedere.delete(v); trova('#cambia'); }
+    else if (che === 'tieni') { s.capito = ''; s.tieni.add(v); trova(sel('lascia', v)); }
+    else if (che === 'lascia') { s.capito = ''; s.tieni.delete(v); trova('#cambia'); }
+    else if (che === 'guarda') { s.guarda = Number(v); s.lato = 'dopo'; disegna('#cambia-c', true); }
+    else if (che === 'lato') { s.lato = v; disegna(sel(che, v)); }
+    else if (che === 'chiudi') { const i = s.guarda; s.guarda = null; disegna(sel('guarda', i)); el.querySelector(sel('guarda', i))?.scrollIntoView({ block: 'center' }); }
+    else if (che === 'accetta') { const { ricetta } = s.esito.proposte[Number(v)]; pulisci(s).L.push(ricetta); s.detto = p.salva ? '' : 'Fatto: qui sotto i giorni sono già quelli nuovi.'; cambiato(); }
+    else if (che === 'salva') p.salva(s, b, t => { const n = el.querySelector('[data-no]'); if (n) n.textContent = t; });
+    else if (che === 'ultimo') { pulisci(s).L.pop(); s.detto = 'Tolto l\'ultimo cambio.'; cambiato(); }
+    else if (che === 'era') { pulisci(s).L = []; s.detto = 'Questo è di nuovo il viaggio com\'era.'; cambiato(); }
+  };
+  disegna();
+}
+
+window.Cambia = { nuovo, prepara, attiva };
+// Con ?prova lo dice il titolo in cima, dalla prima pagina: chi ha ancora sul telefono la versione di prima, alla prima apertura si aggiorna soltanto, e senza un segno non capisce che il link va aperto di nuovo
+if (window.IN_PROVA && !window.TRIP) document.getElementById('ttl').textContent = 'Prova accesa';
+})();

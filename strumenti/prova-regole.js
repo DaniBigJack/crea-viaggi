@@ -33,6 +33,20 @@ const s = stringValue => ({ stringValue }), n = x => ({ integerValue: String(x) 
   const storte = ['', 'x', 'g2-a-b~g3-c-d~g4-e-f', 'g2-<b>', 'g2-' + 'a'.repeat(300), 5], esiti = [];
   for (const x of storte) esiti.push(await esito(D.crea(B.codice(), k, { ...v, scambi: x })));
   prova('  scritte male, il database le rifiuta', esiti.every(x => x !== 'ok'), esiti);
+  // I giorni cambiati prima di creare il viaggio («Cambia qualcosa», modifiche.js)
+  const idm = B.codice(), modifiche = 'g1-2~hr-altro-viaggio--da-spalato--g3-4~g5--no--hr-un-luogo--si--hr-altro--0930~g6-8';
+  prova('con i giorni cambiati («Cambia qualcosa») si crea e si rilegge', await esito(D.crea(idm, k, { ...v, modifiche })) === 'ok' && (await D.prendi(idm)).modifiche === modifiche);
+  prova('  e chi l\'ha creato cambia ancora i dettagli, ma i giorni restano quelli', await esito(D.aggiorna(idm, k, { ...v, persone: 2 })) === 'ok' && (await D.prendi(idm)).modifiche === modifiche);
+  const lunga = 'g1' + '~g2'.repeat(99), brutte = ['', 'x', 'g1~', 'a--b--c--g1', 'g1-2-3', 'g1--<b>', 'g123', 'G1', 'g1 ciao', lunga + '~g3', 5], esitiM = [];
+  // I giorni si cambiano anche dopo (giorni.js): solo quelli, e solo con la chiave
+  const nuovi1 = 'g1-3~g5-8', letto1 = await D.prendi(idm), diversi = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(c => !require('util').isDeepStrictEqual(a[c], b[c]));   // l'ordine dei campi lo decide il database
+  prova('  dopo, con la chiave si cambiano solo i giorni, e il resto resta', await esito(D.aggiorna(idm, k, { modifiche: nuovi1 }, ['modifiche'])) === 'ok' && (x => x.modifiche === nuovi1 && diversi(x, letto1).join() === 'modifiche')(await D.prendi(idm)), diversi(await D.prendi(idm), letto1).map(c => [c, letto1[c]]));
+  prova('  con una chiave sbagliata no, né scritti male, né dove ci sono le tappe cambiate', await esito(D.aggiorna(idm, B.codice(), { modifiche }, ['modifiche'])) === 'PERMISSION_DENIED' && await esito(D.aggiorna(idm, k, { modifiche: 'Ciao!' }, ['modifiche'])) === 'PERMISSION_DENIED' && await esito(D.aggiorna(ids, k, { modifiche }, ['modifiche'])) === 'PERMISSION_DENIED' && (await D.prendi(idm)).modifiche === nuovi1);
+  prova('  si rimette il viaggio com\'era, e si cambia di nuovo', await esito(D.aggiorna(idm, k, {}, ['modifiche'])) === 'ok' && !('modifiche' in await D.prendi(idm)) && await esito(D.aggiorna(idm, k, { modifiche }, ['modifiche'])) === 'ok' && (await D.prendi(idm)).modifiche === modifiche);
+  prova('  il percorso e le risposte no, neanche insieme ai giorni', await esito(D.aggiorna(idm, k, { modifiche: nuovi1, route: 'altro' }, ['modifiche', 'route'])) === 'PERMISSION_DENIED' && await esito(D.aggiorna(idm, k, { modifiche: nuovi1, r: { ...v.r, mese: 1 } }, ['modifiche', 'r'])) === 'PERMISSION_DENIED');
+  for (const x of brutte) esitiM.push(await esito(D.crea(B.codice(), k, { ...v, modifiche: x })));
+  prova('  scritti male il database li rifiuta, e al massimo sono 300 lettere', esitiM.every(x => x !== 'ok') && await esito(D.crea(B.codice(), k, { ...v, modifiche: lunga })) === 'ok', esitiM);
+  prova('  insieme alle tappe cambiate no: parlerebbero di altri giorni', await esito(D.crea(B.codice(), k, { ...v, modifiche, scambi })) !== 'ok');
 
   // Nessuno elenca
   const estraneo = gettone('estraneo');

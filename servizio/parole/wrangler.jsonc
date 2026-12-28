@@ -1,0 +1,11 @@
+// Come Cloudflare pubblica questo servizio da solo, quando worker.js cambia su main (LEGGIMI.md). Il nome è quello del Worker nella console: se è diverso, la pubblicazione fallisce
+{
+  "name": "crea-viaggi",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  "workers_dev": true,
+  "preview_urls": false,
+  // Niente registro: le frasi delle persone non si conservano, nemmeno per sbaglio
+  "observability": { "enabled": false }
+}

@@ -758,12 +758,12 @@ const festaHTML = (d, oggi) => [d.festa, d.vigilia].filter(Boolean).map(f => {
 }).join('');
 
 // ——— PROGRAMMA: copertina, mappa, giorni ———
-const openDays = new Set();
+const openDays = new Set(), nottiHTML = () => `<p class="small">Se avete già prenotato, guardate queste notti:</p><ul class="small">${T.notti.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 function renderProg() {
   const el = $('#v-programma'), pic = SC.find(x => x.k === T.copertina) || SC[0], notti = DAYS.filter(d => d.base || d.notte).length, ph = phase();
   const opts = DAYS.flatMap((d, i) => d.stops.filter(s => s.opt).map(s => ({ ...s, i }))), LAB = { si: 'sì', forse: 'forse', no: 'no' };
   const fatti = `<div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>`;
-  const novita = `${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p></div>` : T.cambiato >= (T.notti ? iso(new Date(Date.now() - 7 * 864e5)) : iso(new Date())) ? `<div class="box creatore" id="cambiato"><b>Il programma è cambiato</b><p class="small">Dall'ultima volta che lo avete aperto abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>${T.notti ? `<p class="small">Se avete già prenotato, guardate queste notti:</p><ul class="small">${T.notti.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}${T.rivedere ? `<div class="box guaio" id="rivedere"><b>Da rivedere</b><p class="small">Da quando questo viaggio è stato creato abbiamo corretto il catalogo, e qualcosa non va più bene:</p><ul class="small">${T.rivedere.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${casaRivedi()}${noteRivedi()}`;
+  const novita = `${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : T.giorniNuovi ? 'Chi l\'ha creato ha cambiato alcuni giorni del programma.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p>${T.giorniNuovi && T.notti ? nottiHTML() : ''}</div>` : T.cambiato >= (T.notti ? iso(new Date(Date.now() - 7 * 864e5)) : iso(new Date())) ? `<div class="box creatore" id="cambiato"><b>Il programma è cambiato</b><p class="small">Dall'ultima volta che lo avete aperto abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>${T.notti ? nottiHTML() : ''}</div>` : ''}${T.rivedere ? `<div class="box guaio" id="rivedere"><b>Da rivedere</b><p class="small">Da quando questo viaggio è stato creato abbiamo corretto il catalogo, e qualcosa non va più bene:</p><ul class="small">${T.rivedere.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${casaRivedi()}${noteRivedi()}`;
   const viaggio = `<p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.chi ? `<p class="mute">${esc(T.chi)}.</p>` : ''}${T.testo ? `<p>${esc(T.testo)}</p>` : ''}${T.conosciuti ? `<p class="small mute">${esc(T.conosciuti)}</p>` : ''}
   <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero', Math.min(innerWidth - 32, 380))}</a></div>
   ${T.nota && ph !== 'post' ? `<p class="nota">${esc(T.nota)}</p>` : ''}
@@ -779,7 +779,7 @@ function renderProg() {
   ${fatti}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   <div class="colonne"><div>${amicoHTML()}${novita}${contoHTML(ph)}
-  ${salvaLinkHTML()}${viaggio}</div><div>${giorni}</div></div>`) + `
+  ${salvaLinkHTML()}${viaggio}</div><div>${giorni}${giorniHTML(' wide')}</div></div>`) + `
   <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
 }
 
@@ -1227,15 +1227,27 @@ const segreto = () => T.creato && Database.eCodice(T.id), chiave = () => segreto
 function linkHTML() {
   const via = '<button class="btn sec" type="button" data-act="togli">Togli da questo telefono</button>';
   if (!segreto()) return `<p class="small mute">Il link del viaggio contiene solo il percorso, la data e le tue sei risposte. Chi lo riceve può aprire il viaggio.</p>${via}`;
-  return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso, la data, le risposte, in quanti siete, da dove partite e gli orari dei voli, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p>${chiave()
-    ? `<div class="box creatore"><b>Hai creato tu questo viaggio</b><p class="small">Puoi ${window.CAMBIA ? 'cambiarne i dettagli e ' : ''}cancellarlo per tutti, da questo telefono o con il tuo link personale. Salva il link in un posto sicuro e non mandarlo agli altri.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button>${cambiaHTML('Cambia i dettagli')}<button class="btn sec" type="button" data-act="cancella">Cancella per tutti</button></div></div>` : ''}${via}`;
+  return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso${VIAGGIO.pezzi?.v.modifiche ? ' con i giorni che avete cambiato' : ''}, la data, le risposte, in quanti siete, da dove partite e gli orari dei voli, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p>${chiave()
+    ? `<div class="box creatore"><b>Hai creato tu questo viaggio</b><p class="small">Puoi ${window.CAMBIA ? 'cambiarne i dettagli e ' : ''}cancellarlo per tutti, da questo telefono o con il tuo link personale. Salva il link in un posto sicuro e non mandarlo agli altri.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button>${cambiaHTML('Cambia i dettagli')}${giorniHTML('')}<button class="btn sec" type="button" data-act="cancella">Cancella per tutti</button></div></div>` : ''}${via}`;
 }
 // Chi ha creato il viaggio ne cambia i dettagli finché non è finito. Serve il catalogo (pezzi, da loader.js) e si salva solo con la rete
 const siCambia = () => window.CAMBIA && chiave() && VIAGGIO.pezzi && today() <= T.end;
 const cambiaHTML = testo => siCambia() ? `<button class="btn sec" type="button" data-act="dettagli">${testo}</button>` : '';
+// I giorni si cambiano prima di partire, con lo stesso riquadro dell'anteprima (giorni.js, cambia.js)
+const siCambianoGiorni = () => window.CAMBIA_CREATI && siCambia() && phase() === 'pre' && !VIAGGIO.pezzi.v.scambi;
+const giorniHTML = classe => siCambianoGiorni() ? `<button class="btn sec${classe}" type="button" data-act="giorni">Cambia i giorni</button>` : '';
+async function giorniSheet() {
+  try { for (const [f, c] of [['parole.js', 'Parole'], ['cambia.js', 'Cambia'], ['giorni.js', 'Giorni']]) if (!window[c]) await script(f); } catch (e) { return toast('Non riesco ad aprire questa parte: controlla la connessione e riprova'); }
+  Giorni.apri({ id: T.id, T, pezzi: VIAGGIO.pezzi, terra: M, sheet, toast, prova: window.IN_PROVA, salvati: () => Store.all('alloggi'), async salva(ricetta) {
+    const n = Viaggi.pulito(Giorni.con(VIAGGIO.pezzi.v, ricetta)); if ((n?.modifiche || '') !== ricetta) throw new Error('ricetta non valida: ' + ricetta);
+    await Database.aggiorna(T.id, chiave(), n, ['modifiche']); riapri(n);
+  } });
+}
+// Salvato: si riapre da Programma, lì c'è scritto che cosa è cambiato
+const riapri = n => { Viaggi.ricorda(T.id, T.titolo, { v: n }); history.replaceState(null, '', location.pathname + location.search + '#programma'); location.reload(); };
 async function dettagliSheet() {
   try { if (!window.Dettagli) await script('dettagli.js'); } catch (e) { return toast('Non riesco ad aprire il modulo: controlla la connessione e riprova'); }
-  const { v, D, tempi, regole } = VIAGGIO.pezzi, com = Abbina.variante(D.routes.find(x => x.id === v.route), D, v.variante), route = v.scambi ? Scambi.scambiato(com, D, v, tempi, regole) : com, a = Abbina.adatta(route, D, v.r, regole.matching) || Abbina.adatta(route, D, v.r, regole.matching, true), via = v.start <= realToday();
+  const { v, D, tempi, regole } = VIAGGIO.pezzi, { route } = Componi.percorso(v, VIAGGIO.pezzi), a = Abbina.adatta(route, D, v.r, regole.matching) || Abbina.adatta(route, D, v.r, regole.matching, true), via = v.start <= realToday();
   const p = {
     route, D, tempi, regole, days: a.days, tolte: a.tolte, r: v.r, ora: v, chi: { persone: v.persone, citta: v.citta || 'altra' },
     // Il giorno di adesso va sempre bene. A viaggio cominciato si cambia solo il ritorno
@@ -1256,9 +1268,7 @@ async function dettagliSheet() {
           console.error(err); btn.disabled = false; btn.textContent = 'Salva';
           return m.avvisa('Non riesco a salvare. Controlla la connessione e riprova.');
         }
-        Viaggi.ricorda(T.id, T.titolo, { v: n });
-        // Si riapre da Programma: lì c'è scritto che cosa è cambiato
-        history.replaceState(null, '', location.pathname + location.search + '#programma'); location.reload();
+        riapri(n);
       });
     }
   });
@@ -1454,6 +1464,7 @@ document.addEventListener('click', async e => {
     case 'pdf': pdfSheet(); break;
     case 'ricordo': e.preventDefault(); ricordoSheet(); break;
     case 'dettagli': dettagliSheet(); break;
+    case 'giorni': giorniSheet(); break;
     case 'alloggio': alloggioSheet(i, a.dataset.k); break;
     case 'alloggio-manda': mandaAlloggi(a.dataset.i); break;
     case 'alloggio-via': togliCasa(Store.get('alloggi', a.dataset.k)); break;

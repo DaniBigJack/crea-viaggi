@@ -8,7 +8,7 @@ const fuori = (url, t) => `<a href="${url}" target="_blank" rel="noopener norefe
 const lista = L => `<ul class="tips">${L.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul>`;
 // Chi tiene in linea l'app si capisce dall'indirizzo: durante un cambio la stessa pagina dice il vero nel vecchio posto e nel nuovo. Su un computer di prova vale quello di oggi, GitHub
 const GITHUB = /(^|\.)(github\.io|localhost)$|^127\./.test(location.hostname);
-const CON_AI = !!window.SU_MISURA && window.SU_MISURA !== 'regole';
+const CON_AI = !!window.SU_MISURA && window.SU_MISURA !== 'regole', PAROLE_AI = !!window.MODIFICHE && !!window.PAROLE_AI;
 const servizi = L => L.map(([chi, quando, che, url, dove]) => `<li><b>${chi}</b><p>${quando}</p><p class="small mute">${che} ${fuori(url, dove)}</p></li>`).join('');
 
 box.innerHTML = `<div class="privacy">
@@ -44,16 +44,16 @@ ${lista([
 <p>Solo quando tocchi «Crea il mio viaggio»${window.CAMBIA ? ', o «Salva» quando ne cambi uno' : ''}. Poi, quando qualcuno apre il viaggio, si aggiornano solo la data dell'ultima apertura e la scadenza. Si salvano:</p>
 ${lista([
   'la destinazione, il percorso, il giorno di arrivo e le tue sei risposte;',
-  'se li hai detti: in quanti siete, da quale città partite, le date e gli orari dei voli, l\'altro aeroporto e se eri flessibile sul mese;' + (window.SU_MISURA ? ' quali tappe hai cambiato con «Su misura»;' : ''),
+  'se li hai detti: in quanti siete, da quale città partite, le date e gli orari dei voli, l\'altro aeroporto e se eri flessibile sul mese;' + (window.SU_MISURA ? ' quali tappe hai cambiato con «Su misura»;' : '') + (window.MODIFICHE ? ' quali giorni hai cambiato con «Cambia qualcosa»;' : ''),
   'quando il viaggio è stato creato, quando è stato aperto l\'ultima volta e quando scade;',
   'una sigla che serve a riconoscere la tua chiave. Dalla sigla non si può risalire alla chiave.' + ` Quando ${window.CAMBIA ? 'cambi o ' : ''}cancelli il viaggio, la chiave passa dal database per essere controllata, poi si toglie: chi ha il link non può usarla.`
 ])}
 <p>Non ci sono nomi, email, numeri di telefono, numeri di volo o di prenotazione.</p>
 <p><b>Chi lo vede.</b> Chi ha il link del viaggio, e Daniele, che vede l'elenco dei viaggi creati. Chi ha il link legge tutto il viaggio, anche gli orari dei voli, e può mandarlo ad altri: dallo solo a chi parte con te. Non può ${window.CAMBIA ? 'cambiarlo né ' : ''}cancellarlo: serve la chiave, che sta sul telefono di chi l'ha creato e nel suo link personale. Il database è di Google (Firestore), che lo gestisce per Daniele a Milano.</p>
-<p><b>Per quanto tempo.</b> Fino a 12 mesi dopo l'ultima volta che qualcuno lo apre. Poi il link non funziona più e Google cancella il viaggio, di solito entro un giorno. Chi l'ha creato può ${window.CAMBIA ? 'cambiarne i dettagli, o ' : ''}cancellarlo prima, con «Cancella per tutti» in Info. Chi lo aveva già aperto ne ha una copia sul suo telefono, che sparisce la prima volta che lo riapre con internet; PDF, calendari e messaggi già mandati restano a chi li ha. Un viaggio cancellato${window.CAMBIA ? ', o i dettagli com\'erano prima di un cambio, restano' : ' resta'} ancora nelle copie di sicurezza del database, che si cancellano da sole dopo 98 giorni.</p>
+<p><b>Per quanto tempo.</b> Fino a 12 mesi dopo l'ultima volta che qualcuno lo apre. Poi il link non funziona più e Google cancella il viaggio, di solito entro un giorno. Chi l'ha creato può ${window.CAMBIA ? `cambiarne i dettagli${window.CAMBIA_CREATI ? ' e i giorni' : ''}, o ` : ''}cancellarlo prima, con «Cancella per tutti» in Info. Chi lo aveva già aperto ne ha una copia sul suo telefono, che sparisce la prima volta che lo riapre con internet; PDF, calendari e messaggi già mandati restano a chi li ha. Un viaggio cancellato${window.CAMBIA ? ', o i dettagli com\'erano prima di un cambio, restano' : ' resta'} ancora nelle copie di sicurezza del database, che si cancellano da sole dopo 98 giorni.</p>
 
 <h3>I servizi che l'app usa da sola</h3>
-<p>Ogni volta che il telefono chiede qualcosa a un sito, quel sito vede il tuo indirizzo IP (il numero con cui sei collegato a internet), l'ora e il tipo di browser. L'app ne usa ${CON_AI ? 'sei' : 'cinque'}:</p>
+<p>Ogni volta che il telefono chiede qualcosa a un sito, quel sito vede il tuo indirizzo IP (il numero con cui sei collegato a internet), l'ora e il tipo di browser. L'app ne usa ${['cinque', 'sei', 'sette'][CON_AI + PAROLE_AI]}:</p>
 <ul class="servizi">${servizi([
   GITHUB ? ['GitHub', 'Quando apri o aggiorni l\'app. È il posto dove stanno le pagine e le foto.', 'La prima volta che apri il link di un viaggio, e finché l\'app non è salvata sul telefono, riceve anche il codice del viaggio. Registra gli indirizzi IP per motivi di sicurezza.', 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'Privacy di GitHub']
     : ['Google (Firebase Hosting)', 'Quando apri o aggiorni l\'app. È il posto dove stanno le pagine e le foto.', 'La prima volta che apri il link di un viaggio, e finché l\'app non è salvata sul telefono, riceve anche il codice del viaggio. Tiene gli indirizzi IP per qualche mese, per scoprire gli abusi e misurare il traffico del sito.', 'https://firebase.google.com/support/privacy', 'Privacy di Firebase'],
@@ -61,7 +61,8 @@ ${lista([
   ['OpenFreeMap', 'Quando apri la mappa.', 'Riceve quale zona della mappa stai guardando, non dove sei. È un servizio ungherese che passa da Cloudflare, un\'azienda degli Stati Uniti.', 'https://openfreemap.org/privacy/', 'Privacy di OpenFreeMap'],
   ['Amazon (Terrain Tiles)', 'Solo se sulla mappa tocchi «3D».', 'Riceve quale zona della mappa stai guardando.', 'https://aws.amazon.com/privacy/', 'Privacy di Amazon Web Services'],
   ['MET Norway', 'Da nove giorni prima e durante il viaggio, per le previsioni del tempo.', 'Riceve le coordinate dei posti dove si dorme e, l\'ultimo giorno, dell\'aeroporto, non la tua posizione. Registra gli indirizzi IP insieme alle coordinate chieste.', 'https://www.met.no/en/About-us/privacy', 'Privacy di MET Norway'],
-  ...(CON_AI ? [['Google (Cloud Run) e Anthropic', 'Solo quando tocchi «Adatta le tappe».', 'Arrivano la meta, le tappe che si possono cambiare e quello che hai scelto, senza nomi né altri dati tuoi. Il nostro servizio su Google li passa ad Anthropic, un\'azienda degli Stati Uniti, e la sua intelligenza artificiale (Claude) sceglie le tappe. Google registra la richiesta con l\'indirizzo IP per 30 giorni. Per limitare il numero di richieste ne teniamo anche un\'impronta, da cui senza una chiave segreta non si torna all\'indirizzo: si cancella di solito entro 2 giorni, e resta nelle copie di sicurezza del database al massimo 98 giorni.', 'https://www.anthropic.com/legal/privacy', 'Privacy di Anthropic']] : [])
+  ...(CON_AI ? [['Google (Cloud Run) e Anthropic', 'Solo quando tocchi «Adatta le tappe».', 'Arrivano la meta, le tappe che si possono cambiare e quello che hai scelto, senza nomi né altri dati tuoi. Il nostro servizio su Google li passa ad Anthropic, un\'azienda degli Stati Uniti, e la sua intelligenza artificiale (Claude) sceglie le tappe. Google registra la richiesta con l\'indirizzo IP per 30 giorni. Per limitare il numero di richieste ne teniamo anche un\'impronta, da cui senza una chiave segreta non si torna all\'indirizzo: si cancella di solito entro 2 giorni, e resta nelle copie di sicurezza del database al massimo 98 giorni.', 'https://www.anthropic.com/legal/privacy', 'Privacy di Anthropic']] : []),
+  ...(PAROLE_AI ? [['Cloudflare (Workers AI)', 'Solo quando in «Cambia qualcosa» scrivi una frase che dice più di una richiesta semplice.', 'Arrivano la frase, la meta, i posti già nel viaggio e quelli fra cui scegliere, senza nomi, date o codice del viaggio. Un\'intelligenza artificiale, sui computer di Cloudflare, un\'azienda degli Stati Uniti, sceglie i posti più vicini a quello che hai scritto. Noi non conserviamo niente; Cloudflare dice che non conserva le frasi e non le usa per addestrare l\'intelligenza artificiale. Non scriverci nomi o dati personali.', 'https://www.cloudflare.com/privacypolicy/', 'Privacy di Cloudflare']] : [])
 ])}</ul>
 
 <h3>I link che apri tu</h3>
@@ -90,7 +91,7 @@ ${lista([
 <h3>I tuoi diritti</h3>
 <p>Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l'uso o di opporti. Scrivi a ${scrivi}: la risposta arriva entro un mese. Nel database non c'è il tuo nome: per trovare il tuo viaggio serve il suo link.</p>
 <p>Se pensi che qualcosa non vada, puoi fare reclamo al ${fuori('https://www.garanteprivacy.it/i-miei-diritti', 'Garante per la protezione dei dati personali')}.</p>
-<p class="ver">Aggiornata il 26 dicembre 2026. Se l'app cambia, cambia anche questa pagina.</p>
+<p class="ver">Aggiornata il 27 dicembre 2026. Se l'app cambia, cambia anche questa pagina.</p>
 </div>`;
 
 document.title = 'Privacy · I Viaggi di Daniele';
