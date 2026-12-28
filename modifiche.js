@@ -272,8 +272,7 @@
       const x = L[i], F = prendi(x), suo = !x.r, altri = F.days.flatMap((y, g) => g === x.g ? [] : luoghi([y])), tuo = (a, z) => L.slice(a, z).every((y, k) => intero(y) && !y.r && y.g === (a ? x.g + 1 + k : k));
       const q = { suo, arrivo: suo && !x.g, capo: suo && (!x.g || x.g === com.days.length - 1), prima: stesso(i, -1), dopo: stesso(i, 1), daCapo: suo && tuo(0, i) && x.g === i, finoInFondo: suo && tuo(i + 1, L.length) && com.days.length - x.g === L.length - i, giaStati: !!d.base && days.slice(0, i).some(y => y.base === d.base) };
       // Il giorno del volo di ritorno è quello scritto come partenza, in fondo al viaggio: lì il volo e il rientro ci sono comunque, qualunque cosa si metta il giorno prima. Conta il giorno che è, non una parola nel titolo
-      // In auto no: aprirebbe proposte nuove in quasi tutti i viaggi, e quelle di oggi devono restare com'erano
-      q.vola = suo && i === L.length - 1 && x.g === com.days.length - 1 && d.kind === 'departure' && com.vehicle === 'public';
+      q.vola = suo && i === L.length - 1 && x.g === com.days.length - 1 && d.kind === 'departure';
       q.tutto = q.daCapo && q.finoInFondo;
       if (q.tutto) return d;
       q.ceAncora = t => { const N = altri.map(b => D.blocks[b]).filter(b => b && (S.nomina(t, b) || S.parlaDi(t, b).length)); return N.length > 0 && N.some(b => pos.has(b.id)) && N.filter(b => S.nomina(t, b)).every(b => pos.has(b.id)); };
