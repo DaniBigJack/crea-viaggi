@@ -38,11 +38,13 @@ const server = http.createServer((q, r) => {
   // «Cambia qualcosa»: un viaggio che si può allungare con un giorno di un altro, e uno dove un desiderio non riesce ma c'è un altro viaggio da guardare. Si cercano nel catalogo di oggi
   const D2 = {}, DA_CAMBIARE = {}, interi = async id => { const l = async f => JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', f), 'utf8')), D = await A.completa(l, id), tempi = await l(id + '/tempi.json'); return { D: { ...D, routes: D.routes.map(x => C.prezza(x, D, tempi, cat.regole.limits.local_min)) }, tempi }; };
   for (const { id } of POSTI) {
-    if (['si', 'no', 'posto', 'corsa'].every(k => DA_CAMBIARE[k])) break;
+    if (['si', 'no', 'posto', 'corsa', 'tessera'].every(k => DA_CAMBIARE[k])) break;
     const { D, tempi } = await interi(id);
     for (const x of D.routes) { if (x.retired) continue; const r = { ...A.risposte(x, D, cat.regole.matching), mese: x.months[0] }, trova = k => M.cerca(x, D, r, tempi, cat.regole, '', { voglie: [k] }), y = trova('piu'), q = y.proposte[0], codice = S.codice({ id: x.id, r });
       if (!DA_CAMBIARE.posto && y.ora && x.vehicle === 'car') for (const b of M.chiedibili(y.ora, D, r)) { const e = M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [b.id] }); if (e.proposte.length && !/[,:(]/.test(b.name)) { const no = M.chiedibili(y.ora, D, r).map(z => M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [z.id] }).senza[0]).find(z => z?.che === 'lontano'); if (no) { DA_CAMBIARE.posto = { b, no: D.blocks[no.b], codice }; break; } } }
       if (!DA_CAMBIARE.corsa && y.ora && x.vehicle === 'public') for (const b of M.chiedibili(y.ora, D, r)) { const q = M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [b.id] }).proposte[0]; if (q?.route.days.some(d => d.nuova && d.stops.some(s => s.link))) { DA_CAMBIARE.corsa = { b, codice, letti: q.route.days.length }; break; } }
+      // Una corsa a zero euro perché sta in una tessera, in una giornata nuova
+      if (!DA_CAMBIARE.tessera && y.ora && x.vehicle === 'public' && Object.values(D.links).some(l => l.cost_eur === 0 && l.cost_note && !l.takes_car)) for (const b of M.chiedibili(y.ora, D, r)) { const q = M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [b.id] }).proposte[0], l = q?.route.days.filter(d => d.nuova).flatMap(d => d.stops.map(s => D.links[s.link])).find(l => l?.cost_eur === 0 && l.cost_note && !l.takes_car); if (l) { DA_CAMBIARE.tessera = { b, codice, nota: C.biglietto(l) }; break; } }
       if (q && M.leggi(q.ricetta).some(g => g.r)) DA_CAMBIARE.si ||= { x, r, D, codice, q, n: y.proposte.length };
       const k = y.ora && M.voglie(y.ora, D).find(k => !['piu', 'meno'].includes(k) && !trova(k).proposte.length && M.altri(x, D, r, tempi, cat.regole, y.ora, { voglie: [k] }).length); if (k) DA_CAMBIARE.no ||= { x, k, codice }; }
   }
@@ -398,6 +400,10 @@ const server = http.createServer((q, r) => {
         giu = true; await campo.fill('Un giorno in più e un unicorno'); await campo.press('Enter'); await p.locator('.capito', { hasText: 'intelligenza artificiale non risponde' }).waitFor(); if (!await p.locator('[data-cb=voglia][data-val=piu][aria-pressed=true]').count()) visto.senzaAI = await p.locator('.capito').innerText();
         giu = false; await campo.fill('Vorremmo qualcosa <i>di speciale'); await campo.press('Enter'); await p.locator('.cambio', { hasText: 'Con «' + b.name }).locator('[data-cb=guarda]').click(); await p.locator('.cambia [data-cb=accetta]').click(); await p.locator('.cambia [data-cb=era]').waitFor(); if (await giorni(p) === prima) visto.accetta = true;
       } }),
+      ...(DA_CAMBIARE.tessera ? [pagina('Cambia qualcosa: una corsa compresa nella tessera non si dice gratis', '#apri-' + DA_CAMBIARE.tessera.codice, '.cambia', { config: ACCESO, async poi(p, visto) {
+        const { b, nota } = DA_CAMBIARE.tessera; await p.locator('.posti summary').click(); await p.locator(`[data-cb=vedere][data-val="${b.id}"]`).click(); await p.locator('.cambia [data-cb=guarda]').first().click(); await p.locator('.cambia .giornate').first().waitFor();
+        const L = await p.locator('.cambia .giornate li small').allInnerTexts(); if (!L.includes(nota)) visto.tessera = L;
+      } })] : []),
       pagina('Cambia qualcosa: senza auto, la giornata nuova dice a che ora si prende la corsa e che va ricontrollata', '#apri-' + DA_CAMBIARE.corsa.codice, '.cambia', { config: ACCESO, async poi(p, visto) {
         const { b } = DA_CAMBIARE.corsa, t = s => p.locator(`.cambia [data-cb="${s}"]`); await p.locator('.posti summary').click(); await p.locator(`[data-cb=vedere][data-val="${b.id}"]`).click(); await t('guarda').first().click();
         const g = await p.locator('.sara').allInnerTexts().then(L => L.join('\n')); if (!/\d\d:\d\d [^\n]*→|\d\d:\d\d [^\n]* (a|–|-|>) /.test(g) || !/L'ora delle corse va ricontrollata/.test(g)) visto.corsa = g; if (await largo(p)) visto.largo = true;
