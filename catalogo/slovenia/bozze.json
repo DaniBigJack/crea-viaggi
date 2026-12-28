@@ -1,0 +1,287 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "si-biblioteca",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "La Biblioteca nazionale di Plečnik",
+   "category": "citta",
+   "ll": [
+    46.0475,
+    14.5038
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": null,
+   "cost_note": "Le pagine non danno la stessa cosa: gratis nei giorni feriali secondo la biblioteca, 5 € per la sala di lettura del sabato secondo una guida.",
+   "optional": false,
+   "weather": false,
+   "text": "La scala con 32 colonne di marmo nero e la grande sala di lettura, costruite tra il 1936 e il 1941. Mancano orari certi per i visitatori, il prezzo e una foto.",
+   "level": "researched",
+   "sources": [
+    "https://www.visitljubljana.com/en/poi/national-and-university-library",
+    "https://www.nuk.uni-lj.si/eng/node/454"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-isola-bled",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "L'isola di Bled",
+   "category": "lago",
+   "ll": [
+    46.3625,
+    14.09
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "La barca elettrica di linea costa 16 € andata e ritorno. Il prezzo della chiesa non lo abbiamo trovato.",
+   "optional": false,
+   "weather": false,
+   "text": "I 99 gradini, la chiesa e la campana dei desideri. Mancano il prezzo e gli orari della chiesa.",
+   "level": "researched",
+   "sources": [
+    "https://www.bled.si/en/what-to-see-do/attractions/2/bled-island",
+    "https://www.bled.si/en/information/getting-around-bled/20190920131940/bled-boat-line"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-skocjan",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Le grotte di San Canziano",
+   "category": "grotta",
+   "ll": [
+    45.6633,
+    13.993
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 24,
+   "cost_note": "24 € in luglio e agosto, 22 € in maggio, giugno e settembre, 16 € d'inverno. La pagina non ha una data.",
+   "optional": false,
+   "weather": false,
+   "text": "Il canyon sotterraneo, patrimonio UNESCO. Dalla stazione di Divača sono circa tre chilometri: la navetta gratuita ha orari pubblicati solo fino al 2020 e una guida scrive che non c'è più. Si aspetta di sapere come ci si arriva.",
+   "level": "researched",
+   "sources": [
+    "https://www.park-skocjanske-jame.si/en/read/tourist-information/skocjan-caves-guided-tours",
+    "https://www.slovenia-spirit.com/guides/skocjan-caves-day-trip/"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-saline",
+   "destination": "slovenia",
+   "base": "piran",
+   "name": "Le saline di Sicciole",
+   "category": "mare",
+   "ll": [
+    45.49,
+    13.606
+   ],
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 7,
+   "cost_note": "7 € da aprile a ottobre, 6 € da novembre a marzo.",
+   "optional": false,
+   "weather": false,
+   "text": "Le vasche dove si raccoglie ancora il sale a mano. Il bus arriva a Lucija, a venti minuti a piedi dall'ingresso: mancano la foto e gli orari sicuri.",
+   "level": "researched",
+   "sources": [
+    "https://www.kpss.si/en/visiting/opening-hours-and-price-list"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-pokljuka",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Pokljuka e le malghe",
+   "category": "montagna",
+   "ll": [
+    46.346,
+    13.924
+   ],
+   "difficulty": 3,
+   "wild": 4,
+   "cost_eur": 5,
+   "cost_note": "5 € il biglietto di un giorno del Bled Bus.",
+   "optional": false,
+   "weather": false,
+   "text": "L'altopiano di abeti e malghe sopra Bled. Il Bled Bus ci sale solo dal 1° giugno al 30 settembre: nel 2026 alle 7:38 dalla stazione dei bus di Bled, ritorno alle 16. Mancano un sentiero descritto da due fonti e una foto.",
+   "level": "researched",
+   "sources": [
+    "https://www.bled.si/en/information/getting-around-bled/2023053015294502/bled-bus/",
+    "https://www.bled.si/en/what-to-see-do/attractions/8/pokljuka"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-castello-loka",
+   "destination": "slovenia",
+   "base": "ljubljana",
+   "name": "Il castello di Škofja Loka e il suo museo",
+   "category": "castello",
+   "ll": [
+    46.1655,
+    14.304
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 9,
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "16:00"
+   ],
+   "closed_days": [
+    1
+   ],
+   "closed_days_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "closed_dates": [
+    "01-01",
+    "01-02",
+    "2027-03-28",
+    "11-01",
+    "12-25"
+   ],
+   "art": "loka",
+   "cost_note": "9 €. Studenti e anziani 5 €, famiglia 22 €.",
+   "warning": "Da novembre ad aprile chiude alle 17, da maggio a ottobre alle 18; si entra fino a mezz'ora prima. Il 24 e il 31 dicembre chiude alle 14.",
+   "text": "Per secoli la città fu dei vescovi di Frisinga, in Baviera, e questo era il loro castello. Oggi dentro c'è il museo di Loka: scavi, arte, mestieri, vita di tutti i giorni nelle valli delle due Sore. Fuori ci sono delle vecchie case di campagna da visitare. Si sale dalla piazza in pochi minuti, e dal prato si vedono i tetti e i monti.",
+   "chapter": "castello-loka",
+   "level": "researched",
+   "sources": [
+    "https://www.loski-muzej.si/cenik-loski-muzej/",
+    "https://www.loski-muzej.si/en/opening-hours_2_1/",
+    "https://www.ap-ljubljana.si/en/tourism/skofja-loka"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-vogar",
+   "destination": "slovenia",
+   "base": "bohinj",
+   "name": "Vogar, il balcone sul lago",
+   "category": "montagna",
+   "ll": [
+    46.2971,
+    13.8613
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 4,
+   "difficulty": 3,
+   "wild": 4,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "open": [
+    "08:00",
+    "13:00"
+   ],
+   "car_free": true,
+   "walk": {
+    "km": null,
+    "up_m": 481,
+    "hours": 2.5
+   },
+   "art": "conca",
+   "cost_note": "È gratis. Al rifugio, quando è aperto, si paga quello che si mangia.",
+   "warning": "È ripido, e in basso il sentiero è rovinato in alcuni punti: scarpe da montagna, acqua e una giacca. Non si sale con temporali in arrivo. Quando è aperto il rifugio non l'abbiamo verificato: si porta il pranzo.",
+   "text": "Una vera salita, senza bisogno di auto né di funivia: da Stara Fužina un sentiero segnato e ripido guadagna quasi 500 metri nel bosco, fino ai prati di Vogar e al rifugio Kosijev dom, a 1.054 metri. Ci vuole circa un'ora e un quarto. Il punto più bello è un balcone naturale poco prima, da cui si vede tutta la conca di Bohinj. Con le soste è mezza giornata.",
+   "chapter": "vogar",
+   "level": "researched",
+   "sources": [
+    "https://www.bohinj.si/en/top-viewpoints/vogar/",
+    "https://www.hike.uno/hiking_tour/stara_fuzina_kosijev_dom_na_vogarju/1/184/299",
+    "https://www.hiking-trail.net/hiking_trip/stara_fuzina_kosijev_dom_na_vogarju/1/184/299"
+   ],
+   "checked_at": "2026-12-26"
+  },
+  {
+   "id": "si-mura-piran",
+   "destination": "slovenia",
+   "base": "piran",
+   "name": "Le mura di Pirano",
+   "category": "mura",
+   "ll": [
+    45.5263,
+    13.5713
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 4,
+   "optional": false,
+   "weather": true,
+   "open": [
+    "08:00",
+    "16:30"
+   ],
+   "car_free": true,
+   "art": "pirano",
+   "cost_note": "4 € a persona.",
+   "warning": "Con il maltempo è chiuso. D'estate è aperto dalle 8 alle 21; d'inverno le pagine dell'ente del turismo non danno la stessa ora, 17:30 o 18:30. Le scale delle torri sono ripide.",
+   "text": "Una fila di torri merlate sulla collina sopra la città. Si sale a piedi dalle calli e poi sulle torri: ce ne sono tre aperte. Da lassù si capisce tutto: la punta con i tetti rossi, il campanile di San Giorgio, il golfo e, quando l'aria è pulita, le Alpi dietro il mare. Verso sera la luce è la migliore.",
+   "chapter": "mura-piran",
+   "level": "researched",
+   "sources": [
+    "https://www.portoroz.si/en/services/climb-the-piran-town-walls/",
+    "https://www.portoroz.si/en/what-to-do/experiences-and-excursions/item/18358-climb-the-piran-town-walls/",
+    "https://commons.wikimedia.org/wiki/File:Piran_city_walls_battlement-0820.jpg"
+   ],
+   "checked_at": "2026-12-26"
+  }
+ ]
+}
