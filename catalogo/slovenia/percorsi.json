@@ -5,7 +5,7 @@
    "id": "si-lubiana-e-bled",
    "name": "Lubiana, Bled e Škofja Loka, senza auto",
    "text": "Tre notti a Lubiana, sempre nello stesso letto, vicino al fiume. In bus si va a Bled, per il giro del lago e il castello sulla roccia, e a Škofja Loka, una città medievale a mezz'ora. Va bene tutto l'anno: le visite che contano sono aperte anche d'inverno, quando fa freddo, c'è spesso nebbia e alle quattro e mezza è già buio. La gola di Vintgar, invece, d'inverno è chiusa e non è in programma.",
-   "photo": "lago-bled",
+   "photo": "castello-lubiana",
    "months": [
     1,
     2,
@@ -28,28 +28,62 @@
    "budget_note": "Il costo al giorno è una stima: i letti vengono da listini e guide, e cambiano molto con le date. A luglio, ad agosto e a dicembre Lubiana costa di più. Nel conto ci sono i due castelli, quello di Lubiana e quello di Bled.",
    "days": [
     {
-     "title": "Arrivo e prima sera ai tre ponti",
-     "art": "ponti",
+     "title": "Arrivo e prima sera tra i draghi",
+     "art": "drago",
      "base": "ljubljana",
      "kind": "arrival",
-     "plan_b": "Se il volo tarda si prende la corsa dopo: si scrive subito alla compagnia. I tre ponti sono aperti sempre, anche domattina.",
+     "plan_b": "Se il volo tarda si prende la corsa dopo: si scrive subito alla compagnia. Il ponte dei Draghi si vede a tutte le ore, anche domani sera.",
      "stops": [
       {
        "link": "si-bus-trieste-lubiana",
        "at": "14:30"
       },
       {
-       "block": "si-tromostovje",
+       "block": "si-ponte-draghi",
        "at": "17:30"
       }
      ]
     },
     {
-     "title": "Škofja Loka e il castello di Lubiana",
+     "title": "Bled, il lago e il castello sulla roccia",
+     "art": "lago",
+     "base": "ljubljana",
+     "swappable": [],
+     "plan_b": "Con la pioggia si resta più a lungo nel castello, che ha il museo e la stamperia al coperto, e si fa solo un pezzo di riva. Con neve e ghiaccio si cammina dal lato del paese. Da aprile a ottobre, chi ama le gole può scambiare il castello con Vintgar: serve il biglietto con l'ora. La sera, se si è stanchi, i tre ponti possono aspettare il giorno dopo.",
+     "stops": [
+      {
+       "link": "si-bus-bled",
+       "at": "09:30"
+      },
+      {
+       "block": "si-castello-bled",
+       "at": "11:00"
+      },
+      {
+       "block": "si-lago-bled",
+       "at": "13:00"
+      },
+      {
+       "link": "si-bus-bled",
+       "at": "16:00",
+       "back": true
+      },
+      {
+       "block": "si-tromostovje",
+       "at": "18:00"
+      }
+     ]
+    },
+    {
+     "title": "Il parco, Škofja Loka e il castello di Lubiana",
      "art": "loka",
      "base": "ljubljana",
-     "plan_b": "Con la pioggia forte si resta a Lubiana, e a Škofja Loka si va un altro giorno: i bus passano sempre. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
+     "plan_b": "Con la pioggia forte si resta a Lubiana, e a Škofja Loka si va un altro giorno: i bus passano sempre. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8. Se la mattina fa freddo si salta il parco e si parte più tardi.",
      "stops": [
+      {
+       "block": "si-tivoli",
+       "at": "09:00"
+      },
       {
        "link": "si-bus-loka",
        "at": "10:20"
@@ -73,45 +107,15 @@
      ]
     },
     {
-     "title": "Bled, il lago e il castello sulla roccia",
-     "art": "lago",
-     "base": "ljubljana",
-     "swappable": [],
-     "plan_b": "Con la pioggia si resta più a lungo nel castello, che ha il museo e la stamperia al coperto, e si fa solo un pezzo di riva. Con neve e ghiaccio si cammina dal lato del paese. Da aprile a ottobre, chi ama le gole può scambiare il castello con Vintgar: serve il biglietto con l'ora.",
-     "stops": [
-      {
-       "link": "si-bus-bled",
-       "at": "09:30"
-      },
-      {
-       "block": "si-castello-bled",
-       "at": "11:00"
-      },
-      {
-       "block": "si-lago-bled",
-       "at": "13:00"
-      },
-      {
-       "link": "si-bus-bled",
-       "at": "16:00",
-       "back": true
-      }
-     ]
-    },
-    {
-     "title": "Mercato, draghi e il volo",
-     "art": "drago",
+     "title": "Il mercato e il volo",
+     "art": "mercato",
      "base": null,
      "kind": "departure",
-     "plan_b": "La domenica e nei giorni di festa il mercato è chiuso: si cammina sotto i portici di Plečnik lungo il fiume e nel parco Tivoli. Se il volo è presto, il mercato si vede un altro giorno.",
+     "plan_b": "La domenica e nei giorni di festa il mercato è chiuso: si cammina sotto i portici di Plečnik e lungo il fiume, nella città vecchia, che non chiude mai. Con la pioggia i portici sono coperti. Se il volo è presto, il mercato si vede un altro giorno.",
      "stops": [
       {
        "block": "si-mercato",
-       "at": "09:00"
-      },
-      {
-       "block": "si-ponte-draghi",
-       "at": "10:15"
+       "at": "09:30"
       },
       {
        "link": "si-bus-trieste-lubiana",
@@ -133,28 +137,62 @@
      "airport_out": "LJU",
      "days": [
       {
-       "title": "Arrivo e prima sera ai tre ponti",
-       "art": "ponti",
+       "title": "Arrivo e prima sera tra i draghi",
+       "art": "drago",
        "base": "ljubljana",
        "kind": "arrival",
-       "plan_b": "Se il volo tarda c'è un'altra corsa, e la sera una navetta prenotata o un taxi. I tre ponti sono aperti sempre, anche domattina.",
+       "plan_b": "Se il volo tarda c'è un'altra corsa, e la sera una navetta prenotata o un taxi. Il ponte dei Draghi si vede a tutte le ore, anche domani sera.",
        "stops": [
         {
          "link": "si-bus-aeroporto-lubiana",
          "at": "15:00"
         },
         {
-         "block": "si-tromostovje",
+         "block": "si-ponte-draghi",
          "at": "17:30"
         }
        ]
       },
       {
-       "title": "Škofja Loka e il castello di Lubiana",
+       "title": "Bled, il lago e il castello sulla roccia",
+       "art": "lago",
+       "base": "ljubljana",
+       "swappable": [],
+       "plan_b": "Con la pioggia si resta più a lungo nel castello, che ha il museo e la stamperia al coperto, e si fa solo un pezzo di riva. Con neve e ghiaccio si cammina dal lato del paese. Da aprile a ottobre, chi ama le gole può scambiare il castello con Vintgar: serve il biglietto con l'ora. La sera, se si è stanchi, i tre ponti possono aspettare il giorno dopo.",
+       "stops": [
+        {
+         "link": "si-bus-bled",
+         "at": "09:30"
+        },
+        {
+         "block": "si-castello-bled",
+         "at": "11:00"
+        },
+        {
+         "block": "si-lago-bled",
+         "at": "13:00"
+        },
+        {
+         "link": "si-bus-bled",
+         "at": "16:00",
+         "back": true
+        },
+        {
+         "block": "si-tromostovje",
+         "at": "18:00"
+        }
+       ]
+      },
+      {
+       "title": "Il parco, Škofja Loka e il castello di Lubiana",
        "art": "loka",
        "base": "ljubljana",
-       "plan_b": "Con la pioggia forte si resta a Lubiana, e a Škofja Loka si va un altro giorno: i bus passano sempre. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
+       "plan_b": "Con la pioggia forte si resta a Lubiana, e a Škofja Loka si va un altro giorno: i bus passano sempre. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8. Se la mattina fa freddo si salta il parco e si parte più tardi.",
        "stops": [
+        {
+         "block": "si-tivoli",
+         "at": "09:00"
+        },
         {
          "link": "si-bus-loka",
          "at": "10:20"
@@ -178,45 +216,15 @@
        ]
       },
       {
-       "title": "Bled, il lago e il castello sulla roccia",
-       "art": "lago",
-       "base": "ljubljana",
-       "swappable": [],
-       "plan_b": "Con la pioggia si resta più a lungo nel castello, che ha il museo e la stamperia al coperto, e si fa solo un pezzo di riva. Con neve e ghiaccio si cammina dal lato del paese. Da aprile a ottobre, chi ama le gole può scambiare il castello con Vintgar: serve il biglietto con l'ora.",
-       "stops": [
-        {
-         "link": "si-bus-bled",
-         "at": "09:30"
-        },
-        {
-         "block": "si-castello-bled",
-         "at": "11:00"
-        },
-        {
-         "block": "si-lago-bled",
-         "at": "13:00"
-        },
-        {
-         "link": "si-bus-bled",
-         "at": "16:00",
-         "back": true
-        }
-       ]
-      },
-      {
-       "title": "Mercato, draghi e il volo",
-       "art": "drago",
+       "title": "Il mercato e il volo",
+       "art": "mercato",
        "base": null,
        "kind": "departure",
-       "plan_b": "La domenica e nei giorni di festa il mercato è chiuso: si cammina sotto i portici di Plečnik lungo il fiume e nel parco Tivoli. Se il volo è presto, il mercato si vede un altro giorno.",
+       "plan_b": "La domenica e nei giorni di festa il mercato è chiuso: si cammina sotto i portici di Plečnik e lungo il fiume, nella città vecchia, che non chiude mai. Con la pioggia i portici sono coperti. Se il volo è presto, il mercato si vede un altro giorno.",
        "stops": [
         {
          "block": "si-mercato",
-         "at": "09:00"
-        },
-        {
-         "block": "si-ponte-draghi",
-         "at": "10:15"
+         "at": "09:30"
         },
         {
          "link": "si-bus-aeroporto-lubiana",
