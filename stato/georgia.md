@@ -2,7 +2,32 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## In progress on the branch `claude/georgia` (from `claude/sri-lanka`), started 28 December 2026
+## State now (28 December 2026, 23:10 UTC): ready on `claude/georgia`, not online, waits for Daniele's yes
+
+20 places with a photo, 7 drafts (only the photo is missing), 12 rides, 3 trips, all without a car to drive, all year, effort 1. Price in the app for two people, without the flight:
+
+| Trip | Days | From - to | Per person, per day |
+|---|---|---|---|
+| `ge-ovest` Kutaisi, Borjomi e le grotte di Vardzia | 7 | KUT - KUT | 70 EUR, 75 in July and August |
+| `ge-mare` In treno fino al Mar Nero | 10 | TBS - KUT | 55 EUR, 60 in July and August |
+| `ge-lento` Tbilisi, vigne e acque di Borjomi | 14 | TBS - TBS | 65 EUR, 70 in July and August |
+
+Answers with fewer than three proposals: 1,287 -> 944 (without a car 4,440 -> 3,484). Empty: 17 -> 16 (without a car 67 -> 65). All the tests of `LAVORO.md` plus `prova-scambi.js` pass. `prova-regole.js` was not run: it needs a local database.
+
+**Waiting:** Svaneti (10 days): only the temperatures of Mestia are missing, twelve highs and lows from a real source. Stepantsminda (5 days): Daniele decides, because the road runs near South Ossetia.
+
+**Uncertain, and written so in the app or here:** price of the day Borjomi - Vardzia - Rabati (the higher price from Tbilisi is used); Borjomi - Kutaisi (price written for the other direction); hours of the coach from Batumi; train hours (about 8 and 17); beds and food are averages for the whole country; holidays of 28 August and 23 November not written, no page confirms them; `before_min` of the two airports.
+
+**Read again:**
+
+| What | When |
+|---|---|
+| Law on minibuses over 150 km; hours of trains, coaches; Vardzia (part closed after the rocks of spring 2026); Narikala and Gelati (works) | March and April 2027 |
+| Insurance and forbidden medicines (viaggiaresicuri.it), areas to avoid (gov.uk) | before publishing, then every three months |
+| Prices of rides, tickets and beds | spring 2027 |
+| Orthodox Easter 2028, Tbilisoba, movable holidays | end of 2027 |
+
+## How it began: the branch `claude/georgia` (from `claude/sri-lanka`), started 28 December 2026
 
 **Why:** 1,287 of the 29,700 answers have fewer than three proposals, 17 have none (measured with Sri Lanka, counted again here: same numbers). Most ask for a low budget, a cold place, July or August.
 
@@ -54,7 +79,7 @@ Simulation with invented trips of this shape: fewer than three from 1,287 to abo
 - **Aggiunto `ge-ovest`**, 7 giorni da Kutaisi: Borjomi e Vardzia, tutto l'anno, sforzo 1. Clima di Borjomi 1991-2020 (en.wikipedia, dati WMO). Con i due viaggi le risposte con meno di tre proposte scendono da 1.287 a 1.066 (senza auto da 4.440 a 3.911), le vuote da 17 a 16 (senza auto da 67 a 65).
 - **Controllato nell'app** a 390, 320 e 1440 px, chiaro e scuro: niente esce dai bordi, nessun errore. La mappa e' stata ridisegnata piu' larga: a sud si vedeva una striscia di mare che non c'e'.
 
-## 28 dicembre, 23:10 UTC — terzo viaggio: il Mar Nero
+## 28 dicembre, 23:00 UTC — terzo viaggio: il Mar Nero
 - **power.larc.nasa.gov: non usato.** robots.txt chiude `/api/` a tutti e il sito intero ai lettori automatici di Anthropic. **Svaneti resta fuori**: manca una fonte vera per le temperature di Mestia (massime e minime, dodici mesi). Il resto e' pronto.
 - **Aggiunto `ge-mare`**, 10 giorni, arrivo TBS e ritorno KUT: tre notti a Tbilisi, quattro a Batumi, due a Kutaisi. Tutto l'anno, sforzo 1, selvaggio 1 (e' una citta'). Treno veloce Tbilisi - Batumi, pullman grande Batumi - Kutaisi. Biglietti circa 88 euro a testa in tutto.
 - **Il clima di Batumi su en.wikipedia non torna**: massime e medie di luglio non stanno insieme alle minime, e a gennaio da' 6,6 gradi contro i 10,8 di Kobuleti (1991-2020), 30 km piu' su. Non usato. Il viaggio usa Kutaisi 1991-2020, dove si dorme due notti; Kobuleti e' scritto nelle informazioni pratiche.
