@@ -4,7 +4,7 @@
   {
    "id": "lk-treno-e-leopardi",
    "name": "Galle, elefanti e leopardi",
-   "text": "Una settimana nel sud: il treno che corre sul mare, un forte olandese dove si passeggia al tramonto, poi due parchi. A Udawalawe ci sono gli elefanti, a Yala si cerca il leopardo. Gli spostamenti sono brevi, con il treno o con un autista.",
+   "text": "Una settimana nel sud: una sera a Colombo, il treno che corre sul mare, un forte dove si passeggia al tramonto, poi due parchi. A Udawalawe ci sono gli elefanti, a Yala si cerca il leopardo. Gli spostamenti sono brevi, con il treno o con un autista.",
    "photo": "yala",
    "months": [
     12,
@@ -19,9 +19,6 @@
    "airport": "CMB",
    "budget_day_eur": null,
    "budget_note": "Letti e cibo vengono da medie di guide per tutta l'isola: a Natale, a Capodanno e sul mare si può spendere di più. Le auto con autista sono contate per due persone. I due safari sono la spesa più grande.",
-   "early_visits": [
-    "lk-galle-face"
-   ],
    "climate": {
     "base": "galle",
     "tmax_c": [
@@ -73,7 +70,23 @@
      "plan_b": "Chi arriva tardi va dritto in albergo: Colombo si vede l'ultimo giorno. In aeroporto si prelevano le prime rupie."
     },
     {
-     "title": "Il treno del mare e le mura di Galle",
+     "title": "Colombo piano piano",
+     "art": "lktempio",
+     "base": "colombo",
+     "stops": [
+      {
+       "block": "lk-gangaramaya",
+       "at": "10:00"
+      },
+      {
+       "block": "lk-galle-face",
+       "at": "17:00"
+      }
+     ],
+     "plan_b": "Dopo un volo lungo si dorme quanto serve. Con la pioggia, il museo del tempio è al coperto."
+    },
+    {
+     "title": "Il treno del mare e il forte di Galle",
      "art": "lktreno",
      "base": "galle",
      "stops": [
@@ -82,27 +95,15 @@
        "at": "08:35"
       },
       {
+       "block": "lk-galle-faro",
+       "at": "13:30"
+      },
+      {
        "block": "lk-galle-mura",
        "at": "16:30"
       }
      ],
-     "plan_b": "Se il treno è pieno o in ritardo c'è quello delle 10:30. Con la pioggia le mura si fanno la mattina dopo."
-    },
-    {
-     "title": "Il faro, le strade del forte e una baia",
-     "art": "lkfaro",
-     "base": "galle",
-     "stops": [
-      {
-       "block": "lk-galle-faro",
-       "at": "09:00"
-      },
-      {
-       "block": "lk-jungle-beach",
-       "at": "14:00"
-      }
-     ],
-     "plan_b": "Con il mare mosso si resta nel forte: ci sono musei piccoli, caffè e botteghe, e un altro tramonto sulle mura."
+     "plan_b": "Se il treno è pieno o in ritardo c'è quello delle 10:30. Con la pioggia le mura si fanno la mattina dopo, prima di partire."
     },
     {
      "title": "Tra gli elefanti di Udawalawe",
@@ -110,8 +111,7 @@
      "base": "udawalawe",
      "stops": [
       {
-       "link": "lk-auto-galle-udawalawe",
-       "at": "08:30"
+       "link": "lk-auto-galle-udawalawe"
       },
       {
        "block": "lk-udawalawe",
@@ -126,8 +126,7 @@
      "base": "tissamaharama",
      "stops": [
       {
-       "link": "lk-auto-udawalawe-tissa",
-       "at": "08:30"
+       "link": "lk-auto-udawalawe-tissa"
       },
       {
        "block": "lk-yala",
@@ -144,26 +143,22 @@
      "stops": [
       {
        "link": "lk-auto-tissa-galle",
-       "at": "10:00"
+       "at": "07:00"
       },
       {
        "link": "lk-treno-colombo-galle",
-       "at": "14:50",
+       "at": "10:35",
        "back": true
       }
      ],
-     "plan_b": "Se si perde il treno delle 14:50 c'è quello delle 15:35. Se i treni sono fermi, l'autista può proseguire fino a Colombo: il prezzo si chiede prima."
+     "plan_b": "Se si perde il treno delle 10:35 c'è quello delle 14:50. Se i treni sono fermi, l'autista può proseguire fino a Colombo: il prezzo si chiede prima."
     },
     {
-     "title": "Il tempio, la moschea rossa e il volo",
+     "title": "La moschea rossa e il volo",
      "art": "lkmoschea",
      "base": null,
      "kind": "departure",
      "stops": [
-      {
-       "block": "lk-gangaramaya",
-       "at": "08:00"
-      },
       {
        "block": "lk-moschea-rossa",
        "at": "10:00"
@@ -181,7 +176,7 @@
   {
    "id": "lk-nord-ed-est-estate",
    "name": "Città antiche, elefanti e il mare dell'est",
-   "text": "Il viaggio per l'estate, quando a est c'è il sole. Le due capitali antiche, la roccia di Sigiriya, i laghetti di Wilpattu e gli elefanti di Minneriya, poi due notti sulla sabbia vicino a Trincomalee. Molto caldo, molta natura, pochi turisti.",
+   "text": "Il viaggio per l'estate, quando a est c'è il sole. Le due capitali antiche, la roccia di Sigiriya, i laghetti di Wilpattu e gli elefanti di Minneriya, poi due notti sulla sabbia vicino a Trincomalee. Molto caldo, molta natura e niente guida.",
    "photo": "sigiriya",
    "months": [
     4,
@@ -218,20 +213,16 @@
      "title": "Verso la prima capitale",
      "art": "lkstupa",
      "base": "anuradhapura",
+     "kind": "transfer",
      "stops": [
       {
-       "link": "lk-auto-negombo-anuradhapura",
-       "at": "09:00"
-      },
-      {
-       "block": "lk-ruwanwelisaya",
-       "at": "16:30"
+       "link": "lk-auto-negombo-anuradhapura"
       }
      ],
-     "plan_b": "Con troppo caldo o stanchezza la cupola si vede la mattina dopo, prima di Abhayagiri."
+     "plan_b": "Si parte quando si è riposati, meglio entro le 9: con l'autista l'ora si decide insieme. All'arrivo il resto del giorno è libero."
     },
     {
-     "title": "La città antica in bicicletta e Mihintale",
+     "title": "La città antica in bicicletta",
      "art": "lkvasca",
      "base": "anuradhapura",
      "stops": [
@@ -244,11 +235,11 @@
        "at": "11:00"
       },
       {
-       "block": "lk-mihintale",
-       "at": "15:30"
+       "block": "lk-ruwanwelisaya",
+       "at": "16:30"
       }
      ],
-     "plan_b": "Con il caldo forte si va in tuk-tuk invece che in bicicletta, e nel pomeriggio si salta Mihintale."
+     "plan_b": "Con il caldo forte si va in tuk-tuk invece che in bicicletta, e si riposa fino alle quattro."
     },
     {
      "title": "I laghetti di Wilpattu",
@@ -263,20 +254,23 @@
      "plan_b": "Se il parco chiude per la pioggia, si visita con calma il resto della città antica, o si torna alla grande cupola la sera."
     },
     {
-     "title": "Le grotte dei Buddha",
+     "title": "La scala di Mihintale e le grotte dei Buddha",
      "art": "lkgrotta",
      "base": "sigiriya",
      "stops": [
       {
-       "link": "lk-auto-anuradhapura-sigiriya",
-       "at": "09:00"
+       "block": "lk-mihintale",
+       "at": "06:30"
+      },
+      {
+       "link": "lk-auto-anuradhapura-sigiriya"
       },
       {
        "block": "lk-dambulla",
-       "at": "14:00"
+       "at": "14:30"
       }
      ],
-     "plan_b": "Con la pioggia va bene lo stesso: le grotte sono al coperto. Si sale piano, perché i gradini sono scivolosi."
+     "plan_b": "Con la pioggia si salta Mihintale e si va con calma a Dambulla: le grotte sono al coperto."
     },
     {
      "title": "Il palazzo sulla roccia",
@@ -300,8 +294,7 @@
      "base": "sigiriya",
      "stops": [
       {
-       "link": "lk-auto-sigiriya-polonnaruwa",
-       "at": "07:00"
+       "link": "lk-auto-sigiriya-polonnaruwa"
       },
       {
        "block": "lk-polonnaruwa",
@@ -309,7 +302,6 @@
       },
       {
        "link": "lk-auto-sigiriya-polonnaruwa",
-       "at": "13:30",
        "back": true
       }
      ],
@@ -334,8 +326,7 @@
      "kind": "transfer",
      "stops": [
       {
-       "link": "lk-auto-sigiriya-trincomalee",
-       "at": "09:30"
+       "link": "lk-auto-sigiriya-trincomalee"
       }
      ],
      "plan_b": "Pomeriggio libero sulla spiaggia di Uppuveli. Con il mare mosso si passeggia tra le barche dei pescatori.",
@@ -360,13 +351,12 @@
     },
     {
      "title": "Si torna verso ovest",
-     "art": "arrivo",
+     "art": "lkspiaggia",
      "base": "negombo",
      "kind": "transfer",
      "stops": [
       {
-       "link": "lk-auto-trincomalee-negombo",
-       "at": "09:00"
+       "link": "lk-auto-trincomalee-negombo"
       }
      ],
      "plan_b": "È la giornata più lunga in auto: si parte la mattina per arrivare con la luce. Chi preferisce il treno lo chiede in stazione: da Trincomalee a Colombo ce n'è uno di giorno, ma non è sicuro che ci sia sempre."
@@ -457,24 +447,20 @@
      "plan_b": "Chi arriva tardi va dritto a letto: domani si parte con calma. In aeroporto si prelevano le prime rupie."
     },
     {
-     "title": "Verso Sigiriya e le grotte dei Buddha",
-     "art": "lkgrotta",
+     "title": "Verso Sigiriya",
+     "art": "lkroccia",
      "base": "sigiriya",
+     "kind": "transfer",
      "stops": [
       {
-       "link": "lk-auto-negombo-sigiriya",
-       "at": "08:30"
-      },
-      {
-       "block": "lk-dambulla",
-       "at": "15:00"
+       "link": "lk-auto-negombo-sigiriya"
       }
      ],
-     "plan_b": "Con la stanchezza del volo le grotte si spostano al pomeriggio del giorno dopo."
+     "plan_b": "Si parte quando si è riposati, meglio entro le 9: con l'autista l'ora si decide insieme. All'arrivo il resto del giorno è libero."
     },
     {
-     "title": "Il palazzo sulla roccia",
-     "art": "lkroccia",
+     "title": "Il palazzo sulla roccia e le grotte dei Buddha",
+     "art": "lkgrotta",
      "base": "sigiriya",
      "stops": [
       {
@@ -482,20 +468,19 @@
        "at": "07:00"
       },
       {
-       "block": "lk-pidurangala",
-       "at": "15:30"
+       "block": "lk-dambulla",
+       "at": "14:30"
       }
      ],
-     "plan_b": "Con vento o pioggia forte non si sale: si scambia questo giorno con quello di Polonnaruwa. Chi è stanco salta Pidurangala."
+     "plan_b": "Con vento o pioggia forte non si sale sulla roccia: si scambia questo giorno con quello di Polonnaruwa. Le grotte vanno bene anche con la pioggia."
     },
     {
-     "title": "Polonnaruwa in bicicletta",
+     "title": "Polonnaruwa e il tramonto dalla roccia",
      "art": "lkcolonne",
      "base": "sigiriya",
      "stops": [
       {
-       "link": "lk-auto-sigiriya-polonnaruwa",
-       "at": "07:00"
+       "link": "lk-auto-sigiriya-polonnaruwa"
       },
       {
        "block": "lk-polonnaruwa",
@@ -503,11 +488,14 @@
       },
       {
        "link": "lk-auto-sigiriya-polonnaruwa",
-       "at": "13:30",
        "back": true
+      },
+      {
+       "block": "lk-pidurangala",
+       "at": "16:00"
       }
      ],
-     "plan_b": "Con troppo caldo si gira in tuk-tuk, e ci si ferma solo al tempio rotondo e ai Buddha di granito."
+     "plan_b": "Con troppo caldo si gira in tuk-tuk, e ci si ferma solo al tempio rotondo e ai Buddha di granito. Chi è stanco, o trova la roccia bagnata, salta Pidurangala."
     },
     {
      "title": "Kandy e la cerimonia della sera",
@@ -515,8 +503,7 @@
      "base": "kandy",
      "stops": [
       {
-       "link": "lk-auto-sigiriya-kandy",
-       "at": "10:00"
+       "link": "lk-auto-sigiriya-kandy"
       },
       {
        "block": "lk-dente",
@@ -547,16 +534,14 @@
      "base": "nuwara-eliya",
      "stops": [
       {
-       "link": "lk-auto-kandy-te",
-       "at": "09:00"
+       "link": "lk-auto-kandy-te"
       },
       {
        "block": "lk-te",
        "at": "11:30"
       },
       {
-       "link": "lk-auto-te-nuwara-eliya",
-       "at": "13:30"
+       "link": "lk-auto-te-nuwara-eliya"
       }
      ],
      "plan_b": "Con piogge forti si chiede in albergo se la strada è aperta. Il pomeriggio è libero, tra il vecchio ufficio postale e il parco.",
@@ -602,8 +587,7 @@
      "base": "udawalawe",
      "stops": [
       {
-       "link": "lk-auto-ella-udawalawe",
-       "at": "08:30"
+       "link": "lk-auto-ella-udawalawe"
       },
       {
        "block": "lk-udawalawe",
@@ -619,7 +603,6 @@
      "stops": [
       {
        "link": "lk-auto-galle-udawalawe",
-       "at": "10:00",
        "back": true
       },
       {

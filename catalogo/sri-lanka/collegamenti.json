@@ -441,8 +441,8 @@
     12
    ],
    "weather": false,
-   "cost_eur": 26.4,
-   "cost_note": "18.850 rupie per tutta l'auto fino a Nuwara Eliya (tariffa 2026): qui divise per due. La sosta va concordata prima, e può costare qualcosa in più.",
+   "cost_eur": 20.8,
+   "cost_note": "18.850 rupie per tutta l'auto fino a Nuwara Eliya (tariffa 2026): qui divise per due e contate in due pezzi, prima e dopo la fabbrica. La sosta va concordata prima, e può costare qualcosa in più.",
    "text": "La strada A5 sale a curve tra cascate e piantagioni. Si chiede all'autista di fermarsi alla fabbrica del tè.",
    "book_ahead": true,
    "warning": "La strada è stata riaperta dopo le frane di fine 2025, e nel 2026 c'erano ancora lavori. Dopo piogge forti si chiama il 117, protezione civile, o il 177, strade.",
@@ -474,8 +474,8 @@
     12
    ],
    "weather": false,
-   "cost_eur": 0,
-   "cost_note": "Compreso nel prezzo dell'auto da Kandy.",
+   "cost_eur": 5.6,
+   "cost_note": "È il secondo pezzo del prezzo dell'auto da Kandy, 18.850 rupie in tutto: non si paga due volte.",
    "text": "Gli ultimi chilometri, fino a quasi 1.900 metri: qui la sera serve una felpa.",
    "sources": [
     "https://taxigo.lk/kandy-taxi-rates"

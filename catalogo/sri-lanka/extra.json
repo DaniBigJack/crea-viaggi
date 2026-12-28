@@ -165,6 +165,83 @@
    "a": 1,
    "x": "Quel giorno non si vendono alcolici, e molti negozi chiudono.",
    "block": null
+  },
+  {
+   "q": "Chi regalò la grande pagoda bianca sopra Jungle Beach?",
+   "o": [
+    "I giapponesi",
+    "Gli olandesi",
+    "Un elefante molto ricco"
+   ],
+   "a": 0,
+   "x": "È una pagoda della pace, e guarda il mare e il forte di Galle.",
+   "block": "lk-jungle-beach"
+  },
+  {
+   "q": "Quale animale si cerca a Yala più di tutti?",
+   "o": [
+    "Il pinguino",
+    "Il leopardo",
+    "Il cammello"
+   ],
+   "a": 1,
+   "x": "Pochi posti al mondo ne hanno così tanti in così poco spazio.",
+   "block": "lk-yala"
+  },
+  {
+   "q": "Dove sta la Seema Malaka, il tempio vicino al Gangaramaya?",
+   "o": [
+    "Sull'acqua di un lago",
+    "In cima a un grattacielo",
+    "Sotto la stazione"
+   ],
+   "a": 0,
+   "x": "È sul lago Beira, a pochi passi.",
+   "block": "lk-gangaramaya"
+  },
+  {
+   "q": "Quale viaggiatore famoso passò da Galle nel 1342?",
+   "o": [
+    "Cristoforo Colombo",
+    "Ibn Battuta",
+    "Marco Polo in bicicletta"
+   ],
+   "a": 1,
+   "x": "Le mura non c'erano ancora: arrivarono due secoli dopo.",
+   "block": "lk-galle-mura"
+  },
+  {
+   "q": "In quali mesi si possono vedere gli elefanti a Udawalawe?",
+   "o": [
+    "Solo a luglio",
+    "In tutti i mesi",
+    "Solo quando piove"
+   ],
+   "a": 1,
+   "x": "È il parco giusto per chi non può scegliere la data.",
+   "block": "lk-udawalawe"
+  },
+  {
+   "q": "Come si dice grazie in singalese?",
+   "o": [
+    "Istuti",
+    "Ayubowan",
+    "Watura"
+   ],
+   "a": 0,
+   "x": "Ayubowan è un saluto, watura è l'acqua.",
+   "block": null
+  },
+  {
+   "q": "Di quanto è avanti l'orologio in inverno, rispetto all'Italia?",
+   "o": [
+    "Di un'ora",
+    "Di quattro ore e mezza",
+    "Di mezza giornata"
+   ],
+   "a": 1,
+   "x": "Quando in Italia è mezzogiorno, qui sono le quattro e mezza.",
+   "block": null
   }
  ],
  "facts": [
