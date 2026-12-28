@@ -2,6 +2,189 @@
  "format": 2,
  "routes": [
   {
+   "id": "ge-ovest",
+   "name": "Kutaisi, Borjomi e le grotte di Vardzia",
+   "text": "Una settimana nell'ovest verde: la città del vello d'oro, un parco nel bosco dove si beve l'acqua calda dalla fonte, un castello con la cupola d'oro e una parete di roccia piena di stanze. Due soli letti, giornate corte, e nessuno guida.",
+   "photo": "vardzia",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "KUT",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese: a Tbilisi e nei mesi più pieni si può spendere di più. Le auto con autista sono contate per due persone: in quattro si spende la metà. La giornata a Vardzia è contata con il prezzo da Tbilisi, più alto.",
+   "climate": {
+    "base": "borjomi",
+    "tmax_c": [
+     4.9,
+     7.0,
+     12.2,
+     17.3,
+     21.6,
+     25.8,
+     28.4,
+     29.5,
+     24.5,
+     19.0,
+     11.3,
+     6.2
+    ],
+    "tmin_c": [
+     -4.1,
+     -3.6,
+     -0.1,
+     4.0,
+     8.9,
+     12.8,
+     15.8,
+     15.4,
+     11.2,
+     6.4,
+     0.8,
+     -2.9
+    ],
+    "years": "1991–2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Borjomi"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "days": [
+    {
+     "title": "Arrivo a Kutaisi",
+     "art": "arrivo",
+     "base": "kutaisi",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "ge-taxi-aeroporto-kutaisi",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi atterra di notte va dritto a letto: il giorno dopo si comincia tardi."
+    },
+    {
+     "title": "Bagrati e gli animali d'oro",
+     "art": "gefontana",
+     "base": "kutaisi",
+     "stops": [
+      {
+       "block": "ge-bagrati",
+       "at": "10:30"
+      },
+      {
+       "block": "ge-fontana-colchide",
+       "at": "16:00"
+      }
+     ],
+     "plan_b": "Con la pioggia si comincia dal mercato verde, che è al coperto, e si sale a Bagrati quando smette."
+    },
+    {
+     "title": "Verso Borjomi, tra gli abeti",
+     "art": "geacqua",
+     "base": "borjomi",
+     "stops": [
+      {
+       "link": "ge-auto-borjomi-kutaisi",
+       "at": "11:00",
+       "back": true
+      },
+      {
+       "block": "ge-borjomi-paese",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con la neve sulla strada l'autista va piano: si arriva più tardi e la passeggiata si fa il giorno dopo."
+    },
+    {
+     "title": "L'acqua calda dalla fonte",
+     "art": "geacqua",
+     "base": "borjomi",
+     "stops": [
+      {
+       "block": "ge-borjomi-parco",
+       "at": "11:00"
+      }
+     ],
+     "plan_b": "Se la funivia è ferma si resta nel parco, tra la fonte e il torrente. Chi vuole prende il trenino per Bakuriani, se ci sono posti.",
+     "swappable": []
+    },
+    {
+     "title": "La città nella roccia e il castello",
+     "art": "gegrotte",
+     "base": "borjomi",
+     "stops": [
+      {
+       "link": "ge-auto-borjomi-vardzia",
+       "at": "08:45"
+      },
+      {
+       "block": "ge-vardzia",
+       "at": "10:45"
+      },
+      {
+       "link": "ge-auto-rabati-vardzia",
+       "at": "13:15",
+       "back": true
+      },
+      {
+       "block": "ge-rabati",
+       "at": "14:45"
+      },
+      {
+       "link": "ge-auto-borjomi-rabati",
+       "at": "16:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Se la strada per Vardzia è chiusa o brutta ci si ferma al castello di Rabati, a un'ora da Borjomi, e si torna presto."
+    },
+    {
+     "title": "Ritorno a Kutaisi",
+     "art": "geponte",
+     "base": "kutaisi",
+     "stops": [
+      {
+       "link": "ge-auto-borjomi-kutaisi",
+       "at": "11:00"
+      },
+      {
+       "block": "ge-ponte-bianco",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "Se piove si fa la spesa al mercato: spezie, noci e churchkhela da portare a casa."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "ge-taxi-aeroporto-kutaisi",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "L'aeroporto è a venti minuti: con un volo all'alba l'auto si prenota la sera prima."
+    }
+   ]
+  },
+  {
    "id": "ge-lento",
    "name": "Tbilisi, vigne e acque di Borjomi",
    "text": "Due settimane senza fretta: la città vecchia e i bagni caldi di Tbilisi, un paese sul balcone tra le vigne, i boschi di Borjomi, castelli e grotte, poi Kutaisi e il suo mito. Si dorme più notti nello stesso letto, nessuno guida e si torna con il treno.",

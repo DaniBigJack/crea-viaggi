@@ -123,6 +123,21 @@
     "https://wander-lush.org/tbilisi-airport/"
    ],
    "checked_at": "2026-12-28"
+  },
+  {
+   "code": "KUT",
+   "name": "Kutaisi David il Costruttore",
+   "ll": [
+    42.181421,
+    42.465693
+   ],
+   "before_min": null,
+   "to_town": "Kutaisi è a circa venti minuti: con l'app Bolt da 25-30 lari. C'è anche una navetta da 5 lari, ogni due ore, che si paga con la carta.",
+   "sleep": null,
+   "sources": [
+    "https://wander-lush.org/kutaisi-airport-to-city/"
+   ],
+   "checked_at": "2026-12-28"
   }
  ],
  "hubs": [],
@@ -521,6 +536,15 @@
     3
    ],
    "text": "D'inverno il sole tramonta presto e in montagna c'è neve: gli autisti hanno le gomme giuste, ma i tempi si allungano. Le visite all'aperto si fanno nelle ore centrali."
+  },
+  {
+   "months": [
+    5
+   ],
+   "text": "Il 2 maggio Kutaisi fa la sua festa, con i fiori di camomilla in mano: strade piene, musica e gente fuori fino a tardi.",
+   "blocks": [
+    "ge-fontana-colchide"
+   ]
   }
  ],
  "packing": [

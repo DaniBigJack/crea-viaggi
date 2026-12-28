@@ -301,6 +301,37 @@
     "https://en.wikivoyage.org/wiki/Kutaisi"
    ],
    "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-taxi-aeroporto-kutaisi",
+   "by": "transfer",
+   "from": "KUT",
+   "to": "kutaisi",
+   "both_ways": true,
+   "hours": 0.6,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 5.4,
+   "cost_note": "25-30 lari per tutta l'auto con l'app Bolt (2026): qui divisi per due.",
+   "text": "Venti minuti di strada. L'auto si chiama con l'app Bolt, giorno e notte. C'è anche una navetta da 5 lari, ogni due ore, che si paga con la carta a bordo.",
+   "warning": "Non si accettano passaggi da chi si offre dentro o fuori dal terminal.",
+   "sources": [
+    "https://wander-lush.org/kutaisi-airport-to-city/"
+   ],
+   "checked_at": "2026-12-28"
   }
  ]
 }
