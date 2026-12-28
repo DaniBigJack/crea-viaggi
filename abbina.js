@@ -127,7 +127,7 @@
   const GENERI = Object.fromEntries(Object.entries({
     mare: 'mare spiaggia costa faro scogliera',
     natura: 'natura cascata lago vulcano panorama ghiacciaio canyon gola grotta geotermia montagna scogliera neve cenote oasi fiordo fiume sorgente passo deserto battello fauna dunajec strada aurora stelle cielo',
-    citta: 'citta villaggio paese mercato kazimierz storia maya tempio templi rovine tombe castello kasbah palazzo museo musei arte sami chiesa abbazia mura legno miniera',
+    citta: 'citta villaggio paese mercato kazimierz storia maya tempio templi rovine tombe castello kasbah palazzo museo musei arte sami chiesa abbazia mura legno miniera monumento',
     cammini: 'cammino trekking escursione'
   }).map(([k, s]) => [k, new Set(s.split(' '))]));
   // Le categorie che si sa già che non c'entrano con nessun desiderio. Una che non sta né qui né sopra la dice prova-voglie.js

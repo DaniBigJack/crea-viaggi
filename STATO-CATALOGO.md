@@ -28,6 +28,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Thailandia | `thailandia` | 34 | 8 | 7 (7) |
 | Transilvania | `transilvania` | 25 | 10 | 4 (4) |
 | Costa turca, la Licia | `turchia-licia` | 26 | 2 | 2 (2) |
+| Vilnius, Riga e Tallinn | `baltici` | 25 | 12 | 3 (3) |
 
 (To count again: `blocchi.json`, `bozze.json`, `percorsi.json` of each folder.)
 
@@ -68,7 +69,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 | What | When |
 |---|---|
-| Vilnius, Riga and Tallinn: kept by the overview account, waiting for the owner's ok on some websites; no branch on GitHub on 26 December 2026 | when that account is back, or the owner says otherwise |
+| Vilnius, Riga and Tallinn: summer times of all the trains (works between Tapa and Tartu), Riga-Sigulda trains and Turaida bus, beds in July and August: `stato/baltici.md` | March and May 2027 |
 | Azores: summer ferry times, dates of the shuttle at Lagoa do Fogo, two places that wait for a photo: `stato/azzorre.md` | March to June 2027 |
 | Slovenia without a car: online since 28 December 2026, with Daniele's yes. Open: hours of the bus from Trieste airport, three places without a photo: `stato/slovenia.md` | prices and dates of 2027 in March and April 2027 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |

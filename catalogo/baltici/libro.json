@@ -1,0 +1,266 @@
+{
+ "format": 2,
+ "style": "no",
+ "cover": [
+  "Il libro delle storie",
+  "Torri in pensione, galli curiosi e tre stelle in mano: un capitolo per ogni luogo dei Paesi baltici."
+ ],
+ "animal": {
+  "k": "gabbiano",
+  "testo": "Sul retro del libro, il gabbiano: a Jūrmala cammina sulla spiaggia, a Tallinn guarda i panini dal muretto."
+ },
+ "plates": {
+  "cattedrale": [
+   "cattedrale",
+   0
+  ],
+  "gediminas": [
+   "vilnius",
+   0
+  ],
+  "universita": [
+   "santacaterina",
+   1
+  ],
+  "sant-anna": [
+   "santanna",
+   0
+  ],
+  "uzupis": [
+   "uzupis",
+   0
+  ],
+  "tre-croci": [
+   "trecroci",
+   0
+  ],
+  "santa-caterina": [
+   "santacaterina",
+   0
+  ],
+  "trakai-castello": [
+   "trakai",
+   0
+  ],
+  "riga": [
+   "riga",
+   0
+  ],
+  "duomo": [
+   "riga",
+   1
+  ],
+  "monumento-liberta": [
+   "liberta",
+   0
+  ],
+  "art-nouveau": [
+   "artnouveau",
+   0
+  ],
+  "jurmala": [
+   "spiaggia",
+   0
+  ],
+  "sigulda": [
+   "turaida",
+   1
+  ],
+  "turaida": [
+   "turaida",
+   0
+  ],
+  "tartu-piazza": [
+   "tartu",
+   0
+  ],
+  "piazza-municipio": [
+   "tallinn",
+   0
+  ],
+  "nevskij": [
+   "nevskij",
+   0
+  ],
+  "belvedere": [
+   "tallinn",
+   1
+  ],
+  "porta-viru": [
+   "viru",
+   0
+  ],
+  "mura": [
+   "mura",
+   0
+  ],
+  "kadriorg-palazzo": [
+   "kadriorg",
+   0
+  ],
+  "kadriorg-parco": [
+   "kadriorg",
+   1
+  ],
+  "porto-idrovolanti": [
+   "porto",
+   0
+  ],
+  "kiek": [
+   "mura",
+   1
+  ]
+ },
+ "chapters": {
+  "cattedrale": {
+   "t": "La torre che cambiò mestiere",
+   "s": "C'era una torre che faceva la guardia. Guardava lontano, contava i nemici e non dormiva mai. Poi i nemici smisero di arrivare, e qualcuno le mise dentro le campane. Lei ci pensò un po', perché alla sua età cambiare lavoro non è facile. Da allora non dice più «attenti». Dice che ore sono.",
+   "f": "Il campanile è alto 57 metri e porta l'orologio più vecchio di Vilnius.",
+   "checked": true
+  },
+  "gediminas": {
+   "t": "L'ultima torre rimasta",
+   "s": "Il castello sulla collina aveva muri, sale e soldati. Poi il tempo se li è presi uno alla volta. È rimasta una torre sola, di mattoni rossi, con una bandiera in cima. Chi passa sotto alza la testa, controlla che la bandiera ci sia, e va avanti più tranquillo.",
+   "f": "Nella torre si conserva la bandiera che sventolava qui nel gennaio 1991.",
+   "checked": true
+  },
+  "universita": {
+   "t": "Tredici cortili",
+   "s": "Si entra in un cortile, e in fondo c'è una porta. Dietro la porta c'è un altro cortile, e in fondo un'altra porta. Gli studenti nuovi arrivano sempre in ritardo alla prima lezione. Quelli vecchi pure, ma dicono che è colpa dei cortili.",
+   "f": "L'università di Vilnius è del 1579; la sua biblioteca è ancora più vecchia, del 1570.",
+   "checked": true
+  },
+  "sant-anna": {
+   "t": "Sul palmo della mano",
+   "s": "Si racconta che Napoleone, davanti a questa chiesa, aprì la mano e disse: la porterei a Parigi così. Non poteva, naturalmente. Allora restò un momento a guardarla e poi ripartì, con la mano vuota. La chiesa è ancora qui, e chi passa prova lo stesso trucco con una foto.",
+   "f": "È una leggenda. Di vero c'è che la chiesa è quasi uguale da cinque secoli.",
+   "checked": true
+  },
+  "uzupis": {
+   "t": "La repubblica del primo aprile",
+   "s": "Un gruppo di amici abitava oltre il fiume, dove le case costavano poco perché cadevano a pezzi. Un primo di aprile decisero di fondare uno Stato. Fecero una costituzione, un inno e una bandiera, e si misero a ridere. Poi si accorsero che funzionava.",
+   "f": "Užupis si è dichiarata indipendente il 1° aprile 1997.",
+   "checked": true
+  },
+  "tre-croci": {
+   "t": "Bianche, di notte",
+   "s": "Le tre croci stanno sulla collina e di giorno sono bianche. Certe sere, quando la città ha qualcosa da ricordare, qualcuno le accende di un altro colore. Allora chi torna a casa si ferma, guarda in su e chiede: che giorno è oggi?",
+   "f": "Sono alte dodici metri. Il monumento è del 1916 ed è stato rifatto nel 1988.",
+   "checked": true
+  },
+  "santa-caterina": {
+   "t": "Il magazzino che voleva cantare",
+   "s": "Per tanti anni nella chiesa rosa nessuno cantò. C'erano casse, quadri girati contro il muro, polvere. Poi portarono via tutto, aggiustarono il tetto e un giorno arrivò un violino. Dicono che i muri fecero finta di niente, ma che l'eco, quella sera, durò di più.",
+   "f": "La chiesa ha riaperto il 27 maggio 2006, e oggi ospita concerti.",
+   "checked": true
+  },
+  "trakai-castello": {
+   "t": "Un castello con i piedi nell'acqua",
+   "s": "Un granduca voleva un castello dove nessuno potesse arrivare di sorpresa. Guardò il lago, guardò l'isola e disse: lì. Per secoli chi voleva entrare dovette chiedere una barca. Adesso c'è un ponte di legno, lungo, che scricchiola. Così anche oggi, di sorpresa, non ci arriva nessuno.",
+   "f": "Il castello è del Trecento, e sta su un'isola del lago Galvė.",
+   "checked": true
+  },
+  "riga": {
+   "t": "Tre fratelli in fila",
+   "s": "Tre case strette stanno una accanto all'altra come fratelli in una foto. Il più vecchio è semplice, con una stanza sola. Quello di mezzo ha studiato e porta scritto qualcosa in latino. Il più piccolo ha una maschera sulla porta, per far paura agli spiriti. Finora ha funzionato.",
+   "f": "La più vecchia delle tre case è del 1490 circa, quella di mezzo del 1646.",
+   "checked": true
+  },
+  "duomo": {
+   "t": "Il gallo in pensione",
+   "s": "Per tanto tempo un gallo di metallo stette in cima alla torre più alta. Vedeva arrivare le navi e girava la testa con il vento. Quando diventò vecchio lo portarono giù, dentro la chiesa. Adesso non prende più la pioggia. Ma quando suona l'organo, giurano alcuni, muove un poco la cresta.",
+   "f": "L'organo del duomo ha più di 6.700 canne.",
+   "checked": true
+  },
+  "monumento-liberta": {
+   "t": "Tre stelle in mano",
+   "s": "La donna di rame ha le braccia in alto dal 1935 e non le ha mai abbassate. In mano tiene tre stelle. Chi passa le chiede se non è stanca. Lei non risponde, perché ha gli occhi sulle stelle: se si distrae, dicono, una potrebbe scappare.",
+   "f": "Il monumento è alto quasi 43 metri, e lo pagarono i cittadini con le offerte.",
+   "checked": true
+  },
+  "art-nouveau": {
+   "t": "La casa che grida",
+   "s": "Un architetto aveva troppa fantasia per un foglio solo. Così la mise tutta sulla facciata: teste, statue, fiori, facce con la bocca aperta. Il palazzo accanto era grigio e serio, e da allora non si parlano. Di notte però, quando la strada è vuota, si sente qualcuno che ride.",
+   "f": "La casa di via Elizabetes 10b è del 1903, e la disegnò Michail Ejzenštejn.",
+   "checked": true
+  },
+  "jurmala": {
+   "t": "Il mare con la porta di pini",
+   "s": "Per arrivare al mare bisogna passare dai pini. Loro sono tanti, alti e un po' curiosi, e lasciano passare tutti. Dall'altra parte c'è la sabbia, così lunga che non si vede dove finisce. Un gabbiano cammina avanti e indietro come un bagnino.",
+   "f": "La spiaggia di Jūrmala è lunga quasi 25 chilometri.",
+   "checked": true
+  },
+  "sigulda": {
+   "t": "I cavalieri se ne sono andati",
+   "s": "Nel castello di Sigulda non c'è più il tetto. I cavalieri l'hanno lasciato aperto, forse per sbaglio, e da allora ci entrano la pioggia, le foglie e gli uccelli. D'estate ci entra anche l'orchestra. Così una volta all'anno, tra i muri rotti, qualcuno canta fortissimo e nessuno protesta.",
+   "f": "Il castello di Sigulda fu cominciato nel 1207.",
+   "checked": true
+  },
+  "turaida": {
+   "t": "La rosa",
+   "s": "Maija aspettava ogni sera il suo fidanzato vicino alla grotta, a metà strada tra due castelli. Una sera il messaggio era falso, e ad aspettarla c'era un altro. Lei scelse di non tradire, e la leggenda la chiama rosa. Sulla tomba, sotto un grande albero, c'è quasi sempre un fiore.",
+   "f": "La leggenda parla del 1620. La grotta è la più grande dei Paesi baltici.",
+   "checked": true
+  },
+  "tartu-piazza": {
+   "t": "Il bacio più lungo",
+   "s": "Due studenti si baciano in mezzo alla fontana, sotto un ombrello. Intorno la gente va all'università, torna, prende la laurea, si sposa, porta i figli a vedere la piazza. Loro sono ancora lì. L'ombrello serve per gli schizzi, dicono. O perché a Tartu non si sa mai.",
+   "f": "La statua degli Studenti che si baciano è del 1998.",
+   "checked": true
+  },
+  "piazza-municipio": {
+   "t": "Dieci generazioni di sciroppi",
+   "s": "Nella farmacia sulla piazza il padre insegnò al figlio come si fa uno sciroppo. Il figlio lo insegnò al suo, e così avanti per dieci volte. Le ricette erano strane, e forse qualcuna faceva passare la malattia solo per lo spavento. Ma il campanello sulla porta suona ancora.",
+   "f": "La farmacia è aperta dal 1422, e per dieci generazioni fu della famiglia Burchart.",
+   "checked": true
+  },
+  "nevskij": {
+   "t": "Le cupole nere",
+   "s": "Sulla collina, un giorno, comparvero cinque cipolle nere con una croce in cima. La città vecchia, che era tutta tetti rossi e punte, rimase zitta per un po'. Poi suonò la campana più grossa, quindici tonnellate, e fu chiaro che bisognava fare le presentazioni.",
+   "f": "La cattedrale fu costruita tra il 1894 e il 1900, e ha undici campane.",
+   "checked": true
+  },
+  "belvedere": {
+   "t": "Il muretto dei gabbiani",
+   "s": "Sul muretto del belvedere c'è sempre un gabbiano. Guarda i tetti rossi, le torri, il mare in fondo, e conosce l'ora in cui la gente tira fuori i panini. Se gli si chiede qual è il posto più bello di Tallinn, non risponde. Guarda il panino.",
+   "f": "La scala di Patkuli ha 157 gradini ed è del 1903.",
+   "checked": true
+  },
+  "porta-viru": {
+   "t": "Due torri senza porta",
+   "s": "Una volta qui c'era una porta grandissima, con altre porte dietro, e la sera la chiudevano. Poi arrivò il tram, tirato dai cavalli, e non ci passava. La porta dovette farsi da parte. Le due torri invece restarono, una di qua e una di là, a salutare chi entra.",
+   "f": "La porta Viru faceva parte delle mura del Trecento.",
+   "checked": true
+  },
+  "mura": {
+   "t": "Torri con il cappello",
+   "s": "Le torri di Tallinn hanno tutte lo stesso cappello rosso, a punta. Lo portano da quando erano giovani e facevano paura. Adesso ai loro piedi c'è l'erba, e d'estate la gente si siede a leggere. Loro stanno dritte lo stesso, perché non si sa mai.",
+   "f": "Il cammino sulle mura parte dalla torre delle Monache.",
+   "checked": true
+  },
+  "kadriorg-palazzo": {
+   "t": "La casa delle vacanze",
+   "s": "Lo zar Pietro era alto, aveva sempre fretta e voleva una casa per l'estate vicino al mare. Gliela fecero rossa e bianca, con un salone per ballare. Dicono che ci venne poco, perché c'era sempre qualcosa da fare altrove. Il palazzo però lo aspetta ancora, tutto in ordine.",
+   "f": "I lavori del parco cominciarono nel 1718 per ordine di Pietro il Grande.",
+   "checked": true
+  },
+  "kadriorg-parco": {
+   "t": "Lo stagno dei cigni",
+   "s": "In mezzo allo stagno c'è un'isola, e sull'isola un padiglione bianco. Non ci si può andare, e forse per questo lo guardano tutti. I cigni invece ci passano davanti piano, come chi abita lì e non ha niente da dimostrare.",
+   "f": "Il parco di Kadriorg è grande circa settanta ettari.",
+   "checked": true
+  },
+  "porto-idrovolanti": {
+   "t": "Il gigante del ghiaccio",
+   "s": "Quando il mare gelava, le altre navi aspettavano in fila. Poi arrivava lui, nero e grosso, e il ghiaccio faceva crac. Suur Tõll è il nome di un gigante delle storie estoni. Adesso è in pensione, legato al molo. Ma d'inverno, quando l'acqua comincia a farsi dura, gli prude la prua.",
+   "f": "Il Suur Tõll è un rompighiaccio con più di cento anni.",
+   "checked": true
+  },
+  "kiek": {
+   "t": "Che cosa si mangia oggi?",
+   "s": "Un soldato stava di guardia in cima alla torre. Doveva guardare i nemici, ma i nemici non venivano. Allora guardava giù, dentro i camini e le cucine, e sapeva prima di tutti chi faceva la zuppa e chi l'arrosto. Così la torre prese il nome che ha: sbircia in cucina.",
+   "f": "La torre fu cominciata nel 1475.",
+   "checked": true
+  }
+ }
+}
