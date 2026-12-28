@@ -1,0 +1,43 @@
+# Vietnam del Nord (`vietnam-nord`)
+
+Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
+
+## State now (28 December 2026, 23:55 UTC): facts being read, no catalogue file yet
+
+Branch `claude/vietnam-nord` (from `claude/georgia`). Nothing online, `indice.json` not touched.
+
+**Why:** 1,012 of the 29,700 answers have fewer than three proposals, 17 have none (without a car 3,627 and 66): counted again here, same numbers. Of the 1,012, by month: January 106, February 135, March 28, April 47, May 41, June 29, July 147, August 184, September 42, October 50, November 93, December 110.
+
+**Try with invented trips of the planned shape** (climate still approximate): four trips, months October to May, about 55 EUR a day, bring the 1,012 to about 720-770 (without a car to about 2,400-2,550).
+
+**Decision:** mountains only outside June to September (heavy rain, landslides, washed-out bridges). So July and August are not filled on purpose.
+
+# Facts read, with the source
+"Ricerca" = seen only in the result of a search, not on the page.
+
+## Sicurezza e ingresso
+- viaggiaresicuri.it `schede_paese/pdf/VNM.pdf` (aggiornata 6-7/9/2026, valida al 22/9/2026): nessuna zona del nord sconsigliata. Passaporto valido 6 mesi, in perfette condizioni, almeno una pagina libera; niente visto fino a 45 giorni; le compagnie chiedono il biglietto di ritorno; "occorre altresi' essere in possesso di un'assicurazione sanitaria internazionale".
+- Dal 15/4/2026 registrazione online prima dell'arrivo (Hanoi, Ho Chi Minh, Da Nang, Phu Quoc), nelle 72 ore prima: https://prearrival.immigration.gov.vn/ , da' un QR; senza, code piu' lunghe. gov.uk la dice "not mandatory" a Ho Chi Minh.
+- Zone militari o di confine chiuse: cartelli "Khu vuc cam", "Dia diem cam"; serve un permesso. Ordigni inesplosi soprattutto nelle province centrali.
+- Tifoni e piogge eccezionali giugno - ottobre/novembre, frane, alluvioni; periodo migliore novembre - marzo. gov.uk: stagione delle tempeste maggio - novembre, piogge al nord giugno - settembre, allagamenti a Hanoi e intorno.
+- Auto a noleggio solo con autista; moto sconsigliata; niente ciclo' e moto-taxi di notte. gov.uk: rischio sui bus notturni, furti sui bus; barche di notte a Ha Long: pensarci bene (affondamenti). travel.gc.ca: normali precauzioni; permesso vicino ai confini.
+- Metanolo nell'alcol fatto in casa e nei cocktail. Sigarette elettroniche vietate. Acqua del rubinetto non potabile. Dengue; malaria nelle montagne del nord (Lao Cai, Son La, Dien Bien Phu). Vaccini su consiglio medico (epatite A e B, tifo, encefalite giapponese, rabbia, tetano).
+- Contante sopra 5.000 dollari o 15 milioni di dong da dichiarare.
+- Emergenze: 113 polizia, 114 incendi, 115 ambulanza. Ambasciata: 9 Le Phung Hieu, Hanoi, +84 24 38256256 e 38256246, emergenze +84 903430950, ambasciata.hanoi@esteri.it. Fuso: Italia +6 ore, +5 con l'ora legale.
+
+## Treni, bus, traghetti
+- **seat61.com/Vietnam.htm** (30/11/2026, orari 2027, tutti i giorni): Hanoi - Ninh Binh 06:00-08:16, 08:00-10:16, 13:00-15:17, 19:20-21:36, 19:45-21:57, 21:45-00:03; Ninh Binh - Hanoi 08:18-11:10, 13:59-16:20, 16:55-19:14 e due di notte. Hanoi - Lao Cai di notte 21:45-05:20, 22:00-05:50, 22:40-06:27; Lao Cai - Hanoi 12:05-19:30, 21:25-05:15, 21:50-05:40. Hanoi - Haiphong 06:00-08:25, 09:25-12:00, 15:15-18:00, 18:10-20:55; ritorno 06:05-08:49, 09:10-11:52, 15:00-17:40, 18:40-21:15 (155.000 dong). Traghetti per Cat Ba: fino a 6 al giorno. Un euro circa 30.000 dong.
+- wander-lush.org: pullman Sapa Express Hanoi - Sapa alle 7 e alle 15, 5 ore e mezza, 400.000 dong; ritorno 7, 14, 15, passa davanti all'aeroporto. Pulmino Hanoi - Ha Giang 6 ore e mezza o 7; Hanoi - Pu Luong 3 ore e mezza - 4 e mezza, ogni giorno. Lao Cai - Sapa bus dalle 5:30 a circa le 16, un'ora o un'ora e mezza, 40.000 dong. Lao Cai - Bac Ha 6, 11, 13, 70.000 dong (guida vecchia).
+- Rough Guides: Hanoi - Lao Cai anche un treno di giorno; Hanoi - Sapa 5 ore in auto, 6 in bus.
+- Routard: auto con autista 50 - 100 dollari al giorno. Taxi con tassametro il mezzo piu' sicuro in citta'.
+
+## Prezzi (Routard, meta' 2026)
+- Un euro circa 30.300 dong; camera doppia media 11-23 EUR, "chic" 23-42; pasti 4-10; budget 25-30 EUR al giorno a testa in due. A Tet i prezzi salgono, molte banche chiuse; prelievo massimo 2,5-3 milioni di dong.
+
+## Stagioni
+- Rough Guides: montagne del nord meglio settembre - novembre e marzo - maggio; inverno freddo, gelate dicembre - febbraio; piogge maggio - settembre, il massimo luglio e agosto con ponti portati via e frane. Routard: Hanoi d'inverno grigia, pioviggine. Tet 2027: 6 febbraio 2027.
+- Mercati: Bac Ha la domenica (comincia alle 5, si svuota dalle 10; fermo a Tet), Can Cau il sabato.
+
+## Siti
+- robots.txt letti: viaggiaresicuri, gov.uk, travel.gc.ca, seat61, roughguides, routard, wander-lush, unsplash aperti per le pagine usate. **whc.unesco.org chiude ai lettori di Anthropic: non usato.**
+- Non raggiungibili da qui (non nella lista permessa): tabelle ufficiali del clima QCVN 02:2022 (sxd.travinh.gov.vn, ibst.vn), www.vietnamtourism.com, dsvn.vn, baolau.com, 12go.asia.
