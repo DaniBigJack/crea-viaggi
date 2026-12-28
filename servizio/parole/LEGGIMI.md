@@ -12,7 +12,8 @@ Nella prima pagina si può raccontare il viaggio con parole proprie. Il telefono
 
 - `DOMANDE` è l'elenco chiuso: budget, clima, selvaggio, fatica, persone, senza auto, con i soli numeri ammessi. Mese e giorni non ci sono apposta: li legge il telefono, e un'AI li indovinerebbe.
 - `rispostaRacconto()` butta tutto il resto: numeri fuori elenco, domande non fatte, parole che nella frase non ci sono, un budget preso da una cifra, una parola negata («niente freddo»). L'app ricontrolla (`aggiungi()`).
-- **Provato solo con un'AI finta.** Quante frasi capisce il modello vero non si sa: da misurare prima di accendere `RACCONTA`, con le 25 frasi di `strumenti/frasi-racconto*.json` che arrivano all'AI, poche alla volta.
+- **Il nome di un posto non è una risposta** (`daSolo()`, qui e nel telefono): «tra Marrakech e il deserto» non dice caldo, «simile alla Norvegia» non dice freddo. Nemmeno un paesaggio, un mese o una stagione da soli. Una frase fatta solo di posti e paesaggi il telefono non la manda.
+- **Il modello vero** ha letto 14 frasi il 28 dicembre 2026 con le istruzioni di prima: sicuro e veloce, ma troppo timido, e due volte ha indovinato dal nome di un posto. Le istruzioni nuove (rispondere anche al parlare di tutti i giorni, mai dal nome di un posto) sono **provate solo con un'AI finta**: da provare con il servizio vero quando arrivano su `main`, con le frasi scritte in `STATO-APP.md`, e non con gli esempi che stanno nelle istruzioni.
 - Consumo stimato, non misurato: circa 600 parole-token lette e fino a 200 scritte, cioè intorno a 15 neuroni a frase. Le domande gratis del giorno sono le stesse di «Cambia qualcosa».
 - Il servizio pubblicato prima di questa versione risponde 400 senza chiamare l'AI: l'app lo dice e va avanti da sola.
 
