@@ -6,6 +6,16 @@ Serve a capire le frasi che l'app da sola non capisce: «mia madre cammina poco 
 - L'app lo chiama da `cambia.js` (`chiediAI`), **solo** se la frase dice più di una richiesta semplice («guidare meno» resta sul telefono, «un bagno caldo dopo tanta strada» no). Se non risponde, resta quello che si era capito da soli.
 - L'AI risponde con nomi dell'elenco e parole copiate dalla frase. Il resto si butta: non può scrivere prezzi, orari o posti suoi.
 
+## La seconda domanda: «Raccontaci il viaggio» (28 dicembre 2026, non ancora provata con il modello vero)
+
+Nella prima pagina si può raccontare il viaggio con parole proprie. Il telefono legge da solo mesi, giorni, soldi, persone e posti (`racconto.js`). Al servizio arriva solo il pezzo che non ha capito, senza i nomi e i numeri che riconosce, con le domande ancora aperte: `{ tipo: 'racconto', frase, mancano: ['clima', 'fatica'] }`. La risposta è `{ risposte: { fatica: { v: 1, per: 'siamo stanchi' } } }`.
+
+- `DOMANDE` è l'elenco chiuso: budget, clima, selvaggio, fatica, persone, senza auto, con i soli numeri ammessi. Mese e giorni non ci sono apposta: li legge il telefono, e un'AI li indovinerebbe.
+- `rispostaRacconto()` butta tutto il resto: numeri fuori elenco, domande non fatte, parole che nella frase non ci sono, un budget preso da una cifra, una parola negata («niente freddo»). L'app ricontrolla (`aggiungi()`).
+- **Provato solo con un'AI finta.** Quante frasi capisce il modello vero non si sa: da misurare prima di accendere `RACCONTA`, con le 25 frasi di `strumenti/frasi-racconto*.json` che arrivano all'AI, poche alla volta.
+- Consumo stimato, non misurato: circa 600 parole-token lette e fino a 200 scritte, cioè intorno a 15 neuroni a frase. Le domande gratis del giorno sono le stesse di «Cambia qualcosa».
+- Il servizio pubblicato prima di questa versione risponde 400 senza chiamare l'AI: l'app lo dice e va avanti da sola.
+
 ## Perché Cloudflare, e perché è gratis
 
 Controllato a dicembre 2026, sulla documentazione ufficiale letta con un motore di ricerca (da rileggere il giorno che si accende):
@@ -28,6 +38,13 @@ Il 27 dicembre 2026 `gpt-oss-20b`, scaricato e fatto girare su un computer senza
 ## Limiti
 
 20 frasi al giorno per persona, contate in memoria e mai salvate: è un freno, non un muro. Chi vuole far danni può finire le frasi gratis di quel giorno, e l'app torna alle parole semplici. Non può far spendere niente.
+
+**Un limite più forte, gratis? Guardato il 28 dicembre 2026, non costruito** (cifre lette con un motore di ricerca, da rileggere nella documentazione il giorno che si decide):
+
+- **Durable Objects** (con SQLite) ci sono anche nel piano Free: 100.000 richieste e 100.000 righe scritte al giorno. È l'unico che può contare davvero «20 al giorno per persona» e «tante al giorno in tutto». Vuole due righe in `wrangler.jsonc`, e deve conservare per un giorno un'impronta dell'indirizzo IP: cambia la pagina della privacy.
+- **Rate Limiting** dei Workers: conta solo su 10 o 60 secondi, separatamente in ogni sede di Cloudflare, senza garanzia di precisione. Ferma le raffiche, non chi chiede tutto il giorno. Se è nel piano Free non è scritto chiaro.
+- **KV**: 1.000 scritture al giorno nel piano Free, e i numeri arrivano in ritardo. Troppo poco.
+- Le regole del firewall di Cloudflare vogliono un dominio proprio, che adesso non c'è.
 
 ## Come si pubblica
 

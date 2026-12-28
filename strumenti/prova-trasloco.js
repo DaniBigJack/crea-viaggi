@@ -163,7 +163,7 @@ async function browserVero() {
 
   // La stessa pagina, aperta da due indirizzi veri: dice chi tiene in linea l'app in ognuno dei due
   await passo('la privacy nomina GitHub al vecchio indirizzo e Firebase al nuovo, e il numero dei servizi è quello vero', async visto => {
-    const cfg = fs.readFileSync(path.join(radice, 'config.js'), 'utf8'), giusti = 5 + (/^window\.MODIFICHE = true;$/m.test(cfg) && /^window\.PAROLE_AI = 'https:/m.test(cfg));   // con l'AI di «Cambia qualcosa» c'è anche Cloudflare
+    const cfg = fs.readFileSync(path.join(radice, 'config.js'), 'utf8'), giusti = 5 + (/^window\.(MODIFICHE|RACCONTA) = true;$/m.test(cfg) && /^window\.PAROLE_AI = 'https:/m.test(cfg));   // con l'AI di «Cambia qualcosa» o di «Raccontaci il viaggio» c'è anche Cloudflare
     for (const [casa, github] of [['https://danibigjack.github.io/crea-viaggi/', true], ['https://nuovo.example/', false]]) {
       const { cx, p } = await telefono({ serviceWorkers: 'block' });
       await cx.route(casa + '**', r => { const f = r.request().url().slice(casa.length).replace(/\?.*/, '') || 'index.html'; app.has(f) ? r.fulfill({ contentType: TIPI[path.extname(f).slice(1)], body: fs.readFileSync(path.join(radice, f)) }) : r.abort(); });
