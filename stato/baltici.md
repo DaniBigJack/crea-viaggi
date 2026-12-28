@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## On branch `claude/baltici`, not online: it waits for the owner's look (written on 28 December 2026)
+## Online since 28 December 2026, with the owner's yes
 
 **25 places with photo, 12 drafts, 10 rides, 3 routes by train and bus without a car, map, driving times, 20 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (25 chapters), games.** Ids: places and rides `lt-`, `lv-`, `ee-`, routes `bal-`; the flight test is `node strumenti/prova-voli.js '^(lt|lv|ee|bal)'`.
 

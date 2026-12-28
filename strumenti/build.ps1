@@ -61,7 +61,7 @@ $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
   $covers = [ordered]@{}; foreach ($r in $routes) { $covers[$r.photo] = Get-Part $photos.($r.photo) @('author', 'licence', 'licence_url', 'url') }
   $row = [ordered]@{
     id = $id
-    dest = [ordered]@{ name = $d.name; climate = Get-Part $d.climate @('tmax_c', 'tmin_c') }
+    dest = [ordered]@{ name = $d.name; country = $d.country; towns = @($d.bases | ForEach-Object { $_.name }); climate = Get-Part $d.climate @('tmax_c', 'tmin_c') }   # country and towns: racconto.js knows which places a sentence names
     routes = @($routes | ForEach-Object {
       $x = Get-Part $_ @('id', 'name', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'budget_day_eur')
       $x.cost = Get-Cost $_ $d

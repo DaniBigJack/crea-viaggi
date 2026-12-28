@@ -1,0 +1,414 @@
+// «Raccontaci il viaggio»: una frase scritta con parole proprie ("una settimana a maggio in due, circa 900 euro") diventa le risposte delle sei domande. Solo calcoli: niente pagina, niente rete, niente AI. La frase non si salva e da qui non parte.
+// Non tira a indovinare. Quello che non è detto resta aperto; quello che è detto in due modi diversi resta aperto, con le risposte fra cui scegliere; quello che le domande non chiedono si dice. La pagina è verifica.js, il servizio dell'AI servizio/parole/.
+// Prove: strumenti/prova-racconto.js. Una frase vera che va storta si aggiunge prima lì.
+(function (root) {
+  const P = typeof module === 'object' ? require('./parole.js') : root.Parole, LUNGO = P.LUNGO;
+  const CHIAVI = ['mese', 'giorni', 'budget', 'clima', 'selvaggio', 'fatica'];
+  // Una lettera per una, come in parole.js, più quelle del nord e della Turchia: "Tromsø" si trova scrivendo "tromso"
+  const LETTERE = { 'ø': 'o', 'Ø': 'o', 'ł': 'l', 'Ł': 'l', 'ı': 'i', 'æ': 'a', 'Æ': 'a', 'ð': 'd', 'Ð': 'd', 'þ': 't', 'Þ': 't' };
+  const piano = s => P.liscio(String(s).replace(/[øØłŁıæÆðÐþÞ]/g, c => LETTERE[c]));
+  const re = (s, f = 'g') => new RegExp(s, f), sicura = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  // ——— i numeri a parole: "millecinquecento", "venticinque" ———
+  const DECINE = { dieci: 10, venti: 20, trenta: 30, quaranta: 40, cinquanta: 50, sessanta: 60, settanta: 70, ottanta: 80, novanta: 90 };
+  function parola(w) {
+    if (!w) return null; if (P.NUMERI[w]) return P.NUMERI[w]; if (DECINE[w]) return DECINE[w];
+    const mila = w.match(/^(.*?)(mila|mille)(.*)$/), cento = !mila && w.match(/^(.*?)cento(.*)$/), resto = (n, r) => { if (!r) return n; const x = parola(r); return x == null ? null : n + x; };
+    if (mila) { const k = mila[1] ? parola(mila[1]) : 1; return k == null || (mila[2] === 'mille') === !!mila[1] ? null : resto(k * 1000, mila[3]); }
+    if (cento) { const k = cento[1] ? parola(cento[1]) : 1; return k == null || k > 9 ? null : resto(k * 100, cento[2]); }
+    for (const [d, n] of Object.entries(DECINE)) if (n > 10 && w.startsWith(d.slice(0, -1))) { const u = P.NUMERI[w.slice(d.length)] || P.NUMERI[w.slice(d.length - 1)]; if (u && u < 10) return n + u; }
+    return null;
+  }
+  const numero = s => /^\d/.test(s) ? Number(s.replace(/[.' ](?=\d{3}\b)/g, '').replace(',', '.')) : parola(s);
+
+  // ——— i posti ———
+  const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  // I posti più chiesti che il catalogo può non avere: il Paese, poi quello che ci sta dentro. Serve solo a dire "non c'è ancora", o "in Grecia abbiamo Creta": che cosa c'è davvero lo dice sempre il catalogo, che si guarda prima
+  const MONDO = `Italia|Sardegna|Sicilia|Toscana|Puglia|Salento|Calabria|Campania|Basilicata|Umbria|Liguria|Cinque Terre|Dolomiti|Trentino|Alto Adige|Valle d'Aosta|Veneto|Friuli|Lombardia|Piemonte|Abruzzo|Molise|Emilia Romagna|Costiera Amalfitana|Capri|Ischia|Elba|Pantelleria|Lampedusa|Eolie|Egadi|Matera|Venezia|Roma|Firenze|Napoli|Milano|Torino|Bologna|Genova|Verona|Siena|Pisa|Palermo|Catania|Siracusa|Cagliari|Lago di Garda|Gargano|Cilento
+Francia|Parigi|Provenza|Corsica|Normandia|Bretagna|Costa Azzurra|Nizza|Marsiglia|Lione|Alsazia|Camargue|Disneyland
+Spagna|Barcellona|Madrid|Andalusia|Siviglia|Granada|Valencia|Malaga|Maiorca|Minorca|Ibiza|Formentera|Baleari|Galizia|Paesi Baschi|Bilbao|Cammino di Santiago|Fuerteventura|Lanzarote|Gran Canaria
+Portogallo|Lisbona|Porto|Algarve|Madera
+Grecia|Atene|Santorini|Mykonos|Corfù|Rodi|Zante|Cefalonia|Naxos|Paros|Milos|Peloponneso|Salonicco|Cicladi|Karpathos
+Turchia|Istanbul|Cappadocia|Efeso|Pamukkale|Bodrum
+Croazia|Dubrovnik|Spalato|Istria|Zara|Hvar|Dalmazia
+Slovenia|Lubiana
+Bosnia|Sarajevo|Mostar
+Montenegro|Cattaro
+Serbia|Belgrado
+Macedonia
+Kosovo
+Bulgaria
+Ungheria|Budapest
+Austria|Vienna|Salisburgo|Tirolo|Innsbruck
+Germania|Berlino|Monaco di Baviera|Baviera|Foresta Nera|Amburgo|Colonia|Dresda
+Svizzera|Zurigo|Ginevra|Lucerna
+Belgio|Bruxelles|Bruges
+Olanda|Paesi Bassi|Amsterdam|Rotterdam
+Lussemburgo
+Repubblica Ceca|Praga
+Slovacchia|Bratislava
+Polonia|Varsavia|Danzica|Breslavia
+Romania|Maramures|Bucovina
+Moldavia
+Ucraina
+Russia|Mosca|San Pietroburgo
+Estonia|Tallinn
+Lettonia|Riga
+Lituania|Vilnius
+Finlandia
+Svezia|Stoccolma
+Danimarca|Copenaghen|Isole Faroe|Groenlandia
+Norvegia|Oslo|Svalbard|Capo Nord
+Islanda
+Irlanda|Dublino
+Regno Unito|Gran Bretagna|Inghilterra|Londra|Scozia|Edimburgo|Galles|Cornovaglia
+Malta
+Cipro
+Georgia
+Armenia
+Azerbaigian
+Marocco|Fes|Casablanca|Chefchaouen|Tangeri
+Tunisia|Djerba
+Algeria
+Egitto|Cairo|Sharm el Sheikh|Marsa Alam|Hurghada|Mar Rosso
+Giordania|Petra
+Israele|Gerusalemme
+Libano
+Oman
+Emirati Arabi|Dubai|Abu Dhabi
+Qatar
+Arabia Saudita
+Iran
+Uzbekistan|Samarcanda
+India|Rajasthan|Kerala|Ladakh
+Nepal
+Bhutan
+Sri Lanka
+Maldive
+Thailandia|Phuket|Koh Samui
+Vietnam|Hanoi
+Cambogia|Angkor
+Laos
+Birmania|Myanmar
+Malesia|Borneo
+Singapore
+Indonesia|Bali|Giava|Lombok
+Filippine
+Cina|Pechino|Shanghai|Tibet|Hong Kong
+Taiwan
+Mongolia
+Corea
+Giappone|Tokyo|Hokkaido|Okinawa|Hiroshima|Monte Fuji
+Australia|Sydney|Melbourne
+Nuova Zelanda|Auckland
+Polinesia|Tahiti|Bora Bora
+Figi
+Stati Uniti|USA|New York|California|Florida|Miami|Los Angeles|San Francisco|Las Vegas|Hawaii|Alaska|Boston|Chicago|Grand Canyon|Yellowstone|New Orleans|Texas
+Canada|Toronto|Vancouver|Montreal|Quebec
+Messico|Città del Messico|Oaxaca|Chiapas|Baja California
+Guatemala
+Belize
+Nicaragua
+Panama
+Cuba|Avana
+Repubblica Dominicana|Santo Domingo
+Giamaica
+Colombia
+Ecuador|Galapagos
+Perù|Machu Picchu|Cusco
+Bolivia
+Cile|Atacama|Isola di Pasqua
+Argentina|Buenos Aires|Patagonia
+Brasile|Rio de Janeiro|Amazzonia
+Uruguay
+Venezuela
+Kenya|Masai Mara
+Tanzania|Zanzibar|Serengeti|Kilimangiaro
+Uganda
+Etiopia
+Madagascar
+Mauritius
+Seychelles
+Sudafrica|Città del Capo
+Namibia
+Botswana
+Senegal
+Capo Verde`.split('\n').map(r => r.split('|'));
+  // Zone larghe: nessuna domanda le chiede, e il catalogo si sfoglia da «Tutte le mete»
+  const ZONE = /\b(?:nord|sud|est|centro) ?(?:europa|america|est asiatico)|\b(?:europa|asia|africa|america|oceania)(?: (?:del (?:nord|sud)|centrale|orientale))?\b|\b(?:scandinavia|caraibi|mediterraneo|balcani|paesi (?:nordici|baltici)|medio oriente|estremo oriente|tropici)\b/g;
+  // Sono anche parole comuni, o nomi di persona: contano solo con la maiuscola
+  const MAIUSCOLE = new Set('porto riga mosca colonia lione rodi elba zara petra pico faial nelson hella reine nara vik flam loen odda mertola'.split(' '));
+  const GENERICHE = new Set('costa isola valle nord nuova monti lago laghi terra mare grande'.split(' '));
+  const paesi = D => String(D.dest.country || '').split(/,|\/| e /).map(s => s.trim()).filter(Boolean);
+  // I nomi che si riconoscono: { n: il nome liscio, che: 'meta' o 'fuori', id o paese, largo: è solo il nome del Paese }. I più lunghi per primi: "Costa Rica" prima di "costa"
+  const memoria = new WeakMap();
+  function nomi(cat) {
+    if (memoria.has(cat)) return memoria.get(cat);
+    const L = new Map(), metti = (nome, x) => { const n = piano(nome).trim(); if (n.length < 3) return; const y = L.get(n); if (!y) L.set(n, { n, nome, ids: [], ...x }); else if (y.che === 'meta' && x.che === 'meta') { y.largo &&= x.largo; } const z = L.get(n); if (x.id && !z.ids.includes(x.id)) z.ids.push(x.id); };
+    for (const D of cat.destinazioni) {
+      for (const p of paesi(D)) metti(p, { che: 'meta', id: D.id, largo: true });
+      for (const p of D.dest.name.split(/[:,()]| e | del(?:la)? | dei /)) { const s = p.trim().replace(/^(?:la|il|lo|l'|i|le) ?/i, ''); if (/^\p{Lu}/u.test(s) && !GENERICHE.has(piano(s).split(' ')[0])) { metti(s, { che: 'meta', id: D.id, largo: paesi(D).some(x => piano(x) === piano(s)) }); for (const w of s.split(' ')) if (/^\p{Lu}/u.test(w) && w.length > 4) metti(w, { che: 'meta', id: D.id, largo: paesi(D).some(x => piano(x) === piano(w)) }); } }
+      for (const t of D.dest.towns || []) for (const p of t.split(/[,()/]| e /)) if (p.trim().length > 3) metti(p.trim(), { che: 'meta', id: D.id });
+    }
+    for (const [paese, ...posti] of MONDO) for (const nome of [paese, ...posti]) metti(nome, { che: 'fuori', paese });
+    const fatto = [...L.values()].sort((a, b) => b.n.length - a.n.length); memoria.set(cat, fatto); return fatto;
+  }
+
+  // ——— gli errori di battitura ———
+  const VERE = new Set('marco mario maria carlo carla romeo giorno giornata giornate giungo aprire aprirle aprirsi gennaro angosto romana romani romano greca greco franca titolo persona bambino bambina bambine coppie settimanale marchi corsia vienne'.split(' ')), BERSAGLI = [...MESI, 'settimana', 'settimane', 'giorni', 'persone', 'bambini', 'budget', 'primavera', 'autunno', 'inverno', 'macchina', 'economico', 'coppia'];
+  const stretta = w => w.replace(/(.)\1+/g, '$1');
+  // Una lettera in più, in meno, diversa, o due scambiate
+  function vicine(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    const c = a.slice(i), d = b.slice(i); return c.slice(1) === d.slice(1) || c.slice(1) === d || c === d.slice(1) || c.length > 1 && c[0] === d[1] && c[1] === d[0] && c.slice(2) === d.slice(2);
+  }
+  function giusta(w, posti) {
+    if (w.length < 5 || VERE.has(w) || BERSAGLI.includes(w) || posti.has(w)) return w;
+    const s = stretta(w), va = b => b[0] === w[0] && (s === stretta(b) || stretta(b).length > 5 && vicine(s, stretta(b)));
+    return BERSAGLI.find(va) || [...posti].find(b => b.length > 5 && b[0] === w[0] && (s === stretta(b) || b.length > 6 && w.length > 5 && vicine(s, stretta(b)))) || w;
+  }
+  // Il testo liscio e corretto, con la strada per tornare alle parole com'erano scritte
+  function pulisci(vero, posti) {
+    let t = ''; const da = [];
+    for (const m of piano(vero).matchAll(/[a-z]+|[^a-z]+/g)) { const w = /^[a-z]/.test(m[0]) ? giusta(m[0], posti) : m[0]; for (let i = 0; i < w.length; i++) { t += w[i]; da.push(m.index + (i === w.length - 1 ? m[0].length - 1 : Math.min(i, m[0].length - 1))); } }
+    return { t, da };
+  }
+
+  // ——— i soldi ———
+  // Il budget delle domande è a persona, al giorno e senza volo. soldi: { eur: [da, a], per: 'testa', 'tutti' o '', giorno, notte, volo: 'dentro', 'fuori' o '' }
+  // Restituisce { v } se il conto dà una risposta sola, altrimenti { conti: [{ come, giorno, v }], manca }: la pagina li fa vedere e chiede. "900 euro in due": a testa o in tutto?
+  function conto(s, giorni, persone, R) {
+    const [b1, b2] = R.budget_day_eur, fascia = n => n <= b1 ? 0 : n <= b2 ? 1 : 2;
+    if (s.notte) return { conti: [], manca: 'notte' }; if (s.volo === 'dentro') return { conti: [], manca: 'volo' }; if (!s.giorno && !giorni) return { conti: [], manca: 'giorni' };
+    const come = s.per ? [s.per] : persone === 1 || s.giorno && !persone ? ['testa'] : persone ? ['testa', 'tutti'] : ['testa', '?'], conti = [];
+    for (const c of come) { if (c === '?' || c === 'tutti' && !persone) continue; const a = s.eur.map(e => e / (s.giorno ? 1 : giorni) / (c === 'tutti' ? persone : 1)); conti.push({ come: c, giorno: a.map(Math.round), v: [...new Set(a.map(fascia))] }); }
+    const v = [...new Set(conti.flatMap(x => x.v))];
+    // Non si sa in quanti: se già a testa è basso, diviso fra più persone resta basso
+    if (v.length === 1 && (!come.includes('?') && !(s.per === 'tutti' && !persone) || v[0] === 0)) return { v: v[0], conti };
+    return { conti, manca: come.includes('?') || s.per === 'tutti' && !persone ? 'persone' : '' };
+  }
+
+  // ——— la frase ———
+  const N = `(\\d{1,3}|un|uno|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|tredici|quattordici|quindici|venti|trenta)`, M = `(${MESI.join('|')})`, CORTI = `(${MESI.join('|')}|gen|feb|mar|apr|mag|giu|lug|ago|sett?|ott|nov|dic)`, mese = w => MESI.findIndex(m => m.startsWith(w.slice(0, 3))) + 1;
+  const FRA = `(?:(?:a|ad|al|allo|alla|ai|in|nel|nella|il|lo|la|i|gli|le|di|del|dei|della|da|dal|un|una|uno|e|o|ne|mi|ci|si|vogliamo|voglio|vorremmo|vorrei|cerchiamo|cerco|piace|piacciono|piacerebbe|amo|amiamo|sopport\\w+|regg\\w+|andare|partire|viaggiare|fare|stare|posso|possiamo|troppo|tanto|molto|per|con|sia|essere|post[oi]|viaggi\\w*|vacanz\\w+|clima|paes[ei]|mare|local\\w+)\\s+|l'|d'|dell'|all'|nell'|dall')*`;
+  const NEGA = re(`\\b(?:non|tranne|evit\\w*|eccetto|esclus\\w+|mai|niente|nessun\\w*|no|odi\\w+|detest\\w*|senza|basta)\\s+${FRA}(?:[\\w]+\\s+(?:e|o|ne)\\s+${FRA})?$`, '');
+  const PASSATO = /\b(?:siamo|sono|eravamo|ero) (?:gia |appena )?(?:stat|andat|tornat)[aieo]\b|\b(?:abbiamo|ho) (?:gia |appena )?(?:visto|fatto|visitato)\b|\bgia (?:stat|vist|visitat)[aieo]\b|\bl'anno scorso\b/;
+  const GENTE = '(?:bambin|bimb|ragazz|figli|minor|neonat|nipot)\\w*', CARO = "(?:moglie|marito|fidanzat[oa]|ragazz[oa]|compagn[oa]|partner|amic[oa]|sorella|fratello|madre|mamma|padre|papa|babbo|figli[oa]|nonn[oa]|cugin[oa]|zi[oa]|suocer[oa]|nipote|collega)\\b";
+  // Quello che il catalogo non sa, detto in una parola: non serve chiederlo nemmeno all'AI
+  const SERVIZI = /\b(?:hotel|alberg\w*|ostell\w*|appartament\w*|b&b|resort|villagg\w+ turistic\w*|all inclusive|tutto incluso|ristorant\w*|piscin\w*|spa|vol[oi]|aere[oi]|aeroport\w*|prenot\w*|bigliett\w*|codice|telefon\w*|tel|taxi|discotec\w*|concert\w*|wi-?fi|settimana bianca|parchegg\w*|assicurazion\w*|passaport\w*|cane|cani|gatt[oi]|camper|roulotte|moto|bici\w*|crocier\w*|nave|barca a vela|sciare|sci|snowboard|immersion\w*|surf|windsurf|kite\w*|golf|yoga|pescare|lontan\w+|vicin\w+|distan\w+|mangi\w+|cib[oi]|cucina|vin[oi]|enogastronomi\w+|shopping)\b/;
+  const VUOTE = new Set(('siamo sono saremo saremmo abbiamo avremmo avrei essere avere stare andare partire partiamo parto partenza viaggiare viaggio viaggi viaggiamo vacanza vacanze giro giri fare facciamo trovare trova cercare cerchiamo cerco cerca posto posti qualche qualcosa meta mete dove quando come circa massimo max minimo almeno budget euro eur spesa spendere spendendo costo costi soldi giorno giorni notte notti settimana settimane mese mesi periodo date data clima tempo temperatura temperature gradi persone persona amici amiche famiglia coppia solo sola soli insieme anni eta bambini bambino figli figlio figlia moglie marito tutti tutto tutta tutte andiamo andremo bello bella belli belle bel buono buona proprio davvero molto molta tanto tanta poco poca piu meno troppo troppa oppure inizio fine meta primi verso intorno durante ora adesso prossimo prossima anno estate inverno primavera autunno euro testa totale compreso incluso escluso tipo ideale sogno sognamo piace piacciono amiamo adoriamo niente non senza nel nella nei nelle dal dalla dei delle degli alle agli sul sulla sulle sugli per con tra fra ogni nostro nostra nostri nostre mio mia miei mie noi voi loro ci mi vi si ne sia vorrei vorremmo voglio vogliamo vorrebbe vogliono piacerebbe avrei sui sotto sopra ferie quindi pero allora poi anche ritorno tornare torniamo torno rientro andata lunedi martedi mercoledi giovedi venerdi sabato domenica dintorni zona zone ciao buongiorno salve grazie prego favore please altro altri altre cosa cose persona forse magari penso pensavamo pensavo abbastanza possibile possibilmente preferibilmente preferenza almeno certo certa stesso stessa ecc eccetera qualsiasi qualunque sola so dopo prima entro mai stato stati stata state posso possiamo lavoro libero libera liberi scoperta solo vedere visitare chiamo dormire quale quali questo questa chi che non').split(' '));
+  const tiene = s => piano(s).split(/[^a-z]+/).filter(w => w.length > 2 && !VUOTE.has(w) && !P.NUMERI[w]);   // le parole che dicono qualcosa
+
+  const PAUSA = /[;:!?\n]|[.,](?!\d)|\b(?:ma|pero)\b/g;   // dove finisce un pezzo di frase: il punto di "2.500" no
+
+  // cat: il sommario (destinazioni e regole). oggi: aaaa-mm-gg. citta: le città di partenza { chiave: nome }
+  // Restituisce { r: { mese: { v, per } … } le risposte capite, con le parole da cui vengono; aperte: { giorni: { tra, detto, corto, lungo } } quelle dette a metà; persone, citta, senza: { v, per } o null; mete: [{ id, per }]; fuori: [{ nome, per, ids }] i posti che il catalogo non ha, con le mete dello stesso Paese;
+  //   altro: [{ per, che, voglie }] quello che si è capito ma le domande non chiedono; dubbi: i pezzi non capiti; soldi; chiedere: { frase, mancano } quello che resta per l'AI, o null }
+  function capisci(testo, { cat, oggi, citta = {} }) {
+    const vero = String(testo ?? '').normalize('NFC').slice(0, LUNGO), R = cat.regole.matching, NOMI = nomi(cat), { t, da } = pulisci(vero, new Set(NOMI.flatMap(x => /^[a-z]+$/.test(x.n) ? [x.n] : [])));
+    let v = t;   // il testo che resta da leggere: quello già letto diventa ###
+    const x = { r: {}, aperte: {}, persone: null, citta: null, senza: null, mete: [], fuori: [], altro: [], dubbi: [], soldi: null, chiedere: null }, voci = Object.fromEntries(CHIAVI.map(k => [k, []]));
+    const scritto = (a, z) => vero.slice(da[a], (da[z - 1] ?? -1) + 1).replace(/\s+/g, ' ').trim(), leva = (a, z) => { v = v.slice(0, a) + '#'.repeat(z - a) + v.slice(z); };
+    const inizio = a => { const m = [...t.slice(0, a).matchAll(PAUSA)].at(-1); return m ? m.index + m[0].length : 0; }, fine = a => { const m = t.slice(a).search(PAUSA); return m < 0 ? t.length : a + m; };
+    const nega = a => NEGA.test(t.slice(inizio(a), a)), prima = (a, r) => re(`(?:^|[^a-z])(?:${r})\\s*$`, '').test(t.slice(Math.max(0, a - 40), a));
+    // Ogni parola trovata si legge una volta sola. fai(m, a, z) restituisce false se non va bene, 'resta' se la parola serve ancora a chi legge dopo
+    const trova = (r, fai) => { for (const m of [...v.matchAll(typeof r === 'string' ? re(r) : r)]) { const a = m.index, z = a + m[0].length; if (!m[0] || v.slice(a, z).includes('#')) continue; const e = fai(m, a, z); if (e !== false && e !== 'resta') leva(a, z); } };
+    // vv: le risposte possibili. forse: da sola non basta a rispondere. meglio: quella che si prende se niente la contraddice
+    // Una parola negata non risponde mai: "non vogliamo un posto freddo" non vuol dire freddo. I modi di dire con la negazione dentro ("non troppo caldo") si leggono prima, interi
+    const dice = (k, vv, a, z, altro = {}) => { const no = !['mese', 'giorni'].includes(k) && nega(a); voci[k].push({ v: no ? [] : [].concat(vv), per: scritto(a, z), ...altro, ...(no && { forse: true }) }); };
+
+    // Quello che è già successo non è un desiderio: "siamo stati in Norvegia a luglio"
+    for (const m of [...t.matchAll(re(PASSATO.source))]) { const a = inizio(m.index), z = fine(m.index); if (v.slice(a, z).includes('#')) continue; x.altro.push({ per: scritto(a, z), che: 'passato' }); leva(a, z); }
+
+    // ——— date ———
+    const [aa, mm, gg] = oggi.split('-').map(Number), giorniTra = (g1, m1, g2, m2) => Math.round((Date.UTC(m2 < m1 ? 2028 : 2027, m2 - 1, g2) - Date.UTC(2027, m1 - 1, g1)) / 864e5) + 1, bene = (g, m) => g >= 1 && g <= 31 && m >= 1 && m <= 12;
+    const [d1, d2] = R.days, durata = (n, a, z, altro = {}) => dice('giorni', n < d1 || n > d2 ? [] : n, a, z, { ...altro, ...(n < d1 ? { corto: true, forse: true } : n > d2 ? { lungo: true, forse: true } : {}) });
+    const periodo = (g1, m1, g2, m2, a, z) => { if (!bene(g1, m1) || !bene(g2, m2)) return false; const n = giorniTra(g1, m1, g2, m2); if (n < 2) return false; dice('mese', m1, a, z, n > 45 ? { forse: true } : {}); if (n <= 21) durata(n, a, z); };
+    const G = '(\\d{1,2}|primo)', g = s => s === 'primo' ? 1 : Number(s);
+    trova(`\\b(?:dal|dall'|da|tra il|fra il)\\s*${G}°?\\s*(?:di )?${CORTI}?\\.?\\s*(?:al|all'|e il|fino al|-)\\s*${G}°?\\s*(?:di )?${CORTI}\\b`, (m, a, z) => { const m2 = mese(m[4]), m1 = m[2] ? mese(m[2]) : g(m[1]) > g(m[3]) ? (m2 + 10) % 12 + 1 : m2; return periodo(g(m[1]), m1, g(m[3]), m2, a, z); });
+    trova(`\\b(\\d{1,2})\\s*[-–]\\s*(\\d{1,2})\\s+${M}\\b`, (m, a, z) => periodo(g(m[1]), mese(m[3]), g(m[2]), mese(m[3]), a, z));
+    // "Partiamo da Torino il 3 agosto e torniamo il 12": due date con in mezzo altre parole, che servono ancora
+    const SETT = '(?:(?:lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica) )?'; trova(`\\b(?:il |dal )?${SETT}${G}°?(?: (?:di )?${M})?\\b([^.;\\d#]{0,40}\\b(?:ritorn|torn|rientr)\\w*[ :]+(?:il |a casa |al )*${SETT})${G}°?(?: (?:di )?${M})?\\b(?! ?(?:giorn|notti|persone|ann|euro))`, (m, a, z) => { if (!m[2] && !m[5]) return false; const g1 = g(m[1]), g2 = g(m[4]), m2 = m[5] ? mese(m[5]) : g(m[1]) > g2 ? mese(m[2]) % 12 + 1 : mese(m[2]), m1 = m[2] ? mese(m[2]) : m2; if (periodo(g1, m1, g2, m2, a, z) === false) return false; const c = m[0].indexOf(m[3]); leva(a, a + c); leva(a + c + m[3].length, z); return 'resta'; });
+    trova('\\b(?:dal )?(\\d{1,2})[/.](\\d{1,2})(?:[/.](?:20)?\\d{2})?\\s*(?:-|–|al|a)\\s*(\\d{1,2})[/.](\\d{1,2})(?:[/.](?:20)?\\d{2})?\\b', (m, a, z) => periodo(+m[1], +m[2], +m[3], +m[4], a, z));
+    trova(`(?:\\b(?:il|dal|dall'|l') ?)?\\b${G}°? (?:di )?${M}\\b(?: 20\\d\\d)?`, (m, a, z) => { if (!bene(g(m[1]), mese(m[2]))) return false; if (!nega(a)) dice('mese', mese(m[2]), a, z); });
+    trova('\\b(?:(?:il|dal|al) )(\\d{1,2})/(\\d{1,2})(?:/(?:20)?\\d{2})?\\b', (m, a, z) => bene(+m[1], +m[2]) && dice('mese', +m[2], a, z));
+    // "Tra due mesi", "fra tre settimane": si conta da oggi. "Tra 5 e 7 giorni" invece è una durata
+    trova(`\\b(?:tra|fra) (?:circa )?${N} (giorni|settiman[ae]|mes[ei])\\b`, (m, a, z) => { const n = numero(m[1]), d = new Date(Date.UTC(aa, mm - 1, gg)); if (m[2][0] === 'm') { dice('mese', (mm - 1 + n) % 12 + 1, a, z); return; } d.setUTCDate(gg + n * (m[2][0] === 's' ? 7 : 1)); dice('mese', d.getUTCMonth() + 1, a, z); });
+    trova('\\b(?:il |nel |dal )?(?:mese prossimo|prossimo mese)\\b', (m, a, z) => dice('mese', mm % 12 + 1, a, z));
+    // Gli anni di chi parte non sono giorni né persone
+    trova('\\b(?:(?:di|da|ho|ha|hanno|abbiamo) )?\\d{1,2}(?:(?:,| e| o|/|-) ?\\d{1,2})* ann[oi]\\b', () => {});
+
+    // ——— in quanti ———
+    const quanti = (n, a, z) => { if (n < 1 || n > 12) return false; x.persone ||= { v: n, per: scritto(a, z) }; };
+    trova(`\\b${N} adult[oi](?:(?:,| e| con| \\+) ?${N} ${GENTE})?`, (m, a, z) => quanti(numero(m[1]) + (m[2] ? numero(m[2]) : 0), a, z));
+    trova(`\\b(?:famiglia|gruppo) (?:di|da) ${N}\\b(?: persone)?`, (m, a, z) => quanti(numero(m[1]), a, z));
+    trova(`\\b(?:siamo |in )?${N} coppie\\b`, (m, a, z) => quanti(numero(m[1]) * 2, a, z));
+    trova(`\\bcon (?:altr[ie] )?${N} (?:amic\\w+|person\\w+|collegh\\w+)`, (m, a, z) => quanti(numero(m[1]) + 1, a, z));
+    const GRUPPO = '(?:persone|pax|adulti|amic\\w+|ragazz\\w+)', tanti = (m, a, z) => { const w = m.slice(1).find(Boolean); return !/^una?$|^uno$/.test(w) && !/^per \S+$/.test(m[0]) && quanti(numero(w), a, z); };
+    trova(`\\b(?:siamo |saremo |saremmo )?(?:in |per |noi )?${N} ${GRUPPO}\\b`, tanti);
+    // Senza "persone" conta solo se dopo non c'è un'altra cosa: "in due settimane", "per 3 notti", "siamo tre famiglie"
+    trova(`\\b(?:(?:siamo |saremo |saremmo )?(?:in|per) ${N}|siamo ${N}|noi ${N})\\b(?! ?(?:giorn|gg|settiman|nott|mes[ei]|ore|ann[oi]|euro|eur|€|tapp|citta|isol|post|paes|part|cammer|camer|stanz|volt|copp|famigl|\\d))(?!,? (?:con|e|piu) (?:i |le )?(?:mie[i]? |nostr[ie] )?${N} ${GENTE})`, tanti);
+    trova('\\b(?:in cop+ia|(?:siamo |per )?una coppia|viaggio di nozze|luna di miele)\\b', (m, a, z) => quanti(2, a, z));
+    trova('\\b(?:da sol[oa]|in solitaria|per una persona)\\b', (m, a, z) => quanti(1, a, z));
+    // "Con mia moglie e due figli", "io, mio marito e i nostri due figli": si contano, ma solo se si capisce chi sono tutti. "Con due bambini" non dice quanti grandi ci sono
+    trova(`\\b(?:(io)(?:,| e| con)?|con|insieme a)\\s+(?:(?:il |la |un |una |un'|i |le )?(?:mi[ao] |nostr[aoei] |su[ao] )?${CARO}|(?:i |le )?(?:mie[i]? |nostr[ie] )?${N} ${GENTE}|i miei genitori|i miei(?! (?:\\w+ )?(?:${GENTE}|amici|cari|cugini|zii|nonni|fratelli|suoceri|colleghi)))(?:(?:,| e|, e| con) (?:(?:il |la |un |una |un')?(?:mi[ao] |nostr[aoei] )?${CARO}|(?:i |le )?(?:mie[i]? |nostr[ie] )?${N} ${GENTE}|i miei genitori))*(?! ?(?:e|,) (?:i|le|gli|altr|dei|degli) )`, (m, a, z) => {
+      const s = m[0], cari = (s.match(re(`\\b${CARO}`)) || []).length, miei = /i miei genitori|i miei$|i miei(?=,| e\b| con\b)/.test(s) ? 2 : 0, L = [...s.matchAll(re(`\\b${N} ${GENTE}`))].reduce((n, y) => n + numero(y[1]), 0); if (!m[1] && !cari && !miei) return;
+      quanti(1 + cari + miei + L, a, z); });
+    trova(`\\b(?:(?:i |le |con |dei |due |tre )?(?:nostri |miei )?${N} ${GENTE})`, () => {});
+
+    // ——— da dove, e verso dove ———
+    const partenze = [], CITTA = Object.entries(citta).map(([k, n]) => [k, piano(n).split(' ')[0]]), ALTRE = 'genova|trieste|ancona|pescara|rimini|parma|perugia|trapani|alghero|reggio|trento|bolzano|udine|padova|treviso|brescia|modena|ferrara|livorno|siena|salerno|lecce|foggia|messina|siracusa|sassari|cuneo|novara|varese|como|la spezia';
+    trova(`\\b(?:(?:in )?parten\\w+(?: da|:)?|part\\w+ da|vol\\w+ da|aeroporto di|viv\\w+ a|abit\\w+ a|da|vicino a) (${[...CITTA.map(c => c[1]), ALTRE].join('|')})\\b(?: terme)?`, (m, a, z) => partenze.push({ v: CITTA.find(c => c[1] === m[1])?.[0] || 'altra', per: scritto(a, z) }));
+    if (new Set(partenze.map(y => y.v)).size > 1) x.altro.push({ per: partenze.map(y => y.per).join(', '), che: 'citta' }); else x.citta = partenze[0] || null;
+    const PER = "(?:(?:in|a|ad|al|alla|alle|ai|agli|nel|nella|nelle|sul|sulla|sulle|per|verso|visitare|vedere|il|la|le|l'|i|gli|lo|del|della|delle|dell') ?)*";
+    const posti = []; for (const y of NOMI) trova(`\\b${sicura(y.n)}\\b`, (m, a, z) => {
+      if (MAIUSCOLE.has(y.n) && !/\p{Lu}/u.test(vero[da[a]])) return false; if (y.paese === 'Italia' && !prima(a, "in|a|ad|al|alla|alle|sul|sulla|sulle|nel|nella|per|verso|visitare|vedere|la|il|le|l'") && CITTA.some(c => c[1] === y.n)) { x.altro.push({ per: scritto(a, z), che: 'citta' }); leva(a, z); return false; }
+      const inizia = a - t.slice(Math.max(0, a - 30), a).match(re(`(?:\\b${PER})?$`, ''))[0].length;
+      if (nega(a) || /\bne l?'?$/.test(t.slice(Math.max(0, a - 5), a)) && /né/i.test(vero)) x.altro.push({ per: scritto(a, z), che: 'tranne' }); else posti.push({ y, per: scritto(a, z) }); leva(inizia, z); return false; });
+    // "Norvegia" e "Tromsø" insieme: vale il posto più preciso
+    const precisi = posti.filter(p => p.y.che === 'meta' && !p.y.largo).flatMap(p => p.y.ids);
+    for (const { y, per } of posti) if (y.che === 'meta') { const ids = y.largo && y.ids.some(i => precisi.includes(i)) ? [] : y.ids; for (const id of ids) if (!x.mete.some(m => m.id === id)) x.mete.push({ id, per, largo: !!y.largo }); }
+      else x.fuori.push({ nome: y.nome, per, paese: y.paese, ids: cat.destinazioni.filter(D => paesi(D).some(p => piano(p) === piano(y.paese))).map(D => D.id) });
+    trova(ZONE, (m, a, z) => { x.altro.push({ per: scritto(a, z), che: 'zona' }); });
+
+    // ——— soldi ———
+    const CIFRA = "(\\d{1,3}(?:[.' ]\\d{3})+|\\d+(?:,\\d+)?|[a-z]*(?:cento|mila|mille)[a-z]*|(?:venti|trenta|quaranta|cinquanta|sessanta|settanta|ottanta|novanta)[a-z]*)(k| mila)?", EURO = '(?:€|euro|eur|euri)', CODA = '(?:\\s*(?:al giorno|a giornata|giornalieri|al di|a testa|a persona|per persona|pro capite|ciascuno|l\'uno|a cranio|ognuno|cadauno|a coppia|per coppia|in tutto|in totale|totali|complessiv\\w+|per tutti|a notte))*';
+    const eur = (s, k) => { const n = numero(s); return n == null || Number.isNaN(n) ? null : k ? n * 1000 : n; };
+    const somma = (L, a, z) => {
+      if (x.soldi || L.some(n => n == null || n < 5)) return false; const f = t.slice(a, Math.min(fine(a), z + 60)) + ' ' + t.slice(Math.max(inizio(a), a - 25), a), volo = /\b(?:vol[oi]|aere[oi]|viaggio)(?: aere[oi])? (?:compres|inclus)\w+|(?:compres|inclus)\w+ (?:il |i |di |anche il )?(?:vol[oi]|aere[oi])|\btutto (?:compreso|incluso)|\bcon (?:il |i )?vol[oi]\b/.test(t) ? 'dentro' : /\bvol[oi] esclus\w+|esclus\w+ (?:il |i )?vol[oi]|senza (?:il |contare il |i )?vol[oi]|(?:piu|oltre) (?:il |al )?vol[oi]/.test(t) ? 'fuori' : '';
+      if (/(?:a|per) coppia/.test(f)) L = L.map(n => n / 2); x.soldi = { eur: L.length > 1 ? [Math.min(...L), Math.max(...L)] : L, per: /a testa|a persona|per persona|pro capite|ciascuno|l'uno|a cranio|ognuno|cadauno|coppia/.test(f) ? 'testa' : /in tutto|in totale|total[ei]|complessiv|per tutti|\b(?:in|per) (?:due|tre|quattro|cinque|sei|sette|otto|\d+)(?! ?(?:giorn|nott|settiman|mes))\b/.test(f) ? 'tutti' : '', giorno: /al giorno|a giornata|giornalier|al di\b/.test(f), notte: /a notte/.test(f), volo, per_: scritto(a, z) };
+    };
+    trova(`(?:(?:tra|fra|dai|da|dagli|dalle) (?:i |le |gli )?)?\\b${CIFRA}\\s*${EURO}?\\s*(?:-|–|/|o|e|ai|a|ed|alle)\\s*(?:i |le |gli )?${CIFRA}\\s*${EURO}(?![a-z])${CODA}`, (m, a, z) => { const n2 = eur(m[3], m[4]); let n1 = eur(m[1], m[2]); if (n1 != null && n2 != null && n1 < 10 && n2 >= 1000) n1 *= 1000; return somma([n1, n2], a, z); });
+    trova(`${EURO}\\s*${CIFRA}${CODA}|\\b${CIFRA}\\s*${EURO}(?![a-z])${CODA}`, (m, a, z) => somma([eur(m[1] || m[3], m[2] || m[4])], a, z));
+    trova(`\\b(?:budget|spesa|spend\\w+)(?: (?:di|circa|massimo|max|al|un|e|sui|intorno|a|ai|fino|non|oltre|piu))*:? ${CIFRA}\\b${CODA}(?! ?(?:giorn|person|nott|settiman|mes|ann|adult|gradi))`, (m, a, z) => { const n = eur(m[1], m[2]); return n >= 30 && somma([n], a, z); });
+    if (x.soldi) trova(/\b(?:vol[oi]|aere[oi]|viaggio)(?: aere[oi])? (?:compres|inclus|esclus)\w+|(?:compres|inclus|esclus)\w+ (?:il |i |di |anche il )?(?:vol[oi]|aere[oi])|\btutto (?:compreso|incluso)|\b(?:con|senza|piu|oltre) (?:il |i |al |contare il )?vol[oi]\b/g, () => {});
+    trova(/\b(?:senza|non|niente) (?:[a-z]+ )?(?:bad|guard)\w+(?: troppo)? a(?:l prezzo|lle spese| spese)\b|\bsenza limiti di (?:spesa|budget)\b|\bbudget (?:molto )?(?:alto|elevato|importante|illimitato|generoso)\b/g, (m, a, z) => dice('budget', 2, a, z));
+    trova(/\b(?:di |extra)?(?:lusso|lussuos\w+)\b/g, (m, a, z) => nega(a) || prima(a, 'senza|niente') ? dice('budget', [0, 1], a, z, { forse: true }) : dice('budget', 2, a, z));
+    trova(re(`\\b(?:senza|non) ${FRA}spend\\w+ (?:troppo|tanto|molto|un capitale|una fortuna|un sacco)\\b|\\bnon troppo (?:car[oaie]|costos\\w+)\\b|\\bprezz[oi] (?:ragionevol|onest|giust|moderat)\\w+`), (m, a, z) => dice('budget', [0, 1], a, z, { forse: true }));
+    trova(/\b(?:il )?(?:prezzo|costo|budget) (?:non (?:e un problema|importa|conta)|non ci interessa|libero|indifferente)\b/g, (m, a, z) => dice('budget', [1, 2], a, z, { forse: true }));
+    trova(/\b(?:budget|spesa|fascia) (?:medi[oa][- ](?:bass|alt)[oa]|(?:bass|alt)[oa][- ]medi[oa])\b/g, (m, a, z) => dice('budget', /bass/.test(m[0]) ? [0, 1] : [1, 2], a, z, { forse: true }));
+    trova(/\b(?:budget (?:medio|normale)|spesa media)\b/g, (m, a, z) => dice('budget', 1, a, z));
+    trova(/\blow ?cost\b|\beconomic\w*|\bspend\w+ (?:il )?(?:molto |pochissim)?(?:poco|meno possibile|meno|minimo|o)\b|\bpoch\w* (?:soldi|spesa|budget)|\bpoco budget\b|\bbudget (?:molto )?(?:bass|ridott|limitat|piccol|risicat|contenut|minim|strett)\w+|\bbasso budget\b|\brisparmi\w*|\bsquattrinat\w+|\ba buon mercato\b/g, (m, a, z) => nega(a) ? false : dice('budget', 0, a, z));
+
+    // ——— quanti giorni ———
+    const LIMITE = '(?:almeno|minimo|oltre|sotto i|meno di|piu di|non meno di)';
+    trova(`(?:(?:tra|fra|da|dai|dalle|tra i|fra i|tra le) )?\\b${N}\\s*(?:-|–|/|o|e|a|ai|e i|agli|o anche|alle|massimo|max)\\s*${N} (?:o piu )?(giorni|gg|notti|settimane)\\b`, (m, a, z) => { const k = m[3] === 'settimane' ? 7 : 1, u = m[3] === 'notti' ? 1 : 0, [n1, n2] = [numero(m[1]) * k + u, numero(m[2]) * k + u]; if (n1 >= n2 || n2 - n1 > 14) return false; const L = []; for (let i = Math.max(n1, d1); i <= Math.min(n2, d2); i += 1) if (k === 1 || i === n1 || i === n2) L.push(i); dice('giorni', L, a, z, { forse: true, ...(n2 < d1 ? { corto: true } : n1 > d2 ? { lungo: true } : {}) }); });
+    trova(/\b(?:un |nel |il )?(?:lungo )?(?:week ?-?end|fine settimana)( lung[oh]i?)?\b|\bun ponte\b/g, (m, a, z) => dice('giorni', /lung/.test(m[0]) ? d1 : [], a, z, { corto: true, forse: true }));
+    trova(/\b(?:prima|seconda|terza|quarta|ultima|ultime|prossima) settiman[ae](?: di| del)?\b/g, () => {});
+    trova('\\b(?:una )?(decina|dozzina|quindicina) di giorni\\b', (m, a, z) => durata({ decina: 10, dozzina: 12, quindicina: 15 }[m[1]], a, z));
+    trova(`(?:\\b${LIMITE} )?\\b${N} settiman\\w+( e mezza)?(?=\\b)`, (m, a, z) => { const n = numero(m[1]) * 7; if (m[2]) return dice('giorni', [n + 3, n + 4].filter(i => i <= d2), a, z, { forse: true }); if (re('^' + LIMITE, '').test(m[0]) && !prima(a, 'non')) return dice('giorni', [], a, z, { forse: true }); durata(n, a, z, n > d2 ? { v: [d2] } : {}); });
+    // "7 giorni e 6 notti" si dice una volta sola
+    trova(`\\b${N} giorni(?:,| e|/) ?${N} notti\\b`, (m, a, z) => durata(numero(m[1]), a, z));
+    trova(`(?:\\b${LIMITE} )?\\b${N} ?(giorni|gg|notti)\\b(?= (di|al|in) (?!viaggio|vacanza|ferie)[a-z]+)?`, (m, a, z) => { const n = numero(m[1]) + (m[2] === 'notti' ? 1 : 0); if (re('^' + LIMITE, '').test(m[0]) && !prima(a, 'non')) return dice('giorni', [], a, z, { forse: true }); if (n < d1 && m[3]) return dice('giorni', [], a, z, { forse: true, parte: true }); durata(n, a, z); });
+    trova(`\\b${N} mes[ei]\\b|\\btutto il mese\\b`, (m, a, z) => dice('giorni', [], a, z, { lungo: true, forse: true }));
+    trova(/\b(?:qualche giorn\w+|pochi giorni|alcuni giorni|un paio di giorni)\b/g, (m, a, z) => dice('giorni', [], a, z, { forse: true }));
+    trova(/\bsettimana\b/g, (m, a, z) => prima(a, 'la|alla|a|ogni|in') ? false : durata(7, a, z));
+
+    // ——— quando ———
+    trova(`\\b(?:da|tra|fra) (?:fine |inizio |meta )?${M} (?:a|ad|e) (?:fine |inizio |meta )?${M}\\b`, (m, a, z) => { const m1 = mese(m[1]), m2 = mese(m[2]), L = []; for (let i = m1; ; i = i % 12 + 1) { L.push(i); if (i === m2) break; } if (!nega(a)) dice('mese', L, a, z, { forse: true }); });
+    trova(`(?:\\b(?:a|ad|in|di|per|nel|verso|fine|a fine|inizio|a inizio|meta|a meta|(?:ai |i )?primi di|il mese di) )*\\b${M}(?: 20\\d\\d)?\\b`, (m, a, z) => { const w = a + m[0].search(re(`\\b${M}`)); if (nega(a) || nega(w)) return dice('mese', [], a, z, { forse: true, tranne: mese(m[1]) }); if (prima(a, 'dopo|entro|prima|fino|oltre') || /^(?:da|dopo|entro|oltre) /.test(m[0]) || /^ in poi/.test(t.slice(z))) return dice('mese', [], a, z, { forse: true }); dice('mese', mese(m[1]), a, z); });
+    for (const [r, L] of [["(?:(?:a|per|di|sotto) )?(?:le vacanze di )?natal\\w+", [12]], ['(?:a |per |di |e )?capodanno', [12, 1]], ['(?:a |per |di |le vacanze di )*pasqua\\w*', [3, 4]], ['(?:a )?ferragosto', [8]], ["(?:all'|la |per la )?(?:epifania|befana)", [1]], ['(?:a )?san valentino', [2]], ['(?:a )?carnevale', [2, 3]], ['(?:a |ad )?halloween', [10]], ["(?:per l'|all'|dell')immacolata", [12]], ["(?:in |a |d'|questa |di )*primavera", [3, 4, 5]], ["(?:in |d'|quest'|l'|per l')*estate|estiv[oaie]", [6, 7, 8]], ["(?:in |d'|quest'|l')*autunno|autunnal[ei]", [9, 10, 11]], ["(?:in |d'|quest'|l')*inverno|invernal[ei]", [12, 1, 2]]])
+      trova(`\\b(?:${r})\\b`, (m, a, z) => { const no = nega(a) || prima(a, 'dopo|prima d[i\'eo]l*a?|prima|entro'); dice('mese', no ? [] : L, a, z, L.length > 1 || no ? { forse: true } : {}); });
+    trova(/\bflessibil\w*(?: (?:sul mese|sulle date|con le date|sul periodo|come date|nelle date))?(?! (?:sul|con il|sui|nel|con i) (?:budget|prezzo|giorni|numero|costo))|\b(?:in |un )?(?:qualsiasi|qualunque) (?:mese|periodo|momento|data)\b|\bnon import\w+ (?:quando|il mese|il periodo)\b|\bquando (?:vuoi|volete|capita|conviene|costa meno|si spende meno)\b|\b(?:date|periodo) (?:liber|apert)\w+/g, (m, a, z) => nega(a) || /\bnon siamo $/.test(t.slice(0, a)) ? false : dice('mese', 0, a, z));
+
+    // ——— auto ———
+    const ALTRO_MEZZO = /\b(?:(?:la |l')?(?:nostra|mia|propria) (?:auto|macchina)|(?:auto|macchina) (?:nostra|propria))\b/g; trova(ALTRO_MEZZO, (m, a, z) => { x.altro.push({ per: scritto(a, z), che: 'mezzo' }); });
+    let conAuto = false; trova(/\b(?:con |in )?(?:l'|la |una |un')?(?:auto|macchina) a noleggio\b|\bnoleggi\w+ (?:l'|la |una |un'|un )?(?:auto|macchina|suv)\b|\bon the road\b/g, (m, a) => { if (nega(a)) return false; conAuto = true; });
+    const TROPPO = '(?! ?(?:tant|tropp|molt|per |a lungo|ogni|cosi|piu di|piu che|il giusto))', guida = (a, z) => { x.senza ||= { v: true, per: scritto(a, z) }; };
+    trova(`\\b(?:senza|niente|no|nessuna|evitando) (?:l'|la |un'|una |usare (?:l'|la )?|prendere (?:l'|la )?|noleggiare (?:l'|la |un'|una )?|(?:auto|macchina) o )?(?:auto(?:mobile)?|macchina|guidare)(?: a noleggio)?\\b${TROPPO}|\\bnon (?:serv\\w+|occorr\\w+|(?:ci )?(?:sia|e) bisogno (?:di|del)\\w*|si debba|si deve)(?: usare| avere| prendere)? ?(?:l'|la |un'|una )?(?:auto|macchina|guidare)\\b${TROPPO}|\\b(?:non|nessuno)(?: di noi)? (?:vogliamo |voglio |vorremmo |vorrei |posso |possiamo |sappiamo |sa |so |vuole |puo )?(?:guido|guidiamo|guidare|guida|guidiate)\\b${TROPPO}|\\b(?:non (?:ho|abbiamo)|nessuno (?:di noi )?ha|senza) (?:la )?patente\\b`, (m, a, z) => guida(a, z));
+    if (!conAuto) trova(/\b(?:(?:girare |muoverci |muovermi |spostarci |spostarmi |viaggiare )?(?:in treno|in (?:auto)?bus|in pullman|in corriera|con i mezzi pubblici|coi mezzi pubblici|con i mezzi|coi mezzi|con (?:i )?trasporti pubblici))\b/g, (m, a, z) => nega(a) ? false : guida(a, z));
+
+    // ——— clima ———
+    const VA = z => /^ (?:ok|va bene|(?:non|nessun) )/.test(t.slice(z)) ? { forse: true } : {};   // "freddo ok" lo accetta, non lo chiede
+    const [t1, t2] = R.tmax_c, fascia = n => n < t1 ? 0 : n < t2 ? 1 : 2, NO = `(?:non ${FRA}|niente |no |senza |odi\\w+ |detest\\w* |soffr\\w+ |fugg\\w+ |scapp\\w+ )(?:il |al |dal |del |di |i |un |posti |posto |clima |paese |troppo |lontano dal )*`, TANTO = '(?:troppo|tanto|molto|esageratamente)';
+    trova(`(?:\\b(?:sui|sopra i|circa|intorno ai|almeno|tra i|fra i|con) )*\\b(\\d{1,2}|venti\\w*|trenta\\w*|quindici|dieci|quaranta)(?:\\s*(?:-|/|e i|e|o)\\s*(\\d{1,2}|venti\\w*|trenta\\w*|quindici))? ?(?:gradi|°)`, (m, a, z) => { const L = [m[1], m[2]].filter(Boolean).map(numero); if (L.some(n => n == null)) return false; const V = [...new Set(L.map(fascia))]; dice('clima', V, a, z, V.length > 1 ? { forse: true } : {}); });
+    trova(`\\b(?:ne|non) (?:${TANTO} )?(?:cald\\w+|fredd\\w+),? (?:e |ne |o )(?:ne |non )?(?:${TANTO} )?(?:cald\\w+|fredd\\w+)\\b`, (m, a, z) => dice('clima', 1, a, z));
+    trova(`\\bnon (?:fa\\w* |sia |essere |vogliamo |voglio |un |posti? )*${TANTO} (?:cald|fredd)\\w+|\\bsenza ${TANTO} (?:cald|fredd)o|\\bpoco (?:cald|fredd)o|\\b(?:cald|fredd)\\w+ (?:ma )?non (?:troppo|esagerat\\w+)`, (m, a, z) => dice('clima', 1, a, z));
+    trova(`\\b${NO}cald\\w+`, (m, a, z) => dice('clima', [0, 1], a, z, { forse: true })); trova(`\\b${NO}(?:fredd\\w+|gelo|neve)`, (m, a, z) => dice('clima', [1, 2], a, z, { forse: true }));
+    trova(/\b(?:clima |temperature? |tempo )?(?:mit[ei]|temperat[oi]|tiepid\w+|primaveril[ei]|piacevoli|gradevoli)\b/g, (m, a, z) => /^(?:piacevoli|gradevoli)/.test(m[0]) ? false : dice('clima', 1, a, z));
+    trova(/\b(?:al |clima |posti? )?fresc[oaih]\w*/g, (m, a, z) => dice('clima', [0, 1], a, z, { forse: true }));
+    trova(/\b(?:al |il |clima |posti? |mare |paes[ei] |temperature )?(?:cald[oaie]|caldissim\w+|torrid\w+|tropical[ei]|temperature alte)\b/g, (m, a, z) => prima(a, "bagn[oi]|acqu[ae]|cioccolat\\w+|piatt[oi]|vin[oi]|terme|sorgent[ei]|docc[ie]a?") ? false : (dice('clima', 2, a, z, VA(z)), /mare/.test(m[0]) ? 'resta' : undefined));
+    trova(/\b(?:al |il |la |clima |posti? |paes[ei] )?(?:fredd[oaie]|gelid\w+|gelo|neve|innevat\w+|sotto ?zero)\b/g, (m, a, z) => dice('clima', 0, a, z, VA(z)));
+    trova(/\b(?:al |il |con il |col )?(?:sole|soleggiat\w+)\b/g, (m, a, z) => prima(a, 'da') ? undefined : dice('clima', [1, 2], a, z, { forse: true }));
+
+    // ——— selvaggio o comodo ———
+    trova(/\b(?:una )?via di mezzo\b|\bun po'? (?:selvagg|comod)\w+ (?:e|ma) un po'? (?:selvagg|comod)\w+/g, (m, a, z) => dice('selvaggio', 3, a, z));
+    trova(re(`\\b(?:non|niente|senza) ${FRA}(?:di )?(?:troppo )?selvagg\\w+`), (m, a, z) => dice('selvaggio', /troppo/.test(m[0]) ? [2, 3] : [1, 2], a, z, { forse: true }));
+    trova(re(`\\b(?:non|niente|senza) ${FRA}(?:troppe |tante )?comod\\w+`), (m, a, z) => dice('selvaggio', [3, 4, 5], a, z, { forse: true }));
+    trova(/\blontan\w+ da tutt\w+|\bin mezzo al nulla|\bfuori dal mondo|\b(?:sperdut|remot|isolat)[oaie]\b|\bdove non c'e nessuno\b/g, (m, a, z) => dice('selvaggio', 5, a, z));
+    trova(/\b(?:natura |posti? |molto )?(?:selvagg\w+|wild|incontaminat\w+)\b/g, (m, a, z) => { dice('selvaggio', [4, 5], a, z, { meglio: 4 }); });
+    trova(/\b(?:lontan\w+ dal(?:la folla|la gente|le folle| turismo| caos)|(?:poc|nient|no|senza|zero|pochissim)\w* (?:turist\w*|folla|gente)|poco turistic\w+|fuori dai? (?:giri|percorsi|rotte) turistic\w+|avventur\w+)\b/g, (m, a, z) => { dice('selvaggio', [4, 5], a, z, { forse: true }); });
+    trova(/\b(?:comod[oaiei]\w*|comodita|com?nfort\w*|comfort\w*)\b/g, (m, a, z) => dice('selvaggio', [1, 2], a, z, { meglio: 2 }));
+
+    // ——— fatica ———
+    const CAMMINA = '(?:cammin|passeggi)\\w+', FACILE = '(?:facil|brev|legger|tranquill|semplic|cort)\\w+';
+    trova(/\b(?:in )?(?:sedia a rotelle|carrozzina|carrozzella|passeggino)\b|\bdisabil\w+/g, (m, a, z) => { x.altro.push({ per: scritto(a, z), che: 'accesso' }); dice('fatica', 1, a, z, { forse: true }); });
+    trova(/\bfatica (?:di )?([1-5])(?: su 5)?\b/g, (m, a, z) => dice('fatica', Number(m[1]), a, z));
+    trova(re(`\\b(?:non|senza|niente) ${FRA}(?:cammin\\w+|fatic\\w+) (?:troppo|tanto|molto)|\\bsenza ${TANTO.replace(')', '|troppa)')} (?:fatica|camminare)|\\b(?:non|niente)(?: di| siamo| sono)? (?:troppo |molto |tanto )?(?:impegnativ|faticos|allenat|sportiv)\\w+|\\bpoco (?:impegnativ|faticos|allenat)\\w+`), (m, a, z) => dice('fatica', [1, 2], a, z, { forse: true }));
+    trova(`\\b${CAMMINA} (?:molto |troppo |piuttosto |davvero )?(?:poco|male|a fatica|con fatica|lentamente|piano)\\b|\\b(?:poca|niente|nessuna|zero|senza|pochissima) (?:fatica|faticare|camminare|camminate)\\b|\\b(?:fatica|difficolta|problemi|dolor\\w+) (?:a|di|nel|per|quando) cammin\\w+|\\bnon (?:(?:ci|mi|gli|le) piac\\w+ |poss\\w+ |riesc\\w+ a |puo |vogliamo |voglio |vuole )?cammin\\w+`, (m, a, z) => dice('fatica', [1, 2], a, z, { meglio: 1 }));
+    trova(`\\b(?:passeggiat|camminat)\\w+(?: [a-z]+)? ${FACILE}|\\b${FACILE} (?:passeggiat|camminat)\\w+`, (m, a, z) => dice('fatica', 2, a, z));
+    trova(/\b(?:molto|davvero|super) (?:impegnativ|faticos)\w+|\bdurissim\w+|\balpinis\w+|\bestrem[oaie]\b/g, (m, a, z) => dice('fatica', 5, a, z));
+    trova(/\bmezza giornata a piedi\b|\bfatica media\b|\bdifficolta media\b|\bmedia difficolta\b/g, (m, a, z) => dice('fatica', 3, a, z));
+    trova(/\b(?:impegnativ|allenat|sportiv|faticos)\w+/g, (m, a, z) => { dice('fatica', [4, 5], a, z, { meglio: 4 }); });
+    // "Trekking" da solo non dice quanto: resta da scegliere. La parola serve ancora, è anche un desiderio
+    trova(/\b(?:trek\w*|escursion\w*|sentier\w*|camminat\w+|scarpinat\w+|cammin\w+ (?:tanto|molto|di piu|parecchio))\b/g, (m, a, z) => (dice('fatica', [3, 4, 5], a, z, { forse: true }), 'resta'));
+    trova(/\bpasseggiat\w+/g, (m, a, z) => (dice('fatica', [2, 3], a, z, { forse: true }), 'resta'));
+
+    // ——— quello che resta ———
+    // Le risposte dette in un modo solo si danno; dette in due modi restano da scegliere
+    const una = k => {
+      const L = voci[k]; if (!L.length) return; const piene = L.filter(y => y.v.length), S = piene.length ? piene.map(y => y.v).reduce((a, b) => a.filter(n => b.includes(n))) : [], detto = [...new Set(L.map(y => y.per))];
+      const scelta = S.length === 1 ? S[0] : S.length ? piene.map(y => y.meglio).find(n => S.includes(n)) : undefined, certa = scelta != null && (piene.some(y => !y.forse) || piene.length > 1);
+      if (certa) return void (x.r[k] = { v: scelta, per: detto.join(', ') });
+      const contro = piene.length > 1 && !S.length; x.aperte[k] = { tra: k === 'selvaggio' && contro ? [3] : [...new Set((S.length ? S : piene.flatMap(y => y.v)))].filter(n => !L.some(y => y.tranne === n)), detto, ...(contro && { contro: true }), ...(L.some(y => y.corto) && { corto: true }), ...(L.some(y => y.lungo) && { lungo: true }) };
+    };
+    CHIAVI.forEach(una);
+    if (x.soldi) { const c = conto(x.soldi, x.r.giorni?.v, x.persone?.v, R), gia = x.r.budget || x.aperte.budget; if (c.v != null && (!gia || x.r.budget?.v === c.v)) { x.r.budget = { v: c.v, per: x.soldi.per_ }; delete x.aperte.budget; } else { x.aperte.budget = { tra: [...new Set([...c.conti.flatMap(y => y.v), ...(gia ? [].concat(gia.v ?? gia.tra) : [])])], detto: [x.soldi.per_, ...(gia ? [].concat(gia.per ?? gia.detto) : [])], ...(gia && { contro: true }) }; delete x.r.budget; } }
+
+    // I pezzi non letti: quelli che parole.js conosce sono desideri per «Cambia qualcosa», gli altri si dicono come sono scritti
+    const pezzi = []; { let a = 0; for (const m of [...t.matchAll(/(?:[;:!?\n()]|[.,](?!\d))+|\b(?:ma|pero)\b/g), { index: t.length, 0: '' }]) { pezzi.push([a, m.index]); a = m.index + m[0].length; } }
+    const daChiedere = [];
+    for (const [a, z] of pezzi) {
+      let resto = ''; for (let i = a; i < z; i++) resto += v[i] === '#' ? '\n' : vero.slice(i && da[i] === da[i - 1] ? da[i] + 1 : da[i], da[i] + 1); if (!tiene(resto.replace(/\n/g, ' ')).length) continue;
+      const y = P.capisci(resto), voglie = y.voglie.filter(k => !['piu', 'meno', 'costo'].includes(k)), dubbi = [...y.dubbi, ...(y.voglie.length > voglie.length && !y.dubbi.length ? [resto] : [])].map(s => s.replace(/\s+/g, ' ').trim()).filter(s => tiene(s).length);
+      if (voglie.length) x.altro.push({ per: resto.replace(/\s+/g, ' ').trim(), che: 'voglia', voglie });
+      for (const d of dubbi) SERVIZI.test(piano(d)) ? x.altro.push({ per: d, che: 'servizio' }) : x.dubbi.push(d);
+      if (dubbi.some(d => !SERVIZI.test(piano(d)) && tiene(d).some(w => w.length > 3)) || voglie.length && y.resta) daChiedere.push(scritto(a, z));
+    }
+    // Una frase da cui non esce niente si dice tutta: "qualcosa di bello"
+    if (vero.trim() && !x.dubbi.length && !x.altro.length && !x.mete.length && !x.fuori.length && !x.persone && !x.citta && !x.senza && !x.soldi && CHIAVI.every(k => !voci[k].length)) x.dubbi.push(vero.replace(/\s+/g, ' ').trim());
+    // All'AI resta solo questo: i pezzi con dentro qualcosa di non capito, e le domande di cui non si è detto niente. Mese e giorni no: date e numeri si leggono qui, e un'AI li indovinerebbe
+    const mancano = [...['budget', 'clima', 'selvaggio', 'fatica'].filter(k => !voci[k].length && !(k === 'budget' && x.soldi)), ...(x.persone ? [] : ['persone']), ...(x.senza || conAuto ? [] : ['senza'])];
+    if (daChiedere.length && mancano.length) { const frase = nascondi(daChiedere.join(', '), NOMI); if (tiene(frase).length) x.chiedere = { frase, mancano }; }
+    return x;
+  }
+
+  // Prima di mandare la frase all'AI si tolgono i dati personali che si riconoscono: indirizzi, numeri lunghi, codici, e i nomi propri (una maiuscola in mezzo alla frase che non è un posto, o la parola dopo "mi chiamo" e "io e"). Non li trova tutti: la pagina chiede di non scriverli
+  const PERSONE = new Set('alessandro alessandra alessia alessio alice andrea angela angelo anna antonella antonio arianna barbara beatrice camilla carla carlo caterina cinzia claudia claudio cristian cristina daniela daniele dario davide debora diego edoardo elena eleonora elisa emanuele emma enrico fabio fabrizio federica federico filippo francesca francesco gabriele gaia giacomo gianluca gianni giorgia giorgio giovanna giovanni giulia giulio giuseppe greta ilaria irene jacopo laura leonardo lisa lorenzo luca lucia luigi marco marcello maria mario marta martina massimiliano matteo mattia maurizio michela michele monica nicola nicolo noemi paola paolo patrizia pietro raffaele riccardo roberta roberto rosanna sabrina salvatore samuele sara silvia simona simone sofia stefania stefano teresa tommaso valentina valeria vincenzo vittoria viola'.split(' '));
+  function nascondi(s, NOMI) {
+    const posti = new Set([...NOMI.flatMap(x => x.n.split(' ')), ...MESI]), grande = w => /^\p{Lu}/u.test(w), via = w => grande(w) && !posti.has(piano(w));
+    return s.replace(/\S+@\S+|\bhttps?:\S+|\bwww\.\S+/gi, '…').replace(/\+?\d[\d\s./-]{5,}\d/g, '…').replace(/(^|[^\p{L}\d])(?=[\p{L}\d]*\d)(?=[\p{L}\d]*\p{L})[\p{L}\d]{5,}/gu, '$1…')
+      .replace(/\b\d{1,2}(?:°|º)? (?:di )?(?=(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b)|\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/gi, '')
+      .replace(/\b(mi chiamo|di nome|chiamat[oa]|io e)(\s+)([\p{L}']+)((?:\s+[\p{L}']+)?)/giu, (m, a, b, w, c) => /^io e$/i.test(a) && /^(?:il|la|l'.*|i|le|lo|un|una|due|tre|quattro|mi[aeo]i?|nostr\w+|su[aeo]i?|altr\w+)$/i.test(w) ? m : `${a}${b}…${via(c.trim()) ? '' : c}`)
+      .replace(/\p{L}{2,}/gu, (w, i, t) => PERSONE.has(piano(w)) || via(w) && !/(?:^|[.!?\n…]\s*)$/.test(t.slice(0, i)) ? '…' : w).replace(/…(?:[\s,]*…)+/g, '…').replace(/\s+/g, ' ').trim();
+  }
+
+  // ——— la risposta dell'AI ———
+  // Entra solo quello che è negli elenchi, era stato chiesto e viene da parole che nella frase ci sono davvero. Il servizio controlla già: qui si ricontrolla, perché chi risponde potrebbe non essere lui
+  const VALORI = { budget: [0, 2], clima: [0, 2], selvaggio: [1, 5], fatica: [1, 5], persone: [1, 12], senza: [1, 1] };
+  const parole = s => piano(s).replace(/[^a-z0-9]+/g, ' ').trim();
+  function aggiungi(x, risposte) {
+    const y = { ...x, r: { ...x.r }, dubbi: [...x.dubbi] }, F = ` ${parole(x.chiedere?.frase || '')} `, letti = [];
+    for (const [k, e] of Object.entries(risposte && typeof risposte === 'object' ? risposte : {})) {
+      const per = typeof e?.per === 'string' ? e.per.trim().slice(0, 80) : '', p = parole(per); if (!Object.hasOwn(VALORI, k) || !x.chiedere?.mancano.includes(k) || !p || !F.includes(` ${p} `)) continue;
+      const [a, z] = VALORI[k]; if (!Number.isInteger(e.v) || e.v < a || e.v > z) continue;
+      if (k === 'senza') y.senza = { v: true, per, ai: true }; else if (k === 'persone') y.persone = { v: e.v, per, ai: true }; else y.r[k] = { v: e.v, per, ai: true };
+      letti.push(p);
+    }
+    y.dubbi = y.dubbi.filter(d => { const q = ` ${parole(d)} `; return !letti.some(p => q.includes(` ${p} `) || ` ${p} `.includes(q)); }); y.ai = letti.length;
+    return y;
+  }
+
+  const api = { capisci, conto, aggiungi, nascondi: (s, cat) => nascondi(s, nomi(cat)), parola, CHIAVI, LUNGO };
+  if (typeof module === 'object') module.exports = api; else root.Racconto = api;
+})(this);

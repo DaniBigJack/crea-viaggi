@@ -1,6 +1,6 @@
 // Le sei domande e le proposte. La pagina segue l'indirizzo: #1…#6 le domande, #proposte, #viaggio-<id>.
 // #mete, #mete-<id> e #scheda-<id> sono per chi sa già dove andare: tutti i posti, i viaggi di un posto, uno di quei viaggi.
-// #da-parte sono i viaggi messi da parte con il cuore (salvati.js), #salvato-<id> uno di quelli. #scegli-<…> è l'elenco mandato da un amico, #vedi-<codice> uno di quei viaggi, #voto-<…> la scelta di un amico che torna indietro.
+// #da-parte sono i viaggi messi da parte con il cuore (salvati.js), #salvato-<id> uno di quelli. #scegli-<…> è l'elenco mandato da un amico, #vedi-<codice> uno di quei viaggi, #voto-<…> la scelta di un amico che torna indietro. #racconto è quello che si è capito di un viaggio raccontato a parole (verifica.js).
 // #apri-<id> è un viaggio aperto da una pagina del sito, #apri-<id>.6-8-1-2-3-3 quello mandato da un amico, con le sue risposte. Così il tasto indietro funziona da solo. Le risposte restano su questo telefono.
 (function () {
 const A = window.Abbina, C = window.Componi, V = window.Viaggi, B = window.Database, S = window.Salvati, box = document.getElementById('crea'), K = 'crea-viaggi:risposte', K_CHI = 'crea-viaggi:chi';
@@ -101,7 +101,7 @@ function domanda(i) {
   mostra(`<div class="testa"><div class="passi" aria-hidden="true">${Q.map((_, n) => `<i${n < i ? ' class="fatto"' : n === i ? ' class="ora"' : ''}></i>`).join('')}</div><div class="scritta">
       ${i || valida(q) ? '' : '<p class="intro">Sei domande, e ti proponiamo fino a tre viaggi già pronti, giorno per giorno.</p>'}
       <p class="quale" id="quale">Domanda ${i + 1} di ${Q.length}</p><h2 aria-describedby="quale spiega">${esc(q.t)}</h2><p id="spiega">${esc(q.p)}</p></div></div>
-    <div class="foglio">${scelte}${chiuso ? '<p class="small mute legenda">Con le altre risposte non c\'è ancora un viaggio: poi ti diciamo che cosa cambiare.</p>' : ''}${r.senza ? '<p class="small mute legenda">Cerchi solo viaggi senza auto.</p>' : ''}
+    <div class="foglio">${!i && mancante() >= 0 && window.Verifica ? Verifica.box() : ''}${scelte}${chiuso ? '<p class="small mute legenda">Con le altre risposte non c\'è ancora un viaggio: poi ti diciamo che cosa cambiare.</p>' : ''}${r.senza ? '<p class="small mute legenda">Cerchi solo viaggi senza auto.</p>' : ''}
       ${i || mancante() < 0 ? `<div class="row piede">${i ? `<a class="btn ghost" href="#${i}">Indietro</a>` : ''}${mancante() < 0 ? '<a class="btn ghost" href="#proposte">Torna alle proposte</a>' : ''}</div>` : ''}
       ${i ? '' : daParteHTML() + '<p class="mete"><b>Sai già dove andare?</b> <a class="btn sec" href="#mete">Tutte le mete</a></p><p class="small mute esempio">Vuoi vedere prima un esempio? <a href="?t=albania-sud">Apri l\'Albania del Sud</a> · <a href="?privacy">Privacy</a></p>' + miei()}
       <p class="credit" data-credito></p></div>`, 'domanda');
@@ -623,12 +623,16 @@ box.addEventListener('submit', async e => {
 });
 
 // ——— navigazione ———
+// «Raccontaci il viaggio» (verifica.js): che cosa gli serve di questa pagina. Le risposte cambiano solo in fine(), quando chi scrive le ha controllate; quelle di prima si possono rimettere
+const racconto = { mostra, get cat() { return cat; }, get Q() { return Q; }, meta(id, mese) { quando = mese; location.hash = 'mete-' + id; },
+  fine(nuove, gente) { prima = mancante() < 0 && (Q.some(q => r[q.k] !== nuove[q.k]) || !r.senza !== !nuove.senza) ? r : null; r = nuove; salva(); chi = { ...chi, ...gente }; salvaChi(); posti.proposte = 0; location.hash = 'proposte'; } };
 function vai() {
   if (vere) { r = vere; vere = null; prova = null; }
   document.querySelector('.toast')?.remove();
   const h = location.hash.slice(1), m = mancante(), da = vista; vista = h;
   // Tornando indietro da una scheda l'elenco si ritrova dov'era
   const dov = prefisso => { if (vista === h && (prefisso.test ? prefisso.test(da) : da.startsWith(prefisso))) scrollTo(0, posti[h] || 0); };
+  if (h === 'racconto' && window.Verifica) return Verifica.apri(racconto);
   if (h === 'mete') return mete(), dov('mete-');
   if (h.startsWith('mete-')) return meta(h.slice(5)), dov('scheda-');
   if (h.startsWith('scheda-')) return guarda(h.slice(7));
@@ -677,6 +681,6 @@ document.addEventListener('click', e => {
 
 temaIcon(); box.hidden = false;
 A.carica(leggi).then(c => {
-  cat = c; Q = domande(); addEventListener('hashchange', vai); vai();
+  cat = c; Q = domande(); window.Verifica?.usa(racconto); addEventListener('hashchange', vai); vai();
 }).catch(e => { console.error(e); mostra('<div class="empty"><h2>Non riesco a caricare i viaggi</h2><p>Controlla la connessione e riprova.</p><button class="btn" type="button" data-riprova>Riprova</button></div>'); });
 })();

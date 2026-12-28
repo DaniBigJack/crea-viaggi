@@ -100,6 +100,6 @@
     return { voglie: [...voglie], tieni: [...tieni].slice(0, 4), vedere: [...vedere].slice(0, 3), molti, dubbi, certe: [...voglie].filter(k => certe.has(k) || k === 'piu' || k === 'meno'), resta };
   }
 
-  const api = { capisci, LUNGO };
+  const api = { capisci, LUNGO, liscio, NUMERI };   // liscio e NUMERI servono anche a racconto.js
   if (typeof module === 'object') module.exports = api; else root.Parole = api;
 })(this);
