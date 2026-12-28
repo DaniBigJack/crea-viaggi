@@ -23,12 +23,13 @@ function Move-Car($to) {
   if ($go.left) { $x = if ($go.left -ceq $a) { 0 } else { Get-Km $a $go.left 'min' }; if ($null -ne $x -and $x -le $rules.limits.local_min) { $go.left = $null } }
   if ($go.left -or $go.mode -cnotin 'car', '4x4') { return }
   $x = Get-Km $a $to 'km'; if ($x) { $go.km += $x }
+  $x = Get-Km $a $to 'min'; if ($x) { $go.today += $x }
 }
 function Get-Pair($p) { if (@($p).Count -eq 2) { ,@($p) } else { ,@($p, $p) } }
 function Get-Cost($r, $d) {
-  $go = @{ pos = $r.airport; left = $null; mode = $null; km = 0 }; $was = $null; $first = -1; $last = -1; $n = @($r.days).Count
+  $go = @{ pos = $r.airport; left = $null; mode = $null; km = 0; min = 0; today = 0 }; $was = $null; $first = -1; $last = -1; $n = @($r.days).Count
   for ($i = 0; $i -lt $n; $i++) {
-    $day = @($r.days)[$i]; $go.mode = if ($day.vehicle) { $day.vehicle } else { $r.vehicle }
+    $go.today = 0; $day = @($r.days)[$i]; $go.mode = if ($day.vehicle) { $day.vehicle } else { $r.vehicle }
     if ($go.mode -cne $was) { $go.left = $null }; $was = $go.mode
     if ($go.mode -cin 'car', '4x4') { if ($first -lt 0) { $first = $i }; $last = $i }
     foreach ($s in @($day.stops | Where-Object { $_ })) {
@@ -39,8 +40,9 @@ function Get-Cost($r, $d) {
       $go.pos = $to
     }
     if ($day.base) { Move-Car $day.base } elseif ($i -eq $n - 1) { Move-Car $(if ($r.airport_out) { $r.airport_out } else { $r.airport }) }
+    if ($go.mode -cin 'car', '4x4') { $go.min += [math]::Max($go.today, 60 * $day.drive_h) }   # minutes at the wheel, as the app says them day by day: drive_h when it is longer
   }
-  $c = [ordered]@{ km = $go.km; car_days = $(if ($first -lt 0) { 0 } else { $last - $first + 1 }) }
+  $c = [ordered]@{ km = $go.km; min = [int][math]::Floor($go.min + .5); car_days = $(if ($first -lt 0) { 0 } else { $last - $first + 1 }) }
   $beds = @($r.days | Where-Object { $_.base } | ForEach-Object { $k = $_.base; $b = @($d.bases | Where-Object { $_.id -ceq $k })[0].bed; if ($b) { $b } elseif ($d.prices.bed) { $d.prices.bed } else { $false } })
   if ($beds.Count -and $beds -notcontains $false) {
     $low = 0; $high = 0; foreach ($b in $beds) { $p = Get-Pair $b.eur; $low += $p[0]; $high += $p[1] }
@@ -68,7 +70,7 @@ $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
       if ($_.climate) { $x.climate = Get-Part $_.climate @('tmax_c', 'tmin_c') }
       $x.days = @($_.days | ForEach-Object { $y = [ordered]@{ stops = @($_.stops | Where-Object { $_ } | ForEach-Object { Get-Part $_ @('block', 'link', 'back') }) }; if ($_.over_limit) { $y.over_limit = 1 }; $y })
       $x })
-    blocks = @($all | Where-Object { $usedB -ccontains $_.id } | ForEach-Object { $x = Get-Part $_ @('id', 'name', 'months', 'difficulty', 'cost_eur', 'optional', 'photo'); if ($_.alternative) { $x.alternative = 1 }; if ($_.level -ceq 'visited') { $x.visited = 1 }; $x })
+    blocks = @($all | Where-Object { $usedB -ccontains $_.id } | ForEach-Object { $x = Get-Part $_ @('id', 'name', 'months', 'difficulty', 'cost_eur', 'optional', 'photo', 'category'); if ($_.walk) { $x.walk = Get-Part $_.walk @('km', 'hours') }; if ($_.alternative) { $x.alternative = 1 }; if ($_.level -ceq 'visited') { $x.visited = 1 }; $x })
     links = @($links | ForEach-Object { Get-Part $_ @('id', 'by', 'from', 'to', 'months', 'cost_eur', 'overnight') })
     photos = $covers
     places = $places

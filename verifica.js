@@ -2,8 +2,8 @@
 // La frase e quello che se ne capisce stanno solo in memoria: chiusa la pagina spariscono. Si salvano le risposte, e solo quando si tocca «Vedi i viaggi». Si accende e si spegne in config.js (RACCONTA).
 (function () {
   const L = window.Racconto, A = window.Abbina, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const maiu = s => s[0].toUpperCase() + s.slice(1), cita = s => `«${esc(s)}»`, citate = P => [...new Set(P)].map(cita).join(', '), elenco = P => P.join(', ').replace(/, ([^,]*)$/, ' e $1'), euro = n => n.toLocaleString('it-IT') + ' €';
-  // s: { frase, x: quello che si è capito, tocchi: le risposte scelte a mano, aperto: la domanda che si sta cambiando, ai: '', 'aspetta', 'no' o 'rete' }. p: quello che presta crea.js { cat, Q, mostra, fine(risposte, chi), meta(id, mese) }
+  const maiu = s => s[0].toUpperCase() + s.slice(1), cita = s => `«${esc(s)}»`, citate = P => [...new Set(P)].map(cita).join(', '), euro = n => n.toLocaleString('it-IT') + ' €';
+  // s: { frase, x: quello che si è capito, tocchi: le risposte scelte a mano, voglie: i desideri accesi adesso, aperto: la domanda che si sta cambiando, ai: '', 'aspetta', 'no' o 'rete' }. p: quello che presta crea.js { cat, Q, mostra, fine(risposte, chi), meta(id, mese) }
   let s = null, p = null, el = null;
 
   const box = () => !window.RACCONTA ? '' : `<form class="racconta${s?.frase ? ' aperto' : ''}"><label for="rc-t">Racconta il viaggio con parole tue</label><textarea id="rc-t" rows="2" maxlength="${L.LUNGO}" autocomplete="off" enterkeyhint="go" aria-describedby="rc-n" placeholder="Una settimana a maggio in due, mare e paesini, senza guidare tanto">${esc(s?.frase || '')}</textarea>
@@ -55,10 +55,13 @@
     return (M.length ? `<div class="box rcm"><b>${citate(M.map(x => x.per))}: ${new Set(M.map(x => x.per)).size > 1 ? 'ci sono' : 'c\'è'}!</b>${M.map(x => tasto(x.id, '')).join('')}<p class="small mute">Le risposte qui sotto, invece, cercano fra tutte le mete.</p></div>` : '')
       + F.map(f => { const altre = f.ids.filter(id => !M.some(x => x.id === id)); return `<div class="nota rcm"><b>${cita(f.per)} non c'è ancora.</b> Non è fra le nostre mete.${altre.length ? ` Dello stesso Paese abbiamo:${altre.map(id => tasto(id)).join('')}` : ' Con le risposte qui sotto cerchi fra quelle che ci sono.'}</div>`; }).join('');
   }
-  const VOGLIE = { guida: 'Meno guida', mare: 'Più mare', citta: 'Più città e storia', cammini: 'Più camminate', natura: 'Più natura' };
+  // I desideri: quelli detti nella frase sono già accesi, e si tolgono o si aggiungono con un tocco. Decidono quali viaggi vengono prima (abbina.js)
+  function gusti() {
+    const V = s.voglie, per = s.x.altro.filter(y => y.voglie?.some(k => V.includes(k))).map(y => y.per);
+    return `<section class="rc" data-riga="voglie"><h3>Che cosa ti piace</h3>${V.length ? `<p class="val">${esc(maiu(V.map(k => A.VOGLIE[k].toLowerCase()).join(', ')))}</p>` : ''}<p class="small mute">${per.length ? `Da ${citate(per)}. ` : ''}${V.length ? 'Vengono prima i viaggi che ne hanno di più. Tocca per togliere.' : 'Se vuoi, tocca: vengono prima i viaggi che ne hanno di più.'}</p><div class="chips wrap" role="group" aria-label="Che cosa ti piace">${Object.entries(A.VOGLIE).map(([k, n]) => `<button type="button" data-rc="voglia" data-val="${k}" aria-pressed="${V.includes(k)}">${esc(n)}</button>`).join('')}</div></section>`;
+  }
   function resto() {
-    const di = che => s.x.altro.filter(y => y.che === che), detti = che => citate(di(che).map(y => y.per)), V = [...new Set(di('voglia').flatMap(y => y.voglie))].map(k => VOGLIE[k]).filter(Boolean), R = [];
-    if (V.length) R.push(`${detti('voglia')}: le sei domande non lo chiedono, quindi le proposte non cambiano.${window.MODIFICHE ? ` Quando apri un viaggio, in «Cambia qualcosa» puoi toccare ${elenco(V.map(v => `«${v}»`))}.` : ''}`);
+    const di = che => s.x.altro.filter(y => y.che === che), detti = che => citate(di(che).map(y => y.per)), R = [];
     if (di('servizio').length) R.push(`${detti('servizio')}: questo non si può ancora chiedere.`);
     if (di('zona').length) R.push(`${detti('zona')}: non si può scegliere una zona. Le trovi tutte in <a href="#mete">Tutte le mete</a>.`);
     if (di('tranne').length) R.push(`${detti('tranne')}: l'app non sa ancora lasciare fuori un posto. Se esce fra le proposte, saltalo.`);
@@ -76,7 +79,7 @@
     if (!el?.isConnected) return;
     const y = scrollY, M = mancano(), chiedePersone = !presa('persone') && s.x.soldi && !['notte', 'volo'].includes(soldi()?.manca) && risposta('budget') == null && s.x.soldi.per !== 'testa';
     el.querySelector('.stato').textContent = STATO[s.ai] || ''; el.querySelector('.stato').hidden = !s.ai;
-    el.querySelector('.corpo').innerHTML = `${posti()}${M.length === L.CHIAVI.length && !presa('persone') && !s.x.mete.length && !s.ai ? '<p>Da questa frase non abbiamo ricavato risposte. Puoi darle qui.</p>' : ''}<div class="rcs">${L.CHIAVI.flatMap(k => k === 'budget' && (chiedePersone || presa('persone')) ? ['persone', k] : [k]).map(riga).join('')}${extra('citta')}${extra('senza')}</div>${resto()}
+    el.querySelector('.corpo').innerHTML = `${posti()}${M.length === L.CHIAVI.length && !presa('persone') && !s.x.mete.length && !s.ai ? '<p>Da questa frase non abbiamo ricavato risposte. Puoi darle qui.</p>' : ''}<div class="rcs">${L.CHIAVI.flatMap(k => k === 'budget' && (chiedePersone || presa('persone')) ? ['persone', k] : [k]).map(riga).join('')}${extra('citta')}${extra('senza')}${gusti()}</div>${resto()}
       ${s.x.fuori.length && window.Chiedi ? Chiedi.box('Vuoi proprio quel posto?', 'Scrivi a Daniele dove vorresti andare: le destinazioni nuove si preparano su richiesta.', `Ciao Daniele! Nella tua app non ho trovato il posto che cerco.\n\nMi piacerebbe andare a: ${s.x.fuori.map(f => f.nome).join(', ')}`) : ''}
       <div class="fine"><button class="btn wide" type="button" data-rc="fine">${M.length ? M.length === 1 ? 'Rispondi a quella che manca' : `Rispondi alle ${M.length} che mancano` : 'Vedi i viaggi'}</button></div>`;
     scrollTo(0, y); if (fuoco) el.querySelector(fuoco)?.focus({ preventScroll: true });
@@ -97,7 +100,7 @@
   }
 
   function leggi(frase) {
-    const x = L.capisci(frase, { cat: p.cat, oggi: new Date().toLocaleDateString('sv-SE'), citta: A.CITTA }); s = { frase, x, tocchi: {}, aperto: '', ai: '' }; chiediAI();
+    const x = L.capisci(frase, { cat: p.cat, oggi: new Date().toLocaleDateString('sv-SE'), citta: A.CITTA }); s = { frase, x, tocchi: {}, voglie: A.voglie({ voglie: x.altro.flatMap(y => y.voglie || []) }), aperto: '', ai: '' }; chiediAI();
   }
   function apri(ponte) {
     p = ponte; if (!window.RACCONTA || !s) return location.replace('#1');
@@ -115,9 +118,10 @@
     if (k === 'meta') p.meta(v, risposta('mese')?.v || 0);
     else if (k === 'apri') { s.aperto = s.aperto === v ? '' : v; disegna(`[data-rc="apri"][data-val="${v}"]`); }
     else if (k === 'togli') { s.tocchi[v] = null; disegna(); el.querySelector('[data-rc=fine]').focus({ preventScroll: true }); }
+    else if (k === 'voglia') { s.voglie = A.voglie({ voglie: s.voglie.includes(v) ? s.voglie.filter(x => x !== v) : [...s.voglie, v] }); disegna(`[data-rc=voglia][data-val=${v}]`); }
     else if (k === 'fine') {
       const [m] = mancano(); if (m) { const h = el.querySelector(`[data-riga="${m}"]`); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); return h.querySelector('button').focus({ preventScroll: true }); }
-      p.fine({ ...Object.fromEntries(L.CHIAVI.map(k => [k, risposta(k).v])), ...(presa('senza') && { senza: true }) }, { ...(presa('persone') && { persone: presa('persone').v }), ...(presa('citta') && { citta: presa('citta').v }) });
+      p.fine({ ...Object.fromEntries(L.CHIAVI.map(k => [k, risposta(k).v])), ...(presa('senza') && { senza: true }), ...(s.voglie.length && { voglie: s.voglie }) }, { ...(presa('persone') && { persone: presa('persone').v }), ...(presa('citta') && { citta: presa('citta').v }) });
     } else { s.tocchi[k] = Number(v); s.aperto = ''; disegna(`[data-rc="apri"][data-val="${k}"]`); }
   });
   if (window.RACCONTA_IN_PROVA && !window.TRIP) document.getElementById('ttl').textContent = 'Prova accesa';

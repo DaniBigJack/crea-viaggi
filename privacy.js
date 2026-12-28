@@ -27,7 +27,7 @@ box.innerHTML = `<div class="privacy">
 
 <h3>Che cosa resta sul tuo telefono</h3>
 ${lista([
-  'Le tue risposte alle sei domande, se cerchi solo viaggi senza auto, in quanti siete e da quale città partite.',
+  'Le tue risposte alle sei domande, se cerchi solo viaggi senza auto, ' + (window.RACCONTA ? 'che cosa ti piace, ' : '') + 'in quanti siete e da quale città partite.',
   'I viaggi che metti da parte con il cuore, con le risposte con cui li hai visti. Con «Manda l\'elenco» prepari un messaggio con quei viaggi, e con «Manda la tua scelta» uno con il tuo nome e i viaggi che ti piacciono: decidi tu a chi mandarli, e noi non li riceviamo. Restano sul telefono anche il nome che hai scritto e le risposte degli amici che aggiungi, con i loro nomi.',
   'L\'elenco dei viaggi che hai aperto, con le date, le risposte e i dettagli di ognuno, anche gli orari dei voli, e una copia del programma per leggerlo senza rete. Per quelli creati da te c\'è anche la chiave che serve a ' + (window.CAMBIA ? 'cambiarli e ' : '') + 'cancellarli.',
   'Gli alloggi che salvi in un viaggio: nome, indirizzo e codice della prenotazione. Non vanno nel database, nel PDF o nel calendario. Google Maps riceve l\'indirizzo, o il nome, solo se tocchi «Naviga» o «Portami lì». Con «Manda» prepari un messaggio con gli alloggi che scegli, il codice se lo lasci, e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',

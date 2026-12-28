@@ -120,6 +120,38 @@
   // Per quanti giorni qualcuno deve guidare un'auto a noleggio: 0 = mai. Li conta già il costo, giorno per giorno: un viaggio in treno con un giorno in auto dice 1
   const giorniAuto = x => x.cost ? x.cost.car_days : ['car', '4x4'].includes(x.vehicle) ? x.days.length : 0;
 
+  // ——— i desideri: che cosa piace a chi parte ———
+  // Non sono risposte: non tolgono e non aggiungono viaggi, cambiano solo quali vengono prima (proponi). Stanno in r.voglie, solo sul telefono: mai in un link, in un viaggio creato o nel database.
+  // Le chiavi sono quelle di modifiche.js. Le categorie no: qui ci sono tutte quelle che il catalogo usa per quel genere di luogo, e scambi.js (GUSTI) ne conosce meno
+  const VOGLIE = { mare: 'Mare', natura: 'Natura', citta: 'Città e storia', cammini: 'Camminate', guida: 'Guidare poco' };
+  const GENERI = Object.fromEntries(Object.entries({
+    mare: 'mare spiaggia costa faro scogliera',
+    natura: 'natura cascata lago vulcano panorama ghiacciaio canyon gola grotta geotermia montagna scogliera neve cenote oasi fiordo fiume sorgente passo deserto battello fauna dunajec strada aurora stelle cielo',
+    citta: 'citta villaggio paese mercato kazimierz storia maya tempio templi rovine tombe castello kasbah palazzo museo musei arte sami chiesa abbazia mura legno miniera',
+    cammini: 'cammino trekking escursione'
+  }).map(([k, s]) => [k, new Set(s.split(' '))]));
+  // Le categorie che si sa già che non c'entrano con nessun desiderio. Una che non sta né qui né sopra la dice prova-voglie.js
+  const NESSUNO = new Set('treno funivia giardino terme animali tradizione cinema passeggiate'.split(' '));
+  const DOLCE = new Set(['mx-bacalar']);   // nel catalogo la categoria è mare, ma è una laguna d'acqua dolce: il mare non si promette
+  // Una camminata è almeno 4 km, o 2 ore se i km non si sanno. In miniera si cammina, ma non è quello che si cerca
+  const lunga = w => !!w && (w.km == null ? w.hours >= 2 : w.km >= 4);
+  const piace = (b, k) => k === 'mare' && DOLCE.has(b.id) ? false : GENERI[k].has(b.category) || k === 'cammini' && b.category !== 'miniera' && lunga(b.walk);
+  // Quello che un viaggio dà di un desiderio, con le tappe che restano in quel mese e con quella fatica. Le facoltative non contano: non si promette quello che forse non si fa.
+  // { ha, giorni, luoghi } o, per la guida, { ha, ore }: ore al volante al giorno, in media. Fino a un'ora e mezza è poco
+  function voglia(o, k) {
+    if (k === 'guida') { const ore = giorniAuto(o.route) ? o.route.cost?.min == null ? null : o.route.cost.min / 60 / o.route.days.length : 0; return { ha: ore != null && ore <= 1.5, ore }; }
+    const L = o.days.map(d => d.tappe.map(t => t.b).filter(b => !b.optional && piace(b, k))), giorni = L.filter(x => x.length).length;
+    return { ha: giorni > 0, giorni, luoghi: [...new Set(L.flat())] };
+  }
+  // Da 0 a 1. Averne conta quasi la metà, il resto è quanto: il massimo è in sei giorni su dieci. Con più desideri conta anche il meno servito, così non vince chi ne ha uno solo
+  function quantoPiace(o, V) {
+    const L = V.map(k => { const x = voglia(o, k); return k === 'guida' ? Math.max(0, 1 - (x.ore ?? 3) / 3) : x.ha ? .4 + .6 * Math.min(1, x.giorni / o.days.length / .6) : 0; });
+    return (L.reduce((s, x) => s + x, 0) / L.length + Math.min(...L)) / 2;
+  }
+  const voglie = r => Array.isArray(r.voglie) ? Object.keys(VOGLIE).filter(k => r.voglie.includes(k)) : [];
+  // Le risposte vengono prima dei desideri: un viaggio passa davanti a un altro solo se il budget e i giorni li rispetta almeno quanto lui. Mese e "senza auto" li rispettano già tutti (valuta)
+  const nonPeggio = (o, p) => ['dBudget', 'scarto'].every(k => { const male = x => x[k] == null ? 1 : k === 'scarto' ? Math.abs(x[k]) : Math.max(0, x[k]); return male(o) <= male(p); });
+
   // r = { mese 1-12 (0 = flessibile, solo per flessibile() e proponi()), giorni, budget 0-2, clima 0-2, selvaggio 1-5, fatica 1-5 }
   // e senza: true, se si vogliono solo viaggi in cui non serve guidare. Non è una delle sei risposte: serve a scegliere, e nel viaggio creato non c'è
   // scelta: la variante l'ha voluta chi viaggia, quindi durata e punti non la escludono (la durata diversa si dice)
@@ -167,7 +199,9 @@
   function flessibile(route, D, r, R, dal = 1) {
     const tutti = route.months.map(mese => valuta(route, D, { ...r, mese }, R)).filter(Boolean), attesa = o => (o.mese - dal + 12) % 12;
     if (!tutti.length) return null;
-    const [o] = [...tutti].sort((a, b) => b.punti - a.punti || a.tolte.length - b.tolte.length || attesa(a) - attesa(b));
+    let [o] = [...tutti].sort((a, b) => b.punti - a.punti || a.tolte.length - b.tolte.length || attesa(a) - attesa(b));
+    // Con un desiderio può essere migliore un altro mese: d'inverno una spiaggia può essere chiusa. Mai uno in cui costa di più
+    const V = voglie(r); if (V.length) { const W = R.points.wish, primo = o, vale = x => x.punti + W * quantoPiace(x, V); o = tutti.filter(x => nonPeggio(x, primo)).reduce((a, b) => vale(b) > vale(a) ? b : a, primo); }
     return { ...o, mesi: tutti.map(x => x.mese).sort((a, b) => a - b) };
   }
 
@@ -180,8 +214,20 @@
     const luoghi = new Map(L.map(o => [o, new Set(o.days.flatMap(d => d.tappe.map(t => t.b.id)))])), scelti = [];
     const comuni = (a, b) => { const [x, y] = [luoghi.get(a), luoghi.get(b)], n = Math.min(x.size, y.size); return n ? [...x].filter(k => y.has(k)).length / n : 0; };
     const vale = o => o.punti - Math.max(0, ...scelti.map(s => s.D === o.D ? UGUALI.paese + UGUALI.luoghi * comuni(s, o) : 0));
-    while (L.length && scelti.length < R.options_max) scelti.push(...L.splice(L.reduce((m, o, i) => vale(o) > vale(L[m]) ? i : m, 0), 1));
-    return scelti;
+    const tutti = [...L]; while (L.length && scelti.length < R.options_max) scelti.push(...L.splice(L.reduce((m, o, i) => vale(o) > vale(L[m]) ? i : m, 0), 1));
+    const V = voglie(r); if (!V.length) return scelti;
+    // Con i desideri si parte dalle proposte di sempre (posti). A ogni posto può andare un altro viaggio, se piace di più e non rispetta meno budget e giorni di quello che c'era: così ognuno che entra prende il posto di uno solo
+    const posti = scelti.splice(0), W = R.points.wish, voto = new Map(tutti.map(o => [o, W * quantoPiace(o, V)]));
+    while (posti.length) {
+      const p = posti[0], o = tutti.filter(x => !scelti.includes(x) && nonPeggio(x, p)).reduce((a, b) => vale(b) + voto.get(b) > vale(a) + voto.get(a) ? b : a, p);
+      scelti.push(o); posti.splice(Math.max(0, posti.indexOf(o)), 1);
+    }
+    return scelti.map(o => ({ ...o, voto: o.punti + voto.get(o) }));
+  }
+  // I desideri che nessuna delle proposte ha: [{ k, o: il viaggio migliore che ce l'ha, fra quelli adatti rimasti fuori, o null }]
+  function senzaVoglia(cat, r, dal, P) {
+    const R = cat.regole.matching;
+    return voglie(r).filter(k => !P.some(o => voglia(o, k).ha)).map(k => ({ k, o: cat.destinazioni.flatMap(D => D.routes.map(x => r.mese ? valuta(x, D, r, R) : flessibile(x, D, { ...r, voglie: [k] }, R, dal))).filter(o => o && voglia(o, k).ha).sort((a, b) => b.punti - a.punti)[0] || null }));
   }
 
   // Chi arriva da una pagina su un viaggio (strumenti/pagine.js) non ha risposto alle domande: si prendono le risposte che quel viaggio soddisfa in più mesi, con il mese ancora da scegliere
@@ -277,6 +323,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, valuta, riga, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
+  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);
