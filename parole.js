@@ -22,16 +22,19 @@
   const PIU_G = new RegExp(`\\b${GIORNO}( \\w+){0,3} (in piu|di piu|extra|in aggiunta)\\b|\\bpiu (giorni|notti|giornate)\\b|\\b(altr[oi]|un'altra|un altro|altre)( \\w+)? ${GIORNO}\\b|\\b(allung|prolung)\\w*|\\b(restare|rimanere|stare|fermarci|fermarmi)( \\w+){0,2} (di piu|piu a lungo)\\b|\\baggiung\\w*( \\w+){0,3} ${GIORNO}\\b|\\b(viaggio|vacanza|giro)( \\w+){0,2} (piu lung[oa]|troppo (cort|brev)\\w+)\\b|^\\W*(piu lung[oa]|troppo (cort|brev)\\w+)\\W*$|\\bdura (troppo )?poco\\b`);
   const MENO_G = new RegExp(`\\b${GIORNO}( \\w+){0,3} (in|di) meno\\b|\\bmeno (giorni|notti|giornate)\\b|\\baccorci\\w*|\\b(togli\\w*|tolg\\w*|taglia\\w*|levare|leviamo)( \\w+){0,2} ${GIORNO}\\b|\\b(viaggio|vacanza|giro)( \\w+){0,2} (piu (cort|brev)\\w+|troppo lung[oa])\\b|^\\W*((un po' )?piu (cort|brev)\\w+|troppo lung[oa])\\W*$|\\bdura troppo\\b|\\btroppi giorni\\b`);
   // Poco mare = se ne vuole di più; poca guida = se ne vuole poca
-  const MENO = /\b(meno|minore|ridu\w+|diminui\w*|tagliare|limit\w+|evit\w+|senza|tropp[oaie]|basta|niente|nessun\w*|(?:odi)(o|amo)|detest\w*|togli\w*|tolg\w*|saltare|stanc\w*|annoia\w*)\b/, NON = /\bnon\b/, PIU = /\b(piu|maggior\w*|aument\w*|aggiung\w*|ancora|altr[oaie])\b/;
+  const MENO = /\b(meno|minore|ridu\w+|diminui\w*|tagliare|limit\w+|evit\w+|senza|tropp[oaie]|basta|niente|nessun\w*|(?:odi)(o|a|amo|ano)|detest\w*|togli\w*|tolg\w*|saltare|stanc\w*|annoia\w*)\b/, NON = /\bnon\b/, PIU = /\b(piu|maggior\w*|aument\w*|aggiung\w*|ancora|altr[oaie])\b/;
   const POCO = /\b((?:poc)(o|a|hi|he)|(?:manca)(no)?|abbastanza)\b/, TANTO = /\b(tant[oaie]|molt[oaie]|cosi|massimo|max|ore)\b/, PIACE = /\b(piac\w*|(?:am)(o|iamo)|ador\w*)\b/;
   const VUOLE = /\b(vorre\w*|vogli\w*|vedere|fare|visitare|stare|andare|passare|preferi\w*|desider\w*|piacerebbe|sogn\w*)\b/;
   const TIENI = /\b((?:ten)(ere|iamo|ete|endo|go|iamoci)|mantene\w*|(?:lasci)(are|amo|ando|ate)|(non|senza)( \w+)? (togli\w*|tolg\w*|perd\w*|tocc\w*|salt\w*|rinunci\w*)|(?:resti)(no)?|rimang\w*)\b/;
   const VAGHE = /^(brev\w*|lung\w*|cort\w*|centr\w*|vecchi\w*|nuov\w*|grand\w*|piccol\w*|antic\w*|alt[oaie]|bass[oaie]|nord|sud|est|ovest|giro|gita|visita|giorno|notte|sera|tramonto|alba|valle|punta|ponte|piazza|strada|fiume|acqua|vista|quartiere|porto|giardin\w*|barca|treno|traghetto|cibo|cucina|local\w*|tradizional\w*|famos\w*|bell\w*)$/;
   const VUOTE = new Set('ciao salve buongiorno buonasera grazie mille per favore piacere cortesia vorrei vorremmo voglio vogliamo mi ci piacerebbe un una uno il lo la i gli le l di a da in su del della e ed o ma se possibile si no ok magari forse solo anche pero po cosa qualcosa viaggio vacanza itinerario questo questa cosi cioe quindi poi insomma ecco bello bella che'.split(' '));
 
+  // "Guidare non è un problema", "spendere non ci spaventa": il no è del problema, non della guida. Non è chiedere di guidare meno
+  const VA_BENE = /\b(?:(?:non|nessun\w*|senza)(?: e| sono| fa| fanno| ci| mi| gli| le| vi| da| danno| e' | affatto| certo| mai)* (?:un |alcun )?(?:problem\w*|pes[ao]\w*|spavent\w*|disturb\w*|dispiac\w*|paura|fastidio|stanca\w*|preoccup\w*)|volentieri)\b/;
   const segno = (k, c, prima) => {
     const non = NON.test(c), piu = PIU.test(c), meno = MENO.test(c), poco = POCO.test(c), proprio = piu || meno || poco || non || VUOLE.test(c);
     if (k === 'guida' || k === 'costo') {
+      if (VA_BENE.test(c)) return 1;
       if (k === 'costo' && /\b(economic\w*|risparmi\w*|low cost)\b/.test(c)) return non ? 0 : -1;
       if (k === 'costo' && /\bbudget\b.*\b(bass|ridott|piccol|limitat|strett)\w*/.test(c)) return -1;
       if (/\bpiu (vicin\w*|cort\w*|brev\w*|bass\w*)\b/.test(c)) return -1;
