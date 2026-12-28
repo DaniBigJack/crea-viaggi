@@ -2,6 +2,40 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 28 December 2026: places without a car (`car_free`), branch `claude/tatra-car-free`
+
+For «Cambia qualcosa». Only `car_free` and nine source lines in `blocchi.json`; no route, link, price or hour changed.
+
+**`true` on 26 places, on foot from the bed** (straight line x 1.3: at most 1.8 km, like the places of other destinations). Sources opened on 28 December: krakow.travel (addresses), Wikivoyage of Krakow ("most sights can be covered easily on foot"), and of Zakopane (small town: the station is 500 metres from the centre). For Zakopane and Szczawnica the walk is our own reading of the distances on the map.
+- Krakow, 18: all but the mine and Tyniec. Kazimierz (Szeroka, Old Synagogue, Remuh, Plac Nowy) is the furthest: about 25 minutes on foot against 4 to 6 in `tempi.json`.
+- Zakopane, 5: Krupowki, wooden church, cemetery, Villa Koliba, market.
+- Szczawnica, 3: the village, the river road, the rafts (their bus leaves from the village and is inside the 4 hours).
+
+**`false` on none:** a trip without a car already goes to each of the places left.
+
+**Left empty, 8:**
+
+| Place | Why |
+|---|---|
+| `pl-wieliczka` | The train is good (every 30 minutes, 23 minutes, read again). But the block has no `open`, and with `true` the app starts the visit at 08:15, or puts it after another place without the train there. First `open`, from a page with the hours of the mine (its price page does not show them without a script), and the app fix below |
+| `pl-tyniec` | Bus 112. No page with its timetable opens from here: ztp.krakow.pl, mpk.krakow.pl, rozklady.mpk.krakow.pl, transitapp.com and krakow-future.eu are not in the list of allowed sites, with the web reader too. krakow.travel only says "less than an hour" |
+| `pl-koscieliska`, `pl-koscieliska-breve`, `pl-stary-smokovec` | Line A15: four buses a day each way (from Zakopane to Koscieliska 9:38, 11:38, 17:53, 21:35; to Slovakia 5:09, 7:30, 13:24, 17:24) |
+| `pl-chocholowska` | The park names a minibus stop at Siwa Polana, no timetable. A15 stops only at the crossroads |
+| `pl-strazyska` | An hour on foot against 7 minutes by car. The app offers it already, because three trips go there |
+| `pl-gubalowka` | Funicular: pkl.pl does not open, so its hours are not official. Offered already |
+
+**`runs`, `runs_back`, `every_min`: nothing written, and it is right so.**
+- `pl-bus-zakopane` (szwagropol.pl, read again, same hours as on 26 December): eleven daily buses to Zakopane, with holes of three hours and more in the afternoon (14:55, 18:20, 21:20). It has `book_ahead` `true`, and then `every_min` is refused. `runs` alone is not read there, only a note.
+- majerbus.pl opens now: a second company on the same road and the same stations, 37 zloty, 13 buses every day to Krakow (4:30 to 20:05) and 13 to Zakopane (7:25 to 22:25), more on some days. Could go in the `text` one day.
+- `pl-bus-koscieliska`, `pl-bus-stary-smokovec`: four a day, holes of hours. `pl-bus-szczawnica-cracovia`: one a day. `pl-bus-zakopane-szczawnica`: a change, and line A33 has three buses a day at weekends. Taxis: no timetable. `pl-bus-tyniec`: not read, see above.
+- `pl-treno-aeroporto` has `runs` and no `every_min`: right, the app does not read it on the ride of the flight.
+
+**Measured** on the ten trips, each in all its months (58 cases): places that can be asked for 202, now 848; with a new day found 69, now 656. Different places that find a day: 6, now 17.
+
+**Found in the app, before publishing (`modifiche.js`, function `orari`):** 81 of the new proposals (never the first one) put the theatre, the walls or via Florianska before the mine and leave out the train there, 13 km. The place is more than 10 "minutes" from the station, so the app takes the drive to the mine for a walk. With 15 instead of 10 in `v[0][0] <= 10 && v[1][0] <= 10` they are 0, and still 656. Tried in a copy, not changed here. `prova-modifiche.js` does not see it.
+
+**To read again:** bus 112 when its site opens; A15 and Szwagropol before June 2027 (Szwagropol also after 10 January); hours of the mine.
+
 ## 26 December 2026, night: two more trips, places already here
 
 | Route | Days | Months | Effort, wildness | Cost per day for 2 |
