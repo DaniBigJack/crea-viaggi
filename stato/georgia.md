@@ -43,3 +43,11 @@ Simulation with invented trips of this shape: fewer than three from 1,287 to abo
 - **Juta lasciata fuori:** gli ultimi 2,6 km di strada sono chiusi e pericolosi (crollo del 17/6/2025, lavori nel 2026).
 - **Narikala chiusa per restauro** (primavera 2026): si vede da fuori, dalla passeggiata della Madre Georgia. **Gelati aperta solo sabato, domenica e feste.** Hatsvali: impianti circa meta' giugno - settembre, 11-17. Passo Zagari (Ushguli - Kutaisi) aperto circa da fine maggio/primi di giugno a ottobre.
 - Foto: Unsplash, un lettore alla volta. Trovate con il luogo scritto sulla pagina: Gergeti, Stepantsminda, Mestia, Ushguli, Lamaria, Ananuri, Mtskheta, Sighnaghi, Vardzia, Narikala. La foto gNedndgMrbY dice "Samtavro" ma sembra Svetitskhoveli: non usata.
+
+## 28 dicembre, 22:35 UTC — dati scritti e risposte della chat guida
+- **Scritto in `catalogo/georgia/`** il viaggio lento di 14 giorni (`ge-lento`), con 15 luoghi, 6 bozze senza foto, 9 corse, libro, giochi, disegni, mappa, valigia, frasi, feste. Il validatore dice OK.
+- **Stepantsminda: fuori** finche' Daniele non decide (la chat guida lo chiede). I fatti restano solo qui, niente nei file del catalogo, neanche come bozza.
+- **Svaneti: si puo' fare.** Strada a 4,6 km dalla fascia di gov.uk e 7 km dalla linea con l'Abkhazia. Vanno controllate anche le passeggiate e le valli laterali.
+- **Temperature di Mestia e Ushguli**: da archive-api.open-meteo.com (rianalisi, 1991-2020), dopo aver provato il metodo su Tbilisi e Kutaisi. Se la differenza supera 2 gradi si avvisa la chat guida.
+- **gotrip.ge: per ora no.** Per Borjomi - Vardzia - Rabati si usa il prezzo piu' alto (giornata da Tbilisi, circa 100 dollari l'auto), detto nel testo.
+- **Feste del 28 agosto e 23 novembre**: nessuna pagina leggibile le conferma (officeholidays, timeanddate non raggiungibili): non scritte.

@@ -1,0 +1,708 @@
+{
+ "format": 2,
+ "id": "georgia",
+ "name": "Georgia",
+ "country": "Georgia",
+ "continent": "asia",
+ "language": "ka",
+ "thanks": "მადლობა (madloba)",
+ "timezone": "Asia/Tbilisi",
+ "currency": {
+  "code": "GEL",
+  "symbol": "₾",
+  "name": "lari georgiano",
+  "per_eur": 2.7655,
+  "checked_at": "2026-12-28",
+  "sources": [
+   "https://open.er-api.com/v6/latest/EUR"
+  ]
+ },
+ "text": "Un piccolo Paese tra il Mar Nero e il Caucaso, con il vino fatto nelle anfore, chiese sulle colline e bagni caldi in mezzo alla città. Si mangia molto bene e si spende poco. Si gira con autisti, taxi e treni, senza guidare.",
+ "cover": "mura",
+ "categories": {
+  "citta": "Città",
+  "chiese": "Chiese e monasteri",
+  "castelli": "Castelli e grotte",
+  "acqua": "Acque e giardini",
+  "paesi": "Paesi antichi"
+ },
+ "counters": [
+  [
+   "passeggiate in città",
+   [
+    "citta"
+   ]
+  ],
+  [
+   "chiese e monasteri",
+   [
+    "chiese"
+   ]
+  ],
+  [
+   "castelli e grotte",
+   [
+    "castelli"
+   ]
+  ],
+  [
+   "acque e giardini",
+   [
+    "acqua"
+   ]
+  ],
+  [
+   "paesi antichi",
+   [
+    "paesi"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Tbilisi",
+   41.69,
+   44.8,
+   "c"
+  ],
+  [
+   "Mtskheta",
+   41.842,
+   44.721,
+   "c"
+  ],
+  [
+   "Kutaisi",
+   42.27,
+   42.7,
+   "c"
+  ],
+  [
+   "Borjomi",
+   41.839,
+   43.379,
+   "c"
+  ],
+  [
+   "Sighnaghi",
+   41.619,
+   45.922,
+   "c"
+  ],
+  [
+   "Batumi",
+   41.65,
+   41.64,
+   "c"
+  ],
+  [
+   "Gori",
+   41.98,
+   44.11,
+   "c"
+  ],
+  [
+   "Zugdidi",
+   42.51,
+   41.87,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "TBS",
+   "name": "Tbilisi Shota Rustaveli",
+   "ll": [
+    41.669167,
+    44.954722
+   ],
+   "before_min": null,
+   "to_town": "Il centro è a circa mezz'ora. Con l'app Bolt si parte da 35 lari, il taxi ufficiale costa 40. L'autobus 337 va in centro dalle 7:00 alle 23:00 e costa un lari.",
+   "sleep": null,
+   "sources": [
+    "https://wander-lush.org/tbilisi-airport/"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ ],
+ "hubs": [],
+ "prices": {
+  "high": [
+   7,
+   8
+  ],
+  "bed": {
+   "eur": [
+    45,
+    58
+   ],
+   "sources": [
+    "https://wander-lush.org/georgia-travel-budget-costs/",
+    "https://www.routard.com/fr/guide/a/argent-et-budget/europe/georgie"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "food": {
+   "eur": 24,
+   "sources": [
+    "https://wander-lush.org/georgia-travel-budget-costs/",
+    "https://www.routard.com/fr/guide/a/argent-et-budget/europe/georgie"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "local": {
+   "eur": 2,
+   "sources": [
+    "https://wander-lush.org/tbilisi-public-transport-guide-bus-metro/",
+    "https://wander-lush.org/georgia-travel-budget-costs/"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ },
+ "bases": [
+  {
+   "id": "tbilisi",
+   "name": "Tbilisi",
+   "ll": [
+    41.6938,
+    44.8015
+   ],
+   "sleep": {
+    "area": "Sololaki, tra piazza della Libertà e la collina",
+    "why": "Case antiche con i balconi, caffè e ristoranti; la città vecchia, la funivia e i bagni sono a piedi, e la metropolitana è vicina.",
+    "avoid": "Viale Rustaveli davanti al Parlamento la sera: ci sono spesso proteste.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Sololaki, Tbilisi",
+    "sources": [
+     "https://wander-lush.org/where-to-stay-in-tbilisi-neighbourhoods-map/",
+     "https://en.wikivoyage.org/wiki/Tbilisi"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "sighnaghi",
+   "name": "Sighnaghi",
+   "ll": [
+    41.6186,
+    45.9217
+   ],
+   "sleep": {
+    "area": "Dentro le mura, vicino alla piazza",
+    "why": "Il paese si gira tutto a piedi, e molte case hanno la terrazza sulla valle.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "search": "Sighnaghi, Georgia",
+    "sources": [
+     "https://wander-lush.org/where-to-stay-in-kakheti-hotels/",
+     "https://wander-lush.org/things-to-do-in-sighnaghi-telavi-kakheti-itinerary/"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "borjomi",
+   "name": "Borjomi",
+   "ll": [
+    41.8389,
+    43.3792
+   ],
+   "sleep": {
+    "area": "Vicino all'ingresso del parco",
+    "why": "Il parco, la funivia, i ristoranti e il fiume sono a pochi minuti a piedi.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Borjomi, Georgia",
+    "sources": [
+     "https://wander-lush.org/things-to-do-in-borjomi-georgia/",
+     "https://en.wikivoyage.org/wiki/Borjomi"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "kutaisi",
+   "name": "Kutaisi",
+   "ll": [
+    42.2715,
+    42.7059
+   ],
+   "sleep": {
+    "area": "Intorno alla Fontana della Colchide",
+    "why": "È il centro della città vecchia: mercato, ponte, teatro e ristoranti sono a piedi, e Bagrati è una passeggiata in salita.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Kutaisi, Georgia",
+    "sources": [
+     "https://wander-lush.org/where-to-stay-in-kutaisi-hotels/",
+     "https://en.wikivoyage.org/wiki/Kutaisi"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  }
+ ],
+ "climate": {
+  "base": "tbilisi",
+  "tmax_c": [
+   6.9,
+   8.4,
+   13.2,
+   18.6,
+   23.7,
+   28.5,
+   31.5,
+   31.9,
+   26.2,
+   20.0,
+   12.6,
+   8.1
+  ],
+  "tmin_c": [
+   -0.6,
+   0.2,
+   4.0,
+   8.4,
+   13.2,
+   17.3,
+   20.4,
+   20.3,
+   15.9,
+   11.0,
+   4.7,
+   1.2
+  ],
+  "years": "1991–2020",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tbilisi"
+  ],
+  "checked_at": "2026-12-28"
+ },
+ "periods": [
+  {
+   "name": "Capodanno",
+   "from": "01-01",
+   "to": "01-02",
+   "before": "Domani molti negozi e ristoranti restano chiusi: si fa la spesa oggi.",
+   "text": "Due giorni di festa nazionale. Musei e siti dello Stato di solito chiudono, e le strade di Tbilisi sono piene di luci fino al 14 gennaio.",
+   "sources": [
+    "https://wander-lush.org/festivals-in-georgia-country-calendar/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Natale ortodosso",
+   "from": "01-07",
+   "to": "01-07",
+   "text": "In Georgia il Natale è il 7 gennaio. È festa nazionale: uffici e musei di solito chiusi, chiese piene.",
+   "sources": [
+    "https://wander-lush.org/festivals-in-georgia-country-calendar/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Epifania ortodossa",
+   "from": "01-19",
+   "to": "01-19",
+   "text": "Festa nazionale: ricorda il battesimo di Gesù e chiude il periodo delle feste. Uffici chiusi.",
+   "sources": [
+    "https://wander-lush.org/festivals-in-georgia-country-calendar/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Pasqua ortodossa",
+   "from": "2027-04-30",
+   "to": "2027-05-03",
+   "before": "Domani comincia la Pasqua: musei, banche e molti negozi chiudono fino a lunedì. Si preleva e si fa la spesa oggi.",
+   "text": "La festa più importante dell'anno, quattro giorni. Banche, musei e siti dello Stato sono chiusi; le chiese sono aperte e piene, e la notte tra sabato e domenica si va a messa con le candele.",
+   "sources": [
+    "https://wander-lush.org/easter-in-georgia-country/",
+    "https://wander-lush.org/festivals-in-georgia-country-calendar/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Festa dell'indipendenza",
+   "from": "05-26",
+   "to": "05-26",
+   "text": "Festa nazionale: uffici chiusi, e a Tbilisi feste e strade bloccate in centro.",
+   "sources": [
+    "https://wander-lush.org/festivals-in-georgia-country-calendar/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Mtskhetoba",
+   "from": "10-14",
+   "to": "10-14",
+   "text": "Festa nazionale. A Mtskheta c'è una grande cerimonia nella cattedrale: bella da vedere, ma la strada per arrivarci è bloccata dal traffico.",
+   "sources": [
+    "https://wander-lush.org/festivals-in-georgia-country-calendar/",
+    "https://wander-lush.org/tbilisi-to-mtskheta-day-trip-tour-things-to-do/"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Dal primo gennaio 2026 tutti devono avere un'assicurazione che copre malattia e infortuni, di almeno 30.000 lari, scritta in inglese o in georgiano e valida per tutto il soggiorno. Si stampa: può essere chiesta alla frontiera (Farnesina, letta il 28 dicembre 2026)."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Attenzione ai farmaci: codeina, diidrocodeina, tramadolo, efedrina, pseudoefedrina, pregabalin e altri sono vietati, con pene gravi anche con la ricetta. Si controllano gli antidolorifici e le medicine per il raffreddore prima di fare la valigia (Farnesina, letta il 28 dicembre 2026)."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Un'auto con autista è un modo comune di girare. Il prezzo è per tutta l'auto e si vede online prima di prenotare. Nei costi è diviso per due: in quattro si spende la metà, da soli il doppio."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "I furgoni collettivi, le marshrutka, costano pochissimo. La Farnesina però chiede estrema cautela per come guidano, e consiglia taxi e treni. Per questo qui sono solo l'alternativa economica. Una legge può vietarli sui viaggi lunghi dal 2027: si chiede in stazione."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "In chiesa ci si copre: gonna e foulard per le donne, pantaloni lunghi per gli uomini. Spesso all'ingresso ci sono stoffe da prendere in prestito."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "A Tbilisi ci sono spesso proteste la sera, davanti al Parlamento in viale Rustaveli. Si gira da un'altra strada. Il resto della città è tranquillo."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "I bancomat danno lari in tutte le città. Nei conti dei ristoranti spesso c'è già il servizio, dal 10 al 20%. L'acqua del rubinetto è buona quasi ovunque. Una SIM georgiana costa circa 10 lari, più i dati: basta il passaporto."
+  },
+  {
+   "months": [
+    9,
+    10
+   ],
+   "text": "Tra settembre e ottobre c'è il rtveli, la vendemmia: in campagna si raccoglie, si pigia e si mangia tutti insieme. A Tbilisi, di solito il primo fine settimana di ottobre, c'è la festa della città, Tbilisoba.",
+   "blocks": [
+    "ge-narikala",
+    "ge-sighnaghi"
+   ]
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Da Borjomi a Bakuriani sale un trenino a scartamento ridotto, il Kukushka, riaperto il 25 dicembre 2026. Parte alle 11:00 e torna alle 17:06; 30 lari a tratta per chi viene da fuori. Se ci sono posti è una bella giornata seduti.",
+   "blocks": [
+    "ge-borjomi-parco"
+   ]
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "D'inverno il sole tramonta presto e in montagna c'è neve: gli autisti hanno le gomme giuste, ma i tempi si allungano. Le visite all'aperto si fanno nelle ore centrali."
+  }
+ ],
+ "packing": [
+  [
+   "coperti",
+   "Un foulard, una gonna lunga o pantaloni lunghi",
+   "In chiesa le donne coprono i capelli e le gambe, gli uomini niente pantaloncini"
+  ],
+  [
+   "scarpe",
+   "Scarpe chiuse con buona suola",
+   "Ciottoli, scale di roccia e marciapiedi rotti"
+  ],
+  [
+   "assicurazione",
+   "L'assicurazione stampata, in inglese",
+   "È obbligatoria dal 2026, per almeno 30.000 lari, e può essere chiesta alla frontiera"
+  ],
+  [
+   "farmaci",
+   "Le medicine nella scatola, controllate una per una",
+   "Codeina, tramadolo, pseudoefedrina e altre sono vietate, anche con la ricetta"
+  ],
+  [
+   "pioggia",
+   "Una giacca leggera da pioggia",
+   "Gli acquazzoni arrivano senza avvisare, soprattutto a ovest e in montagna"
+  ],
+  [
+   "costume",
+   "Costume, ciabatte e asciugamano leggero",
+   "Per i bagni di zolfo e le vasche nel bosco",
+   {
+    "blocks": [
+     "ge-abanotubani",
+     "ge-borjomi-parco"
+    ]
+   }
+  ],
+  [
+   "borraccia",
+   "Una borraccia",
+   "L'acqua del rubinetto è buona quasi ovunque, e a Borjomi si riempie alla fonte"
+  ],
+  [
+   "sole",
+   "Cappello e crema solare",
+   "A est l'estate è molto calda, e sulle pareti di Vardzia non c'è ombra",
+   {
+    "months": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ],
+  [
+   "caldo",
+   "Cappotto, guanti e un berretto",
+   "Da dicembre a febbraio la notte a Tbilisi scende intorno allo zero, e a Borjomi c'è la neve",
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   "contanti",
+   "Qualche banconota piccola",
+   "Per taxi, chiese, mercati e villaggi"
+  ]
+ ],
+ "phrases": [
+  [
+   "გამარჯობა",
+   "Buongiorno, ciao",
+   "gamargiòba"
+  ],
+  [
+   "მადლობა",
+   "Grazie",
+   "màdloba"
+  ],
+  [
+   "გმადლობთ",
+   "Grazie (più gentile)",
+   "gmadlòbt"
+  ],
+  [
+   "კი",
+   "Sì",
+   "ki"
+  ],
+  [
+   "არა",
+   "No",
+   "ara"
+  ],
+  [
+   "უკაცრავად",
+   "Scusi",
+   "ukatsravàd"
+  ],
+  [
+   "ბოდიში",
+   "Mi dispiace",
+   "bòdishi"
+  ],
+  [
+   "თუ შეიძლება",
+   "Per favore",
+   "tu sceìdzleba"
+  ],
+  [
+   "სად არის…?",
+   "Dov'è…?",
+   "sad aris"
+  ],
+  [
+   "რამდენი?",
+   "Quanto?",
+   "ramdèni"
+  ],
+  [
+   "ნახვამდის",
+   "Arrivederci",
+   "nakhvàmdis"
+  ],
+  [
+   "დამეხმარეთ!",
+   "Aiuto!",
+   "damekhmarèt"
+  ]
+ ],
+ "entry": {
+  "documents": "Serve il passaporto, valido ancora almeno sei mesi. La carta d'identità elettronica vale solo in alcuni casi e c'è chi è stato rimandato indietro: si parte con il passaporto. I droni vanno registrati.",
+  "visa": "Per gli italiani non serve il visto: si può restare fino a 365 giorni.",
+  "health": "Dal primo gennaio 2026 è obbligatoria un'assicurazione per malattia e infortuni di almeno 30.000 lari, in inglese o in georgiano, dal giorno di arrivo a quello di partenza. Sono vietati molti farmaci, tra cui codeina, tramadolo, efedrina, pseudoefedrina e pregabalin, anche con la ricetta: si chiede al medico e all'ambasciata prima di partire. I cani per strada non si toccano: c'è la rabbia.",
+  "safety": "La Farnesina sconsiglia i viaggi in Abkhazia e in Ossezia del Sud, e qui non si va. Il governo britannico sconsiglia anche la fascia accanto a quelle linee. I pericoli più veri sono la strada e, in montagna, le frane e il tempo che cambia. Si evitano le proteste davanti al Parlamento di Tbilisi. Per i furgoni collettivi si raccomanda estrema cautela. Prima di partire si legge Viaggiare Sicuri.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/GEO.pdf",
+   "https://www.viaggiaresicuri.it/find-country/country/GEO",
+   "https://www.gov.uk/foreign-travel-advice/georgia",
+   "https://travel.gc.ca/destinations/georgia"
+  ],
+  "checked_at": "2026-12-28",
+  "border": true
+ },
+ "driving": null,
+ "leave_before": [
+  1
+ ],
+ "emergency": {
+  "numbers": [
+   [
+    "112",
+    "Numero unico: polizia, ambulanza, vigili del fuoco"
+   ],
+   [
+    "+995 595 500206",
+    "Ambasciata d'Italia, solo emergenze"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/GEO.pdf"
+  ],
+  "checked_at": "2026-12-28"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia a Tbilisi",
+  "address": "Chitadze 3/A, 0108 Tbilisi",
+  "phone": "+995 32 2996418",
+  "sources": [
+   "https://ambtbilisi.esteri.it/it/",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/GEO.pdf"
+  ],
+  "checked_at": "2026-12-28"
+ }
+}

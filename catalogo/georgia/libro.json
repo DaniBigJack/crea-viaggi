@@ -1,0 +1,166 @@
+{
+ "format": 2,
+ "style": "hr",
+ "cover": [
+  "Il libro delle storie",
+  "Un falco, una dea del grano e il vello d'oro: un capitolo per ogni luogo della Georgia."
+ ],
+ "animal": {
+  "k": "aquila",
+  "testo": "Sul retro del libro, l'aquila: nelle montagne del Caucaso vola sopra i ghiacciai."
+ },
+ "plates": {
+  "narikala": [
+   "gecitta",
+   0
+  ],
+  "bagni": [
+   "gebagni",
+   0
+  ],
+  "giardino": [
+   "gegiardino",
+   0
+  ],
+  "ponte": [
+   "geponte",
+   0
+  ],
+  "mtskheta": [
+   "gechiesa",
+   0
+  ],
+  "sighnaghi": [
+   "gevigna",
+   0
+  ],
+  "mura": [
+   "gemura",
+   0
+  ],
+  "bodbe": [
+   "gechiesa",
+   1
+  ],
+  "borjomi-parco": [
+   "geacqua",
+   0
+  ],
+  "borjomi-paese": [
+   "geacqua",
+   1
+  ],
+  "rabati": [
+   "gecastello",
+   0
+  ],
+  "vardzia": [
+   "gegrotte",
+   0
+  ],
+  "fontana": [
+   "gefontana",
+   0
+  ],
+  "ponte-bianco": [
+   "geponte",
+   1
+  ],
+  "bagrati": [
+   "gechiesa",
+   2
+  ]
+ },
+ "chapters": {
+  "narikala": {
+   "t": "Una donna con il vino e la spada",
+   "s": "La guarda chi arriva e chi parte. La Madre Georgia è alta venti metri e sta sulla cresta sopra la città dal 1958, quando Tbilisi compì 1.500 anni. In una mano ha una coppa di vino, nell'altra una spada. Accanto, le mura di Narikala hanno visto persiani, arabi e mongoli.",
+   "f": "Chi arriva da amico, beve. Gli altri sono avvisati.",
+   "checked": true
+  },
+  "bagni": {
+   "t": "Il fagiano che trovò una città",
+   "s": "Un re andava a caccia con il suo falco. Il falco prese un fagiano, e tutti e due caddero in una sorgente bollente. Il re guardò il fumo salire dal bosco e decise: qui faccio la mia città. La chiamò luogo caldo, Tbilisi.",
+   "f": "Nel dodicesimo secolo i bagni erano sessantacinque.",
+   "checked": true
+  },
+  "giardino": {
+   "t": "Una valle dietro la fortezza",
+   "s": "C'è un giardino da quattro secoli, qui dietro. Ci crescono piante di mezzo mondo, e un ruscello lo attraversa fino a una cascata. Si sente l'acqua, e la città sembra lontana. È lì, a dieci minuti.",
+   "f": "Il ponte davanti alla cascata è della fine dell'Ottocento.",
+   "checked": true
+  },
+  "ponte": {
+   "t": "Un'onda di vetro",
+   "s": "Da una parte i balconi di legno, dall'altra un parco nuovo. In mezzo, dal 2010, un ponte di vetro che sembra un animale del mare. All'inizio molti si arrabbiarono: troppo grande, troppo nuovo, accanto alle case vecchie. Oggi è quasi sempre pieno: chi abita qui e chi arriva da lontano.",
+   "f": "Anche i brutti anatroccoli, di sera, si accendono.",
+   "checked": true
+  },
+  "mtskheta": {
+   "t": "La colonna che si alzò da sola",
+   "s": "Un uomo di Mtskheta tornò da Gerusalemme con la tunica di Gesù. La sorella la strinse tra le mani e morì, e nessuno riuscì più a togliergliela. Sulla tomba nacque un cedro. Con quel legno fecero una colonna, e la colonna, dicono, si alzò verso il cielo.",
+   "f": "Svetitskhoveli vuol dire colonna che dà la vita.",
+   "checked": true
+  },
+  "sighnaghi": {
+   "t": "Il paese che apre di notte",
+   "s": "Sighnaghi sta seduta su una collina e guarda le vigne. Un tempo era un rifugio, ci si correva per scappare. Oggi ci si corre per sposarsi: la casa delle cerimonie è aperta a tutte le ore. Non serve pensarci troppo.",
+   "f": "Il nome vuol dire rifugio. Va bene anche per due.",
+   "checked": true
+  },
+  "mura": {
+   "t": "Una torre per ogni villaggio",
+   "s": "Re Erekle fece costruire le mura nel 1762, troppo grandi per un paese così piccolo. Il motivo è scritto sulle torri: su ognuna c'è il nome di un villaggio. Quando suonava l'allarme, ogni villaggio sapeva dove andare.",
+   "f": "Quattro chilometri di mura per tenere insieme gli amici.",
+   "checked": true
+  },
+  "bodbe": {
+   "t": "La ragazza che cambiò un Paese",
+   "s": "Nino arrivò dalla Cappadocia, nel quarto secolo, a raccontare una religione nuova. Il re Mirian le credette, e la Georgia diventò cristiana. Nino morì qui, a Bodbe, e il re fece costruire una chiesa sopra la sua tomba. Le monache le tengono in ordine il giardino.",
+   "f": "Da un angolo del giardino si vede tutta la valle.",
+   "checked": true
+  },
+  "borjomi-parco": {
+   "t": "L'acqua di Ekaterina",
+   "s": "Un governatore russo portò qui la figlia malata. Ekaterina bevve l'acqua tiepida che usciva dalla terra e stette meglio, o così si racconta. Da allora arrivarono principi, medici e cure. L'acqua è sempre la stessa: calda, salata, piena di bollicine.",
+   "f": "Il primo sorso sorprende. Anche il secondo.",
+   "checked": true
+  },
+  "borjomi-paese": {
+   "t": "La perla del Caucaso",
+   "s": "Nell'Ottocento l'aristocrazia russa passava qui l'estate, e la chiamava la perla del Caucaso. Dopo, le ville diventarono case di riposo per i lavoratori. Oggi si passeggia tra gli abeti e si guardano le torrette, immaginando chi c'era alla finestra.",
+   "f": "Al mercato si compra la gomma da masticare fatta di resina.",
+   "checked": true
+  },
+  "rabati": {
+   "t": "Un castello, tre preghiere",
+   "s": "Akhaltsikhe vuol dire castello nuovo, ma nuovo lo era tanto tempo fa. Dentro le mura ci sono una moschea, una scuola coranica, una chiesa e dei bagni. Ogni padrone ha aggiunto qualcosa, e nessuno ha buttato via tutto.",
+   "f": "La cupola d'oro si vede meglio quando il sole è basso.",
+   "checked": true
+  },
+  "vardzia": {
+   "t": "Sono qui, zio",
+   "s": "La piccola Tamar andò a caccia con lo zio e si perse tra le grotte. La chiamavano, e lei rispose: sono qui, zio. In georgiano suona quasi come Vardzia. Poi diventò regina, e in quella montagna fece scavare un monastero intero, con la chiesa e le cantine.",
+   "f": "Almeno venticinque cantine, per duecento monaci.",
+   "checked": true
+  },
+  "fontana": {
+   "t": "Il regno del vello d'oro",
+   "s": "Gli antichi Greci raccontavano di una terra in fondo al mare, dove il re Eete teneva una lana d'oro sotto custodia. Giasone venne a prenderla, e la figlia del re, Medea, si innamorò di lui. Quella terra era la Colchide. La capitale, forse, era qui.",
+   "f": "Le trenta statue della fontana sono gioielli diventati giganti.",
+   "checked": true
+  },
+  "ponte-bianco": {
+   "t": "Le rocce bianche del Rioni",
+   "s": "Il Rioni attraversa Kutaisi tra massi chiari e lisci, come se qualcuno li avesse lavati. Il Ponte Bianco ci passa sopra, solo per chi cammina. Di sera le lampade si accendono, e l'acqua le copia una per una.",
+   "f": "Il momento giusto è quando il cielo non è ancora nero.",
+   "checked": true
+  },
+  "bagrati": {
+   "t": "La chiesa senza tetto",
+   "s": "Re Bagrat unì la Georgia e volle una cattedrale alla sua altezza. La finirono nel 1003. Nel 1691 un'esplosione fece cadere la cupola, e per quasi tre secoli dentro ci ha piovuto. Oggi il tetto c'è, ed è nuovo. C'è chi lo ama e chi scuote la testa.",
+   "f": "Da quando è stata rifatta non è più patrimonio dell'umanità.",
+   "checked": true
+  }
+ }
+}

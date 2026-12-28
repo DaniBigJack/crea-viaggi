@@ -1,0 +1,427 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Che cosa tiene in mano la Madre Georgia?",
+   "o": [
+    "Una coppa di vino e una spada",
+    "Una chiave e un libro",
+    "Due candele"
+   ],
+   "a": 0,
+   "x": "Il vino è per gli amici, la spada per i nemici.",
+   "block": "ge-narikala"
+  },
+  {
+   "q": "Che cosa vuol dire il nome Tbilisi?",
+   "o": [
+    "Città alta",
+    "Luogo caldo",
+    "Ponte sul fiume"
+   ],
+   "a": 1,
+   "x": "Sotto la città vecchia scorre acqua calda: da lì viene il nome.",
+   "block": "ge-abanotubani"
+  },
+  {
+   "q": "Secondo la leggenda, quale animale fece trovare le acque calde al re?",
+   "o": [
+    "Un cavallo",
+    "Un orso",
+    "Un fagiano"
+   ],
+   "a": 2,
+   "x": "Il falco del re inseguiva un fagiano: li trovarono tutti e due in una sorgente bollente.",
+   "block": "ge-abanotubani"
+  },
+  {
+   "q": "Che cosa c'è in fondo al giardino botanico?",
+   "o": [
+    "Una cascata",
+    "Uno zoo",
+    "Una miniera"
+   ],
+   "a": 0,
+   "x": "C'è una cascata, con un vecchio ponte da cui guardarla.",
+   "block": "ge-giardino-botanico"
+  },
+  {
+   "q": "Come chiamano il Ponte della Pace gli abitanti di Tbilisi?",
+   "o": [
+    "Il ponte di vetro",
+    "Il ponte del re",
+    "Il ponte lungo"
+   ],
+   "a": 0,
+   "x": "È coperto di pannelli di vetro, e la sera ha migliaia di luci.",
+   "block": "ge-ponte-pace"
+  },
+  {
+   "q": "Che cosa vuol dire Svetitskhoveli, il nome della cattedrale di Mtskheta?",
+   "o": [
+    "Chiesa bianca",
+    "Colonna che dà la vita",
+    "Porta del cielo"
+   ],
+   "a": 1,
+   "x": "La leggenda parla di una colonna di cedro che si alzò da sola verso il cielo.",
+   "block": "ge-mtskheta"
+  },
+  {
+   "q": "Prima di Tbilisi, dov'era la capitale?",
+   "o": [
+    "A Mtskheta",
+    "A Borjomi",
+    "A Sighnaghi"
+   ],
+   "a": 0,
+   "x": "Poi il re spostò tutto vicino alle acque calde.",
+   "block": "ge-mtskheta"
+  },
+  {
+   "q": "Che cosa vuol dire il nome Sighnaghi?",
+   "o": [
+    "Vigna",
+    "Balcone",
+    "Rifugio"
+   ],
+   "a": 2,
+   "x": "Quando arrivavano i nemici, la gente dei villaggi correva dentro le mura.",
+   "block": "ge-sighnaghi"
+  },
+  {
+   "q": "Quante torri hanno le mura di Sighnaghi?",
+   "o": [
+    "Cinque",
+    "Ventitré",
+    "Cento"
+   ],
+   "a": 1,
+   "x": "Ventitré, e su ognuna c'è il nome di un villaggio vicino.",
+   "block": "ge-sighnaghi-mura"
+  },
+  {
+   "q": "Chi è sepolta a Bodbe?",
+   "o": [
+    "La regina Tamar",
+    "Santa Nino",
+    "Medea"
+   ],
+   "a": 1,
+   "x": "Portò il cristianesimo in Georgia nel quarto secolo.",
+   "block": "ge-bodbe"
+  },
+  {
+   "q": "Com'è l'acqua di Borjomi alla fonte?",
+   "o": [
+    "Dolce e ghiacciata",
+    "Tiepida e un po' salata",
+    "Rosa"
+   ],
+   "a": 1,
+   "x": "Viene da molto in profondità, piena di sali e di bollicine.",
+   "block": "ge-borjomi-parco"
+  },
+  {
+   "q": "Di che cosa è fatta la gomma da masticare di Borjomi?",
+   "o": [
+    "Di resina degli alberi",
+    "Di miele",
+    "Di uva"
+   ],
+   "a": 0,
+   "x": "Si vende al mercato: è dura, e sa di bosco.",
+   "block": "ge-borjomi-paese"
+  },
+  {
+   "q": "Che cosa c'è dentro le mura del castello di Rabati?",
+   "o": [
+    "Solo prigioni",
+    "Una moschea, una chiesa e dei bagni",
+    "Un lago con le barche"
+   ],
+   "a": 1,
+   "x": "Tutto nello stesso castello, uno accanto all'altro.",
+   "block": "ge-rabati"
+  },
+  {
+   "q": "Nella leggenda, che cosa gridò la piccola Tamar persa nelle grotte?",
+   "o": [
+    "Aiuto, un orso!",
+    "Sono qui, zio!",
+    "Chi ha spento la luce?"
+   ],
+   "a": 1,
+   "x": "In georgiano suona quasi come Vardzia.",
+   "block": "ge-vardzia"
+  },
+  {
+   "q": "Quante cantine per il vino avevano i monaci di Vardzia?",
+   "o": [
+    "Una",
+    "Nessuna",
+    "Almeno venticinque"
+   ],
+   "a": 2,
+   "x": "Erano duecento monaci. E avevano sete.",
+   "block": "ge-vardzia"
+  },
+  {
+   "q": "Che cosa cercava Giasone nella Colchide?",
+   "o": [
+    "Il vello d'oro",
+    "Una spada magica",
+    "La strada di casa"
+   ],
+   "a": 0,
+   "x": "Era la lana d'oro di un ariete, custodita dal re Eete.",
+   "block": "ge-fontana-colchide"
+  },
+  {
+   "q": "Perché Bagrati rimase senza tetto per quasi tre secoli?",
+   "o": [
+    "Per un terremoto",
+    "Per un'esplosione durante un'invasione",
+    "Perché non erano finiti i soldi"
+   ],
+   "a": 1,
+   "x": "Successe nel 1691. Oggi la cupola è di nuovo al suo posto.",
+   "block": "ge-bagrati"
+  },
+  {
+   "q": "Come si mangia un khinkali, il raviolo georgiano?",
+   "o": [
+    "Tagliandolo a fette",
+    "Prendendolo per il nodo, con le mani",
+    "Con il cucchiaio, nel latte"
+   ],
+   "a": 1,
+   "x": "Prima un morso piccolo per bere il brodo, poi il resto. Il nodo si può lasciare nel piatto.",
+   "block": null
+  },
+  {
+   "q": "Quante pieghe dovrebbe avere un khinkali perfetto?",
+   "o": [
+    "Ventotto",
+    "Tre",
+    "Cento"
+   ],
+   "a": 0,
+   "x": "Come gli anni del ciclo del sole, dicono in montagna.",
+   "block": null
+  },
+  {
+   "q": "Chi è il tamada?",
+   "o": [
+    "Il cuoco",
+    "Chi guida i brindisi a tavola",
+    "Il gatto di casa"
+   ],
+   "a": 1,
+   "x": "Decide lui quando si brinda e a che cosa: alla pace, agli amici, a chi non c'è più.",
+   "block": null
+  }
+ ],
+ "facts": [
+  {
+   "block": null,
+   "text": "L'alfabeto georgiano ha avuto tre forme diverse. Quella di oggi è tutta curve: provate a copiare il vostro nome da un cartello."
+  },
+  {
+   "block": null,
+   "text": "Qui si fa vino da ottomila anni. Lo si lascia riposare in grandi anfore di terracotta sepolte in giardino, i qvevri."
+  },
+  {
+   "block": null,
+   "text": "Il 28 febbraio in Georgia è la giornata del khachapuri, il pane pieno di formaggio. Ogni regione ne ha uno suo."
+  },
+  {
+   "block": null,
+   "text": "La churchkhela sembra una candela, ma è un dolce: noci su un filo, tuffate nel succo d'uva. I soldati se la portavano in guerra."
+  },
+  {
+   "block": null,
+   "text": "Il prezzo di un khachapuri fatto in casa si usa per misurare l'inflazione: si chiama indice Khachapuri."
+  },
+  {
+   "block": null,
+   "text": "L'orologio della Georgia è avanti di tre ore sull'Italia in inverno e di due in estate: qui l'ora non cambia mai."
+  },
+  {
+   "block": "ge-abanotubani",
+   "text": "Alexandre Dumas venne a Tbilisi nel 1858, andò spesso ai bagni e ripartì triste: a Parigi non c'era niente di simile."
+  },
+  {
+   "block": "ge-abanotubani",
+   "text": "Nel dodicesimo secolo i bagni di Tbilisi erano sessantacinque."
+  },
+  {
+   "block": "ge-narikala",
+   "text": "La Madre Georgia arrivò nel 1958, per i 1.500 anni della città. La prima statua era di legno."
+  },
+  {
+   "block": "ge-mtskheta",
+   "text": "Per la tradizione, sotto la cattedrale di Mtskheta è sepolta la tunica di Gesù."
+  },
+  {
+   "block": "ge-sighnaghi",
+   "text": "Sighnaghi è chiamata la città dell'amore: ci si può sposare a ogni ora del giorno e della notte."
+  },
+  {
+   "block": "ge-vardzia",
+   "text": "Vardzia arrivò ad avere, dicono, seimila stanze. Oggi se ne contano poco più di seicento."
+  },
+  {
+   "block": "ge-borjomi-parco",
+   "text": "La fonte di Borjomi porta il nome di Ekaterina, la figlia di un governatore russo: suo padre la portò qui per guarire."
+  },
+  {
+   "block": "ge-bagrati",
+   "text": "Un'iscrizione dice che Bagrati era finita nel 1003."
+  }
+ ],
+ "missions": [
+  {
+   "block": null,
+   "team": "La prima foto di gruppo davanti a un balcone di legno."
+  },
+  {
+   "block": null,
+   "solo": "Saluta qualcuno con «gamarjoba» e aspetta la risposta."
+  },
+  {
+   "block": null,
+   "team": "Mangiate un khinkali ciascuno senza far cadere il brodo. Chi sbaglia offre il prossimo."
+  },
+  {
+   "block": null,
+   "solo": "Copia una parola georgiana da un cartello e scopri che cosa vuol dire."
+  },
+  {
+   "block": "ge-narikala",
+   "team": "Una foto con la Madre Georgia: uno fa la coppa, uno la spada."
+  },
+  {
+   "block": "ge-narikala",
+   "solo": "Conta le cupole che si vedono dalla cabina della funivia."
+  },
+  {
+   "block": "ge-abanotubani",
+   "team": "Contate le cupole di mattoni: chi arriva al numero giusto sceglie la cena."
+  },
+  {
+   "block": "ge-giardino-botanico",
+   "solo": "Trova la cascata senza guardare la mappa."
+  },
+  {
+   "block": "ge-ponte-pace",
+   "team": "Tornate al ponte quando si accende, e cercate il vostro riflesso nel vetro."
+  },
+  {
+   "block": "ge-mtskheta",
+   "team": "Trovate il punto dove l'acqua di un fiume ha un colore diverso dall'altro."
+  },
+  {
+   "block": "ge-mtskheta",
+   "solo": "Trova la colonna della leggenda dentro la cattedrale."
+  },
+  {
+   "block": "ge-sighnaghi",
+   "team": "Un brindisi a testa, come fa il tamada: breve, sincero, senza ridere."
+  },
+  {
+   "block": "ge-sighnaghi-mura",
+   "solo": "Cammina sulle mura da una torre alla prossima, come una guardia."
+  },
+  {
+   "block": "ge-bodbe",
+   "solo": "Trova l'albero più bello del giardino delle monache."
+  },
+  {
+   "block": "ge-borjomi-parco",
+   "team": "Assaggiate l'acqua calda della fonte tutti insieme. Vale fare una faccia."
+  },
+  {
+   "block": "ge-borjomi-paese",
+   "solo": "Trova il balcone più decorato della via."
+  },
+  {
+   "block": "ge-rabati",
+   "team": "Una foto con tre religioni: cercate moschea, chiesa e bagni nello stesso castello."
+  },
+  {
+   "block": "ge-vardzia",
+   "solo": "Scegli la grotta dove andresti ad abitare, e di' perché."
+  },
+  {
+   "block": "ge-fontana-colchide",
+   "team": "Ognuno sceglie una statua della fontana e la imita."
+  },
+  {
+   "block": "ge-ponte-bianco",
+   "team": "Una foto sul ponte con i lampioni accesi."
+  },
+  {
+   "block": "ge-bagrati",
+   "solo": "Trova dove finisce la pietra vecchia e comincia quella nuova."
+  },
+  {
+   "block": null,
+   "team": "Comprate una churchkhela e dividetela in parti uguali. È più difficile di quanto sembra."
+  },
+  {
+   "block": null,
+   "solo": "Scrivi tre righe su chi hai conosciuto oggi."
+  },
+  {
+   "block": null,
+   "team": "Chiedete a un tassista qual è il suo khachapuri preferito, e andate a cercarlo."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto prima del volo, con qualcosa di georgiano in mano."
+  }
+ ],
+ "bingo": [
+  {
+   "text": "Una cupola di mattoni che esce dalla strada",
+   "blocks": [
+    "ge-abanotubani"
+   ]
+  },
+  {
+   "text": "Una sposa a Sighnaghi",
+   "blocks": [
+    "ge-sighnaghi"
+   ]
+  },
+  {
+   "text": "Una stanza scavata nella roccia",
+   "blocks": [
+    "ge-vardzia"
+   ]
+  },
+  {
+   "text": "Un animale d'oro",
+   "blocks": [
+    "ge-fontana-colchide"
+   ]
+  },
+  "Un balcone di legno intagliato",
+  "Una churchkhela appesa",
+  "Un khachapuri a forma di barca",
+  "Un cane con il bottone all'orecchio",
+  "Un brindisi lunghissimo",
+  "Un gatto in una finestra",
+  "Una vite sopra un cortile",
+  "Un'anfora per il vino",
+  "Una candela sottile in chiesa",
+  "Una parola scritta tutta in curve",
+  "Una montagna di noci al mercato",
+  "Una melagrana",
+  "Un cartello scritto a mano",
+  "Una mucca sulla strada",
+  "Un pane appena uscito dal forno",
+  "Un campanile con il tetto a punta"
+ ]
+}

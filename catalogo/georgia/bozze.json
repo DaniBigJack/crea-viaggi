@@ -1,0 +1,241 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "ge-gelati-motsameta",
+   "destination": "georgia",
+   "base": "kutaisi",
+   "name": "I monasteri di Gelati e Motsameta",
+   "category": "chiese",
+   "ll": [
+    42.2944,
+    42.7681
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Il monastero di re Davide il Costruttore, patrimonio dell'umanità, e quello più piccolo di Motsameta, sopra una gola. Tra i due c'è un sentiero in discesa di cinque chilometri.",
+   "cost_note": "Gratis. Manca una foto con licenza libera.",
+   "warning": "Gelati è aperto solo il sabato, la domenica e nelle feste religiose, per restauri.",
+   "level": "researched",
+   "sources": [
+    "https://wander-lush.org/gelati-monastery-motsameta/",
+    "https://georgia.travel/gelati-monastery",
+    "https://georgia.travel/motsameta-monastery"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-prometeo",
+   "destination": "georgia",
+   "base": "kutaisi",
+   "name": "La grotta di Prometeo",
+   "category": "castelli",
+   "ll": [
+    42.3766,
+    42.601
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 14.5,
+   "optional": false,
+   "weather": false,
+   "text": "Una grotta grande e illuminata, con stalattiti e un fiume sotterraneo che si può percorrere in barca.",
+   "cost_note": "40 lari, barca 30 in più (2026). Manca una foto con licenza libera.",
+   "level": "researched",
+   "sources": [
+    "https://georgia.travel/prometheus-cave",
+    "https://wander-lush.org/kutaisi-caves-canyons-day-trip/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-martvili",
+   "destination": "georgia",
+   "base": "kutaisi",
+   "name": "Il canyon di Martvili",
+   "category": "acqua",
+   "ll": [
+    42.4572,
+    42.3775
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 21.7,
+   "optional": false,
+   "weather": false,
+   "text": "Una passeggiata sopra un canyon verde e un breve giro in barca sull'acqua chiara.",
+   "cost_note": "40 lari, barca 20 in più (2026). Manca una foto con licenza libera.",
+   "level": "researched",
+   "sources": [
+    "https://georgia.travel/martvili-canyon",
+    "https://wander-lush.org/visit-martvili-canyon-tips/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-tskaltubo",
+   "destination": "georgia",
+   "base": "kutaisi",
+   "name": "I sanatori abbandonati di Tskaltubo",
+   "category": "castelli",
+   "ll": [
+    42.3263,
+    42.5981
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Grandi palazzi di epoca sovietica, vuoti e mangiati dalle piante, intorno a un parco di acque termali.",
+   "cost_note": "Gratis. Manca una foto con licenza libera.",
+   "warning": "Vetri e scale rotte: molti edifici sono chiusi da recinti e in vendita.",
+   "level": "researched",
+   "sources": [
+    "https://wander-lush.org/visit-tskaltubo-travel-guide-tips/",
+    "https://georgia.travel/tskaltubo-mineral-water-park"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-sameba",
+   "destination": "georgia",
+   "base": "tbilisi",
+   "name": "La cattedrale della Trinità a Tbilisi",
+   "category": "chiese",
+   "ll": [
+    41.6975,
+    44.8167
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "La chiesa più alta della Georgia, con una grande piazza e un giardino in cima alla collina di fronte alla città vecchia.",
+   "cost_note": "Gratis, dalle 8 alle 22. Manca una foto con licenza libera.",
+   "level": "researched",
+   "sources": [
+    "https://wander-lush.org/tbilisi-sameba-cathedral/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-vasche-zolfo",
+   "destination": "georgia",
+   "base": "borjomi",
+   "name": "Le vasche di zolfo nel bosco",
+   "category": "acqua",
+   "ll": [
+    41.8159,
+    43.4036
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 5.4,
+   "optional": false,
+   "weather": false,
+   "text": "Tre vasche all'aperto in mezzo al bosco, a tre chilometri dal centro. L'acqua è tiepida, circa 30 gradi, tutto l'anno.",
+   "cost_note": "15 lari (2026). Manca una foto con licenza libera.",
+   "level": "researched",
+   "sources": [
+    "https://wander-lush.org/things-to-do-in-borjomi-georgia/",
+    "https://georgia.travel/borjomi-sulfur-pools"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ ]
+}
