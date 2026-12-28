@@ -89,6 +89,7 @@ Without a date: car hire that ends in another town, the one-way fee is missing f
 
 ## Kept decisions, do not ask again
 
+- Turkish coast without a car (online since 28 December 2026): read all its bus hours again in April 2027, first the official page of Muttas line 3-44. `tr-letoon` and `tr-saklikent` wait for an app correction (`stato/turchia-licia.md`).
 - **Daniele, 24 and 25 December 2026:** publish when all the tests pass, without waiting for an ok. Places without a good photo stay out.
 - The 11 places in Croatia and 18 in Iceland marked `visited` are confirmed by Daniele. None has a `tip`: only Daniele can write them.
 - Plitvice: the 8 km visit stays difficulty 3 and `optional`, with programme B of the park as `alternative` (23 December 2026).
