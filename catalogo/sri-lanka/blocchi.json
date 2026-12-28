@@ -451,12 +451,13 @@
    ],
    "car_free": true,
    "art": "lktempio",
-   "cost_note": "3.000 rupie dal 1° luglio 2026 (guide), con i musei. Prima erano 2.000.",
-   "warning": "Cerimonie alle 5:30, 9:30 e 18:30: quella della sera è la più piena. Spalle e ginocchia coperte, meglio vestiti chiari; le scarpe si lasciano fuori. Non ci si fa fotografare dando le spalle a un Buddha.",
+   "cost_note": "3.000 rupie (sito del tempio, letto il 28 dicembre 2026), con i musei. Il biglietto lo danno solo le macchine all'ingresso.",
+   "warning": "Cerimonie alle 5:30, 9:30 e 18:30: quella della sera è la più piena. Con pantaloni corti o spalle scoperte non si entra; le scarpe si lasciano fuori. Non ci si fa fotografare dando le spalle a un Buddha.",
    "photo": "dente",
    "chapter": "dente",
    "level": "researched",
    "sources": [
+    "https://sridaladamaligawa.lk/faq/",
     "https://en.wikivoyage.org/wiki/Kandy",
     "https://thesrilankaguides.com/things-to-do/temple-of-the-tooth-kandy/",
     "https://travelsrilankahub.com/places/temple-of-the-tooth"

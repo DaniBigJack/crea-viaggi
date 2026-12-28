@@ -710,7 +710,7 @@
     11,
     12
    ],
-   "text": "La benzina è razionata a settimana per tutti, con regole speciali per chi porta i turisti. Quando si prenota un autista si chiede se ha carburante per tutto il viaggio."
+   "text": "Il carburante è razionato: ogni veicolo ha una quota a settimana, con regole speciali annunciate per agenzie di viaggio e alberghi (governo britannico, letto il 28 dicembre 2026). Può cambiare: quando si prenota un autista si chiede se ha carburante per tutto il viaggio."
   },
   {
    "months": [
@@ -727,7 +727,27 @@
     11,
     12
    ],
-   "text": "Dopo il ciclone Ditwah, a fine 2025, alcune ferrovie sono ancora chiuse: da Colombo non si arriva a Kandy in treno. I treni per Galle e tra Nanu Oya ed Ella funzionano. Gli orari si rileggono in stazione il giorno prima."
+   "text": "Dopo il ciclone Ditwah, a fine 2025, alcune ferrovie sono ancora chiuse: a Kandy non arrivano treni. Quelli per Galle e tra Nanu Oya ed Ella risultano in servizio (guide lette il 28 dicembre 2026). Si chiede conferma in stazione due giorni prima."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "lk-dente"
+   ],
+   "text": "A Kandy si arriva e si riparte con un autista: due ore e mezza da Sigiriya, 19.290 rupie per tutta l'auto, e due ore e mezza fino a Nuwara Eliya, 18.850 rupie (tariffe 2026). Da Colombo c'è l'autobus: 521 rupie, 1.018 con aria condizionata (tariffe ufficiali da luglio 2026)."
   },
   {
    "months": [
@@ -1011,6 +1031,7 @@
   "health": "Nessun vaccino obbligatorio arrivando dall'Italia; il certificato della febbre gialla serve solo da Paesi a rischio. Dengue e chikungunya sono in aumento: repellente sempre, e con la febbre niente aspirina e subito un medico. Acqua solo in bottiglia, senza ghiaccio. Non si toccano cani e scimmie: c'è la rabbia. Si consiglia un'assicurazione con spese mediche e rimpatrio. Per i vaccini si chiede al medico.",
   "safety": "La Farnesina non sconsiglia i luoghi di questi viaggi. I pericoli più veri sono la strada, il mare con le sue correnti e le piogge forti, che portano frane e allagamenti. Si evita di viaggiare di notte. Prudenza nel nord, intorno a Jaffna, Kilinochchi, Mullaitivu e Vavuniya, dove questi viaggi non passano. Le donne sole possono ricevere attenzioni fastidiose. Prima di partire si legge Viaggiare Sicuri.",
   "sources": [
+   "https://www.eta.gov.lk/slvisa/",
    "https://www.viaggiaresicuri.it/schede_paese/pdf/LKA.pdf",
    "https://www.viaggiaresicuri.it/find-country/country/LKA",
    "https://www.gov.uk/foreign-travel-advice/sri-lanka"
@@ -1050,7 +1071,11 @@
    ],
    [
     "+94 777488688",
-    "Ambasciata d'Italia, emergenze fuori orario"
+    "Ambasciata d'Italia, emergenze fuori orario, dalle 8 alle 22"
+   ],
+   [
+    "+39 06 36225",
+    "Unità di Crisi della Farnesina, dalle 22 alle 8"
    ]
   ],
   "sources": [
@@ -1063,6 +1088,7 @@
   "address": "55 Jawatta Road, Colombo 5",
   "phone": "+94 11 2588388",
   "sources": [
+   "https://ambcolombo.esteri.it/it/",
    "https://www.viaggiaresicuri.it/schede_paese/pdf/LKA.pdf"
   ],
   "checked_at": "2026-12-28"

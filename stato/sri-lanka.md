@@ -38,7 +38,7 @@ The three routes are among the proposals in 2,319 answers and first in 898 (with
 | What | When |
 |---|---|
 | **Beds**: one price for the whole island, from averages of guides. The weakest number | before it goes online if possible, then autumn 2027 |
-| **No official page of tickets, trains or parks was read**: the network of the environment did not open them (list below). Prices and hours come from guides of 2026 that do not always agree | as soon as the sites open |
+| **No official page on park prices, on Sigiriya and the other ruins, or on the state of the railway** (list below): guides of 2026 that do not always agree. Official now: travel permit, Temple of the Tooth, bus fares, embassy | when the sites answer |
 | Train Nanu Oya to Ella: running since June 2026 after the cyclone, times of 2026 | January 2027, then before each trip |
 | Trains to Kandy: closed, expected in the first half of 2027. With them `lk-grande-giro-inverno` could cost less | June 2027 |
 | Cars with driver Anuradhapura to Sigiriya and Sigiriya to Polonnaruwa: no published price, left empty and out of the sum | when found |
@@ -49,7 +49,13 @@ The three routes are among the proposals in 2,319 answers and first in 898 (with
 | Gangaramaya: 200 to 500 rupees, one agency says only with a guide. Mihintale: 500 to 2,000. Dambulla: 2,000 or 3,000. Red mosque: visiting hours | with the official pages |
 | Poya days of 15 October and 13 November 2027: not in `periods`, no route runs then | with new routes |
 
-**Official sites that did not open:** www.railway.gov.lk, seatreservation.railway.gov.lk, www.slrailwayforum.com, www.ntc.gov.lk, ccf.gov.lk, eservices.ccf.gov.lk, www.dwc.gov.lk, www.documents.gov.lk, www.eta.gov.lk, airport.lk, meteo.gov.lk, www.statistics.gov.lk, www.srilanka.travel, sridaladamaligawa.lk, www.botanicgardens.gov.lk, ambcolombo.esteri.it, taxigo.lk, ceylonfarer.com. The prices of taxigo.lk and ceylonfarer.com were seen only in results of a search. Refused (429, not tried again): Wikipedia, Wikivoyage on Colombo and Habarana.
+**Official sites, second reading (28 December 2026, evening).** 16 sites were allowed.
+- Opened: eta.gov.lk, sridaladamaligawa.lk, taxigo.lk, ntc.gov.lk, eservices.ccf.gov.lk, ambcolombo.esteri.it, dwc.gov.lk (no park prices there), srilanka.travel and meteo.gov.lk (empty without a browser), seatreservation.railway.gov.lk (only the home page: the search for trains is behind a control against robots, left alone).
+- Did not answer, tried twice: www.railway.gov.lk, ccf.gov.lk, www.documents.gov.lk, airport.lk. www.botanicgardens.gov.lk sends to an address that is not allowed.
+- www.slrailwayforum.com opens, but its robots.txt keeps AI readers out. Three files were opened before reading that line (home page, robots.txt, llms.txt); nothing from them is used, and it must not be read again.
+- **The state of the railway was therefore NOT read on an official page.** It comes from seat61 (June 2026) and from results of searches of 28 December 2026. The official timetable is on eservices.railway.gov.lk, not on the list of allowed sites.
+- Not asked or not allowed: www.statistics.gov.lk, ceylonfarer.com. The two airport taxi prices still come from results of a search.
+- Refused (429, not tried again): Wikipedia, Wikivoyage on Colombo and Habarana.
 
 # Facts read, with the source
 «Ricerca»: seen only in the result of a search, not on the page.
@@ -61,9 +67,19 @@ The three routes are among the proposals in 2,319 answers and first in 898 (with
 - Emergenze 119; protezione civile 117; strade 177; turismo 1912. Ambasciata 55 Jawatta Road, Colombo 5, +94 11 2588388, emergenze +94 777488688.
 - gov.uk: alluvioni e frane, voli toccati dalle tensioni in Medio Oriente, quota settimanale di carburante con regole speciali per il trasporto dei turisti.
 
+- gov.uk (valida al 28/12/2026): tutti i veicoli hanno una quota di carburante a settimana; regole speciali annunciate per agenzie di viaggio e alberghi, non per i turisti da soli.
+- eta.gov.lk (28/12/2026): Italia tra i 40 Paesi con ETA gratis per 30 giorni dal 25/5/2026, da chiedere prima dell'arrivo.
+- Ambasciata (28/12/2026): emergenze +94 777488688; dalle 22 alle 8 l'Unità di Crisi, +39 06 36225.
+
+## Pagine ufficiali lette il 28/12/2026
+- Tempio del Dente (sridaladamaligawa.lk/faq): 3.000 rupie, aperto 5:30-20:00, cerimonie 5:30-7, 9:30-11, 18:30-20.
+- Rovine (eservices.ccf.gov.lk): biglietterie 7-17, un solo ingresso, solo nel giorno. Nessun prezzo sulla pagina.
+- Autobus (ntc.gov.lk, tariffe dal 6/7/2026): Colombo - Kandy 521 rupie, 1.018 con aria condizionata; Negombo - Kandy 513 e 1.002.
+- taxigo.lk, pagine delle tariffe 2026: confermati Negombo - Sigiriya, Sigiriya - Trincomalee, Trincomalee - aeroporto, Sigiriya - Kandy, Kandy - Nuwara Eliya, Ella - Udawalawe, Galle - Udawalawe. Nuwara Eliya - Ella 14.100, se manca il treno. Nessun prezzo Anuradhapura - Sigiriya e Sigiriya - Polonnaruwa.
+
 ## Treni (seat61.com/SriLanka.htm, aggiornata il 10/6/2026)
 - Colombo Fort – Galle ogni giorno: 6:50–9:29, 8:35–10:49, 10:30–12:49, 14:40–16:57, 15:50–17:57. Galle – Fort: 7:03–9:14, 7:25–9:31, 10:35–12:59, 14:50–17:20, 15:35–18:10. 240, 500 e 1.100 rupie (terza, seconda, prima). Posti riservati in vendita 30 giorni prima.
-- Kandy chiusa ai treni (Rambukkana – Kandy – Nanu Oya).
+- Kandy chiusa ai treni (Rambukkana – Kandy – Nanu Oya). Ricerche del 28/12/2026: ancora chiusa, date di riapertura diverse tra loro (gennaio o metà 2027); Nanu Oya – Ella in servizio dal 20/6/2026; nessuna interruzione trovata su Colombo – Galle a dicembre.
 - Nanu Oya – Ella 9:00–11:25 ogni giorno (treno 1005), 14:30 tranne il mercoledì; ritorno 9:52 e 15:52. Riservati 1.500, 2.000 e 3.000 rupie (ricerca, slrailwayforum.com, novembre 2026).
 
 ## Auto con autista, prezzo di tutta l'auto in rupie (ricerca, 2026)

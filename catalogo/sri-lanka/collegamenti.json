@@ -409,7 +409,7 @@
    "weather": false,
    "cost_eur": 27.1,
    "cost_note": "19.290 rupie per tutta l'auto (tariffa 2026): qui divise per due. In quattro si spende la metà.",
-   "text": "Due ore e mezza verso le colline. Chi vuole spendere poco prende l'autobus da Dambulla, che passa ogni mezz'ora.",
+   "text": "Due ore e mezza verso le colline: a Kandy si arriva così, perché i treni sono fermi. Chi vuole spendere poco prende l'autobus da Dambulla, che passa ogni mezz'ora.",
    "book_ahead": true,
    "warning": "Il treno per Kandy da Colombo è fermo dal ciclone del 2025. Si viaggia di giorno: il ministero degli esteri sconsiglia di spostarsi con il buio, per il traffico, gli animali e le frane dopo forti piogge.",
    "sources": [
@@ -443,7 +443,7 @@
    "weather": false,
    "cost_eur": 20.8,
    "cost_note": "18.850 rupie per tutta l'auto fino a Nuwara Eliya (tariffa 2026): qui divise per due e contate in due pezzi, prima e dopo la fabbrica. La sosta va concordata prima, e può costare qualcosa in più.",
-   "text": "La strada A5 sale a curve tra cascate e piantagioni. Si chiede all'autista di fermarsi alla fabbrica del tè.",
+   "text": "Da Kandy si riparte in auto, perché anche qui il treno è fermo. La strada A5 sale a curve tra cascate e piantagioni. Si chiede all'autista di fermarsi alla fabbrica del tè.",
    "book_ahead": true,
    "warning": "La strada è stata riaperta dopo le frane di fine 2025, e nel 2026 c'erano ancora lavori. Dopo piogge forti si chiama il 117, protezione civile, o il 177, strade.",
    "sources": [
