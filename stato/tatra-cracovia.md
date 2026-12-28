@@ -2,6 +2,17 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 26 December 2026, night: two more trips, places already here
+
+| Route | Days | Months | Effort, wildness | Cost per day for 2 |
+|---|---|---|---|---|
+| `pl-valli-e-dunajec`, "Tre valli dei Tatra e un fiume" | 11 | June to October | 3, 3 | 70; 75 in July and August |
+| `pl-re-sale-legno`, "Re, sale e case di legno" | 8 | November to March | 1, 1 | 75; 80 in December |
+
+- **Valleys and river:** the days of `pl-cracovia-valli-tatra` up to the Chochołowska, then those of `pl-cracovia-tatra-pieniny` in Szczawnica. Two long days in a row (14 and 15 km), then the bus and the rafts: the plan B of the second says to stay in town when legs are tired.
+- **Cold season:** the first trip with November. Gubałówka is not in it, because it is ready for December to March only. No cemetery: its price is not known. The mine is optional, and is also the cover, because the other covers show green trees.
+- No new page was opened: hours and prices to read again are the same as for the other trips (Szwagropol after 10 January 2027, A33, rafts).
+
 ## 26 December 2026: five days with one valley, online since the same day
 
 `pl-zakopane-valle`, "Zakopane e la valle Kościeliska": 5 days without a car, June to October, effort 3, wildness 2, 70 to 75 euros a day. Nights: Kraków, Zakopane twice, Kraków. Only places that were already here.

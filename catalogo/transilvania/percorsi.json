@@ -371,11 +371,11 @@
      "art": "sibiu",
      "base": "sibiu",
      "kind": "transfer",
-     "plan_b": "Se il treno delle 8 non c'è o è fermo, si prende un minibus o quello delle 12:32: le piazze e il ponte si vedono anche la sera.",
+     "plan_b": "Se il treno delle 8:20 non c'è o è fermo, si prende un minibus o quello delle 12:37, che il venerdì non parte: le piazze e il ponte si vedono anche la sera.",
      "stops": [
       {
        "link": "ro-treno-sibiu",
-       "at": "08:00"
+       "at": "08:20"
       },
       {
        "block": "ro-piata-mare",
@@ -754,6 +754,563 @@
          "back": true
         }
        ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ro-bucarest-e-transilvania",
+   "name": "Bucarest e la Transilvania, in treno e in bus",
+   "text": "Un giro da Bucarest, dove i voli ci sono ogni giorno: quattro notti a Brașov, con Bran e i castelli di Sinaia, una dentro la cittadella di Sighișoara, due a Sibiu e un giorno intero nella capitale prima di tornare. Va bene tutto l'anno. D'inverno fa buio presto e può nevicare: per questo l'ultimo giorno pieno a Bucarest serve anche da riserva.",
+   "photo": "bran",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "OTP",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima: i letti vengono da listini e guide, e cambiano molto con le date. A Natale, a Capodanno e nei fine settimana dei mercatini costano di più.",
+   "days": [
+    {
+     "title": "Arrivo a Bucarest e la sala dal tetto rotondo",
+     "art": "piazza",
+     "base": "bucuresti",
+     "kind": "arrival",
+     "plan_b": "Se il volo arriva di notte si va dritti a dormire, con un'auto chiamata con l'app: l'Ateneo si guarda un'altra sera, è sulla strada dei palazzi.",
+     "stops": [
+      {
+       "link": "ro-treno-aeroporto-bucarest",
+       "at": "15:00"
+      },
+      {
+       "block": "ro-ateneo",
+       "at": "17:00"
+      }
+     ]
+    },
+    {
+     "title": "Una chiesa piccola come una casa, poi il treno",
+     "art": "treno",
+     "base": "brasov",
+     "kind": "transfer",
+     "plan_b": "Se il treno delle 15:30 è pieno o in ritardo ce ne sono altri fino a sera, alle 16:37, alle 17:30 e alle 18:15. La piazza è aperta sempre: si può vedere anche il giorno dopo.",
+     "stops": [
+      {
+       "block": "ro-stavropoleos",
+       "at": "12:00"
+      },
+      {
+       "link": "ro-treno-bucarest-brasov",
+       "at": "15:30"
+      },
+      {
+       "block": "ro-piata-sfatului",
+       "at": "19:00"
+      }
+     ]
+    },
+    {
+     "title": "Șchei, la Chiesa Nera e il Tâmpa",
+     "art": "tampa",
+     "base": "brasov",
+     "plan_b": "Con nebbia o vento la funivia non vale il biglietto: si resta in piazza, e dentro la Casa del Consiglio c'è il museo di storia, chiuso il lunedì. Se la Chiesa Nera è chiusa si guarda da fuori e si entra il giorno della partenza.",
+     "stops": [
+      {
+       "block": "ro-schei",
+       "at": "10:00"
+      },
+      {
+       "block": "ro-biserica-neagra",
+       "at": "12:00"
+      },
+      {
+       "block": "ro-tampa",
+       "at": "14:00"
+      }
+     ]
+    },
+    {
+     "title": "Il castello di Bran e la porta delle fiabe",
+     "art": "bran",
+     "base": "brasov",
+     "plan_b": "Con molta neve sulla strada non si parte: si resta a Brașov, tra il museo di storia, un caffè e la via della Corda, e si prova a Bran un altro giorno. Il lunedì il castello apre a mezzogiorno: l'orario di oggi va già bene.",
+     "stops": [
+      {
+       "link": "ro-bus-bran",
+       "at": "10:45"
+      },
+      {
+       "block": "ro-bran",
+       "at": "12:00"
+      },
+      {
+       "link": "ro-bus-bran",
+       "at": "14:38",
+       "back": true
+      },
+      {
+       "block": "ro-porta-caterina",
+       "at": "16:00"
+      },
+      {
+       "block": "ro-strada-sforii",
+       "at": "16:40"
+      }
+     ]
+    },
+    {
+     "title": "In treno a Sinaia, i castelli del re",
+     "art": "peles",
+     "base": "brasov",
+     "plan_b": "Il lunedì e il martedì Peleș e Pelișor sono chiusi: si scambia questo giorno con un altro. In novembre di solito Peleș è chiuso e si visita Pelișor. Se i treni sono fermi per la neve si resta a Brașov: la funivia, il museo di storia o la sinagoga.",
+     "stops": [
+      {
+       "link": "ro-treno-sinaia",
+       "at": "08:45"
+      },
+      {
+       "block": "ro-peles",
+       "at": "10:45"
+      },
+      {
+       "block": "ro-pelisor",
+       "at": "12:30"
+      },
+      {
+       "block": "ro-monastero-sinaia",
+       "at": "14:00"
+      },
+      {
+       "link": "ro-treno-sinaia",
+       "at": "15:15",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "In bus a Sighișoara, dentro le mura",
+     "art": "cittadella",
+     "base": "sighisoara",
+     "kind": "transfer",
+     "plan_b": "Se la corsa delle 10 è piena o in ritardo ce ne sono molte altre fino a sera. La cittadella è aperta sempre, anche con il buio.",
+     "stops": [
+      {
+       "link": "ro-bus-brasov-sighisoara",
+       "at": "10:00"
+      },
+      {
+       "block": "ro-cittadella",
+       "at": "13:30"
+      }
+     ]
+    },
+    {
+     "title": "La torre e la collina, poi Sibiu",
+     "art": "scala",
+     "base": "sibiu",
+     "kind": "transfer",
+     "plan_b": "Il lunedì la torre è chiusa: si va subito alla chiesa sulla collina. Il minibus è l'ultimo della giornata: se non parte si cerca un treno, o si dorme ancora a Sighișoara.",
+     "stops": [
+      {
+       "block": "ro-torre-orologio",
+       "at": "10:00"
+      },
+      {
+       "block": "ro-chiesa-collina",
+       "at": "11:15"
+      },
+      {
+       "link": "ro-bus-sighisoara-sibiu",
+       "at": "13:15"
+      },
+      {
+       "block": "ro-piata-mare",
+       "at": "15:45"
+      }
+     ]
+    },
+    {
+     "title": "Il villaggio dei mulini, la torre e il ponte",
+     "art": "astra",
+     "base": "sibiu",
+     "waiting": [
+      "ro-brukenthal"
+     ],
+     "plan_b": "Con pioggia forte o troppa neve si resta al caldo nel palazzo Brukenthal, il museo di quadri della Piazza Grande: 50 lei, d'inverno aperto dal mercoledì alla domenica dalle 9 alle 17. Il lunedì e il martedì si guardano le chiese e i caffè delle tre piazze.",
+     "stops": [
+      {
+       "block": "ro-astra",
+       "at": "09:30"
+      },
+      {
+       "block": "ro-cattedrale-sibiu",
+       "at": "14:00"
+      },
+      {
+       "block": "ro-ponte-bugie",
+       "at": "15:15"
+      }
+     ]
+    },
+    {
+     "title": "Le torri dei mestieri, poi Bucarest",
+     "art": "porta",
+     "base": "bucuresti",
+     "kind": "transfer",
+     "plan_b": "Se l'autobus è pieno o in ritardo ce n'è uno alle 13:45. Con la neve si parte con il primo che c'è. Se non si parte affatto si dorme ancora a Sibiu, e si salta il giorno a Bucarest.",
+     "stops": [
+      {
+       "block": "ro-mura-sibiu",
+       "at": "09:00"
+      },
+      {
+       "link": "ro-bus-sibiu-bucarest",
+       "at": "10:56"
+      }
+     ]
+    },
+    {
+     "title": "Il palazzo con millecento stanze",
+     "art": "palazzo",
+     "base": "bucuresti",
+     "keep": "È il giorno di riserva prima del volo: se la neve ferma l'autobus da Sibiu, si perde questo e non l'aereo.",
+     "waiting": [
+      "ro-museo-villaggio"
+     ],
+     "plan_b": "Se quel giorno il palazzo non si visita si guarda da fuori, dal viale, e si passa più tempo nelle vie del centro vecchio.",
+     "stops": [
+      {
+       "block": "ro-parlamento",
+       "at": "11:00"
+      }
+     ]
+    },
+    {
+     "title": "Un'ora in giardino, poi il volo",
+     "art": "giardino",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "ro-cismigiu",
+       "at": "09:30"
+      },
+      {
+       "link": "ro-treno-aeroporto-bucarest",
+       "at": "12:00",
+       "back": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ro-due-settimane-lente",
+   "name": "Due settimane lente, con Bucarest",
+   "text": "Un giro in treno e in bus, fatto piano: cinque notti a Brașov, una dentro le mura di Sighișoara, tre a Sibiu e quattro a Bucarest, metà all'inizio e metà alla fine. Le visite sono poche, i trasferimenti lontani uno dall'altro, e quasi ogni giorno restano ore libere per i caffè, le stufe e i mercati. Va bene tutto l'anno; d'inverno le giornate sono corte e può nevicare.",
+   "photo": "cittadella",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "OTP",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima: i letti vengono da listini e guide, e cambiano molto con le date. A Natale, a Capodanno e nei fine settimana dei mercatini costano di più.",
+   "days": [
+    {
+     "title": "Arrivo a Bucarest e la sala dal tetto rotondo",
+     "art": "piazza",
+     "base": "bucuresti",
+     "kind": "arrival",
+     "plan_b": "Se il volo arriva di notte si va dritti a dormire, con un'auto chiamata con l'app: l'Ateneo si guarda un'altra sera, è sulla strada dei palazzi.",
+     "stops": [
+      {
+       "link": "ro-treno-aeroporto-bucarest",
+       "at": "15:00"
+      },
+      {
+       "block": "ro-ateneo",
+       "at": "17:00"
+      }
+     ]
+    },
+    {
+     "title": "Una mattina nel centro vecchio, un'ora in giardino",
+     "art": "giardino",
+     "base": "bucuresti",
+     "waiting": [
+      "ro-museo-villaggio"
+     ],
+     "plan_b": "Con pioggia o neve si resta tra i caffè del centro: il giardino si guarda anche solo passando.",
+     "stops": [
+      {
+       "block": "ro-stavropoleos",
+       "at": "10:30"
+      },
+      {
+       "block": "ro-cismigiu",
+       "at": "14:00"
+      }
+     ]
+    },
+    {
+     "title": "In treno verso i Carpazi",
+     "art": "treno",
+     "base": "brasov",
+     "kind": "transfer",
+     "plan_b": "Se il treno delle 12:30 è pieno o in ritardo ce n'è uno alle 12:59, e molti altri fino a sera. La piazza è aperta sempre: si può vedere anche il giorno dopo.",
+     "stops": [
+      {
+       "link": "ro-treno-bucarest-brasov",
+       "at": "12:30"
+      },
+      {
+       "block": "ro-piata-sfatului",
+       "at": "17:00"
+      }
+     ]
+    },
+    {
+     "title": "Șchei, la Chiesa Nera e il Tâmpa",
+     "art": "tampa",
+     "base": "brasov",
+     "plan_b": "Con nebbia o vento la funivia non vale il biglietto: si resta in piazza, e dentro la Casa del Consiglio c'è il museo di storia, chiuso il lunedì. Se la Chiesa Nera è chiusa si guarda da fuori e si entra il giorno della partenza.",
+     "stops": [
+      {
+       "block": "ro-schei",
+       "at": "10:00"
+      },
+      {
+       "block": "ro-biserica-neagra",
+       "at": "12:00"
+      },
+      {
+       "block": "ro-tampa",
+       "at": "14:00"
+      }
+     ]
+    },
+    {
+     "title": "Il castello di Bran",
+     "art": "bran",
+     "base": "brasov",
+     "plan_b": "Con molta neve sulla strada non si parte: si resta a Brașov, tra il museo di storia, un caffè e la via della Corda, e si prova a Bran un altro giorno. Il lunedì il castello apre a mezzogiorno: l'orario di oggi va già bene.",
+     "stops": [
+      {
+       "link": "ro-bus-bran",
+       "at": "10:45"
+      },
+      {
+       "block": "ro-bran",
+       "at": "12:00"
+      },
+      {
+       "link": "ro-bus-bran",
+       "at": "14:38",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Un giorno senza fretta a Brașov",
+     "art": "porta",
+     "base": "brasov",
+     "plan_b": "Con ghiaccio o neve si resta sul viale in piano sotto le mura, e poi al caldo in un caffè della piazza.",
+     "stops": [
+      {
+       "block": "ro-torre-bianca",
+       "at": "10:00"
+      },
+      {
+       "block": "ro-porta-caterina",
+       "at": "11:30"
+      },
+      {
+       "block": "ro-strada-sforii",
+       "at": "12:10"
+      }
+     ]
+    },
+    {
+     "title": "In treno a Sinaia, i castelli del re",
+     "art": "peles",
+     "base": "brasov",
+     "plan_b": "Il lunedì e il martedì Peleș e Pelișor sono chiusi: si scambia questo giorno con un altro. In novembre di solito Peleș è chiuso e si visita Pelișor. Se i treni sono fermi per la neve si resta a Brașov: la funivia, il museo di storia o la sinagoga.",
+     "stops": [
+      {
+       "link": "ro-treno-sinaia",
+       "at": "08:45"
+      },
+      {
+       "block": "ro-peles",
+       "at": "10:45"
+      },
+      {
+       "block": "ro-pelisor",
+       "at": "12:30"
+      },
+      {
+       "block": "ro-monastero-sinaia",
+       "at": "14:00"
+      },
+      {
+       "link": "ro-treno-sinaia",
+       "at": "15:15",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "In bus a Sighișoara, dentro le mura",
+     "art": "cittadella",
+     "base": "sighisoara",
+     "kind": "transfer",
+     "plan_b": "Se la corsa delle 10 è piena o in ritardo ce ne sono molte altre fino a sera. La cittadella è aperta sempre, anche con il buio.",
+     "stops": [
+      {
+       "link": "ro-bus-brasov-sighisoara",
+       "at": "10:00"
+      },
+      {
+       "block": "ro-cittadella",
+       "at": "13:30"
+      }
+     ]
+    },
+    {
+     "title": "La torre, la collina e il bus per Sibiu",
+     "art": "scala",
+     "base": "sibiu",
+     "kind": "transfer",
+     "plan_b": "Il lunedì la torre è chiusa: si va subito alla chiesa sulla collina. Il minibus è l'ultimo della giornata: se non parte si cerca un treno, o si dorme ancora a Sighișoara.",
+     "stops": [
+      {
+       "block": "ro-torre-orologio",
+       "at": "10:00"
+      },
+      {
+       "block": "ro-chiesa-collina",
+       "at": "11:15"
+      },
+      {
+       "link": "ro-bus-sighisoara-sibiu",
+       "at": "13:15"
+      }
+     ]
+    },
+    {
+     "title": "Sibiu, la città con gli occhi",
+     "art": "sibiu",
+     "base": "sibiu",
+     "waiting": [
+      "ro-brukenthal",
+      "ro-cattedrale-ortodossa"
+     ],
+     "plan_b": "Se la torre è chiusa si resta tra le piazze: i tetti con gli occhi si vedono anche da sotto.",
+     "stops": [
+      {
+       "block": "ro-piata-mare",
+       "at": "10:30"
+      },
+      {
+       "block": "ro-cattedrale-sibiu",
+       "at": "12:00"
+      },
+      {
+       "block": "ro-ponte-bugie",
+       "at": "14:30"
+      }
+     ]
+    },
+    {
+     "title": "Il villaggio dei mulini, poi la Città Bassa",
+     "art": "astra",
+     "base": "sibiu",
+     "waiting": [
+      "ro-brukenthal"
+     ],
+     "plan_b": "Con pioggia forte o troppa neve si resta al caldo nel palazzo Brukenthal, il museo di quadri della Piazza Grande: 50 lei, d'inverno aperto dal mercoledì alla domenica dalle 9 alle 17. Il lunedì e il martedì si guardano le chiese e i caffè delle tre piazze.",
+     "stops": [
+      {
+       "block": "ro-astra",
+       "at": "09:30"
+      },
+      {
+       "block": "ro-citta-bassa",
+       "at": "14:30"
+      }
+     ]
+    },
+    {
+     "title": "Le torri dei mestieri, poi Bucarest",
+     "art": "porta",
+     "base": "bucuresti",
+     "kind": "transfer",
+     "plan_b": "Se l'autobus è pieno o in ritardo ce n'è uno alle 13:45. Con la neve si parte con il primo che c'è. Se non si parte affatto si dorme ancora a Sibiu, e si salta il giorno a Bucarest.",
+     "stops": [
+      {
+       "block": "ro-mura-sibiu",
+       "at": "09:00"
+      },
+      {
+       "link": "ro-bus-sibiu-bucarest",
+       "at": "10:56"
+      }
+     ]
+    },
+    {
+     "title": "Il palazzo con millecento stanze",
+     "art": "palazzo",
+     "base": "bucuresti",
+     "keep": "È il giorno di riserva prima del volo: se la neve ferma l'autobus da Sibiu, si perde questo e non l'aereo.",
+     "waiting": [
+      "ro-museo-villaggio"
+     ],
+     "plan_b": "Se quel giorno il palazzo non si visita si guarda da fuori, dal viale, e si passa più tempo nelle vie del centro vecchio.",
+     "stops": [
+      {
+       "block": "ro-parlamento",
+       "at": "11:00"
+      }
+     ]
+    },
+    {
+     "title": "Le ultime ore, poi il volo",
+     "art": "piazza",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "ro-treno-aeroporto-bucarest",
+       "at": "12:00",
+       "back": true
       }
      ]
     }

@@ -211,11 +211,16 @@
   // Una voce della valigia, della tombola, delle missioni o di "Buono a sapersi" può valere solo in certi mesi (months), per certe tappe (blocks) o per chi guida (car). Senza, vale sempre
   const vale = (x, { mesi, dentro, auto }) => (!x?.months || x.months.some(m => mesi.has(m))) && (!x?.blocks || x.blocks.some(b => dentro.has(b))) && (!x?.car || auto);
 
-  // v = { dest, route, start, r, persone, citta, voli, variante } (viaggi.js; gli ultimi quattro possono mancare); D da Abbina.completa; extra, libro, tempi: i file della destinazione
+  // Il percorso di un viaggio creato: quello scritto, con la sua variante e quello che ha cambiato chi l'ha creato. rivedere: i giorni cambiati che con il catalogo di oggi non tornano più
+  function percorso(v, { D, tempi, regole }) {
+    const scritto = D.routes.find(x => x.id === v.route), nodo = typeof module === 'object'; if (!scritto) throw new Error('percorso non trovato: ' + v.route);
+    const com = A.variante(scritto, D, v.variante);
+    return v.modifiche ? (nodo ? require('./modifiche.js') : root.Modifiche).cambiato(com, D, v, tempi, regole) : { route: v.scambi ? (nodo ? require('./scambi.js') : root.Scambi).scambiato(com, D, v, tempi, regole) : com, rivedere: [] };
+  }
+
+  // v = { dest, route, start, r, persone, citta, voli, variante, modifiche } (viaggi.js; gli ultimi cinque possono mancare); D da Abbina.completa; extra, libro, tempi: i file della destinazione
   function componi(id, v, { D, extra, libro, tempi, regole }) {
-    const scritto = D.routes.find(x => x.id === v.route), d0 = D.dest;
-    if (!scritto) throw new Error('percorso non trovato: ' + v.route);
-    const com = A.variante(scritto, D, v.variante), route = v.scambi ? (typeof module === 'object' ? require('./scambi.js') : root.Scambi).scambiato(com, D, v, tempi, regole) : com;
+    const { route, rivedere: giorniCambiati } = percorso(v, { D, tempi, regole }), scritto = D.routes.find(x => x.id === v.route), d0 = D.dest;
     // Il viaggio esiste già: se da allora il catalogo è cambiato e il percorso non andrebbe più bene, si apre lo stesso e si dice che cosa va rivisto
     const buono = A.adatta(route, D, v.r, regole.matching), a = buono || A.adatta(route, D, v.r, regole.matching, true);
     // Con gli orari dei voli cambiano i primi e gli ultimi giorni. Se non funzionano più (il catalogo è cambiato) resta il programma scritto, e si dice.
@@ -279,6 +284,7 @@
     (typeof module === 'object' ? require('./ritardo.js') : root.Ritardo).prepara({ days: a.days, G, route, D, tempi, regole, start: inizio, VA, VR }).forEach((p, i) => { days[i].passi = p; });
     // Quello che non va più bene, perché il catalogo è stato corretto dopo la creazione del viaggio. Per un viaggio appena creato non c'è mai niente: la data è già passata da problema()
     const rivedere = [
+      ...giorniCambiati,
       ...(route.months.includes(v.r.mese) ? [] : [`${Maiu(A.aMese(v.r.mese))} questo viaggio non lo proponiamo più.`]),
       ...a.days.flatMap((d, i) => d.programma.filter(x => !x.auto && !(x.b || x.l).months.includes(mese(giorno(i)))).map(x => `${Maiu(con('il', giorno(i)))} ${x.b ? `"${x.b.name}" non è disponibile` : `non c'è: ${A.nomePassaggio(D, x)}`}.`)),
       ...(buono ? [] : [
@@ -378,6 +384,6 @@
     return null;
   }
 
-  const api = { componi, euro, periodi, vale, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, biglietto, salita, guidaTesto, anticipo, partenza, cercaVoli };
+  const api = { componi, percorso, euro, periodi, vale, scadenza, problema, partenze, piu, con, guida, sullaMappa, prezza, costo, biglietto, salita, guidaTesto, anticipo, partenza, cercaVoli };
   if (typeof module === 'object') module.exports = api; else root.Componi = api;
 })(this);

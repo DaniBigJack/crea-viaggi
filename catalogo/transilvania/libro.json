@@ -101,6 +101,14 @@
   "ateneo": [
    "piazza",
    1
+  ],
+  "parlamento": [
+   "palazzo",
+   0
+  ],
+  "cismigiu": [
+   "giardino",
+   0
   ]
  },
  "chapters": {
@@ -240,6 +248,18 @@
    "t": "Un leu per l'Ateneo",
    "s": "Volevano una casa per la musica, ma a metà lavori finirono i soldi. Allora si misero a chiederli a tutti, uno alla volta: un leu, solo un leu. Li diede chi suonava e chi non aveva mai sentito un violino. Ci vollero ventotto anni. Per questo, quando l'orchestra attacca, in quella cupola suona un po' tutta la città.",
    "f": "Fu inaugurato nel 1888, e finito nel 1897.",
+   "checked": true
+  },
+  "parlamento": {
+   "t": "La casa che non finiva mai",
+   "s": "Un uomo solo volle la casa più grande di tutte. Per farle posto mandò via una collina di gente, con le case, le botteghe e le chiese. Poi arrivarono gli architetti, settecento, e il marmo, e altro marmo. Doveva essere pronta in due anni. Lui non la vide mai finita. Oggi le guide camminano veloci: le stanze sono millecento, e per molte nessuno ha ancora trovato che cosa farci.",
+   "f": "I lavori cominciarono nel 1984, e finirono solo nel 1997.",
+   "checked": true
+  },
+  "cismigiu": {
+   "t": "L'uomo delle fontane",
+   "s": "Una volta qui c'era uno stagno, buono per pescare. Sulla riva abitava l'uomo che badava alle fontane di tutta la città: in turco il suo mestiere si diceva cișmigiu. Poi lo stagno diventò un giardino, con i viali, il lago e la gente vestita bene. Ma tutti continuavano a dire: ci vediamo dall'uomo delle fontane. E ci si vede ancora lì.",
+   "f": "Il giardino fu aperto nel 1847.",
    "checked": true
   }
  }

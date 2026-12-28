@@ -2,6 +2,21 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 26 December 2026, night: three more trips without a car
+
+Only places and buses that were already here: no new page was opened. Airport TFS, all months.
+
+| Route | Days | Effort, wildness | Nights | Cost per day for 2 (April; July and December) |
+|---|---|---|---|---|
+| `es-bus-tre-montagne`, "Anaga, Teide e Teno, a piedi" | 10 | 3, 4 | La Laguna 4, Puerto 3, Los Cristianos 2 | 85; 90 |
+| `es-bus-mare-e-vulcano`, "Mare, vulcano e giardini, senza auto" | 8 | 1, 2 | Los Cristianos 3, Puerto 3, La Laguna 1 | 85; 95 |
+| `es-bus-due-settimane`, "Due settimane lente, senza auto" | 14 | 1, 2 | Los Cristianos 5, Puerto 5, La Laguna 3 | 85; 95 |
+
+- **Why:** 10 days without a car for people who want wild nature was the largest gap (April above all); in November nothing easy without a car had 7 to 9 or 13 and 14 days in a mild place.
+- `es-bus-tre-montagne` is a shorter `es-bus-selvaggia`: same three walks and the Teide, without the Drago, the Cliffs and one wood. **A correction to a day of one goes in the other too**, and the same for the easy trips and `es-bus-isola`: the days are copies.
+- Day 2 has no early ride and the day before last ends by five: every pair of flight hours works. Do not swap those days.
+- **To read again:** the same bus timetables as the other trips, before summer 2027.
+
 ## 26 December 2026: five days on foot in Anaga, online since the same day
 
 `es-bus-anaga`, "La Laguna e i monti di Anaga, senza auto": 5 days, all months, effort 3, wildness 3, 80 to 85 euros a day. One house in La Laguna for four nights. It uses only places and buses that were already here: no new page was opened for it.

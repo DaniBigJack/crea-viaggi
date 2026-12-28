@@ -1,7 +1,7 @@
 // Apre le pagine dell'app in un browser vero, come su un telefono: le altre prove non lo fanno, e un errore in una pagina non lo vedono.
 // Dice NO se una pagina non si apre, se il browser segnala un errore, se qualcosa esce dai bordi, o se senza rete il viaggio non si riapre.
 // Uso: node strumenti/prova-pagine.js, dopo build.ps1. Con una parola dopo il nome, solo le pagine che ce l'hanno nel titolo ('alloggio'): per lavorare, non per pubblicare. Serve Playwright con Chromium (npm install playwright, npx playwright install chromium, in una cartella fuori da qui)
-const fs = require('fs'), path = require('path'), http = require('http'), { chromium, webkit, devices } = require('playwright'), A = require('../abbina.js'), O = require('../voli.js');
+const fs = require('fs'), path = require('path'), http = require('http'), { chromium, webkit, devices } = require('playwright'), A = require('../abbina.js'), O = require('../voli.js'), C = require('../componi.js'), M = require('../modifiche.js'), S = require('../salvati.js');
 const radice = path.join(__dirname, '..'), TIPI = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', avif: 'image/avif', woff2: 'font/woff2' };
 let ok = 0, ko = 0, senzaFoto = false; const mancanti = new Set();   // i file che l'app ha chiesto e che non ci sono
 // MOTORE=webkit: le stesse pagine nel motore di Safari, che si presenta come un iPhone. Non è un iPhone vero: la tastiera, "Condividi", il file del calendario e l'installazione si provano solo lì
@@ -35,6 +35,18 @@ const server = http.createServer((q, r) => {
     ['ce ne sono solo in auto', r => A.proponi(cat, r).some(guida) && !conSenza(r).length]
   ].map(([nome, va]) => [nome, COMBINAZIONI.find(va)]).filter(([nome, r]) => r || console.log(`-     Solo viaggi senza auto, ${nome}: con il catalogo di oggi nessuna risposta è così`));
 
+  // «Cambia qualcosa»: un viaggio che si può allungare con un giorno di un altro, e uno dove un desiderio non riesce ma c'è un altro viaggio da guardare. Si cercano nel catalogo di oggi
+  const D2 = {}, DA_CAMBIARE = {}, interi = async id => { const l = async f => JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', f), 'utf8')), D = await A.completa(l, id), tempi = await l(id + '/tempi.json'); return { D: { ...D, routes: D.routes.map(x => C.prezza(x, D, tempi, cat.regole.limits.local_min)) }, tempi }; };
+  for (const { id } of POSTI) {
+    if (['si', 'no', 'posto', 'corsa'].every(k => DA_CAMBIARE[k])) break;
+    const { D, tempi } = await interi(id);
+    for (const x of D.routes) { if (x.retired) continue; const r = { ...A.risposte(x, D, cat.regole.matching), mese: x.months[0] }, trova = k => M.cerca(x, D, r, tempi, cat.regole, '', { voglie: [k] }), y = trova('piu'), q = y.proposte[0], codice = S.codice({ id: x.id, r });
+      if (!DA_CAMBIARE.posto && y.ora && x.vehicle === 'car') for (const b of M.chiedibili(y.ora, D, r)) { const e = M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [b.id] }); if (e.proposte.length && !/[,:(]/.test(b.name)) { const no = M.chiedibili(y.ora, D, r).map(z => M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [z.id] }).senza[0]).find(z => z?.che === 'lontano'); if (no) { DA_CAMBIARE.posto = { b, no: D.blocks[no.b], codice }; break; } } }
+      if (!DA_CAMBIARE.corsa && y.ora && x.vehicle === 'public') for (const b of M.chiedibili(y.ora, D, r)) { const q = M.aggiungi(x, D, r, tempi, cat.regole, '', { vedere: [b.id] }).proposte[0]; if (q?.route.days.some(d => d.nuova && d.stops.some(s => s.link))) { DA_CAMBIARE.corsa = { b, codice, letti: q.route.days.length }; break; } }
+      if (q && M.leggi(q.ricetta).some(g => g.r)) DA_CAMBIARE.si ||= { x, r, D, codice, q, n: y.proposte.length };
+      const k = y.ora && M.voglie(y.ora, D).find(k => !['piu', 'meno'].includes(k) && !trova(k).proposte.length && M.altri(x, D, r, tempi, cat.regole, y.ora, { voglie: [k] }).length); if (k) DA_CAMBIARE.no ||= { x, k, codice }; }
+  }
+
   const CHIAVE = 'Chiave0Chiave0Chiave01', CODICE = 'Prova0Prova0Prova0Pro1', valore = v => typeof v === 'number' ? { integerValue: String(v) } : typeof v === 'object' ? { mapValue: { fields: campi(v) } } : { stringValue: v }, campi = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, valore(v)]));
   const DOC = { name: 'projects/x/databases/(default)/documents/viaggi/' + CODICE, fields: campi({ dest: 'islanda', route: 'is-ring-road', start: anno + '-07-03', persone: 3, citta: 'roma', r: { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 5 } }) };
 
@@ -44,7 +56,7 @@ const server = http.createServer((q, r) => {
   const conB = JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', 'islanda', 'percorsi.json'), 'utf8')).routes.find(r => r.id === 'is-ring-road').days.findIndex((g, i) => i && g.plan_b);
 
   // Apre una pagina con il telefono vuoto, o con quello che c'è in "memoria", e raccoglie gli errori. Fuori dal nostro sito non si va
-  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo, vicini, feste, booking, base = U, finto } = {}) {
+  async function apri(indirizzo, { memoria = {}, altro = {}, database, ora, tempo, vicini, feste, booking, config, base = U, finto } = {}) {
     const cx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: 'block', ...TELEFONO, ...altro }), p = await cx.newPage(), errori = [];
     p.setDefaultTimeout(10000);
     await cx.route(u => !u.href.startsWith(base), r => r.abort());
@@ -59,6 +71,8 @@ const server = http.createServer((q, r) => {
     if (feste) await cx.route('**/destinazione.json', async r => r.fulfill({ json: { ...JSON.parse(fs.readFileSync(path.join(radice, new URL(r.request().url()).pathname), 'utf8')), periods: feste } }));
     // booking: la riga di Booking.com in config.js come se fosse accesa, o con un numero (finto)
     if (booking) await cx.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(radice, 'config.js'), 'utf8') + `;Object.assign(PARTNER.booking, ${JSON.stringify(booking)});` }));
+    // config: quello che si aggiunge in fondo a config.js, per provare una cosa ancora spenta; o come cambia tutto il file
+    if (config) await cx.route('**/config.js', r => { const t = fs.readFileSync(path.join(radice, 'config.js'), 'utf8'); return r.fulfill({ contentType: 'text/javascript', body: typeof config === 'function' ? config(t) : t + config }); });
     p.on('pageerror', e => SAFARI && e.message === 'Context is stopped' || errori.push(e.message));   // il motore di Safari lo dice quando si lascia una pagina che sta ancora salvando le foto
     p.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_FAILED|ERR_INTERNET/.test(m.text()) && errori.push(m.text().slice(0, 200)));
     await p.addInitScript(o => { for (const k in o) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(o[k])); }, memoria);
@@ -313,6 +327,133 @@ const server = http.createServer((q, r) => {
         if (amico.errori.length) visto.amico = amico.errori; await amico.chiudi();
       }
     })),
+    // «Cambia qualcosa», dal primo tocco al viaggio creato. ACCESO: vale anche se un giorno si spegne in config.js, e non chiama l'AI vera
+    ...(({ si: { x, r, D, codice, q, n }, no }) => { const ACCESO = ';window.MODIFICHE=true;window.PAROLE_AI="";', giorni = p => p.locator('.pday summary b').allInnerTexts().then(L => L.join('|')), v = { dest: D.id, route: x.id, start: `${anno}-${due(r.mese)}-12`, r, modifiche: q.ricetta }; return [
+      pagina('Cambia qualcosa, spento: non si vede', '#apri-' + codice, '[data-parti]', { config: ';window.MODIFICHE=false;', async poi(p, visto) { if (await p.locator('[data-cambia], .cambia').count()) visto.bottone = true; } }),
+      // L'indirizzo di prova: accende solo in quella pagina, e chi apre l'app senza non vede niente
+      // ?prova accende solo quello che è ancora spento: adesso «Cambia i giorni» nei viaggi già creati
+      pagina('Un viaggio già creato, in prova: con ?prova «Cambia i giorni» si vede solo in quella pagina, e dice che salva davvero', '?prova', '#ttl', { config: t => t.replace(/^window\.CAMBIA_CREATI = true;$/m, 'window.CAMBIA_CREATI = false;'),
+        database: { ...DOC, fields: campi({ ...v, impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) }, async poi(p, visto) {
+          await p.locator('#ttl', { hasText: 'Prova accesa' }).waitFor(); if (await p.evaluate(() => location.search)) visto.indirizzo = p.url(); const suo = '?v=' + CODICE + '#creatore=' + CHIAVE, bottone = x => x.locator('#v-programma [data-act="giorni"]');
+          await p.goto(U + suo); await bottone(p).click(); await p.locator('.sheet .cambia', { hasText: 'però salva davvero' }).waitFor(); if (/Prova accesa/.test(await p.locator('#ttl').textContent())) visto.titolo = true;
+          if (Object.entries(await p.evaluate(() => ({ ...localStorage }))).some(([k, t]) => /crea-viaggi:prova/.test(k + t))) visto.resta = true;
+          const altra = await p.context().newPage(); await altra.goto(U + suo); await altra.locator('#v-programma .acc').first().waitFor(); if (await bottone(altra).count()) visto.altra = 'si vede anche in un\'altra pagina'; await altra.goto(U + '#apri-' + codice); await altra.locator('.cambia').waitFor(); if (/In prova/.test(await altra.locator('.cambia').innerText())) visto.pubblico = true; await altra.close();
+      } }),
+      pagina('Cambia qualcosa: si guarda, si rifiuta, si accetta, si rimette com\'era', '#apri-' + codice, '.cambia', { config: ACCESO, async poi(p, visto) {
+        const nome = await p.locator('h2').first().innerText(), prima = await giorni(p), t = s => p.locator(`.cambia [data-cb="${s}"]`), N = x.days.length, bordi = async dove => { if (await largo(p)) (visto.largo ||= []).push(dove); };
+        await p.locator('[data-cambia]').click(); if (await p.evaluate(() => document.activeElement?.id) !== 'cambia') visto.fuoco = 'il bottone in alto non porta al riquadro';
+        await p.locator('[data-cb=voglia][data-val=piu]').click(); await t('guarda').first().waitFor(); if (await t('guarda').count() !== n) visto.proposte = await t('guarda').count(); await bordi('proposte');
+        if (await giorni(p) !== prima) visto.dasolo = 'il viaggio è cambiato prima di accettare';
+        await t('guarda').first().click(); await p.locator('.cfr').waitFor(); if (!(await p.locator('.cfr').innerText()).includes(`${N + 1} giorni`)) visto.tabella = await p.locator('.cfr').innerText();
+        for (const l of ['prima', 'dopo']) { await p.locator(`[data-cb=lato][data-val=${l}]`).click(); await p.locator(`[data-cb=lato][data-val=${l}][aria-pressed=true]`).waitFor(); const f = await fuori(p, '.cambia .vmap svg'); if (f.length) visto['mappa ' + l] = f; } await bordi('confronto');
+        const piccoli = await p.locator('.cambia button').evaluateAll(L => L.filter(b => b.getBoundingClientRect().height < 43.5).map(b => b.textContent)); if (piccoli.length) visto.piccoli = piccoli;
+        await t('chiudi').click(); await t('guarda').first().waitFor(); if (await giorni(p) !== prima) visto.rifiutato = 'il viaggio è cambiato lo stesso';
+        const parti = p.locator('#parti'), data = (await parti.getAttribute('min')); await parti.fill(data);
+        await t('guarda').first().click(); await t('accetta').click(); await t('era').waitFor(); const dopo = await giorni(p); if (dopo.split('|').length !== N + 1 || await parti.inputValue() !== data) visto.accettato = [dopo, await parti.inputValue()]; await bordi('accettato');
+        if (!(await p.locator('.racconto').innerText()).includes(`«${x.name}»`)) visto.racconto = await p.locator('.racconto').innerText();
+        // Il link, il cuore e il viaggio creato portano con sé i giorni cambiati
+        await p.evaluate(() => { navigator.share = async x => { window.mandato = x; }; }); await p.locator('[data-manda]').click(); const { url } = await p.evaluate(() => window.mandato), amico = await apri(url.replace(U, ''), { config: ACCESO });
+        await amico.p.locator('[data-cb=era]').waitFor(); if (await giorni(amico.p) !== dopo) visto.amico = url; if (amico.errori.length) visto.amicoErrori = amico.errori; await amico.chiudi();
+        await p.locator('.grande .cuore').click(); await p.goto(U + '#da-parte'); await p.locator('.voce h3 a').first().waitFor(); if (!(await p.locator('.voce').first().innerText()).includes(`${N + 1} giorni`)) visto.cuore = await p.locator('.voce').first().innerText();
+        await p.locator('.voce h3 a').first().click(); await t('era').waitFor(); if (await giorni(p) !== dopo) visto.daParte = await giorni(p);
+        await t('era').click(); await p.locator('[data-cambia]', { hasText: 'Cambia qualcosa' }).waitFor(); if (await giorni(p) !== prima || await p.locator('h2').first().innerText() !== nome) visto.comEra = await giorni(p);
+        await p.locator('.grande .cuore').scrollIntoViewIfNeeded(); await p.goto(U + '#da-parte'); await p.locator('.voce').first().waitFor(); if (!(await p.locator('.voce').first().innerText()).includes(`${N} giorni`)) visto.cuoreDopo = await p.locator('.voce').first().innerText();
+        // Con le regole di prima nella console il database rifiuta i giorni cambiati: si dice come uscirne, e non solo di guardare la data
+        await p.goto(U + '#apri-' + S.codice({ id: x.id, r, m: q.ricetta })); await t('era').waitFor(); await p.evaluate(() => { window.verocrea = Database.crea; Database.crea = async () => { throw Object.assign(new Error('prova'), { stato: 'PERMISSION_DENIED' }); }; window.veroerrore = console.error; console.error = () => {}; });
+        await p.locator('#citta').selectOption('altra'); await p.locator('[data-parti] [type=submit]').click(); await p.locator('[data-parti]', { hasText: 'Rimetti com' }).waitFor(); await p.evaluate(() => { Database.crea = window.verocrea; console.error = window.veroerrore; });
+        // Il viaggio che si crea porta con sé la ricetta, e si apre con quei giorni
+        const mandati = [], sulPosto = { status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' } }; await p.context().route('https://firestore.googleapis.com/**', x => { mandati.push(x.request().postData() || ''); return x.fulfill({ ...sulPosto, body: x.request().method() === 'GET' ? JSON.stringify({ ...DOC, fields: campi(v) }) : '{}' }); });
+        await p.goto(U + '#apri-' + S.codice({ id: x.id, r, m: q.ricetta })); await t('era').waitFor(); await p.locator('#citta').selectOption('altra'); await p.locator('[data-parti] [type=submit]').click(); await p.locator('#v-programma .acc').first().waitFor();
+        if (!mandati.some(b => b.includes(q.ricetta)) || await p.evaluate(() => window.TRIP.days.length) !== N + 1) visto.creato = mandati.join().slice(0, 300);
+      } }),
+      pagina('Cambia qualcosa, scritto a parole: accende i desideri, dice che cosa non ha capito, e non esce niente', '#apri-' + codice, '.cambia', { config: ACCESO, async poi(p, visto) {
+        const prima = await giorni(p), fuoriDi = [], campo = p.locator('#cambia-t'), acceso = k => p.locator(`[data-cb=voglia][data-val=${k}][aria-pressed=true]`); p.on('request', q => { if (/ristoranti/i.test(decodeURIComponent(q.url()) + (q.postData() || ''))) fuoriDi.push(q.url()); });
+        await campo.fill('Un giorno in più e ristoranti <b>migliori</b>'); await campo.press('Enter'); await p.locator('.cambia [data-cb=guarda]').first().waitFor();
+        const detto = await p.locator('.capito').innerText(); if (!detto.includes('«Un giorno in più»') || !detto.includes('ristoranti <b>migliori') || !await acceso('piu').count() || await p.locator('[data-cb=guarda]').count() !== n) visto.capito = detto;
+        if (await giorni(p) !== prima) visto.dasolo = 'il viaggio è cambiato prima di accettare'; if (await largo(p)) visto.largo = true;
+        if (fuoriDi.length || /ristoranti/i.test(JSON.stringify(await p.evaluate(() => ({ ...localStorage, ...sessionStorage, dove: location.href }))))) visto.esce = fuoriDi;
+        await campo.fill('boh'); await p.locator('[data-cb=voglia][data-val=piu]').click(); if (await p.locator('.capito').count() || await campo.inputValue() !== 'boh') visto.tocco = await campo.inputValue();
+        await campo.press('Enter'); await p.locator('.capito', { hasText: '«boh»' }).waitFor(); if (await p.locator('[data-cb=voglia][aria-pressed=true]').count()) visto.boh = 'accende qualcosa che non ha capito';
+      } }),
+      pagina('Cambia qualcosa: un posto scritto per nome entra in una giornata nuova, e di uno troppo lontano si dice il perché', '#apri-' + DA_CAMBIARE.posto.codice, '.cambia', { config: ACCESO, async poi(p, visto) {
+        const { b, no } = DA_CAMBIARE.posto, prima = await giorni(p), box = p.locator('.cambia'), t = s => p.locator(`.cambia [data-cb="${s}"]`), campo = p.locator('#cambia-t');
+        await campo.fill('Vorrei vedere ' + b.name); await campo.press('Enter'); await t('guarda').first().waitFor(); if (!(await p.locator('.capito').innerText()).includes(`vedere «${b.name}»`) || !(await p.locator('.cambio .arriva').first().innerText()).includes(b.name)) visto.capito = await box.innerText(); if (await giorni(p) !== prima) visto.dasolo = true;
+        await t('guarda').first().click(); await p.locator('.sara', { hasText: 'Giornata nuova' }).first().waitFor(); if (await largo(p)) visto.largo = true;
+        await t('accetta').click(); await t('era').waitFor(); if (await giorni(p) === prima || !(await giorni(p)).includes(b.name)) visto.accettato = await giorni(p); await t('era').click(); await box.locator('text=com\'era').first().waitFor(); if (await giorni(p) !== prima) visto.era = await giorni(p);
+        // Dalla lista, senza scrivere: uno troppo lontano
+        await p.locator('.posti summary').click(); const c = p.locator(`[data-cb=vedere][data-val="${no.id}"]`); if (!await c.isVisible()) visto.lista = true; await c.click(); await box.locator('text=non ci sta').first().waitFor(); if (!/di strada/.test(await box.innerText())) visto.perche = await box.innerText();
+        await t('nonvedere').click(); if (await t('nonvedere').count() || await t('guarda').count()) visto.tolto = true;
+      } }),
+      // L'AI (servizio/parole/) qui è finta: sceglie il posto giusto, uno che non ci sta e un numero che non esiste
+      pagina('Cambia qualcosa, con l\'AI: la legge solo se da sola l\'app non capisce, e propone i posti che ci stanno', '#apri-' + DA_CAMBIARE.posto.codice, '.cambia', { config: ACCESO + `window.PAROLE_AI='${U}ai-finta';`, async poi(p, visto) {
+        const { b, no: lontano } = DA_CAMBIARE.posto, campo = p.locator('#cambia-t'), prima = await giorni(p); let domande = [], giu = false;
+        await p.context().route('**/ai-finta', async r => { const q = r.request().postDataJSON(), n = x => q.posti.findIndex(y => y[0] === x.name); domande.push(q); if (giu) return r.fulfill({ status: 502, json: { errore: 'servizio' } });
+          await r.fulfill({ json: { posti: [lontano, b].map(x => ({ n: n(x), per: 'qualcosa <i>di speciale' })).filter(x => x.n >= 0).concat({ n: 999, per: '' }), desideri: [], resto: ['e un taxi'] } }); });
+        await campo.fill('Un giorno in più'); await campo.press('Enter'); await p.locator('.quanti').waitFor(); if (domande.length) visto.inutile = 'chiesto all\'AI quello che si capisce da soli';
+        await campo.fill('Vorremmo qualcosa <i>di speciale e un taxi'); await campo.press('Enter'); await p.locator('.capito', { hasText: 'intelligenza artificiale, fra quelli del nostro catalogo' }).waitFor(); await p.locator('.quanti').waitFor();
+        const detto = await p.locator('.cambia').innerText(); if (!detto.includes('Con «' + b.name) || !detto.includes('Avete scritto: «qualcosa <i>di speciale»') || !detto.includes('non possiamo rispondere: «e un taxi»') || /undefined|NaN/.test(detto)) visto.detto = detto;
+        if (domande.length !== 1 || Object.keys(domande[0]).sort().join() !== 'dentro,desideri,frase,meta,posti' || JSON.stringify(domande[0]).length > 36000 || domande[0].posti.length > 60) visto.manda = domande; if (await giorni(p) !== prima) visto.dasolo = true; if (await largo(p)) visto.largo = true;
+        await p.locator(`[data-cb=nonidea][data-val="${b.id}"]`).click(); await p.locator('.quanti').waitFor(); if (await p.locator('.cambio', { hasText: 'Con «' + b.name }).count()) visto.togli = true;
+        await campo.fill('Un bagno caldo'); await campo.press('Enter'); await p.locator('.cambio', { hasText: 'Con «' + b.name }).waitFor(); if (await p.locator('[data-cb=voglia][aria-pressed=true]').count()) visto.indovinato = 'il mare indovinato da una parola resta acceso anche con la risposta dell\'AI';
+        giu = true; await campo.fill('Un giorno in più e un unicorno'); await campo.press('Enter'); await p.locator('.capito', { hasText: 'intelligenza artificiale non risponde' }).waitFor(); if (!await p.locator('[data-cb=voglia][data-val=piu][aria-pressed=true]').count()) visto.senzaAI = await p.locator('.capito').innerText();
+        giu = false; await campo.fill('Vorremmo qualcosa <i>di speciale'); await campo.press('Enter'); await p.locator('.cambio', { hasText: 'Con «' + b.name }).locator('[data-cb=guarda]').click(); await p.locator('.cambia [data-cb=accetta]').click(); await p.locator('.cambia [data-cb=era]').waitFor(); if (await giorni(p) === prima) visto.accetta = true;
+      } }),
+      pagina('Cambia qualcosa: senza auto, la giornata nuova dice a che ora si prende la corsa e che va ricontrollata', '#apri-' + DA_CAMBIARE.corsa.codice, '.cambia', { config: ACCESO, async poi(p, visto) {
+        const { b } = DA_CAMBIARE.corsa, t = s => p.locator(`.cambia [data-cb="${s}"]`); await p.locator('.posti summary').click(); await p.locator(`[data-cb=vedere][data-val="${b.id}"]`).click(); await t('guarda').first().click();
+        const g = await p.locator('.sara').allInnerTexts().then(L => L.join('\n')); if (!/\d\d:\d\d [^\n]*→|\d\d:\d\d [^\n]* (a|–|-|>) /.test(g) || !/L'ora delle corse va ricontrollata/.test(g)) visto.corsa = g; if (await largo(p)) visto.largo = true;
+        await t('accetta').click(); await t('era').waitFor(); if (/undefined|NaN/.test(await p.locator('#crea').innerText())) visto.rotto = true;
+      } }),
+      pagina('Cambia qualcosa: dove non si può lo dice, e fa vedere un altro viaggio', '#apri-' + no.codice, '.cambia', { config: ACCESO, async poi(p, visto) {
+        const nome = await p.locator('h2').first().innerText(); await p.locator(`[data-cb=voglia][data-val=${no.k}]`).click(); await p.locator('.altri a').first().waitFor(); if (!/Nessun cambio possibile/.test(await p.locator('.cambia').innerText())) visto.testo = await p.locator('.cambia').innerText();
+        await p.locator('.altri a').first().click(); await p.waitForFunction(n => document.querySelector('.racconto') && document.querySelector('h2').innerText !== n, nome);
+      } }),
+      pagina('Cambia qualcosa: un link con un cambio che non regge torna al viaggio com\'era, e lo dice', `#apri-${codice}...g1-2~g2-${x.days.length}`, '.cambia .nota', { config: ACCESO, async poi(p, visto) { if (!/non regge più/.test(await p.locator('.cambia .nota').innerText()) || (await giorni(p)).split('|').length !== x.days.length) visto.testo = await p.locator('.cambia').innerText(); } }),
+      pagina('Un viaggio creato con i giorni cambiati si apre, anche con il bottone spento', '?v=' + CODICE, '#v-programma .acc', { config: ';window.MODIFICHE=false;', database: { ...DOC, fields: campi(v) }, async poi(p, visto) {
+        const T = await p.evaluate(() => ({ n: window.TRIP.days.length, titolo: window.TRIP.titolo, rivedere: window.TRIP.rivedere })); if (T.n !== x.days.length + 1 || T.titolo !== q.route.name || T.rivedere?.some(f => /da quando avete cambiato/.test(f))) visto.viaggio = T; await sezioni(p, visto);
+      } }),
+      pagina('Un viaggio con i giorni cambiati: chi l\'ha creato ne cambia i dettagli, e i giorni restano', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', {
+        database: { ...DOC, fields: campi({ ...v, impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) }, async poi(p, visto) {
+          await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#v-info p', { hasText: 'con i giorni che avete cambiato' }).waitFor({ state: 'attached' });   // Info si disegna un attimo dopo il tocco
+          await p.locator('#v-info .box.creatore [data-act="dettagli"]').click(); await p.locator('.sheet [data-conta="1"]').click(); const scritta = p.waitForRequest(r => r.url().includes(':commit') && r.postData().includes('/prove/')), riaperta = p.waitForEvent('load'); await p.locator('.sheet [type=submit]').click();
+          const w = (await scritta).postDataJSON().writes[1]; await riaperta; await p.locator('#v-programma .acc').first().waitFor();
+          if (w.updateMask.fieldPaths.join() !== 'start,voli,persone,citta,variante' || w.update.fields.start.stringValue !== v.start || await p.evaluate(() => window.TRIP.days.length) !== x.days.length + 1) visto.scritta = w;
+        }
+      }),
+      // «Cambia i giorni» in un viaggio già creato (giorni.js). Il database qui è finto, ma tiene quello che si scrive
+      ...(() => {
+        const CREATI = ACCESO + ';window.CAMBIA_CREATI=true;', impronta = require('crypto').createHash('sha256').update(CHIAVE).digest('hex'), { modifiche, ...prima } = v, doc = o => ({ ...DOC, fields: campi({ ...prima, impronta, ...o }) }), bottone = p => p.locator('#v-programma [data-act="giorni"]');
+        const segna = async (p, D) => { const w = p.waitForRequest(r => r.url().includes(':commit') && r.postData().includes('/prove/')), l = p.waitForEvent('load'); await p.locator('.sheet [data-cb=salva]').click(); const x = (await w).postDataJSON().writes[1]; if (x.update.fields.modifiche) D.fields.modifiche = x.update.fields.modifiche; else delete D.fields.modifiche; await l; await p.locator('#rifatto').waitFor(); return x; };
+        const D1 = doc({}), notte = d => d.locator('#rifatto li').allInnerTexts();
+        return [
+          pagina('Un viaggio già creato: chi l\'ha creato ne cambia i giorni, lo salva per tutti e lo rimette com\'era', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', { database: D1, config: CREATI, async poi(p, visto) {
+            const n = await p.evaluate(() => { const T = window.TRIP, i = T.days.length - 2; localStorage.setItem(`trip:${T.id}:alloggi`, JSON.stringify({ a: { id: 'a', nome: 'Casa <b>Prova', dove: T.days[i].base, da: T.days[i].d, a: T.days[i + 1].d } })); return T.days.length; }); await p.reload(); await bottone(p).click();
+            const F = p.locator('.sheet'), t = s => F.locator(`[data-cb="${s}"]`); await F.locator('[data-cb=voglia][data-val=piu]').click(); await t('guarda').first().click();
+            const detto = await F.locator('.prenotati').innerText(); if (!/volo di ritorno/.test(detto) || !/solo gli alloggi salvati su questo telefono/.test(detto) || !/riadatta alla data\./.test(await F.innerText())) visto.avvisi = detto; if (!/Giorno 2, \d{1,2}°? [a-z]+:|Giorno \d+, \d{1,2}°? [a-z]+:/.test(await F.locator('.giornate').innerText())) visto.date = await F.locator('.giornate').innerText(); if (!await F.locator('.vmap svg').count()) visto.cartina = true;
+            await t('accetta').click(); await F.locator('.dasalvare').waitFor(); if (/undefined|NaN/.test(await F.innerText()) || await largo(p) || await F.locator('.bdy').evaluate(e => e.scrollWidth > e.clientWidth)) visto.foglio = await F.innerText(); if (await p.evaluate(() => window.TRIP.days.length) !== n || D1.fields.modifiche) visto.dasolo = true;
+            await F.locator('[data-x]').click(); await p.locator('text=non sono ancora salvati').waitFor(); await bottone(p).click(); await F.locator('.dasalvare').waitFor();
+            const w = await segna(p, D1); if (w.updateMask.fieldPaths.join() !== 'modifiche' || Object.keys(w.update.fields).join() !== 'modifiche') visto.scritto = w;
+            if (await p.evaluate(() => window.TRIP.days.length) !== n + 1 || !/aggiornato/.test(await p.locator('#rifatto').innerText()) || !(await notte(p)).length || !await p.evaluate(() => localStorage.getItem(`trip:${window.TRIP.id}:alloggi`)?.includes('Casa <b>Prova'))) visto.salvato = await p.locator('#rifatto').innerText(); await sezioni(p, visto);
+            await p.locator('nav.tabs a[href="#programma"]').click(); await bottone(p).click(); await t('era').click(); const u = await segna(p, D1); if (Object.keys(u.update.fields || {}).length || await p.evaluate(() => window.TRIP.days.length) !== n) visto.era = u;
+          } }),
+          pagina('Un viaggio già creato: se il database rifiuta i giorni nuovi, lo dice e il viaggio resta', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', { database: doc({}), config: CREATI, async poi(p, visto) {
+            const n = await p.evaluate(() => window.TRIP.days.length), F = p.locator('.sheet'); await p.context().route(u => u.href.includes(':commit'), r => r.request().postData()?.includes('/prove/') ? r.fulfill({ status: 403, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"error":{"code":403,"message":"Missing or insufficient permissions.","status":"PERMISSION_DENIED"}}' }) : r.fallback());
+            await bottone(p).click(); await F.locator('[data-cb=voglia][data-val=piu]').click(); await F.locator('[data-cb=guarda]').first().click(); await F.locator('[data-cb=accetta]').click(); await F.locator('[data-cb=salva]').click(); await F.locator('[data-no]', { hasText: 'non ha accettato' }).waitFor();
+            if (!await F.locator('[data-cb=salva]').isEnabled() || await p.evaluate(() => window.TRIP.days.length) !== n) visto.rifiuto = await F.innerText();
+          } }),
+          pagina('Un viaggio già creato: con il volo di ritorno scritto i giorni restano quanti sono', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', { database: doc({ voli: { rientro: C.piu(v.start, x.days.length - 1) + 'T18:00' } }), config: CREATI, async poi(p, visto) {
+            await bottone(p).click(); const F = p.locator('.sheet'); await F.locator('text=Il volo di ritorno è scritto').waitFor(); if (await F.locator('[data-val=piu],[data-val=meno]').count()) visto.giorni = true;
+            await F.locator('#cambia-t').fill('un giorno in più'); await F.locator('#cambia-t').press('Enter'); await F.locator('.capito', { hasText: 'Avete scritto il volo di ritorno' }).waitFor();
+          } }),
+          pagina('Un viaggio già creato: chi lo riceve non ne cambia i giorni, e vede quali notti sono cambiate', '?v=' + CODICE, '#v-programma .acc', { database: Object.assign(D2, doc({})), config: CREATI, async poi(p, visto) {
+            if (await p.locator('[data-act="giorni"]').count()) visto.bottone = true; D2.fields = campi({ ...prima, impronta, modifiche }); await p.reload(); await p.locator('#rifatto').waitFor();
+            const t = await p.locator('#rifatto').innerText(); if (!/ha cambiato alcuni giorni/.test(t) || !(await notte(p)).some(x => /^Il |^L'/.test(x))) visto.detto = t; await p.reload(); await p.locator('#rifatto').waitFor(); if (await p.locator('#rifatto').innerText() !== t) visto.dopo = await p.locator('#rifatto').innerText();
+          } }),
+          pagina('Un viaggio già creato: in viaggio, o con il bottone spento, i giorni non si cambiano', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', { database: doc({}), config: ACCESO + ';window.CAMBIA_CREATI=false;', async poi(p, visto) {
+            if (await p.locator('[data-act="giorni"]').count()) visto.spento = true; await p.addInitScript(() => Object.defineProperty(window, 'CAMBIA_CREATI', { get: () => true, set() {} })); await p.clock.setFixedTime(new Date(C.piu(v.start, 1) + 'T10:00:00Z')); await p.reload(); await p.locator('#v-programma .acc').first().waitFor(); if (await p.locator('[data-act="giorni"]').count()) visto.inviaggio = true;
+          } })
+        ];
+      })()
+    ]; })(DA_CAMBIARE),
     pagina('Viaggio d\'esempio', '?t=albania-sud', '#v-programma .acc', { poi: sezioni }),
     // Info è lunga: in cima un pulsante per ogni parte, che ci porta (e apre le liste, chiuse durante il viaggio); "Info" toccato di nuovo torna in cima
     ...[['prima', '2027-02-01T10:00:00Z'], ['in viaggio', '2027-07-06T10:00:00Z']].map(([quando, ora]) => pagina('L\'indice di Info, ' + quando, '?privacy', 'main h2', { async poi(p, visto) {
@@ -653,7 +794,7 @@ const server = http.createServer((q, r) => {
         if (await p.evaluate(() => { const b = document.querySelector('.sheet .pn'); return b.scrollWidth > b.clientWidth; })) visto.largo = 'il foglio';
         await p.locator('[data-tieni]').click(); L = await righe(); if (L.some(x => /^x/.test(x)) || !/Finite verso le 22:\d\d\./.test(await box.innerText())) visto.tieni = [L, await box.innerText()];
         await p.locator('[data-via="2"]').click(); await p.locator('[data-piu="60"]').click(); L = await righe(); if (await p.locator('[name=ora]').inputValue() !== '16:40' || !/^18:/.test(L[0]) || !/^x /.test(L[1])) visto.dopo = L;
-        await p.locator('[data-usa]').click(); await p.locator('#rifatte').waitFor(); const oggi = () => p.locator('#v-programma > .adesso').innerText(), t = await oggi(); if (!/Prossima tappa\s+18:\d\d/.test(t) || !/Oggi la saltate/.test(t) || !/dalle 15:40/.test(await p.locator('#rifatte').innerText()) || await largo(p)) visto.oggi = t;
+        await p.locator('[data-usa]').click(); await p.locator('#rifatte').waitFor(); const oggi = () => p.locator('#v-programma > .adesso').innerText(), t = await oggi(); if (!/Prossima tappa\s+18:\d\d/.test(t) || !/Oggi la saltate/.test(t) || !/dalle 16:40/.test(await p.locator('#rifatte').innerText()) || await largo(p)) visto.oggi = t;
         if (!(await p.locator('#day-2 .stops .t').allInnerTexts()).every(h => !/^18/.test(h))) visto.giorno = 'il programma scritto è cambiato';
         await riapri(`${anno}-07-05T18:20:00Z`); if (!/Adesso\s+18:/.test(await oggi())) visto.resta = await oggi();
         await p.locator('[data-act="ritardo-via"]').click(); await p.locator('#rifatte').waitFor({ state: 'detached' }); if (/saltate/.test(await oggi()) || await oggi() === t) visto.torna = await oggi();
