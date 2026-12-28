@@ -2,6 +2,37 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 28 December 2026: which places work without a car
+
+For «Cambia qualcosa» in trips without a car. No route, day or place was added or removed.
+
+- **`car_free` `true` on seven more places** (10 in all): `es-los-cristianos`, `es-balene`, `es-puerto-de-la-cruz`, `es-la-laguna` (on foot from the bed); `es-giardino-botanico` (15 to 25 minutes on foot from the centre, webtenerife.co.uk; also buses 345 and 363); `es-la-orotava` (345 once an hour and 352, 20 minutes, 12 by car); `es-santa-cruz` (015 every 10 to 15 minutes, 15 minutes; the Auditorio is a few metres from the bus station).
+- **`false` only on `es-stelle`:** it is dark, the ticket does not include transport (volcanoteide.com), and the last buses leave the cable car at 15:40 and 16:05.
+- **Result**, 9 trips without a car, 4 months, one place asked at a time: 132 new days found before, 192 now. New there: Botanical Garden, La Orotava, Santa Cruz. `es-bus-due-settimane` still gets none. Twelve of the new days read by eye: hours and buses are possible.
+
+**Left empty, 32 places:**
+- *A bus goes there, but takes about double the driving time or more, or runs a few times a day:* `es-el-medano`, `es-los-gigantes`, `es-garachico`, `es-icod-drago`, `es-punta-hidalgo` (40 minutes against 22, every half hour: the nearest to a yes), `es-montana-amarilla`, `es-la-caldera`, `es-vilaflor`, `es-paisaje-lunar`, `es-masca`, `es-masca-guagua`, `es-barranco-masca`, `es-roques-belvedere`, `es-roques-ruleta`, `es-roques-giro`, `es-teleferico`, `es-vueltas-taganana`, `es-portelas-masca`.
+- *Anaga* (`es-anaga-sentidos`, `es-anaga-enigmi`, `es-discesa-hidalgo`): the 673 must be booked both ways and leaves gaps. Tried with `true`: the app sends people back at 11:00, but the shuttle goes down at 11:55.
+- *La Gomera:* `es-los-roques`, `es-alto-garajonay`, `es-laguna-grande`, `es-el-cedro`, `es-hermigua`, `es-agulo-abrante`, `es-vallehermoso`, `es-arure`, `es-la-encantadora`: guaguagomera.com cannot be opened, not even with the web reader. `es-san-sebastian` and `es-valle-gran-rey` are a short walk from the bed, but stay empty for now: with `true` the app builds a day trip with the ferry at 9:30 and 15:30, hours that are ours and not from a timetable, and for Valle Gran Rey it offers the place and then finds no ride.
+
+**Rides: none of the 22 directions got `runs`, and that is correct.** The app reads `runs` only with `every_min`, or on airport rides.
+- One or two rides a day: 341, 342, 348 (ten directions). Four a day: 343. A few, with long holes: 076 and 077, 946, 355 (gaps from 40 minutes to two hours).
+- The 673 has rides all day (7:25 to 17:10 up, 7:50 to 17:35 down), but it is booked: `every_min` is refused.
+- Ferry: the hours of Fred. Olsen come from a script, and robots.txt closes that address.
+- The two airport rides have `runs` without `every_min`. The 040 leaves Costa Adeje at 5:30 and then at 7:00: with `every_min` the 5:30 would be lost for early flights. The 010 passes every 40 minutes: tried, it changes nothing.
+
+**Corrected:** `es-bus-icod-garachico`, `runs_back` ended at 24:00 with `every_min` 45, but from Buenavista after 20:00 the next buses are at 22:00 (22:15 at weekends) and about midnight. Now it ends at 20:00, and the warning gives the late ones.
+
+**Read today on titsa.com:** 010, 015, 040, 050, 076, 077, 101, 103, 273, 275, 325, 341, 342, 343, 345, 346, 348, 352, 354, 355, 363, 366, 460, 462, 467, 470, 473, 480, 482, 673, 946, 947. The other hours checked in our texts agree.
+
+**Found, not done:** the 345 goes up to La Caldera about once an hour in the middle of the day, every day (one hour from Puerto): more than what is written below. A ride `es-bus-puerto-caldera` would open that place.
+
+**For the app chat:**
+1. A ride with one departure a day is used only at an hour already in a route: so nobody is offered the 342 to the cable car at 9:40, or the 342 down from the Parador at 16:00. A `runs` with the same hour twice already means "one ride a day": the app could read it.
+2. Between two `car_free` places of the same bed the app counts the driving minutes. San Juan de la Rambla - La Orotava needs two buses, about an hour by our estimate: the day still works, 30 to 45 minutes later than written. The new day does not name the bus.
+
+**To read again:** the timetables before summer 2027; the buses of La Gomera and the ferry when their pages can be opened.
+
 ## 26 December 2026, night: three more trips without a car
 
 Only places and buses that were already here: no new page was opened. Airport TFS, all months.
