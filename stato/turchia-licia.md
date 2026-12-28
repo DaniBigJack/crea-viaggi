@@ -2,6 +2,67 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 28 December 2026: places and rides without a car, branch `claude/turchia-car-free`, ONLINE since the same day, with Daniele's yes
+
+For «Cambia qualcosa». No route, day, hour of a route, airport or place was added or removed.
+
+**Measured** on the two routes and the `dalaman` variant, each in its four months (12 cases), one place asked at a time: places that can be asked for 28, now 92; with a new day found **0, now 28**; different places that find a day 0, now 4 (`tr-kaputas`, `tr-san-nicola`, `tr-myra`, `tr-porto-antalya`).
+
+**`car_free` `true` on 15 places**
+- *On foot from the bed, 8:* `tr-kaleici`, `tr-porta-adriano`, `tr-porto-antalya`, `tr-olympos` (along the beach), `tr-cirali-spiaggia`, `tr-kas`, `tr-tombe-fethiye`, `tr-paspatur`. For the three of Antalya and for the beach of Cirali the walk is our own reading of the map.
+- *With a minibus that runs all day, 7:* `tr-kayakoy` (20 minutes, 17 a day on weekdays, every hour at weekends), `tr-oludeniz` (20 minutes, every 10), `tr-babadag` (same road, turkeytravelplanner.com), `tr-kaputas` (35 minutes against 19 by car, 18 a day: the weakest yes, true because its new days hold), `tr-san-nicola` (200 metres from the bus station of Demre), `tr-myra` ("walking distance" from the same station, Wikivoyage; about 2 km, 25 to 30 minutes, is our reading of the map: the app counts 5), `tr-xanthos` (55 minutes to Kinik).
+
+**`false` on none.** **Left empty, 11:**
+
+| Place | Why |
+|---|---|
+| `tr-letoon` | True in fact, but **tried: strange days.** The app gets off at Kinik and takes the last 6 km (8 minutes by car) for a walk. Also Letoon - Xanthos |
+| `tr-saklikent` | True in fact, and its bus has its hours. **Tried: strange days.** For who chooses effort 3 the app goes from Xanthos or Letoon straight there (32 and 39 minutes by car): no bus found |
+| `tr-phaselis` | The TA08 every half hour, but 1 hour 45 against 52 minutes by car. `true` changes nothing today, see "app" below |
+| `tr-patara`, `tr-patara-spiaggia` | Minibus out every 40 minutes; on the way back, in the only timetable, no ride from the beach between 14:00 and 16:00 |
+| `tr-simena` | Two pages of 2026: one bus a day, at hours that do not serve a visit. An older one says "frequent minibuses in summer" |
+| `tr-duden` | Line KL08 goes there from the centre; no timetable opens. Both trips already go there |
+| `tr-yanartas` | How far the ticket office is from the beds was not read. Both trips already go there |
+| `tr-kekova`, `tr-tlos` | `pickup`: the app offers them already |
+| `tr-cammino-kabak` | Three minibuses a day in the winter timetable |
+
+**Rides: hours on ten of the 16.** Timetables of lycian-way.com, read ride by ride (November 2026, the thin season).
+
+| Ride | `runs` | `runs_back` | `every_min` | Why it holds from May to October |
+|---|---|---|---|---|
+| `tr-bus-aeroporto-cirali` | 6:31-14:45 | 9:00-17:00 | | The minibus hours are valid from March or April to mid November (lycian-way.com). 14:45 is **our sum**: tram 50 minutes, bus of 15:45, minibus of 17:40 |
+| `tr-bus-antalya-cirali` | 7:55-15:45 | already there | 60 | the same |
+| `tr-bus-cirali-kas` | already there | 6:50-14:00 | 60 | the same |
+| `tr-bus-kas-demre` | 5:15-19:15 | 8:45-19:40 | 45 | Fewer rides off season (turkeytravelplanner.com). kekovaboattour.com: every 30 to 45 minutes, last towards Kas about 20:15, so our end is before the 22:15 of November |
+| `tr-bus-kas-antalya` | 5:15-19:15 | 5:45-19:15 | 45 | the same |
+| `tr-bus-kas-kinik` | 8:00-20:00 | 7:40-18:00 | 40 | The October tables of Kaputas and Kalkan have more rides and end later |
+| `tr-bus-fethiye-saklikent` | 7:30-20:30 | 10:00-18:45 | 50 | fethiyetours.com: every 30 minutes in high season, last back about 19:30 |
+| `tr-bus-fethiye-kinik` | 7:15-21:00 | 7:10-17:50 | 60 | **Weaker:** only "more often in summer" for the minibuses of Fethiye in general (fethiyetours.com) |
+| `tr-bus-fethiye-letoon` | 7:15-21:00 | 6:50-17:30 | 60 | the same, weaker |
+| `tr-bus-fethiye-antalya` | 6:30-17:45 | 8:00-19:30 | 60 | 11 local buses in November, 20 to 30 in all in April |
+
+*Empty:* `tr-bus-kas-fethiye` (nine a day, up to 105 minutes between two), `tr-bus-dalaman-fethiye` (changes every day), `tr-bus-kas-patara` (the hole above), `tr-bus-kas-saklikent` (one a day), `tr-bus-antalya-phaselis` (no page for the summer), and the tram **to** the airport: three pages give 5, 10 and 30 minutes from the bus station to the old town, too vague for an early flight.
+
+**Not opened today** (closed to this network): fethiyetours.com and kekovaboattour.com. The other chat read them on 25 December; what is written above about them comes from the text that a web search showed on 28 December. Closed too: ulasim.muttas.com.tr, antalyakart.com.tr, ulasim.antalya.bel.tr, batiantalyatur.com.tr, moovitapp.com, turna.com, turizm365.com, ulasimburada.com. A search says that the official page of Muttas 3-44 was updated on 18 September 2026: **the first one to read when it opens.**
+
+**Corrected**
+- `tr-bus-aeroporto-cirali`: who landed at 17:00 read "the bus is at about 18:15", but the last minibus to the village is at 17:40. Now the app says that the last ride is at 14:45 and to look for a bed near the airport.
+- `tr-bus-fethiye-letoon`: 275 lira is the price with the card of Mugla. The single ticket is 352: from 5 to 6.40 euros.
+- The warnings of the three rides of Cirali say from when to when the hours of the minibus hold; Patara says the hole on the way back; Saklikent the last ride in high season.
+
+**New days read by eye, all the 9 different ones:** possible on foot and by bus. Hours to know:
+- The app starts at round quarters: Kas - Demre "7:30", while the buses are at 6:50 and 8:00. The day is half an hour later than written.
+- With Myra and San Nicola the walk makes it 30 to 45 minutes later: by our estimate they are back in Kas about 14:00, not 12:45.
+- The tightest: Kaputas in the morning, Xanthos at 14:45, then Fethiye, with the bags to take in Kas. Who misses the minibus of about 12:15 at Kaputas reaches Xanthos after 15:00.
+
+**For the app chat**
+1. After a ride, a place at 15 driving minutes or less counts as a walk: Kinik - Letoon, 6 km. And two places of the same bed up to 40 driving minutes apart are linked without a ride: Xanthos - Saklikent. With this put right, `tr-letoon` and `tr-saklikent` can become `true`.
+2. The last day of both trips is called "La cascata nel mare e il volo". For the word "volo" the app refuses any day put in front of it, so no extra day in Antalya. Tried in a copy with another title, and `tr-phaselis` `true`: 40 new days instead of 28, 6 different places instead of 4.
+
+**A doubt, not touched:** day 5 of `tr-costa-licia` takes the minibus from Kas at 8:30, but in the timetable they are at 8:00 and 9:00. With the one at 9:00 Xanthos still works.
+
+**To read again:** all these hours in April 2027.
+
 ## Turkish coast (`turchia-licia`): 25 places, two routes, book and games, ONLINE since 25 December 2026
 
 Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2026, last with "Publish Turkish coast".** Now routes, their airports and their number of days do not change: see `retired` in FORMATO.md.
@@ -81,3 +142,5 @@ Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2
 **Asks other files:** nothing any more: `ktb.gov.tr` and `muze.gov.tr` are in `official_domains`, and the prefix `tr-` is in `prova-voli`.
 
 **Next:** 1. read again the 13 sites, open now; 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. nothing for the neighbour countries on the map: the tool finds only sea in the frame.
+
+**Tests, 28 December 2026, on the version joined with main c55712f (the Baltics):** build refuses nothing (26 blocks, 16 links, 2 routes); `prova-abbina` 35, `prova-scambi` 30, `prova-controlla` 14, `prova-modifiche` 15, `prova-vecchi` 5, `prova-componi` 282, `prova-voli '^tr-'` 243, all green. The counts are the same: 92 asked, 28 with a new day, 4 places. The app was not looked at in a browser. Not published.

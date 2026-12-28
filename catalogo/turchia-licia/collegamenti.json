@@ -59,10 +59,19 @@
       "weather": false,
       "cost_eur": 8,
       "cost_note": "Circa 440 lire in tutto, novembre 2026.",
+      "runs": [
+        "06:31",
+        "14:45"
+      ],
+      "runs_back": [
+        "09:00",
+        "17:00"
+      ],
       "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
       "text": "Tram fino alla stazione degli autobus di Antalya, autobus della costa fino al bivio di Çıralı, poi minibus fino al villaggio.",
-      "warning": "L'ultimo minibus dal bivio al villaggio parte alle 17:40, uno ogni ora dalle 9:40: chi atterra dopo le 13 rischia di perderlo. Dopo serve un taxi, da chiedere alla pensione prima di partire. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "warning": "L'ultimo minibus dal bivio al villaggio parte alle 17:40, uno ogni ora dalle 9:40: secondo i nostri conti si prende il tram entro le 14:45, e chi atterra dopo le 13 rischia di perderlo. Dopo serve un taxi, da chiedere alla pensione prima di partire. Letti a novembre 2026: quelli del minibus valgono da marzo o aprile a metà novembre. Si controllano il giorno prima.",
       "sources": [
+        "https://lycian-way.com/transport/place/cirali-junction/",
         "https://lycian-way.com/transport/place/cirali/",
         "https://lycian-way.com/transport/place/antalya-airport/",
         "https://kekovaboattour.com/tr/sorular/bati-antalya-otobus/"
@@ -93,10 +102,15 @@
         "17:00"
       ],
       "every_min": 60,
+      "runs": [
+        "07:55",
+        "15:45"
+      ],
       "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
       "text": "Dal terminal İlçeler, dentro la stazione degli autobus, partono 38 corse al giorno. Si scende al bivio di Çıralı dopo circa un'ora e un quarto e si prende il minibus per il villaggio, 20 minuti di tornanti.",
-      "warning": "Dal bivio il minibus parte ogni ora, dalle 9:40 alle 17:40; dal villaggio dalle 9 alle 17. I bivi di Olympos e di Çıralı sono diversi e a un chilometro: si dice bene il nome all'autista. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "warning": "Dal bivio il minibus parte ogni ora, dalle 9:40 alle 17:40; dal villaggio dalle 9 alle 17. I bivi di Olympos e di Çıralı sono diversi e a un chilometro: si dice bene il nome all'autista. Letti a novembre 2026: quelli del minibus valgono da marzo o aprile a metà novembre. Si controllano il giorno prima.",
       "sources": [
+        "https://lycian-way.com/transport/place/cirali-junction/",
         "https://lycian-way.com/transport/route/antalya/cirali/",
         "https://kekovaboattour.com/tr/sorular/bati-antalya-otobus/"
       ],
@@ -126,9 +140,13 @@
         "17:00"
       ],
       "every_min": 60,
+      "runs_back": [
+        "06:50",
+        "14:00"
+      ],
       "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
       "text": "Minibus dal villaggio alla strada principale, 20 minuti, poi l'autobus della costa: circa 20 corse al giorno, 2 ore e 40 minuti fino alla stazione in centro a Kaş.",
-      "warning": "Dal villaggio il minibus parte ogni ora, dalle 9 alle 17. Al bivio l'autobus si ferma con un cenno della mano: sul vetro ha scritto BATI ANTALYA. Nei giorni di festa è pieno. Gli orari sono di novembre 2026 e cambiano con la stagione: a Çıralı non c'è una stazione, si chiede in pensione il giorno prima.",
+      "warning": "Dal villaggio il minibus parte ogni ora, dalle 9 alle 17. Al bivio l'autobus si ferma con un cenno della mano: sul vetro ha scritto BATI ANTALYA. Nei giorni di festa è pieno. Letti a novembre 2026: quelli del minibus valgono da marzo o aprile a metà novembre. A Çıralı non c'è una stazione, si chiede in pensione il giorno prima.",
       "board_back": {
         "name": "Stazione degli autobus, in centro",
         "ll": [
@@ -137,6 +155,7 @@
         ]
       },
       "sources": [
+        "https://lycian-way.com/transport/place/cirali-junction/",
         "https://lycian-way.com/transport/route/cirali/fethiye/",
         "https://lycian-way.com/transport/route/kas/ulupinar/",
         "https://lycian-way.com/transport/place/cirali/",
@@ -169,6 +188,15 @@
       "weather": false,
       "cost_eur": 8.8,
       "cost_note": "485 lire, novembre 2026.",
+      "runs": [
+        "05:15",
+        "19:15"
+      ],
+      "runs_back": [
+        "05:45",
+        "19:15"
+      ],
+      "every_min": 45,
       "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
       "text": "Venti autobus al giorno lungo la costa, circa 4 ore. Da Kaş partono tra le 5:15 e le 19:15.",
       "warning": "Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
@@ -180,6 +208,7 @@
         ]
       },
       "sources": [
+        "https://turkeytravelplanner.com/go/med/kas/trans/index.html",
         "https://lycian-way.com/transport/route/kas/antalya-airport/",
         "https://lycian-way.com/transport/route/antalya/kas/",
         "https://kekovaboattour.com/tr/sorular/bati-antalya-otobus/",
@@ -259,6 +288,15 @@
       "weather": false,
       "cost_eur": 9.1,
       "cost_note": "500 lire, novembre 2026.",
+      "runs": [
+        "06:30",
+        "17:45"
+      ],
+      "runs_back": [
+        "08:00",
+        "19:30"
+      ],
+      "every_min": 60,
       "operator": "Batı Antalya Tur, Fethiye Seyahat",
       "text": "L'autobus taglia per le montagne, da Korkuteli, in 3 ore e mezza. Ce ne sono da 20 a 30 al giorno; quelli locali partono dalle 6:30 alle 17:45 e il biglietto si compra dall'autista.",
       "warning": "Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
@@ -333,6 +371,15 @@
       "weather": false,
       "cost_eur": 2.5,
       "cost_note": "140 lire, novembre 2026.",
+      "runs": [
+        "05:15",
+        "19:15"
+      ],
+      "runs_back": [
+        "08:45",
+        "19:40"
+      ],
+      "every_min": 45,
       "operator": "Batı Antalya, Kumluca Seyahat, Kumluca Çiçek Tur",
       "text": "Venti autobus al giorno, meno di un'ora. A Demre si va a Myra e alla chiesa di san Nicola.",
       "warning": "Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
@@ -351,6 +398,8 @@
         ]
       },
       "sources": [
+        "https://kekovaboattour.com/tr/sorular/bati-antalya-otobus/",
+        "https://turkeytravelplanner.com/go/med/kas/trans/index.html",
         "https://lycian-way.com/transport/route/kas/demre/",
         "https://lycian-way.com/transport/route/demre/kas/",
         "https://lycian-way.com/transport/place/kas/"
@@ -381,6 +430,15 @@
       "weather": false,
       "cost_eur": 2.6,
       "cost_note": "145 lire, 2026.",
+      "runs": [
+        "08:00",
+        "20:00"
+      ],
+      "runs_back": [
+        "07:40",
+        "18:00"
+      ],
+      "every_min": 40,
       "operator": "Cooperativa Kaş-Patara",
       "text": "Il minibus passa da Kaputaş, da Kalkan e dal bivio di Patara e arriva a Kınık, il paese accanto a Xanthos.",
       "warning": "Da Kınık l'ultimo minibus per Kaş parte alle 18. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
@@ -399,6 +457,9 @@
         ]
       },
       "sources": [
+        "https://lycian-way.com/transport/place/kalkan/",
+        "https://lycian-way.com/transport/place/kinik/",
+        "https://lycian-way.com/transport/place/kaputas/",
         "https://lycian-way.com/transport/place/kas/",
         "https://lycian-way.com/transport/route/fethiye/antalya/"
       ],
@@ -428,6 +489,15 @@
       "weather": false,
       "cost_eur": 4.5,
       "cost_note": "Circa 250 lire, prezzo detto da viaggiatori, ottobre 2026.",
+      "runs": [
+        "07:15",
+        "21:00"
+      ],
+      "runs_back": [
+        "07:10",
+        "17:50"
+      ],
+      "every_min": 60,
       "text": "Minibus per Karadere, circa 20 corse al giorno. L'autobus per Kaş, che ferma anche a Kınık, parte invece dalla stazione, lì vicino. Si scende a Kınık, accanto a Xanthos.",
       "warning": "Il minibus ferma oltre il ponte, a 300 metri dalla stazione di Kınık. Da lì l'ultimo per Fethiye passa verso le 17:50. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
       "board": {
@@ -438,6 +508,7 @@
         ]
       },
       "sources": [
+        "https://lycian-way.com/transport/place/kinik/",
         "https://lycian-way.com/transport/route/fethiye/antalya/",
         "https://lycian-way.com/transport/route/cirali/fethiye/",
         "https://lycian-way.com/transport/place/fethiye/"
@@ -465,7 +536,7 @@
       "cost_note": "170 lire, 2026.",
       "operator": "Cooperativa Kaş-Patara",
       "text": "Il minibus per Gelemiş e la spiaggia di Patara, lungo la costa. Alcuni restano sulla strada principale: al bivio si cambia senza pagare ancora.",
-      "warning": "Il ritorno parte dalla spiaggia, tra le 12:40 e le 21. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "warning": "Il ritorno parte dalla spiaggia, tra le 12:40 e le 21: tra le 14 e le 16 non ce n'è nessuno. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
       "board": {
         "name": "Stazione degli autobus, in centro",
         "ll": [
@@ -502,10 +573,19 @@
         12
       ],
       "weather": false,
-      "cost_eur": 5,
-      "cost_note": "275 lire fino al capolinea di Karadere, novembre 2026.",
+      "cost_eur": 6.4,
+      "cost_note": "Fino al capolinea di Karadere: 352 lire con il biglietto singolo, 275 con la tessera di Muğla, novembre 2026.",
+      "runs": [
+        "07:15",
+        "21:00"
+      ],
+      "runs_back": [
+        "06:50",
+        "17:30"
+      ],
+      "every_min": 60,
       "operator": "Muttaş 5-15",
-      "text": "Il minibus per Karadere passa da Kınık e dalla zona di Letoon: si chiede all'autista di scendere a Kumluova, a circa un chilometro dalle rovine.",
+      "text": "Il minibus per Karadere passa da Kınık e dalla zona di Letoon: si chiede all'autista di scendere a Kumluova, a circa un chilometro dalle rovine. Le ore del ritorno sono quelle del capolinea: a Kumluova passa qualche minuto dopo.",
       "warning": "Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
       "board": {
         "name": "Fermata in İnönü Bulvarı",
@@ -518,7 +598,7 @@
         "https://lycian-way.com/transport/place/fethiye/",
         "https://lycian-way.com/sections/"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-28"
     },
     {
       "id": "tr-bus-antalya-phaselis",
@@ -596,9 +676,18 @@
       "weather": false,
       "cost_eur": 5,
       "cost_note": "274 lire con il biglietto singolo, 215 con la tessera di Muğla, novembre 2026.",
+      "runs": [
+        "07:30",
+        "20:30"
+      ],
+      "runs_back": [
+        "10:00",
+        "18:45"
+      ],
+      "every_min": 50,
       "operator": "Muttaş 5-13",
       "text": "Il minibus diretto parte dal centro e passa vicino alla stazione degli autobus, ogni mezz'ora o tre quarti d'ora.",
-      "warning": "A novembre l'ultimo ritorno è alle 18:45. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
+      "warning": "A novembre l'ultimo ritorno è alle 18:45, in alta stagione verso le 19:30. Gli orari sono di novembre 2026 e cambiano con la stagione: si controllano alla stazione il giorno prima.",
       "board": {
         "name": "Fermata in İnönü Bulvarı",
         "ll": [

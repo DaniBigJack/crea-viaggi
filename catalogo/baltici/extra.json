@@ -1,0 +1,622 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "In quale lingua si dice «aitäh» per ringraziare?",
+   "o": [
+    "In lituano",
+    "In lettone",
+    "In estone"
+   ],
+   "a": 2,
+   "x": "L'estone somiglia al finlandese, non alle altre due lingue.",
+   "block": null
+  },
+  {
+   "q": "Quali due lingue, tra le tre di questo viaggio, sono parenti strette?",
+   "o": [
+    "Lituano e lettone",
+    "Lettone ed estone",
+    "Lituano ed estone"
+   ],
+   "a": 0,
+   "x": "Sono lingue baltiche. L'estone invece è cugino del finlandese.",
+   "block": null
+  },
+  {
+   "q": "Che cosa era, prima, il campanile di Vilnius?",
+   "o": [
+    "Un faro",
+    "Una torre di difesa",
+    "Un mulino"
+   ],
+   "a": 1,
+   "x": "Faceva parte delle mura del castello. Oggi è alto 57 metri.",
+   "block": "lt-cattedrale"
+  },
+  {
+   "q": "Su che cosa è costruita la cattedrale di Vilnius?",
+   "o": [
+    "Sul posto di un tempio pagano",
+    "Su un'isola",
+    "Su una vecchia prigione"
+   ],
+   "a": 0,
+   "x": "Accanto c'era il castello che difendeva la città.",
+   "block": "lt-cattedrale"
+  },
+  {
+   "q": "Quale bandiera si conserva nella torre di Gediminas?",
+   "o": [
+    "Quella di Napoleone",
+    "Quella che sventolava lì nel gennaio 1991",
+    "Quella della prima squadra di basket"
+   ],
+   "a": 1,
+   "x": "Era il momento in cui la Lituania difendeva la sua libertà.",
+   "block": "lt-gediminas"
+  },
+  {
+   "q": "Quanti cortili ha la vecchia università di Vilnius?",
+   "o": [
+    "Tre",
+    "Tredici",
+    "Trenta"
+   ],
+   "a": 1,
+   "x": "Hanno i nomi di professori e studenti famosi.",
+   "block": "lt-universita"
+  },
+  {
+   "q": "Secondo la leggenda, come voleva portare Sant'Anna a Parigi Napoleone?",
+   "o": [
+    "Su una nave",
+    "Pezzo per pezzo",
+    "Sul palmo della mano"
+   ],
+   "a": 2,
+   "x": "È una delle tante storie su questa chiesa di mattoni.",
+   "block": "lt-sant-anna"
+  },
+  {
+   "q": "In che giorno Užupis si è dichiarata indipendente?",
+   "o": [
+    "Il 1° aprile",
+    "Il 1° maggio",
+    "Il 31 dicembre"
+   ],
+   "a": 0,
+   "x": "Era il 1997, e la data non è un caso.",
+   "block": "lt-uzupis"
+  },
+  {
+   "q": "Che cosa si cerca sotto il ponte di Užupis?",
+   "o": [
+    "Un tesoro",
+    "Una sirena",
+    "Un orologio"
+   ],
+   "a": 1,
+   "x": "C'è la sirena di Užupis, e anche un'altalena.",
+   "block": "lt-uzupis"
+  },
+  {
+   "q": "Quanto sono alte le Tre Croci?",
+   "o": [
+    "Cinque metri",
+    "Dodici metri",
+    "Trenta metri"
+   ],
+   "a": 1,
+   "x": "Sono di cemento bianco, e certe sere cambiano colore.",
+   "block": "lt-tre-croci"
+  },
+  {
+   "q": "Dove sta il castello di Trakai?",
+   "o": [
+    "In cima a un monte",
+    "Su un'isola in un lago",
+    "Dentro una grotta"
+   ],
+   "a": 1,
+   "x": "Il lago si chiama Galvė ed è tra i più profondi della Lituania.",
+   "block": "lt-trakai-castello"
+  },
+  {
+   "q": "Che cosa sono i kibinai?",
+   "o": [
+    "Barche a remi",
+    "Fagottini caldi di carne",
+    "Cappelli di lana"
+   ],
+   "a": 1,
+   "x": "Li fanno i caraimi, un piccolo popolo che vive a Trakai da secoli.",
+   "block": "lt-trakai-castello"
+  },
+  {
+   "q": "In quale anno fu costruita la più vecchia delle case dei Tre Fratelli?",
+   "o": [
+    "Verso il 1490",
+    "Verso il 1690",
+    "Verso il 1890"
+   ],
+   "a": 0,
+   "x": "Era insieme bottega, magazzino e casa: una stanza sola, grande.",
+   "block": "lv-citta-vecchia"
+  },
+  {
+   "q": "Che cosa c'era in cima alla torre del duomo di Riga?",
+   "o": [
+    "Un gallo",
+    "Una stella",
+    "Un drago"
+   ],
+   "a": 0,
+   "x": "Quello vecchio adesso è dentro la chiesa.",
+   "block": "lv-duomo"
+  },
+  {
+   "q": "Quante canne ha l'organo del duomo di Riga?",
+   "o": [
+    "Circa 670",
+    "Più di 6.700",
+    "Più di 67.000"
+   ],
+   "a": 1,
+   "x": "È uno dei più grandi d'Europa.",
+   "block": "lv-duomo"
+  },
+  {
+   "q": "Che cosa rappresentano le tre stelle del monumento alla Libertà?",
+   "o": [
+    "Tre re",
+    "Tre regioni della Lettonia",
+    "I tre Paesi baltici"
+   ],
+   "a": 1,
+   "x": "Kurzeme, Vidzeme e Latgale.",
+   "block": "lv-monumento-liberta"
+  },
+  {
+   "q": "Il figlio dell'architetto di via Elizabetes 10b diventò famoso. Che lavoro faceva?",
+   "o": [
+    "Il regista di film",
+    "Il cuoco",
+    "L'astronauta"
+   ],
+   "a": 0,
+   "x": "Era Sergej Ejzenštejn, uno dei maestri del cinema muto.",
+   "block": "lv-art-nouveau"
+  },
+  {
+   "q": "Quanto è lunga la spiaggia di Jūrmala?",
+   "o": [
+    "Quasi 2 chilometri",
+    "Quasi 25 chilometri",
+    "Quasi 200 chilometri"
+   ],
+   "a": 1,
+   "x": "C'è posto per tutti gli asciugamani della Lettonia.",
+   "block": "lv-jurmala"
+  },
+  {
+   "q": "Quando fu cominciato il castello di Sigulda?",
+   "o": [
+    "Nel 1207",
+    "Nel 1707",
+    "Nel 1907"
+   ],
+   "a": 0,
+   "x": "Lo fecero i cavalieri. Oggi d'estate ci si canta l'opera.",
+   "block": "lv-sigulda"
+  },
+  {
+   "q": "Da dove viene il nome della grotta di Gutmanis?",
+   "o": [
+    "Da «gut Mann», uomo buono",
+    "Da un gigante",
+    "Da una marca di birra"
+   ],
+   "a": 0,
+   "x": "Un guaritore, si racconta, curava la gente con l'acqua della sorgente.",
+   "block": "lv-turaida"
+  },
+  {
+   "q": "Che cosa fanno le due figure sulla fontana di Tartu?",
+   "o": [
+    "Litigano",
+    "Si baciano",
+    "Leggono"
+   ],
+   "a": 1,
+   "x": "Sono gli Studenti che si baciano, il simbolo della città.",
+   "block": "ee-tartu-piazza"
+  },
+  {
+   "q": "Che cosa, si racconta, alzarono in piazza a Tallinn nel 1441?",
+   "o": [
+    "La prima ruota panoramica",
+    "Il primo albero di Natale",
+    "Il primo semaforo"
+   ],
+   "a": 1,
+   "x": "È una storia che la città racconta volentieri, soprattutto a dicembre.",
+   "block": "ee-piazza-municipio"
+  },
+  {
+   "q": "Da quando è aperta la farmacia sulla piazza di Tallinn?",
+   "o": [
+    "Dal 1422",
+    "Dal 1822",
+    "Dal 1922"
+   ],
+   "a": 0,
+   "x": "Per dieci generazioni l'ha tenuta la stessa famiglia, i Burchart.",
+   "block": "ee-piazza-municipio"
+  },
+  {
+   "q": "Quante campane ha la cattedrale Nevskij?",
+   "o": [
+    "Una",
+    "Undici",
+    "Cento"
+   ],
+   "a": 1,
+   "x": "La più grande pesa quindici tonnellate.",
+   "block": "ee-nevskij"
+  },
+  {
+   "q": "Perché fu buttata giù una parte della porta Viru?",
+   "o": [
+    "Per far passare il tram a cavalli",
+    "Per un terremoto",
+    "Per fare un parcheggio"
+   ],
+   "a": 0,
+   "x": "Restarono le due torri tonde.",
+   "block": "ee-porta-viru"
+  },
+  {
+   "q": "Per chi fu cominciato il parco di Kadriorg, nel 1718?",
+   "o": [
+    "Per lo zar Pietro il Grande",
+    "Per la regina Elisabetta",
+    "Per Napoleone"
+   ],
+   "a": 0,
+   "x": "Era la sua casa per l'estate.",
+   "block": "ee-kadriorg-palazzo"
+  },
+  {
+   "q": "Che tipo di nave è il Suur Tõll?",
+   "o": [
+    "Una nave pirata",
+    "Un rompighiaccio",
+    "Un traghetto"
+   ],
+   "a": 1,
+   "x": "Ha più di cento anni, e sta al molo del museo.",
+   "block": "ee-porto-idrovolanti"
+  },
+  {
+   "q": "Che cosa vuol dire, più o meno, «Kiek in de Kök»?",
+   "o": [
+    "Attento al cane",
+    "Sbircia in cucina",
+    "Chiudi la porta"
+   ],
+   "a": 1,
+   "x": "Dalla torre si vedeva dentro le case vicine.",
+   "block": "ee-kiek"
+  },
+  {
+   "q": "Secondo la leggenda estone, che cosa fiorisce solo la notte di mezza estate?",
+   "o": [
+    "La felce",
+    "Il pino",
+    "La patata"
+   ],
+   "a": 0,
+   "x": "Chi trova il fiore diventa ricco e capisce gli animali.",
+   "block": null
+  }
+ ],
+ "facts": [
+  {
+   "block": null,
+   "text": "Nei tre Paesi c'è sempre un'ora in più rispetto all'Italia: qui è mezzogiorno, in Italia sono le undici."
+  },
+  {
+   "block": null,
+   "text": "In giugno a Tallinn il sole tramonta alle 22:40 e sorge alle quattro. In dicembre tramonta alle 15:20."
+  },
+  {
+   "block": null,
+   "text": "Per tornare a casa fortunati, a mezza estate gli estoni girano tre volte intorno al falò, poi altre tre camminando all'indietro."
+  },
+  {
+   "block": "lt-cattedrale",
+   "text": "La cattedrale di Vilnius è stata rifatta tante volte: incendi, guerre, e un terreno che si muove sotto le fondamenta."
+  },
+  {
+   "block": "lt-gediminas",
+   "text": "Nella torre c'è anche l'accendino di un ragazzo morto difendendo la libertà della Lituania, nel gennaio 1991."
+  },
+  {
+   "block": "lt-universita",
+   "text": "In biblioteca c'è una delle due copie conosciute del primo libro stampato in lituano, un catechismo."
+  },
+  {
+   "block": "lt-sant-anna",
+   "text": "In cinque secoli Sant'Anna è rimasta quasi uguale. Il campanile accanto sembra della stessa età, ma è dell'Ottocento."
+  },
+  {
+   "block": "lt-uzupis",
+   "text": "Si racconta che il posto dell'angelo l'abbia scelto il Dalai Lama."
+  },
+  {
+   "block": "lt-tre-croci",
+   "text": "Le croci di oggi sono una copia: le prime erano del 1916, queste sono del 1988."
+  },
+  {
+   "block": "lt-santa-caterina",
+   "text": "Durante gli anni sovietici Santa Caterina era il magazzino di un museo."
+  },
+  {
+   "block": "lt-trakai-castello",
+   "text": "Quando fa molto freddo il lago di Trakai gela e diventa una pista di pattinaggio."
+  },
+  {
+   "block": "lt-trakai-castello",
+   "text": "Per tanto tempo il castello di Trakai è stato una rovina: lo hanno rialzato nel Novecento."
+  },
+  {
+   "block": "lv-citta-vecchia",
+   "text": "Una delle case dei Tre Fratelli porta scritto «Soli Deo Gloria»: gloria solo a Dio."
+  },
+  {
+   "block": "lv-duomo",
+   "text": "Il duomo di Riga ha un pezzo di ogni epoca: romanico, gotico, barocco e perfino Art Nouveau."
+  },
+  {
+   "block": "lv-monumento-liberta",
+   "text": "Il monumento alla Libertà fu pagato tutto con le offerte della gente."
+  },
+  {
+   "block": "lv-art-nouveau",
+   "text": "Quasi un terzo del centro di Riga è Art Nouveau: circa ottocento case."
+  },
+  {
+   "block": "lv-jurmala",
+   "text": "Via Jomas, a Jūrmala, è lunga un chilometro e cento metri, e dal 1987 ci passa solo chi cammina."
+  },
+  {
+   "block": "lv-sigulda",
+   "text": "A Sigulda una funivia attraversa tutta la valle del Gauja, da una riva all'altra."
+  },
+  {
+   "block": "lv-turaida",
+   "text": "La Rosa di Turaida si chiamava Maija. C'è chi, ancora oggi, va a trovare la sua tomba."
+  },
+  {
+   "block": "ee-tartu-piazza",
+   "text": "Sulla piazza di Tartu c'è una casa storta davvero: dentro c'è il museo d'arte."
+  },
+  {
+   "block": "ee-piazza-municipio",
+   "text": "Nella farmacia della piazza si curava la gente quando Cristoforo Colombo non era ancora nato."
+  },
+  {
+   "block": "ee-nevskij",
+   "text": "La campana più grande della cattedrale Nevskij pesa quindici tonnellate: come tre elefanti."
+  },
+  {
+   "block": "ee-belvedere",
+   "text": "Dal belvedere di Patkuli scendono 157 gradini. Contateli."
+  },
+  {
+   "block": "ee-porta-viru",
+   "text": "La porta Viru, un tempo, era così grande che in mezzo ci stava un mulino ad acqua, con le sue mura."
+  },
+  {
+   "block": "ee-mura",
+   "text": "In cima alla torre di Pikk Hermann, a Toompea, sventola la bandiera estone: blu, nera e bianca."
+  },
+  {
+   "block": "ee-kadriorg-palazzo",
+   "text": "Il palazzo dello zar oggi è il solo museo dell'Estonia dedicato all'arte antica d'Europa e di Russia."
+  },
+  {
+   "block": "ee-kadriorg-parco",
+   "text": "Il parco di Kadriorg è grande circa come cento campi da calcio."
+  },
+  {
+   "block": "ee-porto-idrovolanti",
+   "text": "Suur Tõll, il nome del rompighiaccio, è quello di un gigante delle leggende: viveva sull'isola di Saaremaa."
+  },
+  {
+   "block": "ee-kiek",
+   "text": "Il nome Kiek in de Kök non è estone: è basso tedesco, la lingua che si parlava nella Tallinn dei mercanti."
+  }
+ ],
+ "missions": [
+  {
+   "block": "lt-cattedrale",
+   "team": "Ognuno indovina che ore sono prima di guardare l'orologio del campanile. Vince chi sbaglia di meno.",
+   "solo": "Indovina che ore sono prima di guardare l'orologio del campanile."
+  },
+  {
+   "block": "lt-gediminas",
+   "team": "In cima, contate i campanili: uno guarda a destra, uno a sinistra. Poi si fa la somma.",
+   "solo": "In cima, conta quanti campanili vedi."
+  },
+  {
+   "block": "lt-universita",
+   "team": "Trovate insieme la targa con il nome più difficile, e leggetela tutti ad alta voce.",
+   "solo": "Trova il cortile più silenzioso e resta un minuto senza parlare."
+  },
+  {
+   "block": "lt-sant-anna",
+   "team": "Una foto con la chiesa sul palmo della mano, come voleva Napoleone.",
+   "solo": "Fai la foto di Napoleone: la chiesa sul palmo della mano."
+  },
+  {
+   "block": "lt-uzupis",
+   "team": "Leggete la costituzione sul muro, poi scrivete insieme un articolo per la vostra famiglia.",
+   "solo": "Scegli l'articolo della costituzione che ti piace di più e scrivilo qui."
+  },
+  {
+   "block": "lt-tre-croci",
+   "team": "In cima, ognuno trova un posto dove siete già stati e lo indica agli altri.",
+   "solo": "In cima, trova la torre di Gediminas e la cattedrale."
+  },
+  {
+   "block": "lt-trakai-castello",
+   "team": "Sul ponte di legno, camminate tutti in fila allo stesso passo fino al portone.",
+   "solo": "Assaggia un kibinas e scrivi che cosa c'è dentro."
+  },
+  {
+   "block": "lv-citta-vecchia",
+   "team": "Cercate i Tre Fratelli e decidete chi di voi è quale casa.",
+   "solo": "Trova la maschera su una delle case dei Tre Fratelli."
+  },
+  {
+   "block": "lv-duomo",
+   "team": "Chi trova per primo il vecchio gallo della torre sceglie dove si mangia.",
+   "solo": "Trova il vecchio gallo della torre."
+  },
+  {
+   "block": "lv-monumento-liberta",
+   "team": "Una foto con le braccia in alto, come se teneste voi le tre stelle.",
+   "solo": "Conta le figure di pietra finché ce la fai: sono cinquantasei."
+  },
+  {
+   "block": "lv-art-nouveau",
+   "team": "Ognuno sceglie una faccia sui muri e la imita. Gli altri indovinano quale.",
+   "solo": "Trova la faccia più arrabbiata di via Alberta."
+  },
+  {
+   "block": "lv-jurmala",
+   "team": "Tutti con i piedi nel Baltico, anche in inverno: chi resiste di più?",
+   "solo": "Metti i piedi nel Baltico e scrivi com'è l'acqua."
+  },
+  {
+   "block": "lv-sigulda",
+   "team": "Sul palco del castello qualcuno canta una canzone intera.",
+   "solo": "Sali su una torre e cerca il rosso di Turaida tra gli alberi."
+  },
+  {
+   "block": "lv-turaida",
+   "team": "Nella grotta di Gutmanis dite tutti insieme il vostro nome e ascoltate l'eco.",
+   "solo": "Nella grotta di Gutmanis di' il tuo nome e ascolta l'eco."
+  },
+  {
+   "block": "ee-tartu-piazza",
+   "team": "Rifate la statua degli Studenti con un ombrello vero.",
+   "solo": "Trova la casa storta e fotografala dritta."
+  },
+  {
+   "block": "ee-piazza-municipio",
+   "team": "In piazza, un minuto a occhi chiusi: poi ognuno dice un suono che ha sentito.",
+   "solo": "Entra nella farmacia vecchia e trova il rimedio più strano."
+  },
+  {
+   "block": "ee-belvedere",
+   "team": "Contate i gradini della scala di Patkuli: devono essere 157.",
+   "solo": "Trova il punto dove si vedono insieme il mare e una torre."
+  },
+  {
+   "block": "ee-porta-viru",
+   "team": "Una foto di tutti tra le due torri, facendo le guardie.",
+   "solo": "Compra o fotografa il fiore più bello dei banchi."
+  },
+  {
+   "block": "ee-mura",
+   "team": "Scegliete una torre a testa e datele un nome.",
+   "solo": "Conta le torri con il tetto rosso."
+  },
+  {
+   "block": "ee-kadriorg-parco",
+   "team": "Una gara di silenzio sulla panchina davanti allo stagno.",
+   "solo": "Fai il giro dello stagno e conta gli uccelli."
+  },
+  {
+   "block": "ee-kadriorg-palazzo",
+   "team": "Nel salone, inchinatevi allo zar come a corte.",
+   "solo": "Scegli il quadro che porteresti a casa."
+  },
+  {
+   "block": "ee-porto-idrovolanti",
+   "team": "Immaginate chi di voi farebbe il capitano, chi il cuoco e chi la vedetta.",
+   "solo": "Entra in un sottomarino, o almeno guardaci dentro, e trattieni il respiro dieci secondi."
+  },
+  {
+   "block": null,
+   "team": "Imparate grazie in tutte e tre le lingue e usatelo almeno una volta in ogni Paese.",
+   "solo": "Impara grazie in tutte e tre le lingue: ačiū, paldies, aitäh."
+  },
+  {
+   "block": null,
+   "team": "Pane nero a tavola: ognuno gli dà un voto da uno a dieci.",
+   "solo": "Assaggia il pane nero e dagli un voto da uno a dieci."
+  },
+  {
+   "block": null,
+   "team": "In treno, chi vede per primo una cicogna o un cavallo guadagna un punto.",
+   "solo": "In treno, scrivi tre cose che vedi dal finestrino."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto prima del volo, tutti insieme.",
+   "solo": "L'ultima foto prima del volo."
+  }
+ ],
+ "bingo": [
+  {
+   "text": "Un tramonto dopo le dieci di sera",
+   "months": [
+    6,
+    7
+   ]
+  },
+  {
+   "text": "Un pupazzo di neve",
+   "months": [
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "text": "Qualcuno che fa il bagno nel Baltico",
+   "months": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "text": "Foglie gialle per terra in un parco",
+   "months": [
+    9,
+    10
+   ]
+  },
+  "Un gatto alla finestra",
+  "Una bandiera lituana, lettone o estone",
+  "Una porta colorata",
+  "Un campanile con l'orologio",
+  "Pane nero nel piatto",
+  "Un tram che passa",
+  "Una persona con i fiori in mano",
+  "Una torre con il tetto a punta",
+  "Un gabbiano",
+  "Una bicicletta appoggiata al muro",
+  "Una parola con tre accenti",
+  "Qualcuno che suona per strada",
+  "Una strada tutta di pietre",
+  "Un negozio di ambra",
+  "Un pino altissimo",
+  "Una zuppa rosa o rossa"
+ ]
+}
