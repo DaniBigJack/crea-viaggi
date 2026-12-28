@@ -15,6 +15,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Creta | `creta` | 21 | 12 | 6 (6) |
 | Croazia dei laghi | `croazia` | 14 | 5 | 3 (0) |
 | Egitto, la valle del Nilo | `egitto-nilo` | 20 | 2 | 2 (2) |
+| Georgia (branch `claude/georgia`, not online yet) | `georgia` | 20 | 7 | 3 (3) |
 | Giappone, Kyoto e Kansai | `giappone-kansai` | 32 | 11 | 4 (4) |
 | Islanda | `islanda` | 57 | 30 | 7 (2) |
 | Lapponia finlandese | `lapponia-finlandese` | 12 | 19 | 4 (4) |
@@ -71,6 +72,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | What | When |
 |---|---|
 | Vilnius, Riga and Tallinn: summer times of all the trains (works between Tapa and Tartu), Riga-Sigulda trains and Turaida bus, beds in July and August: `stato/baltici.md` | March and May 2027 |
+| Georgia: ready on the branch, waits for Daniele's yes. Open: Svaneti (no source for the temperatures), Stepantsminda (Daniele decides), minibus law, Vardzia, bus hours from Batumi: `stato/georgia.md` | Spring 2027 |
 | Sri Lanka: online since 28 December 2026, with Daniele's yes. Open: Tickets, trains and parks on the official pages (the sites do not open from here), beds, train Nanu Oya to Ella: `stato/sri-lanka.md` | January 2027 |
 | Azores: summer ferry times, dates of the shuttle at Lagoa do Fogo, two places that wait for a photo: `stato/azzorre.md` | March to June 2027 |
 | Slovenia without a car: online since 28 December 2026, with Daniele's yes. Open: hours of the bus from Trieste airport, three places without a photo: `stato/slovenia.md` | prices and dates of 2027 in March and April 2027 |
