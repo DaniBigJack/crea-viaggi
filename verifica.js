@@ -3,11 +3,11 @@
 (function () {
   const L = window.Racconto, A = window.Abbina, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const maiu = s => s[0].toUpperCase() + s.slice(1), cita = s => `«${esc(s)}»`, citate = P => [...new Set(P)].map(cita).join(', '), euro = n => n.toLocaleString('it-IT') + ' €';
-  // s: { frase, x: quello che si è capito, tocchi: le risposte scelte a mano, voglie: i desideri accesi adesso, aperto: la domanda che si sta cambiando, ai: '', 'aspetta', 'no' o 'rete' }. p: quello che presta crea.js { cat, Q, mostra, fine(risposte, chi), meta(id, mese) }
+  // s: { frase, x: quello che si è capito, tocchi: le risposte scelte a mano, voglie: i desideri accesi adesso, aperto: la domanda che si sta cambiando, ai: '', 'aspetta', 'no' o 'rete' }. p: quello che presta crea.js { cat, Q, mostra, fine(risposte, chi), meta(id, mese), pieno(): ha già le sei risposte, adesso(): come si dicono }
   let s = null, p = null, el = null;
 
-  const box = () => !window.RACCONTA ? '' : `<form class="racconta${s?.frase ? ' aperto' : ''}"><label for="rc-t">Racconta il viaggio con parole tue</label><textarea id="rc-t" rows="2" maxlength="${L.LUNGO}" autocomplete="off" enterkeyhint="go" aria-describedby="rc-n" placeholder="Una settimana a maggio in due, mare e paesini, senza guidare tanto">${esc(s?.frase || '')}</textarea>
-    <div class="poi"><button class="btn wide" type="submit">Leggi la frase</button><p class="small mute" id="rc-n">Poi controlli tu che cosa abbiamo capito.${window.PAROLE_AI ? ' Quello che l\'app non capisce da sola lo legge un\'intelligenza artificiale: non scrivere nomi o dati personali.' : ''}</p></div></form><p class="oppure" id="oppure">Oppure rispondi alle sei domande</p>`;
+  const box = solo => !window.RACCONTA ? '' : `<form class="racconta${solo || s?.frase ? ' aperto' : ''}"><label for="rc-t">Racconta il viaggio con parole tue</label><textarea id="rc-t" rows="2" maxlength="${L.LUNGO}" autocomplete="off" enterkeyhint="go" aria-describedby="rc-n" placeholder="Una settimana a maggio in due, mare e paesini, senza guidare tanto">${esc(s?.frase || '')}</textarea>
+    <div class="poi"><button class="btn wide" type="submit">Leggi la frase</button><p class="small mute" id="rc-n">Poi controlli tu che cosa abbiamo capito.${window.PAROLE_AI ? ' Quello che l\'app non capisce da sola lo legge un\'intelligenza artificiale: non scrivere nomi o dati personali.' : ''}</p></div></form>${solo ? '' : '<p class="oppure" id="oppure">Oppure rispondi alle sei domande</p>'}`;
 
   // ——— le risposte, come stanno adesso ———
   const NOMI = { mese: 'Quando', giorni: 'Quanti giorni', budget: 'Budget', clima: 'Clima', selvaggio: 'Selvaggio o comodo', fatica: 'Fatica', persone: 'In quanti', citta: 'Da dove', senza: 'Auto' };
@@ -81,7 +81,7 @@
     el.querySelector('.stato').textContent = STATO[s.ai] || ''; el.querySelector('.stato').hidden = !s.ai;
     el.querySelector('.corpo').innerHTML = `${posti()}${M.length === L.CHIAVI.length && !presa('persone') && !s.x.mete.length && !s.ai ? '<p>Da questa frase non abbiamo ricavato risposte. Puoi darle qui.</p>' : ''}<div class="rcs">${L.CHIAVI.flatMap(k => k === 'budget' && (chiedePersone || presa('persone')) ? ['persone', k] : [k]).map(riga).join('')}${extra('citta')}${extra('senza')}${gusti()}</div>${resto()}
       ${s.x.fuori.length && window.Chiedi ? Chiedi.box('Vuoi proprio quel posto?', 'Scrivi a Daniele dove vorresti andare: le destinazioni nuove si preparano su richiesta.', `Ciao Daniele! Nella tua app non ho trovato il posto che cerco.\n\nMi piacerebbe andare a: ${s.x.fuori.map(f => f.nome).join(', ')}`) : ''}
-      <div class="fine"><button class="btn wide" type="button" data-rc="fine">${M.length ? M.length === 1 ? 'Rispondi a quella che manca' : `Rispondi alle ${M.length} che mancano` : 'Vedi i viaggi'}</button></div>`;
+      <div class="fine"><button class="btn wide" type="button" data-rc="fine">${M.length ? M.length === 1 ? 'Rispondi a quella che manca' : `Rispondi alle ${M.length} che mancano` : 'Vedi i viaggi'}</button></div>${p.pieno() ? `<p class="small mute">${RESTANO} <a href="#proposte">Torna alle proposte</a></p>` : ''}`;
     scrollTo(0, y); if (fuoco) el.querySelector(fuoco)?.focus({ preventScroll: true });
   }
 
@@ -102,9 +102,14 @@
   function leggi(frase) {
     const x = L.capisci(frase, { cat: p.cat, oggi: new Date().toLocaleDateString('sv-SE'), citta: A.CITTA }); s = { frase, x, tocchi: {}, voglie: A.voglie({ voglie: x.altro.flatMap(y => y.voglie || []) }), aperto: '', ai: '' }; chiediAI();
   }
+  // Chi ha già le sei risposte finisce subito fra le proposte, e la prima domanda gli serve a cambiare il mese: il viaggio lo riscrive qui. Le risposte di adesso restano finché, dopo il controllo, non tocca «Vedi i viaggi»
+  const RESTANO = 'Le risposte di adesso restano finché non tocchi «Vedi i viaggi».';
+  function scrivi() {
+    p.mostra(`<p class="su"><a class="btn ghost" href="#proposte">Torna alle proposte</a></p><h2>Racconta un altro viaggio</h2><p class="mute">Prima controlli che cosa abbiamo capito. ${RESTANO}</p>${box(true)}<p class="small mute rc-ora"><b>Adesso cerchi:</b> ${esc(p.adesso())}.</p>`);
+  }
   function apri(ponte) {
-    p = ponte; if (!window.RACCONTA || !s) return location.replace('#1');
-    p.mostra(`<p class="su"><a class="btn ghost" href="#1">Cambia la frase</a></p><h2>Controlla se abbiamo capito</h2><p class="mute rcf">«${esc(s.frase)}»</p><div class="racconto"><p class="nota stato" role="status" hidden></p><div class="corpo"></div></div>`);
+    p = ponte; const da = window.RACCONTA && p.pieno() ? '#racconta' : '#1'; if (!window.RACCONTA || !s) return location.replace(da);
+    p.mostra(`<p class="su"><a class="btn ghost" href="${da}">Cambia la frase</a></p><h2>Controlla se abbiamo capito</h2><p class="mute rcf">«${esc(s.frase)}»</p><div class="racconto"><p class="nota stato" role="status" hidden></p><div class="corpo"></div></div>`);
     el = document.querySelector('#crea .racconto'); disegna();
   }
 
@@ -125,5 +130,5 @@
     } else { s.tocchi[k] = Number(v); s.aperto = ''; disegna(`[data-rc="apri"][data-val="${k}"]`); }
   });
   if (window.RACCONTA_IN_PROVA && !window.TRIP) document.getElementById('ttl').textContent = 'Prova accesa';
-  window.Verifica = { box, apri, usa: ponte => { p = ponte; } };
+  window.Verifica = { box, scrivi, apri, usa: ponte => { p = ponte; } };
 })();

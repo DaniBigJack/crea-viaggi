@@ -254,6 +254,8 @@ const manca = titolo => Chiedi.box(titolo, 'Scrivi a Daniele che viaggio vorrest
   `Ciao Daniele! Nella tua app non ho trovato il viaggio che cerco.\nLe mie risposte: ${[...Q.map(q => q.s(r[q.k])), ...(r.senza ? ['senza auto'] : [])].join(', ')}.${A.voglie(r).length ? `\nMi piace: ${nomiVoglie(r)}.` : ''}\n\nMi piacerebbe andare a: `);
 const nomiVoglie = x => A.voglie(x).map(k => A.VOGLIE[k].toLowerCase()).join(', '), stesse = (a, b) => V.numeri(a) === V.numeri(b) && !a.senza === !b.senza && nomiVoglie(a) === nomiVoglie(b);   // le stesse risposte, con quello che sta accanto
 const TUTTE = '<p class="mete"><b>Sai già dove andare?</b> <a class="btn sec" href="#mete">Tutte le mete</a></p>';
+// Chi ha già le sei risposte non passa più dalla prima domanda, dov'è il riquadro: ci arriva da qui (verifica.js)
+const racconta = () => window.RACCONTA ? '<p class="rc-via"><a class="btn sec" href="#racconta">Racconta con parole tue</a></p>' : '';
 const RICOMINCIA = '<p class="piede"><button class="btn ghost" type="button" data-ricomincia>Ricomincia da capo</button></p>';
 
 // Un cambio detto a parole: "con 2 giorni in meno", "ad aprile, non a luglio"
@@ -276,6 +278,7 @@ const vicino = ({ cambi, o }) => `<article class="prop vicino"><div class="pfoto
     <button class="btn wide" type="button" data-cambi="${esc(JSON.stringify(cambi))}" data-apri="${esc(o.id)}" aria-label="Cambia e guarda: ${esc(o.route.name)}">Cambia e guarda</button></div></article>`;
 // Le risposte che, cambiate da sole, fanno uscire altri viaggi
 const altre = L => L.length ? `<div class="scelte vie altre">${L.map(({ k, v, n }) => `<button type="button" data-cambi="${esc(JSON.stringify({ [k]: v }))}"><b>${esc(maiu(aParole(k, v)))}</b><small>${viaggi(n)}</small></button>`).join('')}</div>` : '';
+let chiPrima = null;   // e in quanti e da dove, se li ha cambiati una frase
 let prima = null;   // le risposte com'erano prima dell'ultimo cambio toccato qui: si possono rimettere
 const annulla = () => prima ? `<p class="small mute annulla">Hai cambiato: ${[...Q.filter(q => prima[q.k] !== r[q.k]).map(q => [q.s(prima[q.k]), q.s(r[q.k])]), ...(!prima.senza === !r.senza ? [] : [['Solo senza auto', 'Anche in auto']]), ...(nomiVoglie(prima) === nomiVoglie(r) ? [] : [[prima, r].map(x => maiu(nomiVoglie(x) || 'nessun desiderio'))])].map(([a, b]) => `<s>${esc(a)}</s> <b>${esc(b)}</b>`).join(', ')}. <button class="btn ghost" type="button" data-prima>Rimetti com'era</button></p>` : '';
 
@@ -285,12 +288,12 @@ function proposte() {
   const P = proponi(), max = R().options_max, visti = P.map(o => o.id), N = P.length < max ? A.quasi(cat, r, mese0(), visti).slice(0, P.length ? max - P.length : max) : [], L = P.length < max ? A.cambi(cat, r, mese0(), [...visti, ...N.map(x => x.o.id)]).filter(x => x.c <= 4) : [];   // oltre è un altro viaggio
   const note = new Set(P.map(conosciuti)), insieme = P.length > 1 && note.size === 1;
   if (P.length) return mostra(`<h2>${P.length === 1 ? 'Un viaggio adatto a te' : P.length + ' viaggi adatti a te'}</h2>
-    <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}${interruttore(P.length)}${gusti(P)}${annulla()}${daParteHTML()}${miei()}
+    <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}${racconta()}${interruttore(P.length)}${gusti(P)}${annulla()}${daParteHTML()}${miei()}
     ${P.length < max ? `<p class="small mute">${P.length === 1 ? 'È il più vicino' : 'Sono i più vicini'} a quello che cerchi.</p>` : ''}<div class="proposte">${P.map((o, i) => scheda(o, !i && punteggio(P[1]) < punteggio(o), !insieme)).join('')}</div>${insieme ? [...note][0] : ''}
     ${N.length ? `<h2 class="vicini">Se cambi qualcosa</h2><div class="proposte">${N.map(vicino).join('')}</div>${altre(L)}` : ''}${TUTTE}${manca('Cerchi un altro posto?')}${RICOMINCIA}`);
   const quanti = N.map(x => Object.keys(x.cambi).length);
   mostra(`<h2>Non abbiamo ancora un viaggio così${r.senza ? ' senza auto' : ''}</h2>
-    <p class="mute">${quanti.every(n => n === 1) ? 'Ma ci siamo quasi: basta cambiare una risposta.' : quanti.includes(1) ? 'Questi sono i più vicini a quello che cerchi.' : 'Questi sono i più vicini: cambiano due risposte o più.'}</p>${interruttore(0)}${gusti(P)}${annulla()}
+    <p class="mute">${quanti.every(n => n === 1) ? 'Ma ci siamo quasi: basta cambiare una risposta.' : quanti.includes(1) ? 'Questi sono i più vicini a quello che cerchi.' : 'Questi sono i più vicini: cambiano due risposte o più.'}</p>${racconta()}${interruttore(0)}${gusti(P)}${annulla()}
     <div class="proposte">${N.map(vicino).join('')}</div>
     <h2 class="vicini">${L.length ? 'Oppure cambia una risposta' : 'Le tue risposte'}</h2>${altre(L)}<p class="small mute">${L.length ? 'Le tue risposte: toccane' : 'Toccane'} una per cambiarla.</p>${riassunto()}
     ${daParteHTML()}${TUTTE}${miei()}${manca('Vuoi proprio questo viaggio?')}${RICOMINCIA}`);
@@ -461,7 +464,7 @@ function apri(codice) {
   if (sue) r = sue;
   if (sue && uno(id)) { if (via) varianti[id] = via; if (cambiate && window.SU_MISURA) misura[id] = { gusti: new Set(), ids: cambiate.split('~'), detto: '' }; if (giorni && window.MODIFICHE) cambi[id] = window.Cambia.nuovo(giorni); }   // una variante, o un cambio, che non va più li toglie viaggio()
   else if (r = mie || {}, !mie || !uno(id)) r = A.risposte(D.routes.find(x => x.id === id), D, R());
-  prima = mie && !stesse(mie, r) ? mie : null; salva();
+  prima = mie && !stesse(mie, r) ? mie : null; chiPrima = null; salva();
   location.replace('#viaggio-' + id);
 }
 // Il link di una proposta, prima che il viaggio esista: porta con sé le risposte, la variante e le tappe cambiate
@@ -647,8 +650,8 @@ box.addEventListener('submit', async e => {
 
 // ——— navigazione ———
 // «Raccontaci il viaggio» (verifica.js): che cosa gli serve di questa pagina. Le risposte cambiano solo in fine(), quando chi scrive le ha controllate; quelle di prima si possono rimettere
-const racconto = { mostra, get cat() { return cat; }, get Q() { return Q; }, meta(id, mese) { quando = mese; location.hash = 'mete-' + id; },
-  fine(nuove, gente) { prima = mancante() < 0 && !stesse(r, nuove) ? r : null; r = nuove; salva(); chi = { ...chi, ...gente }; salvaChi(); posti.proposte = 0; location.hash = 'proposte'; } };
+const racconto = { mostra, get cat() { return cat; }, get Q() { return Q; }, meta(id, mese) { quando = mese; location.hash = 'mete-' + id; }, pieno: () => mancante() < 0, adesso: () => maiu([...Q.map(q => q.s(r[q.k]).toLowerCase()), ...(r.senza ? ['senza auto'] : []), ...(A.voglie(r).length ? [nomiVoglie(r)] : [])].join(', ')),
+  fine(nuove, gente) { prima = mancante() < 0 && !stesse(r, nuove) ? r : null; chiPrima = prima && chi; r = nuove; salva(); chi = { ...chi, ...gente }; salvaChi(); posti.proposte = 0; location.hash = 'proposte'; } };
 function vai() {
   if (vere) { r = vere; vere = null; prova = null; }
   document.querySelector('.toast')?.remove();
@@ -656,6 +659,7 @@ function vai() {
   // Tornando indietro da una scheda l'elenco si ritrova dov'era
   const dov = prefisso => { if (vista === h && (prefisso.test ? prefisso.test(da) : da.startsWith(prefisso))) scrollTo(0, posti[h] || 0); };
   if (h === 'racconto' && window.Verifica) return Verifica.apri(racconto);
+  if (h === 'racconta' && window.Verifica && window.RACCONTA && m < 0) return Verifica.scrivi();
   if (h === 'mete') return mete(), dov('mete-');
   if (h.startsWith('mete-')) return meta(h.slice(5)), dov('scheda-');
   if (h.startsWith('scheda-')) return guarda(h.slice(7));
@@ -693,12 +697,12 @@ document.addEventListener('click', e => {
   else if ('avanti' in b.dataset) rispondi(Number(box.querySelector('input[type=range]').value));
   else if (b.dataset.quando) { const y = scrollY; quando = Number(b.dataset.quando); mete(); scrollTo(0, y); box.querySelector('[data-quando][aria-pressed=true]').focus({ preventScroll: true }); }
   else if (b.dataset.vai) location.hash = b.dataset.vai;
-  else if (b.dataset.cambi) { prima = { ...r }; Object.assign(r, JSON.parse(b.dataset.cambi)); salva(); posti.proposte = 0; if (b.dataset.apri) location.hash = 'viaggio-' + b.dataset.apri; else proposte(); }
+  else if (b.dataset.cambi) { prima = { ...r }; chiPrima = null; Object.assign(r, JSON.parse(b.dataset.cambi)); salva(); posti.proposte = 0; if (b.dataset.apri) location.hash = 'viaggio-' + b.dataset.apri; else proposte(); }
   else if ('date' in b.dataset) { const f = box.querySelector('[data-parti]'), t = f.querySelector('h2'); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.tabIndex = -1; t.focus({ preventScroll: true }); }
   else if ('cambia' in b.dataset) { const t = box.querySelector('#cambia'); t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.focus({ preventScroll: true }); }
   else if ('senza' in b.dataset) { const y = scrollY; if (r.senza) delete r.senza; else r.senza = true; prima = null; salva(); proposte(); scrollTo(0, y); box.querySelector('[data-senza]').focus({ preventScroll: true }); }
   else if (b.dataset.voglia) { const y = scrollY, k = b.dataset.voglia, L = A.voglie(r); r.voglie = L.includes(k) ? L.filter(x => x !== k) : [...L, k]; if (!r.voglie.length) delete r.voglie; prima = null; salva(); proposte(); scrollTo(0, y); box.querySelector(`[data-voglia=${k}]`).focus({ preventScroll: true }); }
-  else if ('prima' in b.dataset) { r = prima; prima = null; salva(); proposte(); }
+  else if ('prima' in b.dataset) { r = prima; prima = null; salva(); if (chiPrima) { chi = chiPrima; chiPrima = null; salvaChi(); } proposte(); }
   else if ('ricomincia' in b.dataset) { r = {}; prima = null; salva(); location.hash = 1; }
   else if ('riprova' in b.dataset) location.reload();
 });

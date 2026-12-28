@@ -535,6 +535,7 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 .mezzo,.totale{display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:700;font-size:15px}.totale small{display:block;font-weight:400;font-size:14px;color:var(--mute)}.totale+.mezzo{margin-top:-4px}.mezzo svg,.totale svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--fjord2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .solo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;margin:6px 0 10px;padding:8px 14px 8px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
 .solo{max-width:420px}.solo b{display:block;font:700 15px Montserrat,sans-serif}.solo small{display:block;color:var(--mute);font-size:13px}
+.rc-via{margin:12px 0}.rc-ora{margin-top:18px}
 .gusti{margin:14px 0 10px}.gusti p{margin:0 0 4px}.gusti small{color:var(--mute);font-size:13px}.gusti #gusti b{display:block;font:700 15px Montserrat,sans-serif}.gusti .chips{gap:6px;padding-bottom:4px}.gusti .chips button{padding:0 14px;font-size:14px}.gusti .nota{margin:8px 0 0}
 .solo i{position:relative;flex:none;width:48px;height:28px;border:2px solid var(--mute);border-radius:14px;transition:background-color .2s,border-color .2s}
 .solo i::before{content:"";position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:var(--mute);transition:transform .2s,background-color .2s}
