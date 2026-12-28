@@ -6,14 +6,14 @@ Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`
 
 **25 places with photo, 12 drafts, 10 rides, 3 routes by train and bus without a car, map, driving times, 20 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (25 chapters), games.** Ids: places and rides `lt-`, `lv-`, `ee-`, routes `bal-`; the flight test is `node strumenti/prova-voli.js '^(lt|lv|ee|bal)'`.
 
-**Why:** long trips without a car on a low budget were the biggest gap. On all 29,700 answers, before (main 8a5673c) and after:
+**Why:** long trips without a car on a low budget were the biggest gap. On all 29,700 answers, before (main d1f1420, Slovenia included) and after:
 
 | | empty | fewer than three proposals |
 |---|---|---|
-| all answers | 28 to 18 | 1,551 to 1,410 |
-| without a car | 101 to 80 | 5,667 to 5,083 |
+| all answers | 28 to 18 | 1,529 to 1,391 |
+| without a car | 98 to 78 | 5,485 to 4,899 |
 
-The three routes are among the proposals in 3,074 answers and first in 641 (without a car: 4,282 and 819).
+The three routes are among the proposals in 3,023 answers and first in 641 (without a car: 4,151 and 810).
 
 | Route | Days | Airports | Nights | Months | Effort, wildness | Two people, euros a day each |
 |---|---|---|---|---|---|---|
