@@ -220,6 +220,72 @@
    "a": 1,
    "x": "Decide lui quando si brinda e a che cosa: alla pace, agli amici, a chi non c'è più.",
    "block": null
+  },
+  {
+   "q": "Che cosa vuol dire la parola greca da cui viene il nome Batumi?",
+   "o": [
+    "Profondo",
+    "Lontano",
+    "Caldo"
+   ],
+   "a": 0,
+   "x": "Era un porto con l'acqua profonda, buono per le navi.",
+   "block": "ge-batumi-spiaggia"
+  },
+  {
+   "q": "Che cosa fanno le statue di Ali e Nino ogni sera?",
+   "o": [
+    "Cantano",
+    "Si muovono e si attraversano",
+    "Si spengono"
+   ],
+   "a": 1,
+   "x": "Si avvicinano piano, diventano una cosa sola e poi si allontanano.",
+   "block": "ge-batumi-lungomare"
+  },
+  {
+   "q": "Che cosa c'è scritto intorno alla torre più strana del lungomare?",
+   "o": [
+    "Le 33 lettere georgiane",
+    "I nomi dei marinai",
+    "Una ricetta"
+   ],
+   "a": 0,
+   "x": "È alta 130 metri e gira come una spirale.",
+   "block": "ge-batumi-lungomare"
+  },
+  {
+   "q": "Che cosa tiene in mano Medea, in piazza Europa?",
+   "o": [
+    "Un'àncora",
+    "Un ombrello",
+    "Il vello d'oro"
+   ],
+   "a": 2,
+   "x": "La statua è del 2007, e il vello è coperto d'oro vero.",
+   "block": "ge-batumi-vecchia"
+  },
+  {
+   "q": "Che cosa si vede uscire da una galleria, guardando in basso dal giardino botanico?",
+   "o": [
+    "Un fiume",
+    "Il treno",
+    "Una nave"
+   ],
+   "a": 1,
+   "x": "I binari per Batumi corrono proprio in riva al mare.",
+   "block": "ge-batumi-giardino"
+  },
+  {
+   "q": "Perché la funivia di Batumi si chiama Argo?",
+   "o": [
+    "Come la nave di Giasone",
+    "Come il cane del sindaco",
+    "Come un vino bianco"
+   ],
+   "a": 0,
+   "x": "Giasone arrivò su questa costa con l'Argo, a cercare il vello d'oro.",
+   "block": "ge-batumi-argo"
   }
  ],
  "facts": [
@@ -278,6 +344,22 @@
   {
    "block": "ge-bagrati",
    "text": "Un'iscrizione dice che Bagrati era finita nel 1003."
+  },
+  {
+   "block": "ge-batumi-spiaggia",
+   "text": "Il khachapuri di queste parti ha la forma di una barca, con un uovo al centro. Dicono che lo inventarono i marinai: il tuorlo è il sole che scende sul mare."
+  },
+  {
+   "block": "ge-batumi-lungomare",
+   "text": "Il faro di Batumi è del 1882 ed è alto 21 metri. Lo costruì una ditta di Parigi."
+  },
+  {
+   "block": "ge-batumi-vecchia",
+   "text": "Dal 1878 al 1886 Batumi fu un porto franco: si comprava e si vendeva senza pagare tasse."
+  },
+  {
+   "block": "ge-batumi-argo",
+   "text": "La funivia Argo corre per 2.586 metri, dal porto fino al monte Anuria."
   }
  ],
  "missions": [
@@ -378,6 +460,30 @@
    "team": "Chiedete a un tassista qual è il suo khachapuri preferito, e andate a cercarlo."
   },
   {
+   "block": "ge-batumi-spiaggia",
+   "team": "Gara di sassi sull'acqua: vince chi fa più salti."
+  },
+  {
+   "block": "ge-batumi-lungomare",
+   "team": "Guardate Ali e Nino incontrarsi, e rifate la scena in due."
+  },
+  {
+   "block": "ge-batumi-lungomare",
+   "solo": "Trova la prima lettera del tuo nome sulla torre dell'alfabeto."
+  },
+  {
+   "block": "ge-batumi-vecchia",
+   "team": "Ognuno indica un palazzo e dice: vecchio o nuovo? Poi cercate la risposta."
+  },
+  {
+   "block": "ge-batumi-giardino",
+   "solo": "Aspetta un treno e fotografalo mentre esce dalla galleria."
+  },
+  {
+   "block": "ge-batumi-argo",
+   "team": "Trovate dall'alto il tetto della vostra casa di questa settimana."
+  },
+  {
    "block": null,
    "team": "L'ultima foto prima del volo, con qualcosa di georgiano in mano."
   }
@@ -405,6 +511,12 @@
    "text": "Un animale d'oro",
    "blocks": [
     "ge-fontana-colchide"
+   ]
+  },
+  {
+   "text": "Un delfino, vero o di mosaico",
+   "blocks": [
+    "ge-batumi-lungomare"
    ]
   },
   "Un balcone di legno intagliato",

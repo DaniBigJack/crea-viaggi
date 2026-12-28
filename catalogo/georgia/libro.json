@@ -69,6 +69,26 @@
   "bagrati": [
    "gechiesa",
    2
+  ],
+  "batumi-spiaggia": [
+   "gemare",
+   0
+  ],
+  "batumi-lungomare": [
+   "gefaro",
+   0
+  ],
+  "batumi-vecchia": [
+   "gepalazzo",
+   0
+  ],
+  "batumi-giardino": [
+   "gecosta",
+   0
+  ],
+  "batumi-argo": [
+   "gefunivia",
+   0
   ]
  },
  "chapters": {
@@ -160,6 +180,36 @@
    "t": "La chiesa senza tetto",
    "s": "Re Bagrat unì la Georgia e volle una cattedrale alla sua altezza. La finirono nel 1003. Nel 1691 un'esplosione fece cadere la cupola, e per quasi tre secoli dentro ci ha piovuto. Oggi il tetto c'è, ed è nuovo. C'è chi lo ama e chi scuote la testa.",
    "f": "Da quando è stata rifatta non è più patrimonio dell'umanità.",
+   "checked": true
+  },
+  "batumi-spiaggia": {
+   "t": "Posti in prima fila",
+   "s": "Batumi viene da una parola greca, bathus: profondo. I marinai cercavano un porto dove le navi potessero entrare, e qui l'acqua era abbastanza. Oggi le navi stanno più in là, e la sera la spiaggia si riempie. Nessuno parla molto. Si aspetta che il sole tocchi il mare.",
+   "f": "I sassi piatti sono i più contesi.",
+   "checked": true
+  },
+  "batumi-lungomare": {
+   "t": "Due che si attraversano",
+   "s": "Ali era dell'Azerbaigian, Nino era georgiana, e la loro storia è in un libro del 1937. Qui sono due statue di ferro alte otto metri. Ogni sera cominciano a muoversi, si avvicinano piano, diventano una cosa sola. Poi continuano, ognuno dalla sua parte.",
+   "f": "Dopo dieci minuti ci riprovano.",
+   "checked": true
+  },
+  "batumi-vecchia": {
+   "t": "Medea in piazza",
+   "s": "Medea era la figlia del re della Colchide, e aiutò Giasone a portare via il vello d'oro. Dal 2007 è di nuovo a casa, in cima a un piedistallo, con il vello in mano. Intorno, palazzi vecchi e palazzi nuovi che si vestono da vecchi. Lei non dice quali sono quali.",
+   "f": "Il vello è coperto d'oro vero.",
+   "checked": true
+  },
+  "batumi-giardino": {
+   "t": "Un giro del mondo a piedi",
+   "s": "Andrei Krasnov era un botanico, e aveva un'idea: mettere mezzo mondo su una sola collina. Il giardino aprì nel 1912, e da allora si passa dal Messico all'Himalaya in pochi minuti, all'ombra. Sotto, il Mar Nero arriva fin sotto gli alberi.",
+   "f": "E ogni tanto un treno esce dalla montagna.",
+   "checked": true
+  },
+  "batumi-argo": {
+   "t": "La nave che sale",
+   "s": "Argo era la nave di Giasone: arrivò dalla Grecia fino a questa costa, a cercare il vello d'oro. Oggi Argo parte dal porto e va in montagna, appesa a un cavo. In cima c'è un edificio fatto come una nave, e la vista che i marinai non hanno mai avuto.",
+   "f": "Nessun drago all'arrivo. Solo caffè.",
    "checked": true
   }
  }

@@ -120,6 +120,46 @@
    "url": "https://unsplash.com/photos/IHHeMLvrNeM",
    "w": 1024,
    "h": 1536
+  },
+  "batumi-spiaggia": {
+   "author": "Sadra Hakim",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/B1rwU8-bMp0",
+   "w": 1024,
+   "h": 683
+  },
+  "batumi-lungomare": {
+   "author": "Aleksandr Galichkin",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/jFdBhbF66wc",
+   "w": 1024,
+   "h": 576
+  },
+  "batumi-vecchia": {
+   "author": "Valeria Klys",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/z_SdkVYFAUs",
+   "w": 1024,
+   "h": 1544
+  },
+  "batumi-giardino": {
+   "author": "Nick Night",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/_R-WlYFb-gA",
+   "w": 1024,
+   "h": 576
+  },
+  "batumi-argo": {
+   "author": "Collab Media",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/_PMgs655IK0",
+   "w": 1024,
+   "h": 683
   }
  }
 }

@@ -28,7 +28,8 @@
   "giardino": "Giardini",
   "villaggio": "Paesi",
   "panorama": "Dall'alto",
-  "natura": "Natura"
+  "natura": "Natura",
+  "spiaggia": "Mare e spiagge"
  },
  "counters": [
   [
@@ -58,11 +59,12 @@
    ]
   ],
   [
-   "tappe nel verde e dall'alto",
+   "tappe nel verde, al mare e dall'alto",
    [
     "giardino",
     "natura",
-    "panorama"
+    "panorama",
+    "spiaggia"
    ]
   ]
  ],
@@ -277,6 +279,30 @@
     "sources": [
      "https://wander-lush.org/where-to-stay-in-kutaisi-hotels/",
      "https://en.wikivoyage.org/wiki/Kutaisi"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "batumi",
+   "name": "Batumi",
+   "ll": [
+    41.6505,
+    41.6425
+   ],
+   "sleep": {
+    "area": "Tra la città vecchia e il parco 6 Maggio",
+    "why": "Il lungomare, la spiaggia, la piazza e i caffè sono a piedi. Dietro il parco è più tranquillo; davanti al mare si paga di più.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Batumi Old Town, Georgia",
+    "sources": [
+     "https://wander-lush.org/things-to-do-in-batumi-georgia/",
+     "https://georgia.travel/old-batumi"
     ],
     "checked_at": "2026-12-28"
    }
@@ -553,6 +579,36 @@
    "blocks": [
     "ge-fontana-colchide"
    ]
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Batumi è la città più piovosa del Caucaso: un ombrello serve sempre. L'inverno però è mite: a Kobuleti, sulla stessa costa, di giorno si va da 11 gradi a gennaio a 28 ad agosto. Nella scheda del viaggio ci sono le temperature di Kutaisi. D'estate il mare arriva a 27-28 gradi, a ottobre a 21.",
+   "blocks": [
+    "ge-batumi-spiaggia"
+   ]
+  },
+  {
+   "months": [
+    7,
+    8
+   ],
+   "text": "In luglio e agosto Batumi è piena: il treno si prenota venti giorni prima, e il letto anche prima. A settembre c'è la stagione di velluto, come la chiamano qui: mare ancora caldo e meno gente.",
+   "blocks": [
+    "ge-batumi-spiaggia"
+   ]
   }
  ],
  "packing": [
@@ -584,11 +640,12 @@
   [
    "costume",
    "Costume, ciabatte e asciugamano leggero",
-   "Per i bagni di zolfo e le vasche nel bosco",
+   "Per i bagni caldi, e per la spiaggia di Batumi, che è di sassi",
    {
     "blocks": [
      "ge-abanotubani",
-     "ge-borjomi-parco"
+     "ge-borjomi-parco",
+     "ge-batumi-spiaggia"
     ]
    }
   ],

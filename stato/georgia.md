@@ -53,3 +53,12 @@ Simulation with invented trips of this shape: fewer than three from 1,287 to abo
 - **Feste del 28 agosto e 23 novembre**: nessuna pagina leggibile le conferma (officeholidays, timeanddate non raggiungibili): non scritte.
 - **Aggiunto `ge-ovest`**, 7 giorni da Kutaisi: Borjomi e Vardzia, tutto l'anno, sforzo 1. Clima di Borjomi 1991-2020 (en.wikipedia, dati WMO). Con i due viaggi le risposte con meno di tre proposte scendono da 1.287 a 1.066 (senza auto da 4.440 a 3.911), le vuote da 17 a 16 (senza auto da 67 a 65).
 - **Controllato nell'app** a 390, 320 e 1440 px, chiaro e scuro: niente esce dai bordi, nessun errore. La mappa e' stata ridisegnata piu' larga: a sud si vedeva una striscia di mare che non c'e'.
+
+## 28 dicembre, 23:10 UTC — terzo viaggio: il Mar Nero
+- **power.larc.nasa.gov: non usato.** robots.txt chiude `/api/` a tutti e il sito intero ai lettori automatici di Anthropic. **Svaneti resta fuori**: manca una fonte vera per le temperature di Mestia (massime e minime, dodici mesi). Il resto e' pronto.
+- **Aggiunto `ge-mare`**, 10 giorni, arrivo TBS e ritorno KUT: tre notti a Tbilisi, quattro a Batumi, due a Kutaisi. Tutto l'anno, sforzo 1, selvaggio 1 (e' una citta'). Treno veloce Tbilisi - Batumi, pullman grande Batumi - Kutaisi. Biglietti circa 88 euro a testa in tutto.
+- **Il clima di Batumi su en.wikipedia non torna**: massime e medie di luglio non stanno insieme alle minime, e a gennaio da' 6,6 gradi contro i 10,8 di Kobuleti (1991-2020), 30 km piu' su. Non usato. Il viaggio usa Kutaisi 1991-2020, dove si dorme due notti; Kobuleti e' scritto nelle informazioni pratiche.
+- **Foto controllate una per una.** Il palazzo a rombi e' in piazza Europa (uguale alla foto di wander-lush). La vista dall'alto e' presa dal monte della funivia Argo: ruota, torre dell'alfabeto e porto sono allineati come dalle coordinate di georgia.travel, non come dalla chiesa della Trinita'. Gonio resta bozza: manca la foto.
+- La spiaggia ha come posizione il punto di mezzo tra il parco dei Miracoli e le fontane danzanti (coordinate di georgia.travel).
+- **Da verificare:** gli orari del pullman da Batumi (la guida dice solo "tre al giorno"); le ore dei treni (circa le 8 e le 17).
+- **Misura vera:** meno di tre proposte 1.287 -> 944, senza auto 4.440 -> 3.484; vuote 17 -> 16, senza auto 67 -> 65.

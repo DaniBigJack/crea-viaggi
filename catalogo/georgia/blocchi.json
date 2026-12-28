@@ -699,6 +699,240 @@
     "https://en.wikipedia.org/wiki/Bagrati_Cathedral"
    ],
    "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-batumi-spiaggia",
+   "destination": "georgia",
+   "base": "batumi",
+   "name": "Il tramonto sulla spiaggia di Batumi",
+   "category": "spiaggia",
+   "ll": [
+    41.6488,
+    41.6266
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Una spiaggia di sassi lunga sette chilometri, davanti al Mar Nero, che guarda a ovest: il sole scende dritto nell'acqua e la gente si ferma a guardarlo. D'estate ci sono ombrelloni, bar e tanta gente. Negli altri mesi restano il rumore dei sassi e chi passeggia. L'ora del tramonto è scritta in alto, nella pagina del giorno.",
+   "car_free": true,
+   "cost_note": "La spiaggia è gratis; lettini e bar si pagano.",
+   "warning": "Sono sassi, non sabbia: servono ciabatte con la suola spessa.",
+   "open": "any",
+   "art": "gemare",
+   "photo": "batumi-spiaggia",
+   "chapter": "batumi-spiaggia",
+   "level": "researched",
+   "sources": [
+    "https://georgia.travel/guide-to-batumi-beach",
+    "https://wander-lush.org/things-to-do-in-batumi-georgia/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-batumi-lungomare",
+   "destination": "georgia",
+   "base": "batumi",
+   "name": "Il lungomare e il parco dei Miracoli",
+   "category": "citta",
+   "ll": [
+    41.6562872,
+    41.6398962
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Un parco tra la città e il mare, nato nel 1884: palme, panchine e una lunga pista per le bici. In fondo, vicino al porto, ci sono il faro del 1882, la ruota panoramica e una torre con le 33 lettere georgiane. La sera, dalle 19, due statue di ferro, Ali e Nino, si vengono incontro, si attraversano e si allontanano.",
+   "car_free": true,
+   "cost_note": "Gratis. Una bici costa 5-8 lari l'ora (guida letta il 28 dicembre 2026).",
+   "open": "any",
+   "art": "gefaro",
+   "photo": "batumi-lungomare",
+   "chapter": "batumi-lungomare",
+   "level": "researched",
+   "sources": [
+    "https://wander-lush.org/things-to-do-in-batumi-georgia/",
+    "https://georgia.travel/family-attractions/batumis-miracle-park",
+    "https://georgia.travel/the-legend-of-ali-and-nino",
+    "https://georgia.travel/alphabetic-tower",
+    "https://georgia.travel/batumi-lighthouse"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-batumi-vecchia",
+   "destination": "georgia",
+   "base": "batumi",
+   "name": "La vecchia Batumi e piazza Europa",
+   "category": "citta",
+   "ll": [
+    41.6510391,
+    41.6360588
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Strade dritte, balconi di ferro e facciate chiare di fine Ottocento, quando dal porto le merci passavano senza tasse. In piazza Europa vecchio e nuovo si confondono, e Medea tiene in alto il vello d'oro. A pochi minuti c'è la Piazza, che fa finta di essere in Italia, con un grande mosaico di marmo.",
+   "car_free": true,
+   "cost_note": "Gratis.",
+   "open": "any",
+   "art": "gepalazzo",
+   "photo": "batumi-vecchia",
+   "chapter": "batumi-vecchia",
+   "level": "researched",
+   "sources": [
+    "https://wander-lush.org/things-to-do-in-batumi-georgia/",
+    "https://georgia.travel/old-batumi",
+    "https://georgia.travel/family-attractions/batumi-europe-square",
+    "https://georgia.travel/family-attractions/batumi-piazza"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-batumi-giardino",
+   "destination": "georgia",
+   "base": "batumi",
+   "name": "Il giardino botanico sul mare",
+   "category": "giardino",
+   "ll": [
+    41.6944442,
+    41.7074952
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 3,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 7.2,
+   "optional": false,
+   "weather": false,
+   "text": "Un chilometro di costa coperto di alberi di mezzo mondo, nato nel 1912 a nove chilometri dalla città. Un sentiero asfaltato di quasi tre chilometri lo attraversa: palme, magnolie, cipressi e, sotto, il Mar Nero. In basso si vedono i treni uscire da una galleria, proprio in riva al mare.",
+   "car_free": true,
+   "cost_note": "20 lari (guida letta il 28 dicembre 2026). Ci si va con l'autobus 10, 70 tetri, o in taxi, circa 15 lari.",
+   "warning": "Alcuni tratti sono in salita. Chi vuole prende l'auto elettrica all'ingresso: 10 lari a tratta. Chiude alle 17:30.",
+   "open": [
+    "09:00",
+    "14:30"
+   ],
+   "art": "gecosta",
+   "photo": "batumi-giardino",
+   "chapter": "batumi-giardino",
+   "level": "researched",
+   "sources": [
+    "https://wander-lush.org/batumi-botanical-garden/",
+    "https://georgia.travel/batumi-botanical-garden",
+    "https://wander-lush.org/tbilisi-to-batumi-train-bus/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-batumi-argo",
+   "destination": "georgia",
+   "base": "batumi",
+   "name": "Batumi dall'alto, con la funivia Argo",
+   "category": "panorama",
+   "ll": [
+    41.6256557,
+    41.656372
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 10.8,
+   "optional": false,
+   "weather": false,
+   "text": "La cabina parte dal porto, passa sopra i tetti e in un quarto d'ora arriva al monte Anuria, due chilometri e mezzo più in là. Lassù ci sono una terrazza e un caffè, e tutta Batumi in fondo: i grattacieli strani, il porto, il mare. La funivia ha il nome della nave di Giasone.",
+   "car_free": true,
+   "cost_note": "30 lari andata e ritorno (guida letta il 28 dicembre 2026).",
+   "open": [
+    "11:00",
+    "18:30"
+   ],
+   "art": "gefunivia",
+   "photo": "batumi-argo",
+   "chapter": "batumi-argo",
+   "level": "researched",
+   "sources": [
+    "https://georgia.travel/family-attractions/sabagiro-gza-argo",
+    "https://wander-lush.org/things-to-do-in-batumi-georgia/"
+   ],
+   "checked_at": "2026-12-28"
   }
  ]
 }

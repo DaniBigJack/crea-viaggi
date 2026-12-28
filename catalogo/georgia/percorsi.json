@@ -185,6 +185,224 @@
    ]
   },
   {
+   "id": "ge-mare",
+   "name": "In treno fino al Mar Nero",
+   "text": "Dieci giorni da una parte all'altra del Paese, senza guidare: Tbilisi con i suoi bagni caldi, poi il treno che finisce in riva al mare. Quattro notti a Batumi, tra palme, spiaggia e un giardino sulla costa. Alla fine Kutaisi, la città del vello d'oro.",
+   "photo": "batumi-spiaggia",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "vehicle": "public",
+   "airport": "TBS",
+   "airport_out": "KUT",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese: a Batumi in luglio e agosto si può spendere di più. I taxi sono contati per due persone.",
+   "climate": {
+    "base": "kutaisi",
+    "tmax_c": [
+     9.7,
+     10.9,
+     14.7,
+     19.9,
+     24.5,
+     27.6,
+     29.4,
+     30.2,
+     27.0,
+     22.3,
+     16.0,
+     11.6
+    ],
+    "tmin_c": [
+     3.7,
+     3.6,
+     6.2,
+     9.7,
+     14.0,
+     17.8,
+     20.5,
+     20.7,
+     17.6,
+     13.8,
+     8.8,
+     5.5
+    ],
+    "years": "1991–2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kutaisi"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "early_visits": [
+    "ge-ponte-pace"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Tbilisi",
+     "art": "arrivo",
+     "base": "tbilisi",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "ge-taxi-aeroporto-tbilisi",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi atterra di notte va dritto a letto: la mattina dopo si comincia tardi. All'aeroporto si prelevano solo pochi lari."
+    },
+    {
+     "title": "La Madre Georgia e i bagni caldi",
+     "art": "gecitta",
+     "base": "tbilisi",
+     "stops": [
+      {
+       "block": "ge-narikala",
+       "at": "11:00"
+      },
+      {
+       "block": "ge-abanotubani",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "Con il vento la funivia si ferma: si sale in taxi o a piedi. Chi non ama l'acqua calda cammina sopra le cupole dei bagni, fino alla cascatella."
+    },
+    {
+     "title": "Mtskheta, l'antica capitale",
+     "art": "gechiesa",
+     "base": "tbilisi",
+     "stops": [
+      {
+       "link": "ge-taxi-mtskheta",
+       "at": "10:00"
+      },
+      {
+       "block": "ge-mtskheta",
+       "at": "10:45"
+      },
+      {
+       "link": "ge-taxi-mtskheta",
+       "at": "14:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Le chiese sono al coperto: con la pioggia si va lo stesso. La sera si prepara la valigia, perché il treno parte presto."
+    },
+    {
+     "title": "Il treno che arriva al mare",
+     "art": "getreno",
+     "base": "batumi",
+     "stops": [
+      {
+       "link": "ge-treno-tbilisi-batumi",
+       "at": "08:00"
+      },
+      {
+       "block": "ge-batumi-spiaggia"
+      }
+     ],
+     "plan_b": "Se i posti in treno sono finiti si prende un pullman grande: sei o sette ore, e d'inverno il tramonto si guarda il giorno dopo."
+    },
+    {
+     "title": "La vecchia Batumi e il lungomare",
+     "art": "gepalazzo",
+     "base": "batumi",
+     "stops": [
+      {
+       "block": "ge-batumi-vecchia",
+       "at": "11:00"
+      },
+      {
+       "block": "ge-batumi-lungomare",
+       "at": "17:00"
+      }
+     ],
+     "plan_b": "Qui piove spesso: con l'acqua si va al museo archeologico, chiuso il lunedì, o in uno dei caffè della città vecchia. Il lungomare aspetta."
+    },
+    {
+     "title": "Un giardino sopra il mare",
+     "art": "gecosta",
+     "base": "batumi",
+     "stops": [
+      {
+       "block": "ge-batumi-giardino",
+       "at": "10:30"
+      }
+     ],
+     "plan_b": "Se piove forte si scambia con il giorno dopo. Sulla strada del ritorno c'è il mercato del pesce: si sceglie e lo cucinano subito."
+    },
+    {
+     "title": "Batumi dall'alto",
+     "art": "gefunivia",
+     "base": "batumi",
+     "stops": [
+      {
+       "block": "ge-batumi-argo",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Con le nuvole basse dalla cima non si vede niente: si aspetta, o si va in spiaggia. La mattina è libera per un bagno o per dormire."
+    },
+    {
+     "title": "Verso Kutaisi, nel regno del vello d'oro",
+     "art": "gefontana",
+     "base": "kutaisi",
+     "stops": [
+      {
+       "link": "ge-pullman-batumi-kutaisi"
+      },
+      {
+       "block": "ge-fontana-colchide",
+       "at": "17:00"
+      }
+     ],
+     "plan_b": "Se l'ora del pullman non va bene si prende un'auto con autista, da 180 lari. La fontana si guarda anche la sera, quando è accesa."
+    },
+    {
+     "title": "Bagrati e il ponte sul Rioni",
+     "art": "gechiesa",
+     "base": "kutaisi",
+     "stops": [
+      {
+       "block": "ge-bagrati",
+       "at": "10:30"
+      },
+      {
+       "block": "ge-ponte-bianco",
+       "at": "16:00"
+      }
+     ],
+     "plan_b": "Con l'ombrello si va lo stesso, e il mercato verde è al coperto: spezie, noci e churchkhela da portare a casa."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "ge-taxi-aeroporto-kutaisi",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "L'aeroporto è a venti minuti: con un volo all'alba l'auto si prenota la sera prima."
+    }
+   ]
+  },
+  {
    "id": "ge-lento",
    "name": "Tbilisi, vigne e acque di Borjomi",
    "text": "Due settimane senza fretta: la città vecchia e i bagni caldi di Tbilisi, un paese sul balcone tra le vigne, i boschi di Borjomi, castelli e grotte, poi Kutaisi e il suo mito. Si dorme più notti nello stesso letto, nessuno guida e si torna con il treno.",

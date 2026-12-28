@@ -236,6 +236,46 @@
     "https://georgia.travel/borjomi-sulfur-pools"
    ],
    "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ge-gonio",
+   "destination": "georgia",
+   "base": "batumi",
+   "name": "La fortezza romana di Gonio",
+   "category": "castello",
+   "ll": [
+    41.5732911,
+    41.5725222
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 1.8,
+   "optional": false,
+   "weather": false,
+   "text": "Mura romane quasi intere, vicino al mare, a dodici chilometri da Batumi. Dentro ci sono resti romani, bizantini e ottomani.",
+   "cost_note": "5 lari, aperta tutti i giorni fino alle 18. Ci si va con l'autobus 16. Manca una foto con licenza libera.",
+   "level": "researched",
+   "sources": [
+    "https://georgia.travel/gonio-apsaros-fortress",
+    "https://wander-lush.org/things-to-do-in-batumi-georgia/",
+    "https://wander-lush.org/best-day-trips-from-batumi-georgia/"
+   ],
+   "checked_at": "2026-12-28"
   }
  ]
 }
