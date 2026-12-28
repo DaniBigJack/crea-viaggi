@@ -6,7 +6,7 @@
    "destination": "georgia",
    "base": "tbilisi",
    "name": "Tbilisi dall'alto: la funivia e la Madre Georgia",
-   "category": "citta",
+   "category": "panorama",
    "ll": [
     41.6881,
     44.8047
@@ -55,7 +55,7 @@
    "destination": "georgia",
    "base": "tbilisi",
    "name": "I bagni di zolfo di Abanotubani",
-   "category": "acqua",
+   "category": "terme",
    "ll": [
     41.6881,
     44.8109
@@ -102,7 +102,7 @@
    "destination": "georgia",
    "base": "tbilisi",
    "name": "Il giardino botanico sotto la fortezza",
-   "category": "acqua",
+   "category": "giardino",
    "ll": [
     41.6856,
     44.8029
@@ -193,7 +193,7 @@
    "destination": "georgia",
    "base": "tbilisi",
    "name": "Mtskheta, l'antica capitale",
-   "category": "chiese",
+   "category": "chiesa",
    "ll": [
     41.8419,
     44.7211
@@ -242,7 +242,7 @@
    "destination": "georgia",
    "base": "sighnaghi",
    "name": "Sighnaghi, il paese sul balcone",
-   "category": "paesi",
+   "category": "villaggio",
    "ll": [
     41.6186,
     45.9217
@@ -287,7 +287,7 @@
    "destination": "georgia",
    "base": "sighnaghi",
    "name": "Le mura e le torri di Sighnaghi",
-   "category": "castelli",
+   "category": "castello",
    "ll": [
     41.6235,
     45.9241
@@ -332,7 +332,7 @@
    "destination": "georgia",
    "base": "sighnaghi",
    "name": "Il convento di Bodbe",
-   "category": "chiese",
+   "category": "chiesa",
    "ll": [
     41.6064,
     45.9335
@@ -381,7 +381,7 @@
    "destination": "georgia",
    "base": "borjomi",
    "name": "Borjomi: il parco dell'acqua e la funivia",
-   "category": "acqua",
+   "category": "terme",
    "ll": [
     41.8352,
     43.3947
@@ -429,7 +429,7 @@
    "destination": "georgia",
    "base": "borjomi",
    "name": "Borjomi lungo il fiume",
-   "category": "paesi",
+   "category": "villaggio",
    "ll": [
     41.8389,
     43.3792
@@ -473,7 +473,7 @@
    "destination": "georgia",
    "base": "borjomi",
    "name": "Il castello di Rabati ad Akhaltsikhe",
-   "category": "castelli",
+   "category": "castello",
    "ll": [
     41.6421,
     42.9754
@@ -521,7 +521,7 @@
    "destination": "georgia",
    "base": "borjomi",
    "name": "Vardzia, la città nella roccia",
-   "category": "castelli",
+   "category": "grotta",
    "ll": [
     41.3809,
     43.2838
@@ -660,7 +660,7 @@
    "destination": "georgia",
    "base": "kutaisi",
    "name": "La cattedrale di Bagrati",
-   "category": "chiese",
+   "category": "chiesa",
    "ll": [
     42.2773,
     42.7043

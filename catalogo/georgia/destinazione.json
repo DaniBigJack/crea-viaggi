@@ -4,7 +4,7 @@
  "name": "Georgia",
  "country": "Georgia",
  "continent": "asia",
- "language": "ka",
+ "language": "georgiano",
  "thanks": "მადლობა (madloba)",
  "timezone": "Asia/Tbilisi",
  "currency": {
@@ -21,40 +21,48 @@
  "cover": "mura",
  "categories": {
   "citta": "Città",
-  "chiese": "Chiese e monasteri",
-  "castelli": "Castelli e grotte",
-  "acqua": "Acque e giardini",
-  "paesi": "Paesi antichi"
+  "chiesa": "Chiese e monasteri",
+  "castello": "Castelli e mura",
+  "grotta": "Grotte",
+  "terme": "Acque calde",
+  "giardino": "Giardini",
+  "villaggio": "Paesi",
+  "panorama": "Dall'alto",
+  "natura": "Natura"
  },
  "counters": [
   [
-   "passeggiate in città",
-   [
-    "citta"
-   ]
-  ],
-  [
    "chiese e monasteri",
    [
-    "chiese"
+    "chiesa"
    ]
   ],
   [
-   "castelli e grotte",
+   "castelli, mura e grotte",
    [
-    "castelli"
+    "castello",
+    "grotta"
    ]
   ],
   [
-   "acque e giardini",
+   "passeggiate in città e nei paesi",
    [
-    "acqua"
+    "citta",
+    "villaggio"
    ]
   ],
   [
-   "paesi antichi",
+   "bagni e acque calde",
    [
-    "paesi"
+    "terme"
+   ]
+  ],
+  [
+   "tappe nel verde e dall'alto",
+   [
+    "giardino",
+    "natura",
+    "panorama"
    ]
   ]
  ],
@@ -627,17 +635,17 @@
   [
    "გამარჯობა",
    "Buongiorno, ciao",
-   "gamargiòba"
+   "gamargioba"
   ],
   [
    "მადლობა",
    "Grazie",
-   "màdloba"
+   "madloba"
   ],
   [
    "გმადლობთ",
    "Grazie (più gentile)",
-   "gmadlòbt"
+   "gmadlobt"
   ],
   [
    "კი",
@@ -652,17 +660,17 @@
   [
    "უკაცრავად",
    "Scusi",
-   "ukatsravàd"
+   "ukatsravad"
   ],
   [
    "ბოდიში",
    "Mi dispiace",
-   "bòdishi"
+   "bodisci"
   ],
   [
    "თუ შეიძლება",
    "Per favore",
-   "tu sceìdzleba"
+   "tu sceidzleba"
   ],
   [
    "სად არის…?",
@@ -672,17 +680,17 @@
   [
    "რამდენი?",
    "Quanto?",
-   "ramdèni"
+   "ramdeni"
   ],
   [
    "ნახვამდის",
    "Arrivederci",
-   "nakhvàmdis"
+   "nakhvamdis"
   ],
   [
    "დამეხმარეთ!",
    "Aiuto!",
-   "damekhmarèt"
+   "damekhmaret"
   ]
  ],
  "entry": {

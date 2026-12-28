@@ -56,7 +56,7 @@
    "weather": false,
    "cost_eur": 9.9,
    "cost_note": "50-60 lari per tutta l'auto con l'app Bolt (2026): qui divisi per due.",
-   "text": "Mezz'ora verso nord con un taxi chiamato dall'app. A Mtskheta non sempre ci sono auto libere per tornare: quando si scende si chiede all'autista se può aspettare. Il furgone da Didube costa 2 lari e parte ogni 15-20 minuti.",
+   "text": "Mezz'ora di strada con un taxi chiamato dall'app. A Mtskheta non sempre ci sono auto libere per tornare: all'andata si chiede all'autista se può aspettare. Chi vuole spendere poco prende il furgone, che va e viene dalla stazione di Didube ogni 15-20 minuti: 2 lari.",
    "warning": "La Farnesina chiede estrema cautela con i furgoni collettivi (marshrutka), per come guidano. Il taxi costa di più ma è la scelta consigliata.",
    "sources": [
     "https://wander-lush.org/tbilisi-to-mtskheta-day-trip-tour-things-to-do/",
@@ -150,10 +150,9 @@
     12
    ],
    "weather": false,
-   "cost_eur": 47.0,
-   "cost_note": "Da Borjomi il prezzo non è scritto. Qui si conta tutta la giornata Borjomi - Vardzia - Rabati come quella da Tbilisi e ritorno, che è più lunga: circa 100 dollari per tutta l'auto, divisi per due (2026). Dovrebbe costare meno: si chiede prima.",
-   "text": "Un'auto con autista per tutta la giornata: aspetta durante le visite e si ferma dove si vuole. Si prenota online o all'ufficio del turismo di Borjomi. È compresa anche la strada fino a Vardzia.",
-   "book_ahead": true,
+   "cost_eur": 15.9,
+   "cost_note": "Un terzo della giornata in auto Borjomi - Vardzia - Rabati. Il prezzo da Borjomi non è scritto: vale quello da Tbilisi e ritorno, più lungo, circa 100 dollari per tutta l'auto, divisi per due (2026). Dovrebbe costare meno: si chiede prima.",
+   "text": "La strada segue il fiume Mtkvari tra le montagne. L'auto con autista è la stessa per tutta la giornata: se resta tempo si chiede una sosta per una foto.",
    "sources": [
     "https://wander-lush.org/how-to-get-to-vardzia-georgia/",
     "https://wander-lush.org/day-trips-from-borjomi-georgia/"
@@ -182,9 +181,9 @@
     12
    ],
    "weather": false,
-   "cost_eur": 0,
-   "cost_note": "Compreso nel prezzo dell'auto da Borjomi.",
-   "text": "La strada segue il fiume Mtkvari in una valle sempre più stretta. Prima di arrivare si vede in alto la fortezza di Khertvisi: si chiede una sosta per la foto.",
+   "cost_eur": 15.5,
+   "cost_note": "Un terzo della giornata in auto: vale il prezzo da Tbilisi e ritorno, circa 100 dollari per tutta l'auto, divisi per due (2026).",
+   "text": "La strada corre in fondo alla valle del Mtkvari. In alto, a un certo punto, si vede la fortezza di Khertvisi: si chiede all'autista una sosta per la foto.",
    "sources": [
     "https://wander-lush.org/how-to-get-to-vardzia-georgia/"
    ],
@@ -212,9 +211,10 @@
     12
    ],
    "weather": false,
-   "cost_eur": 0,
-   "cost_note": "Compreso nel prezzo dell'auto da Borjomi.",
-   "text": "Si parte presto, per essere a Vardzia quando apre: d'estate sulla parete il sole è forte già a mezzogiorno. L'autista è lo stesso per tutta la giornata.",
+   "cost_eur": 15.5,
+   "cost_note": "Un terzo della giornata in auto: vale il prezzo da Tbilisi e ritorno, circa 100 dollari per tutta l'auto, divisi per due (2026). Da Borjomi il prezzo non è scritto e dovrebbe essere più basso.",
+   "text": "Un'auto con autista per tutta la giornata: aspetta durante le visite, poi continua fino a Rabati e riporta a Borjomi. Si prenota online; d'estate aiuta anche l'ufficio del turismo di Borjomi. Si parte presto: d'estate a mezzogiorno sulla parete il sole è forte.",
+   "book_ahead": true,
    "warning": "D'inverno si chiede all'autista se la strada è pulita: in montagna può esserci neve o ghiaccio.",
    "sources": [
     "https://wander-lush.org/how-to-get-to-vardzia-georgia/",
@@ -246,7 +246,7 @@
    "weather": false,
    "cost_eur": 36.2,
    "cost_note": "Da 200 lari per tutta l'auto con autista (2026, scritto per il verso Kutaisi - Borjomi): qui divisi per due.",
-   "text": "Si attraversano le montagne che dividono l'est asciutto dall'ovest verde, da porta a porta. Il furgone costa 15 lari, ma da Borjomi ne parte uno solo, alle 8:00.",
+   "text": "Si attraversano le montagne che dividono l'est asciutto dall'ovest verde, da porta a porta. Il furgone costa 15 lari: da Kutaisi ne partono quattro, tra le 8:20 e le 13:00, da Borjomi uno solo, alle 8:00.",
    "warning": "La Farnesina chiede estrema cautela con i furgoni collettivi (marshrutka), per come guidano.",
    "book_ahead": true,
    "sources": [

@@ -6,7 +6,7 @@
    "destination": "georgia",
    "base": "kutaisi",
    "name": "I monasteri di Gelati e Motsameta",
-   "category": "chiese",
+   "category": "chiesa",
    "ll": [
     42.2944,
     42.7681
@@ -47,7 +47,7 @@
    "destination": "georgia",
    "base": "kutaisi",
    "name": "La grotta di Prometeo",
-   "category": "castelli",
+   "category": "grotta",
    "ll": [
     42.3766,
     42.601
@@ -86,7 +86,7 @@
    "destination": "georgia",
    "base": "kutaisi",
    "name": "Il canyon di Martvili",
-   "category": "acqua",
+   "category": "natura",
    "ll": [
     42.4572,
     42.3775
@@ -125,7 +125,7 @@
    "destination": "georgia",
    "base": "kutaisi",
    "name": "I sanatori abbandonati di Tskaltubo",
-   "category": "castelli",
+   "category": "terme",
    "ll": [
     42.3263,
     42.5981
@@ -165,7 +165,7 @@
    "destination": "georgia",
    "base": "tbilisi",
    "name": "La cattedrale della Trinità a Tbilisi",
-   "category": "chiese",
+   "category": "chiesa",
    "ll": [
     41.6975,
     44.8167
@@ -203,7 +203,7 @@
    "destination": "georgia",
    "base": "borjomi",
    "name": "Le vasche di zolfo nel bosco",
-   "category": "acqua",
+   "category": "terme",
    "ll": [
     41.8159,
     43.4036
