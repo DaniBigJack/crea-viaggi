@@ -92,7 +92,7 @@
     if (navigator.onLine === false) return void (io.ai = 'rete');
     io.ai = 'aspetta';
     try {
-      const q = await fetch(window.PAROLE_AI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000), body: JSON.stringify({ tipo: 'racconto', frase: x.frase, mancano: x.mancano }) });
+      const q = await fetch(window.PAROLE_AI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000), body: JSON.stringify({ tipo: 'racconto', frase: x.frase, mancano: x.mancano, tra: x.tra }) });
       if (!q.ok) throw new Error('AI ' + q.status); const j = await q.json(); if (!j?.risposte) throw new Error('AI: risposta non leggibile');
       io.x = L.aggiungi(io.x, j.risposte); io.ai = '';
     } catch (e) { console.warn(e); io.ai = 'no'; }
