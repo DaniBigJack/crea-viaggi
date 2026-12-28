@@ -68,7 +68,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 | What | When |
 |---|---|
-| Vilnius, Riga and Tallinn: kept by the overview account, waiting for the owner's ok on some websites; no branch on GitHub on 26 December 2026 | when that account is back, or the owner says otherwise |
+| Vilnius, Riga and Tallinn: ready and checked twice on branch `claude/focused-albattani-8g1suv` (folder `baltici`, 25 places, 12 drafts, 3 routes without a car), not online: `stato/baltici.md` | when the owner says yes |
 | Azores: summer ferry times, dates of the shuttle at Lagoa do Fogo, two places that wait for a photo: `stato/azzorre.md` | March to June 2027 |
 | Slovenia without a car: online since 28 December 2026, with Daniele's yes. Open: hours of the bus from Trieste airport, three places without a photo: `stato/slovenia.md` | prices and dates of 2027 in March and April 2027 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |

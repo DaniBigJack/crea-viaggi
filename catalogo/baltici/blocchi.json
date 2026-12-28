@@ -1121,12 +1121,13 @@
     11,
     12
    ],
-   "text": "In un hangar enorme, fatto per gli idrovolanti, ci sono quasi duecento pezzi veri: il sottomarino Lembit, un aereo Short 184, il più vecchio relitto estone. Molte cose si toccano, e ci sono i simulatori. Fuori, al molo, c'è il Suur Tõll, un rompighiaccio con più di cento anni. Con la pioggia è un bel posto dove passare la mattina.",
+   "text": "In un hangar enorme, fatto per gli idrovolanti, ci sono quasi duecento pezzi: il sottomarino Lembit, il più vecchio relitto estone e la copia a grandezza vera di un idrovolante Short 184. Molte cose si toccano, e ci sono i simulatori. Fuori, al molo, c'è il Suur Tõll, un rompighiaccio con più di cento anni. Con la pioggia è un bel posto dove passare la mattina.",
    "photo": "porto-idrovolanti",
    "art": "porto",
    "chapter": "porto-idrovolanti",
    "level": "researched",
    "sources": [
+    "https://en.wikipedia.org/wiki/Seaplane_Harbour",
     "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/175252/estonian-maritime-museum-at-the-seaplane-harbour"
    ],
    "checked_at": "2026-12-28"

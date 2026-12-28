@@ -21,6 +21,8 @@ The three routes are among the proposals in 3,023 answers and first in 641 (with
 | `bal-tre-capitali-breve` | 10 | VNO to TLL | Vilnius 3, Riga 3, Tallinn 3 | April to October | 2, 1 | 75; 85 in July and August |
 | `bal-riga-quattro-giorni` | 4 | RIX | Riga 3 | all | 1, 1 | 60; 65 in July and August |
 
+**Second check, 28 December 2026 (overview chat):** all 25 photos looked at; train times read again on the Elron page, Trakai hours and price and the Three Crosses on their official pages; the PDF of the Vilnius-Trakai train was not opened again. Put right: the Short 184 in the harbour museum is a copy, not a real plane.
+
 **Choices**
 - No Kaunas, Curonian Spit, Parnu or islands: by public transport they cost a day each way or their timetables were not read. Lahemaa (`ee-viru-raba`) is a draft: the official hours of the bus from Tallinn were not found.
 - Two direct trains join the capitals. The Vilnius to Riga train usually leaves at 7:30, but at 7:12 in January 2027 for works: the text says to look at the ticket.
