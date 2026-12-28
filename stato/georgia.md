@@ -34,3 +34,12 @@ Simulation with invented trips of this shape: fewer than three from 1,287 to abo
 ## Strade e collegamenti
 - Gudauri - Kobi (strada per Stepantsminda): chiusa a tratti per valanghe; traffico fermo il 13/1/2026 e il 10/4/2026 (ricerca).
 - Trenino Borjomi - Bakuriani: biglietti in vendita dal 24/12/2026 (ricerca).
+
+## Letto dalle 19:15 alle 19:25 UTC (siti aperti: numeri 1-7 e 9 della lista; 8, 10, 11, 12 non concessi)
+- **www.ncei.noaa.gov chiude `/data*` nel robots.txt**: le medie NOAA non si leggono da li'. Le temperature vengono da en.wikipedia.org (Tbilisi e Kutaisi 1991-2020 con massime e minime; Stepantsminda senza anni). assets.publishing e apa.gov.ge non hanno robots.txt. Commons ha detto 429 alla prima richiesta: lasciato stare. en.wikipedia ha detto 429 dopo circa 11 pagine.
+- Mappa gov.uk (FCDO TA 018 ed. 4, ottobre 2025): Zugdidi, Khaishi, Mestia, Gudauri e Stepantsminda sono fuori dalla fascia arancione.
+- wander-lush.org (guide aggiornate nel 2026, prezzi e orari provati di persona) e' la fonte migliore per i mezzi.
+- **Furgoni a lunga distanza (oltre 150 km): la legge che li vieta e' rimandata al 2027.** Da rileggere prima dell'estate.
+- **Juta lasciata fuori:** gli ultimi 2,6 km di strada sono chiusi e pericolosi (crollo del 17/6/2025, lavori nel 2026).
+- **Narikala chiusa per restauro** (primavera 2026): si vede da fuori, dalla passeggiata della Madre Georgia. **Gelati aperta solo sabato, domenica e feste.** Hatsvali: impianti circa meta' giugno - settembre, 11-17. Passo Zagari (Ushguli - Kutaisi) aperto circa da fine maggio/primi di giugno a ottobre.
+- Foto: Unsplash, un lettore alla volta. Trovate con il luogo scritto sulla pagina: Gergeti, Stepantsminda, Mestia, Ushguli, Lamaria, Ananuri, Mtskheta, Sighnaghi, Vardzia, Narikala. La foto gNedndgMrbY dice "Samtavro" ma sembra Svetitskhoveli: non usata.
