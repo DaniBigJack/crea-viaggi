@@ -1,0 +1,1195 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "lt-cattedrale",
+   "destination": "baltici",
+   "base": "vilnius",
+   "name": "La cattedrale e il campanile",
+   "category": "chiesa",
+   "ll": [
+    54.68569,
+    25.28664
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La chiesa è gratis. Il campanile si paga a parte, 6 euro: dal lunedì al sabato, 10-18.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": [
+    "07:30",
+    "18:00"
+   ],
+   "warning": "Durante le messe non si gira per la chiesa: si aspetta fuori o si sale sul campanile.",
+   "text": "Una chiesa bianca con le colonne, che sembra un tempio, e accanto un campanile che sta da solo, alto 57 metri. La cattedrale è nata sul posto di un antico tempio pagano. Il campanile era una torre di difesa: porta l'orologio più vecchio della città, e suona ancora. Dentro riposa san Casimiro, il patrono della Lituania.",
+   "photo": "cattedrale",
+   "art": "cattedrale",
+   "chapter": "cattedrale",
+   "level": "researched",
+   "sources": [
+    "https://www.govilnius.lt/visit-vilnius/places/the-cathedral-basilica-of-st-stanislaus-and-st-ladislaus",
+    "https://www.govilnius.lt/visit-vilnius/places/vilnius-cathedral-bell-tower"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lt-gediminas",
+   "destination": "baltici",
+   "base": "vilnius",
+   "name": "La torre di Gediminas",
+   "category": "castello",
+   "ll": [
+    54.68676,
+    25.29064
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 8,
+   "cost_note": "8 euro, 4 per studenti e pensionati. La collina è gratis.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": [
+    "10:00",
+    "18:30"
+   ],
+   "warning": "La salita è breve ma in pendenza: con la pioggia si può scivolare. Nei giorni di festa gli orari possono cambiare.",
+   "text": "Quello che resta del castello alto è una torre di mattoni rossi su una collina verde, sopra la cattedrale. Si sale a piedi. Dentro, piano dopo piano, ci sono le armi, i modelli dei castelli e la bandiera che sventolava qui nel gennaio 1991. In cima si vedono i tetti rossi e i campanili della città vecchia.",
+   "photo": "gediminas",
+   "art": "vilnius",
+   "chapter": "gediminas",
+   "level": "researched",
+   "sources": [
+    "https://www.govilnius.lt/visit-vilnius/places/the-gediminas-tower"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lt-universita",
+   "destination": "baltici",
+   "base": "vilnius",
+   "name": "I cortili dell'università",
+   "category": "citta",
+   "ll": [
+    54.68258,
+    25.28764
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis per chi va da solo o in famiglia; i gruppi pagano 2 euro a testa.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": [
+    "09:00",
+    "14:00"
+   ],
+   "warning": "Dal lunedì al sabato è aperta dalle 9 alle 19, la domenica fino alle 15. Nei giorni di festa nazionale è chiusa.",
+   "text": "Tredici cortili uno dentro l'altro, con portici, targhe e muri di quattro epoche diverse. L'università è del 1579, fondata dai gesuiti. La biblioteca è ancora più vecchia, del 1570, e tiene una delle due copie conosciute del primo libro in lituano. Tra una lezione e l'altra ci passano gli studenti: si entra, si gira piano e ci si perde un poco.",
+   "photo": "universita",
+   "art": "santacaterina",
+   "chapter": "universita",
+   "level": "researched",
+   "sources": [
+    "https://www.govilnius.lt/visit-vilnius/places/the-vilnius-university"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lt-sant-anna",
+   "destination": "baltici",
+   "base": "vilnius",
+   "name": "Sant'Anna e i Bernardini",
+   "category": "chiesa",
+   "ll": [
+    54.683145,
+    25.293192
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis, fuori e dentro.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "warning": "Dentro si entra solo in alcune ore: dal martedì al venerdì 16:30-19, il sabato 10:30-19, la domenica 9-17. Da fuori si vede sempre.",
+   "text": "Una facciata di mattoni rossi così fitta di punte e archi che sembra ricamata. È gotico tardo, e in cinque secoli è cambiata pochissimo. Si racconta che Napoleone volesse portarla a Parigi sul palmo della mano. Il campanile accanto è dell'Ottocento, e dietro c'è la chiesa grande dei Bernardini. A due passi comincia il giardino lungo il fiume.",
+   "photo": "sant-anna",
+   "art": "santanna",
+   "chapter": "sant-anna",
+   "level": "researched",
+   "sources": [
+    "https://www.govilnius.lt/visit-vilnius/places/church-of-st-anne-and-bernardine-complex"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lt-uzupis",
+   "destination": "baltici",
+   "base": "vilnius",
+   "name": "Užupis, la repubblica degli artisti",
+   "category": "citta",
+   "ll": [
+    54.68073,
+    25.29662
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "text": "Un quartiere piccolo oltre il fiume Vilnelė. Il 1° aprile 1997, un po' per scherzo, si è dichiarato indipendente: ha un inno e una costituzione, scritta su lastre lungo un muro. In piazza c'è un angelo di bronzo su una colonna. Sotto il ponte si cercano la sirena e l'altalena. Intorno, cortili, sculture e caffè.",
+   "photo": "uzupis",
+   "art": "uzupis",
+   "chapter": "uzupis",
+   "level": "researched",
+   "sources": [
+    "https://www.govilnius.lt/visit-vilnius/places/uzupis-district"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lt-tre-croci",
+   "destination": "baltici",
+   "base": "vilnius",
+   "name": "La collina delle Tre Croci",
+   "category": "panorama",
+   "ll": [
+    54.68669,
+    25.2976
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "light",
+   "warning": "La salita è breve ma ripida, e con la pioggia si scivola. Si sale e si scende con la luce.",
+   "text": "Tre croci bianche alte dodici metri, che si vedono da quasi tutta la città. Si sale dal parco, tra gli alberi, e in cima si vede tutta la città vecchia, con il fiume ai piedi della collina. Il monumento è del 1916. È stato rifatto nel 1988, e ogni tanto di sera lo illuminano con un colore diverso.",
+   "photo": "tre-croci",
+   "art": "trecroci",
+   "chapter": "tre-croci",
+   "level": "researched",
+   "sources": [
+    "https://www.govilnius.lt/visit-vilnius/places/the-hill-of-three-crosses"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lt-santa-caterina",
+   "destination": "baltici",
+   "base": "vilnius",
+   "name": "Santa Caterina e via Vilniaus",
+   "category": "chiesa",
+   "ll": [
+    54.68185,
+    25.28097
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Da fuori è gratis. I concerti si pagano.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "warning": "Dentro si entra solo con un concerto o una visita guidata: il bello, qui, è da fuori.",
+   "text": "Due torri rosa e bianche che spuntano in fondo alle strade. Le monache benedettine costruirono qui tra il 1625 e il 1743. Dopo la guerra la chiesa fece da magazzino. È stata la prima di Vilnius a essere rimessa tutta a nuovo dopo l'indipendenza, e dal 2006 ci si fanno concerti. Davanti passa via Vilniaus: si cammina senza fretta e si trova da mangiare.",
+   "photo": "santa-caterina",
+   "art": "santacaterina",
+   "chapter": "santa-caterina",
+   "level": "researched",
+   "sources": [
+    "https://www.govilnius.lt/visit-vilnius/places/church-of-st-catherine"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lt-trakai-castello",
+   "destination": "baltici",
+   "base": "vilnius",
+   "name": "Il castello sull'isola di Trakai",
+   "category": "castello",
+   "ll": [
+    54.65239,
+    24.93347
+   ],
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 14,
+   "cost_note": "14 euro da aprile a settembre, 12 da ottobre a marzo.",
+   "optional": false,
+   "weather": false,
+   "car_free": false,
+   "open": [
+    "10:00",
+    "15:30"
+   ],
+   "closed_days": [
+    1
+   ],
+   "closed_days_months": [
+    3,
+    4,
+    10,
+    11
+   ],
+   "walk": {
+    "km": 7,
+    "up_m": null,
+    "hours": null
+   },
+   "warning": "Da maggio a settembre apre ogni giorno, 10-19; in marzo, aprile, ottobre e novembre è chiuso il lunedì e finisce alle 18. L'ultimo ingresso è mezz'ora prima, e nei giorni di festa e alla vigilia chiude un'ora prima. Nel palazzo dei granduchi ci sono lavori.",
+   "text": "Un castello di mattoni rossi in mezzo a un lago, con un lungo ponte di legno per arrivarci. Fu costruito nel Trecento e ci vivevano i granduchi di Lituania. Poi andò in rovina, e nel Novecento lo hanno rialzato. Intorno si cammina sulla riva o si prende una barca. Nel paese vivono i caraimi: si assaggiano i kibinai, i loro fagottini caldi di carne.",
+   "photo": "trakai-castello",
+   "art": "trakai",
+   "chapter": "trakai-castello",
+   "level": "researched",
+   "sources": [
+    "https://trakaimuziejus.lt/en/lankytojams/darbo-laikas/",
+    "https://trakaimuziejus.lt/en/lankytojams/kainos/",
+    "https://www.govilnius.lt/visit-vilnius/places/trakai-castle",
+    "https://en.wikivoyage.org/wiki/Trakai"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lv-citta-vecchia",
+   "destination": "baltici",
+   "base": "riga",
+   "name": "Riga, la città vecchia",
+   "category": "citta",
+   "ll": [
+    56.94757,
+    24.10933
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Camminare è gratis. La Casa delle Teste Nere costa da 6 a 13 euro.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "warning": "Il Ministero degli Esteri segnala borseggi, soprattutto alla stazione e al mercato: la borsa si tiene davanti.",
+   "text": "Strade di pietra, tetti rossi e guglie alte: ci si orienta con quelle. Si passa dalla Casa delle Teste Nere, il palazzo dei mercanti rifatto dopo la guerra, e da San Pietro. Poi si cercano i Tre Fratelli, le case più vecchie della città: la prima è del 1490 circa. Una ha sulla facciata una maschera che, dicono, teneva lontani gli spiriti.",
+   "photo": "riga",
+   "art": "riga",
+   "chapter": "riga",
+   "level": "researched",
+   "sources": [
+    "https://www.liveriga.com/en/3110-three-brothers",
+    "https://www.liveriga.com/en/1628-st-peter-s-church",
+    "https://www.liveriga.com/en/2023-house-of-the-blackheads"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lv-duomo",
+   "destination": "baltici",
+   "base": "riga",
+   "name": "Il duomo di Riga",
+   "category": "chiesa",
+   "ll": [
+    56.94916,
+    24.10489
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 5,
+   "cost_note": "5 euro, 3 dagli 11 ai 18 anni, gratis i bambini.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": [
+    "10:00",
+    "16:30"
+   ],
+   "warning": "La domenica apre alle 14. Per concerti e messe può chiudere prima: l'orario si guarda su doms.lv.",
+   "text": "È la chiesa medievale più grande dei Paesi baltici: la prima pietra è del 1211. Ha un po' di tutto, dal romanico al barocco, perché ogni secolo ha aggiunto un pezzo. L'organo ha più di 6.700 canne, ed è ancora uno dei più grandi d'Europa. Il gallo che stava in cima alla torre adesso è dentro, da guardare da vicino. Spesso la sera ci sono concerti.",
+   "photo": "duomo",
+   "art": "riga",
+   "chapter": "duomo",
+   "level": "researched",
+   "sources": [
+    "https://www.liveriga.com/en/1158-riga-dome-cathedral-1",
+    "https://doms.lv/en/pages/47"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lv-monumento-liberta",
+   "destination": "baltici",
+   "base": "riga",
+   "name": "Il monumento alla Libertà",
+   "category": "monumento",
+   "ll": [
+    56.95149,
+    24.11072
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "text": "Una donna di rame alza tre stelle d'oro sopra la città, a quasi 43 metri. Le stelle sono tre regioni della Lettonia. Il monumento è del 18 novembre 1935, e lo pagarono i lettoni con le offerte. Sotto ci sono cinquantasei figure di pietra: soldati, madri, cantori, un eroe delle leggende. Alla base c'è scritto: per la patria e la libertà.",
+   "photo": "monumento-liberta",
+   "art": "liberta",
+   "chapter": "monumento-liberta",
+   "level": "researched",
+   "sources": [
+    "https://www.liveriga.com/en/3231-freedom-monument"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lv-art-nouveau",
+   "destination": "baltici",
+   "base": "riga",
+   "name": "Le facciate Art Nouveau",
+   "category": "citta",
+   "ll": [
+    56.9595,
+    24.1079
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Le strade sono gratis. Il museo Art Nouveau, chiuso il lunedì, costa da 5 a 9 euro.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "text": "Teste giganti, mascheroni, statue e fiori di pietra: basta alzare gli occhi. A Riga ci sono circa ottocento case di questo stile, e le più pazze sono tra via Alberta, costruita in sette anni, e il numero 10b di via Elizabetes, del 1903. Le disegnò Michail Ejzenštejn, il padre del regista. È un quartiere tranquillo, a dieci minuti dalla città vecchia.",
+   "photo": "art-nouveau",
+   "art": "artnouveau",
+   "chapter": "art-nouveau",
+   "level": "researched",
+   "sources": [
+    "https://www.liveriga.com/en/7971-art-nouveau",
+    "https://www.liveriga.com/en/1582-art-nouveau-museum",
+    "https://www.liveriga.com/en/7296-art-nouveau-at-10b-elizabetes-street"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lv-jurmala",
+   "destination": "baltici",
+   "base": "riga",
+   "name": "Jūrmala, la spiaggia",
+   "category": "mare",
+   "ll": [
+    56.9729,
+    23.7914
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 4,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "cost_note": "La spiaggia è gratis.",
+   "optional": false,
+   "weather": true,
+   "car_free": false,
+   "open": "light",
+   "warning": "È il Baltico: l'acqua è fresca anche d'estate. Nel bosco e tra l'erba alta ci sono le zecche: si resta sulla sabbia e sui sentieri, e la sera ci si controlla.",
+   "text": "Quasi 25 chilometri di sabbia chiara e fine, con i pini dietro. Dalla stazione di Majori si attraversa il paese e in pochi minuti si è sul mare. L'acqua è bassa, e va bene anche per i bambini. Poi si passeggia in via Jomas, la strada dei caffè, e lì vicino si guardano le vecchie ville di legno. Fuori stagione restano i gabbiani, il vento e tanto spazio.",
+   "photo": "jurmala",
+   "art": "spiaggia",
+   "chapter": "jurmala",
+   "level": "researched",
+   "sources": [
+    "https://www.latvia.travel/en/city/jurmala",
+    "https://visitjurmala.lv/en/see-and-do/routes-and-excursions/city-routes/majori-jomas-street-the-towns-promenade/",
+    "https://www.visitjurmala.lv/en/whats-on/getting-here/",
+    "https://www.liveriga.com/en/14947-visiting-jurmala-from-riga"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lv-sigulda",
+   "destination": "baltici",
+   "base": "riga",
+   "name": "Il castello di Sigulda",
+   "category": "castello",
+   "ll": [
+    57.166187,
+    24.850008
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 2.5,
+   "cost_note": "2,50 euro.",
+   "optional": false,
+   "weather": false,
+   "car_free": false,
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "text": "Le rovine di un castello di cavalieri, cominciato nel 1207, con due torri dove si può salire. Tra i muri c'è un palco: d'estate ci cantano l'opera. Qui comincia la valle del fiume Gauja, tutta bosco. Dall'altra parte della valle c'è un altro castello, con una torre rossa: è Turaida, la prossima tappa.",
+   "photo": "sigulda",
+   "art": "turaida",
+   "chapter": "sigulda",
+   "level": "researched",
+   "sources": [
+    "https://www.latvia.travel/en/sight/livonian-order-sigulda-castle"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lv-turaida",
+   "destination": "baltici",
+   "base": "riga",
+   "name": "Il castello di Turaida",
+   "category": "castello",
+   "ll": [
+    57.182153,
+    24.850433
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 9,
+   "cost_note": "9 euro (tariffa di marzo 2026).",
+   "optional": false,
+   "weather": false,
+   "car_free": false,
+   "open": [
+    "10:00",
+    "15:00"
+   ],
+   "warning": "Da Sigulda parte il bus 3112, dieci minuti: circa alle 9:35, 12:05, 14:10, 17:10 e 19:25, da controllare con CATA, +371 64122121. A piedi sono circa cinque chilometri, un'ora e mezza, per la grotta di Gutmanis. Nel bosco ci sono le zecche: pantaloni lunghi.",
+   "text": "Una torre rossa sopra il bosco e, sotto, il fiume che gira. È del 1214, e dall'alto si vede tutta la valle. Nel parco c'è la tomba di Maija, la Rosa di Turaida: una ragazza della leggenda, morta nel 1620 nella grotta di Gutmanis per restare fedele al fidanzato. La grotta, sulla strada del ritorno, è la più grande dei Paesi baltici.",
+   "photo": "turaida",
+   "art": "turaida",
+   "chapter": "turaida",
+   "level": "researched",
+   "sources": [
+    "https://turaida-muzejs.lv/blog/2026/03/10/turaidas-muzejrezervata-stajas-speka-jauns-publisko-maksas-pakalpojumu-cenradis/",
+    "https://www.latvia.travel/en/sight/turaida-museum-reserve",
+    "https://www.latvia.travel/en/sight/gutmans-cave",
+    "https://en.wikipedia.org/wiki/Legend_of_Turaida_Rose"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-tartu-piazza",
+   "destination": "baltici",
+   "base": "tartu",
+   "name": "Tartu, la piazza degli studenti",
+   "category": "citta",
+   "ll": [
+    58.38021,
+    26.72296
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "text": "Una piazza che scende piano verso il fiume, con le case colorate e il municipio rosa in cima. Davanti, due ragazzi si baciano sotto un ombrello: è la fontana degli Studenti, il simbolo della città. Una casa sulla piazza è storta davvero. Tartu è la città dell'università, e si capisce dai caffè. Dietro il municipio si sale al colle di Toome, tra alberi e rovine.",
+   "photo": "tartu-piazza",
+   "art": "tartu",
+   "chapter": "tartu-piazza",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kissing_Students",
+    "https://en.wikipedia.org/wiki/Raekoja_plats,_Tartu",
+    "https://visittallinn.ee/eng/visitor/ideas-tips/tips-and-guides/day-trip-from-tallinn-to-tartu"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-piazza-municipio",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "Tallinn, la piazza del municipio",
+   "category": "citta",
+   "ll": [
+    59.437,
+    24.74531
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "La piazza è gratis. Il municipio si visita solo d'estate, 7 euro.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "text": "È il mercato della città dal Medioevo, e d'estate si riempie di tavolini. Si racconta che qui, nel 1441, abbiano alzato il primo albero di Natale del mondo. In un angolo c'è una farmacia aperta dal 1422: per dieci generazioni l'ha tenuta la stessa famiglia. Si entra gratis a guardare i vecchi rimedi, dal lunedì al sabato fino alle 18.",
+   "photo": "piazza-municipio",
+   "art": "tallinn",
+   "chapter": "piazza-municipio",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/26907/tallinn-town-hall-square",
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174823/town-hall-pharmacy",
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174683/tallinn-town-hall"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-nevskij",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "La cattedrale Aleksandr Nevskij",
+   "category": "chiesa",
+   "ll": [
+    59.43583,
+    24.73936
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": [
+    "08:00",
+    "17:00"
+   ],
+   "warning": "È una chiesa dove si prega: spalle coperte, voce bassa, e niente foto se un cartello lo chiede.",
+   "text": "Cupole nere a cipolla, facciata bianca e rossa: sembra arrivata da un altro posto, e un po' è così. La costruirono tra il 1894 e il 1900, quando l'Estonia era sotto lo zar. Le campane sono undici, e la più grande pesa quindici tonnellate. Dentro si guardano le icone. A pochi passi, nel castello di Toompea, lavora il parlamento estone.",
+   "photo": "nevskij",
+   "art": "nevskij",
+   "chapter": "nevskij",
+   "level": "researched",
+   "sources": [
+    "https://visitestonia.com/en/tallinn-alexander-nevsky-cathedral",
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/108738/toompea-castle",
+    "https://en.wikipedia.org/wiki/Alexander_Nevsky_Cathedral,_Tallinn"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-belvedere",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "I belvedere di Toompea",
+   "category": "panorama",
+   "ll": [
+    59.43849,
+    24.74312
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "text": "Dalla collina di Toompea si guarda Tallinn dall'alto, gratis e a ogni ora. Da Kohtuotsa ci sono i tetti rossi, le guglie e, dietro, il mare. Da Patkuli si vedono le mura con le torri a punta: sotto parte una scala di 157 gradini, del 1903. Tra un belvedere e l'altro si cammina pochi minuti, su strade di pietra quasi senza auto.",
+   "photo": "belvedere",
+   "art": "tallinn",
+   "chapter": "belvedere",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/177800/kohtuotsa-viewing-platform",
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/177799/patkuli-viewing-platform"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-porta-viru",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "La porta Viru",
+   "category": "mura",
+   "ll": [
+    59.43682,
+    24.74918
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.75,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "text": "Due torri tonde con il cappello rosso: è l'ingresso più famoso della città vecchia. Facevano parte di una porta del Trecento molto più grande, buttata giù in parte per far passare il tram a cavalli. Accanto ci sono i banchi dei fiori. Da qui comincia via Viru, la strada dei negozi, che porta dritta alla piazza del municipio.",
+   "photo": "porta-viru",
+   "art": "viru",
+   "chapter": "porta-viru",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174825/viru-gate"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-mura",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "Le mura e le torri",
+   "category": "mura",
+   "ll": [
+    59.43924,
+    24.74226
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Da fuori è gratis. Il cammino sulle mura, con la torre delle Monache, costa 5 euro.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "warning": "Il cammino sulle mura non apre tutti i giorni: d'estate è chiuso il martedì, in primavera e in autunno il martedì e il mercoledì, in inverno dal martedì al giovedì.",
+   "text": "Torri tonde in fila, con i tetti a punta rossi. Le mura di Tallinn sono del Medioevo, e ne resta un bel pezzo. Si cammina ai loro piedi, tra la stazione e la città vecchia, e si contano i tetti. Chi vuole salire entra dalla torre delle Monache: da lassù si cammina da una torre all'altra.",
+   "photo": "mura",
+   "art": "mura",
+   "chapter": "mura",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174756/nuns-tower-and-city-wall-platform",
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/177799/patkuli-viewing-platform"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-kadriorg-palazzo",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "Il palazzo di Kadriorg",
+   "category": "museo",
+   "ll": [
+    59.43848,
+    24.79101
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 15,
+   "cost_note": "15 euro, 10 per gli studenti. Da fuori è gratis.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": [
+    "10:00",
+    "16:00"
+   ],
+   "closed_days": [
+    1
+   ],
+   "closed_days_months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "text": "Pietro il Grande lo fece costruire come casa per l'estate, e il parco intorno cominciò nel 1718. È rosso, bianco e giallo, in stile barocco. Dentro ci sono quadri, stampe e sculture d'Europa e di Russia, e un grande salone dove si fanno concerti. È un museo piccolo: in un'ora e mezza si vede bene. Subito fuori c'è il parco.",
+   "photo": "kadriorg-palazzo",
+   "art": "kadriorg",
+   "chapter": "kadriorg-palazzo",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174728/kadriorg-art-museum",
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174766/kadriorg-park"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-kadriorg-parco",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "Il parco di Kadriorg",
+   "category": "giardino",
+   "ll": [
+    59.43754,
+    24.7901
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": "any",
+   "text": "Settanta ettari di alberi, viali e aiuole. Il posto più amato è lo stagno dei cigni, con un padiglione bianco su un'isola. Da lì un viale porta fino al palazzo del presidente. In fondo al parco c'è il Kumu, il grande museo d'arte. Va bene anche solo per una panchina e un panino.",
+   "photo": "kadriorg-parco",
+   "art": "kadriorg",
+   "chapter": "kadriorg-parco",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174766/kadriorg-park",
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/175253/kumu-art-museum"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-porto-idrovolanti",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "Il porto degli idrovolanti",
+   "category": "museo",
+   "ll": [
+    59.45174,
+    24.73844
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 22,
+   "cost_note": "22 euro, 11 per gli studenti, 40 la famiglia.",
+   "optional": true,
+   "weather": false,
+   "car_free": true,
+   "alternative": "Il quartiere di Telliskivi, vicino alla stazione: murales, caffè e botteghe nelle vecchie fabbriche, aperto sempre e gratis.",
+   "open": [
+    "10:00",
+    "15:30"
+   ],
+   "closed_days": [
+    1
+   ],
+   "closed_days_months": [
+    1,
+    2,
+    3,
+    4,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "In un hangar enorme, fatto per gli idrovolanti, ci sono quasi duecento pezzi veri: il sottomarino Lembit, un aereo Short 184, il più vecchio relitto estone. Molte cose si toccano, e ci sono i simulatori. Fuori, al molo, c'è il Suur Tõll, un rompighiaccio con più di cento anni. Con la pioggia è un bel posto dove passare la mattina.",
+   "photo": "porto-idrovolanti",
+   "art": "porto",
+   "chapter": "porto-idrovolanti",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/175252/estonian-maritime-museum-at-the-seaplane-harbour"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-kiek",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "Kiek in de Kök, la torre dei cannoni",
+   "category": "mura",
+   "ll": [
+    59.43475,
+    24.7413
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 16,
+   "cost_note": "16 euro, 10 per gli studenti, con le gallerie sotterranee.",
+   "optional": false,
+   "weather": false,
+   "car_free": true,
+   "open": [
+    "11:00",
+    "16:00"
+   ],
+   "closed_days": [
+    1
+   ],
+   "closed_days_months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "warning": "Nelle gallerie fa freddo anche d'estate: serve una giacca.",
+   "text": "È la torre più alta delle mura, cominciata nel 1475. Il nome vuol dire più o meno «sbircia in cucina», perché da quassù si vedeva dentro le case vicine. La mostra occupa sei piani. Un camminamento sulle mura la unisce ad altre tre torri, e sotto terra si scende nelle gallerie dei bastioni.",
+   "photo": "kiek",
+   "art": "mura",
+   "chapter": "kiek",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174740/kiek-in-de-kok-fortifications-museum",
+    "https://en.wikipedia.org/wiki/Kiek_in_de_K%C3%B6k,_Tallinn"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ ]
+}

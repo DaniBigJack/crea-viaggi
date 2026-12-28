@@ -1,0 +1,843 @@
+{
+ "format": 2,
+ "id": "baltici",
+ "name": "Vilnius, Riga e Tallinn",
+ "country": "Lituania, Lettonia ed Estonia",
+ "continent": "europa",
+ "language": "lituano, lettone ed estone",
+ "thanks": "Ačiū, paldies, aitäh!",
+ "timezone": "Europe/Riga",
+ "currency": {
+  "code": "EUR",
+  "symbol": "€",
+  "name": "euro",
+  "per_eur": 1,
+  "checked_at": "2026-12-28"
+ },
+ "text": "Tre capitali piccole, tutte con una città vecchia da girare a piedi, unite da un treno. Vilnius è barocca, Riga ha le facciate con le maschere, Tallinn ha le mura e le torri. In mezzo boschi, castelli e una spiaggia lunghissima. Nessun avviso sconsiglia la zona; il Ministero chiede prudenza vicino ai confini con la Russia e la Bielorussia, e questi viaggi non ci passano.",
+ "cover": "belvedere",
+ "categories": {
+  "citta": "Città",
+  "chiesa": "Chiese",
+  "castello": "Castelli",
+  "mura": "Mura e torri",
+  "museo": "Musei",
+  "panorama": "Panorami",
+  "mare": "Mare",
+  "monumento": "Monumenti",
+  "giardino": "Giardini",
+  "natura": "Natura",
+  "mercato": "Mercati"
+ },
+ "counters": [
+  [
+   "luoghi delle città vecchie",
+   [
+    "citta",
+    "mura",
+    "monumento",
+    "panorama"
+   ]
+  ],
+  [
+   "chiese",
+   [
+    "chiesa"
+   ]
+  ],
+  [
+   "castelli",
+   [
+    "castello"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Vilnius",
+   54.6826,
+   25.2876,
+   "c"
+  ],
+  [
+   "Riga",
+   56.9492,
+   24.1049,
+   "c"
+  ],
+  [
+   "Tallinn",
+   59.437,
+   24.7453,
+   "c"
+  ],
+  [
+   "Tartu",
+   58.3802,
+   26.723,
+   "c"
+  ],
+  [
+   "Trakai",
+   54.6524,
+   24.9335,
+   "c"
+  ],
+  [
+   "Jūrmala",
+   56.9729,
+   23.7914,
+   "c"
+  ],
+  [
+   "Sigulda",
+   57.1662,
+   24.85,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "VNO",
+   "name": "Vilnius",
+   "ll": [
+    54.6341,
+    25.2858
+   ],
+   "before_min": null,
+   "to_town": "L'aeroporto è vicino alla città. Autobus 1 e 3G, 15-25 minuti, 1 euro. Il treno ci mette 7 minuti e costa 0,90, ma passa ogni due ore circa, tra le 7:10 e le 19:20. Di notte c'è l'autobus 88N, ogni mezz'ora. Un taxi dalla fila costa da 13 a 21 euro.",
+   "sleep": null,
+   "sources": [
+    "https://ltglink.lt/en/trip-planning/vilnius-airport",
+    "https://en.wikivoyage.org/wiki/Vilnius",
+    "https://www.vilnius-escape.com/guides/vilnius-airport-to-city-centre/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "code": "RIX",
+   "name": "Riga",
+   "ll": [
+    56.9236,
+    23.9711
+   ],
+   "before_min": null,
+   "to_town": "L'autobus 22 porta in centro in circa 40 minuti: 1,50 euro comprato prima, 1,81 a bordo. L'ultimo parte alle 0:10; poi c'è il notturno N22, uno all'ora dalle 0:30 alle 4:30. Un taxi costa da 10 a 25 euro.",
+   "sleep": null,
+   "sources": [
+    "https://www.liveriga.com/en/13353-how-to-get-from-riga-airport-to-the-city-center",
+    "https://www.rigassatiksme.lv/en/current%20information/starting-18-april-a-night-bus-route-n22-centrs-lidosta-(centre-airport)-will-be-introduced/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "code": "TLL",
+   "name": "Tallinn",
+   "ll": [
+    59.4133,
+    24.8328
+   ],
+   "before_min": null,
+   "to_town": "L'aeroporto è a quattro chilometri dal centro. I tram T2 e T4 partono dalla fermata Lennujaam: 2 euro, con la carta. Un taxi dalla fila costa circa 15 euro. Di notte il tram non passa.",
+   "sleep": null,
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/plan/transport/arrival"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ ],
+ "bases": [
+  {
+   "id": "vilnius",
+   "name": "Vilnius",
+   "ll": [
+    54.682,
+    25.287
+   ],
+   "sleep": {
+    "area": "Nella città vecchia, o tra la città vecchia e la stazione",
+    "why": "A piedi si arriva a tutte le visite. Più vicino alla stazione si spende meno, e il treno per Riga parte presto.",
+    "avoid": "Le stanze sopra i locali, nel fine settimana, se si ha il sonno leggero.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Vilnius, Lituania",
+    "sources": [
+     "https://www.vilnius-escape.com/guides/vilnius-on-a-budget/",
+     "https://lithuanialinks.com/en/lithuania-costs/"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "bed": {
+    "eur": [
+     62,
+     90
+    ],
+    "sources": [
+     "https://lithuanialinks.com/en/lithuania-costs/",
+     "https://www.vilnius-escape.com/guides/vilnius-on-a-budget/",
+     "https://www.vilnius-escape.com/blog/is-lithuania-expensive/"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "riga",
+   "name": "Riga",
+   "ll": [
+    56.949,
+    24.105
+   ],
+   "sleep": {
+    "area": "Nel quartiere Art Nouveau, detto il centro tranquillo, o ai bordi della città vecchia",
+    "why": "Dieci minuti a piedi dalla città vecchia, meno rumore e prezzi più bassi. Stazione e autobus per l'aeroporto sono vicini.",
+    "avoid": "La città vecchia nel fine settimana: la sera c'è rumore fino a tardi.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Riga, Lettonia",
+    "sources": [
+     "https://www.riga-trip.com/guides/old-town-vs-art-nouveau-which-area-to-stay-in-riga/",
+     "https://www.liveriga.com/en/7971-art-nouveau"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "bed": {
+    "eur": [
+     58,
+     78
+    ],
+    "sources": [
+     "https://www.riga-trip.com/guides/riga-money-budget-and-real-prices/",
+     "https://www.riga-trip.com/blog/the-honest-cost-of-a-weekend-in-riga-spring-2026/",
+     "https://www.riga-trip.com/guides/old-town-vs-art-nouveau-which-area-to-stay-in-riga/"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "tartu",
+   "name": "Tartu",
+   "ll": [
+    58.3802,
+    26.723
+   ],
+   "sleep": {
+    "area": "In centro, tra la piazza del municipio e la stazione",
+    "why": "È una città piccola: si va a piedi dappertutto, anche al treno.",
+    "avoid": "I giorni delle lauree, a fine giugno, e l'inizio di settembre: ci sono poche stanze.",
+    "parking": null,
+    "busy": [
+     6,
+     9
+    ],
+    "search": "Tartu, Estonia",
+    "sources": [
+     "https://www.estoniadestinations.com/blog/tartu-area-guide-where-to-book-near-the-centre/",
+     "https://1001traveltips.com/tartu/"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "bed": {
+    "eur": [
+     60,
+     85
+    ],
+    "sources": [
+     "https://www.estoniadestinations.com/blog/tartu-area-guide-where-to-book-near-the-centre/",
+     "https://1001traveltips.com/tartu/",
+     "https://estoniajourney.com/tartu-on-a-budget-how-to-explore-estonias-student-city-without-breaking-the-bank/"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "tallinn",
+   "name": "Tallinn",
+   "ll": [
+    59.437,
+    24.7453
+   ],
+   "sleep": {
+    "area": "A Kalamaja o vicino a Telliskivi, dietro la stazione, o ai bordi della città vecchia",
+    "why": "Un quarto d'ora a piedi dalla città vecchia, case di legno, caffè e prezzi più bassi. Il treno da Riga arriva lì.",
+    "avoid": "Le stanze dentro la città vecchia d'estate: costano molto di più.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Tallinn, Estonia",
+    "sources": [
+     "https://estoniajourney.com/tallinn-on-a-budget-how-to-experience-estonias-capital-without-breaking-the-bank/",
+     "https://estoniajourney.com/is-tallinn-expensive-your-guide-to-travel-costs-in-estonia/"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "bed": {
+    "eur": [
+     65,
+     95
+    ],
+    "sources": [
+     "https://estoniajourney.com/tallinn-on-a-budget-how-to-experience-estonias-capital-without-breaking-the-bank/",
+     "https://estoniajourney.com/is-tallinn-expensive-your-guide-to-travel-costs-in-estonia/",
+     "https://www.tallinn-trip.com/tools/tallinn-budget-calculator/"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  }
+ ],
+ "climate": {
+  "base": "riga",
+  "tmax_c": [
+   0,
+   0,
+   5,
+   12,
+   18,
+   21,
+   24,
+   23,
+   17,
+   11,
+   5,
+   1
+  ],
+  "tmin_c": [
+   -5,
+   -5,
+   -2,
+   3,
+   8,
+   12,
+   15,
+   14,
+   10,
+   5,
+   1,
+   -2
+  ],
+  "years": "1991–2020, stazione di Riga",
+  "sources": [
+   "https://www.wetterkontor.de/de/klima/klima2.asp?land=lv&stat=26422"
+  ],
+  "checked_at": "2026-12-28"
+ },
+ "prices": {
+  "high": [
+   7,
+   8
+  ],
+  "food": {
+   "eur": 32,
+   "sources": [
+    "https://www.riga-trip.com/guides/riga-money-budget-and-real-prices/",
+    "https://www.vilnius-escape.com/guides/vilnius-on-a-budget/",
+    "https://www.tallinn-trip.com/tools/tallinn-budget-calculator/",
+    "https://1001traveltips.com/tartu/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "local": {
+   "eur": 3,
+   "sources": [
+    "https://www.liveriga.com/en/17-public-transportation",
+    "https://visittallinn.ee/eng/visitor/plan/transport/arrival",
+    "https://en.wikivoyage.org/wiki/Vilnius"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "bed": {
+   "eur": [
+    58,
+    78
+   ],
+   "sources": [
+    "https://www.riga-trip.com/guides/riga-money-budget-and-real-prices/",
+    "https://www.riga-trip.com/blog/the-honest-cost-of-a-weekend-in-riga-spring-2026/",
+    "https://www.riga-trip.com/guides/old-town-vs-art-nouveau-which-area-to-stay-in-riga/"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ },
+ "periods": [
+  {
+   "name": "Mezza estate",
+   "before": "La spesa si fa oggi, di mattina: dal pomeriggio del 23 quasi tutto è chiuso fino al 25.",
+   "from": "06-23",
+   "to": "06-24",
+   "avoid": true,
+   "text": "È la festa più grande dell'anno in Lettonia e in Estonia: Līgo e Jāņi, Jaanipäev. Tutti vanno in campagna, accendono i falò e aspettano l'alba. In città musei e negozi sono chiusi, o aprono poche ore. In Lituania è festa il 24. Autobus e treni hanno orari diversi. A Tallinn ci sono i falò anche in città: si va, con una felpa.",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/ideas-tips/tips-and-guides/celebrate-midsummer-in-tallinn",
+    "https://www.rigamuz.lv/rvkm/en/aktualitates_eng/museum-opening-hours-on-midsummer-public-holidays/",
+    "https://lvportals.lv/dienaskartiba/391245-janu-brivdienas-bus-izmainas-vivi-vilcienu-kustibas-grafika-2026",
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Pasqua",
+   "before": "La spesa si fa oggi: nei prossimi giorni molti negozi chiudono o aprono meno ore.",
+   "from": "2027-03-26",
+   "to": "2027-03-29",
+   "text": "Il venerdì santo è festa in Lettonia e in Estonia, il lunedì di Pasqua in Lituania e in Lettonia. I musei possono chiudere: si guarda il sito di ognuno.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://eige.europa.eu/sites/default/files/documents/eige-official-public-holidays-for-2027.pdf"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Festa della Lettonia in maggio",
+   "from": "05-04",
+   "to": "05-04",
+   "bases": [
+    "riga"
+   ],
+   "text": "Il 4 maggio la Lettonia festeggia il ritorno all'indipendenza: uffici e molti negozi sono chiusi.",
+   "sources": [
+    "https://www.bank.lv/en/about-us/useful/public-holidays-in-latvia"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Festa dello Stato in Lituania",
+   "from": "07-06",
+   "to": "07-06",
+   "bases": [
+    "vilnius"
+   ],
+   "text": "Il 6 luglio è festa nazionale: l'università e diversi musei sono chiusi, e nel castello di Trakai si chiude un'ora prima, anche il giorno prima.",
+   "sources": [
+    "https://eige.europa.eu/sites/default/files/documents/eige-official-public-holidays-for-2027.pdf",
+    "https://trakaimuziejus.lt/en/lankytojams/darbo-laikas/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Ferragosto in Lituania",
+   "from": "08-15",
+   "to": "08-15",
+   "bases": [
+    "vilnius"
+   ],
+   "text": "È festa anche qui, Žolinė: l'università è chiusa e i musei possono avere orari ridotti.",
+   "sources": [
+    "https://www.calendarlabs.com/holidays/lithuania/2027"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Festa dell'indipendenza in Estonia",
+   "from": "08-20",
+   "to": "08-20",
+   "bases": [
+    "tallinn",
+    "tartu"
+   ],
+   "text": "Il 20 agosto l'Estonia ricorda il ritorno all'indipendenza: è festa nazionale. I musei possono avere altri orari.",
+   "sources": [
+    "https://qppstudio.net/publicholidays2027/estonia.htm",
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Festa nazionale lettone",
+   "from": "11-18",
+   "to": "11-18",
+   "bases": [
+    "riga"
+   ],
+   "text": "Il 18 novembre è il giorno della nascita della Lettonia. Molti negozi e uffici sono chiusi.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://www.bank.lv/en/about-us/useful/public-holidays-in-latvia"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Natale",
+   "before": "La spesa si fa oggi: nei prossimi tre giorni quasi tutti i negozi e i musei chiudono.",
+   "from": "12-24",
+   "to": "12-26",
+   "avoid": true,
+   "text": "Sono tre giorni di festa: musei e negozi chiusi, treni e autobus con meno corse. Si guarda prima dove si può mangiare.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://www.bank.lv/en/about-us/useful/public-holidays-in-latvia"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Capodanno",
+   "before": "La spesa si fa oggi: domani molti negozi e musei sono chiusi.",
+   "from": "12-31",
+   "to": "01-01",
+   "avoid": true,
+   "text": "Il 31 si chiude presto e il 1° gennaio quasi tutto è chiuso. I letti costano di più e i mezzi hanno l'orario dei giorni di festa.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://www.bank.lv/en/about-us/useful/public-holidays-in-latvia"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ ],
+ "packing": [
+  [
+   "scarpe",
+   "Scarpe comode con la suola buona",
+   "Le tre città vecchie sono tutte di pietre tonde"
+  ],
+  [
+   "giacca",
+   "Giacca contro vento e pioggia",
+   "Sul Baltico il tempo cambia in fretta, anche d'estate"
+  ],
+  [
+   "felpa",
+   "Una felpa",
+   "La sera è fresca anche in luglio"
+  ],
+  [
+   "tessera",
+   "Tessera sanitaria europea",
+   "Vale negli ospedali pubblici"
+  ],
+  [
+   "documento",
+   "Carta d'identità o passaporto",
+   "Tra un Paese e l'altro possono controllare"
+  ],
+  [
+   "spuntino",
+   "Borraccia e qualcosa da mangiare",
+   "I viaggi in treno sono lunghi e il bar è piccolo",
+   {
+    "blocks": [
+     "lt-trakai-castello"
+    ]
+   }
+  ],
+  [
+   "zecche",
+   "Antizecche e pantaloni lunghi",
+   "Nei boschi e nell'erba alta ci sono le zecche",
+   {
+    "months": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  [
+   "mascherina",
+   "Mascherina per dormire",
+   "In giugno e luglio la notte è corta e chiara",
+   {
+    "months": [
+     5,
+     6,
+     7
+    ]
+   }
+  ],
+  [
+   "costume",
+   "Costume e asciugamano",
+   "Per la spiaggia di Jūrmala",
+   {
+    "months": [
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  [
+   "sole",
+   "Cappello e crema solare",
+   "Le giornate sono lunghissime",
+   {
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  [
+   "caldo",
+   "Berretto, guanti e maglia termica",
+   "In gennaio e febbraio si gela quasi sempre",
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   "stivali",
+   "Scarpe impermeabili",
+   "La neve in città si scioglie e bagna",
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   "catarifrangente",
+   "Un catarifrangente",
+   "In Estonia chi cammina al buio deve averlo",
+   {
+    "months": [
+     9,
+     10
+    ],
+    "blocks": [
+     "ee-porta-viru"
+    ]
+   }
+  ]
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Tre Paesi, un'ora sola e una moneta sola: qui è sempre un'ora più tardi che in Italia, e si paga in euro. Quasi dappertutto si usa la carta."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Il Ministero degli Esteri chiede prudenza vicino ai confini con la Russia, Kaliningrad compresa, e con la Bielorussia. In Lettonia, nei distretti di confine, c'è lo stato di emergenza, con più controlli. I viaggi di questo catalogo restano lontani da lì."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "In Lituania sono vietati i simboli sovietici e nazisti, anche su magliette e ricordi. In Lettonia non si beve alcol per strada e nei parchi."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "ee-porta-viru"
+   ],
+   "text": "I treni tra Vilnius, Riga e Tallinn sono in vendita da un mese a dieci giorni prima, e per i lavori sui binari le ore cambiano spesso. L'ora giusta è quella sul biglietto: la si guarda di nuovo la sera prima."
+  },
+  {
+   "months": [
+    5,
+    6,
+    7
+   ],
+   "text": "Notti bianche: in giugno a Tallinn il sole tramonta verso le 22:40 e il buio vero non arriva mai. Si cena tardi e si passeggia con la luce, poi si chiudono le tende."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "text": "Le giornate sono corte: d'inverno a Riga fa buio nel pomeriggio, verso le quattro. Le visite all'aperto si fanno la mattina, e la sera restano le strade illuminate."
+  },
+  {
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "text": "Nei boschi, nei parchi e nell'erba alta ci sono le zecche, che possono portare malattie. Pantaloni lunghi, un prodotto sulla pelle e, la sera, un controllo dalla testa ai piedi."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "In stazione, al mercato di Riga e nelle vie affollate ci sono i borseggiatori. La borsa si tiene davanti, il telefono non si lascia sul tavolo."
+  }
+ ],
+ "phrases": [
+  [
+   "Laba diena",
+   "Buongiorno (Lituania)",
+   "lába dièna"
+  ],
+  [
+   "Ačiū",
+   "Grazie (Lituania)",
+   "aciù"
+  ],
+  [
+   "Prašau",
+   "Per favore (Lituania)",
+   "prasciáu"
+  ],
+  [
+   "Viso gero",
+   "Arrivederci (Lituania)",
+   "víso ghèro"
+  ],
+  [
+   "Labdien",
+   "Buongiorno (Lettonia)",
+   "lábdien"
+  ],
+  [
+   "Paldies",
+   "Grazie (Lettonia)",
+   "páldies"
+  ],
+  [
+   "Lūdzu",
+   "Per favore (Lettonia)",
+   "lúdzu"
+  ],
+  [
+   "Uz redzēšanos",
+   "Arrivederci (Lettonia)",
+   "uz rèdzesciànuos"
+  ],
+  [
+   "Tere",
+   "Ciao, buongiorno (Estonia)",
+   "tère"
+  ],
+  [
+   "Aitäh",
+   "Grazie (Estonia)",
+   "áitah"
+  ],
+  [
+   "Palun",
+   "Per favore (Estonia)",
+   "pálun"
+  ],
+  [
+   "Head aega",
+   "Arrivederci (Estonia)",
+   "hèad áega"
+  ]
+ ],
+ "entry": {
+  "documents": "Passaporto o carta d'identità elettronica (CIE), in corso di validità per tutto il viaggio.",
+  "visa": "Non serve: Lituania, Lettonia ed Estonia sono nell'Unione europea e nello spazio Schengen.",
+  "health": "Nessuna vaccinazione obbligatoria. Nei boschi e nei prati ci sono le zecche: il Ministero consiglia, sentito il medico, il vaccino contro l'encefalite da zecche. Si porta la tessera sanitaria europea, e conviene un'assicurazione con spese mediche e rimpatrio.",
+  "safety": "Valgono le normali precauzioni; attenzione ai borseggi nelle città vecchie, nelle stazioni e al mercato di Riga. Il Ministero chiede prudenza vicino ai confini con la Russia, Kaliningrad compresa, e con la Bielorussia. In Lettonia i distretti di confine sono in stato di emergenza, e ci sono più controlli anche in porto, aeroporto e stazione. In Estonia chiede particolare cautela lungo tutto il confine russo.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/LTU.pdf",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/LVA.pdf",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/EST.pdf"
+  ],
+  "checked_at": "2026-12-28",
+  "border": false
+ },
+ "driving": null,
+ "emergency": {
+  "numbers": [
+   [
+    "112",
+    "Tutte le emergenze, nei tre Paesi: polizia, ambulanza, pompieri"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/LTU.pdf",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/LVA.pdf",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/EST.pdf"
+  ],
+  "checked_at": "2026-12-28"
+ },
+ "embassy": {
+  "name": "Ambasciate d'Italia a Vilnius, Riga e Tallinn",
+  "address": "Vilnius: Žvejų g. 14A, emergenze +370 6 8262006. Riga: Teātra iela 9, +371 67216069, emergenze +371 29273027. Tallinn: Vene 2, +372 6276160, emergenze +372 5165723",
+  "phone": "+370 5 212 0620",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/LTU.pdf",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/LVA.pdf",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/EST.pdf"
+  ],
+  "checked_at": "2026-12-28"
+ }
+}

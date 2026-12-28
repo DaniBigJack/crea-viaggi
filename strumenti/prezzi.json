@@ -1826,6 +1826,93 @@
      "checked_at": "2026-12-26"
     }
    }
+  },
+  "baltici": {
+   "high": [
+    7,
+    8
+   ],
+   "local": {
+    "eur": 3,
+    "status": "ok",
+    "note": "City buses and trams: Vilnius 72 hours for 8 euros, Riga 3 days for 8, Tallinn 2 a ride. Most of it is on foot.",
+    "sources": [
+     "https://www.liveriga.com/en/17-public-transportation",
+     "https://visittallinn.ee/eng/visitor/plan/transport/arrival",
+     "https://en.wikivoyage.org/wiki/Vilnius"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "food": {
+    "eur": 32,
+    "status": "weak",
+    "note": "One adult, one day: breakfast 6 to 9, a simple lunch 7 to 10, a main dish in the evening 10 to 18, a coffee 3. The sum is ours. Tallinn is the dearest of the three.",
+    "sources": [
+     "https://www.riga-trip.com/guides/riga-money-budget-and-real-prices/",
+     "https://www.vilnius-escape.com/guides/vilnius-on-a-budget/",
+     "https://www.tallinn-trip.com/tools/tallinn-budget-calculator/",
+     "https://1001traveltips.com/tartu/"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "bases": {
+    "vilnius": {
+     "eur": [
+      62,
+      90
+     ],
+     "status": "weak",
+     "note": "Double room: guides say 45 to 80 and 50 to 70, about 62 in the middle; July and August 40 to 60% more. No figure comes from a booking site. Read through a web search in December 2026: look at the pages again.",
+     "sources": [
+      "https://lithuanialinks.com/en/lithuania-costs/",
+      "https://www.vilnius-escape.com/guides/vilnius-on-a-budget/",
+      "https://www.vilnius-escape.com/blog/is-lithuania-expensive/"
+     ],
+     "checked_at": "2026-12-28"
+    },
+    "riga": {
+     "eur": [
+      58,
+      78
+     ],
+     "status": "weak",
+     "note": "Double room: guesthouses and two or three star hotels, guides only; about 58 outside the summer and a third more in July and August. The quiet centre costs less than the old town. No figure comes from a booking site. Read through a web search in December 2026: look at the pages again.",
+     "sources": [
+      "https://www.riga-trip.com/guides/riga-money-budget-and-real-prices/",
+      "https://www.riga-trip.com/blog/the-honest-cost-of-a-weekend-in-riga-spring-2026/",
+      "https://www.riga-trip.com/guides/old-town-vs-art-nouveau-which-area-to-stay-in-riga/"
+     ],
+     "checked_at": "2026-12-28"
+    },
+    "tartu": {
+     "eur": [
+      60,
+      85
+     ],
+     "status": "weak",
+     "note": "Double room: guides only; about 60, and up to 85 in summer and in the days of the graduations. No figure comes from a booking site. Read through a web search in December 2026: look at the pages again.",
+     "sources": [
+      "https://www.estoniadestinations.com/blog/tartu-area-guide-where-to-book-near-the-centre/",
+      "https://1001traveltips.com/tartu/",
+      "https://estoniajourney.com/tartu-on-a-budget-how-to-explore-estonias-student-city-without-breaking-the-bank/"
+     ],
+     "checked_at": "2026-12-28"
+    },
+    "tallinn": {
+     "eur": [
+      65,
+      95
+     ],
+     "status": "weak",
+     "note": "Double room: guides only; about 65 outside the summer and 95 in July and August, less in Kalamaja than in the old town. No figure comes from a booking site. Read through a web search in December 2026: look at the pages again.",
+     "sources": [
+      "https://estoniajourney.com/tallinn-on-a-budget-how-to-experience-estonias-capital-without-breaking-the-bank/",
+      "https://estoniajourney.com/is-tallinn-expensive-your-guide-to-travel-costs-in-estonia/",
+      "https://www.tallinn-trip.com/tools/tallinn-budget-calculator/"
+     ],
+     "checked_at": "2026-12-28"
+    }
+   }
   }
  },
  "car_extra": {
@@ -2611,6 +2698,114 @@
     "https://egypttoursinfo.com/aswan-airport-transfers/"
    ],
    "checked_at": "2026-12-26"
+  },
+  "lt-bus-aeroporto": {
+   "eur": 1,
+   "status": "ok",
+   "note": "Ticket of 30 minutes; 1.25 for 60 minutes. Train 0.90.",
+   "sources": [
+    "https://ltglink.lt/en/trip-planning/vilnius-airport",
+    "https://en.wikivoyage.org/wiki/Vilnius",
+    "https://www.vilnius-escape.com/guides/vilnius-airport-to-city-centre/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "lt-treno-trakai": {
+   "eur": 1.8,
+   "status": "ok",
+   "note": "One adult, one way.",
+   "sources": [
+    "https://ltglinklivev1.blob.core.windows.net/cms/media/2026/11/vilnius-trakai-nuo-2026-12-13.pdf",
+    "https://www.govilnius.lt/visit-vilnius/places/trakai-castle",
+    "https://en.wikivoyage.org/wiki/Trakai"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "lv-bus-aeroporto": {
+   "eur": 1.5,
+   "status": "ok",
+   "note": "Bought before boarding; 1.81 on board.",
+   "sources": [
+    "https://www.liveriga.com/en/13353-how-to-get-from-riga-airport-to-the-city-center",
+    "https://www.liveriga.com/en/17-public-transportation",
+    "https://www.rigassatiksme.lv/en/current%20information/starting-18-april-a-night-bus-route-n22-centrs-lidosta-(centre-airport)-will-be-introduced/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "lv-treno-jurmala": {
+   "eur": 2.3,
+   "status": "ok",
+   "note": "One adult, one way.",
+   "sources": [
+    "https://www.visitjurmala.lv/en/whats-on/getting-here/",
+    "https://www.1188.lv/en/transport/trains/riga/majori/100001/100068"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "lv-treno-sigulda": {
+   "eur": 2.8,
+   "status": "weak",
+   "note": "2.80 on the ordinary trains, 3.80 on the ones for Valga. The page has no date.",
+   "sources": [
+    "https://www.1188.lv/en/transport/trains/riga/sigulda/100001/100122",
+    "https://www.1188.lv/en/transport/trains/sigulda/riga/100122/100001",
+    "https://elron.ee/sites/default/files/2026-12/Elron_Tallinn-Riia-Vilnius_EST-ENG_13dets.pdf"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "ee-treno-tartu-tallinn": {
+   "eur": 13,
+   "status": "weak",
+   "note": "One guide says 11.50 to 13.50. The official price was not found; Riga-Tallinn less Riga-Tartu is 11.40.",
+   "sources": [
+    "https://elron.ee/sites/default/files/2026-12/Elron_Tallinn-Riia-Vilnius_EST-ENG_13dets.pdf",
+    "https://elron.ee/sites/default/files/2026-12/Ida-l%C3%B5unasuund%20al%207.12.pdf",
+    "https://estoniajourney.com/elron-trains-estonia-routes-tickets-travel-tips/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "ee-tram-aeroporto": {
+   "eur": 2,
+   "status": "ok",
+   "note": "One hour, contactless card on the tram.",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/plan/transport/arrival",
+    "https://tallinntram.com/en/tram-line-t2/lennujaam/",
+    "https://tallinntram.com/en/tram-timetable/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "lt-treno-vilnius-riga": {
+   "eur": 24.9,
+   "status": "ok",
+   "note": "\"From\" price: it goes up when bought late.",
+   "sources": [
+    "https://elron.ee/en/Tallinn-Tartu-Riga-Vilnius-train-connection",
+    "https://elron.ee/sites/default/files/2026-12/Elron_Tallinn-Riia-Vilnius_EST-ENG_13dets.pdf",
+    "https://luxexpress.eu/en/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "lv-treno-riga-tartu": {
+   "eur": 14.5,
+   "status": "ok",
+   "note": "Fixed price on the page of Elron.",
+   "sources": [
+    "https://elron.ee/en/Tallinn-Tartu-Riga-Vilnius-train-connection",
+    "https://elron.ee/sites/default/files/2026-12/Elron_Tallinn-Riia-Vilnius_EST-ENG_13dets.pdf"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "lv-treno-riga-tallinn": {
+   "eur": 25.9,
+   "status": "ok",
+   "note": "Fixed price on the page of Elron.",
+   "sources": [
+    "https://elron.ee/en/Tallinn-Tartu-Riga-Vilnius-train-connection",
+    "https://elron.ee/sites/default/files/2026-12/Elron_Tallinn-Riia-Vilnius_EST-ENG_13dets.pdf",
+    "https://luxexpress.eu/en/"
+   ],
+   "checked_at": "2026-12-28"
   }
  },
  "tickets": {
@@ -2779,6 +2974,87 @@
     "https://the-nile.org/aswan/"
    ],
    "checked_at": "2026-12-26"
+  },
+  "lt-gediminas": {
+   "eur": 8,
+   "status": "ok",
+   "note": "One adult, full price.",
+   "sources": [
+    "https://www.govilnius.lt/visit-vilnius/places/the-gediminas-tower"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "lt-trakai-castello": {
+   "eur": 14,
+   "status": "ok",
+   "note": "One adult, full price.",
+   "sources": [
+    "https://trakaimuziejus.lt/en/lankytojams/darbo-laikas/",
+    "https://trakaimuziejus.lt/en/lankytojams/kainos/",
+    "https://www.govilnius.lt/visit-vilnius/places/trakai-castle",
+    "https://en.wikivoyage.org/wiki/Trakai"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "lv-duomo": {
+   "eur": 5,
+   "status": "ok",
+   "note": "One adult, full price.",
+   "sources": [
+    "https://www.liveriga.com/en/1158-riga-dome-cathedral-1",
+    "https://doms.lv/en/pages/47"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "lv-sigulda": {
+   "eur": 2.5,
+   "status": "ok",
+   "note": "One adult, full price.",
+   "sources": [
+    "https://www.latvia.travel/en/sight/livonian-order-sigulda-castle"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "lv-turaida": {
+   "eur": 9,
+   "status": "ok",
+   "note": "One adult, full price.",
+   "sources": [
+    "https://turaida-muzejs.lv/blog/2026/03/10/turaidas-muzejrezervata-stajas-speka-jauns-publisko-maksas-pakalpojumu-cenradis/",
+    "https://www.latvia.travel/en/sight/turaida-museum-reserve",
+    "https://www.latvia.travel/en/sight/gutmans-cave",
+    "https://en.wikipedia.org/wiki/Legend_of_Turaida_Rose"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "ee-kadriorg-palazzo": {
+   "eur": 15,
+   "status": "ok",
+   "note": "One adult, full price.",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174728/kadriorg-art-museum",
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174766/kadriorg-park"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "ee-porto-idrovolanti": {
+   "eur": 22,
+   "status": "ok",
+   "note": "One adult, full price.",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/175252/estonian-maritime-museum-at-the-seaplane-harbour"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "ee-kiek": {
+   "eur": 16,
+   "status": "ok",
+   "note": "One adult, full price.",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174740/kiek-in-de-kok-fortifications-museum",
+    "https://en.wikipedia.org/wiki/Kiek_in_de_K%C3%B6k,_Tallinn"
+   ],
+   "checked_at": "2026-12-28"
   }
  },
  "candidates": {

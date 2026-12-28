@@ -1,0 +1,322 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "ee-viru-raba",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "La palude di Viru",
+   "category": "natura",
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": null,
+   "cost_note": "Il bus costa pochi euro; una gita guidata nel parco di Lahemaa circa 97.",
+   "optional": false,
+   "weather": false,
+   "text": "Passerelle di legno tra pini bassi e laghetti scuri, nel parco di Lahemaa. La foto c'è. Mancano gli orari ufficiali dei bus da Tallinn, e la posizione della fermata: diventa pronta quando si leggono.",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/tours/541/day-trip-to-lahemaa-national-park-starting-from-tallinn",
+    "https://www.tallinn-trip.com/guides/viru-bog-hike-from-tallinn/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-paaskula",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "La torbiera di Pääsküla",
+   "category": "natura",
+   "ll": [
+    59.36586,
+    24.70921
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 0,
+   "cost_note": "Gratis.",
+   "optional": false,
+   "weather": false,
+   "open": "light",
+   "text": "Quattro chilometri di passerelle, un tratto che galleggia e una torre di legno, a mezz'ora dal centro. Manca una foto che dica il posto.",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/urban-nature/181772/paaskula-bog-nature-trail"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-telliskivi",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "Telliskivi, la città creativa",
+   "category": "citta",
+   "ll": [
+    59.43945,
+    24.7283
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis. Il museo di fotografia si paga a parte.",
+   "optional": false,
+   "weather": false,
+   "open": "any",
+   "text": "Vecchie fabbriche diventate studi, caffè e botteghe, con i murales sui muri. Manca una foto che dica il posto.",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/177829/telliskivi-creative-city"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-kumu",
+   "destination": "baltici",
+   "base": "tallinn",
+   "name": "Il Kumu, museo d'arte",
+   "category": "museo",
+   "ll": [
+    59.43622,
+    24.7962
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 16,
+   "cost_note": "16 euro, chiuso il lunedì.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "16:30"
+   ],
+   "closed_days": [
+    1
+   ],
+   "text": "Il museo più grande dell'Estonia, con l'arte del Paese dal Settecento a oggi. Manca una foto che dica il posto.",
+   "level": "researched",
+   "sources": [
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/175253/kumu-art-museum"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ee-erm",
+   "destination": "baltici",
+   "base": "tartu",
+   "name": "Il museo nazionale estone",
+   "category": "museo",
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 16,
+   "cost_note": "16 euro, chiuso il lunedì.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "16:00"
+   ],
+   "closed_days": [
+    1
+   ],
+   "text": "Il museo della vita degli estoni, in un edificio lungo costruito in fondo a una vecchia pista d'aereo. Mancano una foto e la posizione da una fonte.",
+   "level": "researched",
+   "sources": [
+    "https://www.erm.ee/kulasta/piletid/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lv-mercato",
+   "destination": "baltici",
+   "base": "riga",
+   "name": "Il mercato centrale di Riga",
+   "category": "mercato",
+   "ll": [
+    56.94426,
+    24.11674
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Entrare è gratis.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "07:00",
+    "17:00"
+   ],
+   "text": "Cinque hangar nati per gli zeppelin, dal 1930 pieni di pesce, pane nero e miele. Manca una foto che dica il posto.",
+   "level": "researched",
+   "sources": [
+    "https://www.liveriga.com/en/1597-riga-central-market"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lv-teste-nere",
+   "destination": "baltici",
+   "base": "riga",
+   "name": "La Casa delle Teste Nere",
+   "category": "museo",
+   "ll": [
+    56.94715,
+    24.10696
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": null,
+   "cost_note": "Da 6 a 13 euro: le fonti non sono d'accordo.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "16:00"
+   ],
+   "text": "Il palazzo dei mercanti, rifatto com'era dopo la guerra. Mancano una foto e un prezzo sicuro.",
+   "level": "researched",
+   "sources": [
+    "https://www.liveriga.com/en/2023-house-of-the-blackheads"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lv-san-pietro",
+   "destination": "baltici",
+   "base": "riga",
+   "name": "La torre di San Pietro",
+   "category": "panorama",
+   "ll": [
+    56.94757,
+    24.10933
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": null,
+   "cost_note": "Circa 9 euro nella maggior parte delle fonti del 2026, 13 in altre.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "17:00"
+   ],
+   "text": "Un ascensore porta a 57 metri, sopra tutta la città vecchia. Mancano una foto e un prezzo sicuro.",
+   "level": "researched",
+   "sources": [
+    "https://www.liveriga.com/en/1628-st-peter-s-church"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lv-museo-aperto",
+   "destination": "baltici",
+   "base": "riga",
+   "name": "Il museo etnografico all'aperto",
+   "category": "museo",
+   "ll": [
+    56.99496,
+    24.26962
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "Prezzo non trovato.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "15:00"
+   ],
+   "text": "Case, mulini e chiese di legno portati qui da tutta la Lettonia, sulla riva di un lago. Mancano il prezzo, una foto e il tragitto in bus.",
+   "level": "researched",
+   "sources": [
+    "https://www.liveriga.com/en/1153-latvian-ethnographic-open-air-museum"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lt-porta-aurora",
+   "destination": "baltici",
+   "base": "vilnius",
+   "name": "La Porta dell'Aurora",
+   "category": "mura",
+   "ll": [
+    54.67427,
+    25.28951
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "07:00",
+    "18:00"
+   ],
+   "text": "L'unica rimasta delle dieci porte della città, con una cappella sopra l'arco. Manca una foto che dica il posto.",
+   "level": "researched",
+   "sources": [
+    "https://www.govilnius.lt/visit-vilnius/places/gates-of-dawn"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lt-santi-pietro-paolo",
+   "destination": "baltici",
+   "base": "vilnius",
+   "name": "Santi Pietro e Paolo",
+   "category": "chiesa",
+   "ll": [
+    54.69409,
+    25.30611
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "06:00",
+    "18:00"
+   ],
+   "text": "Circa duemila figure di stucco bianco, fatte da maestri italiani. Manca una foto che dica il posto.",
+   "level": "researched",
+   "sources": [
+    "https://www.govilnius.lt/visit-vilnius/places/church-of-st-peter-and-st-paul"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lt-museo-occupazioni",
+   "destination": "baltici",
+   "base": "vilnius",
+   "name": "Il museo delle occupazioni",
+   "category": "museo",
+   "ll": [
+    54.68797,
+    25.2706
+   ],
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 6,
+   "cost_note": "6 euro, chiuso il lunedì e il martedì.",
+   "optional": false,
+   "weather": false,
+   "open": [
+    "10:00",
+    "16:00"
+   ],
+   "closed_days": [
+    1,
+    2
+   ],
+   "text": "Nel palazzo che fu della Gestapo e poi del KGB, con le celle nei sotterranei. Pesante, non per i bambini. Manca una foto che dica il posto.",
+   "level": "researched",
+   "sources": [
+    "https://www.govilnius.lt/visit-vilnius/places/museum-of-occupations-and-freedom-fights"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ ]
+}
