@@ -104,6 +104,8 @@ The steps are in `LAVORO.md`. For this app:
 - `config.js`, `partner.js` and the texts are public. No numbers of clients, no keys, **never Daniele's home address**.
 - Never change the repository `DaniBigJack/Viaggi`: it is another app, on the same address.
 
+- The page test «Cambia qualcosa, con l'AI: la legge solo…» sometimes stops on a tap that finds nothing in 10 seconds: 2 times of 6 on `main` alone on 28 December 2026. It was not looked into: a test that hurries, or a page that draws itself again under the finger.
+
 ## Not tried
 
 A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the real Google after the security rule of 24 December 2026. The build in Windows PowerShell 5.1 after the cost per day. The real Firebase Hosting. What Google shows from the search links, from a cloud chat.
