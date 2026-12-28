@@ -2,11 +2,13 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (28 December 2026, evening): facts being read, NOTHING written in `catalogo/`
+## State now (28 December 2026, 23:45 UTC): STOPPED, nothing written in `catalogo/`
+
+**The lead chat stopped Peru on 28 December 2026** because of the sentence of the Italian ministry below: our rule is to leave out what they advise against. The lead chat tells Daniele. This file keeps the facts for the day the advice changes. **To start again:** read the sheet of viaggiaresicuri.it first; if the sentence is gone, or Daniele decides otherwise, the plan is below. Everything marked "ricerca" must be read on its page.
 
 Branch `claude/peru`, from `claude/georgia`. Before: 1,012 answers with fewer than three proposals, 17 empty (without a car 3,627 and 66), counted again here.
 
-**Open question for the lead chat and Daniele, before any trip is built.** The sheet of viaggiaresicuri.it (6 December 2026) has a general sentence: «si invitano i connazionali [...] ad evitare di recarsi, per qualsiasi ragione, nelle zone periferiche delle principali città, così come nelle zone all'interno del Paese». Word for word it covers Cusco, Puno and Arequipa. The same sheet then treats Cusco and Machu Picchu as main tourist places where people should pay "particolare attenzione", says how to travel inside the country (plane, main bus companies) and names the trains Cusco - Machu Picchu, Cusco - Puno, Arequipa - Puno. gov.uk and travel.gc.ca do not advise against these areas. Our rule is to leave out what they advise against, so this is not ours to decide.
+**Why it stopped.** The sheet of viaggiaresicuri.it (6 December 2026) has a general sentence: «si invitano i connazionali [...] ad evitare di recarsi, per qualsiasi ragione, nelle zone periferiche delle principali città, così come nelle zone all'interno del Paese». Word for word it covers Cusco, Puno and Arequipa. The same sheet then treats Cusco and Machu Picchu as main tourist places where people should pay "particolare attenzione", says how to travel inside the country (plane, main bus companies) and names the trains Cusco - Machu Picchu, Cusco - Puno, Arequipa - Puno. gov.uk and travel.gc.ca do not advise against these areas.
 
 ## Plan proposed to the lead chat (targets, not routes; nothing is built)
 
