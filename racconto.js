@@ -190,7 +190,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
 
   // ——— la frase ———
   const N = `(\\d{1,3}|un|uno|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|tredici|quattordici|quindici|venti|trenta)`, M = `(${MESI.join('|')})`, CORTI = `(${MESI.join('|')}|gen|feb|mar|apr|mag|giu|lug|ago|sett?|ott|nov|dic)`, mese = w => MESI.findIndex(m => m.startsWith(w.slice(0, 3))) + 1;
-  const FRA = `(?:(?:a|ad|al|allo|alla|ai|in|nel|nella|il|lo|la|i|gli|le|di|del|dei|della|da|dal|un|una|uno|e|o|ne|mi|ci|si|vogliamo|voglio|vorremmo|vorrei|cerchiamo|cerco|piace|piacciono|piacerebbe|amo|amiamo|sopport\\w+|regg\\w+|andare|partire|viaggiare|fare|stare|posso|possiamo|troppo|tanto|molto|per|con|sia|essere|siamo|sono|ancora|certo|proprio|affatto|post[oi]|viaggi\\w*|vacanz\\w+|clima|paes[ei]|mare|local\\w+)\\s+|l'|d'|dell'|all'|nell'|dall')*`;
+  const FRA = `(?:(?:a|ad|al|allo|alla|ai|in|nel|nella|il|lo|la|i|gli|le|di|del|dei|della|da|dal|un|una|uno|e|o|ne|mi|ci|si|vogliamo|voglio|vorremmo|vorrei|cerchiamo|cerco|piace|piacciono|piacerebbe|amo|amiamo|sopport\\w+|regg\\w+|andare|partire|viaggiare|fare|stare|posso|possiamo|troppo|tanto|molto|per|con|sia|essere|siamo|sono|ancora|certo|proprio|affatto|post[oi]|viaggi\\w*|vacanz\\w+|clima|paes[ei]|mare|local\\w+|cos[ae]|roba|percors\\w+|sentier\\w+|escursion\\w+)\\s+|l'|d'|dell'|all'|nell'|dall')*`;
   const NEGA = re(`\\b(?:non|tranne|evit\\w*|eccetto|esclus\\w+|mai|niente|nessun\\w*|no|odi\\w+|detest\\w*|senza|basta)\\s+${FRA}(?:[\\w]+\\s+(?:e|o|ne)\\s+${FRA})?$`, '');
   const PASSATO = /\b(?:siamo|sono|eravamo|ero) (?:gia |appena )?(?:stat|andat|tornat)[aieo]\b|\b(?:abbiamo|ho) (?:gia |appena )?(?:visto|fatto|visitato)\b|\bgia (?:stat|vist|visitat)[aieo]\b|\bl'anno scorso\b/;
   const GENTE = '(?:bambin|bimb|ragazz|figli|minor|neonat|nipot)\\w*', CARO = "(?:moglie|marito|fidanzat[oa]|ragazz[oa]|compagn[oa]|partner|amic[oa]|sorella|fratello|madre|mamma|padre|papa|babbo|figli[oa]|nonn[oa]|cugin[oa]|zi[oa]|suocer[oa]|cognat[oa]|nipote|nipotin[oa]|bambin[oa]|bimb[oa]|neonat[oa]|collega)\\b";
@@ -244,14 +244,14 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     const UNO = `(?:(?:il |la |un |una |un')?(?:mi[ao] |nostr[aoei] |su[ao] )?${CARO}|(?:i |le )?(?:mie[i]? |nostr[ie] )?${N} ${GENTE}|un[ao]? ${GENTE}|i miei genitori)`, loro = s => (s.match(re(`\\b${CARO}`)) || []).length + (/i miei genitori/.test(s) ? 2 : 0) + [...s.replace(re(`\\b${CARO}`), ' ').matchAll(re(`\\b${N} ${GENTE}`))].reduce((n, y) => n + numero(y[1]), 0);
     trova(`\\b${N} (?:adult[oi]|amici|amiche)(?:(?:,| e| con| piu| \\+) ?${N} ${GENTE})?`, (m, a, z) => (m[2] || /adult/.test(m[0])) && quanti(numero(m[1]) + (m[2] ? numero(m[2]) : 0), a, z));
     trova(`\\b(?:famiglia|gruppo) (?:di|da) ${N}\\b(?: persone)?`, (m, a, z) => quanti(numero(m[1]), a, z));
-    trova(`\\b(?:siamo |in )?${N} coppie\\b`, (m, a, z) => quanti(numero(m[1]) * 2, a, z));
+    trova(`\\b(?:siamo |in )?${N} coppie(?:(?:,| e| con| piu)(?: con)? (?:${N} ${GENTE}|((?:i |le |dei |delle )?(?:rispettiv\\w+ |nostr[ie] )?${GENTE})))?\\b`, (m, a, z) => !m[3] && quanti(numero(m[1]) * 2 + (m[2] ? numero(m[2]) : 0), a, z));   // "due coppie con i bambini" non dice quanti sono
     // "Io e altre tre amiche", "con i miei due amici": chi scrive non è fra loro
     trova(`\\b(?:con|insieme a|io(?:,| e| con| piu)) (?:i |le )?(?:mie[i]? )?(?:altr[ie] )?${N} (?:altr[ie] )?(?:amic\\w+|person\\w+|collegh\\w+|cugin[ie]|sorelle|fratelli)`, (m, a, z) => quanti(numero(m[1]) + 1, a, z));
     // Una coppia o due genitori con i figli, se si dice quanti sono. "Mia madre con due figli" non parla di chi scrive
     trova(`\\b(?:(?:siamo |per )?una coppia|(?:mamma|papa|babbo)(?:,| e)? (?:mamma|papa|babbo))(?:,| e| con| piu) ${N} ${GENTE}`, (m, a, z) => quanti(2 + numero(m[1]), a, z));
     trova(`\\b(?:mamma|papa|babbo|madre|padre)(?: single| sol[ao]| separat[ao])? (?:con|e) ${N} ${GENTE}`, (m, a, z) => prima(a, 'mia|mio|sua|suo|nostr[ao]|la|il|e|con|io|,') ? false : quanti(1 + numero(m[1]), a, z));
     trova('\\b(?:mamma|madre|papa|babbo|padre) e figli[ao]\\b', (m, a, z) => prima(a, 'mia|mio|sua|suo|nostr[ao]|la|il|e|con|io|,') ? false : quanti(2, a, z));
-    const GRUPPO = '(?:persone|pax|adulti|amic\\w+|ragazz\\w+)', tanti = (m, a, z) => { const w = m.slice(1).find(Boolean); return !/^una?$|^uno$/.test(w) && !/^per \S+$/.test(m[0]) && quanti(numero(w), a, z); };
+    const GRUPPO = '(?:persone|pax|adulti|amic\\w+|ragazz\\w+)', tanti = (m, a, z) => { const w = m.slice(1).find(Boolean); return !/^una?$|^uno$/.test(w) && !/^per \S+$/.test(m[0]) && !(/ragazz/.test(m[0]) && prima(a, 'con|piu|e')) && quanti(numero(w), a, z); };   // "una famiglia con tre ragazzi" non sono tre persone
     trova(`\\b(?:noi ${N}(?:,| e| con| piu)|(?:siamo |saremo )?(?:in )?${N} piu) (${UNO}(?:(?:,| e| con| piu) ${UNO})*)`, (m, a, z) => { const n = numero(m[1] || m[2]), x = m[0].replace(/^.*?(?:,| e| con| piu) /, ''); return n > 1 && quanti(n + loro(x), a, z); });
     // "Mia moglie, io e i miei due figli": chi scrive può stare in mezzo
     trova(`\\b(?:mi[ao] )${CARO}(?:,| e| ed) io\\b((?:(?:,| e| con| ed) ${UNO})*)`, (m, a, z) => { if (/^ ?(?:,|e) (?:i|le|gli|altr|dei|degli) /.test(t.slice(z))) return false; return quanti(2 + loro(m[1] || ''), a, z); });
@@ -299,6 +299,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     trova(/\b(?:il )?(?:prezzo|costo|budget) (?:non (?:e un problema|importa|conta)|non ci interessa|libero|indifferente)\b/g, (m, a, z) => dice('budget', [1, 2], a, z, { forse: true }));
     trova(/\b(?:budget|spesa|fascia) (?:medi[oa][- ](?:bass|alt)[oa]|(?:bass|alt)[oa][- ]medi[oa])\b/g, (m, a, z) => dice('budget', /bass/.test(m[0]) ? [0, 1] : [1, 2], a, z, { forse: true }));
     trova(/\b(?:budget (?:medio|normale)|spesa media)\b/g, (m, a, z) => dice('budget', 1, a, z));
+    trova(/\b(?:siamo|sono|siam|resto|restiamo) (?:rimast\w+ |quasi |sempre |un po' |completamente )?al verde\b/g, (m, a, z) => dice('budget', 0, a, z));   // senza soldi, non in mezzo ai prati
     trova(/\blow ?cost\b|\beconomic\w*|\bspend\w+ (?:il )?(?:molto |pochissim)?(?:poco|meno possibile|meno|minimo|o)\b|\bpoch\w* (?:soldi|spesa|budget)|\bpoco budget\b|\bbudget (?:molto )?(?:bass|ridott|limitat|piccol|risicat|contenut|minim|strett)\w+|\bbasso budget\b|\brisparmi\w*|\bsquattrinat\w+|\ba buon mercato\b/g, (m, a, z) => nega(a) ? false : dice('budget', 0, a, z));
 
     // ——— quanti giorni ———

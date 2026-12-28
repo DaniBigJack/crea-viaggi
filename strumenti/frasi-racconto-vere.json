@@ -1,0 +1,22 @@
+[
+["vorremmo camminare ma non cose estreme, 8 giorni a maggio",{"mese":5,"giorni":8,"fatica":[null,1,2,3],"voglie":"cammini"}],
+["niente roba estrema, siamo in quattro",{"persone":4,"fatica":[null,1,2,3]}],
+["escursioni sì, ma niente percorsi estremi, a giugno",{"mese":6,"fatica":[null,1,2,3],"voglie":"cammini"}],
+["cerchiamo trekking estremi per dieci giorni a luglio",{"mese":7,"giorni":10,"fatica":[4,5],"voglie":"cammini"}],
+["non vogliamo cose care, una settimana ad aprile",{"mese":4,"giorni":7,"budget":[null,0,1]}],
+["siamo una famiglia con tre ragazzi, ad agosto",{"mese":8}],
+["partiamo con due ragazzi di 12 e 15 anni, 9 giorni",{"giorni":9}],
+["siamo quattro ragazzi, una settimana a luglio",{"mese":7,"giorni":7,"persone":4}],
+["tre ragazze in cerca di mare, giugno",{"mese":6,"persone":3,"voglie":"mare"}],
+["due coppie con un neonato, fine maggio, 8 giorni tranquilli",{"mese":5,"giorni":8,"persone":5,"fatica":[null,1,2]}],
+["siamo due coppie con tre bambini, 7 giorni a giugno",{"mese":6,"giorni":7,"persone":7}],
+["due coppie con bambini, a settembre",{"mese":9}],
+["due coppie con i figli piccoli, a settembre",{"mese":9,"fatica":[null,1,2]}],
+["siamo tre coppie, 5 giorni a ottobre",{"mese":10,"giorni":5,"persone":6}],
+["siamo al verde ma abbiamo voglia di partire, una settimana a novembre",{"mese":11,"giorni":7,"budget":0}],
+["sono al verde, 6 giorni a marzo",{"mese":3,"giorni":6,"budget":0,"persone":[null,1]}],
+["siamo rimasti al verde dopo le feste, 5 giorni a febbraio",{"mese":2,"giorni":5,"budget":0}],
+["vogliamo tanto verde e silenzio, 6 giorni a maggio",{"mese":5,"giorni":6,"selvaggio":[null,3,4,5],"voglie":"natura"}],
+["non siamo al verde, possiamo spendere, 7 giorni ad aprile",{"mese":4,"giorni":7,"budget":[null,1,2]}],
+["quattro giorni a contatto con il verde a giugno",{"mese":6,"giorni":4,"selvaggio":[null,3,4,5],"voglie":"natura"}]
+]
