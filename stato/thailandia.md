@@ -91,3 +91,7 @@ Food 17 a day: the dish prices of a second guide (50 to 300 baht) agree. The cos
 **Tests of the second check:** the build refuses nothing. `prova-abbina` 34, `prova-componi` 222, `prova-costi` 18, `prova-google` 34, `prova-scambi` 27, `prova-vecchi` 4, `prova-trasloco` 28, `prova-voli` on the five routes in four parts 163 + 162 + 162 + 162, `prova-valida.ps1` in four parts 225 + 224 + 224 + 224: all passed. `prova-pagine` 72 and 1 not: request 1 above. The five routes at 390x844 in two months each, every section and every day opened: no page errors, nothing wider than the screen. Not seen: the live map, a real phone.
 
 **Next:** 1. the line of the test above (app chat); 2. the times Bangkok to Ayutthaya after 14 March 2027; 3. the entry fee of 450 baht.
+
+## Draft of Erawan, 28 December 2026
+
+`th-erawan` (draft): `open` 08:00-12:30. thainationalparks.com, opened on 28 December 2026: 8 to about 16:30, no entry after 15:30; our visit is 4 hours.

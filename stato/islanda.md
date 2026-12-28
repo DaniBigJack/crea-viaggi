@@ -124,3 +124,9 @@ Both KEF - KEF, `vehicle` "public". 11 new places, 3 links (`is-bus-aeroporto`, 
 **Closed to this network:** icelandia.com, flybus.is, vegagerdin.is, sliceoficeland.is, elding.is, hallgrimskirkja.is, reykjavik.is, harpa.is. `airportdirect.is` says no to programs in robots.txt: not opened. `straeto.is` forbids `/api/` and the pages of single stops.
 
 **Next:** 1. in spring the summer timetable of buses 51, 53 and 55, and the fare; 2. a photo for Viðey; 3. the hour of the south coast tour.
+
+## Opening hours of Glaumbær, 28 December 2026
+
+`is-glaumbaer` has `open` 10:00-15:00. The page of northiceland.is, opened again on 28 December 2026: 20 May to 20 September every day 10-18; from 1 April to 19 May and from 21 September to 20 October only on weekdays, 10-16. The shorter one counts. It still gives the prices of 2023 and 2024.
+
+**A day that can clash:** `is-selvaggia` goes there on day 4 at 14:00, also in September. On a Saturday or Sunday after 20 September (25 and 26 September 2027) the farm is closed. `closed_days` cannot say "from 21 September", so only the warning says it.
