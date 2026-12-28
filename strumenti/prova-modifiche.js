@@ -74,7 +74,7 @@ function guai(q, P, { route, via, r, k, cat, ora, chiesti = [] }) {
 async function figlio() {
   const cat = await A.carica(leggi), regole = cat.regole;
   process.on('message', async ({ id, tutto }) => {
-    const P = await apri(id, cat), { D, tempi } = P, E = { id, n: {}, guai: [], cercati: 0, vuoti: [], altri: 0, lento: 0, posti: [0, 0], senza: {}, corse: 0, notti: 0 };
+    const P = await apri(id, cat), { D, tempi } = P, E = { id, n: {}, guai: [], cercati: 0, vuoti: [], altri: 0, lento: 0, posti: [0, 0], lista: [0, 0], senza: {}, corse: 0, notti: 0 };
     for (const [i, { route, via }] of P.vie.entries()) {
       const com = JSON.stringify(route), base = A.risposte(route, D, regole.matching), mesi = tutto ? route.months : [route.months[i % route.months.length]];
       for (const mese of mesi) {
@@ -94,6 +94,9 @@ async function figlio() {
       // Un posto che si vuole vedere: quattro per percorso, e poi due insieme
       { const r = { ...base, mese: mesi[0] }, { ora } = M.cerca(route, D, r, tempi, regole, '', { voglie: [] }), L = ora ? M.chiedibili(ora, D, r) : [], scelti = L.filter((_, j) => j % Math.ceil(L.length / 4) === i % Math.ceil(L.length / 4)), nome = `${route.id}${via && ':' + via} ${r.mese}`, riusciti = [];
         const va = (chiesti, tieni = []) => { const t0 = performance.now(), x = M.aggiungi(route, D, r, tempi, regole, '', { vedere: chiesti, tieni }); E.lento = Math.max(E.lento, performance.now() - t0); for (const q of x.proposte) { for (const g of guai(q, P, { route, via, r, k: 'vedere', cat, ora, chiesti: chiesti.filter(b => !x.senza.some(y => y.b === b)) })) E.guai.push([nome, 'vedere ' + chiesti, q.ricetta, g]); if (tieni.some(b => !luoghi(q.route).includes(b))) E.guai.push([nome, 'tolto quello da tenere', q.ricetta]); } return x; };
+        // La lista di cambia.js li prova tutti di fila e a pezzi, tenendo i conti già fatti: ognuno deve avere la stessa risposta che ha da solo, in un viaggio aperto adesso
+        const ricette = x => x.proposte.map(q => q.ricetta).join(' '), fila = new Map(L.map(b => { const g = M.aPezzi(route, D, r, tempi, regole, '', { vedere: [b.id] }); for (;;) { const { done, value } = g.next(); if (done) return [b.id, ricette(value)]; } })); E.lista[0] += L.length; E.lista[1] += [...fila.values()].filter(Boolean).length;
+        for (const b of scelti) if (ricette(M.aggiungi({ ...route }, D, r, tempi, regole, '', { vedere: [b.id] })) !== fila.get(b.id)) E.guai.push([nome, 'vedere ' + b.id, 'in fila con gli altri la risposta è un\'altra']);
         for (const b of scelti) { const x = va([b.id]), q = x.proposte[0]; E.posti[0]++; if (q) { E.posti[1]++; const letti = y => y.route.days.map(d => d.base).filter((b, i, L) => b !== L[i - 1]).join(); if (q.route.days.some(d => d.nuova && d.stops.some(s => s.link))) E.corse++; if (letti(q) !== letti(ora)) E.notti++; riusciti.push(b.id); const perso = M.differenze(ora, q).via[0]; if (perso) va([b.id], [perso.id]); } else { const che = x.senza[0]?.che; E.senza[che] = (E.senza[che] || 0) + 1; } }
         if (riusciti.length > 1) va(riusciti.slice(0, 2)); }
       if (JSON.stringify(route) !== com) E.guai.push([route.id, 'il percorso scritto è cambiato']);
@@ -145,6 +148,7 @@ async function padre() {
   prova('ogni desiderio riesce in qualche percorso', Object.keys(M.VOGLIE).every(k => n[k]?.[1]), n);
   prova(`dove non riesce, ${somma(x => x.altri)} volte c'è un altro viaggio da guardare`, somma(x => x.altri) > 0);
   { const [n, si] = [0, 1].map(j => somma(x => x.posti[j])), W = {}; for (const x of E) for (const k in x.senza) W[k] = (W[k] || 0) + x.senza[k]; prova(`${n} posti chiesti, ${si} con una giornata nuova (${Math.round(si / n * 100)}%), ${somma(x => x.corse)} volte con una corsa e ${somma(x => x.notti)} dormendo altrove; degli altri si sa il perché`, si / n > .25 && somma(x => x.corse) && somma(x => x.notti) && Object.keys(W).every(k => ['gia', 'mese', 'mezzo', 'senzaauto', 'corse', 'isola', 'strada', 'lontano', 'fatica', 'tempo'].includes(k)), W); }
+  { const [n, si] = [0, 1].map(j => somma(x => x.lista[j])); prova(`${n} posti nelle liste, ${si} per cui un giorno c'è: provati di fila o da soli la risposta è la stessa`, si > 200 && !male.some(x => /in fila/.test(x[2]))); }
   prova('la ricerca più lenta resta sotto i 2 secondi', Math.max(...E.map(x => x.lento)) < 2000, E.map(x => [x.id, Math.round(x.lento)]));
   console.log('      ' + Object.entries(n).map(([k, [a, b]]) => `${M.VOGLIE[k][0]} ${Math.round(b / a * 100)}%`).join(', ') + `. La più lenta: ${Math.round(Math.max(...E.map(x => x.lento)))} ms`);
   console.log(`\n${ok} ok, ${ko} no`); process.exit(ko ? 1 : 0);

@@ -125,7 +125,8 @@
     for (const x of D.routes) for (const y of [x, ...(x.variants || [])]) (y.days || []).forEach((d, i) => { if (!AUTO.includes(K.modo(d, x)) || d.stops.some(s => s.link)) return; const P = [y.days[i - 1]?.base || (i ? null : x.airport), ...d.stops.map(s => s.block), d.base].filter(Boolean); P.forEach(p => unisci(P[0], p)); });
     for (const b of Object.values(D.blocks)) if (D.bases[b.base]) unisci(b.id, b.base);   // il letto di un posto è il paese più vicino
     const punti = [...Object.keys(D.bases), ...Object.keys(D.blocks)]; punti.forEach((a, i) => punti.slice(i + 1).forEach(z => { if (capo(a) !== capo(z) && (T(a, z) ?? 999) <= 30) unisci(a, z); }));
-    TERRE.set(D, di = capo); return di;
+    const fatti = new Map(); di = x => { let c = fatti.get(x); if (c === undefined) fatti.set(x, c = capo(x)); return c; };
+    TERRE.set(D, di); return di;
   }
   // Senza auto, da un punto all'altro si va senza prendere una corsa solo se sono a un passo, o se sono dello stesso paese: vicino in auto non vuol dire vicino
   // Nello stesso paese, ma lontano, dove una corsa fa quasi tutta la strada (la miniera di Wieliczka da Cracovia, l'altra riva del Nilo) quella strada si fa con la corsa, mai senza: neanche come ultimo pezzo dopo un'altra corsa
@@ -136,7 +137,11 @@
     return (a, z) => { const x = T(a, z); return x != null && (x <= 15 || x <= vicino && di(a) === di(z) && !conCorsa(a, z, x)) ? x : null; };
   }
   // Quello che serve per montare giornate: le distanze, le corse di quel mese e come ci si arriva da un punto all'altro senza auto, con una corsa o due
+  // L'ultima si tiene: chi prova un posto dopo l'altro sullo stesso viaggio (la lista di cambia.js) non rifà ogni volta le stesse strade e gli stessi orari (conti)
+  // Le giornate già montate (orari) no: fra due ordini uguali vince il primo provato, e un posto deve avere la stessa risposta da solo e in fila con gli altri
+  let ultima = null;
   function officina(com, D, r, tempi, regole) {
+    if (ultima && ultima.com === com && ultima.D === D && ultima.tempi === tempi && ultima.regole === regole && ultima.mese === r.mese) return { ...ultima.o, orari: new Map() };
     const n = K.controlla.indici.get(tempi) || new Map(tempi.points.map((p, i) => [p, i])), T = (a, z) => a === z ? 0 : tempi.min[n.get(a)]?.[n.get(z)] ?? null, terra = terre(D, T);
     // Due corse di fila solo se la seconda non si prende già da dove si è: altrimenti la prima riempie solo l'attesa (il taxi per l'aeroporto, e poi il traghetto sotto casa)
     // Non si cambia corsa davanti a un posto da visitare senza guardarlo: quello è una tappa, non una fermata
@@ -145,7 +150,8 @@
       for (const c of L) { const p = qui(a, c.da); if (p == null) continue; const q = qui(c.a, z); if (q != null) V.push([[p, c], [q]]); else if (!D.blocks[c.a]) for (const e of L) { if (e.l === c.l || qui(a, e.da) != null) continue; const m = qui(c.a, e.da), f = qui(e.a, z); if (m != null && f != null) V.push([[p, c], [m, e], [f]]); } }
       VIE.set(k, V.sort((a, z) => a.length - z.length)); return V;
     };
-    return { com, D, r, regole, T, qui, terra, vie, orari: new Map(), stampi: new Map() };
+    const o = { com, D, mese: r.mese, regole, T, qui, terra, vie, conti: new Map(), stampi: new Map(), orari: new Map() }; ultima = { com, D, tempi, regole, mese: r.mese, o };
+    return o;
   }
   // Gli orari di una giornata da un letto (da) a un altro (al): si parte alle 9 (prima solo per prendere una corsa), fra un posto e l'altro c'è la strada, a metà il pranzo, e chi ha un orario di apertura si visita aperto. null = non ci sta
   function orari({ D, T, qui, terra, vie }, da, al, visite, m) {
@@ -179,13 +185,14 @@
     if (!vai(al) || !sera && t > 1200 || t > 1500) return null;
     return { si, strada, fine: t };
   }
+  const conto = (o, da, al, L, m) => { const k = [da, al, m, ...L].join(); let y = o.conti.get(k); if (y === undefined) o.conti.set(k, y = orari(o, da, al, L, m)); return y; };
   const ordini = L => L.length < 2 ? [L] : L.flatMap((x, i) => ordini([...L.slice(0, i), ...L.slice(i + 1)]).map(y => [x, ...y]));
   // La giornata con queste visite, partendo dal letto da e dormendo in al, muovendosi come m: { x: il pezzo di ricetta, strada }. L'ordine è quello con meno strada. null = non ci sta
   function monta(o, da, al, visite, m) {
-    const { com, D, r } = o, k = [da, al, m, ...[...visite].sort()].join(); if (o.orari.has(k)) return o.orari.get(k);
-    const bene = visite.some((b, i) => visite.slice(i + 1).some(c => gemelli(D.blocks[b], D.blocks[c]))) ? null : ordini(visite).map(L => orari(o, da, al, L, m)).filter(Boolean).sort((a, b) => a.strada - b.strada || a.fine - b.fine)[0];
+    const { com, D, mese } = o, k = [da, al, m, ...[...visite].sort()].join(); if (o.orari.has(k)) return o.orari.get(k);
+    const bene = visite.some((b, i) => visite.slice(i + 1).some(c => gemelli(D.blocks[b], D.blocks[c]))) ? null : ordini(visite).map(L => conto(o, da, al, L, m)).filter(Boolean).sort((a, b) => a.strada - b.strada || a.fine - b.fine)[0];
     // Il giorno da cui si prende il letto: di questo viaggio se c'è, se no di un altro. Quello con meno da togliere: la ricetta resta corta
-    const ks = al + '|' + m; if (bene && !o.stampi.has(ks)) o.stampi.set(ks, [{ x: com, r: '' }, ...D.routes.filter(x => !x.retired && x.id !== com.id && x.months.includes(r.mese)).map(x => ({ x, r: x.id }))].flatMap(({ x, r: id }) => x.days.flatMap((d, g) => d.base === al && (K.modo(d, x) === m || com.vehicle === '4x4' && m === '4x4' && K.modo(d, x) === 'car') ? [{ r: id, v: '', g, ...(d.stops.length ? { no: [...new Set(d.stops.map(s => s.block || s.link))] } : {}) }] : [])).map(x => ({ x, n: x.r.length + (x.no || []).join('----').length })).sort((a, b) => a.n - b.n)[0]?.x || null);
+    const ks = al + '|' + m; if (bene && !o.stampi.has(ks)) o.stampi.set(ks, [{ x: com, r: '' }, ...D.routes.filter(x => !x.retired && x.id !== com.id && x.months.includes(mese)).map(x => ({ x, r: x.id }))].flatMap(({ x, r: id }) => x.days.flatMap((d, g) => d.base === al && (K.modo(d, x) === m || com.vehicle === '4x4' && m === '4x4' && K.modo(d, x) === 'car') ? [{ r: id, v: '', g, ...(d.stops.length ? { no: [...new Set(d.stops.map(s => s.block || s.link))] } : {}) }] : [])).map(x => ({ x, n: x.r.length + (x.no || []).join('----').length })).sort((a, b) => a.n - b.n)[0]?.x || null);
     const st = bene && o.stampi.get(ks), y = st ? { x: { ...st, si: bene.si }, strada: bene.strada } : null; o.orari.set(k, y); return y;
   }
   // Senza auto non basta che un posto sia vicino: deve dirlo il catalogo (car_free), o ci deve andare già un viaggio senza auto dormendo nel suo paese, o arrivandoci con una corsa. È la regola di scambi.js
@@ -400,13 +407,15 @@
   const gemelli = (a, b) => !!a && !!b && a.id !== b.id && a.photo === b.photo && Math.abs(a.ll[0] - b.ll[0]) + Math.abs(a.ll[1] - b.ll[1]) < .002;   // la stessa foto nello stesso punto: il nome non basta, a Rethymno il porto e la fortezza sono due posti
   // Un posto che si vuole vedere: si monta una giornata nuova attorno a lui, al posto di una che c'è (tenendo quello che ci sta) o in più.
   // vuoi: { vedere: [luoghi], tieni: [...], voglie: [...] }. Come cerca(); senza: i luoghi per cui non si è trovato posto, con il perché
-  function aggiungi(com, D, r, tempi, regole, ricetta, vuoi, quante = 3) {
+  // A pezzi: si ferma ogni pochi conti (yield), così chi prova tutti i posti di una lista intanto lascia la pagina ai tocchi. Il conto è uno solo: aggiungi() è lo stesso, fatto tutto di seguito
+  const tutto = g => { for (;;) { const { done, value } = g.next(); if (done) return value; } }, aggiungi = (...x) => tutto(aPezzi(...x));
+  function* aPezzi(com, D, r, tempi, regole, ricetta, vuoi, quante = 3) {
     const L0 = leggi(ricetta) || diPartenza(com), scritto = A.valuta(com, D, r, regole.matching, true), tolte = scritto ? scritto.tolte.length : 0, conta = x => x && { ...x, m: misure(x) }, ora = conta(prova(com, D, r, tempi, regole, L0, tolte));
     if (!ora) return { ora: null, proposte: [], sole: [], senza: [] };
     const W = (vuoi.voglie || []).filter(k => VOGLIE[k]), tieni = vuoi.tieni || [], max = regole.limits.stops_day, c0 = new Set(luoghi(ora.route.days)), vedere = vuoi.vedere.filter(b => D.blocks[b] && !c0.has(b));
     const o = officina(com, D, r, tempi, regole), T = o.T, visita = x => new Set(x.o.days.flatMap(d => d.tappe.map(t => t.b.id)));
     // Tutti i modi di mettere b in un viaggio
-    const modi = (q, b, chiesti) => {
+    const modi = function* (q, b, chiesti) {
       const days = q.route.days, N = days.length, primo = vuole(0, com, regole, D) ? 2 : 1, fuori = [], visti = new Set(), fissi = new Set([...tieni, ...chiesti]), piuUno = q.m.giorni <= ora.m.giorni && !W.includes('meno'), modo = i => K.modo(days[i], q.route);
       // Chi sta vicino e nel viaggio non c'è: fa compagnia a una visita breve
       const vicini = chiedibili(q, D, r).filter(y => y.id !== b && semplice(y, r, com) && (T(b, y.id) ?? 999) <= 45).sort((a, z) => T(b, a.id) - T(b, z.id)).slice(0, 4).map(y => y.id);
@@ -415,30 +424,30 @@
       for (let i = primo; i < N; i++) {
         const da = days[i - 1].base, d = days[i]; if (!da) continue;
         // un giorno in più, dove si dorme già
-        if (!d.keep && piuUno) for (const L of [[b], ...vicini.slice(0, 2).map(y => [b, y]), vicini.length > 1 ? [b, ...vicini.slice(0, 2)] : null]) if (L) metti([monta(o, da, da, L, modo(i))], i, i);
+        if (!d.keep && piuUno) for (const L of [[b], ...vicini.slice(0, 2).map(y => [b, y]), vicini.length > 1 ? [b, ...vicini.slice(0, 2)] : null]) if (L) { metti([monta(o, da, da, L, modo(i))], i, i); yield; }
         if (i > N - 2 || !libero(i) || W.includes('piu')) continue;
         const suoi = luoghi([d]), obbligati = suoi.filter(y => fissi.has(y)), liberi = suoi.filter(y => !fissi.has(y));
-        for (const x of [[], ...liberi.map(y => [y]), ...liberi.flatMap((y, j) => liberi.slice(j + 1).map(z => [y, z])), ...vicini.map(y => [y])]) { const L = [b, ...obbligati, ...x]; if (L.length <= max) metti([monta(o, da, d.base, L, modo(i))], i, i + 1); }
+        for (const x of [[], ...liberi.map(y => [y]), ...liberi.flatMap((y, j) => liberi.slice(j + 1).map(z => [y, z])), ...vicini.map(y => [y])]) { const L = [b, ...obbligati, ...x]; if (L.length <= max) { metti([monta(o, da, d.base, L, modo(i))], i, i + 1); yield; } }
       }
       if (fuori.length) return fuori;
       // Da dove si dorme non ci si arriva: si prova a dormire vicino a lui. Una notte cambia posto, o ce n'è una in più. L'ultima notte, quella prima del volo, resta dov'è
       const letti = [D.blocks[b].base, ...Object.keys(D.bases).filter(l => (T(l, b) ?? 999) <= 60).sort((a, z) => T(a, b) - T(z, b))].filter((l, i, L) => l && L.indexOf(l) === i).slice(0, 2);
       // Le visite di quei giorni divise fra i nuovi, perdendone il meno possibile. X: [[da, al], ...]
-      const dividi = (X, a, z, m, soci) => {
+      const dividi = function* (X, a, z, m, soci) {
         const P = [...luoghi(days.slice(a, z)).slice(0, 6).map(id => [id, (D.blocks[id].optional ? .5 : 1) + D.blocks[id].duration_h / 4]), ...soci.map(id => [id, .1])], buone = [];
         const prova1 = (j, G, perso) => {
           if (G.some(g => g.length > max)) return;
           if (j === P.length) { if (G.some(g => !g.length)) return; const Y = []; for (const [k, g] of G.entries()) { const y = monta(o, X[k][0], X[k][1], g, m); if (!y) return; Y.push(y); } buone.push({ Y, v: perso + Y.reduce((s, y) => s + y.strada, 0) / 240 }); return; }
           G.forEach((_, k) => prova1(j + 1, G.map((h, w) => w === k ? [...h, P[j][0]] : h), perso)); if (!fissi.has(P[j][0])) prova1(j + 1, G, perso + P[j][1]);
         };
-        X.forEach((_, k) => prova1(0, X.map((_, w) => w === k ? [b] : []), 0));
-        for (const { Y } of buone.sort((a, b) => a.v - b.v).slice(0, 4)) metti(Y, a, z);
+        for (const k of X.keys()) { prova1(0, X.map((_, w) => w === k ? [b] : []), 0); yield; }
+        for (const { Y } of buone.sort((a, b) => a.v - b.v).slice(0, 4)) { metti(Y, a, z); yield; }
       };
       for (const l of letti) for (let i = primo; i < N - 1; i++) {
         const da = days[i - 1].base, d = days[i], m = modo(i); if (!da || !libero(i)) continue;
         const soci = vicini.slice(0, 2);
-        if (!W.includes('piu')) { if (l !== d.base && i < N - 2) dividi([[da, l]], i, i + 1, m, soci); if (i < N - 2 && libero(i + 1) && modo(i + 1) === m && l !== d.base) dividi([[da, l], [l, days[i + 1].base]], i, i + 2, m, soci); }
-        if (piuUno && (l !== da || l !== d.base)) dividi([[da, l], [l, d.base]], i, i + 1, m, soci);
+        if (!W.includes('piu')) { if (l !== d.base && i < N - 2) yield* dividi([[da, l]], i, i + 1, m, soci); if (i < N - 2 && libero(i + 1) && modo(i + 1) === m && l !== d.base) yield* dividi([[da, l], [l, days[i + 1].base]], i, i + 2, m, soci); }
+        if (piuUno && (l !== da || l !== d.base)) yield* dividi([[da, l], [l, d.base]], i, i + 1, m, soci);
       }
       return fuori;
     };
@@ -447,7 +456,7 @@
     const meglio = (L, quanti) => L.map(x => ({ x, p: punti(x) })).sort((a, b) => b.p - a.p).slice(0, quanti).map(y => y.x);
     let fronte = [ora]; const messi = [], senza = [];
     for (const b of vedere) {
-      const gia = fronte.filter(q => visita(q).has(b)), L = [...gia, ...fronte.filter(q => !gia.includes(q)).flatMap(q => modi(q, b, messi))];
+      const gia = fronte.filter(q => visita(q).has(b)), L = [...gia]; for (const q of fronte) if (!gia.includes(q)) L.push(...yield* modi(q, b, messi));
       if (L.length) { fronte = vedere.length > 1 ? meglio(L, 6) : L; messi.push(b); } else senza.push({ b, ...perche(com, D, r, ora, regole, T, b) });
     }
     if (!messi.length) return { ora, proposte: [], sole: [], senza };
@@ -500,6 +509,6 @@
     return { via: [...a.values()].filter(x => !b.has(x.id)), nuovi: [...b.values()].filter(x => !a.has(x.id)) };
   }
 
-  const api = { VOGLIE, leggi, scrivi, diPartenza, rifai, cambiato, valida, voglie, cerca, altri, prova, misure, confronta, differenze, chiedibili, aggiungi };
+  const api = { VOGLIE, leggi, scrivi, diPartenza, rifai, cambiato, valida, voglie, cerca, altri, prova, misure, confronta, differenze, chiedibili, aggiungi, aPezzi };
   if (nodo) module.exports = api; else root.Modifiche = api;
 })(this);

@@ -37,15 +37,16 @@ function avvisi(T1, T2, { salvati = [], via = [], voli, persone } = {}) {
 let stato = null;   // i cambi non ancora salvati restano se il foglio si chiude e si riapre
 // x: { id, T, pezzi, terra, salvati(): gli alloggi, sheet, toast, salva(ricetta): scrive nel database e ricarica, prova }
 function apri(x) {
-  const { T, pezzi } = x, { v, D, tempi, regole } = pezzi, com = C.percorso(con(v, ''), pezzi).route, gia = v.modifiche || '', fatti = new Map();
+  const { T, pezzi } = x, { v, D, tempi, regole } = pezzi, com = C.percorso(con(v, ''), pezzi).route, gia = v.modifiche || '', fatti = new Map(), vanno = new Map();
   stato ||= root.Cambia.nuovo(gia);
-  const tutto = ricetta => { if (!fatti.has(ricetta)) { let t = null; try { t = rifatto(x.id, v, ricetta, pezzi); } catch (e) { console.warn(e); } fatti.set(ricetta, t); } return fatti.get(ricetta); };
+  // La lista dei posti prova centinaia di viaggi: di ognuno resta se va o no, e per intero solo gli ultimi venti
+  const tutto = ricetta => { if (!fatti.has(ricetta)) { let t = null; try { t = rifatto(x.id, v, ricetta, pezzi); } catch (e) { console.warn(e); } fatti.set(ricetta, t); if (fatti.size > 20) fatti.delete(fatti.keys().next().value); } return fatti.get(ricetta); };
   const M = root.Modifiche, ricettaDi = q => q.ricetta === M.scrivi(M.diPartenza(com)) ? '' : q.ricetta;
   const base = {
     com, D, tempi, regole, r: v.r, terra: x.terra, fissi: !!v.voli?.rientro, data: i => C.con('il', C.piu(T.days[0].d, i)).replace(/^\S+?[ ']/, ''),
     prova: x.prova && 'In prova: questo bottone per ora lo vede solo questo telefono. «Salva per tutti» però salva davvero: il viaggio cambia per chiunque abbia il link.',
     orari: `Gli orari qui sono quelli del programma scritto: salvando, l'app li riadatta alla data${v.voli ? ' e ai vostri voli' : ''}.`,
-    vale: q => { const t = tutto(ricettaDi(q)); return !!t && !guaio(T, t, v); },
+    vale: q => { const k = ricettaDi(q); if (!vanno.has(k)) { const t = tutto(k); vanno.set(k, !!t && !guaio(T, t, v)); } return vanno.get(k); },
     avvisi: q => { const t = tutto(ricettaDi(q)); if (!t) return []; const ci = new Set(q.o.days.flatMap(d => d.tappe.map(y => y.b.id))), via = T.days.flatMap(d => d.stops.map(s => D.blocks[s.id])).filter((b, i, L) => b && !ci.has(b.id) && L.indexOf(b) === i); return avvisi(T, t, { salvati: x.salvati(), via, voli: v.voli, persone: v.persone }); },
     daSalvare: s => (s.L.at(-1) || '') !== gia,
     salva: (s, btn, no) => { btn.disabled = true; btn.textContent = 'Salvo…'; x.salva(s.L.at(-1) || '').catch(e => { console.warn(e); btn.disabled = false; btn.textContent = 'Salva per tutti'; no(e.stato === 'PERMISSION_DENIED' ? 'Il database non ha accettato il cambio: il viaggio è rimasto com\'era.' : 'Non riesco a salvare: il viaggio è rimasto com\'era. Controlla la connessione e riprova.'); }); }
