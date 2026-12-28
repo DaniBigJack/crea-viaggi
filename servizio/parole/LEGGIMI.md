@@ -52,7 +52,7 @@ Daniele ha collegato il repository a Cloudflare (Worker `crea-viaggi`, 27 dicemb
 
 - **Root directory**: `servizio/parole` (lì c'è `wrangler.jsonc`, che collega anche l'AI e tiene spento il registro).
 - **Build watch paths**: `servizio/parole/*`, se no riparte a ogni cambio del catalogo.
-- **Builds for non-production branches**: spento. Il ramo di produzione è `main`.
+- **Branch control**: il ramo di produzione è `main`; le prove degli altri rami spente (**Enable Preview Builds**, a dicembre 2026; prima si chiamava "Builds for non-production branches"). Se sono accese falliscono (`npx wrangler preview`, "missing a previews block"), ma il servizio vero non ne risente.
 
 Da lì in poi `worker.js` va su Cloudflare da solo quando arriva su `main`, quindi con il sì di Daniele. Mai il piano Paid, mai una carta.
 
