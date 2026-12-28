@@ -2,9 +2,22 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (28 December 2026, 23:55 UTC): facts being read, no catalogue file yet
+## State now (29 December 2026, 00:00 UTC): plan sent, first files written
 
-Branch `claude/vietnam-nord` (from `claude/georgia`). Nothing online, `indice.json` not touched.
+Branch `claude/vietnam-nord` (from `claude/georgia`). Nothing online, `indice.json` not touched yet.
+
+**Plan sent to the lead chat** (28 December, 23:54 UTC), with twelve blocked sites. Three trips, months October to May, low budget, nobody drives:
+1. Hanoi and the boats of Ninh Binh, 7 days, effort 1.
+2. Hanoi, Ninh Binh and Cat Ba island, 10 days, effort 1.
+3. Ha Giang mountains with a driver, 13 days, effort 1 with the harder walks optional; mountains only October to April.
+
+**Measured with these shapes:** fewer than three 1,012 -> about 700, empty 17 -> 15; without a car 3,627 -> about 2,510, empty 66 -> 51. To measure again with the real climate of Ha Giang.
+
+**Photos: Unsplash is not used.** Its `robots.txt` closes ClaudeBot and Claude-SearchBot (read 28 December) and the pages answer with a check against robots. Only Wikimedia Commons, `/wiki/` pages, slowly.
+
+**Climate:** Japan Meteorological Agency, ClimatView, observed monthly highs and lows, `data.jma.go.jp/cpd/monitor/climatview/graph_mkhtml.php?n=48825` (Hanoi, Ha Dong) and `n=48826` (Haiphong, Phu Lien). Averages of 2016-2025 made here from its monthly values.
+
+Written: `mappa.js` (outline from Natural Earth), `disegni.js` (21 drawings). To write: the other files.
 
 **Why:** 1,012 of the 29,700 answers have fewer than three proposals, 17 have none (without a car 3,627 and 66): counted again here, same numbers. Of the 1,012, by month: January 106, February 135, March 28, April 47, May 41, June 29, July 147, August 184, September 42, October 50, November 93, December 110.
 
@@ -39,5 +52,5 @@ Branch `claude/vietnam-nord` (from `claude/georgia`). Nothing online, `indice.js
 - Mercati: Bac Ha la domenica (comincia alle 5, si svuota dalle 10; fermo a Tet), Can Cau il sabato.
 
 ## Siti
-- robots.txt letti: viaggiaresicuri, gov.uk, travel.gc.ca, seat61, roughguides, routard, wander-lush, unsplash aperti per le pagine usate. **whc.unesco.org chiude ai lettori di Anthropic: non usato.**
+- robots.txt letti: viaggiaresicuri, gov.uk, travel.gc.ca, seat61, roughguides, routard, wander-lush aperti per le pagine usate. **unsplash.com chiude ClaudeBot e Claude-SearchBot: non usato.** **whc.unesco.org chiude ai lettori di Anthropic: non usato.**
 - Non raggiungibili da qui (non nella lista permessa): tabelle ufficiali del clima QCVN 02:2022 (sxd.travinh.gov.vn, ibst.vn), www.vietnamtourism.com, dsvn.vn, baolau.com, 12go.asia.
