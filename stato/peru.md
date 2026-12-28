@@ -8,6 +8,21 @@ Branch `claude/peru`, from `claude/georgia`. Before: 1,012 answers with fewer th
 
 **Open question for the lead chat and Daniele, before any trip is built.** The sheet of viaggiaresicuri.it (6 December 2026) has a general sentence: «si invitano i connazionali [...] ad evitare di recarsi, per qualsiasi ragione, nelle zone periferiche delle principali città, così come nelle zone all'interno del Paese». Word for word it covers Cusco, Puno and Arequipa. The same sheet then treats Cusco and Machu Picchu as main tourist places where people should pay "particolare attenzione", says how to travel inside the country (plane, main bus companies) and names the trains Cusco - Machu Picchu, Cusco - Puno, Arequipa - Puno. gov.uk and travel.gc.ca do not advise against these areas. Our rule is to leave out what they advise against, so this is not ours to decide.
 
+## Plan proposed to the lead chat (targets, not routes; nothing is built)
+
+| Trip | Days | Nights | Budget | Effort | Wild | Climate |
+|---|---|---|---|---|---|---|
+| Sacred Valley, Cusco, the lake | 7 | Urubamba 2, Cusco 1, Puno 3 | low | 2 | 3 | cold February to August |
+| The same, slower | 11 | Urubamba 3, Cusco 2, Puno 5 | low | 2 | 3 | the same |
+| With Machu Picchu | 14 | Urubamba 3, Machu Picchu 1, Cusco 2, Puno and lake 7 | low or medium | 2, to be checked (stairs) | 3 | the same |
+| Ausangate on foot, with an agency | 12 | 4 nights in tents above 4,000 m | medium (from about 600 dollars for the trek, search) | 4 or 5 | 5 | no source for the temperature of the camps |
+
+- **Effort 1 is not honest at 3,825 m**, so no trip has it. It was half of the gap (516 of 1,012), and this is why the real gain is much smaller than in the trial.
+- **No trip of 4 or 5 days**: the altitude advice asks for two or three nights lower down first.
+- Measured with invented trips of this shape and the real climate of Puno: 1,012 -> 799 (812 if the 14 days cost more than 80 euros a day), empty 17 -> 13; without a car 3,627 -> 2,857 and 66 -> 43. Without the Ausangate trip 808 and 13. With effort 1, which would not be true, other trial sets gave 540 to 650.
+- Machu Picchu costs about 154 dollars a person (ticket 174 soles with the sanctuary fee, train from about 80 dollars return, bus 24), all from searches: it can stay in a low budget only in the long trip.
+- Out: Choquequirao (province of Abancay, travel.gc.ca), Nazca flights, Arequipa and Colca as a start (mild, and a jump of 1,500 m to Puno). They can be the way down at the end.
+
 # Facts read, with the source
 "Ricerca" = seen only in the result of a search, not on the page.
 
@@ -44,8 +59,11 @@ Branch `claude/peru`, from `claude/georgia`. Before: 1,012 answers with fewer th
 - Treno Puno - Cusco fermo e ripreso il 27-28/12/2026; tratto Machu Picchu - Hidroeléctrica sospeso fino a nuovo avviso.
 - Arequipa - Puno: 5,5-6,5 ore di pullman, circa 293 km, 15-30 dollari.
 
-## Machu Picchu (ricerca, 28/12/2026)
+## Machu Picchu e biglietti (ricerca, 28/12/2026)
 - Biglietto stranieri 152 soli nel 2026, forse 163 nel 2027, più 11 soli per il santuario dall'1/1/2027. Vendita ufficiale tuboleto.cultura.pe; regole di vendita nuove dal 15/12/2026. Una parte dei posti si vende sul posto, a Machu Picchu Pueblo.
+- Autobus da Aguas Calientes all'ingresso: 24 dollari andata e ritorno, anno non detto. Boleto turístico di Cusco: 130 soli, 10 giorni.
+- Pullman turistico Cusco - Puno: 6:40 - 17:30 circa con soste, 50-70 dollari. Diretto: da 15 dollari.
+- Ausangate, 5 giorni con agenzia: da 599 a 1.420 dollari a testa; passi oltre 5.000 m.
 
 ## Reading notes
 - en.wikipedia.org closes `/w/` in its robots.txt: three pages were asked there before reading that line; nothing from them is used, the numbers come from `/wiki/` pages. Wikipedia and Wikivoyage answered 429 at about 23:50 UTC, and two Wikivoyage pages were still asked after the first refusal: left alone since.
