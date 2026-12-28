@@ -65,7 +65,10 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
   const punti = L => L.forEach(p => { posto(6); doc.setFillColor(ARANCIO); doc.circle(MX + 1.2, y + 3, .7, 'F'); par(p, { x: MX + 5, w: LARGO - 5, dopo: 1.2 }); });
   // I link per cercare e prenotare, solo se sono accesi (partner.js)
   const cerca = (tipo, dati, x, w) => { const L = dati && window.Partner?.links(tipo, dati) || []; if (L.length) par([...L.map(l => ({ t: l.testo + '.', b: 1, col: BLU, url: l.url })), { t: Partner.spiega(tipo, dati, L), col: GRIGIO }], { x, w, dim: 9, dopo: 1 }); };
-  const caselle = L => L.forEach(([, a, b, c]) => { posto(11); doc.setDrawColor(GRIGIO); doc.setLineWidth(.3); doc.rect(MX, y + 1, 3.6, 3.6); par({ t: a, b: 1 }, { x: MX + 7, w: LARGO - 7, dopo: b ? 0 : 2 }); par(b, { x: MX + 7, w: LARGO - 7, dim: 9, col: GRIGIO, dopo: c ? .5 : 2 }); if (c) { cerca('volo', c.volo, MX + 7, LARGO - 7); y += 1.5; } });
+  const caselle = L => L.forEach(([, a, b, c]) => { posto(11); doc.setDrawColor(GRIGIO); doc.setLineWidth(.3); doc.rect(MX, y + 1, 3.6, 3.6); par({ t: a, b: 1 }, { x: MX + 7, w: LARGO - 7, dopo: b ? 0 : 2 }); const o = { x: MX + 7, w: LARGO - 7, dim: 9, col: GRIGIO, dopo: c ? .5 : 2 }, pag = ([sede, url]) => ({ t: sede, col: BLU, url }), f = c?.fonte || c?.ric?.fonte;
+    if (c?.ric?.voci) c.ric.voci.forEach(v => par([{ t: `${v.quando[0].toUpperCase() + v.quando.slice(1)}, ${v.n}: ${v.che}.` }, v.su && pag(v.su)].filter(Boolean), o)); else par(b, o);
+    if (f) par([{ t: `Letto ${f.quando} su` }, pag(f.su[0])], o);
+    if (c) { cerca('volo', c.volo, MX + 7, LARGO - 7); y += 1.5; } });
 
   // ——— copertina ———
   const pic = SC.find(x => x.k === T.copertina) || SC[0], alta = 118;
@@ -79,8 +82,8 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
   par([T.chi && T.chi + '.', `${T.days.length} giorni${T.formula ? ', ' + T.formula : ''}${kmTot ? ` (circa ${km(kmTot)} km)` : ''}.`].filter(Boolean).join(' '), { col: GRIGIO, dopo: 2.5 });
   par(T.testo, { dopo: 2 });
   par(T.conosciuti, { dim: 9, col: GRIGIO });
-  par(T.nota, { dim: 9, col: GRIGIO });
-  if (T.costo) { par({ t: `${T.costo.giorno}, senza il volo`, b: 1 }, { dim: 9.5, dopo: .5 }); par(`${T.costo.tutto} ${T.costo.fuori ? T.costo.fuori + ' ' : ''}Al giorno a persona: ${T.costo.parti.map(([k, v]) => k.toLowerCase() + ' ' + v).join('; ')}. ${T.costo.nota.replace('Euro al giorno a persona, con', 'Con')}`, { dim: 9, col: GRIGIO, dopo: 3 }); }
+  par(T.nota.replace('in Info c\'è', 'nelle ultime pagine c\'è'), { dim: 9, col: GRIGIO });
+  if (T.costo) { par({ t: `Una stima: ${T.costo.giorno.replace('Circa', 'circa')}, senza il volo`, b: 1 }, { dim: 9.5, dopo: .5 }); par(`${T.costo.tutto} ${T.costo.fuori ? T.costo.fuori + ' ' : ''}Al giorno a persona: ${T.costo.parti.map(([k, v]) => k.toLowerCase() + ' ' + v).join('; ')}. ${T.costo.nota.replace('Euro al giorno a persona, con', 'Con')}`, { dim: 9, col: GRIGIO, dopo: 3 }); }
   if (T.feste?.length) { par({ t: 'Nei giorni del viaggio', b: 1 }, { dim: 9.5, dopo: .5 }); par(T.feste.map(f => `${f.nome}, ${f.quando}. ${f.testo}`).join(' '), { dim: 9, col: GRIGIO, dopo: 3 }); }
   if (T.rivedere) { par({ t: 'Da rivedere', b: 1 }, { dim: 9.5, dopo: .5 }); par('Da quando questo viaggio è stato creato il catalogo è stato corretto. ' + T.rivedere.join(' '), { dim: 9, dopo: 3 }); }
   if (T.chiusure) { par({ t: 'Giorni di chiusura', b: 1 }, { dim: 9.5, dopo: .5 }); par(T.chiusure.frasi.join(' '), { dim: 9, col: GRIGIO, dopo: 3 }); }

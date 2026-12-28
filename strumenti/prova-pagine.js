@@ -266,7 +266,7 @@ const server = http.createServer((q, r) => {
           const fuori = scritte.filter(a => a.x < 15.9 || a.x + a.w > 194.1).map(a => 'fuori: ' + a.t);
           const attaccate = scritte.flatMap(a => scritte.filter(b => b !== a && b.pag === a.pag && Math.abs(b.y - a.y) < 1 && b.x >= a.x && b.x - a.x - a.w < .4).map(b => `attaccate: ${a.t} | ${b.t}`));
           const rotte = scritte.filter(a => /undefined|NaN|\[object|: ,/.test(a.t)).map(a => 'rotta: ' + a.t);
-          return [...fuori, ...attaccate, ...rotte, ...(scritte.length < 100 ? ['poche scritte: ' + scritte.length] : [])].slice(0, 4);
+          return [...fuori, ...attaccate, ...rotte, ...(scritte.some(a => /Da ricontrollare prima di partire/.test(a.t)) && scritte.some(a => /^Letto ad? /.test(a.t)) ? [] : ['manca che cosa ricontrollare']), ...(scritte.length < 100 ? ['poche scritte: ' + scritte.length] : [])].slice(0, 4);
         });
         if (senza.length || lunghe.length || /undefined|NaN|\[object/.test(intero) || guai.length) visto[id.split('.')[1]] = { senza, lunghe, guai };
       }
@@ -463,7 +463,7 @@ const server = http.createServer((q, r) => {
     } })),
     // Il totale sulla proposta è quello dell'anteprima, e i due punti che parlano di ingressi dicono lo stesso
     pagina('I prezzi: la proposta e l\'anteprima', '#mete-islanda', '.prop .facts', { memoria: { 'crea-viaggi:chi': { persone: 2 } }, async poi(p, visto) {
-      const s = p.locator('.prop', { has: p.locator('a[href="#scheda-is-ring-road"]') }), t = (await s.innerText()).match(/In tutto ~([\d.]+) € a testa\s+viaggiando in due, senza il volo/)?.[1]; await s.locator('.btn').click(); await p.locator('[data-parti] dl.costo').waitFor(); const x = await p.locator('main').innerText(), d = x.match(/In tutto circa ([\d.]+) € a testa/)?.[1];
+      const s = p.locator('.prop', { has: p.locator('a[href="#scheda-is-ring-road"]') }), t = (await s.innerText()).match(/In tutto ~([\d.]+) € a testa\s+Una stima viaggiando in due, senza il volo/)?.[1]; await s.locator('.btn').click(); await p.locator('[data-parti] dl.costo').waitFor(); const x = await p.locator('main').innerText(), d = x.match(/In tutto circa ([\d.]+) € a testa/)?.[1];
       const [, a, b] = x.match(/con prezzo noto: circa (\d+) € a persona in tutto, (\d+) € se fate anche le facoltative/) || [], f = x.match(/facoltative sono già nel conto, circa (\d+) €/)?.[1]; if (!t || t !== d || !f || Math.abs(b - a - f) > 1) visto.prezzi = { t, d, a, b, f };
     } }),
     // I consigli di Daniele: solo nei posti dove è stato. Qui i testi sono finti: quelli veri li scrive solo Daniele
@@ -574,6 +574,36 @@ const server = http.createServer((q, r) => {
       }
     }),
     // Un alloggio già prenotato: si salva da Info o dal giorno, spunta la cosa da fare, e in viaggio "Stanotte" e SOS portano lì. Resta sul telefono, si cambia e si toglie. Verso il database non parte niente
+    // Che cosa ricontrollare (fonti.js): lontano dalla partenza si dice da quando, vicino è tutto aperto, in viaggio resta quello da oggi in poi, dopo niente. Un viaggio con gli autobus ha sempre orari da guardare
+    ...[['lontano', '2027-07-12', true, false], ['vicino', '2027-12-29', false, false], ['in viaggio', '2028-01-07', false, true], ['dopo', '2028-02-01', false, false]].map(([nome, oggi, lontano, durante]) => pagina('Da ricontrollare: ' + nome, '?v=canarie-tenerife-gomera.es-bus-creste.2028-01-04.1-8-1-1-3-5#info', '#v-info h2', { ora: oggi + 'T09:00:00Z', async poi(p, visto) {
+      const righe = 'input[id^="todo-r-"], input[id^="todo-v-"]', R = p.locator(righe), n = await R.count(), dentro = await p.locator('#piu-avanti').locator(righe).count();
+      if (nome === 'dopo') { if (n || await p.locator('[data-s="Ricontrollare"]').count()) visto.dopo = n; return; }
+      if (!n || (lontano ? dentro !== n : dentro)) visto.righe = [n, dentro];
+      if (await p.locator('[data-s="Ricontrollare"]').textContent() !== (durante ? 'Da ricontrollare, da oggi in poi' : 'Da ricontrollare prima di partire')) visto.titolo = true;
+      if (lontano && !/Dal 21 dicembre, due settimane prima/.test(await p.locator('#piu-avanti summary').innerText())) visto.quando = await p.locator('#piu-avanti summary').innerText();
+      const tutti = await p.evaluate(() => TRIP.todo.filter(x => /^[rv]-/.test(x[0])).map(x => x[3].ric.al)); if (n !== tutti.filter(d => !durante || d >= oggi).length || durante && n === tutti.length) visto.quante = [n, tutti];
+      const male = await p.locator('.fonte a, .voci a, .credit a[href*="viaggiaresicuri"]').evaluateAll(L => L.filter(a => a.target !== '_blank' || !/noopener/.test(a.rel) || !/noreferrer/.test(a.rel) || !/^https?:/.test(a.href)).map(a => a.outerHTML)); if (male.length) visto.link = male;
+      if (durante) return;
+      // Il conto della prima pagina non chiede adesso quello che ha senso guardare dopo. La spunta resta dopo aver riaperto
+      const conta = async () => { await p.locator('nav.tabs a[href="#programma"]').click(); return +(await p.locator('.conto[href="#info"]').innerText()).match(/controllare: (\d+)/)[1]; }, c = await conta(), adesso = await p.evaluate(() => TRIP.todo.filter(x => !/^[rv]-/.test(x[0])).length); if (c !== adesso + (lontano ? 0 : n)) visto.conto = [c, adesso, n];
+      await p.locator('nav.tabs a[href="#info"]').click(); if (lontano) await p.locator('#piu-avanti summary').click(); const id = await R.first().getAttribute('id'); await R.first().check(); await p.reload(); await p.locator('#v-info .todo').first().waitFor(); if (!await p.locator('#' + id).isChecked() || await p.locator('#v-info :checked').count() !== 1) visto.spunta = id;
+    } })),
+    // Una copia salvata prima di questa novità, senza rete: niente fonti, l'elenco è quello di allora e le spunte ci sono
+    pagina('Da ricontrollare: una copia di prima, senza fonti', '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#info', '#v-info .todo', { memoria: { 'trip:islanda.is-ring-road.2027-07-03.7-11-2-0-3-5:ui:todo': { verifica: true } }, async poi(p, visto) {
+      if (!await p.locator('#todo-verifica').isChecked()) visto.prima = 'la spunta non c\'è';
+      await p.evaluate(() => { TRIP.todo = TRIP.todo.filter(x => !/^[rv]-|^ingresso/.test(x[0])).map(([k, a, b, { ric, fonte, ...c }]) => [k, a, b, c]); for (const d of TRIP.days) for (const s of d.stops) delete s.fonte; delete TRIP.ingressoFonte; if (TRIP.costo) delete TRIP.costo.fonti; });
+      for (const s of ['programma', 'scopri', 'info']) { await p.locator(`nav.tabs a[href="#${s}"]`).click(); await p.locator(`#v-${s}.on h2`).first().waitFor(); if (s === 'programma') await p.locator('.acc > button').nth(1).click(); }
+      if (await p.locator('.letto, .fonte, .voci, #piu-avanti, [data-s="Ricontrollare"]').count() || !await p.locator('#todo-verifica').isChecked() || !await p.locator('label[for="todo-verifica"] small').count()) visto.vecchia = true;
+    } }),
+    // Nel giorno e in Scopri: la data accanto al prezzo, le pagine a un tocco. E da dove vengono i prezzi del costo
+    pagina('Quando e dove è stato letto', '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#programma', '#costo', { async poi(p, visto) {
+      const foglio = async () => { const s = p.locator('.sheet').last(); await s.locator('.pagine a').first().waitFor(); const L = await s.locator('.pagine a').evaluateAll(L => L.map(a => [a.href, a.target, a.rel])); if (await largo(p) || L.some(([h, t, r]) => !/^https?:/.test(h) || t !== '_blank' || r !== 'noopener noreferrer')) visto.pagine = L; const t = await s.innerText(); await s.locator('[data-x]').click(); return t; };
+      if (!/una stima/.test(await p.locator('#costo summary').innerText())) visto.stima = await p.locator('#costo summary').innerText();
+      await p.locator('#costo summary').click(); await p.locator('[data-act="costo-fonti"]').click(); const c = await foglio(); if (!/Auto a noleggio/.test(c) || !/Letti/.test(c)) visto.costo = c;
+      await p.locator('.acc > button').nth(1).click(); const L = p.locator('.day .letto'), n = await p.evaluate(() => TRIP.days[1].stops.filter(s => s.fonte).length); if (!n || await L.count() !== n) visto.giorno = [n, await L.count()];
+      await L.first().click(); if (!/Da allora può essere cambiato/.test(await foglio())) visto.foglio = true;
+      await p.locator('nav.tabs a[href="#scopri"]').click(); await p.locator('#v-scopri.on .sc').first().waitFor(); if (await p.locator('.sc').count() !== await p.locator('.sc .credit', { hasText: /^Letto ad? / }).count()) visto.scopri = true;
+    } }),
     pagina('Un alloggio salvato', '?v=' + CODICE + '#info', '#v-info .todo', {
       database: DOC, async poi(p, visto) {
         const mandato = [], K2 = `trip:${CODICE}:alloggi`, tieni = () => p.evaluate(k => Object.values(JSON.parse(localStorage.getItem(k) || '{}')), K2), V1 = p.locator('#v-info li:has(#todo-notte-0)'), segnata = () => p.locator('#todo-notte-0').isChecked(); p.on('request', r => { if (/Casa|ZX81/.test(decodeURIComponent(r.url()) + (r.postData() || ''))) mandato.push(r.url()); });
