@@ -70,7 +70,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 |---|---|
 | Vilnius, Riga and Tallinn: kept by the overview account, waiting for the owner's ok on some websites; no branch on GitHub on 26 December 2026 | when that account is back, or the owner says otherwise |
 | Azores: summer ferry times, dates of the shuttle at Lagoa do Fogo, two places that wait for a photo: `stato/azzorre.md` | March to June 2027 |
-| Slovenia without a car: ready on `claude/slovenia-finale`, waiting for the owner's yes. Hours of the bus from Trieste airport, three places without a photo: `stato/slovenia.md` | the yes first; prices and dates of 2027 in March and April 2027 |
+| Slovenia without a car: online since 28 December 2026, with Daniele's yes. Open: hours of the bus from Trieste airport, three places without a photo: `stato/slovenia.md` | prices and dates of 2027 in March and April 2027 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
 | `pl-bus-zakopane` hours (read again on 26 December 2026, now in the text) | before June 2027 |
 | Trains of Romania (orartren.ro opens with the web reader; what we wrote holds until 18 January 2027) | after 18 January 2027 |

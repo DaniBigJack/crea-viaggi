@@ -2,9 +2,9 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## Slovenia without a car: three routes, branch `claude/slovenia-finale`, 28 December 2026
+## Slovenia without a car: three routes, online since 28 December 2026
 
-18 ready places with photo, 8 drafts, 11 rides, 3 routes (2 with a variant), 18 book chapters, 22 quiz questions, 25 facts, 23 missions, 14 drawings of its own. Everything is `researched`. Waiting for the owner's yes; then the lead publishes. `indice.json` lists Slovenia only from this branch.
+18 ready places with photo, 8 drafts, 11 rides, 3 routes (2 with a variant), 18 book chapters, 22 quiz questions, 25 facts, 23 missions, 14 drawings of its own. Everything is `researched`. Published with Daniele's yes.
 
 | Route | Days | Months | Effort | Cost per day, two people (other months / July and August) | One person alone |
 |---|---|---|---|---|---|
