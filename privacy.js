@@ -8,7 +8,7 @@ const fuori = (url, t) => `<a href="${url}" target="_blank" rel="noopener norefe
 const lista = L => `<ul class="tips">${L.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul>`;
 // Chi tiene in linea l'app si capisce dall'indirizzo: durante un cambio la stessa pagina dice il vero nel vecchio posto e nel nuovo. Su un computer di prova vale quello di oggi, GitHub
 const GITHUB = /(^|\.)(github\.io|localhost)$|^127\./.test(location.hostname);
-const CON_AI = !!window.SU_MISURA && window.SU_MISURA !== 'regole', PAROLE_AI = !!window.MODIFICHE && !!window.PAROLE_AI;
+const CON_AI = !!window.SU_MISURA && window.SU_MISURA !== 'regole', RACCONTA = !!window.RACCONTA && !!window.PAROLE_AI, PAROLE_AI = !!window.PAROLE_AI && (!!window.MODIFICHE || RACCONTA);
 const servizi = L => L.map(([chi, quando, che, url, dove]) => `<li><b>${chi}</b><p>${quando}</p><p class="small mute">${che} ${fuori(url, dove)}</p></li>`).join('');
 
 box.innerHTML = `<div class="privacy">
@@ -62,7 +62,7 @@ ${lista([
   ['Amazon (Terrain Tiles)', 'Solo se sulla mappa tocchi «3D».', 'Riceve quale zona della mappa stai guardando.', 'https://aws.amazon.com/privacy/', 'Privacy di Amazon Web Services'],
   ['MET Norway', 'Da nove giorni prima e durante il viaggio, per le previsioni del tempo.', 'Riceve le coordinate dei posti dove si dorme e, l\'ultimo giorno, dell\'aeroporto, non la tua posizione. Registra gli indirizzi IP insieme alle coordinate chieste.', 'https://www.met.no/en/About-us/privacy', 'Privacy di MET Norway'],
   ...(CON_AI ? [['Google (Cloud Run) e Anthropic', 'Solo quando tocchi «Adatta le tappe».', 'Arrivano la meta, le tappe che si possono cambiare e quello che hai scelto, senza nomi né altri dati tuoi. Il nostro servizio su Google li passa ad Anthropic, un\'azienda degli Stati Uniti, e la sua intelligenza artificiale (Claude) sceglie le tappe. Google registra la richiesta con l\'indirizzo IP per 30 giorni. Per limitare il numero di richieste ne teniamo anche un\'impronta, da cui senza una chiave segreta non si torna all\'indirizzo: si cancella di solito entro 2 giorni, e resta nelle copie di sicurezza del database al massimo 98 giorni.', 'https://www.anthropic.com/legal/privacy', 'Privacy di Anthropic']] : []),
-  ...(PAROLE_AI ? [['Cloudflare (Workers AI)', 'Solo quando in «Cambia qualcosa» scrivi una frase che dice più di una richiesta semplice.', 'Arrivano la frase, la meta, i posti già nel viaggio e quelli fra cui scegliere, senza nomi, date o codice del viaggio. Un\'intelligenza artificiale, sui computer di Cloudflare, un\'azienda degli Stati Uniti, sceglie i posti più vicini a quello che hai scritto. Noi non conserviamo niente; Cloudflare dice che non conserva le frasi e non le usa per addestrare l\'intelligenza artificiale. Non scriverci nomi o dati personali.', 'https://www.cloudflare.com/privacypolicy/', 'Privacy di Cloudflare']] : [])
+  ...(PAROLE_AI ? [['Cloudflare (Workers AI)', 'Solo quando ' + [window.MODIFICHE && 'in «Cambia qualcosa» scrivi una frase che dice più di una richiesta semplice', RACCONTA && 'nella prima pagina racconti un viaggio con parole tue e l\'app non capisce tutto da sola'].filter(Boolean).join(', o quando ') + '.', (window.MODIFICHE ? (RACCONTA ? 'Da «Cambia qualcosa» arrivano' : 'Arrivano') + ' la frase, la meta, i posti già nel viaggio e quelli fra cui scegliere, senza nomi, date o codice del viaggio. Un\'intelligenza artificiale, sui computer di Cloudflare, un\'azienda degli Stati Uniti, sceglie i posti più vicini a quello che hai scritto. ' : '') + (RACCONTA ? `Dal viaggio raccontato arrivano solo i pezzi di frase che l\'app non ha capito e quali domande sono ancora aperte: prima di mandarli l\'app toglie email, numeri lunghi, codici, giorni precisi e i nomi di persona che riconosce, ma può non riconoscerli tutti. ${window.MODIFICHE ? 'La stessa' : 'Un\'intelligenza artificiale, sui computer di Cloudflare, un\'azienda degli Stati Uniti,'}${window.MODIFICHE ? ' intelligenza artificiale' : ''} dice quali risposte ci sono dentro, e tu le controlli. ` : '') + 'Noi non conserviamo niente; Cloudflare dice che non conserva le frasi e non le usa per addestrare l\'intelligenza artificiale. Non scriverci nomi o dati personali.', 'https://www.cloudflare.com/privacypolicy/', 'Privacy di Cloudflare']] : [])
 ])}</ul>
 
 <h3>I link che apri tu</h3>
@@ -91,7 +91,7 @@ ${lista([
 <h3>I tuoi diritti</h3>
 <p>Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l'uso o di opporti. Scrivi a ${scrivi}: la risposta arriva entro un mese. Nel database non c'è il tuo nome: per trovare il tuo viaggio serve il suo link.</p>
 <p>Se pensi che qualcosa non vada, puoi fare reclamo al ${fuori('https://www.garanteprivacy.it/i-miei-diritti', 'Garante per la protezione dei dati personali')}.</p>
-<p class="ver">Aggiornata il 27 dicembre 2026. Se l'app cambia, cambia anche questa pagina.</p>
+<p class="ver">Aggiornata il ${RACCONTA ? 28 : 27} dicembre 2026. Se l'app cambia, cambia anche questa pagina.</p>
 </div>`;
 
 document.title = 'Privacy · I Viaggi di Daniele';
