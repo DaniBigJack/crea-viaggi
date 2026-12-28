@@ -128,15 +128,18 @@
     TERRE.set(D, di = capo); return di;
   }
   // Senza auto, da un punto all'altro si va senza prendere una corsa solo se sono a un passo, o se sono dello stesso paese: vicino in auto non vuol dire vicino
-  function aPortata(D, T, vicino) {
+  // Nello stesso paese, ma lontano, dove una corsa fa quasi tutta la strada (la miniera di Wieliczka da Cracovia, l'altra riva del Nilo) quella strada si fa con la corsa, mai senza: neanche come ultimo pezzo dopo un'altra corsa
+  function aPortata(D, T, vicino, corse = []) {   // senza le corse: chi riapre un viaggio già salvato (irraggiungibili) non lo trova cambiato
     const di = p => D.blocks[p]?.base || p;   // una fermata non è un paese: da lì si va solo a due passi
-    return (a, z) => { const x = T(a, z); return x != null && (x <= 15 || x <= vicino && di(a) === di(z)) ? x : null; };
+    const passo = (a, z) => { const x = T(a, z); return x != null && x <= 15 ? x : null; }, serve = new Map();
+    const conCorsa = (a, z, x) => { const k = a + '|' + z; if (!serve.has(k)) serve.set(k, corse.some(c => { const p = passo(a, c.da), q = passo(c.a, z); return p != null && q != null && p + q < x; })); return serve.get(k); };
+    return (a, z) => { const x = T(a, z); return x != null && (x <= 15 || x <= vicino && di(a) === di(z) && !conCorsa(a, z, x)) ? x : null; };
   }
   // Quello che serve per montare giornate: le distanze, le corse di quel mese e come ci si arriva da un punto all'altro senza auto, con una corsa o due
   function officina(com, D, r, tempi, regole) {
-    const n = K.controlla.indici.get(tempi) || new Map(tempi.points.map((p, i) => [p, i])), T = (a, z) => a === z ? 0 : tempi.min[n.get(a)]?.[n.get(z)] ?? null, qui = aPortata(D, T, regole.limits.local_min), terra = terre(D, T);
+    const n = K.controlla.indici.get(tempi) || new Map(tempi.points.map((p, i) => [p, i])), T = (a, z) => a === z ? 0 : tempi.min[n.get(a)]?.[n.get(z)] ?? null, terra = terre(D, T);
     // Non si cambia corsa davanti a un posto da visitare senza guardarlo: quello è una tappa, non una fermata
-    const L = corse(D).filter(c => c.l.months.includes(r.mese)), VIE = new Map(), vie = (a, z) => {
+    const L = corse(D).filter(c => c.l.months.includes(r.mese)), VIE = new Map(), qui = aPortata(D, T, regole.limits.local_min, L), vie = (a, z) => {
       const k = a + '|' + z; let V = VIE.get(k); if (V) return V; V = [];
       for (const c of L) { const p = qui(a, c.da); if (p == null) continue; const q = qui(c.a, z); if (q != null) V.push([[p, c], [q]]); else if (!D.blocks[c.a]) for (const e of L) { if (e.l === c.l) continue; const m = qui(c.a, e.da), f = qui(e.a, z); if (m != null && f != null) V.push([[p, c], [m, e], [f]]); } }
       VIE.set(k, V.sort((a, z) => a.length - z.length)); return V;
@@ -149,8 +152,7 @@
     const vai = z => {
       if (pos === z || porta(D.blocks[z], pos) || porta(D.blocks[pos], z)) { pos = z; return true; }
       if (m !== 'public') { const x = T(pos, z); if (x == null || terra(pos) !== terra(z)) return false; strada += x; t += x; pos = z; return true; }
-      // Se c'è una corsa che va proprio lì si conta quella, anche se il posto non è lontano
-      const x = qui(pos, z); if (x != null && !(x > 15 && vie(pos, z).some(v => v.length === 2 && v[0][0] <= 10 && v[1][0] <= 10))) { strada += x; t += x; pos = z; return true; }
+      const x = qui(pos, z); if (x != null) { strada += x; t += x; pos = z; return true; }
       let bene = null;
       for (const via of vie(pos, z)) {
         let q = si.length ? t + 10 : 450, ore = 0; const prese = [];

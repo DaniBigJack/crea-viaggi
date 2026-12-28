@@ -34,6 +34,8 @@ function guai(q, P, { route, via, r, k, cat, ora, chiesti = [] }) {
     const va = (z, at, che) => { const b = D.blocks[z], strada = b?.pickup && b.base === dove || D.blocks[dove]?.pickup && D.blocks[dove].base === z ? 0 : T(dove, z); if (at != null && at < ora + strada) no.push(`giorno ${i + 1}: ${che} alle ${at} minuti, ma non prima di ${ora + strada}`);
       if (senza && strada > 15 && !(strada <= regole.limits.local_min && (dorme(dove) === dorme(z) || D.links[che]))) no.push(`giorno ${i + 1}: senza auto da ${dove} a ${z}, ${strada} minuti`);
       if (senza && D.links[che] && strada > 15 && dorme(dove) !== dorme(z) && !(T(z, dorme(dove)) <= 15)) no.push(`giorno ${i + 1}: la fermata ${z} è lontana da ${dove}`);
+      // Se una corsa fa quasi tutta la strada, da due passi a due passi, quella strada non si dà per fatta a piedi: la miniera di Wieliczka è a 13 km da Cracovia
+      if (senza && !D.links[che] && strada > 15 && Object.values(D.links).some(l => l.months.includes(r.mese) && !l.overnight && l.hours > 0 && [[l.from, l.to], ...(l.both_ways ? [[l.to, l.from]] : [])].some(([a, y]) => T(dove, a) != null && T(dove, a) <= 15 && T(y, z) != null && T(y, z) <= 15 && T(dove, a) + T(y, z) < strada))) no.push(`giorno ${i + 1}: da ${dove} a ${z}, ${strada} minuti, senza prendere la corsa che c'è`);
       // Le isole, scritte a mano: in auto non ci si va, e non se ne esce
       const isola = x => ['san-sebastian hermigua valle-gran-rey', 'drake', 'tortuguero', 'vestmannaeyjar', 'holbox'].findIndex(L => L.split(' ').includes(dorme(x))); if (!senza && isola(dove) !== isola(z)) no.push(`giorno ${i + 1}: in auto da ${dove} a ${z}, e c'è il mare`); dove = z; };
     for (const s of d.stops) { const at = min(s.at);
