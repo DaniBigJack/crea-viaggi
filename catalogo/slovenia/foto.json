@@ -88,6 +88,62 @@
    "url": "https://commons.wikimedia.org/wiki/File:2025_Bohinj_Lake_seen_from_Vogel_cable_car_(nihalka).jpg",
    "w": 1024,
    "h": 768
+  },
+  "castello-bled": {
+   "author": "Frans Ruiter",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/Q6p7zMb1wiw",
+   "w": 1024,
+   "h": 683
+  },
+  "vintgar": {
+   "author": "Maksim Shutov",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/PZ_ysD-kBo4",
+   "w": 1024,
+   "h": 683
+  },
+  "savica": {
+   "author": "Anastasiia Popova",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/VAi5MqNfTZ8",
+   "w": 1024,
+   "h": 683
+  },
+  "mostnica": {
+   "author": "Kevin Pierson",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/_JLiRa0afS0",
+   "w": 1024,
+   "h": 684
+  },
+  "postojna": {
+   "author": "Bradley Pritchard Jones",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/M7Pji1o1DpI",
+   "w": 1024,
+   "h": 683
+  },
+  "piran": {
+   "author": "Mikita Karasiou",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/ev8o2gcdJK0",
+   "w": 1024,
+   "h": 683
+  },
+  "strunjan": {
+   "author": "Michaela Böhm",
+   "licence": "Licenza Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "url": "https://unsplash.com/photos/u9LBqSY6yw4",
+   "w": 1024,
+   "h": 768
   }
  }
 }

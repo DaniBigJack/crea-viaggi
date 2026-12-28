@@ -25,7 +25,7 @@
    "vehicle": "public",
    "airport": "TRS",
    "budget_day_eur": null,
-   "budget_note": "Il costo al giorno è una stima: i letti vengono da listini e guide, e cambiano molto con le date. A luglio, ad agosto e a dicembre Lubiana costa di più. Nel conto ci sono i due castelli e il museo di Škofja Loka.",
+   "budget_note": "Il costo al giorno è una stima: i letti vengono da listini e guide, e cambiano molto con le date. A luglio, ad agosto e a dicembre Lubiana costa di più. Nel conto ci sono i due castelli, quello di Lubiana e quello di Bled.",
    "days": [
     {
      "title": "Arrivo e prima sera ai tre ponti",
@@ -48,7 +48,7 @@
      "title": "Škofja Loka e il castello di Lubiana",
      "art": "loka",
      "base": "ljubljana",
-     "plan_b": "Da ottobre a maggio il museo di Škofja Loka il lunedì è chiuso: si scambia questo giorno con quello di Bled. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
+     "plan_b": "Con la pioggia forte si resta a Lubiana, e a Škofja Loka si va un altro giorno: i bus passano sempre. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
      "stops": [
       {
        "link": "si-bus-loka",
@@ -59,18 +59,17 @@
        "at": "11:00"
       },
       {
-       "block": "si-castello-loka",
-       "at": "12:15"
-      },
-      {
        "link": "si-bus-loka",
-       "at": "14:10",
+       "at": "13:10",
        "back": true
       },
       {
        "block": "si-castello-lubiana",
-       "at": "15:30"
+       "at": "15:00"
       }
+     ],
+     "waiting": [
+      "si-castello-loka"
      ]
     },
     {
@@ -154,7 +153,7 @@
        "title": "Škofja Loka e il castello di Lubiana",
        "art": "loka",
        "base": "ljubljana",
-       "plan_b": "Da ottobre a maggio il museo di Škofja Loka il lunedì è chiuso: si scambia questo giorno con quello di Bled. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
+       "plan_b": "Con la pioggia forte si resta a Lubiana, e a Škofja Loka si va un altro giorno: i bus passano sempre. Con il sole e buone gambe, al posto della gita c'è Šmarna gora, la montagna di casa, con il bus 8.",
        "stops": [
         {
          "link": "si-bus-loka",
@@ -165,18 +164,17 @@
          "at": "11:00"
         },
         {
-         "block": "si-castello-loka",
-         "at": "12:15"
-        },
-        {
          "link": "si-bus-loka",
-         "at": "14:10",
+         "at": "13:10",
          "back": true
         },
         {
          "block": "si-castello-lubiana",
-         "at": "15:30"
+         "at": "15:00"
         }
+       ],
+       "waiting": [
+        "si-castello-loka"
        ]
       },
       {
@@ -234,7 +232,7 @@
   {
    "id": "si-bohinj-a-piedi",
    "name": "Lubiana e il lago di Bohinj, a piedi e in bus",
-   "text": "Quattro notti sul lago di Bohinj, dentro il parco del Triglav, tra due a Lubiana. Si cammina ogni giorno, sempre partendo a piedi o in bus: la cascata Savica dopo il battello, la gola della Mostnica, la gola di Vintgar con Bled, e una vera salita a Vogar, il balcone sul lago. Da aprile a ottobre: d'inverno la gola e il battello sono chiusi. La funivia del Vogel non serve, perché resta ferma per mesi.",
+   "text": "Quattro notti sul lago di Bohinj, dentro il parco del Triglav, tra due a Lubiana. Si cammina ogni giorno, sempre partendo a piedi o in bus: la cascata Savica dopo il battello, la gola della Mostnica, la gola di Vintgar con Bled, e una montagna sopra il lago. È il Vogel, con la funivia, quando è aperta; quando è ferma si sale a piedi a Vogar. Da aprile a ottobre: d'inverno la gola e il battello sono chiusi.",
    "photo": "lago-bohinj",
    "months": [
     4,
@@ -250,7 +248,7 @@
    "vehicle": "public",
    "airport": "TRS",
    "budget_day_eur": null,
-   "budget_note": "Il costo al giorno è una stima. Si dorme a Bohinj e non a Bled, dove d'estate le stanze costano di più. A luglio e agosto tutto il lago è pieno: si prenota presto.",
+   "budget_note": "Il costo al giorno è una stima. Pesa la funivia del Vogel, circa 35 €: in aprile e in ottobre non c'è, e si spende un po' meno. Si dorme a Bohinj e non a Bled, dove d'estate le stanze costano di più. A luglio e agosto tutto il lago è pieno: si prenota presto.",
    "climate": {
     "base": "bohinj",
     "tmax_c": [
@@ -350,20 +348,32 @@
      ]
     },
     {
-     "title": "A piedi a Vogar, poi la riva",
-     "art": "conca",
+     "title": "Una montagna sopra il lago",
+     "art": "funivia",
      "base": "bohinj",
      "swappable": [],
-     "plan_b": "Con pioggia o temporali non si sale: si resta sulla riva, o si va nella gola della Mostnica se piove poco. Da maggio a metà settembre, chi preferisce la funivia può salire al Vogel: prima si controlla che sia aperta.",
+     "plan_b": "In aprile, in ottobre e quando la funivia del Vogel è ferma, la montagna di oggi è Vogar: da Stara Fužina un sentiero segnato sale in un'ora e un quarto a un balcone sul lago, gratis. Con pioggia o temporali si resta sulla riva. Il giorno si sceglie guardando il cielo: si può scambiare con quello di Bled.",
      "stops": [
       {
-       "block": "si-vogar",
-       "at": "09:00"
+       "link": "si-bus-vogel",
+       "at": "08:54"
+      },
+      {
+       "block": "si-vogel",
+       "at": "09:15"
+      },
+      {
+       "link": "si-bus-vogel",
+       "at": "13:40",
+       "back": true
       },
       {
        "block": "si-lago-bohinj",
        "at": "16:00"
       }
+     ],
+     "waiting": [
+      "si-vogar"
      ]
     },
     {
@@ -507,20 +517,32 @@
        ]
       },
       {
-       "title": "A piedi a Vogar, poi la riva",
-       "art": "conca",
+       "title": "Una montagna sopra il lago",
+       "art": "funivia",
        "base": "bohinj",
        "swappable": [],
-       "plan_b": "Con pioggia o temporali non si sale: si resta sulla riva, o si va nella gola della Mostnica se piove poco. Da maggio a metà settembre, chi preferisce la funivia può salire al Vogel: prima si controlla che sia aperta.",
+       "plan_b": "In aprile, in ottobre e quando la funivia del Vogel è ferma, la montagna di oggi è Vogar: da Stara Fužina un sentiero segnato sale in un'ora e un quarto a un balcone sul lago, gratis. Con pioggia o temporali si resta sulla riva. Il giorno si sceglie guardando il cielo: si può scambiare con quello di Bled.",
        "stops": [
         {
-         "block": "si-vogar",
-         "at": "09:00"
+         "link": "si-bus-vogel",
+         "at": "08:54"
+        },
+        {
+         "block": "si-vogel",
+         "at": "09:15"
+        },
+        {
+         "link": "si-bus-vogel",
+         "at": "13:40",
+         "back": true
         },
         {
          "block": "si-lago-bohinj",
          "at": "16:00"
         }
+       ],
+       "waiting": [
+        "si-vogar"
        ]
       },
       {
@@ -722,6 +744,9 @@
        "block": "si-lago-bohinj",
        "at": "16:00"
       }
+     ],
+     "waiting": [
+      "si-vogar"
      ]
     },
     {
@@ -773,10 +798,10 @@
      ]
     },
     {
-     "title": "Le falesie di Strugnano e le mura",
+     "title": "Le falesie di Strugnano, poi il mare",
      "art": "falesia",
      "base": "piran",
-     "plan_b": "Con vento forte o pioggia non si va sulla falesia: si resta a Pirano, tra le calli, e le mura si vedono quando smette. Nel fine settimana il bus di ritorno passa alle 13:03 e alle 14:08.",
+     "plan_b": "Con vento forte o pioggia non si va sulla falesia: si resta a Pirano, tra le calli. Nel fine settimana il bus di ritorno passa alle 13:03 e alle 14:08. Il pomeriggio è libero, a Pirano: un bagno, o un gelato in piazza.",
      "stops": [
       {
        "link": "si-bus-strugnano",
@@ -790,11 +815,10 @@
        "link": "si-bus-strugnano",
        "at": "13:34",
        "back": true
-      },
-      {
-       "block": "si-mura-piran",
-       "at": "16:30"
       }
+     ],
+     "waiting": [
+      "si-mura-piran"
      ]
     },
     {

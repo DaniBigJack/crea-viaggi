@@ -134,17 +134,6 @@
    "block": "si-skofja-loka"
   },
   {
-   "q": "Da dove venivano i vescovi padroni di Škofja Loka?",
-   "o": [
-    "Da Venezia",
-    "Da Frisinga, in Baviera",
-    "Da Roma"
-   ],
-   "a": 1,
-   "x": "Rimasero padroni per più di ottocento anni, dal 973 al 1803.",
-   "block": "si-castello-loka"
-  },
-  {
    "q": "Che cosa hanno di strano gli angeli dipinti a San Giovanni?",
    "o": [
     "I denti",
@@ -176,17 +165,6 @@
    "a": 1,
    "x": "Di giorno gli uomini costruivano, di notte tutto crollava: così chiamarono lui.",
    "block": "si-mostnica"
-  },
-  {
-   "q": "Quanti metri si sale, più o meno, da Stara Fužina a Vogar?",
-   "o": [
-    "50",
-    "500",
-    "1.500"
-   ],
-   "a": 1,
-   "x": "In un'ora e un quarto, a piedi.",
-   "block": "si-vogar"
   },
   {
    "q": "A che altezza arriva la funivia del Vogel?",
@@ -242,17 +220,6 @@
    "a": 0,
    "x": "È nato a Pirano nel 1692.",
    "block": "si-piran"
-  },
-  {
-   "q": "Contro chi furono costruite le mura di Pirano?",
-   "o": [
-    "I Turchi",
-    "I Vichinghi",
-    "I Romani"
-   ],
-   "a": 0,
-   "x": "Tra il Quattrocento e il Cinquecento.",
-   "block": "si-mura-piran"
   },
   {
    "q": "Che forma ha la baia della Luna?",
@@ -339,10 +306,6 @@
    "text": "Škofja Loka compare per la prima volta in un documento dell'anno 973."
   },
   {
-   "block": "si-castello-loka",
-   "text": "Il museo di Škofja Loka racconta anche la vita dei contadini, con un museo all'aperto."
-  },
-  {
    "block": "si-lago-bohinj",
    "text": "Il lago di Bohinj è il lago naturale permanente più grande della Slovenia."
   },
@@ -357,10 +320,6 @@
   {
    "block": "si-mostnica",
    "text": "Il ponte del Diavolo serviva a portare ferro e carbone di legna alle fonderie della valle."
-  },
-  {
-   "block": "si-vogar",
-   "text": "Dal rifugio di Vogar si continua a piedi verso i laghi del Triglav, ma è un giorno intero di cammino."
   },
   {
    "block": "si-vogel",
@@ -381,10 +340,6 @@
   {
    "block": "si-piran",
    "text": "La statua di Tartini è di Antonio Dal Zotto e sta sul suo piedistallo dal 1896."
-  },
-  {
-   "block": "si-mura-piran",
-   "text": "Sulle mura di Pirano si può salire su tre torri."
   },
   {
    "block": "si-strunjan",
@@ -445,10 +400,6 @@
    "team": "Sul ponte dei Cappuccini passate a coppie, piano, senza cavallo: a un vescovo andò male."
   },
   {
-   "block": "si-castello-loka",
-   "solo": "Nel museo trova un attrezzo e indovina a che cosa serviva prima di leggere."
-  },
-  {
    "block": "si-lago-bohinj",
    "solo": "Tocca l'acqua del lago con la mano e indovina i gradi."
   },
@@ -465,10 +416,6 @@
    "solo": "Trova nella roccia scavata dall'acqua la forma di un animale."
   },
   {
-   "block": "si-vogar",
-   "team": "Al balcone di Vogar ognuno indica dove si è dormito. Vince chi ci va più vicino."
-  },
-  {
    "block": "si-vogel",
    "solo": "In cima gira su te stesso piano e conta le montagne ancora con la neve."
   },
@@ -479,10 +426,6 @@
   {
    "block": "si-piran",
    "team": "Perdetevi apposta nelle calli per dieci minuti, poi ritrovate la piazza senza telefono."
-  },
-  {
-   "block": "si-mura-piran",
-   "solo": "Dalle mura cerca l'Italia: da che parte è?"
   },
   {
    "block": "si-strunjan",

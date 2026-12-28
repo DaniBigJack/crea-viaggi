@@ -27,15 +27,17 @@
    "cost_note": "Da 20 € con Nomago; altre pagine danno 22-23 €. Il prezzo cambia con il giorno.",
    "book_ahead": true,
    "operator": "Nomago, GoOpti",
-   "text": "Pulmini e bus vanno dall'aeroporto di Trieste alla stazione dei bus di Lubiana in circa un'ora e mezza, 120 chilometri, senza cambi: Nomago, GoOpti e altri. Il centro di Lubiana è a circa un quarto d'ora a piedi dalla stazione. La durata qui è più lunga perché c'è un po' di attesa. L'ora del programma è indicativa.",
-   "warning": "I posti si prenotano prima, sul sito, con l'ora del volo: le corse non sono a orario fisso tutto il giorno e l'orario ufficiale non lo abbiamo letto. Al rientro la polizia italiana può controllare i documenti al confine, e a volte c'è coda: si parte con almeno un'ora in più.",
+   "text": "Pulmini e bus vanno dall'aeroporto di Trieste alla stazione dei bus di Lubiana in circa un'ora e mezza, 120 chilometri, senza cambi: Nomago, GoOpti e altri. Il centro è a un quarto d'ora a piedi. Qui contiamo due ore, con un po' di attesa. C'è anche un treno: dall'aeroporto alle 18:28, a Lubiana alle 22:03; da Lubiana alle 5:38, in aeroporto alle 9:20.",
+   "warning": "Da verificare: l'orario dei bus non lo abbiamo letto, e l'ora del programma è indicativa. Le corse sono poche: si guardano prima di comprare il volo, e il posto si prenota. Il treno è nell'orario dal 13 dicembre 2026: si controlla se passa quel giorno; fino al 14 marzo 2027 un tratto si fa in bus. Al rientro ci possono essere controlli al confine: si parte con almeno un'ora in più.",
    "sources": [
     "https://www.nomago.si/en/shuttle/transfer-to-trieste-airport",
     "https://infobus.eu/en/bus/route/from-ljubljana-to-trieste-airport",
     "https://www.omio.co.uk/coaches/ljubljana/trieste-friuli-venezia-giulia-airport-hqyvn",
-    "https://www.viaggiaresicuri.it/schede_paese/pdf/SVN.pdf"
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/SVN.pdf",
+    "https://potniski.sz.si/en/international-travel/italy-i/trieste-trieste-airport-palmanova-udine/",
+    "https://triesteairport.it/en/trains/"
    ],
-   "checked_at": "2026-12-26"
+   "checked_at": "2026-12-28"
   },
   {
    "id": "si-bus-aeroporto-lubiana",
@@ -197,7 +199,7 @@
    "cost_note": "Da 6,50 a 7 €, secondo la strada. Il sabato, la domenica e nei giorni di festa costa il 25% in meno.",
    "book_ahead": false,
    "text": "Il viaggio dura da 50 minuti a un'ora fino alla stazione dei bus di Postojna; da lì alle grotte si cammina una ventina di minuti. Alcune corse dei giorni feriali si fermano proprio davanti alle grotte: cercando si scrive \"Postojnska jama\".",
-   "warning": "Le ore del programma sono indicative. Con Arriva, nei giorni feriali: da Lubiana alle 8:30 e alle 10:30, da Postojna alle 14:45 e alle 17:30; nel fine settimana solo alle 9:30, e il ritorno alle 19:15. Le altre compagnie, e il treno, ne aggiungono: il sabato in tutto sono 7. Si guarda ap-ljubljana.si prima di comprare il biglietto delle grotte.",
+   "warning": "Le ore del programma sono indicative. Con Arriva, nei giorni feriali: da Lubiana alle 8:30 e alle 10:30, da Postojna alle 14:45 e alle 17:30; nel fine settimana solo alle 9:30, e il ritorno alle 19:15. Con le altre compagnie, in tutto, sono 7 il sabato e 14 la domenica: le ore non le abbiamo lette. C'è anche il treno. Si guarda ap-ljubljana.si prima di comprare il biglietto delle grotte.",
    "sources": [
     "https://www.ap-ljubljana.si/en/tourism/postojna",
     "https://www.ap-ljubljana.si/en/bus/Ljubljana%20bus%20station-to-Postojna",

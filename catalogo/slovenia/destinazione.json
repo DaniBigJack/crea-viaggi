@@ -360,7 +360,7 @@
    "from": "12-24",
    "to": "12-26",
    "avoid": true,
-   "text": "Il 25 e il 26 sono festivi: negozi e supermercati sono chiusi, e i bus passano come la domenica o meno. Il castello di Lubiana resta aperto; il museo di Škofja Loka il 25 è chiuso. A Bled si rappresenta la leggenda della campana affondata. In città ci sono luci e bancarelle, e i letti costano di più.",
+   "text": "Il 25 e il 26 sono festivi: negozi e supermercati sono chiusi, e i bus passano come la domenica o meno. Il castello di Lubiana resta aperto. A Bled si rappresenta la leggenda della campana affondata. In città ci sono luci e bancarelle, e i letti costano di più.",
    "sources": [
     "https://www.officeholidays.com/countries/slovenia/2027",
     "https://www.tax-fin-lex.si/Home/Novica/18142",
@@ -375,7 +375,7 @@
    "from": "12-31",
    "to": "01-02",
    "avoid": true,
-   "text": "L'1 e il 2 gennaio sono festivi: negozi e supermercati sono chiusi. Il 31 il castello di Lubiana chiude alle 17 e l'1 apre alle 10; il museo di Škofja Loka è chiuso l'1 e il 2. I letti di Lubiana sono cari e pieni, e i bus sono pochi: si controllano uno per uno.",
+   "text": "L'1 e il 2 gennaio sono festivi: negozi e supermercati sono chiusi. Il 31 il castello di Lubiana chiude alle 17 e l'1 apre alle 10. I letti di Lubiana sono cari e pieni, e i bus sono pochi: si controllano uno per uno.",
    "sources": [
     "https://www.officeholidays.com/countries/slovenia/2027",
     "https://www.tax-fin-lex.si/Home/Novica/18142",
@@ -400,7 +400,7 @@
    "before": "La spesa si fa oggi: domenica e lunedì i negozi sono chiusi.",
    "from": "2027-03-28",
    "to": "2027-03-29",
-   "text": "Domenica e lunedì negozi e supermercati sono chiusi. Il museo di Škofja Loka la domenica di Pasqua è chiuso. I bus hanno l'orario dei festivi e il bus da Koper a Trieste non va.",
+   "text": "Domenica e lunedì negozi e supermercati sono chiusi. I bus hanno l'orario dei festivi e il bus da Koper a Trieste non va.",
    "sources": [
     "https://www.officeholidays.com/countries/slovenia/2027",
     "https://www.timeanddate.com/holidays/slovenia/2027",
@@ -460,7 +460,7 @@
    "before": "La spesa si fa oggi: per due giorni i negozi restano chiusi.",
    "from": "10-31",
    "to": "11-01",
-   "text": "Due giorni festivi di seguito: negozi e supermercati sono chiusi e il museo di Škofja Loka l'1 è chiuso. Nel 2026 il 1° novembre è stato anche l'ultimo giorno della gola di Vintgar e del battello di Bohinj.",
+   "text": "Due giorni festivi di seguito: negozi e supermercati sono chiusi. Nel 2026 il 1° novembre è stato anche l'ultimo giorno della gola di Vintgar e del battello di Bohinj.",
    "sources": [
     "https://www.officeholidays.com/countries/slovenia/2027",
     "https://www.timeanddate.com/holidays/slovenia/2027",
@@ -586,7 +586,6 @@
    "Le salite sono ripide e la discesa pesa sulle ginocchia",
    {
     "blocks": [
-     "si-vogar",
      "si-vogel"
     ]
    }
