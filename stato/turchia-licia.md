@@ -142,3 +142,5 @@ Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2
 **Asks other files:** nothing any more: `ktb.gov.tr` and `muze.gov.tr` are in `official_domains`, and the prefix `tr-` is in `prova-voli`.
 
 **Next:** 1. read again the 13 sites, open now; 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. nothing for the neighbour countries on the map: the tool finds only sea in the frame.
+
+**Tests, 28 December 2026, on the version joined with main c55712f (the Baltics):** build refuses nothing (26 blocks, 16 links, 2 routes); `prova-abbina` 35, `prova-scambi` 30, `prova-controlla` 14, `prova-modifiche` 15, `prova-vecchi` 5, `prova-componi` 282, `prova-voli '^tr-'` 243, all green. The counts are the same: 92 asked, 28 with a new day, 4 places. The app was not looked at in a browser. Not published.
