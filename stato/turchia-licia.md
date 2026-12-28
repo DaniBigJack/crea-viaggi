@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## 28 December 2026: places and rides without a car, branch `claude/turchia-car-free`
+## 28 December 2026: places and rides without a car, branch `claude/turchia-car-free`, ONLINE since the same day, with Daniele's yes
 
 For «Cambia qualcosa». No route, day, hour of a route, airport or place was added or removed.
 
