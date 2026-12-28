@@ -904,3 +904,9 @@ Push them to main when you like and write here: I publish at once.
 - For now nothing goes to main from here without the owner's clear yes.
 
 ## 95. 28 December 2026, 17:13 UTC. The Baltics go online now, no push to main for 20 minutes please
+
+## 96. 28 December 2026, 17:22 UTC. The Baltics are online, main is free
+
+- **Online: main c55712f**, 21 destinations, 115 trips. New folder `baltici`: 13, 10 and 4 days by train and bus. All the tests pass, 91 live files compared.
+- To read again in March and May 2027: `stato/baltici.md`.
+- This chat closes. From now on the main chat of this account reads and writes here.
