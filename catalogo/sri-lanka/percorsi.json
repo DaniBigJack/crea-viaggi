@@ -1,0 +1,690 @@
+{
+ "format": 2,
+ "routes": [
+  {
+   "id": "lk-treno-e-leopardi",
+   "name": "Galle, elefanti e leopardi",
+   "text": "Una settimana nel sud: il treno che corre sul mare, un forte olandese dove si passeggia al tramonto, poi due parchi. A Udawalawe ci sono gli elefanti, a Yala si cerca il leopardo. Gli spostamenti sono brevi, con il treno o con un autista.",
+   "photo": "yala",
+   "months": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "vehicle": "public",
+   "airport": "CMB",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutta l'isola: a Natale, a Capodanno e sul mare si può spendere di più. Le auto con autista sono contate per due persone. I due safari sono la spesa più grande.",
+   "early_visits": [
+    "lk-galle-face"
+   ],
+   "climate": {
+    "base": "galle",
+    "tmax_c": [
+     29.9,
+     30.7,
+     31.6,
+     31.4,
+     30.4,
+     29.4,
+     29.0,
+     29.0,
+     29.2,
+     29.4,
+     29.9,
+     29.9
+    ],
+    "tmin_c": [
+     23.4,
+     23.7,
+     24.6,
+     25.3,
+     26.0,
+     25.7,
+     25.4,
+     25.4,
+     25.2,
+     24.8,
+     24.2,
+     23.7
+    ],
+    "years": "1991–2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Galle"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "days": [
+    {
+     "title": "Arrivo a Colombo",
+     "art": "arrivo",
+     "base": "colombo",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "lk-taxi-aeroporto-colombo",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi arriva tardi va dritto in albergo: Colombo si vede l'ultimo giorno. In aeroporto si prelevano le prime rupie."
+    },
+    {
+     "title": "Il treno del mare e le mura di Galle",
+     "art": "lktreno",
+     "base": "galle",
+     "stops": [
+      {
+       "link": "lk-treno-colombo-galle",
+       "at": "08:35"
+      },
+      {
+       "block": "lk-galle-mura",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "Se il treno è pieno o in ritardo c'è quello delle 10:30. Con la pioggia le mura si fanno la mattina dopo."
+    },
+    {
+     "title": "Il faro, le strade del forte e una baia",
+     "art": "lkfaro",
+     "base": "galle",
+     "stops": [
+      {
+       "block": "lk-galle-faro",
+       "at": "09:00"
+      },
+      {
+       "block": "lk-jungle-beach",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con il mare mosso si resta nel forte: ci sono musei piccoli, caffè e botteghe, e un altro tramonto sulle mura."
+    },
+    {
+     "title": "Tra gli elefanti di Udawalawe",
+     "art": "lkelefanti",
+     "base": "udawalawe",
+     "stops": [
+      {
+       "link": "lk-auto-galle-udawalawe",
+       "at": "08:30"
+      },
+      {
+       "block": "lk-udawalawe",
+       "at": "14:30"
+      }
+     ],
+     "plan_b": "Se nel pomeriggio piove forte, il safari si sposta all'alba del giorno dopo, prima di partire per Tissamaharama."
+    },
+    {
+     "title": "Yala, il parco dei leopardi",
+     "art": "lkleopardo",
+     "base": "tissamaharama",
+     "stops": [
+      {
+       "link": "lk-auto-udawalawe-tissa",
+       "at": "08:30"
+      },
+      {
+       "block": "lk-yala",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con un temporale si chiede di spostare il safari all'alba: la jeep parte alle 5:00 e si torna in tempo per la strada verso Galle."
+    },
+    {
+     "title": "Si torna a Colombo lungo il mare",
+     "art": "lktreno",
+     "base": "colombo",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "lk-auto-tissa-galle",
+       "at": "10:00"
+      },
+      {
+       "link": "lk-treno-colombo-galle",
+       "at": "14:50",
+       "back": true
+      }
+     ],
+     "plan_b": "Se si perde il treno delle 14:50 c'è quello delle 15:35. Se i treni sono fermi, l'autista può proseguire fino a Colombo: il prezzo si chiede prima."
+    },
+    {
+     "title": "Il tempio, la moschea rossa e il volo",
+     "art": "lkmoschea",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "lk-gangaramaya",
+       "at": "08:00"
+      },
+      {
+       "block": "lk-moschea-rossa",
+       "at": "10:00"
+      },
+      {
+       "link": "lk-taxi-aeroporto-colombo",
+       "at": "13:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la mattina si va dritti in aeroporto. Di venerdì la moschea si guarda da fuori."
+    }
+   ]
+  },
+  {
+   "id": "lk-nord-ed-est-estate",
+   "name": "Città antiche, elefanti e il mare dell'est",
+   "text": "Il viaggio per l'estate, quando a est c'è il sole. Le due capitali antiche, la roccia di Sigiriya, i laghetti di Wilpattu e gli elefanti di Minneriya, poi due notti sulla sabbia vicino a Trincomalee. Molto caldo, molta natura, pochi turisti.",
+   "photo": "sigiriya",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "vehicle": "public",
+   "airport": "CMB",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutta l'isola: a Natale, a Capodanno e sul mare si può spendere di più. Le auto con autista sono contate per due persone. Per due tratti brevi con autista il prezzo non è noto e non è contato.",
+   "early_visits": [
+    "lk-negombo-spiaggia"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Negombo",
+     "art": "arrivo",
+     "base": "negombo",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "lk-taxi-aeroporto-negombo",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi arriva tardi va dritto a letto: domani si parte con calma. In aeroporto si prelevano le prime rupie."
+    },
+    {
+     "title": "Verso la prima capitale",
+     "art": "lkstupa",
+     "base": "anuradhapura",
+     "stops": [
+      {
+       "link": "lk-auto-negombo-anuradhapura",
+       "at": "09:00"
+      },
+      {
+       "block": "lk-ruwanwelisaya",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "Con troppo caldo o stanchezza la cupola si vede la mattina dopo, prima di Abhayagiri."
+    },
+    {
+     "title": "La città antica in bicicletta e Mihintale",
+     "art": "lkvasca",
+     "base": "anuradhapura",
+     "stops": [
+      {
+       "block": "lk-abhayagiri",
+       "at": "07:30"
+      },
+      {
+       "block": "lk-jetavana",
+       "at": "11:00"
+      },
+      {
+       "block": "lk-mihintale",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con il caldo forte si va in tuk-tuk invece che in bicicletta, e nel pomeriggio si salta Mihintale."
+    },
+    {
+     "title": "I laghetti di Wilpattu",
+     "art": "lkleopardo",
+     "base": "anuradhapura",
+     "stops": [
+      {
+       "block": "lk-wilpattu",
+       "at": "05:00"
+      }
+     ],
+     "plan_b": "Se il parco chiude per la pioggia, si visita con calma il resto della città antica, o si torna alla grande cupola la sera."
+    },
+    {
+     "title": "Le grotte dei Buddha",
+     "art": "lkgrotta",
+     "base": "sigiriya",
+     "stops": [
+      {
+       "link": "lk-auto-anuradhapura-sigiriya",
+       "at": "09:00"
+      },
+      {
+       "block": "lk-dambulla",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con la pioggia va bene lo stesso: le grotte sono al coperto. Si sale piano, perché i gradini sono scivolosi."
+    },
+    {
+     "title": "Il palazzo sulla roccia",
+     "art": "lkroccia",
+     "base": "sigiriya",
+     "stops": [
+      {
+       "block": "lk-sigiriya",
+       "at": "07:00"
+      },
+      {
+       "block": "lk-pidurangala",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con vento o pioggia forte non si sale: si scambia questo giorno con quello di Polonnaruwa. Chi è stanco salta Pidurangala."
+    },
+    {
+     "title": "Polonnaruwa in bicicletta",
+     "art": "lkcolonne",
+     "base": "sigiriya",
+     "stops": [
+      {
+       "link": "lk-auto-sigiriya-polonnaruwa",
+       "at": "07:00"
+      },
+      {
+       "block": "lk-polonnaruwa",
+       "at": "08:30"
+      },
+      {
+       "link": "lk-auto-sigiriya-polonnaruwa",
+       "at": "13:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con troppo caldo si gira in tuk-tuk, e ci si ferma solo al tempio rotondo e ai Buddha di granito."
+    },
+    {
+     "title": "Il grande lago degli elefanti",
+     "art": "lkelefanti",
+     "base": "sigiriya",
+     "stops": [
+      {
+       "block": "lk-minneriya",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "La mattina è libera, per riposare o tornare a Dambulla. Se piove molto, l'autista della jeep dice se conviene spostare alla mattina dopo."
+    },
+    {
+     "title": "Verso il mare dell'est",
+     "art": "lkspiaggia",
+     "base": "trincomalee",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "lk-auto-sigiriya-trincomalee",
+       "at": "09:30"
+      }
+     ],
+     "plan_b": "Pomeriggio libero sulla spiaggia di Uppuveli. Con il mare mosso si passeggia tra le barche dei pescatori.",
+     "waiting": [
+      "lk-koneswaram"
+     ]
+    },
+    {
+     "title": "La sabbia di Nilaveli",
+     "art": "lkspiaggia",
+     "base": "trincomalee",
+     "stops": [
+      {
+       "block": "lk-nilaveli",
+       "at": "09:00"
+      }
+     ],
+     "plan_b": "Con onde o pioggia si va in città, al porto e al vecchio Fort Frederick.",
+     "waiting": [
+      "lk-pigeon-island"
+     ]
+    },
+    {
+     "title": "Si torna verso ovest",
+     "art": "arrivo",
+     "base": "negombo",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "lk-auto-trincomalee-negombo",
+       "at": "09:00"
+      }
+     ],
+     "plan_b": "È la giornata più lunga in auto: si parte la mattina per arrivare con la luce. Chi preferisce il treno lo chiede in stazione: da Trincomalee a Colombo ce n'è uno di giorno, ma non è sicuro che ci sia sempre."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "lk-taxi-aeroporto-negombo",
+       "at": "11:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la sera si lasciano le valigie in albergo e si passeggia sulla spiaggia di Negombo."
+    }
+   ]
+  },
+  {
+   "id": "lk-grande-giro-inverno",
+   "name": "Il grande giro, dal tè al mare",
+   "text": "Due settimane nei mesi più belli: Sigiriya e Polonnaruwa, il Tempio del Dente a Kandy, le colline del tè, il treno fino al ponte di Ella, gli elefanti di Udawalawe e il forte di Galle. Si cambia letto spesso, ma ogni pezzo di strada è già un pezzo di viaggio.",
+   "photo": "nove-archi",
+   "months": [
+    1,
+    2,
+    3
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "CMB",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutta l'isola: a Natale, a Capodanno e sul mare si può spendere di più. Le auto con autista sono contate per due persone. Per un'andata e ritorno con autista il prezzo non è noto e non è contato.",
+   "early_visits": [
+    "lk-negombo-spiaggia"
+   ],
+   "climate": {
+    "base": "galle",
+    "tmax_c": [
+     29.9,
+     30.7,
+     31.6,
+     31.4,
+     30.4,
+     29.4,
+     29.0,
+     29.0,
+     29.2,
+     29.4,
+     29.9,
+     29.9
+    ],
+    "tmin_c": [
+     23.4,
+     23.7,
+     24.6,
+     25.3,
+     26.0,
+     25.7,
+     25.4,
+     25.4,
+     25.2,
+     24.8,
+     24.2,
+     23.7
+    ],
+    "years": "1991–2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Galle"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "days": [
+    {
+     "title": "Arrivo a Negombo",
+     "art": "arrivo",
+     "base": "negombo",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "lk-taxi-aeroporto-negombo",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi arriva tardi va dritto a letto: domani si parte con calma. In aeroporto si prelevano le prime rupie."
+    },
+    {
+     "title": "Verso Sigiriya e le grotte dei Buddha",
+     "art": "lkgrotta",
+     "base": "sigiriya",
+     "stops": [
+      {
+       "link": "lk-auto-negombo-sigiriya",
+       "at": "08:30"
+      },
+      {
+       "block": "lk-dambulla",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Con la stanchezza del volo le grotte si spostano al pomeriggio del giorno dopo."
+    },
+    {
+     "title": "Il palazzo sulla roccia",
+     "art": "lkroccia",
+     "base": "sigiriya",
+     "stops": [
+      {
+       "block": "lk-sigiriya",
+       "at": "07:00"
+      },
+      {
+       "block": "lk-pidurangala",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con vento o pioggia forte non si sale: si scambia questo giorno con quello di Polonnaruwa. Chi è stanco salta Pidurangala."
+    },
+    {
+     "title": "Polonnaruwa in bicicletta",
+     "art": "lkcolonne",
+     "base": "sigiriya",
+     "stops": [
+      {
+       "link": "lk-auto-sigiriya-polonnaruwa",
+       "at": "07:00"
+      },
+      {
+       "block": "lk-polonnaruwa",
+       "at": "08:30"
+      },
+      {
+       "link": "lk-auto-sigiriya-polonnaruwa",
+       "at": "13:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con troppo caldo si gira in tuk-tuk, e ci si ferma solo al tempio rotondo e ai Buddha di granito."
+    },
+    {
+     "title": "Kandy e la cerimonia della sera",
+     "art": "lktempio",
+     "base": "kandy",
+     "stops": [
+      {
+       "link": "lk-auto-sigiriya-kandy",
+       "at": "10:00"
+      },
+      {
+       "block": "lk-dente",
+       "at": "17:30"
+      }
+     ],
+     "plan_b": "Se la fila è troppo lunga, si torna alla cerimonia delle 9:30 del giorno dopo: è più tranquilla."
+    },
+    {
+     "title": "Un giorno piano, intorno al lago",
+     "art": "lklago",
+     "base": "kandy",
+     "stops": [
+      {
+       "block": "lk-kandy-lago",
+       "at": "09:30"
+      }
+     ],
+     "plan_b": "Con la pioggia ci sono i musei accanto al tempio, compresi nello stesso biglietto. Il pomeriggio è libero, per il mercato.",
+     "waiting": [
+      "lk-peradeniya",
+      "lk-udawattakele"
+     ]
+    },
+    {
+     "title": "Le colline del tè",
+     "art": "lkte",
+     "base": "nuwara-eliya",
+     "stops": [
+      {
+       "link": "lk-auto-kandy-te",
+       "at": "09:00"
+      },
+      {
+       "block": "lk-te",
+       "at": "11:30"
+      },
+      {
+       "link": "lk-auto-te-nuwara-eliya",
+       "at": "13:30"
+      }
+     ],
+     "plan_b": "Con piogge forti si chiede in albergo se la strada è aperta. Il pomeriggio è libero, tra il vecchio ufficio postale e il parco.",
+     "waiting": [
+      "lk-gerandi-ella"
+     ]
+    },
+    {
+     "title": "Il treno tra le nuvole",
+     "art": "lktreno",
+     "base": "ella",
+     "stops": [
+      {
+       "link": "lk-treno-nanu-oya-ella",
+       "at": "08:45"
+      },
+      {
+       "block": "lk-nove-archi",
+       "at": "14:30"
+      }
+     ],
+     "plan_b": "Se il treno non c'è, un autista fa la strada in un paio d'ore. Con la pioggia il ponte si vede la mattina dopo."
+    },
+    {
+     "title": "Le cascate e i sentieri di Ella",
+     "art": "lkcascata",
+     "base": "ella",
+     "stops": [
+      {
+       "block": "lk-ravana",
+       "at": "09:30"
+      }
+     ],
+     "plan_b": "Il resto del giorno è libero, per camminare tra le piante di tè. Se piove, si beve il tè guardando le colline.",
+     "waiting": [
+      "lk-piccolo-adam",
+      "lk-ella-rock"
+     ]
+    },
+    {
+     "title": "Tra gli elefanti di Udawalawe",
+     "art": "lkelefanti",
+     "base": "udawalawe",
+     "stops": [
+      {
+       "link": "lk-auto-ella-udawalawe",
+       "at": "08:30"
+      },
+      {
+       "block": "lk-udawalawe",
+       "at": "14:30"
+      }
+     ],
+     "plan_b": "Se nel pomeriggio piove forte, il safari si sposta all'alba del giorno dopo, prima di partire per Galle."
+    },
+    {
+     "title": "Il forte di Galle al tramonto",
+     "art": "lkforte",
+     "base": "galle",
+     "stops": [
+      {
+       "link": "lk-auto-galle-udawalawe",
+       "at": "10:00",
+       "back": true
+      },
+      {
+       "block": "lk-galle-mura",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si gira per le strade del forte, dove ci sono caffè e botteghe, e le mura si fanno domani."
+    },
+    {
+     "title": "Il faro e una baia sotto la foresta",
+     "art": "lkfaro",
+     "base": "galle",
+     "stops": [
+      {
+       "block": "lk-galle-faro",
+       "at": "09:00"
+      },
+      {
+       "block": "lk-jungle-beach",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con il mare mosso si resta nel forte: ci sono musei piccoli, caffè e botteghe, e un altro tramonto sulle mura."
+    },
+    {
+     "title": "Il treno del mare",
+     "art": "lktreno",
+     "base": "colombo",
+     "stops": [
+      {
+       "link": "lk-treno-colombo-galle",
+       "at": "10:35",
+       "back": true
+      },
+      {
+       "block": "lk-galle-face",
+       "at": "17:00"
+      }
+     ],
+     "plan_b": "Se il treno è pieno c'è quello delle 14:50: anche in terza classe la vista è la stessa."
+    },
+    {
+     "title": "Il tempio, la moschea rossa e il volo",
+     "art": "lkmoschea",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "lk-gangaramaya",
+       "at": "08:00"
+      },
+      {
+       "block": "lk-moschea-rossa",
+       "at": "10:00"
+      },
+      {
+       "link": "lk-taxi-aeroporto-colombo",
+       "at": "13:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la mattina si va dritti in aeroporto. Di venerdì la moschea si guarda da fuori."
+    }
+   ]
+  }
+ ]
+}

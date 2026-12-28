@@ -1,0 +1,1057 @@
+{
+ "format": 2,
+ "id": "sri-lanka",
+ "name": "Sri Lanka",
+ "country": "Sri Lanka",
+ "continent": "asia",
+ "language": "singalese e tamil",
+ "thanks": "ස්තූතියි (istuti)",
+ "timezone": "Asia/Colombo",
+ "currency": {
+  "code": "LKR",
+  "symbol": "Rs",
+  "name": "rupia dello Sri Lanka",
+  "per_eur": 356.53,
+  "checked_at": "2026-12-28",
+  "sources": [
+   "https://open.er-api.com/v6/latest/EUR"
+  ]
+ },
+ "text": "Un'isola che si attraversa in pochi giorni: elefanti in libertà, città antiche nella foresta, piante di tè e un treno che corre sul mare. Quando piove da una parte, dall'altra c'è il sole. Si gira con autisti del posto e in treno, senza guidare.",
+ "cover": "sigiriya",
+ "categories": {
+  "rovine": "Città antiche",
+  "templi": "Templi",
+  "animali": "Animali in libertà",
+  "natura": "Natura",
+  "mare": "Mare",
+  "citta": "Città",
+  "storia": "Storia",
+  "treno": "In treno"
+ },
+ "counters": [
+  [
+   "templi e città antiche",
+   [
+    "templi",
+    "rovine"
+   ]
+  ],
+  [
+   "safari",
+   [
+    "animali"
+   ]
+  ],
+  [
+   "tappe nella natura",
+   [
+    "natura",
+    "treno"
+   ]
+  ],
+  [
+   "tappe sul mare",
+   [
+    "mare"
+   ]
+  ],
+  [
+   "passeggiate in città",
+   [
+    "citta",
+    "storia"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Colombo",
+   6.93,
+   79.85,
+   "c"
+  ],
+  [
+   "Negombo",
+   7.21,
+   79.84,
+   "c"
+  ],
+  [
+   "Anuradhapura",
+   8.344,
+   80.411,
+   "c"
+  ],
+  [
+   "Trincomalee",
+   8.575,
+   81.235,
+   "c"
+  ],
+  [
+   "Kandy",
+   7.292,
+   80.642,
+   "c"
+  ],
+  [
+   "Galle",
+   6.028,
+   80.217,
+   "c"
+  ],
+  [
+   "Ella",
+   6.8735,
+   81.0473,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "CMB",
+   "name": "Colombo Bandaranaike",
+   "ll": [
+    7.1811,
+    79.8836
+   ],
+   "before_min": null,
+   "to_town": "Nella sala degli arrivi c'è un banco dei taxi con prezzi fissi. Negombo è a circa un quarto d'ora, Colombo a circa un'ora. L'auto intera costa circa 3.800 rupie fino a Negombo e 8.100 fino a Colombo Fort.",
+   "sleep": null,
+   "sources": [
+    "https://ceylonfarer.com/sri-lanka-airport-transfer-guide/",
+    "https://induwara.lk/tools/sri-lanka-airport-taxi-fare-calculator"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ ],
+ "hubs": [
+  {
+   "id": "nanu-oya",
+   "name": "Stazione di Nanu Oya",
+   "kind": "station",
+   "ll": [
+    6.9424,
+    80.7437
+   ]
+  }
+ ],
+ "prices": {
+  "high": [
+   12,
+   1,
+   2,
+   3,
+   7,
+   8
+  ],
+  "bed": {
+   "eur": [
+    40,
+    64
+   ],
+   "sources": [
+    "https://www.roughguides.com/destinations/asia/sri-lanka/accommodation/",
+    "https://www.travelwithhello.com/blog/sri-lanka-travel-budget-guide",
+    "https://www.budgetyourtrip.com/sri-lanka"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "food": {
+   "eur": 23,
+   "sources": [
+    "https://blog.reservations.lk/sri-lanka-travel-costs-budget-guide/",
+    "https://thesrilankaguides.com/practical/budget-and-costs/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "local": {
+   "eur": 3,
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Trincomalee",
+    "https://en.wikivoyage.org/wiki/Nuwara_Eliya"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ },
+ "bases": [
+  {
+   "id": "negombo",
+   "name": "Negombo",
+   "ll": [
+    7.2292,
+    79.841
+   ],
+   "sleep": {
+    "area": "Lungo la spiaggia, tra Lewis Place e Porutota Road",
+    "why": "L'aeroporto è a un quarto d'ora di taxi: comodo la prima e l'ultima notte, senza entrare nel traffico di Colombo.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "search": "Lewis Place, Negombo",
+    "sources": [
+     "https://thesrilankaguides.com/city/negombo/where-to-stay/",
+     "https://en.wikivoyage.org/wiki/Negombo"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "colombo",
+   "name": "Colombo",
+   "ll": [
+    6.92655,
+    79.84355
+   ],
+   "sleep": {
+    "area": "Vicino a Galle Face, o tra Fort e il lago Beira",
+    "why": "La stazione di Colombo Fort, da dove partono i treni, è a pochi minuti di tuk-tuk, e la sera si cammina sul lungomare.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "search": "Galle Face, Colombo",
+    "sources": [
+     "https://srilanka-spirit.com/guides/negombo-vs-colombo-first-night/",
+     "https://en.wikipedia.org/wiki/Galle_Face_Green"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "anuradhapura",
+   "name": "Anuradhapura",
+   "ll": [
+    8.3443,
+    80.41094
+   ],
+   "sleep": {
+    "area": "Nella città nuova, vicino alla stazione",
+    "why": "La città antica si raggiunge in bicicletta, e qui gli alberghi aiutano con le bici e con le jeep per Wilpattu.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Anuradhapura, Sri Lanka",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Anuradhapura",
+     "https://ouratravel.com/anuradhapura-ancient-city-guide/"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "sigiriya",
+   "name": "Sigiriya",
+   "ll": [
+    7.95153,
+    80.75869
+   ],
+   "sleep": {
+    "area": "Nel villaggio, vicino alla fermata dell'autobus",
+    "why": "L'ingresso della roccia è a pochi minuti: si può essere i primi alle sette. Ci sono tante case con poche stanze, tra gli alberi.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1,
+     2,
+     3,
+     7,
+     8
+    ],
+    "search": "Sigiriya, Sri Lanka",
+    "sources": [
+     "https://thesrilankaguides.com/city/sigiriya/where-to-stay/",
+     "https://en.wikivoyage.org/wiki/Sigiriya"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "trincomalee",
+   "name": "Trincomalee",
+   "ll": [
+    8.60296,
+    81.22124
+   ],
+   "sleep": {
+    "area": "A Uppuveli, sulla spiaggia a nord della città",
+    "why": "Mare a due passi, ristoranti semplici e tuk-tuk per Nilaveli. In città ci sono meno alberghi e la spiaggia è meno bella.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Uppuveli, Trincomalee",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Trincomalee",
+     "https://srilanka-spirit.com/blog/sri-lanka-in-august/"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "kandy",
+   "name": "Kandy",
+   "ll": [
+    7.29203,
+    80.64248
+   ],
+   "sleep": {
+    "area": "Vicino al lago, a piedi dal Tempio del Dente",
+    "why": "La cerimonia della sera finisce con il buio: è bello poter tornare a piedi.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1,
+     2,
+     3,
+     8
+    ],
+    "search": "Kandy Lake, Kandy",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Kandy",
+     "https://visitsrilanka.asia/trip-cost-estimator"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "nuwara-eliya",
+   "name": "Nuwara Eliya",
+   "ll": [
+    6.972,
+    80.7673
+   ],
+   "sleep": {
+    "area": "In centro, tra l'ufficio postale e il parco Victoria",
+    "why": "Negozi e ristoranti sono a piedi. La stazione del treno, Nanu Oya, è a 8 chilometri: si va in tuk-tuk.",
+    "avoid": null,
+    "parking": null,
+    "busy": null,
+    "search": "Nuwara Eliya, Sri Lanka",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Nuwara_Eliya"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "ella",
+   "name": "Ella",
+   "ll": [
+    6.87355,
+    81.04734
+   ],
+   "sleep": {
+    "area": "In paese, tra la stazione e la strada per Passara",
+    "why": "Il ponte e i sentieri partono da qui, e si può fare tutto a piedi.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "search": "Ella, Sri Lanka",
+    "sources": [
+     "https://thesrilankaguides.com/city/ella/where-to-stay/",
+     "https://en.wikivoyage.org/wiki/Ella"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "udawalawe",
+   "name": "Udawalawe",
+   "ll": [
+    6.41943,
+    80.807
+   ],
+   "sleep": {
+    "area": "Sulla strada principale, tra il paese e l'ingresso del parco",
+    "why": "Le jeep partono prima dell'alba o dopo pranzo, e passano a prendere agli alberghi.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "search": "Udawalawe, Sri Lanka",
+    "sources": [
+     "https://udawalawesafari.lk/how-to-get/",
+     "https://safari-udawalawe.com/"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "tissamaharama",
+   "name": "Tissamaharama",
+   "ll": [
+    6.2833,
+    81.2833
+   ],
+   "sleep": {
+    "area": "Vicino al lago di Tissa",
+    "why": "È il paese più comodo per Yala: le jeep passano a prendere in albergo, e al tramonto si cammina sull'argine del lago.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "search": "Tissamaharama, Sri Lanka",
+    "sources": [
+     "https://srilanka-spirit.com/guides/yala-from-which-base-tissa-kataragama-mirissa/",
+     "https://en.wikivoyage.org/wiki/Tissamaharama"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  },
+  {
+   "id": "galle",
+   "name": "Galle",
+   "ll": [
+    6.02826,
+    80.21719
+   ],
+   "sleep": {
+    "area": "Dentro il forte, o a Unawatuna per stare sul mare",
+    "why": "Nel forte si gira solo a piedi, e la sera, quando i gruppi se ne vanno, è tutto silenzioso. La stazione è a un quarto d'ora a piedi.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "search": "Galle Fort, Galle",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Galle",
+     "https://www.headsouthsrilanka.com/blog/jungle-beach-unawatuna"
+    ],
+    "checked_at": "2026-12-28"
+   }
+  }
+ ],
+ "climate": {
+  "base": "anuradhapura",
+  "tmax_c": [
+   30.4,
+   32.2,
+   34.8,
+   34.7,
+   33.7,
+   33.2,
+   33.5,
+   33.8,
+   33.9,
+   32.5,
+   30.8,
+   29.8
+  ],
+  "tmin_c": [
+   21.8,
+   22.2,
+   23.5,
+   24.6,
+   25.4,
+   25.4,
+   25.2,
+   25.0,
+   24.7,
+   24.0,
+   23.3,
+   22.6
+  ],
+  "years": "1991–2020",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Anuradhapura"
+  ],
+  "checked_at": "2026-12-28"
+ },
+ "periods": [
+  {
+   "name": "Natale e Capodanno",
+   "from": "12-22",
+   "to": "01-03",
+   "before": "Domani cominciano i giorni più pieni dell'anno: autisti, jeep e posti in treno si confermano oggi.",
+   "text": "Sono i giorni più pieni sulla costa sud e sulle colline: camere e posti in treno finiscono molto prima, e i prezzi salgono.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Ella",
+    "https://www.lonelyplanet.com/articles/sri-lanka-on-a-budget"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Festa dell'indipendenza",
+   "from": "02-04",
+   "to": "02-04",
+   "text": "Festa nazionale: uffici e molti negozi chiusi, e a Colombo cerimonie e strade bloccate.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Poya, la luna piena di gennaio",
+   "from": "2027-01-22",
+   "to": "2027-01-22",
+   "before": "Domani è Poya: niente alcolici in vendita, e molti negozi e uffici restano chiusi.",
+   "text": "Festa buddhista di ogni luna piena. Non si vendono alcolici, molti negozi chiudono e la gente va nei templi, che sono aperti e pieni. Autobus e treni sono affollati.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
+    "https://en.wikipedia.org/wiki/Poya"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Poya, la luna piena di febbraio",
+   "from": "2027-02-20",
+   "to": "2027-02-20",
+   "before": "Domani è Poya: niente alcolici in vendita, e molti negozi e uffici restano chiusi.",
+   "text": "Festa buddhista di ogni luna piena. Non si vendono alcolici, molti negozi chiudono e la gente va nei templi, che sono aperti e pieni. Autobus e treni sono affollati.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
+    "https://en.wikipedia.org/wiki/Poya"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Poya, la luna piena di marzo",
+   "from": "2027-03-22",
+   "to": "2027-03-22",
+   "before": "Domani è Poya: niente alcolici in vendita, e molti negozi e uffici restano chiusi.",
+   "text": "Festa buddhista di ogni luna piena. Non si vendono alcolici, molti negozi chiudono e la gente va nei templi, che sono aperti e pieni. Autobus e treni sono affollati.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
+    "https://en.wikipedia.org/wiki/Poya"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Capodanno singalese e tamil",
+   "from": "2027-04-12",
+   "to": "2027-04-15",
+   "avoid": true,
+   "before": "Domani cominciano le feste di Capodanno: spesa, contanti e benzina dell'autista si sistemano oggi.",
+   "text": "La festa più grande dell'anno, il 13 e 14 aprile. Tutti tornano al paese: nei giorni prima strade e autobus sono pienissimi, poi negozi, ristoranti e uffici chiudono, e pochi autisti lavorano. Non si vendono alcolici.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
+    "https://english.newsfirst.lk/2026/04/10/all-liquor-outlets-to-close-for-sinhala-tamil-new-year",
+    "https://help.wendywutours.com.au/knowledge/public-holidays-and-festivals-sri-lanka"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Poya, la luna piena di aprile",
+   "from": "2027-04-20",
+   "to": "2027-04-20",
+   "before": "Domani è Poya: niente alcolici in vendita, e molti negozi e uffici restano chiusi.",
+   "text": "Festa buddhista di ogni luna piena. Non si vendono alcolici, molti negozi chiudono e la gente va nei templi, che sono aperti e pieni. Autobus e treni sono affollati.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
+    "https://en.wikipedia.org/wiki/Poya"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Vesak, la festa del Buddha",
+   "from": "2027-05-19",
+   "to": "2027-05-20",
+   "before": "Domani è Poya: niente alcolici in vendita, e molti negozi e uffici restano chiusi.",
+   "text": "La luna piena più importante: lanterne di carta accese in ogni strada e cibo offerto a chi passa. Per almeno due giorni non si vendono alcolici e molti negozi chiudono. Templi e strade sono pieni la sera.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
+    "https://en.wikipedia.org/wiki/Poya"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Poson, il pellegrinaggio di Mihintale",
+   "from": "2027-06-18",
+   "to": "2027-06-18",
+   "before": "Domani è Poya: niente alcolici in vendita, e molti negozi e uffici restano chiusi.",
+   "text": "Si festeggia l'arrivo del buddhismo, proprio a Mihintale. Ad Anuradhapura arrivano folle enormi di pellegrini vestiti di bianco: camere piene, strade bloccate, scale lentissime. Bello da vedere, difficile da visitare.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
+    "https://en.wikipedia.org/wiki/Poya"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Poya, la luna piena di luglio",
+   "from": "2027-07-18",
+   "to": "2027-07-18",
+   "before": "Domani è Poya: niente alcolici in vendita, e molti negozi e uffici restano chiusi.",
+   "text": "Festa buddhista di ogni luna piena. Non si vendono alcolici, molti negozi chiudono e la gente va nei templi, che sono aperti e pieni. Autobus e treni sono affollati.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
+    "https://en.wikipedia.org/wiki/Poya"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Poya, la luna piena di agosto",
+   "from": "2027-08-16",
+   "to": "2027-08-16",
+   "before": "Domani è Poya: niente alcolici in vendita, e molti negozi e uffici restano chiusi.",
+   "text": "Festa buddhista di ogni luna piena. Non si vendono alcolici, molti negozi chiudono e la gente va nei templi, che sono aperti e pieni. Autobus e treni sono affollati.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
+    "https://en.wikipedia.org/wiki/Poya"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Poya, la luna piena di settembre",
+   "from": "2027-09-15",
+   "to": "2027-09-15",
+   "before": "Domani è Poya: niente alcolici in vendita, e molti negozi e uffici restano chiusi.",
+   "text": "Festa buddhista di ogni luna piena. Non si vendono alcolici, molti negozi chiudono e la gente va nei templi, che sono aperti e pieni. Autobus e treni sono affollati.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
+    "https://en.wikipedia.org/wiki/Poya"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Prima di partire serve l'ETA, il permesso elettronico: dal 25 maggio 2026 per gli italiani è gratis, ma va chiesto lo stesso, su eta.gov.lk. I siti che chiedono soldi non sono quello ufficiale."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Un'auto con autista è il modo normale di spostarsi. Il prezzo è per tutta l'auto e si fissa prima, meglio per messaggio. Nei costi è diviso per due: in quattro si spende la metà, da soli il doppio."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "La benzina è razionata a settimana per tutti, con regole speciali per chi porta i turisti. Quando si prenota un autista si chiede se ha carburante per tutto il viaggio."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Dopo il ciclone Ditwah, a fine 2025, alcune ferrovie sono ancora chiuse: da Colombo non si arriva a Kandy in treno. I treni per Galle e tra Nanu Oya ed Ella funzionano. Gli orari si rileggono in stazione il giorno prima."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Nei templi si entra scalzi, con spalle e ginocchia coperte. Non ci si fa fotografare dando le spalle a un Buddha. Un tatuaggio del Buddha in vista può costare l'espulsione: si copre."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Non proponiamo passeggiate sugli elefanti, né posti dove si toccano, si lavano o si nutrono. Gli elefanti si guardano liberi, dalla jeep. Se qualcuno offre altro, basta dire di no."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Un drone richiede un permesso, che si chiede prima di partire. È vietato portare via piante, animali, insetti e oggetti antichi."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Allagamenti e frane sono possibili con le piogge forti. Numeri utili: 117 protezione civile, 177 strade, 1912 ufficio del turismo, giorno e notte."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    11,
+    12
+   ],
+   "blocks": [
+    "lk-jungle-beach"
+   ],
+   "text": "In mare le correnti sono forti e i bagnini pochi: ci si informa in albergo su dove nuotare, e con le onde alte si resta a riva."
+  },
+  {
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "blocks": [
+    "lk-nilaveli"
+   ],
+   "text": "Nel nord e nell'est vicino a Trincomalee si parla tamil: per salutare si dice «vanakkam». Non si lasciano le strade per camminare nei campi: più a nord, verso Mullaitivu e Kilinochchi, ci sono ancora mine."
+  }
+ ],
+ "packing": [
+  [
+   "repellente",
+   "Repellente per zanzare",
+   "Dengue e chikungunya sono in aumento: si mette anche di giorno"
+  ],
+  [
+   "coperti",
+   "Pantaloni lunghi leggeri e una maglia con le maniche",
+   "Nei templi spalle e ginocchia sono coperte"
+  ],
+  [
+   "calzini",
+   "Un paio di calzini da sacrificare",
+   "Nei templi si cammina scalzi, e le pietre al sole scottano",
+   {
+    "blocks": [
+     "lk-ruwanwelisaya",
+     "lk-dambulla",
+     "lk-mihintale"
+    ]
+   }
+  ],
+  [
+   "scarpe",
+   "Scarpe con buona suola",
+   "Per le scale di Sigiriya e i massi di Pidurangala",
+   {
+    "blocks": [
+     "lk-sigiriya",
+     "lk-pidurangala"
+    ]
+   }
+  ],
+  [
+   "sole",
+   "Cappello e crema solare",
+   "Il sole è forte tutto l'anno, e tra le rovine c'è poca ombra"
+  ],
+  [
+   "pioggia",
+   "Una giacca leggera da pioggia",
+   "Un temporale nel pomeriggio può arrivare in ogni mese"
+  ],
+  [
+   "felpa",
+   "Una felpa",
+   "A Nuwara Eliya, a quasi 1.900 metri, la notte scende verso i 10 gradi",
+   {
+    "blocks": [
+     "lk-te"
+    ]
+   }
+  ],
+  [
+   "binocolo",
+   "Un binocolo",
+   "Per leopardi e uccelli lontani, senza chiedere alla jeep di avvicinarsi",
+   {
+    "blocks": [
+     "lk-yala",
+     "lk-wilpattu",
+     "lk-udawalawe",
+     "lk-minneriya"
+    ]
+   }
+  ],
+  [
+   "foulard",
+   "Un foulard per la bocca",
+   "In jeep le piste sono piene di polvere",
+   {
+    "blocks": [
+     "lk-yala",
+     "lk-wilpattu",
+     "lk-udawalawe",
+     "lk-minneriya"
+    ]
+   }
+  ],
+  [
+   "maschera",
+   "Maschera e boccaglio",
+   "Per guardare i pesci dalla riva",
+   {
+    "blocks": [
+     "lk-jungle-beach"
+    ]
+   }
+  ],
+  [
+   "costume",
+   "Costume e asciugamano leggero",
+   "Per il mare",
+   {
+    "blocks": [
+     "lk-jungle-beach",
+     "lk-nilaveli"
+    ]
+   }
+  ],
+  [
+   "torcia",
+   "Una torcia piccola",
+   "Per scendere dopo il tramonto",
+   {
+    "blocks": [
+     "lk-pidurangala"
+    ]
+   }
+  ],
+  [
+   "contanti",
+   "Banconote piccole",
+   "Tuk-tuk, alcuni templi e i banchi del mercato vogliono contanti, e in campagna i bancomat sono pochi"
+  ],
+  [
+   "passaporto",
+   "Una fotocopia del passaporto e il permesso ETA stampato",
+   "L'originale resta al sicuro in albergo"
+  ]
+ ],
+ "phrases": [
+  [
+   "ආයුබෝවන්",
+   "Buongiorno, arrivederci (augura una vita lunga)",
+   "aiubouàn"
+  ],
+  [
+   "ස්තූතියි",
+   "Grazie",
+   "istùti"
+  ],
+  [
+   "ඔව්",
+   "Sì",
+   "òu"
+  ],
+  [
+   "නැහැ",
+   "No",
+   "nehé"
+  ],
+  [
+   "සමාවෙන්න",
+   "Scusi",
+   "samavénna"
+  ],
+  [
+   "කීයද?",
+   "Quanto costa?",
+   "kìiada?"
+  ],
+  [
+   "වතුර",
+   "Acqua",
+   "vatùra"
+  ],
+  [
+   "රසයි",
+   "Buono!",
+   "rasài"
+  ],
+  [
+   "මිරිස් නෑ",
+   "Senza peperoncino",
+   "mìris né"
+  ],
+  [
+   "வணக்கம்",
+   "Buongiorno (in tamil, a Trincomalee)",
+   "vanàkkam"
+  ],
+  [
+   "நன்றி",
+   "Grazie (in tamil)",
+   "nàndri"
+  ]
+ ],
+ "entry": {
+  "documents": "Serve il passaporto, valido ancora almeno sei mesi, con due pagine bianche una di fronte all'altra. Le patenti italiane da sole non bastano per guidare: serve un permesso locale. Con questi viaggi non si guida.",
+  "visa": "Serve l'ETA, l'autorizzazione elettronica. Per gli italiani è gratis dal 25 maggio 2026, ma si chiede online prima di partire, su www.eta.gov.lk. Se la mail di conferma non arriva, si controlla la risposta sullo stesso sito e si stampa.",
+  "health": "Nessun vaccino obbligatorio arrivando dall'Italia; il certificato della febbre gialla serve solo da Paesi a rischio. Dengue e chikungunya sono in aumento: repellente sempre, e con la febbre niente aspirina e subito un medico. Acqua solo in bottiglia, senza ghiaccio. Non si toccano cani e scimmie: c'è la rabbia. Si consiglia un'assicurazione con spese mediche e rimpatrio. Per i vaccini si chiede al medico.",
+  "safety": "La Farnesina non sconsiglia i luoghi di questi viaggi. I pericoli più veri sono la strada, il mare con le sue correnti e le piogge forti, che portano frane e allagamenti. Si evita di viaggiare di notte. Prudenza nel nord, intorno a Jaffna, Kilinochchi, Mullaitivu e Vavuniya, dove questi viaggi non passano. Le donne sole possono ricevere attenzioni fastidiose. Prima di partire si legge Viaggiare Sicuri.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/LKA.pdf",
+   "https://www.viaggiaresicuri.it/find-country/country/LKA",
+   "https://www.gov.uk/foreign-travel-advice/sri-lanka"
+  ],
+  "checked_at": "2026-12-28",
+  "border": true
+ },
+ "driving": null,
+ "leave_before": [
+  1
+ ],
+ "emergency": {
+  "numbers": [
+   [
+    "119",
+    "Polizia"
+   ],
+   [
+    "+94 11 2691095",
+    "Ambulanza della Croce Rossa, Colombo"
+   ],
+   [
+    "+94 11 2422222",
+    "Vigili del fuoco, Colombo"
+   ],
+   [
+    "+94 11 2421451",
+    "Polizia turistica, Colombo"
+   ],
+   [
+    "117",
+    "Protezione civile, frane e allagamenti"
+   ],
+   [
+    "1912",
+    "Ufficio del turismo, giorno e notte"
+   ],
+   [
+    "+94 777488688",
+    "Ambasciata d'Italia, emergenze fuori orario"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/LKA.pdf"
+  ],
+  "checked_at": "2026-12-28"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia a Colombo",
+  "address": "55 Jawatta Road, Colombo 5",
+  "phone": "+94 11 2588388",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/LKA.pdf"
+  ],
+  "checked_at": "2026-12-28"
+ }
+}

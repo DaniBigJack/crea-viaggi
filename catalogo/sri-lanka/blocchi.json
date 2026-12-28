@@ -1,0 +1,1166 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "lk-negombo-spiaggia",
+   "destination": "sri-lanka",
+   "base": "negombo",
+   "name": "La spiaggia di Negombo",
+   "category": "mare",
+   "ll": [
+    7.2292,
+    79.841
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Sabbia larga, barche da pesca colorate e, la sera, famiglie che fanno volare gli aquiloni. Alle bancarelle si mangia qualcosa di fritto e croccante. Non è il mare più bello dell'isola, e in certi punti c'è della plastica: è un modo tranquillo di arrivare, a pochi minuti dall'aeroporto.",
+   "open": "any",
+   "car_free": true,
+   "art": "lkspiaggia",
+   "warning": "Le correnti possono essere forti: il ministero degli esteri invita alla prudenza in tutti i mari dell'isola. Qui si passeggia, non si nuota.",
+   "photo": "negombo",
+   "chapter": "negombo",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Negombo"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-gangaramaya",
+   "destination": "sri-lanka",
+   "base": "colombo",
+   "name": "Il tempio Gangaramaya",
+   "category": "templi",
+   "ll": [
+    6.91639,
+    79.85639
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 1.4,
+   "optional": false,
+   "weather": false,
+   "text": "Un tempio buddhista della fine dell'Ottocento, vicino al lago Beira. Dentro c'è di tutto: un albero della Bodhi, una cupola, una biblioteca e un piccolo museo. Lo stesso biglietto vale per la Seema Malaka, la sala dei monaci sull'acqua, a pochi passi.",
+   "open": [
+    "07:00",
+    "17:00"
+   ],
+   "car_free": true,
+   "art": "lktempio",
+   "cost_note": "Contiamo 500 rupie a persona. Le guide non sono d'accordo: da 200 a 500, e un'agenzia scrive che ora si entra solo con una visita guidata.",
+   "warning": "Spalle e ginocchia coperte, si entra scalzi. Orari da verificare: le guide dicono dalle 6:00 alle 20:00 o alle 22:00.",
+   "photo": "gangaramaya",
+   "chapter": "gangaramaya",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gangaramaya_Temple",
+    "https://nashaplaneta.net/asia/srilanka/colombo-dostoprimechatelnosti-hramy_en",
+    "https://www.lakpura.com/pages/gangaramaya-entrance-tickets"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-galle-face",
+   "destination": "sri-lanka",
+   "base": "colombo",
+   "name": "Galle Face Green, il prato sul mare",
+   "category": "citta",
+   "ll": [
+    6.92655,
+    79.84355
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Un prato lungo mezzo chilometro davanti all'oceano, nel centro di Colombo. La passeggiata fu finita nel 1859 per volere del governatore inglese; prima qui correvano i cavalli. Al tramonto arrivano famiglie, coppie e aquiloni, e dietro si accendono i grattacieli.",
+   "open": "any",
+   "car_free": true,
+   "art": "lkspiaggia",
+   "photo": "galle-face",
+   "chapter": "galle-face",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Galle_Face_Green"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-moschea-rossa",
+   "destination": "sri-lanka",
+   "base": "colombo",
+   "name": "La moschea rossa e i mercati di Pettah",
+   "category": "citta",
+   "ll": [
+    6.9385,
+    79.8518
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Righe e scacchi bianchi e rossi dal basso fino in cima: la Jami Ul-Alfar spunta all'improvviso tra i negozi di Pettah, il quartiere dei mercati. Intorno è tutto un mercato, con carretti, tuk-tuk e gente che contratta. La stazione di Colombo Fort è a pochi minuti a piedi.",
+   "open": [
+    "09:30",
+    "16:00"
+   ],
+   "car_free": true,
+   "art": "lkmoschea",
+   "cost_note": "Una guida scrive che si entra gratis.",
+   "warning": "Da fuori si vede sempre. Per entrare gli orari sono da verificare; il venerdì mattina e a mezzogiorno è chiusa ai turisti. Gambe, braccia e, per le donne, capelli coperti. Attenzione alle borse nella folla.",
+   "photo": "moschea-rossa",
+   "chapter": "moschea-rossa",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jami_Ul-Alfar_Mosque",
+    "https://amazinglanka.com/wp/red-mosque-pettah/",
+    "https://www.bluelankatours.com/blog/red-mosque-colombo"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-galle-mura",
+   "destination": "sri-lanka",
+   "base": "galle",
+   "name": "Le mura del forte di Galle",
+   "category": "storia",
+   "ll": [
+    6.02404,
+    80.21776
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Si cammina in cima ai bastioni, con il mare da una parte e i tetti rossi della città vecchia dall'altra. I portoghesi fecero il primo forte nel 1588; gli olandesi lo presero nel 1640 e lo fecero diventare quello che si vede. Al tramonto ci viene tutta Galle.",
+   "open": "light",
+   "car_free": true,
+   "art": "lkforte",
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 1
+   },
+   "warning": "Il giro è gratis per tutti: chi si offre come guida in cambio di soldi non è ufficiale. In molti punti il muro non ha parapetto.",
+   "photo": "galle-mura",
+   "chapter": "galle-mura",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Galle"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-galle-faro",
+   "destination": "sri-lanka",
+   "base": "galle",
+   "name": "Il faro e le strade del forte",
+   "category": "citta",
+   "ll": [
+    6.024556,
+    80.219361
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Il faro bianco tra le palme è del 1939: quello di prima, di ferro, bruciò nel 1936. Da qui ci si perde nelle strade del forte, tra case olandesi con i portici, una chiesa olandese, una moschea e botteghe piccole. Il forte è patrimonio UNESCO, e ci si vive ancora.",
+   "open": "light",
+   "car_free": true,
+   "art": "lkfaro",
+   "photo": "galle-faro",
+   "chapter": "galle-faro",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Galle_Lighthouse",
+    "https://en.wikivoyage.org/wiki/Galle"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-jungle-beach",
+   "destination": "sri-lanka",
+   "base": "galle",
+   "name": "Jungle Beach, sotto la foresta",
+   "category": "mare",
+   "ll": [
+    6.019,
+    80.2397
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Una spiaggia piccola in una baia riparata, sotto la collina verde di Rumassala. È il posto della zona dove l'acqua è più calma, e con una maschera si vedono i pesci vicino alle rocce. Si scende a piedi nel bosco. Sopra, la pagoda bianca della pace, regalata dai giapponesi, guarda il mare e il forte.",
+   "open": "light",
+   "art": "lkspiaggia",
+   "warning": "Non c'è un bagnino. Si nuota da novembre ad aprile e solo con il mare calmo. I coralli non si toccano e non si calpestano.",
+   "photo": "jungle-beach",
+   "chapter": "jungle-beach",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Unawatuna",
+    "https://www.headsouthsrilanka.com/blog/jungle-beach-unawatuna"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-udawalawe",
+   "destination": "sri-lanka",
+   "base": "udawalawe",
+   "name": "Safari a Udawalawe, il parco degli elefanti",
+   "category": "animali",
+   "ll": [
+    6.4384,
+    80.8886
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 4,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": 61.4,
+   "optional": false,
+   "weather": false,
+   "text": "Erba, alberi secchi e un grande lago: qui gli elefanti si vedono in ogni mese, spesso in famiglia, con i piccoli in mezzo alle zampe delle madri. Ci sono anche bufali, coccodrilli, aquile e pavoni. Si gira in jeep con un autista che conosce le piste, all'alba o nel pomeriggio.",
+   "open": [
+    "05:30",
+    "14:30"
+   ],
+   "guide": true,
+   "pickup": true,
+   "vehicle": "4x4",
+   "book_ahead": true,
+   "art": "lkelefanti",
+   "cost_note": "Ingresso con tasse, circa 14.000 rupie a testa, più metà di una jeep per mezza giornata, 12.000-19.500 in tutto (guide del 2026). In quattro la jeep costa la metà a testa.",
+   "warning": "Si resta sempre seduti nella jeep e in silenzio. Non si dà da mangiare agli elefanti, nemmeno a quelli vicino alla recinzione lungo la strada. Se l'autista si avvicina troppo, gli si chiede di fermarsi.",
+   "photo": "udawalawe",
+   "chapter": "udawalawe",
+   "level": "researched",
+   "sources": [
+    "https://udawalawa.com/udawalawe-safari-price/",
+    "https://safari-udawalawe.com/",
+    "https://udawalawesafari.lk/how-to-get/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-yala",
+   "destination": "sri-lanka",
+   "base": "tissamaharama",
+   "name": "Safari a Yala, il parco dei leopardi",
+   "category": "animali",
+   "ll": [
+    6.3382,
+    81.4317
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    12
+   ],
+   "duration_h": 5,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": 71.6,
+   "optional": false,
+   "weather": false,
+   "text": "Rocce tonde, laghetti e bosco basso che arriva fino al mare. Yala è uno dei posti al mondo con più leopardi, che amano sdraiarsi sulle rocce al sole. Vederne uno non è mai sicuro; elefanti, bufali, coccodrilli e pavoni, quasi sempre. È il parco più visitato dell'isola: ci sono molte jeep.",
+   "open": [
+    "05:00",
+    "14:00"
+   ],
+   "guide": true,
+   "pickup": true,
+   "vehicle": "4x4",
+   "book_ahead": true,
+   "art": "lkleopardo",
+   "cost_note": "Ingresso con tasse, circa 13.000 rupie a testa, più metà di una jeep per mezza giornata, 60-90 dollari in tutto (guide del 2026).",
+   "warning": "La parte più visitata chiude ogni anno dall'inizio di settembre a metà ottobre. Si resta nella jeep: ci sono coccodrilli e orsi. Non si chiede all'autista di correre dietro agli animali.",
+   "photo": "yala",
+   "chapter": "yala",
+   "level": "researched",
+   "sources": [
+    "https://yala-nationalpark.com/hours-and-fees/",
+    "https://ouratravel.com/yala-safari-cost/",
+    "https://en.wikivoyage.org/wiki/Yala_National_Park"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-dente",
+   "destination": "sri-lanka",
+   "base": "kandy",
+   "name": "Il Tempio del Dente",
+   "category": "templi",
+   "ll": [
+    7.29365,
+    80.64126
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 8.4,
+   "optional": false,
+   "weather": false,
+   "text": "È il luogo più sacro dell'isola: custodisce un dente del Buddha, chiuso in uno scrigno che nessuno vede aperto. Tre volte al giorno c'è la cerimonia, e i fedeli passano in fila con i fiori in mano. Accanto ci sono il palazzo degli ultimi re e il museo.",
+   "open": [
+    "05:30",
+    "18:30"
+   ],
+   "car_free": true,
+   "art": "lktempio",
+   "cost_note": "3.000 rupie dal 1° luglio 2026 (guide), con i musei. Prima erano 2.000.",
+   "warning": "Cerimonie alle 5:30, 9:30 e 18:30: quella della sera è la più piena. Spalle e ginocchia coperte, meglio vestiti chiari; le scarpe si lasciano fuori. Non ci si fa fotografare dando le spalle a un Buddha.",
+   "photo": "dente",
+   "chapter": "dente",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Kandy",
+    "https://thesrilankaguides.com/things-to-do/temple-of-the-tooth-kandy/",
+    "https://travelsrilankahub.com/places/temple-of-the-tooth"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-kandy-lago",
+   "destination": "sri-lanka",
+   "base": "kandy",
+   "name": "Il lago di Kandy",
+   "category": "citta",
+   "ll": [
+    7.29203,
+    80.64248
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Un muretto bianco fatto a onde gira intorno all'acqua, sotto alberi enormi. Il lago non c'era: lo fece scavare nel 1807 l'ultimo re di Kandy, accanto al suo palazzo. Il giro completo è di poco più di 3 chilometri, tutto in piano. Verso sera l'aria è fresca e gli uccelli tornano sui rami.",
+   "open": "light",
+   "car_free": true,
+   "art": "lklago",
+   "walk": {
+    "km": 3.2,
+    "up_m": 0,
+    "hours": 1
+   },
+   "photo": "kandy-lago",
+   "chapter": "kandy-lago",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kandy_Lake",
+    "https://en.wikivoyage.org/wiki/Kandy"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-te",
+   "destination": "sri-lanka",
+   "base": "nuwara-eliya",
+   "name": "La fabbrica del tè di Labookellie",
+   "category": "natura",
+   "ll": [
+    7.02425,
+    80.71913
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Colline pettinate di verde, e in mezzo una fabbrica che profuma di foglie calde. Una guida spiega in mezz'ora come la foglia raccolta la mattina diventa tè nero, tra macchine che girano ancora. Poi se ne beve una tazza guardando le piantagioni. È sulla strada da Kandy a Nuwara Eliya.",
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "art": "lkte",
+   "cost_note": "La visita e l'assaggio sono gratis. Dolci e tè da portare a casa si pagano.",
+   "photo": "te",
+   "chapter": "te",
+   "level": "researched",
+   "sources": [
+    "https://thesrilankaguides.com/things-to-do/nuwara-eliya-day-trip/",
+    "https://www.lakpura.com/pages/damro-labookellie-estate",
+    "https://krazybutterfly.com/?p=15928"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-nove-archi",
+   "destination": "sri-lanka",
+   "base": "ella",
+   "name": "Il ponte dei nove archi",
+   "category": "treno",
+   "ll": [
+    6.87671,
+    81.06162
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Nove archi di pietra in mezzo alla foresta, e un treno blu che passa piano sopra. Da Ella ci si arriva in tre quarti d'ora a piedi, tra orti e piante di tè, con una scala alla fine. Si guarda l'orario dei treni prima di andare, e si aspetta seduti all'ombra.",
+   "open": "light",
+   "car_free": true,
+   "art": "lktreno",
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 1.5
+   },
+   "warning": "I binari sono in uso: quando arriva il treno ci si allontana, e non si cammina lungo la ferrovia. Con la pioggia la scala è scivolosa. I treni sono pochi: si chiede l'orario in stazione.",
+   "photo": "nove-archi",
+   "chapter": "nove-archi",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Ella",
+    "https://blog.reservations.lk/things-to-do-in-ella/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-ravana",
+   "destination": "sri-lanka",
+   "base": "ella",
+   "name": "Le cascate di Ravana",
+   "category": "natura",
+   "ll": [
+    6.841,
+    81.05451
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "L'acqua scende a gradini su una parete di roccia, proprio accanto alla strada che da Ella va verso la pianura. Dopo la pioggia è tutta schiuma. La leggenda dice che il re demone Ravana nascose la principessa Sita in una grotta qui sopra. Passano spesso autobus e qualche scimmia curiosa.",
+   "open": "light",
+   "car_free": true,
+   "art": "lkcascata",
+   "cost_note": "L'autobus da Ella costa poche decine di rupie.",
+   "warning": "Le rocce bagnate sono molto scivolose: si guarda dal basso e non ci si arrampica. Alle scimmie non si dà da mangiare.",
+   "photo": "ravana",
+   "chapter": "ravana",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Ella"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-ruwanwelisaya",
+   "destination": "sri-lanka",
+   "base": "anuradhapura",
+   "name": "La grande cupola bianca, Ruwanwelisaya",
+   "category": "templi",
+   "ll": [
+    8.35,
+    80.39639
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Una cupola bianca grande come una collina, in mezzo alla prima capitale dell'isola. Non è un museo: arrivano pellegrini vestiti di bianco, con fiori e lampade a olio, e le girano intorno a piedi nudi. A due passi c'è l'albero sacro, nato da un ramo di quello del Buddha più di duemila anni fa.",
+   "car_free": true,
+   "art": "lkstupa",
+   "cost_note": "La cupola è gratis. All'albero sacro si lascia un'offerta o si pagano circa 200 rupie.",
+   "warning": "Si entra scalzi, con spalle e ginocchia coperte: di giorno le pietre scottano, e un paio di calzini aiuta. Nei giorni di luna piena c'è moltissima gente.",
+   "photo": "ruwanwelisaya",
+   "chapter": "ruwanwelisaya",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Anuradhapura",
+    "https://ouratravel.com/anuradhapura-ancient-city-guide/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-jetavana",
+   "destination": "sri-lanka",
+   "base": "anuradhapura",
+   "name": "Jetavanarama, il gigante di mattoni",
+   "category": "rovine",
+   "ll": [
+    8.35202,
+    80.40492
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Milioni di mattoni rossi uno sull'altro: quando fu finita, questa cupola era alta circa 120 metri, la terza costruzione più alta del mondo antico dopo due piramidi di Giza. Oggi è un po' più bassa, e resta la più grande dell'isola. Intorno, silenzio, prato e scimmie.",
+   "car_free": true,
+   "art": "lkstupa",
+   "cost_note": "Compreso nel biglietto della città antica, che contiamo ad Abhayagiri.",
+   "warning": "Si gira intorno alla cupola senza scarpe.",
+   "photo": "jetavana",
+   "chapter": "jetavana",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Anuradhapura",
+    "https://amazinglanka.com/wp/anuradhapura/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-abhayagiri",
+   "destination": "sri-lanka",
+   "base": "anuradhapura",
+   "name": "Abhayagiri e le vasche gemelle",
+   "category": "rovine",
+   "ll": [
+    8.37114,
+    80.40165
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 28.0,
+   "optional": false,
+   "weather": false,
+   "text": "In bicicletta tra gli alberi, dove vivevano migliaia di monaci. Si trovano una cupola coperta d'erba, pietre a mezzaluna scolpite con file di animali e le Kuttam Pokuna: due vasche di granito, forse del sesto secolo, con un sistema che puliva l'acqua prima di farla entrare.",
+   "car_free": true,
+   "art": "lkvasca",
+   "cost_note": "30 dollari per tutta la città antica (guide del 2026). La bicicletta si affitta a parte, 300-2.000 rupie al giorno.",
+   "warning": "Le distanze sono grandi e il sole è forte: si parte presto, con acqua e cappello. Attenzione ai cani randagi e alle scimmie.",
+   "photo": "kuttam-pokuna",
+   "chapter": "kuttam-pokuna",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kuttam_Pokuna",
+    "https://en.wikivoyage.org/wiki/Anuradhapura",
+    "https://ouratravel.com/anuradhapura-ancient-city-guide/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-mihintale",
+   "destination": "sri-lanka",
+   "base": "anuradhapura",
+   "name": "Mihintale, la montagna dei primi monaci",
+   "category": "templi",
+   "ll": [
+    8.351,
+    80.517
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 3.5,
+   "optional": false,
+   "weather": false,
+   "text": "Una scala larga di pietra sale nel bosco, tra gli alberi. Qui, dice la tradizione, un monaco arrivato dall'India incontrò il re a caccia e gli raccontò il buddhismo: tutto cominciò così. In cima ci sono una cupola bianca, una roccia da scalare e la pianura verde fino all'orizzonte.",
+   "open": [
+    "06:00",
+    "16:30"
+   ],
+   "car_free": true,
+   "art": "lkstupa",
+   "cost_note": "Contiamo 1.250 rupie: le guide dicono da 500 a 2.000. Non è compreso nel biglietto di Anuradhapura.",
+   "warning": "Circa 1.840 gradini, larghi e bassi; una parte si evita salendo in tuk-tuk al parcheggio di sopra. In cima si va scalzi: le pietre scottano. Nella luna piena di giugno ci sono folle enormi.",
+   "photo": "mihintale",
+   "chapter": "mihintale",
+   "level": "researched",
+   "sources": [
+    "https://amazinglanka.com/wp/mihintale/",
+    "https://therestlessbeans.com/mihintale-sri-lanka/",
+    "https://en.wikivoyage.org/wiki/Anuradhapura"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-wilpattu",
+   "destination": "sri-lanka",
+   "base": "anuradhapura",
+   "name": "Safari a Wilpattu, tra i laghetti",
+   "category": "animali",
+   "ll": [
+    8.43333,
+    80.0
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 6.5,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": 72.9,
+   "optional": false,
+   "weather": true,
+   "text": "Una foresta vera, con decine di laghetti rotondi dove gli animali vengono a bere. È uno dei parchi più grandi dell'isola, ha moltissimi leopardi e poche jeep: si può stare mezz'ora da soli davanti all'acqua. Con fortuna passa un leopardo, un orso labiato o un elefante.",
+   "open": [
+    "05:00",
+    "05:30"
+   ],
+   "guide": true,
+   "pickup": true,
+   "vehicle": "4x4",
+   "book_ahead": true,
+   "art": "lkleopardo",
+   "cost_note": "Ingresso con tasse, circa 43 dollari, più circa 35 a testa per mezza giornata in jeep con partenza da Anuradhapura (guide del 2026).",
+   "warning": "Dopo piogge forti alcune piste chiudono. Si resta sempre nella jeep, senza dare da mangiare agli animali. Il ritiro in albergo si concorda quando si prenota.",
+   "photo": "wilpattu",
+   "chapter": "wilpattu",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Wilpattu_National_Park",
+    "https://blog.reservations.lk/wilpattu-national-park-guide/",
+    "https://wilpattu-national-park.org/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-dambulla",
+   "destination": "sri-lanka",
+   "base": "sigiriya",
+   "name": "I templi nella roccia di Dambulla",
+   "category": "templi",
+   "ll": [
+    7.85656,
+    80.64834
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 8.4,
+   "optional": false,
+   "weather": false,
+   "text": "Cinque grotte sotto un'unica roccia, piene di Buddha: sono 153, seduti, in piedi e sdraiati, e il soffitto è dipinto come una stoffa. Si sale per una decina di minuti su gradini di pietra, con le scimmie che guardano. Dentro è fresco e quasi buio, e si parla piano.",
+   "open": [
+    "07:00",
+    "16:30"
+   ],
+   "art": "lkgrotta",
+   "cost_note": "3.000 rupie in contanti; una guida ne scrive 2.000.",
+   "warning": "Il biglietto si compra in basso: dalla parte del grande Buddha d'oro si deve tornare indietro. Verso le 10:30 le porte chiudono un quarto d'ora per una cerimonia. Scalzi, spalle e ginocchia coperte.",
+   "photo": "dambulla",
+   "chapter": "dambulla",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Dambulla",
+    "https://ouratravel.com/dambulla-cave-temple-guide/",
+    "https://friday.lk/blog/dambulla-cave-temple-guide-2026"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-sigiriya",
+   "destination": "sri-lanka",
+   "base": "sigiriya",
+   "name": "Sigiriya, il palazzo sulla roccia",
+   "category": "rovine",
+   "ll": [
+    7.95694,
+    80.75972
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 3.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 32.7,
+   "optional": false,
+   "weather": false,
+   "text": "Una roccia alta quasi 200 metri, e in cima un palazzo con le piscine. La volle nel quinto secolo il re Kashyapa, che aveva paura del fratello. Si passa tra giardini d'acqua, ragazze dipinte sulla parete e due enormi zampe di leone: era la porta, si entrava dalla bocca.",
+   "open": [
+    "07:00",
+    "15:00"
+   ],
+   "car_free": true,
+   "art": "lkroccia",
+   "cost_note": "35 dollari (guide, ottobre 2026), con il museo.",
+   "warning": "Circa 1.200 gradini, in parte scale di metallo attaccate alla parete: chi soffre di vertigini può fermarsi alle zampe del leone. Si va all'apertura, prima del caldo.",
+   "photo": "sigiriya",
+   "chapter": "sigiriya",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Sigiriya",
+    "https://en.wikipedia.org/wiki/Sigiriya",
+    "https://ouratravel.com/sigiriya-entrance-fee/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-pidurangala",
+   "destination": "sri-lanka",
+   "base": "sigiriya",
+   "name": "Pidurangala, la roccia di fronte",
+   "category": "natura",
+   "ll": [
+    7.96562,
+    80.76185
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 3,
+   "wild": 3,
+   "cost_eur": 2.8,
+   "optional": true,
+   "weather": false,
+   "text": "Da qui si vede quello che da Sigiriya non si vede: Sigiriya. Si parte da un tempio, si sale nel bosco per una mezz'ora e si passa accanto a un Buddha sdraiato di mattoni. L'ultimo pezzo è un gioco di massi da scavalcare con le mani. In cima, roccia liscia e foresta tutto intorno.",
+   "open": [
+    "05:00",
+    "16:30"
+   ],
+   "alternative": "Ci si ferma al Buddha sdraiato, senza salire gli ultimi massi, oppure si guarda il tramonto dal villaggio.",
+   "art": "lkroccia",
+   "cost_note": "1.000 rupie, in contanti.",
+   "warning": "Per gli ultimi massi servono scarpe con buona suola e mani libere; con la roccia bagnata non si sale. Chi resta per il tramonto porta una torcia. All'inizio si attraversa un tempio: spalle e ginocchia coperte.",
+   "photo": "pidurangala",
+   "chapter": "pidurangala",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Sigiriya",
+    "https://en.wikipedia.org/wiki/Pidurangala_Vihara",
+    "https://passportandstamps.com/pidurangala-rock/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-polonnaruwa",
+   "destination": "sri-lanka",
+   "base": "sigiriya",
+   "name": "Polonnaruwa in bicicletta",
+   "category": "rovine",
+   "ll": [
+    7.94742,
+    81.00129
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 4.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 28.0,
+   "optional": false,
+   "weather": false,
+   "text": "La seconda capitale dell'isola, dall'undicesimo al tredicesimo secolo. Le rovine sono tutte in un parco, e si gira in bicicletta: il palazzo del re, il tempio rotondo con le guardie di pietra, una cupola ancora bianca. In fondo, quattro Buddha scolpiti nella stessa parete di granito.",
+   "open": [
+    "07:00",
+    "12:30"
+   ],
+   "art": "lkcolonne",
+   "cost_note": "30 dollari, 10.080 rupie nel listino di ottobre 2026 (guide), con il museo. La bicicletta si affitta all'ingresso, a parte.",
+   "warning": "Poca ombra: si comincia presto, con acqua e cappello. Davanti ai templi ci si toglie le scarpe. Non ci si siede sull'erba: ci sono serpenti e insetti.",
+   "photo": "polonnaruwa",
+   "chapter": "polonnaruwa",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Polonnaruwa",
+    "https://ouratravel.com/polonnaruwa-guide/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-minneriya",
+   "destination": "sri-lanka",
+   "base": "sigiriya",
+   "name": "Gli elefanti di Minneriya",
+   "category": "animali",
+   "ll": [
+    7.97889,
+    80.84889
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 5,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": 62.4,
+   "optional": false,
+   "weather": false,
+   "text": "Nei mesi secchi un grande lago antico si ritira e resta l'erba fresca: allora arrivano gli elefanti, a volte più di cento insieme. Succede da luglio a settembre; negli altri mesi sono meno, o si spostano nel parco vicino, Kaudulla. L'autista sa dove sono quel giorno.",
+   "open": [
+    "06:00",
+    "14:30"
+   ],
+   "guide": true,
+   "pickup": true,
+   "vehicle": "4x4",
+   "book_ahead": true,
+   "art": "lkelefanti",
+   "cost_note": "Ingresso circa 35-43 dollari a testa, più metà di una jeep per mezza giornata, 12.000-25.000 rupie in tutto (guide del 2026).",
+   "warning": "Si resta nella jeep e si chiede all'autista di tenere la distanza. Vanno rifiutate le passeggiate in groppa agli elefanti, che qui vengono offerte per strada.",
+   "photo": "minneriya",
+   "chapter": "minneriya",
+   "level": "researched",
+   "sources": [
+    "https://kotiyatrails.com/parks/minneriya/",
+    "https://galleface.org/blog/minneriya-national-park-safari/",
+    "https://en.wikivoyage.org/wiki/Sigiriya"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-nilaveli",
+   "destination": "sri-lanka",
+   "base": "trincomalee",
+   "name": "La spiaggia di Nilaveli",
+   "category": "mare",
+   "ll": [
+    8.69363,
+    81.19474
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 4,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Sabbia chiara e fine, acqua bassa per molti metri, qualche barca e poca gente. Una barriera al largo ferma le onde più forti. Il nome, in lingua tamil, vuol dire luce della luna sulla terra. Quando a ovest e a sud piove, qui sulla costa est è la stagione bella.",
+   "open": "light",
+   "art": "lkspiaggia",
+   "warning": "Si nuota con mare calmo e vicino a riva: ci possono essere correnti. Ombra poca. In questa zona si parla tamil e le spiagge sono di pescatori: in paese ci si copre.",
+   "photo": "nilaveli",
+   "chapter": "nilaveli",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Nilaveli",
+    "https://en.wikivoyage.org/wiki/Trincomalee"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ ]
+}

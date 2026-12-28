@@ -1,0 +1,461 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "lk-koneswaram",
+   "destination": "sri-lanka",
+   "base": "trincomalee",
+   "name": "Il tempio di Koneswaram sulla scogliera",
+   "category": "templi",
+   "ll": [
+    8.5825,
+    81.24556
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "cost_note": "Gratis. Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": false,
+   "text": "Un tempio indù pieno di colori in cima a una scogliera, dentro il vecchio Fort Frederick.",
+   "warning": "Il forte è dell'esercito: non si fotografano le zone militari. Si entra scalzi.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Trincomalee"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-pigeon-island",
+   "destination": "sri-lanka",
+   "base": "trincomalee",
+   "name": "Pigeon Island, con maschera e boccaglio",
+   "category": "mare",
+   "ll": [
+    8.72183,
+    81.20433
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 4,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": null,
+   "cost_note": "Ingresso circa 12.500-13.500 rupie, altre guide 10-45 dollari; barca 1.500-3.000 a testa. Prezzo da confermare e manca una foto con licenza libera.",
+   "optional": false,
+   "weather": true,
+   "text": "Un'isoletta davanti a Nilaveli, con squali pinna nera innocui e tartarughe. Gran parte del corallo è morta.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Nilaveli",
+    "https://en.wikivoyage.org/wiki/Trincomalee",
+    "https://pigeonislandtours.com/tour-prices/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-kaudulla",
+   "destination": "sri-lanka",
+   "base": "sigiriya",
+   "name": "Il parco di Kaudulla",
+   "category": "animali",
+   "ll": [
+    8.05,
+    80.9
+   ],
+   "months": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 5,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": null,
+   "cost_note": "Ingresso circa 35-43 dollari più la jeep. Mancano una foto con licenza libera e la posizione esatta dell'ingresso.",
+   "optional": false,
+   "weather": false,
+   "text": "Il parco accanto a Minneriya: gli elefanti ci si spostano da settembre a dicembre.",
+   "guide": true,
+   "pickup": true,
+   "level": "researched",
+   "sources": [
+    "https://kotiyatrails.com/parks/minneriya/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-ritigala",
+   "destination": "sri-lanka",
+   "base": "sigiriya",
+   "name": "Ritigala, il monastero nella foresta",
+   "category": "rovine",
+   "ll": [
+    8.1,
+    80.66
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": null,
+   "cost_note": "5-10 dollari o 2.000-3.000 rupie, secondo le guide. Mancano una foto con licenza libera e la posizione esatta.",
+   "optional": false,
+   "weather": false,
+   "text": "Sentieri di pietra e piattaforme per meditare in una riserva di foresta.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Anuradhapura"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-peradeniya",
+   "destination": "sri-lanka",
+   "base": "kandy",
+   "name": "Il giardino botanico di Peradeniya",
+   "category": "natura",
+   "ll": [
+    7.27243,
+    80.59296
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": null,
+   "cost_note": "3.540 rupie. Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": false,
+   "text": "Viali di palme altissime e un fico che copre un prato intero.",
+   "open": [
+    "07:30",
+    "16:00"
+   ],
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Kandy"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-udawattakele",
+   "destination": "sri-lanka",
+   "base": "kandy",
+   "name": "La foresta di Udawattakele",
+   "category": "natura",
+   "ll": [
+    7.29888,
+    80.64022
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "650 rupie nel 2016: prezzo vecchio. Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": false,
+   "text": "Una foresta dietro il Tempio del Dente, un tempo dei re.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Kandy"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-gerandi-ella",
+   "destination": "sri-lanka",
+   "base": "nuwara-eliya",
+   "name": "La cascata di Gerandi Ella",
+   "category": "natura",
+   "ll": [
+    7.05,
+    80.69
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "C'è una foto. Mancano la posizione esatta, il prezzo e se ci si può fermare: nel 2026 lì la strada A5 è in riparazione.",
+   "optional": false,
+   "weather": false,
+   "text": "Una cascata che cade da un altopiano coltivato, lungo la strada da Kandy a Nuwara Eliya.",
+   "photo": "gerandi-ella",
+   "level": "researched",
+   "sources": [
+    "https://adaderana.lk/news/115843"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-horton-plains",
+   "destination": "sri-lanka",
+   "base": "nuwara-eliya",
+   "name": "Horton Plains e la Fine del Mondo",
+   "category": "natura",
+   "ll": [
+    6.8,
+    80.8
+   ],
+   "months": [
+    1,
+    2,
+    3
+   ],
+   "duration_h": 5,
+   "difficulty": 3,
+   "wild": 4,
+   "cost_eur": null,
+   "cost_note": "25-41 dollari secondo le guide. Dopo il ciclone del 2025 non sappiamo se tutto il sentiero è aperto. Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": true,
+   "text": "Un altopiano ventoso con un sentiero ad anello che arriva sull'orlo di un salto enorme.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Horton_Plains_National_Park"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-piccolo-adam",
+   "destination": "sri-lanka",
+   "base": "ella",
+   "name": "Il Piccolo Picco di Adamo",
+   "category": "natura",
+   "ll": [
+    6.86353,
+    81.06378
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 0,
+   "cost_note": "Gratis. Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": false,
+   "text": "Una passeggiata facile tra le piante di tè, con una vista larga sulla gola di Ella.",
+   "open": "light",
+   "car_free": true,
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Ella"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-ella-rock",
+   "destination": "sri-lanka",
+   "base": "ella",
+   "name": "Ella Rock",
+   "category": "natura",
+   "ll": [
+    6.85472,
+    81.05194
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 4,
+   "difficulty": 3,
+   "wild": 3,
+   "cost_eur": 0,
+   "cost_note": "Gratis. Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": true,
+   "text": "Circa quattro ore a piedi tra ferrovia, piantagioni e bosco.",
+   "warning": "Il sentiero si confonde facilmente e una parte corre lungo i binari.",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Ella"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-bundala",
+   "destination": "sri-lanka",
+   "base": "tissamaharama",
+   "name": "Le lagune di Bundala",
+   "category": "animali",
+   "ll": [
+    6.2,
+    81.2
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 4,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": null,
+   "cost_note": "I prezzi letti vanno da 12 dollari a 13.000 rupie. Mancano una foto con licenza libera e la posizione esatta.",
+   "optional": false,
+   "weather": false,
+   "text": "Lagune sul mare piene di uccelli, con poche jeep.",
+   "guide": true,
+   "pickup": true,
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Tissamaharama"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-museo-colombo",
+   "destination": "sri-lanka",
+   "base": "colombo",
+   "name": "Il museo nazionale di Colombo",
+   "category": "citta",
+   "ll": [
+    6.9101,
+    79.861
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": null,
+   "cost_note": "Circa 5 dollari. Manca una foto con licenza libera.",
+   "optional": false,
+   "weather": false,
+   "text": "Il trono dei re di Kandy e le statue delle città antiche.",
+   "closed_days": [
+    1
+   ],
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "level": "researched",
+   "sources": [
+    "https://connectlanka.com/attractions/colombo-national-museum/"
+   ],
+   "checked_at": "2026-12-28"
+  }
+ ]
+}
