@@ -43,8 +43,8 @@ function prepara(p, s) {
 const chiave = s => JSON.stringify([s.L.at(-1) || '', [...s.voglie], [...s.tieni], [...s.vedere], s.idee.map(x => x.b)]), chiesto = s => s.voglie.size || s.vedere.size || s.idee.length;
 const tutto = g => { for (;;) { const { done, value } = g.next(); if (done) return value; } };
 // La risposta è una sola, sia per chi tocca sia per la lista dei posti, che la prova prima (guarda()): se c'è già non si rifà
-function cerca(p, s) {
-  const di = chiave(s), x = p.risposte?.get(di) || tutto(risposta(p, s));
+function* cerca(p, s) {
+  const di = chiave(s), x = p.risposte?.get(di) || (yield* risposta(p, s)); yield;
   s.esito = { di, ...x, altri: x.proposte.length || !p.codice ? [] : M.altri(p.com, p.D, p.r, p.tempi, p.regole, p.ora, { voglie: [...s.voglie], tieni: [...s.tieni], vedere: s.idee.length ? s.idee.slice(0, 1).map(x => x.b) : [...s.vedere] }) };
 }
 // A pezzi (yield), come aPezzi() in modifiche.js: chi la chiede mentre la pagina è in uso si ferma quando vuole
@@ -125,19 +125,21 @@ function* provaTutti(p, s) { for (const b of offerti(p, s)) { const x = con(s, b
 const bottoni = L => L.map(b => tocco('vedere', b.id, esc(b.name), '')).join('');
 // Quello che si è scelto e che nel cambio c'è davvero: un posto che non ci sta non conta
 const insieme = s => s.voglie.size || s.tieni.size || s.idee.length || [...s.vedere].some(b => !s.esito?.senza?.some(y => y.b === b)) ? ' insieme a quello che avete scelto' : '';
+const questi = s => `Questi ci stanno${insieme(s)}, per primi i più vicini a dove dormite.`;
 const nessuno = (s, L) => L.length === 1 ? `Resta solo «${L[0].name}», ma in questo viaggio non ci sta${insieme(s)}.` : `In questo viaggio non ce ne sta nessuno${insieme(s)}, neanche cambiando qualche giorno.`;
 const fuori = (L, soli) => L.length ? `<details class="fuori"><summary>${L.length === 1 ? soli ? 'Vedi perché' : 'Uno non ci sta' : soli ? 'Vedi quali sono, e perché' : L.length + ' non ci stanno'}</summary><p class="small mute">${L.length === 1 ? 'Toccatelo' : 'Toccatene uno'}: vi diciamo il perché, e se c'è un altro viaggio che ci va.</p><div class="chips wrap">${bottoni(L)}</div></details>` : '';
 function posti(p, s) {
   const { L, si, no, fine } = provati(p, s); if (!L.length) return '';
   return `<details class="posti"><summary>Aggiungi un posto<small>${L.length === 1 ? 'Uno che nel viaggio non c\'è' : L.length + ' che nel viaggio non ci sono'}</small></summary><div class="ci">
-    <p class="small mute"${si.length ? '' : ' hidden'}>Questi ci stanno${insieme(s)}, per primi i più vicini a dove dormite.</p><div class="chips wrap"${si.length ? '' : ' hidden'}>${bottoni(si)}</div><p class="small${fine && si.length ? ' sr' : ''}" role="status">${esc(attesa(s, { si, no, fine }))}</p>${fine ? fuori(no, !si.length) : ''}</div></details>`;
+    <p class="small mute"${si.length ? '' : ' hidden'}>${esc(questi(s))}</p><div class="chips wrap"${si.length ? '' : ' hidden'}>${bottoni(si)}</div><p class="small${fine && si.length ? ' sr' : ''}" role="status">${esc(attesa(s, { si, no, fine }))}</p>${fine ? fuori(no, !si.length) : ''}</div></details>`;
 }
 const attesa = (s, { si, no, fine }) => !fine ? 'Guardiamo quali ci stanno…' : si.length ? `Fatto: ${si.length === 1 ? 'uno ci sta' : si.length + ' ci stanno'}${no.length ? `, ${no.length} no` : ''}.` : nessuno(s, no);
 // Scrive nella lista aperta quello che si è saputo da poco, senza rifarla
 function aggiorna(d, p, s) {
-  const x = provati(p, s), [testa, chip, stato] = d.querySelector('.ci').children, nuovi = x.si.slice(chip.children.length);
+  const x = provati(p, s), [testa, chip, stato] = d.querySelector('.ci').children, nuovi = x.si.slice(chip.children.length), dice = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+  dice(testa, questi(s)); dice(stato, attesa(s, x));
   if (nuovi.length) { chip.insertAdjacentHTML('beforeend', bottoni(nuovi)); testa.hidden = chip.hidden = false; }
-  if (x.fine && !chip.dataset.fine) { chip.dataset.fine = 1; stato.textContent = attesa(s, x); stato.classList.toggle('sr', x.si.length > 0); if (!d.querySelector('.fuori')) stato.insertAdjacentHTML('afterend', fuori(x.no, !x.si.length)); }
+  if (x.fine && !chip.dataset.fine) { chip.dataset.fine = 1; stato.classList.toggle('sr', x.si.length > 0); if (!d.querySelector('.fuori')) stato.insertAdjacentHTML('afterend', fuori(x.no, !x.si.length)); }
 }
 // Dove si dorme di più e dove di meno: "Una notte in più a Flåm, una in meno a Bergen"
 function notti(p, q) {
@@ -172,9 +174,13 @@ function niente(p, s) {
 function trovati(p, s) {
   if (!chiesto(s)) return '';
   const fermi = (s.vedere.size ? `<p class="small">Da vedere: ${[...s.vedere].map(b => tocco('nonvedere', b, `${esc(p.D.blocks[b].name)} <span aria-hidden="true">✕</span>`, 'fermo', ` aria-label="${esc('Non serve ' + p.D.blocks[b].name)}"`)).join(' ')}</p>` : '') + (s.idee.length ? `<p class="small">Vicini a quello che avete scritto: ${s.idee.map(({ b }) => tocco('nonidea', b, `${esc(p.D.blocks[b].name)} <span aria-hidden="true">✕</span>`, 'fermo', ` aria-label="${esc('Non serve ' + p.D.blocks[b].name)}"`)).join(' ')}</p>` : '') + (s.tieni.size ? `<p class="small">Restano: ${[...s.tieni].map(b => tocco('lascia', b, `${esc(p.D.blocks[b].name)} <span aria-hidden="true">✕</span>`, 'fermo', ` aria-label="${esc('Non serve tenere ' + p.D.blocks[b].name)}"`)).join(' ')}</p>` : '');
-  if (s.esito?.di !== chiave(s)) return `${fermi}<p class="mute" role="status">Cerco i cambi che reggono…</p>`;
+  const [classe, detto, resto] = esito(p, s); return `${fermi}<p class="${classe}" role="status" data-esito>${detto}</p>${resto}`;
+}
+// La riga che dice com'è andata, e quello che viene sotto. Quando la ricerca finisce si scrive solo questo (trova()): il resto del riquadro non si rifà sotto le dita
+function esito(p, s) {
+  if (s.esito?.di !== chiave(s)) return ['mute', 'Cerco i cambi che reggono…', ''];
   const n = s.esito.proposte.length;
-  return `${fermi}<p class="quanti" role="status">${n ? n === 1 ? 'Un cambio possibile. Niente cambia finché non accettate.' : `${n} cambi possibili. Niente cambia finché non accettate.` : 'Nessun cambio possibile.'}</p>${s.esito.soli ? `<p class="small">Insieme a ${esc(elenco([...s.voglie].map(k => `«${M.VOGLIE[k][0]}»`)))} non si può: qui c'è solo il posto in più.</p>` : ''}${n ? `${s.esito.senza?.length ? `<p class="small">${senza(p, s)}</p>` : ''}<ul class="cambi-l">${s.esito.proposte.map((q, i) => proposta(p, s, q, i)).join('')}</ul>` : niente(p, s)}`;
+  return ['quanti', n ? n === 1 ? 'Un cambio possibile. Niente cambia finché non accettate.' : `${n} cambi possibili. Niente cambia finché non accettate.` : 'Nessun cambio possibile.', `${s.esito.soli ? `<p class="small">Insieme a ${esc(elenco([...s.voglie].map(k => `«${M.VOGLIE[k][0]}»`)))} non si può: qui c'è solo il posto in più.</p>` : ''}${n ? `${s.esito.senza?.length ? `<p class="small">${senza(p, s)}</p>` : ''}<ul class="cambi-l">${s.esito.proposte.map((q, i) => proposta(p, s, q, i)).join('')}</ul>` : niente(p, s)}`];
 }
 
 // ——— il confronto: adesso e con il cambio ———
@@ -212,39 +218,58 @@ function html(p, s) {
 }
 
 // ——— i tocchi ———
+// Con il dito sullo schermo non si scrive niente: quello che c'è sotto non deve spostarsi. dopo: nemmeno per questi millesimi da quando si è alzato. Non più di qualche secondo: di un tasto destro del mouse a volte non si sa quando finisce
+let giu = 0, su = 0; for (const che of ['pointerdown', 'pointerup', 'pointercancel']) document.addEventListener(che, () => { const t = performance.now(); if (che === 'pointerdown') giu = t + 4000; else { giu = 0; su = t; } }, { capture: true, passive: true });
+const sottoUnDito = (dopo = 0) => performance.now() < Math.max(giu, su + dopo);
+// Un conto a pezzi, pochi millesimi per volta: fra uno e l'altro la pagina risponde. true = finito
+const fetta = g => { const fino = performance.now() + 8; let x; do x = g.next(); while (!x.done && performance.now() < fino); return x.done; };
 // el: dove sta il riquadro. cambiato(): si è accettato o tolto un cambio, e la pagina attorno va rifatta
 function attiva(el, p, s, cambiato) {
   const disegna = (fuoco, su) => {
-    el.innerHTML = html(p, s); const lista = el.querySelector('.posti'); if (lista) lista.ontoggle = () => guarda(lista);
+    const nuovo = document.createElement('template'); nuovo.innerHTML = html(p, s); const vivo = el.querySelector('.cambia > .aparole'), L = [...nuovo.content.firstElementChild.childNodes], k = L.findIndex(x => x.matches?.('.aparole'));
+    // Il campo dove si scrive resta quello, e si rifà il resto attorno: se no chi sta scrivendo perde la tastiera e le parole
+    if (vivo && k >= 0) { const c = campo(); if (c.value !== s.testo) c.value = s.testo; for (const x of [...vivo.parentNode.childNodes]) if (x !== vivo) x.remove(); vivo.before(...L.slice(0, k)); vivo.after(...L.slice(k + 1)); }
+    else el.replaceChildren(nuovo.content);
+    const lista = el.querySelector('.posti'); if (lista) lista.ontoggle = () => guarda(lista);
     const x = fuoco && el.querySelector(fuoco); if (!x) return;
     x.focus({ preventScroll: true }); const { top, bottom } = x.getBoundingClientRect(); if (!su && (top < 0 || bottom > innerHeight)) x.scrollIntoView({ block: 'center' });
     if (su) x.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   };
-  // Quali posti della lista ci stanno: si prova finché è aperta, pochi millesimi per volta, così la pagina risponde sempre. Chiusa la lista, toccato altro o cambiata pagina, ci si ferma; riaperta, si riprende da dove si era
-  // Con il dito sullo schermo, o se la lista è già passata sopra, non si scrive niente: quello che c'è sotto non deve spostarsi
+  const campo = () => el.querySelector('#cambia-t');
+  // Quali posti della lista ci stanno: si prova finché è aperta, a pezzi. Chiusa la lista, toccato altro o cambiata pagina, ci si ferma; riaperta, si riprende da dove si era
+  // Con il dito sullo schermo, o se la lista è già passata sopra, non si scrive niente
   const guarda = lista => {
     if (!lista.open || lista.guarda) return; lista.guarda = true;
     const base = chiave(s); if (p.base !== base) { p.base = base; p.risposte = new Map(); }
-    const g = provaTutti(p, s), via = new AbortController(), ascolta = (che, f) => document.addEventListener(che, f, { signal: via.signal, capture: true, passive: true }); let giu = 0;
-    ascolta('pointerdown', () => { giu = Infinity; }); for (const che of ['pointerup', 'pointercancel']) ascolta(che, () => { giu = performance.now() + 300; });
-    const passo = () => {
-      if (!lista.isConnected || !lista.open || p.base !== base) { lista.guarda = false; return via.abort(); }
-      const fino = performance.now() + 8; let x; do x = g.next(); while (!x.done && performance.now() < fino);
-      const fermo = performance.now() < giu || lista.getBoundingClientRect().bottom < 0; if (!fermo) aggiorna(lista, p, s);
-      if (x.done && !fermo) return via.abort(); setTimeout(passo, x.done ? 100 : 0);
+    const g = provaTutti(p, s), passo = () => {
+      if (!lista.isConnected || !lista.open || p.base !== base) { lista.guarda = false; return; }
+      const finito = fetta(g), fermo = sottoUnDito(300) || lista.getBoundingClientRect().bottom < 0; if (!fermo) aggiorna(lista, p, s);
+      if (!finito || fermo) setTimeout(passo, finito ? 100 : 0);
     };
     passo();
   };
-  // Prima si vede il tocco, poi si cerca: su un telefono lento può volerci un attimo
-  const trova = fuoco => { s.guarda = null; s.detto = ''; if (p.risposte?.has(chiave(s))) cerca(p, s); disegna(fuoco); if (s.esito?.di === chiave(s)) return; if (!chiesto(s)) return; const di = chiave(s); setTimeout(() => { if (di !== chiave(s) || !el.isConnected) return; cerca(p, s); disegna(fuoco); }, 30); };
+  // Prima si vede il tocco, poi si cerca: su un telefono lento può volerci un attimo. Trovata la risposta si scrive solo quella: il campo, i desideri e la lista restano com'erano, con quello che intanto si è scritto o aperto
+  const trova = fuoco => {
+    s.guarda = null; s.detto = ''; if (p.risposte?.has(chiave(s))) tutto(cerca(p, s));
+    disegna(fuoco); if (!chiesto(s) || s.esito?.di === chiave(s)) return;
+    const di = chiave(s), riga = el.querySelector('[data-esito]'), lista = el.querySelector('.posti'), g = cerca(p, s); let finito = false;
+    const passo = () => {
+      if (!riga.isConnected || di !== chiave(s)) return;
+      if (!finito) { finito = fetta(g); return setTimeout(passo, 0); }   // quello che si è toccato durante il conto passa prima
+      if (sottoUnDito()) return setTimeout(passo, 100);
+      const [classe, detto, resto] = esito(p, s); riga.className = classe; riga.textContent = detto; riga.insertAdjacentHTML('afterend', resto); if (lista?.open) aggiorna(lista, p, s);
+    };
+    setTimeout(passo, 30);
+  };
   const sel = (che, v) => `[data-cb="${che}"][data-val="${v}"]`, contrari = { piu: 'meno', meno: 'piu' };
   el.oninput = e => { if (e.target.id === 'cambia-t') s.testo = e.target.value; };
   el.onsubmit = e => {
-    e.preventDefault(); if (!s.testo.trim()) return el.querySelector('#cambia-t').focus();
+    e.preventDefault(); if (!s.testo.trim()) return campo().focus();
     document.activeElement?.blur(); const resta = ascolta(p, s);   // la tastiera del telefono si chiude, se no copre le proposte
     if (!window.PAROLE_AI || !resta) return trova('.capito');
     const di = s.domanda = {}; s.capito = 'Un momento: lo facciamo leggere all\'intelligenza artificiale…'; const prima = { voglie: s.voglie, vedere: s.vedere, tieni: s.tieni }; Object.assign(s, { voglie: new Set(), vedere: new Set(), tieni: new Set(), esito: null, guarda: null, detto: '' }); disegna('.capito');
-    chiediAI(p, s.testo).catch(e => (console.warn(e), null)).then(x => { if (s.domanda !== di) return; Object.assign(s, prima, { domanda: null }); ascoltaAI(p, s, x, resta); if (el.isConnected) trova('.capito'); });
+    // Chi intanto ha ripreso a scrivere resta nel suo campo
+    chiediAI(p, s.testo).catch(e => (console.warn(e), null)).then(function scrive(x) { if (s.domanda !== di) return; if (sottoUnDito()) return void setTimeout(scrive, 100, x); Object.assign(s, prima, { domanda: null }); ascoltaAI(p, s, x, resta); if (el.isConnected) trova(document.activeElement === campo() ? '' : '.capito'); });
   };
   el.onclick = e => {
     const b = e.target.closest('[data-cb]'); if (!b) return;
