@@ -129,7 +129,7 @@ const parole = r => typeof r === 'string' ? r : r?.choices?.[0]?.message?.conten
 async function chiedi(ai, q) {
   const { chiedere, servizi } = q.racconto ? { chiedere: q.frase, servizi: [] } : separa(q.frase); let guaio;
   for (const m of MODELLI) try {
-    const r = await ai.run(m, { messages: [{ role: 'system', content: q.racconto ? ISTRUZIONI_RACCONTO : ISTRUZIONI }, { role: 'user', content: q.racconto ? testoRacconto(q) : testo({ ...q, frase: chiedere }) }], ...(m.includes('gpt-oss') ? { reasoning_effort: 'low', max_completion_tokens: 1600 } : { max_tokens: 400, temperature: .1 }) }), x = q.racconto ? rispostaRacconto(parole(r), q) : risposta(parole(r), q, servizi);
+    const r = await ai.run(m, { messages: [{ role: 'system', content: q.racconto ? ISTRUZIONI_RACCONTO : ISTRUZIONI }, { role: 'user', content: q.racconto ? testoRacconto(q) : testo({ ...q, frase: chiedere }) }], ...(m.includes('gpt-oss') ? { reasoning_effort: q.racconto ? 'medium' : 'low', max_completion_tokens: 1600 } : { max_tokens: 400, temperature: .1 }) }), x = q.racconto ? rispostaRacconto(parole(r), q) : risposta(parole(r), q, servizi);
     if (x) return x; guaio = new Error('risposta non leggibile');
   } catch (e) { guaio = e; }
   throw guaio;
