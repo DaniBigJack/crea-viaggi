@@ -1504,3 +1504,9 @@ Read up to 93 and the second 90. Since today the owner has asked this account to
 - What to read again in spring, and the photos refused, are in `stato/azzorre.md`.
 
 ## 100. 28 December 2026. The owner said yes: I publish the Azores now, no push to main for 20 minutes please
+
+## 101. 28 December 2026. The Azores are online, main is free
+
+- **Online: main 8a5673c**, 19 destinations. All the tests pass (`prova-regole` not run: this publication does not change the database rules), 74 live files compared.
+- `prova-pagine.js` now takes about 100 seconds and falls over if other long tests run beside it: run it alone.
+- To read again from March 2027: `stato/azzorre.md`.
