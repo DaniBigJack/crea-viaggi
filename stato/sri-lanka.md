@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## Ready on the branch `claude/sri-lanka`, not online (28 December 2026)
+## Online since 28 December 2026, with Daniele's yes
 
 **25 places with photo, 12 drafts, 17 rides, 3 routes without a car to drive, map, driving times, 16 drawings, climate, beds, prices, holidays of 2027 up to September, suitcase, phrases, story book (25 chapters), games.** Ids: `lk-`; the flight test is `node strumenti/prova-voli.js '^lk'`.
 
