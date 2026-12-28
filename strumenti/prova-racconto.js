@@ -18,6 +18,9 @@ for (const [file, nome] of [['frasi-racconto.json', 'scritte prima del codice'],
   console.log(`      ${bene} frasi giuste su ${L.length}, ${nome}`);
 }
 
+// ——— In quanti: "i miei" sono i genitori solo da soli, e chi non dice quanti grandi ci sono lascia la domanda aperta ———
+for (const [f, n] of [['io e i miei due figli', 3], ['con i miei', 3], ['con i miei genitori', 3], ['io, mio marito e i nostri tre figli', 5], ['con mia moglie e i miei due figli', 4], ['siamo in due', 2], ['2 adulti con 2 bambini', 4], ['con i miei due figli grandi', null], ['con i miei figli', null], ['con i miei amici', null], ['siamo in due con due figli', null], ['siamo in 2 e due bambini', null]]) { const v = leggi(f).persone?.v ?? null; prova(`in quanti: «${f}»`, v === n, v); }
+
 // ——— Il conto dei soldi: a persona, al giorno, senza volo ———
 const M = cat.regole.matching, [b1, b2] = M.budget_day_eur, conto = (s, g, p) => R.conto({ eur: [900], per: '', volo: '', ...s }, g, p, M);
 prova('900 euro in due per una settimana: due conti diversi, e si chiede', (c => c.v == null && !c.manca && c.conti.map(x => x.giorno[0]).join() === '129,64')(conto({}, 7, 2)), conto({}, 7, 2));

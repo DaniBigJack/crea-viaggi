@@ -247,12 +247,12 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     const GRUPPO = '(?:persone|pax|adulti|amic\\w+|ragazz\\w+)', tanti = (m, a, z) => { const w = m.slice(1).find(Boolean); return !/^una?$|^uno$/.test(w) && !/^per \S+$/.test(m[0]) && quanti(numero(w), a, z); };
     trova(`\\b(?:siamo |saremo |saremmo )?(?:in |per |noi )?${N} ${GRUPPO}\\b`, tanti);
     // Senza "persone" conta solo se dopo non c'è un'altra cosa: "in due settimane", "per 3 notti", "siamo tre famiglie"
-    trova(`\\b(?:(?:siamo |saremo |saremmo )?(?:in|per) ${N}|siamo ${N}|noi ${N})\\b(?! ?(?:giorn|gg|settiman|nott|mes[ei]|ore|ann[oi]|euro|eur|€|tapp|citta|isol|post|paes|part|cammer|camer|stanz|volt|copp|famigl|\\d))`, tanti);
+    trova(`\\b(?:(?:siamo |saremo |saremmo )?(?:in|per) ${N}|siamo ${N}|noi ${N})\\b(?! ?(?:giorn|gg|settiman|nott|mes[ei]|ore|ann[oi]|euro|eur|€|tapp|citta|isol|post|paes|part|cammer|camer|stanz|volt|copp|famigl|\\d))(?!,? (?:con|e|piu) (?:i |le )?(?:mie[i]? |nostr[ie] )?${N} ${GENTE})`, tanti);
     trova('\\b(?:in cop+ia|(?:siamo |per )?una coppia|viaggio di nozze|luna di miele)\\b', (m, a, z) => quanti(2, a, z));
     trova('\\b(?:da sol[oa]|in solitaria|per una persona)\\b', (m, a, z) => quanti(1, a, z));
     // "Con mia moglie e due figli", "io, mio marito e i nostri due figli": si contano, ma solo se si capisce chi sono tutti. "Con due bambini" non dice quanti grandi ci sono
-    trova(`\\b(?:(io)(?:,| e| con)?|con|insieme a)\\s+(?:(?:il |la |un |una |un'|i |le )?(?:mi[ao] |nostr[aoei] |su[ao] )?${CARO}|(?:i |le )?(?:mie[i]? |nostr[ie] )?${N} ${GENTE}|i miei genitori|i miei)(?:(?:,| e|, e| con) (?:(?:il |la |un |una |un')?(?:mi[ao] |nostr[aoei] )?${CARO}|(?:i |le )?(?:mie[i]? |nostr[ie] )?${N} ${GENTE}|i miei genitori))*(?! ?(?:e|,) (?:i|le|gli|altr|dei|degli) )`, (m, a, z) => {
-      const s = m[0], cari = (s.match(re(`\\b${CARO}`)) || []).length, miei = /i miei genitori|i miei\b/.test(s) ? 2 : 0, L = [...s.matchAll(re(`\\b${N} ${GENTE}`))].reduce((n, y) => n + numero(y[1]), 0); if (!m[1] && !cari && !miei) return;
+    trova(`\\b(?:(io)(?:,| e| con)?|con|insieme a)\\s+(?:(?:il |la |un |una |un'|i |le )?(?:mi[ao] |nostr[aoei] |su[ao] )?${CARO}|(?:i |le )?(?:mie[i]? |nostr[ie] )?${N} ${GENTE}|i miei genitori|i miei(?! (?:\\w+ )?(?:${GENTE}|amici|cari|cugini|zii|nonni|fratelli|suoceri|colleghi)))(?:(?:,| e|, e| con) (?:(?:il |la |un |una |un')?(?:mi[ao] |nostr[aoei] )?${CARO}|(?:i |le )?(?:mie[i]? |nostr[ie] )?${N} ${GENTE}|i miei genitori))*(?! ?(?:e|,) (?:i|le|gli|altr|dei|degli) )`, (m, a, z) => {
+      const s = m[0], cari = (s.match(re(`\\b${CARO}`)) || []).length, miei = /i miei genitori|i miei$|i miei(?=,| e\b| con\b)/.test(s) ? 2 : 0, L = [...s.matchAll(re(`\\b${N} ${GENTE}`))].reduce((n, y) => n + numero(y[1]), 0); if (!m[1] && !cari && !miei) return;
       quanti(1 + cari + miei + L, a, z); });
     trova(`\\b(?:(?:i |le |con |dei |due |tre )?(?:nostri |miei )?${N} ${GENTE})`, () => {});
 
