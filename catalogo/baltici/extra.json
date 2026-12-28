@@ -240,7 +240,7 @@
     "Il primo semaforo"
    ],
    "a": 1,
-   "x": "Lo portarono, si dice, i mercanti delle Teste Nere.",
+   "x": "È una storia che la città racconta volentieri, soprattutto a dicembre.",
    "block": "ee-piazza-municipio"
   },
   {
@@ -356,7 +356,7 @@
   },
   {
    "block": "lt-tre-croci",
-   "text": "Sulla collina, nel Medioevo, c'era un castello di legno."
+   "text": "Le croci di oggi sono una copia: le prime erano del 1916, queste sono del 1988."
   },
   {
    "block": "lt-santa-caterina",
@@ -368,7 +368,7 @@
   },
   {
    "block": "lt-trakai-castello",
-   "text": "Il castello era in rovina dal Seicento: lo hanno rialzato nel Novecento."
+   "text": "Per tanto tempo il castello di Trakai è stato una rovina: lo hanno rialzato nel Novecento."
   },
   {
    "block": "lv-citta-vecchia",
@@ -388,7 +388,7 @@
   },
   {
    "block": "lv-jurmala",
-   "text": "Fino a pochi decenni fa Jūrmala era un villaggio di pescatori."
+   "text": "Via Jomas, a Jūrmala, è lunga un chilometro e cento metri, e dal 1987 ci passa solo chi cammina."
   },
   {
    "block": "lv-sigulda",
@@ -416,7 +416,7 @@
   },
   {
    "block": "ee-porta-viru",
-   "text": "La porta Viru, un tempo, aveva otto porte una dietro l'altra."
+   "text": "La porta Viru, un tempo, era così grande che in mezzo ci stava un mulino ad acqua, con le sue mura."
   },
   {
    "block": "ee-mura",
@@ -432,11 +432,11 @@
   },
   {
    "block": "ee-porto-idrovolanti",
-   "text": "Nell'hangar c'è il più vecchio relitto di origine estone che si conosca."
+   "text": "Suur Tõll, il nome del rompighiaccio, è quello di un gigante delle leggende: viveva sull'isola di Saaremaa."
   },
   {
    "block": "ee-kiek",
-   "text": "Sulla torre Kiek in de Kök si cercano ancora, nel muro, le palle di cannone del 1577."
+   "text": "Il nome Kiek in de Kök non è estone: è basso tedesco, la lingua che si parlava nella Tallinn dei mercanti."
   }
  ],
  "missions": [

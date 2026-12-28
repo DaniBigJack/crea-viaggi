@@ -1,6 +1,52 @@
-# Baltici
+# Vilnius, Riga e Tallinn (`baltici`)
 
-Vilnius, Riga e Tallinn in treno e autobus. Cartella `catalogo/baltici`, ramo `claude/baltici`. IN LAVORAZIONE: qui ci sono prima i fatti letti, con la fonte. Letti il 26 dicembre 2026. «Ricerca» vuol dire: visto solo nel risultato di una ricerca, non sulla pagina.
+Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
+
+## On branch `claude/baltici`, not online: it waits for the owner's look (written on 28 December 2026)
+
+**25 places with photo, 12 drafts, 10 rides, 3 routes by train and bus without a car, map, driving times, 20 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (25 chapters), games.** Ids: places and rides `lt-`, `lv-`, `ee-`, routes `bal-`; the flight test is `node strumenti/prova-voli.js '^(lt|lv|ee|bal)'`.
+
+**Why:** long trips without a car on a low budget were the biggest gap. On all 29,700 answers, before (main 8a5673c) and after:
+
+| | empty | fewer than three proposals |
+|---|---|---|
+| all answers | 28 to 18 | 1,551 to 1,410 |
+| without a car | 101 to 80 | 5,667 to 5,083 |
+
+The three routes are among the proposals in 3,074 answers and first in 641 (without a car: 4,282 and 819).
+
+| Route | Days | Airports | Nights | Months | Effort, wildness | Two people, euros a day each |
+|---|---|---|---|---|---|---|
+| `bal-tre-capitali-treno` | 13 | VNO to TLL | Vilnius 4, Riga 4, Tartu 1, Tallinn 3 | May to September | 2, 2 | 75 (June, September) |
+| `bal-tre-capitali-breve` | 10 | VNO to TLL | Vilnius 3, Riga 3, Tallinn 3 | April to October | 2, 1 | 75; 85 in July and August |
+| `bal-riga-quattro-giorni` | 4 | RIX | Riga 3 | all | 1, 1 | 60; 65 in July and August |
+
+**Choices**
+- No Kaunas, Curonian Spit, Parnu or islands: by public transport they cost a day each way or their timetables were not read. Lahemaa (`ee-viru-raba`) is a draft: the official hours of the bus from Tallinn were not found.
+- Two direct trains join the capitals. The Vilnius to Riga train usually leaves at 7:30, but at 7:12 in January 2027 for works: the text says to look at the ticket.
+- Day 2 is made of near places, so it holds after a landing at night. The day before the flight home is a short walk in Tallinn, or Jurmala half an hour from Riga.
+- `runs` and `runs_back` are empty: the pages read do not say that a timetable holds every day of all the months. `every_min` only for Riga to Jurmala (30, page of the town).
+- The harbour museum in Tallinn is `optional`: the alternative, Telliskivi, is free.
+- `before_min` of the three airports is empty: no source found.
+
+**Prices.** Beds are weak: averages of guides, never of booking sites. Tickets come from the official pages. Tartu to Tallinn (13 euros) comes from one guide, not from Elron.
+
+**Photos: all from Unsplash, free licence, each page read and each picture looked at.** The page names the place for all but these, where the picture leaves no doubt: `art-nouveau` (tag: Riga; it is the house of Elizabetes 10b), `kadriorg-parco` and `porta-viru` (page: Tallinn), `porto-idrovolanti` (page: harbour of Tallinn; the name SUUR TOLL is on the hull). Pages that do not name the place, not used: Telliskivi JRe_2tZRuAY, d0eJog7db-Y; Kumu c57_T6gIAOE; gA4aKl7Kfk0 (Germany).
+
+**Doubts, and what to read again**
+
+| What | When |
+|---|---|
+| Summer timetables of all the trains: only the ones from 13 December 2026 were read. Works between Tapa and Tartu change the hours every few weeks | March and May 2027 |
+| Riga to Sigulda and the bus 3112 to Turaida: hours from 1188.lv, without a date. The site of Vivi does not allow Claude's programs, so a person has to look | before the first trip |
+| Price Tartu to Tallinn on elron.ee | when possible |
+| First tram and first bus of the morning to the airports: sources do not agree. For a flight at dawn the text says taxi | before summer |
+| Beds in July and August | spring 2027 |
+| Bus Tallinn to Viru bog (151, 152, 155) and the position of the start, to take `ee-viru-raba` out of the drafts | when found |
+| Museums on 23 and 24 June and on the national holidays | May 2027 |
+
+# Facts read, with the source
+«Ricerca»: seen only in the result of a search, not on the page.
 
 ## Sicurezza (viaggiaresicuri.it, `schede_paese/pdf/LTU.pdf`, `LVA.pdf`, `EST.pdf`)
 - Niente sconsiglia la zona. Euro, passaporto o carta d'identità, un'ora avanti.
@@ -46,6 +92,12 @@ Lettonia ed Estonia: 23 e 24 giugno festa, molto è chiuso (`https://visittallin
 ## Letti e cibo (deboli: solo guide, mai siti di prenotazione)
 - Vilnius, doppia semplice 45-80, luglio e agosto più cara (lithuanialinks.com, vilnius-escape.com). Riga 60-90 d'estate (riga-trip.com, una sola fonte). Tallinn 55-80 a Kalamaja, 90-130 d'estate in centro (tallinn-trip.com, estoniajourney.com). Tartu 55-80 (1001traveltips.com, estoniadestinations.com).
 - Cibo: pranzo a Tallinn 7-9, a Vilnius 12-18, a Tartu 14-17.
+
+## Letti il 28 dicembre 2026
+- Castello di Trakai, orari (`https://trakaimuziejus.lt/en/lankytojams/darbo-laikas/`): maggio-settembre ogni giorno 10-19; marzo, aprile, ottobre, novembre mar-dom 10-18; un'ora in meno nelle feste e alla vigilia; lavori nel palazzo dei duchi. Vale questa pagina, non la riga sopra che lo dice chiuso nelle feste.
+- Duomo di Riga: 5 euro, lun-sab 10-17, dom 14-17 (`https://doms.lv/en/pages/47`). Museo di Kadriorg 15 euro, porto degli idrovolanti 22.
+- Clima di Riga 1991-2020: `https://www.wetterkontor.de/de/klima/klima2.asp?land=lv&stat=26422`.
+- Suur Tõll: gigante delle leggende di Saaremaa (Wikipedia, ricerca). Porta Viru: mulino fortificato tra la porta e l'antiporta (Wikipedia, ricerca).
 
 ## Non letti
 - vivi.lv: il suo robots.txt vieta i programmi di Claude, quindi non è stato letto. ltglink.lt risponde 403. Wikivoyage ha risposto 429 alla quarta pagina.
