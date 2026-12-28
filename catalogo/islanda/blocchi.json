@@ -809,7 +809,8 @@
         "https://guidetoiceland.is/travel-iceland/drive/glaumbaer",
         "https://en.wikipedia.org/wiki/Glaumb%C3%A6r"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-24",
+      "open": ["10:00", "15:00"]
     },
     {
       "id": "is-gjain",

@@ -533,7 +533,7 @@
       "difficulty": 1,
       "wild": 2,
       "cost_eur": 14,
-      "cost_note": "150 NOK adulti, 100 bambini (2026). Chiusa il 17 maggio.",
+      "cost_note": "150 NOK adulti, 100 bambini (2026).",
       "optional": false,
       "weather": false,
       "text": "La chiesa di legno medievale meglio conservata della Norvegia, costruita intorno al 1180: tetti a gradoni, teste di drago e portali scolpiti. Dentro entrano al massimo 20 persone per volta. Accanto c'è il centro visitatori.",
@@ -545,7 +545,9 @@
         "https://fortidsminneforeningen.no/en/museum/borgund-stave-church/",
         "https://www.fjordnorway.com/en/see-and-do/borgund-stave-church"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:30", "16:00"],
+      "closed_dates": ["05-17"]
     },
     {
       "id": "no-nigardsbreen",
