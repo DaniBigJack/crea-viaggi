@@ -36,11 +36,12 @@
       "photo": "los-cristianos",
       "art": "porto",
       "chapter": "los-cristianos",
+      "car_free": true,
       "level": "researched",
       "sources": [
         "https://www.webtenerife.co.uk/what-see/beaches/los-cristianos/"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-28"
     },
     {
       "id": "es-balene",
@@ -79,6 +80,7 @@
       "photo": "balene",
       "art": "balena",
       "chapter": "balene",
+      "car_free": true,
       "level": "researched",
       "sources": [
         "https://www.webtenerife.co.uk/what-to-do/nature/whale-and-dolphin-watching/",
@@ -467,11 +469,14 @@
       "photo": "stelle",
       "art": "stelle",
       "chapter": "stelle",
+      "car_free": false,
       "level": "researched",
       "sources": [
-        "https://www.volcanoteide.com/en/volcano_teide/stars/astronomical_observation_on_teide"
+        "https://www.volcanoteide.com/en/volcano_teide/stars/astronomical_observation_on_teide",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-342",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-348"
       ],
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-28"
     },
     {
       "id": "es-vilaflor",
@@ -690,11 +695,14 @@
       "photo": "la-orotava",
       "art": "balconi",
       "chapter": "la-orotava",
+      "car_free": true,
       "level": "researched",
       "sources": [
         "https://www.webtenerife.co.uk/what-to-do/culture/traditions/alfombras-del-corpus/",
         "https://www.webtenerife.co.uk/tenerife/the-island/commecial-areas/la-orotava/",
-        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/la-orotava/"
+        "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/la-orotava/",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-345",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-352"
       ],
       "checked_at": "2026-12-24"
     },
@@ -734,6 +742,7 @@
       "photo": "puerto-de-la-cruz",
       "art": "porto",
       "chapter": "puerto-de-la-cruz",
+      "car_free": true,
       "level": "researched",
       "sources": [
         "https://www.webtenerife.co.uk/what-see/pools/complejo-costa-martianez/",
@@ -780,11 +789,14 @@
       "photo": "giardino-botanico",
       "art": "giardino",
       "chapter": "giardino-botanico",
+      "car_free": true,
       "level": "researched",
       "sources": [
-        "https://www.webtenerife.co.uk/what-see/gardens-and-parks/jardin-botanico/"
+        "https://www.webtenerife.co.uk/what-see/gardens-and-parks/jardin-botanico/",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-345",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-28"
     },
     {
       "id": "es-la-laguna",
@@ -822,6 +834,7 @@
       "photo": "la-laguna",
       "art": "balconi",
       "chapter": "la-laguna",
+      "car_free": true,
       "level": "researched",
       "sources": [
         "https://www.webtenerife.co.uk/what-to-do/routes/driving/ruta-laguna-mercedes-santa-cruz/",
@@ -869,10 +882,12 @@
       "photo": "santa-cruz",
       "art": "auditorio",
       "chapter": "santa-cruz",
+      "car_free": true,
       "level": "researched",
       "sources": [
         "https://www.webtenerife.co.uk/tenerife/the-island/municipalities/santa-cruz-tenerife/places-interest/auditorio-tenerife/",
-        "https://www.webtenerife.co.uk/what-to-do/leisure/shopping/markets/mercado-nuestra-senora-de-africa/"
+        "https://www.webtenerife.co.uk/what-to-do/leisure/shopping/markets/mercado-nuestra-senora-de-africa/",
+        "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-015"
       ],
       "checked_at": "2026-12-24"
     },
