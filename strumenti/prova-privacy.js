@@ -107,7 +107,10 @@ const server = http.createServer((q, r) => {
     prova('  il nostro sito vede il codice solo quando si apre il link', nostri.length > 0 && nostri.every(x => x.startsWith('/?v=')) && !chiesti.some(x => x.includes(CHIAVE) || SEGRETI.test(decodeURIComponent(x))), nostri);
 
     // I link che si toccano
-    const strani = [...new Set(link.map(h => new URL(h).hostname))].filter(h => !LINK[h] && !FOTO.test(h)), conHotel = link.filter(h => SEGRETI.test(decodeURIComponent(h)));
+    // Le pagine dove abbiamo letto prezzi e orari: solo quelle scritte nel catalogo per questa destinazione, e senza dire da dove si arriva
+    const lette = new Set(['destinazione', 'percorsi', 'blocchi', 'extra'].flatMap(f => { try { return [...fs.readFileSync(path.join(__dirname, '../catalogo', V.dest, f + '.json'), 'utf8').matchAll(/"(https?:[^"\s]+)"/g)].map(x => new URL(x[1]).href); } catch (e) { return []; } })), fonti = link.filter(h => lette.has(h));
+    prova('Le pagine dove abbiamo letto prezzi e orari: la privacy lo dice, e non sanno da dove si arriva', fonti.length > 3 && /dove abbiamo letto prezzi e orari/.test(fs.readFileSync(path.join(__dirname, '../privacy.js'), 'utf8')) && await p.evaluate(L => [...document.querySelectorAll('a[href^="http"]')].every(a => !L.includes(a.href) || /noreferrer/.test(a.rel)), fonti), fonti);
+    const strani = [...new Set(link.filter(h => !lette.has(h)).map(h => new URL(h).hostname))].filter(h => !LINK[h] && !FOTO.test(h)), conHotel = link.filter(h => SEGRETI.test(decodeURIComponent(h)));
     prova('I link portano solo dove dice la privacy', !strani.length, strani);
     prova('  l\'alloggio c\'è solo in quelli di Google Maps, senza il codice della prenotazione', conHotel.length > 0 && conHotel.every(h => h.startsWith('https://www.google.com/maps/') && !/Segreto77/.test(h)), conHotel);
     prova('  il link del viaggio solo nel messaggio per Daniele, senza la chiave', link.filter(h => decodeURIComponent(h).includes(CODICE)).every(h => h.startsWith('https://wa.me/')) && !link.some(h => h.includes(CHIAVE)));

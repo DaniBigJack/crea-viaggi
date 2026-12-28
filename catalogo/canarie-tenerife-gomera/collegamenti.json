@@ -390,18 +390,18 @@
       ],
       "runs_back": [
         "05:15",
-        "24:00"
+        "20:00"
       ],
       "every_min": 45,
       "operator": "TITSA",
-      "text": "Con la tessera giornaliera. Ancora la linea 363, che continua lungo la costa. Alla stazione di Icod passa alle 12:15 e alle 12:45 nei giorni feriali, alle 12:05 e alle 13:15 il sabato e la domenica.",
-      "warning": "Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "text": "Con la tessera giornaliera. Ancora la linea 363, che continua lungo la costa. Alla stazione di Icod passa alle 12:15 e alle 12:45 nei giorni feriali, alle 12:05 e alle 13:15 il sabato e la domenica. Al ritorno le corse partono da Buenavista fino alle 20:00 e passano da Garachico pochi minuti dopo.",
+      "warning": "Al ritorno, dopo le 20:00, da Buenavista partono solo due corse: alle 22:00 e a mezzanotte e dieci nei giorni feriali, alle 22:15 e a mezzanotte nel fine settimana. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
       "board": { "name": "Stazione di Icod de los Vinos", "ll": [28.3694, -16.7198] },
       "board_back": { "name": "Garachico, fermata 4482", "ll": [28.374, -16.7609] },
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-28"
     },
     {
       "id": "es-bus-puerto-garachico",

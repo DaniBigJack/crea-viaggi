@@ -1,7 +1,7 @@
 // Da un percorso del catalogo e una data di partenza al viaggio completo, nel formato di app.js (window.TRIP). Senza AI e senza rete.
 // Non inventa niente: ogni luogo, prezzo, orario e numero arriva dal catalogo; quello che manca diventa "Da verificare".
 (function (root) {
-  const A = typeof module === 'object' ? require('./abbina.js') : root.Abbina, O = typeof module === 'object' ? require('./voli.js') : root.Voli, Costi = typeof module === 'object' ? require('./costi.js') : root.Costi;
+  const A = typeof module === 'object' ? require('./abbina.js') : root.Abbina, O = typeof module === 'object' ? require('./voli.js') : root.Voli, Costi = typeof module === 'object' ? require('./costi.js') : root.Costi, Fonti = typeof module === 'object' ? require('./fonti.js') : root.Fonti;
   const piu = (s, n) => new Date(Date.parse(s + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
   const mese = s => Number(s.slice(5, 7));
   const data = (s, o = { day: 'numeric', month: 'long' }) => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { ...o, timeZone: 'UTC' });
@@ -128,7 +128,7 @@
     return {
       giorno: `Circa ${eur(x.giorno)} al giorno a persona`, tutto: `In tutto circa ${eur(x.persona)}${n > 1 ? ` a testa, ${eur(x.tutti)} per ${voi}` : ''}, senza il volo.`,
       parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? cose.some(y => y.by && y.cost_eur === 0 && !y.takes_car) ? 'Mezzi pubblici, con la tessera' : 'Autobus e metro in città' : k === 'biglietti' && facolt ? 'Ingressi, biglietti e attività facoltative' : PARTI[k], eur(v)]),
-      nota: `Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno.${facolt ? ` Le attività facoltative sono già nel conto, circa ${eur(facolt)} a testa in tutto: chi non le fa spende meno.` : ''} Non ci sono l'assicurazione di viaggio e gli acquisti${fuori ? ', e quello che è scritto fuori dal conto' : ''}.`, ...(fuori && { fuori })
+      nota: `I prezzi li abbiamo letti in rete: non è un preventivo. Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno.${facolt ? ` Le attività facoltative sono già nel conto, circa ${eur(facolt)} a testa in tutto: chi non le fa spende meno.` : ''} Non ci sono l'assicurazione di viaggio e gli acquisti${fuori ? ', e quello che è scritto fuori dal conto' : ''}.`, ...(fuori && { fuori })
     };
   }
   // Nel viaggio valgono i letti e i giorni veri; i km restano quelli del percorso. Un letto accanto all'aeroporto costa come nella base più vicina
@@ -137,6 +137,13 @@
     const lontano = (b, p) => Math.hypot(b.ll[0] - p.ll[0], (b.ll[1] - p.ll[1]) * Math.cos(p.ll[0] * Math.PI / 180)), vicina = p => D.dest.bases.reduce((s, b) => lontano(b, p) < lontano(s, p) ? b : s).id;
     const veri = { ...route, days: days.map(d => ({ ...d, base: D.bases[d.base]?.porto ? vicina(D.bases[d.base]) : d.base })) };
     return costo({ ...veri, cost: Costi.scheda(veri, D, prezza(route, D, tempi, R.limits.local_min).cost.km) }, days, D, m, n, R.matching.costs);
+  }
+
+  // Dove sono stati letti i prezzi del conto: [voce, fonte]. I letti sono di più posti: le pagine insieme, con la data più vecchia
+  function fontiCosto(route, days, D, n, R, ufficiali) {
+    const P = D.dest.prices, K = R.matching.costs, inAuto = days.some(d => AUTO.includes(d.vehicle || route.vehicle)), tipo = inAuto && { car: 'car', big: 'car_big', '4x4': 'car_4x4' }[Costi.auto(route, n, K).tipo];
+    const L = [...new Set(days.filter(d => d.base).map(d => D.dest.bases.find(b => b.id === d.base)?.bed || P.bed).filter(Boolean))], letti = { sources: L.flatMap(x => x.sources || []), checked_at: L.map(x => x.checked_at).sort()[0] };
+    return [...(inAuto ? [['Auto a noleggio', P[tipo]], ['Carburante', P.fuel], ['Pedaggi e parcheggi', route.car_extra]] : [['Autobus e metro in città', P.local]]), ['Letti', letti], ['Cibo', P.food]].map(([t, x]) => [t, Fonti.di(x, ufficiali)]).filter(x => x[1]);
   }
 
   // "~3h30", arrotondato al quarto d'ora
@@ -227,6 +234,7 @@
     // Con la data cambiano i giorni in cui una tappa è chiusa: questo si guarda anche senza voli
     const adatto = voli => O.adatta({ days: a.days, tolte: a.tolte, route, D, tempi, regole, start: v.start }, voli), volato = v.voli && adatto(v.voli), W = volato?.ok ? volato : adatto(null), inizio = W?.ok ? W.start : v.start;
     a.days = W?.ok ? W.days : O.conDate(a.days, inizio, D);
+    const ufficiali = regole.official_domains || [], fonte = x => Fonti.di(x, ufficiali);
     const N = a.days.length, giorno = i => piu(inizio, i), G = guida(a.days, route, D, tempi, regole.limits.local_min);
     const citta = A.CITTA[v.citta], quanti = v.persone && (v.persone === 1 ? '1 persona' : v.persone + ' persone');
     const porto = c => d0.airports.find(x => x.code === c), arrivo = porto(route.airport), rientro = porto(route.airport_out || route.airport);
@@ -264,7 +272,7 @@
     const cerca = VA && VR ? null : cercaVoli(d0, route, v, inizio, atterra, v.voli?.rientro?.slice(0, 10) || giorno(N - 1)), cercaQui = verso => ({ cerca: { ...cerca, verso } });
     const days = a.days.map((d, i) => {
       const m = mese(giorno(i)), fermo = x => !(x.b || x.l).months.includes(m);
-      const stops = d.programma.map(x => x.auto ? noleggio(x, D, D.bases[d.base]) : (x.b ? tappa : passaggio)(x, D, fermo(x), giorno(i))), g = G[i];
+      const stops = d.programma.map(x => { if (x.auto) return noleggio(x, D, D.bases[d.base]); const f = fonte(x.b || x.l), s = (x.b ? tappa : passaggio)(x, D, fermo(x), giorno(i)); return f ? { ...s, fonte: f } : s; }), g = G[i];
       if (!i) stops.unshift({ n: `Arrivo ${A.prepA(arrivo.name)} ${arrivo.name}`, c: 'volo', ll: arrivo.ll, h: VA ? VA.ora : undefined, p: `Volo di andata${citta ? ' da ' + citta : ''}${inAuto[0] ? ', poi ritiro dell\'auto a noleggio' : ''}.${via ? ` Dall'Italia si parte ${via}.` : ''}`, ritiro: inAuto[0] || undefined,
         ...(VA ? { info: `Fuori dall'aeroporto verso le ${VA.fuori}${VA.auto ? `, in auto verso le ${VA.strada}` : ''}: è una stima prudente.${libero(d, atterra === inizio)}` } : {}),
         ...(treno ? { mezzi: [treno.etichetta, treno.testo] } : {}),
@@ -272,6 +280,8 @@
       if (i === N - 1) stops.push({ n: 'Rientro da ' + rientro.name, c: 'volo', ll: rientro.ll, h: VR ? VR.ora : undefined, p: `${inAuto[i] ? 'Riconsegna dell\'auto e volo' : 'Volo'} di ritorno${citta ? ' per ' + citta : ''}.`,
         ...(VR ? { info: `In aeroporto entro le ${VR.entro}${VR.auto ? `, con l'auto da riconsegnare entro le ${VR.auto}` : ''}: conviene muoversi al più tardi alle ${VR.ferma}.` } : {}),
         ...(W?.ok && W.taxi.rientro ? { s: 'check', why: resa ? `gli orari per tornare in aeroporto senza auto. Nel giorno ${N - 1}, alla riconsegna dell'auto, c'è come si va dall'aeroporto alla città` : 'come andare in aeroporto senza auto (taxi, navetta o autobus)' } : VR ? {} : { s: 'check', why: 'giorno e orario del volo' }), ...(VR ? {} : cercaQui('ritorno')) });
+      // Come si va in città lo dice la scheda dell'aeroporto: la sua fonte sta dove c'è quella frase
+      for (const s of stops) if (s.mezzi && !s.fonte) { const f = fonte([arrivo, rientro].find(p => p.to_town === s.mezzi[1])); if (f) s.fonte = f; }
       const base = d.base && D.bases[d.base];
       return {
         d: giorno(i), ...(() => { const tz = O.fuso(D, d.base || route.airport_out || route.airport); return tz ? { tz } : {}; })(), art: d.art, t: d.title, base: base ? base.name : '', ll: base ? base.ll : i === N - 1 ? rientro.ll : D.ll[g.fine],
@@ -319,18 +329,23 @@
     const letto = (b, i, presto) => { const x = conData(b) ? b : b.sleep; return entro(!presto && b.sleep?.busy?.length && x?.book_opens_days == null ? null : x, i, presto ? 'primi' : 'dopo'); };
     // Quello che il catalogo non sa ancora, tappa per tappa: { "il prezzo": ["Skógafoss", …] }
     const ignoto = {}; days.forEach(g => g.stops.forEach(s => { if (s.s === 'check' && s.why !== 'giorno e orario del volo') (ignoto[s.why] ||= new Set()).add(s.n); }));
+    // Che cosa ricontrollare prima di partire (fonti.js): le voci con "ric". dal: da quando ha senso guardarle; senza, si può fare subito
+    const dal = piu(inizio, -Fonti.PRIMA), conFonte = (c, x) => { const f = fonte(x); return f ? { ...c, fonte: f } : c; };
     const noti = VA && VR, todo = [
-      ['volo', noti ? 'Ricontrollare gli orari dei voli' : 'Prenotare i voli', `${via ? `Partenza dall'Italia ${via}, arrivo` : 'Arrivo'} ${A.prepA(arrivo.name)} ${arrivo.name} ${con('il', atterra)}${quando1(VA)}, rientro da ${rientro.name} ${con('il', v.voli?.rientro?.slice(0, 10) || giorno(N - 1))}${quando1(VR)}${quanti ? ', ' + quanti : ''}.${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`, { q: noti ? 'fine' : 'primi', ...(noti ? {} : { volo: cerca }) }],
+      ['volo', noti ? 'Ricontrollare gli orari dei voli' : 'Prenotare i voli', `${via ? `Partenza dall'Italia ${via}, arrivo` : 'Arrivo'} ${A.prepA(arrivo.name)} ${arrivo.name} ${con('il', atterra)}${quando1(VA)}, rientro da ${rientro.name} ${con('il', v.voli?.rientro?.slice(0, 10) || giorno(N - 1))}${quando1(VR)}${quanti ? ', ' + quanti : ''}.${citta ? ` Da ${citta}: controllare se c'è un volo diretto o serve uno scalo.` : ''}`, { q: noti ? 'fine' : 'primi', ...(noti ? { ric: { dal, al: giorno(N - 1) } } : { volo: cerca }) }],
       ...(d0.entry ? [] : [['ingresso', 'Controllare le regole d\'ingresso', `${d0.country}: documenti, visto, salute e sicurezza su viaggiaresicuri.it`, { q: 'primi' }]]),
       ...(prima < 0 ? [] : [['auto', a.days.some((d, i) => G[i].modo === '4x4') ? 'Prenotare il 4x4' : 'Prenotare l\'auto', quando(prima, ultima) + (v.persone > 3 ? `, con posto per ${quanti} e i bagagli` : ''), { q: 'dopo' }]]),
       ...(G.some(g => g.modo === 'guided') ? [['guida', 'Prenotare la guida o l\'autista', quando(G.findIndex(g => g.modo === 'guided'), G.findLastIndex(g => g.modo === 'guided')), { q: 'dopo' }]] : []),
       ...notti.map(n => { const l = days[n.da].letto, b = D.bases[a.days[n.da].base]; return [`notte-${n.da}`, `Dormire ${A.prepA(n.base)} ${n.base}`, `${quando(n.da, n.a)}, ${n.a - n.da} ${n.a - n.da === 1 ? 'notte' : 'notti'}${quanti ? ', ' + quanti : ''}${l.manca ? '' : `. ${l.solo ? 'Il posto: ' + l.solo : 'Zona: ' + l.zona}`}`, letto(b, n.da, l.presto)]; }),
       // Andata e ritorno lo stesso giorno sono due biglietti: ognuno ha la sua spunta
-      ...passaggi.filter(x => x.chiuso || x.l.book_ahead || conData(x.l)).map((x, k, L) => [`p-${x.i}-${x.l.id}${L.slice(0, k).some(y => y.i === x.i && y.l === x.l) ? '-ritorno' : ''}`, ...(x.chiuso ? ['Trovare un altro modo: ' + A.nomePassaggio(D, x), `${Maiu(con('il', giorno(x.i)))} non c'è`, { q: 'primi' }] : ['Prenotare: ' + A.nomePassaggio(D, x), `Si parte ${con('il', giorno(x.i))}`, entro(x.l, x.i, 'primi')])]),
+      ...passaggi.filter(x => x.chiuso || x.l.book_ahead || conData(x.l)).map((x, k, L) => [`p-${x.i}-${x.l.id}${L.slice(0, k).some(y => y.i === x.i && y.l === x.l) ? '-ritorno' : ''}`, ...(x.chiuso ? ['Trovare un altro modo: ' + A.nomePassaggio(D, x), `${Maiu(con('il', giorno(x.i)))} non c'è`, { q: 'primi' }] : ['Prenotare: ' + A.nomePassaggio(D, x), `Si parte ${con('il', giorno(x.i))}`, conFonte(entro(x.l, x.i, 'primi'), x.l)])]),
       // Le corse comprese in una tessera: quale, e in quali giorni serve
       ...[...passaggi.filter(x => x.l.cost_eur === 0 && x.l.cost_note && !x.l.takes_car).reduce((m, x) => { const t = biglietto(x.l); return m.set(t, (m.get(t) || new Set()).add(x.i + 1)); }, new Map())].map(([t, g], k) => ['tessera' + (k || ''), 'Biglietti dei mezzi', `${Maiu(t)}. Le corse sono ${g.size > 1 ? 'nei giorni' : 'nel giorno'} ${O.elenco([...g].map(String))}.`, { q: 'fine' }]),
-      ...tutte.filter(b => b.guide || b.book_ahead || conData(b)).map(b => ['g-' + b.id, `Prenotare${b.guide ? ' la guida' : ''}: ${b.name}`, `Si va ${con('il', giorno(dentro.get(b.id)))}` + (b.optional ? ', se la fate' : ''), entro(b, dentro.get(b.id), 'dopo')]),
-      ...(Object.keys(ignoto).length ? [['verifica', 'Controllare i dettagli che mancano', Object.entries(ignoto).map(([k, L]) => `${Maiu(k)}: ${A.conRitorno(D, passaggi, L).join(', ')}.`).join(' '), { q: 'fine' }]] : []),
+      ...tutte.filter(b => b.guide || b.book_ahead || conData(b)).map(b => ['g-' + b.id, `Prenotare${b.guide ? ' la guida' : ''}: ${b.name}`, `Si va ${con('il', giorno(dentro.get(b.id)))}` + (b.optional ? ', se la fate' : ''), conFonte(entro(b, dentro.get(b.id), 'dopo'), b)]),
+      // Stessa chiave e stesso titolo di quando le regole non si sapevano: chi le ha già guardate ritrova la sua spunta
+      ...(d0.entry ? [['ingresso', 'Controllare le regole d\'ingresso', `${d0.country}: documenti, visto e salute. Meglio guardarle prima di prenotare.`, { q: 'fine', ric: { al: inizio, ...conFonte({}, d0.entry) } }]] : []),
+      ...(Object.keys(ignoto).length ? [['verifica', 'Controllare i dettagli che mancano', Object.entries(ignoto).map(([k, L]) => `${Maiu(k)}: ${A.conRitorno(D, passaggi, L).join(', ')}.`).join(' '), { q: 'fine', ric: { al: giorno(N - 1), voci: Fonti.mancano(days) } }]] : []),
+      ...Fonti.voci({ programma: a.days.map(d => d.programma), date: days.map(g => g.d), D, ufficiali, dal }),
       ['rete', 'Aprire il viaggio su ogni telefono', 'Una volta, con la rete: poi programma, storie e foto si leggono anche dove non c\'è segnale', { q: 'fine' }]
     ];
 
@@ -338,7 +353,7 @@
     const capitoli = {}, usate = a.days.flatMap(d => d.tappe.filter(t => !t.inPiu).map(t => t.b)).filter(b => b.chapter && libro.chapters[b.chapter]);
     for (const b of usate) capitoli[b.photo] = libro.chapters[b.chapter];
     const tavole = Object.fromEntries(usate.map(b => [b.photo, libro.plates[b.chapter]]));
-    const controllo = [...tutte, ...passaggi.map(x => x.l), ...[arrivo, rientro].filter(p => p.to_town && days.some(g => g.stops.some(q => q.mezzi?.[1] === p.to_town)))].map(x => x.checked_at).sort()[0];
+    const letture = [...tutte, ...passaggi.map(x => x.l), ...[arrivo, rientro].filter(p => p.to_town && days.some(g => g.stops.some(q => q.mezzi?.[1] === p.to_town)))].map(x => x.checked_at).sort(), controllo = letture[0];
     const foto = [...new Map(a.days.flatMap((d, i) => d.tappe.filter(t => D.photos[t.b.photo]).map(t => [t.b.photo, { b: t.b, i }])).reverse()).entries()].reverse();
     // Le temperature di solito, per la valigia: solo se si dorme dove sono state misurate, altrimenti direbbero il tempo di un altro posto
     const cl = A.clima(route, D), dove = cl.base && days.some(d => d.base === D.bases[cl.base]?.name) && D.bases[cl.base].name;
@@ -358,17 +373,17 @@
       ...(volato ? { voli: { frasi: volato.ok ? volato.frasi : [volato.perche, 'Il programma qui sotto è quello scritto, senza tenere conto dei voli.'], conti: volato.ok ? volato.conti : '', guaio: !volato.ok } } : {}),
       ...(rivedere.length ? { rivedere } : {}),
       ...(W?.date.length ? { chiusure: { frasi: W.date, restano: W.chiuse.length } } : {}),
-      ...(c => c && { costo: { ...c, per: quanti || regole.matching.costs.people + ' persone' } })(costoVero(route, a.days, D, tempi, v.r.mese, v.persone || regole.matching.costs?.people, regole)),
+      ...(c => c && { costo: { ...c, fonti: fontiCosto(route, a.days, D, v.persone || regole.matching.costs.people, regole, ufficiali), per: quanti || regole.matching.costs.people + ' persone' } })(costoVero(route, a.days, D, tempi, v.r.mese, v.persone || regole.matching.costs?.people, regole)),
       copertina: route.photo, slogan: [d0.name], etichette: d0.labels,
       formula: `da ${arrivo.name}${rientro === arrivo ? '' : ` ${A.prepA(rientro.name)} ${rientro.name}`}${{ car: ' in auto', '4x4': ' in 4x4', guided: ' con guida o autista', public: ' senza auto' }[route.vehicle]}`,
-      nota: `${controllo ? `Prezzi e orari sono stati controllati a ${data(controllo, { month: 'long', year: 'numeric' })} o dopo. ` : ''}Niente è prenotato: quello che è segnato "Da verificare" va controllato prima di partire.`,
+      nota: `${controllo ? `Prezzi e orari li abbiamo letti ${A.aMese(mese(controllo))} ${controllo.slice(0, 4)}${letture.at(-1).slice(0, 7) > controllo.slice(0, 7) ? ' o dopo' : ''}, e possono cambiare: in Info c'è che cosa ricontrollare prima di partire. ` : ''}Niente è prenotato.`,
       valuta: { cod: d0.currency.code, simbolo: d0.currency.symbol, nome: d0.currency.name, cambio: d0.currency.per_eur },
       categorie: d0.categories, days, creato: true,
       scopri: foto.map(([k, { b, i }]) => { const f = D.photos[k]; return { k, day: i, n: b.name, liv: b.level, hook: d0.categories[b.category], txt: b.text, w: f.w, h: f.h, cr: { a: f.author, l: f.licence, lu: f.licence_url, u: f.url } }; }),
       missioni, quiz: extra.quiz.filter(q => q.block === null || dentro.has(q.block)), bingo: extra.bingo.filter(x => vale(x, adesso)).map(x => x.text || x),
       todo, valigia: d0.packing.filter(x => vale(x[3], adesso)).map(x => x.slice(0, 3)), ...(tempo ? { tempo } : {}), ...(feste.length ? { feste: feste.map(({ nome, quando, testo, prima }) => ({ nome, quando, testo, ...(prima ? { prima } : {}) })) } : {}), frasi: d0.phrases, guida: inAuto.includes(true) && d0.driving ? d0.driving.rules : [],
       sapere: d0.good_to_know.filter(g => vale(g, adesso)).map(g => g.text),
-      ingresso: d0.entry ? [['Documenti', d0.entry.documents], ['Visto', d0.entry.visa], ['Salute', d0.entry.health], ['Sicurezza', d0.entry.safety]] : null,
+      ...(fonte(d0.entry) ? { ingressoFonte: fonte(d0.entry) } : {}), ingresso: d0.entry ? [['Documenti', d0.entry.documents], ['Visto', d0.entry.visa], ['Salute', d0.entry.health], ['Sicurezza', d0.entry.safety]] : null,
       emergenze: d0.emergency.numbers, ambasciata: { n: d0.embassy.name, ind: d0.embassy.address, tel: d0.embassy.phone },
       libro: {
         reg: libro.style, copertina: [libro.cover[0], punto(libro.cover[1]) + (Object.values(capitoli).some(c => !c.checked) ? ' Alcune storie sono ancora da controllare.' : '')],
