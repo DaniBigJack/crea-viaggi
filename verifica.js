@@ -58,7 +58,7 @@
   const VOGLIE = { guida: 'Meno guida', mare: 'Più mare', citta: 'Più città e storia', cammini: 'Più camminate', natura: 'Più natura' };
   function resto() {
     const di = che => s.x.altro.filter(y => y.che === che), detti = che => citate(di(che).map(y => y.per)), V = [...new Set(di('voglia').flatMap(y => y.voglie))].map(k => VOGLIE[k]).filter(Boolean), R = [];
-    if (V.length) R.push(`${detti('voglia')}: le sei domande non lo chiedono, quindi non cambia le proposte.${window.MODIFICHE ? ` Quando apri un viaggio, in «Cambia qualcosa» puoi toccare ${elenco(V.map(v => `«${v}»`))}.` : ''}`);
+    if (V.length) R.push(`${detti('voglia')}: le sei domande non lo chiedono, quindi le proposte non cambiano.${window.MODIFICHE ? ` Quando apri un viaggio, in «Cambia qualcosa» puoi toccare ${elenco(V.map(v => `«${v}»`))}.` : ''}`);
     if (di('servizio').length) R.push(`${detti('servizio')}: questo non si può ancora chiedere.`);
     if (di('zona').length) R.push(`${detti('zona')}: non si può scegliere una zona. Le trovi tutte in <a href="#mete">Tutte le mete</a>.`);
     if (di('tranne').length) R.push(`${detti('tranne')}: l'app non sa ancora lasciare fuori un posto. Se esce fra le proposte, saltalo.`);
