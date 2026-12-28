@@ -230,7 +230,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     for (const m of [...t.matchAll(re(PASSATO.source))]) { const a = inizio(m.index), z = fine(m.index); if (v.slice(a, z).includes('#')) continue; x.altro.push({ per: scritto(a, z), che: 'passato' }); leva(a, z); }
 
     // "Mia sorella adora il freddo, noi no": il gusto di uno solo, e gli altri dicono il contrario
-    for (const m of [...t.matchAll(re(`\\b(?:mi[ao]|nostr[ao]|su[ao]) ${CARO} [^.;!?\n]{3,40}?,? (?:ma |pero |mentre )?(?:io|noi|gli altri|tutti gli altri) (?:invece )?(?:no|per niente|proprio no)\\b`))]) { const a = m.index, z = a + m[0].length; if (v.slice(a, z).includes('#')) continue; x.dubbi.push(scritto(a, z)); leva(a, z); }
+    for (const m of [...t.matchAll(re(`\\b(?:mi[ao]|nostr[ao]|su[ao]) ${CARO} [^.;!?\n]{0,30}\\b(?:cald|fredd|fresc|nev|sol|tropical|gel)\\w*[^.;!?\n]{0,20}?,? (?:ma |pero |mentre )?(?:io|noi|gli altri|tutti gli altri) (?:invece )?(?:no|per niente|proprio no)\\b`))]) { const a = m.index, z = a + m[0].length; if (v.slice(a, z).includes('#')) continue; x.dubbi.push(scritto(a, z)); leva(a, z); }
 
     // ——— date ———
     const [aa, mm, gg] = oggi.split('-').map(Number), giorniTra = (g1, m1, g2, m2) => Math.round((Date.UTC(m2 < m1 ? 2028 : 2027, m2 - 1, g2) - Date.UTC(2027, m1 - 1, g1)) / 864e5) + 1, bene = (g, m) => g >= 1 && g <= 31 && m >= 1 && m <= 12;
