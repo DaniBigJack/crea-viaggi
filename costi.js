@@ -37,7 +37,7 @@
       noleggio = eur(p) * c.car_days * quante / persone;
       strada = (c.km / 100 * K.l_100km[tipo] * eur(P.fuel) + c.extra) * quante / persone;
       date.push(p.checked_at, P.fuel.checked_at);
-    } else if (!P.local) return null;   // senza auto: autobus e metro in città
+    } else if (!P.local) return null;   // senza auto: gli spostamenti di ogni giorno
     else { strada = eur(P.local) * n; date.push(P.local.checked_at); }
     // Una camera ogni due: chi è dispari dorme da solo, e il costo si divide tra tutti
     const letti = c.bed[alta ? 1 : 0] * Math.ceil(persone / 2) / persone, totale = noleggio + strada + letti + eur(P.food) * n + biglietti;

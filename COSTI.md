@@ -36,7 +36,7 @@ In `destinazione.json`:
 - `eur` is one number for the whole year, or two: normal months, busy months.
 - `car`, `car_big`, `car_4x4`: rental per day, with damage insurance and compulsory taxes.
 - `fuel`: per litre. `food`: per adult per day. `bed`: a double room per night.
-- `local`: city transport per person per day, only for the routes without a car.
+- `local`: city transport per person per day, only for the routes without a car. People read "Spostamenti di ogni giorno": words that are true for a metro, an island bus and a tuk-tuk ("Mezzi pubblici, con la tessera" where a card covers the long rides too).
 
 `bed` can also be on one of the `bases`: there it wins over the one of the destination.
 
