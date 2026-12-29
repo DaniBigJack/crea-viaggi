@@ -62,15 +62,15 @@
    "board": {
     "name": "Stazione di Hanoi",
     "ll": [
-     21.0244,
-     105.8412
+     21.0242,
+     105.8408
     ]
    },
    "board_back": {
     "name": "Stazione di Ninh Binh",
     "ll": [
-     20.241,
-     105.9755
+     20.242,
+     105.9749
     ]
    },
    "operator": "Ferrovie del Vietnam",

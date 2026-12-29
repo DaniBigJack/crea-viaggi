@@ -441,8 +441,8 @@
    "name": "Tam Coc, tre grotte tra il riso",
    "category": "barca",
    "ll": [
-    20.2163,
-    105.9374
+    20.2159,
+    105.9368
    ],
    "months": [
     1,
@@ -637,8 +637,8 @@
    "name": "La laguna di Van Long",
    "category": "barca",
    "ll": [
-    20.3456,
-    105.845
+    20.3731,
+    105.8731
    ],
    "months": [
     1,
@@ -1051,7 +1051,7 @@
     11,
     12
    ],
-   "duration_h": 1.2,
+   "duration_h": 1.25,
    "difficulty": 1,
    "wild": 4,
    "cost_eur": 0,
@@ -1080,8 +1080,8 @@
    "name": "Il lino di Lung Tam",
    "category": "villaggio",
    "ll": [
-    23.09,
-    105.05
+    23.0376,
+    105.0498
    ],
    "months": [
     1,
@@ -1174,7 +1174,7 @@
     11,
     12
    ],
-   "duration_h": 1.3,
+   "duration_h": 1.25,
    "difficulty": 1,
    "wild": 3,
    "cost_eur": 1.4,

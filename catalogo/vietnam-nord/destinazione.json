@@ -109,10 +109,10 @@
    "code": "HAN",
    "name": "Hanoi Noi Bai",
    "ll": [
-    21.2142,
-    105.8027
+    21.2139,
+    105.8031
    ],
-   "before_min": 180,
+   "before_min": null,
    "to_town": "I voli internazionali arrivano al Terminal 2. Con l'app Grab si paga da 300.000 a 450.000 dong per tutta l'auto, 40-60 minuti fino al centro. Il bus 86 va alla stazione di Hanoi: 50.000 dong, ogni mezz'ora, dalle 6:40 alle 22:15.",
    "sleep": null,
    "sources": [
@@ -128,8 +128,8 @@
    "name": "Stazione di Ninh Binh",
    "kind": "station",
    "ll": [
-    20.241,
-    105.9755
+    20.242,
+    105.9749
    ]
   }
  ],
@@ -172,8 +172,8 @@
    "id": "hanoi",
    "name": "Hanoi",
    "ll": [
-    21.0332,
-    105.8508
+    21.0333,
+    105.85
    ],
    "sleep": {
     "area": "Il quartiere vecchio, o le strade a ovest del lago di Hoan Kiem",
@@ -200,8 +200,8 @@
    "id": "tam-coc",
    "name": "Tam Coc",
    "ll": [
-    20.2163,
-    105.9374
+    20.2159,
+    105.9368
    ],
    "sleep": {
     "area": "Il paese di Tam Coc, o le case tra i campi verso Trang An",
@@ -312,7 +312,7 @@
    "sleep": {
     "area": "Vicino alla piazza vecchia, o in una casa per ospiti poco fuori dal paese",
     "why": "Il mercato e le case antiche sono a piedi, e ci sono ristoranti e caffè. D'inverno si chiede se la camera è riscaldata: spesso c'è solo una coperta elettrica.",
-    "avoid": "Il sabato notte e in ottobre e novembre i letti finiscono: si prenota due o tre settimane prima.",
+    "avoid": "Arrivare senza prenotazione il sabato, o in ottobre e novembre: i letti finiscono due o tre settimane prima.",
     "parking": null,
     "busy": [
      10,
@@ -602,7 +602,7 @@
     "vn-ma-pi-leng",
     "vn-quan-ba"
    ],
-   "text": "Per l'altopiano di Ha Giang serve la registrazione della zona di confine: di solito la fa l'albergo la sera prima, con il passaporto. Si chiede il giorno dell'arrivo. In certi posti di confine ci sono cartelli di divieto: ci si ferma lì."
+   "text": "Per l'altopiano di Ha Giang serve la registrazione della zona di confine: la fa l'albergo a Ha Giang, con il passaporto, di solito per 300.000 dong. Si chiede il giorno dell'arrivo. In certi posti di confine ci sono cartelli di divieto: ci si ferma lì."
   },
   {
    "months": [

@@ -21,7 +21,7 @@
    "vehicle": "public",
    "airport": "HAN",
    "budget_day_eur": null,
-   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. L'auto con l'autista di un giorno è contata per due persone. Per alcuni ingressi il prezzo non è nelle pagine lette: contano zero, e sono tutti piccoli.",
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. L'auto con l'autista di un giorno è contata per due persone.",
    "early_visits": [
     "vn-cattedrale"
    ],
@@ -40,27 +40,24 @@
      "plan_b": "Chi atterra tardi va dritto a letto: il giorno dopo si comincia con calma. Chi arriva presto fa due passi intorno al lago."
     },
     {
-     "title": "Tartarughe, vicoli e una spada",
-     "art": "vnlago",
+     "title": "Vicoli, una spada e le marionette",
+     "art": "vnvecchia",
      "base": "hanoi",
      "stops": [
       {
-       "block": "vn-tempio-letteratura",
-       "at": "09:30"
-      },
-      {
        "block": "vn-quartiere-vecchio",
-       "at": "14:00"
+       "at": "10:00"
       },
       {
        "block": "vn-hoan-kiem",
-       "at": "16:45"
+       "at": "15:30"
+      },
+      {
+       "block": "vn-marionette",
+       "at": "18:30"
       }
      ],
-     "plan_b": "Con la pioggia si gira il quartiere vecchio tra un portico e un caffè.",
-     "swappable": [
-      "vn-tempio-letteratura"
-     ]
+     "plan_b": "Con la pioggia si gira tra il mercato coperto e i caffè; le marionette sono al coperto."
     },
     {
      "title": "In treno tra i monti",
@@ -126,24 +123,24 @@
      "stops": [
       {
        "block": "vn-tam-coc",
-       "at": "08:30"
+       "at": "08:00"
       },
       {
        "link": "vn-taxi-tam-coc",
-       "at": "13:00",
+       "at": "10:40",
        "back": true
       },
       {
        "link": "vn-treno-ninh-binh",
-       "at": "13:59",
+       "at": "11:29",
        "back": true
       },
       {
-       "block": "vn-marionette",
-       "at": "18:30"
+       "block": "vn-tempio-letteratura",
+       "at": "15:00"
       }
      ],
-     "plan_b": "Se la barca non esce si resta a Tam Coc, tra i caffè e i campi, fino al treno. Lo spettacolo delle marionette è al coperto."
+     "plan_b": "Se la barca non esce si resta a Tam Coc, tra i caffè e i campi, fino al treno; ce n'è un altro alle 13:59. Il tempio ha molti portici."
     },
     {
      "title": "Il volo",
@@ -310,26 +307,30 @@
      "plan_b": "Con il temporale le barche aspettano: prima i templi di Hoa Lu, poi il fiume quando smette."
     },
     {
-     "title": "Tre grotte e l'ultimo treno",
+     "title": "Tre grotte e un treno",
      "art": "vnbarca",
      "base": "hanoi",
      "stops": [
       {
        "block": "vn-tam-coc",
-       "at": "09:00"
+       "at": "08:00"
       },
       {
        "link": "vn-taxi-tam-coc",
-       "at": "16:00",
+       "at": "10:40",
        "back": true
       },
       {
        "link": "vn-treno-ninh-binh",
-       "at": "16:55",
+       "at": "11:29",
        "back": true
+      },
+      {
+       "block": "vn-tempio-letteratura",
+       "at": "15:00"
       }
      ],
-     "plan_b": "Se la barca non esce resta la bicicletta tra i campi. C'è un treno anche alle 13:59."
+     "plan_b": "Se la barca non esce resta la bicicletta tra i campi. Ci sono treni anche alle 13:59 e alle 16:55."
     },
     {
      "title": "Il volo",
@@ -366,7 +367,7 @@
    "vehicle": "public",
    "airport": "HAN",
    "budget_day_eur": null,
-   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. I cinque giorni con l'autista sono contati con il prezzo più alto letto per l'auto intera, diviso per due: in quattro si spende la metà, da soli il doppio.",
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. I cinque giorni con l'autista sono contati con il prezzo più alto letto per l'auto intera, diviso per due: in quattro si spende la metà, da soli il doppio. Il permesso della zona di confine, circa 300.000 dong, non è contato.",
    "early_visits": [
     "vn-cattedrale"
    ],
