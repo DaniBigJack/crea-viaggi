@@ -21,7 +21,6 @@ A static site, no framework: HTML, CSS and JavaScript, published by GitHub Pages
 | What | Switch | Waits for |
 |---|---|---|
 | «Su misura»: one or two places of a trip swapped for others, chosen by tapping what people like | `SU_MISURA` in `config.js` (`'regole'` = free, without AI; an address = the AI) | More spare places in the catalogue, then Daniele. `servizio/README.md`, chapter 1 |
-| «Raccontaci il viaggio»: the trip told in one sentence on the first page or from the proposals, then checked; and the wishes («Che cosa ti piace?»). Try them with `?prova` | `RACCONTA` in `config.js` | The new instructions of `worker.js` on Cloudflare (they go there when they reach `main`), a try with the real model (sentences in "Last changes"), then Daniele's yes to the switch and to the new privacy words. Chapter 1 |
 | Links with a commission (car, tickets, eSIM) | rows of `PARTNER` in `config.js` | Daniele: "leave out the booking links for now". Chapter 12 |
 | "Vedi su Booking.com", below Google Hotels, with a commission (Stay22) | row `booking` of `PARTNER` in `config.js`: `attivo` and `numero` | An address that is not GitHub Pages, the lawyer, Daniele's account. Three steps in `BOOKING.md` |
 | Pages for Google | `pagine` in `strumenti/sito.json` | Daniele's own name, bought when the app is finished. `TRASLOCO.md` |
@@ -131,6 +130,9 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 - **The limit that comes first is not speed:** the site holds about 8 MB of photos for each destination (`catalogo/*/img` and `foto/`), and GitHub Pages allows 1 GB: about 100 destinations. Told to the catalogue chat.
 
 ## Last changes
+
+- 29 December 2026, online with Daniele's yes: **«Raccontaci il viaggio» is on for everybody** (`RACCONTA` in `config.js`; to switch it off, `false`), with the wishes («Che cosa ti piace?») and the new privacy words. Tried before on the live service: 8 new short sentences of 8 right, 2 to 8 seconds each; then two longer ones in the page itself, and in one the budget was wrong (see below). The phone answers at once (half a second) and the AI adds the rest. The free questions of the day are shared with «Cambia qualcosa»: when they finish, the phone goes on alone.
+  - Mistakes found by trying ordinary sentences, now fixed on the phone: "dove non fa freddo" and "odio il freddo ma anche il caldo" read as the opposite, "non ci interessa risparmiare" as a low budget, "qui si muore di caldo" (home, not the trip) as a wish, "il conto piange" read by the AI as a high budget.
 
 - 29 December 2026, online with Daniele's yes. The box of «Raccontaci il viaggio» stays switched off (`RACCONTA`, seen with `?prova`). **The AI understands more**, tried with the real model running on our own computer, not with the free questions of the service.
   - 20 sentences never seen before, one time only: 10 right with the old instructions, 14 with the new ones (one was repeated: the first time the computer was overloaded and gave no answer). When it is not sure, the question stays open and people tap the answer: a wrong answer is worse than none.
