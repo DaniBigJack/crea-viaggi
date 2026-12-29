@@ -140,6 +140,8 @@ The tourist office of Puerto Varas links to **www.busescruzdelsur.cl**: closed t
 - The legend of Princess Likanrayen and the spirit of the Osorno, and the story of the pier and of the church of Puerto Varas: leaflet of the tourist office, turismo.ptovaras.cl. Used in the book.
 - The fox of the park of Chiloé is called "zorro chilote" on the pages we read: the name "Darwin's fox" is not in them, so it is not in the app.
 
+**The point of the boat to Peulla is the pier of Petrohué** (es.wikipedia.org, -41.1378, -72.4006; chile.travel gives nearly the same). With a point in the middle of the lake the road went round through Argentina, 282 minutes, and `prova-voli` found a day that ended after midnight.
+
 **Photos:** 15 of the 18 are used, in `catalogo/cile-laghi/img/`. Not used: 101412658 (Gamboa from far), 3261140432 (Dalcahue inside), 3395969090 (San Francisco inside). Small: `castro-chiesa` 666 pixels wide, `dalcahue` 687. The wooden house of 381175877 is a private building: no name in the text.
 
 **The facts of the book and of the quiz were checked again against the pages read**, and the ones without a source were taken out.
@@ -229,7 +231,7 @@ The list of the monuments puts the Sagrado Corazón of Puerto Varas about 2 km a
 | 11 | `cl-chonchi` | Iglesia and Calle Centenario, Chonchi | -42.624073, -73.77308 | A | the bright blue church, or the steep street of old wooden houses | 1 |  |
 | 12 | `cl-cucao-spiaggia` | Ocean beach and dunes, Cucao | -42.6388, -74.1086 | B | the long Pacific beach, or the dunes | 1, 2, 3 | point of the village, weak source |
 | 13 | `cl-tepual` | El Tepual trail, Chiloé National Park | -42.6388, -74.1086 | B | the log walkway among twisted, mossy trunks | 1, 2 | point of Cucao: the trail starts across the bridge |
-| 14 | `cl-lago-todos-los-santos` | Lago Todos los Santos at Petrohué | -41.1, -72.2 | W | the green lake between steep forests, a boat or the beach at Petrohué | 1, 2, 3 | middle of the lake, some km from Petrohué |
+| 14 | `cl-lago-todos-los-santos` (now `cl-battello-peulla`) | Lago Todos los Santos at Petrohué | -41.1378, -72.4006 | es.W | the green lake between steep forests, a boat or the beach at Petrohué | 1, 2, 3 | the pier of Petrohué |
 | 15 | `cl-angelmo` | Angelmó, Puerto Montt | -41.477258, -72.950001 | V | the fish market and its kitchens, boats unloading | 1, 2, 3 | point of the bus station: Angelmó is about 1 km south-west |
 | 16 | `cl-osorno-vulcano` | Osorno volcano, chairlift side | -41.104722, -72.496111 | W | the snowy cone, or the view on the lake from the chairlift | 1, 2, 3 | the top; the chairlift is lower |
 | 17 | `cl-ancud-forte` | Fuerte San Antonio, Ancud | -41.8682, -73.8287 | V | the small Spanish fort over the bay | 1 | point of the town: the fort is about 700 m north-west |
