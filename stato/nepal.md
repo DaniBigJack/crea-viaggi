@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/nepal`. Work of 29 December 2026.
 
-**State, 29 December 2026. Trip B is written: `np-valle-a-piedi`, "La valle di Kathmandu a piedi", 8 days, October to April, nobody drives, about 53 euros a day each for two. Trip A is written: `np-colline-e-lago`, "Nepal, colline e un lago", 12 days, October to March, nobody drives, about 50 euros a day each.** Decision of the lead chat: first B, then A. Trip B alone is commit 3866c58.
+**State, 29 December 2026. Trip B is written: `np-valle-a-piedi`, "La valle di Kathmandu a piedi", 8 days, October to April, nobody drives, about 53 euros a day each for two. Trip A is written: `np-colline-e-lago`, "Nepal, colline e un lago", 12 days, October to March, nobody drives, about 50 euros a day each.** Decision of the lead chat: first B, then A. Both online since 29 December 2026.
 
 ## Trip B, what was decided while writing
 

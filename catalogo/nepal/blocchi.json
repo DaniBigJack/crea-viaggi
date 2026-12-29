@@ -283,7 +283,7 @@
    "car_free": true,
    "art": "npborgo",
    "cost_note": "Il paese e i suoi templi sono gratis.",
-   "warning": "Molte case sono vecchie e segnate dai terremoti: si guardano da fuori.",
+   "warning": "Molte case sono vecchie e segnate dai terremoti: si guardano da fuori. La foto mostra un villaggio sulla collina di fronte, visto da Dhulikhel: del borgo vecchio non ne abbiamo una libera.",
    "photo": "dhulikhel",
    "chapter": "dhulikhel",
    "level": "researched",
@@ -526,7 +526,7 @@
     "hours": 2
    },
    "cost_note": "Gratis.",
-   "warning": "La strada è asfaltata: si cammina sul bordo, qualche auto passa. Vicino c'è un campo militare: non si fotografa. La Farnesina chiede guide autorizzate per le escursioni in montagna: qui si resta sulla strada.",
+   "warning": "La strada è asfaltata: si cammina sul bordo, qualche auto passa. Vicino c'è un campo militare: non si fotografa. La Farnesina chiede guide autorizzate per le escursioni in montagna: qui si resta sulla strada. La foto mostra una strada nel bosco vicino a Nagarkot, forse non proprio questa.",
    "photo": "torre-nagarkot",
    "chapter": "torre-nagarkot",
    "level": "researched",
@@ -917,7 +917,7 @@
     "hours": 3
    },
    "cost_note": "Guida 30 dollari al giorno, il prezzo più alto letto, diviso per due. Da soli si paga tutto. Il pranzo a Ramkot non è contato.",
-   "warning": "La Farnesina chiede guide autorizzate per le escursioni nelle zone di montagna: qui la guida è contata, e si prende da un'agenzia autorizzata o tramite l'albergo. Lungo la strada non c'è ombra e non si trova da mangiare: acqua, cappello e crema. A Ramkot c'è un solo piccolo ristorante.",
+   "warning": "La Farnesina chiede guide autorizzate per le escursioni nelle zone di montagna: qui la guida è contata, e si prende da un'agenzia autorizzata o tramite l'albergo. Lungo la strada non c'è ombra e non si trova da mangiare: acqua, cappello e crema. A Ramkot c'è un solo piccolo ristorante. La foto è l'alba vista da Bandipur, dove si parte, non il villaggio.",
    "photo": "ramkot",
    "chapter": "ramkot",
    "level": "researched",
