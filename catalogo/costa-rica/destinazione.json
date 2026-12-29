@@ -90,7 +90,7 @@
         -84.2089
       ],
       "before_min": null,
-      "to_town": "La fermata degli autobus per San José è a meno di cinque minuti a piedi: con poco traffico il viaggio dura meno di mezz'ora. I taxi ufficiali sono arancioni, con la scritta \"Taxi Aeropuerto\".",
+      "to_town": "La fermata degli autobus per il centro è a meno di cinque minuti a piedi: con poco traffico il viaggio dura meno di mezz'ora. I taxi ufficiali sono arancioni, con la scritta \"Taxi Aeropuerto\".",
       "sleep": {
         "area": "Alajuela",
         "why": "È la città più vicina all'aeroporto, a 2-3 km dal centro: ci si arriva prima e spendendo meno che a San José. Comoda per la prima o l'ultima notte.",
@@ -120,6 +120,11 @@
     "car_big": {"eur": [97, 132], "sources": ["https://www.costaricavibes.com/costa-rica-car-rental/", "https://toorizta.com/renting-a-car-in-costa-rica"], "checked_at": "2026-12-24"},
     "fuel": {"eur": 1.64, "sources": ["https://www.diarioextra.com/noticia/recope-preve-una-rebaja-en-casi-todos-los-combustibles-para-enero/"], "checked_at": "2026-12-24"},
     "food": {"eur": 35, "sources": ["https://www.twoweeksincostarica.com/cost-traveling-costa-rica/", "https://costarica-spirit.com/blog/costa-rica-2026-pricing-update/"], "checked_at": "2026-12-24"},
+    "local": {
+      "eur": 2,
+      "sources": ["https://en.wikivoyage.org/wiki/Manuel_Antonio", "https://en.wikivoyage.org/wiki/Alajuela"],
+      "checked_at": "2026-12-29"
+    },
     "bed": {"eur": [58, 82], "sources": ["https://www.twoweeksincostarica.com/cost-traveling-costa-rica/", "https://costa-rica-guide.com/practical/budget/lodging-tour-transp-costs/"], "checked_at": "2026-12-24"}
   },
   "bases": [
@@ -139,6 +144,21 @@
         "search": "Barrio Escalante, San José, Costa Rica",
         "sources": ["https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)", "https://en.wikivoyage.org/wiki/Alajuela", "https://www.visitcostarica.com/plan-your-trip/when-to-visit"],
         "checked_at": "2026-12-24"
+      }
+    },
+    {
+      "id": "alajuela",
+      "name": "Alajuela",
+      "ll": [10.0167, -84.2167],
+      "sleep": {
+        "area": "In centro, o in un albergo con la navetta per l'aeroporto",
+        "why": "L'aeroporto è a 2-3 km dal centro: ci si arriva prima e spendendo meno che a San José. È comoda per la prima e l'ultima notte. Alcuni alberghi portano gli ospiti all'aeroporto senza farli pagare: si chiede quando si prenota.",
+        "avoid": "Le strade buie e isolate dopo il tramonto: la sera si torna in taxi.",
+        "parking": null,
+        "busy": [1, 2, 3, 4, 12],
+        "search": "Alajuela, Costa Rica",
+        "sources": ["https://en.wikivoyage.org/wiki/Alajuela", "https://www.visitcostarica.com/plan-your-trip/when-to-visit", "https://www.viaggiaresicuri.it/"],
+        "checked_at": "2026-12-29"
       }
     },
     {

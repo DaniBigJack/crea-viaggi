@@ -178,3 +178,27 @@ With 1, 2, 3 and 4 the three trips can be written.
 2. `cr-santa-elena`: a guide of the tourist board (PDF, 2023) says 7-15. It could give the missing `open`.
 3. Embassy: viaggiaresicuri.it has +506 2224 6467, our catalogue +506 2224 6574 (from the site of the embassy). To check: not changed.
 4. A mistake of this chat: two pages of Wikivoyage were read through `/w/`, an address its robots.txt closes. The copies were deleted and the pages read again at the open address.
+
+## Trips without a car, part 2: what was written (29 December 2026)
+
+Decision of the lead chat: B, then A, then D. Not C.
+
+**B is written: `cr-fortuna-senza-auto`, "La Fortuna senza guidare", 5 days, December to April, about 115 euros a day each for two in high season.**
+
+- Days: Alajuela; shuttle to La Fortuna, free afternoon; bridges of Místico, park of Arenal and the warm river with one taxi; waterfall and shuttle back; flight.
+- **New base `alajuela`**, with the bed price of the whole destination. `tempi.json` was made again: the old numbers move by 2 minutes or km at most.
+- **`prices.local` is 2 euros a day**: two bus rides at 390 colones (Wikivoyage, Manuel Antonio). Checked: the cost shown for the three trips by car does not change (155, 145/120, 165 before and after).
+- Taxis are rides with their own price, all on pages: airport-Alajuela about 5 $ (Wikivoyage), waterfall about 10 $ (its own site), west side of the volcano about 15 $ (Rough Guides). Not counted, and said in the app: the waits, and the short rides between bridges, park and river.
+- Shuttle counted at 60 $, the highest price read (30 $ on Wikivoyage, 50-60 on Rough Guides). No hour is written for it: pages give only the way there. The bus of 12:45 is the plan B for the way back.
+- The river moved to the day of the volcano, on the way home: so it is by day, and no taxi price is missing.
+- To check: the opening hour of the waterfall (said in the app), the hours of the buses (leaflets of 2023), whether the shuttle stops in Alajuela.
+- `to_town` of the airport now says "gli autobus per il centro" and not "per San José": otherwise the app sent to San José also who sleeps in Alajuela.
+- Two questions added to the quiz (Místico, Tabacón): a trip needs five.
+- Looked at on screen at 390, 320 and 1440, every day and the map: no errors, nothing wider than the screen. The online map was not tested (closed here).
+
+Measured with the trip in the catalogue: 64 answers helped, 40 now have three trips, 5 no longer empty (716 with fewer than three become 676, 25 with none become 20).
+
+**Two checks fail, and both are about the tests, not the trip. They belong to the app chat, not touched:**
+
+1. `prova-voli.js`, "se il catalogo non dice dove, vale la base più vicina": it expects `san-jose` by name. The nearest base is now `alajuela`, and the app chooses it.
+2. `prova-componi.js`, "dall'aeroporto alla città": for a trip without a car that sleeps beside the airport it wants the words "come andare in albergo". Here the ride is already in the trip as a link, so the app rightly does not say them. It is the first trip of this kind.

@@ -545,6 +545,147 @@
           "stops": []
         }
       ]
+    },
+    {
+      "id": "cr-fortuna-senza-auto",
+      "name": "La Fortuna senza guidare",
+      "text": "Cinque giorni ai piedi del vulcano Arenal, senza guidare mai: un pulmino porta fino in paese, poi si gira in taxi. Un fiume di acqua calda, i ponti tra le cime degli alberi, la lava nera e una cascata. La Fortuna è la parte piovosa del paese: febbraio, marzo e aprile sono i mesi più asciutti. Dall'Italia il volo è molto lungo per così pochi giorni: va bene per chi ha solo questi.",
+      "photo": "cascata-fortuna",
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "difficulty": 3,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "SJO",
+      "budget_day_eur": null,
+      "budget_note": "Letti e cibo sono medie di guide per tutto il paese. Per il pulmino è contato il prezzo più alto letto. Mancano le attese del taxi e le terme a pagamento.",
+      "climate": {
+        "base": "alajuela",
+        "tmax_c": [
+          27.8,
+          28.6,
+          29.6,
+          29.7,
+          28.4,
+          27.6,
+          27.7,
+          28.7,
+          27.3,
+          27.1,
+          27.2,
+          27.5
+        ],
+        "tmin_c": [
+          17.5,
+          17.6,
+          17.8,
+          18.3,
+          18.4,
+          18.2,
+          18.4,
+          18.1,
+          17.7,
+          17.6,
+          17.8,
+          17.7
+        ],
+        "years": "1956–2003",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Alajuela"
+        ],
+        "checked_at": "2026-12-29"
+      },
+      "days": [
+        {
+          "title": "Arrivo ad Alajuela",
+          "art": "carreta",
+          "base": "alajuela",
+          "kind": "arrival",
+          "plan_b": "I voli arrivano spesso nel pomeriggio o la sera: si va dritti in albergo in taxi, a pochi minuti, e si dorme. Il viaggio comincia la mattina dopo.",
+          "stops": [
+            {
+              "link": "cr-taxi-alajuela",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "In pulmino verso il vulcano",
+          "art": "arenal",
+          "base": "la-fortuna",
+          "kind": "transfer",
+          "plan_b": "Il pomeriggio è libero, dopo il volo e la strada: si fa un giro in paese e si prenota il taxi per il giorno dopo. Con la corsa del primo pomeriggio si arriva con il buio, e si va dritti in albergo.",
+          "stops": [
+            {
+              "link": "cr-navetta-fortuna"
+            }
+          ]
+        },
+        {
+          "title": "I ponti, la lava e il fiume caldo",
+          "art": "ponti",
+          "base": "la-fortuna",
+          "plan_b": "Se il cono è coperto si cammina lo stesso: la lava è in basso. Se ha piovuto molto il fiume è pericoloso: si va in una delle terme lungo la strada, o si torna in paese.",
+          "stops": [
+            {
+              "link": "cr-taxi-vulcano",
+              "at": "06:50"
+            },
+            {
+              "block": "cr-mistico",
+              "at": "07:30"
+            },
+            {
+              "block": "cr-arenal",
+              "at": "10:30"
+            },
+            {
+              "block": "cr-terme",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "Cinquecento gradini, poi il ritorno",
+          "art": "cascata",
+          "base": "alajuela",
+          "kind": "transfer",
+          "plan_b": "Se il pulmino non ha posto c'è l'autobus diretto delle 12:45: arriva a San José dopo 4 ore, e da lì si va ad Alajuela in taxi. L'orario è del 2023: si ricontrolla al terminal il giorno prima.",
+          "stops": [
+            {
+              "link": "cr-taxi-cascata",
+              "at": "08:10"
+            },
+            {
+              "block": "cr-cascata-fortuna",
+              "at": "08:30"
+            },
+            {
+              "link": "cr-navetta-fortuna",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Volo",
+          "art": "carreta",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "L'aeroporto è a pochi minuti. Con un volo la sera si lasciano le valigie in albergo e si fa un giro nel centro di Alajuela, di giorno.",
+          "stops": [
+            {
+              "link": "cr-taxi-alajuela",
+              "at": "10:00",
+              "back": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

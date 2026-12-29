@@ -145,6 +145,28 @@
       "block": "cr-mistico"
     },
     {
+      "q": "Quanti ponti si attraversano lungo il sentiero di Místico?",
+      "o": [
+        "3",
+        "16",
+        "100"
+      ],
+      "a": 1,
+      "x": "Sei sono sospesi: gli altri stanno fermi.",
+      "block": "cr-mistico"
+    },
+    {
+      "q": "Quanto è calda l'acqua del fiume al Tabacón?",
+      "o": [
+        "Circa 10 gradi",
+        "Circa 90 gradi",
+        "Circa 37 gradi"
+      ],
+      "a": 2,
+      "x": "Come un bagno caldo: la scalda il vulcano.",
+      "block": "cr-terme"
+    },
+    {
       "q": "Che cosa cresce sul pelo del bradipo?",
       "o": [
         "Fiori",
