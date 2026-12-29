@@ -80,7 +80,7 @@
         },
         {
           "title": "Llanquihue, un giorno di riserva",
-          "art": "cllago",
+          "art": "cllagopioggia",
           "base": "puerto-varas",
           "plan_b": "È il giorno di riserva per la gita al vulcano. Con la pioggia ci si ferma a Puerto Varas: un caffè sul lago, il mercato, e la valigia per l'isola.",
           "stops": [
@@ -170,7 +170,7 @@
         },
         {
           "title": "Di nuovo sulla terraferma",
-          "art": "cltraghetto",
+          "art": "cltraghettopioggia",
           "base": "puerto-montt",
           "kind": "transfer",
           "plan_b": "Se il traghetto è fermo si resta un'altra notte a Castro e si parte domani: il giorno dopo è vuoto apposta. Si parte la mattina, all'ora chiesta al terminal il giorno prima.",

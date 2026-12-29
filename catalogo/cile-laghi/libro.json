@@ -1,0 +1,176 @@
+{
+  "format": 2,
+  "style": "no",
+  "cover": [
+    "Il libro delle storie",
+    "Vulcani, traghetti e chiese senza chiodi: un capitolo per ogni luogo dei laghi e di Chiloé."
+  ],
+  "animal": {
+    "k": "volpe",
+    "testo": "Sul retro del libro, la volpe: nel parco nazionale di Chiloé vive la volpe di Darwin, che incontrarla è un colpo di fortuna."
+  },
+  "plates": {
+    "puerto-varas-lago": [
+      "cllago",
+      0
+    ],
+    "puerto-varas-chiesa": [
+      "clchiesa",
+      0
+    ],
+    "frutillar-museo": [
+      "clcase",
+      0
+    ],
+    "frutillar-lungolago": [
+      "clfrutillar",
+      1
+    ],
+    "llanquihue": [
+      "cllagopioggia",
+      0
+    ],
+    "gita-vulcano": [
+      "clcascata",
+      0
+    ],
+    "petrohue-cascate": [
+      "clcascata",
+      1
+    ],
+    "laguna-verde": [
+      "cllaguna",
+      0
+    ],
+    "battello-peulla": [
+      "clbattello",
+      0
+    ],
+    "ancud": [
+      "clbaia",
+      0
+    ],
+    "castro-chiesa": [
+      "clcastro",
+      0
+    ],
+    "castro-palafitte": [
+      "clpalafitte",
+      0
+    ],
+    "castro-treni": [
+      "cltreno",
+      0
+    ],
+    "dalcahue": [
+      "cldalcahue",
+      0
+    ],
+    "achao": [
+      "clachao",
+      0
+    ],
+    "angelmo": [
+      "clporto",
+      0
+    ]
+  },
+  "chapters": {
+    "puerto-varas-lago": {
+      "t": "Il molo da cui nacque una città",
+      "s": "I primi coloni tedeschi arrivarono alla fine del 1852. Non c'erano strade: si viaggiava in barca, e intorno al molo crebbe Puerto Varas. Il molo di legno non c'è più, quello di oggi è degli anni Settanta, ma dal fondo si vedono sempre gli stessi due vulcani.",
+      "f": "La città prende il nome da Antonio Varas, un ministro di quel tempo.",
+      "checked": true
+    },
+    "puerto-varas-chiesa": {
+      "t": "Una chiesa con la nostalgia",
+      "s": "Nel 1915 cominciarono a costruirla sulla collina, guardando i disegni di una chiesa della Foresta Nera. Tre anni dopo era finita. Chi aveva attraversato un oceano poteva alzare gli occhi e vedere un pezzo di casa.",
+      "f": "I tetti rossi si riconoscono da quasi ogni strada.",
+      "checked": true
+    },
+    "frutillar-museo": {
+      "t": "Il paese delle fragoline",
+      "s": "Frutillar viene da «frutilla», la fragola cilena, che cresceva qui da sola. Nel 1856 arrivarono le prime famiglie tedesche: tagliarono il bosco, piantarono giardini e costruirono case di legno con il tetto a punta. Nel museo c'è la loro vita di ogni giorno.",
+      "f": "La fragola cilena può essere bianca.",
+      "checked": true
+    },
+    "frutillar-lungolago": {
+      "t": "Un teatro venuto da un incendio",
+      "s": "Nel 1996 bruciò l'albergo dove si suonava ogni estate. Così si decise di costruire un teatro vero, proprio sulla riva. Ci vollero dodici anni. Oggi ha una sala per più di mille persone e un vulcano come vicino di casa.",
+      "f": "Dal 2017 Frutillar è una città creativa della musica per l'Unesco.",
+      "checked": true
+    },
+    "llanquihue": {
+      "t": "Dove il lago diventa fiume",
+      "s": "Tutta l'acqua di questo lago enorme ha una sola idea: andare al mare. Esce da qui, da Llanquihue, e prende il nome di Maullín. Intorno, la gente fa salumi e formaggi con le ricette arrivate dalla Germania.",
+      "f": "Un lago grande come il Llanquihue misura circa 870 chilometri quadrati.",
+      "checked": true
+    },
+    "gita-vulcano": {
+      "t": "Il vulcano che Darwin vide di notte",
+      "s": "Nel gennaio del 1835 Charles Darwin era vicino ad Ancud e vide l'Osorno in eruzione. Lo scrisse nel suo diario. Il vulcano ha eruttato undici volte tra il 1575 e il 1869, poi si è addormentato. La neve sulla cima lo fa sembrare un disegno.",
+      "f": "È alto 2.652 metri.",
+      "checked": true
+    },
+    "petrohue-cascate": {
+      "t": "L'acqua contro la lava",
+      "s": "La lava dell'Osorno scese fino al lago e lasciò rocce nere e dure. Il fiume non si è fermato: ci passa in mezzo, stretto e veloce, e fa le cascate. Quando piove molto l'acqua cresce e il rumore anche.",
+      "f": "Il parco è del 1926: è il più antico del Cile.",
+      "checked": true
+    },
+    "laguna-verde": {
+      "t": "Uno specchio verde nel bosco",
+      "s": "È piccola e quieta, chiusa tra gli alberi vicino a Ensenada. Il verde cambia con la luce e con le nuvole. Molti passano dritti verso le cascate: chi si ferma sente solo gli uccelli e le gocce.",
+      "f": "È lungo la strada, prima dell'ingresso del parco.",
+      "checked": true
+    },
+    "battello-peulla": {
+      "t": "Il lago chiuso da un vulcano",
+      "s": "Diecimila anni fa qui c'era un ghiacciaio. Poi la lava dei vulcani Osorno e Calbuco chiuse la valle, l'acqua salì e nacque il lago. I coloni tedeschi lo chiamavano Smeraldo. Per arrivare a Peulla non c'è una strada: c'è solo il battello.",
+      "f": "Nel punto più profondo misura 337 metri.",
+      "checked": true
+    },
+    "ancud": {
+      "t": "L'ultima bandiera",
+      "s": "Il Cile era già indipendente, ma sull'isola comandavano ancora gli spagnoli. Resistettero fino al 1826: da questo forte scese l'ultima loro bandiera in Cile. Restano i muri, i cannoni e il vento della baia.",
+      "f": "La città nacque come fortezza, intorno al 1768.",
+      "checked": true
+    },
+    "castro-chiesa": {
+      "t": "Due colori contro il grigio",
+      "s": "In un'isola dove piove spesso qualcuno ha scelto il giallo e il viola. Fuori la chiesa sembra un gioco, dentro è un bosco di colonne. Le torri sono alte 42 metri: a Castro si alza lo sguardo e ci si ritrova.",
+      "f": "È una delle sedici chiese di Chiloé patrimonio dell'Unesco.",
+      "checked": true
+    },
+    "castro-palafitte": {
+      "t": "Case con due porte",
+      "s": "Davanti la porta sulla strada, dietro la terrazza sul mare: i pescatori scendevano dalla cucina alla barca. Un tempo ce n'erano molte di più. Il maremoto del 1960 ne portò via un quartiere intero.",
+      "f": "I pali si vedono tutti solo con la bassa marea.",
+      "checked": true
+    },
+    "castro-treni": {
+      "t": "Il treno che non partì più",
+      "s": "Dal 1912 un piccolo treno univa Castro e Ancud. Nel maggio del 1960 la terra tremò, il mare salì e i binari sparirono. La locomotiva è rimasta qui, vicino al porto, come se aspettasse il fischio.",
+      "f": "La piazzetta sta dove c'era la stazione.",
+      "checked": true
+    },
+    "dalcahue": {
+      "t": "Nove archi e molte pentole",
+      "s": "La domenica arrivano dalle isole gli artigiani, con maglioni, cesti e legni intagliati. Nelle cucine sul canale il vapore appanna i vetri. In pentola c'è il curanto: una volta si cuoceva in una buca, sotto grandi foglie e pietre calde.",
+      "f": "Il curanto si prepara qui da circa undicimila anni.",
+      "checked": true
+    },
+    "achao": {
+      "t": "Una barca capovolta",
+      "s": "I gesuiti volevano chiese, gli uomini dell'isola sapevano fare barche. Così le chiese di Chiloé hanno la volta che sembra una carena girata. Questa è la più antica di tutte: i pezzi si tengono con incastri e pioli di legno.",
+      "f": "In queste isole i missionari passavano una volta l'anno, in barca.",
+      "checked": true
+    },
+    "angelmo": {
+      "t": "Il porto che profuma di zuppa",
+      "s": "Qui le barche arrivano piene e ripartono leggere. Accanto al mercato si cucina quello che è appena sceso dal molo. Fuori ci sono file di bancarelle con lana, cuoio e rame: è l'ultimo giro prima di tornare a casa.",
+      "f": "Puerto Montt è il punto dove molti cominciano il viaggio verso la Patagonia.",
+      "checked": true
+    }
+  }
+}

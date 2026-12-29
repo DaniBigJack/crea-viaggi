@@ -275,7 +275,6 @@
         "08:20",
         "08:20"
       ],
-      "car_free": true,
       "pickup": true,
       "guide": true,
       "book_days_before": 1,
@@ -424,7 +423,6 @@
         "07:30",
         "07:30"
       ],
-      "car_free": true,
       "pickup": true,
       "book_days_before": 1,
       "cost_note": "51.000 pesos con l'autobus da Puerto Varas (dicembre 2026), minimo 2 persone. Dal 7 settembre al 13 aprile si aggiunge l'ingresso al parco, 7.800 pesos.",
