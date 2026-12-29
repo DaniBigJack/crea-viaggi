@@ -33,7 +33,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Vilnius, Riga e Tallinn | `baltici` | 25 | 12 | 5 (5) |
 | Vietnam del Nord | `vietnam-nord` | 16 | 15 | 2 (2) |
 | Laghi del Cile e Chiloé | `cile-laghi` | 17 | 5 | 2 (2) |
-| Nepal | `nepal` | 17 | 2 | 1 (1) |
+| Nepal | `nepal` | 23 | 2 | 2 (2) |
 
 (To count again: `blocchi.json`, `bozze.json`, `percorsi.json` of each folder.)
 
@@ -74,7 +74,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 **Chile, the lakes and Chiloé, two trips without a car, online since 29 December 2026, with Daniele's yes.** 13 days (about 60 euros a day) and 8 days (about 70), April, May and July to October. Answers with fewer than three trips and with none: 282 and 13 to 229 and 11; without a car 950 and 35 to 749 and 27. Details in `stato/cile-laghi.md`. **Being written: Nepal** (branch `claude/nepal`), cheap, with real walks, without a car, for November to March. **After it: Peru**, two trips without a car of about 12 and 14 days, April to October: with invented trips the answers under three go from 229 to 201, without a car from 749 to 594 (an estimate, climate not yet read; Kyrgyzstan of 8 and 12 days: 217 and 697). With Chile who asks for walks sees one in 84.7% of the cases (85.4% before), and with Daniele's yes the limit in `prova-voglie` went from 85% to 84%: to bring back to 85%.
 
-**Nepal, the Kathmandu valley in 8 days without a car, 29 December 2026, ready on `claude/nepal`, not online yet.** October to April, about 53 euros a day, three real walks. Trips with walks among the first three when people ask for them: 84.7% to 86.6%; without a car, answers with fewer than three trips 749 to 747 and with none 27. The 12 days with Bandipur and Pokhara wait for a page that shows the Prithvi highway open. Details in `stato/nepal.md`.
+**Nepal, the Kathmandu valley in 8 days without a car, 29 December 2026, ready on `claude/nepal`, not online yet.** October to April, about 53 euros a day, three real walks. Trips with walks among the first three when people ask for them: 84.7% to 86.6%; without a car, answers with fewer than three trips 749 to 747 and with none 27. The second trip is written too: 12 days with Bandipur and Pokhara, October to March, about 50 euros a day, four walks; the Prithvi highway was fully reopened on 13 October 2026 (The Kathmandu Post) and must be checked before each season. Details in `stato/nepal.md`.
 
 **Northern Vietnam, two trips without a car, online since 29 December 2026, with Daniele's yes.** Hanoi and Ninh Binh in 7 days (about 55 euros a day), Hanoi, Cat Ba and Ninh Binh in 10 (about 50), October to May. Answers with fewer than three trips and with none: 320 and 14 to 282 and 13; without a car 1,144 and 37 to 950 and 35. Details in `stato/vietnam-nord.md`.
 

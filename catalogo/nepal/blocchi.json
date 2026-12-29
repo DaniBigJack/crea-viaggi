@@ -831,6 +831,291 @@
     "https://en.wikivoyage.org/wiki/Bhaktapur"
    ],
    "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-bandipur",
+   "destination": "nepal",
+   "base": "bandipur",
+   "name": "Bandipur, la via senza auto sulla cresta",
+   "category": "paese",
+   "ll": [
+    27.9333,
+    84.4167
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Un paese stretto su una cresta, a mille metri. La strada principale è di pietra, le auto restano fuori, e ai balconi di legno ci sono fiori. Lo costruirono nel Settecento i mercanti fuggiti da Bhaktapur, e gli somiglia. Dalla spianata di Tundikhel, tra i pini, si guarda la valle; con il cielo limpido, soprattutto all'alba, dietro ci sono le montagne bianche.",
+   "open": "light",
+   "car_free": true,
+   "art": "npborgo",
+   "cost_note": "Il paese è gratis.",
+   "warning": "Le montagne non sono una promessa: spesso c'è foschia. Il venerdì e il sabato sera arrivano molti turisti nepalesi, ed è meno silenzioso.",
+   "photo": "bandipur",
+   "chapter": "bandipur",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bandipur/bandipur.html",
+    "https://en.wikivoyage.org/wiki/Bandipur_(Nepal)",
+    "https://en.wikipedia.org/wiki/Bandipur",
+    "https://www.roughguides.com/nepal/the-western-hills/",
+    "https://www.routard.com/fr/guide/asie/nepal/region-de-pokhara/bandipur"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-ramkot",
+   "destination": "nepal",
+   "base": "bandipur",
+   "name": "A piedi da Bandipur a Ramkot",
+   "category": "cammino",
+   "ll": [
+    27.9333,
+    84.4167
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 5,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": 14.0,
+   "optional": false,
+   "weather": true,
+   "text": "Sei chilometri all'andata e sei al ritorno, quasi in piano, per arrivare in un villaggio di ottanta famiglie magar. È una strada sterrata tranquilla; l'ultima mezz'ora c'è anche un sentiero più alto, nel verde. A Ramkot si gira piano tra le case e si cerca l'ultima casa rotonda. La gente fa le sue cose, e nessuno ha fretta.",
+   "open": [
+    "07:30",
+    "11:00"
+   ],
+   "car_free": true,
+   "art": "npsentiero",
+   "walk": {
+    "km": 12,
+    "up_m": null,
+    "hours": 3
+   },
+   "cost_note": "Guida 30 dollari al giorno, il prezzo più alto letto, diviso per due. Da soli si paga tutto. Il pranzo a Ramkot non è contato.",
+   "warning": "La Farnesina chiede guide autorizzate per le escursioni nelle zone di montagna: qui la guida è contata, e si prende da un'agenzia autorizzata o tramite l'albergo. Lungo la strada non c'è ombra e non si trova da mangiare: acqua, cappello e crema. A Ramkot c'è un solo piccolo ristorante.",
+   "photo": "ramkot",
+   "chapter": "ramkot",
+   "level": "researched",
+   "sources": [
+    "https://travellingmandala.com/bandipur-to-ramkot-hike/",
+    "https://travellingmandala.com/travel-guide-ramkot-nepal/",
+    "https://www.roughguides.com/nepal/the-western-hills/",
+    "https://www.roughguides.com/nepal/itineraries/",
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/NPL.pdf"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-lago-phewa",
+   "destination": "nepal",
+   "base": "pokhara",
+   "name": "Il lago Phewa alla sera",
+   "category": "lago",
+   "ll": [
+    28.2142,
+    83.9472
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Barche di legno colorate tirate a riva, colline scure intorno e l'acqua che cambia colore. La passeggiata segue il lago, piena di caffè; più si va verso nord, più è tranquilla. Una leggenda dice che sotto c'è una città: i suoi abitanti cacciarono una mendicante, e la mendicante era una dea.",
+   "open": "sunset",
+   "car_free": true,
+   "art": "nplago",
+   "cost_note": "Gratis.",
+   "warning": "Nel lago Phewa è meglio non nuotare: ci sono correnti e rifiuti.",
+   "photo": "lago-phewa",
+   "chapter": "lago-phewa",
+   "level": "researched",
+   "sources": [
+    "https://www.roughguides.com/nepal/the-western-hills/",
+    "https://en.wikipedia.org/wiki/Phewa_Lake",
+    "https://en.wikivoyage.org/wiki/Pokhara",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/lakeside-pokhara-guide.html"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-stupa-pace",
+   "destination": "nepal",
+   "base": "pokhara",
+   "name": "In barca e a piedi alla Pagoda della Pace",
+   "category": "escursione",
+   "ll": [
+    28.20126,
+    83.94498
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 4,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 7.5,
+   "optional": false,
+   "weather": true,
+   "text": "Si attraversa il lago in barca. Dall'altra parte un sentiero sale ripido nel bosco, circa tre quarti d'ora, fino a una grande cupola bianca costruita da monaci giapponesi per ricordare la pace. Sotto ci sono il lago e la città; nelle mattine limpide, davanti, tutta la catena dell'Annapurna. Poi si scende per la stessa strada.",
+   "open": [
+    "07:00",
+    "13:00"
+   ],
+   "car_free": true,
+   "art": "nppace",
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 2
+   },
+   "cost_note": "1.200 rupie a testa la barca, andata e ritorno: il prezzo più alto letto. La pagoda è gratis.",
+   "warning": "Il sentiero nel bosco è ripido, e con il fango scivola. Non c'è luce: si scende prima del buio, e non da soli. Giubbotto salvagente in barca. La Farnesina chiede guide autorizzate per le escursioni in montagna: questa è una salita breve sopra il lago, ma se si vuole una guida la trova l'albergo.",
+   "photo": "stupa-pace",
+   "chapter": "stupa-pace",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/world-peace-pagoda-pokhara-nepal.html",
+    "https://www.roughguides.com/nepal/the-western-hills/",
+    "https://en.wikivoyage.org/wiki/Pokhara",
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-tal-barahi",
+   "destination": "nepal",
+   "base": "pokhara",
+   "name": "Il tempio sull'isola",
+   "category": "tempio",
+   "ll": [
+    28.209,
+    83.9571
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0.8,
+   "optional": false,
+   "weather": false,
+   "text": "Un'isola piccola piena di alberi, con dentro un tempio a pagoda per la dea Barahi. Ci si va in cinque minuti, su una barca larga insieme alle famiglie nepalesi che portano offerte. Si fa il giro e si guarda la riva da lontano. La mattina presto o nel tardo pomeriggio è più tranquillo.",
+   "open": "light",
+   "car_free": true,
+   "art": "nplago",
+   "cost_note": "100 rupie la barca, andata e ritorno, e fino a 30 il giubbotto.",
+   "warning": "Di sabato e nelle feste c'è molta coda. Se i barcaioli dicono che la barca grande è piena, si aspetta: quella privata costa molto di più.",
+   "photo": "tal-barahi",
+   "chapter": "tal-barahi",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/pokhara/taal-barahi-temple.html",
+    "https://en.wikipedia.org/wiki/Tal_Barahi_Temple",
+    "https://www.roughguides.com/nepal/the-western-hills/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-begnas",
+   "destination": "nepal",
+   "base": "pokhara",
+   "name": "Il lago Begnas",
+   "category": "lago",
+   "ll": [
+    28.17025,
+    84.09742
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 4,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 1.3,
+   "optional": true,
+   "weather": true,
+   "text": "Il lago com'era Pokhara trent'anni fa: acqua, barche a remi e tanti uccelli. Si cammina un quarto d'ora oltre la diga e non c'è quasi più nessuno. Dal lato di Majhikuna, in quindici minuti a piedi, si sale a una torre da cui si vedono due laghi. Poi un piatto di pesce in riva, e si torna.",
+   "open": [
+    "08:00",
+    "13:30"
+   ],
+   "car_free": false,
+   "art": "nplago",
+   "alternative": "Una mattina lenta sulla riva del lago Phewa, verso nord, dove ci sono meno negozi.",
+   "cost_note": "Il bus da Pokhara, 100 rupie a corsa, andata e ritorno. La torre costa altre 50 rupie, la barca si tratta.",
+   "warning": "Il bus parte da Prithvi Chowk circa ogni ora e ci mette almeno quaranta minuti. Nel fine settimana è pieno di famiglie.",
+   "photo": "begnas",
+   "chapter": "begnas",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/pokhara/begnas-lake.html",
+    "https://travellingmandala.com/begnas-lake-lekhnath-pokhara/",
+    "https://en.wikivoyage.org/wiki/Pokhara"
+   ],
+   "checked_at": "2026-12-29"
   }
  ]
 }

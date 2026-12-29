@@ -17,10 +17,11 @@
    "https://open.er-api.com/v6/latest/EUR"
   ]
  },
- "text": "Città di mattoni e legno scolpito, cupole bianche con gli occhi dipinti, monasteri in cima alle colline. Si cammina su sentieri facili tra campi a gradoni, senza salire in alta montagna, e si spende poco. D'inverno il cielo è asciutto e di giorno si sta bene. Nessuno guida: bus, taxi e i propri piedi.",
+ "text": "Città di mattoni e legno scolpito, cupole bianche con gli occhi dipinti, monasteri in cima alle colline. Si cammina su sentieri facili tra campi a gradoni, senza salire in alta montagna, e si spende poco. D'inverno il cielo è asciutto e di giorno si sta bene. Nessuno guida: bus, taxi, una barca e i propri piedi.",
  "cover": "namobuddha",
  "categories": {
   "tempio": "Templi e monasteri",
+  "lago": "Laghi",
   "storia": "Piazze dei re",
   "citta": "Vicoli e botteghe",
   "paese": "Paesi",
@@ -51,9 +52,10 @@
    ]
   ],
   [
-   "viste dall'alto",
+   "viste dall'alto e laghi",
    [
-    "panorama"
+    "panorama",
+    "lago"
    ]
   ]
  ],
@@ -86,6 +88,12 @@
    "Nagarkot",
    27.7236,
    85.5247,
+   "c"
+  ],
+  [
+   "Bandipur",
+   27.933,
+   84.417,
    "c"
   ],
   [
@@ -249,6 +257,58 @@
      "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/guide-to-dattatreya-square.html",
      "https://en.wikivoyage.org/wiki/Bhaktapur",
      "https://www.routard.com/fr/guide/asie/nepal/vallee-de-kathmandu/bhaktapur"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  },
+  {
+   "id": "bandipur",
+   "name": "Bandipur",
+   "ll": [
+    27.9333,
+    84.4167
+   ],
+   "sleep": {
+    "area": "Nella via vecchia o in un vicolo accanto",
+    "why": "Le case dei mercanti sono diventate piccoli alberghi e case di famiglia: nella via vecchia non passano né auto né moto, e si va a piedi dappertutto.",
+    "avoid": "Il venerdì e il sabato, più affollati, e le camere «eleganti» prese senza vederle: qui i prezzi vanno da 6 a oltre 100 dollari, e non sempre c'è un perché.",
+    "parking": null,
+    "busy": [
+     4,
+     10,
+     11
+    ],
+    "search": "Bandipur",
+    "sources": [
+     "https://www.thelongestwayhome.com/travel-guides/nepal/bandipur/bandipur.html",
+     "https://en.wikivoyage.org/wiki/Bandipur_(Nepal)",
+     "https://en.wikipedia.org/wiki/Bandipur"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  },
+  {
+   "id": "pokhara",
+   "name": "Pokhara",
+   "ll": [
+    28.2068,
+    83.9624
+   ],
+   "sleep": {
+    "area": "Lakeside, verso il lato nord",
+    "why": "Il lago, le barche e i caffè sono a piedi, e il lato nord è più calmo. Più ci si allontana dall'acqua, meno costa.",
+    "avoid": "La strada principale nei giorni della festa di fine anno, dal 28 dicembre al primo gennaio: musica, bancarelle e molta folla.",
+    "parking": null,
+    "busy": [
+     10,
+     11,
+     12
+    ],
+    "search": "Lakeside, Pokhara",
+    "sources": [
+     "https://www.thelongestwayhome.com/travel-guides/nepal/lakeside-pokhara-guide.html",
+     "https://en.wikivoyage.org/wiki/Pokhara",
+     "https://www.roughguides.com/nepal/the-western-hills/"
     ],
     "checked_at": "2026-12-29"
    }
@@ -468,6 +528,17 @@
     2
    ],
    "text": "Nel cuore dell'inverno l'aria di Kathmandu, Patan e Bhaktapur può essere molto inquinata per giorni: a fine dicembre 2026 le polveri erano più di venti volte oltre il limite consigliato. Nei giorni peggiori si porta la mascherina FFP2 e non si fanno sforzi in città. Chi ha asma o problemi di cuore sceglie ottobre, novembre o la primavera."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "text": "Verso Bandipur e Pokhara c'è una strada sola, la Prithvi Highway. Tra agosto e ottobre 2026 il fiume l'ha rotta in più punti: è stata riaperta del tutto il 13 ottobre, ma i lavori continuano. Prima di prenotare quella parte si controlla che sia aperta, e non si prende il volo per casa il giorno dopo il bus."
   },
   {
    "months": [

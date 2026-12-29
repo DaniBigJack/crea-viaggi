@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/nepal`. Work of 29 December 2026.
 
-**State, 29 December 2026. Trip B is written: `np-valle-a-piedi`, "La valle di Kathmandu a piedi", 8 days, October to April, nobody drives, about 53 euros a day each for two. Trip A (12 days, Bandipur and Pokhara) waits for a page that shows the Prithvi highway open.** Decision of the lead chat: first B, then A.
+**State, 29 December 2026. Trip B is written: `np-valle-a-piedi`, "La valle di Kathmandu a piedi", 8 days, October to April, nobody drives, about 53 euros a day each for two. Trip A is written: `np-colline-e-lago`, "Nepal, colline e un lago", 12 days, October to March, nobody drives, about 50 euros a day each.** Decision of the lead chat: first B, then A. Trip B alone is commit 3866c58.
 
 ## Trip B, what was decided while writing
 
@@ -15,12 +15,18 @@ Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`
 - Dashain and Tihar 2027: no page with sure dates could be read, so they are in `good_to_know`, not in `periods`.
 - Measured with trip B in the catalogue: walks among the first three trips 86.6% of the times (84.7% before).
 - `before_min` of KTM is empty: no page found.
-- The box of `mappa.js` holds only the valley. Trip A needs a wider one (longitude from 83.6).
+- The box of `mappa.js` now goes from Pokhara to the valley (82.9-87.1, 26.3-29.2). With a much bigger one the trip in the valley becomes too small on the phone.
 - To read again: opening hours of the Patan Museum (from a guide of 2023); cost of the stop at Changu Narayan with the luggage; Dhulikhel-Nagarkot (only "from" prices); ticket of Swayambhu, which should go up.
 
-## Trip A: the road, what the pages say
+## Trip A, what was decided while writing
 
-- The Kathmandu Post, 9 October 2026: Prithvi highway completely stopped by a subsidence near Gajuri. 29 December 2026: the Tribhuvan highway is the other way in "whenever the Prithvi and BP highways are blocked". 2 December 2026: a school bus from Kathmandu was in Bandipur. **None of them says that the Prithvi highway is open now.**
+- **The road: the condition of the lead chat is met.** The Kathmandu Post, 14 October 2026: the damaged section of the Prithvi highway at Galaundi, near Gajuri, "was fully reopened on Tuesday morning" (13 October). 12 October: two-way traffic since the 11th, and the river has weakened the road. The Longest Way Home, 30 September 2026: open, count 2-3 hours more. 29 December 2026: the Tribhuvan highway is the other way in "whenever the Prithvi and BP highways are blocked". **No page of November or December says in so many words that it is open**: the app says to ask before booking and the day before leaving, and gives a plan B in the valley.
+- The return is in two stages, with a second night in Bandipur, and not in one day as in part 1: Pokhara-Kathmandu takes 8-12 hours by bus, over the limit of 8 hours of travel a day. The free day before the flight stays.
+- 6 new ready blocks: Bandipur, the walk to Ramkot (12 km, 3 h, almost flat), Lake Phewa, the Peace Pagoda by boat and on foot (2 h), Tal Barahi, and Begnas to ask for.
+- Guide counted for two walks, Changu Narayan-Bhaktapur and Ramkot, at 30 dollars a day divided by two. For the Peace Pagoda none is counted: the rule of the Farnesina is in the warning.
+- The photo of the Ramkot walk is a view from Bandipur, not the village. The photo of Bandipur shows the village from far, not the old street. No free photo of the old street or of Ramkot was found.
+- 2 December 2026: a school bus overturned on the road between Bandipur and Dumre, one student died. The app says the road is all bends and names the cable car (its price is not counted).
+- To check: taxi from Patan to the bus stop at Sorhakhutte (counted 500 rupees), taxi Bhaktapur-Patan (the page gives Bhaktapur-Kathmandu).
 - dor.gov.np does not say it on its pages. The state of the roads is on `https://navigate.dor.gov.np/`, closed to this session.
 
 ## Closed addresses met while reading
@@ -122,7 +128,7 @@ Three of these are at effort 2 with km or hours on a page, so the trips hold als
 | Car with a driver | 40-80 dollars a day (Rough Guides) | Page |
 | Airport-Thamel or Boudha | prepaid taxi, for example 900 rupees (Wikivoyage) | Page |
 
-**The weak point is the Prithvi highway, the only sensible road to Bandipur and Pokhara.** The flood of 26 August 2026 damaged it (Wikipedia, Page). It was cut at Krishnabhir on 30 August; since 17 September it is open both ways on a temporary piece of 270 m (Nepali press, Search). Nothing found after the end of September. The trip needs `leave_before` with "check the road", a spare day at the end, and the state of the road read on an official page.
+**The weak point is the Prithvi highway, the only sensible road to Bandipur and Pokhara.** The flood of 26 August 2026 damaged it (Wikipedia, Page). It was cut at Krishnabhir on 30 August; since 17 September it is open both ways on a temporary piece of 270 m (Nepali press, Search). Later pages: see "Trip A" above. The trip needs `leave_before` with "check the road", a spare day at the end, and the state of the road read on an official page.
 
 ## Cost
 
@@ -241,9 +247,9 @@ Not needed: airlines, ntnc.org.np and dnpwc.gov.np (we do not go into the parks)
 
 ## Open points
 
-1. The yes of the lead chat on A, B or both.
+1. Done: both trips are written.
 2. The rule of the guide on the official page, and the price of a guide for a day on a page that can be read.
-3. The Prithvi highway: is the temporary piece still there?
+3. The Prithvi highway: read again before every season (`https://navigate.dor.gov.np/` if it is opened).
 4. A picture of the old street of Bandipur and one of Panauti; otherwise draft blocks without a photo.
 5. Begnas: km or hours of a walk, otherwise it is only a visit.
 6. The hours of the walk Nagarkot-Bhaktapur on a page (today only the km).

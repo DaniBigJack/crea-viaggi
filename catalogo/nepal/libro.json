@@ -3,7 +3,7 @@
  "style": "hr",
  "cover": [
   "Il libro delle storie",
-  "Un principe e una tigre, un lago sparito, dieci guardiani su una scala: un capitolo per ogni luogo della valle."
+  "Un principe e una tigre, un lago sparito, dieci guardiani su una scala: un capitolo per ogni luogo del viaggio."
  ],
  "animal": {
   "k": "aquila",
@@ -77,6 +77,30 @@
   "dattatreya": [
    "npvicoli",
    1
+  ],
+  "bandipur": [
+   "npborgo",
+   1
+  ],
+  "ramkot": [
+   "npsentiero",
+   2
+  ],
+  "lago-phewa": [
+   "nplago",
+   0
+  ],
+  "stupa-pace": [
+   "nppace",
+   0
+  ],
+  "tal-barahi": [
+   "nplago",
+   1
+  ],
+  "begnas": [
+   "nplago",
+   2
   ],
   "panauti": [
    "npborgo",
@@ -188,6 +212,42 @@
    "t": "Un tempio da un solo albero",
    "s": "C'era un albero così grande, raccontano, che bastò da solo per costruire tutto il tempio di Dattatreya: le travi, le porte, le finestre. Davanti alla porta stanno due lottatori di pietra, gli stessi della pagoda di Nyatapola. Fanno la guardia a quello che resta dell'albero.",
    "f": "Vicino, su un muro, un pavone di legno fa la ruota da secoli.",
+   "checked": true
+  },
+  "bandipur": {
+   "t": "La città portata in spalla",
+   "s": "Nel 1768 un re conquistò la valle di Kathmandu, e parte della gente di Bhaktapur scappò. Trovarono una cresta alta e nascosta, sulla strada dei mercanti, e ricostruirono quello che conoscevano: mattoni, balconi, piccole pagode. Poi la strada nuova passò in basso, e il paese restò quasi vuoto. È per questo che è ancora così.",
+   "f": "A volte essere dimenticati è una fortuna.",
+   "checked": true
+  },
+  "ramkot": {
+   "t": "L'ultima casa rotonda",
+   "s": "I Magar costruivano case rotonde, con il tetto di paglia. A Ramkot ne resta una sola: le altre, una alla volta, sono sparite. Chi arriva a piedi da Bandipur la cerca tra le case di ottanta famiglie. Il modo più veloce è chiedere.",
+   "f": "Vantaggio delle case rotonde: nessuno ti mette nell'angolo.",
+   "checked": true
+  },
+  "lago-phewa": {
+   "t": "La città sotto il lago",
+   "s": "Dove c'è il lago Phewa, dicono, c'era una città ricca. Un giorno una mendicante bussò a tutte le porte e tutti la mandarono via, tranne una donna. La mendicante le disse di scappare in alto. Poi l'acqua scese dalle montagne e coprì ogni cosa. La mendicante era la dea Barahi.",
+   "f": "Morale: si apre la porta, non si sa mai chi è.",
+   "checked": true
+  },
+  "stupa-pace": {
+   "t": "Le cupole della pace",
+   "s": "Nel 1931 un monaco giapponese incontrò Gandhi e decise di dedicare la vita alla pace. Dopo la guerra cominciò a costruire grandi cupole bianche nel mondo: più di ottanta. Quella di Pokhara fu finita nel 1999, in cima a una collina, dove si vedono il lago, la città e le montagne.",
+   "f": "Si gira intorno in silenzio, tranne chi ha il fiatone.",
+   "checked": true
+  },
+  "tal-barahi": {
+   "t": "L'isola della donna gentile",
+   "s": "La donna che aiutò la mendicante si salvò con la sua famiglia. I suoi figli e i figli dei figli tornarono a vivere sulla riva del lago nuovo, e sull'isoletta costruirono un tempio per la dea che li aveva avvertiti. Le barche ci vanno ancora tutti i giorni.",
+   "f": "È il ringraziamento più lungo di Pokhara.",
+   "checked": true
+  },
+  "begnas": {
+   "t": "Il secondo lago",
+   "s": "Il lago Phewa ha gli alberghi, la musica e i caffè. Il lago Begnas, a tredici chilometri, è il secondo: per grandezza e per fama. Così gli sono rimasti gli uccelli, i pescatori e il silenzio, almeno nei giorni feriali.",
+   "f": "Gli uccelli, più di 150 specie, non hanno ancora recensito il posto.",
    "checked": true
   },
   "panauti": {

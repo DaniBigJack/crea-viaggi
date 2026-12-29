@@ -201,6 +201,129 @@
     "https://en.wikivoyage.org/wiki/Kathmandu"
    ],
    "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-bus-nagarkot",
+   "by": "bus",
+   "from": "bhaktapur",
+   "to": "nagarkot",
+   "both_ways": false,
+   "hours": 1.2,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 0.5,
+   "cost_note": "Da 50 a 75 rupie. Un taxi per tutta l'auto costa da 800 a 1.000 rupie.",
+   "text": "Il bus parte circa ogni ora vicino allo stagno di Kamal Pokhari, sul lato est della città vecchia: un'ora di curve tra i campi. Si paga a bordo. Con le valigie grandi è più comodo un taxi, chiamato dall'albergo.",
+   "every_min": 60,
+   "warning": "Il bus è piccolo e spesso pieno: chi può sale al capolinea.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Nagarkot",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/nagarkot/nagarkot-guide.html",
+    "https://travellingmandala.com/bus-from-kathmandu-to-nagarkot/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-taxi-bhaktapur-patan",
+   "by": "transfer",
+   "from": "bhaktapur",
+   "to": "patan",
+   "both_ways": false,
+   "hours": 1,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 4.7,
+   "cost_note": "Da 900 a 1.500 rupie il taxi tra Bhaktapur e Kathmandu: contato il prezzo più alto, diviso per due. Per Patan si chiede prima.",
+   "text": "Si riprendono le valigie all'albergo di Bhaktapur e si parte in taxi da una delle porte della città. Patan è dall'altra parte dell'aeroporto: poco lontano, ma nel pomeriggio il traffico è lento.",
+   "warning": "Si dorme presto: la mattina dopo il bus per Bandipur parte alle sette.",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/bhaktapur-city.html",
+    "https://en.wikivoyage.org/wiki/Bhaktapur",
+    "https://en.wikivoyage.org/wiki/Kathmandu"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-bus-bandipur",
+   "by": "bus",
+   "from": "patan",
+   "to": "bandipur",
+   "both_ways": true,
+   "hours": 7,
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 13.2,
+   "cost_note": "Il bus fino a Dumre da 1.000 a 1.700 rupie, la jeep condivisa da 100 a 150 rupie, il taxi tra Patan e la fermata circa 500 rupie da dividere per due (da verificare). Contati i prezzi più alti.",
+   "text": "I bus turistici per Pokhara partono alle 7 da Sorhakhutte, vicino a Thamel: ci si arriva in taxi per le sei e mezza. Si scende a Dumre, dopo quattro o cinque ore, e una jeep o un bus locale sale a Bandipur in quaranta minuti, tutta a tornanti. O c'è la cabinovia, poco lontano: sette minuti, si paga a parte. Al ritorno i bus passano da Dumre verso le dieci. Il biglietto lo compra l'albergo il giorno prima.",
+   "book_ahead": true,
+   "warning": "La strada, la Prithvi Highway, è stata rotta dal fiume in più punti tra agosto e ottobre 2026: è stata riaperta del tutto il 13 ottobre, ma può chiudere di nuovo. Il giorno prima si chiede in albergo se è aperta e si contano due o tre ore di ritardo. Mai il bus di notte.",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/kathmandu/how-to-take-a-bus-from-kathmandu-to-pokhara.html",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bandipur/bandipur.html",
+    "https://travellingmandala.com/kathmandu-to-pokhara-bus/",
+    "https://kathmandupost.com/national/2026/10/14/dashain-travel-rush-builds-with-traffic-jams-on-some-routes"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-bus-pokhara",
+   "by": "bus",
+   "from": "bandipur",
+   "to": "pokhara",
+   "both_ways": true,
+   "hours": 4.5,
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 12.5,
+   "cost_note": "Il bus da 1.000 a 1.700 rupie, la jeep fino a 150, il taxi fino al lago circa 300 rupie da dividere per due. Contati i prezzi più alti: un bus locale costa meno.",
+   "text": "Una jeep o un bus locale scende a Dumre in quaranta minuti. I bus turistici che vengono da Kathmandu passano verso mezzogiorno: per Pokhara ci vogliono due ore e mezza o tre. Al ritorno i bus turistici partono la mattina presto; più tardi ci sono i microbus, fino al pomeriggio.",
+   "warning": "Sulla jeep il prezzo giusto è 100 o 150 rupie a testa: a volte ne chiedono 300 o 500. All'arrivo a Pokhara i procacciatori insistono: si va dritti al cancello e si prende un taxi.",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bandipur/bandipur.html",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/kathmandu/how-to-take-a-bus-from-kathmandu-to-pokhara.html",
+    "https://en.wikivoyage.org/wiki/Pokhara"
+   ],
+   "checked_at": "2026-12-29"
   }
  ]
 }

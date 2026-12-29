@@ -136,6 +136,54 @@
    "url": "https://www.flickr.com/photos/10345599@N03/12679073715/",
    "w": 1024,
    "h": 709
+  },
+  "bandipur": {
+   "author": "Rajivkilanashrestha",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Annapurna_Range_and_Bandipur.jpg",
+   "w": 800,
+   "h": 533
+  },
+  "ramkot": {
+   "author": "Rajivkilanashrestha",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Sunrise_view_of_Annapurna_Range_from_Bandipur.jpg",
+   "w": 800,
+   "h": 533
+  },
+  "lago-phewa": {
+   "author": "Allie_Caulfield",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/wm_archiv/17385207255",
+   "w": 1024,
+   "h": 686
+  },
+  "stupa-pace": {
+   "author": "Kazzwani",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Peace_Pagoda_Pokhara.JPG",
+   "w": 800,
+   "h": 533
+  },
+  "tal-barahi": {
+   "author": "Matt Zimmerman",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/16725630@N00/9440439979",
+   "w": 1024,
+   "h": 683
+  },
+  "begnas": {
+   "author": "Harry Paudyal",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Begnas_Lake_2018_10.jpg",
+   "w": 800,
+   "h": 600
   }
  }
 }

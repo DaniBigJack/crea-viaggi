@@ -175,6 +175,231 @@
      "plan_b": "Con un volo la sera resta la mattina per la piazza di Dattatreya. Se le strade sono chiuse per uno sciopero, si parte prima dell'alba."
     }
    ]
+  },
+  {
+   "id": "np-colline-e-lago",
+   "name": "Nepal, colline e un lago",
+   "text": "Dodici giorni a piedi e in bus, senza guidare e senza alta montagna. Bhaktapur e Nagarkot, poi Bandipur, un paese senza auto su una cresta, un villaggio dove si arriva solo camminando piano, e Pokhara sul suo lago. Quattro camminate facili. I giorni sono miti, le notti fredde. La strada verso ovest è lunga e delicata: per questo si ritorna in due tappe e l'ultimo giorno è libero.",
+   "photo": "lago-phewa",
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "vehicle": "public",
+   "airport": "KTM",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. La guida delle due camminate più lunghe è contata a 30 dollari al giorno, divisa per due, e i bus con il prezzo più alto letto. Il visto, 30 dollari per 15 giorni, non è contato, come il volo e l'assicurazione.",
+   "early_visits": [
+    "np-dattatreya"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Bhaktapur",
+     "art": "arrivo",
+     "base": "bhaktapur",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "np-taxi-volo",
+       "at": "15:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Chi atterra tardi va dritto a letto. Chi arriva presto cammina fino alla piazza di Dattatreya, in fondo alla strada dei negozi."
+    },
+    {
+     "title": "La città senza auto",
+     "art": "npnyatapola",
+     "base": "bhaktapur",
+     "stops": [
+      {
+       "block": "np-durbar-bhaktapur",
+       "at": "09:00"
+      },
+      {
+       "block": "np-nyatapola",
+       "at": "11:30"
+      },
+      {
+       "block": "np-vasai",
+       "at": "14:30"
+      }
+     ],
+     "plan_b": "Con la pioggia ci sono il museo d'arte nel palazzo e i caffè intorno a Taumadhi, sotto le tettoie. Di martedì il museo è chiuso."
+    },
+    {
+     "title": "Su, a Nagarkot",
+     "art": "npterrazze",
+     "base": "nagarkot",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "np-bus-nagarkot",
+       "at": "10:30"
+      },
+      {
+       "block": "np-torre-nagarkot",
+       "at": "13:30"
+      },
+      {
+       "block": "np-nagarkot",
+       "at": "17:00"
+      }
+     ],
+     "plan_b": "Con le nuvole basse si cammina solo nel bosco vicino, e si riprova la torre all'alba del giorno dopo: la mattina è il momento più limpido."
+    },
+    {
+     "title": "Un tempio antico e una discesa a piedi",
+     "art": "npsentiero",
+     "base": "patan",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "np-taxi-changu",
+       "at": "09:00"
+      },
+      {
+       "block": "np-changu",
+       "at": "10:15"
+      },
+      {
+       "block": "np-changu-bhaktapur",
+       "at": "12:30"
+      },
+      {
+       "link": "np-taxi-bhaktapur-patan",
+       "at": "16:00"
+      }
+     ],
+     "plan_b": "Con la pioggia si visita il tempio e si va a Patan con lo stesso taxi, passando a prendere le valigie."
+    },
+    {
+     "title": "La strada per Bandipur",
+     "art": "npborgo",
+     "base": "bandipur",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "np-bus-bandipur",
+       "at": "06:00"
+      }
+     ],
+     "plan_b": "Se la strada è chiusa non si parte: si resta nella valle, e al posto di Bandipur e Pokhara si va a Dhulikhel e Namobuddha. In paese c'è chi sale ancora ai gradini di Thani Mai, tre quarti d'ora, per il tramonto."
+    },
+    {
+     "title": "A piedi a Ramkot",
+     "art": "npsentiero",
+     "base": "bandipur",
+     "stops": [
+      {
+       "block": "np-ramkot",
+       "at": "08:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si resta tra i caffè e i templi di Bandipur, e a Ramkot si va in jeep, se smette."
+    },
+    {
+     "title": "Verso il lago",
+     "art": "nplago",
+     "base": "pokhara",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "np-bus-pokhara",
+       "at": "11:00"
+      },
+      {
+       "block": "np-lago-phewa",
+       "at": "17:00"
+      }
+     ],
+     "plan_b": "Se il bus è in ritardo il lago si vede la mattina dopo: è a due passi dall'albergo."
+    },
+    {
+     "title": "In barca, poi su nel bosco",
+     "art": "nppace",
+     "base": "pokhara",
+     "stops": [
+      {
+       "block": "np-stupa-pace",
+       "at": "08:30"
+      },
+      {
+       "block": "np-tal-barahi",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con la pioggia o la nebbia il sentiero scivola: si sale in taxi, circa 1.500 rupie con l'attesa, o si resta sul lago."
+    },
+    {
+     "title": "Indietro di metà strada",
+     "art": "npborgo",
+     "base": "bandipur",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "np-bus-pokhara",
+       "at": "09:30",
+       "back": true
+      },
+      {
+       "block": "np-bandipur",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con un ritardo sulla strada il giro del paese si fa la mattina dopo, all'alba, quando i negozi sono chiusi."
+    },
+    {
+     "title": "Ritorno nella valle",
+     "art": "nptempio",
+     "base": "patan",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "np-bus-bandipur",
+       "at": "08:45",
+       "back": true
+      }
+     ],
+     "plan_b": "Se la strada è chiusa o il bus arriva di notte, c'è un giorno intero di riserva prima del volo."
+    },
+    {
+     "title": "Un giorno libero a Patan",
+     "art": "nppagoda",
+     "base": "patan",
+     "stops": [
+      {
+       "block": "np-tempio-oro",
+       "at": "10:00"
+      },
+      {
+       "block": "np-patan",
+       "at": "11:30"
+      }
+     ],
+     "plan_b": "Questo giorno serve se la strada fa perdere tempo. Con la pioggia si sta nel museo, che è al coperto."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "np-taxi-patan",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Se le strade sono chiuse per uno sciopero, si parte prima dell'alba."
+    }
+   ]
   }
  ]
 }

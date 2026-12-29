@@ -145,6 +145,50 @@
    "block": "np-dhulikhel"
   },
   {
+   "q": "Da quale città scapparono i mercanti che costruirono Bandipur?",
+   "o": [
+    "Pokhara",
+    "Bhaktapur",
+    "Lhasa"
+   ],
+   "a": 1,
+   "x": "Fuggivano dal re che aveva conquistato la valle.",
+   "block": "np-bandipur"
+  },
+  {
+   "q": "Che forma avevano le case antiche dei Magar?",
+   "o": [
+    "Rotonda",
+    "A triangolo",
+    "A stella"
+   ],
+   "a": 0,
+   "x": "A Ramkot ne resta una sola.",
+   "block": "np-ramkot"
+  },
+  {
+   "q": "Chi ha costruito la Pagoda della Pace di Pokhara?",
+   "o": [
+    "Monaci giapponesi",
+    "Il re del Nepal",
+    "Alpinisti inglesi"
+   ],
+   "a": 0,
+   "x": "Ne hanno costruite più di ottanta nel mondo.",
+   "block": "np-stupa-pace"
+  },
+  {
+   "q": "Chi era la mendicante della leggenda del lago Phewa?",
+   "o": [
+    "Una regina",
+    "Una dea",
+    "Una strega"
+   ],
+   "a": 1,
+   "x": "Solo una donna fu gentile con lei, e si salvò.",
+   "block": "np-lago-phewa"
+  },
+  {
    "q": "Quando in Italia, d'inverno, è mezzogiorno, che ore sono in Nepal?",
    "o": [
     "Le 16:00",
@@ -157,6 +201,30 @@
   }
  ],
  "facts": [
+  {
+   "block": "np-bandipur",
+   "text": "Prima del 1998, nella stagione delle piogge, spesso ci arrivavano solo i trattori."
+  },
+  {
+   "block": "np-ramkot",
+   "text": "A Ramkot vivono circa ottanta famiglie."
+  },
+  {
+   "block": "np-lago-phewa",
+   "text": "È il lago dove si specchia il Machapuchare, la montagna a coda di pesce."
+  },
+  {
+   "block": "np-stupa-pace",
+   "text": "La cupola è alta più di quaranta metri."
+  },
+  {
+   "block": "np-tal-barahi",
+   "text": "L'isola si raggiunge in cinque minuti di barca."
+  },
+  {
+   "block": "np-begnas",
+   "text": "Sul lago Begnas sono state viste più di 150 specie di uccelli."
+  },
   {
    "block": "np-patan",
    "text": "Il tempio di Krishna, tutto di pietra, fu costruito in sei anni e mezzo."
@@ -280,11 +348,49 @@
    "solo": "Compra una cosa piccola di terra e portala a casa intera."
   },
   {
+   "block": "np-bandipur",
+   "solo": "Trova il balcone con più fiori di tutta la via."
+  },
+  {
+   "block": "np-ramkot",
+   "team": "Trovate l'ultima casa rotonda di Ramkot."
+  },
+  {
+   "block": "np-lago-phewa",
+   "team": "Contate i colori delle barche sulla riva."
+  },
+  {
+   "block": "np-stupa-pace",
+   "team": "Chi arriva in cima per ultimo offre il tè."
+  },
+  {
+   "block": "np-tal-barahi",
+   "solo": "Conta quanti minuti dura la traversata."
+  },
+  {
+   "block": "np-begnas",
+   "solo": "Riconosci tre uccelli diversi, anche senza sapere il nome."
+  },
+  {
    "block": null,
    "team": "L'ultima foto prima del volo, con la polvere sulle scarpe."
   }
  ],
  "bingo": [
+  {
+   "text": "Una barca a remi blu",
+   "blocks": [
+    "np-lago-phewa",
+    "np-stupa-pace"
+   ]
+  },
+  {
+   "text": "Una strada senza nessuna auto",
+   "blocks": [
+    "np-bandipur",
+    "np-durbar-bhaktapur"
+   ]
+  },
   {
    "text": "Una scimmia che ruba qualcosa",
    "blocks": [
