@@ -2,6 +2,15 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 29 December 2026: eleven slow days in the south (branch `claude/senza-auto`, not online yet)
+
+`lk-sud-lento`, "Il sud lento, tra mare, tè e parchi": 11 days, December to April, effort 2 (1 for who asks for no effort: Jungle Beach and the bridge are left out), wildness 3, 80 euros a day each for two, 70 in April. Nights: Colombo 2, Galle 2, Udawalawe 1, Ella 2, Tissamaharama 1, Galle 1, Colombo 1. Only places that were already here; no published route changed. Alone it takes 478 answers without a car from two proposals to three (measured with the other four new trips out).
+
+- **Two new rides, both on taxigo.lk, the site of the company, read on 29 December 2026** (page rates of 2026, price of a small car): `lk-auto-udawalawe-ella` 18,800 rupees, 91 km, 1 h 57; `lk-auto-ella-tissa` 18,600 rupees, 90 km, 1 h 58, published as Ella to Yala. We count 2.4 hours, as on the other rides.
+- Colombo to Galle by car, in the plan B: 19,950 rupees, same site and day.
+- **Not certain: the hours of the train Colombo to Galle.** Read again on seat61.com (10 June 2026, "all running"), not on an official page: `eservices.railway.gov.lk` is allowed now but answered 503 three times on 29 December. The price of the airport taxi is still from guides; taxigo.lk asks less (6,240 rupees against 8,100).
+- viaggiaresicuri.it, sheet of 21 September 2026, read again: nothing against these places. Landslides after heavy rain: day 6 has a plan B with number 177.
+
 ## Online since 28 December 2026, with Daniele's yes
 
 **25 places with photo, 12 drafts, 17 rides, 3 routes without a car to drive, map, driving times, 16 drawings, climate, beds, prices, holidays of 2027 up to September, suitcase, phrases, story book (25 chapters), games.** Ids: `lk-`; the flight test is `node strumenti/prova-voli.js '^lk'`.

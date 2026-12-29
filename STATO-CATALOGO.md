@@ -10,7 +10,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 |---|---|---|---|---|
 | Albania del Sud | `albania-sud` | 15 | 6 | 3 (0) |
 | Azzorre | `azzorre` | 19 | 11 | 5 (0) |
-| Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 16 (9) |
+| Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 18 (11) |
 | Costa Rica | `costa-rica` | 29 | 12 | 3 (0) |
 | Creta | `creta` | 21 | 12 | 6 (6) |
 | Croazia dei laghi | `croazia` | 14 | 5 | 3 (0) |
@@ -25,8 +25,8 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Norvegia dei fiordi | `norvegia-occidentale` | 35 | 6 | 10 (4) |
 | Nuova Zelanda, Isola del Sud | `nuova-zelanda-sud` | 27 | 12 | 5 (0) |
 | Slovenia | `slovenia` | 18 | 8 | 3 (3) |
-| Cracovia e i Tatra | `tatra-cracovia` | 34 | 12 | 10 (10) |
-| Sri Lanka | `sri-lanka` | 25 | 12 | 3 (3) |
+| Cracovia e i Tatra | `tatra-cracovia` | 34 | 12 | 12 (12) |
+| Sri Lanka | `sri-lanka` | 25 | 12 | 4 (4) |
 | Thailandia | `thailandia` | 34 | 8 | 7 (7) |
 | Transilvania | `transilvania` | 25 | 10 | 4 (4) |
 | Costa turca, la Licia | `turchia-licia` | 26 | 2 | 2 (2) |
@@ -68,6 +68,8 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 - No figures from booking sites in the repository.
 
 ## Open
+
+**Five more trips without a car, 29 December 2026, branch `claude/senza-auto`, NOT online: they wait for Daniele's yes.** Tenerife 11 and 5 days, Tatra 8 and 11, southern Sri Lanka 11, all with places and photos already here. Answers without a car (29,700) with fewer than three trips: 3,627 to 1,965; empty: 66 to 45. With `claude/vietnam-nord` too: 1,494 and 40. Details in the three files of `stato/`.
 
 | What | When |
 |---|---|

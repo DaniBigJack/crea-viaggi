@@ -2,6 +2,23 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 29 December 2026: two easy trips, mountains and river (branch `claude/senza-auto`, not online yet)
+
+Only places that were already here. No published route changed.
+
+| Route | Days | Months | Effort, wildness | Euros a day each, for two | Answers without a car it fills* |
+|---|---|---|---|---|---|
+| `pl-valli-facili`, "Due valli facili e le zattere" | 8 | June to October | 2, 3 | 70; 75 in July and August | 169 |
+| `pl-tatra-dunajec-lento`, "I Tatra e il Dunajec, senza fretta" | 11 | June to October | 2, 3 | 70; 75 in July and August | 255 |
+
+*Answers that go from two proposals to three with this trip alone, of the 29,700, measured with the other four new trips out.
+
+- **Why:** `pl-cracovia-valli-tatra` (8 days) and `pl-valli-e-dunajec` (11) have walks of 14 and 15 km. These two are for who wants the same mountains with half days of 4.6 and 8.2 km.
+- **The bus of 18:20 on day 2 is on purpose:** a landing in the night of day 1 still works. The last night is in Krakow.
+- **Read again on 29 December 2026:** szwagropol.pl (Krakow to Zakopane, Zakopane to Nowy Targ 9:45 to 10:20, Szczawnica to Krakow 11:05 to 13:25, prices 37, 11 and 39 zloty; notice of 28 December) and the PDF files of Koleje Małopolskie from 1 January 2027: A33 (Nowy Targ 11:39, Szczawnica 12:54, every day) and A15 (Zakopane 9:38, back 13:05, every day). All as written.
+- **No Tyniec abbey in the 11 days:** the timetable of bus 112 was never read on an official page. Kazimierz on foot instead.
+- **To read again before June 2027:** all these buses. The hours are of the winter timetable, the trips are in summer.
+
 ## 28 December 2026: places without a car (`car_free`), branch `claude/tatra-car-free`
 
 For «Cambia qualcosa». Only `car_free` and nine source lines in `blocchi.json`; no route, link, price or hour changed.

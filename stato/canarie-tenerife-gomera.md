@@ -2,6 +2,23 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 29 December 2026: two calm trips in nature, without a car (branch `claude/senza-auto`, not online yet)
+
+Only places that were already here. No published route changed.
+
+| Route | Days | Months | Effort, wildness | Euros a day each, for two | Answers without a car it fills* |
+|---|---|---|---|---|---|
+| `es-bus-natura`, "Tenerife verde e lenta, in autobus" | 11 | all | 1, 3 | 85; 90 in January, February, July, August, December | 759 |
+| `es-bus-verde`, "Palme, vulcano e nebbia, senza auto" | 5 | all | 1, 3 | 80; 85 in the same five months | 434 |
+
+*Answers that go from two proposals to three with this trip alone, of the 29,700, measured with the other four new trips out.
+
+- **Why:** who asks for nature with little effort had almost nothing without a car. The walks here are all difficulty 1.
+- **Order of `es-bus-verde`: do not move it.** The wood of Anaga and La Laguna are on day 2 and the palms of Castro on day 4, and the cover is the palms. With the palms on day 2 a landing at 4:00 fails; with the last evening in Puerto, or a shuttle down after 15:00 on day 4, a take-off at 5:00 fails (`prova-voli.js`). The cover must not be a place of day 2: the app never drops the cover.
+- **Buses read again on titsa.com on 29 December 2026**, one page at a time (`www.titsa.com` is closed to this network, `titsa.com` opens): lines 010, 015, 040, 050, 103, 273, 275, 343, 348, 363, 467, 473, 673, 711. All as written. `checked_at` is new only on the nine links whose pages were all read. The page of the shuttle on tenerifeon.es was read too: places open every Monday at 7:00 for 14 days.
+- Three quiz questions added (Anaga, Rambla de Castro, Montaña Amarilla), from the chapters of the book that were already checked: a short trip had only three.
+- **Not certain:** the shuttle 673 needs a booking and may be full; without it 275 on weekdays and 273 at weekends go up. The price of the swimming pools of Punta del Hidalgo is still not known.
+
 ## 28 December 2026: which places work without a car
 
 For «Cambia qualcosa» in trips without a car. No route, day or place was added or removed.
