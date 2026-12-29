@@ -608,12 +608,13 @@ Capo Verde`.split('\n').map(r => r.split('|'));
   const parole = s => piano(s).replace(/[^a-z0-9]+/g, ' ').trim();
   // Le parole citate devono parlare di quella domanda, dove si può controllare: "guardare la neve" non dice niente su chi guida, "abbiamo una bimba" non dice in quanti si parte. Uguale nel servizio (worker.js)
   const GUIDA = /\b(?:guid|volant|patent|auto|macchin|ruot|motor|pedal|tren[oi]|pullman|corrier|bus|mezzi|autist|incident|parchegg|traffic)/, CHI = /^(?:io|noi|me|te|lei|lui|mogli\w*|marit\w*|fidanzat\w*|ragazz\w*|compagn\w*|partner|amic\w*|tip[ao]|moros\w*|sorell\w*|fratell\w*|madre|mamma|padre|papa|babbo|figli\w*|nonn\w*|cugin\w*|zi[aoie]|suocer\w*|cognat\w*|nipot\w*|bambin\w*|bimb\w*|genitor\w*|collegh?\w*|piccol\w*)$/, TANTI = /\b(?:due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|[2-9]|1[0-2]|coppi[ae]|entramb[ie]|gemell[ie]|sol[oa]|solitari[ao]|single|conto mio)\b/;
-  const parla = (k, p, per) => k === 'senza' ? GUIDA.test(p) : k !== 'persone' || TANTI.test(p) || p.split(' ').filter(w => CHI.test(w)).length + (per.match(/[\s,'’]\p{Lu}\p{L}+/gu) || []).length > 1;
+  const intorno = (F, p) => { const i = F.indexOf(` ${p} `); return i < 0 ? p : F.slice(0, i).trim().split(' ').slice(-3).join(' ') + ` ${p} ` + F.slice(i + p.length + 2).trim().split(' ').slice(0, 2).join(' '); };   // "il volante | non lo tocca nessuno": la parola può stare lì accanto
+  const parla = (k, p, per, F) => k === 'senza' ? GUIDA.test(intorno(F, p)) : k !== 'persone' || TANTI.test(p) || p.split(' ').filter(w => CHI.test(w)).length + (per.match(/[\s,'’]\p{Lu}\p{L}+/gu) || []).length > 1;
   function aggiungi(x, risposte) {
     const y = { ...x, r: { ...x.r }, aperte: { ...x.aperte }, dubbi: [...x.dubbi] }, F = ` ${parole(x.chiedere?.frase || '')} `.replace(/ basta (?=un[ao]? )/g, ' ecco  '), letti = [];   // "basta una felpa" non è un no
 
     for (const [k, e] of Object.entries(risposte && typeof risposte === 'object' ? risposte : {})) {
-      const per = typeof e?.per === 'string' ? e.per.trim().slice(0, 80) : '', p = parole(per); if (!Object.hasOwn(VALORI, k) || !x.chiedere?.mancano.includes(k) || !p || !F.includes(` ${p} `) || !parla(k, p, per) || daSolo(k, p, x.luoghi || []) || NEGA.test(F.slice(1, F.indexOf(` ${p} `) + 1))) continue;
+      const per = typeof e?.per === 'string' ? e.per.trim().slice(0, 80) : '', p = parole(per); if (!Object.hasOwn(VALORI, k) || !x.chiedere?.mancano.includes(k) || !p || !F.includes(` ${p} `) || !parla(k, p, per, F) || daSolo(k, p, x.luoghi || []) || NEGA.test(F.slice(1, F.indexOf(` ${p} `) + 1)) && !(/^(?:non|nessun\w*|niente|senza|zero)\b/.test(p) && / (?:e|o|ne) $/.test(F.slice(0, F.indexOf(` ${p} `) + 1)))) continue;
       const [a, z] = VALORI[k]; if (!Number.isInteger(e.v) || e.v < a || e.v > z || y.aperte[k] && !y.aperte[k].libera && !(y.aperte[k].ai || y.aperte[k].tra).includes(e.v)) continue;
       if (k === 'senza') y.senza = { v: true, per, ai: true }; else if (k === 'persone') y.persone = { v: e.v, per, ai: true }; else { y.r[k] = { v: e.v, per, ai: true }; delete y.aperte[k]; }
       letti.push(p);
