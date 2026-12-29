@@ -38,8 +38,20 @@ en.wikipedia.org, from Dirección Meteorológica de Chile and NOAA, 1991-2020. *
 
 - Highs under 16 °C from April to October, not only from May to August.
 - Valdivia from May to August: 231.5, 329.3, 265.0, 241.8 mm. Much wetter: left out.
-- **Ancud is much wetter**: about 350 mm in July, 125 in January, 200 days a year with some rain (en.wikivoyage.org, Page, no years given). Castro: June, the wettest month, 177 mm, January 62 (Weather Spark, a model on 1980-2016, Search). So the long stays are Puerto Varas and Castro, and Ancud at most a short stop.
-- **Not found yet: a full table for Castro, Ancud and Puerto Varas.**
+- **Ancud and Castro** (en.wikipedia.org, Page; the pages give no years: Ancud from the Dirección Meteorológica, Castro from "Bioclimatografía de Chile"):
+
+| | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Castro, high | 20.1 | 20.4 | 19.0 | 15.7 | 13.1 | 11.2 | 10.9 | 11.2 | 12.8 | 15.5 | 18.2 | 20.0 |
+| Castro, low | 7.7 | 7.6 | 6.4 | 4.3 | 3.4 | 2.3 | 2.3 | 2.1 | 2.6 | 4.1 | 5.9 | 7.4 |
+| Castro, rain mm | 102.6 | 39.7 | 72.8 | 147.6 | 226.8 | 193.8 | 293.1 | 204.0 | 133.5 | 83.9 | 43.5 | 57.2 |
+| Ancud, high | 17.8 | 17.8 | 16.5 | 13.8 | 11.6 | 9.8 | 9.4 | 10.0 | 11.3 | 13.0 | 14.8 | 16.5 |
+| Ancud, low | 10.9 | 10.3 | 9.6 | 8.2 | 7.2 | 5.6 | 5.2 | 5.4 | 6.1 | 7.0 | 8.6 | 10.0 |
+| Ancud, rain mm | 124.6 | 107.4 | 129.6 | 195.4 | 354.2 | 361.4 | 326.6 | 271.4 | 221.3 | 172.3 | 146.9 | 128.5 |
+| Ancud, days with rain | 14 | 11 | 13 | 16 | 20 | 21 | 20 | 20 | 19 | 16 | 16 | 14 |
+
+- **So Ancud is not a base in winter**: at most a stop between Puerto Montt and Castro. The long stays are Puerto Varas (climate of Puerto Montt, 20 km away) and Castro. In both, highs are under 16 °C from April to October.
+- From May to August it rains on 16 to 19 days a month in Puerto Montt (more than one day out of two) and on 20 or 21 in Ancud. September and October are the best cold months.
 - Puerto Varas: in winter the wood stoves make the air dirty in the morning and in the evening (Wikivoyage, Page).
 - To compare: Bergen in October has 268 mm, 18.5 days of rain and 82 hours of sun, and the catalogue already sells it in October.
 - Daylight in Puerto Montt (our calculation): 15 April 11.0 hours, 15 May 9.8, 21 June 9.2 (8:18-17:28), 15 July 9.4, 15 August 10.4, 15 September 11.8, 15 October 13.2.
