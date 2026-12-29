@@ -811,6 +811,243 @@
           ]
         }
       ]
+    },
+    {
+      "id": "cr-foreste-vulcano-mare-senza-auto",
+      "name": "Foreste, vulcano e mare senza guidare",
+      "text": "Tredici giorni e quattro posti diversi, senza mai guidare: i canali di Tortuguero, il vulcano Arenal, le nuvole di Monteverde e le spiagge di Manuel Antonio. Tra un posto e l'altro si va in pulmino e in barca, con orari fissi e posti da prenotare. A Monteverde serve una giacca, al mare il costume. Tre pulmini non sono nel conto: il prezzo si chiede quando si prenota.",
+      "photo": "manuel-antonio",
+      "months": [
+        2,
+        3,
+        4
+      ],
+      "difficulty": 3,
+      "wild": 4,
+      "vehicle": "public",
+      "airport": "SJO",
+      "budget_day_eur": null,
+      "budget_note": "Letti e cibo sono medie di guide per tutto il paese. Mancano tre pulmini, il biglietto di Monteverde e le terme a pagamento: il viaggio costa di più.",
+      "climate": {
+        "base": "alajuela",
+        "tmax_c": [
+          27.8,
+          28.6,
+          29.6,
+          29.7,
+          28.4,
+          27.6,
+          27.7,
+          28.7,
+          27.3,
+          27.1,
+          27.2,
+          27.5
+        ],
+        "tmin_c": [
+          17.5,
+          17.6,
+          17.8,
+          18.3,
+          18.4,
+          18.2,
+          18.4,
+          18.1,
+          17.7,
+          17.6,
+          17.8,
+          17.7
+        ],
+        "years": "1956–2003",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Alajuela"
+        ],
+        "checked_at": "2026-12-29"
+      },
+      "days": [
+        {
+          "title": "Arrivo ad Alajuela",
+          "art": "carreta",
+          "base": "alajuela",
+          "kind": "arrival",
+          "plan_b": "Domani si parte prima dell'alba. Chi atterra la sera tardi dorme poco: conviene aggiungere una notte qui e partire con calma.",
+          "stops": [
+            {
+              "link": "cr-taxi-alajuela",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "In barca, dove finiscono le strade",
+          "art": "canali",
+          "base": "tortuguero",
+          "kind": "transfer",
+          "plan_b": "Se si perde il pulmino si chiede alla compagnia un'altra corsa, ma non si parte tardi: l'ultima barca, alle 16:30, arriva con il buio. Il pomeriggio è libero: il villaggio si gira a piedi.",
+          "stops": [
+            {
+              "link": "cr-navetta-tortuguero"
+            }
+          ]
+        },
+        {
+          "title": "All'alba in canoa",
+          "art": "canali",
+          "base": "tortuguero",
+          "plan_b": "Se piove forte la guida sposta l'uscita al pomeriggio. Dopo la canoa si può camminare con la guida sul sentiero del parco, dietro la spiaggia.",
+          "stops": [
+            {
+              "block": "cr-canali",
+              "at": "06:00"
+            }
+          ]
+        },
+        {
+          "title": "Dal fiume al vulcano",
+          "art": "giungla",
+          "base": "la-fortuna",
+          "kind": "transfer",
+          "plan_b": "Se la corsa è piena si torna ad Alajuela con la barca delle 9, si dorme lì e si va a La Fortuna la mattina dopo: si salta la mattina della cascata.",
+          "stops": [
+            {
+              "link": "cr-tortuguero-fortuna",
+              "at": "12:00"
+            }
+          ]
+        },
+        {
+          "title": "Cinquecento gradini",
+          "art": "cascata",
+          "base": "la-fortuna",
+          "plan_b": "Il pomeriggio è libero, dopo il viaggio di ieri. Se la mattina è limpida e si vede il cono, si scambia con il giorno del parco.",
+          "stops": [
+            {
+              "link": "cr-taxi-cascata",
+              "at": "08:10"
+            },
+            {
+              "block": "cr-cascata-fortuna",
+              "at": "08:30"
+            }
+          ]
+        },
+        {
+          "title": "I ponti e il fiume caldo",
+          "art": "ponti",
+          "base": "la-fortuna",
+          "plan_b": "Se ha piovuto molto il fiume è pericoloso: si va in una delle terme lungo la strada, o si torna in paese.",
+          "stops": [
+            {
+              "link": "cr-taxi-vulcano",
+              "at": "07:50"
+            },
+            {
+              "block": "cr-mistico",
+              "at": "08:30"
+            },
+            {
+              "block": "cr-terme",
+              "at": "13:00"
+            }
+          ]
+        },
+        {
+          "title": "Sulla lava dell'Arenal",
+          "art": "arenal",
+          "base": "la-fortuna",
+          "plan_b": "Se il cono è coperto si cammina lo stesso: la lava è in basso. Il pomeriggio è libero, per preparare la valigia e riposare.",
+          "stops": [
+            {
+              "link": "cr-taxi-arenal",
+              "at": "07:30"
+            },
+            {
+              "block": "cr-arenal",
+              "at": "08:00"
+            }
+          ]
+        },
+        {
+          "title": "In barca sul lago, poi su tra le nuvole",
+          "art": "nebbia",
+          "base": "monteverde",
+          "kind": "transfer",
+          "plan_b": "Se la barca della mattina è piena c'è quella delle 14:30 circa, ma si arriva verso il tramonto. Il pomeriggio è libero: molte attività si raggiungono a piedi da Santa Elena.",
+          "stops": [
+            {
+              "link": "cr-taxi-barca-taxi",
+              "at": "08:30"
+            }
+          ]
+        },
+        {
+          "title": "Dentro le nuvole",
+          "art": "nebbia",
+          "base": "monteverde",
+          "plan_b": "Se la riserva è piena si va a quella di Santa Elena: senza guida non serve prenotare. La navetta parte alle 8:30, 10:30 e 12:30, costa circa 2 $ a corsa e si prenota.",
+          "stops": [
+            {
+              "link": "cr-bus-monteverde",
+              "at": "07:20"
+            },
+            {
+              "block": "cr-monteverde",
+              "at": "08:15"
+            }
+          ]
+        },
+        {
+          "title": "Dalle nuvole al mare",
+          "art": "palme",
+          "base": "manuel-antonio",
+          "kind": "transfer",
+          "plan_b": "Se il pulmino è pieno si va in autobus: quello per Puntarenas, che parte alle 6 o prima, poi quello per Quepos, 3 ore ciascuno. Gli orari si chiedono al terminal il giorno prima.",
+          "stops": [
+            {
+              "link": "cr-navetta-manuel-antonio",
+              "at": "08:00"
+            }
+          ]
+        },
+        {
+          "title": "Bradipi e spiagge chiare",
+          "art": "ara",
+          "base": "manuel-antonio",
+          "plan_b": "Il parco chiude un giorno alla settimana. Se capita oggi si sta sulla spiaggia pubblica di Espadilla, fuori dal parco, e si visita domani mattina presto. L'autobus da Quepos passa ogni mezz'ora.",
+          "stops": [
+            {
+              "block": "cr-manuel-antonio",
+              "at": "07:00"
+            }
+          ]
+        },
+        {
+          "title": "Ultima mattina al mare",
+          "art": "palme",
+          "base": "alajuela",
+          "kind": "transfer",
+          "plan_b": "Se il pulmino è pieno ci sono gli autobus di Tracopa da Quepos a San José: circa 4 ore, tra 10 e 12,50 $. Da lì si continua in taxi ufficiale.",
+          "stops": [
+            {
+              "link": "cr-navetta-quepos-alajuela"
+            }
+          ]
+        },
+        {
+          "title": "Volo",
+          "art": "carreta",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "L'aeroporto è a pochi minuti. Con un volo la sera si lasciano le valigie in albergo e si fa un giro nel centro di Alajuela, di giorno.",
+          "stops": [
+            {
+              "link": "cr-taxi-alajuela",
+              "at": "10:00",
+              "back": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }
