@@ -473,6 +473,10 @@
     if (!ora) return { ora: null, proposte: [], sole: [], senza: [] };
     const W = (vuoi.voglie || []).filter(k => VOGLIE[k]), tieni = vuoi.tieni || [], max = regole.limits.stops_day, c0 = new Set(luoghi(ora.route.days)), vedere = vuoi.vedere.filter(b => D.blocks[b] && !c0.has(b));
     const o = officina(com, D, r, tempi, regole), T = o.T, visita = x => new Set(x.o.days.flatMap(d => d.tappe.map(t => t.b.id)));
+    // Una giornata nuova non passa più tempo in strada che a vedere qualcosa: un'ora in più al massimo, oltre a quella che si faceva già nei giorni che se ne vanno
+    // E in tutto il viaggio, la strada in più è ripagata da quello che si vede in più
+    const viaggia = g => g.guida + g.corse, T3 = (x, f) => x.giorni.reduce((t, g) => t + f(g), 0), sensata = x => { const S = f => (t, g, i) => t + f(g, i), restano = new Set(x.L.map(chiave)), N = x.giorni.filter((_, i) => x.route.days[i].nuova && !ora.L.some(y => chiave(y) === chiave(x.L[i]))); return N.reduce(S(viaggia), 0) <= N.reduce(S(g => g.visite), 0) + 1 + ora.giorni.reduce(S((g, i) => restano.has(chiave(ora.L[i])) ? 0 : viaggia(g)), 0)
+      && T3(x, viaggia) - T3(ora, viaggia) <= Math.max(2.5, T3(x, g => g.visite) - T3(ora, g => g.visite) + 1.5 + Math.max(0, x.m.giorni - ora.m.giorni)); };
     // Tutti i modi di mettere b in un viaggio
     const modi = function* (q, b, chiesti) {
       const days = q.route.days, N = days.length, primo = vuole(0, com, regole, D) ? 2 : 1, fuori = [], visti = new Set(), fissi = new Set([...tieni, ...chiesti]), piuUno = q.m.giorni <= ora.m.giorni && !W.includes('meno'), modo = i => K.modo(days[i], q.route);
@@ -488,7 +492,7 @@
         const suoi = luoghi([d]), obbligati = suoi.filter(y => fissi.has(y)), liberi = suoi.filter(y => !fissi.has(y));
         for (const x of [[], ...liberi.map(y => [y]), ...liberi.flatMap((y, j) => liberi.slice(j + 1).map(z => [y, z])), ...vicini.map(y => [y])]) { const L = [b, ...obbligati, ...x]; if (L.length <= max) { metti([monta(o, da, d.base, L, modo(i))], i, i + 1); yield; } }
       }
-      if (fuori.length) return fuori;
+      if (fuori.length && (D.blocks[b].open !== 'sunset' || fuori.some(sensata))) return fuori;   // andare lontano e tornare la sera, dopo il tramonto, può essere troppa strada: allora si prova anche a dormire lì
       // Da dove si dorme non ci si arriva: si prova a dormire vicino a lui. Una notte cambia posto, o ce n'è una in più. L'ultima notte, quella prima del volo, resta dov'è
       const letti = [D.blocks[b].base, ...Object.keys(D.bases).filter(l => (T(l, b) ?? 999) <= 60).sort((a, z) => T(a, b) - T(z, b))].filter((l, i, L) => l && L.indexOf(l) === i).slice(0, 2);
       // Le visite di quei giorni divise fra i nuovi, perdendone il meno possibile. X: [[da, al], ...]
@@ -519,10 +523,6 @@
       if (L.length) { fronte = vedere.length > 1 ? meglio(L, 6) : L; messi.push(b); } else senza.push({ b, ...perche(com, D, r, ora, regole, o, b) });
     }
     if (!messi.length) return { ora, proposte: [], sole: [], senza };
-    // Una giornata nuova non passa più tempo in strada che a vedere qualcosa: un'ora in più al massimo, oltre a quella che si faceva già nei giorni che se ne vanno
-    // E in tutto il viaggio, la strada in più è ripagata da quello che si vede in più
-    const viaggia = g => g.guida + g.corse, T3 = (x, f) => x.giorni.reduce((t, g) => t + f(g), 0), sensata = x => { const S = f => (t, g, i) => t + f(g, i), restano = new Set(x.L.map(chiave)), N = x.giorni.filter((_, i) => x.route.days[i].nuova && !ora.L.some(y => chiave(y) === chiave(x.L[i]))); return N.reduce(S(viaggia), 0) <= N.reduce(S(g => g.visite), 0) + 1 + ora.giorni.reduce(S((g, i) => restano.has(chiave(ora.L[i])) ? 0 : viaggia(g)), 0)
-      && T3(x, viaggia) - T3(ora, viaggia) <= Math.max(2.5, T3(x, g => g.visite) - T3(ora, g => g.visite) + 1.5 + Math.max(0, x.m.giorni - ora.m.giorni)); };
     if (!fronte.some(sensata)) return { ora, proposte: [], sole: [], senza: [...senza, ...messi.map(b => ({ b, ...perche(com, D, r, ora, regole, o, b), che: 'strada' }))] };
     const bene = fronte.filter(x => sensata(x) && W.every(k => VOGLIE[k][1](ora, x) > 0)), scelte = [], diversa = (a, b) => { const p = visita(a), q = visita(b); return [...p].filter(k => !q.has(k)).length + [...q].filter(k => !p.has(k)).length; };
     for (const x of meglio(bene, 60)) if (scelte.length < quante && scelte.every(y => diversa(x, y) >= 2 || x.m.giorni !== y.m.giorni)) scelte.push(x);
