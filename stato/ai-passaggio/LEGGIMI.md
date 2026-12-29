@@ -23,7 +23,7 @@ Tried on the catalogue chat's computer, with copies of the models made smaller (
 |---|---|---|---|
 | no AI at all | 22 of 40 | | |
 | Gemma, short answers | **31 of 40** | 19 right, 6 wrong | 4 |
-| gpt-oss-20b, as today | see the end of this page | | |
+| gpt-oss-20b, as today | 29 of 40 | 14 right, 3 wrong | 8 |
 
 - Gemma: about 21 neurons a sentence. Every answer is in `40-gemma-istruzioni-di-oggi.txt`. Its worst mistakes are meanings read backwards: tired legs became much effort (4), "no tour buses" became little wild (1).
 - Gemma with thinking on: about 5 minutes a sentence on this computer. Stopped, no result.
@@ -44,4 +44,9 @@ Never run the model together with the full tests: a model takes 12 of 16 GB of m
 
 ## Today's model on the same 40 sentences
 
-Still running when this page was written (28 done). The result will be added here.
+Finished on 29 December 2026, no answer lost to an error. Every answer is in `40-gpt-oss-istruzioni-di-oggi.md`.
+
+- **29 of 40, against 31 for Gemma.** Two sentences are too few to call one better than the other.
+- They fail in different ways. gpt-oss leaves things open: 8 times against 4. Gemma answers more and is wrong more: 6 times against 3. A wrong answer is worse than an open one, because the person then gets trips for something they did not say; an open one only means one more question.
+- gpt-oss costs about 60 neurons a sentence (measured on the last 10), Gemma about 21.
+- So the reason to go to Gemma is the cost, and only if `gemma-2-istruzioni-nuove.patch.md` takes away the meanings read backwards.
