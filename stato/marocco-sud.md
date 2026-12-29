@@ -28,7 +28,7 @@ Good to know:
 - **From a source:** `ma-tombe-saadiane` 09:00-16:15. The ticket page of the ministry of culture (e-services.minculture.gov.ma, read on 29 December 2026) says "Horaires de visite: 9h-17h"; the visit is 45 minutes.
 - **`"light"`, our judgement**, open country with no gate and no ticket in the text: `ma-dades`, `ma-todra`, `ma-nkob`, `ma-ameln`, `ma-rocce-dipinte`, `ma-ait-mansour`, `ma-legzira`, `ma-paradise-valley`. In November the written afternoon at Nkob ends about 7 minutes after sunset, and Legzira 3 to 17 minutes after.
 - **Left empty:** `ma-ouzoud` (organised tour), `ma-imlil` and `ma-souss-massa` (the hour is the guide's), `ma-telouet` and `ma-tamnougalt` (a ticket, no hours found), `ma-atlas-studios` and `ma-amridil` (search results disagree, their pages do not open here), `ma-rissani` and `ma-tiznit` (souks, no hours), `ma-taroudant` (a town, not open country).
-- **`ma-erg-chebbi` is for the sunset:** the format has no key for it, and `"light"` would end the visit before sunset. Asked to the lead chat.
+- **`ma-erg-chebbi` is for the sunset:** `open: "sunset"` since 29 December 2026 (`"light"` would end the visit before it).
 
 ## Idea of 29 December 2026: Marrakech and Essaouira by bus
 

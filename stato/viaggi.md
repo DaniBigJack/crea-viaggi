@@ -192,7 +192,7 @@ Places without `open` in the 23 destinations online: 122 before, 54 now. Each de
 
 - **`"light"`, our judgement**, free open country in their own text: `al-bogove`, `al-vjosa`, `al-gjipe`, `al-benje` (free in 2026, but there are works and a ticket may come: check in spring). At the end of September the written evening at Bënjë, 17:30-19:00, ends about 35 minutes after sunset.
 - **Left empty:** `al-syri` (a small ticket at the gate; guides say 7-19, 8-20 or until 16 in winter); `al-butrint` (search results: 8:30-20 from April to October, last entry 18; 9-17:30 in winter; butrint.al and himara.net are closed here); `al-osum` (guide); `al-bazar` (a town, also in the evening); `al-gjiro` (nothing new, see above).
-- **`al-himare` is for the sunset:** no key for it. Asked to the lead chat.
+- **`al-himare` is for the sunset:** `open: "sunset"` since 29 December 2026.
 
 **Croatia**
 
@@ -204,7 +204,7 @@ Places without `open` in the 23 destinations online: 122 before, 54 now. Each de
 
 **Trips written at an hour that does not fit** (not changed; told to the lead chat): the Geiranger boat, see `norvegia-occidentale.md`; the whales of Kaikoura, check-in at 10:00 and not 10:30, see `nuova-zelanda-sud.md`; Glaumbær at the weekend after 20 September, see above.
 
-**A key that is missing:** "at sunset", for `al-himare`, `ma-erg-chebbi` and `nz-wanaka`. **A fault of the app:** see `nz-tekapo` in `nuova-zelanda-sud.md`.
+**The key that was missing** is there since 29 December 2026: `open: "sunset"`, on `al-himare`, `ma-erg-chebbi` and `nz-oamaru`.
 
 **`strumenti/misura-posti.js`:** 1,478 places offered and 700 with a day, the same before and after, and the same in every destination.
 
