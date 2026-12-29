@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/cile-laghi`, from main `b10ee6c`. Work of 29 December 2026.
 
-**State, 29 December 2026, evening: trips 1 and 2 are written and pass `valida.ps1`. 60 € and 70 € a day per person for two, local buses not counted. 17 places, 5 drafts without a photo, 11 rides. Joined with main of 17:17 UTC (northern Vietnam). Not on main, not published. Open points: section "Part 2: what is written". Trip 3 only later.**
+**State, 29 December 2026, evening: trips 1 and 2 are written and pass `valida.ps1`. 60 € and 70 € a day per person for two, local buses not counted. 17 places, 5 drafts without a photo, 11 rides. Joined with main of 17:17 UTC (northern Vietnam). Online since 29 December 2026, with Daniele's yes. Open points: section "Part 2: what is written". Trip 3 only later.**
 
 How sure a fact is:
 - **Page** = the page was opened and read on 29 December 2026.

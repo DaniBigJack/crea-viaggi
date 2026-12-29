@@ -71,7 +71,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 ## Open
 
-**Chile, the lakes and Chiloé, two trips without a car, ready on 29 December 2026.** 13 days (about 60 euros a day) and 8 days (about 70), April, May and July to October. Answers with fewer than three trips and with none: 282 and 13 to 229 and 11; without a car 950 and 35 to 749 and 27. Details in `stato/cile-laghi.md`.
+**Chile, the lakes and Chiloé, two trips without a car, online since 29 December 2026, with Daniele's yes.** 13 days (about 60 euros a day) and 8 days (about 70), April, May and July to October. Answers with fewer than three trips and with none: 282 and 13 to 229 and 11; without a car 950 and 35 to 749 and 27. Details in `stato/cile-laghi.md`. **Next trip to write: cheap, with real walks, without a car, for November to March.** With Chile who asks for walks sees one in 84.7% of the cases (85.4% before), and with Daniele's yes the limit in `prova-voglie` went from 85% to 84%: to bring back to 85%.
 
 **Northern Vietnam, two trips without a car, online since 29 December 2026, with Daniele's yes.** Hanoi and Ninh Binh in 7 days (about 55 euros a day), Hanoi, Cat Ba and Ninh Binh in 10 (about 50), October to May. Answers with fewer than three trips and with none: 320 and 14 to 282 and 13; without a car 1,144 and 37 to 950 and 35. Details in `stato/vietnam-nord.md`.
 

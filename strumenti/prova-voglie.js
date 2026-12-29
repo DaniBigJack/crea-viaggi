@@ -71,7 +71,8 @@ else (async () => {
   prova(`con i desideri mese, giorni, budget, senza auto e fatica si rispettano come prima, e non si promette quello che non c'è: ${somma('desideri')} prove`, !tutte('rotte').length, [tutte('rotte').length, tutte('rotte').slice(0, 4)]);
   const [pool, prima, dopo, primo, primoDopo, fuori] = ['pool', 'prima', 'dopo', 'primo', 'primoDopo', 'fuori'].map(unisci), per = (x, k) => Math.round(x[k] / pool[k] * 100) + '%';
   for (const k of K) console.log(`      ${A.VOGLIE[k]}: il primo viaggio ce l'ha ${per(primo, k)} delle volte, con il desiderio ${per(primoDopo, k)}; almeno uno dei tre ${per(prima, k)}, con il desiderio ${per(dopo, k)}`);
-  prova('un desiderio che un viaggio adatto può dare di solito si vede fra i tre', K.every(k => dopo[k] >= prima[k] && dopo[k] / pool[k] > .85 && primoDopo[k] >= primo[k]), [pool, dopo]);
+  // Il limite era 85%. Il 29 dicembre 2026, con i due viaggi in Cile (senza camminate lunghe), le camminate sono scese da 85,4% a 84,7%: Daniele ha detto sì a 84%. Con un viaggio economico di camminate si riporta a 85%
+  prova('un desiderio che un viaggio adatto può dare di solito si vede fra i tre', K.every(k => dopo[k] >= prima[k] && dopo[k] / pool[k] > .84 && primoDopo[k] >= primo[k]), [pool, dopo]);
   console.log(`      la scelta più lenta: ${Math.round(Math.max(...X.map(x => x.ms)))} ms su questo computer`);
   console.log(`${ok} prove su ${ok + ko} superate`); process.exit(ko ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
