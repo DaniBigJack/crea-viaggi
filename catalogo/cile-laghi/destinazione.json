@@ -20,9 +20,9 @@
   "text": "Vulcani innevati che si specchiano nei laghi, cittadine di legno fondate dai coloni tedeschi e, oltre un canale, l'isola di Chiloé con le sue chiese senza chiodi e le case sull'acqua. Fa fresco tutto l'anno e piove spesso: si viene per i colori dopo la pioggia, le zuppe calde e la calma.",
   "cover": "castro-palafitte",
   "categories": {
-    "laghi": "Laghi",
+    "lago": "Laghi",
     "natura": "Vulcani e cascate",
-    "chiese": "Chiese di legno",
+    "chiesa": "Chiese di legno",
     "citta": "Città e case di legno",
     "storia": "Storia",
     "mare": "Porti e baie"
@@ -31,14 +31,14 @@
     [
       "laghi, vulcani e cascate",
       [
-        "laghi",
+        "lago",
         "natura"
       ]
     ],
     [
-      "chiese",
+      "chiesa",
       [
-        "chiese"
+        "chiesa"
       ]
     ],
     [

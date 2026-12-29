@@ -296,7 +296,7 @@
    "destination": "vietnam-nord",
    "base": "tam-coc",
    "name": "Le grotte di Trang An in barca",
-   "category": "barca",
+   "category": "battello",
    "ll": [
     20.2527,
     105.9182
@@ -342,7 +342,7 @@
    "destination": "vietnam-nord",
    "base": "tam-coc",
    "name": "Tam Coc, tre grotte tra il riso",
-   "category": "barca",
+   "category": "battello",
    "ll": [
     20.2159,
     105.9368
@@ -542,7 +542,7 @@
    "destination": "vietnam-nord",
    "base": "tam-coc",
    "name": "La laguna di Van Long",
-   "category": "barca",
+   "category": "battello",
    "ll": [
     20.3731,
     105.8731
@@ -587,7 +587,7 @@
    "destination": "vietnam-nord",
    "base": "cat-ba",
    "name": "La baia di Lan Ha in barca",
-   "category": "barca",
+   "category": "battello",
    "ll": [
     20.76,
     107.12

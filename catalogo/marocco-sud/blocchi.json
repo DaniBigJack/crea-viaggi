@@ -811,6 +811,7 @@
         12
       ],
       "duration_h": 4,
+      "walk": {"km": 11, "up_m": null, "hours": 3.5},
       "difficulty": 2,
       "wild": 4,
       "cost_eur": 0,

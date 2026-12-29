@@ -24,7 +24,7 @@
   "tempio": "Templi e pagode",
   "museo": "Musei e teatro",
   "storia": "Storia",
-  "barca": "In barca",
+  "battello": "In barca",
   "natura": "Natura",
   "villaggio": "Paesi",
   "panorama": "Dall'alto",
@@ -40,7 +40,7 @@
   [
    "giri in barca",
    [
-    "barca"
+    "battello"
    ]
   ],
   [

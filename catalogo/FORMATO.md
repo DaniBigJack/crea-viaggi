@@ -163,7 +163,7 @@ Leave both keys out when the page says:
 | `id` | yes | Country prefix and name: `al-osum`. Unique in the whole catalogue, never reused |
 | `destination`, `base` | yes | Folder id; the base it is normally visited from |
 | `name`, `text` | yes | Italian. No prices in `text`: they go in `cost_eur` and `cost_note` |
-| `category` | yes | One of `categories` in `destinazione.json` |
+| `category` | yes | One of `categories` in `destinazione.json`. Take the key from the ones already in the catalogue (`lago`, not `laghi`; `chiesa`, not `chiese`; `battello`, not `barca`): the wishes («Che cosa ti piace?») know only those. `prova-voglie` prints the keys it does not know |
 | `ll` | yes | `[lat, lng]`, inside the map outline |
 | `months` | yes | Months when it is open **and** safe. A hard filter |
 | `duration_h` | yes | Time on the spot, without driving |
@@ -174,7 +174,7 @@ Leave both keys out when the page says:
 | `optional` | yes | `true` needs `alternative` |
 | `weather` | yes | `true` if weather, water level or season can stop it: a day with it needs `plan_b` |
 | `warning` | no | Safety |
-| `walk` | no | `{ "km", "up_m", "hours" }`, each may be `null` |
+| `walk` | no | `{ "km", "up_m", "hours" }`, each may be `null`. Write it whenever the text gives a distance or a time on foot: without it a real walk does not count for who asks for walks |
 | `vehicle` | no | `"4x4"` when a normal car is not allowed or not suitable. Fine on `4x4` and `guided` trips, or with `pickup` |
 | `guide` | no | `true` if it cannot be done without a guide (safari, glacier) |
 | `pickup` | no | `true` if the organiser collects people at `base` and brings them back. `duration_h` then includes the ride |

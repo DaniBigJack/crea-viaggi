@@ -554,6 +554,7 @@
         8
       ],
       "duration_h": 3,
+      "walk": {"km": null, "up_m": null, "hours": 2},
       "difficulty": 3,
       "wild": 3,
       "cost_eur": 11.2,

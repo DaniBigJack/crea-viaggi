@@ -6,7 +6,7 @@
       "destination": "cile-laghi",
       "base": "puerto-varas",
       "name": "Il lungolago di Puerto Varas",
-      "category": "laghi",
+      "category": "lago",
       "ll": [
         -41.320861,
         -72.979828
@@ -52,7 +52,7 @@
       "destination": "cile-laghi",
       "base": "puerto-varas",
       "name": "La chiesa dai tetti rossi",
-      "category": "chiese",
+      "category": "chiesa",
       "ll": [
         -41.32044,
         -72.98606
@@ -152,7 +152,7 @@
       "destination": "cile-laghi",
       "base": "puerto-varas",
       "name": "Il lungolago di Frutillar",
-      "category": "laghi",
+      "category": "lago",
       "ll": [
         -41.134096,
         -73.02892
@@ -243,7 +243,7 @@
       "destination": "cile-laghi",
       "base": "puerto-varas",
       "name": "Llanquihue, dove nasce il fiume",
-      "category": "laghi",
+      "category": "lago",
       "ll": [
         -41.264,
         -73.002
@@ -437,7 +437,7 @@
       "destination": "cile-laghi",
       "base": "puerto-varas",
       "name": "In battello sul lago verde fino a Peulla",
-      "category": "laghi",
+      "category": "lago",
       "ll": [
         -41.1378,
         -72.4006
@@ -534,7 +534,7 @@
       "destination": "cile-laghi",
       "base": "castro",
       "name": "San Francisco, la chiesa gialla e viola",
-      "category": "chiese",
+      "category": "chiesa",
       "ll": [
         -42.481528,
         -73.763976
@@ -669,7 +669,7 @@
       "destination": "cile-laghi",
       "base": "castro",
       "name": "Dalcahue, i nove archi e le cucine sul canale",
-      "category": "chiese",
+      "category": "chiesa",
       "ll": [
         -42.379138,
         -73.647436
@@ -715,7 +715,7 @@
       "destination": "cile-laghi",
       "base": "castro",
       "name": "La chiesa più antica, ad Achao",
-      "category": "chiese",
+      "category": "chiesa",
       "ll": [
         -42.472686,
         -73.491205
