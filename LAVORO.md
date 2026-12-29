@@ -32,7 +32,7 @@ The app must understand everything `FORMATO.md` allows. A format change goes onl
 
 ## Publishing
 
-**On 24 December 2026 Daniele gave the overview chat the lead and permission to work completely on its own, publishing included: do not wait for their ok.** Publish when all the checks below pass, then tell them what is new. The app chat does the same once Daniele has told it so in its own chat. Only one chat publishes at a time.
+**On 24 December 2026 Daniele gave the overview chat the lead and permission to work completely on its own, publishing included: do not wait for their ok.** Publish when all the checks below pass, then tell them what is new. **Confirmed by Daniele on 29 December 2026, for all the chats: "Publish without asking".** It replaces the "wait for a clear yes" of 28 December (mailbox message 94). The app chat does the same once Daniele has told it so in its own chat. Only one chat publishes at a time.
 
 1. `git fetch origin main` and merge it into your branch. For a conflict in `sw.js` or `sommario.json`, take either version: step 2 writes them again.
 2. After new or changed photos: `python strumenti/foto-leggere.py` (light copies: publish `foto/` too). Then `strumenti/build.ps1` (checks the catalogue, writes the generated files).
