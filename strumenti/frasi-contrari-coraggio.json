@@ -53,5 +53,6 @@
 ["a ferragosto voglio stare in infradito",{"clima":2,"mese":8,"forse":["mare","cammini","natura","citta"]}],
 ["non voglio stare in infradito",{"clima":[null,0,1],"forse":["mare","cammini","natura","citta"]}],
 ["mio figlio neonato lo teniamo dai nonni",{"forse":["mare","cammini","natura","citta"]}],
-["d'estate voglio stare in maniche corte",{"clima":2,"forse":["mare","cammini","natura","citta"]}]
+["d'estate voglio stare in maniche corte",{"clima":2,"forse":["mare","cammini","natura","citta"]}],
+["guido tutto il giorno per lavoro, in vacanza basta",{"senza":true,"persone":[null,1]}]
 ]
