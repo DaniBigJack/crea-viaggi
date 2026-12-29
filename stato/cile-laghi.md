@@ -146,6 +146,8 @@ The tourist office of Puerto Varas links to **www.busescruzdelsur.cl**: closed t
 
 **The facts of the book and of the quiz were checked again against the pages read**, and the ones without a source were taken out.
 
+**Tests** (29 December 2026, with both trips): all the list of `LAVORO.md` plus `prova-scambi`, 0 errors; `prova-pagine` alone, 151 ok. `prova-pagine.js` reads any word after its name as a filter: with `--trace off` it runs 3 checks only, so it goes without arguments. `prova-regole` is not in the list and needs the database emulator: not run.
+
 **Still missing for 18-25 places:** photos of Chonchi, Cucao, Nercón and the two museums of Ancud (their drafts are written), and of the theatre of Frutillar.
 
 ## More facts read on 29 December 2026 (all Page)
@@ -179,6 +181,18 @@ Exchange of 29 December 2026: 1 € = 1,084.02 CLP (open.er-api.com, Page).
 
 Script in the scratchpad, on `abbina.js` of main. All months, 4-14 days, budgets 0-2, climates 0-2, wildness 1-5, effort 1-5, with and without a car. Base on main: 320 answers with fewer than three trips and 14 with none; without a car 1,144 and 37: the same numbers as `STATO-CATALOGO.md`.
 
+**Careful: the two columns ADD two kinds of question**, all answers and the same answers with "solo viaggi senza auto". Example: 187 = 35 + 152, and 10 empty ones = 2 + 8.
+
+**Measured again with the real trips, not with trial shapes** (29 December 2026, script on `abbina.js` of this branch):
+
+| Catalogue | All: fewer than three | All: none | Without a car: fewer than three | Without a car: none |
+|---|---|---|---|---|
+| without Chile | 320 | 14 | 1,144 | 37 |
+| with trip 1 | 285 | 12 | 992 | 29 |
+| with trips 1 and 2 | **267** | **12** | **943** | **29** |
+
+So 53 + 201 = 254 answers reach three trips and 2 + 8 = 10 empty ones are filled: the same as the forecast. Without the filter on the car, 40 of the 53 are "cold and low budget".
+
 | Trips added (real climate of Puerto Montt) | Reach three trips | Empty ones filled |
 |---|---|---|
 | 13 days, May-August, 70-80 €, effort 1 (the trial) | 136 | 10 |
@@ -203,7 +217,7 @@ Script in the scratchpad, on `abbina.js` of main. All months, 4-14 days, budgets
 | 2. Volcano, lake and ocean | 8, no car | the same | about 80-90 € | 3 | 2 | Puerto Varas about 4, Castro about 3 |
 | 3. Summer with the penguins (optional) | 10 | November-March | about 85 € | 3 | 2 | Puerto Varas, Ancud, Castro |
 
-- **Gain**: trip 1 alone 187 answers and 10 empty ones; trips 1 and 2, 254 and 10; all three, 301 and 10. If July and August are left out: 93 and 1 with trip 1, 105 and 1 with two.
+- **Gain** (all answers and "senza auto" added together): trip 1 alone 187 answers and 10 empty ones; trips 1 and 2, 254 and 10; all three, 301 and 10. If July and August are left out: 93 and 1 with trip 1, 105 and 1 with two.
 - **June is left out**: shortest days, least sun (53 hours in the month), most days with rain in Puerto Montt (19). With June trip 1 would give 204.
 - **Valdivia is left out**: wetter, gov.uk asks for caution in Los Ríos, hours more on the road.
 - Nights, days and cost are a draft: to count again when the days are written.
