@@ -219,3 +219,19 @@ Places without `open` in the 23 destinations online: 122 before, 54 now. Each de
 | `is-ring-road` day 6 | Hverir 17:00, Dimmuborgir 18:00 | 16:05, 17:30 |
 
 `is-selvaggia` day 4 (Glaumbær) stays: only the warning on the place. **Who already has one of these trips** finds the new hours at the next opening with the network, because the days are made again from the catalogue; the list of things to book shows the new hour of the boat too. Compared 695 trips made with the catalogue online (f62c782) and with this one, 107 of them changed by people: all open, and nothing else is different.
+
+## What the catalogue still misses: summer + cold + cheap (29 December 2026)
+
+Measured with invented trips on top of the five winter trips of that day. Cold means an average maximum below 16 °C, cheap at most 80 euros a day. The best shape is **13 days, no car, effort 1, May to August**: at 70 euros 136 answers reach three trips and 10 empty ones get a first trip; at 95 euros 114 and 6; with effort 2 and 70 euros 103 and 10. June to August only: 108 to 111. June and July only: 56 to 59.
+
+Average maximum in May, June, July, August (climate tables of Wikipedia, 1991-2020 except El Alto, whose years were not read; to be checked with the national service):
+
+| Place | May | June | July | August | viaggiaresicuri.it, read on 29 December 2026 |
+|---|---|---|---|---|---|
+| Puerto Montt, Chile (lakes and Chiloé) | 12.9 | 10.5 | 10.2 | 11.2 | nothing against this area; state of emergency further north (Araucanía, Biobío, Arauco); red alert for El Niño 2026-2027 |
+| Puno, Peru | 15.5 | 14.8 | 14.9 | 15.7 | asks people to avoid the inner parts of the country: **no** |
+| El Alto, Bolivia | 14.4 | 14.0 | 13.5 | 13.7 | asks people to avoid buses between towns; robberies around Lake Titicaca: **no** |
+| Buenos Aires, Aeroparque | 18.4 | 15.5 | 14.4 | 16.5 | cold only in June and July |
+| Montevideo | 18.5 | 15.6 | 14.7 | 16.7 | not read; cold only in June and July |
+
+**First choice: the lakes of Chile and Chiloé** (Puerto Varas, Puerto Montt, Castro, perhaps Valdivia). Not checked yet: the real cost of a day (guides go from about 45 to 130 dollars), what stays open and which boats run from May to August, rain and short days, photos.
