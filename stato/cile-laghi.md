@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/cile-laghi`, from main `b10ee6c`. Work of 29 December 2026.
 
-**State: the plan is accepted by the lead chat (29 December 2026): trips 1 and 2; trip 3 only later. July and August stay only if opened pages confirm them: see "July and August" below. No place, ride or trip is written yet.**
+**State: part 2 is running. The plan is accepted by the lead chat (29 December 2026): trips 1 and 2; trip 3 only later. July and August stay. Being written now: the folder `catalogo/cile-laghi/`, first trip 1.**
 
 How sure a fact is:
 - **Page** = the page was opened and read on 29 December 2026.
@@ -106,6 +106,30 @@ The tourist office of Puerto Varas links to **www.busescruzdelsur.cl**: closed t
 - Tourist office of Puerto Varas: Del Salvador 320, Monday-Friday 10-14 and 15-18, Saturday 10-13.
 - **Not a page to use**: museosaustral.cl does not answer, and with `www` it is closed; the register has the hours of Frutillar.
 
+## Decided by the lead chat (29 December 2026, evening)
+
+- **July and August stay.** Falls, park, churches, lake boat, ferry and museums are confirmed on opened pages. For the buses we have only that the line exists: no page shows a winter stop, no page shows the hours.
+- So: no hour and no frequency for the bus Puerto Montt-Castro, but "orari da verificare" and the site of the company; no day may depend on a precise bus; on a bus day little else, and nothing that closes in the late afternoon; the same for the minibuses to Petrohué (ask the driver about the way back; falls until 17:00, last entry 16:30); one light day before the flight home.
+- Churches: "aperte d'inverno, orari da verificare". **The source is of August 2023.**
+- Every day needs a plan indoors. The first lines of the trip say the rain, the storms and the hantavirus alert.
+- The price is counted with COSTI.md and written as it comes out, also over 80 €. The number goes to the lead chat before the trip is closed.
+- One place for the stilt houses of Castro, not two: the photos do not say which row they show. Castro days with Dalcahue and Achao. Without a photo, so not in a trip: Chonchi, Cucao, El Tepual, market of Dalcahue, Vilupulli, Nercón, the museum of Frutillar.
+- Asked, waiting: the sites dtpr.gob.cl and ellanquihue.cl (bus fares) and 18 photo files. If the answer is no: "prezzo non trovato" on those rides.
+
+## More facts read on 29 December 2026 (all Page)
+
+- **Private car from the airport**, nomades.com id1701: El Tepual-Puerto Varas, for two people 17,500 CLP each (alone 35,000; three 12,000; four 13,500), every day until 31 December 2027, a person waits with a sign, to book 3 days before. To Puerto Montt (id2203) 19,000 each for two, 30 minutes.
+- **Day tour of the volcano and the falls**, nomades.com id538: all year, every day, 8:20-19:30, 28,000 CLP, picked up at the lodging in the centre and brought back, at least 4 people, money back if the weather stops it. Not included: park ticket (online, the day before at the latest), chairlift 23,000, small boat 11,000, lunch 10,000-15,000. Stops: Ensenada, Laguna Verde, base of the volcano, falls, Lago Todos los Santos.
+- Half day Llanquihue-Frutillar-Puerto Octay (id490): all year, 9:00-13:30, 30,000 CLP, at least 4. Dalcahue-Achao from Castro (id985): 132,000 CLP, 10-17.
+- Boat Petrohué-Peulla (id1699): all year, every day until the end of 2027, 7:30-18:30; the hour of the way back can change. Entry of the park for non-residents only from 7 September to 13 April.
+- **Buses.** Cruz del Sur (new site busescds.online, no robots.txt): "salidas diarias", own terminals in Ancud and Castro; no timetable on the page. From Puerto Varas: terminal San Francisco 1317 (Cruz del Sur), Ramón Ricardo Rosas 1017 (ETM), turismo.ptovaras.cl. Wikivoyage: Puerto Montt-Castro 6,000 CLP in 2019, ferry included; Ancud about 6,500, 2.5 hours. Local buses Puerto Montt-Puerto Varas-Llanquihue-Frutillar run often (Wikivoyage). "Frequent buses" between Ancud, Castro, Dalcahue and Chonchi (loslagos.travel, 5 February 2025).
+- **Rooms**, INE, boletín EMAT: average price of a room sold in Los Lagos 75,986 CLP in August 2026 (about 70 €), 84,609 in October 2026 (about 78 €). The bulletin does not say if VAT is in it.
+- **Food**: curanto in the market kitchens 10,000-15,000 CLP (loslagos.travel, 21 August 2026); Routard: meals 20-25 € a day each.
+- Park of Chiloé, Cucao: about 8,200 CLP for a foreign adult (loslagos.travel, Wild Chiloé).
+- Museo de la Papa, Dalcahue: Thursday-Sunday 10-17. Museo de las Iglesias of Ancud closed also at Easter, 1 and 21 May, 18-19 September, 31 October, 1 November, 25 December, 1 January.
+- Holidays: en.wikipedia.org "Public holidays in Chile" gives the fixed days and the rule of the Monday; latercera.com is closed to us.
+- Solar eclipse, ring of fire, on 6 February 2027 over Chiloé: summer, not in these trips.
+
 ## Cost of a day, two people, without the flight
 
 Exchange of 29 December 2026: 1 € = 1,084.02 CLP (open.er-api.com, Page).
@@ -137,7 +161,7 @@ Script in the scratchpad, on `abbina.js` of main. All months, 4-14 days, budgets
 | 13 + 8 days without June | 254 | 10 |
 | 13 + 8 without June, and 10 days November-March at 85 € | 301 | 10 |
 
-## The plan sent to the lead chat (29 December 2026, waiting for the answer)
+## The plan sent to the lead chat (29 December 2026, accepted)
 
 **A yes with conditions.** The cold and the price hold, the region works in winter, the gain is over 80 even in the prudent version. It rains a lot, and the trip must say so in its first lines.
 
