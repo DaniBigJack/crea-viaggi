@@ -130,3 +130,13 @@ Both KEF - KEF, `vehicle` "public". 11 new places, 3 links (`is-bus-aeroporto`, 
 `is-glaumbaer` has `open` 10:00-15:00. The page of northiceland.is, opened again on 28 December 2026: 20 May to 20 September every day 10-18; from 1 April to 19 May and from 21 September to 20 October only on weekdays, 10-16. The shorter one counts. It still gives the prices of 2023 and 2024.
 
 **A day that can clash:** `is-selvaggia` goes there on day 4 at 14:00, also in September. On a Saturday or Sunday after 20 September (25 and 26 September 2027) the farm is closed. `closed_days` cannot say "from 21 September", so only the warning says it.
+
+## Opening hours in `open`, 29 December 2026
+
+18 of the 20 places without `open` have it now.
+
+- `is-vidgelmir` 09:00-16:30: guidetoiceland.is, page of the cave, read on 29 December 2026: every day 9 to 18; one hour and a half before closing. The hour of each tour is seen only when one books. The site of the cave is closed to this network.
+- **`"light"`, our judgement:** nature beside the road or on a trail, no gate and no closing hour in the text or in the source: `is-dynjandi`, `is-godafoss`, `is-aldeyjarfoss`, `is-dimmuborgir`, `is-hverfjall`, `is-hverir`, `is-dettifoss`, `is-askja`, `is-kerlingarfjoll`, `is-haifoss`, `is-hengifoss`, `is-hvalnes`, `is-jokulsarlon`, `is-svartifoss`, `is-kolugljufur`, `is-asbyrgi`. `is-stokksnes` has a ticket, but guidetoiceland.is says "all days, 24 hours".
+- **Left empty:** `is-husavik`: northsailing.is is closed to this network, and the other pages do not agree (9:00 in one, 13:00 every day in another). `is-costa-sud-bus`: re.is opened again, the hour of departure is only in the booking.
+- `is-ring-road` day 6, `is-dimmuborgir` from 18:00 to 19:00: on 30 September the sun sets at 18:44. A quarter of an hour of twilight, only in the last days of the month: not changed.
+- **`is-glaumbaer` read again** on northiceland.is on 29 December 2026: the same as on the 28th. 25 and 26 September 2027 are still the days to look at in `is-selvaggia`.
