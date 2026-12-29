@@ -82,3 +82,9 @@ Good to know:
 - Book: every chapter shown is checked. Only `bordalsgjelet` is not, and it is a draft.
 - Climate is the 1991-2020 average for Bergen, because Open-Meteo had reached its daily limit.
 - Use the cloud environment `crea-viaggi`: it already allows the sites needed. `visitnorway.com` refuses automatic reading.
+
+## Opening hours of Borgund, 28 December 2026
+
+`no-borgund`: `open` 09:30-16:00 and `closed_dates` 17 May, from fortidsminneforeningen.no opened on 28 December 2026 (season 2026, 15 April to 14 October: every day 9:30-17, closed on 17 May). The days of the routes are inside. Hours of 2027: read again in spring.
+
+`no-allmannajuvet` stays without `open`: outside it is free, and 10:30 and 13:30 are only the guided tours in the mine.

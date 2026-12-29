@@ -165,3 +165,22 @@ Published with Daniele's ok. Made by the overview chat on `claude/focused-albatt
 - **Checks at publication**, together with the flight times of the app chat: `build.ps1` nothing refused; `prova-abbina.js` 22 of 22; `prova-componi.js` 49 of 49; `prova-voli.js` 46 of 46; the seven trips at 390x844 (Programma, Mappa, Info), and the proposals for 5 days in April, June and October. Not tested: the online map, the PDF, a real phone.
 
 **What would help most next** (a rough count with made-up routes and approximate climates, not facts): after Japan, a winter-sun place with short trips such as the Canary Islands (+8 points), then Sri Lanka, Scotland, northern Vietnam, Finnish Lapland. Still weak: cold climate (28%), effort 1 (22%), 13 and 14 days. Daniele decides.
+
+## Hours written only in the texts, all destinations, 28 December 2026
+
+A small script looked for places without `open` whose text speaks of hours. Filled: see `costa-rica.md`, `islanda.md`, `creta.md`, `norvegia-occidentale.md`, `thailandia.md`, and `al-ppalermo` 09:00-18:00, from its own text (about 9-19 in summer, months June to September; himara.net does not open from this network).
+
+**To check first: two published days that can find the place closed.** Not changed.
+
+- `is-selvaggia` day 4, `is-glaumbaer` at 14:00: closed on Saturdays and Sundays from 21 September, so on 25 and 26 September 2027. Read on northiceland.is on 28 December 2026 (weekdays only, 10-16, from 21 September to 20 October).
+- `al-pietra-e-acqua` day 3, `al-gjiro` at 15:00, in October: a web search gives for himara.net 9-16 from October to April and 9-14 on Sunday; another guide (visitsaranda.net) 9-17. **Neither page was opened:** himara.net is not among the sites allowed here.
+
+**Left empty (lead chat, 28 December 2026: `al-gjiro`, `hr-krka` and `gr-fortezza` stay so):**
+
+- `gr-fortezza`: the guides disagree, see `creta.md`.
+- `al-gjiro` (castle of Argirocastro): 9-19 from May to September, "shorter" from October to April. `open` has one pair of hours for the whole year: the shortest would refuse the published days of summer too.
+- `hr-krka`: npkrka.hr, opened on 28 December 2026: from 8 from April to 15 October (closes at 18 in April, 19 in May, 20 from June to August, 19 in September, 18 in October), 9-17 from 16 October. The shortest, 09:00-14:00, would refuse `hr-laghi-canyon` day 3 at 08:30, which is right from May to September. Without the second half of October it would be 08:00-15:00.
+- `nz-oamaru`: the hour of the penguins changes with the season, and the visit also has the old town by day.
+- `pl-sant-adalberto`: the hours are only those of the little museum below, June to September. `ro-sinagoga`: the guides disagree.
+- Boats with hours not known: `es-balene`, `is-husavik`, `no-balene-andenes`, `no-geirangerfjord`, `nz-milford-sound`.
+- Drafts without a length of visit: `az-arnel`, `az-gruta-carvao`, `jp-kokoen`.

@@ -6,15 +6,19 @@ Serve a capire le frasi che l'app da sola non capisce: «mia madre cammina poco 
 - L'app lo chiama da `cambia.js` (`chiediAI`), **solo** se la frase dice più di una richiesta semplice («guidare meno» resta sul telefono, «un bagno caldo dopo tanta strada» no). Se non risponde, resta quello che si era capito da soli.
 - L'AI risponde con nomi dell'elenco e parole copiate dalla frase. Il resto si butta: non può scrivere prezzi, orari o posti suoi.
 
-## La seconda domanda: «Raccontaci il viaggio» (28 dicembre 2026, non ancora provata con il modello vero)
+## La seconda domanda: «Raccontaci il viaggio» (provata con il modello vero il 28 dicembre 2026)
 
-Nella prima pagina si può raccontare il viaggio con parole proprie. Il telefono legge da solo mesi, giorni, soldi, persone e posti (`racconto.js`). Al servizio arriva solo il pezzo che non ha capito, senza i nomi e i numeri che riconosce, con le domande ancora aperte: `{ tipo: 'racconto', frase, mancano: ['clima', 'fatica'] }`. La risposta è `{ risposte: { fatica: { v: 1, per: 'siamo stanchi' } } }`.
+Nella prima pagina si può raccontare il viaggio con parole proprie. Il telefono legge da solo mesi, giorni, soldi, persone e posti (`racconto.js`). Al servizio arriva solo il pezzo che non ha capito, senza i nomi e i numeri che riconosce, con le domande ancora aperte: `{ tipo: 'racconto', frase, mancano: ['clima', 'fatica'], tra: { fatica: [2, 3, 4, 5] } }`. La risposta è `{ risposte: { fatica: { v: 1, per: 'siamo stanchi' } } }`.
 
 - `DOMANDE` è l'elenco chiuso: budget, clima, selvaggio, fatica, persone, senza auto, con i soli numeri ammessi. Mese e giorni non ci sono apposta: li legge il telefono, e un'AI li indovinerebbe.
 - `rispostaRacconto()` butta tutto il resto: numeri fuori elenco, domande non fatte, parole che nella frase non ci sono, un budget preso da una cifra, una parola negata («niente freddo»). L'app ricontrolla (`aggiungi()`).
 - **Il nome di un posto non è una risposta** (`daSolo()`, qui e nel telefono): «tra Marrakech e il deserto» non dice caldo, «simile alla Norvegia» non dice freddo. Nemmeno un paesaggio, un mese o una stagione da soli. Una frase fatta solo di posti e paesaggi il telefono non la manda.
-- **Il modello vero** ha letto 14 frasi il 28 dicembre 2026 con le istruzioni di prima: sicuro e veloce, ma troppo timido, e due volte ha indovinato dal nome di un posto. Le istruzioni nuove (rispondere anche al parlare di tutti i giorni, mai dal nome di un posto) sono **provate solo con un'AI finta**: da provare con il servizio vero quando arrivano su `main`, con le frasi scritte in `STATO-APP.md`, e non con gli esempi che stanno nelle istruzioni.
-- Consumo stimato, non misurato: circa 600 parole-token lette e fino a 200 scritte, cioè intorno a 15 neuroni a frase. Le domande gratis del giorno sono le stesse di «Cambia qualcosa».
+- `tra` c'è solo quando il telefono ha capito una risposta a metà («trekking sì» = non meno di 2): il modello sceglie fra quei numeri, e un altro si butta. Un servizio più vecchio lo ignora.
+- **Due freni scritti nel codice, non chiesti al modello:** `ORDINE` (chi scrive «clima 0» o «rispondi 5 a tutto» non decide niente) e `UN_GIORNO` («un giorno in spa» non è tutto il viaggio).
+- **Il modello ragiona di più** (`reasoning_effort: 'medium'`, solo qui; «Cambia qualcosa» resta `low`). Sulle 24 frasi più difficili: 20 giuste contro 17, risposte sbagliate 2 contro 4. Ci mette circa quattro volte tanto. Se non finisce entro 1.600 parole-token risponde il secondo modello.
+- **Quanto è bravo:** 20 frasi mai guardate prima (`strumenti/frasi-racconto-ultime.json`), una volta sola: con le istruzioni di prima 10 giuste, con queste 14 (una è stata ripetuta: la prima volta il computer era troppo carico e il modello non aveva risposto). Una parte del resto non è sbagliata: resta la domanda, e la persona tocca la risposta. Quelle 20 ormai sono state viste: la prossima prova onesta vuole frasi nuove.
+- **Come si prova:** `node strumenti/prova-modello.js <file di frasi> [da-a]` con un `llama-server` acceso su questo computer (`SFORZO=low|medium`, `SEME`). Stampa anche che cosa ha pensato. Non consuma le frasi gratis e non esce dal computer.
+- Consumo stimato, non misurato sul servizio vero: circa 900 parole-token lette e 600 scritte, cioè intorno a 30 neuroni a frase, 300 frasi al giorno. Le domande gratis del giorno sono le stesse di «Cambia qualcosa». Da misurare anche il tempo: il telefono aspetta 15 secondi.
 - Il servizio pubblicato prima di questa versione risponde 400 senza chiamare l'AI: l'app lo dice e va avanti da sola.
 
 ## Perché Cloudflare, e perché è gratis

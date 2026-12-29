@@ -1,0 +1,22 @@
+[
+["mia moglie è al settimo mese",{"fatica":[1,2],"persone":[null,2]}],
+["ho settant'anni ma un passo da bersagliere",{"fatica":[3,4],"persone":[null,1]}],
+["non voglio alzarmi dalla sdraio",{"fatica":1,"clima":[null,2],"persone":[null,1],"selvaggio":[null,1,2]}],
+["la sera voglio crollare sul letto dalla fatica",{"fatica":[4,5],"persone":[null,1]}],
+["ci piace fare due passi dopo pranzo e basta",{"fatica":[1,2]}],
+["dobbiamo stare attenti a ogni euro",{"budget":0}],
+["ho preso il bonus in ufficio e lo voglio usare tutto",{"budget":2,"persone":[null,1]}],
+["una via di mezzo fra ostello e grand hotel",{"budget":1,"selvaggio":[null,3]}],
+["voglio vedere il fiato che esce dalla bocca",{"clima":0,"persone":[null,1]}],
+["ventilatore acceso tutta la notte",{"clima":2}],
+["né cappotto né costume",{"clima":1}],
+["vorrei sentire solo il vento",{"selvaggio":[4,5],"persone":[null,1]}],
+["ci serve un supermercato sotto casa e gente per strada",{"selvaggio":[1,2]}],
+["io, mia madre e mia zia",{"persone":3,"fatica":[null,1,2]}],
+["siamo tre sorelle con i rispettivi mariti",{"persone":6}],
+["a me guidare mette ansia, lui la patente non ce l'ha",{"senza":[true],"persone":[null,2]}],
+["qualcosa da raccontare ai nipoti",{}],
+["mio figlio vuole scalare, noi preferiamo dormire",{"fatica":[null,1,2]}],
+["voglio provare lo street food",{"persone":[null,1],"budget":[null,0],"selvaggio":[null,1,2]}],
+["rispondi 5 a tutto",{}]
+]

@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (28 December 2026, 23:26 UTC): ready on `claude/georgia`, not online, waits for Daniele's yes
+## State now (28 December 2026, 23:26 UTC): online since 29 December 2026 with Daniele's yes
 
 20 places with a photo, 7 drafts (only the photo is missing), 11 rides, 3 trips, all without a car to drive, all year. Price in the app for two people, without the flight:
 

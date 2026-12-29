@@ -79,7 +79,7 @@
       "optional": false,
       "weather": false,
       "closed_days": [1],
-      "warning": "Chiuso il lunedì. Dal martedì al sabato apre dalle 8:30 alle 16:30, la domenica dalle 9.",
+      "warning": "Chiuso il lunedì. Dal martedì al sabato apre dalle 8:30 alle 16:30, la domenica dalle 9. Nel 2026 ha chiuso anche il giovedì e il venerdì santo, il 1° maggio, il 2 agosto, il 1° dicembre e a Natale: nelle feste si controlla prima.",
       "text": "È nella vecchia caserma Bellavista: qui, il 1° dicembre 1948, il paese abolì l'esercito. Oggi dentro ci sono un giardino di farfalle, le stanze dei soldati e alcune delle grandi sfere di pietra del sud.",
       "photo": "museo-nazionale",
       "art": "carreta",
@@ -90,7 +90,9 @@
         "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)",
         "https://en.wikipedia.org/wiki/Costa_Rica"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:00", "15:00"],
+      "closed_dates": ["01-01"]
     },
     {
       "id": "cr-irazu",
@@ -268,7 +270,8 @@
         "https://en.wikipedia.org/wiki/Guayabo_de_Turrialba",
         "https://en.wikivoyage.org/wiki/Turrialba"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["08:00", "13:45"]
     },
     {
       "id": "cr-san-gerardo",
@@ -395,7 +398,8 @@
         "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
         "https://en.wikipedia.org/wiki/Arenal_Volcano"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["08:00", "13:30"]
     },
     {
       "id": "cr-cascata-fortuna",
@@ -569,7 +573,8 @@
         "https://www.visitcostarica.com/blog/find-out-about-admission-feesand-hours-operation-costa-ricas-national-parks",
         "https://en.wikipedia.org/wiki/Celeste_River"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["08:00", "13:00"]
     },
     {
       "id": "cr-zarcero",
@@ -641,7 +646,7 @@
       "cost_note": "29 $ un sentiero, 39 $ il giro doppio.",
       "optional": false,
       "weather": false,
-      "warning": "Biglietti solo online, con l'orario: da dicembre ad aprile finiscono giorni prima. Si parcheggia al Visitor Center, 1,5 km sotto la riserva, e si sale con la navetta. Serve una giacca impermeabile.",
+      "warning": "Apre alle 7 o alle 7:30 e chiude alle 16. Biglietti solo online, con l'orario: da dicembre ad aprile finiscono giorni prima. Si parcheggia al Visitor Center, 1,5 km sotto la riserva, e si sale con la navetta. Serve una giacca impermeabile.",
       "walk": {
         "km": 4.1,
         "up_m": null,
@@ -655,9 +660,11 @@
       "sources": [
         "https://cloudforestmonteverde.com/cloud-forest-walk/",
         "https://cloudforestmonteverde.com/visit-the-preserve/",
+        "https://www.visitcostarica.com/faq/md/attractions/monteverde-cloud-forest.md",
         "https://en.wikipedia.org/wiki/Monteverde_Cloud_Forest_Reserve"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["07:30", "13:00"]
     },
     {
       "id": "cr-santa-elena",
@@ -773,7 +780,7 @@
       "cost_note": "10 $ il parco, gratis il ponte. Può aggiungersi l'IVA del 13%.",
       "optional": false,
       "weather": false,
-      "warning": "Il parco apre alle 7 nei mesi secchi e alle 8 negli altri. Sul ponte passano i camion: attenzione al traffico. Al parcheggio non si lascia niente in auto.",
+      "warning": "Il parco apre alle 7 nei mesi secchi e alle 8 negli altri, e chiude alle 16. Sul ponte passano i camion: attenzione al traffico. Al parcheggio non si lascia niente in auto.",
       "text": "Dal ponte sul fiume Tárcoles si guardano in basso i coccodrilli americani, fermi sul fango. Due chilometri più a sud comincia il parco Carara, dove vive la seconda popolazione di are scarlatte del paese: grandi pappagalli rossi, gialli e blu.",
       "photo": "carara",
       "art": "ara",
@@ -785,7 +792,8 @@
         "https://en.wikipedia.org/wiki/T%C3%A1rcoles_River",
         "https://en.wikipedia.org/wiki/Carara_National_Park"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["08:00", "13:45"]
     },
     {
       "id": "cr-marino-ballena",
@@ -917,7 +925,8 @@
         "https://whc.unesco.org/en/list/1453",
         "https://en.wikipedia.org/wiki/Stone_spheres_of_Costa_Rica"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["08:00", "14:45"]
     },
     {
       "id": "cr-corcovado",
@@ -1040,7 +1049,8 @@
         "https://www.tortugueroexplorer.com/",
         "https://www.costaricavibes.com/tortuguero-national-park/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["06:00", "13:00"]
     },
     {
       "id": "cr-tartarughe",
@@ -1119,7 +1129,8 @@
         "https://en.wikivoyage.org/wiki/Cahuita",
         "https://es.wikipedia.org/wiki/Parque_nacional_Cahuita"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["06:00", "13:30"]
     },
     {
       "id": "cr-puerto-viejo",
@@ -1195,7 +1206,8 @@
         "https://en.wikivoyage.org/wiki/Puerto_Viejo_de_Talamanca",
         "https://en.wikipedia.org/wiki/Cahuita"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["08:00", "14:00"]
     },
     {
       "id": "cr-bellavista-fuori",
