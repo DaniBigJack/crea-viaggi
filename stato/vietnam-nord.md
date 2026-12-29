@@ -47,9 +47,9 @@ Written: `mappa.js` (outline from Natural Earth), `disegni.js` (21 drawings). To
 
 ## The photo step, exactly (tested on a copy with placeholder photos)
 
-Everything needed is in the repository; the scripts of the first chat are not needed. `K` = the key in `stato/vietnam-nord-foto.md`.
+**29 December 2026: 14 pictures are already in `img/` with their credits; 13 are missing** (`stato/vietnam-nord-foto.md`). With the 3 of part A: `node stato/vietnam-nord-chiudi.js .` does steps 5, 6 and 7 by itself. Tried on a copy with 3 placeholders: `OK (17 blocks, 14 drafts, 5 links, 2 routes, 17 photos)` (17, not 16, because `tran-quoc` is here too).
 
-1. **Read author and licence** of each picture: from what Daniele copies from the page. Do not ask Wikimedia again. Already read, all CC BY-SA 4.0: `thon-tha` Velvet, `lung-cu` Vuong Tri Binh, `sung-la` NKSTTSSHNVN, `forte` Christophe95. The other 23 are **not read yet**. Only the licences in `licences` of `catalogo/regole.json` are good (no NC, no ND, no GFDL alone).
+1. **Author and licence** of each missing picture: in the last column of `stato/vietnam-nord-foto.md`.
 2. **Look at every picture**: it must show that very place, no recognisable faces in the foreground, no watermark. `forte` must be the view from Cannon Fort, `ospedale` the inside of the cave. If the first choice is not good use the second.
 3. **Make `catalogo/vietnam-nord/img/K.jpg`**: turn it as its EXIF says, RGB, longest side 1024 px, JPEG quality 82. The original must be at least 800 px on the long side.
 4. **Write `catalogo/vietnam-nord/foto.json`**: `{"format":2,"photos":{"K":{"author","licence","licence_url","url","w","h"}}}`. `url` = the Commons "File:" page, `licence_url` = the creativecommons.org page, `w` and `h` = of the picture made in 3.

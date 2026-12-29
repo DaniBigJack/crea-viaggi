@@ -242,6 +242,39 @@
       "a": 1,
       "x": "Alle canne di un organo: è un faro bianco sulla costa di La Laguna.",
       "block": "es-punta-hidalgo"
+    },
+    {
+      "q": "Che cosa succede quando muore il tronco di un alloro, nel bosco di Anaga?",
+      "o": [
+        "Resta un prato",
+        "Dalle radici ne nascono altri",
+        "Diventa pietra"
+      ],
+      "a": 1,
+      "x": "Dalle radici nascono altri tronchi: l'albero ricomincia.",
+      "block": "es-anaga-sentidos"
+    },
+    {
+      "q": "Contro chi fu costruito il fortino sulla Rambla de Castro?",
+      "o": [
+        "I pirati",
+        "Gli squali",
+        "Le onde"
+      ],
+      "a": 0,
+      "x": "Contro i pirati: sotto c'era una spiaggia dove le barche potevano sbarcare.",
+      "block": "es-rambla-castro"
+    },
+    {
+      "q": "Quale alga di Montaña Amarilla mangiavano i marinai?",
+      "o": [
+        "La lattuga di mare",
+        "Il sale nero",
+        "Il drago marino"
+      ],
+      "a": 0,
+      "x": "La lattuga di mare: cresce sugli scogli che la marea copre e scopre.",
+      "block": "es-montana-amarilla"
     }
   ],
   "facts": [

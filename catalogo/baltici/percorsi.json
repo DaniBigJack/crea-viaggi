@@ -602,6 +602,437 @@
      ]
     }
    ]
+  },
+  {
+   "id": "bal-tre-capitali-lento",
+   "name": "Tre capitali con calma, in ogni stagione",
+   "text": "Vilnius, Riga, una notte a Tartu e poi Tallinn: tredici giorni in treno, con poche visite al giorno e il pomeriggio quasi sempre libero. Va bene anche d'inverno, quando fa freddo e il buio arriva presto: le visite all'aperto finiscono prima del tramonto, e chiese, musei e caffè sono al caldo. Si arriva a Vilnius e si riparte da Tallinn.",
+   "photo": "sant-anna",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "vehicle": "public",
+   "airport": "VNO",
+   "airport_out": "TLL",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima: i letti vengono da guide, non da siti di prenotazione, e in luglio e agosto cambiano molto con la data. Il treno Vilnius-Riga costa meno se si compra un mese prima.",
+   "early_visits": [
+    "lt-santa-caterina"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Vilnius",
+     "art": "vilnius",
+     "base": "vilnius",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "lt-bus-aeroporto",
+       "at": "15:00"
+      }
+     ]
+    },
+    {
+     "title": "La cattedrale e i cortili dell'università",
+     "art": "cattedrale",
+     "base": "vilnius",
+     "plan_b": "Chi arriva di notte dorme e comincia più tardi: sono posti vicini. Nei giorni di festa nazionale l'università è chiusa: si resta tra la cattedrale e le strade intorno. Il pomeriggio è libero, per un caffè al caldo o una passeggiata.",
+     "stops": [
+      {
+       "block": "lt-cattedrale",
+       "at": "10:30"
+      },
+      {
+       "block": "lt-universita",
+       "at": "12:00"
+      }
+     ]
+    },
+    {
+     "title": "Mattoni rossi e la repubblica degli artisti",
+     "art": "santanna",
+     "base": "vilnius",
+     "plan_b": "Con pioggia o neve si accorcia il giro e ci si ferma in un caffè di Užupis. Al coperto c'è il museo delle occupazioni, chiuso il lunedì e il martedì. Stasera si prepara la valigia: domani il treno parte presto.",
+     "stops": [
+      {
+       "block": "lt-sant-anna",
+       "at": "10:30"
+      },
+      {
+       "block": "lt-uzupis",
+       "at": "11:30"
+      }
+     ]
+    },
+    {
+     "title": "In treno da Vilnius a Riga",
+     "art": "treno",
+     "base": "riga",
+     "kind": "transfer",
+     "plan_b": "Se il treno non parte si prende un autobus Lux Express dall'autostazione accanto: si arriva nel pomeriggio, e la città vecchia si vede anche di sera, illuminata.",
+     "stops": [
+      {
+       "link": "lt-treno-vilnius-riga",
+       "at": "07:30",
+       "at_before": [
+        "2027-02-01",
+        "07:12"
+       ]
+      },
+      {
+       "block": "lv-citta-vecchia",
+       "at": "13:30"
+      }
+     ]
+    },
+    {
+     "title": "Stelle, maschere e un organo gigante",
+     "art": "artnouveau",
+     "base": "riga",
+     "plan_b": "Con la pioggia o il gelo si accorcia il giro delle facciate e si entra nel museo Art Nouveau, chiuso il lunedì. La domenica il duomo apre alle 14: l'ora di oggi va già bene.",
+     "stops": [
+      {
+       "block": "lv-monumento-liberta",
+       "at": "10:30"
+      },
+      {
+       "block": "lv-art-nouveau",
+       "at": "11:30"
+      },
+      {
+       "block": "lv-duomo",
+       "at": "15:00"
+      }
+     ]
+    },
+    {
+     "title": "Jūrmala, il mare di Riga",
+     "art": "spiaggia",
+     "base": "riga",
+     "plan_b": "Con vento forte, neve o ghiaccio non si va al mare: si resta a Riga, tra il museo Art Nouveau (chiuso il lunedì) e il mercato centrale, che è al coperto. I treni sono uno ogni mezz'ora: si può tornare anche subito.",
+     "stops": [
+      {
+       "link": "lv-treno-jurmala",
+       "at": "10:00"
+      },
+      {
+       "block": "lv-jurmala",
+       "at": "10:45"
+      },
+      {
+       "link": "lv-treno-jurmala",
+       "at": "15:00",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Un castello tra i boschi del Gauja",
+     "art": "treno",
+     "base": "riga",
+     "plan_b": "Le ore sono quelle dell'orario di Elron dal 13 dicembre 2026, ogni giorno: 11:45 da Riga e 15:57 da Sigulda, poi 20:04. In altri mesi si controllano sull'app di Vivi. Con neve o ghiaccio le scale delle torri si lasciano stare. Con molta pioggia si resta a Riga, al mercato centrale.",
+     "stops": [
+      {
+       "link": "lv-treno-sigulda",
+       "at": "11:45"
+      },
+      {
+       "block": "lv-sigulda",
+       "at": "13:15"
+      },
+      {
+       "link": "lv-treno-sigulda",
+       "at": "15:57",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Tartu, la città degli studenti",
+     "art": "tartu",
+     "base": "tartu",
+     "kind": "transfer",
+     "waiting": [
+      "ee-erm"
+     ],
+     "plan_b": "Se si perde il treno delle 7:45 ce n'è uno alle 11:45, con un cambio: si arriva alle 15:26 e la piazza si vede la sera. Con il freddo c'è il museo nazionale estone, grande e al coperto, chiuso il lunedì.",
+     "stops": [
+      {
+       "link": "lv-treno-riga-tartu",
+       "at": "07:45"
+      },
+      {
+       "block": "ee-tartu-piazza",
+       "at": "12:30"
+      }
+     ]
+    },
+    {
+     "title": "Da Tartu a Tallinn",
+     "art": "viru",
+     "base": "tallinn",
+     "kind": "transfer",
+     "plan_b": "Se il treno salta ce n'è un altro nel pomeriggio, o si prende un autobus. La porta Viru è sempre aperta: si vede anche la sera.",
+     "stops": [
+      {
+       "link": "ee-treno-tartu-tallinn",
+       "at": "11:01"
+      },
+      {
+       "block": "ee-porta-viru",
+       "at": "15:00"
+      }
+     ]
+    },
+    {
+     "title": "Kadriorg, il palazzo dello zar",
+     "art": "kadriorg",
+     "base": "tallinn",
+     "waiting": [
+      "ee-kumu"
+     ],
+     "plan_b": "Con pioggia o neve si parte dal palazzo e il parco si guarda quando smette. Lì vicino c'è anche il Kumu, il grande museo d'arte, chiuso il lunedì.",
+     "stops": [
+      {
+       "block": "ee-kadriorg-parco",
+       "at": "10:00"
+      },
+      {
+       "block": "ee-kadriorg-palazzo",
+       "at": "11:45"
+      }
+     ]
+    },
+    {
+     "title": "La torre dei cannoni",
+     "art": "mura",
+     "base": "tallinn",
+     "waiting": [
+      "ee-telliskivi"
+     ],
+     "plan_b": "È quasi tutto al coperto: va bene anche con il brutto tempo. Chi non ama le scale resta nella mostra e lascia le gallerie. Il pomeriggio è libero: a Telliskivi, dietro la stazione, ci sono murales, caffè e botteghe.",
+     "stops": [
+      {
+       "block": "ee-kiek",
+       "at": "11:00"
+      }
+     ]
+    },
+    {
+     "title": "Tallinn dall'alto, con calma",
+     "art": "tallinn",
+     "base": "tallinn",
+     "plan_b": "Se piove o nevica si aspetta nella farmacia vecchia o in un caffè della piazza: i belvedere sono a cinque minuti, e basta uno spiraglio. Con il ghiaccio si sale piano, per la strada e non per le scale.",
+     "stops": [
+      {
+       "block": "ee-piazza-municipio",
+       "at": "10:00"
+      },
+      {
+       "block": "ee-nevskij",
+       "at": "11:30"
+      },
+      {
+       "block": "ee-belvedere",
+       "at": "12:15"
+      }
+     ]
+    },
+    {
+     "title": "Le mura, poi il volo",
+     "art": "mura",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "ee-mura",
+       "at": "10:00"
+      },
+      {
+       "link": "ee-tram-aeroporto",
+       "at": "13:00",
+       "back": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bal-riga-tallinn",
+   "name": "Da Riga a Tallinn in una settimana",
+   "text": "Sette giorni senza fatica: la città vecchia e il duomo di Riga, il mare di Jūrmala, una notte a Tartu tra gli studenti e poi Tallinn, con le torri e i belvedere. Due treni comodi, e quasi tutto si fa a piedi. Si può partire in ogni mese: d'inverno fa freddo e il buio arriva presto, ma le visite all'aperto finiscono prima del tramonto.",
+   "photo": "tartu-piazza",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 1,
+   "vehicle": "public",
+   "airport": "RIX",
+   "airport_out": "TLL",
+   "budget_day_eur": null,
+   "budget_note": "Il costo al giorno è una stima: i letti vengono da guide, non da siti di prenotazione. In luglio e agosto, e nei giorni dei mercatini, costano di più.",
+   "early_visits": [
+    "lv-monumento-liberta",
+    "lv-art-nouveau"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Riga",
+     "art": "riga",
+     "base": "riga",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "lv-bus-aeroporto",
+       "at": "15:00"
+      }
+     ]
+    },
+    {
+     "title": "La città vecchia e il duomo",
+     "art": "riga",
+     "base": "riga",
+     "waiting": [
+      "lv-teste-nere",
+      "lv-san-pietro",
+      "lv-mercato"
+     ],
+     "plan_b": "Chi arriva di notte dorme e comincia più tardi. Con la pioggia o il gelo si accorcia il giro e si entra prima nel duomo; la domenica apre alle 14. Al coperto c'è anche il mercato centrale.",
+     "stops": [
+      {
+       "block": "lv-citta-vecchia",
+       "at": "11:00"
+      },
+      {
+       "block": "lv-duomo",
+       "at": "14:30"
+      }
+     ]
+    },
+    {
+     "title": "Jūrmala, il mare di Riga",
+     "art": "spiaggia",
+     "base": "riga",
+     "plan_b": "Con vento forte, neve o ghiaccio non si va al mare: si resta a Riga, tra il museo Art Nouveau (chiuso il lunedì) e il mercato centrale, che è al coperto. I treni sono uno ogni mezz'ora: si può tornare anche subito.",
+     "stops": [
+      {
+       "link": "lv-treno-jurmala",
+       "at": "10:00"
+      },
+      {
+       "block": "lv-jurmala",
+       "at": "10:45"
+      },
+      {
+       "link": "lv-treno-jurmala",
+       "at": "15:00",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Tartu, la città degli studenti",
+     "art": "tartu",
+     "base": "tartu",
+     "kind": "transfer",
+     "waiting": [
+      "ee-erm"
+     ],
+     "plan_b": "Se si perde il treno delle 7:45 ce n'è uno alle 11:45, con un cambio: si arriva alle 15:26 e la piazza si vede la sera. Con il freddo c'è il museo nazionale estone, grande e al coperto, chiuso il lunedì.",
+     "stops": [
+      {
+       "link": "lv-treno-riga-tartu",
+       "at": "07:45"
+      },
+      {
+       "block": "ee-tartu-piazza",
+       "at": "12:30"
+      }
+     ]
+    },
+    {
+     "title": "Da Tartu a Tallinn",
+     "art": "viru",
+     "base": "tallinn",
+     "kind": "transfer",
+     "plan_b": "Se il treno salta ce n'è un altro nel pomeriggio, o si prende un autobus. La porta Viru è sempre aperta: si vede anche la sera.",
+     "stops": [
+      {
+       "link": "ee-treno-tartu-tallinn",
+       "at": "11:01"
+      },
+      {
+       "block": "ee-porta-viru",
+       "at": "15:00"
+      }
+     ]
+    },
+    {
+     "title": "Tallinn dall'alto, con calma",
+     "art": "tallinn",
+     "base": "tallinn",
+     "waiting": [
+      "ee-telliskivi"
+     ],
+     "plan_b": "Se piove o nevica si aspetta nella farmacia vecchia o in un caffè della piazza: i belvedere sono a cinque minuti, e basta uno spiraglio. Il pomeriggio è libero, per riposare prima del volo.",
+     "stops": [
+      {
+       "block": "ee-piazza-municipio",
+       "at": "10:00"
+      },
+      {
+       "block": "ee-nevskij",
+       "at": "11:30"
+      },
+      {
+       "block": "ee-belvedere",
+       "at": "12:15"
+      }
+     ]
+    },
+    {
+     "title": "Le mura, poi il volo",
+     "art": "mura",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "block": "ee-mura",
+       "at": "10:00"
+      },
+      {
+       "link": "ee-tram-aeroporto",
+       "at": "13:00",
+       "back": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -138,7 +138,7 @@
       "difficulty": 2,
       "wild": 2,
       "cost_eur": 40,
-      "cost_note": "Listino 2027: 40 € da giugno a settembre (30 € dopo le 15), 20 € in aprile, maggio e ottobre. Battello da Skradin compreso.",
+      "cost_note": "Listino 2027: 40 € da giugno a settembre (30 € dopo le 15), 20 € in aprile, maggio e ottobre. Battello da Skradin compreso. Il parco apre alle 8 (alle 9 dal 16 ottobre) e chiude alle 18 in aprile, alle 19 a maggio, alle 20 da giugno ad agosto, alle 19 a settembre, alle 18 e poi alle 17 in ottobre.",
       "optional": false,
       "weather": false,
       "warning": "Dal 2021 qui è vietato fare il bagno.",
@@ -170,6 +170,7 @@
       "optional": true,
       "alternative": "Chi non va rientra a Skradin con il battello e ha il pomeriggio libero in paese.",
       "weather": false,
+      "warning": "Il 2 e il 15 agosto l'isola accoglie solo i pellegrini: niente gite.",
       "text": "Due ore di battello da Skradinski buk, con mezz'ora sull'isolotto del monastero francescano, in mezzo al fiume.",
       "photo": "visovac",
       "art": "krka",
@@ -180,7 +181,8 @@
         "https://npkrka.hr/en_us/informacije/f-a-q/",
         "https://en.wikipedia.org/wiki/Visovac_Monastery"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "closed_dates": ["08-02", "08-15"]
     },
     {
       "id": "hr-vranjaca",
@@ -226,7 +228,8 @@
       "chapter": "cetina",
       "level": "visited",
       "sources": ["https://www.helenabradbury.com/blog-1/visiting-cetina-river-spring-croatia", "https://en.wikipedia.org/wiki/Cetina"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "hr-zrmanja",

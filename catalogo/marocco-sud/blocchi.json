@@ -217,7 +217,8 @@
         "https://e-services.minculture.gov.ma/fr/tickets/tombeaux-saadiens",
         "https://en.wikipedia.org/wiki/Saadian_Tombs"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:00", "16:15"]
     },
     {
       "id": "ma-ouzoud",
@@ -543,7 +544,8 @@
         "https://fr.wikipedia.org/wiki/Gorges_du_Dad%C3%A8s",
         "https://www.roughguides.com/destinations/africa/morocco/southern-oases-routes/ziz-tafilalt/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "ma-todra",
@@ -581,7 +583,8 @@
         "https://fr.wikipedia.org/wiki/Gorges_du_Todgha",
         "https://www.roughguides.com/destinations/africa/morocco/southern-oases-routes/ziz-tafilalt/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "ma-erg-chebbi",
@@ -625,7 +628,8 @@
         "https://overmoroccotours.com/camel-trekking-in-merzouga/",
         "https://saharadesertsafari.com/merzouga-camel-ride-experience/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "sunset"
     },
     {
       "id": "ma-rissani",
@@ -702,7 +706,8 @@
       "sources": [
         "https://en.wikipedia.org/wiki/N'Kob"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "ma-tamnougalt",
@@ -822,7 +827,8 @@
         "https://explore-agadirsoussmassa.com/en/tafraoute-practical-information/",
         "https://explore-agadirsoussmassa.com/en/family-outings-in-tafraoute/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "ma-rocce-dipinte",
@@ -861,7 +867,8 @@
         "https://explore-agadirsoussmassa.com/en/family-outings-in-tafraoute/",
         "https://en.wikivoyage.org/wiki/Tafraoute"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "ma-ait-mansour",
@@ -900,7 +907,8 @@
         "https://explore-agadirsoussmassa.com/en/family-outings-in-tafraoute/",
         "https://en.wikivoyage.org/wiki/Tafraoute"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "ma-tiznit",
@@ -980,7 +988,8 @@
         "https://fr.wikipedia.org/wiki/Legzira",
         "https://fr.wikipedia.org/wiki/Mirleft"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "ma-souss-massa",
@@ -1062,7 +1071,8 @@
       "sources": [
         "https://explore-agadirsoussmassa.com/en/the-valley-of-paradise-at-the-gates-of-agadir/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "ma-essaouira-medina",

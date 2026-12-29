@@ -88,3 +88,17 @@ Good to know:
 `no-borgund`: `open` 09:30-16:00 and `closed_dates` 17 May, from fortidsminneforeningen.no opened on 28 December 2026 (season 2026, 15 April to 14 October: every day 9:30-17, closed on 17 May). The days of the routes are inside. Hours of 2027: read again in spring.
 
 `no-allmannajuvet` stays without `open`: outside it is free, and 10:30 and 13:30 are only the guided tours in the mine.
+
+## Opening hours in `open`, 29 December 2026
+
+15 of the 17 places without `open` have it now. `checked_at` stays the old day: only the page of the hours was read again.
+
+| Place | `open` | The page says, read on 29 December 2026 | Page |
+|---|---|---|---|
+| `no-flamsbana` | 09:35-16:00 | First and last train from Flåm: 9:00-16:50 (November to March), 8:20-16:00 (April), 7:20 or 8:20 to 18:25 (29 April to 16 September), to 17:10 until 7 October, 8:20 on weekdays and 9:35 at the weekend to 16:00 in October. Kept: the latest first and the earliest last. 09:35, written in the trips, is a real train from 1 April to 2 November 2027 | norwaysbest.com, Flåm Railway round trip |
+| `no-naeroyfjord` | 09:30-15:15 | Boat from Flåm at 9:30 all year; the last at 14:45 from 16 October to April, 17:15 in the other months. In winter the round trip can also start by bus at 16:30, so at 15:15 there is always one to come. 9:30 and 15:15, written in the trips, are real boats from May to 15 October | norwaysbest.com, fjord cruise Nærøyfjord and shuttle bus |
+| `no-geirangerfjord` | 09:00-14:30 (from 10:00 until the trips were corrected, see below) | 75 minutes: 10:00, 12:15, 14:30 from 1 April to 18 May and in October; 9:00, 11:15, 13:30, 15:45, 18:00 from 19 May to 30 September. Two hours: 12:00 or 12:15 | fjordnorway.com, fjord sightseeing in Geiranger |
+
+- **`"light"`, our judgement:** open country beside a road or on a trail, no gate and no ticket in the text or in the source: `no-svandalsfossen`, `no-allmannajuvet` (the outside; the mine only with the tours at 10:30 and 13:30), `no-voringsfossen`, `no-aurlandsfjellet`, `no-boyabreen`, `no-lovatnet`, `no-briksdalsbreen`, `no-videfossen`, `no-flydalsjuvet`, `no-ornesvingen`, `no-gudbrandsjuvet`, `no-trollstigen`.
+- **Left empty:** `no-nigardsbreen` (the boat "commutes continuously", the page has no first and last hour); `no-loen-skylift` (the official page has the hours only until Easter 2027: 10:00 to 19:00 or later; the summer ones are not there yet: read again in April).
+- **Geiranger boat, hours of the trips corrected on 29 December 2026, with Daniele's yes:** 14:30 is now 13:30, 10:00 is 9:00 (and Flydalsjuvet after it 10:45), 10:30 is 11:15. They are the departures from 19 May to 30 September 2027. A trip that starts in the last days of September can be at Geiranger in October, when the boats leave at 10:00, 12:15 and 14:30: no hour is right in both seasons, so the `warning` has both lists. The 9:00 of `open` is not true from 1 to 18 May: the trips with this boat start in June. Only `no-fiordi-piano` can add it by hand in May, and there the app proposes 13:00 or 10:30, as before; the `warning` has the real departures.

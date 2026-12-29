@@ -2,6 +2,24 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 29 December 2026: two easy trips, mountains and river (online)
+
+Only places that were already here. No published route changed.
+
+| Route | Days | Months | Effort, wildness | Euros a day each, for two | Answers without a car it fills* |
+|---|---|---|---|---|---|
+| `pl-valli-facili`, "Due valli facili e le zattere" | 8 | June to October | 2, 3 | 70; 75 in July and August | 169 |
+| `pl-tatra-dunajec-lento`, "I Tatra e il Dunajec, senza fretta" | 11 | June to October | 2, 3 | 70; 75 in July and August | 255 |
+
+*Answers that go from two proposals to three with this trip alone, of the 29,700, measured with the other four new trips out.
+
+- **Why:** `pl-cracovia-valli-tatra` (8 days) and `pl-valli-e-dunajec` (11) have walks of 14 and 15 km. These two are for who wants the same mountains with half days of 4.6 and 8.2 km.
+- **The bus of 18:20 on day 2 is on purpose:** a landing in the night of day 1 still works. The last night is in Krakow.
+- **Read again on 29 December 2026:** szwagropol.pl (Krakow to Zakopane, Zakopane to Nowy Targ 9:45 to 10:20, Szczawnica to Krakow 11:05 to 13:25, prices 37, 11 and 39 zloty; notice of 28 December) and the PDF files of Koleje Małopolskie from 1 January 2027: A33 (Nowy Targ 11:39, Szczawnica 12:54, every day) and A15 (Zakopane 9:38, back 13:05, every day). All as written.
+- Airport train SKA1, timetable of 13 December 2026 to 13 March 2027, read on 29 December: from the airport first at 4:17, every half hour from 6:17, 17 minutes. As written. The price of 20 zloty was not read again.
+- **No Tyniec abbey in the 11 days:** the timetable of bus 112 was never read on an official page. Kazimierz on foot instead.
+- **To read again before June 2027:** all these buses. The hours are of the winter timetable, the trips are in summer.
+
 ## 28 December 2026: places without a car (`car_free`), branch `claude/tatra-car-free`
 
 For «Cambia qualcosa». Only `car_free` and nine source lines in `blocchi.json`; no route, link, price or hour changed.
@@ -219,3 +237,8 @@ Corrected, the most serious first:
 - Winter photos: only Villa Koliba (January 2009), the cover of the winter route. The text of the route now says that the villa may be partly covered. Looked for another one on 25 December 2026: 28 small pictures of free Flickr photos of Zakopane in winter (searches "zakopane winter" and "zakopane zima"), the search for Kraków in snow gave only two results, not proven to be winter. Good ones exist (`25777650@N08`: 3202036764, the Tatra from above; 3201190575, a street with a horse cart), but none shows a stop of the route, and the cover must be one. Not looked at: about 80 more of the first search.
 
 **Tests of the second check, 25 December 2026, `main` 55dfbf7 merged, id in `indice.json`:** `build.ps1` with nothing refused; `prova-componi.js` alone 176 of 176; `prova-abbina.js` 32 of 32; `prova-voli.js` 138 of 138; `prova-costi.js` 18 of 18; `prova-pagine.js` 57 of 57; `prova-google.js` 34 of 34; `prova-trasloco.js` 27 of 27; `prova-vecchi.js` 4 of 4; `prova-scambi.js` 16 of 16. The four routes at 390x844 in each of their months (29 trips, five pages each): no error, nothing wider than the screen. Looked at: the first screen of all 29; the PDF of the valley route in October, all ten pages (the one of the winter route was made, not read); the programme of both in dark mode; the book up to chapter IV, light and dark; the map. All 26 photos looked at, ten Flickr licences read again. Not looked at: a real phone, the live interactive map.
+
+## Opening hours in `open`, 29 December 2026
+
+- `pl-wieliczka` 09:00-14:00: the official page of the Tourist Route, read on 29 December 2026, says "open from 09:00 am to 05:00 pm". The visit with the museum is 3 hours. Another official page says that the hours depend on the day: the ticket decides. The trips go at 10:00.
+- **Left empty:** `pl-sukiennice` (each stall has its own hours; search results say 10-18 or 10-20) and `pl-sant-adalberto` (krakow.travel, read again: only the museum below, June to September, Monday to Saturday 10-16).

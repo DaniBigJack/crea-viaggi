@@ -2,6 +2,16 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 29 December 2026: two trips by day train (online)
+
+Only places and rides already here. Answers that reach three trips, after the Baltic and Nile ones: 146 and 146 (92 and 78 with northern Vietnam).
+
+- `th-treni-lenti`, "Thailandia piano piano, con i treni di giorno": 13 days, December to March, effort 1, wildness 2, 45 euros a day. Bangkok, Ayutthaya, Kanchanaburi, Hua Hin, each time back to Bangkok.
+- `th-kwai-breve`, "Bangkok e il fiume Kwai in sei giorni": 6 days, November to March, effort 1, wildness 2, 45 euros a day. The text says that the flight is long for so few days.
+- **The day before the flight home is in town.** With the afternoon train from Kanchanaburi or Hua Hin on that day, a take-off at 5:00 does not work (`prova-voli.js` found it). So the short trip comes back with the 7:05 train.
+- Read on 29 December 2026: seat61.com, River Kwai page, both timetables (to 14 March and from 15 March 2027): from Kanchanaburi 7:05 in both, and 14:43 then 15:13. viaggiaresicuri.it, Thailand (22 September 2026): none of these places is in an area to avoid.
+- **To look at again:** trains Bangkok-Ayutthaya after 14 March 2027, hour of the slow train back from Hua Hin, days when the Grand Palace is closed (1 to 5 February 2027 possible).
+
 ## 26 December 2026: a short trip and a long one in the south, online since the same day
 
 Both only with places and links that were already here; no new page was opened.

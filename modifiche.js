@@ -168,12 +168,28 @@
     };
     return (a, z) => { const k = a + '|' + z; let y = gia.get(k); if (y === undefined) gia.set(k, y = va(a, z)); return y; };
   }
+  // Quello che vuole la luce: lo dice il catalogo (open: "light"), o non si sa a che ora si va e il posto è all'aperto. In un paese, sotto un tetto o alle terme la sera va bene; con pickup la durata conta anche il ritorno, e l'ora la sa chi organizza.
+  // Se il testo dice che ci si va di sera o al tramonto (i pinguini, le tartarughe), di giorno non si sposta. Chi ha le ore scritte, o "any", vale quello che c'è scritto
+  const ANCHE_AL_BUIO = new Set('citta villaggio paese mercato kazimierz museo musei sinagoga chiesa miniera grotta terme cinema'.split(' ')), ALLA_SERA = /di sera|di notte|(al|il) tramonto/i,
+    vuoleLuce = b => b.open === 'light' || !b.open && !b.pickup && !ANCHE_AL_BUIO.has(b.category) && !ALLA_SERA.test(b.text);
+  // Da quando a quando la visita può cominciare, per finirla prima del tramonto: la stessa regola dei giorni con i voli (finestra() in voli.js). null = il buio non conta. In fondo, a che ora tramonta: serve per dirlo (null = il sole non sorge)
+  // Il giorno preciso non si sa: vale la metà del mese, e in quello che fa buio più presto si finisce al massimo late_min dopo il tramonto, quando ci si vede ancora. In un viaggio già creato (r.dal, r.al) le date sono quelle
+  function luce(D, r, regole) {
+    const mese = `2027-${String(r.mese).padStart(2, '0')}-`, fine = new Date(Date.UTC(2027, r.mese, 0)).getUTCDate(), gia = new Map();
+    return b => {
+      let w = gia.get(b.id); if (w !== undefined) return w;
+      // Chi va per il tramonto (open: "sunset"): il sole cala durante la visita. A metà mese, perché poi l'ora segue la data (nelGiorno() in voli.js); quando la data c'è, un'ora che va bene tutti i giorni
+      if (b.open === 'sunset') { const G = (r.dal ? [r.dal, r.al] : [mese + '15']).map(g => O().cielo(D, b.id, g)), F = G.map(s => O().alTramonto(s, b)); w = F.every(Boolean) ? [Math.max(...F.map(x => x[0])), Math.min(...F.map(x => x[1])), G[0].tramonto] : [Infinity, -Infinity, null]; }
+      else if (vuoleLuce(b)) { const S = (r.dal ? [r.dal, r.al] : [mese + '15', mese + '01', mese + fine]).map(g => O().cielo(D, b.id, g)), cala = Math.min(...S.map(s => s.tramonto)); w = r.dal ? [Math.max(...S.map(s => s.alba)), cala] : [S[0].alba, Math.min(S[0].tramonto, cala + regole.flights.late_min)]; w = [w[0], w[1] - b.duration_h * 60, S[0].tramonto > S[0].alba ? S[0].tramonto : null]; } else w = null;
+      gia.set(b.id, w); return w;
+    };
+  }
   // Quello che serve per montare giornate: le distanze, le corse di quel mese e come ci si arriva da un punto all'altro senza auto, con una corsa o due
   // L'ultima si tiene: chi prova un posto dopo l'altro sullo stesso viaggio (la lista di cambia.js) non rifà ogni volta le stesse strade e gli stessi orari (conti)
   // Le giornate già montate (orari) no: fra due ordini uguali vince il primo provato, e un posto deve avere la stessa risposta da solo e in fila con gli altri
   let ultima = null;
   function officina(com, D, r, tempi, regole) {
-    if (ultima && ultima.com === com && ultima.D === D && ultima.tempi === tempi && ultima.regole === regole && ultima.mese === r.mese) return { ...ultima.o, orari: new Map() };
+    if (ultima && ultima.com === com && ultima.D === D && ultima.tempi === tempi && ultima.regole === regole && ultima.mese === r.mese && ultima.dal === r.dal && ultima.al === r.al) return { ...ultima.o, orari: new Map(), alBuio: new Map() };
     const n = K.controlla.indici.get(tempi) || new Map(tempi.points.map((p, i) => [p, i])), T = (a, z) => a === z ? 0 : tempi.min[n.get(a)]?.[n.get(z)] ?? null, terra = terre(D, T);
     // Due corse di fila solo se la seconda non si prende già da dove si è: altrimenti la prima riempie solo l'attesa (il taxi per l'aeroporto, e poi il traghetto sotto casa)
     // Non si cambia corsa davanti a un posto da visitare senza guardarlo: quello è una tappa, non una fermata
@@ -182,12 +198,13 @@
       for (const c of L) { const p = qui(a, c.da); if (p == null) continue; const q = qui(c.a, z); if (q != null) V.push([[p, c], [q]]); else if (!D.blocks[c.a]) for (const e of L) { if (e.l === c.l || qui(a, e.da) != null) continue; const m = qui(c.a, e.da), f = qui(e.a, z); if (m != null && f != null) V.push([[p, c], [m, e], [f]]); } }
       VIE.set(k, V.sort((a, z) => a.length - z.length)); return V;
     };
-    const o = { com, D, mese: r.mese, regole, T, qui, terra, vie, conti: new Map(), stampi: new Map(), orari: new Map() }; ultima = { com, D, tempi, regole, mese: r.mese, o };
+    const o = { com, D, mese: r.mese, regole, T, qui, terra, vie, luce: luce(D, r, regole), alBuio: new Map(), conti: new Map(), stampi: new Map(), orari: new Map() }; ultima = { com, D, tempi, regole, mese: r.mese, dal: r.dal, al: r.al, o };
     return o;
   }
-  // Gli orari di una giornata da un letto (da) a un altro (al): si parte alle 9 (prima solo per prendere una corsa), fra un posto e l'altro c'è la strada, a metà il pranzo, e chi ha un orario di apertura si visita aperto. null = non ci sta
-  function orari({ D, T, qui, terra, vie }, da, al, visite, m) {
-    let t = 540, pos = da, strada = 0, pranzo = false, sera = false; const si = [], porta = (b, base) => b?.pickup && b.base === base;
+  // Gli orari di una giornata da un letto (da) a un altro (al): si parte alle 9 (prima solo per prendere una corsa), fra un posto e l'altro c'è la strada, a metà il pranzo, e chi ha un orario di apertura si visita aperto. null = non ci sta, BUIO = non ci sta perché a quell'ora non c'è più luce
+  const BUIO = 'buio', PARTENZA = 540, ANTICIPO = 510;
+  function orari({ D, T, qui, terra, vie, luce }, da, al, visite, m, via) {
+    let t = via, pos = da, strada = 0, pranzo = false, sera = false; const si = [], porta = (b, base) => b?.pickup && b.base === base;
     const vai = z => {
       if (pos === z || porta(D.blocks[z], pos) || porta(D.blocks[pos], z)) { pos = z; return true; }
       if (m !== 'public') { const x = T(pos, z); if (x == null || terra(pos) !== terra(z)) return false; strada += x; t += x; pos = z; return true; }
@@ -206,23 +223,31 @@
       si.push(...bene.prese); strada += bene.ore; t = bene.q; pos = z; return true;
     };
     for (const id of visite) {
-      const b = D.blocks[id], u = primaOra(D, id), tardi = u >= '17:00', apre = Array.isArray(b.open) ? b.open.map(minuti) : null; if (sera && !tardi || tardi && id === visite[0] || !vai(id)) return null;   // una giornata che comincia la sera non è una giornata
+      const b = D.blocks[id], cala = b.open === 'sunset', W = luce(b), u = cala ? W[0] < 1440 && ora2(Math.ceil(W[0] / 15) * 15) : primaOra(D, id), tardi = u >= '17:00' && !(W && minuti(u) > W[1]), apre = Array.isArray(b.open) ? b.open.map(minuti) : W;   // d'estate ci si va alle sei di sera; quando a quell'ora è buio, di giorno
+      if (cala) {   // si aspetta il tramonto anche tutto il pomeriggio, e dopo non c'è altro
+        if (sera || !u || tardi && id === visite[0] || !vai(id)) return null;
+        t = Math.ceil(Math.max(t, W[0]) / 15) * 15; if (t > W[1]) return BUIO; sera = true;
+        si.push([id, ora2(t)]); t += b.duration_h * 60; continue;
+      }
+      if (sera && !tardi || tardi && id === visite[0] || !vai(id)) return null;   // una giornata che comincia la sera non è una giornata
       if (!pranzo && si.length && t >= 735) { t += 45; pranzo = true; }
       if (tardi) { if (t > minuti(u)) return null; t = minuti(u); sera = true; } else if (b.open === 'dark') return null;
       if (!b.open && b.cost_eur > 0) t = Math.max(t, u && minuti(u) < 540 ? minuti(u) : 540);   // si paga, e a che ora apre non lo sappiamo: non prima delle 9, se un viaggio scritto non ci va già prima
       if (apre && t < apre[0]) { if (apre[0] - t > 90) return null; t = apre[0]; }
-      t = Math.ceil(t / 15) * 15; if (apre && t > apre[1]) return null;
+      t = Math.ceil(t / 15) * 15; if (apre && t > apre[1]) return W ? BUIO : null;
       si.push([id, ora2(t)]); t += (b.duration_h || 0) * 60;
     }
     if (!vai(al) || !sera && t > 1200 || t > 1500) return null;
     return { si, strada, fine: t };
   }
-  const conto = (o, da, al, L, m) => { const k = [da, al, m, ...L].join(); let y = o.conti.get(k); if (y === undefined) o.conti.set(k, y = orari(o, da, al, L, m)); return y; };
+  const conto = (o, da, al, L, m, via) => { const k = [da, al, m, via, ...L].join(); let y = o.conti.get(k); if (y === undefined) o.conti.set(k, y = orari(o, da, al, L, m, via)); return y; };
   const ordini = L => L.length < 2 ? [L] : L.flatMap((x, i) => ordini([...L.slice(0, i), ...L.slice(i + 1)]).map(y => [x, ...y]));
   // La giornata con queste visite, partendo dal letto da e dormendo in al, muovendosi come m: { x: il pezzo di ricetta, strada }. L'ordine è quello con meno strada. null = non ci sta
   function monta(o, da, al, visite, m) {
     const { com, D, mese } = o, k = [da, al, m, ...[...visite].sort()].join(); if (o.orari.has(k)) return o.orari.get(k);
-    const bene = visite.some((b, i) => visite.slice(i + 1).some(c => gemelli(D.blocks[b], D.blocks[c]))) ? null : ordini(visite).map(L => conto(o, da, al, L, m)).filter(Boolean).sort((a, b) => a.strada - b.strada || a.fine - b.fine)[0];
+    // Se partendo alle 9 in nessun ordine si finisce con la luce, si prova a partire mezz'ora prima. alBuio: i posti che da soli, da qualche letto, non si vedono con la luce (true), se da nessun altro si riesce (false)
+    const P = visite.some((b, i) => visite.slice(i + 1).some(c => gemelli(D.blocks[b], D.blocks[c]))) ? [] : ordini(visite), prova = via => { const Y = P.map(L => conto(o, da, al, L, m, via)); return Y.filter(y => y && y !== BUIO).sort((a, b) => a.strada - b.strada || a.fine - b.fine)[0] || (Y.includes(BUIO) ? BUIO : null); };
+    let bene = prova(PARTENZA); if (bene === BUIO) bene = prova(ANTICIPO); if (visite.length === 1 && bene) o.alBuio.set(visite[0], bene === BUIO && o.alBuio.get(visite[0]) !== false); if (bene === BUIO) bene = null;
     // Il giorno da cui si prende il letto: di questo viaggio se c'è, se no di un altro. Quello con meno da togliere: la ricetta resta corta
     const ks = al + '|' + m; if (bene && !o.stampi.has(ks)) o.stampi.set(ks, [{ x: com, r: '' }, ...D.routes.filter(x => !x.retired && x.id !== com.id && x.months.includes(mese)).map(x => ({ x, r: x.id }))].flatMap(({ x, r: id }) => x.days.flatMap((d, g) => d.base === al && (K.modo(d, x) === m || com.vehicle === '4x4' && m === '4x4' && K.modo(d, x) === 'car') ? [{ r: id, v: '', g, ...(d.stops.length ? { no: [...new Set(d.stops.map(s => s.block || s.link))] } : {}) }] : [])).map(x => ({ x, n: x.r.length + (x.no || []).join('----').length })).sort((a, b) => a.n - b.n)[0]?.x || null);
     const st = bene && o.stampi.get(ks), y = st ? { x: { ...st, si: bene.si }, strada: bene.strada } : null; o.orari.set(k, y); return y;
@@ -351,12 +376,12 @@
     // Una visita in meno, o una in più, in un giorno senza corse. Solo da un viaggio dove quel giorno è intero: due ritocchi nello stesso giorno sarebbero troppi per i suoi testi
     if (menoG <= 0 && piuG >= 0) {
       const G = C().guida(A.adatta(rifai(com, D, L).route, D, r, regole.matching, true).days, com, D, tempi, regole.limits.local_min), aPiedi = S.senzaAuto(D), dentro = new Set([...luoghi(ora), ...(com.early_visits || [])]);
-      const { T, qui } = officina(com, D, r, tempi, regole);
+      const { T, qui, luce } = officina(com, D, r, tempi, regole);
       ora.forEach((d, i) => {
         if (i < primo || i > N - 2 || !intero(L[i]) || d.over_limit || !letto(ora, i - 1) || !d.base || !d.stops.length || d.stops.some(s => s.link || s.at_before)) return;
         const cambia = x => metti(L.map((y, k) => k === i ? { ...y, ...x } : y)), B = d.stops.map(s => D.blocks[s.block]), senza = G[i].modo === 'public' || G[i].lasciata, letti = [ora[i - 1].base, d.base];
         const pronti = d.stops.every(s => s.at) && !B.some(S.diSera) ? Object.values(D.blocks).filter(b => !dentro.has(b.id) && letti.includes(b.base) && semplice(b, r, com) && !(senza && !aPiedi(b)) && !(d.plan_b && S.nomina(d.plan_b, b))) : [];
-        const aggiungi = (V, no) => { for (const b of pronti) if (V.length || b.duration_h >= 1.5) { const at = quando(V.map(s => ({ id: s.block, at: K.min(s.at), dura: D.blocks[s.block].duration_h * 60 })), b, letti, senza ? qui : T, 90, G[i].h, T); if (at) cambia({ ...no, si: [[b.id, at]] }); } };
+        const aggiungi = (V, no) => { for (const b of pronti) if (V.length || b.duration_h >= 1.5) { const at = quando(V.map(s => ({ id: s.block, at: K.min(s.at), dura: D.blocks[s.block].duration_h * 60 })), b, letti, senza ? qui : T, 90, G[i].h, T, luce(b)); if (at) cambia({ ...no, si: [[b.id, at]] }); } };
         if (d.stops.length < regole.limits.stops_day) aggiungi(d.stops);
         // Senza una visita, o con un'altra al suo posto. Quello che resta deve essere ancora una giornata
         B.forEach((b, k) => {
@@ -373,13 +398,13 @@
     && (!b.vehicle || b.vehicle === com.vehicle) && typeof b.cost_eur === 'number' && !S.diSera(b);
   // A che ora ci sta: tra due visite, o prima, o dopo, con un quarto d'ora di margine e mai più tardi delle 16:30. Si sceglie il posto che allunga meno la strada
   const MATTINA = 9 * 60, TARDI = 16 * 60 + 30, CENA = 19 * 60, MARGINE = 15;
-  function quando(V, b, [da, al], va, tratto, guida, T) {
+  function quando(V, b, [da, al], va, tratto, guida, T, W) {
     const dura = b.duration_h * 60; if (V.reduce((s, v) => s + v.dura, 0) + dura + guida * 60 > 9 * 60) return null;
     let bene = null;
     for (let k = 0; k <= V.length; k++) {
       const p = V[k - 1], n = V[k], a = va(p ? p.id : da, b.id), z = va(b.id, n ? n.id : al), era = T(p ? p.id : da, n ? n.id : al); if (a == null || z == null || a > tratto || z > tratto) continue;
       const at = Math.ceil(Math.max(MATTINA, p ? p.at + p.dura + a + MARGINE : 0) / 15) * 15, fine = at + dura + z; if (at > TARDI || fine + (n ? MARGINE : 0) > (n ? n.at : CENA)) continue;
-      if (Array.isArray(b.open) && (at < K.min(b.open[0]) || at > K.min(b.open[1]))) continue;
+      if (Array.isArray(b.open) && (at < K.min(b.open[0]) || at > K.min(b.open[1])) || W && (at < W[0] || at > W[1])) continue;
       const giro = a + z - (era || 0); if (giro <= 60 && (!bene || giro < bene.giro)) bene = { giro, at };
     }
     return bene && `${String(Math.floor(bene.at / 60)).padStart(2, '0')}:${String(bene.at % 60).padStart(2, '0')}`;
@@ -448,6 +473,10 @@
     if (!ora) return { ora: null, proposte: [], sole: [], senza: [] };
     const W = (vuoi.voglie || []).filter(k => VOGLIE[k]), tieni = vuoi.tieni || [], max = regole.limits.stops_day, c0 = new Set(luoghi(ora.route.days)), vedere = vuoi.vedere.filter(b => D.blocks[b] && !c0.has(b));
     const o = officina(com, D, r, tempi, regole), T = o.T, visita = x => new Set(x.o.days.flatMap(d => d.tappe.map(t => t.b.id)));
+    // Una giornata nuova non passa più tempo in strada che a vedere qualcosa: un'ora in più al massimo, oltre a quella che si faceva già nei giorni che se ne vanno
+    // E in tutto il viaggio, la strada in più è ripagata da quello che si vede in più
+    const viaggia = g => g.guida + g.corse, T3 = (x, f) => x.giorni.reduce((t, g) => t + f(g), 0), sensata = x => { const S = f => (t, g, i) => t + f(g, i), restano = new Set(x.L.map(chiave)), N = x.giorni.filter((_, i) => x.route.days[i].nuova && !ora.L.some(y => chiave(y) === chiave(x.L[i]))); return N.reduce(S(viaggia), 0) <= N.reduce(S(g => g.visite), 0) + 1 + ora.giorni.reduce(S((g, i) => restano.has(chiave(ora.L[i])) ? 0 : viaggia(g)), 0)
+      && T3(x, viaggia) - T3(ora, viaggia) <= Math.max(2.5, T3(x, g => g.visite) - T3(ora, g => g.visite) + 1.5 + Math.max(0, x.m.giorni - ora.m.giorni)); };
     // Tutti i modi di mettere b in un viaggio
     const modi = function* (q, b, chiesti) {
       const days = q.route.days, N = days.length, primo = vuole(0, com, regole, D) ? 2 : 1, fuori = [], visti = new Set(), fissi = new Set([...tieni, ...chiesti]), piuUno = q.m.giorni <= ora.m.giorni && !W.includes('meno'), modo = i => K.modo(days[i], q.route);
@@ -463,7 +492,7 @@
         const suoi = luoghi([d]), obbligati = suoi.filter(y => fissi.has(y)), liberi = suoi.filter(y => !fissi.has(y));
         for (const x of [[], ...liberi.map(y => [y]), ...liberi.flatMap((y, j) => liberi.slice(j + 1).map(z => [y, z])), ...vicini.map(y => [y])]) { const L = [b, ...obbligati, ...x]; if (L.length <= max) { metti([monta(o, da, d.base, L, modo(i))], i, i + 1); yield; } }
       }
-      if (fuori.length) return fuori;
+      if (fuori.length && (D.blocks[b].open !== 'sunset' || fuori.some(sensata))) return fuori;   // andare lontano e tornare la sera, dopo il tramonto, può essere troppa strada: allora si prova anche a dormire lì
       // Da dove si dorme non ci si arriva: si prova a dormire vicino a lui. Una notte cambia posto, o ce n'è una in più. L'ultima notte, quella prima del volo, resta dov'è
       const letti = [D.blocks[b].base, ...Object.keys(D.bases).filter(l => (T(l, b) ?? 999) <= 60).sort((a, z) => T(a, b) - T(z, b))].filter((l, i, L) => l && L.indexOf(l) === i).slice(0, 2);
       // Le visite di quei giorni divise fra i nuovi, perdendone il meno possibile. X: [[da, al], ...]
@@ -491,28 +520,25 @@
     let fronte = [ora]; const messi = [], senza = [];
     for (const b of vedere) {
       const gia = fronte.filter(q => visita(q).has(b)), L = [...gia]; for (const q of fronte) if (!gia.includes(q)) L.push(...yield* modi(q, b, messi));
-      if (L.length) { fronte = vedere.length > 1 ? meglio(L, 6) : L; messi.push(b); } else senza.push({ b, ...perche(com, D, r, ora, regole, T, b) });
+      if (L.length) { fronte = vedere.length > 1 ? meglio(L, 6) : L; messi.push(b); } else senza.push({ b, ...perche(com, D, r, ora, regole, o, b) });
     }
     if (!messi.length) return { ora, proposte: [], sole: [], senza };
-    // Una giornata nuova non passa più tempo in strada che a vedere qualcosa: un'ora in più al massimo, oltre a quella che si faceva già nei giorni che se ne vanno
-    // E in tutto il viaggio, la strada in più è ripagata da quello che si vede in più
-    const viaggia = g => g.guida + g.corse, T3 = (x, f) => x.giorni.reduce((t, g) => t + f(g), 0), sensata = x => { const S = f => (t, g, i) => t + f(g, i), restano = new Set(x.L.map(chiave)), N = x.giorni.filter((_, i) => x.route.days[i].nuova && !ora.L.some(y => chiave(y) === chiave(x.L[i]))); return N.reduce(S(viaggia), 0) <= N.reduce(S(g => g.visite), 0) + 1 + ora.giorni.reduce(S((g, i) => restano.has(chiave(ora.L[i])) ? 0 : viaggia(g)), 0)
-      && T3(x, viaggia) - T3(ora, viaggia) <= Math.max(2.5, T3(x, g => g.visite) - T3(ora, g => g.visite) + 1.5 + Math.max(0, x.m.giorni - ora.m.giorni)); };
-    if (!fronte.some(sensata)) return { ora, proposte: [], sole: [], senza: [...senza, ...messi.map(b => ({ b, ...perche(com, D, r, ora, regole, T, b), che: 'strada' }))] };
+    if (!fronte.some(sensata)) return { ora, proposte: [], sole: [], senza: [...senza, ...messi.map(b => ({ b, ...perche(com, D, r, ora, regole, o, b), che: 'strada' }))] };
     const bene = fronte.filter(x => sensata(x) && W.every(k => VOGLIE[k][1](ora, x) > 0)), scelte = [], diversa = (a, b) => { const p = visita(a), q = visita(b); return [...p].filter(k => !q.has(k)).length + [...q].filter(k => !p.has(k)).length; };
     for (const x of meglio(bene, 60)) if (scelte.length < quante && scelte.every(y => diversa(x, y) >= 2 || x.m.giorni !== y.m.giorni)) scelte.push(x);
     return { ora, proposte: scelte, sole: [], senza, solo: !scelte.length && W.length > 0 };   // solo: il posto da solo ci starebbe, ma non con quello che si vuole in più
   }
-  // Perché un posto non ci sta. lontano: ore fra andata e ritorno dal letto più vicino
-  function perche(com, D, r, ora, regole, T, b) {
+  // Perché un posto non ci sta. buio: ci si arriva, ma mai in tempo per vederlo con la luce; cala: a che ora tramonta. lontano: ore fra andata e ritorno dal letto più vicino
+  function perche(com, D, r, ora, regole, { T, alBuio, luce }, b) {
+    const buio = alBuio.get(b) && { che: D.blocks[b].open === 'sunset' ? 'tramonto' : 'buio', cala: luce(D.blocks[b])[2] };
     const x = D.blocks[b], modi = new Set(ora.route.days.map(d => K.modo(d, ora.route))), letti = [...new Set(ora.route.days.map(d => d.base).filter(Boolean))], ore = Math.min(...letti.map(l => T(l, b) ?? Infinity)) / 60;
     const g = luoghi(ora.route.days).find(y => gemelli(x, D.blocks[y])); if (g) return { che: 'gia', con: g };
     if (!x.months.includes(r.mese)) return { che: 'mese' };
     if (x.vehicle && !['4x4', 'guided'].some(m => modi.has(m)) && !x.pickup) return { che: 'mezzo' };
-    if (![...AUTO, 'guided'].some(m => modi.has(m)) && !x.pickup) return { che: x.car_free === false || !S.senzaAuto(D)(x) ? 'senzaauto' : 'corse', ore };
+    if (![...AUTO, 'guided'].some(m => modi.has(m)) && !x.pickup) return { che: x.car_free === false || !S.senzaAuto(D)(x) ? 'senzaauto' : 'corse', ore, ...(S.senzaAuto(D)(x) && buio) };
     { const terra = terre(D, (a, z) => a === z ? 0 : T(a, z)); if (!modi.has('public') && letti.every(l => terra(l) !== terra(b))) return { che: 'isola' }; }
     if (ore * 2 > regole.limits.drive_h_day || ore > regole.limits.drive_h_leg) return { che: 'lontano', ore };
-    return { che: x.difficulty > r.fatica ? 'fatica' : 'tempo', ore };
+    return { che: x.difficulty > r.fatica ? 'fatica' : 'tempo', ore, ...(x.difficulty <= r.fatica && buio) };
   }
 
   // Quando nessun cambio va: gli altri viaggi dello stesso posto che, così come sono scritti, danno quello che si voleva. Il più vicino per primo

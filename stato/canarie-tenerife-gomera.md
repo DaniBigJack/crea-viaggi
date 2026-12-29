@@ -2,6 +2,23 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 29 December 2026: two calm trips in nature, without a car (online)
+
+Only places that were already here. No published route changed.
+
+| Route | Days | Months | Effort, wildness | Euros a day each, for two | Answers without a car it fills* |
+|---|---|---|---|---|---|
+| `es-bus-natura`, "Tenerife verde e lenta, in autobus" | 11 | all | 1, 3 | 85; 90 in January, February, July, August, December | 759 |
+| `es-bus-verde`, "Palme, vulcano e nebbia, senza auto" | 5 | all | 1, 3 | 80; 85 in the same five months | 434 |
+
+*Answers that go from two proposals to three with this trip alone, of the 29,700, measured with the other four new trips out.
+
+- **Why:** who asks for nature with little effort had almost nothing without a car. The walks here are all difficulty 1.
+- **Order of `es-bus-verde`: do not move it.** The wood of Anaga and La Laguna are on day 2 and the palms of Castro on day 4, and the cover is the palms. With the palms on day 2 a landing at 4:00 fails; with the last evening in Puerto, or a shuttle down after 15:00 on day 4, a take-off at 5:00 fails (`prova-voli.js`). The cover must not be a place of day 2: the app never drops the cover.
+- **Buses read again on titsa.com on 29 December 2026**, one page at a time (`www.titsa.com` is closed to this network, `titsa.com` opens): lines 010, 015, 040, 050, 103, 273, 275, 343, 348, 363, 467, 473, 673, 711. All as written. `checked_at` is new only on the nine links whose pages were all read. The page of the shuttle on tenerifeon.es was read too: places open every Monday at 7:00 for 14 days.
+- Three quiz questions added (Anaga, Rambla de Castro, Montaña Amarilla), from the chapters of the book that were already checked: a short trip had only three.
+- **Not certain:** the shuttle 673 needs a booking and may be full; without it 275 on weekdays and 273 at weekends go up. The price of the swimming pools of Punta del Hidalgo is still not known.
+
 ## 28 December 2026: which places work without a car
 
 For «Cambia qualcosa» in trips without a car. No route, day or place was added or removed.
@@ -257,3 +274,8 @@ In the four routes the button now appears for every answer tried. The six others
 **New keys, 25 December 2026.** `car_free` `true` only on `es-rambla-castro` and `es-san-juan-rambla`: bus 363 leaves Puerto de la Cruz every half hour, also on Saturdays, Sundays and holidays (titsa.com). Without the key: `es-montana-amarilla` (bus 467 takes 35 minutes, double the drive, and then there is a walk), `es-la-caldera` (few runs go up there), `es-la-encantadora` (no bus read). `swappable` is on 26 days of the four routes with a car: most are `[]`, because the title or the `plan_b` speaks of the stop ("Il Drago e la lava" is the tree and Garachico). It replaces the table above: the stops that can really change are `es-puerto-de-la-cruz` (`es-sole-inverno`, day 4), `es-los-roques` and `es-vallehermoso` (`es-sentieri-due-isole`, days 5 and 6), `es-vallehermoso` and `es-agulo-abrante` (`es-due-isole-piano`, day 7). `es-montana-amarilla` has no stop to replace today: it waits for a new route.
 
 **Looked at and left out:** Agua García (Tacoronte: a very good one, easy forest path, bus 054 from La Laguna; only a free photo is missing), Chorros de Epina and El Socorro beach (no free photo), Adeje old town (photos only of painted walls), San Marcos beach (pollution, closed), El Bollullo (falling rocks, surf), Camino de las Pencas (closed), Casa del Vino (closed on Mondays).
+
+## Opening hours in `open`, 29 December 2026
+
+- `es-barranco-masca` 07:30-10:00: the official booking page, read on 29 December 2026, says that the trail is open from 8:30 to 18:00. The 8 hours of the place start at the bus stop, one hour before the booked time.
+- `es-balene` stays empty: every boat has its own hours.

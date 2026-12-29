@@ -30,7 +30,8 @@
         }
         if (x.chiuso || !q.months.includes(Number(data.slice(5, 7)))) return { k: 'x', d: dura };
         const S = V.cielo(D, x.b.id, data), pren = !!(q.guide || q.pickup || q.book_ahead || q.book_days_before || q.book_opens_days), H = Array.isArray(q.open) && q.open.map(min);
-        const [t, w] = H ? [H[0] === H[1] ? 'f' : 'o', H] : q.open === 'any' ? ['s'] : q.open === 'light' ? ['l', [S.alba, S.tramonto - dura]] : q.open === 'dark' && S.buio !== Infinity ? ['n', [S.buio, S.chiaro + GIORNO - dura]] : pren ? ['f'] : ['?', [0, S.tramonto - dura]];
+        const W = q.open === 'sunset' && V.alTramonto(S, q), T = W && (!x.at || min(x.at) > W[0] - 6 && min(x.at) < W[1] + 6) ? W : null;   // con un'ora scritta che non è quella del tramonto (contro() in voli.js) vale come una visita di giorno
+        const [t, w] = H ? [H[0] === H[1] ? 'f' : 'o', H] : q.open === 'any' ? ['s'] : q.open === 'light' ? ['l', [S.alba, S.tramonto - dura]] : q.open === 'sunset' && T ? ['l', T] : q.open === 'dark' && S.buio !== Infinity ? ['n', [S.buio, S.chiaro + GIORNO - dura]] : pren ? ['f'] : ['?', [0, S.tramonto - dura]];
         return { k: 'v', d: dura, t, ...(w ? { w: w.map(dentro) } : {}), ...(pren ? { p: 1 } : {}), ...(x.inPiu ? { z: 1 } : {}) };
       });
       const da = [i ? ieri.base || (notte?.l ? capi(notte)[1] : null) : d.base, ...P.map(p => p[1])], letto = ultimo ? null : d.base || null;

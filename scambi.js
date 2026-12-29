@@ -69,8 +69,8 @@
   // La guida ricalcolata dai tempi, senza le ore scritte nel catalogo: serve a confrontare prima e dopo
   const guida = (route, D, tempi, limiti) => C().guida(conProgramma(route.days.map(d => ({ ...d, drive_h: undefined })), D), route, D, tempi, limiti.local_min);
 
-  // Un luogo della sera: lo dice il nome, o si vede solo con il buio. Il luogo nuovo prende l'ora di quello che esce: a quell'ora deve essere aperto
-  const diSera = b => b.open === 'dark' || SERA.test(piano(b.name)), aperto = (b, at) => !Array.isArray(b.open) || at >= b.open[0] && at <= b.open[1];
+  // Un luogo della sera: lo dice il nome, o si vede solo con il buio o al tramonto. Il luogo nuovo prende l'ora di quello che esce: a quell'ora deve essere aperto
+  const diSera = b => b.open === 'dark' || b.open === 'sunset' || SERA.test(piano(b.name)), aperto = (b, at) => !Array.isArray(b.open) || at >= b.open[0] && at <= b.open[1];
 
   // I tratti di un giorno: dal letto di ieri, di tappa in tappa, al letto di stasera
   function tratti(route, i, tempi) {

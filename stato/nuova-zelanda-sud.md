@@ -30,3 +30,19 @@ Requests to the app chat:
 - The rune font of the book titles has no macrons: "Kura Tāwhiti" loses its line.
 - The simple map writes the name twice for a base with two nights and a stop at the same place (Te Anau, Dunedin).
 - The book cover animal must be one of the six in `esperimenti.js`: an unknown name would break the book and the validator does not check it. A kiwi or a penguin would fit here; for now it is the eagle (the extinct Haast's eagle).
+
+## Opening hours in `open`, 29 December 2026
+
+16 of the 22 places without `open` have it now. `checked_at` stays the old day: only the page of the hours was read again.
+
+| Place | `open` | The page says, read on 29 December 2026 | Page |
+|---|---|---|---|
+| `nz-milford-sound` | 09:30-14:25 | Boats every day at 10:30, 13:00 and 15:25. The visit starts one hour before, as the warning asks: 14:25, written in the trips, is for the boat at 15:25 | realnz.com, Milford Sound Signature Cruise |
+| `nz-balene` | 07:15-12:45 | Check-in at 7:15, 10:00 and 12:45, and at 15:30 from November to March. The two trips say 10:00 since 29 December 2026 (before 10:30, when the boat leaves). The 3 h 15 of the place count from the check-in: its own FAQ says so, in a search result of 29 December. Hours in `warning` | christchurchnz.com, Whale Watch Kaikoura |
+| `nz-oamaru` | 16:30-17:30, then `"sunset"` since 29 December 2026 (18:55 in January) | No new page. **Our judgement:** with a start between these two hours, both already in the trips, three hours hold the old town and the penguins, which come at dusk (visits from 17:00 in winter, until 21:00 in summer, page of October 2025). Before, the app offered it at 9 in the morning | the warning of the place |
+
+- **`"light"`, our judgement:** paths, viewpoints and lakes of the park (DOC) or beside the road, free, no gate: `nz-kura-tawhiti`, `nz-devils-punchbowl`, `nz-hokitika-gorge`, `nz-punakaiki`, `nz-franz-josef`, `nz-matheson`, `nz-costa-haast`, `nz-blue-pools`, `nz-arrowtown` (street and miners' huts, an open path for the park), `nz-milford-road`, `nz-hooker`, `nz-tasman`, `nz-kaikoura-penisola`.
+- **`nz-wanaka` is `"light"`** since 29 December 2026. The text sends people there at sunset, but `"sunset"` is not possible: `nz-grande-giro` goes there at 8:30.
+- **Left empty:** `nz-queenstown`: the page of the steamer has no hours. `nz-grotte-te-anau`: no hours on the official page, only "daytime and evening". `nz-albatros`: albatross.org.nz is closed to this network. `nz-abel-tasman`: the boats have hours, and no page that opens gives them.
+- **`nz-tekapo` is `"light"`** since 29 December 2026: the fault of the app is corrected. Before, with `"light"`, `prova-voli` moved the visit, when it is closed on its day, to 08:00 of the morning after the stars, which end at 23:45: less than the 9 hours of rest.
+- `nz-matheson` at 07:30 is before sunrise in the last days of March (07:55): it is what the text wants, the lake at dawn.

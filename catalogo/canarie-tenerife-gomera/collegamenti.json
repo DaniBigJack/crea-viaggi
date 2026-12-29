@@ -70,7 +70,7 @@
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-040",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-711"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-29"
     },
     {
       "id": "es-bus-aeroporto-laguna",
@@ -108,7 +108,7 @@
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-015",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-711"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-29"
     },
     {
       "id": "es-bus-cristianos-puerto",
@@ -281,7 +281,7 @@
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-348"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-29"
     },
     {
       "id": "es-bus-puerto-funivia",
@@ -358,7 +358,7 @@
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-29"
     },
     {
       "id": "es-bus-icod-garachico",
@@ -401,7 +401,7 @@
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
       ],
-      "checked_at": "2026-12-28"
+      "checked_at": "2026-12-29"
     },
     {
       "id": "es-bus-puerto-garachico",
@@ -444,7 +444,7 @@
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-29"
     },
     {
       "id": "es-bus-puerto-masca",
@@ -762,7 +762,7 @@
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-050"
       ],
-      "checked_at": "2026-12-25"
+      "checked_at": "2026-12-29"
     },
     {
       "id": "es-bus-cristianos-gigantes",
@@ -955,7 +955,7 @@
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-473",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-467"
       ],
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-29"
     },
     {
       "id": "es-bus-cristianos-amarilla",
@@ -978,7 +978,7 @@
       "sources": [
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-467"
       ],
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-29"
     }
   ]
 }

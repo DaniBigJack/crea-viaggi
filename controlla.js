@@ -2,6 +2,7 @@
 // servono ai viaggi cambiati da chi viaggia (modifiche.js), che nel catalogo non ci sono. Solo calcoli: niente pagina, niente rete.
 // Se cambia una regola lì va cambiata anche qui: strumenti/prova-modifiche.js controlla che ogni percorso online passi, e che quelli rotti apposta no.
 (function (root) {
+  const V = () => typeof module === 'object' ? require('./voli.js') : root.Voli;   // si carica dopo questo file
   const min = s => { const m = /^(\d\d):(\d\d)$/.exec(s || ''); return m ? m[1] * 60 + +m[2] : null; };
   const AUTO = ['car', '4x4'], modo = (d, route) => d.vehicle || route.vehicle;
 
@@ -46,6 +47,8 @@
         if (b.vehicle && !['4x4', 'guided'].includes(m) && !b.pickup) male('mezzo', b.id);
         vai(b.id);
       });
+      // Chi va per il tramonto (open: "sunset") ci deve poter essere al tramonto: non prima di un'altra visita del pomeriggio
+      if (d.stops.some(s => D.blocks[s.block]?.open === 'sunset')) { const P = d.stops.map(s => ({ b: D.blocks[s.block], l: D.links[s.link], at: s.at })); for (const id of new Set(mesi.flatMap(x => ['01', '15', '28'].flatMap(g => V().contro(P, `2027-${String(x).padStart(2, '0')}-${g}`, D))))) male('tramonto', id); }
       if (!luoghi && !d.kind) male('vuoto');
       if (meteo && !d.plan_b) male('pianoB');
       if (d.base) { if (g === ultimo || notte || !D.bases[d.base]) male('letto', d.base); else vai(d.base); }

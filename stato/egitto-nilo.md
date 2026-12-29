@@ -2,6 +2,16 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 29 December 2026: a slow trip (online)
+
+`eg-nilo-lento`, "Il Nilo senza fretta, da Luxor ad Assuan": 11 days, November to March, effort 2, wildness 2, 60 euros a day each for two. Luxor 5 nights, by car with a driver to Aswan (Edfu, Kom Ombo), Aswan 4, train back, Luxor 1 (safety night before the flight). Only places already here. Answers that reach three trips: 239 (153 with northern Vietnam).
+
+- **Who asks for effort 1 gets it too:** the app leaves out the Valley of the Kings and Hatshepsut. Those two mornings then have a long wait on the west bank before the ferry in the programme (it runs every half hour, so people can go back earlier).
+- The corniche of day 2 is needed: without it, who lands at 4:30 has an empty day and the app refuses the trip.
+- The felucca is at 14:30 and ends before sunset (about 16:57 in December).
+- viaggiaresicuri.it, Egypt, read on 29 December 2026 (update of 20 July 2026): the tourist places of Upper Egypt are not advised against; no road travel at night.
+- **Doubts:** the same as the other routes: Ramadan from about 8 February to 8 March 2027, the 7:30 train from Aswan (983) only from timetable sites. egymonuments did not open from this network.
+
 ## The Nile valley without a car (`egitto-nilo`): two routes, online since 26 December 2026
 
 26 December 2026. **20 places, 2 drafts, 8 rides, 2 routes, one variant, map with the river, driving times, 14 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (20 chapters), games.**

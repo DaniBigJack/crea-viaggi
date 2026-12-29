@@ -668,6 +668,231 @@
      "plan_b": "Con un volo la mattina si va dritti in aeroporto. Di venerdì la moschea si guarda da fuori."
     }
    ]
+  },
+  {
+   "id": "lk-sud-lento",
+   "name": "Il sud lento, tra mare, tè e parchi",
+   "text": "Undici giorni nel sud, senza guidare e senza correre: il treno che corre sul mare, tre notti nel forte di Galle, gli elefanti di Udawalawe, due notti fresche tra le colline di Ella e i leopardi di Yala. Dove il treno non arriva c'è un'auto con autista, mai per più di tre ore. Quasi ogni giorno ha una cosa sola da fare.",
+   "photo": "yala",
+   "months": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "vehicle": "public",
+   "airport": "CMB",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutta l'isola: a Natale, a Capodanno e sul mare si può spendere di più. Le auto con autista sono contate per due persone. I due safari sono la spesa più grande.",
+   "climate": {
+    "base": "galle",
+    "tmax_c": [
+     29.9,
+     30.7,
+     31.6,
+     31.4,
+     30.4,
+     29.4,
+     29,
+     29,
+     29.2,
+     29.4,
+     29.9,
+     29.9
+    ],
+    "tmin_c": [
+     23.4,
+     23.7,
+     24.6,
+     25.3,
+     26,
+     25.7,
+     25.4,
+     25.4,
+     25.2,
+     24.8,
+     24.2,
+     23.7
+    ],
+    "years": "1991–2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Galle"
+    ],
+    "checked_at": "2026-12-28"
+   },
+   "days": [
+    {
+     "title": "Arrivo a Colombo",
+     "art": "arrivo",
+     "base": "colombo",
+     "kind": "arrival",
+     "plan_b": "Chi arriva tardi va dritto in albergo: domani si parte con calma. In aeroporto si prelevano le prime rupie.",
+     "stops": [
+      {
+       "link": "lk-taxi-aeroporto-colombo",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "Colombo piano piano",
+     "art": "lktempio",
+     "base": "colombo",
+     "plan_b": "Dopo un volo lungo si dorme quanto serve. Con la pioggia, il museo del tempio è al coperto.",
+     "stops": [
+      {
+       "block": "lk-gangaramaya",
+       "at": "10:00"
+      },
+      {
+       "block": "lk-galle-face",
+       "at": "17:00"
+      }
+     ]
+    },
+    {
+     "title": "Il treno del mare",
+     "art": "lktreno",
+     "base": "galle",
+     "plan_b": "Se il treno è pieno o in ritardo c'è quello delle 10:30. Se i treni sono fermi si va in auto con autista: poco più di due ore, 19.950 rupie per tutta l'auto (tariffa 2026).",
+     "stops": [
+      {
+       "link": "lk-treno-colombo-galle",
+       "at": "08:35"
+      },
+      {
+       "block": "lk-galle-faro",
+       "at": "13:30"
+      }
+     ]
+    },
+    {
+     "title": "Un giorno a Galle, tra mare e mura",
+     "art": "lkspiaggia",
+     "base": "galle",
+     "plan_b": "Con il mare mosso si resta nel forte: ci sono musei piccoli, caffè e botteghe. Con la pioggia le mura si fanno quando smette.",
+     "stops": [
+      {
+       "block": "lk-jungle-beach",
+       "at": "09:30"
+      },
+      {
+       "block": "lk-galle-mura",
+       "at": "16:30"
+      }
+     ]
+    },
+    {
+     "title": "Tra gli elefanti di Udawalawe",
+     "art": "lkelefanti",
+     "base": "udawalawe",
+     "plan_b": "Se nel pomeriggio piove forte, il safari si sposta all'alba del giorno dopo, prima di partire per Ella.",
+     "stops": [
+      {
+       "link": "lk-auto-galle-udawalawe"
+      },
+      {
+       "block": "lk-udawalawe",
+       "at": "14:30"
+      }
+     ]
+    },
+    {
+     "title": "Su verso le colline di Ella",
+     "art": "lkte",
+     "base": "ella",
+     "kind": "transfer",
+     "plan_b": "Dopo piogge forti si chiede in albergo se la strada è aperta, o si chiama il 177. Se è chiusa si resta a Udawalawe, e a Ella si dorme una notte sola.",
+     "stops": [
+      {
+       "link": "lk-auto-udawalawe-ella"
+      }
+     ]
+    },
+    {
+     "title": "Acqua e colline intorno a Ella",
+     "art": "lkcascata",
+     "base": "ella",
+     "plan_b": "Se piove si beve il tè guardando le colline, e il ponte si vede quando smette: la scala bagnata è scivolosa. Chi è stanco va solo alla cascata, che è accanto alla strada.",
+     "waiting": [
+      "lk-piccolo-adam",
+      "lk-ella-rock"
+     ],
+     "stops": [
+      {
+       "block": "lk-ravana",
+       "at": "09:30"
+      },
+      {
+       "block": "lk-nove-archi",
+       "at": "14:30"
+      }
+     ]
+    },
+    {
+     "title": "Yala, il parco dei leopardi",
+     "art": "lkleopardo",
+     "base": "tissamaharama",
+     "plan_b": "Con un temporale si chiede di spostare il safari all'alba: la jeep parte alle 5:00, e a Galle si arriva nel pomeriggio.",
+     "stops": [
+      {
+       "link": "lk-auto-ella-tissa"
+      },
+      {
+       "block": "lk-yala",
+       "at": "14:00"
+      }
+     ]
+    },
+    {
+     "title": "Di nuovo a Galle, senza programmi",
+     "art": "lkforte",
+     "base": "galle",
+     "kind": "transfer",
+     "plan_b": "Il giorno è leggero apposta. Se il safari è stato spostato a stamattina, si parte dopo pranzo e si arriva con la luce.",
+     "stops": [
+      {
+       "link": "lk-auto-tissa-galle"
+      }
+     ]
+    },
+    {
+     "title": "Lungo il mare fino a Colombo",
+     "art": "lktreno",
+     "base": "colombo",
+     "kind": "transfer",
+     "keep": "È la notte di sicurezza prima del volo: il treno può tardare.",
+     "plan_b": "Se si perde il treno delle 10:35 c'è quello delle 14:50, e la moschea si guarda da fuori la mattina dopo. Di venerdì a mezzogiorno è chiusa ai turisti.",
+     "stops": [
+      {
+       "link": "lk-treno-colombo-galle",
+       "at": "10:35",
+       "back": true
+      },
+      {
+       "block": "lk-moschea-rossa",
+       "at": "15:00"
+      }
+     ]
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "plan_b": "Con un volo la sera si lasciano le valigie in albergo e si torna a passeggiare sul mare.",
+     "stops": [
+      {
+       "link": "lk-taxi-aeroporto-colombo",
+       "at": "11:00",
+       "back": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }

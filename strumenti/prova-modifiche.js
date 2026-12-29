@@ -2,9 +2,11 @@
 // Si cerca su ogni percorso, con ogni desiderio, in un mese (con "tutto": in ogni suo mese). Quello che esce si ricontrolla da capo, senza fidarsi di modifiche.js: si apre con componi.js come un viaggio creato, si rifanno i conti e si rileggono i testi.
 // Le destinazioni si dividono fra più processi: su questi conti il tempo è quasi tutto calcolo
 const fs = require('fs'), os = require('os'), path = require('path'), { fork } = require('child_process');
-const A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js'), S = require('../salvati.js'), Sc = require('../scambi.js'), K = require('../controlla.js'), M = require('../modifiche.js');
+const Voli = require('../voli.js'), A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js'), S = require('../salvati.js'), Sc = require('../scambi.js'), K = require('../controlla.js'), M = require('../modifiche.js');
 const dir = path.join(__dirname, '..', 'catalogo'), leggi = async f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 const due = n => String(n).padStart(2, '0'), luoghi = r => r.days.flatMap(d => d.stops.map(s => s.block).filter(Boolean));
+
+const ALL_APERTO = 'cascata lago sorgente fiume cammino trekking escursione montagna natura panorama canyon gola vulcano ghiacciaio geotermia costa mare spiaggia scogliera faro animali fauna'.split(' ');
 
 async function apri(id, cat) {
   const [D0, extra, libro, tempi] = await Promise.all([A.completa(leggi, id), ...['extra', 'libro', 'tempi'].map(f => leggi(`${id}/${f}.json`))]), prezza = x => C.prezza(x, D0, tempi, cat.regole.limits.local_min);
@@ -53,6 +55,11 @@ function guai(q, P, { route, via, r, k, cat, ora, chiesti = [] }) {
       perse = null; const b = D.blocks[s.block]; va(b.id, at, b.id); if (Array.isArray(b.open) && (at < min(b.open[0]) || at > min(b.open[1]))) no.push(`giorno ${i + 1}: ${b.id} chiuso alle ${s.at}`); if (b.open === 'dark' && at < 1020) no.push(`${b.id} di giorno`); if (!b.open && b.cost_eur > 0 && at < 540 && !D.routes.some(x => x.days.some(g => g.stops.some(y => y.block === b.id && y.at && min(y.at) <= at)))) no.push(`giorno ${i + 1}: ${b.id} alle ${s.at}, e a che ora apre non si sa`); ora = at + (b.duration_h || 0) * 60;
       if (senza && !b.pickup && (b.car_free === false || !b.car_free && !piedi(b) && !gia.has(b.id))) no.push(`giorno ${i + 1}: ${b.id} senza auto non si sa come si raggiunge`); }
     va(d.base, null, 'il letto'); if (luoghi({ days: [d] }).length > regole.limits.stops_day || !d.title || d.over_limit) no.push('giornata nuova: ' + d.title); });
+  // Una visita messa dall'app che vuole la luce finisce prima del tramonto di metà mese, e mai più di mezz'ora dopo quello del giorno in cui fa buio prima. Anche dove il catalogo non dice l'ora, se è all'aperto e nessuno dice di andarci la sera
+  days.forEach((d, i) => { const messe = d.nuova ? luoghi({ days: [d] }) : (M.leggi(q.ricetta)[i].si || []).map(x => x[0]);
+    for (const s of d.stops) { const b = D.blocks[s.block]; if (!b || !messe.includes(b.id) || !(b.open === 'light' || !b.open && ALL_APERTO.includes(b.category) && !b.pickup && !/sera|notte|tramonto/i.test(b.text))) continue;
+      const cala = g => { const x = b.ll, y = Voli.fuso(D, b.id); return Voli.sole(y ? { timezone: y } : D.dest, `2027-${due(r.mese)}-${due(g)}`, x).tramonto; }, fine = min(s.at) + b.duration_h * 60, T = [1, 15, new Date(Date.UTC(2027, r.mese, 0)).getUTCDate()].map(cala);
+      if (fine > T[1] + 1 || fine > Math.min(...T) + 31) no.push(`giorno ${i + 1}: ${b.id} fino alle ${Voli.ora(fine)}, e il sole tramonta alle ${Voli.ora(T[1])}`); } });
   // La ricetta: si riscrive uguale, passa dal database, dal link e dal cuore
   const v = { dest: D.id, route: route.id, start: `2027-${due(r.mese)}-10`, r, ...(via ? { variante: via } : {}), modifiche: q.ricetta }, pulito = V.pulito(v), codice = S.codice({ id: route.id, r, via, m: q.ricetta });
   if (M.scrivi(M.leggi(q.ricetta)) !== q.ricetta || pulito?.modifiche !== q.ricetta || S.leggi(codice)?.m !== q.ricetta) no.push('ricetta');
@@ -114,6 +121,7 @@ async function figlio() {
   process.send('pronto');
 }
 
+const min0 = s => +s.slice(0, 2) * 60 + +s.slice(3);
 async function padre() {
   let ok = 0, ko = 0;
   const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto)?.slice(0, 1500))); };
@@ -159,6 +167,28 @@ async function padre() {
   { const Z = await apri('azzorre', cat), pico = Z.vie.find(x => x.route.id === 'az-tre-isole').route, g = pico.days.findIndex(d => d.title.startsWith('In volo')), L = M.leggi(`g1-${g - 1}~g${g + 1}-${pico.days.length}`);
     prova('  un volo a metà viaggio invece no', g > 1 && M.rifai(pico, Z.D, L).male.some(x => x.che === 'titolo' && x.g === g - 1), [g, M.rifai(pico, Z.D, L).male]); }
 
+  // Il buio. Ogni posto per cui un giorno c'è si chiede come se durasse otto ore e volesse la luce: o si va prima, o non si propone, e si dice che è per il buio. Una ricetta già fatta invece si apre uguale
+  { const Q = await apri('giappone-kansai', cat), { route } = Q.vie[0], r = { ...A.risposte(route, Q.D, regole.matching), mese: 12 }, con = (b, open, altro) => ({ ...Q.D, blocks: { ...Q.D.blocks, [b]: { ...Q.D.blocks[b], open, duration_h: 8, difficulty: 1, ...altro } } }), chiama = (b, D) => M.aggiungi(route, D, r, Q.tempi, regole, '', { vedere: [b] });
+    const { ora } = M.cerca(route, Q.D, r, Q.tempi, regole, '', { voglie: [] }), fine = (q, id) => min0(q.route.days.flatMap(d => d.stops).find(s => s.block === id).at) + 480, cala = id => Voli.sole(Q.D.dest, '2027-12-15', Q.D.blocks[id].ll).tramonto, no = [], salvate = [], muti = [], ricette = x => x.proposte.map(q => q.ricetta).join(); let n = 0, prima = 0, buio = 0;
+    for (const { id } of M.chiedibili(ora, Q.D, r)) { const x = chiama(id, con(id, 'any')), y = chiama(id, con(id, 'light')); if (!x.proposte.length) continue; n++; if (x.proposte.every(q => fine(q, id) > cala(id))) y.proposte.length ? prima++ : buio++;
+      if (y.proposte.some(q => fine(q, id) > cala(id)) || !y.proposte.length && (y.senza[0].che !== 'buio' || Math.abs(y.senza[0].cala - cala(id)) > 1)) no.push([id, y.senza, y.proposte.map(q => q.ricetta)]);
+      // Dove il catalogo non dice l'ora: all'aperto vuole la luce; in un paese, o se il testo ci manda la sera, no
+      const [fuori, paese, notte, luce, tutte] = [[null, { category: 'cascata' }], [null, { category: 'citta' }], [null, { category: 'animali', text: 'Di sera tornano dal mare.' }], ['light', {}], ['any', {}]].map(([o, y]) => ricette(chiama(id, con(id, o, { text: '', cost_eur: 0, pickup: false, ...y })))); if (fuori !== luce || paese !== tutte || notte !== tutte) muti.push(id);
+      for (const q of x.proposte) { const z = M.valida(route, con(id, 'light'), r, Q.tempi, regole, q.ricetta); if (!z || JSON.stringify(z.route.days) !== JSON.stringify(q.route.days)) salvate.push([id, q.ricetta]); } }
+    prova(`un posto da vedere con la luce non si propone al buio: ${prima} si vedono partendo prima, ${buio} no, e si dice perché`, prima > 0 && buio > 0 && !no.length, [n, prima, buio, no]);
+    prova('  dove l\'ora non è scritta vale lo stesso all\'aperto, ma non in un paese o per chi si visita la sera', n > 0 && !muti.length, muti);
+    prova('  un cambio già fatto si apre uguale, anche se finisce al buio', n > 0 && !salvate.length, salvate.slice(0, 5)); }
+  // Per il tramonto (open: "sunset"): ogni posto si chiede come se fosse per quello, lungo due ore. Il sole cala durante la visita, o non si propone e si dice perché. Un viaggio già cambiato che ci va di mattina si apre lo stesso, con le sue ore, e si dice di riguardarlo
+  { const Q = await apri('creta', cat), no = [], perche = new Set(); let n = 0, vecchi = 0;
+    for (const { route } of Q.vie.slice(0, 4)) for (const mese of new Set([route.months[0], route.months.at(-1)])) { const r = { ...A.risposte(route, Q.D, regole.matching), mese }, { ora } = M.cerca(route, Q.D, r, Q.tempi, regole, '', { voglie: [] });
+      for (const { id } of ora ? M.chiedibili(ora, Q.D, r) : []) { const D = { ...Q.D, blocks: { ...Q.D.blocks, [id]: { ...Q.D.blocks[id], open: 'sunset', duration_h: 2 } } }, y = M.aggiungi(route, D, r, Q.tempi, regole, '', { vedere: [id] }), cala = Voli.sole(D.dest, `2027-${String(mese).padStart(2, '0')}-15`, D.blocks[id].ll).tramonto;
+        for (const q of y.proposte) { n++; const d = q.route.days.find(d => d.stops.some(s => s.block === id)), at = min0(d.stops.find(s => s.block === id).at); if (at > cala || at + 120 < cala || d.stops.slice(d.stops.findIndex(s => s.block === id) + 1).some(s => s.block)) no.push([id, mese, q.ricetta]); } if (!y.proposte.length) perche.add(y.senza[0]?.che);
+        for (const q of M.aggiungi(route, Q.D, r, Q.tempi, regole, '', { vedere: [id] }).proposte) { const i = q.route.days.findIndex(d => d.nuova && d.stops.length > 1 && d.stops[0].block === id); if (i < 0) continue; vecchi++; const z = M.cambiato(route, D, { r, modifiche: q.ricetta }, Q.tempi, regole), d = Voli.conDate(A.adatta(z.route, D, r, regole.matching, true).days, `2027-${String(mese).padStart(2, '0')}-04`, D)[i]; if (!z.rivedere.length || d.programma[0].at !== q.route.days[i].stops[0].at) no.push(['vecchio', id, q.ricetta]); } } }
+    prova(`un posto per il tramonto si propone solo al tramonto: ${n} proposte; ${vecchi} viaggi già cambiati che ci andavano di mattina si aprono, e si dice`, n > 5 && vecchi > 5 && !no.length && [...perche].every(Boolean), [n, vecchi, [...perche], no.slice(0, 5)]); }
+  // Il giorno in più in un viaggio con la data: vale il tramonto di quei giorni, non quello del mese. A fine ottobre in Marocco e in Europa fa buio prima che all'inizio
+  { const Q = await apri('creta', cat), { route } = Q.vie.find(x => x.route.months.includes(10)), r0 = { ...A.risposte(route, Q.D, regole.matching), mese: 10 }, ultimo = z => { let u = ''; for (const { id } of M.chiedibili(M.cerca(route, Q.D, r0, Q.tempi, regole, '', { voglie: [] }).ora, Q.D, r0)) for (const q of M.aggiungi(route, { ...Q.D, blocks: { ...Q.D.blocks, [id]: { ...Q.D.blocks[id], open: 'light' } } }, z, Q.tempi, regole, '', { vedere: [id] }, 9).proposte) for (const d of q.route.days) for (const s of d.stops) if (s.block === id) { const f = min0(s.at) + Q.D.blocks[id].duration_h * 60; if (f > min0(u || '00:00')) u = Voli.ora(f); } return u; };
+    const presto = ultimo({ ...r0, dal: '2027-10-01', al: '2027-10-08' }), tardi = ultimo({ ...r0, dal: '2027-10-28', al: '2027-11-04' });
+    prova('in un viaggio già creato vale il tramonto delle sue date', presto && tardi && tardi <= '17:26' && presto <= '19:00', [presto, tardi]); }
   // Tutti i percorsi
   const lavoro = cat.destinazioni.map(x => x.id), tutto = process.argv[2] === 'tutto', E = await new Promise(fine => {
     const L = []; let attesi = lavoro.length;
@@ -169,7 +199,7 @@ async function padre() {
   prova(`${somma(x => x.cercati)} ricerche: ogni cambio è un viaggio vero, dà quello che si voleva e non dice cose false`, somma(x => x.cercati) > 500 && !male.length, [male.length, ...male.slice(0, 8)]);
   prova('ogni desiderio riesce in qualche percorso', Object.keys(M.VOGLIE).every(k => n[k]?.[1]), n);
   prova(`dove non riesce, ${somma(x => x.altri)} volte c'è un altro viaggio da guardare`, somma(x => x.altri) > 0);
-  { const [n, si] = [0, 1].map(j => somma(x => x.posti[j])), W = {}; for (const x of E) for (const k in x.senza) W[k] = (W[k] || 0) + x.senza[k]; prova(`${n} posti chiesti, ${si} con una giornata nuova (${Math.round(si / n * 100)}%), ${somma(x => x.corse)} volte con una corsa e ${somma(x => x.notti)} dormendo altrove; degli altri si sa il perché`, si / n > .25 && somma(x => x.corse) && somma(x => x.notti) && Object.keys(W).every(k => ['gia', 'mese', 'mezzo', 'senzaauto', 'corse', 'isola', 'strada', 'lontano', 'fatica', 'tempo'].includes(k)), W); }
+  { const [n, si] = [0, 1].map(j => somma(x => x.posti[j])), W = {}; for (const x of E) for (const k in x.senza) W[k] = (W[k] || 0) + x.senza[k]; prova(`${n} posti chiesti, ${si} con una giornata nuova (${Math.round(si / n * 100)}%), ${somma(x => x.corse)} volte con una corsa e ${somma(x => x.notti)} dormendo altrove; degli altri si sa il perché`, si / n > .25 && somma(x => x.corse) && somma(x => x.notti) && Object.keys(W).every(k => ['gia', 'mese', 'mezzo', 'senzaauto', 'corse', 'isola', 'strada', 'lontano', 'fatica', 'tempo', 'buio'].includes(k)), W); }
   { const [n, si] = [0, 1].map(j => somma(x => x.lista[j])); prova(`${n} posti nelle liste, ${si} per cui un giorno c'è: provati di fila o da soli la risposta è la stessa`, si > 200 && !male.some(x => /in fila/.test(x[2]))); }
   prova('la ricerca più lenta resta sotto i 2 secondi', Math.max(...E.map(x => x.lento)) < 2000, E.map(x => [x.id, Math.round(x.lento)]));
   console.log('      ' + Object.entries(n).map(([k, [a, b]]) => `${M.VOGLIE[k][0]} ${Math.round(b / a * 100)}%`).join(', ') + `. La più lenta: ${Math.round(Math.max(...E.map(x => x.lento)))} ms`);

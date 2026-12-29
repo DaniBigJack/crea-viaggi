@@ -132,7 +132,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
         "https://en.wikipedia.org/wiki/Castle_Hill,_New_Zealand"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-devils-punchbowl",
@@ -176,7 +177,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/arthurs-pass-national-park/things-to-do/tracks/devils-punchbowl-walking-track/",
         "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-hokitika-gorge",
@@ -218,7 +220,8 @@
         "https://www.doc.govt.nz/hokitika-gorge-walk",
         "https://westcoast.co.nz/visit/discover/highlights/hokitika-gorge/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-punakaiki",
@@ -267,7 +270,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
         "https://westcoast.co.nz/visit/discover/highlights/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-franz-josef",
@@ -311,7 +315,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
         "https://en.wikipedia.org/wiki/Franz_Josef_Glacier"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-matheson",
@@ -353,7 +358,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/westland-tai-poutini-national-park/things-to-do/tracks/lake-matheson-walk/",
         "https://en.wikipedia.org/wiki/Lake_Matheson"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-costa-haast",
@@ -390,7 +396,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/haast-paringa-and-moeraki-rivers-area/",
         "https://en.wikipedia.org/wiki/Knights_Point"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-blue-pools",
@@ -433,7 +440,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/mount-aspiring-national-park/things-to-do/tracks/blue-pools-track/",
         "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-wanaka",
@@ -475,7 +483,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/wanaka-area/",
         "https://en.wikipedia.org/wiki/W%C4%81naka"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-arrowtown",
@@ -517,7 +526,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/arrowtown-area/things-to-do/arrowtown-chinese-settlement/",
         "https://en.wikipedia.org/wiki/Arrowtown"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-queenstown",
@@ -648,7 +658,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/the-chasm-walk/",
         "https://en.wikipedia.org/wiki/Homer_Tunnel"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-milford-sound",
@@ -673,7 +684,7 @@
       "difficulty": 1,
       "wild": 5,
       "cost_eur": 100,
-      "cost_note": "Crociera di circa due ore: da 199 NZ$ per adulto. Il parcheggio si paga a parte: 3,50 NZ$ ogni mezz'ora, massimo 35 al giorno per auto.",
+      "cost_note": "Crociera di circa due ore: da 199 NZ$ per adulto. Partenze ogni giorno alle 10:30, 13:00 e 15:25. Il parcheggio si paga a parte: 3,50 NZ$ ogni mezz'ora, massimo 35 al giorno per auto.",
       "optional": false,
       "weather": false,
       "warning": "Si arriva un'ora prima: dal parcheggio al molo ci sono 20 minuti a piedi. Da dicembre a febbraio si prenota da quattro a sei settimane prima. Repellente per gli insetti.",
@@ -689,7 +700,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
         "https://www.realnz.com/en/blog/best-day-trips-from-queenstown/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:30", "14:25"]
     },
     {
       "id": "nz-albatros",
@@ -819,7 +831,8 @@
         "https://en.wikipedia.org/wiki/Oamaru",
         "https://en.wikipedia.org/wiki/Little_penguin", "https://www.newzealand.com/int/plan/business/oamaru-blue-penguin-colony-/"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-24",
+      "open": "sunset"
     },
     {
       "id": "nz-hooker",
@@ -862,7 +875,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
         "https://en.wikipedia.org/wiki/Hooker_Valley_Track"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-tasman",
@@ -905,7 +919,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/tasman-glacier-view-track/",
         "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-tekapo",
@@ -948,7 +963,8 @@
         "https://en.wikipedia.org/wiki/Church_of_the_Good_Shepherd,_Lake_Tekapo",
         "https://en.wikipedia.org/wiki/Lake_Pukaki"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-stelle",
@@ -1029,7 +1045,7 @@
       "optional": false,
       "weather": true,
       "guide": true,
-      "warning": "L'uscita dipende dal mare e può saltare all'ultimo: si tiene una mattina di riserva. Non si imbarcano bambini sotto i 3 anni. Pastiglie contro il mal di mare.",
+      "warning": "L'ora scritta nel programma è indicativa: conta l'uscita che si prenota. Ci si presenta alle 7:15, 10:00 o 12:45, da novembre a marzo anche alle 15:30 (christchurchnz.com, 29 dicembre 2026). L'uscita dipende dal mare e può saltare all'ultimo: si tiene una mattina di riserva. Non si imbarcano bambini sotto i 3 anni. Pastiglie contro il mal di mare.",
       "text": "Qui il fondale precipita a pochi chilometri dalla costa e i capodogli si vedono in ogni stagione. Si esce in catamarano con la compagnia dei Ngāti Kuri, i Māori di Kaikōura: si aspetta, si ascolta, e poi una coda enorme si alza e scompare.",
       "photo": "balene",
       "art": "balena",
@@ -1037,9 +1053,11 @@
       "level": "researched",
       "sources": [
         "https://whalewatch.co.nz/your-experience/our-tours/whale-watch-tour/",
-        "https://whalewatch.co.nz/our-tours/faqs/"
+        "https://whalewatch.co.nz/our-tours/faqs/",
+        "https://www.christchurchnz.com/visit/things-to-do/listing/whale-watch-kaikoura-ltd-3105129"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["07:15", "12:45"]
     },
     {
       "id": "nz-kaikoura-penisola",
@@ -1086,7 +1104,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/kaikoura-area/things-to-do/tracks/kaikoura-peninsula-walkway/",
         "https://en.wikipedia.org/wiki/Kaik%C5%8Dura"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-abel-tasman",

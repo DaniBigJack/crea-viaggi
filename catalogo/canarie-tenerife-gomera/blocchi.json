@@ -277,7 +277,8 @@
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-462",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-325"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-24",
+      "open": ["07:30", "10:00"]
     },
     {
       "id": "es-roques-belvedere",

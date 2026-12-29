@@ -71,7 +71,8 @@
       "chapter": "bogove",
       "level": "researched",
       "sources": ["https://www.walkmyworld.com/posts/bogove-waterfall", "https://www.lonelyplanet.com/points-of-interest/bogove-waterfall/1252534"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "al-kala",
@@ -121,7 +122,8 @@
         "https://en.wikipedia.org/wiki/Vjosa_Wild_River_National_Park",
         "https://en.wikipedia.org/wiki/K%C3%ABlcyr%C3%AB_Gorge"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "al-benje",
@@ -144,7 +146,8 @@
       "chapter": "benje",
       "level": "researched",
       "sources": ["https://himara.net/blog/benja-thermal-baths-destination-guide", "https://akt.gov.al/en/attractions/bathrooms/"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "al-gjiro",
@@ -288,7 +291,8 @@
       "chapter": "gjipe",
       "level": "researched",
       "sources": ["https://himara.net/blog/gjipe-beach-parking-guide"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "al-himare",
@@ -311,7 +315,8 @@
       "chapter": "himare",
       "level": "researched",
       "sources": ["https://himara.net/blog/himara-old-town-castle"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "sunset"
     },
     {
       "id": "al-llogara",

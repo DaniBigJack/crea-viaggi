@@ -847,6 +847,7 @@
     "https://goplanready.com/wieliczka-salt-mine-ticket-price/"
    ],
    "checked_at": "2026-12-25",
+   "open": ["09:00", "14:00"],
    "closed_dates": [
     "12-25"
    ]

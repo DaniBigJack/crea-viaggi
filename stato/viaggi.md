@@ -180,7 +180,58 @@ A small script looked for places without `open` whose text speaks of hours. Fill
 - `gr-fortezza`: the guides disagree, see `creta.md`.
 - `al-gjiro` (castle of Argirocastro): 9-19 from May to September, "shorter" from October to April. `open` has one pair of hours for the whole year: the shortest would refuse the published days of summer too.
 - `hr-krka`: npkrka.hr, opened on 28 December 2026: from 8 from April to 15 October (closes at 18 in April, 19 in May, 20 from June to August, 19 in September, 18 in October), 9-17 from 16 October. The shortest, 09:00-14:00, would refuse `hr-laghi-canyon` day 3 at 08:30, which is right from May to September. Without the second half of October it would be 08:00-15:00.
-- `nz-oamaru`: the hour of the penguins changes with the season, and the visit also has the old town by day.
 - `pl-sant-adalberto`: the hours are only those of the little museum below, June to September. `ro-sinagoga`: the guides disagree.
-- Boats with hours not known: `es-balene`, `is-husavik`, `no-balene-andenes`, `no-geirangerfjord`, `nz-milford-sound`.
+- Boats with hours not known: `es-balene`, `is-husavik`, `no-balene-andenes`.
 - Drafts without a length of visit: `az-arnel`, `az-gruta-carvao`, `jp-kokoen`.
+
+## Opening hours in `open`, 29 December 2026: the whole round
+
+Places without `open` in the 23 destinations online: 122 before, 54 now. Each destination has its section with the same title in its own file; Albania and Croatia, with no file, are here.
+
+**Albania**
+
+- **`"light"`, our judgement**, free open country in their own text: `al-bogove`, `al-vjosa`, `al-gjipe`, `al-benje` (free in 2026, but there are works and a ticket may come: check in spring). At the end of September the written evening at Bënjë, 17:30-19:00, ends about 35 minutes after sunset.
+- **Left empty:** `al-syri` (a small ticket at the gate; guides say 7-19, 8-20 or until 16 in winter); `al-butrint` (search results: 8:30-20 from April to October, last entry 18; 9-17:30 in winter; butrint.al and himara.net are closed here); `al-osum` (guide); `al-bazar` (a town, also in the evening); `al-gjiro` (nothing new, see above).
+- **`al-himare` is for the sunset:** `open: "sunset"` since 29 December 2026.
+
+**Croatia**
+
+- **`"light"`, our judgement:** `hr-cetina`, a spring seen from the edge, free.
+- `hr-krka` stays without `open` as decided, but its hours by month are now in `cost_note` (npkrka.hr, the same on 28 and 29 December 2026).
+- `hr-visovac`: `closed_dates` 2 and 15 August, and a `warning`: the FAQ of the park says that on those days the island is open only to pilgrims. No hours of the boat: the tickets are sold on the spot.
+- **Left empty:** `hr-vranjaca` (10-18 or 9-19, pages closed here), `hr-zrmanja` (guide), `hr-zeleni-vir`.
+- **Zeleni vir and Vražji prolaz, to check before summer.** A search result said that floods and landslides damaged the canyon and that visits are prohibited. ju-priroda.hr, opened on 29 December 2026, does not say so: the access road is being rebuilt, and people arrive from Donji Ložac near Brod na Kupi or on foot from the station of Skrad. No date on the page. pins-skrad.hr, zelenivir.com.hr and novilist.hr are closed here. **The lead chat found on the web, in search results,** that the place opened on 25 April 2026, on foot from Skrad because the road is closed to cars, and that the ban was of autumn 2025: the trips stay, the `warning` too. Trips: `hr-laghi-canyon` day 6, `hr-laghi-e-mulini` day 3.
+
+**Trips written at an hour that does not fit** (not changed; told to the lead chat): the Geiranger boat, see `norvegia-occidentale.md`; the whales of Kaikoura, check-in at 10:00 and not 10:30, see `nuova-zelanda-sud.md`; Glaumbær at the weekend after 20 September, see above.
+
+**The key that was missing** is there since 29 December 2026: `open: "sunset"`, on `al-himare`, `ma-erg-chebbi` and `nz-oamaru`.
+
+**`strumenti/misura-posti.js`:** 1,478 places offered and 700 with a day, the same before and after, and the same in every destination.
+
+**Hours of trips corrected on 29 December 2026, with Daniele's yes** (only hours: days, order, places, beds and airports are the same):
+
+| Trip and day | Before | Now |
+|---|---|---|
+| `no-fiordi-grande-traversata` day 9 (variant `bergen` too), `no-bergen-alesund` day 7 and variant `bergen` day 1 | Geiranger boat 14:30 | 13:30 |
+| Variant `contrario` of both, day 4 | boat 10:00, Flydalsjuvet 11:45 | 9:00, 10:45 |
+| `no-fiordi-due-settimane` day 10 | boat 10:30 | 11:15 |
+| `nz-balene-e-baie` day 4, `nz-balene-tutto-anno` day 4 | whales 10:30 | 10:00, the check-in |
+| `is-ring-road` day 6 | Hverir 17:00, Dimmuborgir 18:00 | 16:05, 17:30 |
+
+`is-selvaggia` day 4 (Glaumbær) stays: only the warning on the place. **Who already has one of these trips** finds the new hours at the next opening with the network, because the days are made again from the catalogue; the list of things to book shows the new hour of the boat too. Compared 695 trips made with the catalogue online (f62c782) and with this one, 107 of them changed by people: all open, and nothing else is different.
+
+## What the catalogue still misses: summer + cold + cheap (29 December 2026)
+
+Measured with invented trips on top of the five winter trips of that day. Cold means an average maximum below 16 °C, cheap at most 80 euros a day. The best shape is **13 days, no car, effort 1, May to August**: at 70 euros 136 answers reach three trips and 10 empty ones get a first trip; at 95 euros 114 and 6; with effort 2 and 70 euros 103 and 10. June to August only: 108 to 111. June and July only: 56 to 59.
+
+Average maximum in May, June, July, August (climate tables of Wikipedia, 1991-2020 except El Alto, whose years were not read; to be checked with the national service):
+
+| Place | May | June | July | August | viaggiaresicuri.it, read on 29 December 2026 |
+|---|---|---|---|---|---|
+| Puerto Montt, Chile (lakes and Chiloé) | 12.9 | 10.5 | 10.2 | 11.2 | nothing against this area; state of emergency further north (Araucanía, Biobío, Arauco); red alert for El Niño 2026-2027 |
+| Puno, Peru | 15.5 | 14.8 | 14.9 | 15.7 | asks people to avoid the inner parts of the country: **no** |
+| El Alto, Bolivia | 14.4 | 14.0 | 13.5 | 13.7 | asks people to avoid buses between towns; robberies around Lake Titicaca: **no** |
+| Buenos Aires, Aeroparque | 18.4 | 15.5 | 14.4 | 16.5 | cold only in June and July |
+| Montevideo | 18.5 | 15.6 | 14.7 | 16.7 | not read; cold only in June and July |
+
+**First choice: the lakes of Chile and Chiloé** (Puerto Varas, Puerto Montt, Castro, perhaps Valdivia). Not checked yet: the real cost of a day (guides go from about 45 to 130 dollars), what stays open and which boats run from May to August, rain and short days, photos.
