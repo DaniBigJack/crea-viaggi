@@ -1,8 +1,8 @@
 // «Chiedi al viaggio»: una domanda scritta come viene, e la risposta con le righe che il viaggio ha già. Solo i conti, niente pagina (quella è chiediSheet() in app.js).
 // Tutto succede sul telefono, anche senza rete: la domanda non parte e non si salva. Qui non si scrive mai una risposta nuova: si sceglie quale riga far vedere, e se non c'è si dice che non c'è.
-// Domande.chiedi(T, testo, { giorno, tappa, sole, casa }) → { sa, manca, risposte: [{ titolo, sotto, righe, vai, ll }] }
+// Domande.chiedi(T, testo, { giorno, tappa, sole, casa }) → { sa, manca, fuori, tutto, cerca, risposte: [{ titolo, sotto, righe, vai, ll }] }
 //   giorno, tappa: dove si è adesso (null prima e dopo il viaggio). sole(i) → { alba, tramonto }. casa(i) → l'alloggio salvato di quella notte
-//   sa: false = il viaggio non lo dice; allora risposte è quello che c'è di più vicino, e manca sono le parole che non ha trovato
+//   sa: false = il viaggio non lo dice; allora risposte è quello che c'è di più vicino, e manca sono le parole che non ha trovato (fuori: tra queste c'è una cosa da cercare su una mappa). tutto: il posto nominato, quando si fa vedere tutto quello che se ne sa
 (function (root) {
   // ——— le parole ———
   const piatto = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[ðđ]/g, 'd').replace(/þ/g, 'th').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ł/g, 'l').replace(/ı/g, 'i').replace(/ß/g, 'ss').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -293,7 +293,7 @@
     const resta = pronta => [...Q.trovate.filter(w => !nomi.has(w) && !(pronta && I.nomi.has(w))).map(w => ({ w, k: di(w), p: Math.min(5, I.peso(w)) })), ...Q.manca.map(k => ({ w: radice(k), k, p: VERBO.test(k) ? 1 : 5, no: 1 }))].filter(x => !delTema(x.k, pronta) && !LEGGERE.test(x.k) && !(L[0]?.x.corsa && MEZZO.test(x.k)));
     const copre = (R, W) => { const tot = R.reduce((a, x) => a + x.p, 0); return tot ? R.reduce((a, x) => a + (!x.no && ce(W, x.w) ? x.p : 0), 0) / tot : 1; };
     const paroleDi = R => largo(R.map(r => [r.titolo, ...r.righe].join(' ')).join(' '));
-    const fatto = (sa, R, detto, di) => ({ sa: sa && R.length > 0, ...(di && { tutto: di }), manca: resta(true).filter(x => x.no && !delTema(x.k)).map(x => x.k), risposte: R.slice(0, 4).map(r => ({ ...r, righe: unici(r.righe) })), ...(detto && { detto }), ...((!sa || Q.temi.some(t => t.k === 'mangiare')) && (x => x && { cerca: x })(cercaFuori(T, Q, L, ctx))) });
+    const fatto = (sa, R, detto, di) => ({ sa: sa && R.length > 0, fuori: Q.manca.some(k => FUORI_DI_QUI.some(([re]) => re.test(k))), ...(di && { tutto: di }), manca: resta(true).filter(x => x.no && !delTema(x.k)).map(x => x.k), risposte: R.slice(0, 4).map(r => ({ ...r, righe: unici(r.righe) })), ...(detto && { detto }), ...((!sa || Q.temi.some(t => t.k === 'mangiare')) && (x => x && { cerca: x })(cercaFuori(T, Q, L, ctx))) });
     const P = pronte(T, I, Q, ctx, L), basta = P && copre(resta(true), paroleDi(P.R)) >= .5;
     if (P?.sempre) return fatto(true, P.R);
     // «Domani», l'ultimo giorno: il viaggio è finito

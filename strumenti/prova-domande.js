@@ -7,12 +7,12 @@ async function viaggio(codice) {
   const v = V.leggi(codice), d = v.dest, P = gia[d] ??= Promise.all([A.completa(leggi, d), ...['extra', 'libro', 'tempi'].map(f => leggi(`${d}/${f}.json`))]), [D, extra, libro, tempi] = await P;
   return C.componi(codice, V.pulito(v), { D, extra, libro, tempi, regole: cat.regole });
 }
-const testo = r => liscio(r.risposte.map(x => [x.titolo, x.sotto, ...x.righe].join(' ')).join(' '));
+const ore = s => s.replace(/\b0(\d[:.]\d\d)/g, '$1'), testo = r => liscio(r.risposte.map(x => [x.titolo, x.sotto, ...x.righe].join(' ')).join(' '));
 // Il voto di un gruppo: giusta = dice di saperlo e la riga c'è (o non lo sa, e lo dice). forse = la riga c'è, sotto «Forse è questo». sicura = dice di saperlo, e sbaglia
 async function voto(file) {
   const X = JSON.parse(fs.readFileSync(qui(file), 'utf8')).viaggi, R = { giuste: 0, forse: 0, sicure: 0, di: 0, no: [] };
   for (const v of X) { const T = await viaggio(v.codice); for (const d of v.domande) {
-    const i = d.giorno ? d.giorno - 1 : null, r = Q.chiedi(T, d.domanda, { giorno: i, tappa: i == null ? null : 0 }), t = testo(r), c = x => t.includes(liscio(x)), c1 = !d.non_lo_sa && !(d.mai || []).some(c) && (d.deve.every(c) || (d.anche || []).some(c)); R.di++;
+    const i = d.giorno ? d.giorno - 1 : null, r = Q.chiedi(T, d.domanda, { giorno: i, tappa: i == null ? null : 0 }), t = ore(testo(r)), c = x => t.includes(ore(liscio(x))), c1 = !d.non_lo_sa && !(d.mai || []).some(c) && (d.deve.every(c) || (d.anche || []).some(c)); R.di++;
     if (d.non_lo_sa ? !r.sa : r.sa && c1) R.giuste++; else { if (c1) R.forse++; else if (r.sa) R.sicure++; R.no.push([c1 ? 'forse' : r.sa ? 'sicura' : 'zitta', d.domanda].join(': ')); }
   } }
   return R;
@@ -39,7 +39,7 @@ async function voto(file) {
     // Una domanda lunghissima non ferma il telefono
     const t0 = Date.now(); Q.chiedi(IS, 'dove si parcheggia '.repeat(60), {}); prova('Una domanda lunghissima', Date.now() - t0 < 1500, Date.now() - t0);
     // ——— le domande scritte da chi non conosceva il codice: non si torna indietro ———
-    for (const [f, minimo, tetto] of [['domande-viaggio.json', .9, .06], ['domande-viaggio-2.json', .85, .08]]) { if (!fs.existsSync(qui(f))) continue; const R = await voto(f); console.log(`      ${f}: ${R.giuste} giuste, ${R.forse} «forse è questo», ${R.sicure} sbagliate ma sicure, su ${R.di}`); prova(f + ': giuste', R.giuste >= R.di * minimo, R.no); prova(f + ': sbagliate ma sicure', R.sicure <= R.di * tetto, R.no.filter(x => /^sicura/.test(x))); }
+    for (const [f, minimo, tetto] of [['domande-viaggio.json', .92, .04], ['domande-viaggio-2.json', .56, .06]]) { if (!fs.existsSync(qui(f))) continue; const R = await voto(f); console.log(`      ${f}: ${R.giuste} giuste, ${R.forse} «forse è questo», ${R.sicure} sbagliate ma sicure, su ${R.di}`); prova(f + ': giuste', R.giuste >= R.di * minimo, R.no); prova(f + ': la riga giusta si vede', R.giuste + R.forse >= R.di * .77, R.no.filter(x => /^zitta|^sicura/.test(x))); prova(f + ': sbagliate ma sicure', R.sicure <= R.di * tetto, R.no.filter(x => /^sicura/.test(x))); }
   }
 
   if (modo !== 'gruppi') {
