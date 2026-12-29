@@ -373,6 +373,234 @@
      ]
     }
    ]
+  },
+  {
+   "id": "eg-nilo-lento",
+   "name": "Il Nilo senza fretta, da Luxor ad Assuan",
+   "text": "Undici giorni lungo il fiume, con una o due cose al giorno e il pomeriggio quasi sempre libero. Cinque notti a Luxor, tra le due rive; poi un giorno in auto con autista, con due templi per strada; quattro notti ad Assuan, tra isole, giardini e una vela al tramonto. Si torna in treno e si dorme ancora una notte a Luxor, prima del volo.",
+   "photo": "karnak",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "LXR",
+   "budget_day_eur": null,
+   "budget_note": "Biglietti dal sito del ministero del turismo e dalla biglietteria ufficiale, letti a dicembre 2026. Letti, cibo, taxi e auto con autista vengono da guide che non sempre sono d'accordo: a Natale e Capodanno si spende di più. Non è contato il visto, circa 30-36 euro a testa.",
+   "days": [
+    {
+     "title": "Arrivo a Luxor",
+     "art": "arrivo",
+     "base": "luxor",
+     "kind": "arrival",
+     "plan_b": "Chi arriva tardi va dritto in albergo: domani si comincia con calma. Prima di uscire dall'aeroporto si compra il visto e si prelevano un po' di lire.",
+     "stops": [
+      {
+       "link": "eg-taxi-aeroporto-luxor",
+       "at": "15:30"
+      }
+     ]
+    },
+    {
+     "title": "Karnak, prima del caldo",
+     "art": "egkarnak",
+     "base": "luxor",
+     "plan_b": "Con troppo caldo o stanchezza si accorcia la visita e si torna in albergo: la sala delle colonne e gli obelischi bastano. Il pomeriggio è libero, per dormire dopo il volo.",
+     "stops": [
+      {
+       "block": "eg-karnak",
+       "at": "08:00"
+      }
+     ]
+    },
+    {
+     "title": "Sulla riva ovest, la mattina presto",
+     "art": "egvalle",
+     "base": "luxor",
+     "plan_b": "Al molo della riva ovest si concorda un taxi per tutto il giro, con le attese. A novembre e a marzo, se a metà mattina fa già caldo, si torna subito dopo Medinet Habu. Il traghetto passa ogni mezz'ora.",
+     "stops": [
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "07:00"
+      },
+      {
+       "block": "eg-medinet-habu",
+       "at": "08:00"
+      },
+      {
+       "block": "eg-valle-re",
+       "at": "10:15"
+      },
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "13:15",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Giganti di pietra tra i campi",
+     "art": "egcolossi",
+     "base": "luxor",
+     "plan_b": "Un taxi dal molo fa tutto il giro: prezzo e attese si dicono prima. Con troppo caldo si salta una visita e si torna al fiume, che passa un traghetto ogni mezz'ora.",
+     "stops": [
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "07:30"
+      },
+      {
+       "block": "eg-ramesseum",
+       "at": "08:30"
+      },
+      {
+       "block": "eg-hatshepsut",
+       "at": "10:00"
+      },
+      {
+       "block": "eg-colossi",
+       "at": "11:45"
+      },
+      {
+       "link": "eg-traghetto-luxor",
+       "at": "12:30",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Il museo, poi le luci del tempio",
+     "art": "egmuseo",
+     "base": "luxor",
+     "plan_b": "In mezzo c'è un pomeriggio vuoto, apposta. Nel Ramadan si chiede in albergo a che ora chiudono il museo e il tempio.",
+     "stops": [
+      {
+       "block": "eg-museo-luxor",
+       "at": "10:00"
+      },
+      {
+       "block": "eg-tempio-luxor",
+       "at": "17:00"
+      }
+     ]
+    },
+    {
+     "title": "Due templi sulla strada per Assuan",
+     "art": "egedfu",
+     "base": "assuan",
+     "plan_b": "Se l'auto non arriva si va in stazione: ci sono treni per Assuan, ma senza i due templi. Si parte presto per arrivare con la luce: di notte non si viaggia in strada.",
+     "stops": [
+      {
+       "link": "eg-auto-luxor-edfu",
+       "at": "07:30"
+      },
+      {
+       "block": "eg-edfu",
+       "at": "09:30"
+      },
+      {
+       "link": "eg-auto-edfu-kom-ombo",
+       "at": "11:15"
+      },
+      {
+       "block": "eg-kom-ombo",
+       "at": "12:30"
+      },
+      {
+       "link": "eg-auto-kom-ombo-assuan",
+       "at": "14:00"
+      }
+     ]
+    },
+    {
+     "title": "Il tempio sull'isola",
+     "art": "egfile",
+     "base": "assuan",
+     "plan_b": "Con vento forte le barche possono aspettare: si va appena si può, prima delle 15, o si scambia con il giorno dopo. Il pomeriggio è libero.",
+     "stops": [
+      {
+       "link": "eg-taxi-barca-file",
+       "at": "08:00"
+      },
+      {
+       "block": "eg-file",
+       "at": "09:00"
+      },
+      {
+       "link": "eg-taxi-barca-file",
+       "at": "10:50",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "La Nubia e il mercato della sera",
+     "art": "egnubia",
+     "base": "assuan",
+     "plan_b": "Il museo è al coperto, e va bene anche nelle ore calde. Chi è stanco lascia il mercato per un'altra sera: è vicino alla stazione, sempre lì.",
+     "stops": [
+      {
+       "block": "eg-museo-nubiano",
+       "at": "10:00"
+      },
+      {
+       "block": "eg-suk-assuan",
+       "at": "17:30"
+      }
+     ]
+    },
+    {
+     "title": "Un giardino sull'acqua e una vela",
+     "art": "egfeluca",
+     "base": "assuan",
+     "plan_b": "Senza vento la feluca non va: si passa il pomeriggio sul lungofiume. Allo stesso barcaiolo si può chiedere il giardino e il giro a vela insieme, con il prezzo deciso prima.",
+     "stops": [
+      {
+       "block": "eg-giardino",
+       "at": "10:30"
+      },
+      {
+       "block": "eg-feluca",
+       "at": "14:30"
+      }
+     ]
+    },
+    {
+     "title": "In treno lungo il Nilo",
+     "art": "egtreno",
+     "base": "luxor",
+     "keep": "È la notte di sicurezza prima del volo: il treno può tardare.",
+     "plan_b": "Se il treno delle 7:30 è pieno, un orario ne mette un altro alle 10:00, che arriva verso le 13:05. Anche con un ritardo resta la sera, e il volo non è a rischio.",
+     "stops": [
+      {
+       "link": "eg-treno-assuan-luxor",
+       "at": "07:30"
+      },
+      {
+       "block": "eg-corniche-luxor",
+       "at": "16:00"
+      }
+     ]
+    },
+    {
+     "title": "Il volo",
+     "art": "rientro",
+     "base": null,
+     "kind": "departure",
+     "plan_b": "Con un volo la sera si lasciano le valigie in albergo e si torna sul lungofiume.",
+     "stops": [
+      {
+       "link": "eg-taxi-aeroporto-luxor",
+       "at": "11:00",
+       "back": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }
