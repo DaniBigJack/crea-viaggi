@@ -266,7 +266,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   r = fai(x, '23:00', '15:00', 1); prova('  atterraggio alle 23 e una notte in più: la prima è a Keflavík, detta una volta sola', r.ok && r.days.length === 12 && r.days[0].base === 'notte-KEF' && r.days[0].title === 'Arrivo e notte a Keflavík' && r.frasi.filter(f => /notte è a/.test(f)).length === 1, [r.frasi, r.days?.[0].title]);
   r = fai(caso('cr-vulcano-nuvole-pacifico', 2), null, '12:00'); prova('  non serve se in aeroporto si va dopo le 8', r.ok && r.days[6].base !== 'notte-SJO', r.frasi);
   x = JSON.parse(JSON.stringify(caso('cr-vulcano-nuvole-pacifico', 2))); x.days.forEach(d => { d.tappe = d.programma.filter(t => t.b); }); delete x.D.bases['notte-SJO']; r = fai(x, null, '09:30');
-  prova('  se il catalogo non dice dove, vale la base più vicina', r.ok && r.days[6].base === 'san-jose', r.frasi);
+  prova('  se il catalogo non dice dove, vale la base più vicina', r.ok && r.days[6].base === 'alajuela', r.frasi);
 
   // ——— senza auto: treni e autobus ———
   // Un viaggio finto, così le prove valgono anche se il catalogo cambia: aeroporto AAA, Lontana a 98 minuti di strada, Vicina a 47

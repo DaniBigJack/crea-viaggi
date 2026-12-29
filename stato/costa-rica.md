@@ -192,16 +192,13 @@ Decision of the lead chat: B, then A, then D. Not C.
 - Shuttle counted at 60 $, the highest price read (30 $ on Wikivoyage, 50-60 on Rough Guides). No hour is written for it: pages give only the way there. The bus of 12:45 is the plan B for the way back.
 - The river moved to the day of the volcano, on the way home: so it is by day, and no taxi price is missing.
 - To check: the opening hour of the waterfall (said in the app), the hours of the buses (leaflets of 2023), whether the shuttle stops in Alajuela.
-- `to_town` of the airport now says "gli autobus per il centro" and not "per San José": otherwise the app sent to San José also who sleeps in Alajuela.
+- `to_town` of the airport stays "autobus per San José" (decision of the lead chat): the trips by car sleep there.
 - Two questions added to the quiz (Místico, Tabacón): a trip needs five.
 - Looked at on screen at 390, 320 and 1440, every day and the map: no errors, nothing wider than the screen. The online map was not tested (closed here).
 
 Measured with the trip in the catalogue: 64 answers helped, 40 now have three trips, 5 no longer empty (716 with fewer than three become 676, 25 with none become 20).
 
-**Two checks fail, and both are about the tests, not the trip. They belong to the app chat, not touched:**
-
-1. `prova-voli.js`, "se il catalogo non dice dove, vale la base più vicina": it expects `san-jose` by name. The nearest base is now `alajuela`, and the app chooses it.
-2. `prova-componi.js`, "dall'aeroporto alla città": for a trip without a car that sleeps beside the airport it wants the words "come andare in albergo". Here the ride is already in the trip as a link, so the app rightly does not say them. It is the first trip of this kind.
+Two checks failed because the tests were out of date (`prova-voli.js` expected San José as the nearest base, `prova-componi.js` did not know a trip without a car that sleeps beside the airport). The lead chat corrected them. After the merge all the 21 tests pass, with A and B in the catalogue.
 
 **A is written: `cr-tortuguero-senza-auto`, "Tortuguero, dove finiscono le strade", 5 days, February, March, April, September, October, effort 1, wild 5, about 110 euros a day each in high season, 105 in the others.**
 
