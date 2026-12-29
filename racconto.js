@@ -232,6 +232,8 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     // "Mia sorella adora il freddo, noi no": il gusto di uno solo, e gli altri dicono il contrario
     for (const m of [...t.matchAll(re(`\\b(?:mi[ao]|nostr[ao]|su[ao]) ${CARO} [^.;!?\n]{0,30}\\b(?:cald|fredd|fresc|nev|sol|tropical|gel)\\w*[^.;!?\n]{0,20}?,? (?:ma |pero |mentre )?(?:io|noi|gli altri|tutti gli altri) (?:invece )?(?:no|per niente|proprio no)\\b`))]) { const a = m.index, z = a + m[0].length; if (v.slice(a, z).includes('#')) continue; x.dubbi.push(scritto(a, z)); leva(a, z); }
 
+    // "Mio figlio vuole scalare, noi preferiamo dormire": decide chi viaggia insieme, non uno solo
+    for (const m of [...t.matchAll(re(`\\b(?:mi[ao]|nostr[ao]) ${CARO} (?:vuole|vorrebbe|ama|adora) [^.;!?,\n]{3,40},? (?:ma |mentre )?(?=noi (?:invece )?preferi)`))]) { const a = m.index, z = a + m[0].length; if (v.slice(a, z).includes('#')) continue; x.dubbi.push(scritto(a, z)); leva(a, z); }
     // ——— date ———
     const [aa, mm, gg] = oggi.split('-').map(Number), giorniTra = (g1, m1, g2, m2) => Math.round((Date.UTC(m2 < m1 ? 2028 : 2027, m2 - 1, g2) - Date.UTC(2027, m1 - 1, g1)) / 864e5) + 1, bene = (g, m) => g >= 1 && g <= 31 && m >= 1 && m <= 12;
     const [d1, d2] = R.days, durata = (n, a, z, altro = {}) => dice('giorni', n < d1 || n > d2 ? [] : n, a, z, { ...altro, ...(n < d1 ? { corto: true, forse: true } : n > d2 ? { lungo: true, forse: true } : {}) });
@@ -258,6 +260,8 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     trova(`\\b(?:famiglia|gruppo) (?:di|da) ${N}\\b(?: persone)?`, (m, a, z) => quanti(numero(m[1]), a, z));
     trova(`\\b(?:siamo |in )?${N} (?:coppie)(?:(?:,| e| con| piu)(?: con)? (?:${N} ${GENTE}|((?:i |le |dei |delle )?(?:rispettiv\\w+ |nostr[ie] )?${GENTE})))?\\b`, (m, a, z) => !m[3] && quanti(numero(m[1]) * 2 + (m[2] ? numero(m[2]) : 0), a, z));   // "due coppie con i bambini" non dice quanti sono
     // "Io e altre tre amiche", "con i miei due amici": chi scrive non è fra loro
+    // "Siamo tre sorelle con i rispettivi mariti": ognuna con il suo. Con altri ancora ("e i figli") non si contano
+    trova(`\\b(?:siamo |noi )?${N} (?:sorelle|fratelli|amic\\w+|cugin[ie]|collegh\\w+)(?:,| e)? con (?:i |le )?(?:rispettiv[ie] |nostr[ie] |loro )?(?:mariti|mogli|compagn[ie]|fidanzat[ie]|partner|consorti)\\b((?:,| e| piu| con)+ (?:i |le |gli )?(?:nostr[ie] |rispettiv[ie] |loro )?(?:${N} )?${GENTE})?`, (m, a, z) => { if (!m[2] || m[3]) return quanti(2 * numero(m[1]) + (m[3] ? numero(m[3]) : 0), a, z); x.dubbi.push(scritto(a, z)); });
     trova(`\\b(?:con|insieme a|io(?:,| e| con| piu)) (?:i |le )?(?:mie[i]? )?(?:altr[ie] )?${N} (?:altr[ie] )?(?:amic\\w+|person\\w+|collegh\\w+|cugin[ie]|sorelle|fratelli)`, (m, a, z) => quanti(numero(m[1]) + 1, a, z));
     // Una coppia o due genitori con i figli, se si dice quanti sono. "Mia madre con due figli" non parla di chi scrive
     trova(`\\b(?:(?:siamo |per )?una coppia|(?:mamma|papa|babbo)(?:,| e)? (?:mamma|papa|babbo))(?:,| e| con| piu) ${N} ${GENTE}`, (m, a, z) => quanti(2 + numero(m[1]), a, z));
@@ -364,6 +368,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     trova(/\b(?:al |il |con il |col )?(?:sole|soleggiat\w+)\b/g, (m, a, z) => prima(a, 'da') ? undefined : dice('clima', [1, 2], a, z, { forse: true }));
 
     // ——— selvaggio o comodo ———
+    trova(/\b(?:una )?via di mezzo (?:fra|tra) (?:un |l'|il )?(?:ostell|tend|campegg|pension)\w* e (?:un |il )?(?:grand hotel|hotel|albergo|resort|cinque stelle|5 stelle)(?: di lusso| (?:a )?(?:cinque|5) stelle)?/g, (m, a, z) => dice('budget', 1, a, z));
     trova(/\b(?:una )?via di mezzo\b|\bun po'? di (?:citta|paes\w+|borgh\w+|comodita) e un po'? di (?:natura|bosc\w+|montagn\w+|avventura)\b|\bun po'? di (?:natura|bosc\w+|montagn\w+|avventura) e un po'? di (?:citta|paes\w+|borgh\w+|comodita)\b|\bun po'? (?:selvagg|comod)\w+ (?:e|ma) un po'? (?:selvagg|comod)\w+/g, (m, a, z) => dice('selvaggio', 3, a, z));
     trova(re(`\\b(?:non|niente|senza) ${FRA}(?:di )?(?:troppo )?selvagg\\w+`), (m, a, z) => dice('selvaggio', /troppo/.test(m[0]) ? [2, 3] : [1, 2], a, z, { forse: true }));
     trova(re(`\\b(?:non|niente|senza) ${FRA}(?:troppe |tante )?comod\\w+`), (m, a, z) => dice('selvaggio', [3, 4, 5], a, z, { forse: true }));
@@ -389,6 +394,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     trova(/\b(?:(?:un|qualche|due|ultim\w+|mezza) giorn\w+ di|un po'? di|momenti di|anche|anche un po'? di|giornat[ae] di) (?:relax|riposo)\b/g, (m, a, z) => dice('fatica', [1, 2, 3], a, z, FORSE));
     trova(/\b(?:(?:viaggi\w*|vacanz\w+|settiman\w+) )?(?:relax|rilassant\w+|rilassarci|rilassarmi|rilassarsi|rilassare|rilassat[oaie]|riposo|riposarci|riposarmi|riposarsi|riposare|riposante|pigr[oaie]|poltrir\w*|ozio|oziare|in panciolle)\b/g, (m, a, z) => prima(a, "massagg\\w+|bagn\\w+|music\\w+|hotel|serat\\w+|cen[ae]|casa di") ? false : dice('fatica', [1, 2], a, z, PIANO));
     trova(/\b(?:siamo|sono|coppia di|noi)(?: (?:due|tre|tutti|un po'?|persone|ormai|gia|molto|abbastanza|piuttosto))* anzian\w+|\bnon (?:siamo|sono) piu (?:tanto |cosi |dei |dei? )?(?:giovan|ragazz)\w+/g, (m, a, z) => dice('fatica', [1, 2], a, z, PIANO));
+    trova(`\\b(?:(?:moglie|compagna|ragazza|fidanzata|sorella|figlia|amica|lei|io) (?:e |sono )?|sono )(?:gia |quasi )?(?:al|nel) (?:secondo|terzo|quarto|quinto|sesto|settimo|ottavo) mese(?: di gravidanza)?\\b`, (m, a, z) => dice('fatica', [1, 2], a, z, FORSE));
     trova(/\banzian\w+\b|\bincinta\b|\bin gravidanza\b/g, (m, a, z) => (dice('fatica', [1, 2], a, z, FORSE), 'resta'));
     trova(`\\b(?:(?:problem\\w+|dolor\\w+|operat\\w+|mal[ei]?) (?:a|al|alla|alle|ai|all'|di|con il|con la) ?(?:un |una |il |la |le )?${CORPO}|(?:un |il |la |le |una )?${CORPO}(?: \\w+)? (?:operat|malat|malandat|rott|fragil|dolorant|sofferent|delicat|fuori uso)\\w*)`, (m, a, z) => dice('fatica', [1, 2], a, z, { meglio: 1 }));
     trova(re(`\\b(?:niente|senza|no|evit\\w+|non (?:ce la (?:fa|faccio|facciamo) (?:a|con) |riesc\\w+ a fare |poss\\w+ fare |puo fare |regg\\w+ |vogliamo |voglio |fa |facciamo ))\\s*${FRA}(?:salit\\w+|dislivell\\w+|scalinat\\w+|sforz\\w+|faticat\\w+)`), (m, a, z) => dice('fatica', [1, 2], a, z, { meglio: 1 }));
