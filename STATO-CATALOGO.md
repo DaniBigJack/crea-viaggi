@@ -9,7 +9,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Destination | Folder | Ready places | Drafts | Routes (without a car) |
 |---|---|---|---|---|
 | Albania del Sud | `albania-sud` | 15 | 6 | 3 (0) |
-| Azzorre | `azzorre` | 19 | 11 | 5 (0) |
+| Azzorre | `azzorre` | 19 | 11 | 6 (1) |
 | Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 18 (11) |
 | Costa Rica | `costa-rica` | 29 | 12 | 6 (3) |
 | Creta | `creta` | 21 | 12 | 6 (6) |
@@ -74,7 +74,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 **Not Peru, not Bolivia:** viaggiaresicuri.it asks people to avoid the inner parts of the country (stopped on 28 and again on 29 December 2026). **Before a new destination read the table in `stato/viaggi.md`, "What the catalogue still misses", and the branches that already exist.**
 
-**Next: trips without a car where we already have places and photos.** Costa Rica done (5, 5 and 13 days): 716 to 629 of 29,700 answers without a car with fewer than three trips, 25 to 20 with none. One invented trip at a time, with the real climate of the place: Azores 13 days, April, May, October, November, about 65 euros a day -109 (110 euros: -92); Iceland 13 days -82; northern Norway 5 days, June to August -64 and 15 of the empty ones. To check first: do the buses exist and at what hours.
+**Next: trips without a car where we already have places and photos.** Costa Rica done (5, 5 and 13 days): 716 to 629 of 29,700 answers without a car with fewer than three trips, 25 to 20 with none. Azores done (13 days, March to November, 100 to 120 euros a day): 629 to 541, still 20 with none; a second one of 5 days is being written, see `stato/azzorre.md`. One invented trip at a time, with the real climate of the place: Iceland 13 days -82; northern Norway 5 days, June to August -64 and 15 of the empty ones. To check first: do the buses exist and at what hours.
 
 **Online since 29 December 2026, all without a car:** Nepal (8 days, about 53 euros a day, October to April; 12 days, about 50, October to March: read the state of the road to Pokhara again before every season), Chile (13 and 8 days), northern Vietnam (7 and 10), five cheap winter trips (Baltic capitals, Nile, Thailand), five more (Tenerife, Tatra, Sri Lanka). Prices, months and measures: `stato/viaggi.md`, "Trips of 29 December 2026", and the file of each destination.
 
