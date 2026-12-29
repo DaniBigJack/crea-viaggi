@@ -222,6 +222,22 @@ Two checks failed because the tests were out of date (`prova-voli.js` expected S
 | www.ctp.go.cr | open, but the page of the bus lines has only forms, no timetables |
 | reservasantaelena.org | open, read |
 
-**`cr-santa-elena`, not changed, to decide:** its own site has the prices "from 1 January to 31 December 2027": 10,000 colones an adult alone, 8,500 the over 65, 7,000 students, 5,500 children 8-12; 20,000 with the guide, at 7:30, 9:15, 11:30 and 13:00, to book one day before. Open 7-16, last entry at 15. The catalogue says 18 $ (16.8 euros) and 35 $. At the rate of 29 December 10,000 colones are about 21.1 euros. Page: https://reservasantaelena.org/index.php/reservaciones/
+**`cr-santa-elena`, corrected** from its own site (prices "from 1 January to 31 December 2027"): 10,000 colones alone, about 21.1 euros at the rate of 29 December (it was 16.8), 20,000 with the guide. Open 7-16, last entry at 15: `open` is 07:00-13:30. The two car trips arrive at 13:00, in time. The cost of a day on screen does not change: 150 and 165. Page: https://reservasantaelena.org/index.php/reservaciones/
 
-**D is not written: it waits.** Two rides are still only in search results: Tortuguero-La Fortuna and Monteverde-Manuel Antonio. Both can be done with what is already on pages: back to Alajuela for a night between Tortuguero and La Fortuna (the two shuttles of A and B), and the public bus Monteverde-Puntarenas, then Puntarenas-Quepos (3 hours each; bus hours to check again).
+**`cr-monteverde`:** monteverdeinfo.com has no price, so it stays "Da verificare". The site that refuses Claude is no longer among the sources. The walk is now two trails read on monteverdeinfo.com, Bosque Nuboso 1.9 km and El Camino 2 km: 3.9 km, 2 h 45 (it was 4.1 km, 2 h 30). The warning says only what the tourist board says: "tickets run out days before" had no source and is gone.
+
+**The four sites opened later:** www.caribeshuttle.com, www.interbusonline.com and www.monteverdeinfo.com can be read. www.desafiocostarica.com refuses ClaudeBot: not read. The prices of the shuttles are never on the page, only in the booking windows, which are other addresses.
+
+**D is written: `cr-foreste-vulcano-mare-senza-auto`, "Foreste, vulcano e mare senza guidare", 13 days, February, March, April, effort 3, wild 4, about 105 euros a day each, WITHOUT three shuttles and the ticket of Monteverde.**
+
+- Nights: Alajuela 1, Tortuguero 2, La Fortuna 4, Monteverde 2, Manuel Antonio 2, Alajuela 1.
+- Rides, all with a page: Tortuguero-La Fortuna 12:00-17:00 (Caribe Shuttle); La Fortuna-Monteverde by taxi, boat and taxi, about 8:30, from 27 $ (Rough Guides, monteverdeinfo.com); bus to the reserve 7:20, 1 $ (monteverdeinfo.com); Monteverde-Manuel Antonio 8:00, 4 hours, and Manuel Antonio-San José 8:00 or 12:30, 4 hours and a half (Interbus, page changed on 21 October 2026).
+- **Price unknown, null and out of the count:** Tortuguero-La Fortuna, Monteverde-Manuel Antonio, Manuel Antonio-Alajuela. The app names them, and the text of the trip says it. The real cost is higher than 105.
+- The page of Caribe Shuttle has no date: the hour of 12:00 is to be checked when booking. So are the hours of the bus to the reserve.
+- To check: whether Interbus stops in Alajuela or only at the airport and in San José.
+- The return shuttles of B and D have no fixed hour in the trip: with 12:30 fixed, a flight at 5:00 leaves no time to rest. The hours are in the text.
+- When the park of Manuel Antonio falls on a Tuesday (closed) the app says so, and the plan B moves it to the next morning.
+
+**Trips A and B, corrected with these pages:** B says that the shuttle back leaves at 12:30 and takes about 4 hours (Interbus). A says that some companies go through the dock of Caño Blanco (Caribe Shuttle goes that way and comes back through La Pavona). No price on the page of Caribe Shuttle: "from 68 $" stays.
+
+Measured with A, B and D: 101 answers helped, 87 now have three trips, 5 no longer empty (716 become 629, 25 become 20). All the 21 tests pass. Every day looked at on screen at 390, 320 and 1440.
