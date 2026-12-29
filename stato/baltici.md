@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## 29 December 2026: two slow trips for every month (branch `claude/inverno-economico`, not online yet)
+## 29 December 2026: two slow trips for every month (online)
 
 Only places and rides already here. Answers that reach three trips, one route after the other: 360 and 194 (with northern Vietnam too: 344 and 146).
 

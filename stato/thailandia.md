@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## 29 December 2026: two trips by day train (branch `claude/inverno-economico`, not online yet)
+## 29 December 2026: two trips by day train (online)
 
 Only places and rides already here. Answers that reach three trips, after the Baltic and Nile ones: 146 and 146 (92 and 78 with northern Vietnam).
 

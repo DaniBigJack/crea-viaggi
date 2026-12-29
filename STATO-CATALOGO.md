@@ -69,7 +69,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 ## Open
 
-**Five cheap winter trips without a car, 29 December 2026, on branch `claude/inverno-economico`, NOT online: they wait for Daniele's yes.** Baltic capitals 13 and 7 days (all year), Nile 11, Thailand 13 and 6; only places and photos already here. Answers with fewer than three trips and with none: 584 and 15 to 320 and 14; without a car 1,965 and 45 to 1,144 and 37. With `claude/vietnam-nord` too: 464 and 13 to 264 and 13, 1,494 and 40 to 881 and 33. Details in `stato/baltici.md`, `egitto-nilo.md`, `thailandia.md`. What is left is mostly summer + cold + cheap: next destination in `stato/viaggi.md`.
+**Five cheap winter trips without a car, 29 December 2026, online.** Baltic capitals 13 and 7 days (all year), Nile 11, Thailand 13 and 6; only places and photos already here. Answers with fewer than three trips and with none: 584 and 15 to 320 and 14; without a car 1,965 and 45 to 1,144 and 37. With `claude/vietnam-nord` too: 464 and 13 to 264 and 13, 1,494 and 40 to 881 and 33. Details in `stato/baltici.md`, `egitto-nilo.md`, `thailandia.md`. What is left is mostly summer + cold + cheap: next destination in `stato/viaggi.md`.
 
 **Five more trips without a car, 29 December 2026, online with Daniele's yes.** Tenerife 11 and 5 days, Tatra 8 and 11, southern Sri Lanka 11, all with places and photos already here. Answers without a car (29,700) with fewer than three trips: 3,627 to 1,965; empty: 66 to 45. With `claude/vietnam-nord` too: 1,494 and 40. Details in the three files of `stato/`.
 

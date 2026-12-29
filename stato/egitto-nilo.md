@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## 29 December 2026: a slow trip (branch `claude/inverno-economico`, not online yet)
+## 29 December 2026: a slow trip (online)
 
 `eg-nilo-lento`, "Il Nilo senza fretta, da Luxor ad Assuan": 11 days, November to March, effort 2, wildness 2, 60 euros a day each for two. Luxor 5 nights, by car with a driver to Aswan (Edfu, Kom Ombo), Aswan 4, train back, Luxor 1 (safety night before the flight). Only places already here. Answers that reach three trips: 239 (153 with northern Vietnam).
 
