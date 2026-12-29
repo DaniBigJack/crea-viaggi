@@ -618,7 +618,7 @@ function Test-Route($r, $w) {
     if ($visits -gt $rules.limits.stops_day) { Add-Note $v "$visits stops, the rule is $($rules.limits.stops_day)" }
     if (Test-Has $day 'swappable') { Test-Swappable $v $day $stops $r (($n -eq 1) -or ($n -eq $last)) }
     $hours = 0.0; $ride = 0.0; $weather = $false; $k = 0; $night = $false
-    Test-Order $v $stops $r.months
+    Test-Order $v $stops $r.months; Test-SunsetDay $v $stops $r.months
     foreach ($s in $stops) {
       $k++
       $at = $null; $clocks = @()   # the hour, and the one before a change of timetable: each must be good
