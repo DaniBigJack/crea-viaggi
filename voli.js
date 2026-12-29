@@ -33,17 +33,29 @@
   }
   // Un orario che cambia in una data (il 15 marzo 2027 le ferrovie thailandesi): x.cambio, da abbina.js. Vale l'ora del giorno in cui la tappa cade davvero, anche se un volo o una chiusura la spostano
   // Quello che si vede solo al buio (open: "dark", le stelle): l'ora è quella in cui quel giorno, lì, è buio; quella scritta (at) dice solo "non prima di". Serve D, per sapere dov'è
+  // Quello per cui si va al tramonto (open: "sunset"): l'ora scritta resta se il sole cala durante la visita (alTramonto), se no è la più vicina che va bene. Senza ora scritta, la prima
   function nelGiorno(x, giorno, D) {
     if (x.cambio) x = { ...x, at: x.cambio[giorno < x.cambio[0] ? 1 : 2] };
-    if (!D || x.b?.open !== 'dark') return x;
-    const voluta = x.voluta === undefined || x.cambio ? x.at ?? null : x.voluta, { buio } = cielo(D, x.b.id, giorno);
+    if (!D || !colSole(x.b)) return x;
+    const voluta = x.voluta === undefined || x.cambio ? x.at ?? null : x.voluta, S = cielo(D, x.b.id, giorno), { buio } = S;
+    if (x.b.open === 'sunset') { const W = alTramonto(S, x.b); return { ...x, voluta, at: !W ? voluta ?? undefined : ora(Math.min(giu5(W[1]), Math.max(su5(W[0]), voluta ? min(voluta) : 0))) }; }
     return { ...x, voluta, at: buio === Infinity ? voluta ?? undefined : ora(su5(Math.max(buio, voluta ? min(voluta) : 0))) };
   }
+  const colSole = b => b?.open === 'dark' || b?.open === 'sunset';   // la sua ora la dà il sole di quel giorno
+  // Da quando a quando può cominciare una visita per il tramonto: il sole cala mentre si è lì, mai nel primo né nell'ultimo quarto della visita (mezz'ora al massimo). null = quel giorno il sole non cala, non sorge o cala dopo MEZZANOTTE. Gli stessi numeri sono in strumenti/valida.ps1
+  const alTramonto = (S, b) => { const dura = b.duration_h * 60, bordo = Math.min(30, dura / 4); return S.tramonto > S.alba && S.tramonto <= MEZZANOTTE ? [S.tramonto - dura + bordo, S.tramonto - bordo] : null; };
+  // Le tappe di un giorno, con le ore di quella data. Se con l'ora del tramonto una visita finisse sopra quella dopo o quella prima (un viaggio cambiato quando il catalogo non diceva ancora "sunset") resta l'ora scritta: contro() dice quali
+  function contro(P, giorno, D) {
+    if (!P.some(x => x.b?.open === 'sunset')) return [];
+    const Q = P.map(x => nelGiorno(x, giorno, D)), dura = x => (x.b ? x.b.duration_h : x.l ? x.l.hours : 0) * 60;
+    return Q.filter((x, k) => { if (x.b?.open !== 'sunset' || !x.voluta || x.at === x.voluta) return false; const n = Q.slice(k + 1).find(y => y.at), p = Q.slice(0, k).findLast(y => y.at); return n && min(n.at) < min(x.at) + dura(x) || p && min(x.at) < min(x.voluta) && min(p.at) + dura(p) > min(x.at); }).map(x => x.b.id);
+  }
+  function giornata(P, giorno, D) { const no = D ? contro(P, giorno, D) : []; return P.map(x => { const y = nelGiorno(x, giorno, D); return no.includes(y.b?.id) ? { ...y, at: y.voluta } : y; }); }
   // I giorni come sono scritti, con le ore di quelle date: quando voli e chiusure non cambiano niente
-  const conDate = (days, start, D) => days.map((d, i) => { if (!d.programma.some(x => x.cambio || x.b?.open === 'dark')) return d; const programma = d.programma.map(x => { const { voluta, ...y } = nelGiorno(x, piu(start, i), D); return y; }); return { ...d, programma, tappe: programma.filter(x => x.b) }; });
+  const conDate = (days, start, D) => days.map((d, i) => { if (!d.programma.some(x => x.cambio || colSole(x.b))) return d; const programma = giornata(d.programma, piu(start, i), D).map(({ voluta, ...y }) => y); return { ...d, programma, tappe: programma.filter(x => x.b) }; });
   // L'ora prima di scegliere la data. giorni: quelli in cui può cadere; se sono di qua e di là dal cambio, o non si sanno, si dicono tutte e due
   function oraDetta(x, giorni) {
-    if (x.b?.open === 'dark') return 'quando è buio';
+    if (colSole(x.b)) return x.b.open === 'dark' ? 'quando è buio' : 'al tramonto';
     if (!x.cambio || !x.at) return x.at ? 'ore ' + x.at : '';
     const [quando, prima, poi] = x.cambio, L = giorni?.length ? giorni : ['', quando];
     return L.every(g => g < quando) ? 'ore ' + prima : L.every(g => g >= quando) ? 'ore ' + poi : `ore ${prima}, ${con('dal', quando)} ${quando.slice(0, 4)} ore ${poi}`;
@@ -159,7 +171,7 @@
     const daQui = x => !!x?.l && !x.l.overnight && CORSE.includes(x.l.by) && capi(x)[0] === IN, perVolo = x => !!x?.l && !x.l.overnight && CORSE.includes(x.l.by) && capi(x)[1] === OUT;
     const luci = {}, luce = (g, dove) => luci[g + dove] ||= cielo(D, dove, g);
     // Da quando a quando può cominciare la visita. null = non si sa, quindi non si sposta
-    const finestra = (b, s, piu = 0) => Array.isArray(b.open) ? b.open.map(min) : b.open === 'any' ? [0, Infinity] : b.open === 'light' ? [s.alba + piu, s.tramonto + piu - b.duration_h * 60] : b.open === 'dark' && s.buio !== Infinity ? [s.buio + piu, s.chiaro + piu + 1440 - b.duration_h * 60] : null;
+    const finestra = (b, s, piu = 0) => Array.isArray(b.open) ? b.open.map(min) : b.open === 'any' ? [0, Infinity] : b.open === 'light' ? [s.alba + piu, s.tramonto + piu - b.duration_h * 60] : b.open === 'sunset' ? alTramonto(s, b)?.map(m => m + piu) || null : b.open === 'dark' && s.buio !== Infinity ? [s.buio + piu, s.chiaro + piu + 1440 - b.duration_h * 60] : null;
     // Una visita della sera: scritta dalle 17 in poi, o che prima non si può fare. Se un volo la fa perdere, il giorno resta com'era di giorno: non è un giorno vuoto
     const dellaSera = x => !!x.b && (x.at && min(x.at) >= PIU_TARDI || x.b.open === 'dark' || Array.isArray(x.b.open) && min(x.b.open[0]) >= PIU_TARDI), soloSera = T => T.every(dellaSera);
 
@@ -273,14 +285,14 @@
     // Prima la giornata com'è nel catalogo: dà l'ora alle tappe che non ce l'hanno, e dice cosa supera già di suo
     // i: il giorno del percorso, data: quando cade. sveglia: l'ora in cui si arriva, dopo una notte a bordo
     const scrivi = (d, i, data, s, sveglia) => {
-      const g = { ...d, i, programma: d.programma.map(x => ({ ...nelGiorno(x, data, D) })), ...(sveglia && { parte: sveglia }) }, x = prova(g, s, { data, parte: sveglia || min(F.wake), scritto: true, ultimo: i === days.length - 1 });
+      const g = { ...d, i, programma: giornata(d.programma, data, D).map(x => ({ ...x })), ...(sveglia && { parte: sveglia }) }, x = prova(g, s, { data, parte: sveglia || min(F.wake), scritto: true, ultimo: i === days.length - 1 });
       g.programma.forEach((p, k) => { if (i || p.at) p.nom = x.orari[k]; });
       return Object.assign(g, { scritta: { ...x, da: s } });
     };
     const giornate = quando => { let s = { pos: IN, auto: true }, sveglia; return days.map((d, i) => { const g = scrivi(d, i, piu(start, quando(i)), s, sveglia); s = g.scritta.stato; sveglia = aBordo(g) && Math.max(min(F.wake), dormito(g, g.scritta.fine)); return g; }); };
     const scritti = giornate(i => i);
     // Un giorno spostato può passare la data in cui un orario cambia: allora si riscrive con le ore di quel giorno. Se no resta quello che c'è
-    const altraOra = (g, da, a) => g.programma.some(x => nelGiorno(x, piu(start, da), D).at !== nelGiorno(x, piu(start, a), D).at);
+    const altraOra = (g, da, a) => da !== a && g.programma.some(x => x.cambio || colSole(x.b)) && (P => giornata(g.programma, piu(start, da), D).some((x, k) => x.at !== P[k].at))(giornata(g.programma, piu(start, a), D));
     const riscritti = quando => days.some((d, i) => altraOra(d, i, quando(i))) ? giornate(quando) : scritti;
     const passato = (g, da, a) => altraOra(g, da, a) ? scrivi(g, g.i, piu(start, a), g.scritta.da, g.parte) : g;
     const luoghi = g => g.programma.filter(x => x.b), copertina = b => b.photo === route.photo;
@@ -360,7 +372,7 @@
       const nuova = { ...x, nom: null, mossa: true, daGiorno: x.daGiorno ?? x.g, g: j };
       let bene = null;
       const guarda = (programma, y) => {
-        const p = { ...g, programma }, r = prova(p, s, { ...via, ...(g.parte == null && programma[0] === y && { parte: Math.max(via.parte, sonno.dopo) }), sera: !A && programma.at(-1) === y ? Math.max(tardi, (x.finoA || 0) + (x.b.open === 'dark' ? F.late_min : 0)) : tardi, buio: o.buio });
+        const p = { ...g, programma }, r = prova(p, s, { ...via, ...(g.parte == null && programma[0] === y && { parte: Math.max(via.parte, sonno.dopo) }), sera: !A && programma.at(-1) === y ? Math.max(tardi, (x.finoA || 0) + (colSole(x.b) ? F.late_min : 0)) : tardi, buio: o.buio });
         // Lì vicino vuol dire anche una deviazione corta
         if (r.no || r.guida - senza > 2 * vicino / 60) return false;
         if (g.domani && r.fine + F.rest_h * 60 > g.domani) return false;
@@ -783,6 +795,6 @@
   // Chi legge oggi un orario trova ancora quello di prima: finché il nuovo non è in vigore, su una corsa di un giorno dopo si dice. '' = niente da dire
   const orarioNuovo = (x, giorno) => { const [quando, prima] = x.cambio || []; return quando && giorno >= quando && new Date().toISOString().slice(0, 10) < quando ? `È l'orario nuovo, che vale ${con('dal', quando)} ${quando.slice(0, 4)}: fino ${con('al', piu(quando, -1))} si parte ${alle(min(prima))}.` : ''; };
 
-  const api = { adatta, nelGiorno, conDate, oraDetta, orarioNuovo, tutte, insieme, fasce, elenco, chiuso, chiusure, fuso, salto, officina, sole, cielo, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, strade, MOTIVI };
+  const api = { adatta, nelGiorno, giornata, contro, alTramonto, colSole, conDate, oraDetta, orarioNuovo, tutte, insieme, fasce, elenco, chiuso, chiusure, fuso, salto, officina, sole, cielo, volo, giorno1, ora, min, piu, giorniTra, scartoUTC, strade, MOTIVI };
   if (typeof module === 'object') module.exports = api; else root.Voli = api;
 })(this);

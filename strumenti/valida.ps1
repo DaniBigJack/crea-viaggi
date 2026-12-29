@@ -267,8 +267,8 @@ function Test-Closed($w, $b) {
   }
 }
 
-# --- when it is dark: the same calculation as sole() in voli.js, with the sun 12 degrees below the horizon (NOTTE) and nothing after 23:30 (MEZZANOTTE). If one changes, the other must change too ---
-$darkSun = -12; $darkLast = 23 * 60 + 30
+# --- when it is dark, and when the sun sets: the same calculation as sole() in voli.js, with the sun 12 degrees below the horizon (NOTTE), or 0.833 for the sunset, and nothing after 23:30 (MEZZANOTTE). If one changes, the other must change too ---
+$darkSun = -12; $setSun = -0.833; $darkLast = 23 * 60 + 30
 # Windows PowerShell 5.1 knows only the names of Windows. A zone that is not here: a note says that the dark was not checked
 $winZones = @{ 'Europe/Tirane' = 'Central Europe'; 'Atlantic/Canary' = 'GMT'; 'America/Costa_Rica' = 'Central America'; 'Europe/Athens' = 'GTB'; 'Europe/Zagreb' = 'Central European'; 'Asia/Tokyo' = 'Tokyo'; 'Atlantic/Reykjavik' = 'Greenwich'; 'Europe/Helsinki' = 'FLE'; 'Africa/Casablanca' = 'Morocco'; 'America/Cancun' = 'Eastern Standard Time (Mexico)'
   'America/Merida' = 'Central Standard Time (Mexico)'; 'Europe/Oslo' = 'W. Europe'; 'Europe/Rome' = 'W. Europe'; 'Pacific/Auckland' = 'New Zealand'; 'Europe/Warsaw' = 'Central European'; 'Asia/Bangkok' = 'SE Asia'; 'Europe/Istanbul' = 'Turkey' }
@@ -276,24 +276,25 @@ function Find-Zone($name) {
   $win = $winZones[[string]$name]; if ($win -and ($win -notmatch 'Standard Time')) { $win += ' Standard Time' }
   foreach ($x in $name, $win) { if ($x) { try { return [TimeZoneInfo]::FindSystemTimeZoneById($x) } catch { } } }
 }
-function Get-Dark($ll, $day, $zone, $utc) {   # minutes of the day when it gets dark, or infinity
+function Get-Dark($ll, $day, $zone, $utc, $sun = $darkSun) {   # minutes of the day when it gets dark, or infinity. With $setSun the sunset, not rounded; minus infinity = the sun does not rise
   $r = [math]::PI / 180; $n = ($day - [datetime]'1970-01-01').Days + 0.5 + 2440587.5 - 2451545 + 0.0008; $j = $n - $ll[1] / 360
   $m = (357.5291 + 0.98560028 * $j) % 360; $c = 1.9148 * [math]::Sin($m * $r) + 0.02 * [math]::Sin(2 * $m * $r) + 0.0003 * [math]::Sin(3 * $m * $r); $l = ($m + $c + 282.9372) % 360
   $noon = 2451545 + $j + 0.0053 * [math]::Sin($m * $r) - 0.0069 * [math]::Sin(2 * $l * $r); $sd = [math]::Sin($l * $r) * [math]::Sin(23.4397 * $r)
-  $cos = ([math]::Sin($darkSun * $r) - [math]::Sin($ll[0] * $r) * $sd) / ([math]::Cos($ll[0] * $r) * [math]::Cos([math]::Asin($sd)))
+  $cos = ([math]::Sin($sun * $r) - [math]::Sin($ll[0] * $r) * $sd) / ([math]::Cos($ll[0] * $r) * [math]::Cos([math]::Asin($sd)))
   if ($cos -lt -1) { return [double]::PositiveInfinity }
+  if (($sun -eq $setSun) -and $cos -gt 1) { return [double]::NegativeInfinity }
   $h = if ($null -ne $utc) { $utc } else { $zone.GetUtcOffset([datetime]::SpecifyKind($day.AddHours(12), 'Utc')).TotalHours }
   $x = ($noon + $(if ($cos -gt 1) { 0 } else { [math]::Acos($cos) / $r / 360 }) - 2440587.5 - ($day - [datetime]'1970-01-01').Days) * 1440 + $h * 60
-  if ($x -gt $darkLast) { [double]::PositiveInfinity } else { [math]::Ceiling($x / 5 - 1e-6) * 5 }
+  if ($x -gt $darkLast) { [double]::PositiveInfinity } elseif ($sun -eq $setSun) { $x } else { [math]::Ceiling($x / 5 - 1e-6) * 5 }
 }
-function Get-DarkMonth($b, $mo) {   # the earliest and the latest hour of that month (next year), at that place. Infinity = on some days it comes too late, or never. Nothing = it cannot be calculated
-  $k = "$($b.id) $mo"
+function Get-DarkMonth($b, $mo, $sun = $darkSun) {   # the earliest and the latest hour of that month (next year), at that place. Infinity = on some days it comes too late, or never. Nothing = it cannot be calculated
+  $k = "$($b.id) $mo $sun"
   if (-not $ctx.dark.ContainsKey($k)) {
     $ctx.dark[$k] = $null; $ll = @($b.ll | Where-Object { Test-Num $_ }); $base = @($d.bases | Where-Object { $_.id -ceq $b.base })[0]
     $utc = if ($null -eq $base.timezone) { $d.utc_h }; $zone = Find-Zone $(if ($null -ne $base.timezone) { $base.timezone } else { $d.timezone })
     if ($ll.Count -eq 2 -and (($null -ne $utc) -or $zone)) {
       $day = New-Object datetime ($now.Year + 1), $mo, 1
-      $x = @(while ($day.Month -eq $mo) { Get-Dark $ll $day $zone $utc; $day = $day.AddDays(1) }) | Measure-Object -Minimum -Maximum
+      $x = @(while ($day.Month -eq $mo) { Get-Dark $ll $day $zone $utc $sun; $day = $day.AddDays(1) }) | Measure-Object -Minimum -Maximum
       $ctx.dark[$k] = @($x.Minimum, $x.Maximum)
     }
   }
@@ -304,6 +305,38 @@ function Test-Dark($w, $b) {
   foreach ($mo in $m) { $x = Get-DarkMonth $b $mo; if ($null -eq $x) { $gap = $true } elseif ([double]::IsInfinity($x[1])) { $late += $mo } }
   if ($late.Count) { Add-Err $w "'open' is 'dark', but in month $($late -join ', ') it gets dark after $(Get-Hour $darkLast), or never: the app has no hour to write. Take these months out, or write the two hours of 'open'" }
   if ($gap) { Add-Note $w "the hour of the dark is not checked: this PowerShell does not know the time zone '$($d.timezone)'. Run it with PowerShell 7" }
+}
+# At sunset (alTramonto in voli.js): the sun goes down while they are there, never in the first or in the last quarter of the visit, 30 minutes at most
+function Get-SunsetHour($b, $at, $set) {   # the hour people read on a day with that sunset. $at = the written one, or nothing
+  $long = $b.duration_h * 60; $edge = [math]::Min(30, $long / 4)
+  [math]::Min([math]::Floor(($set - $edge) / 5 + 1e-6) * 5, [math]::Max([math]::Ceiling(($set - $long + $edge) / 5 - 1e-6) * 5, [int]$at))
+}
+function Test-Sunset($w, $b) {
+  $late = @(); $never = @(); $gap = $false
+  foreach ($mo in @($b.months | Where-Object { Test-Int $_ 1 12 })) { $x = Get-DarkMonth $b $mo $setSun; if ($null -eq $x) { $gap = $true } elseif ([double]::IsNegativeInfinity($x[0])) { $never += $mo } elseif ([double]::IsPositiveInfinity($x[1])) { $late += $mo } }
+  if ($late.Count) { Add-Err $w "'open' is 'sunset', but in month $($late -join ', ') the sun sets after $(Get-Hour $darkLast), or never. Take these months out, or write another 'open'" }
+  if ($never.Count) { Add-Err $w "'open' is 'sunset', but in month $($never -join ', ') there are days when the sun does not rise. Take these months out, or write another 'open'" }
+  if ($gap) { Add-Note $w "the hour of the sunset is not checked: this PowerShell does not know the time zone '$($d.timezone)'. Run it with PowerShell 7" }
+}
+# The stops of a day with a visit for the sunset: it cannot end on the next stop, nor begin before the one before ends (contro in voli.js). A note says when people read another hour
+function Test-SunsetDay($v, $stops, $months) {
+  $long = { param($s) 60 * $(if ($s.link) { $links[[string]$s.link].hours } else { $blocks[[string]$s.block].duration_h }) }
+  for ($k = 0; $k -lt $stops.Count; $k++) {
+    $s = $stops[$k]; $b = $blocks[[string]$s.block]; if (-not $s.block -or -not $b -or -not (Test-Word $b.open @('sunset')) -or -not (Test-Num $b.duration_h)) { continue }
+    $at = if (Test-Has $s 'at') { Get-Clock $s.at }; $moved = @(); $clash = @(); $hours = @()
+    $next = @($stops | Select-Object -Skip ($k + 1) | Where-Object { Test-Has $_ 'at' })[0]; $prev = @($stops | Select-Object -First $k | Where-Object { Test-Has $_ 'at' })[-1]
+    foreach ($mo in @($months | Where-Object { @($b.months) -contains $_ })) {
+      $q = Get-DarkMonth $b $mo $setSun; if (($null -eq $q) -or [double]::IsInfinity($q[0]) -or [double]::IsInfinity($q[1])) { continue }
+      foreach ($set in $q) {
+        $h = Get-SunsetHour $b $at $set; if ($h -eq $at) { continue }
+        if ($null -ne $at) { $moved += $mo; $hours += $h }
+        if ($next -and ((Get-Clock $next.at) -lt $h + (& $long $s))) { $clash += $mo; $with = $next }
+        elseif ($prev -and (($null -eq $at) -or $h -lt $at) -and ((Get-Clock $prev.at) + (& $long $prev) -gt $h)) { $clash += $mo; $with = $prev }
+      }
+    }
+    if ($clash.Count) { Add-Err $v "'$($b.id)' is for the sunset, but in month $(@($clash | Select-Object -Unique) -join ', ') there is no time for it next to '$($with.block)$($with.link)' at $($with.at): change the day, or the 'open' of the place" }
+    elseif ($moved.Count) { $m = $hours | Measure-Object -Minimum -Maximum; Add-Note $v "'$($b.id)' is for the sunset: in month $(@($moved | Select-Object -Unique) -join ', ') people read another hour, not $($s.at) (from $(Get-Hour $m.Minimum) to $(Get-Hour $m.Maximum))" }
+  }
 }
 
 # --- one block ---
@@ -341,10 +374,10 @@ function Test-Block($b) {
     Test-Fields "$w walk" $b.walk @('km', 'up_m', 'hours') @()
     if ((Test-Num $b.walk.km) -and ($b.walk.km -gt $rules.limits.walk_km)) { Add-Note $w "long walk: $($b.walk.km) km, it must be the main event of the day" }
   }
-  if (Test-Word $b.open @('dark')) { Test-Dark $w $b }
+  if (Test-Word $b.open @('dark')) { Test-Dark $w $b } elseif (Test-Word $b.open @('sunset')) { Test-Sunset $w $b }
   elseif (($null -ne $b.open) -and -not (Test-Word $b.open @('light', 'any'))) {
     $x = @($b.open | ForEach-Object { Get-Clock $_ })   # a wrong time gives nothing, so the count is not 2
-    if (-not ($b.open -is [array]) -or $b.open.Count -ne 2 -or $x.Count -ne 2) { Add-Err $w "'open' must be two times like ['08:00', '14:00'], or 'light', or 'dark', or 'any'" } elseif ($x[0] -gt $x[1]) { Add-Err $w "'open' is not in order: $($b.open -join ' - ')" }
+    if (-not ($b.open -is [array]) -or $b.open.Count -ne 2 -or $x.Count -ne 2) { Add-Err $w "'open' must be two times like ['08:00', '14:00'], or 'sunset', or 'light', or 'dark', or 'any'" } elseif ($x[0] -gt $x[1]) { Add-Err $w "'open' is not in order: $($b.open -join ' - ')" }
   }
   Test-Closed $w $b
   Test-Book $w $b "needs 'sources', with the page that says it" (@($b.sources | Where-Object { $_ }).Count -gt 0)
@@ -489,7 +522,7 @@ function Test-Swappable($v, $day, $stops, $r, $edge) {
     $s = @($stops | Where-Object { ($k -is [string]) -and ($_.block -ceq $k) })[0]
     if ($null -eq $s) { Add-Err $v "'swappable': '$k' is not a stop of this day"; continue }
     $b = $blocks[$k]; if ($null -eq $b) { continue }
-    $why = $all + @('optional', 'weather', 'guide', 'book_ahead' | Where-Object { $b.$_ -eq $true } | ForEach-Object { "'$_' is true" }) + @($(if ($b.photo -ceq $r.photo) { 'it is the cover photo' }), $(if (Test-Word $b.open @('dark')) { 'it is seen in the dark' } elseif (-not (Test-Has $s 'at')) { "it has no 'at'" }))
+    $why = $all + @('optional', 'weather', 'guide', 'book_ahead' | Where-Object { $b.$_ -eq $true } | ForEach-Object { "'$_' is true" }) + @($(if ($b.photo -ceq $r.photo) { 'it is the cover photo' }), $(if (Test-Word $b.open @('dark')) { 'it is seen in the dark' } elseif (Test-Word $b.open @('sunset')) { 'it is for the sunset' } elseif (-not (Test-Has $s 'at')) { "it has no 'at'" }))
     $why = @($why | Where-Object { $_ }); if ($why.Count) { Add-Note $v "'swappable': the app never changes '$k': $($why -join ', ')" }
   }
 }
@@ -673,7 +706,7 @@ function Test-Early($r, $w) {
       $(if ($there -ccontains $k) { 'the route or a variant already goes there' })
       $(if ($b.difficulty -ne 1) { "'difficulty' is $($b.difficulty), not 1" })
       $(if ($b.duration_h -gt $earlyH) { "it lasts $($b.duration_h) h, more than $earlyH" })
-      $(if ($null -eq $b.open) { "'open' is not known" } elseif (Test-Word $b.open @('dark')) { "'open' is 'dark', and this visit is never in the dark" })
+      $(if ($null -eq $b.open) { "'open' is not known" } elseif (Test-Word $b.open @('dark')) { "'open' is 'dark', and this visit is never in the dark" } elseif (Test-Word $b.open @('sunset')) { "'open' is 'sunset', and this visit is never in the evening" })
       $(if (-not (Test-Num $b.cost_eur) -or $b.cost_eur -ne 0) { "'cost_eur' is not 0" })
       @('weather', 'guide', 'pickup', 'book_ahead' | Where-Object { $b.$_ -eq $true } | ForEach-Object { "'$_' is true" })
       @($bookKeys | Where-Object { $null -ne $b.$_ } | ForEach-Object { "it has '$_'" })

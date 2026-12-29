@@ -178,7 +178,9 @@
     const mese = `2027-${String(r.mese).padStart(2, '0')}-`, fine = new Date(Date.UTC(2027, r.mese, 0)).getUTCDate(), gia = new Map();
     return b => {
       let w = gia.get(b.id); if (w !== undefined) return w;
-      if (vuoleLuce(b)) { const S = (r.dal ? [r.dal, r.al] : [mese + '15', mese + '01', mese + fine]).map(g => O().cielo(D, b.id, g)), cala = Math.min(...S.map(s => s.tramonto)); w = r.dal ? [Math.max(...S.map(s => s.alba)), cala] : [S[0].alba, Math.min(S[0].tramonto, cala + regole.flights.late_min)]; w = [w[0], w[1] - b.duration_h * 60, S[0].tramonto > S[0].alba ? S[0].tramonto : null]; } else w = null;
+      // Chi va per il tramonto (open: "sunset"): il sole cala durante la visita. A metà mese, perché poi l'ora segue la data (nelGiorno() in voli.js); quando la data c'è, un'ora che va bene tutti i giorni
+      if (b.open === 'sunset') { const G = (r.dal ? [r.dal, r.al] : [mese + '15']).map(g => O().cielo(D, b.id, g)), F = G.map(s => O().alTramonto(s, b)); w = F.every(Boolean) ? [Math.max(...F.map(x => x[0])), Math.min(...F.map(x => x[1])), G[0].tramonto] : [Infinity, -Infinity, null]; }
+      else if (vuoleLuce(b)) { const S = (r.dal ? [r.dal, r.al] : [mese + '15', mese + '01', mese + fine]).map(g => O().cielo(D, b.id, g)), cala = Math.min(...S.map(s => s.tramonto)); w = r.dal ? [Math.max(...S.map(s => s.alba)), cala] : [S[0].alba, Math.min(S[0].tramonto, cala + regole.flights.late_min)]; w = [w[0], w[1] - b.duration_h * 60, S[0].tramonto > S[0].alba ? S[0].tramonto : null]; } else w = null;
       gia.set(b.id, w); return w;
     };
   }
@@ -221,7 +223,12 @@
       si.push(...bene.prese); strada += bene.ore; t = bene.q; pos = z; return true;
     };
     for (const id of visite) {
-      const b = D.blocks[id], u = primaOra(D, id), W = luce(b), tardi = u >= '17:00' && !(W && minuti(u) > W[1]), apre = Array.isArray(b.open) ? b.open.map(minuti) : W;   // d'estate ci si va alle sei di sera; quando a quell'ora è buio, di giorno
+      const b = D.blocks[id], cala = b.open === 'sunset', W = luce(b), u = cala ? W[0] < 1440 && ora2(Math.ceil(W[0] / 15) * 15) : primaOra(D, id), tardi = u >= '17:00' && !(W && minuti(u) > W[1]), apre = Array.isArray(b.open) ? b.open.map(minuti) : W;   // d'estate ci si va alle sei di sera; quando a quell'ora è buio, di giorno
+      if (cala) {   // si aspetta il tramonto anche tutto il pomeriggio, e dopo non c'è altro
+        if (sera || !u || tardi && id === visite[0] || !vai(id)) return null;
+        t = Math.ceil(Math.max(t, W[0]) / 15) * 15; if (t > W[1]) return BUIO; sera = true;
+        si.push([id, ora2(t)]); t += b.duration_h * 60; continue;
+      }
       if (sera && !tardi || tardi && id === visite[0] || !vai(id)) return null;   // una giornata che comincia la sera non è una giornata
       if (!pranzo && si.length && t >= 735) { t += 45; pranzo = true; }
       if (tardi) { if (t > minuti(u)) return null; t = minuti(u); sera = true; } else if (b.open === 'dark') return null;
@@ -523,7 +530,7 @@
   }
   // Perché un posto non ci sta. buio: ci si arriva, ma mai in tempo per vederlo con la luce; cala: a che ora tramonta. lontano: ore fra andata e ritorno dal letto più vicino
   function perche(com, D, r, ora, regole, { T, alBuio, luce }, b) {
-    const buio = alBuio.get(b) && { che: 'buio', cala: luce(D.blocks[b])[2] };
+    const buio = alBuio.get(b) && { che: D.blocks[b].open === 'sunset' ? 'tramonto' : 'buio', cala: luce(D.blocks[b])[2] };
     const x = D.blocks[b], modi = new Set(ora.route.days.map(d => K.modo(d, ora.route))), letti = [...new Set(ora.route.days.map(d => d.base).filter(Boolean))], ore = Math.min(...letti.map(l => T(l, b) ?? Infinity)) / 60;
     const g = luoghi(ora.route.days).find(y => gemelli(x, D.blocks[y])); if (g) return { che: 'gia', con: g };
     if (!x.months.includes(r.mese)) return { che: 'mese' };
