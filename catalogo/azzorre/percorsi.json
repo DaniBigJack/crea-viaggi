@@ -994,21 +994,6 @@
           "plan_b": "Chi arriva presto lascia le valigie e fa due passi sul lungomare. Chi arriva tardi va a dormire: per la città c'è un pomeriggio intero, dopo il lago del fuoco."
         },
         {
-          "title": "Sete Cidades, due laghi nel vulcano",
-          "art": "duelaghi",
-          "base": "ponta-delgada",
-          "stops": [
-            {
-              "link": "az-giro-sete-cidades"
-            },
-            {
-              "block": "az-sete-cidades",
-              "at": "10:00"
-            }
-          ],
-          "plan_b": "Se il giro è pieno o c'è nebbia si scambia con un altro giorno. In paese arriva anche l'autobus, ma non al belvedere. Nei giorni feriali parte alle 8:32 da Forte de São Brás e torna alle 12:00, con un cambio a Várzea. Il sabato parte alle 7:15 dall'Alfândega e torna alle 16:25, la domenica parte alle 8:30 e torna alle 18:00."
-        },
-        {
           "title": "Il lago del fuoco e la città",
           "art": "lagofuoco",
           "base": "ponta-delgada",
@@ -1045,11 +1030,26 @@
               "at": "15:15"
             },
             {
-              "link": "az-bus-furnas-ritorno",
+              "link": "az-bus-furnas-sera",
               "at": "17:10"
             }
           ],
           "plan_b": "Se si perde l'autobus delle 9 si scambia con un altro giorno: quello del pomeriggio lascia troppo poco tempo. Con la pioggia, al posto del lago c'è il giardino di Terra Nostra, in paese: 17 €, e nella vasca calda si sta bene anche sotto l'acqua."
+        },
+        {
+          "title": "Sete Cidades, due laghi nel vulcano",
+          "art": "duelaghi",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "link": "az-giro-sete-cidades"
+            },
+            {
+              "block": "az-sete-cidades",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Se il giro è pieno o c'è nebbia si scambia con un altro giorno. In paese arriva anche l'autobus, ma non al belvedere. Nei giorni feriali parte alle 8:32 da Forte de São Brás e torna alle 12:00, con un cambio a Várzea. Il sabato parte alle 7:15 dall'Alfândega e torna alle 16:25, la domenica parte alle 8:30 e torna alle 18:00."
         },
         {
           "title": "Un ultimo giro sul porto e volo",

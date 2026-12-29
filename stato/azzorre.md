@@ -69,9 +69,9 @@ The table in "part 1" below is older: most of it came from search results. **The
 - The two tours have no `at`: the hour of departure is not published, and so a late landing never loses the tour of day 2.
 - `prices.local` 1.20 = two rides of the minibus of Horta. All the other rides are in the stops.
 
-**`az-sao-miguel-senza-auto`**, "Laghi e vulcani senza guidare", 5 days, PDL, all year, effort 2, wildness 4. Four nights in Ponta Delgada: tour of Sete Cidades, tour of Lagoa do Fogo and the town, Furnas and back by bus. Two people: 95 euros a day each, 105 from June to August. All its rides have a price.
+**`az-sao-miguel-senza-auto`**, "Laghi e vulcani senza guidare", 5 days, PDL, all year, effort 2, wildness 4. Four nights in Ponta Delgada: tour of Lagoa do Fogo and the town, Furnas and back by bus, tour of Sete Cidades. The long visit of Sete Cidades is not on day 2, because who lands at four in the morning would arrive there in the dark in January. Furnas is never the last evening: the bus arrives at about 19:00, too late for who flies at dawn (the flight test asks it). Two people: 95 euros a day each, 105 from June to August. All its rides have a price.
 
-- To Furnas at 9:00, back at 17:10 with line 110, both every day of the week (`az-bus-furnas-ritorno`, inside the day ticket). After it only 17:21 at weekends: the text says so, with the price of a taxi (about 35 euros).
+- To Furnas at 9:00, back at 17:10 with line 110, both every day of the week (`az-bus-furnas-sera`, inside the day ticket). After it only 17:21 at weekends: the text says so, with the price of a taxi (about 35 euros).
 - The day ticket is sold at a counter that is closed on Saturday afternoon and Sunday; the price of a single ticket is not published.
 
 **Measure, both trips:** answers without a car (29,700) with fewer than three trips 629 to 476, with none 20 to 14 (13 days alone: 541 and 20).
