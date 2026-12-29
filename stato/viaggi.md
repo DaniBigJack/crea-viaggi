@@ -200,10 +200,20 @@ Places without `open` in the 23 destinations online: 122 before, 54 now. Each de
 - `hr-krka` stays without `open` as decided, but its hours by month are now in `cost_note` (npkrka.hr, the same on 28 and 29 December 2026).
 - `hr-visovac`: `closed_dates` 2 and 15 August, and a `warning`: the FAQ of the park says that on those days the island is open only to pilgrims. No hours of the boat: the tickets are sold on the spot.
 - **Left empty:** `hr-vranjaca` (10-18 or 9-19, pages closed here), `hr-zrmanja` (guide), `hr-zeleni-vir`.
-- **Zeleni vir and Vražji prolaz, to check before summer.** A search result said that floods and landslides damaged the canyon and that visits are prohibited. ju-priroda.hr, opened on 29 December 2026, does not say so: the access road is being rebuilt, and people arrive from Donji Ložac near Brod na Kupi or on foot from the station of Skrad. No date on the page. pins-skrad.hr and novilist.hr are closed here. Trips: `hr-laghi-canyon` day 6, `hr-laghi-e-mulini` day 3.
+- **Zeleni vir and Vražji prolaz, to check before summer.** A search result said that floods and landslides damaged the canyon and that visits are prohibited. ju-priroda.hr, opened on 29 December 2026, does not say so: the access road is being rebuilt, and people arrive from Donji Ložac near Brod na Kupi or on foot from the station of Skrad. No date on the page. pins-skrad.hr, zelenivir.com.hr and novilist.hr are closed here. **The lead chat found on the web, in search results,** that the place opened on 25 April 2026, on foot from Skrad because the road is closed to cars, and that the ban was of autumn 2025: the trips stay, the `warning` too. Trips: `hr-laghi-canyon` day 6, `hr-laghi-e-mulini` day 3.
 
 **Trips written at an hour that does not fit** (not changed; told to the lead chat): the Geiranger boat, see `norvegia-occidentale.md`; the whales of Kaikoura, check-in at 10:00 and not 10:30, see `nuova-zelanda-sud.md`; Glaumbær at the weekend after 20 September, see above.
 
 **A key that is missing:** "at sunset", for `al-himare`, `ma-erg-chebbi` and `nz-wanaka`. **A fault of the app:** see `nz-tekapo` in `nuova-zelanda-sud.md`.
 
 **`strumenti/misura-posti.js`:** 1,478 places offered and 700 with a day, the same before and after, and the same in every destination.
+**Hours of trips to correct, if Daniele says yes** (the places already warn; nothing in the trips was changed):
+
+| Trip and day | Now | Would be | What else moves |
+|---|---|---|---|
+| `no-fiordi-grande-traversata` day 9, `no-bergen-alesund` day 7 and variant `bergen` day 1 | Geiranger boat 14:30 | 13:30 | `no-flydalsjuvet` at 11:45 stays; or 15:45 with a longer lunch |
+| `no-fiordi-grande-traversata` variant `contrario` day 4, `no-bergen-alesund` variant `contrario` day 4 | boat 10:00 | 9:00 | `no-flydalsjuvet` could go to 10:45; `no-videfossen` has no hour. With 11:15 `no-flydalsjuvet` moves to about 13:00 |
+| `no-fiordi-due-settimane` day 10 | boat 10:30 | 11:15 | nothing: `no-ornesvingen` is at 16:00 |
+| `nz-balene-e-baie` day 4, `nz-balene-tutto-anno` day 4 | whales 10:30 | 10:00 | nothing: the second trip has the peninsula at 15:15 |
+| `is-selvaggia` day 4 | Glaumbær 14:00, any day | the same, not on a weekend after 20 September | the day has no other stop with an hour |
+| `is-ring-road` day 6 | Dimmuborgir 18:00 | 17:30 in the last days of September | `is-hverir` at 17:00 would go earlier or to the morning after, as `plan_b` says |
