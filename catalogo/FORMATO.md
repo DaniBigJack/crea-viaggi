@@ -179,7 +179,7 @@ Leave both keys out when the page says:
 | `guide` | no | `true` if it cannot be done without a guide (safari, glacier) |
 | `pickup` | no | `true` if the organiser collects people at `base` and brings them back. `duration_h` then includes the ride |
 | `tip` | no | Advice in the owner's own words, only with `level` `visited`. **AI never writes or invents one** |
-| `open` | no, **F** | When a visit can **start**: first and last time `["08:00", "14:00"]` (twice the same = one fixed start), `"light"` (only in daylight), `"dark"` (only in the dark, see "Only when it is dark") or `"any"`. If it changes with the season, the shortest. Without it the app cannot move the stop. First needed for the first two and last two days of a route |
+| `open` | no, **F** | When a visit can **start**: first and last time `["08:00", "14:00"]` (twice the same = one fixed start), `"light"` (only in daylight), `"dark"` (only in the dark, see "Only when it is dark"), `"sunset"` (people go there for the sunset, see "For the sunset") or `"any"`. If it changes with the season, the shortest. Without it the app cannot move the stop. First needed for the first two and last two days of a route |
 | `closed_days` | no | Weekdays when it is closed the whole day, all year: `[1]`, from 1 = Monday to 7 = Sunday. Only if a source says so. No key = not known, or open every day. Seasons and "if Monday is a holiday, Tuesday" stay in `warning` or in the `plan_b` of the day |
 | `closed_days_months` | no | Only with `closed_days`: the months in which those weekdays are closed, `[1, 7, 8, 12]`. No key = all year |
 | `closed_dates` | no | Dates when it is closed the whole day: `["12-25"]`, or a range `"12-28/01-01"`, every year; with the year (`"2027-03-26"`, `"2027-03-26/2027-03-28"`) once. Only if a source says so, and only if there is nothing to see from outside that makes the stop worth it. The app moves the visit, or says it at the top of the trip: do not write the same dates in `warning` too |
@@ -283,7 +283,7 @@ Each day: `title`, `art`, `base` (`null` only on the last day or when the night 
 The last day has `base` `null` and ends at the airport.
 
 `stops` are in the order they happen, and each is one of:
-- `{ "block", "at", "at_before" }`: a place. `at` may be missing. If it is there, it must be inside the `open` times of the block (`light` is for the app: the validator does not check the sunset).
+- `{ "block", "at", "at_before" }`: a place. `at` may be missing. If it is there, it must be inside the `open` times of the block (`light` is for the app: the validator does not check the sunset. For `sunset` it does).
 - `{ "link", "at", "at_before", "back", "new_car" }`: a ride. `back: true` = from `to` to `from`. `new_car: true` = another hire car is waiting on arrival. Without it, and without `takes_car`, the car stays where the link started and the validator refuses later drives until they are back.
 
 A route is refused if one of its months is not in the `months` of a link, or of a stop that is not optional, or if no day has the place of its cover `photo`.
@@ -320,6 +320,23 @@ At Inari it is dark at 16:15 in December and after 22:00 at the end of March. He
 - The stops of the day must be in order in every month of the route, with the hour of the dark. A note says when an `at` changes nothing.
 - Not for `early_visits`, and never a stop that can change (`swappable`).
 
+### For the sunset
+
+`"open": "sunset"` on a block: a place where people go to see the sun go down, or what comes out at dusk. A castle above the sea, dunes, penguins. The app calculates the hour for that place and that day, so that the sun goes down **during** the visit: never in its first or last quarter, half an hour at most.
+
+```json
+{ "block": "al-himare", "at": "19:00" }
+```
+
+An hour and a half at Himarë: 19:10 in the middle of June, 18:05 at the end of September. Here `at` is the hour you would like. The app keeps it when the sun goes down during the visit, and otherwise takes the nearest hour that is good. Without `at` it takes the earliest good one. Before people choose a date they read "al tramonto".
+
+- `duration_h` is the whole visit, before and after the sunset. A long one starts earlier: four hours in the dunes can start at 15:30 in winter.
+- **Only if the sunset is the reason to go.** A place that is beautiful at any hour and only better in the evening keeps `"light"`, or its hours. Where a gate closes, write the hours.
+- If an organiser decides the hour, say it in the `warning`: the app knows the sun, not the timetable.
+- It must be good in every month of every route that has the block, with the stops of that day in order. Otherwise the validator refuses it and says in which months, and next to which stop. When people will read another hour than `at`, a note says from what hour to what hour.
+- The app makes up no hour if the sun goes down after 23:30, or does not rise or set: such a month is refused, as for the dark.
+- Not for `early_visits`, and never a stop that can change (`swappable`).
+
 ### When people land early
 
 `early_visits`: one or two block ids, the best one first, `["al-osum"]`. For a route whose first day has no visits, only the way to the bed. Who lands early has free hours: the app leaves the bags at the hotel and adds the first place that fits, never after 18:00 or in the dark. It is one more thing: the price, the other days and the choice of the trip stay the same, and without flight hours nobody sees it.
@@ -328,7 +345,7 @@ The validator refuses a place that is not all of this:
 - a ready block of this destination, in no day of the route or of its variants;
 - for everybody and short: `difficulty` 1, `duration_h` at most 2;
 - `cost_eur` 0, and none of `weather`, `guide`, `pickup`, `book_ahead`, `book_days_before`, `book_opens_days`;
-- `open` written, and not `"dark"`. In winter in the far north a place with `"light"` never opens: it needs hours, or `"any"`;
+- `open` written, and not `"dark"` or `"sunset"`. In winter in the far north a place with `"light"` never opens: it needs hours, or `"any"`;
 - good in all the `months` of the route;
 - at most `local_min` minutes from the first bed. Without a car, `car_free` `true` and that bed as its `base`. By normal car, no `vehicle` `4x4`.
 
@@ -344,7 +361,7 @@ For «Su misura» (`scambi.js`, switched off for now): people change one or two 
 - **`[]`: somebody has looked, and nothing changes on this day.**
 - With the list, only its stops can change. It allows, it does not force. The app still keeps:
   - every stop of the first and last day, and of a day with a link or `over_limit`;
-  - a stop that is `optional`, or has `weather`, `guide` or `book_ahead` `true`, or gives the cover photo, or has `open` `"dark"`, or has no `at` between 08:30 and 16:00. The validator says these in a note, except a wrong hour;
+  - a stop that is `optional`, or has `weather`, `guide` or `book_ahead` `true`, or gives the cover photo, or has `open` `"dark"` or `"sunset"`, or has no `at` between 08:30 and 16:00. The validator says these in a note, except a wrong hour;
   - a stop that the name or `text` of the route, or the title or `plan_b` of any of its days, calls by name.
 - If the title of the day names the kind of place of the old stop ("cascate"), the new one is of the same `category`, also with the list.
 
