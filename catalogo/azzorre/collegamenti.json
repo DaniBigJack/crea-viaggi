@@ -157,7 +157,7 @@
       "cost_eur": 35,
       "cost_note": "70 € per tutto il taxi, mezza giornata, divisi per due.",
       "text": "Una mezza giornata in taxi sulla strada alta, con l'autista che aspetta mentre si cammina intorno ai laghi. Si chiede in albergo la sera prima, e si dice subito che si vuole andare alla Lagoa do Capitão. Quassù non passa nessun autobus.",
-      "warning": "Il prezzo viene dal listino di una guida, senza data: si chiede conferma prima di salire. Se la montagna è nelle nuvole si sposta la corsa al giorno dopo.",
+      "warning": "Il prezzo viene dal listino di una guida, senza data: si chiede conferma prima di salire. Se la montagna è nelle nuvole si scambia con un altro giorno.",
       "sources": ["https://azoren-online.com/pico/informationen/unterwegs/", "https://www.azoren-online.info/en/pico/informationen-ueber-pico/unterwegs-auf-pico/"],
       "checked_at": "2026-12-29"
     },
