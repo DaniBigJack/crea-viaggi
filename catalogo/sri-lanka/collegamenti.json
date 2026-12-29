@@ -557,6 +557,70 @@
     "https://ez-taxi.lk/rates"
    ],
    "checked_at": "2026-12-28"
+  },
+  {
+   "id": "lk-auto-udawalawe-ella",
+   "by": "transfer",
+   "from": "udawalawe",
+   "to": "ella",
+   "both_ways": false,
+   "hours": 2.4,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 26.4,
+   "cost_note": "18.800 rupie per tutta l'auto (tariffa 2026): qui divise per due. In quattro si spende la metà.",
+   "text": "Si sale dalla pianura calda alle colline: circa 90 chilometri, due ore e mezza con una sosta. A Ella la sera serve una felpa.",
+   "book_ahead": true,
+   "warning": "Si viaggia di giorno: il ministero degli esteri sconsiglia di spostarsi con il buio, per il traffico, gli animali e le frane dopo forti piogge. Dopo piogge forti si chiede se la strada è aperta: il 177 risponde per le strade.",
+   "sources": [
+    "https://taxigo.lk/udawalawe-taxi-rates"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "lk-auto-ella-tissa",
+   "by": "transfer",
+   "from": "ella",
+   "to": "tissamaharama",
+   "both_ways": false,
+   "hours": 2.4,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 26.1,
+   "cost_note": "18.600 rupie per tutta l'auto da Ella a Yala (tariffa 2026): qui divise per due. In quattro si spende la metà.",
+   "text": "Circa 90 chilometri in discesa, due ore abbondanti. Si dice all'autista il nome dell'albergo di Tissamaharama, il paese prima del parco, e si parte la mattina: il safari comincia nel pomeriggio.",
+   "book_ahead": true,
+   "warning": "Si viaggia di giorno: il ministero degli esteri sconsiglia di spostarsi con il buio, per il traffico, gli animali e le frane dopo forti piogge.",
+   "sources": [
+    "https://taxigo.lk/yala-taxi-rates"
+   ],
+   "checked_at": "2026-12-29"
   }
  ]
 }
