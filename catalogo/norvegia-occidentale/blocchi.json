@@ -79,7 +79,8 @@
       "sources": [
         "https://www.nasjonaleturistveger.no/en/routes/ryfylke/svandalsfossen/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-allmannajuvet",
@@ -115,7 +116,8 @@
         "https://www.nasjonaleturistveger.no/en/routes/ryfylke/allmannajuvet/",
         "https://www.nasjonaleturistveger.no/en/routes/ryfylke/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-latefossen",
@@ -194,7 +196,8 @@
         "https://www.fjordnorway.com/en/see-and-do/voringsfossen",
         "https://en.wikipedia.org/wiki/V%C3%B8ringsfossen"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-skjervsfossen",
@@ -381,7 +384,7 @@
       "difficulty": 1,
       "wild": 2,
       "cost_eur": 64,
-      "cost_note": "Da 675 NOK andata e ritorno. Meglio prenotare.",
+      "cost_note": "Da 675 NOK andata e ritorno. Meglio prenotare. Orario 2027: da fine aprile a inizio ottobre i treni partono da Flåm tra le 8:20 e le 17:10, da novembre a marzo sono quattro al giorno, dalle 9:00 alle 16:50.",
       "optional": true,
       "alternative": "Passeggiata a Flåm, sul fiordo, mentre gli altri sono in treno.",
       "weather": false,
@@ -396,7 +399,8 @@
         "https://www.norwaysbest.com/en/flam/things-to-do/the-flam-railway-round-trip",
         "https://en.wikipedia.org/wiki/Fl%C3%A5m_Line"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:35", "16:00"]
     },
     {
       "id": "no-naeroyfjord",
@@ -436,9 +440,11 @@
       "level": "researched",
       "sources": [
         "https://www.norwaysbest.com/en/flam/things-to-do/naroyfjord-round-trip-bus-and-boat-from-flam",
-        "https://www.norwaysbest.com/en/flam/things-to-do/shuttle-bus-flam-gudvangen"
+        "https://www.norwaysbest.com/en/flam/things-to-do/shuttle-bus-flam-gudvangen",
+        "https://www.norwaysbest.com/en/flam/things-to-do/fjord-cruise-naeroyfjord"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:30", "15:15"]
     },
     {
       "id": "no-stegastein",
@@ -510,7 +516,8 @@
         "https://www.nasjonaleturistveger.no/en/routes/aurlandsfjellet/",
         "https://www.nasjonaleturistveger.no/en/routes/aurlandsfjellet/vedahaugane/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-borgund",
@@ -627,7 +634,8 @@
         "https://www.fjordnorway.com/en/attractions/fjaerland",
         "https://www.fjordnorway.com/en/food-and-drink/braevasshytta-fjaerland-talbeaiet4gc9jlhmrwjog"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-loen-skylift",
@@ -698,7 +706,8 @@
       "sources": [
         "https://www.fjordnorway.com/en/attractions/loen"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-briksdalsbreen",
@@ -739,7 +748,8 @@
         "https://www.fjordnorway.com/en/see-and-do/briksdalsbreen-glacier",
         "https://en.wikipedia.org/wiki/Briksdalsbreen"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-videfossen",
@@ -772,7 +782,8 @@
         "https://www.nasjonaleturistveger.no/en/routes/gamle-strynefjellsvegen/videfossen/",
         "https://www.nasjonaleturistveger.no/en/routes/gamle-strynefjellsvegen/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-flydalsjuvet",
@@ -807,7 +818,8 @@
         "https://www.nasjonaleturistveger.no/en/routes/geiranger-trollstigen/flydalsjuvet/",
         "https://www.fjordnorway.com/en/see-and-do/flydalsjuvet"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-geirangerfjord",
@@ -830,7 +842,7 @@
       "difficulty": 1,
       "wild": 2,
       "cost_eur": 60,
-      "cost_note": "641 NOK il giro da 75 minuti, 695 quello da 2 ore. Metà prezzo per i bambini. Si prenota.",
+      "cost_note": "641 NOK il giro da 75 minuti, 695 quello da 2 ore. Metà prezzo per i bambini. Si prenota. Partenze 2027 del giro breve: dal 19 maggio al 30 settembre alle 9:00, 11:15, 13:30, 15:45 e 18:00; ad aprile e fino al 18 maggio alle 10:00, 12:15 e 14:30.",
       "optional": false,
       "weather": false,
       "text": "Un'ora e un quarto sul fiordo più famoso della Norvegia, patrimonio UNESCO, tra le cascate delle Sette Sorelle, il Pretendente e le vecchie fattorie appese alle pareti. Il battello è ibrido ed elettrico.",
@@ -842,7 +854,8 @@
         "https://www.fjordnorway.com/en/see-and-do/fjordsightseeing-in-geiranger",
         "https://www.fjordnorway.com/en/attractions/geiranger"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["10:00", "14:30"]
     },
     {
       "id": "no-ornesvingen",
@@ -876,7 +889,8 @@
       "sources": [
         "https://www.nasjonaleturistveger.no/en/routes/geiranger-trollstigen/ornesvingen/"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-gudbrandsjuvet",
@@ -911,7 +925,8 @@
         "https://www.nasjonaleturistveger.no/en/routes/geiranger-trollstigen/gudbrandsjuvet/",
         "https://www.fjordnorway.com/en/see-and-do/gudbrandsjuvet"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-trollstigen",
@@ -946,7 +961,8 @@
         "https://www.fjordnorway.com/en/inspiration/information-about-the-closure-of-trollstigen-road",
         "https://en.wikipedia.org/wiki/Trollstigen"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "no-rampestreken",
