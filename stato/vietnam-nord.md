@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (29 December 2026, evening): two trips ready, not online
+## State now (29 December 2026, evening): two trips online, with Daniele's yes
 
 16 places, 15 drafts, 5 rides, 2 routes, 16 photos (Van Long came last, from CommonCatalog, looked at full size). The validator says OK.
 

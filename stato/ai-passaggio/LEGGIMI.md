@@ -8,10 +8,10 @@ From today the catalogue chat does only the catalogue. The AI and the UX are the
 - 20 questions a day per person is our own limit: never go around it, not even for a test.
 - Only the pieces of the sentence that the phone did not understand go to the AI. The privacy page says so. Sending the whole sentence would change that promise: Daniele decides, and has not been asked yet.
 
-## Ready, not online
+## Ready
 
-1. **The wheelchair sentence** (Daniele: "Add the sentence", then "Use Per tutti"). Commits `ec2d902` and `d75251a` on `claude/inspiring-sagan-tgquwm`: `verifica.js`, one test in `strumenti/prova-pagine.js`, a line in `STATO-APP.md`. Tried on the pages of «Racconta il viaggio» and looked at in 390, 320 dark and 1440; the full tests have not been run. Take the two commits with `git cherry-pick`, and build again (`sw.js` will clash: never fix it by hand).
-2. **`claude/ai-coraggio`** (e74f7f9): new instructions for the AI, a check on the words it quotes, a better reading on the phone. Judged on 26 sealed sentences: 17 right before, 17 after. No measurable gain, so it was not recommended to publish.
+1. **The wheelchair sentence: online since 29 December 2026, nothing left to do.** In `verifica.js`, with its test in `strumenti/prova-pagine.js`.
+2. **`claude/ai-coraggio`** (e74f7f9), not online: new instructions for the AI, a check on the words it quotes, a better reading on the phone. Judged on 26 sealed sentences: 17 right before, 17 after. No measurable gain, so it was not recommended to publish.
 
 ## The idea in progress: another free model
 
