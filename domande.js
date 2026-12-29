@@ -1,6 +1,6 @@
 // «Chiedi al viaggio»: una domanda scritta come viene, e la risposta con le righe che il viaggio ha già. Solo i conti, niente pagina (quella è chiediSheet() in app.js).
 // Tutto succede sul telefono, anche senza rete: la domanda non parte e non si salva. Qui non si scrive mai una risposta nuova: si sceglie quale riga far vedere, e se non c'è si dice che non c'è.
-// Domande.chiedi(T, testo, { giorno, tappa, sole, casa }) → { sa, manca, fuori, tutto, cerca, risposte: [{ titolo, sotto, righe, vai, ll }] }
+// Domande.chiedi(T, testo, { giorno, tappa, sole, casa }) → { sa, manca, fuori, tutto, cerca, risposte: [{ titolo, sotto, righe, vai, ll, tel }] }
 //   giorno, tappa: dove si è adesso (null prima e dopo il viaggio). sole(i) → { alba, tramonto }. casa(i) → l'alloggio salvato di quella notte
 //   sa: false = il viaggio non lo dice; allora risposte è quello che c'è di più vicino, e manca sono le parole che non ha trovato (fuori: tra queste c'è una cosa da cercare su una mappa). tutto: il posto nominato, quando si fa vedere tutto quello che se ne sa
 (function (root) {
@@ -85,7 +85,7 @@
   // Qualità di una cosa (quanto costa, quando apre): da sole bastano, ma se la domanda nomina anche un argomento conta quello. E chi ne ha una più precisa lascia fuori quella larga
   const QUALITA = new Set(['prezzo', 'orari', 'durata', 'arrivare', 'fatica', 'foto', 'periodo', 'seno', 'prenotare', 'altezza', 'partenza']);
   const FUORI = { soldi: ['prezzo'], partenza: ['orari', 'arrivare'], notte: ['guida', 'arrivare'], velocita: ['guida', 'arrivare'], bagagli: ['sicurezza', 'fatica'], alcol: ['mangiare', 'cibo'], altezza: ['cose'], guida: ['arrivare', 'fatica'], acqua: ['mangiare', 'cibo', 'arrivare'], benzina: ['arrivare'], parcheggio: ['arrivare'] };
-  const MEZZO = /\b(bus|autobus|pul+man|passaggio|trasferimento|corrier[ae]|tren[oi]|traghett\w*|nav[ei]|barc(a|he)|battell\w*|aliscaf\w*|metro\w*|tram|funivi[ae]|seggiovi[ae]|cabinovi[ae]|van|minivan|transfer|navett[ae]|taxi|cors[ae]|mezz[oi]|cuccett[ae])\b/;
+  const MEZZO = /\b(bus|autobus|pul+man|passaggio|trasferimento|corrier[ae]|tren[oi]|traghett\w*|nav[ei]|barc[ah]e?|battell\w*|aliscaf\w*|metro\w*|tram|funivi[ae]|seggiovi[ae]|cabinovi[ae]|van|minivan|transfer|navett[ae]|taxi|cors[ae]|mezz[oi]|cuccett[ae])\b/;
   const SPECIE = { bus: 'autobus', autobus: 'autobus', pullman: 'autobus', pulman: 'autobus', corriera: 'autobus', treno: 'treno', treni: 'treno', cuccetta: 'treno', cuccette: 'treno', nave: 'traghetto', barca: 'barca', barche: 'barca', battello: 'battello', van: 'minivan', minivan: 'minivan', transfer: 'transfer', navetta: 'navetta', taxi: 'taxi', metro: 'metropolitana', funivia: 'funivia' };
   const MESI = 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split(' '), SETT = ['domenica', 'lunedi', 'martedi', 'mercoledi', 'giovedi', 'venerdi', 'sabato'], CONTA = ['primo', 'secondo', 'terzo', 'quarto', 'quinto', 'sesto', 'settimo', 'ottavo', 'nono', 'decimo'];
 
@@ -185,8 +185,8 @@
     if (/che lingua|quale lingua|parlano (inglese|italiano)|si parla\b/.test(q) && T.lingua) { const X = I.paese.filter(x => /inglese|italiano|lingua/i.test(x.t) && x.i == null); return { sa: !/inglese|italiano/.test(q) || X.length > 0, R: [...raggruppa(X), info('La lingua', [`In ${T.paese} si parla ${T.lingua}.`], 'Frasi')] }; }
     // I numeri da chiamare
     if (/sta(re|nno|r)? (molto |tanto |troppo )?male|sent\w* male|svenut|ferit[oai]\b|guardia medica|(numer|telefon|chiam)\w* .*(medic|dottor|ospedal)|(medic|dottor|ospedal|pronto soccorso)\w* .*(numer|telefon|vicin)|emergenz|ambulanz|polizia|pompier|carabinier|soccors|pronto intervento|numer\w* (di|da|per|utili)|chi (chiam|devo chiamare)|chiamare|\b112\b|ambasciat|consolat|(pers|rubat|smarrit)\w* .*(passaport|document|portafogl)|incident/.test(q)) {
-      const A = T.ambasciata, amb = A && [A.n, A.ind, A.tel].filter(Boolean), docs = /ambasciat|consolat|passaport|document/.test(q);
-      return { sa: true, sempre: 1, R: [...(docs && amb ? [info('Ambasciata e consolato', amb, 'Emergenze')] : []), info('Numeri di emergenza', T.emergenze.map(([n, w]) => `${n}: ${w}`), 'Emergenze'), ...(!docs && amb ? [info('Ambasciata e consolato', amb, 'Emergenze')] : [])] };
+      const A = T.ambasciata, amb = A && { ...info('Ambasciata e consolato', [A.n, A.ind, A.tel].filter(Boolean), 'Emergenze'), ...(A.tel && { tel: [[A.tel, '']] }) }, docs = /ambasciat|consolat|passaport|document/.test(q);
+      return { sa: true, sempre: 1, R: [...(docs && amb ? [amb] : []), { ...info('Numeri di emergenza', T.emergenze.map(([n, w]) => `${n}: ${w}`), 'Emergenze'), tel: T.emergenze }, ...(!docs && amb ? [amb] : [])] };
     }
     // Quanti euro sono
     const V = T.valuta;
@@ -217,7 +217,7 @@
       return { sa: true, R: [info('Quanto costa il viaggio', [T.costo.giorno + '.', T.costo.tutto, ...T.costo.parti.map(([a, b]) => `${a}: ${b} al giorno a persona`), T.costo.nota, T.costo.fuori].filter(Boolean), 'Da sapere')].map(r => ({ ...r, vai: { v: 'programma' } })) };
     // Dove si dorme
     const letto = i => { const d = D[i]; if (!d) return null; const c = ctx.casa?.(i), notte = d.stops.find(s => s.notte); return d.base || c ? { titolo: c ? c.nome : `Si dorme a ${d.base}`, sotto: `${giornoDi(T, i)}${c ? ` · ${d.base}` : ''}`, righe: [c?.indirizzo, !c && d.letto?.zona && `La zona giusta: ${d.letto.zona}.`, !c && d.letto?.perche].filter(Boolean), vai: { v: 'programma', i }, ll: d.ll } : notte ? { titolo: notte.n, sotto: giornoDi(T, i), righe: [notte.notte], vai: { v: 'programma', i, j: d.stops.indexOf(notte) } } : null; };
-    if (/dorm(e|i)|\bhotel|alberg|alloggi|pernott|\bcamer[ae]\b|b ?b\b|ostell|\bletto\b|dove (siamo|stiamo) (stanotte|stasera|la notte)|passiamo la notte|check ?in|\bnott[ei]\b.*\bdove\b/.test(q) && !/mascherin|treno di notte/.test(q)) {
+    if (/dorm[ei]|\bhotel|alberg|alloggi|pernott|\bcamer[ae]\b|b ?b\b|ostell|\bletto\b|dove (siamo|stiamo) (stanotte|stasera|la notte)|passiamo la notte|check ?in|\bnott[ei]\b.*\bdove\b/.test(q) && !/mascherin|treno di notte/.test(q)) {
       const per = giorni.length ? giorni : g != null && !Q.trovate.some(w => D.some(d => piene(d.base).includes(w))) ? [g] : g != null && !giorni.length && /\btorn|\bo no\b|\bdopo\b/.test(q) ? [g] : D.map((d, i) => i).filter(i => piene(D[i].base).some(w => Q.trovate.includes(w)));
       const X = (per.length ? per : D.map((d, i) => i)).map(i => [i, letto(i)]).filter(([, x]) => x), visti = new Set(), U = X.filter(([i, x]) => { const k = D[i].base || i; if (visti.has(k)) return false; visti.add(k); return true; }).map(([, x]) => x);
       if (U.length) return { sa: !/(costa|prezz|a che ora|chiude|colazion|parchegg|wi ?fi|telefono|numero)/.test(q), R: per.length ? U.slice(0, 3) : [{ titolo: 'Dove si dorme', righe: D.map((d, i) => d.base && `${giornoDi(T, i)}: ${d.base}`).filter(Boolean), vai: { v: 'programma' } }] };

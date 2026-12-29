@@ -486,7 +486,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     not var min calc rgba rotate scale saturate contrast translate translateX translateY translateZ perspective rotateX rotateY rotateZ`.split(/\s+/)), orfane = [];
   for (const f of nostri) {
     const x = testo(f).replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
-    for (const [, n] of x.matchAll(/(?<![.\w$'"’àèéìòù-])([a-z_$][\w$]*)\(/g)) if (!note.has(n) && !(n in globalThis)) {
+    for (const [, n] of x.matchAll(/(?<![.\w$'"’àèéìòù\\-])([a-z_$][\w$]*)\(/g)) if (!note.has(n) && !(n in globalThis)) {
       const N = n.replace(/\$/g, '\\$');
       if (!new RegExp(`(?:function\\*?|const|let|var)\\s+${N}(?![\\w$])|(?<![\\w$.])${N}\\s*(?:=(?!=)|,|\\)|\\}|=>)|\\b${N}\\([^()]*\\)\\s*\\{`).test(x)) orfane.push(f + ': ' + n);
     }

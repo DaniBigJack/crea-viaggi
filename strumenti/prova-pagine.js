@@ -980,6 +980,8 @@ const server = http.createServer((q, r) => {
         const E = p.locator('.av-esempi button'), n = await E.count(); for (let i = 0; i < n; i++) { await E.nth(i).click(); if (!await R.locator('.av-risp').count() || await R.locator('.box').count()) visto.esempio = [await E.nth(i).innerText(), await testo()]; } if (n < 4) visto.pochi = n;
         let t = await chiedi('dove si parcheggia a jokulsarlon'); if (!/Jökulsárlón .*parcheggio 1\.\d+ corone/.test(t)) visto.posto = t;
         t = await chiedi('una farmacia aperta adesso'); const u = new URL(await R.locator('a[target]').first().getAttribute('href')); if (!/Nel viaggio non si parla di «farmacia»/.test(t) || !/Cerca una farmacia vicino a/.test(t) || u.host !== 'www.google.com' || !/^farmacia vicino a /.test(u.searchParams.get('query'))) visto.manca = [t, u.href];
+        t = await chiedi('ho perso il passaporto'); if (await R.locator('a[href^="tel:"]').count() < 2 || !await R.locator('a[href="tel:112"]').count()) visto.numeri = t;
+        if (await p.evaluate(() => { const s = document.querySelector('.sheet .pn'), h = s.querySelector('h3').getBoundingClientRect(), q = document.querySelector('#do-q').getBoundingClientRect(); return q.top < h.bottom; })) visto.coperto = 'il campo sta sotto il titolo';
         t = await chiedi('abracadabra zum zum'); if (!/abracadabra/.test(t) || await R.locator('.av-risp').count()) visto.niente = t;
         if (await p.evaluate(() => { const b = document.querySelector('.sheet .pn'); return b.scrollWidth > b.clientWidth; }) || await largo(p)) visto.largo = 'il foglio';
         if (partite.length || await p.evaluate(() => /parcheggia|abracadabra/.test(JSON.stringify({ ...localStorage })))) visto.esce = partite;

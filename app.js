@@ -678,7 +678,9 @@ async function domandaSheet() {
   const ctx = { giorno: i, tappa: a, casa: k => sosta(k)?.x, sole: k => { const d = DAYS[k], s = sun(d.d, ...diGiorno(d), d.tz); return { testo: luce(d).frase, ...(s.h && s.h < 24 ? { alba: s.rise, tramonto: s.set } : {}) }; } };
   const chiedi = q => Domande.chiedi(T, q, ctx);
   const vai = r => r.vai.v === 'info' ? `<a class="btn sec" href="#info" data-act="info-apri" data-k="${esc(r.vai.s)}">Vedi in Info</a>` : r.vai.i != null ? `<a class="btn sec" href="#programma" data-act="open-day" data-i="${r.vai.i}"${r.vai.j != null ? ` data-j="${r.vai.j}"` : ''}>Vedi il giorno ${r.vai.i + 1}</a>` : '<a class="btn sec" href="#programma" data-act="programma-apri">Vedi in Programma</a>';
-  const scheda = r => `<div class="av-risp"><h4>${esc(r.titolo)}</h4>${r.sotto ? `<p class="small mute">${esc(r.sotto)}</p>` : ''}${r.righe.length > 1 ? `<ul>${r.righe.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : r.righe.length ? `<p>${esc(r.righe[0])}</p>` : ''}<div class="row">${vai(r)}${r.ll && ph === 'during' ? `<a class="btn sec" href="${gnav(r.ll, DAYS[r.vai.i])}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(r.titolo)}">Naviga</a>` : ''}</div></div>`;
+  // Un numero da chiamare è un pulsante, come in SOS
+  const chiama = L => L.map(([n, w]) => `<p class="av-tel"><a class="btn sec" href="${telHref(n)}">${esc(n)}</a>${w ? `<span>${esc(w)}</span>` : ''}</p>`).join('');
+  const scheda = r0 => { const r = r0.tel ? { ...r0, righe: r0.righe.filter(x => !r0.tel.some(([n]) => x === n || x.startsWith(n + ': '))) } : r0; return `<div class="av-risp"><h4>${esc(r.titolo)}</h4>${r.sotto ? `<p class="small mute">${esc(r.sotto)}</p>` : ''}${r.righe.length > 1 ? `<ul>${r.righe.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : r.righe.length ? `<p>${esc(r.righe[0])}</p>` : ''}${r.tel ? chiama(r.tel) : ''}<div class="row">${vai(r)}${r.ll && ph === 'during' ? `<a class="btn sec" href="${gnav(r.ll, DAYS[r.vai.i])}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(r.titolo)}">Naviga</a>` : ''}</div></div>`; };
   const fuori = c => c ? `<p><a class="btn sec wide" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.che} vicino a ${c.vicino}${T.paese ? ', ' + T.paese : ''}`)}" target="_blank" rel="noopener">Cerca ${esc(c.un + c.che)} vicino a ${esc(c.vicino)}</a></p><p class="small mute">Si apre Google Maps.</p>` : '';
   const risposta = q => { const r = chiedi(q);
     return r.sa ? r.risposte.map(scheda).join('') + fuori(r.cerca)
@@ -687,7 +689,7 @@ async function domandaSheet() {
   <div class="av-esito" aria-live="polite"></div><div class="av-esempi"></div><p class="small mute">Risponde con quello che c'è scritto nel viaggio, anche senza rete. La domanda resta su questo telefono.</p>`, {
     mount: (b, chiudi) => {
       const f = b.querySelector('form'), q = f.elements.q, R = b.querySelector('.av-esito'), E = b.querySelector('.av-esempi');
-      const cerca = t => { domanda = t.trim(); q.value = domanda; if (!domanda) { R.innerHTML = ''; return; } R.innerHTML = risposta(domanda); window.Chiedi?.riempi(); R.scrollIntoView({ block: 'nearest', behavior: morbido() }); };
+      const cerca = t => { domanda = t.trim(); q.value = domanda; if (!domanda) { R.innerHTML = ''; return; } R.innerHTML = risposta(domanda); window.Chiedi?.riempi(); const P = b.closest('.pn'); if (P) P.scrollTop = 0; };
       f.onsubmit = e => { e.preventDefault(); q.blur(); cerca(q.value); };
       // Chi va al giorno o in Info lascia il foglio: la domanda resta, e riaprendo la si ritrova
       R.addEventListener('click', e => { if (e.target.closest('[data-act]')) chiudi(); });
