@@ -57,7 +57,7 @@ The hours were only in the texts, and «Aggiungi un posto» proposed closed plac
 
 Only facts and proposals. **No trip is written yet, no file of the catalogue is changed.** `Page` = read on a page. `Search` = seen only in search results: **not to be used in the catalogue** until the page is read.
 
-**In short:** nobody advises against the places or the buses. It works without a car, with shared shuttles from hotel to hotel. Proposed: 5 days La Fortuna, 5 days Tortuguero, 13 days with both, Monteverde and Manuel Antonio. **The idea of November falls:** the ready places of all four areas are closed to that month in our own catalogue.
+**In short:** nobody advises against the places or the buses. It works without a car, with shared shuttles from hotel to hotel. Proposed: 5 days La Fortuna, 5 days Tortuguero, 13 days with both, Monteverde and Manuel Antonio. **The idea of November falls:** in our own catalogue the main places of all four areas are closed to that month (only the hot river of La Fortuna is open).
 
 ### Safety
 
