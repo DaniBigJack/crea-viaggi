@@ -966,6 +966,106 @@
           "plan_b": "Con un volo di pomeriggio si lasciano le valigie in albergo e si torna sul molo dipinto. Se la nebbia ferma i voli si resta a Horta: si chiama la compagnia, non si va all'aeroporto senza notizie."
         }
       ]
+    },
+    {
+      "id": "az-sao-miguel-senza-auto",
+      "name": "Laghi e vulcani senza guidare",
+      "text": "Quattro notti a Ponta Delgada e l'auto non serve. Ai due grandi laghi si va con una guida, che passa a prendere in città; a Furnas in autobus, per camminare intorno al lago e tra le pozze che bollono in mezzo alle case. Se piove si fa il bagno in una vasca calda. Due pomeriggi restano liberi per il porto e i vicoli.",
+      "photo": "furnas-caldeiras",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "public",
+      "airport": "PDL",
+      "budget_day_eur": null,
+      "budget_note": "Prezzi letti a dicembre 2026. Nel conto ci sono i due giri con la guida, il taxi dell'aeroporto e l'autobus per Furnas.",
+      "days": [
+        {
+          "title": "Arrivo a Ponta Delgada",
+          "art": "portecitta",
+          "base": "ponta-delgada",
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "az-taxi-ponta-delgada",
+              "at": "15:30"
+            }
+          ],
+          "plan_b": "Chi arriva presto lascia le valigie e fa due passi sul lungomare. Chi arriva tardi va a dormire: per la città c'è un pomeriggio intero, dopo il lago del fuoco."
+        },
+        {
+          "title": "Sete Cidades, due laghi nel vulcano",
+          "art": "duelaghi",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "link": "az-giro-sete-cidades"
+            },
+            {
+              "block": "az-sete-cidades",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Se il giro è pieno o c'è nebbia si scambia con un altro giorno. In paese arriva anche l'autobus, ma non al belvedere. Nei giorni feriali parte alle 8:32 da Forte de São Brás e torna alle 12:00, con un cambio a Várzea. Il sabato parte alle 7:15 dall'Alfândega e torna alle 16:25, la domenica parte alle 8:30 e torna alle 18:00."
+        },
+        {
+          "title": "Il lago del fuoco e la città",
+          "art": "lagofuoco",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "link": "az-giro-lagoa-fogo"
+            },
+            {
+              "block": "az-lagoa-fogo",
+              "at": "10:00"
+            },
+            {
+              "block": "az-ponta-delgada",
+              "at": "15:30"
+            }
+          ],
+          "plan_b": "Con la nebbia si chiede di spostare il giro. Intanto si va in autobus a Vila Franca do Campo, davanti all'isolotto: la linea 315 parte dal lungomare tutti i giorni e ci mette 50 minuti."
+        },
+        {
+          "title": "Furnas, il lago e il paese che fuma",
+          "art": "fumarole",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "link": "az-bus-furnas",
+              "at": "09:00"
+            },
+            {
+              "block": "az-furnas-lago",
+              "at": "11:00"
+            },
+            {
+              "block": "az-furnas-caldeiras",
+              "at": "15:15"
+            },
+            {
+              "link": "az-bus-furnas-ritorno",
+              "at": "17:10"
+            }
+          ],
+          "plan_b": "Se si perde l'autobus delle 9 si scambia con un altro giorno: quello del pomeriggio lascia troppo poco tempo. Con la pioggia, al posto del lago c'è il giardino di Terra Nostra, in paese: 17 €, e nella vasca calda si sta bene anche sotto l'acqua."
+        },
+        {
+          "title": "Un ultimo giro sul porto e volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "link": "az-taxi-ponta-delgada",
+              "at": "10:00",
+              "back": true
+            }
+          ],
+          "plan_b": "Con un volo di pomeriggio si lasciano le valigie in albergo e si torna sul lungomare. Se il vento ferma i voli si chiama la compagnia prima di andare all'aeroporto."
+        }
+      ]
     }
   ]
 }

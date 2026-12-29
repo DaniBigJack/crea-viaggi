@@ -192,6 +192,23 @@
       "warning": "Il taxi per l'aeroporto si prenota in albergo la sera prima. Il prezzo viene dal listino di una guida, senza data.",
       "sources": ["https://azoren-online.com/faial/informationen/unterwegs/", "https://www.azoren-online.info/en/faial/informationen-ueber-faial/unterwegs-auf-faial/"],
       "checked_at": "2026-12-29"
+    },
+    {
+      "id": "az-bus-furnas-ritorno",
+      "by": "bus",
+      "from": "furnas",
+      "to": "ponta-delgada",
+      "both_ways": false,
+      "hours": 1.75,
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "weather": false,
+      "cost_eur": 0,
+      "cost_note": "Compreso nel biglietto di un giorno, 7 €, comprato all'andata.",
+      "operator": "AzoresBus",
+      "text": "La linea 110 parte alle 17:10 tutti i giorni dalla fermata Águas Quentes, tra le fumarole del paese, e passa dalla costa nord. In città si arriva tra le 18:30 e le 19:15. C'è anche la linea 318 da Largo Marquês da Praia: alle 16:20 nei giorni feriali, alle 17:21 il sabato, la domenica e nei festivi.",
+      "warning": "Dopo non c'è quasi più niente: alla fermata si arriva almeno un quarto d'ora prima. Se si perde, un taxi per Ponta Delgada costa circa 35 € in tutto.",
+      "sources": ["https://azoresbus.pt/downloads/schedules/LINHA_110.pdf", "https://azoresbus.pt/downloads/schedules/LINHA_318.pdf", "https://azoresbus.app/guides/furnas-by-bus/", "https://www.azoren-online.info/en/sao-miguel/informationen-ueber-sao-miguel/unterwegs-auf-sao-miguel/"],
+      "checked_at": "2026-12-29"
     }
   ]
 }
