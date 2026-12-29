@@ -410,11 +410,15 @@
      "title": "Karnak, prima del caldo",
      "art": "egkarnak",
      "base": "luxor",
-     "plan_b": "Con troppo caldo o stanchezza si accorcia la visita e si torna in albergo: la sala delle colonne e gli obelischi bastano. Il pomeriggio è libero, per dormire dopo il volo.",
+     "plan_b": "Con troppo caldo o stanchezza si accorcia la visita: la sala delle colonne e gli obelischi bastano. Nelle ore calde si dorme, dopo il volo, e si esce verso il tramonto.",
      "stops": [
       {
        "block": "eg-karnak",
        "at": "08:00"
+      },
+      {
+       "block": "eg-corniche-luxor",
+       "at": "16:00"
       }
      ]
     },
@@ -573,16 +577,13 @@
      "title": "In treno lungo il Nilo",
      "art": "egtreno",
      "base": "luxor",
+     "kind": "transfer",
      "keep": "È la notte di sicurezza prima del volo: il treno può tardare.",
-     "plan_b": "Se il treno delle 7:30 è pieno, un orario ne mette un altro alle 10:00, che arriva verso le 13:05. Anche con un ritardo resta la sera, e il volo non è a rischio.",
+     "plan_b": "Se il treno delle 7:30 è pieno, un orario ne mette un altro alle 10:00, che arriva verso le 13:05. Il pomeriggio è libero: per un ultimo giro sul lungofiume, o per i regali.",
      "stops": [
       {
        "link": "eg-treno-assuan-luxor",
        "at": "07:30"
-      },
-      {
-       "block": "eg-corniche-luxor",
-       "at": "16:00"
       }
      ]
     },

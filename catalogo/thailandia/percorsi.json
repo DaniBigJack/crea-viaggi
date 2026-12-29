@@ -1585,27 +1585,26 @@
      ]
     },
     {
-     "title": "Una mattina sul fiume, la sera a Chinatown",
-     "art": "thmercato",
+     "title": "Il treno del mattino e l'ultima sera",
+     "art": "thwatarun",
      "base": "bangkok",
-     "kind": "transfer",
      "waiting": [
       "th-cimitero-don-rak"
      ],
-     "plan_b": "La mattina è libera: il cimitero di guerra è vicino alla stazione, e i musei anche. Il treno del pomeriggio è l'ultimo. Chi arriva stanco cena vicino all'albergo.",
+     "plan_b": "Se si perde questo treno ce n'è un altro il pomeriggio, l'ultimo: alle 15:13, o alle 14:43 fino al 14 marzo 2027. Si arriva la sera, e resta solo la cena a Chinatown. Chi vola la mattina presto va a letto prima.",
      "stops": [
       {
        "link": "th-treno-kanchanaburi",
-       "at": "15:13",
-       "at_before": [
-        "2027-03-15",
-        "14:43"
-       ],
+       "at": "07:05",
        "back": true
       },
       {
+       "block": "th-wat-arun",
+       "at": "14:30"
+      },
+      {
        "block": "th-chinatown",
-       "at": "19:30"
+       "at": "17:30"
       }
      ]
     },
@@ -1676,22 +1675,6 @@
       {
        "block": "th-wat-pho",
        "at": "12:30"
-      }
-     ]
-    },
-    {
-     "title": "Il tempio sul fiume e una sera a Chinatown",
-     "art": "thwatarun",
-     "base": "bangkok",
-     "plan_b": "In mezzo c'è un pomeriggio vuoto, per riposare. Con la pioggia il Wat Arun si guarda dalla riva di fronte. Chi è stanco lascia Chinatown per un'altra sera.",
-     "stops": [
-      {
-       "block": "th-wat-arun",
-       "at": "09:30"
-      },
-      {
-       "block": "th-chinatown",
-       "at": "17:30"
       }
      ]
     },
@@ -1855,7 +1838,6 @@
      "art": "thtramonto",
      "base": "bangkok",
      "kind": "transfer",
-     "keep": "È la notte di sicurezza prima del volo: i treni possono tardare.",
      "plan_b": "Se il treno è pieno c'è quello lento, senza prenotazione: l'ora si chiede in stazione il giorno prima. La mattina è libera, per la spiaggia.",
      "stops": [
       {
@@ -1866,6 +1848,22 @@
         "14:36"
        ],
        "back": true
+      }
+     ]
+    },
+    {
+     "title": "Il tempio sul fiume e una sera a Chinatown",
+     "art": "thwatarun",
+     "base": "bangkok",
+     "plan_b": "In mezzo c'è un pomeriggio vuoto, per riposare. Con la pioggia il Wat Arun si guarda dalla riva di fronte. Chi vola la mattina presto lascia Chinatown.",
+     "stops": [
+      {
+       "block": "th-wat-arun",
+       "at": "09:30"
+      },
+      {
+       "block": "th-chinatown",
+       "at": "17:30"
       }
      ]
     },
