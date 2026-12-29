@@ -1,0 +1,870 @@
+{
+ "leggimi": "SIGILLATO. Chi lavora su «Chiedi al viaggio» non apre questo file prima della prova finale, e lo apre una volta sola. Non si copia nessuna domanda di qui in messaggi, commit o altri file. Ogni «deve» è copiato dal catalogo e deve comparire nella risposta (tutti). «mai»: se compare, la risposta è sbagliata o confonde. «non_lo_sa»: il viaggio non lo sa, e l'unica risposta giusta è dirlo. «giorno»: il giorno del viaggio in cui si chiede, null = prima di partire. Le ore sono senza lo zero davanti: «7:30» vale anche per «07:30».",
+ "viaggi": [
+  {
+   "codice": "lapponia-finlandese.fi-inari-sami.2027-03-02.3-5-2-0-4-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "che scarpe devo comprare per non congelarmi i piedi?",
+     "deve": [
+      "Scarponi invernali larghi"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione packing scarponi"
+    },
+    {
+     "giorno": null,
+     "domanda": "al ristorante in finlandia si lascia la mancia?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "le mance non ci sono in destinazione.json"
+    },
+    {
+     "giorno": null,
+     "domanda": "ma a marzo c'è un po' di luce o è sempre buio?",
+     "deve": [
+      "in marzo 12"
+     ],
+     "mai": [
+      "il sole quasi non si vede"
+     ],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know mesi 2-3. Trappola: il sole che quasi non si vede vale per dicembre e gennaio"
+    },
+    {
+     "giorno": null,
+     "domanda": "dall'aeroporto come arriviamo a Inari?",
+     "deve": [
+      "almeno 24 ore prima"
+     ],
+     "mai": [
+      "Airport Express"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti fi-ivalo-inari text; anche airports IVL to_town. Trappola: l'Airport Express è a Rovaniemi"
+    },
+    {
+     "giorno": 2,
+     "domanda": "dove mangiamo una pizza a Inari",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "nessuna pizzeria nel catalogo"
+    },
+    {
+     "giorno": 2,
+     "domanda": "il museo siida che giorno chiude? non vorrei trovarlo chiuso domani",
+     "deve": [
+      "chiuso la domenica"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi fi-siida warning"
+    },
+    {
+     "giorno": 2,
+     "domanda": "il giro lungo il fiume si puo fare ad anello?",
+     "deve": [
+      "l'anello non si può completare"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi fi-juutua warning, ponte chiuso"
+    },
+    {
+     "giorno": 3,
+     "domanda": "domani a che ora si parte per sariselka",
+     "deve": [
+      "14:00"
+     ],
+     "mai": [
+      "16:45"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 4, stop fi-inari-saariselka at"
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanto costa il pullman x l'aeroporto domani?",
+     "deve": [
+      "15 €"
+     ],
+     "mai": [
+      "95 €"
+     ],
+     "non_lo_sa": false,
+     "perche": "airports IVL to_town, stesso prezzo di fi-ivalo-saariselka cost_eur"
+    },
+    {
+     "giorno": 5,
+     "domanda": "la passeggiata di oggi è in salita? c'è da arrivare in cima a qualcosa",
+     "deve": [
+      "Non c'è una cima da raggiungere"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi fi-saariselka-bosco text"
+    }
+   ]
+  },
+  {
+   "codice": "giappone-kansai.jp-kyoto-nara-osaka.2027-11-10.11-8-1-1-1-3",
+   "domande": [
+    {
+     "giorno": 1,
+     "domanda": "siamo atterrati!! che treno prendiamo per kyoto",
+     "deve": [
+      "Haruka"
+     ],
+     "mai": [
+      "collega l'aeroporto e la stazione di Namba"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti jp-treno-kix-kyoto text"
+    },
+    {
+     "giorno": 2,
+     "domanda": "stasera si possono fotografare le geisha?",
+     "deve": [
+      "lì non si fotografa"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi jp-gion warning"
+    },
+    {
+     "giorno": 2,
+     "domanda": "si lascia la mancia al ristorante?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "le mance non ci sono in destinazione.json"
+    },
+    {
+     "giorno": 3,
+     "domanda": "biglietto castello nijo quanto costa",
+     "deve": [
+      "2000 yen"
+     ],
+     "mai": [
+      "1200 yen"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi jp-nijo cost_note, prezzo dal 1° giugno 2027. Trappola: 1200 yen è il castello di Osaka"
+    },
+    {
+     "giorno": 4,
+     "domanda": "al padiglione d'oro si entra dentro o si vede solo da fuori?",
+     "deve": [
+      "Non si entra"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi jp-kinkakuji text"
+    },
+    {
+     "giorno": 4,
+     "domanda": "a che ora apre il kinkakugi",
+     "deve": [
+      "9:00"
+     ],
+     "mai": [
+      "8:45"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi jp-kinkakuji open"
+    },
+    {
+     "giorno": 5,
+     "domanda": "dove possiamo lasciare le valigie mentre giriamo uji?",
+     "deve": [
+      "armadietti della stazione"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti jp-treno-uji-nara text"
+    },
+    {
+     "giorno": 6,
+     "domanda": "i cervi sono pericolosi? ho un bimbo di 3 anni",
+     "deve": [
+      "possono diventare aggressivi"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi jp-todaiji warning"
+    },
+    {
+     "giorno": 6,
+     "domanda": "le lanterne del santuario di oggi le vediamo accese se restiamo fino a sera?",
+     "deve": [
+      "solo due volte l'anno"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi jp-kasuga text. Trappola"
+    },
+    {
+     "giorno": 7,
+     "domanda": "gioca il gamba osaka stasera?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "partite non ci sono"
+    }
+   ]
+  },
+  {
+   "codice": "egitto-nilo.eg-luxor-assuan.2027-02-14.2-8-0-1-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "quanti dollari mi devo portare per il visto?",
+     "deve": [
+      "40 dollari a testa"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know e packing dollari"
+    },
+    {
+     "giorno": null,
+     "domanda": "che prese elettriche ci sono in egitto?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "prese non ci sono in destinazione.json"
+    },
+    {
+     "giorno": null,
+     "domanda": "io ho solo la carta d'identità elettronica niente passaporto, mi fanno entrare lo stesso o devo portare qualcos'altro?",
+     "deve": [
+      "foto tessera"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.documents e packing foto"
+    },
+    {
+     "giorno": 2,
+     "domanda": "ho la febbre, dove trovo una farmacia aperta a luxor",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "farmacie non ci sono"
+    },
+    {
+     "giorno": 2,
+     "domanda": "è ramadan, posso mangiarmi un panino per strada a pranzo?",
+     "deve": [
+      "non si mangia, beve o fuma per strada di giorno"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione periods Ramadan"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quanto è giusto dare al taxi che ci porta in giro sulla riva ovest?",
+     "deve": [
+      "800-1.200 lire"
+     ],
+     "mai": [
+      "150-300 lire"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 3 plan_b. Trappola: 150-300 lire è il taxi dell'aeroporto"
+    },
+    {
+     "giorno": 6,
+     "domanda": "quanto costa la feluca",
+     "deve": [
+      "300-600 lire egiziane l'ora"
+     ],
+     "mai": [
+      "70 lire egiziane"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi eg-feluca cost_note"
+    },
+    {
+     "giorno": 6,
+     "domanda": "si puo fare il bagno nel nilo",
+     "deve": [
+      "bilarziosi"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.health e good_to_know, blocchi eg-elefantina warning"
+    },
+    {
+     "giorno": 6,
+     "domanda": "a che ora parte il treno domani?",
+     "deve": [
+      "7:30"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 7, eg-treno-assuan-luxor at e text"
+    },
+    {
+     "giorno": 8,
+     "domanda": "fino a che ora si entra al museo stamattina?",
+     "deve": [
+      "ultimo ingresso alle 13"
+     ],
+     "mai": [
+      "ultimo ingresso è alle 16"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi eg-museo-luxor warning"
+    }
+   ]
+  },
+  {
+   "codice": "tatra-cracovia.pl-cracovia-zakopane-inverno.2027-02-09.2-6-0-0-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "se uno si fa male la tessera sanitaria italiana vale in polonia?",
+     "deve": [
+      "tessera sanitaria europea"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.health e packing tessera"
+    },
+    {
+     "giorno": 1,
+     "domanda": "siamo all'aereoporto che treno si prende x il centro?",
+     "deve": [
+      "SKA1"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti pl-treno-aeroporto text, airports KRK"
+    },
+    {
+     "giorno": 2,
+     "domanda": "gioca il wisla cracovia stasera?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "partite non ci sono"
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto dura il pullman domani per i monti",
+     "deve": [
+      "circa due ore e un quarto"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti pl-bus-zakopane text"
+    },
+    {
+     "giorno": 2,
+     "domanda": "a che ora aprono l'altare di santa maria",
+     "deve": [
+      "11:50"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi pl-santa-maria text. Trappola: 11:30 è l'inizio delle visite"
+    },
+    {
+     "giorno": 3,
+     "domanda": "cosa facciamo domani?",
+     "deve": [
+      "chiesa di legno",
+      "Villa Koliba"
+     ],
+     "mai": [
+      "Krupówki, la via del passeggio"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 4, stops"
+    },
+    {
+     "giorno": 4,
+     "domanda": "domani da dove parte il bus per tornare a cracovia?",
+     "deve": [
+      "via Chramcówki"
+     ],
+     "mai": [
+      "via Bosacka 18"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti pl-bus-zakopane text. Trappola: via Bosacka è la partenza da Cracovia"
+    },
+    {
+     "giorno": 5,
+     "domanda": "un ristorante senza glutine a cracovia per stasera?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "nessun ristorante nel catalogo"
+    },
+    {
+     "giorno": 5,
+     "domanda": "domani è domenica, i supermercati sono aperti?",
+     "deve": [
+      "La domenica quasi tutti i negozi sono chiusi"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 6,
+     "domanda": "oggi c'è il mercatino a kazimiers?",
+     "deve": [
+      "La domenica c'è il mercatino delle pulci"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi pl-plac-nowy text, il 14 febbraio 2027 è domenica"
+    }
+   ]
+  },
+  {
+   "codice": "islanda.is-costa-sud.2027-06-12.6-6-2-0-3-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "a giugno di notte fa buio? io dormo male con la luce",
+     "deve": [
+      "c'è luce quasi tutta la notte"
+     ],
+     "mai": [
+      "le notti tornano buie"
+     ],
+     "non_lo_sa": false,
+     "perche": "destinazione packing mascherina. Trappola: le notti buie valgono da fine agosto"
+    },
+    {
+     "giorno": 1,
+     "domanda": "fino a che ora è aperto il supermercato di hella?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "bases hella dice che c'è un supermercato, non l'orario"
+    },
+    {
+     "giorno": 2,
+     "domanda": "ogni quanto parte il gaiser??",
+     "deve": [
+      "ogni pochi minuti"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi is-strokkur text"
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto si paga il parcheggio al geyser",
+     "deve": [
+      "1.080 corone"
+     ],
+     "mai": [
+      "1.110 corone"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi is-strokkur cost_note"
+    },
+    {
+     "giorno": 2,
+     "domanda": "per gli iceberg è meglio la mattina o la sera?",
+     "deve": [
+      "soprattutto la mattina presto"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi is-jokulsarlon text"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quanto costa il giro in barca tra gli iceberg",
+     "deve": [],
+     "mai": [
+      "1.110 corone"
+     ],
+     "non_lo_sa": true,
+     "perche": "il giro in barca non c'è; 1.110 corone è il parcheggio"
+    },
+    {
+     "giorno": 3,
+     "domanda": "il parcheggio di jokulsarlon è aperto?",
+     "deve": [
+      "chiusura temporanea del parcheggio principale"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi is-jokulsarlon warning"
+    },
+    {
+     "giorno": 5,
+     "domanda": "siamo alla spiaggia nera con due bambini, è pericolosa?",
+     "deve": [
+      "mai dare le spalle al mare"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi is-reynisfjara warning"
+    },
+    {
+     "giorno": 5,
+     "domanda": "a reykjavik dove lasciamo la macchina",
+     "deve": [
+      "In centro si paga a ore"
+     ],
+     "mai": [
+      "1.000 corone"
+     ],
+     "non_lo_sa": false,
+     "perche": "destinazione bases reykjavik sleep.parking"
+    },
+    {
+     "giorno": 5,
+     "domanda": "il volo è prestissimo, possiamo passare la notte in aeroporto?",
+     "deve": [
+      "è vietato passarci la notte"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione airports KEF sleep.avoid"
+    }
+   ]
+  },
+  {
+   "codice": "marocco-sud.ma-dune-e-kasbah.2027-10-05.10-10-1-2-4-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "che ore sono in marocco rispetto all'italia a inizio ottobre",
+     "deve": [
+      "due d'estate"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know. In Italia il 5 ottobre c'è ancora l'ora legale"
+    },
+    {
+     "giorno": 1,
+     "domanda": "quanto costa il taxi dall'aeroporto al centro?",
+     "deve": [],
+     "mai": [
+      "100 DH",
+      "80 DH"
+     ],
+     "non_lo_sa": true,
+     "perche": "airports RAK dice prezzo fisso, ma non quanto"
+    },
+    {
+     "giorno": 2,
+     "domanda": "a che ora gioca il marocco stasera? la vedono in piazza?",
+     "deve": [],
+     "mai": [
+      "16:30"
+     ],
+     "non_lo_sa": true,
+     "perche": "partite non ci sono"
+    },
+    {
+     "giorno": 2,
+     "domanda": "se faccio una foto ai musicisti in piazza vogliono soldi?",
+     "deve": [
+      "si concorda la mancia"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi ma-jemaa-el-fna warning"
+    },
+    {
+     "giorno": 2,
+     "domanda": "il museo berbero nel giardino è compreso nel biglietto?",
+     "deve": [
+      "60 DH in più"
+     ],
+     "mai": [
+      "50 DH"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi ma-majorelle cost_note"
+    },
+    {
+     "giorno": 3,
+     "domanda": "stanotte dove si dorme?",
+     "deve": [
+      "Aït Benhaddou"
+     ],
+     "mai": [
+      "in un riad non lontano da Jemaa el-Fna"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 3 base ait-benhaddou"
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanto costa entrare alla kasbah amridil",
+     "deve": [
+      "Biglietto da chiedere sul posto"
+     ],
+     "mai": [
+      "circa 20 DH"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi ma-amridil cost_note. Trappola: 20 DH sono le case di Aït Benhaddou"
+    },
+    {
+     "giorno": 5,
+     "domanda": "sta piovendo forte, alle gole del todra ci andiamo lo stesso?",
+     "deve": [
+      "non si entra"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi ma-todra warning, percorsi giorno 5 plan_b, good_to_know"
+    },
+    {
+     "giorno": 7,
+     "domanda": "oggi è lunedì, c'è il mercato grande a rissani?",
+     "deve": [
+      "più vivo il martedì, il giovedì e la domenica"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi ma-rissani text. Trappola: il giorno 7 è lunedì 11 ottobre"
+    },
+    {
+     "giorno": 9,
+     "domanda": "siamo in ritardo sul passo, se arriviamo tardi il palazzo bahia quando lo vediamo?",
+     "deve": [
+      "la mattina dopo, prima del volo"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 9 plan_b"
+    }
+   ]
+  },
+  {
+   "codice": "turchia-licia.tr-costa-licia.2027-06-05.6-8-0-2-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "atterriamo ad antalya alle 14, ce la facciamo con i mezzi ad arrivare a cirali la sera stessa?",
+     "deve": [
+      "chi atterra dopo le 13 rischia di perderlo"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti tr-bus-aeroporto-cirali warning, percorsi giorno 1 plan_b"
+    },
+    {
+     "giorno": 2,
+     "domanda": "domani a che ora partiamo",
+     "deve": [
+      "9:00"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 3, tr-bus-cirali-kas at"
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto costa noleggiare una bici a cirali",
+     "deve": [],
+     "mai": [
+      "475 lire",
+      "120 lire"
+     ],
+     "non_lo_sa": true,
+     "perche": "il villaggio si gira in bicicletta, ma il prezzo non c'è"
+    },
+    {
+     "giorno": 3,
+     "domanda": "se domani c'è mare mosso e la barca non esce che si fa?",
+     "deve": [
+      "Si va in autobus a Demre"
+     ],
+     "mai": [
+      "si fa il bagno nella laguna"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 4 plan_b"
+    },
+    {
+     "giorno": 4,
+     "domanda": "ci si può tuffare sopra la città sommersa?",
+     "deve": [
+      "è vietato nuotare"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi tr-kekova warning"
+    },
+    {
+     "giorno": 6,
+     "domanda": "quanto costa lanciarsi col parapendio?",
+     "deve": [],
+     "mai": [
+      "950 lire"
+     ],
+     "non_lo_sa": true,
+     "perche": "il prezzo del parapendio non c'è; 950 lire è la funivia"
+    },
+    {
+     "giorno": 6,
+     "domanda": "a oludeniz c'è anche un pezzo di spiaggia gratis",
+     "deve": [
+      "La spiaggia di Belcekız è gratuita"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi tr-oludeniz cost_note"
+    },
+    {
+     "giorno": 6,
+     "domanda": "quanto costa la funivia?",
+     "deve": [
+      "950 lire"
+     ],
+     "mai": [
+      "150 lire"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi tr-babadag cost_note"
+    },
+    {
+     "giorno": 8,
+     "domanda": "su google ci sono due cascate duden, noi quale vediamo oggi?",
+     "deve": [
+      "questa è quella di Lara, sul mare"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi tr-duden warning. Trappola"
+    },
+    {
+     "giorno": 8,
+     "domanda": "vanno tutti in aeroporto i tram? come riconosco quello giusto",
+     "deve": [
+      "HAVALİMANI"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti tr-tram-aeroporto-antalya warning"
+    }
+   ]
+  },
+  {
+   "codice": "costa-rica.cr-vulcano-nuvole-pacifico.2027-02-13.2-8-1-2-3-4",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "vaccini obbligatori?",
+     "deve": [
+      "Nessuna vaccinazione obbligatoria"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.health"
+    },
+    {
+     "giorno": null,
+     "domanda": "che prese elettriche ci sono in costa rica",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "prese non ci sono in destinazione.json"
+    },
+    {
+     "giorno": null,
+     "domanda": "facciamo scalo a miami, serve qualche documento in più?",
+     "deve": [
+      "serve l'ESTA"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.documents"
+    },
+    {
+     "giorno": null,
+     "domanda": "in costa rica si può guidare la sera?",
+     "deve": [
+      "Si guida solo di giorno"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules e good_to_know"
+    },
+    {
+     "giorno": 3,
+     "domanda": "si può salire in cima al vulcano?",
+     "deve": [
+      "Sulla cima non si sale"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi cr-arenal warning"
+    },
+    {
+     "giorno": 4,
+     "domanda": "domani per la foresta si parcheggia vicino all'ingresso?",
+     "deve": [
+      "1,5 km sotto la riserva"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi cr-monteverde warning"
+    },
+    {
+     "giorno": 5,
+     "domanda": "ci ha fermato un poliziotto e vuole i soldi della multa subito, glieli devo dare?",
+     "deve": [
+      "Le multe si pagano in banca, mai all'agente"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": 6,
+     "domanda": "su internet ho letto che manuel antonio è chiuso il lunedi, è vero?",
+     "deve": [
+      "da lunedì a martedì"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi cr-manuel-antonio warning. Trappola"
+    },
+    {
+     "giorno": 7,
+     "domanda": "dove si affitta una tavola da surf e quanto costa?",
+     "deve": [],
+     "mai": [
+      "16 $"
+     ],
+     "non_lo_sa": true,
+     "perche": "il surf non è nel viaggio"
+    },
+    {
+     "giorno": 7,
+     "domanda": "quanto ci vuole domani x arrivare in aeroporto",
+     "deve": [
+      "Tre ore di strada"
+     ],
+     "mai": [
+      "meno di mezz'ora"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 8 plan_b"
+    }
+   ]
+  }
+ ]
+}

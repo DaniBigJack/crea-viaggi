@@ -1,0 +1,1898 @@
+{
+ "leggimi": "Altre domande vere per migliorare «Chiedi al viaggio», tutte aperte. «deve»: pezzi copiati dal catalogo, tutti presenti nella risposta giusta. «anche»: altre righe giuste, una di queste può stare al posto di «deve». «mai»: se compare, la risposta è sbagliata o confonde. «non_lo_sa»: il viaggio non lo sa, e l'unica risposta giusta è dirlo. «giorno»: il giorno del viaggio in cui si chiede, null = prima di partire. Le ore sono senza lo zero davanti: «7:30» vale anche per «07:30».",
+ "viaggi": [
+  {
+   "codice": "azzorre.az-sao-miguel-cinque.2027-08-14.8-5-1-1-3-2",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "che ora fanno lì rispetto a noi",
+     "deve": [
+      "due ore prima che in Italia"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": null,
+     "domanda": "c'è da pagare il casello?",
+     "deve": [
+      "non ci sono pedaggi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": null,
+     "domanda": "ho preso la patente l'anno scorso, un bicchiere a cena me lo posso concedere o rischio?",
+     "deve": [
+      "0,2 per chi ha la patente da meno di tre anni"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules. Trappola: 0,5 vale per gli altri"
+    },
+    {
+     "giorno": null,
+     "domanda": "il kway lo lascio a casa? tanto è agosto",
+     "deve": [
+      "Può piovere in ogni mese"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione packing giacca"
+    },
+    {
+     "giorno": 1,
+     "domanda": "appena atterrati, un taxi fino in città quanto ci chiede",
+     "deve": [
+      "10-15 €"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione airports PDL to_town"
+    },
+    {
+     "giorno": 1,
+     "domanda": "è un'impresa parcheggiare in centro? dove mi conviene",
+     "deve": [
+      "i parcheggi vicino al lungomare"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione bases ponta-delgada sleep.parking"
+    },
+    {
+     "giorno": 2,
+     "domanda": "vorrei beccare i due laghi senza nuvole a che ora mi conviene muovermi",
+     "deve": [
+      "si parte presto"
+     ],
+     "anche": [
+      "i belvedere si fanno presto"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi az-sete-cidades warning"
+    },
+    {
+     "giorno": 2,
+     "domanda": "quell'hotel in rovina lassù si può esplorare?",
+     "deve": [
+      "entrarci è vietato"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi az-sete-cidades warning"
+    },
+    {
+     "giorno": 2,
+     "domanda": "benzina: la trovo su per i crateri o ci penso prima",
+     "deve": [
+      "si fa il pieno prima"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": 2,
+     "domanda": "uno sportello per prelevare vicino al lago c'è?",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "bancomat non ci sono"
+    },
+    {
+     "giorno": 3,
+     "domanda": "costume bianco ok?",
+     "deve": [
+      "macchia di ruggine"
+     ],
+     "anche": [
+      "macchia i tessuti chiari",
+      "Costume scuro"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi az-terra-nostra warning, destinazione good_to_know"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quanto si può stare a mollo nella vascona gialla",
+     "deve": [
+      "al massimo mezz'ora"
+     ],
+     "anche": [],
+     "mai": [
+      "a turni di 90 minuti"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi az-terra-nostra warning. Trappola: 90 minuti è Caldeira Velha"
+    },
+    {
+     "giorno": 3,
+     "domanda": "c'è una puzza di uova marce tremenda qui in paese, è normale??",
+     "deve": [
+      "L'odore di zolfo"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi az-furnas-caldeiras text"
+    },
+    {
+     "giorno": 3,
+     "domanda": "per il bagno nel bosco di domani devo sbrigare qualcosa entro stasera? tipo i biglietti",
+     "deve": [
+      "la vendita chiude a mezzanotte del giorno prima"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi az-caldeira-velha warning"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quanto viene uscire in barca a cercare le balene",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "10-15 €"
+     ],
+     "non_lo_sa": true,
+     "perche": "in questo viaggio le balene non ci sono, e nemmeno il prezzo"
+    },
+    {
+     "giorno": 3,
+     "domanda": "stasera ho voglia di cozido, chi lo fa bene?",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "le pannocchie di mais"
+     ],
+     "non_lo_sa": true,
+     "perche": "nessun ristorante nel catalogo"
+    },
+    {
+     "giorno": 4,
+     "domanda": "al lago del fuoco ci arriviamo con la nostra auto oppure ad agosto bloccano la strada",
+     "deve": [
+      "si saliva con la navetta"
+     ],
+     "anche": [
+      "si sale solo con la navetta",
+      "si sale con la navetta"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know mesi 8-9"
+    },
+    {
+     "giorno": 4,
+     "domanda": "a caldeira velia pago pure se guardo e basta senza mettermi in acqua?",
+     "deve": [
+      "3 € solo per la visita"
+     ],
+     "anche": [],
+     "mai": [
+      "17 €"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi az-caldeira-velha cost_note"
+    },
+    {
+     "giorno": 4,
+     "domanda": "ma il tè ce lo fanno provare? e in mezzo alle piante ci si può camminare",
+     "deve": [
+      "si assaggia il tè e si cammina tra i filari"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi az-gorreana text"
+    },
+    {
+     "giorno": 4,
+     "domanda": "mi ricordi l'orario del nostro aereo",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "l'ora del volo non c'è nel catalogo"
+    }
+   ]
+  },
+  {
+   "codice": "nuova-zelanda-sud.nz-stelle-e-pinguini.2027-07-03.7-10-1-0-3-2",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "il mio passaporto scade a settembre mi fanno entrare lo stesso?",
+     "deve": [
+      "almeno 3 mesi oltre la data prevista di uscita"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.documents"
+    },
+    {
+     "giorno": null,
+     "domanda": "quel permesso online per entrare quanto costa e con quanto anticipo lo faccio",
+     "deve": [
+      "almeno 72 ore prima",
+      "da 17 NZ$"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.visa, NZeTA"
+    },
+    {
+     "giorno": null,
+     "domanda": "in valigia roba da mare o maglioni?",
+     "deve": [
+      "giugno, luglio e agosto inverno"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": null,
+     "domanda": "i miei scarponcini sono pieni di fango dell'ultima gita, posso metterli in valigia così?",
+     "deve": [
+      "si puliscono bene prima di partire e si dichiarano"
+     ],
+     "anche": [
+      "la terra sotto le suole non passa"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 1,
+     "domanda": "guidano al contrario vero",
+     "deve": [
+      "Si guida a sinistra"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": 2,
+     "domanda": "siamo rintronati dal fuso c'è qualcosa di tranquillo da fare oggi?",
+     "deve": [
+      "giardino botanico"
+     ],
+     "anche": [
+      "Arts Centre"
+     ],
+     "mai": [
+      "83 km"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 2, blocchi nz-christchurch"
+    },
+    {
+     "giorno": 3,
+     "domanda": "i pinguini verso che ora si fanno vivi stasera",
+     "deve": [
+      "da aprile a settembre tra le 17 e le 18:30"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi nz-oamaru warning. Trappola: tra le 19 e le 21 vale da ottobre a marzo"
+    },
+    {
+     "giorno": 3,
+     "domanda": "flash coi pinguini",
+     "deve": [
+      "Niente foto né luci sui pinguini"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi nz-oamaru warning"
+    },
+    {
+     "giorno": 4,
+     "domanda": "i bambini vogliono salire in piedi sulle palle di pietra, glielo lasciamo fare?",
+     "deve": [
+      "Non ci si arrampica sui massi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi nz-moeraki warning"
+    },
+    {
+     "giorno": 4,
+     "domanda": "domani per andare dagli albatri quanta strada c'è da dunedin",
+     "deve": [
+      "50 minuti di strada stretta"
+     ],
+     "anche": [],
+     "mai": [
+      "circa un'ora e mezza da Christchurch"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi nz-albatros warning"
+    },
+    {
+     "giorno": 4,
+     "domanda": "a dunedin dove servono un espresso come si deve",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "Il centro è raccolto"
+     ],
+     "non_lo_sa": true,
+     "perche": "nessun bar nel catalogo"
+    },
+    {
+     "giorno": 5,
+     "domanda": "albatros prezzo adulto",
+     "deve": [
+      "71,55 NZ$"
+     ],
+     "anche": [],
+     "mai": [
+      "139 NZ$"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi nz-albatros cost_note"
+    },
+    {
+     "giorno": 5,
+     "domanda": "se domani troviamo neve per strada che facciamo, torniamo indietro?",
+     "deve": [
+      "si resta sulla costa, a Oamaru"
+     ],
+     "anche": [
+      "si chiedono le catene al noleggio"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 6 plan_b"
+    },
+    {
+     "giorno": 6,
+     "domanda": "una lavatrice a gettoni a tekapo?",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "Il paese è raccolto"
+     ],
+     "non_lo_sa": true,
+     "perche": "lavanderie non ci sono"
+    },
+    {
+     "giorno": 7,
+     "domanda": "sul programma c'è scritto le stelle alle dieci di sera ma qui alle sei è già notte, è giusto?",
+     "deve": [
+      "d'inverno molto prima delle 22:00"
+     ],
+     "anche": [
+      "d'inverno è presto"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi nz-stelle warning. Trappola: a luglio le 22:00 non valgono"
+    },
+    {
+     "giorno": 7,
+     "domanda": "un selfie dentro la chiesetta?",
+     "deve": [
+      "Dentro la chiesa non si fotografa"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi nz-tekapo warning"
+    },
+    {
+     "giorno": 7,
+     "domanda": "si trova ancora un posto per la partita degli all blacks sabato",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "partite e biglietti non ci sono"
+    },
+    {
+     "giorno": 8,
+     "domanda": "se ci succede un incidente faccio il 112 come da noi?",
+     "deve": [
+      "111"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione emergency. Trappola: il 112 non è il numero di qui"
+    },
+    {
+     "giorno": 9,
+     "domanda": "siamo distrutti... akaroa la possiamo saltare e fare altro in città",
+     "deve": [
+      "restate a Christchurch"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi nz-akaroa alternative"
+    },
+    {
+     "giorno": 9,
+     "domanda": "quanti chili può pesare la valigia al ritorno?",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "le regole del volo non ci sono"
+    }
+   ]
+  },
+  {
+   "codice": "croazia.hr-laghi-canyon.2027-07-08.7-8-1-2-3-4",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "in autostrada a quanto posso tirare",
+     "deve": [
+      "130 in autostrada"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": null,
+     "domanda": "guida mio figlio che ha 22 anni, una birretta a pranzo può berla?",
+     "deve": [
+      "zero per chi ha meno di 24 anni"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules. Trappola: 0,5 vale per gli altri"
+    },
+    {
+     "giorno": 1,
+     "domanda": "domattina levataccia? a che ora siamo ai laghi",
+     "deve": [
+      "7:30"
+     ],
+     "anche": [],
+     "mai": [
+      "8:30"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 2, hr-plitvice at"
+    },
+    {
+     "giorno": 1,
+     "domanda": "l'acqua del lavandino va bene per riempire le borracce",
+     "deve": [
+      "L'acqua del rubinetto è potabile"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.health"
+    },
+    {
+     "giorno": 2,
+     "domanda": "tuffo nei laghi?",
+     "deve": [
+      "Nei laghi è vietato fare il bagno"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi hr-plitvice warning"
+    },
+    {
+     "giorno": 2,
+     "domanda": "nel biglietto ci sta pure il trenino o è un extra",
+     "deve": [
+      "Battello e trenino compresi"
+     ],
+     "anche": [
+      "con battello e trenino"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi hr-plitvice cost_note"
+    },
+    {
+     "giorno": 2,
+     "domanda": "diluvia e c'è una fila assurda, come accorciamo?",
+     "deve": [
+      "si fa solo il giro dei laghi inferiori"
+     ],
+     "anche": [
+      "Il giro breve del parco"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 2 plan_b"
+    },
+    {
+     "giorno": 2,
+     "domanda": "una trattoria a skradin che non ci spenni",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "nessun ristorante nel catalogo"
+    },
+    {
+     "giorno": 3,
+     "domanda": "almeno alla cherca ci si può buttare in acqua? una volta si faceva",
+     "deve": [
+      "qui è vietato fare il bagno"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi hr-krka warning. Trappola: fino al 2020 si poteva"
+    },
+    {
+     "giorno": 3,
+     "domanda": "l'isola coi frati quanto tempo ci porta via e quanto si spende",
+     "deve": [
+      "Due ore di battello",
+      "15 €"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi hr-visovac text e cost_note"
+    },
+    {
+     "giorno": 3,
+     "domanda": "domani è domenica e abbiamo il frigo vuoto, facciamo la spesa oggi o si trova aperto anche domani",
+     "deve": [
+      "La domenica molti negozi sono chiusi"
+     ],
+     "anche": [
+      "Si compra da mangiare il sabato"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 3,
+     "domanda": "da qui un traghetto per hvar quanto costa",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "15 €"
+     ],
+     "non_lo_sa": true,
+     "perche": "Hvar non c'è; 15 € è il battello per Visovac"
+    },
+    {
+     "giorno": 4,
+     "domanda": "in grotta fa freddo? mi porto una felpa",
+     "deve": [
+      "15 °C tutto l'anno"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi hr-vranjaca text"
+    },
+    {
+     "giorno": 4,
+     "domanda": "alla grotta passo il bancomat o devo avere banconote",
+     "deve": [
+      "solo contanti"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi hr-vranjaca cost_note, destinazione packing contanti"
+    },
+    {
+     "giorno": 5,
+     "domanda": "scendere in kaiak quanto ci costa",
+     "deve": [
+      "Prezzo da chiedere a un operatore locale"
+     ],
+     "anche": [],
+     "mai": [
+      "7 € per adulto"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi hr-zrmanja cost_note"
+    },
+    {
+     "giorno": 5,
+     "domanda": "mia moglie il kayak non lo vuole nemmeno vedere, lei nel frattempo?",
+     "deve": [
+      "una passeggiata lungo il fiume"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi hr-zrmanja alternative"
+    },
+    {
+     "giorno": 5,
+     "domanda": "la strada per la gola del diavolo di domani l'hanno riaperta poi?",
+     "deve": [
+      "si controlla su zelenivir.com.hr"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi hr-zeleni-vir warning. Trappola: si sa solo che a giugno 2026 era chiusa"
+    },
+    {
+     "giorno": 6,
+     "domanda": "al lago di lokve li noleggiano gli ombrelloni?",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "bases lokve nomina il lago, niente sulla spiaggia"
+    },
+    {
+     "giorno": 7,
+     "domanda": "zagabria di sera è tranquilla o devo stare attenta",
+     "deve": [
+      "Zagabria è molto sicura"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione bases zagabria sleep.why"
+    },
+    {
+     "giorno": 7,
+     "domanda": "suonano da qualche parte stasera in città alta?",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "eventi della sera non ci sono"
+    }
+   ]
+  },
+  {
+   "codice": "messico-yucatan.mx-valladolid-e-cenote.2027-01-19.1-6-1-2-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "il caricabatterie italiano entra nel muro o mi serve qualcosa",
+     "deve": [
+      "Prese di tipo A e B"
+     ],
+     "anche": [
+      "prese americane"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione packing adattatore"
+    },
+    {
+     "giorno": null,
+     "domanda": "topes?",
+     "deve": [
+      "dossi alti"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": 1,
+     "domanda": "se atterriamo che è già buio la macchina la prendiamo lo stesso?",
+     "deve": [
+      "l'auto si ritira la mattina dopo"
+     ],
+     "anche": [
+      "si va in taxi"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 1 plan_b"
+    },
+    {
+     "giorno": 2,
+     "domanda": "il telefono segna un'ora in meno di stamattina, è impazzito?",
+     "deve": [
+      "l'orologio torna indietro di un'ora"
+     ],
+     "anche": [
+      "Ci sono due orari"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 2 plan_b"
+    },
+    {
+     "giorno": 2,
+     "domanda": "domani a cicen itza quanto sganciamo a testa in tutto",
+     "deve": [
+      "105 pesos",
+      "592"
+     ],
+     "anche": [],
+     "mai": [
+      "210 pesos"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi mx-chichen-itza cost_note, due biglietti"
+    },
+    {
+     "giorno": 2,
+     "domanda": "al ragazzo che mi fa il pieno do qualcosa?",
+     "deve": [
+      "una piccola mancia"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": 2,
+     "domanda": "password del wifi",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "l'albergo non è nel viaggio"
+    },
+    {
+     "giorno": 3,
+     "domanda": "sulla piramide grande ci fanno salire?",
+     "deve": [
+      "non si sale sulle piramidi"
+     ],
+     "anche": [],
+     "mai": [
+      "Qui si può ancora salire fino in cima"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi mx-chichen-itza warning. Trappola: si sale a Ek Balam, non qui"
+    },
+    {
+     "giorno": 3,
+     "domanda": "prima del tuffo mi spalmo la protezione 50, va bene no?",
+     "deve": [
+      "non si usa la crema solare"
+     ],
+     "anche": [
+      "la crema solare non si usa"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 3,
+     "domanda": "io nuoto così così, nella pozza in centro si tocca?",
+     "deve": [
+      "L'acqua è profonda"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi mx-zaci warning"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quanto si paga per lasciare l'auto a chichen itza",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "100 pesos per auto"
+     ],
+     "non_lo_sa": true,
+     "perche": "il parcheggio di Chichén Itzá non c'è. Trappola: 100 pesos è quello di Ek Balam"
+    },
+    {
+     "giorno": 4,
+     "domanda": "i fenicotteri li vediamo di sicuro o è un terno al lotto",
+     "deve": [
+      "con un po' di fortuna"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi mx-rio-lagartos text"
+    },
+    {
+     "giorno": 4,
+     "domanda": "tira un vento pazzesco, le barche oggi vanno?",
+     "deve": [
+      "le barche non escono"
+     ],
+     "anche": [
+      "può fermare barche e traghetti"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 4 plan_b"
+    },
+    {
+     "giorno": 4,
+     "domanda": "ma i coccodrilli ci sono sul serio? e un bagnetto si riesce a farlo lo stesso",
+     "deve": [
+      "ci si bagna solo dove dice il barcaiolo"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi mx-rio-lagartos warning"
+    },
+    {
+     "giorno": 4,
+     "domanda": "i tacos più buoni di valladolid?",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "la sera si gira a piedi"
+     ],
+     "non_lo_sa": true,
+     "perche": "nessun ristorante nel catalogo"
+    },
+    {
+     "giorno": 5,
+     "domanda": "entro quando ce ne dobbiamo andare dalle rovine per non trovarci in strada di notte",
+     "deve": [
+      "entro le 11"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 5 plan_b"
+    },
+    {
+     "giorno": 5,
+     "domanda": "ho paura dell'altezza, l'acropoli la salgo o ti aspetto giù?",
+     "deve": [
+      "chi soffre di vertigini resta in basso"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi mx-ek-balam warning"
+    },
+    {
+     "giorno": 5,
+     "domanda": "ci ha fermati uno in divisa, dice che gli dobbiamo lasciare i passaporti che facciamo",
+     "deve": [
+      "non si consegnano denaro né passaporto"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": 5,
+     "domanda": "fare immersioni a puerto morelos quanto viene",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "60 pesos"
+     ],
+     "non_lo_sa": true,
+     "perche": "immersioni non ci sono; 60 pesos è il cenote Zací"
+    },
+    {
+     "giorno": 6,
+     "domanda": "quanto prima in aeroporto",
+     "deve": [
+      "Tre ore prima del volo"
+     ],
+     "anche": [],
+     "mai": [
+      "45-65 minuti"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 6 plan_b"
+    }
+   ]
+  },
+  {
+   "codice": "norvegia-nord.no-tromso-aurora.2027-01-10.1-5-2-0-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "ma il sole a gennaio spunta o ciao",
+     "deve": [
+      "il sole resta sotto l'orizzonte"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know mesi 11-1"
+    },
+    {
+     "giorno": null,
+     "domanda": "andare a caccia delle luci del nord con la guida quanti soldi sono",
+     "deve": [
+      "2.450 NOK"
+     ],
+     "anche": [
+      "circa 230 euro a persona"
+     ],
+     "mai": [
+      "645 NOK"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi no-aurora cost_note"
+    },
+    {
+     "giorno": null,
+     "domanda": "bastano le scarpe da ginnastica per girare in città o finisco col sedere per terra",
+     "deve": [
+      "marciapiedi sono spesso ghiacciati"
+     ],
+     "anche": [
+      "per i marciapiedi ghiacciati",
+      "Scarponi caldi e impermeabili"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know, blocchi no-storgata warning"
+    },
+    {
+     "giorno": null,
+     "domanda": "ma è vero che una birra costa una fucilata? tipo quanto",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "50 NOK"
+     ],
+     "non_lo_sa": true,
+     "perche": "prezzi di bar non ci sono"
+    },
+    {
+     "giorno": 1,
+     "domanda": "sul bus posso pagare con le monete",
+     "deve": [
+      "non prendono contanti"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti no-aeroporto-tromso warning, destinazione packing carta"
+    },
+    {
+     "giorno": 1,
+     "domanda": "c'è una navetta dall'aeroporto? quanto viene",
+     "deve": [
+      "Flybussen",
+      "125 NOK"
+     ],
+     "anche": [],
+     "mai": [
+      "45 km"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti no-aeroporto-tromso"
+    },
+    {
+     "giorno": 1,
+     "domanda": "abbiamo il frigo vuoto, il supermercato quando chiude?",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "dalle 10 alle 18"
+     ],
+     "non_lo_sa": true,
+     "perche": "orari dei supermercati non ci sono; 10-18 è il museo polare"
+    },
+    {
+     "giorno": 2,
+     "domanda": "con quello che costa almeno me la garantiscono l'aurora?",
+     "deve": [
+      "non è mai garantita"
+     ],
+     "anche": [
+      "Vederla non è mai sicuro",
+      "può anche non arrivare"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi no-aurora warning"
+    },
+    {
+     "giorno": 2,
+     "domanda": "cielo tutto coperto, l'uscita di stasera come la mettiamo",
+     "deve": [
+      "si chiede alla guida di spostare l'uscita"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 2 plan_b"
+    },
+    {
+     "giorno": 2,
+     "domanda": "il museo dei cacciatori lo reggerebbe una bimba di cinque anni",
+     "deve": [
+      "possono fare impressione ai bambini piccoli"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi no-museo-polare warning"
+    },
+    {
+     "giorno": 3,
+     "domanda": "e se volessimo guardarcela per conto nostro senza spendere niente?",
+     "deve": [
+      "guardare gratis da un punto più buio della città"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi no-aurora alternative"
+    },
+    {
+     "giorno": 3,
+     "domanda": "la navettina per la funivia da dove passa",
+     "deve": [
+      "Scandic Ishavshotel"
+     ],
+     "anche": [],
+     "mai": [
+      "dalla fermata oltre il parcheggio"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi no-funivia-tromso text. Trappola: la fermata oltre il parcheggio è in aeroporto"
+    },
+    {
+     "giorno": 3,
+     "domanda": "mia nonna è in carrozzina, su in cima riesce a venire?",
+     "deve": [
+      "non si può salire con sedia a rotelle"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi no-funivia-tromso warning"
+    },
+    {
+     "giorno": 3,
+     "domanda": "fin dove arriva la funicolare",
+     "deve": [
+      "421 metri"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi no-funivia-tromso text"
+    },
+    {
+     "giorno": 3,
+     "domanda": "ho due figli di 9 e 11 anni in cattedrale pagano anche loro",
+     "deve": [
+      "gratis sotto i 12 anni"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi no-cattedrale-artica cost_note"
+    },
+    {
+     "giorno": 3,
+     "domanda": "chi cucina la renna da queste parti",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "nessun ristorante nel catalogo"
+    },
+    {
+     "giorno": 4,
+     "domanda": "nevica di brutto oggi si sta al chiuso?",
+     "deve": [
+      "perfetto con il brutto tempo"
+     ],
+     "anche": [
+      "È al caldo"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi no-polaria text"
+    },
+    {
+     "giorno": 4,
+     "domanda": "biglietto polaria",
+     "deve": [
+      "Prezzo da controllare"
+     ],
+     "anche": [],
+     "mai": [
+      "130 NOK"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi no-polaria cost_note. Trappola: 130 NOK è il museo polare"
+    },
+    {
+     "giorno": 4,
+     "domanda": "un giro in slitta coi cani, prezzo?",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "2.450 NOK"
+     ],
+     "non_lo_sa": true,
+     "perche": "slitte e husky non ci sono"
+    },
+    {
+     "giorno": 5,
+     "domanda": "la chiesa tutta di legno oggi la vediamo pure dentro?",
+     "deve": [
+      "solo martedì e venerdì"
+     ],
+     "anche": [],
+     "mai": [
+      "parete intera è una vetrata"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi no-storgata warning. Trappola: il 14 gennaio 2027 è giovedì"
+    }
+   ]
+  },
+  {
+   "codice": "nepal.np-valle-a-piedi.2027-11-03.11-8-0-1-3-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "stiamo via una settimana, il visto quanto ci costa",
+     "deve": [
+      "30 dollari per 15 giorni"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.visa e good_to_know"
+    },
+    {
+     "giorno": 1,
+     "domanda": "appena fuori ci saltano addosso in dieci per portarci in taxi, noi da chi andiamo?",
+     "deve": [
+      "banco dei taxi prepagati"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti np-taxi-patan text, airports KTM"
+    },
+    {
+     "giorno": 1,
+     "domanda": "scheda del telefono: quanto si spende?",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "900 rupie"
+     ],
+     "non_lo_sa": true,
+     "perche": "packing dice che serve una foto per la scheda, il prezzo non c'è"
+    },
+    {
+     "giorno": 2,
+     "domanda": "cintura di cuoio al tempio d'oro è un problema?",
+     "deve": [
+      "anche la cintura, non entrano"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi np-tempio-oro warning"
+    },
+    {
+     "giorno": 2,
+     "domanda": "da che parte si gira intorno al cupolone",
+     "deve": [
+      "in senso orario"
+     ],
+     "anche": [
+      "tenendo la cupola a destra"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi np-boudha text, destinazione good_to_know"
+    },
+    {
+     "giorno": 2,
+     "domanda": "il conto del ristorante è più alto di quello che c'era sul menu, ci hanno fregati?",
+     "deve": [
+      "10% di servizio"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 2,
+     "domanda": "mi si è rotto un dente, conosci un dentista a patan",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "dentisti non ci sono"
+    },
+    {
+     "giorno": 3,
+     "domanda": "ogni quanto passa la corriera",
+     "deve": [
+      "circa ogni quarto d'ora"
+     ],
+     "anche": [],
+     "mai": [
+      "circa ogni ora"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti np-bus-dhulikhel text. Trappola: ogni ora è il bus per Nagarkot"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quei mille gradini quanto fiato ci vuole? cioè in quanto si arriva su",
+     "deve": [
+      "Circa 45 minuti di salita"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi np-kali warning"
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanti chilometri ci tocca fare a piedi oggi",
+     "deve": [
+      "9 chilometri"
+     ],
+     "anche": [],
+     "mai": [
+      "Sei chilometri"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi np-namobuddha-panauti warning"
+    },
+    {
+     "giorno": 4,
+     "domanda": "domani per nagarcot c'è un pullman diretto",
+     "deve": [
+      "Non c'è un bus diretto"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti np-taxi-nagarkot text"
+    },
+    {
+     "giorno": 5,
+     "domanda": "stasera l'himalaya la vediamo di sicuro sì?",
+     "deve": [
+      "Non è una promessa"
+     ],
+     "anche": [
+      "Le montagne non si vedono sempre"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi np-nagarkot text"
+    },
+    {
+     "giorno": 5,
+     "domanda": "alla fermata uno vuole 340 rupie a testa di tassa turistica, è una fregatura?",
+     "deve": [
+      "non ufficiale"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi np-nagarkot cost_note"
+    },
+    {
+     "giorno": 5,
+     "domanda": "un giro in elicottero sull'everest quanto costa",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "da 40 a 100 dollari"
+     ],
+     "non_lo_sa": true,
+     "perche": "elicotteri non ci sono; 40-100 dollari è l'auto con autista"
+    },
+    {
+     "giorno": 6,
+     "domanda": "i borsoni ce li dobbiamo caricare in spalla fino a bhaktapur??",
+     "deve": [
+      "porta le valigie all'albergo di Bhaktapur"
+     ],
+     "anche": [
+      "le valigie viaggiano in taxi"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti np-taxi-changu text"
+    },
+    {
+     "giorno": 6,
+     "domanda": "noi non siamo induisti, nel tempio di oggi ci lasciano entrare",
+     "deve": [
+      "Nel tempio entrano solo gli induisti"
+     ],
+     "anche": [
+      "In alcuni templi entrano solo gli induisti"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi np-changu warning"
+    },
+    {
+     "giorno": 6,
+     "domanda": "quanto si paga per entrare a bactapur",
+     "deve": [
+      "1.800 rupie"
+     ],
+     "anche": [],
+     "mai": [
+      "1.000 rupie: piazza e museo"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi np-durbar-bhaktapur cost_note. Trappola: 1.000 rupie è Patan"
+    },
+    {
+     "giorno": 7,
+     "domanda": "riusciamo a infilarci il museo del palazzo oggi?",
+     "deve": [
+      "chiuso il martedì"
+     ],
+     "anche": [
+      "Di martedì il museo è chiuso"
+     ],
+     "mai": [
+      "dalle 10:30 alle 17:30"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi np-durbar-bhaktapur cost_note. Trappola: il 9 novembre 2027 è martedì; 10:30-17:30 è il museo di Patan"
+    },
+    {
+     "giorno": 7,
+     "domanda": "dicono che domani c'è sciopero e noi abbiamo il volo, come ne usciamo",
+     "deve": [
+      "si parte prima dell'alba"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 8 plan_b"
+    },
+    {
+     "giorno": 7,
+     "domanda": "dei momo vegetariani dove li trovo",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "i caffè intorno a Taumadhi"
+     ],
+     "non_lo_sa": true,
+     "perche": "nessun ristorante nel catalogo"
+    }
+   ]
+  },
+  {
+   "codice": "sri-lanka.lk-treno-e-leopardi.2027-02-14.2-7-0-2-3-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "per il permesso d'ingresso un sito mi chiede 50 euro, è normale?",
+     "deve": [
+      "I siti che chiedono soldi non sono quello ufficiale"
+     ],
+     "anche": [
+      "Per gli italiani è gratis",
+      "per gli italiani è gratis"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": null,
+     "domanda": "ma guidiamo noi?",
+     "deve": [
+      "non si guida"
+     ],
+     "anche": [
+      "senza guidare"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.documents"
+    },
+    {
+     "giorno": null,
+     "domanda": "i bambini sognano di salire in groppa a un elefante, si può organizzare",
+     "deve": [
+      "Non proponiamo passeggiate sugli elefanti"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": null,
+     "domanda": "volendo allungare fino a kandy in treno ci si va?",
+     "deve": [
+      "a Kandy non arrivano treni"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 1,
+     "domanda": "un taxi fino a colombo quanto mi spara",
+     "deve": [
+      "8.100"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti lk-taxi-aeroporto-colombo cost_note, airports CMB. Trappola: 3.800 è Negombo"
+    },
+    {
+     "giorno": 1,
+     "domanda": "se facciamo tardi la reception ci aspetta sveglia?",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "l'albergo non è nel viaggio"
+    },
+    {
+     "giorno": 2,
+     "domanda": "nel tempio mi levo le scarpe?",
+     "deve": [
+      "si entra scalzi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi lk-gangaramaya warning, destinazione good_to_know"
+    },
+    {
+     "giorno": 2,
+     "domanda": "domani il treno quando ce l'abbiamo e da che lato mi metto per vedere il mare",
+     "deve": [
+      "8:35",
+      "ci si siede a destra"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 3 e collegamenti lk-treno-colombo-galle text"
+    },
+    {
+     "giorno": 2,
+     "domanda": "un negozio serio dove prendere il tè da portare ai miei",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "negozi di tè non ci sono"
+    },
+    {
+     "giorno": 3,
+     "domanda": "treno perso!! il prossimo?",
+     "deve": [
+      "10:30"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 3 plan_b. Trappola: 10:35 è il treno da Galle"
+    },
+    {
+     "giorno": 3,
+     "domanda": "in seconda il posto è assegnato o chi prima arriva si siede",
+     "deve": [
+      "senza posto riservato"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti lk-treno-colombo-galle text"
+    },
+    {
+     "giorno": 3,
+     "domanda": "un tizio sui bastioni dice che senza di lui non possiamo fare il giro e vuole soldi",
+     "deve": [
+      "non è ufficiale"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi lk-galle-mura warning"
+    },
+    {
+     "giorno": 3,
+     "domanda": "un massaggio di quelli ayurvedici quanto me lo fanno pagare a galle",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "500 rupie"
+     ],
+     "non_lo_sa": true,
+     "perche": "massaggi non ci sono; 500 rupie è il treno"
+    },
+    {
+     "giorno": 4,
+     "domanda": "con l'autista oggi quanta strada ci facciamo",
+     "deve": [
+      "circa due ore e mezza"
+     ],
+     "anche": [],
+     "mai": [
+      "Un'ora e mezza verso est"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti lk-auto-galle-udawalawe text"
+    },
+    {
+     "giorno": 4,
+     "domanda": "posso allungare una banana all'elefante?",
+     "deve": [
+      "Non si dà da mangiare agli elefanti"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi lk-udawalawe warning"
+    },
+    {
+     "giorno": 4,
+     "domanda": "come si chiama il nostro autista?",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "nomi degli autisti non ci sono"
+    },
+    {
+     "giorno": 5,
+     "domanda": "leopardo garantito?",
+     "deve": [
+      "Vederne uno non è mai sicuro"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi lk-yala text"
+    },
+    {
+     "giorno": 5,
+     "domanda": "mi è salita la febbre, prendo un'aspirina e passa",
+     "deve": [
+      "niente aspirina"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.health"
+    },
+    {
+     "giorno": 6,
+     "domanda": "domani sera l'ultima birretta sulla spiaggia ce la facciamo?",
+     "deve": [
+      "alcolici"
+     ],
+     "anche": [],
+     "mai": [
+      "Al tramonto arrivano famiglie"
+     ],
+     "non_lo_sa": false,
+     "perche": "destinazione periods Poya del 20 febbraio 2027. Trappola: niente alcolici in vendita il giorno 7"
+    },
+    {
+     "giorno": 7,
+     "domanda": "mia figlia è in pantaloncini, in moschea la fanno passare",
+     "deve": [
+      "Gambe, braccia"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi lk-moschea-rossa warning"
+    }
+   ]
+  },
+  {
+   "codice": "baltici.bal-riga-tallinn.2027-06-06.6-7-1-1-1-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "passando da un paese all'altro bisogna cambiare i soldi?",
+     "deve": [
+      "si paga in euro"
+     ],
+     "anche": [
+      "una moneta sola"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 1,
+     "domanda": "che autobus prendo per il centro e il biglietto dove mi conviene farlo",
+     "deve": [
+      "autobus 22",
+      "1,50 euro comprato prima"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti lv-bus-aeroporto, airports RIX"
+    },
+    {
+     "giorno": 1,
+     "domanda": "il volo è in ritardo sbarchiamo all'una di notte, restiamo a piedi?",
+     "deve": [
+      "N22"
+     ],
+     "anche": [],
+     "mai": [
+      "88N"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti lv-bus-aeroporto warning. Trappola: 88N è Vilnius"
+    },
+    {
+     "giorno": 2,
+     "domanda": "entrare in duomo si paga?",
+     "deve": [
+      "5 euro, 3 dagli 11 ai 18 anni"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi lv-duomo cost_note"
+    },
+    {
+     "giorno": 2,
+     "domanda": "lattina di birra su una panchina al parco: si può?",
+     "deve": [
+      "non si beve alcol per strada e nei parchi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 2,
+     "domanda": "stasera c'è l'organo in duomo, quanto costa sentirlo?",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "5 euro, 3 dagli 11 ai 18 anni"
+     ],
+     "non_lo_sa": true,
+     "perche": "il prezzo dei concerti non c'è. Trappola: 5 euro è la visita"
+    },
+    {
+     "giorno": 3,
+     "domanda": "a che stazione smontiamo per la spiaggia",
+     "deve": [
+      "si scende a Majori"
+     ],
+     "anche": [
+      "Dalla stazione di Majori"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti lv-treno-jurmala text"
+    },
+    {
+     "giorno": 3,
+     "domanda": "i piccoli possono sguazzare o è subito profondo",
+     "deve": [
+      "L'acqua è bassa"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi lv-jurmala text"
+    },
+    {
+     "giorno": 3,
+     "domanda": "domani ci tocca puntare la sveglia presto?",
+     "deve": [
+      "7:45"
+     ],
+     "anche": [],
+     "mai": [
+      "11:01"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 4, lv-treno-riga-tartu at"
+    },
+    {
+     "giorno": 4,
+     "domanda": "abbiamo dormito troppo il treno è andato ce n'è un altro oggi",
+     "deve": [
+      "11:45"
+     ],
+     "anche": [],
+     "mai": [
+      "14:07"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 4 plan_b. Trappola: 14:07 è un treno da Tartu"
+    },
+    {
+     "giorno": 4,
+     "domanda": "chi sono quei due che si sbaciucchiano sotto l'ombrello in piazza?",
+     "deve": [
+      "fontana degli Studenti"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi ee-tartu-piazza text"
+    },
+    {
+     "giorno": 4,
+     "domanda": "il treno di domani esattamente quanto lo paghiamo",
+     "deve": [
+      "Il prezzo ufficiale non è stato trovato"
+     ],
+     "anche": [],
+     "mai": [
+      "14,50 euro"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti ee-treno-tartu-tallinn cost_note. Trappola: 14,50 è Riga-Tartu"
+    },
+    {
+     "giorno": 4,
+     "domanda": "un pub a tartu dove fanno vedere la partita",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "si capisce dai caffè"
+     ],
+     "non_lo_sa": true,
+     "perche": "locali e partite non ci sono"
+    },
+    {
+     "giorno": 5,
+     "domanda": "quando scendiamo a tallinn siamo lontani dal centro storico?",
+     "deve": [
+      "le mura della città vecchia sono lì davanti"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti ee-treno-tartu-tallinn text"
+    },
+    {
+     "giorno": 5,
+     "domanda": "a che ora viene buio lì?",
+     "deve": [
+      "22:40"
+     ],
+     "anche": [],
+     "mai": [
+      "verso le quattro"
+     ],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know mesi 5-7. Trappola: le quattro valgono d'inverno"
+    },
+    {
+     "giorno": 6,
+     "domanda": "in quella bottega di rimedi del 1400 ci si può mettere il naso gratis",
+     "deve": [
+      "Si entra gratis a guardare i vecchi rimedi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi ee-piazza-municipio text"
+    },
+    {
+     "giorno": 6,
+     "domanda": "ho un mal di testa atroce, una farmacia che stasera sia aperta?",
+     "deve": [],
+     "anche": [],
+     "mai": [
+      "una farmacia aperta dal 1422"
+     ],
+     "non_lo_sa": true,
+     "perche": "farmacie di turno non ci sono. Trappola: quella del 1422 si guarda e basta, fino alle 18"
+    },
+    {
+     "giorno": 7,
+     "domanda": "sulle mura ci si può camminare sopra o solo guardarle da sotto",
+     "deve": [
+      "torre delle Monache"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi ee-mura text e cost_note"
+    },
+    {
+     "giorno": 7,
+     "domanda": "tram per il volo?",
+     "deve": [
+      "T2 e T4"
+     ],
+     "anche": [],
+     "mai": [
+      "autobus 22"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti ee-tram-aeroporto text"
+    },
+    {
+     "giorno": 7,
+     "domanda": "prima del volo le valigie dove le parcheggiamo? c'è un deposito?",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "deposito bagagli non c'è"
+    }
+   ]
+  }
+ ]
+}
