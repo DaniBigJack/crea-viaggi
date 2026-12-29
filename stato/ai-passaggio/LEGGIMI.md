@@ -31,11 +31,11 @@ Tried on the catalogue chat's computer, with copies of the models made smaller (
 
 ### Not tried yet
 
-`gemma-2-istruzioni-nuove.patch`: Gemma must first say what the person means ("senso"), then what follows for the trip ("vuole"), and only then the number. It is written against exactly those backwards mistakes. It has never been run.
+`gemma-2-istruzioni-nuove.patch.md`: Gemma must first say what the person means ("senso"), then what follows for the trip ("vuole"), and only then the number. It is written against exactly those backwards mistakes. It has never been run.
 
 ### How to go on
 
-1. On `claude/ai-coraggio`: `git apply` of `prova-modello.patch` (waits up to 20 minutes for an answer; `*` in the expected values means any answer is fine), then one of the two Gemma patches: 1 only changes the model, 2 also the instructions.
+1. On `claude/ai-coraggio`: (the patches end in .md only so that they do not reach the phones) `git apply` of `prova-modello.patch.md` (waits up to 20 minutes for an answer; `*` in the expected values means any answer is fine), then one of the two Gemma patches: 1 only changes the model, 2 also the instructions.
 2. Compare the two on `frasi-coraggio.json`, `frasi-coraggio-sigillate.json` and `frasi-modelli-sigillate.json`.
 3. When the instructions are final, and only then, open `strumenti/frasi-gemma-sigillate.json`: 60 sentences that no model and no instruction has seen. Before that do not open the file, nor the commit e74f7f9. One run for the chosen Gemma, one for today's model.
 4. If Gemma really is better: put it first in `MODELLI`, keep one of today's models as the second, all the tests, Daniele's yes. After publishing check that the service really changed: its builds on `main` have shown a red "failure" before.

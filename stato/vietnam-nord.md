@@ -2,7 +2,15 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (29 December 2026, 03:50 UTC): everything is written, only the photos are missing
+## State now (29 December 2026, evening): two trips ready, not online
+
+16 places, 15 drafts, 5 rides, 2 routes, 16 photos (Van Long came last, from CommonCatalog, looked at full size). The validator says OK.
+
+- **`vn-isola`, day 5, changed:** the Hospital Cave has no free photo, so it is no longer a stop. It is in the `plan_b` of the day (morning, or a day of rain), with its hours, and the budget note says its ticket is not counted. When the photo comes: put the stop back at 10:00 and take the sentence out of the note.
+- **The fort of Cat Ba is `"open": "sunset"`:** the source says "go for sunset" and "open daily 7 AM to 7 PM" (read again on 29 December). The app starts the visit between 16:30 and 17:25, so it ends before 19:00 in every month of the trip.
+- **The mountain trip and the places without a photo are kept in commit `4b36ccc`:** `vn-altopiano` in `percorsi.json`, its rides in `collegamenti.json`, its places in `blocchi.json`. In the drafts the places are there too, without the key `photo`. The script that did this step, `stato/vietnam-nord-chiudi.js`, is in the same commit; it was taken out because every script of the repository goes on the phones.
+
+## Before that (29 December 2026, 03:50 UTC): everything is written, only the photos are missing
 
 **The blocker: photos.** `upload.wikimedia.org` answers 429 "does not comply with our robot policy" at the first picture. It is a refusal: not tried again. The list to download by hand, with links, is in `stato/vietnam-nord-foto.md` (part A, 16 pictures: the 7-day and 10-day trips; part B, 11 more: the mountain trip).
 

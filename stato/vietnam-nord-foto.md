@@ -1,8 +1,10 @@
 # Photos for northern Vietnam
 
-State on 29 December 2026: **15 of 27 are here** (`catalogo/vietnam-nord/img/`, credits in `foto.json`). 12 are missing: 2 for the 7-day and 10-day trips, 10 for the mountain trip.
+State on 29 December 2026: **16 of 27 are here** (`catalogo/vietnam-nord/img/`, credits in `foto.json`). 11 are missing: the Hospital Cave, and 10 for the mountain trip. The 7-day and 10-day trips are complete without them.
 
-## The 15 that are here
+## The 16 that are here
+
+`van-long` came last, from CommonCatalog (`strumenti/foto-comuni.py`): «van long», observingeye, CC BY 2.0, 23 October 2011. Its position is about 19 km from the lagoon, but the title, the shallow water with reeds, the flat bamboo boat and the rocks are those of Van Long.
 
 `hang-mua` came last, from CommonCatalog (`strumenti/foto-comuni.py`): «Tam Coc. Vistas desde el templo de Hang Mua», pululante, CC BY 2.0, 7 September 2010, taken 0.3 km from the place; page not opened (Flickr is closed to us).
 
@@ -14,12 +16,11 @@ State on 29 December 2026: **15 of 27 are here** (`catalogo/vietnam-nord/img/`, 
 - `marionette` shows water puppets in Hanoi; the page does not name the theatre.
 - Some are only 800 px wide.
 
-## A. Missing: 3, and the first two trips are complete
+## A. Missing: 1, for a place that is now only a suggestion
 
 | Place | What | First choice | Second choice | Licence of the first choice |
 |---|---|---|---|---|
 | `ospedale` | Hospital Cave, Cat Ba | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg/1280px-Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg) · [page](https://commons.wikimedia.org/wiki/File:Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg) |  | read: TomFitzhenry, CC BY-SA 4.0 (page says the upload may be cut: look at it) |
-| `van-long` | Van Long lagoon | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Wetlands_Van_Long_Nature_Reserve.jpg/1280px-Wetlands_Van_Long_Nature_Reserve.jpg) · [page](https://commons.wikimedia.org/wiki/File:Wetlands_Van_Long_Nature_Reserve.jpg) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Van_Long_Nature_Reserve.jpg/1280px-Van_Long_Nature_Reserve.jpg) · [page](https://commons.wikimedia.org/wiki/File:Van_Long_Nature_Reserve.jpg) | read: JakobHosp, CC BY 4.0; second Bram Coenen, CC BY-SA 4.0 |
 
 ## B. Missing: 10 for the mountain trip (13 days)
 
