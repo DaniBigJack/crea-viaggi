@@ -1,0 +1,1121 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "np-patan",
+   "destination": "nepal",
+   "base": "patan",
+   "name": "La piazza dei re di Patan e il suo museo",
+   "category": "storia",
+   "ll": [
+    27.6734,
+    85.325
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 3,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 6.3,
+   "optional": false,
+   "weather": false,
+   "text": "Templi a pagoda uno accanto all'altro, un tempio di pietra con ventuno guglie, un re di bronzo in cima a una colonna. Di fronte c'è il palazzo: dietro il portone, cortili di mattoni e legno scolpito, una vasca reale piena di dei di pietra e un museo piccolo e chiaro, che spiega come nasce una statua. Alla fine ci si siede sui gradini a guardare la gente.",
+   "open": [
+    "10:30",
+    "15:30"
+   ],
+   "car_free": true,
+   "art": "nppagoda",
+   "cost_note": "1.000 rupie: piazza e museo, per tutto il giorno (listino ufficiale, dicembre 2026).",
+   "warning": "Il museo apre dalle 10:30 alle 17:30 (letto su una guida del 2023: si ricontrolla). Alcuni templi hanno i ponteggi: i restauri dopo il terremoto del 2015 continuano.",
+   "photo": "patan",
+   "chapter": "patan",
+   "level": "researched",
+   "sources": [
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/heritage-site-entry-fees",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/patan/guide-to-patan-durbar-square.html",
+    "https://en.wikivoyage.org/wiki/Patan",
+    "https://ntb.gov.np/en/patan",
+    "https://www.roughguides.com/nepal/kathmandu-and-patan/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-tempio-oro",
+   "destination": "nepal",
+   "base": "patan",
+   "name": "Il Tempio d'Oro",
+   "category": "tempio",
+   "ll": [
+    27.67525,
+    85.32464
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0.6,
+   "optional": false,
+   "weather": false,
+   "text": "Da una porticina con due leoni si entra in un cortile che brilla: tetti, statue e lampade di rame dorato. È un monastero buddista del Quattrocento, ancora vivo, e i fedeli passano a tutte le ore. Si gira intorno al tempietto centrale, guardando gli elefanti di bronzo e le scimmie che offrono frutti. Una scala porta alla stanza dei monaci.",
+   "open": [
+    "06:00",
+    "17:00"
+   ],
+   "car_free": true,
+   "art": "nptempio",
+   "cost_note": "100 rupie, in contanti.",
+   "warning": "Gli oggetti di pelle, anche la cintura, non entrano. Spalle e ginocchia coperte. Dentro il santuario non si fotografa.",
+   "photo": "tempio-oro",
+   "chapter": "tempio-oro",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/golden-temple-patan.html",
+    "https://ntb.gov.np/en/patan",
+    "https://en.wikivoyage.org/wiki/Patan"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-vicoli-patan",
+   "destination": "nepal",
+   "base": "patan",
+   "name": "I vicoli degli artigiani di Patan",
+   "category": "citta",
+   "ll": [
+    27.66879,
+    85.32721
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Patan è la città di chi lavora il metallo: nelle strade a sud della piazza si sente battere il rame, e le vetrine sono piene di statue. Tra una bottega e l'altra si aprono i cortili dei vecchi monasteri, con i leoni di pietra alla porta, e le fontane sotto il livello della strada. Non c'è un ordine giusto: si cammina e si guarda dentro.",
+   "open": "light",
+   "car_free": true,
+   "art": "npvicoli",
+   "cost_note": "Camminare è gratis. Il tempio di Mahaboudha, coperto di piccoli Buddha di terracotta, costa 50 rupie.",
+   "warning": "I motorini passano anche nei vicoli stretti.",
+   "photo": "vicoli-patan",
+   "chapter": "vicoli-patan",
+   "level": "researched",
+   "sources": [
+    "https://www.roughguides.com/nepal/kathmandu-and-patan/",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/patan/guide-to-patan-durbar-square.html",
+    "https://ntb.gov.np/en/patan",
+    "https://en.wikivoyage.org/wiki/Patan"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-boudha",
+   "destination": "nepal",
+   "base": "patan",
+   "name": "Boudha, la grande cupola bianca",
+   "category": "tempio",
+   "ll": [
+    27.72139,
+    85.36194
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 5.0,
+   "optional": false,
+   "weather": false,
+   "text": "Una cupola bianca enorme, due occhi dipinti che guardano lontano e centinaia di bandierine al vento. Intorno girano i pellegrini, sempre in senso orario, facendo ruotare le ruote di preghiera: ci si mette in fila con loro e si gira. Qui vivono molti tibetani, con più di cinquanta monasteri. All'alba e alla sera è il momento più bello.",
+   "open": [
+    "06:00",
+    "19:00"
+   ],
+   "car_free": false,
+   "art": "npstupa",
+   "cost_note": "400 rupie il biglietto. In più il taxi, circa 400 rupie a corsa dalla città, andata e ritorno, diviso per due. Da Patan può costare di più: si chiede prima di salire.",
+   "warning": "Si cammina tenendo la cupola a destra. Spalle e ginocchia coperte.",
+   "photo": "boudha",
+   "chapter": "boudha",
+   "level": "researched",
+   "sources": [
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/heritage-site-entry-fees",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/guide-to-boudhanath.html",
+    "https://en.wikipedia.org/wiki/Boudhanath",
+    "https://ntb.gov.np/en/boudha",
+    "https://en.wikivoyage.org/wiki/Kathmandu"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-swayambhu",
+   "destination": "nepal",
+   "base": "patan",
+   "name": "Swayambhu, la collina delle scimmie",
+   "category": "tempio",
+   "ll": [
+    27.715,
+    85.29
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 4.4,
+   "optional": true,
+   "weather": false,
+   "text": "Si sale per 365 gradini, tra piccole cupole di pietra e scimmie che non hanno paura di nessuno. In cima c'è una delle cupole più antiche della valle, con gli occhi del Buddha sui quattro lati di una torre dorata, e sotto tutta Kathmandu. La leggenda dice che la valle era un lago, e che su questa collina fiorì un loto.",
+   "open": "light",
+   "car_free": true,
+   "art": "npstupa",
+   "alternative": "Una sosta lunga nei caffè sui tetti intorno alla cupola di Boudha, senza gradini.",
+   "cost_note": "200 rupie il biglietto (dovrebbe aumentare). In più il taxi, da 300 a 500 rupie a corsa, andata e ritorno, diviso per due.",
+   "warning": "Le scimmie rubano cibo e sacchetti: niente da mangiare in mano, e non si toccano, c'è la rabbia. Con la pioggia i gradini scivolano.",
+   "photo": "swayambhu",
+   "chapter": "swayambhu",
+   "level": "researched",
+   "sources": [
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/heritage-site-entry-fees",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/swayambhunath-monkey-temple.html",
+    "https://en.wikipedia.org/wiki/Swayambhunath",
+    "https://ntb.gov.np/en/swayambhunath",
+    "https://en.wikivoyage.org/wiki/Kathmandu"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-dhulikhel",
+   "destination": "nepal",
+   "base": "dhulikhel",
+   "name": "Il borgo vecchio di Dhulikhel",
+   "category": "paese",
+   "ll": [
+    27.61828,
+    85.55204
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Un paese newari sul bordo della valle, sulla vecchia strada dei mercanti per il Tibet. Le case sono alte, di mattoni, con le finestre di legno intagliato; nelle piazzette ci sono piccoli templi. I turisti sono pochi. Si gira a piedi in un'ora o due, e si finisce al tempio di Bhagwati, alto, nel punto più alto del paese.",
+   "open": "light",
+   "car_free": true,
+   "art": "npborgo",
+   "cost_note": "Il paese e i suoi templi sono gratis.",
+   "warning": "Molte case sono vecchie e segnate dai terremoti: si guardano da fuori. La foto mostra un villaggio sulla collina di fronte, visto da Dhulikhel: del borgo vecchio non ne abbiamo una libera.",
+   "photo": "dhulikhel",
+   "chapter": "dhulikhel",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/dhulikhel/guide-to-dhulikhel.html",
+    "https://www.roughguides.com/nepal/the-central-hills/",
+    "https://en.wikivoyage.org/wiki/Dhulikhel"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-kali",
+   "destination": "nepal",
+   "base": "dhulikhel",
+   "name": "I mille gradini del tempio di Kali",
+   "category": "escursione",
+   "ll": [
+    27.61037,
+    85.56766
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Dal paese parte una lunga scala che sale nel bosco. A metà c'è il grande Buddha dorato di Shanti Ban, ferito dal terremoto del 2015. In cima, a 1.715 metri, ci sono un piccolo tempio, un caffè e la vista sulle colline. Nelle mattine limpide si vedono le montagne; spesso c'è foschia, e allora restano il bosco e gli uccelli.",
+   "open": "light",
+   "car_free": true,
+   "art": "npgradini",
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 1.5
+   },
+   "cost_note": "Gratis. Fra il 2017 e il 2019 a volte chiedevano 100 rupie.",
+   "warning": "Circa 45 minuti di salita, quasi tutta a gradini. In cima c'è anche una piccola base militare: non si fotografa. Si scende prima del buio, con una torcia in tasca. La Farnesina chiede guide autorizzate per le escursioni in montagna: questa è una scala sopra il paese, ma se si vuole una guida la trova l'albergo. La foto è di un punto panoramico di Dhulikhel.",
+   "photo": "kali",
+   "chapter": "kali",
+   "level": "researched",
+   "sources": [
+    "https://www.roughguides.com/nepal/the-central-hills/",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/dhulikhel/guide-to-dhulikhel.html",
+    "https://en.wikivoyage.org/wiki/Dhulikhel",
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-namobuddha",
+   "destination": "nepal",
+   "base": "dhulikhel",
+   "name": "Namobuddha, il monastero e la tigre",
+   "category": "tempio",
+   "ll": [
+    27.57111,
+    85.58253
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Un monastero dai tetti dorati sulla cresta di una collina, con oltre 250 monaci. Si entra nel tempio, si ascolta, si guarda la valle a gradoni. Poi si scende in un quarto d'ora alla cupola bianca coperta di bandierine: qui, si racconta, un principe diede il suo corpo a una tigre affamata. È uno dei luoghi più sacri del Paese per i buddisti.",
+   "open": [
+    "07:00",
+    "15:00"
+   ],
+   "car_free": false,
+   "art": "npbandiere",
+   "cost_note": "Entrata gratis; un'offerta è gradita.",
+   "warning": "Scarpe fuori dal tempio, spalle e ginocchia coperte, voce bassa. Durante le preghiere non si fotografa. Le feste buddiste, come quella di novembre, portano molta gente.",
+   "photo": "namobuddha",
+   "chapter": "namobuddha",
+   "level": "researched",
+   "sources": [
+    "https://travellingmandala.com/namo-buddha-nepal/",
+    "https://en.wikipedia.org/wiki/Namo_Buddha",
+    "https://en.wikivoyage.org/wiki/Dhulikhel",
+    "https://www.roughguides.com/nepal/the-central-hills/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-namobuddha-panauti",
+   "destination": "nepal",
+   "base": "dhulikhel",
+   "name": "A piedi da Namobuddha a Panauti",
+   "category": "cammino",
+   "ll": [
+    27.583,
+    85.517
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 4,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": 14.0,
+   "optional": false,
+   "weather": true,
+   "text": "Un sentiero che scende tra boschi, campi a gradoni e case sparse, dove la gente lavora la terra a mano. Lungo la strada c'è una vecchia fontana di pietra. Alla fine si entra a Panauti, un paese antico dove due fiumi si incontrano, con un tempio del 1294: una pagoda di mattoni e legno tra le più vecchie del Nepal.",
+   "open": [
+    "08:30",
+    "12:30"
+   ],
+   "car_free": false,
+   "art": "npsentiero",
+   "walk": {
+    "km": 9,
+    "up_m": null,
+    "hours": 3
+   },
+   "cost_note": "Guida 30 dollari al giorno, il prezzo più alto letto, diviso per due. Da soli si paga tutto. Il tempio e il museo di Panauti, 300 rupie, non sono contati.",
+   "warning": "La Farnesina chiede guide autorizzate per le escursioni nelle zone di montagna: qui la guida è contata, e si prende da un'agenzia autorizzata o tramite l'albergo. Circa 9 chilometri e tre ore, soprattutto in discesa. Dopo la pioggia si scivola. Acqua e qualcosa da mangiare nello zaino.",
+   "photo": "sentiero-panauti",
+   "chapter": "namobuddha-panauti",
+   "level": "researched",
+   "sources": [
+    "https://www.roughguides.com/nepal/the-central-hills/",
+    "https://en.wikivoyage.org/wiki/Dhulikhel",
+    "https://en.wikipedia.org/wiki/Panauti",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/panauti/guide-to-panauti.html",
+    "https://travellingmandala.com/panauti-nepal/",
+    "https://www.roughguides.com/nepal/itineraries/",
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/NPL.pdf"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-nagarkot",
+   "destination": "nepal",
+   "base": "nagarkot",
+   "name": "Le terrazze di Nagarkot alla sera",
+   "category": "panorama",
+   "ll": [
+    27.7236,
+    85.5247
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Nagarkot è un villaggio lungo una cresta, a quasi duemila metri. Sotto ci sono campi a gradoni, case isolate e pini; verso sera la luce diventa arancione e la valle si riempie d'ombra. Nei giorni limpidi si vede una lunga fila di montagne bianche. Non è una promessa: spesso ci sono nuvole o foschia. Restano le terrazze, il bosco e la sera.",
+   "open": "sunset",
+   "car_free": true,
+   "art": "npterrazze",
+   "cost_note": "Gratis. Vicino alla fermata del bus a volte chiedono circa 340 rupie di «tassa turistica», non ufficiale.",
+   "warning": "Appena scende il sole fa freddo: giacca, berretto e torcia.",
+   "photo": "nagarkot",
+   "chapter": "nagarkot",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/nagarkot/nagarkot-guide.html",
+    "https://www.roughguides.com/nepal/the-central-hills/",
+    "https://en.wikivoyage.org/wiki/Nagarkot",
+    "https://en.wikipedia.org/wiki/Nagarkot",
+    "https://ntb.gov.np/en/nagarkot-sunrise-and-sunset"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-torre-nagarkot",
+   "destination": "nepal",
+   "base": "nagarkot",
+   "name": "Nel bosco fino alla torre di Nagarkot",
+   "category": "cammino",
+   "ll": [
+    27.7187,
+    85.5186
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Una strada tranquilla sale tra i pini, lungo la cresta, fino a una torre a 2.164 metri, il punto più alto. Sono quattro chilometri all'andata e quattro al ritorno. È una passeggiata facile, per tutti. La mattina presto è il momento con più speranza di vedere le montagne; il pomeriggio di solito restano le colline e il bosco.",
+   "open": [
+    "06:30",
+    "14:00"
+   ],
+   "car_free": true,
+   "art": "nptorre",
+   "walk": {
+    "km": 8,
+    "up_m": null,
+    "hours": 2
+   },
+   "cost_note": "Gratis.",
+   "warning": "La strada è asfaltata: si cammina sul bordo, qualche auto passa. Vicino c'è un campo militare: non si fotografa. La Farnesina chiede guide autorizzate per le escursioni in montagna: qui si resta sulla strada. La foto mostra una strada nel bosco vicino a Nagarkot, forse non proprio questa.",
+   "photo": "torre-nagarkot",
+   "chapter": "torre-nagarkot",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/nagarkot/nagarkot-guide.html",
+    "https://www.roughguides.com/nepal/the-central-hills/",
+    "https://en.wikivoyage.org/wiki/Nagarkot",
+    "https://travellingmandala.com/things-to-do-in-nagarkot/",
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-changu",
+   "destination": "nepal",
+   "base": "bhaktapur",
+   "name": "Changu Narayan, il tempio più antico",
+   "category": "tempio",
+   "ll": [
+    27.71628,
+    85.42789
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 1.9,
+   "optional": false,
+   "weather": false,
+   "text": "In cima a una collina, dopo una salita di gradini e botteghe, c'è il tempio più antico della valle. È dedicato a Vishnu. Le travi sotto i tetti sono scolpite e dipinte, la porta è di metallo dorato, e nel cortile una colonna porta un'iscrizione del quinto secolo. In ginocchio davanti al dio c'è Garuda, metà uomo e metà uccello.",
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "car_free": false,
+   "art": "nptempio",
+   "cost_note": "300 rupie. Il museo vicino alla scala costa altre 300 rupie: non contato.",
+   "warning": "Nel tempio entrano solo gli induisti: gli altri girano nel cortile. Orari non trovati: si va di giorno.",
+   "photo": "changu",
+   "chapter": "changu",
+   "level": "researched",
+   "sources": [
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/heritage-site-entry-fees",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/changu-narayan.html",
+    "https://en.wikipedia.org/wiki/Changu_Narayan_Temple",
+    "https://en.wikivoyage.org/wiki/Bhaktapur",
+    "https://www.roughguides.com/nepal/the-kathmandu-valley/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-changu-bhaktapur",
+   "destination": "nepal",
+   "base": "bhaktapur",
+   "name": "A piedi da Changu Narayan a Bhaktapur",
+   "category": "cammino",
+   "ll": [
+    27.67224,
+    85.42837
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 14.0,
+   "optional": false,
+   "weather": true,
+   "text": "Dalla collina del tempio si scende, prima ripidi, poi piano, tra i campi e le case. Davanti c'è la città di Bhaktapur, con i tetti delle pagode sopra le case. È il modo più bello di arrivarci: a piedi, come si faceva una volta, e senza rumore fino alla porta, perché nel centro le auto non entrano.",
+   "open": [
+    "08:00",
+    "14:00"
+   ],
+   "car_free": false,
+   "art": "npsentiero",
+   "walk": {
+    "km": 6,
+    "up_m": null,
+    "hours": 1.5
+   },
+   "cost_note": "Guida 30 dollari al giorno, il prezzo più alto letto, diviso per due. Da soli si paga tutto.",
+   "warning": "La Farnesina chiede guide autorizzate per le escursioni nelle zone di montagna: qui la guida è contata, e si prende da un'agenzia autorizzata o tramite l'albergo. Sei chilometri: i primi due, in discesa, sono ripidi. Chi vuole camminare mezza giornata chiede alla guida di partire a piedi da Nagarkot, lungo la cresta: le guide danno distanze diverse, si domanda quante ore sono. La foto è dei dintorni di Nagarkot, non di questo sentiero.",
+   "photo": "sentiero-changu",
+   "chapter": "changu-bhaktapur",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Bhaktapur",
+    "https://www.roughguides.com/nepal/the-kathmandu-valley/",
+    "https://www.routard.com/fr/guide/asie/nepal/vallee-de-kathmandu/bhaktapur",
+    "https://www.roughguides.com/nepal/itineraries/",
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/NPL.pdf"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-durbar-bhaktapur",
+   "destination": "nepal",
+   "base": "bhaktapur",
+   "name": "La piazza dei re di Bhaktapur",
+   "category": "storia",
+   "ll": [
+    27.67222,
+    85.42778
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 11.3,
+   "optional": false,
+   "weather": false,
+   "text": "Una piazza larga e silenziosa, senza auto. Da un lato il palazzo dalle 55 finestre, tutte di legno scolpito; in mezzo la Porta d'Oro, coperta di dei e mostri di rame dorato; intorno templi di pietra e di mattoni, leoni e una campana di bronzo chiamata «dei cani che abbaiano». Il terremoto del 2015 ha fatto cadere molto, e in tanti hanno ricostruito.",
+   "open": "light",
+   "car_free": true,
+   "art": "nppagoda",
+   "cost_note": "1.800 rupie o 18 dollari, per tutta la città vecchia. Con il passaporto si chiede, gratis, il biglietto valido una settimana. Il museo d'arte costa altre 150 rupie ed è chiuso il martedì.",
+   "warning": "Il biglietto si chiede all'entrata della città: si tiene in tasca.",
+   "photo": "durbar-bhaktapur",
+   "chapter": "durbar-bhaktapur",
+   "level": "researched",
+   "sources": [
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/heritage-site-entry-fees",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/guide-to-bhaktapur-durbar-square.html",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/bhaktapur-city.html",
+    "https://ntb.gov.np/en/bhaktapur",
+    "https://en.wikivoyage.org/wiki/Bhaktapur",
+    "https://www.roughguides.com/nepal/the-kathmandu-valley/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-nyatapola",
+   "destination": "nepal",
+   "base": "bhaktapur",
+   "name": "Nyatapola, la pagoda a cinque tetti",
+   "category": "tempio",
+   "ll": [
+    27.67139,
+    85.42861
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "È la pagoda più alta del Nepal, del 1702: cinque tetti uno sull'altro sopra cinque gradoni. Sulla scala fanno la guardia due lottatori, due elefanti, due leoni, due grifoni e due dee: ogni coppia è dieci volte più forte di quella sotto. Si sale e ci si siede in alto, sopra la piazza di Taumadhi, dove la gente si ferma a parlare e a mangiare yogurt.",
+   "open": "light",
+   "car_free": true,
+   "art": "npnyatapola",
+   "cost_note": "Compreso nel biglietto della città.",
+   "photo": "nyatapola",
+   "chapter": "nyatapola",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nyatapola_Temple",
+    "https://ntb.gov.np/en/bhaktapur",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/bhaktapur-city.html",
+    "https://www.roughguides.com/nepal/the-kathmandu-valley/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-vasai",
+   "destination": "nepal",
+   "base": "bhaktapur",
+   "name": "La piazza dei vasai",
+   "category": "citta",
+   "ll": [
+    27.67037,
+    85.42889
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Vasi, ciotole e lampade di terra ad asciugare al sole, a centinaia, per terra. Intorno, le ruote girano e qualcuno impasta l'argilla, come si fa qui dal Cinquecento. Non è uno spettacolo per turisti: è un quartiere che lavora, e si guarda dal bordo, senza camminare tra i vasi.",
+   "open": [
+    "08:00",
+    "16:30"
+   ],
+   "car_free": true,
+   "art": "npvasai",
+   "cost_note": "Compreso nel biglietto della città.",
+   "warning": "I vasi asciugano al sole: con la pioggia si vede poco.",
+   "photo": "vasai",
+   "chapter": "vasai",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/guide-to-pottery-square-bolachha-tol.html",
+    "https://www.roughguides.com/nepal/the-kathmandu-valley/",
+    "https://ntb.gov.np/en/bhaktapur"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-dattatreya",
+   "destination": "nepal",
+   "base": "bhaktapur",
+   "name": "La piazza di Dattatreya e la finestra del pavone",
+   "category": "citta",
+   "ll": [
+    27.67342,
+    85.43498
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "La piazza più vecchia di Bhaktapur, dall'altra parte della città: dieci minuti a piedi per la strada dei negozi. Il tempio, si racconta, fu costruito con il legno di un solo albero. In un vicolo accanto, sul muro di un monastero, c'è la finestra del pavone, il pezzo di legno scolpito più famoso del Nepal. La sera qualcuno suona sotto il portico.",
+   "open": "light",
+   "car_free": true,
+   "art": "npvicoli",
+   "cost_note": "Compreso nel biglietto della città. I due piccoli musei del legno e del bronzo si vedono con il biglietto del museo d'arte, 150 rupie: chiusi il martedì.",
+   "photo": "dattatreya",
+   "chapter": "dattatreya",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/guide-to-dattatreya-square.html",
+    "https://ntb.gov.np/en/bhaktapur",
+    "https://www.roughguides.com/nepal/the-kathmandu-valley/",
+    "https://en.wikivoyage.org/wiki/Bhaktapur"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-bandipur",
+   "destination": "nepal",
+   "base": "bandipur",
+   "name": "Bandipur, la via senza auto sulla cresta",
+   "category": "paese",
+   "ll": [
+    27.9333,
+    84.4167
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Un paese stretto su una cresta, a mille metri. La strada principale è di pietra, le auto restano fuori, e ai balconi di legno ci sono fiori. Lo costruirono nel Settecento i mercanti fuggiti da Bhaktapur, e gli somiglia. Dalla spianata di Tundikhel, tra i pini, si guarda la valle; con il cielo limpido, soprattutto all'alba, dietro ci sono le montagne bianche.",
+   "open": "light",
+   "car_free": true,
+   "art": "npborgo",
+   "cost_note": "Il paese è gratis.",
+   "warning": "Le montagne non sono una promessa: spesso c'è foschia. Il venerdì e il sabato sera arrivano molti turisti nepalesi, ed è meno silenzioso.",
+   "photo": "bandipur",
+   "chapter": "bandipur",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bandipur/bandipur.html",
+    "https://en.wikivoyage.org/wiki/Bandipur_(Nepal)",
+    "https://en.wikipedia.org/wiki/Bandipur",
+    "https://www.roughguides.com/nepal/the-western-hills/",
+    "https://www.routard.com/fr/guide/asie/nepal/region-de-pokhara/bandipur"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-ramkot",
+   "destination": "nepal",
+   "base": "bandipur",
+   "name": "A piedi da Bandipur a Ramkot",
+   "category": "cammino",
+   "ll": [
+    27.9333,
+    84.4167
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 5,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": 14.0,
+   "optional": false,
+   "weather": true,
+   "text": "Sei chilometri all'andata e sei al ritorno, quasi in piano, per arrivare in un villaggio di ottanta famiglie magar. È una strada sterrata tranquilla; l'ultima mezz'ora c'è anche un sentiero più alto, nel verde. A Ramkot si gira piano tra le case e si cerca l'ultima casa rotonda. La gente fa le sue cose, e nessuno ha fretta.",
+   "open": [
+    "07:30",
+    "11:00"
+   ],
+   "car_free": true,
+   "art": "npsentiero",
+   "walk": {
+    "km": 12,
+    "up_m": null,
+    "hours": 3
+   },
+   "cost_note": "Guida 30 dollari al giorno, il prezzo più alto letto, diviso per due. Da soli si paga tutto. Il pranzo a Ramkot non è contato.",
+   "warning": "La Farnesina chiede guide autorizzate per le escursioni nelle zone di montagna: qui la guida è contata, e si prende da un'agenzia autorizzata o tramite l'albergo. Lungo la strada non c'è ombra e non si trova da mangiare: acqua, cappello e crema. A Ramkot c'è un solo piccolo ristorante. La foto è l'alba vista da Bandipur, dove si parte, non il villaggio.",
+   "photo": "ramkot",
+   "chapter": "ramkot",
+   "level": "researched",
+   "sources": [
+    "https://travellingmandala.com/bandipur-to-ramkot-hike/",
+    "https://travellingmandala.com/travel-guide-ramkot-nepal/",
+    "https://www.roughguides.com/nepal/the-western-hills/",
+    "https://www.roughguides.com/nepal/itineraries/",
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/NPL.pdf"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-lago-phewa",
+   "destination": "nepal",
+   "base": "pokhara",
+   "name": "Il lago Phewa alla sera",
+   "category": "lago",
+   "ll": [
+    28.2142,
+    83.9472
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Barche di legno colorate tirate a riva, colline scure intorno e l'acqua che cambia colore. La passeggiata segue il lago, piena di caffè; più si va verso nord, più è tranquilla. Una leggenda dice che sotto c'è una città: i suoi abitanti cacciarono una mendicante, e la mendicante era una dea.",
+   "open": "sunset",
+   "car_free": true,
+   "art": "nplago",
+   "cost_note": "Gratis.",
+   "warning": "Nel lago Phewa è meglio non nuotare: ci sono correnti e rifiuti.",
+   "photo": "lago-phewa",
+   "chapter": "lago-phewa",
+   "level": "researched",
+   "sources": [
+    "https://www.roughguides.com/nepal/the-western-hills/",
+    "https://en.wikipedia.org/wiki/Phewa_Lake",
+    "https://en.wikivoyage.org/wiki/Pokhara",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/lakeside-pokhara-guide.html"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-stupa-pace",
+   "destination": "nepal",
+   "base": "pokhara",
+   "name": "In barca e a piedi alla Pagoda della Pace",
+   "category": "escursione",
+   "ll": [
+    28.20126,
+    83.94498
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 4,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 7.5,
+   "optional": false,
+   "weather": true,
+   "text": "Si attraversa il lago in barca. Dall'altra parte un sentiero sale ripido nel bosco, circa tre quarti d'ora, fino a una grande cupola bianca costruita da monaci giapponesi per ricordare la pace. Sotto ci sono il lago e la città; nelle mattine limpide, davanti, tutta la catena dell'Annapurna. Poi si scende per la stessa strada.",
+   "open": [
+    "07:00",
+    "13:00"
+   ],
+   "car_free": true,
+   "art": "nppace",
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 2
+   },
+   "cost_note": "1.200 rupie a testa la barca, andata e ritorno: il prezzo più alto letto. La pagoda è gratis.",
+   "warning": "Il sentiero nel bosco è ripido, e con il fango scivola. Non c'è luce: si scende prima del buio, e non da soli. Giubbotto salvagente in barca. La Farnesina chiede guide autorizzate per le escursioni in montagna: questa è una salita breve sopra il lago, ma se si vuole una guida la trova l'albergo.",
+   "photo": "stupa-pace",
+   "chapter": "stupa-pace",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/world-peace-pagoda-pokhara-nepal.html",
+    "https://www.roughguides.com/nepal/the-western-hills/",
+    "https://en.wikivoyage.org/wiki/Pokhara",
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-tal-barahi",
+   "destination": "nepal",
+   "base": "pokhara",
+   "name": "Il tempio sull'isola",
+   "category": "tempio",
+   "ll": [
+    28.209,
+    83.9571
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0.8,
+   "optional": false,
+   "weather": false,
+   "text": "Un'isola piccola piena di alberi, con dentro un tempio a pagoda per la dea Barahi. Ci si va in cinque minuti, su una barca larga insieme alle famiglie nepalesi che portano offerte. Si fa il giro e si guarda la riva da lontano. La mattina presto o nel tardo pomeriggio è più tranquillo.",
+   "open": "light",
+   "car_free": true,
+   "art": "nplago",
+   "cost_note": "100 rupie la barca, andata e ritorno, e fino a 30 il giubbotto.",
+   "warning": "Di sabato e nelle feste c'è molta coda. Se i barcaioli dicono che la barca grande è piena, si aspetta: quella privata costa molto di più.",
+   "photo": "tal-barahi",
+   "chapter": "tal-barahi",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/pokhara/taal-barahi-temple.html",
+    "https://en.wikipedia.org/wiki/Tal_Barahi_Temple",
+    "https://www.roughguides.com/nepal/the-western-hills/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-begnas",
+   "destination": "nepal",
+   "base": "pokhara",
+   "name": "Il lago Begnas",
+   "category": "lago",
+   "ll": [
+    28.17025,
+    84.09742
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 4,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 1.3,
+   "optional": true,
+   "weather": true,
+   "text": "Il lago com'era Pokhara trent'anni fa: acqua, barche a remi e tanti uccelli. Si cammina un quarto d'ora oltre la diga e non c'è quasi più nessuno. Dal lato di Majhikuna, in quindici minuti a piedi, si sale a una torre da cui si vedono due laghi. Poi un piatto di pesce in riva, e si torna.",
+   "open": [
+    "08:00",
+    "13:30"
+   ],
+   "car_free": false,
+   "art": "nplago",
+   "alternative": "Una mattina lenta sulla riva del lago Phewa, verso nord, dove ci sono meno negozi.",
+   "cost_note": "Il bus da Pokhara, 100 rupie a corsa, andata e ritorno. La torre costa altre 50 rupie, la barca si tratta.",
+   "warning": "Il bus parte da Prithvi Chowk circa ogni ora e ci mette almeno quaranta minuti. Nel fine settimana è pieno di famiglie.",
+   "photo": "begnas",
+   "chapter": "begnas",
+   "level": "researched",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/pokhara/begnas-lake.html",
+    "https://travellingmandala.com/begnas-lake-lekhnath-pokhara/",
+    "https://en.wikivoyage.org/wiki/Pokhara"
+   ],
+   "checked_at": "2026-12-29"
+  }
+ ]
+}

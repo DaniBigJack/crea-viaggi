@@ -235,3 +235,19 @@ Average maximum in May, June, July, August (climate tables of Wikipedia, 1991-20
 | Montevideo | 18.5 | 15.6 | 14.7 | 16.7 | not read; cold only in June and July |
 
 **First choice: the lakes of Chile and Chiloé** (Puerto Varas, Puerto Montt, Castro, perhaps Valdivia). Not checked yet: the real cost of a day (guides go from about 45 to 130 dollars), what stays open and which boats run from May to August, rain and short days, photos.
+
+## Trips of 29 December 2026
+
+Moved here from `STATO-CATALOGO.md`.
+
+**Chile, the lakes and Chiloé, two trips without a car, online since 29 December 2026, with Daniele's yes.** 13 days (about 60 euros a day) and 8 days (about 70), April, May and July to October. Answers with fewer than three trips and with none: 282 and 13 to 229 and 11; without a car 950 and 35 to 749 and 27. Details in `stato/cile-laghi.md`. With Chile the limit for walks in `prova-voglie` went from 85% to 84%, with Daniele's yes.
+
+**Nepal, two trips without a car, online since 29 December 2026.** 8 days in the valley (about 53 euros a day, October to April) and 12 days with Bandipur and Pokhara (about 50, October to March). Winter smog and the road to Pokhara, broken by the flood of August 2026, are said in the texts. Who asks for walks sees one in 88.0% of the cases, so the limit is 85% again. Details in `stato/nepal.md`; read the state of the road again before every season.
+
+**Northern Vietnam, two trips without a car, online since 29 December 2026, with Daniele's yes.** Hanoi and Ninh Binh in 7 days (about 55 euros a day), Hanoi, Cat Ba and Ninh Binh in 10 (about 50), October to May. Answers with fewer than three trips and with none: 320 and 14 to 282 and 13; without a car 1,144 and 37 to 950 and 35. Details in `stato/vietnam-nord.md`.
+
+**Five cheap winter trips without a car, 29 December 2026, online.** Baltic capitals 13 and 7 days (all year), Nile 11, Thailand 13 and 6; only places and photos already here. Answers with fewer than three trips and with none: 584 and 15 to 320 and 14; without a car 1,965 and 45 to 1,144 and 37. With `claude/vietnam-nord` too: 464 and 13 to 264 and 13, 1,494 and 40 to 881 and 33. Details in `stato/baltici.md`, `egitto-nilo.md`, `thailandia.md`. What is left is mostly summer + cold + cheap: next destination in `stato/viaggi.md`.
+
+**Five more trips without a car, 29 December 2026, online with Daniele's yes.** Tenerife 11 and 5 days, Tatra 8 and 11, southern Sri Lanka 11, all with places and photos already here. Answers without a car (29,700) with fewer than three trips: 3,627 to 1,965; empty: 66 to 45. With `claude/vietnam-nord` too: 1,494 and 40. Details in the three files of `stato/`.
+
+**Gaps of the app, measured on 26 December 2026, night** on all 29,700 answers (4 to 14 days, "any month" left out), after six more routes without a car, all with places already online (`es-bus-tre-montagne`, `es-bus-mare-e-vulcano`, `es-bus-due-settimane`, `pl-valli-e-dunajec`, `pl-re-sale-legno`, `no-pulpito-e-bergen`): **29 without any trip (92 before) and 101 without a trip when people do not want a car (358 before)**. Of these 101: wildness 5 in 77, high budget in 69; August 27, April 20, July 16; 12 days 26, 4 days 24. They are rare mixes of answers (very wild with no effort at all, or a city with hard walks). **More routes in old places do not help much any more:** the next useful work is a new destination, or better places in the ones we have.

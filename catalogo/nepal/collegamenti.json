@@ -1,0 +1,329 @@
+{
+ "format": 2,
+ "links": [
+  {
+   "id": "np-taxi-patan",
+   "by": "transfer",
+   "from": "KTM",
+   "to": "patan",
+   "both_ways": true,
+   "hours": 0.8,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 2.8,
+   "cost_note": "900 rupie il taxi prepagato fino a Thamel o Boudha (una guida), diviso per due. Per Patan il prezzo lo dice il banco.",
+   "text": "Prima di uscire dall'aeroporto c'è il banco dei taxi prepagati: si dice «Patan», si paga lì e si tiene la ricevuta. All'autista si dà solo quando si è arrivati. Molti alberghi vengono a prendere gli ospiti: si chiede quando si prenota.",
+   "warning": "Fuori dalle porte molti offrono taxi, guide e una mano con le valigie: si dice no, con un sorriso. Dopo il tramonto i taxi costano di più.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Kathmandu",
+    "https://en.wikivoyage.org/wiki/Patan"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-bus-dhulikhel",
+   "by": "bus",
+   "from": "patan",
+   "to": "dhulikhel",
+   "both_ways": false,
+   "hours": 2.5,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 1.7,
+   "cost_note": "Bus sotto le 100 rupie; più il taxi da Patan alla stazione, da 200 a 350 rupie, diviso per due. Contati i prezzi più alti.",
+   "text": "Con un taxi si va al parco dei bus di Ratna Park, a Kathmandu. I bus per Dhulikhel partono circa ogni quarto d'ora e passano da Bhaktapur e Banepa: da un'ora a due di viaggio. Si paga a bordo e si scende al capolinea, sulla strada principale: il paese vecchio è a pochi minuti.",
+   "every_min": 15,
+   "warning": "Il bus è pieno e la strada, in rifacimento dopo Bhaktapur, è polverosa: mascherina in tasca. Con molti bagagli si prende un taxi da Kathmandu, almeno 2.000 rupie per tutta l'auto.",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/dhulikhel/guide-to-dhulikhel.html",
+    "https://en.wikivoyage.org/wiki/Dhulikhel",
+    "https://en.wikivoyage.org/wiki/Patan"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-auto-namobuddha",
+   "by": "transfer",
+   "from": "dhulikhel",
+   "to": "np-namobuddha",
+   "both_ways": false,
+   "hours": 0.8,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 46.8,
+   "cost_note": "Auto con autista per tutto il giorno, da 40 a 100 dollari secondo le guide: contato il prezzo più alto, diviso per due. In quattro si spende la metà.",
+   "text": "Un'auto con l'autista per tutto il giorno, prenotata in albergo la sera prima: la mattina sale al monastero, poi va ad aspettare a Panauti, dove finisce il sentiero, e riporta a Dhulikhel. Chi vuole spendere poco torna in bus: da Panauti a Banepa 20 minuti e 20 rupie, poi un altro bus per Dhulikhel.",
+   "book_ahead": true,
+   "warning": "Il prezzo e il punto d'incontro a Panauti si scrivono prima di partire. Gli ultimi bus da Panauti sono verso le 18, d'inverno a volte alle 17.",
+   "sources": [
+    "https://www.roughguides.com/nepal/getting-around/",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/panauti/how-to-get-to-panauti.html",
+    "https://travellingmandala.com/panauti-nepal/",
+    "https://travellingmandala.com/namo-buddha-nepal/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-taxi-nagarkot",
+   "by": "transfer",
+   "from": "dhulikhel",
+   "to": "nagarkot",
+   "both_ways": false,
+   "hours": 2.2,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 6.3,
+   "cost_note": "Da 1.000 rupie il taxi tra Dhulikhel e Bhaktapur e circa 1.000 quello tra Bhaktapur e Nagarkot, divisi per due. Sono prezzi «da»: si tratta.",
+   "text": "Non c'è un bus diretto. Si scende a Bhaktapur e da lì si risale: con un solo taxi per tutto il viaggio, da chiedere in albergo, o con due bus. Il bus per Nagarkot parte da Bhaktapur, vicino allo stagno di Kamal Pokhari, circa ogni ora: un'ora di curve e meno di 100 rupie.",
+   "warning": "La strada tra Banepa e Bhaktapur è in rifacimento: polvere e rallentamenti. Il tempo scritto è una somma delle due corse.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Dhulikhel",
+    "https://en.wikivoyage.org/wiki/Nagarkot",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/nagarkot/nagarkot-guide.html",
+    "https://travellingmandala.com/nagarkot-to-kathmandu/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-taxi-changu",
+   "by": "transfer",
+   "from": "nagarkot",
+   "to": "np-changu",
+   "both_ways": false,
+   "hours": 1,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 3.1,
+   "cost_note": "Circa 1.000 rupie il taxi tra Nagarkot e Bhaktapur, diviso per due. La sosta a Changu Narayan e i bagagli si concordano: quanto costano in più è da verificare.",
+   "text": "Un taxi, chiesto in albergo la sera prima, scende dalla cresta fino alla collina di Changu Narayan. Ci lascia lì con lo zaino piccolo e porta le valigie all'albergo di Bhaktapur.",
+   "warning": "Nome e telefono dell'albergo di Bhaktapur si danno scritti all'autista, e l'albergo si avvisa. Soldi, passaporto e medicine restano addosso.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Nagarkot",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/nagarkot/nagarkot-guide.html",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/changu-narayan.html"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-taxi-volo",
+   "by": "transfer",
+   "from": "bhaktapur",
+   "to": "KTM",
+   "both_ways": true,
+   "hours": 1,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 4.7,
+   "cost_note": "Da 900 a 1.500 rupie il taxi tra Bhaktapur e Kathmandu: contato il prezzo più alto, diviso per due.",
+   "text": "L'aeroporto è tra Bhaktapur e Kathmandu, quindi la strada è corta: meno di un'ora se non c'è traffico. Il taxi lo chiama l'albergo la sera prima, e aspetta a una delle porte della città: nel centro le auto non entrano.",
+   "warning": "Il giorno prima si chiede in albergo se è annunciato uno sciopero, il «bandh»: può fermare tutte le auto. In quel caso si parte molto presto, o la sera prima.",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/bhaktapur-city.html",
+    "https://en.wikivoyage.org/wiki/Bhaktapur",
+    "https://en.wikivoyage.org/wiki/Kathmandu"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-bus-nagarkot",
+   "by": "bus",
+   "from": "bhaktapur",
+   "to": "nagarkot",
+   "both_ways": false,
+   "hours": 1.2,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 0.5,
+   "cost_note": "Da 50 a 75 rupie. Un taxi per tutta l'auto costa da 800 a 1.000 rupie.",
+   "text": "Il bus parte circa ogni ora vicino allo stagno di Kamal Pokhari, sul lato est della città vecchia: un'ora di curve tra i campi. Si paga a bordo. Con le valigie grandi è più comodo un taxi, chiamato dall'albergo.",
+   "every_min": 60,
+   "warning": "Il bus è piccolo e spesso pieno: chi può sale al capolinea.",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Nagarkot",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/nagarkot/nagarkot-guide.html",
+    "https://travellingmandala.com/bus-from-kathmandu-to-nagarkot/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-taxi-bhaktapur-patan",
+   "by": "transfer",
+   "from": "bhaktapur",
+   "to": "patan",
+   "both_ways": false,
+   "hours": 1,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 4.7,
+   "cost_note": "Da 900 a 1.500 rupie il taxi tra Bhaktapur e Kathmandu: contato il prezzo più alto, diviso per due. Per Patan si chiede prima.",
+   "text": "Si riprendono le valigie all'albergo di Bhaktapur e si parte in taxi da una delle porte della città. Patan è dall'altra parte dell'aeroporto: poco lontano, ma nel pomeriggio il traffico è lento.",
+   "warning": "Stasera si chiede in albergo se la strada per Bandipur è aperta. Si dorme presto: il bus parte alle sette.",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/bhaktapur-city.html",
+    "https://en.wikivoyage.org/wiki/Bhaktapur",
+    "https://en.wikivoyage.org/wiki/Kathmandu"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-bus-bandipur",
+   "by": "bus",
+   "from": "patan",
+   "to": "bandipur",
+   "both_ways": true,
+   "hours": 7,
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 13.2,
+   "cost_note": "Il bus fino a Dumre da 1.000 a 1.700 rupie, la jeep condivisa da 100 a 150 rupie, il taxi tra Patan e la fermata circa 500 rupie da dividere per due (da verificare). Contati i prezzi più alti.",
+   "text": "I bus turistici per Pokhara partono alle 7 da Sorhakhutte, vicino a Thamel: ci si arriva in taxi per le sei e mezza. Si scende a Dumre, dopo quattro o cinque ore, e una jeep o un bus locale sale a Bandipur in quaranta minuti, tutta a tornanti. O c'è la cabinovia, poco lontano: sette minuti, si paga a parte. Al ritorno i bus passano da Dumre verso le dieci. Il biglietto lo compra l'albergo il giorno prima.",
+   "book_ahead": true,
+   "warning": "La strada, la Prithvi Highway, è stata rotta dal fiume in più punti tra agosto e ottobre 2026: è stata riaperta del tutto il 13 ottobre, ma può chiudere di nuovo. Il giorno prima si chiede in albergo se è aperta e si contano due o tre ore di ritardo. Mai il bus di notte.",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/kathmandu/how-to-take-a-bus-from-kathmandu-to-pokhara.html",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bandipur/bandipur.html",
+    "https://travellingmandala.com/kathmandu-to-pokhara-bus/",
+    "https://kathmandupost.com/national/2026/10/14/dashain-travel-rush-builds-with-traffic-jams-on-some-routes"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-bus-pokhara",
+   "by": "bus",
+   "from": "bandipur",
+   "to": "pokhara",
+   "both_ways": true,
+   "hours": 4.5,
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "weather": false,
+   "cost_eur": 12.5,
+   "cost_note": "Il bus da 1.000 a 1.700 rupie, la jeep fino a 150, il taxi fino al lago circa 300 rupie da dividere per due. Contati i prezzi più alti: un bus locale costa meno.",
+   "text": "Una jeep o un bus locale scende a Dumre in quaranta minuti. I bus turistici che vengono da Kathmandu passano verso mezzogiorno: per Pokhara ci vogliono due ore e mezza o tre. Al ritorno i bus turistici partono la mattina presto; più tardi ci sono i microbus, fino al pomeriggio.",
+   "warning": "Sulla jeep il prezzo giusto è 100 o 150 rupie a testa: a volte ne chiedono 300 o 500. All'arrivo a Pokhara i procacciatori insistono: si va dritti al cancello e si prende un taxi.",
+   "sources": [
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bandipur/bandipur.html",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/kathmandu/how-to-take-a-bus-from-kathmandu-to-pokhara.html",
+    "https://en.wikivoyage.org/wiki/Pokhara"
+   ],
+   "checked_at": "2026-12-29"
+  }
+ ]
+}

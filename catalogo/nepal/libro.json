@@ -1,0 +1,266 @@
+{
+ "format": 2,
+ "style": "hr",
+ "cover": [
+  "Il libro delle storie",
+  "Un principe e una tigre, un lago sparito, dieci guardiani su una scala: un capitolo per ogni luogo del viaggio."
+ ],
+ "animal": {
+  "k": "aquila",
+  "testo": "Sul retro del libro, un'aquila per ricordare Garuda: metà uomo e metà uccello, porta in volo il dio Vishnu."
+ },
+ "plates": {
+  "patan": [
+   "nppagoda",
+   0
+  ],
+  "tempio-oro": [
+   "nptempio",
+   0
+  ],
+  "vicoli-patan": [
+   "npvicoli",
+   0
+  ],
+  "boudha": [
+   "npstupa",
+   0
+  ],
+  "swayambhu": [
+   "npstupa",
+   1
+  ],
+  "dhulikhel": [
+   "npborgo",
+   0
+  ],
+  "kali": [
+   "npgradini",
+   0
+  ],
+  "namobuddha": [
+   "npbandiere",
+   0
+  ],
+  "namobuddha-panauti": [
+   "npsentiero",
+   0
+  ],
+  "nagarkot": [
+   "npterrazze",
+   0
+  ],
+  "torre-nagarkot": [
+   "nptorre",
+   0
+  ],
+  "changu": [
+   "nptempio",
+   1
+  ],
+  "changu-bhaktapur": [
+   "npsentiero",
+   1
+  ],
+  "durbar-bhaktapur": [
+   "nppagoda",
+   1
+  ],
+  "nyatapola": [
+   "npnyatapola",
+   0
+  ],
+  "vasai": [
+   "npvasai",
+   0
+  ],
+  "dattatreya": [
+   "npvicoli",
+   1
+  ],
+  "bandipur": [
+   "npborgo",
+   1
+  ],
+  "ramkot": [
+   "npsentiero",
+   2
+  ],
+  "lago-phewa": [
+   "nplago",
+   0
+  ],
+  "stupa-pace": [
+   "nppace",
+   0
+  ],
+  "tal-barahi": [
+   "nplago",
+   1
+  ],
+  "begnas": [
+   "nplago",
+   2
+  ],
+  "panauti": [
+   "npborgo",
+   1
+  ],
+  "sentiero-panoramico": [
+   "npterrazze",
+   1
+  ]
+ },
+ "chapters": {
+  "patan": {
+   "t": "Il tempio dai ventuno pinnacoli",
+   "s": "Il re di Patan voleva un tempio per Krishna, il dio che suona il flauto. Lo fece tutto di pietra, in una città di mattoni e legno, e ci vollero sei anni e mezzo. Nel 1637 era finito, con ventuno guglie d'oro. I terremoti hanno fatto cadere altri templi: lui è ancora lì.",
+   "f": "Il re abitava proprio di fronte: controllava i lavori dalla finestra.",
+   "checked": true
+  },
+  "tempio-oro": {
+   "t": "Il duello davanti alla porta",
+   "s": "Un giorno due sacerdoti, uno induista e uno buddista, si sfidarono all'entrata del Tempio d'Oro. Era una lotta di magia, e finiva male per tutti e due. Poi la moglie del buddista lanciò il suo sari sulla testa dell'altro: non vedendo più niente, quello perse.",
+   "f": "Morale: attenti a chi tiene il velo.",
+   "checked": true
+  },
+  "vicoli-patan": {
+   "t": "Il quinto figlio",
+   "s": "Un uomo di Patan cominciò un tempio coperto di Buddha di terracotta. Era così difficile che lui morì prima della fine, e dopo di lui, uno alla volta, quattro dei suoi cinque figli. Anche il quinto stava per smettere. Gli apparve una dea, e lui riprese in mano gli attrezzi. Nel 1610 il tempio era finito.",
+   "f": "A volte serve una dea, a volte solo il quinto tentativo.",
+   "checked": true
+  },
+  "boudha": {
+   "t": "La pelle del bufalo",
+   "s": "Una donna chiese al re un pezzo di terra per costruire una cupola al Buddha. Il re, per scherzo, le concesse quanto ne copriva una pelle di bufalo. Lei tagliò la pelle a strisce sottili, le mise una dopo l'altra e fece un cerchio enorme. Il re aveva dato la sua parola.",
+   "f": "La cupola è grande quanto l'astuzia di chi la volle.",
+   "checked": true
+  },
+  "swayambhu": {
+   "t": "Il loto in mezzo al lago",
+   "s": "Una volta la valle di Kathmandu era un lago, e in mezzo all'acqua fiorì un loto pieno di luce. Il santo Manjushri voleva vederlo da vicino: con la spada tagliò la montagna e l'acqua uscì. Il loto si posò su una collina. I suoi capelli, dicono, fecero gli alberi, e i pidocchi le scimmie.",
+   "f": "Le scimmie non hanno mai chiesto scusa per le origini.",
+   "checked": true
+  },
+  "dhulikhel": {
+   "t": "Dove giocavano le tigri",
+   "s": "Dhulikhel ha avuto due nomi. Uno voleva dire «il posto dove giocano le tigri», l'altro «il posto dove si vende lo yogurt». Per secoli di qui passarono i mercanti che andavano in Tibet: arrivavano stanchi, guardavano il bosco e speravano che fosse vero il secondo.",
+   "f": "Oggi di tigri non ce ne sono. Lo yogurt sì.",
+   "checked": true
+  },
+  "kali": {
+   "t": "Il Buddha a metà scala",
+   "s": "Per salire dalla dea Kali ci sono tanti gradini che tutti dicono mille, ma nessuno è sicuro. A metà si incontra un grande Buddha dorato. Nel 2015 la terra tremò e lo ferì. Lui è rimasto seduto, e chi sale si ferma accanto a lui a riprendere fiato.",
+   "f": "Chi conta i gradini deve ricominciare da capo se parla.",
+   "checked": true
+  },
+  "namobuddha": {
+   "t": "Il principe e la tigre",
+   "s": "Il principe Mahasattva andava a caccia nel bosco quando vide una tigre magrissima, con i cuccioli. Era troppo debole per cercare cibo. Lui si sdraiò e le offrì il suo corpo. Molto tempo dopo il Buddha passò di qui, fece tre giri intorno al posto e disse: quel principe ero io.",
+   "f": "Namo Buddha vuol dire «omaggio al Buddha».",
+   "checked": true
+  },
+  "namobuddha-panauti": {
+   "t": "Il paese sopra una pietra sola",
+   "s": "A Panauti raccontano che tutto il paese sta su un'unica, enorme pietra: per questo i terremoti lo spaventano poco. Lì si incontrano due fiumi, e secondo la leggenda ce n'è un terzo, che nessuno vede. Era una dea: Shiva la trasformò in acqua per aiutarla.",
+   "f": "Per vedere il terzo fiume bisogna crederci molto.",
+   "checked": true
+  },
+  "nagarkot": {
+   "t": "Il forte sulla strada del Tibet",
+   "s": "In nepalese «kot» vuol dire forte. Dalla cresta di Nagarkot i soldati guardavano l'entrata est della valle e la strada dei mercanti per il Tibet. Chi arrivava si vedeva da lontano. Poi i soldati si sono fatti più in là, e a guardare lontano sono venuti i viaggiatori.",
+   "f": "La sentinella migliore resta chi si alza all'alba.",
+   "checked": true
+  },
+  "torre-nagarkot": {
+   "t": "Il puntino più alto del mondo",
+   "s": "In cima alla torre tutti chiedono la stessa cosa: dov'è l'Everest? Nelle mattine perfette qualcuno alza il dito e indica un puntino, lontanissimo, dietro altre montagne più vicine che sembrano molto più grandi. C'è chi resta deluso. Gli altri imparano che cosa vuol dire lontano.",
+   "f": "La montagna più alta del mondo, qui, sta sotto un'unghia.",
+   "checked": true
+  },
+  "changu": {
+   "t": "L'uccello in ginocchio",
+   "s": "Vishnu, il dio che protegge il mondo, non viaggia a piedi: lo porta in volo Garuda, metà uomo e metà uccello. A Changu Narayan Garuda è sceso a terra e sta in ginocchio davanti al tempio, con le mani unite, da circa millecinquecento anni. Aspetta che il dio esca.",
+   "f": "È il tassista più paziente del Nepal.",
+   "checked": true
+  },
+  "changu-bhaktapur": {
+   "t": "La città dove le ruote si fermano",
+   "s": "Per secoli si entrava a Bhaktapur a piedi, con la merce sulle spalle, scendendo dalle colline. Poi sono arrivate le auto. La città vecchia le ha lasciate fuori dalla porta: dentro, le strade sono di mattoni e si sentono i passi. Chi arriva dai campi la trova come allora.",
+   "f": "Fuori si suona il clacson, dentro la campana.",
+   "checked": true
+  },
+  "durbar-bhaktapur": {
+   "t": "La campana che fa abbaiare i cani",
+   "s": "Nel 1737 il re mise una campana di bronzo nella piazza. Suonava due volte: la sera, per dire a tutti di restare in casa, e la mattina, per dire che si poteva uscire. La gente la chiama «la campana dei cani che abbaiano»: forse perché, al primo colpo, rispondevano loro.",
+   "f": "I cani sono ancora qui, e dormono in mezzo alla piazza.",
+   "checked": true
+  },
+  "nyatapola": {
+   "t": "Dieci volte più forte",
+   "s": "Sulla scala della pagoda ci sono dieci guardiani, a coppie. In basso due lottatori famosi, dieci volte più forti di un uomo. Sopra, due elefanti dieci volte più forti di loro. Poi due leoni, due grifoni, due dee: ogni volta dieci volte tanto. In cima c'è la dea della pagoda.",
+   "f": "Nel 2015 la terra tremò forte. La pagoda è rimasta in piedi.",
+   "checked": true
+  },
+  "vasai": {
+   "t": "Il sole che cuoce i vasi",
+   "s": "Nella piazza dei vasai il primo a lavorare è il sole. La mattina si portano fuori i vasi freschi e si mettono in fila per terra; a fine giornata sono asciutti e vanno nel forno. Qui si fa così dal Cinquecento, e le famiglie si passano la ruota.",
+   "f": "L'unico che può camminare tra i vasi è il gallo. E non dovrebbe.",
+   "checked": true
+  },
+  "dattatreya": {
+   "t": "Un tempio da un solo albero",
+   "s": "C'era un albero così grande, raccontano, che bastò da solo per costruire tutto il tempio di Dattatreya: le travi, le porte, le finestre. Davanti alla porta stanno due lottatori di pietra, gli stessi della pagoda di Nyatapola. Fanno la guardia a quello che resta dell'albero.",
+   "f": "Vicino, su un muro, un pavone di legno fa la ruota da secoli.",
+   "checked": true
+  },
+  "bandipur": {
+   "t": "La città portata in spalla",
+   "s": "Nel 1768 un re conquistò la valle di Kathmandu, e parte della gente di Bhaktapur scappò. Trovarono una cresta alta e nascosta, sulla strada dei mercanti, e ricostruirono quello che conoscevano: mattoni, balconi, piccole pagode. Poi la strada nuova passò in basso, e il paese restò quasi vuoto. È per questo che è ancora così.",
+   "f": "A volte essere dimenticati è una fortuna.",
+   "checked": true
+  },
+  "ramkot": {
+   "t": "L'ultima casa rotonda",
+   "s": "I Magar costruivano case rotonde, con il tetto di paglia. A Ramkot ne resta una sola: le altre, una alla volta, sono sparite. Chi arriva a piedi da Bandipur la cerca tra le case di ottanta famiglie. Il modo più veloce è chiedere.",
+   "f": "Vantaggio delle case rotonde: nessuno ti mette nell'angolo.",
+   "checked": true
+  },
+  "lago-phewa": {
+   "t": "La città sotto il lago",
+   "s": "Dove c'è il lago Phewa, dicono, c'era una città ricca. Un giorno una mendicante bussò a tutte le porte e tutti la mandarono via, tranne una donna. La mendicante le disse di scappare in alto. Poi l'acqua scese dalle montagne e coprì ogni cosa. La mendicante era la dea Barahi.",
+   "f": "Morale: si apre la porta, non si sa mai chi è.",
+   "checked": true
+  },
+  "stupa-pace": {
+   "t": "Le cupole della pace",
+   "s": "Nel 1931 un monaco giapponese incontrò Gandhi e decise di dedicare la vita alla pace. Dopo la guerra cominciò a costruire grandi cupole bianche nel mondo: più di ottanta. Quella di Pokhara fu finita nel 1999, in cima a una collina, dove si vedono il lago, la città e le montagne.",
+   "f": "Si gira intorno in silenzio, tranne chi ha il fiatone.",
+   "checked": true
+  },
+  "tal-barahi": {
+   "t": "L'isola della donna gentile",
+   "s": "La donna che aiutò la mendicante si salvò con la sua famiglia. I suoi figli e i figli dei figli tornarono a vivere sulla riva del lago nuovo, e sull'isoletta costruirono un tempio per la dea che li aveva avvertiti. Le barche ci vanno ancora tutti i giorni.",
+   "f": "È il ringraziamento più lungo di Pokhara.",
+   "checked": true
+  },
+  "begnas": {
+   "t": "Il secondo lago",
+   "s": "Il lago Phewa ha gli alberghi, la musica e i caffè. Il lago Begnas, a tredici chilometri, è il secondo: per grandezza e per fama. Così gli sono rimasti gli uccelli, i pescatori e il silenzio, almeno nei giorni feriali.",
+   "f": "Gli uccelli, più di 150 specie, non hanno ancora recensito il posto.",
+   "checked": true
+  },
+  "panauti": {
+   "t": "Il paese sopra una pietra sola",
+   "s": "Tutto il paese, si dice, sta su un'unica enorme pietra, e i terremoti lo spaventano poco. Il tempio di Indreshwar è lì dal 1294.",
+   "f": "Due fiumi si vedono, il terzo si immagina.",
+   "checked": true
+  },
+  "sentiero-panoramico": {
+   "t": "L'anello delle terrazze",
+   "s": "Intorno a Nagarkot un sentiero gira tra i campi e torna da dove era partito. I segnali sono pochi, e chi lo fa chiede la strada ai contadini.",
+   "f": "Il modo più antico di avere una mappa.",
+   "checked": true
+  }
+ }
+}
