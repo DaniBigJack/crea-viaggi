@@ -227,9 +227,12 @@ const min = O.min, due = n => String(n).padStart(2, '0');
     prova(`le ore proposte al posto di quelle che non vanno funzionano (${quante} ore, ${rifiuti} viaggi)`, !M.length, M.slice(0, 5)); }
   let consigli = 0; const falsi = [];
   for (const id in tutti) { if (process.argv[2] && !new RegExp(process.argv[2]).test(id)) continue; const M = tutti[id].route.months; for (const mese of new Set([M[0], M[M.length >> 1]])) { const x = caso(id, mese, 3 + mese % 7), c = x && intere(x); if (c?.coppie) { consigli++; falsi.push(...c.no.map(g => id + ' ' + g)); } } }
-  prova(`il consiglio sulle ore vale per i due voli insieme: ${consigli} consigli`, (consigli || process.argv[2]) && !falsi.length, [falsi.length, ...falsi.slice(0, 5)]);
+  prova(`il consiglio sulle ore vale per i due voli insieme: ${consigli} consigli`, (consigli || process.argv[2] && process.argv[3] !== '--solo-percorsi') && !falsi.length, [falsi.length, ...falsi.slice(0, 5)]);
   console.log(`      (una tappa dell'ultimo giorno passata al primo: ${alPrimo.casi} casi; una visita in più per chi atterra presto: ${inPiu.casi})`);
   prova(`la risposta più lenta arriva in ${Math.round(lento)} ms`, lento < 400, lento);
+
+  // Una parte di prova-tutto.js: solo i suoi percorsi. Tutto il resto, da qui in giù e prima, è uguale per ogni parte e lo fa la prima
+  if (process.argv[3] === '--solo-percorsi') { console.log(`\n${ok} prove su ${ok + ko} superate`); process.exit(ko ? 1 : 0); }
 
   // ——— gli esempi della proposta, sezione 7 ———
   let x = caso('is-ring-road', 7), r = fai(x, '16:00');

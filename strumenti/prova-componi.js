@@ -48,9 +48,12 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     if (/sicur[oa]\b|verificat|garanti/i.test(ric.map(q => q[1].length + q[2]).join() + t.nota + (t.costo?.nota || '')) || !/li abbiamo letti/.test(t.nota)) return 'parole: ' + t.nota;
     return t.costo && (!t.costo.fonti.length || t.costo.fonti.some(([n, f]) => !n || !f.su.length)) ? 'fonti del costo' : '';
   };
+  // Per prova-tutto.js: dopo il nome quali percorsi comporre, e con --solo-percorsi ci si ferma lì. Senza niente si prova tutto
+  const QUALI = process.argv[2] && new RegExp(process.argv[2]);
   for (const { id: d } of cat.destinazioni) {
     const F = await file(d), terra = {}; new Function('window', fs.readFileSync(path.join(dir, d, 'mappa.js'), 'utf8'))(terra); const arte = fs.readFileSync(path.join(dir, '..', 'art.js'), 'utf8') + (fs.existsSync(path.join(dir, d, 'disegni.js')) ? fs.readFileSync(path.join(dir, d, 'disegni.js'), 'utf8') : '');
     for (const [x, variante] of F.D.routes.flatMap(y => [[y], ...(y.variants || []).map(w => [A.variante(y, F.D, w.id), w.id])])) {
+      if (QUALI && !QUALI.test(x.id)) continue;
       const guai = new Set(); let n = 0;
       for (const mese of x.months) for (const fatica of [1, 2, 3, 4, 5]) {
         const r = { mese, giorni: x.days.length, budget: 1, clima: 1, selvaggio: 3, fatica };
@@ -93,6 +96,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
       prova(`${x.id}${variante ? ':' + variante : ''}: ${n} viaggi composti senza errori`, n && !guai.size, [...guai]);
     }
   }
+  if (process.argv[3] === '--solo-percorsi') { console.log(`\n${ok} prove su ${ok + ko} superate`); process.exit(ko ? 1 : 0); }
 
   // In quanti e da dove
   const G = await file('croazia'), con = C.componi('prova', v0, G), senza = C.componi('prova', V.leggi(id), G), detto = t => JSON.stringify([t.chi, t.todo.map(q => q.slice(0, 3)), t.days.map(g => g.stops.map(s => s.p))]);

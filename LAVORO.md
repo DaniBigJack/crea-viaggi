@@ -1,6 +1,6 @@
 # How we work on crea-viaggi
 
-Read this first, in every chat. Then read your state file (`STATO-APP.md` or `STATO-CATALOGO.md`) and `catalogo/FORMATO.md`.
+Read this first, in every chat. Then read your state file (`STATO-APP.md` or `STATO-CATALOGO.md`). `catalogo/FORMATO.md` only when the work touches the catalogue or how the app reads it.
 The catalogue keeps its long story in `stato/`, one file for each destination and theme: read only the one you need.
 This repository is **public**: no private details, client names, keys, passwords or personal notes in any file or commit.
 
@@ -20,7 +20,7 @@ A web app in Italian. A person answers six questions (month, days, budget, clima
 | Edits | `*.js`, `*.css`, `index.html`, `strumenti/build.ps1`, `strumenti/sw-modello.js`, `strumenti/prova-abbina.js`, `strumenti/prova-componi.js`, `matching` in `catalogo/regole.json`, `STATO-APP.md` | `catalogo/<destination>/`, `catalogo/indice.json`, the rest of `catalogo/regole.json`, `catalogo/FORMATO.md`, `strumenti/valida.ps1`, `strumenti/prova-valida.ps1`, `strumenti/tempi.ps1`, `STATO-CATALOGO.md` |
 | Never edits | Destination folders, format, validator | App code |
 
-Since 24 December 2026 the overview chat (this account) and the app chat talk through the **mailbox**: branch `claude/posta`, rules in its `LEGGIMI.md`. Read your file there at the start of a chat and before publishing. Long lists of requests stay under "Requests to the other chat" in **your own** state file; the mailbox says that they are there. Daniele does not carry messages any more.
+Since 24 December 2026 the overview chat (this account) and the app chat talk through the **mailbox**: branch `claude/posta`, rules in its `LEGGIMI.md`. Read the new messages of your file there at the start of a chat and before publishing, never the whole file ("Saving credits"). Long lists of requests stay under "Requests to the other chat" in **your own** state file; the mailbox says that they are there. Daniele does not carry messages any more.
 `sw.js` and `catalogo/sommario.json` are generated: never edit them by hand.
 The app must understand everything `FORMATO.md` allows. A format change goes online only after the app can read it.
 
@@ -30,19 +30,32 @@ The app must understand everything `FORMATO.md` allows. A format change goes onl
 2. Read the files named above.
 3. Say in two lines what you are going to do.
 
+## Saving credits
+
+Everything a chat reads or prints is paid again at every following step. So:
+
+- **Mailbox:** the files are very long. Only the titles, then only the messages after the last one answered: `git show origin/claude/posta:per-app.md | grep '^## ' | tail -5`, then `| tail -40`.
+- **Big files** (`app.js`, `esperimenti.js`, `racconto.js`, `voli.js`, `crea.js`, `APP-COME-FUNZIONA.md`): search first, then read only those lines. The lines are long: add `| cut -c1-300`.
+- **History** (`stato/`): search it, or read the one file of the destination.
+- **While working,** only the tests of the part that changed. **All of them once, before publishing,** with one command that prints only what fails.
+- **Long commands run in the background.** No checking again and again while they run.
+- **No helper agents** unless Daniele asks: each one starts from zero and reads everything again.
+- **One subject, one chat.** When it is finished: state file, publish, and a new chat for the next one.
+- Daniele never needs a terminal: the chat has its own.
+
 ## Publishing
 
 **On 24 December 2026 Daniele gave the overview chat the lead and permission to work completely on its own, publishing included: do not wait for their ok.** Publish when all the checks below pass, then tell them what is new. **Confirmed by Daniele on 29 December 2026, for all the chats: "Publish without asking".** It replaces the "wait for a clear yes" of 28 December (mailbox message 94). The app chat does the same once Daniele has told it so in its own chat. Only one chat publishes at a time.
 
 1. `git fetch origin main` and merge it into your branch. For a conflict in `sw.js` or `sommario.json`, take either version: step 2 writes them again.
 2. After new or changed photos: `python strumenti/foto-leggere.py` (light copies: publish `foto/` too). Then `strumenti/build.ps1` (checks the catalogue, writes the generated files).
-3. All the tests, at the same time to save minutes: `node strumenti/` + `prova-abbina.js`, `prova-componi.js`, `prova-costi.js`, `prova-spese.js`, `prova-salvati.js`, `prova-ritardo.js`, `prova-voli.js`, `prova-pagine.js`, `prova-google.js`, `prova-trasloco.js`, `prova-privacy.js`, `prova-controlla.js`, `prova-modifiche.js`, `prova-giorni.js`, `prova-parole.js`, `prova-racconto.js`, `prova-contrari.js`, `prova-voglie.js`, `prova-servizio.js` (the AI service for the words, with a fake AI), `prova-vecchi.js` (after `git fetch`: every trip already made must still open; read its list of what people find changed). If the validator changed, also `strumenti/prova-valida.ps1`.
+3. All the tests, after `git fetch`: `node strumenti/prova-tutto.js`, in the background. It prints one line if all is well, otherwise only the NO lines and where the rest is. A new `prova-*.js` is included by itself. Then read in its folder what `vecchi.txt` says that people find changed. If the validator changed, also `strumenti/prova-valida.ps1`.
    A test on the real catalogue checks that nothing is wrong. It never asks that something is missing, nor which trip comes first: the catalogue changes every day.
 4. Open the app at phone size (390 x 844) and use what you changed.
 5. **Update your state file**, commit, push to your branch, then to `main`. Never force. If `main` has moved, go back to step 1.
 6. Check that the live site has the new version.
 
-The scripts must keep working on Windows PowerShell 5.1: plain ASCII, no newer syntax. In a cloud chat, install PowerShell 7 outside the repository:
+The scripts must keep working on Windows PowerShell 5.1: plain ASCII, no newer syntax. In a cloud chat, if `/opt/pwsh/pwsh` is not there, install PowerShell 7 outside the repository:
 
 ```bash
 mkdir -p /opt/pwsh && curl -sSL https://github.com/PowerShell/PowerShell/releases/download/v7.4.6/powershell-7.4.6-linux-x64.tar.gz | tar xz -C /opt/pwsh && chmod +x /opt/pwsh/pwsh
