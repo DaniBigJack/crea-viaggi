@@ -1,13 +1,13 @@
 {
   "format": 2,
-  "style": "no",
+  "style": "hr",
   "cover": [
     "Il libro delle storie",
     "Vulcani, traghetti e chiese senza chiodi: un capitolo per ogni luogo dei laghi e di Chiloé."
   ],
   "animal": {
     "k": "volpe",
-    "testo": "Sul retro del libro, la volpe: nel parco nazionale di Chiloé vive la volpe di Darwin, che incontrarla è un colpo di fortuna."
+    "testo": "Sul retro del libro, la volpe: nel parco nazionale di Chiloé vive lo «zorro chilote», la volpe dell'isola. È minacciata, e lì i cani non possono entrare."
   },
   "plates": {
     "puerto-varas-lago": [
@@ -84,43 +84,43 @@
     },
     "puerto-varas-chiesa": {
       "t": "Una chiesa con la nostalgia",
-      "s": "Nel 1915 cominciarono a costruirla sulla collina, guardando i disegni di una chiesa della Foresta Nera. Tre anni dopo era finita. Chi aveva attraversato un oceano poteva alzare gli occhi e vedere un pezzo di casa.",
-      "f": "I tetti rossi si riconoscono da quasi ogni strada.",
+      "s": "Le due chiese vicino alla piazza erano bruciate, una nel 1890 e una nel 1911. Così la nuova salì sulla collina, dove tutti potevano vederla. Il modello era una chiesa della Foresta Nera: chi aveva attraversato un oceano alzava gli occhi e vedeva un pezzo di casa.",
+      "f": "La costruirono tra il 1915 e il 1918.",
       "checked": true
     },
     "frutillar-museo": {
       "t": "Il paese delle fragoline",
-      "s": "Frutillar viene da «frutilla», la fragola cilena, che cresceva qui da sola. Nel 1856 arrivarono le prime famiglie tedesche: tagliarono il bosco, piantarono giardini e costruirono case di legno con il tetto a punta. Nel museo c'è la loro vita di ogni giorno.",
-      "f": "La fragola cilena può essere bianca.",
+      "s": "Frutillar viene da «frutilla», la fragola cilena. Lo fondarono nel 1856, e il paese crebbe intorno al molo. Le case di legno sono tenute così bene che a volte sembra un museo tutto intero. Quello vero ha un mulino ad acqua, la casa del fabbro e un campanile.",
+      "f": "I coloni tedeschi erano sul lago dal 1852.",
       "checked": true
     },
     "frutillar-lungolago": {
       "t": "Un teatro venuto da un incendio",
-      "s": "Nel 1996 bruciò l'albergo dove si suonava ogni estate. Così si decise di costruire un teatro vero, proprio sulla riva. Ci vollero dodici anni. Oggi ha una sala per più di mille persone e un vulcano come vicino di casa.",
+      "s": "Nel 1996 bruciò l'Hotel Frutillar, e le settimane di musica del paese restarono senza casa. Così si decise di costruire un teatro vero, proprio sulla riva. Ci vollero dodici anni. Oggi ha una sala per più di mille persone e un vulcano come vicino di casa.",
       "f": "Dal 2017 Frutillar è una città creativa della musica per l'Unesco.",
       "checked": true
     },
     "llanquihue": {
       "t": "Dove il lago diventa fiume",
-      "s": "Tutta l'acqua di questo lago enorme ha una sola idea: andare al mare. Esce da qui, da Llanquihue, e prende il nome di Maullín. Intorno, la gente fa salumi e formaggi con le ricette arrivate dalla Germania.",
+      "s": "Tutta l'acqua di questo lago enorme ha una sola idea: andare al mare. Esce da qui, da Llanquihue, e prende il nome di Maullín. Intorno, la gente fa salumi e formaggi come si usava nell'Europa da cui venivano le famiglie.",
       "f": "Un lago grande come il Llanquihue misura circa 870 chilometri quadrati.",
       "checked": true
     },
     "gita-vulcano": {
-      "t": "Il vulcano che Darwin vide di notte",
-      "s": "Nel gennaio del 1835 Charles Darwin era vicino ad Ancud e vide l'Osorno in eruzione. Lo scrisse nel suo diario. Il vulcano ha eruttato undici volte tra il 1575 e il 1869, poi si è addormentato. La neve sulla cima lo fa sembrare un disegno.",
-      "f": "È alto 2.652 metri.",
+      "t": "La principessa e il vulcano",
+      "s": "Dentro l'Osorno viveva il Pillan, uno spirito geloso. Per invidia dell'amore di Likanrayen cominciò a sputare fuoco. Un condor prese il cuore della ragazza e un ramo di canelo, l'albero sacro, e lo lasciò cadere nel cratere. Nevicò per mesi: dall'acqua nacquero i laghi, e il Pillan è ancora prigioniero sotto il ghiaccio.",
+      "f": "Nel gennaio 1835 Charles Darwin vide l'Osorno in eruzione da vicino Ancud, e lo scrisse nel diario.",
       "checked": true
     },
     "petrohue-cascate": {
       "t": "L'acqua contro la lava",
-      "s": "La lava dell'Osorno scese fino al lago e lasciò rocce nere e dure. Il fiume non si è fermato: ci passa in mezzo, stretto e veloce, e fa le cascate. Quando piove molto l'acqua cresce e il rumore anche.",
+      "s": "L'acqua del Lago Todos los Santos esce verso valle e trova la roccia nera del vulcano. Non si ferma: ci passa in mezzo, stretta e veloce, e fa le cascate. Con la pioggia spesso sono ancora più belle.",
       "f": "Il parco è del 1926: è il più antico del Cile.",
       "checked": true
     },
     "laguna-verde": {
       "t": "Uno specchio verde nel bosco",
-      "s": "È piccola e quieta, chiusa tra gli alberi vicino a Ensenada. Il verde cambia con la luce e con le nuvole. Molti passano dritti verso le cascate: chi si ferma sente solo gli uccelli e le gocce.",
+      "s": "È chiusa tra gli alberi, vicino a Ensenada. È una laguna di vulcano, di un verde che sembra finto. Le cascate sono poco più avanti: vale la pena fermarsi qui qualche minuto, in silenzio.",
       "f": "È lungo la strada, prima dell'ingresso del parco.",
       "checked": true
     },
@@ -169,7 +169,7 @@
     "angelmo": {
       "t": "Il porto che profuma di zuppa",
       "s": "Qui le barche arrivano piene e ripartono leggere. Accanto al mercato si cucina quello che è appena sceso dal molo. Fuori ci sono file di bancarelle con lana, cuoio e rame: è l'ultimo giro prima di tornare a casa.",
-      "f": "Puerto Montt è il punto dove molti cominciano il viaggio verso la Patagonia.",
+      "f": "La regione di Puerto Montt si chiama Los Lagos, ed è la porta della Patagonia cilena.",
       "checked": true
     }
   }

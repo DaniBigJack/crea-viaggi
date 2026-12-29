@@ -272,8 +272,8 @@
       "weather": true,
       "cost_eur": null,
       "cost_note": "Prezzo non trovato: si paga a bordo, in contanti.",
-      "text": "Dal Terminal Municipal di Castro. L'autobus passa da Dalcahue, sale sul traghetto per l'isola di Quinchao, dieci minuti appena, e attraversa Curaco de Vélez.",
-      "warning": "Orari da verificare al terminal. Appena arrivati ad Achao si chiede all'autista l'ora dell'ultimo ritorno.",
+      "text": "Tra il Terminal Municipal di Castro e Achao si passa da Dalcahue, dal traghetto dell'isola di Quinchao, dieci minuti appena, e da Curaco de Vélez.",
+      "warning": "Orari da verificare al terminal. All'andata si chiede all'autista a che ora parte l'ultimo autobus da Achao.",
       "sources": [
         "https://en.wikivoyage.org/wiki/Castro_(Chile)",
         "https://loslagos.travel/2026/08/04/iglesias-unesco-chiloe/",

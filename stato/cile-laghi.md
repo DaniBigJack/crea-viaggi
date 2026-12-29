@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/cile-laghi`, from main `b10ee6c`. Work of 29 December 2026.
 
-**State: part 2 is running. The plan is accepted by the lead chat (29 December 2026): trips 1 and 2; trip 3 only later. July and August stay. Being written now: the folder `catalogo/cile-laghi/`, first trip 1.**
+**State, 29 December 2026, evening: trips 1 and 2 are written and pass `valida.ps1`. 65 € and 75 € a day per person for two. 16 places, 5 drafts without a photo, 8 rides. Not on main, not published. Open points: section "Part 2: what is written". Trip 3 only later.**
 
 How sure a fact is:
 - **Page** = the page was opened and read on 29 December 2026.
@@ -114,7 +114,37 @@ The tourist office of Puerto Varas links to **www.busescruzdelsur.cl**: closed t
 - Every day needs a plan indoors. The first lines of the trip say the rain, the storms and the hantavirus alert.
 - The price is counted with COSTI.md and written as it comes out, also over 80 €. The number goes to the lead chat before the trip is closed.
 - One place for the stilt houses of Castro, not two: the photos do not say which row they show. Castro days with Dalcahue and Achao. Without a photo, so not in a trip: Chonchi, Cucao, El Tepual, market of Dalcahue, Vilupulli, Nercón, the museum of Frutillar.
-- Asked, waiting: the sites dtpr.gob.cl and ellanquihue.cl (bus fares) and 18 photo files. If the answer is no: "prezzo non trovato" on those rides.
+- The sites dtpr.gob.cl and ellanquihue.cl were opened and the 18 photos arrived: see "Part 2: what is written".
+
+## Part 2: what is written (29 December 2026, evening)
+
+| Trip | Days | Months | A day, two people | Alone | Wildness, effort | Beds |
+|---|---|---|---|---|---|---|
+| `cl-laghi-e-chiloe-piano` | 13, no car | April, May, July-October | **65 €** (65.3) | 95 € | 2, 1 | Puerto Varas 5, Ancud 1, Castro 4, Puerto Montt 2 |
+| `cl-vulcano-lago-isola` | 8, no car | the same | **75 €** (75.4) | 105 € | 3, 2 | Puerto Varas 4, Castro 3 |
+
+**How the price is made** (`costi.js`, a day for each of two): trip 1 beds 30, food 25, local rides 4, tickets and rides 6; trip 2 beds 28, food 25, local 4, tickets and rides 18.
+
+- Room 65 € a night: between Routard (40-70 €) and INE (70 € in August, 78 € in October). Food 25 €: the top of Routard's 20-25.
+- **Local rides 4 € a day is OUR estimate, no page gives it.** Without it `costi.js` gives no price. The lead chat has to say if it can stay.
+- The volcano tour is counted: 28,000 + 8,200 for the park. The boat to Peulla too: 51,000. From 7 September to 13 April the park asks 7,800 more on the boat day: said in the text, not in the count (about 1 € a day).
+- Puerto Montt-Castro and Puerto Varas-Castro: 6,000 CLP, **a fare of 2019** (Wikivoyage). Puerto Varas-Ancud: 6,500 CLP, Puerto Montt-Ancud in a guide **without a year**.
+- Ancud-Castro and Castro-Achao: no fare found, null, "Prezzo non trovato". The app says it by itself, with the days.
+
+**Fares, the two sites opened for us:** `ellanquihue.cl` and `www.ellanquihue.cl`: robots.txt lets only Googlebot in, so no article was opened. `dtpr.gob.cl`: "Ficha Los Lagos 2026" lists only the subsidised lines and has no fares. `www.dtpr.gob.cl` is closed by the proxy.
+
+**Trip 2 ends with a flight from Castro Mocopulli (MHC)**, so the ferry never stands before the flight home. LATAM and Sky fly to Santiago (en.wikipedia.org, Page). A flight search of 29 December 2026 found LATAM on Friday 16 and Sunday 18 April 2027 and nothing on Wednesday 14 April; one more search for 22 January found both. **Not every day, and winter was not checked**: the trip says so. The private car to the airport is 45,000 CLP each for two (nomades.com id1619) and is counted.
+
+**New facts (Page):**
+- Passenger train Llanquihue-Puerto Varas-Alerce-Puerto Montt (La Paloma), since 22 April 2025, by EFE Sur (en.wikipedia.org). Days, hours and fare not known: the site of the railway, www.efe.cl, is closed to this session. In the app only "orari e giorni da verificare in stazione". **It could replace buses in both trips: worth opening the site.**
+- The legend of Princess Likanrayen and the spirit of the Osorno, and the story of the pier and of the church of Puerto Varas: leaflet of the tourist office, turismo.ptovaras.cl. Used in the book.
+- The fox of the park of Chiloé is called "zorro chilote" on the pages we read: the name "Darwin's fox" is not in them, so it is not in the app.
+
+**Photos:** 15 of the 18 are used, in `catalogo/cile-laghi/img/`. Not used: 101412658 (Gamboa from far), 3261140432 (Dalcahue inside), 3395969090 (San Francisco inside). Small: `castro-chiesa` 666 pixels wide, `dalcahue` 687. The wooden house of 381175877 is a private building: no name in the text.
+
+**The facts of the book and of the quiz were checked again against the pages read**, and the ones without a source were taken out.
+
+**Still missing for 18-25 places:** photos of Chonchi, Cucao, Nercón and the two museums of Ancud (their drafts are written), and of the theatre of Frutillar.
 
 ## More facts read on 29 December 2026 (all Page)
 
@@ -232,5 +262,5 @@ List with authors and licences: `stato/cile-laghi-foto.md` on branch `claude/ins
 
 ## Sites closed to this session
 
-Outside the allowed network: pasesparques.cl, chileatiende.gob.cl, theclinic.cl, meteored.cl, openstreetmap.org and its services, wikidata.org, whc.unesco.org, loslagos.travel, chile.travel, registromuseoschile.cl, iglesiaschiloe.cl, ine.gob.cl. Wikipedia and Wikivoyage answer 429 to two pages in a row: 25 seconds between pages. On 29 December in the afternoon they refused twice: we stopped there.
+At the first check, outside the allowed network (many were opened later the same day): pasesparques.cl, chileatiende.gob.cl, theclinic.cl, meteored.cl, openstreetmap.org and its services, wikidata.org, whc.unesco.org, loslagos.travel, chile.travel, registromuseoschile.cl, iglesiaschiloe.cl, ine.gob.cl. Still closed: www.efe.cl (train), www.dtpr.gob.cl, latercera.com, www.busescruzdelsur.cl. Closed by their own robots.txt: ellanquihue.cl. Wikipedia and Wikivoyage answer 429 to two pages in a row: 25 seconds between pages. On 29 December in the afternoon they refused twice: we stopped there.
 Positions: es.wikipedia.org, "Anexo:Monumentos nacionales de la Región de Los Lagos" gives the point of the churches, the forts and the old quarters (Page).

@@ -274,7 +274,7 @@
           "title": "Il lago che si attraversa solo in barca",
           "art": "clbattello",
           "base": "puerto-varas",
-          "plan_b": "Se il battello non parte per il vento, si scambia con il giorno prima o con un giorno quieto: Frutillar, con il museo e il Teatro del Lago al coperto, oppure Llanquihue. Gli autobus locali passano spesso.",
+          "plan_b": "Se il battello non parte per il vento, si scambia con il giorno prima o con un giorno quieto: Frutillar, con il museo tedesco al coperto (chiuso il lunedì), oppure Llanquihue. Gli autobus locali passano spesso.",
           "stops": [
             {
               "block": "cl-battello-peulla",

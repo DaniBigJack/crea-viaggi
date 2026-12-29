@@ -101,6 +101,17 @@
       "block": "cl-gita-vulcano"
     },
     {
+      "q": "Nella leggenda, chi portò il ramo sacro fino al cratere dell'Osorno?",
+      "o": [
+        "Un condor",
+        "Un pescatore",
+        "Una volpe"
+      ],
+      "a": 0,
+      "x": "Poi nevicò per mesi, e il Pillan restò prigioniero del ghiaccio.",
+      "block": "cl-gita-vulcano"
+    },
+    {
       "q": "Da quale parola viene «Frutillar»?",
       "o": [
         "Frutilla, la fragola",
@@ -108,7 +119,7 @@
         "Freddo"
       ],
       "a": 0,
-      "x": "La fragola cilena cresceva qui da sola.",
+      "x": "Il paese porta il nome della fragola cilena.",
       "block": "cl-frutillar-museo"
     },
     {

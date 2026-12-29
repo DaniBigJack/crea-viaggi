@@ -120,7 +120,7 @@
       "cost_eur": 2.8,
       "optional": false,
       "weather": false,
-      "text": "A Frutillar Bajo le case di legno guardano il lago, con i giardini curati e i tetti a punta. Il Museo Colonial Alemán racconta chi arrivò qui dalla Germania nell'Ottocento, quando intorno c'era solo foresta. È la visita giusta per una mattina di pioggia.",
+      "text": "A Frutillar Bajo le case di legno guardano il lago, con i giardini curati e i tetti a punta. Il Museo Colonial Alemán racconta le famiglie arrivate dalla Germania nell'Ottocento, con il mulino ad acqua, la casa del fabbro e il campanile. È la visita giusta per una mattina di pioggia.",
       "open": [
         "10:00",
         "12:15"
@@ -225,10 +225,10 @@
       "cost_eur": 0,
       "optional": false,
       "weather": false,
-      "text": "La cittadina più tranquilla del lago, a pochi chilometri da Puerto Varas. Qui l'acqua del lago comincia il suo viaggio verso l'oceano: diventa il fiume Maullín. Si cammina sulla riva, si guarda il vulcano dall'altra parte e si assaggiano salumi e formaggi fatti alla maniera tedesca.",
+      "text": "La cittadina più tranquilla del lago, a pochi chilometri da Puerto Varas. Qui l'acqua del lago comincia il suo viaggio verso l'oceano: diventa il fiume Maullín. Si cammina sulla riva, si guarda il vulcano dall'altra parte e si assaggiano salumi e formaggi del posto. Dal 2025 da Puerto Varas ci va anche un treno.",
       "open": "light",
       "car_free": true,
-      "warning": "È una passeggiata all'aperto: con la pioggia forte si resta a Puerto Varas.",
+      "warning": "È una passeggiata all'aperto: con la pioggia forte si resta a Puerto Varas. Orari e giorni del treno da verificare in stazione.",
       "art": "cllago",
       "photo": "llanquihue",
       "chapter": "llanquihue",
@@ -236,7 +236,8 @@
       "sources": [
         "https://loslagos.travel/fr/2025/04/01/frutillar-heritage-allemand-lac-llanquihue/",
         "https://en.wikivoyage.org/wiki/Frutillar",
-        "https://en.wikipedia.org/wiki/Puerto_Varas"
+        "https://en.wikipedia.org/wiki/Puerto_Varas",
+        "https://en.wikipedia.org/wiki/Llanquihue_%E2%80%93_Puerto_Montt_Line"
       ],
       "checked_at": "2026-12-29"
     },
@@ -264,7 +265,7 @@
         11,
         12
       ],
-      "duration_h": 11.2,
+      "duration_h": 11.17,
       "difficulty": 1,
       "wild": 3,
       "cost_eur": 33.4,
