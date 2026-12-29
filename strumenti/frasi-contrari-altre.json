@@ -278,5 +278,19 @@
 ["sciare no, neve si",{"clima":0}],
 ["da Bologna con volo diretto, 6 giorni ad aprile, siamo in due",{"citta":"bologna","giorni":6,"mese":4,"persone":2}],
 ["una settimana a maggio in due, mare e paesini",{"giorni":7,"mese":5,"persone":2,"voglie":["mare","citta"]}],
-["10 giorni in Thailandia a gennaio, spesa media",{"giorni":10,"mete":"thailandia","mese":1,"budget":1}]
+["10 giorni in Thailandia a gennaio, spesa media",{"giorni":10,"mete":"thailandia","mese":1,"budget":1}],
+["vogliamo svegliarci con le mucche",{"selvaggio":[null,3,4,5]}],
+["addormentarci con i grilli",{"selvaggio":[null,3,4,5]}],
+["la sera solo grilli e lucciole",{"selvaggio":[null,3,4,5]}],
+["il gallo come sveglia, 6 giorni a giugno",{"selvaggio":[null,3,4,5],"giorni":6,"mese":6}],
+["pecore, pastori e nient'altro",{"selvaggio":[null,3,4,5]}],
+["vorrei guardare le stelle senza luci intorno",{"selvaggio":[null,3,4,5]}],
+["una baita con la stufa a legna",{"selvaggio":[null,3,4,5]}],
+["il gallo alle cinque no, per pieta",{"selvaggio":[null,1,2,3]}],
+["siamo cresciuti fra le mucche, stavolta vogliamo la citta",{"voglie":["citta"],"selvaggio":[null,1,2]}],
+["un albergo a cinque stelle",{"selvaggio":[null,1,2],"budget":[null,2]}],
+["assaggiare il formaggio di capra e il pecorino",{}],
+["a cavallo tra maggio e giugno",{}],
+["la mattina ci svegliano le mucche",{"selvaggio":[null,3,4,5]}],
+["le mucche mi fanno paura",{"selvaggio":[null,1,2,3]}]
 ]

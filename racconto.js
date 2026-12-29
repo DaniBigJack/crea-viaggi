@@ -267,7 +267,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     // "La città mi manda in tilt", "il villaggio con l'animazione è il mio incubo", "giugno per me è sacro": un commento che non dice di volerlo, anche qualche parola dopo
     const commento = (post, z) => { for (let p = 0, n = 0; n < 5 && p >= 0; n++, p = post.indexOf(' ', p + 1)) { const w = post.slice(p).match(/^ ([a-z']+)/)?.[1]; if (!w || /^(?:dove|che|quando|si|ma)$/.test(w)) return false; if (/^(?:mi|ci|e)$/.test(w) && (w !== 'e' || verbo(z + p + 1))) return !BUONO.test(post.slice(p)); } return false; };
     // Che cosa dicono le parole intorno: '' niente, 'no' si rifiuta, 'boh' non si capisce, 'uno' lo vuole uno solo, 'meta' sì ma con qualcosa ("isolato, ma con un bar vicino"), 'altro' parla di un'altra cosa
-    const giudizio = (k, a, z) => {
+    const giudizio = (k, a, z, immagine) => {
       const [i, f] = pezzo(a, z), pre = t.slice(i, a), post = t.slice(z, f), dopo = t.slice(f), numeri = ['mese', 'giorni', 'persone', 'soldi'].includes(k);
       if (DOMANDA_NO.test(dopo) || EVITA.test(dopo)) return 'no'; if (DICONO.test(pre)) return numeri ? 'uno' : 'boh';
       if (SE.test(pre) || numeri && k !== 'mese' && SE.test(t.slice(Math.max(...['.', ';', '!', '?', '\n', ' ma ', ' pero '].map(s => t.lastIndexOf(s, a - 1))) + 1, a))) return 'boh';
@@ -283,7 +283,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
       if (nega || /^(?:il|la|l'|i|le)\b/.test(t.slice(a, z)) && SENZA_VERBO.test(t.slice(Math.max(0, a - 40), a))) return 'boh'; if (rifiuta) return 'no'; if (RIFIUTO_DOPO.test(post)) return 'no'; if (NON_DOPO.test(post) || CASA.test(t.slice(i, f))) return 'boh';
       const pezzetto = t.slice(i, f); if (k === 'voglie' && (/^ ne (?!vogl|vorr|cerc)/.test(post) || t.slice(a, z) === 'bagno' && / in $/.test(pre))) return 'boh';
       if (k === 'clima' && COL.test(pre) || CATTIVO.test(pezzetto) || /^ ?(?:ma|pero) /.test(dopo) && CATTIVO.test(dopo.slice(0, 40))) return 'boh';
-      if (k !== 'fatica' && !VOLERE.test(pezzetto) && VERBO.test(pre + ' ' + post) && tiene(pre + ' ' + post).length > 1) return 'boh';
+      if (k !== 'fatica' && !immagine && !VOLERE.test(pezzetto) && VERBO.test(pre + ' ' + post) && tiene(pre + ' ' + post).length > 1) return 'boh';
       if (!VOLERE.test(pre) && commento(post, z)) return 'boh';
       if (k === 'selvaggio' && /^(?: [a-z]+){0,2}[, ]+(?:ma|pero) (?:con|vicin|anche)/.test(t.slice(z))) return 'meta';
       if (k !== 'voglie') {
@@ -296,7 +296,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     const trova = (r, fai) => { for (const m of [...v.matchAll(typeof r === 'string' ? re(r) : r)]) { const a = m.index, z = a + m[0].length; if (!m[0] || v.slice(a, z).includes('#')) continue; const e = fai(m, a, z); if (e !== false && e !== 'resta') leva(a, z); } };
     // vv: le risposte possibili. forse: da sola non basta a rispondere. meglio: quella che si prende se niente la contraddice
     // Una parola negata non risponde mai: "non vogliamo un posto freddo" non vuol dire freddo. I modi di dire con la negazione dentro ("non troppo caldo") si leggono prima, interi
-    const dice = (k, vv, a, z, altro = {}) => { const no = !['mese', 'giorni'].includes(k) && nega(a); const V = [].concat(vv), g = no ? '' : giudizio(k, a, z), [n1, n2] = CONTRARI[k] || [], per = scritto(a, z);
+    const dice = (k, vv, a, z, altro = {}) => { const no = !['mese', 'giorni'].includes(k) && nega(a); const V = [].concat(vv), g = no ? '' : giudizio(k, a, z, altro.immagine), [n1, n2] = CONTRARI[k] || [], per = scritto(a, z);
       if (g === 'altro' && !['mese', 'giorni'].includes(k)) return; if (g === 'boh') incerti.push(a);
       voci[k].push({ a, v: no ? [] : V, per, ...altro, ...(no && { forse: true }), ...(g && { forse: true, debole: true, meglio: undefined }), ...(g === 'no' && { v: n2 && V.length ? Array.from({ length: n2 - n1 + 1 }, (_, i) => n1 + i).filter(n => !V.includes(n)) : [], ...(k === 'mese' && { tranne: V[0] }) }), ...(g === 'meta' && { v: V.includes(5) ? [3, 4] : [2, 3] }), ...((g === 'boh' || g === 'altro') && { v: [], libera: true }) }); };
 
@@ -474,6 +474,8 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     trova(re(`\\b(?:non|niente|senza) ${FRA}(?:di )?(?:troppo )?selvagg\\w+`), (m, a, z) => dice('selvaggio', /troppo/.test(m[0]) ? [2, 3] : [1, 2], a, z, { forse: true }));
     trova(re(`\\b(?:non|niente|senza) ${FRA}(?:troppe |tante )?comod\\w+`), (m, a, z) => dice('selvaggio', [3, 4, 5], a, z, { forse: true }));
     trova(/\blontan\w+ da tutt\w+|\blontan\w+ da (?:ogni|qualsiasi|qualunque) (?:luc|rumor|strad|cas|citt|paes)\w+|\bin mezzo al nulla|\bfuori dal mondo|\b(?:sperdut|remot|isolat)[oaie]\b|\b(?:dove )?non (?:c'e|ci sia|va|vada|si vede|passa) (?:mai )?nessuno\b|\bsenza (?:vedere|incontrare) (?:mai )?nessuno\b/g, (m, a, z) => dice('selvaggio', 5, a, z));
+    // Immagini di campagna: "svegliarci con le mucche", "addormentarci con i grilli". Quanto selvaggio non si sa, ma comodo no: l'AI sceglie solo fra queste. La parola resta da leggere. "Formaggio di capra" è cibo
+    trova(/\b(?:mucc(?:a|he)|vacche|pecor[ae]|capr[ae]|caprett\w+|asin(?:o|i|ell\w+)|gall(?:o|i)|galline|grill[oi]|cical[ae]|lucciol[ae]|civett[ae]|gufi|cinghial[ei]|cervi|marmott[ae]|pastor[ei]|pascol[oi]|malg[ah]e?|fienil[ei]|stall[ae]|stufa a legna|cielo stellato|via lattea|(?:guard\w+|cont\w+|sotto|vedere) (?:le )?stelle|luci intorno)\b/g, (m, a, z) => prima(a, 'di|al|alla') && /^(?:mucc|vacc|pecor|capr|asin|cingh|cerv|gall)/.test(m[0]) ? 'resta' : (dice('selvaggio', [3, 4, 5], a, z, { forse: true, immagine: true }), 'resta'));
     trova(/\b(?:in mezzo|immers\w+|dentro|persi|circondat\w+) (?:a|al|alla|alle|ai|agli|nella|nel|nei|nelle|dalla|dal|dai|dalle)(?: \w+)? (?:natura|bosc\w+|forest\w+|montagn\w+|mont[ei]|verde|giungla)\b/g, (m, a, z) => (dice('selvaggio', [4, 5], a, z, { forse: true }), 'resta'));
     trova(/\b(?:natura |posti? |molto )?(?:selvagg\w+|wild|incontaminat\w+)\b/g, (m, a, z) => { dice('selvaggio', [4, 5], a, z, { meglio: 4 }); });
     trova(/\b(?:lontan\w+ dal(?:la folla|la gente|le folle| turismo| caos)|(?:poc|men|nient|no|senza|zero|pochissim)\w* (?:turist\w*|folla|gente)|poco turistic\w+|fuori dai? (?:giri|percorsi|rotte) turistic\w+|avventur\w+)\b/g, (m, a, z) => { dice('selvaggio', [4, 5], a, z, { forse: true }); });
