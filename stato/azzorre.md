@@ -69,6 +69,13 @@ The table in "part 1" below is older: most of it came from search results. **The
 - The two tours have no `at`: the hour of departure is not published, and so a late landing never loses the tour of day 2.
 - `prices.local` 1.20 = two rides of the minibus of Horta. All the other rides are in the stops.
 
+**`az-sao-miguel-senza-auto`**, "Laghi e vulcani senza guidare", 5 days, PDL, all year, effort 2, wildness 4. Four nights in Ponta Delgada: tour of Sete Cidades, tour of Lagoa do Fogo and the town, Furnas and back by bus. Two people: 95 euros a day each, 105 from June to August. All its rides have a price.
+
+- To Furnas at 9:00, back at 17:10 with line 110, both every day of the week (`az-bus-furnas-ritorno`, inside the day ticket). After it only 17:21 at weekends: the text says so, with the price of a taxi (about 35 euros).
+- The day ticket is sold at a counter that is closed on Saturday afternoon and Sunday; the price of a single ticket is not published.
+
+**Measure, both trips:** answers without a car (29,700) with fewer than three trips 629 to 476, with none 20 to 14 (13 days alone: 541 and 20).
+
 **Caldeira Velha is closed** since 5 December 2026 for storm damage; "reopening is expected in early April 2027" (notice on futurismo.pt). The lead chat corrected the block (`closed_dates` until 31 March 2027 and the warning). Here only the ride `az-giro-lagoa-fogo` speaks of it. **Read it again at the end of March 2027.**
 
 **To read again:** ferry hours for spring and summer 2027: **ask to open atlanticoline.pt in April 2027**, no other allowed page has them; bus hours of Pico for July and August (June); taxi prices with a date; the price of the taxi to Porto do Calhau; if the entrance of Caldeira Velha is in the tour of 52.50 €.
