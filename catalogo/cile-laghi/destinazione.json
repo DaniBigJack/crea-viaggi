@@ -1,0 +1,714 @@
+{
+  "format": 2,
+  "id": "cile-laghi",
+  "name": "Laghi del Cile e Chiloé",
+  "country": "Cile",
+  "continent": "america-sud",
+  "language": "spagnolo",
+  "thanks": "Gracias",
+  "timezone": "America/Santiago",
+  "currency": {
+    "code": "CLP",
+    "symbol": "$",
+    "name": "peso cileno",
+    "per_eur": 1084.02,
+    "checked_at": "2026-12-29",
+    "sources": [
+      "https://open.er-api.com/v6/latest/EUR"
+    ]
+  },
+  "text": "Vulcani innevati che si specchiano nei laghi, cittadine di legno fondate dai coloni tedeschi e, oltre un canale, l'isola di Chiloé con le sue chiese senza chiodi e le case sull'acqua. Fa fresco tutto l'anno e piove spesso: si viene per i colori dopo la pioggia, le zuppe calde e la calma.",
+  "cover": "castro-palafitte",
+  "categories": {
+    "laghi": "Laghi",
+    "natura": "Vulcani e cascate",
+    "chiese": "Chiese di legno",
+    "citta": "Città e case di legno",
+    "storia": "Storia",
+    "mare": "Porti e baie"
+  },
+  "counters": [
+    [
+      "laghi, vulcani e cascate",
+      [
+        "laghi",
+        "natura"
+      ]
+    ],
+    [
+      "chiese",
+      [
+        "chiese"
+      ]
+    ],
+    [
+      "porti e baie",
+      [
+        "mare"
+      ]
+    ],
+    [
+      "passeggiate in città",
+      [
+        "citta",
+        "storia"
+      ]
+    ]
+  ],
+  "labels": [
+    [
+      "Puerto Varas",
+      -41.317,
+      -72.983,
+      "c"
+    ],
+    [
+      "Frutillar",
+      -41.134,
+      -73.029,
+      "c"
+    ],
+    [
+      "Puerto Montt",
+      -41.474,
+      -72.945,
+      "c"
+    ],
+    [
+      "Ancud",
+      -41.868,
+      -73.829,
+      "c"
+    ],
+    [
+      "Castro",
+      -42.481,
+      -73.764,
+      "c"
+    ],
+    [
+      "Achao",
+      -42.473,
+      -73.491,
+      "c"
+    ]
+  ],
+  "airports": [
+    {
+      "code": "PMC",
+      "name": "Puerto Montt El Tepual",
+      "ll": [
+        -41.438611,
+        -73.093889
+      ],
+      "before_min": null,
+      "to_town": "Puerto Varas è a 22 km. La sera e d'inverno la cosa più semplice è un'auto privata prenotata almeno 3 giorni prima: in due 17.500 pesos a testa, l'autista aspetta con un cartello. In aeroporto ci sono anche taxi e navette.",
+      "sleep": null,
+      "sources": [
+        "https://www.nomades.com/puerto-varas/transfer-aeropuerto-id1701",
+        "https://en.wikivoyage.org/wiki/Puerto_Montt",
+        "https://turismo.ptovaras.cl/"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "code": "MHC",
+      "name": "Castro Mocopulli",
+      "ll": [
+        -42.34028,
+        -73.71556
+      ],
+      "before_min": null,
+      "to_town": "Un aeroporto piccolo sull'isola di Chiloé, a una ventina di chilometri da Castro, con voli per Santiago non tutti i giorni: da verificare prima di scegliere le date. Un'auto privata costa in due 45.000 pesos a testa: molto, per una strada corta. Conviene chiedere all'alloggio anche il prezzo di un taxi.",
+      "sleep": null,
+      "sources": [
+        "https://www.nomades.com/castro/transfer-aeropuerto-id1619",
+        "https://en.wikipedia.org/wiki/Mocopulli_Airport",
+        "https://chile.travel/atractivos/ancud-y-castro/",
+        "https://www.routard.com/fr/guide/ameriques/chili/isla-de-chiloe-ile-de-chiloe/castro"
+      ],
+      "checked_at": "2026-12-29"
+    }
+  ],
+  "hubs": [
+    {
+      "id": "frutillar-paese",
+      "name": "Frutillar Bajo",
+      "kind": "station",
+      "ll": [
+        -41.134096,
+        -73.02892
+      ]
+    },
+    {
+      "id": "llanquihue-paese",
+      "name": "Llanquihue",
+      "kind": "station",
+      "ll": [
+        -41.264,
+        -73.002
+      ]
+    },
+    {
+      "id": "dalcahue-paese",
+      "name": "Dalcahue",
+      "kind": "station",
+      "ll": [
+        -42.379138,
+        -73.647436
+      ]
+    },
+    {
+      "id": "achao-paese",
+      "name": "Achao, isola di Quinchao",
+      "kind": "station",
+      "ll": [
+        -42.4727,
+        -73.4912
+      ]
+    }
+  ],
+  "prices": {
+    "high": [
+      1,
+      2
+    ],
+    "bed": {
+      "eur": 65,
+      "sources": [
+        "https://www.routard.com/fr/guide/a/argent-et-budget/ameriques/chili",
+        "https://www.ine.gob.cl/docs/default-source/actividad-del-turismo/boletines/2026/emat-agosto-2026.pdf",
+        "https://www.ine.gob.cl/docs/default-source/actividad-del-turismo/boletines/2026/maqueta_emat_dataoctubre2026.pdf"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    "food": {
+      "eur": 25,
+      "sources": [
+        "https://www.routard.com/fr/guide/a/argent-et-budget/ameriques/chili",
+        "https://loslagos.travel/2026/08/21/curanto-chilote/"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    "local": {
+      "eur": 0,
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Frutillar",
+        "https://en.wikivoyage.org/wiki/Castro_(Chile)"
+      ],
+      "checked_at": "2026-12-29"
+    }
+  },
+  "bases": [
+    {
+      "id": "puerto-varas",
+      "name": "Puerto Varas",
+      "ll": [
+        -41.3167,
+        -72.9833
+      ],
+      "sleep": {
+        "area": "In centro, tra la piazza e il lungolago",
+        "why": "La gita al vulcano passa a prendere negli alloggi del centro, e da qui partono gli autobus per Frutillar, Petrohué e Chiloé.",
+        "avoid": "D'inverno le stufe a legna riempiono l'aria di fumo la mattina presto e la sera: conviene chiedere come è scaldata la camera.",
+        "parking": null,
+        "busy": [
+          1,
+          2
+        ],
+        "search": "centro, Puerto Varas",
+        "sources": [
+          "https://en.wikivoyage.org/wiki/Puerto_Varas",
+          "https://turismo.ptovaras.cl/",
+          "https://www.nomades.com/puerto-varas/volcan-osorno-saltos-del-petrohue-id538"
+        ],
+        "checked_at": "2026-12-29"
+      }
+    },
+    {
+      "id": "ancud",
+      "name": "Ancud",
+      "ll": [
+        -41.8682,
+        -73.8287
+      ],
+      "sleep": {
+        "area": "In centro, tra la piazza e il terminal degli autobus",
+        "why": "Il forte, la baia e i due musei al coperto si raggiungono a piedi, e la mattina dopo l'autobus è vicino.",
+        "avoid": null,
+        "parking": null,
+        "busy": [
+          1,
+          2
+        ],
+        "search": "Plaza de Armas, Ancud",
+        "sources": [
+          "https://en.wikivoyage.org/wiki/Ancud",
+          "https://www.routard.com/fr/guide/ameriques/chili/isla-de-chiloe-ile-de-chiloe/ancud"
+        ],
+        "checked_at": "2026-12-29"
+      }
+    },
+    {
+      "id": "castro",
+      "name": "Castro",
+      "ll": [
+        -42.4814,
+        -73.7639
+      ],
+      "sleep": {
+        "area": "In centro, vicino alla Plaza de Armas",
+        "why": "La chiesa e i terminal degli autobus per Dalcahue, Achao e Puerto Montt sono a pochi isolati. A Gamboa si può anche dormire dentro una palafitta.",
+        "avoid": null,
+        "parking": null,
+        "busy": [
+          1,
+          2
+        ],
+        "search": "Plaza de Armas, Castro",
+        "sources": [
+          "https://en.wikivoyage.org/wiki/Castro_(Chile)",
+          "https://loslagos.travel/2023/08/16/10-cosas-que-puedes-hacer-este-invierno-en-chiloe/"
+        ],
+        "checked_at": "2026-12-29"
+      }
+    },
+    {
+      "id": "puerto-montt",
+      "name": "Puerto Montt",
+      "ll": [
+        -41.4742,
+        -72.945
+      ],
+      "sleep": {
+        "area": "In centro, tra la piazza e il lungomare",
+        "why": "Il terminal degli autobus è a 10-15 minuti a piedi, e l'aeroporto a mezz'ora d'auto.",
+        "avoid": "Nel terminal si tengono d'occhio le borse: i furti negli aeroporti e nelle stazioni sono frequenti.",
+        "parking": null,
+        "busy": [
+          1,
+          2
+        ],
+        "search": "centro, Puerto Montt",
+        "sources": [
+          "https://en.wikivoyage.org/wiki/Puerto_Montt",
+          "https://www.nomades.com/puerto-montt/transfer-aeropuerto-id2203",
+          "https://www.viaggiaresicuri.it/schede_paese/pdf/CHL.pdf"
+        ],
+        "checked_at": "2026-12-29"
+      }
+    }
+  ],
+  "climate": {
+    "base": "puerto-montt",
+    "tmax_c": [
+      20.0,
+      19.9,
+      18.1,
+      15.1,
+      12.9,
+      10.5,
+      10.2,
+      11.2,
+      12.9,
+      14.5,
+      16.5,
+      18.5
+    ],
+    "tmin_c": [
+      9.2,
+      8.9,
+      8.1,
+      6.5,
+      5.7,
+      4.4,
+      3.5,
+      3.8,
+      4.1,
+      5.4,
+      6.9,
+      8.3
+    ],
+    "years": "1991–2020",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Puerto_Montt"
+    ],
+    "checked_at": "2026-12-29"
+  },
+  "periods": [
+    {
+      "name": "Natale e Capodanno",
+      "from": "12-24",
+      "to": "01-01",
+      "before": "La spesa si fa oggi: a Natale e a Capodanno quasi tutto è chiuso per legge.",
+      "text": "Il 25 dicembre e il 1° gennaio la legge chiude quasi tutti i negozi. È anche l'inizio dell'estate cilena: camere più piene.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Chile"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "name": "Pasqua",
+      "from": "2027-03-26",
+      "to": "2027-03-28",
+      "text": "Il venerdì e il sabato santo sono festa nazionale. I musei di Ancud chiudono il venerdì, e i cileni viaggiano per il fine settimana.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Chile",
+        "https://www.registromuseoschile.cl/663/w3-article-50659.html",
+        "https://loslagos.travel/2026/03/13/feriados-2026-en-chile-el-calendario-definitivo-para-tus-escapadas-al-sur/"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "name": "Festa del lavoro",
+      "from": "05-01",
+      "to": "05-01",
+      "before": "Domani è il 1° maggio: quasi tutti i negozi chiudono, la spesa si fa oggi.",
+      "text": "È il giorno in cui chiudono più negozi in tutto l'anno. Chiusi anche i musei di Ancud e di Frutillar.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Chile",
+        "https://www.registromuseoschile.cl/663/w3-article-50747.html",
+        "https://www.registromuseoschile.cl/663/w3-article-50659.html"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "name": "Glorie navali",
+      "from": "05-21",
+      "to": "05-21",
+      "text": "Festa nazionale: si ricorda una battaglia sul mare. I musei di Ancud sono chiusi.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Chile",
+        "https://www.registromuseoschile.cl/663/w3-article-50659.html"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "name": "Vergine del Carmen",
+      "from": "07-16",
+      "to": "07-16",
+      "text": "Festa della patrona del Cile: uffici chiusi, e autobus e camere più pieni se cade vicino al fine settimana.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Chile"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "name": "Fiestas Patrias",
+      "from": "09-17",
+      "to": "09-20",
+      "before": "La spesa si fa oggi: il 18 e il 19 settembre chiudono quasi tutti.",
+      "text": "La festa più grande del Cile. Il 18 e il 19 settembre quasi tutti i negozi chiudono per legge, e chiude anche il museo delle chiese di Ancud. È però il momento più allegro dell'anno. Autobus e camere si prenotano molto prima.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Chile",
+        "https://www.registromuseoschile.cl/663/w3-article-50659.html",
+        "https://loslagos.travel/2026/03/13/feriados-2026-en-chile-el-calendario-definitivo-para-tus-escapadas-al-sur/"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "name": "Ognissanti e festa evangelica",
+      "from": "10-31",
+      "to": "11-01",
+      "text": "Due giorni di festa vicini: molti negozi chiusi, e chiuso il Museo delle Chiese di Ancud.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Public_holidays_in_Chile",
+        "https://www.registromuseoschile.cl/663/w3-article-115869.html"
+      ],
+      "checked_at": "2026-12-29"
+    }
+  ],
+  "good_to_know": [
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Fino al 31 luglio 2027 il Cile è in allerta sanitaria per l'hantavirus, una malattia grave portata da un roditore di campagna. La Farnesina chiede prudenza in campeggi, rifugi, baite e case di campagna. Per questo qui si dorme sempre in città: si scelgono camere pulite e arieggiate, e nei boschi si resta sui sentieri."
+    },
+    {
+      "months": [
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "text": "Nei mesi di questi viaggi piove da 14 a 18 giorni al mese, e a luglio la massima è di 10 gradi. I giorni sono corti: a metà luglio poco più di nove ore di luce, a metà ottobre tredici. Ogni giornata ha un piano al coperto."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Con una tempesta possono fermarsi i traghetti di Chacao e chiudersi strade e parchi. Il giorno prima si guardano gli avvisi di Senapred, la protezione civile, e si chiede all'alloggio. Mai mettere il traghetto e il volo di ritorno nello stesso giorno."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "Gli orari degli autobus per Chiloé non li abbiamo trovati scritti: si chiedono al terminal il giorno prima, o a Cruz del Sur (busescds.online). Per i minibus di Petrohué si chiede il ritorno all'autista già all'andata."
+    },
+    {
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "text": "D'inverno le chiese di Chiloé aperte ai visitatori sono quattro: Castro, Dalcahue, Achao e Chonchi (ufficio del turismo, 2023). Gli orari cambiano con la stagione: si guardano su iglesiaschiloe.cl."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "In mercati e chioschi servono contanti in pesos. Al ristorante si lascia di solito il 10%, e spesso è già proposto sul conto."
+    },
+    {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "text": "All'arrivo si dichiarano cibo, semi e piante: chi non lo fa paga una multa. La ricevuta della polizia di frontiera (PDI) si tiene fino alla partenza."
+    }
+  ],
+  "packing": [
+    [
+      "guscio",
+      "Giacca impermeabile con il cappuccio",
+      "Piove più di un giorno su due, spesso con il vento: l'ombrello non basta"
+    ],
+    [
+      "scarpe",
+      "Scarpe impermeabili con la suola buona",
+      "Le passerelle di legno e le strade bagnate scivolano"
+    ],
+    [
+      "strati",
+      "Pile, maglia termica e berretto",
+      "Le massime stanno tra 10 e 15 gradi, e le case di legno non sono sempre calde",
+      {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    [
+      "guanti",
+      "Guanti e sciarpa",
+      "Sul vulcano e in barca il vento è gelido",
+      {
+        "blocks": [
+          "cl-gita-vulcano",
+          "cl-battello-peulla"
+        ]
+      }
+    ],
+    [
+      "pantaloni",
+      "Un secondo paio di pantaloni e di calze a portata di mano",
+      "Quando ci si bagna, ci si cambia al caldo"
+    ],
+    [
+      "sacca",
+      "Un sacchetto stagno per telefono e documenti",
+      "Per i giorni di pioggia e per il traghetto"
+    ],
+    [
+      "sole",
+      "Occhiali da sole e crema",
+      "Sulla neve e sul lago il riflesso è forte anche con il freddo",
+      {
+        "blocks": [
+          "cl-gita-vulcano"
+        ]
+      }
+    ],
+    [
+      "contanti",
+      "Pesos in banconote piccole",
+      "Mercati, chiese e autobus locali non prendono sempre la carta"
+    ],
+    [
+      "presa",
+      "Un adattatore universale",
+      "Per le prese diverse dalle nostre"
+    ],
+    [
+      "passaporto",
+      "Passaporto e una copia",
+      "Si mostra all'ingresso dei parchi, insieme al biglietto"
+    ]
+  ],
+  "phrases": [
+    [
+      "Buenos días",
+      "Buongiorno",
+      "buènos dìas"
+    ],
+    [
+      "Gracias",
+      "Grazie",
+      "gràsias"
+    ],
+    [
+      "Por favor",
+      "Per favore",
+      "por favòr"
+    ],
+    [
+      "¿Cuánto cuesta?",
+      "Quanto costa?",
+      "quànto quèsta?"
+    ],
+    [
+      "¿A qué hora sale el bus?",
+      "A che ora parte l'autobus?",
+      "a che òra sàle el bus?"
+    ],
+    [
+      "¿A qué hora vuelve el último?",
+      "A che ora torna l'ultimo?",
+      "a che òra vuèlve el ùltimo?"
+    ],
+    [
+      "¿Hay ferry hoy?",
+      "Oggi c'è il traghetto?",
+      "ài fèrri oi?"
+    ],
+    [
+      "¿Está abierta la iglesia?",
+      "È aperta la chiesa?",
+      "està abièrta la iglèsia?"
+    ],
+    [
+      "Está lloviendo",
+      "Sta piovendo",
+      "està iovièndo"
+    ],
+    [
+      "¡Qué rico!",
+      "Che buono!",
+      "che rrìco"
+    ],
+    [
+      "La cuenta, por favor",
+      "Il conto, per favore",
+      "la quènta, por favòr"
+    ]
+  ],
+  "entry": {
+    "documents": "Serve il passaporto, valido per tutto il viaggio. All'arrivo si compila la dichiarazione per cibo, semi e piante (SAG): chi non dichiara paga una multa. Si conserva la ricevuta della polizia di frontiera (PDI) fino alla partenza. Un minore con un solo genitore ha bisogno di un'autorizzazione.",
+    "visa": "Non serve per turismo fino a 90 giorni.",
+    "health": "Nessun vaccino obbligatorio dall'Italia; la Farnesina consiglia quello per l'epatite A, sentito il medico. Fino al 31 luglio 2027 c'è l'allerta per l'hantavirus: si evitano campeggi, rifugi, baite e case di campagna. Gli ospedali di Puerto Montt sono discreti, altrove meno: serve un'assicurazione con spese mediche e rimpatrio.",
+    "safety": "La Farnesina non sconsiglia i luoghi di questi viaggi. Lo stato di emergenza riguarda Araucanía, Biobío e Arauco, più a nord. I pericoli veri sono piogge forti, frane, terremoti e vulcani: si seguono gli avvisi di Senapred. Negli aeroporti e nelle stazioni si tengono d'occhio le borse; a Santiago il taxi si paga ai banchi ufficiali dentro l'aeroporto.",
+    "sources": [
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/CHL.pdf",
+      "https://www.gov.uk/foreign-travel-advice/chile",
+      "https://www.gov.uk/foreign-travel-advice/chile/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/chile/entry-requirements"
+    ],
+    "checked_at": "2026-12-29",
+    "border": true
+  },
+  "driving": null,
+  "leave_before": [
+    1
+  ],
+  "emergency": {
+    "numbers": [
+      [
+        "131",
+        "Ambulanza"
+      ],
+      [
+        "132",
+        "Vigili del fuoco"
+      ],
+      [
+        "133",
+        "Polizia (Carabineros)"
+      ],
+      [
+        "+56 9 78098998",
+        "Ambasciata d'Italia, solo emergenze"
+      ]
+    ],
+    "sources": [
+      "https://www.gov.uk/foreign-travel-advice/chile/getting-help",
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/CHL.pdf"
+    ],
+    "checked_at": "2026-12-29"
+  },
+  "embassy": {
+    "name": "Ambasciata d'Italia a Santiago",
+    "address": "Calle Clemente Fabres 1050, Providencia, Santiago",
+    "phone": "+56 2 24708400",
+    "sources": [
+      "https://www.viaggiaresicuri.it/schede_paese/pdf/CHL.pdf"
+    ],
+    "checked_at": "2026-12-29"
+  }
+}

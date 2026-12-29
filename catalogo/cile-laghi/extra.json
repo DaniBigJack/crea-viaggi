@@ -1,0 +1,359 @@
+{
+  "format": 2,
+  "quiz": [
+    {
+      "q": "Che cosa vuol dire «curanto»?",
+      "o": [
+        "Un posto pieno di pietre",
+        "Una festa sul mare",
+        "Una zuppa di cipolle"
+      ],
+      "a": 0,
+      "x": "Viene da una parola mapuche, «kurantu»: le pietre calde cuociono tutto.",
+      "block": null
+    },
+    {
+      "q": "Da quanto tempo si cucina il curanto a Chiloé?",
+      "o": [
+        "Da circa cento anni",
+        "Da circa mille anni",
+        "Da circa undicimila anni"
+      ],
+      "a": 2,
+      "x": "Lo dicono i resti trovati dagli archeologi vicino ad Ancud.",
+      "block": null
+    },
+    {
+      "q": "Che cosa univa le travi delle chiese di Chiloé?",
+      "o": [
+        "Incastri e pioli di legno",
+        "Corde di lana",
+        "Chiodi d'argento"
+      ],
+      "a": 0,
+      "x": "Le facevano carpentieri che sapevano costruire barche.",
+      "block": "cl-achao"
+    },
+    {
+      "q": "Quante chiese di Chiloé sono patrimonio dell'Unesco?",
+      "o": [
+        "Tre",
+        "Sedici",
+        "Cento"
+      ],
+      "a": 1,
+      "x": "Quattordici dal 2000, altre due dal 2001.",
+      "block": null
+    },
+    {
+      "q": "Quanti archi ha il portico della chiesa di Dalcahue?",
+      "o": [
+        "Tre",
+        "Cinque",
+        "Nove"
+      ],
+      "a": 2,
+      "x": "Quasi tutte le altre ne hanno cinque.",
+      "block": "cl-dalcahue"
+    },
+    {
+      "q": "Di che colore è la chiesa di Castro?",
+      "o": [
+        "Gialla e viola",
+        "Tutta bianca",
+        "Rossa e nera"
+      ],
+      "a": 0,
+      "x": "Con la pioggia i colori sembrano ancora più forti.",
+      "block": "cl-castro-chiesa"
+    },
+    {
+      "q": "Perché le palafitte di Castro hanno una terrazza dietro?",
+      "o": [
+        "Per i vasi di fiori",
+        "Per legare la barca",
+        "Per guardare i fuochi"
+      ],
+      "a": 1,
+      "x": "I pescatori passavano dalla casa al mare.",
+      "block": "cl-castro-palafitte"
+    },
+    {
+      "q": "Che cosa fermò per sempre il treno di Chiloé?",
+      "o": [
+        "Uno sciopero",
+        "Un terremoto",
+        "Una mucca"
+      ],
+      "a": 1,
+      "x": "Era il 1960: la linea fu distrutta e non fu più ricostruita.",
+      "block": "cl-castro-treni"
+    },
+    {
+      "q": "Chi vide l'Osorno in eruzione nel 1835?",
+      "o": [
+        "Charles Darwin",
+        "Cristoforo Colombo",
+        "Giuseppe Garibaldi"
+      ],
+      "a": 0,
+      "x": "Era vicino ad Ancud, durante il viaggio del Beagle.",
+      "block": "cl-gita-vulcano"
+    },
+    {
+      "q": "Nella leggenda, chi portò il ramo sacro fino al cratere dell'Osorno?",
+      "o": [
+        "Un condor",
+        "Un pescatore",
+        "Una volpe"
+      ],
+      "a": 0,
+      "x": "Poi nevicò per mesi, e il Pillan restò prigioniero del ghiaccio.",
+      "block": "cl-gita-vulcano"
+    },
+    {
+      "q": "Da quale parola viene «Frutillar»?",
+      "o": [
+        "Frutilla, la fragola",
+        "Frusta",
+        "Freddo"
+      ],
+      "a": 0,
+      "x": "Il paese porta il nome della fragola cilena.",
+      "block": "cl-frutillar-museo"
+    },
+    {
+      "q": "Come si arriva a Peulla?",
+      "o": [
+        "In autostrada",
+        "Solo in battello",
+        "In metropolitana"
+      ],
+      "a": 1,
+      "x": "Tra Petrohué e Peulla non c'è una strada.",
+      "block": "cl-battello-peulla"
+    },
+    {
+      "q": "Che cosa successe ad Ancud nel 1826?",
+      "o": [
+        "Arrivò il primo treno",
+        "Scese l'ultima bandiera spagnola del Cile",
+        "Fu inventato il traghetto"
+      ],
+      "a": 1,
+      "x": "Chiloé fu l'ultima parte del Cile a restare con la Spagna.",
+      "block": "cl-ancud"
+    },
+    {
+      "q": "Che cos'è la «once»?",
+      "o": [
+        "Una merenda con tè e torte",
+        "Un autobus",
+        "Un tipo di pioggia"
+      ],
+      "a": 0,
+      "x": "In riva al lago arriva con il kuchen, la torta dei coloni tedeschi.",
+      "block": null
+    },
+    {
+      "q": "Dove si copiò l'idea della chiesa di Puerto Varas?",
+      "o": [
+        "Dalla Foresta Nera, in Germania",
+        "Da Roma",
+        "Da Parigi"
+      ],
+      "a": 0,
+      "x": "La costruirono tra il 1915 e il 1918.",
+      "block": "cl-puerto-varas-chiesa"
+    }
+  ],
+  "facts": [
+    {
+      "block": null,
+      "text": "A Puerto Montt in luglio piove in media 18 giorni su 31. A maggio e ad agosto più di 16."
+    },
+    {
+      "block": null,
+      "text": "Il Llanquihue è il secondo lago del Cile: circa 870 chilometri quadrati."
+    },
+    {
+      "block": null,
+      "text": "Tra aprile e settembre, con l'ora legale in Italia, in Cile è sei ore prima. In pieno inverno italiano le ore diventano quattro."
+    },
+    {
+      "block": null,
+      "text": "Puerto Varas fa festa alla pioggia: il Festival de la Lluvia, a giugno."
+    },
+    {
+      "block": null,
+      "text": "Le chiese di Chiloé guardano quasi tutte il mare."
+    },
+    {
+      "block": null,
+      "text": "Le case dell'isola sono coperte di «tejuelas», scaglie di legno come le squame di un pesce."
+    },
+    {
+      "block": "cl-gita-vulcano",
+      "text": "L'Osorno ha eruttato undici volte tra il 1575 e il 1869."
+    },
+    {
+      "block": "cl-battello-peulla",
+      "text": "Il colore verde del Lago Todos los Santos viene dalla polvere di roccia dei ghiacciai."
+    },
+    {
+      "block": "cl-petrohue-cascate",
+      "text": "Il parco delle cascate è del 1926: nessun parco nazionale del Cile è più vecchio."
+    },
+    {
+      "block": "cl-castro-palafitte",
+      "text": "Castro è la terza città più antica del Cile: è del 1567."
+    },
+    {
+      "block": "cl-achao",
+      "text": "Il traghetto tra Dalcahue e l'isola di Quinchao va giorno e notte, e a piedi è gratis."
+    },
+    {
+      "block": "cl-frutillar-lungolago",
+      "text": "Il Teatro del Lago fu inaugurato nel 2010, dopo dodici anni di lavori."
+    }
+  ],
+  "missions": [
+    {
+      "block": null,
+      "team": "La prima foto di gruppo con i cappucci in testa."
+    },
+    {
+      "block": null,
+      "solo": "Saluta qualcuno con «buenos días» e chiedi se oggi pioverà."
+    },
+    {
+      "block": "cl-puerto-varas-lago",
+      "solo": "Trova il vulcano dal molo. Se è nascosto, disegnalo come lo immagini."
+    },
+    {
+      "block": "cl-puerto-varas-lago",
+      "team": "Assaggiate tre fette di kuchen diverse e date un voto."
+    },
+    {
+      "block": "cl-puerto-varas-chiesa",
+      "solo": "Conta le finestre della chiesa dal prato, senza contarne una due volte."
+    },
+    {
+      "block": "cl-frutillar-museo",
+      "team": "Scegliete la casa di legno più bella della strada e spiegate perché."
+    },
+    {
+      "block": "cl-frutillar-lungolago",
+      "solo": "Siediti sulla panchina davanti al lago e resta zitto due minuti."
+    },
+    {
+      "block": "cl-llanquihue",
+      "team": "Trovate il punto dove l'acqua del lago comincia a correre."
+    },
+    {
+      "block": "cl-gita-vulcano",
+      "team": "Alle cascate parlate a gesti: il primo che urla paga il caffè."
+    },
+    {
+      "block": "cl-petrohue-cascate",
+      "solo": "Trova una roccia nera di lava più grande di te."
+    },
+    {
+      "block": "cl-laguna-verde",
+      "solo": "Ascolta le gocce sulle foglie e conta fino a cento."
+    },
+    {
+      "block": "cl-battello-peulla",
+      "team": "Scegliete la montagna più bella dal battello e datele un nome."
+    },
+    {
+      "block": "cl-ancud",
+      "team": "Dal forte: chi vede per primo una barca comanda fino a cena."
+    },
+    {
+      "block": "cl-castro-chiesa",
+      "solo": "Tocca una colonna della chiesa e indovina quanti anni aveva l'albero."
+    },
+    {
+      "block": "cl-castro-palafitte",
+      "team": "Scegliete la palafitta dove abitereste, e chi dorme sopra l'acqua."
+    },
+    {
+      "block": "cl-castro-treni",
+      "solo": "Fai il rumore della locomotiva, piano."
+    },
+    {
+      "block": "cl-dalcahue",
+      "team": "Dividete una pentola di curanto: chi trova la patata più grande racconta una storia."
+    },
+    {
+      "block": "cl-achao",
+      "solo": "Cerca nella volta il punto che somiglia di più a una barca."
+    },
+    {
+      "block": "cl-angelmo",
+      "team": "Comprate qualcosa di lana e indovinate la pecora."
+    },
+    {
+      "block": null,
+      "team": "Quando il traghetto lascia la riva, salutate la terra che si allontana."
+    },
+    {
+      "block": null,
+      "solo": "Scrivi una cartolina mentre piove."
+    },
+    {
+      "block": null,
+      "solo": "Impara a dire «che buono!» e usalo a cena."
+    },
+    {
+      "block": null,
+      "team": "L'ultima foto prima del volo, nello stesso ordine della prima."
+    }
+  ],
+  "bingo": [
+    {
+      "text": "La punta bianca dell'Osorno",
+      "blocks": [
+        "cl-puerto-varas-lago",
+        "cl-gita-vulcano",
+        "cl-llanquihue"
+      ]
+    },
+    {
+      "text": "Una casa che si riflette nel mare",
+      "blocks": [
+        "cl-castro-palafitte"
+      ]
+    },
+    {
+      "text": "Un maglione appena fatto a mano",
+      "blocks": [
+        "cl-dalcahue",
+        "cl-angelmo"
+      ]
+    },
+    {
+      "text": "Una torre con il tetto rosso",
+      "blocks": [
+        "cl-puerto-varas-chiesa"
+      ]
+    },
+    "Un arcobaleno",
+    "Un cane che dorme davanti a un negozio",
+    "Una stufa a legna accesa",
+    "Una fetta di torta con i frutti rossi",
+    "Una casa coperta di scaglie di legno",
+    "Un gabbiano su un palo",
+    "Una barca gialla",
+    "Una tazza di tè con i vetri appannati",
+    "Un ombrello rovesciato dal vento",
+    "Una mucca sotto la pioggia",
+    "Una chiesa di legno",
+    "Un pescatore con gli stivali",
+    "Un cartello di zona tsunami",
+    "Un autobus che sale su un traghetto",
+    "Una patata viola",
+    "Il sole tra due nuvole"
+  ]
+}
