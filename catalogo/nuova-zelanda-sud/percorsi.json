@@ -361,7 +361,7 @@
           "stops": [
             {
               "block": "nz-balene",
-              "at": "10:30"
+              "at": "10:00"
             }
           ]
         },
@@ -815,7 +815,7 @@
           "base": "kaikoura",
           "plan_b": "Se il mare è mosso l'uscita salta: si passa a quella del pomeriggio o della mattina dopo, prima di partire. Intanto si va sulla penisola dalle otarie.",
           "stops": [
-            { "block": "nz-balene", "at": "10:30" },
+            { "block": "nz-balene", "at": "10:00" },
             { "block": "nz-kaikoura-penisola", "at": "15:15" }
           ]
         },

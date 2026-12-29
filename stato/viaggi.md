@@ -207,13 +207,15 @@ Places without `open` in the 23 destinations online: 122 before, 54 now. Each de
 **A key that is missing:** "at sunset", for `al-himare`, `ma-erg-chebbi` and `nz-wanaka`. **A fault of the app:** see `nz-tekapo` in `nuova-zelanda-sud.md`.
 
 **`strumenti/misura-posti.js`:** 1,478 places offered and 700 with a day, the same before and after, and the same in every destination.
-**Hours of trips to correct, if Daniele says yes** (the places already warn; nothing in the trips was changed):
 
-| Trip and day | Now | Would be | What else moves |
-|---|---|---|---|
-| `no-fiordi-grande-traversata` day 9, `no-bergen-alesund` day 7 and variant `bergen` day 1 | Geiranger boat 14:30 | 13:30 | `no-flydalsjuvet` at 11:45 stays; or 15:45 with a longer lunch |
-| `no-fiordi-grande-traversata` variant `contrario` day 4, `no-bergen-alesund` variant `contrario` day 4 | boat 10:00 | 9:00 | `no-flydalsjuvet` could go to 10:45; `no-videfossen` has no hour. With 11:15 `no-flydalsjuvet` moves to about 13:00 |
-| `no-fiordi-due-settimane` day 10 | boat 10:30 | 11:15 | nothing: `no-ornesvingen` is at 16:00 |
-| `nz-balene-e-baie` day 4, `nz-balene-tutto-anno` day 4 | whales 10:30 | 10:00 | nothing: the second trip has the peninsula at 15:15 |
-| `is-selvaggia` day 4 | Glaumbær 14:00, any day | the same, not on a weekend after 20 September | the day has no other stop with an hour |
-| `is-ring-road` day 6 | Dimmuborgir 18:00 | 17:30 in the last days of September | `is-hverir` at 17:00 would go earlier or to the morning after, as `plan_b` says |
+**Hours of trips corrected on 29 December 2026, with Daniele's yes** (only hours: days, order, places, beds and airports are the same):
+
+| Trip and day | Before | Now |
+|---|---|---|
+| `no-fiordi-grande-traversata` day 9 (variant `bergen` too), `no-bergen-alesund` day 7 and variant `bergen` day 1 | Geiranger boat 14:30 | 13:30 |
+| Variant `contrario` of both, day 4 | boat 10:00, Flydalsjuvet 11:45 | 9:00, 10:45 |
+| `no-fiordi-due-settimane` day 10 | boat 10:30 | 11:15 |
+| `nz-balene-e-baie` day 4, `nz-balene-tutto-anno` day 4 | whales 10:30 | 10:00, the check-in |
+| `is-ring-road` day 6 | Hverir 17:00, Dimmuborgir 18:00 | 16:05, 17:30 |
+
+`is-selvaggia` day 4 (Glaumbær) stays: only the warning on the place. **Who already has one of these trips** finds the new hours at the next opening with the network, because the days are made again from the catalogue; the list of things to book shows the new hour of the boat too. Compared 695 trips made with the catalogue online (f62c782) and with this one, 107 of them changed by people: all open, and nothing else is different.
