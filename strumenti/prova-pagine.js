@@ -972,6 +972,22 @@ const server = http.createServer((q, r) => {
         await apri(); await p.locator('[name=da]').selectOption('0'); await p.locator('[data-usa]').click(); await p.locator('#rifatte').waitFor(); await riapri(`${anno}-07-06T09:00:00Z`); if (await p.locator('#rifatte').count()) visto.domani = 'valgono anche domani';
       }
     }),
+    // «Chiedi al viaggio»: la domanda, la risposta con le righe del viaggio, il salto al posto giusto. Non parte e non si salva niente
+    pagina('Chiedi al viaggio: dal campo alla risposta', '?v=' + CODICE, '#v-programma .alviaggio', {
+      database: DOC, ora: `${anno}-07-05T11:30:00Z`, altro: { viewport: { width: 320, height: 640 } }, async poi(p, visto) {
+        const partite = [], R = p.locator('.av-esito'), q = p.locator('#do-q'), testo = async () => (await R.innerText()).replace(/\s+/g, ' '), chiedi = async x => { await q.fill(x); await q.press('Enter'); return testo(); };
+        await p.locator('#v-programma .alviaggio').click(); await p.locator('.av-esempi button').first().waitFor(); p.on('request', r => partite.push(r.url()));
+        const E = p.locator('.av-esempi button'), n = await E.count(); for (let i = 0; i < n; i++) { await E.nth(i).click(); if (!await R.locator('.av-risp').count() || await R.locator('.box').count()) visto.esempio = [await E.nth(i).innerText(), await testo()]; } if (n < 4) visto.pochi = n;
+        let t = await chiedi('dove si parcheggia a jokulsarlon'); if (!/Jökulsárlón .*parcheggio 1\.\d+ corone/.test(t)) visto.posto = t;
+        t = await chiedi('una farmacia aperta adesso'); const u = new URL(await R.locator('a[target]').first().getAttribute('href')); if (!/Nel viaggio non si parla di «farmacia»/.test(t) || !/Cerca una farmacia vicino a/.test(t) || u.host !== 'www.google.com' || !/^farmacia vicino a /.test(u.searchParams.get('query'))) visto.manca = [t, u.href];
+        t = await chiedi('abracadabra zum zum'); if (!/abracadabra/.test(t) || await R.locator('.av-risp').count()) visto.niente = t;
+        if (await p.evaluate(() => { const b = document.querySelector('.sheet .pn'); return b.scrollWidth > b.clientWidth; }) || await largo(p)) visto.largo = 'il foglio';
+        if (partite.length || await p.evaluate(() => /parcheggia|abracadabra/.test(JSON.stringify({ ...localStorage })))) visto.esce = partite;
+        await chiedi('quanto dura latrabjarg'); await R.locator('[data-act="open-day"]').first().click(); await p.waitForFunction(() => /Látrabjarg/.test(document.activeElement.innerText)); if (await p.locator('.sheet').count()) visto.foglio = 'resta aperto';
+        await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#v-info .alviaggio').click(); if (await q.inputValue() !== 'quanto dura latrabjarg') visto.ritrova = await q.inputValue();
+        await chiedi('serve il passaporto?'); await R.locator('[data-act="info-apri"]').first().click(); await p.waitForFunction(() => /^Entrare in/.test(document.activeElement.innerText)); if (!await p.locator('#liste[open]').count()) visto.info = 'la lista è chiusa';
+      }
+    }),
     // Dove non c'è rete il viaggio si apre dalla copia salvata: i passi sono lì dentro. Una copia di prima non li ha, e il pulsante non c'è
     pagina('Siamo in ritardo: senza rete', '?v=' + CODICE, '.rifai', {
       database: DOC, ora: `${anno}-07-05T15:40:00Z`, async poi(p, visto) {

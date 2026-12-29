@@ -179,13 +179,13 @@
     // I numeri da chiamare
     if (/sta(re|nno|r)? (molto |tanto |troppo )?male|sent\w* male|svenut|ferit[oai]\b|guardia medica|(numer|telefon|chiam)\w* .*(medic|dottor|ospedal)|(medic|dottor|ospedal|pronto soccorso)\w* .*(numer|telefon|vicin)|emergenz|ambulanz|polizia|pompier|carabinier|soccors|pronto intervento|numer\w* (di|da|per|utili)|chi (chiam|devo chiamare)|chiamare|\b112\b|ambasciat|consolat|(pers|rubat|smarrit)\w* .*(passaport|document|portafogl)|incident/.test(q)) {
       const A = T.ambasciata, amb = A && [A.n, A.ind, A.tel].filter(Boolean), docs = /ambasciat|consolat|passaport|document/.test(q);
-      return { sa: true, R: [...(docs && amb ? [info('Ambasciata e consolato', amb, 'Emergenze')] : []), info('Numeri di emergenza', T.emergenze.map(([n, w]) => `${n}: ${w}`), 'Emergenze'), ...(!docs && amb ? [info('Ambasciata e consolato', amb, 'Emergenze')] : [])] };
+      return { sa: true, sempre: 1, R: [...(docs && amb ? [info('Ambasciata e consolato', amb, 'Emergenze')] : []), info('Numeri di emergenza', T.emergenze.map(([n, w]) => `${n}: ${w}`), 'Emergenze'), ...(!docs && amb ? [info('Ambasciata e consolato', amb, 'Emergenze')] : [])] };
     }
     // Quanti euro sono
     const V = T.valuta;
     if (V && V.cod !== 'EUR' && !L[0]?.propria) {
       const S = [V.cod, V.simbolo, ...parole(V.nome)].map(piatto).filter(x => x.length > 1), re = RegExp(`\\b(\\d[\\d ]*)(?: di)? ?(${S.map(radice).join('|')})`);
-      if ((m = q.match(re)) || (m = /quant\w* (\w+ )?(sono|e|fa|fanno|vale|valgono)\b|in euro/.test(q) && q.match(/\b(\d[\d ]*)\b/))) { const x = +m[1].replace(/ /g, ''), e = /\beuro\b/.test(q) && !m[2] && RegExp(`${m[1]} euro`).test(q) ? null : x / V.cambio; const nr = n => n.toLocaleString('it-IT', { maximumFractionDigits: n < 100 ? 2 : 0 }); if (x) return { sa: true, R: [info('Il cambio', [e == null ? `${nr(x)} € sono circa ${nr(x * V.cambio)} ${V.simbolo}.` : `${nr(x)} ${V.simbolo} sono circa ${nr(e)} €.`, `Cambio indicativo: 1 € = ${String(V.cambio).replace('.', ',')} ${V.simbolo}`], 'Cambio')] }; }
+      if ((m = q.match(re)) || (m = /quant\w* (\w+ )?(sono|e|fa|fanno|vale|valgono)\b|in euro/.test(q) && q.match(/\b(\d[\d ]*)\b/))) { m[1] = m[1].trim(); const x = +m[1].replace(/ /g, ''), e = /\beuro\b/.test(q) && !m[2] && RegExp(`${m[1]} euro`).test(q) ? null : x / V.cambio; const nr = n => n.toLocaleString('it-IT', { maximumFractionDigits: n < 100 ? 2 : 0 }); if (x) return { sa: true, R: [info('Il cambio', [e == null ? `${nr(x)} € sono circa ${nr(x * V.cambio)} ${V.simbolo}.` : `${nr(x)} ${V.simbolo} sono circa ${nr(e)} €.`, `Cambio indicativo: 1 € = ${String(V.cambio).replace('.', ',')} ${V.simbolo}`], 'Cambio')] }; }
       if (/cambio\b(?! (treno|bus|autobus))|moneta|valuta|quanto vale|che soldi|quali soldi|si usa l euro|accettano (l |gli )?euro|cambiare (i |gli )?(soldi|euro)/.test(q)) R.push(info('Il cambio', [`Si usano ${V.nome}: 1 € = ${String(V.cambio).replace('.', ',')} ${V.simbolo}, cambio indicativo.`], 'Cambio'));
     } else if (/cambio\b|moneta|valuta|si usa l euro/.test(q) && V) R.push(info('La moneta', [`In ${T.paese} si usa l'euro.`], 'Da sapere'));
     if (R.length) return { sa: true, R: [...R, ...raggruppa(I.paese.filter(x => TEMA.soldi.dice.test(x.t) && x.i == null)).slice(0, 2)] };
@@ -276,6 +276,9 @@
     const paroleDi = R => new Set(R.flatMap(r => piene([r.titolo, ...r.righe].join(' '))));
     const fatto = (sa, R, detto) => ({ sa: sa && R.length > 0, manca: resta(true).filter(x => x.no && !delTema(x.k)).map(x => x.k), risposte: R.slice(0, 4).map(r => ({ ...r, righe: unici(r.righe) })), ...(detto && { detto }), ...((!sa || Q.temi.some(t => t.k === 'mangiare')) && (x => x && { cerca: x })(cercaFuori(T, Q, L, ctx))) });
     const P = pronte(T, I, Q, ctx, L), basta = P && copre(resta(true), paroleDi(P.R)) >= .5;
+    if (P?.sempre) return fatto(true, P.R);
+    // «Domani», l'ultimo giorno: il viaggio è finito
+    if (Q.oltre && !L.length) return fatto(false, []);
     if (P && P.sa && basta && !Q.oltre) return fatto(true, P.R);
 
     // Tutte le righe, con un voto: il tema, le parole, il posto, il giorno
