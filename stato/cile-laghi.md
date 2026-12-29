@@ -38,7 +38,9 @@ en.wikipedia.org, from Dirección Meteorológica de Chile and NOAA, 1991-2020. *
 
 - Highs under 16 °C from April to October, not only from May to August.
 - Valdivia from May to August: 231.5, 329.3, 265.0, 241.8 mm. Much wetter: left out.
-- **Not found yet: a table for Castro, Ancud and Puerto Varas.**
+- **Ancud is much wetter**: about 350 mm in July, 125 in January, 200 days a year with some rain (en.wikivoyage.org, Page, no years given). Castro: June, the wettest month, 177 mm, January 62 (Weather Spark, a model on 1980-2016, Search). So the long stays are Puerto Varas and Castro, and Ancud at most a short stop.
+- **Not found yet: a full table for Castro, Ancud and Puerto Varas.**
+- Puerto Varas: in winter the wood stoves make the air dirty in the morning and in the evening (Wikivoyage, Page).
 - To compare: Bergen in October has 268 mm, 18.5 days of rain and 82 hours of sun, and the catalogue already sells it in October.
 - Daylight in Puerto Montt (our calculation): 15 April 11.0 hours, 15 May 9.8, 21 June 9.2 (8:18-17:28), 15 July 9.4, 15 August 10.4, 15 September 11.8, 15 October 13.2.
 
@@ -47,18 +49,22 @@ en.wikipedia.org, from Dirección Meteorológica de Chile and NOAA, 1991-2020. *
 | What | What we found | Sure? |
 |---|---|---|
 | Penguins of Puñihuil | about September or October to March: not in a winter trip | Page (Routard) and Search |
-| Saltos del Petrohué | 8-17 or 9-18, last entry 17; the tours leave out the falls from April to September "for the light". Price for foreigners not found | Search |
-| Boat on Lago Todos los Santos, Peulla | one company says all year; another page February-October; a guide October-April and July. **They disagree** | Search |
-| National park of Chiloé, Cucao | every day 9:30-18:00, season not said; café and shops usually closed in winter | Search |
-| Osorno volcano, chairlift | ski season from 28 June 2026 to about 27 September | Search |
+| Saltos del Petrohué | March-November 9-17; the park can close for a storm. Foreigners 8,200 CLP in 2026, older pages say 7,000-7,500. The boat tours skip the falls from 14 April to 6 September "for the light" | Search |
+| Boat on Lago Todos los Santos, Peulla | nomades.com sells it in winter too (51,000 CLP from Puerto Varas, 30,000 from Petrohué); another page February-October; a guide October-April and July. **They disagree** | Search |
+| National park of Chiloé, Cucao | **winter hours of the park: every day 9:30-17:30, last entry 16:30**; café and shops usually closed in winter. Price for foreigners not found | Search |
+| Osorno volcano, chairlift | open all year, for skiing in winter and for the view in summer, if the weather allows (Wikivoyage, Routard); ski season 2026 from 28 June to about 27 September. In winter, is it sold to people on foot? Not found | Page and Search |
 | German museum, Frutillar | Tuesday-Sunday 10-14 and 15-18 (May 2026) | Search |
-| Teatro del Lago, Frutillar | concerts in winter ("Música en Invierno", closed at the end of July 2026); hours of the tours without a date | Search |
-| Churches of Chiloé | Castro 9:30-12:30 and 13:30-19 (weak); Achao closed on Mondays March-November (Fodor's), but reviews say regular hours only in January and February. **The inside is not sure** | Search |
-| Museo Regional, Ancud | free; hours not found | Search |
+| Teatro del Lago, Frutillar | concerts all year, fewer in winter (Wikivoyage); "Música en Invierno" until the end of July 2026; hours of the tours without a date. Closed when there is no show: it is a place to see from outside | Page and Search |
+| Churches of Chiloé | **In winter the open ones are Castro, Chonchi, Dalcahue and Achao** (loslagos.travel, August 2023). All sixteen open together only in a summer programme (November 2024-April 2025). Achao closed on Mondays March-November (Fodor's). The others: outside only | Search |
+| Museo de las Iglesias, Ancud | weekdays 9:30-18, weekends and holidays 10:30-17:30, closed on seven named days (register of the museums) | Search |
+| Museo Regional, Castro | Monday-Friday 9:30-13 and 15-18, Saturday 9:30-13 (May 2021) | Page (Wikivoyage) |
+| Dalcahue, crafts market and kitchens | every day from 9 to dusk, best on Sunday morning (Fodor's); winter hours not found | Search |
+| Museo Regional, Ancud | free all year; hours not found. Fuerte San Antonio: always open, free (Wikivoyage) | Search and Page |
 | Angelmó | market and kitchens, fixed; winter hours not found; not by night (Fodor's) | Search |
 | Buses Puerto Montt-Ancud-Castro | several a day, 2 h 10 and 3 h 40, ferry usually included | Page (Wikivoyage) and Search |
 | Minibuses Castro-Dalcahue, Chonchi, Cucao, Achao | they run; the sources do not agree on how often | Search |
-| **Bus Puerto Varas-Petrohué in winter** | **no timetable found** | not found |
+| Bus Puerto Varas-Ensenada-Petrohué | Thaebus, every day; every 20-30 minutes "in high season", about 3,000 CLP. **No winter timetable found** | Search |
+| Bus Castro-Cucao | Buses Ojeda and others from the Terminal Municipal; winter timetable not found | Search |
 
 - Storms do stop things: on 7 July 2026 power cuts, roads cut and landslides in the region; on 16 July one ferry company stopped at Chacao and another went on (Search).
 - The region is not closed: 74,218 nights in June 2026 (INE, Search).
@@ -91,6 +97,9 @@ Script in the scratchpad, on `abbina.js` of main. All months, 4-14 days, budgets
 | 13 + 8 days, April-October without June | 254 | 10 |
 | 13 + 8 days, only April, May, September, October | 105 | 1 |
 | 13 + 8 days April-October, and 10 days November-March at 85 € | 320 | 10 |
+| **The shape of the plan, all at 80 €:** 13 days without June | 187 | 10 |
+| 13 + 8 days without June | 254 | 10 |
+| 13 + 8 without June, and 10 days November-March at 85 € | 301 | 10 |
 
 ## Sites closed to this session
 
