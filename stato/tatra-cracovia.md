@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## 29 December 2026: two easy trips, mountains and river (branch `claude/senza-auto`, not online yet)
+## 29 December 2026: two easy trips, mountains and river (online)
 
 Only places that were already here. No published route changed.
 
