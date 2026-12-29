@@ -231,7 +231,7 @@ const min = O.min, due = n => String(n).padStart(2, '0');
   console.log(`      (una tappa dell'ultimo giorno passata al primo: ${alPrimo.casi} casi; una visita in più per chi atterra presto: ${inPiu.casi})`);
   prova(`la risposta più lenta arriva in ${Math.round(lento)} ms`, lento < 400, lento);
 
-  // Una parte di prova-tutto.js: solo i suoi percorsi. Tutto il resto, da qui in giù e prima, è uguale per ogni parte e lo fa la prima
+  // Una parte di prove.js: solo i suoi percorsi. Tutto il resto, da qui in giù e prima, è uguale per ogni parte e lo fa la prima
   if (process.argv[3] === '--solo-percorsi') { console.log(`\n${ok} prove su ${ok + ko} superate`); process.exit(ko ? 1 : 0); }
 
   // ——— gli esempi della proposta, sezione 7 ———

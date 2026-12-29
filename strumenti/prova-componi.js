@@ -48,7 +48,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     if (/sicur[oa]\b|verificat|garanti/i.test(ric.map(q => q[1].length + q[2]).join() + t.nota + (t.costo?.nota || '')) || !/li abbiamo letti/.test(t.nota)) return 'parole: ' + t.nota;
     return t.costo && (!t.costo.fonti.length || t.costo.fonti.some(([n, f]) => !n || !f.su.length)) ? 'fonti del costo' : '';
   };
-  // Per prova-tutto.js: dopo il nome quali percorsi comporre, e con --solo-percorsi ci si ferma lì. Senza niente si prova tutto
+  // Per prove.js: dopo il nome quali percorsi comporre, e con --solo-percorsi ci si ferma lì. Senza niente si prova tutto
   const QUALI = process.argv[2] && new RegExp(process.argv[2]);
   for (const { id: d } of cat.destinazioni) {
     const F = await file(d), terra = {}; new Function('window', fs.readFileSync(path.join(dir, d, 'mappa.js'), 'utf8'))(terra); const arte = fs.readFileSync(path.join(dir, '..', 'art.js'), 'utf8') + (fs.existsSync(path.join(dir, d, 'disegni.js')) ? fs.readFileSync(path.join(dir, d, 'disegni.js'), 'utf8') : '');
