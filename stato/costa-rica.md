@@ -212,3 +212,19 @@ Measured with the trip in the catalogue: 64 answers helped, 40 now have three tr
 - Two questions added to the quiz (no cars, three kinds of monkeys: Wikivoyage).
 - Looked at on screen at 390, 320 and 1440, every day: no errors.
 - Measured with A and B in the catalogue: 86 answers helped, 73 now have three trips, 5 no longer empty (716 become 643, 25 become 20).
+
+**`cr-monteverde` has no price now** (`cost_eur` null, "Da verificare"). It came from the site of the reserve, which refuses Claude. The only page that can be read (tourist board) says 8 $, and it is old. On screen, for two in February: "Vulcano, nuvole, Pacifico" goes from 155 to 150 euros a day, the trip of 15 days stays at 165, the Caribbean one at 140. The app names Monteverde among the things out of the count. The walk and the warning of this place still lean on the same site: to read again elsewhere.
+
+**The sites opened on 29 December 2026, robots.txt first:**
+
+| Site | Result |
+|---|---|
+| caribeshuttle.com, interbusonline.com, desafiocostarica.com, monteverdeinfo.com | they send to `www.`, which is not in the list of allowed sites: not read |
+| caribeshuttle.rezdy.com, www.frommers.com, twoweeksincostarica.com | answer 403 also for robots.txt: not read |
+| www.weather2travel.com, aresep.go.cr | robots.txt refuses ClaudeBot: not read |
+| www.ctp.go.cr | open, but the page of the bus lines has only forms, no timetables |
+| reservasantaelena.org | open, read |
+
+**`cr-santa-elena`, not changed, to decide:** its own site has the prices "from 1 January to 31 December 2027": 10,000 colones an adult alone, 8,500 the over 65, 7,000 students, 5,500 children 8-12; 20,000 with the guide, at 7:30, 9:15, 11:30 and 13:00, to book one day before. Open 7-16, last entry at 15. The catalogue says 18 $ (16.8 euros) and 35 $. At the rate of 29 December 10,000 colones are about 21.1 euros. Page: https://reservasantaelena.org/index.php/reservaciones/
+
+**D is not written: it waits.** Two rides are still only in search results: Tortuguero-La Fortuna and Monteverde-Manuel Antonio. Both can be done with what is already on pages: back to Alajuela for a night between Tortuguero and La Fortuna (the two shuttles of A and B), and the public bus Monteverde-Puntarenas, then Puntarenas-Quepos (3 hours each; bus hours to check again).
