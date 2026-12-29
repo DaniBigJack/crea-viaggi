@@ -191,6 +191,41 @@
         "https://en.wikivoyage.org/wiki/La_Fortuna"
       ],
       "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cr-navetta-tortuguero",
+      "by": "transfer",
+      "from": "alajuela",
+      "to": "tortuguero",
+      "both_ways": true,
+      "hours": 5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 63.6,
+      "cost_note": "Da 68 $ a persona, pulmino e barca insieme. È il prezzo più basso: con altre compagnie può costare di più.",
+      "text": "Un biglietto solo per il pulmino e la barca. All'andata si parte tra le 5:30 e le 6: il pulmino passa dall'albergo e arriva al molo di La Pavona. Da lì si continua in barca sul fiume, da 50 minuti a 2 ore secondo l'acqua. Si arriva verso l'ora di pranzo. Al ritorno le barche del mattino sono alle 9 e alle 11.",
+      "book_ahead": true,
+      "warning": "Il governo britannico segnala incidenti con piccole barche in questa zona, uno mortale. Si sceglie una compagnia conosciuta e si chiede il giubbotto di salvataggio: si tiene addosso per tutto il tragitto. Quando si prenota si controlla che il pulmino si fermi ad Alajuela. Bagagli piccoli, in un sacco impermeabile.",
+      "sources": [
+        "https://www.roughguides.com/costa-rica/getting-around/san-jose-to-tortuguero/",
+        "https://www.visitcostarica.com/where-to-go/protected-areas/tortuguero-national-park",
+        "https://www.gov.uk/foreign-travel-advice/costa-rica/safety-and-security",
+        "https://en.wikivoyage.org/wiki/Tortuguero"
+      ],
+      "checked_at": "2026-12-29"
     }
   ]
 }

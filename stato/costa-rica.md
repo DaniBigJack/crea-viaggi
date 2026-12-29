@@ -202,3 +202,13 @@ Measured with the trip in the catalogue: 64 answers helped, 40 now have three tr
 
 1. `prova-voli.js`, "se il catalogo non dice dove, vale la base più vicina": it expects `san-jose` by name. The nearest base is now `alajuela`, and the app chooses it.
 2. `prova-componi.js`, "dall'aeroporto alla città": for a trip without a car that sleeps beside the airport it wants the words "come andare in albergo". Here the ride is already in the trip as a link, so the app rightly does not say them. It is the first trip of this kind.
+
+**A is written: `cr-tortuguero-senza-auto`, "Tortuguero, dove finiscono le strade", 5 days, February, March, April, September, October, effort 1, wild 5, about 110 euros a day each in high season, 105 in the others.**
+
+- One ticket for shuttle and boat, "from 68 $" (Rough Guides). It is the lowest price, and the app says so: read the price of a known company when the sites open.
+- The warning of gov.uk about small boats is in the ride: known company, life jacket on for the whole crossing. The advice on the life jacket is ours, the page only says "an established company".
+- One visit by day (the canoe) and the turtles at night in September and October. The text says it is slow, with few things to do. No new place was needed. The path in the park is only in the plan B, with the guide.
+- Its climate is the one of Tortuguero (Wikipedia, from Climate-Data.org; the page does not give the years).
+- Two questions added to the quiz (no cars, three kinds of monkeys: Wikivoyage).
+- Looked at on screen at 390, 320 and 1440, every day: no errors.
+- Measured with A and B in the catalogue: 86 answers helped, 73 now have three trips, 5 no longer empty (716 become 643, 25 become 20).

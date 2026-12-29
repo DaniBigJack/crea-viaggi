@@ -233,6 +233,28 @@
       "block": "cr-canali"
     },
     {
+      "q": "Quante auto circolano a Tortuguero?",
+      "o": [
+        "Nessuna",
+        "Circa mille",
+        "Solo i taxi"
+      ],
+      "a": 0,
+      "x": "Il villaggio si gira a piedi, e tutto il resto in barca.",
+      "block": "cr-canali"
+    },
+    {
+      "q": "Quante specie di scimmie vivono nella foresta di Tortuguero?",
+      "o": [
+        "Nessuna",
+        "Tre",
+        "Trenta"
+      ],
+      "a": 1,
+      "x": "Urlatrici, cappuccine e scimmie ragno.",
+      "block": "cr-canali"
+    },
+    {
       "q": "Come si arriva a Tortuguero?",
       "o": [
         "In autostrada",

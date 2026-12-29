@@ -686,6 +686,131 @@
           ]
         }
       ]
+    },
+    {
+      "id": "cr-tortuguero-senza-auto",
+      "name": "Tortuguero, dove finiscono le strade",
+      "text": "Cinque giorni per un posto solo: un villaggio senza auto, tra il mare e i canali, dove si arriva in barca. All'alba si esce in canoa nella foresta allagata, poi si gira a piedi. A settembre e ottobre, di notte, ci sono le tartarughe. È un viaggio lento, con poche cose da fare, e può piovere in ogni mese. Dall'Italia il volo è molto lungo per così pochi giorni.",
+      "photo": "canali",
+      "months": [
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "difficulty": 1,
+      "wild": 5,
+      "vehicle": "public",
+      "airport": "SJO",
+      "budget_day_eur": null,
+      "budget_note": "Letti e cibo sono medie di guide per tutto il paese. Il pulmino con la barca è contato al prezzo più basso letto.",
+      "climate": {
+        "base": "tortuguero",
+        "tmax_c": [
+          29.9,
+          30.3,
+          31.6,
+          31.8,
+          31.5,
+          30.5,
+          30.5,
+          30.2,
+          30.3,
+          30.1,
+          29.2,
+          29.2
+        ],
+        "tmin_c": [
+          21.4,
+          21.7,
+          22.7,
+          23.5,
+          23.3,
+          22.5,
+          23.0,
+          22.6,
+          21.9,
+          21.7,
+          21.6,
+          21.4
+        ],
+        "years": "non indicati",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Tortuguero,_Costa_Rica"
+        ],
+        "checked_at": "2026-12-29"
+      },
+      "days": [
+        {
+          "title": "Arrivo ad Alajuela",
+          "art": "carreta",
+          "base": "alajuela",
+          "kind": "arrival",
+          "plan_b": "Domani si parte prima dell'alba. Chi atterra la sera tardi dorme poco: conviene aggiungere una notte qui e partire con calma.",
+          "stops": [
+            {
+              "link": "cr-taxi-alajuela",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "In barca, dove finiscono le strade",
+          "art": "canali",
+          "base": "tortuguero",
+          "kind": "transfer",
+          "plan_b": "Se si perde il pulmino si chiede alla compagnia un'altra corsa, ma non si parte tardi: l'ultima barca, alle 16:30, arriva con il buio. Il pomeriggio è libero: il villaggio si gira a piedi.",
+          "stops": [
+            {
+              "link": "cr-navetta-tortuguero"
+            }
+          ]
+        },
+        {
+          "title": "All'alba in canoa",
+          "art": "canali",
+          "base": "tortuguero",
+          "plan_b": "Se piove forte la guida sposta l'uscita al pomeriggio. Dopo la canoa si può camminare con la guida sul sentiero del parco, dietro la spiaggia. A febbraio, marzo e aprile le tartarughe verdi non ci sono: sera libera.",
+          "stops": [
+            {
+              "block": "cr-canali",
+              "at": "06:00"
+            },
+            {
+              "block": "cr-tartarughe",
+              "at": "20:00"
+            }
+          ]
+        },
+        {
+          "title": "Dal fiume alla valle",
+          "art": "giungla",
+          "base": "alajuela",
+          "kind": "transfer",
+          "plan_b": "Se la barca delle 9 è piena si prende quella delle 11: si arriva ancora con la luce. Se le barche sono ferme si resta una notte nel villaggio e si avvisa l'albergo.",
+          "stops": [
+            {
+              "link": "cr-navetta-tortuguero",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Volo",
+          "art": "carreta",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "L'aeroporto è a pochi minuti. Con un volo la sera si lasciano le valigie in albergo e si fa un giro nel centro di Alajuela, di giorno.",
+          "stops": [
+            {
+              "link": "cr-taxi-alajuela",
+              "at": "10:00",
+              "back": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }
