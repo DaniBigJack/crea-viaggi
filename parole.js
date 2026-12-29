@@ -10,7 +10,7 @@
   // Di che cosa si parla. "costa" da sola è quasi sempre il verbo costare, "guida" con "turistica" è una persona, "bagno" in camera non è il mare
   // (?:guid)(are|o) e non guid(are|o): prova-componi legge "nome(" come una funzione chiamata
   const TEMI = {
-    guida: /\b((?:guid)(are|o|a|iamo|iate|ando|ato|arla)|auto|automobile|macchina|volante|chilometri|km|tragitt[oi]|spostament[oi]|trasferiment[oi]|distanz[ae]|strada)\b/,
+    guida: /\b((?:guid)(are|o|i|a|iamo|iate|ando|ato|arla)|auto|automobile|macchina|volante|chilometri|km|tragitt[oi]|spostament[oi]|trasferiment[oi]|distanz[ae]|strada)\b/,
     costo: /\b(spend\w*|spes[ae]|cost(a|ano|are|i|o|os[oaie])|soldi|budget|economic\w*|car[oaie]|risparmi\w*|prezz[oi]|euro|low cost)\b|€/,
     mare: /\b(mare|mari|spiagg\w*|spiaggett\w*|(la|le|sulla|lungo la) cost[ae]|nuot\w*|bagn[oi]|snorkeling|scoglier[ae]|calett[ae]|isol[ae])\b/,
     cammini: /\b(cammin\w*|passeggi\w*|trek\w*|escursion\w*|sentier\w*|a piedi|scarpinat\w*)\b/,
@@ -22,7 +22,7 @@
   const PIU_G = new RegExp(`\\b${GIORNO}( \\w+){0,3} (in piu|di piu|extra|in aggiunta)\\b|\\bpiu (giorni|notti|giornate)\\b|\\b(altr[oi]|un'altra|un altro|altre)( \\w+)? ${GIORNO}\\b|\\b(allung|prolung)\\w*|\\b(restare|rimanere|stare|fermarci|fermarmi)( \\w+){0,2} (di piu|piu a lungo)\\b|\\baggiung\\w*( \\w+){0,3} ${GIORNO}\\b|\\b(viaggio|vacanza|giro)( \\w+){0,2} (piu lung[oa]|troppo (cort|brev)\\w+)\\b|^\\W*(piu lung[oa]|troppo (cort|brev)\\w+)\\W*$|\\bdura (troppo )?poco\\b`);
   const MENO_G = new RegExp(`\\b${GIORNO}( \\w+){0,3} (in|di) meno\\b|\\bmeno (giorni|notti|giornate)\\b|\\baccorci\\w*|\\b(togli\\w*|tolg\\w*|taglia\\w*|levare|leviamo)( \\w+){0,2} ${GIORNO}\\b|\\b(viaggio|vacanza|giro)( \\w+){0,2} (piu (cort|brev)\\w+|troppo lung[oa])\\b|^\\W*((un po' )?piu (cort|brev)\\w+|troppo lung[oa])\\W*$|\\bdura troppo\\b|\\btroppi giorni\\b`);
   // Poco mare = se ne vuole di più; poca guida = se ne vuole poca
-  const MENO = /\b(meno|minore|ridu\w+|diminui\w*|tagliare|limit\w+|evit\w+|senza|tropp[oaie]|basta|niente|nessun\w*|(?:odi)(o|a|amo|ano)|detest\w*|togli\w*|tolg\w*|saltare|stanc\w*|annoia\w*)\b/, NON = /\bnon\b/, PIU = /\b(piu|maggior\w*|aument\w*|aggiung\w*|ancora|altr[oaie])\b/;
+  const MENO = /\b(meno|minore|ridu\w+|diminui\w*|tagliare|limit\w+|evit\w+|senza|tropp[oaie]|basta|niente|nessun\w*|(?:odi)(o|a|amo|ano)|detest\w*|togli\w*|tolg\w*|saltare|stanc\w*|annoia\w*)\b/, NON = /\bnon\b|^no\b(?=.)/, PIU = /\b(piu|maggior\w*|aument\w*|aggiung\w*|ancora|altr[oaie])\b/;
   const POCO = /\b((?:poc)(o|a|hi|he)|(?:manca)(no)?|abbastanza)\b/, TANTO = /\b(tant[oaie]|molt[oaie]|cosi|massimo|max|ore)\b/, PIACE = /\b(piac\w*|(?:am)(o|iamo)|ador\w*)\b/;
   const VUOLE = /\b(vorre\w*|vogli\w*|vedere|fare|visitare|stare|andare|passare|preferi\w*|desider\w*|piacerebbe|sogn\w*)\b/;
   const TIENI = /\b((?:ten)(ere|iamo|ete|endo|go|iamoci)|mantene\w*|(?:lasci)(are|amo|ando|ate)|(non|senza)( \w+)? (togli\w*|tolg\w*|perd\w*|tocc\w*|salt\w*|rinunci\w*)|(?:resti)(no)?|rimang\w*)\b/;
