@@ -1,0 +1,141 @@
+{
+ "format": 2,
+ "photos": {
+  "patan": {
+   "author": "Francisco Anzola",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/10345599@N03/12679602355/",
+   "w": 1024,
+   "h": 681
+  },
+  "tempio-oro": {
+   "author": "BoHeMlo",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://www.flickr.com/photos/9769664@N04/4611962043/",
+   "w": 1024,
+   "h": 768
+  },
+  "vicoli-patan": {
+   "author": "Francisco Anzola",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/10345599@N03/12679427605/",
+   "w": 1024,
+   "h": 681
+  },
+  "boudha": {
+   "author": "Francisco Anzola",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/10345599@N03/12692136943/",
+   "w": 1024,
+   "h": 681
+  },
+  "swayambhu": {
+   "author": "Jean-Pierre Dalbéra",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/72746018@N00/8435684322/",
+   "w": 1024,
+   "h": 768
+  },
+  "dhulikhel": {
+   "author": "anantal",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/33088287@N00/438854997/",
+   "w": 1024,
+   "h": 768
+  },
+  "kali": {
+   "author": "Sharada Prasad CS",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/11124467@N02/9172526888/",
+   "w": 1024,
+   "h": 604
+  },
+  "namobuddha": {
+   "author": "Michael Cornelius",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://www.flickr.com/photos/90791262@N00/8466340475/",
+   "w": 1024,
+   "h": 575
+  },
+  "sentiero-panauti": {
+   "author": "Michael Cornelius",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://www.flickr.com/photos/90791262@N00/8470000544/",
+   "w": 1024,
+   "h": 682
+  },
+  "nagarkot": {
+   "author": "Esmar Abdul Hamid",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/esmarabdulhamid/12467500315",
+   "w": 1024,
+   "h": 684
+  },
+  "torre-nagarkot": {
+   "author": "Ananta Bhadra Lamichhane",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/anantablamichhane/6806063695",
+   "w": 1024,
+   "h": 768
+  },
+  "changu": {
+   "author": "Jean-Pierre Dalbéra",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/72746018@N00/8568905000/",
+   "w": 1024,
+   "h": 768
+  },
+  "sentiero-changu": {
+   "author": "Benjamin Vander Steen",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/bjvs/4325921746",
+   "w": 1024,
+   "h": 683
+  },
+  "durbar-bhaktapur": {
+   "author": "Francisco Anzola",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/fran001/12679646404",
+   "w": 1024,
+   "h": 745
+  },
+  "nyatapola": {
+   "author": "rapidtravelchai",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/65638600@N05/6163462722/",
+   "w": 960,
+   "h": 950
+  },
+  "vasai": {
+   "author": "Jean-Pierre Dalbéra",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/72746018@N00/8561125976/",
+   "w": 1024,
+   "h": 768
+  },
+  "dattatreya": {
+   "author": "Francisco Anzola",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/10345599@N03/12679073715/",
+   "w": 1024,
+   "h": 709
+  }
+ }
+}
