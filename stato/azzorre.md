@@ -42,3 +42,40 @@ Pages that do **not** name the place, so not used: Lagoa do Fogo ypL_ODqfiSY, zz
 | Gruta das Torres: the official page says open since 19 July 2026, another site says closed | before using it |
 | Hours of flights PDL-PIX for summer 2027 | when they are on sale |
 | Minutes to be at the three airports before take-off (`before_min`): no source found | when found |
+
+## Trips without a car, part 1: the facts (29 December 2026)
+
+**No trip is written yet, no file of the catalogue is changed.** `Page` = read on a page. `Search` = seen only in search results: **not to be used in the catalogue** until the page is read. In this session the web reader has the same list of allowed sites as the shell, and no site on the Azores is in it.
+
+**In short:** it looks possible. São Miguel has buses every day, also on Sunday. **Pico and Faial are weak:** few buses, on Faial none on Sunday: there people walk, or take a taxi or a small tour.
+
+**Old timetables are out of date.** Since 1 September 2026 one company runs all the buses of São Miguel, under the name AzoresBus (Search: byacores.com, Açoriano Oriental). Before there were three: Varela, Auto Viação Micaelense, Caetano Raposo e Pereiras. Every page older than September 2026 must be left aside. A union spoke of a strike from December 2026 (Search: rtp.pt).
+
+| Stretch | What was found | |
+|---|---|---|
+| Ponta Delgada to Furnas | lines 110 (7:15, 15:15, every day, 1 h 30) and 318 (9:00, every day); one way back from Furnas at 17:21 at weekends | Search |
+| Ponta Delgada to Sete Cidades | line 205: weekdays 8:25 to 18:50, 4 rides; Saturday 9:00, 16:20; Sunday 10:30, 17:59. Back on Saturday 9:00, 16:25, on Sunday 10:45, 18:05. **At weekends the ride out leaves almost nothing before the last one back** | Search |
+| Ponta Delgada to Gorreana and Nordeste | line 105, stop "Maia (Chá Gorreana)" at 8:10; from the city 6:45, last 16:15, 2 h 20 to Nordeste | Search. Way back not known |
+| Vila Franca, Ribeira Grande | lines exist, hours not found | – |
+| Fares of São Miguel | single ticket by distance, on board; network ticket 1 day 7 €, 2 days 12, 3 days 16, 5 days 25 | Search |
+| Lagoa do Fogo, Caldeira Velha | no bus. Half-day tour from Ponta Delgada with pickup: 53 € with the entrance of Caldeira Velha (Futurismo), 47.60 (@Azores), 47.70 (Picos de Aventura) | Search |
+| Pico: Madalena to São Roque, to Lajes | two lines, 2 to 4 rides Monday to Saturday, one on Sunday; the official table of line 1 ended on 26 June 2026 | Search |
+| Pico airport to Madalena | taxi about 15 € (February 2024) | Page: en.wikivoyage.org/wiki/Pico |
+| Faial | "up to six times a day on weekdays, four on Saturday, not at all on Sundays", stop Avenida at the port | Page: en.wikivoyage.org/wiki/Faial |
+| Horta to Capelinhos | 3 rides a day Monday to Saturday, 39 minutes; taxi 30 €, 40 return (table about two years old) | Search |
+| Taxis | prices are fixed, not on a meter; the tourist offices have the list | Page: routard.com, transports aux Açores |
+| Horta-Madalena, winter | 7:30, 10:45, 14:15, 17:15; back 8:15, 11:30, 15:00, 18:00 | in the catalogue since 26 December |
+
+**The price: 65 euros a day is not true.** With the prices already here, bed (39 each) and food (36) make 75 before any ride. Estimate, two people: 13 days on three islands about 95 to 100, 5 days on São Miguel about 90. To be made again with real fares.
+
+**What they would repair** (invented trips with the real climate, 29,700 answers without a car, today 629 with fewer than three trips and 20 with none; effort 2, wildness 4, 85 to 110 euros, all the same band):
+
+| Trip | Months | Now have three | No longer empty |
+|---|---|---|---|
+| 13 days | April, May, October, November | 74 | 1 |
+| 13 days | March to November | 117 | 1 |
+| 13 days | all year | 129 | 1 |
+| 5 days | all year | 65 | 6 |
+| 8 days | all year | 33 | 0 |
+
+**Proposed:** 13 days, March to November like `az-tre-isole` (in winter wind stops the ferry and the flights), then 5 days on São Miguel all year. Not the 8 days.
