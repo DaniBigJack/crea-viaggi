@@ -2,7 +2,9 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (29 December 2026, 00:37 UTC): all files written, photos missing
+## State now (29 December 2026, 03:35 UTC): everything is written, only the photos are missing
+
+**The blocker: photos.** `upload.wikimedia.org` answers 429 "does not comply with our robot policy" at the first picture. It is a refusal: not tried again. The list to download by hand, with links, is in `stato/vietnam-nord-foto.md` (12 pictures for the two cheap trips, 10 more for the mountains, 5 optional).
 
 Branch `claude/vietnam-nord` (from `claude/georgia`). Nothing online, `indice.json` not touched yet. The validator refuses only the missing photos.
 
@@ -15,7 +17,7 @@ Branch `claude/vietnam-nord` (from `claude/georgia`). Nothing online, `indice.js
 
 A fourth, walking trip of 8 days was measured: it fills 0 to 6 answers more, so it is not made.
 
-**Still to do:** climate of Ha Giang, phrases and some coordinates from Wikipedia and Wikivoyage; about 25 photos from Commons; build, tests, look at the app, merge main, report.
+**Was still to do at 00:37 (climate and positions are done now):** climate of Ha Giang, phrases and some coordinates from Wikipedia and Wikivoyage; about 25 photos from Commons; build, tests, look at the app, merge main, report.
 
 **About www.vietnamtourism.com (opened for us on 29 December):** it is a private travel site with affiliate links, not the tourist board (that is `vietnam.travel`). Its articles sometimes disagree. Rule used: the higher price is counted and the note says so. It is not in `official_domains`.
 
@@ -71,3 +73,9 @@ Written: `mappa.js` (outline from Natural Earth), `disegni.js` (21 drawings). To
 - Non raggiungibili da qui (non nella lista permessa): tabelle ufficiali del clima QCVN 02:2022 (sxd.travinh.gov.vn, ibst.vn); dsvn.vn does not answer. baolau.com and 12go.asia are open but most pages are closed by robots.txt.
 
 **Official board, read 29 Dec 2026:** `vietnam.travel` (robots.txt open for these pages; the site is slow: one page timed out once). It confirms: no visa for Italians up to 45 days until 14 March 2028; Thon Tha, Lung Tam, Sung La, the palace. Differences put in the texts: Hang Mua 200,000 dong (others say 100 or 150: the highest is counted), Temple of Literature "Tue-Sun" (others open every day: said in the warning), palace "1902" or "nearly 100 years ago" (others 1919-1925: we say about a century). `vietnamtourism.com` is NOT official: a private site with affiliate links. Added to `official_domains`: gov.vn, jma.go.jp, noibaiairport.vn, vietnam.travel.
+
+**Climate of Ha Giang, read 29 Dec 2026:** en.wikipedia.org/wiki/Hà_Giang_(city), from the building standard of the Vietnamese institute of building science (2022). Winter days 19.5-21.6, nights 13-15; August 32.8. `ha-giang` and `vn-thon-tha` are at 22.8325, 104.9468, the position of a Commons photo "near Thon Tha village".
+
+**Effort, looked at again (question of the lead chat):** Thon Tha (3 hours, walk to a waterfall), Cat Co (path on the cliff) and the Hospital Cave (three floors) are 2, so `vn-isola` and `vn-altopiano` are 2. `vn-barche-e-templi` stays 1: every stair there is optional. The text of the mountain trip says the hours: 7 by van each way, and half an hour to five hours a day by car.
+
+**Measured with the real climate:** fewer than three 1,012 -> 691, empty 17 -> 15; without a car 3,627 -> 2,461, empty 66 -> 52. With effort 1 for all it was 699 and 2,513: the true effort costs nothing.
