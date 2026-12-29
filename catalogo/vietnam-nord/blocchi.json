@@ -805,7 +805,7 @@
     12
    ],
    "duration_h": 1,
-   "difficulty": 1,
+   "difficulty": 2,
    "wild": 2,
    "cost_eur": 1.4,
    "optional": false,
@@ -896,7 +896,7 @@
     12
    ],
    "duration_h": 2.5,
-   "difficulty": 1,
+   "difficulty": 2,
    "wild": 2,
    "cost_eur": 0,
    "optional": false,
@@ -972,8 +972,8 @@
    "name": "Il villaggio di Thon Tha",
    "category": "villaggio",
    "ll": [
-    22.848,
-    104.956
+    22.8325,
+    104.9468
    ],
    "months": [
     1,
@@ -985,12 +985,12 @@
     12
    ],
    "duration_h": 3,
-   "difficulty": 1,
+   "difficulty": 2,
    "wild": 4,
    "cost_eur": 0,
    "optional": false,
    "weather": true,
-   "text": "Case di legno su pali, con il tetto di foglie, in mezzo al riso. È un villaggio del popolo Tay, a cinque o sei chilometri da Ha Giang: si dorme nelle case di chi ci vive e si cammina in piano tra canali e orti, fino alla cascata vicina. Poche auto, molte anatre.",
+   "text": "Case di legno su pali, con il tetto di foglie, in mezzo al riso. È un villaggio del popolo Tay, a cinque o sei chilometri da Ha Giang: si dorme nelle case di chi ci vive e si cammina tra canali e orti, fino alla cascata vicina. Poche auto, molte anatre.",
    "car_free": true,
    "open": "light",
    "warning": "È un paese dove si vive e si lavora: si saluta, e si chiede prima di fare una foto a una persona o entrare in una casa.",

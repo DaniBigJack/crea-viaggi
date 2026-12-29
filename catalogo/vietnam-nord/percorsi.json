@@ -173,7 +173,7 @@
     11,
     12
    ],
-   "difficulty": 1,
+   "difficulty": 2,
    "wild": 3,
    "vehicle": "public",
    "airport": "HAN",
@@ -351,7 +351,7 @@
   {
    "id": "vn-altopiano",
    "name": "Ha Giang, l'altopiano di pietra",
-   "text": "Tredici giorni verso il confine con la Cina: case su pali, passi a picco su un fiume verde, villaggi di pietra e un palazzo tra i cipressi. L'altopiano si gira in cinque giorni con un'auto e un autista del posto. Le camminate sono brevi. Chi arriva a Hanoi di lunedì trova, il settimo giorno, il grande mercato della domenica.",
+   "text": "Tredici giorni verso il confine con la Cina: case su pali, passi a picco su un fiume verde, villaggi di pietra e un palazzo tra i cipressi. Le camminate sono brevi, ma si sta molto seduti: sette ore di minivan all'andata e sette al ritorno, e in montagna, con un autista del posto, da mezz'ora a cinque ore d'auto al giorno. Chi arriva a Hanoi di lunedì trova, il settimo giorno, il grande mercato della domenica.",
    "photo": "ma-pi-leng",
    "months": [
     1,
@@ -362,7 +362,7 @@
     11,
     12
    ],
-   "difficulty": 1,
+   "difficulty": 2,
    "wild": 4,
    "vehicle": "public",
    "airport": "HAN",
@@ -375,35 +375,35 @@
     "base": "ha-giang",
     "tmax_c": [
      19.5,
-     21,
-     24,
-     28.5,
+     21.1,
+     24.3,
+     28.3,
      31.5,
-     33,
-     33,
-     33,
-     32,
-     29,
-     25,
-     21
+     32.3,
+     32.6,
+     32.8,
+     31.8,
+     28.9,
+     25.3,
+     21.6
     ],
     "tmin_c": [
-     13,
-     14.5,
-     17.5,
-     21,
-     23.5,
-     25,
-     25,
-     25,
-     23.5,
-     21,
-     17.5,
-     14
+     13.3,
+     14.9,
+     17.9,
+     21.2,
+     23.4,
+     24.6,
+     24.7,
+     24.5,
+     23.3,
+     21.0,
+     17.2,
+     14.0
     ],
-    "years": "DA LEGGERE",
+    "years": "Medie di Ha Giang città, a 118 metri: istituto vietnamita di scienza delle costruzioni, norma del 2022, riportate da Wikipedia",
     "sources": [
-     "https://en.wikipedia.org/wiki/H%C3%A0_Giang"
+     "https://en.wikipedia.org/wiki/H%C3%A0_Giang_(city)"
     ],
     "checked_at": "2026-12-29"
    },
