@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/cile-laghi`, from main `b10ee6c`. Work of 29 December 2026.
 
-**State: only the facts are checked. No place, ride or trip is written. The plan (below) waits for the answer of the lead chat.**
+**State: the plan is accepted by the lead chat (29 December 2026): trips 1 and 2; trip 3 only later. July and August stay only if opened pages confirm them: see "July and August" below. No place, ride or trip is written yet.**
 
 How sure a fact is:
 - **Page** = the page was opened and read on 29 December 2026.
@@ -81,6 +81,30 @@ en.wikipedia.org, from Dirección Meteorológica de Chile and NOAA, 1991-2020. *
 - Storms do stop things: on 7 July 2026 power cuts, roads cut and landslides in the region; on 16 July one ferry company stopped at Chacao and another went on (Search).
 - The region is not closed: 74,218 nights in June 2026 (INE, Search).
 - Opinions do not agree. Routard forum (Page): "là où j'éviterais absolument… en août, ce serait… la région des Lacs, Chiloé"; another person: churches and museums no problem, walks muddy, "même sous la pluie, cette île possède un grand charme". Routard: best from December to March.
+
+## July and August: the check on opened pages (29 December 2026)
+
+Everything here is **Page**: opened and read. Most sites were opened for us today. robots.txt read for each one.
+
+| What the days need | Holds? | Page |
+|---|---|---|
+| Falls of Petrohué | **Yes.** March-November, every day, 9:00-17:00, last entry 16:30. "The park stays open year-round" | pasesparques.cl (Vicente Pérez Rosales, 3600); loslagos.travel, 7 December 2026 |
+| Park at Cucao | **Yes.** April-October: Monday-Thursday 9:30-17:00 (last entry 16:00), Friday-Sunday 9:30-16:30 (last entry 15:30). Can change for the weather. Ticket not refunded | pasesparques.cl (Chiloé, 3406) |
+| Open churches | **Yes, four**: Castro, Chonchi, Dalcahue, Achao are the ones open to visitors in winter | loslagos.travel, 16 August 2023, "10 cosas que puedes hacer este invierno en Chiloé" |
+| To Petrohué without a car | **Yes**: "frequent regional minibuses connect Puerto Varas with Ensenada and Petrohué throughout the day (more frequent in summer)", to the entrance of the park. **No timetable** | loslagos.travel, 7 December 2026 |
+| Boat to Peulla, with the bus from Puerto Varas | **Yes**, "todo el año"; from April to September it does not stop at the falls. 51,000 CLP, at least 2 people | nomades.com, id1699 |
+| Ferries to Chiloé | **Yes**: all year, day and night, every 20-30 minutes, 25-30 minutes. Dalcahue-Quinchao: 24 hours, every 10 minutes, free on foot | loslagos.travel, Wild Chiloé and churches of 4 August 2026 |
+| Buses Puerto Montt or Puerto Varas-Ancud-Castro | They exist: Cruz del Sur and ETM go from Puerto Varas to Ancud and Castro. **No page yet with the hours of July and August** | turismo.ptovaras.cl, bus companies |
+
+The tourist office of Puerto Varas links to **www.busescruzdelsur.cl**: closed to us, to ask.
+
+**Indoor plan for rain** (register of the museums, registromuseoschile.cl, Page): Museo Colonial Alemán of Frutillar, March-December Tuesday-Sunday 10-14 and 15-18, 3,000 CLP; Museo Regional of Ancud, March-December Tuesday-Thursday 10-17:30, Friday 10-16:30, Saturday 10-14, free; Museo de las Iglesias of Ancud, Tuesday-Saturday 9-13 and 14-18, 1,000 CLP (an older card of the same register says every day: the foundation's site agrees with Tuesday-Saturday); Museo de las Tradiciones Chonchinas, winter Tuesday-Saturday 10-18, 1,000 CLP; museum of Achao 10-13 and 14-17, free, days not said; Museo Histórico of Puerto Montt, Monday-Friday 9-13 and 14:30-18, free; Museo de Puerto Octay, Tuesday-Sunday 10-18:30 (loslagos.travel, 2023). Museo de Dalcahue: **closed for restoration**. Museo de Arte Moderno of Castro: only in some periods. On rainy days the regional office suggests: Museo Pablo Fierro, "once" with kuchen, guided visit of the Teatro del Lago (about 1 hour, 20 people at most), hot tubs.
+
+- Hours of the churches on iglesiaschiloe.cl are only for spring and summer 2026/27: Dalcahue Tuesday-Saturday 9:30-13 and 15-19, Sunday 14-18; Achao Tuesday-Sunday 11-16; Castro Monday 16-19, Tuesday-Saturday morning from 10 and 16-20:30, Sunday 9-12; Chonchi every day 9-20. **Not to be written as winter hours.** The site changes with the season.
+- Falls: 8,200 CLP for a foreign adult (loslagos.travel, "approximately"). Price of the park at Cucao for foreigners: not on the page without choosing a date.
+- Puerto Varas celebrates the rain: Festival de la Lluvia, 11-13 June 2026 (loslagos.travel).
+- Tourist office of Puerto Varas: Del Salvador 320, Monday-Friday 10-14 and 15-18, Saturday 10-13.
+- **Not a page to use**: museosaustral.cl does not answer, and with `www` it is closed; the register has the hours of Frutillar.
 
 ## Cost of a day, two people, without the flight
 
