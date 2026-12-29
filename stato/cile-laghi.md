@@ -172,6 +172,16 @@ The list of the monuments puts the Sagrado Corazón of Puerto Varas about 2 km a
 | 32 | `cl-punihuil` | Penguins of Puñihuil | -41.924722, -74.039167 | W | penguins on the rocks near the beach (October to March only) | 3 |  |
 | 33 | `cl-peulla` | Peulla | -41.05722, -72.01389 | P | the head of the lake, boat pier and mountains | 2, 3 | point of the landing strip, near the village |
 
+## Photos: first round of the lead chat (29 December 2026, about 15% of the collection read)
+
+List with authors and licences: `stato/cile-laghi-foto.md` on branch `claude/inspiring-sagan-tgquwm`. The message was written before the plan reached the lead chat: it is not an answer to the plan.
+
+- **A photo is there**: `cl-petrohue-cascate`, `cl-castro-palafitos-gamboa`, `cl-castro-san-francisco` (outside and inside), `cl-puerto-varas-lago` (from the hill), `cl-frutillar-bajo`, `cl-lago-todos-los-santos` (with the boat), `cl-angelmo`, `cl-osorno-vulcano` (from the lake), `cl-punihuil` (only for the summer trip). `cl-castro-palafitos-montt` perhaps: photo 3651021225, of 22 June 2009, so really in winter; to check which stilt houses they are.
+- **Not found yet, and trip 1 needs them most**: Dalcahue (church or market), Achao, Chonchi, Cucao or El Tepual. Without them the days around Castro have no stops with a photo. Then Teatro del Lago finished, the museum of Frutillar, the fort and the museum of Ancud.
+- **Two places to add, seen in the photos**: `cl-laguna-verde`, Laguna Verde at Ensenada, -41.189, -72.550 (photo 2923184724; trips 1 and 2); `cl-castro-treni`, the old trains of the Plazuela del Tren in Castro, -42.479, -73.764 (photo 3395969066; the square is in Wikivoyage; trip 1). Their facts are still to look for.
+- Ancud: there are photos of the bay, good for the stop between Puerto Montt and Castro if the fort is not found.
+- Valdivia, Huilo-Huilo, Pirihueico and Hornopirén have photos, but no trip of the plan goes there.
+
 ## Sites closed to this session
 
 Outside the allowed network: pasesparques.cl, chileatiende.gob.cl, theclinic.cl, meteored.cl, openstreetmap.org and its services, wikidata.org, whc.unesco.org, loslagos.travel, chile.travel, registromuseoschile.cl, iglesiaschiloe.cl, ine.gob.cl. Wikipedia and Wikivoyage answer 429 to two pages in a row: 25 seconds between pages. On 29 December in the afternoon they refused twice: we stopped there.
