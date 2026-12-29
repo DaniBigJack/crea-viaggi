@@ -647,11 +647,11 @@
       "cost_note": "Da verificare: il prezzo si legge sul sito della riserva, quando si comprano i biglietti.",
       "optional": false,
       "weather": false,
-      "warning": "Apre alle 7 o alle 7:30 e chiude alle 16. Biglietti solo online, con l'orario: da dicembre ad aprile finiscono giorni prima. Si parcheggia al Visitor Center, 1,5 km sotto la riserva, e si sale con la navetta. Serve una giacca impermeabile.",
+      "warning": "Apre alle 7 o alle 7:30 e chiude alle 16. Il biglietto si compra prima, su internet, con l'orario. Si comincia dal Visitor Center, 1,5 km sotto la riserva: ci si presenta 15 minuti prima e si sale con la navetta. Serve una giacca impermeabile.",
       "walk": {
-        "km": 4.1,
+        "km": 3.9,
         "up_m": null,
-        "hours": 2.5
+        "hours": 2.75
       },
       "text": "Una foresta dentro le nuvole, a 1.600 metri: ogni ramo è coperto di muschio, felci e orchidee. Si attraversa un ponte sospeso e si può salire fino alla Ventana, sulla linea che divide l'Atlantico dal Pacifico. Il quetzal vive qui, ma vederlo è una fortuna.",
       "photo": "monteverde",
@@ -659,12 +659,12 @@
       "chapter": "monteverde",
       "level": "researched",
       "sources": [
-        "https://cloudforestmonteverde.com/cloud-forest-walk/",
-        "https://cloudforestmonteverde.com/visit-the-preserve/",
+        "https://www.monteverdeinfo.com/tours/monteverde-cloud-forest-reserve",
+        "https://www.visitcostarica.com/blog/visit-monteverde-cloud-forest-biological-reserve",
         "https://www.visitcostarica.com/faq/md/attractions/monteverde-cloud-forest.md",
         "https://en.wikipedia.org/wiki/Monteverde_Cloud_Forest_Reserve"
       ],
-      "checked_at": "2026-12-23",
+      "checked_at": "2026-12-29",
       "open": ["07:30", "13:00"]
     },
     {
@@ -691,21 +691,27 @@
       "duration_h": 2.5,
       "difficulty": 2,
       "wild": 4,
-      "cost_eur": 16.8,
-      "cost_note": "18 $ senza guida, 35 $ con la guida.",
+      "cost_eur": 21.1,
+      "cost_note": "10.000 colón senza guida, 20.000 con la guida: sono i prezzi del 2027.",
       "optional": true,
       "alternative": "Un pomeriggio lento a Santa Elena, tra caffè e botteghe.",
       "weather": false,
-      "warning": "Senza guida non serve prenotare. Sui sentieri non si portano cibo né plastica usa e getta.",
+      "warning": "Apre dalle 7 alle 16, ultimo ingresso alle 15. Senza guida non serve prenotare; con la guida si prenota almeno un giorno prima. Sui sentieri non si portano cibo né plastica usa e getta.",
       "text": "La sorella più piccola di Monteverde, con un'altra gestione e un altro biglietto. Stessa nebbia, stesse orchidee, altri sentieri. Nei giorni limpidi dalla torre si vedono fino a tre vulcani e il lago Arenal.",
       "photo": "santa-elena",
       "art": "nebbia",
       "chapter": "santa-elena",
       "level": "researched",
       "sources": [
+        "https://reservasantaelena.org/index.php/reservaciones/",
+        "https://reservasantaelena.org/index.php/camiantas-guiadas/",
         "https://www.visitcostarica.com/blog/santa-elena-cloud-forest-reserve"
       ],
-      "checked_at": "2026-12-23"
+      "open": [
+        "07:00",
+        "13:30"
+      ],
+      "checked_at": "2026-12-29"
     },
     {
       "id": "cr-manuel-antonio",
