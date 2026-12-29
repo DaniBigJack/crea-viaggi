@@ -175,7 +175,7 @@
             },
             {
               "block": "no-geirangerfjord",
-              "at": "14:30"
+              "at": "13:30"
             }
           ]
         },
@@ -337,11 +337,11 @@
               "stops": [
                 {
                   "block": "no-geirangerfjord",
-                  "at": "10:00"
+                  "at": "09:00"
                 },
                 {
                   "block": "no-flydalsjuvet",
-                  "at": "11:45"
+                  "at": "10:45"
                 },
                 {
                   "block": "no-videfossen"
@@ -624,7 +624,7 @@
             },
             {
               "block": "no-geirangerfjord",
-              "at": "14:30"
+              "at": "13:30"
             }
           ]
         },
@@ -699,7 +699,7 @@
                 },
                 {
                   "block": "no-geirangerfjord",
-                  "at": "14:30"
+                  "at": "13:30"
                 }
               ]
             },
@@ -834,11 +834,11 @@
               "stops": [
                 {
                   "block": "no-geirangerfjord",
-                  "at": "10:00"
+                  "at": "09:00"
                 },
                 {
                   "block": "no-flydalsjuvet",
-                  "at": "11:45"
+                  "at": "10:45"
                 },
                 {
                   "block": "no-videfossen"
@@ -1280,7 +1280,7 @@
           "base": "geiranger",
           "keep": "Una giornata intera a Geiranger, con l'auto ferma quasi sempre.",
           "stops": [
-            { "block": "no-geirangerfjord", "at": "10:30" },
+            { "block": "no-geirangerfjord", "at": "11:15" },
             { "block": "no-ornesvingen", "at": "16:00" }
           ]
         },

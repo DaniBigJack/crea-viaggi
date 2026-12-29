@@ -61,8 +61,8 @@
           "stops": [
             { "block": "is-husavik", "at": "09:00" },
             { "block": "is-dettifoss", "at": "13:25" },
-            { "block": "is-hverir", "at": "17:00" },
-            { "block": "is-dimmuborgir", "at": "18:00" }
+            { "block": "is-hverir", "at": "16:05" },
+            { "block": "is-dimmuborgir", "at": "17:30" }
           ]
         },
         {

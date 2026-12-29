@@ -38,7 +38,7 @@ Requests to the app chat:
 | Place | `open` | The page says, read on 29 December 2026 | Page |
 |---|---|---|---|
 | `nz-milford-sound` | 09:30-14:25 | Boats every day at 10:30, 13:00 and 15:25. The visit starts one hour before, as the warning asks: 14:25, written in the trips, is for the boat at 15:25 | realnz.com, Milford Sound Signature Cruise |
-| `nz-balene` | 07:15-12:45 | Check-in at 7:15, 10:00 and 12:45, and at 15:30 from November to March. **The trips say 10:30, which is when the boat leaves (its own FAQ, 23 December): people must be there at 10:00.** Now in `cost_note` | christchurchnz.com, Whale Watch Kaikoura |
+| `nz-balene` | 07:15-12:45 | Check-in at 7:15, 10:00 and 12:45, and at 15:30 from November to March. The two trips say 10:00 since 29 December 2026 (before 10:30, when the boat leaves). The 3 h 15 of the place count from the check-in: its own FAQ says so, in a search result of 29 December. Hours in `warning` | christchurchnz.com, Whale Watch Kaikoura |
 | `nz-oamaru` | 16:30-17:30 | No new page. **Our judgement:** with a start between these two hours, both already in the trips, three hours hold the old town and the penguins, which come at dusk (visits from 17:00 in winter, until 21:00 in summer, page of October 2025). Before, the app offered it at 9 in the morning | the warning of the place |
 
 - **`"light"`, our judgement:** paths, viewpoints and lakes of the park (DOC) or beside the road, free, no gate: `nz-kura-tawhiti`, `nz-devils-punchbowl`, `nz-hokitika-gorge`, `nz-punakaiki`, `nz-franz-josef`, `nz-matheson`, `nz-costa-haast`, `nz-blue-pools`, `nz-arrowtown` (street and miners' huts, an open path for the park), `nz-milford-road`, `nz-hooker`, `nz-tasman`, `nz-kaikoura-penisola`.
