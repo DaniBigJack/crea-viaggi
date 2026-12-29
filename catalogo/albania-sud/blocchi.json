@@ -315,7 +315,8 @@
       "chapter": "himare",
       "level": "researched",
       "sources": ["https://himara.net/blog/himara-old-town-castle"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "sunset"
     },
     {
       "id": "al-llogara",

@@ -483,7 +483,8 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/wanaka-area/",
         "https://en.wikipedia.org/wiki/W%C4%81naka"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-arrowtown",
@@ -831,7 +832,7 @@
         "https://en.wikipedia.org/wiki/Little_penguin", "https://www.newzealand.com/int/plan/business/oamaru-blue-penguin-colony-/"
       ],
       "checked_at": "2026-12-24",
-      "open": ["16:30", "17:30"]
+      "open": "sunset"
     },
     {
       "id": "nz-hooker",
@@ -962,7 +963,8 @@
         "https://en.wikipedia.org/wiki/Church_of_the_Good_Shepherd,_Lake_Tekapo",
         "https://en.wikipedia.org/wiki/Lake_Pukaki"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "nz-stelle",
