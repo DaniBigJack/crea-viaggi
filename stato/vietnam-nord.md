@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (29 December 2026, 00:20 UTC): all files written, photos missing
+## State now (29 December 2026, 00:37 UTC): all files written, photos missing
 
 Branch `claude/vietnam-nord` (from `claude/georgia`). Nothing online, `indice.json` not touched yet. The validator refuses only the missing photos.
 
@@ -69,3 +69,5 @@ Written: `mappa.js` (outline from Natural Earth), `disegni.js` (21 drawings). To
 ## Siti
 - robots.txt letti: viaggiaresicuri, gov.uk, travel.gc.ca, seat61, roughguides, routard, wander-lush aperti per le pagine usate. **unsplash.com chiude ClaudeBot e Claude-SearchBot: non usato.** **whc.unesco.org chiude ai lettori di Anthropic: non usato.**
 - Non raggiungibili da qui (non nella lista permessa): tabelle ufficiali del clima QCVN 02:2022 (sxd.travinh.gov.vn, ibst.vn); dsvn.vn does not answer. baolau.com and 12go.asia are open but most pages are closed by robots.txt.
+
+**Official board, read 29 Dec 2026:** `vietnam.travel` (robots.txt open for these pages; the site is slow: one page timed out once). It confirms: no visa for Italians up to 45 days until 14 March 2028; Thon Tha, Lung Tam, Sung La, the palace. Differences put in the texts: Hang Mua 200,000 dong (others say 100 or 150: the highest is counted), Temple of Literature "Tue-Sun" (others open every day: said in the warning), palace "1902" or "nearly 100 years ago" (others 1919-1925: we say about a century). `vietnamtourism.com` is NOT official: a private site with affiliate links. Added to `official_domains`: gov.vn, jma.go.jp, noibaiairport.vn, vietnam.travel.
