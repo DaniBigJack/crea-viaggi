@@ -1,0 +1,215 @@
+{
+  "format": 2,
+  "links": [
+    {
+      "id": "cl-auto-aeroporto-puerto-varas",
+      "by": "transfer",
+      "from": "PMC",
+      "to": "puerto-varas",
+      "both_ways": true,
+      "hours": 1,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 16.1,
+      "cost_note": "17.500 pesos a testa in due (35.000 da soli, 12.000 in tre), tariffa letta a dicembre 2026.",
+      "text": "Un'auto solo per voi: l'autista aspetta agli arrivi con il vostro nome su un cartello e lascia davanti all'alloggio.",
+      "warning": "Si prenota almeno 3 giorni prima, con il numero del volo.",
+      "operator": "nomades.com",
+      "book_ahead": true,
+      "book_days_before": 3,
+      "sources": [
+        "https://www.nomades.com/puerto-varas/transfer-aeropuerto-id1701"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cl-auto-aeroporto-puerto-montt",
+      "by": "transfer",
+      "from": "PMC",
+      "to": "puerto-montt",
+      "both_ways": true,
+      "hours": 0.6,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 17.5,
+      "cost_note": "19.000 pesos a testa in due, tariffa letta a dicembre 2026.",
+      "text": "Mezz'ora d'auto tra il centro e l'aeroporto, con un autista prenotato.",
+      "operator": "nomades.com",
+      "book_ahead": true,
+      "sources": [
+        "https://www.nomades.com/puerto-montt/transfer-aeropuerto-id2203"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cl-bus-puerto-varas-ancud",
+      "by": "bus",
+      "from": "puerto-varas",
+      "to": "ancud",
+      "both_ways": true,
+      "hours": 3.2,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": true,
+      "cost_eur": 6.0,
+      "cost_note": "Contiamo 6.500 pesos, il prezzo da Puerto Montt in una guida che non dice l'anno: oggi può essere di più.",
+      "text": "Cruz del Sur parte da San Francisco 1317, ETM da Ramón Ricardo Rosas 1017. L'autobus sale sul traghetto di Chacao: mezz'ora di canale, e se il cielo è chiaro si esce sul ponte a guardare.",
+      "warning": "Orari da verificare al terminal il giorno prima, o su busescds.online: non li abbiamo trovati scritti. Con una tempesta il traghetto può fermarsi.",
+      "operator": "Cruz del Sur",
+      "sources": [
+        "https://turismo.ptovaras.cl/",
+        "https://en.wikivoyage.org/wiki/Ancud",
+        "https://busescds.online/",
+        "https://loslagos.travel/en/wild-chiloe/"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cl-bus-ancud-castro",
+      "by": "bus",
+      "from": "ancud",
+      "to": "castro",
+      "both_ways": true,
+      "hours": 1.6,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Prezzo non trovato: si chiede al terminal.",
+      "text": "La strada attraversa l'isola tra colline verdi e boschi. Si parte e si arriva ai terminal di Cruz del Sur; quello di Castro è a un isolato dalla piazza.",
+      "warning": "Orari da verificare al terminal il giorno prima, o su busescds.online: non li abbiamo trovati scritti.",
+      "operator": "Cruz del Sur",
+      "sources": [
+        "https://busescds.online/",
+        "https://loslagos.travel/pt/2025/02/05/chiloe-chile-igrejas-mitologia-palafitos/",
+        "https://en.wikivoyage.org/wiki/Castro_(Chile)"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cl-bus-castro-puerto-montt",
+      "by": "bus",
+      "from": "castro",
+      "to": "puerto-montt",
+      "both_ways": true,
+      "hours": 4,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": true,
+      "cost_eur": 5.5,
+      "cost_note": "Contiamo 6.000 pesos, traghetto compreso: è un prezzo del 2019, oggi può essere di più.",
+      "text": "Si torna sulla terraferma: un'ora e mezza d'isola, il traghetto e poi la strada fino al terminal sul mare di Puerto Montt.",
+      "warning": "Orari da verificare al terminal il giorno prima, o su busescds.online: non li abbiamo trovati scritti. Con una tempesta il traghetto può fermarsi: per questo dopo c'è un giorno di riserva.",
+      "operator": "Cruz del Sur",
+      "board_back": {
+        "name": "Terminal de Buses Puerto Montt",
+        "ll": [
+          -41.47726,
+          -72.95
+        ]
+      },
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Castro_(Chile)",
+        "https://en.wikivoyage.org/wiki/Puerto_Montt",
+        "https://busescds.online/",
+        "https://loslagos.travel/en/wild-chiloe/"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cl-bus-castro-achao",
+      "by": "bus",
+      "from": "castro",
+      "to": "achao-paese",
+      "both_ways": true,
+      "hours": 1.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": true,
+      "cost_eur": null,
+      "cost_note": "Prezzo non trovato: si paga a bordo, in contanti.",
+      "text": "Dal Terminal Municipal di Castro. L'autobus passa da Dalcahue, sale sul traghetto per l'isola di Quinchao, dieci minuti appena, e attraversa Curaco de Vélez.",
+      "warning": "Orari da verificare al terminal. Appena arrivati ad Achao si chiede all'autista l'ora dell'ultimo ritorno.",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Castro_(Chile)",
+        "https://loslagos.travel/2026/08/04/iglesias-unesco-chiloe/",
+        "https://www.roughguides.com/chile/chiloe/"
+      ],
+      "checked_at": "2026-12-29"
+    }
+  ]
+}

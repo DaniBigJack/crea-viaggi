@@ -1,0 +1,212 @@
+{
+  "format": 2,
+  "routes": [
+    {
+      "id": "cl-laghi-e-chiloe-piano",
+      "name": "Laghi e Chiloé, piano piano",
+      "text": "Qui piove molto: da 14 a 18 giorni al mese, e una tempesta può fermare traghetti e strade. Fino al 31 luglio 2027 c'è l'allerta per l'hantavirus, portato da un roditore di campagna: si dorme sempre in città, in camere pulite, mai in capanne. In cambio, tredici giorni lenti e senza auto tra laghi, vulcani, chiese di legno e palafitte, con un piano al coperto ogni giorno.",
+      "photo": "castro-palafitte",
+      "months": [
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "PMC",
+      "budget_day_eur": null,
+      "budget_note": "Prezzi letti a dicembre 2026. Dentro ci sono la gita al vulcano (28.000 pesos) con il biglietto delle cascate, le auto dell'aeroporto e il museo. Due autobus hanno prezzi vecchi e altri due non li abbiamo trovati: contate uno o due euro in più al giorno. Le camere sono semplici: la media della regione è più alta, 70-78 € a notte in agosto e ottobre.",
+      "days": [
+        {
+          "title": "Arrivo sul lago",
+          "art": "arrivo",
+          "base": "puerto-varas",
+          "kind": "arrival",
+          "plan_b": "Dall'Italia ci vogliono più di 24 ore, con due scali: la prima sera si mangia vicino all'alloggio e si dorme. Se l'autista non si vede, in aeroporto ci sono anche taxi e navette.",
+          "stops": [
+            {
+              "link": "cl-auto-aeroporto-puerto-varas"
+            }
+          ]
+        },
+        {
+          "title": "La chiesa dai tetti rossi e il lago grande",
+          "art": "clchiesa",
+          "base": "puerto-varas",
+          "keep": "Dopo un volo così lungo serve una giornata leggera, vicino al letto.",
+          "plan_b": "Se piove forte: il Museo Pablo Fierro, una casa piena di oggetti che si possono toccare, e poi la «once», tè e torte tedesche al caldo. Orari del museo da chiedere all'ufficio turistico, Del Salvador 320, aperto da lunedì a sabato mattina.",
+          "stops": [
+            {
+              "block": "cl-puerto-varas-chiesa",
+              "at": "10:30"
+            },
+            {
+              "block": "cl-puerto-varas-lago",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Frutillar, case di legno e musica",
+          "art": "clfrutillar",
+          "base": "puerto-varas",
+          "plan_b": "Gli autobus locali passano spesso; si chiede che arrivi a Frutillar Bajo. Con la pioggia si resta al museo e poi si chiede della visita guidata del Teatro del Lago, circa un'ora al coperto. Il lunedì il museo è chiuso: si scambia con il giorno di Llanquihue.",
+          "stops": [
+            {
+              "block": "cl-frutillar-museo",
+              "at": "10:30"
+            },
+            {
+              "block": "cl-frutillar-lungolago",
+              "at": "13:00"
+            }
+          ]
+        },
+        {
+          "title": "Il vulcano, la laguna verde e le cascate",
+          "art": "clcascata",
+          "base": "puerto-varas",
+          "plan_b": "La gita parte con almeno 4 persone: d'inverno può saltare. Allora si va alle cascate da soli, con il minibus per Petrohué: si parte la mattina, si chiede subito all'autista l'ora del ritorno, e si entra entro le 16:30 (chiude alle 17). Se diluvia si scambia con il giorno dopo, o si passa la giornata tra il Museo Pablo Fierro e una vasca calda.",
+          "stops": [
+            {
+              "block": "cl-gita-vulcano",
+              "at": "08:20"
+            }
+          ]
+        },
+        {
+          "title": "Llanquihue, un giorno di riserva",
+          "art": "cllago",
+          "base": "puerto-varas",
+          "plan_b": "È il giorno di riserva per la gita al vulcano. Con la pioggia ci si ferma a Puerto Varas: un caffè sul lago, il mercato, e la valigia per l'isola.",
+          "stops": [
+            {
+              "block": "cl-llanquihue",
+              "at": "11:00"
+            }
+          ]
+        },
+        {
+          "title": "In autobus sul traghetto, verso Chiloé",
+          "art": "cltraghetto",
+          "base": "ancud",
+          "kind": "transfer",
+          "plan_b": "Si parte la mattina, all'ora trovata al terminal il giorno prima. Se una tempesta ferma i traghetti si dorme ancora a Puerto Varas e si salta Ancud: il giorno dopo c'è un autobus diretto per Castro. All'arrivo ad Ancud non c'è niente da visitare in fretta: solo un piatto caldo.",
+          "stops": [
+            {
+              "link": "cl-bus-puerto-varas-ancud"
+            }
+          ]
+        },
+        {
+          "title": "Ancud, l'ultima bandiera spagnola",
+          "art": "clbaia",
+          "base": "castro",
+          "plan_b": "Con la pioggia ci sono due musei al coperto: quello regionale, gratis, da martedì a sabato (il sabato solo fino alle 14), e quello delle chiese in Errázuriz 227, 1.000 pesos, da martedì a sabato 9-13 e 14-18. La domenica e il lunedì sono chiusi: resta il mercato. L'autobus per Castro si prende nel pomeriggio, senza fretta.",
+          "stops": [
+            {
+              "block": "cl-ancud",
+              "at": "10:00"
+            },
+            {
+              "link": "cl-bus-ancud-castro"
+            }
+          ]
+        },
+        {
+          "title": "Castro, una chiesa gialla e le case sull'acqua",
+          "art": "clpalafitte",
+          "base": "castro",
+          "plan_b": "Con la pioggia: la chiesa e poi il mercato Yumbel, coperto, con le cucine al secondo piano. Vicino alla piazza c'è il museo regionale, Esmeralda 255: orari da verificare. Le palafitte si guardano da un caffè di Gamboa.",
+          "stops": [
+            {
+              "block": "cl-castro-chiesa",
+              "at": "10:30"
+            },
+            {
+              "block": "cl-castro-treni",
+              "at": "12:00"
+            },
+            {
+              "block": "cl-castro-palafitte",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Dalcahue, lana e zuppe sul canale",
+          "art": "cldalcahue",
+          "base": "castro",
+          "plan_b": "Dal Terminal Municipal di Castro partono autobus e taxi collettivi, mezz'ora. È una giornata buona anche con la pioggia: chiesa e cucine sono al coperto. Da giovedì a domenica apre anche il piccolo museo della patata, 10-17. La domenica c'è la fiera degli artigiani.",
+          "stops": [
+            {
+              "block": "cl-dalcahue",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Un'altra isola, la chiesa più antica",
+          "art": "clachao",
+          "base": "castro",
+          "plan_b": "Se il traghetto di Dalcahue è fermo, si resta a Castro: chiesa, caffè e mercato coperto. Con la sola pioggia si va lo stesso: ad Achao c'è un museo gratis, 10-13 e 14-17, giorni da verificare. Una guida dice che il lunedì la chiesa è chiusa: meglio un altro giorno.",
+          "stops": [
+            {
+              "link": "cl-bus-castro-achao"
+            },
+            {
+              "block": "cl-achao",
+              "at": "11:30"
+            },
+            {
+              "link": "cl-bus-castro-achao",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Di nuovo sulla terraferma",
+          "art": "cltraghetto",
+          "base": "puerto-montt",
+          "kind": "transfer",
+          "plan_b": "Se il traghetto è fermo si resta un'altra notte a Castro e si parte domani: il giorno dopo è vuoto apposta. Si parte la mattina, all'ora chiesta al terminal il giorno prima.",
+          "stops": [
+            {
+              "link": "cl-bus-castro-puerto-montt"
+            }
+          ]
+        },
+        {
+          "title": "Angelmó, un giorno leggero",
+          "art": "clporto",
+          "base": "puerto-montt",
+          "keep": "È il giorno di riserva: se una tempesta ferma il traghetto, si torna da Chiloé oggi e il volo non si perde.",
+          "plan_b": "Con la pioggia si pranza al caldo in un ristorante del mercato. Il museo di storia di Puerto Montt, Diego Portales 977, è gratis e aperto da lunedì a venerdì, 9-13 e 14:30-18.",
+          "stops": [
+            {
+              "block": "cl-angelmo",
+              "at": "11:30"
+            }
+          ]
+        },
+        {
+          "title": "Il volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "L'auto si prenota qualche giorno prima. Con il maltempo si parte con un'ora in più.",
+          "stops": [
+            {
+              "link": "cl-auto-aeroporto-puerto-montt",
+              "back": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
