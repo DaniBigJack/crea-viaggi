@@ -43,7 +43,7 @@ function apri(x) {
   const tutto = ricetta => { if (!fatti.has(ricetta)) { let t = null; try { t = rifatto(x.id, v, ricetta, pezzi); } catch (e) { console.warn(e); } fatti.set(ricetta, t); if (fatti.size > 20) fatti.delete(fatti.keys().next().value); } return fatti.get(ricetta); };
   const M = root.Modifiche, ricettaDi = q => q.ricetta === M.scrivi(M.diPartenza(com)) ? '' : q.ricetta;
   const base = {
-    com, D, tempi, regole, r: v.r, terra: x.terra, fissi: !!v.voli?.rientro, data: i => C.con('il', C.piu(T.days[0].d, i)).replace(/^\S+?[ ']/, ''),
+    com, D, tempi, regole, r: { ...v.r, dal: T.days[0].d, al: T.days.at(-1).d }, terra: x.terra, fissi: !!v.voli?.rientro, data: i => C.con('il', C.piu(T.days[0].d, i)).replace(/^\S+?[ ']/, ''),
     prova: x.prova && 'In prova: questo bottone per ora lo vede solo questo telefono. «Salva per tutti» però salva davvero: il viaggio cambia per chiunque abbia il link.',
     orari: `Gli orari qui sono quelli del programma scritto: salvando, l'app li riadatta alla data${v.voli ? ' e ai vostri voli' : ''}.`,
     vale: q => { const k = ricettaDi(q); if (!vanno.has(k)) { const t = tutto(k); vanno.set(k, !!t && !guaio(T, t, v)); } return vanno.get(k); },
