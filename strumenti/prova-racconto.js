@@ -36,6 +36,8 @@ prova('le fasce sono quelle del catalogo, bordi compresi', conto({ eur: [b1], gi
 prova('i numeri a parole', ['mille', 'duemila', 'millecinquecento', 'tremiladuecento', 'novecento', 'ottocentocinquanta', 'ventuno', 'trentotto', 'cento', 'casa', 'accento', 'decimila'].map(R.parola).join() === '1000,2000,1500,3200,900,850,21,38,100,,,', ['mille', 'duemila', 'millecinquecento', 'tremiladuecento', 'novecento', 'ottocentocinquanta', 'ventuno', 'trentotto', 'cento', 'casa', 'accento', 'decimila'].map(R.parola));
 
 // ——— Quello che esce dal telefono ———
+for (const [f, v] of [["dopo un'estate a quaranta gradi cerchiamo sollievo", null], ['dopo tanto freddo, vogliamo il caldo', 2], ['dopo un inverno sotto la neve, ferie', null]]) prova(`quello che si lascia non si cerca: «${f}»`, (leggi(f).r.clima?.v ?? null) === v, leggi(f).r);
+prova('«guidare non mi va» è senza auto, «guidare non mi pesa» no', !!leggi('guidare non mi va').senza && !leggi('guidare non mi pesa').senza && !leggi('guidare non mi va male').senza);
 const via = f => R.nascondi(f, cat);
 for (const f of ['abito in via Roma 12', 'abito in via dei mille, 7', 'sto in piazza Garibaldi 3', 'viale della Repubblica n. 41']) prova(`l'indirizzo di casa non parte: «${f}»`, !/\d|roma|mille|garibaldi|repubblica/i.test(via(f)), via(f));
 for (const f of ['andiamo via per 10 giorni', 'vorrei andare via a maggio 10 giorni', 'in piazza al mercato per 3 ore', 'stare via almeno 12 giorni']) prova(`non è un indirizzo: «${f}»`, via(f) === f, via(f));

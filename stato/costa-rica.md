@@ -44,3 +44,11 @@ The hours were only in the texts, and «Aggiungi un posto» proposed closed plac
 - **Monteverde:** the site of the reserve (cloudforestmonteverde.com) says no to Claude in its robots.txt: not opened. The hours are the ones of the national tourist board, whose own pages say 7 in one place and 7:30 in another.
 - **National museum:** its page lists the closed days year by year. 1 January is there for 2026 and for 2027, so it is in `closed_dates`. The others of 2026 (Holy Thursday, Good Friday, 1 May, 2 August, 1 December, Christmas) are in the warning: read the page again when the list of 2027 is complete.
 - **Left empty, to decide:** `cr-marino-ballena` (the page of the park says 7-18, the list of all the parks 7-16: the shorter gives 07:00-13:30, but the low tide decides) and `cr-baia-drake` (free beach; the warning says to be back before sunset: `"light"` would fit). `cr-santa-elena`: its page has no hours.
+
+## Opening hours in `open`, 29 December 2026
+
+3 of the 11 places without `open` have it now.
+
+- **From a source:** `cr-marino-ballena` 07:00-13:30. visitcostarica.com, read on 29 December 2026: 7 to 18 on the page of the park, 7 to 16 in the list of all the parks. The shorter one is kept. The low tide still decides the hour, as its warning says.
+- **`"light"`, our judgement:** `cr-baia-drake` and `cr-puerto-viejo`: free beaches and an open road, and their own warnings say to be back with the light.
+- **Left empty:** `cr-terme` (the river only by day, the paid baths also later: one key cannot say both); `cr-cascata-fortuna` and `cr-orosi` (hours only in search results, and they disagree); `cr-santa-elena` (its page has no hours; 7-16 only in search results); `cr-san-gerardo`, `cr-balene`, `cr-corcovado`, `cr-tartarughe` (guide or boat, no hour read).

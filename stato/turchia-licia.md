@@ -144,3 +144,8 @@ Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2
 **Next:** 1. read again the 13 sites, open now; 2. photos for the three drafts, then the 12 day route; 3. in April read the summer times of the rides again; 4. nothing for the neighbour countries on the map: the tool finds only sea in the frame.
 
 **Tests, 28 December 2026, on the version joined with main c55712f (the Baltics):** build refuses nothing (26 blocks, 16 links, 2 routes); `prova-abbina` 35, `prova-scambi` 30, `prova-controlla` 14, `prova-modifiche` 15, `prova-vecchi` 5, `prova-componi` 282, `prova-voli '^tr-'` 243, all green. The counts are the same: 92 asked, 28 with a new day, 4 places. The app was not looked at in a browser. Not published.
+
+## Opening hours in `open`, 29 December 2026
+
+- `tr-kaputas` stays empty: a beach with an entrance to pay, and lycian-way.com has only the hours of the buses.
+- **`tr-saklikent` and `tr-letoon` without a car: nothing changed.** What stops them is the fault of the app written above (strange days), not the source. The rides are confirmed: lycian-way.com, read on 29 December 2026, has the timetables of November 2026: Fethiye-Saklıkent about every 40 minutes from 7:20 and back until 18:45, Fethiye-Karadere via Kınık from 6:50 to 21:00. It is a guide: the operator is Muttaş, lines 5-13 and 5-15, and ulasim.muttas.com.tr is closed to this network.

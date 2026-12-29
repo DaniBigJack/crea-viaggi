@@ -28,7 +28,8 @@
         "https://thecave.is/",
         "https://guidetoiceland.is/travel-iceland/drive/vidgelmir"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["09:00", "16:30"]
     },
     {
       "id": "is-kirkjufell",
@@ -101,7 +102,8 @@
       "chapter": "dynjandi",
       "level": "visited",
       "sources": ["https://www.westfjords.is/en/destinations/nature-reserves/dynjandi", "https://guidetoiceland.is/travel-iceland/drive/dynjandi"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-godafoss",
@@ -124,7 +126,8 @@
       "chapter": "godafoss",
       "level": "visited",
       "sources": ["https://www.northiceland.is/en/destinations/nature/waterfalls/godafoss-waterfall", "https://guidetoiceland.is/travel-iceland/drive/godafoss"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-aldeyjarfoss",
@@ -153,7 +156,8 @@
         "https://www.iceland-dream.com/guide/north/aldeyjarfoss",
         "https://www.vegagerdin.is/en/the-transportation-system/the-road-system/roads/opening-of-mountain-roads"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-dimmuborgir",
@@ -170,6 +174,7 @@
       "cost_note": "Ingresso e parcheggio gratuiti.",
       "optional": false,
       "weather": false,
+      "warning": "A fine settembre il sole tramonta verso le 18:45, d'inverno molto prima: conviene arrivare in tempo per finire il giro con la luce.",
       "text": "Il labirinto di lava: torri, archi e grotte nati da un lago di lava che si è svuotato, con sentieri segnati di varia lunghezza.",
       "photo": "dimmuborgir",
       "art": "vulcano",
@@ -180,7 +185,8 @@
         "https://guidetoiceland.is/travel-iceland/drive/dimmuborgir",
         "https://en.wikipedia.org/wiki/Dimmuborgir"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-hverfjall",
@@ -204,7 +210,8 @@
       "chapter": "hverfjall",
       "level": "visited",
       "sources": ["https://adventures.is/iceland/attractions/hverfjall-tuff-ring-volcano-crater/", "https://en.wikipedia.org/wiki/Hverfjall"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-hverir",
@@ -228,7 +235,8 @@
       "chapter": "hverir",
       "level": "visited",
       "sources": ["https://www.northiceland.is/en/destinations/nature/scenic-nature/namafjall"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-dettifoss",
@@ -256,7 +264,8 @@
         "https://guidetoiceland.is/travel-iceland/drive/dettifoss",
         "https://iceland-photo-tours.com/travel-iceland/drive/dettifoss"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-askja",
@@ -286,7 +295,8 @@
         "https://safetravel.is/driving/summer/highland-driving/",
         "https://www.vegagerdin.is/en/the-transportation-system/the-road-system/roads/opening-of-mountain-roads"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-kerlingarfjoll",
@@ -315,7 +325,8 @@
         "https://ust.is/english/visiting-iceland/protected-areas/south/kerlingarfjoll/access-and-services/",
         "https://www.vegagerdin.is/en/the-transportation-system/the-road-system/roads/opening-of-mountain-roads"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-haifoss",
@@ -340,7 +351,8 @@
       "chapter": "haifoss",
       "level": "researched",
       "sources": ["https://adventures.is/iceland/attractions/haifoss-waterfall/"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-landmannalaugar",
@@ -423,7 +435,8 @@
       "chapter": "hengifoss",
       "level": "visited",
       "sources": ["https://www.east.is/en/communities/visit-fljotsdalur", "https://guidetoiceland.is/travel-iceland/drive/hengifoss"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-hvalnes",
@@ -450,7 +463,8 @@
         "https://guidetoiceland.is/travel-iceland/drive/hvalnes-lighthouse-1",
         "https://www.south.is/en/place/hvalnes"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-stokksnes",
@@ -477,7 +491,8 @@
         "https://guidetoiceland.is/travel-iceland/drive/vestrahorn",
         "https://guidetoiceland.is/travel-iceland/drive/viking-cafe-1"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-jokulsarlon",
@@ -501,7 +516,8 @@
       "chapter": "jokulsarlon",
       "level": "visited",
       "sources": ["https://www.vatnajokulsthjodgardur.is/en/areas/jokulsarlon", "https://guidetoiceland.is/travel-iceland/drive/jokulsarlon"],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-svartifoss",
@@ -529,7 +545,8 @@
         "https://www.vatnajokulsthjodgardur.is/en/areas/skaftafell",
         "https://guidetoiceland.is/travel-iceland/drive/svartifoss"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "is-dyrholaey",
@@ -798,7 +815,7 @@
       "cost_note": "2.000 corone (prezzo 2024, da ricontrollare).",
       "optional": false,
       "weather": false,
-      "warning": "Dal 20 maggio al 20 settembre è aperta ogni giorno dalle 10 alle 18; prima e dopo solo nei giorni feriali, fino alle 16.",
+      "warning": "Dal 20 maggio al 20 settembre è aperta ogni giorno dalle 10 alle 18; prima e dopo solo nei giorni feriali, fino alle 16. Chi arriva di sabato o domenica dopo il 20 settembre la trova chiusa: conviene passarci in un giorno feriale (northiceland.is, 28 dicembre 2026).",
       "text": "Case con il tetto d'erba collegate tra loro: camere, cucina, dispense e fucina di una grande fattoria di una volta.",
       "photo": "glaumbaer",
       "art": "basalto",
@@ -858,7 +875,8 @@
       "chapter": "kolugljufur",
       "level": "researched",
       "sources": ["https://www.northiceland.is/en/destinations/nature/scenic-nature/kolugjufur", "https://guidetoiceland.is/travel-iceland/drive/kolugljufur"],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-24",
+      "open": "light"
     },
     {
       "id": "is-strokkur",
@@ -1179,7 +1197,8 @@
         "https://www.vatnajokulsthjodgardur.is/en/areas/jokulsargljufur/a2-eyjan-i-asbyrgi",
         "https://guidetoiceland.is/travel-iceland/drive/asbyrgi"
       ],
-      "checked_at": "2026-12-24"
+      "checked_at": "2026-12-24",
+      "open": "light"
     },
     {
       "id": "is-hallgrimskirkja",

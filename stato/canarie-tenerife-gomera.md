@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## 29 December 2026: two calm trips in nature, without a car (branch `claude/senza-auto`, not online yet)
+## 29 December 2026: two calm trips in nature, without a car (online)
 
 Only places that were already here. No published route changed.
 
@@ -274,3 +274,8 @@ In the four routes the button now appears for every answer tried. The six others
 **New keys, 25 December 2026.** `car_free` `true` only on `es-rambla-castro` and `es-san-juan-rambla`: bus 363 leaves Puerto de la Cruz every half hour, also on Saturdays, Sundays and holidays (titsa.com). Without the key: `es-montana-amarilla` (bus 467 takes 35 minutes, double the drive, and then there is a walk), `es-la-caldera` (few runs go up there), `es-la-encantadora` (no bus read). `swappable` is on 26 days of the four routes with a car: most are `[]`, because the title or the `plan_b` speaks of the stop ("Il Drago e la lava" is the tree and Garachico). It replaces the table above: the stops that can really change are `es-puerto-de-la-cruz` (`es-sole-inverno`, day 4), `es-los-roques` and `es-vallehermoso` (`es-sentieri-due-isole`, days 5 and 6), `es-vallehermoso` and `es-agulo-abrante` (`es-due-isole-piano`, day 7). `es-montana-amarilla` has no stop to replace today: it waits for a new route.
 
 **Looked at and left out:** Agua García (Tacoronte: a very good one, easy forest path, bus 054 from La Laguna; only a free photo is missing), Chorros de Epina and El Socorro beach (no free photo), Adeje old town (photos only of painted walls), San Marcos beach (pollution, closed), El Bollullo (falling rocks, surf), Camino de las Pencas (closed), Casa del Vino (closed on Mondays).
+
+## Opening hours in `open`, 29 December 2026
+
+- `es-barranco-masca` 07:30-10:00: the official booking page, read on 29 December 2026, says that the trail is open from 8:30 to 18:00. The 8 hours of the place start at the bus stop, one hour before the booked time.
+- `es-balene` stays empty: every boat has its own hours.

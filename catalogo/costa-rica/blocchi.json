@@ -833,7 +833,8 @@
         "https://en.wikivoyage.org/wiki/Uvita",
         "https://es.wikipedia.org/wiki/Parque_nacional_Marino_Ballena"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": ["07:00", "13:30"]
     },
     {
       "id": "cr-balene",
@@ -1006,7 +1007,8 @@
         "https://www.visitcostarica.com/where-to-go/south-pacific/top-10-in-south-pacific",
         "https://en.wikivoyage.org/wiki/Sierpe"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "cr-canali",
@@ -1168,7 +1170,8 @@
         "https://en.wikipedia.org/wiki/Puerto_Viejo_de_Talamanca",
         "https://en.wikipedia.org/wiki/Costa_Rican_cuisine"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-23",
+      "open": "light"
     },
     {
       "id": "cr-manzanillo",

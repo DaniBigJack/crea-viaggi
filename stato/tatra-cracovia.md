@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## 29 December 2026: two easy trips, mountains and river (branch `claude/senza-auto`, not online yet)
+## 29 December 2026: two easy trips, mountains and river (online)
 
 Only places that were already here. No published route changed.
 
@@ -237,3 +237,8 @@ Corrected, the most serious first:
 - Winter photos: only Villa Koliba (January 2009), the cover of the winter route. The text of the route now says that the villa may be partly covered. Looked for another one on 25 December 2026: 28 small pictures of free Flickr photos of Zakopane in winter (searches "zakopane winter" and "zakopane zima"), the search for Kraków in snow gave only two results, not proven to be winter. Good ones exist (`25777650@N08`: 3202036764, the Tatra from above; 3201190575, a street with a horse cart), but none shows a stop of the route, and the cover must be one. Not looked at: about 80 more of the first search.
 
 **Tests of the second check, 25 December 2026, `main` 55dfbf7 merged, id in `indice.json`:** `build.ps1` with nothing refused; `prova-componi.js` alone 176 of 176; `prova-abbina.js` 32 of 32; `prova-voli.js` 138 of 138; `prova-costi.js` 18 of 18; `prova-pagine.js` 57 of 57; `prova-google.js` 34 of 34; `prova-trasloco.js` 27 of 27; `prova-vecchi.js` 4 of 4; `prova-scambi.js` 16 of 16. The four routes at 390x844 in each of their months (29 trips, five pages each): no error, nothing wider than the screen. Looked at: the first screen of all 29; the PDF of the valley route in October, all ten pages (the one of the winter route was made, not read); the programme of both in dark mode; the book up to chapter IV, light and dark; the map. All 26 photos looked at, ten Flickr licences read again. Not looked at: a real phone, the live interactive map.
+
+## Opening hours in `open`, 29 December 2026
+
+- `pl-wieliczka` 09:00-14:00: the official page of the Tourist Route, read on 29 December 2026, says "open from 09:00 am to 05:00 pm". The visit with the museum is 3 hours. Another official page says that the hours depend on the day: the ticket decides. The trips go at 10:00.
+- **Left empty:** `pl-sukiennice` (each stall has its own hours; search results say 10-18 or 10-20) and `pl-sant-adalberto` (krakow.travel, read again: only the museum below, June to September, Monday to Saturday 10-16).

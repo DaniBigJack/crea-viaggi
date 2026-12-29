@@ -69,7 +69,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 ## Open
 
-**Five more trips without a car, 29 December 2026, branch `claude/senza-auto`, NOT online: they wait for Daniele's yes.** Tenerife 11 and 5 days, Tatra 8 and 11, southern Sri Lanka 11, all with places and photos already here. Answers without a car (29,700) with fewer than three trips: 3,627 to 1,965; empty: 66 to 45. With `claude/vietnam-nord` too: 1,494 and 40. Details in the three files of `stato/`.
+**Five more trips without a car, 29 December 2026, online with Daniele's yes.** Tenerife 11 and 5 days, Tatra 8 and 11, southern Sri Lanka 11, all with places and photos already here. Answers without a car (29,700) with fewer than three trips: 3,627 to 1,965; empty: 66 to 45. With `claude/vietnam-nord` too: 1,494 and 40. Details in the three files of `stato/`.
 
 | What | When |
 |---|---|
@@ -87,7 +87,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Teide rules; summer buses in Turkey; summer timetables of Norway and Iceland (buses 51, 53, 55) | April 2027 |
 | KTEL buses in Crete | after 25 April 2027 |
 | Ferry times of summer 2027 | when they come out |
-| Opening hours: castle of Argirocastro in winter, Krka, and the other places left empty (end of `stato/viaggi.md`); closed days 2027 of the national museum of San José | March 2027 |
+| Opening hours: 54 places have no `open`, why is in "Opening hours in `open`, 29 December 2026" at the end of each state file and of `stato/viaggi.md`. To read first: Loen Skylift for summer, castle of Argirocastro in winter, the road to Zeleni vir (in 2026 on foot only); closed days 2027 of the national museum of San José | March 2027 |
 | Holidays that move, and Easter | before 2028 |
 | Transylvania: the list to read again is in its file | when its sites can be read |
 

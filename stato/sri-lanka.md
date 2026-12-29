@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## 29 December 2026: eleven slow days in the south (branch `claude/senza-auto`, not online yet)
+## 29 December 2026: eleven slow days in the south (online)
 
 `lk-sud-lento`, "Il sud lento, tra mare, tè e parchi": 11 days, December to April, effort 2 (1 for who asks for no effort: Jungle Beach and the bridge are left out), wildness 3, 80 euros a day each for two, 70 in April. Nights: Colombo 2, Galle 2, Udawalawe 1, Ella 2, Tissamaharama 1, Galle 1, Colombo 1. Only places that were already here; no published route changed. Alone it takes 478 answers without a car from two proposals to three (measured with the other four new trips out).
 
@@ -106,3 +106,7 @@ The three routes are among the proposals in 2,319 answers and first in 898 (with
 
 ## Clima (Wikipedia, NOAA 1991-2020)
 - Anuradhapura per la destinazione e il viaggio del nord; Galle per gli altri due. Nuwara Eliya: minime di 10 gradi da gennaio a marzo.
+
+## Opening hours in `open`, 29 December 2026
+
+`lk-ruwanwelisaya`, `lk-jetavana` and `lk-abhayagiri` stay empty: the hours in search results disagree, and ccf.gov.lk, ouratravel.com and amazinglanka.com are closed to this network.
