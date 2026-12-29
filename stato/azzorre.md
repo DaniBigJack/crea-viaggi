@@ -4,7 +4,7 @@ Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`
 
 ## Online since 28 December 2026, after the owner's look (written on 26 December 2026)
 
-**19 places with photo, 11 drafts, 2 rides, 5 routes by hire car, map, driving times, 12 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (19 chapters), games.** Ids start with `az-`; the flight test is `node strumenti/prova-voli.js '^az-'`.
+**19 places with photo, 11 drafts, 5 routes by hire car (rides and trips without a car: see below), map, driving times, 12 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (19 chapters), games.** Ids start with `az-`; the flight test is `node strumenti/prova-voli.js '^az-'`.
 
 **Why the Azores:** on main 93db341, on all 29,700 answers, only 29 were empty, so the count was about who gets a better trip. With these five routes the Azores are among the proposals in 5,492 answers and first in 892; answers with fewer than three proposals went from 1,724 to 1,551.
 
@@ -43,9 +43,39 @@ Pages that do **not** name the place, so not used: Lagoa do Fogo ypL_ODqfiSY, zz
 | Hours of flights PDL-PIX for summer 2027 | when they are on sale |
 | Minutes to be at the three airports before take-off (`before_min`): no source found | when found |
 
-## Trips without a car, part 1: the facts (29 December 2026)
+## Trips without a car (29 December 2026): what is true now
 
-**No trip is written yet, no file of the catalogue is changed.** `Page` = read on a page. `Search` = seen only in search results: **not to be used in the catalogue** until the page is read. In this session the web reader has the same list of allowed sites as the shell, and no site on the Azores is in it.
+The table in "part 1" below is older: most of it came from search results. **These facts were read on pages**, and they win.
+
+| Stretch | Hours and prices | Page |
+|---|---|---|
+| Ponta Delgada to Furnas | line 318 at 9:00 **every day** (10:28); also 13:45, 16:00 on weekdays, 15:00 at weekends; line 110 at 7:15 and 15:15 every day | official PDFs `azoresbus.pt/downloads/schedules/LINHA_318.pdf`, `LINHA_110.pdf` |
+| Furnas to Ponta Delgada | line 110 at 9:10 and **17:10 every day**; 318 at 10:35, 16:20 on weekdays, 11:21, 17:21 on Saturday, Sunday and holidays | the same |
+| Sete Cidades | weekdays 8:32, back 12:00 with a change at Várzea (not guaranteed); Saturday 7:15, back 16:25; Sunday 8:30, back 18:00. **No stop at Vista do Rei** | PDFs 205, 206, 208; azoresbus.app |
+| Vila Franca | line 315, every day, 50 minutes | PDF 315 |
+| Gorreana, Lagoa do Fogo, Caldeira Velha | no useful bus: only with a tour | PDFs; azoresbus.app |
+| Fares of São Miguel | 1 day 7 €, 2 days 12, 3 days 16, 5 days 25. Price of the single ticket not published | azoresbus.app/guides/fares |
+| Airport of São Miguel | **no bus stops there.** The catalogue spoke of a line 31: corrected | azoresbus.app/guides/airport-to-ponta-delgada |
+| Half-day tours with pickup | Sete Cidades 50 + 3 € (from 8 years), Lagoa do Fogo 52.50 + 3.12 €, both all year; days and hours of departure not published | futurismo.pt |
+| Pico | line 2 from Madalena at 10:00 Monday to Saturday, 9:15 on Sunday. **July and August have another timetable, not read** | downloads.utcpico.pt, `Linha_1.pdf`, `Linha_2.pdf` |
+| Faial | line 3 towards Capelinhos: weekdays 12:45, 16:00 and later; Saturday 13:15 with no way back; Sunday nothing | byacores.com |
+| Taxis | Madalena to airport 12 €; half day on Pico 70; Horta to airport 13.50 with bags; Horta to Capelinhos 30; Ponta Delgada to airport 13 | azoren-online.com and .info: a price list **without a date** |
+| Ferry Madalena-Horta | hours read only from 29 December 2026 to 11 February 2027. For the other months the pages say only "all year, several a day, more from June to September" | byacores.com, azoren-online.info |
+
+**`az-tre-isole-senza-auto`**, "Tre isole senza guidare", 13 days, PDL to HOR, March to November, effort 2, wildness 4. Nights: Ponta Delgada 3, Furnas 2, Ponta Delgada 1, Madalena 3, Horta 3. Two people: 100 to 105 euros a day each, 120 from June to August. Out of the count: the taxi to the vineyards (price not found).
+
+- It starts on any weekday. The only buses it needs are 9:00 to Furnas (every day) and the one back (two hours to choose from, and 17:10 every day). On Pico and Faial: taxi.
+- The day of the ferry has nothing booked and no hour for the boat: a visit in Madalena before, one in Horta after. The text says that only the winter hours have been read. Three nights in Horta stay between the ferry and the flight home.
+- The two tours have no `at`: the hour of departure is not published, and so a late landing never loses the tour of day 2.
+- `prices.local` 1.20 = two rides of the minibus of Horta. All the other rides are in the stops.
+
+**Caldeira Velha is closed** since 5 December 2026 for storm damage; "reopening is expected in early April 2027" (notice on futurismo.pt). The lead chat corrected the block (`closed_dates` until 31 March 2027 and the warning). Here only the ride `az-giro-lagoa-fogo` speaks of it. **Read it again at the end of March 2027.**
+
+**To read again:** ferry hours for spring and summer 2027: **ask to open atlanticoline.pt in April 2027**, no other allowed page has them; bus hours of Pico for July and August (June); taxi prices with a date; the price of the taxi to Porto do Calhau; if the entrance of Caldeira Velha is in the tour of 52.50 €.
+
+## Trips without a car, part 1: the first search (29 December 2026, older)
+
+`Page` = read on a page. `Search` = seen only in search results: **not to be used in the catalogue** until the page is read. In this session the web reader has the same list of allowed sites as the shell, and no site on the Azores is in it.
 
 **In short:** it looks possible. São Miguel has buses every day, also on Sunday. **Pico and Faial are weak:** few buses, on Faial none on Sunday: there people walk, or take a taxi or a small tour.
 

@@ -739,6 +739,233 @@
           "stops": []
         }
       ]
+    },
+    {
+      "id": "az-tre-isole-senza-auto",
+      "name": "Tre isole senza guidare",
+      "text": "Tredici giorni su São Miguel, Pico e Faial, e l'auto non serve. Ai laghi alti si va con una guida, a Furnas in autobus, nelle vigne e sul vulcano di Capelinhos in taxi. Tra le isole ci sono un volo breve e una nave. Si dorme in centro, così la sera si esce a piedi, e si riparte da Horta senza tornare indietro.",
+      "photo": "lagoa-fogo",
+      "months": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "difficulty": 2,
+      "wild": 4,
+      "vehicle": "public",
+      "airport": "PDL",
+      "airport_out": "HOR",
+      "budget_day_eur": null,
+      "budget_note": "Prezzi letti a dicembre 2026. Nel conto ci sono i due giri con la guida e i taxi, divisi per due. Manca solo il taxi per le vigne: il prezzo si chiede sul posto.",
+      "days": [
+        {
+          "title": "Arrivo a Ponta Delgada",
+          "art": "portecitta",
+          "base": "ponta-delgada",
+          "kind": "arrival",
+          "stops": [
+            {
+              "link": "az-taxi-ponta-delgada",
+              "at": "15:30"
+            }
+          ],
+          "plan_b": "Chi arriva presto lascia le valigie e fa due passi sul lungomare. Chi arriva tardi va a dormire: la città ha già il suo pomeriggio, dopo Furnas."
+        },
+        {
+          "title": "Sete Cidades, due laghi nel vulcano",
+          "art": "duelaghi",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "link": "az-giro-sete-cidades"
+            },
+            {
+              "block": "az-sete-cidades",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Se il giro è pieno o c'è nebbia si scambia con domani. In paese arriva anche l'autobus, ma non al belvedere. Nei giorni feriali parte alle 8:32 da Forte de São Brás e torna alle 12:00, con un cambio a Várzea. Il sabato parte alle 7:15 dall'Alfândega e torna alle 16:25, la domenica parte alle 8:30 e torna alle 18:00."
+        },
+        {
+          "title": "Il lago del fuoco",
+          "art": "lagofuoco",
+          "base": "ponta-delgada",
+          "stops": [
+            {
+              "link": "az-giro-lagoa-fogo"
+            },
+            {
+              "block": "az-lagoa-fogo",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Con la nebbia si chiede di spostare il giro. Intanto si va in autobus a Vila Franca do Campo, davanti all'isolotto: la linea 315 parte dal lungomare tutti i giorni e ci mette 50 minuti."
+        },
+        {
+          "title": "In autobus a Furnas, il paese che fuma",
+          "art": "fumarole",
+          "base": "furnas",
+          "stops": [
+            {
+              "link": "az-bus-furnas",
+              "at": "09:00"
+            },
+            {
+              "block": "az-furnas-caldeiras",
+              "at": "11:15"
+            },
+            {
+              "block": "az-terra-nostra",
+              "at": "13:30"
+            }
+          ],
+          "plan_b": "Se si perde l'autobus delle 9 ce n'è un altro il pomeriggio: alle 13:45 nei giorni feriali, alle 15:00 il sabato, la domenica e nei festivi. In quel caso il giardino si sposta a domani. Con la pioggia nella vasca calda si sta bene lo stesso."
+        },
+        {
+          "title": "A piedi intorno al lago di Furnas",
+          "art": "fumarole",
+          "base": "furnas",
+          "stops": [
+            {
+              "block": "az-furnas-lago",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Se piove forte si va solo alle fumarole sulla riva nord e si torna in paese per il cozido. Il sentiero parte dal paese: non serve nessun autobus."
+        },
+        {
+          "title": "Ritorno in città, tra i tre archi",
+          "art": "portecitta",
+          "base": "ponta-delgada",
+          "kind": "transfer",
+          "stops": [
+            {
+              "link": "az-bus-furnas",
+              "back": true
+            },
+            {
+              "block": "az-ponta-delgada",
+              "at": "15:30"
+            }
+          ],
+          "plan_b": "L'autobus della mattina parte alle 10:35 nei giorni feriali e alle 11:21 il sabato, la domenica e nei festivi. Chi lo perde prende quello delle 17:10, che c'è tutti i giorni, e vede la città la sera."
+        },
+        {
+          "title": "In volo verso Pico",
+          "art": "vigne",
+          "base": "madalena",
+          "kind": "transfer",
+          "stops": [
+            {
+              "link": "az-taxi-ponta-delgada",
+              "at": "08:00",
+              "back": true
+            },
+            {
+              "link": "az-volo-sao-miguel-pico",
+              "at": "10:00"
+            },
+            {
+              "link": "az-taxi-pico"
+            }
+          ],
+          "plan_b": "Se il volo è spostato si resta a Ponta Delgada, tra il porto e i vicoli: per questo oggi non c'è altro. Si avvisa l'albergo di Pico. Chi arriva presto va alle piscine naturali tra gli scogli."
+        },
+        {
+          "title": "A piedi tra le vigne nella lava",
+          "art": "vigne",
+          "base": "madalena",
+          "stops": [
+            {
+              "link": "az-taxi-vigne",
+              "at": "09:30"
+            },
+            {
+              "block": "az-criacao-velha",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Con la pioggia si aspetta nelle cantine e nel museo del vino di Madalena, e si cammina quando smette. Se non si trova un taxi c'è l'autobus delle 10, la domenica alle 9:15."
+        },
+        {
+          "title": "I laghi alti sotto la montagna",
+          "art": "montepico",
+          "base": "madalena",
+          "stops": [
+            {
+              "link": "az-taxi-altopiano",
+              "at": "09:15"
+            },
+            {
+              "block": "az-altopiano",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Con le nuvole basse si scambia con ieri, se si può. Altrimenti si resta a Madalena, tra le piscine naturali e le cantine: tutto è a piedi."
+        },
+        {
+          "title": "In nave a Horta",
+          "art": "marinahorta",
+          "base": "horta",
+          "kind": "transfer",
+          "stops": [
+            {
+              "block": "az-madalena",
+              "at": "09:30"
+            },
+            {
+              "link": "az-nave-pico-faial"
+            },
+            {
+              "block": "az-horta",
+              "at": "16:00"
+            }
+          ],
+          "plan_b": "Oggi non c'è niente di prenotato. Abbiamo letto solo gli orari d'inverno: l'ora della nave si sceglie qualche giorno prima. Se si ferma per il vento si prende quella dopo, o si parte domani. Prima di uscire si chiama Atlânticoline: +351 292 242 000."
+        },
+        {
+          "title": "Capelinhos, l'ultima terra nata",
+          "art": "capelinhos",
+          "base": "horta",
+          "stops": [
+            {
+              "link": "az-taxi-capelinhos",
+              "at": "09:20"
+            },
+            {
+              "block": "az-capelinhos",
+              "at": "10:00"
+            }
+          ],
+          "plan_b": "Con vento molto forte si visita solo il museo, che è sotto terra. A marzo e a novembre la domenica e il lunedì il museo è chiuso: si scambia con domani, oppure si cammina solo fuori."
+        },
+        {
+          "title": "In mare a cercare le balene",
+          "art": "balena",
+          "base": "horta",
+          "stops": [
+            {
+              "block": "az-balene",
+              "at": "09:00"
+            },
+            {
+              "block": "az-porto-pim",
+              "at": "15:00"
+            }
+          ],
+          "plan_b": "Con il mare mosso l'uscita si annulla: la mattina si va al museo nella vecchia fabbrica delle balene, a piedi. A marzo e a novembre non si contano le uscite in barca: vale lo stesso programma."
+        },
+        {
+          "title": "Un ultimo sguardo al Pico e volo",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "link": "az-taxi-horta",
+              "at": "10:00",
+              "back": true
+            }
+          ],
+          "plan_b": "Con un volo di pomeriggio si lasciano le valigie in albergo e si torna sul molo dipinto. Se la nebbia ferma i voli si resta a Horta: si chiama la compagnia, non si va all'aeroporto senza notizie."
+        }
+      ]
     }
   ]
 }
