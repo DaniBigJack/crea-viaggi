@@ -37,6 +37,8 @@ prova('i numeri a parole', ['mille', 'duemila', 'millecinquecento', 'tremiladuec
 
 // ——— Quello che esce dal telefono ———
 const via = f => R.nascondi(f, cat);
+for (const f of ['abito in via Roma 12', 'abito in via dei mille, 7', 'sto in piazza Garibaldi 3', 'viale della Repubblica n. 41']) prova(`l'indirizzo di casa non parte: «${f}»`, !/\d|roma|mille|garibaldi|repubblica/i.test(via(f)), via(f));
+for (const f of ['andiamo via per 10 giorni', 'vorrei andare via a maggio 10 giorni', 'in piazza al mercato per 3 ore', 'stare via almeno 12 giorni']) prova(`non è un indirizzo: «${f}»`, via(f) === f, via(f));
 for (const [f, no, si] of [['mi chiamo Marco Rossi e adoro i fiori', /marco|rossi/i, 'adoro i fiori'], ['io e giulia vogliamo riposare', /giulia/i, 'vogliamo riposare'], ['con mia moglie Chiara, silenzio', /chiara/i, 'silenzio'], ['scrivimi a pippo@esempio.it o al 333 1234567', /pippo|esempio|333|4567/, 'scrivimi'], ['chiamami al +39 333-123.45.67', /333|67/, 'chiamami'], ['prenotazione AB12CD in treno', /AB12/i, 'prenotazione'], ['il viaggio del 12 maggio, tranquilli', /12/, 'maggio'], ['partiamo il 12/05/2027, riposo', /12|05|2027/, 'riposo'], ['guarda https://esempio.it/x?y=1 è bello', /esempio|http/, 'bello'], ['con il mio amico Gunnar in Islanda', /Gunnar/, 'Islanda'], ['Marco e Lucia, tranquillità', /marco|lucia/i, 'tranquillità'], ['adoro Tromsø e il silenzio', /…/, 'Tromsø']])
   prova(`prima di mandarla si toglie: «${f}»`, !no.test(via(f)) && via(f).includes(si), via(f));
 const tutto = leggi('Siamo io e Giulia Bianchi, dal 12 al 19 maggio, da Milano, 1200 euro, codice AB12CD, siamo a pezzi').chiedere;
