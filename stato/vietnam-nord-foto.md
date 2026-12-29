@@ -1,8 +1,10 @@
 # Photos for northern Vietnam
 
-State on 29 December 2026: **14 of 27 are here** (`catalogo/vietnam-nord/img/`, credits in `foto.json`). 13 are missing: 3 for the 7-day and 10-day trips, 10 for the mountain trip.
+State on 29 December 2026: **15 of 27 are here** (`catalogo/vietnam-nord/img/`, credits in `foto.json`). 12 are missing: 2 for the 7-day and 10-day trips, 10 for the mountain trip.
 
-## The 14 that are here
+## The 15 that are here
+
+`hang-mua` came last, from CommonCatalog (`strumenti/foto-comuni.py`): «Tam Coc. Vistas desde el templo de Hang Mua», pululante, CC BY 2.0, 7 September 2010, taken 0.3 km from the place; page not opened (Flickr is closed to us).
 
 `upload.wikimedia.org` refuses programs and was not asked again. These come from two open collections that publish pictures for programs (`strumenti/foto-aperte.py` explains how): Google Landmarks v2 and Open Images. Every one was looked at.
 - Author and licence read on the Commons page: hoan-kiem, quartiere-vecchio, tempio-letteratura, trang-an, tam-coc, hoa-lu, bich-dong, cat-co, parco-cat-ba, cattedrale, forte, tran-quoc.
@@ -17,7 +19,6 @@ State on 29 December 2026: **14 of 27 are here** (`catalogo/vietnam-nord/img/`, 
 | Place | What | First choice | Second choice | Licence of the first choice |
 |---|---|---|---|---|
 | `ospedale` | Hospital Cave, Cat Ba | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg/1280px-Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg) · [page](https://commons.wikimedia.org/wiki/File:Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg) |  | read: TomFitzhenry, CC BY-SA 4.0 (page says the upload may be cut: look at it) |
-| `hang-mua` | Dragon stairs, Hang Mua | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Dragon_Mountain_%2829843112887%29.jpg/1280px-Dragon_Mountain_%2829843112887%29.jpg) · [page](https://commons.wikimedia.org/wiki/File:Dragon_Mountain_%2829843112887%29.jpg) |  | read: Rod Waddington, CC BY-SA 2.0 |
 | `van-long` | Van Long lagoon | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Wetlands_Van_Long_Nature_Reserve.jpg/1280px-Wetlands_Van_Long_Nature_Reserve.jpg) · [page](https://commons.wikimedia.org/wiki/File:Wetlands_Van_Long_Nature_Reserve.jpg) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Van_Long_Nature_Reserve.jpg/1280px-Van_Long_Nature_Reserve.jpg) · [page](https://commons.wikimedia.org/wiki/File:Van_Long_Nature_Reserve.jpg) | read: JakobHosp, CC BY 4.0; second Bram Coenen, CC BY-SA 4.0 |
 
 ## B. Missing: 10 for the mountain trip (13 days)
