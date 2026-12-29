@@ -145,7 +145,7 @@
   function fontiCosto(route, days, D, n, R, ufficiali) {
     const P = D.dest.prices, K = R.matching.costs, inAuto = days.some(d => AUTO.includes(d.vehicle || route.vehicle)), tipo = inAuto && { car: 'car', big: 'car_big', '4x4': 'car_4x4' }[Costi.auto(route, n, K).tipo];
     const L = [...new Set(days.filter(d => d.base).map(d => D.dest.bases.find(b => b.id === d.base)?.bed || P.bed).filter(Boolean))], letti = { sources: L.flatMap(x => x.sources || []), checked_at: L.map(x => x.checked_at).sort()[0] };
-    return [...(inAuto ? [['Auto a noleggio', P[tipo]], ['Carburante', P.fuel], ['Pedaggi e parcheggi', route.car_extra]] : [[OGNI_GIORNO, P.local]]), ['Letti', letti], ['Cibo', P.food]].map(([t, x]) => [t, Fonti.di(x, ufficiali)]).filter(x => x[1]);
+    return [...(inAuto ? [['Auto a noleggio', P[tipo]], ['Carburante', P.fuel], ['Pedaggi e parcheggi', route.car_extra]] : [P.local?.eur].flat().some(Boolean) ? [[OGNI_GIORNO, P.local]] : []), ['Letti', letti], ['Cibo', P.food]].map(([t, x]) => [t, Fonti.di(x, ufficiali)]).filter(x => x[1]);
   }
 
   // "~3h30", arrotondato al quarto d'ora
