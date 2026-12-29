@@ -69,7 +69,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 ## Open
 
-**Five more trips without a car, 29 December 2026, branch `claude/senza-auto`, NOT online: they wait for Daniele's yes.** Tenerife 11 and 5 days, Tatra 8 and 11, southern Sri Lanka 11, all with places and photos already here. Answers without a car (29,700) with fewer than three trips: 3,627 to 1,965; empty: 66 to 45. With `claude/vietnam-nord` too: 1,494 and 40. Details in the three files of `stato/`.
+**Five more trips without a car, 29 December 2026, online with Daniele's yes.** Tenerife 11 and 5 days, Tatra 8 and 11, southern Sri Lanka 11, all with places and photos already here. Answers without a car (29,700) with fewer than three trips: 3,627 to 1,965; empty: 66 to 45. With `claude/vietnam-nord` too: 1,494 and 40. Details in the three files of `stato/`.
 
 | What | When |
 |---|---|
