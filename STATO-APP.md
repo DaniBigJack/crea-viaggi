@@ -131,7 +131,7 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 
 ## Last changes
 
-- 29 December 2026, **on `claude/exciting-dijkstra-sf0zc9`, not online, waits for a yes**: **the flow of «Raccontaci il viaggio»** (chapter 1). The first page asks "Che viaggio vuoi fare?"; on the page to check, what is missing comes first and stays in place; the phone reads everyday phrases about money, and a few about weather and being alone. Service, privacy and database: not changed.
+- 29 December 2026, online with a clear yes: **the flow of «Raccontaci il viaggio»** (chapter 1). The first page asks "Che viaggio vuoi fare?"; on the page to check, what is missing comes first and stays in place; the phone reads everyday phrases about money, and a few about weather and being alone. Service, privacy and database: not changed.
   - **How many sentences** (strict count: a clear thing that got neither an answer nor a mark is a miss): 36 ordinary ones used to correct, 17 before and 31 after. **The honest number:** 30 others, read once with the new code: 17, the old code 12. None read wrongly, before or after. Then those 30 were used to correct too (22): the next honest number needs new ones. They are our sentences, not real people's.
   - `frasi-racconto.json`: "natura selvaggia" is now also a wish for nature (the expected answer was changed). 28 traps for the new rules added to `frasi-contrari-altre.json`.
   - **Still wrong, as before:** "mia sorella ha pochi soldi, noi due invece no" = low budget; "mio marito, i bambini, noi due" = 2 people.
