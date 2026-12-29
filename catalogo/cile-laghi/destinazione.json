@@ -119,7 +119,7 @@
         -73.71556
       ],
       "before_min": null,
-      "to_town": "Un aeroporto piccolo sull'isola di Chiloé, a una ventina di chilometri da Castro, con voli per Santiago, ma non ogni giorno. Un'auto privata costa in due 45.000 pesos a testa: molto, per una strada corta. Conviene chiedere all'alloggio anche il prezzo di un taxi.",
+      "to_town": "Un aeroporto piccolo sull'isola di Chiloé, a una ventina di chilometri da Castro, con voli per Santiago non tutti i giorni: da verificare prima di scegliere le date. Un'auto privata costa in due 45.000 pesos a testa: molto, per una strada corta. Conviene chiedere all'alloggio anche il prezzo di un taxi.",
       "sleep": null,
       "sources": [
         "https://www.nomades.com/castro/transfer-aeropuerto-id1619",
@@ -131,6 +131,33 @@
     }
   ],
   "hubs": [
+    {
+      "id": "frutillar-paese",
+      "name": "Frutillar Bajo",
+      "kind": "station",
+      "ll": [
+        -41.134096,
+        -73.02892
+      ]
+    },
+    {
+      "id": "llanquihue-paese",
+      "name": "Llanquihue",
+      "kind": "station",
+      "ll": [
+        -41.264,
+        -73.002
+      ]
+    },
+    {
+      "id": "dalcahue-paese",
+      "name": "Dalcahue",
+      "kind": "station",
+      "ll": [
+        -42.379138,
+        -73.647436
+      ]
+    },
     {
       "id": "achao-paese",
       "name": "Achao, isola di Quinchao",
@@ -164,10 +191,9 @@
       "checked_at": "2026-12-29"
     },
     "local": {
-      "eur": 4,
+      "eur": 0,
       "sources": [
-        "https://www.routard.com/fr/guide/a/transports/ameriques/chili",
-        "https://en.wikivoyage.org/wiki/Puerto_Varas",
+        "https://en.wikivoyage.org/wiki/Frutillar",
         "https://en.wikivoyage.org/wiki/Castro_(Chile)"
       ],
       "checked_at": "2026-12-29"
@@ -414,13 +440,12 @@
       "months": [
         4,
         5,
-        6,
         7,
         8,
         9,
         10
       ],
-      "text": "Da aprile a ottobre piove da 14 a 19 giorni al mese, e a luglio la massima è di 10 gradi. I giorni sono corti: a metà luglio poco più di nove ore di luce, a metà ottobre tredici. Ogni giornata ha un piano al coperto."
+      "text": "Nei mesi di questi viaggi piove da 14 a 18 giorni al mese, e a luglio la massima è di 10 gradi. I giorni sono corti: a metà luglio poco più di nove ore di luce, a metà ottobre tredici. Ogni giornata ha un piano al coperto."
     },
     {
       "months": [

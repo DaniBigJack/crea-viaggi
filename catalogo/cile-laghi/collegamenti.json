@@ -103,6 +103,101 @@
       "checked_at": "2026-12-29"
     },
     {
+      "id": "cl-bus-puerto-varas-frutillar",
+      "by": "bus",
+      "from": "puerto-varas",
+      "to": "frutillar-paese",
+      "both_ways": true,
+      "hours": 0.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Prezzo non trovato: si chiede all'autista.",
+      "text": "Gli autobus locali tra Puerto Montt e Frutillar passano spesso e si fermano a Puerto Varas e a Llanquihue. Di strada sono circa 25 minuti.",
+      "warning": "Orari da verificare. Si chiede che arrivi a Frutillar Bajo, sul lago: Frutillar Alto è un altro quartiere.",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Frutillar"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cl-bus-puerto-varas-llanquihue",
+      "by": "bus",
+      "from": "puerto-varas",
+      "to": "llanquihue-paese",
+      "both_ways": true,
+      "hours": 0.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Prezzo non trovato: si chiede all'autista.",
+      "text": "Sono gli stessi autobus locali che vanno a Frutillar: si scende a Llanquihue, dopo una decina di minuti di strada. Dal 2025 c'è anche un treno.",
+      "warning": "Orari da verificare, del treno anche i giorni.",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Frutillar",
+        "https://en.wikipedia.org/wiki/Llanquihue_%E2%80%93_Puerto_Montt_Line"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cl-bus-castro-dalcahue",
+      "by": "bus",
+      "from": "castro",
+      "to": "dalcahue-paese",
+      "both_ways": true,
+      "hours": 0.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": null,
+      "cost_note": "Prezzo non trovato: si chiede al terminal.",
+      "text": "Mezz'ora di strada tra il Terminal Municipal di Castro e Dalcahue.",
+      "warning": "Orari da verificare al terminal. All'andata si chiede a che ora parte l'ultimo ritorno.",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Castro_(Chile)",
+        "https://loslagos.travel/2026/08/04/iglesias-unesco-chiloe/"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
       "id": "cl-bus-puerto-varas-ancud",
       "by": "bus",
       "from": "puerto-varas",
@@ -124,8 +219,8 @@
         12
       ],
       "weather": true,
-      "cost_eur": 6.0,
-      "cost_note": "Contiamo 6.500 pesos, il prezzo da Puerto Montt in una guida che non dice l'anno: oggi può essere di più.",
+      "cost_eur": null,
+      "cost_note": "Prezzo non trovato: si chiede al terminal.",
       "text": "Cruz del Sur parte da San Francisco 1317, ETM da Ramón Ricardo Rosas 1017. L'autobus sale sul traghetto di Chacao: mezz'ora di canale, e se il cielo è chiaro si esce sul ponte a guardare.",
       "warning": "Orari da verificare al terminal il giorno prima, o su busescds.online: non li abbiamo trovati scritti. Con una tempesta il traghetto può fermarsi.",
       "operator": "Cruz del Sur",

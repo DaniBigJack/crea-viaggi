@@ -120,20 +120,23 @@ The tourist office of Puerto Varas links to **www.busescruzdelsur.cl**: closed t
 
 | Trip | Days | Months | A day, two people | Alone | Wildness, effort | Beds |
 |---|---|---|---|---|---|---|
-| `cl-laghi-e-chiloe-piano` | 13, no car | April, May, July-October | **65 €** (65.3) | 95 € | 2, 1 | Puerto Varas 5, Ancud 1, Castro 4, Puerto Montt 2 |
-| `cl-vulcano-lago-isola` | 8, no car | the same | **75 €** (75.4) | 105 € | 3, 2 | Puerto Varas 4, Castro 3 |
+| `cl-laghi-e-chiloe-piano` | 13, no car | April, May, July-October | **60 €** (60.8) | 90 € | 2, 1 | Puerto Varas 5, Ancud 1, Castro 4, Puerto Montt 2 |
+| `cl-vulcano-lago-isola` | 8, no car | the same | **70 €** (71.4) | 100 € | 3, 2 | Puerto Varas 4, Castro 3 |
 
-**How the price is made** (`costi.js`, a day for each of two): trip 1 beds 30, food 25, local rides 4, tickets and rides 6; trip 2 beds 28, food 25, local 4, tickets and rides 18.
+**How the price is made** (`costi.js`, a day for each of two): trip 1 beds 30, food 25, tickets and rides 6; trip 2 beds 28, food 25, tickets and rides 18. **The local buses are NOT in these numbers**: the app writes "+ 10 autobus" and "+ 2 autobus" next to the price and names the days.
 
 - Room 65 € a night: between Routard (40-70 €) and INE (70 € in August, 78 € in October). Food 25 €: the top of Routard's 20-25.
-- **Local rides 4 € a day is OUR estimate, no page gives it.** Without it `costi.js` gives no price. The lead chat has to say if it can stay.
+- **`local` is 0** (lead chat: never invent a price). Our estimate of 4 € a day is gone. Every local bus that a day needs is a ride of its own with a null price: Puerto Varas-Frutillar, Puerto Varas-Llanquihue, Castro-Dalcahue, Castro-Achao, each there and back.
+- **Two effects of `local` 0 on shared files, both for the lead chat:** `prova-componi` fails one check of 300, because it wants the line "Spostamenti di ogni giorno" on every trip without a car; and the sheet "Da dove vengono i prezzi" still lists "Spostamenti di ogni giorno" with two pages, though nothing is counted. Neither file was touched.
 - The volcano tour is counted: 28,000 + 8,200 for the park. The boat to Peulla too: 51,000. From 7 September to 13 April the park asks 7,800 more on the boat day: said in the text, not in the count (about 1 € a day).
-- Puerto Montt-Castro and Puerto Varas-Castro: 6,000 CLP, **a fare of 2019** (Wikivoyage). Puerto Varas-Ancud: 6,500 CLP, Puerto Montt-Ancud in a guide **without a year**.
-- Ancud-Castro and Castro-Achao: no fare found, null, "Prezzo non trovato". The app says it by itself, with the days.
+- Puerto Montt-Castro and Puerto Varas-Castro: 6,000 CLP, **a fare of 2019** (Wikivoyage). No newer one found on 29 December 2026.
+- Puerto Varas-Ancud, Ancud-Castro and the four local buses: no fare found, null, "Prezzo non trovato". The app says it by itself, with the days.
 
 **Fares, the two sites opened for us:** `ellanquihue.cl` and `www.ellanquihue.cl`: robots.txt lets only Googlebot in, so no article was opened. `dtpr.gob.cl`: "Ficha Los Lagos 2026" lists only the subsidised lines and has no fares. `www.dtpr.gob.cl` is closed by the proxy.
 
-**Trip 2 ends with a flight from Castro Mocopulli (MHC)**, so the ferry never stands before the flight home. LATAM and Sky fly to Santiago (en.wikipedia.org, Page). A flight search of 29 December 2026 found LATAM on Friday 16 and Sunday 18 April 2027 and nothing on Wednesday 14 April; one more search for 22 January found both. **Not every day, and winter was not checked**: the trip says so. The private car to the airport is 45,000 CLP each for two (nomades.com id1619) and is counted.
+**Trip 2 ends with a flight from Castro Mocopulli (MHC)**, so the ferry never stands before the flight home. LATAM and Sky fly to Santiago (en.wikipedia.org, Page). A flight search of 29 December 2026 found flights on some days and none on another. No page of an airline or of the airport gives the days, so **the app says "non tutti i giorni, da verificare prima di scegliere le date" and names no day**. The app only opens the flight search: it does not say that a flight exists on the chosen date. The private car to the airport is 45,000 CLP each for two (nomades.com id1619) and is counted.
+
+**www.encancha.cl** (robots.txt lets us in; read 29 December 2026): the winter guide to Chiloé of 13 July 2026 gives rooms for two from 35,000 to 45,000 CLP in Ancud, Dalcahue and Castro, but **the prices are those of Airbnb**, named in the text. So they support July and August and show that 65 € a night is careful, and they are not a source of a price in the app. The guide to Frutillar of 12 November 2025 has only buses from Santiago.
 
 **New facts (Page):**
 - Passenger train Llanquihue-Puerto Varas-Alerce-Puerto Montt (La Paloma), since 22 April 2025, by EFE Sur (en.wikipedia.org). Days, hours and fare not known: the site of the railway, www.efe.cl, is closed to this session. In the app only "orari e giorni da verificare in stazione". **It could replace buses in both trips: worth opening the site.**
@@ -170,7 +173,7 @@ Exchange of 29 December 2026: 1 € = 1,084.02 CLP (open.er-api.com, Page).
 
 - Average price of a room sold in Los Lagos (INE, Search): July 2026 81,706 CLP (about 75 €), August 75,986 (70 €), February 76,471 (70.5 €). **Rooms are not cheaper in winter.** To check: with or without VAT.
 - Routard (early 2025, Page): double room in a hostal 40-70 €; menu of the day 5-10 €; bed and food for a careful traveller 40-50 € a day.
-- Our sum: bed 28-33 + food 25-30 + local rides about 4 + buses and tickets about 12-14 = **70-80 €**. Under 80 € is true for simple rooms, at the edge. To count again from the days once they are written.
+- First sum, before the days were written (the real one is in "Part 2"): bed 28-33 + food 25-30 + local rides about 4 + buses and tickets about 12-14 = **70-80 €**. Under 80 € is true for simple rooms, at the edge. To count again from the days once they are written.
 
 ## Arrival
 
@@ -178,6 +181,19 @@ Exchange of 29 December 2026: 1 € = 1,084.02 CLP (open.er-api.com, Page).
 - El Tepual airport is about 21 km from Puerto Varas (Search). Price of the bus not found.
 
 ## Measures
+
+**The real gain** (trip 1 measured by the lead chat too, with the same result):
+
+| | Answers with fewer than three trips | Answers with none |
+|---|---|---|
+| Everybody: main | 320 | 14 |
+| with trip 1 | 285 | 12 |
+| with trips 1 and 2 | 267 | 12 |
+| Without a car: main | 1,144 | 37 |
+| with trip 1 | 992 | 29 |
+| with trips 1 and 2 | 943 | 29 |
+
+The numbers below (187, 254) are the forecast of the plan and add the two kinds: do not quote them.
 
 Script in the scratchpad, on `abbina.js` of main. All months, 4-14 days, budgets 0-2, climates 0-2, wildness 1-5, effort 1-5, with and without a car. Base on main: 320 answers with fewer than three trips and 14 with none; without a car 1,144 and 37: the same numbers as `STATO-CATALOGO.md`.
 

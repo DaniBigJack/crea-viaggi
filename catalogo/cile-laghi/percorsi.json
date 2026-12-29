@@ -19,7 +19,7 @@
       "vehicle": "public",
       "airport": "PMC",
       "budget_day_eur": null,
-      "budget_note": "Prezzi letti a dicembre 2026. Dentro ci sono la gita al vulcano (28.000 pesos) con il biglietto delle cascate, le auto dell'aeroporto e il museo. Due autobus hanno prezzi vecchi e altri due non li abbiamo trovati: contate uno o due euro in più al giorno. Le camere sono semplici: la media della regione è più alta, 70-78 € a notte in agosto e ottobre.",
+      "budget_note": "Prezzi letti a dicembre 2026. Nel conto ci sono la gita al vulcano (28.000 pesos) con il biglietto delle cascate, le auto dell'aeroporto, il museo e l'autobus da Castro a Puerto Montt, con un prezzo del 2019. Gli autobus locali e quelli per Ancud e Castro non sono contati: il prezzo non l'abbiamo trovato. Le camere sono semplici: la media della regione è più alta, 70-78 € a notte in agosto e ottobre.",
       "days": [
         {
           "title": "Arrivo sul lago",
@@ -54,8 +54,11 @@
           "title": "Frutillar, case di legno e musica",
           "art": "clfrutillar",
           "base": "puerto-varas",
-          "plan_b": "Gli autobus locali passano spesso; si chiede che arrivi a Frutillar Bajo. Con la pioggia si resta al museo e poi si chiede della visita guidata del Teatro del Lago, circa un'ora al coperto. Il lunedì il museo è chiuso: si scambia con il giorno di Llanquihue.",
+          "plan_b": "Con la pioggia si resta al museo e poi si chiede della visita guidata del Teatro del Lago, circa un'ora al coperto. Il lunedì il museo è chiuso: si scambia con il giorno di Llanquihue.",
           "stops": [
+            {
+              "link": "cl-bus-puerto-varas-frutillar"
+            },
             {
               "block": "cl-frutillar-museo",
               "at": "10:30"
@@ -63,6 +66,10 @@
             {
               "block": "cl-frutillar-lungolago",
               "at": "13:00"
+            },
+            {
+              "link": "cl-bus-puerto-varas-frutillar",
+              "back": true
             }
           ]
         },
@@ -85,8 +92,15 @@
           "plan_b": "È il giorno di riserva per la gita al vulcano. Con la pioggia ci si ferma a Puerto Varas: un caffè sul lago, il mercato, e la valigia per l'isola.",
           "stops": [
             {
+              "link": "cl-bus-puerto-varas-llanquihue"
+            },
+            {
               "block": "cl-llanquihue",
               "at": "11:00"
+            },
+            {
+              "link": "cl-bus-puerto-varas-llanquihue",
+              "back": true
             }
           ]
         },
@@ -141,11 +155,18 @@
           "title": "Dalcahue, lana e zuppe sul canale",
           "art": "cldalcahue",
           "base": "castro",
-          "plan_b": "Dal Terminal Municipal di Castro partono autobus e taxi collettivi, mezz'ora. È una giornata buona anche con la pioggia: chiesa e cucine sono al coperto. Da giovedì a domenica apre anche il piccolo museo della patata, 10-17. La domenica c'è la fiera degli artigiani.",
+          "plan_b": "È una giornata buona anche con la pioggia: chiesa e cucine sono al coperto. Da giovedì a domenica apre anche il piccolo museo della patata, 10-17. La domenica c'è la fiera degli artigiani.",
           "stops": [
+            {
+              "link": "cl-bus-castro-dalcahue"
+            },
             {
               "block": "cl-dalcahue",
               "at": "10:30"
+            },
+            {
+              "link": "cl-bus-castro-dalcahue",
+              "back": true
             }
           ]
         },
@@ -211,7 +232,7 @@
     {
       "id": "cl-vulcano-lago-isola",
       "name": "Vulcano, lago verde e isola",
-      "text": "Qui piove molto: da 14 a 18 giorni al mese, e una tempesta può fermare gite, battelli e il traghetto per Chiloé. Fino al 31 luglio 2027 c'è l'allerta per l'hantavirus, portato da un roditore di campagna: si dorme in città, in camere pulite, mai in capanne. In otto giorni senza auto: l'Osorno innevato, un lago che si attraversa solo in barca e le case sull'acqua di Castro, da dove si riparte in volo.",
+      "text": "Qui piove molto: da 14 a 18 giorni al mese, e una tempesta può fermare gite, battelli e il traghetto per Chiloé. Fino al 31 luglio 2027 c'è l'allerta per l'hantavirus, portato da un roditore di campagna: si dorme in città, in camere pulite, mai in capanne. Otto giorni senza auto: l'Osorno innevato, un lago in barca, le palafitte di Castro. Si riparte in volo dall'isola, ma non ogni giorno: prima si guardano i voli.",
       "photo": "petrohue",
       "months": [
         4,
@@ -227,7 +248,7 @@
       "airport": "PMC",
       "airport_out": "MHC",
       "budget_day_eur": null,
-      "budget_note": "Prezzi letti a dicembre 2026. Dentro ci sono la gita al vulcano con il biglietto delle cascate, il battello per Peulla (51.000 pesos) e le due auto degli aeroporti. Dal 7 settembre al 13 aprile il battello chiede anche 7.800 pesos per il parco. Il prezzo dell'autobus per Castro è vecchio e quello per Achao manca: contate uno o due euro in più al giorno.",
+      "budget_note": "Prezzi letti a dicembre 2026. Nel conto ci sono la gita al vulcano con il biglietto delle cascate, il battello per Peulla (51.000 pesos), le due auto degli aeroporti e l'autobus per Castro, con un prezzo del 2019. Dal 7 settembre al 13 aprile il battello chiede anche 7.800 pesos per il parco. Gli autobus locali, come quello per Achao, non sono contati: il prezzo non l'abbiamo trovato.",
       "days": [
         {
           "title": "Arrivo sul lago",
@@ -339,7 +360,7 @@
           "art": "rientro",
           "base": null,
           "kind": "departure",
-          "plan_b": "Si parte dal piccolo aeroporto di Mocopulli, così non serve il traghetto. Per Santiago non c'è un volo ogni giorno: si guarda prima di scegliere le date, e si prenota con lo stesso biglietto del volo per l'Italia. Se non c'è posto, si torna a Puerto Montt in autobus il giorno prima.",
+          "plan_b": "Si parte dal piccolo aeroporto di Mocopulli, così non serve il traghetto. I voli per Santiago non ci sono tutti i giorni: da verificare prima di scegliere le date. Si prenotano con lo stesso biglietto del volo per l'Italia. Se non c'è posto, si torna a Puerto Montt in autobus il giorno prima.",
           "stops": [
             {
               "link": "cl-auto-aeroporto-castro",
