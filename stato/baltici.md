@@ -2,6 +2,21 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
+## 29 December 2026: two slow trips for every month (branch `claude/inverno-economico`, not online yet)
+
+Only places and rides already here. Answers that reach three trips, one route after the other: 360 and 194 (with northern Vietnam too: 344 and 146).
+
+| Route | Days | Airports | Nights | Months | Effort, wildness | Two people, euros a day each |
+|---|---|---|---|---|---|---|
+| `bal-tre-capitali-lento` | 13 | VNO to TLL | Vilnius 3, Riga 4, Tartu 1, Tallinn 4 | all | 1, 1 | 70; 85 in July and August |
+| `bal-riga-tallinn` | 7 | RIX to TLL | Riga 3, Tartu 1, Tallinn 2 | all | 1, 1 | 65; 75 in July and August |
+
+- **Left out:** Trakai (effort 2, and in December to February open only some days). Sigulda is the castle only, with Elron's trains.
+- **Dark:** sunset in December is about 15:43 in Riga, 15:20 in Tallinn, 15:54 in Vilnius. Every visit outdoors ends before; Jurmala comes back at 15:00.
+- **Read on 29 December 2026.** Elron's timetable from 13 December 2026 (elron.ee, PDF Tallinn-Riia-Vilnius): Vilnius 7:30, but 7:03 on 13-31 December and 7:12 in January 2027 (the route has 7:12 before 1 February); Riga-Sigulda 11:45 to 12:33, back 15:57 and 20:04, every day; Riga 7:45, Tartu 10:59/11:01, Tallinn 13:35. latvia.travel: castle of Sigulda open 9-17 every day from November to April, 2.50 euros. govilnius.lt: university Monday to Saturday 9-19, cathedral every day 7:30-19.
+- **Not read again:** winter hours of Kadriorg palace and Kiek in de Kök (inside scripts on visittallinn.ee: the data of 28 December are used), doms.lv and visitjurmala.lv (closed for this network).
+- **To read again in March 2027:** all trains for the summer (works between Tapa and Tartu); price Tartu-Tallinn, still only from a guide.
+
 ## Online since 28 December 2026, with the owner's yes
 
 **25 places with photo, 12 drafts, 10 rides, 3 routes by train and bus without a car, map, driving times, 20 drawings, climate, beds, prices, holidays, suitcase, phrases, story book (25 chapters), games.** Ids: places and rides `lt-`, `lv-`, `ee-`, routes `bal-`; the flight test is `node strumenti/prova-voli.js '^(lt|lv|ee|bal)'`.

@@ -14,7 +14,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Costa Rica | `costa-rica` | 29 | 12 | 3 (0) |
 | Creta | `creta` | 21 | 12 | 6 (6) |
 | Croazia dei laghi | `croazia` | 14 | 5 | 3 (0) |
-| Egitto, la valle del Nilo | `egitto-nilo` | 20 | 2 | 2 (2) |
+| Egitto, la valle del Nilo | `egitto-nilo` | 20 | 2 | 3 (3) |
 | Georgia | `georgia` | 20 | 7 | 3 (3) |
 | Giappone, Kyoto e Kansai | `giappone-kansai` | 32 | 11 | 4 (4) |
 | Islanda | `islanda` | 57 | 30 | 7 (2) |
@@ -27,10 +27,10 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Slovenia | `slovenia` | 18 | 8 | 3 (3) |
 | Cracovia e i Tatra | `tatra-cracovia` | 34 | 12 | 12 (12) |
 | Sri Lanka | `sri-lanka` | 25 | 12 | 4 (4) |
-| Thailandia | `thailandia` | 34 | 8 | 7 (7) |
+| Thailandia | `thailandia` | 34 | 8 | 9 (9) |
 | Transilvania | `transilvania` | 25 | 10 | 4 (4) |
 | Costa turca, la Licia | `turchia-licia` | 26 | 2 | 2 (2) |
-| Vilnius, Riga e Tallinn | `baltici` | 25 | 12 | 3 (3) |
+| Vilnius, Riga e Tallinn | `baltici` | 25 | 12 | 5 (5) |
 
 (To count again: `blocchi.json`, `bozze.json`, `percorsi.json` of each folder.)
 
@@ -68,6 +68,8 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 - No figures from booking sites in the repository.
 
 ## Open
+
+**Five cheap winter trips without a car, 29 December 2026, on branch `claude/inverno-economico`, NOT online: they wait for Daniele's yes.** Baltic capitals 13 and 7 days (all year), Nile 11, Thailand 13 and 6; only places and photos already here. Answers with fewer than three trips and with none: 584 and 15 to 320 and 14; without a car 1,965 and 45 to 1,144 and 37. With `claude/vietnam-nord` too: 464 and 13 to 264 and 13, 1,494 and 40 to 881 and 33. Details in `stato/baltici.md`, `egitto-nilo.md`, `thailandia.md`. What is left is mostly summer + cold + cheap: next destination in `stato/viaggi.md`.
 
 **Five more trips without a car, 29 December 2026, online with Daniele's yes.** Tenerife 11 and 5 days, Tatra 8 and 11, southern Sri Lanka 11, all with places and photos already here. Answers without a car (29,700) with fewer than three trips: 3,627 to 1,965; empty: 66 to 45. With `claude/vietnam-nord` too: 1,494 and 40. Details in the three files of `stato/`.
 

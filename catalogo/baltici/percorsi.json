@@ -785,7 +785,7 @@
      "art": "viru",
      "base": "tallinn",
      "kind": "transfer",
-     "plan_b": "Se il treno salta si prende quello delle 14:07 o un autobus. La porta Viru è sempre aperta: si vede anche la sera.",
+     "plan_b": "Se il treno salta ce n'è un altro nel pomeriggio, o si prende un autobus. La porta Viru è sempre aperta: si vede anche la sera.",
      "stops": [
       {
        "link": "ee-treno-tartu-tallinn",
@@ -980,7 +980,7 @@
      "art": "viru",
      "base": "tallinn",
      "kind": "transfer",
-     "plan_b": "Se il treno salta si prende quello delle 14:07 o un autobus. La porta Viru è sempre aperta: si vede anche la sera.",
+     "plan_b": "Se il treno salta ce n'è un altro nel pomeriggio, o si prende un autobus. La porta Viru è sempre aperta: si vede anche la sera.",
      "stops": [
       {
        "link": "ee-treno-tartu-tallinn",
