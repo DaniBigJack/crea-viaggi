@@ -2,13 +2,13 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (29 December 2026, 03:35 UTC): everything is written, only the photos are missing
+## State now (29 December 2026, 03:20 UTC): everything is written, only the photos are missing
 
 **The blocker: photos.** `upload.wikimedia.org` answers 429 "does not comply with our robot policy" at the first picture. It is a refusal: not tried again. The list to download by hand, with links, is in `stato/vietnam-nord-foto.md` (12 pictures for the two cheap trips, 10 more for the mountains, 5 optional).
 
 Branch `claude/vietnam-nord` (from `claude/georgia`). Nothing online, `indice.json` not touched yet. The validator refuses only the missing photos.
 
-**Trips, low budget, nobody drives, effort 1:**
+**Trips, low budget, nobody drives (effort 1, 2 and 2):**
 | id | days | months | wild | EUR a day, two people |
 |---|---|---|---|---|
 | `vn-barche-e-templi` Hanoi and Ninh Binh | 7 | Oct-May | 2 | about 55 |
