@@ -22,7 +22,7 @@ function guarda(f, a) {
 
 let ko = 0;
 // Quante devono essere giuste: chi migliora le regole alza il numero, chi le cambia per altro non deve farlo scendere
-for (const [file, nome, almeno] of [['frasi-contrari.json', 'scritte prima di leggere le regole', 0]]) {
+for (const [file, nome, almeno] of [['frasi-contrari.json', 'scritte prima di leggere le regole', 0], ['frasi-contrari-altre.json', 'scritte dopo le prime correzioni', 0]]) {
   const L = JSON.parse(fs.readFileSync(path.join(__dirname, file), 'utf8')); let bene = 0, lasciate = 0, male = 0;
   for (const [f, a] of L) {
     const { sbagliate, aperte } = guarda(f, a); if (sbagliate.length) male++; else if (aperte.length) lasciate++; else bene++;
